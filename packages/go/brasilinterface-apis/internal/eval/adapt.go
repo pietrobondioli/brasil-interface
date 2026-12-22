@@ -60,7 +60,7 @@ func clientOpt(key string, v any) (apis.Option, error) {
 	default:
 		secs, ok := v.(float64)
 		if !ok {
-			return nil, invalidArgError{field: key, message: "option is not a number"}
+			return nil, invalidArgError{field: key, rule: "C-OPT-2", message: "option is not a number"}
 		}
 		return apis.WithTimeout(seconds(secs)), nil
 	}
@@ -70,7 +70,7 @@ func clientOpt(key string, v any) (apis.Option, error) {
 func stringOpt(key string, v any, with func(string) apis.Option) (apis.Option, error) {
 	s, ok := v.(string)
 	if !ok {
-		return nil, invalidArgError{field: key, message: "option is not a string"}
+		return nil, invalidArgError{field: key, rule: "C-OPT-2", message: "option is not a string"}
 	}
 	return with(s), nil
 }

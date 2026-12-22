@@ -43,7 +43,7 @@ def _day_of(fn: str, value: object) -> int:
     day = parse_day(value)
     if day is None:
         msg = f"{fn}: not an ISO date: {value}"
-        raise BrasilInterfaceApiError(ApiErrorKind.INVALID_INPUT, fn, msg)
+        raise BrasilInterfaceApiError(ApiErrorKind.INVALID_INPUT, fn, msg, rule="bcbSgs.R2")
     return day
 
 
@@ -89,7 +89,7 @@ def _window_points(client: Client, path: str) -> list[SeriesPoint]:
         if isinstance(erro, dict | list):
             return []
         msg = f"{client.fn}: HTTP 404"
-        raise BrasilInterfaceApiError(ApiErrorKind.NOT_FOUND, client.fn, msg)
+        raise BrasilInterfaceApiError(ApiErrorKind.NOT_FOUND, client.fn, msg, rule="bcbSgs.R7")
     return [_point_of(client.fn, item) for item in items_of(client.fn, body)]
 
 
@@ -107,11 +107,11 @@ def get_series(
     fn = "bcbSgs.getSeries"
     client = client_of(fn, _BASE_URL, base_url, timeout, user_agent)
     if type(code) is not int or not 1 <= code <= _MAX_SAFE_INTEGER:
-        raise bad_argument(fn, "code", "code must be 1 or more")
+        raise bad_argument(fn, "code", "bcbSgs.R1", "code must be 1 or more")
     start = _day_of(fn, start_date)
     end = _day_of(fn, end_date)
     if start > end:
-        raise bad_argument(fn, "startDate", "startDate is after endDate")
+        raise bad_argument(fn, "startDate", "bcbSgs.R2", "startDate is after endDate")
     points: list[SeriesPoint] = []
     for first, last in _windows(start, end):
         query = f"dataInicial={_brazilian(first)}&dataFinal={_brazilian(last)}"

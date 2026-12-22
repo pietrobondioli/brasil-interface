@@ -54,7 +54,7 @@ public final class Eval {
       error.put("kind", e.getKind().name().toLowerCase(Locale.ROOT));
       error.put("function", e.getFunction());
       error.put("message", e.getMessage());
-      error.put("rule", e.getRule().orElse(null));
+      error.put("rule", e.getRule());
       error.put("field", e.getField().orElse(null));
       // Whole seconds, as the other packages write them (C-NET-3).
       e.getRetryAfter()
@@ -84,12 +84,12 @@ public final class Eval {
       return new LinkedHashMap<>();
     }
     if (!(request.get("options") instanceof Map<?, ?> options)) {
-      throw Boundary.invalid(fn, "options", "options must be a JSON object");
+      throw Boundary.invalid(fn, "options", "C-OPT-1", "options must be a JSON object");
     }
     Set<String> declared = Generated.OPTION_KEYS.getOrDefault(fn, Set.of());
     for (Object key : options.keySet()) {
       if (!declared.contains(key)) {
-        throw Boundary.invalid(fn, (String) key, "unknown option " + key);
+        throw Boundary.invalid(fn, (String) key, "C-OPT-1", "unknown option " + key);
       }
     }
     return options;

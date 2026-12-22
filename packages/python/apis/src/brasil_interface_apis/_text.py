@@ -71,7 +71,7 @@ def uf_of(fn: str, value: object) -> str:
     code = trim(value)
     uf = code.upper()
     if TWO_LETTERS.fullmatch(code) is None or uf not in UFS:
-        raise bad_argument(fn, "uf", "uf is not one of the 27 codes")
+        raise bad_argument(fn, "uf", "C-NORM-9", "uf is not one of the 27 codes")
     return uf
 
 
@@ -79,5 +79,5 @@ def code_of(fn: str, value: object) -> str:
     """Return a code of seven ASCII digits, or raise invalid_argument (ibge.R2)."""
     code = trim(value)
     if SEVEN_DIGITS.fullmatch(code) is None:
-        raise bad_argument(fn, "code", "code is not 7 digits")
+        raise bad_argument(fn, "code", "ibge.R2", "code is not 7 digits")
     return code

@@ -117,13 +117,13 @@ class ClientTest {
   }
 
   @Test
-  void invalidArgumentNamesItsOptionAndHasNoRule() {
+  void invalidArgumentNamesItsOptionAndItsRule() {
     BrasilInterfaceApiException error =
         assertThrows(
             BrasilInterfaceApiException.class,
             () -> clientWith("http://h?", Duration.ofSeconds(1)));
     assertEquals(Optional.of("baseUrl"), error.getField());
-    assertEquals(Optional.empty(), error.getRule());
+    assertEquals("C-NET-2", error.getRule());
     assertEquals(
         Optional.of("timeout"),
         assertThrows(
@@ -132,7 +132,7 @@ class ClientTest {
     BrasilInterfaceApiException code =
         assertThrows(BrasilInterfaceApiException.class, () -> Text.codeOf(FN, "x"));
     assertEquals(Optional.of("code"), code.getField());
-    assertEquals(Optional.empty(), code.getRule());
+    assertEquals("ibge.R2", code.getRule());
   }
 
   @Test

@@ -34,7 +34,7 @@ final class Text {
     String code = trimmed(value);
     String uf = code.toUpperCase(Locale.ROOT);
     if (!TWO_LETTERS.matcher(code).matches() || !UFS.contains(uf)) {
-      throw Http.invalidArgument(fn, "uf", fn + ": uf is not one of the 27 codes");
+      throw Http.invalidArgument(fn, "uf", "C-NORM-9", fn + ": uf is not one of the 27 codes");
     }
     return uf;
   }
@@ -43,7 +43,7 @@ final class Text {
   static String codeOf(String fn, @Nullable String value) {
     String code = trimmed(value);
     if (!SEVEN_DIGITS.matcher(code).matches()) {
-      throw Http.invalidArgument(fn, "code", fn + ": code is not 7 digits");
+      throw Http.invalidArgument(fn, "code", "ibge.R2", fn + ": code is not 7 digits");
     }
     return code;
   }

@@ -111,7 +111,8 @@ def test_case(index: int, results: list[tuple[dict[str, object], str]]) -> None:
         error = dict(cast("dict[str, Any]", got["error"]))
         wait = error.pop("retryAfter", None)
         message, field = error.pop("message"), error.pop("field")
-        want = {"kind": expect["error"]["kind"], "function": CASES[index]["fn"], "rule": None}
+        assert isinstance(error.pop("rule"), str), got
+        want = {"kind": expect["error"]["kind"], "function": CASES[index]["fn"]}
         assert error == want, got
         assert message, got
         assert field is not None or error["kind"] != "invalid_argument", got

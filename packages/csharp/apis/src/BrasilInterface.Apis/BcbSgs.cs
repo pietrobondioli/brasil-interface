@@ -46,14 +46,14 @@ public static class BcbSgs
         Client client = Http.ClientOf(fn, DefaultRoot, options);
         if (code is < 1 or > MaxSafeInteger)
         {
-            throw BrasilInterfaceApiException.BadArgument(fn, "code", "code must be a safe integer of 1 or more");
+            throw BrasilInterfaceApiException.BadArgument(fn, "code", "bcbSgs.R1", "code must be a safe integer of 1 or more");
         }
 
         int start = DayOf(fn, startDate);
         int end = DayOf(fn, endDate);
         if (start > end)
         {
-            throw BrasilInterfaceApiException.BadArgument(fn, "startDate", "startDate is after endDate");
+            throw BrasilInterfaceApiException.BadArgument(fn, "startDate", "bcbSgs.R2", "startDate is after endDate");
         }
 
         var points = new List<SeriesPoint>();
@@ -68,7 +68,7 @@ public static class BcbSgs
     }
 
     private static int DayOf(string fn, string? value) =>
-        IsoDate.ParseDay(value) ?? throw new BrasilInterfaceApiException(ApiErrorKind.InvalidInput, fn, $"{fn}: not an ISO date");
+        IsoDate.ParseDay(value) ?? throw new BrasilInterfaceApiException(ApiErrorKind.InvalidInput, fn, "bcbSgs.R2", $"{fn}: not an ISO date");
 
     /// <summary>Consecutive windows of at most ten years, in date order (R3).</summary>
     private static IEnumerable<(int From, int To)> Windows(int start, int end)
@@ -101,7 +101,7 @@ public static class BcbSgs
                 return [];
             }
 
-            throw new BrasilInterfaceApiException(ApiErrorKind.NotFound, client.Fn, $"{client.Fn}: HTTP 404");
+            throw new BrasilInterfaceApiException(ApiErrorKind.NotFound, client.Fn, "bcbSgs.R7", $"{client.Fn}: HTTP 404");
         }
 
         return Item.ArrayOf(client.Fn, body).Select(item => PointOf(client.Fn, item)).ToList();

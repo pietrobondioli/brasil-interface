@@ -26,14 +26,14 @@ public class ErrorsTests
     }
 
     [Fact]
-    public void AnInvalidArgumentNamesItsFieldAndHasNoRule()
+    public void AnInvalidArgumentNamesItsFieldAndItsRule()
     {
-        BrasilInterfaceException error = BrasilInterfaceException.BadArgument("cpf.format", "options", "bad");
+        BrasilInterfaceException error = BrasilInterfaceException.BadArgument("cpf.format", "options", "C-OPT-2", "bad");
         Assert.Equal(ErrorKind.InvalidArgument, error.Kind);
         Assert.Equal("cpf.format", error.Function);
         Assert.Equal("cpf.format: bad", error.Message);
         Assert.Equal("options", error.Field);
-        Assert.Null(error.Rule);
+        Assert.Equal("C-OPT-2", error.Rule);
     }
 
     [Fact]

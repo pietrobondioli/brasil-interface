@@ -49,10 +49,10 @@ func request(t *testing.T, fn string, args []any, options string) string {
 	return string(line)
 }
 
-// apiError is the error response of kind invalid_argument for fn, with its field and message and no rule.
-func apiError(fn, field, message string) map[string]any {
+// apiError is the error response of kind invalid_argument for fn, with its field, rule and message.
+func apiError(fn, field, rule, message string) map[string]any {
 	return map[string]any{"error": map[string]any{
-		"kind": "invalid_argument", "function": fn, "message": message, "rule": nil, "field": field,
+		"kind": "invalid_argument", "function": fn, "message": message, "rule": rule, "field": field,
 	}}
 }
 
@@ -82,7 +82,7 @@ func TestEveryFunctionRefusesABadOption(t *testing.T) {
 		"ibge.getCnae":            {"6201501"},
 	} {
 		got := answer(t, request(t, fn, args, `{"baseUrl":1}`))
-		if fmt.Sprint(got) != fmt.Sprint(apiError(fn, "baseUrl", "option is not a string")) {
+		if fmt.Sprint(got) != fmt.Sprint(apiError(fn, "baseUrl", "C-OPT-2", "option is not a string")) {
 			t.Errorf("%s: %v", fn, got)
 		}
 	}
@@ -96,26 +96,32 @@ func TestRequestsAnswer(t *testing.T) {
 		want map[string]any
 	}{
 		"zero timeout": {
-			request(t, listStates, nil, `{"timeout":0}`), apiError(listStates, "timeout", "timeout must be above 0"),
+			request(t, listStates, nil, `{"timeout":0}`),
+			apiError(listStates, "timeout", "C-NET-2", "timeout must be above 0"),
 		},
-		"unknown option": {request(t, listStates, nil, badOption), apiError(listStates, "retries", "unknown option")},
+		"unknown option": {
+			request(t, listStates, nil, badOption),
+			apiError(listStates, "retries", "C-OPT-1", "unknown option"),
+		},
 		"options not an object": {
-			request(t, listStates, nil, `[1]`), apiError(listStates, "options", "options is not a JSON object"),
+			request(t, listStates, nil, `[1]`),
+			apiError(listStates, "options", "C-OPT-1", "options is not a JSON object"),
 		},
 		"options null": {
-			request(t, listStates, nil, `null`), apiError(listStates, "options", "options is not a JSON object"),
+			request(t, listStates, nil, `null`),
+			apiError(listStates, "options", "C-OPT-1", "options is not a JSON object"),
 		},
 		"relative baseUrl": {
 			request(t, listStates, nil, `{"baseUrl":"/x"}`),
-			apiError(listStates, "baseUrl", "baseUrl must be an absolute http or https URL"),
+			apiError(listStates, "baseUrl", "C-NET-2", "baseUrl must be an absolute http or https URL"),
 		},
 		"bad code": {
 			request(t, "ibge.getMunicipality", []any{"123"}, ""),
-			apiError("ibge.getMunicipality", "code", "code is not 7 digits"),
+			apiError("ibge.getMunicipality", "code", "ibge.R2", "code is not 7 digits"),
 		},
 		"bad UF": {
 			request(t, "ibge.listMunicipalities", []any{"XX"}, ""),
-			apiError("ibge.listMunicipalities", "uf", "uf is not one of the 27 codes"),
+			apiError("ibge.listMunicipalities", "uf", "C-NORM-9", "uf is not one of the 27 codes"),
 		},
 		"UF is a number": {request(t, "ibge.listMunicipalities", []any{1}, ""), crash("argument is not a string")},
 		"fraction code": {
@@ -126,17 +132,37 @@ func TestRequestsAnswer(t *testing.T) {
 			request(t, bcbSgs, []any{9007199254740994.0, "a", "b"}, ""),
 			crash("argument is not a whole number"),
 		},
+	}
+	for name, c := range cases {
+		if got := answer(t, c.line); fmt.Sprint(got) != fmt.Sprint(c.want) {
+			t.Errorf("%s: %v; want %v", name, got, c.want)
+		}
+	}
+}
+
+// TestBadOptionValuesAnswer covers the protocol's answers for options of the wrong type or range.
+// None reaches the network.
+func TestBadOptionValuesAnswer(t *testing.T) {
+	t.Parallel()
+	cases := map[string]struct {
+		line string
+		want map[string]any
+	}{
 		"baseUrl null": {
-			request(t, listStates, nil, `{"baseUrl":null}`), apiError(listStates, "baseUrl", "option is not a string"),
+			request(t, listStates, nil, `{"baseUrl":null}`),
+			apiError(listStates, "baseUrl", "C-OPT-2", "option is not a string"),
 		},
 		"userAgent not a string": {
-			request(t, listStates, nil, `{"userAgent":1}`), apiError(listStates, "userAgent", "option is not a string"),
+			request(t, listStates, nil, `{"userAgent":1}`),
+			apiError(listStates, "userAgent", "C-OPT-2", "option is not a string"),
 		},
 		"timeout not a number": {
-			request(t, listStates, nil, `{"timeout":"x"}`), apiError(listStates, "timeout", "option is not a number"),
+			request(t, listStates, nil, `{"timeout":"x"}`),
+			apiError(listStates, "timeout", "C-OPT-2", "option is not a number"),
 		},
 		"negative timeout": {
-			request(t, listStates, nil, `{"timeout":-1}`), apiError(listStates, "timeout", "timeout must be above 0"),
+			request(t, listStates, nil, `{"timeout":-1}`),
+			apiError(listStates, "timeout", "C-NET-2", "timeout must be above 0"),
 		},
 	}
 	for name, c := range cases {
@@ -243,7 +269,7 @@ func TestRateLimitIsGivenRetryAfter(t *testing.T) {
 	t.Cleanup(s.Close)
 	got := answer(t, request(t, listStates, nil, fmt.Sprintf(`{"baseUrl":%q}`, s.URL)))
 	want := map[string]any{
-		"kind": "rate_limited", "function": listStates, "message": "HTTP 429", "rule": nil, "field": nil,
+		"kind": "rate_limited", "function": listStates, "message": "HTTP 429", "rule": "C-ERR-2", "field": nil,
 		"retryAfter": float64(30),
 	}
 	if fmt.Sprint(got["error"]) != fmt.Sprint(want) {

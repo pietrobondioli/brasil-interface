@@ -65,7 +65,7 @@ public class ConformanceTests
             string message = reply["message"]?.GetValue<string>() ?? "";
             Assert.StartsWith($"{fn}: ", message, StringComparison.Ordinal);
             Assert.True(message.Length > fn.Length + 2, $"{id}: no text after the function name");
-            Assert.True(reply.ContainsKey("rule") && reply["rule"] is null, $"{id}: rule is not null");
+            Assert.True(reply["rule"] is not null, $"{id}: no rule");
             Assert.True(reply.ContainsKey("field"), $"{id}: no field");
             if (kind == "invalid_argument")
             {

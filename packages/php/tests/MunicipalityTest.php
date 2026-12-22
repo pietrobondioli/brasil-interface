@@ -21,7 +21,6 @@ final class MunicipalityTest extends TestCase
         self::assertSame('5300108', Municipality::getByCode(' 5300108 ')?->code);
         self::assertNull(Municipality::getByCode('9999999'));
         self::assertNull(Municipality::getByCode('123'));
-        self::assertNull(Municipality::getByCode(1501402));
     }
 
     public function testGetCodeByNameIgnoresAccentsCaseAndSpacing(): void
@@ -39,7 +38,6 @@ final class MunicipalityTest extends TestCase
         self::assertNull(Municipality::getCodeByName('Nao existe', 'SP'));
         self::assertNull(Municipality::getCodeByName('', 'PA'));
         self::assertNull(Municipality::getCodeByName('   ', 'PA'));
-        self::assertNull(Municipality::getCodeByName(42, 'PA'));
     }
 
     public function testAnUnknownUfIsInvalidArgument(): void

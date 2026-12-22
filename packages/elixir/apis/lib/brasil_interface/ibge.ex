@@ -89,7 +89,7 @@ defmodule BrasilInterface.Ibge do
   end
 
   @doc "The municipalities of a UF, by IBGE code."
-  @spec list_municipalities(term(), [option()]) ::
+  @spec list_municipalities(String.t(), [option()]) ::
           {:ok, [Municipality.t()]} | {:error, Error.t()}
   def list_municipalities(uf, opts \\ []) do
     fun = "ibge.listMunicipalities"
@@ -106,7 +106,7 @@ defmodule BrasilInterface.Ibge do
   end
 
   @doc "A municipality by its 7-digit IBGE code, or nil when IBGE has none with that code (ibge.R4)."
-  @spec get_municipality(term(), [option()]) ::
+  @spec get_municipality(String.t(), [option()]) ::
           {:ok, Municipality.t() | nil} | {:error, Error.t()}
   def get_municipality(code, opts \\ []) do
     fun = "ibge.getMunicipality"
@@ -119,7 +119,7 @@ defmodule BrasilInterface.Ibge do
   end
 
   @doc "A CNAE subclass by its 7-digit code, or nil when IBGE has none with that code (ibge.R6)."
-  @spec get_cnae(term(), [option()]) ::
+  @spec get_cnae(String.t(), [option()]) ::
           {:ok, CnaeSubclass.t() | nil} | {:error, Error.t()}
   def get_cnae(code, opts \\ []) do
     fun = "ibge.getCnae"
@@ -148,7 +148,7 @@ defmodule BrasilInterface.Ibge do
   end
 
   @doc "Like `list_municipalities/2`, raising on error."
-  @spec list_municipalities!(term(), [option()]) :: [Municipality.t()]
+  @spec list_municipalities!(String.t(), [option()]) :: [Municipality.t()]
   def list_municipalities!(uf, opts \\ []) do
     uf
     |> list_municipalities(opts)
@@ -156,7 +156,7 @@ defmodule BrasilInterface.Ibge do
   end
 
   @doc "Like `get_municipality/2`, raising on error."
-  @spec get_municipality!(term(), [option()]) :: Municipality.t() | nil
+  @spec get_municipality!(String.t(), [option()]) :: Municipality.t() | nil
   def get_municipality!(code, opts \\ []) do
     code
     |> get_municipality(opts)
@@ -164,7 +164,7 @@ defmodule BrasilInterface.Ibge do
   end
 
   @doc "Like `get_cnae/2`, raising on error."
-  @spec get_cnae!(term(), [option()]) :: CnaeSubclass.t() | nil
+  @spec get_cnae!(String.t(), [option()]) :: CnaeSubclass.t() | nil
   def get_cnae!(code, opts \\ []) do
     code
     |> get_cnae(opts)
@@ -228,7 +228,12 @@ defmodule BrasilInterface.Ibge do
        do: {:ok, uf},
        else:
          {:error,
-          Error.bad_argument(function, "uf", "#{function}: uf is not one of the 27 codes")}
+          Error.bad_argument(
+            function,
+            "uf",
+            "C-NORM-9",
+            "#{function}: uf is not one of the 27 codes"
+          )}
   end
 
   # A code of seven ASCII digits, or invalid_argument (ibge.R2).
@@ -237,7 +242,9 @@ defmodule BrasilInterface.Ibge do
 
     if Regex.match?(~r/\A[0-9]{7}\z/, code),
       do: {:ok, code},
-      else: {:error, Error.bad_argument(function, "code", "#{function}: code is not 7 digits")}
+      else:
+        {:error,
+         Error.bad_argument(function, "code", "ibge.R2", "#{function}: code is not 7 digits")}
   end
 
   # C-NORM-2: the White_Space set, listed on purpose (String.trim/1 also strips U+FEFF).

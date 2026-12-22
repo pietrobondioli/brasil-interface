@@ -59,7 +59,7 @@ final class PixCode
     /**
      * Whether the payload is a Pix code whose CRC matches (pixCode.R30).
      */
-    public static function isValid(mixed $value): bool
+    public static function isValid(string $value): bool
     {
         $reading = self::read($value);
 
@@ -72,15 +72,15 @@ final class PixCode
      * @throws BrasilInterfaceException invalid_input when the value is not a Pix code
      * @throws BrasilInterfaceException invalid_check_digit when the CRC does not match
      */
-    public static function getInfo(mixed $value): PixCodeInfo
+    public static function getInfo(string $value): PixCodeInfo
     {
         $fn = 'pixCode.getInfo';
         $reading = self::read($value);
         if ($reading === null) {
-            throw new BrasilInterfaceException(ErrorKind::InvalidInput, $fn, "{$fn}: value is not a Pix code");
+            throw new BrasilInterfaceException(ErrorKind::InvalidInput, $fn, "{$fn}: value is not a Pix code", rule: 'pixCode.R3');
         }
         if (!$reading[1]) {
-            throw new BrasilInterfaceException(ErrorKind::InvalidCheckDigit, $fn, "{$fn}: the CRC does not match");
+            throw new BrasilInterfaceException(ErrorKind::InvalidCheckDigit, $fn, "{$fn}: the CRC does not match", rule: 'pixCode.R30');
         }
 
         return $reading[0];
@@ -97,7 +97,7 @@ final class PixCode
         $pix = self::tlv('00', self::GUI) . self::tlv('01', $fields->pixKey)
             . ($fields->description === null ? '' : self::tlv('02', $fields->description));
         if (\strlen($pix) > self::MAX_TEMPLATE) {
-            throw BrasilInterfaceException::badArgument('pixCode.build', 'description', 'bad description');
+            throw BrasilInterfaceException::badArgument('pixCode.build', 'description', 'pixCode.R34', 'bad description');
         }
         $body = \implode('', [
             self::tlv('00', '01'),
@@ -120,7 +120,7 @@ final class PixCode
      *
      * @return array{PixCodeInfo, bool}|null
      */
-    private static function read(mixed $value): ?array
+    private static function read(string $value): ?array
     {
         $text = Normalise::trimmed($value);
         if (\strlen($text) > self::MAX_CHARS || \preg_match(self::PRINTABLE, $text) !== 1) {
@@ -237,7 +237,7 @@ final class PixCode
         foreach (self::INPUT as $name => $rule) {
             $value = $values[$name];
             if ($value !== null && \preg_match($rule, $value) !== 1) {
-                throw BrasilInterfaceException::badArgument('pixCode.build', $name, "bad {$name}");
+                throw BrasilInterfaceException::badArgument('pixCode.build', $name, 'pixCode.R34', "bad {$name}");
             }
         }
     }

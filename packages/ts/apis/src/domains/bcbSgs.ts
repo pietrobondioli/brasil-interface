@@ -19,6 +19,7 @@ function dateOf(fn: string, field: string, value: unknown): number {
   const day = parseDay(value);
   if (day === undefined) {
     throw new BrasilInterfaceApiError("invalid_input", fn, `${fn}: ${field} is not an ISO date`, {
+      rule: "bcbSgs.R2",
       field,
     });
   }
@@ -57,7 +58,7 @@ async function windowPoints(client: Client, path: string): Promise<SeriesPoint[]
     if (typeof erro === "object" && erro !== null) {
       return [];
     }
-    throw new BrasilInterfaceApiError("not_found", fn, `${fn}: HTTP 404`);
+    throw new BrasilInterfaceApiError("not_found", fn, `${fn}: HTTP 404`, { rule: "bcbSgs.R7" });
   }
   if (!Array.isArray(body)) {
     throw mismatch(fn);
@@ -79,12 +80,12 @@ export async function getSeries(
   const fn = "bcbSgs.getSeries";
   const client = clientOf(fn, BASE_URL, options);
   if (!Number.isSafeInteger(code) || code < 1) {
-    throw badArgument(fn, "code", "code must be 1 or more");
+    throw badArgument(fn, "code", "bcbSgs.R1", "code must be 1 or more");
   }
   const start = dateOf(fn, "startDate", startDate);
   const end = dateOf(fn, "endDate", endDate);
   if (start > end) {
-    throw badArgument(fn, "startDate", "startDate is after endDate");
+    throw badArgument(fn, "startDate", "bcbSgs.R2", "startDate is after endDate");
   }
   const points: SeriesPoint[] = [];
   for (const [from, to] of windows(start, end)) {

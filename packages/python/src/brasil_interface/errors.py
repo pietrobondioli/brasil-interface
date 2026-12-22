@@ -23,17 +23,24 @@ class BrasilInterfaceError(ValueError):
         function: str,
         message: str,
         *,
+        rule: str,
         field: str | None = None,
     ) -> None:
-        """Build the error. `message` is English free text. `field` names the wrong argument."""
+        """Build the error. `message` is English text; `rule` is the rule that failed (C-ERR-3)."""
         super().__init__(message)
         self.message = message
         self.kind = kind
         self.function = function
-        self.rule: str | None = None  # no rule id is named yet (C-ERR-3)
+        self.rule = rule
         self.field = field
 
 
-def bad_argument(fn: str, field: str, message: str) -> BrasilInterfaceError:
+def bad_argument(fn: str, field: str, rule: str, message: str) -> BrasilInterfaceError:
     """Return the invalid_argument error for an argument, option or record field that is wrong."""
-    return BrasilInterfaceError(ErrorKind.INVALID_ARGUMENT, fn, f"{fn}: {message}", field=field)
+    return BrasilInterfaceError(
+        ErrorKind.INVALID_ARGUMENT,
+        fn,
+        f"{fn}: {message}",
+        rule=rule,
+        field=field,
+    )

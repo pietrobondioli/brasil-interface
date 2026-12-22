@@ -13,6 +13,7 @@ public final class BrasilInterfaceApiException extends RuntimeException {
 
   private final ApiErrorKind kind;
   private final String function;
+  private final String rule;
   // Empty and negative for none: Optional is not serializable.
   private final String field;
   private final Duration retryAfter;
@@ -20,20 +21,24 @@ public final class BrasilInterfaceApiException extends RuntimeException {
   BrasilInterfaceApiException(
       ApiErrorKind kind,
       String function,
+      String rule,
       String message,
       Optional<String> field,
       Optional<Duration> retryAfter) {
     super(message);
     this.kind = kind;
     this.function = function;
+    this.rule = rule;
     this.field = field.orElse("");
     this.retryAfter = retryAfter.orElse(NO_WAIT);
   }
 
-  BrasilInterfaceApiException(ApiErrorKind kind, String function, String message, Throwable cause) {
+  BrasilInterfaceApiException(
+      ApiErrorKind kind, String function, String rule, String message, Throwable cause) {
     super(message, cause);
     this.kind = kind;
     this.function = function;
+    this.rule = rule;
     this.field = "";
     this.retryAfter = NO_WAIT;
   }
@@ -48,9 +53,9 @@ public final class BrasilInterfaceApiException extends RuntimeException {
     return function;
   }
 
-  /** The spec id of the rule that failed. Empty: no error names its rule yet (C-ERR-3). */
-  public Optional<String> getRule() {
-    return Optional.empty();
+  /** The spec id of the rule that failed, for example {@code bcbSgs.R7}. Always set (C-ERR-3). */
+  public String getRule() {
+    return rule;
   }
 
   /**

@@ -1,7 +1,7 @@
 import { mask, valueAt, weightedSum } from "../digits.js";
 import { BrasilInterfaceError } from "../errors.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
-import { type Mode, modeOf, rejectExtra, rejectUndeclared } from "../options.js";
+import { type Mode, modeOf, rejectUndeclared } from "../options.js";
 import { ufOf } from "../uf.js";
 
 /** Options for {@link isValid}. */
@@ -11,7 +11,7 @@ export interface IsValidOptions {
 }
 
 // SP only (ie.R1, R2): 12 digits (commercial), or P and 12 digits (rural producer).
-const SHAPE: Shape = { separators: ".-/ ", upper: true, pattern: /^P?[0-9]{12}$/u };
+const SHAPE: Shape = { separators: ".-/ ", upper: true, pattern: /^P?[0-9]{12}$/u, rule: "ie.R2" };
 const COMMERCIAL_LENGTH = 12;
 const COMMERCIAL_MASK = "ddd.ddd.ddd.ddd";
 const RURAL_MASK = "d-dddddddd.d/ddd";
@@ -21,7 +21,9 @@ const W2 = [3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2];
 /** The UF is one whose rules are written: SP (R1). Runs before the value is read (C-SIG-1). */
 function requireSupported(fn: string, uf: unknown): void {
   if (ufOf(fn, uf) !== "SP") {
-    throw new BrasilInterfaceError("unsupported", fn, `${fn}: only SP has rules`);
+    throw new BrasilInterfaceError("unsupported", fn, `${fn}: only SP has rules`, {
+      rule: "ie.R1",
+    });
   }
 }
 
@@ -53,9 +55,7 @@ export function isValid(value: string, uf: string, options?: IsValidOptions): bo
 /**
  * Formats an SP state registration with the display mask. Checks the shape only. Throws {@link BrasilInterfaceError} for a value of the wrong shape.
  */
-export function format(value: string, uf: string): string;
-export function format(value: string, uf: string, extra?: unknown): string {
-  rejectExtra("ie.format", extra);
+export function format(value: string, uf: string): string {
   requireSupported("ie.format", uf);
   const s = canonicalOrThrow("ie.format", value, SHAPE);
   return mask(s.length === COMMERCIAL_LENGTH ? COMMERCIAL_MASK : RURAL_MASK, s);
@@ -64,9 +64,7 @@ export function format(value: string, uf: string, extra?: unknown): string {
 /**
  * Returns the canonical form of an SP state registration. Checks the shape only. Throws {@link BrasilInterfaceError} for a value of the wrong shape.
  */
-export function parse(value: string, uf: string): string;
-export function parse(value: string, uf: string, extra?: unknown): string {
-  rejectExtra("ie.parse", extra);
+export function parse(value: string, uf: string): string {
   requireSupported("ie.parse", uf);
   return canonicalOrThrow("ie.parse", value, SHAPE);
 }

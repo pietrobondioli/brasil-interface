@@ -25,7 +25,7 @@ defmodule BrasilInterface.Currency do
   @type option :: {:fourteen, :quatorze | :catorze}
 
   @doc "The amount with a thousands dot and a comma before the centavos: `R$ 1.234,50` (currency.R1, R2)."
-  @spec format(term()) :: {:ok, String.t()} | {:error, Error.t()}
+  @spec format(String.t()) :: {:ok, String.t()} | {:error, Error.t()}
   def format(value) do
     with {:ok, {whole, cents}} <- amount("currency.format", value) do
       grouped = Regex.replace(~r/\B(?=(?:[0-9]{3})+\z)/, whole, ".")
@@ -34,7 +34,7 @@ defmodule BrasilInterface.Currency do
   end
 
   @doc "Like `format/1`, raising on error."
-  @spec format!(term()) :: String.t()
+  @spec format!(String.t()) :: String.t()
   def format!(value) do
     value
     |> format()
@@ -42,7 +42,7 @@ defmodule BrasilInterface.Currency do
   end
 
   @doc "The amount in words, in Portuguese (currency.R9 to R19)."
-  @spec convert_to_words(term(), [option()]) :: {:ok, String.t()} | {:error, Error.t()}
+  @spec convert_to_words(String.t(), [option()]) :: {:ok, String.t()} | {:error, Error.t()}
   def convert_to_words(value, opts \\ []) do
     fn_name = "currency.convertToWords"
 
@@ -56,7 +56,7 @@ defmodule BrasilInterface.Currency do
   end
 
   @doc "Like `convert_to_words/2`, raising on error."
-  @spec convert_to_words!(term(), [option()]) :: String.t()
+  @spec convert_to_words!(String.t(), [option()]) :: String.t()
   def convert_to_words!(value, opts \\ []) do
     value
     |> convert_to_words(opts)
@@ -70,14 +70,14 @@ defmodule BrasilInterface.Currency do
 
       nil ->
         message = "#{function}: value is not an amount like 1234.5"
-        {:error, Error.new(:invalid_input, function, message)}
+        {:error, Error.new(:invalid_input, function, message, "currency.R1")}
     end
   end
 
   defp within_trillion(function, whole) do
     if byte_size(whole) > @max_digits do
       message = "#{function}: value is one trillion or more"
-      {:error, Error.new(:out_of_range, function, message)}
+      {:error, Error.new(:out_of_range, function, message, "currency.R16")}
     else
       :ok
     end

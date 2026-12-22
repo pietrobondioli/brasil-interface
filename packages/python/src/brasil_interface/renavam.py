@@ -12,7 +12,11 @@ __all__ = [
     "is_valid",
 ]
 
-_SHAPE: Final = Shape(separators=" ", pattern=re.compile(r"[0-9]{9}(?:[0-9]{2})?"))
+_SHAPE: Final = Shape(
+    separators=" ",
+    pattern=re.compile(r"[0-9]{9}(?:[0-9]{2})?"),
+    rule="renavam.R1",
+)
 _W: Final = (3, 2, 9, 8, 7, 6, 5, 4, 3, 2)
 _FULL_LENGTH: Final = 11
 

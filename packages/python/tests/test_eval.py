@@ -33,7 +33,7 @@ def test_library_error_becomes_error_object() -> None:
             "kind": "invalid_input",
             "function": "cpf.parse",
             "message": "cpf.parse: value has the wrong shape",
-            "rule": None,
+            "rule": "cpf.R1",
             "field": None,
         },
     }

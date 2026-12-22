@@ -82,7 +82,7 @@ func ConvertToWords(value string, opts ...ConvertToWordsOption) (string, error) 
 		return "", err
 	}
 	if len(whole) > maxDigits {
-		return "", norm.Fail(brasilinterface.KindOutOfRange, fn, "", "value is one trillion or more")
+		return "", norm.Fail(brasilinterface.KindOutOfRange, fn, "", "currency.R16", "value is one trillion or more")
 	}
 	words := join(" e ", reais(whole, o.fourteen), centavos(cents, o.fourteen))
 	if words == "" {
@@ -122,7 +122,7 @@ func amount(fn, value string) (whole, cents string, err error) {
 		cents = "00"
 	}
 	if !ok || whole == "" || (len(cents) != 1 && len(cents) != 2) || !norm.Digits(whole) || !norm.Digits(cents) {
-		return "", "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", "value is not an amount")
+		return "", "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", "currency.R1", "value is not an amount")
 	}
 	if len(cents) == 1 {
 		cents += "0"

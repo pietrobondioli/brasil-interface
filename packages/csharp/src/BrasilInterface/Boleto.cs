@@ -31,8 +31,8 @@ public static class Boleto
     private sealed record Reading(string Barcode, bool DigitsOk);
 
     // R1, R3, R8: a barcode or a bancario line, or an arrecadacao barcode or line (first digit 8, third 6 to 9).
-    private static readonly Shape ShapeOf = new(".- ", false, Digits.Decimal, [44, 47, 48]);
-    private static readonly Shape BarcodeShape = new(".- ", false, Digits.Decimal, [44]);
+    private static readonly Shape ShapeOf = new(".- ", false, Digits.Decimal, [44, 47, 48], "boleto.R1");
+    private static readonly Shape BarcodeShape = new(".- ", false, Digits.Decimal, [44], "boleto.R15");
     private const int BankLine = 47;
     private const int SlipLine = 48;
     private static readonly int[][] BankFields = [[0, 10], [10, 21], [21, 32]]; // R6
@@ -129,8 +129,8 @@ public static class Boleto
         return $"{(whole.Length == 0 ? "0" : whole)}.{cents[^2..]}";
     }
 
-    private static BrasilInterfaceException Fail(ErrorKind kind, string message) =>
-        new(kind, "boleto.getInfo", $"boleto.getInfo: {message}");
+    private static BrasilInterfaceException Fail(ErrorKind kind, string rule, string message) =>
+        new(kind, "boleto.getInfo", rule, $"boleto.getInfo: {message}");
 
     /// <summary>The due date of a factor (R13, R18 to R20): the one in the 9000 days that start at `from`.</summary>
     private static string? DueDate(long factor, long from)
@@ -142,14 +142,14 @@ public static class Boleto
 
         if (factor < 1000)
         {
-            throw Fail(ErrorKind.InvalidInput, "the due-date factor is not 0000 or 1000 to 9999");
+            throw Fail(ErrorKind.InvalidInput, "boleto.R20", "the due-date factor is not 0000 or 1000 to 9999");
         }
 
         long first = from - Base;
         long day = from + (((factor - first) % Cycle) + Cycle) % Cycle;
         if (!IsoDate.InRange(day))
         {
-            throw BrasilInterfaceException.BadArgument("boleto.getInfo", "asOf", "asOf puts the due date outside years 0001 to 9999");
+            throw BrasilInterfaceException.BadArgument("boleto.getInfo", "asOf", "boleto.R19", "asOf puts the due date outside years 0001 to 9999");
         }
 
         return IsoDate.Of(day);
@@ -165,7 +165,7 @@ public static class Boleto
 
         return IsoDate.ParseDay(asOf) is { } day
             ? day - Cycle / 2 + 1
-            : throw BrasilInterfaceException.BadArgument("boleto.getInfo", "asOf", "asOf is not an ISO date");
+            : throw BrasilInterfaceException.BadArgument("boleto.getInfo", "asOf", "boleto.R23", "asOf is not an ISO date");
     }
 
     /// <summary>Fields of an arrecadacao barcode (R21, R22).</summary>
@@ -194,7 +194,7 @@ public static class Boleto
 
     /// <summary>The barcode only, 44 digits; no check digit is checked (R15).</summary>
     public static string Parse(string? value) =>
-        Normalise.Require("boleto.parse", Normalise.Canonical(value, BarcodeShape));
+        Normalise.Require("boleto.parse", Normalise.Canonical(value, BarcodeShape), BarcodeShape);
 
     /// <summary>The parts of a boleto, with the default options.</summary>
     public static BoletoInfo GetInfo(string? value) => GetInfo(value, new GetInfoOptions());
@@ -204,10 +204,10 @@ public static class Boleto
     {
         Options.Require(options, "boleto.getInfo");
         long from = WindowStart(options.AsOf);
-        Reading reading = Read(value) ?? throw Fail(ErrorKind.InvalidInput, "value is not a barcode or a payment line");
+        Reading reading = Read(value) ?? throw Fail(ErrorKind.InvalidInput, "boleto.R14", "value is not a barcode or a payment line");
         if (!reading.DigitsOk)
         {
-            throw Fail(ErrorKind.InvalidCheckDigit, "check digits do not match");
+            throw Fail(ErrorKind.InvalidCheckDigit, "boleto.R14", "check digits do not match");
         }
 
         string barcode = reading.Barcode;
@@ -219,7 +219,7 @@ public static class Boleto
         string bankCode = barcode[..3];
         if (bankCode == "988")
         {
-            throw Fail(ErrorKind.Unsupported, "the fields of bank 988 are on hold");
+            throw Fail(ErrorKind.Unsupported, "boleto.R17", "the fields of bank 988 are on hold");
         }
 
         return new BoletoInfo(

@@ -24,37 +24,44 @@ public enum ApiErrorKind
 /// <summary>The one error type of this package (C-ERR-4). <see cref="Function"/> is the spec id, e.g. ibge.listStates.</summary>
 public sealed class BrasilInterfaceApiException : Exception
 {
-    /// <summary>Standard forms (CA1032): the kind is InvalidInput and the function is empty.</summary>
+    /// <summary>Standard forms (CA1032): the kind is InvalidInput, the function is empty and no rule is set.</summary>
     public BrasilInterfaceApiException()
-        : this(ApiErrorKind.InvalidInput, string.Empty, "invalid input")
+        : base("invalid input")
     {
+        Kind = ApiErrorKind.InvalidInput;
+        Function = string.Empty;
     }
 
-    /// <summary>A message, with kind InvalidInput and no function.</summary>
+    /// <summary>A message, with kind InvalidInput, no function and no rule.</summary>
     public BrasilInterfaceApiException(string message)
-        : this(ApiErrorKind.InvalidInput, string.Empty, message)
+        : base(message)
     {
+        Kind = ApiErrorKind.InvalidInput;
+        Function = string.Empty;
     }
 
-    /// <summary>A message and the exception it wraps, with kind InvalidInput and no function.</summary>
+    /// <summary>A message and the exception it wraps, with kind InvalidInput, no function and no rule.</summary>
     public BrasilInterfaceApiException(string message, Exception innerException)
-        : this(ApiErrorKind.InvalidInput, string.Empty, message, null, innerException)
+        : base(message, innerException)
     {
+        Kind = ApiErrorKind.InvalidInput;
+        Function = string.Empty;
     }
 
-    /// <summary>The full form: the kind, the spec id of the function, the message, the wait of a 429, the exception it wraps, and the field of an invalid_argument.</summary>
-    public BrasilInterfaceApiException(ApiErrorKind kind, string function, string message, TimeSpan? retryAfter = null, Exception? inner = null, string? field = null)
+    /// <summary>The full form: the kind, the spec id of the function, the rule id that failed, the message, the wait of a 429, the exception it wraps, and the field of an invalid_argument.</summary>
+    public BrasilInterfaceApiException(ApiErrorKind kind, string function, string rule, string message, TimeSpan? retryAfter = null, Exception? inner = null, string? field = null)
         : base(message, inner)
     {
         Kind = kind;
         Function = function;
+        Rule = rule;
         RetryAfter = retryAfter;
         Field = field;
     }
 
-    /// <summary>The error for a bad argument or option, checked before any request. The field is always named (C-ERR-3).</summary>
-    internal static BrasilInterfaceApiException BadArgument(string function, string field, string message) =>
-        new(ApiErrorKind.InvalidArgument, function, $"{function}: {message}", field: field);
+    /// <summary>The error for a bad argument or option, checked before any request. The field and the rule are always named (C-ERR-3).</summary>
+    internal static BrasilInterfaceApiException BadArgument(string function, string field, string rule, string message) =>
+        new(ApiErrorKind.InvalidArgument, function, rule, $"{function}: {message}", field: field);
 
     /// <summary>The kind of the error.</summary>
     public ApiErrorKind Kind { get; }
@@ -68,6 +75,6 @@ public sealed class BrasilInterfaceApiException : Exception
     /// <summary>The argument, option or record field that is wrong, or null when the error does not say.</summary>
     public string? Field { get; }
 
-    /// <summary>The rule id that failed. No rule fills it yet, so it is always null (C-ERR-3).</summary>
+    /// <summary>The rule id that failed, e.g. bcbSgs.R7, or the convention id of an option or network error. Null only for the standard forms.</summary>
     public string? Rule { get; }
 }

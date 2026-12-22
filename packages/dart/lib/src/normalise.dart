@@ -8,6 +8,7 @@ final class Shape {
     required this.separators,
     required this.upper,
     required this.pattern,
+    required this.rule,
   });
 
   /// Characters removed anywhere in the value (C-NORM-3).
@@ -19,6 +20,9 @@ final class Shape {
   /// The canonical form, checked after folding. Uses `[0-9]` for digits
   /// (C-NORM-4).
   final RegExp pattern;
+
+  /// The spec rule a wrong shape fails (C-ERR-3).
+  final String rule;
 }
 
 const int _maxCodePoints = 256; // C-NORM-8
@@ -98,6 +102,7 @@ String canonicalOrThrow(String fn, String value, Shape shape) {
       ErrorKind.invalidInput,
       fn,
       '$fn: value has the wrong shape',
+      rule: shape.rule,
     );
   }
   return s;

@@ -39,6 +39,7 @@ class Shape:
 
     separators: str
     pattern: re.Pattern[str]
+    rule: str
     upper: bool = False
 
 
@@ -76,5 +77,10 @@ def canonical_or_raise(fn: str, value: object, shape: Shape) -> str:
     """Return `canonical`, or raise invalid_input naming `fn`."""
     s = canonical(value, shape)
     if s is None:
-        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, f"{fn}: value has the wrong shape")
+        raise BrasilInterfaceError(
+            ErrorKind.INVALID_INPUT,
+            fn,
+            f"{fn}: value has the wrong shape",
+            rule=shape.rule,
+        )
     return s

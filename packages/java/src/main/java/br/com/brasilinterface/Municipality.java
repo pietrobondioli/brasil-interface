@@ -8,7 +8,7 @@ import org.jspecify.annotations.Nullable;
 /** Brazilian municipalities by IBGE code, name and UF (municipality.R1 to R8). */
 public final class Municipality {
   private static final Normalise.Shape CODE =
-      new Normalise.Shape("", false, Pattern.compile("[0-9]{7}"));
+      new Normalise.Shape("", false, Pattern.compile("[0-9]{7}"), "municipality.R1");
   // The accented letters that fold, and the base letter of each (C-NORM-10).
   private static final String ACCENTED = "áàâãäÁÀÂÃÄçÇéêÉÊíÍóôõÓÔÕúüÚÜ";
   private static final String PLAIN = "aaaaaaaaaa" + "cc" + "eeee" + "ii" + "oooooo" + "uuuu";

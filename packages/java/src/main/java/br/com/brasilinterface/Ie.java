@@ -6,7 +6,7 @@ import org.jspecify.annotations.Nullable;
 /** Inscricao Estadual, the state tax number. Only SP has rules (ie.R1 to ie.R8). */
 public final class Ie {
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape(".-/ ", true, Pattern.compile("P?[0-9]{12}"));
+      new Normalise.Shape(".-/ ", true, Pattern.compile("P?[0-9]{12}"), "ie.R2");
   private static final int COMMERCIAL_LENGTH = 12;
   private static final String COMMERCIAL_MASK = "ddd.ddd.ddd.ddd";
   private static final String RURAL_MASK = "d-dddddddd.d/ddd";
@@ -76,7 +76,8 @@ public final class Ie {
    */
   private static void requireSupported(String fn, @Nullable String uf) {
     if (!"SP".equals(Uf.of(fn, uf))) {
-      throw new BrasilInterfaceException(ErrorKind.UNSUPPORTED, fn, fn + ": only SP has rules");
+      throw new BrasilInterfaceException(
+          ErrorKind.UNSUPPORTED, fn, "ie.R1", fn + ": only SP has rules");
     }
   }
 

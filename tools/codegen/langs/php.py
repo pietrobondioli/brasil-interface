@@ -96,9 +96,12 @@ def call(p: Package, d: model.Domain, f: model.Function) -> str:
     args: list[str] = []
     for i, param in enumerate(f.params):
         record = model.record_name(param["type"])
-        args.append(
-            f"$args[{i}]" if record is None else f"self::{names.camel(record)}('{f.id}', '{param['name']}', $args[{i}])"
-        )
+        if record is not None:
+            args.append(f"self::{names.camel(record)}('{f.id}', '{param['name']}', $args[{i}])")
+        elif param["type"] in TEXT_TYPES:
+            args.append(f"self::argText('{f.id}', '{param['name']}', $args[{i}])")
+        else:
+            args.append(f"$args[{i}]")
     args += [option(p, f.id, o) for o in f.options]
     return f"{cls(d)}::{f.op}({', '.join(args)})"
 
@@ -116,7 +119,7 @@ def helper_lines(p: Package, name: str) -> list[str]:
         "            return $value;",
         "        }",
         "",
-        f'        throw \\{p.ns}\\{p.error}::badArgument($fn, $name, "{{$name}} {want}");',
+        f'        throw \\{p.ns}\\{p.error}::badArgument($fn, $name, "C-OPT-2", "{{$name}} {want}");',
         "    }",
         "",
     ]
@@ -139,13 +142,13 @@ def record_lines(p: Package, d: model.Domain, record: str) -> list[str]:
         f"    private static function {names.camel(record)}(string $fn, string $arg, mixed $json): \\{p.ns}\\{record}",
         "    {",
         "        if (!$json instanceof \\stdClass) {",
-        f'            throw \\{p.ns}\\{p.error}::badArgument($fn, $arg, "{{$arg}} must be an object");',
+        f'            throw \\{p.ns}\\{p.error}::badArgument($fn, $arg, "C-OPT-1", "{{$arg}} must be an object");',
         "        }",
         "        $given = get_object_vars($json);",
         f"        $unknown = array_diff_key($given, array_flip({lit(sorted(d.types[record]))}));",
         "        if ($unknown !== []) {",
         "            $key = (string) array_key_first($unknown);",
-        f'            throw \\{p.ns}\\{p.error}::badArgument($fn, $key, "unknown field {{$key}}");',
+        f'            throw \\{p.ns}\\{p.error}::badArgument($fn, $key, "C-OPT-1", "unknown field {{$key}}");',
         "        }",
         "",
         f"        return new \\{p.ns}\\{record}(",
@@ -156,10 +159,27 @@ def record_lines(p: Package, d: model.Domain, record: str) -> list[str]:
     ]
 
 
+# The Registry helper that types a text argument as a string (C-NORM-1): another type is a TypeError.
+ARG_TEXT = [
+    "    /** A text argument, which the function takes as a string (C-NORM-1). Another type is a TypeError. */",
+    "    private static function argText(string $fn, string $name, mixed $value): string",
+    "    {",
+    "        if (\\is_string($value)) {",
+    "            return $value;",
+    "        }",
+    "",
+    '        throw new \\TypeError("{$fn}: {$name} must be a string");',
+    "    }",
+    "",
+]
+
+
 def helpers(p: Package, domains: list[model.Domain]) -> list[str]:
     """Return the Registry functions that the arguments and options of these domains use."""
     used = {helper(o) for d in domains for f in d.functions for o in f.options}
     out: list[str] = []
+    if any(x["type"] in TEXT_TYPES for d in domains for f in d.functions for x in f.params):
+        out += ARG_TEXT
     for d in domains:
         for record in model.records_in(d, [x["type"] for f in d.functions for x in f.params]):
             used |= {field_helper(t) for t in d.types[record].values()}
@@ -220,17 +240,24 @@ def registry(p: Package, domains: list[model.Domain]) -> str:
     )
 
 
+# Spec types PHP takes as `string` (C-NORM-1, C-NORM-9): identifiers, dates, UFs and decimal strings.
+TEXT_TYPES = frozenset({"string", "date", "uf", "decimal"})
+
+
 def pin_var(d: model.Domain, f: model.Function) -> str:
     """Return the PHP variable that holds the pinned closure of one function."""
     return f"{d.id}{names.pascal(f.op)}"
 
 
 def pin(p: Package, d: model.Domain, f: model.Function) -> list[str]:
-    """Return the typed assignment that pins one public signature. Every argument but a record is mixed (C-NORM-1)."""
+    """Return the typed assignment that pins one public signature. Text is string (C-NORM-1); an integer is mixed."""
     params: list[str] = []
     for param in f.params:
         record = model.record_name(param["type"])
-        params.append("mixed" if record is None else f"\\{p.ns}\\{record}")
+        if record is not None:
+            params.append(f"\\{p.ns}\\{record}")
+        else:
+            params.append("string" if param["type"] in TEXT_TYPES else "mixed")
     for o in f.options:
         typ = f"\\{p.ns}\\{names.pascal(o.name)}" if o.enum_values else HELPERS[helper(o)][0]
         params.append(f"{typ}=")

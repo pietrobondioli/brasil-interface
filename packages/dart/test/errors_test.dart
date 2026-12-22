@@ -7,6 +7,7 @@ void main() {
       cpf.ErrorKind.outOfRange,
       'cpf.parse',
       'too far',
+      rule: 'cpf.R1',
     );
     expect(
       error.toString(),

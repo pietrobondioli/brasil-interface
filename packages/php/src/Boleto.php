@@ -31,15 +31,15 @@ final class Boleto
      *
      * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
      */
-    public static function parse(mixed $value): string
+    public static function parse(string $value): string
     {
-        return Normalise::canonicalOrThrow('boleto.parse', $value, self::SEPARATORS, self::BARCODE);
+        return Normalise::canonicalOrThrow('boleto.parse', $value, self::SEPARATORS, self::BARCODE, 'boleto.R15');
     }
 
     /**
      * Whether the value is a boleto barcode or payment line whose check digits match.
      */
-    public static function isValid(mixed $value): bool
+    public static function isValid(string $value): bool
     {
         $reading = self::read($value);
 
@@ -55,23 +55,23 @@ final class Boleto
      * @throws BrasilInterfaceException unsupported when the fields belong to bank 988, which is on hold
      * @throws BrasilInterfaceException invalid_argument when `asOf` is not an ISO date or puts the due date outside years 0001 to 9999
      */
-    public static function getInfo(mixed $value, ?string $asOf = null): BoletoInfo
+    public static function getInfo(string $value, ?string $asOf = null): BoletoInfo
     {
         $from = self::windowStart($asOf);
         $reading = self::read($value);
         if ($reading === null) {
-            throw self::fail(ErrorKind::InvalidInput, 'value is not a barcode or a payment line');
+            throw self::fail(ErrorKind::InvalidInput, 'boleto.R14', 'value is not a barcode or a payment line');
         }
         [$barcode, $digitsOk] = $reading;
         if (!$digitsOk) {
-            throw self::fail(ErrorKind::InvalidCheckDigit, 'check digits do not match');
+            throw self::fail(ErrorKind::InvalidCheckDigit, 'boleto.R14', 'check digits do not match');
         }
         if (\str_starts_with($barcode, '8')) {
             return self::slipInfo($barcode);
         }
         $bankCode = \substr($barcode, 0, 3);
         if ($bankCode === '988') {
-            throw self::fail(ErrorKind::Unsupported, 'the fields of bank 988 are on hold');
+            throw self::fail(ErrorKind::Unsupported, 'boleto.R17', 'the fields of bank 988 are on hold');
         }
 
         return new BoletoInfo(
@@ -93,7 +93,7 @@ final class Boleto
      *
      * @return array{string, bool}|null
      */
-    private static function read(mixed $value): ?array
+    private static function read(string $value): ?array
     {
         $s = Normalise::canonical($value, self::SEPARATORS, self::SHAPE);
         if ($s === null) {
@@ -211,7 +211,7 @@ final class Boleto
         }
         $day = Isodate::parseDay($asOf);
         if ($day === null) {
-            throw BrasilInterfaceException::badArgument('boleto.getInfo', 'asOf', 'asOf is not an ISO date');
+            throw BrasilInterfaceException::badArgument('boleto.getInfo', 'asOf', 'boleto.R23', 'asOf is not an ISO date');
         }
 
         return $day - \intdiv(self::CYCLE, 2) + 1;
@@ -224,12 +224,12 @@ final class Boleto
             return null;
         }
         if ($factor < 1000) {
-            throw self::fail(ErrorKind::InvalidInput, 'the due-date factor is not 0000 or 1000 to 9999');
+            throw self::fail(ErrorKind::InvalidInput, 'boleto.R20', 'the due-date factor is not 0000 or 1000 to 9999');
         }
         $first = $from - Isodate::fromCivil(1997, 10, 7); // factor 0 (R13)
         $day = $from + ((($factor - $first) % self::CYCLE) + self::CYCLE) % self::CYCLE;
         if (!Isodate::inRange($day)) {
-            throw BrasilInterfaceException::badArgument('boleto.getInfo', 'asOf', 'asOf puts the due date outside years 0001 to 9999');
+            throw BrasilInterfaceException::badArgument('boleto.getInfo', 'asOf', 'boleto.R19', 'asOf puts the due date outside years 0001 to 9999');
         }
 
         return Isodate::toIso($day);
@@ -258,8 +258,8 @@ final class Boleto
         );
     }
 
-    private static function fail(ErrorKind $kind, string $message): BrasilInterfaceException
+    private static function fail(ErrorKind $kind, string $rule, string $message): BrasilInterfaceException
     {
-        return new BrasilInterfaceException($kind, 'boleto.getInfo', "boleto.getInfo: {$message}");
+        return new BrasilInterfaceException($kind, 'boleto.getInfo', "boleto.getInfo: {$message}", rule: $rule);
     }
 }

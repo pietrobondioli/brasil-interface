@@ -24,7 +24,7 @@ final class VoterId
     /**
      * Whether the value is a voter ID with its check digits right. `mode` picks the strict or permissive rule (C-MODE-1).
      */
-    public static function isValid(mixed $value, Mode $mode = Mode::Permissive): bool
+    public static function isValid(string $value, Mode $mode = Mode::Permissive): bool
     {
         $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN);
 
@@ -36,9 +36,9 @@ final class VoterId
      *
      * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
      */
-    public static function parse(mixed $value): string
+    public static function parse(string $value): string
     {
-        return Normalise::canonicalOrThrow('voterId.parse', $value, self::SEPARATORS, self::PATTERN);
+        return Normalise::canonicalOrThrow('voterId.parse', $value, self::SEPARATORS, self::PATTERN, 'voterId.R1');
     }
 
     /**
@@ -60,15 +60,16 @@ final class VoterId
      * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
      * @throws BrasilInterfaceException invalid_check_digit when the check digits do not match
      */
-    public static function getInfo(mixed $value): VoterIdInfo
+    public static function getInfo(string $value): VoterIdInfo
     {
-        $s = Normalise::canonicalOrThrow('voterId.getInfo', $value, self::SEPARATORS, self::PATTERN);
+        $s = Normalise::canonicalOrThrow('voterId.getInfo', $value, self::SEPARATORS, self::PATTERN, 'voterId.R1');
         $uf = VoterIdData::UF_CODES[self::ufCode($s)] ?? null;
         if ($uf === null) {
             throw new BrasilInterfaceException(
                 ErrorKind::InvalidInput,
                 'voterId.getInfo',
                 'voterId.getInfo: UF code outside 01-28',
+                rule: 'voterId.R4',
             );
         }
         if (!self::checkDigitsOk($s, Mode::Permissive)) {
@@ -76,6 +77,7 @@ final class VoterId
                 ErrorKind::InvalidCheckDigit,
                 'voterId.getInfo',
                 'voterId.getInfo: check digits do not match',
+                rule: 'voterId.R8',
             );
         }
 

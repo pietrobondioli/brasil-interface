@@ -9,13 +9,13 @@ namespace BrasilInterface;
 public sealed record PixCodeInput
 {
     /// <summary>The Pix key, as registered.</summary>
-    public string? PixKey { get; init; }
+    public required string PixKey { get; init; }
 
     /// <summary>The payee name.</summary>
-    public string? MerchantName { get; init; }
+    public required string MerchantName { get; init; }
 
     /// <summary>The payee city.</summary>
-    public string? MerchantCity { get; init; }
+    public required string MerchantCity { get; init; }
 
     /// <summary>The amount as text with a dot before the cents; null for no amount.</summary>
     public string? Amount { get; init; }
@@ -199,7 +199,7 @@ public static class PixCode
 
     /// <summary>The field of build is wrong (R34).</summary>
     private static BrasilInterfaceException BadField(string field) =>
-        BrasilInterfaceException.BadArgument("pixCode.build", field, $"bad {field}");
+        BrasilInterfaceException.BadArgument("pixCode.build", field, "pixCode.R34", $"bad {field}");
 
     /// <summary>True when the value is a valid static Pix code with its CRC right.</summary>
     public static bool IsValid(string? value) => Read(value)?.CrcOk == true;
@@ -208,10 +208,10 @@ public static class PixCode
     public static PixCodeInfo GetInfo(string? value)
     {
         const string fn = "pixCode.getInfo";
-        Reading reading = Read(value) ?? throw new BrasilInterfaceException(ErrorKind.InvalidInput, fn, $"{fn}: value is not a Pix code");
+        Reading reading = Read(value) ?? throw new BrasilInterfaceException(ErrorKind.InvalidInput, fn, "pixCode.R3", $"{fn}: value is not a Pix code");
         if (!reading.CrcOk)
         {
-            throw new BrasilInterfaceException(ErrorKind.InvalidCheckDigit, fn, $"{fn}: the CRC does not match");
+            throw new BrasilInterfaceException(ErrorKind.InvalidCheckDigit, fn, "pixCode.R30", $"{fn}: the CRC does not match");
         }
 
         return reading.Info;
@@ -236,7 +236,7 @@ public static class PixCode
             }
         }
 
-        string pix = Tlv("00", Gui) + Tlv("01", fields.PixKey!) + (fields.Description is null ? "" : Tlv("02", fields.Description));
+        string pix = Tlv("00", Gui) + Tlv("01", fields.PixKey) + (fields.Description is null ? "" : Tlv("02", fields.Description));
         if (pix.Length > MaxTemplate)
         {
             throw BadField("description");

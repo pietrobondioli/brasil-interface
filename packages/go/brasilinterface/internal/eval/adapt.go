@@ -49,7 +49,7 @@ func argRecord[T any](a []any, i int) (T, error) {
 	dec.DisallowUnknownFields()
 	if err := dec.Decode(&v); err != nil {
 		if key, ok := unknownField(err); ok {
-			return v, invalidArgError{field: key, message: "unknown field"}
+			return v, invalidArgError{field: key, rule: ruleUnknownOption, message: "unknown field"}
 		}
 		return v, fmt.Errorf("argument: %w", err)
 	}
@@ -76,7 +76,7 @@ func boolOpts[T any](o map[string]any, key string, with func(bool) T) ([]T, erro
 	}
 	b, ok := v.(bool)
 	if !ok {
-		return nil, invalidArgError{field: key, message: "option is not a bool"}
+		return nil, invalidArgError{field: key, rule: ruleOptionValue, message: "option is not a bool"}
 	}
 	return []T{with(b)}, nil
 }
@@ -89,7 +89,7 @@ func stringOpts[T any](o map[string]any, key string, with func(string) T) ([]T, 
 	}
 	s, ok := v.(string)
 	if !ok {
-		return nil, invalidArgError{field: key, message: "option is not a string"}
+		return nil, invalidArgError{field: key, rule: ruleOptionValue, message: "option is not a string"}
 	}
 	return []T{with(s)}, nil
 }
@@ -103,7 +103,7 @@ func enumOpts[E comparable, T any](o map[string]any, key string, values map[stri
 	}
 	s, ok := v.(string)
 	if !ok {
-		return nil, invalidArgError{field: key, message: "option is not a string"}
+		return nil, invalidArgError{field: key, rule: ruleOptionValue, message: "option is not a string"}
 	}
 	e, ok := values[s]
 	if !ok {

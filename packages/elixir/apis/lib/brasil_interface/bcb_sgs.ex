@@ -24,7 +24,7 @@ defmodule BrasilInterface.BcbSgs do
   @max_safe 9_007_199_254_740_991
 
   @doc "The points of series `code` from `start_date` to `end_date`, both included, in date order."
-  @spec get_series(term(), term(), term(), [BrasilInterface.Apis.option()]) ::
+  @spec get_series(term(), String.t(), String.t(), [BrasilInterface.Apis.option()]) ::
           {:ok, [SeriesPoint.t()]} | {:error, Error.t()}
   def get_series(code, start_date, end_date, opts \\ []) do
     fun = "bcbSgs.getSeries"
@@ -65,7 +65,9 @@ defmodule BrasilInterface.BcbSgs do
   defp sorted_points({:error, _error} = error), do: error
 
   @doc "Like `get_series/4`, raising on error."
-  @spec get_series!(term(), term(), term(), [BrasilInterface.Apis.option()]) :: [SeriesPoint.t()]
+  @spec get_series!(term(), String.t(), String.t(), [BrasilInterface.Apis.option()]) :: [
+          SeriesPoint.t()
+        ]
   def get_series!(code, start_date, end_date, opts \\ []) do
     code
     |> get_series(start_date, end_date, opts)
@@ -75,13 +77,15 @@ defmodule BrasilInterface.BcbSgs do
   defp check_code(fun, code) do
     if is_integer(code) and code >= 1 and code <= @max_safe,
       do: :ok,
-      else: {:error, Error.bad_argument(fun, "code", "#{fun}: code must be 1 or more")}
+      else:
+        {:error, Error.bad_argument(fun, "code", "bcbSgs.R1", "#{fun}: code must be 1 or more")}
   end
 
   defp date_of(fun, value) do
     case IsoDate.parse_day(value) do
       nil ->
-        {:error, Error.new(:invalid_input, fun, "#{fun}: not an ISO date: #{inspect(value)}")}
+        {:error,
+         Error.new(:invalid_input, fun, "#{fun}: not an ISO date: #{inspect(value)}", "bcbSgs.R2")}
 
       day ->
         {:ok, day}
@@ -90,7 +94,9 @@ defmodule BrasilInterface.BcbSgs do
 
   defp check_order(fun, start, finish) do
     if start > finish,
-      do: {:error, Error.bad_argument(fun, "startDate", "#{fun}: startDate is after endDate")},
+      do:
+        {:error,
+         Error.bad_argument(fun, "startDate", "bcbSgs.R2", "#{fun}: startDate is after endDate")},
       else: :ok
   end
 
@@ -123,9 +129,14 @@ defmodule BrasilInterface.BcbSgs do
       body = Http.json(reply.text)
 
       cond do
-        reply.status == 404 and no_points?(body) -> {:ok, []}
-        reply.status == 404 -> {:error, Error.new(:not_found, fun, "#{fun}: HTTP 404")}
-        true -> shaped_points(fun, body)
+        reply.status == 404 and no_points?(body) ->
+          {:ok, []}
+
+        reply.status == 404 ->
+          {:error, Error.new(:not_found, fun, "#{fun}: HTTP 404", "bcbSgs.R7")}
+
+        true ->
+          shaped_points(fun, body)
       end
     end
   end

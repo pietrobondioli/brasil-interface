@@ -34,7 +34,7 @@ class BrasilInterfaceApiException implements Exception {
     this.kind,
     this.function,
     this.message, {
-    this.rule,
+    required this.rule,
     this.field,
     this.retryAfter,
   });
@@ -49,8 +49,8 @@ class BrasilInterfaceApiException implements Exception {
   /// English text for developers. Not tested.
   final String message;
 
-  /// The id of the spec rule that failed, or null when the error does not say.
-  final String? rule;
+  /// The id of the spec rule that failed (C-ERR-3).
+  final String rule;
 
   /// On `invalidArgument`, the spec name of the argument, option or record
   /// field that is wrong (C-ERR-3).
@@ -69,10 +69,12 @@ class BrasilInterfaceApiException implements Exception {
 BrasilInterfaceApiException badArgument(
   String fn,
   String field,
+  String rule,
   String message,
 ) => BrasilInterfaceApiException(
   ErrorKind.invalidArgument,
   fn,
   '$fn: $message',
+  rule: rule,
   field: field,
 );

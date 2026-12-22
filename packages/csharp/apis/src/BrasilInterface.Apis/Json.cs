@@ -44,5 +44,5 @@ internal sealed class Item
 
     /// <summary>A reply body outside the shape the rules give.</summary>
     internal static BrasilInterfaceApiException Mismatch(string fn) =>
-        new(ApiErrorKind.Upstream, fn, $"{fn}: the reply has an unknown shape");
+        new(ApiErrorKind.Upstream, fn, "C-ERR-2", $"{fn}: the reply has an unknown shape");
 }

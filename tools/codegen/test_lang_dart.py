@@ -264,7 +264,7 @@ def test_record_helper_checks_each_key_and_keeps_a_short_helper_on_one_line() ->
         "  const keys = ['uf'];",
         "  for (final key in r.keys) {",
         "    if (!keys.contains(key)) {",
-        "      throw badArgument(fn, key, 'unknown field $key');",
+        "      throw badArgument(fn, key, 'C-OPT-1', 'unknown field $key');",
         "    }",
         "  }",
         "  return demo.Info(uf: r['uf'] as String?);",

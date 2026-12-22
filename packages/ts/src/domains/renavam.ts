@@ -1,8 +1,12 @@
 import { DIGITS, randomChars, valueAt, weightedSum } from "../digits.js";
 import { canonical, type Shape } from "../normalise.js";
-import { rejectExtra } from "../options.js";
 
-const SHAPE: Shape = { separators: " ", upper: false, pattern: /^[0-9]{9}(?:[0-9]{2})?$/u };
+const SHAPE: Shape = {
+  separators: " ",
+  upper: false,
+  pattern: /^[0-9]{9}(?:[0-9]{2})?$/u,
+  rule: "renavam.R1",
+};
 const W = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
 
 /** Check digit of the 10 base digits (R6): (s * 10) mod 11, with 10 giving 0. */
@@ -21,9 +25,7 @@ function padded(value: unknown): string | undefined {
  * Tells whether the value is a valid RENAVAM: 9 or 11 digits, with the check digit right.
  * A 9-digit value is padded with `00` on the left first. Never throws because of the value.
  */
-export function isValid(value: string): boolean;
-export function isValid(value: string, extra?: unknown): boolean {
-  rejectExtra("renavam.isValid", extra);
+export function isValid(value: string): boolean {
   const s = padded(value);
   return s !== undefined && checkDigit(s.slice(0, 10)) === valueAt(s, 10);
 }

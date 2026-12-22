@@ -18,9 +18,9 @@ defmodule BrasilInterface.Options do
         {:ok,
          Map.new(schema, fn {key, {_type, default}} -> {key, Keyword.get(opts, key, default)} end)}
 
-      field ->
+      {field, rule} ->
         message = "#{function}: options must be known keys with valid values"
-        {:error, Error.bad_argument(function, field, message)}
+        {:error, Error.bad_argument(function, field, rule, message)}
     end
   end
 
@@ -32,18 +32,21 @@ defmodule BrasilInterface.Options do
     |> Error.unwrap!()
   end
 
-  # The field that is wrong in `opts`, or nil when it is a keyword list of known keys with valid
-  # values. Anything that is not a keyword list is `options` (a map, a string, an improper list).
+  # The field that is wrong in `opts` and its rule, or nil when it is a keyword list of known keys
+  # with valid values. Anything that is not a keyword list is `options` (a map, a string, an improper list).
   defp problem(opts, schema) do
     if Keyword.keyword?(opts),
       do: Enum.find_value(opts, &bad_pair(&1, schema)),
-      else: "options"
+      else: {"options", "C-OPT-1"}
   end
 
   defp bad_pair({key, value}, schema) do
     case Keyword.fetch(schema, key) do
-      {:ok, {type, default}} -> if valid?(value, type, default), do: nil, else: Wire.camel(key)
-      :error -> Atom.to_string(key)
+      {:ok, {type, default}} ->
+        if valid?(value, type, default), do: nil, else: {Wire.camel(key), "C-OPT-2"}
+
+      :error ->
+        {Atom.to_string(key), "C-OPT-1"}
     end
   end
 

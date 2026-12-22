@@ -37,7 +37,7 @@ final class Adapter {
             .collect(Collectors.toSet());
     for (Object key : json.keySet()) {
       if (!names.contains(key)) {
-        throw Boundary.invalid(fn, (String) key, "unknown field " + key);
+        throw Boundary.invalid(fn, (String) key, "C-OPT-1", "unknown field " + key);
       }
     }
     return json;
@@ -65,7 +65,7 @@ final class Adapter {
   /** A boolean option, or empty when the request leaves it out. A Java boolean is never null. */
   static Optional<Boolean> flag(String fn, Map<?, ?> options, String key) {
     if (options.containsKey(key) && options.get(key) == null) {
-      throw Boundary.invalid(fn, key, key + " must be true or false");
+      throw Boundary.invalid(fn, key, "C-OPT-2", key + " must be true or false");
     }
     return option(fn, options, key, Boolean.class);
   }
@@ -89,7 +89,7 @@ final class Adapter {
   private static <T> Optional<T> option(String fn, Map<?, ?> options, String key, Class<T> type) {
     Object value = options.get(key);
     if (value != null && !type.isInstance(value)) {
-      throw Boundary.invalid(fn, key, key + " has the wrong type");
+      throw Boundary.invalid(fn, key, "C-OPT-2", key + " has the wrong type");
     }
     return Optional.ofNullable(value).map(type::cast);
   }

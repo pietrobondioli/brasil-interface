@@ -226,7 +226,7 @@ def test_run_fails_a_library_whose_error_lacks_the_fields(
     assert results["functions"] == {"cpf.format": "n/a", "cpf.parse": "fail"}
 
 
-ERROR: dict[str, JSON] = {"kind": "invalid_argument", "message": "bad", "rule": None, "field": "uf"}
+ERROR: dict[str, JSON] = {"kind": "invalid_argument", "message": "bad", "rule": "C-NORM-9", "field": "uf"}
 
 
 @pytest.mark.parametrize(
@@ -235,6 +235,7 @@ ERROR: dict[str, JSON] = {"kind": "invalid_argument", "message": "bad", "rule": 
         ({}, None),
         ({"rule": "date.R4"}, None),
         ({"rule": "C-NORM-9"}, None),
+        ({"rule": None}, "the error has no rule"),
         ({"kind": "invalid_input", "field": None}, None),
         ({"message": ""}, "the error has no message"),
         ({"message": None}, "the error has no message"),
@@ -250,7 +251,7 @@ def test_misshapen_names_what_an_error_lacks(change: dict[str, JSON], reason: st
 
 @pytest.mark.parametrize("missing", ["rule", "field"])
 def test_misshapen_reports_a_missing_rule_or_field(missing: str) -> None:
-    """Null is an answer for `rule`; leaving it out is not."""
+    """Every error names its rule and its field (C-ERR-3, C-ERR-4): leaving either out is a failure."""
     error = {k: v for k, v in ERROR.items() if k != missing}
     assert run.misshapen(error, {"uf"}) == "the error has no rule or no field"
 

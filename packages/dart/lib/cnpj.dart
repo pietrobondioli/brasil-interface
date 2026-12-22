@@ -12,6 +12,7 @@ export 'package:brasil_interface/src/errors.dart'
     show BrasilInterfaceException, ErrorKind;
 
 final Shape _shape = Shape(
+  rule: 'cnpj.R1',
   separators: ' ./-',
   upper: true,
   pattern: RegExp(r'^[0-9A-Z]{12}[0-9]{2}$'),

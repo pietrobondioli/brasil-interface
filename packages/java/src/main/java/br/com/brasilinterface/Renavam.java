@@ -8,7 +8,7 @@ import org.jspecify.annotations.Nullable;
 public final class Renavam {
   // A 9-digit historical code is padded to 11 (renavam.R3). Any other length is invalid (R4).
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape(" ", false, Pattern.compile("[0-9]{9}|[0-9]{11}"));
+      new Normalise.Shape(" ", false, Pattern.compile("[0-9]{9}|[0-9]{11}"), "renavam.R1");
   private static final int[] W = {3, 2, 9, 8, 7, 6, 5, 4, 3, 2};
 
   private Renavam() {}

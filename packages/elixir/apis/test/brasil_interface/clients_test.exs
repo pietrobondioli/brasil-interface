@@ -71,13 +71,13 @@ defmodule BrasilInterface.Apis.ClientsTest do
 
   test "unwrap! gives the value of a success and raises the error of a failure" do
     assert Error.unwrap!({:ok, 1}) == 1
-    error = Error.new(:upstream, "f", "f: broken", retry_after: 3)
+    error = Error.new(:upstream, "f", "f: broken", "C-ERR-2", retry_after: 3)
     assert error.retry_after == 3
     assert_raise Error, fn -> Error.unwrap!({:error, error}) end
   end
 
   test "an error with no retry_after has none" do
-    assert Error.new(:timeout, "f", "f: timeout").retry_after == nil
+    assert Error.new(:timeout, "f", "f: timeout", "C-ERR-2").retry_after == nil
   end
 
   test "the list of a date range that starts after it ends is invalid_argument" do

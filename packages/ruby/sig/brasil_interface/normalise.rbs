@@ -4,8 +4,9 @@ module BrasilInterface
       attr_reader separators: String
       attr_reader pattern: Regexp
       attr_reader upper: bool
+      attr_reader rule: String
 
-      def self.new: (separators: String, pattern: Regexp, upper: bool) -> instance
+      def self.new: (separators: String, pattern: Regexp, upper: bool, rule: String) -> instance
     end
 
     MAX_CODE_POINTS: Integer

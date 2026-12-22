@@ -47,5 +47,5 @@ def uf_of(fn: str, value: object) -> str:
     code = bounded(value) or ""
     uf = code.upper()
     if TWO_LETTERS.fullmatch(code) is None or uf not in UFS:
-        raise bad_argument(fn, "uf", "uf is not one of the 27 codes")
+        raise bad_argument(fn, "uf", "C-NORM-9", "uf is not one of the 27 codes")
     return uf

@@ -21,7 +21,7 @@ export function ufOf(fn: string, value: unknown): string {
   const code = trimmed(value);
   const uf = code.toUpperCase();
   if (!(TWO_LETTERS.test(code) && UFS.has(uf))) {
-    throw badArgument(fn, "uf", "uf is not one of the 27 codes");
+    throw badArgument(fn, "uf", "C-NORM-9", "uf is not one of the 27 codes");
   }
   return uf;
 }
@@ -30,7 +30,7 @@ export function ufOf(fn: string, value: unknown): string {
 export function codeOf(fn: string, value: unknown): string {
   const code = trimmed(value);
   if (!SEVEN_DIGITS.test(code)) {
-    throw badArgument(fn, "code", "code is not 7 digits");
+    throw badArgument(fn, "code", "ibge.R2", "code is not 7 digits");
   }
   return code;
 }

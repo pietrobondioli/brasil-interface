@@ -21,7 +21,6 @@ final class CpfTest extends TestCase
     public function testRejectsAllSameDigitsAndNonStrings(): void
     {
         self::assertFalse(Cpf::isValid('11111111111'));
-        self::assertFalse(Cpf::isValid(52998224725));
     }
 
     public function testFormatObfuscates(): void
@@ -61,6 +60,16 @@ final class CpfTest extends TestCase
             self::fail('expected invalid_check_digit');
         } catch (BrasilInterfaceException $e) {
             self::assertSame(ErrorKind::InvalidCheckDigit, $e->kind);
+        }
+    }
+
+    public function testGetInfoNamesTheFirstCheckDigitThatIsWrong(): void
+    {
+        try {
+            Cpf::getInfo('52998224735');
+            self::fail('expected invalid_check_digit');
+        } catch (BrasilInterfaceException $e) {
+            self::assertSame('cpf.R3', $e->rule);
         }
     }
 

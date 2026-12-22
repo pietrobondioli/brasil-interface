@@ -24,7 +24,7 @@ final class Cpf
     /**
      * Whether the value is a CPF with both check digits right and not all one digit (cpf.R3 to R5).
      */
-    public static function isValid(mixed $value): bool
+    public static function isValid(string $value): bool
     {
         $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN);
 
@@ -37,9 +37,9 @@ final class Cpf
      * @param bool $obfuscate hide the digits that identify the holder
      * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
      */
-    public static function format(mixed $value, bool $obfuscate = false): string
+    public static function format(string $value, bool $obfuscate = false): string
     {
-        $s = Normalise::canonicalOrThrow('cpf.format', $value, self::SEPARATORS, self::PATTERN);
+        $s = Normalise::canonicalOrThrow('cpf.format', $value, self::SEPARATORS, self::PATTERN, 'cpf.R1');
         if ($obfuscate) {
             $s = '***' . \substr($s, 3, 6) . '**';
         }
@@ -52,9 +52,9 @@ final class Cpf
      *
      * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
      */
-    public static function parse(mixed $value): string
+    public static function parse(string $value): string
     {
-        return Normalise::canonicalOrThrow('cpf.parse', $value, self::SEPARATORS, self::PATTERN);
+        return Normalise::canonicalOrThrow('cpf.parse', $value, self::SEPARATORS, self::PATTERN, 'cpf.R1');
     }
 
     /**
@@ -77,17 +77,19 @@ final class Cpf
      * @throws BrasilInterfaceException invalid_input when the value has the wrong shape or all digits are the same
      * @throws BrasilInterfaceException invalid_check_digit when the check digits do not match
      */
-    public static function getInfo(mixed $value): CpfInfo
+    public static function getInfo(string $value): CpfInfo
     {
-        $s = Normalise::canonicalOrThrow('cpf.getInfo', $value, self::SEPARATORS, self::PATTERN);
+        $s = Normalise::canonicalOrThrow('cpf.getInfo', $value, self::SEPARATORS, self::PATTERN, 'cpf.R1');
         if (Digits::allSame($s)) {
-            throw new BrasilInterfaceException(ErrorKind::InvalidInput, 'cpf.getInfo', 'cpf.getInfo: all digits the same');
+            throw new BrasilInterfaceException(ErrorKind::InvalidInput, 'cpf.getInfo', 'cpf.getInfo: all digits the same', rule: 'cpf.R5');
         }
-        if (!self::checkDigitsOk($s)) {
+        $wrong = self::wrongDigitRule($s);
+        if ($wrong !== null) {
             throw new BrasilInterfaceException(
                 ErrorKind::InvalidCheckDigit,
                 'cpf.getInfo',
                 'cpf.getInfo: check digits do not match',
+                rule: $wrong,
             );
         }
 
@@ -100,12 +102,22 @@ final class Cpf
         return !Digits::allSame($s) && self::checkDigitsOk($s);
     }
 
+    /** The rule of the first check digit that is wrong (R3, R4), or null when both match. */
+    private static function wrongDigitRule(string $s): ?string
+    {
+        if (Digits::mod11(Digits::weightedSum($s, self::W1)) !== Digits::value($s, 9)) {
+            return 'cpf.R3';
+        }
+        if (Digits::mod11(Digits::weightedSum($s, self::W2)) !== Digits::value($s, 10)) {
+            return 'cpf.R4';
+        }
+
+        return null;
+    }
+
     private static function checkDigitsOk(string $s): bool
     {
-        $dv1 = Digits::mod11(Digits::weightedSum($s, self::W1));
-        $dv2 = Digits::mod11(Digits::weightedSum($s, self::W2));
-
-        return $dv1 === Digits::value($s, 9) && $dv2 === Digits::value($s, 10);
+        return self::wrongDigitRule($s) === null;
     }
 
     private static function build(): string

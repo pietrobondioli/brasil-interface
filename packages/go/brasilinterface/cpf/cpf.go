@@ -15,7 +15,7 @@ import (
 
 const mask = "ddd.ddd.ddd-dd"
 
-var shape = norm.Shape{Separators: " .-", Alphabet: check.Decimal, Lengths: []int{11}}
+var shape = &norm.Shape{Rule: "cpf.R1", Separators: " .-", Alphabet: check.Decimal, Lengths: []int{11}}
 
 var (
 	w1 = []int{10, 9, 8, 7, 6, 5, 4, 3, 2}
@@ -103,10 +103,14 @@ func GetInfo(v string) (Info, error) {
 		return Info{}, err
 	}
 	if check.AllSame(s) {
-		return Info{}, norm.Fail(brasilinterface.KindInvalidInput, "cpf.getInfo", "", "all digits are the same")
+		return Info{}, norm.Fail(
+			brasilinterface.KindInvalidInput, "cpf.getInfo", "", "cpf.R5", "all digits are the same",
+		)
 	}
 	if !checkDigits(s) {
-		return Info{}, norm.Fail(brasilinterface.KindInvalidCheckDigit, "cpf.getInfo", "", "check digits do not match")
+		return Info{}, norm.Fail(
+			brasilinterface.KindInvalidCheckDigit, "cpf.getInfo", "", wrongDigitRule(s), "check digits do not match",
+		)
 	}
 	region := s[8:9]
 	return Info{FiscalRegion: region, States: slices.Clone(regions[region])}, nil
@@ -121,6 +125,14 @@ func checkDigits(s string) bool {
 	dv1 := check.Mod11(check.WeightedSum(s, w1))
 	dv2 := check.Mod11(check.WeightedSum(s, w2))
 	return dv1 == check.Value(s[9]) && dv2 == check.Value(s[10])
+}
+
+// wrongDigitRule is the rule a wrong check digit breaks: cpf.R4 when DV1 is right, else cpf.R3.
+func wrongDigitRule(s string) string {
+	if check.Mod11(check.WeightedSum(s, w1)) == check.Value(s[9]) {
+		return "cpf.R4"
+	}
+	return "cpf.R3"
 }
 
 func build(r io.Reader) string {

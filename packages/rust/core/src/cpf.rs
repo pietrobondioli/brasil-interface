@@ -40,12 +40,21 @@ pub struct CpfInfo {
 }
 
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    normalise(function, value, &SEPARATORS, false, &LENGTHS)
+    normalise(function, value, &SEPARATORS, false, &LENGTHS, "cpf.R1")
 }
 
 /// DV1 over the first nine digits (`cpf.R3`). Weights stop at the shorter input.
 fn dv1(d: &[u32]) -> u32 {
     mod11_complement(weighted(d, &[10, 9, 8, 7, 6, 5, 4, 3, 2]))
+}
+
+/// The rule the wrong check digit breaks: `cpf.R4` when DV1 is right, else `cpf.R3`.
+fn wrong_digit_rule(d: &[u32]) -> &'static str {
+    if d.get(9).copied() == Some(dv1(d)) {
+        "cpf.R4"
+    } else {
+        "cpf.R3"
+    }
 }
 
 /// DV2 over the first ten digits, DV1 included (`cpf.R4`).
@@ -128,10 +137,10 @@ pub fn generate_with(options: GenerateOptions) -> String {
 pub fn get_info(value: &str) -> Result<CpfInfo, Error> {
     let d = digits(&canonical("cpf.getInfo", value)?);
     if all_same(&d) {
-        return Err(invalid_input("cpf.getInfo"));
+        return Err(invalid_input("cpf.getInfo", "cpf.R5"));
     }
     if !holds(&d) {
-        return Err(bad_check_digit("cpf.getInfo"));
+        return Err(bad_check_digit("cpf.getInfo", wrong_digit_rule(&d)));
     }
     let fiscal_region = d.get(8).map(u32::to_string).unwrap_or_default();
     let states = CPF_REGIONS
@@ -206,8 +215,21 @@ mod tests {
         assert_eq!(info.fiscal_region, "7");
         assert_eq!(info.states, Vec::<&str>::new());
         assert_eq!(get_info("123.456.789-09").unwrap().states, ["PR", "SC"]);
-        assert_eq!(get_info("11111111111"), Err(invalid_input("cpf.getInfo")));
-        assert_eq!(get_info("52998224726"), Err(bad_check_digit("cpf.getInfo")));
-        assert_eq!(get_info("5299822472"), Err(invalid_input("cpf.getInfo")));
+        assert_eq!(
+            get_info("11111111111"),
+            Err(invalid_input("cpf.getInfo", "cpf.R5"))
+        );
+        assert_eq!(
+            get_info("52998224726"),
+            Err(bad_check_digit("cpf.getInfo", "cpf.R4"))
+        );
+        assert_eq!(
+            get_info("52998224735"),
+            Err(bad_check_digit("cpf.getInfo", "cpf.R3"))
+        );
+        assert_eq!(
+            get_info("5299822472"),
+            Err(invalid_input("cpf.getInfo", "cpf.R1"))
+        );
     }
 }

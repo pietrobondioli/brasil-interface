@@ -4,7 +4,7 @@ using System.Text;
 namespace BrasilInterface;
 
 /// <summary>What normalisation keeps of one identifier, and the alphabet it must match (C-NORM-2..6).</summary>
-internal sealed record Shape(string Separators, bool Upper, string Alphabet, int[] Lengths);
+internal sealed record Shape(string Separators, bool Upper, string Alphabet, int[] Lengths, string Rule);
 
 internal static class Normalise
 {
@@ -39,11 +39,12 @@ internal static class Normalise
         return s.AsSpan().IndexOfAnyExcept(shape.Alphabet) < 0 ? s : null;
     }
 
-    /// <summary>The canonical form, or invalid_input naming the function.</summary>
-    internal static string Require(string function, string? canonical) =>
+    /// <summary>The canonical form, or invalid_input naming the function and the shape's rule.</summary>
+    internal static string Require(string function, string? canonical, Shape shape) =>
         canonical ?? throw new BrasilInterfaceException(
             ErrorKind.InvalidInput,
             function,
+            shape.Rule,
             $"{function}: value has the wrong shape");
 
     /// <summary>The value without its C-NORM-2 spaces, or null when it is null or over 256 code points (C-NORM-8).</summary>

@@ -24,7 +24,6 @@ final class BoletoTest extends TestCase
         self::assertTrue(Boleto::isValid(self::BANK));
         self::assertTrue(Boleto::isValid(self::BANK_LINE));
         self::assertFalse(Boleto::isValid(str_repeat('1', 44)));
-        self::assertFalse(Boleto::isValid(42));
     }
 
     public function testBankFieldsAreRead(): void
@@ -119,7 +118,6 @@ final class BoletoTest extends TestCase
         $this->expectKind(ErrorKind::InvalidInput, fn() => Boleto::getInfo('1234'));
         $this->expectKind(ErrorKind::InvalidInput, fn() => Boleto::getInfo('0019610000000012345000000123456789012345678'));
         self::assertFalse(Boleto::isValid('0019A100000000012345000000123456789012345678'));
-        self::assertFalse(Boleto::isValid(null));
     }
 
     /** The barcode with the digit at `$at` set to the one that makes it valid. */

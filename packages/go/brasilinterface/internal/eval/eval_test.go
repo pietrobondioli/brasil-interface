@@ -201,18 +201,18 @@ func mismatch(got map[string]any, c *specCase) string {
 	return ""
 }
 
-// errorShape is the C-ERR-3 check of an error object: a message, a rule and a field keys, the rule null (nothing
-// fills it yet), and a field for every invalid_argument.
+// errorShape is the C-ERR-3 check of an error object: a message, a rule and a field keys, the rule set, and a field
+// for every invalid_argument.
 func errorShape(e map[string]any) string {
 	msg, isMsg := e["message"].(string)
 	field, isField := e["field"].(string)
-	_, hasRule := e["rule"]
+	rule, isRule := e["rule"].(string)
 	_, hasField := e["field"]
 	switch {
 	case !isMsg || msg == "":
 		return "error has no message"
-	case !hasRule || e["rule"] != nil:
-		return "rule is not null or missing"
+	case !isRule || rule == "":
+		return "rule is not set"
 	case !hasField:
 		return "error has no field key"
 	case e["kind"] == invalidArgument && (!isField || field == ""):

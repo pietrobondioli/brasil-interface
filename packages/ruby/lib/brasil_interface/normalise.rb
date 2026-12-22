@@ -4,8 +4,8 @@ module BrasilInterface
   # Input normalisation shared by every domain (C-NORM-2 to C-NORM-9).
   module Normalise
     # One identifier's shape: the separators to drop, the pattern the result must match,
-    # and whether ASCII letters fold to upper case first.
-    Shape = Data.define(:separators, :pattern, :upper)
+    # whether ASCII letters fold to upper case first, and the rule a value of the wrong shape breaks.
+    Shape = Data.define(:separators, :pattern, :upper, :rule)
 
     MAX_CODE_POINTS = 256 # C-NORM-8
 
@@ -57,7 +57,7 @@ module BrasilInterface
 
     # Like canonical, but raise invalid_input naming `fn`.
     def canonical!(fn, value, shape)
-      canonical(value, shape) || raise(Error.new(:invalid_input, fn, "#{fn}: value has the wrong shape"))
+      canonical(value, shape) || raise(Error.new(:invalid_input, fn, shape.rule, "#{fn}: value has the wrong shape"))
     end
 
     # The canonical UF of a UF argument or option, or invalid_argument (C-NORM-9).
@@ -65,7 +65,7 @@ module BrasilInterface
       code = trim(value) || ""
       return code.upcase if TWO_LETTERS.match?(code) && UFS.include?(code.upcase)
 
-      raise Error.bad_argument(fn, "uf", "uf is not one of the 27 codes")
+      raise Error.bad_argument(fn, "uf", "C-NORM-9", "uf is not one of the 27 codes")
     end
   end
 end

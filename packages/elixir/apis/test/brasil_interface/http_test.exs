@@ -100,7 +100,7 @@ defmodule BrasilInterface.Apis.HttpTest do
     assert Http.shaped("f", fn -> 1 end) == {:ok, 1}
 
     assert {:error, %Error{kind: :upstream}} =
-             Http.shaped("f", fn -> raise Error.new(:upstream, "f", "f: shape") end)
+             Http.shaped("f", fn -> raise Error.new(:upstream, "f", "f: shape", "C-ERR-2") end)
   end
 
   test "json gives nil for text that is not JSON" do

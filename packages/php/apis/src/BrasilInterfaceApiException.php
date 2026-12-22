@@ -8,7 +8,7 @@ namespace BrasilInterface\Apis;
 final class BrasilInterfaceApiException extends \UnexpectedValueException
 {
     /**
-     * @param ?string $rule       the spec rule that failed; nothing fills it yet, so it is null (C-ERR-3)
+     * @param ?string $rule       the spec rule that failed (C-ERR-3)
      * @param ?string $field      on invalid_argument, the argument, option or record field that is wrong (C-ERR-3)
      * @param ?int    $retryAfter on rate_limited, the seconds the API asked to wait, when it said so
      */
@@ -23,9 +23,9 @@ final class BrasilInterfaceApiException extends \UnexpectedValueException
         parent::__construct($message);
     }
 
-    /** invalid_argument for a bad argument, option or record field. The field is required, so no call forgets it (C-ERR-3). */
-    public static function badArgument(string $function, string $field, string $message): self
+    /** invalid_argument for a bad argument, option or record field. The rule and the field are required, so no call forgets them (C-ERR-3, C-ERR-4). */
+    public static function badArgument(string $function, string $field, string $rule, string $message): self
     {
-        return new self(ApiErrorKind::InvalidArgument, $function, "{$function}: {$message}", field: $field);
+        return new self(ApiErrorKind::InvalidArgument, $function, "{$function}: {$message}", rule: $rule, field: $field);
     }
 }

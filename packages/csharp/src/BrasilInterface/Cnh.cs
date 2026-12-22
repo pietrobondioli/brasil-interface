@@ -3,7 +3,7 @@ namespace BrasilInterface;
 /// <summary>CNH: driver's licence number (11 digits, 2 check digits).</summary>
 public static class Cnh
 {
-    private static readonly Shape ShapeOf = new(" ", false, Digits.Decimal, [11]);
+    private static readonly Shape ShapeOf = new(" ", false, Digits.Decimal, [11], "cnh.R1");
     private static readonly int[] WDv1 = [9, 8, 7, 6, 5, 4, 3, 2, 1];
     private static readonly int[] WDv2 = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
@@ -30,7 +30,7 @@ public static class Cnh
 
     /// <summary>The CNH digits without the punctuation; raises invalid_argument for a value that is not one.</summary>
     public static string Parse(string? value) =>
-        Normalise.Require("cnh.parse", Normalise.Canonical(value, ShapeOf));
+        Normalise.Require("cnh.parse", Normalise.Canonical(value, ShapeOf), ShapeOf);
 
     /// <summary>Test data only: a generated CNH can belong to a real person.</summary>
     public static string Generate() => Generate(Digits.SystemRandom);

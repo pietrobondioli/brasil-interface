@@ -19,7 +19,7 @@ class ApisEvalTest < Minitest::Test
     response = run_line('{"fn":"ibge.listRegions","args":[],"options":{"mode":"strict"}}')
 
     assert_equal({"error" => {"kind" => "invalid_argument", "function" => "ibge.listRegions",
-                              "message" => "ibge.listRegions: unknown option mode", "rule" => nil, "field" => "mode"}}, response)
+                              "message" => "ibge.listRegions: unknown option mode", "rule" => "C-OPT-1", "field" => "mode"}}, response)
   end
 
   def test_options_that_are_not_an_object_are_invalid_argument_naming_options
@@ -58,9 +58,9 @@ class ApisEvalTest < Minitest::Test
   end
 
   def test_a_rate_limit_reply_carries_its_retry_after
-    error = BrasilInterface::ApiError.new(:rate_limited, "ibge.listRegions", "x", retry_after: 30)
+    error = BrasilInterface::ApiError.new(:rate_limited, "ibge.listRegions", "C-ERR-2", "x", retry_after: 30)
 
-    assert_equal({kind: "rate_limited", function: "ibge.listRegions", message: "x", rule: nil, field: nil,
+    assert_equal({kind: "rate_limited", function: "ibge.listRegions", message: "x", rule: "C-ERR-2", field: nil,
                   retryAfter: 30}, BrasilInterface::Apis::Eval.error_body(error))
   end
 end

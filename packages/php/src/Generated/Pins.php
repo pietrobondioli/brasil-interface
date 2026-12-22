@@ -25,79 +25,79 @@ final class Pins
     /** @return list<\Closure> */
     public static function check(): array
     {
-        /** @var \Closure(mixed): (bool) $boletoIsValid */
+        /** @var \Closure(string): (bool) $boletoIsValid */
         $boletoIsValid = Boleto::isValid(...);
-        /** @var \Closure(mixed): (string) $boletoParse */
+        /** @var \Closure(string): (string) $boletoParse */
         $boletoParse = Boleto::parse(...);
-        /** @var \Closure(mixed, ?string=): (\BrasilInterface\BoletoInfo) $boletoGetInfo */
+        /** @var \Closure(string, ?string=): (\BrasilInterface\BoletoInfo) $boletoGetInfo */
         $boletoGetInfo = Boleto::getInfo(...);
-        /** @var \Closure(mixed): (bool) $cnhIsValid */
+        /** @var \Closure(string): (bool) $cnhIsValid */
         $cnhIsValid = Cnh::isValid(...);
-        /** @var \Closure(mixed): (string) $cnhParse */
+        /** @var \Closure(string): (string) $cnhParse */
         $cnhParse = Cnh::parse(...);
         /** @var \Closure(): (string) $cnhGenerate */
         $cnhGenerate = Cnh::generate(...);
-        /** @var \Closure(mixed): (bool) $cnpjIsValid */
+        /** @var \Closure(string): (bool) $cnpjIsValid */
         $cnpjIsValid = Cnpj::isValid(...);
-        /** @var \Closure(mixed): (string) $cnpjFormat */
+        /** @var \Closure(string): (string) $cnpjFormat */
         $cnpjFormat = Cnpj::format(...);
-        /** @var \Closure(mixed): (string) $cnpjParse */
+        /** @var \Closure(string): (string) $cnpjParse */
         $cnpjParse = Cnpj::parse(...);
         /** @var \Closure(bool=): (string) $cnpjGenerate */
         $cnpjGenerate = Cnpj::generate(...);
-        /** @var \Closure(mixed): (bool) $cpfIsValid */
+        /** @var \Closure(string): (bool) $cpfIsValid */
         $cpfIsValid = Cpf::isValid(...);
-        /** @var \Closure(mixed, bool=): (string) $cpfFormat */
+        /** @var \Closure(string, bool=): (string) $cpfFormat */
         $cpfFormat = Cpf::format(...);
-        /** @var \Closure(mixed): (string) $cpfParse */
+        /** @var \Closure(string): (string) $cpfParse */
         $cpfParse = Cpf::parse(...);
         /** @var \Closure(bool=): (string) $cpfGenerate */
         $cpfGenerate = Cpf::generate(...);
-        /** @var \Closure(mixed): (\BrasilInterface\CpfInfo) $cpfGetInfo */
+        /** @var \Closure(string): (\BrasilInterface\CpfInfo) $cpfGetInfo */
         $cpfGetInfo = Cpf::getInfo(...);
-        /** @var \Closure(mixed): (string) $currencyFormat */
+        /** @var \Closure(string): (string) $currencyFormat */
         $currencyFormat = Currency::format(...);
-        /** @var \Closure(mixed, \BrasilInterface\Fourteen=): (string) $currencyConvertToWords */
+        /** @var \Closure(string, \BrasilInterface\Fourteen=): (string) $currencyConvertToWords */
         $currencyConvertToWords = Currency::convertToWords(...);
-        /** @var \Closure(mixed, ?string=): (bool) $dateIsHoliday */
+        /** @var \Closure(string, ?string=): (bool) $dateIsHoliday */
         $dateIsHoliday = Date::isHoliday(...);
         /** @var \Closure(mixed, ?string=): (list<\BrasilInterface\Holiday>) $dateGetHolidays */
         $dateGetHolidays = Date::getHolidays(...);
-        /** @var \Closure(mixed, mixed, \BrasilInterface\Mode=): (bool) $ieIsValid */
+        /** @var \Closure(string, string, \BrasilInterface\Mode=): (bool) $ieIsValid */
         $ieIsValid = Ie::isValid(...);
-        /** @var \Closure(mixed, mixed): (string) $ieFormat */
+        /** @var \Closure(string, string): (string) $ieFormat */
         $ieFormat = Ie::format(...);
-        /** @var \Closure(mixed, mixed): (string) $ieParse */
+        /** @var \Closure(string, string): (string) $ieParse */
         $ieParse = Ie::parse(...);
-        /** @var \Closure(mixed): (\BrasilInterface\MunicipalityInfo|null) $municipalityGetByCode */
+        /** @var \Closure(string): (\BrasilInterface\MunicipalityInfo|null) $municipalityGetByCode */
         $municipalityGetByCode = Municipality::getByCode(...);
-        /** @var \Closure(mixed, mixed): (string|null) $municipalityGetCodeByName */
+        /** @var \Closure(string, string): (string|null) $municipalityGetCodeByName */
         $municipalityGetCodeByName = Municipality::getCodeByName(...);
-        /** @var \Closure(mixed): (bool) $pisIsValid */
+        /** @var \Closure(string): (bool) $pisIsValid */
         $pisIsValid = Pis::isValid(...);
-        /** @var \Closure(mixed): (string) $pisFormat */
+        /** @var \Closure(string): (string) $pisFormat */
         $pisFormat = Pis::format(...);
-        /** @var \Closure(mixed): (string) $pisParse */
+        /** @var \Closure(string): (string) $pisParse */
         $pisParse = Pis::parse(...);
         /** @var \Closure(bool=): (string) $pisGenerate */
         $pisGenerate = Pis::generate(...);
-        /** @var \Closure(mixed): (bool) $pixCodeIsValid */
+        /** @var \Closure(string): (bool) $pixCodeIsValid */
         $pixCodeIsValid = PixCode::isValid(...);
-        /** @var \Closure(mixed): (\BrasilInterface\PixCodeInfo) $pixCodeGetInfo */
+        /** @var \Closure(string): (\BrasilInterface\PixCodeInfo) $pixCodeGetInfo */
         $pixCodeGetInfo = PixCode::getInfo(...);
         /** @var \Closure(\BrasilInterface\PixCodeInput): (string) $pixCodeBuild */
         $pixCodeBuild = PixCode::build(...);
-        /** @var \Closure(mixed): (bool) $renavamIsValid */
+        /** @var \Closure(string): (bool) $renavamIsValid */
         $renavamIsValid = Renavam::isValid(...);
         /** @var \Closure(): (string) $renavamGenerate */
         $renavamGenerate = Renavam::generate(...);
-        /** @var \Closure(mixed, \BrasilInterface\Mode=): (bool) $voterIdIsValid */
+        /** @var \Closure(string, \BrasilInterface\Mode=): (bool) $voterIdIsValid */
         $voterIdIsValid = VoterId::isValid(...);
-        /** @var \Closure(mixed): (string) $voterIdParse */
+        /** @var \Closure(string): (string) $voterIdParse */
         $voterIdParse = VoterId::parse(...);
         /** @var \Closure(): (string) $voterIdGenerate */
         $voterIdGenerate = VoterId::generate(...);
-        /** @var \Closure(mixed): (\BrasilInterface\VoterIdInfo) $voterIdGetInfo */
+        /** @var \Closure(string): (\BrasilInterface\VoterIdInfo) $voterIdGetInfo */
         $voterIdGetInfo = VoterId::getInfo(...);
         return [
             $boletoIsValid,

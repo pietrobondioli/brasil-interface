@@ -77,6 +77,14 @@ public class CpfTests
     {
         var e = Assert.Throws<BrasilInterfaceException>(() => Cpf.GetInfo("52998224726"));
         Assert.Equal(ErrorKind.InvalidCheckDigit, e.Kind);
+        Assert.Equal("cpf.R4", e.Rule);
+    }
+
+    [Fact]
+    public void GetInfoNamesTheFirstCheckDigitThatIsWrong()
+    {
+        var e = Assert.Throws<BrasilInterfaceException>(() => Cpf.GetInfo("52998224735"));
+        Assert.Equal("cpf.R3", e.Rule);
     }
 }
 

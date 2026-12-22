@@ -4,7 +4,7 @@ module BrasilInterface
   # IE: state registration of a taxpayer, SP only (ie.R1 to R8).
   module Ie
     # Separators are listed with the dash last: in the middle it would make a range of characters.
-    SHAPE = Normalise::Shape.new(separators: " ./-", pattern: /\AP?[0-9]{12}\z/, upper: true)
+    SHAPE = Normalise::Shape.new(rule: "ie.R2", separators: " ./-", pattern: /\AP?[0-9]{12}\z/, upper: true)
     COMMERCIAL_LENGTH = 12
     COMMERCIAL_MASK = "ddd.ddd.ddd.ddd"
     RURAL_MASK = "d-dddddddd.d/ddd"
@@ -34,7 +34,7 @@ module BrasilInterface
 
     # The UF is one whose rules are written: SP (R1). Runs before the value is read (C-SIG-1).
     def require_supported(fn, uf)
-      raise Error.new(:unsupported, fn, "#{fn}: only SP has rules") unless Normalise.uf(fn, uf) == "SP"
+      raise Error.new(:unsupported, fn, "ie.R1", "#{fn}: only SP has rules") unless Normalise.uf(fn, uf) == "SP"
     end
 
     def check_digits_ok?(s)

@@ -66,7 +66,7 @@ Object _wanted(Map<String, Object?> c) {
         'kind': err['kind'],
         'function': c['fn'],
         'message': isNotEmpty,
-        'rule': isNull,
+        'rule': isNotEmpty,
         'field': err['kind'] == 'invalid_argument' ? isNotEmpty : isNull,
       },
     };

@@ -4,7 +4,11 @@ module BrasilInterface
   # Pix code: the copy-and-paste payload of a static Pix charge (pixCode.R1 to R35).
   module PixCode
     # The fields `build` takes (C-NAME-7). Absent and null optional fields are nil.
-    PixCodeInput = Data.define(:pix_key, :merchant_name, :merchant_city, :amount, :txid, :description)
+    class PixCodeInput < Data.define(:pix_key, :merchant_name, :merchant_city, :amount, :txid, :description)
+      def initialize(pix_key:, merchant_name:, merchant_city:, amount: nil, txid: nil, description: nil)
+        super
+      end
+    end
     # What getInfo reads from a payload.
     PixCodeInfo = Data.define(:pix_key, :url, :description, :amount, :txid, :merchant_name, :merchant_city)
 
@@ -60,8 +64,8 @@ module BrasilInterface
     def get_info(value)
       fn = "pixCode.getInfo"
       reading = read(value)
-      raise Error.new(:invalid_input, fn, "#{fn}: value is not a Pix code") if reading.nil?
-      raise Error.new(:invalid_check_digit, fn, "#{fn}: the CRC does not match") unless reading[1]
+      raise Error.new(:invalid_input, fn, "pixCode.R3", "#{fn}: value is not a Pix code") if reading.nil?
+      raise Error.new(:invalid_check_digit, fn, "pixCode.R30", "#{fn}: the CRC does not match") unless reading[1]
 
       reading[0]
     end
@@ -148,7 +152,7 @@ module BrasilInterface
     end
 
     def bad_field(field)
-      Error.bad_argument("pixCode.build", field, "bad #{field}")
+      Error.bad_argument("pixCode.build", field, "pixCode.R34", "bad #{field}")
     end
 
     # One field: ID, two-digit length, value (R3).

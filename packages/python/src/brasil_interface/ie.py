@@ -17,7 +17,12 @@ __all__ = [
 ]
 
 # ie.R2: 12 digits (commercial), or P and 12 digits (rural producer).
-_SHAPE: Final = Shape(separators=".-/ ", pattern=re.compile(r"P?[0-9]{12}"), upper=True)
+_SHAPE: Final = Shape(
+    separators=".-/ ",
+    pattern=re.compile(r"P?[0-9]{12}"),
+    rule="ie.R2",
+    upper=True,
+)
 _LENGTH: Final = 12  # digits in the commercial form
 _COMMERCIAL_MASK: Final = "ddd.ddd.ddd.ddd"
 _RURAL_MASK: Final = "d-dddddddd.d/ddd"  # the P is written as d: each d takes the next character
@@ -28,7 +33,12 @@ _W2: Final = (3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2)
 def _require_sp(fn: str, uf: str) -> None:
     """Raise unless the UF is SP, the only one with written rules (ie.R1). Runs before the value."""
     if uf_of(fn, uf) != "SP":
-        raise BrasilInterfaceError(ErrorKind.UNSUPPORTED, fn, f"{fn}: only SP has rules")
+        raise BrasilInterfaceError(
+            ErrorKind.UNSUPPORTED,
+            fn,
+            f"{fn}: only SP has rules",
+            rule="ie.R1",
+        )
 
 
 def _digit(chars: str, weights: tuple[int, ...]) -> int:

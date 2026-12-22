@@ -1,6 +1,6 @@
 import { ALNUM_UPPER, mask, mod11, randomChars, valueAt, weightedSum } from "../digits.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
-import { flagOf, rejectExtra, rejectUndeclared } from "../options.js";
+import { flagOf, rejectUndeclared } from "../options.js";
 
 /** Options for {@link generate}. */
 export interface GenerateOptions {
@@ -8,7 +8,12 @@ export interface GenerateOptions {
   formatted?: boolean;
 }
 
-const SHAPE: Shape = { separators: " ./-", upper: true, pattern: /^[0-9A-Z]{12}[0-9]{2}$/u };
+const SHAPE: Shape = {
+  separators: " ./-",
+  upper: true,
+  pattern: /^[0-9A-Z]{12}[0-9]{2}$/u,
+  rule: "cnpj.R1",
+};
 const MASK = "dd.ddd.ddd/dddd-dd";
 const W1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
 const W2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
@@ -30,9 +35,7 @@ function build(): string {
  * Tells whether the value is a valid CNPJ, numeric or alphanumeric (since 07/2026). Both check digits must match.
  * Never throws because of the value; a non-string value gives `false`.
  */
-export function isValid(value: string): boolean;
-export function isValid(value: string, extra?: unknown): boolean {
-  rejectExtra("cnpj.isValid", extra);
+export function isValid(value: string): boolean {
   const s = canonical(value, SHAPE);
   return s !== undefined && checkDigitsOk(s);
 }
@@ -41,9 +44,7 @@ export function isValid(value: string, extra?: unknown): boolean {
  * Formats as `AA.AAA.AAA/AAAA-DD`. Checks the shape only, not the check digits.
  * Throws {@link BrasilInterfaceError} (`invalid_input`) for a value of the wrong shape.
  */
-export function format(value: string): string;
-export function format(value: string, extra?: unknown): string {
-  rejectExtra("cnpj.format", extra);
+export function format(value: string): string {
   return mask(MASK, canonicalOrThrow("cnpj.format", value, SHAPE));
 }
 
@@ -51,9 +52,7 @@ export function format(value: string, extra?: unknown): string {
  * Returns the canonical form: 14 characters, upper case. Checks the shape only, not the check digits.
  * Throws {@link BrasilInterfaceError} (`invalid_input`) for a value of the wrong shape.
  */
-export function parse(value: string): string;
-export function parse(value: string, extra?: unknown): string {
-  rejectExtra("cnpj.parse", extra);
+export function parse(value: string): string {
   return canonicalOrThrow("cnpj.parse", value, SHAPE);
 }
 

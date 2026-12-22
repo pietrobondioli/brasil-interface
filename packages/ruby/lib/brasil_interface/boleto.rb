@@ -9,9 +9,9 @@ module BrasilInterface
     Reading = Data.define(:barcode, :digits_ok)
 
     # R1, R3, R8: a barcode or a bancario line, or an arrecadacao barcode or line (first digit 8, third 6 to 9).
-    SHAPE = Normalise::Shape.new(separators: " .-", upper: false,
+    SHAPE = Normalise::Shape.new(rule: "boleto.R1", separators: " .-", upper: false,
       pattern: /\A(?:8[0-9][6-9][0-9]{41}(?:[0-9]{4})?|[0-79][0-9]{43}(?:[0-9]{3})?)\z/)
-    BARCODE = Normalise::Shape.new(separators: " .-", upper: false, pattern: /\A[0-9]{44}\z/)
+    BARCODE = Normalise::Shape.new(rule: "boleto.R15", separators: " .-", upper: false, pattern: /\A[0-9]{44}\z/)
     BANK_LINE = 47
     SLIP_LINE = 48
     # The three fields of a bancario line that end in a check digit (R6).
@@ -39,14 +39,14 @@ module BrasilInterface
     def get_info(value, as_of: nil)
       from = window_start(as_of)
       reading = read(value)
-      raise failure(:invalid_input, "value is not a barcode or a payment line") if reading.nil?
-      raise failure(:invalid_check_digit, "check digits do not match") unless reading.digits_ok
+      raise failure(:invalid_input, "boleto.R14", "value is not a barcode or a payment line") if reading.nil?
+      raise failure(:invalid_check_digit, "boleto.R14", "check digits do not match") unless reading.digits_ok
 
       barcode = reading.barcode
       return slip_info(barcode) if barcode.start_with?("8")
 
       bank_code = barcode[0, 3].to_s
-      raise failure(:unsupported, "the fields of bank 988 are on hold") if bank_code == "988"
+      raise failure(:unsupported, "boleto.R17", "the fields of bank 988 are on hold") if bank_code == "988"
 
       BoletoInfo.new(type: "bancario", bank_code:, currency: barcode[3], due_date: due_date(barcode[5, 4].to_i, from),
         amount: amount_of(barcode[9, 10].to_s), free_field: barcode[19..].to_s, segment: nil, value_type: nil, reference: nil, company_id: nil)
@@ -110,17 +110,17 @@ module BrasilInterface
       "#{cents[0...-2].to_s.sub(LEADING_ZEROS, "")}.#{cents[-2..]}"
     end
 
-    def failure(kind, message)
-      Error.new(kind, "boleto.getInfo", "boleto.getInfo: #{message}")
+    def failure(kind, rule, message)
+      Error.new(kind, "boleto.getInfo", rule, "boleto.getInfo: #{message}")
     end
 
     # The due date of a factor (R13, R18 to R20): the one in the 9000 days that start at `from`, or nil for factor 0.
     def due_date(factor, from)
       return nil if factor.zero?
-      raise failure(:invalid_input, "the due-date factor is not 0000 or 1000 to 9999") if factor < 1000
+      raise failure(:invalid_input, "boleto.R20", "the due-date factor is not 0000 or 1000 to 9999") if factor < 1000
 
       day = from + (factor - (from - BASE)) % CYCLE
-      raise Error.bad_argument("boleto.getInfo", "asOf", "asOf puts the due date outside years 0001 to 9999") unless IsoDate.in_range?(day)
+      raise Error.bad_argument("boleto.getInfo", "asOf", "boleto.R19", "asOf puts the due date outside years 0001 to 9999") unless IsoDate.in_range?(day)
 
       IsoDate.iso_date(day)
     end
@@ -130,7 +130,7 @@ module BrasilInterface
       return RESTART if as_of.nil?
 
       day = IsoDate.parse_day(as_of)
-      raise Error.bad_argument("boleto.getInfo", "asOf", "asOf is not an ISO date") if day.nil?
+      raise Error.bad_argument("boleto.getInfo", "asOf", "boleto.R23", "asOf is not an ISO date") if day.nil?
 
       day - CYCLE / 2 + 1
     end

@@ -72,7 +72,7 @@ final class CurrencyTest extends TestCase
     public function testShapeAndRangeErrors(): void
     {
         $this->expectKind(ErrorKind::OutOfRange, fn() => Currency::convertToWords('1000000000000'));
-        foreach (['-1', '1,5', '', '1.234', 1.5] as $bad) {
+        foreach (['-1', '1,5', '', '1.234'] as $bad) {
             $this->expectKind(ErrorKind::InvalidInput, fn() => Currency::format($bad));
         }
     }

@@ -21,7 +21,7 @@ final class Renavam
     /**
      * Whether the value is a RENAVAM with its check digit right.
      */
-    public static function isValid(mixed $value): bool
+    public static function isValid(string $value): bool
     {
         $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN);
         if ($s === null) {

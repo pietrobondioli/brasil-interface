@@ -235,19 +235,19 @@ def test_a_base_url_that_is_not_absolute_http_is_refused(base_url: str) -> None:
 
 
 @pytest.mark.parametrize(
-    ("options", "field"),
+    ("options", "field", "rule"),
     [
-        ({"base_url": "http://h?"}, "baseUrl"),
-        ({"base_url": 1}, "baseUrl"),
-        ({"user_agent": ""}, "userAgent"),
-        ({"timeout": 0}, "timeout"),
+        ({"base_url": "http://h?"}, "baseUrl", "C-NET-2"),
+        ({"base_url": 1}, "baseUrl", "C-OPT-2"),
+        ({"user_agent": ""}, "userAgent", "C-NET-2"),
+        ({"timeout": 0}, "timeout", "C-NET-2"),
     ],
 )
-def test_a_bad_option_names_its_spec_field(options: dict[str, Any], field: str) -> None:
+def test_a_bad_option_names_its_spec_field(options: dict[str, Any], field: str, rule: str) -> None:
     """The error of a bad option names the option by its spec (lowerCamel) name (C-ERR-3)."""
     kwargs: dict[str, Any] = {"base_url": None, "timeout": 10, "user_agent": None, **options}
     err = failure(lambda: client_of("test.fn", "http://x", **kwargs))
-    assert (err.kind, err.field, err.rule) == (ApiErrorKind.INVALID_ARGUMENT, field, None)
+    assert (err.kind, err.field, err.rule) == (ApiErrorKind.INVALID_ARGUMENT, field, rule)
 
 
 @pytest.mark.usefixtures("no_waits")

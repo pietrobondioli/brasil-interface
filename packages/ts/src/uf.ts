@@ -12,7 +12,7 @@ export function ufOf(fn: string, value: unknown): string {
   const code = typeof value === "string" ? trim(value) : "";
   const uf = code.toUpperCase();
   if (!(TWO_LETTERS.test(code) && UFS.has(uf))) {
-    throw badArgument(fn, "uf", "uf is not one of the 27 codes");
+    throw badArgument(fn, "uf", "C-NORM-9", "uf is not one of the 27 codes");
   }
   return uf;
 }

@@ -15,7 +15,7 @@ void main() {
         'kind': 'invalid_argument',
         'function': 'ibge.getCnae',
         'message': isNotEmpty,
-        'rule': null,
+        'rule': isNotEmpty,
         'field': 'code',
       },
     });
@@ -29,7 +29,7 @@ void main() {
           'kind': 'invalid_argument',
           'function': 'ibge.listStates',
           'message': isNotEmpty,
-          'rule': null,
+          'rule': isNotEmpty,
           'field': 'mode',
         },
       },
@@ -39,7 +39,7 @@ void main() {
         'kind': 'invalid_argument',
         'function': 'ibge.listStates',
         'message': isNotEmpty,
-        'rule': null,
+        'rule': isNotEmpty,
         'field': 'options',
       },
     });
@@ -59,7 +59,7 @@ void main() {
             'kind': 'invalid_argument',
             'function': 'ibge.listStates',
             'message': isNotEmpty,
-            'rule': null,
+            'rule': isNotEmpty,
             'field': key,
           },
         },
@@ -77,7 +77,7 @@ void main() {
           'kind': 'invalid_input',
           'function': 'bcbSgs.getSeries',
           'message': isNotEmpty,
-          'rule': null,
+          'rule': isNotEmpty,
           'field': field,
         },
       });
@@ -93,6 +93,7 @@ void main() {
       ErrorKind.invalidArgument,
       'ibge.getCnae',
       'bad',
+      rule: 'C-OPT-1',
     );
     expect(e.toString(), contains('invalidArgument'));
   });

@@ -53,7 +53,7 @@ defmodule BrasilInterface.Apis.EvalTest do
   test "an error reply has the five fields" do
     assert %{"error" => error} = respond(%{fn: "ibge.listMunicipalities", args: ["XX"]})
     assert error["message"] =~ "ibge.listMunicipalities"
-    assert %{"rule" => nil, "field" => "uf"} = error
+    assert %{"rule" => "C-NORM-9", "field" => "uf"} = error
   end
 
   test "a call with too few args is a crash, as the generated registry takes exact arity" do

@@ -76,7 +76,7 @@ func GetHolidays(year int64, opts ...GetHolidaysOption) ([]Holiday, error) {
 		return nil, err
 	}
 	if year < 1 || year > 9999 {
-		return nil, norm.Fail(brasilinterface.KindInvalidArgument, fn, "year", "year must be 1 to 9999")
+		return nil, norm.Fail(brasilinterface.KindInvalidArgument, fn, "year", "date.R16", "year must be 1 to 9999")
 	}
 	out := []Holiday{}
 	for _, r := range rows {
@@ -103,7 +103,9 @@ func holidayRows(fn string, uf *string) ([]*holidaysRow, error) {
 	for _, r := range rowsIn(scope) {
 		switch r.answer {
 		case answerUnsupported:
-			return nil, norm.Fail(brasilinterface.KindUnsupported, fn, "", "the holidays of this UF are on hold")
+			return nil, norm.Fail(
+				brasilinterface.KindUnsupported, fn, "", "date.R7", "the holidays of this UF are on hold",
+			)
 		case answerHoliday:
 			out = append(out, r)
 		default: // not_holiday rows change nothing (R14)

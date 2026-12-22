@@ -17,9 +17,10 @@ public final class Boleto {
       new Normalise.Shape(
           ".- ",
           false,
-          Pattern.compile("(?:8[0-9][6-9][0-9]{41}(?:[0-9]{4})?|[0-79][0-9]{43}(?:[0-9]{3})?)"));
+          Pattern.compile("(?:8[0-9][6-9][0-9]{41}(?:[0-9]{4})?|[0-79][0-9]{43}(?:[0-9]{3})?)"),
+          "boleto.R1");
   private static final Normalise.Shape BARCODE =
-      new Normalise.Shape(".- ", false, Pattern.compile("[0-9]{44}"));
+      new Normalise.Shape(".- ", false, Pattern.compile("[0-9]{44}"), "boleto.R15");
   private static final int BANK_LINE = 47;
   private static final int SLIP_LINE = 48;
   private static final long BASE = LocalDate.of(1997, 10, 7).toEpochDay(); // factor 0 (R13)
@@ -107,9 +108,13 @@ public final class Boleto {
     Reading reading =
         read(value)
             .orElseThrow(
-                () -> fail(ErrorKind.INVALID_INPUT, "value is not a barcode or a payment line"));
+                () ->
+                    fail(
+                        ErrorKind.INVALID_INPUT,
+                        "boleto.R14",
+                        "value is not a barcode or a payment line"));
     if (!reading.digitsOk()) {
-      throw fail(ErrorKind.INVALID_CHECK_DIGIT, "check digits do not match");
+      throw fail(ErrorKind.INVALID_CHECK_DIGIT, "boleto.R14", "check digits do not match");
     }
     String barcode = reading.barcode();
     if (barcode.startsWith("8")) {
@@ -117,7 +122,7 @@ public final class Boleto {
     }
     String bankCode = barcode.substring(0, 3);
     if ("988".equals(bankCode)) {
-      throw fail(ErrorKind.UNSUPPORTED, "the fields of bank 988 are on hold");
+      throw fail(ErrorKind.UNSUPPORTED, "boleto.R17", "the fields of bank 988 are on hold");
     }
     return new BoletoInfo(
         "bancario",
@@ -223,13 +228,15 @@ public final class Boleto {
       return Optional.empty();
     }
     if (factor < 1000) {
-      throw fail(ErrorKind.INVALID_INPUT, "the due-date factor is not 0000 or 1000 to 9999");
+      throw fail(
+          ErrorKind.INVALID_INPUT, "boleto.R20", "the due-date factor is not 0000 or 1000 to 9999");
     }
     long day = from + Math.floorMod(factor - (from - BASE), CYCLE);
     if (!IsoDate.inRange(day)) {
       throw BrasilInterfaceException.badArgument(
           "boleto.getInfo",
           "asOf",
+          "boleto.R19",
           "boleto.getInfo: asOf puts the due date outside years 0001 to 9999");
     }
     return Optional.of(IsoDate.isoDate(day));
@@ -239,7 +246,7 @@ public final class Boleto {
   private static void checkAsOf(Optional<String> asOf) {
     if (asOf.isPresent() && IsoDate.parseDay(asOf.get()).isEmpty()) {
       throw BrasilInterfaceException.badArgument(
-          "boleto.getInfo", "asOf", "boleto.getInfo: asOf is not an ISO date");
+          "boleto.getInfo", "asOf", "boleto.R23", "boleto.getInfo: asOf is not an ISO date");
     }
   }
 
@@ -271,7 +278,7 @@ public final class Boleto {
         Optional.of(barcode.substring(15, companyEnd)));
   }
 
-  private static BrasilInterfaceException fail(ErrorKind kind, String message) {
-    return new BrasilInterfaceException(kind, "boleto.getInfo", "boleto.getInfo: " + message);
+  private static BrasilInterfaceException fail(ErrorKind kind, String rule, String message) {
+    return new BrasilInterfaceException(kind, "boleto.getInfo", rule, "boleto.getInfo: " + message);
   }
 }

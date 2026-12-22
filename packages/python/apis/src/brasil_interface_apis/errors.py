@@ -26,6 +26,7 @@ class BrasilInterfaceApiError(ValueError):
         function: str,
         message: str,
         *,
+        rule: str,
         retry_after: int | None = None,
         field: str | None = None,
     ) -> None:
@@ -34,16 +35,17 @@ class BrasilInterfaceApiError(ValueError):
         self.message = message
         self.kind = kind
         self.function = function
-        self.rule: str | None = None  # no rule id is named yet (C-ERR-3)
+        self.rule = rule
         self.field = field
         self.retry_after = retry_after
 
 
-def bad_argument(fn: str, field: str, message: str) -> BrasilInterfaceApiError:
+def bad_argument(fn: str, field: str, rule: str, message: str) -> BrasilInterfaceApiError:
     """Return the invalid_argument error for a bad argument or option, found before any request."""
     return BrasilInterfaceApiError(
         ApiErrorKind.INVALID_ARGUMENT,
         fn,
         f"{fn}: {message}",
+        rule=rule,
         field=field,
     )

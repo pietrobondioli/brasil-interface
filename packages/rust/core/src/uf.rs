@@ -14,5 +14,7 @@ pub fn canonical(function: &'static str, value: &str) -> Result<&'static str, Er
     let code = trim(value);
     UFS.into_iter()
         .find(|uf| uf.eq_ignore_ascii_case(code))
-        .ok_or_else(|| invalid_argument(function, "uf", "uf is not one of the 27 codes"))
+        .ok_or_else(|| {
+            invalid_argument(function, "uf", "C-NORM-9", "uf is not one of the 27 codes")
+        })
 }

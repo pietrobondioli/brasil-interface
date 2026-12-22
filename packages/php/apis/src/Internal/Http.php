@@ -50,17 +50,17 @@ final class Http
     ): Client {
         // NAN passes `<= 0` and would reach curl as 0, which means no limit.
         if (\is_nan($timeout) || $timeout <= 0) {
-            throw BrasilInterfaceApiException::badArgument($fn, 'timeout', 'timeout must be above 0 seconds');
+            throw BrasilInterfaceApiException::badArgument($fn, 'timeout', 'C-NET-2', 'timeout must be above 0 seconds');
         }
         $url = $baseUrl ?? $defaultUrl;
         $url = \str_ends_with($url, '/') ? \substr($url, 0, -1) : $url;
         if (!self::isAbsoluteHttp($url)) {
-            throw BrasilInterfaceApiException::badArgument($fn, 'baseUrl', 'baseUrl must be an absolute http or https URL');
+            throw BrasilInterfaceApiException::badArgument($fn, 'baseUrl', 'C-NET-2', 'baseUrl must be an absolute http or https URL');
         }
 
         $agent = $userAgent ?? 'brasil-interface/' . self::VERSION;
         if ($agent === '' || \preg_match(self::USER_AGENT, $agent) !== 1) {
-            throw BrasilInterfaceApiException::badArgument($fn, 'userAgent', 'userAgent must be printable ASCII');
+            throw BrasilInterfaceApiException::badArgument($fn, 'userAgent', 'C-NET-2', 'userAgent must be printable ASCII');
         }
 
         return new Client(
@@ -110,7 +110,7 @@ final class Http
     {
         $reply = self::get($client, $path);
         if ($reply->status === 404) {
-            throw new BrasilInterfaceApiException(ApiErrorKind::NotFound, $client->fn, "{$client->fn}: HTTP 404");
+            throw new BrasilInterfaceApiException(ApiErrorKind::NotFound, $client->fn, "{$client->fn}: HTTP 404", rule: 'C-ERR-2');
         }
 
         return \json_decode($reply->body);
@@ -119,7 +119,7 @@ final class Http
     /** An upstream error: a status with no kind of its own, or a body outside the shape the rules give. */
     public static function upstream(string $fn, string $message): BrasilInterfaceApiException
     {
-        return new BrasilInterfaceApiException(ApiErrorKind::Upstream, $fn, "{$fn}: {$message}");
+        return new BrasilInterfaceApiException(ApiErrorKind::Upstream, $fn, "{$fn}: {$message}", rule: 'C-ERR-2');
     }
 
     /**
@@ -140,6 +140,7 @@ final class Http
                 ApiErrorKind::RateLimited,
                 $client->fn,
                 "{$client->fn}: HTTP 429",
+                rule: 'C-ERR-2',
                 retryAfter: self::retryAfterOf($reply->retryAfter),
             );
         }
@@ -187,7 +188,7 @@ final class Http
         $body = \curl_exec($curl);
         if (!\is_string($body)) {
             $kind = \curl_errno($curl) === CURLE_OPERATION_TIMEDOUT ? ApiErrorKind::Timeout : ApiErrorKind::Network;
-            throw new BrasilInterfaceApiException($kind, $client->fn, "{$client->fn}: {$kind->value}");
+            throw new BrasilInterfaceApiException($kind, $client->fn, "{$client->fn}: {$kind->value}", rule: 'C-ERR-2');
         }
 
         return new Reply(\curl_getinfo($curl, CURLINFO_RESPONSE_CODE), $body, $retryAfter);

@@ -12,7 +12,13 @@ import (
 )
 
 // shape is what normalisation keeps: separators . - / and space, upper case, 12 or 13 characters (ie.R2, R6).
-var shape = norm.Shape{Separators: " ./-", Upper: true, Alphabet: check.AlnumUpper, Lengths: []int{12, 13}}
+var shape = &norm.Shape{
+	Rule:       "ie.R2",
+	Separators: " ./-",
+	Upper:      true,
+	Alphabet:   check.AlnumUpper,
+	Lengths:    []int{12, 13},
+}
 
 var (
 	w1 = []int{1, 3, 4, 5, 6, 7, 8, 10}
@@ -83,7 +89,7 @@ func normalise(fn, value, uf string) (string, error) {
 		return "", err
 	}
 	if code != "SP" {
-		return "", norm.Fail(brasilinterface.KindUnsupported, fn, "", "only SP has rules")
+		return "", norm.Fail(brasilinterface.KindUnsupported, fn, "", "ie.R1", "only SP has rules")
 	}
 	s, err := norm.Require(fn, value, shape)
 	if err != nil {
@@ -91,7 +97,7 @@ func normalise(fn, value, uf string) (string, error) {
 	}
 	number := strings.TrimPrefix(s, "P")
 	if len(number) != 12 || !norm.Digits(number) {
-		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", "value has the wrong shape")
+		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", "ie.R2", "value has the wrong shape")
 	}
 	return s, nil
 }

@@ -21,7 +21,7 @@ pub struct GenerateOptions {
 }
 
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    normalise(function, value, &SEPARATORS, false, &LENGTHS)
+    normalise(function, value, &SEPARATORS, false, &LENGTHS, "pis.R1")
 }
 
 /// The check digit over the first ten digits (`pis.R3`, `pis.R4`).
@@ -103,7 +103,10 @@ mod tests {
     #[test]
     fn formats_masks_and_generates() {
         assert_eq!(format("12012345672").unwrap(), "120.12345.67-2");
-        assert_eq!(format("1201234567"), Err(invalid_input("pis.format")));
+        assert_eq!(
+            format("1201234567"),
+            Err(invalid_input("pis.format", "pis.R1"))
+        );
         for _ in 0..200 {
             assert!(is_valid(&generate()));
             assert!(is_valid(&generate_with(GenerateOptions {

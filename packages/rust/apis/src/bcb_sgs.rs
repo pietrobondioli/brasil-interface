@@ -71,7 +71,10 @@ fn window_points(client: &Client, path: &str) -> Result<Vec<SeriesPoint>, ApiErr
         return if body.get("erro").is_some_and(Value::is_object) {
             Ok(Vec::new())
         } else {
-            Err(client.error(ApiErrorKind::NotFound, "HTTP 404"))
+            Err(ApiError {
+                rule: "bcbSgs.R7",
+                ..client.error(ApiErrorKind::NotFound, "HTTP 404")
+            })
         };
     }
     let raw: Vec<RawPoint> = client.read(&reply.body)?;
@@ -120,20 +123,37 @@ pub fn get_series_with(
     options: ClientOptions,
 ) -> Result<Vec<SeriesPoint>, ApiError> {
     let client = Client::new(FUNCTION, BASE_URL, options)?;
-    let refused = |kind, field, message| ApiError::refused(kind, FUNCTION, field, message);
+    let refused =
+        |kind, field, rule, message| ApiError::refused(kind, FUNCTION, field, rule, message);
     if !(1..=MAX_CODE).contains(&code) {
         let message = "code must be 1 to 2^53 - 1";
-        return Err(refused(ApiErrorKind::InvalidArgument, "code", message));
+        return Err(refused(
+            ApiErrorKind::InvalidArgument,
+            "code",
+            "bcbSgs.R1",
+            message,
+        ));
     }
     let date = |field, text| {
-        calendar::parse(ISO, text)
-            .ok_or_else(|| refused(ApiErrorKind::InvalidInput, field, "not an ISO date"))
+        calendar::parse(ISO, text).ok_or_else(|| {
+            refused(
+                ApiErrorKind::InvalidInput,
+                field,
+                "bcbSgs.R2",
+                "not an ISO date",
+            )
+        })
     };
     let start = date("startDate", start_date)?;
     let end = date("endDate", end_date)?;
     if start > end {
         let message = "startDate is after endDate";
-        return Err(refused(ApiErrorKind::InvalidArgument, "startDate", message));
+        return Err(refused(
+            ApiErrorKind::InvalidArgument,
+            "startDate",
+            "bcbSgs.R2",
+            message,
+        ));
     }
     let mut points = Vec::new();
     for (from, to) in windows(start, end) {

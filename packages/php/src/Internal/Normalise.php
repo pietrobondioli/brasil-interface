@@ -23,10 +23,10 @@ final class Normalise
         return self::pcre(\preg_replace(self::TRIM, '', $value));
     }
 
-    /** The C-NORM-2 trim of any value, or '' when it is not a string of valid UTF-8 (C-NORM-1): PCRE with /u refuses it. */
-    public static function trimmed(mixed $value): string
+    /** The C-NORM-2 trim of a string, or '' when it is not valid UTF-8 (C-NORM-1): PCRE with /u refuses it. */
+    public static function trimmed(string $value): string
     {
-        return \is_string($value) && \preg_match('//u', $value) === 1 ? self::trim($value) : '';
+        return \preg_match('//u', $value) === 1 ? self::trim($value) : '';
     }
 
     /** A PCRE result, or a LogicException when PCRE failed (a limit is not bad input). */
@@ -45,9 +45,9 @@ final class Normalise
      * The trimmed value, or null when it is not a UTF-8 string or is longer than 256 code points
      * (C-NORM-1, C-NORM-8). The length is counted before the trim.
      */
-    public static function bounded(mixed $value): ?string
+    public static function bounded(string $value): ?string
     {
-        if (!\is_string($value) || \preg_match('//u', $value) !== 1) {
+        if (\preg_match('//u', $value) !== 1) {
             return null;
         }
         if (\mb_strlen($value, 'UTF-8') > self::MAX_CODE_POINTS) {
@@ -66,7 +66,7 @@ final class Normalise
      * @param string $pattern    the canonical shape, checked after folding (C-NORM-4, C-NORM-5)
      * @param bool   $upper      fold ASCII a-z to upper case first (C-NORM-5)
      */
-    public static function canonical(mixed $value, string $separators, string $pattern, bool $upper = false): ?string
+    public static function canonical(string $value, string $separators, string $pattern, bool $upper = false): ?string
     {
         $trimmed = self::bounded($value);
         if ($trimmed === null) {
@@ -80,15 +80,16 @@ final class Normalise
         return \preg_match($pattern, $bare) === 1 ? $bare : null;
     }
 
-    /** `canonical`, or invalid_input naming the function. */
+    /** `canonical`, or invalid_input naming the function and the domain's shape rule (`$rule`, e.g. `cpf.R1`). */
     public static function canonicalOrThrow(
         string $fn,
-        mixed $value,
+        string $value,
         string $separators,
         string $pattern,
+        string $rule,
         bool $upper = false,
     ): string {
         return self::canonical($value, $separators, $pattern, $upper)
-            ?? throw new BrasilInterfaceException(ErrorKind::InvalidInput, $fn, "{$fn}: value has the wrong shape");
+            ?? throw new BrasilInterfaceException(ErrorKind::InvalidInput, $fn, "{$fn}: value has the wrong shape", rule: $rule);
     }
 }

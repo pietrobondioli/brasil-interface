@@ -20,37 +20,40 @@ public enum ErrorKind
 /// <summary>The one error type of this package (C-ERR-4). <see cref="Function"/> is the spec id, e.g. cpf.format.</summary>
 public sealed class BrasilInterfaceException : Exception
 {
-    /// <summary>Standard forms (CA1032): the kind is InvalidInput and the function is empty.</summary>
+    /// <summary>Standard forms (CA1032): the kind is InvalidInput, the function is empty and no rule is set.</summary>
     public BrasilInterfaceException()
-        : this(ErrorKind.InvalidInput, string.Empty, "invalid input")
+        : base("invalid input")
     {
+        Function = string.Empty;
     }
 
-    /// <summary>A message, with kind InvalidInput and no function.</summary>
+    /// <summary>A message, with kind InvalidInput, no function and no rule.</summary>
     public BrasilInterfaceException(string message)
-        : this(ErrorKind.InvalidInput, string.Empty, message)
+        : base(message)
     {
+        Function = string.Empty;
     }
 
-    /// <summary>A message and the exception it wraps, with kind InvalidInput and no function.</summary>
+    /// <summary>A message and the exception it wraps, with kind InvalidInput, no function and no rule.</summary>
     public BrasilInterfaceException(string message, Exception innerException)
         : base(message, innerException)
     {
         Function = string.Empty;
     }
 
-    /// <summary>The full form: the kind, the spec id of the function, the message, and the field an invalid_argument names.</summary>
-    public BrasilInterfaceException(ErrorKind kind, string function, string message, string? field = null)
+    /// <summary>The full form: the kind, the spec id of the function, the rule id that failed, the message, and the field of an invalid_argument.</summary>
+    public BrasilInterfaceException(ErrorKind kind, string function, string rule, string message, string? field = null)
         : base(message)
     {
         Kind = kind;
         Function = function;
+        Rule = rule;
         Field = field;
     }
 
-    /// <summary>The error for a bad argument, option or record field. The field is always named (C-ERR-3).</summary>
-    internal static BrasilInterfaceException BadArgument(string function, string field, string message) =>
-        new(ErrorKind.InvalidArgument, function, $"{function}: {message}", field);
+    /// <summary>The error for a bad argument, option or record field. The field and the rule are always named (C-ERR-3).</summary>
+    internal static BrasilInterfaceException BadArgument(string function, string field, string rule, string message) =>
+        new(ErrorKind.InvalidArgument, function, rule, $"{function}: {message}", field);
 
     /// <summary>The kind of the error.</summary>
     public ErrorKind Kind { get; }
@@ -61,7 +64,7 @@ public sealed class BrasilInterfaceException : Exception
     /// <summary>The argument, option or record field that is wrong, or null when the error does not say.</summary>
     public string? Field { get; }
 
-    /// <summary>The rule id that failed. No rule fills it yet, so it is always null (C-ERR-3).</summary>
+    /// <summary>The rule id that failed, e.g. cpf.R3, or the convention id of an option or network error. Null only for the standard forms.</summary>
     public string? Rule { get; }
 }
 
@@ -72,7 +75,7 @@ internal static class Options
     {
         if (options is null)
         {
-            throw BrasilInterfaceException.BadArgument(function, "options", "options must not be null");
+            throw BrasilInterfaceException.BadArgument(function, "options", "C-OPT-2", "options must not be null");
         }
     }
 }

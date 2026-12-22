@@ -30,7 +30,7 @@ final class Municipality
     /**
      * The municipality of a seven-digit IBGE code, or null when there is none (C-NULL-1).
      */
-    public static function getByCode(mixed $code): ?MunicipalityInfo
+    public static function getByCode(string $code): ?MunicipalityInfo
     {
         $s = Normalise::canonical($code, '', self::CODE);
         if ($s === null) {
@@ -50,7 +50,7 @@ final class Municipality
      *
      * @throws BrasilInterfaceException invalid_argument when `uf` is not one of the 27 codes
      */
-    public static function getCodeByName(mixed $name, mixed $uf): ?string
+    public static function getCodeByName(string $name, string $uf): ?string
     {
         $state = Uf::of('municipality.getCodeByName', $uf);
         $wanted = Normalise::bounded($name);

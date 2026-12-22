@@ -50,10 +50,10 @@ module BrasilInterface
     # Options must be an object, and unknown keys are invalid_argument naming the key (C-OPT-1).
     # Option names become snake_case keywords.
     def options(fn, given, names)
-      raise Error.bad_argument(fn, "options", "options must be an object") unless given.is_a?(Hash)
+      raise Error.bad_argument(fn, "options", "C-OPT-1", "options must be an object") unless given.is_a?(Hash)
 
       unknown = given.keys - names
-      raise Error.bad_argument(fn, unknown.first, "unknown option #{unknown.first}") unless unknown.empty?
+      raise Error.bad_argument(fn, unknown.first, "C-OPT-1", "unknown option #{unknown.first}") unless unknown.empty?
 
       given.to_h { |k, v| [Wire.snake(k), (ENUM_OPTIONS.include?(k) && v.is_a?(String)) ? v.to_sym : v] }
     end

@@ -17,6 +17,12 @@ defmodule BrasilInterface.Uf do
     if Regex.match?(~r/\A[A-Za-z]{2}\z/, code) and uf in @ufs,
       do: {:ok, uf},
       else:
-        {:error, Error.bad_argument(function, "uf", "#{function}: uf is not one of the 27 codes")}
+        {:error,
+         Error.bad_argument(
+           function,
+           "uf",
+           "C-NORM-9",
+           "#{function}: uf is not one of the 27 codes"
+         )}
   end
 end

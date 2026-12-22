@@ -26,7 +26,7 @@ def test_library_error_becomes_error_object() -> None:
             "kind": "invalid_argument",
             "function": "bcbSgs.getSeries",
             "message": "bcbSgs.getSeries: code must be 1 or more",
-            "rule": None,
+            "rule": "bcbSgs.R1",
             "field": "code",
         },
     }

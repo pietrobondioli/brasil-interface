@@ -34,9 +34,15 @@ defmodule BrasilInterface.Municipality do
             do: {<<c::utf8>>, base}
 
   @doc "The municipality with this code, or nil (municipality.R1, R2)."
-  @spec get_by_code(term()) :: Info.t() | nil
+  @spec get_by_code(String.t()) :: Info.t() | nil
   def get_by_code(code) do
-    case Normalise.canonical("municipality.getByCode", code, "", ~r/\A[0-9]{7}\z/) do
+    case Normalise.canonical(
+           "municipality.getByCode",
+           code,
+           "",
+           ~r/\A[0-9]{7}\z/,
+           "municipality.R1"
+         ) do
       {:ok, s} -> Enum.find_value(rows(), &info_of(&1, s))
       _other -> nil
     end
@@ -48,7 +54,7 @@ defmodule BrasilInterface.Municipality do
   defp info_of(_row, _code), do: nil
 
   @doc "The IBGE code of the municipality called `name` in `uf`, or nil (municipality.R3)."
-  @spec get_code_by_name(term(), term()) :: {:ok, String.t() | nil} | {:error, Error.t()}
+  @spec get_code_by_name(String.t(), String.t()) :: {:ok, String.t() | nil} | {:error, Error.t()}
   def get_code_by_name(name, uf) do
     with {:ok, state} <- Uf.of("municipality.getCodeByName", uf) do
       {:ok, find_code(Normalise.bounded(name), state)}
@@ -56,7 +62,7 @@ defmodule BrasilInterface.Municipality do
   end
 
   @doc "Like `get_code_by_name/2`, raising on error."
-  @spec get_code_by_name!(term(), term()) :: String.t() | nil
+  @spec get_code_by_name!(String.t(), String.t()) :: String.t() | nil
   def get_code_by_name!(name, uf) do
     name
     |> get_code_by_name(uf)

@@ -76,6 +76,7 @@ typedef _Reading = ({String barcode, bool digitsOk});
 
 // R1, R3, R8: a barcode or a bank line, or an arrecadacao barcode or line.
 final Shape _shape = Shape(
+  rule: 'boleto.R1',
   separators: '.- ',
   upper: false,
   pattern: RegExp(
@@ -83,6 +84,7 @@ final Shape _shape = Shape(
   ),
 );
 final Shape _barcode = Shape(
+  rule: 'boleto.R15',
   separators: '.- ',
   upper: false,
   pattern: RegExp(r'^[0-9]{44}$'),
@@ -183,11 +185,12 @@ String _amountOf(String cents) {
 }
 
 /// A `boleto.getInfo` error of [kind].
-BrasilInterfaceException _fail(ErrorKind kind, String message) {
+BrasilInterfaceException _fail(ErrorKind kind, String rule, String message) {
   return BrasilInterfaceException(
     kind,
     'boleto.getInfo',
     'boleto.getInfo: $message',
+    rule: rule,
   );
 }
 
@@ -198,6 +201,7 @@ String? _dueDate(int factor, int from) {
   if (factor < 1000) {
     throw _fail(
       ErrorKind.invalidInput,
+      'boleto.R20',
       'the due-date factor is not 0000 or 1000 to 9999',
     );
   }
@@ -207,6 +211,7 @@ String? _dueDate(int factor, int from) {
     throw badArgument(
       'boleto.getInfo',
       'asOf',
+      'boleto.R19',
       'asOf puts the due date outside years 0001 to 9999',
     );
   }
@@ -219,7 +224,12 @@ int _windowStart(String? asOf) {
   if (asOf == null) return _restart;
   final day = parseDay(asOf);
   if (day == null) {
-    throw badArgument('boleto.getInfo', 'asOf', 'asOf is not an ISO date');
+    throw badArgument(
+      'boleto.getInfo',
+      'asOf',
+      'boleto.R23',
+      'asOf is not an ISO date',
+    );
   }
   return day - _cycle ~/ 2 + 1;
 }
@@ -262,17 +272,26 @@ BoletoInfo getInfo(String value, {String? asOf}) {
   if (reading == null) {
     throw _fail(
       ErrorKind.invalidInput,
+      'boleto.R14',
       'value is not a barcode or a payment line',
     );
   }
   if (!reading.digitsOk) {
-    throw _fail(ErrorKind.invalidCheckDigit, 'check digits do not match');
+    throw _fail(
+      ErrorKind.invalidCheckDigit,
+      'boleto.R14',
+      'check digits do not match',
+    );
   }
   final barcode = reading.barcode;
   if (barcode.startsWith('8')) return _slipInfo(barcode);
   final bankCode = barcode.substring(0, 3);
   if (bankCode == '988') {
-    throw _fail(ErrorKind.unsupported, 'the fields of bank 988 are on hold');
+    throw _fail(
+      ErrorKind.unsupported,
+      'boleto.R17',
+      'the fields of bank 988 are on hold',
+    );
   }
   return BoletoInfo(
     type: 'bancario',

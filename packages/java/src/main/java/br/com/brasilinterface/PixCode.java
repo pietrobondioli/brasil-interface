@@ -89,10 +89,13 @@ public final class PixCode {
             .orElseThrow(
                 () ->
                     new BrasilInterfaceException(
-                        ErrorKind.INVALID_INPUT, fn, fn + ": value is not a Pix code"));
+                        ErrorKind.INVALID_INPUT,
+                        fn,
+                        "pixCode.R3",
+                        fn + ": value is not a Pix code"));
     if (!reading.crcOk()) {
       throw new BrasilInterfaceException(
-          ErrorKind.INVALID_CHECK_DIGIT, fn, fn + ": the CRC does not match");
+          ErrorKind.INVALID_CHECK_DIGIT, fn, "pixCode.R30", fn + ": the CRC does not match");
     }
     return reading.info();
   }
@@ -248,7 +251,7 @@ public final class PixCode {
 
   private static BrasilInterfaceException badField(String field) {
     String fn = "pixCode.build";
-    return BrasilInterfaceException.badArgument(fn, field, fn + ": bad " + field);
+    return BrasilInterfaceException.badArgument(fn, field, "pixCode.R34", fn + ": bad " + field);
   }
 
   /** One field: ID, two-digit length, value (R3). */

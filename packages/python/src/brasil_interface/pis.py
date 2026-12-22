@@ -15,7 +15,7 @@ __all__ = [
     "parse",
 ]
 
-_SHAPE: Final = Shape(separators=" .-", pattern=re.compile(r"[0-9]{11}"))
+_SHAPE: Final = Shape(separators=" .-", pattern=re.compile(r"[0-9]{11}"), rule="pis.R1")
 _MASK: Final = "ddd.ddddd.dd-d"
 _W: Final = (3, 2, 9, 8, 7, 6, 5, 4, 3, 2)
 

@@ -44,7 +44,12 @@ defmodule BrasilInterface.CpfTest do
 
     assert %Cpf.Info{fiscal_region: "1"} = Cpf.get_info!("00000000191")
 
-    assert {:error, %Error{kind: :invalid_check_digit}} = Cpf.get_info("52998224726")
+    assert {:error, %Error{kind: :invalid_check_digit, rule: "cpf.R4"}} =
+             Cpf.get_info("52998224726")
+
+    assert {:error, %Error{kind: :invalid_check_digit, rule: "cpf.R3"}} =
+             Cpf.get_info("52998224735")
+
     assert {:error, %Error{kind: :invalid_input}} = Cpf.get_info("11111111111")
     assert_raise Error, fn -> Cpf.get_info!("52998224726") end
   end

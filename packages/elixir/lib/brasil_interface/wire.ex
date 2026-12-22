@@ -21,13 +21,18 @@ defmodule BrasilInterface.Wire do
           Map.put(acc, field, value)
 
         :error ->
-          raise Error.bad_argument(function, key, "#{function}: unknown field #{key}")
+          raise Error.bad_argument(function, key, "C-OPT-1", "#{function}: unknown field #{key}")
       end
     end)
   end
 
   def record(function, _module, _value, param) do
-    raise Error.bad_argument(function, param, "#{function}: #{param} must be an object")
+    raise Error.bad_argument(
+            function,
+            param,
+            "C-OPT-1",
+            "#{function}: #{param} must be an object"
+          )
   end
 
   @doc "C-NAME-5: the JSON name of a snake_case field."

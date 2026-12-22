@@ -45,7 +45,7 @@ fn the_core_error_has_the_spec_fields() {
         ..
     } = error;
     assert_eq!((name(kind), function), ("invalid_input", "cpf.parse"));
-    assert_eq!((rule, field), (None, None));
+    assert_eq!((rule, field), ("cpf.R1", None));
     let shown: Box<dyn StdError> = Box::new(error);
     assert_eq!(shown.to_string(), format!("cpf.parse: {message}"));
 }
@@ -66,7 +66,7 @@ fn the_api_error_has_the_spec_fields() {
         (api_name(kind), function),
         ("invalid_argument", "ibge.getCnae")
     );
-    assert_eq!((rule, field), (None, Some("code")));
+    assert_eq!((rule, field), ("ibge.R2", Some("code")));
     assert_eq!(retry_after, None::<Duration>);
     assert_ne!(message, "");
 }

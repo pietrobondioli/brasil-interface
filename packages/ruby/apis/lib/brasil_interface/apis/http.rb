@@ -36,9 +36,9 @@ module BrasilInterface
 
       # The client of a call. A bad option value is invalid_argument naming it, before any request (C-NET-2).
       def client(fn, default_url, base_url: default_url, timeout: DEFAULT_TIMEOUT, user_agent: USER_AGENT)
-        raise ApiError.bad_argument(fn, "baseUrl", "baseUrl must be an absolute http or https URL") unless absolute_http?(base_url)
-        raise ApiError.bad_argument(fn, "timeout", "timeout must be above 0") unless timeout.is_a?(Numeric) && timeout.positive?
-        raise ApiError.bad_argument(fn, "userAgent", "userAgent must be printable ASCII") unless AGENT.match?(text(user_agent).to_s)
+        raise ApiError.bad_argument(fn, "baseUrl", "C-NET-2", "baseUrl must be an absolute http or https URL") unless absolute_http?(base_url)
+        raise ApiError.bad_argument(fn, "timeout", "C-NET-2", "timeout must be above 0") unless timeout.is_a?(Numeric) && timeout.positive?
+        raise ApiError.bad_argument(fn, "userAgent", "C-NET-2", "userAgent must be printable ASCII") unless AGENT.match?(text(user_agent).to_s)
 
         Client.new(fn:, base_url: base_url.delete_suffix("/"), timeout: [timeout, LONGEST_TIMEOUT].min, user_agent:)
       end
@@ -70,7 +70,7 @@ module BrasilInterface
           reply = fetch(client, path)
           return reply if reply.status == 404 || reply.status.between?(200, 299)
 
-          failure = ApiError.new(:upstream, client.fn, "#{client.fn}: HTTP #{reply.status}")
+          failure = ApiError.new(:upstream, client.fn, "C-ERR-2", "#{client.fn}: HTTP #{reply.status}")
           raise failure unless RETRY_STATUS.include?(reply.status)
         rescue ApiError => e
           raise unless %i[network timeout].include?(e.kind)
@@ -86,7 +86,7 @@ module BrasilInterface
       # The JSON of a 2xx reply. A 404 raises not_found.
       def get_json(client, path)
         reply = get(client, path)
-        raise ApiError.new(:not_found, client.fn, "#{client.fn}: HTTP 404") if reply.status == 404
+        raise ApiError.new(:not_found, client.fn, "C-ERR-2", "#{client.fn}: HTTP 404") if reply.status == 404
 
         json_of(reply.text)
       end
@@ -100,22 +100,22 @@ module BrasilInterface
 
       # A reply body outside the shape the rules give (C-ERR-2, upstream).
       def mismatch(fn)
-        ApiError.new(:upstream, fn, "#{fn}: the reply has an unknown shape")
+        ApiError.new(:upstream, fn, "C-ERR-2", "#{fn}: the reply has an unknown shape")
       end
 
       # One request with no retry. A 429 raises here; any other status comes back.
       def fetch(client, path)
         fn = client.fn
         reply = Timeout.timeout(client.timeout) { send_request(client, path) }
-        raise ApiError.new(:rate_limited, fn, "#{fn}: HTTP 429", retry_after: retry_after(reply.retry_after)) if reply.status == 429
+        raise ApiError.new(:rate_limited, fn, "C-ERR-2", "#{fn}: HTTP 429", retry_after: retry_after(reply.retry_after)) if reply.status == 429
 
         reply
       rescue Timeout::Error
-        raise ApiError.new(:timeout, client.fn, "#{client.fn}: timeout")
+        raise ApiError.new(:timeout, client.fn, "C-ERR-2", "#{client.fn}: timeout")
       rescue ApiError
         raise
       rescue
-        raise ApiError.new(:network, client.fn, "#{client.fn}: network error")
+        raise ApiError.new(:network, client.fn, "C-ERR-2", "#{client.fn}: network error")
       end
 
       # The whole reply to one GET. Net::HTTP does not follow a redirect, so a 3xx is the reply.

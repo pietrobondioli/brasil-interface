@@ -5,7 +5,8 @@ public final class Boundary {
   private Boundary() {}
 
   /** The invalid_argument error for a key or options value the function does not take. */
-  public static BrasilInterfaceException invalid(String fn, String field, String message) {
-    return BrasilInterfaceException.badArgument(fn, field, fn + ": " + message);
+  public static BrasilInterfaceException invalid(
+      String fn, String field, String rule, String message) {
+    return BrasilInterfaceException.badArgument(fn, field, rule, fn + ": " + message);
   }
 }

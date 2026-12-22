@@ -51,7 +51,7 @@ final class Ibge
      * @throws BrasilInterfaceApiException invalid_argument for a bad `uf` or option, network, timeout, not_found, rate_limited or upstream when the API fails
      */
     public static function listMunicipalities(
-        mixed $uf,
+        string $uf,
         ?string $baseUrl = null,
         int|float $timeout = 10,
         ?string $userAgent = null,
@@ -72,7 +72,7 @@ final class Ibge
      * @throws BrasilInterfaceApiException invalid_argument for a bad `code` or option, network, timeout, rate_limited or upstream when the API fails
      */
     public static function getMunicipality(
-        mixed $code,
+        string $code,
         ?string $baseUrl = null,
         int|float $timeout = 10,
         ?string $userAgent = null,
@@ -91,7 +91,7 @@ final class Ibge
      * @throws BrasilInterfaceApiException invalid_argument for a bad `code` or option, network, timeout, rate_limited or upstream when the API fails
      */
     public static function getCnae(
-        mixed $code,
+        string $code,
         ?string $baseUrl = null,
         int|float $timeout = 10,
         ?string $userAgent = null,

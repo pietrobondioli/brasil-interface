@@ -40,6 +40,7 @@ int _dayOf(String fn, String field, String value) {
       ErrorKind.invalidInput,
       fn,
       '$fn: not an ISO date: $value',
+      rule: 'bcbSgs.R2',
       field: field,
     );
   }
@@ -86,7 +87,12 @@ Future<List<SeriesPoint>> _windowPoints(Client client, String path) async {
   if (reply.status == 404) {
     final erro = body is Map<String, Object?> ? body['erro'] : null;
     if (erro is Map<String, Object?> || erro is List<Object?>) return [];
-    throw BrasilInterfaceApiException(ErrorKind.notFound, fn, '$fn: HTTP 404');
+    throw BrasilInterfaceApiException(
+      ErrorKind.notFound,
+      fn,
+      '$fn: HTTP 404',
+      rule: 'bcbSgs.R7',
+    );
   }
   if (body is! List<Object?>) throw mismatch(fn);
   return [for (final item in body) _pointOf(fn, item)];
@@ -113,12 +119,17 @@ Future<List<SeriesPoint>> getSeries(
     userAgent: userAgent,
   );
   if (code < 1 || code > _maxSafe) {
-    throw badArgument(fn, 'code', 'code must be 1 or more');
+    throw badArgument(fn, 'code', 'bcbSgs.R1', 'code must be 1 or more');
   }
   final start = _dayOf(fn, 'startDate', startDate);
   final end = _dayOf(fn, 'endDate', endDate);
   if (start > end) {
-    throw badArgument(fn, 'startDate', 'startDate is after endDate');
+    throw badArgument(
+      fn,
+      'startDate',
+      'bcbSgs.R2',
+      'startDate is after endDate',
+    );
   }
   final points = <SeriesPoint>[];
   for (final (from, to) in _windows(start, end)) {

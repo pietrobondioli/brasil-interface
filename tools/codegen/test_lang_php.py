@@ -117,7 +117,7 @@ def test_call_passes_the_arguments_then_the_options_by_name() -> None:
         options=options,
     )
     assert php.call(CORE, make_domain(), fn) == (
-        "Demo::check(self::info('demo.check', 'info', $args[0]), $args[1], "
+        "Demo::check(self::info('demo.check', 'info', $args[0]), self::argText('demo.check', 'value', $args[1]), "
         "formatted: self::flag('demo.check', $options, 'formatted', false), "
         "base_url: self::optionalText('demo.check', $options, 'base_url', null))"
     )
@@ -156,7 +156,7 @@ def test_record_lines_reads_each_field_and_defaults_an_absent_optional_to_null()
         r"        if (!$json instanceof \stdClass) {",
         (
             r"            throw \BrasilInterface\BrasilInterfaceException::badArgument("
-            r'$fn, $arg, "{$arg} must be an object");'
+            r'$fn, $arg, "C-OPT-1", "{$arg} must be an object");'
         ),
         "        }",
         "        $given = get_object_vars($json);",
@@ -165,7 +165,7 @@ def test_record_lines_reads_each_field_and_defaults_an_absent_optional_to_null()
         "            $key = (string) array_key_first($unknown);",
         (
             r"            throw \BrasilInterface\BrasilInterfaceException::badArgument("
-            r'$fn, $key, "unknown field {$key}");'
+            r'$fn, $key, "C-OPT-1", "unknown field {$key}");'
         ),
         "        }",
         "",
@@ -191,8 +191,8 @@ def test_helpers_writes_only_the_readers_and_records_in_use() -> None:
     assert "private static function seconds(" not in text
 
 
-def test_helpers_is_empty_for_a_function_with_no_record_or_option() -> None:
-    assert php.helpers(CORE, [make_domain([make_fn()])]) == []
+def test_helpers_for_a_function_with_no_record_or_option_is_the_text_helper_only() -> None:
+    assert php.helpers(CORE, [make_domain([make_fn()])]) == php.ARG_TEXT
 
 
 def test_registry_has_one_arm_per_function_and_a_default_that_throws() -> None:
@@ -201,7 +201,10 @@ def test_registry_has_one_arm_per_function_and_a_default_that_throws() -> None:
     assert f"// {model.HEADER}" in text
     assert "namespace BrasilInterface\\Generated;" in text
     assert "use BrasilInterface\\Demo;" in text
-    arm = "'demo.check' => Demo::check($args[0], formatted: self::flag('demo.check', $options, 'formatted', false)),"
+    arm = (
+        "'demo.check' => Demo::check(self::argText('demo.check', 'value', $args[0]), "
+        "formatted: self::flag('demo.check', $options, 'formatted', false)),"
+    )
     assert f"            {arm}" in text
     assert r'            default => throw new \LogicException("unknown function: {$fn}"),' in text
 
@@ -217,7 +220,7 @@ def test_pin_gives_a_typed_closure_for_each_argument_option_and_return() -> None
     )
     assert php.pin(CORE, make_domain([fn]), fn) == [
         (
-            r"        /** @var \Closure(mixed, \BrasilInterface\Info, \BrasilInterface\Mode=, bool=): "
+            r"        /** @var \Closure(string, \BrasilInterface\Info, \BrasilInterface\Mode=, bool=): "
             r"(\BrasilInterface\Info|null) $demoCheck */"
         ),
         "        $demoCheck = Demo::check(...);",

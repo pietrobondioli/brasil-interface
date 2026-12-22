@@ -3,7 +3,7 @@ namespace BrasilInterface;
 /// <summary>Inscricao estadual of SP (ie.R1, R2): 12 digits (commercial), or P and 12 digits (rural producer).</summary>
 public static class Ie
 {
-    private static readonly Shape ShapeOf = new(".-/ ", true, "P0123456789", [12, 13]);
+    private static readonly Shape ShapeOf = new(".-/ ", true, "P0123456789", [12, 13], "ie.R2");
     private static readonly int[] W1 = [1, 3, 4, 5, 6, 7, 8, 10];
     private static readonly int[] W2 = [3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2];
     private const string CommercialMask = "ddd.ddd.ddd.ddd";
@@ -37,7 +37,7 @@ public static class Ie
     {
         if (Uf.Of(function, uf) != "SP")
         {
-            throw new BrasilInterfaceException(ErrorKind.Unsupported, function, $"{function}: only SP has rules");
+            throw new BrasilInterfaceException(ErrorKind.Unsupported, function, "ie.R1", $"{function}: only SP has rules");
         }
     }
 
@@ -56,7 +56,7 @@ public static class Ie
     public static string Format(string? value, string? uf)
     {
         RequireSupported("ie.format", uf);
-        string s = Normalise.Require("ie.format", Canonical(value));
+        string s = Normalise.Require("ie.format", Canonical(value), ShapeOf);
         return Digits.Mask(s.Length == 12 ? CommercialMask : RuralMask, s);
     }
 
@@ -64,6 +64,6 @@ public static class Ie
     public static string Parse(string? value, string? uf)
     {
         RequireSupported("ie.parse", uf);
-        return Normalise.Require("ie.parse", Canonical(value));
+        return Normalise.Require("ie.parse", Canonical(value), ShapeOf);
     }
 }

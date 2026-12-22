@@ -43,7 +43,7 @@ final class Adapter {
   private static <T> Optional<T> option(String fn, Map<?, ?> options, String key, Class<T> type) {
     Object value = options.get(key);
     if (value != null && !type.isInstance(value)) {
-      throw Boundary.invalid(fn, key, key + " has the wrong type");
+      throw Boundary.invalid(fn, key, "C-OPT-2", key + " has the wrong type");
     }
     return Optional.ofNullable(value).map(type::cast);
   }

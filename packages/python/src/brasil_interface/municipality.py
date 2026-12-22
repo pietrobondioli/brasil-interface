@@ -26,7 +26,7 @@ class MunicipalityInfo:
     uf: str
 
 
-_CODE: Final = Shape(separators="", pattern=re.compile(r"[0-9]{7}"))
+_CODE: Final = Shape(separators="", pattern=re.compile(r"[0-9]{7}"), rule="municipality.R1")
 # Accented letters that fold to their base letter (C-NORM-10), upper case included.
 _ACCENTS: Final = {
     "a": "áàâãäÁÀÂÃÄ",

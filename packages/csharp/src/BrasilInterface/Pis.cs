@@ -3,7 +3,7 @@ namespace BrasilInterface;
 /// <summary>PIS/PASEP/NIT: 11 digits, one check digit.</summary>
 public static class Pis
 {
-    private static readonly Shape ShapeOf = new(" .-", false, Digits.Decimal, [11]);
+    private static readonly Shape ShapeOf = new(" .-", false, Digits.Decimal, [11], "pis.R1");
     private static readonly int[] W = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
     private const string MaskPattern = "ddd.ddddd.dd-d";
     private const string AllZeros = "00000000000";
@@ -25,11 +25,11 @@ public static class Pis
 
     /// <summary>The PIS with the usual mask.</summary>
     public static string Format(string? value) =>
-        Digits.Mask(MaskPattern, Normalise.Require("pis.format", Normalise.Canonical(value, ShapeOf)));
+        Digits.Mask(MaskPattern, Normalise.Require("pis.format", Normalise.Canonical(value, ShapeOf), ShapeOf));
 
     /// <summary>The PIS digits without the punctuation; raises invalid_argument for a value that is not one.</summary>
     public static string Parse(string? value) =>
-        Normalise.Require("pis.parse", Normalise.Canonical(value, ShapeOf));
+        Normalise.Require("pis.parse", Normalise.Canonical(value, ShapeOf), ShapeOf);
 
     /// <summary>Test data only: a generated PIS can belong to a real person.</summary>
     public static string Generate() => Generate(new GenerateOptions());

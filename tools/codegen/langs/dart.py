@@ -100,7 +100,7 @@ def options_class() -> list[str]:
         "  T read<T>(String key, T fallback) {",
         "    final value = values.containsKey(key) ? values[key] : fallback;",
         "    if (value is T) return value;",
-        "    throw badArgument(fn, key, 'option $key has the wrong type');",
+        "    throw badArgument(fn, key, 'C-OPT-2', 'option $key has the wrong type');",
         "  }",
         "}",
         "",
@@ -179,7 +179,7 @@ def record_helper(d: model.Domain, record: str) -> list[str]:
     check = [
         "  for (final key in r.keys) {",
         "    if (!keys.contains(key)) {",
-        "      throw badArgument(fn, key, 'unknown field $key');",
+        "      throw badArgument(fn, key, 'C-OPT-1', 'unknown field $key');",
         "    }",
         "  }",
     ]

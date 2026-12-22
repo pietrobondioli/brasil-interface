@@ -25,11 +25,16 @@ Future<Map<String, Object?>> respond(String line) async {
         ? req['options']
         : const <String, Object?>{};
     if (options is! Map<String, Object?>) {
-      throw badArgument(fn, 'options', 'options must be a JSON object');
+      throw badArgument(
+        fn,
+        'options',
+        'C-OPT-1',
+        'options must be a JSON object',
+      );
     }
     for (final key in options.keys) {
       if (!keys.contains(key)) {
-        throw badArgument(fn, key, 'unknown option $key');
+        throw badArgument(fn, key, 'C-OPT-1', 'unknown option $key');
       }
     }
     return {'returns': await registry[fn]!(args, Options(fn, options))};

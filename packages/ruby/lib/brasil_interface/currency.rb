@@ -26,7 +26,7 @@ module BrasilInterface
       fn = "currency.convertToWords"
       Options.check_choice(fn, "fourteen", fourteen, %i[quatorze catorze])
       whole, cents = amount_of(fn, value)
-      raise Error.new(:out_of_range, fn, "#{fn}: value is one trillion or more") if whole.length > MAX_DIGITS
+      raise Error.new(:out_of_range, fn, "currency.R16", "#{fn}: value is one trillion or more") if whole.length > MAX_DIGITS
 
       parts = [] #: Array[String]
       parts << "#{whole_words(whole, fourteen)} #{(whole == "1") ? "real" : "reais"}" unless whole == "0"
@@ -37,7 +37,7 @@ module BrasilInterface
     # The whole and the centavos of an amount, the centavos always two digits.
     def amount_of(fn, value)
       match = AMOUNT.match(Normalise.bounded(value) || "")
-      raise Error.new(:invalid_input, fn, "#{fn}: value is not an amount like 1234.5") if match.nil?
+      raise Error.new(:invalid_input, fn, "currency.R1", "#{fn}: value is not an amount like 1234.5") if match.nil?
 
       [match[:whole], match[:cents].to_s.ljust(2, "0")]
     end

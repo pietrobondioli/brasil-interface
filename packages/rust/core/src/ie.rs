@@ -40,14 +40,14 @@ pub struct IsValidOptions {
 fn normalise(function: &'static str, value: &str, uf: &str) -> Result<String, Error> {
     // The UF comes before the value (C-SIG-12).
     if uf::canonical(function, uf)? != "SP" {
-        return Err(unsupported(function, "only SP has rules"));
+        return Err(unsupported(function, "ie.R1", "only SP has rules"));
     }
-    let s = canonical(function, value, &SEPARATORS, true, &LENGTHS)?;
+    let s = canonical(function, value, &SEPARATORS, true, &LENGTHS, "ie.R2")?;
     let number = s.strip_prefix('P').unwrap_or(&s);
     if number.len() == 12 && all_digits(number) {
         Ok(s)
     } else {
-        Err(invalid_input(function))
+        Err(invalid_input(function, "ie.R2"))
     }
 }
 
@@ -132,6 +132,9 @@ mod tests {
         );
         assert_eq!(parse("", "MG").unwrap_err().kind.as_str(), "unsupported");
         assert_eq!(is_valid("", "SP"), Ok(false));
-        assert_eq!(parse("PP1004243002", "SP"), Err(invalid_input("ie.parse")));
+        assert_eq!(
+            parse("PP1004243002", "SP"),
+            Err(invalid_input("ie.parse", "ie.R2"))
+        );
     }
 }

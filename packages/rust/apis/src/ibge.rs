@@ -151,7 +151,13 @@ fn uf_of(function: &'static str, value: &str) -> Result<&'static str, ApiError> 
         .find(|uf| uf.eq_ignore_ascii_case(value.trim()));
     known.ok_or_else(|| {
         let message = "uf is not one of the 27 codes";
-        ApiError::refused(ApiErrorKind::InvalidArgument, function, "uf", message)
+        ApiError::refused(
+            ApiErrorKind::InvalidArgument,
+            function,
+            "uf",
+            "C-NORM-9",
+            message,
+        )
     })
 }
 
@@ -166,6 +172,7 @@ fn code_of<'a>(function: &'static str, value: &'a str) -> Result<&'a str, ApiErr
         ApiErrorKind::InvalidArgument,
         function,
         "code",
+        "ibge.R2",
         message,
     ))
 }

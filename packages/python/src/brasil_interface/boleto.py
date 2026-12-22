@@ -47,8 +47,9 @@ class _Reading:
 _SHAPE: Final = Shape(
     separators=".- ",
     pattern=re.compile(r"8[0-9][6-9][0-9]{41}(?:[0-9]{4})?|[0-79][0-9]{43}(?:[0-9]{3})?"),
+    rule="boleto.R1",
 )
-_BARCODE: Final = Shape(separators=".- ", pattern=re.compile(r"[0-9]{44}"))
+_BARCODE: Final = Shape(separators=".- ", pattern=re.compile(r"[0-9]{44}"), rule="boleto.R15")
 _BANK_LINE: Final = 47
 _SLIP_LINE: Final = 48
 # The three fields of a bank line that end in a check digit, as (start, end) (boleto.R6).
@@ -119,8 +120,14 @@ def _amount_of(cents: str) -> str:
     return f"{cents[:-2].lstrip('0') or '0'}.{cents[-2:]}"
 
 
-def _fail(kind: ErrorKind, message: str, field: str | None) -> BrasilInterfaceError:
-    return BrasilInterfaceError(kind, "boleto.getInfo", f"boleto.getInfo: {message}", field=field)
+def _fail(kind: ErrorKind, rule: str, message: str, field: str | None) -> BrasilInterfaceError:
+    return BrasilInterfaceError(
+        kind,
+        "boleto.getInfo",
+        f"boleto.getInfo: {message}",
+        rule=rule,
+        field=field,
+    )
 
 
 def _window_start(as_of: str | None) -> int:
@@ -129,7 +136,7 @@ def _window_start(as_of: str | None) -> int:
         return _RESTART
     day = parse_day(as_of)
     if day is None:
-        raise _fail(ErrorKind.INVALID_ARGUMENT, "asOf is not an ISO date", "asOf")
+        raise _fail(ErrorKind.INVALID_ARGUMENT, "boleto.R23", "asOf is not an ISO date", "asOf")
     return day - _CYCLE // 2 + 1
 
 
@@ -139,11 +146,11 @@ def _due_date(factor: int, start: int) -> str | None:
         return None
     if factor < _MIN_FACTOR:
         msg = "the due-date factor is not 0000 or 1000 to 9999"
-        raise _fail(ErrorKind.INVALID_INPUT, msg, None)
+        raise _fail(ErrorKind.INVALID_INPUT, "boleto.R20", msg, None)
     day = start + (factor - (start - _BASE)) % _CYCLE
     if not FIRST <= day <= LAST:
         msg = "asOf puts the due date outside years 0001 to 9999"
-        raise _fail(ErrorKind.INVALID_ARGUMENT, msg, "asOf")
+        raise _fail(ErrorKind.INVALID_ARGUMENT, "boleto.R19", msg, "asOf")
     return iso_date(day)
 
 
@@ -184,15 +191,20 @@ def get_info(value: str, *, as_of: str | None = None) -> BoletoInfo:
     start = _window_start(as_of)
     reading = _read(value)
     if reading is None:
-        raise _fail(ErrorKind.INVALID_INPUT, "value is not a barcode or a payment line", None)
+        raise _fail(
+            ErrorKind.INVALID_INPUT,
+            "boleto.R14",
+            "value is not a barcode or a payment line",
+            None,
+        )
     if not reading.digits_ok:
-        raise _fail(ErrorKind.INVALID_CHECK_DIGIT, "check digits do not match", None)
+        raise _fail(ErrorKind.INVALID_CHECK_DIGIT, "boleto.R14", "check digits do not match", None)
     barcode = reading.barcode
     if barcode.startswith("8"):
         return _slip_info(barcode)
     bank_code = barcode[:3]
     if bank_code == "988":
-        raise _fail(ErrorKind.UNSUPPORTED, "the fields of bank 988 are on hold", None)
+        raise _fail(ErrorKind.UNSUPPORTED, "boleto.R17", "the fields of bank 988 are on hold", None)
     return BoletoInfo(
         type="bancario",
         bank_code=bank_code,

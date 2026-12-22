@@ -12,8 +12,8 @@ module BrasilInterface
     private def parts_ok?: (Array[String] parts, ^(String) -> Integer check) -> bool
     private def self.amount_of: (String cents) -> String
     private def amount_of: (String cents) -> String
-    private def self.failure: (:invalid_input | :invalid_check_digit | :unsupported kind, String message) -> Error
-    private def failure: (:invalid_input | :invalid_check_digit | :unsupported kind, String message) -> Error
+    private def self.failure: (:invalid_input | :invalid_check_digit | :unsupported kind, String rule, String message) -> Error
+    private def failure: (:invalid_input | :invalid_check_digit | :unsupported kind, String rule, String message) -> Error
     private def self.due_date: (Integer factor, Integer from) -> String?
     private def due_date: (Integer factor, Integer from) -> String?
     private def self.window_start: (value as_of) -> Integer

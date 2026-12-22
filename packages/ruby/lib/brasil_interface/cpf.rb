@@ -6,7 +6,7 @@ module BrasilInterface
     # Fiscal region of a valid CPF (cpf.R6).
     CpfInfo = Data.define(:fiscal_region, :states)
 
-    SHAPE = Normalise::Shape.new(separators: " .-", pattern: /\A[0-9]{11}\z/, upper: false)
+    SHAPE = Normalise::Shape.new(rule: "cpf.R1", separators: " .-", pattern: /\A[0-9]{11}\z/, upper: false)
     MASK = "ddd.ddd.ddd-dd"
     W1 = [10, 9, 8, 7, 6, 5, 4, 3, 2].freeze
     W2 = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2].freeze
@@ -42,8 +42,8 @@ module BrasilInterface
     # Return the fiscal region of a valid CPF (cpf.R6).
     def get_info(value)
       s = Normalise.canonical!("cpf.getInfo", value, SHAPE)
-      raise Error.new(:invalid_input, "cpf.getInfo", "cpf.getInfo: all digits the same") if Digits.all_same?(s)
-      raise Error.new(:invalid_check_digit, "cpf.getInfo", "cpf.getInfo: check digits do not match") unless check_digits_ok?(s)
+      raise Error.new(:invalid_input, "cpf.getInfo", "cpf.R5", "cpf.getInfo: all digits the same") if Digits.all_same?(s)
+      raise Error.new(:invalid_check_digit, "cpf.getInfo", wrong_digit_rule(s), "cpf.getInfo: check digits do not match") unless check_digits_ok?(s)
 
       region = s[8].to_s
       CpfInfo.new(fiscal_region: region, states: Tables::CPF_REGIONS.fetch(region))
@@ -52,6 +52,11 @@ module BrasilInterface
     # Both check digits match (R3, R4) and the digits are not all the same (R5).
     def valid_digits?(s)
       !Digits.all_same?(s) && check_digits_ok?(s)
+    end
+
+    # The rule a wrong check digit breaks: cpf.R4 when DV1 is right, else cpf.R3.
+    def wrong_digit_rule(s)
+      (Digits.mod11(Digits.weighted_sum(s[0, 9].to_s, W1)) == Digits.char_value(s[9].to_s)) ? "cpf.R4" : "cpf.R3"
     end
 
     def check_digits_ok?(s)
@@ -66,7 +71,7 @@ module BrasilInterface
       "#{base}#{dv1}#{Digits.mod11(Digits.weighted_sum("#{base}#{dv1}", W2))}"
     end
 
-    private_class_method :valid_digits?, :check_digits_ok?, :build
+    private_class_method :valid_digits?, :check_digits_ok?, :wrong_digit_rule, :build
     private_constant :SHAPE, :MASK, :W1, :W2
   end
 end

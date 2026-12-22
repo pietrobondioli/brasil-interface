@@ -31,7 +31,7 @@ internal static class Args
             if (!known.Contains(property.Name))
             {
                 string fn = request.GetProperty("fn").GetString() ?? "";
-                throw new BrasilInterfaceException(ErrorKind.InvalidArgument, fn, $"{fn}: unknown field {property.Name}", property.Name);
+                throw new BrasilInterfaceException(ErrorKind.InvalidArgument, fn, "C-OPT-1", $"{fn}: unknown field {property.Name}", property.Name);
             }
         }
 
@@ -51,7 +51,7 @@ internal static class Args
 
         if (options.ValueKind != JsonValueKind.Object)
         {
-            throw new BrasilInterfaceException(ErrorKind.InvalidArgument, fn, $"{fn}: options must be an object", "options");
+            throw new BrasilInterfaceException(ErrorKind.InvalidArgument, fn, "C-OPT-1", $"{fn}: options must be an object", "options");
         }
 
         IReadOnlyList<string> declared = Registry.DeclaredOptions[fn];
@@ -59,7 +59,7 @@ internal static class Args
         {
             if (!declared.Contains(property.Name))
             {
-                throw new BrasilInterfaceException(ErrorKind.InvalidArgument, fn, $"{fn}: unknown option {property.Name}", property.Name);
+                throw new BrasilInterfaceException(ErrorKind.InvalidArgument, fn, "C-OPT-1", $"{fn}: unknown option {property.Name}", property.Name);
             }
         }
     }
@@ -95,7 +95,7 @@ internal static class Args
     private static BrasilInterfaceException WrongType(JsonElement request, string name)
     {
         string fn = request.GetProperty("fn").GetString() ?? "";
-        return new BrasilInterfaceException(ErrorKind.InvalidArgument, fn, $"{fn}: option {name} has the wrong type", name);
+        return new BrasilInterfaceException(ErrorKind.InvalidArgument, fn, "C-OPT-2", $"{fn}: option {name} has the wrong type", name);
     }
 
     /// <summary>The option, or null when the request has none. CheckOptions has already made options an object.</summary>

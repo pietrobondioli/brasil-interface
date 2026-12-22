@@ -38,3 +38,11 @@ describe("cpf", () => {
     });
   });
 });
+
+describe("cpf getInfo rules", () => {
+  it("names the check digit that is wrong, or the all-same rule (R3, R4, R5)", () => {
+    expect(thrown(() => cpf.getInfo("52998224765"))).toMatchObject({ rule: "cpf.R3" });
+    expect(thrown(() => cpf.getInfo("52998224726"))).toMatchObject({ rule: "cpf.R4" });
+    expect(thrown(() => cpf.getInfo("11111111111"))).toMatchObject({ rule: "cpf.R5" });
+  });
+});

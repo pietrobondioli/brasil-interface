@@ -84,19 +84,23 @@ final class Http {
   static Client clientOf(String fn, String defaultUrl, ClientOptions options) {
     Duration timeout = options.timeout();
     if (timeout.isNegative() || timeout.isZero()) {
-      throw invalidArgument(fn, "timeout", fn + ": timeout must be above 0");
+      throw invalidArgument(fn, "timeout", "C-NET-2", fn + ": timeout must be above 0");
     }
     String root = options.baseUrl().orElse(defaultUrl).replaceFirst("/\\z", "");
     if (!within(root, '!', '~') || !absolute(root)) {
       throw invalidArgument(
           fn,
           "baseUrl",
+          "C-NET-2",
           fn + ": baseUrl is not an absolute http or https URL with a host and no ? or #");
     }
     String agent = options.userAgent();
     if (!within(agent, ' ', '~') || agent.isBlank()) {
       throw invalidArgument(
-          fn, "userAgent", fn + ": userAgent is printable ASCII with a visible character");
+          fn,
+          "userAgent",
+          "C-NET-2",
+          fn + ": userAgent is printable ASCII with a visible character");
     }
     return new Client(fn, root, timeout, agent);
   }
@@ -126,24 +130,25 @@ final class Http {
     }
   }
 
-  static BrasilInterfaceApiException invalidArgument(String fn, String field, String message) {
+  static BrasilInterfaceApiException invalidArgument(
+      String fn, String field, String rule, String message) {
     return new BrasilInterfaceApiException(
-        ApiErrorKind.INVALID_ARGUMENT, fn, message, Optional.of(field), Optional.empty());
+        ApiErrorKind.INVALID_ARGUMENT, fn, rule, message, Optional.of(field), Optional.empty());
   }
 
-  static BrasilInterfaceApiException invalidInput(String fn, String message) {
+  static BrasilInterfaceApiException invalidInput(String fn, String rule, String message) {
     return new BrasilInterfaceApiException(
-        ApiErrorKind.INVALID_INPUT, fn, message, Optional.empty(), Optional.empty());
+        ApiErrorKind.INVALID_INPUT, fn, rule, message, Optional.empty(), Optional.empty());
   }
 
-  /** A 404 on a resource lookup (C-ERR-2). */
-  static BrasilInterfaceApiException notFound(String fn) {
-    return error(ApiErrorKind.NOT_FOUND, fn, "HTTP 404");
+  /** A 404 on a resource lookup, named by the rule that gives it. */
+  static BrasilInterfaceApiException notFound(String fn, String rule) {
+    return error(ApiErrorKind.NOT_FOUND, fn, rule, "HTTP 404");
   }
 
-  /** A reply body outside the shape the rules give. */
+  /** A reply body outside the shape the rules give (C-ERR-2). */
   static BrasilInterfaceApiException mismatch(String fn) {
-    return error(ApiErrorKind.UPSTREAM, fn, "the reply has an unknown shape");
+    return error(ApiErrorKind.UPSTREAM, fn, "C-ERR-2", "the reply has an unknown shape");
   }
 
   /** GET with the C-NET-3 retries. Gives a 2xx or 404 reply, and raises for anything else. */
@@ -158,7 +163,7 @@ final class Http {
       if (reply.status() / 100 == 2 || reply.status() == 404) {
         return reply;
       }
-      failure = error(ApiErrorKind.UPSTREAM, client.fn(), "HTTP " + reply.status());
+      failure = error(ApiErrorKind.UPSTREAM, client.fn(), "C-ERR-2", "HTTP " + reply.status());
       if (!RETRY_STATUS.contains(reply.status())) {
         throw failure;
       }
@@ -179,7 +184,7 @@ final class Http {
   static Object getJson(Client client, String path) {
     Reply reply = get(client, path);
     if (reply.status() == 404) {
-      throw notFound(client.fn());
+      throw notFound(client.fn(), "C-ERR-2");
     }
     return Json.parseOrNone(reply.text());
   }
@@ -201,12 +206,12 @@ final class Http {
       return reply(fn, pending.get(limit.toNanos(), TimeUnit.NANOSECONDS));
     } catch (TimeoutException e) {
       pending.cancel(true);
-      throw error(ApiErrorKind.TIMEOUT, fn, "timeout", e);
+      throw error(ApiErrorKind.TIMEOUT, fn, "C-ERR-2", "timeout", e);
     } catch (ExecutionException e) {
-      throw error(ApiErrorKind.NETWORK, fn, "network", e);
+      throw error(ApiErrorKind.NETWORK, fn, "C-ERR-2", "network", e);
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
-      throw error(ApiErrorKind.NETWORK, fn, "interrupted", e);
+      throw error(ApiErrorKind.NETWORK, fn, "C-ERR-2", "interrupted", e);
     }
   }
 
@@ -215,7 +220,12 @@ final class Http {
       Optional<Duration> retryAfter =
           retryAfterOf(response.headers().firstValue("retry-after").orElse(""));
       throw new BrasilInterfaceApiException(
-          ApiErrorKind.RATE_LIMITED, fn, fn + ": HTTP 429", Optional.empty(), retryAfter);
+          ApiErrorKind.RATE_LIMITED,
+          fn,
+          "C-ERR-2",
+          fn + ": HTTP 429",
+          Optional.empty(),
+          retryAfter);
     }
     return new Reply(response.statusCode(), response.body());
   }
@@ -284,17 +294,18 @@ final class Http {
       Thread.sleep(wait.toMillis());
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
-      throw error(ApiErrorKind.NETWORK, fn, "interrupted", e);
+      throw error(ApiErrorKind.NETWORK, fn, "C-ERR-2", "interrupted", e);
     }
   }
 
-  private static BrasilInterfaceApiException error(ApiErrorKind kind, String fn, String detail) {
+  private static BrasilInterfaceApiException error(
+      ApiErrorKind kind, String fn, String rule, String detail) {
     return new BrasilInterfaceApiException(
-        kind, fn, fn + ": " + detail, Optional.empty(), Optional.empty());
+        kind, fn, rule, fn + ": " + detail, Optional.empty(), Optional.empty());
   }
 
   private static BrasilInterfaceApiException error(
-      ApiErrorKind kind, String fn, String detail, Exception cause) {
-    return new BrasilInterfaceApiException(kind, fn, fn + ": " + detail, cause);
+      ApiErrorKind kind, String fn, String rule, String detail, Exception cause) {
+    return new BrasilInterfaceApiException(kind, fn, rule, fn + ": " + detail, cause);
   }
 }

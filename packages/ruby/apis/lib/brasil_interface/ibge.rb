@@ -119,7 +119,7 @@ module BrasilInterface
       code = trimmed(value)
       return code.upcase if TWO_LETTERS.match?(code) && UFS.include?(code.upcase)
 
-      raise ApiError.bad_argument(fn, "uf", "uf is not one of the 27 codes")
+      raise ApiError.bad_argument(fn, "uf", "C-NORM-9", "uf is not one of the 27 codes")
     end
 
     # A code of seven ASCII digits, or invalid_argument (R2).
@@ -127,7 +127,7 @@ module BrasilInterface
       code = trimmed(value)
       return code if SEVEN_DIGITS.match?(code)
 
-      raise ApiError.bad_argument(fn, "code", "code is not 7 digits")
+      raise ApiError.bad_argument(fn, "code", "ibge.R2", "code is not 7 digits")
     end
 
     # The text of an argument, trimmed; "" when it is not valid UTF-8 text, so it fails the check after.
