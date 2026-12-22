@@ -13,6 +13,9 @@
 //! # Ok::<(), ApiError>(())
 //! ```
 
+/// The spec version this crate implements (C-VER-1).
+pub const SPEC_VERSION: &str = "0.1.0";
+
 pub mod bcb_sgs;
 pub mod ibge;
 
