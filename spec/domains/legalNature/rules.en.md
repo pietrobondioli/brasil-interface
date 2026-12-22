@@ -1,6 +1,6 @@
 # Legal nature (`legalNature`)
 
-> Catalog (generated, do not edit): family `legal-and-registries` · `legalNature.format` (official, read, no contract yet), `legalNature.generate` (official, read, no contract yet), `legalNature.get` (official, read, no contract yet), `legalNature.getDescription` (official, read, no contract yet), `legalNature.isValid` (official, read, no contract yet), `legalNature.list` (official, read, no contract yet), `legalNature.listByCategory` (official, read, no contract yet), `legalNature.parse` (official, read, no contract yet)
+> Catalog (generated, do not edit): family `legal-and-registries` · `legalNature.format` (consensus, read, no contract yet), `legalNature.generate` (consensus, read, no contract yet), `legalNature.get` (consensus, read, no contract yet), `legalNature.getDescription` (consensus, read, no contract yet), `legalNature.isValid` (consensus, read, no contract yet), `legalNature.list` (consensus, read, no contract yet), `legalNature.listByCategory` (consensus, read, no contract yet), `legalNature.parse` (consensus, read, no contract yet)
 
 > This PT-BR text is the normative one (C-DOC-1). It must carry the same rule ids as `rules.pt-br.md`. This English text is a translation.
 
@@ -48,11 +48,17 @@ A record is `{code, description, category}`: the canonical four-digit code, the 
 - Case: not applicable.
 
 ## Rules
-Rules R1 to R7 were used by the earlier pending draft of this function, with other content. They are not reused: the current rules are R8 to R14.
+Rule R7 is retired. It asked for the code format, which the TNJ answers: four digits, printed with a hyphen (R8). The current rules are R1 to R6 and R8 to R14.
 
 
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
+| `legalNature.R1` | The table is CONCLA's Tabela de Natureza Jurídica 2021. It is the only source for codes and descriptions, for every function | all | `concla-natureza-juridica` | official | read |
+| `legalNature.R2` | The data is built from the 2021 PDF, into `data.classifications` (legal nature rows). One record per code in the PDF. No code or description is typed by hand. The data version is the PDF's publication date (C-VER-3), not yet stated | all | `concla-natureza-juridica`; catalog `data.classifications` | consensus | read (table not parsed) |
+| `legalNature.R3` | `isValid(value)` is `true` when the value, after R6, equals a code of the table. Otherwise `false`. It never raises because of the value | isValid | `concla-natureza-juridica`; C-SIG-1 | official | read |
+| `legalNature.R4` | `getDescription(key)` returns the record of a code in the table. A well-formed code that is not in the table gives `none`. An empty, non-string or malformed key also gives `none` | getDescription | `concla-natureza-juridica`; C-NULL-1 | convention | read |
+| `legalNature.R5` | `list()` returns every record of the table, one per code, in PDF order. An empty list is never returned for the full table. No filter (DEC-72) | list | `concla-natureza-juridica`; C-NULL-2 | convention | read |
+| `legalNature.R6` | Normalisation: the value is a string, leading and trailing whitespace are removed (C-NORM-1, C-NORM-2). Nothing else is removed until R8 is read | all | C-NORM-1, C-NORM-2 | convention | - |
 | `legalNature.R8` | After normalisation the code has four digits. The TNJ prints each code as three digits, a hyphen and one last digit | all | `concla-natureza-juridica`, p. 1-2 | official | read |
 | `legalNature.R9` | A code is valid when it is one of the 92 codes printed in the TNJ, with the last digit as printed. Any other four digits are not valid | isValid, get, getDescription, generate, list, listByCategory | `concla-natureza-juridica`, p. 1-2 | official | read |
 | `legalNature.R10` | The first digit is the category: 1 Administração Pública; 2 Entidades empresariais; 3 Entidades sem fins lucrativos; 4 Pessoas físicas; 5 Organizações internacionais e outras instituições extraterritoriais | listByCategory | `concla-natureza-juridica`, p. 1-2 (the five headings) | official | read |

@@ -24,9 +24,9 @@
      "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
     }
    ],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "lei-662-1949",
     "lei-6802-1980",
@@ -34,7 +34,7 @@
     "lei-9093-1995",
     "dr-partc"
    ],
-   "note": "DEC-57, DEC-58: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
+   "note": "DEC-142: business day = Monday to Friday and not a holiday in scope."
   },
   {
    "id": "date.convertToWords",
@@ -51,13 +51,9 @@
    "provenance": "unverified",
    "sourceStatus": null,
    "sources": [
-    "lei-662-1949",
-    "lei-6802-1980",
-    "lei-14759-2023",
-    "lei-9093-1995",
-    "dr-partc"
+    "dr-a18"
    ],
-   "note": "DEC-60: our own words spec. DEC-57, DEC-58: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
+   "note": "DEC-146: stays in date, built on number.convertToWords (number R4 to R9). Pending: no source gives the date form (date open point 10)."
   },
   {
    "id": "date.differenceInBusinessDays",
@@ -81,9 +77,9 @@
      "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
     }
    ],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "lei-662-1949",
     "lei-6802-1980",
@@ -91,7 +87,7 @@
     "lei-9093-1995",
     "dr-partc"
    ],
-   "note": "DEC-57, DEC-58: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
+   "note": "DEC-142: business day = Monday to Friday and not a holiday in scope."
   },
   {
    "id": "date.getHolidays",
@@ -153,9 +149,9 @@
      "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
     }
    ],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "lei-662-1949",
     "lei-6802-1980",
@@ -163,7 +159,7 @@
     "lei-9093-1995",
     "dr-partc"
    ],
-   "note": "DEC-57, DEC-58: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
+   "note": "DEC-142: business day = Monday to Friday and not a holiday in scope."
   },
   {
    "id": "date.isHoliday",
@@ -230,9 +226,9 @@
      "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
     }
    ],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "lei-662-1949",
     "lei-6802-1980",
@@ -240,7 +236,7 @@
     "lei-9093-1995",
     "dr-partc"
    ],
-   "note": "DEC-57, DEC-58: national list (9 fixed + Good Friday); states by provenance; 7 UFs on hold; municipal out."
+   "note": "DEC-142: business day = Monday to Friday and not a holiday in scope."
   },
   {
    "id": "caepf.format",
@@ -565,15 +561,15 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "rfb-faq-cnpj-alfa",
     "in-rfb-2229-2024",
     "dr-a1"
    ],
-   "note": "Alphanumeric supported; lower-case letters are upper-cased first (DEC-13). Remainder 0/1 -> 0 implied by FAQ examples, not stated; confirm with Receita."
+   "note": "DEC-145: positions sourced (rfb-faq-cnpj-alfa Q23, Q24); record field names are a proposal (open point 6)."
   },
   {
    "id": "cnpj.isValid",
@@ -1004,14 +1000,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "nfe-nt-2026-002",
     "dr-a12"
    ],
-   "note": "DEC-60: check-digit rule is community consensus via dr-a8; IN RFB 1.828/2018 mentions CEI coexistence only (art. 23), with no number format or check-digit rule."
+   "note": "DEC-147: rules from dr-a12 (consensus, read). NT 2026.002 not found (nfe-nt-2026-002, missing)."
   },
   {
    "id": "suframa.generate",
@@ -1024,14 +1020,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "nfe-nt-2026-002",
     "dr-a12"
    ],
-   "note": "DEC-60: check-digit rule is community consensus via dr-a8; IN RFB 1.828/2018 mentions CEI coexistence only (art. 23), with no number format or check-digit rule."
+   "note": "DEC-147: rules from dr-a12 (consensus, read). NT 2026.002 not found (nfe-nt-2026-002, missing)."
   },
   {
    "id": "suframa.isValid",
@@ -1044,14 +1040,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "nfe-nt-2026-002",
     "dr-a12"
    ],
-   "note": "DEC-60: check-digit rule is community consensus via dr-a8; IN RFB 1.828/2018 mentions CEI coexistence only (art. 23), with no number format or check-digit rule."
+   "note": "DEC-147: rules from dr-a12 (consensus, read). NT 2026.002 not found (nfe-nt-2026-002, missing)."
   },
   {
    "id": "suframa.parse",
@@ -1064,14 +1060,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "nfe-nt-2026-002",
     "dr-a12"
    ],
-   "note": "DEC-60: check-digit rule is community consensus via dr-a8; IN RFB 1.828/2018 mentions CEI coexistence only (art. 23), with no number format or check-digit rule."
+   "note": "DEC-147: rules from dr-a12 (consensus, read). NT 2026.002 not found (nfe-nt-2026-002, missing)."
   },
   {
    "id": "voterId.format",
@@ -1283,9 +1279,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "anatel-res-749-2022",
     "anatel-res-777-2025",
@@ -1305,9 +1301,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "anatel-res-749-2022",
     "anatel-res-777-2025",
@@ -1327,9 +1323,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "unconfirmed",
    "sources": [
     "anatel-res-749-2022",
     "anatel-res-777-2025",
@@ -1349,9 +1345,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "anatel-res-749-2022",
     "anatel-res-777-2025",
@@ -1567,15 +1563,15 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "sintegra-roteiros-2023",
     "dr-partb",
     "ie-comparison"
    ],
-   "note": "Generates the current (strict) format per UF; UFs whose current format is on hold (MT) raise unsupported. DEC-59: the `dr-partb` table is the master; six UF items on hold; no state act read in full for any UF."
+   "note": "DEC-143: SP commercial form only; other UFs unsupported."
   },
   {
    "id": "ie.isValid",
@@ -1642,13 +1638,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "cnj-provimento-certidoes"
    ],
-   "note": "CNJ acts define the certificate models and the matrícula fields; the matrícula check-digit text has not been found in any source."
+   "note": "DEC-149: CNM structure and book digits from CNJ art. 330 (read); check-digit formula cited (ISO 7064, not read). isValid stays on hold (DEC-2)."
   },
   {
    "id": "certidao.getInfo",
@@ -1661,13 +1657,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
-    "cnj-provimento-certidoes"
+    "cnj-provimento-certidoes",
+    "iso-7064"
    ],
-   "note": "CNJ acts define the certificate models and the matrícula fields; the matrícula check-digit text has not been found in any source."
+   "note": "DEC-149: CNM structure and book digits from CNJ art. 330 (read); check-digit formula cited (ISO 7064, not read). isValid stays on hold (DEC-2)."
   },
   {
    "id": "certidao.isValid",
@@ -1702,13 +1699,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "cnj-provimento-certidoes"
    ],
-   "note": "CNJ acts define the certificate models and the matrícula fields; the matrícula check-digit text has not been found in any source."
+   "note": "DEC-149: CNM structure and book digits from CNJ art. 330 (read); check-digit formula cited (ISO 7064, not read). isValid stays on hold (DEC-2)."
   },
   {
    "id": "legalNature.format",
@@ -1722,7 +1719,7 @@
    "hold": null,
    "partialHolds": [],
    "doc": "uncontracted",
-   "provenance": "official",
+   "provenance": "consensus",
    "sourceStatus": "read",
    "sources": [
     "concla-natureza-juridica"
@@ -1741,7 +1738,7 @@
    "hold": null,
    "partialHolds": [],
    "doc": "uncontracted",
-   "provenance": "official",
+   "provenance": "consensus",
    "sourceStatus": "read",
    "sources": [
     "concla-natureza-juridica"
@@ -1760,7 +1757,7 @@
    "hold": null,
    "partialHolds": [],
    "doc": "uncontracted",
-   "provenance": "official",
+   "provenance": "consensus",
    "sourceStatus": "read",
    "sources": [
     "concla-natureza-juridica"
@@ -1779,7 +1776,7 @@
    "hold": null,
    "partialHolds": [],
    "doc": "uncontracted",
-   "provenance": "official",
+   "provenance": "consensus",
    "sourceStatus": "read",
    "sources": [
     "concla-natureza-juridica"
@@ -1798,7 +1795,7 @@
    "hold": null,
    "partialHolds": [],
    "doc": "uncontracted",
-   "provenance": "official",
+   "provenance": "consensus",
    "sourceStatus": "read",
    "sources": [
     "concla-natureza-juridica"
@@ -1817,7 +1814,7 @@
    "hold": null,
    "partialHolds": [],
    "doc": "uncontracted",
-   "provenance": "official",
+   "provenance": "consensus",
    "sourceStatus": "read",
    "sources": [
     "concla-natureza-juridica"
@@ -1836,7 +1833,7 @@
    "hold": null,
    "partialHolds": [],
    "doc": "uncontracted",
-   "provenance": "official",
+   "provenance": "consensus",
    "sourceStatus": "read",
    "sources": [
     "concla-natureza-juridica"
@@ -1855,7 +1852,7 @@
    "hold": null,
    "partialHolds": [],
    "doc": "uncontracted",
-   "provenance": "official",
+   "provenance": "consensus",
    "sourceStatus": "read",
    "sources": [
     "concla-natureza-juridica"
@@ -1915,9 +1912,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "res-cnj-65-2008",
     "dr-a19",
@@ -1957,9 +1954,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "res-cnj-65-2008",
     "dr-a19",
@@ -2157,9 +2154,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "unconfirmed",
    "sources": [
     "res-bcb-443-2024",
     "febraban-fb-0061-2021",
@@ -2179,9 +2176,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "res-bcb-443-2024",
     "febraban-fb-0061-2021",
@@ -2376,15 +2373,15 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "bcb-manual-iniciacao-pix",
     "bcb-manual-dict",
     "dr-a15"
    ],
-   "note": "DEC-60, DEC-65: formats ship; DICT validity rule on hold; phone DDD check is strict mode."
+   "note": "DEC-148: formats from the DICT manual (read) and dr-a15. Registration is not checked (DEC-60, partial hold)."
   },
   {
    "id": "pixKey.isValid",
@@ -2403,15 +2400,15 @@
      "behaviour": "format checks only"
     }
    ],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "bcb-manual-iniciacao-pix",
     "bcb-manual-dict",
     "dr-a15"
    ],
-   "note": "DEC-60, DEC-65: formats ship; DICT validity rule on hold; phone DDD check is strict mode."
+   "note": "DEC-148: formats from the DICT manual (read) and dr-a15. Registration is not checked (DEC-60, partial hold)."
   },
   {
    "id": "pixCode.build",
@@ -3293,9 +3290,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "anatel-pgcn",
     "anatel-res-749-2022",
@@ -3314,9 +3311,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "anatel-pgcn",
     "anatel-res-749-2022",
@@ -3335,9 +3332,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "anatel-pgcn",
     "anatel-res-749-2022",
@@ -3442,7 +3439,7 @@
     "correios-guia-enderecamento",
     "dr-parte"
    ],
-   "note": "Needs the Correios CEP range table, not read yet. Format from Correios guide (title read); CEP ranges per UF not read."
+   "note": "Blocked by DEC-135: data.cepRanges cannot be bundled (correios-edne-basica, read)."
   },
   {
    "id": "cep.isValid",
@@ -3475,14 +3472,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "correios-guia-enderecamento",
     "dr-parte"
    ],
-   "note": "Format from Correios guide (title read); CEP ranges per UF not read."
+   "note": "R16: canonical 8 digits. Shape only."
   },
   {
    "id": "municipality.getByCode",
@@ -3535,9 +3532,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "ibge-dtb-2025",
     "anatel-pgcn"
@@ -3555,9 +3552,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "ibge-dtb-2025",
     "anatel-pgcn"
@@ -3856,15 +3853,15 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "res-contran-969-2022",
     "dr-a10",
     "res-contran-231-2007"
    ],
-   "note": "Format from Res. 969/2022 Anexo I (read). convertToMercosul from Anexo II (unread): consensus."
+   "note": "DEC-144: canonical form of a plate valid under R6."
   },
   {
    "id": "vin.isValid",
@@ -3945,9 +3942,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "lei-9069-1995",
     "lei-7357-1985",
@@ -3967,9 +3964,9 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "cited",
    "sources": [
     "dr-a18"
    ],
@@ -3986,13 +3983,11 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
+   "doc": "uncontracted",
+   "provenance": "convention",
    "sourceStatus": null,
-   "sources": [
-    "unicode-uax15"
-   ],
-   "note": "No normative rule; Unicode normalisation."
+   "sources": [],
+   "note": "DEC-150: our convention (C-NORM-10, DEC-77); no outside rule. Meaning of capitalize: DEC-136."
   },
   {
    "id": "text.removeAccents",
@@ -4005,13 +4000,11 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
+   "doc": "uncontracted",
+   "provenance": "convention",
    "sourceStatus": null,
-   "sources": [
-    "unicode-uax15"
-   ],
-   "note": "No normative rule; Unicode normalisation."
+   "sources": [],
+   "note": "DEC-150: our convention (C-NORM-10, DEC-77); no outside rule. Meaning of capitalize: DEC-136."
   },
   {
    "id": "ibge.listStates",
@@ -4721,9 +4714,10 @@
    "id": "data.cepRanges",
    "table": "CEP ranges per UF",
    "sources": [
-    "correios-guia-enderecamento"
+    "correios-edne-basica",
+    "correios-busca-cep"
    ],
-   "licence": "unknown",
+   "licence": "No licence found (DEC-135). Owner decision: treat as public facts, credit Correios, accept the risk. Not permission.",
    "usedBy": [
     "cep.getState",
     "cep.generate"
@@ -4733,7 +4727,7 @@
    "hold": null,
    "doc": "pending",
    "provenance": "unverified",
-   "note": "Range table not read yet; e-DNE Básica is the contracted official source (DEC-53)."
+   "note": "Not read yet: the Correios range page shows a CAPTCHA before each lookup (DEC-135). Owner decision to ship cep.getState, 2026-12-22, and to credit Correios in NOTICE together with the table (DEC-135). doc pending."
   },
   {
    "id": "data.holidays",

@@ -1,6 +1,6 @@
 # Município (`municipality`)
 
-> Catálogo (gerado, não editar): família `territory` · `municipality.getByCode` (official, read), `municipality.getCodeByName` (official, read), `municipality.list` (pendente), `municipality.listByAreaCode` (pendente)
+> Catálogo (gerado, não editar): família `territory` · `municipality.getByCode` (official, read), `municipality.getCodeByName` (official, read), `municipality.list` (official, read, ainda sem contrato), `municipality.listByAreaCode` (official, read, ainda sem contrato)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -28,8 +28,8 @@ Licença: o arquivo da DTB não traz licença embutida. Verificação concluída
 |---|---|---|---|---|
 | `municipality.getByCode` | lookup | `(code: string) -> optional<record<MunicipalityInfo>>` | nenhuma | nenhum: a chave nunca gera erro (C-NULL-1) |
 | `municipality.getCodeByName` | lookup | `(name: string, uf: string) -> optional<string>` | nenhuma | `invalid_argument` (UF); o nome nunca gera erro (R5) |
-| `municipality.list` | list · **pendente** | sem doc de comportamento ainda (Pontos em aberto, item 9) | | |
-| `municipality.listByAreaCode` | list · **pendente** | sem doc de comportamento ainda (Pontos em aberto, item 6) | | |
+| `municipality.list` | list | `() -> list<record<MunicipalityInfo>>` | nenhuma | nenhum (R10) |
+| `municipality.listByAreaCode` | list | `(ddd: string) -> list<record<MunicipalityInfo>>` | nenhuma | `invalid_input` (DDD que não é um dos 67 códigos, R11) |
 
 Registro `MunicipalityInfo`: `code` (texto, 7 dígitos), `name` (nome como publicado), `uf` (sigla, 2 letras).
 
@@ -56,6 +56,9 @@ A UF é argumento obrigatório (C-SIG-9). Sem ela, o nome não tem sentido: 240 
 | `municipality.R7` | `getByCode`: o `trim` (C-NORM-2) é aplicado à chave. Se o resultado não são exatamente 7 dígitos ASCII (C-NORM-4), a chave é malformada e o resultado é `none`. Separadores não são removidos: `3550.308` é `none`. Código de 7 dígitos que não está na tabela também dá `none`. Nunca dá erro (C-NULL-1) | getByCode | C-NORM-2; C-NORM-4; C-NULL-1 | convention | - |
 | `municipality.R8` | A tabela `data.municipalities` tem uma linha por município da planilha DTB 2025 (5.571 linhas), com `code` (código como publicado), `name` (nome como publicado, sem edição) e `uf` (sigla, R9). Ordem: código ascendente (C-NULL-2). `dataVersion` 2025-12-31 (data-base da planilha) | getByCode, getCodeByName | `ibge-dtb-2025` (planilha `DTB_Municípios`, linhas 8 a 5578) | official | read |
 | `municipality.R9` | A coluna `uf` é a sigla da UF cujo `id` em `/estados` é igual aos dois primeiros dígitos do código do município (ex.: `id` 35 é SP). Os nomes de UF da planilha conferem com os nomes de `/estados` nas 27 UFs | getByCode, getCodeByName, data.municipalities | `ibge-localidades-api` (`/estados`, campos `id` e `sigla`); `ibge-dtb-2025` (planilha, colunas A e B) | official | read |
+| `municipality.R10` | `list` devolve cada linha de `data.municipalities`: os 5.571 municípios da planilha DTB 2025, cada um como `MunicipalityInfo` (`code`, `name`, `uf`), ordenados por `code` crescente. Sem filtro. O primeiro código é `1100015` (Alta Floresta D'Oeste, RO) e o último é `5300108` (Brasília, DF) | list | `ibge-dtb-2025` (planilha, 5.571 linhas); R8; `anatel-pgcn` (os mesmos 5.571 códigos, conferido em 2026-12-22) | official | read |
+| `municipality.R11` | `listByAreaCode` recebe um DDD (com trim, C-NORM-2). Valor que não é um dos 67 códigos do `areaCode.R1` levanta `invalid_input`. Caso contrário, devolve o `MunicipalityInfo` de cada município vigente cujo DDD é esse código (`areaCode.R2`), ordenado por `code` crescente. Um DDD que cobre duas UFs devolve os municípios das duas (`61`: 13 linhas, DF 1 e GO 12; `42`: 57 linhas, PR 56 e SC 1) | listByAreaCode | `anatel-pgcn` (`CN`, `VIGENTE`, ver `areaCode.R2`, R4, R6); `ibge-dtb-2025` (nome e UF da R8); DEC-139 | official | read |
+| `municipality.R12` | O DDD de cada município vem do `anatel-pgcn`, e o nome e a UF vêm do `ibge-dtb-2025`. Os dois conjuntos de 5.571 códigos são iguais, então todo município da R10 tem um DDD e toda linha de DDD liga a um município | list, listByAreaCode | `anatel-pgcn`; `ibge-dtb-2025` (conferido nos arquivos, 2026-12-22); DEC-139 | official | read |
 
 Não há regra que calcule ou confira o 7º dígito do código (Pontos em aberto, item 10). `getByCode` e `getCodeByName` devolvem os códigos da tabela como estão.
 
@@ -112,9 +115,9 @@ Não há regra que calcule ou confira o 7º dígito do código (Pontos em aberto
 2. **Apóstrofo curvo (U+2019).** Pendente de decisão DEC-86. Recomendação: não dobrar. C-NORM-10 dobra só acentos, pela tabela, e nada mais. Os dados usam só o apóstrofo reto (U+0027), então `’` dá `none`. Opção: dobrar `’` para `'` no passo 3 de R3.
 3. **Hífen e espaço.** Pendente de decisão DEC-86. Recomendação: não trocar hífen por espaço. A DTB escreve `Ji-Paraná` e `Olhos-d'Água` com hífen. Opção: tratar hífen e espaço como o mesmo caractere no passo 3 de R3.
 4. **Dois municípios com o mesmo nome na mesma UF.** Não há caso na DTB 2025: R4 vale. Recomendação: o build do `core` falha se uma versão futura trouxer colisão, assim R4 vale sempre. Se alguma versão precisar de regra para colisão (pendente de decisão DEC-86), as opções são `none`, o menor código, ou um erro novo. Hoje não há regra para isso.
-5. **Coluna do Anatel.** Em aberto: `CO_MUNICIPIO` do `pgcn.zip` é o código IBGE de 7 dígitos? Só o cabeçalho foi lido. Não afeta `getByCode` nem `getCodeByName`. Confirmar ao ler o CSV, para `listByAreaCode`.
-6. **`listByAreaCode`.** Pendente. Depende da coluna do Anatel (item 5) e de uma regra de área por DDD.
+5. **Coluna do Anatel (resolvido).** O `CO_MUNICIPIO` do `pgcn.zip` é o código IBGE de 7 dígitos: os 5.571 códigos vigentes são iguais ao conjunto do DTB 2025 (R12). Não afeta `getByCode` nem `getCodeByName`.
+6. **`listByAreaCode` (resolvido).** Especificado na R11, com as regras de DDD de `areaCode` (DEC-139).
 7. **Data de versão.** `dataVersion` é 2025-12-31, a data-base impressa na planilha. C-VER-3 fala em data de publicação. A publicação (30/03/2026) vem só de `dr-partd`, Tier 2. Confirmar qual usar. Se for a publicação, troca-se só o campo `dataVersion`.
 8. **Fonte alternativa.** Resolvido: `data.municipalities` vem só da planilha DTB. A API de localidades entra só para as siglas (R9).
-9. **`list` pendente.** Listar todas as linhas por código é simples, mas os casos não conseguem afirmar 5.571 linhas sem um formato de contagem ou de prefixo. Fica pendente até o formato ter isso.
+9. **`list` (resolvido).** A R10 define a lista como as 5.571 linhas da planilha DTB 2025, em ordem de código. Os casos afirmam a contagem, o primeiro código e o último código.
 10. **Dígito 7 do código.** Uma revisão diz que o 7º dígito é verificador: pesos 1,2,1,2,1,2 nos seis primeiros dígitos, soma dos dígitos de cada produto, DV = (10 − total mod 10) mod 10. A fórmula confere 5.562 dos 5.571 códigos. Os 9 que não batem: 2201919, 2201988, 2202251, 2611533, 3117836, 3152131, 4305871, 5203939, 5203962. Por isso nenhuma função confere o dígito. Nenhuma fonte com o texto da regra foi lida.

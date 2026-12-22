@@ -1,6 +1,6 @@
 # Natureza jurídica (`legalNature`)
 
-> Catálogo (gerado, não editar): família `legal-and-registries` · `legalNature.format` (official, read, ainda sem contrato), `legalNature.generate` (official, read, ainda sem contrato), `legalNature.get` (official, read, ainda sem contrato), `legalNature.getDescription` (official, read, ainda sem contrato), `legalNature.isValid` (official, read, ainda sem contrato), `legalNature.list` (official, read, ainda sem contrato), `legalNature.listByCategory` (official, read, ainda sem contrato), `legalNature.parse` (official, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `legal-and-registries` · `legalNature.format` (consensus, read, ainda sem contrato), `legalNature.generate` (consensus, read, ainda sem contrato), `legalNature.get` (consensus, read, ainda sem contrato), `legalNature.getDescription` (consensus, read, ainda sem contrato), `legalNature.isValid` (consensus, read, ainda sem contrato), `legalNature.list` (consensus, read, ainda sem contrato), `legalNature.listByCategory` (consensus, read, ainda sem contrato), `legalNature.parse` (consensus, read, ainda sem contrato)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -48,11 +48,17 @@ Um registro é `{code, description, category}`: o código canônico de quatro d�
 - Caixa: não se aplica.
 
 ## Regras
-Os ids R1 a R7 foram usados pelo rascunho pendente anterior desta função, com outro conteúdo. Não são reutilizados: as regras atuais são R8 a R14.
+O id R7 foi retirado: perguntava o formato do código, que o TNJ responde (quatro dígitos, impressos com hífen; R8). As regras atuais são R1 a R6 e R8 a R14.
 
 
 | Id da regra | Enunciado | Aplica-se a | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
+| `legalNature.R1` | A tabela é a Tabela de Natureza Jurídica 2021 do CONCLA. É a única fonte de códigos e descrições, para todas as funções | todas | `concla-natureza-juridica` | official | read |
+| `legalNature.R2` | Os dados saem do PDF de 2021, em `data.classifications` (linhas de natureza jurídica). Um registro por código do PDF. Nenhum código ou descrição é digitado à mão. A versão dos dados é a data de publicação do PDF (C-VER-3), ainda não informada | todas | `concla-natureza-juridica`; catálogo `data.classifications` | consensus | read (tabela não lida em dados) |
+| `legalNature.R3` | `isValid(value)` dá `true` quando o valor, depois do R6, é igual a um código da tabela. Senão dá `false`. Nunca lança erro por causa do valor | isValid | `concla-natureza-juridica`; C-SIG-1 | official | read |
+| `legalNature.R4` | `getDescription(key)` devolve o registro de um código da tabela. Código bem formado que não está na tabela dá `none`. Chave vazia, não string ou malformada também dá `none` | getDescription | `concla-natureza-juridica`; C-NULL-1 | convention | read |
+| `legalNature.R5` | `list()` devolve todos os registros da tabela, um por código, na ordem do PDF. Uma lista vazia nunca sai para a tabela completa. Sem filtro (DEC-72) | list | `concla-natureza-juridica`; C-NULL-2 | convention | read |
+| `legalNature.R6` | Normalização: o valor é uma string, e espaços do começo e do fim saem (C-NORM-1, C-NORM-2). Nada mais sai até o R8 ser lido | todas | C-NORM-1, C-NORM-2 | convention | - |
 | `legalNature.R8` | Depois da normalização o código tem quatro dígitos. A TNJ imprime cada código como três dígitos, um hífen e um último dígito | todas | `concla-natureza-juridica`, p. 1-2 | official | read |
 | `legalNature.R9` | Um código é válido quando é um dos 92 códigos impressos na TNJ, com o último dígito como impresso. Qualquer outro conjunto de quatro dígitos não é válido | isValid, get, getDescription, generate, list, listByCategory | `concla-natureza-juridica`, p. 1-2 | official | read |
 | `legalNature.R10` | O primeiro dígito é a categoria: 1 Administração Pública; 2 Entidades empresariais; 3 Entidades sem fins lucrativos; 4 Pessoas físicas; 5 Organizações internacionais e outras instituições extraterritoriais | listByCategory | `concla-natureza-juridica`, p. 1-2 (os cinco cabeçalhos) | official | read |
