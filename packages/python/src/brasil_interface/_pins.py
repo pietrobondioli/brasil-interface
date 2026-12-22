@@ -12,7 +12,9 @@ from brasil_interface import (
     currency,
     date,
     ie,
+    legal_process,
     municipality,
+    phone,
     pis,
     pix_code,
     renavam,
@@ -275,6 +277,39 @@ class PinIeParse(Protocol):
 pin_ie_parse: PinIeParse = ie.parse
 
 
+class PinLegalProcessIsValid(Protocol):
+    """Signature of legalProcess.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_legal_process_is_valid: PinLegalProcessIsValid = legal_process.is_valid
+
+
+class PinLegalProcessFormat(Protocol):
+    """Signature of legalProcess.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_legal_process_format: PinLegalProcessFormat = legal_process.format
+
+
+class PinLegalProcessGenerate(Protocol):
+    """Signature of legalProcess.generate. pyright checks the library against it."""
+
+    def __call__(self, *, formatted: bool = False) -> str:
+        """Call the function."""
+        ...
+
+
+pin_legal_process_generate: PinLegalProcessGenerate = legal_process.generate
+
+
 class PinMunicipalityGetByCode(Protocol):
     """Signature of municipality.getByCode. pyright checks the library against it."""
 
@@ -295,6 +330,52 @@ class PinMunicipalityGetCodeByName(Protocol):
 
 
 pin_municipality_get_code_by_name: PinMunicipalityGetCodeByName = municipality.get_code_by_name
+
+
+class PinPhoneIsValid(Protocol):
+    """Signature of phone.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_phone_is_valid: PinPhoneIsValid = phone.is_valid
+
+
+class PinPhoneFormat(Protocol):
+    """Signature of phone.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_phone_format: PinPhoneFormat = phone.format
+
+
+class PinPhoneGenerate(Protocol):
+    """Signature of phone.generate. pyright checks the library against it."""
+
+    def __call__(self, *, formatted: bool = False) -> str:
+        """Call the function."""
+        ...
+
+
+pin_phone_generate: PinPhoneGenerate = phone.generate
+
+
+class PinPhoneRemoveInternationalDialingCode(Protocol):
+    """Signature of phone.removeInternationalDialingCode. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_phone_remove_international_dialing_code: PinPhoneRemoveInternationalDialingCode = (
+    phone.remove_international_dialing_code
+)
 
 
 class PinPisIsValid(Protocol):

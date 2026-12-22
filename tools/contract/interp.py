@@ -267,6 +267,9 @@ def call(fn_id: str, args: Sequence[object], options: Obj | None = None) -> obje
     opts = check_options(fn, options or {})
     kind = fn["kind"]
     if kind == "predicate":
+        if not descriptors(c):
+            msg = "predicate has no check-digit descriptor: its rules are prose only"
+            raise NotInContractError(msg)
         return is_valid(c, args[0], opts.get("mode", "permissive"))
     if "unsupported" in fn["errors"] and kind == "format":
         raise Error(kind="unsupported")

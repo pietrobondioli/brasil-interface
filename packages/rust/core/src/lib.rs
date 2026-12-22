@@ -1,5 +1,5 @@
-//! Brazilian documents (CPF, CNPJ, PIS, CNH, voter ID, RENAVAM, state registration),
-//! municipalities, holidays, amounts in words, Pix codes and boletos.
+//! Brazilian documents (CPF, CNPJ, PIS, CNH, voter ID, RENAVAM, state registration, CNJ process
+//! number), phone numbers, municipalities, holidays, amounts in words, Pix codes and boletos.
 //!
 //! `is_valid` never fails because of the value: a bad value gives `false`. The other functions
 //! return [`Error`] with a spec kind. `generate` returns test data only.
@@ -19,7 +19,9 @@ pub mod cpf;
 pub mod currency;
 pub mod date;
 pub mod ie;
+pub mod legal_process;
 pub mod municipality;
+pub mod phone;
 pub mod pis;
 pub mod pix_code;
 pub mod renavam;

@@ -76,6 +76,8 @@ export default defineConfig({
         '@brasil-interface/core/date': tsSrc('domains/date.ts'),
         '@brasil-interface/core/pix-code': tsSrc('domains/pixCode.ts'),
         '@brasil-interface/core/boleto': tsSrc('domains/boleto.ts'),
+        '@brasil-interface/core/phone': tsSrc('domains/phone.ts'),
+        '@brasil-interface/core/legal-process': tsSrc('domains/legalProcess.ts'),
         '@brasil-interface/core': tsSrc('index.ts'),
       },
     },

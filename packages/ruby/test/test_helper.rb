@@ -15,17 +15,30 @@ require "securerandom"
 require "brasil_interface"
 require "brasil_interface/eval"
 
-# The first `count` SecureRandom draws come back as 0 (digit "0"), then the real source. A generator
-# whose first candidate is all one digit must retry, so this reaches its retry branch.
+# The first SecureRandom draws come back as the given values, then the real source. A generator whose first
+# candidate is all one digit must retry, so this reaches its retry branch.
 module ZeroDraws
-  def with_zero_draws(count)
+  def with_zero_draws(count, &) = with_draws(*Array.new(count, 0), &)
+
+  def with_draws(*values)
     real = SecureRandom.method(:random_number)
-    left = count
-    SecureRandom.define_singleton_method(:random_number) { |n| (left -= 1).negative? ? real.call(n) : 0 }
+    queue = values.dup
+    SecureRandom.define_singleton_method(:random_number) { |n| queue.empty? ? real.call(n) : queue.shift }
     yield
   ensure
     SecureRandom.singleton_class.remove_method(:random_number)
   end
 end
 
+# The library error with its kind, function and rule checked (C-ERR-3). The message starts with the spec id.
+module ErrorRule
+  def assert_error(kind, function, rule, &block)
+    error = assert_raises(BrasilInterface::Error, &block)
+
+    assert_equal [kind, function, rule], [error.kind, error.function, error.rule]
+    assert error.message.start_with?(function)
+  end
+end
+
 Minitest::Test.include ZeroDraws
+Minitest::Test.include ErrorRule

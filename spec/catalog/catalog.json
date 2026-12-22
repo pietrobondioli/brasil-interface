@@ -1217,7 +1217,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -1239,7 +1239,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -1261,7 +1261,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -1371,7 +1371,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -1873,7 +1873,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -1894,7 +1894,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -1936,7 +1936,7 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
    "sourceStatus": "cited",
    "sources": [
@@ -4676,8 +4676,8 @@
    "partialHolds": [],
    "status": "ship",
    "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
+   "doc": "written",
+   "provenance": "consensus"
   },
   {
    "id": "data.cepRanges",

@@ -1,0 +1,7 @@
+module BrasilInterface
+  module LegalProcess
+    def self?.valid?: (value) -> bool
+    def self?.format: (value) -> String
+    def self?.generate: (?formatted: value) -> String
+  end
+end
