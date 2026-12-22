@@ -1005,6 +1005,13 @@
    ]
   },
   {
+   "id": "in-rfb-2061-2021",
+   "status": "missing",
+   "url": null,
+   "checked": "2026-12-21",
+   "reason": "Cited as revoking IN RFB 1.845/2018 on the saved IN RFB 1.845/2018 page; text not fetched yet."
+  },
+  {
    "id": "in-rfb-2229-2024",
    "status": "present",
    "fetched": "2026-12-20",

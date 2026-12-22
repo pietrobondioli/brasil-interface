@@ -1,21 +1,21 @@
 //! MCP server over stdio, on the official SDK (`rmcp`). Tools come from the generated table.
-//! Tool results are JSON text; a library error is an `isError` result with the spec kind.
+//! Tool results carry `structuredContent` alongside the JSON text fallback; a library error is an
+//! `isError` result with `{"error": {kind, function, message}}`.
 
-use std::collections::BTreeSet;
 use std::error::Error as StdError;
 use std::future::Future;
 use std::sync::Arc;
 
 use rmcp::model::{
-    CallToolRequestParams, CallToolResponse, CallToolResult, ContentBlock, Implementation,
-    ListToolsResult, PaginatedRequestParams, ServerCapabilities, ServerConfig, Tool,
+    CallToolRequestParams, CallToolResponse, CallToolResult, Implementation, ListToolsResult,
+    PaginatedRequestParams, ServerCapabilities, ServerConfig, Tool, ToolAnnotations,
 };
 use rmcp::service::RequestContext;
 use rmcp::{ErrorData, RoleServer, ServerHandler, ServiceExt};
-use serde_json::{Map, Value, json};
+use serde_json::{Map, Value};
 
 use crate::call::{self, Failure, Request};
-use crate::generated::{COMMANDS, CommandSpec, Kind, MCP_TOOLS, OptionSpec};
+use crate::generated::{COMMANDS, MCP_TOOLS};
 
 const API_TOOL: &str = "api_call";
 /// The option `api_call` does not take: whoever writes the tool call must not choose the host
@@ -57,7 +57,17 @@ impl ServerHandler for Brasili {
         let tools = MCP_TOOLS
             .iter()
             .filter(|tool| tool.name != API_TOOL || self.allow_network)
-            .map(|tool| Tool::new(tool.name, tool.description, schema(tool.name)))
+            .map(|tool| {
+                Tool::new(tool.name, tool.description, parse_schema(tool.input_schema))
+                    .with_raw_output_schema(parse_schema(tool.output_schema))
+                    .with_annotations(
+                        ToolAnnotations::new()
+                            .read_only(true)
+                            .destructive(false)
+                            .idempotent(tool.idempotent)
+                            .open_world(tool.open_world),
+                    )
+            })
             .collect();
         std::future::ready(Ok(ListToolsResult::with_all_items(tools)))
     }
@@ -76,13 +86,13 @@ impl ServerHandler for Brasili {
     }
 }
 
-/// JSON text on success; on failure an `isError` result with `{"error": {kind, function, message}}`.
+/// Structured JSON plus a text JSON fallback; on failure an `isError` result with
+/// `{"error": {kind, function, message}}`. `rmcp` strips non-object `structuredContent` and
+/// `outputSchema` for peers older than `2026-07-28` while preserving the text fallback.
 fn to_result(outcome: Result<Value, Failure>) -> CallToolResult {
     match outcome {
-        Ok(value) => CallToolResult::success(vec![ContentBlock::text(value.to_string())]),
-        Err(failure) => {
-            CallToolResult::error(vec![ContentBlock::text(failure.to_json().to_string())])
-        }
+        Ok(value) => CallToolResult::structured(value),
+        Err(failure) => CallToolResult::structured_error(failure.to_json()),
     }
 }
 
@@ -121,65 +131,6 @@ fn run_tool(
     call::run(&Request { id, args, options })
 }
 
-/// Input schema of a tool: a spec domain id, a spec op id, the arguments and the options.
-fn schema(tool: &str) -> Arc<Map<String, Value>> {
-    let commands: Vec<&CommandSpec> = COMMANDS.iter().filter(|c| c.mcp_tool == tool).collect();
-    let domains: BTreeSet<&str> = commands.iter().map(|c| c.domain).collect();
-    let ops: BTreeSet<&str> = commands.iter().map(|c| c.op).collect();
-    let arity: BTreeSet<usize> = commands.iter().map(|c| c.params.len()).collect();
-    let kinds: BTreeSet<&str> = commands
-        .iter()
-        .flat_map(|c| c.params)
-        .map(|(_, kind)| json_type(*kind))
-        .collect();
-    let options: Map<String, Value> = commands
-        .iter()
-        .flat_map(|c| c.options)
-        .filter(|option| option.json != BASE_URL)
-        .map(|option| (option.json.to_owned(), option_schema(option)))
-        .collect();
-    // A tool whose functions take no argument has no type to list.
-    let items = if kinds.is_empty() {
-        json!({})
-    } else {
-        json!({ "type": kinds })
-    };
-    let schema = json!({
-        "type": "object",
-        "properties": {
-            "domain": { "type": "string", "enum": domains },
-            "op": { "type": "string", "enum": ops },
-            "args": {
-                "type": "array",
-                "items": items,
-                "minItems": arity.first(),
-                "maxItems": arity.last(),
-            },
-            "options": {
-                "type": "object",
-                "properties": options,
-                "additionalProperties": false,
-            },
-        },
-        "required": ["domain", "op", "args"],
-        "additionalProperties": false,
-    });
-    Arc::new(schema.as_object().cloned().unwrap_or_default())
-}
-
-fn option_schema(option: &OptionSpec) -> Value {
-    if option.choices.is_empty() {
-        json!({ "type": json_type(option.kind) })
-    } else {
-        json!({ "type": "string", "enum": option.choices })
-    }
-}
-
-const fn json_type(kind: Kind) -> &'static str {
-    match kind {
-        Kind::Text => "string",
-        Kind::Int => "integer",
-        Kind::Record => "object",
-        Kind::Flag => "boolean",
-    }
+fn parse_schema(raw: &str) -> Arc<Map<String, Value>> {
+    Arc::new(serde_json::from_str(raw).unwrap_or_default())
 }

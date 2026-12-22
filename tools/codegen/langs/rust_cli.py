@@ -45,11 +45,34 @@ MCP_INTRO = {
     "api_call": "Calls a public Brazilian API over the network. "
     "Offered only when brasili mcp runs with --allow-network.",
 }
+# (idempotent, open_world); every tool is read-only and non-destructive.
+MCP_ANNOTATIONS = {
+    "validate": (True, False),
+    "format": (True, False),
+    "parse": (True, False),
+    "generate": (False, False),
+    "inspect": (True, False),
+    "lookup": (True, False),
+    "convert": (True, False),
+    "build": (True, False),
+    "api_call": (True, True),
+}
+# The option api_call strips from MCP input schemas; mcp.rs also refuses it at runtime.
+STRIPPED_MCP_OPTION = "baseUrl"
+# Scalar JSON Schema types by contract type.
+JSON_TYPES = {
+    "string": "string",
+    "date": "string",
+    "decimal": "string",
+    "uf": "string",
+    "bool": "boolean",
+    "int": "integer",
+}
 # What a parameter or an option takes, by contract type. Every other type is text.
 KINDS = {"bool": "Flag", "int": "Int"}
 
-# (spec function, CLI domain, CLI op, provenance text)
-Row = tuple[Function, str, str, str]
+# (spec domain, spec function, CLI domain, CLI op, provenance text)
+Row = tuple[Domain, Function, str, str, str]
 
 
 def rs(text: str) -> str:
@@ -281,10 +304,14 @@ def header_lines(domains: list[Domain]) -> list[str]:
         "    pub options: &'static [OptionSpec],",
         "}",
         "",
-        "/// An MCP tool and its description.",
+        "/// An MCP tool, its description, annotations and JSON schemas.",
         "pub struct McpTool {",
         "    pub name: &'static str,",
         "    pub description: &'static str,",
+        "    pub idempotent: bool,",
+        "    pub open_world: bool,",
+        "    pub input_schema: &'static str,",
+        "    pub output_schema: &'static str,",
         "}",
         "",
     ]
@@ -306,20 +333,107 @@ def domains_table(domains: list[Domain]) -> list[str]:
 def commands_table(rows: list[Row]) -> list[str]:
     """Return the COMMANDS table."""
     out = ["pub const COMMANDS: &[CommandSpec] = &["]
-    for f, cli_domain, cli_op, prov in rows:
+    for _, f, cli_domain, cli_op, prov in rows:
         out += command_lines(f, cli_domain, cli_op, prov)
     return [*out, "];", ""]
 
 
+def json_schema(t: str, d: Domain, *, is_output: bool) -> dict[str, object]:
+    """Return the JSON Schema Draft 2020-12 object for a contract type."""
+    if t in JSON_TYPES:
+        return {"type": JSON_TYPES[t]}
+    item = inner(t, "list")
+    if item is not None:
+        return {"type": "array", "items": json_schema(item, d, is_output=is_output)}
+    item = inner(t, "optional")
+    if item is not None:
+        sub = json_schema(item, d, is_output=is_output)
+        return {**sub, "type": [sub["type"], "null"]}
+    name = record_name(t)
+    fields = d.types[name or t]
+    # Returned records always emit every field (as null when None); input records allow omitting optionals.
+    required = list(fields) if is_output else [k for k, v in fields.items() if inner(v, "optional") is None]
+    return {
+        "type": "object",
+        "properties": {k: json_schema(v, d, is_output=is_output) for k, v in fields.items()},
+        "required": required,
+        "additionalProperties": False,
+    }
+
+
+def option_json_schema(o: Option, d: Domain) -> dict[str, object]:
+    """Return the JSON Schema for one option."""
+    if o.enum_values:
+        return {"type": "string", "enum": o.enum_values}
+    return json_schema(o.type, d, is_output=False)
+
+
+def mcp_input_variant(d: Domain, f: Function) -> dict[str, object]:
+    """Return the discriminated input schema branch for one (domain, op)."""
+    if f.params:
+        args_schema: dict[str, object] = {
+            "type": "array",
+            "prefixItems": [json_schema(p["type"], d, is_output=False) for p in f.params],
+            "items": False,
+            "minItems": len(f.params),
+            "maxItems": len(f.params),
+        }
+    else:
+        args_schema = {"type": "array", "maxItems": 0}
+    options = {names.camel(o.name): option_json_schema(o, d) for o in f.options if o.name != STRIPPED_MCP_OPTION}
+    return {
+        "type": "object",
+        "properties": {
+            "domain": {"type": "string", "const": f.domain},
+            "op": {"type": "string", "const": f.op},
+            "args": args_schema,
+            "options": {"type": "object", "properties": options, "additionalProperties": False},
+        },
+        "required": ["domain", "op", "args"],
+        "additionalProperties": False,
+    }
+
+
+def mcp_output_schema(members: list[tuple[Domain, Function, str]]) -> dict[str, object]:
+    """Return the outputSchema for one MCP tool."""
+    schemas: list[dict[str, object]] = []
+    for d, f, _ in members:
+        candidate = json_schema(f.returns, d, is_output=True)
+        if candidate not in schemas:
+            schemas.append(candidate)
+    if len(schemas) == 1:
+        return schemas[0]
+    if all(s.get("type") == "object" for s in schemas):
+        return {"type": "object", "oneOf": schemas}
+    return {"oneOf": schemas}
+
+
+def compact_json(value: dict[str, object]) -> str:
+    """Serialize a JSON schema compactly as a Rust string literal."""
+    return rs(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
+
+
 def mcp_tool_lines(tool: str, rows: list[Row]) -> list[str]:
-    """Return the McpTool literal of one tool: its intro, then one line per function it groups."""
-    members = [(f, prov) for f, _, _, prov in rows if f.mcp_tool == tool]
+    """Return the McpTool literal of one tool: its intro, functions, annotations and schemas."""
+    members = [(d, f, prov) for d, f, _, _, prov in rows if f.mcp_tool == tool]
     lines = [MCP_INTRO[tool], "", "Functions:"]
-    for f, prov in members:
+    for _, f, prov in members:
         args = ", ".join(p["name"] for p in f.params)
         lines.append(f"- {f.id}({args}): {f.summary['en']} Provenance: {prov}.")
     description = "\n".join(lines)
-    return ["    McpTool {", f"        name: {rs(tool)},", f"        description: {rs(description)},", "    },"]
+    idempotent, open_world = MCP_ANNOTATIONS[tool]
+    input_schema: dict[str, object] = {"type": "object", "oneOf": [mcp_input_variant(d, f) for d, f, _ in members]}
+    output_schema = mcp_output_schema(members)
+    return [
+        "    McpTool {",
+        f"        name: {rs(tool)},",
+        f"        description: {rs(description)},",
+        f"        idempotent: {str(idempotent).lower()},",
+        f"        open_world: {str(open_world).lower()},",
+        f"        input_schema: {compact_json(input_schema)},",
+        f"        output_schema: {compact_json(output_schema)},",
+        "    },",
+    ]
 
 
 def mcp_tools_table(rows: list[Row]) -> list[str]:
@@ -349,7 +463,7 @@ def render(domains: list[Domain]) -> dict[str, str]:
     sources = cast("dict[str, list[dict[str, str]]]", json.loads((ROOT / "spec/catalog/sources.json").read_text()))
     titles = {s["id"]: s["title"] for s in sources["sources"]}
     rows: list[Row] = [
-        (f, names.kebab(d.id), names.kebab(f.op), provenance(cat_by_id[f.id], titles))
+        (d, f, names.kebab(d.id), names.kebab(f.op), provenance(cat_by_id[f.id], titles))
         for d in domains
         for f in d.functions
     ]

@@ -12,23 +12,13 @@ struct Session {
     child: Child,
     stdout: BufReader<ChildStdout>,
     next_id: u64,
+    inline_meta: bool,
 }
 
 impl Session {
-    /// `brasili mcp` with the given flags, initialised and ready for calls.
+    /// `brasili mcp` with the given flags, initialised on `2025-06-18` (legacy handshake).
     fn start(flags: &[&str]) -> Result<Self, Box<dyn Error>> {
-        let mut child = Command::new(env!("CARGO_BIN_EXE_brasili"))
-            .arg("mcp")
-            .args(flags)
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .spawn()?;
-        let stdout = BufReader::new(child.stdout.take().ok_or("stdout")?);
-        let mut session = Self {
-            child,
-            stdout,
-            next_id: 1,
-        };
+        let mut session = Self::spawn(flags, false)?;
         let init = session.request(
             "initialize",
             &json!({
@@ -42,6 +32,27 @@ impl Session {
         Ok(session)
     }
 
+    /// `brasili mcp` speaking protocol `2026-07-28` (inline lifecycle, keeps non-object outputs).
+    fn start_latest(flags: &[&str]) -> Result<Self, Box<dyn Error>> {
+        Self::spawn(flags, true)
+    }
+
+    fn spawn(flags: &[&str], inline_meta: bool) -> Result<Self, Box<dyn Error>> {
+        let mut child = Command::new(env!("CARGO_BIN_EXE_brasili"))
+            .arg("mcp")
+            .args(flags)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .spawn()?;
+        let stdout = BufReader::new(child.stdout.take().ok_or("stdout")?);
+        Ok(Self {
+            child,
+            stdout,
+            next_id: 1,
+            inline_meta,
+        })
+    }
+
     fn send(&mut self, message: &Value) -> Result<(), Box<dyn Error>> {
         let stdin = self.child.stdin.as_mut().ok_or("stdin closed")?;
         writeln!(stdin, "{message}")?;
@@ -53,6 +64,18 @@ impl Session {
     fn request(&mut self, method: &str, params: &Value) -> Result<Value, Box<dyn Error>> {
         let id = self.next_id;
         self.next_id += 1;
+        let mut params = params.clone();
+        if self.inline_meta
+            && let Some(obj) = params.as_object_mut()
+        {
+            obj.insert(
+                "_meta".to_owned(),
+                json!({
+                    "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+                    "io.modelcontextprotocol/clientCapabilities": {},
+                }),
+            );
+        }
         self.send(&json!({ "jsonrpc": "2.0", "id": id, "method": method, "params": params }))?;
         loop {
             let mut line = String::new();
@@ -85,18 +108,24 @@ impl Session {
         Ok(named.collect())
     }
 
-    /// The JSON text of a call that works.
+    /// The JSON text of a call that works, plus `structuredContent` when present.
     fn value(&mut self, name: &str, arguments: &Value) -> Result<Value, Box<dyn Error>> {
         let result = self.call(name, arguments)?;
         assert_eq!(result.get("isError"), Some(&json!(false)), "{result}");
-        text_of(&result)
+        let text = text_of(&result)?;
+        if let Some(structured) = result.get("structuredContent") {
+            assert_eq!(structured, &text, "{result}");
+        }
+        Ok(text)
     }
 
-    /// The error of a call that does not.
+    /// The error of a call that does not, always carrying both text and `structuredContent`.
     fn error(&mut self, name: &str, arguments: &Value) -> Result<Value, Box<dyn Error>> {
         let result = self.call(name, arguments)?;
         assert_eq!(result.get("isError"), Some(&json!(true)), "{result}");
-        Ok(text_of(&result)?.get("error").cloned().ok_or("error")?)
+        let text = text_of(&result)?;
+        assert_eq!(result.get("structuredContent"), Some(&text), "{result}");
+        Ok(text.get("error").cloned().ok_or("error")?)
     }
 }
 
@@ -133,13 +162,94 @@ fn offers_one_tool_per_kind_and_the_network_only_when_allowed() -> TestResult {
     listed.sort();
     assert_eq!(listed, names);
 
-    let options = &tools["api_call"]["inputSchema"]["properties"]["options"]["properties"];
-    assert_eq!(options["timeout"], json!({ "type": "integer" }));
-    assert_eq!(options.get("baseUrl"), None);
-    let args = &tools["build"]["inputSchema"]["properties"]["args"];
-    assert_eq!(args["items"], json!({ "type": ["object"] }));
-    let args = &tools["generate"]["inputSchema"]["properties"]["args"];
-    assert_eq!(args["maxItems"], 0);
+    // Every tool carries annotations; only generate is non-idempotent and only api_call is open-world.
+    for (name, tool) in &tools {
+        let want = json!({
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": name != "generate",
+            "openWorldHint": name == "api_call",
+        });
+        assert_eq!(tool.get("annotations"), Some(&want), "{name}");
+        assert_eq!(tool["inputSchema"]["type"], "object", "{name}");
+        assert!(tool["inputSchema"].get("properties").is_none(), "{name}");
+        assert!(tool["inputSchema"]["oneOf"].is_array(), "{name}");
+    }
+
+    // Legacy 2025-06-18 keeps object outputSchema (inspect) and strips non-object schemas.
+    assert_eq!(tools["inspect"]["outputSchema"]["type"], "object");
+    assert!(tools["inspect"]["outputSchema"]["oneOf"].is_array());
+    for scalar in [
+        "validate", "format", "parse", "generate", "convert", "build",
+    ] {
+        assert!(tools[scalar].get("outputSchema").is_none(), "{scalar}");
+    }
+
+    let api_variants = tools["api_call"]["inputSchema"]["oneOf"]
+        .as_array()
+        .ok_or("api_call oneOf")?;
+    for variant in api_variants {
+        let options = &variant["properties"]["options"]["properties"];
+        assert_eq!(options["timeout"], json!({ "type": "integer" }));
+        assert_eq!(options["userAgent"], json!({ "type": "string" }));
+        assert!(options.get("baseUrl").is_none(), "{variant}");
+    }
+    let build_variant = &tools["build"]["inputSchema"]["oneOf"][0];
+    assert_eq!(build_variant["properties"]["domain"]["const"], "pixCode");
+    assert_eq!(build_variant["properties"]["op"]["const"], "build");
+    let pix_input = &build_variant["properties"]["args"]["prefixItems"][0];
+    assert_eq!(pix_input["type"], "object");
+    assert_eq!(pix_input["additionalProperties"], false);
+    assert_eq!(
+        pix_input["required"],
+        json!(["pixKey", "merchantName", "merchantCity"])
+    );
+    let gen_variants = tools["generate"]["inputSchema"]["oneOf"]
+        .as_array()
+        .ok_or("generate oneOf")?;
+    for variant in gen_variants {
+        assert_eq!(variant["properties"]["args"]["maxItems"], 0, "{variant}");
+    }
+    let validate_variants = tools["validate"]["inputSchema"]["oneOf"]
+        .as_array()
+        .ok_or("validate oneOf")?;
+    let ie_valid = validate_variants
+        .iter()
+        .find(|v| v["properties"]["domain"]["const"] == "ie")
+        .ok_or("ie.isValid")?;
+    assert_eq!(ie_valid["properties"]["args"]["minItems"], 2);
+    assert_eq!(ie_valid["properties"]["args"]["maxItems"], 2);
+    assert_eq!(
+        ie_valid["properties"]["options"]["properties"]["mode"],
+        json!({ "type": "string", "enum": ["permissive", "strict"] })
+    );
+    Ok(())
+}
+
+#[test]
+fn latest_protocol_exposes_output_schemas_and_structured_content() -> TestResult {
+    let mut session = Session::start_latest(&["--allow-network"])?;
+    let tools = session.tools()?;
+    assert_eq!(
+        tools["validate"]["outputSchema"],
+        json!({ "type": "boolean" })
+    );
+    assert_eq!(tools["format"]["outputSchema"], json!({ "type": "string" }));
+    assert_eq!(tools["inspect"]["outputSchema"]["type"], "object");
+    assert!(tools["lookup"]["outputSchema"]["oneOf"].is_array());
+    assert!(tools["api_call"]["outputSchema"]["oneOf"].is_array());
+
+    let result = session.call(
+        "validate",
+        &json!({ "domain": "cpf", "op": "isValid", "args": ["529.982.247-25"] }),
+    )?;
+    assert_eq!(result.get("isError"), Some(&json!(false)), "{result}");
+    assert_eq!(
+        result.get("structuredContent"),
+        Some(&json!(true)),
+        "{result}"
+    );
+    assert_eq!(text_of(&result)?, json!(true));
     Ok(())
 }
 
@@ -171,10 +281,17 @@ fn calls_reach_the_library() -> TestResult {
         "build",
         &json!({ "domain": "pixCode", "op": "build", "args": [input] }),
     )?;
-    let info = session.value(
+    let info_call = session.call(
         "inspect",
         &json!({ "domain": "pixCode", "op": "getInfo", "args": [code] }),
     )?;
+    assert_eq!(info_call.get("isError"), Some(&json!(false)), "{info_call}");
+    let info = text_of(&info_call)?;
+    assert_eq!(
+        info_call.get("structuredContent"),
+        Some(&info),
+        "{info_call}"
+    );
     assert_eq!(info["merchantName"], "Ana");
     let error = session.error(
         "format",

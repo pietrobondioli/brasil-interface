@@ -10,6 +10,7 @@ fmt:
 
 lint:
 	cargo clippy --workspace --all-targets -- -D warnings
+	RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --workspace
 
 test: ## Tests under coverage: 100% lines, regions and functions (conformance cases run in process)
 	LLVM_COV=$$(command -v llvm-cov) LLVM_PROFDATA=$$(command -v llvm-profdata) cargo llvm-cov --workspace --all-targets --fail-under-lines 100 --fail-under-regions 100 --fail-under-functions 100
