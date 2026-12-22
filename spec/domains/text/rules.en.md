@@ -1,6 +1,6 @@
 # Text helpers (`text`)
 
-> Catalog (generated, do not edit): family `words-and-text` · `text.capitalize` (pending), `text.removeAccents` (pending)
+> Catalog (generated, do not edit): family `words-and-text` · `text.capitalize` (convention, no contract yet), `text.removeAccents` (convention, no contract yet)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -20,8 +20,8 @@ No source sets the meaning of `capitalize`, or the list of accented letters. Bot
 
 | Spec id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
-| `text.capitalize` | convert · **pending** | `(value: string) -> string` | none | none (an empty value returns an empty string) |
-| `text.removeAccents` | convert · **pending** | `(value: string) -> string` | none | none (an empty value returns an empty string) |
+| `text.capitalize` | convert | `(value: string) -> string` | none | none (an empty value returns an empty string) |
+| `text.removeAccents` | convert | `(value: string) -> string` | none | none (an empty value returns an empty string) |
 
 ## Normalisation
 
@@ -68,4 +68,4 @@ Properties (C-SIG-3): `removeAccents(removeAccents(x)) == removeAccents(x)`. `ca
 
 1. **Meaning of `capitalize` (DEC-136).** The chosen meaning is "first letter upper case, rest unchanged". The other common meaning, "first letter upper case, rest lower case", would change names such as `"McDonald"`. Open: confirm the choice.
 2. **Letters outside the table (C-NORM-10).** `è`, `ì`, `ò`, `ù`, `ñ` do not fold. They are not Portuguese letters. Open: whether the table should grow. A change would be a new DEC.
-3. **No source for either helper: pending.** Both stay pending. `spec/tools/catalog.py` (`written_errors`) accepts a written function only with an `official` or `consensus` rule, and these helpers have convention rules only. `conventions.md` (provenance `none`) says text helpers carry `none`. Open: let the checker accept `none` for helpers, or label them `consensus` (DEC-60). Decide before they are written.
+3. **No source for either helper: resolved (DEC-150).** Both are written with provenance `convention` and sourceStatus null. `spec/tools/catalog.py` accepts a written helper whose rules are all convention rules, and no outside rule names it. If a source later states a rule for either function, the label moves to `consensus` or `official` with it.

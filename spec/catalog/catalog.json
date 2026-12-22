@@ -51,13 +51,9 @@
    "provenance": "unverified",
    "sourceStatus": null,
    "sources": [
-    "lei-662-1949",
-    "lei-6802-1980",
-    "lei-14759-2023",
-    "lei-9093-1995",
-    "dr-partc"
+    "dr-a18"
    ],
-   "note": "DEC-146: stays pending. Catalog entry is in the wrong domain (date open point 10)."
+   "note": "DEC-146: stays in date, built on number.convertToWords (number R4 to R9). Pending: no source gives the date form (date open point 10)."
   },
   {
    "id": "date.differenceInBusinessDays",
@@ -3969,13 +3965,11 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
+   "doc": "uncontracted",
+   "provenance": "convention",
    "sourceStatus": null,
-   "sources": [
-    "unicode-uax15"
-   ],
-   "note": "No normative rule; Unicode normalisation."
+   "sources": [],
+   "note": "DEC-150: our convention (C-NORM-10, DEC-77); no outside rule. Meaning of capitalize: DEC-136."
   },
   {
    "id": "text.removeAccents",
@@ -3988,13 +3982,11 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
+   "doc": "uncontracted",
+   "provenance": "convention",
    "sourceStatus": null,
-   "sources": [
-    "unicode-uax15"
-   ],
-   "note": "No normative rule; Unicode normalisation."
+   "sources": [],
+   "note": "DEC-150: our convention (C-NORM-10, DEC-77); no outside rule. Meaning of capitalize: DEC-136."
   },
   {
    "id": "ibge.listStates",
@@ -4704,9 +4696,10 @@
    "id": "data.cepRanges",
    "table": "CEP ranges per UF",
    "sources": [
-    "correios-edne-basica"
+    "correios-edne-basica",
+    "correios-busca-cep"
    ],
-   "licence": "Correios e-DNE licence: use limits, no redistribution (correios-edne-basica)",
+   "licence": "Not stated for the range table on the e-DNE page. Inference: not bundled (DEC-135)",
    "usedBy": [
     "cep.getState",
     "cep.generate"
@@ -4716,7 +4709,7 @@
    "hold": null,
    "doc": "pending",
    "provenance": "unverified",
-   "note": "Not bundled (DEC-135). The e-DNE is licensed; the free mode covers only Correios and the company own addresses. doc pending."
+   "note": "Not bundled (DEC-135). Inference, not a Correios term: the Busca CEP Sobre notice limits use to individual CEP queries; the e-DNE page does not mention the UF range table. doc pending."
   },
   {
    "id": "data.holidays",

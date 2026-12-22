@@ -1,6 +1,6 @@
 # Auxiliares de texto (`text`)
 
-> Catálogo (gerado, não editar): família `words-and-text` · `text.capitalize` (pendente), `text.removeAccents` (pendente)
+> Catálogo (gerado, não editar): família `words-and-text` · `text.capitalize` (convention, ainda sem contrato), `text.removeAccents` (convention, ainda sem contrato)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -20,8 +20,8 @@ Nenhuma fonte define o sentido de `capitalize`, nem a lista de letras acentuadas
 
 | Spec id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
-| `text.capitalize` | convert · **pendente** | `(value: string) -> string` | nenhuma | nenhum (valor vazio devolve string vazia) |
-| `text.removeAccents` | convert · **pendente** | `(value: string) -> string` | nenhuma | nenhum (valor vazio devolve string vazia) |
+| `text.capitalize` | convert | `(value: string) -> string` | nenhuma | nenhum (valor vazio devolve string vazia) |
+| `text.removeAccents` | convert | `(value: string) -> string` | nenhuma | nenhum (valor vazio devolve string vazia) |
 
 ## Normalização
 
@@ -68,4 +68,4 @@ Propriedades (C-SIG-3): `removeAccents(removeAccents(x)) == removeAccents(x)`. `
 
 1. **Sentido de `capitalize` (DEC-136).** O sentido escolhido é "primeira letra em maiúscula, o resto sem mudança". O outro sentido comum, "primeira letra em maiúscula, o resto em minúscula", mudaria nomes como `"McDonald"`. Em aberto: confirmar a escolha.
 2. **Letras fora da tabela (C-NORM-10).** `è`, `ì`, `ò`, `ù` e `ñ` não dobram. Não são letras do português. Em aberto: se a tabela deve crescer. Uma mudança seria um DEC novo.
-3. **Sem fonte para as duas: pendente.** As duas continuam pendentes. `spec/tools/catalog.py` (`written_errors`) aceita função escrita só com regra `official` ou `consensus`, e estas funções têm só regras de convenção. `conventions.md` (proveniência `none`) diz que funções auxiliares de texto ficam com `none`. Em aberto: deixar o verificador aceitar `none` para essas funções, ou rotulá-las `consensus` (DEC-60). Decidir antes de serem escritas.
+3. **Sem fonte para as duas: resolvido (DEC-150).** As duas são escritas com proveniência `convention` e sourceStatus nulo. `spec/tools/catalog.py` aceita função auxiliar escrita cujas regras são todas de convenção, e nenhuma regra externa a nomeia. Se uma fonte passar a enunciar uma regra para alguma delas, o rótulo muda para `consensus` ou `official` junto.

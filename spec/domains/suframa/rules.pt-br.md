@@ -58,7 +58,7 @@ Exemplo trabalhado (R5), `200123459`: dígitos 2 0 0 1 2 3 4 5, pesos 9 8 7 6 5 
 - `""` e `"   "`: `isValid` dá `false`; `format` e `parse` levantam `invalid_input` (R1, C-SIG-1). Convenção.
 - `"12345678"` (8 dígitos): forma válida. Canônica `012345678`. O DV dela é 8, mas R5 dá 9: `isValid` é `false`. A forma de entrada de 8 dígitos é o ponto em aberto 4.
 - `"200123459"`: válido (R5). `"200123450"`: DV 0 não é 9: inválido (R5).
-- `"001234569"` (prefixo `00`): inválido (R4), mesmo com o DV certo.
+- `"001234560"` (prefixo `00`): inválido (R4), mesmo com o DV certo.
 - `"1234567890"` (10 dígitos) e `"12345678A"`: inválidos (R1). Sem preenchimento além de 9 (C-NORM-7).
 - `"20.012.345-9"`: inválido (R2). Nenhum separador é removido.
 - Valor com mais de 256 caracteres: `isValid` dá `false` (C-NORM-8).
@@ -74,7 +74,7 @@ Exemplo trabalhado (R5), `200123459`: dígitos 2 0 0 1 2 3 4 5, pesos 9 8 7 6 5 
 | `200123450` | isValid | false | R5 | derived | DV é 9, não 0 |
 | `12345678` | format | `012345678` | R3, R7 | derived | preenchimento à esquerda |
 | `12345678` | isValid | false | R3, R5 | derived | DV esperado 9, valor tem 8 |
-| `001234569` | isValid | false | R4 | derived | prefixo `00` |
+| `001234560` | isValid | false | R4 | derived | prefixo `00` |
 | `1234567890` | format | erro `invalid_input` | R1, R7 | convention | tamanho 10 |
 | `generate()` | generate | 9 dígitos, `isValid` true, sem prefixo `00` | R3, R4, R5, R8 | model | propriedade (oráculo) |
 

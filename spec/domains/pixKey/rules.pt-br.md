@@ -38,7 +38,7 @@ Regras de outros domínios usadas: as regras de CPF de `cpf` (R1-R5) e os dígit
 |---|---|---|---|---|---|
 | `pixKey.R1` | A chave é primeiro aparada (C-NORM-2). Depois precisa casar com o formato de exatamente um tipo (R2-R6). O tipo sai da forma: `+` no início é celular; `@` é e-mail; 11 dígitos são CPF; 14 caracteres `0-9` e `A-Z` são CNPJ; 36 caracteres com hífens nas posições 9, 14, 19 e 24 são chave aleatória. Qualquer outro valor é inválido | todas | `bcb-manual-dict` (tabela de chaves: um formato por tipo); C-NORM-2 | official | read |
 | `pixKey.R2` | Celular: `+55`, um DDD, depois `9` e 8 dígitos: `^\+55[1-9]{2}9\d{8}$`. O DDD tem de ser um dos 67 códigos de `areaCode` (R1), o modo estrito do DEC-65 | isValid, getInfo | `bcb-manual-dict` (E.164, `+XXXXXXXXXXXXX`); `dr-a15` (expressão regular); `areaCode` R1 (lista de DDD) | consensus | read |
-| `pixKey.R3` | E-mail: exatamente um `@`, pelo menos um caractere de cada lado, e no máximo 77 caracteres no total. O resto do formato (a expressão regular da API do DICT) é o ponto em aberto 1 | isValid, getInfo | `bcb-manual-dict` (`xxxxxxxx@xxxxxxx.xxx(.xx)`, máximo 77 caracteres) | official | read |
+| `pixKey.R3` | E-mail: no máximo 77 caracteres no total, no formato `xxxxxxxx@xxxxxxx.xxx(.xx)` do manual do DICT. Leitura nossa, que o manual não imprime: exatamente um `@`, com pelo menos um caractere de cada lado. A expressão regular da API do DICT é o ponto em aberto 1 | isValid, getInfo | `bcb-manual-dict` (linha do e-mail: o formato e o máximo de 77) | convenção | - |
 | `pixKey.R4` | CPF: exatamente 11 dígitos, sem pontos nem traços. Os dígitos têm de passar nas regras de CPF de `cpf` (R3 a R5: dígitos verificadores e valor sem todos os dígitos iguais) | isValid, getInfo | `bcb-manual-dict` (CPF, 11 dígitos, sem separadores); `dr-a15` (`^\d{11}$` e DV válido); `cpf` R3-R5 | consensus | read |
 | `pixKey.R5` | CNPJ: exatamente 14 caracteres de `0`-`9` e `A`-`Z`, sem pontos, barras ou traços. Letra minúscula não é aceita. Os dígitos verificadores têm de passar nas regras de `cnpj` (R5, R6, com o valor ASCII menos 48 de R4) | isValid, getInfo | `bcb-manual-dict` (CNPJ, 14 caracteres alfanuméricos, sem separadores); `dr-a15` (`^[0-9A-Z]{12}\d{2}$`); `cnpj` R4-R6; C-NORM-5 (caixa) | consensus | read |
 | `pixKey.R6` | Chave aleatória: 36 caracteres na forma `8-4-4-4-12` hexadecimal, minúscula (`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`). Os bits de versão e de variante não são conferidos (ponto em aberto 2) | isValid, getInfo | `bcb-manual-dict` (UUID conforme a RFC 4122); `dr-a15` (expressão regular) | consensus | read |
@@ -56,7 +56,7 @@ Regras de outros domínios usadas: as regras de CPF de `cpf` (R1-R5) e os dígit
 - `"12ABC34501DE35"` (CNPJ com letras, DV válido): válido (R5). `"12abc34501de35"` (minúsculas): inválido (R5). `"12.ABC.345/01DE-35"`: inválido (R5).
 - `"123e4567-e89b-12d3-a456-426655440000"` (UUID minúsculo): válido (R6). `"123E4567-E89B-12D3-A456-426655440000"` (maiúsculas): inválido (R6). Ponto em aberto 2.
 - Valor com mais de 256 caracteres: `isValid` dá `false` (C-NORM-8).
-- Nenhum valor cabe em dois tipos: os formatos de R1 não se sobrepõem.
+- Um valor que caberia em dois tipos: `+a@b.co` tem `+` no início e `@`. R1 lê o `+` primeiro, então é celular e falha em R2 (inválido). Nenhum outro par de formatos se sobrepõe: CPF, CNPJ e chave aleatória não têm `+` nem `@`, e os tamanhos são diferentes.
 
 ## Exemplos
 

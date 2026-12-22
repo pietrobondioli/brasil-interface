@@ -344,6 +344,24 @@
       "correios-busca-cep.txt"
      ],
      "original": "correios-busca-cep.html"
+    },
+    {
+     "url": "https://buscacepinter.correios.com.br/app/veja_tambem/sobre/index.php",
+     "sha256": "917c71fb34477df300d8f8ab94ac79c01d57d2f3fe9c6b86e3d8b00fa3bd6f0b",
+     "format": "html",
+     "files": [
+      "correios-busca-cep-sobre.txt"
+     ],
+     "original": "correios-busca-cep-sobre.html"
+    },
+    {
+     "url": "https://buscacepinter.correios.com.br/app/faixa_cep_uf_localidade/index.php",
+     "sha256": "2eb72b0b102922faefbffb8e985e0ebe98203a7d2cd04fd331dd33bf6c84e2d5",
+     "format": "html",
+     "files": [
+      "correios-busca-cep-rendered.txt"
+     ],
+     "original": "correios-busca-cep-rendered.html"
     }
    ]
   },

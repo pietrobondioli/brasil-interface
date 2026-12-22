@@ -58,7 +58,7 @@ Worked example (R5), `200123459`: digits 2 0 0 1 2 3 4 5, weights 9 8 7 6 5 4 3 
 - `""` and `"   "`: `isValid` gives `false`; `format` and `parse` raise `invalid_input` (R1, C-SIG-1). Convention.
 - `"12345678"` (8 digits): valid shape. Canonical `012345678`. Its DV is 8, but R5 gives 9: `isValid` is `false`. The 8-digit input form is open point 4.
 - `"200123459"`: valid (R5). `"200123450"`: DV 0 is not 9: invalid (R5).
-- `"001234569"` (prefix `00`): invalid (R4), even if the DV is right.
+- `"001234560"` (prefix `00`): invalid (R4), even if the DV is right.
 - `"1234567890"` (10 digits) and `"12345678A"`: invalid (R1). No padding beyond 9 (C-NORM-7).
 - `"20.012.345-9"`: invalid (R2). No separator is removed.
 - A value over 256 characters: `isValid` gives `false` (C-NORM-8).
@@ -74,7 +74,7 @@ Worked example (R5), `200123459`: digits 2 0 0 1 2 3 4 5, weights 9 8 7 6 5 4 3 
 | `200123450` | isValid | false | R5 | derived | DV is 9, not 0 |
 | `12345678` | format | `012345678` | R3, R7 | derived | left zero-padding |
 | `12345678` | isValid | false | R3, R5 | derived | DV expected 9, value has 8 |
-| `001234569` | isValid | false | R4 | derived | `00` prefix |
+| `001234560` | isValid | false | R4 | derived | `00` prefix |
 | `1234567890` | format | error `invalid_input` | R1, R7 | convention | length 10 |
 | `generate()` | generate | 9 digits, `isValid` true, no `00` prefix | R3, R4, R5, R8 | model | property (oracle) |
 

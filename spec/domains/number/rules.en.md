@@ -39,7 +39,7 @@ What the sources do **not** settle: the grammar rules themselves (the grammar is
 | `number.R3` | `0` (and any value of only zeros) becomes "zero" | convertToWords | Convention. No source covers zero for a plain number | convention | - |
 | `number.R4` | The value is split into three-digit classes, from the units up: units, mil, milhão, bilhão. A class of value 0 is not written. Each class of value `v` (1 to 999) is written by R5 and R6 | convertToWords | `dr-a18` (grammar, consensus); `lc-214-2025` art. 259 | consensus | cited |
 | `number.R5` | Inside a class: "cem" for exactly 100 ("cem"); "cento" before a ten or a unit ("cento e um"); hundreds 200 to 900 are their own words ("duzentos", "trezentos", "quatrocentos", "quinhentos", "seiscentos", "setecentos", "oitocentos", "novecentos"); the tens and units are their own words; "e" between hundreds, tens and units ("duzentos e trinta e cinco"); "quatorze" or "catorze" by option `fourteen` (R9) | convertToWords | `dr-a18` (grammar, consensus); `res-cmn-5071-2023` art. 6 (cem) | consensus | cited |
-| `number.R6` | Between two adjacent classes, "e" before the last class only when that class is below 100 or a round hundred (100, 200, … 900). Otherwise one space: "mil e duzentos", "mil duzentos e trinta". "mil" never takes "um" before it: "mil", "mil e quinhentos" | convertToWords | `dr-a18` (grammar, consensus); `lc-214-2025` art. 259 and art. 537 §4 (printed) | consensus | cited |
+| `number.R6` | Between two adjacent classes, "e" before the last class only when that class is below 100 or a round hundred (100, 200, … 900). Otherwise one space: "mil e duzentos", "mil duzentos e trinta". "mil" never takes "um" before it: "mil", "mil e quinhentos" | convertToWords | `dr-a18` (grammar, consensus); the printed acts (`lc-214-2025`) do not show this join | consensus | cited |
 | `number.R7` | Scales: "mil" (1 000), "milhão" or "milhões" (1 000 000), "bilhão" or "bilhões" (1 000 000 000). "um" stays before "milhão" and "bilhão" ("um milhão", "dois bilhões"). Plural by the class value. No "de" is written in a plain number ("um milhão e quinhentos mil") | convertToWords | `dr-a18` (grammar, consensus); `lei-15321-2025` art. 2 §1 (printed example, "bilhões", "milhões") | consensus | cited |
 | `number.R8` | Option `gender` (default `masculine`). `feminine` changes "um" to "uma" and "dois" to "duas", and the hundreds 200 to 900 to their feminine forms ("duzentas", "trezentas", "quatrocentas", "quinhentas", "seiscentas", "setecentas", "oitocentas", "novecentas"), in the units class and the mil class only. "milhão" and "bilhão" stay masculine: "um milhão", "dois milhões". Feminine: "duas mil", "duzentas mil". The option is named here (DEC-137) | convertToWords | `dr-a18` (feminine inflection, "duas mil, duzentas, mantendo milhão/bilhão no masculino"); DEC-137 (option name) | consensus | cited |
 | `number.R9` | Option `fourteen` (default `quatorze`). `catorze` is the other allowed spelling. It changes the spelling of 14 in every class: "quatorze", "cento e quatorze", "mil e quatorze". Another value raises `invalid_argument` | convertToWords | `dr-a18` ("quatorze" as standard, "catorze" as a configurable option); same option as `currency.R13` | consensus | cited |
@@ -81,13 +81,13 @@ Worked examples (R4 to R8):
 | `"1000"` | convertToWords | `"mil"` | R7 | derived | R7 |
 | `"1205"` | convertToWords | `"mil duzentos e cinco"` | R5, R6 | derived | R5, R6 |
 | `"1000000"` | convertToWords | `"um milhão"` | R7 | derived | R7 |
-| `"1500000"` | convertToWords | `"um milhão e quinhentos mil"` | R6, R7 | secondary | `lei-15321-2025` art. 2 §1 (printed form) |
+| `"1500000"` | convertToWords | `"um milhão e quinhentos mil"` | R6, R7 | derived | R6, R7 |
 | `"2000"` with `gender: "feminine"` | convertToWords | `"duas mil"` | R8 | secondary | `dr-a18` (feminine) |
 | `"200"` with `gender: "feminine"` | convertToWords | `"duzentas"` | R8 | secondary | `dr-a18` (feminine) |
 | `"14"` with `fourteen: "catorze"` | convertToWords | `"catorze"` | R9 | secondary | `dr-a18` (option) |
 | `"1000000000000"` | convertToWords | `out_of_range` | R10 | convention | R10 |
 
-Propriedade: a palavra de `n` só contém letras minúsculas e espaços (R11).
+Property: the words of `n` contain only lower-case letters and spaces (R11).
 
 ## Open points
 

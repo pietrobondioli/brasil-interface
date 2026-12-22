@@ -38,7 +38,7 @@ Cross-domain rules used: the CPF rules of `cpf` (R1-R5) and the CNPJ check digit
 |---|---|---|---|---|---|
 | `pixKey.R1` | The key is first trimmed (C-NORM-2). Then it must match the format of exactly one type (R2-R6). The type is read from the shape: a `+` at the start is a phone; an `@` is an e-mail; 11 digits are a CPF; 14 characters `0-9` and `A-Z` are a CNPJ; 36 characters with hyphens at positions 9, 14, 19 and 24 are a random key. Any other value is invalid | all | `bcb-manual-dict` (key table: one format per type); C-NORM-2 | official | read |
 | `pixKey.R2` | Phone: `+55`, a DDD, then `9` and 8 digits: `^\+55[1-9]{2}9\d{8}$`. The DDD must be one of the 67 codes of `areaCode` (R1), the strict mode of DEC-65 | isValid, getInfo | `bcb-manual-dict` (E.164, `+XXXXXXXXXXXXX`); `dr-a15` (regular expression); `areaCode` R1 (DDD list) | consensus | read |
-| `pixKey.R3` | E-mail: exactly one `@`, at least one character on each side of it, and at most 77 characters in all. The rest of the format (the regular expression of the DICT API) is open point 1 | isValid, getInfo | `bcb-manual-dict` (`xxxxxxxx@xxxxxxx.xxx(.xx)`, maximum 77 characters) | official | read |
+| `pixKey.R3` | E-mail: at most 77 characters in all, in the shape `xxxxxxxx@xxxxxxx.xxx(.xx)` of the DICT manual. Our reading, not printed in the manual: exactly one `@`, with at least one character on each side. The regular expression of the DICT API is open point 1 | isValid, getInfo | `bcb-manual-dict` (e-mail row: the shape and the 77-character maximum) | convention | - |
 | `pixKey.R4` | CPF: exactly 11 digits, with no dots or dashes. The digits must pass the CPF rules of `cpf` (R3 to R5: check digits and no all-same value) | isValid, getInfo | `bcb-manual-dict` (CPF, 11 digits, no separators); `dr-a15` (`^\d{11}$` and valid DV); `cpf` R3-R5 | consensus | read |
 | `pixKey.R5` | CNPJ: exactly 14 characters from `0`-`9` and `A`-`Z`, with no dots, slashes or dashes. Lower-case letters are not accepted. The check digits must pass the `cnpj` rules (R5, R6, with the ASCII value minus 48 of R4) | isValid, getInfo | `bcb-manual-dict` (CNPJ, 14 characters alphanumeric, no separators); `dr-a15` (`^[0-9A-Z]{12}\d{2}$`); `cnpj` R4-R6; C-NORM-5 (case) | consensus | read |
 | `pixKey.R6` | Random key: 36 characters in the form `8-4-4-4-12` hexadecimal, lower case (`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`). Version and variant bits are not checked (open point 2) | isValid, getInfo | `bcb-manual-dict` (UUID per RFC 4122); `dr-a15` (regular expression) | consensus | read |
@@ -56,7 +56,7 @@ Cross-domain rules used: the CPF rules of `cpf` (R1-R5) and the CNPJ check digit
 - `"12ABC34501DE35"` (CNPJ with letters, valid DV): valid (R5). `"12abc34501de35"` (lower case): invalid (R5). `"12.ABC.345/01DE-35"`: invalid (R5).
 - `"123e4567-e89b-12d3-a456-426655440000"` (lower-case UUID): valid (R6). `"123E4567-E89B-12D3-A456-426655440000"` (upper case): invalid (R6). Open point 2.
 - A value over 256 characters: `isValid` gives `false` (C-NORM-8).
-- A value that could be two types (none exists: the shapes of R1 do not overlap).
+- A value that could be two types: `+a@b.co` has a `+` at the start and an `@`. R1 reads the `+` first, so it is a phone and fails R2 (invalid). No other two shapes overlap: CPF, CNPJ and random keys have no `+` and no `@`, and their lengths differ.
 
 ## Examples
 

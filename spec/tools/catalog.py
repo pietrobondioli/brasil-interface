@@ -38,7 +38,7 @@ KINDS = {
     "network",
     "build",
 }
-PROVENANCE = {"official", "consensus", "none", "unverified"}
+PROVENANCE = {"official", "consensus", "convention", "none", "unverified"}
 SOURCE_STATUS = {"read", "cited", "unconfirmed"}
 STATUS = {"ship", "hold"}
 DOC = {"written", "uncontracted", "pending"}
@@ -126,7 +126,9 @@ def computed(rows: list[RuleRow], op: str) -> tuple[str, str | None]:
     """C-PROV-1: function provenance and source status from its normative rules."""
     norm = [r for r in rows if op in r[1] and r[2] in ("official", "consensus")]
     if not norm:
-        return "none", None
+        # DEC-150: a helper whose rules are all our conventions, with no outside rule, is `convention`.
+        own = [r for r in rows if op in r[1]]
+        return ("convention", None) if own and all(r[2] == "convention" for r in own) else ("none", None)
     prov = "official" if all(r[2] == "official" and r[3] == "read" for r in norm) else "consensus"
     status = max((r[3] for r in norm), key=lambda s: RANK.get(s, 2))
     return prov, status if status in RANK else "unconfirmed"
@@ -142,7 +144,8 @@ def header(fs: list[Row], lang: str) -> str:
         if f["doc"] == "pending":
             return f"`{f['id']}` ({'pending' if lang == 'en' else 'pendente'})"
         gap = "" if f["doc"] == "written" else ", no contract yet" if lang == "en" else ", ainda sem contrato"
-        return f"`{f['id']}` ({f['provenance']}, {f['sourceStatus']}{gap})"
+        status = f["provenance"] if f["sourceStatus"] is None else f"{f['provenance']}, {f['sourceStatus']}"
+        return f"`{f['id']}` ({status}{gap})"
 
     items = ", ".join(item(f) for f in fs)
     if lang == "en":
@@ -223,10 +226,7 @@ def written_errors(written: list[Row], rows: list[RuleRow]) -> list[str]:
     for f in written:
         prov, status = computed(rows, f["op"])
         if prov == "none":
-            errs.append(
-                f"{f['id']}: written, but no official or consensus rule row names it "
-                f"(check the rule ids are `{f['domain']}.Rn`)"
-            )
+            errs.append(f"{f['id']}: written, but no rule row names it (check the rule ids are `{f['domain']}.Rn`)")
         if (f["provenance"], f["sourceStatus"]) != (prov, status):
             errs.append(
                 f"{f['id']}: catalog says {f['provenance']}/{f['sourceStatus']}, "
