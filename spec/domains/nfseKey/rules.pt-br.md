@@ -1,6 +1,6 @@
 # Chave de acesso da NFS-e (`nfseKey`)
 
-> Catálogo (gerado, não editar): família `fiscal-keys` · `nfseKey.getInfo` (consensus, cited, ainda sem contrato), `nfseKey.isValid` (consensus, cited, ainda sem contrato), `nfseKey.parse` (consensus, cited, ainda sem contrato)
+> Catálogo (gerado, não editar): família `fiscal-keys` · `nfseKey.getInfo` (consensus, cited), `nfseKey.isValid` (consensus, cited), `nfseKey.parse` (consensus, cited)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

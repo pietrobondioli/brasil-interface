@@ -21,6 +21,8 @@ use BrasilInterface\Ie;
 use BrasilInterface\LegalProcess;
 use BrasilInterface\LicensePlate;
 use BrasilInterface\Municipality;
+use BrasilInterface\NfeKey;
+use BrasilInterface\NfseKey;
 use BrasilInterface\Phone;
 use BrasilInterface\Pis;
 use BrasilInterface\PixCode;
@@ -82,6 +84,13 @@ final class Registry
             'licensePlate.convertToMercosul' => LicensePlate::convertToMercosul(self::argText('licensePlate.convertToMercosul', 'value', $args[0])),
             'municipality.getByCode' => Municipality::getByCode(self::argText('municipality.getByCode', 'code', $args[0])),
             'municipality.getCodeByName' => Municipality::getCodeByName(self::argText('municipality.getCodeByName', 'name', $args[0]), self::argText('municipality.getCodeByName', 'uf', $args[1])),
+            'nfeKey.isValid' => NfeKey::isValid(self::argText('nfeKey.isValid', 'value', $args[0])),
+            'nfeKey.format' => NfeKey::format(self::argText('nfeKey.format', 'value', $args[0])),
+            'nfeKey.parse' => NfeKey::parse(self::argText('nfeKey.parse', 'value', $args[0])),
+            'nfeKey.getInfo' => NfeKey::getInfo(self::argText('nfeKey.getInfo', 'value', $args[0])),
+            'nfseKey.isValid' => NfseKey::isValid(self::argText('nfseKey.isValid', 'value', $args[0])),
+            'nfseKey.parse' => NfseKey::parse(self::argText('nfseKey.parse', 'value', $args[0])),
+            'nfseKey.getInfo' => NfseKey::getInfo(self::argText('nfseKey.getInfo', 'value', $args[0])),
             'phone.isValid' => Phone::isValid(self::argText('phone.isValid', 'value', $args[0])),
             'phone.format' => Phone::format(self::argText('phone.format', 'value', $args[0])),
             'phone.generate' => Phone::generate(formatted: self::flag('phone.generate', $options, 'formatted', false)),
@@ -154,6 +163,13 @@ final class Registry
         'licensePlate.isValid' => [],
         'municipality.getByCode' => [],
         'municipality.getCodeByName' => [],
+        'nfeKey.format' => [],
+        'nfeKey.getInfo' => [],
+        'nfeKey.isValid' => [],
+        'nfeKey.parse' => [],
+        'nfseKey.getInfo' => [],
+        'nfseKey.isValid' => [],
+        'nfseKey.parse' => [],
         'phone.format' => [],
         'phone.generate' => ['formatted'],
         'phone.isValid' => [],

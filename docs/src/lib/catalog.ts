@@ -177,6 +177,8 @@ const DOMAIN_TITLE_ES: Record<string, string> = {
   email: 'Correo electrónico',
   ibge: 'IBGE (localidades y CNAE)',
   ie: 'Inscripción estatal (SP)',
+  nfeKey: 'Clave de acceso NF-e',
+  nfseKey: 'Clave de acceso NFS-e',
   rg: 'RG (registro general)',
   licensePlate: 'Placa de vehículo',
   municipality: 'Municipio',
@@ -263,7 +265,7 @@ export const CATEGORY_GROUPS: {
   {
     id: 'documents',
     label: { 'pt-BR': 'Documentos', en: 'Documents', es: 'Documentos' },
-    domains: ['cpf', 'cnpj', 'pis', 'cnh', 'voterId', 'renavam', 'ie', 'licensePlate', 'caepf', 'cei', 'cno', 'rg'],
+    domains: ['cpf', 'cnpj', 'pis', 'cnh', 'voterId', 'renavam', 'ie', 'licensePlate', 'caepf', 'cei', 'cno', 'rg', 'nfeKey', 'nfseKey'],
   },
   {
     id: 'payments',

@@ -20,6 +20,8 @@ from brasil_interface import (
     legal_process,
     license_plate,
     municipality,
+    nfe_key,
+    nfse_key,
     phone,
     pis,
     pix_code,
@@ -542,6 +544,83 @@ class PinMunicipalityGetCodeByName(Protocol):
 
 
 pin_municipality_get_code_by_name: PinMunicipalityGetCodeByName = municipality.get_code_by_name
+
+
+class PinNfeKeyIsValid(Protocol):
+    """Signature of nfeKey.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_nfe_key_is_valid: PinNfeKeyIsValid = nfe_key.is_valid
+
+
+class PinNfeKeyFormat(Protocol):
+    """Signature of nfeKey.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_nfe_key_format: PinNfeKeyFormat = nfe_key.format
+
+
+class PinNfeKeyParse(Protocol):
+    """Signature of nfeKey.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_nfe_key_parse: PinNfeKeyParse = nfe_key.parse
+
+
+class PinNfeKeyGetInfo(Protocol):
+    """Signature of nfeKey.getInfo. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> nfe_key.NfeKeyInfo:
+        """Call the function."""
+        ...
+
+
+pin_nfe_key_get_info: PinNfeKeyGetInfo = nfe_key.get_info
+
+
+class PinNfseKeyIsValid(Protocol):
+    """Signature of nfseKey.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_nfse_key_is_valid: PinNfseKeyIsValid = nfse_key.is_valid
+
+
+class PinNfseKeyParse(Protocol):
+    """Signature of nfseKey.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_nfse_key_parse: PinNfseKeyParse = nfse_key.parse
+
+
+class PinNfseKeyGetInfo(Protocol):
+    """Signature of nfseKey.getInfo. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> nfse_key.NfseKeyInfo:
+        """Call the function."""
+        ...
+
+
+pin_nfse_key_get_info: PinNfseKeyGetInfo = nfse_key.get_info
 
 
 class PinPhoneIsValid(Protocol):

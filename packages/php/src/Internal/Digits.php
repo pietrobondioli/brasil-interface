@@ -40,6 +40,27 @@ final class Digits
         return $r < 2 ? 0 : 11 - $r;
     }
 
+    /**
+     * Weights 2 to 9 cycling from the right, as NF-e and NFS-e keys use (R5, R8): the last character gets 2.
+     *
+     * @return list<int>
+     */
+    public static function weightsFromRight(int $n): array
+    {
+        $weights = [];
+        for ($i = 0; $i < $n; $i++) {
+            $weights[] = ($n - 1 - $i) % 8 + 2;
+        }
+
+        return $weights;
+    }
+
+    /** The check digit of a key body (NF-e R5, NFS-e R8): mod 11 of the weighted sum, the last character weighing 2. */
+    public static function keyCheckDigit(string $body): int
+    {
+        return self::mod11(self::weightedSum($body, self::weightsFromRight(\strlen($body))));
+    }
+
     public static function allSame(string $s): bool
     {
         return \count(\array_unique(\str_split($s))) === 1;

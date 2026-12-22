@@ -27,6 +27,8 @@ pub mod ie;
 pub mod legal_process;
 pub mod license_plate;
 pub mod municipality;
+pub mod nfe_key;
+pub mod nfse_key;
 pub mod phone;
 pub mod pis;
 pub mod pix_code;

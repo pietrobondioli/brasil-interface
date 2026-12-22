@@ -1,0 +1,22 @@
+module BrasilInterface
+  module NfeKey
+    class NfeKeyInfo < Data
+      attr_reader uf: String
+      attr_reader year_month: String
+      attr_reader issuer: String
+      attr_reader model: String
+      attr_reader series: String
+      attr_reader number: String
+      attr_reader emission_type: String
+      attr_reader numeric_code: String
+      attr_reader check_digit: String
+
+      def self.new: (uf: String, year_month: String, issuer: String, model: String, series: String, number: String, emission_type: String, numeric_code: String, check_digit: String) -> instance
+    end
+
+    def self?.valid?: (value) -> bool
+    def self?.format: (value) -> String
+    def self?.parse: (value) -> String
+    def self?.get_info: (value) -> NfeKeyInfo
+  end
+end
