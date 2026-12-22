@@ -21,9 +21,27 @@ def test_ten_years_later_moves_29_february_to_1_march() -> None:
     assert ten_years_later(leap) == dt.date(2034, 3, 1).toordinal()
 
 
+def test_ten_years_later_from_9989_reaches_the_last_year_without_passing_it() -> None:
+    """9989 plus ten years is 9999, a real day; from 9990 the window passes the last day."""
+    assert ten_years_later(dt.date(9989, 1, 1).toordinal()) == dt.date(9999, 1, 1).toordinal()
+    assert ten_years_later(dt.date(9990, 1, 1).toordinal()) == LAST + 1
+
+
 def test_ten_years_later_past_year_9999_is_past_the_last_day() -> None:
     """A window that would end after year 9999 ends at the last day."""
     assert ten_years_later(dt.date(9995, 1, 1).toordinal()) == LAST + 1
+
+
+def test_connections_keep_the_port_and_the_timeout_of_the_url() -> None:
+    """The port of the URL (or the scheme's default) and the timeout reach the connection."""
+    https = http_module.connection_for(urlsplit("https://example.test:8443/x"), 1.5)
+    plain = http_module.connection_for(urlsplit("http://example.test:8080/x"), 1.5)
+    default = http_module.connection_for(urlsplit("http://example.test/x"), 1.5)
+    assert (https.port, https.timeout) == (8443, 1.5)
+    assert (plain.port, plain.timeout) == (8080, 1.5)
+    assert (default.port, default.timeout) == (80, 1.5)
+    for connection in (https, plain, default):
+        connection.close()
 
 
 def test_https_urls_get_a_verifying_https_connection_without_connecting() -> None:

@@ -1,23 +1,29 @@
 # Copyright 2023-2026 Pietro Bondioli
 """The client's HTTP: options, Retry-After forms, retries, redirects and the whole-reply timeout."""
 
+import calendar
+import contextlib
 import email.utils
 import socket
+import threading
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from http.client import HTTPConnection
 from typing import Any, Final
 
 import pytest
 
 from brasil_interface_apis import http
 from brasil_interface_apis.errors import ApiErrorKind, BrasilInterfaceApiError
-from brasil_interface_apis.http import Client, client_of, get
-from tests.support import Answer, Recorder
+from brasil_interface_apis.http import Client, client_of, get, get_json
+from tests.support import Answer, Serve
 
-Serve = Callable[[list[Answer]], tuple[str, Recorder]]
 SKEW: Final = 2  # seconds of clock drift the date test allows
 WAIT: Final = 30  # the Retry-After seconds the 429 test sends
 MAX_SECONDS: Final = 3  # a slow reply, with 3 tries at 0.2 s each, must give up well before this
+TRICKLE_BYTES: Final = 30  # the body of the trickle test, one byte at a time
+TRICKLE_GAP: Final = 0.1  # seconds between bytes: under the socket timeout, so the deadline cuts
+TRICKLE_LIMIT: Final = 0.9  # the timeout is 0.5 s; a deadline floored at 1 s would miss this
 
 
 @pytest.fixture
@@ -44,7 +50,16 @@ def failure(call: Callable[[], object]) -> BrasilInterfaceApiError:
 
 @pytest.mark.parametrize(
     ("header", "expected"),
-    [("30", 30), ("0", 0), ("soon", None), ("", None), (None, None)],
+    [
+        ("30", 30),
+        ("0", 0),
+        ("soon", None),
+        ("", None),
+        (None, None),
+        ("\n30", None),
+        ("x7", None),
+        ("X7", None),
+    ],
 )
 def test_retry_after_seconds_and_garbage(header: str | None, expected: int | None) -> None:
     """Seconds are read as a whole number; anything else in neither form gives no wait."""
@@ -104,6 +119,7 @@ def test_each_http_date_form_in_the_past_gives_zero(form: int) -> None:
         ("Sun, 06 Nov 1994 08:49:37 GMT", 0),
         ("Sun Nov  6 08:49:37 1994", 0),
         ("\t Sun, 06 Nov 1994 08:49:37 GMT \t", 0),  # spaces and tabs around are not part of it
+        ("\n7", None),  # only spaces and tabs are trimmed, not a line break
         (" \t30 \t", 30),
         ("99999999999999999999", None),  # more than 18 digits is no wait at all
         ("Sun, 31 Feb 2027 08:49:37 GMT", None),  # no such day
@@ -156,6 +172,31 @@ def test_each_request_names_the_user_agent(serve: Serve) -> None:
     assert recorder.requests == [("/x?a=1&b=2", f"brasil-interface/{http.VERSION}")]
 
 
+def test_each_request_asks_for_json(serve: Serve) -> None:
+    """The request sends Accept: application/json."""
+    base, recorder = serve([Answer(200, "{}")])
+    get(client(base), "/x")
+    assert recorder.accepts == ["application/json"]
+
+
+def test_a_body_that_is_not_utf8_is_read_with_replacement_characters(serve: Serve) -> None:
+    """A reply body is decoded as UTF-8 with replacements, never a network failure."""
+    base, _ = serve([Answer(200, b'["\xff"]')])
+    assert get(client(base), "/x").text == '["\ufffd"]'
+
+
+@pytest.mark.parametrize(("years", "ahead"), [(50, True), (51, False)])
+def test_a_two_digit_year_is_ahead_for_fifty_years_and_no_more(years: int, *, ahead: bool) -> None:
+    """A two-digit year is ahead up to 50 years on, and reads as 100 years back beyond that."""
+    instant = calendar.timegm((time.gmtime().tm_year + years, 1, 1, 0, 0, 0))
+    wait = http.retry_after(http_dates(instant)[1])
+    if ahead:
+        assert wait is not None
+        assert abs(wait - (instant - time.time())) <= SKEW
+    else:
+        assert wait == 0
+
+
 def test_a_redirect_is_not_followed(serve: Serve) -> None:
     """A 3xx raises upstream at once, with no second request (C-NET-6)."""
     base, recorder = serve([Answer(302, "", {"location": "/elsewhere"})])
@@ -181,31 +222,101 @@ def test_a_retry_that_succeeds_returns_the_reply(serve: Serve) -> None:
 
 @pytest.mark.usefixtures("no_waits")
 def test_500_is_not_retried(serve: Serve) -> None:
-    """Only 502, 503 and 504 are retried."""
+    """Only 502, 503 and 504 are retried, and the failure carries its rule."""
     base, recorder = serve([Answer(500)])
-    assert failure(lambda: get(client(base), "/x")).kind is ApiErrorKind.UPSTREAM
+    err = failure(lambda: get(client(base), "/x"))
+    assert (err.kind, err.rule) == (ApiErrorKind.UPSTREAM, "C-ERR-2")
     assert len(recorder.requests) == 1
 
 
 def test_429_raises_rate_limited_with_its_wait(serve: Serve) -> None:
-    """A 429 is not retried, and carries the Retry-After seconds."""
+    """A 429 is not retried, and carries the Retry-After seconds and its rule."""
     base, recorder = serve([Answer(429, "", {"retry-after": str(WAIT)})])
     err = failure(lambda: get(client(base), "/x"))
-    assert err.kind is ApiErrorKind.RATE_LIMITED
-    assert err.retry_after == WAIT
+    assert (err.kind, err.rule, err.retry_after) == (ApiErrorKind.RATE_LIMITED, "C-ERR-2", WAIT)
     assert len(recorder.requests) == 1
 
 
-@pytest.mark.usefixtures("no_waits")
+def test_a_404_from_get_json_is_not_found(serve: Serve) -> None:
+    """A 404 is not_found for a JSON call, naming its function and rule."""
+    base, _ = serve([Answer(404, "{}")])
+    err = failure(lambda: get_json(client(base), "/x"))
+    assert (err.kind, err.function, err.rule) == (ApiErrorKind.NOT_FOUND, "test.fn", "C-ERR-2")
+
+
+@pytest.fixture
+def raw_server() -> Iterator[Callable[[Callable[[socket.socket], None]], int]]:
+    """Return a factory: a raw TCP server whose each connection goes to the given handler."""
+    listener = socket.create_server(("127.0.0.1", 0))
+    done = threading.Event()
+
+    def accept_all(handle: Callable[[socket.socket], None]) -> None:
+        """Hand each connection to the handler, after reading the request."""
+        while not done.is_set():
+            try:
+                conn, _ = listener.accept()
+            except OSError:
+                return
+            with conn, contextlib.suppress(OSError):
+                conn.recv(4096)
+                handle(conn)
+
+    def start(handle: Callable[[socket.socket], None]) -> int:
+        threading.Thread(target=accept_all, args=(handle,), daemon=True).start()
+        port: int = listener.getsockname()[1]
+        return port
+
+    yield start
+    done.set()
+    listener.close()
+
+
+def test_each_connection_is_closed_after_a_keep_alive_reply(
+    raw_server: Callable[[Callable[[socket.socket], None]], int],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A reply that keeps the connection open is closed by the client once it is read."""
+    closed: list[HTTPConnection] = []
+    close = HTTPConnection.close
+
+    def record(self: HTTPConnection) -> None:
+        """Note the close, then close for real."""
+        closed.append(self)
+        close(self)
+
+    monkeypatch.setattr(HTTPConnection, "close", record)
+    port = raw_server(lambda conn: conn.sendall(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n[]"))
+    get(client(f"http://127.0.0.1:{port}"), "/x")
+    assert len(closed) == 1
+
+
+def test_a_body_that_trickles_in_is_cut_off_at_the_timeout(
+    raw_server: Callable[[Callable[[socket.socket], None]], int],
+) -> None:
+    """The timeout covers the whole reply: a body still arriving at the deadline is a timeout."""
+
+    def trickle(conn: socket.socket) -> None:
+        """Send the body one byte at a time, each within the socket timeout."""
+        conn.sendall(f"HTTP/1.1 200 OK\r\nContent-Length: {TRICKLE_BYTES}\r\n\r\n".encode())
+        for _ in range(TRICKLE_BYTES):
+            time.sleep(TRICKLE_GAP)
+            conn.sendall(b"x")
+
+    port = raw_server(trickle)
+    started = time.monotonic()
+    err = failure(lambda: get(client(f"http://127.0.0.1:{port}", 0.5), "/x", len(http.WAITS)))
+    assert err.kind is ApiErrorKind.TIMEOUT
+    assert time.monotonic() - started < TRICKLE_LIMIT
+
+
 def test_a_closed_port_is_a_network_error() -> None:
-    """Nothing listening is a network error, after the retries."""
+    """Nothing listening is a network error, after the retries, with its rule."""
     probe = socket.socket()
     probe.bind(("127.0.0.1", 0))
     port = probe.getsockname()[1]
     probe.close()
-    assert failure(lambda: get(client(f"http://127.0.0.1:{port}"), "/x")).kind is (
-        ApiErrorKind.NETWORK
-    )
+    err = failure(lambda: get(client(f"http://127.0.0.1:{port}"), "/x", len(http.WAITS)))
+    assert (err.kind, err.rule) == (ApiErrorKind.NETWORK, "C-ERR-2")
 
 
 @pytest.mark.usefixtures("no_waits")
@@ -240,20 +351,26 @@ def test_a_base_url_that_is_not_absolute_http_is_refused(base_url: str) -> None:
         ({"base_url": "http://h?"}, "baseUrl", "C-NET-2"),
         ({"base_url": 1}, "baseUrl", "C-OPT-2"),
         ({"user_agent": ""}, "userAgent", "C-NET-2"),
+        ({"user_agent": 2}, "userAgent", "C-OPT-2"),
         ({"timeout": 0}, "timeout", "C-NET-2"),
     ],
 )
 def test_a_bad_option_names_its_spec_field(options: dict[str, Any], field: str, rule: str) -> None:
-    """The error of a bad option names the option by its spec (lowerCamel) name (C-ERR-3)."""
+    """A bad option's error names the option by its spec (lowerCamel) name, and its function."""
     kwargs: dict[str, Any] = {"base_url": None, "timeout": 10, "user_agent": None, **options}
     err = failure(lambda: client_of("test.fn", "http://x", **kwargs))
-    assert (err.kind, err.field, err.rule) == (ApiErrorKind.INVALID_ARGUMENT, field, rule)
+    assert (err.kind, err.function, err.field, err.rule) == (
+        ApiErrorKind.INVALID_ARGUMENT,
+        "test.fn",
+        field,
+        rule,
+    )
 
 
 @pytest.mark.usefixtures("no_waits")
 def test_a_reply_slower_than_the_timeout_is_a_timeout(serve: Serve) -> None:
     """The timeout covers the reply, so a server slow to answer times out."""
-    base, _ = serve([Answer(200, "[]", delay=1.0)])
+    base, _ = serve([Answer(200, "[]", delay=1.5)])
     started = time.monotonic()
     assert failure(lambda: get(client(base, timeout=0.2), "/x")).kind is ApiErrorKind.TIMEOUT
     assert time.monotonic() - started < MAX_SECONDS
