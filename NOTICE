@@ -1,0 +1,27 @@
+Third-party data notices for brasil-interface
+
+The library code and packaging are licensed under the MIT License (see LICENSE).
+Bundled reference datasets remain subject to their original source terms.
+
+---
+
+data.municipalities (spec/data/municipalities.json)
+
+Fonte: IBGE — Divisão Territorial Brasileira (DTB) 2025 e API de Localidades
+
+- Divisão Territorial Brasileira (DTB) 2025 (data base 2025-12-31)
+  https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/divisao_territorial/2025/DTB_2025.zip
+  Member: RELATORIO_DTB_BRASIL_2025_MUNICIPIOS.ods (sheet DTB_Municípios, rows 8–5578)
+- API de Localidades (/estados)
+  https://servicodados.ibge.gov.br/api/v1/localidades/estados
+
+Terms: Brazilian open public data under the Política de Dados Abertos do Poder
+Executivo Federal (Decreto nº 8.777/2016, Art. 2º III and Art. 3º IV) and Lei de
+Acesso à Informação (Lei nº 12.527/2011, Art. 8º §3º II–III). Official
+administrative identifiers and names are also outside copyright protection under
+Lei nº 9.610/1998, Art. 8º IV. IBGE territorial/geospatial products are
+published under CC BY 4.0 where explicitly stated. Note that DTB_2025.zip does
+not include an embedded licence file inside the archive.
+
+Changes: Extracted columns code, name, and uf (sorted ascending by code) into
+JSON and generated language tables. Published values are unchanged.

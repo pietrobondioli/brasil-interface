@@ -20,7 +20,7 @@ A Divisão Territorial Brasileira (DTB) do IBGE lista as UFs, os municípios, os
 
 O que as fontes **não** resolvem: a regra de casamento por nome (a decisão é DEC-45, não uma fonte) e os caracteres especiais dos nomes (Pontos em aberto, itens 2 e 3).
 
-Licença: o arquivo da DTB não diz. `dr-partd` diz "dados públicos oficiais IBGE" e que a licença formal não consta nos excertos. A tabela traz `IBGE public data, licence not stated in the file`.
+Licença: o arquivo da DTB não traz licença embutida. Verificação concluída (ver `NOTICE`): o reuso, a redistribuição e o uso comercial com atribuição (`Fonte: IBGE — Divisão Territorial Brasileira (DTB) 2025 e API de Localidades`) são permitidos pelo Decreto nº 8.777/2016 (Art. 2º III e Art. 3º IV), pela LAI (Lei nº 12.527/2011, Art. 8º §3º II–III) e pela Lei nº 9.610/1998 (Art. 8º IV). Produtos territoriais do IBGE seguem CC BY 4.0 onde declarado.
 
 ## Funções
 
@@ -108,7 +108,7 @@ Não há regra que calcule ou confira o 7º dígito do código (Pontos em aberto
 
 ## Pontos em aberto
 
-1. **Licença da DTB.** Em aberto: o arquivo não traz licença. `dr-partd` diz que a licença formal não consta nos excertos. Antes de publicar o `core`, que leva a tabela, checar a licença no site do IBGE (DEC-66: a licença da fonte decide o que o pacote pode levar).
+1. **Licença da DTB.** Resolvido (DEC-66): o arquivo `DTB_2025.zip` não traz licença embutida, mas os dados são dados abertos públicos do Brasil (Decreto nº 8.777/2016, Art. 2º III e Art. 3º IV; LAI Lei nº 12.527/2011, Art. 8º §3º II–III; Lei nº 9.610/1998, Art. 8º IV; precedentes territoriais do IBGE em CC BY 4.0). Uso comercial, redistribuição e reformatação em pacotes MIT são permitidos mediante atribuição. Atribuição registrada em `NOTICE` na raiz do repositório (`Fonte: IBGE — Divisão Territorial Brasileira (DTB) 2025 e API de Localidades`).
 2. **Apóstrofo curvo (U+2019).** Pendente de decisão DEC-86. Recomendação: não dobrar. C-NORM-10 dobra só acentos, pela tabela, e nada mais. Os dados usam só o apóstrofo reto (U+0027), então `’` dá `none`. Opção: dobrar `’` para `'` no passo 3 de R3.
 3. **Hífen e espaço.** Pendente de decisão DEC-86. Recomendação: não trocar hífen por espaço. A DTB escreve `Ji-Paraná` e `Olhos-d'Água` com hífen. Opção: tratar hífen e espaço como o mesmo caractere no passo 3 de R3.
 4. **Dois municípios com o mesmo nome na mesma UF.** Não há caso na DTB 2025: R4 vale. Recomendação: o build do `core` falha se uma versão futura trouxer colisão, assim R4 vale sempre. Se alguma versão precisar de regra para colisão (pendente de decisão DEC-86), as opções são `none`, o menor código, ou um erro novo. Hoje não há regra para isso.
