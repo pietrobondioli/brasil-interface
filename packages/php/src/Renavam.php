@@ -18,6 +18,9 @@ final class Renavam
     private const PATTERN = '/\A[0-9]{9}(?:[0-9]{2})?\z/';
     private const W = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
 
+    /**
+     * Whether the value is a RENAVAM with its check digit right.
+     */
     public static function isValid(mixed $value): bool
     {
         $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN);
@@ -30,6 +33,9 @@ final class Renavam
         return self::checkDigit($s) === Digits::value($s, 10);
     }
 
+    /**
+     * A random valid RENAVAM. Test data only.
+     */
     public static function generate(): string
     {
         $base = Digits::random(10, Digits::DIGITS);

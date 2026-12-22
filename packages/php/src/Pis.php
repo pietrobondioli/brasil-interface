@@ -19,6 +19,9 @@ final class Pis
     private const MASK = 'ddd.ddddd.dd-d';
     private const W = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
 
+    /**
+     * Whether the value is a PIS with its check digit right.
+     */
     public static function isValid(mixed $value): bool
     {
         $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN);
@@ -26,16 +29,31 @@ final class Pis
         return $s !== null && self::valid($s);
     }
 
+    /**
+     * The PIS with its mask, `000.00000.00-0`.
+     *
+     * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
+     */
     public static function format(mixed $value): string
     {
         return Digits::mask(self::MASK, Normalise::canonicalOrThrow('pis.format', $value, self::SEPARATORS, self::PATTERN));
     }
 
+    /**
+     * The eleven digits of a PIS, without separators.
+     *
+     * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
+     */
     public static function parse(mixed $value): string
     {
         return Normalise::canonicalOrThrow('pis.parse', $value, self::SEPARATORS, self::PATTERN);
     }
 
+    /**
+     * A random valid PIS. Test data only.
+     *
+     * @param bool $formatted return the masked form
+     */
     public static function generate(bool $formatted = false): string
     {
         do {

@@ -21,6 +21,9 @@ final class Cnpj
     private const W1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
     private const W2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
 
+    /**
+     * Whether the value is a CNPJ with both check digits right.
+     */
     public static function isValid(mixed $value): bool
     {
         $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN, upper: true);
@@ -28,16 +31,31 @@ final class Cnpj
         return $s !== null && self::checkDigitsOk($s);
     }
 
+    /**
+     * The CNPJ with its mask, `00.000.000/0000-00`.
+     *
+     * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
+     */
     public static function format(mixed $value): string
     {
         return Digits::mask(self::MASK, Normalise::canonicalOrThrow('cnpj.format', $value, self::SEPARATORS, self::PATTERN, upper: true));
     }
 
+    /**
+     * The fourteen characters of a CNPJ, without separators.
+     *
+     * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
+     */
     public static function parse(mixed $value): string
     {
         return Normalise::canonicalOrThrow('cnpj.parse', $value, self::SEPARATORS, self::PATTERN, upper: true);
     }
 
+    /**
+     * A random valid CNPJ. Test data only.
+     *
+     * @param bool $formatted return the masked form
+     */
     public static function generate(bool $formatted = false): string
     {
         $s = self::build();

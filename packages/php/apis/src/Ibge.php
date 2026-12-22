@@ -16,6 +16,7 @@ final class Ibge
      * The 27 states and their regions, by UF.
      *
      * @return list<State>
+     * @throws BrasilInterfaceApiException invalid_argument for a bad option, network, timeout, not_found, rate_limited or upstream when the API fails
      */
     public static function listStates(?string $baseUrl = null, int|float $timeout = 10, ?string $userAgent = null): array
     {
@@ -31,6 +32,7 @@ final class Ibge
      * The five regions, by code.
      *
      * @return list<Region>
+     * @throws BrasilInterfaceApiException invalid_argument for a bad option, network, timeout, not_found, rate_limited or upstream when the API fails
      */
     public static function listRegions(?string $baseUrl = null, int|float $timeout = 10, ?string $userAgent = null): array
     {
@@ -46,6 +48,7 @@ final class Ibge
      * The municipalities of a UF, by IBGE code.
      *
      * @return list<Municipality>
+     * @throws BrasilInterfaceApiException invalid_argument for a bad `uf` or option, network, timeout, not_found, rate_limited or upstream when the API fails
      */
     public static function listMunicipalities(
         mixed $uf,
@@ -62,7 +65,12 @@ final class Ibge
         return $municipalities;
     }
 
-    /** A municipality by its seven-digit IBGE code, or null when IBGE has none with that code (C-NULL-1). */
+    /**
+     * A municipality by its seven-digit IBGE code, or null when IBGE has none with that code (C-NULL-1).
+     *
+     * @return ?Municipality
+     * @throws BrasilInterfaceApiException invalid_argument for a bad `code` or option, network, timeout, rate_limited or upstream when the API fails
+     */
     public static function getMunicipality(
         mixed $code,
         ?string $baseUrl = null,
@@ -76,7 +84,12 @@ final class Ibge
         return self::oneOf($fn, Http::getJson($client, $path), static fn(string $fn, mixed $raw): Municipality => self::municipalityOf($fn, $raw));
     }
 
-    /** A CNAE subclass by its seven-digit code, or null when IBGE has none with that code (C-NULL-1). */
+    /**
+     * A CNAE subclass by its seven-digit code, or null when IBGE has none with that code (C-NULL-1).
+     *
+     * @return ?CnaeSubclass
+     * @throws BrasilInterfaceApiException invalid_argument for a bad `code` or option, network, timeout, rate_limited or upstream when the API fails
+     */
     public static function getCnae(
         mixed $code,
         ?string $baseUrl = null,

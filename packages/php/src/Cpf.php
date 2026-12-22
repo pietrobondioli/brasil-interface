@@ -21,6 +21,9 @@ final class Cpf
     private const W1 = [10, 9, 8, 7, 6, 5, 4, 3, 2];
     private const W2 = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2];
 
+    /**
+     * Whether the value is a CPF with both check digits right and not all one digit (cpf.R3 to R5).
+     */
     public static function isValid(mixed $value): bool
     {
         $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN);
@@ -28,6 +31,12 @@ final class Cpf
         return $s !== null && self::valid($s);
     }
 
+    /**
+     * The CPF with its mask, `000.000.000-00`. `obfuscate` hides the first three digits and the last two.
+     *
+     * @param bool $obfuscate hide the digits that identify the holder
+     * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
+     */
     public static function format(mixed $value, bool $obfuscate = false): string
     {
         $s = Normalise::canonicalOrThrow('cpf.format', $value, self::SEPARATORS, self::PATTERN);
@@ -38,11 +47,21 @@ final class Cpf
         return Digits::mask(self::MASK, $s);
     }
 
+    /**
+     * The eleven digits of a CPF, without separators.
+     *
+     * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
+     */
     public static function parse(mixed $value): string
     {
         return Normalise::canonicalOrThrow('cpf.parse', $value, self::SEPARATORS, self::PATTERN);
     }
 
+    /**
+     * A random valid CPF. Test data only.
+     *
+     * @param bool $formatted return the masked form
+     */
     public static function generate(bool $formatted = false): string
     {
         do {
@@ -52,7 +71,12 @@ final class Cpf
         return $formatted ? Digits::mask(self::MASK, $s) : $s;
     }
 
-    /** Fiscal region of a valid CPF (cpf.R6). */
+    /**
+     * Fiscal region of a valid CPF (cpf.R6).
+     *
+     * @throws BrasilInterfaceException invalid_input when the value has the wrong shape or all digits are the same
+     * @throws BrasilInterfaceException invalid_check_digit when the check digits do not match
+     */
     public static function getInfo(mixed $value): CpfInfo
     {
         $s = Normalise::canonicalOrThrow('cpf.getInfo', $value, self::SEPARATORS, self::PATTERN);

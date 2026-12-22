@@ -32,6 +32,11 @@ final class Currency
         ['um', ''],
     ];
 
+    /**
+     * The amount as `R$ 1.234,50`. `value` is an amount like `1234.5`.
+     *
+     * @throws BrasilInterfaceException invalid_input when the value is not an amount like 1234.5
+     */
     public static function format(mixed $value): string
     {
         [$whole, $cents] = self::amountOf('currency.format', $value);
@@ -39,7 +44,12 @@ final class Currency
         return 'R$ ' . \strrev(\implode('.', \str_split(\strrev($whole), 3))) . ',' . $cents;
     }
 
-    /** The amount in Portuguese words. `fourteen` picks the word for 14 (`quatorze` by default). */
+    /**
+     * The amount in Portuguese words. `fourteen` picks the word for 14 (`quatorze` by default).
+     *
+     * @throws BrasilInterfaceException invalid_input when the value is not an amount like 1234.5
+     * @throws BrasilInterfaceException out_of_range when the value is one trillion or more
+     */
     public static function convertToWords(mixed $value, Fourteen $fourteen = Fourteen::Quatorze): string
     {
         $fn = 'currency.convertToWords';

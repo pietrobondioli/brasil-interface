@@ -21,6 +21,9 @@ final class VoterId
     private const W1 = [2, 3, 4, 5, 6, 7, 8, 9];
     private const W2 = [7, 8, 9];
 
+    /**
+     * Whether the value is a voter ID with its check digits right. `mode` picks the strict or permissive rule (C-MODE-1).
+     */
     public static function isValid(mixed $value, Mode $mode = Mode::Permissive): bool
     {
         $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN);
@@ -28,12 +31,19 @@ final class VoterId
         return $s !== null && self::ufOk($s) && self::checkDigitsOk($s, $mode);
     }
 
+    /**
+     * The twelve digits of a voter ID, without separators.
+     *
+     * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
+     */
     public static function parse(mixed $value): string
     {
         return Normalise::canonicalOrThrow('voterId.parse', $value, self::SEPARATORS, self::PATTERN);
     }
 
-    /** A strict-mode voter ID with a UF code in 01-28. */
+    /**
+     * A random valid voter ID. Test data only.
+     */
     public static function generate(): string
     {
         $uf = \str_pad((string) Random::int(1, \count(VoterIdData::UF_CODES)), 2, '0', STR_PAD_LEFT);
@@ -44,6 +54,12 @@ final class VoterId
         return $head . $dv1 . $dv2;
     }
 
+    /**
+     * The UF of a valid voter ID.
+     *
+     * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
+     * @throws BrasilInterfaceException invalid_check_digit when the check digits do not match
+     */
     public static function getInfo(mixed $value): VoterIdInfo
     {
         $s = Normalise::canonicalOrThrow('voterId.getInfo', $value, self::SEPARATORS, self::PATTERN);

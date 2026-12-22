@@ -3,6 +3,17 @@
     "description": "Brazilian document validators: CPF, CNPJ, PIS, CNH, voter ID, RENAVAM. Generated values are test data only.",
     "type": "library",
     "license": "MIT",
+    "keywords": ["brazil", "brasil", "cpf", "cnpj", "pis", "cnh", "renavam", "voter-id", "pix", "boleto", "validation"],
+    "homepage": "https://github.com/pietrobondioli/brasil-interface",
+    "authors": [
+        {
+            "name": "Pietro Bondioli"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/pietrobondioli/brasil-interface/issues",
+        "source": "https://github.com/pietrobondioli/brasil-interface"
+    },
     "require": {
         "php": "^8.4",
         "ext-mbstring": "*"
@@ -16,13 +27,13 @@
     },
     "autoload": {
         "psr-4": {
-            "BrasilInterface\\": "src/",
-            "BrasilInterface\\Apis\\": "apis/src/"
+            "BrasilInterface\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
             "BrasilInterface\\Tests\\": "tests/",
+            "BrasilInterface\\Apis\\": "apis/src/",
             "BrasilInterface\\Apis\\Tests\\": "apis/tests/"
         }
     },
