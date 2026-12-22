@@ -126,10 +126,11 @@ internal static class Http
     }
 
     /// <summary>One request, with no retry. A 429 raises here; any other status comes back.</summary>
-    private static async Task<Reply> SendAsync(HttpClient http, Client client, string path)
+    private static async Task<Reply> SendAsync(HttpClient http, Client client, string path, CancellationToken cancellationToken)
     {
         TimeSpan deadline = client.Timeout < LongestTimer ? client.Timeout : LongestTimer;
-        using var cancel = new CancellationTokenSource(deadline);
+        using var cancel = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        cancel.CancelAfter(deadline);
         try
         {
             using var request = new HttpRequestMessage(HttpMethod.Get, client.BaseUrl + path);
@@ -148,20 +149,22 @@ internal static class Http
         }
         catch (Exception e) when (e is HttpRequestException or IOException or OperationCanceledException)
         {
+            // The caller's own cancellation is not a timeout: it surfaces as OperationCanceledException.
+            cancellationToken.ThrowIfCancellationRequested();
             ApiErrorKind kind = cancel.IsCancellationRequested ? ApiErrorKind.Timeout : ApiErrorKind.Network;
             throw new BrasilInterfaceApiException(kind, client.Fn, $"{client.Fn}: {kind}", inner: e);
         }
     }
 
     /// <summary>GET with the retries. Gives a 2xx or 404 reply, and raises for anything else.</summary>
-    internal static async Task<Reply> GetAsync(HttpClient http, Client client, string path)
+    internal static async Task<Reply> GetAsync(HttpClient http, Client client, string path, CancellationToken cancellationToken)
     {
         for (int attempt = 0; ; attempt++)
         {
             BrasilInterfaceApiException failure;
             try
             {
-                Reply reply = await SendAsync(http, client, path).ConfigureAwait(false);
+                Reply reply = await SendAsync(http, client, path, cancellationToken).ConfigureAwait(false);
                 if ((reply.Status is >= 200 and < 300) || reply.Status == 404)
                 {
                     return reply;
@@ -183,7 +186,7 @@ internal static class Http
                 throw failure;
             }
 
-            await Task.Delay(Waits[attempt]).ConfigureAwait(false);
+            await Task.Delay(Waits[attempt], cancellationToken).ConfigureAwait(false);
         }
     }
 
@@ -202,9 +205,9 @@ internal static class Http
     }
 
     /// <summary>The JSON of a 2xx reply. A 404 raises not_found.</summary>
-    internal static async Task<JsonElement?> GetJsonAsync(HttpClient http, Client client, string path)
+    internal static async Task<JsonElement?> GetJsonAsync(HttpClient http, Client client, string path, CancellationToken cancellationToken)
     {
-        Reply reply = await GetAsync(http, client, path).ConfigureAwait(false);
+        Reply reply = await GetAsync(http, client, path, cancellationToken).ConfigureAwait(false);
         if (reply.Status == 404)
         {
             throw new BrasilInterfaceApiException(ApiErrorKind.NotFound, client.Fn, $"{client.Fn}: HTTP 404");

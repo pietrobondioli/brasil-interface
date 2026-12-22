@@ -45,4 +45,41 @@ public class DefaultHostTests
         ];
         Assert.Equal(expected, script.Uris);
     }
+
+    [Fact]
+    public async Task EachFunctionStopsWithCancellationWhenItsTokenIsCancelled()
+    {
+        using var script = new Script(Enumerable.Range(0, 12).Select(_ => Script.Hang()).ToArray());
+        using var cancelled = new CancellationTokenSource();
+        await cancelled.CancelAsync().ConfigureAwait(true);
+        CancellationToken token = cancelled.Token;
+        HttpClient original = Http.Shared;
+        Http.Shared = script.Http;
+        try
+        {
+            Func<Task>[] calls =
+            [
+                () => Ibge.ListStatesAsync(token),
+                () => Ibge.ListStatesAsync(null, token),
+                () => Ibge.ListRegionsAsync(token),
+                () => Ibge.ListRegionsAsync(null, token),
+                () => Ibge.ListMunicipalitiesAsync("SP", token),
+                () => Ibge.ListMunicipalitiesAsync("SP", null, token),
+                () => Ibge.GetMunicipalityAsync("3550308", token),
+                () => Ibge.GetMunicipalityAsync("3550308", null, token),
+                () => Ibge.GetCnaeAsync("4929902", token),
+                () => Ibge.GetCnaeAsync("4929902", null, token),
+                () => BcbSgs.GetSeriesAsync(433, "2024-01-01", "2024-01-01", token),
+                () => BcbSgs.GetSeriesAsync(433, "2024-01-01", "2024-01-01", null, token),
+            ];
+            foreach (Func<Task> call in calls)
+            {
+                await Assert.ThrowsAnyAsync<OperationCanceledException>(call).ConfigureAwait(true);
+            }
+        }
+        finally
+        {
+            Http.Shared = original;
+        }
+    }
 }
