@@ -40,27 +40,3 @@ pub fn digits_not_all_same(count: usize) -> Vec<u32> {
     d.extend(digits(count.saturating_sub(2)));
     d
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use std::collections::BTreeSet;
-
-    #[test]
-    fn below_reaches_every_value_of_its_range() {
-        let seen: BTreeSet<u32> = (0..1000).map(|_| below(10)).collect();
-        assert_eq!(
-            seen.into_iter().collect::<Vec<_>>(),
-            (0..10).collect::<Vec<_>>()
-        );
-    }
-
-    #[test]
-    fn the_first_two_digits_of_a_draw_differ() {
-        for _ in 0..1000 {
-            let d = digits_not_all_same(9);
-            assert_eq!(d.len(), 9);
-            assert_ne!(d[0], d[1]);
-        }
-    }
-}

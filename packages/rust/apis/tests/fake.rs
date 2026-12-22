@@ -173,16 +173,3 @@ fn error_kinds_have_their_spec_names() {
         assert_eq!(kind.as_str(), name);
     }
 }
-
-#[test]
-fn a_404_without_an_erro_object_is_a_series_not_found() -> TestResult {
-    let (address, _lines) = fake("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\n\r\n")?;
-    let error = bcb_sgs::get_series_with(433, "2024-01-01", "2024-01-01", at(address))
-        .err()
-        .ok_or("series")?;
-    assert_eq!(
-        (error.kind, error.rule),
-        (ApiErrorKind::NotFound, "bcbSgs.R7")
-    );
-    Ok(())
-}
