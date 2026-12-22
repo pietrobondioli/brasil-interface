@@ -2146,6 +2146,130 @@
    "reason": "Named by cnj-provimento-certidoes art. 330. The law text is not in evidence; not read."
   },
   {
+   "id": "cep-go-xutils",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "parts": [
+    {
+     "url": "https://github.com/thiagozs/go-xutils/blob/91f42d4b1ca65e7a8b016ac7da4d17260dbb497b/LICENSE",
+     "sha256": "4825c55fe11b4028f181325598ebca93d3779285dbe621e9a14b1436c27af49a",
+     "format": "txt",
+     "files": [
+      "cep-lists/go-xutils-LICENSE.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cep-brazilian-utils",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "parts": [
+    {
+     "url": "https://github.com/brazilian-utils/javascript/blob/0f0f9a1539d7263a08e245e9b03f8f7dffc7cd9e/src/_internals/constants/cep-ranges.ts",
+     "sha256": "a80bbceebe2acf4fbe62efafb87ba49624e5ba50c7917c2b65dda1ba2ffab6a9",
+     "format": "txt",
+     "files": [
+      "cep-lists/brazilian-utils-cep-ranges.ts.txt"
+     ]
+    },
+    {
+     "url": "https://github.com/brazilian-utils/javascript/blob/0f0f9a1539d7263a08e245e9b03f8f7dffc7cd9e/LICENSE",
+     "sha256": "011614aa8673d6e27de07231f637afe5f9fadc9bb961f7d69701a7b9ba989673",
+     "format": "txt",
+     "files": [
+      "cep-lists/brazilian-utils-LICENSE.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cep-massa-br",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "parts": [
+    {
+     "url": "https://github.com/oazevedolucas/massa-br/blob/af5c55c5f02ccb9a25b5216c528b02e5132f1241/index.js",
+     "sha256": "120b58792acead064a7c6ae4f3ff0e6952ba41477c491321049dc57e1081b709",
+     "format": "txt",
+     "files": [
+      "cep-lists/massa-br-index.js.txt"
+     ]
+    },
+    {
+     "url": "https://github.com/oazevedolucas/massa-br/blob/af5c55c5f02ccb9a25b5216c528b02e5132f1241/package.json",
+     "sha256": "e0b12134783aa5b1511527bb34ab5b186255260c3589ea93fed831f81f73a859",
+     "format": "txt",
+     "files": [
+      "cep-lists/massa-br-package.json.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cep-kennyaires",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "parts": [
+    {
+     "url": "https://github.com/kennyaires/faixas-de-cep-cidades-do-brasil/blob/161bb8671e582c299227c0280e7222f8cc85541a/faixas-de-cep.jl",
+     "sha256": "3117d0fbebf5f0a4e6e251afbf61be26554e769b6223b4575bafc8226bb88305",
+     "format": "txt",
+     "files": [
+      "cep-lists/kennyaires-faixas-de-cep.jsonl.txt"
+     ]
+    },
+    {
+     "url": "https://github.com/kennyaires/faixas-de-cep-cidades-do-brasil/blob/161bb8671e582c299227c0280e7222f8cc85541a/LICENSE",
+     "sha256": "82904d45595d03633e1850face959ee30039452d1c80b619de94236c5cb129c7",
+     "format": "txt",
+     "files": [
+      "cep-lists/kennyaires-LICENSE.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cep-tamnil-gist",
+   "status": "missing",
+   "reason": "Not bundled: no licence stated (DEC-151). Kept as a link: https://gist.github.com/tamnil/792a6a66f6df9fc028041587cfca0c3d, fetched 2026-12-22, sha256 bbbe5b69ca012af52183064117f0972cb204a6bdfbd45e2cbcf5ef8c58e63aee.",
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "cep-crosscheck-sites",
+   "status": "missing",
+   "reason": "Search results only: the cross-check pages were not fetched or archived. Two states use archived documents (stf-adi-3940, obmep-cpf).",
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "receita-cnpj-estabelecimentos",
+   "status": "elsewhere",
+   "path": "spec/evidence/cep-receita/",
+   "note": "The 342 MB zip is not archived: it holds one row per establishment (names and addresses). Its totals per CEP block and UF are in spec/evidence/cep-receita/estabelecimentos1-2026-12.csv. Zip sha256 1fe1f399 (see sources.json)."
+  },
+  {
+   "id": "receita-dados-publicos-cnpj",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "parts": [
+    {
+     "url": "https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/cadastros/consultas/dados-publicos-cnpj",
+     "sha256": "b8e53420e72433dccfa1c9cf8c42516878edb2402df9f9707eaf00047959989c",
+     "format": "html",
+     "files": [
+      "cep-receita/receita-dados-publicos-cnpj.html"
+     ],
+     "original": "cep-receita/receita-dados-publicos-cnpj.html"
+    }
+   ]
+  },
+  {
+   "id": "cnes-base-dados",
+   "status": "elsewhere",
+   "path": "spec/evidence/cep-receita/",
+   "note": "The 751 MB zip is not archived: its establishment table has names and addresses. Totals per CEP block and UF are in spec/evidence/cep-receita/cnes-estabelecimentos-202611.csv. Zip sha256 195da42e (see sources.json)."
+  },
+  {
    "id": "mte-cbo-ocupacao",
    "status": "present",
    "fetched": "2026-12-22",
