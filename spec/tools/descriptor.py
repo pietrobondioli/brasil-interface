@@ -294,7 +294,7 @@ def pick_mask(masks: str | dict[str, Any], name: str, s: str) -> str:
     """Return the mask: a mask string, a named mask, a mask keyed by canonical length, or a class selector (§3)."""
     if isinstance(masks, str):
         return masks
-    if "position" in masks:  # DEC-104: the class of the canonical char at position, digit or letter
+    if "position" in masks:  # DEC-114: the class of the canonical char at position, digit or letter
         p = masks["position"]
         if not 1 <= p <= len(s):
             msg = f"mask position {p} is outside the canonical length {len(s)}"
@@ -382,7 +382,7 @@ def normalised(
         opt = {o["name"]: o for o in fn.get("options", [])}
         name = next((o["mask"] for k, o in opt.items() if o.get("mask") and opts.get(k)), "default")
         if isinstance(norm["mask"], dict) and "position" in norm["mask"] and any(o.get("mask") for o in opt.values()):
-            msg = "a position-class mask cannot combine with named option masks (DEC-104)"
+            msg = "a position-class mask cannot combine with named option masks (DEC-114)"
             raise ValueError(msg)
         return {"returns": apply_mask(pick_mask(norm["mask"], name, s), s)}
     return None

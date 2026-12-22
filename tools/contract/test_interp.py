@@ -335,7 +335,7 @@ def test_real_contracts_answer_through_call() -> None:
 
 
 def test_format_value_refuses_a_position_class_mask_with_option_masks() -> None:
-    """A position-class mask never combines with a named option mask (DEC-104)."""
+    """A position-class mask never combines with a named option mask (DEC-114)."""
     n: Obj = {
         "alphabet": "alnum-upper",
         "length": [7],
