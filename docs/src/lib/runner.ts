@@ -11,7 +11,7 @@ import * as pis from '@brasil-interface/core/pis';
 import * as pixCode from '@brasil-interface/core/pix-code';
 import * as renavam from '@brasil-interface/core/renavam';
 import * as voterId from '@brasil-interface/core/voter-id';
-import { BrasilInterfaceError, cep, email, licensePlate } from '@brasil-interface/core';
+import { BrasilInterfaceError, caepf, cei, cep, cno, email, licensePlate, rg } from '@brasil-interface/core';
 
 export interface RunInput {
   value: string;
@@ -52,6 +52,10 @@ export const OFFLINE_DOMAINS = new Set([
   'licensePlate',
   'phone',
   'legalProcess',
+  'caepf',
+  'cei',
+  'cno',
+  'rg',
 ]);
 
 async function runCore(domain: string, op: string, i: RunInput): Promise<unknown> {
@@ -158,6 +162,34 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
       return boleto.parse(i.value);
     case 'boleto.getInfo':
       return boleto.getInfo(i.value, i.asOf.trim() ? { asOf: i.asOf.trim() } : undefined);
+    case 'caepf.isValid':
+      return caepf.isValid(i.value);
+    case 'caepf.format':
+      return caepf.format(i.value);
+    case 'caepf.parse':
+      return caepf.parse(i.value);
+    case 'cei.isValid':
+      return cei.isValid(i.value);
+    case 'cei.format':
+      return cei.format(i.value);
+    case 'cei.parse':
+      return cei.parse(i.value);
+    case 'cno.isValid':
+      return cno.isValid(i.value);
+    case 'cno.format':
+      return cno.format(i.value);
+    case 'cno.parse':
+      return cno.parse(i.value);
+    case 'rg.isValid':
+      return rg.isValid(i.value, i.uf.trim().toUpperCase());
+    case 'rg.format':
+      return rg.format(i.value, i.uf.trim().toUpperCase());
+    case 'rg.parse':
+      return rg.parse(i.value, i.uf.trim().toUpperCase());
+    case 'rg.generate':
+      return i.uf.trim()
+        ? rg.generate({ uf: i.uf.trim().toUpperCase(), formatted: i.formatted })
+        : rg.generate({ formatted: i.formatted });
     case 'cep.isValid':
       return cep.isValid(i.value);
     case 'cep.format':

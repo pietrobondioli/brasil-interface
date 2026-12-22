@@ -19,6 +19,7 @@ type Shape struct {
 	Alphabet   string // every canonical byte is one of these ASCII characters
 	DigitTail  int    // the last DigitTail bytes must be ASCII digits (CNPJ positions 13-14)
 	Lengths    []int  // accepted canonical lengths in bytes (the canonical form is ASCII)
+	AnyLength  bool   // any non-empty canonical length instead of Lengths (rg.R8)
 	Rule       string // the rule a value of the wrong shape breaks, e.g. cpf.R1
 	OtherRule  string // the rule an ASCII character that is no separator, letter or alphabet character breaks (Reason)
 	LetterRule string // the rule a letter or a non-ASCII character outside the alphabet breaks (Reason)
@@ -30,10 +31,18 @@ func Canonical(v string, s *Shape) (string, bool) {
 		return "", false
 	}
 	c := fold(v, s)
-	if !slices.Contains(s.Lengths, len(c)) || !inAlphabet(c, s.Alphabet) || !digitsAtEnd(c, s.DigitTail) {
+	if !lengthOK(c, s) || !inAlphabet(c, s.Alphabet) || !digitsAtEnd(c, s.DigitTail) {
 		return "", false
 	}
 	return c, true
+}
+
+// lengthOK reports whether c has an accepted length: any non-empty one when s.AnyLength, else one of s.Lengths.
+func lengthOK(c string, s *Shape) bool {
+	if s.AnyLength {
+		return c != ""
+	}
+	return slices.Contains(s.Lengths, len(c))
 }
 
 // Reason is the rule that breaks a value Canonical refuses. The first character, read left to right, that is no

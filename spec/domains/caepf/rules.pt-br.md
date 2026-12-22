@@ -1,6 +1,6 @@
 # CAEPF (`caepf`)
 
-> Catálogo (gerado, não editar): família `check-digit-documents` · `caepf.format` (consensus, cited, ainda sem contrato), `caepf.isValid` (consensus, cited, ainda sem contrato), `caepf.parse` (consensus, cited, ainda sem contrato)
+> Catálogo (gerado, não editar): família `check-digit-documents` · `caepf.format` (consensus, cited), `caepf.isValid` (consensus, cited), `caepf.parse` (consensus, cited)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

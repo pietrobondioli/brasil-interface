@@ -2,8 +2,8 @@
 // Signature pins: the public API must match the spec signatures.
 
 use brasil_interface::{
-    Error, boleto, cep, cnh, cnpj, cpf, currency, date, email, ie, legal_process, license_plate,
-    municipality, phone, pis, pix_code, renavam, voter_id,
+    Error, boleto, caepf, cei, cep, cnh, cno, cnpj, cpf, currency, date, email, ie, legal_process,
+    license_plate, municipality, phone, pis, pix_code, renavam, rg, voter_id,
 };
 use brasil_interface_apis::{ApiError, ClientOptions, bcb_sgs, ibge};
 
@@ -17,6 +17,12 @@ const _: fn(&str) -> Result<String, Error> = boleto::parse;
 const _: fn(&str) -> Result<boleto::BoletoInfo, Error> = boleto::get_info;
 const _: fn(&str, boleto::GetInfoOptions) -> Result<boleto::BoletoInfo, Error> =
     boleto::get_info_with;
+const _: fn(&str) -> bool = caepf::is_valid;
+const _: fn(&str) -> Result<String, Error> = caepf::format;
+const _: fn(&str) -> Result<String, Error> = caepf::parse;
+const _: fn(&str) -> bool = cei::is_valid;
+const _: fn(&str) -> Result<String, Error> = cei::format;
+const _: fn(&str) -> Result<String, Error> = cei::parse;
 const _: fn(&str) -> bool = cep::is_valid;
 const _: fn(&str) -> Result<String, Error> = cep::format;
 const _: fn() -> String = cep::generate;
@@ -24,6 +30,9 @@ const _: fn(cep::GenerateOptions) -> String = cep::generate_with;
 const _: fn(&str) -> bool = cnh::is_valid;
 const _: fn(&str) -> Result<String, Error> = cnh::parse;
 const _: fn() -> String = cnh::generate;
+const _: fn(&str) -> bool = cno::is_valid;
+const _: fn(&str) -> Result<String, Error> = cno::format;
+const _: fn(&str) -> Result<String, Error> = cno::parse;
 const _: fn(&str) -> bool = cnpj::is_valid;
 const _: fn(&str) -> Result<String, Error> = cnpj::format;
 const _: fn(&str) -> Result<String, Error> = cnpj::parse;
@@ -89,6 +98,12 @@ const _: fn(&str) -> Result<pix_code::PixCodeInfo, Error> = pix_code::get_info;
 const _: fn(&pix_code::PixCodeInput) -> Result<String, Error> = pix_code::build;
 const _: fn(&str) -> bool = renavam::is_valid;
 const _: fn() -> String = renavam::generate;
+const _: fn(&str, &str) -> Result<bool, Error> = rg::is_valid;
+const _: fn(&str, &str, rg::IsValidOptions) -> Result<bool, Error> = rg::is_valid_with;
+const _: fn(&str, &str) -> Result<String, Error> = rg::format;
+const _: fn(&str, &str) -> Result<String, Error> = rg::parse;
+const _: fn() -> Result<String, Error> = rg::generate;
+const _: fn(rg::GenerateOptions) -> Result<String, Error> = rg::generate_with;
 const _: fn(&str) -> bool = voter_id::is_valid;
 const _: fn(&str, voter_id::IsValidOptions) -> bool = voter_id::is_valid_with;
 const _: fn(&str) -> Result<String, Error> = voter_id::parse;

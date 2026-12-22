@@ -1,0 +1,11 @@
+module BrasilInterface
+  module Cei
+    private def self.broken_rule: (value value) -> String
+    private def broken_rule: (value value) -> String
+    private def self.check_digit_ok?: (String s) -> bool
+    private def check_digit_ok?: (String s) -> bool
+    SHAPE: Normalise::Shape
+    MASK: String
+    W: Array[Integer]
+  end
+end

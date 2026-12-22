@@ -13,8 +13,11 @@
 //! ```
 
 pub mod boleto;
+pub mod caepf;
+pub mod cei;
 pub mod cep;
 pub mod cnh;
+pub mod cno;
 pub mod cnpj;
 pub mod cpf;
 pub mod currency;
@@ -28,6 +31,7 @@ pub mod phone;
 pub mod pis;
 pub mod pix_code;
 pub mod renavam;
+pub mod rg;
 pub mod voter_id;
 
 mod calendar;

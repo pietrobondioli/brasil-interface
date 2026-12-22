@@ -8,8 +8,11 @@ from typing import Any, Final
 
 from brasil_interface import (
     boleto,
+    caepf,
+    cei,
     cep,
     cnh,
+    cno,
     cnpj,
     cpf,
     currency,
@@ -23,6 +26,7 @@ from brasil_interface import (
     pis,
     pix_code,
     renavam,
+    rg,
     voter_id,
 )
 from brasil_interface._json import record
@@ -49,6 +53,30 @@ REGISTRY: Final[Mapping[str, Entry]] = {
         lambda a, o: boleto.get_info(a[0], **o),
         ("asOf",),
     ),
+    "caepf.isValid": Entry(
+        lambda a, _o: caepf.is_valid(a[0]),
+        (),
+    ),
+    "caepf.format": Entry(
+        lambda a, _o: caepf.format(a[0]),
+        (),
+    ),
+    "caepf.parse": Entry(
+        lambda a, _o: caepf.parse(a[0]),
+        (),
+    ),
+    "cei.isValid": Entry(
+        lambda a, _o: cei.is_valid(a[0]),
+        (),
+    ),
+    "cei.format": Entry(
+        lambda a, _o: cei.format(a[0]),
+        (),
+    ),
+    "cei.parse": Entry(
+        lambda a, _o: cei.parse(a[0]),
+        (),
+    ),
     "cep.isValid": Entry(
         lambda a, _o: cep.is_valid(a[0]),
         (),
@@ -71,6 +99,18 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     ),
     "cnh.generate": Entry(
         lambda _a, _o: cnh.generate(),
+        (),
+    ),
+    "cno.isValid": Entry(
+        lambda a, _o: cno.is_valid(a[0]),
+        (),
+    ),
+    "cno.format": Entry(
+        lambda a, _o: cno.format(a[0]),
+        (),
+    ),
+    "cno.parse": Entry(
+        lambda a, _o: cno.parse(a[0]),
         (),
     ),
     "cnpj.isValid": Entry(
@@ -232,6 +272,22 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     "renavam.generate": Entry(
         lambda _a, _o: renavam.generate(),
         (),
+    ),
+    "rg.isValid": Entry(
+        lambda a, o: rg.is_valid(a[0], a[1], **o),
+        ("checkDigit",),
+    ),
+    "rg.format": Entry(
+        lambda a, _o: rg.format(a[0], a[1]),
+        (),
+    ),
+    "rg.parse": Entry(
+        lambda a, _o: rg.parse(a[0], a[1]),
+        (),
+    ),
+    "rg.generate": Entry(
+        lambda _a, o: rg.generate(**o),
+        ("uf", "formatted"),
     ),
     "voterId.isValid": Entry(
         lambda a, o: voter_id.is_valid(a[0], **o),

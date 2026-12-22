@@ -1,6 +1,6 @@
 # CAEPF (`caepf`)
 
-> Catalog (generated, do not edit): family `check-digit-documents` · `caepf.format` (consensus, cited, no contract yet), `caepf.isValid` (consensus, cited, no contract yet), `caepf.parse` (consensus, cited, no contract yet)
+> Catalog (generated, do not edit): family `check-digit-documents` · `caepf.format` (consensus, cited), `caepf.isValid` (consensus, cited), `caepf.parse` (consensus, cited)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 

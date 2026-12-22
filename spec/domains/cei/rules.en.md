@@ -1,6 +1,6 @@
 # CEI (`cei`)
 
-> Catalog (generated, do not edit): family `check-digit-documents` · `cei.format` (consensus, cited, no contract yet), `cei.isValid` (consensus, cited, no contract yet), `cei.parse` (consensus, cited, no contract yet)
+> Catalog (generated, do not edit): family `check-digit-documents` · `cei.format` (consensus, cited), `cei.isValid` (consensus, cited), `cei.parse` (consensus, cited)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 

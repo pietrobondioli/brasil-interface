@@ -172,7 +172,12 @@ impl<'a> Request<'a> {
 
     /// A boolean option, `false` when absent.
     pub fn flag(&self, name: &str) -> Result<bool, Failure> {
-        self.options.get(name).map_or(Ok(false), |value| {
+        self.flag_or(name, false)
+    }
+
+    /// A boolean option, `default` when absent.
+    pub fn flag_or(&self, name: &str, default: bool) -> Result<bool, Failure> {
+        self.options.get(name).map_or(Ok(default), |value| {
             let flag = value.as_bool();
             flag.ok_or_else(|| self.refuse_option(name, "C-OPT-2", "is not a boolean"))
         })
@@ -243,7 +248,7 @@ impl Fields<'_> {
 #[must_use]
 pub fn value_of(kind: Kind, text: &str) -> Value {
     let parsed = match kind {
-        Kind::Text | Kind::Flag => None,
+        Kind::Text | Kind::Flag | Kind::Unset => None,
         Kind::Int => text.parse::<i64>().ok().map(Value::from),
         Kind::Record => serde_json::from_str(text).ok(),
     };

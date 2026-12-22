@@ -1,6 +1,6 @@
 # CNO (`cno`)
 
-> Catalog (generated, do not edit): family `check-digit-documents` · `cno.format` (consensus, cited, no contract yet), `cno.isValid` (consensus, cited, no contract yet), `cno.parse` (official, read, no contract yet)
+> Catalog (generated, do not edit): family `check-digit-documents` · `cno.format` (consensus, cited), `cno.isValid` (consensus, cited), `cno.parse` (official, read)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 

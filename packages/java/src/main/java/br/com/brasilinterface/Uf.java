@@ -18,11 +18,19 @@ final class Uf {
 
   /** The canonical UF of a value, or {@code INVALID_ARGUMENT} naming {@code fn} (C-NORM-9). */
   static String of(String fn, @Nullable String value) {
+    return of(fn, value, "C-NORM-9");
+  }
+
+  /**
+   * As {@link #of(String, String)}, but the error names {@code rule}, for a domain with its own UF
+   * rule.
+   */
+  static String of(String fn, @Nullable String value, String rule) {
     String code = value == null ? "" : Normalise.trim(value);
     String uf = code.toUpperCase(Locale.ROOT);
     if (!TWO_LETTERS.matcher(code).matches() || !CODES.contains(uf)) {
       throw BrasilInterfaceException.badArgument(
-          fn, "uf", "C-NORM-9", fn + ": uf is not one of the 27 codes");
+          fn, "uf", rule, fn + ": uf is not one of the 27 codes");
     }
     return uf;
   }

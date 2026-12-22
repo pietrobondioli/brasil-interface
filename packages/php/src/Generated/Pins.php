@@ -7,8 +7,11 @@ declare(strict_types=1);
 namespace BrasilInterface\Generated;
 
 use BrasilInterface\Boleto;
+use BrasilInterface\Caepf;
+use BrasilInterface\Cei;
 use BrasilInterface\Cep;
 use BrasilInterface\Cnh;
+use BrasilInterface\Cno;
 use BrasilInterface\Cnpj;
 use BrasilInterface\Cpf;
 use BrasilInterface\Currency;
@@ -22,6 +25,7 @@ use BrasilInterface\Phone;
 use BrasilInterface\Pis;
 use BrasilInterface\PixCode;
 use BrasilInterface\Renavam;
+use BrasilInterface\Rg;
 use BrasilInterface\VoterId;
 
 /** Signature pins: PHPStan (level max) checks each closure against its method. Tests call check(). */
@@ -36,6 +40,18 @@ final class Pins
         $boletoParse = Boleto::parse(...);
         /** @var \Closure(string, ?string=): (\BrasilInterface\BoletoInfo) $boletoGetInfo */
         $boletoGetInfo = Boleto::getInfo(...);
+        /** @var \Closure(string): (bool) $caepfIsValid */
+        $caepfIsValid = Caepf::isValid(...);
+        /** @var \Closure(string): (string) $caepfFormat */
+        $caepfFormat = Caepf::format(...);
+        /** @var \Closure(string): (string) $caepfParse */
+        $caepfParse = Caepf::parse(...);
+        /** @var \Closure(string): (bool) $ceiIsValid */
+        $ceiIsValid = Cei::isValid(...);
+        /** @var \Closure(string): (string) $ceiFormat */
+        $ceiFormat = Cei::format(...);
+        /** @var \Closure(string): (string) $ceiParse */
+        $ceiParse = Cei::parse(...);
         /** @var \Closure(string): (bool) $cepIsValid */
         $cepIsValid = Cep::isValid(...);
         /** @var \Closure(string): (string) $cepFormat */
@@ -48,6 +64,12 @@ final class Pins
         $cnhParse = Cnh::parse(...);
         /** @var \Closure(): (string) $cnhGenerate */
         $cnhGenerate = Cnh::generate(...);
+        /** @var \Closure(string): (bool) $cnoIsValid */
+        $cnoIsValid = Cno::isValid(...);
+        /** @var \Closure(string): (string) $cnoFormat */
+        $cnoFormat = Cno::format(...);
+        /** @var \Closure(string): (string) $cnoParse */
+        $cnoParse = Cno::parse(...);
         /** @var \Closure(string): (bool) $cnpjIsValid */
         $cnpjIsValid = Cnpj::isValid(...);
         /** @var \Closure(string): (string) $cnpjFormat */
@@ -128,6 +150,14 @@ final class Pins
         $renavamIsValid = Renavam::isValid(...);
         /** @var \Closure(): (string) $renavamGenerate */
         $renavamGenerate = Renavam::generate(...);
+        /** @var \Closure(string, string, bool=): (bool) $rgIsValid */
+        $rgIsValid = Rg::isValid(...);
+        /** @var \Closure(string, string): (string) $rgFormat */
+        $rgFormat = Rg::format(...);
+        /** @var \Closure(string, string): (string) $rgParse */
+        $rgParse = Rg::parse(...);
+        /** @var \Closure(?string=, bool=): (string) $rgGenerate */
+        $rgGenerate = Rg::generate(...);
         /** @var \Closure(string, \BrasilInterface\Mode=): (bool) $voterIdIsValid */
         $voterIdIsValid = VoterId::isValid(...);
         /** @var \Closure(string): (string) $voterIdParse */
@@ -140,12 +170,21 @@ final class Pins
             $boletoIsValid,
             $boletoParse,
             $boletoGetInfo,
+            $caepfIsValid,
+            $caepfFormat,
+            $caepfParse,
+            $ceiIsValid,
+            $ceiFormat,
+            $ceiParse,
             $cepIsValid,
             $cepFormat,
             $cepGenerate,
             $cnhIsValid,
             $cnhParse,
             $cnhGenerate,
+            $cnoIsValid,
+            $cnoFormat,
+            $cnoParse,
             $cnpjIsValid,
             $cnpjFormat,
             $cnpjParse,
@@ -186,6 +225,10 @@ final class Pins
             $pixCodeBuild,
             $renavamIsValid,
             $renavamGenerate,
+            $rgIsValid,
+            $rgFormat,
+            $rgParse,
+            $rgGenerate,
             $voterIdIsValid,
             $voterIdParse,
             $voterIdGenerate,

@@ -34,6 +34,22 @@ defmodule BrasilInterface.Digits do
     |> mod11()
   end
 
+  @cei_weights [7, 4, 1, 8, 5, 2, 1, 6, 3, 7, 4]
+
+  @doc "Check digit of the 11 digits of a CEI or CNO: t is tens plus units of the weighted sum (cei.R3)."
+  @spec cei_digit(String.t()) :: 0..9
+  def cei_digit(chars) do
+    total = weighted_sum(chars, @cei_weights)
+
+    tens =
+      total
+      |> rem(100)
+      |> div(10)
+
+    t = tens + rem(total, 10)
+    rem(10 - rem(t, 10), 10)
+  end
+
   @doc "0 for remainder 0 or 1, else 11 minus the remainder (CPF R3, CNPJ R5, PIS R4, boleto R4)."
   @spec mod11(integer()) :: 0..10
   def mod11(total) do
