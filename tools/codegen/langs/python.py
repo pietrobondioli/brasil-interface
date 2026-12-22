@@ -135,6 +135,9 @@ def pin(d: model.Domain, f: model.Function) -> list[str]:
         head.append("*")
         head += [f"{names.snake(o.name)}: {static_type(o)} = {default(o)}" for o in f.options]
     name = f"{names.snake(d.id)}_{names.snake(f.op)}"
+    target = f"{module(d)}.{names.snake(f.op)}"
+    assign = f"pin_{name}: Pin{stem} = {target}"
+    assign_lines = [assign] if len(assign) <= LINE_LENGTH else [f"pin_{name}: Pin{stem} = (", f"    {target}", ")"]
     return [
         f"class Pin{stem}(Protocol):",
         f'    """Signature of {f.id}. pyright checks the library against it."""',
@@ -144,7 +147,7 @@ def pin(d: model.Domain, f: model.Function) -> list[str]:
         "        ...",
         "",
         "",
-        f"pin_{name}: Pin{stem} = {module(d)}.{names.snake(f.op)}",
+        *assign_lines,
         "",
         "",
     ]

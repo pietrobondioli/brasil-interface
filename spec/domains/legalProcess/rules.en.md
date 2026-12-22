@@ -1,6 +1,6 @@
 # CNJ unified process number (`legalProcess`)
 
-> Catalog (generated, do not edit): family `legal-and-registries` · `legalProcess.format` (consensus, cited, no contract yet), `legalProcess.generate` (consensus, cited, no contract yet), `legalProcess.getInfo` (pending), `legalProcess.isValid` (consensus, cited, no contract yet), `legalProcess.parse` (pending)
+> Catalog (generated, do not edit): family `legal-and-registries` · `legalProcess.format` (consensus, cited), `legalProcess.generate` (consensus, cited), `legalProcess.getInfo` (pending), `legalProcess.isValid` (consensus, cited), `legalProcess.parse` (pending)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 

@@ -310,6 +310,14 @@ def test_call_dispatches_each_kind(monkeypatch: pytest.MonkeyPatch) -> None:
     assert bad_option.value.kind == "invalid_argument"
 
 
+def test_predicate_without_check_descriptor_is_a_gap(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A predicate with no check-digit descriptor has its rules in prose: the contract cannot answer it."""
+    fns: Obj = {"isValid": {"kind": "predicate", "errors": []}}
+    monkeypatch.setattr(interp, "load", loads(contract(rules=[], functions=fns)))
+    with pytest.raises(interp.NotInContractError, match="check-digit descriptor"):
+        interp.call("zz.isValid", ["11"])
+
+
 def test_real_contracts_answer_through_call() -> None:
     """The real CPF contract answers a valid value, rejects a wrong check digit, and formats."""
     assert interp.call("cpf.isValid", ["52998224725"]) is True

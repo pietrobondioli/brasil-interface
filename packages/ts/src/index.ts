@@ -10,6 +10,8 @@ export * as currency from "./domains/currency.js";
 export * as date from "./domains/date.js";
 export * as pixCode from "./domains/pixCode.js";
 export * as boleto from "./domains/boleto.js";
+export * as phone from "./domains/phone.js";
+export * as legalProcess from "./domains/legalProcess.js";
 export { BrasilInterfaceError, type ErrorKind } from "./errors.js";
 export type { Mode } from "./options.js";
 

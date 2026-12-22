@@ -19,7 +19,24 @@
       "status": "read",
       "url": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1641-resolucao-749",
       "note": "Text read 2026-12-21. Art. 11 I a) gives fixed numbers 2 to 6 (STFC/SCM) and art. 12 I a) mobile 7, 8 and 9 (SMP). Fixed 2 to 5 and mobile 8 to 9 take effect 1 March 2027 (Res. 777/2025). The text has no DDD list, which phone.R3 now cites only to dr-a11. Art. 11 II '57' was revoked by Res. 768/2024.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "phone",
+          "ruleId": "phone.R4",
+          "fnIds": [
+            "phone.isValid",
+            "phone.format"
+          ]
+        },
+        {
+          "domain": "phone",
+          "ruleId": "phone.R5",
+          "fnIds": [
+            "phone.isValid",
+            "phone.format"
+          ]
+        }
+      ]
     },
     {
       "id": "anatel-res-755-2022",
@@ -695,7 +712,30 @@
       "status": "read",
       "url": null,
       "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "phone",
+          "ruleId": "phone.R1",
+          "fnIds": [
+            "phone.isValid",
+            "phone.format"
+          ]
+        },
+        {
+          "domain": "phone",
+          "ruleId": "phone.R3",
+          "fnIds": [
+            "phone.isValid"
+          ]
+        },
+        {
+          "domain": "phone",
+          "ruleId": "phone.R10",
+          "fnIds": [
+            "phone.format"
+          ]
+        }
+      ]
     },
     {
       "id": "dr-a12",
@@ -774,6 +814,13 @@
       "url": null,
       "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority.",
       "citedBy": [
+        {
+          "domain": "phone",
+          "ruleId": "phone.R9",
+          "fnIds": [
+            "phone.removeInternationalDialingCode"
+          ]
+        },
         {
           "domain": "pixCode",
           "ruleId": "pixCode.R8",
@@ -867,7 +914,31 @@
       "status": "read",
       "url": null,
       "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "legalProcess",
+          "ruleId": "legalProcess.R3",
+          "fnIds": [
+            "legalProcess.isValid",
+            "legalProcess.generate"
+          ]
+        },
+        {
+          "domain": "legalProcess",
+          "ruleId": "legalProcess.R5",
+          "fnIds": [
+            "legalProcess.isValid"
+          ]
+        },
+        {
+          "domain": "legalProcess",
+          "ruleId": "legalProcess.R8",
+          "fnIds": [
+            "legalProcess.format",
+            "legalProcess.generate"
+          ]
+        }
+      ]
     },
     {
       "id": "dr-a3",
@@ -2103,7 +2174,32 @@
       "status": "read",
       "url": "https://atos.cnj.jus.br/files/resolucao_65_16122008_04032013165912.pdf",
       "note": "Annex examples fail mod 97.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "legalProcess",
+          "ruleId": "legalProcess.R1",
+          "fnIds": [
+            "legalProcess.isValid",
+            "legalProcess.format"
+          ]
+        },
+        {
+          "domain": "legalProcess",
+          "ruleId": "legalProcess.R3",
+          "fnIds": [
+            "legalProcess.isValid",
+            "legalProcess.generate"
+          ]
+        },
+        {
+          "domain": "legalProcess",
+          "ruleId": "legalProcess.R4",
+          "fnIds": [
+            "legalProcess.isValid",
+            "legalProcess.generate"
+          ]
+        }
+      ]
     },
     {
       "id": "res-contran-1020-2025",

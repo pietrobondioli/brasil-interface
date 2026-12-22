@@ -6,7 +6,9 @@ import * as cpf from "../domains/cpf.js";
 import * as currency from "../domains/currency.js";
 import * as date from "../domains/date.js";
 import * as ie from "../domains/ie.js";
+import * as legalProcess from "../domains/legalProcess.js";
 import * as municipality from "../domains/municipality.js";
+import * as phone from "../domains/phone.js";
 import * as pis from "../domains/pis.js";
 import * as pixCode from "../domains/pixCode.js";
 import * as renavam from "../domains/renavam.js";
@@ -107,6 +109,18 @@ export const registry: Readonly<Record<string, Entry>> = {
     options: [],
     call: (a) => ie.parse(a[0] as string, a[1] as string),
   },
+  "legalProcess.isValid": {
+    options: [],
+    call: (a) => legalProcess.isValid(a[0] as string),
+  },
+  "legalProcess.format": {
+    options: [],
+    call: (a) => legalProcess.format(a[0] as string),
+  },
+  "legalProcess.generate": {
+    options: ["formatted"],
+    call: (_a, o) => legalProcess.generate(o as legalProcess.GenerateOptions),
+  },
   "municipality.getByCode": {
     options: [],
     call: (a) => municipality.getByCode(a[0] as string),
@@ -114,6 +128,22 @@ export const registry: Readonly<Record<string, Entry>> = {
   "municipality.getCodeByName": {
     options: [],
     call: (a) => municipality.getCodeByName(a[0] as string, a[1] as string),
+  },
+  "phone.isValid": {
+    options: [],
+    call: (a) => phone.isValid(a[0] as string),
+  },
+  "phone.format": {
+    options: [],
+    call: (a) => phone.format(a[0] as string),
+  },
+  "phone.generate": {
+    options: ["formatted"],
+    call: (_a, o) => phone.generate(o as phone.GenerateOptions),
+  },
+  "phone.removeInternationalDialingCode": {
+    options: [],
+    call: (a) => phone.removeInternationalDialingCode(a[0] as string),
   },
   "pis.isValid": {
     options: [],
