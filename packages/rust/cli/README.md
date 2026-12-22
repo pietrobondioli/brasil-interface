@@ -2,7 +2,7 @@
 
 Command line and MCP server for Brazilian documents, municipalities, holidays, amounts in words, Pix codes, boletos and public APIs.
 
-Not published yet: `brasili` is not on crates.io. Until the first release, install it from the repository with `cargo install --git https://github.com/pietrobondioli/brasil-interface brasili`.
+Install: https://brasil-interface.com.br/en/cli/ (install scripts, Homebrew, npm, WinGet, .deb, .rpm, Cargo, Nix). Until the first release (`rust-cli-v1.0.0`), only `cargo install --git https://github.com/brasil-interface/brasil-interface brasili` and `nix run github:brasil-interface/brasil-interface#brasili` work.
 
 ```sh
 brasili cpf is-valid 529.982.247-25
