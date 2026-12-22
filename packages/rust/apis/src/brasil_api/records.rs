@@ -304,3 +304,81 @@ pub struct CptecForecast {
     #[serde(rename = "clima")]
     pub days: Vec<CptecDay>,
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::brasil_api::{IsbnBook, NcmCode, Rate};
+
+    #[test]
+    fn a_rate_is_a_short_decimal_string() {
+        let rate =
+            |json: &str| serde_json::from_str::<Rate>(&numbers_as_text(json)).map(|r| r.value);
+        assert_eq!(
+            rate(r#"{"nome":"a","valor":13.75}"#).ok().as_deref(),
+            Some("13.75")
+        );
+        assert_eq!(
+            rate(r#"{"nome":"a","valor":13.50}"#).ok().as_deref(),
+            Some("13.5")
+        );
+        assert_eq!(
+            rate(r#"{"nome":"a","valor":10.0}"#).ok().as_deref(),
+            Some("10")
+        );
+        assert_eq!(
+            rate(r#"{"nome":"a","valor":10}"#).ok().as_deref(),
+            Some("10")
+        );
+        assert_eq!(
+            rate(r#"{"nome":"a","valor":-2}"#).ok().as_deref(),
+            Some("-2")
+        );
+        assert_eq!(
+            rate(r#"{"nome":"a","valor":0.0000001}"#).ok().as_deref(),
+            Some("0.0000001")
+        );
+        assert!(rate(r#"{"nome":"a","valor":1e-07}"#).is_err());
+        assert!(rate(r#"{"nome":"a","valor":1e-3}"#).is_err());
+        assert!(rate(r#"{"nome":"a","valor":"13.75"}"#).is_err());
+        assert!(rate(r#"{"nome":"a","valor":null}"#).is_err());
+    }
+
+    #[test]
+    fn an_isbn_is_13_digits_and_an_ncm_code_8_digits() {
+        let book = |isbn: &str| {
+            serde_json::from_str::<IsbnBook>(&format!(
+                    r#"{{"isbn":"{isbn}","title":"t","subtitle":null,"authors":[],"publisher":null,"year":null}}"#
+                ))
+                .is_ok()
+        };
+        assert!(book("9788535902778"));
+        assert!(!book("978853590277"));
+        assert!(!book("97885359027X8"));
+        let ncm = |code: &str| {
+            serde_json::from_str::<NcmCode>(&format!(
+                    r#"{{"codigo":"{code}","descricao":"d","data_inicio":"2000-01-01","data_fim":"9999-12-31"}}"#
+                ))
+                .is_ok()
+        };
+        assert!(ncm("8471.30.12"));
+        assert!(!ncm("8471.30.1"));
+        assert!(serde_json::from_str::<IsbnBook>(
+                r#"{"isbn":9788535902778,"title":"t","subtitle":null,"authors":[],"publisher":null,"year":null}"#
+            )
+            .is_err());
+        assert!(serde_json::from_str::<NcmCode>(
+                r#"{"codigo":84713012,"descricao":"d","data_inicio":"2000-01-01","data_fim":"9999-12-31"}"#
+            )
+            .is_err());
+    }
+
+    #[test]
+    fn numbers_keep_their_text_and_strings_are_untouched() {
+        assert_eq!(
+            numbers_as_text(r#"{"a":"1e-3, 2","b":[1.50,-0]}"#),
+            r#"{"a":"1e-3, 2","b":[{"\u0001":"1.50"},{"\u0001":"-0"}]}"#
+        );
+        assert_eq!(numbers_as_text(r#""x\"1""#), r#""x\"1""#);
+    }
+}
