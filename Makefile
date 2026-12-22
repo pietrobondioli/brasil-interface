@@ -15,12 +15,13 @@ DOMAIN ?=
 
 # Step 1 (AGENTS.md): each language's own test runner, given ONLY as its arguments (a file or a name filter), without
 # the coverage gate: that needs every test, so `make ci` and CI keep it. Runs in the unit's directory.
+# The host's DOTNET_ROOT can point at another SDK (packages/csharp/Makefile unexports it too).
 TEST_ONE.ts = ./node_modules/.bin/vitest run --coverage.enabled=false $(ONLY)
 TEST_ONE.rust = cargo test --workspace $(ONLY)
 TEST_ONE.python = uv run --locked pytest -q $(ONLY)
 TEST_ONE.java = mvn -q -B test -Dsurefire.failIfNoSpecifiedTests=false -Dtest='$(ONLY)'
-TEST_ONE.csharp = dotnet test tests/BrasilInterface.Tests -c Release --filter '$(ONLY)'
-TEST_ONE.php = ./vendor/bin/phpunit $(ONLY)
+TEST_ONE.csharp = env -u DOTNET_ROOT dotnet test tests/BrasilInterface.Tests -c Release --disable-build-servers --filter '$(ONLY)'
+TEST_ONE.php = ./vendor/bin/phpunit --no-coverage $(ONLY)
 TEST_ONE.ruby = bundle exec ruby -Itest -Ilib -rsimplecov -e 'SimpleCov.external_at_exit = true; ARGV.each { require File.expand_path(_1) }' $(ONLY)
 TEST_ONE.dart = dart test $(ONLY)
 TEST_ONE.elixir = mix test $(ONLY)
@@ -34,7 +35,7 @@ EVAL_BUILD.rust = cd $(UNIT_DIR) && cargo build --package brasil_interface_confo
 EVAL_BUILD.dart = $(MAKE) -C $(UNIT_DIR) build
 EVAL_BUILD.lean = $(MAKE) -C proofs oracle
 EVAL_BUILD.java = cd $(PKG_DIR) && mvn -q -B test-compile
-EVAL_BUILD.csharp = cd $(PKG_DIR) && dotnet build eval/*/*.csproj -c Release
+EVAL_BUILD.csharp = cd $(PKG_DIR) && env -u DOTNET_ROOT dotnet build eval/*/*.csproj -c Release --disable-build-servers
 EVAL_BUILD.elixir = cd $(PKG_DIR) && mix compile
 
 help: ## List targets
