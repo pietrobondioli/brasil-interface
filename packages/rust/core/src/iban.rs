@@ -1,0 +1,139 @@
+//! IBAN, the Brazilian form: 29 characters, starting with `BR`, with a check pair and mod 97
+//! (`iban.R1`-`iban.R7`).
+//!
+//! ```
+//! use brasil_interface::iban;
+//! assert!(iban::is_valid("BR1800360305000010009795493C1"));
+//! assert_eq!(iban::format("BR1800360305000010009795493C1").unwrap(), "BR18 0036 0305 0000 1000 9795 493C 1");
+//! ```
+
+use crate::Error;
+use crate::error::{bad_check_digit, invalid_input};
+use crate::norm::{bounded, mask};
+
+const MASK: &str = "dddd dddd dddd dddd dddd dddd dddd d";
+const LENGTH: usize = 29;
+
+/// The parts of a Brazilian IBAN, as [`get_info`] returns them.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct IbanInfo {
+    /// The ISPB of the bank (positions 5 to 12).
+    pub ispb: String,
+    /// The branch (positions 13 to 17).
+    pub branch: String,
+    /// The account, with its own check digit (positions 18 to 27).
+    pub account: String,
+    /// The account type (position 28).
+    pub account_type: String,
+    /// The holder (position 29).
+    pub holder: String,
+}
+
+/// Trim, drop the spaces, fold a-z, then check the shape (`iban.R1`).
+fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
+    let s: String = bounded(value)
+        .ok_or_else(|| invalid_input(function, "iban.R1"))?
+        .chars()
+        .filter(|c| *c != ' ')
+        .map(|c| c.to_ascii_uppercase())
+        .collect();
+    // `BR`, then 25 digits (R1), then 2 characters that are digits or capitals (`[0-9A-Z]{2}`).
+    let shape_ok = s.len() == LENGTH
+        && s.starts_with("BR")
+        && s.chars()
+            .skip(2)
+            .enumerate()
+            .all(|(i, c)| c.is_ascii_digit() || (i >= 25 && c.is_ascii_uppercase()));
+    if shape_ok {
+        Ok(s)
+    } else {
+        Err(invalid_input(function, "iban.R1"))
+    }
+}
+
+/// The check pair (positions 3 and 4) as a number. The canonical form has digits there.
+fn check_pair(s: &str) -> u32 {
+    s.chars()
+        .skip(2)
+        .take(2)
+        .filter_map(|c| c.to_digit(10))
+        .fold(0, |n, d| n * 10 + d)
+}
+
+/// The number mod 97 of the value moved to the end, each letter as A=10 to Z=35 (R4).
+fn mod97(s: &str) -> u32 {
+    s.chars()
+        .skip(4)
+        .chain("BR".chars())
+        .chain(s.chars().skip(2).take(2))
+        .filter_map(|c| c.to_digit(36))
+        .fold(0, |r, v| {
+            if v < 10 {
+                (r * 10 + v) % 97
+            } else {
+                (r * 100 + v) % 97
+            }
+        })
+}
+
+/// Whether the check pair is 02 to 98 and the mod-97 check holds (R3, R4).
+fn check_ok(s: &str) -> bool {
+    (2..=98).contains(&check_pair(s)) && mod97(s) == 1
+}
+
+/// The characters from position `from` up to `to` (the canonical form is ASCII).
+fn part(s: &str, from: usize, to: usize) -> String {
+    s.chars().skip(from).take(to - from).collect()
+}
+
+/// Whether `value` is a Brazilian IBAN with the right check digits (`iban.R1`, `iban.R3`, `iban.R4`).
+///
+/// Never fails: any bad value gives `false`.
+#[must_use]
+pub fn is_valid(value: &str) -> bool {
+    canonical("iban.isValid", value).is_ok_and(|s| check_ok(&s))
+}
+
+/// The canonical form in groups of four, separated by a space. No check of the check digits.
+///
+/// # Errors
+///
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is malformed.
+pub fn format(value: &str) -> Result<String, Error> {
+    Ok(mask(MASK, &canonical("iban.format", value)?))
+}
+
+/// The 29-character canonical form. No check of the check digits.
+///
+/// # Errors
+///
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is malformed.
+pub fn parse(value: &str) -> Result<String, Error> {
+    canonical("iban.parse", value)
+}
+
+/// The ISPB, branch, account, account type and holder of a valid IBAN.
+///
+/// # Errors
+///
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) for a wrong shape, and
+/// [`ErrorKind::InvalidCheckDigit`](crate::ErrorKind::InvalidCheckDigit) for a wrong check pair:
+/// `iban.R3` when the pair is out of range, `iban.R4` otherwise.
+pub fn get_info(value: &str) -> Result<IbanInfo, Error> {
+    let s = canonical("iban.getInfo", value)?;
+    if !check_ok(&s) {
+        let rule = if (2..=98).contains(&check_pair(&s)) {
+            "iban.R4"
+        } else {
+            "iban.R3"
+        };
+        return Err(bad_check_digit("iban.getInfo", rule));
+    }
+    Ok(IbanInfo {
+        ispb: part(&s, 4, 12),
+        branch: part(&s, 12, 17),
+        account: part(&s, 17, 27),
+        account_type: part(&s, 27, 28),
+        holder: part(&s, 28, LENGTH),
+    })
+}

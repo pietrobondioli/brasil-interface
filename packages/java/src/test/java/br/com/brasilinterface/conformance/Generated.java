@@ -2,6 +2,7 @@
 
 package br.com.brasilinterface.conformance;
 
+import br.com.brasilinterface.Bank;
 import br.com.brasilinterface.Boleto;
 import br.com.brasilinterface.BrCurrency;
 import br.com.brasilinterface.BrDate;
@@ -10,14 +11,17 @@ import br.com.brasilinterface.Cei;
 import br.com.brasilinterface.Cep;
 import br.com.brasilinterface.Cest;
 import br.com.brasilinterface.Cfop;
+import br.com.brasilinterface.Cid10;
 import br.com.brasilinterface.Cnh;
 import br.com.brasilinterface.Cno;
 import br.com.brasilinterface.Cnpj;
+import br.com.brasilinterface.Cns;
 import br.com.brasilinterface.Cpf;
 import br.com.brasilinterface.Csosn;
 import br.com.brasilinterface.Cst;
 import br.com.brasilinterface.Email;
 import br.com.brasilinterface.Fourteen;
+import br.com.brasilinterface.Iban;
 import br.com.brasilinterface.Ie;
 import br.com.brasilinterface.LegalProcess;
 import br.com.brasilinterface.LicensePlate;
@@ -45,6 +49,9 @@ final class Generated {
   /** The option keys each function declares. The JSON boundary rejects any other (C-OPT-1). */
   static final Map<String, Set<String>> OPTION_KEYS =
       Map.ofEntries(
+          Map.entry("bank.getByCode", Set.of()),
+          Map.entry("bank.getByIspb", Set.of()),
+          Map.entry("bank.list", Set.of()),
           Map.entry("boleto.getInfo", Set.of("asOf")),
           Map.entry("boleto.isValid", Set.of()),
           Map.entry("boleto.parse", Set.of()),
@@ -63,6 +70,10 @@ final class Generated {
           Map.entry("cfop.get", Set.of()),
           Map.entry("cfop.isValid", Set.of()),
           Map.entry("cfop.parse", Set.of()),
+          Map.entry("cid10.format", Set.of()),
+          Map.entry("cid10.get", Set.of()),
+          Map.entry("cid10.isValid", Set.of()),
+          Map.entry("cid10.parse", Set.of()),
           Map.entry("cnh.generate", Set.of()),
           Map.entry("cnh.isValid", Set.of()),
           Map.entry("cnh.parse", Set.of()),
@@ -73,6 +84,9 @@ final class Generated {
           Map.entry("cnpj.generate", Set.of("formatted")),
           Map.entry("cnpj.isValid", Set.of()),
           Map.entry("cnpj.parse", Set.of()),
+          Map.entry("cns.format", Set.of()),
+          Map.entry("cns.isValid", Set.of()),
+          Map.entry("cns.parse", Set.of()),
           Map.entry("cpf.format", Set.of("obfuscate")),
           Map.entry("cpf.generate", Set.of("formatted")),
           Map.entry("cpf.getInfo", Set.of()),
@@ -85,6 +99,10 @@ final class Generated {
           Map.entry("date.getHolidays", Set.of("uf")),
           Map.entry("date.isHoliday", Set.of("uf")),
           Map.entry("email.isValid", Set.of()),
+          Map.entry("iban.format", Set.of()),
+          Map.entry("iban.getInfo", Set.of()),
+          Map.entry("iban.isValid", Set.of()),
+          Map.entry("iban.parse", Set.of()),
           Map.entry("ie.format", Set.of()),
           Map.entry("ie.isValid", Set.of("mode")),
           Map.entry("ie.parse", Set.of()),
@@ -129,6 +147,9 @@ final class Generated {
 
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
+      case "bank.getByCode" -> bankGetByCode(args);
+      case "bank.getByIspb" -> bankGetByIspb(args);
+      case "bank.list" -> bankList();
       case "boleto.isValid" -> boletoIsValid(args);
       case "boleto.parse" -> boletoParse(args);
       case "boleto.getInfo" -> boletoGetInfo(args, o);
@@ -147,6 +168,10 @@ final class Generated {
       case "cfop.format" -> cfopFormat(args);
       case "cfop.parse" -> cfopParse(args);
       case "cfop.get" -> cfopGet(args);
+      case "cid10.isValid" -> cid10IsValid(args);
+      case "cid10.format" -> cid10Format(args);
+      case "cid10.parse" -> cid10Parse(args);
+      case "cid10.get" -> cid10Get(args);
       case "cnh.isValid" -> cnhIsValid(args);
       case "cnh.parse" -> cnhParse(args);
       case "cnh.generate" -> cnhGenerate();
@@ -157,6 +182,9 @@ final class Generated {
       case "cnpj.format" -> cnpjFormat(args);
       case "cnpj.parse" -> cnpjParse(args);
       case "cnpj.generate" -> cnpjGenerate(o);
+      case "cns.isValid" -> cnsIsValid(args);
+      case "cns.format" -> cnsFormat(args);
+      case "cns.parse" -> cnsParse(args);
       case "cpf.isValid" -> cpfIsValid(args);
       case "cpf.format" -> cpfFormat(args, o);
       case "cpf.parse" -> cpfParse(args);
@@ -169,6 +197,10 @@ final class Generated {
       case "date.isHoliday" -> dateIsHoliday(args, o);
       case "date.getHolidays" -> dateGetHolidays(args, o);
       case "email.isValid" -> emailIsValid(args);
+      case "iban.isValid" -> ibanIsValid(args);
+      case "iban.format" -> ibanFormat(args);
+      case "iban.parse" -> ibanParse(args);
+      case "iban.getInfo" -> ibanGetInfo(args);
       case "ie.isValid" -> ieIsValid(args, o);
       case "ie.format" -> ieFormat(args);
       case "ie.parse" -> ieParse(args);
@@ -212,6 +244,23 @@ final class Generated {
       case "voterId.getInfo" -> voterIdGetInfo(args);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
+  }
+
+  private static @Nullable Object bankGetByCode(List<?> args) {
+    var code = Adapter.text(args, 0);
+    var result = Bank.getByCode(code);
+    return Adapter.orNull(result.map(Generated::bankInfoJson));
+  }
+
+  private static @Nullable Object bankGetByIspb(List<?> args) {
+    var ispb = Adapter.text(args, 0);
+    var result = Bank.getByIspb(ispb);
+    return Adapter.orNull(result.map(Generated::bankInfoJson));
+  }
+
+  private static @Nullable Object bankList() {
+    var result = Bank.list();
+    return result.stream().map(Generated::bankInfoJson).toList();
   }
 
   private static @Nullable Object boletoIsValid(List<?> args) {
@@ -311,6 +360,27 @@ final class Generated {
     return Adapter.orNull(result.map(Generated::cfopInfoJson));
   }
 
+  private static @Nullable Object cid10IsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cid10.isValid(value);
+  }
+
+  private static @Nullable Object cid10Format(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cid10.format(value);
+  }
+
+  private static @Nullable Object cid10Parse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cid10.parse(value);
+  }
+
+  private static @Nullable Object cid10Get(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = Cid10.get(value);
+    return Adapter.orNull(result.map(Generated::cid10InfoJson));
+  }
+
   private static @Nullable Object cnhIsValid(List<?> args) {
     var value = Adapter.text(args, 0);
     return Cnh.isValid(value);
@@ -360,6 +430,21 @@ final class Generated {
     Adapter.flag("cnpj.generate", o, "formatted").ifPresent(b::formatted);
     var options = b.build();
     return Cnpj.generate(options);
+  }
+
+  private static @Nullable Object cnsIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cns.isValid(value);
+  }
+
+  private static @Nullable Object cnsFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cns.format(value);
+  }
+
+  private static @Nullable Object cnsParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cns.parse(value);
   }
 
   private static @Nullable Object cpfIsValid(List<?> args) {
@@ -436,6 +521,27 @@ final class Generated {
   private static @Nullable Object emailIsValid(List<?> args) {
     var value = Adapter.text(args, 0);
     return Email.isValid(value);
+  }
+
+  private static @Nullable Object ibanIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Iban.isValid(value);
+  }
+
+  private static @Nullable Object ibanFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Iban.format(value);
+  }
+
+  private static @Nullable Object ibanParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Iban.parse(value);
+  }
+
+  private static @Nullable Object ibanGetInfo(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = Iban.getInfo(value);
+    return ibanInfoJson(result);
   }
 
   private static @Nullable Object ieIsValid(List<?> args, Map<?, ?> o) {
@@ -677,6 +783,18 @@ final class Generated {
     return voterIdInfoJson(result);
   }
 
+  private static Object bankInfoJson(Bank.BankInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("ispb", i.ispb());
+    json.put("shortName", i.shortName());
+    json.put("code", Adapter.orNull(i.code()));
+    json.put("participatesInCompe", i.participatesInCompe());
+    json.put("mainAccess", i.mainAccess());
+    json.put("fullName", i.fullName());
+    json.put("startDate", i.startDate());
+    return json;
+  }
+
   private static Object boletoInfoJson(Boleto.BoletoInfo i) {
     Map<String, @Nullable Object> json = new LinkedHashMap<>();
     json.put("type", i.type());
@@ -701,6 +819,16 @@ final class Generated {
     return json;
   }
 
+  private static Object cid10InfoJson(Cid10.Cid10Info i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("code", i.code());
+    json.put("description", i.description());
+    json.put("classif", Adapter.orNull(i.classif()));
+    json.put("restrSexo", Adapter.orNull(i.restrSexo()));
+    json.put("causaObito", Adapter.orNull(i.causaObito()));
+    return json;
+  }
+
   private static Object cpfInfoJson(Cpf.CpfInfo i) {
     Map<String, @Nullable Object> json = new LinkedHashMap<>();
     json.put("fiscalRegion", i.fiscalRegion());
@@ -713,6 +841,16 @@ final class Generated {
     json.put("date", i.date());
     json.put("name", i.name());
     json.put("scope", i.scope());
+    return json;
+  }
+
+  private static Object ibanInfoJson(Iban.IbanInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("ispb", i.ispb());
+    json.put("branch", i.branch());
+    json.put("account", i.account());
+    json.put("accountType", i.accountType());
+    json.put("holder", i.holder());
     return json;
   }
 

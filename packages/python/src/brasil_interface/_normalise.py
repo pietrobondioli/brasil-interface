@@ -34,6 +34,17 @@ _ASCII_UPPER: Final = str.maketrans(string.ascii_lowercase, string.ascii_upperca
 
 
 @dataclass(frozen=True, slots=True)
+class Steps:
+    """The rules of the three normalisation steps a wrong shape can break, checked in this order."""
+
+    symbol: str  # C-NORM-3: neither a letter nor a digit
+    alphabet: str  # C-NORM-4: a letter or digit outside `chars`
+    length: str  # C-NORM-7, C-NORM-1, C-NORM-8: length, not text, or over the cap
+    chars: re.Pattern[str]  # one allowed character, tested once per character
+    size: int  # the length of the canonical form
+
+
+@dataclass(frozen=True, slots=True)
 class Shape:
     """What normalisation removes from one identifier, and the form it must match after that."""
 
@@ -41,6 +52,9 @@ class Shape:
     pattern: re.Pattern[str]
     rule: str
     upper: bool = False
+    steps: Steps | None = (
+        None  # which rule each step breaks; without it every wrong shape gives `rule`
+    )
 
 
 _RUNS: Final = re.compile(f"[{re.escape(WHITE_SPACE)}]+")
@@ -63,24 +77,43 @@ def bounded(value: object) -> str | None:
     return trim(value)
 
 
-def canonical(value: object, shape: Shape) -> str | None:
-    """Return the canonical form of `value`, or None if it is not a string of that shape."""
+def _folded(value: object, shape: Shape) -> str | None:
+    """Return the trimmed value, separators gone, a-z folded; None if not text or too long."""
     trimmed = bounded(value)
     if trimmed is None:
         return None
     bare = "".join(c for c in trimmed if c not in shape.separators)
-    folded = bare.translate(_ASCII_UPPER) if shape.upper else bare
-    return folded if shape.pattern.fullmatch(folded) else None
+    return bare.translate(_ASCII_UPPER) if shape.upper else bare
+
+
+def canonical(value: object, shape: Shape) -> str | None:
+    """Return the canonical form of `value`, or None if it is not a string of that shape."""
+    s = _folded(value, shape)
+    return s if s is not None and shape.pattern.fullmatch(s) else None
+
+
+def _broken_rule(s: str | None, shape: Shape) -> str:
+    """Return the first step of `shape.steps` that `s` breaks, else `shape.rule`."""
+    steps = shape.steps
+    if steps is None:
+        return shape.rule
+    if s is None:
+        return steps.length
+    if any(not c.isalnum() for c in s):
+        return steps.symbol
+    if any(steps.chars.fullmatch(c) is None for c in s):
+        return steps.alphabet
+    return shape.rule if len(s) == steps.size else steps.length
 
 
 def canonical_or_raise(fn: str, value: object, shape: Shape) -> str:
-    """Return `canonical`, or raise invalid_input naming `fn`."""
+    """Return `canonical`, or raise invalid_input naming `fn` and the rule the value breaks."""
     s = canonical(value, shape)
     if s is None:
         raise BrasilInterfaceError(
             ErrorKind.INVALID_INPUT,
             fn,
             f"{fn}: value has the wrong shape",
-            rule=shape.rule,
+            rule=_broken_rule(_folded(value, shape), shape),
         )
     return s

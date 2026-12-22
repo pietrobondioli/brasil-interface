@@ -174,6 +174,34 @@ export function getPresets(domain: string, op: string, locale: Locale = 'pt-BR')
     ],
     'boleto.parse': [{ label: c.boleto47 ?? 'Boleto 47', patch: { value: BOLETO_47 } }],
     'boleto.getInfo': [{ label: c.boletoDate ?? 'Boleto 47', patch: { value: BOLETO_47, asOf: '2025-02-22' } }],
+    'cns.isValid': [
+      { label: '898001161218361', patch: { value: '898001161218361' } },
+      { label: '900012345678906', patch: { value: '900012345678906' } },
+    ],
+    'cns.format': [{ label: '898001161218361', patch: { value: '898001161218361' } }],
+    'cns.parse': [{ label: '898001161218361', patch: { value: '898001161218361' } }],
+    'cid10.isValid': [
+      { label: 'A00.0', patch: { value: 'A00.0' } },
+      { label: 'A000', patch: { value: 'A000' } },
+    ],
+    'cid10.format': [{ label: 'A000', patch: { value: 'A000' } }],
+    'cid10.parse': [{ label: 'A00.0', patch: { value: 'A00.0' } }],
+    'cid10.get': [{ label: 'A00.0', patch: { value: 'A00.0' } }],
+    'iban.isValid': [
+      { label: 'BR18 0036 0305 0000 1000 9795 493C 1', patch: { value: 'BR18 0036 0305 0000 1000 9795 493C 1' } },
+      { label: 'BR1800360305000010009795493C1', patch: { value: 'BR1800360305000010009795493C1' } },
+    ],
+    'iban.format': [{ label: 'BR1800360305000010009795493C1', patch: { value: 'BR1800360305000010009795493C1' } }],
+    'iban.parse': [{ label: 'BR1800360305000010009795493C1', patch: { value: 'BR1800360305000010009795493C1' } }],
+    'iban.getInfo': [{ label: 'BR1800360305000010009795493C1', patch: { value: 'BR1800360305000010009795493C1' } }],
+    'bank.getByCode': [
+      { label: '001', patch: { value: '001' } },
+      { label: '341', patch: { value: '341' } },
+    ],
+    'bank.getByIspb': [
+      { label: '00000000', patch: { value: '00000000' } },
+      { label: '60701190', patch: { value: '60701190' } },
+    ],
     'caepf.isValid': [
       { label: '123.456.789/001-00', patch: { value: '123.456.789/001-00' } },
       { label: '123.456.789/001-01', patch: { value: '123.456.789/001-01' } },

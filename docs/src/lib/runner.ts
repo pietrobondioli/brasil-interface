@@ -13,15 +13,18 @@ import * as renavam from '@brasil-interface/core/renavam';
 import * as voterId from '@brasil-interface/core/voter-id';
 import {
   BrasilInterfaceError,
+  bank,
   caepf,
   cei,
   cep,
   cest,
   cfop,
   cno,
-  csosn,
+  cns,
   cst,
+  csosn,
   email,
+  iban,
   licensePlate,
   nfeKey,
   nfseKey,
@@ -71,6 +74,10 @@ export const OFFLINE_DOMAINS = new Set([
   'cei',
   'cno',
   'rg',
+  'cns',
+  'cid10',
+  'iban',
+  'bank',
   'nfeKey',
   'nfseKey',
   'cfop',
@@ -211,6 +218,42 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
       return i.uf.trim()
         ? rg.generate({ uf: i.uf.trim().toUpperCase(), formatted: i.formatted })
         : rg.generate({ formatted: i.formatted });
+    case 'cns.isValid':
+      return cns.isValid(i.value);
+    case 'cns.format':
+      return cns.format(i.value);
+    case 'cns.parse':
+      return cns.parse(i.value);
+    case 'cid10.isValid': {
+      const cid10 = await import('@brasil-interface/core/cid10');
+      return cid10.isValid(i.value);
+    }
+    case 'cid10.format': {
+      const cid10 = await import('@brasil-interface/core/cid10');
+      return cid10.format(i.value);
+    }
+    case 'cid10.parse': {
+      const cid10 = await import('@brasil-interface/core/cid10');
+      return cid10.parse(i.value);
+    }
+    case 'cid10.get': {
+      const cid10 = await import('@brasil-interface/core/cid10');
+      return cid10.get(i.value);
+    }
+    case 'iban.isValid':
+      return iban.isValid(i.value);
+    case 'iban.format':
+      return iban.format(i.value);
+    case 'iban.parse':
+      return iban.parse(i.value);
+    case 'iban.getInfo':
+      return iban.getInfo(i.value);
+    case 'bank.getByCode':
+      return bank.getByCode(i.value);
+    case 'bank.getByIspb':
+      return bank.getByIspb(i.value);
+    case 'bank.list':
+      return bank.list();
     case 'nfeKey.isValid':
       return nfeKey.isValid(i.value);
     case 'nfeKey.format':

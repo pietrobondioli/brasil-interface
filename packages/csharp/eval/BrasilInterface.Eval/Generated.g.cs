@@ -10,6 +10,9 @@ namespace BrasilInterface.Eval;
 
 // Signature pins: each delegate matches one public method of the library, so a drift in the
 // library fails to compile here.
+internal delegate BankInfo? PinBankGetByCode(string? code);
+internal delegate BankInfo? PinBankGetByIspb(string? ispb);
+internal delegate IReadOnlyList<BankInfo> PinBankList();
 internal delegate bool PinBoletoIsValid(string? value);
 internal delegate string PinBoletoParse(string? value);
 internal delegate BoletoInfo PinBoletoGetInfo(string? value);
@@ -30,6 +33,10 @@ internal delegate bool PinCfopIsValid(string? value);
 internal delegate string PinCfopFormat(string? value);
 internal delegate string PinCfopParse(string? value);
 internal delegate CfopInfo? PinCfopGet(string? value);
+internal delegate bool PinCid10IsValid(string? value);
+internal delegate string PinCid10Format(string? value);
+internal delegate string PinCid10Parse(string? value);
+internal delegate Cid10Info? PinCid10Get(string? value);
 internal delegate bool PinCnhIsValid(string? value);
 internal delegate string PinCnhParse(string? value);
 internal delegate string PinCnhGenerate();
@@ -41,6 +48,9 @@ internal delegate string PinCnpjFormat(string? value);
 internal delegate string PinCnpjParse(string? value);
 internal delegate string PinCnpjGenerate();
 internal delegate string PinCnpjGenerateWithOptions(Cnpj.GenerateOptions? options);
+internal delegate bool PinCnsIsValid(string? value);
+internal delegate string PinCnsFormat(string? value);
+internal delegate string PinCnsParse(string? value);
 internal delegate bool PinCpfIsValid(string? value);
 internal delegate string PinCpfFormat(string? value);
 internal delegate string PinCpfFormatWithOptions(string? value, Cpf.FormatOptions? options);
@@ -58,6 +68,10 @@ internal delegate bool PinBrDateIsHolidayWithOptions(string? date, BrDate.IsHoli
 internal delegate IReadOnlyList<Holiday> PinBrDateGetHolidays(long year);
 internal delegate IReadOnlyList<Holiday> PinBrDateGetHolidaysWithOptions(long year, BrDate.GetHolidaysOptions? options);
 internal delegate bool PinEmailIsValid(string? value);
+internal delegate bool PinIbanIsValid(string? value);
+internal delegate string PinIbanFormat(string? value);
+internal delegate string PinIbanParse(string? value);
+internal delegate IbanInfo PinIbanGetInfo(string? value);
 internal delegate bool PinIeIsValid(string? value, string? uf);
 internal delegate bool PinIeIsValidWithOptions(string? value, string? uf, Ie.IsValidOptions? options);
 internal delegate string PinIeFormat(string? value, string? uf);
@@ -110,6 +124,9 @@ internal delegate VoterIdInfo PinVoterIdGetInfo(string? value);
 
 internal static class Pins
 {
+    internal static readonly PinBankGetByCode BankGetByCode = Bank.GetByCode;
+    internal static readonly PinBankGetByIspb BankGetByIspb = Bank.GetByIspb;
+    internal static readonly PinBankList BankList = Bank.List;
     internal static readonly PinBoletoIsValid BoletoIsValid = Boleto.IsValid;
     internal static readonly PinBoletoParse BoletoParse = Boleto.Parse;
     internal static readonly PinBoletoGetInfo BoletoGetInfo = Boleto.GetInfo;
@@ -130,6 +147,10 @@ internal static class Pins
     internal static readonly PinCfopFormat CfopFormat = Cfop.Format;
     internal static readonly PinCfopParse CfopParse = Cfop.Parse;
     internal static readonly PinCfopGet CfopGet = Cfop.Get;
+    internal static readonly PinCid10IsValid Cid10IsValid = Cid10.IsValid;
+    internal static readonly PinCid10Format Cid10Format = Cid10.Format;
+    internal static readonly PinCid10Parse Cid10Parse = Cid10.Parse;
+    internal static readonly PinCid10Get Cid10Get = Cid10.Get;
     internal static readonly PinCnhIsValid CnhIsValid = Cnh.IsValid;
     internal static readonly PinCnhParse CnhParse = Cnh.Parse;
     internal static readonly PinCnhGenerate CnhGenerate = Cnh.Generate;
@@ -141,6 +162,9 @@ internal static class Pins
     internal static readonly PinCnpjParse CnpjParse = Cnpj.Parse;
     internal static readonly PinCnpjGenerate CnpjGenerate = Cnpj.Generate;
     internal static readonly PinCnpjGenerateWithOptions CnpjGenerateWithOptions = Cnpj.Generate;
+    internal static readonly PinCnsIsValid CnsIsValid = Cns.IsValid;
+    internal static readonly PinCnsFormat CnsFormat = Cns.Format;
+    internal static readonly PinCnsParse CnsParse = Cns.Parse;
     internal static readonly PinCpfIsValid CpfIsValid = Cpf.IsValid;
     internal static readonly PinCpfFormat CpfFormat = Cpf.Format;
     internal static readonly PinCpfFormatWithOptions CpfFormatWithOptions = Cpf.Format;
@@ -158,6 +182,10 @@ internal static class Pins
     internal static readonly PinBrDateGetHolidays BrDateGetHolidays = BrDate.GetHolidays;
     internal static readonly PinBrDateGetHolidaysWithOptions BrDateGetHolidaysWithOptions = BrDate.GetHolidays;
     internal static readonly PinEmailIsValid EmailIsValid = Email.IsValid;
+    internal static readonly PinIbanIsValid IbanIsValid = Iban.IsValid;
+    internal static readonly PinIbanFormat IbanFormat = Iban.Format;
+    internal static readonly PinIbanParse IbanParse = Iban.Parse;
+    internal static readonly PinIbanGetInfo IbanGetInfo = Iban.GetInfo;
     internal static readonly PinIeIsValid IeIsValid = Ie.IsValid;
     internal static readonly PinIeIsValidWithOptions IeIsValidWithOptions = Ie.IsValid;
     internal static readonly PinIeFormat IeFormat = Ie.Format;
@@ -216,6 +244,9 @@ internal static class Registry
     internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> DeclaredOptions =
         new Dictionary<string, IReadOnlyList<string>>
         {
+            ["bank.getByCode"] = [],
+            ["bank.getByIspb"] = [],
+            ["bank.list"] = [],
             ["boleto.getInfo"] = ["asOf"],
             ["boleto.isValid"] = [],
             ["boleto.parse"] = [],
@@ -234,6 +265,10 @@ internal static class Registry
             ["cfop.get"] = [],
             ["cfop.isValid"] = [],
             ["cfop.parse"] = [],
+            ["cid10.format"] = [],
+            ["cid10.get"] = [],
+            ["cid10.isValid"] = [],
+            ["cid10.parse"] = [],
             ["cnh.generate"] = [],
             ["cnh.isValid"] = [],
             ["cnh.parse"] = [],
@@ -244,6 +279,9 @@ internal static class Registry
             ["cnpj.generate"] = ["formatted"],
             ["cnpj.isValid"] = [],
             ["cnpj.parse"] = [],
+            ["cns.format"] = [],
+            ["cns.isValid"] = [],
+            ["cns.parse"] = [],
             ["cpf.format"] = ["obfuscate"],
             ["cpf.generate"] = ["formatted"],
             ["cpf.getInfo"] = [],
@@ -256,6 +294,10 @@ internal static class Registry
             ["date.getHolidays"] = ["uf"],
             ["date.isHoliday"] = ["uf"],
             ["email.isValid"] = [],
+            ["iban.format"] = [],
+            ["iban.getInfo"] = [],
+            ["iban.isValid"] = [],
+            ["iban.parse"] = [],
             ["ie.format"] = [],
             ["ie.isValid"] = ["mode"],
             ["ie.parse"] = [],
@@ -302,6 +344,9 @@ internal static class Registry
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {
+            ["bank.getByCode"] = r => Bank.GetByCode(Args.Str(r, 0)),
+            ["bank.getByIspb"] = r => Bank.GetByIspb(Args.Str(r, 0)),
+            ["bank.list"] = r => Bank.List(),
             ["boleto.isValid"] = r => Boleto.IsValid(Args.Str(r, 0)),
             ["boleto.parse"] = r => Boleto.Parse(Args.Str(r, 0)),
             ["boleto.getInfo"] = r => Boleto.GetInfo(Args.Str(r, 0), new Boleto.GetInfoOptions { AsOf = Args.Text(r, "asOf") }),
@@ -320,6 +365,10 @@ internal static class Registry
             ["cfop.format"] = r => Cfop.Format(Args.Str(r, 0)),
             ["cfop.parse"] = r => Cfop.Parse(Args.Str(r, 0)),
             ["cfop.get"] = r => Cfop.Get(Args.Str(r, 0)),
+            ["cid10.isValid"] = r => Cid10.IsValid(Args.Str(r, 0)),
+            ["cid10.format"] = r => Cid10.Format(Args.Str(r, 0)),
+            ["cid10.parse"] = r => Cid10.Parse(Args.Str(r, 0)),
+            ["cid10.get"] = r => Cid10.Get(Args.Str(r, 0)),
             ["cnh.isValid"] = r => Cnh.IsValid(Args.Str(r, 0)),
             ["cnh.parse"] = r => Cnh.Parse(Args.Str(r, 0)),
             ["cnh.generate"] = r => Cnh.Generate(),
@@ -330,6 +379,9 @@ internal static class Registry
             ["cnpj.format"] = r => Cnpj.Format(Args.Str(r, 0)),
             ["cnpj.parse"] = r => Cnpj.Parse(Args.Str(r, 0)),
             ["cnpj.generate"] = r => Cnpj.Generate(new Cnpj.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
+            ["cns.isValid"] = r => Cns.IsValid(Args.Str(r, 0)),
+            ["cns.format"] = r => Cns.Format(Args.Str(r, 0)),
+            ["cns.parse"] = r => Cns.Parse(Args.Str(r, 0)),
             ["cpf.isValid"] = r => Cpf.IsValid(Args.Str(r, 0)),
             ["cpf.format"] = r => Cpf.Format(Args.Str(r, 0), new Cpf.FormatOptions { Obfuscate = Args.Flag(r, "obfuscate", false) }),
             ["cpf.parse"] = r => Cpf.Parse(Args.Str(r, 0)),
@@ -342,6 +394,10 @@ internal static class Registry
             ["date.isHoliday"] = r => BrDate.IsHoliday(Args.Str(r, 0), new BrDate.IsHolidayOptions { Uf = Args.Text(r, "uf") }),
             ["date.getHolidays"] = r => BrDate.GetHolidays(Args.Whole(r, 0), new BrDate.GetHolidaysOptions { Uf = Args.Text(r, "uf") }),
             ["email.isValid"] = r => Email.IsValid(Args.Str(r, 0)),
+            ["iban.isValid"] = r => Iban.IsValid(Args.Str(r, 0)),
+            ["iban.format"] = r => Iban.Format(Args.Str(r, 0)),
+            ["iban.parse"] = r => Iban.Parse(Args.Str(r, 0)),
+            ["iban.getInfo"] = r => Iban.GetInfo(Args.Str(r, 0)),
             ["ie.isValid"] = r => Ie.IsValid(Args.Str(r, 0), Args.Str(r, 1), new Ie.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") }),
             ["ie.format"] = r => Ie.Format(Args.Str(r, 0), Args.Str(r, 1)),
             ["ie.parse"] = r => Ie.Parse(Args.Str(r, 0), Args.Str(r, 1)),

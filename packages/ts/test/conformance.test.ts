@@ -36,7 +36,7 @@ const cases: Case[] = readdirSync(DIR)
   .filter((c) => c.expect.property === undefined);
 
 const NOT_EMPTY = /./u;
-const RULE = /^(?:[A-Za-z]+\.R\d+|C-[A-Z]+-\d+)$/u;
+const RULE = /^(?:[a-z][A-Za-z0-9]*\.R\d+|C-[A-Z]+-\d+)$/u;
 
 /** The response run.py accepts for a case. */
 function wanted(c: Case): unknown {

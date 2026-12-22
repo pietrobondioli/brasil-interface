@@ -2,14 +2,17 @@
 // Signature pins: the public API must match the spec signatures.
 
 use brasil_interface::{
-    Error, boleto, caepf, cei, cep, cest, cfop, cnh, cno, cnpj, cpf, csosn, cst, currency, date,
-    email, ie, legal_process, license_plate, municipality, nfe_key, nfse_key, phone, pis, pix_code,
-    renavam, rg, voter_id,
+    Error, bank, boleto, caepf, cei, cep, cest, cfop, cid10, cnh, cno, cnpj, cns, cpf, csosn, cst,
+    currency, date, email, iban, ie, legal_process, license_plate, municipality, nfe_key, nfse_key,
+    phone, pis, pix_code, renavam, rg, voter_id,
 };
 use brasil_interface_apis::{ApiError, ClientOptions, bcb_sgs, brasil_api, ibge};
 
 type Called<T> = Result<T, ApiError>;
 
+const _: fn(&str) -> Option<bank::BankInfo> = bank::get_by_code;
+const _: fn(&str) -> Option<bank::BankInfo> = bank::get_by_ispb;
+const _: fn() -> Vec<bank::BankInfo> = bank::list;
 const _: fn(i64, &str, &str) -> Called<Vec<bcb_sgs::SeriesPoint>> = bcb_sgs::get_series;
 const _: fn(i64, &str, &str, ClientOptions) -> Called<Vec<bcb_sgs::SeriesPoint>> =
     bcb_sgs::get_series_with;
@@ -75,6 +78,10 @@ const _: fn(&str) -> bool = cfop::is_valid;
 const _: fn(&str) -> Result<String, Error> = cfop::format;
 const _: fn(&str) -> Result<String, Error> = cfop::parse;
 const _: fn(&str) -> Option<cfop::CfopInfo> = cfop::get;
+const _: fn(&str) -> bool = cid10::is_valid;
+const _: fn(&str) -> Result<String, Error> = cid10::format;
+const _: fn(&str) -> Result<String, Error> = cid10::parse;
+const _: fn(&str) -> Option<cid10::Cid10Info> = cid10::get;
 const _: fn(&str) -> bool = cnh::is_valid;
 const _: fn(&str) -> Result<String, Error> = cnh::parse;
 const _: fn() -> String = cnh::generate;
@@ -86,6 +93,9 @@ const _: fn(&str) -> Result<String, Error> = cnpj::format;
 const _: fn(&str) -> Result<String, Error> = cnpj::parse;
 const _: fn() -> String = cnpj::generate;
 const _: fn(cnpj::GenerateOptions) -> String = cnpj::generate_with;
+const _: fn(&str) -> bool = cns::is_valid;
+const _: fn(&str) -> Result<String, Error> = cns::format;
+const _: fn(&str) -> Result<String, Error> = cns::parse;
 const _: fn(&str) -> bool = cpf::is_valid;
 const _: fn(&str) -> Result<String, Error> = cpf::format;
 const _: fn(&str, cpf::FormatOptions) -> Result<String, Error> = cpf::format_with;
@@ -105,6 +115,10 @@ const _: fn(i64) -> Result<Vec<date::Holiday>, Error> = date::get_holidays;
 const _: fn(i64, date::GetHolidaysOptions) -> Result<Vec<date::Holiday>, Error> =
     date::get_holidays_with;
 const _: fn(&str) -> bool = email::is_valid;
+const _: fn(&str) -> bool = iban::is_valid;
+const _: fn(&str) -> Result<String, Error> = iban::format;
+const _: fn(&str) -> Result<String, Error> = iban::parse;
+const _: fn(&str) -> Result<iban::IbanInfo, Error> = iban::get_info;
 const _: fn() -> Called<Vec<ibge::State>> = ibge::list_states;
 const _: fn(ClientOptions) -> Called<Vec<ibge::State>> = ibge::list_states_with;
 const _: fn() -> Called<Vec<ibge::Region>> = ibge::list_regions;

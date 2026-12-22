@@ -1,6 +1,6 @@
 # Cartão Nacional de Saúde (`cns`)
 
-> Catálogo (gerado, não editar): família `check-digit-documents` · `cns.format` (consensus, cited, ainda sem contrato), `cns.isValid` (consensus, cited, ainda sem contrato), `cns.parse` (consensus, cited, ainda sem contrato)
+> Catálogo (gerado, não editar): família `check-digit-documents` · `cns.format` (consensus, cited), `cns.isValid` (consensus, cited), `cns.parse` (consensus, cited)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

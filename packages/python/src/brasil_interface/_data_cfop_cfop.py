@@ -119,9 +119,9 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "1.132",
         (
-            "Fixação de preço de produção do estabelecimento produtor, inclusive quando remetidas "
-            "anteriormente com previsão de posterior ajuste ou fixação de preço, em ato "
-            "cooperativo, para comercialização."
+            "Fixação de preço de produção do estabelecimento produtor, inclusive quando "
+            "remetidas anteriormente com previsão de posterior ajuste ou fixação de preço, em "
+            "ato cooperativo, para comercialização."
         ),
         "inbound",
         "state",
@@ -129,9 +129,9 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "1.135",
         (
-            "Fixação de preço de produção do estabelecimento produtor, inclusive quando remetidas "
-            "anteriormente com previsão de posterior ajuste ou fixação de preço, em ato "
-            "cooperativo, para industrialização."
+            "Fixação de preço de produção do estabelecimento produtor, inclusive quando "
+            "remetidas anteriormente com previsão de posterior ajuste ou fixação de preço, em "
+            "ato cooperativo, para industrialização."
         ),
         "inbound",
         "state",
@@ -175,8 +175,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "1.203",
         (
-            "Devolução de venda de produção do estabelecimento, destinada à Zona Franca de Manaus "
-            "ou Áreas de Livre Comércio."
+            "Devolução de venda de produção do estabelecimento, destinada à Zona Franca de "
+            "Manaus ou Áreas de Livre Comércio."
         ),
         "inbound",
         "state",
@@ -184,8 +184,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "1.204",
         (
-            "Devolução de venda de mercadoria adquirida ou recebida de terceiros, destinada à Zona "
-            "Franca de Manaus ou Áreas de Livre Comércio."
+            "Devolução de venda de mercadoria adquirida ou recebida de terceiros, destinada à "
+            "Zona Franca de Manaus ou Áreas de Livre Comércio."
         ),
         "inbound",
         "state",
@@ -233,8 +233,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "1.213",
         (
-            "Devolução de remessa de produção do estabelecimento, com previsão de posterior ajuste "
-            "ou fixação de preço, em ato cooperativo."
+            "Devolução de remessa de produção do estabelecimento, com previsão de posterior "
+            "ajuste ou fixação de preço, em ato cooperativo."
         ),
         "inbound",
         "state",
@@ -242,8 +242,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "1.214",
         (
-            "Devolução referente à fixação de preço de produção do estabelecimento produtor em ato "
-            "cooperativo."
+            "Devolução referente à fixação de preço de produção do estabelecimento produtor em "
+            "ato cooperativo."
         ),
         "inbound",
         "state",
@@ -396,8 +396,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "1.360",
         (
-            "Aquisição de serviço de transporte por contribuinte substituto em relação ao serviço "
-            "de transporte."
+            "Aquisição de serviço de transporte por contribuinte substituto em relação ao "
+            "serviço de transporte."
         ),
         "inbound",
         "state",
@@ -405,8 +405,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "1.401",
         (
-            "Compra para industrialização ou produção rural em operação com mercadoria sujeita ao "
-            "regime de substituição tributária."
+            "Compra para industrialização ou produção rural em operação com mercadoria sujeita "
+            "ao regime de substituição tributária."
         ),
         "inbound",
         "state",
@@ -459,8 +459,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "1.410",
         (
-            "Devolução de venda de produção do estabelecimento em operação com produto sujeito ao "
-            "regime de substituição tributária."
+            "Devolução de venda de produção do estabelecimento em operação com produto sujeito "
+            "ao regime de substituição tributária."
         ),
         "inbound",
         "state",
@@ -486,8 +486,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "1.415",
         (
-            "Retorno de mercadoria adquirida ou recebida de terceiros, remetida para venda fora do "
-            "estabelecimento em operação com mercadoria sujeita ao regime de substituição "
+            "Retorno de mercadoria adquirida ou recebida de terceiros, remetida para venda fora "
+            "do estabelecimento em operação com mercadoria sujeita ao regime de substituição "
             "tributária."
         ),
         "inbound",
@@ -538,8 +538,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "1.503",
         (
-            "Entrada decorrente de devolução de produto remetido com fim específico de exportação, "
-            "de produção do estabelecimento."
+            "Entrada decorrente de devolução de produto remetido com fim específico de "
+            "exportação, de produção do estabelecimento."
         ),
         "inbound",
         "state",
@@ -547,8 +547,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "1.504",
         (
-            "Entrada decorrente de devolução, inclusive simbólica, de mercadoria remetida com fim "
-            "específico de exportação, adquirida ou recebida de terceiros."
+            "Entrada decorrente de devolução, inclusive simbólica, de mercadoria remetida com "
+            "fim específico de exportação, adquirida ou recebida de terceiros."
         ),
         "inbound",
         "state",
@@ -614,8 +614,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "1.605",
         (
-            "Recebimento, por transferência, de saldo devedor de ICMS de outro estabelecimento da "
-            "mesma empresa."
+            "Recebimento, por transferência, de saldo devedor de ICMS de outro estabelecimento "
+            "da mesma empresa."
         ),
         "inbound",
         "state",
@@ -708,9 +708,9 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "1.904",
         (
-            "Retorno de remessa para venda fora do estabelecimento, ou qualquer entrada e retorno "
-            "de remessa efetuada pelo MEI com exceção dos classificados nos códigos 1.202, 1.503, "
-            "1.504, 1.505 e 1.506."
+            "Retorno de remessa para venda fora do estabelecimento, ou qualquer entrada e "
+            "retorno de remessa efetuada pelo MEI com exceção dos classificados nos códigos "
+            "1.202, 1.503, 1.504, 1.505 e 1.506."
         ),
         "inbound",
         "state",
@@ -846,8 +846,9 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "1.925",
         (
-            "Retorno de mercadoria remetida para industrialização por conta e ordem do adquirente "
-            "da mercadoria, quando esta não transitar pelo estabelecimento do adquirente."
+            "Retorno de mercadoria remetida para industrialização por conta e ordem do "
+            "adquirente da mercadoria, quando esta não transitar pelo estabelecimento do "
+            "adquirente."
         ),
         "inbound",
         "state",
@@ -855,8 +856,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "1.926",
         (
-            "Lançamento efetuado a título de reclassificação de mercadoria decorrente de formação "
-            "de kit ou de sua desagregação."
+            "Lançamento efetuado a título de reclassificação de mercadoria decorrente de "
+            "formação de kit ou de sua desagregação."
         ),
         "inbound",
         "state",
@@ -885,8 +886,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "1.934",
         (
-            "Entrada simbólica de mercadoria recebida para depósito em depósito fechado ou armazém "
-            "geral."
+            "Entrada simbólica de mercadoria recebida para depósito em depósito fechado ou "
+            "armazém geral."
         ),
         "inbound",
         "state",
@@ -1005,9 +1006,9 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "2.132",
         (
-            "Fixação de preço de produção do estabelecimento produtor, inclusive quando remetidas "
-            "anteriormente com previsão de posterior ajuste ou fixação de preço, em ato "
-            "cooperativo, para comercialização."
+            "Fixação de preço de produção do estabelecimento produtor, inclusive quando "
+            "remetidas anteriormente com previsão de posterior ajuste ou fixação de preço, em "
+            "ato cooperativo, para comercialização."
         ),
         "inbound",
         "otherStates",
@@ -1015,9 +1016,9 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "2.135",
         (
-            "Fixação de preço de produção do estabelecimento produtor, inclusive quando remetidas "
-            "anteriormente com previsão de posterior ajuste ou fixação de preço, em ato "
-            "cooperativo, para industrialização."
+            "Fixação de preço de produção do estabelecimento produtor, inclusive quando "
+            "remetidas anteriormente com previsão de posterior ajuste ou fixação de preço, em "
+            "ato cooperativo, para industrialização."
         ),
         "inbound",
         "otherStates",
@@ -1066,8 +1067,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "2.203",
         (
-            "Devolução de venda de produção do estabelecimento, destinada à Zona Franca de Manaus "
-            "ou Áreas de Livre Comércio."
+            "Devolução de venda de produção do estabelecimento, destinada à Zona Franca de "
+            "Manaus ou Áreas de Livre Comércio."
         ),
         "inbound",
         "otherStates",
@@ -1075,8 +1076,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "2.204",
         (
-            "Devolução de venda de mercadoria adquirida ou recebida de terceiros, destinada à Zona "
-            "Franca de Manaus ou Áreas de Livre Comércio."
+            "Devolução de venda de mercadoria adquirida ou recebida de terceiros, destinada à "
+            "Zona Franca de Manaus ou Áreas de Livre Comércio."
         ),
         "inbound",
         "otherStates",
@@ -1124,8 +1125,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "2.213",
         (
-            "Devolução de remessa de produção do estabelecimento, com previsão de posterior ajuste "
-            "ou fixação de preço, em ato cooperativo."
+            "Devolução de remessa de produção do estabelecimento, com previsão de posterior "
+            "ajuste ou fixação de preço, em ato cooperativo."
         ),
         "inbound",
         "otherStates",
@@ -1283,8 +1284,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "2.401",
         (
-            "Compra para industrialização ou produção rural em operação com mercadoria sujeita ao "
-            "regime de substituição tributária."
+            "Compra para industrialização ou produção rural em operação com mercadoria sujeita "
+            "ao regime de substituição tributária."
         ),
         "inbound",
         "otherStates",
@@ -1337,8 +1338,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "2.410",
         (
-            "Devolução de venda de produção do estabelecimento em operação com produto sujeito ao "
-            "regime de substituição tributária."
+            "Devolução de venda de produção do estabelecimento em operação com produto sujeito "
+            "ao regime de substituição tributária."
         ),
         "inbound",
         "otherStates",
@@ -1364,8 +1365,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "2.415",
         (
-            "Retorno de mercadoria adquirida ou recebida de terceiros, remetida para venda fora do "
-            "estabelecimento em operação com mercadoria sujeita ao regime de substituição "
+            "Retorno de mercadoria adquirida ou recebida de terceiros, remetida para venda fora "
+            "do estabelecimento em operação com mercadoria sujeita ao regime de substituição "
             "tributária."
         ),
         "inbound",
@@ -1416,8 +1417,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "2.503",
         (
-            "Entrada decorrente de devolução de produto remetido com fim específico de exportação, "
-            "de produção do estabelecimento."
+            "Entrada decorrente de devolução de produto remetido com fim específico de "
+            "exportação, de produção do estabelecimento."
         ),
         "inbound",
         "otherStates",
@@ -1425,8 +1426,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "2.504",
         (
-            "Entrada decorrente de devolução, inclusive simbólica, de mercadoria remetida com fim "
-            "específico de exportação, adquirida ou recebida de terceiros."
+            "Entrada decorrente de devolução, inclusive simbólica, de mercadoria remetida com "
+            "fim específico de exportação, adquirida ou recebida de terceiros."
         ),
         "inbound",
         "otherStates",
@@ -1571,9 +1572,9 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "2.904",
         (
-            "Retorno de remessa para venda fora do estabelecimento, ou qualquer entrada e retorno "
-            "de remessa efetuada pelo MEI com exceção dos classificados nos códigos 2.202, 2.503, "
-            "2.504, 2.505 e 2.506."
+            "Retorno de remessa para venda fora do estabelecimento, ou qualquer entrada e "
+            "retorno de remessa efetuada pelo MEI com exceção dos classificados nos códigos "
+            "2.202, 2.503, 2.504, 2.505 e 2.506."
         ),
         "inbound",
         "otherStates",
@@ -1709,8 +1710,9 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "2.925",
         (
-            "Retorno de mercadoria remetida para industrialização por conta e ordem do adquirente "
-            "da mercadoria, quando esta não transitar pelo estabelecimento do adquirente."
+            "Retorno de mercadoria remetida para industrialização por conta e ordem do "
+            "adquirente da mercadoria, quando esta não transitar pelo estabelecimento do "
+            "adquirente."
         ),
         "inbound",
         "otherStates",
@@ -1739,8 +1741,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "2.934",
         (
-            "Entrada simbólica de mercadoria recebida para depósito em depósito fechado ou armazém "
-            "geral."
+            "Entrada simbólica de mercadoria recebida para depósito em depósito fechado ou "
+            "armazém geral."
         ),
         "inbound",
         "otherStates",
@@ -1774,8 +1776,9 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "3.129",
         (
-            "Compra para industrialização sob o Regime Aduaneiro Especial de Entreposto Industrial "
-            "sob Controle Informatizado do Sistema Público de Escrituração Digital (Recof-Sped)."
+            "Compra para industrialização sob o Regime Aduaneiro Especial de Entreposto "
+            "Industrial sob Controle Informatizado do Sistema Público de Escrituração Digital "
+            "(Recof-Sped)."
         ),
         "inbound",
         "abroad",
@@ -1943,8 +1946,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
         "5.102",
         (
             "Venda de mercadoria adquirida ou recebida de terceiros, ou qualquer venda de "
-            "mercadoria efetuada pelo MEI com exceção das saídas classificadas nos códigos 5.501, "
-            "5.502, 5.504 e 5.505."
+            "mercadoria efetuada pelo MEI com exceção das saídas classificadas nos códigos "
+            "5.501, 5.502, 5.504 e 5.505."
         ),
         "outbound",
         "state",
@@ -2066,8 +2069,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "5.120",
         (
-            "Venda de mercadoria adquirida ou recebida de terceiros entregue ao destinatário pelo "
-            "vendedor remetente, em venda à ordem."
+            "Venda de mercadoria adquirida ou recebida de terceiros entregue ao destinatário "
+            "pelo vendedor remetente, em venda à ordem."
         ),
         "outbound",
         "state",
@@ -2085,8 +2088,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
         "5.123",
         (
             "Venda de mercadoria adquirida ou recebida de terceiros remetida para "
-            "industrialização, por conta e ordem do adquirente, sem transitar pelo estabelecimento "
-            "do adquirente."
+            "industrialização, por conta e ordem do adquirente, sem transitar pelo "
+            "estabelecimento do adquirente."
         ),
         "outbound",
         "state",
@@ -2143,8 +2146,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
         "5.155",
         (
             "Transferência de produção do estabelecimento para depósito em depósito fechado, "
-            "armazém geral ou outro estabelecimento da mesma empresa ou de terceiro, que não deva "
-            "por ele transitar."
+            "armazém geral ou outro estabelecimento da mesma empresa ou de terceiro, que não "
+            "deva por ele transitar."
         ),
         "outbound",
         "state",
@@ -2238,8 +2241,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
         "5.214",
         (
             "Devolução referente à fixação de preço de produção do estabelecimento produtor, "
-            "inclusive quando remetidas anteriormente com previsão de posterior ajuste ou fixação "
-            "de preço, em ato cooperativo, para comercialização."
+            "inclusive quando remetidas anteriormente com previsão de posterior ajuste ou "
+            "fixação de preço, em ato cooperativo, para comercialização."
         ),
         "outbound",
         "state",
@@ -2248,8 +2251,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
         "5.215",
         (
             "Devolução referente à fixação de preço de produção do estabelecimento produtor, "
-            "inclusive quando remetidas anteriormente com previsão de posterior ajuste ou fixação "
-            "de preço, em ato cooperativo, para industrialização."
+            "inclusive quando remetidas anteriormente com previsão de posterior ajuste ou "
+            "fixação de preço, em ato cooperativo, para industrialização."
         ),
         "outbound",
         "state",
@@ -2336,8 +2339,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "5.305",
         (
-            "Prestação de serviço de comunicação a estabelecimento de geradora ou de distribuidora "
-            "de energia elétrica."
+            "Prestação de serviço de comunicação a estabelecimento de geradora ou de "
+            "distribuidora de energia elétrica."
         ),
         "outbound",
         "state",
@@ -2384,8 +2387,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "5.355",
         (
-            "Prestação de serviço de transporte a estabelecimento de geradora ou de distribuidora "
-            "de energia elétrica."
+            "Prestação de serviço de transporte a estabelecimento de geradora ou de "
+            "distribuidora de energia elétrica."
         ),
         "outbound",
         "state",
@@ -2414,8 +2417,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "5.360",
         (
-            "Prestação de serviço de transporte a contribuinte substituto em relação ao serviço de "
-            "transporte."
+            "Prestação de serviço de transporte a contribuinte substituto em relação ao serviço "
+            "de transporte."
         ),
         "outbound",
         "state",
@@ -2442,7 +2445,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
         "5.403",
         (
             "Venda de mercadoria adquirida ou recebida de terceiros em operação com mercadoria "
-            "sujeita ao regime de substituição tributária, na condição de contribuinte substituto."
+            "sujeita ao regime de substituição tributária, na condição de contribuinte "
+            "substituto."
         ),
         "outbound",
         "state",
@@ -2451,7 +2455,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
         "5.405",
         (
             "Venda de mercadoria adquirida ou recebida de terceiros em operação com mercadoria "
-            "sujeita ao regime de substituição tributária, na condição de contribuinte substituído."
+            "sujeita ao regime de substituição tributária, na condição de contribuinte "
+            "substituído."
         ),
         "outbound",
         "state",
@@ -2486,8 +2491,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "5.411",
         (
-            "Devolução de compra para comercialização em operação com mercadoria sujeita ao regime "
-            "de substituição tributária."
+            "Devolução de compra para comercialização em operação com mercadoria sujeita ao "
+            "regime de substituição tributária."
         ),
         "outbound",
         "state",
@@ -2513,8 +2518,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "5.414",
         (
-            "Remessa de produção do estabelecimento para venda fora do estabelecimento em operação "
-            "com produto sujeito ao regime de substituição tributária."
+            "Remessa de produção do estabelecimento para venda fora do estabelecimento em "
+            "operação com produto sujeito ao regime de substituição tributária."
         ),
         "outbound",
         "state",
@@ -2737,8 +2742,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "5.660",
         (
-            "Devolução de compra de combustíveis ou lubrificantes adquiridos para industrialização "
-            "subsequente."
+            "Devolução de compra de combustíveis ou lubrificantes adquiridos para "
+            "industrialização subsequente."
         ),
         "outbound",
         "state",
@@ -2788,8 +2793,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "5.667",
         (
-            "Venda de combustíveis ou lubrificantes a consumidor ou usuário final estabelecido em "
-            "outra unidade da Federação."
+            "Venda de combustíveis ou lubrificantes a consumidor ou usuário final estabelecido "
+            "em outra unidade da Federação."
         ),
         "outbound",
         "state",
@@ -2810,8 +2815,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "5.904",
         (
-            "Remessa para venda fora do estabelecimento, ou qualquer remessa efetuada pelo MEI com "
-            "exceção das classificadas nos códigos 5.502 e 5.505."
+            "Remessa para venda fora do estabelecimento, ou qualquer remessa efetuada pelo MEI "
+            "com exceção das classificadas nos códigos 5.502 e 5.505."
         ),
         "outbound",
         "state",
@@ -2929,8 +2934,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "5.922",
         (
-            "Lançamento efetuado a título de simples faturamento decorrente de venda para entrega "
-            "futura."
+            "Lançamento efetuado a título de simples faturamento decorrente de venda para "
+            "entrega futura."
         ),
         "outbound",
         "state",
@@ -2956,8 +2961,9 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "5.925",
         (
-            "Retorno de mercadoria recebida para industrialização por conta e ordem do adquirente "
-            "da mercadoria, quando aquela não transitar pelo estabelecimento do adquirente."
+            "Retorno de mercadoria recebida para industrialização por conta e ordem do "
+            "adquirente da mercadoria, quando aquela não transitar pelo estabelecimento do "
+            "adquirente."
         ),
         "outbound",
         "state",
@@ -2965,8 +2971,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "5.926",
         (
-            "Lançamento efetuado a título de reclassificação de mercadoria decorrente de formação "
-            "de kit ou de sua desagregação."
+            "Lançamento efetuado a título de reclassificação de mercadoria decorrente de "
+            "formação de kit ou de sua desagregação."
         ),
         "outbound",
         "state",
@@ -2993,8 +2999,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "5.929",
         (
-            "Lançamento efetuado em decorrência de emissão de documento fiscal relativo à operação "
-            "ou prestação também acobertada por documento fiscal do varejo."
+            "Lançamento efetuado em decorrência de emissão de documento fiscal relativo à "
+            "operação ou prestação também acobertada por documento fiscal do varejo."
         ),
         "outbound",
         "state",
@@ -3037,8 +3043,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
         "6.102",
         (
             "Venda de mercadoria adquirida ou recebida de terceiros, ou qualquer venda de "
-            "mercadoria efetuada pelo MEI com exceção das saídas classificadas nos códigos 6.501, "
-            "6.502, 6.504 e 6.505."
+            "mercadoria efetuada pelo MEI com exceção das saídas classificadas nos códigos "
+            "6.501, 6.502, 6.504 e 6.505."
         ),
         "outbound",
         "otherStates",
@@ -3058,8 +3064,9 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "6.105",
         (
-            "Venda de produção do estabelecimento armazenada em depósito fechado, armazém geral ou "
-            "outro estabelecimento da mesma empresa ou de terceiro, que não deva por ele transitar."
+            "Venda de produção do estabelecimento armazenada em depósito fechado, armazém geral "
+            "ou outro estabelecimento da mesma empresa ou de terceiro, que não deva por ele "
+            "transitar."
         ),
         "outbound",
         "otherStates",
@@ -3068,8 +3075,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
         "6.106",
         (
             "Venda de mercadoria adquirida ou recebida de terceiros armazenada em depósito "
-            "fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro, que "
-            "não deva por ele transitar."
+            "fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro, "
+            "que não deva por ele transitar."
         ),
         "outbound",
         "otherStates",
@@ -3179,8 +3186,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "6.120",
         (
-            "Venda de mercadoria adquirida ou recebida de terceiros entregue ao destinatário pelo "
-            "vendedor remetente, em venda à ordem."
+            "Venda de mercadoria adquirida ou recebida de terceiros entregue ao destinatário "
+            "pelo vendedor remetente, em venda à ordem."
         ),
         "outbound",
         "otherStates",
@@ -3198,8 +3205,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
         "6.123",
         (
             "Venda de mercadoria adquirida ou recebida de terceiros remetida para "
-            "industrialização, por conta e ordem do adquirente, sem transitar pelo estabelecimento "
-            "do adquirente."
+            "industrialização, por conta e ordem do adquirente, sem transitar pelo "
+            "estabelecimento do adquirente."
         ),
         "outbound",
         "otherStates",
@@ -3265,9 +3272,9 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "6.155",
         (
-            "Transferência de produção do estabelecimento armazenada em depósito fechado, armazém "
-            "geral ou outro estabelecimento da mesma empresa ou de terceiro, que não deva por ele "
-            "transitar."
+            "Transferência de produção do estabelecimento armazenada em depósito fechado, "
+            "armazém geral ou outro estabelecimento da mesma empresa ou de terceiro, que não "
+            "deva por ele transitar."
         ),
         "outbound",
         "otherStates",
@@ -3275,9 +3282,9 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "6.156",
         (
-            "Transferência de mercadoria adquirida ou recebida de terceiros armazenada em depósito "
-            "fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro, que "
-            "não deva por ele transitar."
+            "Transferência de mercadoria adquirida ou recebida de terceiros armazenada em "
+            "depósito fechado, armazém geral ou outro estabelecimento da mesma empresa ou de "
+            "terceiro, que não deva por ele transitar."
         ),
         "outbound",
         "otherStates",
@@ -3361,8 +3368,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
         "6.214",
         (
             "Devolução referente à fixação de preço de produção do estabelecimento produtor, "
-            "inclusive quando remetidas anteriormente com previsão de posterior ajuste ou fixação "
-            "de preço, em ato cooperativo, para comercialização."
+            "inclusive quando remetidas anteriormente com previsão de posterior ajuste ou "
+            "fixação de preço, em ato cooperativo, para comercialização."
         ),
         "outbound",
         "otherStates",
@@ -3371,8 +3378,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
         "6.215",
         (
             "Devolução referente à fixação de preço de produção do estabelecimento produtor, "
-            "inclusive quando remetidas anteriormente com previsão de posterior ajuste ou fixação "
-            "de preço, em ato cooperativo, para industrialização."
+            "inclusive quando remetidas anteriormente com previsão de posterior ajuste ou "
+            "fixação de preço, em ato cooperativo, para industrialização."
         ),
         "outbound",
         "otherStates",
@@ -3464,8 +3471,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "6.305",
         (
-            "Prestação de serviço de comunicação a estabelecimento de geradora ou de distribuidora "
-            "de energia elétrica."
+            "Prestação de serviço de comunicação a estabelecimento de geradora ou de "
+            "distribuidora de energia elétrica."
         ),
         "outbound",
         "otherStates",
@@ -3512,8 +3519,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "6.355",
         (
-            "Prestação de serviço de transporte a estabelecimento de geradora ou de distribuidora "
-            "de energia elétrica."
+            "Prestação de serviço de transporte a estabelecimento de geradora ou de "
+            "distribuidora de energia elétrica."
         ),
         "outbound",
         "otherStates",
@@ -3542,8 +3549,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "6.360",
         (
-            "Prestação de serviço de transporte a contribuinte substituto em relação ao serviço de "
-            "transporte."
+            "Prestação de serviço de transporte a contribuinte substituto em relação ao serviço "
+            "de transporte."
         ),
         "outbound",
         "otherStates",
@@ -3570,7 +3577,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
         "6.403",
         (
             "Venda de mercadoria adquirida ou recebida de terceiros em operação com mercadoria "
-            "sujeita ao regime de substituição tributária, na condição de contribuinte substituto."
+            "sujeita ao regime de substituição tributária, na condição de contribuinte "
+            "substituto."
         ),
         "outbound",
         "otherStates",
@@ -3614,8 +3622,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "6.411",
         (
-            "Devolução de compra para comercialização em operação com mercadoria sujeita ao regime "
-            "de substituição tributária."
+            "Devolução de compra para comercialização em operação com mercadoria sujeita ao "
+            "regime de substituição tributária."
         ),
         "outbound",
         "otherStates",
@@ -3641,8 +3649,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "6.414",
         (
-            "Remessa de produção do estabelecimento para venda fora do estabelecimento em operação "
-            "com produto sujeito ao regime de substituição tributária."
+            "Remessa de produção do estabelecimento para venda fora do estabelecimento em "
+            "operação com produto sujeito ao regime de substituição tributária."
         ),
         "outbound",
         "otherStates",
@@ -3848,8 +3856,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "6.660",
         (
-            "Devolução de compra de combustíveis ou lubrificantes adquiridos para industrialização "
-            "subsequente."
+            "Devolução de compra de combustíveis ou lubrificantes adquiridos para "
+            "industrialização subsequente."
         ),
         "outbound",
         "otherStates",
@@ -3899,8 +3907,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "6.667",
         (
-            "Venda de combustíveis ou lubrificantes a consumidor ou usuário final estabelecido em "
-            "outra unidade da Federação diferente da que ocorrer o consumo."
+            "Venda de combustíveis ou lubrificantes a consumidor ou usuário final estabelecido "
+            "em outra unidade da Federação diferente da que ocorrer o consumo."
         ),
         "outbound",
         "otherStates",
@@ -3921,8 +3929,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "6.904",
         (
-            "Remessa para venda fora do estabelecimento, ou qualquer remessa efetuada pelo MEI com "
-            "exceção das classificadas nos códigos 6.502 e 6.505."
+            "Remessa para venda fora do estabelecimento, ou qualquer remessa efetuada pelo MEI "
+            "com exceção das classificadas nos códigos 6.502 e 6.505."
         ),
         "outbound",
         "otherStates",
@@ -4040,8 +4048,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "6.922",
         (
-            "Lançamento efetuado a título de simples faturamento decorrente de venda para entrega "
-            "futura."
+            "Lançamento efetuado a título de simples faturamento decorrente de venda para "
+            "entrega futura."
         ),
         "outbound",
         "otherStates",
@@ -4067,8 +4075,9 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "6.925",
         (
-            "Retorno de mercadoria recebida para industrialização por conta e ordem do adquirente "
-            "da mercadoria, quando aquela não transitar pelo estabelecimento do adquirente."
+            "Retorno de mercadoria recebida para industrialização por conta e ordem do "
+            "adquirente da mercadoria, quando aquela não transitar pelo estabelecimento do "
+            "adquirente."
         ),
         "outbound",
         "otherStates",
@@ -4076,8 +4085,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "6.929",
         (
-            "Lançamento efetuado em decorrência de emissão de documento fiscal relativo à operação "
-            "ou prestação também acobertada por documento fiscal do varejo."
+            "Lançamento efetuado em decorrência de emissão de documento fiscal relativo à "
+            "operação ou prestação também acobertada por documento fiscal do varejo."
         ),
         "outbound",
         "otherStates",
@@ -4125,8 +4134,9 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "7.105",
         (
-            "Venda de produção do estabelecimento armazenada em depósito fechado, armazém geral ou "
-            "outro estabelecimento da mesma empresa ou de terceiro, que não deva por ele transitar."
+            "Venda de produção do estabelecimento armazenada em depósito fechado, armazém geral "
+            "ou outro estabelecimento da mesma empresa ou de terceiro, que não deva por ele "
+            "transitar."
         ),
         "outbound",
         "abroad",
@@ -4135,8 +4145,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
         "7.106",
         (
             "Venda de mercadoria adquirida ou recebida de terceiros armazenada em depósito "
-            "fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro, que "
-            "não deva por ele transitar."
+            "fechado, armazém geral ou outro estabelecimento da mesma empresa ou de terceiro, "
+            "que não deva por ele transitar."
         ),
         "outbound",
         "abroad",
@@ -4150,9 +4160,9 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "7.129",
         (
-            "Venda de produção do estabelecimento ao mercado externo de mercadoria industrializada "
-            "sob o amparo do Regime Aduaneiro Especial de Entreposto Industrial sob Controle "
-            "Informatizado do Sistema Público de Escrituração Digital (Recof-Sped)."
+            "Venda de produção do estabelecimento ao mercado externo de mercadoria "
+            "industrializada sob o amparo do Regime Aduaneiro Especial de Entreposto Industrial "
+            "sob Controle Informatizado do Sistema Público de Escrituração Digital (Recof-Sped)."
         ),
         "outbound",
         "abroad",
@@ -4197,8 +4207,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "7.212",
         (
-            "Devolução de compras para industrialização sob o regime de Regime Aduaneiro Especial "
-            "de Entreposto Industrial sob Controle Informatizado do Sistema Público de "
+            "Devolução de compras para industrialização sob o regime de Regime Aduaneiro "
+            "Especial de Entreposto Industrial sob Controle Informatizado do Sistema Público de "
             "Escrituração Digital (Recof-Sped)."
         ),
         "outbound",
@@ -4228,8 +4238,8 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     CfopCfopRow(
         "7.552",
         (
-            "Saída de produto destinado para uso ou consumo de bordo, em embarcações ou aeronaves "
-            "exclusivamente em tráfego internacional com destino ao exterior."
+            "Saída de produto destinado para uso ou consumo de bordo, em embarcações ou "
+            "aeronaves exclusivamente em tráfego internacional com destino ao exterior."
         ),
         "outbound",
         "abroad",

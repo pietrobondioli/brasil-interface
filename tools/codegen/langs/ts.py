@@ -188,27 +188,78 @@ def row_table(name: str, table: model.RowTable) -> list[str]:
     return [*out, "];", ""]
 
 
-def tuple_lines(row: list[str | None]) -> list[str]:
-    """Return one row of a large table: on one line, or one cell per line when Biome would break it (WIDTH)."""
-    one = f"  {json.dumps(row, ensure_ascii=False)},"
-    if len(one) <= WIDTH:
-        return [one]
-    return ["  [", *(f"    {json.dumps(v, ensure_ascii=False)}," for v in row), "  ],"]
+# Biome caps a file at 1 MiB, so a large table of more text than this is split into parts of about this size.
+TABLE_CHARS = 400_000
 
 
-def large_table(name: str, table: model.RowTable) -> str:
-    """Return the module of a large table: one tuple per row, loaded only by the domain that reads it."""
-    types = ", ".join(t for _, t in column_types(table))
+def literal(v: str | None) -> str:
+    """Return a TS literal the way Biome quotes it: single quotes for text with a double quote and no single quote."""
+    if isinstance(v, str) and '"' in v and "'" not in v:
+        return "'" + v.replace("\\", "\\\\") + "'"
+    return json.dumps(v, ensure_ascii=False)
+
+
+def row_lines(cells: list[str | None]) -> list[str]:
+    """Return one row of a large table: one line when it fits WIDTH, else one cell per line, as Biome breaks it."""
+    vals = [literal(v) for v in cells]
+    one = f"  [{', '.join(vals)}],"
+    return [one] if len(one) <= WIDTH else ["  [", *(f"    {v}," for v in vals), "  ],"]
+
+
+def table_module(name: str, table: model.RowTable, body: list[str], imports: list[str]) -> str:
+    """Return a module with one exported array, typed by its columns. An over-wide annotation becomes a row alias."""
+    row_type = f"readonly [{', '.join(t for _, t in column_types(table))}]"
+    head = f"export const {name}: readonly ({row_type})[] = ["
+    alias: list[str] = []
+    if len(head) > WIDTH:
+        alias = [f"type {names.pascal(name)}Row = {row_type};"]
+        head = f"export const {name}: readonly {names.pascal(name)}Row[] = ["
     return "\n".join(
         [
             f"// {model.HEADER}",
+            *imports,
             f"/** Each row is [{', '.join(table.columns)}] ({table.rule}). */",
-            f"export const {name}: readonly (readonly [{types}])[] = [",
-            *(line for row in table.rows for line in tuple_lines(row)),
+            *alias,
+            head,
+            *body,
             "];",
             "",
         ]
     )
+
+
+def table_parts(table: model.RowTable) -> list[list[list[str | None]]]:
+    """Split the rows of a large table into parts of about TABLE_CHARS characters each (one part when it is small)."""
+    parts: list[list[list[str | None]]] = [[]]
+    size = 0
+    for cells in table.rows:
+        n = sum(len(line) + 1 for line in row_lines(cells))
+        if parts[-1] and size + n > TABLE_CHARS:
+            parts.append([])
+            size = 0
+        parts[-1].append(cells)
+        size += n
+    return parts
+
+
+def large_table(name: str, table: model.RowTable, root: str) -> dict[str, str]:
+    """Return the module(s) of a large table, loaded only by the domain that reads it.
+
+    A table of more than one part is split into `<name>Part<n>` modules, and `<name>` joins them in order, so no
+    file is over Biome's limit. The joined form is always wrapped: it only fits one line for a single part.
+    """
+    parts = table_parts(table)
+    if len(parts) == 1:
+        rows = [line for cells in table.rows for line in row_lines(cells)]
+        return {f"{root}/{name}.ts": table_module(name, table, rows, [])}
+    names_ = [f"{name}Part{n}" for n in range(len(parts))]
+    files = {
+        f"{root}/{part}.ts": table_module(part, table, [line for cells in rows for line in row_lines(cells)], [])
+        for part, rows in zip(names_, parts, strict=True)
+    }
+    imports = [f'import {{ {part} }} from "./{part}.js";' for part in names_]
+    files[f"{root}/{name}.ts"] = table_module(name, table, [f"  ...{p}," for p in names_], imports)
+    return files
 
 
 def data_files(domains: list[model.Domain]) -> dict[str, str]:
@@ -221,7 +272,7 @@ def data_files(domains: list[model.Domain]) -> dict[str, str]:
             if isinstance(table, model.KeyTable):
                 out += key_table(name, table)
             elif table.large:
-                files[f"{ROOTS[d.package]}/generated/{name}.ts"] = large_table(name, table)
+                files.update(large_table(name, table, f"{ROOTS[d.package]}/generated"))
             else:
                 out += row_table(name, table)
     return {**files, f"{ROOTS['core']}/generated/data.ts": "\n".join(out)}

@@ -1,6 +1,6 @@
 # National Health Card (`cns`)
 
-> Catalog (generated, do not edit): family `check-digit-documents` · `cns.format` (consensus, cited, no contract yet), `cns.isValid` (consensus, cited, no contract yet), `cns.parse` (consensus, cited, no contract yet)
+> Catalog (generated, do not edit): family `check-digit-documents` · `cns.format` (consensus, cited), `cns.isValid` (consensus, cited), `cns.parse` (consensus, cited)
 
 > The PT-BR text is normative (C-DOC-1). This text must carry the same rule ids as `rules.pt-br.md`.
 

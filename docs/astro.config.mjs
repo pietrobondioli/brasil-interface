@@ -72,6 +72,7 @@ export default defineConfig({
         '@brasil-interface/core/renavam': tsSrc('domains/renavam.ts'),
         '@brasil-interface/core/ie': tsSrc('domains/ie.ts'),
         '@brasil-interface/core/municipality': tsSrc('domains/municipality.ts'),
+        '@brasil-interface/core/cid10': tsSrc('domains/cid10.ts'),
         '@brasil-interface/core/currency': tsSrc('domains/currency.ts'),
         '@brasil-interface/core/date': tsSrc('domains/date.ts'),
         '@brasil-interface/core/pix-code': tsSrc('domains/pixCode.ts'),

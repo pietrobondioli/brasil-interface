@@ -1,0 +1,13 @@
+module BrasilInterface
+  module Iban
+    private def self.pair_in_range?: (String s) -> bool
+    private def pair_in_range?: (String s) -> bool
+    private def self.check_ok?: (String s) -> bool
+    private def check_ok?: (String s) -> bool
+    private def self.mod97: (String s) -> Integer
+    private def mod97: (String s) -> Integer
+    SHAPE: Normalise::Shape
+    MASK: String
+    PAIR_RANGE: Range[Integer]
+  end
+end

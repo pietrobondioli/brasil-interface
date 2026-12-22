@@ -1,0 +1,880 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "cns",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "$comment": "Formats: the 15 canonical digits, no mask (DEC-105). Predicates: DEC-104 says a first digit other than 1, 2, 7, 8 or 9 is not valid. The check digits are prose here; the languages run the cases.",
+  "title": {
+    "pt-BR": "CNS",
+    "en": "CNS"
+  },
+  "summary": {
+    "pt-BR": "Cartão Nacional de Saúde (Cartão SUS): 15 dígitos, definitivo ou provisório.",
+    "en": "Cartão Nacional de Saúde (SUS card): 15 digits, definitive or provisional."
+  },
+  "normalisation": {
+    "separators": [
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      15
+    ],
+    "padding": null,
+    "mask": null
+  },
+  "rules": [
+    {
+      "id": "cns.R1",
+      "text": {
+        "pt-BR": "Depois da normalização, o valor tem 15 dígitos ASCII",
+        "en": "After normalisation, the value has 15 ASCII digits"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a7",
+          "locator": "dr-a7 (A7, \"15 dígitos\"); C-NORM-7",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "cns.R2",
+      "text": {
+        "pt-BR": "Só o espaço ASCII é separador. Qualquer outro caractere torna o valor inválido",
+        "en": "Only the ASCII space is a separator. Any other character makes the value invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cns.R3",
+      "text": {
+        "pt-BR": "O primeiro dígito define o tipo: 1 ou 2 é definitivo (R4 a R6); 7, 8 ou 9 é provisório (R7). Outro primeiro dígito não tem tipo nas fontes: `isValid` devolve `false` até a decisão DEC-104",
+        "en": "The first digit gives the type: 1 or 2 is definitive (R4 to R6); 7, 8 or 9 is provisional (R7). Another first digit has no type in the sources: `isValid` returns `false` until DEC-104 is decided"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a7",
+          "locator": "dr-a7 (A7, types)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "cns.R4",
+      "text": {
+        "pt-BR": "Definitivo, passo 1: s = soma de d(p) × (16 − p) para p = 1 a 11, com d(p) o dígito na posição p (pesos 15 a 5). r = s mod 11. Se r = 0, dv = 0. Se r = 2 a 10, dv = 11 − r. Se r = 1, vale R5",
+        "en": "Definitive, step 1: s = sum of d(p) × (16 − p) for p = 1 to 11, where d(p) is the digit at position p (weights 15 to 5). r = s mod 11. If r = 0, dv = 0. If r = 2 to 10, dv = 11 − r. If r = 1, R5 applies"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a7",
+          "locator": "dr-a7 (A7, definitive)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "cns.R5",
+      "text": {
+        "pt-BR": "Definitivo, caso r = 1 (dv seria 10): s2 = s + 2. As posições 12 a 14 são `001` e a posição 15 é dv2 = 11 − (s2 mod 11). Como s ≡ 1 (mod 11), s2 mod 11 = 3, então dv2 = 8 sempre. O número fica pis11 + `001` + `8`",
+        "en": "Definitive, case r = 1 (dv would be 10): s2 = s + 2. Positions 12 to 14 are `001` and position 15 is dv2 = 11 − (s2 mod 11). Since s ≡ 1 (mod 11), s2 mod 11 = 3, so dv2 = 8 always. The number is pis11 + `001` + `8`"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a7",
+          "locator": "dr-a7 (A7, dv = 10 case); derived calculation",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "cns.R6",
+      "text": {
+        "pt-BR": "Definitivo, demais casos (r = 0 ou r = 2 a 10): as posições 12 a 14 são `000` e a posição 15 é o dv de R4",
+        "en": "Definitive, other cases (r = 0 or r = 2 to 10): positions 12 to 14 are `000` and position 15 is the dv of R4"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a7",
+          "locator": "dr-a7 (A7, definitive)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "cns.R7",
+      "text": {
+        "pt-BR": "Provisório (primeiro dígito 7, 8 ou 9): válido quando a soma de d(p) × (16 − p) para p = 1 a 15 é divisível por 11. Não há dígito verificador separado",
+        "en": "Provisional (first digit 7, 8 or 9): valid when the sum of d(p) × (16 − p) for p = 1 to 15 is divisible by 11. There is no separate check digit"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a7",
+          "locator": "dr-a7 (A7, provisional)",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "cns.R8",
+      "text": {
+        "pt-BR": "`format` devolve os 15 dígitos canônicos quando R1 e R2 valem. Não confere R3 a R7 (C-SIG-2)",
+        "en": "`format` returns the 15 canonical digits when R1 and R2 hold. It does not check R3 to R7 (C-SIG-2)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cns.R9",
+      "text": {
+        "pt-BR": "`parse` devolve a forma canônica quando R1 e R2 valem. Não confere R3 a R7 (C-SIG-2)",
+        "en": "`parse` returns the canonical form when R1 and R2 hold. It does not check R3 to R7 (C-SIG-2)"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor tem 15 dígitos e os dígitos verificadores de um CNS definitivo ou provisório.",
+        "en": "Tells whether the value has 15 digits and the check digits of a definitive or provisional CNS."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "cns.R1",
+        "cns.R2",
+        "cns.R3",
+        "cns.R4",
+        "cns.R5",
+        "cns.R6",
+        "cns.R7"
+      ],
+      "errors": []
+    },
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "Devolve os 15 dígitos canônicos, sem máscara.",
+        "en": "Returns the 15 canonical digits, with no mask."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "cns.R1",
+        "cns.R2",
+        "cns.R8"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "parse": {
+      "kind": "parse",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica de 15 dígitos.",
+        "en": "Returns the 15-digit canonical form."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "cns.R1",
+        "cns.R2",
+        "cns.R9"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "cns.isValid.0001",
+      "fn": "cns.isValid",
+      "args": [
+        "123456789010000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cns.R1",
+        "cns.R3",
+        "cns.R4",
+        "cns.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a7",
+        "locator": "Seção A7, definitivo, exemplo 123456789010000 (dv = 0)"
+      }
+    },
+    {
+      "id": "cns.isValid.0002",
+      "fn": "cns.isValid",
+      "args": [
+        "200055910360003"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cns.R3",
+        "cns.R4",
+        "cns.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a7",
+        "locator": "Seção A7, definitivo, exemplo 200055910360003 (s = 272, dv = 3)"
+      }
+    },
+    {
+      "id": "cns.isValid.0003",
+      "fn": "cns.isValid",
+      "args": [
+        "100000000060018"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cns.R3",
+        "cns.R5"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a7",
+        "locator": "Seção A7, definitivo, caso dv = 10"
+      }
+    },
+    {
+      "id": "cns.isValid.0004",
+      "fn": "cns.isValid",
+      "args": [
+        "111111111110000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cns.R4",
+        "cns.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cns.R4"
+      }
+    },
+    {
+      "id": "cns.isValid.0005",
+      "fn": "cns.isValid",
+      "args": [
+        "700000000000005"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cns.R3",
+        "cns.R7"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a7",
+        "locator": "Seção A7, provisório, exemplo 700000000000005"
+      }
+    },
+    {
+      "id": "cns.isValid.0006",
+      "fn": "cns.isValid",
+      "args": [
+        "898001161218361"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cns.R3",
+        "cns.R7"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a7",
+        "locator": "Seção A7, provisório, exemplo 898001161218361"
+      }
+    },
+    {
+      "id": "cns.isValid.0007",
+      "fn": "cns.isValid",
+      "args": [
+        "900012345678906"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cns.R3",
+        "cns.R7"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a7",
+        "locator": "Seção A7, provisório, exemplo 900012345678906"
+      }
+    },
+    {
+      "id": "cns.isValid.0008",
+      "fn": "cns.isValid",
+      "args": [
+        "123 456 789 010 000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cns.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cns.isValid.0009",
+      "fn": "cns.isValid",
+      "args": [
+        "  123456789010000\t"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cns.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cns.isValid.0010",
+      "fn": "cns.isValid",
+      "args": [
+        "123456789010001"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cns.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cns.R6"
+      }
+    },
+    {
+      "id": "cns.isValid.0011",
+      "fn": "cns.isValid",
+      "args": [
+        "100000000060010"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cns.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cns.R5"
+      }
+    },
+    {
+      "id": "cns.isValid.0012",
+      "fn": "cns.isValid",
+      "args": [
+        "111111111111111"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cns.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cns.R6"
+      }
+    },
+    {
+      "id": "cns.isValid.0013",
+      "fn": "cns.isValid",
+      "args": [
+        "700000000000006"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cns.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cns.R7"
+      }
+    },
+    {
+      "id": "cns.isValid.0014",
+      "fn": "cns.isValid",
+      "args": [
+        "000000000000000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cns.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-104"
+      }
+    },
+    {
+      "id": "cns.isValid.0015",
+      "fn": "cns.isValid",
+      "args": [
+        "300000000000000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cns.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-104"
+      }
+    },
+    {
+      "id": "cns.isValid.0016",
+      "fn": "cns.isValid",
+      "args": [
+        "123.456.789-010000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cns.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cns.isValid.0017",
+      "fn": "cns.isValid",
+      "args": [
+        "12345678901000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cns.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cns.R1"
+      }
+    },
+    {
+      "id": "cns.isValid.0018",
+      "fn": "cns.isValid",
+      "args": [
+        "1234567890100000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cns.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cns.R1"
+      }
+    },
+    {
+      "id": "cns.isValid.0019",
+      "fn": "cns.isValid",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cns.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cns.R1"
+      }
+    },
+    {
+      "id": "cns.isValid.0020",
+      "fn": "cns.isValid",
+      "args": [
+        "１２３４５６７８９０１００００"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cns.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "cns.isValid.0021",
+      "fn": "cns.isValid",
+      "args": [
+        123456789010000
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cns.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "cns.isValid.0022",
+      "fn": "cns.isValid",
+      "args": [
+        "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cns.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cns.format.0001",
+      "fn": "cns.format",
+      "args": [
+        "123456789010000"
+      ],
+      "expect": {
+        "returns": "123456789010000"
+      },
+      "rules": [
+        "cns.R1",
+        "cns.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-105"
+      }
+    },
+    {
+      "id": "cns.format.0002",
+      "fn": "cns.format",
+      "args": [
+        "123 456 789 010 000"
+      ],
+      "expect": {
+        "returns": "123456789010000"
+      },
+      "rules": [
+        "cns.R2",
+        "cns.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cns.format.0003",
+      "fn": "cns.format",
+      "args": [
+        "123456789010001"
+      ],
+      "expect": {
+        "returns": "123456789010001"
+      },
+      "rules": [
+        "cns.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cns.R8"
+      }
+    },
+    {
+      "id": "cns.format.0004",
+      "fn": "cns.format",
+      "args": [
+        "12345"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cns.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cns.R1"
+      }
+    },
+    {
+      "id": "cns.format.0005",
+      "fn": "cns.format",
+      "args": [
+        "123.456.789-010000"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cns.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cns.format.0006",
+      "fn": "cns.format",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cns.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cns.R1"
+      }
+    },
+    {
+      "id": "cns.format.0007",
+      "fn": "cns.format",
+      "args": [
+        "１２３４５６７８９０１００００"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cns.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "cns.format.0008",
+      "fn": "cns.format",
+      "args": [
+        123456789010000
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cns.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "cns.parse.0001",
+      "fn": "cns.parse",
+      "args": [
+        "123 456 789 010 000"
+      ],
+      "expect": {
+        "returns": "123456789010000"
+      },
+      "rules": [
+        "cns.R2",
+        "cns.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cns.parse.0002",
+      "fn": "cns.parse",
+      "args": [
+        "  100000000060010  "
+      ],
+      "expect": {
+        "returns": "100000000060010"
+      },
+      "rules": [
+        "cns.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cns.parse.0003",
+      "fn": "cns.parse",
+      "args": [
+        "700000000000006"
+      ],
+      "expect": {
+        "returns": "700000000000006"
+      },
+      "rules": [
+        "cns.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "cns.parse.0004",
+      "fn": "cns.parse",
+      "args": [
+        "1234567890100"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cns.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cns.R1"
+      }
+    },
+    {
+      "id": "cns.parse.0005",
+      "fn": "cns.parse",
+      "args": [
+        "123.456.789-010000"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cns.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cns.parse.0006",
+      "fn": "cns.parse",
+      "args": [
+        123456789010000
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cns.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    }
+  ]
+}

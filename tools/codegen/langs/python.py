@@ -175,8 +175,12 @@ def pins(domains: list[model.Domain]) -> str:
 
 
 def literal(v: object) -> str:
-    """Return a table cell as Python source: a string, or None."""
-    return "None" if v is None else json.dumps(v, ensure_ascii=False)
+    """Return a table cell as Python source: a string, or None, quoted as ruff format quotes it."""
+    if v is None:
+        return "None"
+    if isinstance(v, str) and '"' in v and "'" not in v:
+        return "'" + v.replace("\\", "\\\\") + "'"
+    return json.dumps(v, ensure_ascii=False)
 
 
 def key_table(name: str, table: model.KeyTable) -> list[str]:
@@ -185,14 +189,14 @@ def key_table(name: str, table: model.KeyTable) -> list[str]:
     return [f"# {table.rule}", f"{name} = {{", *rows, "}", ""]
 
 
-def split_cell(encoded: str) -> list[str]:
-    """Return a long string literal as pieces that each fit a line, cut after a space. The value does not change."""
-    body = encoded[1:-1]
+def split_cell(text: str) -> list[str]:
+    """Return a long text as literals that each fit a line, cut after a space. The value does not change."""
     pieces: list[str] = []
-    while len(body) > LINE_LENGTH - 14 and (cut := body.rfind(" ", 0, LINE_LENGTH - 14) + 1) > 0:
-        pieces.append(f'"{body[:cut]}"')
-        body = body[cut:]
-    return [*pieces, f'"{body}"']
+    rest = text
+    while len(literal(rest)) > LINE_LENGTH - 14 and (cut := rest.rfind(" ", 0, LINE_LENGTH - 16) + 1) > 0:
+        pieces.append(literal(rest[:cut]))
+        rest = rest[cut:]
+    return [*pieces, literal(rest)]
 
 
 def row_lines(row: str, cells: list[str | None]) -> list[str]:
@@ -202,11 +206,11 @@ def row_lines(row: str, cells: list[str | None]) -> list[str]:
     if len(one) <= LINE_LENGTH:
         return [one]
     lines = [f"    {row}("]
-    for item in items:
+    for item, cell in zip(items, cells, strict=True):
         if len(item) + 9 <= LINE_LENGTH:
             lines.append(f"        {item},")
         else:
-            lines += ["        (", *(f"            {piece}" for piece in split_cell(item)), "        ),"]
+            lines += ["        (", *(f"            {piece}" for piece in split_cell(str(cell))), "        ),"]
     return [*lines, "    ),"]
 
 

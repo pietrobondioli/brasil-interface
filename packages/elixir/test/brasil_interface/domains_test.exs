@@ -123,7 +123,7 @@ defmodule BrasilInterface.DomainsTest do
 
   test "registry: an unknown domain or function is :error" do
     for id <-
-          ~w(cpf cnpj pis cnh voterId renavam ie municipality currency date pixCode boleto caepf cei cno rg cep email licensePlate phone legalProcess nfeKey nfseKey cfop cest cst csosn) do
+          ~w(cpf cnpj pis cnh voterId renavam ie municipality currency date pixCode boleto caepf cei cno rg cep email licensePlate phone legalProcess bank cid10 cns iban nfeKey nfseKey cfop cest cst csosn) do
       assert Registry.fetch("#{id}.nope") == :error
     end
 
