@@ -1,91 +1,94 @@
-# Códigos de natureza jurídica (`legalNature`)
+# Natureza jurídica (`legalNature`)
 
-> Catálogo (gerado, não editar): família `legal-and-registries` · `legalNature.format` (pendente), `legalNature.generate` (pendente), `legalNature.get` (pendente), `legalNature.getDescription` (pendente), `legalNature.isValid` (pendente), `legalNature.list` (pendente), `legalNature.listByCategory` (pendente), `legalNature.parse` (pendente)
->
+> Catálogo (gerado, não editar): família `legal-and-registries` · `legalNature.format` (official, read, ainda sem contrato), `legalNature.generate` (official, read, ainda sem contrato), `legalNature.get` (official, read, ainda sem contrato), `legalNature.getDescription` (official, read, ainda sem contrato), `legalNature.isValid` (official, read, ainda sem contrato), `legalNature.list` (official, read, ainda sem contrato), `legalNature.listByCategory` (official, read, ainda sem contrato), `legalNature.parse` (official, read, ainda sem contrato)
+
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
 ## O que é
 
-A Tabela de Natureza Jurídica do CONCLA/IBGE (2021). É uma lista de códigos, cada um com uma descrição. O catálogo põe os dados na tabela `data.classifications`, que também tem as tabelas de CNAE e CBO. Nenhuma fonte que temos reproduz a tabela: os códigos e as descrições têm de vir do PDF do CONCLA 2021.
+O código de natureza jurídica diz que tipo de entidade é uma empresa ou organização. O IBGE e a CONCLA publicam a Tabela de Natureza Jurídica 2021 (TNJ 2021): 92 códigos em cinco categorias. Cada código aparece impresso com três dígitos, um hífen e um dígito verificador, por exemplo `206-2` (Sociedade Empresária Limitada). A forma canônica são os quatro dígitos, `2062`.
 
 ## Fontes
 
 | Id | Fonte | Tier | Localização | Status | Notas |
 |---|---|---|---|---|---|
-| `concla-natureza-juridica` | Tabela de Natureza Jurídica 2021, IBGE/CONCLA | 1 | PDF `CONCLA-TNJ2021-EstruturaDetalhada.pdf` | read | Utilizável: estrutura oficial legível (395 trechos de texto). É a única fonte da tabela. Ainda não foi lido em dados. A data de publicação ainda não está registrada (C-VER-3). |
-| `dr-partd` | Compilação secundária de pesquisa (dez/2026), Parte D, linha CONCLA | 2 | Parte D, linha CONCLA | read | Traz "92 códigos vigentes em 5 grupos". Contagem de Tier 2, não conferida. Não usada como dado. |
+| `concla-natureza-juridica` | IBGE/CONCLA, Tabela de Natureza Jurídica 2021, estrutura detalhada | 1 | p. 1-2: códigos e denominações | read | Lida pela camada de texto do PDF. Data de criação nos metadados do PDF: 2022-05-24. O texto não dá fórmula do dígito verificador |
+| `dr-partd` | Compilação secundária de pesquisa (dez. 2026), parte D, entrada CONCLA | 2 | parte D, entrada CONCLA | read | Diz "92 códigos vigentes em 5 grupos". Nossa contagem do PDF também dá 92. Não usada como dado |
+
+Dados: licença não declarada na cópia arquivada (DEC-133). Versão: TNJ 2021. dataVersion: 2021, o ano que a tabela descreve (DEC-132). Obtida em 2026-12-20.
+
+O que a fonte não resolve: a fórmula do dígito verificador (DEC-119) e qualquer edição posterior da tabela.
 
 Não usadas, com o motivo:
 
-- As páginas do CONCLA para as correspondências e para a tabela de natureza jurídica de 2021: HTTP 403, desafio do Cloudflare. Proteção contra robôs, não link morto. Não contornado.
-- `correspTNJ1995-2002-2003.xls`: baixado, não lido. Cobre correspondências de anos anteriores, não a tabela de 2021.
-- `correspTNJ2003(1`: URL malformada nas nossas notas de fonte. Não usada.
-
-O que as fontes **não** resolvem: os códigos, o formato deles, as descrições, a quantidade de registros do PDF de 2021 e se 2021 é a versão atual (pontos em aberto 1 a 3 e 6).
+- As páginas web da CONCLA para as correspondências e para a tabela de 2021: HTTP 403, desafio do Cloudflare. Proteção contra robôs, não link morto. Não contornada.
+- `correspTNJ1995-2002-2003.xls`: baixada, não lida. Cobre correspondências de anos anteriores, não a tabela de 2021.
 
 ## Funções
 
-| Id | Tipo | Assinatura (canônica) | Opções | Erros |
+| Spec id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
-| `legalNature.isValid` | predicate · **pendente** | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) |
-| `legalNature.getDescription` | lookup · **pendente** | `(key: string) -> Record \| none` (o registro traz a descrição) | nenhuma | nenhum: a chave nunca gera erro. `none` para chave malformada ou que não está na tabela (C-NULL-1) |
-| `legalNature.list` | list · **pendente** | `(options?) -> list<Record>` | nenhuma (DEC-72: sem filtro genérico; `listByCategory` filtra) | nunca vazia: a tabela tem linhas |
-| `legalNature.format` | format · **pendente** | `(value: string) -> string` | nenhuma informada | Sem doc de comportamento ainda |
-| `legalNature.generate` | generate · **pendente** | `(options?) -> string` | nenhuma informada | Sem doc de comportamento ainda |
-| `legalNature.get` | lookup · **pendente** | `(key: string) -> Record \| none` | nenhuma informada | Sem doc de comportamento ainda |
-| `legalNature.listByCategory` | list · **pendente** | `(category, options?) -> Record[]` | nenhuma informada | Sem doc de comportamento ainda |
-| `legalNature.parse` | parse · **pendente** | `(value: string) -> string` | nenhuma informada | Sem doc de comportamento ainda |
+| `legalNature.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) |
+| `legalNature.format` | format | `(value: string) -> string` | nenhuma | `invalid_input` |
+| `legalNature.parse` | parse | `(value: string) -> string` | nenhuma | `invalid_input` |
+| `legalNature.generate` | generate | `() -> string` | nenhuma | nenhum |
+| `legalNature.get` | lookup | `(value: string) -> record or none` | nenhuma | nenhum (C-NULL-1) |
+| `legalNature.getDescription` | lookup | `(value: string) -> string or none` | nenhuma | nenhum (C-NULL-1) |
+| `legalNature.list` | list | `() -> list of record` | nenhuma | nenhum |
+| `legalNature.listByCategory` | list | `(category: string) -> list of record` | nenhuma | `invalid_argument` para categoria fora de 1 a 5 |
 
-As assinaturas das funções sem doc de comportamento vêm só do tipo do catálogo. As regras delas ainda não estão escritas aqui.
+Um registro é `{code, description, category}`: o código canônico de quatro dígitos, a denominação como impressa e o primeiro dígito.
 
 ## Normalização
 
-- Vale C-NORM-1: códigos são strings. Um número passado como código dá `none` (lookup) ou `false` (`isValid`) em linguagens dinâmicas.
-- Vale C-NORM-2: remover espaços do começo e do fim.
-- Separadores, alfabeto, caixa, tamanho, zeros à esquerda e forma canônica: **não confirmado** (R7). Não dá para escrever antes de ler o PDF.
+- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-4 e C-NORM-7.
+- Separadores (C-NORM-3): o hífen e o espaço ASCII, em qualquer posição (DEC-119). Qualquer outro caractere é inválido.
+- Forma canônica (C-NORM-6): quatro dígitos ASCII, por exemplo `2062`.
+- Máscara de exibição (`format`): `NNN-D`, por exemplo `206-2`, como a TNJ imprime.
+- Caixa: não se aplica.
 
 ## Regras
 
-| Id | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
+| Id da regra | Enunciado | Aplica-se a | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `legalNature.R1` | A tabela é a Tabela de Natureza Jurídica 2021 do CONCLA. É a única fonte de códigos e descrições, para todas as funções | todas | `concla-natureza-juridica` | official | read |
-| `legalNature.R2` | Os dados saem do PDF de 2021, em `data.classifications` (linhas de natureza jurídica). Um registro por código do PDF. Nenhum código ou descrição é digitado à mão. A versão dos dados é a data de publicação do PDF (C-VER-3), ainda não informada | todas | `concla-natureza-juridica`; catálogo `data.classifications` | consensus | read (tabela não lida em dados) |
-| `legalNature.R3` | `isValid(value)` dá `true` quando o valor, depois do R6, é igual a um código da tabela. Senão dá `false`. Nunca lança erro por causa do valor | isValid | `concla-natureza-juridica`; C-SIG-1 | official | read |
-| `legalNature.R4` | `getDescription(key)` devolve o registro de um código da tabela. Código bem formado que não está na tabela dá `none`. Chave vazia, não string ou malformada também dá `none` | getDescription | `concla-natureza-juridica`; C-NULL-1 | convention | read |
-| `legalNature.R5` | `list()` devolve todos os registros da tabela, um por código, na ordem do PDF. Uma lista vazia nunca sai para a tabela completa. Sem filtro (DEC-72) | list | `concla-natureza-juridica`; C-NULL-2 | convention | read |
-| `legalNature.R6` | Normalização: o valor é uma string, e espaços do começo e do fim saem (C-NORM-1, C-NORM-2). Nada mais sai até o R7 ser lido | todas | C-NORM-1, C-NORM-2 | convention | - |
-| `legalNature.R7` | Formato do código: tamanho, dígitos ou letras, zeros à esquerda, separadores e caixa. Nenhuma fonte que temos informa | todas | nenhuma | nenhuma | não confirmado |
+| `legalNature.R1` | Depois da normalização o código tem quatro dígitos. A TNJ imprime cada código como três dígitos, um hífen e um dígito verificador | todas | `concla-natureza-juridica`, p. 1-2 | official | read |
+| `legalNature.R2` | Um código é válido quando é um dos 92 códigos impressos na TNJ, com o dígito verificador como impresso. Qualquer outro conjunto de quatro dígitos não é válido | isValid, get, getDescription, generate, list, listByCategory | `concla-natureza-juridica`, p. 1-2 | official | read |
+| `legalNature.R3` | O primeiro dígito é a categoria: 1 Administração Pública; 2 Entidades empresariais; 3 Entidades sem fins lucrativos; 4 Pessoas físicas; 5 Organizações internacionais e outras instituições extraterritoriais | listByCategory | `concla-natureza-juridica`, p. 1-2 (os cinco cabeçalhos) | official | read |
+| `legalNature.R4` | Nenhuma fórmula de dígito verificador é aplicada. Nenhuma consta do texto arquivado, então vale a pertinência em R2 (DEC-119) | isValid | DEC-119 | convention | n/a |
+| `legalNature.R5` | `format` devolve `NNN-D` para quatro dígitos. `parse` devolve os quatro dígitos. Nenhuma consulta a tabela (C-SIG-2) | format, parse | C-SIG-2, C-SIG-3 | convention | n/a |
+| `legalNature.R6` | `generate` devolve um código que R2 aceita, então `isValid` da saída é verdadeiro | generate | R2 | convention | n/a |
+| `legalNature.R7` | As listas saem ordenadas por código, em ordem crescente (C-NULL-2) | list, listByCategory | C-NULL-2 | convention | n/a |
 
 ## Casos de borda
 
-- `""`: `isValid` false (R3). `getDescription` dá `none` (R4). Convenção.
-- `"  "` (só espaços): igual a `""` depois do trim (R6). Convenção.
-- Um código do PDF com espaços em volta: mesmo resultado do código puro (R6). Dado pendente.
-- Código bem formado que não está no PDF: `isValid` false, `getDescription` `none` (R3, R4, C-NULL-1). O exemplo espera o R7.
-- Número como valor em linguagem dinâmica: `isValid` false, `getDescription` `none` (C-NORM-1, C-NULL-1).
-- Código que muda só na caixa, se os códigos tiverem letras: decidido pelo R7 (não confirmado).
+- `""` e `"   "`: `isValid` é `false`. `format` e `parse` lançam `invalid_input` (R1).
+- `"206-2"`: válido. O hífen é separador (C-NORM-3). `format` devolve `206-2`; `parse` devolve `2062`.
+- `"20 62"` e `"2062 "`: válidos. O espaço é separador em qualquer posição.
+- `"206/2"`: inválido. A barra não é separador.
+- `"2063"`: `isValid` é `false`. Não é linha da TNJ (R2).
+- `"1014"`: `false`, não é linha. `"1015"`: válido, impresso `101-5`.
+- `"206"` e `"20620"`: inválidos para `format` e `parse` (R1). `isValid` é `false`.
+- Dígitos de largura total (`２０６２`): inválidos (C-NORM-4).
+- `listByCategory("6")` e `listByCategory("")`: `invalid_argument` (DEC-120, DEC-50).
+- Valor com mais de 256 caracteres: `isValid` é `false` antes de qualquer outro trabalho (C-NORM-8).
 
 ## Exemplos
 
-Nenhuma fonte que temos traz um código ou uma descrição de natureza jurídica. Todo exemplo que precisa de um código real está **com dado pendente**: preencher a partir do PDF de 2021 e então marcar o tipo de caso como `official`. Nenhum código ou descrição é inventado aqui.
-
-| Entrada | Função | Resultado | Regras | Tipo de caso | Fonte |
+| Entrada | Função | Resultado | Regras | Tipo de fonte do caso | Fonte |
 |---|---|---|---|---|---|
-| `""` | isValid | false | R3 | convention | C-SIG-1 |
-| `""` | getDescription | `none` | R4 | convention | C-NULL-1 |
-| sem filtro | list | todos os registros da tabela do PDF de 2021; contagem do PDF | R5 | dado pendente (official quando o PDF for lido) | `concla-natureza-juridica` |
-| um código impresso no PDF | isValid | true | R3, R6 | dado pendente | `concla-natureza-juridica` |
-| o mesmo código com espaços em volta | isValid | true | R3, R6 | dado pendente | `concla-natureza-juridica` |
-| o mesmo código | getDescription | a descrição impressa no PDF | R2, R4 | dado pendente | `concla-natureza-juridica` |
-| código bem formado que não está no PDF | isValid | false | R3, R7 | dado pendente (escolher depois do R7) | C-NULL-1 |
-| código bem formado que não está no PDF | getDescription | `none` | R4, R7 | dado pendente (escolher depois do R7) | C-NULL-1 |
+| `206-2` | isValid | true | R1, R2 | official | `concla-natureza-juridica`, p. 1 |
+| `2062` | getDescription | `Sociedade Empresária Limitada` | R2 | official | `concla-natureza-juridica`, p. 1 |
+| `1015` | get | registro com código `1015`, categoria `1`, denominação `Órgão Público do Poder Executivo Federal` | R2 | official | `concla-natureza-juridica`, p. 1 |
+| `2063` | isValid | false | R2 | derived | não é linha da TNJ |
+| `2062` | format | `206-2` | R5 | derived | forma canônica para máscara de exibição |
+| `5` | listByCategory | três registros: `5010`, `5029`, `5037` | R3, R7 | official | `concla-natureza-juridica`, p. 2 |
+| `generate()` | isValid da saída | true | R6 | convention | propriedade: `isValid(generate())` é sempre `true` |
+
+Propriedade (C-SIG-3): para todo `x` em que `parse(x)` tem sucesso, `parse(format(x)) == parse(x)` e `isValid(format(x)) == isValid(x)`.
 
 ## Pontos em aberto
 
-1. **Formato do código (R7).** Em aberto: qual o tamanho, se são dígitos ou letras, se têm zeros à esquerda, quais separadores e qual a caixa de um código? Nenhuma fonte que temos diz isso. Ler no PDF. Até lá R3 e R4 não podem ser testados com chaves preenchidas, em minúsculas ou malformadas, e todo exemplo com código real espera.
-2. **Campos do registro.** Em aberto: o PDF traz também grupos, níveis ou códigos-pai, e quais deles viram campos do registro (C-NAME-5)? Decidir depois de ler o PDF.
-3. **Contagem e versão dos dados.** A compilação secundária diz "92 códigos vigentes em 5 grupos" (Tier 2, Parte D). Essa contagem não está conferida, então vale a contagem do PDF. Em aberto: qual é a versão dos dados (C-VER-3)? Ela precisa da data de publicação do PDF, que ainda não está registrada.
-4. **Filtro em `list`.** Decidido: `list` não aceita filtro; `listByCategory` é o que filtra (DEC-72).
-5. **Alcance do PDF.** Em aberto: o PDF de 2021 já foi lido em dados? Ele é utilizável, mas ainda não se leu dado nenhum dele. Os outros arquivos do CONCLA listados acima estão bloqueados, malformados ou não são necessários para 2021.
-6. **Versão em vigor.** Em aberto: 2021 é a revisão atual do CONCLA? Nenhuma fonte que temos checou se uma revisão posterior substituiu a tabela. Confirmar antes de liberar os dados.
-7. **Formato do código, visto no texto do PDF (R7).** O texto do PDF traz cada código como três dígitos, um hífen e mais um dígito, por exemplo `101-5 - Órgão Público do Poder Executivo Federal`. O último dígito parece um dígito verificador. Nenhuma fonte que temos diz qual é a forma canônica nem como esse dígito é calculado. Isso bloqueia todas as funções de legalNature, então nenhum contrato foi escrito ainda.
+1. **Dígito verificador.** R4: a TNJ imprime o dígito, mas não dá fórmula. Até uma fonte dar a fórmula, `isValid` só verifica pertinência (DEC-119).
+2. **Edição.** Só a edição de 2021 está arquivada. Edições posteriores não foram conferidas (DEC-132).
+3. **Argumento de categoria.** `listByCategory` recebe um dígito (DEC-120).
+4. **Licença.** A cópia arquivada não declara nenhuma (DEC-133).

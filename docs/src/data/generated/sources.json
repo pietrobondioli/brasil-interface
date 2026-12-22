@@ -657,7 +657,7 @@
       "tier": 1,
       "status": "read",
       "url": "https://concla.ibge.gov.br/images/concla/documentacao/CONCLA-TNJ2021-EstruturaDetalhada.pdf",
-      "note": "",
+      "note": "TNJ 2021, estrutura detalhada: 92 codes in 5 categories, read from the PDF text layer (pdftotext). PDF metadata creation date 2022-05-24. No licence statement in the file.",
       "citedBy": []
     },
     {
@@ -2066,7 +2066,7 @@
       "tier": 1,
       "status": "read",
       "url": "https://servicodados.ibge.gov.br/api/v2/cnae/subclasses",
-      "note": "",
+      "note": "1,332 subclass records served on 2026-12-20. The response gives no version, so the catalog note \"CNAE 2.3\" is not confirmed by the archive. No licence statement in the response.",
       "citedBy": [
         {
           "domain": "ibge",
@@ -2332,9 +2332,9 @@
       "title": "Lei Complementar 116/2003 (service list)",
       "issuer": "Presidência",
       "tier": 1,
-      "status": "cited",
+      "status": "read",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm",
-      "note": "",
+      "note": "Planalto consolidated text, read 2026-12-20. It prints some items twice: the 2003 wording and the wording given by LC 157/2016. The LC 157/2016 wording is in force. 200 unique item codes in 40 items.",
       "citedBy": []
     },
     {
@@ -2342,9 +2342,9 @@
       "title": "Lei Complementar 214/2025",
       "issuer": "Presidência",
       "tier": 1,
-      "status": "cited",
+      "status": "read",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
-      "note": "",
+      "note": "Planalto consolidated text, read 2026-12-20, with the LC 227/2026 amendments. Art. 508 amends LC 116 (art. 8º-B). The text does not refer to the LC 116 list. Annex NBS codes: 84 distinct codes, all present in nbs-anexo-i-2.0.",
       "citedBy": [
         {
           "domain": "currency",
@@ -2550,9 +2550,9 @@
       "title": "MDIC NBS page",
       "issuer": "MDIC",
       "tier": 1,
-      "status": "cited",
+      "status": "read",
       "url": "https://www.gov.br/mdic/pt-br/assuntos/sdic/comercio-e-servicos/nbs-nomenclatura-brasileira-de-servicos",
-      "note": "",
+      "note": "NBS page, fetched 2026-12-20: current version 2.0 (Portaria Conjunta RFB/SCS 2.000/2018), \"Atualizado em 09/11/2026\". The code panel is an embedded Power BI report, not read. Site footer: CC BY-ND 3.0.",
       "citedBy": []
     },
     {
@@ -2579,9 +2579,29 @@
       "title": "MTE CBO downloads",
       "issuer": "MTE",
       "tier": 1,
-      "status": "cited",
+      "status": "read",
       "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads",
-      "note": "",
+      "note": "Index page, fetched 2026-12-20. Its footer states Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (CC BY-ND 3.0) for the site content. Read for that licence; the table is mte-cbo-ocupacao.",
+      "citedBy": []
+    },
+    {
+      "id": "mte-cbo-ocupacao",
+      "title": "MTE CBO 2002 ocupações (CSV)",
+      "issuer": "MTE",
+      "tier": 1,
+      "status": "read",
+      "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/cbo2002-ocupacao.csv",
+      "note": "2,694 six-digit occupation codes, fetched 2026-12-22 from the MTE downloads page, latin-1 encoded. Same site licence as mte-cbo (CC BY-ND 3.0), so not bundled until DEC-121 is decided. No version or date in the file.",
+      "citedBy": []
+    },
+    {
+      "id": "nbs-anexo-i-2.0",
+      "title": "NBS 2.0 Anexo I (MDIC repository)",
+      "issuer": "MDIC",
+      "tier": 1,
+      "status": "read",
+      "url": "https://www.gov.br/mdic/pt-br/images/REPOSITORIO/scs/decos/NBS/Anexoa_Ia_NBSa_2.0.pdf",
+      "note": "Anexo I of NBS 2.0, fetched 2026-12-22 (68 pages, 920 leaf codes, text by pdftotext). Its page footers cite Portaria Conjunta RFB/SCS 1.429/2018. MDIC publishes it as the 2.0 annex; not yet checked against the DOU text of Portaria 2.000/2018.",
       "citedBy": []
     },
     {
@@ -3114,6 +3134,16 @@
       ]
     },
     {
+      "id": "rfb-scs-2000-2018",
+      "title": "Portaria Conjunta RFB/SCS nº 2.000, de 18/12/2018 (NBS 2.0)",
+      "issuer": "RFB/SCS",
+      "tier": 1,
+      "status": "cited",
+      "url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/97484",
+      "note": "Full text not read. The Receita norms site answered HTTP 403 to curl on 2026-12-22. The Anexo I copy is nbs-anexo-i-2.0. LC 214 cites it as \"RFB/SECEX\"; MDIC cites \"RFB / SCS\".",
+      "citedBy": []
+    },
+    {
       "id": "serpro-cno",
       "title": "Serpro CNO documentation",
       "issuer": "Serpro",
@@ -3229,7 +3259,7 @@
       "tier": 1,
       "status": "read",
       "url": "https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json",
-      "note": "",
+      "note": "Header \"Vigente em 20/12/2026\"; Ato Resolução Gecex 948/2026; 10,516 eight-digit items written NNNN.NN.NN. No licence statement in the file.",
       "citedBy": []
     },
     {
@@ -3266,10 +3296,20 @@
       "id": "svrs-cclasstrib",
       "title": "SVRS cClassTrib / CST IBS-CBS tables (Informe Técnico 2025.002)",
       "issuer": "SVRS (state consortium)",
+      "tier": 2,
+      "status": "read",
+      "url": "https://dfe-portal.svrs.rs.gov.br/DFE/TabelaClassificacaoTributaria",
+      "note": "Portal page snapshot, fetched 2026-12-20: 18 CST codes and 173 cClassTrib codes read. The page states no Informe Técnico version. No licence statement. The Informe is svrs-informe-tecnico (not archived).",
+      "citedBy": []
+    },
+    {
+      "id": "svrs-informe-tecnico",
+      "title": "Informe Técnico of the CST and cClassTrib tables (SVRS, v1.70/1.71 per catalog note)",
+      "issuer": "Comitê Gestor / SVRS",
       "tier": 1,
       "status": "cited",
-      "url": "https://dfe-portal.svrs.rs.gov.br/DFE/TabelaClassificacaoTributaria",
-      "note": "Pin version v1.70/v1.71.",
+      "url": "https://dfe-portal.svrs.rs.gov.br/DFE/ClassificacaoTributaria",
+      "note": "Not fetched in this change; the portal page states no version. Needed to pin the table version.",
       "citedBy": []
     },
     {

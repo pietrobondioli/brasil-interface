@@ -2100,6 +2100,54 @@
      "original": "whatwg-html-email.html"
     }
    ]
+  },
+  {
+   "id": "mte-cbo-ocupacao",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "parts": [
+    {
+     "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/cbo2002-ocupacao.csv",
+     "sha256": "ad6d51d5d139125b15ea746464b2a39fa832ae295cdb6aa63dc7eddf2d2bed00",
+     "format": "csv",
+     "files": [
+      "mte-cbo-ocupacao.csv"
+     ],
+     "original": "mte-cbo-ocupacao.csv"
+    }
+   ]
+  },
+  {
+   "id": "nbs-anexo-i-2.0",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "note": "The PDF was fetched by curl; its text layer was made with poppler (pdftotext -layout).",
+   "parts": [
+    {
+     "url": "https://www.gov.br/mdic/pt-br/images/REPOSITORIO/scs/decos/NBS/Anexoa_Ia_NBSa_2.0.pdf",
+     "sha256": "031baf344820f69ba1b4c74f9b6809656c11fac6f59d1e1ef7d46a88e41c6e09",
+     "format": "pdf",
+     "files": [
+      "nbs-anexo-i-2.0.txt",
+      "nbs-anexo-i-2.0.pdf"
+     ],
+     "original": "nbs-anexo-i-2.0.pdf"
+    }
+   ]
+  },
+  {
+   "id": "rfb-scs-2000-2018",
+   "status": "missing",
+   "url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/97484",
+   "checked": "2026-12-22",
+   "reason": "normasinternet2.receita.fazenda.gov.br answered HTTP 403 to plain requests. Browser step not tried."
+  },
+  {
+   "id": "svrs-informe-tecnico",
+   "status": "missing",
+   "url": "https://dfe-portal.svrs.rs.gov.br/DFE/ClassificacaoTributaria",
+   "checked": "2026-12-22",
+   "reason": "Not fetched in this change."
   }
  ]
 }

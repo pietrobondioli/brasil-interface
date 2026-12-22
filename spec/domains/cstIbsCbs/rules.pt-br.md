@@ -1,0 +1,69 @@
+# Códigos CST IBS/CBS (`cstIbsCbs`)
+
+> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `cstIbsCbs.get` (consensus, read, ainda sem contrato), `cstIbsCbs.isValid` (consensus, read, ainda sem contrato)
+
+> Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
+
+## O que é
+
+O CST IBS/CBS (Código de Situação Tributária) é um código de três dígitos para a situação tributária de uma operação sob IBS e CBS. O portal da SVRS lista 18 códigos. Todo código cClassTrib (ver `classTrib`) começa por um deles.
+
+## Fontes
+
+| Id | Fonte | Tier | Localização | Status | Notas |
+|---|---|---|---|---|---|
+| `svrs-cclasstrib` | Portal da SVRS, Classificação Tributária (lista de CST) | 2 | a lista de CST (18 códigos) | read | Cópia da página do portal, 2026-12-20. A página não traz versão nem licença |
+| `svrs-informe-tecnico` | Informe Técnico das tabelas de CST e cClassTrib | 1 | não lido | cited | Não coletado nesta mudança. Sua versão é necessária (DEC-128) |
+| `lc-214-2025` | LC 214/2025 | 1 | o texto sobre o regime de IBS e CBS | read | Nomeia o regime, não os códigos |
+
+Dados: licença não declarada na página (DEC-133). Versão: não declarada na página (ver `classTrib`). dataVersion: 2026-12-20, a data da cópia (DEC-132).
+
+O que a fonte não resolve: o texto e a versão do Informe Técnico. Até ele ser lido, o rótulo é `consensus` (DEC-128).
+
+## Funções
+
+| Spec id | Kind | Signature (canonical) | Options | Errors |
+|---|---|---|---|---|
+| `cstIbsCbs.get` | lookup | `(value: string) -> record or none` | nenhuma | nenhum (C-NULL-1) |
+| `cstIbsCbs.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) |
+
+Um registro é `{code, description}`: o código de três dígitos e a descrição como impressa.
+
+## Normalização
+
+- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-4 e C-NORM-7.
+- Separadores (C-NORM-3): nenhum. Espaços no início e no fim são retirados.
+- Forma canônica: três dígitos ASCII, por exemplo `000`.
+- Máscara de exibição: nenhuma. Não há `format`.
+
+## Regras
+
+| Id da regra | Enunciado | Aplica-se a | Fonte (id + localização) | Proveniência | Status |
+|---|---|---|---|---|---|
+| `cstIbsCbs.R1` | Um código CST IBS/CBS tem três dígitos | get, isValid | `svrs-cclasstrib`, lista de CST | consensus | read |
+| `cstIbsCbs.R2` | Um código é válido quando é um dos 18 códigos da página: 000, 010, 011, 200, 220, 221, 222, 400, 410, 510, 515, 550, 620, 800, 810, 811, 820, 830 | isValid | `svrs-cclasstrib`, lista de CST | consensus | read |
+| `cstIbsCbs.R3` | `get` devolve o código e a descrição como impressos na página, por exemplo `410 - Imunidade e não incidência` | get | `svrs-cclasstrib`, lista de CST | convention | n/a |
+
+## Casos de borda
+
+- `""`: `isValid` é `false`. `get` não devolve nada (C-NULL-1).
+- `"000"`: válido. Descrição `Tributação integral`.
+- `"001"` e `"0000"`: `isValid` é `false`.
+- `"00"`: `isValid` é `false`. `get` não devolve nada.
+- `" 410 "`: válido depois de retirar os espaços.
+- `"41O"` (letra O no lugar do zero): `isValid` é `false`.
+
+## Exemplos
+
+| Entrada | Função | Resultado | Regras | Tipo de fonte do caso | Fonte |
+|---|---|---|---|---|---|
+| `830` | isValid | true | R1, R2 | consensus | `svrs-cclasstrib`, lista de CST |
+| `550` | get | descrição `Suspensão` | R1, R3 | consensus | `svrs-cclasstrib`, lista de CST |
+| `001` | isValid | false | R2 | derived | não está na página |
+
+## Pontos em aberto
+
+1. **Informe Técnico.** Seu texto e sua versão são necessários antes de o rótulo poder ser `official` (DEC-128).
+2. **Retrato.** A lista é um retrato de 2026-12-20. Mudanças posteriores não foram conferidas.
+3. **Completude.** A lista da página pode diferir do Informe. Só o Informe resolve a completude.
+4. **Regime.** A LC 214/2025 nomeia o regime, não os códigos.
