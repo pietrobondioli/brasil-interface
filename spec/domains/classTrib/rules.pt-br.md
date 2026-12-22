@@ -31,8 +31,8 @@ Um registro é `{code, description, cst}`: o código de seis dígitos, a descri�
 
 ## Normalização
 
-- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-4 e C-NORM-7.
-- Separadores (C-NORM-3): nenhum. Espaços no início e no fim são retirados. Hífen ou espaço interno é inválido.
+- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4 e C-NORM-7.
+- Separadores (C-NORM-3): o espaço ASCII em qualquer posição (DEC-11). A fonte imprime o código sem separador. Hífen e ponto são caracteres inválidos.
 - Forma canônica: seis dígitos ASCII, por exemplo `000001`.
 - Máscara de exibição: nenhuma. Não há `format`.
 
@@ -51,6 +51,7 @@ Um registro é `{code, description, cst}`: o código de seis dígitos, a descri�
 - `"000007"`: não está na página. `isValid` é `false`.
 - `"000-001"` e `"00001"`: inválidos (R1).
 - `" 410999 "`: válido depois de retirar os espaços (C-NORM-3).
+- `"41 0999"`: válido, como `"410999"` (C-NORM-3).
 - `"550029"`: válido, descrição `Zona de Processamento de Exportação`. `550014` tem a mesma descrição; descrições iguais não tornam dois códigos um só.
 - `"000006"`: válido. A página imprime a descrição como `Situações tributadas integralmente pelo IBS e CBS.realizadas por autônomo` (sem espaço após o ponto). O texto é mantido como impresso.
 
