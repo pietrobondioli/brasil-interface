@@ -1,6 +1,6 @@
 # Federative Units (`state`)
 
-> Catalog (generated, do not edit): family `territory` · `state.getByIbgeCode` (official, read), `state.getCapital` (consensus, read), `state.getCodeByName` (official, read), `state.getNameByCode` (official, read), `state.getRegions` (official, read), `state.getTimezone` (official, read), `state.list` (official, read), `state.listByRegion` (official, read)
+> Catalog (generated, do not edit): family `territory` · `state.getByIbgeCode` (official, read), `state.getCapital` (official, read), `state.getCodeByName` (official, read), `state.getNameByCode` (official, read), `state.getRegions` (official, read), `state.getTimezone` (official, read), `state.list` (official, read), `state.listByRegion` (official, read)
 
 > This PT-BR text is the normative one (C-DOC-1). It must carry the same rule ids as `rules.pt-br.md`. This English text is a translation.
 
@@ -62,7 +62,7 @@ Records (the same field names in every language, after the contract is generated
 | `state.R10` | Zone `-05:00`: AC. The part of AM west of the line in R11 is also `-05:00` | getTimezone | `lei-12876-2013` (art. 1, item e, points 1 and 2) | official | read |
 | `state.R11` | AM has two zones, split by the line from Tabatinga to Porto Acre. With no municipality table for that stretch, `getTimezone("AM")` raises `unsupported` (DEC-118) | getTimezone | `lei-12876-2013` (art. 1, items c and e); DEC-118 | official | read |
 | `state.R12` | `getTimezone` returns the Greenwich offset as text `-HH:MM`: `-03:00`, `-04:00` or `-05:00`. It is not an IANA zone name | getTimezone | C-SIG-2; DEC-118 | convention | n/a |
-| `state.R13` | Each UF has the capital in the capital table below. Two public pages give the same capital for all 27 UFs. IBGE was not read (refused), and DTB 2025 confirms the names | getCapital | `preparaenem-capitais`, `todamateria-capitais`; IBGE refused | consensus | read |
+| `state.R13` | Each UF has the capital in the capital table below, as in the Capital field of the UF page on IBGE Cidades e Estados. The names match DTB 2025 | getCapital | `ibge-cidades-e-estados` (Capital field of the 27 pages) | official | read |
 
 UF table (R1, R2, R3, R8 to R11). The zone is the Greenwich offset:
 
@@ -162,7 +162,7 @@ Capital table (R13). The code is the municipality code in DTB 2025, with 7 digit
 
 ## Open points
 
-1. **Capital** (R13). Two public pages give the same capital for all 27 UFs (consensus). IBGE refused access (403), so its capital field was not read. Next step: read the IBGE "Cidades e Estados" page from a machine with access, or a federal text, and confirm the table.
+1. **Capital** (R13). Closed. The Capital field of the 27 IBGE UF pages, read on 2026-12-22, matches the table.
 2. **Amazonas** (R11, DEC-118). To return the right zone for AM, the municipality table west of the Tabatinga to Porto Acre line is needed. Until then the function is `unsupported`.
 3. **Fernando de Noronha** (art. 2, item a, of the decree, offset `-02:00`). The archipelago belongs to Pernambuco but is not in the UF table. This function does not model it.
 4. **Summer time.** No source we read covers it, and the function does not model it. By our reading (not read), summer time is not in force. Next step: read the current federal rule.

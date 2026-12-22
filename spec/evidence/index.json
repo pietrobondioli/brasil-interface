@@ -2387,42 +2387,20 @@
    "reason": "Paid standard; not read. Named by Resolução CONTRAN 968/2022, art. 5º, §3º."
   },
   {
-   "id": "preparaenem-capitais",
-   "status": "present",
-   "fetched": "2026-12-22",
-   "parts": [
-    {
-     "url": "https://www.preparaenem.com/geografia/capitais-do-brasil.htm",
-     "sha256": "306bd72f354a032bc3f99ce04031444cfaf412fd62445d336018f8300af52037",
-     "format": "text",
-     "files": [
-      "preparaenem-capitais.txt"
-     ],
-     "original": null
-    }
-   ]
-  },
-  {
-   "id": "todamateria-capitais",
-   "status": "present",
-   "fetched": "2026-12-22",
-   "parts": [
-    {
-     "url": "https://www.todamateria.com.br/capitais-do-brasil/",
-     "sha256": "5e53e4345edbc5e5b1aa33660472f8d2e54d6f08b3a1bcd0e791529f3fa25985",
-     "format": "text",
-     "files": [
-      "todamateria-capitais.txt"
-     ],
-     "original": null
-    }
-   ]
-  },
-  {
    "id": "ibge-cidades-e-estados",
-   "status": "missing",
-   "checked": "2026-12-22",
-   "reason": "IBGE Cidades e Estados UF pages refused (HTTP 403) to the fetch tools; the capital field was not read."
+   "status": "present",
+   "fetched": "2026-12-22",
+   "parts": [
+    {
+     "url": "https://www.ibge.gov.br/cidades-e-estados/ac.html",
+     "sha256": "182e1f3c09c993d95bbda38b406a4dec316e7e6711568797b043d15bdff87235",
+     "format": "text",
+     "files": [
+      "ibge-cidades-e-estados.txt"
+     ],
+     "original": null
+    }
+   ]
   }
  ]
 }

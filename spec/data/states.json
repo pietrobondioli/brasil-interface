@@ -11,12 +11,8 @@
       "locator": "art. 1, items b, c and e: timezone per UF; null for AM (R11, DEC-118)"
     },
     {
-      "id": "preparaenem-capitais",
-      "locator": "tabela UF e capital, 27 linhas (capital column)"
-    },
-    {
-      "id": "todamateria-capitais",
-      "locator": "tabela UF e capital, 27 linhas, igual à anterior (capital column)"
+      "id": "ibge-cidades-e-estados",
+      "locator": "campo Capital de cada página de UF (capital column)"
     }
   ],
   "licence": "IBGE public data, licence not stated in the file",

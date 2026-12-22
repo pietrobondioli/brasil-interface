@@ -3,7 +3,7 @@
   "domain": "state",
   "status": "draft",
   "specVersion": "0.1.0",
-  "$comment": "Federative units. Lookups and lists read data.states (27 rows, the timezone column is null for AM). getCapital reads the capital column; state.R13 is consensus of two public pages (IBGE refused).",
+  "$comment": "Federative units. Lookups and lists read data.states (27 rows, the timezone column is null for AM). getCapital reads the capital column, from the IBGE Capital field of each UF page (state.R13).",
   "title": {
     "pt-BR": "Unidades federativas",
     "en": "Federative units"
@@ -204,19 +204,14 @@
     {
       "id": "state.R13",
       "text": {
-        "pt-BR": "Cada UF tem a capital da coluna `capital` de `data.states`. Duas páginas públicas dão a mesma capital nas 27 UFs. O IBGE não foi lido (recusado), e o DTB 2025 confirma os nomes",
-        "en": "Each UF has the capital in the `capital` column of `data.states`. Two public pages give the same capital for all 27 UFs. IBGE was not read (refused), and DTB 2025 confirms the names"
+        "pt-BR": "Cada UF tem a capital da coluna `capital` de `data.states`, conforme o campo Capital da página da UF no IBGE Cidades e Estados. Os nomes conferem com o DTB 2025",
+        "en": "Each UF has the capital in the `capital` column of `data.states`, as in the Capital field of the UF page on IBGE Cidades e Estados. The names match DTB 2025"
       },
-      "provenance": "consensus",
+      "provenance": "official",
       "sources": [
         {
-          "id": "preparaenem-capitais",
-          "locator": "tabela UF e capital",
-          "status": "read"
-        },
-        {
-          "id": "todamateria-capitais",
-          "locator": "tabela UF e capital",
+          "id": "ibge-cidades-e-estados",
+          "locator": "campo Capital de cada página de UF",
           "status": "read"
         }
       ]
@@ -1219,9 +1214,9 @@
         "state.R13"
       ],
       "source": {
-        "kind": "secondary",
-        "id": "preparaenem-capitais",
-        "locator": "tabela UF e capital, SP"
+        "kind": "official",
+        "id": "ibge-cidades-e-estados",
+        "locator": "campo Capital, SP"
       }
     },
     {
@@ -1237,9 +1232,9 @@
         "state.R13"
       ],
       "source": {
-        "kind": "secondary",
-        "id": "preparaenem-capitais",
-        "locator": "tabela UF e capital, DF"
+        "kind": "official",
+        "id": "ibge-cidades-e-estados",
+        "locator": "campo Capital, DF"
       }
     },
     {
@@ -1255,9 +1250,9 @@
         "state.R13"
       ],
       "source": {
-        "kind": "secondary",
-        "id": "preparaenem-capitais",
-        "locator": "tabela UF e capital, AC"
+        "kind": "official",
+        "id": "ibge-cidades-e-estados",
+        "locator": "campo Capital, AC"
       }
     },
     {
@@ -1273,9 +1268,9 @@
         "state.R13"
       ],
       "source": {
-        "kind": "secondary",
-        "id": "preparaenem-capitais",
-        "locator": "tabela UF e capital, AM (no timezone table, but a capital)"
+        "kind": "official",
+        "id": "ibge-cidades-e-estados",
+        "locator": "campo Capital, but a capital)"
       }
     },
     {

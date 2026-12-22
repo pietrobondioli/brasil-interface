@@ -6,7 +6,7 @@ Catalog 1.0.0-draft.1, spec 0.1.0. 222 functions: 115 ship with a written behavi
 
 A **pending** doc means the behaviour is not specified yet: no signature, output shape or provenance is claimed, and the provenance reads `unverified`. Sources listed for pending items are leads, not evidence. An **uncontracted** doc specifies the function, but no contract has it yet. Only functions with a written doc may be implemented.
 
-Provenance: consensus 122, convention 2, official 62, unverified 36.
+Provenance: consensus 121, convention 2, official 63, unverified 36.
 
 ## Functions
 
@@ -266,7 +266,7 @@ Provenance: consensus 122, convention 2, official 62, unverified 36.
 | `municipality.list` | list | core | uncontracted | official | read | ibge-dtb-2025, anatel-pgcn | ship | yes | Lead: data.municipalities (DTB 2025). |
 | `municipality.listByAreaCode` | list | core | uncontracted | official | read | ibge-dtb-2025, anatel-pgcn | ship | yes | Lead: data.municipalities joined with Anatel pgcn area codes (header verified). |
 | `state.getByIbgeCode` | lookup | core | written | official | read | ibge-localidades-api, decreto-2784-1913, lei-11662-2008, lei-12876-2013 | ship | yes | UF list, regions, capitals, time zones. |
-| `state.getCapital` | lookup | core | written | consensus | read | preparaenem-capitais, todamateria-capitais, ibge-cidades-e-estados | ship | yes | Capital of each UF, from two public pages that agree (consensus). IBGE refused. |
+| `state.getCapital` | lookup | core | written | official | read | ibge-cidades-e-estados | ship | yes | Capital of each UF, from the Capital field of the IBGE UF page (IBGE Cidades e Estados). |
 | `state.getCodeByName` | lookup | core | written | official | read | ibge-localidades-api, decreto-2784-1913, lei-11662-2008, lei-12876-2013 | ship | yes | UF list, regions, capitals, time zones. |
 | `state.getNameByCode` | lookup | core | written | official | read | ibge-localidades-api, decreto-2784-1913, lei-11662-2008, lei-12876-2013 | ship | yes | UF list, regions, capitals, time zones. |
 | `state.getRegions` | list | core | written | official | read | ibge-localidades-api, decreto-2784-1913, lei-11662-2008, lei-12876-2013 | ship | yes | UF list, regions, capitals, time zones. |

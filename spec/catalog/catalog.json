@@ -3585,14 +3585,12 @@
    "hold": null,
    "partialHolds": [],
    "doc": "written",
-   "provenance": "consensus",
+   "provenance": "official",
    "sourceStatus": "read",
    "sources": [
-    "preparaenem-capitais",
-    "todamateria-capitais",
     "ibge-cidades-e-estados"
    ],
-   "note": "Capital of each UF, from two public pages that agree (consensus). IBGE refused."
+   "note": "Capital of each UF, from the Capital field of the IBGE UF page (IBGE Cidades e Estados)."
   },
   {
    "id": "state.getCodeByName",

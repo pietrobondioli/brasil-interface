@@ -3773,50 +3773,22 @@
       ]
     },
     {
-      "id": "preparaenem-capitais",
-      "title": "PrePara ENEM: Capitais do Brasil",
-      "issuer": "PrePara ENEM (study site)",
-      "tier": 3,
-      "status": "read",
-      "url": "https://www.preparaenem.com/geografia/capitais-do-brasil.htm",
-      "note": "Undated page; 27 UF to capital rows. Used with todamateria-capitais for state.R13 (consensus).",
-      "citedBy": [
-        {
-          "domain": "state",
-          "ruleId": "state.R13",
-          "fnIds": [
-            "state.getCapital"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "todamateria-capitais",
-      "title": "Toda Matéria: Capitais do Brasil",
-      "issuer": "Toda Matéria (study site)",
-      "tier": 3,
-      "status": "read",
-      "url": "https://www.todamateria.com.br/capitais-do-brasil/",
-      "note": "Undated page; 27 UF to capital rows, same as preparaenem-capitais. Brasília marked with an asterisk on the page.",
-      "citedBy": [
-        {
-          "domain": "state",
-          "ruleId": "state.R13",
-          "fnIds": [
-            "state.getCapital"
-          ]
-        }
-      ]
-    },
-    {
       "id": "ibge-cidades-e-estados",
-      "title": "IBGE Cidades e Estados (UF pages)",
+      "title": "IBGE Cidades e Estados (Capital field of each UF page)",
       "issuer": "IBGE",
       "tier": 1,
-      "status": "missing",
+      "status": "read",
       "url": "https://www.ibge.gov.br/cidades-e-estados/ac.html",
-      "note": "Refused (HTTP 403) to the fetch tools on 2026-12-22; the capital field was not read. Retry from a browser to settle state.R13.",
-      "citedBy": []
+      "note": "Capital field of the 27 UF pages, read 2026-12-22 in the browser. Matches the state.R13 table.",
+      "citedBy": [
+        {
+          "domain": "state",
+          "ruleId": "state.R13",
+          "fnIds": [
+            "state.getCapital"
+          ]
+        }
+      ]
     }
   ]
 }

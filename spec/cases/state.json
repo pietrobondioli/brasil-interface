@@ -166,9 +166,9 @@
     "state.R13"
    ],
    "source": {
-    "kind": "secondary",
-    "id": "preparaenem-capitais",
-    "locator": "tabela UF e capital, SP"
+    "kind": "official",
+    "id": "ibge-cidades-e-estados",
+    "locator": "campo Capital, SP"
    }
   },
   {
@@ -184,9 +184,9 @@
     "state.R13"
    ],
    "source": {
-    "kind": "secondary",
-    "id": "preparaenem-capitais",
-    "locator": "tabela UF e capital, DF"
+    "kind": "official",
+    "id": "ibge-cidades-e-estados",
+    "locator": "campo Capital, DF"
    }
   },
   {
@@ -202,9 +202,9 @@
     "state.R13"
    ],
    "source": {
-    "kind": "secondary",
-    "id": "preparaenem-capitais",
-    "locator": "tabela UF e capital, AC"
+    "kind": "official",
+    "id": "ibge-cidades-e-estados",
+    "locator": "campo Capital, AC"
    }
   },
   {
@@ -220,9 +220,9 @@
     "state.R13"
    ],
    "source": {
-    "kind": "secondary",
-    "id": "preparaenem-capitais",
-    "locator": "tabela UF e capital, AM (no timezone table, but a capital)"
+    "kind": "official",
+    "id": "ibge-cidades-e-estados",
+    "locator": "campo Capital, but a capital)"
    }
   },
   {

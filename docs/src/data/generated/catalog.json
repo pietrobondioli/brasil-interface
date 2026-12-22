@@ -43460,7 +43460,7 @@
           "slug": "state/getcapital",
           "kind": "lookup",
           "package": "core",
-          "provenance": "consensus",
+          "provenance": "official",
           "mcpTool": "lookup",
           "canFail": true,
           "summary": {
@@ -43487,15 +43487,9 @@
           ],
           "provenanceSources": [
             {
-              "id": "preparaenem-capitais",
-              "title": "PrePara ENEM: Capitais do Brasil",
-              "tier": 3,
-              "status": "read"
-            },
-            {
-              "id": "todamateria-capitais",
-              "title": "Toda Matéria: Capitais do Brasil",
-              "tier": 3,
+              "id": "ibge-cidades-e-estados",
+              "title": "IBGE Cidades e Estados (Capital field of each UF page)",
+              "tier": 1,
               "status": "read"
             }
           ],
@@ -43514,24 +43508,17 @@
               "id": "state.R13",
               "anchor": "state-r13",
               "text": {
-                "pt-BR": "Cada UF tem a capital da coluna `capital` de `data.states`. Duas páginas públicas dão a mesma capital nas 27 UFs. O IBGE não foi lido (recusado), e o DTB 2025 confirma os nomes",
-                "en": "Each UF has the capital in the `capital` column of `data.states`. Two public pages give the same capital for all 27 UFs. IBGE was not read (refused), and DTB 2025 confirms the names"
+                "pt-BR": "Cada UF tem a capital da coluna `capital` de `data.states`, conforme o campo Capital da página da UF no IBGE Cidades e Estados. Os nomes conferem com o DTB 2025",
+                "en": "Each UF has the capital in the `capital` column of `data.states`, as in the Capital field of the UF page on IBGE Cidades e Estados. The names match DTB 2025"
               },
-              "provenance": "consensus",
+              "provenance": "official",
               "sources": [
                 {
-                  "id": "preparaenem-capitais",
-                  "locator": "tabela UF e capital",
+                  "id": "ibge-cidades-e-estados",
+                  "locator": "campo Capital de cada página de UF",
                   "status": "read",
-                  "title": "PrePara ENEM: Capitais do Brasil",
-                  "tier": 3
-                },
-                {
-                  "id": "todamateria-capitais",
-                  "locator": "tabela UF e capital",
-                  "status": "read",
-                  "title": "Toda Matéria: Capitais do Brasil",
-                  "tier": 3
+                  "title": "IBGE Cidades e Estados (Capital field of each UF page)",
+                  "tier": 1
                 }
               ]
             }
@@ -43669,7 +43656,7 @@
               "options": null,
               "result": "\"São Paulo\"",
               "isError": false,
-              "sourceKind": "secondary",
+              "sourceKind": "official",
               "curated": true
             },
             {
@@ -43679,7 +43666,7 @@
               "options": null,
               "result": "\"Brasília\"",
               "isError": false,
-              "sourceKind": "secondary",
+              "sourceKind": "official",
               "curated": true
             },
             {
@@ -43689,7 +43676,7 @@
               "options": null,
               "result": "\"Rio Branco\"",
               "isError": false,
-              "sourceKind": "secondary",
+              "sourceKind": "official",
               "curated": true
             },
             {
@@ -43699,7 +43686,7 @@
               "options": null,
               "result": "\"Manaus\"",
               "isError": false,
-              "sourceKind": "secondary",
+              "sourceKind": "official",
               "curated": true
             },
             {
