@@ -10,7 +10,13 @@ from brasil_interface._isodate import iso_date, parse_day, weekday
 from brasil_interface._uf import uf_of
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind, bad_argument
 
-LAST_YEAR: Final = 9999
+__all__ = [
+    "Holiday",
+    "get_holidays",
+    "is_holiday",
+]
+
+_LAST_YEAR: Final = 9999
 
 
 @dataclass(frozen=True, slots=True)
@@ -89,7 +95,7 @@ def get_holidays(year: int, *, uf: str | None = None) -> list[Holiday]:
     """Return the holidays of a year, nationally or in the UF, by date then scope."""
     fn = "date.getHolidays"
     rows = _rows_for(fn, uf)
-    if type(year) is not int or not 1 <= year <= LAST_YEAR:
+    if type(year) is not int or not 1 <= year <= _LAST_YEAR:
         raise bad_argument(fn, "year", "year must be 1 to 9999")
     found = (_holiday(row, year) for row in rows)
     return sorted(

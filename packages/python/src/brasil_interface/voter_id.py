@@ -12,6 +12,14 @@ from brasil_interface._normalise import Shape, canonical, canonical_or_raise
 from brasil_interface._options import Mode, check_mode
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
+__all__ = [
+    "VoterIdInfo",
+    "generate",
+    "get_info",
+    "is_valid",
+    "parse",
+]
+
 
 @dataclass(frozen=True, slots=True)
 class VoterIdInfo:
@@ -20,9 +28,9 @@ class VoterIdInfo:
     uf: str
 
 
-SHAPE: Final = Shape(separators=" ", pattern=re.compile(r"[0-9]{12}"))
-W1: Final = (2, 3, 4, 5, 6, 7, 8, 9)
-W2: Final = (7, 8, 9)
+_SHAPE: Final = Shape(separators=" ", pattern=re.compile(r"[0-9]{12}"))
+_W1: Final = (2, 3, 4, 5, 6, 7, 8, 9)
+_W2: Final = (7, 8, 9)
 
 
 def _uf_code(s: str) -> int:
@@ -50,8 +58,8 @@ def _checks_ok(s: str, mode: Mode) -> bool:
     uf = _uf_code(s)
     dv1 = char_value(s[10])
     dv2 = char_value(s[11])
-    return dv1 in _accepted(weighted_sum(s[:8], W1), uf, mode) and dv2 in _accepted(
-        weighted_sum(s[8:11], W2),
+    return dv1 in _accepted(weighted_sum(s[:8], _W1), uf, mode) and dv2 in _accepted(
+        weighted_sum(s[8:11], _W2),
         uf,
         mode,
     )
@@ -60,27 +68,27 @@ def _checks_ok(s: str, mode: Mode) -> bool:
 def is_valid(value: str, *, mode: Mode = "permissive") -> bool:
     """Return whether `value` is a valid voter ID. `strict` removes the SP/MG remainder-0 case."""
     checked = check_mode("voterId.isValid", mode)
-    s = canonical(value, SHAPE)
+    s = canonical(value, _SHAPE)
     return s is not None and _uf_ok(s) and _checks_ok(s, checked)
 
 
 def parse(value: str) -> str:
     """Return the 12-digit canonical form."""
-    return canonical_or_raise("voterId.parse", value, SHAPE)
+    return canonical_or_raise("voterId.parse", value, _SHAPE)
 
 
 def generate() -> str:
     """Return a random valid voter ID in strict mode, UF 01-28. Test data only."""
     uf = secrets.randbelow(len(VOTER_ID_UF_CODES)) + 1
     head = random_chars(8, DIGITS) + f"{uf:02d}"
-    dv1 = _accepted(weighted_sum(head[:8], W1), uf, "strict")[0]
-    dv2 = _accepted(weighted_sum(head[8:] + str(dv1), W2), uf, "strict")[0]
+    dv1 = _accepted(weighted_sum(head[:8], _W1), uf, "strict")[0]
+    dv2 = _accepted(weighted_sum(head[8:] + str(dv1), _W2), uf, "strict")[0]
     return f"{head}{dv1}{dv2}"
 
 
 def get_info(value: str) -> VoterIdInfo:
     """Return the UF of issue of a valid voter ID, permissive mode (voterId.R10, R11)."""
-    s = canonical_or_raise("voterId.getInfo", value, SHAPE)
+    s = canonical_or_raise("voterId.getInfo", value, _SHAPE)
     if not _uf_ok(s):
         raise BrasilInterfaceError(
             ErrorKind.INVALID_INPUT,

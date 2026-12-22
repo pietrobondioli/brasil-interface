@@ -11,6 +11,13 @@ from brasil_interface._isodate import FIRST, LAST, day_of, iso_date, parse_day
 from brasil_interface._normalise import Shape, canonical, canonical_or_raise
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
+__all__ = [
+    "BoletoInfo",
+    "get_info",
+    "is_valid",
+    "parse",
+]
+
 
 @dataclass(frozen=True, slots=True)
 class BoletoInfo:
@@ -37,22 +44,22 @@ class _Reading:
 
 
 # boleto.R1, R3, R8: a barcode or a bank line, or an arrecadacao barcode or line (first digit 8).
-SHAPE: Final = Shape(
+_SHAPE: Final = Shape(
     separators=".- ",
     pattern=re.compile(r"8[0-9][6-9][0-9]{41}(?:[0-9]{4})?|[0-79][0-9]{43}(?:[0-9]{3})?"),
 )
-BARCODE: Final = Shape(separators=".- ", pattern=re.compile(r"[0-9]{44}"))
-BANK_LINE: Final = 47
-SLIP_LINE: Final = 48
+_BARCODE: Final = Shape(separators=".- ", pattern=re.compile(r"[0-9]{44}"))
+_BANK_LINE: Final = 47
+_SLIP_LINE: Final = 48
 # The three fields of a bank line that end in a check digit, as (start, end) (boleto.R6).
-BANK_FIELDS: Final = ((0, 10), (10, 21), (21, 32))
-SLIP_BLOCKS: Final = (0, 12, 24, 36)
-BASE: Final = day_of("1997-10-07")  # factor 0 (boleto.R13)
-RESTART: Final = day_of("2025-02-22")  # factor 1000 again (boleto.R19)
-CYCLE: Final = 9000
-MIN_FACTOR: Final = 1000  # the due-date factors that are in use
-MAX_DIGIT: Final = 9
-DIGIT_SUM: Final = 9
+_BANK_FIELDS: Final = ((0, 10), (10, 21), (21, 32))
+_SLIP_BLOCKS: Final = (0, 12, 24, 36)
+_BASE: Final = day_of("1997-10-07")  # factor 0 (boleto.R13)
+_RESTART: Final = day_of("2025-02-22")  # factor 1000 again (boleto.R19)
+_CYCLE: Final = 9000
+_MIN_FACTOR: Final = 1000  # the due-date factors that are in use
+_MAX_DIGIT: Final = 9
+_DIGIT_SUM: Final = 9
 
 
 def _mod10(s: str) -> int:
@@ -60,7 +67,7 @@ def _mod10(s: str) -> int:
     total = 0
     for i, c in enumerate(reversed(s)):
         product = char_value(c) * (2 if i % 2 == 0 else 1)
-        total += product - DIGIT_SUM if product > MAX_DIGIT else product
+        total += product - _DIGIT_SUM if product > _MAX_DIGIT else product
     return (10 - total % 10) % 10
 
 
@@ -80,16 +87,16 @@ def _parts_ok(parts: Sequence[str], check: Callable[[str], int]) -> bool:
 
 def _barcode_of(s: str) -> str:
     """Return the 44 digits of the barcode behind a line, or the barcode itself (boleto.R6, R10)."""
-    if len(s) == SLIP_LINE:
-        return "".join(s[at : at + 11] for at in SLIP_BLOCKS)
-    if len(s) == BANK_LINE:
+    if len(s) == _SLIP_LINE:
+        return "".join(s[at : at + 11] for at in _SLIP_BLOCKS)
+    if len(s) == _BANK_LINE:
         return s[0:4] + s[32:] + s[4:9] + s[10:20] + s[21:31]
     return s
 
 
 def _read(value: object) -> _Reading | None:
     """Return the reading of a value, or None if it is not a barcode or line of the right shape."""
-    s = canonical(value, SHAPE)
+    s = canonical(value, _SHAPE)
     if s is None:
         return None
     barcode = _barcode_of(s)
@@ -98,11 +105,11 @@ def _read(value: object) -> _Reading | None:
     rest = barcode[:dv_at] + barcode[dv_at + 1 :]
     dv = char_value(barcode[dv_at])
     if bank:
-        fields = [s[a:b] for a, b in BANK_FIELDS] if len(s) == BANK_LINE else []
+        fields = [s[a:b] for a, b in _BANK_FIELDS] if len(s) == _BANK_LINE else []
         # boleto.R4: where mod 11 gives 0, the bank check digit is 1
         dac = _mod11(rest) or 1
         return _Reading(barcode, dac == dv and _parts_ok(fields, _mod10))
-    blocks = [s[at : at + 12] for at in SLIP_BLOCKS] if len(s) == SLIP_LINE else []
+    blocks = [s[at : at + 12] for at in _SLIP_BLOCKS] if len(s) == _SLIP_LINE else []
     check = _mod10 if s[2] in "67" else _mod11
     return _Reading(barcode, check(rest) == dv and _parts_ok(blocks, check))
 
@@ -119,21 +126,21 @@ def _fail(kind: ErrorKind, message: str, field: str | None) -> BrasilInterfaceEr
 def _window_start(as_of: str | None) -> int:
     """Return the first day of the window a due date is in (boleto.R19)."""
     if as_of is None:
-        return RESTART
+        return _RESTART
     day = parse_day(as_of)
     if day is None:
         raise _fail(ErrorKind.INVALID_ARGUMENT, "asOf is not an ISO date", "asOf")
-    return day - CYCLE // 2 + 1
+    return day - _CYCLE // 2 + 1
 
 
 def _due_date(factor: int, start: int) -> str | None:
     """Return the due date of a factor in the 9000 days from `start` (boleto.R13, R18 to R20)."""
     if factor == 0:
         return None
-    if factor < MIN_FACTOR:
+    if factor < _MIN_FACTOR:
         msg = "the due-date factor is not 0000 or 1000 to 9999"
         raise _fail(ErrorKind.INVALID_INPUT, msg, None)
-    day = start + (factor - (start - BASE)) % CYCLE
+    day = start + (factor - (start - _BASE)) % _CYCLE
     if not FIRST <= day <= LAST:
         msg = "asOf puts the due date outside years 0001 to 9999"
         raise _fail(ErrorKind.INVALID_ARGUMENT, msg, "asOf")
@@ -169,7 +176,7 @@ def is_valid(value: str) -> bool:
 
 def parse(value: str) -> str:
     """Return the 44-digit barcode. No check digit is checked (boleto.R15)."""
-    return canonical_or_raise("boleto.parse", value, BARCODE)
+    return canonical_or_raise("boleto.parse", value, _BARCODE)
 
 
 def get_info(value: str, *, as_of: str | None = None) -> BoletoInfo:

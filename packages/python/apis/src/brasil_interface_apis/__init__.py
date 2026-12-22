@@ -3,4 +3,6 @@
 
 from brasil_interface_apis.errors import ApiErrorKind, BrasilInterfaceApiError
 
-__all__ = ["ApiErrorKind", "BrasilInterfaceApiError"]
+SPEC_VERSION = "0.1.0"  # C-VER-1: the spec version this package implements
+
+__all__ = ["SPEC_VERSION", "ApiErrorKind", "BrasilInterfaceApiError"]

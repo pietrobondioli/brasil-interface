@@ -5,11 +5,25 @@ build-backend = "hatchling.build"
 [project]
 name = "brasil-interface"
 version = "0.1.0"
-description = "Brazilian document validators: CPF family"
+description = "Brazilian documents, municipalities, holidays, amounts in words, Pix codes and boletos, from one cited spec"
+readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Pietro Bondioli" }]
+keywords = ["brazil", "brazilian", "cpf", "cnpj", "validation", "pix", "boleto"]
+classifiers = [
+    "Private :: Do Not Upload",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
 requires-python = ">=3.12"
 dependencies = []
-classifiers = ["Private :: Do Not Upload"]
+
+[project.urls]
+Homepage = "https://github.com/pietrobondioli/brasil-interface/tree/main/packages/python#readme"
+Repository = "https://github.com/pietrobondioli/brasil-interface"
+Issues = "https://github.com/pietrobondioli/brasil-interface/issues"
 
 [dependency-groups]
 dev = [
@@ -23,7 +37,9 @@ dev = [
 exclude = ["_eval.py", "_registry.py"]
 
 [tool.hatch.build.targets.sdist]
-only-include = ["src"]
+only-include = ["src", "README.md"]
+# The license lives at the repo root; both sdist and wheel carry it.
+force-include = { "../../LICENSE" = "LICENSE" }
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/brasil_interface"]
@@ -59,6 +75,7 @@ show_missing = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+filterwarnings = ["error"]
 
 [tool.mutmut]
 source_paths = ["src/brasil_interface"]
