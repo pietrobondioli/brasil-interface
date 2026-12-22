@@ -1718,13 +1718,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "concla-natureza-juridica"
    ],
-   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
+   "note": "TNJ 2021 (CONCLA), 92 codes read from the PDF; last printed digit as printed, no formula archived (DEC-119, DEC-120)."
   },
   {
    "id": "legalNature.generate",
@@ -1737,13 +1737,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "concla-natureza-juridica"
    ],
-   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
+   "note": "TNJ 2021 (CONCLA), 92 codes read from the PDF; last printed digit as printed, no formula archived (DEC-119, DEC-120)."
   },
   {
    "id": "legalNature.get",
@@ -1756,13 +1756,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "concla-natureza-juridica"
    ],
-   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
+   "note": "TNJ 2021 (CONCLA), 92 codes read from the PDF; last printed digit as printed, no formula archived (DEC-119, DEC-120)."
   },
   {
    "id": "legalNature.getDescription",
@@ -1775,13 +1775,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "concla-natureza-juridica"
    ],
-   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
+   "note": "TNJ 2021 (CONCLA), 92 codes read from the PDF; last printed digit as printed, no formula archived (DEC-119, DEC-120)."
   },
   {
    "id": "legalNature.isValid",
@@ -1794,13 +1794,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "concla-natureza-juridica"
    ],
-   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
+   "note": "TNJ 2021 (CONCLA), 92 codes read from the PDF; last printed digit as printed, no formula archived (DEC-119, DEC-120)."
   },
   {
    "id": "legalNature.list",
@@ -1813,13 +1813,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "concla-natureza-juridica"
    ],
-   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
+   "note": "TNJ 2021 (CONCLA), 92 codes read from the PDF; last printed digit as printed, no formula archived (DEC-119, DEC-120)."
   },
   {
    "id": "legalNature.listByCategory",
@@ -1832,13 +1832,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "concla-natureza-juridica"
    ],
-   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
+   "note": "TNJ 2021 (CONCLA), 92 codes read from the PDF; last printed digit as printed, no formula archived (DEC-119, DEC-120)."
   },
   {
    "id": "legalNature.parse",
@@ -1851,13 +1851,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
     "concla-natureza-juridica"
    ],
-   "note": "CONCLA Tabela de Natureza Jurídica 2021 PDF is usable but not parsed; code format unconfirmed."
+   "note": "TNJ 2021 (CONCLA), 92 codes read from the PDF; last printed digit as printed, no formula archived (DEC-119, DEC-120)."
   },
   {
    "id": "legalProcess.format",
@@ -2597,13 +2597,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
-    "mte-cbo"
+    "mte-cbo-lista"
    ],
-   "note": "Index page only."
+   "note": "Written: the MTE list prints NNNN-NN (e.g. 6125-10). No table is needed (DEC-122)."
   },
   {
    "id": "cbo.get",
@@ -2613,16 +2613,23 @@
    "kind": "lookup",
    "package": "core",
    "inBrazilianUtils": true,
-   "status": "ship",
-   "hold": null,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-121",
+    "reason": "The MTE site footer says all site content is CC BY-ND 3.0, which covers the CSV on its face. On our reading, CC BY-ND 3.0 allows an unchanged copy with credit and a technically necessary format change, not an adaptation. Lei 9.610 art. 8 IV and V may apply and are unread (the act that approves CBO 2002 is not read). Held until Pietro decides (spec/domains/cbo)."
+   },
    "partialHolds": [],
    "doc": "pending",
    "provenance": "unverified",
    "sourceStatus": null,
    "sources": [
-    "mte-cbo"
+    "mte-cbo-ocupacao",
+    "mte-cbo-lista",
+    "mte-cbo",
+    "cc-by-nd-3.0",
+    "lei-9610-1998"
    ],
-   "note": "Index page only."
+   "note": "Held (DEC-121): table licence. Shape rule is in cbo.parse."
   },
   {
    "id": "cbo.isValid",
@@ -2632,16 +2639,23 @@
    "kind": "predicate",
    "package": "core",
    "inBrazilianUtils": true,
-   "status": "ship",
-   "hold": null,
+   "status": "hold",
+   "hold": {
+    "decision": "DEC-121",
+    "reason": "The MTE site footer says all site content is CC BY-ND 3.0, which covers the CSV on its face. On our reading, CC BY-ND 3.0 allows an unchanged copy with credit and a technically necessary format change, not an adaptation. Lei 9.610 art. 8 IV and V may apply and are unread (the act that approves CBO 2002 is not read). Held until Pietro decides (spec/domains/cbo)."
+   },
    "partialHolds": [],
    "doc": "pending",
    "provenance": "unverified",
    "sourceStatus": null,
    "sources": [
-    "mte-cbo"
+    "mte-cbo-ocupacao",
+    "mte-cbo-lista",
+    "mte-cbo",
+    "cc-by-nd-3.0",
+    "lei-9610-1998"
    ],
-   "note": "Index page only."
+   "note": "Held (DEC-121): table licence. Shape rule is in cbo.parse."
   },
   {
    "id": "cbo.parse",
@@ -2654,13 +2668,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
-    "mte-cbo"
+    "mte-cbo-ocupacao",
+    "mte-cbo-lista"
    ],
-   "note": "Index page only."
+   "note": "CBO 2002 table: six digits in all 2,694 rows. Accepts six digits or the printed NNNN-NN (DEC-122)."
   },
   {
    "id": "cest.format",
@@ -2905,14 +2920,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
-    "svrs-cclasstrib",
-    "lc-214-2025"
+    "svrs-cclasstrib"
    ],
-   "note": "Summary 16: SVRS (state consortium), pin Informe Técnico version (v1.70/1.71)."
+   "note": "SVRS portal (snapshot 2026-12-20), 173 cClassTrib codes, all v1.70 codes present (v1.70 or later). Informe Técnico v1.71 read from a third-party copy; its spreadsheet is not archived (DEC-128, DEC-129)."
   },
   {
    "id": "classTrib.isValid",
@@ -2925,14 +2939,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
-    "svrs-cclasstrib",
-    "lc-214-2025"
+    "svrs-cclasstrib"
    ],
-   "note": "Summary 16: SVRS (state consortium), pin Informe Técnico version (v1.70/1.71)."
+   "note": "SVRS portal (snapshot 2026-12-20), 173 cClassTrib codes, all v1.70 codes present (v1.70 or later). Informe Técnico v1.71 read from a third-party copy; its spreadsheet is not archived (DEC-128, DEC-129)."
   },
   {
    "id": "cnae.format",
@@ -2945,13 +2958,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
-    "ibge-cnae-api"
+    "ibge-cnae-v23-livro"
    ],
-   "note": "CNAE 2.3 subclasses."
+   "note": "Written: the IBGE/CONCLA book prints NNNN-N/NN, e.g. 0111-3/01 (DEC-123)."
   },
   {
    "id": "cnae.get",
@@ -2964,13 +2977,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
+    "ibge-cnae-v23-livro",
     "ibge-cnae-api"
    ],
-   "note": "CNAE 2.3 subclasses."
+   "note": "IBGE CNAE API, 1,332 subclass ids of seven digits, read 2026-12-20; version 2.3 per ibge-cnae-v23-livro (DEC-123, DEC-124)."
   },
   {
    "id": "cnae.isValid",
@@ -2983,13 +2997,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
+    "ibge-cnae-v23-livro",
     "ibge-cnae-api"
    ],
-   "note": "CNAE 2.3 subclasses."
+   "note": "IBGE CNAE API, 1,332 subclass ids of seven digits, read 2026-12-20; version 2.3 per ibge-cnae-v23-livro (DEC-123, DEC-124)."
   },
   {
    "id": "cnae.parse",
@@ -3002,13 +3017,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
+    "ibge-cnae-v23-livro",
     "ibge-cnae-api"
    ],
-   "note": "CNAE 2.3 subclasses."
+   "note": "Accepts seven digits or the printed NNNN-N/NN; refuses other masks. Version 2.3 per ibge-cnae-v23-livro (DEC-123, DEC-124)."
   },
   {
    "id": "csosn.isValid",
@@ -3059,14 +3075,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
-    "svrs-cclasstrib",
-    "lc-214-2025"
+    "svrs-cclasstrib"
    ],
-   "note": "Same table family as classTrib."
+   "note": "SVRS portal (snapshot 2026-12-20), 18 CST IBS/CBS codes. Informe Técnico v1.71 read from a third-party copy; its CST list is in the spreadsheet, not archived (DEC-128)."
   },
   {
    "id": "cstIbsCbs.isValid",
@@ -3079,14 +3094,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "read",
    "sources": [
-    "svrs-cclasstrib",
-    "lc-214-2025"
+    "svrs-cclasstrib"
    ],
-   "note": "Same table family as classTrib."
+   "note": "SVRS portal (snapshot 2026-12-20), 18 CST IBS/CBS codes. Informe Técnico v1.71 read from a third-party copy; its CST list is in the spreadsheet, not archived (DEC-128)."
   },
   {
    "id": "nbs.format",
@@ -3099,13 +3113,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
-    "mdic-nbs"
+    "nbs-anexo-i-2.0",
+    "rfb-scs-2000-2018-anexo-i"
    ],
-   "note": "NBS table file not linked from the MDIC page."
+   "note": "NBS 2.0 Anexo I: 915 leaf codes that both copies (MDIC and Receita) agree on; 7 disputed codes left out (DEC-126, DEC-127)."
   },
   {
    "id": "nbs.get",
@@ -3118,13 +3133,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
-    "mdic-nbs"
+    "nbs-anexo-i-2.0",
+    "rfb-scs-2000-2018-anexo-i"
    ],
-   "note": "NBS table file not linked from the MDIC page."
+   "note": "NBS 2.0 Anexo I: 915 leaf codes that both copies (MDIC and Receita) agree on; 7 disputed codes left out (DEC-126, DEC-127)."
   },
   {
    "id": "nbs.isValid",
@@ -3137,13 +3153,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
-    "mdic-nbs"
+    "nbs-anexo-i-2.0",
+    "rfb-scs-2000-2018-anexo-i"
    ],
-   "note": "NBS table file not linked from the MDIC page."
+   "note": "NBS 2.0 Anexo I: 915 leaf codes that both copies (MDIC and Receita) agree on; 7 disputed codes left out (DEC-126, DEC-127)."
   },
   {
    "id": "nbs.parse",
@@ -3156,13 +3173,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
-    "mdic-nbs"
+    "nbs-anexo-i-2.0",
+    "rfb-scs-2000-2018-anexo-i"
    ],
-   "note": "NBS table file not linked from the MDIC page."
+   "note": "NBS 2.0 Anexo I: 915 leaf codes that both copies (MDIC and Receita) agree on; 7 disputed codes left out (DEC-126, DEC-127)."
   },
   {
    "id": "ncm.format",
@@ -3175,13 +3193,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "siscomex-ncm"
    ],
-   "note": "Siscomex JSON (Gecex 948/2026)."
+   "note": "Siscomex file (Resolução Gecex 948/2026), 10,516 items NNNN.NN.NN read 2026-12-20 (DEC-125)."
   },
   {
    "id": "ncm.isValid",
@@ -3194,13 +3212,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "siscomex-ncm"
    ],
-   "note": "Siscomex JSON (Gecex 948/2026)."
+   "note": "Siscomex file (Resolução Gecex 948/2026), 10,516 items NNNN.NN.NN read 2026-12-20 (DEC-125)."
   },
   {
    "id": "ncm.parse",
@@ -3213,13 +3231,13 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "siscomex-ncm"
    ],
-   "note": "Siscomex JSON (Gecex 948/2026)."
+   "note": "Siscomex file (Resolução Gecex 948/2026), 10,516 items NNNN.NN.NN read 2026-12-20 (DEC-125)."
   },
   {
    "id": "serviceItem.get",
@@ -3232,14 +3250,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "lc-116-2003",
     "lc-214-2025"
    ],
-   "note": "LC 116 list; LC 214/2025 may change it."
+   "note": "LC 116/2003 lista anexa, 205 distinct subitems (213 rows; 8 printed twice). LC 157/2016 wording where printed. LC 214/2025 does not change the list (DEC-130, DEC-131)."
   },
   {
    "id": "serviceItem.isValid",
@@ -3252,14 +3270,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "official",
+   "sourceStatus": "read",
    "sources": [
     "lc-116-2003",
     "lc-214-2025"
    ],
-   "note": "LC 116 list; LC 214/2025 may change it."
+   "note": "LC 116/2003 lista anexa, 205 distinct subitems (213 rows; 8 printed twice). LC 157/2016 wording where printed. LC 214/2025 does not change the list (DEC-130, DEC-131)."
   },
   {
    "id": "areaCode.getByMunicipalityCode",
@@ -4766,14 +4784,17 @@
    "id": "data.fiscal",
    "table": "NCM, NBS, CEST, CFOP, CST, CSOSN, cClassTrib, CST IBS/CBS, service items",
    "sources": [
-    "siscomex-ncm",
-    "mdic-nbs",
-    "conv-icms-142-2018",
     "confaz-cvsn-1970",
-    "svrs-cclasstrib",
-    "lc-116-2003"
+    "conv-icms-142-2018",
+    "lc-116-2003",
+    "mdic-nbs",
+    "nbs-anexo-i-2.0",
+    "portaria-me-413-2019",
+    "rfb-scs-2000-2018-anexo-i",
+    "siscomex-ncm",
+    "svrs-cclasstrib"
    ],
-   "licence": "Public acts",
+   "licence": "Public acts (NCM Resolução Gecex 948/2026 file; NBS Anexo I of Portaria Conjunta RFB/SCS 2.000/2018, a legal act under Lei 9.610/1998 art. 8 IV; LC 116/2003; CONFAZ conventions). SVRS portal: no licence stated. MDIC site footer: CC BY-ND 3.0 for the site content",
    "usedBy": [
     "ncm.*",
     "nbs.*",
@@ -4793,23 +4814,32 @@
   },
   {
    "id": "data.classifications",
-   "table": "CNAE, CBO, legal nature",
+   "table": "CNAE 2.3 subclasses (IBGE), legal nature (CONCLA TNJ 2021), CBO 2002 occupations (MTE)",
    "sources": [
+    "ibge-cnae-v23-livro",
     "ibge-cnae-api",
-    "mte-cbo",
-    "concla-natureza-juridica"
+    "concla-natureza-juridica",
+    "mte-cbo-lista",
+    "mte-cbo-ocupacao",
+    "mte-cbo"
    ],
-   "licence": "Public data",
+   "licence": "CONCLA TNJ 2021 and IBGE CNAE API: no licence stated in the archived copies. IBGE CNAE 2.3 book: no licence stated. MTE CBO: CC BY-ND 3.0 site footer, which covers the CSV on its face; the CBO table is held (DEC-121)",
    "usedBy": [
     "cnae.*",
     "cbo.*",
     "legalNature.*"
    ],
-   "partialHolds": [],
+   "partialHolds": [
+    {
+     "item": "CBO 2002 occupation table (cbo.get, cbo.isValid)",
+     "decision": "DEC-121",
+     "behaviour": "cbo.get and cbo.isValid raise unsupported until the licence is settled; cbo.parse and cbo.format are not table lookups"
+    }
+   ],
    "status": "ship",
    "hold": null,
-   "doc": "pending",
-   "provenance": "unverified"
+   "doc": "uncontracted",
+   "provenance": "official"
   },
   {
    "id": "data.cid10",

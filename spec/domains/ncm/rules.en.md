@@ -1,0 +1,70 @@
+# NCM items (`ncm`)
+
+> Catalog (generated, do not edit): family `tax-and-classification-tables` · `ncm.format` (official, read, no contract yet), `ncm.isValid` (official, read, no contract yet), `ncm.parse` (official, read, no contract yet)
+
+> This PT-BR text is the normative one (C-DOC-1). It must carry the same rule ids as `rules.pt-br.md`. This English text is a translation.
+
+## What it is
+
+The NCM (Nomenclatura Comum do Mercosul) classifies goods for trade. Its eight-digit item is printed `NNNN.NN.NN`, for example `0101.21.00`. The Siscomex file archived on 2026-12-20 has 10,516 items, all current on that date. The file also has chapter, heading and subheading rows, which are not items. For `0101.21` the file has no row: its heading is `0101.2` (`- Cavalos:`).
+
+## Sources
+
+| Id | Source | Tier | Locator | Status | Notes |
+|---|---|---|---|---|---|
+| `siscomex-ncm` | Siscomex, NCM file (JSON download), Resolução Gecex 948/2026 | 1 | `Nomenclaturas[].Codigo`, ten characters (NNNN.NN.NN) | read | Read 2026-12-20. Header "Vigente em 20/12/2026". Every record has Data_Fim 31/12/9999 |
+
+Data: licence not stated in the file (DEC-133). Version: Resolução Gecex 948/2026, as the file names it. dataVersion: 2026-12-20, the date the file says it is current (DEC-132).
+
+What the sources do not settle: the `Ex` tariff extensions, which the file does not carry (DEC-125); the text of Resolução Gecex 948/2026 itself, which is not read here.
+
+## Functions
+
+| Spec id | Kind | Signature (canonical) | Options | Errors |
+|---|---|---|---|---|
+| `ncm.format` | format | `(value: string) -> string` | none | `invalid_input` |
+| `ncm.parse` | parse | `(value: string) -> string` | none | `invalid_input` |
+| `ncm.isValid` | predicate | `(value: string) -> bool` | none | none (returns `false`) |
+
+## Normalisation
+
+- C-NORM-1, C-NORM-2, C-NORM-4 and C-NORM-7 apply.
+- Separators (C-NORM-3): the dot, at any position, and the ASCII space (DEC-11, DEC-125).
+- Canonical form (C-NORM-6): eight ASCII digits, for example `01012100`.
+- Display mask (`format`): `NNNN.NN.NN`, as the Siscomex file prints it.
+
+## Rules
+
+| Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
+|---|---|---|---|---|---|
+| `ncm.R1` | An NCM item has eight digits. The Siscomex file prints it as NNNN.NN.NN, ten characters with two dots | format, parse, isValid | `siscomex-ncm`, `Codigo` | official | read |
+| `ncm.R2` | A code is valid when it is one of the 10,516 items of the file. Chapters, headings and subheadings are not items. The file has the heading `0101.2`, and has no row `0101.21` | isValid | `siscomex-ncm`, `Codigo` | official | read |
+| `ncm.R3` | `format` returns the mask of R1. `parse` returns the eight digits. Dots and spaces are removed at any position (DEC-125) | format, parse | DEC-125, C-NORM-3 | convention | n/a |
+
+## Edge cases
+
+- `"0101.21.00"`: valid. `format` and `parse` give `0101.21.00` and `01012100`.
+- `"01012100"`: valid. No dot is needed.
+- `"0101 21 00"`: valid. The space is a separator (C-NORM-3).
+- `"0101.21"` (six digits; the file has no such row, only `0101.2`): `isValid` is `false`. `parse` raises `invalid_input` (R1).
+- `"0101.21.001"` and `"0101.21.0"`: `isValid` is `false`. Not items.
+- `"0101.21.00 Ex 01"`: `isValid` is `false`. The `Ex` extensions are not in the file (DEC-125).
+- `""`: `format` and `parse` raise `invalid_input`.
+- Letters or full-width digits: invalid.
+
+## Examples
+
+| Input | Function | Result | Rules | Case source kind | Source |
+|---|---|---|---|---|---|
+| `0101.21.00` | isValid | true | R1, R2 | official | `siscomex-ncm`, record `0101.21.00` (its description: "-- Reprodutores de raça pura") |
+| `0101.2` | isValid | false | R2 | derived | heading row of the file (`- Cavalos:`), not an item |
+| `0101.21` | isValid | false | R2 | derived | not a row of the file, nor an item |
+| `01012100` | format | `0101.21.00` | R1, R3 | derived | canonical form to mask |
+| `0101 21 00` | parse | `01012100` | R3 | derived | space is a separator |
+
+## Open points
+
+1. **Ex extensions.** The file has none. Out of scope until the Nomenclatura's Ex list is read (DEC-125).
+2. **Act.** Resolução Gecex 948/2026 is named by the file but not read.
+3. **Snapshot.** The rules describe the file as it was on 2026-12-20. Later changes are not checked.
+4. **Licence.** The file states none (DEC-133).

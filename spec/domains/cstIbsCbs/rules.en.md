@@ -1,0 +1,69 @@
+# CST IBS/CBS codes (`cstIbsCbs`)
+
+> Catalog (generated, do not edit): family `tax-and-classification-tables` · `cstIbsCbs.get` (consensus, read, no contract yet), `cstIbsCbs.isValid` (consensus, read, no contract yet)
+
+> This PT-BR text is the normative one (C-DOC-1). It must carry the same rule ids as `rules.pt-br.md`. This English text is a translation.
+
+## What it is
+
+The CST IBS/CBS (Código de Situação Tributária) is a three-digit code for the tax situation of an operation under IBS and CBS. The SVRS portal lists 18 codes. Every cClassTrib code (see `classTrib`) begins with one of them.
+
+## Sources
+
+| Id | Source | Tier | Locator | Status | Notes |
+|---|---|---|---|---|---|
+| `svrs-cclasstrib` | SVRS portal, Classificação Tributária (CST list) | 2 | the CST list (18 codes) | read | Portal page snapshot, 2026-12-20. The page gives no version and no licence |
+| `svrs-informe-tecnico` | Informe Técnico 2025.002 v1.71 (October 2026), third-party copy | 1 | the text, sections 02 and 03 | read | Read 2026-12-22 (see `classTrib`). The text has no CST code list |
+| `lc-214-2025` | LC 214/2025 | 1 | the text on the IBS and CBS regime | read | Names the regime, not the codes |
+
+Data: licence not stated on the page (DEC-133). Version: not stated on the page (see `classTrib`). dataVersion: 2026-12-20, the snapshot date (DEC-132).
+
+What the sources do not settle: the CST code list in the Informe's spreadsheet, which is not archived (see `classTrib`). Until it is read, the label is `consensus` (DEC-128).
+
+## Functions
+
+| Spec id | Kind | Signature (canonical) | Options | Errors |
+|---|---|---|---|---|
+| `cstIbsCbs.get` | lookup | `(value: string) -> record or none` | none | none (C-NULL-1) |
+| `cstIbsCbs.isValid` | predicate | `(value: string) -> bool` | none | none (returns `false`) |
+
+A record is `{code, description}`: the three-digit code and its description as printed.
+
+## Normalisation
+
+- C-NORM-1, C-NORM-2, C-NORM-4 and C-NORM-7 apply.
+- Separators (C-NORM-3): none. Leading and trailing spaces are trimmed.
+- Canonical form: three ASCII digits, for example `000`.
+- Display mask: none. There is no `format`.
+
+## Rules
+
+| Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
+|---|---|---|---|---|---|
+| `cstIbsCbs.R1` | A CST IBS/CBS code has three digits | get, isValid | `svrs-cclasstrib`, CST list | consensus | read |
+| `cstIbsCbs.R2` | A code is valid when it is one of the 18 codes on the page: 000, 010, 011, 200, 220, 221, 222, 400, 410, 510, 515, 550, 620, 800, 810, 811, 820, 830 | isValid | `svrs-cclasstrib`, CST list | consensus | read |
+| `cstIbsCbs.R3` | `get` returns the code and the description as printed on the page, for example `410 - Imunidade e não incidência` | get | `svrs-cclasstrib`, CST list | convention | n/a |
+
+## Edge cases
+
+- `""`: `isValid` is `false`. `get` gives none (C-NULL-1).
+- `"000"`: valid. Description `Tributação integral`.
+- `"001"` and `"0000"`: `isValid` is `false`.
+- `"00"`: `isValid` is `false`. `get` gives none.
+- `" 410 "`: valid after trim.
+- `"41O"` (letter O for zero): `isValid` is `false`.
+
+## Examples
+
+| Input | Function | Result | Rules | Case source kind | Source |
+|---|---|---|---|---|---|
+| `830` | isValid | true | R1, R2 | consensus | `svrs-cclasstrib`, CST list |
+| `550` | get | description `Suspensão` | R1, R3 | consensus | `svrs-cclasstrib`, CST list |
+| `001` | isValid | false | R2 | derived | not on the page |
+
+## Open points
+
+1. **Spreadsheet.** The CST list is in the Informe's spreadsheet, which is not archived. Without it the label cannot be `official` (DEC-128).
+2. **Snapshot.** The list is a snapshot of 2026-12-20. Later changes are not checked.
+3. **Completeness.** The page's list may differ from the Informe. Only the Informe settles completeness.
+4. **Regime.** LC 214/2025 names the regime, not the codes.
