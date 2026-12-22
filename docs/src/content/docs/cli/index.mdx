@@ -13,8 +13,8 @@ Hoje só funcionam o Nix e o `cargo install --git`. Os outros canais passam a fu
 
 | Sistema | Comando | Funciona |
 |---|---|---|
-| Linux, macOS | `curl -fsSL https://github.com/brasil-interface/brasil-interface/releases/latest/download/install.sh \| sh` | após a 1.0.0 |
-| Windows | `irm https://github.com/brasil-interface/brasil-interface/releases/latest/download/install.ps1 \| iex` | após a 1.0.0 |
+| Linux, macOS | `curl -fsSL https://raw.githubusercontent.com/brasil-interface/brasil-interface/main/release/cli/install.sh \| sh` | após a 1.0.0 |
+| Windows | `irm https://raw.githubusercontent.com/brasil-interface/brasil-interface/main/release/cli/install.ps1 \| iex` | após a 1.0.0 |
 | macOS, Linux | `brew install brasil-interface/tap/brasili` | após a 1.0.0 |
 | qualquer um com Node 18+ | `npm install -g @brasil-interface/brasili` | após a 1.0.0 |
 | Windows | `winget install BrasilInterface.Brasili` | após a 1.0.0 e a aprovação no winget-pkgs |
@@ -27,11 +27,11 @@ Hoje só funcionam o Nix e o `cargo install --git`. Os outros canais passam a fu
 Os scripts instalam sem `sudo`, em `~/.local/bin` (Linux e macOS) ou `%LOCALAPPDATA%\Programs\brasili` (Windows), e só instalam se o arquivo bater com o `SHA256SUMS` da versão. Para outra pasta, use `BRASILI_INSTALL_DIR`. Para fixar uma versão:
 
 ```sh
-curl -fsSL https://github.com/brasil-interface/brasil-interface/releases/latest/download/install.sh | sh -s -- 1.0.0
+curl -fsSL https://raw.githubusercontent.com/brasil-interface/brasil-interface/main/release/cli/install.sh | sh -s -- 1.0.0
 ```
 
 ```powershell
-$env:BRASILI_VERSION = '1.0.0'; irm https://github.com/brasil-interface/brasil-interface/releases/latest/download/install.ps1 | iex
+$env:BRASILI_VERSION = '1.0.0'; irm https://raw.githubusercontent.com/brasil-interface/brasil-interface/main/release/cli/install.ps1 | iex
 ```
 
 Os binários para Linux (x86_64 e arm64) são estáticos e rodam em qualquer distribuição. Os `.deb` e `.rpm`, para amd64 e arm64, estão na [página de versões](https://github.com/brasil-interface/brasil-interface/releases). Para conferir que um arquivo saiu do nosso CI:

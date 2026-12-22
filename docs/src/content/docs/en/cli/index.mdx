@@ -13,8 +13,8 @@ Today only Nix and `cargo install --git` work. The other channels start working 
 
 | System | Command | Works |
 |---|---|---|
-| Linux, macOS | `curl -fsSL https://github.com/brasil-interface/brasil-interface/releases/latest/download/install.sh \| sh` | after 1.0.0 |
-| Windows | `irm https://github.com/brasil-interface/brasil-interface/releases/latest/download/install.ps1 \| iex` | after 1.0.0 |
+| Linux, macOS | `curl -fsSL https://raw.githubusercontent.com/brasil-interface/brasil-interface/main/release/cli/install.sh \| sh` | after 1.0.0 |
+| Windows | `irm https://raw.githubusercontent.com/brasil-interface/brasil-interface/main/release/cli/install.ps1 \| iex` | after 1.0.0 |
 | macOS, Linux | `brew install brasil-interface/tap/brasili` | after 1.0.0 |
 | any with Node 18+ | `npm install -g @brasil-interface/brasili` | after 1.0.0 |
 | Windows | `winget install BrasilInterface.Brasili` | after 1.0.0 and approval in winget-pkgs |
@@ -27,11 +27,11 @@ Today only Nix and `cargo install --git` work. The other channels start working 
 The scripts install without `sudo`, to `~/.local/bin` (Linux and macOS) or `%LOCALAPPDATA%\Programs\brasili` (Windows), and only if the file matches the version's `SHA256SUMS`. Set `BRASILI_INSTALL_DIR` for another folder. To pin a version:
 
 ```sh
-curl -fsSL https://github.com/brasil-interface/brasil-interface/releases/latest/download/install.sh | sh -s -- 1.0.0
+curl -fsSL https://raw.githubusercontent.com/brasil-interface/brasil-interface/main/release/cli/install.sh | sh -s -- 1.0.0
 ```
 
 ```powershell
-$env:BRASILI_VERSION = '1.0.0'; irm https://github.com/brasil-interface/brasil-interface/releases/latest/download/install.ps1 | iex
+$env:BRASILI_VERSION = '1.0.0'; irm https://raw.githubusercontent.com/brasil-interface/brasil-interface/main/release/cli/install.ps1 | iex
 ```
 
 The Linux binaries (x86_64 and arm64) are static and run on any distribution. The `.deb` and `.rpm` files, for amd64 and arm64, are on the [releases page](https://github.com/brasil-interface/brasil-interface/releases). To check that a file came from our CI:

@@ -160,6 +160,7 @@ jobs:
     env:
       VERSION: ${{ needs.package.outputs.version }}
       BRASILI_DOWNLOAD_URL: http://127.0.0.1:8765
+      BRASILI_RELEASES_API: http://127.0.0.1:8765/releases.json
     steps:
       - if: runner.os == 'Linux'
         uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
@@ -172,20 +173,22 @@ jobs:
         with:
           name: cli-dist
           path: dist
-      # The same paths as GitHub: latest/download/<file> and download/rust-cli-v<version>/<file>.
+      # The same paths as GitHub: download/rust-cli-v<version>/<file>. The fake release list puts a newer
+      # non-CLI release and a CLI pre-release first; the scripts must skip both.
       - name: Serve the release on localhost
         run: |
-          mkdir -p srv/latest srv/download
-          cp -R dist/release srv/latest/download
+          mkdir -p srv/download
           cp -R dist/release "srv/download/rust-cli-v$VERSION"
+          printf '[{"tag_name":"data-v9.0.0"},{"tag_name":"rust-cli-v9.0.0-rc.1"},{"tag_name":"rust-cli-v%s"}]' \
+            "$VERSION" > srv/releases.json
           py=$(command -v python3 || command -v python)
           "$py" -m http.server 8765 --bind 127.0.0.1 --directory srv > server.log 2>&1 &
-          for _ in $(seq 20); do curl -fsS -o /dev/null "$BRASILI_DOWNLOAD_URL/latest/download/SHA256SUMS" && exit 0; sleep 1; done
+          for _ in $(seq 20); do curl -fsS -o /dev/null "$BRASILI_RELEASES_API" && exit 0; sleep 1; done
           exit 1
       - name: install.sh, latest and pinned
         if: runner.os != 'Windows'
         run: |
-          curl -fsSL "$BRASILI_DOWNLOAD_URL/latest/download/install.sh" | BRASILI_INSTALL_DIR="$RUNNER_TEMP/latest" sh
+          curl -fsSL "$BRASILI_DOWNLOAD_URL/download/rust-cli-v$VERSION/install.sh" | BRASILI_INSTALL_DIR="$RUNNER_TEMP/latest" sh
           test "$("$RUNNER_TEMP/latest/brasili" cpf is-valid 529.982.247-25)" = true
           BRASILI_INSTALL_DIR="$RUNNER_TEMP/pinned" sh dist/release/install.sh "$VERSION"
           test "$("$RUNNER_TEMP/pinned/brasili" cpf is-valid 529.982.247-25)" = true
@@ -194,7 +197,9 @@ jobs:
         shell: pwsh
         run: |
           $env:BRASILI_INSTALL_DIR = "$env:RUNNER_TEMP\latest"
-          irm "$env:BRASILI_DOWNLOAD_URL/latest/download/install.ps1" | iex
+          $before = "$ProgressPreference"
+          irm "$env:BRASILI_DOWNLOAD_URL/download/rust-cli-v$env:VERSION/install.ps1" | iex
+          if ("$ProgressPreference" -ne $before) { throw 'install.ps1 changed the caller preferences' }
           if ((& "$env:RUNNER_TEMP\latest\brasili.exe" cpf is-valid 529.982.247-25) -ne 'true') { exit 1 }
           $env:BRASILI_INSTALL_DIR = "$env:RUNNER_TEMP\pinned"
           $env:BRASILI_VERSION = $env:VERSION
@@ -229,7 +234,7 @@ jobs:
           HOMEBREW_NO_ANALYTICS: "1"
         run: |
           python3 -I scripts/cli_dist.py --version "$VERSION" --dist dist/release --out "$RUNNER_TEMP/gen" \
-            --base-url "$BRASILI_DOWNLOAD_URL/latest/download"
+            --base-url "$BRASILI_DOWNLOAD_URL/download/rust-cli-v$VERSION"
           brew tap-new --no-git local/test
           cp "$RUNNER_TEMP/gen/brew/brasili.rb" "$(brew --repository)/Library/Taps/local/homebrew-test/Formula/"
           brew install local/test/brasili
