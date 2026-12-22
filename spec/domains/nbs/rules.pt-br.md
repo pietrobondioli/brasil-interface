@@ -13,13 +13,14 @@ A NBS (Nomenclatura Brasileira de Serviços, Intangíveis e Outras Operações q
 | Id | Fonte | Tier | Localização | Status | Notas |
 |---|---|---|---|---|---|
 | `nbs-anexo-i-2.0` | Cópia do MDIC do Anexo I, NBS 2.0 | 1 | p. 5: como se forma um código (itens a a f); as linhas de código | read | Lida em 2026-12-22 (68 páginas; texto por pdftotext). Os rodapés das páginas citam a Portaria Conjunta RFB/SCS 1.429/2018 |
-| `rfb-scs-2000-2018` | Portaria Conjunta RFB/SCS 2.000, 18/12/2018 | 1 | o ato inteiro | cited | Não lido: o site de normas da Receita respondeu HTTP 403. A cópia do anexo é `nbs-anexo-i-2.0` |
+| `rfb-scs-2000-2018` | Portaria Conjunta RFB/SCS 2.000, 18/12/2018 | 1 | arts. 1 e 2 | read | Lida na página de normas da Receita (impressão em `rfb-scs-2000-2018`). Art. 1: os Anexos I e II substituem os da Portaria 1.429/2018, que aprovou a 2.0. O texto do DOU não foi lido |
+| `rfb-scs-2000-2018-anexo-i` | Anexo I da 2.000/2018, cópia da Receita | 1 | os códigos | read | Lida em 2026-12-22 (920 códigos; texto por pdftotext). Difere de `nbs-anexo-i-2.0` em 2 códigos e 4 títulos (ponto em aberto 1) |
 | `mdic-nbs` | Página da NBS no MDIC | 1 | o texto "Versão 2.0"; o rodapé | read | Diz que a 2.0 é a versão atual. O painel de códigos é um relatório Power BI, não lido |
 | `lc-214-2025` | LC 214/2025 | 1 | o texto que cita o ato da NBS | read | Cita "Portaria Conjunta RFB/SECEX nº 2.000, de 18 de dezembro de 2018". Seus anexos imprimem 84 códigos NBS, todos presentes no Anexo I |
 
 Dados: o rodapé do MDIC indica CC BY-ND 3.0 para o site. O anexo é ato legal, e nenhuma licença é afirmada para ele (DEC-133). Versão: NBS 2.0 (DEC-126). dataVersion: 2018-12-18, a data do ato (DEC-132). A data de publicação não foi lida.
 
-O que as fontes não resolvem: o texto no DOU da Portaria 2.000/2018 e se a cópia do anexo é o texto que ela pôs em vigor (os rodapés citam 1.429); o nome do ato (a LC 214 escreve SECEX, o MDIC escreve SCS); a NEBS (Anexo II), que está fora do escopo (DEC-126).
+O que as fontes não resolvem: qual das duas cópias do Anexo I vale (ponto em aberto 1); o texto do DOU da Portaria 2.000/2018; a NEBS (Anexo II), que está fora do escopo (DEC-126).
 
 ## Funções
 
@@ -70,7 +71,7 @@ Um registro é `{code, title}`: o código canônico de nove dígitos e o título
 
 ## Pontos em aberto
 
-1. **Ato.** O texto no DOU da Portaria 2.000/2018 não foi lido. Os rodapés do anexo citam 1.429. Confirmar que o Anexo I é o texto que a 2.000 pôs em vigor, e tentar a etapa de navegador para o site da Receita (DEC-126).
-2. **Nome.** A LC 214 escreve "RFB/SECEX" e o MDIC escreve "RFB / SCS". O texto do próprio ato resolve.
+1. **Qual Anexo I vale.** Há duas cópias oficiais. A da Receita é a que a página do ato oferece (`rfb-scs-2000-2018-anexo-i`). A do MDIC é `nbs-anexo-i-2.0`. Os dois têm 920 códigos, mas diferem em 2 códigos: `1.0402.11.10` e `1.0402.11.90` na Receita, `1.0402.11.11` e `1.0402.11.19` no MDIC. Diferem também em 4 títulos: `1.0402.11.x` (todos), `1.0501.24.22` (ferroviário ou rodoviário), `1.0505.10.00` (operador ou motorista), `1.1404.49.00` ("de análise e de exames" ou "análise e exames"). Os rodapés dos dois citam 1.429, e o ato diz que a 2.000 substitui os anexos da 1.429. A data de publicação de cada cópia não foi lida. Os exemplos desta doc não usam os códigos em conflito. A escolha depende de decisão de Pietro ou da cópia do DOU.
+2. **Nome.** A LC 214 escreve "RFB/SECEX". O texto do ato escreve "RFB / SCS".
 3. **Escopo.** A NEBS (Anexo II) e o painel Power BI estão fora do escopo.
 4. **Notas.** As notas de seção e de capítulo condicionam a classificação, não a validade. As funções não classificam, então não são usadas aqui.

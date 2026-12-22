@@ -763,7 +763,7 @@
    "tier": 1,
    "status": "read",
    "url": "https://www.gov.br/mdic/pt-br/images/REPOSITORIO/scs/decos/NBS/Anexoa_Ia_NBSa_2.0.pdf",
-   "note": "Anexo I of NBS 2.0, fetched 2026-12-22 (68 pages, 920 leaf codes, text by pdftotext). Its page footers cite Portaria Conjunta RFB/SCS 1.429/2018. MDIC publishes it as the 2.0 annex; not yet checked against the DOU text of Portaria 2.000/2018."
+   "note": "Anexo I of NBS 2.0 from the MDIC repository, fetched 2026-12-22 (68 pages, 920 leaf codes, text by pdftotext). Its page footers cite Portaria Conjunta RFB/SCS 1.429/2018. Differs from the Receita copy (rfb-scs-2000-2018-anexo-i) in two codes and four titles; not checked against the DOU text of Portaria 2.000/2018."
   },
   {
    "id": "nfe-nt-2025-002",
@@ -959,9 +959,18 @@
    "title": "Portaria Conjunta RFB/SCS nº 2.000, de 18/12/2018 (NBS 2.0)",
    "issuer": "RFB/SCS",
    "tier": 1,
-   "status": "cited",
+   "status": "read",
    "url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/97484",
-   "note": "Full text not read. The Receita norms site answered HTTP 403 to curl on 2026-12-22. The Anexo I copy is nbs-anexo-i-2.0. LC 214 cites it as \"RFB/SECEX\"; MDIC cites \"RFB / SCS\"."
+   "note": "Act text read (Art. 1 and 2 and the annex list) in the Orca browser on the Receita norms page, 2026-12-22. Art. 1: Annexes I and II replace the annexes of Portaria Conjunta RFB/SCS 1.429/2018, which approved NBS 2.0. LC 214 cites it as \"RFB/SECEX\"; MDIC cites \"RFB / SCS\". The DOU text is not read. Archived page print: rfb-scs-2000-2018."
+  },
+  {
+   "id": "rfb-scs-2000-2018-anexo-i",
+   "title": "Anexo I da Portaria Conjunta RFB/SCS nº 2.000, de 18/12/2018 (NBS 2.0, copy from the Receita site)",
+   "issuer": "RFB/SCS",
+   "tier": 1,
+   "status": "read",
+   "url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/97484",
+   "note": "Anexo I.pdf from the act page, 2026-12-22 (Word 2013 file; 920 leaf codes). Its footers cite Portaria Conjunta RFB/SCS 1.429/2018. Not the DOU text. Differs from nbs-anexo-i-2.0: codes 1.0402.11.10 and .90 here (.11 and .19 in the MDIC copy), and titles of 1.0402.11.x, 1.0501.24.22, 1.0505.10.00 and 1.1404.49.00. Which copy is in force is not settled."
   },
   {
    "id": "serpro-cno",

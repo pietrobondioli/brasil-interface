@@ -13,13 +13,14 @@ The NBS (Nomenclatura Brasileira de Serviços, Intangíveis e Outras Operações
 | Id | Source | Tier | Locator | Status | Notes |
 |---|---|---|---|---|---|
 | `nbs-anexo-i-2.0` | MDIC copy of Anexo I, NBS 2.0 | 1 | p. 5: how a code is formed (items a to f); the code rows | read | Read 2026-12-22 (68 pages; text by pdftotext). The page footers cite Portaria Conjunta RFB/SCS 1.429/2018 |
-| `rfb-scs-2000-2018` | Portaria Conjunta RFB/SCS 2.000, 18/12/2018 | 1 | the whole act | cited | Not read: the Receita norms site answered HTTP 403. The annex copy is `nbs-anexo-i-2.0` |
+| `rfb-scs-2000-2018` | Portaria Conjunta RFB/SCS 2.000, 18/12/2018 | 1 | arts. 1 and 2 | read | Read on the Receita norms page (print `rfb-scs-2000-2018`). Art. 1: Annexes I and II replace those of Portaria 1.429/2018, which approved 2.0. The DOU text is not read |
+| `rfb-scs-2000-2018-anexo-i` | Anexo I of 2.000/2018, Receita copy | 1 | the codes | read | Read 2026-12-22 (920 codes; text by pdftotext). Differs from `nbs-anexo-i-2.0` in 2 codes and 4 titles (open point 1) |
 | `mdic-nbs` | MDIC NBS page | 1 | the "Versão 2.0" text; the footer | read | Names 2.0 as the current version. The code panel is a Power BI report, not read |
 | `lc-214-2025` | LC 214/2025 | 1 | the text citing the NBS act | read | Cites "Portaria Conjunta RFB/SECEX nº 2.000, de 18 de dezembro de 2018". Its annexes print 84 NBS codes, all present in Anexo I |
 
 Data: the MDIC footer gives CC BY-ND 3.0 for the site. The annex is a legal act and no licence is claimed for it (DEC-133). Version: NBS 2.0 (DEC-126). dataVersion: 2018-12-18, the date of the act (DEC-132). The publication date was not read.
 
-What the sources do not settle: the DOU text of Portaria 2.000/2018, and whether the annex copy is the text it put in force (the footers cite 1.429); the act's name (LC 214 writes SECEX, MDIC writes SCS); NEBS (Anexo II), which is out of scope (DEC-126).
+What the sources do not settle: which of the two Anexo I copies is in force (open point 1); the DOU text of Portaria 2.000/2018; NEBS (Anexo II), which is out of scope (DEC-126).
 
 ## Functions
 
@@ -70,7 +71,7 @@ A record is `{code, title}`: the nine-digit canonical code and the title as prin
 
 ## Open points
 
-1. **Act.** The DOU text of Portaria 2.000/2018 is not read. The annex footers cite 1.429. Confirm that Anexo I is the text 2.000 put in force, and try the browser step for the Receita site (DEC-126).
-2. **Name.** LC 214 writes "RFB/SECEX" and MDIC writes "RFB / SCS". The act's own text settles it.
+1. **Which Anexo I is in force.** There are two official copies. The Receita copy is the one the act's page offers (`rfb-scs-2000-2018-anexo-i`). The MDIC copy is `nbs-anexo-i-2.0`. Both have 920 codes, but they differ in 2 codes: `1.0402.11.10` and `1.0402.11.90` in the Receita copy, `1.0402.11.11` and `1.0402.11.19` in the MDIC copy. They also differ in 4 titles: `1.0402.11.x` (all), `1.0501.24.22` (ferroviário or rodoviário), `1.0505.10.00` (operador or motorista), `1.1404.49.00` ("de análise e de exames" or "análise e exames"). Both copies' footers cite 1.429, and the act says 2.000 replaces the annexes of 1.429. The publication date of each copy is not read. The examples in this doc do not use the conflicting codes. The choice needs Pietro's decision or the DOU copy.
+2. **Name.** LC 214 writes "RFB/SECEX". The act's text writes "RFB / SCS".
 3. **Scope.** NEBS (Anexo II) and the Power BI panel are out of scope.
 4. **Notes.** The section and chapter notes bind classification, not validity. The functions do not classify, so they are not used here.
