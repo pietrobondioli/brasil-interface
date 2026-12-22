@@ -19,21 +19,27 @@ def test_each_of_the_27_ufs_is_canonical_in_any_case(uf: str) -> None:
     assert uf_of("fn", uf.lower()) == uf
 
 
-def test_a_bad_uf_is_invalid_argument_naming_uf() -> None:
-    """A code outside the 27 is refused, naming the uf field and its function."""
+def test_a_bad_uf_is_invalid_argument_naming_uf_and_its_rule() -> None:
+    """A code outside the 27 is refused, naming the uf field, its function and rule C-NORM-9."""
     with pytest.raises(BrasilInterfaceApiError) as caught:
         uf_of("fn", "XX")
     error = caught.value
-    assert (error.kind, error.function, error.field) == (ApiErrorKind.INVALID_ARGUMENT, "fn", "uf")
+    assert (error.kind, error.function, error.field, error.rule) == (
+        ApiErrorKind.INVALID_ARGUMENT,
+        "fn",
+        "uf",
+        "C-NORM-9",
+    )
 
 
-def test_a_bad_code_is_invalid_argument_naming_code() -> None:
-    """A code that is not seven digits is refused, naming the code field and its function."""
+def test_a_bad_code_is_invalid_argument_naming_code_and_its_rule() -> None:
+    """A code that is not seven digits is refused, naming the code field, function and rule."""
     with pytest.raises(BrasilInterfaceApiError) as caught:
         code_of("fn", "12")
     error = caught.value
-    assert (error.kind, error.function, error.field) == (
+    assert (error.kind, error.function, error.field, error.rule) == (
         ApiErrorKind.INVALID_ARGUMENT,
         "fn",
         "code",
+        "ibge.R2",
     )

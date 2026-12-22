@@ -44,7 +44,7 @@ def test_unknown_option_is_invalid_argument() -> None:
     got = respond(b'{"fn": "ibge.listStates", "options": {"nope": 1}}')
     error = got["error"]
     assert isinstance(error, dict)
-    assert (error["kind"], error["field"]) == ("invalid_argument", "nope")
+    assert (error["kind"], error["field"], error["rule"]) == ("invalid_argument", "nope", "C-OPT-1")
 
 
 def test_options_that_are_not_an_object_are_invalid_argument() -> None:
@@ -52,10 +52,11 @@ def test_options_that_are_not_an_object_are_invalid_argument() -> None:
     got = respond(b'{"fn": "ibge.listStates", "options": "baseUrl"}')
     error = got["error"]
     assert isinstance(error, dict)
-    assert (error["kind"], error["function"], error["field"]) == (
+    assert (error["kind"], error["function"], error["field"], error["rule"]) == (
         "invalid_argument",
         "ibge.listStates",
         "options",
+        "C-OPT-1",
     )
 
 
@@ -65,6 +66,12 @@ def test_a_request_without_args_is_an_empty_list() -> None:
     error = got["error"]
     assert isinstance(error, dict)
     assert (error["kind"], error["field"]) == ("invalid_argument", "baseUrl")
+
+
+def test_a_missing_args_list_reads_as_empty_not_as_none() -> None:
+    """With no args, a function that needs one reads an empty list: IndexError, not TypeError."""
+    got = respond(b'{"fn": "ibge.listMunicipalities", "options": {"baseUrl": "https:host"}}')
+    assert "IndexError" in str(got["crash"])
 
 
 def test_a_crash_inside_the_call_is_crash() -> None:

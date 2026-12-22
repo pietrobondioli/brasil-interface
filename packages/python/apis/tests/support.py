@@ -1,6 +1,7 @@
 # Copyright 2023-2026 Pietro Bondioli
 """Types the fixtures and the tests share: one scripted reply, and what the server saw."""
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from brasil_interface_apis.http import Client
@@ -24,3 +25,6 @@ class Recorder:
 
     requests: list[tuple[str, str]] = field(default_factory=list[tuple[str, str]])
     accepts: list[str] = field(default_factory=list[str])
+
+
+Serve = Callable[[list[Answer]], tuple[str, Recorder]]  # the serve fixture: replies in, URL out

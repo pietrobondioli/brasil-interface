@@ -2,23 +2,28 @@
 """The client's HTTP: options, Retry-After forms, retries, redirects and the whole-reply timeout."""
 
 import calendar
+import contextlib
 import email.utils
 import socket
+import threading
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from http.client import HTTPConnection
 from typing import Any, Final
 
 import pytest
 
 from brasil_interface_apis import http
 from brasil_interface_apis.errors import ApiErrorKind, BrasilInterfaceApiError
-from brasil_interface_apis.http import Client, client_of, get
-from tests.support import Answer, Recorder
+from brasil_interface_apis.http import Client, client_of, get, get_json
+from tests.support import Answer, Serve
 
-Serve = Callable[[list[Answer]], tuple[str, Recorder]]
 SKEW: Final = 2  # seconds of clock drift the date test allows
 WAIT: Final = 30  # the Retry-After seconds the 429 test sends
 MAX_SECONDS: Final = 3  # a slow reply, with 3 tries at 0.2 s each, must give up well before this
+TRICKLE_BYTES: Final = 30  # the body of the trickle test, one byte at a time
+TRICKLE_GAP: Final = 0.1  # seconds between bytes: under the socket timeout, so the deadline cuts
+TRICKLE_LIMIT: Final = 0.9  # the timeout is 0.5 s; a deadline floored at 1 s would miss this
 
 
 @pytest.fixture
@@ -45,7 +50,16 @@ def failure(call: Callable[[], object]) -> BrasilInterfaceApiError:
 
 @pytest.mark.parametrize(
     ("header", "expected"),
-    [("30", 30), ("0", 0), ("soon", None), ("", None), (None, None), ("\n30", None), ("x7", None)],
+    [
+        ("30", 30),
+        ("0", 0),
+        ("soon", None),
+        ("", None),
+        (None, None),
+        ("\n30", None),
+        ("x7", None),
+        ("X7", None),
+    ],
 )
 def test_retry_after_seconds_and_garbage(header: str | None, expected: int | None) -> None:
     """Seconds are read as a whole number; anything else in neither form gives no wait."""
@@ -208,31 +222,101 @@ def test_a_retry_that_succeeds_returns_the_reply(serve: Serve) -> None:
 
 @pytest.mark.usefixtures("no_waits")
 def test_500_is_not_retried(serve: Serve) -> None:
-    """Only 502, 503 and 504 are retried."""
+    """Only 502, 503 and 504 are retried, and the failure carries its rule."""
     base, recorder = serve([Answer(500)])
-    assert failure(lambda: get(client(base), "/x")).kind is ApiErrorKind.UPSTREAM
+    err = failure(lambda: get(client(base), "/x"))
+    assert (err.kind, err.rule) == (ApiErrorKind.UPSTREAM, "C-ERR-2")
     assert len(recorder.requests) == 1
 
 
 def test_429_raises_rate_limited_with_its_wait(serve: Serve) -> None:
-    """A 429 is not retried, and carries the Retry-After seconds."""
+    """A 429 is not retried, and carries the Retry-After seconds and its rule."""
     base, recorder = serve([Answer(429, "", {"retry-after": str(WAIT)})])
     err = failure(lambda: get(client(base), "/x"))
-    assert err.kind is ApiErrorKind.RATE_LIMITED
-    assert err.retry_after == WAIT
+    assert (err.kind, err.rule, err.retry_after) == (ApiErrorKind.RATE_LIMITED, "C-ERR-2", WAIT)
     assert len(recorder.requests) == 1
 
 
-@pytest.mark.usefixtures("no_waits")
+def test_a_404_from_get_json_is_not_found(serve: Serve) -> None:
+    """A 404 is not_found for a JSON call, naming its function and rule."""
+    base, _ = serve([Answer(404, "{}")])
+    err = failure(lambda: get_json(client(base), "/x"))
+    assert (err.kind, err.function, err.rule) == (ApiErrorKind.NOT_FOUND, "test.fn", "C-ERR-2")
+
+
+@pytest.fixture
+def raw_server() -> Iterator[Callable[[Callable[[socket.socket], None]], int]]:
+    """Return a factory: a raw TCP server whose each connection goes to the given handler."""
+    listener = socket.create_server(("127.0.0.1", 0))
+    done = threading.Event()
+
+    def accept_all(handle: Callable[[socket.socket], None]) -> None:
+        """Hand each connection to the handler, after reading the request."""
+        while not done.is_set():
+            try:
+                conn, _ = listener.accept()
+            except OSError:
+                return
+            with conn, contextlib.suppress(OSError):
+                conn.recv(4096)
+                handle(conn)
+
+    def start(handle: Callable[[socket.socket], None]) -> int:
+        threading.Thread(target=accept_all, args=(handle,), daemon=True).start()
+        port: int = listener.getsockname()[1]
+        return port
+
+    yield start
+    done.set()
+    listener.close()
+
+
+def test_each_connection_is_closed_after_a_keep_alive_reply(
+    raw_server: Callable[[Callable[[socket.socket], None]], int],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A reply that keeps the connection open is closed by the client once it is read."""
+    closed: list[HTTPConnection] = []
+    close = HTTPConnection.close
+
+    def record(self: HTTPConnection) -> None:
+        """Note the close, then close for real."""
+        closed.append(self)
+        close(self)
+
+    monkeypatch.setattr(HTTPConnection, "close", record)
+    port = raw_server(lambda conn: conn.sendall(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n[]"))
+    get(client(f"http://127.0.0.1:{port}"), "/x")
+    assert len(closed) == 1
+
+
+def test_a_body_that_trickles_in_is_cut_off_at_the_timeout(
+    raw_server: Callable[[Callable[[socket.socket], None]], int],
+) -> None:
+    """The timeout covers the whole reply: a body still arriving at the deadline is a timeout."""
+
+    def trickle(conn: socket.socket) -> None:
+        """Send the body one byte at a time, each within the socket timeout."""
+        conn.sendall(f"HTTP/1.1 200 OK\r\nContent-Length: {TRICKLE_BYTES}\r\n\r\n".encode())
+        for _ in range(TRICKLE_BYTES):
+            time.sleep(TRICKLE_GAP)
+            conn.sendall(b"x")
+
+    port = raw_server(trickle)
+    started = time.monotonic()
+    err = failure(lambda: get(client(f"http://127.0.0.1:{port}", 0.5), "/x", len(http.WAITS)))
+    assert err.kind is ApiErrorKind.TIMEOUT
+    assert time.monotonic() - started < TRICKLE_LIMIT
+
+
 def test_a_closed_port_is_a_network_error() -> None:
-    """Nothing listening is a network error, after the retries."""
+    """Nothing listening is a network error, after the retries, with its rule."""
     probe = socket.socket()
     probe.bind(("127.0.0.1", 0))
     port = probe.getsockname()[1]
     probe.close()
-    assert failure(lambda: get(client(f"http://127.0.0.1:{port}"), "/x")).kind is (
-        ApiErrorKind.NETWORK
-    )
+    err = failure(lambda: get(client(f"http://127.0.0.1:{port}"), "/x", len(http.WAITS)))
+    assert (err.kind, err.rule) == (ApiErrorKind.NETWORK, "C-ERR-2")
 
 
 @pytest.mark.usefixtures("no_waits")

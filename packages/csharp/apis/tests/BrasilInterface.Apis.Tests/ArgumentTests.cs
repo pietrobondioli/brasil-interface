@@ -48,6 +48,7 @@ public class ArgumentTests
         using var script = new Script();
         BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BcbSgs.GetSeriesAsync(433, date, "2024-01-01", null, script.Http));
         Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
+        Assert.Equal("bcbSgs.R2", error.Rule);
         Assert.Empty(script.Uris);
     }
 

@@ -14,6 +14,9 @@ public class EdgeTests
     public void TheStandardErrorConstructorsAreInvalidInputWithNoFunction()
     {
         Assert.Equal(ApiErrorKind.InvalidInput, new BrasilInterfaceApiException().Kind);
+        Assert.Equal("", new BrasilInterfaceApiException().Function);
+        Assert.Null(new BrasilInterfaceApiException().Rule);
+        Assert.Equal("", new BrasilInterfaceApiException("bad").Function);
         Assert.Equal("bad", new BrasilInterfaceApiException("bad").Message);
         var inner = new IOException("cause");
         BrasilInterfaceApiException wrapped = new("bad", inner);
@@ -241,6 +244,29 @@ public class EdgeTests
 
         Assert.Empty(await Ibge.ListRegionsAsync(new ClientOptions { BaseUrl = new Uri($"http://127.0.0.1:{Port(listener)}/") }));
         Assert.True(await sawClose.ConfigureAwait(true));
+    }
+
+    [Theory]
+    [InlineData("ftp://h.test/")]
+    [InlineData("http://h.test/?q=1")]
+    [InlineData("http://h.test/#x")]
+    public async Task ABaseUrlThatIsNotPlainHttpIsRefusedBeforeAnyRequest(string root)
+    {
+        using var script = new Script();
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(
+            () => Ibge.ListRegionsAsync(new ClientOptions { BaseUrl = new Uri(root) }, script.Http));
+        Assert.Equal((ApiErrorKind.InvalidArgument, "baseUrl", "C-NET-2"), (error.Kind, error.Field, error.Rule));
+        Assert.Empty(script.Uris);
+    }
+
+    [Fact]
+    public async Task AUserAgentThatIsNotPrintableAsciiIsRefused()
+    {
+        using var script = new Script();
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(
+            () => Ibge.ListRegionsAsync(new ClientOptions { UserAgent = "tool\nx" }, script.Http));
+        Assert.Equal((ApiErrorKind.InvalidArgument, "userAgent", "C-NET-2"), (error.Kind, error.Field, error.Rule));
+        Assert.Empty(script.Uris);
     }
 
     private static int Port(TcpListener listener) => ((IPEndPoint)listener.LocalEndpoint).Port;

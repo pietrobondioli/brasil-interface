@@ -7,7 +7,7 @@ import pytest
 
 from brasil_interface_apis import bcb_sgs
 from brasil_interface_apis.errors import ApiErrorKind, BrasilInterfaceApiError
-from tests.support import Request
+from tests.support import Answer, Request, Serve
 
 
 def windows(requests: list[Request]) -> list[str]:
@@ -78,9 +78,35 @@ def test_a_start_after_the_end_is_invalid_argument_naming_start_date(
     with pytest.raises(BrasilInterfaceApiError) as caught:
         bcb_sgs.get_series(433, "2024-01-02", "2024-01-01")
     error = caught.value
-    assert (error.kind, error.function, error.field) == (
+    assert (error.kind, error.function, error.field, error.rule) == (
         ApiErrorKind.INVALID_ARGUMENT,
         "bcbSgs.getSeries",
         "startDate",
+        "bcbSgs.R2",
     )
     assert requests == []
+
+
+def test_a_date_that_is_not_iso_is_invalid_input_with_rule_r2(
+    offline: Callable[[str], list[Request]],
+) -> None:
+    """A date that is not YYYY-MM-DD is refused before any request, with rule bcbSgs.R2."""
+    requests = offline("[]")
+    with pytest.raises(BrasilInterfaceApiError) as caught:
+        bcb_sgs.get_series(433, "01/01/2024", "2024-01-01")
+    error = caught.value
+    assert (error.kind, error.function, error.rule) == (
+        ApiErrorKind.INVALID_INPUT,
+        "bcbSgs.getSeries",
+        "bcbSgs.R2",
+    )
+    assert requests == []
+
+
+def test_a_404_without_an_erro_object_is_not_found_with_rule_r7(serve: Serve) -> None:
+    """A 404 whose body has no `erro` object means the series is not found (bcbSgs.R7)."""
+    base, _ = serve([Answer(404, "{}")])
+    with pytest.raises(BrasilInterfaceApiError) as caught:
+        bcb_sgs.get_series(433, "2024-01-01", "2024-01-01", base_url=base)
+    error = caught.value
+    assert (error.kind, error.rule) == (ApiErrorKind.NOT_FOUND, "bcbSgs.R7")

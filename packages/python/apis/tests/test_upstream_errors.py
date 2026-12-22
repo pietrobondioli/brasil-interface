@@ -39,10 +39,22 @@ CASES = [
         id="region-without-id",
     ),
     pytest.param(
+        ibge.list_regions,
+        '[{"id":1,"nome":"Norte"}]',
+        "ibge.listRegions",
+        id="region-without-sigla",
+    ),
+    pytest.param(
         lambda: ibge.list_municipalities("SP"),
         '[{"id":1,"nome":"x"}]',
         "ibge.listMunicipalities",
         id="municipality-without-immediate-region",
+    ),
+    pytest.param(
+        lambda: ibge.list_municipalities("SP"),
+        '[{"id":1,"nome":"x","regiao-imediata":{}}]',
+        "ibge.listMunicipalities",
+        id="municipality-without-intermediate-region",
     ),
     pytest.param(
         lambda: ibge.list_municipalities("SP"),
@@ -114,8 +126,9 @@ def test_a_reply_of_the_wrong_shape_is_upstream_and_names_its_function(
     function: str,
     offline: Callable[[str], list[Request]],
 ) -> None:
-    """The error kind is upstream and its function is the spec id of the call that failed."""
+    """The error kind is upstream, its function is the spec id of the call, and its rule C-ERR-2."""
     offline(body)
     with pytest.raises(BrasilInterfaceApiError) as caught:
         call()
-    assert (caught.value.kind, caught.value.function) == (ApiErrorKind.UPSTREAM, function)
+    error = caught.value
+    assert (error.kind, error.function, error.rule) == (ApiErrorKind.UPSTREAM, function, "C-ERR-2")
