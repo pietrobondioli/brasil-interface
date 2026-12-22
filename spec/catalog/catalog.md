@@ -338,7 +338,7 @@ Provenance: consensus 122, convention 2, official 62, unverified 36.
 | `data.classifications` | CNAE 2.3 subclasses (IBGE), legal nature (CONCLA TNJ 2021) | ibge-cnae-v23-livro, ibge-cnae-api, concla-natureza-juridica | CONCLA TNJ 2021 and IBGE CNAE API: no licence stated in the archived copies. IBGE CNAE 2.3 book: no licence stated | cnae.*, legalNature.* | ship |
 | `data.cid10` | CID-10 | datasus-cid10 | DATASUS public data; CID-11 excluded (CC BY-ND, DEC-66) | cid10.* | ship |
 | `data.isbnRanges` | ISBN ranges | isbn-international | ISBN International terms (check) | isbn.* | ship (doc pending) |
-| `data.cbo` | CBO 2002 occupations (2,694 rows: code and title), unchanged | mte-cbo-ocupacao, mte-cbo-lista | CC BY-ND 3.0 (MTE site footer); owner decision DEC-121; credit and notice in NOTICE and spec/data/cbo.NOTICE.md. Every package that bundles spec/data/cbo.json must ship cbo.NOTICE.md with it; no check enforces this yet | cbo.get, cbo.isValid | ship |
+| `data.cbo` | CBO 2002 occupations (2,694 rows: code and title), unchanged | mte-cbo-ocupacao, mte-cbo-lista | CC BY-ND 3.0 (MTE site footer); owner decision DEC-121; credit and notice in NOTICE and spec/data/cbo.NOTICE.md. Every package that bundles spec/data/cbo.json must ship cbo.NOTICE.md with it; this is a done condition of the task that builds the CBO packages | cbo.get, cbo.isValid | ship |
 
 ## CLI commands
 

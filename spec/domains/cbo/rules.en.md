@@ -84,7 +84,7 @@ A record is `{code, title}`: the six-digit code and the title as printed.
 | `251205` | get | `{code: 251205, title: Economista}` | R3 | official | `mte-cbo-ocupacao`, row 251205 |
 | `010106` | isValid | `false` | R3 | derived | not a row of the table |
 
-Distribution: every package that bundles `spec/data/cbo.json` must ship `spec/data/cbo.NOTICE.md` and the NOTICE credit line with it (CC BY-ND 3.0, section 4(a) and 4(b)). No package bundles the table yet, and no check enforces this yet.
+Distribution: every package that bundles `spec/data/cbo.json` must ship `spec/data/cbo.NOTICE.md` and the NOTICE credit line with it (CC BY-ND 3.0, section 4(a) and 4(b)). Done condition of the task that builds the CBO packages: ship the credit file with the table and check that it is there. No package bundles the table yet.
 
 ## Open points
 

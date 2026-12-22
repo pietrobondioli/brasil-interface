@@ -84,7 +84,7 @@ Um registro é `{code, title}`: o código de seis dígitos e o título como impr
 | `251205` | get | `{code: 251205, title: Economista}` | R3 | official | `mte-cbo-ocupacao`, linha 251205 |
 | `010106` | isValid | `false` | R3 | derived | não é linha da tabela |
 
-Distribuição: todo pacote que inclua `spec/data/cbo.json` leva junto `spec/data/cbo.NOTICE.md` e a linha de crédito de NOTICE (CC BY-ND 3.0, seção 4(a) e 4(b)). Hoje nenhum pacote inclui a tabela, e nenhuma verificação impõe isso ainda.
+Distribuição: todo pacote que inclua `spec/data/cbo.json` leva junto `spec/data/cbo.NOTICE.md` e a linha de crédito de NOTICE (CC BY-ND 3.0, seção 4(a) e 4(b)). Condição de conclusão da tarefa que gera os pacotes CBO: entregar o arquivo de crédito junto com a tabela e verificar que ele existe. Hoje nenhum pacote inclui a tabela.
 
 ## Pontos em aberto
 

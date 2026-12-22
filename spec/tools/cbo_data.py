@@ -35,7 +35,8 @@ HEAD = {
     ],
     "licence": "CC BY-ND 3.0 (MTE site footer); bundled unchanged under the owner decision "
     "in DEC-121; credit and licence notice in NOTICE and spec/data/cbo.NOTICE.md. "
-    "Every package that bundles this file must ship spec/data/cbo.NOTICE.md with it; no check enforces this yet",
+    "Every package that bundles this file must ship spec/data/cbo.NOTICE.md with it. "
+    "This is a done condition of the task that builds the CBO packages.",
     "rule": "cbo.R3",
     "columns": ["CODIGO", "TITULO"],
 }
