@@ -12,6 +12,7 @@ import 'package:brasil_interface/cno.dart' as cno;
 import 'package:brasil_interface/cnpj.dart' as cnpj;
 import 'package:brasil_interface/cns.dart' as cns;
 import 'package:brasil_interface/cpf.dart' as cpf;
+import 'package:brasil_interface/credit_card.dart' as credit_card;
 import 'package:brasil_interface/csosn.dart' as csosn;
 import 'package:brasil_interface/cst.dart' as cst;
 import 'package:brasil_interface/currency.dart' as currency;
@@ -32,6 +33,7 @@ import 'package:brasil_interface/renavam.dart' as renavam;
 import 'package:brasil_interface/rg.dart' as rg;
 import 'package:brasil_interface/src/errors.dart';
 import 'package:brasil_interface/state.dart' as state;
+import 'package:brasil_interface/vin.dart' as vin;
 import 'package:brasil_interface/voter_id.dart' as voter_id;
 
 /// One eval call: the JSON arguments and options in, the result out.
@@ -103,6 +105,7 @@ const Map<String, List<String>> declared = {
   'cpf.getInfo': [],
   'cpf.isValid': [],
   'cpf.parse': [],
+  'creditCard.isValid': [],
   'csosn.isValid': [],
   'cst.isValid': [],
   'currency.convertToWords': ['fourteen'],
@@ -162,6 +165,7 @@ const Map<String, List<String>> declared = {
   'state.getTimezone': [],
   'state.list': [],
   'state.listByRegion': [],
+  'vin.isValid': ['mode'],
   'voterId.generate': [],
   'voterId.getInfo': [],
   'voterId.isValid': ['mode'],
@@ -486,6 +490,10 @@ final Map<String, Entry> registry = {
     final result = cpf.getInfo(arg0);
     return _jsonCpfInfo(result);
   },
+  'creditCard.isValid': (a, o) {
+    final arg0 = a[0]! as String;
+    return credit_card.isValid(arg0);
+  },
   'csosn.isValid': (a, o) {
     final arg0 = a[0]! as String;
     return csosn.isValid(arg0);
@@ -746,6 +754,12 @@ final Map<String, Entry> registry = {
   'state.getRegions': (a, o) {
     final result = state.getRegions();
     return [for (final r in result) _jsonRegionInfo(r)];
+  },
+  'vin.isValid': (a, o) {
+    final arg0 = a[0]! as String;
+    final modeName = o.read('mode', 'permissive');
+    final mode = vin.Mode.values.byName(modeName);
+    return vin.isValid(arg0, mode: mode);
   },
   'voterId.isValid': (a, o) {
     final arg0 = a[0]! as String;

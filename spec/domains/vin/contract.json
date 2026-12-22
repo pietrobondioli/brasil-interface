@@ -1,0 +1,603 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "vin",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "$comment": "Vehicle identification number (VIN, chassi). Permissive by default; strict checks the North American check digit (position 9). Consensus rules from public sources; ISO 3779 and ABNT NBR 6066:2022 not read.",
+  "title": {
+    "pt-BR": "VIN (chassi)",
+    "en": "VIN (vehicle identification number)"
+  },
+  "summary": {
+    "pt-BR": "Número de 17 caracteres que identifica um veículo. Checa formato e código de ano; o modo strict confere o dígito verificador da 9.ª posição.",
+    "en": "17-character number that identifies a vehicle. Checks format and model year code; strict mode checks the 9th-position check digit."
+  },
+  "normalisation": {
+    "separators": [
+      " "
+    ],
+    "alphabet": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "P",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "W",
+      "X",
+      "Y",
+      "Z",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "case": "upper",
+    "length": [
+      17
+    ],
+    "padding": null,
+    "mask": null
+  },
+  "rules": [
+    {
+      "id": "vin.R1",
+      "text": {
+        "pt-BR": "Depois da normalização, o VIN tem 17 caracteres",
+        "en": "After normalisation the VIN has 17 characters"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "res-contran-968-2022",
+          "locator": "art. 3º, I (17 caracteres)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "vin.R2",
+      "text": {
+        "pt-BR": "Os caracteres são `A`-`H`, `J`-`N`, `P`, `R`-`Z` e `0`-`9`. As letras I, O e Q não são usadas",
+        "en": "Characters are `A`-`H`, `J`-`N`, `P`, `R`-`Z` and `0`-`9`. Letters I, O and Q are not used"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "wikipedia-vin",
+          "locator": "\"Transliterating the numbers\": I, O and Q are not allowed in a valid VIN",
+          "status": "read"
+        },
+        {
+          "id": "dr-a10",
+          "locator": "seção A10, citando a ISO 3779",
+          "status": "read"
+        },
+        {
+          "id": "iso-3779",
+          "locator": "not read (paid standard)",
+          "status": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "id": "vin.R3",
+      "text": {
+        "pt-BR": "A 10.ª posição é o código do ano-modelo, e pode ser alfanumérica. A biblioteca não confere o código com o ano de fabricação, porque a entrada não traz esse ano",
+        "en": "The 10th position is the model year code and may be alphanumeric. The library does not check the code against the manufacture year, because the input does not carry it"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "res-contran-968-2022",
+          "locator": "art. 5º, §§3º e 4º; Anexo, 3.1.3",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "vin.R4",
+      "text": {
+        "pt-BR": "Os códigos de ano aceitos na 10.ª posição são `A`-`H`, `J`-`N`, `P`, `R`-`Y` e `1`-`9` (30 códigos). U, Z e 0 não são códigos de ano",
+        "en": "Model year codes accepted in the 10th position are `A`-`H`, `J`-`N`, `P`, `R`-`Y` and `1`-`9` (30 codes). U, Z and 0 are not model year codes"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "wikipedia-vin",
+          "locator": "\"Model year encoding\": U, Z and digit 0 are not used for the model year code",
+          "status": "read"
+        },
+        {
+          "id": "abnt-nbr-6066-2022",
+          "locator": "not read (paid standard)",
+          "status": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "id": "vin.R5",
+      "text": {
+        "pt-BR": "Modo `permissive` (padrão): `isValid` devolve `true` quando R1 a R4 valem, sem checar a 9.ª posição. Caso contrário devolve `false`",
+        "en": "Mode `permissive` (default): `isValid` returns `true` when R1 to R4 hold, without checking the 9th position. Otherwise it returns `false`"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "vin.R6",
+      "text": {
+        "pt-BR": "Modo `strict`: além de R1 a R4, a 9.ª posição tem de ser igual ao dígito de R7. Se não bater, devolve `false`",
+        "en": "Mode `strict`: besides R1 to R4, the 9th position must equal the digit from R7. If it does not match, it returns `false`"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "wikipedia-vin",
+          "locator": "\"North American check digits\" and \"Check-digit calculation\"",
+          "status": "read"
+        },
+        {
+          "id": "dr-a10",
+          "locator": "seção A10: pesos e regra do X, citando a ISO 3779",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "vin.R7",
+      "text": {
+        "pt-BR": "Dígito de R6. Cada caractere vira um valor (R8) e é multiplicado pelo peso da sua posição. Pesos: 8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2 (posições 1 a 17). S = soma. r = S mod 11. Dígito = `X` se r = 10, senão r. A posição 9 tem peso 0",
+        "en": "Digit for R6. Each character becomes a value (R8) and is multiplied by its position weight. Weights: 8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2 (positions 1 to 17). S = sum. r = S mod 11. Digit = `X` if r = 10, else r. Position 9 has weight 0"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "wikipedia-vin",
+          "locator": "\"Weights used in calculation\" table; worked example 1M8GDM9AXKP042788",
+          "status": "read"
+        },
+        {
+          "id": "dr-a10",
+          "locator": "seção A10: pesos, mod 11, X",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "vin.R8",
+      "text": {
+        "pt-BR": "Valor de cada caractere: dígitos valem o próprio número. Letras: A1 B2 C3 D4 E5 F6 G7 H8 J1 K2 L3 M4 N5 P7 R9 S2 T3 U4 V5 W6 X7 Y8 Z9",
+        "en": "Value of each character: digits are their own number. Letters: A1 B2 C3 D4 E5 F6 G7 H8 J1 K2 L3 M4 N5 P7 R9 S2 T3 U4 V5 W6 X7 Y8 Z9"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "wikipedia-vin",
+          "locator": "\"Transliterating the numbers\" chart; \"S is 2, and not 1\"",
+          "status": "read"
+        },
+        {
+          "id": "abnt-nbr-6066-2022",
+          "locator": "not read (paid standard)",
+          "status": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "id": "vin.R9",
+      "text": {
+        "pt-BR": "A 9.ª posição não é conferida no modo `permissive`. O texto lido da Resolução não exige dígito verificador",
+        "en": "The 9th position is not checked in `permissive` mode. The Resolution text read does not require a check digit"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor é um VIN válido: 17 caracteres, código de ano válido e, no modo strict, dígito verificador.",
+        "en": "Tells whether the value is a valid VIN: 17 characters, a valid model year code, and in strict mode the check digit."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "options": [
+        {
+          "name": "mode",
+          "type": "enum<permissive,strict>",
+          "default": "permissive",
+          "rule": "vin.R5"
+        }
+      ],
+      "rules": [
+        "vin.R1",
+        "vin.R2",
+        "vin.R3",
+        "vin.R4",
+        "vin.R5",
+        "vin.R6",
+        "vin.R7",
+        "vin.R8",
+        "vin.R9"
+      ],
+      "errors": [
+        "invalid_argument"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "vin.isValid.0001",
+      "fn": "vin.isValid",
+      "args": [
+        "5GZCZ43D13S812715"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "vin.R1",
+        "vin.R2",
+        "vin.R4",
+        "vin.R5",
+        "vin.R8"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "wikipedia-vin",
+        "locator": "\"valid VINs 5GZCZ43D13S812715 (correct with leading five)\""
+      }
+    },
+    {
+      "id": "vin.isValid.0002",
+      "fn": "vin.isValid",
+      "args": [
+        "5GZCZ43D13S812715"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "vin.R6",
+        "vin.R7",
+        "vin.R8"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "wikipedia-vin",
+        "locator": "\"correct with leading five\"; check digit 1 matches"
+      },
+      "options": {
+        "mode": "strict"
+      }
+    },
+    {
+      "id": "vin.isValid.0003",
+      "fn": "vin.isValid",
+      "args": [
+        "SGZCZ43D13S812715"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "vin.R6",
+        "vin.R8"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "wikipedia-vin",
+        "locator": "\"SGZCZ43D13S812715 (incorrect with leading character S)\""
+      },
+      "options": {
+        "mode": "strict"
+      }
+    },
+    {
+      "id": "vin.isValid.0004",
+      "fn": "vin.isValid",
+      "args": [
+        "SGZCZ43D13S812715"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "vin.R5",
+        "vin.R8",
+        "vin.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "vin.R5"
+      }
+    },
+    {
+      "id": "vin.isValid.0005",
+      "fn": "vin.isValid",
+      "args": [
+        "1M8GDM9AXKP042788"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "vin.R6",
+        "vin.R7",
+        "vin.R8"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "wikipedia-vin",
+        "locator": "worked example, check digit X (\"1M8GDM9A_KP042788\")"
+      },
+      "options": {
+        "mode": "strict"
+      }
+    },
+    {
+      "id": "vin.isValid.0006",
+      "fn": "vin.isValid",
+      "args": [
+        "WP0ZZZ99ZTS392124"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "vin.R1",
+        "vin.R3",
+        "vin.R4",
+        "vin.R5"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "wikipedia-vin",
+        "locator": "Porsche image VIN; not a North American check digit"
+      }
+    },
+    {
+      "id": "vin.isValid.0007",
+      "fn": "vin.isValid",
+      "args": [
+        "WP0ZZZ99ZTS392124"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "vin.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "wikipedia-vin",
+        "locator": "\"do not pass the North American check-digit verification\""
+      },
+      "options": {
+        "mode": "strict"
+      }
+    },
+    {
+      "id": "vin.isValid.0008",
+      "fn": "vin.isValid",
+      "args": [
+        "KLATF08Y1VB363636"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "vin.R1",
+        "vin.R3",
+        "vin.R4",
+        "vin.R5"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "wikipedia-vin",
+        "locator": "GM-T body image VIN; not a North American check digit"
+      }
+    },
+    {
+      "id": "vin.isValid.0009",
+      "fn": "vin.isValid",
+      "args": [
+        "KLATF08Y1VB363636"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "vin.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "wikipedia-vin",
+        "locator": "\"do not pass the North American check-digit verification\""
+      },
+      "options": {
+        "mode": "strict"
+      }
+    },
+    {
+      "id": "vin.isValid.0010",
+      "fn": "vin.isValid",
+      "args": [
+        "1M8GDM9A0KP042788"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "vin.R5",
+        "vin.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "vin.R6"
+      }
+    },
+    {
+      "id": "vin.isValid.0011",
+      "fn": "vin.isValid",
+      "args": [
+        "1M8GDM9A0KP042788"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "vin.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "vin.R6"
+      },
+      "options": {
+        "mode": "strict"
+      }
+    },
+    {
+      "id": "vin.isValid.0012",
+      "fn": "vin.isValid",
+      "args": [
+        "1M8GDM9AXKP04278"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "vin.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "vin.R1"
+      }
+    },
+    {
+      "id": "vin.isValid.0013",
+      "fn": "vin.isValid",
+      "args": [
+        "1M8GDM9AIKP042788"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "vin.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "vin.R2"
+      }
+    },
+    {
+      "id": "vin.isValid.0014",
+      "fn": "vin.isValid",
+      "args": [
+        "1M8GDM9AXUP042788"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "vin.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "vin.R4"
+      }
+    },
+    {
+      "id": "vin.isValid.0015",
+      "fn": "vin.isValid",
+      "args": [
+        "1m8gdm9axkp042788"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "vin.R1",
+        "vin.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-5"
+      },
+      "options": {
+        "mode": "strict"
+      }
+    },
+    {
+      "id": "vin.isValid.0016",
+      "fn": "vin.isValid",
+      "args": [
+        "1M8GDM9A XKP042788"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "vin.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "options": {
+        "mode": "strict"
+      }
+    },
+    {
+      "id": "vin.isValid.0017",
+      "fn": "vin.isValid",
+      "args": [
+        "1M8GDM9AXKP042788"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "vin.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "vin.R5"
+      },
+      "options": {
+        "mode": "loose"
+      }
+    }
+  ]
+}

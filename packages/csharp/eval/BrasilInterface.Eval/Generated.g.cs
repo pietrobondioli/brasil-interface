@@ -58,6 +58,7 @@ internal delegate string PinCpfParse(string? value);
 internal delegate string PinCpfGenerate();
 internal delegate string PinCpfGenerateWithOptions(Cpf.GenerateOptions? options);
 internal delegate CpfInfo PinCpfGetInfo(string? value);
+internal delegate bool PinCreditCardIsValid(string? value);
 internal delegate bool PinCsosnIsValid(string? value);
 internal delegate bool PinCstIsValid(string? value);
 internal delegate string PinCurrencyFormat(string? value);
@@ -127,6 +128,8 @@ internal delegate string PinStateGetTimezone(string? uf);
 internal delegate IReadOnlyList<StateInfo> PinStateList();
 internal delegate IReadOnlyList<StateInfo> PinStateListByRegion(string? region);
 internal delegate IReadOnlyList<RegionInfo> PinStateGetRegions();
+internal delegate bool PinVinIsValid(string? value);
+internal delegate bool PinVinIsValidWithOptions(string? value, Vin.IsValidOptions? options);
 internal delegate bool PinVoterIdIsValid(string? value);
 internal delegate bool PinVoterIdIsValidWithOptions(string? value, VoterId.IsValidOptions? options);
 internal delegate string PinVoterIdParse(string? value);
@@ -183,6 +186,7 @@ internal static class Pins
     internal static readonly PinCpfGenerate CpfGenerate = Cpf.Generate;
     internal static readonly PinCpfGenerateWithOptions CpfGenerateWithOptions = Cpf.Generate;
     internal static readonly PinCpfGetInfo CpfGetInfo = Cpf.GetInfo;
+    internal static readonly PinCreditCardIsValid CreditCardIsValid = CreditCard.IsValid;
     internal static readonly PinCsosnIsValid CsosnIsValid = Csosn.IsValid;
     internal static readonly PinCstIsValid CstIsValid = Cst.IsValid;
     internal static readonly PinCurrencyFormat CurrencyFormat = Currency.Format;
@@ -252,6 +256,8 @@ internal static class Pins
     internal static readonly PinStateList StateList = State.List;
     internal static readonly PinStateListByRegion StateListByRegion = State.ListByRegion;
     internal static readonly PinStateGetRegions StateGetRegions = State.GetRegions;
+    internal static readonly PinVinIsValid VinIsValid = Vin.IsValid;
+    internal static readonly PinVinIsValidWithOptions VinIsValidWithOptions = Vin.IsValid;
     internal static readonly PinVoterIdIsValid VoterIdIsValid = VoterId.IsValid;
     internal static readonly PinVoterIdIsValidWithOptions VoterIdIsValidWithOptions = VoterId.IsValid;
     internal static readonly PinVoterIdParse VoterIdParse = VoterId.Parse;
@@ -309,6 +315,7 @@ internal static class Registry
             ["cpf.getInfo"] = [],
             ["cpf.isValid"] = [],
             ["cpf.parse"] = [],
+            ["creditCard.isValid"] = [],
             ["csosn.isValid"] = [],
             ["cst.isValid"] = [],
             ["currency.convertToWords"] = ["fourteen"],
@@ -368,6 +375,7 @@ internal static class Registry
             ["state.getTimezone"] = [],
             ["state.list"] = [],
             ["state.listByRegion"] = [],
+            ["vin.isValid"] = ["mode"],
             ["voterId.generate"] = [],
             ["voterId.getInfo"] = [],
             ["voterId.isValid"] = ["mode"],
@@ -420,6 +428,7 @@ internal static class Registry
             ["cpf.parse"] = r => Cpf.Parse(Args.Str(r, 0)),
             ["cpf.generate"] = r => Cpf.Generate(new Cpf.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
             ["cpf.getInfo"] = r => Cpf.GetInfo(Args.Str(r, 0)),
+            ["creditCard.isValid"] = r => CreditCard.IsValid(Args.Str(r, 0)),
             ["csosn.isValid"] = r => Csosn.IsValid(Args.Str(r, 0)),
             ["cst.isValid"] = r => Cst.IsValid(Args.Str(r, 0)),
             ["currency.format"] = r => Currency.Format(Args.Str(r, 0)),
@@ -479,6 +488,7 @@ internal static class Registry
             ["state.list"] = r => State.List(),
             ["state.listByRegion"] = r => State.ListByRegion(Args.Str(r, 0)),
             ["state.getRegions"] = r => State.GetRegions(),
+            ["vin.isValid"] = r => Vin.IsValid(Args.Str(r, 0), new Vin.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") }),
             ["voterId.isValid"] = r => VoterId.IsValid(Args.Str(r, 0), new VoterId.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") }),
             ["voterId.parse"] = r => VoterId.Parse(Args.Str(r, 0)),
             ["voterId.generate"] = r => VoterId.Generate(),

@@ -2322,6 +2322,69 @@
      "original": "mte-cbo-lista.pdf"
     }
    ]
+  },
+  {
+   "id": "stripe-testing-cards",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "note": "Extract only (the table of test card numbers and one decline row). The full page is not kept: its scripts carry a generic-api-key-like string that the repo secret scan flags. Read 2026-12-22.",
+   "parts": [
+    {
+     "url": "https://docs.stripe.com/testing",
+     "sha256": "db49ae25e647db15da2063418f3230f5bef6b916e5c0667f564aecc394e8d94e",
+     "format": "text",
+     "files": [
+      "stripe-testing-cards.txt"
+     ],
+     "original": null
+    }
+   ]
+  },
+  {
+   "id": "wikipedia-vin",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "note": "Plain-text extract of the page, scripts removed. The HTML is not kept: its scripts carry a generic-api-key-like string that the repo secret scan flags. Read 2026-12-22.",
+   "parts": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Vehicle_identification_number",
+     "sha256": "55ef2c69871e69470ad6b6297497fe3f15579816aded6fd3646a2db45016d8d7",
+     "format": "text",
+     "files": [
+      "wikipedia-vin.txt"
+     ],
+     "original": null
+    }
+   ]
+  },
+  {
+   "id": "luhn-wikipedia",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "note": "Plain-text extract of the page, scripts removed. The HTML is not kept: its scripts carry a generic-api-key-like string that the repo secret scan flags. Read 2026-12-22.",
+   "parts": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Luhn_algorithm",
+     "sha256": "88b414f04710743bc912f496913fbcae3380fcacc128469748f6d4227668acbf",
+     "format": "text",
+     "files": [
+      "luhn-wikipedia.txt"
+     ],
+     "original": null
+    }
+   ]
+  },
+  {
+   "id": "iso-3779",
+   "status": "missing",
+   "checked": "2026-12-22",
+   "reason": "Paid standard; not read. Cited only through dr-a10."
+  },
+  {
+   "id": "abnt-nbr-6066-2022",
+   "status": "missing",
+   "checked": "2026-12-22",
+   "reason": "Paid standard; not read. Named by Resolução CONTRAN 968/2022, art. 5º, §3º."
   }
  ]
 }

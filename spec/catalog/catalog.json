@@ -2277,12 +2277,14 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
-   "sourceStatus": "unconfirmed",
+   "sourceStatus": "read",
    "sources": [
-    "iso-iec-7812-1",
-    "dr-a17"
+      "dr-a17",
+      "luhn-wikipedia",
+      "stripe-testing-cards",
+      "iso-iec-7812-1"
    ],
    "note": "DEC-60: Luhn; test-data note in docs. DEC-60: Luhn; ISO/IEC 7812-1 is paid and unread; brand prefixes from acquirer tables; test-data note."
   },
@@ -3874,12 +3876,15 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "uncontracted",
+   "doc": "written",
    "provenance": "consensus",
-   "sourceStatus": "unconfirmed",
+   "sourceStatus": "read",
    "sources": [
-    "res-contran-968-2022",
-    "dr-a10"
+      "res-contran-968-2022",
+      "dr-a10",
+      "wikipedia-vin",
+      "iso-3779",
+      "abnt-nbr-6066-2022"
    ],
    "note": "DEC-65: no check digit by default; ISO 3779 check in strict mode."
   },
