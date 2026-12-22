@@ -201,11 +201,12 @@ def pick_mask(n: Obj, s: str, name: str = "default") -> str:
     """Return the mask for canonical `s`: a string, named masks, or a class selector (DEC-101)."""
     m = n.get("mask")
     if isinstance(m, dict) and "position" in m:
-        p = m["position"]
+        sel = cast("dict[str, Any]", m)
+        p = int(sel["position"])
         if not 1 <= p <= len(s):
             msg = f"mask position {p} is outside the canonical length {len(s)}"
             raise ValueError(msg)
-        m = m["digit"] if "0" <= s[p - 1] <= "9" else m["letter"]
+        m = sel["digit"] if "0" <= s[p - 1] <= "9" else sel["letter"]
     elif isinstance(m, dict):
         m = cast("dict[str, str]", m).get(name)
     if not m:

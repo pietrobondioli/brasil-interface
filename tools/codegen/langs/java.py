@@ -78,7 +78,11 @@ def shared_types(domains: list[model.Domain]) -> set[str]:
 
 
 def option_line(o: model.Option, fn: str) -> list[str]:
-    """Return the statement that sets one option, broken before `.ifPresent` when google-java-format would break it. An option the request leaves out keeps the library default."""
+    """Return the statement that sets one option.
+
+    It breaks before `.ifPresent` when google-java-format would break it.
+    An option the request leaves out keeps the library default.
+    """
     name = names.camel(o.name)
     if o.enum_values:
         head = f'Adapter.choice("{fn}", o, "{o.name}", {names.pascal(o.name)}.class)'

@@ -324,3 +324,16 @@ def test_real_contracts_answer_through_call() -> None:
     assert interp.call("cpf.isValid", ["52998224725"]) is True
     assert interp.call("cpf.isValid", ["52998224726"]) is False
     assert interp.call("cpf.format", ["52998224725"]) == "529.982.247-25"
+
+
+def test_format_value_refuses_a_position_class_mask_with_option_masks() -> None:
+    """A position-class mask never combines with a named option mask (DEC-101)."""
+    n: Obj = {
+        "alphabet": "alnum-upper",
+        "length": [7],
+        "separators": "",
+        "mask": {"position": 5, "digit": "ddd-dddd", "letter": "ddddddd"},
+    }
+    fn: Obj = {"options": [{"name": "obf", "type": "bool", "default": False, "mask": "obf"}]}
+    with pytest.raises(ValueError, match="cannot combine"):
+        interp.format_value(contract(normalisation=n), fn, {"obf": True}, "ABC1D23")

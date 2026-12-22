@@ -170,8 +170,10 @@ def declared(domains: list[model.Domain]) -> list[str]:
 
 
 def json_helper(d: model.Domain, record: str) -> list[str]:
-    """Return the record -> JSON map helper, with the spec's field names (C-NAME-5). A head too wide for one line
-    takes its parameter on a line of its own, as dart format lays it out."""
+    """Return the record -> JSON map helper, with the spec's field names (C-NAME-5).
+
+    A head too wide for one line takes its parameter on a line of its own, as dart format lays it out.
+    """
     items = [f"'{k}': {to_json(t, f'r.{names.camel(k)}')}" for k, t in d.types[record].items()]
     head = f"Map<String, Object?> _json{record}({alias(d)}.{record} r) => {{"
     if len(head) <= WIDTH:

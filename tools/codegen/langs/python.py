@@ -138,10 +138,7 @@ def pin(d: model.Domain, f: model.Function) -> list[str]:
     target = f"{module(d)}.{names.snake(f.op)}"
     assign = f"pin_{name}: Pin{stem} = {target}"
     # Too long for one line: wrap the value in parentheses, as ruff format does.
-    if len(assign) <= LINE_LENGTH:
-        assignment = [assign]
-    else:
-        assignment = [f"pin_{name}: Pin{stem} = (", f"    {target}", ")"]
+    assignment = [assign] if len(assign) <= LINE_LENGTH else [f"pin_{name}: Pin{stem} = (", f"    {target}", ")"]
     return [
         f"class Pin{stem}(Protocol):",
         f'    """Signature of {f.id}. pyright checks the library against it."""',

@@ -59,8 +59,24 @@ def test_rust_use_lists_break_where_rustfmt_does() -> None:
     assert len(fits) == 98
     assert rust.use("c", ["q" * 88]) == [fits]
     assert len(rust.use("c", ["q" * 89])) == 3
-    items = ["Error", "boleto", "cep", "cnh", "cnpj", "cpf", "currency", "date", "email", "ie", "license_plate",
-             "municipality", "pis", "pix_code", "renavam", "voter_id"]
+    items = [
+        "Error",
+        "boleto",
+        "cep",
+        "cnh",
+        "cnpj",
+        "cpf",
+        "currency",
+        "date",
+        "email",
+        "ie",
+        "license_plate",
+        "municipality",
+        "pis",
+        "pix_code",
+        "renavam",
+        "voter_id",
+    ]
     assert rust.use("brasil_interface", items) == [
         "use brasil_interface::{",
         "    Error, boleto, cep, cnh, cnpj, cpf, currency, date, email, ie, license_plate, municipality,",
