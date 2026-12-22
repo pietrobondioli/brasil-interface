@@ -456,7 +456,7 @@ jobs:
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: |
           set -euo pipefail
-          mirror="https://github.com/pietrobondioli/brasil-interface-$ID.git"
+          mirror="https://github.com/brasil-interface/$ID.git"
           tree=$(git rev-parse "HEAD:$DIR")
           if [ "$ID" = php ]; then tree=$(git ls-tree "$tree" | grep -v $'\tapis$' | git mktree); fi
           git cat-file -e "$tree:composer.json"

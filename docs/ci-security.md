@@ -112,7 +112,7 @@ In place (checked through the API on 2026-12-22):
 
 To change when this PR merges, before the first tag:
 
-- **Environment `release`**: replace the tag rule `v*` with `*-v*` (no branch rule); `v*` matches none of the release tags, so every publish job would be refused. Turn "Allow administrators to bypass configured protection rules" off. Secrets: `GPG_PRIVATE_KEY`, `MAVEN_GPG_PASSPHRASE`, `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD` (Central Portal user token), `PHP_MIRROR_TOKEN` (fine-grained token, contents read and write on `brasil-interface-php` and `brasil-interface-php-apis` only).
+- **Environment `release`**: replace the tag rule `v*` with `*-v*` (no branch rule); `v*` matches none of the release tags, so every publish job would be refused. Turn "Allow administrators to bypass configured protection rules" off. Secrets: `GPG_PRIVATE_KEY`, `MAVEN_GPG_PASSPHRASE`, `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD` (Central Portal user token), `PHP_MIRROR_TOKEN` (fine-grained token owned by the `brasil-interface` organization, contents read and write on `brasil-interface/php` and `brasil-interface/php-apis` only).
 - **Repository variables**: `NUGET_USER` (the nuget.org account of the trusted publishing policy) and `RUBYGEMS_OWNER_ID` (the RubyGems account ID from the pending publishers page; needed only for a gem's first push, delete it after).
 - **Trusted publishers**: every one names repository `pietrobondioli/brasil-interface`, workflow `release.yml` and an environment. Without the environment, any workflow named `release.yml` on any branch gets a token the registry accepts.
 
@@ -127,4 +127,4 @@ To change when this PR merges, before the first tag:
 | pub.dev | `brasil_interface`, `brasil_interface_apis` | `release` | tag patterns `dart-v{{version}}` and `dart-apis-v{{version}}` |
 | Hex | `brasil_interface`, `brasil_interface_apis` | `release` | workload identity, after the first manual release; no `HEX_API_KEY` |
 
-Maven Central has no trusted publishing: it uses the user token and GPG key in `release`, and only the Maven publish job reads them. Packagist reads the mirrors, which Pietro creates empty before the first PHP release.
+Maven Central has no trusted publishing: it uses the user token and GPG key in `release`, and only the Maven publish job reads them. Packagist reads the mirrors `brasil-interface/php` and `brasil-interface/php-apis`, which exist, public and empty. Packages are not registered on Packagist yet.
