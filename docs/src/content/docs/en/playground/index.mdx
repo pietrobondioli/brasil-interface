@@ -6,8 +6,8 @@ template: splash
 
 import PlaygroundPage from '../../../../components/PlaygroundPage.astro';
 
-<div class="bi-pg-header">
-  <h1>Try offline functions</h1>
+<div class="bi-pg-header not-content">
+  <h2>Try offline functions</h2>
   <p>Run any offline function right inside your browser. No data leaves your machine — external public APIs are intentionally excluded here.</p>
 </div>
 
@@ -15,11 +15,11 @@ import PlaygroundPage from '../../../../components/PlaygroundPage.astro';
 
 <style>{`
   .bi-pg-header {
-    padding: 2rem 1.25rem 0;
+    padding: 1.5rem 1.25rem 0;
   }
-  .bi-pg-header h1 {
+  .bi-pg-header h2 {
     margin: 0;
-    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-size: clamp(1.3rem, 2.2vw, 1.65rem);
     color: var(--bi-ink);
   }
   .bi-pg-header p {

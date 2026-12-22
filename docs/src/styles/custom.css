@@ -158,6 +158,24 @@ header.header {
   background-color: var(--sl-color-bg-nav);
 }
 
+/* Keep "Português (Brasil)" untruncated at desktop widths without overflowing mobile */
+starlight-lang-select label {
+  --sl-select-width: 11.75em !important;
+  min-width: max-content;
+}
+
+starlight-lang-select select {
+  width: auto;
+  max-width: none;
+  padding-inline-end: 2rem;
+}
+
+@media (max-width: 480px) {
+  starlight-lang-select label {
+    --sl-select-width: auto !important;
+  }
+}
+
 /* Sidebar */
 nav.sidebar {
   border-inline-end: 1px solid var(--bi-border);
@@ -181,22 +199,36 @@ nav.sidebar {
   letter-spacing: 0.01em;
 }
 
-/* Splash landing & full-width playground layout */
-[data-has-sidebar='false'] .main-pane {
+.sidebar-content .sl-badge {
+  background-color: var(--bi-warm-soft);
+  border-color: var(--bi-warm-border);
+  color: var(--bi-warm-text);
+  font-family: var(--sl-font-mono);
+  font-size: 0.65rem;
+  line-height: 1;
+  padding: 0.18rem 0.38rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-inline-start: 0.35rem;
+  vertical-align: middle;
+}
+
+/* Splash landing & full-width playground layout (Starlight omits data-has-sidebar when false) */
+html:not([data-has-sidebar]) .main-pane {
   max-width: 100%;
 }
 
-[data-has-sidebar='false'] .content-panel {
+html:not([data-has-sidebar]) .content-panel {
   padding-top: 0;
   padding-bottom: 0;
   border-top: none;
 }
 
-[data-has-sidebar='false'] .content-panel:has(> .sl-container > h1#_top) {
+html:not([data-has-sidebar]) .content-panel:has(> .sl-container:empty) {
   display: none;
 }
 
-[data-has-sidebar='false'] .sl-container {
+html:not([data-has-sidebar]) .sl-container {
   max-width: 78rem;
   margin-inline: auto;
 }

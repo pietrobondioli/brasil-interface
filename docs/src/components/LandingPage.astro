@@ -340,6 +340,7 @@ const copy =
     line-height: 1.6;
     color: var(--bi-ink-muted);
     max-width: 56ch;
+    text-wrap: pretty;
   }
 
   .bi-hero-actions {
@@ -553,6 +554,7 @@ const copy =
     line-height: 1.55;
     color: var(--bi-ink-muted);
     flex: 1;
+    text-wrap: pretty;
   }
 
   .bi-deep-link {
@@ -611,7 +613,7 @@ const copy =
 
   @media (max-width: 960px) {
     .bi-hero {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .bi-strip {
@@ -619,7 +621,7 @@ const copy =
     }
 
     .bi-deep-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

@@ -81,7 +81,7 @@ const labels =
           esNote: 'La descripción de cada regla se muestra en portugués (idioma normativo de la especificación).',
         }
       : {
-          offlineLabel: 'Offline · roda no navegador',
+          offlineLabel: 'Sem conexão · roda no navegador',
           apiLabel: 'Chama API pública',
           testOnly: 'Apenas para dados de teste. Um valor gerado pode pertencer a uma pessoa ou registro real.',
           usage: 'Exemplos de código',
@@ -114,6 +114,15 @@ const labels =
 
 const curated = fn.examples.filter((e) => e.curated);
 const extra = fn.examples.filter((e) => !e.curated);
+
+function splitCodeSpans(text: string): { text: string; code: boolean }[] {
+  return text.split(/(`[^`]+`)/g).filter(Boolean).map((part) => {
+    if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
+      return { text: part.slice(1, -1), code: true };
+    }
+    return { text: part, code: false };
+  });
+}
 ---
 
 <div class="bi-fn">
@@ -241,7 +250,11 @@ const extra = fn.examples.filter((e) => !e.curated);
             <td class="bi-rule-id">
               <a href={`#${rule.anchor}`}><code>{rule.id}</code></a>
             </td>
-            <td>{specText(rule.text, locale)}</td>
+            <td>
+              {splitCodeSpans(specText(rule.text, locale)).map((seg) =>
+                seg.code ? <code>{seg.text}</code> : seg.text
+              )}
+            </td>
           </tr>
         ))}
       </tbody>

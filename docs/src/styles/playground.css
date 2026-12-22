@@ -62,16 +62,19 @@
 
 .bi-try-chip {
   appearance: none;
+  margin: 0;
   border: 1px solid var(--bi-border-strong);
   border-radius: 0.3rem;
   background-color: var(--bi-surface-2);
   color: var(--bi-ink);
   font-family: var(--sl-font-mono);
   font-size: 0.74rem;
+  line-height: 1;
   height: 1.65rem;
   padding: 0 0.55rem;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   cursor: pointer;
 }
 
@@ -293,6 +296,7 @@
 .bi-pg-ops {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.25rem;
   background-color: var(--bi-surface-2);
   border: 1px solid var(--bi-border);
@@ -302,6 +306,10 @@
 
 .bi-pg-op-tab {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
   border: 1px solid transparent;
   border-radius: 0.32rem;
   background: transparent;
@@ -309,6 +317,7 @@
   font-family: var(--sl-font-mono);
   font-size: 0.78rem;
   font-weight: 500;
+  line-height: 1;
   height: 2rem;
   padding: 0 0.75rem;
   cursor: pointer;
@@ -322,6 +331,7 @@
 .bi-pg-op-tab.is-active {
   background-color: var(--bi-accent);
   color: var(--bi-accent-fg);
+  border-color: var(--bi-accent);
   font-weight: 600;
 }
 

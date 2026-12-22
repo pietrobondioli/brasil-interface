@@ -225,13 +225,6 @@ const previewLangs = ['TypeScript', 'Python', 'Rust', 'Go', 'CLI'];
       </div>
 
       <div class="bi-specimen-footer">
-        <div class="bi-specimen-rules">
-          {s.rules.map((rid) => (
-            <a href={`${fnHref(locale, s.fnSlug)}#${rid.toLowerCase().replace('.', '-')}`} class="bi-rule-chip">
-              {rid}
-            </a>
-          ))}
-        </div>
         <a href={fnHref(locale, s.fnSlug)} class="bi-specimen-ref">
           {refLabel} →
         </a>
@@ -365,7 +358,7 @@ const previewLangs = ['TypeScript', 'Python', 'Rust', 'Go', 'CLI'];
 
   .bi-specimen-key {
     font-family: var(--sl-font-mono);
-    font-size: 0.66rem;
+    font-size: 0.7rem;
     letter-spacing: 0.08em;
     color: var(--bi-ink-muted);
     margin-bottom: 0.25rem;
@@ -476,36 +469,9 @@ const previewLangs = ['TypeScript', 'Python', 'Rust', 'Go', 'CLI'];
   .bi-specimen-footer {
     margin-top: 0.9rem;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
     gap: 0.5rem;
-  }
-
-  .bi-specimen-rules {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.35rem;
-  }
-
-  .bi-rule-chip {
-    display: inline-flex;
-    align-items: center;
-    height: 1.5rem;
-    font-family: var(--sl-font-mono);
-    font-size: 0.71rem;
-    line-height: 1;
-    color: var(--bi-ink-muted);
-    border: 1px solid var(--bi-border);
-    border-radius: 0.25rem;
-    padding: 0 0.45rem;
-    text-decoration: none;
-  }
-
-  .bi-rule-chip:hover {
-    border-color: var(--bi-accent);
-    color: var(--bi-accent-text);
   }
 
   .bi-specimen-ref {

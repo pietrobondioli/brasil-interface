@@ -69,7 +69,7 @@ export default function Playground({ locale, groups }: Props) {
   }
 
   return (
-    <div class="bi-pg">
+    <div class="bi-pg not-content">
       <aside class="bi-pg-nav" aria-label={t.selectDomain}>
         {groups.map((cat) => (
           <div class="bi-pg-group">

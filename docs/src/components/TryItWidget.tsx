@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Locale } from '../lib/catalog';
 import { executeOffline, type RunInput, type RunResult } from '../lib/runner';
 import { getInitialInput, getPresets } from '../lib/runner-presets';
-import { OFFLINE_RUNNER_LABELS } from '../lib/ui-strings';
+import { localizedTryError, OFFLINE_RUNNER_LABELS } from '../lib/ui-strings';
 
 interface Props {
   locale: Locale;
@@ -14,8 +14,8 @@ interface Props {
 
 export default function TryItWidget({ locale, domain, op, kind, embedded = true }: Props) {
   const t = OFFLINE_RUNNER_LABELS[locale];
-  const presets = getPresets(domain, op);
-  const [input, setInput] = useState<RunInput>(() => getInitialInput(domain, op));
+  const presets = getPresets(domain, op, locale);
+  const [input, setInput] = useState<RunInput>(() => getInitialInput(domain, op, locale));
   const [result, setResult] = useState<RunResult | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -38,13 +38,13 @@ export default function TryItWidget({ locale, domain, op, kind, embedded = true 
   }
 
   useEffect(() => {
-    const initial = getInitialInput(domain, op);
+    const initial = getInitialInput(domain, op, locale);
     setInput(initial);
     setResult(null);
     if (!isGenerate) {
       void run(initial);
     }
-  }, [domain, op]);
+  }, [domain, op, locale]);
 
   function update(patch: Partial<RunInput>, autoRun = true) {
     const next = { ...input, ...patch };
@@ -55,7 +55,7 @@ export default function TryItWidget({ locale, domain, op, kind, embedded = true 
   }
 
   return (
-    <div class={`bi-try ${embedded ? '' : 'bi-try--standalone'}`}>
+    <div class={`bi-try not-content ${embedded ? '' : 'bi-try--standalone'}`}>
       {embedded && (
         <div class="bi-try-head">
           <strong>{t.tryTitle}</strong>
@@ -263,30 +263,33 @@ export default function TryItWidget({ locale, domain, op, kind, embedded = true 
 
       {loading && <p class="bi-try-note">{t.loadingMunicipality}</p>}
 
-      {result && !loading && (
-        <div class={`bi-try-out ${result.ok ? 'is-ok' : 'is-err'}`}>
-          <div class="bi-try-out-head">
-            <span>{result.ok ? t.resultLabel : t.errorLabel}</span>
-            {result.ok && typeof result.value === 'boolean' && (
-              <span class={`bi-badge ${result.value ? 'bi-badge--accent' : 'bi-badge--error'}`}>
-                {result.value ? t.validText : t.invalidText}
-              </span>
-            )}
-            {!result.ok && (
-              <span class="bi-badge bi-badge--error">{result.kind}</span>
-            )}
+      {result && !loading && (() => {
+        const errInfo = result.ok ? null : localizedTryError(locale, result.kind);
+        return (
+          <div class={`bi-try-out ${result.ok ? 'is-ok' : 'is-err'}`}>
+            <div class="bi-try-out-head">
+              <span>{result.ok ? t.resultLabel : t.errorLabel}</span>
+              {result.ok && typeof result.value === 'boolean' && (
+                <span class={`bi-badge ${result.value ? 'bi-badge--accent' : 'bi-badge--error'}`}>
+                  {result.value ? t.validText : t.invalidText}
+                </span>
+              )}
+              {errInfo && (
+                <span class="bi-badge bi-badge--error">{errInfo.badge}</span>
+              )}
+            </div>
+            <pre class="bi-try-pre">
+              <code>
+                {result.ok
+                  ? typeof result.value === 'string'
+                    ? result.value
+                    : JSON.stringify(result.value, null, 2)
+                  : errInfo?.message}
+              </code>
+            </pre>
           </div>
-          <pre class="bi-try-pre">
-            <code>
-              {result.ok
-                ? typeof result.value === 'string'
-                  ? result.value
-                  : JSON.stringify(result.value, null, 2)
-                : result.message}
-            </code>
-          </pre>
-        </div>
-      )}
+        );
+      })()}
     </div>
   );
 }

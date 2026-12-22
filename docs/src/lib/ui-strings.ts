@@ -158,3 +158,89 @@ export const OFFLINE_RUNNER_LABELS = {
     selectOp: 'Operación',
   },
 } as const;
+
+export const TRY_ERROR_LABELS: Record<Locale, Record<string, { badge: string; message: string }>> = {
+  'pt-BR': {
+    invalid_input: {
+      badge: 'Formato inválido',
+      message: 'O valor informado não tem o tamanho ou formato esperado.',
+    },
+    invalid_check_digit: {
+      badge: 'Dígito inválido',
+      message: 'O formato está correto, mas o dígito verificador não confere.',
+    },
+    invalid_argument: {
+      badge: 'Parâmetro inválido',
+      message: 'Confira os parâmetros e opções informados (por exemplo, UF ou data).',
+    },
+    out_of_range: {
+      badge: 'Fora da faixa',
+      message: 'O valor numérico ou a data está fora da faixa suportada.',
+    },
+    unsupported: {
+      badge: 'Não suportado',
+      message: 'Este caso ainda não possui regra ou dado suportado pela biblioteca.',
+    },
+    fallback: {
+      badge: 'Erro',
+      message: 'Não foi possível concluir a operação com os dados informados.',
+    },
+  },
+  en: {
+    invalid_input: {
+      badge: 'Invalid format',
+      message: 'The value does not match the expected length or shape.',
+    },
+    invalid_check_digit: {
+      badge: 'Bad check digit',
+      message: 'The shape is right, but the check digit does not match.',
+    },
+    invalid_argument: {
+      badge: 'Invalid argument',
+      message: 'Check the supplied options or parameters (such as UF or date).',
+    },
+    out_of_range: {
+      badge: 'Out of range',
+      message: 'The numeric value or date is outside the supported range.',
+    },
+    unsupported: {
+      badge: 'Unsupported',
+      message: 'This value is not currently supported by the library.',
+    },
+    fallback: {
+      badge: 'Error',
+      message: 'Could not complete the operation with the provided input.',
+    },
+  },
+  es: {
+    invalid_input: {
+      badge: 'Formato inválido',
+      message: 'El valor no tiene la longitud o el formato esperado.',
+    },
+    invalid_check_digit: {
+      badge: 'Dígito inválido',
+      message: 'El formato es correcto, pero el dígito verificador no coincide.',
+    },
+    invalid_argument: {
+      badge: 'Parámetro inválido',
+      message: 'Revisa los parámetros u opciones indicados (por ejemplo, UF o fecha).',
+    },
+    out_of_range: {
+      badge: 'Fuera de rango',
+      message: 'El valor numérico o la fecha está fuera del rango admitido.',
+    },
+    unsupported: {
+      badge: 'No admitido',
+      message: 'La librería aún no admite reglas o datos para este caso.',
+    },
+    fallback: {
+      badge: 'Error',
+      message: 'No se pudo completar la operación con los datos indicados.',
+    },
+  },
+};
+
+export function localizedTryError(locale: Locale, kind: string): { badge: string; message: string } {
+  const table = TRY_ERROR_LABELS[locale];
+  return table[kind] ?? table.fallback ?? { badge: 'Error', message: '' };
+}

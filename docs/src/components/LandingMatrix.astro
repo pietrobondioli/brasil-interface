@@ -40,7 +40,14 @@ const langs = [
   { label: 'Ruby', call: 'Cpf.valid?', pkg: 'brasil_interface', err: 'BrasilInterface::Error', floor: 'Ruby 3.2+' },
   { label: 'Dart', call: 'cpf.isValid', pkg: 'brasil_interface', err: 'BrasilInterfaceException', floor: 'Dart 3.0+' },
   { label: 'Elixir', call: 'Cpf.valid?', pkg: 'brasil_interface', err: '{:error, %Error{}}', floor: 'Elixir / OTP' },
-  { label: 'CLI', call: 'brasili cpf is-valid', pkg: 'brasili (--json)', err: '0 / 1 / 2', floor: 'CLI + MCP' },
+  { label: 'CLI', call: 'brasili cpf is-valid', pkg: 'brasili (--json)', err: '0 / 1 / 2', floor: 'Terminal' },
+  {
+    label: 'MCP',
+    call: 'validate { domain: "cpf" }',
+    pkg: 'brasili mcp',
+    err: 'isError + kind',
+    floor: 'AI stdio',
+  },
 ];
 ---
 

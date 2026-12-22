@@ -54,6 +54,9 @@ export default defineConfig({
         },
       },
       routeMiddleware: ['./src/middleware/sidebar.ts'],
+      components: {
+        PageTitle: './src/components/PageTitle.astro',
+      },
       sidebar: [],
       plugins: [starlightLinksValidator()],
     }),
