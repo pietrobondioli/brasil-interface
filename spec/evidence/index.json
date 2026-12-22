@@ -2160,13 +2160,13 @@
   {
    "id": "cep-massa-br",
    "status": "missing",
-   "reason": "Not bundled: its ranges match the tamnil gist numbers (DEC-151). Kept as a link: https://github.com/oazevedolucas/massa-br/blob/af5c55c5f02ccb9a25b5216c528b02e5132f1241/index.js, fetched 2026-12-22, sha256 120b58792acead064a7c6ae4f3ff0e6952ba41477c491321049dc57e1081b709. Its package.json (same commit, sha256 e0b12134783aa5b1511527bb34ab5b186255260c3589ea93fed831f81f73a859) is not kept either.",
+   "reason": "Not bundled: comparison only, not a basis of the table (DEC-151). Kept as a link: https://github.com/oazevedolucas/massa-br/blob/af5c55c5f02ccb9a25b5216c528b02e5132f1241/index.js, fetched 2026-12-22, sha256 120b58792acead064a7c6ae4f3ff0e6952ba41477c491321049dc57e1081b709. Its package.json (same commit, sha256 e0b12134783aa5b1511527bb34ab5b186255260c3589ea93fed831f81f73a859) is not kept either.",
    "checked": "2026-12-22"
   },
   {
    "id": "cep-kennyaires",
    "status": "missing",
-   "reason": "Not bundled: 6,056 of its 6,208 rows match the tamnil gist numbers (DEC-151). Kept as a link: https://github.com/kennyaires/faixas-de-cep-cidades-do-brasil/blob/161bb8671e582c299227c0280e7222f8cc85541a/faixas-de-cep.jl, fetched 2026-12-22, sha256 3117d0fbebf5f0a4e6e251afbf61be26554e769b6223b4575bafc8226bb88305. Its LICENSE (same commit, sha256 82904d45595d03633e1850face959ee30039452d1c80b619de94236c5cb129c7) is not kept either.",
+   "reason": "Not bundled: comparison only, not a basis of the table (DEC-151). Kept as a link: https://github.com/kennyaires/faixas-de-cep-cidades-do-brasil/blob/161bb8671e582c299227c0280e7222f8cc85541a/faixas-de-cep.jl, fetched 2026-12-22, sha256 3117d0fbebf5f0a4e6e251afbf61be26554e769b6223b4575bafc8226bb88305. Its LICENSE (same commit, sha256 82904d45595d03633e1850face959ee30039452d1c80b619de94236c5cb129c7) is not kept either.",
    "checked": "2026-12-22"
   },
   {

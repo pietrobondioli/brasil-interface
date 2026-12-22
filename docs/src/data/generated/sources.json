@@ -3430,7 +3430,7 @@
       "tier": 2,
       "status": "read",
       "url": "https://github.com/kennyaires/faixas-de-cep-cidades-do-brasil/blob/161bb8671e582c299227c0280e7222f8cc85541a/faixas-de-cep.jl",
-      "note": "Read at commit 161bb86 (2021-12-24). Fetched 2026-12-22, sha256 3117d0fbebf5f0a4e6e251afbf61be26554e769b6223b4575bafc8226bb88305. City rows only. Every row lies inside the state block of its UF. The first usable CEP is one above the block start in 6207 of 6208 rows. Not bundled. Comparison only (DEC-151); not a basis of the table.",
+      "note": "Read at commit 161bb86 (2021-12-24). Fetched 2026-12-22, sha256 3117d0fbebf5f0a4e6e251afbf61be26554e769b6223b4575bafc8226bb88305. City rows only. Not bundled. Comparison only (DEC-151); not a basis of the table.",
       "citedBy": []
     },
     {

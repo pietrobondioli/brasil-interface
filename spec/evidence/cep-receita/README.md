@@ -24,7 +24,7 @@ These files are the basis of `spec/data/cep-ranges.json`. They hold totals only:
    - At 3 rows, 27 blocks change: ES 29981 to 29985 (none to ES), CE 63971 to 63982 (none to CE), GO 72981 to 72990 (none to GO).
    - At 10 rows, 131 blocks change: SP 19991 to 19999 (SP to none), DF 72774 to 72799 (DF to none), DF 73404 to 73499 (DF to none). GO does not change at 10 rows.
    - These 158 blocks are unsupported, unless CNES settles the block on its own with the same 5-row, 95% rule. Only block 72982 (GO, 5 CNES rows) passes. Gaps do not close across these blocks.
-5. Typing errors: at 5 rows and 95%, 18 rows in 17 blocks disagree with their block's state. Block 00000 has no state: its 156 rows spread across 25 states, PE the largest with 18.
+5. Block 00000 has no state: its 156 rows spread across 25 states, PE the largest with 18.
 
 ## Result
 
