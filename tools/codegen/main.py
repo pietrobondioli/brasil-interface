@@ -48,8 +48,10 @@ def main() -> None:
     """Write the cases, run every backend, then delete the generated files no backend wrote."""
     domains = model.load()
     for d in domains:
-        doc = {"$comment": HEADER, "domain": d.id, "package": d.package, "cases": model.cases(d.id)}
-        write(model.ROOT / "spec/cases" / f"{d.id}.json", json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+        mine = {f.id for f in d.functions}
+        cases = [c for c in model.cases(d.id) if not d.split or c["fn"] in mine]
+        doc = {"$comment": HEADER, "domain": d.id, "package": d.package, "cases": cases}
+        write(model.ROOT / "spec/cases" / f"{d.case_file}.json", json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
     failed: list[str] = []
     for backend in sorted((HERE / "langs").glob("*.py")):
         if backend.name.startswith("_"):

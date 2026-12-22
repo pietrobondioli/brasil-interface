@@ -64,7 +64,7 @@ module BrasilInterface
       Apis::Item.list(fn, body).map { |raw| holiday_of(raw) }.sort_by { |holiday| [holiday.date, holiday.name] }
     end
 
-    # The car brands of the FIPE table, by code. The price lookup is not specified (R10, DEC-118).
+    # The car brands of the FIPE table, by code. The price lookup is not specified (R10, DEC-119).
     def fipe(base_url: BASE_URL, timeout: Apis::Http::DEFAULT_TIMEOUT, user_agent: Apis::Http::USER_AGENT)
       fn = "brasilApi.fipe"
       body = Apis::Http.get_json(Apis::Http.client(fn, BASE_URL, base_url:, timeout:, user_agent:), "/api/fipe/marcas/v1")
@@ -95,7 +95,7 @@ module BrasilInterface
       Apis::Item.list(fn, body).map { |raw| participant_of(raw) }.sort_by(&:ispb)
     end
 
-    # Whether a `.br` domain is free to register. An availability lookup, not RDAP (R16, R17, DEC-120).
+    # Whether a `.br` domain is free to register. An availability lookup, not RDAP (R16, R17, DEC-121).
     def registro_br_availability(domain, base_url: BASE_URL, timeout: Apis::Http::DEFAULT_TIMEOUT, user_agent: Apis::Http::USER_AGENT)
       fn = "brasilApi.registroBrAvailability"
       client = Apis::Http.client(fn, BASE_URL, base_url:, timeout:, user_agent:)
@@ -110,7 +110,7 @@ module BrasilInterface
       Apis::Item.list(fn, body).map { |raw| rate_of(raw) }.sort_by(&:name)
     end
 
-    # The forecast of a CPTEC city by its city code, or nil when there is no such city (R19, R20, DEC-121).
+    # The forecast of a CPTEC city by its city code, or nil when there is no such city (R19, R20, DEC-122).
     def cptec(city_id, base_url: BASE_URL, timeout: Apis::Http::DEFAULT_TIMEOUT, user_agent: Apis::Http::USER_AGENT)
       fn = "brasilApi.cptec"
       client = Apis::Http.client(fn, BASE_URL, base_url:, timeout:, user_agent:)
@@ -171,7 +171,7 @@ module BrasilInterface
         started_on: raw.opt_text("inicio_operacao"))
     end
 
-    # The status is one of the three the service gives. Another one is a change of shape (R17, DEC-120).
+    # The status is one of the three the service gives. Another one is a change of shape (R17, DEC-121).
     def availability_of(fn, raw)
       status = raw.text("status")
       raise Apis::Http.mismatch(fn) unless AVAILABILITY.include?(status)

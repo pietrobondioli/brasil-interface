@@ -21,7 +21,7 @@ public final class Cep {
 
   private Cep() {}
 
-  /** A Brazilian address. Only the fields both providers give (cep.R17, DEC-116). */
+  /** A Brazilian address. Only the fields both providers give (cep.R17, DEC-117). */
   public record CepAddress(
       String cep, String uf, String city, String neighborhood, String street) {}
 

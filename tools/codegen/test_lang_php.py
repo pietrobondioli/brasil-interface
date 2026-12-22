@@ -125,7 +125,11 @@ def test_call_passes_the_arguments_then_the_options_by_name() -> None:
 
 def test_an_enum_option_becomes_a_case_of_its_enum() -> None:
     mode = model.Option("mode", "enum<strict,loose>", default="strict")
-    want = r"mode: \BrasilInterface\Mode::from(self::text('demo.check', $options, 'mode', 'strict'))"
+    want = (
+        r"mode: \BrasilInterface\Mode::tryFrom(self::text('demo.check', $options, 'mode', 'strict'))"
+        r" ?? throw \BrasilInterface\BrasilInterfaceException::badArgument("
+        r"'demo.check', 'mode', 'C-OPT-2', 'mode is not a known value')"
+    )
     assert php.option(CORE, "demo.check", mode) == want
 
 

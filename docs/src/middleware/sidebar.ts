@@ -28,7 +28,10 @@ export const onRequest = defineRouteMiddleware((context) => {
   const mcpGuide = mcpGuideHref(locale);
   const mcpRef = mcpRefHref(locale);
 
-  const domainsById = new Map(catalog.map((d) => [d.id, d]));
+  // A split domain (DEC-3) has two entries with one id; the core half wins, as the sidebar lists the core functions.
+  const domainsById = new Map(
+    [...catalog].sort((a, b) => Number(a.package === 'core') - Number(b.package === 'core')).map((d) => [d.id, d]),
+  );
 
   const t =
     locale === 'en'

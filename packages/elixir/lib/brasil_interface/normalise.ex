@@ -43,27 +43,45 @@ defmodule BrasilInterface.Normalise do
   @doc """
   Return `{:ok, canonical}` or `{:error, %Error{kind: :invalid_input}}` for `value`.
 
-  `separators` is a string of ASCII characters to drop, `pattern` must match the whole result,
-  and `rule` is the domain's shape rule (`"cpf.R1"`), given on a wrong shape.
+  `separators` is a string of ASCII characters to drop, and `pattern` must match the whole result.
+  `rule` is the domain's shape rule (`"cpf.R1"`) given on a wrong shape, or a function that takes
+  the shape (nil when the value is not text) and returns the id of the rule that failed (C-ERR-3).
   """
-  @spec canonical(String.t(), term(), String.t(), Regex.t(), String.t()) ::
+  @spec canonical(
+          String.t(),
+          term(),
+          String.t(),
+          Regex.t(),
+          String.t() | (String.t() | nil -> String.t())
+        ) ::
           {:ok, String.t()} | {:error, Error.t()}
   def canonical(function, value, separators, pattern, rule) do
-    dropped = String.to_charlist(separators)
+    shape = shape_of(value, separators)
 
-    with text when is_binary(text) <- bounded(value),
-         shape =
-           text
-           |> String.to_charlist()
-           |> Enum.reject(&(&1 in dropped))
-           |> Enum.map(&ascii_upper/1)
-           |> List.to_string(),
-         true <- Regex.match?(pattern, shape) do
+    if shape && Regex.match?(pattern, shape) do
       {:ok, shape}
     else
-      _other ->
-        {:error,
-         Error.new(:invalid_input, function, "#{function}: value has the wrong shape", rule)}
+      rule_id = if is_function(rule), do: rule.(shape), else: rule
+
+      {:error,
+       Error.new(:invalid_input, function, "#{function}: value has the wrong shape", rule_id)}
+    end
+  end
+
+  # The bounded text without the separators, ASCII a-z upper-cased; nil when the value is not text.
+  defp shape_of(value, separators) do
+    case bounded(value) do
+      nil ->
+        nil
+
+      text ->
+        dropped = String.to_charlist(separators)
+
+        text
+        |> String.to_charlist()
+        |> Enum.reject(&(&1 in dropped))
+        |> Enum.map(&ascii_upper/1)
+        |> List.to_string()
     end
   end
 

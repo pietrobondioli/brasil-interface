@@ -142,9 +142,10 @@ impl<'a> Request<'a> {
         self.refuse(format!("unknown function {}", self.id))
     }
 
+    /// An enum option whose value the generated code does not know. Names the option (C-OPT-2).
     #[must_use]
     pub fn bad_choice(&self, name: &str, value: &str) -> Failure {
-        self.refuse(format!("option {name} cannot be {value}"))
+        self.refuse_option(name, "C-OPT-2", &format!("cannot be {value}"))
     }
 
     /// A string argument.

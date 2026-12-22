@@ -116,8 +116,9 @@ Map<String, Object?> _jsonPixParticipant(brasil_api.PixParticipant r) => {
   'startedOn': r.startedOn,
 };
 
-Map<String, Object?> _jsonDomainAvailability(brasil_api.DomainAvailability r) =>
-    {'domain': r.domain, 'available': r.available};
+Map<String, Object?> _jsonDomainAvailability(
+  brasil_api.DomainAvailability r,
+) => {'domain': r.domain, 'available': r.available};
 
 Map<String, Object?> _jsonRate(brasil_api.Rate r) => {
   'name': r.name,

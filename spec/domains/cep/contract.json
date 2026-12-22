@@ -4,12 +4,26 @@
   "status": "draft",
   "specVersion": "0.1.0",
   "title": {
-    "pt-BR": "CEP (endereços por provedor)",
-    "en": "CEP (addresses by provider)"
+    "pt-BR": "CEP",
+    "en": "CEP"
   },
   "summary": {
-    "pt-BR": "Cliente de rede (apis) de endereços por CEP e por UF, cidade e logradouro: ViaCEP e BrasilAPI. Sem chave.",
-    "en": "Network client (apis) for addresses by CEP, and by UF, city and street: ViaCEP and BrasilAPI. No key."
+    "pt-BR": "CEP: 8 dígitos, exibido como 00000-000. Só a forma é checada offline. Endereços por CEP e por UF, cidade e logradouro: ViaCEP e BrasilAPI. Sem chave.",
+    "en": "CEP: 8 digits, shown as 00000-000. Only the shape is checked offline. Addresses by CEP, and by UF, city and street: ViaCEP and BrasilAPI. No key."
+  },
+  "normalisation": {
+    "separators": [
+      ".",
+      "-",
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      8
+    ],
+    "padding": null,
+    "mask": "ddddd-ddd"
   },
   "types": {
     "CepAddress": {
@@ -27,12 +41,103 @@
         "pt-BR": "Depois da normalização o valor tem exatamente 8 dígitos ASCII. Forma canônica `01310100`",
         "en": "After normalisation the value has exactly 8 ASCII digits. Canonical form `01310100`"
       },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "correios-guia-enderecamento",
+          "locator": "Guia de Endereçamento, definição de CEP: \"conjunto numérico de oito dígitos\"; exemplo 01311-000",
+          "status": "read"
+        },
+        {
+          "id": "correios-tudo-sobre-cep",
+          "locator": "Tudo sobre CEP, definição de CEP: \"constituído de oito algarismos\"",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cep.R2",
+      "text": {
+        "pt-BR": "Os separadores são `.`, `-` e espaço ASCII, em qualquer posição e quantidade. Qualquer outro caractere torna o valor inválido",
+        "en": "The separators are `.`, `-` and the ASCII space, at any position and in any number. Any other character makes the value invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cep.R3",
+      "text": {
+        "pt-BR": "Só dígitos ASCII `0`-`9`. Letras, dígitos de outro alfabeto e largura total são inválidos",
+        "en": "Only ASCII digits `0`-`9`. Letters, digits from other scripts and full-width digits are invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cep.R4",
+      "text": {
+        "pt-BR": "Não há checagem de existência offline. O CEP não tem dígito verificador próprio. O guia traz um \"Validador do CEP Destino\" de 1 dígito, calculado com os 8 dígitos, mas ele é campo da etiqueta e não valida o CEP. Um valor de 8 dígitos que cumpre R1-R3 pode não existir",
+        "en": "There is no existence check offline. The CEP has no check digit of its own. The guide shows a \"Validador do CEP Destino\" of 1 digit, computed from the 8 digits, but it is a label field and does not validate the CEP. An 8-digit value that meets R1-R3 may not exist"
+      },
       "provenance": "consensus",
       "sources": [
         {
           "id": "correios-guia-enderecamento",
-          "locator": "título lido; corpo não lido (R1)",
+          "locator": "Guia de Endereçamento, \"Validador do CEP Destino\" (linha de dados da etiqueta): campo da etiqueta, não dígito do CEP",
+          "status": "read"
+        },
+        {
+          "id": "correios-busca-cep",
+          "locator": "Busca CEP: consulta por CEP, sem lista em massa",
           "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "cep.R5",
+      "text": {
+        "pt-BR": "`isValid` devolve `true` se e só se o valor cumpre R1-R3. Nunca lança erro por causa do valor. Checagem de faixa por UF só entra depois que `data.cepRanges` for lido",
+        "en": "`isValid` returns `true` if and only if the value meets R1-R3. It never raises an error because of the value. A check against UF ranges only comes in after `data.cepRanges` is read"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cep.R6",
+      "text": {
+        "pt-BR": "`format` devolve `00000-000` para um valor que cumpre R1-R3. Outro valor lança `invalid_input`. Não há máscara parcial",
+        "en": "`format` returns `00000-000` for a value that meets R1-R3. Any other value raises `invalid_input`. There is no partial mask"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "correios-guia-enderecamento",
+          "locator": "Guia de Endereçamento, definição de CEP, exemplo 01311-000 (máscara só no exemplo)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cep.R7",
+      "text": {
+        "pt-BR": "`generate` devolve um valor que cumpre R1-R3, na forma canônica, salvo `formatted: true`. O valor é só para teste: pode ser um CEP em uso (C-SIG-5)",
+        "en": "`generate` returns a value that meets R1-R3, in canonical form unless `formatted: true`. `isValid` returns `true` for it. The value is for testing only: it may be a CEP in use (C-SIG-5)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cep.R8",
+      "text": {
+        "pt-BR": "`generate` escolhe o número dentro de uma faixa de UF conhecida. Hoje isso não é garantido, porque `data.cepRanges` não foi lido. Até lá, a única garantia é R7",
+        "en": "`generate` picks a number inside a range of a known UF. This is not guaranteed today, because `data.cepRanges` was not read. Until then, the only guarantee is R7"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "correios-guia-enderecamento",
+          "locator": "Guia de Endereçamento, corpo lido: sem faixas por UF",
+          "status": "read"
         }
       ]
     },
@@ -125,8 +230,8 @@
     {
       "id": "cep.R17",
       "text": {
-        "pt-BR": "O registro `CepAddress` tem só os campos que os dois provedores dão: `cep` (8 dígitos, sem traço), `uf`, `city` (cidade), `neighborhood` (bairro) e `street` (logradouro). Campo vazio do provedor vira texto vazio. Complemento, código IBGE, DDD e coordenadas ficam de fora (DEC-116).",
-        "en": "The `CepAddress` record has only the fields both providers give: `cep` (8 digits, no hyphen), `uf`, `city`, `neighborhood` and `street`. An empty field from the provider becomes empty text. Complement, IBGE code, DDD and coordinates are left out (DEC-116)."
+        "pt-BR": "O registro `CepAddress` tem só os campos que os dois provedores dão: `cep` (8 dígitos, sem traço), `uf`, `city` (cidade), `neighborhood` (bairro) e `street` (logradouro). Campo vazio do provedor vira texto vazio. Complemento, código IBGE, DDD e coordenadas ficam de fora (DEC-117).",
+        "en": "The `CepAddress` record has only the fields both providers give: `cep` (8 digits, no hyphen), `uf`, `city`, `neighborhood` and `street`. An empty field from the provider becomes empty text. Complement, IBGE code, DDD and coordinates are left out (DEC-117)."
       },
       "provenance": "convention",
       "sources": []
@@ -152,8 +257,8 @@
     {
       "id": "cep.R20",
       "text": {
-        "pt-BR": "Com `provider: brasilApi`, uma resposta 404 devolve `none`. O BrasilAPI usa o mesmo 404 quando nenhum serviço acha o CEP e quando um serviço não responde: o corpo lista os erros por serviço e não separa os dois casos. A biblioteca não separa, então este caso é limitação do provedor (DEC-117). Para uma resposta exata, use `viaCep`.",
-        "en": "With `provider: brasilApi`, a 404 reply gives `none`. BrasilAPI uses the same 404 when no service finds the CEP and when a service does not answer: the body lists the errors per service and does not tell the two cases apart. The library does not tell them apart either, so this case is a limit of the provider (DEC-117). For an exact answer, use `viaCep`."
+        "pt-BR": "Com `provider: brasilApi`, uma resposta 404 devolve `none`. O BrasilAPI usa o mesmo 404 quando nenhum serviço acha o CEP e quando um serviço não responde: o corpo lista os erros por serviço e não separa os dois casos. A biblioteca não separa, então este caso é limitação do provedor (DEC-118). Para uma resposta exata, use `viaCep`.",
+        "en": "With `provider: brasilApi`, a 404 reply gives `none`. BrasilAPI uses the same 404 when no service finds the CEP and when a service does not answer: the body lists the errors per service and does not tell the two cases apart. The library does not tell them apart either, so this case is a limit of the provider (DEC-118). For an exact answer, use `viaCep`."
       },
       "provenance": "convention",
       "sources": []
@@ -169,6 +274,81 @@
     }
   ],
   "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor tem a forma de um CEP: 8 dígitos depois da normalização.",
+        "en": "Tells whether the value has the shape of a CEP: 8 digits after normalisation."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "cep.R1",
+        "cep.R2",
+        "cep.R3",
+        "cep.R4",
+        "cep.R5"
+      ],
+      "errors": []
+    },
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "Formata como 00000-000.",
+        "en": "Formats as 00000-000."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "cep.R1",
+        "cep.R2",
+        "cep.R3",
+        "cep.R6"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "generate": {
+      "kind": "generate",
+      "summary": {
+        "pt-BR": "Gera um CEP de 8 dígitos. Só para dados de teste.",
+        "en": "Generates an 8-digit CEP. Test data only."
+      },
+      "params": [],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "cep.R6",
+        "cep.R7",
+        "cep.R8"
+      ],
+      "errors": [
+        "invalid_argument"
+      ],
+      "options": [
+        {
+          "name": "formatted",
+          "type": "bool",
+          "default": false
+        }
+      ]
+    },
     "getAddressInfo": {
       "kind": "network",
       "summary": {
@@ -325,6 +505,645 @@
     }
   },
   "cases": [
+    {
+      "id": "cep.isValid.0001",
+      "fn": "cep.isValid",
+      "args": [
+        "01311-000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cep.R1",
+        "cep.R2",
+        "cep.R5"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "correios-guia-enderecamento",
+        "locator": "Guia de Endereçamento, definição de CEP, exemplo 01311-000"
+      }
+    },
+    {
+      "id": "cep.isValid.0002",
+      "fn": "cep.isValid",
+      "args": [
+        "01311000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cep.R1",
+        "cep.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cep.R1"
+      }
+    },
+    {
+      "id": "cep.isValid.0003",
+      "fn": "cep.isValid",
+      "args": [
+        " 01310-100 "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cep.R2",
+        "cep.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cep.isValid.0004",
+      "fn": "cep.isValid",
+      "args": [
+        "01310 100"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cep.R2",
+        "cep.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cep.isValid.0005",
+      "fn": "cep.isValid",
+      "args": [
+        "1310100"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cep.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cep.isValid.0006",
+      "fn": "cep.isValid",
+      "args": [
+        "013101000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cep.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cep.R1"
+      }
+    },
+    {
+      "id": "cep.isValid.0007",
+      "fn": "cep.isValid",
+      "args": [
+        "01310-10a"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cep.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "cep.isValid.0008",
+      "fn": "cep.isValid",
+      "args": [
+        "０１３１０１００"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cep.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "cep.isValid.0009",
+      "fn": "cep.isValid",
+      "args": [
+        "01310/100"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cep.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cep.isValid.0010",
+      "fn": "cep.isValid",
+      "args": [
+        "00000000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cep.R4",
+        "cep.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cep.R5"
+      }
+    },
+    {
+      "id": "cep.isValid.0011",
+      "fn": "cep.isValid",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cep.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-1"
+      }
+    },
+    {
+      "id": "cep.isValid.0012",
+      "fn": "cep.isValid",
+      "args": [
+        "   "
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cep.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cep.isValid.0013",
+      "fn": "cep.isValid",
+      "args": [
+        "01311-000                                                                                                                                                                                                                                                       "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cep.R2",
+        "cep.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cep.isValid.0014",
+      "fn": "cep.isValid",
+      "args": [
+        "01311-000                                                                                                                                                                                                                                                        "
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cep.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cep.isValid.0015",
+      "fn": "cep.isValid",
+      "args": [
+        "01311-000                                                                                                                                                                                                                                                      😀"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cep.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cep.isValid.0016",
+      "fn": "cep.isValid",
+      "args": [
+        "01311-000                                                                                                                                                                                                                                                       😀"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cep.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cep.format.0001",
+      "fn": "cep.format",
+      "args": [
+        "01311000"
+      ],
+      "expect": {
+        "returns": "01311-000"
+      },
+      "rules": [
+        "cep.R1",
+        "cep.R6"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "correios-guia-enderecamento",
+        "locator": "Guia de Endereçamento, definição de CEP, exemplo 01311-000"
+      }
+    },
+    {
+      "id": "cep.format.0002",
+      "fn": "cep.format",
+      "args": [
+        "01310100"
+      ],
+      "expect": {
+        "returns": "01310-100"
+      },
+      "rules": [
+        "cep.R1",
+        "cep.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cep.R6"
+      }
+    },
+    {
+      "id": "cep.format.0003",
+      "fn": "cep.format",
+      "args": [
+        " 01310-100 "
+      ],
+      "expect": {
+        "returns": "01310-100"
+      },
+      "rules": [
+        "cep.R2",
+        "cep.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cep.format.0004",
+      "fn": "cep.format",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cep.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cep.format.0005",
+      "fn": "cep.format",
+      "args": [
+        "   "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cep.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cep.format.0006",
+      "fn": "cep.format",
+      "args": [
+        "1310100"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cep.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cep.format.0007",
+      "fn": "cep.format",
+      "args": [
+        "013101000"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cep.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cep.R1"
+      }
+    },
+    {
+      "id": "cep.format.0008",
+      "fn": "cep.format",
+      "args": [
+        "01310/100"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cep.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cep.format.0009",
+      "fn": "cep.format",
+      "args": [
+        "01310-10a"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cep.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "cep.format.0010",
+      "fn": "cep.format",
+      "args": [
+        "０１３１０１００"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cep.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "cep.format.0011",
+      "fn": "cep.format",
+      "args": [
+        "01311-000                                                                                                                                                                                                                                                       "
+      ],
+      "expect": {
+        "returns": "01311-000"
+      },
+      "rules": [
+        "cep.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cep.format.0012",
+      "fn": "cep.format",
+      "args": [
+        "01311-000                                                                                                                                                                                                                                                        "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cep.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cep.generate.0001",
+      "fn": "cep.generate",
+      "args": [],
+      "expect": {
+        "property": {
+          "name": "generateIsValid"
+        }
+      },
+      "rules": [
+        "cep.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-5"
+      }
+    },
+    {
+      "id": "cep.generate.0002",
+      "fn": "cep.generate",
+      "args": [],
+      "expect": {
+        "matches": "^[0-9]{8}$"
+      },
+      "rules": [
+        "cep.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-6"
+      }
+    },
+    {
+      "id": "cep.generate.0003",
+      "fn": "cep.generate",
+      "args": [],
+      "options": {
+        "formatted": true
+      },
+      "expect": {
+        "property": {
+          "name": "generateIsValid"
+        }
+      },
+      "rules": [
+        "cep.R6",
+        "cep.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-5"
+      }
+    },
+    {
+      "id": "cep.generate.0004",
+      "fn": "cep.generate",
+      "args": [],
+      "options": {
+        "formatted": true
+      },
+      "expect": {
+        "matches": "^[0-9]{5}-[0-9]{3}$"
+      },
+      "rules": [
+        "cep.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cep.R6"
+      }
+    },
+    {
+      "id": "cep.generate.0005",
+      "fn": "cep.generate",
+      "args": [],
+      "expect": {
+        "property": {
+          "name": "generateIsValid"
+        }
+      },
+      "rules": [
+        "cep.R7",
+        "cep.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-5"
+      }
+    },
+    {
+      "id": "cep.generate.0006",
+      "fn": "cep.generate",
+      "args": [],
+      "options": {
+        "formatted": "yes"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "cep.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-2"
+      },
+      "tags": [
+        "bad-option-value"
+      ]
+    },
+    {
+      "id": "cep.generate.0007",
+      "fn": "cep.generate",
+      "args": [],
+      "options": {
+        "obfusc": true
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "cep.R7"
+      ],
+      "tags": [
+        "unknown-option"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-1"
+      }
+    },
     {
       "id": "cep.getAddressInfo.0001",
       "fn": "cep.getAddressInfo",

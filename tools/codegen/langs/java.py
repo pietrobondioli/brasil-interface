@@ -93,12 +93,21 @@ def shared_types(domains: list[model.Domain]) -> set[str]:
     return out
 
 
-def option_line(o: model.Option, fn: str) -> str:
-    """Return the statement that sets one option. An option the request leaves out keeps the library default."""
+def option_line(o: model.Option, fn: str) -> list[str]:
+    """Return the statement that sets one option.
+
+    It breaks before `.ifPresent` when google-java-format would break it.
+    An option the request leaves out keeps the library default.
+    """
     name = names.camel(o.name)
     if o.enum_values:
-        return f'Adapter.choice("{fn}", o, "{o.name}", {names.pascal(o.name)}.class).ifPresent(b::{name});'
-    return f'Adapter.{"flag" if o.type == "bool" else "string"}("{fn}", o, "{o.name}").ifPresent(b::{name});'
+        head = f'Adapter.choice("{fn}", o, "{o.name}", {names.pascal(o.name)}.class)'
+    else:
+        head = f'Adapter.{"flag" if o.type == "bool" else "string"}("{fn}", o, "{o.name}")'
+    line = f"{head}.ifPresent(b::{name});"
+    if len(f"{IND * 2}{line}") <= WIDTH:
+        return [line]
+    return [head, f"{IND * 2}.ifPresent(b::{name});"]
 
 
 def options_lines(d: model.Domain, f: model.Function) -> list[str]:
@@ -109,7 +118,7 @@ def options_lines(d: model.Domain, f: model.Function) -> list[str]:
     lines = [f"var b = {options_cls(d, f)}.builder();"]
     if d.package == "apis":
         lines.append(f'b.clientOptions(Adapter.clientOptions("{f.id}", o));')
-    return [*lines, *(option_line(o, f.id) for o in own), "var options = b.build();"]
+    return [*lines, *(x for o in own for x in option_line(o, f.id)), "var options = b.build();"]
 
 
 def argument(t: str, i: int, fn: str) -> str:

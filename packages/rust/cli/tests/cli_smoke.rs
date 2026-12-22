@@ -10,7 +10,7 @@ use std::process::{Command, Output, Stdio};
 
 use serde_json::{Value, json};
 
-use replay::{NETWORK, Replay, cases, domain, get};
+use replay::{Replay, cases, domain, get};
 
 type TestResult = Result<(), Box<dyn Error>>;
 
@@ -77,7 +77,7 @@ fn spec_cases_match_the_binary() -> TestResult {
     let mut ran = 0;
     let mut failures = Vec::new();
     for case in cases("spec/cases")? {
-        if NETWORK.contains(&domain(&case)) {
+        if get(&case, "package").as_str() == Some("apis") {
             continue;
         }
         let Some((argv, code, want)) = command(&case) else {

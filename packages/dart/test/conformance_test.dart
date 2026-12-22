@@ -33,14 +33,17 @@ Set<String> _naTags() {
 /// Every case the unit runs: not a property case, not tagged as n/a.
 List<Map<String, Object?>> _loadCases() {
   final naTags = _naTags();
-  // The network domains are the apis package's (conformance.json).
-  const network = ['bcbSgs', 'ibge', 'brasilApi', 'cep'];
+  // Only the core package's files: a split domain has an apis file too (DEC-3).
   final files =
       _casesDir()
           .listSync()
           .whereType<File>()
           .where((f) => f.path.endsWith('.json'))
-          .where((f) => !network.any(f.path.contains))
+          .where(
+            (f) =>
+                (jsonDecode(f.readAsStringSync()) as Map<String, Object?>)['package'] ==
+                'core',
+          )
           .toList()
         ..sort((a, b) => a.path.compareTo(b.path));
   return [

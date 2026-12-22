@@ -79,7 +79,7 @@ internal static class Args
         _ => throw WrongType(request, name),
     };
 
-    /// <summary>An enum option by its exact lowercase name. Text with no variant throws, which the runner reports as a crash.</summary>
+    /// <summary>An enum option by its exact lowercase name. Text with no variant is invalid_argument naming the option (C-OPT-2).</summary>
     internal static T Choice<T>(JsonElement request, string name, string fallback)
         where T : struct, Enum
     {
@@ -89,7 +89,15 @@ internal static class Args
             { ValueKind: JsonValueKind.String } value => value.GetString(),
             _ => throw WrongType(request, name),
         };
-        return Enum.GetValues<T>().Single(variant => JsonNamingPolicy.CamelCase.ConvertName(variant.ToString()) == text);
+        foreach (T variant in Enum.GetValues<T>())
+        {
+            if (JsonNamingPolicy.CamelCase.ConvertName(variant.ToString()) == text)
+            {
+                return variant;
+            }
+        }
+
+        throw WrongType(request, name);
     }
 
     private static BrasilInterfaceException WrongType(JsonElement request, string name)

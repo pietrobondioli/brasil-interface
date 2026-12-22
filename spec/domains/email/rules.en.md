@@ -1,19 +1,19 @@
 # E-mail (`email`)
 
-> Catalog (generated, do not edit): family `contact` · `email.isValid` (consensus, read, no contract yet)
+> Catalog (generated, do not edit): family `contact` · `email.isValid` (consensus, read)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
 ## What it is
 
-An e-mail address as a text string: a local part, one `@`, and a domain. No government issues or defines e-mail addresses, so there is no official rule. We ship the WHATWG "valid e-mail address" definition (DEC-60), which is the syntax HTML uses for `<input type="email">`. The check is syntax only. It does not test that the domain exists or that the mailbox does.
+An e-mail address as a text string: a local part, one `@`, and a domain. No government issues or defines e-mail addresses, so there is no official rule (DEC-60). We ship the WHATWG "valid e-mail address" definition (DEC-46), which is the syntax HTML uses for `<input type="email">`. The check is syntax only. It does not test that the domain exists or that the mailbox does.
 
 ## Sources
 
 | Id | Source | Tier | Locator | Status | Notes |
 |---|---|---|---|---|---|
 | `whatwg-html-email` | WHATWG HTML Living Standard, "valid e-mail address" | 2 | `https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address`, fetched 2026-12-20 | read | The only source for the rules below. Not a government source. The definition is an ABNF grammar plus a regular expression. We read a summary of the page, so the regular expression must be checked against the page before the spec is final (Open point 1). The page sets no overall length limit. The 63-character label limit is cited to RFC 1034 section 3.5 in the grammar comment. |
-| `ietf-rfc5322` | IETF RFC 5322, sections 3.2.3 and 3.4.1 | 2 | `https://www.rfc-editor.org/rfc/rfc5322` | not used | Fetched on 2026-05-19. Not used by any rule: DEC-60 picks WHATWG. Its `addr-spec` grammar is wider (quoted strings, comments, folding). |
+| `ietf-rfc5322` | IETF RFC 5322, sections 3.2.3 and 3.4.1 | 2 | `https://www.rfc-editor.org/rfc/rfc5322` | not used | Fetched on 2026-05-19. Not used by any rule: DEC-46 picks WHATWG. Its `addr-spec` grammar is wider (quoted strings, comments, folding). |
 
 What the sources do **not** settle: a total length limit (RFC 5321 gives 64 characters for the local part and 254 for the address; we did not read RFC 5321), IDN and Unicode addresses (Open point 3), and whether a dot can start, end or repeat in the local part (WHATWG says yes; RFC 5322 says no).
 
@@ -25,18 +25,18 @@ What the sources do **not** settle: a total length limit (RFC 5321 gives 64 char
 
 ## Normalisation
 
-- C-NORM-2 (trim) applies first (R1).
+- C-NORM-8 (256 cap, R2) applies first, to the raw value. Then the trim (C-NORM-2, R1).
 - C-NORM-3 does not apply: there is no separator set. Spaces and other characters make the value invalid.
 - Case: the source defines no case rule. The regular expression accepts both cases (C-NORM-5, R7). No lower-casing.
-- Length: no padding. C-NORM-8 cap of 256 characters (R2).
+- Length: no padding. C-NORM-8 cap of 256 Unicode code points, counted before the trim (R2).
 - Canonical form: none. The function returns true or false only. No `format` or `parse` exists for this domain.
 
 ## Rules
 
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `email.R1` | The value is trimmed (C-NORM-2) before any other check. WHATWG's own input-field cleaning also strips leading and trailing ASCII whitespace, but that is not part of the validity definition | isValid | C-NORM-2 | convention | n/a |
-| `email.R2` | A raw value longer than 256 characters is `false`, without further work | isValid | C-NORM-8 | convention | n/a |
+| `email.R1` | The value is trimmed (C-NORM-2) after the R2 cap and before any other check. WHATWG's own input-field cleaning also strips leading and trailing ASCII whitespace, but that is not part of the validity definition | isValid | C-NORM-2 | convention | n/a |
+| `email.R2` | A raw value longer than 256 Unicode code points is `false`, without further work. The count is made before the trim (C-NORM-8) | isValid | C-NORM-8 | convention | n/a |
 | `email.R3` | The value is valid when it matches the WHATWG `email` production: one `@`, a local part of one or more characters from `atext` or `.`, and a domain of one or more labels joined by `.`. Regular expression as in the source: `^[a-zA-Z0-9.!#$%&'*+/=?^_`{\|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$` | isValid | `whatwg-html-email`, "valid e-mail address" | consensus | read |
 | `email.R4` | Each domain label is 1 to 63 characters: ASCII letters, digits and hyphens, not starting or ending with a hyphen | isValid | `whatwg-html-email` (grammar; 63 from RFC 1034 section 3.5 as cited there) | consensus | read |
 | `email.R5` | A domain may be a single label (`a@b`, `user@localhost`) or all digits (`user@192.168.0.1`). There is no check of the top-level domain | isValid | `whatwg-html-email` (no TLD rule) | consensus | read |
@@ -48,7 +48,7 @@ What the sources do **not** settle: a total length limit (RFC 5321 gives 64 char
 | `email.R11` | A non-string or empty value is `false` | isValid | C-SIG-1 | convention | n/a |
 | `email.R12` | The check is syntax only. It does not query DNS, MX records or mailboxes | isValid | DEC-60 | convention | n/a |
 
-Algorithm (R1-R9, in order): trim (R1); if longer than 256 characters, false (R2); if the value does not contain exactly one `@`, false (R9); check the local part against the `atext` and dot set (R3, R6); check each domain label (R4, R5, R8); true if every check passes; otherwise false.
+Algorithm (in order): if the raw value is longer than 256 code points, false (R2); trim (R1); if the value does not contain exactly one `@`, false (R9); check the local part against the `atext` and dot set (R3, R6); check each domain label (R4, R5, R8); true if every check passes; otherwise false.
 
 ## Edge cases
 
@@ -69,7 +69,8 @@ Algorithm (R1-R9, in order): trim (R1); if longer than 256 characters, false (R2
 - `"user@"` + 63 `a` + `".com"`: `true`. The same with 64 `a`: `false` (R4).
 - 100 `a` in the local part: `true`. WHATWG sets no local-part limit. RFC 5321's 64 is not applied (Open point 4).
 - `"user@example.com "` (trailing space): `true` after the trim (R1). Without the trim it is `false`.
-- A value longer than 256 characters: `false` (R2).
+- A space before 256 valid characters (257 in all): `false`. The cap counts the raw value (R2).
+- 244 `a` + `"@example.com"` (256 characters): `true`. One more character: `false` (R2).
 
 ## Examples
 
@@ -95,16 +96,14 @@ Algorithm (R1-R9, in order): trim (R1); if longer than 256 characters, false (R2
 | `""` | isValid | false | R11 | convention | C-SIG-1 |
 | 257 characters | isValid | false | R2 | convention | C-NORM-8 |
 
-All derived results were checked against the R3 expression on 33 values (none mismatched).
+All derived results were checked against the R3 expression, using the text in `spec/evidence/whatwg-html-email.txt`. None mismatched.
 
 ## Open points
 
-## Open points
-
-1. **Regular expression to re-check.** The R3 expression came from a summary of the page. Open: compare it character by character with the WHATWG page before the spec is final, then set `whatwg-html-email` to `read` in `sources.json` (date 2026-12-20). Open: confirm WHATWG as the product rule (DEC-60).
-2. **Dots in the local part (R6).** WHATWG allows `.a`, `a.` and `a..b`. RFC 5322 does not. Open: keep WHATWG (as DEC-60 says), or reject leading, trailing and repeated dots. Keeping it means `isValid` says yes to some addresses that mail servers refuse.
-3. **Unicode and IDN (R8).** WHATWG's prose says the character set is Unicode, but its expression is ASCII. Current behaviour: ASCII only. Options: keep it; accept IDN domains as `xn--` punycode (already true); accept non-ASCII local parts (SMTPUTF8). None of these is sourced beyond the expression. Open: which option to take.
-4. **Length limits.** Not applied: RFC 5321's 64 (local part) and 254 (address). We did not read RFC 5321. The only limits are the 63-character label (R4) and the 256-character cap (R2, C-NORM-8). Open: keep these limits out, or add 64 and 254 after reading RFC 5321.
+1. **Regular expression to re-check.** The R3 expression was compared character by character with the text in `spec/evidence/whatwg-html-email.txt` (section 4.10.5.1.5). It is the same, apart from the `\/` and `\|` escapes of regex-literal and Markdown-table syntax. Open: check it against the live page before the spec is final. `whatwg-html-email` is already `read` in `sources.json`. WHATWG as the product rule: DEC-46.
+2. **Dots in the local part (R6).** WHATWG allows `.a`, `a.` and `a..b`. RFC 5322 does not. Decided by DEC-46: follow WHATWG, so the dots stay. Cost: `isValid` says yes to some addresses that mail servers refuse.
+3. **Unicode and IDN (R8).** Decided by DEC-46: ASCII only. IDN domains enter as `xn--` punycode, which is ASCII. Non-ASCII local parts (SMTPUTF8) are out.
+4. **Length limits.** Decided by DEC-46: no limit beyond the 256 cap (R2, C-NORM-8). RFC 5321's 64 (local part) and 254 (address) are not applied; we did not read RFC 5321. The only other limit is the 63-character label (R4).
 5. **Trim (R1).** Convention under C-NORM-2. Open: confirm.
 6. **Contrast with the Pix e-mail key (not this function).** The secondary compilation (`dr-a15`, Pix section; Tier 2, citing br-validators) gives the Pix e-mail key as lower case with a maximum of 77 characters. That is the `pixKey` domain. `email.isValid` does not apply it: it does not lower-case, and it has no 77-character cap. The `pixKey` doc must decide.
-7. **IETF RFC 5322.** Not used. Proposed id `ietf-rfc5322`, recorded as "not used".
+7. **IETF RFC 5322.** Not used. The id `ietf-rfc5322` is already in `sources.json` (status `read`, note "not used by any rule"). No rule cites it.

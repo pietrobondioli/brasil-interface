@@ -35,9 +35,13 @@ Set<String> _naTags() {
 List<Map<String, Object?>> _loadCases() {
   final naTags = _naTags();
   final out = <Map<String, Object?>>[];
-  for (final dir in ['spec/cases', 'tools/replay/cases']) {
-    for (final domain in ['bcbSgs', 'brasilApi', 'cep', 'ibge']) {
-      final file = File('${_root().path}/$dir/$domain.json');
+  final stems = {
+    'spec/cases': ['bcbSgs', 'brasilApi', 'cep.apis', 'ibge'],
+    'tools/replay/cases': ['bcbSgs', 'brasilApi', 'cep', 'ibge'],
+  };
+  for (final dir in stems.keys) {
+    for (final stem in stems[dir]!) {
+      final file = File('${_root().path}/$dir/$stem.json');
       final doc = jsonDecode(file.readAsStringSync()) as Map<String, Object?>;
       for (final c in doc['cases']! as List<Object?>) {
         final kase = c! as Map<String, Object?>;

@@ -2,7 +2,7 @@
 defmodule BrasilInterface.Cep do
   @moduledoc """
   Brazilian addresses by CEP, from ViaCEP or BrasilAPI, and the ViaCEP search by UF, city and street
-  (cep.R9 to R21). Only the fields both providers give are read (DEC-116). Neither provider is a source
+  (cep.R9 to R21). Only the fields both providers give are read (DEC-117). Neither provider is a source
   of rules (DEC-53), and the library does not scan CEPs (cep.R15).
 
   `provider` (`:viaCep`, the default, or `:brasilApi`) is an option of `get_address_info`. `base_url`,
@@ -36,7 +36,7 @@ defmodule BrasilInterface.Cep do
   @doc """
   The address of a CEP, from 8 digits with or without `.`, `-` and spaces, or nil when the provider
   does not have it (cep.R9, R11, R16, R19, R20). ViaCEP gives an exact answer; BrasilAPI's 404 also
-  covers an outage, so `:brasilApi` can say none for a CEP it could not reach (DEC-117).
+  covers an outage, so `:brasilApi` can say none for a CEP it could not reach (DEC-118).
   """
   @spec get_address_info(String.t(), [option()]) :: {:ok, address() | nil} | {:error, Error.t()}
   def get_address_info(cep, opts \\ []) do

@@ -86,9 +86,14 @@ def php_type(p: Package, t: str) -> str:
 
 
 def option(p: Package, fn: str, o: model.Option) -> str:
-    """Return one option by name. The text of an enum option becomes its case: PHP takes the typed enum only."""
+    """Return one option by name. The text of an enum option becomes its case; no case is invalid_argument (C-OPT-2)."""
     read = f"self::{helper(o)}('{fn}', $options, '{o.name}', {lit(default(o))})"
-    return f"{o.name}: " + (f"\\{p.ns}\\{names.pascal(o.name)}::from({read})" if o.enum_values else read)
+    if not o.enum_values:
+        return f"{o.name}: {read}"
+    case = f"\\{p.ns}\\{names.pascal(o.name)}::tryFrom({read})"
+    error = f"\\{p.ns}\\BrasilInterfaceException::badArgument"
+    bad = f"{error}('{fn}', '{o.name}', 'C-OPT-2', '{o.name} is not a known value')"
+    return f"{o.name}: {case} ?? throw {bad}"
 
 
 def call(p: Package, d: model.Domain, f: model.Function) -> str:

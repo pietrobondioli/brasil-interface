@@ -13,7 +13,7 @@ use regex::Regex;
 use serde_json::{Value, json};
 
 use brasil_interface_conformance::{respond, respond_with, serve};
-use replay::{NETWORK, Replay, cases, domain, get};
+use replay::{Replay, cases, domain, get};
 
 type TestResult = Result<(), Box<dyn Error>>;
 
@@ -62,7 +62,7 @@ fn assert_none(failures: &[String]) {
 #[test]
 fn every_core_case_passes() -> TestResult {
     let mut core = cases("spec/cases")?;
-    core.retain(|c| !NETWORK.contains(&domain(c)) && c["expect"].get("property").is_none());
+    core.retain(|c| get(c, "package").as_str() == Some("core") && c["expect"].get("property").is_none());
     assert!(core.len() > 600, "only {} cases", core.len());
     let failures: Vec<String> = core
         .iter()
@@ -79,7 +79,7 @@ fn every_core_case_passes() -> TestResult {
 #[test]
 fn every_network_case_passes() -> TestResult {
     let mut network = cases("spec/cases")?;
-    network.retain(|c| NETWORK.contains(&domain(c)));
+    network.retain(|c| get(c, "package").as_str() == Some("apis"));
     network.extend(cases("tools/replay/cases")?);
     assert!(network.len() > 80, "only {} cases", network.len());
     let replay = Replay::start()?;
@@ -146,7 +146,8 @@ fn a_bad_option_is_invalid_argument_naming_it() {
 fn an_enum_string_is_read_exactly() {
     let got =
         respond(r#"{"fn":"voterId.isValid","args":["102345670388"],"options":{"mode":"STRICT"}}"#);
-    assert!(got.get("crash").is_some(), "{got}");
+    assert_eq!(got["error"]["kind"], "invalid_argument", "{got}");
+    assert_eq!(got["error"]["field"], "mode", "{got}");
 }
 
 #[test]

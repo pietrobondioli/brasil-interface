@@ -2,7 +2,7 @@
 
 module BrasilInterface
   # CEP: the address of one CEP from ViaCEP or BrasilAPI, and the addresses of a UF, city and street on ViaCEP
-  # (cep.R9 to R21). Only the fields both providers give (DEC-116).
+  # (cep.R9 to R21). Only the fields both providers give (DEC-117).
   module Cep
     CepAddress = Data.define(:cep, :uf, :city, :neighborhood, :street)
 
@@ -19,7 +19,7 @@ module BrasilInterface
     module_function
 
     # The address of one CEP, or nil when the provider does not have it (R11, R19, R20). `provider` is viaCep (the
-    # default) or brasilApi, and `base_url` is that provider's address unless given (R16, DEC-115).
+    # default) or brasilApi, and `base_url` is that provider's address unless given (R16, DEC-116).
     def get_address_info(value, provider: "viaCep", base_url: PROVIDERS[provider], timeout: Apis::Http::DEFAULT_TIMEOUT,
       user_agent: Apis::Http::USER_AGENT)
       fn = "cep.getAddressInfo"

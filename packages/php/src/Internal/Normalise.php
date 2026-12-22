@@ -80,6 +80,30 @@ final class Normalise
         return \preg_match($pattern, $bare) === 1 ? $bare : null;
     }
 
+    /**
+     * The first check a value that did not normalise fails: 'length' (not text, longer than 256 code points, or the
+     * wrong count), 'mark' (the first character outside `$alphabet` that is not a letter or digit of any script),
+     * 'letter' (the first such character when it is a letter or digit of any script), else 'shape'. Characters are
+     * checked before the count, so `01310/100` is a mark and not a length. `$alphabet` is a character class body, e.g.
+     * `0-9`. Only call it when `canonical` returned null.
+     */
+    public static function failedCheck(string $value, string $separators, string $alphabet, int $length, bool $upper = false): string
+    {
+        $trimmed = self::bounded($value);
+        if ($trimmed === null) {
+            return 'length';
+        }
+        $bare = \str_replace(\str_split($separators), '', $trimmed);
+        if ($upper) {
+            $bare = \strtoupper($bare);
+        }
+        if (\preg_match("/[^{$alphabet}]/u", $bare, $found) === 1) {
+            return \preg_match('/[\p{L}\p{Nd}]/u', $found[0]) === 1 ? 'letter' : 'mark';
+        }
+
+        return \strlen($bare) === $length ? 'shape' : 'length';
+    }
+
     /** `canonical`, or invalid_input naming the function and the domain's shape rule (`$rule`, e.g. `cpf.R1`). */
     public static function canonicalOrThrow(
         string $fn,

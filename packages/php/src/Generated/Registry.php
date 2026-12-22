@@ -7,13 +7,16 @@ declare(strict_types=1);
 namespace BrasilInterface\Generated;
 
 use BrasilInterface\Boleto;
+use BrasilInterface\Cep;
 use BrasilInterface\Cnh;
 use BrasilInterface\Cnpj;
 use BrasilInterface\Cpf;
 use BrasilInterface\Currency;
 use BrasilInterface\Date;
+use BrasilInterface\Email;
 use BrasilInterface\Ie;
 use BrasilInterface\LegalProcess;
+use BrasilInterface\LicensePlate;
 use BrasilInterface\Municipality;
 use BrasilInterface\Phone;
 use BrasilInterface\Pis;
@@ -33,6 +36,9 @@ final class Registry
             'boleto.isValid' => Boleto::isValid(self::argText('boleto.isValid', 'value', $args[0])),
             'boleto.parse' => Boleto::parse(self::argText('boleto.parse', 'value', $args[0])),
             'boleto.getInfo' => Boleto::getInfo(self::argText('boleto.getInfo', 'value', $args[0]), asOf: self::optionalText('boleto.getInfo', $options, 'asOf', null)),
+            'cep.isValid' => Cep::isValid(self::argText('cep.isValid', 'value', $args[0])),
+            'cep.format' => Cep::format(self::argText('cep.format', 'value', $args[0])),
+            'cep.generate' => Cep::generate(formatted: self::flag('cep.generate', $options, 'formatted', false)),
             'cnh.isValid' => Cnh::isValid(self::argText('cnh.isValid', 'value', $args[0])),
             'cnh.parse' => Cnh::parse(self::argText('cnh.parse', 'value', $args[0])),
             'cnh.generate' => Cnh::generate(),
@@ -46,15 +52,21 @@ final class Registry
             'cpf.generate' => Cpf::generate(formatted: self::flag('cpf.generate', $options, 'formatted', false)),
             'cpf.getInfo' => Cpf::getInfo(self::argText('cpf.getInfo', 'value', $args[0])),
             'currency.format' => Currency::format(self::argText('currency.format', 'value', $args[0])),
-            'currency.convertToWords' => Currency::convertToWords(self::argText('currency.convertToWords', 'value', $args[0]), fourteen: \BrasilInterface\Fourteen::from(self::text('currency.convertToWords', $options, 'fourteen', 'quatorze'))),
+            'currency.convertToWords' => Currency::convertToWords(self::argText('currency.convertToWords', 'value', $args[0]), fourteen: \BrasilInterface\Fourteen::tryFrom(self::text('currency.convertToWords', $options, 'fourteen', 'quatorze')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('currency.convertToWords', 'fourteen', 'C-OPT-2', 'fourteen is not a known value')),
             'date.isHoliday' => Date::isHoliday(self::argText('date.isHoliday', 'date', $args[0]), uf: self::optionalText('date.isHoliday', $options, 'uf', null)),
             'date.getHolidays' => Date::getHolidays($args[0], uf: self::optionalText('date.getHolidays', $options, 'uf', null)),
-            'ie.isValid' => Ie::isValid(self::argText('ie.isValid', 'value', $args[0]), self::argText('ie.isValid', 'uf', $args[1]), mode: \BrasilInterface\Mode::from(self::text('ie.isValid', $options, 'mode', 'permissive'))),
+            'email.isValid' => Email::isValid(self::argText('email.isValid', 'value', $args[0])),
+            'ie.isValid' => Ie::isValid(self::argText('ie.isValid', 'value', $args[0]), self::argText('ie.isValid', 'uf', $args[1]), mode: \BrasilInterface\Mode::tryFrom(self::text('ie.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('ie.isValid', 'mode', 'C-OPT-2', 'mode is not a known value')),
             'ie.format' => Ie::format(self::argText('ie.format', 'value', $args[0]), self::argText('ie.format', 'uf', $args[1])),
             'ie.parse' => Ie::parse(self::argText('ie.parse', 'value', $args[0]), self::argText('ie.parse', 'uf', $args[1])),
             'legalProcess.isValid' => LegalProcess::isValid(self::argText('legalProcess.isValid', 'value', $args[0])),
             'legalProcess.format' => LegalProcess::format(self::argText('legalProcess.format', 'value', $args[0])),
             'legalProcess.generate' => LegalProcess::generate(formatted: self::flag('legalProcess.generate', $options, 'formatted', false)),
+            'licensePlate.isValid' => LicensePlate::isValid(self::argText('licensePlate.isValid', 'value', $args[0])),
+            'licensePlate.format' => LicensePlate::format(self::argText('licensePlate.format', 'value', $args[0])),
+            'licensePlate.generate' => LicensePlate::generate(formatted: self::flag('licensePlate.generate', $options, 'formatted', false), plateFormat: \BrasilInterface\PlateFormat::tryFrom(self::text('licensePlate.generate', $options, 'plateFormat', 'mercosul')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('licensePlate.generate', 'plateFormat', 'C-OPT-2', 'plateFormat is not a known value')),
+            'licensePlate.getFormat' => LicensePlate::getFormat(self::argText('licensePlate.getFormat', 'value', $args[0])),
+            'licensePlate.convertToMercosul' => LicensePlate::convertToMercosul(self::argText('licensePlate.convertToMercosul', 'value', $args[0])),
             'municipality.getByCode' => Municipality::getByCode(self::argText('municipality.getByCode', 'code', $args[0])),
             'municipality.getCodeByName' => Municipality::getCodeByName(self::argText('municipality.getCodeByName', 'name', $args[0]), self::argText('municipality.getCodeByName', 'uf', $args[1])),
             'phone.isValid' => Phone::isValid(self::argText('phone.isValid', 'value', $args[0])),
@@ -70,7 +82,7 @@ final class Registry
             'pixCode.build' => PixCode::build(self::pixCodeInput('pixCode.build', 'fields', $args[0])),
             'renavam.isValid' => Renavam::isValid(self::argText('renavam.isValid', 'value', $args[0])),
             'renavam.generate' => Renavam::generate(),
-            'voterId.isValid' => VoterId::isValid(self::argText('voterId.isValid', 'value', $args[0]), mode: \BrasilInterface\Mode::from(self::text('voterId.isValid', $options, 'mode', 'permissive'))),
+            'voterId.isValid' => VoterId::isValid(self::argText('voterId.isValid', 'value', $args[0]), mode: \BrasilInterface\Mode::tryFrom(self::text('voterId.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('voterId.isValid', 'mode', 'C-OPT-2', 'mode is not a known value')),
             'voterId.parse' => VoterId::parse(self::argText('voterId.parse', 'value', $args[0])),
             'voterId.generate' => VoterId::generate(),
             'voterId.getInfo' => VoterId::getInfo(self::argText('voterId.getInfo', 'value', $args[0])),
@@ -83,6 +95,9 @@ final class Registry
         'boleto.getInfo' => ['asOf'],
         'boleto.isValid' => [],
         'boleto.parse' => [],
+        'cep.format' => [],
+        'cep.generate' => ['formatted'],
+        'cep.isValid' => [],
         'cnh.generate' => [],
         'cnh.isValid' => [],
         'cnh.parse' => [],
@@ -99,12 +114,18 @@ final class Registry
         'currency.format' => [],
         'date.getHolidays' => ['uf'],
         'date.isHoliday' => ['uf'],
+        'email.isValid' => [],
         'ie.format' => [],
         'ie.isValid' => ['mode'],
         'ie.parse' => [],
         'legalProcess.format' => [],
         'legalProcess.generate' => ['formatted'],
         'legalProcess.isValid' => [],
+        'licensePlate.convertToMercosul' => [],
+        'licensePlate.format' => [],
+        'licensePlate.generate' => ['formatted', 'plateFormat'],
+        'licensePlate.getFormat' => [],
+        'licensePlate.isValid' => [],
         'municipality.getByCode' => [],
         'municipality.getCodeByName' => [],
         'phone.format' => [],

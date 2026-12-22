@@ -20,6 +20,8 @@ type Shape struct {
 	DigitTail  int    // the last DigitTail bytes must be ASCII digits (CNPJ positions 13-14)
 	Lengths    []int  // accepted canonical lengths in bytes (the canonical form is ASCII)
 	Rule       string // the rule a value of the wrong shape breaks, e.g. cpf.R1
+	OtherRule  string // the rule an ASCII character that is no separator, letter or alphabet character breaks (Reason)
+	LetterRule string // the rule a letter or a non-ASCII character outside the alphabet breaks (Reason)
 }
 
 // Canonical returns the canonical form of v, or false when v does not have the shape.
@@ -32,6 +34,30 @@ func Canonical(v string, s *Shape) (string, bool) {
 		return "", false
 	}
 	return c, true
+}
+
+// Reason is the rule that breaks a value Canonical refuses. The first character, read left to right, that is no
+// separator and not in the alphabet decides: an ASCII character that is not a letter breaks OtherRule, a letter or a
+// non-ASCII character breaks LetterRule. A value with no such character breaks Rule, for its cap or its length.
+func Reason(v string, s *Shape) string {
+	if utf8.RuneCountInString(v) > maxRunes {
+		return s.Rule
+	}
+	c := fold(v, s)
+	for i := range len(c) {
+		if strings.IndexByte(s.Alphabet, c[i]) >= 0 {
+			continue
+		}
+		if c[i] < utf8.RuneSelf && !isLetter(c[i]) {
+			return s.OtherRule
+		}
+		return s.LetterRule
+	}
+	return s.Rule
+}
+
+func isLetter(b byte) bool {
+	return (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z')
 }
 
 // fold trims white space, drops the separators and folds ASCII lower case to upper case.

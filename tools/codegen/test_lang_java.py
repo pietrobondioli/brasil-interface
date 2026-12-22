@@ -83,11 +83,21 @@ def test_java_type_rejects_a_type_with_no_java_form() -> None:
 
 def test_option_line_reads_an_enum_a_flag_and_a_string() -> None:
     enum = model.Option("mode", "enum<permissive,strict>", "permissive")
-    assert java.option_line(enum, "demo.run") == 'Adapter.choice("demo.run", o, "mode", Mode.class).ifPresent(b::mode);'
+    assert java.option_line(enum, "demo.run") == [
+        'Adapter.choice("demo.run", o, "mode", Mode.class).ifPresent(b::mode);'
+    ]
     flag = model.Option("formatted", "bool", default=False)
-    assert java.option_line(flag, "demo.run") == 'Adapter.flag("demo.run", o, "formatted").ifPresent(b::formatted);'
+    assert java.option_line(flag, "demo.run") == ['Adapter.flag("demo.run", o, "formatted").ifPresent(b::formatted);']
     text = model.Option("base_url", "string", None)
-    assert java.option_line(text, "demo.run") == 'Adapter.string("demo.run", o, "base_url").ifPresent(b::baseUrl);'
+    assert java.option_line(text, "demo.run") == ['Adapter.string("demo.run", o, "base_url").ifPresent(b::baseUrl);']
+
+
+def test_option_line_breaks_before_ifpresent_when_the_line_is_too_long() -> None:
+    long = model.Option("plate_format", "enum<mercosul,legacy>", "mercosul")
+    assert java.option_line(long, "licensePlate.generate") == [
+        'Adapter.choice("licensePlate.generate", o, "plate_format", PlateFormat.class)',
+        "    .ifPresent(b::plateFormat);",
+    ]
 
 
 def test_options_lines_read_a_core_builder_and_an_apis_client_options() -> None:

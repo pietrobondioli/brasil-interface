@@ -18,7 +18,8 @@ import pytest
 
 from brasil_interface_apis._eval import respond
 
-DOMAINS: tuple[str, ...] = ("bcbSgs", "brasilApi", "cep", "ibge")
+SPEC_STEMS: tuple[str, ...] = ("bcbSgs", "brasilApi", "cep.apis", "ibge")  # cep.apis: the split apis half (DEC-3)
+REPLAY_STEMS: tuple[str, ...] = ("bcbSgs", "brasilApi", "cep", "ibge")
 RETRY_SLACK: Final = 2  # seconds a retryAfter may differ from the spec's value
 
 
@@ -35,8 +36,8 @@ ROOT = repo_root()
 CASES: list[dict[str, Any]] = [
     case
     for path in [
-        *(ROOT / "spec" / "cases" / f"{d}.json" for d in DOMAINS),
-        *(ROOT / "tools" / "replay" / "cases" / f"{d}.json" for d in DOMAINS),
+        *(ROOT / "spec" / "cases" / f"{d}.json" for d in SPEC_STEMS),
+        *(ROOT / "tools" / "replay" / "cases" / f"{d}.json" for d in REPLAY_STEMS),
     ]
     for case in json.loads(path.read_text())["cases"]
 ]

@@ -1,21 +1,21 @@
 # CEP (`cep`)
 
-> Catalog (generated, do not edit): family `territory` · `cep.format` (consensus, unconfirmed, no contract yet), `cep.generate` (consensus, unconfirmed, no contract yet), `cep.getAddressInfo` (consensus, unconfirmed), `cep.getInfoByAddress` (consensus, unconfirmed), `cep.getState` (pending), `cep.isValid` (consensus, unconfirmed, no contract yet), `cep.parse` (pending)
+> Catalog (generated, do not edit): family `territory` · `cep.format` (official, read), `cep.generate` (consensus, unconfirmed), `cep.getAddressInfo` (consensus, cited), `cep.getInfoByAddress` (consensus, cited), `cep.getState` (pending), `cep.isValid` (consensus, cited), `cep.parse` (pending)
 >
 > The PT-BR text is normative (C-DOC-1). This file must carry the same rule ids.
 
 ## What it is
 
-The CEP is the postal addressing code issued by Correios. We treat it as 8 digits, shown as `00000-000`. We read only the title of the Correios addressing guide, so the length and the mask are not confirmed yet (R1, R6).
+The CEP is the postal addressing code issued by Correios. We treat it as 8 digits, shown as `00000-000`. We read the body of the Correios addressing guide and the Tudo sobre CEP page. Both say the CEP has eight digits, and the guide shows the example `01311-000` (R1, R6). The guide does not define the mask in words: it comes only from the example.
 
-There is no existence check offline. No source we read gives a check digit. So `isValid` only checks the shape (R4, R5).
+There is no existence check offline. The CEP has no check digit of its own. The guide shows a "Validador do CEP Destino" (destination validator), a digit computed from the 8 digits and printed on the label. It does not validate the CEP (R4). So `isValid` only checks the shape (R4, R5).
 
 ## Sources
 
 | Id | Source | Tier | Locator | Status | Notes |
 |---|---|---|---|---|---|
-| `correios-guia-enderecamento` | Guia de Endereçamento (Correios addressing guide) | 1 | Title page | cited | Only the title was read. It does not say the ranges per UF or the mask. Do not use it to claim the length or the mask until the body is read. |
-| `correios-tudo-sobre-cep` | Tudo sobre CEP, Correios | 1 | Title page | cited | Title only. |
+| `correios-guia-enderecamento` | Guia de Endereçamento (Correios addressing guide) | 1 | CEP definition; example `01311-000` | read | Body read: "conjunto numérico de oito dígitos" (R1) and the example (R6). It has no ranges per UF and no mask in words. The "Validador do CEP Destino" is a label field, not a digit of the CEP (R4). |
+| `correios-tudo-sobre-cep` | Tudo sobre CEP, Correios | 1 | CEP definition | read | "constituído de oito algarismos" (R1). |
 | `correios-busca-cep` | Busca CEP, Correios | 1 | Lookup page | cited | Interactive lookup of ranges by UF and locality. No bulk list. Not usable as data. |
 | `correios-manual-api-busca-cep` | Manual API Busca CEP, Correios | 1 | Note 245 of `dr-parte` | cited | Not read. `dr-parte` says the official API uses contract credentials. |
 | `correios-edne-basica` | e-DNE Básica, Correios | 1 | Table and notes 246 and 247 of `dr-parte` | unconfirmed | `dr-parte` says a free Basic version exists. The claim comes from secondary notes (a blog and a Reddit post), not from the Correios site. |
@@ -23,7 +23,7 @@ There is no existence check offline. No source we read gives a check digit. So `
 | `viacep` | ViaCEP | 2 | Home page; replies recorded in `spec/domains/cep/fixtures` (2026-12-22) | read | No SLA. Path `/ws/{cep}/json/`. Address search needs at least 3 characters and returns at most 50 results (home page text, confirmed by the probes). Unknown CEP: 200 with `{"erro": "true"}` (R19). Not a rule source (DEC-53). |
 | `brasilapi` | BrasilAPI | 2 | CEP v2, replies recorded in `spec/domains/cep/fixtures` (2026-12-22) | read | Community service, in beta. No rate limit number. A 404 mixes "does not exist" and "service down" (R20). Not a rule source (DEC-53). |
 
-What the sources do **not** settle: the length and the mask of the CEP (the guide body was not read), the ranges per UF (`data.cepRanges`), and any existence check. ViaCEP and BrasilAPI are not rule sources (DEC-53). Do not cite them for a rule.
+What the sources do **not** settle: the ranges per UF (`data.cepRanges`) and any existence check. The length and the mask are settled (R1, R6), but the mask comes only from the guide's example. ViaCEP and BrasilAPI are not rule sources (DEC-53). Do not cite them for a rule.
 
 Do not reuse: `correios-busca-cep` as a dataset (it is an interactive lookup), or the third-party gist and the BrasilAPI handler code (both secondary).
 
@@ -47,23 +47,23 @@ C-NORM-1 to C-NORM-8 apply. C-NORM-9 applies to the UF in `getInfoByAddress`.
 
 - Separators (C-NORM-3): `.`, `-` and the ASCII space, at any position and in any number.
 - Alphabet: ASCII digits `0`-`9`. No letters (C-NORM-4).
-- Length: exactly 8, after normalisation (R1, not confirmed). No padding: `1310100` does not become `01310100` (C-NORM-7).
+- Length: exactly 8, after normalisation (R1, confirmed by the guide). No padding: `1310100` does not become `01310100` (C-NORM-7).
 - Canonical form: 8 digits, `01310100`.
-- Display mask: `00000-000` (R6, not confirmed).
+- Display mask: `00000-000` (R6, shown in the guide's example).
 - Network operations send the canonical form in the URL path. The ViaCEP and BrasilAPI probes used `01310100` and got a 200.
 
 ## Rules
 
 | Id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `cep.R1` | After normalisation the value has exactly 8 ASCII digits. Canonical form `01310100` | all | `correios-guia-enderecamento` (body not read); ViaCEP and BrasilAPI probes (8 digits, 200) | consensus | unconfirmed |
+| `cep.R1` | After normalisation the value has exactly 8 ASCII digits. Canonical form `01310100` | all | `correios-guia-enderecamento` (CEP definition: "conjunto numérico de oito dígitos"); `correios-tudo-sobre-cep` (CEP definition: "oito algarismos") | official | read |
 | `cep.R2` | The separators are `.`, `-` and the ASCII space, at any position and in any number. Any other character makes the value invalid | all | C-NORM-3 | convention | - |
 | `cep.R3` | Only ASCII digits `0`-`9`. Letters, digits from other scripts and full-width digits are invalid | all | C-NORM-4 | convention | - |
-| `cep.R4` | There is no existence check offline. No check digit was read. An 8-digit value that meets R1-R3 may not exist | isValid, getAddressInfo | No source gives a check digit or a bulk CEP dataset (`correios-guia-enderecamento`, Busca CEP, Lei 6.538/1978) | consensus | cited |
+| `cep.R4` | There is no existence check offline. The CEP has no check digit of its own. The guide shows a "Validador do CEP Destino" of 1 digit, computed from the 8 digits, but it is a label field and does not validate the CEP. An 8-digit value that meets R1-R3 may not exist | isValid, getAddressInfo | `correios-guia-enderecamento` (body read: "Validador do CEP Destino", a field of the label data line, not a digit of the CEP); no source gives a bulk CEP dataset (Busca CEP, Lei 6.538/1978) | consensus | cited |
 | `cep.R5` | `isValid` returns `true` if and only if the value meets R1-R3. It never raises an error because of the value. A check against UF ranges only comes in after `data.cepRanges` is read | isValid | C-SIG-1, C-SIG-2, R4 | convention | - |
-| `cep.R6` | `format` returns `00000-000` for a value that meets R1-R3. Any other value raises `invalid_input`. There is no partial mask | format | C-SIG-4. Mask: no source read | convention | unconfirmed |
+| `cep.R6` | `format` returns `00000-000` for a value that meets R1-R3. Any other value raises `invalid_input`. There is no partial mask | format | `correios-guia-enderecamento` (example `01311-000`, CEP definition: the mask comes from the example; the guide does not define it in words). Error and "no partial mask": C-SIG-4 (convention) | official | read |
 | `cep.R7` | `generate` returns a value that meets R1-R3, in canonical form unless `formatted: true`. `isValid` returns `true` for it. The value is for testing only: it may be a CEP in use (C-SIG-5) | generate | C-SIG-5 | convention | - |
-| `cep.R8` | `generate` picks a number inside a range of a known UF. This is not guaranteed today, because `data.cepRanges` was not read. Until then, the only guarantee is R7 | generate | catalog (note on `cep.generate`); `correios-guia-enderecamento` (ranges not read) | consensus | unconfirmed |
+| `cep.R8` | `generate` picks a number inside a range of a known UF. This is not guaranteed today, because `data.cepRanges` was not read. Until then, the only guarantee is R7 | generate | catalog (note on `cep.generate`); `correios-guia-enderecamento` (body read: no ranges per UF) | consensus | unconfirmed |
 | `cep.R9` | `getAddressInfo` normalises the value (R1-R3) before any network call. An invalid value returns `invalid_input` with no network call | getAddressInfo | C-NORM-1 to C-NORM-8; C-NET-4 | convention | - |
 | `cep.R10` | ViaCEP and BrasilAPI are optional providers. Neither is a rule source. A provider result does not prove a rule or an official existence | getAddressInfo, getInfoByAddress | DEC-53; ViaCEP and BrasilAPI service pages | consensus | read |
 | `cep.R11` | If the provider finds nothing for a well-formed CEP, `getAddressInfo` returns `none` (R19 for ViaCEP, R20 for BrasilAPI). A network error never becomes `none` | getAddressInfo | C-NULL-1; C-ERR-2 | convention | - |
@@ -71,11 +71,11 @@ C-NORM-1 to C-NORM-8 apply. C-NORM-9 applies to the UF in `getInfoByAddress`.
 | `cep.R13` | `getInfoByAddress` takes the UF (C-NORM-9). City and street, after `trim`, must have at least 3 characters. If not, `invalid_input`. The rule holds for both fields: the probes with city `Sa` and with street `Pa` gave 400 | getInfoByAddress | C-NORM-9; ViaCEP probes (400 with 2 characters) | convention | - |
 | `cep.R14` | `getInfoByAddress` returns at most 50 results (the search for `Paulista` returned 50). With no result it returns an empty list, not `none` (C-NULL-2) | getInfoByAddress | C-NULL-2; ViaCEP probe | convention | - |
 | `cep.R15` | The library does not sweep CEPs. Mass use goes against the terms: BrasilAPI bars crawling and exhaustive loops; ViaCEP can block access for an indefinite time | getAddressInfo, getInfoByAddress | `dr-parte`, note 243; ViaCEP home page | consensus | cited |
-| `cep.R16` | `getAddressInfo` has the option `provider`: `viaCep` (default) or `brasilApi`. Any other value raises `invalid_argument` (field `provider`) before any request (C-OPT-2). The default base depends on the provider: `https://viacep.com.br` for `viaCep` and `https://brasilapi.com.br` for `brasilApi`. A `baseUrl` given applies to the chosen provider (C-NET-2). | getAddressInfo | C-OPT-2; C-NET-2; DEC-115 | convention | - |
-| `cep.R17` | The `CepAddress` record has only the fields both providers give: `cep` (8 digits, no hyphen), `uf`, `city`, `neighborhood` and `street`. An empty field from the provider becomes empty text. Complement, IBGE code, DDD and coordinates are left out (DEC-116). | getAddressInfo, getInfoByAddress | DEC-116; respostas gravadas do ViaCEP e do BrasilAPI | convention | - |
+| `cep.R16` | `getAddressInfo` has the option `provider`: `viaCep` (default) or `brasilApi`. Any other value raises `invalid_argument` (field `provider`) before any request (C-OPT-2). The default base depends on the provider: `https://viacep.com.br` for `viaCep` and `https://brasilapi.com.br` for `brasilApi`. A `baseUrl` given applies to the chosen provider (C-NET-2). | getAddressInfo | C-OPT-2; C-NET-2; DEC-116 | convention | - |
+| `cep.R17` | The `CepAddress` record has only the fields both providers give: `cep` (8 digits, no hyphen), `uf`, `city`, `neighborhood` and `street`. An empty field from the provider becomes empty text. Complement, IBGE code, DDD and coordinates are left out (DEC-117). | getAddressInfo, getInfoByAddress | DEC-117; respostas gravadas do ViaCEP e do BrasilAPI | convention | - |
 | `cep.R18` | Reply mapping. ViaCEP: `cep` (`01001-000`, hyphen removed), `uf` goes to `uf`, `localidade` goes to `city`, `bairro` goes to `neighborhood` and `logradouro` goes to `street`. BrasilAPI (`/api/cep/v2/{cep}`): `state` goes to `uf`; `cep`, `city`, `neighborhood` and `street` as they are. A body without these fields, or a `cep` without 8 digits, is `upstream`. | getAddressInfo, getInfoByAddress | respostas gravadas viacep-01001000 e brasilapi-cep-01001000 | convention | - |
 | `cep.R19` | With `provider: viaCep`, a well-formed CEP that ViaCEP does not have answers 200 with `{"erro": "true"}` (text, as recorded; a boolean `true` counts too). `getAddressInfo` gives `none` (C-NULL-1). This is the only not-found reply of ViaCEP that the library handles. | getAddressInfo | resposta gravada viacep-99999999-inexistente | convention | - |
-| `cep.R20` | With `provider: brasilApi`, a 404 reply gives `none`. BrasilAPI uses the same 404 when no service finds the CEP and when a service does not answer: the body lists the errors per service and does not tell the two cases apart. The library does not tell them apart either, so this case is a limit of the provider (DEC-117). For an exact answer, use `viaCep`. | getAddressInfo | resposta gravada brasilapi-cep-inexistente (404, service_error); DEC-117 | convention | - |
+| `cep.R20` | With `provider: brasilApi`, a 404 reply gives `none`. BrasilAPI uses the same 404 when no service finds the CEP and when a service does not answer: the body lists the errors per service and does not tell the two cases apart. The library does not tell them apart either, so this case is a limit of the provider (DEC-118). For an exact answer, use `viaCep`. | getAddressInfo | resposta gravada brasilapi-cep-inexistente (404, service_error); DEC-118 | convention | - |
 | `cep.R21` | `getInfoByAddress` makes a GET to `{baseUrl}/ws/{UF}/{city}/{street}/json/`, with the UF in upper case and the city and the street percent-encoded in UTF-8. The reply is a list of up to 50 items (R14), and each item becomes `CepAddress` (R17, R18). The list keeps the order of ViaCEP and is not sorted again. An empty list stays empty. | getInfoByAddress | respostas gravadas viacep-busca-sp-sao-paulo-paulista (50 itens) e viacep-busca-vazia | convention | - |
 
 No digit algorithm: there is no sum or remainder map to show.
@@ -99,8 +99,9 @@ No digit algorithm: there is no sum or remainder map to show.
 
 | Input | Function | Result | Rules | Case source kind | Source |
 |---|---|---|---|---|---|
+| `01311-000` | isValid | true | R1, R2, R5 | official | Example printed in the Correios addressing guide |
 | `01310-100` | isValid | true | R1-R3, R5 | convention | Shape. The same CEP is the ViaCEP probe (only the 200 status was read) |
-| `01310100` | format | `01310-100` | R6 | convention | Mask not confirmed (R6) |
+| `01310100` | format | `01310-100` | R6 | convention | Mask from the guide's example (R6) |
 | `1310100` | isValid | false | R1 | convention | C-NORM-7 |
 | `1310100` | format | error `invalid_input` | R1 | convention | C-SIG-4 |
 | `013101000` | isValid | false | R1 | convention | C-NORM-7 |
@@ -109,7 +110,7 @@ No digit algorithm: there is no sum or remainder map to show.
 | `01310/100` | isValid | false | R2 | convention | C-NORM-3 |
 | `00000000` | isValid | true | R5 | convention | Shows the limit: valid shape, existence not checked |
 | `generate()` | generate | 8 digits; `isValid` true | R7 | model | Property (oracle) |
-| `generate({formatted: true})` | generate | matches `^\d{5}-\d{3}$`; `isValid` true | R6, R7 | model | Property. Depends on R6 (not confirmed) |
+| `generate({formatted: true})` | generate | matches `^\d{5}-\d{3}$`; `isValid` true | R6, R7 | model | Property. Depends on R6 (mask from the guide's example) |
 | `getAddressInfo("1310100")` | getAddressInfo | error `invalid_input`, no network | R9 | convention | C-NORM-7 |
 | `getInfoByAddress("XX", "Sao Paulo", "Paulista")` | getInfoByAddress | error `invalid_argument` | R13 | convention | C-NORM-9 |
 | `getInfoByAddress("SP", "Sao", "Pa")` | getInfoByAddress | error `invalid_input` (street with 2 characters) | R13 | convention | 3-character rule (ViaCEP home page) |
@@ -118,15 +119,17 @@ The results in this table come from the replies recorded in `spec/domains/cep/fi
 
 ## Open points
 
-1. **Correios addressing guide body not read.** R1, R6 and R8 stay `unconfirmed` until it is read, and this blocks the `official` label. Open: read the guide body now?
-2. **Mask `00000-000` (R6) has no source.** `cep.format` stays `consensus` in the catalog, because a convention does not lower the label (C-PROV-1). Open: accept that, or wait for the guide?
+1. **Correios addressing guide body read (resolved).** R1 and R6 become `official`, status `read`: the guide gives eight digits and the example `01311-000`. The body has no ranges per UF, so R8 stays `unconfirmed`.
+2. **Mask `00000-000` (R6): resolved by the example.** The guide shows `01311-000` and does not define the mask in words. The error rule and the absence of a partial mask are C-SIG-4 (a convention, which does not lower the label, C-PROV-1). Nothing open.
 3. **Ranges per UF (`data.cepRanges`, licence unknown).** Without the table, `generate` only guarantees R7 and `isValid` only checks the shape. `cep.getState` (no behaviour doc yet) depends on it. Open: does the table go in, and from which source (Correios ranges or e-DNE)?
 4. **Conflict with C-NULL-2 on `getInfoByAddress`.** An earlier proposal asked for `none` with no result. The `network` kind allows `none`, but C-NULL-2 says lists return an empty list. This doc follows C-NULL-2 (R14). Open: confirm this reading. The convention is not changed.
-5. **`provider` on `getAddressInfo`. Resolved (DEC-115).** The default is `viaCep`. `provider` is an operation option (C-SIG-7), and each provider has its own default base (R16).
-6. **Fields of `CepAddress`. Resolved (DEC-116).** The fields are the ones both providers give (R17), read from the recorded replies. The v1 type in the repo is not a source.
+5. **`provider` on `getAddressInfo`. Resolved (DEC-116).** The default is `viaCep`. `provider` is an operation option (C-SIG-7), and each provider has its own default base (R16).
+6. **Fields of `CepAddress`. Resolved (DEC-117).** The fields are the ones both providers give (R17), read from the recorded replies. The v1 type in the repo is not a source.
 7. **ViaCEP "not found" reply. Resolved (R19).** For a well-formed CEP that is not in use, ViaCEP answers 200 with `{"erro": "true"}` (text). C-ERR-2 cites the same reply with a boolean.
 8. **Reply when ViaCEP blocks mass use not read.** Open: does ViaCEP answer 429, 403 or another code when it blocks a client? That decides whether it maps to `rate_limited` or `upstream`.
 9. **Minimum 3 characters. Resolved (R13).** The probes with city `Sa` and with street `Pa` gave 400. The minimum holds for both fields.
 10. **e-DNE Básica.** `dr-parte` says a free Basic version exists. The sources are secondary notes (246 and 247). Note 245 says the official API uses contract credentials. `correios-edne-basica` stays `unconfirmed` until the Correios text is read.
 11. **No behaviour doc yet.** `cep.parse` and `cep.getState` have no rules in this doc. `cep.getState` depends on item 3.
 13. **`cepAberto`** (`apis`, hold for v1.1, token) is not in this doc. See the catalog.
+14. **"Validador do CEP Destino" (R4).** The guide body defines a 1-digit validator, computed from the 8 digits of the CEP, for the label data line. Read as a label field and not as a CEP digit, `isValid` stays shape-only. Open: confirm this reading. If the validator goes into `isValid`, R4 and R5 change.
+15. **Dot separator (R2).** The guide says the digits of the CEP "não deverão ser sublinhados ou separados por ponto" (when written, not to be underlined or separated by a dot). R2 still accepts `.` on input (C-NORM-3). Open: keep `.` as an input separator, or drop it from the CEP list?

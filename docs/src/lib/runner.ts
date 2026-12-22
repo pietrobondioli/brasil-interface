@@ -11,7 +11,7 @@ import * as pis from '@brasil-interface/core/pis';
 import * as pixCode from '@brasil-interface/core/pix-code';
 import * as renavam from '@brasil-interface/core/renavam';
 import * as voterId from '@brasil-interface/core/voter-id';
-import { BrasilInterfaceError } from '@brasil-interface/core';
+import { BrasilInterfaceError, cep, email, licensePlate } from '@brasil-interface/core';
 
 export interface RunInput {
   value: string;
@@ -47,6 +47,9 @@ export const OFFLINE_DOMAINS = new Set([
   'date',
   'pixCode',
   'boleto',
+  'cep',
+  'email',
+  'licensePlate',
   'phone',
   'legalProcess',
 ]);
@@ -155,6 +158,24 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
       return boleto.parse(i.value);
     case 'boleto.getInfo':
       return boleto.getInfo(i.value, i.asOf.trim() ? { asOf: i.asOf.trim() } : undefined);
+    case 'cep.isValid':
+      return cep.isValid(i.value);
+    case 'cep.format':
+      return cep.format(i.value);
+    case 'cep.generate':
+      return cep.generate({ formatted: i.formatted });
+    case 'email.isValid':
+      return email.isValid(i.value);
+    case 'licensePlate.isValid':
+      return licensePlate.isValid(i.value);
+    case 'licensePlate.format':
+      return licensePlate.format(i.value);
+    case 'licensePlate.generate':
+      return licensePlate.generate({ formatted: i.formatted });
+    case 'licensePlate.getFormat':
+      return licensePlate.getFormat(i.value);
+    case 'licensePlate.convertToMercosul':
+      return licensePlate.convertToMercosul(i.value);
     default:
       throw new Error(`Unsupported offline operation: ${key}`);
   }

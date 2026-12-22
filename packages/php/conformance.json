@@ -1,4 +1,4 @@
 {
   "eval": ["php", "bin/eval.php"],
-  "na_tags": ["bad-option-value", "dynamic-only"]
+  "na_tags": ["dynamic-only"]
 }

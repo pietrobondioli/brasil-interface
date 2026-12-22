@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace BrasilInterface\Apis;
 
 /**
- * The provider of Cep::getAddressInfo (cep.R16, DEC-115): `viaCep` or `brasilApi`. Any other name is refused before a
+ * The provider of Cep::getAddressInfo (cep.R16, DEC-116): `viaCep` or `brasilApi`. Any other name is refused before a
  * request. This is a class and not an enum: an enum's from() throws ValueError, not invalid_argument.
  */
 final readonly class Provider

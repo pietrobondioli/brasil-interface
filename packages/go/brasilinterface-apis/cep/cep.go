@@ -25,7 +25,7 @@ const (
 // eightDigits is a CEP in its canonical form (cep.R1). \d is ASCII only in Go.
 var eightDigits = regexp.MustCompile(`^\d{8}$`)
 
-// Address is an address by CEP. Only the fields both providers give (cep.R17, DEC-116). Empty text is what the
+// Address is an address by CEP. Only the fields both providers give (cep.R17, DEC-117). Empty text is what the
 // provider has none of.
 type Address struct {
 	Cep          string `json:"cep"` // eight digits, no hyphen
@@ -62,7 +62,7 @@ func WithProvider(v string) apis.Option {
 
 // GetAddressInfo returns the address of a CEP, or a nil pointer when the provider does not have it (cep.R11, R19,
 // R20). The value may have the separators . - and spaces; eight digits must remain (cep.R9). The provider is viaCep
-// (the default) or brasilApi (cep.R16, DEC-115).
+// (the default) or brasilApi (cep.R16, DEC-116).
 //
 // Errors: invalid_argument for a provider that is neither; invalid_input for a value that is not eight digits, with
 // no request; not_found when ViaCEP answers 404; the kinds of C-ERR-2 otherwise.
@@ -173,7 +173,7 @@ func viaCepOne(ctx context.Context, c *client.Client, path string) (*Address, er
 }
 
 // brasilAPIOne is the address of a BrasilAPI reply. A 404 is none for every cause, because the service does not tell
-// a CEP that is missing from one whose service is down (cep.R20, DEC-117).
+// a CEP that is missing from one whose service is down (cep.R20, DEC-118).
 func brasilAPIOne(ctx context.Context, c *client.Client, path string) (*Address, error) {
 	reply, err := c.Get(ctx, path)
 	if err != nil {
