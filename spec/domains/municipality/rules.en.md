@@ -20,7 +20,7 @@ The IBGE Divisão Territorial Brasileira (DTB) lists the UFs, municipalities, di
 
 What the sources do **not** settle: the rule for matching by name (the decision is DEC-45, not a source) and the special characters in names (Open points, items 2 and 3).
 
-Licence: the DTB file does not say. `dr-partd` says "dados públicos oficiais IBGE" (official IBGE public data) and that the formal licence is not in the excerpts. The table carries `IBGE public data, licence not stated in the file`.
+Licence: the DTB file carries no embedded licence. Check completed (see `NOTICE`): reuse, redistribution, and commercial use with attribution (`Fonte: IBGE — Divisão Territorial Brasileira (DTB) 2025 e API de Localidades`) are permitted under Decreto nº 8.777/2016 (Art. 2º III and Art. 3º IV), LAI (Lei nº 12.527/2011, Art. 8º §3º II–III), and Lei nº 9.610/1998 (Art. 8º IV). IBGE territorial products follow CC BY 4.0 where explicitly stated.
 
 ## Functions
 
@@ -108,7 +108,7 @@ No rule computes or checks the 7th digit of the code (Open points, item 10). `ge
 
 ## Open points
 
-1. **DTB licence.** Open: the file does not carry a licence. `dr-partd` says the formal licence is not in the excerpts. Before `core`, which carries the table, is published, check the licence on the IBGE site (DEC-66: each source's licence decides what the package may ship).
+1. **DTB licence.** Resolved (DEC-66): `DTB_2025.zip` carries no embedded licence file, but the dataset is Brazilian open public data (Decreto nº 8.777/2016, Art. 2º III and Art. 3º IV; LAI Lei nº 12.527/2011, Art. 8º §3º II–III; Lei nº 9.610/1998, Art. 8º IV; IBGE territorial-data precedent under CC BY 4.0). Commercial use, redistribution, and reformatting in MIT packages are permitted with attribution. Attribution is recorded in the root `NOTICE` file (`Fonte: IBGE — Divisão Territorial Brasileira (DTB) 2025 e API de Localidades`).
 2. **Curly apostrophe (U+2019).** Pending decision DEC-86. Recommendation: do not fold. C-NORM-10 folds only accents, by its table, and nothing else. The data uses only the straight apostrophe (U+0027), so `’` gives `none`. Option: fold `’` to `'` in step 3 of R3.
 3. **Hyphen and space.** Pending decision DEC-86. Recommendation: do not turn a hyphen into a space. The DTB writes `Ji-Paraná` and `Olhos-d'Água` with a hyphen. Option: treat hyphen and space as the same character in step 3 of R3.
 4. **Two municipalities with the same name in one UF.** No case in the DTB 2025: R4 holds. Recommendation: the `core` build fails if a future release has a collision, so R4 always holds. If some release needs a rule for a collision (pending decision DEC-86), the options are `none`, the lowest code, or a new error kind. There is no rule for it today.
