@@ -2,6 +2,9 @@
 /// subclasses of the IBGE public APIs. Network: the default host is
 /// `servicodados.ibge.gov.br`.
 ///
+/// {@canonicalFor errors.BrasilInterfaceApiException}
+/// {@canonicalFor errors.ErrorKind}
+///
 /// Import with a prefix:
 /// `import 'package:brasil_interface_apis/ibge.dart' as ibge;`
 library;
@@ -25,6 +28,9 @@ final class Region {
 
   /// The name of the region.
   final String name;
+
+  @override
+  String toString() => 'Region(ibgeCode: $ibgeCode, code: $code, name: $name)';
 }
 
 /// A federative unit (ibge.R7).
@@ -48,6 +54,11 @@ final class State {
 
   /// The macro region of the state.
   final Region region;
+
+  @override
+  String toString() =>
+      'State(ibgeCode: $ibgeCode, uf: $uf, name: $name, '
+      'region: $region)';
 }
 
 /// A municipality (ibge.R8).
@@ -63,6 +74,10 @@ final class Municipality {
 
   /// The UF of the intermediate region (sigla).
   final String uf;
+
+  @override
+  String toString() =>
+      'Municipality(ibgeCode: $ibgeCode, name: $name, uf: $uf)';
 }
 
 /// A CNAE subclass (ibge.R9).
@@ -86,6 +101,11 @@ final class CnaeSubclass {
 
   /// The observations, as the API gives them.
   final List<String> observations;
+
+  @override
+  String toString() =>
+      'CnaeSubclass(code: $code, description: $description, '
+      'classCode: $classCode, observations: $observations)';
 }
 
 const String _baseUrl = 'https://servicodados.ibge.gov.br';

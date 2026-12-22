@@ -1,6 +1,10 @@
 /// Voter ID (titulo de eleitor): 12 digits, a UF code at positions 9-10, 2
 /// check digits.
 ///
+/// {@canonicalFor errors.BrasilInterfaceException}
+/// {@canonicalFor errors.ErrorKind}
+/// {@canonicalFor mode.Mode}
+///
 /// Import with a prefix:
 /// `import 'package:brasil_interface/voter_id.dart' as voter_id;` and
 /// `voter_id.Mode.strict` for the strict mode.
@@ -31,6 +35,9 @@ final class VoterIdInfo {
 
   /// The two-letter UF of issue, or `Exterior` for UF code 28.
   final String uf;
+
+  @override
+  String toString() => 'VoterIdInfo(uf: $uf)';
 }
 
 String _uf(String s) => s.substring(8, 10);

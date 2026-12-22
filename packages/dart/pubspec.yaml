@@ -1,6 +1,14 @@
 name: brasil_interface
 description: "Brazilian document validators for the CPF family: CPF, CNPJ, PIS, CNH, voter ID and RENAVAM."
 version: 0.1.0
+repository: https://github.com/pietrobondioli/brasil-interface/tree/main/packages/dart
+issue_tracker: https://github.com/pietrobondioli/brasil-interface/issues
+topics:
+  - brazil
+  - cpf
+  - cnpj
+  - validation
+  - pix
 publish_to: none
 # pub.dev reads the licence from a LICENSE file, not from here. The licence is MIT (LICENSE at the repo root): copy that
 # file next to this one before a release.

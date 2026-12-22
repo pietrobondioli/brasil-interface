@@ -41,6 +41,12 @@ final class PixCodeInput {
 
   /// The description (26 02): 1 to 72 printable characters.
   final String? description;
+
+  @override
+  String toString() =>
+      'PixCodeInput(pixKey: $pixKey, merchantName: $merchantName, '
+      'merchantCity: $merchantCity, amount: $amount, txid: $txid, '
+      'description: $description)';
 }
 
 /// What [getInfo] returns for a valid Pix code.
@@ -76,6 +82,12 @@ final class PixCodeInfo {
 
   /// The merchant city (60).
   final String merchantCity;
+
+  @override
+  String toString() =>
+      'PixCodeInfo(pixKey: $pixKey, url: $url, '
+      'description: $description, amount: $amount, txid: $txid, '
+      'merchantName: $merchantName, merchantCity: $merchantCity)';
 }
 
 const int _maxChars = 512; // R1, instead of the 256 of C-NORM-8

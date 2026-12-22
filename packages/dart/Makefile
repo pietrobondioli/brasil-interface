@@ -21,6 +21,10 @@ lint: ## dart analyze with infos and warnings fatal, both packages
 	dart analyze --fatal-infos --fatal-warnings
 	cd apis && dart analyze --fatal-infos --fatal-warnings
 
+doc: install ## dart doc with link validation, both packages (writes the docs to a temporary folder)
+	dart doc --validate-links --output $$(mktemp -d) .
+	cd apis && dart doc --validate-links --output $$(mktemp -d) .
+
 test: ## dart test, then 100% line coverage of lib/ in both packages (generated files included)
 	dart test --coverage=coverage
 	dart run coverage:format_coverage --lcov --in=coverage --out=coverage/lcov.info --report-on=lib --packages=.dart_tool/package_config.json
@@ -39,6 +43,6 @@ conformance: build ## Shared runner (every case of both packages), then fresh-or
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)/apis
 	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz $(CURDIR) --n 10000
 
-ci: install fmt lint test conformance ## Everything CI runs for this unit
+ci: install fmt lint doc test conformance ## Everything CI runs for this unit
 
-.PHONY: help install fmt lint test build conformance ci
+.PHONY: help install fmt lint doc test build conformance ci

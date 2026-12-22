@@ -27,6 +27,9 @@ final class Holiday {
 
   /// `BR` for national holidays, else the UF.
   final String scope;
+
+  @override
+  String toString() => 'Holiday(date: $date, name: $name, scope: $scope)';
 }
 
 /// Easter Sunday of [year], as a day (date.R11, Meeus, Jones and Butcher).
