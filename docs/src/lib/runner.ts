@@ -19,7 +19,6 @@ import {
   cep,
   cest,
   cfop,
-  cid10,
   cno,
   cns,
   cst,
@@ -225,14 +224,22 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
       return cns.format(i.value);
     case 'cns.parse':
       return cns.parse(i.value);
-    case 'cid10.isValid':
+    case 'cid10.isValid': {
+      const cid10 = await import('@brasil-interface/core/cid10');
       return cid10.isValid(i.value);
-    case 'cid10.format':
+    }
+    case 'cid10.format': {
+      const cid10 = await import('@brasil-interface/core/cid10');
       return cid10.format(i.value);
-    case 'cid10.parse':
+    }
+    case 'cid10.parse': {
+      const cid10 = await import('@brasil-interface/core/cid10');
       return cid10.parse(i.value);
-    case 'cid10.get':
+    }
+    case 'cid10.get': {
+      const cid10 = await import('@brasil-interface/core/cid10');
       return cid10.get(i.value);
+    }
     case 'iban.isValid':
       return iban.isValid(i.value);
     case 'iban.format':
