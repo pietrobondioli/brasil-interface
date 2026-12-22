@@ -1076,8 +1076,20 @@
       "isbn-international.txt"
      ],
      "original": "isbn-international.html"
+    },
+    {
+     "url": "https://www.isbn-international.org/sites/default/files/ISBN%20International%20Users%20Manual%20-%207th%20edition_absolutely_final.docx",
+     "sha256": "bb2e3605ce2a5fd24f3d2d996c8fc6e33b1632cdcc9af8c39ce52481a7025b35",
+     "format": "docx",
+     "files": [
+      "isbn-international-users-manual-7ed.txt",
+      "isbn-international-users-manual-7ed.docx"
+     ],
+     "original": "isbn-international-users-manual-7ed.docx",
+     "fetched": "2026-12-22"
     }
-   ]
+   ],
+   "note": "Parte 1: página de entrada (buscada em 2026-12-20). Parte 2: Users' Manual em inglês, 7ª edição (docx, buscado em 2026-12-22). O .txt é a extração do texto dos parágrafos do docx."
   },
   {
    "id": "iso-iec-7812-1",

@@ -172,6 +172,10 @@ A change to one is a spec change: update this file, the convention or doc that a
 | DEC-111 | `bank` dataVersion is the fetch date (2026-12-20) until the BCB states a version | A date from the file's own header, or no dataVersion | C-VER-3 requires a version. The CSV has none. The fetch date is ours, and it changes if the file is fetched again |
 | DEC-112 | `cfop.isValid` and `cfop.get` accept only the 619 code rows. The 76 group rows (for example `1.100`, `5.900`) are not valid | Accept all 695 rows | Each group row says "Classificam-se neste grupo", so it names a group of operations, not one operation |
 | DEC-113 | `csosn.isValid` does not take the CRT, so it accepts a CSOSN under any CRT | A CRT input, false when the CRT is not 1 or 4 | The CRT is a property of the document, not of the code. A separate function can check the pair if the product needs it |
+| DEC-115 | `isbn` takes only the 13-digit form. A 10-digit value is invalid: `isValid` is false, `format` and `parse` raise `invalid_input` | Check ISBN-10 too (mod 11, `X`) | Agencies issue only 13-digit ISBNs since 1 January 2007 (manual §5). The manual we read gives no ISBN-10 check rule to cite |
+| DEC-116 | `isbn.format` and `isbn.parse` return 13 digits with no hyphens. `isbn.getInfo` returns no group, publisher or title | A hyphenated display from the registration range table (RangeMessage) | The range table is not archived. The manual says hyphens have no lexical significance (§5) |
+| DEC-117 | `creditCard.isValid` checks length (12 to 19) and Luhn only. No brand, BIN or issuer rule | Brand and BIN prefix checks from acquirer tables | Prefix tables are acquirer data and change often. ISO/IEC 7812-1 is paid and unread. Offline detection is for the user experience (`dr-a17`) |
+| DEC-118 | `state.getTimezone` returns a UTC offset (`-03:00`, `-04:00`, `-05:00`). For `AM`, which has two zones, it raises `unsupported` | Return `-04:00` for all of AM | Law 12,876/2013, art. 1, item e, item 2, puts the part of AM west of the Tabatinga to Porto Acre line at `-05:00`. No municipality table for that line is bundled |
 
 ## Source gaps (they block an `official` label)
 
@@ -198,3 +202,6 @@ A change to one is a spec change: update this file, the convention or doc that a
 | CST and CSOSN texts are the archived consolidation (amendments listed to Ajuste SINIEF 39/25). Later changes are not checked | `cst.isValid`, `csosn.isValid` | Archive the latest CONFAZ consolidation |
 | CSOSN effect between 01.12.23 and 30.09.24: art. 5º-B cites it from 01.12.23, Annex III-A from 01.10.24 | `csosn.isValid` | Read the earlier wording of art. 5º-B and Annex III-A |
 | Bank CSV (`bcb-participantes-str`) has no publication date or version | `bank.*` | Ask the BCB for a date; until then DEC-111 applies |
+| Which municipality is the capital of each UF (no source we read has the capital flag; names and codes are confirmed in DTB 2025) | `state.getCapital` | Find a federal or IBGE text that names the capitals |
+| NBR 6066:2022 (VIN year-code table; paid, unread) and the ISO 3779 transliteration table for the check digit | `vin.isValid` (R4, R8) | Read NBR 6066:2022 or ISO 3779, or keep the rules `unconfirmed` |
+| ISO/IEC 7812-1 (paid, unread): the Luhn steps beyond the cited principle | `creditCard.isValid` (R4) | Read the standard, or find a free text that describes the method |

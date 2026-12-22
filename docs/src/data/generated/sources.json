@@ -1036,9 +1036,9 @@
       "title": "Decreto 2.784/1913 (time zones)",
       "issuer": "Presidência",
       "tier": 1,
-      "status": "cited",
+      "status": "read",
       "url": "https://www.planalto.gov.br/ccivil_03/decreto/historicos/dpl/dpl2784-1913.htm",
-      "note": "",
+      "note": "Texto lido no arquivo, com as redações de 2008 e 2013. Alínea a (Fernando de Noronha) não foi alterada.",
       "citedBy": []
     },
     {
@@ -2177,7 +2177,7 @@
       "tier": 1,
       "status": "read",
       "url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/divisao_territorial/2025/DTB_2025.zip",
-      "note": "Parsed into data.municipalities (5,571 rows; data base 2025-12-31).",
+      "note": "Parsed into data.municipalities (5,571 rows; data base 2025-12-31). Capitais: nomes e códigos das 27 capitais conferidos no relatório de municípios.",
       "citedBy": [
         {
           "domain": "municipality",
@@ -2382,7 +2382,7 @@
       "tier": 2,
       "status": "read",
       "url": "https://www.isbn-international.org/content/isbn-users-manual/29",
-      "note": "",
+      "note": "Parte 1: página de entrada do manual. Parte 2: Users' Manual em inglês, 7ª edição (docx), usada para §5, §5.1, §5.5 e Apêndice A1.1.",
       "citedBy": []
     },
     {
@@ -2469,9 +2469,9 @@
       "title": "Lei 11.662/2008 (time zones)",
       "issuer": "Presidência",
       "tier": 1,
-      "status": "cited",
+      "status": "read",
       "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11662.htm",
-      "note": "",
+      "note": "Revogada pela Lei 12.876/2013 (art. 2º). Só histórico.",
       "citedBy": []
     },
     {
@@ -2479,9 +2479,9 @@
       "title": "Lei 12.876/2013 (time zones)",
       "issuer": "Presidência",
       "tier": 1,
-      "status": "cited",
+      "status": "read",
       "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12876.htm",
-      "note": "",
+      "note": "Texto lido no arquivo. Fonte dos fusos vigentes (art. 1º, alíneas b, c e e).",
       "citedBy": []
     },
     {
@@ -3037,9 +3037,9 @@
       "title": "Resolução CONTRAN 968/2022 (VIN)",
       "issuer": "CONTRAN",
       "tier": 1,
-      "status": "cited",
+      "status": "read",
       "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9682022.pdf/@@download/file",
-      "note": "",
+      "note": "Texto lido no PDF arquivado (art. 3º, I; art. 5º, §§3º e 4º; Anexo 3.1.3). Não traz regra de dígito verificador nem tabela de códigos de ano (NBR 6066:2022, paga, não lida).",
       "citedBy": []
     },
     {
