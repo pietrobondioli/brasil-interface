@@ -47,6 +47,39 @@ internal static class Normalise
             shape.Rule,
             $"{function}: value has the wrong shape");
 
+    /// <summary>The canonical form of <paramref name="value"/>, or invalid_input naming the rule it breaks (see <see cref="BrokenRule"/>).</summary>
+    internal static string RequireValue(string function, string? value, Shape shape) =>
+        Canonical(value, shape) ?? throw new BrasilInterfaceException(
+            ErrorKind.InvalidInput,
+            function,
+            BrokenRule(value, shape),
+            $"{function}: value has the wrong shape");
+
+    /// <summary>
+    /// The rule a value that <see cref="Canonical"/> rejects breaks (C-ERR-3). The first character that is neither a separator
+    /// nor in the alphabet decides: R3 when it is a letter or a digit of another script, R2 otherwise. When every character
+    /// is allowed the length is wrong, which is the shape's own rule (R1). The shape's rules are numbered R1 to R3 in its domain.
+    /// </summary>
+    internal static string BrokenRule(string? value, Shape shape)
+    {
+        if (Bounded(value) is not { } trimmed)
+        {
+            return shape.Rule;
+        }
+
+        string rulePrefix = shape.Rule[..^1];
+        foreach (char c in trimmed)
+        {
+            char folded = shape.Upper ? FoldAscii(c) : c;
+            if (!shape.Separators.AsSpan().Contains(c) && shape.Alphabet.AsSpan().IndexOf(folded) < 0)
+            {
+                return rulePrefix + (char.IsLetterOrDigit(c) ? '3' : '2');
+            }
+        }
+
+        return shape.Rule;
+    }
+
     /// <summary>The value without its C-NORM-2 spaces, or null when it is null or over 256 code points (C-NORM-8).</summary>
     internal static string? Bounded(string? value)
     {

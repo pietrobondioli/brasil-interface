@@ -379,7 +379,9 @@ class PinLicensePlateConvertToMercosul(Protocol):
         ...
 
 
-pin_license_plate_convert_to_mercosul: PinLicensePlateConvertToMercosul = license_plate.convert_to_mercosul
+pin_license_plate_convert_to_mercosul: PinLicensePlateConvertToMercosul = (
+    license_plate.convert_to_mercosul
+)
 
 
 class PinMunicipalityGetByCode(Protocol):

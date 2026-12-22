@@ -1,0 +1,15 @@
+module BrasilInterface
+  module LicensePlate
+    private def self.broken_rule: (value value) -> String
+    private def broken_rule: (value value) -> String
+    private def self.display_mask: (String s) -> String
+    private def display_mask: (String s) -> String
+    private def self.format_name: (String s) -> String
+    private def format_name: (String s) -> String
+    SHAPE: Normalise::Shape
+    MERCOSUL: Regexp
+    PATTERNS: Hash[Symbol, String]
+    LETTERS: String
+    DIGIT_TO_LETTER: String
+  end
+end

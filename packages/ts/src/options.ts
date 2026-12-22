@@ -44,12 +44,12 @@ export function rejectUndeclared(fn: string, declared: readonly string[], option
 }
 
 /** A boolean option. Absent means false. Any other type is `invalid_argument`. */
-export function flagOf(fn: string, name: string, value: unknown): boolean {
+export function flagOf(fn: string, name: string, value: unknown, rule = "C-OPT-2"): boolean {
   if (value === undefined) {
     return false;
   }
   if (typeof value !== "boolean") {
-    throw badArgument(fn, name, "C-OPT-2", `${name} must be a boolean`);
+    throw badArgument(fn, name, rule, `${name} must be a boolean`);
   }
   return value;
 }

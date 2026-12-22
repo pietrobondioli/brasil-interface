@@ -480,7 +480,7 @@ var (
 	_ func(string) bool                                              = licenseplate.IsValid
 	_ func(string) (string, error)                                   = licenseplate.Format
 	_ func(...licenseplate.GenerateOption) string                    = licenseplate.Generate
-	_ func(string) (licenseplate.Format, error)                      = licenseplate.GetFormat
+	_ func(string) (licenseplate.FormatInfo, error)                  = licenseplate.GetFormat
 	_ func(string) (string, error)                                   = licenseplate.ConvertToMercosul
 	_ func(string) (municipality.Info, bool)                         = municipality.GetByCode
 	_ func(string, string) (*string, error)                          = municipality.GetCodeByName

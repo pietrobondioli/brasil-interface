@@ -347,6 +347,64 @@ fn bad_calls_are_invalid_argument() -> TestResult {
 }
 
 #[test]
+fn the_cep_email_and_plate_functions_reach_the_library() -> TestResult {
+    let mut session = Session::start(&[])?;
+    for (tool, arguments, want) in [
+        (
+            "validate",
+            json!({ "domain": "cep", "op": "isValid", "args": ["01311-000"] }),
+            json!(true),
+        ),
+        (
+            "validate",
+            json!({ "domain": "email", "op": "isValid", "args": ["pietro@example.com"] }),
+            json!(true),
+        ),
+        (
+            "format",
+            json!({ "domain": "cep", "op": "format", "args": ["01310100"] }),
+            json!("01310-100"),
+        ),
+        (
+            "inspect",
+            json!({ "domain": "licensePlate", "op": "getFormat", "args": ["ABC1234"] }),
+            json!({ "format": "legacy" }),
+        ),
+        (
+            "convert",
+            json!({ "domain": "licensePlate", "op": "convertToMercosul", "args": ["ABC1234"] }),
+            json!("ABC1C34"),
+        ),
+    ] {
+        assert_eq!(session.value(tool, &arguments)?, want, "{arguments}");
+    }
+    let plate = session.value(
+        "generate",
+        &json!({ "domain": "licensePlate", "op": "generate", "args": [], "options": { "plateFormat": "legacy", "formatted": true } }),
+    )?;
+    assert_eq!(plate.as_str().map(str::len), Some(8), "{plate}");
+    for (tool, arguments, kind) in [
+        (
+            "format",
+            json!({ "domain": "cep", "op": "format", "args": ["1310100"] }),
+            "invalid_input",
+        ),
+        (
+            "generate",
+            json!({ "domain": "licensePlate", "op": "generate", "args": [], "options": { "plateFormat": "mercosu" } }),
+            "invalid_argument",
+        ),
+    ] {
+        assert_eq!(
+            session.error(tool, &arguments)?["kind"],
+            kind,
+            "{arguments}"
+        );
+    }
+    Ok(())
+}
+
+#[test]
 fn api_call_is_refused_without_the_flag() -> TestResult {
     let error = Session::start(&[])?.error(
         "api_call",

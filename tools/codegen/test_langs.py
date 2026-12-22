@@ -53,6 +53,22 @@ def test_rust_wraps_what_does_not_fit_on_a_line() -> None:
     assert rust.pin(long, "bool", "m::f")[:2] == ["const _: fn(", "    &parameter_number_0,"]
 
 
+def test_rust_use_lists_break_where_rustfmt_does() -> None:
+    """Measured with rustfmt: one line up to 98 columns, then wrapped; wrapped item lines stay at 99 or less."""
+    fits = "use c::{" + "q" * 88 + "};"
+    assert len(fits) == 98
+    assert rust.use("c", ["q" * 88]) == [fits]
+    assert len(rust.use("c", ["q" * 89])) == 3
+    items = ["Error", "boleto", "cep", "cnh", "cnpj", "cpf", "currency", "date", "email", "ie", "license_plate",
+             "municipality", "pis", "pix_code", "renavam", "voter_id"]
+    assert rust.use("brasil_interface", items) == [
+        "use brasil_interface::{",
+        "    Error, boleto, cep, cnh, cnpj, cpf, currency, date, email, ie, license_plate, municipality,",
+        "    pis, pix_code, renavam, voter_id,",
+        "};",
+    ]
+
+
 def test_rust_cli_command_lines_lists_every_option_when_there_are_several() -> None:
     fn = make_fn(options=[model.Option("strictMode", "bool", default=False), model.Option("format", "enum<a,b>", "a")])
     lines = rust_cli.command_lines(fn, "demo", "check", "prov")

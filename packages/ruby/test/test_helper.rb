@@ -29,3 +29,13 @@ module ZeroDraws
 end
 
 Minitest::Test.include ZeroDraws
+
+# The error the block raises, checked by kind, function, rule and field (C-ERR-3). Messages are not compared.
+module ErrorAssertions
+  def assert_error(kind, function, rule, field: nil, &block)
+    error = assert_raises(BrasilInterface::Error, &block)
+    assert_equal [kind, function, rule, field], [error.kind, error.function, error.rule, error.field]
+  end
+end
+
+Minitest::Test.include ErrorAssertions

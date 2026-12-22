@@ -2,8 +2,8 @@
 // Signature pins: the public API must match the spec signatures.
 
 use brasil_interface::{
-    Error, boleto, cep, cnh, cnpj, cpf, currency, date, email, ie, license_plate, municipality, pis,
-    pix_code, renavam, voter_id,
+    Error, boleto, cep, cnh, cnpj, cpf, currency, date, email, ie, license_plate, municipality,
+    pis, pix_code, renavam, voter_id,
 };
 use brasil_interface_apis::{ApiError, ClientOptions, bcb_sgs, ibge};
 

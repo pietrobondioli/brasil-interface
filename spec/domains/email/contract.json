@@ -940,7 +940,10 @@
       "source": {
         "kind": "convention",
         "rule": "email.R10"
-      }
+      },
+      "tags": [
+        "unknown-option"
+      ]
     }
   ]
 }

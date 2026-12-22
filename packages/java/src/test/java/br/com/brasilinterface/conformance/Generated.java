@@ -304,7 +304,8 @@ final class Generated {
   private static @Nullable Object licensePlateGenerate(Map<?, ?> o) {
     var b = LicensePlate.GenerateOptions.builder();
     Adapter.flag("licensePlate.generate", o, "formatted").ifPresent(b::formatted);
-    Adapter.choice("licensePlate.generate", o, "plateFormat", PlateFormat.class).ifPresent(b::plateFormat);
+    Adapter.choice("licensePlate.generate", o, "plateFormat", PlateFormat.class)
+        .ifPresent(b::plateFormat);
     var options = b.build();
     return LicensePlate.generate(options);
   }

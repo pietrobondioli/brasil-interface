@@ -1,0 +1,5 @@
+module BrasilInterface
+  module Email
+    def self?.valid?: (value) -> bool
+  end
+end

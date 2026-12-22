@@ -14,6 +14,10 @@ from tools.codegen.model import HEADER, Domain, Function, KeyTable, RowTable, in
 OUT = "packages/rust/conformance/src/generated.rs"
 CORE = "packages/rust/core/src"
 WIDTH = 100
+# rustfmt keeps a use list on one line up to 98 columns, and an item line of a wrapped list up to 99 (its
+# trailing comma counts against the 100 limit). Measured with rustfmt 1.9, not from its docs.
+USE_ONE_LINE = 98
+USE_ITEM_LINE = 99
 SCALARS = {"string": "String", "decimal": "String", "date": "String", "uf": "String", "bool": "bool", "int": "i64"}
 CRATES = {"core": "brasil_interface", "apis": "brasil_interface_apis"}
 
@@ -100,11 +104,11 @@ def imports(domains: list[Domain], *, errors: bool = True) -> list[str]:
 def use(crate: str, items: list[str]) -> list[str]:
     """Return a use line, its items filled into lines when they do not fit on one (rustfmt style)."""
     one = f"use {crate}::{{{', '.join(items)}}};"
-    if len(one) <= WIDTH:
+    if len(one) <= USE_ONE_LINE:
         return [one]
     lines = ["   "]
     for item in items:
-        if len(lines[-1]) + len(item) + 2 > WIDTH:
+        if len(lines[-1]) + len(item) + 2 > USE_ITEM_LINE:
             lines.append("   ")
         lines[-1] += f" {item},"
     return [f"use {crate}::{{", *lines, "};"]

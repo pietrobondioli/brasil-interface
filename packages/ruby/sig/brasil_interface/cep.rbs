@@ -1,0 +1,7 @@
+module BrasilInterface
+  module Cep
+    def self?.valid?: (value) -> bool
+    def self?.format: (value) -> String
+    def self?.generate: (?formatted: bool) -> String
+  end
+end

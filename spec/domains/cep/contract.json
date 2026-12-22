@@ -920,7 +920,10 @@
       "source": {
         "kind": "convention",
         "rule": "C-OPT-2"
-      }
+      },
+      "tags": [
+        "bad-option-value"
+      ]
     },
     {
       "id": "cep.generate.0007",

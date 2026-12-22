@@ -988,7 +988,10 @@
       "source": {
         "kind": "convention",
         "rule": "C-OPT-2"
-      }
+      },
+      "tags": [
+        "bad-option-value"
+      ]
     },
     {
       "id": "licensePlate.generate.bad-formatted-type",
@@ -1008,7 +1011,10 @@
       "source": {
         "kind": "convention",
         "rule": "C-OPT-2"
-      }
+      },
+      "tags": [
+        "bad-option-value"
+      ]
     },
     {
       "id": "licensePlate.getFormat.mercosul",

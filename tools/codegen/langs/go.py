@@ -54,7 +54,12 @@ def go_type(d: model.Domain, t: str) -> str:
         msg = f"go backend: no Go type for {t} in {d.id}"
         raise SystemExit(msg)
     # CpfInfo -> Info: the domain prefix is dropped, the package name already says it (C-NAME-1).
-    return f"{pkg(d)}.{name.removeprefix(names.pascal(d.id))}"
+    # A record whose stripped name is a function of the same package takes an Info suffix (LicensePlateFormat -> FormatInfo).
+    # The full name would stutter (revive: licenseplate.LicensePlateFormat), so the suffix is the rule, not a lint exception.
+    short = name.removeprefix(names.pascal(d.id))
+    if short in {names.pascal(f.op) for f in d.functions}:
+        return f"{pkg(d)}.{short}Info"
+    return f"{pkg(d)}.{short}"
 
 
 def result_types(d: model.Domain, f: model.Function) -> list[str]:

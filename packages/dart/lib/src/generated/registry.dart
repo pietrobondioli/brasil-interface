@@ -114,9 +114,9 @@ Map<String, Object?> _jsonHoliday(date.Holiday r) => {
   'scope': r.scope,
 };
 
-Map<String, Object?> _jsonLicensePlateFormat(license_plate.LicensePlateFormat r) => {
-  'format': r.format,
-};
+Map<String, Object?> _jsonLicensePlateFormat(
+  license_plate.LicensePlateFormat r,
+) => {'format': r.format};
 
 Map<String, Object?> _jsonMunicipalityInfo(municipality.MunicipalityInfo r) => {
   'code': r.code,
@@ -288,8 +288,13 @@ final Map<String, Entry> registry = {
   'licensePlate.generate': (a, o) {
     final formatted = o.read('formatted', false);
     final plateFormatName = o.read('plateFormat', 'mercosul');
-    final plateFormat = license_plate.PlateFormat.values.byName(plateFormatName);
-    return license_plate.generate(formatted: formatted, plateFormat: plateFormat);
+    final plateFormat = license_plate.PlateFormat.values.byName(
+      plateFormatName,
+    );
+    return license_plate.generate(
+      formatted: formatted,
+      plateFormat: plateFormat,
+    );
   },
   'licensePlate.getFormat': (a, o) {
     final arg0 = a[0]! as String;

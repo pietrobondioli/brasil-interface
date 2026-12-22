@@ -356,7 +356,10 @@
    "source": {
     "kind": "convention",
     "rule": "C-OPT-2"
-   }
+   },
+   "tags": [
+    "bad-option-value"
+   ]
   },
   {
    "id": "licensePlate.generate.bad-plate-format",
@@ -376,7 +379,10 @@
    "source": {
     "kind": "convention",
     "rule": "C-OPT-2"
-   }
+   },
+   "tags": [
+    "bad-option-value"
+   ]
   },
   {
    "id": "licensePlate.generate.default-shape",
