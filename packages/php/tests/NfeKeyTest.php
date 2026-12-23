@@ -111,6 +111,12 @@ final class NfeKeyTest extends TestCase
         self::assertSame('10000000', $alnum->numericCode);
     }
 
+    public function testEmissionTypeIsTheDigitAtPositionThirtyFour(): void
+    {
+        // Positions 33 and 34 differ here, so reading position 33 would give 2.
+        self::assertSame('1', NfeKey::getInfo('35260711222333000181550010000000021000000010')->emissionType);
+    }
+
     public function testGetInfoRaisesInvalidCheckDigitWithTheRule(): void
     {
         try {

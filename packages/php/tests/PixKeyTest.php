@@ -43,6 +43,8 @@ final class PixKeyTest extends TestCase
         $this->expectRule('pixKey.R2', fn() => PixKey::getInfo('+5500987654321'));
         $this->expectRule('pixKey.R2', fn() => PixKey::getInfo('+5511187654321'));
         $this->expectRule('pixKey.R2', fn() => PixKey::getInfo('+55'));
+        // The DDD is digits 3 and 4: 36 is not a DDD, while the digits either side of it (53, 69) are.
+        $this->expectRule('pixKey.R2', fn() => PixKey::getInfo('+5536987654321'));
     }
 
     public function testEmailNeedsOneAtWithParts(): void
@@ -73,6 +75,8 @@ final class PixKeyTest extends TestCase
         $this->expectRule('pixKey.R5', fn() => PixKey::getInfo('11222333000182'));
         $this->expectRule('pixKey.R5', fn() => PixKey::getInfo('1122233300018a'));
         self::assertTrue(PixKey::isValid('12ABC34501DE35'));
+        // Check digits 04 are right for this base, but the letter is lower case, so the shape fails first.
+        $this->expectRule('pixKey.R5', fn() => PixKey::getInfo('a1222333000104'));
     }
 
     public function testRandomKeyIsLowerCaseUuidShape(): void

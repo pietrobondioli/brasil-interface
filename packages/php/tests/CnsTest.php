@@ -92,6 +92,7 @@ final class CnsTest extends TestCase
         yield 'five digits' => ['12345', 'cns.R1'];
         yield 'empty' => ['', 'cns.R1'];
         yield 'a dotted value' => ['123.456.789-010000', 'cns.R2'];
+        yield 'a spaced value of eight digits' => ['1234 5678', 'cns.R1'];
         yield 'fullwidth digits' => ['１２３４５６７８９０１００００', 'cns.R2'];
     }
 

@@ -62,6 +62,7 @@ final class CertidaoTest extends TestCase
         yield 'a slash for the dash' => ['123456.2.0000001/88', 'certidao.R2'];
         yield 'an inner space' => ['123456 2.0000001-88', 'certidao.R2'];
         yield 'a letter in the mask' => ['A23456.2.0000001-88', 'certidao.R1'];
+        yield 'an accented letter in the mask' => ["\u{e9}23456.2.0000001-88", 'certidao.R1'];
         yield 'fifteen digits' => ['123456220000018', 'certidao.R1'];
         yield 'seventeen digits' => ['12345620000001889', 'certidao.R1'];
         yield 'empty' => ['', 'certidao.R1'];

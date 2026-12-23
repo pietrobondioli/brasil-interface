@@ -87,12 +87,17 @@ final class LegalNatureTest extends TestCase
         self::assertSame('legalNature.R8', $e->rule);
     }
 
-    public function testGenerateGivesOneCodeOfTheTable(): void
+    public function testGenerateGivesOneCodeOfTheTableAndEveryCodeCanComeUp(): void
     {
-        for ($i = 0; $i < 20; $i++) {
+        $drawn = [];
+        for ($i = 0; $i < 3000; $i++) {
             $code = LegalNature::generate();
             self::assertMatchesRegularExpression('/\A[0-9]{4}\z/', $code);
             self::assertTrue(LegalNature::isValid($code));
+            $drawn[$code] = true;
+        }
+        foreach (LegalNature::list() as $row) {
+            self::assertArrayHasKey($row->code, $drawn);
         }
     }
 

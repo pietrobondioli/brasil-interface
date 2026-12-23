@@ -39,6 +39,12 @@ final class NcmTest extends TestCase
         self::assertSame('01012100', Ncm::parse(' 0101 21 00 '));
     }
 
+    public function testASpaceIsNotAPlaceForADot(): void
+    {
+        // Without the space the dot is at position 4 of 8 digits, out of place: the value is not valid.
+        self::assertFalse(Ncm::isValid('1234 .5678'));
+    }
+
     public function testADotOutsideThePrintedPlacesIsR3(): void
     {
         self::assertFalse(Ncm::isValid('0101.2100'));
