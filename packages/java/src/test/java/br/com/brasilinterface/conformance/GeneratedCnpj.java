@@ -3,6 +3,7 @@
 package br.com.brasilinterface.conformance;
 
 import br.com.brasilinterface.Cnpj;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -17,6 +18,7 @@ final class GeneratedCnpj {
       Map.ofEntries(
           Map.entry("cnpj.format", Set.of()),
           Map.entry("cnpj.generate", Set.of("formatted")),
+          Map.entry("cnpj.getInfo", Set.of()),
           Map.entry("cnpj.isValid", Set.of()),
           Map.entry("cnpj.parse", Set.of()));
 
@@ -26,6 +28,7 @@ final class GeneratedCnpj {
       case "cnpj.format" -> cnpjFormat(args);
       case "cnpj.parse" -> cnpjParse(args);
       case "cnpj.generate" -> cnpjGenerate(o);
+      case "cnpj.getInfo" -> cnpjGetInfo(args);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
   }
@@ -50,5 +53,19 @@ final class GeneratedCnpj {
     Adapter.flag("cnpj.generate", o, "formatted").ifPresent(b::formatted);
     var options = b.build();
     return Cnpj.generate(options);
+  }
+
+  private static @Nullable Object cnpjGetInfo(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = Cnpj.getInfo(value);
+    return cnpjInfoJson(result);
+  }
+
+  private static Object cnpjInfoJson(Cnpj.CnpjInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("root", i.root());
+    json.put("branch", i.branch());
+    json.put("checkDigits", i.checkDigits());
+    return json;
   }
 }

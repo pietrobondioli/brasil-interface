@@ -12,4 +12,6 @@ var (
 	_ func(string) bool                                          = boleto.IsValid
 	_ func(string) (string, error)                               = boleto.Parse
 	_ func(string, ...boleto.GetInfoOption) (boleto.Info, error) = boleto.GetInfo
+	_ func(string) (string, error)                               = boleto.Format
+	_ func(...boleto.GenerateOption) string                      = boleto.Generate
 )

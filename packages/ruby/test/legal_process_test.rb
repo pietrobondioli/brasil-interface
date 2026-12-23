@@ -64,4 +64,26 @@ class LegalProcessTest < Minitest::Test
   def test_generate_rejects_a_bad_option_value
     assert_error(:invalid_argument, "legalProcess.generate", "C-OPT-2") { LegalProcess.generate(formatted: "yes") }
   end
+
+  def test_parse_returns_the_canonical_digits_without_checking_them
+    assert_equal "01223866920251000000", LegalProcess.parse("0122386-69.2025.1.00.0000")
+    assert_equal "01223860020251000000", LegalProcess.parse("0122386-00.2025.1.00.0000")
+  end
+
+  def test_parse_names_r1_for_a_shape_error
+    assert_error(:invalid_input, "legalProcess.parse", "legalProcess.R1") { LegalProcess.parse("0122386-69.2025.1.00.000") }
+  end
+
+  def test_get_info_splits_the_number_keeping_leading_zeros
+    assert_equal LegalProcess::LegalProcessInfo.new(sequence: "0000100", check_digits: "34", year: "2008", branch: "9",
+      court: "21", unit: "0000"), LegalProcess.get_info("0000100-34.2008.9.21.0000")
+  end
+
+  def test_get_info_names_r4_when_mod_97_fails
+    assert_error(:invalid_check_digit, "legalProcess.getInfo", "legalProcess.R4") { LegalProcess.get_info("0122386-00.2025.1.00.0000") }
+  end
+
+  def test_get_info_checks_the_shape_before_the_check_digits
+    assert_error(:invalid_input, "legalProcess.getInfo", "legalProcess.R1") { LegalProcess.get_info("0122386-00.2025.1.00.000") }
+  end
 end

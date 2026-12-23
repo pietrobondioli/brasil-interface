@@ -17,7 +17,9 @@ internal static class LegalProcessRegistry
         {
             ["legalProcess.format"] = [],
             ["legalProcess.generate"] = ["formatted"],
+            ["legalProcess.getInfo"] = [],
             ["legalProcess.isValid"] = [],
+            ["legalProcess.parse"] = [],
         };
 
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
@@ -26,5 +28,7 @@ internal static class LegalProcessRegistry
             ["legalProcess.isValid"] = r => LegalProcess.IsValid(Args.Str(r, 0)),
             ["legalProcess.format"] = r => LegalProcess.Format(Args.Str(r, 0)),
             ["legalProcess.generate"] = r => LegalProcess.Generate(new LegalProcess.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
+            ["legalProcess.parse"] = r => LegalProcess.Parse(Args.Str(r, 0)),
+            ["legalProcess.getInfo"] = r => LegalProcess.GetInfo(Args.Str(r, 0)),
         };
 }

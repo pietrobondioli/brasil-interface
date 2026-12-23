@@ -12,6 +12,9 @@ internal delegate bool PinBoletoIsValid(string? value);
 internal delegate string PinBoletoParse(string? value);
 internal delegate BoletoInfo PinBoletoGetInfo(string? value);
 internal delegate BoletoInfo PinBoletoGetInfoWithOptions(string? value, Boleto.GetInfoOptions? options);
+internal delegate string PinBoletoFormat(string? value);
+internal delegate string PinBoletoGenerate();
+internal delegate string PinBoletoGenerateWithOptions(Boleto.GenerateOptions? options);
 
 internal static partial class Pins
 {
@@ -19,4 +22,7 @@ internal static partial class Pins
     internal static readonly PinBoletoParse BoletoParse = Boleto.Parse;
     internal static readonly PinBoletoGetInfo BoletoGetInfo = Boleto.GetInfo;
     internal static readonly PinBoletoGetInfoWithOptions BoletoGetInfoWithOptions = Boleto.GetInfo;
+    internal static readonly PinBoletoFormat BoletoFormat = Boleto.Format;
+    internal static readonly PinBoletoGenerate BoletoGenerate = Boleto.Generate;
+    internal static readonly PinBoletoGenerateWithOptions BoletoGenerateWithOptions = Boleto.Generate;
 }

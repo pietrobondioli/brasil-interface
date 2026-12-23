@@ -15,6 +15,13 @@ public final class LegalProcess {
 
   private LegalProcess() {}
 
+  /**
+   * What {@link #getInfo(String)} returns for a valid number (legalProcess.R11). Every field is
+   * text, leading zeros kept.
+   */
+  public record LegalProcessInfo(
+      String sequence, String checkDigits, String year, String branch, String court, String unit) {}
+
   /** Options for {@link #generate(GenerateOptions)}. */
   public static final class GenerateOptions {
     private final boolean formatted;
@@ -61,6 +68,36 @@ public final class LegalProcess {
    */
   public static String format(@Nullable String value) {
     return Digits.mask(MASK, Normalise.require("legalProcess.format", value, SHAPE));
+  }
+
+  /**
+   * The canonical 20-digit form (legalProcess.R10). Checks the shape only, not the check digits.
+   */
+  public static String parse(@Nullable String value) {
+    return Normalise.require("legalProcess.parse", value, SHAPE);
+  }
+
+  /**
+   * Splits a valid number into its parts (legalProcess.R11). Throws for an invalid value and never
+   * returns partial info: {@code INVALID_INPUT} for the wrong shape, {@code INVALID_CHECK_DIGIT}
+   * when the mod 97 check fails (legalProcess.R12).
+   */
+  public static LegalProcessInfo getInfo(@Nullable String value) {
+    String s = Normalise.require("legalProcess.getInfo", value, SHAPE);
+    if (!valid(s)) {
+      throw new BrasilInterfaceException(
+          ErrorKind.INVALID_CHECK_DIGIT,
+          "legalProcess.getInfo",
+          "legalProcess.R4",
+          "legalProcess.getInfo: check digits do not match");
+    }
+    return new LegalProcessInfo(
+        s.substring(0, 7),
+        s.substring(7, 9),
+        s.substring(9, 13),
+        s.substring(13, 14),
+        s.substring(14, 16),
+        s.substring(16, 20));
   }
 
   /** A number with correct check digits. Test data only. */

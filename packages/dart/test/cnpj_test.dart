@@ -18,4 +18,49 @@ void main() {
     expect(cnpj.isValid(cnpj.generate()), isTrue);
     expect(cnpj.generate(formatted: true), hasLength(18));
   });
+
+  test('getInfo splits root, branch and check digits', () {
+    final info = cnpj.getInfo('11.222.333/0001-81');
+    expect(info.root, '11222333');
+    expect(info.branch, '0001');
+    expect(info.checkDigits, '81');
+
+    final alphanumeric = cnpj.getInfo('12abc34501de35');
+    expect(alphanumeric.root, '12ABC345');
+    expect(alphanumeric.branch, '01DE');
+  });
+
+  test('getInfo names R5 for a wrong first check digit', () {
+    expect(
+      () => cnpj.getInfo('11222333000191'),
+      throwsA(
+        isA<cnpj.BrasilInterfaceException>()
+            .having((e) => e.kind, 'kind', cnpj.ErrorKind.invalidCheckDigit)
+            .having((e) => e.function, 'function', 'cnpj.getInfo')
+            .having((e) => e.rule, 'rule', 'cnpj.R5'),
+      ),
+    );
+  });
+
+  test('getInfo names R6 for a wrong second check digit', () {
+    expect(
+      () => cnpj.getInfo('11222333000182'),
+      throwsA(
+        isA<cnpj.BrasilInterfaceException>()
+            .having((e) => e.kind, 'kind', cnpj.ErrorKind.invalidCheckDigit)
+            .having((e) => e.rule, 'rule', 'cnpj.R6'),
+      ),
+    );
+  });
+
+  test('getInfo checks the shape first, with rule R1', () {
+    expect(
+      () => cnpj.getInfo('1122233300018'),
+      throwsA(
+        isA<cnpj.BrasilInterfaceException>()
+            .having((e) => e.kind, 'kind', cnpj.ErrorKind.invalidInput)
+            .having((e) => e.rule, 'rule', 'cnpj.R1'),
+      ),
+    );
+  });
 }

@@ -37,7 +37,7 @@
     "status": "ship",
     "hold": null,
     "partialHolds": [],
-    "doc": "uncontracted",
+    "doc": "written",
     "provenance": "consensus",
     "sourceStatus": "read",
     "sources": [
@@ -45,7 +45,7 @@
       "dr-partb",
       "ie-comparison"
     ],
-    "note": "DEC-143: SP commercial form only; other UFs unsupported."
+    "note": "DEC-311: SP commercial form only; the other UFs give unsupported (closes DEC-143)."
   },
   {
     "id": "ie.isValid",

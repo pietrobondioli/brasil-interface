@@ -42,12 +42,13 @@ def check(call: Call, name: str, fn_id: str, args: list[JSON], opts: dict[str, J
 
 
 def generate_is_valid(call: Call, fn: Fn, gen_id: str, opts: dict[str, JSON]) -> str | None:
-    """Every generated value is valid."""
+    """Every generated value is valid. A `uf` option also goes to isValid after the value (ie.isValid takes the UF)."""
+    extra = [opts["uf"]] if "uf" in opts else []
     for _ in range(DRAWS):
         r = call(gen_id, [], opts)
         if "returns" not in r:
             return f"generate gave {r}"
-        v = call(fn("isValid"), [r["returns"]], {})
+        v = call(fn("isValid"), [r["returns"], *extra], {})
         if v != {"returns": True}:
             return f"isValid({r['returns']!r}) gave {v}"
     return None

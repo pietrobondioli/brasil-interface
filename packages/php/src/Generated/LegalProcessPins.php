@@ -19,10 +19,16 @@ final class LegalProcessPins
         $legalProcessFormat = LegalProcess::format(...);
         /** @var \Closure(bool=): (string) $legalProcessGenerate */
         $legalProcessGenerate = LegalProcess::generate(...);
+        /** @var \Closure(string): (string) $legalProcessParse */
+        $legalProcessParse = LegalProcess::parse(...);
+        /** @var \Closure(string): (\BrasilInterface\LegalProcessInfo) $legalProcessGetInfo */
+        $legalProcessGetInfo = LegalProcess::getInfo(...);
         return [
             $legalProcessIsValid,
             $legalProcessFormat,
             $legalProcessGenerate,
+            $legalProcessParse,
+            $legalProcessGetInfo,
         ];
     }
 }

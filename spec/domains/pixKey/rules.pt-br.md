@@ -1,6 +1,6 @@
 # Chave Pix (`pixKey`)
 
-> Catálogo (gerado, não editar): família `payments` · `pixKey.getInfo` (consensus, read, ainda sem contrato), `pixKey.isValid` (consensus, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `payments` · `pixKey.getInfo` (consensus, read), `pixKey.isValid` (consensus, read)
 >
 > O texto em PT-BR é normativo (C-DOC-1). Este arquivo deve ter os mesmos ids de regra de `rules.en.md`.
 

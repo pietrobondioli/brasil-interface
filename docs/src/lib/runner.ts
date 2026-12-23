@@ -126,6 +126,8 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
       return cnpj.parse(i.value);
     case 'cnpj.generate':
       return cnpj.generate({ formatted: i.formatted });
+    case 'cnpj.getInfo':
+      return cnpj.getInfo(i.value);
     case 'phone.isValid':
       return phone.isValid(i.value);
     case 'phone.format':
@@ -140,6 +142,10 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
       return legalProcess.format(i.value);
     case 'legalProcess.generate':
       return legalProcess.generate({ formatted: i.formatted });
+    case 'legalProcess.parse':
+      return legalProcess.parse(i.value);
+    case 'legalProcess.getInfo':
+      return legalProcess.getInfo(i.value);
     case 'pis.isValid':
       return pis.isValid(i.value);
     case 'pis.format':
@@ -172,6 +178,8 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
       return ie.format(i.value, i.uf.trim().toUpperCase());
     case 'ie.parse':
       return ie.parse(i.value, i.uf.trim().toUpperCase());
+    case 'ie.generate':
+      return ie.generate({ uf: i.uf.trim().toUpperCase(), formatted: i.formatted });
     case 'currency.format':
       return currency.format(i.value);
     case 'currency.convertToWords':

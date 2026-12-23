@@ -13,4 +13,5 @@ var (
 	_ func(string) (string, error)        = cnpj.Format
 	_ func(string) (string, error)        = cnpj.Parse
 	_ func(...cnpj.GenerateOption) string = cnpj.Generate
+	_ func(string) (cnpj.Info, error)     = cnpj.GetInfo
 )

@@ -10,7 +10,7 @@
     "status": "ship",
     "hold": null,
     "partialHolds": [],
-    "doc": "uncontracted",
+    "doc": "written",
     "provenance": "consensus",
     "sourceStatus": "read",
     "sources": [
@@ -37,7 +37,7 @@
         "behaviour": "format checks only"
       }
     ],
-    "doc": "uncontracted",
+    "doc": "written",
     "provenance": "consensus",
     "sourceStatus": "read",
     "sources": [

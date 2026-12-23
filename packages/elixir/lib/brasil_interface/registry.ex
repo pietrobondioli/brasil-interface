@@ -51,6 +51,7 @@ defmodule BrasilInterface.Registry do
     "phone" => "Phone",
     "pis" => "Pis",
     "pixCode" => "PixCode",
+    "pixKey" => "PixKey",
     "renavam" => "Renavam",
     "rg" => "Rg",
     "serviceItem" => "ServiceItem",

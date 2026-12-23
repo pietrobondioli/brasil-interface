@@ -52,7 +52,7 @@
     "status": "ship",
     "hold": null,
     "partialHolds": [],
-    "doc": "uncontracted",
+    "doc": "written",
     "provenance": "consensus",
     "sourceStatus": "cited",
     "sources": [
@@ -60,7 +60,7 @@
       "dr-a19",
       "cnj-res-477-2022"
     ],
-    "note": "DEC-64: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
+    "note": "DEC-312: record fields sequence, checkDigits, year, branch, court and unit (closes DEC-140). Check is mod 97 == 1 (DEC-40, DEC-64). Segments are not checked (R13)."
   },
   {
     "id": "legalProcess.isValid",
@@ -94,7 +94,7 @@
     "status": "ship",
     "hold": null,
     "partialHolds": [],
-    "doc": "uncontracted",
+    "doc": "written",
     "provenance": "consensus",
     "sourceStatus": "cited",
     "sources": [
@@ -102,6 +102,6 @@
       "dr-a19",
       "cnj-res-477-2022"
     ],
-    "note": "DEC-64: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
+    "note": "Canonical 20 digits; shape only (C-SIG-2). Segments are not checked (R13)."
   }
 ]

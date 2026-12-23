@@ -368,6 +368,12 @@ def test_format_value_refuses_a_position_class_mask_with_option_masks() -> None:
         interp.format_value(contract(normalisation=n), fn, {"obf": True}, "ABC1D23")
 
 
+def test_reference_domain_op_without_a_row_is_a_gap() -> None:
+    """ie.generate is answered by the reference evaluator, which has no generate rows: a gap, not a crash."""
+    with pytest.raises(interp.NotInContractError, match="has no row for generate"):
+        interp.call("ie.generate", [], {"uf": "SP", "formatted": True})
+
+
 def test_parse_refuses_a_fixed_prefix_its_constraint_names() -> None:
     """C-SIG-2: parse checks the constraints marked parseAndFormat (suframa.R4), not the check digits."""
     c = interp.load("suframa")

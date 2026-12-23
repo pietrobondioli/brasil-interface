@@ -41,6 +41,7 @@ import { entries as passport } from "./registry/passport.js";
 import { entries as phone } from "./registry/phone.js";
 import { entries as pis } from "./registry/pis.js";
 import { entries as pixCode } from "./registry/pixCode.js";
+import { entries as pixKey } from "./registry/pixKey.js";
 import { entries as renavam } from "./registry/renavam.js";
 import { entries as rg } from "./registry/rg.js";
 import { entries as serviceItem } from "./registry/serviceItem.js";
@@ -99,6 +100,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...phone,
   ...pis,
   ...pixCode,
+  ...pixKey,
   ...renavam,
   ...rg,
   ...serviceItem,

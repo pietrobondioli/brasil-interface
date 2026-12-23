@@ -1,7 +1,20 @@
 module BrasilInterface
   module LegalProcess
+    class LegalProcessInfo < Data
+      attr_reader sequence: String
+      attr_reader check_digits: String
+      attr_reader year: String
+      attr_reader branch: String
+      attr_reader court: String
+      attr_reader unit: String
+
+      def self.new: (sequence: String, check_digits: String, year: String, branch: String, court: String, unit: String) -> instance
+    end
+
     def self?.valid?: (value) -> bool
     def self?.format: (value) -> String
+    def self?.parse: (value) -> String
+    def self?.get_info: (value) -> LegalProcessInfo
     def self?.generate: (?formatted: value) -> String
   end
 end

@@ -55,6 +55,7 @@ final class Generated {
       case "phone" -> GeneratedPhone.dispatch(fn, args, o);
       case "pis" -> GeneratedPis.dispatch(fn, args, o);
       case "pixCode" -> GeneratedPixCode.dispatch(fn, args, o);
+      case "pixKey" -> GeneratedPixKey.dispatch(fn, args, o);
       case "renavam" -> GeneratedRenavam.dispatch(fn, args, o);
       case "rg" -> GeneratedRg.dispatch(fn, args, o);
       case "serviceItem" -> GeneratedServiceItem.dispatch(fn, args, o);
@@ -112,6 +113,7 @@ final class Generated {
       case "phone" -> GeneratedPhone.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "pis" -> GeneratedPis.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "pixCode" -> GeneratedPixCode.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "pixKey" -> GeneratedPixKey.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "renavam" -> GeneratedRenavam.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "rg" -> GeneratedRg.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "serviceItem" -> GeneratedServiceItem.OPTION_KEYS.getOrDefault(fn, Set.of());

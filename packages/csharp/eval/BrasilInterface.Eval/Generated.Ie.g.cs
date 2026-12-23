@@ -16,6 +16,7 @@ internal static class IeRegistry
         new Dictionary<string, IReadOnlyList<string>>
         {
             ["ie.format"] = [],
+            ["ie.generate"] = ["formatted", "uf"],
             ["ie.isValid"] = ["mode"],
             ["ie.parse"] = [],
         };
@@ -26,5 +27,6 @@ internal static class IeRegistry
             ["ie.isValid"] = r => Ie.IsValid(Args.Str(r, 0), Args.Str(r, 1), new Ie.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") }),
             ["ie.format"] = r => Ie.Format(Args.Str(r, 0), Args.Str(r, 1)),
             ["ie.parse"] = r => Ie.Parse(Args.Str(r, 0), Args.Str(r, 1)),
+            ["ie.generate"] = r => Ie.Generate(new Ie.GenerateOptions { Uf = Args.Text(r, "uf"), Formatted = Args.Flag(r, "formatted", false) }),
         };
 }

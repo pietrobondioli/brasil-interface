@@ -47,6 +47,7 @@ mod passport;
 mod phone;
 mod pis;
 mod pix_code;
+mod pix_key;
 mod renavam;
 mod rg;
 mod service_item;

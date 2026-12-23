@@ -52,7 +52,7 @@
     "status": "ship",
     "hold": null,
     "partialHolds": [],
-    "doc": "uncontracted",
+    "doc": "written",
     "provenance": "consensus",
     "sourceStatus": "cited",
     "sources": [
@@ -60,7 +60,7 @@
       "in-rfb-2229-2024",
       "dr-a1"
     ],
-    "note": "DEC-145: positions sourced (rfb-faq-cnpj-alfa Q23, Q24); record field names are a proposal (open point 6)."
+    "note": "DEC-310: record fields root, branch and checkDigits (closes DEC-145). Positions sourced (rfb-faq-cnpj-alfa Q23, Q24)."
   },
   {
     "id": "cnpj.isValid",

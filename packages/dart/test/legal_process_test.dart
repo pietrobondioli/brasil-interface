@@ -79,4 +79,52 @@ void main() {
       }
     },
   );
+
+  test('parse gives the 20 digits and checks the shape only', () {
+    expect(
+      legal_process.parse('0122386-69.2025.1.00.0000'),
+      '01223866920251000000',
+    );
+    expect(
+      legal_process.parse('0122386-70.2025.1.00.0000'),
+      '01223867020251000000',
+    );
+    expect(
+      () => legal_process.parse('0122386-69.2025.1.00.000'),
+      invalidInput('legalProcess.parse', 'legalProcess.R1'),
+    );
+  });
+
+  test('getInfo splits the parts and keeps leading zeros', () {
+    final info = legal_process.getInfo('0122386-69.2025.1.00.0000');
+    expect(info.sequence, '0122386');
+    expect(info.checkDigits, '69');
+    expect(info.year, '2025');
+    expect(info.branch, '1');
+    expect(info.court, '00');
+    expect(info.unit, '0000');
+  });
+
+  test('getInfo names R4 when the mod 97 check is not 1', () {
+    expect(
+      () => legal_process.getInfo('01223866820251000000'),
+      throwsA(
+        isA<legal_process.BrasilInterfaceException>()
+            .having(
+              (e) => e.kind,
+              'kind',
+              legal_process.ErrorKind.invalidCheckDigit,
+            )
+            .having((e) => e.function, 'function', 'legalProcess.getInfo')
+            .having((e) => e.rule, 'rule', 'legalProcess.R4'),
+      ),
+    );
+  });
+
+  test('getInfo checks the shape first, with rule R1', () {
+    expect(
+      () => legal_process.getInfo('0122386'),
+      invalidInput('legalProcess.getInfo', 'legalProcess.R1'),
+    );
+  });
 }

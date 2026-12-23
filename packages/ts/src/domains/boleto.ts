@@ -1,13 +1,19 @@
-import { mod11, valueAt, weightedSum } from "../digits.js";
+import { DIGITS, mask, mod11, randomChars, valueAt, weightedSum } from "../digits.js";
 import { BrasilInterfaceError, badArgument, type ErrorKind } from "../errors.js";
 import { dayOf, inRange, isoDate, parseDay } from "../isoDate.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
-import { rejectUndeclared } from "../options.js";
+import { flagOf, rejectUndeclared } from "../options.js";
 
 /** Options for {@link getInfo}. */
 export interface GetInfoOptions {
   /** Reference date, `YYYY-MM-DD`. A date that does not exist raises `invalid_argument` (boleto.R23). */
   asOf?: string;
+}
+
+/** Options for {@link generate}. */
+export interface GenerateOptions {
+  /** Return the masked digitable line (47 digits) instead of the 44-digit barcode. Default `false`. */
+  formatted?: boolean;
 }
 
 /** What {@link getInfo} returns for a valid slip. Fields the slip type does not carry are `null`. */
@@ -52,7 +58,9 @@ const BANK_FIELDS = [
   [21, 32],
 ] as const;
 const LEADING_ZEROS = /^0+(?=[0-9])/u;
-const SLIP_BLOCKS = [0, 12, 24, 36];
+const SLIP_BLOCKS = [0, 12, 24, 36]; // the 48-digit line: four blocks of 12 (11 digits and a check)
+const SLIP_BARCODE_BLOCKS = [0, 11, 22, 33]; // the 44-digit barcode: four blocks of 11
+const BANK_FIRST = "01234567"; // R26: a bancario barcode does not start with 8; no 9, so the bank is never 988 (R17)
 
 const FN = "boleto.getInfo";
 const BASE = dayOf("1997-10-07"); // factor 0 (R13)
@@ -75,6 +83,16 @@ function cyclicSum(s: string): number {
     s,
     Array.from({ length: s.length }, (_, i) => 2 + ((s.length - 1 - i) % 8)),
   );
+}
+
+/** The check of the arrecadacao blocks: mod 10 for identifiers 6 and 7, mod 11 for 8 and 9 (R8, R10). */
+function blockCheck(s: string): (part: string) => number {
+  return "67".includes(s.charAt(2)) ? mod10 : (part: string): number => mod11(cyclicSum(part));
+}
+
+/** The DAC of a bancario barcode, from the 43 digits around it: 1 where mod 11 gives 0 (R4). */
+function bankDac(s: string): number {
+  return mod11(cyclicSum(s)) || 1;
 }
 
 /** Every part ends in the digit `check` gives for the rest of it. */
@@ -105,14 +123,10 @@ function read(value: unknown): Reading | undefined {
   const dv = valueAt(barcode, dvAt);
   if (bank) {
     const fields = s.length === BANK_LINE ? BANK_FIELDS.map(([a, b]) => s.slice(a, b)) : [];
-    // R4: where mod 11 gives 0 for the other digits, a bancario DAC is 1.
-    const dac = mod11(cyclicSum(rest)) || 1;
-    return { barcode, digitsOk: dac === dv && partsOk(fields, mod10) };
+    return { barcode, digitsOk: bankDac(rest) === dv && partsOk(fields, mod10) };
   }
   const blocks = s.length === SLIP_LINE ? SLIP_BLOCKS.map((at) => s.slice(at, at + 12)) : [];
-  const check = "67".includes(s.charAt(2))
-    ? mod10
-    : (part: string): number => mod11(cyclicSum(part));
+  const check = blockCheck(s);
   return { barcode, digitsOk: check(rest) === dv && partsOk(blocks, check) };
 }
 
@@ -121,8 +135,8 @@ function amountOf(cents: string): string {
   return `${cents.slice(0, -2).replace(LEADING_ZEROS, "")}.${cents.slice(-2)}`;
 }
 
-function fail(kind: ErrorKind, rule: string, message: string): BrasilInterfaceError {
-  return new BrasilInterfaceError(kind, FN, `${FN}: ${message}`, { rule });
+function fail(kind: ErrorKind, rule: string, message: string, fn = FN): BrasilInterfaceError {
+  return new BrasilInterfaceError(kind, fn, `${fn}: ${message}`, { rule });
 }
 
 /** The due date of a factor (R13, R18 to R20): the one in the 9000 days that start at `from`. */
@@ -229,4 +243,56 @@ export function getInfo(value: string, options?: GetInfoOptions): BoletoInfo {
     reference: null,
     companyId: null,
   };
+}
+
+/** The masked digitable line of a barcode: the bancario layout (R25), or four blocks of an arrecadacao (R24, R25). */
+function ldOf(s: string): string {
+  if (s.startsWith("8")) {
+    const check = blockCheck(s);
+    return SLIP_BARCODE_BLOCKS.map((at) => {
+      const block = s.slice(at, at + 11);
+      return `${block}-${check(block)}`;
+    }).join(" ");
+  }
+  const [a = "", b = "", c = ""] = [
+    s.slice(0, 4) + s.slice(19, 24),
+    s.slice(24, 34),
+    s.slice(34, 44),
+  ].map((field) => field + mod10(field));
+  return `${mask("ddddd.ddddd", a)} ${mask("ddddd.dddddd", b)} ${mask("ddddd.dddddd", c)} ${s.charAt(4)} ${s.slice(5, 19)}`;
+}
+
+/**
+ * Returns the masked digitable line of a 44-digit barcode (boleto.R24, R25). Checks the shape only, not the check
+ * digits. Throws {@link BrasilInterfaceError} (`invalid_input`) for a digitable line or a value of the wrong shape,
+ * and for an arrecadacao identifier outside 6 to 9 (R8).
+ */
+export function format(value: string): string {
+  const s = canonicalOrThrow("boleto.format", value, BARCODE);
+  if (s.startsWith("8") && !"6789".includes(s.charAt(2))) {
+    throw fail(
+      "invalid_input",
+      "boleto.R8",
+      "the identifier of an arrecadacao barcode is not 6 to 9",
+      "boleto.format",
+    );
+  }
+  return ldOf(s);
+}
+
+/**
+ * Generates a random bancario barcode of 44 digits, or its masked line with `formatted`. **Test data only**: the
+ * result passes {@link isValid}. The bank code never starts with 8 (R26); the DAC is computed (R4).
+ */
+export function generate(options?: GenerateOptions): string {
+  rejectUndeclared("boleto.generate", ["formatted"], options);
+  const formatted = flagOf("boleto.generate", "formatted", options?.formatted);
+  const body =
+    randomChars(1, BANK_FIRST) +
+    randomChars(2, DIGITS) +
+    "9" +
+    randomChars(1, "123456789") +
+    randomChars(38, DIGITS);
+  const barcode = `${body.slice(0, 4)}${bankDac(body)}${body.slice(4)}`;
+  return formatted ? ldOf(barcode) : barcode;
 }

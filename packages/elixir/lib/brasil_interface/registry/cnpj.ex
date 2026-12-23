@@ -26,5 +26,10 @@ defmodule BrasilInterface.Registry.Cnpj do
     {:ok, {call, [formatted: :boolean]}}
   end
 
+  def fetch("cnpj.getInfo") do
+    call = fn [value], _o -> Cnpj.get_info(value) end
+    {:ok, {call, []}}
+  end
+
   def fetch(_id), do: :error
 end

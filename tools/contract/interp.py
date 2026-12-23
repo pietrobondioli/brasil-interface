@@ -299,6 +299,9 @@ def lookup(c: Obj, lk: Obj, value: object) -> Obj:
 
 def from_reference(fn_id: str, args: Sequence[object], options: Obj) -> object:
     """Run a call through the reference evaluator, which has no answer for some functions."""
+    if fn_id.endswith(".generate"):  # the reference evaluator has no generate rows (ie.generate): a gap
+        msg = f"{fn_id}: the reference evaluator has no row for generate"
+        raise NotInContractError(msg)
     got = reference.answer(fn_id, list(args), options)
     if got is None:
         msg = f"{fn_id}: the evaluator has no answer for it"

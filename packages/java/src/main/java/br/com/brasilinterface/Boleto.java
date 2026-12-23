@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.ToIntFunction;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -27,6 +28,8 @@ public final class Boleto {
   private static final long RESTART =
       LocalDate.of(2025, 2, 22).toEpochDay(); // factor 1000 again (R19)
   private static final int CYCLE = 9000;
+  // R26: a bancario barcode does not start with 8. No 9, so the bank is never 988 (R17).
+  private static final String BANK_FIRST = "01234567";
 
   private Boleto() {}
 
@@ -80,6 +83,38 @@ public final class Boleto {
       Optional<String> reference,
       Optional<String> companyId) {}
 
+  /** Options for {@link #generate(GenerateOptions)}. */
+  public static final class GenerateOptions {
+    private final boolean formatted;
+
+    private GenerateOptions(boolean formatted) {
+      this.formatted = formatted;
+    }
+
+    /** A builder with every option at its default. */
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    /** Builds a {@link GenerateOptions}. Every option defaults as documented on its setter. */
+    public static final class Builder {
+      private boolean formatted;
+
+      private Builder() {}
+
+      /** Returns the digitable line, 47 digits masked, instead of the 44-digit barcode (R25). */
+      public Builder formatted(boolean value) {
+        this.formatted = value;
+        return this;
+      }
+
+      /** Builds the options. */
+      public GenerateOptions build() {
+        return new GenerateOptions(formatted);
+      }
+    }
+  }
+
   /** A value of the right shape, as its 44-digit barcode, and whether its check digits match. */
   private record Reading(String barcode, boolean digitsOk) {}
 
@@ -89,6 +124,43 @@ public final class Boleto {
    */
   public static boolean isValid(@Nullable String value) {
     return read(value).filter(Reading::digitsOk).isPresent();
+  }
+
+  /**
+   * The digitable line of a 44-digit barcode (R24, R25). Checks the shape only, not the check
+   * digits.
+   */
+  public static String format(@Nullable String value) {
+    String s = Normalise.require("boleto.format", value, BARCODE);
+    if (s.startsWith("8") && "6789".indexOf(s.charAt(2)) < 0) {
+      throw new BrasilInterfaceException(
+          ErrorKind.INVALID_INPUT,
+          "boleto.format",
+          "boleto.R8",
+          "boleto.format: the identifier of an arrecadacao barcode is not 6 to 9");
+    }
+    return ldOf(s);
+  }
+
+  /** A random bancario barcode of 44 digits. Test data only. */
+  public static String generate() {
+    return generate(GenerateOptions.builder().build());
+  }
+
+  /**
+   * A random bancario barcode, or its digitable line when {@code formatted} is set (R4, R26). Test
+   * data only.
+   */
+  public static String generate(@Nullable GenerateOptions options) {
+    boolean formatted = options != null && options.formatted;
+    String body =
+        Digits.random(1, BANK_FIRST)
+            + Digits.random(2, Digits.DIGITS)
+            + "9"
+            + Digits.random(1, "123456789")
+            + Digits.random(38, Digits.DIGITS);
+    String barcode = body.substring(0, 4) + bankDac(body) + body.substring(4);
+    return formatted ? ldOf(barcode) : barcode;
   }
 
   /** The barcode only, 44 digits; no check digit is checked (boleto.R15). */
@@ -153,17 +225,14 @@ public final class Boleto {
           s.length() == BANK_LINE
               ? List.of(s.substring(0, 10), s.substring(10, 21), s.substring(21, 32))
               : List.of();
-      // R4: where mod 11 gives 0 for the other digits, a bancario DAC is 1.
-      int dac = Digits.mod11(cyclicSum(rest));
-      dac = dac == 0 ? 1 : dac;
-      return Optional.of(new Reading(barcode, dac == dv && partsOk(fields, Boleto::mod10)));
+      return Optional.of(
+          new Reading(barcode, bankDac(rest) == dv && partsOk(fields, Boleto::mod10)));
     }
     List<String> blocks =
         s.length() == SLIP_LINE
             ? List.of(s.substring(0, 12), s.substring(12, 24), s.substring(24, 36), s.substring(36))
             : List.of();
-    ToIntFunction<String> check =
-        "67".indexOf(s.charAt(2)) >= 0 ? Boleto::mod10 : p -> Digits.mod11(cyclicSum(p));
+    ToIntFunction<String> check = blockCheck(s);
     return Optional.of(
         new Reading(barcode, check.applyAsInt(rest) == dv && partsOk(blocks, check)));
   }
@@ -202,6 +271,46 @@ public final class Boleto {
       sum += Digits.value(s.charAt(i)) * (2 + (s.length() - 1 - i) % 8);
     }
     return sum;
+  }
+
+  /** The DAC of a bancario barcode: 1 where mod 11 gives 0 (R4). */
+  private static int bankDac(String s) {
+    int dac = Digits.mod11(cyclicSum(s));
+    return dac == 0 ? 1 : dac;
+  }
+
+  /**
+   * The check of the arrecadacao blocks: mod 10 for identifiers 6 and 7, mod 11 otherwise (R8,
+   * R10).
+   */
+  private static ToIntFunction<String> blockCheck(String s) {
+    return "67".indexOf(s.charAt(2)) >= 0 ? Boleto::mod10 : p -> Digits.mod11(cyclicSum(p));
+  }
+
+  /**
+   * The digitable line of a 44-digit barcode: four blocks of an arrecadacao with their check digits
+   * (R24), or the bancario layout (R25).
+   */
+  private static String ldOf(String s) {
+    if (s.startsWith("8")) {
+      ToIntFunction<String> check = blockCheck(s);
+      return List.of(0, 11, 22, 33).stream()
+          .map(at -> s.substring(at, at + 11))
+          .map(block -> block + "-" + check.applyAsInt(block))
+          .collect(Collectors.joining(" "));
+    }
+    String a = s.substring(0, 4) + s.substring(19, 24);
+    String b = s.substring(24, 34);
+    String c = s.substring(34, 44);
+    return Digits.mask("ddddd.ddddd", a + mod10(a))
+        + " "
+        + Digits.mask("ddddd.dddddd", b + mod10(b))
+        + " "
+        + Digits.mask("ddddd.dddddd", c + mod10(c))
+        + " "
+        + s.charAt(4)
+        + " "
+        + s.substring(5, 19);
   }
 
   /** Every part ends in the digit {@code check} gives for the rest of it. */

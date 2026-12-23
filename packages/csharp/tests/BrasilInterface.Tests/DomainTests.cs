@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Xunit;
 
 namespace BrasilInterface.Tests;
@@ -133,6 +134,117 @@ public class CnpjTests
         var e = Assert.Throws<BrasilInterfaceException>(() => Cnpj.Generate(null));
         Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
         Assert.Equal("cnpj.generate", e.Function);
+    }
+
+    [Fact]
+    public void GetInfoSplitsRootBranchAndCheckDigits()
+    {
+        Assert.Equal(new CnpjInfo("12ABC345", "01DE", "35"), Cnpj.GetInfo("12.ABC.345/01DE-35"));
+        Assert.Equal(new CnpjInfo("11222333", "0001", "81"), Cnpj.GetInfo("11222333000181"));
+    }
+
+    [Fact]
+    public void GetInfoNamesTheRuleOfTheWrongCheckDigit()
+    {
+        var r6 = Assert.Throws<BrasilInterfaceException>(() => Cnpj.GetInfo("12ABC34501DE36"));
+        Assert.Equal(ErrorKind.InvalidCheckDigit, r6.Kind);
+        Assert.Equal("cnpj.getInfo", r6.Function);
+        Assert.Equal("cnpj.R6", r6.Rule);
+        var r5 = Assert.Throws<BrasilInterfaceException>(() => Cnpj.GetInfo("11222333000191"));
+        Assert.Equal(ErrorKind.InvalidCheckDigit, r5.Kind);
+        Assert.Equal("cnpj.R5", r5.Rule);
+    }
+
+    [Fact]
+    public void GetInfoChecksTheShapeBeforeTheCheckDigits()
+    {
+        var e = Assert.Throws<BrasilInterfaceException>(() => Cnpj.GetInfo("12ABC34501DE3"));
+        Assert.Equal(ErrorKind.InvalidInput, e.Kind);
+        Assert.Equal("cnpj.R1", e.Rule);
+    }
+}
+
+public class IeTests
+{
+    private static readonly string[] UfsOnHold =
+    [
+        "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB",
+        "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SE", "TO",
+    ];
+
+    [Fact]
+    public void GenerateIsValidForEveryDrawInBothForms()
+    {
+        var plainOptions = new Ie.GenerateOptions { Uf = "SP" };
+        var maskedOptions = new Ie.GenerateOptions { Uf = "SP", Formatted = true };
+        for (int i = 0; i < 2000; i++)
+        {
+            string plain = Ie.Generate(plainOptions);
+            Assert.Matches(@"\A\d{12}\z", plain);
+            Assert.True(Ie.IsValid(plain, "SP"));
+            string masked = Ie.Generate(maskedOptions);
+            Assert.Matches(@"\A\d{3}\.\d{3}\.\d{3}\.\d{3}\z", masked);
+            Assert.True(Ie.IsValid(masked, "SP"));
+        }
+    }
+
+    [Fact]
+    public void GenerateDrawsASupportedUfWhenUfIsAbsent()
+    {
+        for (int i = 0; i < 200; i++)
+        {
+            string value = Ie.Generate();
+            Assert.Matches(@"\A\d{12}\z", value);
+            Assert.True(Ie.IsValid(value, "SP"));
+        }
+    }
+
+    [Fact]
+    public void GenerateVariesAcrossDraws()
+    {
+        var values = new HashSet<string>();
+        for (int i = 0; i < 2000; i++)
+        {
+            values.Add(Ie.Generate(new Ie.GenerateOptions { Uf = "SP" }));
+        }
+        Assert.True(values.Count > 1990, $"{values.Count} distinct values");
+    }
+
+    [Theory]
+    [MemberData(nameof(UfsOnHoldData))]
+    public void GenerateRaisesUnsupportedForEveryUfOnHold(string uf)
+    {
+        var e = Assert.Throws<BrasilInterfaceException>(() => Ie.Generate(new Ie.GenerateOptions { Uf = uf }));
+        Assert.Equal(ErrorKind.Unsupported, e.Kind);
+        Assert.Equal("ie.R1", e.Rule);
+    }
+
+    public static TheoryData<string> UfsOnHoldData()
+    {
+        var data = new TheoryData<string>();
+        foreach (string uf in UfsOnHold)
+        {
+            data.Add(uf);
+        }
+
+        return data;
+    }
+
+    [Fact]
+    public void GenerateRaisesInvalidArgumentNamingTheUfForACodeOutsideTheTwentySeven()
+    {
+        var e = Assert.Throws<BrasilInterfaceException>(() => Ie.Generate(new Ie.GenerateOptions { Uf = "XX" }));
+        Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
+        Assert.Equal("ie.generate", e.Function);
+        Assert.Equal("uf", e.Field);
+    }
+
+    [Fact]
+    public void GenerateRaisesInvalidArgumentForNullOptions()
+    {
+        var e = Assert.Throws<BrasilInterfaceException>(() => Ie.Generate(null));
+        Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
+        Assert.Equal("options", e.Field);
     }
 }
 

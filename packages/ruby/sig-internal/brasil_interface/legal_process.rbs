@@ -1,5 +1,7 @@
 module BrasilInterface
   module LegalProcess
+    private def self.check_ok?: (String s) -> bool
+    private def check_ok?: (String s) -> bool
     private def self.rotated: (String s) -> String
     private def rotated: (String s) -> String
     private def self.mod97: (String digits) -> Integer

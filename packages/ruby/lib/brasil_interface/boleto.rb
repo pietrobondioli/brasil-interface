@@ -18,6 +18,10 @@ module BrasilInterface
     BANK_FIELDS = [0...10, 10...21, 21...32].freeze
     LEADING_ZEROS = /\A0+(?=[0-9])/
     SLIP_BLOCKS = [0, 12, 24, 36].freeze
+    # The four blocks of 11 digits of an arrecadacao barcode (R24).
+    SLIP_BARCODE_BLOCKS = [0, 11, 22, 33].freeze
+    # The first digit of a bancario barcode, never 8 or 9 (R26, DEC-301).
+    BANK_FIRST = "01234567"
     BASE = Date.new(1997, 10, 7, Date::GREGORIAN).jd # factor 0 (R13)
     RESTART = Date.new(2025, 2, 22, Date::GREGORIAN).jd # factor 1000 again (R19)
     CYCLE = 9000
@@ -33,6 +37,24 @@ module BrasilInterface
     # Return the barcode of a value: 44 digits, no check digit is checked (R15).
     def parse(value)
       Normalise.canonical!("boleto.parse", value, BARCODE)
+    end
+
+    # Return the masked digitable line of a 44-digit barcode (R24, R25). Checks the shape only, not the check digits.
+    def format(value)
+      s = Normalise.canonical!("boleto.format", value, BARCODE)
+      if s.start_with?("8") && !"6789".include?(s[2].to_s)
+        raise Error.new(:invalid_input, "boleto.format", "boleto.R8", "boleto.format: the identifier of an arrecadacao barcode is not 6 to 9")
+      end
+
+      ld_of(s)
+    end
+
+    # A random bancario barcode of 44 digits, or its masked line with `formatted`. Test data only: it passes valid? (R4, R26).
+    def generate(formatted: false)
+      Options.check_bool("boleto.generate", "formatted", formatted)
+      body = Digits.random_chars(1, BANK_FIRST) + Digits.random_chars(2, Digits::DIGITS) + "9" + Digits.random_chars(1, "123456789") + Digits.random_chars(38, Digits::DIGITS)
+      barcode = body[0, 4].to_s + bank_dac(body).to_s + body[4..].to_s
+      formatted ? ld_of(barcode) : barcode
     end
 
     # Return what the slip says (R13 to R22). `as_of` is the day the due date is read around.
@@ -65,12 +87,10 @@ module BrasilInterface
       if bank
         fields = (s.length == BANK_LINE) ? BANK_FIELDS.map { |range| s[range].to_s } : [] #: Array[String]
         # R4: where mod 11 gives 0 for the other digits, a bancario DAC is 1.
-        dac = Digits.mod11(cyclic_sum(rest))
-        dac = 1 if dac.zero?
-        Reading.new(barcode:, digits_ok: dac == dv && parts_ok?(fields, ->(part) { mod10(part) }))
+        Reading.new(barcode:, digits_ok: bank_dac(rest) == dv && parts_ok?(fields, ->(part) { mod10(part) }))
       else
         blocks = (s.length == SLIP_LINE) ? SLIP_BLOCKS.map { |at| s[at, 12].to_s } : [] #: Array[String]
-        check = "67".include?(s[2].to_s) ? ->(part) { mod10(part) } : ->(part) { Digits.mod11(cyclic_sum(part)) }
+        check = block_check(s)
         Reading.new(barcode:, digits_ok: check.call(rest) == dv && parts_ok?(blocks, check))
       end
     end
@@ -98,6 +118,31 @@ module BrasilInterface
     # Weighted sum with weights 2 to 9 from the right, repeated (R4, R9).
     def cyclic_sum(s)
       Digits.weighted_sum(s, Array.new(s.length) { |i| 2 + ((s.length - 1 - i) % 8) })
+    end
+
+    # The DAC of a bancario barcode, from the 43 digits around it: 1 where mod 11 gives 0 (R4).
+    def bank_dac(s)
+      dac = Digits.mod11(cyclic_sum(s))
+      dac.zero? ? 1 : dac
+    end
+
+    # The check of the arrecadacao blocks: mod 10 for identifiers 6 and 7, mod 11 for 8 and 9 (R8, R10).
+    def block_check(s)
+      "67".include?(s[2].to_s) ? ->(part) { mod10(part) } : ->(part) { Digits.mod11(cyclic_sum(part)) }
+    end
+
+    # The masked digitable line of a barcode: the bancario layout (R25), or four blocks of an arrecadacao (R24, R25).
+    def ld_of(s)
+      if s.start_with?("8")
+        check = block_check(s)
+        SLIP_BARCODE_BLOCKS.map { |at|
+          block = s[at, 11].to_s
+          "#{block}-#{check.call(block)}"
+        }.join(" ")
+      else
+        a, b, c = [s[0, 4].to_s + s[19, 5].to_s, s[24, 10].to_s, s[34, 10].to_s].map { |field| field + mod10(field).to_s }
+        "#{Digits.mask("ddddd.ddddd", a.to_s)} #{Digits.mask("ddddd.dddddd", b.to_s)} #{Digits.mask("ddddd.dddddd", c.to_s)} #{s[4]} #{s[5, 14]}"
+      end
     end
 
     # Every part ends in the digit `check` gives for the rest of it.
@@ -147,7 +192,7 @@ module BrasilInterface
         reference: is_amount ? nil : value, company_id: barcode[15, company_end - 15].to_s)
     end
 
-    private_class_method :read, :barcode_of, :mod10, :cyclic_sum, :parts_ok?, :amount_of, :failure, :due_date, :window_start, :slip_info
-    private_constant :SHAPE, :BARCODE, :BANK_LINE, :SLIP_LINE, :BANK_FIELDS, :LEADING_ZEROS, :SLIP_BLOCKS, :BASE, :RESTART, :CYCLE
+    private_class_method :read, :barcode_of, :mod10, :cyclic_sum, :bank_dac, :block_check, :ld_of, :parts_ok?, :amount_of, :failure, :due_date, :window_start, :slip_info
+    private_constant :SHAPE, :BARCODE, :BANK_LINE, :SLIP_LINE, :BANK_FIELDS, :LEADING_ZEROS, :SLIP_BLOCKS, :SLIP_BARCODE_BLOCKS, :BANK_FIRST, :BASE, :RESTART, :CYCLE
   end
 end

@@ -3,9 +3,18 @@ module BrasilInterface
     W1: Array[Integer]
     W2: Array[Integer]
 
+    class CnpjInfo < Data
+      attr_reader root: String
+      attr_reader branch: String
+      attr_reader check_digits: String
+
+      def self.new: (root: String, branch: String, check_digits: String) -> instance
+    end
+
     def self?.valid?: (value) -> bool
     def self?.format: (value) -> String
     def self?.parse: (value) -> String
     def self?.generate: (?formatted: value) -> String
+    def self?.get_info: (value) -> CnpjInfo
   end
 end

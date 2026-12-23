@@ -4,6 +4,8 @@ import 'package:brasil_interface/src/generated/registry.dart';
 
 /// The option names each function declares (C-OPT-1).
 const Map<String, List<String>> boletoDeclared = {
+  'boleto.format': [],
+  'boleto.generate': ['formatted'],
   'boleto.getInfo': ['asOf'],
   'boleto.isValid': [],
   'boleto.parse': [],
@@ -38,5 +40,13 @@ final Map<String, Entry> boletoEntries = {
     final asOf = o.read<String?>('asOf', null);
     final result = boleto.getInfo(arg0, asOf: asOf);
     return _jsonBoletoInfo(result);
+  },
+  'boleto.format': (a, o) {
+    final arg0 = readText(a, 0, 'boleto.format', 'value');
+    return boleto.format(arg0);
+  },
+  'boleto.generate': (a, o) {
+    final formatted = o.read('formatted', false);
+    return boleto.generate(formatted: formatted);
   },
 };

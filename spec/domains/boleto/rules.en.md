@@ -1,6 +1,6 @@
 # Boleto (`boleto`)
 
-> Catalog (generated, do not edit): family `payments` · `boleto.format` (consensus, unconfirmed, no contract yet), `boleto.generate` (consensus, cited, no contract yet), `boleto.getInfo` (consensus, unconfirmed), `boleto.isValid` (consensus, unconfirmed), `boleto.parse` (consensus, read)
+> Catalog (generated, do not edit): family `payments` · `boleto.format` (consensus, unconfirmed), `boleto.generate` (consensus, cited), `boleto.getInfo` (consensus, unconfirmed), `boleto.isValid` (consensus, unconfirmed), `boleto.parse` (consensus, read)
 >
 > The PT-BR text is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 

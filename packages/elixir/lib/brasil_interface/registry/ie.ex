@@ -21,5 +21,10 @@ defmodule BrasilInterface.Registry.Ie do
     {:ok, {call, []}}
   end
 
+  def fetch("ie.generate") do
+    call = fn [], o -> Ie.generate(o) end
+    {:ok, {call, [uf: :string, formatted: :boolean]}}
+  end
+
   def fetch(_id), do: :error
 end

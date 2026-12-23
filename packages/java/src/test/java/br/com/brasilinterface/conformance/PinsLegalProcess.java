@@ -15,4 +15,7 @@ final class PinsLegalProcess {
   static final Supplier<String> LEGAL_PROCESS_GENERATE = LegalProcess::generate;
   static final Function<LegalProcess.GenerateOptions, String> LEGAL_PROCESS_GENERATE_WITH_OPTIONS =
       LegalProcess::generate;
+  static final Function<String, String> LEGAL_PROCESS_PARSE = LegalProcess::parse;
+  static final Function<String, LegalProcess.LegalProcessInfo> LEGAL_PROCESS_GET_INFO =
+      LegalProcess::getInfo;
 }

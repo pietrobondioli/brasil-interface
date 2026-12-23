@@ -7,6 +7,7 @@ module BrasilInterface
     MUNICIPALITY_MUNICIPALITIES: Array[[String, String, String]]
     AREA_CODE_AREA_CODES: Array[[String, String, String]]
     CEP_CEP_RANGES: Array[[String, String, String, String]]
+    PIX_KEY_AREA_CODES: Array[[String]]
     BANK_BANKS: Array[[String, String, String?, String, String, String, String]]
     CBO_CBO: Array[[String, String]]
     CID10_CID10: Array[[String, String, String?, String?, String?]]

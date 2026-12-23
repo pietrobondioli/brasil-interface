@@ -1,8 +1,16 @@
-import { mask, valueAt, weightedSum } from "../digits.js";
+import { DIGITS, mask, randomChars, valueAt, weightedSum } from "../digits.js";
 import { BrasilInterfaceError } from "../errors.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
-import { type Mode, modeOf, rejectUndeclared } from "../options.js";
+import { type Mode, flagOf, modeOf, rejectUndeclared } from "../options.js";
 import { ufOf } from "../uf.js";
+
+/** Options for {@link generate}. */
+export interface GenerateOptions {
+  /** The UF to draw for. Without it, a supported UF is drawn (SP today, C-SIG-9). */
+  uf?: string;
+  /** Return `ddd.ddd.ddd.ddd` instead of 12 digits. Default `false`. */
+  formatted?: boolean;
+}
 
 /** Options for {@link isValid}. */
 export interface IsValidOptions {
@@ -59,6 +67,22 @@ export function format(value: string, uf: string): string {
   requireSupported("ie.format", uf);
   const s = canonicalOrThrow("ie.format", value, SHAPE);
   return mask(s.length === COMMERCIAL_LENGTH ? COMMERCIAL_MASK : RURAL_MASK, s);
+}
+
+/**
+ * Generates a valid SP state registration, commercial form (R10). **Test data only**: it can belong to a real company.
+ * Without `uf`, draws a supported UF (SP today). Checks the options first, then the UF: `invalid_argument` for a bad one, `unsupported` for a UF other than SP.
+ */
+export function generate(options?: GenerateOptions): string {
+  rejectUndeclared("ie.generate", ["uf", "formatted"], options);
+  const formatted = flagOf("ie.generate", "formatted", options?.formatted);
+  if (options?.uf !== undefined) {
+    requireSupported("ie.generate", options.uf);
+  }
+  const head = randomChars(8, DIGITS);
+  const s = `${head}${digit(head, W1)}${randomChars(2, DIGITS)}`;
+  const full = `${s}${digit(s, W2)}`;
+  return formatted ? mask(COMMERCIAL_MASK, full) : full;
 }
 
 /**

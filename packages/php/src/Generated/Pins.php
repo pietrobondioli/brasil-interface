@@ -55,6 +55,7 @@ final class Pins
             ...PhonePins::check(),
             ...PisPins::check(),
             ...PixCodePins::check(),
+            ...PixKeyPins::check(),
             ...RenavamPins::check(),
             ...RgPins::check(),
             ...ServiceItemPins::check(),

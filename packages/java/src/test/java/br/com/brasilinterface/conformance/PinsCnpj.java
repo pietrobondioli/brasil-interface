@@ -15,4 +15,5 @@ final class PinsCnpj {
   static final Function<String, String> CNPJ_PARSE = Cnpj::parse;
   static final Supplier<String> CNPJ_GENERATE = Cnpj::generate;
   static final Function<Cnpj.GenerateOptions, String> CNPJ_GENERATE_WITH_OPTIONS = Cnpj::generate;
+  static final Function<String, Cnpj.CnpjInfo> CNPJ_GET_INFO = Cnpj::getInfo;
 }

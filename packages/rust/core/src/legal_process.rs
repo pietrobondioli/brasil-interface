@@ -12,6 +12,7 @@
 //! ```
 
 use crate::check::text;
+use crate::error::bad_check_digit;
 use crate::norm::{canonical as normalise, mask};
 use crate::{Error, random};
 
@@ -24,6 +25,23 @@ const MASK: &str = "ddddddd-dd.dddd.d.dd.dddd";
 pub struct GenerateOptions {
     /// Return the masked form `NNNNNNN-DD.AAAA.J.TR.OOOO`.
     pub formatted: bool,
+}
+
+/// Result of [`get_info`] (`legalProcess.R11`). Every field is text, leading zeros kept.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LegalProcessInfo {
+    /// Positions 1-7 (`NNNNNNN`).
+    pub sequence: String,
+    /// Positions 8-9 (`DD`).
+    pub check_digits: String,
+    /// Positions 10-13 (`AAAA`).
+    pub year: String,
+    /// Position 14 (`J`).
+    pub branch: String,
+    /// Positions 15-16 (`TR`).
+    pub court: String,
+    /// Positions 17-20 (`OOOO`).
+    pub unit: String,
 }
 
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
@@ -70,6 +88,38 @@ pub fn format(value: &str) -> Result<String, Error> {
     Ok(mask(MASK, &canonical("legalProcess.format", value)?))
 }
 
+/// The canonical form: 20 digits, no separators (`legalProcess.R10`). Checks the shape only.
+///
+/// # Errors
+///
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) (`legalProcess.R1`) when the value is not 20 digits
+/// after normalisation.
+pub fn parse(value: &str) -> Result<String, Error> {
+    canonical("legalProcess.parse", value)
+}
+
+/// The parts of a valid number (`legalProcess.R11`). Looks up no segment or court.
+///
+/// # Errors
+///
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) (`legalProcess.R1`) for a bad shape, checked first;
+/// [`ErrorKind::InvalidCheckDigit`](crate::ErrorKind::InvalidCheckDigit) (`legalProcess.R4`) when the mod 97 check
+/// fails.
+pub fn get_info(value: &str) -> Result<LegalProcessInfo, Error> {
+    let s = canonical("legalProcess.getInfo", value)?;
+    if !holds(&s) {
+        return Err(bad_check_digit("legalProcess.getInfo", "legalProcess.R4"));
+    }
+    Ok(LegalProcessInfo {
+        sequence: s[..7].to_owned(),
+        check_digits: s[7..9].to_owned(),
+        year: s[9..13].to_owned(),
+        branch: s[13..14].to_owned(),
+        court: s[14..16].to_owned(),
+        unit: s[16..20].to_owned(),
+    })
+}
+
 /// A random process number with valid check digits, canonical form. Test data only (`legalProcess.R9`).
 #[must_use]
 pub fn generate() -> String {
@@ -97,7 +147,7 @@ mod tests {
     fn accepts_numbers_with_valid_check_digits() {
         for v in [
             "0122386-69.2025.1.00.0000",
-            "5001972-51.2026.4.03.6316",
+            "7654321-75.2026.4.03.0001",
             "0000100-34.2008.9.21.0000",
             "0000100-52.2008.4.03.0000",
             "1000046-98.2025.8.26.0000",
@@ -143,6 +193,49 @@ mod tests {
         assert_eq!(format("0122386-69.2025.1.00.000"), r1);
         assert_eq!(format("0122386/69.2025.1.00.0000"), r1);
         assert_eq!(format(""), r1);
+    }
+
+    #[test]
+    fn parse_gives_the_twenty_digits_and_checks_the_shape_only() {
+        assert_eq!(
+            parse("0122386-69.2025.1.00.0000").unwrap(),
+            "01223866920251000000"
+        );
+        assert_eq!(
+            parse("0122386-00.2025.1.00.0000").unwrap(),
+            "01223860020251000000"
+        );
+        assert_eq!(
+            parse("0122386/69.2025.1.00.0000"),
+            Err(invalid_input("legalProcess.parse", "legalProcess.R1"))
+        );
+    }
+
+    #[test]
+    fn get_info_splits_the_number_keeping_leading_zeros() {
+        assert_eq!(
+            get_info("0000100-34.2008.9.21.0000"),
+            Ok(LegalProcessInfo {
+                sequence: "0000100".into(),
+                check_digits: "34".into(),
+                year: "2008".into(),
+                branch: "9".into(),
+                court: "21".into(),
+                unit: "0000".into(),
+            })
+        );
+    }
+
+    #[test]
+    fn get_info_names_r4_and_checks_the_shape_first() {
+        assert_eq!(
+            get_info("0122386-00.2025.1.00.0000"),
+            Err(bad_check_digit("legalProcess.getInfo", "legalProcess.R4"))
+        );
+        assert_eq!(
+            get_info("0122386-69.2025.1.00.000"),
+            Err(invalid_input("legalProcess.getInfo", "legalProcess.R1"))
+        );
     }
 
     #[test]

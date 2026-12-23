@@ -17,6 +17,8 @@ final class LegalProcessRegistry
             'legalProcess.isValid' => static fn(array $args, array $options): mixed => LegalProcess::isValid(\BrasilInterface\Generated\Readers::argText('legalProcess.isValid', 'value', $args[0])),
             'legalProcess.format' => static fn(array $args, array $options): mixed => LegalProcess::format(\BrasilInterface\Generated\Readers::argText('legalProcess.format', 'value', $args[0])),
             'legalProcess.generate' => static fn(array $args, array $options): mixed => LegalProcess::generate(formatted: \BrasilInterface\Generated\Readers::flag('legalProcess.generate', $options, 'formatted', false)),
+            'legalProcess.parse' => static fn(array $args, array $options): mixed => LegalProcess::parse(\BrasilInterface\Generated\Readers::argText('legalProcess.parse', 'value', $args[0])),
+            'legalProcess.getInfo' => static fn(array $args, array $options): mixed => LegalProcess::getInfo(\BrasilInterface\Generated\Readers::argText('legalProcess.getInfo', 'value', $args[0])),
         ];
     }
 
@@ -26,7 +28,9 @@ final class LegalProcessRegistry
         return [
             'legalProcess.format' => [],
             'legalProcess.generate' => ['formatted'],
+            'legalProcess.getInfo' => [],
             'legalProcess.isValid' => [],
+            'legalProcess.parse' => [],
         ];
     }
 }

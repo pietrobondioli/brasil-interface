@@ -40,6 +40,39 @@ final class LegalProcess
     }
 
     /**
+     * The 20 digits, no separators (legalProcess.R10). Checks the shape only, not the check digits.
+     *
+     * @throws BrasilInterfaceException invalid_input when the value has the wrong shape
+     */
+    public static function parse(string $value): string
+    {
+        return Normalise::canonicalOrThrow('legalProcess.parse', $value, self::SEPARATORS, self::PATTERN, 'legalProcess.R1');
+    }
+
+    /**
+     * Splits a valid number into its parts (legalProcess.R11). Never returns partial info.
+     *
+     * @throws BrasilInterfaceException invalid_input when the value has the wrong shape (legalProcess.R1)
+     * @throws BrasilInterfaceException invalid_check_digit when the mod 97 check fails (legalProcess.R4)
+     */
+    public static function getInfo(string $value): LegalProcessInfo
+    {
+        $s = Normalise::canonicalOrThrow('legalProcess.getInfo', $value, self::SEPARATORS, self::PATTERN, 'legalProcess.R1');
+        if (!self::valid($s)) {
+            throw new BrasilInterfaceException(ErrorKind::InvalidCheckDigit, 'legalProcess.getInfo', 'legalProcess.getInfo: check digits do not match', rule: 'legalProcess.R4');
+        }
+
+        return new LegalProcessInfo(
+            sequence: \substr($s, 0, 7),
+            checkDigits: \substr($s, 7, 2),
+            year: \substr($s, 9, 4),
+            branch: \substr($s, 13, 1),
+            court: \substr($s, 14, 2),
+            unit: \substr($s, 16, 4),
+        );
+    }
+
+    /**
      * A number with correct check digits (legalProcess.R3, R4): 18 random base digits, and DD is 98 minus the remainder of
      * the base followed by `00`. Test data only: a generated number can match a real case.
      *

@@ -51,6 +51,12 @@ defmodule BrasilInterface.Boleto do
   @slip_line 48
   @bank_fields [{0, 10}, {10, 21}, {21, 32}]
   @slip_blocks [0, 12, 24, 36]
+  # The four blocks of 11 digits of an arrecadacao barcode (R24).
+  @slip_barcode_blocks [0, 11, 22, 33]
+  # The first digit of a bancario barcode, never 8 or 9 (R26, DEC-301).
+  @bank_first "01234567"
+  # The first digit of the factor in generate: 1 to 9 (R20, DEC-301).
+  @factor_first "123456789"
   # Factor 0 (R13) is 1997-10-07, and the factors start again on 2025-02-22 (R19).
   @base IsoDate.day_in(1997, 10, 7)
   @restart IsoDate.day_in(2025, 2, 22)
@@ -58,6 +64,8 @@ defmodule BrasilInterface.Boleto do
 
   @typedoc "An option of get_info: `as_of` is the ISO date the due-date window is centred on."
   @type option :: {:as_of, String.t() | nil}
+  @typedoc "An option of generate: `formatted` returns the masked line."
+  @type generate_option :: {:formatted, boolean()}
 
   @doc "Whether `value` is a boleto or payment line whose check digits match (boleto.R4 to R12)."
   @spec valid?(String.t()) :: boolean()
@@ -74,6 +82,34 @@ defmodule BrasilInterface.Boleto do
     value
     |> parse()
     |> Error.unwrap!()
+  end
+
+  @doc "The masked digitable line of a 44-digit barcode (boleto.R24, R25). Checks the shape only, not the check digits."
+  @spec format(String.t()) :: {:ok, String.t()} | {:error, Error.t()}
+  def format(value) do
+    with {:ok, s} <-
+           Normalise.canonical("boleto.format", value, @separators, @barcode, "boleto.R15"),
+         :ok <- arrecadacao_identifier(s) do
+      {:ok, ld_of(s)}
+    end
+  end
+
+  @doc "A random bancario barcode of 44 digits, or its masked line with `formatted: true`. Test data only (R4, R26)."
+  @spec generate([generate_option()]) :: String.t()
+  def generate(opts \\ []) do
+    %{formatted: formatted} = Options.take!("boleto.generate", opts, formatted: {:boolean, false})
+
+    body =
+      Digits.random(1, @bank_first) <>
+        Digits.random(2, Digits.digits()) <>
+        "9" <>
+        Digits.random(1, @factor_first) <>
+        Digits.random(38, Digits.digits())
+
+    dac = to_string(bank_dac(body))
+    barcode = binary_part(body, 0, 4) <> dac <> binary_part(body, 4, 39)
+
+    if formatted, do: ld_of(barcode), else: barcode
   end
 
   @doc "The fields of a valid boleto. `as_of` is an ISO date that centres the due-date window."
@@ -123,17 +159,13 @@ defmodule BrasilInterface.Boleto do
     if String.starts_with?(s, "8"), do: slip_reading(s, barcode), else: bank_reading(s, barcode)
   end
 
-  # R4: where mod 11 gives 0 for the other digits, a bancario DAC is 1.
   defp bank_reading(s, barcode) do
     fields = if byte_size(s) == @bank_line, do: Enum.map(@bank_fields, &slice(s, &1)), else: []
 
-    dac =
-      barcode
-      |> without_digit(4)
-      |> mod11_cyclic()
-      |> max(1)
+    digits_ok =
+      bank_dac(without_digit(barcode, 4)) == Digits.value_at(barcode, 4) and
+        parts_ok?(fields, &mod10/1)
 
-    digits_ok = dac == Digits.value_at(barcode, 4) and parts_ok?(fields, &mod10/1)
     %{barcode: barcode, digits_ok: digits_ok}
   end
 
@@ -143,7 +175,7 @@ defmodule BrasilInterface.Boleto do
         do: Enum.map(@slip_blocks, &slice(s, {&1, &1 + 12})),
         else: []
 
-    check = if String.at(s, 2) in ["6", "7"], do: &mod10/1, else: &mod11_cyclic/1
+    check = block_check(s)
     rest = without_digit(barcode, 3)
     digits_ok = check.(rest) == Digits.value_at(barcode, 3) and parts_ok?(blocks, check)
     %{barcode: barcode, digits_ok: digits_ok}
@@ -182,6 +214,66 @@ defmodule BrasilInterface.Boleto do
   defp mod10_term(digit, i) do
     product = digit * if(rem(i, 2) == 0, do: 2, else: 1)
     if product > 9, do: product - 9, else: product
+  end
+
+  # The DAC of a bancario barcode, from the 43 digits around it: 1 where mod 11 gives 0 (R4).
+  defp bank_dac(s), do: max(mod11_cyclic(s), 1)
+
+  # The check of the arrecadacao blocks: mod 10 for identifiers 6 and 7, mod 11 for 8 and 9 (R8, R10).
+  defp block_check(s), do: if(String.at(s, 2) in ["6", "7"], do: &mod10/1, else: &mod11_cyclic/1)
+
+  # Identifiers of an arrecadacao barcode are 6 to 9 (R8).
+  defp arrecadacao_identifier(s) do
+    if String.starts_with?(s, "8") and String.at(s, 2) not in ~w(6 7 8 9),
+      do:
+        {:error,
+         Error.new(
+           :invalid_input,
+           "boleto.format",
+           "boleto.format: the identifier of an arrecadacao barcode is not 6 to 9",
+           "boleto.R8"
+         )},
+      else: :ok
+  end
+
+  # The masked digitable line of a barcode: the bancario layout (R25), or four blocks of an arrecadacao (R24).
+  defp ld_of(s) do
+    if String.starts_with?(s, "8"), do: slip_ld(s), else: bank_ld(s)
+  end
+
+  defp slip_ld(s) do
+    check = block_check(s)
+
+    Enum.map_join(@slip_barcode_blocks, " ", fn at ->
+      block = slice(s, {at, at + 11})
+      dv = check.(block)
+      block <> "-" <> Integer.to_string(dv)
+    end)
+  end
+
+  defp bank_ld(s) do
+    [a, b, c] =
+      Enum.map(
+        [slice(s, {0, 4}) <> slice(s, {19, 24}), slice(s, {24, 34}), slice(s, {34, 44})],
+        &with_dv/1
+      )
+
+    Enum.join(
+      [
+        Digits.mask("ddddd.ddddd", a),
+        Digits.mask("ddddd.dddddd", b),
+        Digits.mask("ddddd.dddddd", c),
+        String.at(s, 4),
+        slice(s, {5, 19})
+      ],
+      " "
+    )
+  end
+
+  # A field with its mod 10 check digit appended (R5, R25).
+  defp with_dv(field) do
+    dv = mod10(field)
+    field <> Integer.to_string(dv)
   end
 
   defp mod11_cyclic(s) do
