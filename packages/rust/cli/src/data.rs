@@ -3,7 +3,7 @@
 //!
 //! CSV: a header line, then one line per row, on stdout. The provenance goes to stderr, as lines
 //! that start with `#`, with the notice of the table after them. A list cell is one field, its
-//! entries joined with `;`. A missing value is an empty field. JSON: one object with `table`,
+//! entries joined with `;`. A missing value is an empty field, written `""` when it is the only field. JSON: one object with `table`,
 //! `provenance` (`dataVersion`, `licence`, `sources`, `notice`), `columns` and `rows`, where each
 //! row is an object keyed by column name, a missing value is `null`, and a list is an array.
 

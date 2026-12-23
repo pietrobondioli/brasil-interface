@@ -3,8 +3,8 @@
 
 use brasili::csv::{column, parse, record};
 
-fn rows(text: &str) -> Vec<Vec<String>> {
-    parse(text, ',').unwrap_or_default()
+fn rows(text: &str) -> Result<Vec<Vec<String>>, String> {
+    parse(text, ',')
 }
 
 fn fields(line: &[&str]) -> Vec<String> {
@@ -15,11 +15,11 @@ fn fields(line: &[&str]) -> Vec<String> {
 fn reads_plain_records_with_lf_and_crlf() {
     assert_eq!(
         rows("a,b\n1,2\n"),
-        vec![fields(&["a", "b"]), fields(&["1", "2"])]
+        Ok(vec![fields(&["a", "b"]), fields(&["1", "2"])])
     );
     assert_eq!(
         rows("a,b\r\n1,2\r\n"),
-        vec![fields(&["a", "b"]), fields(&["1", "2"])]
+        Ok(vec![fields(&["a", "b"]), fields(&["1", "2"])])
     );
 }
 
@@ -27,36 +27,43 @@ fn reads_plain_records_with_lf_and_crlf() {
 fn a_last_record_needs_no_line_end() {
     assert_eq!(
         rows("a,b\n1,2"),
-        vec![fields(&["a", "b"]), fields(&["1", "2"])]
+        Ok(vec![fields(&["a", "b"]), fields(&["1", "2"])])
     );
 }
 
 #[test]
 fn empty_fields_are_kept() {
-    assert_eq!(rows(",x,\n"), vec![fields(&["", "x", ""])]);
-    assert_eq!(rows("\"\"\n"), vec![fields(&[""])]);
+    assert_eq!(rows(",x,\n"), Ok(vec![fields(&["", "x", ""])]));
+    assert_eq!(rows("\"\"\n"), Ok(vec![fields(&[""])]));
 }
 
 #[test]
 fn no_text_is_no_record() {
-    assert_eq!(rows(""), Vec::<Vec<String>>::new());
-    assert_eq!(rows("\n"), Vec::<Vec<String>>::new());
-    assert_eq!(rows("\r\n"), Vec::<Vec<String>>::new());
+    assert_eq!(rows(""), Ok(Vec::<Vec<String>>::new()));
 }
 
 #[test]
-fn blank_lines_between_records_are_skipped() {
-    assert_eq!(rows("a\n\nb\r\n\r\n"), vec![fields(&["a"]), fields(&["b"])]);
+fn a_blank_line_is_a_record_with_no_fields() {
+    // The line break that ends the text adds no record; every other blank line does.
+    assert_eq!(rows("\n"), Ok(vec![Vec::<String>::new()]));
+    assert_eq!(rows("\r\n"), Ok(vec![Vec::<String>::new()]));
+    assert_eq!(
+        rows("a\n\nb\r\n\r\n"),
+        Ok(vec![fields(&["a"]), Vec::new(), fields(&["b"]), Vec::new()])
+    );
 }
 
 #[test]
 fn a_lone_carriage_return_ends_a_record() {
-    assert_eq!(rows("a\rb"), vec![fields(&["a"]), fields(&["b"])]);
+    assert_eq!(rows("a\rb"), Ok(vec![fields(&["a"]), fields(&["b"])]));
 }
 
 #[test]
 fn a_leading_byte_order_mark_is_no_part_of_the_first_field() {
-    assert_eq!(rows("\u{feff}nome,cpf\n"), vec![fields(&["nome", "cpf"])]);
+    assert_eq!(
+        rows("\u{feff}nome,cpf\n"),
+        Ok(vec![fields(&["nome", "cpf"])])
+    );
 }
 
 #[test]
@@ -64,30 +71,30 @@ fn quoted_fields_keep_commas_quotes_and_line_breaks() {
     let text = "\"a, b\",\"say \"\"hi\"\"\",\"line\none\"\r\n";
     assert_eq!(
         rows(text),
-        vec![fields(&["a, b", "say \"hi\"", "line\none"])]
+        Ok(vec![fields(&["a, b", "say \"hi\"", "line\none"])])
     );
     let crlf = "\"x\r\ny\"\n";
-    assert_eq!(rows(crlf), vec![fields(&["x\r\ny"])]);
+    assert_eq!(rows(crlf), Ok(vec![fields(&["x\r\ny"])]));
 }
 
 #[test]
 fn quotes_inside_an_unquoted_field_are_kept() {
-    assert_eq!(rows("5\"x,y\n"), vec![fields(&["5\"x", "y"])]);
+    assert_eq!(rows("5\"x,y\n"), Ok(vec![fields(&["5\"x", "y"])]));
 }
 
 #[test]
 fn the_separator_can_be_any_one_character() {
     assert_eq!(
-        parse("nome;cpf\r\n\"Ana; B\";1\r\n", ';').unwrap_or_default(),
+        parse("nome;cpf\r\n\"Ana; B\";1\r\n", ';').unwrap(),
         vec![fields(&["nome", "cpf"]), fields(&["Ana; B", "1"])]
     );
 }
 
 #[test]
-fn an_unclosed_quote_is_an_error_with_its_row() {
+fn an_unclosed_quote_is_an_error_with_its_record() {
     assert_eq!(
         parse("a\n\"b\n", ',').unwrap_err(),
-        "row 2: a quoted field is not closed"
+        "record 2: a quoted field is not closed"
     );
 }
 
@@ -95,7 +102,7 @@ fn an_unclosed_quote_is_an_error_with_its_row() {
 fn text_after_a_closing_quote_is_an_error() {
     assert_eq!(
         parse("\"a\"b,c\n", ',').unwrap_err(),
-        "row 1: text after a closing quote"
+        "record 1: text after a closing quote"
     );
 }
 
@@ -137,13 +144,31 @@ fn a_column_read_names_the_columns_it_has_when_one_is_missing() {
 fn a_column_read_refuses_a_record_of_another_width() {
     assert_eq!(
         column(b"a,b\n1,2\n3\n", "a", ',').unwrap_err(),
-        "row 3 does not match the header: 1 against 2 columns"
+        "record 3 does not match the header: 1 against 2 columns"
+    );
+}
+
+#[test]
+fn a_column_read_takes_a_blank_record_as_a_row_of_empty_values() {
+    assert_eq!(
+        column(b"cpf\n\n123\n", "cpf", ',').unwrap(),
+        vec!["", "123"]
+    );
+    assert_eq!(
+        column(b"nome,cpf\nAna,1\n\n", "cpf", ',').unwrap(),
+        vec!["1", ""]
     );
 }
 
 #[test]
 fn a_record_is_written_with_commas_and_one_line_end() {
     assert_eq!(record(&["a", "", "c"]), "a,,c\n");
+}
+
+#[test]
+fn a_lone_empty_field_is_written_quoted_so_it_is_not_a_blank_line() {
+    assert_eq!(record(&[""]), "\"\"\n");
+    assert_eq!(rows(&record(&[""])), Ok(vec![fields(&[""])]));
 }
 
 #[test]
@@ -160,11 +185,11 @@ fn what_the_writer_writes_the_reader_reads_back() {
     let line = record(&fields);
     assert_eq!(
         rows(&line),
-        vec![
+        Ok(vec![
             fields
                 .iter()
                 .map(|s| (*s).to_owned())
                 .collect::<Vec<String>>()
-        ]
+        ])
     );
 }

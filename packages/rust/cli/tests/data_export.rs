@@ -51,6 +51,38 @@ fn list_names_every_table_once_in_kebab_case() -> TestResult {
 }
 
 #[test]
+fn each_table_starts_with_the_value_its_spec_file_starts_with() -> TestResult {
+    // The first value of the first row of each spec/data file.
+    let first = [
+        ("area-codes", "1100015"),
+        ("banks", "00000000"),
+        ("cbo", "010105"),
+        ("cep-ranges", "01000000"),
+        ("cest", "01.001.00"),
+        ("cest-segments", "01"),
+        ("cfop", "1.101"),
+        ("cid10", "A000"),
+        ("class-trib", "000001"),
+        ("cnae", "0111301"),
+        ("cst-ibs-cbs", "000"),
+        ("legal-nature", "1015"),
+        ("municipalities", "1100015"),
+        ("nbs", "101011100"),
+        ("ncm", "0101.21.00"),
+        ("pix-key-area-codes", "11"),
+        ("service-item", "1.01"),
+        ("states", "11"),
+    ];
+    assert_eq!(names()?.len(), first.len());
+    for (table, value) in first {
+        let out = run(&["data", "export", table, "--format", "csv"])?;
+        let records = parse(&String::from_utf8(out.stdout)?, ',')?;
+        assert_eq!(records[1][0], value, "{table}");
+    }
+    Ok(())
+}
+
+#[test]
 fn every_table_exports_the_same_rows_in_both_formats() -> TestResult {
     for table in names()? {
         let json = export_json(&table)?;

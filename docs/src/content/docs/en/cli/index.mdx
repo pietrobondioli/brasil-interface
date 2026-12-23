@@ -93,7 +93,7 @@ cat people.csv | brasili cpf is-valid - --column cpf
 cat planilha.csv | brasili cpf is-valid - --column cpf --separator ';'
 ```
 
-Quoted fields, doubled quotes, commas and line breaks inside quotes, CRLF line ends and a UTF-8 byte order mark are read as RFC 4180 describes them. The separator is a comma unless `--separator` names one character, so use `;` for a file from a Brazilian spreadsheet. A missing column, a row with another number of fields than the header, or input that is not UTF-8 exits `2` and prints nothing.
+Quoted fields, doubled quotes, commas and line breaks inside quotes, CRLF or LF line ends (a lone CR also ends a line) and a UTF-8 byte order mark are read as RFC 4180 describes them. A blank line is a row with an empty value, so every row gives one result line; the line break that ends the file adds no row. The separator is a comma unless `--separator` names one character, so use `;` for a file from a Brazilian spreadsheet. A missing column, a row with another number of fields than the header, or input that is not UTF-8 exits `2` and prints nothing.
 
 ## Data tables (`brasili data`)
 
@@ -102,7 +102,7 @@ Quoted fields, doubled quotes, commas and line breaks inside quotes, CRLF line e
 `data export` covers the 18 tables that have a file in `spec/data`: `area-codes`, `banks`, `cbo`, `cep-ranges`, `cest`, `cest-segments`, `cfop`, `cid10`, `class-trib`, `cnae`, `cst-ibs-cbs`, `legal-nature`, `municipalities`, `nbs`, `ncm`, `pix-key-area-codes`, `service-item` and `states`. The catalog's `classifications`, `fiscal`, `holidays` and `isbnRanges` tables have no such file yet, so they are not exported.
 
 ```sh
-brasili data export cbo --format csv > cbo.csv
+brasili data export cbo --format csv > cbo.csv 2> cbo.NOTICE.md
 brasili data export banks --format json | jq .provenance
 ```
 

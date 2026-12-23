@@ -48,6 +48,17 @@ fn column_reads_the_named_column_one_result_per_row() -> TestResult {
 }
 
 #[test]
+fn a_blank_line_is_a_row_with_an_empty_value() -> TestResult {
+    let out = batch(&["-", "--column", "cpf"], b"cpf\n\n")?;
+    assert_eq!(String::from_utf8(out.stdout)?, "false\n");
+    let csv = format!("nome,cpf\nAna,{CPF}\n\n");
+    let out = batch(&["-", "--column", "cpf"], csv.as_bytes())?;
+    assert_eq!(String::from_utf8(out.stdout)?, "true\nfalse\n");
+    assert!(out.status.success());
+    Ok(())
+}
+
+#[test]
 fn column_takes_quoted_fields_doubled_quotes_commas_and_line_breaks() -> TestResult {
     let csv = format!("\"nome\",\"cpf\"\r\n\"Ana, \"\"A\"\"\nB\",\"{CPF}\"\r\n\"Bia\",123\r\n");
     let out = batch(&["-", "--column", "cpf"], csv.as_bytes())?;

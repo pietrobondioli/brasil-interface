@@ -1,7 +1,9 @@
 //! A small RFC 4180 reader and writer. The reader takes any one-character separator, since
 //! spreadsheets in Brazil write `;`. It reads quoted fields with doubled quotes, separators and
-//! line breaks inside quotes, CRLF and LF record ends, and a leading UTF-8 byte order mark. A
-//! blank line is no record. The writer writes comma-separated records with LF line ends.
+//! line breaks inside quotes, CRLF, LF and a lone CR as record ends, and a leading UTF-8 byte order
+//! mark. A blank line is a record with no fields, and the line break that ends the text adds none.
+//! The writer writes comma-separated records with LF line ends, and a lone empty field as `""`,
+//! so that it is not read as a blank line.
 
 use std::iter::Peekable;
 use std::str::Chars;
@@ -14,7 +16,8 @@ enum End {
     Eof,
 }
 
-/// Reads CSV text into records of fields. A broken quote is an error that names its row.
+/// Reads CSV text into records of fields. A blank line is a record with no fields. A broken quote
+/// is an error that names its record.
 pub fn parse(text: &str, separator: char) -> Result<Vec<Vec<String>>, String> {
     let mut chars = text
         .strip_prefix('\u{feff}')
@@ -23,14 +26,14 @@ pub fn parse(text: &str, separator: char) -> Result<Vec<Vec<String>>, String> {
         .peekable();
     let mut records = Vec::new();
     while chars.peek().is_some() {
-        let row = records.len() + 1;
+        let record_number = records.len() + 1;
+        let blank = matches!(chars.peek(), Some('\r' | '\n'));
         let mut record = Vec::new();
         loop {
-            let (value, quoted, end) = field(&mut chars, separator, row)?;
-            if record.is_empty() && !quoted && value.is_empty() && end != End::Separator {
-                break;
+            let (value, end) = field(&mut chars, separator, record_number)?;
+            if !blank {
+                record.push(value);
             }
-            record.push(value);
             if end != End::Separator {
                 records.push(record);
                 break;
@@ -40,19 +43,18 @@ pub fn parse(text: &str, separator: char) -> Result<Vec<Vec<String>>, String> {
     Ok(records)
 }
 
-/// Reads one field: its value, whether it was quoted, and how it ended.
+/// Reads one field: its value and how it ended.
 fn field(
     chars: &mut Peekable<Chars<'_>>,
     separator: char,
-    row: usize,
-) -> Result<(String, bool, End), String> {
+    record: usize,
+) -> Result<(String, End), String> {
     let mut value = String::new();
-    let quoted = chars.peek() == Some(&'"');
-    if quoted {
+    if chars.peek() == Some(&'"') {
         chars.next();
         loop {
             match chars.next() {
-                None => return Err(format!("row {row}: a quoted field is not closed")),
+                None => return Err(format!("record {record}: a quoted field is not closed")),
                 Some('"') if chars.peek() == Some(&'"') => {
                     chars.next();
                     value.push('"');
@@ -64,7 +66,7 @@ fn field(
         match chars.peek() {
             None | Some('\r' | '\n') => {}
             Some(&c) if c == separator => {}
-            Some(_) => return Err(format!("row {row}: text after a closing quote")),
+            Some(_) => return Err(format!("record {record}: text after a closing quote")),
         }
     } else {
         while let Some(&c) = chars.peek() {
@@ -86,13 +88,13 @@ fn field(
         // nothing else.
         Some(_) => End::Separator,
     };
-    Ok((value, quoted, end))
+    Ok((value, end))
 }
 
 /// The values of one column of CSV bytes, whose first record is the header.
 ///
-/// A missing column, a record with another number of fields than the header, and bytes that are
-/// not UTF-8 are errors, with the message to show.
+/// A blank record is a row of empty values. A missing column, a record with another number of
+/// fields than the header, and bytes that are not UTF-8 are errors, with the message to show.
 pub fn column(bytes: &[u8], name: &str, separator: char) -> Result<Vec<String>, String> {
     let text = std::str::from_utf8(bytes).map_err(|_| "stdin is not UTF-8".to_owned())?;
     let mut records = parse(text, separator)?;
@@ -107,25 +109,29 @@ pub fn column(bytes: &[u8], name: &str, separator: char) -> Result<Vec<String>, 
         ));
     };
     for (i, record) in records.iter().enumerate() {
-        if record.len() != header.len() {
+        if !record.is_empty() && record.len() != header.len() {
             return Err(format!(
-                "row {} does not match the header: {} against {} columns",
+                "record {} does not match the header: {} against {} columns",
                 i + 2,
                 record.len(),
                 header.len()
             ));
         }
     }
+    // A blank record has no fields: its value in every column is empty.
     Ok(records
-        .into_iter()
-        .map(|mut record| record.swap_remove(index))
+        .iter()
+        .map(|record| record.get(index).cloned().unwrap_or_default())
         .collect())
 }
 
 /// One record of comma-separated fields, with its LF line end. A field with a comma, a quote or
-/// a line break is quoted, and its quotes are doubled.
+/// a line break is quoted, and its quotes are doubled. A lone empty field is written as `""`.
 #[must_use]
 pub fn record(fields: &[&str]) -> String {
+    if matches!(fields, [""]) {
+        return "\"\"\n".to_owned();
+    }
     let cells: Vec<String> = fields
         .iter()
         .map(|field| {
