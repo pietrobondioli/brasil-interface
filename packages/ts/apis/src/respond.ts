@@ -19,7 +19,7 @@ function nativeOptions(options: unknown): unknown {
 
 function errorReply(e: BrasilInterfaceApiError): unknown {
   const { kind, function: fn, message, rule, field, retryAfter } = e;
-  const wait = retryAfter === null ? {} : { retryAfter: Math.round(retryAfter / 1000) };
+  const wait = retryAfter === null ? {} : { retryAfter };
   return { error: { kind, function: fn, message, rule, field, ...wait } };
 }
 

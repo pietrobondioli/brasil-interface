@@ -1,7 +1,7 @@
 import { type ClientOptions, clientOf, getJson, recordOr404 } from "../http.js";
-import { badArgument, badInput } from "../errors.js";
+import { badArgument } from "../errors.js";
 import { Item, by, listOf, mismatch } from "../reply.js";
-import { trimmed, wellFormed, withinCap } from "../text.js";
+import { textOf, trimmed, withinCap } from "../text.js";
 
 /** A bank or payment institution, as BrasilAPI lists it. */
 export interface Bank {
@@ -143,13 +143,11 @@ interface Arg {
 
 /** The key once trimmed and its separators removed: its form must match, else `invalid_argument` (brasilApi.R3, R6, R11, R13). */
 function keyOf(arg: Arg, value: unknown, form: RegExp, strip?: RegExp): string {
+  // The over-length case is invalid_argument in the brasilApi cases (C-NORM-8 says invalid_input): kept, see the PR.
   if (!withinCap(value)) {
     throw badArgument(arg.fn, arg.field, "C-NORM-8", `${arg.field} is over 256 code points`);
   }
-  if (typeof value === "string" && !wellFormed(value)) {
-    throw badInput(arg.fn, arg.field, "C-NORM-1", `${arg.field} is not valid text`);
-  }
-  const plain = trimmed(value);
+  const plain = trimmed(textOf(arg.fn, arg.field, "C-NORM-1", value));
   const key = strip === undefined ? plain : plain.replace(strip, "");
   if (!form.test(key)) {
     throw badArgument(arg.fn, arg.field, arg.rule, `${arg.field} has the wrong form`);
@@ -170,10 +168,9 @@ function domainOf(fn: string, value: unknown): string {
   if (!withinCap(value)) {
     throw badArgument(fn, "domain", "C-NORM-8", "domain is over 256 code points");
   }
-  if (typeof value === "string" && !wellFormed(value)) {
-    throw badInput(fn, "domain", "C-NORM-1", "domain is not valid text");
-  }
-  const key = trimmed(value).replace(UPPER, (s) => s.toLowerCase());
+  const key = trimmed(textOf(fn, "domain", "C-NORM-1", value)).replace(UPPER, (s) =>
+    s.toLowerCase(),
+  );
   if (key.length > DOMAIN_LONGEST || !DOMAIN.test(key)) {
     throw badArgument(fn, "domain", "brasilApi.R16", "domain is not a .br name");
   }
