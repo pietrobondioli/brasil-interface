@@ -1214,6 +1214,140 @@
    }
   },
   {
+   "id": "cnae.isValid.0027",
+   "fn": "cnae.isValid",
+   "args": [
+    "4929902"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cnae.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cnae.isValid.0028",
+   "fn": "cnae.isValid",
+   "args": [
+    " 4929902 "
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cnae.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cnae.isValid.0029",
+   "fn": "cnae.isValid",
+   "args": [
+    "　4929902　"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cnae.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cnae.isValid.0030",
+   "fn": "cnae.isValid",
+   "args": [
+    "4929902﻿"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cnae.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cnae.isValid.0031",
+   "fn": "cnae.isValid",
+   "args": [
+    "4929902\u001c"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cnae.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cnae.isValid.0032",
+   "fn": "cnae.isValid",
+   "args": [
+    "4929902                                                                                                                                                                                                                                                        😀"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cnae.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "cnae.isValid.0033",
+   "fn": "cnae.isValid",
+   "args": [
+    "4929902                                                                                                                                                                                                                                                         😀"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cnae.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
    "id": "cnae.parse.0001",
    "fn": "cnae.parse",
    "args": [
@@ -1557,6 +1691,112 @@
     "kind": "derived",
     "rule": "cnae.R6"
    }
+  },
+  {
+   "id": "cnae.parse.0019",
+   "fn": "cnae.parse",
+   "args": [
+    "4929902"
+   ],
+   "expect": {
+    "returns": "4929902"
+   },
+   "rules": [
+    "cnae.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cnae.parse.0020",
+   "fn": "cnae.parse",
+   "args": [
+    " 4929902 "
+   ],
+   "expect": {
+    "returns": "4929902"
+   },
+   "rules": [
+    "cnae.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cnae.parse.0021",
+   "fn": "cnae.parse",
+   "args": [
+    "　4929902　"
+   ],
+   "expect": {
+    "returns": "4929902"
+   },
+   "rules": [
+    "cnae.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cnae.parse.0022",
+   "fn": "cnae.parse",
+   "args": [
+    "4929902﻿"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cnae.R1",
+    "cnae.R6"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cnae.parse.0023",
+   "fn": "cnae.parse",
+   "args": [
+    "4929902\u001c"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cnae.R1",
+    "cnae.R6"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
   }
  ]
 }

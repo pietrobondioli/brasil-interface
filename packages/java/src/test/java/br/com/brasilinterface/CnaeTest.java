@@ -118,6 +118,7 @@ class CnaeTest {
   @Test
   void nullValueGivesTheCnaeRuleR1() {
     assertRule("cnae.parse", null, "cnae.R1", () -> Cnae.parse(null));
+    assertRule("cnae.format", null, "cnae.R1", () -> Cnae.format(null));
   }
 
   private static void assertRule(String fn, @Nullable String value, String rule, Runnable call) {

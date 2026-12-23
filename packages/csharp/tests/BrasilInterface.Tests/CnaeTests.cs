@@ -112,6 +112,9 @@ public class CnaeTests
         Assert.Equal(ErrorKind.InvalidInput, error.Kind);
         Assert.Equal("cnae.format", error.Function);
         Assert.Equal("cnae.R1", Thrown(() => Cnae.Parse(CapOk + " ")).Rule);
-        Assert.Equal("cnae.R1", Thrown(() => Cnae.Parse(null)).Rule);
+        var parseNull = Thrown(() => Cnae.Parse(null));
+        Assert.Equal(ErrorKind.InvalidInput, parseNull.Kind);
+        Assert.Equal("cnae.R1", parseNull.Rule);
+        Assert.Equal("cnae.R1", Thrown(() => Cnae.Format(null)).Rule);
     }
 }

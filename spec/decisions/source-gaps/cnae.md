@@ -2,7 +2,7 @@
 
 | Gap | Affects | Next step |
 |---|---|---|
-| The book states 285 groups and 673 classes (tables 2.1 and 1.6). The 1,332 subclass codes it prints give 283 groups and 671 classes. Which is right is not settled (DEC-212) | The totals in the rules and docs. No table row: the table is at subclass level | Find an errata or ask IBGE/CONCLA. Until then, say only the counts that check |
+| The book states 285 groups and 673 classes (tables 2.1 and 1.6). The 1,332 subclass codes it prints give 283 groups and 671 classes. The gap is exactly the groups 47.9 and 70.1 and the classes 47.90-3 and 70.10-7, which have no subclass in the book. Whether the totals were carried over from CNAE 2.0 is not checked (DEC-212) | The totals in the rules and docs. No table row: the table is at subclass level | Find an errata or ask IBGE/CONCLA. Until then, say only the counts that check |
 | Version 2.2 codes in the book's correspondence tables (4.1, 4.2) that the 2.3 list does not have | `cnae.get` and `cnae.isValid` give none or false for them | None: the 2.3 list is the rule (DEC-124). They stay out |
 
 ## Rows out of the table

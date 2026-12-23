@@ -41,7 +41,10 @@ module BrasilInterface
 
     # The seven digits of `value`, or invalid_input naming `fn` and the rule it breaks.
     def digits(fn, value)
-      Normalise.canonical!(fn, value, SHAPE, broken_rule(value)).delete("-/")
+      canonical = Normalise.canonical(value, SHAPE)
+      return canonical.delete("-/") if canonical
+
+      Normalise.canonical!(fn, value, SHAPE, broken_rule(value))
     end
 
     # The rule a value of the wrong shape breaks, in the order of cnae.R6 (DEC-211): an ASCII symbol (cnae.R3),

@@ -16,9 +16,7 @@ const PRINTED = /^([0-9]{4})-([0-9])\/([0-9]{2})$/u; // the printed form NNNN-N/
 const SYMBOL = /[!"#$%&'()*+,.:;<=>?@[\\\]^_`{|}~]/u; // ASCII symbols, not the hyphen and the slash
 const OTHER = /[^0-9\/-]/u; // not a digit, hyphen or slash
 const DASH_OR_SLASH = /[\/-]/u;
-const BY_CODE: ReadonlyMap<string, CnaeInfo> = new Map(
-  rows.map(([code, description]) => [code, { code, description }]),
-);
+const BY_CODE: ReadonlyMap<string, string> = new Map(rows);
 
 /** The seven digits of a value that satisfies R1 and R3, or undefined (C-NORM-2, -3, -8). */
 function digits(value: unknown): string | undefined {
@@ -68,7 +66,11 @@ export function isValid(value: string): boolean {
 /** The record of a subclass, or `null` when the code is not in the list (C-NULL-1). Never throws. */
 export function get(value: string): CnaeInfo | null {
   const s = digits(value);
-  return (s === undefined ? undefined : BY_CODE.get(s)) ?? null;
+  if (s === undefined) {
+    return null;
+  }
+  const description = BY_CODE.get(s);
+  return description === undefined ? null : { code: s, description };
 }
 
 /** Formats the code as `NNNN-N/NN` (R5). Throws {@link BrasilInterfaceError} (`invalid_input`) for a value of the wrong shape. */

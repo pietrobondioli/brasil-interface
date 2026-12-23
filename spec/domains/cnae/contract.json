@@ -120,8 +120,8 @@
     {
       "id": "cnae.R6",
       "text": {
-        "pt-BR": "Um valor errado quebra a primeira regra desta ordem que falha, depois do limite de 256 caracteres de C-NORM-8: (1) símbolo ASCII que não seja `-` nem `/`: R3; (2) letra, letra acentuada, dígito fora do ASCII ou outro caractere: R1; (3) `-` ou `/` fora da forma impressa `NNNN-N/NN`: R3; (4) outro número de dígitos: R1 (DEC-211)",
-        "en": "A wrong value breaks the first rule of this order that fails, after the 256-character cap of C-NORM-8: (1) an ASCII symbol other than `-` and `/`: R3; (2) a letter, an accented letter, a non-ASCII digit or another character: R1; (3) a `-` or `/` outside the printed form `NNNN-N/NN`: R3; (4) another count of digits: R1 (DEC-211)"
+        "pt-BR": "Um valor errado quebra a primeira regra desta ordem que falha. Mais de 256 caracteres (C-NORM-8), ou um valor que não é texto: R1. Senão: (1) símbolo ASCII que não seja `-` nem `/`: R3; (2) letra, letra acentuada, dígito fora do ASCII ou outro caractere: R1; (3) `-` ou `/` fora da forma impressa `NNNN-N/NN`: R3; (4) outro número de dígitos: R1 (DEC-211)",
+        "en": "A wrong value breaks the first rule of this order that fails. Over 256 characters (C-NORM-8), or a value that is not text: R1. Otherwise: (1) an ASCII symbol other than `-` and `/`: R3; (2) a letter, an accented letter, a non-ASCII digit or another character: R1; (3) a `-` or `/` outside the printed form `NNNN-N/NN`: R3; (4) another count of digits: R1 (DEC-211)"
       },
       "provenance": "convention",
       "sources": []
@@ -1781,6 +1781,246 @@
       ],
       "expect": {
         "returns": null
+      },
+      "rules": [
+        "cnae.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cnae.isValid.0027",
+      "fn": "cnae.isValid",
+      "args": [
+        "4929902"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cnae.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "id": "cnae.parse.0019",
+      "fn": "cnae.parse",
+      "args": [
+        "4929902"
+      ],
+      "expect": {
+        "returns": "4929902"
+      },
+      "rules": [
+        "cnae.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "id": "cnae.isValid.0028",
+      "fn": "cnae.isValid",
+      "args": [
+        " 4929902 "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cnae.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "id": "cnae.parse.0020",
+      "fn": "cnae.parse",
+      "args": [
+        " 4929902 "
+      ],
+      "expect": {
+        "returns": "4929902"
+      },
+      "rules": [
+        "cnae.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "id": "cnae.isValid.0029",
+      "fn": "cnae.isValid",
+      "args": [
+        "　4929902　"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cnae.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "id": "cnae.parse.0021",
+      "fn": "cnae.parse",
+      "args": [
+        "　4929902　"
+      ],
+      "expect": {
+        "returns": "4929902"
+      },
+      "rules": [
+        "cnae.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "id": "cnae.isValid.0030",
+      "fn": "cnae.isValid",
+      "args": [
+        "4929902﻿"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cnae.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "id": "cnae.parse.0022",
+      "fn": "cnae.parse",
+      "args": [
+        "4929902﻿"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cnae.R1",
+        "cnae.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "id": "cnae.isValid.0031",
+      "fn": "cnae.isValid",
+      "args": [
+        "4929902\u001c"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cnae.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "id": "cnae.parse.0023",
+      "fn": "cnae.parse",
+      "args": [
+        "4929902\u001c"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cnae.R1",
+        "cnae.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "id": "cnae.isValid.0032",
+      "fn": "cnae.isValid",
+      "args": [
+        "4929902                                                                                                                                                                                                                                                        😀"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cnae.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cnae.isValid.0033",
+      "fn": "cnae.isValid",
+      "args": [
+        "4929902                                                                                                                                                                                                                                                         😀"
+      ],
+      "expect": {
+        "returns": false
       },
       "rules": [
         "cnae.R1"
