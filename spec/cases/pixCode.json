@@ -852,6 +852,56 @@
    }
   },
   {
+   "id": "pixCode.build.0034",
+   "fn": "pixCode.build",
+   "args": [
+    {
+     "pixKey": "123e4567-e12b-12d1-a456-426655440000",
+     "merchantName": "Fulano de Tal",
+     "merchantCity": "BRASILIA",
+     "txid": null,
+     "description": null,
+     "amount": "1234567890.00"
+    }
+   ],
+   "expect": {
+    "returns": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530398654131234567890.005802BR5913Fulano de Tal6008BRASILIA62070503***6304B9EA"
+   },
+   "rules": [
+    "pixCode.R21"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "pixCode.R21"
+   }
+  },
+  {
+   "id": "pixCode.build.0035",
+   "fn": "pixCode.build",
+   "args": [
+    {
+     "pixKey": "123e4567-e12b-12d1-a456-426655440000",
+     "merchantName": "Fulano de Tal",
+     "merchantCity": "BRASILIA",
+     "txid": null,
+     "description": null,
+     "amount": "12345678901"
+    }
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "pixCode.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "pixCode.R21"
+   }
+  },
+  {
    "id": "pixCode.getInfo.0001",
    "fn": "pixCode.getInfo",
    "args": [
@@ -1382,6 +1432,50 @@
    "source": {
     "kind": "derived",
     "rule": "pixCode.R31"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0024",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530398654131234567890.005802BR5913Fulano de Tal6008BRASILIA62070503***6304B9EA"
+   ],
+   "expect": {
+    "returns": {
+     "pixKey": "123e4567-e12b-12d1-a456-426655440000",
+     "url": null,
+     "description": null,
+     "amount": "1234567890.00",
+     "txid": "***",
+     "merchantName": "Fulano de Tal",
+     "merchantCity": "BRASILIA"
+    }
+   },
+   "rules": [
+    "pixCode.R21"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "pixCode.R21"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0025",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865411123456789015802BR5913Fulano de Tal6008BRASILIA62070503***6304853D"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "pixCode.R21"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "pixCode.R21"
    }
   },
   {
@@ -2084,7 +2178,10 @@
    "source": {
     "kind": "convention",
     "rule": "pixCode.R12"
-   }
+   },
+   "tags": [
+    "pending-decision"
+   ]
   },
   {
    "id": "pixCode.isValid.0040",
@@ -2102,6 +2199,40 @@
     "kind": "official",
     "id": "bcb-manual-brcode",
     "locator": "p. 8-9 (TLV form, ID de dois dígitos)"
+   }
+  },
+  {
+   "id": "pixCode.isValid.0041",
+   "fn": "pixCode.isValid",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530398654131234567890.005802BR5913Fulano de Tal6008BRASILIA62070503***6304B9EA"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "pixCode.R21"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "pixCode.R21"
+   }
+  },
+  {
+   "id": "pixCode.isValid.0042",
+   "fn": "pixCode.isValid",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865411123456789015802BR5913Fulano de Tal6008BRASILIA62070503***6304853D"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "pixCode.R21"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "pixCode.R21"
    }
   }
  ]
