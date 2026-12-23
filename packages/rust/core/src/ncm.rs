@@ -9,6 +9,9 @@
 
 use crate::Error;
 use crate::error::invalid_input;
+use std::collections::HashSet;
+use std::sync::OnceLock;
+
 use crate::generated_ncm_ncm::NCM_NCM;
 use crate::norm::{self, bounded, mask};
 
@@ -50,8 +53,14 @@ pub fn is_valid(value: &str) -> bool {
     }
     canonical("ncm.isValid", value).is_ok_and(|digits| {
         let item = mask(MASK, &digits);
-        NCM_NCM.contains(&item.as_str())
+        items().contains(item.as_str())
     })
+}
+
+/// The items of the table as a set, built once on first use.
+fn items() -> &'static HashSet<&'static str> {
+    static ITEMS: OnceLock<HashSet<&'static str>> = OnceLock::new();
+    ITEMS.get_or_init(|| NCM_NCM.iter().copied().collect())
 }
 
 /// Masks the item as `NNNN.NN.NN` (`ncm.R3`). Checks the shape only, not the table.
