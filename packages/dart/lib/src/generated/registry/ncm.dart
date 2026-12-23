@@ -12,15 +12,15 @@ const Map<String, List<String>> ncmDeclared = {
 /// The entries of ncm, by function id.
 final Map<String, Entry> ncmEntries = {
   'ncm.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'ncm.format', 'value');
     return ncm.format(arg0);
   },
   'ncm.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'ncm.parse', 'value');
     return ncm.parse(arg0);
   },
   'ncm.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'ncm.isValid', 'value');
     return ncm.isValid(arg0);
   },
 };

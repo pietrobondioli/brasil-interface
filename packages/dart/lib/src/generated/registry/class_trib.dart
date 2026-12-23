@@ -19,12 +19,12 @@ Map<String, Object?> _jsonClassTribInfo(class_trib.ClassTribInfo r) => {
 /// The entries of classTrib, by function id.
 final Map<String, Entry> classTribEntries = {
   'classTrib.get': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'classTrib.get', 'value');
     final result = class_trib.get(arg0);
     return result == null ? null : _jsonClassTribInfo(result);
   },
   'classTrib.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'classTrib.isValid', 'value');
     return class_trib.isValid(arg0);
   },
 };

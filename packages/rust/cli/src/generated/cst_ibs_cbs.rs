@@ -56,18 +56,22 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "get" => {
-            let value = request.text(0)?;
-            let result = cst_ibs_cbs::get(value);
-            Ok(result.as_ref().map(cst_ibs_cbs_cst_ibs_cbs_info).into())
-        }
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cst_ibs_cbs::is_valid(value);
-            Ok(Value::from(result))
-        }
+        "get" => call_cst_ibs_cbs_get(request),
+        "isValid" => call_cst_ibs_cbs_is_valid(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cst_ibs_cbs_get(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cst_ibs_cbs::get(value);
+    Ok(result.as_ref().map(cst_ibs_cbs_cst_ibs_cbs_info).into())
+}
+
+fn call_cst_ibs_cbs_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cst_ibs_cbs::is_valid(value);
+    Ok(Value::from(result))
 }
 
 fn cst_ibs_cbs_cst_ibs_cbs_info(item: &cst_ibs_cbs::CstIbsCbsInfo) -> Value {

@@ -75,21 +75,27 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "format" => {
-            let value = request.text(0)?;
-            let result = ncm::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = ncm::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = ncm::is_valid(value);
-            Ok(Value::from(result))
-        }
+        "format" => call_ncm_format(request),
+        "parse" => call_ncm_parse(request),
+        "isValid" => call_ncm_is_valid(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_ncm_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = ncm::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_ncm_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = ncm::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_ncm_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = ncm::is_valid(value);
+    Ok(Value::from(result))
 }

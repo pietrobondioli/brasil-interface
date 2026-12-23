@@ -56,18 +56,22 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "get" => {
-            let value = request.text(0)?;
-            let result = class_trib::get(value);
-            Ok(result.as_ref().map(class_trib_class_trib_info).into())
-        }
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = class_trib::is_valid(value);
-            Ok(Value::from(result))
-        }
+        "get" => call_class_trib_get(request),
+        "isValid" => call_class_trib_is_valid(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_class_trib_get(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = class_trib::get(value);
+    Ok(result.as_ref().map(class_trib_class_trib_info).into())
+}
+
+fn call_class_trib_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = class_trib::is_valid(value);
+    Ok(Value::from(result))
 }
 
 fn class_trib_class_trib_info(item: &class_trib::ClassTribInfo) -> Value {
