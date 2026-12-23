@@ -375,6 +375,13 @@ def normalised(
     if fn["kind"] == "parse" and "lengths" not in fn:
         s, bad = check(c, args[0], "permissive", full=False, call=call)
         return {"error": {"kind": "invalid_input"}} if bad else {"returns": s}
+    if (
+        fn["kind"] == "format"
+        and "lengths" not in fn
+        and any(k.get("parseAndFormat") for k in c.get("constraints", []))
+    ):
+        s, bad = check(c, args[0], "permissive", full=False, call=call)
+        return {"error": {"kind": "invalid_input"}} if bad else {"returns": s}
     if fn["kind"] == "format" and c["normalisation"].get("mask"):
         s, bad = check(c, args[0], "permissive", full=False, call=call)
         if bad:

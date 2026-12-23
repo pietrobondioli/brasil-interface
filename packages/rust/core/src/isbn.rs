@@ -56,12 +56,12 @@ pub fn is_valid(value: &str) -> bool {
     .is_ok_and(|s| prefix_ok(&s) && check_ok(&digits(&s)))
 }
 
-/// The 13 digits with no separators. No check of the prefix or the check digit.
+/// The 13 digits with no separators. Checks the prefix (`isbn.R3`), not the check digit.
 ///
 /// # Errors
 ///
 /// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not 13 digits after
-/// normalisation.
+/// normalisation, or its prefix is not 978 or 979 (`isbn.R3`).
 pub fn format(value: &str) -> Result<String, Error> {
     checked("isbn.format", value)
 }
@@ -88,7 +88,7 @@ fn checked(function: &'static str, value: &str) -> Result<String, Error> {
 }
 
 /// The canonical digits. A character that is neither a digit nor a separator breaks `isbn.R2`; the
-/// length, a value over the cap, or a value that is not text breaks `isbn.R1`.
+/// length or a value over the cap breaks `isbn.R1`.
 fn shaped(function: &'static str, value: &str) -> Result<String, Error> {
     let other = bounded(value).is_some_and(|t| {
         t.chars()
