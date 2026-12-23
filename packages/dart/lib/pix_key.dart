@@ -31,7 +31,7 @@ final class PixKeyInfo {
 typedef _Reading = ({String? type, String? rule});
 
 // R2: the DDD must be one of the 67 codes of the table (strict mode, DEC-65).
-final Set<String> _ddds = {for (final (ddd,) in pixKeyAreaCodes) ddd};
+final Set<String> _ddds = pixKeyAreaCodes.toSet();
 final RegExp _phone = RegExp(r'^\+55[1-9]{2}9[0-9]{8}$');
 // DEC-304: printable ASCII with no space. The "@" is checked by R9 on its own.
 final RegExp _email = RegExp(r'^[\x21-\x7E]+$');

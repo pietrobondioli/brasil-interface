@@ -167,6 +167,8 @@ def row_table(name: str, stem: str, table: RowTable) -> list[str]:
 
 TUPLE_ARGS_WIDTH = 60  # rustfmt's fn_call_width for a tuple of table cells
 ALIAS_WIDTH = 100  # rustfmt's max_width for a row type alias
+# rustfmt packs a list of values this long or shorter several to a line (short_array_element_width_threshold).
+SHORT_VALUE = 10
 TUPLE_WIDTH = 60  # rustfmt's fn_call_width: a tuple type wider than this breaks one item per line
 
 
@@ -213,7 +215,11 @@ def large_table(name: str, table: RowTable) -> str:
             f"/// {table.rule}.",
             # rustfmt packs values of 10 characters or less several to a line (short_array_element_width_threshold):
             # a table of those keeps one value per line only under rustfmt::skip.
-            *(["#[rustfmt::skip]"] if len(types) == 1 and all(len(b.strip().removesuffix(",")) <= 10 for b in body) else []),
+            *(
+                ["#[rustfmt::skip]"]
+                if len(types) == 1 and all(len(b.strip().removesuffix(",")) <= SHORT_VALUE for b in body)
+                else []
+            ),
             f"pub static {name}: &[{row}] = &[",
             *body,
             "];",
