@@ -149,7 +149,10 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-1"
-   }
+   },
+   "tags": [
+    "dynamic-only"
+   ]
   },
   {
    "id": "cnae.format.0009",
@@ -169,7 +172,10 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-1"
-   }
+   },
+   "tags": [
+    "dynamic-only"
+   ]
   },
   {
    "id": "cnae.format.0010",
@@ -660,7 +666,10 @@
    "source": {
     "kind": "convention",
     "rule": "C-NULL-1"
-   }
+   },
+   "tags": [
+    "dynamic-only"
+   ]
   },
   {
    "id": "cnae.get.0012",
@@ -675,7 +684,10 @@
    "source": {
     "kind": "convention",
     "rule": "C-NULL-1"
-   }
+   },
+   "tags": [
+    "dynamic-only"
+   ]
   },
   {
    "id": "cnae.get.0013",
@@ -1144,7 +1156,10 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-1"
-   }
+   },
+   "tags": [
+    "dynamic-only"
+   ]
   },
   {
    "id": "cnae.isValid.0024",
@@ -1159,7 +1174,10 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-1"
-   }
+   },
+   "tags": [
+    "dynamic-only"
+   ]
   },
   {
    "id": "cnae.isValid.0025",
@@ -1355,7 +1373,10 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-1"
-   }
+   },
+   "tags": [
+    "dynamic-only"
+   ]
   },
   {
    "id": "cnae.parse.0010",
@@ -1375,7 +1396,10 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-1"
-   }
+   },
+   "tags": [
+    "dynamic-only"
+   ]
   },
   {
    "id": "cnae.parse.0011",
