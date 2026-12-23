@@ -98,7 +98,8 @@ jobs:
         env:
           UNIT: ${{ matrix.unit }}
         run: |
-          echo "versions=$(nix develop ".#$UNIT" -c elixir -e 'IO.write("#{System.version()}-otp#{:erlang.system_info(:otp_release)}")')" >> "$GITHUB_OUTPUT"
+          # The full OTP version, read the way Dialyxir names its PLTs (releases/<major>/OTP_VERSION), not the major alone.
+          echo "versions=$(nix develop ".#$UNIT" -c elixir -e 'major = :erlang.system_info(:otp_release) |> List.to_string(); full = Path.join([:code.root_dir(), "releases", major, "OTP_VERSION"]) |> File.read!() |> String.trim(); IO.write("#{System.version()}-otp#{full}")')" >> "$GITHUB_OUTPUT"
       - name: Dialyzer PLTs
         if: matrix.unit == 'elixir'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -109,7 +110,8 @@ jobs:
           path: |
             packages/elixir/_build/plts
             packages/elixir/apis/_build/plts
-          key: dialyzer-${{ runner.os }}-${{ steps.elixir-versions.outputs.versions }}-${{ hashFiles('packages/elixir/mix.lock', 'packages/elixir/apis/mix.lock') }}
+          # flake.lock pins the Erlang build, the mix.exs files list plt_add_apps, and the mix.lock files pin the deps.
+          key: dialyzer-${{ runner.os }}-${{ steps.elixir-versions.outputs.versions }}-${{ hashFiles('flake.lock', 'packages/elixir/mix.lock', 'packages/elixir/apis/mix.lock', 'packages/elixir/mix.exs', 'packages/elixir/apis/mix.exs') }}
       - name: make ci
         env:
           UNIT: ${{ matrix.unit }}
