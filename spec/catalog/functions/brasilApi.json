@@ -1,0 +1,211 @@
+[
+  {
+    "id": "brasilApi.cnpj",
+    "domain": "brasilApi",
+    "op": "cnpj",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53, DEC-157, R4. Returns the record; 404 is not_found (not confirmed)."
+  },
+  {
+    "id": "brasilApi.banks",
+    "domain": "brasilApi",
+    "op": "banks",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53, DEC-157. Sorted by ispb."
+  },
+  {
+    "id": "brasilApi.ddd",
+    "domain": "brasilApi",
+    "op": "ddd",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53, DEC-157, R7. 404 gives none."
+  },
+  {
+    "id": "brasilApi.holidays",
+    "domain": "brasilApi",
+    "op": "holidays",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53, DEC-157. Years 1900 to 2199 (the service range)."
+  },
+  {
+    "id": "brasilApi.fipe",
+    "domain": "brasilApi",
+    "op": "fipe",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53, DEC-157, DEC-161. Lists the FIPE brands; the price lookup is not specified."
+  },
+  {
+    "id": "brasilApi.isbn",
+    "domain": "brasilApi",
+    "op": "isbn",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53, DEC-157, DEC-162. ISBN-10 or ISBN-13 with hyphens and spaces removed."
+  },
+  {
+    "id": "brasilApi.ncm",
+    "domain": "brasilApi",
+    "op": "ncm",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53, DEC-157. 404 (NCM_CODE_NOT_FOUND) gives none."
+  },
+  {
+    "id": "brasilApi.pixParticipants",
+    "domain": "brasilApi",
+    "op": "pixParticipants",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53, DEC-157. Sorted by ispb."
+  },
+  {
+    "id": "brasilApi.registroBrAvailability",
+    "domain": "brasilApi",
+    "op": "registroBrAvailability",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53, DEC-66, DEC-157, DEC-163. Availability lookup, not RDAP."
+  },
+  {
+    "id": "brasilApi.rates",
+    "domain": "brasilApi",
+    "op": "rates",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53, DEC-157, DEC-165. Values are decimal."
+  },
+  {
+    "id": "brasilApi.cptec",
+    "domain": "brasilApi",
+    "op": "cptec",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53, DEC-157, DEC-164, R20. Forecast by city id (not a city search). 404 gives none."
+  }
+]

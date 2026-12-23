@@ -1,0 +1,65 @@
+[
+  {
+    "id": "areaCode.getByMunicipalityCode",
+    "domain": "areaCode",
+    "op": "getByMunicipalityCode",
+    "family": "territory",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "anatel-pgcn",
+      "anatel-res-749-2022",
+      "dr-a11"
+    ],
+    "note": "67 DDDs; Anatel acts not read by us (520/challenge)."
+  },
+  {
+    "id": "areaCode.getInfo",
+    "domain": "areaCode",
+    "op": "getInfo",
+    "family": "territory",
+    "kind": "inspect",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "anatel-pgcn",
+      "anatel-res-749-2022",
+      "dr-a11"
+    ],
+    "note": "67 DDDs; Anatel acts not read by us (520/challenge)."
+  },
+  {
+    "id": "areaCode.listByState",
+    "domain": "areaCode",
+    "op": "listByState",
+    "family": "territory",
+    "kind": "list",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "anatel-pgcn",
+      "anatel-res-749-2022",
+      "dr-a11"
+    ],
+    "note": "67 DDDs; Anatel acts not read by us (520/challenge)."
+  }
+]

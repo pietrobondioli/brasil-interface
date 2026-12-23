@@ -115,7 +115,11 @@ pub struct Request<'a> {
 ///
 /// The library's own error, or [`Failure::Request`].
 pub fn run(request: &Request) -> Result<Value, Failure> {
-    let command = COMMANDS.iter().find(|c| c.id == request.id);
+    let command = COMMANDS
+        .iter()
+        .copied()
+        .flatten()
+        .find(|c| c.id == request.id);
     let command = command.ok_or_else(|| request.unknown())?;
     let declared = |name: &str| command.options.iter().any(|o| o.json == name);
     if let Some(name) = request.options.keys().find(|name| !declared(name)) {

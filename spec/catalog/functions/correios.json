@@ -1,0 +1,24 @@
+[
+  {
+    "id": "correios.buscaCep",
+    "domain": "correios",
+    "op": "buscaCep",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "hold",
+    "hold": {
+      "decision": "DEC-68",
+      "reason": "Out: commercial contract required."
+    },
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [
+      "correios-manual-api-busca-cep"
+    ],
+    "note": ""
+  }
+]

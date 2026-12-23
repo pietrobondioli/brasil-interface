@@ -42,6 +42,9 @@ mutation: install ## Stryker over src/ (nightly); writes mutation.json {"killed"
 	$(BIN)/stryker run
 	jq '[.files[].mutants[] | select(.status != "Ignored" and .status != "CompileError")] | {killed: map(select(.status == "Killed" or .status == "Timeout")) | length, total: length}' reports/mutation/mutation.json > mutation.json
 
-ci: install fmt lint test conformance ## Everything CI runs for this unit
+pack: build ## Pack both packages; fail if a runner or test module would ship (scripts/pack_check.py)
+	tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; npm pack --pack-destination "$$tmp" && (cd apis && npm pack --pack-destination "$$tmp") && python3 -I $(ROOT)/scripts/pack_check.py "$$tmp"/*.tgz
 
-.PHONY: help install fmt lint test build conformance mutation ci
+ci: install fmt lint test conformance pack ## Everything CI runs for this unit
+
+.PHONY: help pack install fmt lint test build conformance mutation ci

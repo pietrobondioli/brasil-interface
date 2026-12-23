@@ -1,0 +1,59 @@
+[
+  {
+    "id": "ncm.format",
+    "domain": "ncm",
+    "op": "format",
+    "family": "tax-and-classification-tables",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "siscomex-ncm"
+    ],
+    "note": "Siscomex file (Resolução Gecex 948/2026), 10,516 items NNNN.NN.NN read 2026-12-20 (DEC-125)."
+  },
+  {
+    "id": "ncm.isValid",
+    "domain": "ncm",
+    "op": "isValid",
+    "family": "tax-and-classification-tables",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "siscomex-ncm"
+    ],
+    "note": "Siscomex file (Resolução Gecex 948/2026), 10,516 items NNNN.NN.NN read 2026-12-20 (DEC-125)."
+  },
+  {
+    "id": "ncm.parse",
+    "domain": "ncm",
+    "op": "parse",
+    "family": "tax-and-classification-tables",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "siscomex-ncm"
+    ],
+    "note": "Siscomex file (Resolução Gecex 948/2026), 10,516 items NNNN.NN.NN read 2026-12-20 (DEC-125)."
+  }
+]

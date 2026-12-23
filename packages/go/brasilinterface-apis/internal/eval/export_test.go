@@ -1,5 +1,15 @@
 package eval
 
+import (
+	"maps"
+	"slices"
+)
+
+// Functions is the id of every function the registry serves, sorted.
+func Functions() []string {
+	return slices.Sorted(maps.Keys(registry))
+}
+
 // Entry and RespondWith let a test run a registry of its own, such as one entry that panics.
 type Entry = entry
 

@@ -1,8 +1,10 @@
 """TypeScript backend: eval dispatch, signature pins and data tables for packages/ts (C-NAME-1, C-SIG).
 
-Writes src/generated/ of each package (core in packages/ts, apis in packages/ts/apis): registry.ts (function
-id -> native call with JSON adapters), pins.ts (every public signature, and every options literal, checked by
-tsc), and for core data.ts plus one module per large table. Hand-written domain code is not generated.
+Writes src/generated/ of each package (core in packages/ts, apis in packages/ts/apis): registry/<domain>.ts
+(function id -> native call with JSON adapters) joined by registry.ts, pins/<domain>.ts (every public signature,
+and every options literal, checked by tsc), and for core data.ts plus one module per large table. One file per
+domain keeps two pull requests that add different domains out of each other's files. Hand-written domain
+code is not generated.
 The output must pass `biome format`, so a line over 100 columns is broken the way Biome breaks it.
 """
 
@@ -95,29 +97,44 @@ def registry_entry(d: model.Domain, f: model.Function) -> list[str]:
     ]
 
 
-def domain_imports(domains: list[model.Domain]) -> list[str]:
+def domain_imports(domains: list[model.Domain], up: str = "..") -> list[str]:
     """Return the import of each domain, and of the options type the clients share."""
-    out = [f'import * as {ns(d)} from "../domains/{d.id}.js";' for d in domains]
-    return [*out, 'import type { ClientOptions } from "../http.js";'] if domains[0].package == "apis" else out
+    out = [f'import * as {ns(d)} from "{up}/domains/{d.id}.js";' for d in domains]
+    return [*out, f'import type {{ ClientOptions }} from "{up}/http.js";'] if domains[0].package == "apis" else out
 
 
-def registry(domains: list[model.Domain]) -> str:
-    """Return registry.ts: function id -> declared option names and native call."""
-    imports = domain_imports(domains)
-    entries = [line for d in domains for f in d.functions for line in registry_entry(d, f)]
+def registry_area(d: model.Domain) -> str:
+    """Return registry/<domain>.ts: the entries of one domain, so two new domains never touch the same file."""
+    entries = [line for f in d.functions for line in registry_entry(d, f)]
     return "\n".join(
         [
             f"// {model.HEADER}",
-            *imports,
+            *domain_imports([d], "../.."),
+            'import type { Entry } from "../registry.js";',
+            "",
+            "export const entries: Readonly<Record<string, Entry>> = {",
+            *entries,
+            "};",
+            "",
+        ]
+    )
+
+
+def registry(domains: list[model.Domain]) -> str:
+    """Return registry.ts: function id -> declared option names and native call, joined from one file per domain."""
+    return "\n".join(
+        [
+            f"// {model.HEADER}",
+            *(f'import {{ entries as {ns(d)} }} from "./registry/{d.id}.js";' for d in domains),
             "",
             "/** One function: the option names it declares (any other key is invalid_argument) and its call. */",
-            "interface Entry {",
+            "export interface Entry {",
             "  options: readonly string[];",
             "  call: (a: readonly unknown[], o: unknown) => unknown;",
             "}",
             "",
             "export const registry: Readonly<Record<string, Entry>> = {",
-            *entries,
+            *(f"  ...{ns(d)}," for d in domains),
             "};",
             "",
         ]
@@ -151,11 +168,10 @@ def pins(d: model.Domain, f: model.Function) -> list[str]:
     return out
 
 
-def pin_file(domains: list[model.Domain]) -> str:
-    """Return pins.ts: every public signature, checked by tsc."""
-    imports = domain_imports(domains)
-    body = [line for d in domains for f in d.functions for line in pins(d, f)]
-    return "\n".join([f"// {model.HEADER}", *imports, "", *body, ""])
+def pin_file(d: model.Domain) -> str:
+    """Return pins/<domain>.ts: every public signature of one domain, checked by tsc. tsc finds the files itself."""
+    body = [line for f in d.functions for line in pins(d, f)]
+    return "\n".join([f"// {model.HEADER}", *domain_imports([d], "../.."), "", *body, ""])
 
 
 def object_key(k: str) -> str:
@@ -285,10 +301,12 @@ def data_files(domains: list[model.Domain]) -> dict[str, str]:
 
 
 def render(domains: list[model.Domain]) -> dict[str, str]:
-    """Render the generated files of both TypeScript packages."""
+    """Render the generated files of both TypeScript packages: one registry and one pins file per domain."""
     files = data_files(domains)
     for package, root in ROOTS.items():
-        own = [d for d in domains if d.package == package]
+        own = [d for d in domains if d.package == package and d.functions]
         files[f"{root}/generated/registry.ts"] = registry(own)
-        files[f"{root}/generated/pins.ts"] = pin_file(own)
+        for d in own:
+            files[f"{root}/generated/registry/{d.id}.ts"] = registry_area(d)
+            files[f"{root}/generated/pins/{d.id}.ts"] = pin_file(d)
     return files

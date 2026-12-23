@@ -4,28 +4,17 @@
 
 module BrasilInterface
   module Apis
-    # Eval dispatch: function id to [call, option names] (generated, see tools/codegen/langs/ruby.py).
-    REGISTRY = {
-      "bcbSgs.getSeries" => [->(args, opts) { BcbSgs.public_send(:get_series, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.cnpj" => [->(args, opts) { BrasilApi.public_send(:cnpj, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.banks" => [->(_args, opts) { BrasilApi.public_send(:banks, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.ddd" => [->(args, opts) { BrasilApi.public_send(:ddd, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.holidays" => [->(args, opts) { BrasilApi.public_send(:holidays, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.fipe" => [->(_args, opts) { BrasilApi.public_send(:fipe, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.isbn" => [->(args, opts) { BrasilApi.public_send(:isbn, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.ncm" => [->(args, opts) { BrasilApi.public_send(:ncm, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.pixParticipants" => [->(_args, opts) { BrasilApi.public_send(:pix_participants, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.registroBrAvailability" => [->(args, opts) { BrasilApi.public_send(:registro_br_availability, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.rates" => [->(_args, opts) { BrasilApi.public_send(:rates, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.cptec" => [->(args, opts) { BrasilApi.public_send(:cptec, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "cep.getAddressInfo" => [->(args, opts) { Cep.public_send(:get_address_info, *args, **opts.to_h { |k, v| [k, (v.is_a?(String) && %i[provider].include?(k)) ? v.to_sym : v] }) }, %w[provider baseUrl timeout userAgent]],
-      "cep.getInfoByAddress" => [->(args, opts) { Cep.public_send(:get_info_by_address, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "ibge.listStates" => [->(_args, opts) { Ibge.public_send(:list_states, **opts) }, %w[baseUrl timeout userAgent]],
-      "ibge.listRegions" => [->(_args, opts) { Ibge.public_send(:list_regions, **opts) }, %w[baseUrl timeout userAgent]],
-      "ibge.listMunicipalities" => [->(args, opts) { Ibge.public_send(:list_municipalities, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "ibge.getMunicipality" => [->(args, opts) { Ibge.public_send(:get_municipality, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "ibge.getCnae" => [->(args, opts) { Ibge.public_send(:get_cnae, *args, **opts) }, %w[baseUrl timeout userAgent]]
-    }
+    REGISTRY = {}
+  end
+end
+
+require_relative "registry/bcb_sgs"
+require_relative "registry/brasil_api"
+require_relative "registry/cep"
+require_relative "registry/ibge"
+
+module BrasilInterface
+  module Apis
     REGISTRY.freeze
   end
 end

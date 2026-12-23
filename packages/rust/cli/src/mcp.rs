@@ -58,15 +58,19 @@ impl ServerHandler for Brasili {
             .iter()
             .filter(|tool| tool.name != API_TOOL || self.allow_network)
             .map(|tool| {
-                Tool::new(tool.name, tool.description, parse_schema(tool.input_schema))
-                    .with_raw_output_schema(parse_schema(tool.output_schema))
-                    .with_annotations(
-                        ToolAnnotations::new()
-                            .read_only(true)
-                            .destructive(false)
-                            .idempotent(tool.idempotent)
-                            .open_world(tool.open_world),
-                    )
+                Tool::new(
+                    tool.name,
+                    tool.description.clone(),
+                    parse_schema(&tool.input_schema),
+                )
+                .with_raw_output_schema(parse_schema(&tool.output_schema))
+                .with_annotations(
+                    ToolAnnotations::new()
+                        .read_only(true)
+                        .destructive(false)
+                        .idempotent(tool.idempotent)
+                        .open_world(tool.open_world),
+                )
             })
             .collect();
         std::future::ready(Ok(ListToolsResult::with_all_items(tools)))
@@ -112,6 +116,8 @@ fn run_tool(
     );
     let command = COMMANDS
         .iter()
+        .copied()
+        .flatten()
         .find(|c| c.mcp_tool == tool && c.domain == domain && c.op == op);
     let command = command.ok_or_else(|| {
         Failure::request(tool, format!("no function {domain}.{op} for this tool"))

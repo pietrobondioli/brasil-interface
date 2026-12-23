@@ -1,0 +1,104 @@
+[
+  {
+    "id": "ie.format",
+    "domain": "ie",
+    "op": "format",
+    "family": "ie",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [
+      {
+        "item": "The 26 UFs other than SP",
+        "decision": "DEC-84",
+        "behaviour": "raise unsupported for every value (DEC-70) until each UF is written"
+      }
+    ],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "sintegra-roteiros-2023",
+      "dr-partb",
+      "ie-comparison"
+    ],
+    "note": "SP only (DEC-84). The mask depends on the form: commercial 000.000.000.000, rural P-00000000.0/000."
+  },
+  {
+    "id": "ie.generate",
+    "domain": "ie",
+    "op": "generate",
+    "family": "ie",
+    "kind": "generate",
+    "package": "core",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "sintegra-roteiros-2023",
+      "dr-partb",
+      "ie-comparison"
+    ],
+    "note": "DEC-143: SP commercial form only; other UFs unsupported."
+  },
+  {
+    "id": "ie.isValid",
+    "domain": "ie",
+    "op": "isValid",
+    "family": "ie",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [
+      {
+        "item": "The 26 UFs other than SP",
+        "decision": "DEC-84",
+        "behaviour": "raise unsupported for every value (DEC-70) until each UF is written"
+      }
+    ],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "sintegra-roteiros-2023",
+      "dr-partb",
+      "ie-comparison"
+    ],
+    "note": "SP only: commercial 12 digits and rural P form, both accepted in strict. Other UFs raise unsupported (DEC-84). DEC-59 still governs the UF items once written."
+  },
+  {
+    "id": "ie.parse",
+    "domain": "ie",
+    "op": "parse",
+    "family": "ie",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [
+      {
+        "item": "The 26 UFs other than SP",
+        "decision": "DEC-84",
+        "behaviour": "raise unsupported for every value (DEC-70) until each UF is written"
+      }
+    ],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "sintegra-roteiros-2023",
+      "dr-partb",
+      "ie-comparison"
+    ],
+    "note": "SP only (DEC-84)."
+  }
+]

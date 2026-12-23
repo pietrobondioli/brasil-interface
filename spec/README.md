@@ -6,16 +6,16 @@ The product contract of brasil-interface: what every function does, in every lan
 
 - **To implement a function:** [`conventions/conventions.md`](conventions/conventions.md), the domain's behaviour doc (`domains/<d>/rules.pt-br.md`, PT-BR is normative), the function's row in [`catalog/catalog.json`](catalog/catalog.json), and the domain's cases. Only functions with `"doc": "written"` may be implemented. A `pending` function is in scope but not specified, and an `uncontracted` one is specified but has no contract yet (C-PROV-6).
 - **To build codegen, the Lean model or the conformance harness:** [`interface/contract-format.md`](interface/contract-format.md) and [`schema/`](schema/).
-- **To see why a choice was made:** [`DECISIONS.md`](DECISIONS.md).
+- **To see why a choice was made:** [`decisions/`](decisions/), one file per decision ([`DECISIONS.md`](DECISIONS.md) explains the layout).
 
 ## Files
 
 | Path | What |
 |---|---|
 | [`VERSION`](VERSION) | Spec version (C-VER-1). `catalog.json` must carry the same `specVersion` |
-| [`DECISIONS.md`](DECISIONS.md) | Every contract choice, with the rejected alternative and the reason |
-| [`catalog/catalog.json`](catalog/catalog.json) | v1.0 scope: functions (API client functions included, package `apis`), data tables, CLI, MCP. Each item has a status (`ship` or `hold`) and a doc status (`written`, `uncontracted` or `pending`). `family` only groups rows for reading |
-| [`catalog/catalog.md`](catalog/catalog.md) | Generated readable table |
+| [`DECISIONS.md`](DECISIONS.md), [`decisions/`](decisions/) | Every contract choice, one file per `DEC-n`, with the rejected alternative and the reason; source gaps per area in `decisions/source-gaps/` |
+| [`catalog/catalog.json`](catalog/catalog.json), [`catalog/functions/`](catalog/functions/), [`catalog/data-tables/`](catalog/data-tables/) | v1.0 scope, one file per area for functions and one per data table; `catalog.json` holds the versions, CLI and MCP: functions (API client functions included, package `apis`), data tables, CLI, MCP. Each item has a status (`ship` or `hold`) and a doc status (`written`, `uncontracted` or `pending`). `family` only groups rows for reading |
+| `catalog/catalog.md` | Generated readable table, not committed: run `python3 -I spec/tools/catalog.py` |
 | [`catalog/sources.json`](catalog/sources.json) | Source registry: id, issuer, tier, URL, read status |
 | [`evidence/`](evidence/) | A copy of every source: the original file as fetched (HTML, PDF, JSON, CSV, ZIP, DOC), stored byte for byte, next to its extracted text (`.txt`). Secondary compilations and internal reports have no original and keep the text only. [`evidence/index.json`](evidence/index.json) gives each source id its URL, fetch date, sha256 of the fetched bytes, files and original, or marks it `missing` with the reason it could not be fetched, or `elsewhere` with a repository path. `catalog.py --check` fails when an original is missing or its hash differs. It holds no code: the Lean models live in the top-level `proofs/` project |
 | [`conventions/conventions.md`](conventions/conventions.md) | Cross-cutting rules: kinds and signatures, names, errors, null and options, normalisation, modes, provenance, network, versioning, docs |

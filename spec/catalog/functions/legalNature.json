@@ -1,0 +1,154 @@
+[
+  {
+    "id": "legalNature.format",
+    "domain": "legalNature",
+    "op": "format",
+    "family": "legal-and-registries",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "concla-natureza-juridica"
+    ],
+    "note": "TNJ 2021 (CONCLA), 92 codes read from the PDF; last printed digit as printed, no formula archived (DEC-119, DEC-120)."
+  },
+  {
+    "id": "legalNature.generate",
+    "domain": "legalNature",
+    "op": "generate",
+    "family": "legal-and-registries",
+    "kind": "generate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "concla-natureza-juridica"
+    ],
+    "note": "TNJ 2021 (CONCLA), 92 codes read from the PDF; last printed digit as printed, no formula archived (DEC-119, DEC-120)."
+  },
+  {
+    "id": "legalNature.get",
+    "domain": "legalNature",
+    "op": "get",
+    "family": "legal-and-registries",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "concla-natureza-juridica"
+    ],
+    "note": "TNJ 2021 (CONCLA), 92 codes read from the PDF; last printed digit as printed, no formula archived (DEC-119, DEC-120)."
+  },
+  {
+    "id": "legalNature.getDescription",
+    "domain": "legalNature",
+    "op": "getDescription",
+    "family": "legal-and-registries",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "concla-natureza-juridica"
+    ],
+    "note": "TNJ 2021 (CONCLA), 92 codes read from the PDF; last printed digit as printed, no formula archived (DEC-119, DEC-120)."
+  },
+  {
+    "id": "legalNature.isValid",
+    "domain": "legalNature",
+    "op": "isValid",
+    "family": "legal-and-registries",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "concla-natureza-juridica"
+    ],
+    "note": "TNJ 2021 (CONCLA), 92 codes read from the PDF; last printed digit as printed, no formula archived (DEC-119, DEC-120)."
+  },
+  {
+    "id": "legalNature.list",
+    "domain": "legalNature",
+    "op": "list",
+    "family": "legal-and-registries",
+    "kind": "list",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "concla-natureza-juridica"
+    ],
+    "note": "TNJ 2021 (CONCLA), 92 codes read from the PDF; last printed digit as printed, no formula archived (DEC-119, DEC-120)."
+  },
+  {
+    "id": "legalNature.listByCategory",
+    "domain": "legalNature",
+    "op": "listByCategory",
+    "family": "legal-and-registries",
+    "kind": "list",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "concla-natureza-juridica"
+    ],
+    "note": "TNJ 2021 (CONCLA), 92 codes read from the PDF; last printed digit as printed, no formula archived (DEC-119, DEC-120)."
+  },
+  {
+    "id": "legalNature.parse",
+    "domain": "legalNature",
+    "op": "parse",
+    "family": "legal-and-registries",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "concla-natureza-juridica"
+    ],
+    "note": "TNJ 2021 (CONCLA), 92 codes read from the PDF; last printed digit as printed, no formula archived (DEC-119, DEC-120)."
+  }
+]

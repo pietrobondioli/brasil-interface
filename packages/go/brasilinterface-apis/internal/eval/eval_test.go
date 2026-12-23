@@ -70,10 +70,21 @@ func TestUnknownAndBadLines(t *testing.T) {
 	}
 }
 
+// coverEveryFunction fails for each function the registry serves that the given cases leave out, so a new function
+// cannot slip past the tests that walk the list.
+func coverEveryFunction(t *testing.T, cases map[string][]any) {
+	t.Helper()
+	for _, fn := range eval.Functions() {
+		if _, ok := cases[fn]; !ok {
+			t.Errorf("%s has no case here", fn)
+		}
+	}
+}
+
 // TestEveryFunctionRefusesABadOption covers the options of each function, not only of listStates.
 func TestEveryFunctionRefusesABadOption(t *testing.T) {
 	t.Parallel()
-	for fn, args := range map[string][]any{
+	cases := map[string][]any{
 		bcbSgs:                             {433, day, day},
 		listStates:                         nil,
 		"ibge.listRegions":                 nil,
@@ -93,7 +104,9 @@ func TestEveryFunctionRefusesABadOption(t *testing.T) {
 		"brasilApi.cptec":                  {244},
 		"cep.getAddressInfo":               {"01001000"},
 		"cep.getInfoByAddress":             {"SP", "São Paulo", "Paulista"},
-	} {
+	}
+	coverEveryFunction(t, cases)
+	for fn, args := range cases {
 		got := answer(t, request(t, fn, args, `{"baseUrl":1}`))
 		if fmt.Sprint(got) != fmt.Sprint(apiError(fn, "baseUrl", "C-OPT-2", "option is not a string")) {
 			t.Errorf("%s: %v", fn, got)
@@ -264,6 +277,7 @@ func TestEveryEntryChecksItsArguments(t *testing.T) {
 		"cep.getAddressInfo":               {"01001000"},
 		"cep.getInfoByAddress":             {"SP", "São Paulo", "Paulista"},
 	}
+	coverEveryFunction(t, entries)
 	for fn, args := range entries {
 		for i := range args {
 			broken := append([]any{}, args...)

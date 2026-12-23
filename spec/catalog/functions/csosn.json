@@ -1,0 +1,21 @@
+[
+  {
+    "id": "csosn.isValid",
+    "domain": "csosn",
+    "op": "isValid",
+    "family": "tax-and-classification-tables",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "confaz-cvsn-1970"
+    ],
+    "note": "Simples Nacional codes."
+  }
+]

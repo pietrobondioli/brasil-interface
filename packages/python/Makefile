@@ -40,6 +40,9 @@ conformance: ## Shared runner (every case) for core and apis, then fresh-oracle 
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)/apis
 	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz $(CURDIR) --n 10000
 
-ci: install fmt lint test conformance ## Everything CI runs for this unit
+pack: ## Build wheel and sdist of both packages; fail if a runner or test module would ship (scripts/pack_check.py)
+	tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; uv build --quiet --out-dir "$$tmp" && (cd apis && uv build --quiet --out-dir "$$tmp") && python3 -I $(ROOT)/scripts/pack_check.py "$$tmp"/*.whl "$$tmp"/*.tar.gz
 
-.PHONY: help install fmt lint test mutation conformance ci
+ci: install fmt lint test conformance pack ## Everything CI runs for this unit
+
+.PHONY: help pack install fmt lint test mutation conformance ci

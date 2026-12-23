@@ -1,0 +1,22 @@
+[
+  {
+    "id": "registroBrRdap.domain",
+    "domain": "registroBrRdap",
+    "op": "domain",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "hold",
+    "hold": {
+      "decision": "DEC-66",
+      "reason": "Out: terms bar distribution and commercial use."
+    },
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [],
+    "note": ""
+  }
+]

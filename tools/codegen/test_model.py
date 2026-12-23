@@ -37,8 +37,8 @@ def fake_spec(
     types: dict[str, object] | None = None,
 ) -> None:
     """Write a one-domain spec tree under root."""
-    (root / "spec/catalog").mkdir(parents=True)
-    (root / "spec/catalog/catalog.json").write_text(json.dumps({"functions": catalog_fns}))
+    (root / "spec/catalog/functions").mkdir(parents=True)
+    (root / "spec/catalog/functions/demo.json").write_text(json.dumps(catalog_fns))
     domain = root / "spec/domains/demo"
     domain.mkdir(parents=True)
     contract = {

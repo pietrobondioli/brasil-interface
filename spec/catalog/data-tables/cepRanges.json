@@ -1,0 +1,20 @@
+{
+  "id": "data.cepRanges",
+  "table": "CEP ranges per UF",
+  "sources": [
+    "receita-cnpj-estabelecimentos",
+    "cnes-base-dados",
+    "receita-dados-publicos-cnpj"
+  ],
+  "licence": "Neither dataset licence is confirmed. The archived Receita page footer says its site content is CC BY-ND 3.0 (DEC-135). No licence was found for CNES. Credited in NOTICE. Only totals per CEP block and state are committed (spec/evidence/cep-receita/).",
+  "usedBy": [
+    "cep.getState",
+    "cep.generate"
+  ],
+  "partialHolds": [],
+  "status": "ship",
+  "hold": null,
+  "doc": "written",
+  "provenance": "consensus",
+  "note": "DEC-151: built from the Receita CNPJ Estabelecimentos totals and confirmed by CNES (no contradictions). 32 settled ranges for 27 states; 31 unsupported runs, including 158 blocks whose state moves with the threshold. The MIT lists are a comparison only. Not from the Correios page (CAPTCHA per lookup)."
+}

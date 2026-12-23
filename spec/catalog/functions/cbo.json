@@ -1,0 +1,81 @@
+[
+  {
+    "id": "cbo.format",
+    "domain": "cbo",
+    "op": "format",
+    "family": "tax-and-classification-tables",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "mte-cbo-lista"
+    ],
+    "note": "Written: the MTE list prints NNNN-NN (e.g. 6125-10). No table is needed (DEC-122)."
+  },
+  {
+    "id": "cbo.get",
+    "domain": "cbo",
+    "op": "get",
+    "family": "tax-and-classification-tables",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "mte-cbo-ocupacao",
+      "mte-cbo-lista"
+    ],
+    "note": "Written: the full MTE table is bundled unchanged with credit (spec/data/cbo.json, DEC-121). Membership in the 2,694 rows (R3)."
+  },
+  {
+    "id": "cbo.isValid",
+    "domain": "cbo",
+    "op": "isValid",
+    "family": "tax-and-classification-tables",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "mte-cbo-ocupacao",
+      "mte-cbo-lista"
+    ],
+    "note": "Written: the full MTE table is bundled unchanged with credit (spec/data/cbo.json, DEC-121). Membership in the 2,694 rows (R3)."
+  },
+  {
+    "id": "cbo.parse",
+    "domain": "cbo",
+    "op": "parse",
+    "family": "tax-and-classification-tables",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "mte-cbo-ocupacao",
+      "mte-cbo-lista"
+    ],
+    "note": "CBO 2002 table: six digits in all 2,694 rows. Accepts six digits or the printed NNNN-NN (DEC-122)."
+  }
+]

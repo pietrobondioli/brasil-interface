@@ -1,0 +1,86 @@
+[
+  {
+    "id": "pis.format",
+    "domain": "pis",
+    "op": "format",
+    "family": "check-digit-documents",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "siprev-rv03",
+      "ans-sib-xml-2019",
+      "dr-a6"
+    ],
+    "note": "DEC-62: SIPREV RV_03 algorithm. Checks shape only (C-SIG-2)."
+  },
+  {
+    "id": "pis.generate",
+    "domain": "pis",
+    "op": "generate",
+    "family": "check-digit-documents",
+    "kind": "generate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "siprev-rv03",
+      "ans-sib-xml-2019",
+      "dr-a6"
+    ],
+    "note": "DEC-62: SIPREV RV_03 algorithm; never returns all-zero."
+  },
+  {
+    "id": "pis.isValid",
+    "domain": "pis",
+    "op": "isValid",
+    "family": "check-digit-documents",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "siprev-rv03",
+      "ans-sib-xml-2019",
+      "dr-a6"
+    ],
+    "note": "DEC-62: SIPREV RV_03 algorithm; all-zero rejected (convention; the ANS code accepts it)."
+  },
+  {
+    "id": "pis.parse",
+    "domain": "pis",
+    "op": "parse",
+    "family": "check-digit-documents",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "siprev-rv03",
+      "ans-sib-xml-2019",
+      "dr-a6"
+    ],
+    "note": "DEC-62: SIPREV RV_03 algorithm. Checks shape only (C-SIG-2)."
+  }
+]

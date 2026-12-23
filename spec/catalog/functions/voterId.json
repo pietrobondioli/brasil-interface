@@ -1,0 +1,116 @@
+[
+  {
+    "id": "voterId.format",
+    "domain": "voterId",
+    "op": "format",
+    "family": "check-digit-documents",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "hold",
+    "hold": {
+      "decision": "DEC-43",
+      "reason": "No source gives a display mask for the voter ID."
+    },
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [
+      "res-tse-23659-2021",
+      "res-tse-20132-1998",
+      "dr-a4"
+    ],
+    "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts read 2026-12-21: up to 12 digits, UF 01-28 and Mod 11 inputs confirmed; weights, remainder map, SP/MG rule and 13-digit form are community consensus (dr-a4)."
+  },
+  {
+    "id": "voterId.generate",
+    "domain": "voterId",
+    "op": "generate",
+    "family": "check-digit-documents",
+    "kind": "generate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "res-tse-23659-2021",
+      "res-tse-20132-1998",
+      "dr-a4"
+    ],
+    "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts read 2026-12-21: up to 12 digits, UF 01-28 and Mod 11 inputs confirmed; weights, remainder map, SP/MG rule and 13-digit form are community consensus (dr-a4)."
+  },
+  {
+    "id": "voterId.getInfo",
+    "domain": "voterId",
+    "op": "getInfo",
+    "family": "check-digit-documents",
+    "kind": "inspect",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "res-tse-23659-2021",
+      "res-tse-20132-1998",
+      "dr-a4"
+    ],
+    "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts read 2026-12-21: up to 12 digits, UF 01-28 and Mod 11 inputs confirmed; weights, remainder map, SP/MG rule and 13-digit form are community consensus (dr-a4)."
+  },
+  {
+    "id": "voterId.isValid",
+    "domain": "voterId",
+    "op": "isValid",
+    "family": "check-digit-documents",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [
+      {
+        "item": "13-digit SP/MG numbers (9 sequential digits)",
+        "decision": "DEC-60",
+        "behaviour": "isValid returns false; weights for the 9th position not found (`dr-a4`)"
+      }
+    ],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "res-tse-23659-2021",
+      "res-tse-20132-1998",
+      "dr-a4"
+    ],
+    "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts read 2026-12-21: up to 12 digits, UF 01-28 and Mod 11 inputs confirmed; weights, remainder map, SP/MG rule and 13-digit form are community consensus (dr-a4)."
+  },
+  {
+    "id": "voterId.parse",
+    "domain": "voterId",
+    "op": "parse",
+    "family": "check-digit-documents",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "res-tse-23659-2021",
+      "res-tse-20132-1998",
+      "dr-a4"
+    ],
+    "note": "DEC-60, DEC-65: SP/MG remainder-0 rule is a mode. TSE texts read 2026-12-21: up to 12 digits, UF 01-28 and Mod 11 inputs confirmed; weights, remainder map, SP/MG rule and 13-digit form are community consensus (dr-a4)."
+  }
+]

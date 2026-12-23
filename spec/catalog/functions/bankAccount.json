@@ -1,0 +1,22 @@
+[
+  {
+    "id": "bankAccount.isValid",
+    "domain": "bankAccount",
+    "op": "isValid",
+    "family": "payments",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "hold",
+    "hold": {
+      "decision": "DEC-60",
+      "reason": "No official or consensus check-digit rule found; each bank uses its own (DEC-2)."
+    },
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [],
+    "note": "No official or Tier 2 check-digit rule found (CNAB layouts are per-bank documents, unread)."
+  }
+]

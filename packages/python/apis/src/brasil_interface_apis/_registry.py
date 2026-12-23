@@ -6,7 +6,12 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, Final
 
-from brasil_interface_apis import bcb_sgs, brasil_api, cep, ibge
+from brasil_interface_apis import (
+    _registry_bcb_sgs,
+    _registry_brasil_api,
+    _registry_cep,
+    _registry_ibge,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -18,80 +23,8 @@ class Entry:
 
 
 REGISTRY: Final[Mapping[str, Entry]] = {
-    "bcbSgs.getSeries": Entry(
-        lambda a, o: bcb_sgs.get_series(a[0], a[1], a[2], **o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "brasilApi.cnpj": Entry(
-        lambda a, o: brasil_api.cnpj(a[0], **o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "brasilApi.banks": Entry(
-        lambda _a, o: brasil_api.banks(**o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "brasilApi.ddd": Entry(
-        lambda a, o: brasil_api.ddd(a[0], **o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "brasilApi.holidays": Entry(
-        lambda a, o: brasil_api.holidays(a[0], **o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "brasilApi.fipe": Entry(
-        lambda _a, o: brasil_api.fipe(**o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "brasilApi.isbn": Entry(
-        lambda a, o: brasil_api.isbn(a[0], **o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "brasilApi.ncm": Entry(
-        lambda a, o: brasil_api.ncm(a[0], **o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "brasilApi.pixParticipants": Entry(
-        lambda _a, o: brasil_api.pix_participants(**o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "brasilApi.registroBrAvailability": Entry(
-        lambda a, o: brasil_api.registro_br_availability(a[0], **o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "brasilApi.rates": Entry(
-        lambda _a, o: brasil_api.rates(**o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "brasilApi.cptec": Entry(
-        lambda a, o: brasil_api.cptec(a[0], **o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "cep.getAddressInfo": Entry(
-        lambda a, o: cep.get_address_info(a[0], **o),
-        ("provider", "baseUrl", "timeout", "userAgent"),
-    ),
-    "cep.getInfoByAddress": Entry(
-        lambda a, o: cep.get_info_by_address(a[0], a[1], a[2], **o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "ibge.listStates": Entry(
-        lambda _a, o: ibge.list_states(**o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "ibge.listRegions": Entry(
-        lambda _a, o: ibge.list_regions(**o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "ibge.listMunicipalities": Entry(
-        lambda a, o: ibge.list_municipalities(a[0], **o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "ibge.getMunicipality": Entry(
-        lambda a, o: ibge.get_municipality(a[0], **o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "ibge.getCnae": Entry(
-        lambda a, o: ibge.get_cnae(a[0], **o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
+    **{k: Entry(*v) for k, v in _registry_bcb_sgs.ENTRIES.items()},
+    **{k: Entry(*v) for k, v in _registry_brasil_api.ENTRIES.items()},
+    **{k: Entry(*v) for k, v in _registry_cep.ENTRIES.items()},
+    **{k: Entry(*v) for k, v in _registry_ibge.ENTRIES.items()},
 }

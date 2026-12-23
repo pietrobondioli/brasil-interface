@@ -42,7 +42,7 @@ fn right_args(command: &CommandSpec) -> Vec<Value> {
 
 #[test]
 fn an_argument_of_the_wrong_type_is_refused() -> TestResult {
-    for command in COMMANDS {
+    for command in COMMANDS.iter().copied().flatten() {
         for i in 0..command.params.len() {
             let mut args = right_args(command);
             args[i] = json!([]);
@@ -59,7 +59,7 @@ fn an_argument_of_the_wrong_type_is_refused() -> TestResult {
 
 #[test]
 fn an_option_of_the_wrong_type_is_refused() -> TestResult {
-    for command in COMMANDS {
+    for command in COMMANDS.iter().copied().flatten() {
         let args = right_args(command);
         for option in command.options {
             let name = option.json;
@@ -114,7 +114,11 @@ fn an_unknown_function_is_refused() -> TestResult {
     }
     // The generated dispatch checks too, domain by domain.
     let options = &Map::new();
-    let domains = COMMANDS.iter().map(|c| format!("{}.nope", c.domain));
+    let domains = COMMANDS
+        .iter()
+        .copied()
+        .flatten()
+        .map(|c| format!("{}.nope", c.domain));
     for id in domains.chain(["nope".to_owned()]) {
         let request = Request {
             id: &id,

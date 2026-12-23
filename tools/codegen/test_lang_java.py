@@ -1,6 +1,7 @@
 """Tests for the Java backend: every branch of langs/java.py, and the exact text it writes."""
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -138,12 +139,13 @@ def test_option_keys_table_lists_every_function_with_its_sorted_keys() -> None:
 
 
 def test_to_json_maps_each_shape_of_result() -> None:
-    assert java.to_json("optional<record<Info>>", "v") == "Adapter.orNull(v.map(Generated::infoJson))"
-    assert java.to_json("optional<string>", "v") == "Adapter.orNull(v)"
-    assert java.to_json("list<record<Info>>", "v") == "v.stream().map(Generated::infoJson).toList()"
-    assert java.to_json("list<string>", "v") == "v"
-    assert java.to_json("record<Info>", "v") == "infoJson(v)"
-    assert java.to_json("string", "v") == "v"
+    d = make_domain()
+    assert java.to_json(d, "optional<record<Info>>", "v") == "Adapter.orNull(v.map(GeneratedDemo::infoJson))"
+    assert java.to_json(d, "optional<string>", "v") == "Adapter.orNull(v)"
+    assert java.to_json(d, "list<record<Info>>", "v") == "v.stream().map(GeneratedDemo::infoJson).toList()"
+    assert java.to_json(d, "list<string>", "v") == "v"
+    assert java.to_json(d, "record<Info>", "v") == "infoJson(v)"
+    assert java.to_json(d, "string", "v") == "v"
 
 
 def test_handler_passes_params_and_options_and_returns_the_call() -> None:
@@ -166,7 +168,7 @@ def test_handler_without_arguments_wraps_a_list_result_in_a_variable() -> None:
     assert java.handler(make_domain(types={"Info": INFO}), fn) == [
         "  private static @Nullable Object demoCheck() {",
         "    var result = Demo.check();",
-        "    return result.stream().map(Generated::infoJson).toList();",
+        "    return result.stream().map(GeneratedDemo::infoJson).toList();",
         "  }",
         "",
     ]
@@ -211,9 +213,10 @@ def test_dispatch_file_has_the_switch_and_only_the_records_in_use() -> None:
         [make_fn(params=[{"name": "info", "type": "record<Info>"}], returns="record<Out>")],
         types={"Info": {"uf": "uf"}, "Out": {"uf": "uf"}, "Unused": {"x": "string"}},
     )
-    out = java.dispatch_file(java.PACKAGES["core"], [d])
+    out = java.area_file(java.PACKAGES["core"], d)
     assert "package br.com.brasilinterface.conformance;" in out
     assert "import br.com.brasilinterface.Demo;" in out
+    assert "final class GeneratedDemo {" in out
     assert 'case "demo.check" -> demoCheck(args);' in out
     assert "infoJson(" not in out
     assert "private static Demo.Info info(String fn, List<?> args, int index)" in out
@@ -224,14 +227,14 @@ def test_dispatch_file_has_the_switch_and_only_the_records_in_use() -> None:
 
 def test_dispatch_file_imports_an_enum_option_from_the_library() -> None:
     fn = make_fn(options=[model.Option("mode", "enum<permissive,strict>", "permissive")])
-    out = java.dispatch_file(java.PACKAGES["core"], [make_domain([fn])])
+    out = java.area_file(java.PACKAGES["core"], make_domain([fn]))
     assert "import br.com.brasilinterface.Mode;" in out
     assert 'Adapter.choice("demo.check", o, "mode", Mode.class).ifPresent(b::mode);' in out
 
 
 def test_dispatch_file_reads_apis_options_from_client_options() -> None:
     fn = make_fn(options=[model.Option("baseUrl", "string", None)])
-    out = java.dispatch_file(java.PACKAGES["apis"], [make_domain([fn], network=True)])
+    out = java.area_file(java.PACKAGES["apis"], make_domain([fn], network=True))
     assert 'var options = Adapter.clientOptions("demo.check", o);' in out
     assert "import br.com.brasilinterface.apis.Demo;" in out
     assert "ClientOptions" not in out.split("final class Generated")[0]
@@ -240,7 +243,7 @@ def test_dispatch_file_reads_apis_options_from_client_options() -> None:
 def test_dispatch_file_wires_an_apis_option_of_its_own_with_the_client_options() -> None:
     provider = model.Option("provider", "enum<viaCep,brasilApi>", "viaCep")
     fn = make_fn(options=[provider, model.Option("baseUrl", "string", None)])
-    out = java.dispatch_file(java.PACKAGES["apis"], [make_domain([fn], network=True)])
+    out = java.area_file(java.PACKAGES["apis"], make_domain([fn], network=True))
     assert "import br.com.brasilinterface.apis.CheckOptions;" in out
     assert "import br.com.brasilinterface.apis.Provider;" in out
     assert 'b.clientOptions(Adapter.clientOptions("demo.check", o));' in out
@@ -301,28 +304,33 @@ def test_pin_uses_a_supplier_for_no_parameters() -> None:
     assert lines == ["  static final Supplier<Boolean> DEMO = Demo::check;"]
 
 
-def test_pin_file_imports_the_java_types_it_uses_and_wider_interfaces() -> None:
+def test_area_pins_imports_the_java_types_it_uses_and_the_shared_interfaces() -> None:
     params: list[model.Param] = [{"name": "a", "type": "string"}] * 2
     fn = make_fn(params=params, returns="optional<string>", options=[model.Option("x", "bool", default=False)])
-    apis = make_domain([fn], network=True)
-    out = java.pin_file(java.PACKAGES["apis"], [apis])
+    out = java.area_pins(java.PACKAGES["apis"], make_domain([fn], network=True))
+    assert "final class PinsDemo {" in out
     assert "import java.util.Optional;" in out
     assert "import br.com.brasilinterface.apis.CheckOptions;" in out
     assert "ClientOptions" not in out
-    assert "  interface Function3<A, B, C, R> {" in out
-    assert "    R apply(A a, B b, C c);" in out
-    assert "interface Function4" not in out
+    assert "Function3<" in out
+    assert "interface Function" not in out
     assert "import java.util.List;" not in out
 
 
-def test_pin_file_imports_only_what_the_pins_name() -> None:
+def test_area_pins_imports_only_what_the_pins_name() -> None:
     fn = make_fn(params=[], returns="list<string>")
-    out = java.pin_file(java.PACKAGES["core"], [make_domain([fn])])
+    out = java.area_pins(java.PACKAGES["core"], make_domain([fn]))
     assert "import java.util.function.Supplier;" in out
     assert "import java.util.List;" in out
     assert "Optional" not in out
-    assert "interface Function" not in out
     assert "import br.com.brasilinterface.Demo;" in out
+
+
+def test_wider_file_is_a_top_level_interface_for_its_arity() -> None:
+    out = java.wider_file(java.PACKAGES["core"], 3)
+    assert "interface Function3<A, B, C, R> {" in out
+    assert "  R apply(A a, B b, C c);" in out
+    assert "class" not in out
 
 
 def test_java_value_writes_a_string_or_a_list_of_strings() -> None:
@@ -430,13 +438,29 @@ def test_render_writes_each_module_of_both_packages_with_the_header() -> None:
     files = java.render([core, apis])
     assert sorted(files) == [
         "packages/java/apis/src/test/java/br/com/brasilinterface/apis/conformance/Generated.java",
-        "packages/java/apis/src/test/java/br/com/brasilinterface/apis/conformance/Pins.java",
+        "packages/java/apis/src/test/java/br/com/brasilinterface/apis/conformance/GeneratedDemo.java",
+        "packages/java/apis/src/test/java/br/com/brasilinterface/apis/conformance/PinsDemo.java",
         "packages/java/src/main/java/br/com/brasilinterface/Data.java",
         "packages/java/src/test/java/br/com/brasilinterface/conformance/Generated.java",
-        "packages/java/src/test/java/br/com/brasilinterface/conformance/Pins.java",
+        "packages/java/src/test/java/br/com/brasilinterface/conformance/GeneratedDemo.java",
+        "packages/java/src/test/java/br/com/brasilinterface/conformance/PinsDemo.java",
     ]
     for text in files.values():
         assert text.startswith(f"// {model.HEADER}\n\npackage br.com.brasilinterface")
+
+
+def test_two_domains_give_two_area_files_and_one_index_line_each() -> None:
+    bank = model.Domain("bank", make_domain().contract, [replace(make_fn(), id="bank.check", domain="bank")], {})
+    cpf = model.Domain("cpf", make_domain().contract, [replace(make_fn(), id="cpf.check", domain="cpf")], {})
+    files = java.render([bank, cpf])
+    base = "packages/java/src/test/java/br/com/brasilinterface/conformance"
+    assert {f"{base}/GeneratedBank.java", f"{base}/GeneratedCpf.java"} <= set(files)
+    assert {f"{base}/PinsBank.java", f"{base}/PinsCpf.java"} <= set(files)
+    index = files[f"{base}/Generated.java"].splitlines()
+    assert [line for line in index if "dispatch(fn, args, o);" in line] == [
+        '      case "bank" -> GeneratedBank.dispatch(fn, args, o);',
+        '      case "cpf" -> GeneratedCpf.dispatch(fn, args, o);',
+    ]
 
 
 def test_render_skips_the_data_module_of_a_package_without_tables() -> None:
@@ -446,6 +470,19 @@ def test_render_skips_the_data_module_of_a_package_without_tables() -> None:
 
 def test_render_writes_the_real_spec_for_both_packages() -> None:
     files = java.render(model.load())
-    assert "packages/java/apis/src/test/java/br/com/brasilinterface/apis/conformance/Pins.java" in files
+    assert "packages/java/apis/src/test/java/br/com/brasilinterface/apis/conformance/PinsIbge.java" in files
     assert "packages/java/src/main/java/br/com/brasilinterface/Data.java" in files
     assert "packages/java/src/main/java/br/com/brasilinterface/MunicipalityMunicipalitiesData.java" in files
+
+
+def test_option_keys_table_of_one_function_breaks_only_after_the_equals_sign() -> None:
+    assert java.option_keys([(make_domain(), make_fn())])[1:3] == [
+        "  static final Map<String, Set<String>> OPTION_KEYS =",
+        '      Map.ofEntries(Map.entry("demo.check", Set.of()));',
+    ]
+
+
+def test_option_keys_table_that_fits_stays_on_the_field_line() -> None:
+    assert java.option_keys([(make_domain(), make_fn(op="x"))])[1] == (
+        '  static final Map<String, Set<String>> OPTION_KEYS = Map.ofEntries(Map.entry("demo.x", Set.of()));'
+    )

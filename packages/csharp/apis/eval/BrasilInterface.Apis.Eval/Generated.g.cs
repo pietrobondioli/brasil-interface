@@ -3,144 +3,32 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
-using BrasilInterface.Apis;
 
 namespace BrasilInterface.Apis.Eval;
-
-// Signature pins: each delegate matches one public method of the library, so a drift in the
-// library fails to compile here.
-internal delegate Task<IReadOnlyList<SeriesPoint>> PinBcbSgsGetSeries(long code, string? startDate, string? endDate);
-internal delegate Task<IReadOnlyList<SeriesPoint>> PinBcbSgsGetSeriesWithOptions(long code, string? startDate, string? endDate, ClientOptions? options);
-internal delegate Task<CnpjInfo> PinBrasilApiCnpj(string? cnpj);
-internal delegate Task<CnpjInfo> PinBrasilApiCnpjWithOptions(string? cnpj, ClientOptions? options);
-internal delegate Task<IReadOnlyList<Bank>> PinBrasilApiBanks();
-internal delegate Task<IReadOnlyList<Bank>> PinBrasilApiBanksWithOptions(ClientOptions? options);
-internal delegate Task<DddInfo?> PinBrasilApiDdd(string? ddd);
-internal delegate Task<DddInfo?> PinBrasilApiDddWithOptions(string? ddd, ClientOptions? options);
-internal delegate Task<IReadOnlyList<Holiday>> PinBrasilApiHolidays(long year);
-internal delegate Task<IReadOnlyList<Holiday>> PinBrasilApiHolidaysWithOptions(long year, ClientOptions? options);
-internal delegate Task<IReadOnlyList<FipeBrand>> PinBrasilApiFipe();
-internal delegate Task<IReadOnlyList<FipeBrand>> PinBrasilApiFipeWithOptions(ClientOptions? options);
-internal delegate Task<IsbnBook> PinBrasilApiIsbn(string? isbn);
-internal delegate Task<IsbnBook> PinBrasilApiIsbnWithOptions(string? isbn, ClientOptions? options);
-internal delegate Task<NcmCode?> PinBrasilApiNcm(string? code);
-internal delegate Task<NcmCode?> PinBrasilApiNcmWithOptions(string? code, ClientOptions? options);
-internal delegate Task<IReadOnlyList<PixParticipant>> PinBrasilApiPixParticipants();
-internal delegate Task<IReadOnlyList<PixParticipant>> PinBrasilApiPixParticipantsWithOptions(ClientOptions? options);
-internal delegate Task<DomainAvailability> PinBrasilApiRegistroBrAvailability(string? domain);
-internal delegate Task<DomainAvailability> PinBrasilApiRegistroBrAvailabilityWithOptions(string? domain, ClientOptions? options);
-internal delegate Task<IReadOnlyList<Rate>> PinBrasilApiRates();
-internal delegate Task<IReadOnlyList<Rate>> PinBrasilApiRatesWithOptions(ClientOptions? options);
-internal delegate Task<CptecForecast?> PinBrasilApiCptec(long cityId);
-internal delegate Task<CptecForecast?> PinBrasilApiCptecWithOptions(long cityId, ClientOptions? options);
-internal delegate Task<CepAddress?> PinCepGetAddressInfo(string? cep);
-internal delegate Task<CepAddress?> PinCepGetAddressInfoWithOptions(string? cep, Cep.GetAddressInfoOptions? options);
-internal delegate Task<IReadOnlyList<CepAddress>> PinCepGetInfoByAddress(string? uf, string? city, string? street);
-internal delegate Task<IReadOnlyList<CepAddress>> PinCepGetInfoByAddressWithOptions(string? uf, string? city, string? street, ClientOptions? options);
-internal delegate Task<IReadOnlyList<State>> PinIbgeListStates();
-internal delegate Task<IReadOnlyList<State>> PinIbgeListStatesWithOptions(ClientOptions? options);
-internal delegate Task<IReadOnlyList<Region>> PinIbgeListRegions();
-internal delegate Task<IReadOnlyList<Region>> PinIbgeListRegionsWithOptions(ClientOptions? options);
-internal delegate Task<IReadOnlyList<Municipality>> PinIbgeListMunicipalities(string? uf);
-internal delegate Task<IReadOnlyList<Municipality>> PinIbgeListMunicipalitiesWithOptions(string? uf, ClientOptions? options);
-internal delegate Task<Municipality?> PinIbgeGetMunicipality(string? code);
-internal delegate Task<Municipality?> PinIbgeGetMunicipalityWithOptions(string? code, ClientOptions? options);
-internal delegate Task<CnaeSubclass?> PinIbgeGetCnae(string? code);
-internal delegate Task<CnaeSubclass?> PinIbgeGetCnaeWithOptions(string? code, ClientOptions? options);
-
-internal static class Pins
-{
-    internal static readonly PinBcbSgsGetSeries BcbSgsGetSeries = BcbSgs.GetSeriesAsync;
-    internal static readonly PinBcbSgsGetSeriesWithOptions BcbSgsGetSeriesWithOptions = BcbSgs.GetSeriesAsync;
-    internal static readonly PinBrasilApiCnpj BrasilApiCnpj = BrasilApi.CnpjAsync;
-    internal static readonly PinBrasilApiCnpjWithOptions BrasilApiCnpjWithOptions = BrasilApi.CnpjAsync;
-    internal static readonly PinBrasilApiBanks BrasilApiBanks = BrasilApi.BanksAsync;
-    internal static readonly PinBrasilApiBanksWithOptions BrasilApiBanksWithOptions = BrasilApi.BanksAsync;
-    internal static readonly PinBrasilApiDdd BrasilApiDdd = BrasilApi.DddAsync;
-    internal static readonly PinBrasilApiDddWithOptions BrasilApiDddWithOptions = BrasilApi.DddAsync;
-    internal static readonly PinBrasilApiHolidays BrasilApiHolidays = BrasilApi.HolidaysAsync;
-    internal static readonly PinBrasilApiHolidaysWithOptions BrasilApiHolidaysWithOptions = BrasilApi.HolidaysAsync;
-    internal static readonly PinBrasilApiFipe BrasilApiFipe = BrasilApi.FipeAsync;
-    internal static readonly PinBrasilApiFipeWithOptions BrasilApiFipeWithOptions = BrasilApi.FipeAsync;
-    internal static readonly PinBrasilApiIsbn BrasilApiIsbn = BrasilApi.IsbnAsync;
-    internal static readonly PinBrasilApiIsbnWithOptions BrasilApiIsbnWithOptions = BrasilApi.IsbnAsync;
-    internal static readonly PinBrasilApiNcm BrasilApiNcm = BrasilApi.NcmAsync;
-    internal static readonly PinBrasilApiNcmWithOptions BrasilApiNcmWithOptions = BrasilApi.NcmAsync;
-    internal static readonly PinBrasilApiPixParticipants BrasilApiPixParticipants = BrasilApi.PixParticipantsAsync;
-    internal static readonly PinBrasilApiPixParticipantsWithOptions BrasilApiPixParticipantsWithOptions = BrasilApi.PixParticipantsAsync;
-    internal static readonly PinBrasilApiRegistroBrAvailability BrasilApiRegistroBrAvailability = BrasilApi.RegistroBrAvailabilityAsync;
-    internal static readonly PinBrasilApiRegistroBrAvailabilityWithOptions BrasilApiRegistroBrAvailabilityWithOptions = BrasilApi.RegistroBrAvailabilityAsync;
-    internal static readonly PinBrasilApiRates BrasilApiRates = BrasilApi.RatesAsync;
-    internal static readonly PinBrasilApiRatesWithOptions BrasilApiRatesWithOptions = BrasilApi.RatesAsync;
-    internal static readonly PinBrasilApiCptec BrasilApiCptec = BrasilApi.CptecAsync;
-    internal static readonly PinBrasilApiCptecWithOptions BrasilApiCptecWithOptions = BrasilApi.CptecAsync;
-    internal static readonly PinCepGetAddressInfo CepGetAddressInfo = Cep.GetAddressInfoAsync;
-    internal static readonly PinCepGetAddressInfoWithOptions CepGetAddressInfoWithOptions = Cep.GetAddressInfoAsync;
-    internal static readonly PinCepGetInfoByAddress CepGetInfoByAddress = Cep.GetInfoByAddressAsync;
-    internal static readonly PinCepGetInfoByAddressWithOptions CepGetInfoByAddressWithOptions = Cep.GetInfoByAddressAsync;
-    internal static readonly PinIbgeListStates IbgeListStates = Ibge.ListStatesAsync;
-    internal static readonly PinIbgeListStatesWithOptions IbgeListStatesWithOptions = Ibge.ListStatesAsync;
-    internal static readonly PinIbgeListRegions IbgeListRegions = Ibge.ListRegionsAsync;
-    internal static readonly PinIbgeListRegionsWithOptions IbgeListRegionsWithOptions = Ibge.ListRegionsAsync;
-    internal static readonly PinIbgeListMunicipalities IbgeListMunicipalities = Ibge.ListMunicipalitiesAsync;
-    internal static readonly PinIbgeListMunicipalitiesWithOptions IbgeListMunicipalitiesWithOptions = Ibge.ListMunicipalitiesAsync;
-    internal static readonly PinIbgeGetMunicipality IbgeGetMunicipality = Ibge.GetMunicipalityAsync;
-    internal static readonly PinIbgeGetMunicipalityWithOptions IbgeGetMunicipalityWithOptions = Ibge.GetMunicipalityAsync;
-    internal static readonly PinIbgeGetCnae IbgeGetCnae = Ibge.GetCnaeAsync;
-    internal static readonly PinIbgeGetCnaeWithOptions IbgeGetCnaeWithOptions = Ibge.GetCnaeAsync;
-}
 
 // Request id -> call. Only the library error type becomes `error` (see Program.cs).
 internal static class Registry
 {
     // The option names each function declares: any other key is invalid_argument (C-OPT-1).
     internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> DeclaredOptions =
-        new Dictionary<string, IReadOnlyList<string>>
-        {
-            ["bcbSgs.getSeries"] = ["baseUrl", "timeout", "userAgent"],
-            ["brasilApi.banks"] = ["baseUrl", "timeout", "userAgent"],
-            ["brasilApi.cnpj"] = ["baseUrl", "timeout", "userAgent"],
-            ["brasilApi.cptec"] = ["baseUrl", "timeout", "userAgent"],
-            ["brasilApi.ddd"] = ["baseUrl", "timeout", "userAgent"],
-            ["brasilApi.fipe"] = ["baseUrl", "timeout", "userAgent"],
-            ["brasilApi.holidays"] = ["baseUrl", "timeout", "userAgent"],
-            ["brasilApi.isbn"] = ["baseUrl", "timeout", "userAgent"],
-            ["brasilApi.ncm"] = ["baseUrl", "timeout", "userAgent"],
-            ["brasilApi.pixParticipants"] = ["baseUrl", "timeout", "userAgent"],
-            ["brasilApi.rates"] = ["baseUrl", "timeout", "userAgent"],
-            ["brasilApi.registroBrAvailability"] = ["baseUrl", "timeout", "userAgent"],
-            ["cep.getAddressInfo"] = ["baseUrl", "provider", "timeout", "userAgent"],
-            ["cep.getInfoByAddress"] = ["baseUrl", "timeout", "userAgent"],
-            ["ibge.getCnae"] = ["baseUrl", "timeout", "userAgent"],
-            ["ibge.getMunicipality"] = ["baseUrl", "timeout", "userAgent"],
-            ["ibge.listMunicipalities"] = ["baseUrl", "timeout", "userAgent"],
-            ["ibge.listRegions"] = ["baseUrl", "timeout", "userAgent"],
-            ["ibge.listStates"] = ["baseUrl", "timeout", "userAgent"],
-        };
+        Merge<IReadOnlyList<string>>(
+            BcbSgsRegistry.DeclaredOptions,
+            BrasilApiRegistry.DeclaredOptions,
+            CepRegistry.DeclaredOptions,
+            IbgeRegistry.DeclaredOptions
+        );
 
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, Task<object?>>> Calls =
-        new Dictionary<string, Func<JsonElement, Task<object?>>>
-        {
-            ["bcbSgs.getSeries"] = async r => await BcbSgs.GetSeriesAsync(Args.Whole(r, 0), Args.Str(r, 1), Args.Str(r, 2), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.cnpj"] = async r => await BrasilApi.CnpjAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.banks"] = async r => await BrasilApi.BanksAsync(new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.ddd"] = async r => await BrasilApi.DddAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.holidays"] = async r => await BrasilApi.HolidaysAsync(Args.Whole(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.fipe"] = async r => await BrasilApi.FipeAsync(new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.isbn"] = async r => await BrasilApi.IsbnAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.ncm"] = async r => await BrasilApi.NcmAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.pixParticipants"] = async r => await BrasilApi.PixParticipantsAsync(new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.registroBrAvailability"] = async r => await BrasilApi.RegistroBrAvailabilityAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.rates"] = async r => await BrasilApi.RatesAsync(new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.cptec"] = async r => await BrasilApi.CptecAsync(Args.Whole(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["cep.getAddressInfo"] = async r => await Cep.GetAddressInfoAsync(Args.Str(r, 0), new Cep.GetAddressInfoOptions { Provider = Args.Choice<Provider>(r, "provider", "viaCep"), BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["cep.getInfoByAddress"] = async r => await Cep.GetInfoByAddressAsync(Args.Str(r, 0), Args.Str(r, 1), Args.Str(r, 2), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["ibge.listStates"] = async r => await Ibge.ListStatesAsync(new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["ibge.listRegions"] = async r => await Ibge.ListRegionsAsync(new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["ibge.listMunicipalities"] = async r => await Ibge.ListMunicipalitiesAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["ibge.getMunicipality"] = async r => await Ibge.GetMunicipalityAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["ibge.getCnae"] = async r => await Ibge.GetCnaeAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-        };
+        Merge<Func<JsonElement, Task<object?>>>(
+            BcbSgsRegistry.Calls,
+            BrasilApiRegistry.Calls,
+            CepRegistry.Calls,
+            IbgeRegistry.Calls
+        );
+
+    private static IReadOnlyDictionary<string, T> Merge<T>(params IReadOnlyDictionary<string, T>[] areas) =>
+        areas.SelectMany(area => area).ToDictionary(entry => entry.Key, entry => entry.Value);
 }

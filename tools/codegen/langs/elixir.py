@@ -1,7 +1,9 @@
 """Elixir backend: eval dispatch and data tables for packages/elixir (conventions C-NAME-1, C-SIG).
 
-Writes registry.ex for both Mix projects (function id to call, plus the option names and types the eval
-adapter converts from JSON), and data.ex for the core one (the `data` blocks of the contracts, e.g. the
+Writes registry.ex for both Mix projects, the index (function id to domain module, one line per area), and
+registry/<domain>.ex, one module per domain with its calls (function id to call, plus the option names and types the
+eval adapter converts from JSON). One file per domain keeps two pull requests that add different domains apart.
+It writes data.ex for the core one (the `data` blocks of the contracts, e.g. the
 voter ID UF table), with one module per large table. A call to a function the library lacks, or with the
 wrong arity, is a compile warning, so `--warnings-as-errors` checks the signatures. Hand-written domain
 code, the eval adapter and wire.ex (a struct from its JSON object) are not generated.
@@ -96,12 +98,13 @@ def clause(d: model.Domain, f: model.Function) -> list[str]:
     ]
 
 
-def domain_registry(namespace: str, d: model.Domain) -> list[str]:
-    """Return the module with one `fetch/1` clause per function of a domain."""
+def domain_file(namespace: str, d: model.Domain) -> str:
+    """Return registry/<domain>.ex: the module with one `fetch/1` clause per function of a domain."""
     body = [line for f in d.functions for line in clause(d, f)]
     wire = [f"  alias {namespace}.Wire"] if any("Wire.record(" in line for line in body) else []
-    return [
-        "",
+    lines = [
+        COPYRIGHT,
+        f"# {model.HEADER}",
         f"defmodule {namespace}.Registry.{module(d)} do",
         "  @moduledoc false",
         "",
@@ -112,11 +115,13 @@ def domain_registry(namespace: str, d: model.Domain) -> list[str]:
         *body,
         "  def fetch(_id), do: :error",
         "end",
+        "",
     ]
+    return "\n".join(lines)
 
 
 def registry(namespace: str, domains: list[model.Domain]) -> str:
-    """Return registry.ex: the lookup by function id, and one module per domain with its calls."""
+    """Return registry.ex: the lookup by function id and the domain ids. The calls are in registry/<domain>.ex."""
     return "\n".join(
         [
             COPYRIGHT,
@@ -143,8 +148,10 @@ def registry(namespace: str, domains: list[model.Domain]) -> str:
             "      _other -> :error",
             "    end",
             "  end",
+            "",
+            "  @spec domains() :: [String.t()]",
+            "  def domains, do: Map.keys(@names)",
             "end",
-            *(line for d in domains for line in domain_registry(namespace, d)),
             "",
         ]
     )
@@ -223,6 +230,7 @@ def render(domains: list[model.Domain]) -> dict[str, str]:
     for package, (path, namespace) in PACKAGES.items():
         own = [d for d in domains if d.package == package]
         files = {"registry.ex": registry(namespace, own)}
+        files.update({f"registry/{names.snake(d.id)}.ex": domain_file(namespace, d) for d in own})
         if any(d.tables for d in own):
             files.update(data(namespace, own))
         out.update({f"{path}/{name}": text for name, text in files.items()})

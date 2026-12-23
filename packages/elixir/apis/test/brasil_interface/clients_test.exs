@@ -55,10 +55,10 @@ defmodule BrasilInterface.Apis.ClientsTest do
   end
 
   test "an unknown function id is :error, in every domain" do
-    assert Registry.fetch("ibge.nope") == :error
-    assert Registry.fetch("bcbSgs.nope") == :error
-    assert Registry.fetch("brasilApi.nope") == :error
-    assert Registry.fetch("cep.nope") == :error
+    for id <- Registry.domains() do
+      assert Registry.fetch("#{id}.nope") == :error
+    end
+
     assert Registry.fetch("nope.listStates") == :error
   end
 

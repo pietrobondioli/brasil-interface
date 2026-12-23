@@ -1,0 +1,40 @@
+[
+  {
+    "id": "gtin.getInfo",
+    "domain": "gtin",
+    "op": "getInfo",
+    "family": "products",
+    "kind": "inspect",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "gs1-gtin"
+    ],
+    "note": "Standards body (GS1), not government."
+  },
+  {
+    "id": "gtin.isValid",
+    "domain": "gtin",
+    "op": "isValid",
+    "family": "products",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "gs1-gtin"
+    ],
+    "note": "Standards body (GS1), not government."
+  }
+]

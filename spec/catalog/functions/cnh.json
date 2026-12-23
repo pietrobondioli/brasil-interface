@@ -1,0 +1,89 @@
+[
+  {
+    "id": "cnh.format",
+    "domain": "cnh",
+    "op": "format",
+    "family": "check-digit-documents",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "hold",
+    "hold": {
+      "decision": "DEC-43",
+      "reason": "No source gives a display mask for the CNH."
+    },
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [
+      "res-contran-1020-2025",
+      "res-contran-886-2021",
+      "dr-a3"
+    ],
+    "note": "DEC-63: structure official (Res. 1.020/2025 art. 10, read); check digit with dsc step is consensus. Open: Res. 192/2006 weights; letters in 'caracteres'."
+  },
+  {
+    "id": "cnh.generate",
+    "domain": "cnh",
+    "op": "generate",
+    "family": "check-digit-documents",
+    "kind": "generate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "res-contran-1020-2025",
+      "res-contran-886-2021",
+      "dr-a3"
+    ],
+    "note": "DEC-63: structure official (Res. 1.020/2025 art. 10, read); check digit with dsc step is consensus. Open: Res. 192/2006 weights; letters in 'caracteres'."
+  },
+  {
+    "id": "cnh.isValid",
+    "domain": "cnh",
+    "op": "isValid",
+    "family": "check-digit-documents",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "res-contran-1020-2025",
+      "res-contran-886-2021",
+      "dr-a3"
+    ],
+    "note": "DEC-63: dsc step; reject all-same digits (consensus). DEC-63: structure official (Res. 1.020/2025 art. 10, read); check digit with dsc step is consensus. Open: Res. 192/2006 weights; letters in 'caracteres'."
+  },
+  {
+    "id": "cnh.parse",
+    "domain": "cnh",
+    "op": "parse",
+    "family": "check-digit-documents",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "res-contran-1020-2025",
+      "res-contran-886-2021",
+      "dr-a3"
+    ],
+    "note": "DEC-63: structure official (Res. 1.020/2025 art. 10, read); check digit with dsc step is consensus. Open: Res. 192/2006 weights; letters in 'caracteres'."
+  }
+]

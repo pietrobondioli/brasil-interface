@@ -1,0 +1,36 @@
+[
+  {
+    "id": "text.capitalize",
+    "domain": "text",
+    "op": "capitalize",
+    "family": "words-and-text",
+    "kind": "convert",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "convention",
+    "sourceStatus": null,
+    "sources": [],
+    "note": "DEC-150: our convention (C-NORM-10, DEC-77); no outside rule. Meaning of capitalize: DEC-136."
+  },
+  {
+    "id": "text.removeAccents",
+    "domain": "text",
+    "op": "removeAccents",
+    "family": "words-and-text",
+    "kind": "convert",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "convention",
+    "sourceStatus": null,
+    "sources": [],
+    "note": "DEC-150: our convention (C-NORM-10, DEC-77); no outside rule. Meaning of capitalize: DEC-136."
+  }
+]

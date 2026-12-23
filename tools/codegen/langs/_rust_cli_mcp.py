@@ -1,19 +1,16 @@
-"""MCP tools of the Rust CLI backend: each grouped tool's intro, annotations and JSON schemas.
+"""MCP side of the Rust CLI backend, and the struct declarations of its index.
 
-rust_cli.py writes them into packages/rust/cli/src/generated.rs. _docs_cli_mcp.py reads the intro
-and the annotations.
+The tool intros and annotations, the JSON schemas of each function's input and output, the Rust that
+assembles the tools from their members at first use, and the structs every area's tables fill.
 """
 
-import json
-
 from tools.codegen import names
-from tools.codegen.langs import rust
 from tools.codegen.model import Domain, Function, Option, inner, record_name
 
 # Intro of each grouped MCP tool. The function lines are added from the spec.
 MCP_INTRO = {
-    "validate": "Checks whether a Brazilian document number is valid, check digits included, or whether a date is "
-    "a holiday. A bad value gives false, not an error.",
+    "validate": "Checks whether a value is valid, such as a Brazilian document number, a GTIN or an ISBN, check digits "
+    "included, or whether a date is a holiday. A bad value gives false, not an error.",
     "format": "Formats a value the way it is displayed. Checks the shape only, not the check digits.",
     "parse": "Gives the canonical form of a value. Checks the shape only, not the check digits.",
     "generate": "Generates a random valid value. Test data only: never use the output as a real person's "
@@ -48,10 +45,6 @@ JSON_TYPES = {
     "bool": "boolean",
     "int": "integer",
 }
-
-
-# (spec domain, spec function, CLI domain, CLI op, provenance text)
-Row = tuple[Domain, Function, str, str, str]
 
 
 def json_schema(t: str, d: Domain, *, is_output: bool) -> dict[str, object]:
@@ -110,51 +103,119 @@ def mcp_input_variant(d: Domain, f: Function) -> dict[str, object]:
     }
 
 
-def mcp_output_schema(members: list[tuple[Domain, Function, str]]) -> dict[str, object]:
-    """Return the outputSchema for one MCP tool."""
-    schemas: list[dict[str, object]] = []
-    for d, f, _ in members:
-        candidate = json_schema(f.returns, d, is_output=True)
-        if candidate not in schemas:
-            schemas.append(candidate)
-    if len(schemas) == 1:
-        return schemas[0]
-    if all(s.get("type") == "object" for s in schemas):
-        return {"type": "object", "oneOf": schemas}
-    return {"oneOf": schemas}
+MCP_ASSEMBLY = r"""/// Every MCP tool, assembled on first use from its header and the members that name it, in area
+/// order.
+pub static MCP_TOOLS: LazyLock<Vec<McpTool>> =
+    LazyLock::new(|| MCP_HEADERS.iter().map(mcp_tool).collect());
+
+/// One tool: its description lists its functions, and its schemas are those of its members.
+fn mcp_tool(header: &McpHeader) -> McpTool {
+    let members: Vec<&McpMember> = MCP_MEMBERS
+        .iter()
+        .copied()
+        .flatten()
+        .filter(|m| m.tool == header.name)
+        .collect();
+    let mut description = format!("{}\n\nFunctions:", header.intro);
+    for m in &members {
+        description.push('\n');
+        description.push_str(m.line);
+    }
+    let mut outputs: Vec<&McpMember> = Vec::new();
+    for m in &members {
+        if !outputs.iter().any(|o| o.output == m.output) {
+            outputs.push(m);
+        }
+    }
+    let inputs: Vec<&str> = members.iter().map(|m| m.input).collect();
+    let schemas: Vec<&str> = outputs.iter().map(|m| m.output).collect();
+    let output_schema = match outputs.as_slice() {
+        [only] => only.output.to_string(),
+        many if many.iter().all(|m| m.object) => {
+            format!(r#"{{"type":"object","oneOf":[{}]}}"#, schemas.join(","))
+        }
+        _ => format!(r#"{{"oneOf":[{}]}}"#, schemas.join(",")),
+    };
+    McpTool {
+        name: header.name,
+        description,
+        idempotent: header.idempotent,
+        open_world: header.open_world,
+        input_schema: format!(r#"{{"type":"object","oneOf":[{}]}}"#, inputs.join(",")),
+        output_schema,
+    }
+}
+"""
 
 
-def compact_json(value: dict[str, object]) -> str:
-    """Serialize a JSON schema compactly as a Rust string literal."""
-    return rust.rs_value(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
-
-
-def mcp_tool_lines(tool: str, rows: list[Row]) -> list[str]:
-    """Return the McpTool literal of one tool: its intro, functions, annotations and schemas."""
-    members = [(d, f, prov) for d, f, _, _, prov in rows if f.mcp_tool == tool]
-    lines = [MCP_INTRO[tool], "", "Functions:"]
-    for _, f, prov in members:
-        args = ", ".join(p["name"] for p in f.params)
-        lines.append(f"- {f.id}({args}): {f.summary['en']} Provenance: {prov}.")
-    description = "\n".join(lines)
-    idempotent, open_world = MCP_ANNOTATIONS[tool]
-    input_schema: dict[str, object] = {"type": "object", "oneOf": [mcp_input_variant(d, f) for d, f, _ in members]}
-    output_schema = mcp_output_schema(members)
+def struct_lines() -> list[str]:
+    """Return the struct declarations of the index generated.rs."""
     return [
-        "    McpTool {",
-        f"        name: {rust.rs_value(tool)},",
-        f"        description: {rust.rs_value(description)},",
-        f"        idempotent: {str(idempotent).lower()},",
-        f"        open_world: {str(open_world).lower()},",
-        f"        input_schema: {compact_json(input_schema)},",
-        f"        output_schema: {compact_json(output_schema)},",
-        "    },",
+        "/// What an argument or an option takes.",
+        "#[derive(Clone, Copy, PartialEq, Eq)]",
+        "pub enum Kind {",
+        "    Text,",
+        "    Int,",
+        "    Record,",
+        "    Flag,",
+        "    Unset,",
+        "}",
+        "",
+        "/// One option of a command. `json` is the spec name (C-NAME-5). `choices` is empty when any value goes.",
+        "pub struct OptionSpec {",
+        "    pub cli: &'static str,",
+        "    pub json: &'static str,",
+        "    pub kind: Kind,",
+        "    pub choices: &'static [&'static str],",
+        "    pub default: &'static str,",
+        "}",
+        "",
+        "/// One domain: its CLI group name and the summary its help shows.",
+        "pub struct DomainSpec {",
+        "    pub cli_domain: &'static str,",
+        "    pub summary: &'static str,",
+        "}",
+        "",
+        "/// One function, as a CLI command and as a member of an MCP tool.",
+        "pub struct CommandSpec {",
+        "    pub id: &'static str,",
+        "    pub domain: &'static str,",
+        "    pub op: &'static str,",
+        "    pub cli_domain: &'static str,",
+        "    pub cli_op: &'static str,",
+        "    pub params: &'static [(&'static str, Kind)],",
+        "    pub summary: &'static str,",
+        "    pub help: &'static str,",
+        "    pub mcp_tool: &'static str,",
+        "    pub options: &'static [OptionSpec],",
+        "}",
+        "",
+        "/// An MCP tool, its description, annotations and JSON schemas.",
+        "/// An MCP tool's name, intro and annotations. Its functions come from the areas (`MCP_MEMBERS`).",
+        "pub struct McpHeader {",
+        "    pub name: &'static str,",
+        "    pub intro: &'static str,",
+        "    pub idempotent: bool,",
+        "    pub open_world: bool,",
+        "}",
+        "",
+        "/// One function's part of an MCP tool: its line of the description and its schemas, as JSON text.",
+        "pub struct McpMember {",
+        "    pub tool: &'static str,",
+        "    pub line: &'static str,",
+        "    pub input: &'static str,",
+        "    pub output: &'static str,",
+        "    pub object: bool,",
+        "}",
+        "",
+        "/// An MCP tool, its description, annotations and JSON schemas.",
+        "pub struct McpTool {",
+        "    pub name: &'static str,",
+        "    pub description: String,",
+        "    pub idempotent: bool,",
+        "    pub open_world: bool,",
+        "    pub input_schema: String,",
+        "    pub output_schema: String,",
+        "}",
+        "",
     ]
-
-
-def mcp_tools_table(rows: list[Row]) -> list[str]:
-    """Return the MCP_TOOLS table."""
-    out = ["pub const MCP_TOOLS: &[McpTool] = &["]
-    for tool in MCP_INTRO:
-        out += mcp_tool_lines(tool, rows)
-    return [*out, "];", ""]

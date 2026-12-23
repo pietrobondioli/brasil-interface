@@ -1,0 +1,16 @@
+{
+  "id": "data.banks",
+  "table": "Banks (COMPE, ISPB)",
+  "sources": [
+    "bcb-participantes-str"
+  ],
+  "licence": "ODbL 1.0 (share-alike), notice required (DEC-66)",
+  "usedBy": [
+    "bank.*"
+  ],
+  "partialHolds": [],
+  "status": "ship",
+  "hold": null,
+  "doc": "written",
+  "provenance": "official"
+}

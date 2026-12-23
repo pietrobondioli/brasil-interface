@@ -1,0 +1,42 @@
+[
+  {
+    "id": "transparencia.sanctions",
+    "domain": "transparencia",
+    "op": "sanctions",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "hold",
+    "hold": {
+      "decision": "DEC-54",
+      "reason": "v1.1 only, behind a user key; no CPF/NIS lookup until a legal read."
+    },
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [],
+    "note": ""
+  },
+  {
+    "id": "transparencia.spending",
+    "domain": "transparencia",
+    "op": "spending",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "hold",
+    "hold": {
+      "decision": "DEC-54",
+      "reason": "v1.1 only."
+    },
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [],
+    "note": ""
+  }
+]

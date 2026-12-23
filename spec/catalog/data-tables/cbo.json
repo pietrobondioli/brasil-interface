@@ -1,0 +1,18 @@
+{
+  "id": "data.cbo",
+  "table": "CBO 2002 occupations (2,694 rows: code and title), unchanged",
+  "sources": [
+    "mte-cbo-ocupacao",
+    "mte-cbo-lista"
+  ],
+  "licence": "CC BY-ND 3.0 (MTE site footer); owner decision DEC-121; credit and notice in NOTICE and spec/data/cbo.NOTICE.md. Every package that bundles spec/data/cbo.json must ship cbo.NOTICE.md with it; this is a done condition of the task that builds the CBO packages",
+  "usedBy": [
+    "cbo.get",
+    "cbo.isValid"
+  ],
+  "partialHolds": [],
+  "status": "ship",
+  "hold": null,
+  "doc": "written",
+  "provenance": "official"
+}

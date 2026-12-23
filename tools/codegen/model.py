@@ -288,10 +288,16 @@ def domains() -> list[str]:
     return sorted(p.parent.name for p in (ROOT / "spec/domains").glob("*/contract.json"))
 
 
+def catalog() -> Catalog:
+    """Return the catalog functions, joined from one file per area (spec/catalog/functions/<area>.json)."""
+    files = sorted((ROOT / "spec/catalog/functions").glob("*.json"))
+    return {"functions": [f for p in files for f in cast("list[CatalogFunction]", json.loads(p.read_text()))]}
+
+
 def load() -> list[Domain]:
     """Build the model: every shipped, documented function of every domain with a contract."""
-    catalog = cast("Catalog", json.loads((ROOT / "spec/catalog/catalog.json").read_text()))
-    by_id = {f["id"]: f for f in catalog["functions"]}
+    catalog_functions = catalog()["functions"]
+    by_id = {f["id"]: f for f in catalog_functions}
     out: list[Domain] = []
     for d in domains():
         c = load_contract(d)
@@ -334,7 +340,7 @@ def load() -> list[Domain]:
             roots = [t for fn in dom.functions for t in (*(p["type"] for p in fn.params), fn.returns)]
             dom.types = {n: t for n, t in dom.types.items() if n in records_in(dom, roots)}
             out.append(dom)
-    ready = {f["id"] for f in catalog["functions"] if f["status"] == "ship" and f["doc"] == "written"}
+    ready = {f["id"] for f in catalog_functions if f["status"] == "ship" and f["doc"] == "written"}
     if missing := sorted(ready - {f.id for dom in out for f in dom.functions}):
         msg = f"written in the catalog, but in no contract: {', '.join(missing)}"
         raise SystemExit(msg)

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "senado.senators",
+    "domain": "senado",
+    "op": "senators",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "hold",
+    "hold": {
+      "decision": "DEC-68",
+      "reason": "v1.1."
+    },
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [],
+    "note": ""
+  }
+]

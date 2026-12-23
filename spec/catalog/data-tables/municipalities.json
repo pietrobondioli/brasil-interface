@@ -1,0 +1,17 @@
+{
+  "id": "data.municipalities",
+  "table": "Municipalities (IBGE 7-digit codes)",
+  "sources": [
+    "ibge-dtb-2025"
+  ],
+  "licence": "IBGE public data",
+  "usedBy": [
+    "municipality.*",
+    "areaCode.*"
+  ],
+  "partialHolds": [],
+  "status": "ship",
+  "hold": null,
+  "doc": "written",
+  "provenance": "official"
+}

@@ -1,0 +1,236 @@
+[
+  {
+    "id": "date.addBusinessDays",
+    "domain": "date",
+    "op": "addBusinessDays",
+    "family": "calendar",
+    "kind": "calendar",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [
+      {
+        "item": "State holidays for 7 UFs",
+        "decision": "DEC-57",
+        "behaviour": "passing one of these UFs as uf raises unsupported for every date (DEC-70); without uf the national scope works"
+      },
+      {
+        "item": "Conflict rows AM 08/12, CE 25/03, PE 06/03",
+        "decision": "DEC-48",
+        "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
+      }
+    ],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "lei-662-1949",
+      "lei-6802-1980",
+      "lei-14759-2023",
+      "lei-9093-1995",
+      "dr-partc"
+    ],
+    "note": "DEC-142: business day = Monday to Friday and not a holiday in scope."
+  },
+  {
+    "id": "date.convertToWords",
+    "domain": "date",
+    "op": "convertToWords",
+    "family": "calendar",
+    "kind": "convert",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "convention",
+    "sourceStatus": null,
+    "sources": [],
+    "note": "DEC-154. Convention helper (DEC-150), built on number.convertToWords. Takes an ISO date (C-SIG-10). The form is our own convention (primeiro for day 1); no outside source settles it. Contract cases come with the implementation."
+  },
+  {
+    "id": "date.differenceInBusinessDays",
+    "domain": "date",
+    "op": "differenceInBusinessDays",
+    "family": "calendar",
+    "kind": "calendar",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [
+      {
+        "item": "State holidays for 7 UFs",
+        "decision": "DEC-57",
+        "behaviour": "passing one of these UFs as uf raises unsupported for every date (DEC-70); without uf the national scope works"
+      },
+      {
+        "item": "Conflict rows AM 08/12, CE 25/03, PE 06/03",
+        "decision": "DEC-48",
+        "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
+      }
+    ],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "lei-662-1949",
+      "lei-6802-1980",
+      "lei-14759-2023",
+      "lei-9093-1995",
+      "dr-partc"
+    ],
+    "note": "DEC-142: business day = Monday to Friday and not a holiday in scope."
+  },
+  {
+    "id": "date.getHolidays",
+    "domain": "date",
+    "op": "getHolidays",
+    "family": "calendar",
+    "kind": "list",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [
+      {
+        "item": "State holidays for ES, MS, RN, RS, RR, SE, TO",
+        "decision": "DEC-57",
+        "behaviour": "passing one of these UFs as uf raises unsupported for every date (DEC-70); without uf the national scope works"
+      },
+      {
+        "item": "Conflict rows AM 08/12, CE 25/03, PE 06/03",
+        "decision": "DEC-48",
+        "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
+      }
+    ],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "lei-662-1949",
+      "lei-6802-1980",
+      "lei-14759-2023",
+      "lei-9093-1995",
+      "mgi-portaria-11460-2025",
+      "stf-adi-7898",
+      "stf-adi-4820",
+      "stf-adi-3940",
+      "dr-partc"
+    ],
+    "note": "DEC-57, DEC-58, DEC-73, DEC-88: getHolidays(year, options?) lists the rows in force that year, with names."
+  },
+  {
+    "id": "date.isBusinessDay",
+    "domain": "date",
+    "op": "isBusinessDay",
+    "family": "calendar",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [
+      {
+        "item": "State holidays for ES, MS, RN, RS, RR, SE, TO",
+        "decision": "DEC-57",
+        "behaviour": "passing one of these UFs as uf raises unsupported for every date (DEC-70); without uf the national scope works"
+      },
+      {
+        "item": "Conflict rows AM 08/12, CE 25/03, PE 06/03",
+        "decision": "DEC-48",
+        "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
+      }
+    ],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "lei-662-1949",
+      "lei-6802-1980",
+      "lei-14759-2023",
+      "lei-9093-1995",
+      "dr-partc"
+    ],
+    "note": "DEC-142: business day = Monday to Friday and not a holiday in scope."
+  },
+  {
+    "id": "date.isHoliday",
+    "domain": "date",
+    "op": "isHoliday",
+    "family": "calendar",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [
+      {
+        "item": "State holidays for ES, MS, RN, RS, RR, SE, TO",
+        "decision": "DEC-57",
+        "behaviour": "passing one of these UFs as uf raises unsupported for every date (DEC-70); without uf the national scope works"
+      },
+      {
+        "item": "Municipal holidays (e.g. Manaus 8 Dec)",
+        "decision": "DEC-58",
+        "behaviour": "out of v1.0; no municipal scope"
+      },
+      {
+        "item": "Conflict rows AM 08/12, CE 25/03, PE 06/03",
+        "decision": "DEC-48",
+        "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
+      }
+    ],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "lei-662-1949",
+      "lei-6802-1980",
+      "lei-14759-2023",
+      "lei-9093-1995",
+      "mgi-portaria-11460-2025",
+      "stf-adi-7898",
+      "stf-adi-4820",
+      "stf-adi-3940",
+      "dr-partc"
+    ],
+    "note": "DEC-57, DEC-58, DEC-73, DEC-88: answers from the holiday row table in the contract; state rows are cited until their laws are vendored."
+  },
+  {
+    "id": "date.subBusinessDays",
+    "domain": "date",
+    "op": "subBusinessDays",
+    "family": "calendar",
+    "kind": "calendar",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [
+      {
+        "item": "State holidays for 7 UFs",
+        "decision": "DEC-57",
+        "behaviour": "passing one of these UFs as uf raises unsupported for every date (DEC-70); without uf the national scope works"
+      },
+      {
+        "item": "Conflict rows AM 08/12, CE 25/03, PE 06/03",
+        "decision": "DEC-48",
+        "behaviour": "passing AM, CE or PE as uf raises unsupported for every date (DEC-70) until the conflict is resolved"
+      }
+    ],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "lei-662-1949",
+      "lei-6802-1980",
+      "lei-14759-2023",
+      "lei-9093-1995",
+      "dr-partc"
+    ],
+    "note": "DEC-142: business day = Monday to Friday and not a holiday in scope."
+  }
+]

@@ -1,0 +1,144 @@
+[
+  {
+    "id": "cep.format",
+    "domain": "cep",
+    "op": "format",
+    "family": "territory",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "correios-guia-enderecamento",
+      "dr-parte"
+    ],
+    "note": "Format from Correios guide (title read); CEP ranges per UF not read."
+  },
+  {
+    "id": "cep.generate",
+    "domain": "cep",
+    "op": "generate",
+    "family": "territory",
+    "kind": "generate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "unconfirmed",
+    "sources": [
+      "correios-guia-enderecamento",
+      "dr-parte"
+    ],
+    "note": "Generates a CEP that meets R1-R3 (R7). It is not guaranteed to fall in a UF range: generate does not draw from data.cepRanges (DEC-153, R8). Format from the Correios guide (title read). Test data only."
+  },
+  {
+    "id": "cep.getAddressInfo",
+    "domain": "cep",
+    "op": "getAddressInfo",
+    "family": "territory",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "viacep",
+      "brasilapi"
+    ],
+    "note": "Provider option viaCep (default) or brasilApi (DEC-158). Record CepAddress (DEC-159). Unknown CEP gives none (R26 ViaCEP, R27 BrasilAPI 404, DEC-160)."
+  },
+  {
+    "id": "cep.getInfoByAddress",
+    "domain": "cep",
+    "op": "getInfoByAddress",
+    "family": "territory",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "viacep"
+    ],
+    "note": "ViaCEP search by UF, city and street; at least 3 characters for city and street (R13); up to 50 results (R14)."
+  },
+  {
+    "id": "cep.getState",
+    "domain": "cep",
+    "op": "getState",
+    "family": "territory",
+    "kind": "inspect",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "unconfirmed",
+    "sources": [
+      "correios-guia-enderecamento",
+      "receita-cnpj-estabelecimentos",
+      "cnes-base-dados",
+      "receita-dados-publicos-cnpj",
+      "cep-crosscheck-sites"
+    ],
+    "note": "DEC-135, DEC-151 to DEC-152. Values from the Receita CNPJ and CNES totals (DEC-151), not from the Correios page. 31 unsettled runs raise unsupported. No contract yet."
+  },
+  {
+    "id": "cep.isValid",
+    "domain": "cep",
+    "op": "isValid",
+    "family": "territory",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "correios-guia-enderecamento",
+      "dr-parte"
+    ],
+    "note": "Format from Correios guide (title read); CEP ranges per UF not read."
+  },
+  {
+    "id": "cep.parse",
+    "domain": "cep",
+    "op": "parse",
+    "family": "territory",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "correios-guia-enderecamento",
+      "dr-parte"
+    ],
+    "note": "R16: canonical 8 digits. Shape only."
+  }
+]

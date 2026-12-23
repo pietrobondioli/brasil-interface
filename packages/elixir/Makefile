@@ -39,6 +39,9 @@ conformance: ## Shared runner (every case of each package), then fresh-oracle fu
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)/apis
 	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz $(CURDIR) --n 10000
 
-ci: install fmt lint docs test conformance ## Everything CI runs for this unit
+pack: ## Build both Hex packages; fail if a runner or test module would ship (scripts/pack_check.py)
+	tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; mix hex.build --output "$$tmp/core.tar" && (cd apis && mix hex.build --output "$$tmp/apis.tar") && python3 -I $(ROOT)/scripts/pack_check.py "$$tmp"/*.tar
 
-.PHONY: help install fmt lint docs test conformance ci
+ci: install fmt lint docs test conformance pack ## Everything CI runs for this unit
+
+.PHONY: help pack install fmt lint docs test conformance ci

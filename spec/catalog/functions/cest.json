@@ -1,0 +1,78 @@
+[
+  {
+    "id": "cest.format",
+    "domain": "cest",
+    "op": "format",
+    "family": "tax-and-classification-tables",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "conv-icms-142-2018"
+    ],
+    "note": "Code list after parsing annexes."
+  },
+  {
+    "id": "cest.get",
+    "domain": "cest",
+    "op": "get",
+    "family": "tax-and-classification-tables",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "conv-icms-142-2018"
+    ],
+    "note": "Blocked: cest.R5/R6 need the item data table of the Convênio ICMS 142/2018 (rules.en.md open point 1). Not contracted in this wave."
+  },
+  {
+    "id": "cest.isValid",
+    "domain": "cest",
+    "op": "isValid",
+    "family": "tax-and-classification-tables",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "conv-icms-142-2018"
+    ],
+    "note": "Blocked: cest.R5/R6 need the item data table of the Convênio ICMS 142/2018 (rules.en.md open point 1). Not contracted in this wave."
+  },
+  {
+    "id": "cest.parse",
+    "domain": "cest",
+    "op": "parse",
+    "family": "tax-and-classification-tables",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "conv-icms-142-2018"
+    ],
+    "note": "Code list after parsing annexes."
+  }
+]

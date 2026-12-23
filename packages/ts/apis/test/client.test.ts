@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { createServer, type IncomingMessage } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import * as pins from "../src/generated/pins.js";
+import * as bcbSgsPins from "../src/generated/pins/bcbSgs.js";
+import * as ibgePins from "../src/generated/pins/ibge.js";
 import { retryAfterOf, VERSION } from "../src/http.js";
 import { bcbSgs, BrasilInterfaceApiError, ibge } from "../src/index.js";
 
@@ -166,8 +167,8 @@ describe("package", () => {
   it("exports the clients, the error type and the version of package.json", () => {
     const manifest = readFileSync(new URL("../package.json", import.meta.url), "utf8");
     expect(JSON.parse(manifest)).toMatchObject({ version: VERSION });
-    expect(pins.pinBcbSgsGetSeries).toBe(bcbSgs.getSeries);
-    expect(pins.pinIbgeGetCnae).toBe(ibge.getCnae);
+    expect(bcbSgsPins.pinBcbSgsGetSeries).toBe(bcbSgs.getSeries);
+    expect(ibgePins.pinIbgeGetCnae).toBe(ibge.getCnae);
     const error = new BrasilInterfaceApiError("auth", "f", "m", { rule: "ibge.R1" });
     expect(error).toBeInstanceOf(Error);
     expect(error).toMatchObject({ rule: "ibge.R1", field: null, retryAfter: null });

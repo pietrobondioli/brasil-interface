@@ -1,0 +1,22 @@
+[
+  {
+    "id": "cepAberto.cep",
+    "domain": "cepAberto",
+    "op": "cep",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "hold",
+    "hold": {
+      "decision": "DEC-68",
+      "reason": "v1.1, token."
+    },
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [],
+    "note": ""
+  }
+]

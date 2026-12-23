@@ -3,7 +3,8 @@
 /bin export-ignore
 /apis export-ignore
 /src/Internal/Respond.php export-ignore
-/src/Generated/Registry.php export-ignore
+/src/Generated/*Registry.php export-ignore
+/src/Generated/Readers.php export-ignore
 /tests export-ignore
 /conformance.json export-ignore
 /infection.json5 export-ignore

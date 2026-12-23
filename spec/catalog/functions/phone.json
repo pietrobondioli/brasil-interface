@@ -1,0 +1,178 @@
+[
+  {
+    "id": "phone.format",
+    "domain": "phone",
+    "op": "format",
+    "family": "contact",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "anatel-res-749-2022",
+      "anatel-res-777-2025",
+      "anatel-res-794-2026",
+      "dr-a11"
+    ],
+    "note": "DEC-60, DEC-65: E.164 syntax; current Res. 749/2022: fixed 8 digits from 2-6, mobile 9 digits from 7-9; from 2027-03-01 (Res. 777/2025): fixed 2-5, mobile 8-9; 67 DDDs (dr-a11)."
+  },
+  {
+    "id": "phone.generate",
+    "domain": "phone",
+    "op": "generate",
+    "family": "contact",
+    "kind": "generate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "anatel-res-749-2022",
+      "anatel-res-777-2025",
+      "anatel-res-794-2026",
+      "dr-a11"
+    ],
+    "note": "DEC-60, DEC-65: E.164 syntax; current Res. 749/2022: fixed 8 digits from 2-6, mobile 9 digits from 7-9; from 2027-03-01 (Res. 777/2025): fixed 2-5, mobile 8-9; 67 DDDs (dr-a11)."
+  },
+  {
+    "id": "phone.isValid",
+    "domain": "phone",
+    "op": "isValid",
+    "family": "contact",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "anatel-res-749-2022",
+      "anatel-res-777-2025",
+      "anatel-res-794-2026",
+      "dr-a11"
+    ],
+    "note": "DEC-18: always checks the 67 DDDs (no mode); the DEC-65 strict/permissive DDD split applies to pixKey phone keys. DEC-60, DEC-65: E.164 syntax; current Res. 749/2022: fixed 8 digits from 2-6, mobile 9 digits from 7-9; from 2027-03-01 (Res. 777/2025): fixed 2-5, mobile 8-9; 67 DDDs (dr-a11)."
+  },
+  {
+    "id": "phone.isValidLandline",
+    "domain": "phone",
+    "op": "isValidLandline",
+    "family": "contact",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "anatel-res-749-2022",
+      "anatel-res-777-2025",
+      "anatel-res-794-2026",
+      "dr-a11"
+    ],
+    "note": "DEC-60, DEC-65: E.164 syntax; current Res. 749/2022: fixed 8 digits from 2-6, mobile 9 digits from 7-9; from 2027-03-01 (Res. 777/2025): fixed 2-5, mobile 8-9; 67 DDDs (dr-a11)."
+  },
+  {
+    "id": "phone.isValidMobile",
+    "domain": "phone",
+    "op": "isValidMobile",
+    "family": "contact",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "anatel-res-749-2022",
+      "anatel-res-777-2025",
+      "anatel-res-794-2026",
+      "dr-a11"
+    ],
+    "note": "DEC-60, DEC-65: E.164 syntax; current Res. 749/2022: fixed 8 digits from 2-6, mobile 9 digits from 7-9; from 2027-03-01 (Res. 777/2025): fixed 2-5, mobile 8-9; 67 DDDs (dr-a11)."
+  },
+  {
+    "id": "phone.isValidService",
+    "domain": "phone",
+    "op": "isValidService",
+    "family": "contact",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "unconfirmed",
+    "sources": [
+      "anatel-res-749-2022",
+      "anatel-res-777-2025",
+      "anatel-res-794-2026",
+      "dr-a11"
+    ],
+    "note": "Res. 749/2022 art. 9 II, arts. 13-14 (3-digit SUP) and arts. 18, 28 (CNG 300, 303, 500, 800, 900; 10 digits, 11 with national 0). DEC-60, DEC-65: E.164 syntax; current Res. 749/2022: fixed 8 digits from 2-6, mobile 9 digits from 7-9; from 2027-03-01 (Res. 777/2025): fixed 2-5, mobile 8-9; 67 DDDs (dr-a11)."
+  },
+  {
+    "id": "phone.parse",
+    "domain": "phone",
+    "op": "parse",
+    "family": "contact",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "anatel-res-749-2022",
+      "anatel-res-777-2025",
+      "anatel-res-794-2026",
+      "dr-a11"
+    ],
+    "note": "DEC-60, DEC-65: E.164 syntax; current Res. 749/2022: fixed 8 digits from 2-6, mobile 9 digits from 7-9; from 2027-03-01 (Res. 777/2025): fixed 2-5, mobile 8-9; 67 DDDs (dr-a11)."
+  },
+  {
+    "id": "phone.removeInternationalDialingCode",
+    "domain": "phone",
+    "op": "removeInternationalDialingCode",
+    "family": "contact",
+    "kind": "convert",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "anatel-res-749-2022",
+      "anatel-res-777-2025",
+      "anatel-res-794-2026",
+      "dr-a11"
+    ],
+    "note": "DEC-60, DEC-65: E.164 syntax; current Res. 749/2022: fixed 8 digits from 2-6, mobile 9 digits from 7-9; from 2027-03-01 (Res. 777/2025): fixed 2-5, mobile 8-9; 67 DDDs (dr-a11)."
+  }
+]

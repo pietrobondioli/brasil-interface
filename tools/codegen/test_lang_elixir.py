@@ -126,16 +126,30 @@ def test_registry_maps_each_domain_to_its_module_and_falls_back() -> None:
     assert out.startswith(elixir.COPYRIGHT)
     assert '    "demo" => "Demo",\n    "voter_id" => "VoterId"\n  }' in out
     assert "      _other -> :error" in out
-    assert "defmodule BrasilInterface.Registry.Demo do" in out
-    assert "defmodule BrasilInterface.Registry.VoterId do" in out
+    assert "defmodule BrasilInterface.Registry.Demo" not in out
     assert "Wire" not in out
-    assert out.endswith("  def fetch(_id), do: :error\nend\n")
+    assert "  def domains, do: Map.keys(@names)\nend\n" in out
+    assert out.endswith("end\n")
+
+
+def test_each_domain_has_its_own_registry_file_and_the_index_lists_it_once() -> None:
+    domains = [make_domain([make_fn()]), make_domain([make_fn()], domain_id="voter_id")]
+    files = elixir.render(domains)
+    base = "packages/elixir/lib/brasil_interface"
+    assert f"{base}/registry/demo.ex" in files
+    assert f"{base}/registry/voter_id.ex" in files
+    assert "defmodule BrasilInterface.Registry.VoterId do" in files[f"{base}/registry/voter_id.ex"]
+    assert "Demo" not in files[f"{base}/registry/voter_id.ex"].split("defmodule")[1].split("\n")[0]
+    index = files[f"{base}/registry.ex"]
+    assert index.count('"demo" => "Demo"') == 1
+    assert index.count('"voter_id" => "VoterId"') == 1
+    assert "defmodule BrasilInterface.Registry.Demo" not in index
 
 
 def test_domain_module_aliases_wire_only_when_a_clause_builds_a_record() -> None:
     fn = make_fn(params=[{"name": "value", "type": "record<DemoInfo>"}])
-    assert "  alias BrasilInterface.Apis.Wire" in elixir.domain_registry("BrasilInterface.Apis", make_domain([fn]))
-    plain = elixir.domain_registry("BrasilInterface.Apis", make_domain([make_fn()]))
+    assert "  alias BrasilInterface.Apis.Wire" in elixir.domain_file("BrasilInterface.Apis", make_domain([fn]))
+    plain = elixir.domain_file("BrasilInterface.Apis", make_domain([make_fn()]))
     assert "  alias BrasilInterface.Apis.Wire" not in plain
 
 
@@ -212,6 +226,8 @@ def test_render_writes_each_project_under_its_folder() -> None:
     files = elixir.render([core, apis])
     assert set(files) == {
         "packages/elixir/lib/brasil_interface/registry.ex",
+        "packages/elixir/lib/brasil_interface/registry/demo.ex",
         "packages/elixir/lib/brasil_interface/data.ex",
         "packages/elixir/apis/lib/brasil_interface/apis/registry.ex",
+        "packages/elixir/apis/lib/brasil_interface/apis/registry/ibge.ex",
     }
