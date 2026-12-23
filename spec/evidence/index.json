@@ -318,7 +318,7 @@
   {
    "id": "conv-icms-142-2018",
    "status": "present",
-   "fetched": "2026-12-20",
+   "fetched": "2026-12-22",
    "parts": [
     {
      "url": "https://www.confaz.fazenda.gov.br/legislacao/convenios/2018/CV142_18",
@@ -328,6 +328,22 @@
       "conv-icms-142-2018.txt"
      ],
      "original": "conv-icms-142-2018.html"
+    }
+   ]
+  },
+  {
+   "id": "conv-icms-166-2026",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "parts": [
+    {
+     "url": "https://www.confaz.fazenda.gov.br/legislacao/convenios/2026/CV166_26",
+     "sha256": "d7e38c4874e5eb78e609670a36a91d7012494edcfc9764db0f8a54930ffb2141",
+     "format": "html",
+     "files": [
+      "conv-icms-166-2026.txt"
+     ],
+     "original": "conv-icms-166-2026.html"
     }
    ]
   },
@@ -2384,6 +2400,85 @@
       "mte-cbo-lista.pdf"
      ],
      "original": "mte-cbo-lista.pdf"
+    }
+   ]
+  },
+  {
+   "id": "stripe-testing-cards",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "note": "Extract only (the table of test card numbers and one decline row). The full page is not kept: its scripts carry a generic-api-key-like string that the repo secret scan flags. The sha256 covers the original HTML as fetched, not this extract. Read 2026-12-22.",
+   "parts": [
+    {
+     "url": "https://docs.stripe.com/testing",
+     "sha256": "db49ae25e647db15da2063418f3230f5bef6b916e5c0667f564aecc394e8d94e",
+     "format": "text",
+     "files": [
+      "stripe-testing-cards.txt"
+     ],
+     "original": null
+    }
+   ]
+  },
+  {
+   "id": "wikipedia-vin",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "note": "Plain-text extract of the page, scripts removed. The HTML is not kept: its scripts carry a generic-api-key-like string that the repo secret scan flags. The sha256 covers the original HTML as fetched, not this extract. Read 2026-12-22.",
+   "parts": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Vehicle_identification_number",
+     "sha256": "55ef2c69871e69470ad6b6297497fe3f15579816aded6fd3646a2db45016d8d7",
+     "format": "text",
+     "files": [
+      "wikipedia-vin.txt"
+     ],
+     "original": null
+    }
+   ]
+  },
+  {
+   "id": "luhn-wikipedia",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "note": "Plain-text extract of the page, scripts removed. The HTML is not kept: its scripts carry a generic-api-key-like string that the repo secret scan flags. The sha256 covers the original HTML as fetched, not this extract. Read 2026-12-22.",
+   "parts": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Luhn_algorithm",
+     "sha256": "88b414f04710743bc912f496913fbcae3380fcacc128469748f6d4227668acbf",
+     "format": "text",
+     "files": [
+      "luhn-wikipedia.txt"
+     ],
+     "original": null
+    }
+   ]
+  },
+  {
+   "id": "iso-3779",
+   "status": "missing",
+   "checked": "2026-12-22",
+   "reason": "Paid standard; not read. Cited only through dr-a10."
+  },
+  {
+   "id": "abnt-nbr-6066-2022",
+   "status": "missing",
+   "checked": "2026-12-22",
+   "reason": "Paid standard; not read. Named by Resolução CONTRAN 968/2022, art. 5º, §3º."
+  },
+  {
+   "id": "ibge-cidades-e-estados",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "parts": [
+    {
+     "url": "https://www.ibge.gov.br/cidades-e-estados/ac.html",
+     "sha256": "182e1f3c09c993d95bbda38b406a4dec316e7e6711568797b043d15bdff87235",
+     "format": "text",
+     "files": [
+      "ibge-cidades-e-estados.txt"
+     ],
+     "original": null
     }
    ]
   }

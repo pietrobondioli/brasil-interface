@@ -412,3 +412,13 @@ func TestRgGenerateRefusesANonBoolFormatted(t *testing.T) {
 		t.Fatalf("formatted \"yes\" gave %v, want invalid_argument naming formatted", got)
 	}
 }
+
+// TestPassportGenerateReturnsAValue covers the passport.generate entry: its only conformance case is a property the
+// runner does not call, so the entry runs only here.
+func TestPassportGenerateReturnsAValue(t *testing.T) {
+	t.Parallel()
+	got := serve(t, map[string]any{"fn": "passport.generate", argsKey: []any{}})
+	if v, ok := got["returns"].(string); !ok || len(v) != 8 {
+		t.Fatalf("passport.generate gave %v, want an 8-character string", got)
+	}
+}

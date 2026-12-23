@@ -27,6 +27,57 @@ final class Json {
     this.text = text;
   }
 
+  /**
+   * The body with each JSON number written as an object with the key {@code Item.NUMBER_KEY} and
+   * the number's text, so the reader keeps the digits of {@code 0.0000001} and of {@code 1e-3}
+   * (brasilApi.R18). Only such an object is a number; a string never is. A string runs to its
+   * closing quote, or to the end of the body when it is not closed, so the scan is linear.
+   */
+  static String numbersAsText(String body) {
+    StringBuilder out = new StringBuilder(body.length() + 16);
+    int i = 0;
+    while (i < body.length()) {
+      char c = body.charAt(i);
+      if (c == '"') {
+        int end = stringEnd(body, i);
+        out.append(body, i, end);
+        i = end;
+      } else if (c == '-' || isDigit(c)) {
+        int end = i + 1;
+        while (end < body.length() && isNumberChar(body.charAt(end))) {
+          end++;
+        }
+        out.append("{\"\\u0001\":\"").append(body, i, end).append("\"}");
+        i = end;
+      } else {
+        out.append(c);
+        i++;
+      }
+    }
+    return out.toString();
+  }
+
+  /** The index after the closing quote of the string that starts at {@code start}. */
+  private static int stringEnd(String body, int start) {
+    for (int i = start + 1; i < body.length(); i++) {
+      char c = body.charAt(i);
+      if (c == '\\') {
+        i++;
+      } else if (c == '"') {
+        return i + 1;
+      }
+    }
+    return body.length();
+  }
+
+  private static boolean isDigit(char c) {
+    return c >= '0' && c <= '9';
+  }
+
+  private static boolean isNumberChar(char c) {
+    return isDigit(c) || c == '-' || c == '+' || c == '.' || c == 'e' || c == 'E';
+  }
+
   /** The value of a whole body, or {@link #NONE} when it is not one JSON value. */
   static Object parseOrNone(String body) {
     Json reader = new Json(body);

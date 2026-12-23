@@ -155,3 +155,17 @@ def test_a_decision_file_that_differs_or_is_extra_stops_the_split(tmp_path: Path
     assert f"spec/decisions/{name}" in str(stop.value)
     assert (tmp_path / "spec/decisions" / name).read_text() == "edited\n"
     assert (tmp_path / "spec/DECISIONS.md").read_text() == DECISIONS
+
+
+def test_a_line_a_union_merge_left_twice_is_kept_once(tmp_path: Path) -> None:
+    make(tmp_path)
+    main(tmp_path)
+    lists = ("packages/ts/src/index.ts", "packages/ruby/lib/brasil_interface.rb", "packages/python/pyproject.toml")
+    for rel in lists:
+        lines = (tmp_path / rel).read_text().splitlines()
+        i = next(i for i, x in enumerate(lines) if "cpf" in x)
+        (tmp_path / rel).write_text("\n".join([*lines[: i + 1], *lines[i:]]) + "\n")
+    main(tmp_path)
+    out = tree(tmp_path)
+    for rel in lists:
+        assert sum("cpf" in x for x in out[rel].splitlines()) == 1

@@ -6,6 +6,8 @@ defmodule BrasilInterface.Apis.DefaultHostTest do
 
   alias BrasilInterface.Apis.Error
   alias BrasilInterface.BcbSgs
+  alias BrasilInterface.BrasilApi
+  alias BrasilInterface.Cep
   alias BrasilInterface.Ibge
 
   setup do
@@ -46,6 +48,33 @@ defmodule BrasilInterface.Apis.DefaultHostTest do
     hosts = connected_hosts()
     unique = Enum.uniq(hosts)
     assert Enum.sort(unique) == ["api.bcb.gov.br", "servicodados.ibge.gov.br"]
+  end
+
+  test "without options, the BrasilAPI and CEP calls go to their public hosts and to no other" do
+    calls = [
+      fn -> BrasilApi.banks() end,
+      fn -> BrasilApi.fipe() end,
+      fn -> BrasilApi.pix_participants() end,
+      fn -> BrasilApi.rates() end,
+      fn -> bang(&BrasilApi.banks!/0) end,
+      fn -> bang(&BrasilApi.fipe!/0) end,
+      fn -> bang(&BrasilApi.pix_participants!/0) end,
+      fn -> bang(&BrasilApi.rates!/0) end,
+      fn -> BrasilApi.cnpj("00000000000191") end,
+      fn -> BrasilApi.ddd("11") end,
+      fn -> Cep.get_address_info("01001000") end,
+      fn -> Cep.get_address_info("01001000", provider: :brasilApi) end,
+      fn -> Cep.get_info_by_address("SP", "São Paulo", "Paulista") end
+    ]
+
+    results =
+      calls
+      |> Task.async_stream(fn call -> call.() end, max_concurrency: 8, timeout: :infinity)
+      |> Enum.map(fn {:ok, result} -> result end)
+
+    assert Enum.all?(results, &match?({:error, %Error{kind: :network}}, &1))
+    unique = Enum.uniq(connected_hosts())
+    assert Enum.sort(unique) == ["brasilapi.com.br", "viacep.com.br"]
   end
 
   # A raising twin gives its error as a value, so the calls can run side by side.

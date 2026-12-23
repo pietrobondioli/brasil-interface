@@ -28,6 +28,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "reference"))  # -I lea
 
 import bcbsgs
 import boleto
+import brasilapi
+import cep
 import currency
 import date
 import ibge
@@ -267,7 +269,7 @@ def check(
     if s is None:
         return "", "shape"
     for c in contract.get("constraints", []):
-        if full and "".join(s[p - 1] for p in c["positions"]) not in c["in"]:
+        if (full or c.get("parseAndFormat")) and "".join(s[p - 1] for p in c["positions"]) not in c["in"]:
             return s, "shape"
     if full and norm.get("rejectAllSame") and len(set(s)) == 1:  # C-SIG-6: a shape error, not a check-digit one
         return s, "shape"
@@ -375,6 +377,13 @@ def normalised(
     if fn["kind"] == "parse" and "lengths" not in fn:
         s, bad = check(c, args[0], "permissive", full=False, call=call)
         return {"error": {"kind": "invalid_input"}} if bad else {"returns": s}
+    if (
+        fn["kind"] == "format"
+        and "lengths" not in fn
+        and any(k.get("parseAndFormat") for k in c.get("constraints", []))
+    ):
+        s, bad = check(c, args[0], "permissive", full=False, call=call)
+        return {"error": {"kind": "invalid_input"}} if bad else {"returns": s}
     if fn["kind"] == "format" and c["normalisation"].get("mask"):
         s, bad = check(c, args[0], "permissive", full=False, call=call)
         if bad:
@@ -424,6 +433,8 @@ def generic(
 TYPES: dict[str, type] = {"bool": bool, "int": int, "string": str}
 NETWORK: dict[str, Callable[[dict[str, Any], dict[str, Any], network.Http], object]] = {
     "bcbSgs": bcbsgs.answer,
+    "brasilApi": brasilapi.answer,
+    "cep": cep.answer,
     "ibge": ibge.answer,
 }
 

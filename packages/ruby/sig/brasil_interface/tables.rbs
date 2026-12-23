@@ -10,5 +10,7 @@ module BrasilInterface
     CFOP_CFOP: Array[[String, String, String, String]]
     CEST_CEST: Array[[String, String, String, String?, String]]
     CEST_SEGMENTS: Array[[String, String]]
+    STATE_STATES: Array[[String, String, String, String, String?, String]]
+    STATE_REGIONS: Hash[String, String]
   end
 end

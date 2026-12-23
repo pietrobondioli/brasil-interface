@@ -108,6 +108,23 @@ void main() {
     }
   });
 
+  test('an enum option outside its choices is invalid_argument naming it', () {
+    expect(
+      respond(
+        '{"fn": "licensePlate.generate", "options": {"plateFormat": "nope"}}',
+      ),
+      {
+        'error': {
+          'kind': 'invalid_argument',
+          'function': 'licensePlate.generate',
+          'message': isNotEmpty,
+          'rule': 'licensePlate.R13',
+          'field': 'plateFormat',
+        },
+      },
+    );
+  });
+
   test('null means absent for an option whose type is nullable', () {
     expect(
       respond(
@@ -124,17 +141,37 @@ void main() {
         '{"fn": "voterId.isValid", "args": ["102345670388"], '
         '"options": {"mode": "STRICT"}}',
       ),
-      {'crash': isA<String>()},
+      {
+        'error': {
+          'kind': 'invalid_argument',
+          'function': 'voterId.isValid',
+          'message': isNotEmpty,
+          'rule': 'voterId.R7',
+          'field': 'mode',
+        },
+      },
     );
   });
 
-  test('reports an unknown function and any other failure as a crash', () {
+  test('reports an unknown function and a bad JSON line as a crash', () {
     expect(respond('{"fn": "nope.fn"}'), {
       'crash': 'unknown function: nope.fn',
     });
     expect(respond('not json'), {'crash': contains('FormatException')});
-    expect(respond('{"fn": "cpf.isValid", "args": [1]}'), {
-      'crash': isA<String>(),
-    });
   });
+
+  test(
+    'a text argument that is not a string is invalid_input, not a crash',
+    () {
+      expect(respond('{"fn": "cpf.isValid", "args": [1]}'), {
+        'error': {
+          'kind': 'invalid_input',
+          'function': 'cpf.isValid',
+          'message': isNotEmpty,
+          'rule': 'C-NORM-1',
+          'field': 'value',
+        },
+      });
+    },
+  );
 }

@@ -156,8 +156,8 @@ func networkCases(t *testing.T, root string) []replayCase {
 	return out
 }
 
-// casesIn is every case of every apis JSON file of one directory under root. A file names its package; the apis
-// package is the network domains (bcbSgs, ibge).
+// casesIn is every case of every apis JSON file of one directory under root. A file names its package; a
+// split domain has a file of each package (DEC-3).
 func casesIn(t *testing.T, root, dir string) []replayCase {
 	t.Helper()
 	fsys := os.DirFS(filepath.Join(root, dir))

@@ -30,6 +30,30 @@ defmodule BrasilInterface.Normalise do
   @spec collapse(String.t()) :: String.t()
   def collapse(s), do: Regex.replace(~r/[#{@white_space}]+/u, trim(s), " ")
 
+  # The accented letters that fold, by base letter (C-NORM-10).
+  @accents %{
+    "a" => "áàâãäÁÀÂÃÄ",
+    "c" => "çÇ",
+    "e" => "éêÉÊ",
+    "i" => "íÍ",
+    "o" => "óôõÓÔÕ",
+    "u" => "úüÚÜ"
+  }
+  @base for {base, letters} <- @accents,
+            <<c::utf8 <- letters>>,
+            into: %{},
+            do: {<<c::utf8>>, base}
+
+  @doc "The form two names are compared in: one space between words, no accents, ASCII lower case (C-NORM-10)."
+  @spec fold(String.t()) :: String.t()
+  def fold(name) do
+    name
+    |> collapse()
+    |> String.replace(~r/[A-Z]/, &String.downcase/1)
+    |> String.to_charlist()
+    |> Enum.map_join(&Map.get(@base, <<&1::utf8>>, <<&1::utf8>>))
+  end
+
   @doc "The trimmed text, or nil when it is not text or is over 256 code points (C-NORM-1, C-NORM-8)."
   @spec bounded(term()) :: String.t() | nil
   def bounded(value) when is_binary(value) do
@@ -39,6 +63,11 @@ defmodule BrasilInterface.Normalise do
   end
 
   def bounded(_value), do: nil
+
+  @doc "The trimmed text with no cap, or nil when it is not text. For region and UF, which are not identifiers (C-NORM-8)."
+  @spec trimmed(term()) :: String.t() | nil
+  def trimmed(value) when is_binary(value), do: trim(value)
+  def trimmed(_value), do: nil
 
   @doc """
   Return `{:ok, canonical}` or `{:error, %Error{kind: :invalid_input}}` for `value`.

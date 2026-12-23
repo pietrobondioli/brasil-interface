@@ -7,6 +7,7 @@ use std::sync::LazyLock;
 mod bank;
 mod bcb_sgs;
 mod boleto;
+mod brasil_api;
 mod caepf;
 mod cei;
 mod cep;
@@ -18,24 +19,30 @@ mod cno;
 mod cnpj;
 mod cns;
 mod cpf;
+mod credit_card;
 mod csosn;
 mod cst;
 mod currency;
 mod date;
 mod email;
+mod gtin;
 mod iban;
 mod ibge;
 mod ie;
+mod isbn;
 mod legal_process;
 mod license_plate;
 mod municipality;
 mod nfe_key;
 mod nfse_key;
+mod passport;
 mod phone;
 mod pis;
 mod pix_code;
 mod renavam;
 mod rg;
+mod state;
+mod vin;
 mod voter_id;
 
 /// What an argument or an option takes.
@@ -109,6 +116,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     bank::DOMAINS,
     bcb_sgs::DOMAINS,
     boleto::DOMAINS,
+    brasil_api::DOMAINS,
     caepf::DOMAINS,
     cei::DOMAINS,
     cep::DOMAINS,
@@ -120,24 +128,30 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     cnpj::DOMAINS,
     cns::DOMAINS,
     cpf::DOMAINS,
+    credit_card::DOMAINS,
     csosn::DOMAINS,
     cst::DOMAINS,
     currency::DOMAINS,
     date::DOMAINS,
     email::DOMAINS,
+    gtin::DOMAINS,
     iban::DOMAINS,
     ibge::DOMAINS,
     ie::DOMAINS,
+    isbn::DOMAINS,
     legal_process::DOMAINS,
     license_plate::DOMAINS,
     municipality::DOMAINS,
     nfe_key::DOMAINS,
     nfse_key::DOMAINS,
+    passport::DOMAINS,
     phone::DOMAINS,
     pis::DOMAINS,
     pix_code::DOMAINS,
     renavam::DOMAINS,
     rg::DOMAINS,
+    state::DOMAINS,
+    vin::DOMAINS,
     voter_id::DOMAINS,
 ];
 
@@ -145,6 +159,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     bank::COMMANDS,
     bcb_sgs::COMMANDS,
     boleto::COMMANDS,
+    brasil_api::COMMANDS,
     caepf::COMMANDS,
     cei::COMMANDS,
     cep::COMMANDS,
@@ -156,24 +171,30 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     cnpj::COMMANDS,
     cns::COMMANDS,
     cpf::COMMANDS,
+    credit_card::COMMANDS,
     csosn::COMMANDS,
     cst::COMMANDS,
     currency::COMMANDS,
     date::COMMANDS,
     email::COMMANDS,
+    gtin::COMMANDS,
     iban::COMMANDS,
     ibge::COMMANDS,
     ie::COMMANDS,
+    isbn::COMMANDS,
     legal_process::COMMANDS,
     license_plate::COMMANDS,
     municipality::COMMANDS,
     nfe_key::COMMANDS,
     nfse_key::COMMANDS,
+    passport::COMMANDS,
     phone::COMMANDS,
     pis::COMMANDS,
     pix_code::COMMANDS,
     renavam::COMMANDS,
     rg::COMMANDS,
+    state::COMMANDS,
+    vin::COMMANDS,
     voter_id::COMMANDS,
 ];
 
@@ -181,6 +202,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     bank::MCP_MEMBERS,
     bcb_sgs::MCP_MEMBERS,
     boleto::MCP_MEMBERS,
+    brasil_api::MCP_MEMBERS,
     caepf::MCP_MEMBERS,
     cei::MCP_MEMBERS,
     cep::MCP_MEMBERS,
@@ -192,31 +214,37 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     cnpj::MCP_MEMBERS,
     cns::MCP_MEMBERS,
     cpf::MCP_MEMBERS,
+    credit_card::MCP_MEMBERS,
     csosn::MCP_MEMBERS,
     cst::MCP_MEMBERS,
     currency::MCP_MEMBERS,
     date::MCP_MEMBERS,
     email::MCP_MEMBERS,
+    gtin::MCP_MEMBERS,
     iban::MCP_MEMBERS,
     ibge::MCP_MEMBERS,
     ie::MCP_MEMBERS,
+    isbn::MCP_MEMBERS,
     legal_process::MCP_MEMBERS,
     license_plate::MCP_MEMBERS,
     municipality::MCP_MEMBERS,
     nfe_key::MCP_MEMBERS,
     nfse_key::MCP_MEMBERS,
+    passport::MCP_MEMBERS,
     phone::MCP_MEMBERS,
     pis::MCP_MEMBERS,
     pix_code::MCP_MEMBERS,
     renavam::MCP_MEMBERS,
     rg::MCP_MEMBERS,
+    state::MCP_MEMBERS,
+    vin::MCP_MEMBERS,
     voter_id::MCP_MEMBERS,
 ];
 
 const MCP_HEADERS: &[McpHeader] = &[
     McpHeader {
         name: "validate",
-        intro: "Checks whether a Brazilian document number is valid, check digits included, or whether a date is a holiday. A bad value gives false, not an error.",
+        intro: "Checks whether a value is valid, such as a Brazilian document number, a GTIN or an ISBN, check digits included, or whether a date is a holiday. A bad value gives false, not an error.",
         idempotent: true,
         open_world: false,
     },
@@ -320,6 +348,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "bank" => bank::call(op, request),
         "bcbSgs" => bcb_sgs::call(op, request),
         "boleto" => boleto::call(op, request),
+        "brasilApi" => brasil_api::call(op, request),
         "caepf" => caepf::call(op, request),
         "cei" => cei::call(op, request),
         "cep" => cep::call(op, request),
@@ -331,24 +360,30 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "cnpj" => cnpj::call(op, request),
         "cns" => cns::call(op, request),
         "cpf" => cpf::call(op, request),
+        "creditCard" => credit_card::call(op, request),
         "csosn" => csosn::call(op, request),
         "cst" => cst::call(op, request),
         "currency" => currency::call(op, request),
         "date" => date::call(op, request),
         "email" => email::call(op, request),
+        "gtin" => gtin::call(op, request),
         "iban" => iban::call(op, request),
         "ibge" => ibge::call(op, request),
         "ie" => ie::call(op, request),
+        "isbn" => isbn::call(op, request),
         "legalProcess" => legal_process::call(op, request),
         "licensePlate" => license_plate::call(op, request),
         "municipality" => municipality::call(op, request),
         "nfeKey" => nfe_key::call(op, request),
         "nfseKey" => nfse_key::call(op, request),
+        "passport" => passport::call(op, request),
         "phone" => phone::call(op, request),
         "pis" => pis::call(op, request),
         "pixCode" => pix_code::call(op, request),
         "renavam" => renavam::call(op, request),
         "rg" => rg::call(op, request),
+        "state" => state::call(op, request),
+        "vin" => vin::call(op, request),
         "voterId" => voter_id::call(op, request),
         _ => Err(request.unknown()),
     }

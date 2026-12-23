@@ -9,6 +9,7 @@ The output must pass `biome format`, so a line over 100 columns is broken the wa
 """
 
 import json
+import re
 
 from tools.codegen import model, names
 
@@ -49,9 +50,17 @@ def ns(d: model.Domain) -> str:
     return names.camel(d.id)
 
 
+CLIENT_KEYS = {"baseUrl", "timeout", "userAgent"}
+
+
 def options_type(d: model.Domain, f: model.Function) -> str:
-    """Return the TypeScript type of a function's options. All clients share one (C-NET-5)."""
-    if d.package == "apis":
+    """Return the TypeScript type of a function's options.
+
+    The clients share ClientOptions. A client call with an option of its own has its own type,
+    which extends it (C-NET-5).
+    """
+    own = {o.name for o in f.options} - CLIENT_KEYS
+    if d.package == "apis" and not own:
         return "ClientOptions"
     return f"{ns(d)}.{names.pascal(f.op)}Options"
 
@@ -165,13 +174,18 @@ def pin_file(d: model.Domain) -> str:
     return "\n".join([f"// {model.HEADER}", *domain_imports([d], "../.."), "", *body, ""])
 
 
+def object_key(k: str) -> str:
+    """Return an object key the way Biome quotes it: bare when it is an identifier, else quoted."""
+    return k if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", k) else json.dumps(k)
+
+
 def key_table(name: str, table: model.KeyTable) -> list[str]:
     """Return a table read by key, as an object, and the type of its keys."""
     kind = "readonly string[]" if any(isinstance(v, list) for v in table.values.values()) else "string"
     return [
         f"// {table.rule}",
         f"export const {name} = {{",
-        *(f"  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}," for k, v in table.values.items()),
+        *(f"  {object_key(k)}: {json.dumps(v, ensure_ascii=False)}," for k, v in table.values.items()),
         f"}} as const satisfies Readonly<Record<string, {kind}>>;",
         f"export type {names.pascal(name)}Key = keyof typeof {name};",
         "",

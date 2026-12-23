@@ -1,6 +1,6 @@
 # @brasil-interface/apis
 
-Clients for public Brazilian APIs. Today: Banco Central time series (`bcbSgs`) and IBGE localities and CNAE (`ibge`).
+Clients for public Brazilian APIs. Today: Banco Central time series (`bcbSgs`) IBGE localities and CNAE (`ibge`), BrasilAPI (`brasilApi`) and the CEP address search on ViaCEP (`cep`).
 
 ```ts
 import { bcbSgs, ibge } from "@brasil-interface/apis";

@@ -49,3 +49,14 @@ def bad_argument(fn: str, field: str, rule: str, message: str) -> BrasilInterfac
         rule=rule,
         field=field,
     )
+
+
+def bad_input(fn: str, field: str, rule: str, message: str) -> BrasilInterfaceApiError:
+    """Return the invalid_input error for a value the service would refuse, found up front."""
+    return BrasilInterfaceApiError(
+        ApiErrorKind.INVALID_INPUT,
+        fn,
+        f"{fn}: {message}",
+        rule=rule,
+        field=field,
+    )

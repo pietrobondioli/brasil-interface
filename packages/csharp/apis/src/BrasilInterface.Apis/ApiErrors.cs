@@ -63,6 +63,10 @@ public sealed class BrasilInterfaceApiException : Exception
     internal static BrasilInterfaceApiException BadArgument(string function, string field, string rule, string message) =>
         new(ApiErrorKind.InvalidArgument, function, rule, $"{function}: {message}", field: field);
 
+    /// <summary>The error for a value the service would refuse, found before any request (cep.R9, cep.R13). The field and the rule are always named (C-ERR-3).</summary>
+    internal static BrasilInterfaceApiException BadInput(string function, string field, string rule, string message) =>
+        new(ApiErrorKind.InvalidInput, function, rule, $"{function}: {message}", field: field);
+
     /// <summary>The kind of the error.</summary>
     public ApiErrorKind Kind { get; }
 

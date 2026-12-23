@@ -1,7 +1,7 @@
-"""MCP side of the Rust CLI backend.
+"""MCP side of the Rust CLI backend, and the struct declarations of its index.
 
-The tool intros and annotations, the JSON schemas of each function's input and output, and the Rust that
-assembles the tools from their members at first use.
+The tool intros and annotations, the JSON schemas of each function's input and output, the Rust that
+assembles the tools from their members at first use, and the structs every area's tables fill.
 """
 
 from tools.codegen import names
@@ -9,8 +9,8 @@ from tools.codegen.model import Domain, Function, Option, inner, record_name
 
 # Intro of each grouped MCP tool. The function lines are added from the spec.
 MCP_INTRO = {
-    "validate": "Checks whether a Brazilian document number is valid, check digits included, or whether a date is "
-    "a holiday. A bad value gives false, not an error.",
+    "validate": "Checks whether a value is valid, such as a Brazilian document number, a GTIN or an ISBN, check digits "
+    "included, or whether a date is a holiday. A bad value gives false, not an error.",
     "format": "Formats a value the way it is displayed. Checks the shape only, not the check digits.",
     "parse": "Gives the canonical form of a value. Checks the shape only, not the check digits.",
     "generate": "Generates a random valid value. Test data only: never use the output as a real person's "
@@ -146,3 +146,76 @@ fn mcp_tool(header: &McpHeader) -> McpTool {
     }
 }
 """
+
+
+def struct_lines() -> list[str]:
+    """Return the struct declarations of the index generated.rs."""
+    return [
+        "/// What an argument or an option takes.",
+        "#[derive(Clone, Copy, PartialEq, Eq)]",
+        "pub enum Kind {",
+        "    Text,",
+        "    Int,",
+        "    Record,",
+        "    Flag,",
+        "    Unset,",
+        "}",
+        "",
+        "/// One option of a command. `json` is the spec name (C-NAME-5). `choices` is empty when any value goes.",
+        "pub struct OptionSpec {",
+        "    pub cli: &'static str,",
+        "    pub json: &'static str,",
+        "    pub kind: Kind,",
+        "    pub choices: &'static [&'static str],",
+        "    pub default: &'static str,",
+        "}",
+        "",
+        "/// One domain: its CLI group name and the summary its help shows.",
+        "pub struct DomainSpec {",
+        "    pub cli_domain: &'static str,",
+        "    pub summary: &'static str,",
+        "}",
+        "",
+        "/// One function, as a CLI command and as a member of an MCP tool.",
+        "pub struct CommandSpec {",
+        "    pub id: &'static str,",
+        "    pub domain: &'static str,",
+        "    pub op: &'static str,",
+        "    pub cli_domain: &'static str,",
+        "    pub cli_op: &'static str,",
+        "    pub params: &'static [(&'static str, Kind)],",
+        "    pub summary: &'static str,",
+        "    pub help: &'static str,",
+        "    pub mcp_tool: &'static str,",
+        "    pub options: &'static [OptionSpec],",
+        "}",
+        "",
+        "/// An MCP tool, its description, annotations and JSON schemas.",
+        "/// An MCP tool's name, intro and annotations. Its functions come from the areas (`MCP_MEMBERS`).",
+        "pub struct McpHeader {",
+        "    pub name: &'static str,",
+        "    pub intro: &'static str,",
+        "    pub idempotent: bool,",
+        "    pub open_world: bool,",
+        "}",
+        "",
+        "/// One function's part of an MCP tool: its line of the description and its schemas, as JSON text.",
+        "pub struct McpMember {",
+        "    pub tool: &'static str,",
+        "    pub line: &'static str,",
+        "    pub input: &'static str,",
+        "    pub output: &'static str,",
+        "    pub object: bool,",
+        "}",
+        "",
+        "/// An MCP tool, its description, annotations and JSON schemas.",
+        "pub struct McpTool {",
+        "    pub name: &'static str,",
+        "    pub description: String,",
+        "    pub idempotent: bool,",
+        "    pub open_world: bool,",
+        "    pub input_schema: String,",
+        "    pub output_schema: String,",
+        "}",
+        "",
+    ]

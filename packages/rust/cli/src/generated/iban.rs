@@ -94,28 +94,36 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = iban::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = iban::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = iban::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "getInfo" => {
-            let value = request.text(0)?;
-            let result = iban::get_info(value)?;
-            Ok(iban_iban_info(&result))
-        }
+        "isValid" => call_iban_is_valid(request),
+        "format" => call_iban_format(request),
+        "parse" => call_iban_parse(request),
+        "getInfo" => call_iban_get_info(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_iban_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = iban::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_iban_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = iban::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_iban_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = iban::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_iban_get_info(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = iban::get_info(value)?;
+    Ok(iban_iban_info(&result))
 }
 
 fn iban_iban_info(item: &iban::IbanInfo) -> Value {

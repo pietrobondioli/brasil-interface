@@ -15,7 +15,14 @@ from typing import cast
 
 from tools.codegen import names
 from tools.codegen.langs import rust
-from tools.codegen.langs._rust_cli_mcp import MCP_ANNOTATIONS, MCP_ASSEMBLY, MCP_INTRO, json_schema, mcp_input_variant
+from tools.codegen.langs._rust_cli_mcp import (
+    MCP_ANNOTATIONS,
+    MCP_ASSEMBLY,
+    MCP_INTRO,
+    json_schema,
+    mcp_input_variant,
+    struct_lines,
+)
 from tools.codegen.model import (
     HEADER,
     ROOT,
@@ -152,7 +159,10 @@ def json_of(t: str, expr: str, m: str) -> str:
     name = record_name(t)
     if name is not None:
         return f"{m}_{names.snake(name)}(&{expr})"
-    for wrapper, form in (("list", "{0}.iter().map({1}).collect::<Value>()"), ("optional", "{0}.as_ref().map({1}).into()")):
+    for wrapper, form in (
+        ("list", "array({0}.iter().map({1}))"),
+        ("optional", "{0}.as_ref().map({1}).into()"),
+    ):
         item = inner(t, wrapper)
         name = record_name(item) if item is not None else None
         if name is not None:
@@ -165,57 +175,100 @@ def argument(d: Domain, f: Function, i: int) -> str:
     t, var = f.params[i]["type"], names.snake(f.params[i]["name"])
     name = record_name(t)
     if name is not None:
-        return f"let {var} = &{rust.module_of(d)}_{names.snake(name)}(&request.record({i})?)?;"
+        return f"let {var} = &{ident(d)}_{names.snake(name)}(&request.record({i})?)?;"
     return f"let {var} = request.{'int' if t == 'int' else 'text'}({i})?;"
 
 
-def arm_lines(d: Domain, f: Function) -> list[str]:
-    """Return one match arm of a domain dispatch fn: one short statement per step, so rustfmt never wraps one."""
-    m = rust.module_of(d)
+def ident(d: Domain) -> str:
+    """Return a domain's module name as an identifier. The apis half of a split domain (DEC-3) has its own."""
+    return f"{rust.module_of(d)}_apis" if d.split == "apis" else rust.module_of(d)
+
+
+def by_id(domains: list[Domain]) -> list[list[Domain]]:
+    """Return the domains grouped by id: a split domain has one half per package, and one dispatch serves both."""
+    groups: dict[str, list[Domain]] = {}
+    for d in domains:
+        groups.setdefault(d.id, []).append(d)
+    return list(groups.values())
+
+
+def call_fn(d: Domain, f: Function) -> str:
+    """Return the name of the fn that runs one function of a domain."""
+    return f"call_{ident(d)}_{names.snake(f.op)}"
+
+
+def fallible(f: Function) -> bool:
+    """Return whether the fn that runs a function reads its request or can fail."""
+    return bool(f.params or f.options or f.can_fail)
+
+
+def arm_call(d: Domain, f: Function) -> str:
+    """Return the expression of a domain's match arm that runs one function."""
+    return f"{call_fn(d, f)}(request)" if fallible(f) else f"Ok({call_fn(d, f)}())"
+
+
+def op_fn_lines(d: Domain, f: Function) -> list[str]:
+    """Return the fn that runs one function: one short statement per step, so rustfmt never wraps one."""
+    m = rust.path_of(d)
     args = [names.snake(p["name"]) for p in f.params]
     body = [argument(d, f, i) for i in range(len(args))]
     target = f"{m}::{names.snake(f.op)}"
     if f.options:
         fields = [names.snake(o.name) for o in f.options]
         body += [line for o in f.options for line in option_value(m, f, o)]
-        body += rust.fit(f"let options = {rust.options_type(d, f)} {{", fields, "};", STRUCT_WIDTH, " ")
+        body += rust.fit(f"let options = {rust.options_type(d, f, m)} {{", fields, "};", STRUCT_WIDTH, " ")
         target += "_with"
         args.append("options")
     body.append(f"let result = {target}({', '.join(args)}){'?' if f.can_fail else ''};")
-    body.append(f"Ok({json_of(f.returns, 'result', m)})")
-    return [f'        "{f.op}" => {{', *["            " + line for line in body], "        }"]
+    value = json_of(f.returns, "result", ident(d))
+    if fallible(f):
+        return [
+            f"fn {call_fn(d, f)}(request: &Request) -> Result<Value, Failure> {{",
+            *["    " + line for line in [*body, f"Ok({value})"]],
+            "}",
+            "",
+        ]
+    # Nothing here can fail, so the fn does not return a Result (clippy's unnecessary_wraps).
+    return [f"fn {call_fn(d, f)}() -> Value {{", *["    " + line for line in [*body, value]], "}", ""]
 
 
-def domain_lines(d: Domain) -> list[str]:
-    """Return the call fn of one area: one arm per function."""
+def domain_lines(halves: list[Domain]) -> list[str]:
+    """Return the call fn of one area (a domain id): one arm per function of each half, then one fn per function.
+
+    The arms are split from the fns so clippy's too_many_lines stays quiet.
+    """
     out = [
         "pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {",
         "    match op {",
+        *(f'        "{f.op}" => {arm_call(d, f)},' for d in halves for f in d.functions),
+        "        _ => Err(request.unknown()),",
+        "    }",
+        "}",
+        "",
     ]
-    for f in d.functions:
-        out += arm_lines(d, f)
-    return [*out, "        _ => Err(request.unknown()),", "    }", "}", ""]
+    for d in halves:
+        for f in d.functions:
+            out += op_fn_lines(d, f)
+    return out
 
 
 def to_json_fn(d: Domain, record: str) -> list[str]:
     """Return the fn that writes a returned record as JSON, with the spec's field names (C-NAME-5)."""
-    m = rust.module_of(d)
-    out = [f"fn {m}_{names.snake(record)}(item: &{m}::{record}) -> Value {{", "    json!({"]
+    out = [f"fn {ident(d)}_{names.snake(record)}(item: &{rust.path_of(d)}::{record}) -> Value {{", "    json!({"]
     for name, t in d.types[record].items():
         field = f"item.{rust.field(name)}"
-        value = json_of(t, field, m)
+        value = json_of(t, field, ident(d))
         out.append(f'        "{name}": {field if value.startswith("Value::from") else value},')
     return [*out, "    })", "}", ""]
 
 
 def from_json_fn(d: Domain, record: str) -> list[str]:
     """Return the fn that reads a record argument. A field the record does not have is refused (C-OPT-1)."""
-    m = rust.module_of(d)
     fields = d.types[record]
     out = [
-        f"fn {m}_{names.snake(record)}(fields: &Fields) -> Result<{m}::{record}, Failure> {{",
+        f"fn {ident(d)}_{names.snake(record)}(fields: &Fields) -> Result<{rust.path_of(d)}::{record}, Failure> {{",
         *("    " + line for line in rust.fit("fields.only(&[", [f'"{n}"' for n in fields], "])?;", ARRAY_WIDTH)),
-        f"    Ok({m}::{record} {{",
+        f"    Ok({rust.path_of(d)}::{record} {{",
     ]
     for name, t in fields.items():
         read = "optional" if inner(t, "optional") is not None else "required"
@@ -231,79 +284,6 @@ def record_lines(d: Domain) -> list[str]:
     for record in records_in(d, [p["type"] for f in d.functions for p in f.params]):
         out += from_json_fn(d, record)
     return out
-
-
-def struct_lines() -> list[str]:
-    """Return the struct declarations of the index generated.rs."""
-    return [
-        "/// What an argument or an option takes.",
-        "#[derive(Clone, Copy, PartialEq, Eq)]",
-        "pub enum Kind {",
-        "    Text,",
-        "    Int,",
-        "    Record,",
-        "    Flag,",
-        "    Unset,",
-        "}",
-        "",
-        "/// One option of a command. `json` is the spec name (C-NAME-5). `choices` is empty when any value goes.",
-        "pub struct OptionSpec {",
-        "    pub cli: &'static str,",
-        "    pub json: &'static str,",
-        "    pub kind: Kind,",
-        "    pub choices: &'static [&'static str],",
-        "    pub default: &'static str,",
-        "}",
-        "",
-        "/// One domain: its CLI group name and the summary its help shows.",
-        "pub struct DomainSpec {",
-        "    pub cli_domain: &'static str,",
-        "    pub summary: &'static str,",
-        "}",
-        "",
-        "/// One function, as a CLI command and as a member of an MCP tool.",
-        "pub struct CommandSpec {",
-        "    pub id: &'static str,",
-        "    pub domain: &'static str,",
-        "    pub op: &'static str,",
-        "    pub cli_domain: &'static str,",
-        "    pub cli_op: &'static str,",
-        "    pub params: &'static [(&'static str, Kind)],",
-        "    pub summary: &'static str,",
-        "    pub help: &'static str,",
-        "    pub mcp_tool: &'static str,",
-        "    pub options: &'static [OptionSpec],",
-        "}",
-        "",
-        "/// An MCP tool, its description, annotations and JSON schemas.",
-        "/// An MCP tool's name, intro and annotations. Its functions come from the areas (`MCP_MEMBERS`).",
-        "pub struct McpHeader {",
-        "    pub name: &'static str,",
-        "    pub intro: &'static str,",
-        "    pub idempotent: bool,",
-        "    pub open_world: bool,",
-        "}",
-        "",
-        "/// One function's part of an MCP tool: its line of the description and its schemas, as JSON text.",
-        "pub struct McpMember {",
-        "    pub tool: &'static str,",
-        "    pub line: &'static str,",
-        "    pub input: &'static str,",
-        "    pub output: &'static str,",
-        "    pub object: bool,",
-        "}",
-        "",
-        "/// An MCP tool, its description, annotations and JSON schemas.",
-        "pub struct McpTool {",
-        "    pub name: &'static str,",
-        "    pub description: String,",
-        "    pub idempotent: bool,",
-        "    pub open_world: bool,",
-        "    pub input_schema: String,",
-        "    pub output_schema: String,",
-        "}",
-        "",
-    ]
 
 
 def table(name: str, ty: str, entries: list[list[str]]) -> list[str]:
@@ -345,10 +325,10 @@ def compact_json(value: dict[str, object]) -> str:
     return rs(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
 
 
-def mcp_members_table(d: Domain, rows: list[Row]) -> list[str]:
+def mcp_members_table(rows: list[Row]) -> list[str]:
     """Return the MCP_MEMBERS rows of one area: each function's description line and its schemas as JSON text."""
     entries: list[list[str]] = []
-    for _, f, _, _, prov in rows:
+    for d, f, _, _, prov in rows:
         args = ", ".join(p["name"] for p in f.params)
         line = f"- {f.id}({args}): {f.summary['en']} Provenance: {prov}."
         output = json_schema(f.returns, d, is_output=True)
@@ -390,7 +370,7 @@ def call_lines(domains: list[Domain]) -> list[str]:
         "    let (domain, op) = request.id.split_once('.').unwrap_or((request.id, \"\"));",
         "    match domain {",
     ]
-    out.extend(f'        "{d.id}" => {rust.module_of(d)}::call(op, request),' for d in domains)
+    out.extend(f'        "{d.id}" => {rust.module_of(d)}::call(op, request),' for d, *_ in by_id(domains))
     return [*out, "        _ => Err(request.unknown()),", "    }", "}", ""]
 
 
@@ -399,37 +379,42 @@ def used(word: str, text: str) -> bool:
     return re.search(rf"\b{word}\b", text) is not None
 
 
-def area_imports(d: Domain, body: str) -> list[str]:
-    """Return the use lines of one area: only the names its body uses, in rustfmt's order."""
-    m = rust.module_of(d)
-    crate_items = [
-        *(["ClientOptions"] if d.package == "apis" and used("ClientOptions", body) else []),
-        *([m] if re.search(rf"\b{m}::", body) else []),
-    ]
+def area_imports(halves: list[Domain], body: str) -> list[str]:
+    """Return the use lines of one area: only the names its body uses, in rustfmt's order.
+
+    The apis half of a split domain (DEC-3) is written with its full path, so only the core half's module is imported.
+    """
     # rustfmt sorts crate:: paths before the other crates.
-    out = rust.use_lines("crate::call", [n for n in ("Failure", "Fields", "Request") if used(n, body)])
+    calls = [n for n in ("Failure", "Fields", "Request") if used(n, body)] + (["array"] if "array(" in body else [])
+    out = rust.use_lines("crate::call", calls)
     generated = ("CommandSpec", "DomainSpec", "Kind", "McpMember", "OptionSpec")
     out += rust.use_lines("crate::generated", [n for n in generated if used(n, body)])
-    out += rust.use_lines(rust.CRATES[d.package], crate_items) if crate_items else []
+    for d in sorted(halves, key=lambda h: rust.CRATES[h.package]):
+        m = rust.module_of(d)
+        crate_items = [
+            *(["ClientOptions"] if d.package == "apis" and re.search(r"(?<!::)\bClientOptions\b", body) else []),
+            *([m] if d.split != "apis" and re.search(rf"(?<!::)\b{m}::", body) else []),
+        ]
+        out += rust.use_lines(rust.CRATES[d.package], crate_items) if crate_items else []
     out += rust.use_lines("serde_json", ["Value", *(["json"] if "json!" in body else [])])
     return out
 
 
-def area_file(d: Domain, rows: list[Row]) -> str:
-    """Return the generated file of one area: its tables, its dispatch and its adapters."""
+def area_file(halves: list[Domain], rows: list[Row]) -> str:
+    """Return the generated file of one area (a domain id, both halves of a split one): tables, dispatch, adapters."""
     body = (
         "\n".join(
             [
-                *domains_table([d]),
+                *domains_table(halves[:1]),
                 *commands_table(rows),
-                *mcp_members_table(d, rows),
-                *domain_lines(d),
-                *record_lines(d),
+                *mcp_members_table(rows),
+                *domain_lines(halves),
+                *(line for d in halves for line in record_lines(d)),
             ]
         ).rstrip("\n")
         + "\n"
     )
-    return "\n".join([f"// {HEADER}", "", *area_imports(d, body), "", body])
+    return "\n".join([f"// {HEADER}", "", *area_imports(halves, body), "", body])
 
 
 def index_file(domains: list[Domain]) -> str:
@@ -441,12 +426,13 @@ def index_file(domains: list[Domain]) -> str:
         "use serde_json::Value;",
         "use std::sync::LazyLock;",
         "",
-        *(f"mod {rust.module_of(d)};" for d in domains),
+        *(f"mod {rust.module_of(d)};" for d, *_ in by_id(domains)),
         "",
         *struct_lines(),
     ]
     for name, ty in (("DOMAINS", "DomainSpec"), ("COMMANDS", "CommandSpec"), ("MCP_MEMBERS", "McpMember")):
-        out += [f"pub const {name}: &[&[{ty}]] = &[", *(f"    {rust.module_of(d)}::{name}," for d in domains), "];", ""]
+        areas = [f"    {rust.module_of(d)}::{name}," for d, *_ in by_id(domains)]
+        out += [f"pub const {name}: &[&[{ty}]] = &[", *areas, "];", ""]
     out += [*mcp_headers_lines(), MCP_ASSEMBLY, *call_lines(domains)]
     return "\n".join(out).rstrip("\n") + "\n"
 
@@ -461,5 +447,8 @@ def render(domains: list[Domain]) -> dict[str, str]:
         for d in domains
         for f in d.functions
     ]
-    files = {f"{AREAS}/{rust.module_of(d)}.rs": area_file(d, [r for r in rows if r[0] is d]) for d in domains}
+    files = {
+        f"{AREAS}/{rust.module_of(halves[0])}.rs": area_file(halves, [r for r in rows if r[0] in halves])
+        for halves in by_id(domains)
+    }
     return {OUT: index_file(domains), **files}

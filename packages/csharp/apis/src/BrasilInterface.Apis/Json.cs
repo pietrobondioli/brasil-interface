@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 
 namespace BrasilInterface.Apis;
 
@@ -7,6 +8,7 @@ namespace BrasilInterface.Apis;
 internal sealed class Item
 {
     private const long MaxSafeInteger = 9_007_199_254_740_991;
+    private static readonly Regex ShortDecimal = new(@"\A-?[0-9]+(?:\.[0-9]+)?\z", RegexOptions.CultureInvariant);
     private readonly string _fn;
     private readonly JsonElement _object;
 
@@ -21,7 +23,54 @@ internal sealed class Item
 
     internal string Text(string name) => TextOf(_fn, Field(name));
 
+    /// <summary>A text that is exactly count digits once the characters of drop are removed, or upstream (brasilApi.R4, R12).</summary>
+    internal string Digits(string name, int count, string drop = "")
+    {
+        string text = string.Concat(Text(name).Where(c => !drop.Contains(c, StringComparison.Ordinal)));
+        return text.Length == count && text.All(c => c is >= '0' and <= '9') ? text : throw Mismatch(_fn);
+    }
+
     internal IReadOnlyList<string> Texts(string name) => ArrayOf(_fn, Field(name)).Select(e => TextOf(_fn, e)).ToList();
+
+    /// <summary>The objects of an array field.</summary>
+    internal IEnumerable<Item> Items(string name) => ArrayOf(_fn, Field(name)).Select(e => new Item(_fn, e));
+
+    /// <summary>A text, or null when the reply sends null.</summary>
+    internal string? OptText(string name)
+    {
+        JsonElement value = Field(name);
+        return value.ValueKind == JsonValueKind.Null ? null : TextOf(_fn, value);
+    }
+
+    /// <summary>A whole number, or null when the reply sends null. A number outside the safe integers is upstream.</summary>
+    internal long? OptInt(string name)
+    {
+        JsonElement value = Field(name);
+        if (value.ValueKind == JsonValueKind.Null)
+        {
+            return null;
+        }
+
+        if (value.ValueKind != JsonValueKind.Number || !value.TryGetInt64(out long n) || n is < -MaxSafeInteger or > MaxSafeInteger)
+        {
+            throw Mismatch(_fn);
+        }
+
+        return n;
+    }
+
+    /// <summary>A JSON number in its short decimal form, with no exponent: 13.75 gives "13.75" and 13.0 gives "13" (brasilApi.R18). The digits are the reply's own text. Anything else is upstream.</summary>
+    internal string DecimalText(string name)
+    {
+        JsonElement value = Field(name);
+        string text = value.ValueKind == JsonValueKind.Number ? value.GetRawText() : string.Empty;
+        if (!ShortDecimal.IsMatch(text))
+        {
+            throw Mismatch(_fn);
+        }
+
+        return text.Contains('.', StringComparison.Ordinal) ? text.TrimEnd('0').TrimEnd('.') : text;
+    }
 
     /// <summary>The id, as text. The API writes it as a number or as text.</summary>
     internal string Id()

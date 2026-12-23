@@ -12,8 +12,20 @@ const TWO_LETTERS = /^[A-Za-z]{2}$/u;
 const SEVEN_DIGITS = /^[0-9]{7}$/u;
 
 /** `value` without the C-NORM-2 spaces at its ends, or an empty string when it is not a string. */
-function trimmed(value: unknown): string {
+export function trimmed(value: unknown): string {
   return typeof value === "string" ? value.replace(TRIM, "") : "";
+}
+
+/** C-NORM-8: at most 256 code points, counted before trim. A value that is not a string is left to the caller. */
+export function withinCap(value: unknown): boolean {
+  return typeof value !== "string" || [...value].length <= 256;
+}
+
+const LONE_SURROGATE = /\p{Cs}/u;
+
+/** False when the text holds a lone surrogate, which is not text (C-NORM-1). */
+export function wellFormed(value: string): boolean {
+  return !LONE_SURROGATE.test(value);
 }
 
 /** The canonical UF, or `invalid_argument` (C-NORM-9). */

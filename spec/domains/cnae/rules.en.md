@@ -32,8 +32,8 @@ A record is `{code, description}`: the seven-digit code and the `descricao` text
 
 ## Normalisation
 
-- C-NORM-1, C-NORM-2, C-NORM-4 and C-NORM-7 apply.
-- Separators (C-NORM-3): the hyphen and the slash only in the printed form `NNNN-N/NN`, and spaces at the ends (DEC-123). Spaces at the start and end are removed.
+- C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4 and C-NORM-7 apply.
+- Separators (C-NORM-3): the ASCII space at any position (DEC-11). The hyphen and the slash only in the printed form `NNNN-N/NN` (DEC-123).
 - Canonical form: seven ASCII digits, for example `4929902`.
 - Display mask (`format`): `NNNN-N/NN`, as the book prints it, for example `4929-9/02`.
 
@@ -43,7 +43,7 @@ A record is `{code, description}`: the seven-digit code and the `descricao` text
 |---|---|---|---|---|---|
 | `cnae.R1` | A subclass code has seven digits. All 1,332 records have a seven-digit id, and no id repeats | parse, get, isValid | `ibge-cnae-api`, field `id`; `ibge-cnae-v23-livro`, section 1.6 | official | read |
 | `cnae.R2` | A code is valid when it is one of the 1,332 subclass ids the API served on 2026-12-20 (DEC-124) | get, isValid | `ibge-cnae-api`, field `id` | official | read |
-| `cnae.R3` | `parse` returns the seven digits. It accepts the printed form `NNNN-N/NN` and returns its seven digits. Another mask, such as `NN.NN-N-NN`, is refused (DEC-123) | parse | `ibge-cnae-v23-livro`, section 2.2 (printed form) | official | read |
+| `cnae.R3` | `parse` returns the seven digits. It removes the spaces (C-NORM-3), then accepts seven digits or the printed form `NNNN-N/NN`, returning its seven digits. Another mask, such as `NN.NN-N-NN`, is refused (DEC-123) | parse | `ibge-cnae-v23-livro`, section 2.2 (printed form) | official | read |
 | `cnae.R4` | `get` returns the id and the `descricao` text as served, with case and accents unchanged | get | `ibge-cnae-api`, field `descricao` | convention | n/a |
 | `cnae.R5` | `format` returns `NNNN-N/NN` for seven digits. It does not check the table (C-SIG-2) | format | `ibge-cnae-v23-livro`, sections 1.6 and 2.2 (example `0111-3/01`) | official | read |
 
@@ -52,6 +52,7 @@ A record is `{code, description}`: the seven-digit code and the `descricao` text
 - `""`: `parse` raises `invalid_input`. `isValid` is `false`.
 - `"4929902"`: valid. `get` returns the record with its description (R2).
 - `" 4929902 "`: valid once the spaces are removed.
+- `"49 29902"`: valid, `parse` returns `4929902` (R3).
 - `"4929-9/02"`: `parse` returns `4929902` (R3). `isValid` is `true`.
 - `"49.29-9-02"`: `parse` raises `invalid_input` (R3). `isValid` is `false`. The book does not print this form.
 - `"492990"` (six digits): `parse` raises `invalid_input`; so does `format` (R5).

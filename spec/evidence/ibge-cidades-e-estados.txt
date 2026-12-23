@@ -1,0 +1,30 @@
+Source: IBGE, Cidades e Estados, the Capital field of each UF page. https://www.ibge.gov.br/cidades-e-estados/<uf>.html (ac, al, ap, am, ba, ce, df, es, go, ma, mt, ms, mg, pa, pb, pr, pe, pi, rj, rn, rs, ro, rr, sc, sp, se, to)
+Read 2026-12-22 in the Orca browser, research profile, where the plain requests returned 403. Extract of the text after the 'Capital' label, one row per UF (UF | capital). The 27 values equal the DTB-based table in state.R13.
+
+ac | Rio Branco
+al | Maceió
+ap | Macapá
+am | Manaus
+ba | Salvador
+ce | Fortaleza
+df | Brasília
+es | Vitória
+go | Goiânia
+ma | São Luís
+mt | Cuiabá
+ms | Campo Grande
+mg | Belo Horizonte
+pa | Belém
+pb | João Pessoa
+pr | Curitiba
+pe | Recife
+pi | Teresina
+rj | Rio de Janeiro
+rn | Natal
+rs | Porto Alegre
+ro | Porto Velho
+rr | Boa Vista
+sc | Florianópolis
+sp | São Paulo
+se | Aracaju
+to | Palmas

@@ -14,6 +14,20 @@ import org.junit.jupiter.api.Test;
  */
 class JsonTest {
   @Test
+  void numbersAsTextWrapsEachNumberAndKeepsEveryOtherCharacter() {
+    assertEquals(
+        "[{\"\\u0001\":\"-1.5e+3\"},true,\"a\\\"-1\",{\"\\u0001\":\"0\"}]",
+        Json.numbersAsText("[-1.5e+3,true,\"a\\\"-1\",0]"));
+    assertEquals("{\"\\u0001\":\"1E-3\"}", Json.numbersAsText("1E-3"));
+  }
+
+  @Test
+  void anUnclosedStringIsCopiedWholeInLinearTime() {
+    String unclosed = "\"" + "\\\"".repeat(100_000);
+    assertEquals(unclosed, Json.numbersAsText(unclosed));
+  }
+
+  @Test
   void readsEveryValueKind() {
     Object value =
         Json.parseOrNone(" {\"a\": [1, -1.5e3, 0.25, true, false, {}, []], \"b\": \"x\"} ");

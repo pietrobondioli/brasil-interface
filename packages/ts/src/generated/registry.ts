@@ -12,23 +12,29 @@ import { entries as cno } from "./registry/cno.js";
 import { entries as cnpj } from "./registry/cnpj.js";
 import { entries as cns } from "./registry/cns.js";
 import { entries as cpf } from "./registry/cpf.js";
+import { entries as creditCard } from "./registry/creditCard.js";
 import { entries as csosn } from "./registry/csosn.js";
 import { entries as cst } from "./registry/cst.js";
 import { entries as currency } from "./registry/currency.js";
 import { entries as date } from "./registry/date.js";
 import { entries as email } from "./registry/email.js";
+import { entries as gtin } from "./registry/gtin.js";
 import { entries as iban } from "./registry/iban.js";
 import { entries as ie } from "./registry/ie.js";
+import { entries as isbn } from "./registry/isbn.js";
 import { entries as legalProcess } from "./registry/legalProcess.js";
 import { entries as licensePlate } from "./registry/licensePlate.js";
 import { entries as municipality } from "./registry/municipality.js";
 import { entries as nfeKey } from "./registry/nfeKey.js";
 import { entries as nfseKey } from "./registry/nfseKey.js";
+import { entries as passport } from "./registry/passport.js";
 import { entries as phone } from "./registry/phone.js";
 import { entries as pis } from "./registry/pis.js";
 import { entries as pixCode } from "./registry/pixCode.js";
 import { entries as renavam } from "./registry/renavam.js";
 import { entries as rg } from "./registry/rg.js";
+import { entries as state } from "./registry/state.js";
+import { entries as vin } from "./registry/vin.js";
 import { entries as voterId } from "./registry/voterId.js";
 
 /** One function: the option names it declares (any other key is invalid_argument) and its call. */
@@ -51,22 +57,28 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...cnpj,
   ...cns,
   ...cpf,
+  ...creditCard,
   ...csosn,
   ...cst,
   ...currency,
   ...date,
   ...email,
+  ...gtin,
   ...iban,
   ...ie,
+  ...isbn,
   ...legalProcess,
   ...licensePlate,
   ...municipality,
   ...nfeKey,
   ...nfseKey,
+  ...passport,
   ...phone,
   ...pis,
   ...pixCode,
   ...renavam,
   ...rg,
+  ...state,
+  ...vin,
   ...voterId,
 };

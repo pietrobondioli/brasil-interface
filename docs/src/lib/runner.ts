@@ -29,6 +29,7 @@ import {
   nfeKey,
   nfseKey,
   rg,
+  state,
 } from '@brasil-interface/core';
 
 export interface RunInput {
@@ -84,10 +85,28 @@ export const OFFLINE_DOMAINS = new Set([
   'cest',
   'cst',
   'csosn',
+  'state',
 ]);
+
+/** A playground runner per function id. Each area added after the split has its own file in ./runners. */
+export type AreaRunners = Record<string, (i: RunInput) => unknown>;
+const AREAS = import.meta.glob<{ default: AreaRunners; noInput?: readonly string[] }>('./runners/*.ts', {
+  eager: true,
+});
+const AREA_RUNNERS: AreaRunners = Object.assign({}, ...Object.values(AREAS).map((area) => area.default));
+/** The function ids that take no input, as each area file declares them. */
+export const NO_INPUT = new Set(Object.values(AREAS).flatMap((area) => area.noInput ?? []));
+for (const id of Object.keys(AREA_RUNNERS)) {
+  OFFLINE_DOMAINS.add(id.slice(0, id.indexOf('.')));
+}
+
 
 async function runCore(domain: string, op: string, i: RunInput): Promise<unknown> {
   const key = `${domain}.${op}`;
+  const area = AREA_RUNNERS[key];
+  if (area) {
+    return await area(i);
+  }
   switch (key) {
     case 'cpf.isValid':
       return cpf.isValid(i.value);
@@ -302,6 +321,20 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
       return licensePlate.getFormat(i.value);
     case 'licensePlate.convertToMercosul':
       return licensePlate.convertToMercosul(i.value);
+    case 'state.getByIbgeCode':
+      return state.getByIbgeCode(i.value);
+    case 'state.getNameByCode':
+      return state.getNameByCode(i.value);
+    case 'state.getCodeByName':
+      return state.getCodeByName(i.value);
+    case 'state.getTimezone':
+      return state.getTimezone(i.value);
+    case 'state.list':
+      return state.list();
+    case 'state.listByRegion':
+      return state.listByRegion(i.value);
+    case 'state.getRegions':
+      return state.getRegions();
     default:
       throw new Error(`Unsupported offline operation: ${key}`);
   }

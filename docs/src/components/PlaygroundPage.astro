@@ -12,8 +12,8 @@ const groups = CATEGORY_GROUPS.filter((c) => c.id !== 'apis').map((cat) => ({
   id: cat.id,
   label: cat.label[locale],
   domains: cat.domains
-    .map((id) => catalog.find((d) => d.id === id))
-    .filter((d): d is NonNullable<typeof d> => d !== undefined && d.package === 'core')
+    .map((id) => catalog.find((d) => d.id === id && d.package === 'core'))
+    .filter((d): d is NonNullable<typeof d> => d !== undefined)
     .map((d) => ({
       id: d.id,
       title: domainTitle(d, locale),

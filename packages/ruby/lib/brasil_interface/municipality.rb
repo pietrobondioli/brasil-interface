@@ -9,9 +9,6 @@ module BrasilInterface
     MunicipalityInfo = Data.define(:code, :name, :uf)
 
     CODE = Normalise::Shape.new(rule: "municipality.R1", separators: "", pattern: /\A[0-9]{7}\z/, upper: false)
-    # The accented letters that fold, by base letter (C-NORM-10).
-    ACCENTS = {"a" => "áàâãäÁÀÂÃÄ", "c" => "çÇ", "e" => "éêÉÊ", "i" => "íÍ", "o" => "óôõÓÔÕ", "u" => "úüÚÜ"}.freeze
-    BASE = ACCENTS.flat_map { |base, letters| letters.each_char.map { |c| [c, base] } }.to_h.freeze
 
     module_function
 
@@ -28,17 +25,13 @@ module BrasilInterface
       wanted = Normalise.bounded(name)
       return nil if wanted.nil? || wanted.empty?
 
-      key = fold(wanted)
-      row = Tables::MUNICIPALITY_MUNICIPALITIES.find { |_code, known, row_uf| row_uf == state && fold(known) == key }
+      key = Normalise.fold(wanted)
+      row = Tables::MUNICIPALITY_MUNICIPALITIES.find do |_code, known, row_uf|
+        row_uf == state && Normalise.fold(known) == key
+      end
       row&.first
     end
 
-    # The form two names are compared in: one space between words, no accents, ASCII lower case (R3).
-    def fold(name)
-      Normalise.collapse(name).to_s.tr("A-Z", "a-z").each_char.map { |c| BASE.fetch(c, c) }.join
-    end
-
-    private_class_method :fold
-    private_constant :CODE, :ACCENTS, :BASE
+    private_constant :CODE
   end
 end

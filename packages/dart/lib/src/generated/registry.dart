@@ -13,23 +13,29 @@ import 'package:brasil_interface/src/generated/registry/cno.dart';
 import 'package:brasil_interface/src/generated/registry/cnpj.dart';
 import 'package:brasil_interface/src/generated/registry/cns.dart';
 import 'package:brasil_interface/src/generated/registry/cpf.dart';
+import 'package:brasil_interface/src/generated/registry/credit_card.dart';
 import 'package:brasil_interface/src/generated/registry/csosn.dart';
 import 'package:brasil_interface/src/generated/registry/cst.dart';
 import 'package:brasil_interface/src/generated/registry/currency.dart';
 import 'package:brasil_interface/src/generated/registry/date.dart';
 import 'package:brasil_interface/src/generated/registry/email.dart';
+import 'package:brasil_interface/src/generated/registry/gtin.dart';
 import 'package:brasil_interface/src/generated/registry/iban.dart';
 import 'package:brasil_interface/src/generated/registry/ie.dart';
+import 'package:brasil_interface/src/generated/registry/isbn.dart';
 import 'package:brasil_interface/src/generated/registry/legal_process.dart';
 import 'package:brasil_interface/src/generated/registry/license_plate.dart';
 import 'package:brasil_interface/src/generated/registry/municipality.dart';
 import 'package:brasil_interface/src/generated/registry/nfe_key.dart';
 import 'package:brasil_interface/src/generated/registry/nfse_key.dart';
+import 'package:brasil_interface/src/generated/registry/passport.dart';
 import 'package:brasil_interface/src/generated/registry/phone.dart';
 import 'package:brasil_interface/src/generated/registry/pis.dart';
 import 'package:brasil_interface/src/generated/registry/pix_code.dart';
 import 'package:brasil_interface/src/generated/registry/renavam.dart';
 import 'package:brasil_interface/src/generated/registry/rg.dart';
+import 'package:brasil_interface/src/generated/registry/state.dart';
+import 'package:brasil_interface/src/generated/registry/vin.dart';
 import 'package:brasil_interface/src/generated/registry/voter_id.dart';
 
 /// One eval call: the JSON arguments and options in, the result out.
@@ -71,23 +77,29 @@ const Map<String, List<String>> declared = {
   ...cnpjDeclared,
   ...cnsDeclared,
   ...cpfDeclared,
+  ...creditCardDeclared,
   ...csosnDeclared,
   ...cstDeclared,
   ...currencyDeclared,
   ...dateDeclared,
   ...emailDeclared,
+  ...gtinDeclared,
   ...ibanDeclared,
   ...ieDeclared,
+  ...isbnDeclared,
   ...legalProcessDeclared,
   ...licensePlateDeclared,
   ...municipalityDeclared,
   ...nfeKeyDeclared,
   ...nfseKeyDeclared,
+  ...passportDeclared,
   ...phoneDeclared,
   ...pisDeclared,
   ...pixCodeDeclared,
   ...renavamDeclared,
   ...rgDeclared,
+  ...stateDeclared,
+  ...vinDeclared,
   ...voterIdDeclared,
 };
 
@@ -106,22 +118,28 @@ final Map<String, Entry> registry = {
   ...cnpjEntries,
   ...cnsEntries,
   ...cpfEntries,
+  ...creditCardEntries,
   ...csosnEntries,
   ...cstEntries,
   ...currencyEntries,
   ...dateEntries,
   ...emailEntries,
+  ...gtinEntries,
   ...ibanEntries,
   ...ieEntries,
+  ...isbnEntries,
   ...legalProcessEntries,
   ...licensePlateEntries,
   ...municipalityEntries,
   ...nfeKeyEntries,
   ...nfseKeyEntries,
+  ...passportEntries,
   ...phoneEntries,
   ...pisEntries,
   ...pixCodeEntries,
   ...renavamEntries,
   ...rgEntries,
+  ...stateEntries,
+  ...vinEntries,
   ...voterIdEntries,
 };

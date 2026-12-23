@@ -1,0 +1,24 @@
+module BrasilInterface
+  module Apis
+    class Item
+      MAX_SAFE: Numeric
+      DECIMAL: Regexp
+      @fn: String
+      @fields: untyped
+
+      def self.list: (String fn, untyped body) -> Array[Item]
+      def self.array_of: (String fn, untyped value) -> Array[untyped]
+      def initialize: (String fn, untyped value) -> void
+      def item: (String name) -> Item
+      def list: (String name) -> Array[Item]
+      def text: (String name) -> String
+      def digits: (String name, Integer count, ?drop: String) -> String
+      def opt_text: (String name) -> String?
+      def texts: (String name) -> Array[String]
+      def opt_int: (String name) -> Integer?
+      def decimal: (String name) -> String
+      def number_text: (untyped value) -> String?
+      def id: () -> String
+    end
+  end
+end

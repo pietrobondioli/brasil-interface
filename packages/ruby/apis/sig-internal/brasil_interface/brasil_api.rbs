@@ -1,0 +1,42 @@
+module BrasilInterface
+  module BrasilApi
+    private def self.int_in: (String fn, String field, String rule, untyped value, Numeric low, Numeric high) -> Integer
+    private def int_in: (String fn, String field, String rule, untyped value, Numeric low, Numeric high) -> Integer
+    private def self.domain_of: (String fn, untyped value) -> String
+    private def domain_of: (String fn, untyped value) -> String
+    private def self.cnpj_of: (Apis::Item raw) -> CnpjInfo
+    private def cnpj_of: (Apis::Item raw) -> CnpjInfo
+    private def self.bank_of: (Apis::Item raw) -> Bank
+    private def bank_of: (Apis::Item raw) -> Bank
+    private def self.ddd_of: (Apis::Item raw) -> DddInfo
+    private def ddd_of: (Apis::Item raw) -> DddInfo
+    private def self.holiday_of: (Apis::Item raw) -> Holiday
+    private def holiday_of: (Apis::Item raw) -> Holiday
+    private def self.brand_of: (Apis::Item raw) -> FipeBrand
+    private def brand_of: (Apis::Item raw) -> FipeBrand
+    private def self.isbn_of: (Apis::Item raw) -> IsbnBook
+    private def isbn_of: (Apis::Item raw) -> IsbnBook
+    private def self.ncm_of: (Apis::Item raw) -> NcmCode
+    private def ncm_of: (Apis::Item raw) -> NcmCode
+    private def self.participant_of: (Apis::Item raw) -> PixParticipant
+    private def participant_of: (Apis::Item raw) -> PixParticipant
+    private def self.availability_of: (String fn, Apis::Item raw) -> DomainAvailability
+    private def availability_of: (String fn, Apis::Item raw) -> DomainAvailability
+    private def self.rate_of: (Apis::Item raw) -> Rate
+    private def rate_of: (Apis::Item raw) -> Rate
+    private def self.cptec_of: (Apis::Item raw) -> CptecForecast
+    private def cptec_of: (Apis::Item raw) -> CptecForecast
+    private def self.cptec_day_of: (Apis::Item raw) -> CptecDay
+    private def cptec_day_of: (Apis::Item raw) -> CptecDay
+    BASE_URL: String
+    DIGITS_14: Regexp
+    DIGITS_8: Regexp
+    DIGITS_2: Regexp
+    ISBN: Regexp
+    DOMAIN: Regexp
+    DOMAIN_LONGEST: Integer
+    YEAR_FIRST: Integer
+    YEAR_LAST: Integer
+    AVAILABILITY: Array[String]
+  end
+end

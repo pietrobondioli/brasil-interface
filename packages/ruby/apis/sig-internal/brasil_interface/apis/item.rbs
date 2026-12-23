@@ -1,0 +1,8 @@
+module BrasilInterface
+  module Apis
+    class Item
+      private def text_of: (untyped value) -> String
+      private def int_of: (untyped value) -> Integer
+    end
+  end
+end

@@ -1,6 +1,6 @@
 # Unidades da Federação (`state`)
 
-> Catálogo (gerado, não editar): família `territory` · `state.getByIbgeCode` (official, read, ainda sem contrato), `state.getCapital` (consensus, unconfirmed, ainda sem contrato), `state.getCodeByName` (official, read, ainda sem contrato), `state.getNameByCode` (official, read, ainda sem contrato), `state.getRegions` (official, read, ainda sem contrato), `state.getTimezone` (official, read, ainda sem contrato), `state.list` (official, read, ainda sem contrato), `state.listByRegion` (official, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `territory` · `state.getByIbgeCode` (official, read), `state.getCapital` (official, read), `state.getCodeByName` (official, read), `state.getNameByCode` (official, read), `state.getRegions` (official, read), `state.getTimezone` (official, read), `state.list` (official, read), `state.listByRegion` (official, read)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -35,15 +35,15 @@ O que as fontes **não** resolvem: (a) quais municípios são capitais. O relat�
 
 Registros (mesmo nome dos campos em todas as linguagens, depois da geração do contrato):
 
-- `State`: `{ibgeCode, uf, name, region}`. `ibgeCode` é texto de 2 dígitos. `uf` é a sigla. `region` é a sigla da região (`N`, `NE`, `SE`, `S`, `CO`).
-- `Region`: `{code, name}`. Exemplo: `{code: "N", name: "Norte"}`.
+- `StateInfo`: `{ibgeCode, uf, name, region}`. `ibgeCode` é texto de 2 dígitos. `uf` é a sigla. `region` é a sigla da região (`N`, `NE`, `SE`, `S`, `CO`).
+- `RegionInfo`: `{code, name}`. Exemplo: `{code: "N", name: "Norte"}`.
 
 ## Normalização
 
 - Códigos (`getByIbgeCode`, `getNameByCode`): texto. Valem C-NORM-1 e C-NORM-2. Um código é 2 dígitos ASCII (`11` a `53`). Qualquer outro valor não tem linha na tabela (R4).
 - UF (`getCapital`, `getTimezone`): C-NORM-9. Duas letras ASCII, sem diferença de caixa, com trim. Sigla fora das 27 é `invalid_argument`.
 - Região (`listByRegion`): trim e letras ASCII viram maiúsculas (C-NORM-5). Valor fora de `N`, `NE`, `SE`, `S` e `CO` é `invalid_argument`.
-- Nome (`getCodeByName`): trim (C-NORM-2), dobra de acentos e de caixa (C-NORM-10), e sequência de espaços ASCII vira um espaço, como em DEC-45 para municípios. Igualdade exata com um dos 27 nomes depois da dobra.
+- Nome (`getCodeByName`): trim (C-NORM-2), dobra de acentos e de caixa (C-NORM-10), e sequência de espaços (C-NORM-2) vira um espaço, como em DEC-45 para municípios. Igualdade exata com um dos 27 nomes depois da dobra.
 - Forma canônica do código: 2 dígitos, como `35`. Forma canônica da UF: sigla maiúscula, como `SP`.
 
 ## Regras
@@ -54,15 +54,15 @@ Registros (mesmo nome dos campos em todas as linguagens, depois da geração do 
 | `state.R2` | O nome de cada UF é o campo `nome` da API do IBGE, com acentos e caixa de título | getNameByCode, getCodeByName, list, listByRegion | `ibge-localidades-api` (campo `nome`) | official | read |
 | `state.R3` | Há cinco regiões: `N` (Norte), `NE` (Nordeste), `SE` (Sudeste), `S` (Sul) e `CO` (Centro-Oeste). Cada UF pertence a uma região | getRegions, listByRegion, list, getByIbgeCode | `ibge-localidades-api` (campo `regiao`) | official | read |
 | `state.R4` | Código que não é 2 dígitos, ou que não tem linha na tabela (por exemplo `3`, `SP`, `99`), devolve none. Nunca levanta erro pela chave (C-NULL-1) | getByIbgeCode, getNameByCode | C-NULL-1 | convention | n/a |
-| `state.R5` | Sigla que não é uma das 27 (depois de trim e caixa, C-NORM-9) levanta `invalid_argument` com `field` = `uf` | getCapital, getTimezone | C-NORM-9; C-ERR-1 | convention | n/a |
-| `state.R6` | Região que não é `N`, `NE`, `SE`, `S` ou `CO` (depois de trim e caixa) levanta `invalid_argument` com `field` = `region` | listByRegion | C-NORM-5; C-ERR-1 | convention | n/a |
-| `state.R7` | Busca por nome: igualdade exata depois de trim, dobra de acentos e caixa, e com espaços repetidos reduzidos a um. Sem busca parcial. Sem resultado devolve none | getCodeByName | C-NORM-10; DEC-45 | convention | n/a |
+| `state.R5` | Sigla que não é texto, ou não é uma das 27 (depois de trim e caixa, C-NORM-9), levanta `invalid_argument` com `field` = `uf` | getCapital, getTimezone | C-NORM-9; C-ERR-1 | convention | n/a |
+| `state.R6` | Região que não é texto, ou não é `N`, `NE`, `SE`, `S` ou `CO` (depois de trim e caixa), levanta `invalid_argument` com `field` = `region` | listByRegion | C-NORM-5; C-ERR-1 | convention | n/a |
+| `state.R7` | Busca por nome: igualdade exata depois de trim, dobra de acentos e caixa, e com sequências de espaço (C-NORM-2) reduzidas a um. Sem busca parcial. Sem resultado devolve none | getCodeByName | C-NORM-10; DEC-45 | convention | n/a |
 | `state.R8` | Fuso `-03:00`: DF, RS, SC, PR, SP, RJ, MG, ES, GO, TO, BA, SE, AL, PE, PB, RN, CE, PI, MA, PA e AP | getTimezone | `lei-12876-2013` (art. 1º, alínea b) | official | read |
 | `state.R9` | Fuso `-04:00`: MT, MS, RO e RR. A parte do AM a leste da linha de R11 também é `-04:00` | getTimezone | `lei-12876-2013` (art. 1º, alínea c) | official | read |
 | `state.R10` | Fuso `-05:00`: AC. A parte do AM a oeste da linha de R11 também é `-05:00` | getTimezone | `lei-12876-2013` (art. 1º, alínea e, itens 1 e 2) | official | read |
 | `state.R11` | O AM tem dois fusos, divididos pela linha que parte de Tabatinga e vai a Porto Acre. Como não há tabela de municípios desse trecho, `getTimezone("AM")` levanta `unsupported` (DEC-118) | getTimezone | `lei-12876-2013` (art. 1º, alíneas c e e); DEC-118 | official | read |
 | `state.R12` | `getTimezone` devolve o deslocamento de Greenwich como texto `-HH:MM`: `-03:00`, `-04:00` ou `-05:00`. Não é nome de fuso IANA | getTimezone | C-SIG-2; DEC-118 | convention | n/a |
-| `state.R13` | Cada UF tem a capital da tabela de capitais abaixo. Os nomes e códigos dos municípios estão confirmados no DTB 2025. A marca de capital não está em nenhuma fonte lida | getCapital | `ibge-dtb-2025` (nomes e códigos conferidos); marca de capital: leitura nossa | consensus | unconfirmed |
+| `state.R13` | Cada UF tem a capital da tabela de capitais abaixo, conforme o campo Capital da página da UF no IBGE Cidades e Estados. Os nomes conferem com o DTB 2025 | getCapital | `ibge-cidades-e-estados` (campo Capital das 27 páginas) | official | read |
 
 Tabela de UFs (R1, R2, R3, R8 a R11). O fuso é o deslocamento de Greenwich:
 
@@ -162,7 +162,7 @@ Tabela de capitais (R13). O código é o do município no DTB 2025, com 7 dígit
 
 ## Pontos em aberto
 
-1. **Capital** (R13). Nenhuma fonte lida diz que um município é capital. Os nomes e códigos estão confirmados no DTB 2025. Próximo passo: achar um texto federal ou do IBGE que diga quais municípios são capitais.
+1. **Capital** (R13). Fechado. O campo Capital das 27 páginas de UF do IBGE, lidas em 2026-12-22, confere com a tabela.
 2. **Amazonas** (R11, DEC-118). Para devolver o fuso certo do AM, falta a tabela de municípios a oeste da linha de Tabatinga e Porto Acre. Até lá, a função é `unsupported`.
 3. **Fernando de Noronha** (art. 2º, alínea a, do decreto, fuso `-02:00`). O arquipélago é de Pernambuco, mas não entra na tabela de UFs. Esta função não o modela.
 4. **Horário de verão.** Nenhuma fonte lida trata dele, e a função não o modela. Pela nossa leitura (não lida), o horário de verão não está em vigor. Próximo passo: ler a regra federal vigente.

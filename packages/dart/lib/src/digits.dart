@@ -3,6 +3,9 @@ import 'dart:math';
 /// ASCII digits.
 const String digits = '0123456789';
 
+/// ASCII upper-case letters A to Z.
+const String upperLetters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
 /// ASCII digits and upper-case letters: the alphabet of an alphanumeric
 /// CNPJ position.
 const String alnumUpper = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';

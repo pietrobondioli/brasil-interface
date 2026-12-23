@@ -1,5 +1,7 @@
 """Tests for the backend branches that the real spec never reaches."""
 
+from typing import cast
+
 import pytest
 
 from tools.codegen import model
@@ -45,6 +47,11 @@ def make_domain(functions: list[model.Function], types: dict[str, dict[str, str]
 def test_ts_type_rejects_an_unknown_type() -> None:
     with pytest.raises(SystemExit, match="no TypeScript type for blob in demo"):
         ts.ts_type("blob", make_domain([]))
+
+
+def test_ts_keys_are_bare_only_when_identifiers() -> None:
+    assert ts.object_key("CO") == "CO"
+    assert ts.object_key("11") == '"11"'
 
 
 def test_rust_wraps_what_does_not_fit_on_a_line() -> None:
@@ -191,4 +198,39 @@ def test_rust_cli_writes_one_file_per_area_and_one_index_line_each() -> None:
     assert [x for x in index if x.startswith("mod ")] == ["mod alpha;", "mod beta;"]
     joins = [x for x in index if x.startswith("    alpha::")]
     assert joins == ["    alpha::DOMAINS,", "    alpha::COMMANDS,", "    alpha::MCP_MEMBERS,"]
-    assert "use brasil_interface::beta;" in rust_cli.area_file(a, []).splitlines()
+    assert "use brasil_interface::beta;" in rust_cli.area_file([a], []).splitlines()
+
+
+def test_docs_java_snippet_nests_client_options_of_a_call_with_its_own_option() -> None:
+    params: list[model.Param] = [{"name": "value", "type": "string"}]
+    provider = model.Option("provider", "enum<viaCep,brasilApi>", "viaCep")
+    base = model.Option("baseUrl", "string", "https://example.test")
+    contract: dict[str, object] = {
+        "title": {"en": "Demo"},
+        "summary": {"en": "Demo."},
+        "rules": [],
+        "functions": {},
+        "cases": [],
+    }
+    domain = model.Domain("cep", cast("model.Contract", contract), [], {}, split="apis")
+
+    def fn(options: list[model.Option]) -> model.Function:
+        return model.Function(
+            id="cep.getAddressInfo",
+            domain="cep",
+            op="getAddressInfo",
+            kind="network",
+            params=params,
+            options=options,
+            returns="bool",
+            errors=[],
+            summary={"en": "x"},
+            rules=[],
+            provenance="official",
+            mcp_tool="lookup",
+        )
+
+    both = docs.option_args("java", domain, fn([provider, base]))
+    client = "ClientOptions.builder().baseUrl(…).build()"
+    assert both == f"GetAddressInfoOptions.builder().provider(…).clientOptions({client}).build()"
+    assert docs.option_args("java", domain, fn([provider])) == "GetAddressInfoOptions.builder().provider(…).build()"

@@ -1,6 +1,6 @@
 # Passaporte Brasileiro (`passport`)
 
-> Catálogo (gerado, não editar): família `legal-and-registries` · `passport.format` (consensus, read, ainda sem contrato), `passport.generate` (consensus, read, ainda sem contrato), `passport.isValid` (consensus, read, ainda sem contrato), `passport.parse` (consensus, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `legal-and-registries` · `passport.format` (consensus, read), `passport.generate` (consensus, read), `passport.isValid` (consensus, read), `passport.parse` (consensus, read)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -39,13 +39,15 @@ O que as fontes **não** resolvem: as letras de série válidas. A FAQ não list
 
 | Id | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `passport.R1` | Depois da normalização, o número tem 8 caracteres: duas letras, depois seis dígitos. Outros tamanhos e outra ordem são inválidos | all | `pf-faq-passaporte` (resposta sobre o número: "duas letras ... seis dígitos") | official | read |
-| `passport.R2` | As duas letras são ASCII `A` a `Z`. Qualquer outro caractere nessas posições torna o valor inválido, inclusive letra acentuada e dígito | all | `dr-a13` (seção A13: `^[A-Z]{2}\d{6}$`) | consensus | read |
+| `passport.R1` | Depois da normalização, o número tem 8 caracteres, com seis dígitos nas posições 3 a 8. Outros tamanhos e outras posições de dígito são inválidos | all | `pf-faq-passaporte` (resposta sobre o número: "duas letras ... seis dígitos") | official | read |
+| `passport.R2` | Só se R1 vale: as letras nas posições 1 e 2 são ASCII `A` a `Z`. Qualquer outro caractere nessas posições (símbolo, quebra de linha, dígito, letra acentuada) dá R2 | all | `dr-a13` (seção A13: `^[A-Z]{2}\d{6}$`) | consensus | read |
 | `passport.R3` | O número não tem dígito verificador. Por isso nenhuma conta de dígito é feita sobre ele | all | `dr-a13` (seção A13: "não possui dígito verificador") | consensus | read |
 | `passport.R4` | O checksum do MRZ (padrão ICAO) não é conferido. Ele precisa do MRZ completo, que esta biblioteca não recebe (DEC-60) | all | `dr-a13` (seção A13: MRZ) | convention | n/a |
 | `passport.R5` | `format` e `parse` devolvem a forma canônica de 8 caracteres quando R1 e R2 valem | format, parse | C-NORM-6; C-SIG-2 | convention | n/a |
 | `passport.R6` | `isValid` devolve `true` quando R1 e R2 valem, e `false` caso contrário | isValid | R1, R2; C-SIG-1 | convention | n/a |
 | `passport.R7` | `generate` sorteia duas letras de `A` a `Z` e seis dígitos. O valor gerado sempre passa em `isValid` | generate | R1, R2, R6 | convention | n/a |
+
+Ordem das regras: as regras são conferidas na ordem de número, e a primeira que falha é a reportada. Por isso `FH12345A` dá `passport.R1`, como no exemplo da fonte, e `F123456` dá `passport.R1` mesmo com R2 também falhando.
 
 ## Casos de borda
 
@@ -72,6 +74,7 @@ O que as fontes **não** resolvem: as letras de série válidas. A FAQ não list
 | `F1234567` | isValid | false | R2 | derived | uma letra só |
 | `1H123456` | isValid | false | R2 | derived | dígito na primeira posição |
 | `FH12345A` | isValid | false | R1 | derived | letra no fim |
+| `F123456` | isValid | false | R1 | derived | R1 antes de R2 (R2 também falha) |
 | `FH123456` | generate | qualquer valor que passa em `isValid` | R7 | convention | propriedade: `isValid(generate())` é sempre `true` |
 
 Propriedade (C-SIG-3): para todo `x` em que `parse(x)` dá certo, `parse(format(x)) == parse(x)` e `isValid(format(x)) == isValid(x)`.
