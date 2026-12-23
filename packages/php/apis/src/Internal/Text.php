@@ -18,6 +18,22 @@ final class Text
         return \is_string($value) ? (string) \preg_replace(self::TRIM, '', $value) : '';
     }
 
+    /** C-NORM-1: a string that is valid UTF-8. A string with a lone surrogate or a stray byte is not a value. Not a string is left to the caller. */
+    public static function wellFormed(mixed $value): bool
+    {
+        return !\is_string($value) || \preg_match('//u', $value) === 1;
+    }
+
+    // Byte mode, no /u. With /u, preg_match_all returns 0 for invalid UTF-8, so a long invalid value would pass the cap.
+    // Here each byte outside a well-formed sequence counts as one, as Go's rune count does, so every client caps alike.
+    private const CODE_POINT = '/[\x00-\x7F]|[\xC2-\xDF][\x80-\xBF]|\xE0[\xA0-\xBF][\x80-\xBF]|[\xE1-\xEC\xEE\xEF][\x80-\xBF]{2}|\xED[\x80-\x9F][\x80-\xBF]|\xF0[\x90-\xBF][\x80-\xBF]{2}|[\xF1-\xF3][\x80-\xBF]{3}|\xF4[\x80-\x8F][\x80-\xBF]{2}|[\x00-\xFF]/';
+
+    /** C-NORM-8: at most 256 code points, counted before trim. A value that is not a string is left to the caller. */
+    public static function withinCap(mixed $value): bool
+    {
+        return !\is_string($value) || (int) \preg_match_all(self::CODE_POINT, $value) <= 256;
+    }
+
     /** The canonical UF (C-NORM-9), or invalid_argument naming the function. */
     public static function ufOf(string $fn, mixed $value): string
     {

@@ -8,8 +8,8 @@
     "en": "CEP"
   },
   "summary": {
-    "pt-BR": "CEP: 8 dígitos, exibido como 00000-000. Só a forma é checada offline.",
-    "en": "CEP: 8 digits, shown as 00000-000. Only the shape is checked offline."
+    "pt-BR": "CEP: 8 dígitos, exibido como 00000-000. Só a forma é checada offline. Endereços por CEP e por UF, cidade e logradouro: ViaCEP e BrasilAPI. Sem chave.",
+    "en": "CEP: 8 digits, shown as 00000-000. Only the shape is checked offline. Addresses by CEP, and by UF, city and street: ViaCEP and BrasilAPI. No key."
   },
   "normalisation": {
     "separators": [
@@ -25,7 +25,15 @@
     "padding": null,
     "mask": "ddddd-ddd"
   },
-  "types": {},
+  "types": {
+    "CepAddress": {
+      "cep": "string",
+      "uf": "string",
+      "city": "string",
+      "neighborhood": "string",
+      "street": "string"
+    }
+  },
   "rules": [
     {
       "id": "cep.R1",
@@ -151,22 +159,18 @@
       "provenance": "consensus",
       "sources": [
         {
-          "id": "viacep",
-          "locator": "Página inicial e página de serviço (não é fonte de regra, DEC-53)",
-          "status": "read"
-        },
-        {
-          "id": "brasilapi",
-          "locator": "Página de serviço (não é fonte de regra, DEC-53)",
+          "id": "dr-parte",
+          "locator": "Parte E, notas 243-249",
           "status": "read"
         }
-      ]
+      ],
+      "docOnly": true
     },
     {
       "id": "cep.R11",
       "text": {
-        "pt-BR": "Se o provedor não acha um CEP bem formado, `getAddressInfo` devolve `none`. Erro de rede nunca vira `none`",
-        "en": "If the provider finds nothing for a well-formed CEP, `getAddressInfo` returns `none`. A network error never becomes `none`"
+        "pt-BR": "Se o provedor não acha um CEP bem formado, `getAddressInfo` devolve `none` (R26 para o ViaCEP, R27 para o BrasilAPI). Erro de rede nunca vira `none`",
+        "en": "If the provider finds nothing for a well-formed CEP, `getAddressInfo` returns `none` (R26 for ViaCEP, R27 for BrasilAPI). A network error never becomes `none`"
       },
       "provenance": "convention",
       "sources": []
@@ -174,8 +178,8 @@
     {
       "id": "cep.R12",
       "text": {
-        "pt-BR": "Erros de rede usam C-ERR-2: `network`, `timeout`, `rate_limited` (429, com `retryAfter` quando vier), `upstream` (5xx ou corpo fora do esquema). `auth` não se aplica, porque nenhum dos dois provedores pede chave. Repetição: no máximo 2 tentativas, só em `network`, `timeout`, 502, 503 e 504, com recuo",
-        "en": "Network errors use C-ERR-2: `network`, `timeout`, `rate_limited` (429, with `retryAfter` when given), `upstream` (5xx or a body outside the schema). `auth` does not apply, because neither provider asks for a key. Retries: at most 2, only on `network`, `timeout`, 502, 503 and 504, with backoff"
+        "pt-BR": "Erros de rede usam C-ERR-2: `network`, `timeout`, `rate_limited` (429, com `retryAfter` quando vier), `upstream` (5xx ou corpo fora do esquema) e `not_found` (404 do provedor, quando a função não devolve `none`). `auth` não se aplica, porque nenhum dos dois provedores pede chave. Repetição: no máximo 2 tentativas, só em `network`, `timeout`, 502, 503 e 504, com recuo",
+        "en": "Network errors use C-ERR-2: `network`, `timeout`, `rate_limited` (429, with `retryAfter` when given), `upstream` (5xx or a body outside the schema) and `not_found` (404 from the provider, when the function does not give `none`). `auth` does not apply, because neither provider asks for a key. Retries: at most 2, only on `network`, `timeout`, 502, 503 and 504, with backoff"
       },
       "provenance": "convention",
       "sources": []
@@ -183,32 +187,20 @@
     {
       "id": "cep.R13",
       "text": {
-        "pt-BR": "`getInfoByAddress` recebe a UF (C-NORM-9). Cidade e logradouro, depois de `trim`, devem ter pelo menos 3 caracteres. Se não, `invalid_input`",
-        "en": "`getInfoByAddress` takes the UF (C-NORM-9). City and street, after `trim`, must have at least 3 characters. If not, `invalid_input`"
+        "pt-BR": "`getInfoByAddress` recebe a UF (C-NORM-9). Cidade e logradouro, depois de `trim`, devem ter pelo menos 3 caracteres. Se não, `invalid_input`. A regra vale para os dois campos: as sondas com cidade `Sa` e com rua `Pa` deram 400. Cidade ou rua que não seja texto válido (surrogate isolado, ou bytes que não são UTF-8) também é `invalid_input`, antes de qualquer requisição (C-NORM-1)",
+        "en": "`getInfoByAddress` takes the UF (C-NORM-9). City and street, after `trim`, must have at least 3 characters. If not, `invalid_input`. The rule holds for both fields: the probes with city `Sa` and with street `Pa` gave 400. A city or street that is not valid text (a lone surrogate, or bytes that are not UTF-8) is `invalid_input` too, before any request (C-NORM-1)"
       },
-      "provenance": "consensus",
-      "sources": [
-        {
-          "id": "viacep",
-          "locator": "Página inicial: \"minimum 3 characters\"",
-          "status": "read"
-        }
-      ]
+      "provenance": "convention",
+      "sources": []
     },
     {
       "id": "cep.R14",
       "text": {
-        "pt-BR": "`getInfoByAddress` devolve no máximo 50 resultados. Sem resultado, devolve lista vazia, não `none` (C-NULL-2)",
-        "en": "`getInfoByAddress` returns at most 50 results. With no result it returns an empty list, not `none` (C-NULL-2)"
+        "pt-BR": "`getInfoByAddress` devolve no máximo 50 resultados: o provedor limita a lista a 50 (a busca de `Paulista` devolveu 50). Sem resultado, devolve lista vazia, não `none` (C-NULL-2)",
+        "en": "`getInfoByAddress` returns at most 50 results: the provider caps the list at 50 (the search for `Paulista` returned 50). With no result it returns an empty list, not `none` (C-NULL-2)"
       },
-      "provenance": "consensus",
-      "sources": [
-        {
-          "id": "viacep",
-          "locator": "Página inicial: \"at most 50 results\"",
-          "status": "read"
-        }
-      ]
+      "provenance": "convention",
+      "sources": []
     },
     {
       "id": "cep.R15",
@@ -221,14 +213,64 @@
         {
           "id": "dr-parte",
           "locator": "Parte E, nota 243",
-          "status": "read"
-        },
-        {
-          "id": "viacep",
-          "locator": "Página inicial (termos de uso)",
-          "status": "read"
+          "status": "cited"
         }
-      ]
+      ],
+      "docOnly": true
+    },
+    {
+      "id": "cep.R23",
+      "text": {
+        "pt-BR": "`getAddressInfo` tem a opção `provider`: `viaCep` (padrão) ou `brasilApi`. Outro valor lança `invalid_argument` (campo `provider`) antes de qualquer rede (C-OPT-2). A base padrão depende do provedor: `https://viacep.com.br` para `viaCep` e `https://brasilapi.com.br` para `brasilApi`. Um `baseUrl` dado vale para o provedor escolhido (C-NET-2).",
+        "en": "`getAddressInfo` has the option `provider`: `viaCep` (default) or `brasilApi`. Any other value raises `invalid_argument` (field `provider`) before any request (C-OPT-2). The default base depends on the provider: `https://viacep.com.br` for `viaCep` and `https://brasilapi.com.br` for `brasilApi`. A `baseUrl` given applies to the chosen provider (C-NET-2)."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cep.R24",
+      "text": {
+        "pt-BR": "O registro `CepAddress` tem só os campos que os dois provedores dão: `cep` (8 dígitos, sem traço), `uf`, `city` (cidade), `neighborhood` (bairro) e `street` (logradouro). Campo vazio do provedor vira texto vazio. Complemento, código IBGE, DDD e coordenadas ficam de fora (DEC-159).",
+        "en": "The `CepAddress` record has only the fields both providers give: `cep` (8 digits, no hyphen), `uf`, `city`, `neighborhood` and `street`. An empty field from the provider becomes empty text. Complement, IBGE code, DDD and coordinates are left out (DEC-159)."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cep.R25",
+      "text": {
+        "pt-BR": "Mapeamento da resposta. ViaCEP: `cep` (`01001-000`, sem o traço), `uf` vai para `uf`, `localidade` vai para `city`, `bairro` vai para `neighborhood` e `logradouro` vai para `street`. BrasilAPI (`/api/cep/v2/{cep}`): `state` vai para `uf`; `cep`, `city`, `neighborhood` e `street` iguais. Corpo sem esses campos, ou `cep` sem 8 dígitos, é `upstream`.",
+        "en": "Reply mapping. ViaCEP: `cep` (`01001-000`, hyphen removed), `uf` goes to `uf`, `localidade` goes to `city`, `bairro` goes to `neighborhood` and `logradouro` goes to `street`. BrasilAPI (`/api/cep/v2/{cep}`): `state` goes to `uf`; `cep`, `city`, `neighborhood` and `street` as they are. A body without these fields, or a `cep` without 8 digits, is `upstream`."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cep.R26",
+      "text": {
+        "pt-BR": "Com `provider: viaCep`, um CEP bem formado que o ViaCEP não tem responde 200 com `{\"erro\": \"true\"}` (texto, como foi gravado; `true` booleano também conta). `getAddressInfo` devolve `none` (C-NULL-1). Esta é a única forma de não encontrado do ViaCEP que a biblioteca trata.",
+        "en": "With `provider: viaCep`, a well-formed CEP that ViaCEP does not have answers 200 with `{\"erro\": \"true\"}` (text, as recorded; a boolean `true` counts too). `getAddressInfo` gives `none` (C-NULL-1). This is the only not-found reply of ViaCEP that the library handles."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cep.R27",
+      "text": {
+        "pt-BR": "Com `provider: brasilApi`, uma resposta 404 devolve `none`. O BrasilAPI usa o mesmo 404 quando nenhum serviço acha o CEP e quando um serviço não responde: o corpo lista os erros por serviço e não separa os dois casos. A biblioteca não separa, então este caso é limitação do provedor (DEC-160). Para uma resposta exata, use `viaCep`.",
+        "en": "With `provider: brasilApi`, a 404 reply gives `none`. BrasilAPI uses the same 404 when no service finds the CEP and when a service does not answer: the body lists the errors per service and does not tell the two cases apart. The library does not tell them apart either, so this case is a limit of the provider (DEC-160). For an exact answer, use `viaCep`."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cep.R28",
+      "text": {
+        "pt-BR": "`getInfoByAddress` faz GET em `{baseUrl}/ws/{UF}/{cidade}/{logradouro}/json/`, com a UF em maiúsculas e cidade e logradouro codificados em UTF-8 (percent-encoding). A resposta é uma lista de até 50 itens (R14), e cada item vira `CepAddress` (R24, R25). A lista sai na ordem do ViaCEP, sem reordenar. Lista vazia é lista vazia.",
+        "en": "`getInfoByAddress` makes a GET to `{baseUrl}/ws/{UF}/{city}/{street}/json/`, with the UF in upper case and the city and the street percent-encoded in UTF-8. The reply is a list of up to 50 items (R14), and each item becomes `CepAddress` (R24, R25). The list keeps the order of ViaCEP and is not sorted again. An empty list stays empty."
+      },
+      "provenance": "convention",
+      "sources": []
     }
   ],
   "functions": {
@@ -306,6 +348,160 @@
           "default": false
         }
       ]
+    },
+    "getAddressInfo": {
+      "kind": "network",
+      "summary": {
+        "pt-BR": "O endereço de um CEP, pelo ViaCEP (padrão) ou pelo BrasilAPI.",
+        "en": "The address of a CEP, from ViaCEP (default) or BrasilAPI."
+      },
+      "params": [
+        {
+          "name": "cep",
+          "type": "string"
+        }
+      ],
+      "options": [
+        {
+          "name": "provider",
+          "type": "enum<viaCep,brasilApi>",
+          "default": "viaCep",
+          "rule": "cep.R23"
+        },
+        {
+          "name": "baseUrl",
+          "type": "string",
+          "default": "https://viacep.com.br",
+          "rule": "cep.R23"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 10,
+          "rule": "cep.R23"
+        },
+        {
+          "name": "userAgent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "rule": "cep.R23"
+        }
+      ],
+      "returns": {
+        "type": "optional<record<CepAddress>>"
+      },
+      "rules": [
+        "cep.R1",
+        "cep.R9",
+        "cep.R10",
+        "cep.R11",
+        "cep.R12",
+        "cep.R15",
+        "cep.R23",
+        "cep.R24",
+        "cep.R25",
+        "cep.R26",
+        "cep.R27"
+      ],
+      "errors": [
+        "invalid_argument",
+        "invalid_input",
+        "not_found",
+        "network",
+        "timeout",
+        "rate_limited",
+        "upstream"
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{baseUrl}/ws/{cep}/json/ (viaCep); {baseUrl}/api/cep/v2/{cep} (brasilApi)"
+      },
+      "response": {
+        "noResult": "viaCep: 200 with erro (R26); brasilApi: 404 (R27)",
+        "fields": {
+          "cep": "cep",
+          "uf": "uf | state",
+          "city": "localidade | city",
+          "neighborhood": "bairro | neighborhood",
+          "street": "logradouro | street"
+        }
+      }
+    },
+    "getInfoByAddress": {
+      "kind": "network",
+      "summary": {
+        "pt-BR": "Os endereços de uma UF, cidade e logradouro, pelo ViaCEP (até 50).",
+        "en": "The addresses of a UF, city and street, from ViaCEP (up to 50)."
+      },
+      "params": [
+        {
+          "name": "uf",
+          "type": "uf"
+        },
+        {
+          "name": "city",
+          "type": "string"
+        },
+        {
+          "name": "street",
+          "type": "string"
+        }
+      ],
+      "options": [
+        {
+          "name": "baseUrl",
+          "type": "string",
+          "default": "https://viacep.com.br",
+          "rule": "cep.R23"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 10,
+          "rule": "cep.R23"
+        },
+        {
+          "name": "userAgent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "rule": "cep.R23"
+        }
+      ],
+      "returns": {
+        "type": "list<CepAddress>"
+      },
+      "rules": [
+        "cep.R1",
+        "cep.R12",
+        "cep.R13",
+        "cep.R14",
+        "cep.R15",
+        "cep.R24",
+        "cep.R25",
+        "cep.R28"
+      ],
+      "errors": [
+        "invalid_argument",
+        "invalid_input",
+        "network",
+        "timeout",
+        "rate_limited",
+        "upstream"
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{baseUrl}/ws/{uf}/{city}/{street}/json/"
+      },
+      "response": {
+        "noResult": "an empty list is an empty list (C-NULL-2)",
+        "fields": {
+          "cep": "cep",
+          "uf": "uf",
+          "city": "localidade",
+          "neighborhood": "bairro",
+          "street": "logradouro"
+        }
+      }
     }
   },
   "cases": [
@@ -947,6 +1143,923 @@
         "kind": "convention",
         "rule": "C-OPT-1"
       }
+    },
+    {
+      "id": "cep.getAddressInfo.0001",
+      "fn": "cep.getAddressInfo",
+      "args": [
+        "01001-000"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "cep": "01001000",
+          "uf": "SP",
+          "city": "São Paulo",
+          "neighborhood": "Sé",
+          "street": "Praça da Sé"
+        }
+      },
+      "rules": [
+        "cep.R1",
+        "cep.R9",
+        "cep.R23",
+        "cep.R24",
+        "cep.R25"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "viacep",
+        "locator": "fixture viacep-01001000 (live reply, 2026-12-22)"
+      },
+      "fixture": "viacep-01001000",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "cep.getAddressInfo.0002",
+      "fn": "cep.getAddressInfo",
+      "args": [
+        "01001000"
+      ],
+      "options": {
+        "provider": "brasilApi"
+      },
+      "expect": {
+        "returns": {
+          "cep": "01001000",
+          "uf": "SP",
+          "city": "São Paulo",
+          "neighborhood": "Sé",
+          "street": "Praça da Sé"
+        }
+      },
+      "rules": [
+        "cep.R1",
+        "cep.R23",
+        "cep.R24",
+        "cep.R25"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "brasilapi",
+        "locator": "fixture brasilapi-cep-01001000 (live reply, 2026-12-22)"
+      },
+      "fixture": "brasilapi-cep-01001000",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "cep.getAddressInfo.0003",
+      "fn": "cep.getAddressInfo",
+      "args": [
+        "99999999"
+      ],
+      "options": {},
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "cep.R11",
+        "cep.R26"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "viacep",
+        "locator": "fixture viacep-99999999-inexistente (live reply, 2026-12-22)"
+      },
+      "fixture": "viacep-99999999-inexistente",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "cep.getAddressInfo.0004",
+      "fn": "cep.getAddressInfo",
+      "args": [
+        "99999990"
+      ],
+      "options": {
+        "provider": "brasilApi"
+      },
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "cep.R11",
+        "cep.R27"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "brasilapi",
+        "locator": "fixture brasilapi-cep-inexistente (live reply, 2026-12-22)"
+      },
+      "fixture": "brasilapi-cep-inexistente",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "cep.getAddressInfo.0005",
+      "fn": "cep.getAddressInfo",
+      "args": [
+        "1310100"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cep.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "cep.getAddressInfo.0006",
+      "fn": "cep.getAddressInfo",
+      "args": [
+        "01001000"
+      ],
+      "options": {
+        "provider": "cepAberto"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "cep.R23"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-2"
+      },
+      "fixture": "sem-requisicao",
+      "tags": [
+        "bad-option-value"
+      ]
+    },
+    {
+      "id": "cep.getAddressInfo.0007",
+      "fn": "cep.getAddressInfo",
+      "args": [
+        "01001000"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "upstream"
+        }
+      },
+      "rules": [
+        "cep.R12"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NET-3"
+      },
+      "fixture": "viacep-503-synthetic",
+      "tags": [
+        "network",
+        "synthetic"
+      ]
+    },
+    {
+      "id": "cep.getAddressInfo.0008",
+      "fn": "cep.getAddressInfo",
+      "args": [
+        "01001000"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "cep": "01001000",
+          "uf": "SP",
+          "city": "São Paulo",
+          "neighborhood": "Sé",
+          "street": "Praça da Sé"
+        }
+      },
+      "rules": [
+        "cep.R12"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NET-3"
+      },
+      "fixture": "viacep-503-depois-200-synthetic",
+      "tags": [
+        "network",
+        "synthetic"
+      ]
+    },
+    {
+      "id": "cep.getAddressInfo.0009",
+      "fn": "cep.getAddressInfo",
+      "args": [
+        "01001000"
+      ],
+      "options": {
+        "provider": "brasilApi"
+      },
+      "expect": {
+        "error": {
+          "kind": "rate_limited"
+        }
+      },
+      "rules": [
+        "cep.R12"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-2"
+      },
+      "fixture": "brasilapi-429-synthetic",
+      "tags": [
+        "network",
+        "synthetic"
+      ]
+    },
+    {
+      "id": "cep.getInfoByAddress.0001",
+      "fn": "cep.getInfoByAddress",
+      "args": [
+        "SP",
+        "São Paulo",
+        "Paulista"
+      ],
+      "options": {},
+      "expect": {
+        "returns": [
+          {
+            "cep": "08190461",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Vila Itaim",
+            "street": "Viela Paulista"
+          },
+          {
+            "cep": "01310928",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311200",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01310911",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01310919",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01310946",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311927",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311911",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01310929",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311914",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01310923",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311932",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311100",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311913",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311923",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311902",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01310933",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "05440001",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Sumarezinho",
+            "street": "Rua Paulistânia"
+          },
+          {
+            "cep": "01311912",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311922",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311916",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311000",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01310916",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01310910",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311928",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311934",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "05440000",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Sumarezinho",
+            "street": "Rua Paulistânia"
+          },
+          {
+            "cep": "01311904",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311915",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01310935",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01310300",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311901",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01310904",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311905",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01310924",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01310917",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311933",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01310931",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01310200",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311941",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01310900",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311926",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311917",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01310902",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311930",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01310918",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01310100",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01310907",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311903",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          },
+          {
+            "cep": "01311936",
+            "uf": "SP",
+            "city": "São Paulo",
+            "neighborhood": "Bela Vista",
+            "street": "Avenida Paulista"
+          }
+        ]
+      },
+      "rules": [
+        "cep.R13",
+        "cep.R14",
+        "cep.R24",
+        "cep.R25",
+        "cep.R28"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "viacep",
+        "locator": "fixture viacep-busca-sp-sao-paulo-paulista (live reply, 2026-12-22)"
+      },
+      "fixture": "viacep-busca-sp-sao-paulo-paulista",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "cep.getInfoByAddress.0002",
+      "fn": "cep.getInfoByAddress",
+      "args": [
+        "SP",
+        "São Paulo",
+        "Zzqxw"
+      ],
+      "options": {},
+      "expect": {
+        "returns": []
+      },
+      "rules": [
+        "cep.R28"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "viacep",
+        "locator": "fixture viacep-busca-vazia (live reply, 2026-12-22)"
+      },
+      "fixture": "viacep-busca-vazia",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "cep.getInfoByAddress.0003",
+      "fn": "cep.getInfoByAddress",
+      "args": [
+        "XX",
+        "São Paulo",
+        "Paulista"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "cep.R13"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "cep.getInfoByAddress.0004",
+      "fn": "cep.getInfoByAddress",
+      "args": [
+        "SP",
+        "Sa",
+        "Paulista"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cep.R13"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "cep.R13"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "cep.getInfoByAddress.0005",
+      "fn": "cep.getInfoByAddress",
+      "args": [
+        "SP",
+        "São Paulo",
+        "Pa"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cep.R13"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "cep.R13"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "cep.getInfoByAddress.0006",
+      "fn": "cep.getInfoByAddress",
+      "args": [
+        "SP",
+        "São Paulo",
+        "Paulista"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "upstream"
+        }
+      },
+      "rules": [
+        "cep.R12"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NET-3"
+      },
+      "fixture": "viacep-busca-503-synthetic",
+      "tags": [
+        "network",
+        "synthetic"
+      ]
+    },
+    {
+      "id": "cep.getAddressInfo.0010",
+      "fn": "cep.getAddressInfo",
+      "args": [
+        "01001000"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "upstream"
+        }
+      },
+      "rules": [
+        "cep.R12"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-2"
+      },
+      "fixture": "viacep-400-synthetic",
+      "tags": [
+        "network",
+        "synthetic"
+      ]
+    },
+    {
+      "id": "cep.getAddressInfo.0011",
+      "fn": "cep.getAddressInfo",
+      "args": [
+        "01001000"
+      ],
+      "options": {
+        "provider": "brasilApi"
+      },
+      "expect": {
+        "error": {
+          "kind": "upstream"
+        }
+      },
+      "rules": [
+        "cep.R12"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-2"
+      },
+      "fixture": "brasilapi-400-synthetic",
+      "tags": [
+        "network",
+        "synthetic"
+      ]
+    },
+    {
+      "id": "cep.getAddressInfo.0012",
+      "fn": "cep.getAddressInfo",
+      "args": [
+        "01001-000                                                                                                                                                                                                                                                          "
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "cep.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "cep.getAddressInfo.0014",
+      "fn": "cep.getAddressInfo",
+      "args": [
+        "01001-000                                                                                                                                                                                                                                                       "
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "cep": "01001000",
+          "uf": "SP",
+          "city": "São Paulo",
+          "neighborhood": "Sé",
+          "street": "Praça da Sé"
+        }
+      },
+      "rules": [
+        "cep.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      },
+      "fixture": "viacep-01001000",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "cep.getAddressInfo.0013",
+      "fn": "cep.getAddressInfo",
+      "options": {},
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      },
+      "rules": [
+        "cep.R9"
+      ],
+      "args": [
+        "01001-000　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "expect": {
+        "returns": {
+          "cep": "01001000",
+          "uf": "SP",
+          "city": "São Paulo",
+          "neighborhood": "Sé",
+          "street": "Praça da Sé"
+        }
+      },
+      "fixture": "viacep-01001000",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "cep.getAddressInfo.0015",
+      "fn": "cep.getAddressInfo",
+      "options": {},
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      },
+      "rules": [
+        "cep.R9"
+      ],
+      "args": [
+        "01001-000　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "cep.getAddressInfo.0016",
+      "fn": "cep.getAddressInfo",
+      "options": {},
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      },
+      "rules": [
+        "cep.R9"
+      ],
+      "args": [
+        "01001-000                                                                                                                                                                                                                                                😀😀😀😀😀😀😀😀"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "fixture": "sem-requisicao"
     }
   ]
 }

@@ -90,22 +90,28 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = legal_process::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = legal_process::format(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let formatted = request.flag("formatted")?;
-            let options = legal_process::GenerateOptions { formatted };
-            let result = legal_process::generate_with(options);
-            Ok(Value::from(result))
-        }
+        "isValid" => call_legal_process_is_valid(request),
+        "format" => call_legal_process_format(request),
+        "generate" => call_legal_process_generate(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_legal_process_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = legal_process::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_legal_process_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = legal_process::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_legal_process_generate(request: &Request) -> Result<Value, Failure> {
+    let formatted = request.flag("formatted")?;
+    let options = legal_process::GenerateOptions { formatted };
+    let result = legal_process::generate_with(options);
+    Ok(Value::from(result))
 }

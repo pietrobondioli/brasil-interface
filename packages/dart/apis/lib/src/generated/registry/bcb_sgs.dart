@@ -16,8 +16,8 @@ Map<String, Object?> _jsonSeriesPoint(bcb_sgs.SeriesPoint r) => {
 final Map<String, Entry> bcbSgsEntries = {
   'bcbSgs.getSeries': (a, o) async {
     final arg0 = a[0]! as int;
-    final arg1 = a[1]! as String;
-    final arg2 = a[2]! as String;
+    final arg1 = readText(a, 1, 'bcbSgs.getSeries', 'startDate');
+    final arg2 = readText(a, 2, 'bcbSgs.getSeries', 'endDate');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);

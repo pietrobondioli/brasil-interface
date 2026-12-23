@@ -56,19 +56,23 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "getByCode" => {
-            let code = request.text(0)?;
-            let result = municipality::get_by_code(code);
-            Ok(result.as_ref().map(municipality_municipality_info).into())
-        }
-        "getCodeByName" => {
-            let name = request.text(0)?;
-            let uf = request.text(1)?;
-            let result = municipality::get_code_by_name(name, uf)?;
-            Ok(Value::from(result))
-        }
+        "getByCode" => call_municipality_get_by_code(request),
+        "getCodeByName" => call_municipality_get_code_by_name(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_municipality_get_by_code(request: &Request) -> Result<Value, Failure> {
+    let code = request.text(0)?;
+    let result = municipality::get_by_code(code);
+    Ok(result.as_ref().map(municipality_municipality_info).into())
+}
+
+fn call_municipality_get_code_by_name(request: &Request) -> Result<Value, Failure> {
+    let name = request.text(0)?;
+    let uf = request.text(1)?;
+    let result = municipality::get_code_by_name(name, uf)?;
+    Ok(Value::from(result))
 }
 
 fn municipality_municipality_info(item: &municipality::MunicipalityInfo) -> Value {

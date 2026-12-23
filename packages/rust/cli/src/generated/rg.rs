@@ -131,33 +131,41 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let uf = request.text(1)?;
-            let check_digit = request.flag_or("checkDigit", true)?;
-            let options = rg::IsValidOptions { check_digit };
-            let result = rg::is_valid_with(value, uf, options)?;
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let uf = request.text(1)?;
-            let result = rg::format(value, uf)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let uf = request.text(1)?;
-            let result = rg::parse(value, uf)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let uf = request.option_text("uf")?;
-            let formatted = request.flag("formatted")?;
-            let options = rg::GenerateOptions { uf, formatted };
-            let result = rg::generate_with(options)?;
-            Ok(Value::from(result))
-        }
+        "isValid" => call_rg_is_valid(request),
+        "format" => call_rg_format(request),
+        "parse" => call_rg_parse(request),
+        "generate" => call_rg_generate(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_rg_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let uf = request.text(1)?;
+    let check_digit = request.flag_or("checkDigit", true)?;
+    let options = rg::IsValidOptions { check_digit };
+    let result = rg::is_valid_with(value, uf, options)?;
+    Ok(Value::from(result))
+}
+
+fn call_rg_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let uf = request.text(1)?;
+    let result = rg::format(value, uf)?;
+    Ok(Value::from(result))
+}
+
+fn call_rg_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let uf = request.text(1)?;
+    let result = rg::parse(value, uf)?;
+    Ok(Value::from(result))
+}
+
+fn call_rg_generate(request: &Request) -> Result<Value, Failure> {
+    let uf = request.option_text("uf")?;
+    let formatted = request.flag("formatted")?;
+    let options = rg::GenerateOptions { uf, formatted };
+    let result = rg::generate_with(options)?;
+    Ok(Value::from(result))
 }

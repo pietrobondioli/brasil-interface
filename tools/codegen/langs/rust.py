@@ -31,6 +31,19 @@ def module_of(d: Domain) -> str:
     return names.snake(d.id)
 
 
+def area_of(d: Domain) -> str:
+    """Return the file and module name of a domain's pins: the apis half of a split domain (DEC-3) gets `_apis`."""
+    return f"{module_of(d)}_apis" if d.split == "apis" else module_of(d)
+
+
+def path_of(d: Domain) -> str:
+    """Return a domain's module path where both crates are in view.
+
+    The apis half of a split domain (DEC-3) is written in full, because its module has the core half's name.
+    """
+    return f"brasil_interface_apis::{module_of(d)}" if d.split == "apis" else module_of(d)
+
+
 def owned_type(t: str, m: str) -> str:
     """Return the Rust type of a returned contract type, in the domain's module."""
     if (item := inner(t, "list")) is not None:
@@ -48,7 +61,7 @@ def param_type(t: str, m: str) -> str:
 
 def ret_type(f: Function, d: Domain) -> str:
     """Return the Rust return type of a function's public signature."""
-    plain = owned_type(f.returns, module_of(d))
+    plain = owned_type(f.returns, path_of(d))
     if not f.can_fail:
         return plain
     return f"Called<{plain}>" if d.package == "apis" else f"Result<{plain}, Error>"
@@ -62,17 +75,30 @@ def pin(params: list[str], returns: str, target: str) -> list[str]:
         return [one]
     if len(head) <= WIDTH:
         return [head, f"    {target};"]
-    return ["const _: fn(", *(f"    {p}," for p in params), f") -> {returns} = {target};"]
+    last = f") -> {returns} = {target};"
+    if len(last) <= WIDTH:
+        return ["const _: fn(", *(f"    {p}," for p in params), last]
+    return ["const _: fn(", *(f"    {p}," for p in params), f") -> {returns} =", f"    {target};"]
 
 
-def options_type(d: Domain, f: Function) -> str:
-    """Return the options type of a function. All clients share one (C-NET-5)."""
-    return "ClientOptions" if d.package == "apis" else f"{module_of(d)}::{names.pascal(f.op)}Options"
+CLIENT_KEYS = {"baseUrl", "timeout", "userAgent"}
+
+
+def options_type(d: Domain, f: Function, module: str | None = None) -> str:
+    """Return the options type of a function.
+
+    The clients share ClientOptions. A call with an option of its own has its own type, which holds the client options
+    too (C-NET-5).
+    """
+    own = {o.name for o in f.options} - CLIENT_KEYS
+    if d.package == "apis" and not own:
+        return "ClientOptions"
+    return f"{module or path_of(d)}::{names.pascal(f.op)}Options"
 
 
 def pins(d: Domain) -> list[str]:
     """Return the signature pins of a domain: one per function, and one per options form."""
-    m = module_of(d)
+    m = path_of(d)
     out: list[str] = []
     for f in d.functions:
         params = [param_type(p["type"], m) for p in f.params]
@@ -225,7 +251,7 @@ def pin_file(d: Domain) -> str:
         items = [
             *(["ApiError"] if fallible else []),
             *(["ClientOptions"] if any(f.options for f in d.functions) else []),
-            m,
+            *([] if d.split == "apis" else [m]),  # the apis half of a split domain names its full path (DEC-3)
         ]
     else:
         items = [*(["Error"] if fallible else []), m]
@@ -251,7 +277,7 @@ def index_file(areas: list[Domain]) -> str:
             f"// {HEADER}",
             "// Signature pins: one module per area, in the files beside this one.",
             "",
-            *(f"mod {module_of(d)};" for d in areas),
+            *(f"mod {name};" for name in sorted(area_of(d) for d in areas)),
             "",
         ]
     )
@@ -260,5 +286,5 @@ def index_file(areas: list[Domain]) -> str:
 def render(domains: list[Domain]) -> dict[str, str]:
     """Render the pins of each area and their index, and the core data tables."""
     areas = [d for d in domains if d.functions]
-    files = {f"{AREAS}/{module_of(d)}.rs": pin_file(d) for d in areas}
+    files = {f"{AREAS}/{area_of(d)}.rs": pin_file(d) for d in areas}
     return {OUT: index_file(areas), **files, **data_files(domains)}

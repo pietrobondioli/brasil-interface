@@ -1,0 +1,21 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://brasilapi.com.br/api/registrobr/v1/xq7zk2pw9-verifica.com.br"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "status_code": 0,
+        "status": "AVAILABLE",
+        "fqdn": "xq7zk2pw9-verifica.com.br",
+        "fqdnace": "",
+        "exempt": false
+      }
+    }
+  }
+]

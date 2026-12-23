@@ -38,6 +38,22 @@ defmodule BrasilInterface.Apis.Shape do
     end
   end
 
+  @doc "The text when it has exactly `count` ASCII digits, or a shape error (brasilApi.R4, R12, R14)."
+  @spec digits(String.t(), String.t(), pos_integer()) :: String.t()
+  def digits(function, value, count) do
+    if Regex.match?(~r/\A[0-9]+\z/, value) and byte_size(value) == count,
+      do: value,
+      else: raise(mismatch(function))
+  end
+
+  # The value under `key`: a key the reply does not send is a shape error (C-ERR-2).
+  defp present(function, map, key) do
+    case Map.fetch(map, key) do
+      {:ok, value} -> value
+      :error -> raise mismatch(function)
+    end
+  end
+
   @doc "The `id` under `key`, as text: the API writes it as a number or as text."
   @spec id(String.t(), map(), String.t()) :: String.t()
   def id(function, map, key) do
@@ -45,6 +61,42 @@ defmodule BrasilInterface.Apis.Shape do
       value when is_integer(value) and abs(value) <= @max_safe -> Integer.to_string(value)
       value when is_binary(value) -> value
       _other -> raise mismatch(function)
+    end
+  end
+
+  @doc "The text under `key`, or nil when the reply sends null. A key the reply does not send is a shape error."
+  @spec optional_text(String.t(), map(), String.t()) :: String.t() | nil
+  def optional_text(function, map, key) do
+    if present(function, map, key) == nil, do: nil, else: text(function, map, key)
+  end
+
+  @doc "The whole number under `key`, or nil when the reply sends null."
+  @spec optional_int(String.t(), map(), String.t()) :: integer() | nil
+  def optional_int(function, map, key) do
+    case present(function, map, key) do
+      nil -> nil
+      value when is_integer(value) -> value
+      _other -> raise mismatch(function)
+    end
+  end
+
+  @doc "The JSON number under `key` as short decimal text, with no exponent: `13.75`, and `13` for `13.0` (brasilApi.R18)."
+  @spec decimal(String.t(), map(), String.t()) :: String.t()
+  def decimal(function, map, key) do
+    text =
+      case Map.get(map, key) do
+        %{"\u0001" => text} = number when map_size(number) == 1 and is_binary(text) -> text
+        _other -> ""
+      end
+
+    unless Regex.match?(~r/\A-?[0-9]+(?:\.[0-9]+)?\z/, text), do: raise(mismatch(function))
+
+    if String.contains?(text, ".") do
+      text
+      |> String.trim_trailing("0")
+      |> String.trim_trailing(".")
+    else
+      text
     end
   end
 

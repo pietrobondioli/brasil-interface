@@ -129,7 +129,10 @@ class ConformanceTest {
       assertTrue(seen.keySet().containsAll(Set.of("message", "rule", "field")));
       assertTrue(String.valueOf(seen.get("message")).length() > 0);
       assertNotNull(seen.get("rule"));
-      assertEquals("invalid_argument".equals(seen.get("kind")), seen.get("field") != null);
+      // C-ERR-3: an invalid_argument names its field. An invalid_input may name one (run.py).
+      if ("invalid_argument".equals(seen.get("kind"))) {
+        assertNotNull(seen.get("field"));
+      }
       // Whole seconds, within one second as run.py allows (RETRY_AFTER_SLACK).
       if (error.get("retryAfter") instanceof Number wantAfter
           && seen.get("retryAfter") instanceof Number seenAfter) {

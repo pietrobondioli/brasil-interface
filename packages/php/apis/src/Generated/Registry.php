@@ -13,6 +13,8 @@ final class Registry
     {
         return [
             ...BcbSgsRegistry::calls(),
+            ...BrasilApiRegistry::calls(),
+            ...CepRegistry::calls(),
             ...IbgeRegistry::calls(),
         ];
     }
@@ -22,6 +24,8 @@ final class Registry
     {
         return [
             ...BcbSgsRegistry::options(),
+            ...BrasilApiRegistry::options(),
+            ...CepRegistry::options(),
             ...IbgeRegistry::options(),
         ];
     }

@@ -13,15 +13,15 @@ const Map<String, List<String>> passportDeclared = {
 /// The entries of passport, by function id.
 final Map<String, Entry> passportEntries = {
   'passport.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'passport.isValid', 'value');
     return passport.isValid(arg0);
   },
   'passport.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'passport.format', 'value');
     return passport.format(arg0);
   },
   'passport.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'passport.parse', 'value');
     return passport.parse(arg0);
   },
   'passport.generate': (a, o) => passport.generate(),

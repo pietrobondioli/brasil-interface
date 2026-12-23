@@ -90,47 +90,96 @@ defmodule BrasilInterface.Apis.Http do
     error in Error -> {:error, error}
   end
 
-  @doc "The JSON of a reply body, or nil when it is not JSON: no reply shape accepts nil."
-  @spec json(String.t()) :: term()
-  def json(text) do
+  @doc "The JSON of a reply body, or nil when it is not JSON: no reply shape accepts nil. `keep_numbers` reads each number as its text."
+  @spec json(String.t(), boolean()) :: term()
+  def json(text, keep_numbers \\ false) do
+    text = if keep_numbers, do: numbers_as_text(text), else: text
+
     case JSON.decode(text) do
       {:ok, value} -> value
       {:error, _reason} -> nil
     end
   end
 
-  @doc "GET with the retries of C-NET-3. Gives a 2xx or 404 reply, and an error for anything else."
-  @spec get(map(), String.t(), non_neg_integer()) :: {:ok, map()} | {:error, Error.t()}
-  def get(client, path, attempt \\ 0) do
-    result = request(client, path)
-    outcome(result, client, path, attempt)
+  # A string, or a JSON number. A string is matched first, so a number inside one is not a token. The closing
+  # quote is optional: an unclosed string then takes the rest of the body, so matching never restarts inside it.
+  defp json_token, do: ~r/"(?:[^"\\]|\\.)*"?|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/
+
+  @doc ~S"""
+  The body with each JSON number written as {"\u0001": "<its text>"}, so the decoder keeps the digits of 0.0000001
+  and of 1e-3 (brasilApi.R18). Only an object with that key is a number; a string never is.
+  """
+  @spec numbers_as_text(String.t()) :: String.t()
+  def numbers_as_text(text) do
+    Regex.replace(json_token(), text, fn
+      "\"" <> _rest = token -> token
+      token -> ~s({"\\u0001":"#{token}"})
+    end)
   end
 
-  defp outcome({:ok, %{status: status} = reply}, _client, _path, _attempt)
+  @typedoc "The field and rule of a 400 the service sends for the caller's value (brasilApi.R2)."
+  @type refusal :: {String.t(), String.t()} | nil
+
+  @doc """
+  GET with the retries of C-NET-3. Gives a 2xx or 404 reply, and an error for anything else. A 400
+  is `invalid_input` when `refusal` names its field and rule, else `upstream`.
+  """
+  @spec get(map(), String.t(), refusal()) :: {:ok, map()} | {:error, Error.t()}
+  def get(client, path, refusal \\ nil), do: send_get(client, path, refusal, 0)
+
+  defp send_get(client, path, refusal, attempt) do
+    result = request(client, path)
+    outcome(result, client, path, refusal, attempt)
+  end
+
+  defp outcome({:ok, %{status: status} = reply}, _client, _path, _refusal, _attempt)
        when status in 200..299 or status == 404,
        do: {:ok, reply}
 
-  defp outcome({:ok, %{status: status}}, client, path, attempt) when status in @retry_status,
-    do: retry(client, path, attempt, upstream(client, status))
+  defp outcome({:ok, %{status: 400}}, client, _path, {field, rule}, _attempt),
+    do:
+      {:error,
+       Error.bad_input(client.function, field, rule, "#{client.function}: refused by the service")}
 
-  defp outcome({:ok, %{status: status}}, client, _path, _attempt),
+  defp outcome({:ok, %{status: status}}, client, path, refusal, attempt)
+       when status in @retry_status,
+       do: retry(client, path, refusal, attempt, upstream(client, status))
+
+  defp outcome({:ok, %{status: status}}, client, _path, _refusal, _attempt),
     do: {:error, upstream(client, status)}
 
-  defp outcome({:error, %Error{kind: kind} = error}, client, path, attempt)
+  defp outcome({:error, %Error{kind: kind} = error}, client, path, refusal, attempt)
        when kind in [:network, :timeout],
-       do: retry(client, path, attempt, error)
+       do: retry(client, path, refusal, attempt, error)
 
-  defp outcome({:error, error}, _client, _path, _attempt), do: {:error, error}
+  defp outcome({:error, error}, _client, _path, _refusal, _attempt), do: {:error, error}
 
-  @doc "The JSON of a 2xx reply. A 404 is not_found."
-  @spec get_json(map(), String.t()) :: {:ok, term()} | {:error, Error.t()}
-  def get_json(client, path) do
-    with {:ok, reply} <- get(client, path) do
+  @doc "The JSON of a 2xx reply. A 404 is not_found. `keep_numbers` reads each number as its text (see numbers_as_text)."
+  @spec get_json(map(), String.t(), refusal(), boolean()) :: {:ok, term()} | {:error, Error.t()}
+  def get_json(client, path, refusal \\ nil, keep_numbers \\ false) do
+    with {:ok, reply} <- get(client, path, refusal) do
       if reply.status == 404,
         do:
           {:error,
            Error.new(:not_found, client.function, "#{client.function}: HTTP 404", "C-ERR-2")},
-        else: {:ok, json(reply.text)}
+        else: {:ok, json(reply.text, keep_numbers)}
+    end
+  end
+
+  @doc "The record of a 2xx reply, read by `read` from its JSON; nil for a 404, which means none (C-NULL-1)."
+  @spec record(map(), String.t(), refusal(), (term() -> term())) ::
+          {:ok, term() | nil} | {:error, Error.t()}
+  def record(client, path, refusal, read) do
+    case get(client, path, refusal) do
+      {:ok, %{status: 404}} ->
+        {:ok, nil}
+
+      {:ok, reply} ->
+        body = json(reply.text)
+        shaped(client.function, fn -> read.(body) end)
+
+      {:error, _error} = error ->
+        error
     end
   end
 
@@ -160,8 +209,11 @@ defmodule BrasilInterface.Apis.Http do
       {~c"user-agent", String.to_charlist(client.user_agent)}
     ]
 
+    # httpc resends a 503 that has Retry-After by itself (autoretry defaults to infinity). C-NET-3
+    # allows only the client's own retries, so the option is off.
     options = [
       autoredirect: false,
+      autoretry: 0,
       ssl: [
         verify: :verify_peer,
         cacerts: :public_key.cacerts_get(),
@@ -206,11 +258,11 @@ defmodule BrasilInterface.Apis.Http do
     end
   end
 
-  defp retry(client, path, attempt, failure) do
+  defp retry(client, path, refusal, attempt, failure) do
     if attempt < length(@waits) do
       wait = Enum.at(@waits, attempt)
       Process.sleep(wait)
-      get(client, path, attempt + 1)
+      send_get(client, path, refusal, attempt + 1)
     else
       {:error, failure}
     end

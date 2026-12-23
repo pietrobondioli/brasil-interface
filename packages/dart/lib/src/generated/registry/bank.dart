@@ -22,12 +22,12 @@ Map<String, Object?> _jsonBankInfo(bank.BankInfo r) => {
 /// The entries of bank, by function id.
 final Map<String, Entry> bankEntries = {
   'bank.getByCode': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'bank.getByCode', 'code');
     final result = bank.getByCode(arg0);
     return result == null ? null : _jsonBankInfo(result);
   },
   'bank.getByIspb': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'bank.getByIspb', 'ispb');
     final result = bank.getByIspb(arg0);
     return result == null ? null : _jsonBankInfo(result);
   },
