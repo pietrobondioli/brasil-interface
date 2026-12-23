@@ -32,4 +32,13 @@ class CestTest < Minitest::Test
   def test_parse_a_wrong_length_is_r1
     assert_error(:invalid_input, "cest.parse", "cest.R1") { CEST.parse("01.001.0") }
   end
+
+  def test_valid_and_get_read_only_items_in_force
+    assert CEST.valid?("03.010.00")
+    refute CEST.valid?("01.110.00")
+    info = CEST.get("01.001.00")
+    assert_equal "0100100", info.cest
+    assert_equal [["II", "1.0", ["3815.12.10", "3815.12.90"]]], info.items.map { |i| [i.annex, i.item, i.ncm] }
+    assert_nil CEST.get("01.110.00")
+  end
 end

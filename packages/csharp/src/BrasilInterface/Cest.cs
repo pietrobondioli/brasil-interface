@@ -59,9 +59,11 @@ public static class Cest
         }
 
         return ItemsByCode.Value.TryGetValue(s, out IReadOnlyList<CestItem>? items)
-            ? new CestInfo(s, segment, items)
+            ? new CestInfo(s, segment, items.Select(CopyOf).ToArray())
             : null;
     }
+
+    private static CestItem CopyOf(CestItem item) => new(item.Annex, item.Item, item.Ncm.ToArray(), item.Description);
 
     /// <summary>The code as SS.III.SS (cest.R7). Raises invalid_input for a value of the wrong shape.</summary>
     public static string Format(string? value) => Digits.Mask("dd.ddd.dd", Require("cest.format", value));

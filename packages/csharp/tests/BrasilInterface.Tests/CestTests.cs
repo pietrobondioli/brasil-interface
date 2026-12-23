@@ -23,6 +23,12 @@ public class CestTests
     }
 
     [Fact]
+    public void GetReturnsANewListEachTime()
+    {
+        Assert.NotSame(Cest.Get("03.010.00")!.Items, Cest.Get("03.010.00")!.Items);
+    }
+
+    [Fact]
     public void FormatWritesTheMaskWithOrWithoutSeparatorsWithoutCheckingTheSegments()
     {
         Assert.Equal("01.001.00", Cest.Format("0100100"));

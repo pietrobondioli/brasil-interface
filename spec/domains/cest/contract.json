@@ -160,8 +160,8 @@
     {
       "id": "cest.R9",
       "text": {
-        "pt-BR": "Cada NCM é uma lista de textos como estão impressos na fonte. Uma entrada começa em um texto de três ou mais dígitos, ou em \"Capítulo\" ou \"Capítulos\"; os outros textos ficam na entrada anterior. Juntar a lista com espaços dá a célula impressa. Uma entrada pode ser um código completo, um prefixo (`4010.3`) ou um capítulo (`Capítulo 33`), e não é sempre uma NCM válida. A vírgula final impressa fica na entrada (`8704.31.30,`). Célula vazia dá lista vazia. Nada é completado, descartado ou corrigido",
-        "en": "Each NCM is a list of texts exactly as printed in the source. An entry starts at a text of three or more digits, or at \"Capítulo\" or \"Capítulos\"; the other texts stay in the entry before them. Joining the list with spaces gives the printed cell. An entry can be a full code, a prefix (`4010.3`) or a chapter (`Capítulo 33`), and is not always a valid NCM. A trailing comma as printed stays in the entry (`8704.31.30,`). An empty cell gives an empty list. Nothing is completed, dropped or fixed"
+        "pt-BR": "Cada NCM é uma lista de textos como estão impressos na fonte. Uma entrada começa em um texto de três ou mais dígitos, ou em \"Capítulo\" ou \"Capítulos\"; os outros textos ficam na entrada anterior. A fonte põe algumas entradas juntas, sem espaço, em linhas como `22052208.90.00` (`2205` e `2208.90.00`, em duas quebras de parágrafo da fonte). Nessas linhas o build separa as entradas pelas quebras da fonte, e juntar a lista com espaços não dá a célula impressa. Nas outras linhas, juntar a lista com espaços dá a célula impressa. A checagem `check_glued` em `spec/tools/cest_data.py` para o build se um desses textos admite mais de um corte em entradas de quatro dígitos. Uma entrada pode ser um código completo, um prefixo (`4010.3`) ou um capítulo (`Capítulo 33`), e não é sempre uma NCM válida. A vírgula final impressa fica na entrada (`8704.31.30,`). Célula vazia dá lista vazia. Nada é completado, descartado ou corrigido",
+        "en": "Each NCM is a list of texts exactly as printed in the source. An entry starts at a text of three or more digits, or at \"Capítulo\" or \"Capítulos\"; the other texts stay in the entry before them. The source sometimes prints entries together, without a space, in rows such as `22052208.90.00` (`2205` and `2208.90.00`, in two paragraphs of the source). In those rows the build splits the entries at the source's paragraph breaks, so joining the list with spaces does not give the printed cell. In the other rows, joining the list with spaces gives the printed cell. The check `check_glued` in `spec/tools/cest_data.py` stops the build if one of those texts can be cut into four-digit entries in more than one way. An entry can be a full code, a prefix (`4010.3`) or a chapter (`Capítulo 33`), and is not always a valid NCM. A trailing comma as printed stays in the entry (`8704.31.30,`). An empty cell gives an empty list. Nothing is completed, dropped or fixed"
       },
       "provenance": "convention",
       "sources": []
@@ -245,8 +245,8 @@
     "get": {
       "kind": "lookup",
       "summary": {
-        "pt-BR": "Registro do código: forma SSIIISS, nome do segmento e os itens em vigor, em ordem de anexo. none se o código não tem item em vigor.",
-        "en": "Record of the code: SSIIISS form, segment name and the items in force, in annex order. none if the code has no item in force."
+        "pt-BR": "Registro do código: forma SSIIISS, nome do segmento e os itens em vigor, em ordem de anexo e, dentro de cada anexo, em ordem numérica de item (1.0 antes de 10.0). none se o código não tem item em vigor.",
+        "en": "Record of the code: SSIIISS form, segment name and the items in force, in annex order and, within each annex, in numeric item order (1.0 before 10.0). none if the code has no item in force."
       },
       "params": [
         {
@@ -262,6 +262,7 @@
         "cest.R2",
         "cest.R3",
         "cest.R4",
+        "cest.R5",
         "cest.R6",
         "cest.R9"
       ],
@@ -1062,6 +1063,59 @@
         "kind": "official",
         "id": "conv-icms-142-2018",
         "locator": "Anexo XXVI, item 55.0"
+      }
+    },
+{
+      "id": "cest.isValid.0012",
+      "fn": "cest.isValid",
+      "args": [
+        "0100100                                                                                                                                                                                                                                                         "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R3",
+        "cest.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+{
+      "id": "cest.isValid.0013",
+      "fn": "cest.isValid",
+      "args": [
+        "0100100                                                                                                                                                                                                                                                          "
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cest.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+{
+      "id": "cest.isValid.0014",
+      "fn": "cest.isValid",
+      "args": [
+        "0100100😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cest.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
       }
     }
   ]

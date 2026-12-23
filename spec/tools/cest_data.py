@@ -41,6 +41,7 @@ LICENCE: Final = (
     "(Lei 9.610/1998, art. 8, IV). Nenhuma licença declarada no site do CONFAZ."
 )
 NCM_CODE_RE: Final = re.compile(r"^\d{4}(\.\d{2}(\.\d{2})?)?$")
+GLUED_ENTRY_RE: Final = re.compile(r"\d{4}(?:\.\d{1,2}){0,2},?")
 
 
 def archive(source_id: str) -> dict[str, Any]:
@@ -208,6 +209,36 @@ def check_rows(raw: str, in_force: list[src.Row]) -> None:
             sys.exit(f"cest_data: no row of the archive matches {row.annex} {row.item} {row.cest}")
 
 
+def cuts(text: str) -> list[list[str]]:
+    """Return every way to cut text into NCM entries (4 digits, then up to two dotted parts), spaces skipped."""
+    if not text:
+        return [[]]
+    if text[0] == " ":
+        return cuts(text[1:])
+    found: list[list[str]] = []
+    for n in range(1, len(text) + 1):
+        if GLUED_ENTRY_RE.fullmatch(text[:n]):
+            found += [[text[:n], *rest] for rest in cuts(text[n:])]
+    return found
+
+
+def check_glued(raw: str) -> None:
+    """Fail if a run-together NCM cell can be cut into entries in more than one way.
+
+    The build cuts such a cell at the paragraph breaks of the source, so no guess is made. A text that can be cut
+    two ways would make the cut depend on that markup alone, and the build stops. A text with no cut (a typo such
+    as 008.13) is kept as the source prints it.
+    """
+    for tr in re.findall(r"<tr[^>]*>.*?</tr>", raw, flags=re.DOTALL):
+        for cell in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.DOTALL)[2:-1]:
+            paras = [
+                src.norm(html.unescape(re.sub(r"<[^>]+>", "", p)))
+                for p in re.findall(r"<p[^>]*>(.*?)</p>", cell, flags=re.DOTALL)
+            ]
+            if len(paras) > 1 and len(cuts("".join(paras))) > 1:
+                sys.exit(f"cest_data: the NCM text {''.join(paras)!r} can be cut into entries in more than one way")
+
+
 def read_coming() -> list[src.Row]:
     """Read the Anexo XIV rows of Convênio ICMS 166/26, after checking that it says when it takes effect."""
     raw = read_archive(COMING_ID)
@@ -227,6 +258,7 @@ def main() -> None:
     if cells != sum(1 for r in reading.rows if r.cest):
         sys.exit(f"cest_data: {cells} CEST cells in the archive, rows read do not match")
     check_rows(raw, reading.in_force())
+    check_glued(raw)
     coming = read_coming() if AS_OF < COMING_DATE else []
     files = outputs(reading, coming)
     if "--write" in sys.argv:

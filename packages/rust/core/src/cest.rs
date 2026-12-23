@@ -164,6 +164,7 @@ mod tests {
         );
         assert_eq!(info.items.len(), 3);
         assert_eq!(info.items[0].ncm, ["2202.10.00", "2202.99.00"]);
+        assert_eq!(get("03.003.00").unwrap().items[0].annex, "IV");
         assert_eq!(get("01.999.00").unwrap().items[0].ncm, Vec::<String>::new());
         assert!(get("01.110.00").is_none());
         assert!(!is_valid("99.999.99"));

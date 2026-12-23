@@ -708,6 +708,59 @@
    }
   },
   {
+   "id": "cest.isValid.0012",
+   "fn": "cest.isValid",
+   "args": [
+    "0100100                                                                                                                                                                                                                                                         "
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cest.R1",
+    "cest.R3",
+    "cest.R5"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "cest.isValid.0013",
+   "fn": "cest.isValid",
+   "args": [
+    "0100100                                                                                                                                                                                                                                                          "
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cest.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "cest.isValid.0014",
+   "fn": "cest.isValid",
+   "args": [
+    "0100100😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cest.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
    "id": "cest.parse.0001",
    "fn": "cest.parse",
    "args": [

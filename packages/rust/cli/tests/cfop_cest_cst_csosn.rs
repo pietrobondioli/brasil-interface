@@ -91,10 +91,8 @@ fn bad_values_name_their_error_kind() -> TestResult {
 
 #[test]
 fn cest_is_valid_and_get_read_the_table() -> TestResult {
-    assert_eq!(
-        run(&["cest", "is-valid", "03.010.00"])?.status.code(),
-        Some(0)
-    );
+    assert_eq!(stdout_of(&["cest", "is-valid", "03.010.00"], 0)?, "true\n");
+    assert_eq!(stdout_of(&["cest", "is-valid", "01.110.00"], 0)?, "false\n");
     assert!(stdout_of(&["cest", "get", "03.010.00"], 0)?.contains("\"items\""));
     Ok(())
 }

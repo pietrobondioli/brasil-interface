@@ -51,6 +51,11 @@ describe("cest", () => {
     expect(cest.get("01.999.00")?.items[0]?.ncm).toEqual([]);
   });
 
+  it("returns a copy, so a change to one result does not reach the next", () => {
+    cest.get("03.010.00")?.items[0]?.ncm.push("x");
+    expect(cest.get("03.010.00")?.items[0]?.ncm).toEqual(["2202.10.00", "2202.99.00"]);
+  });
+
   it("answers null for a bad value, an unknown segment, a code with no item in force", () => {
     expect(cest.get("")).toBeNull();
     expect(cest.get("99.999.99")).toBeNull();
