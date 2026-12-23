@@ -18,19 +18,19 @@ Map<String, Object?> _jsonNbsInfo(nbs.NbsInfo r) => {
 /// The entries of nbs, by function id.
 final Map<String, Entry> nbsEntries = {
   'nbs.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'nbs.isValid', 'value');
     return nbs.isValid(arg0);
   },
   'nbs.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'nbs.format', 'value');
     return nbs.format(arg0);
   },
   'nbs.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'nbs.parse', 'value');
     return nbs.parse(arg0);
   },
   'nbs.get': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'nbs.get', 'value');
     final result = nbs.get(arg0);
     return result == null ? null : _jsonNbsInfo(result);
   },

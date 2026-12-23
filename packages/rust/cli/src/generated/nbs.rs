@@ -94,28 +94,36 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = nbs::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = nbs::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = nbs::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "get" => {
-            let value = request.text(0)?;
-            let result = nbs::get(value);
-            Ok(result.as_ref().map(nbs_nbs_info).into())
-        }
+        "isValid" => call_nbs_is_valid(request),
+        "format" => call_nbs_format(request),
+        "parse" => call_nbs_parse(request),
+        "get" => call_nbs_get(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_nbs_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = nbs::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_nbs_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = nbs::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_nbs_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = nbs::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_nbs_get(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = nbs::get(value);
+    Ok(result.as_ref().map(nbs_nbs_info).into())
 }
 
 fn nbs_nbs_info(item: &nbs::NbsInfo) -> Value {

@@ -16,11 +16,11 @@ Map<String, Object?> _jsonServiceItemInfo(service_item.ServiceItemInfo r) => {
 /// The entries of serviceItem, by function id.
 final Map<String, Entry> serviceItemEntries = {
   'serviceItem.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'serviceItem.isValid', 'value');
     return service_item.isValid(arg0);
   },
   'serviceItem.get': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'serviceItem.get', 'value');
     final result = service_item.get(arg0);
     return result == null ? null : _jsonServiceItemInfo(result);
   },

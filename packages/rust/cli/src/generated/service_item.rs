@@ -56,18 +56,22 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = service_item::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "get" => {
-            let value = request.text(0)?;
-            let result = service_item::get(value);
-            Ok(result.as_ref().map(service_item_service_item_info).into())
-        }
+        "isValid" => call_service_item_is_valid(request),
+        "get" => call_service_item_get(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_service_item_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = service_item::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_service_item_get(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = service_item::get(value);
+    Ok(result.as_ref().map(service_item_service_item_info).into())
 }
 
 fn service_item_service_item_info(item: &service_item::ServiceItemInfo) -> Value {
