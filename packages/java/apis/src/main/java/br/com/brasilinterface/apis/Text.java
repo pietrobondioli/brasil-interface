@@ -53,8 +53,17 @@ final class Text {
     return uf;
   }
 
-  /** A code of seven ASCII digits, or {@code invalid_argument} naming {@code fn} (ibge.R2). */
+  /**
+   * A code of seven ASCII digits, or {@code invalid_argument} naming {@code fn} (ibge.R2). A value
+   * that is not text, or not valid UTF-8, is {@code invalid_input} first (C-NORM-1, DEC-342).
+   */
   static String codeOf(String fn, @Nullable String value) {
+    if (!withinCap(value)) {
+      throw Http.invalidInput(fn, "code", "C-NORM-8", fn + ": code is over 256 code points");
+    }
+    if (value == null || !wellFormed(value)) {
+      throw Http.invalidInput(fn, "code", "C-NORM-1", fn + ": code is not valid text");
+    }
     String code = trimmed(value);
     if (!SEVEN_DIGITS.matcher(code).matches()) {
       throw Http.invalidArgument(fn, "code", "ibge.R2", fn + ": code is not 7 digits");

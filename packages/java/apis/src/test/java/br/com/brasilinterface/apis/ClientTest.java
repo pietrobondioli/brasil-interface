@@ -87,7 +87,9 @@ class ClientTest {
       "not a url",
       "https://ho st",
       "https://host/ ",
-      "https://ho|st",
+      "https://host:0",
+      "https://host:65536",
+      "https://host:",
       "https://h" + (char) 0xe9 + "st",
       "https://host?",
       "https://host#",
@@ -108,13 +110,65 @@ class ClientTest {
             Http.clientOf(
                 FN, "https://default.example", ClientOptions.builder().userAgent(half).build()));
     assertInvalid(() -> Ibge.listMunicipalities(half));
-    assertInvalid(() -> Ibge.getMunicipality(half));
-    assertInvalid(() -> Ibge.getCnae(half));
+    // A code is an identifier: a lone surrogate is invalid_input (DEC-342).
+    assertEquals(
+        ApiErrorKind.INVALID_INPUT,
+        assertThrows(BrasilInterfaceApiException.class, () -> Ibge.getMunicipality(half))
+            .getKind());
+    assertEquals(
+        ApiErrorKind.INVALID_INPUT,
+        assertThrows(BrasilInterfaceApiException.class, () -> Ibge.getCnae(half)).getKind());
     assertEquals(
         ApiErrorKind.INVALID_INPUT,
         assertThrows(
                 BrasilInterfaceApiException.class, () -> BcbSgs.getSeries(433, half, "2024-01-01"))
             .getKind());
+  }
+
+  @Test
+  void hostsWithUnderscoreAndIpv6LiteralsAreAccepted() {
+    assertEquals(
+        "http://my_host.example:8080",
+        clientWith("http://my_host.example:8080", Duration.ofSeconds(1)).baseUrl());
+    assertEquals(
+        "http://[::1]:8080", clientWith("http://[::1]:8080", Duration.ofSeconds(1)).baseUrl());
+    assertEquals("http://[::1]:8080/a", Http.wire("http://[::1]:8080/a"));
+  }
+
+  @Test
+  void schemeIsAsciiLettersInAnyCaseAndNoUnicodeFolding() {
+    assertEquals("HTTPS://host", clientWith("HTTPS://host", Duration.ofSeconds(1)).baseUrl());
+    assertEquals("Http://host", clientWith("Http://host", Duration.ofSeconds(1)).baseUrl());
+    // U+017F folds to s and U+212A (Kelvin sign) to k under Unicode case folding: refused.
+    assertInvalid(
+        () -> clientWith("htt" + Character.toString(0x017F) + "://host", Duration.ofSeconds(1)));
+    assertInvalid(
+        () -> clientWith("https" + Character.toString(0x017F) + "://host", Duration.ofSeconds(1)));
+    assertInvalid(
+        () ->
+            clientWith(
+                "https://" + Character.toString(0x212A) + ".example", Duration.ofSeconds(1)));
+  }
+
+  @Test
+  void refusedUrlCharsAndBadPercentsAreEncodedForTheTarget() {
+    assertEquals("https://ho%7Cst/a%7Bb", Http.wire("https://ho|st/a{b"));
+    assertEquals("https://host/a%25zz", Http.wire("https://host/a%zz"));
+    assertEquals("https://host/%5B%5D%22", Http.wire("https://host/[]\""));
+  }
+
+  @Test
+  void nullIdentifierIsInvalidInputBeforeAnyRequest() {
+    assertEquals(
+        ApiErrorKind.INVALID_INPUT,
+        assertThrows(BrasilInterfaceApiException.class, () -> Ibge.getMunicipality(null))
+            .getKind());
+    assertEquals(
+        ApiErrorKind.INVALID_INPUT,
+        assertThrows(BrasilInterfaceApiException.class, () -> Ibge.getCnae(null)).getKind());
+    assertEquals(
+        ApiErrorKind.INVALID_INPUT,
+        assertThrows(BrasilInterfaceApiException.class, () -> Cep.getAddressInfo(null)).getKind());
   }
 
   @Test

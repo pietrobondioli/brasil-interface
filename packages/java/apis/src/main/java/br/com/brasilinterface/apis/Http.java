@@ -1,22 +1,21 @@
 package br.com.brasilinterface.apis;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
 import java.net.URI;
-import java.net.URISyntaxException;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.time.DateTimeException;
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
-import java.time.ZoneOffset;
 import java.util.List;
-import java.util.Locale;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.regex.Matcher;
@@ -39,24 +38,17 @@ final class Http {
   // A longer timeout is capped here: it is still far beyond any real request.
   private static final Duration LONGEST = Duration.ofSeconds(Integer.MAX_VALUE);
   private static final int MAX_PORT = 65_535;
-  private static final Pattern SECONDS = Pattern.compile("[0-9]+");
-  // The lookbehind keeps a long run inside the text linear.
-  private static final Pattern SPACES_AROUND = Pattern.compile("^[ \\t]+|(?<![ \\t])[ \\t]+$");
-  // The three forms of RFC 9110, section 5.6.7. The weekday is not checked.
-  private static final List<Pattern> HTTP_DATES =
-      List.of(
-          Pattern.compile(
-              "[A-Z][a-z]{2}, (?<day>[0-9]{2}) (?<month>[A-Z][a-z]{2}) (?<year>[0-9]{4})"
-                  + " (?<time>[0-9:]{8}) GMT"),
-          Pattern.compile(
-              "[A-Z][a-z]{5,8}, (?<day>[0-9]{2})-(?<month>[A-Z][a-z]{2})-(?<year>[0-9]{2})"
-                  + " (?<time>[0-9:]{8}) GMT"),
-          Pattern.compile(
-              "[A-Z][a-z]{2} (?<month>[A-Z][a-z]{2}) (?<day>[ 0-9][0-9]) (?<time>[0-9:]{8})"
-                  + " (?<year>[0-9]{4})"));
-  // Fixed names: a locale never changes which month a name is.
-  private static final List<String> MONTHS =
-      List.of("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec");
+  // A socket timeout on the URL path comes this long after the deadline, so the caller's deadline
+  // is the one that answers.
+  private static final long SOCKET_GRACE_MILLIS = 1_000;
+  // The scheme in ASCII letters (DEC-349). The host is a name or an IPv6 literal, checked by its
+  // characters, not by a parser's grammar, so an underscore is allowed (DEC-350).
+  private static final Pattern BASE_URL =
+      Pattern.compile(
+          "(?i)(https?)://(\\[[0-9a-f:.]+]|[^/?#:\\[\\]]+)(?::([0-9]{1,5}))?(/[^?#]*)?");
+  // The characters java.net.URI refuses, and a % not followed by two hex digits (DEC-348).
+  private static final Pattern REFUSED =
+      Pattern.compile("[\"<>\\\\^`{|}\\[\\]]|%(?![0-9A-Fa-f]{2})");
 
   /**
    * The one client of every call. Tests that need the default host replace it, one at a time (see
@@ -76,6 +68,11 @@ final class Http {
 
   /** A 2xx or 404 reply. */
   record Reply(int status, String text) {}
+
+  /**
+   * The status, the Retry-After header and the body; the body is null when it is over the limit.
+   */
+  record Raw(int status, @Nullable String retryAfter, @Nullable ByteBuffer body) {}
 
   /** The field and rule of a 400 the service sends for the caller's value (brasilApi.R2). */
   record Refusal(String field, String rule) {}
@@ -117,22 +114,38 @@ final class Http {
 
   /**
    * Whether the text is an absolute http or https URL with a host and no query or fragment
-   * (C-NET-2). A bare {@code ?} gives an empty raw query, not null.
+   * (C-NET-2), and a port of 1 to 65535 when it has one.
    */
   private static boolean absolute(String text) {
-    try {
-      URI uri = new URI(text);
-      String scheme = String.valueOf(uri.getScheme()).toLowerCase(Locale.ROOT);
-      return uri.isAbsolute()
-          && uri.getHost() != null
-          && uri.getRawQuery() == null
-          && uri.getRawFragment() == null
-          && uri.getPort() != 0
-          && uri.getPort() <= MAX_PORT
-          && ("http".equals(scheme) || "https".equals(scheme));
-    } catch (URISyntaxException e) {
+    Matcher m = BASE_URL.matcher(text);
+    if (!m.matches()) {
       return false;
     }
+    if (m.group(3) == null) {
+      return true;
+    }
+    int port = Integer.parseInt(m.group(3));
+    return port >= 1 && port <= MAX_PORT;
+  }
+
+  /**
+   * The base URL as the request sends it: the characters java.net.URI refuses are percent-encoded
+   * (DEC-348). An IPv6 literal keeps its brackets. The text is already checked by {@link
+   * #clientOf}.
+   */
+  static String wire(String root) {
+    Matcher m = BASE_URL.matcher(root);
+    m.matches();
+    String host = m.group(2);
+    String port = m.group(3) == null ? "" : ":" + m.group(3);
+    String path = m.group(4) == null ? "" : m.group(4);
+    return m.group(1) + "://" + (host.startsWith("[") ? host : encode(host)) + port + encode(path);
+  }
+
+  private static String encode(String text) {
+    return REFUSED
+        .matcher(text)
+        .replaceAll(r -> String.format("%%%02X", (int) r.group().charAt(0)));
   }
 
   static BrasilInterfaceApiException invalidArgument(
@@ -253,17 +266,30 @@ final class Http {
   private static Reply request(Client client, String path) {
     String fn = client.fn();
     Duration limit = client.timeout().compareTo(LONGEST) > 0 ? LONGEST : client.timeout();
+    URI uri = URI.create(wire(client.baseUrl()) + path);
+    // java.net.http refuses a host that java.net.URI does not parse (an underscore):
+    // HttpURLConnection
+    // sends those. It resends a GET on a silent close too, as java.net.http does (DEC-99).
+    if (uri.getHost() == null) {
+      return viaUrlConnection(fn, uri, client.userAgent(), limit);
+    }
     HttpRequest request =
-        HttpRequest.newBuilder(URI.create(client.baseUrl() + path))
+        HttpRequest.newBuilder(uri)
             .header("accept", "application/json")
             .header("user-agent", client.userAgent())
             .GET()
             .build();
     // The deadline runs over the whole exchange, body included: the body handler completes last.
-    CompletableFuture<HttpResponse<String>> pending =
-        transport.sendAsync(request, HttpResponse.BodyHandlers.ofString());
+    CompletableFuture<HttpResponse<byte[]>> pending =
+        transport.sendAsync(request, ReplyBody::handlerFor);
     try {
-      return reply(fn, pending.get(limit.toNanos(), TimeUnit.NANOSECONDS));
+      HttpResponse<byte[]> response = pending.get(limit.toNanos(), TimeUnit.NANOSECONDS);
+      return reply(
+          fn,
+          new Raw(
+              response.statusCode(),
+              response.headers().firstValue("retry-after").orElse(null),
+              ReplyBody.wrapped(response.body())));
     } catch (TimeoutException e) {
       pending.cancel(true);
       throw error(ApiErrorKind.TIMEOUT, fn, "C-ERR-2", "timeout", e);
@@ -275,10 +301,57 @@ final class Http {
     }
   }
 
-  private static Reply reply(String fn, HttpResponse<String> response) {
-    if (response.statusCode() == 429) {
+  /**
+   * The same GET through HttpURLConnection, which has no total deadline: it runs on its own thread
+   * and the caller stops waiting at the limit. The socket timeouts sit just past the limit, so the
+   * thread ends by itself soon after.
+   */
+  private static Reply viaUrlConnection(String fn, URI uri, String agent, Duration limit) {
+    FutureTask<Raw> exchange = new FutureTask<>(() -> urlExchange(uri, agent, limit));
+    Thread.ofVirtual().start(exchange);
+    try {
+      return reply(fn, exchange.get(limit.toNanos(), TimeUnit.NANOSECONDS));
+    } catch (TimeoutException e) {
+      exchange.cancel(true);
+      throw error(ApiErrorKind.TIMEOUT, fn, "C-ERR-2", "timeout", e);
+    } catch (ExecutionException e) {
+      throw error(ApiErrorKind.NETWORK, fn, "C-ERR-2", "network", e);
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw error(ApiErrorKind.NETWORK, fn, "C-ERR-2", "interrupted", e);
+    }
+  }
+
+  private static Raw urlExchange(URI uri, String agent, Duration limit) throws IOException {
+    HttpURLConnection connection = (HttpURLConnection) uri.toURL().openConnection();
+    int millis = (int) Math.min(limit.toMillis() + SOCKET_GRACE_MILLIS, Integer.MAX_VALUE);
+    connection.setInstanceFollowRedirects(false);
+    connection.setConnectTimeout(millis);
+    connection.setReadTimeout(millis);
+    connection.setRequestProperty("accept", "application/json");
+    connection.setRequestProperty("user-agent", agent);
+    try {
+      int status = connection.getResponseCode();
+      String retryAfter = connection.getHeaderField("retry-after");
+      @Nullable ByteBuffer body = ByteBuffer.allocate(0);
+      if (ReplyBody.readsBody(status)) {
+        try (InputStream in = connection.getInputStream()) {
+          body = ReplyBody.wrapped(in.readNBytes(ReplyBody.MAX + 1));
+        }
+      }
+      return new Raw(status, retryAfter, body);
+    } finally {
+      connection.disconnect();
+    }
+  }
+
+  /**
+   * The reply, or the error a 429, an over-size body or a body that is not UTF-8 gives (C-ERR-2).
+   */
+  private static Reply reply(String fn, Raw raw) {
+    if (raw.status() == 429) {
       Optional<Duration> retryAfter =
-          retryAfterOf(response.headers().firstValue("retry-after").orElse(""));
+          RetryAfter.retryAfterOf(raw.retryAfter() == null ? "" : raw.retryAfter());
       throw new BrasilInterfaceApiException(
           ApiErrorKind.RATE_LIMITED,
           fn,
@@ -287,66 +360,19 @@ final class Http {
           Optional.empty(),
           retryAfter);
     }
-    return new Reply(response.statusCode(), response.body());
-  }
-
-  /**
-   * The time a {@code Retry-After} header asks for, or empty for one in neither of its two forms
-   * (C-NET-3). Spaces and tabs around the value do not count.
-   */
-  static Optional<Duration> retryAfterOf(String header) {
-    String text = SPACES_AROUND.matcher(header).replaceAll("");
-    if (SECONDS.matcher(text).matches()) {
-      try {
-        return Optional.of(Duration.ofSeconds(Long.parseLong(text)));
-      } catch (NumberFormatException e) {
-        return Optional.empty();
-      }
+    if (!ReplyBody.readsBody(raw.status())) {
+      return new Reply(raw.status(), "");
     }
-    Optional<Instant> when = httpDate(text);
-    if (when.isEmpty()) {
-      return Optional.empty();
+    ByteBuffer body = raw.body();
+    if (body == null) {
+      throw error(ApiErrorKind.UPSTREAM, fn, "C-ERR-2", "reply body is over 10 MiB");
     }
-    Duration left = Duration.between(Instant.now(), when.get());
-    return Optional.of(left.isNegative() ? Duration.ZERO : left);
-  }
-
-  /** The instant of an HTTP date in one of its three forms, or empty for anything else. */
-  private static Optional<Instant> httpDate(String text) {
-    for (Pattern form : HTTP_DATES) {
-      Matcher m = form.matcher(text);
-      if (m.matches()) {
-        return instantOf(m);
-      }
-    }
-    return Optional.empty();
-  }
-
-  /** The UTC instant of a matched HTTP date, or empty when the date or the time does not exist. */
-  private static Optional<Instant> instantOf(Matcher m) {
-    String year = m.group("year");
-    int month = MONTHS.indexOf(m.group("month")) + 1;
     try {
-      LocalDate date =
-          LocalDate.of(
-              year.length() == 2 ? fullYear(year) : Integer.parseInt(year),
-              month,
-              Integer.parseInt(m.group("day").trim()));
-      LocalTime time = LocalTime.parse(m.group("time"));
-      return Optional.of(LocalDateTime.of(date, time).toInstant(ZoneOffset.UTC));
-    } catch (DateTimeException e) {
-      return Optional.empty();
+      String text = StandardCharsets.UTF_8.newDecoder().decode(body).toString();
+      return new Reply(raw.status(), text);
+    } catch (CharacterCodingException e) {
+      throw error(ApiErrorKind.UPSTREAM, fn, "C-ERR-2", "reply body is not UTF-8", e);
     }
-  }
-
-  /**
-   * A two-digit year is in this century, or in the last one when that would be over 50 years ahead
-   * (C-NET-3).
-   */
-  private static int fullYear(String yy) {
-    int now = LocalDate.now(ZoneOffset.UTC).getYear();
-    int near = now - now % 100 + Integer.parseInt(yy);
-    return near > now + 50 ? near - 100 : near;
   }
 
   private static void pause(Duration wait, String fn) {
