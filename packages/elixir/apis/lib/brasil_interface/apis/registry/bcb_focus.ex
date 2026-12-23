@@ -8,7 +8,7 @@ defmodule BrasilInterface.Apis.Registry.BcbFocus do
   @spec fetch(String.t()) :: BrasilInterface.Apis.Registry.entry()
   def fetch("bcbFocus.getExpectations") do
     call = fn [indicator], o -> BcbFocus.get_expectations(indicator, o) end
-    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+    {:ok, {call, 1, [base_url: :string, timeout: :seconds, user_agent: :string]}}
   end
 
   def fetch(_id), do: :error

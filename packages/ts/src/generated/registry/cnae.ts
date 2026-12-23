@@ -4,18 +4,22 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "cnae.format": {
+    params: 1,
     options: [],
     call: (a) => cnae.format(a[0] as string),
   },
   "cnae.parse": {
+    params: 1,
     options: [],
     call: (a) => cnae.parse(a[0] as string),
   },
   "cnae.get": {
+    params: 1,
     options: [],
     call: (a) => cnae.get(a[0] as string),
   },
   "cnae.isValid": {
+    params: 1,
     options: [],
     call: (a) => cnae.isValid(a[0] as string),
   },

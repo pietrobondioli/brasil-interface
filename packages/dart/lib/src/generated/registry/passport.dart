@@ -10,18 +10,26 @@ const Map<String, List<String>> passportDeclared = {
   'passport.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> passportParams = {
+  'passport.format': ['value'],
+  'passport.generate': [],
+  'passport.isValid': ['value'],
+  'passport.parse': ['value'],
+};
+
 /// The entries of passport, by function id.
 final Map<String, Entry> passportEntries = {
   'passport.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return passport.isValid(arg0);
   },
   'passport.format': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return passport.format(arg0);
   },
   'passport.parse': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return passport.parse(arg0);
   },
   'passport.generate': (a, o) => passport.generate(),

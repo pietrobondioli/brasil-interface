@@ -30,4 +30,8 @@ func init() {
 		"gtin.getInfo": {},
 		"gtin.isValid": {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"gtin.getInfo": {"value"},
+		"gtin.isValid": {"value"},
+	})
 }

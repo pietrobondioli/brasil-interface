@@ -4,22 +4,27 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "cep.isValid": {
+    params: 1,
     options: [],
     call: (a) => cep.isValid(a[0] as string),
   },
   "cep.format": {
+    params: 1,
     options: [],
     call: (a) => cep.format(a[0] as string),
   },
   "cep.generate": {
+    params: 0,
     options: ["formatted"],
     call: (_a, o) => cep.generate(o as cep.GenerateOptions),
   },
   "cep.parse": {
+    params: 1,
     options: [],
     call: (a) => cep.parse(a[0] as string),
   },
   "cep.getState": {
+    params: 1,
     options: [],
     call: (a) => cep.getState(a[0] as string),
   },

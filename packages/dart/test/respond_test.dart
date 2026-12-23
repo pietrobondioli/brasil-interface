@@ -167,19 +167,47 @@ void main() {
     expect(respond('not json'), {'crash': contains('FormatException')});
   });
 
-  test('a predicate is false for a non-string, not a crash', () {
-    expect(respond('{"fn": "cpf.isValid", "args": [1]}'), {'returns': false});
+  test('a request Dart cannot send is refused', () {
+    for (final (fn, args, message) in [
+      (
+        'cpf.isValid',
+        '[1]',
+        'not representable: argument 0 is a String in Dart',
+      ),
+      (
+        'date.differenceInBusinessDays',
+        '[1, null]',
+        'not representable: argument 1 is a String in Dart',
+      ),
+      (
+        'cpf.isValid',
+        '["52998224725", "x"]',
+        'cpf.isValid takes 1 arguments, got 2',
+      ),
+    ]) {
+      expect(respond('{"fn": "$fn", "args": $args}'), {'refused': message});
+    }
   });
 
-  test('format raises invalid_input for a non-string, not a crash', () {
-    expect(respond('{"fn": "cpf.format", "args": [1]}'), {
-      'error': {
-        'kind': 'invalid_input',
-        'function': 'cpf.format',
-        'message': isNotEmpty,
-        'rule': 'cpf.R1',
-        'field': null,
-      },
-    });
+  test('another error comes before an argument that is not text', () {
+    for (final (request, rule) in [
+      (
+        '{"fn": "date.isBusinessDay", "args": [5], "options": {"uf": "XX"}}',
+        'C-NORM-9',
+      ),
+      ('{"fn": "date.addBusinessDays", "args": [5, 1.5]}', 'date.R18'),
+    ]) {
+      expect(respond(request)['error'], containsPair('rule', rule));
+    }
+  });
+
+  test('a missing argument is a crash', () {
+    expect(respond('{"fn": "cpf.isValid"}').keys, ['crash']);
+  });
+
+  test('a line ends at the newline only', () async {
+    final chunks = Stream.fromIterable(['a\rb', '\r\nc\n', '\nd']);
+    expect(await splitLines(chunks).toList(), ['a\rb\r', 'c', '', 'd']);
+    expect(await splitLines(Stream.fromIterable(['a\n'])).toList(), ['a']);
   });
 }

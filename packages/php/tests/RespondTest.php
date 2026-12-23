@@ -236,4 +236,30 @@ final class RespondTest extends TestCase
             Respond::line('{"fn":"pixCode.build","args":[{}]}'),
         );
     }
+
+    public function testARequestPhpCannotSendIsRefused(): void
+    {
+        $refused = [
+            'not representable: value is a string in PHP' => '{"fn":"cpf.isValid","args":[52998224725]}',
+            'not representable: endDate is a string in PHP' => '{"fn":"date.differenceInBusinessDays","args":[1,null]}',
+            'cpf.isValid takes 1 arguments, got 2' => '{"fn":"cpf.isValid","args":["52998224725","x"]}',
+        ];
+        foreach ($refused as $message => $line) {
+            self::assertSame(['refused' => $message], Respond::line($line));
+        }
+    }
+
+    public function testAnOptionOrAnotherArgumentIsJudgedBeforeAnArgumentThatIsNotText(): void
+    {
+        $lines = [
+            '{"fn":"date.isBusinessDay","args":[5],"options":{"uf":"XX"}}' => 'C-NORM-9',
+            '{"fn":"date.isBusinessDay","args":[5],"options":{"uf":5}}' => 'C-NORM-9',
+            '{"fn":"date.addBusinessDays","args":[5,1.5]}' => 'date.R18',
+        ];
+        foreach ($lines as $line => $rule) {
+            $error = Respond::line($line)['error'] ?? null;
+            self::assertIsArray($error);
+            self::assertSame($rule, $error['rule']);
+        }
+    }
 }

@@ -14,9 +14,9 @@ final class NfseKeyRegistry
     public static function calls(): array
     {
         return [
-            'nfseKey.isValid' => static fn(array $args, array $options): mixed => NfseKey::isValid(value: \BrasilInterface\Generated\Readers::argText('nfseKey.isValid', 'value', $args[0])),
-            'nfseKey.parse' => static fn(array $args, array $options): mixed => NfseKey::parse(value: \BrasilInterface\Generated\Readers::argText('nfseKey.parse', 'value', $args[0])),
-            'nfseKey.getInfo' => static fn(array $args, array $options): mixed => NfseKey::getInfo(value: \BrasilInterface\Generated\Readers::argText('nfseKey.getInfo', 'value', $args[0])),
+            'nfseKey.isValid' => static fn(array $args, array $options): mixed => NfseKey::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'nfseKey.parse' => static fn(array $args, array $options): mixed => NfseKey::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'nfseKey.getInfo' => static fn(array $args, array $options): mixed => NfseKey::getInfo(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -27,6 +27,16 @@ final class NfseKeyRegistry
             'nfseKey.getInfo' => [],
             'nfseKey.isValid' => [],
             'nfseKey.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'nfseKey.getInfo' => ['value'],
+            'nfseKey.isValid' => ['value'],
+            'nfseKey.parse' => ['value'],
         ];
     }
 }

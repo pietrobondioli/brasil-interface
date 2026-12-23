@@ -321,7 +321,8 @@
     }
    },
    "rules": [
-    "cbo.R1"
+    "cbo.R1",
+    "cbo.R2"
    ],
    "source": {
     "kind": "convention",
@@ -341,7 +342,8 @@
     }
    },
    "rules": [
-    "cbo.R1"
+    "cbo.R1",
+    "cbo.R2"
    ],
    "source": {
     "kind": "derived",
@@ -1552,7 +1554,8 @@
     }
    },
    "rules": [
-    "cbo.R1"
+    "cbo.R1",
+    "cbo.R2"
    ],
    "source": {
     "kind": "convention",
@@ -1572,7 +1575,8 @@
     }
    },
    "rules": [
-    "cbo.R1"
+    "cbo.R1",
+    "cbo.R2"
    ],
    "source": {
     "kind": "derived",

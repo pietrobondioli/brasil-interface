@@ -14,8 +14,8 @@ final class AreaCodeRegistry
     public static function calls(): array
     {
         return [
-            'areaCode.getByMunicipalityCode' => static fn(array $args, array $options): mixed => AreaCode::getByMunicipalityCode(code: \BrasilInterface\Generated\Readers::argText('areaCode.getByMunicipalityCode', 'code', $args[0])),
-            'areaCode.getInfo' => static fn(array $args, array $options): mixed => AreaCode::getInfo(ddd: \BrasilInterface\Generated\Readers::argText('areaCode.getInfo', 'ddd', $args[0])),
+            'areaCode.getByMunicipalityCode' => static fn(array $args, array $options): mixed => AreaCode::getByMunicipalityCode(code: \BrasilInterface\Generated\Readers::argText('code', $args[0])),
+            'areaCode.getInfo' => static fn(array $args, array $options): mixed => AreaCode::getInfo(ddd: \BrasilInterface\Generated\Readers::argText('ddd', $args[0])),
             'areaCode.listByState' => static fn(array $args, array $options): mixed => AreaCode::listByState(uf: \BrasilInterface\Generated\Readers::argUf('areaCode.listByState', $args[0], 'C-NORM-9')),
         ];
     }
@@ -27,6 +27,16 @@ final class AreaCodeRegistry
             'areaCode.getByMunicipalityCode' => [],
             'areaCode.getInfo' => [],
             'areaCode.listByState' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'areaCode.getByMunicipalityCode' => ['code'],
+            'areaCode.getInfo' => ['ddd'],
+            'areaCode.listByState' => ['uf'],
         ];
     }
 }

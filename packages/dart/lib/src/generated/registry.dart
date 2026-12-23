@@ -131,34 +131,108 @@ const Map<String, List<String>> declared = {
   ...voterIdDeclared,
 };
 
-/// Argument [i] of [fn] as text. One that is missing or not a string is
-/// `invalid_input` with [rule] (C-NORM-1).
-String readText(List<Object?> a, int i, String fn, String rule) {
-  final value = i < a.length ? a[i] : null;
-  if (value is String) return value;
-  throw BrasilInterfaceException(
-    ErrorKind.invalidInput,
-    fn,
-    '$fn: the argument is not text',
-    rule: rule,
-  );
+/// The arguments of each function, in order.
+const Map<String, List<String>> params = {
+  ...areaCodeParams,
+  ...bankParams,
+  ...boletoParams,
+  ...caepfParams,
+  ...cboParams,
+  ...ceiParams,
+  ...cepParams,
+  ...certidaoParams,
+  ...cestParams,
+  ...cfopParams,
+  ...cid10Params,
+  ...classTribParams,
+  ...cnaeParams,
+  ...cnhParams,
+  ...cnoParams,
+  ...cnpjParams,
+  ...cnsParams,
+  ...cpfParams,
+  ...creditCardParams,
+  ...csosnParams,
+  ...cstParams,
+  ...cstIbsCbsParams,
+  ...currencyParams,
+  ...dateParams,
+  ...emailParams,
+  ...gtinParams,
+  ...ibanParams,
+  ...ieParams,
+  ...isbnParams,
+  ...legalNatureParams,
+  ...legalProcessParams,
+  ...licensePlateParams,
+  ...municipalityParams,
+  ...nbsParams,
+  ...ncmParams,
+  ...nfeKeyParams,
+  ...nfseKeyParams,
+  ...numberParams,
+  ...passportParams,
+  ...phoneParams,
+  ...pisParams,
+  ...pixCodeParams,
+  ...pixKeyParams,
+  ...renavamParams,
+  ...rgParams,
+  ...serviceItemParams,
+  ...stateParams,
+  ...suframaParams,
+  ...textParams,
+  ...vinParams,
+  ...voterIdParams,
+};
+
+/// Argument [index] is not text, which a Dart `String` cannot hold (C-NORM-1).
+final class NotText implements Exception {
+  /// Creates the refusal of argument [index].
+  const new(this.index);
+
+  /// The position of the argument.
+  final int index;
+
+  @override
+  String toString() => 'not representable: argument $index is a String in Dart';
 }
 
-/// Argument [i] as text. One that is missing or not a string is the empty
-/// text: the library refuses both by the same rule, after its option checks
-/// (C-NORM-1, C-SIG-12).
-String textOrEmpty(List<Object?> a, int i) {
-  final value = i < a.length ? a[i] : null;
+/// Argument [i] as text, or [NotText].
+String readText(List<Object?> a, int i) {
+  final value = a[i];
+  return value is String ? value : throw NotText(i);
+}
+
+/// Argument [i], a UF. One that is not text is the empty text, so the library
+/// refuses it by its own rule (DEC-333).
+String readUf(List<Object?> a, int i) {
+  final value = a[i];
   return value is String ? value : '';
 }
 
 /// A JSON number as an int. A whole number written `2.0` or `1e20` is one
-/// too, held at the ends of the int range.
-int readInt(Object? value) =>
-    (value is double && value == value.truncateToDouble()
-            ? value.toInt()
-            : value)!
-        as int;
+/// too, held at the ends of the int range. Any other value is -1, which no
+/// function takes, so the library's own rule answers (DEC-336).
+int readInt(Object? value) => switch (value) {
+  final int whole => whole,
+  final double real when real == real.truncateToDouble() => real.toInt(),
+  _ => -1,
+};
+
+/// A record argument of [fn]. One that is not an object is `pixCode.R34`.
+Map<String, Object?> readRecord(Object? value, String fn) =>
+    value is Map<String, Object?>
+    ? value
+    : throw badArgument(fn, 'fields', 'pixCode.R34', 'not an object');
+
+/// Field [key] of a record argument of [fn]. One that is not a [T] is
+/// `pixCode.R34`: missing or null when it is required, or not text.
+T readField<T>(Map<String, Object?> r, String key, String fn) {
+  final value = r[key];
+  if (value is T) return value;
+  throw badArgument(fn, key, 'pixCode.R34', 'bad $key');
+}
 
 /// Every public function by id, as the eval program dispatches it.
 final Map<String, Entry> registry = {

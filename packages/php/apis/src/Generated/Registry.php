@@ -50,4 +50,19 @@ final class Registry
     {
         return self::declared()[$fn] ?? throw new \LogicException("unknown function: {$fn}");
     }
+
+    /** @return list<string> The names of the arguments of a function, in order. */
+    public static function params(string $fn): array
+    {
+        $areas = [
+            ...BcbFocusRegistry::params(),
+            ...BcbPtaxRegistry::params(),
+            ...BcbSgsRegistry::params(),
+            ...BrasilApiRegistry::params(),
+            ...CepRegistry::params(),
+            ...IbgeRegistry::params(),
+        ];
+
+        return $areas[$fn] ?? throw new \LogicException("unknown function: {$fn}");
+    }
 }

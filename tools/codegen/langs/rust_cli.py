@@ -185,7 +185,7 @@ def argument(d: Domain, f: Function, i: int) -> str:
         return f"let {var} = &{ident(d)}_{names.snake(name)}(&request.record({i})?)?;"
     if f.params[i]["name"] == "uf":
         return f"let {var} = request.uf({i}, {uf_rule(f)})?;"
-    return f"let {var} = request.{'int' if t == 'int' else 'text'}({i})?;"
+    return f"let {var} = request.int({i});" if t == "int" else f"let {var} = request.text({i})?;"
 
 
 def ident(d: Domain) -> str:

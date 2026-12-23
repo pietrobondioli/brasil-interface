@@ -447,10 +447,7 @@
    "source": {
     "kind": "convention",
     "rule": "date.R18"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "date.addBusinessDays.0023",
@@ -471,10 +468,7 @@
    "source": {
     "kind": "convention",
     "rule": "date.R18"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "date.addBusinessDays.0024",
@@ -495,10 +489,7 @@
    "source": {
     "kind": "convention",
     "rule": "date.R18"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "date.addBusinessDays.0025",
@@ -807,10 +798,7 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-9"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "date.addBusinessDays.0039",
@@ -859,10 +847,7 @@
    "source": {
     "kind": "convention",
     "rule": "C-SIG-12"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "date.addBusinessDays.0041",
@@ -907,10 +892,7 @@
    "source": {
     "kind": "convention",
     "rule": "date.R18"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "date.addBusinessDays.0043",
@@ -1884,10 +1866,7 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-9"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "date.differenceInBusinessDays.0022",
@@ -1936,10 +1915,7 @@
    "source": {
     "kind": "convention",
     "rule": "C-SIG-12"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "date.getHolidays.0001",
@@ -3414,10 +3390,7 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-9"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "date.isBusinessDay.0032",
@@ -3460,10 +3433,7 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-9"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "date.isBusinessDay.0034",
@@ -4863,10 +4833,7 @@
    "source": {
     "kind": "convention",
     "rule": "C-SIG-12"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "date.isHoliday.0065",
@@ -4889,10 +4856,7 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-9"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "date.isHoliday.0066",
@@ -5137,10 +5101,7 @@
    "source": {
     "kind": "convention",
     "rule": "date.R19"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "date.subBusinessDays.0012",
@@ -5272,10 +5233,7 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-9"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "date.subBusinessDays.0018",
@@ -5324,10 +5282,7 @@
    "source": {
     "kind": "convention",
     "rule": "C-SIG-12"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "date.subBusinessDays.0020",
@@ -5372,10 +5327,7 @@
    "source": {
     "kind": "convention",
     "rule": "date.R19"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "date.subBusinessDays.0022",

@@ -83,18 +83,26 @@ void main() {
     }
   });
 
-  test('an argument that is not text names its own rule', () async {
-    for (final args in ['[null, "2024-01-02"]', '[]']) {
-      expect(await respond('{"fn": "bcbPtax.getRate", "args": $args}'), {
-        'error': {
-          'kind': 'invalid_input',
-          'function': 'bcbPtax.getRate',
-          'message': isNotEmpty,
-          'rule': 'bcbPtax.R1',
-          'field': isNull,
-        },
-      });
-    }
+  test('a request Dart cannot send is refused before any request', () async {
+    expect(
+      await respond('{"fn": "bcbPtax.getRate", "args": [null, "2024-01-02"]}'),
+      {'refused': 'not representable: argument 0 is a String in Dart'},
+    );
+    expect(await respond('{"fn": "ibge.listStates", "args": ["x"]}'), {
+      'refused': 'ibge.listStates takes 0 arguments, got 1',
+    });
+  });
+
+  test('another argument is judged before one that is not text', () async {
+    final reply = await respond(
+      '{"fn": "bcbSgs.getSeries", "args": [1.5, 5, "2024-01-02"]}',
+    );
+    expect(reply['error'], containsPair('rule', 'bcbSgs.R1'));
+  });
+
+  test('a line ends at the newline only', () async {
+    final chunks = Stream.fromIterable(['a\rb', '\r\nc\n', '\nd']);
+    expect(await splitLines(chunks).toList(), ['a\rb\r', 'c', '', 'd']);
   });
 
   test('a request that is not JSON is a crash', () async {

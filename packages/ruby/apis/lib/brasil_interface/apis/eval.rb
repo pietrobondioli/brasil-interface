@@ -30,9 +30,12 @@ module BrasilInterface
         entry = REGISTRY[fn]
         return {crash: "unknown function: #{fn}"} if entry.nil?
 
-        callable, names = entry
+        callable, params, names = entry
+        given = req.fetch("args", NO_ARGS)
+        return {refused: "#{fn} takes #{params} arguments, got #{given.size}"} if given.size > params
+
         opts = options(fn, req.fetch("options", NO_OPTIONS), names)
-        {returns: to_wire(callable.call(args(req.fetch("args", NO_ARGS)), opts))}
+        {returns: to_wire(callable.call(args(given), opts))}
       rescue BrasilInterface::ApiError => e
         {error: error_body(e)}
       rescue => e

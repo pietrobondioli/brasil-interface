@@ -17,6 +17,10 @@ final class GeneratedBcbPtax {
   static final Map<String, Set<String>> OPTION_KEYS =
       Map.ofEntries(Map.entry("bcbPtax.getRate", Set.of("baseUrl", "timeout", "userAgent")));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(Map.entry("bcbPtax.getRate", List.of("currency", "date")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "bcbPtax.getRate" -> bcbPtaxGetRate(args, o);

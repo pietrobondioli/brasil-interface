@@ -10,6 +10,14 @@ const Map<String, List<String>> cboDeclared = {
   'cbo.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> cboParams = {
+  'cbo.format': ['value'],
+  'cbo.get': ['value'],
+  'cbo.isValid': ['value'],
+  'cbo.parse': ['value'],
+};
+
 Map<String, Object?> _jsonCboInfo(cbo.CboInfo r) => {
   'code': r.code,
   'title': r.title,
@@ -18,20 +26,20 @@ Map<String, Object?> _jsonCboInfo(cbo.CboInfo r) => {
 /// The entries of cbo, by function id.
 final Map<String, Entry> cboEntries = {
   'cbo.format': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cbo.format(arg0);
   },
   'cbo.parse': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cbo.parse(arg0);
   },
   'cbo.get': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = cbo.get(arg0);
     return result == null ? null : _jsonCboInfo(result);
   },
   'cbo.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cbo.isValid(arg0);
   },
 };

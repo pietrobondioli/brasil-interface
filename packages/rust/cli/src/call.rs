@@ -30,6 +30,13 @@ pub enum Failure {
         field: Option<String>,
         rule: &'static str,
     },
+    /// The request cannot be sent: more or fewer arguments than the function takes, or an argument
+    /// that is not text, which a `&str` cannot hold (C-NORM-1). `argument` is the index of that one.
+    Unsent {
+        function: String,
+        message: String,
+        argument: Option<usize>,
+    },
 }
 
 impl Failure {
@@ -64,7 +71,19 @@ impl Failure {
             } => (kind, function, message),
             Self::Request {
                 function, message, ..
+            }
+            | Self::Unsent {
+                function, message, ..
             } => ("invalid_argument", function, message),
+        }
+    }
+
+    /// The argument or option the error names.
+    fn field(&self) -> Option<&str> {
+        match self {
+            Self::Library { field, .. } => *field,
+            Self::Request { field, .. } => field.as_deref(),
+            Self::Unsent { .. } => None,
         }
     }
 
@@ -111,9 +130,12 @@ pub struct Request<'a> {
 
 /// Checks the option names and the number of arguments, then runs the call.
 ///
+/// An argument that is not text goes as the empty text, which every function refuses, so an error of
+/// an option or of another argument still comes first (C-SIG-12).
+///
 /// # Errors
 ///
-/// The library's own error, or [`Failure::Request`].
+/// The library's own error, [`Failure::Request`], or [`Failure::Unsent`].
 pub fn run(request: &Request) -> Result<Value, Failure> {
     let command = COMMANDS
         .iter()
@@ -127,14 +149,45 @@ pub fn run(request: &Request) -> Result<Value, Failure> {
     }
     if request.args.len() != command.params.len() {
         let names: Vec<&str> = command.params.iter().map(|(name, _)| *name).collect();
-        return Err(request.refuse(format!("args must be [{}]", names.join(", "))));
+        return Err(request.unsent(None, format!("args must be [{}]", names.join(", "))));
     }
-    generated::call(request)
+    send(request, command.params, &[])
+}
+
+/// Runs the call. `unsent` names the arguments that already went as the empty text.
+fn send(request: &Request, params: &[(&str, Kind)], unsent: &[&str]) -> Result<Value, Failure> {
+    let result = generated::call(request);
+    let Err(Failure::Unsent {
+        argument: Some(i), ..
+    }) = result
+    else {
+        return result;
+    };
+    let sent = |(n, arg): (usize, &Value)| if n == i { json!("") } else { arg.clone() };
+    let args: Vec<Value> = request.args.iter().enumerate().map(sent).collect();
+    let name = params.iter().skip(i).take(1).map(|(name, _)| *name);
+    let unsent: Vec<&str> = unsent.iter().copied().chain(name).collect();
+    let empty = Request {
+        args: &args,
+        ..*request
+    };
+    match send(&empty, params, &unsent) {
+        Err(error) if error.field().is_some_and(|f| !unsent.contains(&f)) => Err(error),
+        _ => result,
+    }
 }
 
 impl<'a> Request<'a> {
     fn refuse(&self, message: impl Into<String>) -> Failure {
         Failure::request(self.id, message)
+    }
+
+    fn unsent(&self, argument: Option<usize>, message: String) -> Failure {
+        Failure::Unsent {
+            function: self.id.to_owned(),
+            message,
+            argument,
+        }
     }
 
     fn refuse_option(&self, name: &str, rule: &'static str, why: &str) -> Failure {
@@ -155,14 +208,18 @@ impl<'a> Request<'a> {
     /// A string argument.
     pub fn text(&self, i: usize) -> Result<&'a str, Failure> {
         let text = self.args.get(i).and_then(Value::as_str);
-        text.ok_or_else(|| self.refuse(format!("argument {i} is not a string")))
+        text.ok_or_else(|| {
+            let message = format!("not representable: argument {i} is not a string");
+            self.unsent(Some(i), message)
+        })
     }
 
     /// An integer argument. A whole JSON float is that integer (`2.0`, `1e20`), saturated at the
-    /// ends of the `i64` range (DEC-336).
-    pub fn int(&self, i: usize) -> Result<i64, Failure> {
-        let int = self.args.get(i).and_then(whole);
-        int.ok_or_else(|| self.refuse(format!("argument {i} is not an integer")))
+    /// ends of the `i64` range. Any other value is -1, which no function takes, so the library
+    /// refuses it by the argument's own rule (DEC-336).
+    #[must_use]
+    pub fn int(&self, i: usize) -> i64 {
+        self.args.get(i).and_then(whole).unwrap_or(-1)
     }
 
     /// A UF argument: text, else `rule` (`C-NORM-9`, or the state domain's own `state.R5`).
@@ -275,7 +332,9 @@ impl Fields<'_> {
         match self.fields.get(name) {
             None | Some(Value::Null) => Ok(None),
             Some(Value::String(text)) => Ok(Some(text.clone())),
-            Some(_) => Err(self.refuse(name, "C-OPT-2", format!("field {name} is not a string"))),
+            Some(_) => {
+                Err(self.refuse(name, "pixCode.R34", format!("field {name} is not a string")))
+            }
         }
     }
 

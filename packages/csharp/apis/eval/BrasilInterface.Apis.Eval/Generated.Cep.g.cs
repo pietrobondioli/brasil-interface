@@ -20,6 +20,14 @@ internal static class CepRegistry
             ["cep.getInfoByAddress"] = ["baseUrl", "timeout", "userAgent"],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["cep.getAddressInfo"] = ["cep"],
+            ["cep.getInfoByAddress"] = ["uf", "city", "street"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, Task<object?>>> Calls =
         new Dictionary<string, Func<JsonElement, Task<object?>>>
         {

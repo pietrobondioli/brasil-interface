@@ -4,9 +4,9 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "rg.isValid" => [->(args, opts) { Rg.public_send(:valid?, *args, **opts) }, %w[checkDigit]],
-    "rg.format" => [->(args, _opts) { Rg.public_send(:format, *args) }, %w[]],
-    "rg.parse" => [->(args, _opts) { Rg.public_send(:parse, *args) }, %w[]],
-    "rg.generate" => [->(_args, opts) { Rg.public_send(:generate, **opts) }, %w[uf formatted]]
+    "rg.isValid" => [->(args, opts) { Rg.public_send(:valid?, *args, **opts) }, 2, %w[checkDigit]],
+    "rg.format" => [->(args, _opts) { Rg.public_send(:format, *args) }, 2, %w[]],
+    "rg.parse" => [->(args, _opts) { Rg.public_send(:parse, *args) }, 2, %w[]],
+    "rg.generate" => [->(_args, opts) { Rg.public_send(:generate, **opts) }, 0, %w[uf formatted]]
   })
 end

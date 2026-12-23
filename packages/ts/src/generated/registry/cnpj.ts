@@ -4,22 +4,27 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "cnpj.isValid": {
+    params: 1,
     options: [],
     call: (a) => cnpj.isValid(a[0] as string),
   },
   "cnpj.format": {
+    params: 1,
     options: [],
     call: (a) => cnpj.format(a[0] as string),
   },
   "cnpj.parse": {
+    params: 1,
     options: [],
     call: (a) => cnpj.parse(a[0] as string),
   },
   "cnpj.generate": {
+    params: 0,
     options: ["formatted"],
     call: (_a, o) => cnpj.generate(o as cnpj.GenerateOptions),
   },
   "cnpj.getInfo": {
+    params: 1,
     options: [],
     call: (a) => cnpj.getInfo(a[0] as string),
   },

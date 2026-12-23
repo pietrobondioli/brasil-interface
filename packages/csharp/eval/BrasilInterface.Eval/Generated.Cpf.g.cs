@@ -22,6 +22,17 @@ internal static class CpfRegistry
             ["cpf.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["cpf.format"] = ["value"],
+            ["cpf.generate"] = [],
+            ["cpf.getInfo"] = ["value"],
+            ["cpf.isValid"] = ["value"],
+            ["cpf.parse"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {

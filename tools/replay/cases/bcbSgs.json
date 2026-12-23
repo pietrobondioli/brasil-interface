@@ -1457,10 +1457,7 @@
    "rules": [
     "bcbSgs.R1"
    ],
-   "fixture": "getSeries-x038",
-   "tags": [
-    "dynamic-only"
-   ]
+   "fixture": "getSeries-x038"
   },
   {
    "id": "bcbSgs.getSeries.x039",
@@ -1479,10 +1476,7 @@
    "rules": [
     "bcbSgs.R1"
    ],
-   "fixture": "getSeries-x039",
-   "tags": [
-    "dynamic-only"
-   ]
+   "fixture": "getSeries-x039"
   },
   {
    "id": "bcbSgs.getSeries.x040",

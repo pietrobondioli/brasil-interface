@@ -14,14 +14,26 @@ const Map<String, List<String>> phoneDeclared = {
   'phone.removeInternationalDialingCode': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> phoneParams = {
+  'phone.format': ['value'],
+  'phone.generate': [],
+  'phone.isValid': ['value'],
+  'phone.isValidLandline': ['value'],
+  'phone.isValidMobile': ['value'],
+  'phone.isValidService': ['value'],
+  'phone.parse': ['value'],
+  'phone.removeInternationalDialingCode': ['value'],
+};
+
 /// The entries of phone, by function id.
 final Map<String, Entry> phoneEntries = {
   'phone.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return phone.isValid(arg0);
   },
   'phone.format': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return phone.format(arg0);
   },
   'phone.generate': (a, o) {
@@ -29,23 +41,23 @@ final Map<String, Entry> phoneEntries = {
     return phone.generate(formatted: formatted);
   },
   'phone.removeInternationalDialingCode': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return phone.removeInternationalDialingCode(arg0);
   },
   'phone.isValidLandline': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return phone.isValidLandline(arg0);
   },
   'phone.isValidMobile': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return phone.isValidMobile(arg0);
   },
   'phone.isValidService': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return phone.isValidService(arg0);
   },
   'phone.parse': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return phone.parse(arg0);
   },
 };

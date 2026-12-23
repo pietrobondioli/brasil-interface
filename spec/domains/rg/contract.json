@@ -1361,10 +1361,7 @@
       "source": {
         "kind": "convention",
         "rule": "C-NORM-9"
-      },
-      "tags": [
-        "dynamic-only"
-      ]
+      }
     },
     {
       "id": "rg.isValid.0028",
@@ -1406,10 +1403,7 @@
       "source": {
         "kind": "convention",
         "rule": "C-NORM-9"
-      },
-      "tags": [
-        "dynamic-only"
-      ]
+      }
     }
   ]
 }

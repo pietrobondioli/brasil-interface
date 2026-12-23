@@ -22,6 +22,15 @@ final class GeneratedCnpj {
           Map.entry("cnpj.isValid", Set.of()),
           Map.entry("cnpj.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("cnpj.format", List.of("value")),
+          Map.entry("cnpj.generate", List.of()),
+          Map.entry("cnpj.getInfo", List.of("value")),
+          Map.entry("cnpj.isValid", List.of("value")),
+          Map.entry("cnpj.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "cnpj.isValid" -> cnpjIsValid(args);

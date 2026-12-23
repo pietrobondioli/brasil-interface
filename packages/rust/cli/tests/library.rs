@@ -44,15 +44,26 @@ fn right_args(command: &CommandSpec) -> Vec<Value> {
 fn an_argument_of_the_wrong_type_is_refused() -> TestResult {
     for command in COMMANDS.iter().copied().flatten() {
         for i in 0..command.params.len() {
+            if command.params[i].1 == Kind::Int {
+                continue; // the library refuses it by its own rule (DEC-336)
+            }
             let mut args = right_args(command);
             args[i] = json!([]);
-            let message = refusal(command.id, &args, &json!({}))?;
+            let options = Map::new();
+            let refused = generated::call(&Request {
+                id: command.id,
+                args: &args,
+                options: &options,
+            });
+            let error = refused.err().ok_or("no error")?;
+            let message = error.parts().2.trim_start_matches("not representable: ");
             assert!(message.starts_with(&format!("argument {i} is not")));
         }
         let mut args = right_args(command);
         args.push(json!("x"));
-        let message = refusal(command.id, &args, &json!({}))?;
-        assert!(message.starts_with("args must be ["), "{message}");
+        let error = error_of(command.id, &args, &json!({})).ok_or("no error")?;
+        assert!(matches!(error, Failure::Unsent { argument: None, .. }));
+        assert!(error.parts().2.starts_with("args must be ["), "{error:?}");
     }
     Ok(())
 }
@@ -142,10 +153,64 @@ fn a_whole_float_argument_is_an_integer_saturated_at_the_ends() {
         args: &args,
         options: &options,
     };
-    assert_eq!(request.int(0).ok(), Some(2));
-    assert_eq!(request.int(1).ok(), Some(i64::MIN));
-    assert_eq!(request.int(2).ok(), Some(i64::MAX));
-    assert!(request.int(3).is_err());
+    assert_eq!(request.int(0), 2);
+    assert_eq!(request.int(1), i64::MIN);
+    assert_eq!(request.int(2), i64::MAX);
+    assert_eq!(request.int(3), -1, "the library refuses it by its rule");
+}
+
+fn error_of(id: &str, args: &[Value], options: &Value) -> Option<Failure> {
+    let empty = Map::new();
+    let options = options.as_object().unwrap_or(&empty);
+    call::run(&Request { id, args, options }).err()
+}
+
+/// A value a `&str` cannot hold is never sent, but the error of an option or of another argument
+/// comes first (C-SIG-12, DEC-336).
+#[test]
+fn an_argument_that_is_not_text_is_judged_after_the_rest_of_the_request() {
+    let none = json!({});
+    for (id, args) in [
+        ("cpf.isValid", vec![json!(5)]),
+        ("date.differenceInBusinessDays", vec![json!(5), json!(null)]),
+        ("cpf.isValid", vec![json!("52998224725"), json!("x")]),
+    ] {
+        let error = error_of(id, &args, &none);
+        assert!(matches!(error, Some(Failure::Unsent { .. })), "{error:?}");
+        let text = error.map(|e| e.parts().0.to_owned());
+        assert_eq!(text.as_deref(), Some("invalid_argument"));
+    }
+    for (id, args, options, want) in [
+        (
+            "date.isBusinessDay",
+            vec![json!(5)],
+            json!({ "uf": "XX" }),
+            "C-NORM-9",
+        ),
+        (
+            "date.addBusinessDays",
+            vec![json!(5), json!(1.5)],
+            none,
+            "date.R18",
+        ),
+    ] {
+        let error = error_of(id, &args, &options);
+        assert!(
+            matches!(error, Some(Failure::Library { rule, .. }) if rule == want),
+            "{error:?}"
+        );
+    }
+    let bad_type = error_of("date.isBusinessDay", &[json!(5)], &json!({ "uf": 5 }));
+    assert!(
+        matches!(
+            bad_type,
+            Some(Failure::Request {
+                rule: "C-NORM-9",
+                ..
+            })
+        ),
+        "{bad_type:?}"
+    );
 }
 
 /// A count or a year that JSON writes past i64, or as -0, reaches the library as the other languages see it.

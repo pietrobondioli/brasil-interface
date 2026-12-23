@@ -14,7 +14,7 @@ final class CsosnRegistry
     public static function calls(): array
     {
         return [
-            'csosn.isValid' => static fn(array $args, array $options): mixed => Csosn::isValid(value: \BrasilInterface\Generated\Readers::argText('csosn.isValid', 'value', $args[0])),
+            'csosn.isValid' => static fn(array $args, array $options): mixed => Csosn::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -23,6 +23,14 @@ final class CsosnRegistry
     {
         return [
             'csosn.isValid' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'csosn.isValid' => ['value'],
         ];
     }
 }

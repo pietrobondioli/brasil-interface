@@ -143,8 +143,8 @@
     {
       "id": "suframa.R1",
       "text": {
-        "pt-BR": "Depois do trim, o valor tem 8 ou 9 dígitos ASCII. Qualquer outro tamanho ou caractere torna o valor inválido",
-        "en": "After trim, the value has 8 or 9 ASCII digits. Any other length or character makes it invalid"
+        "pt-BR": "Depois do trim, o valor tem 8 ou 9 dígitos ASCII. Outro tamanho, ou uma letra ASCII, torna o valor inválido; qualquer outro caractere é um símbolo (R2)",
+        "en": "After trim, the value has 8 or 9 ASCII digits. Another length, or an ASCII letter, makes it invalid; any other character is a symbol (R2)"
       },
       "provenance": "consensus",
       "sources": [
@@ -158,8 +158,8 @@
     {
       "id": "suframa.R2",
       "text": {
-        "pt-BR": "Não há separadores. Ponto, hífen ou espaço dentro do valor tornam o valor inválido",
-        "en": "There are no separators. A dot, a hyphen or a space inside the value makes it invalid"
+        "pt-BR": "Não há separadores. Ponto, hífen, espaço ou qualquer outro símbolo dentro do valor tornam o valor inválido",
+        "en": "There are no separators. A dot, a hyphen, a space or any other symbol inside the value makes it invalid"
       },
       "provenance": "convention",
       "sources": []

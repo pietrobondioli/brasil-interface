@@ -17,8 +17,8 @@ final class IbgeRegistry
             'ibge.listStates' => static fn(array $args, array $options): mixed => Ibge::listStates(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('ibge.listStates', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('ibge.listStates', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('ibge.listStates', $options, 'userAgent', null)),
             'ibge.listRegions' => static fn(array $args, array $options): mixed => Ibge::listRegions(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('ibge.listRegions', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('ibge.listRegions', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('ibge.listRegions', $options, 'userAgent', null)),
             'ibge.listMunicipalities' => static fn(array $args, array $options): mixed => Ibge::listMunicipalities(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('ibge.listMunicipalities', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('ibge.listMunicipalities', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('ibge.listMunicipalities', $options, 'userAgent', null), uf: \BrasilInterface\Apis\Generated\Readers::argUf('ibge.listMunicipalities', $args[0], 'C-NORM-9')),
-            'ibge.getMunicipality' => static fn(array $args, array $options): mixed => Ibge::getMunicipality(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('ibge.getMunicipality', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('ibge.getMunicipality', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('ibge.getMunicipality', $options, 'userAgent', null), code: \BrasilInterface\Apis\Generated\Readers::argText('ibge.getMunicipality', 'code', $args[0])),
-            'ibge.getCnae' => static fn(array $args, array $options): mixed => Ibge::getCnae(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('ibge.getCnae', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('ibge.getCnae', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('ibge.getCnae', $options, 'userAgent', null), code: \BrasilInterface\Apis\Generated\Readers::argText('ibge.getCnae', 'code', $args[0])),
+            'ibge.getMunicipality' => static fn(array $args, array $options): mixed => Ibge::getMunicipality(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('ibge.getMunicipality', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('ibge.getMunicipality', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('ibge.getMunicipality', $options, 'userAgent', null), code: \BrasilInterface\Apis\Generated\Readers::argText('code', $args[0])),
+            'ibge.getCnae' => static fn(array $args, array $options): mixed => Ibge::getCnae(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('ibge.getCnae', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('ibge.getCnae', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('ibge.getCnae', $options, 'userAgent', null), code: \BrasilInterface\Apis\Generated\Readers::argText('code', $args[0])),
         ];
     }
 
@@ -31,6 +31,18 @@ final class IbgeRegistry
             'ibge.listMunicipalities' => ['baseUrl', 'timeout', 'userAgent'],
             'ibge.listRegions' => ['baseUrl', 'timeout', 'userAgent'],
             'ibge.listStates' => ['baseUrl', 'timeout', 'userAgent'],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'ibge.getCnae' => ['code'],
+            'ibge.getMunicipality' => ['code'],
+            'ibge.listMunicipalities' => ['uf'],
+            'ibge.listRegions' => [],
+            'ibge.listStates' => [],
         ];
     }
 }

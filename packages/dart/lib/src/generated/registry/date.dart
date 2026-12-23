@@ -13,6 +13,17 @@ const Map<String, List<String>> dateDeclared = {
   'date.subBusinessDays': ['uf'],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> dateParams = {
+  'date.addBusinessDays': ['date', 'n'],
+  'date.convertToWords': ['value'],
+  'date.differenceInBusinessDays': ['startDate', 'endDate'],
+  'date.getHolidays': ['year'],
+  'date.isBusinessDay': ['date'],
+  'date.isHoliday': ['date'],
+  'date.subBusinessDays': ['date', 'n'],
+};
+
 Map<String, Object?> _jsonHoliday(date.Holiday r) => {
   'date': r.date,
   'name': r.name,
@@ -23,7 +34,7 @@ Map<String, Object?> _jsonHoliday(date.Holiday r) => {
 final Map<String, Entry> dateEntries = {
   'date.isHoliday': (a, o) {
     final uf = o.read<String?>('uf', null, 'C-NORM-9');
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return date.isHoliday(arg0, uf: uf);
   },
   'date.getHolidays': (a, o) {
@@ -34,29 +45,29 @@ final Map<String, Entry> dateEntries = {
   },
   'date.isBusinessDay': (a, o) {
     final uf = o.read<String?>('uf', null, 'C-NORM-9');
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return date.isBusinessDay(arg0, uf: uf);
   },
   'date.addBusinessDays': (a, o) {
     final uf = o.read<String?>('uf', null, 'C-NORM-9');
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final arg1 = readInt(a[1]);
     return date.addBusinessDays(arg0, arg1, uf: uf);
   },
   'date.subBusinessDays': (a, o) {
     final uf = o.read<String?>('uf', null, 'C-NORM-9');
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final arg1 = readInt(a[1]);
     return date.subBusinessDays(arg0, arg1, uf: uf);
   },
   'date.differenceInBusinessDays': (a, o) {
     final uf = o.read<String?>('uf', null, 'C-NORM-9');
-    final arg0 = textOrEmpty(a, 0);
-    final arg1 = textOrEmpty(a, 1);
+    final arg0 = readText(a, 0);
+    final arg1 = readText(a, 1);
     return date.differenceInBusinessDays(arg0, arg1, uf: uf);
   },
   'date.convertToWords': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return date.convertToWords(arg0);
   },
 };

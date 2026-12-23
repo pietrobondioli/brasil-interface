@@ -4,6 +4,7 @@ package br.com.brasilinterface.apis.conformance;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import org.jspecify.annotations.Nullable;
 
@@ -33,6 +34,19 @@ final class Generated {
       case "cep" -> GeneratedCep.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "ibge" -> GeneratedIbge.OPTION_KEYS.getOrDefault(fn, Set.of());
       default -> Set.of();
+    };
+  }
+
+  /** The arguments of a function, in order. Empty for an unknown function. */
+  static Optional<List<String>> params(String fn) {
+    return switch (area(fn)) {
+      case "bcbFocus" -> Optional.ofNullable(GeneratedBcbFocus.PARAMS.get(fn));
+      case "bcbPtax" -> Optional.ofNullable(GeneratedBcbPtax.PARAMS.get(fn));
+      case "bcbSgs" -> Optional.ofNullable(GeneratedBcbSgs.PARAMS.get(fn));
+      case "brasilApi" -> Optional.ofNullable(GeneratedBrasilApi.PARAMS.get(fn));
+      case "cep" -> Optional.ofNullable(GeneratedCep.PARAMS.get(fn));
+      case "ibge" -> Optional.ofNullable(GeneratedIbge.PARAMS.get(fn));
+      default -> Optional.empty();
     };
   }
 

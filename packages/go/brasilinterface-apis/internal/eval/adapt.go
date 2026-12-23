@@ -9,9 +9,9 @@ import (
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/cep"
 )
 
-// The argument readers return a plain error, never an apis error: a bad argument type is a crash, because Go
-// has no such case in conformance (C-NORM-1, C-ERR-6). An option of the wrong JSON type is invalid_argument
-// naming the option, like an undeclared key.
+// The argument readers return a plain error when an argument is missing, which is a crash, and notTextError when it is
+// not text, which Go cannot hold (DEC-336). An option of the wrong JSON type is invalid_argument naming the option,
+// like an undeclared key.
 
 // argString is argument i, which must be a string.
 func argString(a []any, i int) (string, error) {
@@ -20,20 +20,20 @@ func argString(a []any, i int) (string, error) {
 	}
 	s, ok := a[i].(string)
 	if !ok {
-		return "", errors.New("argument is not a string")
+		return "", notTextError{index: i}
 	}
 	return s, nil
 }
 
-// argInt is argument i, which must be a whole number. JSON numbers arrive as float64. A whole number beyond the
-// int64 range is saturated to its end, so the library's own range rule answers (DEC-336).
+// argInt is argument i, an integer. JSON numbers arrive as float64. A whole number beyond the int64 range is saturated
+// to its end, and any other value is -1, which no function takes, so the library's own rule answers (DEC-336).
 func argInt(a []any, i int) (int64, error) {
 	if i >= len(a) {
 		return 0, errors.New("missing argument")
 	}
 	f, ok := a[i].(float64)
 	if !ok || f != math.Trunc(f) {
-		return 0, errors.New("argument is not a whole number")
+		return -1, nil
 	}
 	switch {
 	case f >= math.MaxInt64:

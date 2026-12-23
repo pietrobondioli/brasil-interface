@@ -529,7 +529,7 @@ fn call_brasil_api_holidays(request: &Request) -> Result<Value, Failure> {
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
-    let year = request.int(0)?;
+    let year = request.int(0);
     let options = ClientOptions {
         base_url,
         timeout,
@@ -624,7 +624,7 @@ fn call_brasil_api_cptec(request: &Request) -> Result<Value, Failure> {
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
-    let city_id = request.int(0)?;
+    let city_id = request.int(0);
     let options = ClientOptions {
         base_url,
         timeout,

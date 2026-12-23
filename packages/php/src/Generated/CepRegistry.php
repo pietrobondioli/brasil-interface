@@ -14,11 +14,11 @@ final class CepRegistry
     public static function calls(): array
     {
         return [
-            'cep.isValid' => static fn(array $args, array $options): mixed => Cep::isValid(value: \BrasilInterface\Generated\Readers::argText('cep.isValid', 'value', $args[0])),
-            'cep.format' => static fn(array $args, array $options): mixed => Cep::format(value: \BrasilInterface\Generated\Readers::argText('cep.format', 'value', $args[0])),
+            'cep.isValid' => static fn(array $args, array $options): mixed => Cep::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cep.format' => static fn(array $args, array $options): mixed => Cep::format(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
             'cep.generate' => static fn(array $args, array $options): mixed => Cep::generate(formatted: \BrasilInterface\Generated\Readers::flag('cep.generate', $options, 'formatted', false)),
-            'cep.parse' => static fn(array $args, array $options): mixed => Cep::parse(value: \BrasilInterface\Generated\Readers::argText('cep.parse', 'value', $args[0])),
-            'cep.getState' => static fn(array $args, array $options): mixed => Cep::getState(value: \BrasilInterface\Generated\Readers::argText('cep.getState', 'value', $args[0])),
+            'cep.parse' => static fn(array $args, array $options): mixed => Cep::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cep.getState' => static fn(array $args, array $options): mixed => Cep::getState(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -31,6 +31,18 @@ final class CepRegistry
             'cep.getState' => [],
             'cep.isValid' => [],
             'cep.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'cep.format' => ['value'],
+            'cep.generate' => [],
+            'cep.getState' => ['value'],
+            'cep.isValid' => ['value'],
+            'cep.parse' => ['value'],
         ];
     }
 }

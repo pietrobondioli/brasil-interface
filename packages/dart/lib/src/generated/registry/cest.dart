@@ -10,6 +10,14 @@ const Map<String, List<String>> cestDeclared = {
   'cest.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> cestParams = {
+  'cest.format': ['value'],
+  'cest.get': ['value'],
+  'cest.isValid': ['value'],
+  'cest.parse': ['value'],
+};
+
 Map<String, Object?> _jsonCestInfo(cest.CestInfo r) => {
   'cest': r.cest,
   'segment': r.segment,
@@ -26,19 +34,19 @@ Map<String, Object?> _jsonCestItem(cest.CestItem r) => {
 /// The entries of cest, by function id.
 final Map<String, Entry> cestEntries = {
   'cest.format': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cest.format(arg0);
   },
   'cest.parse': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cest.parse(arg0);
   },
   'cest.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cest.isValid(arg0);
   },
   'cest.get': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = cest.get(arg0);
     return result == null ? null : _jsonCestInfo(result);
   },

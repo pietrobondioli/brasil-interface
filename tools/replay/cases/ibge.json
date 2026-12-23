@@ -1448,10 +1448,7 @@
    "rules": [
     "ibge.R1"
    ],
-   "fixture": "listMunicipalities-x007",
-   "tags": [
-    "dynamic-only"
-   ]
+   "fixture": "listMunicipalities-x007"
   },
   {
    "id": "ibge.getMunicipality.x001",

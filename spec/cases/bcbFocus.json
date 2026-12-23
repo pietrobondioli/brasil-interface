@@ -366,10 +366,7 @@
     "kind": "convention",
     "rule": "bcbFocus.R8"
    },
-   "fixture": "sem-requisicao",
-   "tags": [
-    "dynamic-only"
-   ]
+   "fixture": "sem-requisicao"
   },
   {
    "id": "bcbFocus.getExpectations.0014",

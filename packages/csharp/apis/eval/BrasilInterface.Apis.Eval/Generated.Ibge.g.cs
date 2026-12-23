@@ -23,6 +23,17 @@ internal static class IbgeRegistry
             ["ibge.listStates"] = ["baseUrl", "timeout", "userAgent"],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["ibge.getCnae"] = ["code"],
+            ["ibge.getMunicipality"] = ["code"],
+            ["ibge.listMunicipalities"] = ["uf"],
+            ["ibge.listRegions"] = [],
+            ["ibge.listStates"] = [],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, Task<object?>>> Calls =
         new Dictionary<string, Func<JsonElement, Task<object?>>>
         {

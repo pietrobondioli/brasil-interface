@@ -34,4 +34,9 @@ func init() {
 		"cnh.isValid":  {},
 		"cnh.parse":    {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"cnh.generate": {},
+		"cnh.isValid":  {"value"},
+		"cnh.parse":    {"value"},
+	})
 }

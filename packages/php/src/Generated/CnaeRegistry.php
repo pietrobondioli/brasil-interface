@@ -14,10 +14,10 @@ final class CnaeRegistry
     public static function calls(): array
     {
         return [
-            'cnae.format' => static fn(array $args, array $options): mixed => Cnae::format(value: \BrasilInterface\Generated\Readers::argText('cnae.format', 'value', $args[0])),
-            'cnae.parse' => static fn(array $args, array $options): mixed => Cnae::parse(value: \BrasilInterface\Generated\Readers::argText('cnae.parse', 'value', $args[0])),
-            'cnae.get' => static fn(array $args, array $options): mixed => Cnae::get(value: \BrasilInterface\Generated\Readers::argText('cnae.get', 'value', $args[0])),
-            'cnae.isValid' => static fn(array $args, array $options): mixed => Cnae::isValid(value: \BrasilInterface\Generated\Readers::argText('cnae.isValid', 'value', $args[0])),
+            'cnae.format' => static fn(array $args, array $options): mixed => Cnae::format(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cnae.parse' => static fn(array $args, array $options): mixed => Cnae::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cnae.get' => static fn(array $args, array $options): mixed => Cnae::get(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cnae.isValid' => static fn(array $args, array $options): mixed => Cnae::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -29,6 +29,17 @@ final class CnaeRegistry
             'cnae.get' => [],
             'cnae.isValid' => [],
             'cnae.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'cnae.format' => ['value'],
+            'cnae.get' => ['value'],
+            'cnae.isValid' => ['value'],
+            'cnae.parse' => ['value'],
         ];
     }
 }

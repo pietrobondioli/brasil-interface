@@ -22,6 +22,17 @@ internal static class BoletoRegistry
             ["boleto.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["boleto.format"] = ["value"],
+            ["boleto.generate"] = [],
+            ["boleto.getInfo"] = ["value"],
+            ["boleto.isValid"] = ["value"],
+            ["boleto.parse"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {

@@ -8,14 +8,20 @@ const Map<String, List<String>> textDeclared = {
   'text.removeAccents': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> textParams = {
+  'text.capitalize': ['value'],
+  'text.removeAccents': ['value'],
+};
+
 /// The entries of text, by function id.
 final Map<String, Entry> textEntries = {
   'text.capitalize': (a, o) {
-    final arg0 = readText(a, 0, 'text.capitalize', 'text.R5');
+    final arg0 = readText(a, 0);
     return text.capitalize(arg0);
   },
   'text.removeAccents': (a, o) {
-    final arg0 = readText(a, 0, 'text.removeAccents', 'text.R5');
+    final arg0 = readText(a, 0);
     return text.removeAccents(arg0);
   },
 };

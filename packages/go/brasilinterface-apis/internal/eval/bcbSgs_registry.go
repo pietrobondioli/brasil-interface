@@ -83,4 +83,10 @@ func init() {
 		"bcbSgs.ipca":      clientOptionKeys,
 		"bcbSgs.selic":     clientOptionKeys,
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"bcbSgs.cdi":       {"startDate", "endDate"},
+		"bcbSgs.getSeries": {"code", "startDate", "endDate"},
+		"bcbSgs.ipca":      {"startDate", "endDate"},
+		"bcbSgs.selic":     {"startDate", "endDate"},
+	})
 }

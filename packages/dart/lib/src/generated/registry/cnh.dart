@@ -9,14 +9,21 @@ const Map<String, List<String>> cnhDeclared = {
   'cnh.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> cnhParams = {
+  'cnh.generate': [],
+  'cnh.isValid': ['value'],
+  'cnh.parse': ['value'],
+};
+
 /// The entries of cnh, by function id.
 final Map<String, Entry> cnhEntries = {
   'cnh.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cnh.isValid(arg0);
   },
   'cnh.parse': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cnh.parse(arg0);
   },
   'cnh.generate': (a, o) => cnh.generate(),

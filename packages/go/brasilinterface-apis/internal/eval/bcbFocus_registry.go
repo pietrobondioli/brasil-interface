@@ -27,4 +27,7 @@ func init() {
 	maps.Copy(optionKeys, map[string][]string{
 		"bcbFocus.getExpectations": clientOptionKeys,
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"bcbFocus.getExpectations": {"indicator"},
+	})
 }

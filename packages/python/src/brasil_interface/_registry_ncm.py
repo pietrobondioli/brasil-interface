@@ -8,18 +8,21 @@ from typing import Any, Final
 from brasil_interface import ncm
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "ncm.format": (
         lambda a, _o: ncm.format(a[0]),
+        1,
         (),
     ),
     "ncm.parse": (
         lambda a, _o: ncm.parse(a[0]),
+        1,
         (),
     ),
     "ncm.isValid": (
         lambda a, _o: ncm.is_valid(a[0]),
+        1,
         (),
     ),
 }

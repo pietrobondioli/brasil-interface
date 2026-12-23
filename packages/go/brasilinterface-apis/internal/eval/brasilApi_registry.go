@@ -131,4 +131,17 @@ func init() {
 		"brasilApi.rates":                  clientOptionKeys,
 		"brasilApi.registroBrAvailability": clientOptionKeys,
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"brasilApi.banks":                  {},
+		"brasilApi.cnpj":                   {"cnpj"},
+		"brasilApi.cptec":                  {"cityId"},
+		"brasilApi.ddd":                    {"ddd"},
+		"brasilApi.fipe":                   {},
+		"brasilApi.holidays":               {"year"},
+		"brasilApi.isbn":                   {"isbn"},
+		"brasilApi.ncm":                    {"code"},
+		"brasilApi.pixParticipants":        {},
+		"brasilApi.rates":                  {},
+		"brasilApi.registroBrAvailability": {"domain"},
+	})
 }

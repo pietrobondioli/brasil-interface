@@ -47,4 +47,8 @@ func init() {
 		"cep.getAddressInfo":   {"baseUrl", "provider", "timeout", "userAgent"},
 		"cep.getInfoByAddress": clientOptionKeys,
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"cep.getAddressInfo":   {"cep"},
+		"cep.getInfoByAddress": {"uf", "city", "street"},
+	})
 }

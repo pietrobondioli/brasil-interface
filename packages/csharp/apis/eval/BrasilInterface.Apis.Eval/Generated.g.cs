@@ -23,6 +23,17 @@ internal static class Registry
             IbgeRegistry.DeclaredOptions
         );
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        Merge<IReadOnlyList<string>>(
+            BcbFocusRegistry.Params,
+            BcbPtaxRegistry.Params,
+            BcbSgsRegistry.Params,
+            BrasilApiRegistry.Params,
+            CepRegistry.Params,
+            IbgeRegistry.Params
+        );
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, Task<object?>>> Calls =
         Merge<Func<JsonElement, Task<object?>>>(
             BcbFocusRegistry.Calls,

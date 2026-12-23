@@ -118,12 +118,19 @@ fn bad_requests_are_crashes() {
         ("not json", "bad request: not json"),
         (r#"{"fn":"nope.isValid"}"#, "unknown function nope.isValid"),
         (r#"{"fn":"cpf"}"#, "unknown function cpf"),
-        (
-            r#"{"fn":"cpf.isValid","args":[1]}"#,
-            "argument 0 is not a string",
-        ),
     ] {
         assert_eq!(respond(request), json!({ "crash": want }), "{request}");
+    }
+}
+
+#[test]
+fn a_request_rust_cannot_send_is_refused() {
+    for (args, want) in [
+        ("[1]", "not representable: argument 0 is not a string"),
+        (r#"["52998224725","x"]"#, "args must be [value]"),
+    ] {
+        let request = format!(r#"{{"fn":"cpf.isValid","args":{args}}}"#);
+        assert_eq!(respond(&request), json!({ "refused": want }), "{request}");
     }
 }
 

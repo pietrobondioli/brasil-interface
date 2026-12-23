@@ -10,12 +10,6 @@ Matcher _error(suframa.ErrorKind kind, String rule) => throwsA(
 );
 
 void main() {
-  test('isValid is false for a value that is not a string (C-SIG-1)', () {
-    expect(respond('{"fn":"suframa.isValid","args":[12345678]}'), {
-      'returns': false,
-    });
-  });
-
   test('accepts the worked examples of the check digit (R5)', () {
     expect(suframa.isValid('200123459'), isTrue);
     expect(suframa.isValid('010234560'), isTrue);

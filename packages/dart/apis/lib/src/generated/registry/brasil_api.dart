@@ -17,6 +17,21 @@ const Map<String, List<String>> brasilApiDeclared = {
   'brasilApi.registroBrAvailability': ['baseUrl', 'timeout', 'userAgent'],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> brasilApiParams = {
+  'brasilApi.banks': [],
+  'brasilApi.cnpj': ['cnpj'],
+  'brasilApi.cptec': ['cityId'],
+  'brasilApi.ddd': ['ddd'],
+  'brasilApi.fipe': [],
+  'brasilApi.holidays': ['year'],
+  'brasilApi.isbn': ['isbn'],
+  'brasilApi.ncm': ['code'],
+  'brasilApi.pixParticipants': [],
+  'brasilApi.rates': [],
+  'brasilApi.registroBrAvailability': ['domain'],
+};
+
 Map<String, Object?> _jsonBank(brasil_api.Bank r) => {
   'ispb': r.ispb,
   'name': r.name,
@@ -104,7 +119,7 @@ final Map<String, Entry> brasilApiEntries = {
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = await brasil_api.cnpj(
       arg0,
       baseUrl: baseUrl,
@@ -128,7 +143,7 @@ final Map<String, Entry> brasilApiEntries = {
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = await brasil_api.ddd(
       arg0,
       baseUrl: baseUrl,
@@ -165,7 +180,7 @@ final Map<String, Entry> brasilApiEntries = {
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = await brasil_api.isbn(
       arg0,
       baseUrl: baseUrl,
@@ -178,7 +193,7 @@ final Map<String, Entry> brasilApiEntries = {
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = await brasil_api.ncm(
       arg0,
       baseUrl: baseUrl,
@@ -202,7 +217,7 @@ final Map<String, Entry> brasilApiEntries = {
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = await brasil_api.registroBrAvailability(
       arg0,
       baseUrl: baseUrl,

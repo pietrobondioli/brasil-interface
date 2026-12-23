@@ -41,34 +41,49 @@ const Map<String, List<String>> declared = {
   ...ibgeDeclared,
 };
 
-/// Argument [i] of [fn] as text. One that is missing or not a string is
-/// `invalid_input` with [rule] (C-NORM-1).
-String readText(List<Object?> a, int i, String fn, String rule) {
-  final value = i < a.length ? a[i] : null;
-  if (value is String) return value;
-  throw BrasilInterfaceApiException(
-    ErrorKind.invalidInput,
-    fn,
-    '$fn: the argument is not text',
-    rule: rule,
-  );
+/// The arguments of each function, in order.
+const Map<String, List<String>> params = {
+  ...bcbFocusParams,
+  ...bcbPtaxParams,
+  ...bcbSgsParams,
+  ...brasilApiParams,
+  ...cepParams,
+  ...ibgeParams,
+};
+
+/// Argument [index] is not text, which a Dart `String` cannot hold (C-NORM-1).
+final class NotText implements Exception {
+  /// Creates the refusal of argument [index].
+  const new(this.index);
+
+  /// The position of the argument.
+  final int index;
+
+  @override
+  String toString() => 'not representable: argument $index is a String in Dart';
 }
 
-/// Argument [i] as text. One that is missing or not a string is the empty
-/// text: the library refuses both by the same rule, after its option checks
-/// (C-NORM-1, C-SIG-12).
-String textOrEmpty(List<Object?> a, int i) {
-  final value = i < a.length ? a[i] : null;
+/// Argument [i] as text, or [NotText].
+String readText(List<Object?> a, int i) {
+  final value = a[i];
+  return value is String ? value : throw NotText(i);
+}
+
+/// Argument [i], a UF. One that is not text is the empty text, so the library
+/// refuses it by its own rule (DEC-333).
+String readUf(List<Object?> a, int i) {
+  final value = a[i];
   return value is String ? value : '';
 }
 
 /// A JSON number as an int. A whole number written `2.0` or `1e20` is one
-/// too, held at the ends of the int range.
-int readInt(Object? value) =>
-    (value is double && value == value.truncateToDouble()
-            ? value.toInt()
-            : value)!
-        as int;
+/// too, held at the ends of the int range. Any other value is -1, which no
+/// function takes, so the library's own rule answers (DEC-336).
+int readInt(Object? value) => switch (value) {
+  final int whole => whole,
+  final double real when real == real.truncateToDouble() => real.toInt(),
+  _ => -1,
+};
 
 /// Every public function by id, as the eval program dispatches it.
 final Map<String, Entry> registry = {

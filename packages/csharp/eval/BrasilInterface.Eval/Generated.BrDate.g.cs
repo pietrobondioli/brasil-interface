@@ -24,6 +24,19 @@ internal static class BrDateRegistry
             ["date.subBusinessDays"] = ["uf"],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["date.addBusinessDays"] = ["date", "n"],
+            ["date.convertToWords"] = ["value"],
+            ["date.differenceInBusinessDays"] = ["startDate", "endDate"],
+            ["date.getHolidays"] = ["year"],
+            ["date.isBusinessDay"] = ["date"],
+            ["date.isHoliday"] = ["date"],
+            ["date.subBusinessDays"] = ["date", "n"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {

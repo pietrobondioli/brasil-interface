@@ -18,6 +18,10 @@ final class GeneratedBrNumber {
   static final Map<String, Set<String>> OPTION_KEYS =
       Map.ofEntries(Map.entry("number.convertToWords", Set.of("fourteen", "gender")));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(Map.entry("number.convertToWords", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "number.convertToWords" -> numberConvertToWords(args, o);

@@ -8,10 +8,11 @@ from typing import Any, Final
 from brasil_interface import csosn
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "csosn.isValid": (
         lambda a, _o: csosn.is_valid(a[0]),
+        1,
         (),
     ),
 }

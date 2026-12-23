@@ -10,6 +10,14 @@ const Map<String, List<String>> bcbSgsDeclared = {
   'bcbSgs.selic': ['baseUrl', 'timeout', 'userAgent'],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> bcbSgsParams = {
+  'bcbSgs.cdi': ['startDate', 'endDate'],
+  'bcbSgs.getSeries': ['code', 'startDate', 'endDate'],
+  'bcbSgs.ipca': ['startDate', 'endDate'],
+  'bcbSgs.selic': ['startDate', 'endDate'],
+};
+
 Map<String, Object?> _jsonSeriesPoint(bcb_sgs.SeriesPoint r) => {
   'date': r.date,
   'value': r.value,
@@ -22,8 +30,8 @@ final Map<String, Entry> bcbSgsEntries = {
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
     final arg0 = readInt(a[0]);
-    final arg1 = textOrEmpty(a, 1);
-    final arg2 = textOrEmpty(a, 2);
+    final arg1 = readText(a, 1);
+    final arg2 = readText(a, 2);
     final result = await bcb_sgs.getSeries(
       arg0,
       arg1,
@@ -38,8 +46,8 @@ final Map<String, Entry> bcbSgsEntries = {
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
-    final arg0 = textOrEmpty(a, 0);
-    final arg1 = textOrEmpty(a, 1);
+    final arg0 = readText(a, 0);
+    final arg1 = readText(a, 1);
     final result = await bcb_sgs.selic(
       arg0,
       arg1,
@@ -53,8 +61,8 @@ final Map<String, Entry> bcbSgsEntries = {
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
-    final arg0 = textOrEmpty(a, 0);
-    final arg1 = textOrEmpty(a, 1);
+    final arg0 = readText(a, 0);
+    final arg1 = readText(a, 1);
     final result = await bcb_sgs.ipca(
       arg0,
       arg1,
@@ -68,8 +76,8 @@ final Map<String, Entry> bcbSgsEntries = {
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
-    final arg0 = textOrEmpty(a, 0);
-    final arg1 = textOrEmpty(a, 1);
+    final arg0 = readText(a, 0);
+    final arg1 = readText(a, 1);
     final result = await bcb_sgs.cdi(
       arg0,
       arg1,

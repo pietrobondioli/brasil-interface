@@ -8,22 +8,26 @@ from typing import Any, Final
 from brasil_interface import passport
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "passport.isValid": (
         lambda a, _o: passport.is_valid(a[0]),
+        1,
         (),
     ),
     "passport.format": (
         lambda a, _o: passport.format(a[0]),
+        1,
         (),
     ),
     "passport.parse": (
         lambda a, _o: passport.parse(a[0]),
+        1,
         (),
     ),
     "passport.generate": (
         lambda _a, _o: passport.generate(),
+        0,
         (),
     ),
 }

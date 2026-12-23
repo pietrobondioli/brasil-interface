@@ -516,8 +516,8 @@
   {
    "id": "pixCode.R34",
    "text": {
-    "pt-BR": "Build recusa com `invalid_argument` qualquer campo de tipo errado, qualquer campo obrigatório (chave, nome, cidade) com `null`, qualquer campo fora da regra, e qualquer campo que `PixCodeInput` não tem (`ammount`). Não corta, não tira espaços e não troca o valor.",
-    "en": "Build refuses with `invalid_argument` any field of the wrong type, any required field (key, name, city) that is `null`, any field outside its rule, and any field `PixCodeInput` does not have (`ammount`). It does not truncate, trim or change a value."
+    "pt-BR": "Build recusa com `invalid_argument` qualquer campo de tipo errado, qualquer campo obrigatório (chave, nome, cidade) ausente ou com `null`, qualquer campo fora da regra, e qualquer campo que `PixCodeInput` não tem (`ammount`). Não corta, não tira espaços e não troca o valor.",
+    "en": "Build refuses with `invalid_argument` any field of the wrong type, any required field (key, name, city) that is missing or `null`, any field outside its rule, and any field `PixCodeInput` does not have (`ammount`). It does not truncate, trim or change a value."
    },
    "provenance": "convention",
    "sources": []
@@ -2570,10 +2570,7 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-1"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "pixCode.build.0029",
@@ -2622,10 +2619,7 @@
    "source": {
     "kind": "convention",
     "rule": "C-ERR-3"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "pixCode.build.0031",
@@ -2645,10 +2639,7 @@
    "source": {
     "kind": "convention",
     "rule": "C-ERR-3"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "pixCode.build.0032",
@@ -2668,10 +2659,7 @@
    "source": {
     "kind": "convention",
     "rule": "C-ERR-3"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "pixCode.getInfo.0021",
@@ -2769,10 +2757,76 @@
       "source": {
         "kind": "convention",
         "rule": "C-ERR-4"
+      }
+    },
+    {
+      "id": "pixCode.build.0034",
+      "fn": "pixCode.build",
+      "args": [
+        {
+          "merchantName": "Fulano de Tal",
+          "merchantCity": "BRASILIA"
+        }
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "pixCode.R34"
+        }
       },
-      "tags": [
-        "dynamic-only"
-      ]
+      "rules": [
+        "pixCode.R34"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "pixCode.R34"
+      }
+    },
+    {
+      "id": "pixCode.build.0035",
+      "fn": "pixCode.build",
+      "args": [
+        {
+          "pixKey": "123e4567-e12b-12d1-a456-426655440000",
+          "merchantCity": "BRASILIA"
+        }
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "pixCode.R34"
+        }
+      },
+      "rules": [
+        "pixCode.R34"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "pixCode.R34"
+      }
+    },
+    {
+      "id": "pixCode.build.0036",
+      "fn": "pixCode.build",
+      "args": [
+        {
+          "pixKey": "123e4567-e12b-12d1-a456-426655440000",
+          "merchantName": "Fulano de Tal"
+        }
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "pixCode.R34"
+        }
+      },
+      "rules": [
+        "pixCode.R34"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "pixCode.R34"
+      }
     },
     {
       "id": "pixCode.getInfo.0024",

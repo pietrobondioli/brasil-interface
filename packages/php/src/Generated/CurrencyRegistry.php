@@ -14,9 +14,9 @@ final class CurrencyRegistry
     public static function calls(): array
     {
         return [
-            'currency.format' => static fn(array $args, array $options): mixed => Currency::format(value: \BrasilInterface\Generated\Readers::argText('currency.format', 'value', $args[0])),
-            'currency.convertToWords' => static fn(array $args, array $options): mixed => Currency::convertToWords(fourteen: \BrasilInterface\Fourteen::tryFrom(\BrasilInterface\Generated\Readers::text('currency.convertToWords', $options, 'fourteen', 'quatorze')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('currency.convertToWords', 'fourteen', 'C-OPT-2', 'fourteen is not a known value'), value: \BrasilInterface\Generated\Readers::argText('currency.convertToWords', 'value', $args[0])),
-            'currency.parse' => static fn(array $args, array $options): mixed => Currency::parse(value: \BrasilInterface\Generated\Readers::argText('currency.parse', 'value', $args[0])),
+            'currency.format' => static fn(array $args, array $options): mixed => Currency::format(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'currency.convertToWords' => static fn(array $args, array $options): mixed => Currency::convertToWords(fourteen: \BrasilInterface\Fourteen::tryFrom(\BrasilInterface\Generated\Readers::text('currency.convertToWords', $options, 'fourteen', 'quatorze')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('currency.convertToWords', 'fourteen', 'C-OPT-2', 'fourteen is not a known value'), value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'currency.parse' => static fn(array $args, array $options): mixed => Currency::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -27,6 +27,16 @@ final class CurrencyRegistry
             'currency.convertToWords' => ['fourteen'],
             'currency.format' => [],
             'currency.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'currency.convertToWords' => ['value'],
+            'currency.format' => ['value'],
+            'currency.parse' => ['value'],
         ];
     }
 }

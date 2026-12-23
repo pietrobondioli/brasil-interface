@@ -20,6 +20,13 @@ final class GeneratedBrCurrency {
           Map.entry("currency.format", Set.of()),
           Map.entry("currency.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("currency.convertToWords", List.of("value")),
+          Map.entry("currency.format", List.of("value")),
+          Map.entry("currency.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "currency.format" -> currencyFormat(args);

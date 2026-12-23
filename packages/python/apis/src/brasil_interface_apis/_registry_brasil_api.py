@@ -8,50 +8,61 @@ from typing import Any, Final
 from brasil_interface_apis import brasil_api
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "brasilApi.cnpj": (
         lambda a, o: brasil_api.cnpj(a[0], **o),
+        1,
         ("baseUrl", "timeout", "userAgent"),
     ),
     "brasilApi.banks": (
         lambda _a, o: brasil_api.banks(**o),
+        0,
         ("baseUrl", "timeout", "userAgent"),
     ),
     "brasilApi.ddd": (
         lambda a, o: brasil_api.ddd(a[0], **o),
+        1,
         ("baseUrl", "timeout", "userAgent"),
     ),
     "brasilApi.holidays": (
         lambda a, o: brasil_api.holidays(a[0], **o),
+        1,
         ("baseUrl", "timeout", "userAgent"),
     ),
     "brasilApi.fipe": (
         lambda _a, o: brasil_api.fipe(**o),
+        0,
         ("baseUrl", "timeout", "userAgent"),
     ),
     "brasilApi.isbn": (
         lambda a, o: brasil_api.isbn(a[0], **o),
+        1,
         ("baseUrl", "timeout", "userAgent"),
     ),
     "brasilApi.ncm": (
         lambda a, o: brasil_api.ncm(a[0], **o),
+        1,
         ("baseUrl", "timeout", "userAgent"),
     ),
     "brasilApi.pixParticipants": (
         lambda _a, o: brasil_api.pix_participants(**o),
+        0,
         ("baseUrl", "timeout", "userAgent"),
     ),
     "brasilApi.registroBrAvailability": (
         lambda a, o: brasil_api.registro_br_availability(a[0], **o),
+        1,
         ("baseUrl", "timeout", "userAgent"),
     ),
     "brasilApi.rates": (
         lambda _a, o: brasil_api.rates(**o),
+        0,
         ("baseUrl", "timeout", "userAgent"),
     ),
     "brasilApi.cptec": (
         lambda a, o: brasil_api.cptec(a[0], **o),
+        1,
         ("baseUrl", "timeout", "userAgent"),
     ),
 }

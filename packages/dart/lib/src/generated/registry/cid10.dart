@@ -10,6 +10,14 @@ const Map<String, List<String>> cid10Declared = {
   'cid10.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> cid10Params = {
+  'cid10.format': ['value'],
+  'cid10.get': ['value'],
+  'cid10.isValid': ['value'],
+  'cid10.parse': ['value'],
+};
+
 Map<String, Object?> _jsonCid10Info(cid10.Cid10Info r) => {
   'code': r.code,
   'description': r.description,
@@ -21,19 +29,19 @@ Map<String, Object?> _jsonCid10Info(cid10.Cid10Info r) => {
 /// The entries of cid10, by function id.
 final Map<String, Entry> cid10Entries = {
   'cid10.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cid10.isValid(arg0);
   },
   'cid10.format': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cid10.format(arg0);
   },
   'cid10.parse': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cid10.parse(arg0);
   },
   'cid10.get': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = cid10.get(arg0);
     return result == null ? null : _jsonCid10Info(result);
   },

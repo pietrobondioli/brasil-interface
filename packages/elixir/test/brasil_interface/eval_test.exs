@@ -95,4 +95,10 @@ defmodule BrasilInterface.EvalTest do
              "returns" => %{"fiscalRegion" => "1", "states" => ["DF", "GO", "MS", "MT", "TO"]}
            }
   end
+
+  test "more arguments than the function takes are refused" do
+    assert respond(%{fn: "cpf.isValid", args: ["52998224725", "x"]}) == %{
+             "refused" => "cpf.isValid takes 1 arguments, got 2"
+           }
+  end
 end

@@ -4,7 +4,7 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "text.capitalize" => [->(args, _opts) { Text.public_send(:capitalize, *args) }, %w[]],
-    "text.removeAccents" => [->(args, _opts) { Text.public_send(:remove_accents, *args) }, %w[]]
+    "text.capitalize" => [->(args, _opts) { Text.public_send(:capitalize, *args) }, 1, %w[]],
+    "text.removeAccents" => [->(args, _opts) { Text.public_send(:remove_accents, *args) }, 1, %w[]]
   })
 end

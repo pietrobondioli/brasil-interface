@@ -10,18 +10,26 @@ const Map<String, List<String>> suframaDeclared = {
   'suframa.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> suframaParams = {
+  'suframa.format': ['value'],
+  'suframa.generate': [],
+  'suframa.isValid': ['value'],
+  'suframa.parse': ['value'],
+};
+
 /// The entries of suframa, by function id.
 final Map<String, Entry> suframaEntries = {
   'suframa.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return suframa.isValid(arg0);
   },
   'suframa.format': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return suframa.format(arg0);
   },
   'suframa.parse': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return suframa.parse(arg0);
   },
   'suframa.generate': (a, o) => suframa.generate(),

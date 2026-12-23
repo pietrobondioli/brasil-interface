@@ -29,6 +29,23 @@ internal static class BrasilApiRegistry
             ["brasilApi.registroBrAvailability"] = ["baseUrl", "timeout", "userAgent"],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["brasilApi.banks"] = [],
+            ["brasilApi.cnpj"] = ["cnpj"],
+            ["brasilApi.cptec"] = ["cityId"],
+            ["brasilApi.ddd"] = ["ddd"],
+            ["brasilApi.fipe"] = [],
+            ["brasilApi.holidays"] = ["year"],
+            ["brasilApi.isbn"] = ["isbn"],
+            ["brasilApi.ncm"] = ["code"],
+            ["brasilApi.pixParticipants"] = [],
+            ["brasilApi.rates"] = [],
+            ["brasilApi.registroBrAvailability"] = ["domain"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, Task<object?>>> Calls =
         new Dictionary<string, Func<JsonElement, Task<object?>>>
         {

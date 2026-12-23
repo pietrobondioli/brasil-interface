@@ -20,6 +20,14 @@ final class GeneratedRg {
           Map.entry("rg.isValid", Set.of("checkDigit")),
           Map.entry("rg.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("rg.format", List.of("value", "uf")),
+          Map.entry("rg.generate", List.of()),
+          Map.entry("rg.isValid", List.of("value", "uf")),
+          Map.entry("rg.parse", List.of("value", "uf")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "rg.isValid" -> rgIsValid(args, o);

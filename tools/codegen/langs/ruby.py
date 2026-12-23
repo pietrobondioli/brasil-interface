@@ -51,7 +51,7 @@ def entry(d: model.Domain, f: model.Function) -> str:
     lam = ", ".join(["args" if f.params else "_args", "opts" if f.options else "_opts"])
     call = f"{mod}.public_send({', '.join([f':{method(f)}', *args])})"
     opts = " ".join(o.name for o in f.options)
-    return f'"{f.id}" => [->({lam}) {{ {call} }}, %w[{opts}]]'
+    return f'"{f.id}" => [->({lam}) {{ {call} }}, {len(f.params)}, %w[{opts}]]'
 
 
 def block(modules: list[str], body: list[str]) -> list[str]:

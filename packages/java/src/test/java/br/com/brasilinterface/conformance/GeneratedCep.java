@@ -22,6 +22,15 @@ final class GeneratedCep {
           Map.entry("cep.isValid", Set.of()),
           Map.entry("cep.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("cep.format", List.of("value")),
+          Map.entry("cep.generate", List.of()),
+          Map.entry("cep.getState", List.of("value")),
+          Map.entry("cep.isValid", List.of("value")),
+          Map.entry("cep.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "cep.isValid" -> cepIsValid(args);

@@ -45,4 +45,9 @@ func init() {
 		"currency.format":         {},
 		"currency.parse":          {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"currency.convertToWords": {"value"},
+		"currency.format":         {"value"},
+		"currency.parse":          {"value"},
+	})
 }

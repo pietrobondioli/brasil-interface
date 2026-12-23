@@ -157,16 +157,14 @@ def test_option_lines_read_any_other_option_as_a_nullable_string() -> None:
 
 def test_argument_lines_read_a_text_through_the_shared_readers() -> None:
     text: model.Param = {"name": "value", "type": "string"}
-    assert dart.argument_lines("demo.check", text, 1) == ["final arg1 = textOrEmpty(a, 1);"]
-    assert dart.argument_lines("text.capitalize", text, 0) == [
-        "final arg0 = readText(a, 0, 'text.capitalize', 'text.R5');"
-    ]
+    assert dart.argument_lines("demo.check", text, 1) == ["final arg1 = readText(a, 1);"]
+    assert dart.argument_lines("demo.check", {"name": "uf", "type": "string"}, 0) == ["final arg0 = readUf(a, 0);"]
     assert dart.argument_lines("demo.check", {"name": "year", "type": "int"}, 0) == ["final arg0 = readInt(a[0]);"]
 
 
 def test_argument_lines_read_a_record_through_its_helper() -> None:
     assert dart.argument_lines("demo.check", {"name": "fields", "type": "record<Info>"}, 0) == [
-        "final arg0 = _info(a[0]! as Map<String, Object?>, 'demo.check');"
+        "final arg0 = _info(a[0], 'demo.check');"
     ]
 
 
@@ -263,14 +261,15 @@ def test_fit_wraps_at_the_width_it_is_given() -> None:
 def test_record_helper_checks_each_key_and_keeps_a_short_helper_on_one_line() -> None:
     domain = make_domain([], {"Info": {"uf": "optional<string>"}})
     assert dart.record_helper(domain, "Info") == [
-        "demo.Info _info(Map<String, Object?> r, String fn) {",
+        "demo.Info _info(Object? value, String fn) {",
+        "  final r = readRecord(value, fn);",
         "  const keys = ['uf'];",
         "  for (final key in r.keys) {",
         "    if (!keys.contains(key)) {",
         "      throw badArgument(fn, key, 'C-OPT-1', 'unknown field $key');",
         "    }",
         "  }",
-        "  return demo.Info(uf: r['uf'] as String?);",
+        "  return demo.Info(uf: readField(r, 'uf', fn));",
         "}",
         "",
     ]
@@ -279,10 +278,10 @@ def test_record_helper_checks_each_key_and_keeps_a_short_helper_on_one_line() ->
 def test_record_helper_wraps_a_long_helper_one_field_per_line() -> None:
     fields = {f"field{i}": "string" for i in range(8)}
     lines = dart.record_helper(make_domain([], {"Info": fields}), "Info")
-    assert lines[1] == "  const keys = ["
-    assert lines[2] == "    'field0',"
+    assert lines[2] == "  const keys = ["
+    assert lines[3] == "    'field0',"
     assert "  return demo.Info(" in lines
-    assert lines[lines.index("  return demo.Info(") + 1] == "    field0: r['field0']! as String,"
+    assert lines[lines.index("  return demo.Info(") + 1] == "    field0: readField(r, 'field0', fn),"
     assert lines[-3:] == ["  );", "}", ""]
 
 
@@ -310,7 +309,7 @@ def test_registry_area_lists_the_record_helpers_and_every_entry() -> None:
 def test_registry_area_adds_an_argument_record_helper_when_one_is_read() -> None:
     fn = make_fn(params=[{"name": "fields", "type": "record<Info>"}])
     text = dart.registry_area(CORE, make_domain([fn], {"Info": {"uf": "string"}}))
-    assert "final arg0 = _info(a[0]! as Map<String, Object?>, 'demo.check');" in text
+    assert "final arg0 = _info(a[0], 'demo.check');" in text
 
 
 def test_registry_area_imports_the_errors_only_when_a_record_reader_or_option_check_throws() -> None:
@@ -321,17 +320,24 @@ def test_registry_area_imports_the_errors_only_when_a_record_reader_or_option_ch
 
 def test_registry_index_holds_only_the_readers_its_areas_use() -> None:
     text = dart.registry(CORE, [make_domain([make_fn()])])
-    assert "String textOrEmpty(List<Object?> a, int i) {" in text
+    assert "String readText(List<Object?> a, int i) {" in text
+    assert "= {...demoParams};" in text
     assert "readInt" not in text
-    assert "readText" not in text
+    assert "readUf" not in text
+    assert "readRecord" not in text
     number = dart.registry(CORE, [make_domain([make_fn(params=[{"name": "n", "type": "int"}])])])
     assert "int readInt(Object? value) =>" in number
-    assert "textOrEmpty" not in number
+    assert "readText" not in number
+    params: list[model.Param] = [{"name": "uf", "type": "string"}, {"name": "fields", "type": "record<Info>"}]
+    both = dart.registry(CORE, [make_domain([make_fn(params=params)], {"Info": {"uf": "string"}})])
+    assert "String readUf(List<Object?> a, int i) {" in both
+    assert "Map<String, Object?> readRecord(Object? value, String fn) =>" in both
+    assert "T readField<T>(Map<String, Object?> r, String key, String fn) {" in both
 
 
 def test_an_entry_reads_its_options_before_its_arguments() -> None:
     entry = "\n".join(dart.registry_entry(CORE, make_domain([]), make_fn(options=[model.Option("uf", "uf", None)])))
-    assert entry.index("o.read<String?>('uf', null, 'C-NORM-9')") < entry.index("textOrEmpty(a, 0)")
+    assert entry.index("o.read<String?>('uf', null, 'C-NORM-9')") < entry.index("readText(a, 0)")
 
 
 def test_registry_index_joins_the_declared_options_and_entries_of_each_area() -> None:

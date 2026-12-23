@@ -22,6 +22,17 @@ internal static class CepRegistry
             ["cep.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["cep.format"] = ["value"],
+            ["cep.generate"] = [],
+            ["cep.getState"] = ["value"],
+            ["cep.isValid"] = ["value"],
+            ["cep.parse"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {

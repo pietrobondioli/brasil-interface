@@ -82,4 +82,14 @@ func init() {
 		"state.list":          {},
 		"state.listByRegion":  {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"state.getByIbgeCode": {"code"},
+		"state.getCapital":    {"uf"},
+		"state.getCodeByName": {"name"},
+		"state.getNameByCode": {"code"},
+		"state.getRegions":    {},
+		"state.getTimezone":   {"uf"},
+		"state.list":          {},
+		"state.listByRegion":  {"region"},
+	})
 }

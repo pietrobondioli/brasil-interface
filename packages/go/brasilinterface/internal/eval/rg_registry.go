@@ -67,4 +67,10 @@ func init() {
 		"rg.isValid":  {"checkDigit"},
 		"rg.parse":    {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"rg.format":   {"value", "uf"},
+		"rg.generate": {},
+		"rg.isValid":  {"value", "uf"},
+		"rg.parse":    {"value", "uf"},
+	})
 }

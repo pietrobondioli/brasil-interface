@@ -58,4 +58,11 @@ func init() {
 		"cpf.isValid":  {},
 		"cpf.parse":    {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"cpf.format":   {"value"},
+		"cpf.generate": {},
+		"cpf.getInfo":  {"value"},
+		"cpf.isValid":  {"value"},
+		"cpf.parse":    {"value"},
+	})
 }

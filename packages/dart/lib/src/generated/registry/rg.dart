@@ -10,22 +10,30 @@ const Map<String, List<String>> rgDeclared = {
   'rg.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> rgParams = {
+  'rg.format': ['value', 'uf'],
+  'rg.generate': [],
+  'rg.isValid': ['value', 'uf'],
+  'rg.parse': ['value', 'uf'],
+};
+
 /// The entries of rg, by function id.
 final Map<String, Entry> rgEntries = {
   'rg.isValid': (a, o) {
     final checkDigit = o.read('checkDigit', true);
-    final arg0 = textOrEmpty(a, 0);
-    final arg1 = textOrEmpty(a, 1);
+    final arg0 = readText(a, 0);
+    final arg1 = readUf(a, 1);
     return rg.isValid(arg0, arg1, checkDigit: checkDigit);
   },
   'rg.format': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
-    final arg1 = textOrEmpty(a, 1);
+    final arg0 = readText(a, 0);
+    final arg1 = readUf(a, 1);
     return rg.format(arg0, arg1);
   },
   'rg.parse': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
-    final arg1 = textOrEmpty(a, 1);
+    final arg0 = readText(a, 0);
+    final arg1 = readUf(a, 1);
     return rg.parse(arg0, arg1);
   },
   'rg.generate': (a, o) {

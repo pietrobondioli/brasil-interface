@@ -9,18 +9,25 @@ const Map<String, List<String>> cnsDeclared = {
   'cns.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> cnsParams = {
+  'cns.format': ['value'],
+  'cns.isValid': ['value'],
+  'cns.parse': ['value'],
+};
+
 /// The entries of cns, by function id.
 final Map<String, Entry> cnsEntries = {
   'cns.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cns.isValid(arg0);
   },
   'cns.format': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cns.format(arg0);
   },
   'cns.parse': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cns.parse(arg0);
   },
 };

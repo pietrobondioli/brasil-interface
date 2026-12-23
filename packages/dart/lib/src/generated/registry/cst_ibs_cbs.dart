@@ -8,6 +8,12 @@ const Map<String, List<String>> cstIbsCbsDeclared = {
   'cstIbsCbs.isValid': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> cstIbsCbsParams = {
+  'cstIbsCbs.get': ['value'],
+  'cstIbsCbs.isValid': ['value'],
+};
+
 Map<String, Object?> _jsonCstIbsCbsInfo(cst_ibs_cbs.CstIbsCbsInfo r) => {
   'code': r.code,
   'description': r.description,
@@ -18,12 +24,12 @@ Map<String, Object?> _jsonCstIbsCbsInfo(cst_ibs_cbs.CstIbsCbsInfo r) => {
 /// The entries of cstIbsCbs, by function id.
 final Map<String, Entry> cstIbsCbsEntries = {
   'cstIbsCbs.get': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = cst_ibs_cbs.get(arg0);
     return result == null ? null : _jsonCstIbsCbsInfo(result);
   },
   'cstIbsCbs.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cst_ibs_cbs.isValid(arg0);
   },
 };

@@ -106,4 +106,13 @@ func init() {
 		"date.isHoliday":                {"uf"},
 		"date.subBusinessDays":          {"uf"},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"date.addBusinessDays":          {"date", "n"},
+		"date.convertToWords":           {"value"},
+		"date.differenceInBusinessDays": {"startDate", "endDate"},
+		"date.getHolidays":              {"year"},
+		"date.isBusinessDay":            {"date"},
+		"date.isHoliday":                {"date"},
+		"date.subBusinessDays":          {"date", "n"},
+	})
 }

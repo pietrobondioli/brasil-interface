@@ -8,22 +8,26 @@ from typing import Any, Final
 from brasil_interface import isbn
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "isbn.isValid": (
         lambda a, _o: isbn.is_valid(a[0]),
+        1,
         (),
     ),
     "isbn.format": (
         lambda a, _o: isbn.format(a[0]),
+        1,
         (),
     ),
     "isbn.parse": (
         lambda a, _o: isbn.parse(a[0]),
+        1,
         (),
     ),
     "isbn.getInfo": (
         lambda a, _o: isbn.get_info(a[0]),
+        1,
         (),
     ),
 }

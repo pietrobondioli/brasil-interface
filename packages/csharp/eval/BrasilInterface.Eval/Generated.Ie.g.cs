@@ -21,6 +21,16 @@ internal static class IeRegistry
             ["ie.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["ie.format"] = ["value", "uf"],
+            ["ie.generate"] = [],
+            ["ie.isValid"] = ["value", "uf"],
+            ["ie.parse"] = ["value", "uf"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {

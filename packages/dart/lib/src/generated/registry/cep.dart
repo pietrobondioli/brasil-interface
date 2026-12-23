@@ -11,16 +11,25 @@ const Map<String, List<String>> cepDeclared = {
   'cep.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> cepParams = {
+  'cep.format': ['value'],
+  'cep.generate': [],
+  'cep.getState': ['value'],
+  'cep.isValid': ['value'],
+  'cep.parse': ['value'],
+};
+
 Map<String, Object?> _jsonCepState(cep.CepState r) => {'uf': r.uf};
 
 /// The entries of cep, by function id.
 final Map<String, Entry> cepEntries = {
   'cep.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cep.isValid(arg0);
   },
   'cep.format': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cep.format(arg0);
   },
   'cep.generate': (a, o) {
@@ -28,11 +37,11 @@ final Map<String, Entry> cepEntries = {
     return cep.generate(formatted: formatted);
   },
   'cep.parse': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cep.parse(arg0);
   },
   'cep.getState': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = cep.getState(arg0);
     return _jsonCepState(result);
   },

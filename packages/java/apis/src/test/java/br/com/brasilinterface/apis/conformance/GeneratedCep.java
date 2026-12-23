@@ -21,6 +21,12 @@ final class GeneratedCep {
           Map.entry("cep.getAddressInfo", Set.of("baseUrl", "provider", "timeout", "userAgent")),
           Map.entry("cep.getInfoByAddress", Set.of("baseUrl", "timeout", "userAgent")));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("cep.getAddressInfo", List.of("cep")),
+          Map.entry("cep.getInfoByAddress", List.of("uf", "city", "street")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "cep.getAddressInfo" -> cepGetAddressInfo(args, o);

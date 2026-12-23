@@ -46,15 +46,15 @@ def fit(head: str, items: list[str], tail: str, room: int = WIDTH) -> list[str]:
     return [head, *(f"{indent}  {x}{c}" for x, c in zip(items, commas, strict=True)), f"{indent}{tail}"]
 
 
-def options_tuple(spec: list[str]) -> list[str]:
-    """Return the `{:ok, {call, options}}` result on one line, or in mix format's layout when it is wider."""
-    one = f"    {{:ok, {{call, [{', '.join(spec)}]}}}}"
+def options_tuple(params: int, spec: list[str]) -> list[str]:
+    """Return the `{:ok, {call, params, options}}` result on one line, or in mix format's layout when it is wider."""
+    one = f"    {{:ok, {{call, {params}, [{', '.join(spec)}]}}}}"
     if len(one) <= WIDTH:
         return [one]
     commas = [","] * (len(spec) - 1) + [""]
     return [
         "    {:ok,",
-        "     {call,",
+        f"     {{call, {params},",
         "      [",
         *(f"        {x}{c}" for x, c in zip(spec, commas, strict=True)),
         "      ]}}",
@@ -85,7 +85,7 @@ def clause(d: model.Domain, f: model.Function) -> list[str]:
     if records or len(lines[0]) > WIDTH:
         lines = [head, *records, f"      {call}", "    end"]
     spec = [f"{names.snake(o.name)}: {option_spec(o)}" for o in f.options]
-    result = options_tuple(spec)
+    result = options_tuple(len(f.params), spec)
     # mix format puts a blank line between two statements when either one spans several lines.
     gap = [""] if len(lines) > 1 or len(result) > 1 else []
     return [
@@ -128,10 +128,10 @@ def registry(namespace: str, domains: list[model.Domain]) -> str:
             f"# {model.HEADER}",
             f"defmodule {namespace}.Registry do",
             "  @moduledoc false",
-            "  # Eval dispatch: function id to call, and the options the JSON adapter converts.",
+            "  # Eval dispatch: function id to call, number of arguments, and the options the JSON adapter converts.",
             "",
             "  @type option :: {atom(), :boolean | :string | :seconds | [atom()]}",
-            "  @type entry :: {:ok, {(list(), keyword() -> term()), [option()]}} | :error",
+            "  @type entry :: {:ok, {(list(), keyword() -> term()), arity(), [option()]}} | :error",
             "",
             "  # Domain id to the module below that holds its calls.",
             "  @names %{",

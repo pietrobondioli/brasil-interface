@@ -14,9 +14,9 @@ final class SuframaRegistry
     public static function calls(): array
     {
         return [
-            'suframa.isValid' => static fn(array $args, array $options): mixed => Suframa::isValid(value: \BrasilInterface\Generated\Readers::argText('suframa.isValid', 'value', $args[0])),
-            'suframa.format' => static fn(array $args, array $options): mixed => Suframa::format(value: \BrasilInterface\Generated\Readers::argText('suframa.format', 'value', $args[0])),
-            'suframa.parse' => static fn(array $args, array $options): mixed => Suframa::parse(value: \BrasilInterface\Generated\Readers::argText('suframa.parse', 'value', $args[0])),
+            'suframa.isValid' => static fn(array $args, array $options): mixed => Suframa::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'suframa.format' => static fn(array $args, array $options): mixed => Suframa::format(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'suframa.parse' => static fn(array $args, array $options): mixed => Suframa::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
             'suframa.generate' => static fn(array $args, array $options): mixed => Suframa::generate(),
         ];
     }
@@ -29,6 +29,17 @@ final class SuframaRegistry
             'suframa.generate' => [],
             'suframa.isValid' => [],
             'suframa.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'suframa.format' => ['value'],
+            'suframa.generate' => [],
+            'suframa.isValid' => ['value'],
+            'suframa.parse' => ['value'],
         ];
     }
 }

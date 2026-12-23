@@ -14,9 +14,9 @@ final class CaepfRegistry
     public static function calls(): array
     {
         return [
-            'caepf.isValid' => static fn(array $args, array $options): mixed => Caepf::isValid(value: \BrasilInterface\Generated\Readers::argText('caepf.isValid', 'value', $args[0])),
-            'caepf.format' => static fn(array $args, array $options): mixed => Caepf::format(value: \BrasilInterface\Generated\Readers::argText('caepf.format', 'value', $args[0])),
-            'caepf.parse' => static fn(array $args, array $options): mixed => Caepf::parse(value: \BrasilInterface\Generated\Readers::argText('caepf.parse', 'value', $args[0])),
+            'caepf.isValid' => static fn(array $args, array $options): mixed => Caepf::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'caepf.format' => static fn(array $args, array $options): mixed => Caepf::format(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'caepf.parse' => static fn(array $args, array $options): mixed => Caepf::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -27,6 +27,16 @@ final class CaepfRegistry
             'caepf.format' => [],
             'caepf.isValid' => [],
             'caepf.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'caepf.format' => ['value'],
+            'caepf.isValid' => ['value'],
+            'caepf.parse' => ['value'],
         ];
     }
 }

@@ -14,9 +14,9 @@ final class NcmRegistry
     public static function calls(): array
     {
         return [
-            'ncm.format' => static fn(array $args, array $options): mixed => Ncm::format(value: \BrasilInterface\Generated\Readers::argText('ncm.format', 'value', $args[0])),
-            'ncm.parse' => static fn(array $args, array $options): mixed => Ncm::parse(value: \BrasilInterface\Generated\Readers::argText('ncm.parse', 'value', $args[0])),
-            'ncm.isValid' => static fn(array $args, array $options): mixed => Ncm::isValid(value: \BrasilInterface\Generated\Readers::argText('ncm.isValid', 'value', $args[0])),
+            'ncm.format' => static fn(array $args, array $options): mixed => Ncm::format(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'ncm.parse' => static fn(array $args, array $options): mixed => Ncm::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'ncm.isValid' => static fn(array $args, array $options): mixed => Ncm::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -27,6 +27,16 @@ final class NcmRegistry
             'ncm.format' => [],
             'ncm.isValid' => [],
             'ncm.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'ncm.format' => ['value'],
+            'ncm.isValid' => ['value'],
+            'ncm.parse' => ['value'],
         ];
     }
 }

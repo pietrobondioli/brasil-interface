@@ -27,7 +27,7 @@ defmodule BrasilInterface.Eval do
 
     case Registry.fetch(id) do
       :error -> %{"crash" => "unknown function: #{id}"}
-      {:ok, {call, spec}} -> run(id, call, request, spec)
+      {:ok, {call, params, spec}} -> run(id, call, params, request, spec)
     end
   rescue
     e in Error -> error_reply(e)
@@ -36,16 +36,26 @@ defmodule BrasilInterface.Eval do
 
   # C-OPT-1: a key the function does not take is invalid_argument, named by its key, even when the
   # function has no options. Options come as a JSON object; anything else is `options`.
-  defp run(id, call, request, spec) do
-    with {:ok, given} <- object(id, request),
+  defp run(id, call, params, request, spec) do
+    args = Map.get(request, "args", [])
+
+    with :ok <- count(id, args, params),
+         {:ok, given} <- object(id, request),
          opts = for({key, value} <- given, do: option(key, value, spec)),
          :ok <- known(id, opts) do
-      args = whole(Map.get(request, "args", []))
-      reply(call.(args, opts))
+      values = whole(args)
+      reply(call.(values, opts))
     else
       {:error, error} -> error_reply(error)
+      {:refused, text} -> %{"refused" => text}
     end
   end
+
+  # More arguments than the function takes: the request cannot be sent (PROTOCOL.md).
+  defp count(id, args, params) when length(args) > params,
+    do: {:refused, "#{id} takes #{params} arguments, got #{length(args)}"}
+
+  defp count(_id, _args, _params), do: :ok
 
   # DEC-336: a whole number written as a float (2.0, 1e20) becomes the integer, saturated to the int64
   # range, so the library's own rule answers. Other values are left as they are.

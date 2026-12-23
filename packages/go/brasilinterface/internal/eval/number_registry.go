@@ -37,4 +37,7 @@ func init() {
 	maps.Copy(optionKeys, map[string][]string{
 		"number.convertToWords": {"fourteen", "gender"},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"number.convertToWords": {"value"},
+	})
 }

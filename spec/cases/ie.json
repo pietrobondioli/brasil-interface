@@ -570,10 +570,7 @@
    },
    "options": {
     "uf": 5
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "ie.generate.0012",
@@ -1553,10 +1550,7 @@
    "source": {
     "kind": "convention",
     "rule": "C-SIG-12"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "ie.isValid.0036",
@@ -1577,10 +1571,7 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-9"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "ie.isValid.0037",

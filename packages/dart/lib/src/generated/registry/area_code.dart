@@ -9,6 +9,13 @@ const Map<String, List<String>> areaCodeDeclared = {
   'areaCode.listByState': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> areaCodeParams = {
+  'areaCode.getByMunicipalityCode': ['code'],
+  'areaCode.getInfo': ['ddd'],
+  'areaCode.listByState': ['uf'],
+};
+
 Map<String, Object?> _jsonAreaCodeInfo(area_code.AreaCodeInfo r) => {
   'ddd': r.ddd,
   'states': r.states,
@@ -17,16 +24,16 @@ Map<String, Object?> _jsonAreaCodeInfo(area_code.AreaCodeInfo r) => {
 /// The entries of areaCode, by function id.
 final Map<String, Entry> areaCodeEntries = {
   'areaCode.getByMunicipalityCode': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return area_code.getByMunicipalityCode(arg0);
   },
   'areaCode.getInfo': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = area_code.getInfo(arg0);
     return _jsonAreaCodeInfo(result);
   },
   'areaCode.listByState': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readUf(a, 0);
     return area_code.listByState(arg0);
   },
 };

@@ -29,4 +29,7 @@ func init() {
 	maps.Copy(optionKeys, map[string][]string{
 		"vin.isValid": {"mode"},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"vin.isValid": {"value"},
+	})
 }

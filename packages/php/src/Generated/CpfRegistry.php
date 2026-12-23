@@ -14,11 +14,11 @@ final class CpfRegistry
     public static function calls(): array
     {
         return [
-            'cpf.isValid' => static fn(array $args, array $options): mixed => Cpf::isValid(value: \BrasilInterface\Generated\Readers::argText('cpf.isValid', 'value', $args[0])),
-            'cpf.format' => static fn(array $args, array $options): mixed => Cpf::format(obfuscate: \BrasilInterface\Generated\Readers::flag('cpf.format', $options, 'obfuscate', false), value: \BrasilInterface\Generated\Readers::argText('cpf.format', 'value', $args[0])),
-            'cpf.parse' => static fn(array $args, array $options): mixed => Cpf::parse(value: \BrasilInterface\Generated\Readers::argText('cpf.parse', 'value', $args[0])),
+            'cpf.isValid' => static fn(array $args, array $options): mixed => Cpf::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cpf.format' => static fn(array $args, array $options): mixed => Cpf::format(obfuscate: \BrasilInterface\Generated\Readers::flag('cpf.format', $options, 'obfuscate', false), value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cpf.parse' => static fn(array $args, array $options): mixed => Cpf::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
             'cpf.generate' => static fn(array $args, array $options): mixed => Cpf::generate(formatted: \BrasilInterface\Generated\Readers::flag('cpf.generate', $options, 'formatted', false)),
-            'cpf.getInfo' => static fn(array $args, array $options): mixed => Cpf::getInfo(value: \BrasilInterface\Generated\Readers::argText('cpf.getInfo', 'value', $args[0])),
+            'cpf.getInfo' => static fn(array $args, array $options): mixed => Cpf::getInfo(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -31,6 +31,18 @@ final class CpfRegistry
             'cpf.getInfo' => [],
             'cpf.isValid' => [],
             'cpf.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'cpf.format' => ['value'],
+            'cpf.generate' => [],
+            'cpf.getInfo' => ['value'],
+            'cpf.isValid' => ['value'],
+            'cpf.parse' => ['value'],
         ];
     }
 }

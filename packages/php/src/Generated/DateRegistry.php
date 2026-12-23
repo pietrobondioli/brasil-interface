@@ -14,13 +14,13 @@ final class DateRegistry
     public static function calls(): array
     {
         return [
-            'date.isHoliday' => static fn(array $args, array $options): mixed => Date::isHoliday(uf: \BrasilInterface\Generated\Readers::uf('date.isHoliday', $options, 'uf', null), date: \BrasilInterface\Generated\Readers::argText('date.isHoliday', 'date', $args[0])),
+            'date.isHoliday' => static fn(array $args, array $options): mixed => Date::isHoliday(uf: \BrasilInterface\Generated\Readers::uf('date.isHoliday', $options, 'uf', null), date: \BrasilInterface\Generated\Readers::argText('date', $args[0])),
             'date.getHolidays' => static fn(array $args, array $options): mixed => Date::getHolidays(uf: \BrasilInterface\Generated\Readers::uf('date.getHolidays', $options, 'uf', null), year: $args[0]),
-            'date.isBusinessDay' => static fn(array $args, array $options): mixed => Date::isBusinessDay(uf: \BrasilInterface\Generated\Readers::uf('date.isBusinessDay', $options, 'uf', null), date: \BrasilInterface\Generated\Readers::argText('date.isBusinessDay', 'date', $args[0])),
-            'date.addBusinessDays' => static fn(array $args, array $options): mixed => Date::addBusinessDays(uf: \BrasilInterface\Generated\Readers::uf('date.addBusinessDays', $options, 'uf', null), n: $args[1], date: \BrasilInterface\Generated\Readers::argText('date.addBusinessDays', 'date', $args[0])),
-            'date.subBusinessDays' => static fn(array $args, array $options): mixed => Date::subBusinessDays(uf: \BrasilInterface\Generated\Readers::uf('date.subBusinessDays', $options, 'uf', null), n: $args[1], date: \BrasilInterface\Generated\Readers::argText('date.subBusinessDays', 'date', $args[0])),
-            'date.differenceInBusinessDays' => static fn(array $args, array $options): mixed => Date::differenceInBusinessDays(uf: \BrasilInterface\Generated\Readers::uf('date.differenceInBusinessDays', $options, 'uf', null), endDate: \BrasilInterface\Generated\Readers::argText('date.differenceInBusinessDays', 'endDate', $args[1]), startDate: \BrasilInterface\Generated\Readers::argText('date.differenceInBusinessDays', 'startDate', $args[0])),
-            'date.convertToWords' => static fn(array $args, array $options): mixed => Date::convertToWords(value: \BrasilInterface\Generated\Readers::argText('date.convertToWords', 'value', $args[0])),
+            'date.isBusinessDay' => static fn(array $args, array $options): mixed => Date::isBusinessDay(uf: \BrasilInterface\Generated\Readers::uf('date.isBusinessDay', $options, 'uf', null), date: \BrasilInterface\Generated\Readers::argText('date', $args[0])),
+            'date.addBusinessDays' => static fn(array $args, array $options): mixed => Date::addBusinessDays(uf: \BrasilInterface\Generated\Readers::uf('date.addBusinessDays', $options, 'uf', null), n: $args[1], date: \BrasilInterface\Generated\Readers::argText('date', $args[0])),
+            'date.subBusinessDays' => static fn(array $args, array $options): mixed => Date::subBusinessDays(uf: \BrasilInterface\Generated\Readers::uf('date.subBusinessDays', $options, 'uf', null), n: $args[1], date: \BrasilInterface\Generated\Readers::argText('date', $args[0])),
+            'date.differenceInBusinessDays' => static fn(array $args, array $options): mixed => Date::differenceInBusinessDays(uf: \BrasilInterface\Generated\Readers::uf('date.differenceInBusinessDays', $options, 'uf', null), endDate: \BrasilInterface\Generated\Readers::argText('endDate', $args[1]), startDate: \BrasilInterface\Generated\Readers::argText('startDate', $args[0])),
+            'date.convertToWords' => static fn(array $args, array $options): mixed => Date::convertToWords(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -35,6 +35,20 @@ final class DateRegistry
             'date.isBusinessDay' => ['uf'],
             'date.isHoliday' => ['uf'],
             'date.subBusinessDays' => ['uf'],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'date.addBusinessDays' => ['date', 'n'],
+            'date.convertToWords' => ['value'],
+            'date.differenceInBusinessDays' => ['startDate', 'endDate'],
+            'date.getHolidays' => ['year'],
+            'date.isBusinessDay' => ['date'],
+            'date.isHoliday' => ['date'],
+            'date.subBusinessDays' => ['date', 'n'],
         ];
     }
 }

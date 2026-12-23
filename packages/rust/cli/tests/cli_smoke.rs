@@ -8,6 +8,7 @@ use std::error::Error;
 use std::io::Write;
 use std::process::{Command, Output, Stdio};
 
+use brasili::generated::{COMMANDS, Kind};
 use serde_json::{Value, json};
 
 use replay::{Replay, cases, domain, get};
@@ -80,7 +81,15 @@ fn command(case: &Value) -> Option<(Vec<String>, i32, Value)> {
             }
         }
     }
-    argv.extend(get(case, "args").as_array()?.iter().map(word));
+    let words = get(case, "args");
+    // Text in place of a number is the number on the command line. The eval conformance run covers it.
+    let id = get(case, "fn");
+    let command = COMMANDS.iter().copied().flatten().find(|c| c.id == id)?;
+    let mut kinds = command.params.iter().map(|(_, kind)| kind);
+    if (words.as_array()?.iter()).any(|a| kinds.next() == Some(&Kind::Int) && a.is_string()) {
+        return None;
+    }
+    argv.extend(words.as_array()?.iter().map(word));
     let expect = &get(case, "expect");
     if let Some(error) = expect.get("error") {
         return Some((argv, 1, get(error, "kind").clone()));
@@ -272,7 +281,7 @@ fn text_that_is_not_a_number_is_refused() -> TestResult {
     assert_eq!(output.status.code(), Some(1));
     assert_eq!(
         String::from_utf8_lossy(&output.stderr),
-        "bcbSgs.getSeries: invalid_argument: argument 0 is not an integer\n"
+        "bcbSgs.getSeries: invalid_argument: code must be 1 to 2^53 - 1\n"
     );
     let output = run(&["ibge", "list-states", "--timeout", "-1", "--json"])?;
     let got: Value = serde_json::from_slice(&output.stdout)?;

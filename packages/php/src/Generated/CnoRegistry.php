@@ -14,9 +14,9 @@ final class CnoRegistry
     public static function calls(): array
     {
         return [
-            'cno.isValid' => static fn(array $args, array $options): mixed => Cno::isValid(value: \BrasilInterface\Generated\Readers::argText('cno.isValid', 'value', $args[0])),
-            'cno.format' => static fn(array $args, array $options): mixed => Cno::format(value: \BrasilInterface\Generated\Readers::argText('cno.format', 'value', $args[0])),
-            'cno.parse' => static fn(array $args, array $options): mixed => Cno::parse(value: \BrasilInterface\Generated\Readers::argText('cno.parse', 'value', $args[0])),
+            'cno.isValid' => static fn(array $args, array $options): mixed => Cno::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cno.format' => static fn(array $args, array $options): mixed => Cno::format(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cno.parse' => static fn(array $args, array $options): mixed => Cno::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -27,6 +27,16 @@ final class CnoRegistry
             'cno.format' => [],
             'cno.isValid' => [],
             'cno.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'cno.format' => ['value'],
+            'cno.isValid' => ['value'],
+            'cno.parse' => ['value'],
         ];
     }
 }

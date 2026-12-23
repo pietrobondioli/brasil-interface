@@ -50,4 +50,10 @@ func init() {
 		"cfop.isValid": {},
 		"cfop.parse":   {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"cfop.format":  {"value"},
+		"cfop.get":     {"value"},
+		"cfop.isValid": {"value"},
+		"cfop.parse":   {"value"},
+	})
 }

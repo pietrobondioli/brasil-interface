@@ -25,6 +25,20 @@ internal static class PhoneRegistry
             ["phone.removeInternationalDialingCode"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["phone.format"] = ["value"],
+            ["phone.generate"] = [],
+            ["phone.isValid"] = ["value"],
+            ["phone.isValidLandline"] = ["value"],
+            ["phone.isValidMobile"] = ["value"],
+            ["phone.isValidService"] = ["value"],
+            ["phone.parse"] = ["value"],
+            ["phone.removeInternationalDialingCode"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {

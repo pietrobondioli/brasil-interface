@@ -22,7 +22,7 @@ def options_of(req: dict[str, Any]) -> dict[str, Any]:
 
 def main() -> None:
     """Answer each request line on stdin with one response line on stdout."""
-    for line in sys.stdin:
+    for line in sys.stdin.buffer:
         req = json.loads(line)
         try:
             out = {"returns": interp.call(req["fn"], req["args"], options_of(req))}

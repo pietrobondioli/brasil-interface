@@ -87,6 +87,25 @@ def test_a_crash_inside_the_call_is_crash() -> None:
     assert "crash" in respond(b'{"fn": "bcbSgs.getSeries"}')
 
 
+def test_more_arguments_than_the_function_takes_are_refused() -> None:
+    """The adapter refuses the request: the library never sees it (PROTOCOL.md)."""
+    assert respond(b'{"fn": "ibge.listStates", "args": ["x"]}') == {
+        "refused": "ibge.listStates takes 0 arguments, got 1",
+    }
+
+
+@pytest.mark.parametrize(
+    ("code", "rule"),
+    [("433.0", "bcbSgs.R2"), ("433.5", "bcbSgs.R1"), ("1e20", "bcbSgs.R1")],
+)
+def test_a_whole_number_written_as_a_float_is_an_integer(code: str, rule: str) -> None:
+    """433.0 is the code 433, so the bad date is what the reply names (DEC-336)."""
+    got = respond(f'{{"fn": "bcbSgs.getSeries", "args": [{code}, "x", "2024-01-02"]}}'.encode())
+    error = got["error"]
+    assert isinstance(error, dict)
+    assert error["rule"] == rule
+
+
 def test_line_that_is_not_json_is_crash() -> None:
     """Invalid JSON on the line is a crash."""
     assert "crash" in respond(b"not json")

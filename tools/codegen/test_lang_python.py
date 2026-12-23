@@ -101,12 +101,14 @@ def test_entry_calls_the_function_with_its_params_and_options() -> None:
     assert python.entry(domain, make_fn(options=[flag])) == [
         '    "demo.check": (',
         "        lambda a, o: demo.check(a[0], **o),",
+        "        1,",
         '        ("obfuscate",),',
         "    ),",
     ]
     two = [model.Option("first", "bool", default=False), model.Option("second", "bool", default=True)]
-    assert python.entry(domain, make_fn(params=[], options=two))[1:3] == [
+    assert python.entry(domain, make_fn(params=[], options=two))[1:4] == [
         "        lambda _a, o: demo.check(**o),",
+        "        0,",
         '        ("first", "second"),',
     ]
     assert python.entry(domain, make_fn(params=[]))[1] == "        lambda _a, _o: demo.check(),"

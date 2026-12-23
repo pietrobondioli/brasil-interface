@@ -70,4 +70,10 @@ func init() {
 		"ie.isValid":  {"mode"},
 		"ie.parse":    {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"ie.format":   {"value", "uf"},
+		"ie.generate": {},
+		"ie.isValid":  {"value", "uf"},
+		"ie.parse":    {"value", "uf"},
+	})
 }

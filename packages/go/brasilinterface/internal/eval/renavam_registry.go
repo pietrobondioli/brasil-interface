@@ -26,4 +26,8 @@ func init() {
 		"renavam.generate": {},
 		"renavam.isValid":  {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"renavam.generate": {},
+		"renavam.isValid":  {"value"},
+	})
 }

@@ -38,4 +38,9 @@ func init() {
 		"pixCode.getInfo": {},
 		"pixCode.isValid": {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"pixCode.build":   {"fields"},
+		"pixCode.getInfo": {"value"},
+		"pixCode.isValid": {"value"},
+	})
 }

@@ -10,10 +10,17 @@ const Map<String, List<String>> currencyDeclared = {
   'currency.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> currencyParams = {
+  'currency.convertToWords': ['value'],
+  'currency.format': ['value'],
+  'currency.parse': ['value'],
+};
+
 /// The entries of currency, by function id.
 final Map<String, Entry> currencyEntries = {
   'currency.format': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return currency.format(arg0);
   },
   'currency.convertToWords': (a, o) {
@@ -27,11 +34,11 @@ final Map<String, Entry> currencyEntries = {
       );
     }
     final fourteen = currency.Fourteen.values.byName(fourteenName);
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return currency.convertToWords(arg0, fourteen: fourteen);
   },
   'currency.parse': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return currency.parse(arg0);
   },
 };

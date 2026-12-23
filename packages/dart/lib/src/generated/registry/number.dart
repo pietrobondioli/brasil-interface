@@ -8,6 +8,11 @@ const Map<String, List<String>> numberDeclared = {
   'number.convertToWords': ['fourteen', 'gender'],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> numberParams = {
+  'number.convertToWords': ['value'],
+};
+
 /// The entries of number, by function id.
 final Map<String, Entry> numberEntries = {
   'number.convertToWords': (a, o) {
@@ -31,7 +36,7 @@ final Map<String, Entry> numberEntries = {
       );
     }
     final fourteen = number.Fourteen.values.byName(fourteenName);
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return number.convertToWords(arg0, gender: gender, fourteen: fourteen);
   },
 };

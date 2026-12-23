@@ -49,4 +49,10 @@ func init() {
 		"voterId.isValid":  {"mode"},
 		"voterId.parse":    {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"voterId.generate": {},
+		"voterId.getInfo":  {"value"},
+		"voterId.isValid":  {"value"},
+		"voterId.parse":    {"value"},
+	})
 }

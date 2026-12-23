@@ -10,6 +10,13 @@ const Map<String, List<String>> pixCodeDeclared = {
   'pixCode.isValid': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> pixCodeParams = {
+  'pixCode.build': ['fields'],
+  'pixCode.getInfo': ['value'],
+  'pixCode.isValid': ['value'],
+};
+
 Map<String, Object?> _jsonPixCodeInfo(pix_code.PixCodeInfo r) => {
   'pixKey': r.pixKey,
   'url': r.url,
@@ -20,7 +27,8 @@ Map<String, Object?> _jsonPixCodeInfo(pix_code.PixCodeInfo r) => {
   'merchantCity': r.merchantCity,
 };
 
-pix_code.PixCodeInput _pixCodeInput(Map<String, Object?> r, String fn) {
+pix_code.PixCodeInput _pixCodeInput(Object? value, String fn) {
+  final r = readRecord(value, fn);
   const keys = [
     'amount',
     'description',
@@ -35,28 +43,28 @@ pix_code.PixCodeInput _pixCodeInput(Map<String, Object?> r, String fn) {
     }
   }
   return pix_code.PixCodeInput(
-    pixKey: r['pixKey']! as String,
-    merchantName: r['merchantName']! as String,
-    merchantCity: r['merchantCity']! as String,
-    amount: r['amount'] as String?,
-    txid: r['txid'] as String?,
-    description: r['description'] as String?,
+    pixKey: readField(r, 'pixKey', fn),
+    merchantName: readField(r, 'merchantName', fn),
+    merchantCity: readField(r, 'merchantCity', fn),
+    amount: readField(r, 'amount', fn),
+    txid: readField(r, 'txid', fn),
+    description: readField(r, 'description', fn),
   );
 }
 
 /// The entries of pixCode, by function id.
 final Map<String, Entry> pixCodeEntries = {
   'pixCode.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return pix_code.isValid(arg0);
   },
   'pixCode.getInfo': (a, o) {
-    final arg0 = readText(a, 0, 'pixCode.getInfo', 'pixCode.R1');
+    final arg0 = readText(a, 0);
     final result = pix_code.getInfo(arg0);
     return _jsonPixCodeInfo(result);
   },
   'pixCode.build': (a, o) {
-    final arg0 = _pixCodeInput(a[0]! as Map<String, Object?>, 'pixCode.build');
+    final arg0 = _pixCodeInput(a[0], 'pixCode.build');
     return pix_code.build(arg0);
   },
 };

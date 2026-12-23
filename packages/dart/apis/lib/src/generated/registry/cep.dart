@@ -9,6 +9,12 @@ const Map<String, List<String>> cepDeclared = {
   'cep.getInfoByAddress': ['baseUrl', 'timeout', 'userAgent'],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> cepParams = {
+  'cep.getAddressInfo': ['cep'],
+  'cep.getInfoByAddress': ['uf', 'city', 'street'],
+};
+
 Map<String, Object?> _jsonCepAddress(cep.CepAddress r) => {
   'cep': r.cep,
   'uf': r.uf,
@@ -33,7 +39,7 @@ final Map<String, Entry> cepEntries = {
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = await cep.getAddressInfo(
       arg0,
       provider: provider,
@@ -47,9 +53,9 @@ final Map<String, Entry> cepEntries = {
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
-    final arg0 = textOrEmpty(a, 0);
-    final arg1 = textOrEmpty(a, 1);
-    final arg2 = textOrEmpty(a, 2);
+    final arg0 = readUf(a, 0);
+    final arg1 = readText(a, 1);
+    final arg2 = readText(a, 2);
     final result = await cep.getInfoByAddress(
       arg0,
       arg1,

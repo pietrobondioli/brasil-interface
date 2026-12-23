@@ -28,6 +28,21 @@ final class GeneratedBrasilApi {
           Map.entry("brasilApi.rates", Set.of("baseUrl", "timeout", "userAgent")),
           Map.entry("brasilApi.registroBrAvailability", Set.of("baseUrl", "timeout", "userAgent")));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("brasilApi.banks", List.of()),
+          Map.entry("brasilApi.cnpj", List.of("cnpj")),
+          Map.entry("brasilApi.cptec", List.of("cityId")),
+          Map.entry("brasilApi.ddd", List.of("ddd")),
+          Map.entry("brasilApi.fipe", List.of()),
+          Map.entry("brasilApi.holidays", List.of("year")),
+          Map.entry("brasilApi.isbn", List.of("isbn")),
+          Map.entry("brasilApi.ncm", List.of("code")),
+          Map.entry("brasilApi.pixParticipants", List.of()),
+          Map.entry("brasilApi.rates", List.of()),
+          Map.entry("brasilApi.registroBrAvailability", List.of("domain")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "brasilApi.cnpj" -> brasilApiCnpj(args, o);

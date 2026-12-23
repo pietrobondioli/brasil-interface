@@ -14,9 +14,9 @@ final class CnsRegistry
     public static function calls(): array
     {
         return [
-            'cns.isValid' => static fn(array $args, array $options): mixed => Cns::isValid(value: \BrasilInterface\Generated\Readers::argText('cns.isValid', 'value', $args[0])),
-            'cns.format' => static fn(array $args, array $options): mixed => Cns::format(value: \BrasilInterface\Generated\Readers::argText('cns.format', 'value', $args[0])),
-            'cns.parse' => static fn(array $args, array $options): mixed => Cns::parse(value: \BrasilInterface\Generated\Readers::argText('cns.parse', 'value', $args[0])),
+            'cns.isValid' => static fn(array $args, array $options): mixed => Cns::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cns.format' => static fn(array $args, array $options): mixed => Cns::format(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cns.parse' => static fn(array $args, array $options): mixed => Cns::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -27,6 +27,16 @@ final class CnsRegistry
             'cns.format' => [],
             'cns.isValid' => [],
             'cns.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'cns.format' => ['value'],
+            'cns.isValid' => ['value'],
+            'cns.parse' => ['value'],
         ];
     }
 }

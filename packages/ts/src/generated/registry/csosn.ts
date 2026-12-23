@@ -4,6 +4,7 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "csosn.isValid": {
+    params: 1,
     options: [],
     call: (a) => csosn.isValid(a[0] as string),
   },

@@ -54,4 +54,11 @@ func init() {
 		"cnpj.isValid":  {},
 		"cnpj.parse":    {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"cnpj.format":   {"value"},
+		"cnpj.generate": {},
+		"cnpj.getInfo":  {"value"},
+		"cnpj.isValid":  {"value"},
+		"cnpj.parse":    {"value"},
+	})
 }

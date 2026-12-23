@@ -124,7 +124,7 @@ def test_call_reads_the_options_then_the_other_arguments_then_the_value() -> Non
     assert php.call(CORE, make_domain(), fn) == (
         r"Demo::check(formatted: \BrasilInterface\Generated\Readers::flag('demo.check', $options, 'formatted', false), "
         r"base_url: \BrasilInterface\Generated\Readers::optionalText('demo.check', $options, 'base_url', null), "
-        r"text: \BrasilInterface\Generated\Readers::argText('demo.check', 'text', $args[1]), "
+        r"text: \BrasilInterface\Generated\Readers::argText('text', $args[1]), "
         r"uf: \BrasilInterface\Generated\Readers::argUf('demo.check', $args[2], 'C-NORM-9'), "
         r"info: self::info('demo.check', 'info', $args[0]))"
     )

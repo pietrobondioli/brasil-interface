@@ -8,16 +8,33 @@ namespace BrasilInterface.Apis.Eval;
 /// <summary>Reads JSON arguments and options of one request (tools/conformance/PROTOCOL.md). A timeout is in seconds.</summary>
 internal static class Args
 {
-    internal static string? Str(JsonElement request, int index) =>
-        request.GetProperty("args")[index].GetString();
+    /// <summary>A text argument. Null stays null: the library refuses it by its own rule.</summary>
+    internal static string? Str(JsonElement request, int index)
+    {
+        JsonElement value = request.GetProperty("args")[index];
+        return value.ValueKind is JsonValueKind.String or JsonValueKind.Null ? value.GetString() : throw NotText(index);
+    }
+
+    /// <summary>The argument at an index is not text, which a C# string cannot hold (C-NORM-1). Data has the index.</summary>
+    private static InvalidCastException NotText(int index)
+    {
+        var refusal = new InvalidCastException($"not representable: argument {index} is a string in C#");
+        refusal.Data["index"] = index;
+        return refusal;
+    }
 
     /// <summary>
-    /// A whole-number argument. A whole number written 2.0 or 1e20 is saturated to the int range, so the library's own
-    /// rule answers (DEC-336). Any other value that is not a whole number is a crash, as C# callers cannot write one.
+    /// A whole-number argument. A whole number written 2.0 or 1e20 is saturated to the int range, and any
+    /// other value is -1, which no function takes, so the library's own rule answers (DEC-336).
     /// </summary>
     internal static long Whole(JsonElement request, int index)
     {
         JsonElement value = request.GetProperty("args")[index];
+        if (value.ValueKind != JsonValueKind.Number)
+        {
+            return -1;
+        }
+
         if (value.TryGetInt64(out long whole))
         {
             return whole;
@@ -26,7 +43,7 @@ internal static class Args
         double d = value.GetDouble();
         if (Math.Truncate(d) != d)
         {
-            throw new FormatException("argument is not a whole number");
+            return -1;
         }
 
         return d >= 9.2233720368547758E18 ? long.MaxValue : d <= -9.2233720368547758E18 ? long.MinValue : (long)d;

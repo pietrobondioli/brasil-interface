@@ -22,6 +22,15 @@ final class GeneratedCpf {
           Map.entry("cpf.isValid", Set.of()),
           Map.entry("cpf.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("cpf.format", List.of("value")),
+          Map.entry("cpf.generate", List.of()),
+          Map.entry("cpf.getInfo", List.of("value")),
+          Map.entry("cpf.isValid", List.of("value")),
+          Map.entry("cpf.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "cpf.isValid" -> cpfIsValid(args);

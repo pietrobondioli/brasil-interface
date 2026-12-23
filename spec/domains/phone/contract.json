@@ -120,8 +120,8 @@
     {
       "id": "phone.R2",
       "text": {
-        "pt-BR": "Separadores são `(`, `)`, `-` e espaço, em qualquer posição, quantas vezes for. O `+` não é separador: só é aceito como o `+55` inicial removido pela R9. Qualquer outro `+` torna o valor inválido para `isValid`, `format` e `parse`",
-        "en": "Separators are `(`, `)`, `-` and space, at any position, any number of times. `+` is not a separator: it is accepted only as the leading `+55` removed by R9. Any other `+` makes the value invalid for `isValid`, `format` and `parse`"
+        "pt-BR": "Separadores são `(`, `)`, `-` e espaço, em qualquer posição, quantas vezes for. O `+` não é separador: só é aceito como o `+55` inicial removido pela R9. Qualquer outro `+`, e qualquer outro símbolo, torna o valor inválido para `isValid`, `format` e `parse`",
+        "en": "Separators are `(`, `)`, `-` and space, at any position, any number of times. `+` is not a separator: it is accepted only as the leading `+55` removed by R9. Any other `+`, and any other symbol, makes the value invalid for `isValid`, `format` and `parse`"
       },
       "provenance": "convention",
       "sources": []

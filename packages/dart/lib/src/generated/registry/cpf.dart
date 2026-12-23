@@ -11,6 +11,15 @@ const Map<String, List<String>> cpfDeclared = {
   'cpf.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> cpfParams = {
+  'cpf.format': ['value'],
+  'cpf.generate': [],
+  'cpf.getInfo': ['value'],
+  'cpf.isValid': ['value'],
+  'cpf.parse': ['value'],
+};
+
 Map<String, Object?> _jsonCpfInfo(cpf.CpfInfo r) => {
   'fiscalRegion': r.fiscalRegion,
   'states': r.states,
@@ -19,16 +28,16 @@ Map<String, Object?> _jsonCpfInfo(cpf.CpfInfo r) => {
 /// The entries of cpf, by function id.
 final Map<String, Entry> cpfEntries = {
   'cpf.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cpf.isValid(arg0);
   },
   'cpf.format': (a, o) {
     final obfuscate = o.read('obfuscate', false);
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cpf.format(arg0, obfuscate: obfuscate);
   },
   'cpf.parse': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cpf.parse(arg0);
   },
   'cpf.generate': (a, o) {
@@ -36,7 +45,7 @@ final Map<String, Entry> cpfEntries = {
     return cpf.generate(formatted: formatted);
   },
   'cpf.getInfo': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = cpf.getInfo(arg0);
     return _jsonCpfInfo(result);
   },

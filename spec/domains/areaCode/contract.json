@@ -1363,10 +1363,7 @@
       "source": {
         "kind": "convention",
         "rule": "C-NORM-1"
-      },
-      "tags": [
-        "dynamic-only"
-      ]
+      }
     },
     {
       "id": "areaCode.listByState.0013",

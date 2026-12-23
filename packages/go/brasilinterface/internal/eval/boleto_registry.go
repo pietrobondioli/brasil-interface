@@ -58,4 +58,11 @@ func init() {
 		"boleto.isValid":  {},
 		"boleto.parse":    {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"boleto.format":   {"value"},
+		"boleto.generate": {},
+		"boleto.getInfo":  {"value"},
+		"boleto.isValid":  {"value"},
+		"boleto.parse":    {"value"},
+	})
 }

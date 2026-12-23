@@ -134,7 +134,7 @@ def argument(p: Package, d: model.Domain, f: model.Function, i: int) -> str:
     if name == "uf":
         return f"uf: {shared(p)}::argUf('{f.id}', $args[{i}], '{UF_RULES.get(d.id, 'C-NORM-9')}')"
     if typ in TEXT_TYPES:
-        return f"{name}: {shared(p)}::argText('{f.id}', '{name}', $args[{i}])"
+        return f"{name}: {shared(p)}::argText('{name}', $args[{i}])"
     return f"{name}: $args[{i}]"
 
 
@@ -234,16 +234,16 @@ def record_lines(p: Package, d: model.Domain, record: str) -> list[str]:
 
 
 def arg_readers(p: Package) -> list[str]:
-    """Return the argument readers: a text argument (C-NORM-1, another type a TypeError) and a uf (C-NORM-9)."""
+    """Return the argument readers: a text argument (C-NORM-1, another type is NotText) and a uf (C-NORM-9)."""
     return [
-        "    /** A text argument, which the function takes as a string (C-NORM-1). Another type is a TypeError. */",
-        "    public static function argText(string $fn, string $name, mixed $value): string",
+        "    /** A text argument, which the function takes as a string (C-NORM-1), or NotText. */",
+        "    public static function argText(string $name, mixed $value): string",
         "    {",
         "        if (\\is_string($value)) {",
         "            return $value;",
         "        }",
         "",
-        '        throw new \\TypeError("{$fn}: {$name} must be a string");',
+        f"        throw new \\{p.ns}\\Internal\\NotText($name);",
         "    }",
         "",
         "    /** A uf argument, which is text or invalid_argument naming uf and the rule (C-NORM-9). */",
@@ -325,6 +325,16 @@ def registry(p: Package, domains: list[model.Domain]) -> str:
             "    {",
             '        return self::declared()[$fn] ?? throw new \\LogicException("unknown function: {$fn}");',
             "    }",
+            "",
+            "    /** @return list<string> The names of the arguments of a function, in order. */",
+            "    public static function params(string $fn): array",
+            "    {",
+            "        $areas = [",
+            *(f"            ...{registry_class(d)}::params()," for d in domains),
+            "        ];",
+            "",
+            '        return $areas[$fn] ?? throw new \\LogicException("unknown function: {$fn}");',
+            "    }",
         ],
     )
 
@@ -357,6 +367,17 @@ def registry_area(p: Package, d: model.Domain) -> str:
             "        return [",
             *(
                 f"            {lit(f.id)} => {lit(sorted(o.name for o in f.options))},"
+                for f in sorted(d.functions, key=lambda f: f.id)
+            ),
+            "        ];",
+            "    }",
+            "",
+            "    /** @return array<string, list<string>> The names of the arguments of each function, in order. */",
+            "    public static function params(): array",
+            "    {",
+            "        return [",
+            *(
+                f"            {lit(f.id)} => {lit([x['name'] for x in f.params])},"
                 for f in sorted(d.functions, key=lambda f: f.id)
             ),
             "        ];",

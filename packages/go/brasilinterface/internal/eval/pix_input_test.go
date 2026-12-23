@@ -59,7 +59,7 @@ func TestWholeNumbersSaturateAndUFMustBeText(t *testing.T) {
 	}
 	got := serve(t, map[string]any{"fn": "rg.format", argsKey: []any{"52998224725", 5}})
 	e := errorOf(got)
-	if e["kind"] != invalidArgument || e["field"] != "uf" || e["rule"] != "C-NORM-9" {
+	if e["kind"] != invalidArgument || e["field"] != "uf" || e["rule"] != ruleUF {
 		t.Fatalf("gave %v, want invalid_argument C-NORM-9 on uf", got)
 	}
 }

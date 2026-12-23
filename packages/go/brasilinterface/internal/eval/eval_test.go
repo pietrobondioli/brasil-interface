@@ -30,6 +30,8 @@ const (
 	cityKey         = "merchantCity"
 	nameKey         = "merchantName"
 	pixKeyField     = "pixKey"
+	isBusinessDay   = "date.isBusinessDay"
+	ruleUF          = "C-NORM-9"
 )
 
 // specCase is one case of spec/cases.
@@ -243,32 +245,65 @@ func matchReason(got map[string]any, pattern string) string {
 }
 
 // TestMissingArgumentIsACrash sends every spec case that has arguments with none of them, then with all but the
-// last, and so on. Go reports a missing or non-string argument as a crash, never as a library error.
+// last, and so on. Go reports a missing argument as a crash, never as a library error.
 func TestMissingArgumentIsACrash(t *testing.T) {
 	t.Parallel()
 	for _, c := range loadCases(t) {
 		for n := range c.Args {
 			t.Run(fmt.Sprintf("%s/%d", c.ID, n), func(t *testing.T) {
 				t.Parallel()
-				requireCrash(t, map[string]any{"fn": c.Fn, argsKey: c.Args[:n]})
+				got := serve(t, map[string]any{"fn": c.Fn, argsKey: c.Args[:n]})
+				requireCrashUnlessNull(t, got, c.Args[:n])
 			})
 		}
 	}
 }
 
-func requireCrash(t *testing.T, req map[string]any) {
+// requireCrashUnlessNull wants a crash, except when an argument is null: that one is refused before the next is read.
+func requireCrashUnlessNull(t *testing.T, got map[string]any, args []any) {
 	t.Helper()
-	if got := serve(t, req); !crashed(got) {
-		t.Fatalf("%v gave %v, want a crash", req, got)
+	if !crashed(got) && !slices.Contains(args, nil) {
+		t.Fatalf("%v gave %v, want a crash", args, got)
 	}
 }
 
-// TestNonStringArgumentIsACrash sends a number where a string is expected. Numbers are dynamic-only cases
-// (C-NORM-1), so Go reports them as a crash.
-func TestNonStringArgumentIsACrash(t *testing.T) {
+// TestARequestGoCannotSendIsRefused sends a text argument that is not text, and more arguments than the function
+// takes. The adapter answers with its own refusal (DEC-336).
+func TestARequestGoCannotSendIsRefused(t *testing.T) {
 	t.Parallel()
-	if got := serve(t, map[string]any{"fn": "cpf.isValid", "args": []any{52998224725}}); !crashed(got) {
-		t.Fatalf("number argument gave %v, want a crash", got)
+	for _, c := range []struct {
+		fn   string
+		args []any
+		want string
+	}{
+		{"cpf.isValid", []any{52998224725}, "not representable: value is a string in Go"},
+		{"date.addBusinessDays", []any{nil, 1}, "not representable: date is a string in Go"},
+		{"date.differenceInBusinessDays", []any{1, 2}, "not representable: startDate is a string in Go"},
+		{"cpf.isValid", []any{"52998224725", "x"}, "cpf.isValid takes 1 arguments, got 2"},
+	} {
+		got := serve(t, map[string]any{"fn": c.fn, argsKey: c.args})
+		if got["refused"] != c.want || len(got) != 1 {
+			t.Errorf("%s %v gave %v, want refused %q", c.fn, c.args, got, c.want)
+		}
+	}
+}
+
+// TestAnotherErrorComesBeforeARefusal sends a text argument that is not text next to a wrong option or a wrong
+// argument. The error of that one is the answer (C-SIG-12).
+func TestAnotherErrorComesBeforeARefusal(t *testing.T) {
+	t.Parallel()
+	for _, c := range []struct {
+		req  map[string]any
+		rule string
+	}{
+		{map[string]any{"fn": isBusinessDay, argsKey: []any{5}, optionsKey: map[string]any{"uf": "XX"}}, ruleUF},
+		{map[string]any{"fn": isBusinessDay, argsKey: []any{5}, optionsKey: map[string]any{"uf": 5}}, ruleUF},
+		{map[string]any{"fn": "date.addBusinessDays", argsKey: []any{5, 1.5}}, "date.R18"},
+	} {
+		e, ok := serve(t, c.req)["error"].(map[string]any)
+		if !ok || e["rule"] != c.rule {
+			t.Errorf("%v gave %v, want %s", c.req, e, c.rule)
+		}
 	}
 }
 
@@ -380,15 +415,14 @@ func TestRespondReportsAPanicAsACrash(t *testing.T) {
 	}
 }
 
-// TestWrongArgumentShapeIsACrash sends a fraction where a whole number is expected, and a record whose field has
-// the wrong type. Both are crashes, not library errors.
-func TestWrongArgumentShapeIsACrash(t *testing.T) {
+// TestAnArgumentThatIsNotAWholeNumberIsRefusedByItsRule sends a fraction and a text where a whole number is expected
+// (DEC-336).
+func TestAnArgumentThatIsNotAWholeNumberIsRefusedByItsRule(t *testing.T) {
 	t.Parallel()
-	for _, req := range []map[string]any{
-		{"fn": "date.getHolidays", argsKey: []any{2026.5}},
-	} {
-		if got := serve(t, req); !crashed(got) {
-			t.Fatalf("%v gave %v, want a crash", req, got)
+	for _, year := range []any{2026.5, "2026", nil} {
+		e, ok := serve(t, map[string]any{"fn": "date.getHolidays", argsKey: []any{year}})["error"].(map[string]any)
+		if !ok || e["kind"] != invalidArgument || e["rule"] != "date.R16" {
+			t.Errorf("year %v gave %v, want date.R16", year, e)
 		}
 	}
 }

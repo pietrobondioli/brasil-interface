@@ -13,35 +13,59 @@ import java.util.stream.Collectors;
 import org.jspecify.annotations.Nullable;
 
 /**
- * JSON to Java conversions for the generated dispatch. An argument of the wrong JSON type crashes;
- * an option of the wrong type is {@code invalid_argument} naming it.
+ * JSON to Java conversions for the generated dispatch. An argument that is not text, where the
+ * function takes a String, is {@link NotText}; an option of the wrong type is {@code
+ * invalid_argument} naming it.
  */
 final class Adapter {
+  /** The rule of a record field of the wrong type. The one record argument is PixCodeInput. */
+  private static final String RULE_FIELD = "pixCode.R34";
+
   private Adapter() {}
 
-  /** The string argument at {@code index}. */
-  static String text(List<?> args, int index) {
-    return (String) args.get(index);
+  /** The argument at {@code index} is not text, which a Java String cannot hold (C-NORM-1). */
+  static final class NotText extends RuntimeException {
+    private static final long serialVersionUID = 1L;
+
+    /** The position of the argument. */
+    final int index;
+
+    NotText(int index) {
+      super("not representable: argument " + index + " is a String in Java");
+      this.index = index;
+    }
+  }
+
+  /** The text argument at {@code index}. Null stays null: the library refuses it by its rule. */
+  static @Nullable String text(List<?> args, int index) {
+    Object value = args.get(index);
+    if (value == null || value instanceof String) {
+      return (String) value;
+    }
+    throw new NotText(index);
   }
 
   /**
    * The whole-number argument at {@code index}. A whole float (2.0, 1e20) or a number past the long
-   * range saturates at the ends of the range, so the library's own rule answers (DEC-336).
+   * range saturates at the ends of the range. Any other value is -1, which no function takes, so
+   * the library's own rule answers (DEC-336).
    */
   static long number(List<?> args, int index) {
     Object value = args.get(index);
     if (value instanceof BigInteger big) {
       return big.signum() < 0 ? Long.MIN_VALUE : Long.MAX_VALUE;
     }
-    if (value instanceof Double whole && whole.doubleValue() == Math.rint(whole.doubleValue())) {
-      return (long) whole.doubleValue();
+    if (value instanceof Double real && real.doubleValue() == Math.rint(real.doubleValue())) {
+      return (long) real.doubleValue();
     }
-    return (Long) value;
+    return value instanceof Long whole ? whole : -1;
   }
 
   /** A JSON object argument at {@code index}. It may name only the components of {@code record}. */
   static Map<?, ?> object(String fn, List<?> args, int index, Class<?> record) {
-    Map<?, ?> json = (Map<?, ?>) args.get(index);
+    if (!(args.get(index) instanceof Map<?, ?> json)) {
+      throw Boundary.invalid(fn, "fields", RULE_FIELD, "fields is not an object");
+    }
     Set<String> names =
         Arrays.stream(record.getRecordComponents())
             .map(RecordComponent::getName)
@@ -54,18 +78,19 @@ final class Adapter {
     return json;
   }
 
-  /**
-   * A required text field of a JSON object. A missing or null field is empty text, which no rule
-   * takes.
-   */
-  static String field(Map<?, ?> json, String key) {
-    Object value = json.get(key);
-    return value == null ? "" : (String) value;
+  /** A required text field of a JSON object. One that is missing, null or not text is refused. */
+  static String field(Map<?, ?> json, String fn, String key) {
+    return string(json, fn, key)
+        .orElseThrow(() -> Boundary.invalid(fn, key, RULE_FIELD, key + " is required"));
   }
 
   /** An optional text field, or empty when the request leaves it out or sends null. */
-  static Optional<String> string(Map<?, ?> options, String key) {
-    return Optional.ofNullable((String) options.get(key));
+  static Optional<String> string(Map<?, ?> json, String fn, String key) {
+    Object value = json.get(key);
+    if (value != null && !(value instanceof String)) {
+      throw Boundary.invalid(fn, key, RULE_FIELD, key + " is not text");
+    }
+    return Optional.ofNullable((String) value);
   }
 
   /** An optional text option, or empty when the request leaves it out or sends null (C-OPT-2). */

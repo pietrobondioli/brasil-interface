@@ -7,6 +7,7 @@ namespace BrasilInterface\Tests;
 use BrasilInterface\BrasilInterfaceException;
 use BrasilInterface\ErrorKind;
 use BrasilInterface\Generated\Readers;
+use BrasilInterface\Internal\NotText;
 use PHPUnit\Framework\TestCase;
 
 /** Each reader gives the value it was sent, or invalid_argument with its rule and field, for every kind of value. */
@@ -14,9 +15,10 @@ final class ReadersTest extends TestCase
 {
     public function testArgTextGivesTextAndRefusesAnotherType(): void
     {
-        self::assertSame('x', Readers::argText('f.g', 'value', 'x'));
-        $this->expectException(\TypeError::class);
-        Readers::argText('f.g', 'value', 42);
+        self::assertSame('x', Readers::argText('value', 'x'));
+        $this->expectException(NotText::class);
+        $this->expectExceptionMessage('not representable: value is a string in PHP');
+        Readers::argText('value', 42);
     }
 
     public function testArgUfGivesTextAndNamesUfOtherwise(): void

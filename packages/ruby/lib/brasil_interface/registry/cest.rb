@@ -4,9 +4,9 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "cest.format" => [->(args, _opts) { Cest.public_send(:format, *args) }, %w[]],
-    "cest.parse" => [->(args, _opts) { Cest.public_send(:parse, *args) }, %w[]],
-    "cest.isValid" => [->(args, _opts) { Cest.public_send(:valid?, *args) }, %w[]],
-    "cest.get" => [->(args, _opts) { Cest.public_send(:get, *args) }, %w[]]
+    "cest.format" => [->(args, _opts) { Cest.public_send(:format, *args) }, 1, %w[]],
+    "cest.parse" => [->(args, _opts) { Cest.public_send(:parse, *args) }, 1, %w[]],
+    "cest.isValid" => [->(args, _opts) { Cest.public_send(:valid?, *args) }, 1, %w[]],
+    "cest.get" => [->(args, _opts) { Cest.public_send(:get, *args) }, 1, %w[]]
   })
 end

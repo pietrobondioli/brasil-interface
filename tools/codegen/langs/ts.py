@@ -85,12 +85,13 @@ def arrow_params(f: model.Function) -> str:
 
 
 def registry_entry(d: model.Domain, f: model.Function) -> list[str]:
-    """Return one registry entry: the declared option names (C-OPT-1) and the native call."""
+    """Return one registry entry: the number of arguments, the option names (C-OPT-1) and the native call."""
     args = [f"a[{i}] as {ts_type(p['type'], d)}" for i, p in enumerate(f.params)]
     if f.options:
         args.append(f"o as {options_type(d, f)}")
     return [
         f'  "{f.id}": {{',
+        f"    params: {len(f.params)},",
         f"    options: [{', '.join(json.dumps(o.name) for o in f.options)}],",
         *call_lines(f"    call: {arrow_params(f)} =>", f"{ns(d)}.{f.op}", args),
         "  },",
@@ -138,8 +139,9 @@ def registry(domains: list[model.Domain]) -> str:
             f"// {model.HEADER}",
             *(f'import {{ entries as {ns(d)} }} from "./registry/{d.id}.js";' for d in domains),
             "",
-            "/** One function: the option names it declares (any other key is invalid_argument) and its call. */",
+            "/** One function: its number of arguments, its option names (another key is refused) and its call. */",
             "export interface Entry {",
+            "  params: number;",
             "  options: readonly string[];",
             "  call: (a: readonly unknown[], o: unknown) => unknown;",
             "}",

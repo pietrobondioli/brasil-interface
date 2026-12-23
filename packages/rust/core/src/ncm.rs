@@ -25,10 +25,9 @@ const SHAPE: Shape = Shape {
 const MASK: &str = "dddd.dd.dd";
 /// The printed places of the dots of NNNN.NN.NN, in characters (DEC-244).
 const PRINTED_DOTS: [usize; 2] = [4, 7];
-const CODE_LENGTH: usize = 8;
 
 /// Whether a dot of a complete code is outside its printed places (`ncm.R3`, DEC-244). A complete code has eight
-/// characters once the spaces and dots are removed; another length is judged by its length (`ncm.R1`).
+/// digits once the spaces and dots are removed; any other value is judged by `ncm.R1`, which comes first.
 fn dot_out_of_place(value: &str) -> bool {
     let Some(text) = bounded(value) else {
         return false;
@@ -40,8 +39,7 @@ fn dot_out_of_place(value: &str) -> bool {
         .filter(|&(_, &c)| c == '.')
         .map(|(i, _)| i)
         .collect();
-    let complete = chars.len() - dots.len() == CODE_LENGTH;
-    complete && !dots.is_empty() && dots != PRINTED_DOTS
+    norm::canonical("ncm", value, &SHAPE).is_ok() && !dots.is_empty() && dots != PRINTED_DOTS
 }
 
 /// Trim, drop the dots and spaces, then check that eight ASCII digits remain (`ncm.R1`).

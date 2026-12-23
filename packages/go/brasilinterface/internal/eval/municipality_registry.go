@@ -50,4 +50,10 @@ func init() {
 		"municipality.list":           {},
 		"municipality.listByAreaCode": {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"municipality.getByCode":      {"code"},
+		"municipality.getCodeByName":  {"name", "uf"},
+		"municipality.list":           {},
+		"municipality.listByAreaCode": {"ddd"},
+	})
 }

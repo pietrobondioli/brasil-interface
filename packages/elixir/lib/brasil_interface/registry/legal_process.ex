@@ -8,27 +8,27 @@ defmodule BrasilInterface.Registry.LegalProcess do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("legalProcess.isValid") do
     call = fn [value], _o -> LegalProcess.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("legalProcess.format") do
     call = fn [value], _o -> LegalProcess.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("legalProcess.generate") do
     call = fn [], o -> LegalProcess.generate(o) end
-    {:ok, {call, [formatted: :boolean]}}
+    {:ok, {call, 0, [formatted: :boolean]}}
   end
 
   def fetch("legalProcess.parse") do
     call = fn [value], _o -> LegalProcess.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("legalProcess.getInfo") do
     call = fn [value], _o -> LegalProcess.get_info(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

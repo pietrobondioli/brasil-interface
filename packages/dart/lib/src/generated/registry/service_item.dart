@@ -8,6 +8,12 @@ const Map<String, List<String>> serviceItemDeclared = {
   'serviceItem.isValid': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> serviceItemParams = {
+  'serviceItem.get': ['value'],
+  'serviceItem.isValid': ['value'],
+};
+
 Map<String, Object?> _jsonServiceItemInfo(service_item.ServiceItemInfo r) => {
   'code': r.code,
   'description': r.description,
@@ -16,11 +22,11 @@ Map<String, Object?> _jsonServiceItemInfo(service_item.ServiceItemInfo r) => {
 /// The entries of serviceItem, by function id.
 final Map<String, Entry> serviceItemEntries = {
   'serviceItem.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return service_item.isValid(arg0);
   },
   'serviceItem.get': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = service_item.get(arg0);
     return result == null ? null : _jsonServiceItemInfo(result);
   },

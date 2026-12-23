@@ -8,22 +8,26 @@ from typing import Any, Final
 from brasil_interface import nbs
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "nbs.isValid": (
         lambda a, _o: nbs.is_valid(a[0]),
+        1,
         (),
     ),
     "nbs.format": (
         lambda a, _o: nbs.format(a[0]),
+        1,
         (),
     ),
     "nbs.parse": (
         lambda a, _o: nbs.parse(a[0]),
+        1,
         (),
     ),
     "nbs.get": (
         lambda a, _o: nbs.get(a[0]),
+        1,
         (),
     ),
 }

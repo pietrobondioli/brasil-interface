@@ -9,18 +9,25 @@ const Map<String, List<String>> caepfDeclared = {
   'caepf.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> caepfParams = {
+  'caepf.format': ['value'],
+  'caepf.isValid': ['value'],
+  'caepf.parse': ['value'],
+};
+
 /// The entries of caepf, by function id.
 final Map<String, Entry> caepfEntries = {
   'caepf.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return caepf.isValid(arg0);
   },
   'caepf.format': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return caepf.format(arg0);
   },
   'caepf.parse': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return caepf.parse(arg0);
   },
 };

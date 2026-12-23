@@ -8,6 +8,12 @@ const Map<String, List<String>> classTribDeclared = {
   'classTrib.isValid': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> classTribParams = {
+  'classTrib.get': ['value'],
+  'classTrib.isValid': ['value'],
+};
+
 Map<String, Object?> _jsonClassTribInfo(class_trib.ClassTribInfo r) => {
   'code': r.code,
   'description': r.description,
@@ -19,12 +25,12 @@ Map<String, Object?> _jsonClassTribInfo(class_trib.ClassTribInfo r) => {
 /// The entries of classTrib, by function id.
 final Map<String, Entry> classTribEntries = {
   'classTrib.get': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = class_trib.get(arg0);
     return result == null ? null : _jsonClassTribInfo(result);
   },
   'classTrib.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return class_trib.isValid(arg0);
   },
 };

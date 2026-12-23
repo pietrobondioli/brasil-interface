@@ -170,6 +170,22 @@ def declared_options(functions: list[tuple[model.Domain, model.Function]]) -> li
     ]
 
 
+def param_names(functions: list[tuple[model.Domain, model.Function]]) -> list[str]:
+    """Return the arguments of each function, in order, sorted by id."""
+    return [
+        "    // The arguments of each function, in order.",
+        "    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =",
+        "        new Dictionary<string, IReadOnlyList<string>>",
+        "        {",
+        *(
+            f"            [{cs_value(f.id)}] = {cs_value([x['name'] for x in f.params])},"
+            for _, f in sorted(functions, key=lambda pair: pair[1].id)
+        ),
+        "        };",
+        "",
+    ]
+
+
 def args_lines(items: list[str]) -> list[str]:
     """Return one argument per line, with a comma after each but the last."""
     return [f"            {x}{',' if i < len(items) - 1 else ''}" for i, x in enumerate(items)]
@@ -195,6 +211,7 @@ def area_registry(p: Package, d: model.Domain) -> str:
         f"internal static class {owner(d)}Registry",
         "{",
         *declared_options(functions),
+        *param_names(functions),
         f"    internal static readonly IReadOnlyDictionary<string, Func<JsonElement, {result}>> Calls =",
         f"        new Dictionary<string, Func<JsonElement, {result}>>",
         "        {",
@@ -254,6 +271,12 @@ def index_file(p: Package, areas: list[model.Domain]) -> str:
         "    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> DeclaredOptions =",
         "        Merge<IReadOnlyList<string>>(",
         *args_lines([f"{owner(d)}Registry.DeclaredOptions" for d in areas]),
+        "        );",
+        "",
+        "    // The arguments of each function, in order.",
+        "    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =",
+        "        Merge<IReadOnlyList<string>>(",
+        *args_lines([f"{owner(d)}Registry.Params" for d in areas]),
         "        );",
         "",
         f"    internal static readonly IReadOnlyDictionary<string, Func<JsonElement, {result}>> Calls =",

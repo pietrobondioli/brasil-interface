@@ -20,6 +20,13 @@ final class GeneratedAreaCode {
           Map.entry("areaCode.getInfo", Set.of()),
           Map.entry("areaCode.listByState", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("areaCode.getByMunicipalityCode", List.of("code")),
+          Map.entry("areaCode.getInfo", List.of("ddd")),
+          Map.entry("areaCode.listByState", List.of("uf")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "areaCode.getByMunicipalityCode" -> areaCodeGetByMunicipalityCode(args);

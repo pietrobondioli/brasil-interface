@@ -4,10 +4,12 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "serviceItem.isValid": {
+    params: 1,
     options: [],
     call: (a) => serviceItem.isValid(a[0] as string),
   },
   "serviceItem.get": {
+    params: 1,
     options: [],
     call: (a) => serviceItem.get(a[0] as string),
   },

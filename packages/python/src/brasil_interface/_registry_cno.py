@@ -8,18 +8,21 @@ from typing import Any, Final
 from brasil_interface import cno
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "cno.isValid": (
         lambda a, _o: cno.is_valid(a[0]),
+        1,
         (),
     ),
     "cno.format": (
         lambda a, _o: cno.format(a[0]),
+        1,
         (),
     ),
     "cno.parse": (
         lambda a, _o: cno.parse(a[0]),
+        1,
         (),
     ),
 }

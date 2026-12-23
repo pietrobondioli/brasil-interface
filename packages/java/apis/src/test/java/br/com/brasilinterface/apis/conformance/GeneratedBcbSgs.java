@@ -21,6 +21,14 @@ final class GeneratedBcbSgs {
           Map.entry("bcbSgs.ipca", Set.of("baseUrl", "timeout", "userAgent")),
           Map.entry("bcbSgs.selic", Set.of("baseUrl", "timeout", "userAgent")));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("bcbSgs.cdi", List.of("startDate", "endDate")),
+          Map.entry("bcbSgs.getSeries", List.of("code", "startDate", "endDate")),
+          Map.entry("bcbSgs.ipca", List.of("startDate", "endDate")),
+          Map.entry("bcbSgs.selic", List.of("startDate", "endDate")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "bcbSgs.getSeries" -> bcbSgsGetSeries(args, o);

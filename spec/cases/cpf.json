@@ -294,7 +294,6 @@
     "rule": "C-SIG-12"
    },
    "tags": [
-    "dynamic-only",
     "bad-option-value"
    ]
   },

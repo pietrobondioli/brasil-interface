@@ -11,6 +11,14 @@ const Map<String, List<String>> ieDeclared = {
   'ie.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> ieParams = {
+  'ie.format': ['value', 'uf'],
+  'ie.generate': [],
+  'ie.isValid': ['value', 'uf'],
+  'ie.parse': ['value', 'uf'],
+};
+
 /// The entries of ie, by function id.
 final Map<String, Entry> ieEntries = {
   'ie.isValid': (a, o) {
@@ -24,18 +32,18 @@ final Map<String, Entry> ieEntries = {
       );
     }
     final mode = ie.Mode.values.byName(modeName);
-    final arg0 = textOrEmpty(a, 0);
-    final arg1 = textOrEmpty(a, 1);
+    final arg0 = readText(a, 0);
+    final arg1 = readUf(a, 1);
     return ie.isValid(arg0, arg1, mode: mode);
   },
   'ie.format': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
-    final arg1 = textOrEmpty(a, 1);
+    final arg0 = readText(a, 0);
+    final arg1 = readUf(a, 1);
     return ie.format(arg0, arg1);
   },
   'ie.parse': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
-    final arg1 = textOrEmpty(a, 1);
+    final arg0 = readText(a, 0);
+    final arg1 = readUf(a, 1);
     return ie.parse(arg0, arg1);
   },
   'ie.generate': (a, o) {

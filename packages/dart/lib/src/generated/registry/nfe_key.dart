@@ -10,6 +10,14 @@ const Map<String, List<String>> nfeKeyDeclared = {
   'nfeKey.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> nfeKeyParams = {
+  'nfeKey.format': ['value'],
+  'nfeKey.getInfo': ['value'],
+  'nfeKey.isValid': ['value'],
+  'nfeKey.parse': ['value'],
+};
+
 Map<String, Object?> _jsonNfeKeyInfo(nfe_key.NfeKeyInfo r) => {
   'uf': r.uf,
   'yearMonth': r.yearMonth,
@@ -25,19 +33,19 @@ Map<String, Object?> _jsonNfeKeyInfo(nfe_key.NfeKeyInfo r) => {
 /// The entries of nfeKey, by function id.
 final Map<String, Entry> nfeKeyEntries = {
   'nfeKey.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return nfe_key.isValid(arg0);
   },
   'nfeKey.format': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return nfe_key.format(arg0);
   },
   'nfeKey.parse': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return nfe_key.parse(arg0);
   },
   'nfeKey.getInfo': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = nfe_key.getInfo(arg0);
     return _jsonNfeKeyInfo(result);
   },

@@ -8,14 +8,14 @@ namespace BrasilInterface\Apis\Generated;
 
 final class Readers
 {
-    /** A text argument, which the function takes as a string (C-NORM-1). Another type is a TypeError. */
-    public static function argText(string $fn, string $name, mixed $value): string
+    /** A text argument, which the function takes as a string (C-NORM-1), or NotText. */
+    public static function argText(string $name, mixed $value): string
     {
         if (\is_string($value)) {
             return $value;
         }
 
-        throw new \TypeError("{$fn}: {$name} must be a string");
+        throw new \BrasilInterface\Apis\Internal\NotText($name);
     }
 
     /** A uf argument, which is text or invalid_argument naming uf and the rule (C-NORM-9). */

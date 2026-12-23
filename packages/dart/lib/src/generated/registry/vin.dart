@@ -8,6 +8,11 @@ const Map<String, List<String>> vinDeclared = {
   'vin.isValid': ['mode'],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> vinParams = {
+  'vin.isValid': ['value'],
+};
+
 /// The entries of vin, by function id.
 final Map<String, Entry> vinEntries = {
   'vin.isValid': (a, o) {
@@ -21,7 +26,7 @@ final Map<String, Entry> vinEntries = {
       );
     }
     final mode = vin.Mode.values.byName(modeName);
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return vin.isValid(arg0, mode: mode);
   },
 };

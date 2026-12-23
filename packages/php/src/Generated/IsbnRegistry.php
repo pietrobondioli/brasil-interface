@@ -14,10 +14,10 @@ final class IsbnRegistry
     public static function calls(): array
     {
         return [
-            'isbn.isValid' => static fn(array $args, array $options): mixed => Isbn::isValid(value: \BrasilInterface\Generated\Readers::argText('isbn.isValid', 'value', $args[0])),
-            'isbn.format' => static fn(array $args, array $options): mixed => Isbn::format(value: \BrasilInterface\Generated\Readers::argText('isbn.format', 'value', $args[0])),
-            'isbn.parse' => static fn(array $args, array $options): mixed => Isbn::parse(value: \BrasilInterface\Generated\Readers::argText('isbn.parse', 'value', $args[0])),
-            'isbn.getInfo' => static fn(array $args, array $options): mixed => Isbn::getInfo(value: \BrasilInterface\Generated\Readers::argText('isbn.getInfo', 'value', $args[0])),
+            'isbn.isValid' => static fn(array $args, array $options): mixed => Isbn::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'isbn.format' => static fn(array $args, array $options): mixed => Isbn::format(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'isbn.parse' => static fn(array $args, array $options): mixed => Isbn::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'isbn.getInfo' => static fn(array $args, array $options): mixed => Isbn::getInfo(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -29,6 +29,17 @@ final class IsbnRegistry
             'isbn.getInfo' => [],
             'isbn.isValid' => [],
             'isbn.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'isbn.format' => ['value'],
+            'isbn.getInfo' => ['value'],
+            'isbn.isValid' => ['value'],
+            'isbn.parse' => ['value'],
         ];
     }
 }

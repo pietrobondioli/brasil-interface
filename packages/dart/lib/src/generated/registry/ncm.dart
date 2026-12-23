@@ -9,18 +9,25 @@ const Map<String, List<String>> ncmDeclared = {
   'ncm.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> ncmParams = {
+  'ncm.format': ['value'],
+  'ncm.isValid': ['value'],
+  'ncm.parse': ['value'],
+};
+
 /// The entries of ncm, by function id.
 final Map<String, Entry> ncmEntries = {
   'ncm.format': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return ncm.format(arg0);
   },
   'ncm.parse': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return ncm.parse(arg0);
   },
   'ncm.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return ncm.isValid(arg0);
   },
 };

@@ -17,6 +17,10 @@ final class GeneratedVin {
   static final Map<String, Set<String>> OPTION_KEYS =
       Map.ofEntries(Map.entry("vin.isValid", Set.of("mode")));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(Map.entry("vin.isValid", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "vin.isValid" -> vinIsValid(args, o);

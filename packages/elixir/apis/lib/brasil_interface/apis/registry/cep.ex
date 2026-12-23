@@ -10,7 +10,7 @@ defmodule BrasilInterface.Apis.Registry.Cep do
     call = fn [cep], o -> Cep.get_address_info(cep, o) end
 
     {:ok,
-     {call,
+     {call, 1,
       [
         provider: [:viaCep, :brasilApi],
         base_url: :string,
@@ -21,7 +21,7 @@ defmodule BrasilInterface.Apis.Registry.Cep do
 
   def fetch("cep.getInfoByAddress") do
     call = fn [uf, city, street], o -> Cep.get_info_by_address(uf, city, street, o) end
-    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+    {:ok, {call, 3, [base_url: :string, timeout: :seconds, user_agent: :string]}}
   end
 
   def fetch(_id), do: :error

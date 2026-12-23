@@ -99,6 +99,12 @@ describe("respond", () => {
     expect(await respond("not json")).toEqual({ crash: expect.stringContaining("SyntaxError") });
   });
 
+  it("refuses more arguments than the function takes", async () => {
+    expect(await respond(JSON.stringify({ fn: "ibge.listStates", args: ["x"] }))).toEqual({
+      refused: "ibge.listStates takes 0 arguments, got 1",
+    });
+  });
+
   it("defaults missing args and options", async () => {
     expect(await respond(JSON.stringify({ fn: "bcbSgs.getSeries" }))).toEqual({
       error: {

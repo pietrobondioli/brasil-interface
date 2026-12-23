@@ -42,4 +42,9 @@ func init() {
 		"areaCode.getInfo":               {},
 		"areaCode.listByState":           {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"areaCode.getByMunicipalityCode": {"code"},
+		"areaCode.getInfo":               {"ddd"},
+		"areaCode.listByState":           {"uf"},
+	})
 }

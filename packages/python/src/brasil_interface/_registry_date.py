@@ -8,34 +8,41 @@ from typing import Any, Final
 from brasil_interface import date
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "date.isHoliday": (
         lambda a, o: date.is_holiday(a[0], **o),
+        1,
         ("uf",),
     ),
     "date.getHolidays": (
         lambda a, o: date.get_holidays(a[0], **o),
+        1,
         ("uf",),
     ),
     "date.isBusinessDay": (
         lambda a, o: date.is_business_day(a[0], **o),
+        1,
         ("uf",),
     ),
     "date.addBusinessDays": (
         lambda a, o: date.add_business_days(a[0], a[1], **o),
+        2,
         ("uf",),
     ),
     "date.subBusinessDays": (
         lambda a, o: date.sub_business_days(a[0], a[1], **o),
+        2,
         ("uf",),
     ),
     "date.differenceInBusinessDays": (
         lambda a, o: date.difference_in_business_days(a[0], a[1], **o),
+        2,
         ("uf",),
     ),
     "date.convertToWords": (
         lambda a, _o: date.convert_to_words(a[0]),
+        1,
         (),
     ),
 }

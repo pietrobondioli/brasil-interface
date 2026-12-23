@@ -17,9 +17,12 @@ export function respond(line: string): unknown {
     if (entry === undefined) {
       return { crash: `unknown function: ${req.fn}` };
     }
-    const { options = {} } = req;
+    const { args = [], options = {} } = req;
+    if (args.length > entry.params) {
+      return { refused: `${req.fn} takes ${entry.params} arguments, got ${args.length}` };
+    }
     rejectUndeclared(req.fn, entry.options, options);
-    return { returns: entry.call(req.args ?? [], options) };
+    return { returns: entry.call(args, options) };
   } catch (e) {
     if (e instanceof BrasilInterfaceError) {
       const { kind, function: fn, message, rule, field } = e;

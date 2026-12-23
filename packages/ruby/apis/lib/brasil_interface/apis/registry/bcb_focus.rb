@@ -5,7 +5,7 @@
 module BrasilInterface
   module Apis
     REGISTRY.merge!({
-      "bcbFocus.getExpectations" => [->(args, opts) { BcbFocus.public_send(:get_expectations, *args, **opts) }, %w[baseUrl timeout userAgent]]
+      "bcbFocus.getExpectations" => [->(args, opts) { BcbFocus.public_send(:get_expectations, *args, **opts) }, 1, %w[baseUrl timeout userAgent]]
     })
   end
 end

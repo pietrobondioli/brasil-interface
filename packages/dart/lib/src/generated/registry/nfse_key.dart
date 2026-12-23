@@ -9,6 +9,13 @@ const Map<String, List<String>> nfseKeyDeclared = {
   'nfseKey.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> nfseKeyParams = {
+  'nfseKey.getInfo': ['value'],
+  'nfseKey.isValid': ['value'],
+  'nfseKey.parse': ['value'],
+};
+
 Map<String, Object?> _jsonNfseKeyInfo(nfse_key.NfseKeyInfo r) => {
   'municipalityCode': r.municipalityCode,
   'environment': r.environment,
@@ -24,15 +31,15 @@ Map<String, Object?> _jsonNfseKeyInfo(nfse_key.NfseKeyInfo r) => {
 /// The entries of nfseKey, by function id.
 final Map<String, Entry> nfseKeyEntries = {
   'nfseKey.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return nfse_key.isValid(arg0);
   },
   'nfseKey.parse': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return nfse_key.parse(arg0);
   },
   'nfseKey.getInfo': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = nfse_key.getInfo(arg0);
     return _jsonNfseKeyInfo(result);
   },

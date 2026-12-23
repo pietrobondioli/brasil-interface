@@ -14,9 +14,9 @@ final class PassportRegistry
     public static function calls(): array
     {
         return [
-            'passport.isValid' => static fn(array $args, array $options): mixed => Passport::isValid(value: \BrasilInterface\Generated\Readers::argText('passport.isValid', 'value', $args[0])),
-            'passport.format' => static fn(array $args, array $options): mixed => Passport::format(value: \BrasilInterface\Generated\Readers::argText('passport.format', 'value', $args[0])),
-            'passport.parse' => static fn(array $args, array $options): mixed => Passport::parse(value: \BrasilInterface\Generated\Readers::argText('passport.parse', 'value', $args[0])),
+            'passport.isValid' => static fn(array $args, array $options): mixed => Passport::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'passport.format' => static fn(array $args, array $options): mixed => Passport::format(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'passport.parse' => static fn(array $args, array $options): mixed => Passport::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
             'passport.generate' => static fn(array $args, array $options): mixed => Passport::generate(),
         ];
     }
@@ -29,6 +29,17 @@ final class PassportRegistry
             'passport.generate' => [],
             'passport.isValid' => [],
             'passport.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'passport.format' => ['value'],
+            'passport.generate' => [],
+            'passport.isValid' => ['value'],
+            'passport.parse' => ['value'],
         ];
     }
 }

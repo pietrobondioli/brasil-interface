@@ -14,16 +14,19 @@ Response, exactly one key besides nothing else:
 |---|---|
 | `{"returns": <json>}` | The function returned. Records use the spec's lowerCamel field names; "no result" is `null`; Go `(T, false)` and Rust `None` become `null` |
 | `{"error": {"kind": "invalid_input", "function": "cpf.format", "message": "...", "rule": null, "field": null}}` | The library raised **its own** error type (C-ERR-4). All five are read from the public fields of the error object, never made up by the adapter. The runner compares `kind`, `function` and `rule` with the case (DEC-338), never `message`. `field` is `null` when the error does not say; an `invalid_argument` always names its `field`. A `rate_limited` error also has `retryAfter`, in seconds, when the reply gave one |
+| `{"refused": "<text>"}` | The adapter cannot send the request, so the library did not answer it: an argument that the language cannot hold ("not representable: ..."), or more arguments than the function takes. The program goes on with the next line. A failure when a case applies to the language |
 | `{"crash": "<text>"}` | Anything else escaped: another exception type, a panic, an unknown `fn`. Always a failure (C-ERR-6) |
 
 Rules for the adapter (the only per-language code besides the library):
 
 - Map `fn` to the native call through the generated registry. Convert JSON args and options with the canonical types (`string`, `bool`, `enum<...>` to the language's enum).
 - Check the options before reading the value (C-SIG-12). A null option value, or `"options": null`, means not given (C-OPT-2).
-- Split the input at the newline only: U+2028 can be part of a value. A whole number written `2.0` or `1e20` gives an answer, never a crash (DEC-336).
+- Split the input at the newline (U+000A) only: U+2028 can be part of a value, and U+000D can stand between two values (the runner puts one in every request). A number with a whole value is that whole number (`2.0` is 2), held at the ends of the int range (DEC-336).
+- An argument that is not text, where the language takes only text, is `refused`, unless an option or another argument is wrong: that error comes first (C-SIG-12). An integer argument that is not a whole number breaks the argument's own rule.
+- More positional arguments than the function takes are `refused`, in every language.
 - Never catch broad exceptions into `error`. Only the library error type becomes `error`; everything else is `crash`.
 - An option value the type system cannot represent (an unknown enum string in a typed-enum language) cannot be sent. Such cases carry the tag `bad-option-value`; a language lists it in `na_tags` (below) instead of faking it.
-- Numbers as identifier args (tag `dynamic-only`, C-NORM-1) are sent only to dynamic languages.
+- A case whose answer is about a text argument that is not text (tag `dynamic-only`, C-NORM-1) is sent only to dynamic languages.
 - The tag `library-resend` marks a case that counts the connections of one call. Java lists it: `java.net.http` sends a GET once more on its own when the server closes the connection without a reply, and has no switch for it. Its own unit tests count our retries.
 
 - An `apis` adapter gets `timeout` in seconds and converts it to the language's own type (C-NET-2).

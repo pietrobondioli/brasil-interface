@@ -21,6 +21,14 @@ final class GeneratedIe {
           Map.entry("ie.isValid", Set.of("mode")),
           Map.entry("ie.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("ie.format", List.of("value", "uf")),
+          Map.entry("ie.generate", List.of()),
+          Map.entry("ie.isValid", List.of("value", "uf")),
+          Map.entry("ie.parse", List.of("value", "uf")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "ie.isValid" -> ieIsValid(args, o);

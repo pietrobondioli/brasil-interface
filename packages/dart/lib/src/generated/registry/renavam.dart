@@ -8,10 +8,16 @@ const Map<String, List<String>> renavamDeclared = {
   'renavam.isValid': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> renavamParams = {
+  'renavam.generate': [],
+  'renavam.isValid': ['value'],
+};
+
 /// The entries of renavam, by function id.
 final Map<String, Entry> renavamEntries = {
   'renavam.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return renavam.isValid(arg0);
   },
   'renavam.generate': (a, o) => renavam.generate(),

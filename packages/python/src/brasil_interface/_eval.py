@@ -60,10 +60,13 @@ def respond(line: bytes) -> dict[str, object]:
         entry = REGISTRY.get(fn)
         if entry is None:
             return {"crash": f"unknown function: {fn}"}
+        args: list[Any] = req.get("args", [])
+        if len(args) > entry.params:
+            return {"refused": f"{fn} takes {entry.params} arguments, got {len(args)}"}
         given = options_of(fn, req.get("options", {}))
         check_options(fn, given, entry.options)
         kwargs = {snake(k): v for k, v in given.items()}
-        return {"returns": to_json(entry.call(req.get("args", []), kwargs))}
+        return {"returns": to_json(entry.call(args, kwargs))}
     except BrasilInterfaceError as e:
         return _error_reply(e)
     except Exception:

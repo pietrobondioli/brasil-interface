@@ -11,6 +11,15 @@ const Map<String, List<String>> ibgeDeclared = {
   'ibge.listStates': ['baseUrl', 'timeout', 'userAgent'],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> ibgeParams = {
+  'ibge.getCnae': ['code'],
+  'ibge.getMunicipality': ['code'],
+  'ibge.listMunicipalities': ['uf'],
+  'ibge.listRegions': [],
+  'ibge.listStates': [],
+};
+
 Map<String, Object?> _jsonRegion(ibge.Region r) => {
   'ibgeCode': r.ibgeCode,
   'code': r.code,
@@ -65,7 +74,7 @@ final Map<String, Entry> ibgeEntries = {
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readUf(a, 0);
     final result = await ibge.listMunicipalities(
       arg0,
       baseUrl: baseUrl,
@@ -78,7 +87,7 @@ final Map<String, Entry> ibgeEntries = {
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = await ibge.getMunicipality(
       arg0,
       baseUrl: baseUrl,
@@ -91,7 +100,7 @@ final Map<String, Entry> ibgeEntries = {
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = await ibge.getCnae(
       arg0,
       baseUrl: baseUrl,

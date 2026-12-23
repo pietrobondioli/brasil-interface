@@ -31,4 +31,7 @@ func init() {
 	maps.Copy(optionKeys, map[string][]string{
 		"bcbPtax.getRate": clientOptionKeys,
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"bcbPtax.getRate": {"currency", "date"},
+	})
 }

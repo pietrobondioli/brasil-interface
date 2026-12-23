@@ -9,6 +9,13 @@ const Map<String, List<String>> bankDeclared = {
   'bank.list': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> bankParams = {
+  'bank.getByCode': ['code'],
+  'bank.getByIspb': ['ispb'],
+  'bank.list': [],
+};
+
 Map<String, Object?> _jsonBankInfo(bank.BankInfo r) => {
   'ispb': r.ispb,
   'shortName': r.shortName,
@@ -22,12 +29,12 @@ Map<String, Object?> _jsonBankInfo(bank.BankInfo r) => {
 /// The entries of bank, by function id.
 final Map<String, Entry> bankEntries = {
   'bank.getByCode': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = bank.getByCode(arg0);
     return result == null ? null : _jsonBankInfo(result);
   },
   'bank.getByIspb': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = bank.getByIspb(arg0);
     return result == null ? null : _jsonBankInfo(result);
   },

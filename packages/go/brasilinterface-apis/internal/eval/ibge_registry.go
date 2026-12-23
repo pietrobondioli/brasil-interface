@@ -67,4 +67,11 @@ func init() {
 		"ibge.listRegions":        clientOptionKeys,
 		"ibge.listStates":         clientOptionKeys,
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"ibge.getCnae":            {"code"},
+		"ibge.getMunicipality":    {"code"},
+		"ibge.listMunicipalities": {"uf"},
+		"ibge.listRegions":        {},
+		"ibge.listStates":         {},
+	})
 }

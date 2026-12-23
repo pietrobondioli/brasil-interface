@@ -5,7 +5,7 @@
 module BrasilInterface
   module Apis
     REGISTRY.merge!({
-      "bcbPtax.getRate" => [->(args, opts) { BcbPtax.public_send(:get_rate, *args, **opts) }, %w[baseUrl timeout userAgent]]
+      "bcbPtax.getRate" => [->(args, opts) { BcbPtax.public_send(:get_rate, *args, **opts) }, 2, %w[baseUrl timeout userAgent]]
     })
   end
 end

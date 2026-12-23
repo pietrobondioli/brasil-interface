@@ -10,6 +10,14 @@ const Map<String, List<String>> isbnDeclared = {
   'isbn.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> isbnParams = {
+  'isbn.format': ['value'],
+  'isbn.getInfo': ['value'],
+  'isbn.isValid': ['value'],
+  'isbn.parse': ['value'],
+};
+
 Map<String, Object?> _jsonIsbnInfo(isbn.IsbnInfo r) => {
   'canonical': r.canonical,
   'prefix': r.prefix,
@@ -19,19 +27,19 @@ Map<String, Object?> _jsonIsbnInfo(isbn.IsbnInfo r) => {
 /// The entries of isbn, by function id.
 final Map<String, Entry> isbnEntries = {
   'isbn.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return isbn.isValid(arg0);
   },
   'isbn.format': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return isbn.format(arg0);
   },
   'isbn.parse': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return isbn.parse(arg0);
   },
   'isbn.getInfo': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = isbn.getInfo(arg0);
     return _jsonIsbnInfo(result);
   },

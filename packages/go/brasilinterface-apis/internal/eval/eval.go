@@ -37,6 +37,22 @@ func (e invalidArgError) Error() string {
 	return e.message
 }
 
+// notTextError is the argument at index, which is not text and cannot be a Go string (C-NORM-1).
+type notTextError struct {
+	index int
+}
+
+func (e notTextError) Error() string {
+	return fmt.Sprintf("argument %d is not a string", e.index)
+}
+
+// refusedError is a request the adapter cannot send, with the reason (PROTOCOL.md).
+type refusedError string
+
+func (e refusedError) Error() string {
+	return string(e)
+}
+
 // checkOptions reads the options of a request before the call. A missing or null value is no options (DEC-334). A
 // value that is not a JSON object, or a key that fn does not declare, is refused: nothing is dropped.
 func checkOptions(fn string, raw json.RawMessage) (map[string]any, error) {
@@ -90,19 +106,18 @@ func respond(line []byte, reg map[string]entry) (resp map[string]any) {
 	if !ok {
 		return crash("unknown function: " + req.Fn)
 	}
-	var v any
-	o, err := checkOptions(req.Fn, req.Options)
-	if err == nil {
-		v, err = call(req.Args, o)
-	}
+	v, err := run(call, req)
 	var refused invalidArgError
 	if errors.As(err, &refused) {
 		err = client.Refuse(req.Fn, apis.KindInvalidArgument, refused.field, refused.rule, refused.Error())
 	}
 	var lib *apis.Error
+	var unsent refusedError
 	switch {
 	case errors.As(err, &lib):
 		return map[string]any{"error": errorObject(lib)}
+	case errors.As(err, &unsent):
+		return refuse(unsent.Error())
 	case err != nil:
 		return crash(err.Error())
 	}
@@ -121,6 +136,50 @@ func errorObject(lib *apis.Error) map[string]any {
 	return e
 }
 
+// run checks the number of arguments and the options, then sends the call.
+func run(call entry, req request) (any, error) {
+	params := paramNames[req.Fn]
+	if len(req.Args) > len(params) {
+		return nil, refusedError(fmt.Sprintf("%s takes %d arguments, got %d", req.Fn, len(params), len(req.Args)))
+	}
+	o, err := checkOptions(req.Fn, req.Options)
+	if err != nil {
+		return nil, err
+	}
+	return send(call, params, req.Args, o)
+}
+
+// send calls the function. An argument that Go cannot hold goes as the empty text, which every function refuses, so an
+// error of an option or of another argument still comes first (C-SIG-12). When there is none, the request is refused.
+func send(call entry, params []string, args []any, o map[string]any) (any, error) {
+	var refusal notTextError
+	var unsent []string
+	v, err := call(args, o)
+	for errors.As(err, &refusal) {
+		args = slices.Clone(args)
+		args[refusal.index] = ""
+		unsent = append(unsent, params[refusal.index])
+		v, err = call(args, o)
+	}
+	if len(unsent) == 0 || (fieldOf(err) != "" && !slices.Contains(unsent, fieldOf(err))) {
+		return v, err
+	}
+	return nil, refusedError("not representable: " + unsent[0] + " is a string in Go")
+}
+
+// fieldOf is the argument or option an error names, "" when it names none.
+func fieldOf(err error) string {
+	var refused invalidArgError
+	if errors.As(err, &refused) {
+		return refused.field
+	}
+	var lib *apis.Error
+	if errors.As(err, &lib) {
+		return lib.Field
+	}
+	return ""
+}
+
 // orNull is s, or nil (JSON null) when s is "", the Go value of an absent rule or field.
 func orNull(s string) any {
 	if s == "" {
@@ -131,4 +190,8 @@ func orNull(s string) any {
 
 func crash(msg string) map[string]any {
 	return map[string]any{"crash": msg}
+}
+
+func refuse(msg string) map[string]any {
+	return map[string]any{"refused": msg}
 }

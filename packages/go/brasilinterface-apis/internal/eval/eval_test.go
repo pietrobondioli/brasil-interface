@@ -159,7 +159,7 @@ func TestRequestsAnswer(t *testing.T) {
 		},
 		"fraction code": {
 			request(t, bcbSgs, []any{1.5, day, nextDay}, ""),
-			crash("argument is not a whole number"),
+			apiError(bcbSgs, "code", "bcbSgs.R1", "code must be 1 to 2^53 - 1"),
 		},
 		"code past 2^53": {
 			request(t, bcbSgs, []any{9007199254740994.0, "a", "b"}, ""),
@@ -168,6 +168,34 @@ func TestRequestsAnswer(t *testing.T) {
 		"code below the int range": {
 			request(t, bcbSgs, []any{-1e20, "a", "b"}, ""),
 			apiError(bcbSgs, "code", "bcbSgs.R1", "code must be 1 to 2^53 - 1"),
+		},
+	}
+	for name, c := range cases {
+		if got := answer(t, c.line); fmt.Sprint(got) != fmt.Sprint(c.want) {
+			t.Errorf("%s: %v; want %v", name, got, c.want)
+		}
+	}
+}
+
+// TestARequestGoCannotSendIsRefused sends a date that is not text and one argument too many (DEC-336). The error of
+// another argument comes first (C-SIG-12).
+func TestARequestGoCannotSendIsRefused(t *testing.T) {
+	t.Parallel()
+	cases := map[string]struct {
+		line string
+		want map[string]any
+	}{
+		"date is a number": {
+			request(t, bcbSgs, []any{433, 5, nextDay}, ""),
+			map[string]any{"refused": "not representable: startDate is a string in Go"},
+		},
+		"date is a number and the code is wrong": {
+			request(t, bcbSgs, []any{0, 5, nextDay}, ""),
+			apiError(bcbSgs, "code", "bcbSgs.R1", "code must be 1 to 2^53 - 1"),
+		},
+		"one argument too many": {
+			request(t, listMunicipalities, []any{"SP", "x"}, ""),
+			map[string]any{"refused": listMunicipalities + " takes 1 arguments, got 2"},
 		},
 	}
 	for name, c := range cases {
@@ -274,7 +302,8 @@ func TestSeriesCallUsesTheOptions(t *testing.T) {
 // ufFirst are the functions whose first argument is a UF: a null UF is C-NORM-9, not a crash.
 var ufFirst = map[string]bool{listMunicipalities: true, getInfoByAddress: true}
 
-// checkBrokenArg sets argument i of fn to null, and drops it with the ones after it: each is a crash, except a null UF.
+// checkBrokenArg sets argument i of fn to null, which the library or the adapter refuses, and drops it with the ones
+// after it, which is a crash.
 func checkBrokenArg(t *testing.T, fn string, args []any, i int) {
 	t.Helper()
 	broken := append([]any{}, args...)
@@ -285,13 +314,16 @@ func checkBrokenArg(t *testing.T, fn string, args []any, i int) {
 			t.Errorf("%s with a null uf: %v; want %v", fn, got, want)
 		}
 	} else {
-		checkCrash(t, line, fn)
+		_, isText := args[i].(string)
+		if got := answer(t, line); isText != (got["refused"] != nil) || isText != (got["error"] == nil) {
+			t.Errorf("%s with argument %d null: %v", fn, i, got)
+		}
 	}
 	checkCrash(t, request(t, fn, args[:i], ""), fn)
 }
 
-// TestEveryEntryChecksItsArguments breaks or drops each argument of each entry. The entry answers with a crash,
-// and makes no request.
+// TestEveryEntryChecksItsArguments breaks or drops each argument of each entry. The entry answers with a
+// refusal or a crash, and makes no request.
 func TestEveryEntryChecksItsArguments(t *testing.T) {
 	t.Parallel()
 	entries := map[string][]any{

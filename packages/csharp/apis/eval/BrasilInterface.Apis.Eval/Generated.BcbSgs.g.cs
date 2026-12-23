@@ -22,6 +22,16 @@ internal static class BcbSgsRegistry
             ["bcbSgs.selic"] = ["baseUrl", "timeout", "userAgent"],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["bcbSgs.cdi"] = ["startDate", "endDate"],
+            ["bcbSgs.getSeries"] = ["code", "startDate", "endDate"],
+            ["bcbSgs.ipca"] = ["startDate", "endDate"],
+            ["bcbSgs.selic"] = ["startDate", "endDate"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, Task<object?>>> Calls =
         new Dictionary<string, Func<JsonElement, Task<object?>>>
         {

@@ -63,6 +63,12 @@ def test_a_whole_number_written_as_a_float_is_an_integer() -> None:
     assert respond((line % "1e20").encode())["error"]
 
 
+def test_more_arguments_than_the_function_takes_are_refused() -> None:
+    """The adapter refuses the request: the library never sees it (PROTOCOL.md)."""
+    got = respond(b'{"fn": "cpf.isValid", "args": ["52998224725", "x"]}')
+    assert got == {"refused": "cpf.isValid takes 1 arguments, got 2"}
+
+
 def test_line_that_is_not_json_is_crash() -> None:
     """Invalid JSON on the line is a crash."""
     assert "crash" in respond(b"not json")

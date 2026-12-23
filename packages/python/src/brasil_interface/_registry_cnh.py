@@ -8,18 +8,21 @@ from typing import Any, Final
 from brasil_interface import cnh
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "cnh.isValid": (
         lambda a, _o: cnh.is_valid(a[0]),
+        1,
         (),
     ),
     "cnh.parse": (
         lambda a, _o: cnh.parse(a[0]),
+        1,
         (),
     ),
     "cnh.generate": (
         lambda _a, _o: cnh.generate(),
+        0,
         (),
     ),
 }

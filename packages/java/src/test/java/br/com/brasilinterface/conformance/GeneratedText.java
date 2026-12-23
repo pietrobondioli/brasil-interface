@@ -17,6 +17,12 @@ final class GeneratedText {
       Map.ofEntries(
           Map.entry("text.capitalize", Set.of()), Map.entry("text.removeAccents", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("text.capitalize", List.of("value")),
+          Map.entry("text.removeAccents", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "text.capitalize" -> textCapitalize(args);

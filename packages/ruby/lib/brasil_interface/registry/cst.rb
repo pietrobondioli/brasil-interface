@@ -4,6 +4,6 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "cst.isValid" => [->(args, _opts) { Cst.public_send(:valid?, *args) }, %w[]]
+    "cst.isValid" => [->(args, _opts) { Cst.public_send(:valid?, *args) }, 1, %w[]]
   })
 end

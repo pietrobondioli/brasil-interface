@@ -50,4 +50,10 @@ func init() {
 		"nbs.isValid": {},
 		"nbs.parse":   {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"nbs.format":  {"value"},
+		"nbs.get":     {"value"},
+		"nbs.isValid": {"value"},
+		"nbs.parse":   {"value"},
+	})
 }

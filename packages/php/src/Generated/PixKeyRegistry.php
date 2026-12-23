@@ -14,8 +14,8 @@ final class PixKeyRegistry
     public static function calls(): array
     {
         return [
-            'pixKey.isValid' => static fn(array $args, array $options): mixed => PixKey::isValid(value: \BrasilInterface\Generated\Readers::argText('pixKey.isValid', 'value', $args[0])),
-            'pixKey.getInfo' => static fn(array $args, array $options): mixed => PixKey::getInfo(value: \BrasilInterface\Generated\Readers::argText('pixKey.getInfo', 'value', $args[0])),
+            'pixKey.isValid' => static fn(array $args, array $options): mixed => PixKey::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'pixKey.getInfo' => static fn(array $args, array $options): mixed => PixKey::getInfo(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -25,6 +25,15 @@ final class PixKeyRegistry
         return [
             'pixKey.getInfo' => [],
             'pixKey.isValid' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'pixKey.getInfo' => ['value'],
+            'pixKey.isValid' => ['value'],
         ];
     }
 }

@@ -10,6 +10,14 @@ const Map<String, List<String>> cnaeDeclared = {
   'cnae.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> cnaeParams = {
+  'cnae.format': ['value'],
+  'cnae.get': ['value'],
+  'cnae.isValid': ['value'],
+  'cnae.parse': ['value'],
+};
+
 Map<String, Object?> _jsonCnaeInfo(cnae.CnaeInfo r) => {
   'code': r.code,
   'description': r.description,
@@ -18,20 +26,20 @@ Map<String, Object?> _jsonCnaeInfo(cnae.CnaeInfo r) => {
 /// The entries of cnae, by function id.
 final Map<String, Entry> cnaeEntries = {
   'cnae.format': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cnae.format(arg0);
   },
   'cnae.parse': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cnae.parse(arg0);
   },
   'cnae.get': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = cnae.get(arg0);
     return result == null ? null : _jsonCnaeInfo(result);
   },
   'cnae.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return cnae.isValid(arg0);
   },
 };

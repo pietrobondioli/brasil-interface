@@ -25,6 +25,20 @@ internal static class StateRegistry
             ["state.listByRegion"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["state.getByIbgeCode"] = ["code"],
+            ["state.getCapital"] = ["uf"],
+            ["state.getCodeByName"] = ["name"],
+            ["state.getNameByCode"] = ["code"],
+            ["state.getRegions"] = [],
+            ["state.getTimezone"] = ["uf"],
+            ["state.list"] = [],
+            ["state.listByRegion"] = ["region"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {

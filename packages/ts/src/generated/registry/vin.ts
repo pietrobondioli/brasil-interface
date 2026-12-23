@@ -4,6 +4,7 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "vin.isValid": {
+    params: 1,
     options: ["mode"],
     call: (a, o) => vin.isValid(a[0] as string, o as vin.IsValidOptions),
   },

@@ -5,10 +5,15 @@ import 'package:brasil_interface/src/generated/registry.dart';
 /// The option names each function declares (C-OPT-1).
 const Map<String, List<String>> csosnDeclared = {'csosn.isValid': []};
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> csosnParams = {
+  'csosn.isValid': ['value'],
+};
+
 /// The entries of csosn, by function id.
 final Map<String, Entry> csosnEntries = {
   'csosn.isValid': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return csosn.isValid(arg0);
   },
 };

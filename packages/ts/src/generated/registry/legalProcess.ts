@@ -4,22 +4,27 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "legalProcess.isValid": {
+    params: 1,
     options: [],
     call: (a) => legalProcess.isValid(a[0] as string),
   },
   "legalProcess.format": {
+    params: 1,
     options: [],
     call: (a) => legalProcess.format(a[0] as string),
   },
   "legalProcess.generate": {
+    params: 0,
     options: ["formatted"],
     call: (_a, o) => legalProcess.generate(o as legalProcess.GenerateOptions),
   },
   "legalProcess.parse": {
+    params: 1,
     options: [],
     call: (a) => legalProcess.parse(a[0] as string),
   },
   "legalProcess.getInfo": {
+    params: 1,
     options: [],
     call: (a) => legalProcess.getInfo(a[0] as string),
   },

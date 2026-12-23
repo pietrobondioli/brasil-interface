@@ -14,7 +14,7 @@ final class BcbFocusRegistry
     public static function calls(): array
     {
         return [
-            'bcbFocus.getExpectations' => static fn(array $args, array $options): mixed => BcbFocus::getExpectations(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbFocus.getExpectations', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('bcbFocus.getExpectations', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbFocus.getExpectations', $options, 'userAgent', null), indicator: \BrasilInterface\Apis\Generated\Readers::argText('bcbFocus.getExpectations', 'indicator', $args[0])),
+            'bcbFocus.getExpectations' => static fn(array $args, array $options): mixed => BcbFocus::getExpectations(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbFocus.getExpectations', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('bcbFocus.getExpectations', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbFocus.getExpectations', $options, 'userAgent', null), indicator: \BrasilInterface\Apis\Generated\Readers::argText('indicator', $args[0])),
         ];
     }
 
@@ -23,6 +23,14 @@ final class BcbFocusRegistry
     {
         return [
             'bcbFocus.getExpectations' => ['baseUrl', 'timeout', 'userAgent'],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'bcbFocus.getExpectations' => ['indicator'],
         ];
     }
 }

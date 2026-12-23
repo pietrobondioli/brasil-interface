@@ -6,8 +6,7 @@ import 'dart:io';
 import 'package:brasil_interface/src/respond.dart';
 
 Future<void> main() async {
-  final lines = stdin.transform(utf8.decoder).transform(const LineSplitter());
-  await for (final line in lines) {
+  await for (final line in splitLines(stdin.transform(utf8.decoder))) {
     if (line.trim().isEmpty) continue;
     stdout.write('${jsonEncode(respond(line))}\n');
   }

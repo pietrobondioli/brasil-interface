@@ -8,12 +8,12 @@ defmodule BrasilInterface.Registry.PixKey do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("pixKey.isValid") do
     call = fn [value], _o -> PixKey.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("pixKey.getInfo") do
     call = fn [value], _o -> PixKey.get_info(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

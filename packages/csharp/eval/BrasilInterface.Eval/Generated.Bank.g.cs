@@ -20,6 +20,15 @@ internal static class BankRegistry
             ["bank.list"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["bank.getByCode"] = ["code"],
+            ["bank.getByIspb"] = ["ispb"],
+            ["bank.list"] = [],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {

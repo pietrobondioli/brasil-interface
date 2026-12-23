@@ -14,8 +14,8 @@ final class ServiceItemRegistry
     public static function calls(): array
     {
         return [
-            'serviceItem.isValid' => static fn(array $args, array $options): mixed => ServiceItem::isValid(value: \BrasilInterface\Generated\Readers::argText('serviceItem.isValid', 'value', $args[0])),
-            'serviceItem.get' => static fn(array $args, array $options): mixed => ServiceItem::get(value: \BrasilInterface\Generated\Readers::argText('serviceItem.get', 'value', $args[0])),
+            'serviceItem.isValid' => static fn(array $args, array $options): mixed => ServiceItem::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'serviceItem.get' => static fn(array $args, array $options): mixed => ServiceItem::get(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -25,6 +25,15 @@ final class ServiceItemRegistry
         return [
             'serviceItem.get' => [],
             'serviceItem.isValid' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'serviceItem.get' => ['value'],
+            'serviceItem.isValid' => ['value'],
         ];
     }
 }

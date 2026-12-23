@@ -14,9 +14,9 @@ final class PisRegistry
     public static function calls(): array
     {
         return [
-            'pis.isValid' => static fn(array $args, array $options): mixed => Pis::isValid(value: \BrasilInterface\Generated\Readers::argText('pis.isValid', 'value', $args[0])),
-            'pis.format' => static fn(array $args, array $options): mixed => Pis::format(value: \BrasilInterface\Generated\Readers::argText('pis.format', 'value', $args[0])),
-            'pis.parse' => static fn(array $args, array $options): mixed => Pis::parse(value: \BrasilInterface\Generated\Readers::argText('pis.parse', 'value', $args[0])),
+            'pis.isValid' => static fn(array $args, array $options): mixed => Pis::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'pis.format' => static fn(array $args, array $options): mixed => Pis::format(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'pis.parse' => static fn(array $args, array $options): mixed => Pis::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
             'pis.generate' => static fn(array $args, array $options): mixed => Pis::generate(formatted: \BrasilInterface\Generated\Readers::flag('pis.generate', $options, 'formatted', false)),
         ];
     }
@@ -29,6 +29,17 @@ final class PisRegistry
             'pis.generate' => ['formatted'],
             'pis.isValid' => [],
             'pis.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'pis.format' => ['value'],
+            'pis.generate' => [],
+            'pis.isValid' => ['value'],
+            'pis.parse' => ['value'],
         ];
     }
 }

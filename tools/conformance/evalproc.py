@@ -23,11 +23,12 @@ class ErrorBody(TypedDict):
 
 
 class Response(TypedDict, total=False):
-    """One response line: returns, error or crash; unknown only from the contract oracle."""
+    """One response line: returns, error, refused or crash; unknown only from the contract oracle."""
 
     returns: JSON
     error: ErrorBody
     crash: str
+    refused: str
     unknown: str
 
 
@@ -61,8 +62,12 @@ class EvalProc:
         self.stdout = cast("IO[str]", self.p.stdout)
 
     def call(self, fn: str, args: list[JSON], options: dict[str, JSON] | None = None) -> Response:
-        """Send one request and return the parsed response line."""
-        self.stdin.write(json.dumps({"fn": fn, "args": args, "options": options}, ensure_ascii=False) + "\n")
+        """Send one request and return the parsed response line.
+
+        Each request has raw CRs between its values, which JSON allows: a program must end a line at the LF only.
+        """
+        request = {"fn": fn, "args": args, "options": options}
+        self.stdin.write(json.dumps(request, ensure_ascii=False, separators=(",\r", ": ")) + "\n")
         self.stdin.flush()
         watchdog = threading.Timer(ANSWER_LIMIT, self.p.kill)
         watchdog.start()

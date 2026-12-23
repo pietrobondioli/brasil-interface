@@ -4,10 +4,12 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "cstIbsCbs.get": {
+    params: 1,
     options: [],
     call: (a) => cstIbsCbs.get(a[0] as string),
   },
   "cstIbsCbs.isValid": {
+    params: 1,
     options: [],
     call: (a) => cstIbsCbs.isValid(a[0] as string),
   },

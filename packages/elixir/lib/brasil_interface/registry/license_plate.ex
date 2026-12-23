@@ -8,32 +8,32 @@ defmodule BrasilInterface.Registry.LicensePlate do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("licensePlate.isValid") do
     call = fn [value], _o -> LicensePlate.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("licensePlate.format") do
     call = fn [value], _o -> LicensePlate.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("licensePlate.generate") do
     call = fn [], o -> LicensePlate.generate(o) end
-    {:ok, {call, [formatted: :boolean, plate_format: [:mercosul, :legacy]]}}
+    {:ok, {call, 0, [formatted: :boolean, plate_format: [:mercosul, :legacy]]}}
   end
 
   def fetch("licensePlate.getFormat") do
     call = fn [value], _o -> LicensePlate.get_format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("licensePlate.convertToMercosul") do
     call = fn [value], _o -> LicensePlate.convert_to_mercosul(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("licensePlate.parse") do
     call = fn [value], _o -> LicensePlate.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

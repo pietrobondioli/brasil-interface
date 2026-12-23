@@ -8,22 +8,22 @@ defmodule BrasilInterface.Registry.Cest do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("cest.format") do
     call = fn [value], _o -> Cest.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cest.parse") do
     call = fn [value], _o -> Cest.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cest.isValid") do
     call = fn [value], _o -> Cest.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cest.get") do
     call = fn [value], _o -> Cest.get(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

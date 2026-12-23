@@ -161,21 +161,5 @@ void main() {
         },
       },
     );
-    for (final (fn, arg, rule) in [
-      ('number.convertToWords', '5', 'number.R1'),
-      ('text.capitalize', '5', 'text.R5'),
-      ('currency.parse', '100', 'currency.R20'),
-      ('date.convertToWords', '20240101', 'date.R21'),
-    ]) {
-      expect(respond('{"fn": "$fn", "args": [$arg]}'), {
-        'error': {
-          'kind': 'invalid_input',
-          'function': fn,
-          'message': isNotEmpty,
-          'rule': rule,
-          'field': isNull,
-        },
-      });
-    }
   });
 }

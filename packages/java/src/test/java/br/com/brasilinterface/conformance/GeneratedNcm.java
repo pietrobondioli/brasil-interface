@@ -19,6 +19,13 @@ final class GeneratedNcm {
           Map.entry("ncm.isValid", Set.of()),
           Map.entry("ncm.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("ncm.format", List.of("value")),
+          Map.entry("ncm.isValid", List.of("value")),
+          Map.entry("ncm.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "ncm.format" -> ncmFormat(args);

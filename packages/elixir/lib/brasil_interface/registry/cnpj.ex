@@ -8,27 +8,27 @@ defmodule BrasilInterface.Registry.Cnpj do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("cnpj.isValid") do
     call = fn [value], _o -> Cnpj.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cnpj.format") do
     call = fn [value], _o -> Cnpj.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cnpj.parse") do
     call = fn [value], _o -> Cnpj.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cnpj.generate") do
     call = fn [], o -> Cnpj.generate(o) end
-    {:ok, {call, [formatted: :boolean]}}
+    {:ok, {call, 0, [formatted: :boolean]}}
   end
 
   def fetch("cnpj.getInfo") do
     call = fn [value], _o -> Cnpj.get_info(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

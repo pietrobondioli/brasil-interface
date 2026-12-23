@@ -20,6 +20,13 @@ final class GeneratedCertidao {
           Map.entry("certidao.getInfo", Set.of()),
           Map.entry("certidao.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("certidao.format", List.of("value")),
+          Map.entry("certidao.getInfo", List.of("value")),
+          Map.entry("certidao.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "certidao.format" -> certidaoFormat(args);

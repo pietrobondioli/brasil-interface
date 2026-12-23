@@ -72,6 +72,7 @@ pub fn respond_with(line: &str, dispatch: Dispatch) -> Value {
             rule,
         })) => refused(&function, &field, rule, &message),
         Ok(Err(Failure::Request { message, .. })) => json!({ "crash": message }),
+        Ok(Err(Failure::Unsent { message, .. })) => json!({ "refused": message }),
         Ok(Err(Failure::Library {
             kind,
             function,

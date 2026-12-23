@@ -22,6 +22,15 @@ final class GeneratedIbge {
           Map.entry("ibge.listRegions", Set.of("baseUrl", "timeout", "userAgent")),
           Map.entry("ibge.listStates", Set.of("baseUrl", "timeout", "userAgent")));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("ibge.getCnae", List.of("code")),
+          Map.entry("ibge.getMunicipality", List.of("code")),
+          Map.entry("ibge.listMunicipalities", List.of("uf")),
+          Map.entry("ibge.listRegions", List.of()),
+          Map.entry("ibge.listStates", List.of()));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "ibge.listStates" -> ibgeListStates(o);

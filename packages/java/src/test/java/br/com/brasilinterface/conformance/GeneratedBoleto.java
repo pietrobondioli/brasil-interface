@@ -22,6 +22,15 @@ final class GeneratedBoleto {
           Map.entry("boleto.isValid", Set.of()),
           Map.entry("boleto.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("boleto.format", List.of("value")),
+          Map.entry("boleto.generate", List.of()),
+          Map.entry("boleto.getInfo", List.of("value")),
+          Map.entry("boleto.isValid", List.of("value")),
+          Map.entry("boleto.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "boleto.isValid" -> boletoIsValid(args);

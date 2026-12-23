@@ -14,15 +14,15 @@ final class BrasilApiRegistry
     public static function calls(): array
     {
         return [
-            'brasilApi.cnpj' => static fn(array $args, array $options): mixed => BrasilApi::cnpj(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.cnpj', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('brasilApi.cnpj', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.cnpj', $options, 'userAgent', null), cnpj: \BrasilInterface\Apis\Generated\Readers::argText('brasilApi.cnpj', 'cnpj', $args[0])),
+            'brasilApi.cnpj' => static fn(array $args, array $options): mixed => BrasilApi::cnpj(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.cnpj', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('brasilApi.cnpj', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.cnpj', $options, 'userAgent', null), cnpj: \BrasilInterface\Apis\Generated\Readers::argText('cnpj', $args[0])),
             'brasilApi.banks' => static fn(array $args, array $options): mixed => BrasilApi::banks(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.banks', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('brasilApi.banks', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.banks', $options, 'userAgent', null)),
-            'brasilApi.ddd' => static fn(array $args, array $options): mixed => BrasilApi::ddd(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.ddd', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('brasilApi.ddd', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.ddd', $options, 'userAgent', null), ddd: \BrasilInterface\Apis\Generated\Readers::argText('brasilApi.ddd', 'ddd', $args[0])),
+            'brasilApi.ddd' => static fn(array $args, array $options): mixed => BrasilApi::ddd(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.ddd', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('brasilApi.ddd', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.ddd', $options, 'userAgent', null), ddd: \BrasilInterface\Apis\Generated\Readers::argText('ddd', $args[0])),
             'brasilApi.holidays' => static fn(array $args, array $options): mixed => BrasilApi::holidays(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.holidays', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('brasilApi.holidays', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.holidays', $options, 'userAgent', null), year: $args[0]),
             'brasilApi.fipe' => static fn(array $args, array $options): mixed => BrasilApi::fipe(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.fipe', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('brasilApi.fipe', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.fipe', $options, 'userAgent', null)),
-            'brasilApi.isbn' => static fn(array $args, array $options): mixed => BrasilApi::isbn(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.isbn', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('brasilApi.isbn', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.isbn', $options, 'userAgent', null), isbn: \BrasilInterface\Apis\Generated\Readers::argText('brasilApi.isbn', 'isbn', $args[0])),
-            'brasilApi.ncm' => static fn(array $args, array $options): mixed => BrasilApi::ncm(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.ncm', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('brasilApi.ncm', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.ncm', $options, 'userAgent', null), code: \BrasilInterface\Apis\Generated\Readers::argText('brasilApi.ncm', 'code', $args[0])),
+            'brasilApi.isbn' => static fn(array $args, array $options): mixed => BrasilApi::isbn(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.isbn', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('brasilApi.isbn', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.isbn', $options, 'userAgent', null), isbn: \BrasilInterface\Apis\Generated\Readers::argText('isbn', $args[0])),
+            'brasilApi.ncm' => static fn(array $args, array $options): mixed => BrasilApi::ncm(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.ncm', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('brasilApi.ncm', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.ncm', $options, 'userAgent', null), code: \BrasilInterface\Apis\Generated\Readers::argText('code', $args[0])),
             'brasilApi.pixParticipants' => static fn(array $args, array $options): mixed => BrasilApi::pixParticipants(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.pixParticipants', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('brasilApi.pixParticipants', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.pixParticipants', $options, 'userAgent', null)),
-            'brasilApi.registroBrAvailability' => static fn(array $args, array $options): mixed => BrasilApi::registroBrAvailability(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.registroBrAvailability', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('brasilApi.registroBrAvailability', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.registroBrAvailability', $options, 'userAgent', null), domain: \BrasilInterface\Apis\Generated\Readers::argText('brasilApi.registroBrAvailability', 'domain', $args[0])),
+            'brasilApi.registroBrAvailability' => static fn(array $args, array $options): mixed => BrasilApi::registroBrAvailability(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.registroBrAvailability', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('brasilApi.registroBrAvailability', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.registroBrAvailability', $options, 'userAgent', null), domain: \BrasilInterface\Apis\Generated\Readers::argText('domain', $args[0])),
             'brasilApi.rates' => static fn(array $args, array $options): mixed => BrasilApi::rates(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.rates', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('brasilApi.rates', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.rates', $options, 'userAgent', null)),
             'brasilApi.cptec' => static fn(array $args, array $options): mixed => BrasilApi::cptec(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.cptec', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('brasilApi.cptec', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('brasilApi.cptec', $options, 'userAgent', null), cityId: $args[0]),
         ];
@@ -43,6 +43,24 @@ final class BrasilApiRegistry
             'brasilApi.pixParticipants' => ['baseUrl', 'timeout', 'userAgent'],
             'brasilApi.rates' => ['baseUrl', 'timeout', 'userAgent'],
             'brasilApi.registroBrAvailability' => ['baseUrl', 'timeout', 'userAgent'],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'brasilApi.banks' => [],
+            'brasilApi.cnpj' => ['cnpj'],
+            'brasilApi.cptec' => ['cityId'],
+            'brasilApi.ddd' => ['ddd'],
+            'brasilApi.fipe' => [],
+            'brasilApi.holidays' => ['year'],
+            'brasilApi.isbn' => ['isbn'],
+            'brasilApi.ncm' => ['code'],
+            'brasilApi.pixParticipants' => [],
+            'brasilApi.rates' => [],
+            'brasilApi.registroBrAvailability' => ['domain'],
         ];
     }
 }

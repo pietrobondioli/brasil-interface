@@ -8,14 +8,16 @@ from typing import Any, Final
 from brasil_interface_apis import cep
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "cep.getAddressInfo": (
         lambda a, o: cep.get_address_info(a[0], **o),
+        1,
         ("provider", "baseUrl", "timeout", "userAgent"),
     ),
     "cep.getInfoByAddress": (
         lambda a, o: cep.get_info_by_address(a[0], a[1], a[2], **o),
+        3,
         ("baseUrl", "timeout", "userAgent"),
     ),
 }

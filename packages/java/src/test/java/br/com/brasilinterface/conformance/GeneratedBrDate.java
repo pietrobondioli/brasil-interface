@@ -24,6 +24,17 @@ final class GeneratedBrDate {
           Map.entry("date.isHoliday", Set.of("uf")),
           Map.entry("date.subBusinessDays", Set.of("uf")));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("date.addBusinessDays", List.of("date", "n")),
+          Map.entry("date.convertToWords", List.of("value")),
+          Map.entry("date.differenceInBusinessDays", List.of("startDate", "endDate")),
+          Map.entry("date.getHolidays", List.of("year")),
+          Map.entry("date.isBusinessDay", List.of("date")),
+          Map.entry("date.isHoliday", List.of("date")),
+          Map.entry("date.subBusinessDays", List.of("date", "n")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "date.isHoliday" -> dateIsHoliday(args, o);

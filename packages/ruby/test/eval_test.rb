@@ -80,4 +80,9 @@ class EvalTest < Minitest::Test
     assert_equal({"crash" => "unknown function: cpf.nope"}, run_line('{"fn":"cpf.nope","args":[]}'))
     assert_equal({"returns" => false}, run_line('{"fn":"cpf.isValid","args":[52998224725]}'))
   end
+
+  def test_more_arguments_than_the_function_takes_are_refused
+    assert_equal({"refused" => "cpf.isValid takes 1 arguments, got 2"},
+      run_line('{"fn":"cpf.isValid","args":["52998224725","x"]}'))
+  end
 end

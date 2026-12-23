@@ -8,22 +8,22 @@ defmodule BrasilInterface.Registry.Passport do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("passport.isValid") do
     call = fn [value], _o -> Passport.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("passport.format") do
     call = fn [value], _o -> Passport.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("passport.parse") do
     call = fn [value], _o -> Passport.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("passport.generate") do
     call = fn [], _o -> Passport.generate() end
-    {:ok, {call, []}}
+    {:ok, {call, 0, []}}
   end
 
   def fetch(_id), do: :error

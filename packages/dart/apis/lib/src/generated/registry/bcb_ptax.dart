@@ -7,6 +7,11 @@ const Map<String, List<String>> bcbPtaxDeclared = {
   'bcbPtax.getRate': ['baseUrl', 'timeout', 'userAgent'],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> bcbPtaxParams = {
+  'bcbPtax.getRate': ['currency', 'date'],
+};
+
 Map<String, Object?> _jsonPtaxRate(bcb_ptax.PtaxRate r) => {
   'date': r.date,
   'currency': r.currency,
@@ -20,8 +25,8 @@ final Map<String, Entry> bcbPtaxEntries = {
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
-    final arg0 = readText(a, 0, 'bcbPtax.getRate', 'bcbPtax.R1');
-    final arg1 = textOrEmpty(a, 1);
+    final arg0 = readText(a, 0);
+    final arg1 = readText(a, 1);
     final result = await bcb_ptax.getRate(
       arg0,
       arg1,

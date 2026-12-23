@@ -21,6 +21,14 @@ final class GeneratedCest {
           Map.entry("cest.isValid", Set.of()),
           Map.entry("cest.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("cest.format", List.of("value")),
+          Map.entry("cest.get", List.of("value")),
+          Map.entry("cest.isValid", List.of("value")),
+          Map.entry("cest.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "cest.format" -> cestFormat(args);

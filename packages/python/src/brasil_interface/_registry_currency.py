@@ -8,18 +8,21 @@ from typing import Any, Final
 from brasil_interface import currency
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "currency.format": (
         lambda a, _o: currency.format(a[0]),
+        1,
         (),
     ),
     "currency.convertToWords": (
         lambda a, o: currency.convert_to_words(a[0], **o),
+        1,
         ("fourteen",),
     ),
     "currency.parse": (
         lambda a, _o: currency.parse(a[0]),
+        1,
         (),
     ),
 }

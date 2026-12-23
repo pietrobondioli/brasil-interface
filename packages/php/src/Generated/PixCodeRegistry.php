@@ -14,8 +14,8 @@ final class PixCodeRegistry
     public static function calls(): array
     {
         return [
-            'pixCode.isValid' => static fn(array $args, array $options): mixed => PixCode::isValid(value: \BrasilInterface\Generated\Readers::argText('pixCode.isValid', 'value', $args[0])),
-            'pixCode.getInfo' => static fn(array $args, array $options): mixed => PixCode::getInfo(value: \BrasilInterface\Generated\Readers::argText('pixCode.getInfo', 'value', $args[0])),
+            'pixCode.isValid' => static fn(array $args, array $options): mixed => PixCode::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'pixCode.getInfo' => static fn(array $args, array $options): mixed => PixCode::getInfo(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
             'pixCode.build' => static fn(array $args, array $options): mixed => PixCode::build(fields: self::pixCodeInput('pixCode.build', 'fields', $args[0])),
         ];
     }
@@ -27,6 +27,16 @@ final class PixCodeRegistry
             'pixCode.build' => [],
             'pixCode.getInfo' => [],
             'pixCode.isValid' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'pixCode.build' => ['fields'],
+            'pixCode.getInfo' => ['value'],
+            'pixCode.isValid' => ['value'],
         ];
     }
 

@@ -22,6 +22,17 @@ internal static class CnpjRegistry
             ["cnpj.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["cnpj.format"] = ["value"],
+            ["cnpj.generate"] = [],
+            ["cnpj.getInfo"] = ["value"],
+            ["cnpj.isValid"] = ["value"],
+            ["cnpj.parse"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {

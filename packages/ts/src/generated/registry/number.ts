@@ -4,6 +4,7 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "number.convertToWords": {
+    params: 1,
     options: ["gender", "fourteen"],
     call: (a, o) => number.convertToWords(a[0] as string, o as number.ConvertToWordsOptions),
   },

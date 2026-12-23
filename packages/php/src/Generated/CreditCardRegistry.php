@@ -14,7 +14,7 @@ final class CreditCardRegistry
     public static function calls(): array
     {
         return [
-            'creditCard.isValid' => static fn(array $args, array $options): mixed => CreditCard::isValid(value: \BrasilInterface\Generated\Readers::argText('creditCard.isValid', 'value', $args[0])),
+            'creditCard.isValid' => static fn(array $args, array $options): mixed => CreditCard::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -23,6 +23,14 @@ final class CreditCardRegistry
     {
         return [
             'creditCard.isValid' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'creditCard.isValid' => ['value'],
         ];
     }
 }

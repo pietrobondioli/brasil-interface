@@ -1,10 +1,11 @@
 """Go backend: eval dispatch, signature pins and data tables for both Go modules (conventions C-NAME-1, C-SIG).
 
 Writes internal/eval of packages/go/brasilinterface and packages/go/brasilinterface-apis: generated.go declares the
-shared registry and option-key maps; <domain>_registry.go copies one domain's function id -> native call registry
-(JSON adapters) and option keys into them at init; <domain>_pins.go holds one compile-time pin per public function,
-so a signature that drifts from the spec does not build. One file per domain keeps two pull requests that add
-different domains out of each other's files. Each contract table is <domain>/data_generated.go.
+shared registry, option-key and argument-name maps; <domain>_registry.go copies one domain's function id -> native
+call registry (JSON adapters), option keys and argument names into them at init; <domain>_pins.go holds one
+compile-time pin per public function, so a signature that drifts from the spec does not build. One file per domain
+keeps two pull requests that add different domains out of each other's files. Each contract table is
+<domain>/data_generated.go.
 Hand-written code (domain packages, internal/, except those files, and cmd/eval) is not generated.
 """
 
@@ -190,6 +191,13 @@ def option_keys(d: model.Domain) -> list[str]:
     return [f"{(json.dumps(fid) + ':').ljust(width)} {value}," for fid, value in rows]
 
 
+def param_names(d: model.Domain) -> list[str]:
+    """Return the paramNames rows of one domain: the arguments of each function, by function id."""
+    rows = sorted((json.dumps(f.id) + ":", go_value([p["name"] for p in f.params])) for f in d.functions)
+    width = max((len(key) for key, _ in rows), default=0)
+    return [f"{key.ljust(width)} {value}," for key, value in rows]
+
+
 def indent(lines: list[str]) -> list[str]:
     """Return the lines in gofmt layout by brace depth: a line closing a block starts one level out."""
     out: list[str] = []
@@ -279,7 +287,7 @@ def import_block(std: list[str], own: list[str]) -> list[str]:
 
 
 def base_file(package: str) -> str:
-    """Return generated.go of a module: the shared registry and optionKeys maps, and the apis client option keys."""
+    """Return generated.go of a module: the shared maps of its functions, and the apis client option keys."""
     lines = [GENERATED, f"// {model.HEADER}", "", "package eval", ""]
     if package == "apis":
         lines += [f"var clientOptionKeys = []string{go_value(CLIENT_OPTIONS)}", ""]
@@ -289,6 +297,9 @@ def base_file(package: str) -> str:
         "",
         "// optionKeys are the option keys each function declares (C-OPT-1). Each <domain>_registry.go fills it.",
         "var optionKeys = map[string][]string{}",
+        "",
+        "// paramNames are the arguments of each function, in order. Each <domain>_registry.go fills it.",
+        "var paramNames = map[string][]string{}",
         "",
     ]
     return "\n".join(lines)
@@ -312,6 +323,9 @@ def registry_file(package: str, d: model.Domain) -> str:
         "})",
         "maps.Copy(optionKeys, map[string][]string{",
         *option_keys(d),
+        "})",
+        "maps.Copy(paramNames, map[string][]string{",
+        *param_names(d),
         "})",
         "}",
         "",

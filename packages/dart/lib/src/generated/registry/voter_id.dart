@@ -11,6 +11,14 @@ const Map<String, List<String>> voterIdDeclared = {
   'voterId.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> voterIdParams = {
+  'voterId.generate': [],
+  'voterId.getInfo': ['value'],
+  'voterId.isValid': ['value'],
+  'voterId.parse': ['value'],
+};
+
 Map<String, Object?> _jsonVoterIdInfo(voter_id.VoterIdInfo r) => {'uf': r.uf};
 
 /// The entries of voterId, by function id.
@@ -26,16 +34,16 @@ final Map<String, Entry> voterIdEntries = {
       );
     }
     final mode = voter_id.Mode.values.byName(modeName);
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return voter_id.isValid(arg0, mode: mode);
   },
   'voterId.parse': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     return voter_id.parse(arg0);
   },
   'voterId.generate': (a, o) => voter_id.generate(),
   'voterId.getInfo': (a, o) {
-    final arg0 = textOrEmpty(a, 0);
+    final arg0 = readText(a, 0);
     final result = voter_id.getInfo(arg0);
     return _jsonVoterIdInfo(result);
   },
