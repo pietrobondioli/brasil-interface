@@ -80,7 +80,7 @@ pub fn is_business_day(date: &str) -> Result<bool, Error> {
 ///
 /// # Errors
 ///
-/// As [`is_holiday_with`] for the UF.
+/// As [`super::is_holiday_with`] for the UF.
 pub fn is_business_day_with(date: &str, options: IsBusinessDayOptions) -> Result<bool, Error> {
     let BusinessDayOptions { uf } = options;
     let mut calendar = Calendar::new("date.isBusinessDay", uf.as_deref())?;
