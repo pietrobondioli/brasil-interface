@@ -34,7 +34,8 @@ function subscriberOk(s: string): boolean {
 function requireShape(fn: string, value: unknown): string {
   const s = canonical(value, SHAPE);
   if (s === undefined) {
-    const rule = typeof value === "string" && value.includes("+") ? "phone.R2" : "phone.R1";
+    const t = bounded(value);
+    const rule = t !== undefined && t.includes("+") ? "phone.R2" : "phone.R1";
     throw new BrasilInterfaceError("invalid_input", fn, `${fn}: value has the wrong shape`, {
       rule,
     });

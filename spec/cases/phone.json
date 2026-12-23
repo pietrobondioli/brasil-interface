@@ -249,6 +249,44 @@
    }
   },
   {
+   "id": "phone.format.plus-256-error",
+   "fn": "phone.format",
+   "args": [
+    "+                                                                                                                                                                                                                                                               "
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "phone.format.plus-257-cap-error",
+   "fn": "phone.format",
+   "args": [
+    "+                                                                                                                                                                                                                                                                "
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
    "id": "phone.generate.0001",
    "fn": "phone.generate",
    "args": [],
@@ -2689,6 +2727,44 @@
    "source": {
     "kind": "derived",
     "rule": "phone.R2"
+   }
+  },
+  {
+   "id": "phone.parse.plus-256-error",
+   "fn": "phone.parse",
+   "args": [
+    "+                                                                                                                                                                                                                                                               "
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "phone.parse.plus-257-cap-error",
+   "fn": "phone.parse",
+   "args": [
+    "+                                                                                                                                                                                                                                                                "
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
    }
   },
   {

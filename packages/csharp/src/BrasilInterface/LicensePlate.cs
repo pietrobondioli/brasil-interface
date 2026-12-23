@@ -59,7 +59,7 @@ public static class LicensePlate
         {
             PlateFormat.Mercosul => new LicensePlateFormat("mercosul"),
             PlateFormat.Legacy => new LicensePlateFormat("legacy"),
-            _ => throw NotAPlate("licensePlate.getFormat", "licensePlate.R9"),
+            _ => throw NotAPlate("licensePlate.getFormat", "licensePlate.R4"),
         };
     }
 
@@ -71,7 +71,7 @@ public static class LicensePlate
         {
             PlateFormat.Mercosul => s,
             PlateFormat.Legacy => s[..4] + (char)('A' + (s[4] - '0')) + s[5..],
-            _ => throw NotAPlate("licensePlate.convertToMercosul", "licensePlate.R12"),
+            _ => throw NotAPlate("licensePlate.convertToMercosul", "licensePlate.R4"),
         };
     }
 

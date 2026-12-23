@@ -125,7 +125,8 @@ final class Phone
     /** The canonical form, or invalid_input naming phone.R2 for a `+` and phone.R1 for any other shape error. */
     private static function requireShape(string $fn, string $value): string
     {
-        $rule = \str_contains($value, '+') ? 'phone.R2' : 'phone.R1';
+        $bounded = Normalise::bounded($value);
+        $rule = $bounded !== null && \str_contains($bounded, '+') ? 'phone.R2' : 'phone.R1';
 
         return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, $rule);
     }

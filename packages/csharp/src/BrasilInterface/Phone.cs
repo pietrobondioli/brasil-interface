@@ -96,7 +96,7 @@ public static class Phone
         Normalise.Canonical(value, ShapeOf) ?? throw new BrasilInterfaceException(
             ErrorKind.InvalidInput,
             function,
-            value?.Contains('+', StringComparison.Ordinal) == true ? "phone.R2" : "phone.R1",
+            Normalise.Bounded(value)?.Contains('+', StringComparison.Ordinal) == true ? "phone.R2" : "phone.R1",
             $"{function}: value has the wrong shape");
 
     private static BrasilInterfaceException Nine(string function, string reason) =>

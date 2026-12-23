@@ -174,7 +174,7 @@ public final class Phone {
                 new BrasilInterfaceException(
                     ErrorKind.INVALID_INPUT,
                     fn,
-                    value != null && value.indexOf('+') >= 0 ? "phone.R2" : "phone.R1",
+                    Normalise.bounded(value).orElse("").indexOf('+') >= 0 ? "phone.R2" : "phone.R1",
                     fn + ": value has the wrong shape"));
   }
 

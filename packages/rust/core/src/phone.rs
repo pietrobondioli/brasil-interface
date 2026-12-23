@@ -34,7 +34,7 @@ pub struct GenerateOptions {
 /// The canonical form (`phone.R1`). A `+` is never a separator, so it names `phone.R2`.
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
     normalise(function, value, &SEPARATORS, false, &LENGTHS, "phone.R1").map_err(|err| {
-        if value.contains('+') {
+        if bounded(value).is_some_and(|b| b.contains('+')) {
             Error {
                 rule: "phone.R2",
                 ..err

@@ -1792,6 +1792,310 @@
         "kind": "derived",
         "rule": "licensePlate.R3"
       }
+    },
+    {
+      "id": "licensePlate.format.neither-pattern-mixed-positions-error",
+      "fn": "licensePlate.format",
+      "args": [
+        "AB1C234"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R4"
+      }
+    },
+    {
+      "id": "licensePlate.format.neither-pattern-all-digits-error",
+      "fn": "licensePlate.format",
+      "args": [
+        "1234567"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R4"
+      }
+    },
+    {
+      "id": "licensePlate.format.neither-pattern-all-letters-error",
+      "fn": "licensePlate.format",
+      "args": [
+        "ABCDEFG"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R4"
+      }
+    },
+    {
+      "id": "licensePlate.format.neither-pattern-digit-first-error",
+      "fn": "licensePlate.format",
+      "args": [
+        "1BC1234"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R4"
+      }
+    },
+    {
+      "id": "licensePlate.parse.neither-pattern-mixed-positions-error",
+      "fn": "licensePlate.parse",
+      "args": [
+        "AB1C234"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R4"
+      }
+    },
+    {
+      "id": "licensePlate.parse.neither-pattern-all-digits-error",
+      "fn": "licensePlate.parse",
+      "args": [
+        "1234567"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R4"
+      }
+    },
+    {
+      "id": "licensePlate.parse.neither-pattern-all-letters-error",
+      "fn": "licensePlate.parse",
+      "args": [
+        "ABCDEFG"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R4"
+      }
+    },
+    {
+      "id": "licensePlate.parse.neither-pattern-digit-first-error",
+      "fn": "licensePlate.parse",
+      "args": [
+        "1BC1234"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R4"
+      }
+    },
+    {
+      "id": "licensePlate.getFormat.neither-pattern-mixed-positions-error",
+      "fn": "licensePlate.getFormat",
+      "args": [
+        "AB1C234"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R4"
+      }
+    },
+    {
+      "id": "licensePlate.getFormat.neither-pattern-all-digits-error",
+      "fn": "licensePlate.getFormat",
+      "args": [
+        "1234567"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R4"
+      }
+    },
+    {
+      "id": "licensePlate.getFormat.neither-pattern-all-letters-error",
+      "fn": "licensePlate.getFormat",
+      "args": [
+        "ABCDEFG"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R4"
+      }
+    },
+    {
+      "id": "licensePlate.getFormat.neither-pattern-digit-first-error",
+      "fn": "licensePlate.getFormat",
+      "args": [
+        "1BC1234"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R4"
+      }
+    },
+    {
+      "id": "licensePlate.convertToMercosul.neither-pattern-mixed-positions-error",
+      "fn": "licensePlate.convertToMercosul",
+      "args": [
+        "AB1C234"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R4"
+      }
+    },
+    {
+      "id": "licensePlate.convertToMercosul.neither-pattern-all-digits-error",
+      "fn": "licensePlate.convertToMercosul",
+      "args": [
+        "1234567"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R4"
+      }
+    },
+    {
+      "id": "licensePlate.convertToMercosul.neither-pattern-all-letters-error",
+      "fn": "licensePlate.convertToMercosul",
+      "args": [
+        "ABCDEFG"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R4"
+      }
+    },
+    {
+      "id": "licensePlate.convertToMercosul.neither-pattern-digit-first-error",
+      "fn": "licensePlate.convertToMercosul",
+      "args": [
+        "1BC1234"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "licensePlate.R4"
+      }
     }
   ]
 }

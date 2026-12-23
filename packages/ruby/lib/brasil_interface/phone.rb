@@ -76,7 +76,7 @@ module BrasilInterface
       s = Normalise.canonical(value, SHAPE)
       return s unless s.nil?
 
-      rule = Normalise.text(value)&.include?("+") ? "phone.R2" : "phone.R1"
+      rule = Normalise.bounded(value)&.include?("+") ? "phone.R2" : "phone.R1"
       raise Error.new(:invalid_input, fn, rule, "#{fn}: value has the wrong shape")
     end
 

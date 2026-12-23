@@ -188,7 +188,7 @@ pub fn generate_with(options: GenerateOptions) -> String {
 /// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not a plate in either format.
 pub fn get_format(value: &str) -> Result<LicensePlateFormat, Error> {
     let plate = canonical("licensePlate.getFormat", value)?;
-    let format = known("licensePlate.getFormat", &plate, "licensePlate.R9")?;
+    let format = known("licensePlate.getFormat", &plate, "licensePlate.R4")?;
     Ok(LicensePlateFormat {
         format: name(format).to_owned(),
     })
@@ -202,7 +202,7 @@ pub fn get_format(value: &str) -> Result<LicensePlateFormat, Error> {
 /// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not a plate in either format.
 pub fn convert_to_mercosul(value: &str) -> Result<String, Error> {
     let plate = canonical("licensePlate.convertToMercosul", value)?;
-    match known("licensePlate.convertToMercosul", &plate, "licensePlate.R12")? {
+    match known("licensePlate.convertToMercosul", &plate, "licensePlate.R4")? {
         PlateFormat::Mercosul => Ok(plate),
         PlateFormat::Legacy => Ok(plate
             .chars()
@@ -311,7 +311,7 @@ mod tests {
         );
         assert_eq!(
             get_format("ABC1DE3"),
-            Err(invalid_input("licensePlate.getFormat", "licensePlate.R9"))
+            Err(invalid_input("licensePlate.getFormat", "licensePlate.R4"))
         );
     }
 
@@ -334,7 +334,7 @@ mod tests {
             convert_to_mercosul("ABC1DE3"),
             Err(invalid_input(
                 "licensePlate.convertToMercosul",
-                "licensePlate.R12"
+                "licensePlate.R4"
             ))
         );
     }

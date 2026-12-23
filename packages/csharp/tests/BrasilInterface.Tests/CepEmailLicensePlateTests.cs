@@ -125,7 +125,7 @@ public class CepEmailLicensePlateTests
         Assert.Equal("legacy", LicensePlate.GetFormat("ABC1234").Format);
         BrasilInterfaceException e = Thrown(() => LicensePlate.GetFormat("AB1C234"));
         Assert.Equal(ErrorKind.InvalidInput, e.Kind);
-        Assert.Equal("licensePlate.R9", e.Rule);
+        Assert.Equal("licensePlate.R4", e.Rule);
         Assert.Equal("licensePlate.R1", Thrown(() => LicensePlate.GetFormat(null)).Rule);
     }
 
@@ -138,7 +138,7 @@ public class CepEmailLicensePlateTests
         BrasilInterfaceException e = Thrown(() => LicensePlate.ConvertToMercosul("AB1C234"));
         Assert.Equal(ErrorKind.InvalidInput, e.Kind);
         Assert.Equal("licensePlate.convertToMercosul", e.Function);
-        Assert.Equal("licensePlate.R12", e.Rule);
+        Assert.Equal("licensePlate.R4", e.Rule);
         Assert.Equal("licensePlate.R1", Thrown(() => LicensePlate.ConvertToMercosul(null)).Rule);
     }
 

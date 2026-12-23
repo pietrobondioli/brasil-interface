@@ -135,7 +135,7 @@ func canonical(fn, v string) (string, error) {
 		return s, nil
 	}
 	rule := "phone.R1"
-	if strings.Contains(v, "+") {
+	if b, ok := norm.Bounded(v); ok && strings.Contains(b, "+") {
 		rule = "phone.R2"
 	}
 	return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", rule, "value has the wrong shape")

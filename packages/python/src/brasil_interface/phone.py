@@ -46,7 +46,8 @@ def _shape(fn: str, value: object) -> str:
     """Return the canonical form, or invalid_input: R2 for a plus sign, R1 for any other shape."""
     s = canonical(value, _SHAPE)
     if s is None:
-        rule = "phone.R2" if isinstance(value, str) and "+" in value else "phone.R1"
+        b = bounded(value)
+        rule = "phone.R2" if b is not None and "+" in b else "phone.R1"
         raise _invalid(fn, "value has the wrong shape", rule)
     return s
 

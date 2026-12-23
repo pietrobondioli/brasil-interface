@@ -19,12 +19,13 @@ const (
 	legacyHyphen  = "ABC-1234"
 	ruleLength    = "licensePlate.R1"
 	ruleLayout    = "licensePlate.R4"
+	ruleSymbol    = "licensePlate.R2"
 	short         = "ABC123"
 	badLayout     = "ABC1DE3"
 	scripted      = "ABC3E56"
 )
 
-// wantError checks that err is a library error of kind, raised by fn with rule (C-ERR-3). It never compares messages.
+// wantError checks that err is an invalid_input error raised by fn with rule (C-ERR-3). It never compares messages.
 func wantError(t *testing.T, err error, fn, rule string) {
 	t.Helper()
 	var e *brasilinterface.Error
@@ -68,7 +69,8 @@ func TestFormat(t *testing.T) {
 	for _, c := range []struct{ in, rule string }{
 		{"", ruleLength},
 		{short, ruleLength},
-		{"ABC#1234", "licensePlate.R2"},
+		{"ABC/1234", ruleSymbol},
+		{"ABC#1234", ruleSymbol},
 		{"ABC1D2é", "licensePlate.R3"},
 		{badLayout, ruleLayout},
 		{"AB1C234", ruleLayout},
@@ -200,7 +202,7 @@ func TestParseNamesTheRule(t *testing.T) {
 	for _, c := range []struct{ in, rule string }{
 		{short, ruleLength},
 		{"ABC12345", ruleLength},
-		{"ABÇ!D23", "licensePlate.R2"},
+		{"ABÇ!D23", ruleSymbol},
 		{"abc 12", ruleLength},
 		{strings.Repeat("A", 257), ruleLength},
 		{"ABC123é", "licensePlate.R3"},

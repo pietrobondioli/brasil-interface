@@ -48,7 +48,7 @@ String _shapeOrThrow(String fn, String value) {
     ErrorKind.invalidInput,
     fn,
     '$fn: value has the wrong shape',
-    rule: value.contains('+') ? 'phone.R2' : 'phone.R1',
+    rule: (bounded(value)?.contains('+') ?? false) ? 'phone.R2' : 'phone.R1',
   );
 }
 

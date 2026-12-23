@@ -123,7 +123,7 @@ public final class LicensePlate {
       return "licensePlate.R1";
     }
     String bare = trimmed.get().replaceAll("[- ]", "");
-    if (bare.codePoints().anyMatch(c -> !Character.isLetterOrDigit(c))) {
+    if (bare.codePoints().anyMatch(c -> !isLetterOrNumber(c))) {
       return "licensePlate.R2";
     }
     if (bare.chars().anyMatch(c -> c >= 128)) {
@@ -133,6 +133,15 @@ public final class LicensePlate {
       return "licensePlate.R1";
     }
     return "licensePlate.R4";
+  }
+
+  /** A letter or a number of any script, as ts {@code \p{L}\p{N}}: superscripts count. */
+  private static boolean isLetterOrNumber(int c) {
+    int type = Character.getType(c);
+    return Character.isLetter(c)
+        || type == Character.DECIMAL_DIGIT_NUMBER
+        || type == Character.LETTER_NUMBER
+        || type == Character.OTHER_NUMBER;
   }
 
   /** The display mask (licensePlate.R8): old plates get a hyphen after the letters. */

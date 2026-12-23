@@ -126,7 +126,9 @@ defmodule BrasilInterface.Phone do
 
       {:error, error} ->
         rule =
-          if is_binary(value) and String.contains?(value, "+"), do: "phone.R2", else: "phone.R1"
+          if String.contains?(Normalise.bounded(value) || "", "+"),
+            do: "phone.R2",
+            else: "phone.R1"
 
         {:error, %{error | rule: rule}}
     end
