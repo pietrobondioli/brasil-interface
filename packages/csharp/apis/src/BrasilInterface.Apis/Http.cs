@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
@@ -17,6 +18,13 @@ internal static class Http
     private static readonly TimeSpan[] Waits = [TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(2)];
     private static readonly int[] RetryStatus = [502, 503, 504];
     private static readonly TimeSpan LongestTimer = TimeSpan.FromMilliseconds(int.MaxValue);
+    private const long MaxWait = int.MaxValue;
+
+    /// <summary>The body of a 2xx or 404 reply is read up to this many bytes (DEC-340).</summary>
+    internal const int MaxBody = 10 * 1024 * 1024;
+
+    // Strict: a byte that is not UTF-8 throws, so it is upstream and not a replacement character (DEC-341).
+    private static readonly UTF8Encoding StrictUtf8 = new(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true);
 
     // Printable ASCII and not only spaces: .NET sends a line break as it is, which starts another header (C-NET-2).
     private static readonly Regex AgentForm = new(@"\A *[!-~][ -~]*\z", RegexOptions.CultureInvariant);
@@ -64,14 +72,13 @@ internal static class Http
         return new Client(fn, root.EndsWith('/') ? root[..^1] : root, given.Timeout, agent);
     }
 
-    /// <summary>Seconds or an HTTP date give the wait, 0 for a date in the past; text in neither form gives null (C-NET-3).</summary>
+    /// <summary>Seconds or an HTTP date give the wait in whole seconds, 0 for a date in the past; text in neither form, or a wait over 2147483647 seconds, gives null (C-NET-3, DEC-343).</summary>
     internal static TimeSpan? RetryAfterOf(string header)
     {
         string text = header.Trim(' ', '\t');
         if (SecondsForm.IsMatch(text))
         {
-            double seconds = double.Parse(text, CultureInfo.InvariantCulture);
-            return seconds >= TimeSpan.MaxValue.TotalSeconds ? TimeSpan.MaxValue : TimeSpan.FromSeconds(seconds);
+            return long.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out long seconds) && seconds <= MaxWait ? TimeSpan.FromSeconds(seconds) : null;
         }
 
         if (HttpDateOf(text) is not { } when)
@@ -79,8 +86,8 @@ internal static class Http
             return null;
         }
 
-        TimeSpan wait = when - DateTimeOffset.UtcNow;
-        return wait > TimeSpan.Zero ? wait : TimeSpan.Zero;
+        long wait = (long)Math.Floor((when - DateTimeOffset.UtcNow).TotalSeconds);
+        return wait < 0 ? TimeSpan.Zero : wait > MaxWait ? null : TimeSpan.FromSeconds(wait);
     }
 
     /// <summary>The instant of an HTTP date in one of its three forms, or null for other text or a date that does not exist.</summary>
@@ -125,6 +132,48 @@ internal static class Http
         return near > now + 50 ? near - 100 : near;
     }
 
+    /// <summary>Whether the body of a reply with this status is read: a 2xx, and a 404 that can carry the reason (DEC-340).</summary>
+    internal static bool ReadsBody(int status) => status is (>= 200 and < 300) or 404;
+
+    /// <summary>The text of a read body: at most 10 MiB and valid UTF-8, else upstream (DEC-340, DEC-341). A byte order mark is not part of it.</summary>
+    private static string TextOf(string fn, byte[] body)
+    {
+        if (body.Length > MaxBody)
+        {
+            throw new BrasilInterfaceApiException(ApiErrorKind.Upstream, fn, "C-ERR-2", $"{fn}: reply body is over 10 MiB");
+        }
+
+        int start = body.AsSpan().StartsWith(Encoding.UTF8.Preamble) ? Encoding.UTF8.Preamble.Length : 0;
+        try
+        {
+            return StrictUtf8.GetString(body, start, body.Length - start);
+        }
+        catch (DecoderFallbackException e)
+        {
+            throw new BrasilInterfaceApiException(ApiErrorKind.Upstream, fn, "C-ERR-2", $"{fn}: reply body is not UTF-8", inner: e);
+        }
+    }
+
+    /// <summary>The body, read only up to one chunk past the limit, so an over-size body is never held whole (DEC-340).</summary>
+    private static async Task<byte[]> ReadCappedAsync(HttpContent content, CancellationToken cancellationToken)
+    {
+        using Stream stream = await content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
+        using var buffer = new MemoryStream();
+        byte[] chunk = new byte[81_920];
+        while (buffer.Length <= MaxBody)
+        {
+            int read = await stream.ReadAsync(chunk, cancellationToken).ConfigureAwait(false);
+            if (read == 0)
+            {
+                break;
+            }
+
+            await buffer.WriteAsync(chunk.AsMemory(0, read), cancellationToken).ConfigureAwait(false);
+        }
+
+        return buffer.ToArray();
+    }
+
     /// <summary>One request, with no retry. A 429 raises here; any other status comes back.</summary>
     private static async Task<Reply> SendAsync(HttpClient http, Client client, string path, CancellationToken cancellationToken)
     {
@@ -136,7 +185,7 @@ internal static class Http
             using var request = new HttpRequestMessage(HttpMethod.Get, client.BaseUrl + path);
             request.Headers.TryAddWithoutValidation("Accept", "application/json");
             request.Headers.TryAddWithoutValidation("User-Agent", client.UserAgent);
-            using HttpResponseMessage response = await http.SendAsync(request, cancel.Token).ConfigureAwait(false);
+            using HttpResponseMessage response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancel.Token).ConfigureAwait(false);
             if (response.StatusCode == System.Net.HttpStatusCode.TooManyRequests)
             {
                 // NonValidated gives the header as the server sent it; the typed RetryAfter would reformat some forms.
@@ -144,8 +193,14 @@ internal static class Http
                 throw new BrasilInterfaceApiException(ApiErrorKind.RateLimited, client.Fn, "C-ERR-2", $"{client.Fn}: HTTP 429", RetryAfterOf(header));
             }
 
-            string text = await response.Content.ReadAsStringAsync(cancel.Token).ConfigureAwait(false);
-            return new Reply((int)response.StatusCode, text);
+            int status = (int)response.StatusCode;
+            if (!ReadsBody(status))
+            {
+                return new Reply(status, "");
+            }
+
+            byte[] body = await ReadCappedAsync(response.Content, cancel.Token).ConfigureAwait(false);
+            return new Reply(status, TextOf(client.Fn, body));
         }
         catch (Exception e) when (e is HttpRequestException or IOException or OperationCanceledException)
         {

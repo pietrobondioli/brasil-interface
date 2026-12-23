@@ -16,9 +16,30 @@ internal sealed class OneTryHandler : DelegatingHandler
         using var transport = new SocketsHttpHandler { AllowAutoRedirect = false, ConnectCallback = (context, token) => once.ConnectAsync(context.DnsEndPoint, token) };
         using var invoker = new HttpMessageInvoker(transport);
         HttpResponseMessage response = await invoker.SendAsync(request, cancellation).ConfigureAwait(false);
-        byte[] body = await response.Content.ReadAsByteArrayAsync(cancellation).ConfigureAwait(false);
+        // Only a status whose body is read is read, and only up to the limit plus one byte: Http decides what the body means (DEC-340).
+        byte[] body = Http.ReadsBody((int)response.StatusCode) ? await ReadUpToTheLimitAsync(response.Content, cancellation).ConfigureAwait(false) : [];
+        response.Content.Dispose();
         response.Content = new ByteArrayContent(body);
         return response;
+    }
+
+    private static async Task<byte[]> ReadUpToTheLimitAsync(HttpContent content, CancellationToken cancellation)
+    {
+        using Stream stream = await content.ReadAsStreamAsync(cancellation).ConfigureAwait(false);
+        using var body = new MemoryStream();
+        var chunk = new byte[81920];
+        while (body.Length <= Http.MaxBody)
+        {
+            int read = await stream.ReadAsync(chunk, cancellation).ConfigureAwait(false);
+            if (read == 0)
+            {
+                break;
+            }
+
+            await body.WriteAsync(chunk.AsMemory(0, read), cancellation).ConfigureAwait(false);
+        }
+
+        return body.ToArray();
     }
 }
 

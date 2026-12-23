@@ -202,8 +202,8 @@ public class EdgeTests
         (string? Field, ApiErrorKind Kind, Func<Task> Call)[] calls =
         [
             ("uf", ApiErrorKind.InvalidArgument, () => Ibge.ListMunicipalitiesAsync(Half, null, script.Http)),
-            ("code", ApiErrorKind.InvalidArgument, () => Ibge.GetMunicipalityAsync(Half, null, script.Http)),
-            ("code", ApiErrorKind.InvalidArgument, () => Ibge.GetCnaeAsync(Half, null, script.Http)),
+            ("code", ApiErrorKind.InvalidInput, () => Ibge.GetMunicipalityAsync(Half, null, script.Http)),
+            ("code", ApiErrorKind.InvalidInput, () => Ibge.GetCnaeAsync(Half, null, script.Http)),
             ("userAgent", ApiErrorKind.InvalidArgument, () => Ibge.ListStatesAsync(new ClientOptions { UserAgent = Half }, script.Http)),
             (null, ApiErrorKind.InvalidInput, () => BcbSgs.GetSeriesAsync(433, Half, "2024-01-01", null, script.Http)),
         ];
