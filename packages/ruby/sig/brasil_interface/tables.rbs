@@ -6,6 +6,7 @@ module BrasilInterface
     DATE_HOLIDAYS: Array[Array[String?]]
     MUNICIPALITY_MUNICIPALITIES: Array[[String, String, String]]
     BANK_BANKS: Array[[String, String, String?, String, String, String, String]]
+    CBO_CBO: Array[[String, String]]
     CID10_CID10: Array[[String, String, String?, String?, String?]]
     CFOP_CFOP: Array[[String, String, String, String]]
     CNAE_CNAE: Array[[String, String]]

@@ -9,6 +9,7 @@ mod bcb_sgs;
 mod boleto;
 mod brasil_api;
 mod caepf;
+mod cbo;
 mod cei;
 mod cep;
 mod certidao;
@@ -127,6 +128,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     boleto::DOMAINS,
     brasil_api::DOMAINS,
     caepf::DOMAINS,
+    cbo::DOMAINS,
     cei::DOMAINS,
     cep::DOMAINS,
     certidao::DOMAINS,
@@ -179,6 +181,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     boleto::COMMANDS,
     brasil_api::COMMANDS,
     caepf::COMMANDS,
+    cbo::COMMANDS,
     cei::COMMANDS,
     cep::COMMANDS,
     certidao::COMMANDS,
@@ -231,6 +234,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     boleto::MCP_MEMBERS,
     brasil_api::MCP_MEMBERS,
     caepf::MCP_MEMBERS,
+    cbo::MCP_MEMBERS,
     cei::MCP_MEMBERS,
     cep::MCP_MEMBERS,
     certidao::MCP_MEMBERS,
@@ -386,6 +390,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "boleto" => boleto::call(op, request),
         "brasilApi" => brasil_api::call(op, request),
         "caepf" => caepf::call(op, request),
+        "cbo" => cbo::call(op, request),
         "cei" => cei::call(op, request),
         "cep" => cep::call(op, request),
         "certidao" => certidao::call(op, request),

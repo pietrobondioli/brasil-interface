@@ -142,6 +142,20 @@ def test_enum_values_split_only_for_enums() -> None:
     assert model.Option("strict", "bool", default=False).enum_values == []
 
 
+def test_fields_name_the_columns_of_a_table_file() -> None:
+    """A table keeps its file header and names its record fields (DEC-203)."""
+    raw: model.DataTable = {
+        "rule": "demo.R3",
+        "columns": ["CODIGO", "TITULO"],
+        "rows": [["010105", "Oficial"]],
+        "fields": ["code", "title"],
+    }
+    table = model.read_table(raw)
+    assert isinstance(table, model.RowTable)
+    assert table.columns == ["code", "title"]
+    assert table.rows == [["010105", "Oficial"]]
+
+
 def test_cell_text_joins_a_list_with_semicolons_and_refuses_a_separator() -> None:
     assert model.cell_text(["3815.12.10", "3815.12.90"]) == "3815.12.10;3815.12.90"
     assert model.cell_text([]) == ""

@@ -3,6 +3,7 @@ import 'package:brasil_interface/src/errors.dart';
 import 'package:brasil_interface/src/generated/registry/bank.dart';
 import 'package:brasil_interface/src/generated/registry/boleto.dart';
 import 'package:brasil_interface/src/generated/registry/caepf.dart';
+import 'package:brasil_interface/src/generated/registry/cbo.dart';
 import 'package:brasil_interface/src/generated/registry/cei.dart';
 import 'package:brasil_interface/src/generated/registry/cep.dart';
 import 'package:brasil_interface/src/generated/registry/certidao.dart';
@@ -76,6 +77,7 @@ const Map<String, List<String>> declared = {
   ...bankDeclared,
   ...boletoDeclared,
   ...caepfDeclared,
+  ...cboDeclared,
   ...ceiDeclared,
   ...cepDeclared,
   ...certidaoDeclared,
@@ -141,6 +143,7 @@ final Map<String, Entry> registry = {
   ...bankEntries,
   ...boletoEntries,
   ...caepfEntries,
+  ...cboEntries,
   ...ceiEntries,
   ...cepEntries,
   ...certidaoEntries,

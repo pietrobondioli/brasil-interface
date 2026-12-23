@@ -16,6 +16,7 @@ final class Pins
             ...BankPins::check(),
             ...BoletoPins::check(),
             ...CaepfPins::check(),
+            ...CboPins::check(),
             ...CeiPins::check(),
             ...CepPins::check(),
             ...CertidaoPins::check(),

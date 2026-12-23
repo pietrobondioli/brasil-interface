@@ -2,6 +2,7 @@
 import { entries as bank } from "./registry/bank.js";
 import { entries as boleto } from "./registry/boleto.js";
 import { entries as caepf } from "./registry/caepf.js";
+import { entries as cbo } from "./registry/cbo.js";
 import { entries as cei } from "./registry/cei.js";
 import { entries as cep } from "./registry/cep.js";
 import { entries as certidao } from "./registry/certidao.js";
@@ -56,6 +57,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...bank,
   ...boleto,
   ...caepf,
+  ...cbo,
   ...cei,
   ...cep,
   ...certidao,

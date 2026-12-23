@@ -35,6 +35,10 @@ mutation: ## PIT over src/main of core and apis with the JUnit 5 tests; writes m
 	grep -ho "status='[A-Z_]*'" target/pit-reports/mutations.xml apis/target/pit-reports/mutations.xml | sed "s/status='\(.*\)'/\1/" | \
 	jq -Rs 'split("\n") | map(select(. != "")) | map(select(. != "NON_VIABLE" and . != "RUN_ERROR")) | {killed: map(select(. == "KILLED" or . == "TIMED_OUT")) | length, total: length}' > mutation.json
 
-ci: fmt lint test conformance ## Everything CI runs for this unit
+pack: ## Package core as Maven does; fail if a jar holds the CBO table without its notice (scripts/pack_check.py)
+	$(MVN) package -DskipTests
+	for jar in target/*.jar; do python3 -I $(ROOT)/scripts/pack_check.py "$$jar" || exit 1; done
 
-.PHONY: help fmt lint test conformance mutation ci
+ci: fmt lint test conformance pack ## Everything CI runs for this unit
+
+.PHONY: help fmt lint test conformance mutation pack ci

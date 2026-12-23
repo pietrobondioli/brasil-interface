@@ -71,6 +71,10 @@
           "auth",
           "upstream"
          ]
+        },
+        "rule": {
+         "type": "string",
+         "description": "the rule the error names (C-ERR-3); compared by the conformance harness when a case gives it (DEC-202)"
         }
        },
        "additionalProperties": false

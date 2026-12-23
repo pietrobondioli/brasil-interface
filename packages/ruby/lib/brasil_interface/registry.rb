@@ -9,6 +9,7 @@ end
 require_relative "registry/bank"
 require_relative "registry/boleto"
 require_relative "registry/caepf"
+require_relative "registry/cbo"
 require_relative "registry/cei"
 require_relative "registry/cep"
 require_relative "registry/certidao"

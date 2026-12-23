@@ -6,6 +6,7 @@ mod bcb_sgs;
 mod boleto;
 mod brasil_api;
 mod caepf;
+mod cbo;
 mod cei;
 mod cep;
 mod cep_apis;
