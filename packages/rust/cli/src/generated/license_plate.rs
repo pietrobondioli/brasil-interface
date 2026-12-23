@@ -93,6 +93,18 @@ pub const COMMANDS: &[CommandSpec] = &[
         mcp_tool: "convert",
         options: &[],
     },
+    CommandSpec {
+        id: "licensePlate.parse",
+        domain: "licensePlate",
+        op: "parse",
+        cli_domain: "license-plate",
+        cli_op: "parse",
+        params: &[("value", Kind::Text)],
+        summary: "Returns the canonical form (7 characters, no separator) of a valid plate.",
+        help: "Returns the canonical form (7 characters, no separator) of a valid plate.\n\nProvenance: consensus, sources: Resolução CONTRAN 969/2022 (PIV plates); Secondary research compilation (Dec 2026), A10 plates and VIN; Resolução CONTRAN 231/2007 (legacy plates).",
+        mcp_tool: "parse",
+        options: &[],
+    },
 ];
 
 pub const MCP_MEMBERS: &[McpMember] = &[
@@ -128,6 +140,13 @@ pub const MCP_MEMBERS: &[McpMember] = &[
         tool: "convert",
         line: "- licensePlate.convertToMercosul(value): Converts an old-format plate to the Mercosul form (the 2nd digit becomes a letter). Provenance: consensus, sources: Resolução CONTRAN 969/2022 (PIV plates); Secondary research compilation (Dec 2026), A10 plates and VIN; Resolução CONTRAN 231/2007 (legacy plates).",
         input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"licensePlate\"},\"op\":{\"type\":\"string\",\"const\":\"convertToMercosul\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"string\"}",
+        object: false,
+    },
+    McpMember {
+        tool: "parse",
+        line: "- licensePlate.parse(value): Returns the canonical form (7 characters, no separator) of a valid plate. Provenance: consensus, sources: Resolução CONTRAN 969/2022 (PIV plates); Secondary research compilation (Dec 2026), A10 plates and VIN; Resolução CONTRAN 231/2007 (legacy plates).",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"licensePlate\"},\"op\":{\"type\":\"string\",\"const\":\"parse\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
         output: "{\"type\":\"string\"}",
         object: false,
     },
@@ -167,6 +186,11 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
         "convertToMercosul" => {
             let value = request.text(0)?;
             let result = license_plate::convert_to_mercosul(value)?;
+            Ok(Value::from(result))
+        }
+        "parse" => {
+            let value = request.text(0)?;
+            let result = license_plate::parse(value)?;
             Ok(Value::from(result))
         }
         _ => Err(request.unknown()),

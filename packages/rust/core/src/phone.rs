@@ -21,6 +21,8 @@ const MOBILE_LEN: usize = 11;
 const LANDLINE_MASK: &str = "dd dddd-dddd";
 const MOBILE_MASK: &str = "dd ddddd-dddd";
 const DIALING_PREFIX: &str = "+55";
+/// The series of CNG service numbers (`phone.R15`).
+const SERVICE_SERIES: [&str; 5] = ["300", "303", "500", "800", "900"];
 
 /// Options for [`generate_with`]. The default is 11 digits.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -59,13 +61,57 @@ fn subscriber_ok(s: &str) -> bool {
     }
 }
 
+/// The canonical form of a valid number: a known DDD and a subscriber that fits its rule.
+fn valid_digits(value: &str) -> Option<String> {
+    canonical("phone.isValid", value)
+        .ok()
+        .filter(|s| known_ddd(s) && subscriber_ok(s))
+}
+
 /// Whether `value` is a phone number of the plan: a known DDD and a subscriber that fits its rule
 /// (`phone.R1`-`phone.R6`, `phone.R8`).
 ///
 /// Never fails: any bad value gives `false`.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    canonical("phone.isValid", value).is_ok_and(|s| known_ddd(&s) && subscriber_ok(&s))
+    valid_digits(value).is_some()
+}
+
+/// Whether `value` is a valid fixed number: [`is_valid`] with 10 digits (`phone.R13`).
+#[must_use]
+pub fn is_valid_landline(value: &str) -> bool {
+    valid_digits(value).is_some_and(|s| s.len() != MOBILE_LEN)
+}
+
+/// Whether `value` is a valid mobile number: [`is_valid`] with 11 digits (`phone.R14`).
+#[must_use]
+pub fn is_valid_mobile(value: &str) -> bool {
+    valid_digits(value).is_some_and(|s| s.len() == MOBILE_LEN)
+}
+
+/// Whether `value` is a CNG service number: 10 digits after trim and separators, in series 300,
+/// 303, 500, 800 or 900 (`phone.R15`). No DDD check, and a 3-digit utility code is not one (`phone.R16`).
+///
+/// Never fails: any bad value gives `false`.
+#[must_use]
+pub fn is_valid_service(value: &str) -> bool {
+    canonical("phone.isValidService", value)
+        .is_ok_and(|s| s.len() == 10 && SERVICE_SERIES.contains(&&s[..3]))
+}
+
+/// The canonical form of a value that passes the shape and the subscriber rule, without the DDD
+/// check (`phone.R10`, `phone.R11`).
+fn shape_ok(function: &'static str, value: &str) -> Result<String, Error> {
+    let s = canonical(function, value)?;
+    if !subscriber_ok(&s) {
+        let rule = if s.len() == MOBILE_LEN {
+            "phone.R4"
+        } else {
+            "phone.R5"
+        };
+        return Err(invalid_input(function, rule));
+    }
+    Ok(s)
 }
 
 /// Mask a phone number: `DD NNNN-NNNN` (fixed) or `DD NNNNN-NNNN` (mobile). Checks the shape and
@@ -76,13 +122,23 @@ pub fn is_valid(value: &str) -> bool {
 /// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) for a bad shape (`phone.R1`, `phone.R2`)
 /// or a subscriber that breaks its rule (`phone.R4`, `phone.R5`).
 pub fn format(value: &str) -> Result<String, Error> {
-    let s = canonical("phone.format", value)?;
-    let mobile = s.len() == MOBILE_LEN;
-    if !subscriber_ok(&s) {
-        let rule = if mobile { "phone.R4" } else { "phone.R5" };
-        return Err(invalid_input("phone.format", rule));
-    }
-    Ok(mask(if mobile { MOBILE_MASK } else { LANDLINE_MASK }, &s))
+    let s = shape_ok("phone.format", value)?;
+    let mask_pattern = if s.len() == MOBILE_LEN {
+        MOBILE_MASK
+    } else {
+        LANDLINE_MASK
+    };
+    Ok(mask(mask_pattern, &s))
+}
+
+/// The canonical form (digits only, DDD and subscriber) of a value that passes the shape and
+/// subscriber checks of [`format()`], without the DDD check (`phone.R11`).
+///
+/// # Errors
+///
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) for the same rules as [`format()`].
+pub fn parse(value: &str) -> Result<String, Error> {
+    shape_ok("phone.parse", value)
 }
 
 /// Remove a leading `+55` and the blanks after it (`phone.R9`). Any other value comes back trimmed
@@ -135,6 +191,7 @@ mod tests {
     use super::*;
 
     const FORMAT: &str = "phone.format";
+    const PARSE: &str = "phone.parse";
     const REMOVE: &str = "phone.removeInternationalDialingCode";
 
     #[test]
@@ -199,6 +256,75 @@ mod tests {
         assert_eq!(format("1133333"), r1);
         assert_eq!(format("+55 11 99999-9999"), r2);
         assert_eq!(format(&"1".repeat(257)), r1);
+    }
+
+    #[test]
+    fn landline_and_mobile_split_by_length() {
+        for v in ["1133333333", "(11) 3333-3333"] {
+            assert!(is_valid_landline(v) && !is_valid_mobile(v), "{v}");
+        }
+        for v in ["11999999999", "(11) 99999-9999"] {
+            assert!(is_valid_mobile(v) && !is_valid_landline(v), "{v}");
+        }
+        for v in [
+            "",
+            "1199999999",
+            "11 55555-5555",
+            "00 33333333",
+            "+5511999999999",
+        ] {
+            assert!(!is_valid_landline(v) && !is_valid_mobile(v), "{v}");
+        }
+    }
+
+    #[test]
+    fn service_numbers_are_ten_digits_in_the_cng_series() {
+        for v in [
+            "3001234567",
+            "303 123-4567",
+            "(500) 123-4567",
+            "8001234567",
+            "900 1234567",
+            "\n3001234567\n",
+        ] {
+            assert!(is_valid_service(v), "{v}");
+        }
+        for v in [
+            "",
+            "300123456",
+            "30012345678",
+            "03001234567",
+            "1001234567",
+            "3011234567",
+            "11 4444-4444",
+            "+3001234567",
+            "190",
+            "３００１２３４５６７",
+        ] {
+            assert!(!is_valid_service(v), "{v}");
+        }
+    }
+
+    #[test]
+    fn parse_returns_digits_without_the_ddd_check() {
+        assert_eq!(parse("11 4444-4444").unwrap(), "1144444444");
+        assert_eq!(parse("(11) 98888-8888").unwrap(), "11988888888");
+        assert_eq!(parse(" 11-4444-4444 ").unwrap(), "1144444444");
+        assert_eq!(parse("10 3333-3333").unwrap(), "1033333333");
+    }
+
+    #[test]
+    fn parse_names_the_failing_rule() {
+        assert_eq!(
+            parse("+55 11 99999-9999"),
+            Err(invalid_input(PARSE, "phone.R2"))
+        );
+        assert_eq!(parse("11 9999999"), Err(invalid_input(PARSE, "phone.R1")));
+        assert_eq!(
+            parse("11 55555-5555"),
+            Err(invalid_input(PARSE, "phone.R4"))
+        );
+        assert_eq!(parse("1199999999"), Err(invalid_input(PARSE, "phone.R5")));
     }
 
     #[test]

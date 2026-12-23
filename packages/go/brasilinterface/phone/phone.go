@@ -17,6 +17,7 @@ import (
 
 const (
 	fnFormat = "phone.format"
+	fnParse  = "phone.parse"
 	fnRemove = "phone.removeInternationalDialingCode"
 )
 
@@ -25,6 +26,9 @@ var shape = &norm.Shape{Rule: "phone.R1", Separators: "()- ", Alphabet: check.De
 
 // ddds are the 67 DDD codes in ascending order, so a draw by index is uniform.
 var ddds = slices.Sorted(maps.Keys(areaCodes))
+
+// services are the series of CNG service numbers (phone.R15).
+var services = []string{"300", "303", "500", "800", "900"}
 
 // GenerateOption configures Generate.
 type GenerateOption func(*generateOptions)
@@ -41,29 +45,43 @@ func WithFormatted(on bool) GenerateOption {
 // IsValid reports whether v is a valid phone number: a DDD from the table and a subscriber of the right shape
 // (phone.R1 to phone.R6, phone.R8). It never fails because of the value; a bad value gives false.
 func IsValid(v string) bool {
+	_, ok := digits(v)
+	return ok
+}
+
+// IsValidLandline reports whether v is a valid fixed number: IsValid with 10 digits (phone.R13).
+func IsValidLandline(v string) bool {
+	s, ok := digits(v)
+	return ok && len(s) == 10
+}
+
+// IsValidMobile reports whether v is a valid mobile number: IsValid with 11 digits (phone.R14).
+func IsValidMobile(v string) bool {
+	s, ok := digits(v)
+	return ok && len(s) == 11
+}
+
+// IsValidService reports whether v is a CNG service number: 10 digits after trim and separators, in series 300,
+// 303, 500, 800 or 900 (phone.R15). There is no DDD check, and a 3-digit utility code is not one (phone.R16).
+func IsValidService(v string) bool {
 	s, ok := norm.Canonical(v, shape)
-	if !ok {
-		return false
-	}
-	_, known := areaCodes[s[:2]]
-	return known && subscriberOK(s)
+	return ok && len(s) == 10 && slices.Contains(services, s[:3])
 }
 
 // Format returns DD NNNN-NNNN (fixed) or DD NNNNN-NNNN (mobile). It checks the shape and the subscriber rule,
 // not the DDD (phone.R10). It returns invalid_input otherwise.
 func Format(v string) (string, error) {
-	s, err := canonical(fnFormat, v)
+	s, err := shapeOK(fnFormat, v)
 	if err != nil {
 		return "", err
 	}
-	if !subscriberOK(s) {
-		rule := "phone.R5"
-		if len(s) == 11 {
-			rule = "phone.R4"
-		}
-		return "", norm.Fail(brasilinterface.KindInvalidInput, fnFormat, "", rule, "subscriber shape is wrong")
-	}
 	return mask(s), nil
+}
+
+// Parse returns the canonical form (digits only, DDD and subscriber) of a value that passes the shape and
+// subscriber checks of Format, without the DDD check (phone.R11). It returns invalid_input otherwise.
+func Parse(v string) (string, error) {
+	return shapeOK(fnParse, v)
 }
 
 // RemoveInternationalDialingCode removes a leading +55 and the blanks after it (phone.R9). Any other value comes
@@ -121,6 +139,34 @@ func canonical(fn, v string) (string, error) {
 		rule = "phone.R2"
 	}
 	return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", rule, "value has the wrong shape")
+}
+
+// shapeOK is the canonical form of v when it passes the shape and the subscriber rule, or invalid_input for fn
+// otherwise. It does not check the DDD (phone.R10).
+func shapeOK(fn, v string) (string, error) {
+	s, err := canonical(fn, v)
+	if err != nil {
+		return "", err
+	}
+	if !subscriberOK(s) {
+		rule := "phone.R5"
+		if len(s) == 11 {
+			rule = "phone.R4"
+		}
+		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", rule, "subscriber shape is wrong")
+	}
+	return s, nil
+}
+
+// digits is the canonical form of v when v is a valid phone number: a DDD from the table and a subscriber of the
+// right shape.
+func digits(v string) (string, bool) {
+	s, ok := norm.Canonical(v, shape)
+	if !ok {
+		return "", false
+	}
+	_, known := areaCodes[s[:2]]
+	return s, known && subscriberOK(s)
 }
 
 // subscriberOK is the subscriber rule: 9 digits starting 7, 8 or 9 (phone.R4), or 8 digits starting 2 to 6

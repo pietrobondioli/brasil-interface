@@ -78,10 +78,34 @@ public class CepEmailLicensePlateTests
     [Theory]
     [InlineData("ABC/1234", "licensePlate.R2")]
     [InlineData("abc/1234", "licensePlate.R2")]
+    [InlineData("AB\u00C7!D23", "licensePlate.R2")]
     [InlineData("ABC\u00C71234", "licensePlate.R3")]
     [InlineData("ABC123", "licensePlate.R1")]
     public void LicensePlateErrorsNameTheRuleTheValueBreaks(string value, string rule) =>
         Assert.Equal(rule, Thrown(() => LicensePlate.Format(value)).Rule);
+
+    [Fact]
+    public void LicensePlateParseReturnsTheCanonicalPlateWithoutMask()
+    {
+        Assert.Equal("ABC1D23", LicensePlate.Parse("abc-1d23"));
+        Assert.Equal("ABC1234", LicensePlate.Parse("ABC 1234"));
+        Assert.Equal("ABC1D23", LicensePlate.Parse(" ABC1D23 "));
+    }
+
+    [Theory]
+    [InlineData("AB\u00C7!D23", "licensePlate.R2")]
+    [InlineData("ABC/1234", "licensePlate.R2")]
+    [InlineData("ABC1\u00C723", "licensePlate.R3")]
+    [InlineData("ABC123", "licensePlate.R1")]
+    [InlineData("ABC1DE3", "licensePlate.R4")]
+    [InlineData("AB1C234", "licensePlate.R4")]
+    public void LicensePlateParseNamesTheRuleTheValueBreaks(string value, string rule)
+    {
+        BrasilInterfaceException e = Thrown(() => LicensePlate.Parse(value));
+        Assert.Equal(ErrorKind.InvalidInput, e.Kind);
+        Assert.Equal("licensePlate.parse", e.Function);
+        Assert.Equal(rule, e.Rule);
+    }
 
     [Theory]
     [InlineData("01310/100", "cep.R2")]

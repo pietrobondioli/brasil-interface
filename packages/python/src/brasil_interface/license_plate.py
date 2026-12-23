@@ -18,6 +18,7 @@ __all__ = [
     "generate",
     "get_format",
     "is_valid",
+    "parse",
 ]
 
 type PlateFormat = Literal["mercosul", "legacy"]
@@ -49,19 +50,15 @@ def _kind(s: str) -> PlateFormat:
 
 
 def _rule(value: object) -> str:
-    """Return the rule a bad value breaks: R2 mark, R3 non-ASCII, R1 length, else R4 or R5."""
+    """Return the rule a bad value breaks: R2 mark, R3 non-ASCII, R1 length, else R4."""
     if not isinstance(value, str) or len(value) > MAX_CODE_POINTS:
-        return _SHAPE.rule
+        return "licensePlate.R1"
     bare = [c for c in trim(value) if c not in _SHAPE.separators]
-    for c in bare:
-        if not c.isalnum():
-            return "licensePlate.R2"
-        if not c.isascii():
-            return "licensePlate.R3"
-    if len(bare) != _LENGTH:
-        return _SHAPE.rule
-    # Position 5 tells the formats apart: a digit there means the old format (R5).
-    return "licensePlate.R5" if bare[4].isdigit() else "licensePlate.R4"
+    if any(not c.isalnum() for c in bare):
+        return "licensePlate.R2"
+    if any(not c.isascii() for c in bare):
+        return "licensePlate.R3"
+    return "licensePlate.R4" if len(bare) == _LENGTH else "licensePlate.R1"
 
 
 def _canonical(fn: str, value: object) -> str:
@@ -92,6 +89,11 @@ def format(value: str) -> str:
     """Return `AAA-1111` for the old format and `AAA1A11` for Mercosul (licensePlate.R8)."""
     s = _canonical("licensePlate.format", value)
     return s if _kind(s) == "mercosul" else mask(_LEGACY_MASK, s)
+
+
+def parse(value: str) -> str:
+    """Return the canonical 7-character uppercase form of a valid plate, no mask (R14)."""
+    return _canonical("licensePlate.parse", value)
 
 
 def get_format(value: str) -> LicensePlateFormat:

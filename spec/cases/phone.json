@@ -170,6 +170,85 @@
    }
   },
   {
+   "id": "phone.format.cap-257-error",
+   "fn": "phone.format",
+   "args": [
+    "11 3333-3333                                                                                                                                                                                                                                                     "
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "phone.format.newline-edges-masked",
+   "fn": "phone.format",
+   "args": [
+    "\n11 3333-3333\n"
+   ],
+   "expect": {
+    "returns": "11 3333-3333"
+   },
+   "rules": [
+    "phone.R2",
+    "phone.R10"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R10"
+   }
+  },
+  {
+   "id": "phone.format.null-error",
+   "fn": "phone.format",
+   "args": [
+    null
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "phone.R1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "phone.format.order-plus-before-subscriber",
+   "fn": "phone.format",
+   "args": [
+    "+55 11 1333-3333"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R2",
+    "phone.R5"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R2"
+   }
+  },
+  {
    "id": "phone.generate.0001",
    "fn": "phone.generate",
    "args": [],
@@ -734,6 +813,1901 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "phone.isValid.edge-accent-false",
+   "fn": "phone.isValid",
+   "args": [
+    "11 3333-333é"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  },
+  {
+   "id": "phone.isValid.edge-cap-256-counted-before-trim",
+   "fn": "phone.isValid",
+   "args": [
+    "11 3333-3333                                                                                                                                                                                                                                                    "
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "phone.isValid.edge-cap-257-false",
+   "fn": "phone.isValid",
+   "args": [
+    "11 3333-3333                                                                                                                                                                                                                                                     "
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "phone.isValid.edge-fullwidth-digits-false",
+   "fn": "phone.isValid",
+   "args": [
+    "１１ ３３３３-３３３３"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  },
+  {
+   "id": "phone.isValid.edge-list-false",
+   "fn": "phone.isValid",
+   "args": [
+    [
+     "11 3333-3333"
+    ]
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "phone.isValid.edge-nbsp-edges-trimmed",
+   "fn": "phone.isValid",
+   "args": [
+    " 11 3333-3333 "
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "phone.isValid.edge-nbsp-inside-false",
+   "fn": "phone.isValid",
+   "args": [
+    "11 3333-3333"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "phone.R2"
+   }
+  },
+  {
+   "id": "phone.isValid.edge-newline-edges-trimmed",
+   "fn": "phone.isValid",
+   "args": [
+    "\n11 3333-3333\n"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "phone.isValid.edge-newline-inside-false",
+   "fn": "phone.isValid",
+   "args": [
+    "11\n3333-3333"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "phone.R2"
+   }
+  },
+  {
+   "id": "phone.isValid.edge-null-false",
+   "fn": "phone.isValid",
+   "args": [
+    null
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "phone.isValid.edge-number-false",
+   "fn": "phone.isValid",
+   "args": [
+    12
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "phone.isValid.edge-plus-false",
+   "fn": "phone.isValid",
+   "args": [
+    "+55 11 3333-3333"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R2"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R2"
+   }
+  },
+  {
+   "id": "phone.isValid.edge-trunk-zero-false",
+   "fn": "phone.isValid",
+   "args": [
+    "011 3333-3333"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R1"
+   }
+  },
+  {
+   "id": "phone.isValid.not-in-table-fixed-false",
+   "fn": "phone.isValid",
+   "args": [
+    "10 3333-3333"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R3"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R3"
+   }
+  },
+  {
+   "id": "phone.isValid.not-in-table-mobile-false",
+   "fn": "phone.isValid",
+   "args": [
+    "10 99999-9999"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R3"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R3"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.accent-false",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "11 3333-333é"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.cap-256-counted-before-trim",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "11 3333-3333                                                                                                                                                                                                                                                    "
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.cap-257-false",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "11 3333-3333                                                                                                                                                                                                                                                     "
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.fixed-canonical-true",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "1133333333"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R13"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R13"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.fixed-first-digit-1-false",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "11 1333-3333"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R5"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R5"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.fixed-first-digit-2-true",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "11 2222-2222"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R5"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R5"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.fixed-first-digit-6-true",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "11 6666-6666"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R5"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R5"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.fixed-first-digit-7-false",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "11 7333-3333"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R5"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R5"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.fixed-parentheses-true",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "(11) 3333-3333"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R2",
+    "phone.R13"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R13"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.fixed-spaced-true",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "11 3333-3333"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R1",
+    "phone.R3",
+    "phone.R5"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R13"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.fullwidth-digits-false",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "１１ ３３３３-３３３３"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.mobile-canonical-is-false",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "11999999999"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R13"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R13"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.mobile-is-false",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "11 99999-9999"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R13"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R13"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.nbsp-inside-false",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "11 3333-3333"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R2"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R2"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.newline-edges-true",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "\n11 3333-3333\n"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.newline-inside-false",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "11\n3333-3333"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R2"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R2"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.nine-digits-false",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "11 333-3333"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R1"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.not-in-table-false",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "10 3333-3333"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R3"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R3"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.null-false",
+   "fn": "phone.isValidLandline",
+   "args": [
+    null
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "phone.isValidLandline.number-false",
+   "fn": "phone.isValidLandline",
+   "args": [
+    12
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "phone.isValidLandline.plus-false",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "+55 11 3333-3333"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R2"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R2"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.short-false",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "11 333-333"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R1"
+   }
+  },
+  {
+   "id": "phone.isValidLandline.trunk-zero-false",
+   "fn": "phone.isValidLandline",
+   "args": [
+    "011 3333-3333"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R1"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.accent-false",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "11 99999-999é"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.cap-256-counted-before-trim",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "11 99999-9999                                                                                                                                                                                                                                                   "
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.cap-257-false",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "11 99999-9999                                                                                                                                                                                                                                                    "
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.fixed-is-false",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "11 3333-3333"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R14"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R14"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.fixed-subscriber-9-false",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "11 9999-9999"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R14"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R14"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.fullwidth-digits-false",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "１１ ９９９９９-９９９９"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.mobile-canonical-true",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "11999999999"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R14"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R14"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.mobile-first-digit-1-false",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "11 19999-9999"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R4"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R4"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.mobile-first-digit-6-false",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "11 66666-6666"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R4"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R4"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.mobile-first-digit-7-true",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "11 77777-7777"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R4"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R4"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.mobile-first-digit-8-true",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "11 88888-8888"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R4"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R4"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.mobile-pa-ddd-true",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "91 99999-9999"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R3"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R14"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.mobile-parentheses-true",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "(11) 99999-9999"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R2",
+    "phone.R14"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R14"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.mobile-rs-ddd-true",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "55 99999-9999"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R3"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R14"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.mobile-spaced-true",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "11 99999-9999"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R1",
+    "phone.R3",
+    "phone.R4"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R14"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.nbsp-inside-false",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "11 99999-9999"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R2"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R2"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.newline-edges-true",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "\n11 99999-9999\n"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.newline-inside-false",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "11\n99999-9999"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R2"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R2"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.not-in-table-false",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "10 99999-9999"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R3"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R3"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.null-false",
+   "fn": "phone.isValidMobile",
+   "args": [
+    null
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "phone.isValidMobile.number-false",
+   "fn": "phone.isValidMobile",
+   "args": [
+    12
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "phone.isValidMobile.plus-false",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "+55 11 99999-9999"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R2"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R2"
+   }
+  },
+  {
+   "id": "phone.isValidMobile.too-long-false",
+   "fn": "phone.isValidMobile",
+   "args": [
+    "1199999999999"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R1"
+   }
+  },
+  {
+   "id": "phone.isValidService.accent-false",
+   "fn": "phone.isValidService",
+   "args": [
+    "300123456é"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  },
+  {
+   "id": "phone.isValidService.cap-256-counted-before-trim",
+   "fn": "phone.isValidService",
+   "args": [
+    "3001234567                                                                                                                                                                                                                                                      "
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "phone.isValidService.cap-257-false",
+   "fn": "phone.isValidService",
+   "args": [
+    "3001234567                                                                                                                                                                                                                                                       "
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "phone.isValidService.cng-300-true",
+   "fn": "phone.isValidService",
+   "args": [
+    "3001234567"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R15",
+    "phone.R7"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R15"
+   }
+  },
+  {
+   "id": "phone.isValidService.cng-303-true",
+   "fn": "phone.isValidService",
+   "args": [
+    "3031234567"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R15"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R15"
+   }
+  },
+  {
+   "id": "phone.isValidService.cng-500-true",
+   "fn": "phone.isValidService",
+   "args": [
+    "5001234567"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R15"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R15"
+   }
+  },
+  {
+   "id": "phone.isValidService.cng-800-true",
+   "fn": "phone.isValidService",
+   "args": [
+    "8001234567"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R15"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R15"
+   }
+  },
+  {
+   "id": "phone.isValidService.cng-900-true",
+   "fn": "phone.isValidService",
+   "args": [
+    "9001234567"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R15"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R15"
+   }
+  },
+  {
+   "id": "phone.isValidService.cng-no-ddd-check-true",
+   "fn": "phone.isValidService",
+   "args": [
+    "3001234567"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R15"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R15"
+   }
+  },
+  {
+   "id": "phone.isValidService.cng-parentheses-true",
+   "fn": "phone.isValidService",
+   "args": [
+    "(300) 123-4567"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R2",
+    "phone.R15"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R15"
+   }
+  },
+  {
+   "id": "phone.isValidService.cng-spaced-true",
+   "fn": "phone.isValidService",
+   "args": [
+    "300 123-4567"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R2",
+    "phone.R15"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R15"
+   }
+  },
+  {
+   "id": "phone.isValidService.eleven-digits-false",
+   "fn": "phone.isValidService",
+   "args": [
+    "30012345678"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R15"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R15"
+   }
+  },
+  {
+   "id": "phone.isValidService.fixed-number-false",
+   "fn": "phone.isValidService",
+   "args": [
+    "11 3333-3333"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R15"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R15"
+   }
+  },
+  {
+   "id": "phone.isValidService.fullwidth-digits-false",
+   "fn": "phone.isValidService",
+   "args": [
+    "３００１２３４５６７"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R15"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  },
+  {
+   "id": "phone.isValidService.leading-zero-11-false",
+   "fn": "phone.isValidService",
+   "args": [
+    "03001234567"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R15"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R15"
+   }
+  },
+  {
+   "id": "phone.isValidService.newline-edges-true",
+   "fn": "phone.isValidService",
+   "args": [
+    "\n3001234567\n"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "phone.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "phone.isValidService.newline-inside-false",
+   "fn": "phone.isValidService",
+   "args": [
+    "300\n1234567"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R2"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R2"
+   }
+  },
+  {
+   "id": "phone.isValidService.nine-digits-false",
+   "fn": "phone.isValidService",
+   "args": [
+    "300123456"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R15"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R15"
+   }
+  },
+  {
+   "id": "phone.isValidService.null-false",
+   "fn": "phone.isValidService",
+   "args": [
+    null
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "phone.isValidService.number-false",
+   "fn": "phone.isValidService",
+   "args": [
+    3001234567
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "phone.isValidService.plus-false",
+   "fn": "phone.isValidService",
+   "args": [
+    "+3001234567"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R2"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R2"
+   }
+  },
+  {
+   "id": "phone.isValidService.series-100-false",
+   "fn": "phone.isValidService",
+   "args": [
+    "1001234567"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R15"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R15"
+   }
+  },
+  {
+   "id": "phone.isValidService.series-301-false",
+   "fn": "phone.isValidService",
+   "args": [
+    "3011234567"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R15"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R15"
+   }
+  },
+  {
+   "id": "phone.isValidService.series-400-false",
+   "fn": "phone.isValidService",
+   "args": [
+    "4001234567"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R15"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R15"
+   }
+  },
+  {
+   "id": "phone.isValidService.sup-3-digits-false",
+   "fn": "phone.isValidService",
+   "args": [
+    "190"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "phone.R16",
+    "phone.R7"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R16"
+   }
+  },
+  {
+   "id": "phone.parse.accent-error",
+   "fn": "phone.parse",
+   "args": [
+    "11 3333-333é"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  },
+  {
+   "id": "phone.parse.blank-error",
+   "fn": "phone.parse",
+   "args": [
+    "   "
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "phone.R1"
+   }
+  },
+  {
+   "id": "phone.parse.cap-256-counted-before-trim",
+   "fn": "phone.parse",
+   "args": [
+    "11 3333-3333                                                                                                                                                                                                                                                    "
+   ],
+   "expect": {
+    "returns": "1133333333"
+   },
+   "rules": [
+    "phone.R11"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "phone.parse.cap-257-error",
+   "fn": "phone.parse",
+   "args": [
+    "11 3333-3333                                                                                                                                                                                                                                                     "
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "phone.parse.empty-error",
+   "fn": "phone.parse",
+   "args": [
+    ""
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "phone.R1"
+   }
+  },
+  {
+   "id": "phone.parse.fixed-first-digit-1-error",
+   "fn": "phone.parse",
+   "args": [
+    "11 1333-3333"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R5"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R5"
+   }
+  },
+  {
+   "id": "phone.parse.fixed-nine-subscriber-error",
+   "fn": "phone.parse",
+   "args": [
+    "1199999999"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R5"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R5"
+   }
+  },
+  {
+   "id": "phone.parse.fixed-spaced",
+   "fn": "phone.parse",
+   "args": [
+    "11 3333-3333"
+   ],
+   "expect": {
+    "returns": "1133333333"
+   },
+   "rules": [
+    "phone.R11"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R11"
+   }
+  },
+  {
+   "id": "phone.parse.fullwidth-digits-error",
+   "fn": "phone.parse",
+   "args": [
+    "１１ ９９９９９-９９９９"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  },
+  {
+   "id": "phone.parse.hyphen-blocks",
+   "fn": "phone.parse",
+   "args": [
+    "11-3333-3333"
+   ],
+   "expect": {
+    "returns": "1133333333"
+   },
+   "rules": [
+    "phone.R11"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R11"
+   }
+  },
+  {
+   "id": "phone.parse.mobile-first-digit-6-error",
+   "fn": "phone.parse",
+   "args": [
+    "11 66666-6666"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R4"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R4"
+   }
+  },
+  {
+   "id": "phone.parse.mobile-parentheses",
+   "fn": "phone.parse",
+   "args": [
+    "(11) 99999-9999"
+   ],
+   "expect": {
+    "returns": "11999999999"
+   },
+   "rules": [
+    "phone.R11"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R11"
+   }
+  },
+  {
+   "id": "phone.parse.nbsp-edges",
+   "fn": "phone.parse",
+   "args": [
+    " 11 3333-3333 "
+   ],
+   "expect": {
+    "returns": "1133333333"
+   },
+   "rules": [
+    "phone.R11"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "phone.parse.newline-edges",
+   "fn": "phone.parse",
+   "args": [
+    "\n11 99999-9999\n"
+   ],
+   "expect": {
+    "returns": "11999999999"
+   },
+   "rules": [
+    "phone.R11"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "phone.parse.newline-inside-error",
+   "fn": "phone.parse",
+   "args": [
+    "11\n99999-9999"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R1"
+   }
+  },
+  {
+   "id": "phone.parse.not-in-table-not-checked",
+   "fn": "phone.parse",
+   "args": [
+    "10 3333-3333"
+   ],
+   "expect": {
+    "returns": "1033333333"
+   },
+   "rules": [
+    "phone.R11",
+    "phone.R3"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R11"
+   }
+  },
+  {
+   "id": "phone.parse.null-error",
+   "fn": "phone.parse",
+   "args": [
+    null
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "phone.R1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "phone.parse.number-error",
+   "fn": "phone.parse",
+   "args": [
+    12
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "phone.R1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "phone.parse.order-length-before-subscriber",
+   "fn": "phone.parse",
+   "args": [
+    "11 9999999"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R1",
+    "phone.R4"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R1"
+   }
+  },
+  {
+   "id": "phone.parse.order-plus-before-subscriber",
+   "fn": "phone.parse",
+   "args": [
+    "+55 11 1333-3333"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R2",
+    "phone.R5"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R2"
+   }
+  },
+  {
+   "id": "phone.parse.plus-error",
+   "fn": "phone.parse",
+   "args": [
+    "+55 11 99999-9999"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "phone.R2"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "phone.R2"
    }
   },
   {

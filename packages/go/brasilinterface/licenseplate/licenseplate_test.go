@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"errors"
 	"regexp"
+	"strings"
 	"testing"
 
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
@@ -24,14 +25,14 @@ const (
 )
 
 // wantError checks that err is a library error of kind, raised by fn with rule (C-ERR-3). It never compares messages.
-func wantError(t *testing.T, err error, kind brasilinterface.Kind, fn, rule string) {
+func wantError(t *testing.T, err error, fn, rule string) {
 	t.Helper()
 	var e *brasilinterface.Error
 	if !errors.As(err, &e) {
 		t.Fatalf("err = %v, want a library error", err)
 	}
-	if e.Kind != kind || e.Function != fn || e.Rule != rule {
-		t.Fatalf("error = {%s %s %s}, want {%s %s %s}", e.Kind, e.Function, e.Rule, kind, fn, rule)
+	if e.Kind != brasilinterface.KindInvalidInput || e.Function != fn || e.Rule != rule {
+		t.Fatalf("error = {%s %s %s}, want {invalid_input %s %s}", e.Kind, e.Function, e.Rule, fn, rule)
 	}
 }
 
@@ -67,13 +68,13 @@ func TestFormat(t *testing.T) {
 	for _, c := range []struct{ in, rule string }{
 		{"", ruleLength},
 		{short, ruleLength},
-		{"ABC/1234", "licensePlate.R2"},
+		{"ABC#1234", "licensePlate.R2"},
 		{"ABC1D2é", "licensePlate.R3"},
 		{badLayout, ruleLayout},
 		{"AB1C234", ruleLayout},
 	} {
 		_, err := licenseplate.Format(c.in)
-		wantError(t, err, brasilinterface.KindInvalidInput, "licensePlate.format", c.rule)
+		wantError(t, err, "licensePlate.format", c.rule)
 	}
 }
 
@@ -96,7 +97,7 @@ func TestGetFormat(t *testing.T) {
 		{badLayout, ruleLayout},
 	} {
 		_, err := licenseplate.GetFormat(c.in)
-		wantError(t, err, brasilinterface.KindInvalidInput, "licensePlate.getFormat", c.rule)
+		wantError(t, err, "licensePlate.getFormat", c.rule)
 	}
 }
 
@@ -121,7 +122,7 @@ func TestConvertToMercosul(t *testing.T) {
 		{badLayout, ruleLayout},
 	} {
 		_, err := licenseplate.ConvertToMercosul(c.in)
-		wantError(t, err, brasilinterface.KindInvalidInput, "licensePlate.convertToMercosul", c.rule)
+		wantError(t, err, "licensePlate.convertToMercosul", c.rule)
 	}
 }
 
@@ -177,5 +178,36 @@ func TestGenerateScripted(t *testing.T) {
 	zero := licenseplate.WithPlateFormat(licenseplate.PlateFormat{})
 	if got := licenseplate.GenerateFrom(bytes.NewReader(script), zero); got != scripted {
 		t.Fatalf("GenerateFrom zero format = %q, want the Mercosul default %s", got, scripted)
+	}
+}
+
+func TestParse(t *testing.T) {
+	t.Parallel()
+	for in, want := range map[string]string{
+		mercosul:      mercosul,
+		lowerMercosul: mercosul,
+		legacyHyphen:  legacyPlain,
+	} {
+		got, err := licenseplate.Parse(in)
+		if err != nil || got != want {
+			t.Errorf("Parse(%q) = %q, %v; want %q", in, got, err, want)
+		}
+	}
+}
+
+func TestParseNamesTheRule(t *testing.T) {
+	t.Parallel()
+	for _, c := range []struct{ in, rule string }{
+		{short, ruleLength},
+		{"ABC12345", ruleLength},
+		{"ABÇ!D23", "licensePlate.R2"},
+		{"abc 12", ruleLength},
+		{strings.Repeat("A", 257), ruleLength},
+		{"ABC123é", "licensePlate.R3"},
+		{badLayout, ruleLayout},
+		{"1BC1D23", ruleLayout},
+	} {
+		_, err := licenseplate.Parse(c.in)
+		wantError(t, err, "licensePlate.parse", c.rule)
 	}
 }

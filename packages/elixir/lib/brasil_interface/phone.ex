@@ -22,11 +22,27 @@ defmodule BrasilInterface.Phone do
 
   @doc "Whether `value` is a valid phone number (phone.R1 to phone.R6, phone.R8). A bad value is `false`."
   @spec valid?(String.t()) :: boolean()
-  def valid?(value) do
-    case canonical("phone.isValid", value) do
-      {:ok, s} -> Map.has_key?(Data.phone_area_codes(), ddd(s)) and subscriber_ok?(s)
-      {:error, _error} -> false
-    end
+  def valid?(value), do: match?({:ok, _s}, digits(value))
+
+  @doc "Whether `value` is a valid fixed number: `valid?/1` with 10 digits (phone.R13)."
+  @spec valid_landline?(String.t()) :: boolean()
+  def valid_landline?(value), do: match?({:ok, <<_ten::binary-size(10)>>}, digits(value))
+
+  @doc "Whether `value` is a valid mobile number: `valid?/1` with 11 digits (phone.R14)."
+  @spec valid_mobile?(String.t()) :: boolean()
+  def valid_mobile?(value), do: match?({:ok, <<_eleven::binary-size(11)>>}, digits(value))
+
+  @doc """
+  Whether `value` is a CNG service number: 10 digits after trim and separators, in series 300, 303, 500, 800 or 900
+  (phone.R15). No DDD check, and a 3-digit utility code is not one (phone.R16).
+  """
+  @spec valid_service?(String.t()) :: boolean()
+  def valid_service?(value) do
+    match?(
+      {:ok, <<series::binary-size(3), _seven::binary-size(7)>>}
+      when series in ~w(300 303 500 800 900),
+      canonical("phone.isValidService", value)
+    )
   end
 
   @doc """
@@ -37,6 +53,17 @@ defmodule BrasilInterface.Phone do
     with {:ok, s} <- canonical("phone.format", value),
          :ok <- subscriber(s, "phone.format"),
          do: {:ok, mask(s)}
+  end
+
+  @doc """
+  The canonical form (digits only, DDD and subscriber) of a value that passes the shape and subscriber checks of
+  `format/1`, without the DDD check (phone.R11).
+  """
+  @spec parse(String.t()) :: {:ok, String.t()} | {:error, Error.t()}
+  def parse(value) do
+    with {:ok, s} <- canonical("phone.parse", value),
+         :ok <- subscriber(s, "phone.parse"),
+         do: {:ok, s}
   end
 
   @doc "Like `format/1`, raising on error."
@@ -80,6 +107,14 @@ defmodule BrasilInterface.Phone do
 
     s = ddd <> "9" <> Digits.random(8, Digits.digits())
     if formatted, do: mask(s), else: s
+  end
+
+  # The canonical form of a valid number: a DDD from the table and a subscriber of the right shape.
+  defp digits(value) do
+    with {:ok, s} <- canonical("phone.isValid", value),
+         true <- Map.has_key?(Data.phone_area_codes(), ddd(s)) and subscriber_ok?(s) do
+      {:ok, s}
+    end
   end
 
   # The canonical form (C-NORM-6). A `+` is never a separator, so a value with one fails here, and

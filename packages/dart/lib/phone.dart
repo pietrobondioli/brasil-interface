@@ -23,6 +23,7 @@ final Shape _shape = Shape(
 
 final RegExp _mobileStart = RegExp('^[789]');
 final RegExp _fixedStart = RegExp('^[2-6]');
+final RegExp _service = RegExp(r'^(?:300|303|500|800|900)[0-9]{7}$');
 final List<String> _ddds = phoneAreaCodes.keys.toList();
 
 /// The subscriber rule (R4, R5): 9 digits starting 7-9, or 8 digits starting
@@ -59,21 +60,40 @@ BrasilInterfaceException _noNumber(String why) => BrasilInterfaceException(
   rule: 'phone.R9',
 );
 
+/// The canonical form of [value] if its DDD is in the table and its subscriber
+/// is valid, or null.
+String? _validDigits(String value) {
+  final s = canonical(value, _shape);
+  return s != null &&
+          phoneAreaCodes.containsKey(s.substring(0, 2)) &&
+          _subscriberOk(s)
+      ? s
+      : null;
+}
+
 /// Whether [value] is a valid phone number: a DDD from the table and a
 /// subscriber number of the right shape (R1-R6, R8). Never throws for a bad
 /// value.
-bool isValid(String value) {
+bool isValid(String value) => _validDigits(value) != null;
+
+/// Whether [value] is a valid fixed (landline) number: [isValid] with 10
+/// digits (R13).
+bool isValidLandline(String value) => _validDigits(value)?.length == 10;
+
+/// Whether [value] is a valid mobile number: [isValid] with 11 digits (R14).
+bool isValidMobile(String value) => _validDigits(value)?.length == 11;
+
+/// Whether [value] is a CNG service number: 10 digits after trim and
+/// separators, in series 300, 303, 500, 800 or 900 (R15). No DDD check, and a
+/// 3-digit utility code is not accepted (R16). Never throws for a bad value.
+bool isValidService(String value) {
   final s = canonical(value, _shape);
-  return s != null &&
-      phoneAreaCodes.containsKey(s.substring(0, 2)) &&
-      _subscriberOk(s);
+  return s != null && _service.hasMatch(s);
 }
 
-/// Formats as `DD NNNN-NNNN` (fixed) or `DD NNNNN-NNNN` (mobile). Checks the
-/// shape and the subscriber rule only, not the DDD (R10). Throws
-/// [BrasilInterfaceException] (`invalid_input`) otherwise.
-String format(String value) {
-  const fn = 'phone.format';
+/// The canonical form after the shape (R1, R2) and subscriber (R4, R5) checks,
+/// with no DDD check.
+String _checked(String fn, String value) {
   final s = _shapeOrThrow(fn, value);
   if (!_subscriberOk(s)) {
     throw BrasilInterfaceException(
@@ -83,8 +103,18 @@ String format(String value) {
       rule: s.length == 11 ? 'phone.R4' : 'phone.R5',
     );
   }
-  return _display(s);
+  return s;
 }
+
+/// Formats as `DD NNNN-NNNN` (fixed) or `DD NNNNN-NNNN` (mobile). Checks the
+/// shape and the subscriber rule only, not the DDD (R10). Throws
+/// [BrasilInterfaceException] (`invalid_input`) otherwise.
+String format(String value) => _display(_checked('phone.format', value));
+
+/// The canonical form (digits only, DDD and subscriber) of a value that passes
+/// the checks of [format], without the DDD check (R11). Throws
+/// [BrasilInterfaceException] (`invalid_input`) otherwise.
+String parse(String value) => _checked('phone.parse', value);
 
 /// Removes a leading `+55` and the blanks after it (R9). Any other value comes
 /// back trimmed and unchanged. Throws [BrasilInterfaceException]

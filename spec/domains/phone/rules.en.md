@@ -1,6 +1,6 @@
 # Phone (`phone`)
 
-> Catalog (generated, do not edit): family `contact` · `phone.format` (consensus, cited), `phone.generate` (consensus, cited), `phone.isValid` (consensus, cited), `phone.isValidLandline` (consensus, cited, no contract yet), `phone.isValidMobile` (consensus, cited, no contract yet), `phone.isValidService` (consensus, unconfirmed, no contract yet), `phone.parse` (consensus, cited, no contract yet), `phone.removeInternationalDialingCode` (consensus, cited)
+> Catalog (generated, do not edit): family `contact` · `phone.format` (consensus, cited), `phone.generate` (consensus, cited), `phone.isValid` (consensus, cited), `phone.isValidLandline` (consensus, cited), `phone.isValidMobile` (consensus, cited), `phone.isValidService` (consensus, unconfirmed), `phone.parse` (consensus, cited), `phone.removeInternationalDialingCode` (consensus, cited)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 

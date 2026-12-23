@@ -7,6 +7,10 @@ const Map<String, List<String>> phoneDeclared = {
   'phone.format': [],
   'phone.generate': ['formatted'],
   'phone.isValid': [],
+  'phone.isValidLandline': [],
+  'phone.isValidMobile': [],
+  'phone.isValidService': [],
+  'phone.parse': [],
   'phone.removeInternationalDialingCode': [],
 };
 
@@ -27,5 +31,21 @@ final Map<String, Entry> phoneEntries = {
   'phone.removeInternationalDialingCode': (a, o) {
     final arg0 = a[0]! as String;
     return phone.removeInternationalDialingCode(arg0);
+  },
+  'phone.isValidLandline': (a, o) {
+    final arg0 = a[0]! as String;
+    return phone.isValidLandline(arg0);
+  },
+  'phone.isValidMobile': (a, o) {
+    final arg0 = a[0]! as String;
+    return phone.isValidMobile(arg0);
+  },
+  'phone.isValidService': (a, o) {
+    final arg0 = a[0]! as String;
+    return phone.isValidService(arg0);
+  },
+  'phone.parse': (a, o) {
+    final arg0 = a[0]! as String;
+    return phone.parse(arg0);
   },
 };

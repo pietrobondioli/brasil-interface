@@ -16,24 +16,27 @@ public static class Phone
     }
 
     /// <summary>True when the value is a phone number: a DDD from the table and a subscriber of the right shape (R1-R6).</summary>
-    public static bool IsValid(string? value) =>
-        Normalise.Canonical(value, ShapeOf) is { } s && Data.PhoneAreaCodes.ContainsKey(s[..2]) && SubscriberOk(s);
+    public static bool IsValid(string? value) => ValidDigits(value) is not null;
+
+    /// <summary>True when the value is a valid fixed number: IsValid with 10 digits (R13).</summary>
+    public static bool IsValidLandline(string? value) => ValidDigits(value) is { Length: 10 };
+
+    /// <summary>True when the value is a valid mobile number: IsValid with 11 digits (R14).</summary>
+    public static bool IsValidMobile(string? value) => ValidDigits(value) is { Length: 11 };
+
+    /// <summary>True when the value is a CNG service number: 10 digits after trim and separators, series 300, 303, 500, 800 or 900 (R15). No DDD check (R16).</summary>
+    public static bool IsValidService(string? value) =>
+        Normalise.Canonical(value, ShapeOf) is { Length: 10 } s && s[..3] is "300" or "303" or "500" or "800" or "900";
 
     /// <summary>The number as DD NNNN-NNNN (fixed) or DD NNNNN-NNNN (mobile); checks the shape and the subscriber, not the DDD (R10).</summary>
     public static string Format(string? value)
     {
-        string s = Shaped("phone.format", value);
-        if (!SubscriberOk(s))
-        {
-            throw new BrasilInterfaceException(
-                ErrorKind.InvalidInput,
-                "phone.format",
-                s.Length == 11 ? "phone.R4" : "phone.R5",
-                "phone.format: subscriber shape is wrong");
-        }
-
+        string s = ShapeOk("phone.format", value);
         return Digits.Mask(s.Length == 10 ? FixedMask : MobileMask, s);
     }
+
+    /// <summary>The canonical form (digits only, DDD and subscriber) of a value that passes the shape and subscriber checks of Format, without the DDD check (R11).</summary>
+    public static string Parse(string? value) => ShapeOk("phone.parse", value);
 
     /// <summary>Removes a leading +55 and the blanks after it (R9). Any other value comes back trimmed and unchanged.</summary>
     public static string RemoveInternationalDialingCode(string? value)
@@ -67,6 +70,26 @@ public static class Phone
     /// <summary>The subscriber rule of the canonical form: 9 digits starting 7-9 (R4), or 8 digits starting 2-6 (R5).</summary>
     private static bool SubscriberOk(string s) =>
         s.Length == 11 ? s[2] is '7' or '8' or '9' : s[2] is >= '2' and <= '6';
+
+    /// <summary>The canonical form of a valid number (a DDD from the table and a subscriber of the right shape), or null.</summary>
+    private static string? ValidDigits(string? value) =>
+        Normalise.Canonical(value, ShapeOf) is { } s && Data.PhoneAreaCodes.ContainsKey(s[..2]) && SubscriberOk(s) ? s : null;
+
+    /// <summary>The canonical form of a value that passes the shape and the subscriber rule (R4, R5). Throws invalid_input otherwise.</summary>
+    private static string ShapeOk(string function, string? value)
+    {
+        string s = Shaped(function, value);
+        if (!SubscriberOk(s))
+        {
+            throw new BrasilInterfaceException(
+                ErrorKind.InvalidInput,
+                function,
+                s.Length == 11 ? "phone.R4" : "phone.R5",
+                $"{function}: subscriber shape is wrong");
+        }
+
+        return s;
+    }
 
     /// <summary>The canonical form, or invalid_input naming R2 for a plus sign and R1 for any other shape error.</summary>
     private static string Shaped(string function, string? value) =>

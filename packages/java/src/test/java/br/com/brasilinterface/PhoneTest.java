@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
 import java.util.function.Function;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
@@ -133,6 +134,66 @@ class PhoneTest {
   void nullOptionsMeanTheDefaults() {
     Function<Phone.GenerateOptions, String> generate = Phone::generate;
     assertTrue(MOBILE_PLAIN.matcher(generate.apply(null)).matches());
+  }
+
+  @Test
+  void landlineAndMobileSplitByLength() {
+    assertTrue(Phone.isValidLandline("1133333333"));
+    assertTrue(Phone.isValidLandline("(11) 3333-3333"));
+    assertFalse(Phone.isValidMobile("1133333333"));
+    assertTrue(Phone.isValidMobile("11999999999"));
+    assertTrue(Phone.isValidMobile("(11) 99999-9999"));
+    assertFalse(Phone.isValidLandline("11999999999"));
+    for (String v : List.of("1199999999", "11 55555-5555", "00 33333333", "+5511999999999")) {
+      assertFalse(Phone.isValidLandline(v), v);
+      assertFalse(Phone.isValidMobile(v), v);
+    }
+    assertFalse(Phone.isValidLandline(null));
+    assertFalse(Phone.isValidMobile(null));
+  }
+
+  @Test
+  void serviceNumbersAreTenDigitsInTheCngSeries() {
+    for (String v :
+        List.of(
+            "3001234567",
+            "303 123-4567",
+            "(500) 123-4567",
+            "8001234567",
+            "900 1234567",
+            "\n3001234567\n")) {
+      assertTrue(Phone.isValidService(v), v);
+    }
+    for (String v :
+        List.of(
+            "",
+            "300123456",
+            "30012345678",
+            "03001234567",
+            "1001234567",
+            "3011234567",
+            "11 4444-4444",
+            "+3001234567",
+            "190")) {
+      assertFalse(Phone.isValidService(v), v);
+    }
+    assertFalse(Phone.isValidService(null));
+  }
+
+  @Test
+  void parseReturnsDigitsWithoutTheDddCheck() {
+    assertEquals("1144444444", Phone.parse("11 4444-4444"));
+    assertEquals("11988888888", Phone.parse("(11) 98888-8888"));
+    assertEquals("1144444444", Phone.parse(" 11-4444-4444 "));
+    assertEquals("1033333333", Phone.parse("10 3333-3333"));
+  }
+
+  @Test
+  void parseNamesEachFailingRule() {
+    assertRule(() -> Phone.parse("+55 11 99999-9999"), "phone.parse", "phone.R2");
+    assertRule(() -> Phone.parse("11 9999999"), "phone.parse", "phone.R1");
+    assertRule(() -> Phone.parse("11 55555-5555"), "phone.parse", "phone.R4");
+    assertRule(() -> Phone.parse("1199999999"), "phone.parse", "phone.R5");
   }
 
   private static void assertRule(Runnable call, String fn, String rule) {

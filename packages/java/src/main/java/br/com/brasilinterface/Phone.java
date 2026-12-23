@@ -1,6 +1,7 @@
 package br.com.brasilinterface;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.regex.Pattern;
 import org.jspecify.annotations.Nullable;
 
@@ -14,6 +15,9 @@ public final class Phone {
   private static final String MOBILE_FIRST = "789";
   private static final String FIXED_FIRST = "23456";
   private static final List<String> DDDS = List.copyOf(Data.PHONE_AREA_CODES.keySet());
+
+  /** The series of CNG service numbers (phone.R15). */
+  private static final List<String> SERVICE_SERIES = List.of("300", "303", "500", "800", "900");
 
   private Phone() {}
 
@@ -54,7 +58,27 @@ public final class Phone {
    * right shape (phone.R1 to phone.R6, R8). Never throws for a bad value.
    */
   public static boolean isValid(@Nullable String value) {
-    return Normalise.canonical(value, SHAPE).filter(Phone::valid).isPresent();
+    return validDigits(value).isPresent();
+  }
+
+  /** Whether the value is a valid fixed number: {@code isValid} with 10 digits (phone.R13). */
+  public static boolean isValidLandline(@Nullable String value) {
+    return validDigits(value).filter(s -> s.length() == 10).isPresent();
+  }
+
+  /** Whether the value is a valid mobile number: {@code isValid} with 11 digits (phone.R14). */
+  public static boolean isValidMobile(@Nullable String value) {
+    return validDigits(value).filter(s -> s.length() == 11).isPresent();
+  }
+
+  /**
+   * Whether the value is a CNG service number: 10 digits after trim and separators, in series 300,
+   * 303, 500, 800 or 900 (phone.R15). No DDD check; a 3-digit utility code is not one (phone.R16).
+   */
+  public static boolean isValidService(@Nullable String value) {
+    return Normalise.canonical(value, SHAPE)
+        .filter(s -> s.length() == 10 && SERVICE_SERIES.contains(s.substring(0, 3)))
+        .isPresent();
   }
 
   /**
@@ -62,13 +86,16 @@ public final class Phone {
    * the subscriber rule only, not the DDD (phone.R10).
    */
   public static String format(@Nullable String value) {
-    String s = requireShape("phone.format", value);
-    if (!subscriberOk(s)) {
-      String rule = s.length() == 11 ? "phone.R4" : "phone.R5";
-      throw new BrasilInterfaceException(
-          ErrorKind.INVALID_INPUT, "phone.format", rule, "phone.format: subscriber shape is wrong");
-    }
+    String s = shapeOk("phone.format", value);
     return Digits.mask(s.length() == 10 ? FIXED_MASK : MOBILE_MASK, s);
+  }
+
+  /**
+   * The canonical form (digits only, DDD and subscriber) of a value that passes the shape and
+   * subscriber checks of {@link #format}, without the DDD check (phone.R11).
+   */
+  public static String parse(@Nullable String value) {
+    return shapeOk("phone.parse", value);
   }
 
   /**
@@ -105,6 +132,24 @@ public final class Phone {
     boolean formatted = options != null && options.formatted;
     String s = DDDS.get(Digits.randomIndex(DDDS.size())) + "9" + Digits.random(8, Digits.DIGITS);
     return formatted ? Digits.mask(MOBILE_MASK, s) : s;
+  }
+
+  /**
+   * The canonical form of a valid number: a DDD from the table and a subscriber of the right shape.
+   */
+  private static Optional<String> validDigits(@Nullable String value) {
+    return Normalise.canonical(value, SHAPE).filter(Phone::valid);
+  }
+
+  /** The canonical form of a value that passes the shape and the subscriber rule (phone.R4, R5). */
+  private static String shapeOk(String fn, @Nullable String value) {
+    String s = requireShape(fn, value);
+    if (!subscriberOk(s)) {
+      String rule = s.length() == 11 ? "phone.R4" : "phone.R5";
+      throw new BrasilInterfaceException(
+          ErrorKind.INVALID_INPUT, fn, rule, fn + ": subscriber shape is wrong");
+    }
+    return s;
   }
 
   /** The DDD is in the table (phone.R3) and the subscriber rule holds (phone.R4, phone.R5). */

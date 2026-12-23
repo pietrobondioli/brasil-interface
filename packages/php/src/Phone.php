@@ -23,15 +23,46 @@ final class Phone
     private const MOBILE_MASK = 'dd ddddd-dddd';
     private const MOBILE_FIRST = '789';
     private const FIXED_FIRST = '23456';
+    /** The series of CNG service numbers (phone.R15). */
+    private const SERVICE_SERIES = ['300', '303', '500', '800', '900'];
 
     /**
      * Whether the value is a DDD from the table with a subscriber number of the right shape (phone.R1 to R6, R8).
      */
     public static function isValid(string $value): bool
     {
+        return self::validDigits($value) !== null;
+    }
+
+    /**
+     * Whether the value is a valid fixed number: `isValid` with 10 digits (phone.R13).
+     */
+    public static function isValidLandline(string $value): bool
+    {
+        $s = self::validDigits($value);
+
+        return $s !== null && \strlen($s) === 10;
+    }
+
+    /**
+     * Whether the value is a valid mobile number: `isValid` with 11 digits (phone.R14).
+     */
+    public static function isValidMobile(string $value): bool
+    {
+        $s = self::validDigits($value);
+
+        return $s !== null && \strlen($s) === 11;
+    }
+
+    /**
+     * Whether the value is a CNG service number: 10 digits after trim and separators, in series 300, 303, 500, 800 or 900
+     * (phone.R15). No DDD check; a 3-digit utility code is not one (phone.R16). Never throws.
+     */
+    public static function isValidService(string $value): bool
+    {
         $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN);
 
-        return $s !== null && \array_key_exists(\substr($s, 0, 2), PhoneData::AREA_CODES) && self::subscriberOk($s);
+        return $s !== null && \strlen($s) === 10 && \in_array(\substr($s, 0, 3), self::SERVICE_SERIES, true);
     }
 
     /**
@@ -42,17 +73,18 @@ final class Phone
      */
     public static function format(string $value): string
     {
-        $s = self::requireShape('phone.format', $value);
-        if (!self::subscriberOk($s)) {
-            throw new BrasilInterfaceException(
-                ErrorKind::InvalidInput,
-                'phone.format',
-                'phone.format: subscriber shape is wrong',
-                rule: \strlen($s) === 11 ? 'phone.R4' : 'phone.R5',
-            );
-        }
+        return self::mask(self::shapeOk('phone.format', $value));
+    }
 
-        return self::mask($s);
+    /**
+     * The canonical form (digits only, DDD and subscriber) of a value that passes the shape and subscriber checks of
+     * `format`, without the DDD check (phone.R11).
+     *
+     * @throws BrasilInterfaceException invalid_input for the same rules as `format`
+     */
+    public static function parse(string $value): string
+    {
+        return self::shapeOk('phone.parse', $value);
     }
 
     /**
@@ -96,6 +128,33 @@ final class Phone
         $rule = \str_contains($value, '+') ? 'phone.R2' : 'phone.R1';
 
         return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, $rule);
+    }
+
+    /** The canonical form of a value that passes the shape and the subscriber rule, or invalid_input for `$fn`. */
+    private static function shapeOk(string $fn, string $value): string
+    {
+        $s = self::requireShape($fn, $value);
+        if (!self::subscriberOk($s)) {
+            throw new BrasilInterfaceException(
+                ErrorKind::InvalidInput,
+                $fn,
+                "{$fn}: subscriber shape is wrong",
+                rule: \strlen($s) === 11 ? 'phone.R4' : 'phone.R5',
+            );
+        }
+
+        return $s;
+    }
+
+    /** The canonical form of a valid number (a known DDD and a subscriber of the right shape), or null. */
+    private static function validDigits(string $value): ?string
+    {
+        $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN);
+        if ($s === null || !\array_key_exists(\substr($s, 0, 2), PhoneData::AREA_CODES) || !self::subscriberOk($s)) {
+            return null;
+        }
+
+        return $s;
     }
 
     /** The subscriber rule of the canonical form: 9 digits starting 7 to 9 (phone.R4), or 8 digits starting 2 to 6 (phone.R5). */

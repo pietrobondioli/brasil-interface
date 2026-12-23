@@ -129,3 +129,72 @@ func TestGenerateRedrawsAnOutOfTableDDD(t *testing.T) {
 		t.Fatalf("GenerateFrom(WithFormatted) = %q, want 11 90000-0000", got)
 	}
 }
+
+func TestIsValidLandlineAndMobile(t *testing.T) {
+	t.Parallel()
+	for _, tc := range []struct {
+		value            string
+		landline, mobile bool
+	}{
+		{"1133333333", true, false},
+		{"(11) 3333-3333", true, false},
+		{mobileMasked, false, true},
+		{"11999999999", false, true},
+		{"", false, false},
+		{"1199999999", false, false},
+		{"11 55555-5555", false, false},
+		{"00 33333333", false, false},
+		{plusMobile, false, false},
+	} {
+		if phone.IsValidLandline(tc.value) != tc.landline || phone.IsValidMobile(tc.value) != tc.mobile {
+			t.Errorf("IsValidLandline/IsValidMobile(%q) want %v/%v", tc.value, tc.landline, tc.mobile)
+		}
+	}
+}
+
+func TestIsValidService(t *testing.T) {
+	t.Parallel()
+	for _, v := range []string{
+		"3001234567", "303 123-4567", "(500) 123-4567", "8001234567", "900 1234567", "\n3001234567\n",
+	} {
+		if !phone.IsValidService(v) {
+			t.Errorf("IsValidService(%q) = false, want true", v)
+		}
+	}
+	for _, v := range []string{
+		"", "300123456", "30012345678", "03001234567", "1001234567", "3011234567", "11 4444-4444",
+		"+3001234567", "190",
+	} {
+		if phone.IsValidService(v) {
+			t.Errorf("IsValidService(%q) = true, want false", v)
+		}
+	}
+}
+
+func TestParse(t *testing.T) {
+	t.Parallel()
+	for in, want := range map[string]string{
+		"11 4444-4444":    "1144444444",
+		"(11) 98888-8888": "11988888888",
+		"11-4444-4444":    "1144444444",
+		" 11 4444-4444 ":  "1144444444",
+		"10 3333-3333":    "1033333333", // no DDD check (phone.R11)
+	} {
+		got, err := phone.Parse(in)
+		if err != nil || got != want {
+			t.Errorf("Parse(%q) = %q, %v; want %q", in, got, err, want)
+		}
+	}
+}
+
+func TestParseNamesTheRule(t *testing.T) {
+	t.Parallel()
+	for _, tc := range []struct{ value, rule string }{
+		{plusMobile, "phone.R2"},
+		{"11 55555-5555", "phone.R4"},
+		{"1199999999", "phone.R5"},
+	} {
+		_, err := phone.Parse(tc.value)
+		wantInvalidInput(t, err, "phone.parse", tc.rule)
+	}
+}

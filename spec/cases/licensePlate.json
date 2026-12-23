@@ -936,6 +936,442 @@
     "kind": "convention",
     "rule": "C-NORM-2"
    }
+  },
+  {
+   "id": "licensePlate.parse.accent-letter-error",
+   "fn": "licensePlate.parse",
+   "args": [
+    "ABÇ1D23"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "licensePlate.R3"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "licensePlate.R3"
+   }
+  },
+  {
+   "id": "licensePlate.parse.accent-lowercase-error",
+   "fn": "licensePlate.parse",
+   "args": [
+    "ABC1Dé3"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "licensePlate.R3"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "licensePlate.R3"
+   }
+  },
+  {
+   "id": "licensePlate.parse.arabic-indic-digit-error",
+   "fn": "licensePlate.parse",
+   "args": [
+    "ABC١D23"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "licensePlate.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  },
+  {
+   "id": "licensePlate.parse.blank-error",
+   "fn": "licensePlate.parse",
+   "args": [
+    "   "
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "licensePlate.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "licensePlate.R1"
+   }
+  },
+  {
+   "id": "licensePlate.parse.cap-256-counted-before-trim",
+   "fn": "licensePlate.parse",
+   "args": [
+    "ABC1D23                                                                                                                                                                                                                                                         "
+   ],
+   "expect": {
+    "returns": "ABC1D23"
+   },
+   "rules": [
+    "licensePlate.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "licensePlate.parse.cap-257-error",
+   "fn": "licensePlate.parse",
+   "args": [
+    "ABC1D23                                                                                                                                                                                                                                                          "
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "licensePlate.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "licensePlate.parse.edges-trimmed",
+   "fn": "licensePlate.parse",
+   "args": [
+    " ABC 1D23\n"
+   ],
+   "expect": {
+    "returns": "ABC1D23"
+   },
+   "rules": [
+    "licensePlate.R2",
+    "licensePlate.R14"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "licensePlate.parse.eight-chars-error",
+   "fn": "licensePlate.parse",
+   "args": [
+    "ABC12345"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "licensePlate.R1"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "licensePlate.R1"
+   }
+  },
+  {
+   "id": "licensePlate.parse.empty-error",
+   "fn": "licensePlate.parse",
+   "args": [
+    ""
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "licensePlate.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "licensePlate.R1"
+   }
+  },
+  {
+   "id": "licensePlate.parse.hyphen-removed",
+   "fn": "licensePlate.parse",
+   "args": [
+    "ABC-1234"
+   ],
+   "expect": {
+    "returns": "ABC1234"
+   },
+   "rules": [
+    "licensePlate.R2",
+    "licensePlate.R14"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "licensePlate.R14"
+   }
+  },
+  {
+   "id": "licensePlate.parse.legacy-kept",
+   "fn": "licensePlate.parse",
+   "args": [
+    "ABC1234"
+   ],
+   "expect": {
+    "returns": "ABC1234"
+   },
+   "rules": [
+    "licensePlate.R5",
+    "licensePlate.R6"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "licensePlate.R14"
+   }
+  },
+  {
+   "id": "licensePlate.parse.legacy-letter-in-digit-error",
+   "fn": "licensePlate.parse",
+   "args": [
+    "AB1C234"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "licensePlate.R4",
+    "licensePlate.R5"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "licensePlate.R4"
+   }
+  },
+  {
+   "id": "licensePlate.parse.lowercase-folded",
+   "fn": "licensePlate.parse",
+   "args": [
+    "abc1d23"
+   ],
+   "expect": {
+    "returns": "ABC1D23"
+   },
+   "rules": [
+    "licensePlate.R3",
+    "licensePlate.R14"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "licensePlate.R14"
+   }
+  },
+  {
+   "id": "licensePlate.parse.mercosul-canonical",
+   "fn": "licensePlate.parse",
+   "args": [
+    "ABC1D23"
+   ],
+   "expect": {
+    "returns": "ABC1D23"
+   },
+   "rules": [
+    "licensePlate.R4",
+    "licensePlate.R14"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "licensePlate.R14"
+   }
+  },
+  {
+   "id": "licensePlate.parse.mercosul-digit-in-letter-error",
+   "fn": "licensePlate.parse",
+   "args": [
+    "ABC1DE3"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "licensePlate.R4"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "licensePlate.R4"
+   }
+  },
+  {
+   "id": "licensePlate.parse.nbsp-ideographic-edges",
+   "fn": "licensePlate.parse",
+   "args": [
+    " ABC1D23　"
+   ],
+   "expect": {
+    "returns": "ABC1D23"
+   },
+   "rules": [
+    "licensePlate.R14"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "licensePlate.parse.null-error",
+   "fn": "licensePlate.parse",
+   "args": [
+    null
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "licensePlate.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "licensePlate.R1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "licensePlate.parse.number-error",
+   "fn": "licensePlate.parse",
+   "args": [
+    1234567
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "licensePlate.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "licensePlate.R1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "licensePlate.parse.order-alphabet-before-length",
+   "fn": "licensePlate.parse",
+   "args": [
+    "ABÇ1D2"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "licensePlate.R3",
+    "licensePlate.R1"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "licensePlate.R3"
+   }
+  },
+  {
+   "id": "licensePlate.parse.order-symbol-before-length",
+   "fn": "licensePlate.parse",
+   "args": [
+    "AB!D2"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "licensePlate.R2",
+    "licensePlate.R1"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "licensePlate.R2"
+   }
+  },
+  {
+   "id": "licensePlate.parse.six-chars-error",
+   "fn": "licensePlate.parse",
+   "args": [
+    "ABC123"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "licensePlate.R1"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "licensePlate.R1"
+   }
+  },
+  {
+   "id": "licensePlate.parse.symbol-error",
+   "fn": "licensePlate.parse",
+   "args": [
+    "ABC1D2!"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "licensePlate.R2"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "licensePlate.R2"
+   }
+  },
+  {
+   "id": "licensePlate.parse.trailing-hyphen",
+   "fn": "licensePlate.parse",
+   "args": [
+    "ABC1D23-"
+   ],
+   "expect": {
+    "returns": "ABC1D23"
+   },
+   "rules": [
+    "licensePlate.R2",
+    "licensePlate.R14"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "licensePlate.R14"
+   }
   }
  ]
 }

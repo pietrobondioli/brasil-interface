@@ -17,4 +17,8 @@ final class PinsPhone {
       Phone::generate;
   static final Function<String, String> PHONE_REMOVE_INTERNATIONAL_DIALING_CODE =
       Phone::removeInternationalDialingCode;
+  static final Function<String, Boolean> PHONE_IS_VALID_LANDLINE = Phone::isValidLandline;
+  static final Function<String, Boolean> PHONE_IS_VALID_MOBILE = Phone::isValidMobile;
+  static final Function<String, Boolean> PHONE_IS_VALID_SERVICE = Phone::isValidService;
+  static final Function<String, String> PHONE_PARSE = Phone::parse;
 }

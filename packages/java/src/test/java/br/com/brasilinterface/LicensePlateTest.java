@@ -59,9 +59,30 @@ class LicensePlateTest {
     assertEquals("licensePlate.R1", ruleOf(LicensePlate::format, "ABC12345"));
     assertEquals("licensePlate.R1", ruleOf(LicensePlate::format, "ABC1D23" + " ".repeat(300)));
     assertEquals("licensePlate.R2", ruleOf(LicensePlate::format, "ABC/1234"));
+    assertEquals("licensePlate.R2", ruleOf(LicensePlate::format, "ABÇ!D23"));
     assertEquals("licensePlate.R3", ruleOf(LicensePlate::format, "ABC1Ç23"));
     assertEquals("licensePlate.R4", ruleOf(LicensePlate::format, "ABC1DE3"));
-    assertEquals("licensePlate.R5", ruleOf(LicensePlate::format, "AB1C234"));
+    assertEquals("licensePlate.R4", ruleOf(LicensePlate::format, "AB1C234"));
+  }
+
+  @Test
+  void parseReturnsTheCanonicalPlateWithoutMask() {
+    assertEquals("ABC1D23", LicensePlate.parse("abc-1d23"));
+    assertEquals("ABC1234", LicensePlate.parse("ABC 1234"));
+    assertEquals("ABC1D23", LicensePlate.parse(" ABC1D23 "));
+  }
+
+  @Test
+  void parseNamesTheFailingRule() {
+    assertEquals("licensePlate.R2", ruleOf(LicensePlate::parse, "ABÇ!D23"));
+    assertEquals("licensePlate.R2", ruleOf(LicensePlate::parse, "ABC/1234"));
+    assertEquals("licensePlate.R3", ruleOf(LicensePlate::parse, "ABC1Ç23"));
+    assertEquals("licensePlate.R1", ruleOf(LicensePlate::parse, "ABC123"));
+    assertEquals("licensePlate.R4", ruleOf(LicensePlate::parse, "ABC1DE3"));
+    BrasilInterfaceException error =
+        assertThrows(BrasilInterfaceException.class, () -> LicensePlate.parse("ABC123"));
+    assertEquals(ErrorKind.INVALID_INPUT, error.getKind());
+    assertEquals("licensePlate.parse", error.getFunction());
   }
 
   private static String ruleOf(Function<String, ?> call, String value) {

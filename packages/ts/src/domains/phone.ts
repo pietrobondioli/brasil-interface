@@ -23,6 +23,9 @@ const DDDS: readonly string[] = Object.keys(phoneAreaCodes);
 const MOBILE_START = /^[789]/u;
 const FIXED_START = /^[2-6]/u;
 
+/** CNG service numbers (R15): 10 digits, series 300, 303, 500, 800 or 900. */
+const SERVICE = /^(?:300|303|500|800|900)[0-9]{7}$/u;
+
 function subscriberOk(s: string): boolean {
   return s.length === 11 ? MOBILE_START.test(s.slice(2)) : FIXED_START.test(s.slice(2));
 }
@@ -39,6 +42,24 @@ function requireShape(fn: string, value: unknown): string {
   return s;
 }
 
+/** The canonical form of a value that passes R1, R2 and the subscriber rule (R4 or R5). Throws `invalid_input` otherwise. */
+function shapeOrThrow(fn: string, value: unknown): string {
+  const s = requireShape(fn, value);
+  if (!subscriberOk(s)) {
+    const rule = s.length === 11 ? "phone.R4" : "phone.R5";
+    throw new BrasilInterfaceError("invalid_input", fn, `${fn}: subscriber shape is wrong`, {
+      rule,
+    });
+  }
+  return s;
+}
+
+/** The canonical form of a value that passes R1, R2, R3 (the DDD table) and the subscriber rule; undefined otherwise. */
+function validDigits(value: unknown): string | undefined {
+  const s = canonical(value, SHAPE);
+  return s !== undefined && DDDS.includes(s.slice(0, 2)) && subscriberOk(s) ? s : undefined;
+}
+
 /** The display mask: `DD NNNN-NNNN` for a fixed number, `DD NNNNN-NNNN` for a mobile one (R10). */
 function mask(s: string): string {
   const split = s.length === 10 ? 6 : 7;
@@ -50,8 +71,26 @@ function mask(s: string): string {
  * of the right shape (R1-R6, R8). Never throws because of the value; a non-string value gives `false`.
  */
 export function isValid(value: string): boolean {
+  return validDigits(value) !== undefined;
+}
+
+/** Tells whether the value is a valid fixed (landline) number: `isValid` with 10 digits (R13). */
+export function isValidLandline(value: string): boolean {
+  return validDigits(value)?.length === 10;
+}
+
+/** Tells whether the value is a valid mobile number: `isValid` with 11 digits (R14). */
+export function isValidMobile(value: string): boolean {
+  return validDigits(value)?.length === 11;
+}
+
+/**
+ * Tells whether the value is a CNG service number: 10 digits after trim and separators, in series
+ * 300, 303, 500, 800 or 900 (R15). No DDD check; 3-digit utility codes are not accepted (R16).
+ */
+export function isValidService(value: string): boolean {
   const s = canonical(value, SHAPE);
-  return s !== undefined && DDDS.includes(s.slice(0, 2)) && subscriberOk(s);
+  return s !== undefined && SERVICE.test(s);
 }
 
 /**
@@ -59,19 +98,16 @@ export function isValid(value: string): boolean {
  * rule only, not the DDD (R10). Throws {@link BrasilInterfaceError} (`invalid_input`) otherwise.
  */
 export function format(value: string): string {
-  const s = requireShape("phone.format", value);
-  if (!subscriberOk(s)) {
-    const rule = s.length === 11 ? "phone.R4" : "phone.R5";
-    throw new BrasilInterfaceError(
-      "invalid_input",
-      "phone.format",
-      "phone.format: subscriber shape is wrong",
-      {
-        rule,
-      },
-    );
-  }
-  return mask(s);
+  return mask(shapeOrThrow("phone.format", value));
+}
+
+/**
+ * Returns the canonical form (digits only, DDD and subscriber) of a value that passes the shape and
+ * subscriber checks of `format`, without the DDD check (R11). Throws {@link BrasilInterfaceError}
+ * (`invalid_input`) otherwise.
+ */
+export function parse(value: string): string {
+  return shapeOrThrow("phone.parse", value);
 }
 
 /**

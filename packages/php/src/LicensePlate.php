@@ -44,6 +44,16 @@ final class LicensePlate
     }
 
     /**
+     * The canonical 7-character form of a plate valid under licensePlate.R6, with no mask (licensePlate.R14).
+     *
+     * @throws BrasilInterfaceException invalid_input when the value is neither format (licensePlate.R1 to R4)
+     */
+    public static function parse(string $value): string
+    {
+        return self::plate('licensePlate.parse', $value);
+    }
+
+    /**
      * The format of a valid plate (licensePlate.R9).
      *
      * @throws BrasilInterfaceException invalid_input when the value is neither format (licensePlate.R1 to R4)
