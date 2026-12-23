@@ -50,6 +50,7 @@ module BrasilInterface
     # A search term once trimmed, or invalid_input when it is not valid text or is shorter than three characters
     # (R13, C-NORM-1).
     def term_of(fn, field, value)
+      raise ApiError.new(:invalid_input, fn, "C-NORM-8", "#{fn}: #{field} is over 256 code points", field:) unless Apis::Text.within_cap?(value)
       raise ApiError.new(:invalid_input, fn, "C-NORM-1", "#{fn}: #{field} is not valid text", field:) unless Apis::Http.text(value)
 
       term = Apis::Text.trimmed(value)

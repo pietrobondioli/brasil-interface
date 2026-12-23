@@ -5,6 +5,8 @@ require_relative "support"
 
 # The IBGE client's reading of a reply and of its arguments, for what the replay fixtures do not give.
 class ApisIbgeTest < Minitest::Test
+  include ApisSupport
+
   Ibge = BrasilInterface::Ibge
   Item = BrasilInterface::Apis::Item
   Text = BrasilInterface::Apis::Text
@@ -12,6 +14,16 @@ class ApisIbgeTest < Minitest::Test
   def test_a_safe_integer_id_is_written_as_text
     assert_equal "12", Item.new("f", {"id" => 12}).id
     assert_equal "9007199254740991", Item.new("f", {"id" => 9_007_199_254_740_991}).id
+  end
+
+  def test_a_code_over_256_code_points_is_invalid_argument_before_the_trim_and_any_request
+    requests = with_reply(ok("{}")) do |seen|
+      error = assert_raises(BrasilInterface::ApiError) { Ibge.get_municipality(" " * 250 + "3550308") }
+      assert_equal [:invalid_argument, "C-NORM-8", "code"], [error.kind, error.rule, error.field]
+      seen
+    end
+
+    assert_empty requests
   end
 
   def test_a_text_id_is_kept

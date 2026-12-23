@@ -57,7 +57,7 @@ module BrasilInterface
       end
 
       # The characters URI.parse refuses (C-NET-2 allows them; DEC-348) and a `%` not followed by two hex digits.
-      REFUSED = /[{}|^`"<>\\]|%(?![0-9A-Fa-f]{2})/
+      REFUSED = /[{}|^`"<>]|%(?![0-9A-Fa-f]{2})/
       BRACKETS = /[\[\]]/
 
       # `url` as URI.parse reads it: the refused characters are percent-encoded, and the brackets of an IPv6 host stay.
@@ -71,16 +71,37 @@ module BrasilInterface
         format("%%%02X", char.ord)
       end
 
-      # Whether `value` is an absolute http or https URL with a host, and no query or fragment (C-NET-2).
-      # Text the parser refuses is not. The path is added at the end, so a `?` or a `#` would swallow it.
+      # Whether `value` is an absolute http or https URL with a host, and no query, fragment or backslash (C-NET-2).
+      # Text the parser refuses is not. The path is added at the end, so a `?` or a `#` would swallow it. The
+      # authority names one host and a port, and the path has no dot segment (DEC-348, DEC-350).
       def absolute_http?(value)
         url = text(value)
-        return false unless url && /\A[!-~]+\z/.match?(url) && !/[?#]/.match?(url)
+        return false unless url && /\A[!-~]+\z/.match?(url) && !/[?#\\]/.match?(url)
 
         uri = URI.parse(encoded(url))
-        uri.is_a?(URI::HTTP) && !uri.host.to_s.empty? && (1..65_535).cover?(uri.port)
+        authority, path = authority_and_path(url)
+        uri.is_a?(URI::HTTP) && !uri.host.to_s.empty? && one_host?(authority.to_s) && !dot_segment?(path.to_s)
       rescue URI::InvalidURIError
         false
+      end
+
+      # The authority of an absolute URL (up to its first `/`) and the path after it, or nil for no path.
+      def authority_and_path(url)
+        url.split("//", 2).last.to_s.split("/", 2)
+      end
+
+      # One host and a port: no user info, no `%` in the host, and a port of 1 to 65535 with no leading zero, when
+      # the authority has a colon after its host (DEC-348, DEC-350). An empty port is refused.
+      def one_host?(authority)
+        return false if authority.include?("@") || authority.include?("%")
+
+        port = authority[/:([^:\]]*)\z/, 1]
+        port.nil? || (/\A[1-9][0-9]{0,4}\z/.match?(port) && port.to_i <= 65_535)
+      end
+
+      # A `.` or `..` path segment, with its dots percent-encoded or not (DEC-348).
+      def dot_segment?(path)
+        path.split("/").any? { |segment| %w[. ..].include?(segment.gsub("%2e", ".").gsub("%2E", ".")) }
       end
 
       # GET with the retries of C-NET-3. Gives the reply of a 2xx or 404 status, and raises for any other.
@@ -168,21 +189,23 @@ module BrasilInterface
 
       # The whole reply to one GET. Net::HTTP does not follow a redirect, so a 3xx is the reply.
       def send_request(client, path)
-        uri = URI.parse(encoded("#{client.base_url}#{path}"))
+        uri = URI.parse(encoded("#{client.base_url}#{path}")) #: URI::HTTP
 
-        request = Net::HTTP::Get.new(uri, "accept" => "application/json", "user-agent" => client.user_agent)
+        # A path, not the URI: Net::HTTP would rewrite the URI's host, and an IPv6 host fails there (uri 1.1.4).
+        request = Net::HTTP::Get.new(uri.request_uri, "accept" => "application/json", "user-agent" => client.user_agent)
         # max_retries = 0: Net::HTTP would retry a dropped GET once on its own; the retries of C-NET-3 are ours.
+        # ignore_eof = false: a body shorter than Content-Length raises EOFError, which is network (DEC-340).
         Net::HTTP.start(uri.hostname.to_s, uri.port, use_ssl: uri.scheme == "https") do |http|
           http.max_retries = 0
+          http.ignore_eof = false
           fetch_reply(http, request, client.fn)
         end
       end
 
-      # The reply to one request, read by `reply_of` while the response is open (DEC-340).
+      # The reply to one request, read by `reply_of` while the response is open. The block leaves with a throw, so
+      # Net::HTTP does not read on to the end of a body that is not read here (DEC-340).
       def fetch_reply(http, request, fn)
-        reply = nil #: Reply?
-        http.request(request) { |response| reply = reply_of(fn, response) }
-        reply or raise ApiError.new(:network, fn, "C-ERR-2", "#{fn}: no reply")
+        catch(:reply) { http.request(request) { |response| throw :reply, reply_of(fn, response) } }
       end
 
       # The reply of a response. Only a 2xx or 404 body is read, up to 10 MiB, and it must be UTF-8 (DEC-340, DEC-341).

@@ -81,10 +81,10 @@ class ApisInvalidUtf8Test < Minitest::Test
     assert_equal "brasilApi.R3", error.rule
   end
 
-  def test_a_focus_indicator_over_the_cap_with_invalid_bytes_names_r1_as_too_long # DEC-345
+  def test_a_focus_indicator_over_the_cap_with_invalid_bytes_names_the_cap_rule # DEC-345
     error = assert_raises(BrasilInterface::ApiError) { BrasilInterface::BcbFocus.get_expectations("a" * 256 + "\xFF", **LOCAL) }
 
-    assert_equal [:invalid_input, "bcbFocus.R1"], [error.kind, error.rule]
+    assert_equal [:invalid_argument, "C-NORM-8"], [error.kind, error.rule]
     assert_includes error.message, "256"
   end
 end
