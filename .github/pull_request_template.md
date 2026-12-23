@@ -8,7 +8,7 @@
 
 ## Verification
 
-<!-- `make pr-ready` result, coverage, conformance or fuzz, mutation numbers. -->
+<!-- `make pre-push` result, coverage, conformance or fuzz, mutation numbers. -->
 
 ## Decisions & notes
 
