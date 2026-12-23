@@ -3,10 +3,8 @@ import { Aside, Code, TabItem, Tabs } from '@astrojs/starlight/components';
 import { fnHref, getFunction, specText, type Locale } from '../lib/catalog';
 import { OFFLINE_RUNNER_LABELS } from '../lib/ui-strings';
 import TryItWidget from './TryItWidget';
-import { readFileSync } from 'node:fs';
-
-// The CBO notice (DEC-203): read at build time, shown on every cbo page with the table's credit.
-const cboNotice = readFileSync(new URL('../lib/cbo.NOTICE.md', import.meta.url), 'utf8');
+// The CBO notice (DEC-203), inlined at build time; shown on every cbo page with the table's credit.
+import cboNotice from '../lib/cbo.NOTICE.md?raw';
 
 interface Props {
   locale: Locale;
