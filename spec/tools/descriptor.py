@@ -272,7 +272,7 @@ def check(
     if s is None:
         return "", "shape"
     for c in contract.get("constraints", []):
-        if full and "".join(s[p - 1] for p in c["positions"]) not in c["in"]:
+        if (full or c.get("parseAndFormat")) and "".join(s[p - 1] for p in c["positions"]) not in c["in"]:
             return s, "shape"
     if full and norm.get("rejectAllSame") and len(set(s)) == 1:  # C-SIG-6: a shape error, not a check-digit one
         return s, "shape"
@@ -378,6 +378,13 @@ def normalised(
     if op == "isValid":
         return {"returns": check(c, args[0], opts.get("mode", "permissive"), call=call)[1] is None}
     if fn["kind"] == "parse" and "lengths" not in fn:
+        s, bad = check(c, args[0], "permissive", full=False, call=call)
+        return {"error": {"kind": "invalid_input"}} if bad else {"returns": s}
+    if (
+        fn["kind"] == "format"
+        and "lengths" not in fn
+        and any(k.get("parseAndFormat") for k in c.get("constraints", []))
+    ):
         s, bad = check(c, args[0], "permissive", full=False, call=call)
         return {"error": {"kind": "invalid_input"}} if bad else {"returns": s}
     if fn["kind"] == "format" and c["normalisation"].get("mask"):
