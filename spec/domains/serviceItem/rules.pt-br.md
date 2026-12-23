@@ -1,12 +1,12 @@
 # Itens da lista de serviços (`serviceItem`)
 
-> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `serviceItem.get` (official, read, ainda sem contrato), `serviceItem.isValid` (official, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `serviceItem.get` (official, read), `serviceItem.isValid` (official, read)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
 ## O que é
 
-O item da lista de serviços é o código de um serviço na lista anexa à LC 116/2003, sobre a qual incide o ISS municipal. A lista tem 40 itens e 205 subitens distintos (213 linhas; 8 subitens aparecem duas vezes, DEC-130). Cada subitem é escrito `N.NN`, por exemplo `1.01` (Análise e desenvolvimento de sistemas).
+O item da lista de serviços é o código de um serviço na lista anexa à LC 116/2003, sobre a qual incide o ISS municipal. A lista tem 40 itens e 205 subitens distintos (213 linhas; 8 subitens aparecem duas vezes, DEC-130). Cinco deles são vetados, sem redação: ficam de fora, e 200 códigos são válidos (DEC-230). Cada subitem é escrito `N.NN`, por exemplo `1.01` (Análise e desenvolvimento de sistemas).
 
 ## Fontes
 
@@ -40,8 +40,8 @@ Um registro é `{code, description}`: o código do subitem e a redação vigente
 | Id da regra | Enunciado | Aplica-se a | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
 | `serviceItem.R1` | Um código de subitem é `N.NN`: o item de 1 a 40 sem zero à esquerda, um ponto e um subitem de dois dígitos | get, isValid | `lc-116-2003`, lista anexa | official | read |
-| `serviceItem.R2` | Um código é válido quando é um dos 205 subitens distintos impressos na lista anexa (DEC-131) | isValid | `lc-116-2003`, lista anexa; `lc-214-2025` | official | read |
-| `serviceItem.R3` | `get` devolve o subitem com a redação vigente: a redação da LC 157/2016 onde o texto imprime as duas (DEC-130) | get | `lc-116-2003`, lista anexa (itens 1.03, 1.04 e outros) | official | read |
+| `serviceItem.R2` | Um código é válido quando é um dos 200 subitens com redação impressos na lista anexa. Os 5 vetados não são códigos (DEC-230, DEC-131) | isValid | `lc-116-2003`, lista anexa; `lc-214-2025` | official | read |
+| `serviceItem.R3` | `get` devolve o subitem com a redação vigente: a redação da LC 157/2016 onde o texto imprime as duas (DEC-130, DEC-232) | get | `lc-116-2003`, lista anexa (itens 1.03, 1.04 e outros) | official | read |
 
 ## Casos de borda
 
@@ -49,6 +49,7 @@ Um registro é `{code, description}`: o código do subitem e a redação vigente
 - `"01.01"`: `isValid` é `false` (zero à esquerda, DEC-130). `get` não devolve nada.
 - `"1.1"`: `isValid` é `false`.
 - `"41.01"`: `isValid` é `false`. Não existe o item 41.
+- `"3.01"`: `isValid` é `false`. Subitem vetado, sem redação (DEC-230).
 - `"40.01"`: válido, `Obras de arte sob encomenda.`
 - `"1.03"`: válido. `get` devolve a redação da LC 157/2016: `Processamento, armazenamento ou hospedagem de dados, textos, imagens, vídeos, páginas eletrônicas, aplicativos e sistemas de informação, entre outros formatos, e congêneres.`
 - `" 1.02 "`: válido depois de retirar os espaços.

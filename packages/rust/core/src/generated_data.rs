@@ -492,6 +492,18 @@ pub const DATE_HOLIDAYS: &[DateHolidaysRow] = &[
     },
 ];
 
+/// legalNature.R10.
+pub const LEGAL_NATURE_CATEGORIES: &[(&str, &str)] = &[
+    ("1", "Administração Pública"),
+    ("2", "Entidades Empresariais"),
+    ("3", "Entidades sem Fins Lucrativos"),
+    ("4", "Pessoas Físicas"),
+    (
+        "5",
+        "Organizações Internacionais e Outras Instituições Extraterritoriais",
+    ),
+];
+
 /// phone.R3.
 pub const PHONE_AREA_CODES: &[(&str, &str)] = &[
     ("11", "SP"),

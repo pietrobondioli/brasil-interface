@@ -17,6 +17,7 @@ class InvalidUtf8Test < Minitest::Test
     "Cnpj" => ->(v) { Cnpj.valid?(v) },
     "Cpf" => ->(v) { Cpf.valid?(v) },
     "Ie" => ->(v) { Ie.valid?(v, "SP") },
+    "LegalNature" => ->(v) { LegalNature.valid?(v) },
     "LegalProcess" => ->(v) { LegalProcess.valid?(v) },
     "Phone" => ->(v) { Phone.valid?(v) },
     "Pis" => ->(v) { Pis.valid?(v) },
@@ -32,6 +33,7 @@ class InvalidUtf8Test < Minitest::Test
     "an amount" => ->(v) { Currency.format(v) },
     "a cpf" => ->(v) { Cpf.format(v) },
     "a phone" => ->(v) { Phone.format(v) },
+    "a legal nature" => ->(v) { LegalNature.format(v) },
     "a legal process" => ->(v) { LegalProcess.format(v) }
   }.freeze
 

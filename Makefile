@@ -56,6 +56,9 @@ spec: ## Spec checks (catalog, docs, descriptor format, JSON schemas)
 	python3 -I spec/tools/cbo_data.py --check
 	python3 -I spec/tools/cest_data.py --check
 	python3 -I spec/tools/cnae_data.py --check
+	python3 -I spec/tools/legalnature_data.py --check
+	python3 -I spec/tools/nbs_data.py --check
+	python3 -I spec/tools/service_item_data.py --check
 
 scripts-test: ## Tests for scripts/ (tools/ is its own unit)
 	cd scripts && python3 -m pytest -q -p no:cacheprovider
