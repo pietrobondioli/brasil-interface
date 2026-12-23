@@ -158,22 +158,25 @@ impl<'a> Request<'a> {
         text.ok_or_else(|| self.refuse(format!("argument {i} is not a string")))
     }
 
-    /// An integer argument. `-0` is 0. A whole number past i64 becomes the nearest bound, so the
-    /// library refuses it as the other languages do: a count past the calendar is out of range, and a
-    /// year past 9999 is invalid.
+    /// An integer argument. `-0` is 0. A whole number past i64 takes the nearest bound, so the library
+    /// gives the kind it gives other languages: out_of_range for a count, invalid for a year.
     pub fn int(&self, i: usize) -> Result<i64, Failure> {
         let value = self.args.get(i);
-        if let Some(n) = value.and_then(Value::as_u64) {
-            return Ok(i64::try_from(n).unwrap_or(i64::MAX));
+        if let Some(int) = value.and_then(Value::as_i64) {
+            return Ok(int);
         }
-        if value
-            .and_then(Value::as_f64)
-            .is_some_and(|f| f == 0.0 && f.is_sign_negative())
-        {
-            return Ok(0);
+        if let Some(f) = value.and_then(Value::as_f64) {
+            if f == 0.0 && f.is_sign_negative() {
+                return Ok(0);
+            }
+            if f >= 9_223_372_036_854_775_808.0 {
+                return Ok(i64::MAX);
+            }
+            if f <= -9_223_372_036_854_775_808.0 {
+                return Ok(i64::MIN);
+            }
         }
-        let int = value.and_then(Value::as_i64);
-        int.ok_or_else(|| self.refuse(format!("argument {i} is not an integer")))
+        Err(self.refuse(format!("argument {i} is not an integer")))
     }
 
     /// The fields of a record argument.
