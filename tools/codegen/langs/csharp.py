@@ -301,7 +301,7 @@ def large_table(name: str, table: model.RowTable) -> list[str]:
     return [
         f"    // {table.rule}: {', '.join(table.columns)}",
         f'    internal const string {name} = """',
-        *(f"        {'|'.join(c or '' for c in r)}" for r in table.rows),
+        *(f"        {'|'.join(model.cell_text(c) for c in r)}" for r in table.rows),
         '        """;',
         "",
     ]

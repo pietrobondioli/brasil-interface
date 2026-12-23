@@ -5,3 +5,7 @@ type PinCestFormat = (value: string) => string;
 export const pinCestFormat: PinCestFormat = cest.format;
 type PinCestParse = (value: string) => string;
 export const pinCestParse: PinCestParse = cest.parse;
+type PinCestIsValid = (value: string) => boolean;
+export const pinCestIsValid: PinCestIsValid = cest.isValid;
+type PinCestGet = (value: string) => cest.CestInfo | null;
+export const pinCestGet: PinCestGet = cest.get;

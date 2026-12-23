@@ -1,8 +1,11 @@
 package br.com.brasilinterface;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
@@ -45,6 +48,40 @@ class CestTest {
     assertEquals(ErrorKind.INVALID_INPUT, error.getKind());
     assertEquals("cest.R1", error.getRule());
     assertEquals("cest.parse", error.getFunction());
+  }
+
+  @Test
+  void getReturnsTheRecordOfAnItemInForce() {
+    Cest.CestInfo info = Cest.get("01.001.00").orElseThrow();
+    assertEquals("0100100", info.cest());
+    assertEquals("Autopeças", info.segment());
+    assertEquals(1, info.items().size());
+    assertEquals("II", info.items().get(0).annex());
+    assertEquals("1.0", info.items().get(0).item());
+    assertEquals(List.of("3815.12.10", "3815.12.90"), info.items().get(0).ncm());
+    assertEquals(3, Cest.get("03.010.00").orElseThrow().items().size());
+  }
+
+  @Test
+  void getIsEmptyForUnknownOrWrongValues() {
+    assertTrue(Cest.get("01.110.00").isEmpty());
+    assertTrue(Cest.get("99.999.99").isEmpty());
+    assertTrue(Cest.get("01.001.0").isEmpty());
+  }
+
+  @Test
+  void isValidIsTrueOnlyForAnItemInForce() {
+    assertTrue(Cest.isValid("03.010.00"));
+    assertTrue(Cest.isValid(" 01 001 00 "));
+    assertFalse(Cest.isValid("01.110.00"));
+    assertFalse(Cest.isValid(null));
+  }
+
+  @Test
+  void hyphenIsNotSeparator() {
+    assertEquals("cest.R3", ruleOf("01-001-00"));
+    assertFalse(Cest.isValid("01-001-00"));
+    assertTrue(Cest.get("01-001-00").isEmpty());
   }
 
   private static String ruleOf(@Nullable String value) {

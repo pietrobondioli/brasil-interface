@@ -29,13 +29,13 @@
     "status": "ship",
     "hold": null,
     "partialHolds": [],
-    "doc": "uncontracted",
+    "doc": "written",
     "provenance": "official",
     "sourceStatus": "read",
     "sources": [
       "conv-icms-142-2018"
     ],
-    "note": "Blocked: cest.R5/R6 need the item data table of the Convênio ICMS 142/2018 (rules.en.md open point 1). Not contracted in this wave."
+    "note": "Contracted: R1 to R4, R6 and R9 (spec/data/cest.json, spec/data/cestSegments.json). Record of the items in force."
   },
   {
     "id": "cest.isValid",
@@ -48,13 +48,13 @@
     "status": "ship",
     "hold": null,
     "partialHolds": [],
-    "doc": "uncontracted",
+    "doc": "written",
     "provenance": "official",
     "sourceStatus": "read",
     "sources": [
       "conv-icms-142-2018"
     ],
-    "note": "Blocked: cest.R5/R6 need the item data table of the Convênio ICMS 142/2018 (rules.en.md open point 1). Not contracted in this wave."
+    "note": "Contracted: R1 to R5 (item in force in spec/data/cest.json on 2026-12-22)."
   },
   {
     "id": "cest.parse",

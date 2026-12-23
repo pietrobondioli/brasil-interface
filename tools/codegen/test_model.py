@@ -154,3 +154,11 @@ def test_fields_name_the_columns_of_a_table_file() -> None:
     assert isinstance(table, model.RowTable)
     assert table.columns == ["code", "title"]
     assert table.rows == [["010105", "Oficial"]]
+
+
+def test_cell_text_joins_a_list_with_semicolons_and_refuses_a_separator() -> None:
+    assert model.cell_text(["3815.12.10", "3815.12.90"]) == "3815.12.10;3815.12.90"
+    assert model.cell_text([]) == ""
+    assert model.cell_text(None) == ""
+    with pytest.raises(SystemExit, match="cannot join"):
+        model.cell_text(["a;b"])
