@@ -12,8 +12,9 @@ interface Request {
 /** The options in this package's units: the protocol counts a timeout in seconds (C-NET-2). A wrong type passes as it is. */
 function nativeOptions(options: unknown): unknown {
   const timeout = (options as { timeout?: unknown } | null)?.timeout;
+  // Capped at the largest number, so a huge timeout in seconds stays a valid number of milliseconds.
   return typeof timeout === "number"
-    ? { ...(options as object), timeout: timeout * 1000 }
+    ? { ...(options as object), timeout: Math.min(timeout * 1000, Number.MAX_VALUE) }
     : options;
 }
 

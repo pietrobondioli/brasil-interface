@@ -9,6 +9,11 @@ export function modeOf(fn: string, value: unknown): Mode {
   return choiceOf(fn, "mode", value, ["permissive", "strict"]);
 }
 
+/** Absent means not given: `undefined`, or `null` (DEC-334). */
+export function isAbsent(value: unknown): value is undefined | null {
+  return value === undefined || value === null;
+}
+
 /** An option with a closed set of values. Absent means the first. Any other is `invalid_argument` (C-OPT-2). */
 export function choiceOf<T extends string>(
   fn: string,
@@ -16,7 +21,7 @@ export function choiceOf<T extends string>(
   value: unknown,
   allowed: readonly [T, ...T[]],
 ): T {
-  const choice = value === undefined ? allowed[0] : allowed.find((a) => a === value);
+  const choice = isAbsent(value) ? allowed[0] : allowed.find((a) => a === value);
   if (choice === undefined) {
     throw badArgument(fn, name, "C-OPT-2", `${name} must be ${allowed.join(" or ")}`);
   }
@@ -28,9 +33,9 @@ export function isRecord(value: unknown): value is object {
   return Object.prototype.toString.call(value) === "[object Object]";
 }
 
-/** Options that are not a plain object, or a key the function does not declare, are `invalid_argument` (C-OPT-1). */
+/** Options that are not a plain object, or a key the function does not declare, are `invalid_argument` (C-OPT-1). `null` means no options. */
 export function rejectUndeclared(fn: string, declared: readonly string[], options: unknown): void {
-  if (options === undefined) {
+  if (isAbsent(options)) {
     return;
   }
   if (!isRecord(options)) {
@@ -45,7 +50,7 @@ export function rejectUndeclared(fn: string, declared: readonly string[], option
 
 /** A boolean option. Absent means false. Any other type is `invalid_argument`. */
 export function flagOf(fn: string, name: string, value: unknown, rule = "C-OPT-2"): boolean {
-  if (value === undefined) {
+  if (isAbsent(value)) {
     return false;
   }
   if (typeof value !== "boolean") {

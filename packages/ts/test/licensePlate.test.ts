@@ -45,7 +45,7 @@ describe("licensePlate.format", () => {
     expect(thrown(() => licensePlate.format("ABC/1234"))).toMatchObject({
       rule: "licensePlate.R2",
     });
-    expect(thrown(() => licensePlate.format("ABC1Ç23"))).toMatchObject({ rule: "licensePlate.R3" });
+    expect(thrown(() => licensePlate.format("ABC1Ç23"))).toMatchObject({ rule: "licensePlate.R2" });
     expect(thrown(() => licensePlate.format("ÇABC/1234"))).toMatchObject({
       rule: "licensePlate.R2",
     });
@@ -126,12 +126,12 @@ describe("licensePlate.generate", () => {
       kind: "invalid_argument",
       function: "licensePlate.generate",
       field: "formatted",
-      rule: "licensePlate.R8",
+      rule: "C-OPT-2",
     });
     expect(thrown(() => licensePlate.generate({ plateFormat: "mercosu" } as never))).toMatchObject({
       kind: "invalid_argument",
       field: "plateFormat",
-      rule: "licensePlate.R13",
+      rule: "C-OPT-2",
     });
     expect(thrown(() => licensePlate.generate({ obfuscate: true } as never))).toMatchObject({
       kind: "invalid_argument",

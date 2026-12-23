@@ -2,7 +2,7 @@ import { DIGITS, mask, mod11, randomChars, valueAt, weightedSum } from "../digit
 import { BrasilInterfaceError, badArgument, type ErrorKind } from "../errors.js";
 import { dayOf, inRange, isoDate, parseDay } from "../isoDate.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
-import { flagOf, rejectUndeclared } from "../options.js";
+import { flagOf, isAbsent, rejectUndeclared } from "../options.js";
 
 /** Options for {@link getInfo}. */
 export interface GetInfoOptions {
@@ -30,25 +30,15 @@ export interface BoletoInfo {
   readonly companyId: string | null;
 }
 
-/** A value of the right shape, as its 44-digit barcode, and whether its check digits match. */
-interface Reading {
-  readonly barcode: string;
-  readonly digitsOk: boolean;
-}
-
-// R1, R3, R8: a barcode or a bancario line, or an arrecadacao barcode or line (first digit 8, third 6 to 9).
+// A barcode (44 digits) or a payment line (47 or 48 digits). The layout rules (R3, R8) come after the shape.
 const SHAPE: Shape = {
   separators: ".- ",
   upper: false,
-  pattern: /^(?:8[0-9][6-9][0-9]{41}(?:[0-9]{4})?|[0-79][0-9]{43}(?:[0-9]{3})?)$/u,
+  pattern: /^[0-9]{44}(?:[0-9]{3,4})?$/u,
   rule: "boleto.R1",
+  steps: { symbol: "boleto.R2", alphabet: "boleto.R2", length: "boleto.R1", chars: /[0-9]/u },
 };
-const BARCODE: Shape = {
-  separators: ".- ",
-  upper: false,
-  pattern: /^[0-9]{44}$/u,
-  rule: "boleto.R15",
-};
+const BARCODE = 44;
 const BANK_LINE = 47;
 const SLIP_LINE = 48;
 /** The three fields of a bancario line that end in a check digit, as [start, end] (R6). */
@@ -111,11 +101,17 @@ function barcodeOf(s: string): string {
   return s;
 }
 
-function read(value: unknown): Reading | undefined {
-  const s = canonical(value, SHAPE);
-  if (s === undefined) {
-    return undefined;
+/** The rule of a line whose layout breaks (R3), or of an arrecadacao identifier not 6 to 9 (R8). */
+function kindRule(s: string): string | undefined {
+  const slip = s.startsWith("8");
+  if (s.length === (slip ? BANK_LINE : SLIP_LINE)) {
+    return "boleto.R3";
   }
+  return slip && !"6789".includes(s.charAt(2)) ? "boleto.R8" : undefined;
+}
+
+/** The rule of the first check digit that is wrong (R4, R5, R9, R10), or undefined when all match. */
+function wrongDigitRule(s: string): string | undefined {
   const barcode = barcodeOf(s);
   const bank = !s.startsWith("8");
   const dvAt = bank ? 4 : 3;
@@ -123,11 +119,26 @@ function read(value: unknown): Reading | undefined {
   const dv = valueAt(barcode, dvAt);
   if (bank) {
     const fields = s.length === BANK_LINE ? BANK_FIELDS.map(([a, b]) => s.slice(a, b)) : [];
-    return { barcode, digitsOk: bankDac(rest) === dv && partsOk(fields, mod10) };
+    if (bankDac(rest) !== dv) {
+      return "boleto.R4";
+    }
+    return partsOk(fields, mod10) ? undefined : "boleto.R5";
   }
   const blocks = s.length === SLIP_LINE ? SLIP_BLOCKS.map((at) => s.slice(at, at + 12)) : [];
   const check = blockCheck(s);
-  return { barcode, digitsOk: check(rest) === dv && partsOk(blocks, check) };
+  if (check(rest) !== dv) {
+    return "boleto.R9";
+  }
+  return partsOk(blocks, check) ? undefined : "boleto.R10";
+}
+
+/** The 44 digits of a barcode: `invalid_input` for the wrong shape (R1, R2), or for a payment line (R15). */
+function barcodeOrThrow(fn: string, value: unknown): string {
+  const s = canonicalOrThrow(fn, value, SHAPE);
+  if (s.length !== BARCODE) {
+    throw fail("invalid_input", "boleto.R15", "value is a payment line, not a barcode", fn);
+  }
+  return s;
 }
 
 /** Digits of centavos as an amount with two decimal places (R16, R22). */
@@ -162,12 +173,12 @@ function dueDate(factor: number, from: number): string | null {
 
 /** The first day of the window a due date is in: around `asOf`, or the last known cycle (R19). */
 function windowStart(asOf: unknown): number {
-  if (asOf === undefined) {
+  if (isAbsent(asOf)) {
     return RESTART;
   }
   const day = parseDay(asOf);
   if (day === undefined) {
-    throw badArgument(FN, "asOf", "boleto.R23", "asOf is not an ISO date");
+    throw badArgument(FN, "asOf", "C-OPT-2", "asOf is not an ISO date");
   }
   return day - CYCLE / 2 + 1;
 }
@@ -198,16 +209,16 @@ function slipInfo(barcode: string): BoletoInfo {
  * or an arrecadação slip (44 or 48 digits). Never throws because of the value.
  */
 export function isValid(value: string): boolean {
-  return read(value)?.digitsOk === true;
+  const s = canonical(value, SHAPE);
+  return s !== undefined && kindRule(s) === undefined && wrongDigitRule(s) === undefined;
 }
 
-/** The barcode only, 44 digits; no check digit is checked (R15). */
 /**
  * Returns the 44-digit barcode. Checks the shape only, not the check digits.
- * Throws {@link BrasilInterfaceError} (`invalid_input`) for a value of the wrong shape.
+ * Throws {@link BrasilInterfaceError} (`invalid_input`) for a value of the wrong shape, and for a payment line (R15).
  */
 export function parse(value: string): string {
-  return canonicalOrThrow("boleto.parse", value, BARCODE);
+  return barcodeOrThrow("boleto.parse", value);
 }
 
 /**
@@ -216,14 +227,16 @@ export function parse(value: string): string {
 export function getInfo(value: string, options?: GetInfoOptions): BoletoInfo {
   rejectUndeclared(FN, ["asOf"], options);
   const from = windowStart(options?.asOf);
-  const reading = read(value);
-  if (reading === undefined) {
-    throw fail("invalid_input", "boleto.R14", "value is not a barcode or a payment line");
+  const s = canonicalOrThrow(FN, value, SHAPE);
+  const kind = kindRule(s);
+  if (kind !== undefined) {
+    throw fail("invalid_input", kind, "value is not a barcode or a payment line");
   }
-  if (!reading.digitsOk) {
-    throw fail("invalid_check_digit", "boleto.R14", "check digits do not match");
+  const digits = wrongDigitRule(s);
+  if (digits !== undefined) {
+    throw fail("invalid_check_digit", digits, "check digits do not match");
   }
-  const { barcode } = reading;
+  const barcode = barcodeOf(s);
   if (barcode.startsWith("8")) {
     return slipInfo(barcode);
   }
@@ -268,11 +281,12 @@ function ldOf(s: string): string {
  * and for an arrecadacao identifier outside 6 to 9 (R8).
  */
 export function format(value: string): string {
-  const s = canonicalOrThrow("boleto.format", value, BARCODE);
-  if (s.startsWith("8") && !"6789".includes(s.charAt(2))) {
+  const s = barcodeOrThrow("boleto.format", value);
+  const rule = kindRule(s);
+  if (rule !== undefined) {
     throw fail(
       "invalid_input",
-      "boleto.R8",
+      rule,
       "the identifier of an arrecadacao barcode is not 6 to 9",
       "boleto.format",
     );

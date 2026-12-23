@@ -11,7 +11,7 @@ export interface NbsInfo {
 }
 
 // C-NORM-3: the dot and the space are removed. Nine digits, the first of them 1 (R1, R4).
-const SHAPE: Shape = { separators: ". ", upper: false, pattern: /^1[0-9]{8}$/u, rule: "nbs.R4" };
+const SHAPE: Shape = { separators: ". ", upper: false, pattern: /^1[0-9]{8}$/u, rule: "nbs.R1" };
 
 /** Whether the value is one of the 915 codes of the table (R2). */
 export function isValid(value: string): boolean {

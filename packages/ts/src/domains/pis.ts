@@ -8,7 +8,13 @@ export interface GenerateOptions {
   formatted?: boolean;
 }
 
-const SHAPE: Shape = { separators: " .-", upper: false, pattern: /^[0-9]{11}$/u, rule: "pis.R1" };
+const SHAPE: Shape = {
+  separators: " .-",
+  upper: false,
+  pattern: /^[0-9]{11}$/u,
+  rule: "pis.R1",
+  steps: { symbol: "pis.R2", alphabet: "pis.R1", length: "pis.R1", chars: /[0-9]/u },
+};
 const MASK = "ddd.ddddd.dd-d";
 const W = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
 

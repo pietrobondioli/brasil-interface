@@ -144,7 +144,7 @@ interface Arg {
 /** The key once trimmed and its separators removed: its form must match, else `invalid_argument` (brasilApi.R3, R6, R11, R13). */
 function keyOf(arg: Arg, value: unknown, form: RegExp, strip?: RegExp): string {
   if (!withinCap(value)) {
-    throw badArgument(arg.fn, arg.field, "C-NORM-8", `${arg.field} is over 256 code points`);
+    throw badArgument(arg.fn, arg.field, arg.rule, `${arg.field} is over 256 code points`);
   }
   if (typeof value === "string" && !wellFormed(value)) {
     throw badInput(arg.fn, arg.field, "C-NORM-1", `${arg.field} is not valid text`);
@@ -168,7 +168,7 @@ function intIn(arg: Arg, value: unknown, low: number, high: number): number {
 /** The domain once trimmed and lower-cased in ASCII (brasilApi.R16). */
 function domainOf(fn: string, value: unknown): string {
   if (!withinCap(value)) {
-    throw badArgument(fn, "domain", "C-NORM-8", "domain is over 256 code points");
+    throw badArgument(fn, "domain", "brasilApi.R16", "domain is over 256 code points");
   }
   if (typeof value === "string" && !wellFormed(value)) {
     throw badInput(fn, "domain", "C-NORM-1", "domain is not valid text");

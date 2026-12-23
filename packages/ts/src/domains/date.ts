@@ -1,7 +1,7 @@
 import { BrasilInterfaceError, badArgument } from "../errors.js";
 import { dateHolidays, type DateHolidaysRow } from "../generated/data.js";
 import { dayOf, isoDate, parseDay, weekday } from "../isoDate.js";
-import { rejectUndeclared } from "../options.js";
+import { isAbsent, rejectUndeclared } from "../options.js";
 import { ufOf } from "../uf.js";
 import { convertToWords as numberWords } from "./number.js";
 
@@ -75,7 +75,7 @@ function dateOf(row: HolidayRow, year: number): string | undefined {
 function rowsFor(fn: string, options: { uf?: string } | undefined): HolidayRow[] {
   rejectUndeclared(fn, ["uf"], options);
   const uf = options?.uf;
-  const scope = uf === undefined ? "BR" : ufOf(fn, uf);
+  const scope = isAbsent(uf) ? "BR" : ufOf(fn, uf);
   const rows = dateHolidays.filter((row) => row.uf === "BR" || row.uf === scope);
   if (rows.some((row) => row.answer === "unsupported")) {
     throw new BrasilInterfaceError(

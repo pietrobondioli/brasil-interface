@@ -16,7 +16,13 @@ export interface VoterIdInfo {
   uf: string;
 }
 
-const SHAPE: Shape = { separators: " ", upper: false, pattern: /^[0-9]{12}$/u, rule: "voterId.R1" };
+const SHAPE: Shape = {
+  separators: " ",
+  upper: false,
+  pattern: /^[0-9]{12}$/u,
+  rule: "voterId.R1",
+  steps: { symbol: "voterId.R2", alphabet: "voterId.R2", length: "voterId.R1", chars: /[0-9]/u },
+};
 const W1 = [2, 3, 4, 5, 6, 7, 8, 9];
 const W2 = [7, 8, 9];
 
@@ -64,6 +70,14 @@ function checkDigitsOk(s: string, mode: Mode): boolean {
     acceptedDigits(sum1, uf, mode).includes(dv1) &&
     acceptedDigits(sum2, uf, mode).includes(valueAt(s, 11))
   );
+}
+
+/** The first check digit that is wrong in permissive mode: DV1 (R5), else DV2 (R6). */
+function digitRule(s: string): string {
+  const dv1 = acceptedDigits(weightedSum(s.slice(0, 8), W1), ufCode(s), "permissive").includes(
+    valueAt(s, 10),
+  );
+  return dv1 ? "voterId.R6" : "voterId.R5";
 }
 
 /** A strict-mode voter ID with a random UF in 01-28. */
@@ -125,7 +139,7 @@ export function getInfo(value: string): VoterIdInfo {
       "invalid_check_digit",
       "voterId.getInfo",
       "voterId.getInfo: check digits do not match",
-      { rule: "voterId.R8" },
+      { rule: digitRule(s) },
     );
   }
   return { uf };

@@ -12,6 +12,8 @@ export interface Shape {
   readonly rule: string;
   /** Which rule each step breaks, when the domain names them. Without it every wrong shape gives `rule`. */
   readonly steps?: Steps;
+  /** The rule of a wrong value, for a domain that orders its own checks (iban). Gets the folded value, undefined when over the cap. */
+  readonly broken?: (s: string | undefined) => string;
 }
 
 /** The rules of the three normalisation steps a wrong shape can break, checked in this order. */
@@ -24,8 +26,8 @@ export interface Steps {
   readonly length: string;
   /** One allowed character, e.g. `/[0-9]/u`. Tested once per character, so it must not be global. */
   readonly chars: RegExp;
-  /** The length of the canonical form. */
-  readonly size: number;
+  /** The length of the canonical form, when a value of the right alphabet can have another length. */
+  readonly size?: number;
 }
 
 const MAX_CODE_POINTS = 256; // C-NORM-8
@@ -79,7 +81,8 @@ export function foldedName(value: unknown): string | undefined {
     .join("");
 }
 
-const SYMBOL = /[^\p{L}\p{N}]/u;
+// Every character that is not an ASCII letter or digit (C-NORM-3). Separators are gone by now.
+const SYMBOL = /[^0-9A-Za-z]/u;
 
 /** The value trimmed, without separators and with ASCII a-z folded, or undefined when it is not a string or is over the cap. */
 function folded(value: unknown, shape: Shape): string | undefined {
@@ -103,6 +106,9 @@ export function canonical(value: unknown, shape: Shape): string | undefined {
 /** The rule a value of the wrong shape breaks: the first of the steps in `shape.steps` that fails, else `shape.rule`. */
 function brokenRule(s: string | undefined, shape: Shape): string {
   const { steps } = shape;
+  if (shape.broken !== undefined) {
+    return shape.broken(s);
+  }
   if (steps === undefined) {
     return shape.rule;
   }

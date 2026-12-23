@@ -29,15 +29,18 @@ const DASH = /-/u;
 const EIGHT_DIGITS = /^[0-9]{8}$/u;
 /** The shortest city or street that a search takes (cep.R13). */
 const MIN_SEARCH = 3;
+const SYMBOL = /[^0-9A-Za-z]/u; // cep.R2: anything but an ASCII letter or digit (separators are gone)
+const LETTER = /[A-Za-z]/u; // cep.R3
 
 /** The CEP once trimmed and without its separators, or `invalid_input` (cep.R9). */
 function cepOf(fn: string, value: unknown): string {
   if (!withinCap(value)) {
-    throw badInput(fn, "cep", "C-NORM-8", "cep is over 256 code points");
+    throw badInput(fn, "cep", "cep.R1", "cep is over 256 code points");
   }
   const key = trimmed(value).replace(SEPARATORS, "");
   if (!EIGHT_DIGITS.test(key)) {
-    throw badInput(fn, "cep", "cep.R9", "cep is not 8 digits");
+    const rule = SYMBOL.test(key) ? "cep.R2" : LETTER.test(key) ? "cep.R3" : "cep.R1";
+    throw badInput(fn, "cep", rule, "cep is not 8 digits");
   }
   return key;
 }
@@ -64,12 +67,14 @@ function termOf(fn: string, field: string, value: unknown): string {
 
 /** The provider and the client options of one call. `provider` is taken out here: the client refuses unknown options (C-OPT-1). */
 function clientFor(fn: string, options: unknown): Client & { provider: "viaCep" | "brasilApi" } {
-  if (Object.prototype.toString.call(options) !== "[object Object]") {
+  const given: unknown = options ?? {};
+  if (Object.prototype.toString.call(given) !== "[object Object]") {
     throw badArgument(fn, "options", "C-OPT-1", "options must be an object");
   }
-  const { provider = "viaCep", ...rest } = options as GetAddressInfoOptions;
+  const { provider: chosen, ...rest } = given as GetAddressInfoOptions;
+  const provider = chosen ?? "viaCep"; // null is not given (DEC-334)
   if (provider !== "viaCep" && provider !== "brasilApi") {
-    throw badArgument(fn, "provider", "cep.R23", "provider is not viaCep or brasilApi");
+    throw badArgument(fn, "provider", "C-OPT-2", "provider is not viaCep or brasilApi");
   }
   return { ...clientOf(fn, provider === "viaCep" ? VIA_CEP : BRASIL_API, rest), provider };
 }
