@@ -52,8 +52,15 @@ class ApisIbgeTest < Minitest::Test
   end
 
   def test_a_code_that_is_not_seven_digits_is_invalid_argument
-    assert_equal :invalid_argument, invalid_argument { Ibge.send(:code_of, "f", "\xFF".b) }
-    assert_equal :invalid_argument, invalid_argument { Ibge.send(:code_of, "f", 1400100) }
+    assert_equal :invalid_argument, invalid_argument { Ibge.send(:code_of, "f", "123") }
+  end
+
+  def test_a_code_that_is_not_utf8_text_is_invalid_input # DEC-342
+    assert_equal :invalid_input, assert_raises(BrasilInterface::ApiError) { Ibge.send(:code_of, "f", "\xFF".b) }.kind
+  end
+
+  def test_a_code_that_is_not_a_string_is_invalid_input # DEC-342
+    assert_equal :invalid_input, assert_raises(BrasilInterface::ApiError) { Ibge.send(:code_of, "f", 1400100) }.kind
   end
 
   def test_a_reply_that_is_not_a_list_is_upstream

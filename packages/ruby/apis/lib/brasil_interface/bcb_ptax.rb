@@ -31,9 +31,8 @@ module BrasilInterface
 
     # The currency in upper case ASCII, three letters, or the error of R1.
     def currency_of(fn, value)
-      unless value.is_a?(String) && Apis::Text.within_cap?(value) && !Apis::Http.text(value).nil?
-        raise ApiError.new(:invalid_input, fn, "bcbPtax.R1", "#{fn}: currency is not valid text", field: "currency")
-      end
+      raise ApiError.new(:invalid_input, fn, "bcbPtax.R1", "#{fn}: currency is over 256 code points", field: "currency") unless Apis::Text.within_cap?(value)
+      raise ApiError.new(:invalid_input, fn, "bcbPtax.R1", "#{fn}: currency is not valid text", field: "currency") if Apis::Http.text(value).nil?
 
       code = Apis::Text.trimmed(value).upcase(:ascii)
       return code if CURRENCY.match?(code)

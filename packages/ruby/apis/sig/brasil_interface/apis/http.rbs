@@ -5,6 +5,10 @@ module BrasilInterface
       USER_AGENT: String
       DEFAULT_TIMEOUT: Integer
       LONGEST_TIMEOUT: Integer
+      MAX_WAIT: Integer
+      MAX_BODY: Integer
+      REFUSED: Regexp
+      BRACKETS: Regexp
       WAITS: Array[Integer]
       RETRY_STATUS: Array[Integer]
       AGENT: Regexp
@@ -37,6 +41,8 @@ module BrasilInterface
       end
 
       def self?.text: (untyped value) -> String?
+      def self?.encoded: (String url) -> String
+      def self?.percent: (String char) -> String
       def self?.absolute_http?: (untyped value) -> bool
       def self?.client: (String fn, String default_url, ?base_url: untyped, ?timeout: untyped, ?user_agent: untyped) -> Client
       def self?.get: (Client client, String path, ?attempt: Integer, ?refusal: Refusal?) -> Reply
@@ -48,7 +54,10 @@ module BrasilInterface
       def self?.mismatch: (String fn) -> ApiError
       def self?.fetch: (Client client, String path) -> Reply
       def self?.send_request: (Client client, String path) -> Reply
+      def self?.reply_of: (String fn, untyped response) -> Reply
+      def self?.fetch_reply: (untyped http, untyped request, String fn) -> Reply
       def self?.retry_after: (untyped header) -> Integer?
+      def self?.wait_of: (Integer seconds) -> Integer?
       def self?.http_date: (String text) -> Time?
       def self?.full_year: (Integer year) -> Integer
     end

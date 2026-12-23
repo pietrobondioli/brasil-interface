@@ -14,12 +14,14 @@ module BrasilInterface
       USER_AGENT = "brasil-interface/#{VERSION}"
       DEFAULT_TIMEOUT = 10 # seconds
       LONGEST_TIMEOUT = 1_000_000_000 # seconds; a longer timeout is clamped (C-NET-2)
+      MAX_WAIT = 2_147_483_647 # the largest Retry-After wait, in seconds (DEC-343)
+      MAX_BODY = 10_485_760 # a 2xx or 404 body over this, before decoding, is upstream (DEC-340)
       WAITS = [1, 2].freeze # seconds before the first and the second retry (C-NET-3)
       RETRY_STATUS = [502, 503, 504].freeze
       # Printable ASCII and not only spaces: a line break would start another header (C-NET-2).
       AGENT = /\A *[!-~][ -~]*\z/
-      # The clock of an HTTP date: hour, minute and second (a leap second is 60). The year of the second form has two digits.
-      CLOCK = "(?:[01][0-9]|2[0-3]):[0-5][0-9]:(?:[0-5][0-9]|60)"
+      # The clock of an HTTP date: hour, minute and second. A leap second (60) names no instant here (DEC-344).
+      CLOCK = "(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]"
       # The three forms of an HTTP date (RFC 9110, section 5.6.7).
       HTTP_DATES = [
         /\A(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), (?<day>[0-9]{2}) (?<month>[A-Z][a-z]{2}) (?<year>[0-9]{4}) (?<time>#{CLOCK}) GMT\z/,
@@ -45,12 +47,28 @@ module BrasilInterface
         Client.new(fn:, base_url: base_url.delete_suffix("/"), timeout: [timeout, LONGEST_TIMEOUT].min, user_agent:)
       end
 
-      # `value` as valid UTF-8 text, or nil when it is not a string of valid UTF-8 (C-NORM-1).
+      # `value` as valid UTF-8 text, or nil when it is not a string of valid UTF-8 (C-NORM-1). A string in another
+      # encoding, such as UTF-16, is not UTF-8 text, even when its bytes are valid UTF-8.
       def text(value)
-        return nil unless value.is_a?(String)
+        return nil unless value.is_a?(String) && [Encoding::UTF_8, Encoding::BINARY, Encoding::US_ASCII].include?(value.encoding)
 
         utf8 = value.dup.force_encoding(Encoding::UTF_8)
         utf8 if utf8.valid_encoding?
+      end
+
+      # The characters URI.parse refuses (C-NET-2 allows them; DEC-348) and a `%` not followed by two hex digits.
+      REFUSED = /[{}|^`"<>\\]|%(?![0-9A-Fa-f]{2})/
+      BRACKETS = /[\[\]]/
+
+      # `url` as URI.parse reads it: the refused characters are percent-encoded, and the brackets of an IPv6 host stay.
+      def encoded(url)
+        host = url[%r{\A[^/]*//[^/]*}].to_s
+        rest = url.delete_prefix(host).gsub(REFUSED) { percent(it) }.gsub(BRACKETS) { percent(it) }
+        host.gsub(REFUSED) { percent(it) } + rest
+      end
+
+      def percent(char)
+        format("%%%02X", char.ord)
       end
 
       # Whether `value` is an absolute http or https URL with a host, and no query or fragment (C-NET-2).
@@ -59,7 +77,7 @@ module BrasilInterface
         url = text(value)
         return false unless url && /\A[!-~]+\z/.match?(url) && !/[?#]/.match?(url)
 
-        uri = URI.parse(url)
+        uri = URI.parse(encoded(url))
         uri.is_a?(URI::HTTP) && !uri.host.to_s.empty? && (1..65_535).cover?(uri.port)
       rescue URI::InvalidURIError
         false
@@ -150,25 +168,51 @@ module BrasilInterface
 
       # The whole reply to one GET. Net::HTTP does not follow a redirect, so a 3xx is the reply.
       def send_request(client, path)
-        uri = URI.parse("#{client.base_url}#{path}")
+        uri = URI.parse(encoded("#{client.base_url}#{path}"))
 
         request = Net::HTTP::Get.new(uri, "accept" => "application/json", "user-agent" => client.user_agent)
         # max_retries = 0: Net::HTTP would retry a dropped GET once on its own; the retries of C-NET-3 are ours.
-        response = Net::HTTP.start(uri.host.to_s, uri.port, use_ssl: uri.scheme == "https") do |http|
+        Net::HTTP.start(uri.hostname.to_s, uri.port, use_ssl: uri.scheme == "https") do |http|
           http.max_retries = 0
-          http.request(request)
+          fetch_reply(http, request, client.fn)
         end
-        Reply.new(status: response.code.to_i, retry_after: response["retry-after"], text: response.body.to_s)
+      end
+
+      # The reply to one request, read by `reply_of` while the response is open (DEC-340).
+      def fetch_reply(http, request, fn)
+        reply = nil #: Reply?
+        http.request(request) { |response| reply = reply_of(fn, response) }
+        reply or raise ApiError.new(:network, fn, "C-ERR-2", "#{fn}: no reply")
+      end
+
+      # The reply of a response. Only a 2xx or 404 body is read, up to 10 MiB, and it must be UTF-8 (DEC-340, DEC-341).
+      def reply_of(fn, response)
+        status = response.code.to_i
+        retry_after = response["retry-after"]
+        return Reply.new(status:, retry_after:, text: "") unless status.between?(200, 299) || status == 404
+
+        body = "".b
+        response.read_body do |chunk|
+          body << chunk
+          raise ApiError.new(:upstream, fn, "C-ERR-2", "#{fn}: the body is over 10 MiB") if body.bytesize > MAX_BODY
+        end
+        text = text(body) || raise(ApiError.new(:upstream, fn, "C-ERR-2", "#{fn}: the body is not UTF-8"))
+        Reply.new(status:, retry_after:, text:)
       end
 
       # Seconds a Retry-After header asks for: delta-seconds, or an HTTP date (0 once past). Spaces and tabs around
       # the value are not part of it. Other text gives nil.
       def retry_after(header)
         text = header.to_s[/[^ \t](?:.*[^ \t])?/m].to_s
-        return text.to_i if text.match?(/\A[0-9]+\z/)
+        return wait_of(text.to_i) if text.match?(/\A[0-9]+\z/)
 
         instant = http_date(text)
-        [(instant - Time.now).round, 0].max unless instant.nil?
+        wait_of([(instant - Time.now).round, 0].max) unless instant.nil?
+      end
+
+      # The wait in seconds, or nil above the cap: a larger count is no wait (DEC-343).
+      def wait_of(seconds)
+        seconds if seconds <= MAX_WAIT
       end
 
       # The instant an HTTP date names, in UTC, or nil for text in none of the three forms or a date that is not real.
