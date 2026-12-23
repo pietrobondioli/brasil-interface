@@ -104,6 +104,11 @@ defmodule BrasilInterface.LegalNatureTest do
     assert Enum.all?(fives, &(&1.category == "5"))
   end
 
+  test "list_by_category! gives the records, and raises for a category outside 1 to 5" do
+    assert length(LegalNature.list_by_category!(" 4 ")) == 6
+    assert_raise Error, fn -> LegalNature.list_by_category!("6") end
+  end
+
   test "list_by_category rejects anything that is not 1 to 5 as invalid_argument naming category" do
     for v <- [nil, "0", "6", "", "15", "1.0", "\u0661"] do
       assert {:error,

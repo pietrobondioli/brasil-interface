@@ -103,6 +103,14 @@ defmodule BrasilInterface.LegalNature do
     end
   end
 
+  @doc "Like `list_by_category/1`, raising on error."
+  @spec list_by_category!(String.t()) :: [Info.t()]
+  def list_by_category!(category) do
+    category
+    |> list_by_category()
+    |> Error.unwrap!()
+  end
+
   defp canonical(function, value),
     do: Normalise.canonical(function, value, @separators, @shape, @rule)
 

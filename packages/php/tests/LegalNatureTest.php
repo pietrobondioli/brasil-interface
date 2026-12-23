@@ -90,7 +90,9 @@ final class LegalNatureTest extends TestCase
     public function testGenerateGivesOneCodeOfTheTable(): void
     {
         for ($i = 0; $i < 20; $i++) {
-            self::assertTrue(LegalNature::isValid(LegalNature::generate()));
+            $code = LegalNature::generate();
+            self::assertMatchesRegularExpression('/\A[0-9]{4}\z/', $code);
+            self::assertTrue(LegalNature::isValid($code));
         }
     }
 
