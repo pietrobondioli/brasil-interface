@@ -59,11 +59,12 @@ public class NetworkTests
     }
 
     [Fact]
-    public async Task AByteOrderMarkIsNotPartOfTheText()
+    public async Task AByteOrderMarkIsKeptSoTheBodyIsNotJsonAndIsUpstream()
     {
         byte[] body = [0xEF, 0xBB, 0xBF, .. Encoding.UTF8.GetBytes("[]")];
         using var script = new Script(Bytes(200, body));
-        Assert.Empty(await Ibge.ListRegionsAsync(null, script.Http));
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.ListRegionsAsync(null, script.Http));
+        Assert.Equal(ApiErrorKind.Upstream, error.Kind);
     }
 
     [Fact]
@@ -141,6 +142,8 @@ public class NetworkTests
     [InlineData("Sun, 06 Nov 1994 08:49:60 GMT")]
     [InlineData("Sun, 06 Nov 1994 24:00:00 GMT")]
     [InlineData("Sun, 06 Nov 1994 08:60:00 GMT")]
+    [InlineData("Xyz, 06 Nov 1994 08:49:37 GMT")]
+    [InlineData("Sunday, 06 Nov 1994 08:49:37 GMT")]
     public void AnImpossibleHttpDateIsNoWait(string header)
     {
         Assert.Null(Http.RetryAfterOf(header));
@@ -195,14 +198,131 @@ public class NetworkTests
     }
 
     [Fact]
-    public async Task ACodeOfMoreThan256CodePointsOrNotTextIsInvalidInputBeforeAnyRequest()
+    public async Task ACodeOfMoreThan256CodePointsIsInvalidArgumentAndNotTextIsInvalidInputBeforeAnyRequest()
     {
         using var script = new Script();
         BrasilInterfaceApiException overCap = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.GetCnaeAsync(new string('1', 256) + "\ud800", null, script.Http));
-        Assert.Equal((ApiErrorKind.InvalidInput, "C-NORM-8"), (overCap.Kind, overCap.Rule));
+        Assert.Equal((ApiErrorKind.InvalidArgument, "C-NORM-8"), (overCap.Kind, overCap.Rule));
 
         BrasilInterfaceApiException notText = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.GetCnaeAsync(new string('1', 255) + "\ud800", null, script.Http));
         Assert.Equal((ApiErrorKind.InvalidInput, "C-NORM-1"), (notText.Kind, notText.Rule));
+        Assert.Empty(script.Uris);
+    }
+
+    /// <summary>The user info, the backslash, a dot segment and a port with a leading zero are refused before any request (DEC-348, DEC-350). A percent sign in a host never reaches here: System.Uri refuses it when the caller builds the Uri.</summary>
+    [Theory]
+    [InlineData("https://user@h.test/")]
+    [InlineData("https://user:secret@h.test/")]
+    [InlineData("http://h.test/a\\b")]
+    [InlineData("https://h.test/a/../b")]
+    [InlineData("https://h.test/%2e/b")]
+    [InlineData("https://h.test:08/")]
+    public async Task AUserInfoBackslashDotSegmentOrHostPercentIsInvalidArgumentBeforeAnyRequest(string root)
+    {
+        using var script = new Script();
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.ListRegionsAsync(new ClientOptions { BaseUrl = new Uri(root) }, script.Http));
+        Assert.Equal((ApiErrorKind.InvalidArgument, "baseUrl"), (error.Kind, error.Field));
+        Assert.DoesNotContain("secret", error.Message, StringComparison.Ordinal);
+        Assert.Empty(script.Uris);
+    }
+
+    /// <summary>A 429 or a 500 whose body stalls is decided by its status once the headers are in (DEC-340).</summary>
+    [Theory]
+    [InlineData(429, ApiErrorKind.RateLimited)]
+    [InlineData(500, ApiErrorKind.Upstream)]
+    public async Task AStalledBodyOfAnErrorStatusIsDecidedByItsStatusAtOnce(int status, ApiErrorKind kind)
+    {
+        using var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        int connections = 0;
+        Task server = Task.Run(async () =>
+        {
+            using TcpClient peer = await listener.AcceptTcpClientAsync().ConfigureAwait(false);
+            Interlocked.Increment(ref connections);
+            NetworkStream stream = peer.GetStream();
+            _ = await stream.ReadAsync(new byte[4096]).ConfigureAwait(false);
+            await stream.WriteAsync(Encoding.ASCII.GetBytes($"HTTP/1.1 {status} X\r\nRetry-After: 7\r\nContent-Length: 100\r\n\r\nshort")).ConfigureAwait(false);
+            await Task.Delay(TimeSpan.FromSeconds(3)).ConfigureAwait(false);
+        });
+
+        var clock = Stopwatch.StartNew();
+        var options = new ClientOptions { BaseUrl = new Uri($"http://127.0.0.1:{Port(listener)}/") };
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.ListRegionsAsync(options));
+        Assert.Equal(kind, error.Kind);
+        Assert.True(clock.Elapsed < TimeSpan.FromSeconds(2), $"took {clock.Elapsed}");
+        Assert.Equal(1, Volatile.Read(ref connections));
+        listener.Stop();
+        await server.ConfigureAwait(true);
+    }
+
+    /// <summary>A body cut before its Content-Length is a network error, retried twice (C-NET-3).</summary>
+    [Fact]
+    public async Task ABodyCutBeforeItsLengthIsNetworkAfterRetries()
+    {
+        using var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        int connections = 0;
+        Task server = Task.Run(async () =>
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                using TcpClient peer = await listener.AcceptTcpClientAsync().ConfigureAwait(false);
+                Interlocked.Increment(ref connections);
+                NetworkStream stream = peer.GetStream();
+                _ = await stream.ReadAsync(new byte[4096]).ConfigureAwait(false);
+                await stream.WriteAsync(Encoding.ASCII.GetBytes("HTTP/1.1 200 OK\r\nContent-Length: 100\r\n\r\nshort")).ConfigureAwait(false);
+            }
+        });
+
+        var options = new ClientOptions { BaseUrl = new Uri($"http://127.0.0.1:{Port(listener)}/") };
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.ListRegionsAsync(options));
+        Assert.Equal(ApiErrorKind.Network, error.Kind);
+        await server.ConfigureAwait(true);
+        Assert.Equal(3, Volatile.Read(ref connections));
+        listener.Stop();
+    }
+
+    /// <summary>Two Retry-After headers give no wait (DEC-343).</summary>
+    [Fact]
+    public async Task TwoRetryAfterHeadersGiveNoWait()
+    {
+        using var script = new Script(Script.Reply(429, "", ("Retry-After", "5"), ("Retry-After", "9")));
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.ListRegionsAsync(null, script.Http));
+        Assert.Equal(ApiErrorKind.RateLimited, error.Kind);
+        Assert.Null(error.RetryAfter);
+    }
+
+    /// <summary>A null identifier is invalid_input before any request (DEC-342).</summary>
+    [Fact]
+    public async Task ANullIdentifierIsInvalidInputBeforeAnyRequest()
+    {
+        using var script = new Script();
+        var calls = new List<Func<Task>>
+        {
+            () => BrasilApi.CnpjAsync(null, null, script.Http),
+            () => BrasilApi.DddAsync(null, null, script.Http),
+            () => BrasilApi.IsbnAsync(null, null, script.Http),
+            () => BrasilApi.NcmAsync(null, null, script.Http),
+            () => BrasilApi.RegistroBrAvailabilityAsync(null, null, script.Http),
+        };
+        foreach (Func<Task> call in calls)
+        {
+            BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(call);
+            Assert.Equal((ApiErrorKind.InvalidInput, "C-NORM-1"), (error.Kind, error.Rule));
+        }
+
+        Assert.Empty(script.Uris);
+    }
+
+    /// <summary>A city or a street over 256 code points is invalid_input before any request (C-NORM-8).</summary>
+    [Fact]
+    public async Task ACityOrStreetOver256CodePointsIsInvalidInputBeforeAnyRequest()
+    {
+        using var script = new Script();
+        BrasilInterfaceApiException city = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetInfoByAddressAsync("SP", new string('a', 257), "Rua", null, script.Http));
+        Assert.Equal((ApiErrorKind.InvalidInput, "C-NORM-8"), (city.Kind, city.Rule));
+        BrasilInterfaceApiException street = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetInfoByAddressAsync("SP", "Sao Paulo", new string('a', 257), null, script.Http));
+        Assert.Equal((ApiErrorKind.InvalidInput, "C-NORM-8"), (street.Kind, street.Rule));
         Assert.Empty(script.Uris);
     }
 

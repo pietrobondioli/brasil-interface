@@ -31,12 +31,16 @@ internal static class Http
     private static readonly Regex UrlForm = new(@"\A[!-~]+\z", RegexOptions.CultureInvariant);
     private static readonly Regex SecondsForm = new(@"\A[0-9]+\z", RegexOptions.CultureInvariant);
 
+    // An absolute http or https URL as written: no user info, backslash, query or fragment (DEC-348, DEC-350). The port has no leading zero.
+    private static readonly Regex BaseUrlForm = new(@"\A(?i:https?)://(\[[0-9A-Fa-f:.]+\]|[^/?#:@%\[\]\\]+)(:[1-9][0-9]{0,4})?(/[^?#\\]*)?\z", RegexOptions.CultureInvariant);
+    private static readonly Regex DotSegmentForm = new(@"/(?:\.|%2[eE]){1,2}(?=/|\z)", RegexOptions.CultureInvariant);
+
     // The three forms of an HTTP date (RFC 9110, section 5.6.7). Names are read as English text, never by culture.
     private static readonly Regex[] DateForms =
     [
-        new(@"\A[A-Z][a-z]{2}, (?<day>[0-9]{2}) (?<month>[A-Z][a-z]{2}) (?<year>[0-9]{4}) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) GMT\z", RegexOptions.CultureInvariant),
-        new(@"\A[A-Z][a-z]{5,8}, (?<day>[0-9]{2})-(?<month>[A-Z][a-z]{2})-(?<year>[0-9]{2}) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) GMT\z", RegexOptions.CultureInvariant),
-        new(@"\A[A-Z][a-z]{2} (?<month>[A-Z][a-z]{2}) (?<day>[ 0-9][0-9]) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) (?<year>[0-9]{4})\z", RegexOptions.CultureInvariant),
+        new(@"\A(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), (?<day>[0-9]{2}) (?<month>[A-Z][a-z]{2}) (?<year>[0-9]{4}) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) GMT\z", RegexOptions.CultureInvariant),
+        new(@"\A(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), (?<day>[0-9]{2})-(?<month>[A-Z][a-z]{2})-(?<year>[0-9]{2}) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) GMT\z", RegexOptions.CultureInvariant),
+        new(@"\A(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (?<month>[A-Z][a-z]{2}) (?<day>[ 0-9][0-9]) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) (?<year>[0-9]{4})\z", RegexOptions.CultureInvariant),
     ];
     private static readonly string[] Months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -57,9 +61,9 @@ internal static class Http
 
         // OriginalString, not Query: a bare ? or # leaves no query or fragment to read, and the path would be swallowed.
         Uri? baseUrl = given.BaseUrl;
-        if (baseUrl is not null && (!baseUrl.IsAbsoluteUri || baseUrl.Scheme is not ("http" or "https") || baseUrl.Host.Length == 0 || baseUrl.Port == 0 || !UrlForm.IsMatch(baseUrl.OriginalString) || baseUrl.OriginalString.IndexOfAny(['?', '#']) >= 0))
+        if (baseUrl is not null && (!baseUrl.IsAbsoluteUri || baseUrl.Scheme is not ("http" or "https") || baseUrl.Host.Length == 0 || baseUrl.Port == 0 || !UrlForm.IsMatch(baseUrl.OriginalString) || !BaseUrlForm.IsMatch(baseUrl.OriginalString) || DotSegmentForm.IsMatch(baseUrl.OriginalString)))
         {
-            throw BrasilInterfaceApiException.BadArgument(fn, "baseUrl", "C-NET-2", "baseUrl must be an absolute http or https URL with a host and no ? or #");
+            throw BrasilInterfaceApiException.BadArgument(fn, "baseUrl", "C-NET-2", "baseUrl must be an absolute http or https URL with a host and no user info, ?, #, backslash or dot segment");
         }
 
         string agent = given.UserAgent ?? $"brasil-interface/{Version}";
@@ -135,7 +139,7 @@ internal static class Http
     /// <summary>Whether the body of a reply with this status is read: a 2xx, and a 404 that can carry the reason (DEC-340).</summary>
     internal static bool ReadsBody(int status) => status is (>= 200 and < 300) or 404;
 
-    /// <summary>The text of a read body: at most 10 MiB and valid UTF-8, else upstream (DEC-340, DEC-341). A byte order mark is not part of it.</summary>
+    /// <summary>The text of a read body: at most 10 MiB and valid UTF-8, else upstream (DEC-340, DEC-341). A byte order mark is kept: it is not JSON.</summary>
     private static string TextOf(string fn, byte[] body)
     {
         if (body.Length > MaxBody)
@@ -143,10 +147,9 @@ internal static class Http
             throw new BrasilInterfaceApiException(ApiErrorKind.Upstream, fn, "C-ERR-2", $"{fn}: reply body is over 10 MiB");
         }
 
-        int start = body.AsSpan().StartsWith(Encoding.UTF8.Preamble) ? Encoding.UTF8.Preamble.Length : 0;
         try
         {
-            return StrictUtf8.GetString(body, start, body.Length - start);
+            return StrictUtf8.GetString(body);
         }
         catch (DecoderFallbackException e)
         {
@@ -189,7 +192,9 @@ internal static class Http
             if (response.StatusCode == System.Net.HttpStatusCode.TooManyRequests)
             {
                 // NonValidated gives the header as the server sent it; the typed RetryAfter would reformat some forms.
-                string header = response.Headers.NonValidated.TryGetValues("Retry-After", out var values) ? values.First() : "";
+                // One Retry-After header is read; two or more give no wait (DEC-343).
+                string[] headers = response.Headers.NonValidated.TryGetValues("Retry-After", out var values) ? [.. values] : [];
+                string header = headers.Length == 1 ? headers[0] : "";
                 throw new BrasilInterfaceApiException(ApiErrorKind.RateLimited, client.Fn, "C-ERR-2", $"{client.Fn}: HTTP 429", RetryAfterOf(header));
             }
 

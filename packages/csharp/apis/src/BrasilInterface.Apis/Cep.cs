@@ -125,9 +125,14 @@ public static class Cep
         && reply.TryGetProperty("erro", out JsonElement erro)
         && (erro.ValueKind == JsonValueKind.True || (erro.ValueKind == JsonValueKind.String && erro.GetString() == "true"));
 
-    /// <summary>A search term once trimmed, or invalid_input when it is not text or has fewer than 3 characters (cep.R13, C-NORM-1).</summary>
+    /// <summary>A search term once trimmed, or invalid_input when it is over 256 code points (C-NORM-8), not text, or has fewer than 3 characters (cep.R13, C-NORM-1).</summary>
     private static string TermOf(string fn, string field, string? value)
     {
+        if (!Text.WithinCap(value))
+        {
+            throw BrasilInterfaceApiException.BadInput(fn, field, "C-NORM-8", $"{field} is over 256 code points");
+        }
+
         if (!Text.WellFormed(value))
         {
             throw BrasilInterfaceApiException.BadInput(fn, field, "C-NORM-1", $"{field} is not valid text");

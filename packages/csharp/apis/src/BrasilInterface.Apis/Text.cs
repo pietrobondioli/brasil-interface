@@ -54,12 +54,12 @@ internal static class Text
         return uf;
     }
 
-    /// <summary>A code of seven ASCII digits, or invalid_argument (ibge.R2). Over 256 code points, null or not text is invalid_input first (DEC-342, DEC-345).</summary>
+    /// <summary>A code of seven ASCII digits, or invalid_argument (ibge.R2). Over 256 code points is invalid_argument; null or not text is invalid_input (DEC-342, DEC-345).</summary>
     internal static string CodeOf(string fn, string? value)
     {
         if (!WithinCap(value))
         {
-            throw BrasilInterfaceApiException.BadInput(fn, "code", "C-NORM-8", "code is over 256 code points");
+            throw BrasilInterfaceApiException.BadArgument(fn, "code", "C-NORM-8", "code is over 256 code points");
         }
 
         if (value is null || !WellFormed(value))
