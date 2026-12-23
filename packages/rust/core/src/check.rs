@@ -3,21 +3,14 @@
 
 use crate::explain::{Link, Step, Term, Trace};
 
-/// The end of the value the first weight belongs to.
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum End {
-    Left,
-    Right,
-}
-
-/// Sum of `value * weight`, each product through `add`. `inputs` are the values and their weights,
-/// starting at the end `from`; `at` gives the positions in the canonical form, always from the left.
+/// Sum of `value * weight`, each product through `add`. `inputs` are the values and their weights;
+/// `from_left` puts their terms in the order of `at`, the positions in the canonical form.
 fn sum(
     t: &mut impl Trace,
     rule: &'static str,
     at: impl IntoIterator<Item = usize>,
-    from: End,
     inputs: impl Iterator<Item = (u32, u32)> + Clone,
+    from_left: fn(&mut [Term]),
     add: fn(u32) -> u32,
 ) -> u32 {
     let terms = inputs.map(|(value, weight)| Term {
@@ -30,9 +23,7 @@ fn sum(
     let total = terms.clone().map(|term| term.added).sum();
     t.step(|| {
         let mut terms: Vec<Term> = terms.collect();
-        if from == End::Right {
-            terms.reverse();
-        }
+        from_left(&mut terms);
         for (term, position) in terms.iter_mut().zip(at) {
             term.position = Some(position);
         }
@@ -50,7 +41,7 @@ pub fn weighted(
     weights: &[u32],
 ) -> u32 {
     let inputs = values.iter().copied().zip(weights.iter().copied());
-    sum(t, rule, at, End::Left, inputs, |product| product)
+    sum(t, rule, at, inputs, |_| {}, |product| product)
 }
 
 /// Sum of `value * weight`, the weights being `cycle` from the right, repeated.
@@ -63,7 +54,7 @@ pub fn weighted_from_right(
     cycle: impl Iterator<Item = u32> + Clone,
 ) -> u32 {
     let inputs = values.iter().rev().copied().zip(cycle.cycle());
-    sum(t, rule, at, End::Right, inputs, |product| product)
+    sum(t, rule, at, inputs, <[Term]>::reverse, |product| product)
 }
 
 /// `of mod modulus`.
@@ -121,7 +112,7 @@ pub fn mod10(
     d: &[u32],
 ) -> u32 {
     let inputs = d.iter().rev().copied().zip([2, 1].into_iter().cycle());
-    let total = sum(t, rule, at, End::Right, inputs, |p| p / 10 + p % 10);
+    let total = sum(t, rule, at, inputs, <[Term]>::reverse, |p| p / 10 + p % 10);
     mod10_complement(t, rule, total)
 }
 
