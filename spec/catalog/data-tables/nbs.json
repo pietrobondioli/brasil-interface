@@ -1,0 +1,18 @@
+{
+  "id": "data.nbs",
+  "table": "NBS 2.0 codes (915 rows: nine-digit code and title, the codes both copies of Anexo I give with the same title)",
+  "sources": [
+    "nbs-anexo-i-2.0",
+    "rfb-scs-2000-2018-anexo-i"
+  ],
+  "licence": "Anexo I of Portaria Conjunta RFB/SCS 2.000/2018, a legal act (Lei 9.610/1998 art. 8 IV, DEC-133); the MDIC site footer says CC BY-ND 3.0 for the site content only. No licence stated in the archived copy",
+  "usedBy": [
+    "nbs.get",
+    "nbs.isValid"
+  ],
+  "partialHolds": [],
+  "status": "ship",
+  "hold": null,
+  "doc": "written",
+  "provenance": "official"
+}

@@ -35,6 +35,7 @@ defmodule BrasilInterface.Registry do
     "legalProcess" => "LegalProcess",
     "licensePlate" => "LicensePlate",
     "municipality" => "Municipality",
+    "nbs" => "Nbs",
     "nfeKey" => "NfeKey",
     "nfseKey" => "NfseKey",
     "passport" => "Passport",
@@ -43,6 +44,7 @@ defmodule BrasilInterface.Registry do
     "pixCode" => "PixCode",
     "renavam" => "Renavam",
     "rg" => "Rg",
+    "serviceItem" => "ServiceItem",
     "state" => "State",
     "vin" => "Vin",
     "voterId" => "VoterId"

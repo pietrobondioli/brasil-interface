@@ -10,7 +10,6 @@ output is already in ruff's layout.
 """
 
 import json
-import unicodedata
 
 from tools.codegen import model, names
 
@@ -215,11 +214,8 @@ def literal(v: object) -> str:
         text = "'" + v.replace("\\", "\\\\") + "'"
     else:
         text = json.dumps(v, ensure_ascii=False)
-    # RUF001 reads a dash and the right single quote as ASCII look-alikes, so they are written as escapes.
-    return "".join(
-        f"\\u{ord(c):04x}" if not c.isascii() and (c == "\u2019" or unicodedata.category(c) == "Pd") else c
-        for c in text
-    )
+    # Ruff RUF001 flags an en dash and a right single quote in source text, so the cell writes them as escapes.
+    return text.replace("\u2013", "\\u2013").replace("\u2019", "\\u2019")
 
 
 def key_table(name: str, table: model.KeyTable) -> list[str]:

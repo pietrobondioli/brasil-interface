@@ -40,6 +40,7 @@ internal static class Registry
             LegalProcessRegistry.DeclaredOptions,
             LicensePlateRegistry.DeclaredOptions,
             MunicipalityRegistry.DeclaredOptions,
+            NbsRegistry.DeclaredOptions,
             NfeKeyRegistry.DeclaredOptions,
             NfseKeyRegistry.DeclaredOptions,
             PassportRegistry.DeclaredOptions,
@@ -48,6 +49,7 @@ internal static class Registry
             PixCodeRegistry.DeclaredOptions,
             RenavamRegistry.DeclaredOptions,
             RgRegistry.DeclaredOptions,
+            ServiceItemRegistry.DeclaredOptions,
             StateRegistry.DeclaredOptions,
             VinRegistry.DeclaredOptions,
             VoterIdRegistry.DeclaredOptions
@@ -81,6 +83,7 @@ internal static class Registry
             LegalProcessRegistry.Calls,
             LicensePlateRegistry.Calls,
             MunicipalityRegistry.Calls,
+            NbsRegistry.Calls,
             NfeKeyRegistry.Calls,
             NfseKeyRegistry.Calls,
             PassportRegistry.Calls,
@@ -89,6 +92,7 @@ internal static class Registry
             PixCodeRegistry.Calls,
             RenavamRegistry.Calls,
             RgRegistry.Calls,
+            ServiceItemRegistry.Calls,
             StateRegistry.Calls,
             VinRegistry.Calls,
             VoterIdRegistry.Calls
