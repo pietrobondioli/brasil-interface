@@ -23,7 +23,7 @@ fmt: ## PHP-CS-Fixer (PER-CS) check, writes nothing
 lint: ## PHPStan level max
 	$(BIN)/phpstan analyse --no-progress --memory-limit=1G
 
-test: ## Every test with no coverage driver, then the covered group under Xdebug path coverage; gates lines and branches at 100%. Tests tagged skip-coverage reach no gate line; every other test is covered by default
+test: ## Every test with no coverage driver, then the covered group under Xdebug path coverage; gates lines and branches at 100%. Tests tagged skip-coverage add no line or branch that the covered group misses; every other test is covered by default
 	XDEBUG_MODE=off $(BIN)/phpunit --no-coverage
 	XDEBUG_MODE=coverage $(BIN)/phpunit --exclude-group skip-coverage
 	php bin/check-coverage.php lines,conditionals
