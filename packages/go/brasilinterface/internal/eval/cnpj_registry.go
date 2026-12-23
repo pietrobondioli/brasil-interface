@@ -39,10 +39,18 @@ func init() {
 			}
 			return cnpj.Generate(opts...), nil
 		},
+		"cnpj.getInfo": func(a []any, _ map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			return cnpj.GetInfo(v0)
+		},
 	})
 	maps.Copy(optionKeys, map[string][]string{
 		"cnpj.format":   {},
 		"cnpj.generate": {"formatted"},
+		"cnpj.getInfo":  {},
 		"cnpj.isValid":  {},
 		"cnpj.parse":    {},
 	})

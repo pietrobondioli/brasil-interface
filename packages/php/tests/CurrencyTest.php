@@ -77,6 +77,36 @@ final class CurrencyTest extends TestCase
         }
     }
 
+    public function testParseGivesTheCanonicalForm(): void
+    {
+        self::assertSame('1234.56', Currency::parse('R$ 1.234,56'));
+        self::assertSame('1234.56', Currency::parse('1.234,56'));
+        self::assertSame('1234567.89', Currency::parse('R$ 1234567,89'));
+        self::assertSame('0.50', Currency::parse('R$ 0,50'));
+        self::assertSame('0.00', Currency::parse('R$ 00,00'));
+        self::assertSame('12.00', Currency::parse("  R$ 12,00\t"));
+    }
+
+    public function testParseRulesPerShape(): void
+    {
+        $this->expectRule('currency.R20', fn() => Currency::parse('R$1.234,56'));
+        $this->expectRule('currency.R20', fn() => Currency::parse('R$ 0,5'));
+        $this->expectRule('currency.R20', fn() => Currency::parse("\xff"));
+        $this->expectRule('currency.R21', fn() => Currency::parse('12.34,56'));
+        $this->expectRule('currency.R23', fn() => Currency::parse('R$ -1,00'));
+        $this->expectRule('currency.R23', fn() => Currency::parse(str_repeat('1', 300)));
+    }
+
+    private function expectRule(string $rule, \Closure $call): void
+    {
+        try {
+            $call();
+            self::fail('expected ' . $rule);
+        } catch (BrasilInterfaceException $e) {
+            self::assertSame([ErrorKind::InvalidInput, $rule], [$e->kind, $e->rule]);
+        }
+    }
+
     private function expectKind(ErrorKind $kind, \Closure $call): void
     {
         try {
@@ -84,6 +114,16 @@ final class CurrencyTest extends TestCase
             self::fail('expected ' . $kind->value);
         } catch (BrasilInterfaceException $e) {
             self::assertSame($kind, $e->kind);
+        }
+    }
+
+    public function testParseRejectsBytesThatAreNotUtf8(): void
+    {
+        try {
+            Currency::parse("\xFF");
+            self::fail('expected invalid_input');
+        } catch (BrasilInterfaceException $e) {
+            self::assertSame([ErrorKind::InvalidInput, 'currency.R20'], [$e->kind, $e->rule]);
         }
     }
 }

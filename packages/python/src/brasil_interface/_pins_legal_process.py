@@ -38,3 +38,25 @@ class PinLegalProcessGenerate(Protocol):
 
 
 pin_legal_process_generate: PinLegalProcessGenerate = legal_process.generate
+
+
+class PinLegalProcessParse(Protocol):
+    """Signature of legalProcess.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_legal_process_parse: PinLegalProcessParse = legal_process.parse
+
+
+class PinLegalProcessGetInfo(Protocol):
+    """Signature of legalProcess.getInfo. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> legal_process.LegalProcessInfo:
+        """Call the function."""
+        ...
+
+
+pin_legal_process_get_info: PinLegalProcessGetInfo = legal_process.get_info

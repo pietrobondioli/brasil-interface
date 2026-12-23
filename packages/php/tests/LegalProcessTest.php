@@ -55,4 +55,56 @@ final class LegalProcessTest extends TestCase
             self::assertTrue(LegalProcess::isValid(LegalProcess::generate(formatted: true)));
         }
     }
+
+    public function testParseReturnsTheTwentyDigits(): void
+    {
+        self::assertSame('01223866920251000000', LegalProcess::parse('0122386-69.2025.1.00.0000'));
+        self::assertSame('01223866920251000000', LegalProcess::parse(' 01223866920251000000 '));
+    }
+
+    public function testParseRaisesInvalidInputWithRuleR1(): void
+    {
+        try {
+            LegalProcess::parse('0122386-69.2025.1.00.000');
+            self::fail('parse must raise');
+        } catch (BrasilInterfaceException $e) {
+            self::assertSame(ErrorKind::InvalidInput, $e->kind);
+            self::assertSame('legalProcess.parse', $e->function);
+            self::assertSame('legalProcess.R1', $e->rule);
+        }
+    }
+
+    public function testGetInfoSplitsEveryPartWithLeadingZeros(): void
+    {
+        $info = LegalProcess::getInfo('0122386-69.2025.1.00.0000');
+        self::assertSame('0122386', $info->sequence);
+        self::assertSame('69', $info->checkDigits);
+        self::assertSame('2025', $info->year);
+        self::assertSame('1', $info->branch);
+        self::assertSame('00', $info->court);
+        self::assertSame('0000', $info->unit);
+    }
+
+    public function testGetInfoRaisesInvalidCheckDigitWhenModNinetySevenIsNotOne(): void
+    {
+        try {
+            LegalProcess::getInfo('01223866820251000000');
+            self::fail('getInfo must raise');
+        } catch (BrasilInterfaceException $e) {
+            self::assertSame(ErrorKind::InvalidCheckDigit, $e->kind);
+            self::assertSame('legalProcess.getInfo', $e->function);
+            self::assertSame('legalProcess.R4', $e->rule);
+        }
+    }
+
+    public function testGetInfoRaisesInvalidInputWithRuleR1BeforeTheCheck(): void
+    {
+        try {
+            LegalProcess::getInfo('0122386');
+            self::fail('getInfo must raise');
+        } catch (BrasilInterfaceException $e) {
+            self::assertSame(ErrorKind::InvalidInput, $e->kind);
+            self::assertSame('legalProcess.R1', $e->rule);
+        }
+    }
 }

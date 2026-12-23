@@ -63,19 +63,17 @@ select = ["ALL"]
 # isbn joins this list in PR 52: approved by bob, the coordinator, same reason (`isbn.format` is a spec name).
 # certidao and suframa join this list: `format` is the spec name. Approved by bob, the coordinator, same reason (DEC-296).
 # passport and state join this list. Approved by bob (coordinating agent) in PR 45 round 2: `format` and `list` are fixed interface names in spec/conventions/naming.json, as for the other domains listed here.
-"src/brasil_interface/bank.py" = ["A001"]
-"src/brasil_interface/caepf.py" = ["A001"]
-# cbo.format: `format` is the spec name (naming.json), so the module hides the builtin. Approved by bob, the coordinator.
-"src/brasil_interface/cbo.py" = ["A001"]
-# The MTE prints a acute accent (U+00B4) in the title of 773410 ("d´água"). The table keeps the source text unchanged (DEC-121), so the generated file is exempt from RUF001 for that one character. Approved by bob, the coordinator.
 "src/brasil_interface/_data_cbo_cbo.py" = ["RUF001"]
+"src/brasil_interface/bank.py" = ["A001"]
+"src/brasil_interface/boleto.py" = ["A001"]
+"src/brasil_interface/caepf.py" = ["A001"]
+"src/brasil_interface/cbo.py" = ["A001"]
 "src/brasil_interface/cei.py" = ["A001"]
 "src/brasil_interface/cep.py" = ["A001"]
 "src/brasil_interface/certidao.py" = ["A001"]
 "src/brasil_interface/cest.py" = ["A001"]
 "src/brasil_interface/cfop.py" = ["A001"]
 "src/brasil_interface/cid10.py" = ["A001"]
-# cnae: approved by bob (coordinating agent) in this PR: `format` is the public name the interface fixes (cnae.format, C-NAME-1), as cfop.format is.
 "src/brasil_interface/cnae.py" = ["A001"]
 "src/brasil_interface/cno.py" = ["A001"]
 "src/brasil_interface/cnpj.py" = ["A001"]
@@ -88,8 +86,8 @@ select = ["ALL"]
 "src/brasil_interface/legal_nature.py" = ["A001"]
 "src/brasil_interface/legal_process.py" = ["A001"]
 "src/brasil_interface/license_plate.py" = ["A001"]
-"src/brasil_interface/ncm.py" = ["A001"]  # DEC-243: approved by bob, the coordinator
 "src/brasil_interface/nbs.py" = ["A001"]  # format: the public name is fixed by the interface; bob (coordinator) approves it
+"src/brasil_interface/ncm.py" = ["A001"]  # DEC-243: approved by bob, the coordinator
 "src/brasil_interface/nfe_key.py" = ["A001"]
 "src/brasil_interface/nfse_key.py" = ["A001"]
 "src/brasil_interface/passport.py" = ["A001"]
@@ -97,7 +95,11 @@ select = ["ALL"]
 "src/brasil_interface/pis.py" = ["A001"]
 "src/brasil_interface/rg.py" = ["A001"]
 "src/brasil_interface/state.py" = ["A001"]
+# boleto.format: the name is fixed by spec/conventions/naming.json. Approved by bob, the coordinator.
 "src/brasil_interface/suframa.py" = ["A001"]
+# cbo.format: `format` is the spec name (naming.json), so the module hides the builtin. Approved by bob, the coordinator.
+# The MTE prints a acute accent (U+00B4) in the title of 773410 ("d´água"). The table keeps the source text unchanged (DEC-121), so the generated file is exempt from RUF001 for that one character. Approved by bob, the coordinator.
+# cnae: approved by bob (coordinating agent) in this PR: `format` is the public name the interface fixes (cnae.format, C-NAME-1), as cfop.format is.
 # legal_nature: `format` and `list` are fixed interface names (DEC-227); bob, the coordinator, approved this entry.
 
 [tool.pyright]

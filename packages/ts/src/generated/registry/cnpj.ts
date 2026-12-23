@@ -19,4 +19,8 @@ export const entries: Readonly<Record<string, Entry>> = {
     options: ["formatted"],
     call: (_a, o) => cnpj.generate(o as cnpj.GenerateOptions),
   },
+  "cnpj.getInfo": {
+    options: [],
+    call: (a) => cnpj.getInfo(a[0] as string),
+  },
 };

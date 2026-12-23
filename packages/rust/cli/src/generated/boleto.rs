@@ -53,6 +53,45 @@ pub const COMMANDS: &[CommandSpec] = &[
             default: "",
         }],
     },
+    CommandSpec {
+        id: "boleto.format",
+        domain: "boleto",
+        op: "format",
+        cli_domain: "boleto",
+        cli_op: "format",
+        params: &[("value", Kind::Text)],
+        summary: "Returns the masked payment line of a 44-digit barcode.",
+        help: "Returns the masked payment line of a 44-digit barcode.\n\nProvenance: consensus, sources: Resolução BCB 443/2024 (revokes Circular 3.598/2012); Convenção da Cobrança FEBRABAN FB-0061/2021; Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026); Secondary research compilation (Dec 2026), A14 boleto.",
+        mcp_tool: "format",
+        options: &[],
+    },
+    CommandSpec {
+        id: "boleto.generate",
+        domain: "boleto",
+        op: "generate",
+        cli_domain: "boleto",
+        cli_op: "generate",
+        params: &[],
+        summary: "Generates a 44-digit bancário barcode. Test data only.",
+        help: "Generates a 44-digit bancário barcode. Test data only.\n\nProvenance: consensus, sources: Resolução BCB 443/2024 (revokes Circular 3.598/2012); Convenção da Cobrança FEBRABAN FB-0061/2021; Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026); Secondary research compilation (Dec 2026), A14 boleto.",
+        mcp_tool: "generate",
+        options: &[
+            OptionSpec {
+                cli: "formatted",
+                json: "formatted",
+                kind: Kind::Flag,
+                choices: &[],
+                default: "false",
+            },
+            OptionSpec {
+                cli: "no-formatted",
+                json: "formatted",
+                kind: Kind::Unset,
+                choices: &[],
+                default: "false",
+            },
+        ],
+    },
 ];
 
 pub const MCP_MEMBERS: &[McpMember] = &[
@@ -77,6 +116,20 @@ pub const MCP_MEMBERS: &[McpMember] = &[
         output: "{\"type\":\"object\",\"properties\":{\"type\":{\"type\":\"string\"},\"bankCode\":{\"type\":[\"string\",\"null\"]},\"currency\":{\"type\":[\"string\",\"null\"]},\"dueDate\":{\"type\":[\"string\",\"null\"]},\"amount\":{\"type\":[\"string\",\"null\"]},\"freeField\":{\"type\":\"string\"},\"segment\":{\"type\":[\"string\",\"null\"]},\"valueType\":{\"type\":[\"string\",\"null\"]},\"reference\":{\"type\":[\"string\",\"null\"]},\"companyId\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"type\",\"bankCode\",\"currency\",\"dueDate\",\"amount\",\"freeField\",\"segment\",\"valueType\",\"reference\",\"companyId\"],\"additionalProperties\":false}",
         object: true,
     },
+    McpMember {
+        tool: "format",
+        line: "- boleto.format(value): Returns the masked payment line of a 44-digit barcode. Provenance: consensus, sources: Resolução BCB 443/2024 (revokes Circular 3.598/2012); Convenção da Cobrança FEBRABAN FB-0061/2021; Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026); Secondary research compilation (Dec 2026), A14 boleto.",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"boleto\"},\"op\":{\"type\":\"string\",\"const\":\"format\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"string\"}",
+        object: false,
+    },
+    McpMember {
+        tool: "generate",
+        line: "- boleto.generate(): Generates a 44-digit bancário barcode. Test data only. Provenance: consensus, sources: Resolução BCB 443/2024 (revokes Circular 3.598/2012); Convenção da Cobrança FEBRABAN FB-0061/2021; Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026); Secondary research compilation (Dec 2026), A14 boleto.",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"boleto\"},\"op\":{\"type\":\"string\",\"const\":\"generate\"},\"args\":{\"type\":\"array\",\"maxItems\":0},\"options\":{\"type\":\"object\",\"properties\":{\"formatted\":{\"type\":\"boolean\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"string\"}",
+        object: false,
+    },
 ];
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
@@ -84,6 +137,8 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
         "isValid" => call_boleto_is_valid(request),
         "parse" => call_boleto_parse(request),
         "getInfo" => call_boleto_get_info(request),
+        "format" => call_boleto_format(request),
+        "generate" => call_boleto_generate(request),
         _ => Err(request.unknown()),
     }
 }
@@ -106,6 +161,19 @@ fn call_boleto_get_info(request: &Request) -> Result<Value, Failure> {
     let options = boleto::GetInfoOptions { as_of };
     let result = boleto::get_info_with(value, options)?;
     Ok(boleto_boleto_info(&result))
+}
+
+fn call_boleto_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = boleto::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_boleto_generate(request: &Request) -> Result<Value, Failure> {
+    let formatted = request.flag("formatted")?;
+    let options = boleto::GenerateOptions { formatted };
+    let result = boleto::generate_with(options);
+    Ok(Value::from(result))
 }
 
 fn boleto_boleto_info(item: &boleto::BoletoInfo) -> Value {

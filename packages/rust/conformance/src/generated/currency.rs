@@ -7,3 +7,4 @@ const _: fn(&str) -> Result<String, Error> = currency::format;
 const _: fn(&str) -> Result<String, Error> = currency::convert_to_words;
 const _: fn(&str, currency::ConvertToWordsOptions) -> Result<String, Error> =
     currency::convert_to_words_with;
+const _: fn(&str) -> Result<String, Error> = currency::parse;

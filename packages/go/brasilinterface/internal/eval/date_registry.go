@@ -33,9 +33,17 @@ func init() {
 			}
 			return date.GetHolidays(v0, opts...)
 		},
+		"date.convertToWords": func(a []any, _ map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			return date.ConvertToWords(v0)
+		},
 	})
 	maps.Copy(optionKeys, map[string][]string{
-		"date.getHolidays": {"uf"},
-		"date.isHoliday":   {"uf"},
+		"date.convertToWords": {},
+		"date.getHolidays":    {"uf"},
+		"date.isHoliday":      {"uf"},
 	})
 }

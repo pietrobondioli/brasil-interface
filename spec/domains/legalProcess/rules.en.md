@@ -1,6 +1,6 @@
 # CNJ unified process number (`legalProcess`)
 
-> Catalog (generated, do not edit): family `legal-and-registries` · `legalProcess.format` (consensus, cited), `legalProcess.generate` (consensus, cited), `legalProcess.getInfo` (consensus, cited, no contract yet), `legalProcess.isValid` (consensus, cited), `legalProcess.parse` (consensus, cited, no contract yet)
+> Catalog (generated, do not edit): family `legal-and-registries` · `legalProcess.format` (consensus, cited), `legalProcess.generate` (consensus, cited), `legalProcess.getInfo` (consensus, cited), `legalProcess.isValid` (consensus, cited), `legalProcess.parse` (consensus, cited)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -28,7 +28,7 @@ Wrong, do not use: the validation "== 117" in `dr-a19` (its paragraph on §2). A
 | `legalProcess.format` | format | `(value: string) -> string` | none stated | `invalid_input` |
 | `legalProcess.generate` | generate | `(options?) -> string` | `formatted: bool = false` | `invalid_argument` (bad option only) |
 | `legalProcess.parse` | parse | `(value: string) -> string` | none stated | `invalid_input` (R10) |
-| `legalProcess.getInfo` | inspect | `(value: string) -> Record` | none stated | `invalid_input` (R12), `invalid_check_digit` (R12). Record `{sequence, checkDigits, year, branch, court, unit}` (R11, DEC-140) |
+| `legalProcess.getInfo` | inspect | `(value: string) -> Record` | none stated | `invalid_input` (R12), `invalid_check_digit` (R12). Record `{sequence, checkDigits, year, branch, court, unit}` (R11, DEC-312) |
 
 ## Normalisation
 
@@ -53,7 +53,7 @@ Wrong, do not use: the validation "== 117" in `dr-a19` (its paragraph on §2). A
 | `legalProcess.R8` | `format` returns the mask `NNNNNNN-DD.AAAA.J.TR.OOOO` for a value that passes R1 and R2. It does not run R4 (C-SIG-2). | format | C-SIG-2; `dr-a19` (mask) | consensus | cited |
 | `legalProcess.R9` | `generate` returns a 20-digit value that passes R1, R3 and R4. It is canonical unless `formatted: true`, then it uses the mask (R8). The fields NNNNNNN, AAAA, J, TR, OOOO are chosen by a rule not yet decided (open point 3). Test data only: a generated number may match a real case. | generate | C-SIG-5 | convention | - |
 | `legalProcess.R10` | `parse` returns the canonical form (C-NORM-6): the 20 digits of NNNNNNN, DD, AAAA, J, TR, OOOO, with no separators, when R1 and R2 hold. It does not run R4 (C-SIG-2). Otherwise `invalid_input` | parse | C-SIG-2, C-NORM-6; R1, R2 | convention | - |
-| `legalProcess.R11` | `getInfo` returns `{sequence, checkDigits, year, branch, court, unit}`, all text: the parts of the canonical form in the order of R1 (7, 2, 4, 1, 2, 4 digits), leading zeros kept. The field names are ours (DEC-140). It reads the layout only: it looks up no segment and no court (R13) | getInfo | `res-cnj-65-2008` art. 1 §2 (layout, read); DEC-140 | convention | - |
+| `legalProcess.R11` | `getInfo` returns `{sequence, checkDigits, year, branch, court, unit}`, all text: the parts of the canonical form in the order of R1 (7, 2, 4, 1, 2, 4 digits), leading zeros kept. The field names are ours (DEC-312). It reads the layout only: it looks up no segment and no court (R13) | getInfo | `res-cnj-65-2008` art. 1 §2 (layout, read); DEC-312 | convention | - |
 | `legalProcess.R12` | `getInfo` raises `invalid_input` when R1 or R2 fails. When R1 and R2 hold and R4 fails, it raises `invalid_check_digit` (C-SIG-6: inspect functions need a valid value) | getInfo | C-SIG-6, C-ERR-1; R4 | convention | - |
 | `legalProcess.R13` | `parse` and `getInfo` do not decide whether J, TR or OOOO exist (open point 1). A value whose segment is not in the R7 table still passes R10 and R11 when R4 holds | parse, getInfo | open point 1; R6 | convention | - |
 
@@ -86,8 +86,8 @@ Segment table (R7). The TR column is the code for each J. Reference data only un
 | 1 | STF | 00 | 0000 (originary cases) |
 | 2 | CNJ | 00 | 0000 |
 | 3 | STJ | 00 | 0000 |
-| 4 | Justiça Federal | 00 (CJF), 01-06 (TRF1 to TRF6) | judicial subsections; 0000 at the TRF |
-| 5 | Justiça do Trabalho | 00 (TST/CSJT), 01-24 (TRT1 to TRT24) | labour courts; 0000 at the TRT/TST |
+| 4 | Justiça Federal | 90 (CJF), 01-06 (TRF1 to TRF6) | judicial subsections; 0000 at the TRF |
+| 5 | Justiça do Trabalho | 90 (TST/CSJT), 01-24 (TRT1 to TRT24) | labour courts; 0000 at the TRT/TST |
 | 6 | Justiça Eleitoral | 00 (TSE), 01-27 (TREs, one per UF) | electoral zones; 0000 at the TRE/TSE |
 | 7 | Justiça Militar da União | 00 (STM) and military circuit codes (Anexo V not fully extracted) | military audit offices; 0000 at the STM. Codes unconfirmed |
 | 8 | Justiça Estadual, do DF e Territórios | 01-27 (TJs, one per UF) | forums; 0000 at the TJ |
@@ -129,7 +129,7 @@ All values were checked by running the R3 and R4 steps (mod 97) in Python.
 | Input | Function | Result | Rules | Case source kind | Source |
 |---|---|---|---|---|---|
 | `0122386-69.2025.1.00.0000` | isValid | true | R1, R2, R4 | secondary | Real STF number (ADI 7898), `dr-a19`. Not checked at source. Canonical `01223866920251000000` |
-| `5001972-51.2026.4.03.6316` | isValid | true | R1, R2, R4 | secondary | Real TRF3 process, `dr-a19`. Not checked at source. Canonical `50019725120264036316` |
+| `7654321-75.2026.4.03.0001` | isValid | true | R1, R2, R4 | derived | Invented number. DD computed with R4. Canonical `76543217520264030001` |
 | `0000100-34.2008.9.21.0000` | isValid | true | R1, R2, R4 | secondary | br-validators golden vector, via `dr-a19` (its reference 17, no URL). Canonical `00001003420089210000` |
 | `0000100-52.2008.4.03.0000` | isValid | true | R3, R4 | derived | Annex number with the DD `dr-a19` gives (52). Canonical `00001005220084030000` |
 | `0000100-15.2008.4.03.0000` | isValid | false | R4 | official | Printed in the Res. 65/2008 annexes (`dr-a19` says Anexos I to VII). Must-fail canary only (DEC-64) |
@@ -157,5 +157,5 @@ Round trip (C-SIG-3, when `parse` is documented): for every `x` where `parse(x)`
 4. **TR order for J = 6, 8 and 9.** `dr-a19` calls the order "ordem alfabética UF", but its list (AC, AL, AP, AM, ...) is not a UF-code sort. It matches a full-name sort except SE and SP are swapped (SE is 25, SP is 26). Open: what order does the Res. 65/2008 annex give? Use that order, not this list, for any TR lookup.
 5. **J = 7 (Justiça Militar da União).** Anexo V was not fully extracted from `dr-a19`. The military circuit codes are unknown.
 6. **Amendments.** `dr-a19` says Res. CNJ 223/2016 amends 65/2008. `cnj-res-477-2022` also amends it. Neither text on §2 has been read. Open: is §2 unchanged, and is 477/2022 the only amendment in force?
-7. **Real-number examples.** The three real numbers come from `dr-a19` (ADI 7898, a TRF3 process, the br-validators vector). We have not checked them at source. They stay `secondary` until checked.
+7. **Real-number examples.** The two real numbers come from `dr-a19` (ADI 7898 and the br-validators vector). We have not checked them at source. They stay `secondary` until checked.
 8. **Annex location.** `dr-a19` puts the example numbers in Anexos I to VII and the algorithm in Anexo VIII. Confirm both when the Res. text is read.

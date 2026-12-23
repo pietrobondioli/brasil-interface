@@ -12,6 +12,8 @@ internal delegate bool PinLegalProcessIsValid(string? value);
 internal delegate string PinLegalProcessFormat(string? value);
 internal delegate string PinLegalProcessGenerate();
 internal delegate string PinLegalProcessGenerateWithOptions(LegalProcess.GenerateOptions? options);
+internal delegate string PinLegalProcessParse(string? value);
+internal delegate LegalProcessInfo PinLegalProcessGetInfo(string? value);
 
 internal static partial class Pins
 {
@@ -19,4 +21,6 @@ internal static partial class Pins
     internal static readonly PinLegalProcessFormat LegalProcessFormat = LegalProcess.Format;
     internal static readonly PinLegalProcessGenerate LegalProcessGenerate = LegalProcess.Generate;
     internal static readonly PinLegalProcessGenerateWithOptions LegalProcessGenerateWithOptions = LegalProcess.Generate;
+    internal static readonly PinLegalProcessParse LegalProcessParse = LegalProcess.Parse;
+    internal static readonly PinLegalProcessGetInfo LegalProcessGetInfo = LegalProcess.GetInfo;
 }

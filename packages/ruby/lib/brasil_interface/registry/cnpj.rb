@@ -7,6 +7,7 @@ module BrasilInterface
     "cnpj.isValid" => [->(args, _opts) { Cnpj.public_send(:valid?, *args) }, %w[]],
     "cnpj.format" => [->(args, _opts) { Cnpj.public_send(:format, *args) }, %w[]],
     "cnpj.parse" => [->(args, _opts) { Cnpj.public_send(:parse, *args) }, %w[]],
-    "cnpj.generate" => [->(_args, opts) { Cnpj.public_send(:generate, **opts) }, %w[formatted]]
+    "cnpj.generate" => [->(_args, opts) { Cnpj.public_send(:generate, **opts) }, %w[formatted]],
+    "cnpj.getInfo" => [->(args, _opts) { Cnpj.public_send(:get_info, *args) }, %w[]]
   })
 end

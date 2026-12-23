@@ -36,15 +36,18 @@ import 'package:brasil_interface/src/generated/registry/nbs.dart';
 import 'package:brasil_interface/src/generated/registry/ncm.dart';
 import 'package:brasil_interface/src/generated/registry/nfe_key.dart';
 import 'package:brasil_interface/src/generated/registry/nfse_key.dart';
+import 'package:brasil_interface/src/generated/registry/number.dart';
 import 'package:brasil_interface/src/generated/registry/passport.dart';
 import 'package:brasil_interface/src/generated/registry/phone.dart';
 import 'package:brasil_interface/src/generated/registry/pis.dart';
 import 'package:brasil_interface/src/generated/registry/pix_code.dart';
+import 'package:brasil_interface/src/generated/registry/pix_key.dart';
 import 'package:brasil_interface/src/generated/registry/renavam.dart';
 import 'package:brasil_interface/src/generated/registry/rg.dart';
 import 'package:brasil_interface/src/generated/registry/service_item.dart';
 import 'package:brasil_interface/src/generated/registry/state.dart';
 import 'package:brasil_interface/src/generated/registry/suframa.dart';
+import 'package:brasil_interface/src/generated/registry/text.dart';
 import 'package:brasil_interface/src/generated/registry/vin.dart';
 import 'package:brasil_interface/src/generated/registry/voter_id.dart';
 
@@ -110,15 +113,18 @@ const Map<String, List<String>> declared = {
   ...ncmDeclared,
   ...nfeKeyDeclared,
   ...nfseKeyDeclared,
+  ...numberDeclared,
   ...passportDeclared,
   ...phoneDeclared,
   ...pisDeclared,
   ...pixCodeDeclared,
+  ...pixKeyDeclared,
   ...renavamDeclared,
   ...rgDeclared,
   ...serviceItemDeclared,
   ...stateDeclared,
   ...suframaDeclared,
+  ...textDeclared,
   ...vinDeclared,
   ...voterIdDeclared,
 };
@@ -126,14 +132,20 @@ const Map<String, List<String>> declared = {
 /// Argument [i] of [fn] as text. A missing argument, or one that is not a
 /// string, is `invalid_input` before the call (C-NORM-1). A predicate checks
 /// its value's type first and answers `false` (C-SIG-1).
-String readText(List<Object?> a, int i, String fn, String field) {
+String readText(
+  List<Object?> a,
+  int i,
+  String fn,
+  String field, {
+  String rule = 'C-NORM-1',
+}) {
   final value = i < a.length ? a[i] : null;
   if (value is String) return value;
   throw BrasilInterfaceException(
     ErrorKind.invalidInput,
     fn,
     '$fn: $field is not text',
-    rule: 'C-NORM-1',
+    rule: rule,
     field: field,
   );
 }
@@ -176,15 +188,18 @@ final Map<String, Entry> registry = {
   ...ncmEntries,
   ...nfeKeyEntries,
   ...nfseKeyEntries,
+  ...numberEntries,
   ...passportEntries,
   ...phoneEntries,
   ...pisEntries,
   ...pixCodeEntries,
+  ...pixKeyEntries,
   ...renavamEntries,
   ...rgEntries,
   ...serviceItemEntries,
   ...stateEntries,
   ...suframaEntries,
+  ...textEntries,
   ...vinEntries,
   ...voterIdEntries,
 };

@@ -3,7 +3,7 @@
 use crate::call::{Failure, Request};
 use crate::generated::{CommandSpec, DomainSpec, Kind, McpMember, OptionSpec};
 use brasil_interface::legal_process;
-use serde_json::Value;
+use serde_json::{Value, json};
 
 pub const DOMAINS: &[DomainSpec] = &[DomainSpec {
     cli_domain: "legal-process",
@@ -62,6 +62,30 @@ pub const COMMANDS: &[CommandSpec] = &[
             },
         ],
     },
+    CommandSpec {
+        id: "legalProcess.parse",
+        domain: "legalProcess",
+        op: "parse",
+        cli_domain: "legal-process",
+        cli_op: "parse",
+        params: &[("value", Kind::Text)],
+        summary: "Returns the canonical form (20 digits, no separators). Checks the shape only, not the check digits.",
+        help: "Returns the canonical form (20 digits, no separators). Checks the shape only, not the check digits.\n\nProvenance: consensus, sources: Resolução CNJ 65/2008 art. 1 §2, Anexo VIII; Secondary research compilation (Dec 2026), A19 CNJ process number; Resolução CNJ 477/2022 (amends Res. 65/2008).",
+        mcp_tool: "parse",
+        options: &[],
+    },
+    CommandSpec {
+        id: "legalProcess.getInfo",
+        domain: "legalProcess",
+        op: "getInfo",
+        cli_domain: "legal-process",
+        cli_op: "get-info",
+        params: &[("value", Kind::Text)],
+        summary: "Parts of a valid process number: sequence, check digits, year, segment, court and unit. `branch` is field J, the CNJ segment of justice (Res. CNJ 65/2008).",
+        help: "Parts of a valid process number: sequence, check digits, year, segment, court and unit. `branch` is field J, the CNJ segment of justice (Res. CNJ 65/2008).\n\nProvenance: consensus, sources: Resolução CNJ 65/2008 art. 1 §2, Anexo VIII; Secondary research compilation (Dec 2026), A19 CNJ process number; Resolução CNJ 477/2022 (amends Res. 65/2008).",
+        mcp_tool: "inspect",
+        options: &[],
+    },
 ];
 
 pub const MCP_MEMBERS: &[McpMember] = &[
@@ -86,6 +110,20 @@ pub const MCP_MEMBERS: &[McpMember] = &[
         output: "{\"type\":\"string\"}",
         object: false,
     },
+    McpMember {
+        tool: "parse",
+        line: "- legalProcess.parse(value): Returns the canonical form (20 digits, no separators). Checks the shape only, not the check digits. Provenance: consensus, sources: Resolução CNJ 65/2008 art. 1 §2, Anexo VIII; Secondary research compilation (Dec 2026), A19 CNJ process number; Resolução CNJ 477/2022 (amends Res. 65/2008).",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"legalProcess\"},\"op\":{\"type\":\"string\",\"const\":\"parse\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"string\"}",
+        object: false,
+    },
+    McpMember {
+        tool: "inspect",
+        line: "- legalProcess.getInfo(value): Parts of a valid process number: sequence, check digits, year, segment, court and unit. `branch` is field J, the CNJ segment of justice (Res. CNJ 65/2008). Provenance: consensus, sources: Resolução CNJ 65/2008 art. 1 §2, Anexo VIII; Secondary research compilation (Dec 2026), A19 CNJ process number; Resolução CNJ 477/2022 (amends Res. 65/2008).",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"legalProcess\"},\"op\":{\"type\":\"string\",\"const\":\"getInfo\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"object\",\"properties\":{\"sequence\":{\"type\":\"string\"},\"checkDigits\":{\"type\":\"string\"},\"year\":{\"type\":\"string\"},\"branch\":{\"type\":\"string\"},\"court\":{\"type\":\"string\"},\"unit\":{\"type\":\"string\"}},\"required\":[\"sequence\",\"checkDigits\",\"year\",\"branch\",\"court\",\"unit\"],\"additionalProperties\":false}",
+        object: true,
+    },
 ];
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
@@ -93,6 +131,8 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
         "isValid" => call_legal_process_is_valid(request),
         "format" => call_legal_process_format(request),
         "generate" => call_legal_process_generate(request),
+        "parse" => call_legal_process_parse(request),
+        "getInfo" => call_legal_process_get_info(request),
         _ => Err(request.unknown()),
     }
 }
@@ -114,4 +154,27 @@ fn call_legal_process_generate(request: &Request) -> Result<Value, Failure> {
     let options = legal_process::GenerateOptions { formatted };
     let result = legal_process::generate_with(options);
     Ok(Value::from(result))
+}
+
+fn call_legal_process_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = legal_process::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_legal_process_get_info(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = legal_process::get_info(value)?;
+    Ok(legal_process_legal_process_info(&result))
+}
+
+fn legal_process_legal_process_info(item: &legal_process::LegalProcessInfo) -> Value {
+    json!({
+        "sequence": item.sequence,
+        "checkDigits": item.check_digits,
+        "year": item.year,
+        "branch": item.branch,
+        "court": item.court,
+        "unit": item.unit,
+    })
 }

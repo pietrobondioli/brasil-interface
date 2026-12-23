@@ -192,4 +192,37 @@ public final class BrDate {
   private static long dayIn(int year, int month, int day) {
     return LocalDate.of(year, month, day).toEpochDay();
   }
+
+  private static final List<String> MONTHS =
+      List.of(
+          "janeiro",
+          "fevereiro",
+          "março",
+          "abril",
+          "maio",
+          "junho",
+          "julho",
+          "agosto",
+          "setembro",
+          "outubro",
+          "novembro",
+          "dezembro");
+
+  /**
+   * The date in words, in lower case: 2024-03-02 is "dois de março de dois mil e vinte e quatro"
+   * (date.R22).
+   */
+  public static String convertToWords(@Nullable String value) {
+    String fn = "date.convertToWords";
+    if (value == null || IsoDate.parseDay(value).isEmpty()) {
+      throw new BrasilInterfaceException(
+          ErrorKind.INVALID_INPUT, fn, "date.R21", fn + ": value is not an ISO date");
+    }
+    String day =
+        Integer.parseInt(value.substring(8)) == 1
+            ? "primeiro"
+            : BrNumber.convertToWords(value.substring(8));
+    String month = MONTHS.get(Integer.parseInt(value.substring(5, 7)) - 1);
+    return day + " de " + month + " de " + BrNumber.convertToWords(value.substring(0, 4));
+  }
 }

@@ -12,4 +12,6 @@ var (
 	_ func(string) bool                           = legalprocess.IsValid
 	_ func(string) (string, error)                = legalprocess.Format
 	_ func(...legalprocess.GenerateOption) string = legalprocess.Generate
+	_ func(string) (string, error)                = legalprocess.Parse
+	_ func(string) (legalprocess.Info, error)     = legalprocess.GetInfo
 )

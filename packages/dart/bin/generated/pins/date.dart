@@ -8,3 +8,5 @@ typedef PinDateGetHolidays = List<date.Holiday> Function(
   String? uf,
 });
 const PinDateGetHolidays pinDateGetHolidays = date.getHolidays;
+typedef PinDateConvertToWords = String Function(String value);
+const PinDateConvertToWords pinDateConvertToWords = date.convertToWords;

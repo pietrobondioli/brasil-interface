@@ -1,6 +1,6 @@
 # Número por extenso (`number`)
 
-> Catálogo (gerado, não editar): família `words-and-text` · `number.convertToWords` (consensus, cited, ainda sem contrato)
+> Catálogo (gerado, não editar): família `words-and-text` · `number.convertToWords` (consensus, cited)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

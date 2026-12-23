@@ -221,6 +221,562 @@
    }
   },
   {
+   "id": "cnpj.getInfo.0001",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "12.ABC.345/01DE-35"
+   ],
+   "expect": {
+    "returns": {
+     "root": "12ABC345",
+     "branch": "01DE",
+     "checkDigits": "35"
+    }
+   },
+   "rules": [
+    "cnpj.R12",
+    "cnpj.R5",
+    "cnpj.R6"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "rfb-faq-cnpj-alfa",
+    "locator": "Q14 (sums 459, 424)"
+   },
+   "tags": [
+    "masked"
+   ]
+  },
+  {
+   "id": "cnpj.getInfo.0002",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "12abc34501de35"
+   ],
+   "expect": {
+    "returns": {
+     "root": "12ABC345",
+     "branch": "01DE",
+     "checkDigits": "35"
+    }
+   },
+   "rules": [
+    "cnpj.R3",
+    "cnpj.R12"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "DEC-13"
+   },
+   "tags": [
+    "lowercase"
+   ]
+  },
+  {
+   "id": "cnpj.getInfo.0003",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "11.222.333/0001-81"
+   ],
+   "expect": {
+    "returns": {
+     "root": "11222333",
+     "branch": "0001",
+     "checkDigits": "81"
+    }
+   },
+   "rules": [
+    "cnpj.R8",
+    "cnpj.R12"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cnpj.R8"
+   },
+   "tags": [
+    "masked"
+   ]
+  },
+  {
+   "id": "cnpj.getInfo.0004",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "AA.345.678/0003-86"
+   ],
+   "expect": {
+    "returns": {
+     "root": "AA345678",
+     "branch": "0003",
+     "checkDigits": "86"
+    }
+   },
+   "rules": [
+    "cnpj.R12",
+    "cnpj.R5",
+    "cnpj.R6"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cnpj.R12"
+   }
+  },
+  {
+   "id": "cnpj.getInfo.0005",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "12ABC34501DE36"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_check_digit"
+    }
+   },
+   "rules": [
+    "cnpj.R6",
+    "cnpj.R12"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-6"
+   }
+  },
+  {
+   "id": "cnpj.getInfo.0006",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "12ABC34501DE3"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cnpj.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-7"
+   }
+  },
+  {
+   "id": "cnpj.getInfo.0007",
+   "fn": "cnpj.getInfo",
+   "args": [
+    ""
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cnpj.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-1"
+   }
+  },
+  {
+   "id": "cnpj.getInfo.0008",
+   "fn": "cnpj.getInfo",
+   "args": [
+    null
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cnpj.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "cnpj.getInfo.0009",
+   "fn": "cnpj.getInfo",
+   "args": [
+    11222333000181
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cnpj.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "cnpj.getInfo.0010",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "12ABC34501DE35                                                                                                                                                                                                                                                  "
+   ],
+   "expect": {
+    "returns": {
+     "root": "12ABC345",
+     "branch": "01DE",
+     "checkDigits": "35"
+    }
+   },
+   "rules": [
+    "cnpj.R2",
+    "cnpj.R12"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [
+    "length-cap"
+   ]
+  },
+  {
+   "id": "cnpj.getInfo.0011",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "12ABC34501DE35                                                                                                                                                                                                                                                   "
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cnpj.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [
+    "length-cap"
+   ]
+  },
+  {
+   "id": "cnpj.getInfo.0012",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "12ABC34501DE35"
+   ],
+   "expect": {
+    "returns": {
+     "root": "12ABC345",
+     "branch": "01DE",
+     "checkDigits": "35"
+    }
+   },
+   "rules": [
+    "cnpj.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cnpj.getInfo.0013",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "12ABC34501DE35 "
+   ],
+   "expect": {
+    "returns": {
+     "root": "12ABC345",
+     "branch": "01DE",
+     "checkDigits": "35"
+    }
+   },
+   "rules": [
+    "cnpj.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cnpj.getInfo.0014",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "　12ABC34501DE35　"
+   ],
+   "expect": {
+    "returns": {
+     "root": "12ABC345",
+     "branch": "01DE",
+     "checkDigits": "35"
+    }
+   },
+   "rules": [
+    "cnpj.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cnpj.getInfo.0015",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "﻿12ABC34501DE35"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cnpj.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cnpj.getInfo.0016",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "\u001c12ABC34501DE35"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cnpj.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cnpj.getInfo.0017",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "12ABC34501DE35\n"
+   ],
+   "expect": {
+    "returns": {
+     "root": "12ABC345",
+     "branch": "01DE",
+     "checkDigits": "35"
+    }
+   },
+   "rules": [
+    "cnpj.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "cnpj.getInfo.0018",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "12ABC\n34501DE35"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cnpj.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cnpj.getInfo.0019",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "12/ABC/345-01DE35"
+   ],
+   "expect": {
+    "returns": {
+     "root": "12ABC345",
+     "branch": "01DE",
+     "checkDigits": "35"
+    }
+   },
+   "rules": [
+    "cnpj.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   },
+   "tags": [
+    "masked"
+   ]
+  },
+  {
+   "id": "cnpj.getInfo.0020",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "12_ABC34501DE35"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cnpj.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cnpj.getInfo.0021",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "１２ABC34501DE35"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cnpj.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   },
+   "tags": [
+    "unicode-digits"
+   ]
+  },
+  {
+   "id": "cnpj.getInfo.0022",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "12abç34501DE35"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cnpj.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-5"
+   },
+   "tags": [
+    "lowercase"
+   ]
+  },
+  {
+   "id": "cnpj.getInfo.0023",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "12abç34501DE36"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cnpj.R3",
+    "cnpj.R6"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-12"
+   },
+   "tags": [
+    "lowercase"
+   ]
+  },
+  {
+   "id": "cnpj.getInfo.0024",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "12ABC34501DE"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cnpj.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-7"
+   }
+  },
+  {
+   "id": "cnpj.getInfo.0025",
+   "fn": "cnpj.getInfo",
+   "args": [
+    "12ABC34501DE36 "
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_check_digit"
+    }
+   },
+   "rules": [
+    "cnpj.R6"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-6"
+   }
+  },
+  {
    "id": "cnpj.isValid.0001",
    "fn": "cnpj.isValid",
    "args": [

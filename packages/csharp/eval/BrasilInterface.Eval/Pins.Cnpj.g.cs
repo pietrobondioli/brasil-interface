@@ -13,6 +13,7 @@ internal delegate string PinCnpjFormat(string? value);
 internal delegate string PinCnpjParse(string? value);
 internal delegate string PinCnpjGenerate();
 internal delegate string PinCnpjGenerateWithOptions(Cnpj.GenerateOptions? options);
+internal delegate CnpjInfo PinCnpjGetInfo(string? value);
 
 internal static partial class Pins
 {
@@ -21,4 +22,5 @@ internal static partial class Pins
     internal static readonly PinCnpjParse CnpjParse = Cnpj.Parse;
     internal static readonly PinCnpjGenerate CnpjGenerate = Cnpj.Generate;
     internal static readonly PinCnpjGenerateWithOptions CnpjGenerateWithOptions = Cnpj.Generate;
+    internal static readonly PinCnpjGetInfo CnpjGetInfo = Cnpj.GetInfo;
 }

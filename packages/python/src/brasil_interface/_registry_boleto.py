@@ -22,4 +22,12 @@ ENTRIES: Final[
         lambda a, o: boleto.get_info(a[0], **o),
         ("asOf",),
     ),
+    "boleto.format": (
+        lambda a, _o: boleto.format(a[0]),
+        (),
+    ),
+    "boleto.generate": (
+        lambda _a, o: boleto.generate(**o),
+        ("formatted",),
+    ),
 }

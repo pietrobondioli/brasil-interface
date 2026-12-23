@@ -3,6 +3,7 @@
 package br.com.brasilinterface.conformance;
 
 import br.com.brasilinterface.LegalProcess;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -17,13 +18,17 @@ final class GeneratedLegalProcess {
       Map.ofEntries(
           Map.entry("legalProcess.format", Set.of()),
           Map.entry("legalProcess.generate", Set.of("formatted")),
-          Map.entry("legalProcess.isValid", Set.of()));
+          Map.entry("legalProcess.getInfo", Set.of()),
+          Map.entry("legalProcess.isValid", Set.of()),
+          Map.entry("legalProcess.parse", Set.of()));
 
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "legalProcess.isValid" -> legalProcessIsValid(args);
       case "legalProcess.format" -> legalProcessFormat(args);
       case "legalProcess.generate" -> legalProcessGenerate(o);
+      case "legalProcess.parse" -> legalProcessParse(args);
+      case "legalProcess.getInfo" -> legalProcessGetInfo(args);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
   }
@@ -43,5 +48,27 @@ final class GeneratedLegalProcess {
     Adapter.flag("legalProcess.generate", o, "formatted").ifPresent(b::formatted);
     var options = b.build();
     return LegalProcess.generate(options);
+  }
+
+  private static @Nullable Object legalProcessParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return LegalProcess.parse(value);
+  }
+
+  private static @Nullable Object legalProcessGetInfo(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = LegalProcess.getInfo(value);
+    return legalProcessInfoJson(result);
+  }
+
+  private static Object legalProcessInfoJson(LegalProcess.LegalProcessInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("sequence", i.sequence());
+    json.put("checkDigits", i.checkDigits());
+    json.put("year", i.year());
+    json.put("branch", i.branch());
+    json.put("court", i.court());
+    json.put("unit", i.unit());
+    return json;
   }
 }

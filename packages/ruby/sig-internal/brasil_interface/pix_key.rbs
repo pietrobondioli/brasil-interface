@@ -1,0 +1,30 @@
+module BrasilInterface
+  module PixKey
+    class Reading < Data
+      attr_reader type: String?
+      attr_reader rule: String?
+
+      def self.new: (type: String?, rule: String?) -> instance
+    end
+
+    private def self.reading: (value value) -> Reading
+    private def reading: (value value) -> Reading
+    private def self.email_reading: (String s) -> Reading
+    private def email_reading: (String s) -> Reading
+    private def self.cpf_ok?: (String s) -> bool
+    private def cpf_ok?: (String s) -> bool
+    private def self.cnpj_ok?: (String s) -> bool
+    private def cnpj_ok?: (String s) -> bool
+    DDDS: Array[String]
+    PHONE: Regexp
+    EMAIL: Regexp
+    EMAIL_MAX: Integer
+    CPF: Regexp
+    CNPJ: Regexp
+    RANDOM: Regexp
+    CPF_DV1: Array[Integer]
+    CPF_DV2: Array[Integer]
+    CNPJ_DV1: Array[Integer]
+    CNPJ_DV2: Array[Integer]
+  end
+end

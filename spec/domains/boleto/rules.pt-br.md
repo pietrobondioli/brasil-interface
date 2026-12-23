@@ -1,6 +1,6 @@
 # Boleto (`boleto`)
 
-> Catálogo (gerado, não editar): família `payments` · `boleto.format` (consensus, unconfirmed, ainda sem contrato), `boleto.generate` (consensus, cited, ainda sem contrato), `boleto.getInfo` (consensus, unconfirmed), `boleto.isValid` (consensus, unconfirmed), `boleto.parse` (consensus, read)
+> Catálogo (gerado, não editar): família `payments` · `boleto.format` (consensus, unconfirmed), `boleto.generate` (consensus, cited), `boleto.getInfo` (consensus, unconfirmed), `boleto.isValid` (consensus, unconfirmed), `boleto.parse` (consensus, read)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

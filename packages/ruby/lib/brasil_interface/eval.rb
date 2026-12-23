@@ -13,7 +13,7 @@ module BrasilInterface
     NO_OPTIONS = {} #: Hash[String, value]
     [NO_ARGS, NO_OPTIONS].each(&:freeze)
     # The options with a closed set of values: their strings reach the library as symbols (C-OPT-2).
-    ENUM_OPTIONS = %w[mode fourteen plateFormat].freeze
+    ENUM_OPTIONS = %w[mode fourteen gender plateFormat].freeze
 
     module_function
 

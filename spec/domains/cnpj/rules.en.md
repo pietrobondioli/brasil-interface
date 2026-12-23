@@ -1,6 +1,6 @@
 # CNPJ (`cnpj`)
 
-> Catalog (generated, do not edit): family `check-digit-documents` · `cnpj.format` (consensus, read), `cnpj.generate` (consensus, cited), `cnpj.getInfo` (consensus, cited, no contract yet), `cnpj.isValid` (consensus, cited), `cnpj.parse` (consensus, read)
+> Catalog (generated, do not edit): family `check-digit-documents` · `cnpj.format` (consensus, read), `cnpj.generate` (consensus, cited), `cnpj.getInfo` (consensus, cited), `cnpj.isValid` (consensus, cited), `cnpj.parse` (consensus, read)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -28,7 +28,7 @@ Wrong citations, do not re-add: `manual-dv-cnpj.pdf` (not found on the Receita p
 | `cnpj.format` | format | `(value: string) -> string` | none | `invalid_input` |
 | `cnpj.parse` | parse | `(value: string) -> string` | none | `invalid_input` |
 | `cnpj.generate` | generate | `(options?) -> string` | `formatted: bool = false` | `invalid_argument` (bad option only) |
-| `cnpj.getInfo` | inspect | `(value: string) -> record<CnpjInfo>`, where `CnpjInfo = { root: string, branch: string, checkDigits: string }` (field names are a proposal, Open points 6) | none | `invalid_input`, `invalid_check_digit` |
+| `cnpj.getInfo` | inspect | `(value: string) -> record<CnpjInfo>`, where `CnpjInfo = { root: string, branch: string, checkDigits: string }` (field names: DEC-310) | none | `invalid_input`, `invalid_check_digit` |
 
 ## Normalisation
 
@@ -119,7 +119,7 @@ Worked example on the r = 1 branch (`12.345.678/000A-08`, FAQ Q23/Q24):
 | `12ABC34501DE3` | isValid | false | R1 | convention | C-NORM-7 |
 | `12ABC34501DEA5` | isValid | false | R1 | convention | letter in a check digit position |
 | `12.ABC.345/01DE-36` | isValid | false | R6 | derived | DV2 must be 5 |
-| `12ABC34501DE35` | getInfo | `{ root: "12ABC345", branch: "01DE", checkDigits: "35" }` | R12 | derived | split only; shape is a proposal (Open points 6) |
+| `12ABC34501DE35` | getInfo | `{ root: "12ABC345", branch: "01DE", checkDigits: "35" }` | R12 | derived | split only; field names: DEC-310 |
 | `12ABC34501DE36` | getInfo | error `invalid_check_digit` | C-SIG-6 | convention | n/a |
 | `61.222.333/0001-50` and `A1.222.333/0001-50` | isValid | true / true | R13 | derived | computed from R5, R6 (both DV1 = 5, DV2 = 0, r2 = 1 → 0) |
 | `40.000.000/0001-06` | isValid | true | R5 (r1 = 0) | derived | computed from R5, R6 with the `dr-a1` row r < 2 → 0 |
@@ -137,7 +137,7 @@ Round-trip properties (C-SIG-3): for every `x` with `parse(x)` ok, `parse(format
 3. **Provenance label.** The FAQ is Tier 1, but it is a Q&A, not a normative act. The normative act is IN RFB 2.229/2024, which we have only as a cited source. Catalog keeps `consensus`. Open: does the FAQ count as `official` for R1-R4, or should the IN be read first?
 4. **All-same digits.** No source states a rule for CNPJ. The CPF rule R5 comes from `dr-a1` and does not carry over to CNPJ. Arithmetic accepts `00000000000000` and `11111111111180`. Open: accept all-same digits (no rule), or reject them as CPF R5 does? Not added as a rule until decided.
 5. **Branch `0001` is the head office.** No source we have says this. Unconfirmed. `getInfo` does not return a head-office flag until a source says so.
-6. **`getInfo` return shape.** Only the positions are sourced (Q23/Q24). `{ root, branch, checkDigits }` is a proposal, not a sourced shape. Open: are `root`, `branch` and `checkDigits` the right field names? The meaning of the root and branch digits beyond the FAQ is not claimed here.
+6. **`getInfo` return shape.** Only the positions are sourced (Q23/Q24). The field names `root`, `branch` and `checkDigits` are decided by DEC-310. The meaning of the root and branch digits beyond the FAQ is not claimed here.
 7. **`generate` distribution.** Option (a): draw positions 1-12 from the 36 characters `0`-`9` and `A`-`Z`. Option (b): digits only. Both pass `isValid`. We recommend (a), because it is the current rule and a digit-only generator would never test letters. No option is added in v1 (C-SIG-5, DEC-6). Open: which option should `generate` use?
 8. **Start date.** FAQ Q4 says "a partir de Julho de 2026" (from July 2026). The 27/07/2026 go-live and 31/07/2026 first issue come from the secondary compilation only (`dr-a1`). `isValid` does not check a date (R7). Open: are letters valid for any date, or is a date gate needed, and if so which?
 9. **NT Conjunta 2025.001 (`nfe-ntcj-2025-001`)** is listed in the catalog for `nfeKey`. Its body was not parsed (`sources.json`), so nothing here relies on it.

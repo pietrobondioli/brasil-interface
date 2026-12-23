@@ -65,4 +65,47 @@ public class LegalProcessTests
             Assert.True(LegalProcess.IsValid(masked));
         }
     }
+
+    [Fact]
+    public void ParseReturnsTheCanonicalDigitsWithoutCheckingThem()
+    {
+        Assert.Equal("01223866920251000000", LegalProcess.Parse("0122386-69.2025.1.00.0000"));
+        Assert.Equal("01223860020251000000", LegalProcess.Parse("0122386-00.2025.1.00.0000"));
+        Assert.Equal("00001003420089210000", LegalProcess.Parse("0000100-34.2008.9.21.0000"));
+    }
+
+    [Fact]
+    public void ParseNamesRuleR1ForAShapeError()
+    {
+        BrasilInterfaceException error = Thrown(() => LegalProcess.Parse("0122386-69.2025.1.00.000"));
+        Assert.Equal(ErrorKind.InvalidInput, error.Kind);
+        Assert.Equal("legalProcess.parse", error.Function);
+        Assert.Equal("legalProcess.R1", error.Rule);
+    }
+
+    [Fact]
+    public void GetInfoSplitsTheNumberKeepingLeadingZeros()
+    {
+        Assert.Equal(
+            new LegalProcessInfo("0122386", "69", "2025", "1", "00", "0000"),
+            LegalProcess.GetInfo("0122386-69.2025.1.00.0000"));
+        Assert.Equal("0000100", LegalProcess.GetInfo("0000100-34.2008.9.21.0000").Sequence);
+    }
+
+    [Fact]
+    public void GetInfoNamesR4WhenModNinetySevenFails()
+    {
+        BrasilInterfaceException error = Thrown(() => LegalProcess.GetInfo("0122386-00.2025.1.00.0000"));
+        Assert.Equal(ErrorKind.InvalidCheckDigit, error.Kind);
+        Assert.Equal("legalProcess.getInfo", error.Function);
+        Assert.Equal("legalProcess.R4", error.Rule);
+    }
+
+    [Fact]
+    public void GetInfoChecksTheShapeBeforeTheCheckDigits()
+    {
+        BrasilInterfaceException error = Thrown(() => LegalProcess.GetInfo("0122386-00.2025.1.00.000"));
+        Assert.Equal(ErrorKind.InvalidInput, error.Kind);
+        Assert.Equal("legalProcess.R1", error.Rule);
+    }
 }

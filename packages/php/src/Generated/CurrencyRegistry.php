@@ -16,6 +16,7 @@ final class CurrencyRegistry
         return [
             'currency.format' => static fn(array $args, array $options): mixed => Currency::format(\BrasilInterface\Generated\Readers::argText('currency.format', 'value', $args[0])),
             'currency.convertToWords' => static fn(array $args, array $options): mixed => Currency::convertToWords(\BrasilInterface\Generated\Readers::argText('currency.convertToWords', 'value', $args[0]), fourteen: \BrasilInterface\Fourteen::tryFrom(\BrasilInterface\Generated\Readers::text('currency.convertToWords', $options, 'fourteen', 'quatorze')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('currency.convertToWords', 'fourteen', 'C-OPT-2', 'fourteen is not a known value')),
+            'currency.parse' => static fn(array $args, array $options): mixed => Currency::parse(\BrasilInterface\Generated\Readers::argText('currency.parse', 'value', $args[0])),
         ];
     }
 
@@ -25,6 +26,7 @@ final class CurrencyRegistry
         return [
             'currency.convertToWords' => ['fourteen'],
             'currency.format' => [],
+            'currency.parse' => [],
         ];
     }
 }

@@ -9,3 +9,5 @@ typedef PinCnpjParse = String Function(String value);
 const PinCnpjParse pinCnpjParse = cnpj.parse;
 typedef PinCnpjGenerate = String Function({bool formatted});
 const PinCnpjGenerate pinCnpjGenerate = cnpj.generate;
+typedef PinCnpjGetInfo = cnpj.CnpjInfo Function(String value);
+const PinCnpjGetInfo pinCnpjGetInfo = cnpj.getInfo;

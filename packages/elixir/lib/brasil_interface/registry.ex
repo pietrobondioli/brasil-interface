@@ -45,15 +45,18 @@ defmodule BrasilInterface.Registry do
     "ncm" => "Ncm",
     "nfeKey" => "NfeKey",
     "nfseKey" => "NfseKey",
+    "number" => "Number",
     "passport" => "Passport",
     "phone" => "Phone",
     "pis" => "Pis",
     "pixCode" => "PixCode",
+    "pixKey" => "PixKey",
     "renavam" => "Renavam",
     "rg" => "Rg",
     "serviceItem" => "ServiceItem",
     "state" => "State",
     "suframa" => "Suframa",
+    "text" => "Text",
     "vin" => "Vin",
     "voterId" => "VoterId"
   }

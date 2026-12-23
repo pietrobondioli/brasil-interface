@@ -11,4 +11,5 @@ import (
 var (
 	_ func(string) (string, error)                                   = currency.Format
 	_ func(string, ...currency.ConvertToWordsOption) (string, error) = currency.ConvertToWords
+	_ func(string) (string, error)                                   = currency.Parse
 )

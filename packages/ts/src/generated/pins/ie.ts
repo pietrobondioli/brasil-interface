@@ -8,3 +8,6 @@ type PinIeFormat = (value: string, uf: string) => string;
 export const pinIeFormat: PinIeFormat = ie.format;
 type PinIeParse = (value: string, uf: string) => string;
 export const pinIeParse: PinIeParse = ie.parse;
+type PinIeGenerate = (options?: ie.GenerateOptions) => string;
+export const pinIeGenerate: PinIeGenerate = ie.generate;
+export const optsIeGenerate: ie.GenerateOptions = { formatted: false };

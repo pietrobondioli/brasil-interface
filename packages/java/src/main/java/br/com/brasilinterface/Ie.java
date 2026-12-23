@@ -43,6 +43,47 @@ public final class Ie {
     }
   }
 
+  /** Options for {@link #generate(GenerateOptions)}. */
+  public static final class GenerateOptions {
+    private final @Nullable String uf;
+    private final boolean formatted;
+
+    private GenerateOptions(@Nullable String uf, boolean formatted) {
+      this.uf = uf;
+      this.formatted = formatted;
+    }
+
+    /** A builder with every option at its default. */
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    /** Builds a {@link GenerateOptions}. Every option defaults as documented on its setter. */
+    public static final class Builder {
+      private @Nullable String uf;
+      private boolean formatted;
+
+      private Builder() {}
+
+      /** The UF to make, SP only (ie.R10). Unset, a supported UF is drawn. */
+      public Builder uf(String value) {
+        this.uf = value;
+        return this;
+      }
+
+      /** Returns the masked form {@code ddd.ddd.ddd.ddd}. Default false. */
+      public Builder formatted(boolean value) {
+        this.formatted = value;
+        return this;
+      }
+
+      /** Builds the options. */
+      public GenerateOptions build() {
+        return new GenerateOptions(uf, formatted);
+      }
+    }
+  }
+
   /**
    * Whether the value is a valid SP state tax number (ie.R3 to ie.R5). Never throws for a bad
    * value.
@@ -69,6 +110,27 @@ public final class Ie {
   public static String parse(@Nullable String value, @Nullable String uf) {
     requireSupported("ie.parse", uf);
     return Normalise.require("ie.parse", value, SHAPE);
+  }
+
+  /** A random valid SP state tax number, commercial form, no UF given (ie.R10). Test data only. */
+  public static String generate() {
+    return generate(GenerateOptions.builder().build());
+  }
+
+  /**
+   * A random valid SP state tax number, commercial form (ie.R10). Test data only: it can belong to
+   * a real company. When a UF is given it is checked first: {@code INVALID_ARGUMENT} for a code
+   * that is not one of the 27, {@code UNSUPPORTED} for a UF other than SP.
+   */
+  public static String generate(@Nullable GenerateOptions options) {
+    GenerateOptions o = options != null ? options : GenerateOptions.builder().build();
+    if (o.uf != null) {
+      requireSupported("ie.generate", o.uf);
+    }
+    String head = Digits.random(8, Digits.DIGITS);
+    String s = head + digit(head, 0, W1) + Digits.random(2, Digits.DIGITS);
+    String full = s + digit(s, 0, W2);
+    return o.formatted ? Digits.mask(COMMERCIAL_MASK, full) : full;
   }
 
   /**

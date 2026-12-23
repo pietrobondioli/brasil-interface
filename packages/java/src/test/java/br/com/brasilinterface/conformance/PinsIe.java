@@ -4,6 +4,8 @@ package br.com.brasilinterface.conformance;
 
 import br.com.brasilinterface.Ie;
 import java.util.function.BiFunction;
+import java.util.function.Function;
+import java.util.function.Supplier;
 
 /** Signature pins: each public overload must match its spec signature. */
 final class PinsIe {
@@ -14,4 +16,6 @@ final class PinsIe {
       Ie::isValid;
   static final BiFunction<String, String, String> IE_FORMAT = Ie::format;
   static final BiFunction<String, String, String> IE_PARSE = Ie::parse;
+  static final Supplier<String> IE_GENERATE = Ie::generate;
+  static final Function<Ie.GenerateOptions, String> IE_GENERATE_WITH_OPTIONS = Ie::generate;
 }

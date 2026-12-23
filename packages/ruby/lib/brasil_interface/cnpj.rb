@@ -8,12 +8,25 @@ module BrasilInterface
     W1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2].freeze
     W2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2].freeze
 
+    # Root (positions 1-8), branch (9-12) and check digits (13-14) of a CNPJ (cnpj.R12).
+    CnpjInfo = Data.define(:root, :branch, :check_digits)
+
     module_function
 
     # Return whether `value` is a valid CNPJ.
     def valid?(value)
       s = Normalise.canonical(value, SHAPE)
-      !s.nil? && check_digits_ok?(s)
+      !s.nil? && wrong_digit_rule(s).nil?
+    end
+
+    # Return the root, branch and check digits of a valid CNPJ (cnpj.R12). Raises invalid_input for the wrong shape,
+    # and invalid_check_digit naming R5 or R6 when a check digit is wrong.
+    def get_info(value)
+      s = Normalise.canonical!("cnpj.getInfo", value, SHAPE)
+      rule = wrong_digit_rule(s)
+      raise Error.new(:invalid_check_digit, "cnpj.getInfo", rule, "cnpj.getInfo: check digits do not match") unless rule.nil?
+
+      CnpjInfo.new(root: s[0, 8].to_s, branch: s[8, 4].to_s, check_digits: s[12, 2].to_s)
     end
 
     # Return the mask `dd.ddd.ddd/dddd-dd`.
@@ -35,13 +48,15 @@ module BrasilInterface
       formatted ? Digits.mask(MASK, s) : s
     end
 
-    def check_digits_ok?(s)
-      dv1 = Digits.mod11(Digits.weighted_sum(s[0, 12].to_s, W1))
-      dv2 = Digits.mod11(Digits.weighted_sum(s[0, 13].to_s, W2))
-      dv1 == Digits.char_value(s[12].to_s) && dv2 == Digits.char_value(s[13].to_s)
+    # The rule of the first wrong check digit (cnpj.R5, then R6), or nil when both match.
+    def wrong_digit_rule(s)
+      return "cnpj.R5" unless Digits.mod11(Digits.weighted_sum(s[0, 12].to_s, W1)) == Digits.char_value(s[12].to_s)
+      return "cnpj.R6" unless Digits.mod11(Digits.weighted_sum(s[0, 13].to_s, W2)) == Digits.char_value(s[13].to_s)
+
+      nil
     end
 
-    private_class_method :check_digits_ok?
+    private_class_method :wrong_digit_rule
     private_constant :SHAPE, :MASK
   end
 end

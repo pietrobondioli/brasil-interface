@@ -24,6 +24,10 @@ final class Boleto
     /** The three fields of a bancario line that end in a check digit, as [start, length] (R6). */
     private const BANK_FIELDS = [[0, 10], [10, 11], [21, 11]];
     private const SLIP_BLOCKS = [0, 12, 24, 36];
+    /** The four blocks of 11 digits of an arrecadacao barcode (boleto.R24). */
+    private const SLIP_BARCODE_BLOCKS = [0, 11, 22, 33];
+    /** The first digit of a bancario barcode, never 8 or 9 (boleto.R26, DEC-301). */
+    private const BANK_FIRST = '01234567';
     private const CYCLE = 9000;
 
     /**
@@ -34,6 +38,40 @@ final class Boleto
     public static function parse(string $value): string
     {
         return Normalise::canonicalOrThrow('boleto.parse', $value, self::SEPARATORS, self::BARCODE, 'boleto.R15');
+    }
+
+    /**
+     * The masked digitable line of a 44-digit barcode: the bancario layout (boleto.R25), or the four blocks of an
+     * arrecadacao (boleto.R24). Checks the shape only, not the check digits (C-SIG-2).
+     *
+     * @throws BrasilInterfaceException invalid_input when the value has the wrong shape, or an arrecadacao identifier is not 6 to 9
+     */
+    public static function format(string $value): string
+    {
+        $s = Normalise::canonicalOrThrow('boleto.format', $value, self::SEPARATORS, self::BARCODE, 'boleto.R15');
+        if (\str_starts_with($s, '8') && !\str_contains('6789', $s[2])) {
+            throw new BrasilInterfaceException(
+                ErrorKind::InvalidInput,
+                'boleto.format',
+                'boleto.format: the identifier of an arrecadacao barcode is not 6 to 9',
+                rule: 'boleto.R8',
+            );
+        }
+
+        return self::ldOf($s);
+    }
+
+    /**
+     * A random bancario barcode of 44 digits, or its masked line. Test data only (boleto.R4, R26).
+     *
+     * @param bool $formatted return the masked line of boleto.R25
+     */
+    public static function generate(bool $formatted = false): string
+    {
+        $body = Digits::random(1, self::BANK_FIRST) . Digits::random(2, Digits::DIGITS) . '9' . Digits::random(1, '123456789') . Digits::random(38, Digits::DIGITS);
+        $barcode = \substr($body, 0, 4) . self::bankDac($body) . \substr($body, 4);
+
+        return $formatted ? self::ldOf($barcode) : $barcode;
     }
 
     /**
@@ -106,13 +144,7 @@ final class Boleto
         $dv = Digits::value($barcode, $dvAt);
         if ($bank) {
             $fields = \strlen($s) === self::BANK_LINE ? self::slices($s, self::BANK_FIELDS) : [];
-            // R4: where mod 11 gives 0 for the other digits, a bancario DAC is 1.
-            $dac = Digits::mod11(self::cyclicSum($rest));
-            if ($dac === 0) {
-                $dac = 1;
-            }
-
-            return [$barcode, $dac === $dv && self::partsOk($fields, true)];
+            return [$barcode, self::bankDac($rest) === $dv && self::partsOk($fields, true)];
         }
         $blocks = \strlen($s) === self::SLIP_LINE ? self::slices($s, \array_map(static fn(int $at): array => [$at, 12], self::SLIP_BLOCKS)) : [];
         $mod10 = \str_contains('67', $s[2]);
@@ -169,10 +201,45 @@ final class Boleto
         return (10 - $sum % 10) % 10;
     }
 
+    /** The DAC of a bancario barcode, from the 43 digits around it: 1 where mod 11 gives 0 (boleto.R4). */
+    private static function bankDac(string $s): int
+    {
+        $dac = self::mod11Cyclic($s);
+
+        return $dac === 0 ? 1 : $dac;
+    }
+
     /** Mod-11 digit of the cyclic weighted sum (boleto.R4). */
     private static function mod11Cyclic(string $s): int
     {
         return Digits::mod11(self::cyclicSum($s));
+    }
+
+    /**
+     * The masked digitable line of a barcode: the bancario layout (boleto.R25), or four blocks of an arrecadacao
+     * (boleto.R24, R25).
+     */
+    private static function ldOf(string $s): string
+    {
+        if (\str_starts_with($s, '8')) {
+            $mod10 = \str_contains('67', $s[2]);
+            $blocks = [];
+            foreach (self::SLIP_BARCODE_BLOCKS as $at) {
+                $block = \substr($s, $at, 11);
+                $blocks[] = $block . '-' . self::checkOf($mod10, $block);
+            }
+
+            return \implode(' ', $blocks);
+        }
+        $fields = [
+            \substr($s, 0, 4) . \substr($s, 19, 5),
+            \substr($s, 24, 10),
+            \substr($s, 34, 10),
+        ];
+        [$a, $b, $c] = \array_map(static fn(string $field): string => $field . self::mod10($field), $fields);
+
+        return Digits::mask('ddddd.ddddd', $a) . ' ' . Digits::mask('ddddd.dddddd', $b) . ' '
+            . Digits::mask('ddddd.dddddd', $c) . ' ' . $s[4] . ' ' . \substr($s, 5, 14);
     }
 
     /** The check digit of a string: mod 10 when `$mod10`, else mod 11 of the cyclic sum. */

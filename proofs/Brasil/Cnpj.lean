@@ -53,6 +53,26 @@ def parse (s : String) : Except Kind String :=
   | some l => .ok (String.ofList l)
   | none => .error .invalidInput
 
+/-- cnpj.R12: the root (1-8), branch (9-12) and check digits (13-14) of a valid CNPJ. A shape
+failure is invalid_input; a wrong check digit is invalid_check_digit (C-SIG-6). -/
+structure Info where
+  /-- Positions 1-8. -/
+  root : String
+  /-- Positions 9-12. -/
+  branch : String
+  /-- Positions 13-14. -/
+  checkDigits : String
+
+/-- cnpj.R12: the parts of a valid CNPJ, from the canonical form. -/
+def getInfo (s : String) : Except Kind Info :=
+  match canonical s.toList with
+  | none => .error .invalidInput
+  | some l =>
+    if validDigits l then
+      .ok { root := String.ofList (l.take 8), branch := String.ofList ((l.drop 8).take 4),
+            checkDigits := String.ofList (l.drop 12) }
+    else .error .invalidCheckDigit
+
 /-- cnpj.R11. Deterministic: the base 12ABC34501DE with its check digits. -/
 def generateChars : List Char := fill checkDigits ("12ABC34501DE".toList ++ ['0', '0'])
 

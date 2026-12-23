@@ -41,6 +41,18 @@ pub const COMMANDS: &[CommandSpec] = &[
             default: "quatorze",
         }],
     },
+    CommandSpec {
+        id: "currency.parse",
+        domain: "currency",
+        op: "parse",
+        cli_domain: "currency",
+        cli_op: "parse",
+        params: &[("value", Kind::Text)],
+        summary: "The display form (R$ 1.234,56) back to the canonical form (1234.56).",
+        help: "The display form (R$ 1.234,56) back to the canonical form (1234.56).\n\nProvenance: consensus, sources: Lei 9.069/1995 art. 1 (Real); Lei 7.357/1985 art. 12 (cheque amount in words); Resolução CMN 5.071/2023 (cheque model); Secondary research compilation (Dec 2026), A18 amounts in words.",
+        mcp_tool: "parse",
+        options: &[],
+    },
 ];
 
 pub const MCP_MEMBERS: &[McpMember] = &[
@@ -58,12 +70,20 @@ pub const MCP_MEMBERS: &[McpMember] = &[
         output: "{\"type\":\"string\"}",
         object: false,
     },
+    McpMember {
+        tool: "parse",
+        line: "- currency.parse(value): The display form (R$ 1.234,56) back to the canonical form (1234.56). Provenance: consensus, sources: Lei 9.069/1995 art. 1 (Real); Lei 7.357/1985 art. 12 (cheque amount in words); Resolução CMN 5.071/2023 (cheque model); Secondary research compilation (Dec 2026), A18 amounts in words.",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"currency\"},\"op\":{\"type\":\"string\",\"const\":\"parse\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"string\"}",
+        object: false,
+    },
 ];
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
         "format" => call_currency_format(request),
         "convertToWords" => call_currency_convert_to_words(request),
+        "parse" => call_currency_parse(request),
         _ => Err(request.unknown()),
     }
 }
@@ -83,5 +103,11 @@ fn call_currency_convert_to_words(request: &Request) -> Result<Value, Failure> {
     };
     let options = currency::ConvertToWordsOptions { fourteen };
     let result = currency::convert_to_words_with(value, options)?;
+    Ok(Value::from(result))
+}
+
+fn call_currency_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = currency::parse(value)?;
     Ok(Value::from(result))
 }

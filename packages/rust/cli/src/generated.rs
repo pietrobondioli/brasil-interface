@@ -45,15 +45,18 @@ mod nbs;
 mod ncm;
 mod nfe_key;
 mod nfse_key;
+mod number;
 mod passport;
 mod phone;
 mod pis;
 mod pix_code;
+mod pix_key;
 mod renavam;
 mod rg;
 mod service_item;
 mod state;
 mod suframa;
+mod text;
 mod vin;
 mod voter_id;
 
@@ -166,15 +169,18 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     ncm::DOMAINS,
     nfe_key::DOMAINS,
     nfse_key::DOMAINS,
+    number::DOMAINS,
     passport::DOMAINS,
     phone::DOMAINS,
     pis::DOMAINS,
     pix_code::DOMAINS,
+    pix_key::DOMAINS,
     renavam::DOMAINS,
     rg::DOMAINS,
     service_item::DOMAINS,
     state::DOMAINS,
     suframa::DOMAINS,
+    text::DOMAINS,
     vin::DOMAINS,
     voter_id::DOMAINS,
 ];
@@ -221,15 +227,18 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     ncm::COMMANDS,
     nfe_key::COMMANDS,
     nfse_key::COMMANDS,
+    number::COMMANDS,
     passport::COMMANDS,
     phone::COMMANDS,
     pis::COMMANDS,
     pix_code::COMMANDS,
+    pix_key::COMMANDS,
     renavam::COMMANDS,
     rg::COMMANDS,
     service_item::COMMANDS,
     state::COMMANDS,
     suframa::COMMANDS,
+    text::COMMANDS,
     vin::COMMANDS,
     voter_id::COMMANDS,
 ];
@@ -276,15 +285,18 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     ncm::MCP_MEMBERS,
     nfe_key::MCP_MEMBERS,
     nfse_key::MCP_MEMBERS,
+    number::MCP_MEMBERS,
     passport::MCP_MEMBERS,
     phone::MCP_MEMBERS,
     pis::MCP_MEMBERS,
     pix_code::MCP_MEMBERS,
+    pix_key::MCP_MEMBERS,
     renavam::MCP_MEMBERS,
     rg::MCP_MEMBERS,
     service_item::MCP_MEMBERS,
     state::MCP_MEMBERS,
     suframa::MCP_MEMBERS,
+    text::MCP_MEMBERS,
     vin::MCP_MEMBERS,
     voter_id::MCP_MEMBERS,
 ];
@@ -434,15 +446,18 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "ncm" => ncm::call(op, request),
         "nfeKey" => nfe_key::call(op, request),
         "nfseKey" => nfse_key::call(op, request),
+        "number" => number::call(op, request),
         "passport" => passport::call(op, request),
         "phone" => phone::call(op, request),
         "pis" => pis::call(op, request),
         "pixCode" => pix_code::call(op, request),
+        "pixKey" => pix_key::call(op, request),
         "renavam" => renavam::call(op, request),
         "rg" => rg::call(op, request),
         "serviceItem" => service_item::call(op, request),
         "state" => state::call(op, request),
         "suframa" => suframa::call(op, request),
+        "text" => text::call(op, request),
         "vin" => vin::call(op, request),
         "voterId" => voter_id::call(op, request),
         _ => Err(request.unknown()),

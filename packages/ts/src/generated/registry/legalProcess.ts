@@ -15,4 +15,12 @@ export const entries: Readonly<Record<string, Entry>> = {
     options: ["formatted"],
     call: (_a, o) => legalProcess.generate(o as legalProcess.GenerateOptions),
   },
+  "legalProcess.parse": {
+    options: [],
+    call: (a) => legalProcess.parse(a[0] as string),
+  },
+  "legalProcess.getInfo": {
+    options: [],
+    call: (a) => legalProcess.getInfo(a[0] as string),
+  },
 };

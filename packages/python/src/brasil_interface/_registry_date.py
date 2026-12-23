@@ -18,4 +18,8 @@ ENTRIES: Final[
         lambda a, o: date.get_holidays(a[0], **o),
         ("uf",),
     ),
+    "date.convertToWords": (
+        lambda a, _o: date.convert_to_words(a[0]),
+        (),
+    ),
 }

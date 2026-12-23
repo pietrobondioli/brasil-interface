@@ -7,3 +7,5 @@ const _: fn(&str) -> bool = legal_process::is_valid;
 const _: fn(&str) -> Result<String, Error> = legal_process::format;
 const _: fn() -> String = legal_process::generate;
 const _: fn(legal_process::GenerateOptions) -> String = legal_process::generate_with;
+const _: fn(&str) -> Result<String, Error> = legal_process::parse;
+const _: fn(&str) -> Result<legal_process::LegalProcessInfo, Error> = legal_process::get_info;

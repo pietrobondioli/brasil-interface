@@ -33,3 +33,14 @@ class PinCurrencyConvertToWords(Protocol):
 
 
 pin_currency_convert_to_words: PinCurrencyConvertToWords = currency.convert_to_words
+
+
+class PinCurrencyParse(Protocol):
+    """Signature of currency.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_currency_parse: PinCurrencyParse = currency.parse

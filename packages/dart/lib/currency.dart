@@ -47,6 +47,11 @@ const List<(String, String)> _classes = [
 final RegExp _amount = RegExp(
   r'^0*(?<whole>[0-9]+)(?:\.(?<cents>[0-9]{1,2}))?$',
 );
+final RegExp _display = RegExp(
+  r'^(?:R\$ )?(?<whole>[0-9]{1,3}(?:\.[0-9]{3})+|[0-9]+),(?<cents>[0-9]{2})$',
+);
+final RegExp _grouped = RegExp(r'^(?:R\$ )?[0-9.]+,[0-9]{2}$');
+final RegExp _leadingZeros = RegExp('^0+(?=[0-9])');
 
 /// The integer part and the two centavo digits of [value] (R1, R2, R19).
 /// Throws `invalid_input` for anything else.
@@ -110,6 +115,40 @@ String _thousands(String digits) {
     out.write(digits[i]);
   }
   return out.toString();
+}
+
+/// The canonical form of a display amount: `R$ 1.234,56` is `1234.56`
+/// (R20 to R23). Throws `invalid_input` for any other text (R20), for dots that
+/// are not in groups of three (R21), for a sign or a value over 256 code points
+/// (R23).
+String parse(String value) {
+  const fn = 'currency.parse';
+  final s = bounded(value);
+  if (s == null) {
+    throw const BrasilInterfaceException(
+      ErrorKind.invalidInput,
+      fn,
+      '$fn: value is over 256 code points',
+      rule: 'currency.R23',
+    );
+  }
+  final match = _display.firstMatch(s);
+  if (match == null) {
+    var rule = 'currency.R20';
+    if (_grouped.hasMatch(s)) rule = 'currency.R21';
+    if (s.contains('-')) rule = 'currency.R23';
+    throw BrasilInterfaceException(
+      ErrorKind.invalidInput,
+      fn,
+      '$fn: value is not an amount like R\$ 1.234,56',
+      rule: rule,
+    );
+  }
+  final whole = match
+      .namedGroup('whole')!
+      .replaceAll('.', '')
+      .replaceFirst(_leadingZeros, '');
+  return '$whole.${match.namedGroup('cents')}';
 }
 
 /// [value] as `R$ 1.234,56` (currency.R3, R4). Raises `invalid_input` for a

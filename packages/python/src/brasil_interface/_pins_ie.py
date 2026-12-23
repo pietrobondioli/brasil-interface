@@ -45,3 +45,14 @@ class PinIeParse(Protocol):
 
 
 pin_ie_parse: PinIeParse = ie.parse
+
+
+class PinIeGenerate(Protocol):
+    """Signature of ie.generate. pyright checks the library against it."""
+
+    def __call__(self, *, uf: str | None = None, formatted: bool = False) -> str:
+        """Call the function."""
+        ...
+
+
+pin_ie_generate: PinIeGenerate = ie.generate

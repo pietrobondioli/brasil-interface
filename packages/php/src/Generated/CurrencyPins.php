@@ -17,9 +17,12 @@ final class CurrencyPins
         $currencyFormat = Currency::format(...);
         /** @var \Closure(string, \BrasilInterface\Fourteen=): (string) $currencyConvertToWords */
         $currencyConvertToWords = Currency::convertToWords(...);
+        /** @var \Closure(string): (string) $currencyParse */
+        $currencyParse = Currency::parse(...);
         return [
             $currencyFormat,
             $currencyConvertToWords,
+            $currencyParse,
         ];
     }
 }
