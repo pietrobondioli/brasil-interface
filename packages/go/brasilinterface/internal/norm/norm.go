@@ -111,6 +111,14 @@ func Require(fn, v string, s *Shape) (string, error) {
 	return c, nil
 }
 
+// Optional is the table cell s as a pointer, or nil when the cell is empty (an absent end date, DEC-245).
+func Optional(s string) *string {
+	if s == "" {
+		return nil
+	}
+	return &s
+}
+
 // Fail returns the library error of the given kind for function fn. field names the argument, option or record
 // field that is wrong, and is "" for every kind but invalid_argument. rule is the rule that failed.
 func Fail(kind brasilinterface.Kind, fn, field, rule, msg string) error {

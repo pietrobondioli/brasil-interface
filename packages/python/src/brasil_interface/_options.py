@@ -17,6 +17,8 @@ def check_bool(fn: str, name: str, flag: object) -> bool:
 
 def check_mode(fn: str, mode: object) -> Mode:
     """Return the mode, or raise invalid_argument for any other value."""
-    if mode in ("permissive", "strict"):
-        return mode
+    if mode == "permissive":
+        return "permissive"
+    if mode == "strict":
+        return "strict"
     raise bad_argument(fn, "mode", "C-OPT-2", 'mode must be "permissive" or "strict"')

@@ -8,7 +8,14 @@ module BrasilInterface
     BANK_BANKS: Array[[String, String, String?, String, String, String, String]]
     CID10_CID10: Array[[String, String, String?, String?, String?]]
     CFOP_CFOP: Array[[String, String, String, String]]
+    CLASS_TRIB_CLASS_TRIB: Array[[String, String, String, String, String?]]
+    CST_IBS_CBS_CST_IBS_CBS: Array[[String, String, String, String?]]
+    NBS_CODES: Array[[String, String]]
+    SERVICE_ITEM_SUBITEMS: Array[[String, String]]
     STATE_STATES: Array[[String, String, String, String, String?, String]]
     STATE_REGIONS: Hash[String, String]
+    NCM_NCM: Array[[String]]
+    LEGAL_NATURE_LEGAL_NATURE: Array[[String, String, String]]
+    LEGAL_NATURE_CATEGORIES: Hash[String, String]
   end
 end

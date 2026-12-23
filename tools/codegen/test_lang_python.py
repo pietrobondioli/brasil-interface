@@ -172,6 +172,7 @@ def test_pins_imports_literal_only_when_an_option_is_an_enum() -> None:
 def test_literal_is_python_source_for_a_cell() -> None:
     assert python.literal(None) == "None"
     assert python.literal("é") == '"é"'
+    assert python.literal("a \u2013 b") == '"a \\u2013 b"'
 
 
 def test_key_table_is_a_dict_read_by_key() -> None:
