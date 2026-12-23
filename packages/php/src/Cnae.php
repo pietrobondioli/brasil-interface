@@ -18,6 +18,9 @@ final class Cnae
     private const PATTERN = '/\A(?:[0-9]{7}|[0-9]{4}-[0-9]\/[0-9]{2})\z/';
     private const MASK = 'dddd-d/dd';
 
+    /** @var array<array-key, string>|null the description of each code, built on first use */
+    private static ?array $descriptions = null;
+
     /**
      * Whether the value is one of the 1,332 codes of the table (cnae.R2).
      */
@@ -53,13 +56,9 @@ final class Cnae
         if ($s === null) {
             return null;
         }
-        foreach (CnaeData::CNAE as [$code, $description]) {
-            if ($code === $s) {
-                return new CnaeInfo($code, $description);
-            }
-        }
+        self::$descriptions ??= \array_column(CnaeData::CNAE, 1, 0);
 
-        return null;
+        return isset(self::$descriptions[$s]) ? new CnaeInfo($s, self::$descriptions[$s]) : null;
     }
 
     /** The seven digits, or null when the value does not have the shape. */

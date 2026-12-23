@@ -12,6 +12,7 @@ use serde_json::{Map, Value, json};
 
 use crate::call::Failure;
 use crate::generated::{self, McpMember};
+use crate::output;
 
 pub const OP: &str = "explain";
 /// Inputs per line in the plain text, so a boleto fits a terminal of 80 columns.
@@ -120,20 +121,20 @@ pub fn run(matches: &ArgMatches, json: bool) -> ExitCode {
             )
             .exit(),
         Some(Ok(report)) => {
-            if json {
-                println!("{}", json!({ "returns": report.to_json() }));
+            let text = if json {
+                format!("{}\n", json!({ "returns": report.to_json() }))
             } else {
-                print!("{}", report.to_text());
-            }
-            ExitCode::from(u8::from(!report.valid))
+                report.to_text()
+            };
+            output::write(&text).unwrap_or_else(|| ExitCode::from(u8::from(!report.valid)))
         }
         Some(Err(failure)) => {
             if json {
-                println!("{}", failure.to_json());
-            } else {
-                let (kind, function, message) = failure.parts();
-                eprintln!("{function}: {kind}: {message}");
+                let text = failure.to_json().to_string();
+                return output::line(&text).unwrap_or(ExitCode::FAILURE);
             }
+            let (kind, function, message) = failure.parts();
+            eprintln!("{function}: {kind}: {message}");
             ExitCode::FAILURE
         }
     }
