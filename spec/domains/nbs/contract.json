@@ -1,0 +1,1399 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "nbs",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "NBS",
+    "en": "NBS"
+  },
+  "summary": {
+    "pt-BR": "NBS 2.0 (Nomenclatura Brasileira de Serviços): código de nove dígitos, exibido como N.NNNN.NN.NN. Valida o código contra os 915 códigos do Anexo I em que as duas cópias concordam, e devolve o título.",
+    "en": "NBS 2.0 (Brazilian services nomenclature): nine-digit code, shown as N.NNNN.NN.NN. Checks the code against the 915 Anexo I codes on which both copies agree, and returns the title."
+  },
+  "normalisation": {
+    "separators": [
+      ".",
+      " "
+    ],
+    "alphabet": "digits",
+    "positionAlphabet": {
+      "1": [
+        "1"
+      ]
+    },
+    "case": "none",
+    "length": [
+      9
+    ],
+    "padding": null,
+    "mask": "d.dddd.dd.dd"
+  },
+  "types": {
+    "NbsInfo": {
+      "code": "string",
+      "title": "string"
+    }
+  },
+  "data": {
+    "codes": {
+      "table": "data.nbs",
+      "rule": "nbs.R2"
+    }
+  },
+  "rules": [
+    {
+      "id": "nbs.R1",
+      "text": {
+        "pt-BR": "Um código NBS 2.0 tem nove dígitos. O primeiro é `1`, o dígito de serviço. Impresso `N.NNNN.NN.NN`",
+        "en": "An NBS 2.0 code has nine digits. The first is `1`, the service digit. Printed `N.NNNN.NN.NN`"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "nbs-anexo-i-2.0",
+          "locator": "p. 5: como se forma um código (itens a a f)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "nbs.R2",
+      "text": {
+        "pt-BR": "Um código é válido quando é um dos 915 códigos finais que as duas cópias do Anexo I dão com o mesmo código e o mesmo título. Os 7 em disputa são inválidos. Linhas de cabeçalho não são códigos (DEC-126, DEC-127)",
+        "en": "A code is valid when it is one of the 915 leaf codes that both copies of Anexo I give with the same code and title. The 7 disputed codes are invalid. Heading rows are not codes (DEC-126, DEC-127)"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "nbs-anexo-i-2.0",
+          "locator": "linhas de código",
+          "status": "read"
+        },
+        {
+          "id": "rfb-scs-2000-2018-anexo-i",
+          "locator": "linhas de código",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "nbs.R3",
+      "text": {
+        "pt-BR": "`get` devolve o código de nove dígitos e o título impresso na sua linha. Título que passa de uma linha é unido (DEC-232)",
+        "en": "`get` returns the nine-digit code and the title printed on its row. A title that runs over lines is joined (DEC-232)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "nbs.R4",
+      "text": {
+        "pt-BR": "`format` devolve a máscara de R1. `parse` devolve os nove dígitos. Valor que não tem nove dígitos depois da normalização, ou cujo primeiro dígito não é `1`, é entrada inválida (C-SIG-2)",
+        "en": "`format` returns the mask of R1. `parse` returns the nine digits. A value that is not nine digits after normalisation, or whose first digit is not `1`, is invalid input (C-SIG-2)"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor é um dos 915 códigos NBS 2.0 válidos.",
+        "en": "Tells whether the value is one of the 915 valid NBS 2.0 codes."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "nbs.R1",
+        "nbs.R2"
+      ],
+      "errors": []
+    },
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "Formata como N.NNNN.NN.NN.",
+        "en": "Formats as N.NNNN.NN.NN."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "nbs.R1",
+        "nbs.R4"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "parse": {
+      "kind": "parse",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica de nove dígitos.",
+        "en": "Returns the nine-digit canonical form."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "nbs.R1",
+        "nbs.R4"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "get": {
+      "kind": "lookup",
+      "summary": {
+        "pt-BR": "Registro do código NBS: código de nove dígitos e título. none se o valor não é um dos 915 códigos.",
+        "en": "NBS code record: nine-digit code and title. none if the value is not one of the 915 codes."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "optional<record<NbsInfo>>"
+      },
+      "rules": [
+        "nbs.R1",
+        "nbs.R2",
+        "nbs.R3"
+      ],
+      "errors": [],
+      "tableLookup": {
+        "table": "codes",
+        "match": [
+          {
+            "param": "value",
+            "column": "code",
+            "fold": null
+          }
+        ],
+        "returns": "record<NbsInfo>"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "nbs.isValid.0001",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.0101.11.00"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "nbs.R1",
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "nbs-anexo-i-2.0",
+        "locator": "linha 1.0101.11.00 do Anexo I (com o mesmo título na cópia da Receita)"
+      }
+    },
+    {
+      "id": "nbs.isValid.0002",
+      "fn": "nbs.isValid",
+      "args": [
+        "101011100"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "nbs.R1",
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R1"
+      }
+    },
+    {
+      "id": "nbs.isValid.0003",
+      "fn": "nbs.isValid",
+      "args": [
+        " 1.0101.11.00\n"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "nbs.isValid.0004",
+      "fn": "nbs.isValid",
+      "args": [
+        "1 0101.11.00"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "nbs.isValid.0005",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.0101..11.00"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "nbs.isValid.0006",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.0101.2"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R2"
+      }
+    },
+    {
+      "id": "nbs.isValid.0007",
+      "fn": "nbs.isValid",
+      "args": [
+        "2.0101.11.00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R1"
+      }
+    },
+    {
+      "id": "nbs.isValid.0008",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.0101.99.00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R2"
+      }
+    },
+    {
+      "id": "nbs.isValid.0009",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.9999.99.99"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R2"
+      }
+    },
+    {
+      "id": "nbs.isValid.0010",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.0402.11.10"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "rfb-scs-2000-2018-anexo-i",
+        "locator": "código 1.0402.11.10, só na cópia da Receita (ponto em aberto 1)"
+      }
+    },
+    {
+      "id": "nbs.isValid.0011",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.0402.11.11"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "nbs-anexo-i-2.0",
+        "locator": "código 1.0402.11.11, só na cópia do MDIC (ponto em aberto 1)"
+      }
+    },
+    {
+      "id": "nbs.isValid.0012",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.0501.24.22"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "nbs-anexo-i-2.0",
+        "locator": "código 1.0501.24.22, título diferente nas duas cópias (ponto em aberto 1)"
+      }
+    },
+    {
+      "id": "nbs.isValid.0013",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.0101.11.0"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R1"
+      }
+    },
+    {
+      "id": "nbs.isValid.0014",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.0101.11.00a"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R1"
+      }
+    },
+    {
+      "id": "nbs.isValid.0015",
+      "fn": "nbs.isValid",
+      "args": [
+        "１.0101.11.00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "nbs.isValid.0016",
+      "fn": "nbs.isValid",
+      "args": [
+        "١٠١٠١١١٠٠"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "nbs.isValid.0017",
+      "fn": "nbs.isValid",
+      "args": [
+        "1-0101-11-00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "nbs.isValid.0018",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.0101\n.11.00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "nbs.isValid.0019",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.0101.11.00é"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "nbs.isValid.0020",
+      "fn": "nbs.isValid",
+      "args": [
+        "2.0402.11.10"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R1",
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R1"
+      }
+    },
+    {
+      "id": "nbs.isValid.0021",
+      "fn": "nbs.isValid",
+      "args": [
+        null
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "nbs.isValid.0022",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.0101.11.00                                                                                                                                                                                                                                                    "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "nbs.isValid.0023",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.0101.11.00                                                                                                                                                                                                                                                     "
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "nbs.format.0001",
+      "fn": "nbs.format",
+      "args": [
+        "101011100"
+      ],
+      "expect": {
+        "returns": "1.0101.11.00"
+      },
+      "rules": [
+        "nbs.R1",
+        "nbs.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R1"
+      }
+    },
+    {
+      "id": "nbs.format.0002",
+      "fn": "nbs.format",
+      "args": [
+        "1.0101.11.00"
+      ],
+      "expect": {
+        "returns": "1.0101.11.00"
+      },
+      "rules": [
+        "nbs.R1",
+        "nbs.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R1"
+      }
+    },
+    {
+      "id": "nbs.format.0003",
+      "fn": "nbs.format",
+      "args": [
+        " 1.0101.11.00 "
+      ],
+      "expect": {
+        "returns": "1.0101.11.00"
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "nbs.format.0004",
+      "fn": "nbs.format",
+      "args": [
+        "1.0402.11.10"
+      ],
+      "expect": {
+        "returns": "1.0402.11.10"
+      },
+      "rules": [
+        "nbs.R1",
+        "nbs.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "nbs.format.0005",
+      "fn": "nbs.format",
+      "args": [
+        "1.0101.11"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "nbs.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R4"
+      }
+    },
+    {
+      "id": "nbs.format.0006",
+      "fn": "nbs.format",
+      "args": [
+        "1.0101.11.000"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "nbs.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R4"
+      }
+    },
+    {
+      "id": "nbs.format.0007",
+      "fn": "nbs.format",
+      "args": [
+        "2.0101.11.00"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "nbs.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R4"
+      }
+    },
+    {
+      "id": "nbs.format.0008",
+      "fn": "nbs.format",
+      "args": [
+        "2.0402.11.10"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "nbs.R4",
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R4"
+      }
+    },
+    {
+      "id": "nbs.format.0009",
+      "fn": "nbs.format",
+      "args": [
+        "1-0101-11-00"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "nbs.format.0010",
+      "fn": "nbs.format",
+      "args": [
+        "１0101.11.00"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "nbs.format.0011",
+      "fn": "nbs.format",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "nbs.format.0012",
+      "fn": "nbs.format",
+      "args": [
+        null
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "nbs.format.0013",
+      "fn": "nbs.format",
+      "args": [
+        "1.0101.11.00                                                                                                                                                                                                                                                     "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "nbs.parse.0001",
+      "fn": "nbs.parse",
+      "args": [
+        "1.0101.11.00"
+      ],
+      "expect": {
+        "returns": "101011100"
+      },
+      "rules": [
+        "nbs.R1",
+        "nbs.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R1"
+      }
+    },
+    {
+      "id": "nbs.parse.0002",
+      "fn": "nbs.parse",
+      "args": [
+        "101011100"
+      ],
+      "expect": {
+        "returns": "101011100"
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R1"
+      }
+    },
+    {
+      "id": "nbs.parse.0003",
+      "fn": "nbs.parse",
+      "args": [
+        "1.0402.11.10"
+      ],
+      "expect": {
+        "returns": "104021110"
+      },
+      "rules": [
+        "nbs.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "nbs.parse.0004",
+      "fn": "nbs.parse",
+      "args": [
+        "2.0101.11.00"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "nbs.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R4"
+      }
+    },
+    {
+      "id": "nbs.parse.0005",
+      "fn": "nbs.parse",
+      "args": [
+        "1.0101.11"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "nbs.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R4"
+      }
+    },
+    {
+      "id": "nbs.parse.0006",
+      "fn": "nbs.parse",
+      "args": [
+        null
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "nbs.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "nbs.get.0001",
+      "fn": "nbs.get",
+      "args": [
+        "1.0101.11.00"
+      ],
+      "expect": {
+        "returns": {
+          "code": "101011100",
+          "title": "Serviços de construção de edificações residenciais de um e dois pavimentos"
+        }
+      },
+      "rules": [
+        "nbs.R2",
+        "nbs.R3"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "nbs-anexo-i-2.0",
+        "locator": "linha 1.0101.11.00 do Anexo I"
+      }
+    },
+    {
+      "id": "nbs.get.0002",
+      "fn": "nbs.get",
+      "args": [
+        "101011100"
+      ],
+      "expect": {
+        "returns": {
+          "code": "101011100",
+          "title": "Serviços de construção de edificações residenciais de um e dois pavimentos"
+        }
+      },
+      "rules": [
+        "nbs.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R3"
+      }
+    },
+    {
+      "id": "nbs.get.0003",
+      "fn": "nbs.get",
+      "args": [
+        "1.2003.24.00"
+      ],
+      "expect": {
+        "returns": {
+          "code": "120032400",
+          "title": "Serviços de instalação de maquinários, equipamentos, instrumentos e aparelhos médico-hospitalares, óticos e de precisão"
+        }
+      },
+      "rules": [
+        "nbs.R3"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "rfb-scs-2000-2018-anexo-i",
+        "locator": "linha 1.2003.24.00, título que passa de uma linha (hífen impresso em médico-hospitalares)"
+      }
+    },
+    {
+      "id": "nbs.get.0004",
+      "fn": "nbs.get",
+      "args": [
+        "1.0101.2"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R2"
+      }
+    },
+    {
+      "id": "nbs.get.0005",
+      "fn": "nbs.get",
+      "args": [
+        "2.0101.11.00"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NULL-1"
+      }
+    },
+    {
+      "id": "nbs.get.0006",
+      "fn": "nbs.get",
+      "args": [
+        "1.0402.11.10"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "rfb-scs-2000-2018-anexo-i",
+        "locator": "código 1.0402.11.10, só na cópia da Receita"
+      }
+    },
+    {
+      "id": "nbs.get.0007",
+      "fn": "nbs.get",
+      "args": [
+        "1.0101.99.00"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nbs.R2"
+      }
+    },
+    {
+      "id": "nbs.get.0008",
+      "fn": "nbs.get",
+      "args": [
+        null
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NULL-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "nbs.get.0009",
+      "fn": "nbs.get",
+      "args": [
+        "1.0101.11.00                                                                                                                                                                                                                                                     "
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "nbs.isValid.0024",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.0402.11.90"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "rfb-scs-2000-2018-anexo-i",
+        "locator": "código 1.0402.11.90, só na cópia da Receita"
+      }
+    },
+    {
+      "id": "nbs.get.0010",
+      "fn": "nbs.get",
+      "args": [
+        "1.0402.11.90"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "rfb-scs-2000-2018-anexo-i",
+        "locator": "código 1.0402.11.90, só na cópia da Receita"
+      }
+    },
+    {
+      "id": "nbs.get.0011",
+      "fn": "nbs.get",
+      "args": [
+        "1.0402.11.11"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "nbs-anexo-i-2.0",
+        "locator": "código 1.0402.11.11, só na cópia do MDIC"
+      }
+    },
+    {
+      "id": "nbs.isValid.0025",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.0402.11.19"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "nbs-anexo-i-2.0",
+        "locator": "código 1.0402.11.19, só na cópia do MDIC"
+      }
+    },
+    {
+      "id": "nbs.get.0012",
+      "fn": "nbs.get",
+      "args": [
+        "1.0402.11.19"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "nbs-anexo-i-2.0",
+        "locator": "código 1.0402.11.19, só na cópia do MDIC"
+      }
+    },
+    {
+      "id": "nbs.get.0013",
+      "fn": "nbs.get",
+      "args": [
+        "1.0501.24.22"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "nbs-anexo-i-2.0",
+        "locator": "código 1.0501.24.22, título diferente nas duas cópias (ponto em aberto 1)"
+      }
+    },
+    {
+      "id": "nbs.isValid.0026",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.0505.10.00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "nbs-anexo-i-2.0",
+        "locator": "código 1.0505.10.00, título diferente nas duas cópias (ponto em aberto 1)"
+      }
+    },
+    {
+      "id": "nbs.get.0014",
+      "fn": "nbs.get",
+      "args": [
+        "1.0505.10.00"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "nbs-anexo-i-2.0",
+        "locator": "código 1.0505.10.00, título diferente nas duas cópias (ponto em aberto 1)"
+      }
+    },
+    {
+      "id": "nbs.isValid.0027",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.1404.49.00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "nbs-anexo-i-2.0",
+        "locator": "código 1.1404.49.00, título diferente nas duas cópias (ponto em aberto 1)"
+      }
+    },
+    {
+      "id": "nbs.get.0015",
+      "fn": "nbs.get",
+      "args": [
+        "1.1404.49.00"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "nbs-anexo-i-2.0",
+        "locator": "código 1.1404.49.00, título diferente nas duas cópias (ponto em aberto 1)"
+      }
+    },
+    {
+      "id": "nbs.isValid.0028",
+      "fn": "nbs.isValid",
+      "args": [
+        "\u00851.0101.11.00\u2029"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "nbs.isValid.0029",
+      "fn": "nbs.isValid",
+      "args": [
+        "\u30001.0101.11.00\u00a0"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "nbs.isValid.0030",
+      "fn": "nbs.isValid",
+      "args": [
+        "\ufeff1.0101.11.00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "nbs.isValid.0031",
+      "fn": "nbs.isValid",
+      "args": [
+        "\u001c1.0101.11.00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "nbs.get.0016",
+      "fn": "nbs.get",
+      "args": [
+        "\u00a01.0101.11.00\u3000"
+      ],
+      "expect": {
+        "returns": {
+          "code": "101011100",
+          "title": "Serviços de construção de edificações residenciais de um e dois pavimentos"
+        }
+      },
+      "rules": [
+        "nbs.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    }
+  ]
+}

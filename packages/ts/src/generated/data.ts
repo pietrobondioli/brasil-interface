@@ -491,6 +491,16 @@ export const dateHolidays: readonly DateHolidaysRow[] = [
   },
 ];
 
+// legalNature.R10
+export const legalNatureCategories = {
+  "1": "Administração Pública",
+  "2": "Entidades Empresariais",
+  "3": "Entidades sem Fins Lucrativos",
+  "4": "Pessoas Físicas",
+  "5": "Organizações Internacionais e Outras Instituições Extraterritoriais",
+} as const satisfies Readonly<Record<string, string>>;
+export type LegalNatureCategoriesKey = keyof typeof legalNatureCategories;
+
 // phone.R3
 export const phoneAreaCodes = {
   "11": "SP",
