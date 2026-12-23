@@ -2710,6 +2710,93 @@
       "options": []
     },
     {
+      "id": "passport.isValid",
+      "domain": "passport",
+      "op": "isValid",
+      "slug": "passport/isvalid",
+      "cliDomain": "passport",
+      "cliOp": "is-valid",
+      "usage": "brasili passport is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor é um número de passaporte: duas letras e seis dígitos.",
+        "en": "Tells whether the value is a passport number: two letters and six digits."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "passport.format",
+      "domain": "passport",
+      "op": "format",
+      "slug": "passport/format",
+      "cliDomain": "passport",
+      "cliOp": "format",
+      "usage": "brasili passport format <value>",
+      "summary": {
+        "pt-BR": "A forma canônica de 8 caracteres, sem espaços, em maiúsculas.",
+        "en": "The canonical 8-character form, with no spaces, in upper case."
+      },
+      "package": "core",
+      "kind": "format",
+      "mcpTool": "format",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "passport.parse",
+      "domain": "passport",
+      "op": "parse",
+      "slug": "passport/parse",
+      "cliDomain": "passport",
+      "cliOp": "parse",
+      "usage": "brasili passport parse <value>",
+      "summary": {
+        "pt-BR": "A forma canônica de 8 caracteres de um número de passaporte.",
+        "en": "The canonical 8-character form of a passport number."
+      },
+      "package": "core",
+      "kind": "parse",
+      "mcpTool": "parse",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "passport.generate",
+      "domain": "passport",
+      "op": "generate",
+      "slug": "passport/generate",
+      "cliDomain": "passport",
+      "cliOp": "generate",
+      "usage": "brasili passport generate",
+      "summary": {
+        "pt-BR": "Gera um número de passaporte válido. Só para dados de teste.",
+        "en": "Generates a valid passport number. Test data only."
+      },
+      "package": "core",
+      "kind": "generate",
+      "mcpTool": "generate",
+      "params": [],
+      "options": []
+    },
+    {
       "id": "phone.isValid",
       "domain": "phone",
       "op": "isValid",
@@ -3137,6 +3224,157 @@
       ]
     },
     {
+      "id": "state.getByIbgeCode",
+      "domain": "state",
+      "op": "getByIbgeCode",
+      "slug": "state/getbyibgecode",
+      "cliDomain": "state",
+      "cliOp": "get-by-ibge-code",
+      "usage": "brasili state get-by-ibge-code <code>",
+      "summary": {
+        "pt-BR": "Estado do código IBGE de 2 dígitos. none se não existe.",
+        "en": "State for the 2-digit IBGE code. none if there is none."
+      },
+      "package": "core",
+      "kind": "lookup",
+      "mcpTool": "lookup",
+      "params": [
+        {
+          "name": "code",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "state.getNameByCode",
+      "domain": "state",
+      "op": "getNameByCode",
+      "slug": "state/getnamebycode",
+      "cliDomain": "state",
+      "cliOp": "get-name-by-code",
+      "usage": "brasili state get-name-by-code <code>",
+      "summary": {
+        "pt-BR": "Nome da UF pelo código IBGE de 2 dígitos. none se não existe.",
+        "en": "Name of the UF for the 2-digit IBGE code. none if there is none."
+      },
+      "package": "core",
+      "kind": "lookup",
+      "mcpTool": "lookup",
+      "params": [
+        {
+          "name": "code",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "state.getCodeByName",
+      "domain": "state",
+      "op": "getCodeByName",
+      "slug": "state/getcodebyname",
+      "cliDomain": "state",
+      "cliOp": "get-code-by-name",
+      "usage": "brasili state get-code-by-name <name>",
+      "summary": {
+        "pt-BR": "Código IBGE da UF com este nome (acentos e caixa ignorados). none se não existe.",
+        "en": "IBGE code of the UF with this name (accents and case ignored). none if there is none."
+      },
+      "package": "core",
+      "kind": "lookup",
+      "mcpTool": "lookup",
+      "params": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "state.getTimezone",
+      "domain": "state",
+      "op": "getTimezone",
+      "slug": "state/gettimezone",
+      "cliDomain": "state",
+      "cliOp": "get-timezone",
+      "usage": "brasili state get-timezone <uf>",
+      "summary": {
+        "pt-BR": "Deslocamento UTC da UF, como `-HH:MM`. Levanta para UF desconhecida e para o AM.",
+        "en": "UTC offset of the UF, as `-HH:MM`. Raises for an unknown UF and for AM."
+      },
+      "package": "core",
+      "kind": "lookup",
+      "mcpTool": "lookup",
+      "params": [
+        {
+          "name": "uf",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "state.list",
+      "domain": "state",
+      "op": "list",
+      "slug": "state/list",
+      "cliDomain": "state",
+      "cliOp": "list",
+      "usage": "brasili state list",
+      "summary": {
+        "pt-BR": "As 27 UFs, em ordem de código IBGE.",
+        "en": "The 27 UFs, ordered by IBGE code."
+      },
+      "package": "core",
+      "kind": "list",
+      "mcpTool": "lookup",
+      "params": [],
+      "options": []
+    },
+    {
+      "id": "state.listByRegion",
+      "domain": "state",
+      "op": "listByRegion",
+      "slug": "state/listbyregion",
+      "cliDomain": "state",
+      "cliOp": "list-by-region",
+      "usage": "brasili state list-by-region <region>",
+      "summary": {
+        "pt-BR": "As UFs de uma região, em ordem de código IBGE.",
+        "en": "The UFs of one region, ordered by IBGE code."
+      },
+      "package": "core",
+      "kind": "list",
+      "mcpTool": "lookup",
+      "params": [
+        {
+          "name": "region",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "state.getRegions",
+      "domain": "state",
+      "op": "getRegions",
+      "slug": "state/getregions",
+      "cliDomain": "state",
+      "cliOp": "get-regions",
+      "usage": "brasili state get-regions",
+      "summary": {
+        "pt-BR": "As cinco regiões, em ordem de código.",
+        "en": "The five regions, ordered by code."
+      },
+      "package": "core",
+      "kind": "list",
+      "mcpTool": "lookup",
+      "params": [],
+      "options": []
+    },
+    {
       "id": "voterId.isValid",
       "domain": "voterId",
       "op": "isValid",
@@ -3372,6 +3610,12 @@
           "slug": "nfsekey/isvalid"
         },
         {
+          "id": "passport.isValid",
+          "domain": "passport",
+          "op": "isValid",
+          "slug": "passport/isvalid"
+        },
+        {
           "id": "phone.isValid",
           "domain": "phone",
           "op": "isValid",
@@ -3514,6 +3758,12 @@
           "slug": "nfekey/format"
         },
         {
+          "id": "passport.format",
+          "domain": "passport",
+          "op": "format",
+          "slug": "passport/format"
+        },
+        {
           "id": "phone.format",
           "domain": "phone",
           "op": "format",
@@ -3632,6 +3882,12 @@
           "slug": "nfsekey/parse"
         },
         {
+          "id": "passport.parse",
+          "domain": "passport",
+          "op": "parse",
+          "slug": "passport/parse"
+        },
+        {
           "id": "pis.parse",
           "domain": "pis",
           "op": "parse",
@@ -3694,6 +3950,12 @@
           "domain": "licensePlate",
           "op": "generate",
           "slug": "licenseplate/generate"
+        },
+        {
+          "id": "passport.generate",
+          "domain": "passport",
+          "op": "generate",
+          "slug": "passport/generate"
         },
         {
           "id": "phone.generate",
@@ -3840,6 +4102,48 @@
           "domain": "municipality",
           "op": "getCodeByName",
           "slug": "municipality/getcodebyname"
+        },
+        {
+          "id": "state.getByIbgeCode",
+          "domain": "state",
+          "op": "getByIbgeCode",
+          "slug": "state/getbyibgecode"
+        },
+        {
+          "id": "state.getNameByCode",
+          "domain": "state",
+          "op": "getNameByCode",
+          "slug": "state/getnamebycode"
+        },
+        {
+          "id": "state.getCodeByName",
+          "domain": "state",
+          "op": "getCodeByName",
+          "slug": "state/getcodebyname"
+        },
+        {
+          "id": "state.getTimezone",
+          "domain": "state",
+          "op": "getTimezone",
+          "slug": "state/gettimezone"
+        },
+        {
+          "id": "state.list",
+          "domain": "state",
+          "op": "list",
+          "slug": "state/list"
+        },
+        {
+          "id": "state.listByRegion",
+          "domain": "state",
+          "op": "listByRegion",
+          "slug": "state/listbyregion"
+        },
+        {
+          "id": "state.getRegions",
+          "domain": "state",
+          "op": "getRegions",
+          "slug": "state/getregions"
         }
       ]
     },

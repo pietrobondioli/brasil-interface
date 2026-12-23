@@ -31,11 +31,13 @@ use BrasilInterface\LicensePlate;
 use BrasilInterface\Municipality;
 use BrasilInterface\NfeKey;
 use BrasilInterface\NfseKey;
+use BrasilInterface\Passport;
 use BrasilInterface\Phone;
 use BrasilInterface\Pis;
 use BrasilInterface\PixCode;
 use BrasilInterface\Renavam;
 use BrasilInterface\Rg;
+use BrasilInterface\State;
 use BrasilInterface\VoterId;
 
 /** Signature pins: PHPStan (level max) checks each closure against its method. Tests call check(). */
@@ -192,6 +194,14 @@ final class Pins
         $nfseKeyParse = NfseKey::parse(...);
         /** @var \Closure(string): (\BrasilInterface\NfseKeyInfo) $nfseKeyGetInfo */
         $nfseKeyGetInfo = NfseKey::getInfo(...);
+        /** @var \Closure(string): (bool) $passportIsValid */
+        $passportIsValid = Passport::isValid(...);
+        /** @var \Closure(string): (string) $passportFormat */
+        $passportFormat = Passport::format(...);
+        /** @var \Closure(string): (string) $passportParse */
+        $passportParse = Passport::parse(...);
+        /** @var \Closure(): (string) $passportGenerate */
+        $passportGenerate = Passport::generate(...);
         /** @var \Closure(string): (bool) $phoneIsValid */
         $phoneIsValid = Phone::isValid(...);
         /** @var \Closure(string): (string) $phoneFormat */
@@ -226,6 +236,20 @@ final class Pins
         $rgParse = Rg::parse(...);
         /** @var \Closure(?string=, bool=): (string) $rgGenerate */
         $rgGenerate = Rg::generate(...);
+        /** @var \Closure(string): (\BrasilInterface\StateInfo|null) $stateGetByIbgeCode */
+        $stateGetByIbgeCode = State::getByIbgeCode(...);
+        /** @var \Closure(string): (string|null) $stateGetNameByCode */
+        $stateGetNameByCode = State::getNameByCode(...);
+        /** @var \Closure(string): (string|null) $stateGetCodeByName */
+        $stateGetCodeByName = State::getCodeByName(...);
+        /** @var \Closure(string): (string) $stateGetTimezone */
+        $stateGetTimezone = State::getTimezone(...);
+        /** @var \Closure(): (list<\BrasilInterface\StateInfo>) $stateList */
+        $stateList = State::list(...);
+        /** @var \Closure(string): (list<\BrasilInterface\StateInfo>) $stateListByRegion */
+        $stateListByRegion = State::listByRegion(...);
+        /** @var \Closure(): (list<\BrasilInterface\RegionInfo>) $stateGetRegions */
+        $stateGetRegions = State::getRegions(...);
         /** @var \Closure(string, \BrasilInterface\Mode=): (bool) $voterIdIsValid */
         $voterIdIsValid = VoterId::isValid(...);
         /** @var \Closure(string): (string) $voterIdParse */
@@ -309,6 +333,10 @@ final class Pins
             $nfseKeyIsValid,
             $nfseKeyParse,
             $nfseKeyGetInfo,
+            $passportIsValid,
+            $passportFormat,
+            $passportParse,
+            $passportGenerate,
             $phoneIsValid,
             $phoneFormat,
             $phoneGenerate,
@@ -326,6 +354,13 @@ final class Pins
             $rgFormat,
             $rgParse,
             $rgGenerate,
+            $stateGetByIbgeCode,
+            $stateGetNameByCode,
+            $stateGetCodeByName,
+            $stateGetTimezone,
+            $stateList,
+            $stateListByRegion,
+            $stateGetRegions,
             $voterIdIsValid,
             $voterIdParse,
             $voterIdGenerate,

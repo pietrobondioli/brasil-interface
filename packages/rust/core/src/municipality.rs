@@ -7,7 +7,7 @@
 //! ```
 
 use crate::generated_municipality_municipalities::MUNICIPALITY_MUNICIPALITIES as ROWS;
-use crate::norm::{all_digits, bounded, collapse};
+use crate::norm::{all_digits, bounded, fold};
 use crate::{Error, uf};
 
 /// One municipality.
@@ -19,23 +19,6 @@ pub struct MunicipalityInfo {
     pub name: String,
     /// The UF.
     pub uf: String,
-}
-
-/// The form two names are compared in: one space between words, no accents, ASCII lower case
-/// (`municipality.R3`, C-NORM-10).
-fn fold(name: &str) -> String {
-    collapse(name)
-        .chars()
-        .map(|c| match c {
-            'á' | 'à' | 'â' | 'ã' | 'ä' | 'Á' | 'À' | 'Â' | 'Ã' | 'Ä' => 'a',
-            'ç' | 'Ç' => 'c',
-            'é' | 'ê' | 'É' | 'Ê' => 'e',
-            'í' | 'Í' => 'i',
-            'ó' | 'ô' | 'õ' | 'Ó' | 'Ô' | 'Õ' => 'o',
-            'ú' | 'ü' | 'Ú' | 'Ü' => 'u',
-            other => other.to_ascii_lowercase(),
-        })
-        .collect()
 }
 
 /// The municipality with an IBGE code, or `None` when no row has it (`municipality.R1`).

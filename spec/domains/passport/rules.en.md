@@ -1,6 +1,6 @@
 # Brazilian Passport (`passport`)
 
-> Catalog (generated, do not edit): family `legal-and-registries` · `passport.format` (consensus, read, no contract yet), `passport.generate` (consensus, read, no contract yet), `passport.isValid` (consensus, read, no contract yet), `passport.parse` (consensus, read, no contract yet)
+> Catalog (generated, do not edit): family `legal-and-registries` · `passport.format` (consensus, read), `passport.generate` (consensus, read), `passport.isValid` (consensus, read), `passport.parse` (consensus, read)
 
 > This PT-BR text is the normative one (C-DOC-1). It must carry the same rule ids as `rules.pt-br.md`. This English text is a translation.
 
@@ -39,13 +39,15 @@ What the sources do **not** settle: the valid series letters. The FAQ does not l
 
 | Id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `passport.R1` | After normalisation the number has 8 characters: two letters, then six digits. Other lengths and other orders are invalid | all | `pf-faq-passaporte` (answer on the number: "two letters ... six digits") | official | read |
-| `passport.R2` | The two letters are ASCII `A` to `Z`. Any other character in those positions makes the value invalid, including accented letters and digits | all | `dr-a13` (section A13: `^[A-Z]{2}\d{6}$`) | consensus | read |
+| `passport.R1` | After normalisation the number has 8 characters, with six digits in places 3 to 8. Other lengths and other digit places are invalid | all | `pf-faq-passaporte` (answer on the number: "two letters ... six digits") | official | read |
+| `passport.R2` | Only if R1 holds: the letters in places 1 and 2 are ASCII `A` to `Z`. Any other character in those places (a symbol, a newline, a digit, an accented letter) gives R2 | all | `dr-a13` (section A13: `^[A-Z]{2}\d{6}$`) | consensus | read |
 | `passport.R3` | The number has no check digit, so no digit arithmetic is done on it | all | `dr-a13` (section A13: "has no check digit") | consensus | read |
 | `passport.R4` | The ICAO MRZ checksum is not checked. It needs the full MRZ, which this library does not receive (DEC-60) | all | `dr-a13` (section A13: MRZ) | convention | n/a |
 | `passport.R5` | `format` and `parse` return the 8-character canonical form when R1 and R2 hold | format, parse | C-NORM-6; C-SIG-2 | convention | n/a |
 | `passport.R6` | `isValid` returns `true` when R1 and R2 hold, and `false` otherwise | isValid | R1, R2; C-SIG-1 | convention | n/a |
 | `passport.R7` | `generate` draws two letters from `A` to `Z` and six digits. The generated value always passes `isValid` | generate | R1, R2, R6 | convention | n/a |
+
+Rule order: rules are checked in number order, and the first one that fails is reported. So `FH12345A` gives `passport.R1`, as in the source example, and `F123456` gives `passport.R1` although R2 also fails.
 
 ## Edge cases
 
@@ -72,6 +74,7 @@ What the sources do **not** settle: the valid series letters. The FAQ does not l
 | `F1234567` | isValid | false | R2 | derived | one letter only |
 | `1H123456` | isValid | false | R2 | derived | digit in the first position |
 | `FH12345A` | isValid | false | R1 | derived | letter at the end |
+| `F123456` | isValid | false | R1 | derived | R1 before R2 (R2 also fails) |
 | `FH123456` | generate | any value that passes `isValid` | R7 | convention | property: `isValid(generate())` is always `true` |
 
 Property (C-SIG-3): for every `x` where `parse(x)` succeeds, `parse(format(x)) == parse(x)` and `isValid(format(x)) == isValid(x)`.

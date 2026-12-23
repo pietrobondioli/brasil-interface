@@ -24,12 +24,14 @@ import 'package:brasil_interface/license_plate.dart' as license_plate;
 import 'package:brasil_interface/municipality.dart' as municipality;
 import 'package:brasil_interface/nfe_key.dart' as nfe_key;
 import 'package:brasil_interface/nfse_key.dart' as nfse_key;
+import 'package:brasil_interface/passport.dart' as passport;
 import 'package:brasil_interface/phone.dart' as phone;
 import 'package:brasil_interface/pis.dart' as pis;
 import 'package:brasil_interface/pix_code.dart' as pix_code;
 import 'package:brasil_interface/renavam.dart' as renavam;
 import 'package:brasil_interface/rg.dart' as rg;
 import 'package:brasil_interface/src/errors.dart';
+import 'package:brasil_interface/state.dart' as state;
 import 'package:brasil_interface/voter_id.dart' as voter_id;
 
 /// One eval call: the JSON arguments and options in, the result out.
@@ -132,6 +134,10 @@ const Map<String, List<String>> declared = {
   'nfseKey.getInfo': [],
   'nfseKey.isValid': [],
   'nfseKey.parse': [],
+  'passport.format': [],
+  'passport.generate': [],
+  'passport.isValid': [],
+  'passport.parse': [],
   'phone.format': [],
   'phone.generate': ['formatted'],
   'phone.isValid': [],
@@ -149,6 +155,13 @@ const Map<String, List<String>> declared = {
   'rg.generate': ['formatted', 'uf'],
   'rg.isValid': ['checkDigit'],
   'rg.parse': [],
+  'state.getByIbgeCode': [],
+  'state.getCodeByName': [],
+  'state.getNameByCode': [],
+  'state.getRegions': [],
+  'state.getTimezone': [],
+  'state.list': [],
+  'state.listByRegion': [],
   'voterId.generate': [],
   'voterId.getInfo': [],
   'voterId.isValid': ['mode'],
@@ -293,6 +306,18 @@ pix_code.PixCodeInput _pixCodeInput(Map<String, Object?> r, String fn) {
     description: r['description'] as String?,
   );
 }
+
+Map<String, Object?> _jsonStateInfo(state.StateInfo r) => {
+  'ibgeCode': r.ibgeCode,
+  'uf': r.uf,
+  'name': r.name,
+  'region': r.region,
+};
+
+Map<String, Object?> _jsonRegionInfo(state.RegionInfo r) => {
+  'code': r.code,
+  'name': r.name,
+};
 
 Map<String, Object?> _jsonVoterIdInfo(voter_id.VoterIdInfo r) => {'uf': r.uf};
 
@@ -648,6 +673,19 @@ final Map<String, Entry> registry = {
     final result = nfse_key.getInfo(arg0);
     return _jsonNfseKeyInfo(result);
   },
+  'passport.isValid': (a, o) {
+    final arg0 = _text(a, 0, 'passport.isValid', 'value');
+    return passport.isValid(arg0);
+  },
+  'passport.format': (a, o) {
+    final arg0 = _text(a, 0, 'passport.format', 'value');
+    return passport.format(arg0);
+  },
+  'passport.parse': (a, o) {
+    final arg0 = _text(a, 0, 'passport.parse', 'value');
+    return passport.parse(arg0);
+  },
+  'passport.generate': (a, o) => passport.generate(),
   'phone.isValid': (a, o) {
     final arg0 = _text(a, 0, 'phone.isValid', 'value');
     return phone.isValid(arg0);
@@ -718,6 +756,36 @@ final Map<String, Entry> registry = {
     final uf = o.read<String?>('uf', null);
     final formatted = o.read('formatted', false);
     return rg.generate(uf: uf, formatted: formatted);
+  },
+  'state.getByIbgeCode': (a, o) {
+    final arg0 = _text(a, 0, 'state.getByIbgeCode', 'code');
+    final result = state.getByIbgeCode(arg0);
+    return result == null ? null : _jsonStateInfo(result);
+  },
+  'state.getNameByCode': (a, o) {
+    final arg0 = _text(a, 0, 'state.getNameByCode', 'code');
+    return state.getNameByCode(arg0);
+  },
+  'state.getCodeByName': (a, o) {
+    final arg0 = _text(a, 0, 'state.getCodeByName', 'name');
+    return state.getCodeByName(arg0);
+  },
+  'state.getTimezone': (a, o) {
+    final arg0 = _text(a, 0, 'state.getTimezone', 'uf');
+    return state.getTimezone(arg0);
+  },
+  'state.list': (a, o) {
+    final result = state.list();
+    return [for (final r in result) _jsonStateInfo(r)];
+  },
+  'state.listByRegion': (a, o) {
+    final arg0 = _text(a, 0, 'state.listByRegion', 'region');
+    final result = state.listByRegion(arg0);
+    return [for (final r in result) _jsonStateInfo(r)];
+  },
+  'state.getRegions': (a, o) {
+    final result = state.getRegions();
+    return [for (final r in result) _jsonRegionInfo(r)];
   },
   'voterId.isValid': (a, o) {
     final arg0 = _text(a, 0, 'voterId.isValid', 'value');

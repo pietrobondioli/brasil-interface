@@ -5,6 +5,7 @@
 /// `import 'package:brasil_interface/municipality.dart' as municipality;`
 library;
 
+import 'package:brasil_interface/src/fold.dart';
 import 'package:brasil_interface/src/generated/municipality_data.dart';
 import 'package:brasil_interface/src/normalise.dart';
 import 'package:brasil_interface/src/uf.dart';
@@ -18,21 +19,6 @@ final Shape _code = Shape(
   upper: false,
   pattern: RegExp(r'^[0-9]{7}$'),
 );
-
-/// The accented letters that fold, by base letter (C-NORM-10).
-const Map<String, String> _accents = {
-  'a': 'áàâãäÁÀÂÃÄ',
-  'c': 'çÇ',
-  'e': 'éêÉÊ',
-  'i': 'íÍ',
-  'o': 'óôõÓÔÕ',
-  'u': 'úüÚÜ',
-};
-
-final Map<int, int> _base = {
-  for (final e in _accents.entries)
-    for (final c in e.value.runes) c: e.key.codeUnitAt(0),
-};
 
 /// What [getByCode] returns for a known code.
 final class MunicipalityInfo {
@@ -52,17 +38,6 @@ final class MunicipalityInfo {
   String toString() => 'MunicipalityInfo(code: $code, name: $name, uf: $uf)';
 }
 
-/// The form two names are compared in: one space between words, no accents,
-/// ASCII lower case (R3).
-String _fold(String name) {
-  return String.fromCharCodes(
-    collapse(name).runes.map((r) {
-      final lower = r >= 0x41 && r <= 0x5A ? r + 0x20 : r;
-      return _base[lower] ?? lower;
-    }),
-  );
-}
-
 /// The municipality with IBGE [code], or `null` when the code is malformed or
 /// has no row (R7). Never throws.
 MunicipalityInfo? getByCode(String code) {
@@ -80,9 +55,9 @@ String? getCodeByName(String name, String uf) {
   final state = ufOf('municipality.getCodeByName', uf);
   final wanted = bounded(name);
   if (wanted == null || wanted.isEmpty) return null;
-  final key = _fold(wanted);
+  final key = foldName(wanted);
   for (final (code, known, rowUf) in municipalityMunicipalities) {
-    if (rowUf == state && _fold(known) == key) return code;
+    if (rowUf == state && foldName(known) == key) return code;
   }
   return null;
 }

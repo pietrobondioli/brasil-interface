@@ -4,7 +4,7 @@
 import re
 from typing import Final
 
-from brasil_interface._normalise import bounded
+from brasil_interface._normalise import trim
 from brasil_interface.errors import bad_argument
 
 UFS: Final = frozenset(
@@ -44,7 +44,7 @@ TWO_LETTERS: Final = re.compile(r"[A-Za-z]{2}")
 
 def uf_of(fn: str, value: object, rule: str = "C-NORM-9") -> str:
     """Return the canonical UF, or raise invalid_argument naming `rule`."""
-    code = bounded(value) or ""
+    code = trim(value) if isinstance(value, str) else ""
     uf = code.upper()
     if TWO_LETTERS.fullmatch(code) is None or uf not in UFS:
         raise bad_argument(fn, "uf", rule, "uf is not one of the 27 codes")

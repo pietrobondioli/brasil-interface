@@ -563,6 +563,15 @@ pub const PHONE_AREA_CODES: &[(&str, &str)] = &[
     ("99", "MA"),
 ];
 
+/// state.R3.
+pub const STATE_REGIONS: &[(&str, &str)] = &[
+    ("CO", "Centro-Oeste"),
+    ("N", "Norte"),
+    ("NE", "Nordeste"),
+    ("S", "Sul"),
+    ("SE", "Sudeste"),
+];
+
 /// voterId.R3.
 pub const VOTER_ID_UF_CODES: &[(&str, &str)] = &[
     ("01", "SP"),
