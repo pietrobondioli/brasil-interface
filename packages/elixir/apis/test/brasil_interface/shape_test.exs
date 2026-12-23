@@ -3,6 +3,7 @@ defmodule BrasilInterface.Apis.ShapeTest do
 
   alias BrasilInterface.Apis.Error
   alias BrasilInterface.Apis.Shape
+  alias BrasilInterface.BrasilApi.Reply
 
   test "a nullable number is nil for null, the number for a whole number, and upstream otherwise" do
     assert Shape.optional_int("f", %{"k" => nil}, "k") == nil
@@ -33,5 +34,29 @@ defmodule BrasilInterface.Apis.ShapeTest do
 
     assert Shape.decimal("f", %{"v" => %{"\u0001" => "2." <> zeros <> "1"}}, "v") ==
              "2." <> zeros <> "1"
+  end
+
+  test "a key the reply does not send is upstream, even for a nullable field" do
+    assert_raise Error, fn -> Shape.optional_text("f", %{}, "k") end
+    assert_raise Error, fn -> Shape.optional_int("f", %{}, "k") end
+  end
+
+  test "digits are exactly the count asked for, else upstream" do
+    assert Shape.digits("f", "84713012", 8) == "84713012"
+    assert_raise Error, fn -> Shape.digits("f", "8535902775", 13) end
+    assert_raise Error, fn -> Shape.digits("f", "1234567a", 8) end
+  end
+
+  test "a BrasilAPI reply with the wrong digit count is upstream" do
+    isbn = %{
+      "isbn" => "8535902775",
+      "title" => "T",
+      "subtitle" => nil,
+      "authors" => ["A"],
+      "publisher" => nil,
+      "year" => nil
+    }
+
+    assert_raise Error, fn -> Reply.isbn_book("f", isbn) end
   end
 end

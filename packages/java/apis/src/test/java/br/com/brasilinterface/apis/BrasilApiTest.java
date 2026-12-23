@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.function.Function;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
 
@@ -48,6 +49,33 @@ class BrasilApiTest {
       List<BrasilApi.Rate> rates = BrasilApi.rates(options);
       assertEquals("2." + zeros + "1", rates.get(0).value());
       assertEquals("2", rates.get(1).value());
+    }
+  }
+
+  @Test
+  void replyWithTheWrongDigitCountIsUpstream() throws Exception {
+    String isbn =
+        "{\"isbn\":\"8535902775\",\"title\":\"T\",\"subtitle\":null,"
+            + "\"authors\":[\"A\"],\"publisher\":null,\"year\":null}";
+    String ncm =
+        "{\"codigo\":\"8471301\",\"descricao\":\"D\","
+            + "\"data_inicio\":\"2000-01-01\",\"data_fim\":\"9999-12-31\"}";
+    String cnpj =
+        "{\"cnpj\":\"00000000000191\",\"razao_social\":\"X\",\"nome_fantasia\":\"\","
+            + "\"descricao_situacao_cadastral\":\"ATIVA\",\"data_inicio_atividade\":null,"
+            + "\"municipio\":\"B\",\"uf\":\"DF\",\"cep\":\"1234567\"}";
+    assertReplyIsUpstream(isbn, options -> BrasilApi.isbn("9788535902778", options));
+    assertReplyIsUpstream(ncm, options -> BrasilApi.ncm("84713012", options));
+    assertReplyIsUpstream(cnpj, options -> BrasilApi.cnpj("00000000000191", options));
+  }
+
+  private static void assertReplyIsUpstream(String json, Function<ClientOptions, Object> call)
+      throws Exception {
+    String reply = "HTTP/1.1 200 OK\r\nContent-Length: " + json.length() + "\r\n\r\n" + json;
+    try (LocalServer server = new LocalServer(LocalServer.reply(reply))) {
+      ClientOptions options =
+          ClientOptions.builder().baseUrl(server.url()).timeout(Duration.ofSeconds(2)).build();
+      assertKind(ApiErrorKind.UPSTREAM, () -> call.apply(options));
     }
   }
 

@@ -5,22 +5,12 @@ declare(strict_types=1);
 namespace BrasilInterface\Apis;
 
 /**
- * The provider of Cep::getAddressInfo (cep.R16, DEC-116): `viaCep` or `brasilApi`. Any other name is refused before a
- * request. This is a class and not an enum: an enum's from() throws ValueError, not invalid_argument.
+ * The provider of Cep::getAddressInfo (cep.R16, DEC-116). Its values are `viaCep` (the default) and `brasilApi`, so
+ * another name cannot be written here: case cep.getAddressInfo.0006 is n/a for PHP (C-NAME-4, bad-option-value). The
+ * registry still refuses another name, with invalid_argument, because Provider::tryFrom gives null for it.
  */
-final readonly class Provider
+enum Provider: string
 {
-    /** Any name but `viaCep` or `brasilApi` is invalid_argument naming `provider` (cep.R16). */
-    public function __construct(public string $name)
-    {
-        if ($name !== 'viaCep' && $name !== 'brasilApi') {
-            throw BrasilInterfaceApiException::badArgument('cep.getAddressInfo', 'provider', 'cep.R16', 'provider is not viaCep or brasilApi');
-        }
-    }
-
-    /** The provider called `$name`, or null for any other name; the generated registry reads the option this way. */
-    public static function tryFrom(string $name): ?self
-    {
-        return $name === 'viaCep' || $name === 'brasilApi' ? new self($name) : null;
-    }
+    case ViaCep = 'viaCep';
+    case BrasilApi = 'brasilApi';
 }

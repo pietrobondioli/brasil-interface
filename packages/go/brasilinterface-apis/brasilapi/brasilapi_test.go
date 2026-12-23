@@ -92,7 +92,8 @@ func TestCnpj(t *testing.T) {
 	}
 	_, err = brasilapi.Cnpj(context.Background(), "00000000000191",
 		serve(t, one(cnpjPath, `{"cnpj":"00000000000191","razao_social":"X","nome_fantasia":"",`+
-			`"descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":null,"municipio":"","uf":"","cep":""}`)))
+			`"descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":null,"municipio":"","uf":"",`+
+			`"cep":"70040912"}`)))
 	if err != nil {
 		t.Errorf("null opening date: %v", err)
 	}
@@ -108,7 +109,15 @@ func TestCnpj(t *testing.T) {
 	wantKind(t, err, apis.KindUpstream)
 	_, err = brasilapi.Cnpj(context.Background(), "00000000000191",
 		serve(t, one(cnpjPath, `{"cnpj":"00000000000191","razao_social":"X","nome_fantasia":"",`+
-			`"descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":1,"municipio":"","uf":"","cep":""}`)))
+			`"descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":1,"municipio":"","uf":"","cep":"70040912"}`)))
+	wantKind(t, err, apis.KindUpstream)
+}
+
+func TestCnpjZipCodeOfTheWrongLengthIsUpstream(t *testing.T) {
+	t.Parallel()
+	body := `{"cnpj":"00000000000191","razao_social":"X","nome_fantasia":"",` +
+		`"descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":null,"municipio":"B","uf":"DF","cep":"1234567"}`
+	_, err := brasilapi.Cnpj(context.Background(), "00000000000191", serve(t, one(cnpjPath, body)))
 	wantKind(t, err, apis.KindUpstream)
 }
 

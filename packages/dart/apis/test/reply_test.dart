@@ -25,6 +25,21 @@ void main() {
     },
   );
 
+  test('a digit field is exactly count digits once drop is removed', () {
+    expect(
+      Item('x.y', {'c': '84713.012'}).digits('c', 8, drop: '.'),
+      '84713012',
+    );
+    expect(
+      () => Item('x.y', {'c': '8471301'}).digits('c', 8),
+      throwsA(isA<BrasilInterfaceApiException>()),
+    );
+    expect(
+      () => Item('x.y', {'c': '8471301a'}).digits('c', 8),
+      throwsA(isA<BrasilInterfaceApiException>()),
+    );
+  });
+
   test('numbersAsText leaves a number inside a string alone', () {
     expect(numbersAsText('{"v": "1e-3 and 2"}'), '{"v": "1e-3 and 2"}');
   });

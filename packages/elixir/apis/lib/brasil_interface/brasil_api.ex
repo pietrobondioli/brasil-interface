@@ -107,12 +107,12 @@ defmodule BrasilInterface.BrasilApi do
   def cnpj(value, opts \\ []) do
     fun = "brasilApi.cnpj"
 
-    with {:ok, value} <- capped(fun, "cnpj", value),
+    with {:ok, client} <- Http.client(fun, @base_url, opts),
+         {:ok, value} <- capped(fun, "cnpj", value),
          digits =
            value
            |> Text.trim()
            |> String.replace(~r/[.\/ -]/, ""),
-         {:ok, client} <- Http.client(fun, @base_url, opts),
          {:ok, key} <- form(fun, "cnpj", "brasilApi.R3", digits, ~r/\A[0-9]{14}\z/),
          {:ok, body} <- Http.get_json(client, "/api/cnpj/v1/#{key}", {"cnpj", "brasilApi.R3"}) do
       Http.shaped(fun, fn -> Reply.cnpj_info(fun, body) end)
@@ -139,8 +139,8 @@ defmodule BrasilInterface.BrasilApi do
   def ddd(value, opts \\ []) do
     fun = "brasilApi.ddd"
 
-    with {:ok, value} <- capped(fun, "ddd", value),
-         {:ok, client} <- Http.client(fun, @base_url, opts),
+    with {:ok, client} <- Http.client(fun, @base_url, opts),
+         {:ok, value} <- capped(fun, "ddd", value),
          {:ok, key} <- form(fun, "ddd", "brasilApi.R6", Text.trim(value), ~r/\A[0-9]{2}\z/) do
       Http.record(client, "/api/ddd/v1/#{key}", {"ddd", "brasilApi.R6"}, &Reply.ddd_info(fun, &1))
     end
@@ -182,12 +182,12 @@ defmodule BrasilInterface.BrasilApi do
   def isbn(value, opts \\ []) do
     fun = "brasilApi.isbn"
 
-    with {:ok, value} <- capped(fun, "isbn", value),
+    with {:ok, client} <- Http.client(fun, @base_url, opts),
+         {:ok, value} <- capped(fun, "isbn", value),
          text =
            value
            |> Text.trim()
            |> String.replace(~r/[ -]/, ""),
-         {:ok, client} <- Http.client(fun, @base_url, opts),
          {:ok, key} <-
            form(fun, "isbn", "brasilApi.R11", text, ~r/\A([0-9]{9}[0-9Xx]|[0-9]{13})\z/),
          path = "/api/isbn/v1/#{String.upcase(key)}",
@@ -201,12 +201,12 @@ defmodule BrasilInterface.BrasilApi do
   def ncm(value, opts \\ []) do
     fun = "brasilApi.ncm"
 
-    with {:ok, value} <- capped(fun, "code", value),
+    with {:ok, client} <- Http.client(fun, @base_url, opts),
+         {:ok, value} <- capped(fun, "code", value),
          digits =
            value
            |> Text.trim()
            |> String.replace(".", ""),
-         {:ok, client} <- Http.client(fun, @base_url, opts),
          {:ok, key} <- form(fun, "code", "brasilApi.R13", digits, ~r/\A[0-9]{8}\z/) do
       Http.record(client, "/api/ncm/v1/#{key}", nil, &Reply.ncm_code(fun, &1))
     end

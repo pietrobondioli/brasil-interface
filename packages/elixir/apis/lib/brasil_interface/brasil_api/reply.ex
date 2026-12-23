@@ -20,7 +20,7 @@ defmodule BrasilInterface.BrasilApi.Reply do
       opened_on: Shape.optional_text(fun, raw, "data_inicio_atividade"),
       city: Shape.text(fun, raw, "municipio"),
       uf: Shape.text(fun, raw, "uf"),
-      zip_code: Shape.text(fun, raw, "cep")
+      zip_code: Shape.digits(fun, Shape.text(fun, raw, "cep"), 8)
     }
   end
 
@@ -64,7 +64,7 @@ defmodule BrasilInterface.BrasilApi.Reply do
     raw = Shape.object(fun, body)
 
     %{
-      isbn: Shape.text(fun, raw, "isbn"),
+      isbn: Shape.digits(fun, Shape.text(fun, raw, "isbn"), 13),
       title: Shape.text(fun, raw, "title"),
       subtitle: Shape.optional_text(fun, raw, "subtitle"),
       authors: Shape.texts(fun, raw, "authors"),
@@ -77,10 +77,9 @@ defmodule BrasilInterface.BrasilApi.Reply do
   @spec ncm_code(String.t(), map()) :: BrasilApi.ncm_code()
   def ncm_code(fun, body) do
     raw = Shape.object(fun, body)
-    code = Shape.text(fun, raw, "codigo")
 
     %{
-      code: String.replace(code, ".", ""),
+      code: Shape.digits(fun, String.replace(Shape.text(fun, raw, "codigo"), ".", ""), 8),
       description: Shape.text(fun, raw, "descricao"),
       start_date: Shape.text(fun, raw, "data_inicio"),
       end_date: Shape.text(fun, raw, "data_fim")

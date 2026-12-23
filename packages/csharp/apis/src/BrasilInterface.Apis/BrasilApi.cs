@@ -331,7 +331,7 @@ public static class BrasilApi
     private static List<T> ListOf<T>(string fn, JsonElement? body, Func<Item, T> read) => Item.ArrayOf(fn, body).Select(e => read(new Item(fn, e))).ToList();
 
     private static CnpjInfo CnpjOf(Item raw) =>
-        new(raw.Text("cnpj"), raw.Text("razao_social"), raw.Text("nome_fantasia"), raw.Text("descricao_situacao_cadastral"), raw.OptText("data_inicio_atividade"), raw.Text("municipio"), raw.Text("uf"), raw.Text("cep"));
+        new(raw.Text("cnpj"), raw.Text("razao_social"), raw.Text("nome_fantasia"), raw.Text("descricao_situacao_cadastral"), raw.OptText("data_inicio_atividade"), raw.Text("municipio"), raw.Text("uf"), raw.Digits("cep", 8));
 
     private static Bank BankOf(Item raw) => new(raw.Text("ispb"), raw.Text("name"), raw.OptInt("code"), raw.Text("fullName"));
 
@@ -342,9 +342,9 @@ public static class BrasilApi
     private static FipeBrand FipeBrandOf(Item raw) => new(raw.Text("valor"), raw.Text("nome"));
 
     private static IsbnBook IsbnOf(Item raw) =>
-        new(raw.Text("isbn"), raw.Text("title"), raw.OptText("subtitle"), raw.Texts("authors"), raw.OptText("publisher"), raw.OptInt("year"));
+        new(raw.Digits("isbn", 13), raw.Text("title"), raw.OptText("subtitle"), raw.Texts("authors"), raw.OptText("publisher"), raw.OptInt("year"));
 
-    private static NcmCode NcmOf(Item raw) => new(raw.Text("codigo").Replace(".", "", StringComparison.Ordinal), raw.Text("descricao"), raw.Text("data_inicio"), raw.Text("data_fim"));
+    private static NcmCode NcmOf(Item raw) => new(raw.Digits("codigo", 8, "."), raw.Text("descricao"), raw.Text("data_inicio"), raw.Text("data_fim"));
 
     private static PixParticipant PixOf(Item raw) =>
         new(raw.Text("ispb"), raw.Text("nome"), raw.Text("nome_reduzido"), raw.Text("modalidade_participacao"), raw.Text("tipo_participacao"), raw.OptText("inicio_operacao"));

@@ -72,7 +72,7 @@ final class CepTest extends TestCase
         };
         $address = Cep::getAddressInfo('01001-000');
         self::assertSame(['01001000', 'SP', 'Sao Paulo', 'Se', 'Praca da Se'], [$address?->cep, $address?->uf, $address?->city, $address?->neighborhood, $address?->street]);
-        self::assertSame('SP', Cep::getAddressInfo('01001000', new Provider('brasilApi'))?->uf);
+        self::assertSame('SP', Cep::getAddressInfo('01001000', Provider::BrasilApi)?->uf);
         self::assertSame(['https://viacep.com.br/ws/01001000/json/', 'https://brasilapi.com.br/api/cep/v2/01001000'], $seen);
     }
 
@@ -105,13 +105,28 @@ final class CepTest extends TestCase
         $this->expectKind(ApiErrorKind::InvalidInput, fn() => Cep::getAddressInfo('1310100', baseUrl: self::BASE));
     }
 
-    public function testAnUnknownProviderIsInvalidArgumentNamingTheOption(): void
+    public function testAnUnknownProviderNameIsInvalidArgumentNamingTheOption(): void
     {
         try {
-            new Provider('cepAberto');
+            Registry::call('cep.getAddressInfo', ['01001000'], ['provider' => 'cepAberto']);
             self::fail('expected invalid_argument');
         } catch (BrasilInterfaceApiException $e) {
-            self::assertSame([ApiErrorKind::InvalidArgument, 'provider', 'cep.R16'], [$e->kind, $e->field, $e->rule]);
+            self::assertSame([ApiErrorKind::InvalidArgument, 'provider'], [$e->kind, $e->field]);
+        }
+    }
+
+    public function testTextThatIsNotValidUtf8IsInvalidInputBeforeAnyRequest(): void
+    {
+        Http::$transport = static function (): never {
+            self::fail('a request was made');
+        };
+        foreach ([["S\xED\xA0\x80ao", 'Paulista', 'city'], ['Sao', "Paulista\x80", 'street']] as [$city, $street, $field]) {
+            try {
+                Cep::getInfoByAddress('SP', $city, $street, baseUrl: self::BASE);
+                self::fail('expected invalid_input');
+            } catch (BrasilInterfaceApiException $e) {
+                self::assertSame([ApiErrorKind::InvalidInput, $field, 'C-NORM-1'], [$e->kind, $e->field, $e->rule]);
+            }
         }
     }
 
@@ -151,7 +166,7 @@ final class CepTest extends TestCase
 
     public function testBrasilApiNotFoundIsNullAndBadReplyIsUpstream(): void
     {
-        $provider = new Provider('brasilApi');
+        $provider = Provider::BrasilApi;
         $this->answer('{"errors":[]}', 404);
         self::assertNull(Cep::getAddressInfo('99999990', $provider, baseUrl: self::BASE));
         $this->answer('{"cep":"1","state":"SP","city":"x","neighborhood":"","street":""}');

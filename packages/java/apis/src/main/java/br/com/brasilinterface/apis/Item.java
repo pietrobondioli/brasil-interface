@@ -64,6 +64,18 @@ final class Item {
     return textOf(fn, field(name));
   }
 
+  /**
+   * The text field {@code name} of exactly {@code count} digits, once {@code drop} is removed
+   * (brasilApi.R4, R12, R14).
+   */
+  String digits(String name, int count, String drop) {
+    String value = text(name).replace(drop, "");
+    if (!value.matches("[0-9]{" + count + "}")) {
+      throw Http.mismatch(fn);
+    }
+    return value;
+  }
+
   /** The text field {@code name}, or empty when the reply sends null. */
   Optional<String> optText(String name) {
     return nullField(name) ? Optional.empty() : Optional.of(text(name));

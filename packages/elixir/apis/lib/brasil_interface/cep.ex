@@ -18,14 +18,21 @@ defmodule BrasilInterface.Cep do
   @via_cep "https://viacep.com.br"
   @brasil_api "https://brasilapi.com.br"
 
+  defmodule Address do
+    @moduledoc "A Brazilian address (cep.R17). Empty text where the provider has no value."
+    defstruct [:cep, :uf, :city, :neighborhood, :street]
+
+    @type t :: %__MODULE__{
+            cep: String.t(),
+            uf: String.t(),
+            city: String.t(),
+            neighborhood: String.t(),
+            street: String.t()
+          }
+  end
+
   @typedoc "A Brazilian address (cep.R17). Empty text where the provider has no value."
-  @type address :: %{
-          cep: String.t(),
-          uf: String.t(),
-          city: String.t(),
-          neighborhood: String.t(),
-          street: String.t()
-        }
+  @type address :: Address.t()
 
   @typedoc "The provider of `get_address_info/2` (cep.R16)."
   @type provider :: :viaCep | :brasilApi
@@ -144,7 +151,7 @@ defmodule BrasilInterface.Cep do
   defp brasil_address(fun, body) do
     raw = Shape.object(fun, body)
 
-    %{
+    %Address{
       cep: digits_of(fun, Shape.text(fun, raw, "cep")),
       uf: Shape.text(fun, raw, "state"),
       city: Shape.text(fun, raw, "city"),
@@ -158,7 +165,7 @@ defmodule BrasilInterface.Cep do
     raw = Shape.object(fun, body)
     cep = Shape.text(fun, raw, "cep")
 
-    %{
+    %Address{
       cep: digits_of(fun, String.replace(cep, "-", "", global: false)),
       uf: Shape.text(fun, raw, "uf"),
       city: Shape.text(fun, raw, "localidade"),

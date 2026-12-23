@@ -58,10 +58,8 @@ final RegExp _eight = RegExp(r'^[0-9]{8}$');
 /// The CEP once trimmed and without its separators, or `invalid_input`
 /// (cep.R9).
 String _cepOf(String fn, String value) {
-  if (value.runes.length > 256) {
-    throw badInput(fn, 'cep', 'C-NORM-8', 'cep is over 256 code points');
-  }
-  final key = trim(value).replaceAll(_separators, '');
+  final key = trim(underCap(fn, 'cep', value, kind: ErrorKind.invalidInput))
+      .replaceAll(_separators, '');
   if (!_eight.hasMatch(key)) {
     throw badInput(fn, 'cep', 'cep.R9', 'cep is not 8 digits');
   }
@@ -77,6 +75,9 @@ String _digitsOf(String fn, String value) {
 /// A search term once trimmed, or `invalid_input` when it has fewer than three
 /// characters (cep.R13).
 String _termOf(String fn, String field, String value) {
+  if (!wellFormed(value)) {
+    throw badInput(fn, field, 'C-NORM-1', '$field is not valid text');
+  }
   final term = trim(value);
   if (term.runes.length < 3) {
     throw badInput(fn, field, 'cep.R13', '$field has fewer than 3 characters');
@@ -84,9 +85,9 @@ String _termOf(String fn, String field, String value) {
   return term;
 }
 
-/// cep.R18: the ViaCEP fields, with the hyphen taken out of `cep`.
+/// cep.R18: the ViaCEP fields, with the first hyphen taken out of `cep`.
 CepAddress _viaCepOf(String fn, Item raw) => CepAddress(
-  cep: _digitsOf(fn, raw.text('cep').replaceAll('-', '')),
+  cep: _digitsOf(fn, raw.text('cep').replaceFirst('-', '')),
   uf: raw.text('uf'),
   city: raw.text('localidade'),
   neighborhood: raw.text('bairro'),

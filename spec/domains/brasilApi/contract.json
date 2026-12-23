@@ -310,8 +310,8 @@
     {
       "id": "brasilApi.R19",
       "text": {
-        "pt-BR": "`cityId` é um inteiro maior que zero. Zero, negativo ou não inteiro gera `invalid_argument` (campo `cityId`) antes de qualquer requisição. A função faz GET em `{baseUrl}/api/cptec/v1/clima/previsao/{cityId}`. Uma resposta 404 (`CITY_NOT_FOUND`) dá `none` (C-NULL-1).",
-        "en": "`cityId` is an integer greater than zero. Zero, a negative number or a non-integer raises `invalid_argument` (field `cityId`) before any request. The function makes a GET to `{baseUrl}/api/cptec/v1/clima/previsao/{cityId}`. A 404 reply (`CITY_NOT_FOUND`) gives `none` (C-NULL-1)."
+        "pt-BR": "`cityId` é um inteiro de 1 a 2^53 - 1 (9007199254740991). Zero, negativo, não inteiro ou acima de 2^53 - 1 gera `invalid_argument` (campo `cityId`) antes de qualquer requisição. A função faz GET em `{baseUrl}/api/cptec/v1/clima/previsao/{cityId}`. Uma resposta 404 (`CITY_NOT_FOUND`) dá `none` (C-NULL-1).",
+        "en": "`cityId` is a whole number from 1 to 2^53 - 1 (9007199254740991). Zero, a negative number, a non-integer or a number above 2^53 - 1 raises `invalid_argument` (field `cityId`) before any request. The function makes a GET to `{baseUrl}/api/cptec/v1/clima/previsao/{cityId}`. A 404 reply (`CITY_NOT_FOUND`) gives `none` (C-NULL-1)."
       },
       "provenance": "convention",
       "sources": []
@@ -2840,6 +2840,27 @@
       "fn": "brasilApi.cptec",
       "args": [
         0
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "brasilApi.R19"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "brasilApi.R19"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "brasilApi.cptec.0004",
+      "fn": "brasilApi.cptec",
+      "args": [
+        9007199254740992
       ],
       "options": {},
       "expect": {

@@ -20,7 +20,7 @@ func ExampleGetAddressInfo() {
 	defer s.Close()
 
 	addr, err := cep.GetAddressInfo(context.Background(), "01001-000",
-		cep.WithProvider("brasilApi"), apis.WithBaseUrl(s.URL))
+		cep.WithProvider(cep.ProviderBrasilAPI), apis.WithBaseUrl(s.URL))
 	if err != nil {
 		_, _ = fmt.Println(err)
 		return

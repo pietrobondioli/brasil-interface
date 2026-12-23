@@ -87,7 +87,7 @@ public class DefaultHostTests
     public async Task EachBrasilApiAndCepFunctionWithoutOptionsCallsItsDefaultHost()
     {
         using var script = new Script(
-            Script.Reply(200, """{"cnpj":"00000000000191","razao_social":"","nome_fantasia":"","descricao_situacao_cadastral":"","data_inicio_atividade":null,"municipio":"","uf":"","cep":""}"""),
+            Script.Reply(200, """{"cnpj":"00000000000191","razao_social":"","nome_fantasia":"","descricao_situacao_cadastral":"","data_inicio_atividade":null,"municipio":"","uf":"","cep":"70040912"}"""),
             Script.Reply(200, "[]"),
             Script.Reply(200, """{"state":"SP","cities":[]}"""),
             Script.Reply(200, "[]"),

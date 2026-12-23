@@ -25,13 +25,13 @@ final class Cep
      */
     public static function getAddressInfo(
         string $cep,
-        Provider $provider = new Provider('viaCep'),
+        Provider $provider = Provider::ViaCep,
         ?string $baseUrl = null,
         int|float $timeout = 10,
         ?string $userAgent = null,
     ): ?CepAddress {
         $fn = 'cep.getAddressInfo';
-        $isBrasilApi = $provider->name === 'brasilApi';
+        $isBrasilApi = $provider === Provider::BrasilApi;
         $client = Http::client($fn, $isBrasilApi ? self::BRASIL_API : self::VIA_CEP, $baseUrl, $timeout, $userAgent);
         $key = self::cepOf($fn, $cep);
         if ($isBrasilApi) {
@@ -72,6 +72,9 @@ final class Cep
         if (!Text::withinCap($value)) {
             throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: cep is over 256 code points", rule: 'C-NORM-8', field: 'cep');
         }
+        if (!Text::wellFormed($value)) {
+            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: cep is not valid text", rule: 'C-NORM-1', field: 'cep');
+        }
         $key = (string) \preg_replace(self::SEPARATORS, '', Text::trimmed($value));
         if (\preg_match(self::EIGHT_DIGITS, $key) !== 1) {
             throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: cep is not 8 digits", rule: 'cep.R9', field: 'cep');
@@ -80,9 +83,12 @@ final class Cep
         return $key;
     }
 
-    /** A search term once trimmed, or invalid_input when it has fewer than three characters (cep.R13). */
+    /** A search term once trimmed, or invalid_input when it is not valid text or has fewer than three characters (cep.R13, C-NORM-1). */
     private static function termOf(string $fn, string $field, string $value): string
     {
+        if (!Text::wellFormed($value)) {
+            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: {$field} is not valid text", rule: 'C-NORM-1', field: $field);
+        }
         $term = Text::trimmed($value);
         if ((int) \preg_match_all('/./su', $term) < self::MIN_SEARCH) {
             throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: {$field} has fewer than 3 characters", rule: 'cep.R13', field: $field);

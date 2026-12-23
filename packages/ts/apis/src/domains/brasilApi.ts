@@ -184,7 +184,7 @@ function cnpjOf(raw: Item): CnpjInfo {
     openedOn: raw.optText("data_inicio_atividade"),
     city: raw.text("municipio"),
     uf: raw.text("uf"),
-    zipCode: raw.text("cep"),
+    zipCode: raw.digits("cep", 8),
   };
 }
 
@@ -211,7 +211,7 @@ function brandOf(raw: Item): FipeBrand {
 /** brasilApi.R12: an IsbnBook. */
 function isbnOf(raw: Item): IsbnBook {
   return {
-    isbn: raw.text("isbn"),
+    isbn: raw.digits("isbn", 13),
     title: raw.text("title"),
     subtitle: raw.optText("subtitle"),
     authors: raw.texts("authors"),
@@ -223,7 +223,7 @@ function isbnOf(raw: Item): IsbnBook {
 /** brasilApi.R14: an NcmCode. */
 function ncmOf(raw: Item): NcmCode {
   return {
-    code: raw.text("codigo").replace(DOT, ""),
+    code: raw.digits("codigo", 8, DOT),
     description: raw.text("descricao"),
     startDate: raw.text("data_inicio"),
     endDate: raw.text("data_fim"),

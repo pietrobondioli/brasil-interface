@@ -311,7 +311,7 @@ public final class BrasilApi {
         raw.optText("data_inicio_atividade"),
         raw.text("municipio"),
         raw.text("uf"),
-        raw.text("cep"));
+        raw.digits("cep", 8, ""));
   }
 
   /** Reads a Bank (brasilApi.R5). */
@@ -337,7 +337,7 @@ public final class BrasilApi {
   /** Reads an IsbnBook (brasilApi.R12). */
   private static IsbnBook isbnOf(Item raw) {
     return new IsbnBook(
-        raw.text("isbn"),
+        raw.digits("isbn", 13, ""),
         raw.text("title"),
         raw.optText("subtitle"),
         raw.texts("authors"),
@@ -348,7 +348,7 @@ public final class BrasilApi {
   /** Reads an NcmCode (brasilApi.R14). */
   private static NcmCode ncmOf(Item raw) {
     return new NcmCode(
-        raw.text("codigo").replace(".", ""),
+        raw.digits("codigo", 8, "."),
         raw.text("descricao"),
         raw.text("data_inicio"),
         raw.text("data_fim"));

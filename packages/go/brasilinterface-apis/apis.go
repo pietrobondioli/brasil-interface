@@ -7,7 +7,11 @@ import "time"
 type Option func(*Config)
 
 // Apply sets the client option in c.
-func (o Option) Apply(c *Config) { o(c) }
+func (o Option) Apply(c *Config) {
+	if o != nil {
+		o(c)
+	}
+}
 
 // Config holds the client options the options set. A nil field keeps the default.
 type Config struct {

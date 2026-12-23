@@ -121,6 +121,21 @@ fn a_malformed_argument_is_refused_before_any_request() -> TestResult {
 }
 
 #[test]
+fn a_city_id_outside_1_to_2_to_53_minus_1_is_refused_before_any_request() -> TestResult {
+    const EMPTY: &str = "HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n{}";
+    for city_id in [0, -1, 9_007_199_254_740_992] {
+        let (address, lines) = fake(EMPTY)?;
+        let error = brasil_api::cptec_with(city_id, at(address))
+            .err()
+            .ok_or("cityId")?;
+        assert_eq!(error.kind, ApiErrorKind::InvalidArgument);
+        assert_eq!(error.field, Some("cityId"));
+        assert!(lines.try_recv().is_err(), "{city_id} reached the network");
+    }
+    Ok(())
+}
+
+#[test]
 fn a_reply_outside_the_shape_is_upstream() -> TestResult {
     const EMPTY: &str = "HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n{}";
     let (address, _) = fake(EMPTY)?;

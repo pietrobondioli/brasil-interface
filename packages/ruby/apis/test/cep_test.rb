@@ -26,6 +26,17 @@ class ApisCepTest < Minitest::Test
     assert_equal [:invalid_argument, "provider", "cep.R16"], [error.kind, error.field, error.rule]
   end
 
+  def test_a_city_or_street_that_is_not_valid_text_is_invalid_input_before_any_request
+    [["S\xED\xA0\x80ao", "Paulista", "city"], ["Sao", "Paulista\x80", "street"]].each do |city, street, field|
+      requests, error = with_reply(ok("[]")) do |seen|
+        [seen, assert_raises(ApiError) { Cep.get_info_by_address("SP", city, street) }]
+      end
+
+      assert_empty requests
+      assert_equal [:invalid_input, field, "C-NORM-1"], [error.kind, error.field, error.rule]
+    end
+  end
+
   def test_a_viacep_cep_that_is_not_eight_digits_is_upstream
     error = with_reply(ok('{"cep": "0100", "uf": "SP", "localidade": "x", "bairro": "", "logradouro": ""}')) do
       assert_raises(ApiError) { Cep.get_address_info("01001000") }

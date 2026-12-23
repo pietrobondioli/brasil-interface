@@ -37,7 +37,10 @@ public final class Cep {
 
   /** As {@link #getAddressInfo(String)}, with the provider and the client options. */
   public static Optional<CepAddress> getAddressInfo(
-      @Nullable String value, GetAddressInfoOptions options) {
+      @Nullable String value, @Nullable GetAddressInfoOptions options) {
+    if (options == null) {
+      return getAddressInfo(value);
+    }
     String fn = "cep.getAddressInfo";
     Provider provider = options.provider();
     boolean brasilApi = provider == Provider.BRASIL_API;
@@ -85,6 +88,9 @@ public final class Cep {
 
   /** A search term once trimmed, or {@code invalid_input} under three characters (cep.R13). */
   private static String termOf(String fn, String field, @Nullable String value) {
+    if (value != null && !StandardCharsets.UTF_8.newEncoder().canEncode(value)) {
+      throw Http.invalidInput(fn, field, "C-NORM-1", fn + ": " + field + " is not valid text");
+    }
     String term = Text.trimmed(value);
     if (term.codePointCount(0, term.length()) < MIN_SEARCH) {
       throw Http.invalidInput(

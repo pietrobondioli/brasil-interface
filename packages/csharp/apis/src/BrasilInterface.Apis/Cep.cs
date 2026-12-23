@@ -37,7 +37,11 @@ public static class Cep
 
     /// <summary>The address of a CEP from ViaCEP, with the client options.</summary>
     public static Task<CepAddress?> GetAddressInfoAsync(string? cep, ClientOptions? options) =>
-        GetAddressInfoAsync(cep, options is null ? null : new GetAddressInfoOptions { BaseUrl = options.BaseUrl, Timeout = options.Timeout, UserAgent = options.UserAgent });
+        GetAddressInfoAsync(cep, options, default);
+
+    /// <summary>The address of a CEP with the client options, until the token is cancelled. A GetAddressInfoOptions keeps its provider.</summary>
+    public static Task<CepAddress?> GetAddressInfoAsync(string? cep, ClientOptions? options, CancellationToken cancellationToken) =>
+        GetAddressInfoAsync(cep, options is GetAddressInfoOptions given ? given : Extend(options), Http.Shared, cancellationToken);
 
     /// <summary>The address of a CEP, or null when the provider has no such CEP (cep.R11, R19, R20).</summary>
     public static Task<CepAddress?> GetAddressInfoAsync(string? cep, GetAddressInfoOptions? options) =>
@@ -50,6 +54,10 @@ public static class Cep
     /// <summary>The address of a CEP, until the token is cancelled.</summary>
     public static Task<CepAddress?> GetAddressInfoAsync(string? cep, GetAddressInfoOptions? options, CancellationToken cancellationToken = default) =>
         GetAddressInfoAsync(cep, options, Http.Shared, cancellationToken);
+
+    /// <summary>The client options of a plain ClientOptions, as the options of cep.getAddressInfo with the default provider.</summary>
+    private static GetAddressInfoOptions? Extend(ClientOptions? options) =>
+        options is null ? null : new GetAddressInfoOptions { BaseUrl = options.BaseUrl, Timeout = options.Timeout, UserAgent = options.UserAgent };
 
     internal static async Task<CepAddress?> GetAddressInfoAsync(string? cep, GetAddressInfoOptions? options, HttpClient http, CancellationToken cancellationToken = default)
     {
@@ -117,9 +125,14 @@ public static class Cep
         && reply.TryGetProperty("erro", out JsonElement erro)
         && (erro.ValueKind == JsonValueKind.True || (erro.ValueKind == JsonValueKind.String && erro.GetString() == "true"));
 
-    /// <summary>A search term once trimmed, or invalid_input when it has fewer than 3 characters (cep.R13).</summary>
+    /// <summary>A search term once trimmed, or invalid_input when it is not text or has fewer than 3 characters (cep.R13, C-NORM-1).</summary>
     private static string TermOf(string fn, string field, string? value)
     {
+        if (!Text.WellFormed(value))
+        {
+            throw BrasilInterfaceApiException.BadInput(fn, field, "C-NORM-1", $"{field} is not valid text");
+        }
+
         string term = Text.Trimmed(value);
         return term.EnumerateRunes().Count() < 3 ? throw BrasilInterfaceApiException.BadInput(fn, field, "cep.R13", $"{field} has fewer than 3 characters") : term;
     }

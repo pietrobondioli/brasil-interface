@@ -57,6 +57,15 @@ export class Item {
     return value === null ? null : textOf(this.fn, value);
   }
 
+  /** The text of exactly `count` digits, once `drop` is removed; anything else is `upstream` (brasilApi.R4, R12, R14). */
+  digits(name: string, count: number, drop?: RegExp): string {
+    const text = drop === undefined ? this.text(name) : this.text(name).replace(drop, "");
+    if (!new RegExp(`^[0-9]{${count}}$`, "u").test(text)) {
+      throw mismatch(this.fn);
+    }
+    return text;
+  }
+
   texts(name: string): string[] {
     return arrayOf(this.fn, this.fields[name]).map((text) => textOf(this.fn, text));
   }

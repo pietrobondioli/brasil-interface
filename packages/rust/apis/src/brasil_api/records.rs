@@ -102,6 +102,12 @@ fn without_dots<'de, D: Deserializer<'de>>(deserializer: D) -> Result<String, D:
     digits_of(&code, 8).map_err(serde::de::Error::custom)
 }
 
+/// The CEP, which is eight digits.
+fn zip_code<'de, D: Deserializer<'de>>(deserializer: D) -> Result<String, D::Error> {
+    let cep = String::deserialize(deserializer)?;
+    digits_of(&cep, 8).map_err(serde::de::Error::custom)
+}
+
 /// The ISBN, which is 13 digits (`brasilApi.R12`).
 fn isbn13<'de, D: Deserializer<'de>>(deserializer: D) -> Result<String, D::Error> {
     let isbn = String::deserialize(deserializer)?;
@@ -187,7 +193,7 @@ pub struct CnpjInfo {
     /// The UF.
     pub uf: String,
     /// The CEP, eight digits.
-    #[serde(rename = "cep")]
+    #[serde(rename = "cep", deserialize_with = "zip_code")]
     pub zip_code: String,
 }
 
@@ -342,6 +348,19 @@ mod tests {
         assert!(rate(r#"{"nome":"a","valor":1e-3}"#).is_err());
         assert!(rate(r#"{"nome":"a","valor":"13.75"}"#).is_err());
         assert!(rate(r#"{"nome":"a","valor":null}"#).is_err());
+    }
+
+    #[test]
+    fn a_cnpj_zip_code_is_eight_digits() {
+        let company = |cep: &str| {
+            let json = format!(
+                r#"{{"cnpj":"00000000000191","razao_social":"r","nome_fantasia":"","descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":null,"municipio":"m","uf":"DF","cep":"{cep}"}}"#
+            );
+            serde_json::from_str::<CnpjInfo>(&json).map(|c| c.zip_code)
+        };
+        assert_eq!(company("70040912").ok().as_deref(), Some("70040912"));
+        assert!(company("7004091").is_err());
+        assert!(company("7004-0912").is_err());
     }
 
     #[test]

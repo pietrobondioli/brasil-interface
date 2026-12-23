@@ -16,6 +16,9 @@ import (
 
 const baseURL = "https://brasilapi.com.br"
 
+// maxSafeInteger is 2^53 - 1, the largest whole number a JSON reader keeps exactly (brasilApi.R19).
+const maxSafeInteger = 1<<53 - 1
+
 // The forms of the keys, after the separators are removed (C-NORM-3, C-NORM-4). \d is ASCII only in Go.
 var (
 	cnpjForm   = regexp.MustCompile(`^\d{14}$`)
@@ -177,16 +180,16 @@ func Rates(ctx context.Context, opts ...apis.Option) ([]Rate, error) {
 // Cptec returns the forecast of a CPTEC city by its code, or a nil pointer when the city does not exist. It does
 // not search cities by name (brasilApi.R19, R20, DEC-122).
 //
-// Errors: invalid_argument for a code that is not above 0; the kinds of C-ERR-2 otherwise.
+// Errors: invalid_argument for a code that is not from 1 to 2^53 - 1; the kinds of C-ERR-2 otherwise.
 func Cptec(ctx context.Context, cityID int64, opts ...apis.Option) (*CptecForecast, error) {
 	const function = "brasilApi.cptec"
 	c, err := client.New(ctx, function, baseURL, opts)
 	if err != nil {
 		return nil, err
 	}
-	if cityID < 1 {
+	if cityID < 1 || cityID > maxSafeInteger {
 		return nil, client.Refuse(
-			function, apis.KindInvalidArgument, "cityId", "brasilApi.R19", "cityId is not above 0",
+			function, apis.KindInvalidArgument, "cityId", "brasilApi.R19", "cityId is not from 1 to 2^53 - 1",
 		)
 	}
 	return lookup(ctx, c, "/api/cptec/v1/clima/previsao/"+strconv.FormatInt(cityID, 10), forecastOf)

@@ -19,11 +19,12 @@ class Package:
     path: str
     name: str
     is_async: bool
+    error: str
 
 
 PACKAGES = {
-    "core": Package("packages/dart", "brasil_interface", is_async=False),
-    "apis": Package("packages/dart/apis", "brasil_interface_apis", is_async=True),
+    "core": Package("packages/dart", "brasil_interface", is_async=False, error="BrasilInterfaceException"),
+    "apis": Package("packages/dart/apis", "brasil_interface_apis", is_async=True, error="BrasilInterfaceApiException"),
 }
 WIDTH = 80  # dart format's default page width
 ENTRY_INDENT = 4  # a registry entry's body sits in a block, four spaces in
@@ -135,7 +136,29 @@ def argument_line(fn: str, p: model.Param, i: int) -> str:
     record = model.record_name(p["type"])
     if record is not None:
         return f"final arg{i} = _{names.camel(record)}(a[{i}]! as Map<String, Object?>, '{fn}');"
+    if SCALARS[p["type"]] == "String":
+        return f"final arg{i} = _text(a, {i}, '{fn}', '{p['name']}');"
     return f"final arg{i} = a[{i}]! as {SCALARS[p['type']]};"
+
+
+def text_helper(p: Package) -> list[str]:
+    """Return the reader of a text argument: a missing one, or one that is not a string, is invalid_input (C-NORM-1)."""
+    return [
+        "/// Argument [i] of [fn] as text. A missing argument, or one that is not a",
+        "/// string, is `invalid_input` before the call (C-NORM-1).",
+        "String _text(List<Object?> a, int i, String fn, String field) {",
+        "  final value = i < a.length ? a[i] : null;",
+        "  if (value is String) return value;",
+        f"  throw {p.error}(",
+        "    ErrorKind.invalidInput,",
+        "    fn,",
+        "    '$fn: $field is not text',",
+        "    rule: 'C-NORM-1',",
+        "    field: field,",
+        "  );",
+        "}",
+        "",
+    ]
 
 
 def to_json(t: str, expr: str) -> str:
@@ -244,6 +267,7 @@ def registry(p: Package, domains: list[model.Domain]) -> str:
         for record in model.records_in(d, [x["type"] for f in d.functions for x in f.params]):
             helpers += record_helper(d, record)
     head = sorted([*imports(p, domains), f"import 'package:{p.name}/src/errors.dart';"])
+    texts = any(SCALARS.get(x["type"]) == "String" for d in domains for f in d.functions for x in f.params)
     result = "Future<Object?>" if p.is_async else "Object?"
     typedef = fit(f"typedef Entry = {result} Function(", ["List<Object?> a", "Options o"], ");")
     return "\n".join(
@@ -256,6 +280,7 @@ def registry(p: Package, domains: list[model.Domain]) -> str:
             "",
             *options_class(),
             *declared(domains),
+            *(text_helper(p) if texts else []),
             *helpers,
             "/// Every public function by id, as the eval program dispatches it.",
             "final Map<String, Entry> registry = {",

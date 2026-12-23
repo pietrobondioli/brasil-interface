@@ -6,6 +6,7 @@ library;
 import 'package:brasil_interface_apis/src/http.dart';
 
 const int _maxSafe = 9007199254740991;
+final RegExp _digits = RegExp(r'^[0-9]+$');
 final RegExp _decimal = RegExp(r'^-?[0-9]+(?:\.[0-9]+)?$');
 
 /// One object of a reply. Its fields are read for the function that owns it.
@@ -21,6 +22,14 @@ final class Item {
 
   /// The text at [name].
   String text(String name) => _textOf(_fn, _fields[name]);
+
+  /// The text at [name] as exactly [count] digits, once the characters of
+  /// [drop] are removed; otherwise `upstream` (brasilApi.R4, R12, R14).
+  String digits(String name, int count, {String drop = ''}) {
+    final value = text(name).replaceAll(drop, '');
+    if (value.length != count || !_digits.hasMatch(value)) throw mismatch(_fn);
+    return value;
+  }
 
   /// The text at [name], or null when the reply sends null.
   String? optText(String name) {

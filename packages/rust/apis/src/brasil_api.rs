@@ -15,6 +15,8 @@ pub use records::{
 };
 
 const BASE_URL: &str = "https://brasilapi.com.br";
+/// The largest whole number a JSON number carries exactly, 2^53 - 1 (`brasilApi.R19`).
+const MAX_SAFE_CITY_ID: i64 = 9_007_199_254_740_991;
 const CNPJ_REFUSAL: Refusal = Refusal {
     field: "cnpj",
     rule: "brasilApi.R3",
@@ -427,12 +429,12 @@ pub fn cptec(city_id: i64) -> Result<Option<CptecForecast>, ApiError> {
 pub fn cptec_with(city_id: i64, options: ClientOptions) -> Result<Option<CptecForecast>, ApiError> {
     const FUNCTION: &str = "brasilApi.cptec";
     let client = Client::new(FUNCTION, BASE_URL, options)?;
-    if city_id <= 0 {
+    if !(1..=MAX_SAFE_CITY_ID).contains(&city_id) {
         return Err(bad(
             FUNCTION,
             "cityId",
             "brasilApi.R19",
-            "cityId is not above 0",
+            "cityId is not from 1 to 9007199254740991",
         ));
     }
     record_or_none(

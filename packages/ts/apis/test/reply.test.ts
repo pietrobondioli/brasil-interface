@@ -70,3 +70,15 @@ describe("long input", () => {
     expect(numbersAsText(unclosed)).toBe(unclosed);
   });
 });
+
+describe("digit fields (brasilApi.R4, R12, R14)", () => {
+  it("keeps exactly the digits asked for, once the dots are dropped", () => {
+    expect(new Item("x.y", { v: "13000000000" }).digits("v", 11)).toBe("13000000000");
+    expect(new Item("x.y", { v: "8471.30.12" }).digits("v", 8, /\./gu)).toBe("84713012");
+  });
+
+  it("refuses another count or a non-digit as upstream", () => {
+    expect(kindOf(() => new Item("x.y", { v: "1234" }).digits("v", 8))).toBe("upstream");
+    expect(kindOf(() => new Item("x.y", { v: "1234567a" }).digits("v", 8))).toBe("upstream");
+  });
+});

@@ -105,7 +105,7 @@ func TestGetAddressInfoViaCepShapeErrors(t *testing.T) {
 
 func TestGetAddressInfoBrasilApi(t *testing.T) {
 	t.Parallel()
-	opt := cep.WithProvider("brasilApi")
+	opt := cep.WithProvider(cep.ProviderBrasilAPI)
 	got, err := cep.GetAddressInfo(context.Background(), "01001-000", opt, serve(t, one(brasilPath, brasilBody)))
 	if err != nil || got == nil || got.Cep != "01001000" || got.City != "São Paulo" {
 		t.Errorf("brasilApi = %+v, %v", got, err)
@@ -128,17 +128,12 @@ func TestGetAddressInfoBrasilApi(t *testing.T) {
 	wantKind(t, err, apis.KindUpstream)
 }
 
-func TestGetAddressInfoRefusesBadValuesAndProviders(t *testing.T) {
+func TestGetAddressInfoRefusesBadValues(t *testing.T) {
 	t.Parallel()
 	_, err := cep.GetAddressInfo(context.Background(), "1310100")
 	wantRefusal(t, err, apis.KindInvalidInput, "cep", "cep.R9")
 	_, err = cep.GetAddressInfo(context.Background(), "01310/100")
 	wantRefusal(t, err, apis.KindInvalidInput, "cep", "cep.R9")
-	_, err = cep.GetAddressInfo(context.Background(), "01001000", cep.WithProvider("cepAberto"))
-	wantRefusal(t, err, apis.KindInvalidArgument, "provider", "cep.R16")
-	// The provider is checked before the value, so a bad provider wins over a bad CEP.
-	_, err = cep.GetAddressInfo(context.Background(), "1", cep.WithProvider("x"))
-	wantRefusal(t, err, apis.KindInvalidArgument, "provider", "cep.R16")
 }
 
 func TestCallsRefuseABadTimeout(t *testing.T) {
@@ -181,4 +176,23 @@ func TestGetInfoByAddress(t *testing.T) {
 	_, err = cep.GetInfoByAddress(context.Background(), "SP", "São Paulo", "Paulista",
 		serve(t, one(searchPath, `[{"cep":"1","logradouro":"","bairro":"","localidade":"","uf":""}]`)))
 	wantKind(t, err, apis.KindUpstream)
+}
+
+func TestNilOptionsAreSkippedAndTheZeroProviderIsViaCep(t *testing.T) {
+	t.Parallel()
+	var none apis.Option
+	got, err := cep.GetAddressInfo(context.Background(), "01001000", nil, none, cep.WithProvider(cep.Provider{}),
+		serve(t, one(viaPath, viaBody)))
+	if err != nil || got == nil || got.Cep != "01001000" {
+		t.Errorf("zero provider = %+v, %v; want the ViaCEP address", got, err)
+	}
+}
+
+func TestTextThatIsNotUnicodeIsInvalidInputBeforeAnyRequest(t *testing.T) {
+	t.Parallel()
+	// A lone surrogate (ED A0 80) and a stray continuation byte are not UTF-8.
+	_, err := cep.GetInfoByAddress(context.Background(), "SP", "S\xed\xa0\x80ao", "Paulista", serve(t, nil))
+	wantRefusal(t, err, apis.KindInvalidInput, "city", "C-NORM-1")
+	_, err = cep.GetInfoByAddress(context.Background(), "SP", "Sao", "Paulista\x80", serve(t, nil))
+	wantRefusal(t, err, apis.KindInvalidInput, "street", "C-NORM-1")
 }

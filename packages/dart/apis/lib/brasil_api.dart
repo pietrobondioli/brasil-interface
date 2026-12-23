@@ -51,7 +51,7 @@ CnpjInfo _cnpjOf(Item raw) => CnpjInfo(
   openedOn: raw.optText('data_inicio_atividade'),
   city: raw.text('municipio'),
   uf: raw.text('uf'),
-  zipCode: raw.text('cep'),
+  zipCode: raw.digits('cep', 8),
 );
 
 Bank _bankOf(Item raw) => Bank(
@@ -71,7 +71,7 @@ FipeBrand _brandOf(Item raw) =>
     FipeBrand(code: raw.text('valor'), name: raw.text('nome'));
 
 IsbnBook _isbnOf(Item raw) => IsbnBook(
-  isbn: raw.text('isbn'),
+  isbn: raw.digits('isbn', 13),
   title: raw.text('title'),
   subtitle: raw.optText('subtitle'),
   authors: raw.texts('authors'),
@@ -80,7 +80,7 @@ IsbnBook _isbnOf(Item raw) => IsbnBook(
 );
 
 NcmCode _ncmOf(Item raw) => NcmCode(
-  code: raw.text('codigo').replaceAll('.', ''),
+  code: raw.digits('codigo', 8, drop: '.'),
   description: raw.text('descricao'),
   startDate: raw.text('data_inicio'),
   endDate: raw.text('data_fim'),

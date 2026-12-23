@@ -52,6 +52,20 @@ const Map<String, List<String>> declared = {
   'ibge.listStates': ['baseUrl', 'timeout', 'userAgent'],
 };
 
+/// Argument [i] of [fn] as text. A missing argument, or one that is not a
+/// string, is `invalid_input` before the call (C-NORM-1).
+String _text(List<Object?> a, int i, String fn, String field) {
+  final value = i < a.length ? a[i] : null;
+  if (value is String) return value;
+  throw BrasilInterfaceApiException(
+    ErrorKind.invalidInput,
+    fn,
+    '$fn: $field is not text',
+    rule: 'C-NORM-1',
+    field: field,
+  );
+}
+
 Map<String, Object?> _jsonSeriesPoint(bcb_sgs.SeriesPoint r) => {
   'date': r.date,
   'value': r.value,
@@ -176,8 +190,8 @@ Map<String, Object?> _jsonCnaeSubclass(ibge.CnaeSubclass r) => {
 final Map<String, Entry> registry = {
   'bcbSgs.getSeries': (a, o) async {
     final arg0 = a[0]! as int;
-    final arg1 = a[1]! as String;
-    final arg2 = a[2]! as String;
+    final arg1 = _text(a, 1, 'bcbSgs.getSeries', 'startDate');
+    final arg2 = _text(a, 2, 'bcbSgs.getSeries', 'endDate');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
@@ -192,7 +206,7 @@ final Map<String, Entry> registry = {
     return [for (final r in result) _jsonSeriesPoint(r)];
   },
   'brasilApi.cnpj': (a, o) async {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'brasilApi.cnpj', 'cnpj');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
@@ -216,7 +230,7 @@ final Map<String, Entry> registry = {
     return [for (final r in result) _jsonBank(r)];
   },
   'brasilApi.ddd': (a, o) async {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'brasilApi.ddd', 'ddd');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
@@ -253,7 +267,7 @@ final Map<String, Entry> registry = {
     return [for (final r in result) _jsonFipeBrand(r)];
   },
   'brasilApi.isbn': (a, o) async {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'brasilApi.isbn', 'isbn');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
@@ -266,7 +280,7 @@ final Map<String, Entry> registry = {
     return _jsonIsbnBook(result);
   },
   'brasilApi.ncm': (a, o) async {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'brasilApi.ncm', 'code');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
@@ -290,7 +304,7 @@ final Map<String, Entry> registry = {
     return [for (final r in result) _jsonPixParticipant(r)];
   },
   'brasilApi.registroBrAvailability': (a, o) async {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'brasilApi.registroBrAvailability', 'domain');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
@@ -327,7 +341,7 @@ final Map<String, Entry> registry = {
     return result == null ? null : _jsonCptecForecast(result);
   },
   'cep.getAddressInfo': (a, o) async {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cep.getAddressInfo', 'cep');
     final providerName = o.read('provider', 'viaCep');
     if (!cep.Provider.values.any((v) => v.name == providerName)) {
       throw badArgument(
@@ -351,9 +365,9 @@ final Map<String, Entry> registry = {
     return result == null ? null : _jsonCepAddress(result);
   },
   'cep.getInfoByAddress': (a, o) async {
-    final arg0 = a[0]! as String;
-    final arg1 = a[1]! as String;
-    final arg2 = a[2]! as String;
+    final arg0 = _text(a, 0, 'cep.getInfoByAddress', 'uf');
+    final arg1 = _text(a, 1, 'cep.getInfoByAddress', 'city');
+    final arg2 = _text(a, 2, 'cep.getInfoByAddress', 'street');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
@@ -390,7 +404,7 @@ final Map<String, Entry> registry = {
     return [for (final r in result) _jsonRegion(r)];
   },
   'ibge.listMunicipalities': (a, o) async {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'ibge.listMunicipalities', 'uf');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
@@ -403,7 +417,7 @@ final Map<String, Entry> registry = {
     return [for (final r in result) _jsonMunicipality(r)];
   },
   'ibge.getMunicipality': (a, o) async {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'ibge.getMunicipality', 'code');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
@@ -416,7 +430,7 @@ final Map<String, Entry> registry = {
     return result == null ? null : _jsonMunicipality(result);
   },
   'ibge.getCnae': (a, o) async {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'ibge.getCnae', 'code');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);

@@ -47,8 +47,11 @@ module BrasilInterface
       Apis::Item.list(fn, body).map { |raw| via_cep_of(fn, raw) }
     end
 
-    # A search term once trimmed, or invalid_input when it is shorter than three characters (R13).
+    # A search term once trimmed, or invalid_input when it is not valid text or is shorter than three characters
+    # (R13, C-NORM-1).
     def term_of(fn, field, value)
+      raise ApiError.new(:invalid_input, fn, "C-NORM-1", "#{fn}: #{field} is not valid text", field:) unless Apis::Http.text(value)
+
       term = Apis::Text.trimmed(value)
       return term if term.length >= MIN_SEARCH
 

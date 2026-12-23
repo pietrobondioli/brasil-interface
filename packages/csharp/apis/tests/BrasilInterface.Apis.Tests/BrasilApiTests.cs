@@ -262,4 +262,20 @@ public class BrasilApiTests
         BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.FipeAsync(null, script.Http));
         Assert.Equal(ApiErrorKind.Upstream, error.Kind);
     }
+
+    [Fact]
+    public async Task AReplyWithTheWrongDigitCountIsUpstream()
+    {
+        using var isbn = new Script(Script.Reply(200, """{"isbn":"8535902775","title":"T","subtitle":null,"authors":["A"],"publisher":null,"year":null}"""));
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.IsbnAsync("8535902775", null, isbn.Http));
+        Assert.Equal(ApiErrorKind.Upstream, error.Kind);
+
+        using var ncm = new Script(Script.Reply(200, """{"codigo":"8471301","descricao":"D","data_inicio":"2000-01-01","data_fim":"9999-12-31"}"""));
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.NcmAsync("84713012", null, ncm.Http));
+        Assert.Equal(ApiErrorKind.Upstream, error.Kind);
+
+        using var cnpj = new Script(Script.Reply(200, CnpjJson.Replace("\"70073901\"", "\"1234567\"", StringComparison.Ordinal)));
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.CnpjAsync("00000000000191", null, cnpj.Http));
+        Assert.Equal(ApiErrorKind.Upstream, error.Kind);
+    }
 }

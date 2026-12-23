@@ -21,6 +21,13 @@ export function withinCap(value: unknown): boolean {
   return typeof value !== "string" || [...value].length <= 256;
 }
 
+const LONE_SURROGATE = /\p{Cs}/u;
+
+/** False when the text holds a lone surrogate, which is not text (C-NORM-1). */
+export function wellFormed(value: string): boolean {
+  return !LONE_SURROGATE.test(value);
+}
+
 /** The canonical UF, or `invalid_argument` (C-NORM-9). */
 export function ufOf(fn: string, value: unknown): string {
   const code = trimmed(value);

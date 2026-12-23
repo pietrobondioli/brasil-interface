@@ -56,6 +56,14 @@ module BrasilInterface
         value.nil? ? nil : int_of(value)
       end
 
+      # A text of exactly `count` digits once the characters of `drop` are removed; otherwise upstream (brasilApi.R4, R12, R14).
+      def digits(name, count, drop: "")
+        value = text(name).gsub(drop, "")
+        raise Http.mismatch(@fn) unless /\A[0-9]{#{count}}\z/.match?(value)
+
+        value
+      end
+
       # A JSON number in its short decimal form: `13.75`, and `13` for `13.0`. Anything else is upstream.
       def decimal(name)
         text = number_text(@fields[name])

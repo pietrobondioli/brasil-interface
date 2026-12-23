@@ -66,6 +66,28 @@ SHAPE_CASES: Final[list[tuple[Call, str]]] = [
         lambda url: brasil_api.registro_br_availability("exemplo.com.br", base_url=url),
         '{"fqdn": "exemplo.com.br", "status": "PENDING"}',  # a status the library does not know
     ),
+    (
+        lambda url: brasil_api.isbn(ISBN, base_url=url),
+        (
+            '{"isbn": "8535902775", "title": "T", "subtitle": null, "authors": ["A"],'
+            ' "publisher": null, "year": null}'
+        ),  # the isbn has 10 digits, not 13
+    ),
+    (
+        lambda url: brasil_api.ncm("84713012", base_url=url),
+        (
+            '{"codigo": "8471301", "descricao": "D", "data_inicio": "2000-01-01",'
+            ' "data_fim": "9999-12-31"}'
+        ),  # the code has 7 digits, not 8
+    ),
+    (
+        lambda url: brasil_api.cnpj("00000000000191", base_url=url),
+        (
+            '{"cnpj": "00000000000191", "razao_social": "X", "nome_fantasia": "",'
+            ' "descricao_situacao_cadastral": "ATIVA", "data_inicio_atividade": null,'
+            ' "municipio": "B", "uf": "DF", "cep": "1234567"}'
+        ),  # the zip code has 7 digits, not 8
+    ),
 ]
 
 

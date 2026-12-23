@@ -289,7 +289,7 @@ final class BrasilApi
             $raw->optText('data_inicio_atividade'),
             $raw->text('municipio'),
             $raw->text('uf'),
-            $raw->text('cep'),
+            self::digitsOf($raw, 'cep', 8),
         );
     }
 
@@ -317,11 +317,22 @@ final class BrasilApi
         return new FipeBrand($raw->text('valor'), $raw->text('nome'));
     }
 
+    /** A reply text of exactly $count digits once the $drop characters are removed, or upstream (brasilApi.R4, R12, R14). */
+    private static function digitsOf(Item $raw, string $name, int $count, string $drop = ''): string
+    {
+        $value = \str_replace($drop, '', $raw->text($name));
+        if (\preg_match('/\A[0-9]{' . $count . '}\z/', $value) !== 1) {
+            throw Http::upstream($raw->fn, 'the reply has an unknown shape');
+        }
+
+        return $value;
+    }
+
     /** brasilApi.R12: an IsbnBook. */
     private static function isbnOf(Item $raw): IsbnBook
     {
         return new IsbnBook(
-            $raw->text('isbn'),
+            self::digitsOf($raw, 'isbn', 13),
             $raw->text('title'),
             $raw->optText('subtitle'),
             $raw->texts('authors'),
@@ -334,7 +345,7 @@ final class BrasilApi
     private static function ncmOf(Item $raw): NcmCode
     {
         return new NcmCode(
-            \str_replace('.', '', $raw->text('codigo')),
+            self::digitsOf($raw, 'codigo', 8, '.'),
             $raw->text('descricao'),
             $raw->text('data_inicio'),
             $raw->text('data_fim'),

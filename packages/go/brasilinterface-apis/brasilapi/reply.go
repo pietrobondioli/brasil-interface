@@ -10,6 +10,14 @@ import (
 // JSON string or an exponent is not a number here.
 var decimal = regexp.MustCompile(`^-?\d+(\.\d+)?$`)
 
+// digits is a run of ASCII digits.
+var digits = regexp.MustCompile(`^\d+$`)
+
+// digitsOf is whether text is count digits (brasilApi.R12, R14). Other text is a reply of the wrong shape.
+func digitsOf(text string, count int) bool {
+	return len(text) == count && digits.MatchString(text)
+}
+
 // The raw records of the replies, by the wire names of the reference. A pointer tells a missing or null key from
 // an empty one; a nil list is a missing or null list.
 type (
@@ -131,7 +139,7 @@ func brandOf(r rawBrand) (FipeBrand, bool) {
 
 func cnpjOf(r rawCnpj) (CnpjInfo, bool) {
 	if r.Cnpj == nil || r.Razao == nil || r.Fantasia == nil || r.Situacao == nil ||
-		r.Municipio == nil || r.Uf == nil || r.Cep == nil {
+		r.Municipio == nil || r.Uf == nil || r.Cep == nil || !digitsOf(*r.Cep, 8) {
 		return CnpjInfo{}, false
 	}
 	return CnpjInfo{
@@ -142,7 +150,7 @@ func cnpjOf(r rawCnpj) (CnpjInfo, bool) {
 
 func isbnOf(r rawIsbn) (IsbnBook, bool) {
 	authors, ok := textsOf(r.Authors)
-	if r.Isbn == nil || r.Title == nil || r.Authors == nil || !ok {
+	if r.Isbn == nil || !digitsOf(*r.Isbn, 13) || r.Title == nil || r.Authors == nil || !ok {
 		return IsbnBook{}, false
 	}
 	return IsbnBook{
@@ -156,10 +164,11 @@ func ncmOf(r rawNcm) (NcmCode, bool) {
 	if r.Codigo == nil || r.Descricao == nil || r.DataInicio == nil || r.DataFim == nil {
 		return NcmCode{}, false
 	}
-	return NcmCode{
-		Code: strings.ReplaceAll(*r.Codigo, ".", ""), Description: *r.Descricao,
-		StartDate: *r.DataInicio, EndDate: *r.DataFim,
-	}, true
+	code := strings.ReplaceAll(*r.Codigo, ".", "")
+	if !digitsOf(code, 8) {
+		return NcmCode{}, false
+	}
+	return NcmCode{Code: code, Description: *r.Descricao, StartDate: *r.DataInicio, EndDate: *r.DataFim}, true
 }
 
 func participantOf(r rawParticipant) (PixParticipant, bool) {

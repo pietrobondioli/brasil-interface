@@ -85,7 +85,8 @@ final class Http {
    * is not an absolute http or https URL with a host, or a user agent that is not printable ASCII
    * with a visible character (C-NET-2).
    */
-  static Client clientOf(String fn, String defaultUrl, ClientOptions options) {
+  static Client clientOf(String fn, String defaultUrl, @Nullable ClientOptions given) {
+    ClientOptions options = given == null ? ClientOptions.builder().build() : given;
     Duration timeout = options.timeout();
     if (timeout.isNegative() || timeout.isZero()) {
       throw invalidArgument(fn, "timeout", "C-NET-2", fn + ": timeout must be above 0");

@@ -16,14 +16,23 @@ import (
 )
 
 const (
-	providerViaCep    = "viaCep"
-	providerBrasilAPI = "brasilApi"
-	viaCepURL         = "https://viacep.com.br"
-	brasilAPIURL      = "https://brasilapi.com.br"
+	viaCepURL    = "https://viacep.com.br"
+	brasilAPIURL = "https://brasilapi.com.br"
 )
 
 // eightDigits is a CEP in its canonical form (cep.R1). \d is ASCII only in Go.
 var eightDigits = regexp.MustCompile(`^\d{8}$`)
+
+// Provider is the provider of GetAddressInfo (cep.R16). Its values are the variables below, and the zero value is the
+// default, ViaCEP. The type makes any other provider impossible to write (C-NAME-4), so case cep.getAddressInfo.0006
+// is n/a for Go.
+type Provider struct{ name string }
+
+// The providers of GetAddressInfo.
+var (
+	ProviderViaCep    = Provider{"viaCep"}
+	ProviderBrasilAPI = Provider{"brasilApi"}
+)
 
 // Address is an address by CEP. Only the fields both providers give (cep.R17, DEC-117). Empty text is what the
 // provider has none of.
@@ -61,29 +70,26 @@ type GetAddressInfoOption interface {
 }
 
 // providerOption is WithProvider: the provider, and no client option.
-type providerOption struct{ name string }
+type providerOption struct{ provider Provider }
 
 // Apply sets no client option; GetAddressInfo reads the provider.
 func (providerOption) Apply(*apis.Config) {}
 
-// WithProvider sets the provider of GetAddressInfo: "viaCep" (the default) or "brasilApi" (cep.R16). Another value
-// is invalid_argument. A base URL given applies to the provider chosen.
-func WithProvider(v string) GetAddressInfoOption {
-	return providerOption{name: v}
+// WithProvider sets the provider of GetAddressInfo: ProviderViaCep (the default) or ProviderBrasilAPI (cep.R16). A
+// base URL given applies to the provider chosen.
+func WithProvider(p Provider) GetAddressInfoOption {
+	return providerOption{provider: p}
 }
 
 // GetAddressInfo returns the address of a CEP, or a nil pointer when the provider does not have it (cep.R11, R19,
 // R20). The value may have the separators . - and spaces; eight digits must remain (cep.R9). The provider is viaCep
 // (the default) or brasilApi (cep.R16, DEC-116).
 //
-// Errors: invalid_argument for a provider that is neither; invalid_input for a value that is not eight digits, with
-// no request; not_found when ViaCEP answers 404; the kinds of C-ERR-2 otherwise.
+// Errors: invalid_input for a value that is not eight digits, with no request; not_found when ViaCEP answers 404; the
+// kinds of C-ERR-2 otherwise.
 func GetAddressInfo(ctx context.Context, value string, opts ...GetAddressInfoOption) (*Address, error) {
 	const function = "cep.getAddressInfo"
-	provider, clientOpts, err := settingsOf(function, opts)
-	if err != nil {
-		return nil, err
-	}
+	provider, clientOpts := settingsOf(opts)
 	c, err := client.New(ctx, function, baseOf(provider), clientOpts)
 	if err != nil {
 		return nil, err
@@ -92,7 +98,7 @@ func GetAddressInfo(ctx context.Context, value string, opts ...GetAddressInfoOpt
 	if err != nil {
 		return nil, err
 	}
-	if provider == providerBrasilAPI {
+	if provider == ProviderBrasilAPI {
 		return brasilAPIOne(ctx, c, "/api/cep/v2/"+key)
 	}
 	return viaCepOne(ctx, c, "/ws/"+key+"/json/")
@@ -129,28 +135,26 @@ func GetInfoByAddress(ctx context.Context, uf, city, street string, opts ...apis
 	return client.List(c, body, viaCepOf)
 }
 
-// settingsOf is the provider the options name, viaCep by default, and the client options. Another provider is
-// invalid_argument (cep.R16).
-func settingsOf(function string, opts []GetAddressInfoOption) (string, []apis.Option, error) {
-	provider := providerViaCep
+// settingsOf is the provider the options name, ViaCEP by default, and the client options. A nil option is skipped.
+func settingsOf(opts []GetAddressInfoOption) (Provider, []apis.Option) {
+	provider := ProviderViaCep
 	var clientOpts []apis.Option
 	for _, opt := range opts {
+		if opt == nil {
+			continue
+		}
 		if p, ok := opt.(providerOption); ok {
-			provider = p.name
+			provider = p.provider
 			continue
 		}
 		clientOpts = append(clientOpts, func(c *apis.Config) { opt.Apply(c) })
 	}
-	if provider != providerViaCep && provider != providerBrasilAPI {
-		return "", nil, client.Refuse(function, apis.KindInvalidArgument, "provider", "cep.R16",
-			"provider is not viaCep or brasilApi")
-	}
-	return provider, clientOpts, nil
+	return provider, clientOpts
 }
 
 // baseOf is the default base URL of a provider (cep.R16).
-func baseOf(provider string) string {
-	if provider == providerBrasilAPI {
+func baseOf(provider Provider) string {
+	if provider == ProviderBrasilAPI {
 		return brasilAPIURL
 	}
 	return viaCepURL
@@ -168,8 +172,11 @@ func cepOf(function, value string) (string, error) {
 	return key, nil
 }
 
-// termOf is a city or a street, trimmed, when it has at least three characters (cep.R13).
+// termOf is a city or a street, trimmed, when it is valid text with at least three characters (cep.R13, C-NORM-1).
 func termOf(function, field, value string) (string, error) {
+	if !utf8.ValidString(value) {
+		return "", client.Refuse(function, apis.KindInvalidInput, field, "C-NORM-1", field+" is not valid text")
+	}
 	term := client.Trim(value)
 	if utf8.RuneCountInString(term) < 3 {
 		return "", client.Refuse(

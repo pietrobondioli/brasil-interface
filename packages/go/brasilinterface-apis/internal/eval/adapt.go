@@ -72,8 +72,15 @@ func cepOpt(key string, v any) (cep.GetAddressInfoOption, error) {
 	if !ok {
 		return nil, invalidArgError{field: key, rule: optionRule, message: "option is not a string"}
 	}
-	return cep.WithProvider(s), nil
+	p, ok := providers[s]
+	if !ok {
+		return nil, invalidArgError{field: key, rule: optionRule, message: "option is not a provider"}
+	}
+	return cep.WithProvider(p), nil
 }
+
+// providers are the providers of cep.getAddressInfo by their spec names.
+var providers = map[string]cep.Provider{"viaCep": cep.ProviderViaCep, "brasilApi": cep.ProviderBrasilAPI}
 
 // The keys of the options that are not timeouts, and the rule an option of the wrong type breaks. Named here, so
 // goconst does not count them as repeated text.

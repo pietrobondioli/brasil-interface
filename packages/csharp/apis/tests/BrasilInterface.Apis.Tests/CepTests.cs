@@ -189,4 +189,28 @@ public class CepTests
         Assert.Equal("cep.R16", provider.Rule);
         Assert.Empty(script.Uris);
     }
+
+    [Fact]
+    public async Task ALoneSurrogateInCityOrStreetIsInvalidInputBeforeAnyRequest()
+    {
+        using var script = new Script();
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetInfoByAddressAsync("SP", "S" + (char)0xD800 + "ao", "Paulista", null, script.Http));
+        Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
+        Assert.Equal("city", error.Field);
+        Assert.Equal("C-NORM-1", error.Rule);
+
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetInfoByAddressAsync("SP", "Sao", (char)0xDC00 + "Paulista", null, script.Http));
+        Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
+        Assert.Equal("street", error.Field);
+        Assert.Empty(script.Uris);
+    }
+
+    [Fact]
+    public async Task AProviderGivenAsClientOptionsKeepsIt()
+    {
+        ClientOptions options = new Cep.GetAddressInfoOptions { Provider = (Provider)99 };
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetAddressInfoAsync("01001000", options, CancellationToken.None));
+        Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
+        Assert.Equal("provider", error.Field);
+    }
 }

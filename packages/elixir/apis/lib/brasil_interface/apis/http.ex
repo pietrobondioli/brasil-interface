@@ -209,8 +209,11 @@ defmodule BrasilInterface.Apis.Http do
       {~c"user-agent", String.to_charlist(client.user_agent)}
     ]
 
+    # httpc resends a 503 that has Retry-After by itself (autoretry defaults to infinity). C-NET-3
+    # allows only the client's own retries, so the option is off.
     options = [
       autoredirect: false,
+      autoretry: 0,
       ssl: [
         verify: :verify_peer,
         cacerts: :public_key.cacerts_get(),

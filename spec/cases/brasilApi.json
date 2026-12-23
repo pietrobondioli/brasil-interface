@@ -249,6 +249,27 @@
    "fixture": "sem-requisicao"
   },
   {
+   "id": "brasilApi.cptec.0004",
+   "fn": "brasilApi.cptec",
+   "args": [
+    9007199254740992
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "brasilApi.R19"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "brasilApi.R19"
+   },
+   "fixture": "sem-requisicao"
+  },
+  {
    "id": "brasilApi.ddd.0001",
    "fn": "brasilApi.ddd",
    "args": [

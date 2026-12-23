@@ -18,6 +18,12 @@ final class Text
         return \is_string($value) ? (string) \preg_replace(self::TRIM, '', $value) : '';
     }
 
+    /** C-NORM-1: a string that is valid UTF-8. A string with a lone surrogate or a stray byte is not a value. Not a string is left to the caller. */
+    public static function wellFormed(mixed $value): bool
+    {
+        return !\is_string($value) || \preg_match('//u', $value) === 1;
+    }
+
     /** C-NORM-8: at most 256 code points, counted before trim. A value that is not a string is left to the caller. */
     public static function withinCap(mixed $value): bool
     {

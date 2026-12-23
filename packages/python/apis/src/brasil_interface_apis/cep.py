@@ -63,7 +63,12 @@ def _digits_of(fn: str, value: str) -> str:
 
 
 def _term_of(fn: str, field: str, value: object) -> str:
-    """Return a search term once trimmed, or raise invalid_input when it is too short (cep.R13)."""
+    """Return the trimmed term, or raise invalid_input if it is not text or too short (cep.R13)."""
+    if isinstance(value, str):
+        try:
+            value.encode("utf-8")
+        except UnicodeEncodeError:
+            raise bad_input(fn, field, "C-NORM-1", f"{field} is not valid text") from None
     term = trim(value)
     if len(term) < _MIN_SEARCH:
         raise bad_input(fn, field, "cep.R13", f"{field} has fewer than 3 characters")

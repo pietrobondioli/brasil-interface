@@ -23,6 +23,13 @@ internal sealed class Item
 
     internal string Text(string name) => TextOf(_fn, Field(name));
 
+    /// <summary>A text that is exactly count digits once the characters of drop are removed, or upstream (brasilApi.R4, R12).</summary>
+    internal string Digits(string name, int count, string drop = "")
+    {
+        string text = string.Concat(Text(name).Where(c => !drop.Contains(c, StringComparison.Ordinal)));
+        return text.Length == count && text.All(c => c is >= '0' and <= '9') ? text : throw Mismatch(_fn);
+    }
+
     internal IReadOnlyList<string> Texts(string name) => ArrayOf(_fn, Field(name)).Select(e => TextOf(_fn, e)).ToList();
 
     /// <summary>The objects of an array field.</summary>

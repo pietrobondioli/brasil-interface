@@ -34,6 +34,9 @@ func TestIsbn(t *testing.T) {
 	noAuthors := `{"isbn":"9788535902778","title":"T","subtitle":null,"authors":null,"publisher":null,"year":null}`
 	_, err = brasilapi.Isbn(context.Background(), "9788535902778", serve(t, one(isbnPath, noAuthors)))
 	wantKind(t, err, apis.KindUpstream)
+	shortIsbn := `{"isbn":"8535902775","title":"T","subtitle":null,"authors":["A"],"publisher":null,"year":null}`
+	_, err = brasilapi.Isbn(context.Background(), "9788535902778", serve(t, one(isbnPath, shortIsbn)))
+	wantKind(t, err, apis.KindUpstream)
 }
 
 func TestNcm(t *testing.T) {
@@ -54,6 +57,9 @@ func TestNcm(t *testing.T) {
 	_, err = brasilapi.Ncm(context.Background(), "8471.30.1")
 	wantRefusal(t, err, apis.KindInvalidArgument, "code", "brasilApi.R13")
 	_, err = brasilapi.Ncm(context.Background(), "84713012", serve(t, one(ncmPath, `{"codigo":"84713012"}`)))
+	wantKind(t, err, apis.KindUpstream)
+	shortCode := `{"codigo":"8471301","descricao":"D","data_inicio":"2022-04-01","data_fim":"9999-12-31"}`
+	_, err = brasilapi.Ncm(context.Background(), "84713012", serve(t, one(ncmPath, shortCode)))
 	wantKind(t, err, apis.KindUpstream)
 }
 
@@ -103,6 +109,8 @@ func TestCptecNoneAndRefusal(t *testing.T) {
 		t.Errorf("Cptec for 404 = %v, %v; want nil, nil", none, err)
 	}
 	_, err = brasilapi.Cptec(context.Background(), 0)
+	wantRefusal(t, err, apis.KindInvalidArgument, "cityId", "brasilApi.R19")
+	_, err = brasilapi.Cptec(context.Background(), 1<<53)
 	wantRefusal(t, err, apis.KindInvalidArgument, "cityId", "brasilApi.R19")
 }
 

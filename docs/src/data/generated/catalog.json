@@ -7017,8 +7017,8 @@
               "id": "brasilApi.R19",
               "anchor": "brasilapi-r19",
               "text": {
-                "pt-BR": "`cityId` é um inteiro maior que zero. Zero, negativo ou não inteiro gera `invalid_argument` (campo `cityId`) antes de qualquer requisição. A função faz GET em `{baseUrl}/api/cptec/v1/clima/previsao/{cityId}`. Uma resposta 404 (`CITY_NOT_FOUND`) dá `none` (C-NULL-1).",
-                "en": "`cityId` is an integer greater than zero. Zero, a negative number or a non-integer raises `invalid_argument` (field `cityId`) before any request. The function makes a GET to `{baseUrl}/api/cptec/v1/clima/previsao/{cityId}`. A 404 reply (`CITY_NOT_FOUND`) gives `none` (C-NULL-1)."
+                "pt-BR": "`cityId` é um inteiro de 1 a 2^53 - 1 (9007199254740991). Zero, negativo, não inteiro ou acima de 2^53 - 1 gera `invalid_argument` (campo `cityId`) antes de qualquer requisição. A função faz GET em `{baseUrl}/api/cptec/v1/clima/previsao/{cityId}`. Uma resposta 404 (`CITY_NOT_FOUND`) dá `none` (C-NULL-1).",
+                "en": "`cityId` is a whole number from 1 to 2^53 - 1 (9007199254740991). Zero, a negative number, a non-integer or a number above 2^53 - 1 raises `invalid_argument` (field `cityId`) before any request. The function makes a GET to `{baseUrl}/api/cptec/v1/clima/previsao/{cityId}`. A 404 reply (`CITY_NOT_FOUND`) gives `none` (C-NULL-1)."
               },
               "provenance": "convention",
               "sources": []
@@ -7191,6 +7191,16 @@
             {
               "args": [
                 "0"
+              ],
+              "options": null,
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "9007199254740992"
               ],
               "options": null,
               "result": "invalid_argument",
@@ -9728,8 +9738,8 @@
               "id": "cep.R13",
               "anchor": "cep-r13",
               "text": {
-                "pt-BR": "`getInfoByAddress` recebe a UF (C-NORM-9). Cidade e logradouro, depois de `trim`, devem ter pelo menos 3 caracteres. Se não, `invalid_input`. A regra vale para os dois campos: as sondas com cidade `Sa` e com rua `Pa` deram 400",
-                "en": "`getInfoByAddress` takes the UF (C-NORM-9). City and street, after `trim`, must have at least 3 characters. If not, `invalid_input`. The rule holds for both fields: the probes with city `Sa` and with street `Pa` gave 400"
+                "pt-BR": "`getInfoByAddress` recebe a UF (C-NORM-9). Cidade e logradouro, depois de `trim`, devem ter pelo menos 3 caracteres. Se não, `invalid_input`. A regra vale para os dois campos: as sondas com cidade `Sa` e com rua `Pa` deram 400. Cidade ou rua que não seja texto válido (surrogate isolado, ou bytes que não são UTF-8) também é `invalid_input`, antes de qualquer requisição (C-NORM-1)",
+                "en": "`getInfoByAddress` takes the UF (C-NORM-9). City and street, after `trim`, must have at least 3 characters. If not, `invalid_input`. The rule holds for both fields: the probes with city `Sa` and with street `Pa` gave 400. A city or street that is not valid text (a lone surrogate, or bytes that are not UTF-8) is `invalid_input` too, before any request (C-NORM-1)"
               },
               "provenance": "convention",
               "sources": []
@@ -9738,8 +9748,8 @@
               "id": "cep.R14",
               "anchor": "cep-r14",
               "text": {
-                "pt-BR": "`getInfoByAddress` devolve no máximo 50 resultados (a busca de `Paulista` devolveu 50). Sem resultado, devolve lista vazia, não `none` (C-NULL-2)",
-                "en": "`getInfoByAddress` returns at most 50 results (the search for `Paulista` returned 50). With no result it returns an empty list, not `none` (C-NULL-2)"
+                "pt-BR": "`getInfoByAddress` devolve no máximo 50 resultados: o provedor limita a lista a 50 (a busca de `Paulista` devolveu 50). Sem resultado, devolve lista vazia, não `none` (C-NULL-2)",
+                "en": "`getInfoByAddress` returns at most 50 results: the provider caps the list at 50 (the search for `Paulista` returned 50). With no result it returns an empty list, not `none` (C-NULL-2)"
               },
               "provenance": "convention",
               "sources": []

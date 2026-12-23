@@ -138,7 +138,7 @@ module BrasilInterface
     def cnpj_of(raw)
       CnpjInfo.new(cnpj: raw.text("cnpj"), legal_name: raw.text("razao_social"), trade_name: raw.text("nome_fantasia"),
         status: raw.text("descricao_situacao_cadastral"), opened_on: raw.opt_text("data_inicio_atividade"),
-        city: raw.text("municipio"), uf: raw.text("uf"), zip_code: raw.text("cep"))
+        city: raw.text("municipio"), uf: raw.text("uf"), zip_code: raw.digits("cep", 8))
     end
 
     def bank_of(raw)
@@ -158,12 +158,12 @@ module BrasilInterface
     end
 
     def isbn_of(raw)
-      IsbnBook.new(isbn: raw.text("isbn"), title: raw.text("title"), subtitle: raw.opt_text("subtitle"),
+      IsbnBook.new(isbn: raw.digits("isbn", 13), title: raw.text("title"), subtitle: raw.opt_text("subtitle"),
         authors: raw.texts("authors"), publisher: raw.opt_text("publisher"), year: raw.opt_int("year"))
     end
 
     def ncm_of(raw)
-      NcmCode.new(code: raw.text("codigo").delete("."), description: raw.text("descricao"),
+      NcmCode.new(code: raw.digits("codigo", 8, drop: "."), description: raw.text("descricao"),
         start_date: raw.text("data_inicio"), end_date: raw.text("data_fim"))
     end
 

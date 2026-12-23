@@ -181,6 +181,10 @@ func TestBadOptionValuesAnswer(t *testing.T) {
 			request(t, "cep.getAddressInfo", []any{"01001000"}, `{"provider":1}`),
 			apiError("cep.getAddressInfo", "provider", "C-OPT-2", "option is not a string"),
 		},
+		"provider not known": {
+			request(t, "cep.getAddressInfo", []any{"01001000"}, `{"provider":"cepAberto"}`),
+			apiError("cep.getAddressInfo", "provider", "C-OPT-2", "option is not a provider"),
+		},
 	}
 	for name, c := range cases {
 		if got := answer(t, c.line); fmt.Sprint(got) != fmt.Sprint(c.want) {

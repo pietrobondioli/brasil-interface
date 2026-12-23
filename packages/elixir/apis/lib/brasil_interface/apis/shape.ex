@@ -38,6 +38,22 @@ defmodule BrasilInterface.Apis.Shape do
     end
   end
 
+  @doc "The text when it has exactly `count` ASCII digits, or a shape error (brasilApi.R4, R12, R14)."
+  @spec digits(String.t(), String.t(), pos_integer()) :: String.t()
+  def digits(function, value, count) do
+    if Regex.match?(~r/\A[0-9]+\z/, value) and byte_size(value) == count,
+      do: value,
+      else: raise(mismatch(function))
+  end
+
+  # The value under `key`: a key the reply does not send is a shape error (C-ERR-2).
+  defp present(function, map, key) do
+    case Map.fetch(map, key) do
+      {:ok, value} -> value
+      :error -> raise mismatch(function)
+    end
+  end
+
   @doc "The `id` under `key`, as text: the API writes it as a number or as text."
   @spec id(String.t(), map(), String.t()) :: String.t()
   def id(function, map, key) do
@@ -48,16 +64,16 @@ defmodule BrasilInterface.Apis.Shape do
     end
   end
 
-  @doc "The text under `key`, or nil when the reply sends null."
+  @doc "The text under `key`, or nil when the reply sends null. A key the reply does not send is a shape error."
   @spec optional_text(String.t(), map(), String.t()) :: String.t() | nil
   def optional_text(function, map, key) do
-    if Map.get(map, key) == nil, do: nil, else: text(function, map, key)
+    if present(function, map, key) == nil, do: nil, else: text(function, map, key)
   end
 
   @doc "The whole number under `key`, or nil when the reply sends null."
   @spec optional_int(String.t(), map(), String.t()) :: integer() | nil
   def optional_int(function, map, key) do
-    case Map.get(map, key) do
+    case present(function, map, key) do
       nil -> nil
       value when is_integer(value) -> value
       _other -> raise mismatch(function)

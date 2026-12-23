@@ -19,6 +19,28 @@ class ApisBrasilApiTest < Minitest::Test
     assert_equal :upstream, error.kind
   end
 
+  def test_an_isbn_reply_of_the_wrong_digit_count_is_upstream
+    isbn = ok('{"isbn": "8535902775", "title": "T", "subtitle": null, "authors": ["A"], "publisher": null, "year": null}')
+    error = with_reply(isbn) { assert_raises(ApiError) { BrasilApi.isbn("9788535902778") } }
+
+    assert_equal :upstream, error.kind
+  end
+
+  def test_an_ncm_reply_of_the_wrong_digit_count_is_upstream
+    ncm = ok('{"codigo": "8471301", "descricao": "D", "data_inicio": "2000-01-01", "data_fim": "9999-12-31"}')
+    error = with_reply(ncm) { assert_raises(ApiError) { BrasilApi.ncm("84713012") } }
+
+    assert_equal :upstream, error.kind
+  end
+
+  def test_a_cnpj_reply_of_the_wrong_zip_code_length_is_upstream
+    cnpj = ok('{"cnpj": "00000000000191", "razao_social": "x", "nome_fantasia": "", ' \
+      '"descricao_situacao_cadastral": "ATIVA", "data_inicio_atividade": null, "municipio": "B", "uf": "DF", "cep": "1234567"}')
+    error = with_reply(cnpj) { assert_raises(ApiError) { BrasilApi.cnpj("00000000000191") } }
+
+    assert_equal :upstream, error.kind
+  end
+
   def test_a_400_that_names_no_field_is_upstream
     reply = BrasilInterface::Apis::Http::Reply.new(status: 400, retry_after: nil, text: "")
     error = with_reply(reply) { assert_raises(ApiError) { BrasilApi.ncm("84713012") } }

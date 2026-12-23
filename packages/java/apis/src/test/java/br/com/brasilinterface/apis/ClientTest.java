@@ -259,4 +259,43 @@ class ClientTest {
     String emoji = new String(Character.toChars(0x1F600));
     assertTrue(Text.withinCap(emoji.repeat(256)));
   }
+
+  @Test
+  void loneSurrogateInCityOrStreetIsInvalidInputBeforeAnyRequest() {
+    assertEquals(
+        ApiErrorKind.INVALID_INPUT,
+        assertThrows(
+                BrasilInterfaceApiException.class,
+                () -> Cep.getInfoByAddress("SP", "S" + (char) 0xd800 + "ao", "Paulista"))
+            .getKind());
+    assertEquals(
+        ApiErrorKind.INVALID_INPUT,
+        assertThrows(
+                BrasilInterfaceApiException.class,
+                () -> Cep.getInfoByAddress("SP", "Sao", (char) 0xdc00 + "Paulista"))
+            .getKind());
+  }
+
+  @Test
+  void aMissingCityIsInvalidInputBeforeAnyRequest() {
+    assertEquals(
+        ApiErrorKind.INVALID_INPUT,
+        assertThrows(
+                BrasilInterfaceApiException.class,
+                () -> Cep.getInfoByAddress("SP", null, "Paulista"))
+            .getKind());
+  }
+
+  @Test
+  void nullOptionsMeanTheDefaults() {
+    assertEquals(
+        ApiErrorKind.INVALID_INPUT,
+        assertThrows(
+                BrasilInterfaceApiException.class,
+                () -> Cep.getAddressInfo("abc", (GetAddressInfoOptions) null))
+            .getKind());
+    assertEquals(
+        Http.clientOf(FN, "https://default.example", ClientOptions.builder().build()),
+        Http.clientOf(FN, "https://default.example", null));
+  }
 }

@@ -12,6 +12,7 @@ module BrasilInterface
       def item: (String name) -> Item
       def list: (String name) -> Array[Item]
       def text: (String name) -> String
+      def digits: (String name, Integer count, ?drop: String) -> String
       def opt_text: (String name) -> String?
       def texts: (String name) -> Array[String]
       def opt_int: (String name) -> Integer?

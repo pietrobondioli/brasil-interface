@@ -187,8 +187,8 @@
     {
       "id": "cep.R13",
       "text": {
-        "pt-BR": "`getInfoByAddress` recebe a UF (C-NORM-9). Cidade e logradouro, depois de `trim`, devem ter pelo menos 3 caracteres. Se não, `invalid_input`. A regra vale para os dois campos: as sondas com cidade `Sa` e com rua `Pa` deram 400",
-        "en": "`getInfoByAddress` takes the UF (C-NORM-9). City and street, after `trim`, must have at least 3 characters. If not, `invalid_input`. The rule holds for both fields: the probes with city `Sa` and with street `Pa` gave 400"
+        "pt-BR": "`getInfoByAddress` recebe a UF (C-NORM-9). Cidade e logradouro, depois de `trim`, devem ter pelo menos 3 caracteres. Se não, `invalid_input`. A regra vale para os dois campos: as sondas com cidade `Sa` e com rua `Pa` deram 400. Cidade ou rua que não seja texto válido (surrogate isolado, ou bytes que não são UTF-8) também é `invalid_input`, antes de qualquer requisição (C-NORM-1)",
+        "en": "`getInfoByAddress` takes the UF (C-NORM-9). City and street, after `trim`, must have at least 3 characters. If not, `invalid_input`. The rule holds for both fields: the probes with city `Sa` and with street `Pa` gave 400. A city or street that is not valid text (a lone surrogate, or bytes that are not UTF-8) is `invalid_input` too, before any request (C-NORM-1)"
       },
       "provenance": "convention",
       "sources": []
@@ -196,8 +196,8 @@
     {
       "id": "cep.R14",
       "text": {
-        "pt-BR": "`getInfoByAddress` devolve no máximo 50 resultados (a busca de `Paulista` devolveu 50). Sem resultado, devolve lista vazia, não `none` (C-NULL-2)",
-        "en": "`getInfoByAddress` returns at most 50 results (the search for `Paulista` returned 50). With no result it returns an empty list, not `none` (C-NULL-2)"
+        "pt-BR": "`getInfoByAddress` devolve no máximo 50 resultados: o provedor limita a lista a 50 (a busca de `Paulista` devolveu 50). Sem resultado, devolve lista vazia, não `none` (C-NULL-2)",
+        "en": "`getInfoByAddress` returns at most 50 results: the provider caps the list at 50 (the search for `Paulista` returned 50). With no result it returns an empty list, not `none` (C-NULL-2)"
       },
       "provenance": "convention",
       "sources": []
