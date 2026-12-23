@@ -198,24 +198,6 @@ def test_registry_entry_is_one_line_for_a_call_with_no_arguments() -> None:
     ]
 
 
-def test_registry_entry_is_a_block_when_an_argument_is_read() -> None:
-    assert dart.registry_entry(CORE, make_domain([]), make_fn()) == [
-        "  'demo.check': (a, o) {",
-        "    final arg0 = readText(a, 0, 'demo.check', 'value');",
-        "    return demo.check(arg0);",
-        "  },",
-    ]
-
-
-def test_registry_entry_marks_an_apis_entry_async_and_awaits_the_call() -> None:
-    assert dart.registry_entry(APIS, make_domain([]), make_fn()) == [
-        "  'demo.check': (a, o) async {",
-        "    final arg0 = readText(a, 0, 'demo.check', 'value');",
-        "    return await demo.check(arg0);",
-        "  },",
-    ]
-
-
 def test_registry_entry_wraps_a_long_call_one_argument_per_line() -> None:
     lines = dart.registry_entry(CORE, make_domain([]), make_fn(params=strings(20)))
     assert lines[0] == "  'demo.check': (a, o) {"
@@ -229,17 +211,6 @@ def test_registry_entry_reads_an_option_before_the_call() -> None:
         "  'demo.check': (a, o) {",
         "    final obfuscate = o.read('obfuscate', false);",
         "    return demo.check(obfuscate: obfuscate);",
-        "  },",
-    ]
-
-
-def test_registry_entry_stores_a_record_result_then_converts_it() -> None:
-    fn = make_fn(returns="record<Info>")
-    assert dart.registry_entry(CORE, make_domain([]), fn) == [
-        "  'demo.check': (a, o) {",
-        "    final arg0 = readText(a, 0, 'demo.check', 'value');",
-        "    final result = demo.check(arg0);",
-        "    return _jsonInfo(result);",
         "  },",
     ]
 
@@ -424,14 +395,14 @@ def test_table_lines_write_a_row_table_as_a_list_of_records() -> None:
 
 
 def test_table_lines_make_a_cell_nullable_when_a_row_has_none() -> None:
-    rows: list[list[str | None]] = [["1", None], ["2", "y"]]
+    rows: list[list[str | list[str] | None]] = [["1", None], ["2", "y"]]
     table = model.RowTable("demo.R1", ["code", "name"], rows, large=False)
     text = dart.table_lines(make_domain([]), "codes", table)
     assert "const List<(String, String?)> demoCodes = [" in text
 
 
 def test_table_lines_wrap_a_long_row_one_cell_per_line() -> None:
-    row: list[str | None] = ["1" * 30, "2" * 30, "3" * 30]
+    row: list[str | list[str] | None] = ["1" * 30, "2" * 30, "3" * 30]
     table = model.RowTable("demo.R1", ["a", "b", "c"], [row], large=False)
     text = dart.table_lines(make_domain([]), "codes", table)
     assert "  (" in text

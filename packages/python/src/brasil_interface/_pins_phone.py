@@ -51,3 +51,47 @@ class PinPhoneRemoveInternationalDialingCode(Protocol):
 pin_phone_remove_international_dialing_code: PinPhoneRemoveInternationalDialingCode = (
     phone.remove_international_dialing_code
 )
+
+
+class PinPhoneIsValidLandline(Protocol):
+    """Signature of phone.isValidLandline. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_phone_is_valid_landline: PinPhoneIsValidLandline = phone.is_valid_landline
+
+
+class PinPhoneIsValidMobile(Protocol):
+    """Signature of phone.isValidMobile. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_phone_is_valid_mobile: PinPhoneIsValidMobile = phone.is_valid_mobile
+
+
+class PinPhoneIsValidService(Protocol):
+    """Signature of phone.isValidService. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_phone_is_valid_service: PinPhoneIsValidService = phone.is_valid_service
+
+
+class PinPhoneParse(Protocol):
+    """Signature of phone.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_phone_parse: PinPhoneParse = phone.parse

@@ -20,6 +20,7 @@ final Map<String, Entry> ncmEntries = {
     return ncm.parse(arg0);
   },
   'ncm.isValid': (a, o) {
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'ncm.isValid', 'value');
     return ncm.isValid(arg0);
   },

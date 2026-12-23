@@ -8,6 +8,7 @@ module BrasilInterface
     "licensePlate.format" => [->(args, _opts) { LicensePlate.public_send(:format, *args) }, %w[]],
     "licensePlate.generate" => [->(_args, opts) { LicensePlate.public_send(:generate, **opts) }, %w[formatted plateFormat]],
     "licensePlate.getFormat" => [->(args, _opts) { LicensePlate.public_send(:get_format, *args) }, %w[]],
-    "licensePlate.convertToMercosul" => [->(args, _opts) { LicensePlate.public_send(:convert_to_mercosul, *args) }, %w[]]
+    "licensePlate.convertToMercosul" => [->(args, _opts) { LicensePlate.public_send(:convert_to_mercosul, *args) }, %w[]],
+    "licensePlate.parse" => [->(args, _opts) { LicensePlate.public_send(:parse, *args) }, %w[]]
   })
 end

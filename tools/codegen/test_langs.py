@@ -60,6 +60,19 @@ def test_rust_wraps_what_does_not_fit_on_a_line() -> None:
     assert rust.pin(long, "bool", "m::f")[:2] == ["const _: fn(", "    &parameter_number_0,"]
 
 
+def test_rust_list_cells_break_one_item_per_line_when_wider_than_array_width() -> None:
+    """Measured with rustfmt: an array up to 60 columns stays on one line, a wider one goes one item per line."""
+    assert rust.cell_lines(["2828.90.11", "3206.41.00"], none=False) == ['&["2828.90.11", "3206.41.00"]']
+    one = ["Capítulos 14, 39, 40, 44, 48, 63, 64, 65, 67, 70, 82, 90 e 96 e outros capítulos listados"]
+    assert rust.cell_lines(one, none=False) == [f'&["{one[0]}"]']
+    wide = ["2828.90.11", "2828.90.19", "3206.41.00", "3402.50.00", "3808.94.19"]
+    assert rust.cell_lines(wide, none=False) == [
+        "&[",
+        *(f'            "{x}",' for x in wide),
+        "        ]",
+    ]
+
+
 def test_rust_use_lists_break_where_rustfmt_does() -> None:
     """Measured with rustfmt: one line up to 98 columns, then wrapped; wrapped item lines stay at 99 or less."""
     fits = "use c::{" + "q" * 88 + "};"

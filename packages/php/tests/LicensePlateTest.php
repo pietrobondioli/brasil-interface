@@ -80,6 +80,22 @@ final class LicensePlateTest extends TestCase
         self::assertSame('ABC3E56', LicensePlate::generate(formatted: true));
     }
 
+    public function testParseReturnsTheCanonicalPlateWithoutAMask(): void
+    {
+        self::assertSame('ABC1D23', LicensePlate::parse('abc-1d23'));
+        self::assertSame('ABC1234', LicensePlate::parse('ABC 1234'));
+        self::assertSame('ABC1D23', LicensePlate::parse(' ABC1D23 '));
+    }
+
+    public function testParseRaisesInvalidInputWithItsRule(): void
+    {
+        $this->assertRaisesWithRule(static fn() => LicensePlate::parse('ABC/1234'), 'licensePlate.parse', 'licensePlate.R2');
+        $this->assertRaisesWithRule(static fn() => LicensePlate::parse('ABÇ!D23'), 'licensePlate.parse', 'licensePlate.R2');
+        $this->assertRaisesWithRule(static fn() => LicensePlate::parse('ABC1Ç23'), 'licensePlate.parse', 'licensePlate.R3');
+        $this->assertRaisesWithRule(static fn() => LicensePlate::parse('ABC123'), 'licensePlate.parse', 'licensePlate.R1');
+        $this->assertRaisesWithRule(static fn() => LicensePlate::parse('ABC1DE3'), 'licensePlate.parse', 'licensePlate.R4');
+    }
+
     /** @param callable(): mixed $call */
     private function assertRaisesWithRule(callable $call, string $function, string $rule): void
     {

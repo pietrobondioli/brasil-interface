@@ -42,7 +42,8 @@ const Map<String, List<String>> declared = {
 };
 
 /// Argument [i] of [fn] as text. A missing argument, or one that is not a
-/// string, is `invalid_input` before the call (C-NORM-1).
+/// string, is `invalid_input` before the call (C-NORM-1). A predicate checks
+/// its value's type first and answers `false` (C-SIG-1).
 String readText(List<Object?> a, int i, String fn, String field) {
   final value = i < a.length ? a[i] : null;
   if (value is String) return value;

@@ -49,4 +49,14 @@ void main() {
       _error(cest.ErrorKind.invalidInput, 'cest.parse', 'cest.R1'),
     );
   });
+
+  test('isValid and get read only the items in force', () {
+    expect(cest.isValid('03.010.00'), isTrue);
+    expect(cest.isValid('01.110.00'), isFalse);
+    final info = cest.get('01.001.00')!;
+    expect(info.cest, '0100100');
+    expect(info.segment, 'Autopeças');
+    expect(info.items.map((i) => (i.annex, i.item)), [('II', '1.0')]);
+    expect(cest.get('01.110.00'), isNull);
+  });
 }

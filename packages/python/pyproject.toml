@@ -58,11 +58,13 @@ select = ["ALL"]
 "tests/**" = ["S101"]
 # `format` and `list` are spec names of these functions (spec/conventions/naming.json), so they hide a builtin (A001).
 # isbn joins this list in PR 52: approved by bob, the coordinator, same reason (`isbn.format` is a spec name).
+# certidao and suframa join this list: `format` is the spec name. Approved by bob, the coordinator, same reason (DEC-296).
 # passport and state join this list. Approved by bob (coordinating agent) in PR 45 round 2: `format` and `list` are fixed interface names in spec/conventions/naming.json, as for the other domains listed here.
 "src/brasil_interface/bank.py" = ["A001"]
 "src/brasil_interface/caepf.py" = ["A001"]
 "src/brasil_interface/cei.py" = ["A001"]
 "src/brasil_interface/cep.py" = ["A001"]
+"src/brasil_interface/certidao.py" = ["A001"]
 "src/brasil_interface/cest.py" = ["A001"]
 "src/brasil_interface/cfop.py" = ["A001"]
 "src/brasil_interface/cid10.py" = ["A001"]
@@ -86,6 +88,7 @@ select = ["ALL"]
 "src/brasil_interface/pis.py" = ["A001"]
 "src/brasil_interface/rg.py" = ["A001"]
 "src/brasil_interface/state.py" = ["A001"]
+"src/brasil_interface/suframa.py" = ["A001"]
 # legal_nature: `format` and `list` are fixed interface names (DEC-227); bob, the coordinator, approved this entry.
 
 [tool.pyright]

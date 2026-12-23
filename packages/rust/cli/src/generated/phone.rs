@@ -74,6 +74,54 @@ pub const COMMANDS: &[CommandSpec] = &[
         mcp_tool: "convert",
         options: &[],
     },
+    CommandSpec {
+        id: "phone.isValidLandline",
+        domain: "phone",
+        op: "isValidLandline",
+        cli_domain: "phone",
+        cli_op: "is-valid-landline",
+        params: &[("value", Kind::Text)],
+        summary: "Tells whether the value is a valid landline (fixed) phone number under the Anatel numbering plan.",
+        help: "Tells whether the value is a valid landline (fixed) phone number under the Anatel numbering plan.\n\nProvenance: consensus, sources: Resolução ANATEL 749/2022 (numbering); Resolução ANATEL 777/2025 (RGST); Resolução ANATEL 794/2026; Secondary research compilation (Dec 2026), A11 phone/DDD.",
+        mcp_tool: "validate",
+        options: &[],
+    },
+    CommandSpec {
+        id: "phone.isValidMobile",
+        domain: "phone",
+        op: "isValidMobile",
+        cli_domain: "phone",
+        cli_op: "is-valid-mobile",
+        params: &[("value", Kind::Text)],
+        summary: "Tells whether the value is a valid mobile phone number under the Anatel numbering plan.",
+        help: "Tells whether the value is a valid mobile phone number under the Anatel numbering plan.\n\nProvenance: consensus, sources: Resolução ANATEL 749/2022 (numbering); Resolução ANATEL 777/2025 (RGST); Resolução ANATEL 794/2026; Secondary research compilation (Dec 2026), A11 phone/DDD.",
+        mcp_tool: "validate",
+        options: &[],
+    },
+    CommandSpec {
+        id: "phone.isValidService",
+        domain: "phone",
+        op: "isValidService",
+        cli_domain: "phone",
+        cli_op: "is-valid-service",
+        params: &[("value", Kind::Text)],
+        summary: "Tells whether the value is a 10-digit service number of the CNG series 300, 303, 500, 800 or 900.",
+        help: "Tells whether the value is a 10-digit service number of the CNG series 300, 303, 500, 800 or 900.\n\nProvenance: consensus, sources: Resolução ANATEL 749/2022 (numbering); Resolução ANATEL 777/2025 (RGST); Resolução ANATEL 794/2026; Secondary research compilation (Dec 2026), A11 phone/DDD.",
+        mcp_tool: "validate",
+        options: &[],
+    },
+    CommandSpec {
+        id: "phone.parse",
+        domain: "phone",
+        op: "parse",
+        cli_domain: "phone",
+        cli_op: "parse",
+        params: &[("value", Kind::Text)],
+        summary: "Returns the canonical form (digits only: DDD and subscriber) of a phone number with a valid shape.",
+        help: "Returns the canonical form (digits only: DDD and subscriber) of a phone number with a valid shape.\n\nProvenance: consensus, sources: Resolução ANATEL 749/2022 (numbering); Resolução ANATEL 777/2025 (RGST); Resolução ANATEL 794/2026; Secondary research compilation (Dec 2026), A11 phone/DDD.",
+        mcp_tool: "parse",
+        options: &[],
+    },
 ];
 
 pub const MCP_MEMBERS: &[McpMember] = &[
@@ -105,6 +153,34 @@ pub const MCP_MEMBERS: &[McpMember] = &[
         output: "{\"type\":\"string\"}",
         object: false,
     },
+    McpMember {
+        tool: "validate",
+        line: "- phone.isValidLandline(value): Tells whether the value is a valid landline (fixed) phone number under the Anatel numbering plan. Provenance: consensus, sources: Resolução ANATEL 749/2022 (numbering); Resolução ANATEL 777/2025 (RGST); Resolução ANATEL 794/2026; Secondary research compilation (Dec 2026), A11 phone/DDD.",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"phone\"},\"op\":{\"type\":\"string\",\"const\":\"isValidLandline\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"boolean\"}",
+        object: false,
+    },
+    McpMember {
+        tool: "validate",
+        line: "- phone.isValidMobile(value): Tells whether the value is a valid mobile phone number under the Anatel numbering plan. Provenance: consensus, sources: Resolução ANATEL 749/2022 (numbering); Resolução ANATEL 777/2025 (RGST); Resolução ANATEL 794/2026; Secondary research compilation (Dec 2026), A11 phone/DDD.",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"phone\"},\"op\":{\"type\":\"string\",\"const\":\"isValidMobile\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"boolean\"}",
+        object: false,
+    },
+    McpMember {
+        tool: "validate",
+        line: "- phone.isValidService(value): Tells whether the value is a 10-digit service number of the CNG series 300, 303, 500, 800 or 900. Provenance: consensus, sources: Resolução ANATEL 749/2022 (numbering); Resolução ANATEL 777/2025 (RGST); Resolução ANATEL 794/2026; Secondary research compilation (Dec 2026), A11 phone/DDD.",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"phone\"},\"op\":{\"type\":\"string\",\"const\":\"isValidService\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"boolean\"}",
+        object: false,
+    },
+    McpMember {
+        tool: "parse",
+        line: "- phone.parse(value): Returns the canonical form (digits only: DDD and subscriber) of a phone number with a valid shape. Provenance: consensus, sources: Resolução ANATEL 749/2022 (numbering); Resolução ANATEL 777/2025 (RGST); Resolução ANATEL 794/2026; Secondary research compilation (Dec 2026), A11 phone/DDD.",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"phone\"},\"op\":{\"type\":\"string\",\"const\":\"parse\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"string\"}",
+        object: false,
+    },
 ];
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
@@ -113,6 +189,10 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
         "format" => call_phone_format(request),
         "generate" => call_phone_generate(request),
         "removeInternationalDialingCode" => call_phone_remove_international_dialing_code(request),
+        "isValidLandline" => call_phone_is_valid_landline(request),
+        "isValidMobile" => call_phone_is_valid_mobile(request),
+        "isValidService" => call_phone_is_valid_service(request),
+        "parse" => call_phone_parse(request),
         _ => Err(request.unknown()),
     }
 }
@@ -139,5 +219,29 @@ fn call_phone_generate(request: &Request) -> Result<Value, Failure> {
 fn call_phone_remove_international_dialing_code(request: &Request) -> Result<Value, Failure> {
     let value = request.text(0)?;
     let result = phone::remove_international_dialing_code(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_phone_is_valid_landline(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = phone::is_valid_landline(value);
+    Ok(Value::from(result))
+}
+
+fn call_phone_is_valid_mobile(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = phone::is_valid_mobile(value);
+    Ok(Value::from(result))
+}
+
+fn call_phone_is_valid_service(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = phone::is_valid_service(value);
+    Ok(Value::from(result))
+}
+
+fn call_phone_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = phone::parse(value)?;
     Ok(Value::from(result))
 }

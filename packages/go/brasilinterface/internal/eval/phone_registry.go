@@ -39,11 +39,43 @@ func init() {
 			}
 			return phone.RemoveInternationalDialingCode(v0)
 		},
+		"phone.isValidLandline": func(a []any, _ map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			return phone.IsValidLandline(v0), nil
+		},
+		"phone.isValidMobile": func(a []any, _ map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			return phone.IsValidMobile(v0), nil
+		},
+		"phone.isValidService": func(a []any, _ map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			return phone.IsValidService(v0), nil
+		},
+		"phone.parse": func(a []any, _ map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			return phone.Parse(v0)
+		},
 	})
 	maps.Copy(optionKeys, map[string][]string{
 		"phone.format":                         {},
 		"phone.generate":                       {"formatted"},
 		"phone.isValid":                        {},
+		"phone.isValidLandline":                {},
+		"phone.isValidMobile":                  {},
+		"phone.isValidService":                 {},
+		"phone.parse":                          {},
 		"phone.removeInternationalDialingCode": {},
 	})
 }

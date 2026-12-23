@@ -13,6 +13,7 @@ const Map<String, List<String>> passportDeclared = {
 /// The entries of passport, by function id.
 final Map<String, Entry> passportEntries = {
   'passport.isValid': (a, o) {
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'passport.isValid', 'value');
     return passport.isValid(arg0);
   },

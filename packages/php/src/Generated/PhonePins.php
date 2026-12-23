@@ -21,11 +21,23 @@ final class PhonePins
         $phoneGenerate = Phone::generate(...);
         /** @var \Closure(string): (string) $phoneRemoveInternationalDialingCode */
         $phoneRemoveInternationalDialingCode = Phone::removeInternationalDialingCode(...);
+        /** @var \Closure(string): (bool) $phoneIsValidLandline */
+        $phoneIsValidLandline = Phone::isValidLandline(...);
+        /** @var \Closure(string): (bool) $phoneIsValidMobile */
+        $phoneIsValidMobile = Phone::isValidMobile(...);
+        /** @var \Closure(string): (bool) $phoneIsValidService */
+        $phoneIsValidService = Phone::isValidService(...);
+        /** @var \Closure(string): (string) $phoneParse */
+        $phoneParse = Phone::parse(...);
         return [
             $phoneIsValid,
             $phoneFormat,
             $phoneGenerate,
             $phoneRemoveInternationalDialingCode,
+            $phoneIsValidLandline,
+            $phoneIsValidMobile,
+            $phoneIsValidService,
+            $phoneParse,
         ];
     }
 }

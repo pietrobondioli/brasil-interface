@@ -1,7 +1,11 @@
 module BrasilInterface
   module Phone
     def self?.valid?: (value) -> bool
+    def self?.valid_landline?: (value) -> bool
+    def self?.valid_mobile?: (value) -> bool
+    def self?.valid_service?: (value) -> bool
     def self?.format: (value) -> String
+    def self?.parse: (value) -> String
     def self?.generate: (?formatted: value) -> String
     def self?.remove_international_dialing_code: (value) -> String
   end

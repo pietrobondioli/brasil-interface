@@ -17,6 +17,7 @@ Map<String, Object?> _jsonGtinInfo(gtin.GtinInfo r) => {
 /// The entries of gtin, by function id.
 final Map<String, Entry> gtinEntries = {
   'gtin.isValid': (a, o) {
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'gtin.isValid', 'value');
     return gtin.isValid(arg0);
   },

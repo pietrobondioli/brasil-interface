@@ -195,7 +195,8 @@ def key_table(name: str, table: model.KeyTable) -> list[str]:
 def column_types(table: model.RowTable) -> list[tuple[str, str]]:
     """Return each column with its type: a column with an absent cell can be null."""
     nullable = [any(row[i] is None for row in table.rows) for i in range(len(table.columns))]
-    return [(c, "string | null" if n else "string") for c, n in zip(table.columns, nullable, strict=True)]
+    types = ["readonly string[]" if model.is_list_column(table, i) else "string" for i in range(len(table.columns))]
+    return [(c, f"{t} | null" if n else t) for c, t, n in zip(table.columns, types, nullable, strict=True)]
 
 
 def row_table(name: str, table: model.RowTable) -> list[str]:
@@ -214,14 +215,14 @@ def row_table(name: str, table: model.RowTable) -> list[str]:
 TABLE_CHARS = 400_000
 
 
-def literal(v: str | None) -> str:
+def literal(v: str | list[str] | None) -> str:
     """Return a TS literal the way Biome quotes it: single quotes for text with a double quote and no single quote."""
     if isinstance(v, str) and '"' in v and "'" not in v:
         return "'" + v.replace("\\", "\\\\") + "'"
     return json.dumps(v, ensure_ascii=False)
 
 
-def row_lines(cells: list[str | None]) -> list[str]:
+def row_lines(cells: list[str | list[str] | None]) -> list[str]:
     """Return one row of a large table: one line when it fits WIDTH, else one cell per line, as Biome breaks it."""
     vals = [literal(v) for v in cells]
     one = f"  [{', '.join(vals)}],"
@@ -250,9 +251,9 @@ def table_module(name: str, table: model.RowTable, body: list[str], imports: lis
     )
 
 
-def table_parts(table: model.RowTable) -> list[list[list[str | None]]]:
+def table_parts(table: model.RowTable) -> list[list[list[str | list[str] | None]]]:
     """Split the rows of a large table into parts of about TABLE_CHARS characters each (one part when it is small)."""
-    parts: list[list[list[str | None]]] = [[]]
+    parts: list[list[list[str | list[str] | None]]] = [[]]
     size = 0
     for cells in table.rows:
         n = sum(len(line) + 1 for line in row_lines(cells))

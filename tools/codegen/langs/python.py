@@ -214,8 +214,8 @@ def literal(v: object) -> str:
         text = "'" + v.replace("\\", "\\\\") + "'"
     else:
         text = json.dumps(v, ensure_ascii=False)
-    # Ruff RUF001 flags an en dash in source text, so the cell writes it as an escape.
-    return text.replace("\u2013", "\\u2013")
+    # Ruff RUF001 flags an en dash and a right single quote in source text, so the cell writes them as escapes.
+    return text.replace("\u2013", "\\u2013").replace("\u2019", "\\u2019")
 
 
 def key_table(name: str, table: model.KeyTable) -> list[str]:
@@ -228,13 +228,20 @@ def split_cell(text: str) -> list[str]:
     """Return a long text as literals that each fit a line, cut after a space. The value does not change."""
     pieces: list[str] = []
     rest = text
-    while len(literal(rest)) > LINE_LENGTH - 14 and (cut := rest.rfind(" ", 0, LINE_LENGTH - 16) + 1) > 0:
+    while len(literal(rest)) > LINE_LENGTH - 14:
+        # The longest prefix that ends after a space and fits, measured as written (escapes included).
+        cut = max(
+            (i + 1 for i, c in enumerate(rest) if c == " " and len(literal(rest[: i + 1])) <= LINE_LENGTH - 14),
+            default=0,
+        )
+        if cut == 0:
+            break
         pieces.append(literal(rest[:cut]))
         rest = rest[cut:]
     return [*pieces, literal(rest)]
 
 
-def row_lines(row: str, cells: list[str | None]) -> list[str]:
+def row_lines(row: str, cells: list[str | list[str] | None]) -> list[str]:
     """Return one row: on one line if it fits, else one cell per line (long cells split by split_cell)."""
     items = [literal(c) for c in cells]
     one = f"    {row}({', '.join(items)}),"
@@ -254,7 +261,8 @@ def row_table(name: str, row: str, table: model.RowTable) -> list[str]:
     fields: list[str] = []
     for i, column in enumerate(table.columns):
         absent = any(r[i] is None for r in table.rows)
-        fields.append(f"    {names.snake(column)}: str{' | None' if absent else ''}")
+        base = "list[str]" if model.is_list_column(table, i) else "str"
+        fields.append(f"    {names.snake(column)}: {base}{' | None' if absent else ''}")
     return [
         "",
         f"class {row}(NamedTuple):",

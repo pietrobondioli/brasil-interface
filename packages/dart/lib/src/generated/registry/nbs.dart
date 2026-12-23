@@ -18,6 +18,7 @@ Map<String, Object?> _jsonNbsInfo(nbs.NbsInfo r) => {
 /// The entries of nbs, by function id.
 final Map<String, Entry> nbsEntries = {
   'nbs.isValid': (a, o) {
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'nbs.isValid', 'value');
     return nbs.isValid(arg0);
   },

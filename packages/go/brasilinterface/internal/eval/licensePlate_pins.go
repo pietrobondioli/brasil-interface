@@ -14,4 +14,5 @@ var (
 	_ func(...licenseplate.GenerateOption) string   = licenseplate.Generate
 	_ func(string) (licenseplate.FormatInfo, error) = licenseplate.GetFormat
 	_ func(string) (string, error)                  = licenseplate.ConvertToMercosul
+	_ func(string) (string, error)                  = licenseplate.Parse
 )

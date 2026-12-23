@@ -3,6 +3,7 @@
 package br.com.brasilinterface.conformance;
 
 import br.com.brasilinterface.Cest;
+import java.util.Optional;
 import java.util.function.Function;
 
 /** Signature pins: each public overload must match its spec signature. */
@@ -11,4 +12,6 @@ final class PinsCest {
 
   static final Function<String, String> CEST_FORMAT = Cest::format;
   static final Function<String, String> CEST_PARSE = Cest::parse;
+  static final Function<String, Boolean> CEST_IS_VALID = Cest::isValid;
+  static final Function<String, Optional<Cest.CestInfo>> CEST_GET = Cest::get;
 }
