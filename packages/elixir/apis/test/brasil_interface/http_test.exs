@@ -5,6 +5,7 @@ defmodule BrasilInterface.Apis.HttpTest do
   alias BrasilInterface.Apis.Http
 
   @default "https://api.example.test/"
+  @limit 10 * 1024 * 1024
 
   test "numbers_as_text keeps each number as its text, and leaves a string alone" do
     assert Http.json(~s({"v": 0.0000001, "w": "1e-3"}), true) == %{
@@ -241,4 +242,189 @@ defmodule BrasilInterface.Apis.HttpTest do
     :ok = :gen_tcp.close(conn)
     unavailable_accept(socket, parent)
   end
+
+  test "a Retry-After time that is not a time is no value, and does not crash (C-NET-3)" do
+    assert Http.retry_after("Sun, 06 Nov 1994 ::::::::" <> " GMT") == nil
+    assert Http.retry_after("Sun, 06 Nov 1994 1:2:3:4:" <> " GMT") == nil
+    assert Http.retry_after("Sun Nov  6 ::::::::" <> " 1994") == nil
+  end
+
+  test "Retry-After in seconds is capped at 2147483647, and a date beyond it has no value (DEC-343)" do
+    assert Http.retry_after("2147483647") == 2_147_483_647
+    assert Http.retry_after("2147483648") == nil
+    assert Http.retry_after("99999999999999999999") == nil
+    assert Http.retry_after("Fri, 31 Dec 9999 23:59:59 GMT") == nil
+  end
+
+  test "a 2xx body over 10 MiB is upstream, with no retry (DEC-340)" do
+    body = String.duplicate("a", @limit + 1)
+    {result, targets} = get_from(fn _target -> response("200 OK", body) end)
+
+    assert kind(result) == :upstream
+    assert length(targets) == 1
+  end
+
+  test "a 2xx body of exactly 10 MiB is read (DEC-340)" do
+    body = String.duplicate("a", @limit)
+    {result, _targets} = get_from(fn _target -> response("200 OK", body) end)
+
+    assert size_of(result) == @limit
+  end
+
+  test "a 404 body over 10 MiB is upstream, not not_found, and is not retried (DEC-340)" do
+    body = String.duplicate("a", @limit + 1)
+    {result, targets} = get_from(fn _target -> response("404 Not Found", body) end)
+
+    assert kind(result) == :upstream
+    assert length(targets) == 1
+  end
+
+  test "a 2xx body that is not valid UTF-8 is upstream, with no retry (DEC-341)" do
+    {result, targets} = get_from(fn _target -> response("200 OK", <<0xFF, 0xFE>>) end)
+
+    assert kind(result) == :upstream
+    assert length(targets) == 1
+  end
+
+  test "a 404 body that is not valid UTF-8 is upstream (DEC-341)" do
+    {result, targets} = get_from(fn _target -> response("404 Not Found", <<0xFF>>) end)
+
+    assert kind(result) == :upstream
+    assert length(targets) == 1
+  end
+
+  test "a refused URL char is percent-encoded in the request target (DEC-348)" do
+    {result, targets} = get_from(fn _target -> response("200 OK", "") end, "/a{b|c%zz")
+
+    assert {:ok, _reply} = result
+    assert targets == ["/a%7Bb%7Cc%25zz/x"]
+  end
+
+  test "the scheme is ASCII letters in any case, with no Unicode case folding (DEC-349)" do
+    assert {:ok, _client} = Http.client("ibge.listStates", "HtTpS://api.example.test", [])
+
+    assert {:error, %Error{kind: :invalid_argument}} =
+             Http.client("ibge.listStates", "htt\u017Fs://api.example.test", [])
+  end
+
+  test "a host with an underscore and an IPv6 literal in brackets are accepted (DEC-350)" do
+    assert {:ok, _client} = Http.client("ibge.listStates", "http://my_host.test:8080", [])
+    assert {:ok, _client} = Http.client("ibge.listStates", "https://[::1]:8443/api", [])
+  end
+
+  test "the request keeps the brackets of an IPv6 host, and brackets in the path are percent-encoded (DEC-350, DEC-348)" do
+    assert Http.wire("http://[::1]:8443/a[b]") == "http://[::1]:8443/a%5Bb%5D"
+  end
+
+  # DEC-347: httpc resends a GET on a kept-alive connection that the server closed without a reply.
+  # Each try is one request, so three tries (the client's own retries) make three requests.
+  test "a kept-alive connection closed silently is not resent by httpc: three tries, three requests (DEC-347)" do
+    parent = self()
+    server = spawn(fn -> keep_alive_server(parent) end)
+    assert_receive {:port, port}, 5_000
+    {:ok, client} = Http.client("ibge.listStates", "http://127.0.0.1:#{port}", timeout: 5_000)
+
+    assert {:ok, _reply} = Http.get(client, "/ok")
+    assert {:error, %Error{kind: :network}} = Http.get(client, "/silent")
+
+    assert Enum.count(targets(), &(&1 == "/silent")) == 3
+    Process.exit(server, :kill)
+  end
+
+  defp response(status_line, body) do
+    "HTTP/1.1 #{status_line}\r\nContent-Length: #{byte_size(body)}\r\nConnection: close\r\n\r\n" <>
+      body
+  end
+
+  # One GET to a fresh server that answers each request with `respond.(target)`. Gives the reply
+  # and the request targets the server saw, so a test can count the tries.
+  defp get_from(respond, suffix \\ "", path \\ "/x") do
+    parent = self()
+    server = spawn(fn -> server(parent, respond) end)
+    assert_receive {:port, port}, 5_000
+
+    {:ok, client} =
+      Http.client("ibge.listStates", "http://127.0.0.1:#{port}#{suffix}", timeout: 20_000)
+
+    result = Http.get(client, path)
+    Process.exit(server, :kill)
+    {result, targets()}
+  end
+
+  defp server(parent, respond) do
+    {:ok, socket} =
+      :gen_tcp.listen(0, [:binary, active: false, reuseaddr: true, ip: {127, 0, 0, 1}])
+
+    {:ok, port} = :inet.port(socket)
+    send(parent, {:port, port})
+    answer_each(socket, parent, respond)
+  end
+
+  defp answer_each(socket, parent, respond) do
+    {:ok, conn} = :gen_tcp.accept(socket)
+    {:ok, request} = :gen_tcp.recv(conn, 0)
+    [_request_line, target] = Regex.run(~r/\AGET (\S+) /, request)
+    send(parent, {:target, target})
+    _sent = :gen_tcp.send(conn, respond.(target))
+    :gen_tcp.close(conn)
+    answer_each(socket, parent, respond)
+  end
+
+  # Accepts each connection in its own process. "/silent" is read and the connection closed with no
+  # reply; any other path gets an empty 200 that keeps the connection open for the next request.
+  defp keep_alive_server(parent) do
+    {:ok, socket} =
+      :gen_tcp.listen(0, [:binary, active: false, reuseaddr: true, ip: {127, 0, 0, 1}])
+
+    {:ok, port} = :inet.port(socket)
+    send(parent, {:port, port})
+    keep_alive_accept(socket, parent)
+  end
+
+  defp keep_alive_accept(socket, parent) do
+    {:ok, conn} = :gen_tcp.accept(socket)
+
+    handler =
+      spawn(fn ->
+        receive do
+          :own -> keep_alive_serve(conn, parent)
+        end
+      end)
+
+    :ok = :gen_tcp.controlling_process(conn, handler)
+    send(handler, :own)
+    keep_alive_accept(socket, parent)
+  end
+
+  defp keep_alive_serve(conn, parent) do
+    case :gen_tcp.recv(conn, 0, 5_000) do
+      {:ok, request} ->
+        [_request_line, target] = Regex.run(~r/\AGET (\S+) /, request)
+        send(parent, {:target, target})
+
+        if target == "/silent" do
+          :gen_tcp.close(conn)
+        else
+          _sent = :gen_tcp.send(conn, "HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n")
+          keep_alive_serve(conn, parent)
+        end
+
+      {:error, _reason} ->
+        :gen_tcp.close(conn)
+    end
+  end
+
+  defp targets do
+    receive do
+      {:target, target} -> [target | targets()]
+    after
+      100 -> []
+    end
+  end
+
+  defp kind({:ok, _reply}), do: :ok
+  defp kind({:error, %Error{kind: kind}}), do: kind
+
+  defp size_of({:ok, %{text: text}}), do: byte_size(text)
+  defp size_of(_result), do: nil
 end

@@ -45,13 +45,25 @@ defmodule BrasilInterface.Apis.ClientsTest do
     end
 
     assert_raise Error, fn -> Ibge.list_states!(nil) end
-    assert {:error, %Error{kind: :invalid_argument}} = Ibge.get_municipality(<<0xFF, 0xFE>>, [])
+    assert {:error, %Error{kind: :invalid_input}} = Ibge.get_municipality(<<0xFF, 0xFE>>, [])
 
     assert {:error, %Error{kind: :invalid_argument}} =
              Ibge.list_municipalities(<<0xFF, 0xFE>>, [])
 
     assert {:error, %Error{kind: :invalid_argument}} =
              BcbSgs.get_series(nil, "2021-01-01", "2021-01-02", [])
+  end
+
+  test "an IBGE code that is not text, not UTF-8 or over 256 code points is invalid_input before any request (DEC-342, DEC-345)" do
+    for value <- [nil, 1_234_567, <<0xFF>>, String.duplicate("1", 255) <> <<0xFF>>] do
+      assert {:error, %Error{kind: :invalid_input, field: "code"}} =
+               Ibge.get_municipality(value, [])
+
+      assert {:error, %Error{kind: :invalid_input, field: "code"}} = Ibge.get_cnae(value, [])
+    end
+
+    assert {:error, %Error{kind: :invalid_input, rule: "C-NORM-8"}} =
+             Ibge.get_cnae(String.duplicate("1", 256) <> <<0xFF>>, [])
   end
 
   test "an unknown function id is :error, in every domain" do

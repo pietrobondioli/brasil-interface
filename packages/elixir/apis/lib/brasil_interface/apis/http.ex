@@ -14,6 +14,10 @@ defmodule BrasilInterface.Apis.Http do
   @longest 2_147_483_647
   @waits [1000, 2000]
   @retry_status [502, 503, 504]
+  # DEC-340: a 2xx or 404 body is read up to this many bytes, and must be UTF-8 (DEC-341).
+  @max_body 10 * 1024 * 1024
+  # DEC-348: chars the transport refuses in a base URL, and a % not starting an escape.
+  @refused ~r/["<>\\^`{|}\[\]]|%(?![0-9A-Fa-f]{2})/
   @declared [:base_url, :timeout, :user_agent]
 
   @typedoc "A client option, shared by every network function (C-NET-5)."
@@ -195,18 +199,25 @@ defmodule BrasilInterface.Apis.Http do
   def retry_after(header) do
     text = Regex.replace(~r/\A[ \t]+|(?<![ \t])[ \t]+\z/, header, "")
 
-    if Regex.match?(~r/\A[0-9]+\z/, text),
-      do: String.to_integer(text),
-      else: RetryAfter.seconds(text)
+    if Regex.match?(~r/\A[0-9]+\z/, text) do
+      text
+      |> String.to_integer()
+      |> RetryAfter.within()
+    else
+      RetryAfter.seconds(text)
+    end
   end
 
   # One request, with no retry. `timeout` is the deadline of the whole request, connect and body
   # included (C-NET-2). A 429 is rate_limited, with the Retry-After it carried.
   defp request(client, path) do
-    url = String.to_charlist(client.base_url <> path)
+    url = String.to_charlist(wire(client.base_url) <> path)
 
+    # httpc resends a GET that a kept-alive connection lost without a reply (DEC-347). A connection
+    # per request stops that, so each try is one request and the client's retries are the only ones.
     headers = [
       {~c"accept", ~c"application/json"},
+      {~c"connection", ~c"close"},
       {~c"user-agent", String.to_charlist(client.user_agent)}
     ]
 
@@ -241,8 +252,18 @@ defmodule BrasilInterface.Apis.Http do
      )}
   end
 
-  defp reply({:ok, {{_version, status, _reason}, _headers, body}}, _client),
-    do: {:ok, %{status: status, text: body}}
+  # DEC-340, DEC-341: a 2xx or 404 body is read, up to 10 MiB and as UTF-8. Another status is not read.
+  defp reply({:ok, {{_version, status, _reason}, _headers, body}}, client)
+       when status in 200..299 or status == 404 do
+    cond do
+      byte_size(body) > @max_body -> {:error, broken(client, "reply body is over 10 MiB")}
+      not String.valid?(body) -> {:error, broken(client, "reply body is not UTF-8")}
+      true -> {:ok, %{status: status, text: body}}
+    end
+  end
+
+  defp reply({:ok, {{_version, status, _reason}, _headers, _body}}, _client),
+    do: {:ok, %{status: status, text: ""}}
 
   defp reply({:error, _reason}, client),
     do: {:error, Error.new(:network, client.function, "#{client.function}: network", "C-ERR-2")}
@@ -271,6 +292,23 @@ defmodule BrasilInterface.Apis.Http do
 
   defp upstream(client, status),
     do: Error.new(:upstream, client.function, "#{client.function}: HTTP #{status}", "C-ERR-2")
+
+  defp broken(client, message),
+    do: Error.new(:upstream, client.function, "#{client.function}: #{message}", "C-ERR-2")
+
+  # DEC-348: a char the transport refuses is percent-encoded, in the base URL as it is sent. The brackets of an
+  # IPv6 literal in the host stay (DEC-350); httpc refuses brackets anywhere else.
+  @doc false
+  @spec wire(String.t()) :: String.t()
+  def wire(url) do
+    [_all, scheme, host, rest] = Regex.run(~r{\A([^:/]+://)(\[[^\]]*\]|[^/]*)(.*)\z}s, url)
+    scheme <> host_text(host) <> encode(rest)
+  end
+
+  defp host_text("[" <> _rest = literal), do: literal
+  defp host_text(host), do: encode(host)
+
+  defp encode(text), do: Regex.replace(@refused, text, &:uri_string.quote/1)
 
   defp bad(function, field, rule, message),
     do: {:error, Error.bad_argument(function, field, rule, "#{function}: #{message}")}
