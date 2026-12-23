@@ -17,6 +17,7 @@ internal static class CnpjRegistry
         {
             ["cnpj.format"] = [],
             ["cnpj.generate"] = ["formatted"],
+            ["cnpj.getInfo"] = [],
             ["cnpj.isValid"] = [],
             ["cnpj.parse"] = [],
         };
@@ -28,5 +29,6 @@ internal static class CnpjRegistry
             ["cnpj.format"] = r => Cnpj.Format(Args.Str(r, 0)),
             ["cnpj.parse"] = r => Cnpj.Parse(Args.Str(r, 0)),
             ["cnpj.generate"] = r => Cnpj.Generate(new Cnpj.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
+            ["cnpj.getInfo"] = r => Cnpj.GetInfo(Args.Str(r, 0)),
         };
 }

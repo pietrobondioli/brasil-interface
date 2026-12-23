@@ -7,6 +7,7 @@ import (
 	"crypto/rand"
 	"fmt"
 
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
@@ -28,11 +29,50 @@ func WithFormatted(on bool) GenerateOption {
 	return func(o *generateOptions) { o.formatted = on }
 }
 
+// Info is the result of GetInfo. Every field is text, leading zeros kept (legalProcess.R11).
+type Info struct {
+	Sequence    string `json:"sequence"`
+	CheckDigits string `json:"checkDigits"`
+	Year        string `json:"year"`
+	Branch      string `json:"branch"`
+	Court       string `json:"court"`
+	Unit        string `json:"unit"`
+}
+
 // IsValid reports whether v is a CNJ process number with correct check digits (legalProcess.R1 to R6). It never
 // fails because of the value; a bad value gives false.
 func IsValid(v string) bool {
 	s, ok := norm.Canonical(v, shape)
 	return ok && valid(s)
+}
+
+// Parse returns the 20-digit canonical form. It checks the shape only, not the check digits (legalProcess.R10).
+// It returns invalid_input for a value of the wrong shape.
+func Parse(v string) (string, error) {
+	return norm.Require("legalProcess.parse", v, shape)
+}
+
+// GetInfo splits a valid number into its parts (legalProcess.R11). The shape is checked first: invalid_input
+// (legalProcess.R1). A mod 97 that is not 1 is invalid_check_digit (legalProcess.R4). It looks up no segment or court.
+func GetInfo(v string) (Info, error) {
+	s, err := norm.Require("legalProcess.getInfo", v, shape)
+	if err != nil {
+		return Info{}, err
+	}
+	if !valid(s) {
+		return Info{}, norm.Fail(
+			brasilinterface.KindInvalidCheckDigit, "legalProcess.getInfo", "", "legalProcess.R4",
+			"check digits do not match",
+		)
+	}
+	return Info{
+		Sequence:    s[:7],
+		CheckDigits: s[7:9],
+		Year:        s[9:13],
+		Branch:      s[13:14],
+		Court:       s[14:16],
+		Unit:        s[16:20],
+	}, nil
 }
 
 // Format returns NNNNNNN-DD.AAAA.J.TR.OOOO. It checks the shape only, not the check digits (legalProcess.R8).

@@ -6,6 +6,8 @@ module BrasilInterface
   REGISTRY.merge!({
     "legalProcess.isValid" => [->(args, _opts) { LegalProcess.public_send(:valid?, *args) }, %w[]],
     "legalProcess.format" => [->(args, _opts) { LegalProcess.public_send(:format, *args) }, %w[]],
-    "legalProcess.generate" => [->(_args, opts) { LegalProcess.public_send(:generate, **opts) }, %w[formatted]]
+    "legalProcess.generate" => [->(_args, opts) { LegalProcess.public_send(:generate, **opts) }, %w[formatted]],
+    "legalProcess.parse" => [->(args, _opts) { LegalProcess.public_send(:parse, *args) }, %w[]],
+    "legalProcess.getInfo" => [->(args, _opts) { LegalProcess.public_send(:get_info, *args) }, %w[]]
   })
 end

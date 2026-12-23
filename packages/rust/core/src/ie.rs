@@ -1,7 +1,7 @@
 //! State registration (inscrição estadual), SP only so far (`ie.R1`-`ie.R9`).
 //!
-//! Every function takes the UF. A UF with no written rules gives [`ErrorKind::Unsupported`], whatever
-//! the value.
+//! Every function but `generate` takes the UF. A UF with no written rules gives [`ErrorKind::Unsupported`],
+//! whatever the value.
 //!
 //! ```
 //! use brasil_interface::ie;
@@ -10,14 +10,17 @@
 //! assert_eq!(ie::is_valid("110.042.490.114", "MG").unwrap_err().kind.as_str(), "unsupported");
 //! ```
 
-use crate::check::{digits, weighted};
+use crate::check::{digits, text, weighted};
 use crate::error::{invalid_input, unsupported};
 use crate::norm::{all_digits, canonical, mask};
 use crate::uf;
-use crate::{Error, ErrorKind};
+use crate::{Error, ErrorKind, random};
 
 const SEPARATORS: [char; 4] = ['.', '-', '/', ' '];
 const LENGTHS: [usize; 2] = [12, 13];
+const COMMERCIAL_MASK: &str = "ddd.ddd.ddd.ddd";
+const W1: [u32; 8] = [1, 3, 4, 5, 6, 7, 8, 10];
+const W2: [u32; 11] = [3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2];
 
 /// How strictly the variants are read. For SP both modes give the same answer (`ie.R8`).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -36,12 +39,20 @@ pub struct IsValidOptions {
     pub mode: Mode,
 }
 
+/// The UF check every SP function runs first (`ie.R1`): a code that is not one of the 27 is `invalid_argument`,
+/// one of the other 26 is `unsupported`.
+fn require_sp(function: &'static str, uf: &str) -> Result<(), Error> {
+    // The UF comes before the value (C-SIG-12).
+    if uf::canonical(function, uf)? == "SP" {
+        Ok(())
+    } else {
+        Err(unsupported(function, "ie.R1", "only SP has rules"))
+    }
+}
+
 /// The canonical SP registration: 12 digits, or `P` and 12 digits (`ie.R2`).
 fn normalise(function: &'static str, value: &str, uf: &str) -> Result<String, Error> {
-    // The UF comes before the value (C-SIG-12).
-    if uf::canonical(function, uf)? != "SP" {
-        return Err(unsupported(function, "ie.R1", "only SP has rules"));
-    }
+    require_sp(function, uf)?;
     let s = canonical(function, value, &SEPARATORS, true, &LENGTHS, "ie.R2")?;
     let number = s.strip_prefix('P').unwrap_or(&s);
     if number.len() == 12 && all_digits(number) {
@@ -51,9 +62,14 @@ fn normalise(function: &'static str, value: &str, uf: &str) -> Result<String, Er
     }
 }
 
-/// The last digit of the sum mod 11 equals the digit at `target` (`ie.R3`-`ie.R5`).
+/// The check digit of the weighted sum: mod 11, then mod 10, so remainder 10 gives 0 (`ie.R3`-`ie.R5`).
+fn digit(d: &[u32], weights: &[u32]) -> u32 {
+    weighted(d, weights) % 11 % 10
+}
+
+/// The digit at `target` is the check digit of the digits before it.
 fn digit_ok(d: &[u32], weights: &[u32], target: usize) -> bool {
-    d.get(target) == Some(&(weighted(d, weights) % 11 % 10))
+    d.get(target) == Some(&digit(d, weights))
 }
 
 /// Whether `value` is a state registration of `uf` with valid check digits (`ie.R2`-`ie.R5`).
@@ -81,9 +97,9 @@ pub fn is_valid_with(value: &str, uf: &str, options: IsValidOptions) -> Result<b
     };
     // `digits` drops the `P`, so both forms have their first check digit at position 9.
     let d = digits(&s);
-    let first = digit_ok(&d, &[1, 3, 4, 5, 6, 7, 8, 10], 8);
+    let first = digit_ok(&d, &W1, 8);
     let rural = s.starts_with('P');
-    Ok(first && (rural || digit_ok(&d, &[3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2], 11)))
+    Ok(first && (rural || digit_ok(&d, &W2, 11)))
 }
 
 /// The display form: `110.042.490.114` or `P-01100424.3/002`. Checks the shape only (`ie.R7`).
@@ -97,7 +113,7 @@ pub fn format(value: &str, uf: &str) -> Result<String, Error> {
     let pattern = if s.starts_with('P') {
         "d-dddddddd.d/ddd"
     } else {
-        "ddd.ddd.ddd.ddd"
+        COMMERCIAL_MASK
     };
     Ok(mask(pattern, &s))
 }
@@ -111,9 +127,61 @@ pub fn parse(value: &str, uf: &str) -> Result<String, Error> {
     normalise("ie.parse", value, uf)
 }
 
+/// Options for [`generate_with`]. The default draws a supported UF and gives 12 digits.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct GenerateOptions {
+    /// The UF to generate for (`ie.R10`). `None` draws a supported UF (SP today).
+    pub uf: Option<String>,
+    /// Return the masked form `ddd.ddd.ddd.ddd`.
+    pub formatted: bool,
+}
+
+/// A random SP registration, commercial form (`ie.R10`). Test data only: it can belong to a real company.
+///
+/// # Errors
+///
+/// As [`generate_with`].
+pub fn generate() -> Result<String, Error> {
+    generate_with(GenerateOptions::default())
+}
+
+/// [`generate`] with options. The UF, when given, is checked first.
+///
+/// # Errors
+///
+/// [`ErrorKind::InvalidArgument`] for a `uf` that is not one of the 27 codes; [`ErrorKind::Unsupported`] for one
+/// of the other 26.
+pub fn generate_with(options: GenerateOptions) -> Result<String, Error> {
+    let GenerateOptions { uf, formatted } = options;
+    if let Some(uf) = uf {
+        require_sp("ie.generate", &uf)?;
+    }
+    let mut d = random::digits(8);
+    let dv1 = digit(&d, &W1);
+    d.push(dv1);
+    d.extend(random::digits(2));
+    let dv2 = digit(&d, &W2);
+    d.push(dv2);
+    let s = text(&d);
+    Ok(if formatted {
+        mask(COMMERCIAL_MASK, &s)
+    } else {
+        s
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::error::invalid_argument;
+    use std::collections::HashSet;
+
+    fn with_uf(code: &str) -> GenerateOptions {
+        GenerateOptions {
+            uf: Some(code.to_string()),
+            ..GenerateOptions::default()
+        }
+    }
 
     #[test]
     fn both_modes_accept_both_forms() {
@@ -121,6 +189,85 @@ mod tests {
             for v in ["110.042.490.114", "p-01100424.3/002"] {
                 assert_eq!(is_valid_with(v, "SP", IsValidOptions { mode }), Ok(true));
             }
+        }
+    }
+
+    #[test]
+    fn generate_sp_is_valid_for_many_draws() {
+        for _ in 0..2000 {
+            let v = generate_with(with_uf("SP")).unwrap();
+            assert_eq!(v.len(), 12);
+            assert_eq!(is_valid(&v, "SP"), Ok(true), "{v}");
+        }
+    }
+
+    #[test]
+    fn generate_without_uf_draws_a_supported_uf() {
+        for _ in 0..200 {
+            let v = generate().unwrap();
+            assert_eq!(is_valid(&v, "SP"), Ok(true), "{v}");
+        }
+    }
+
+    #[test]
+    fn generate_varies_across_draws() {
+        let seen: HashSet<String> = (0..2000)
+            .map(|_| generate_with(with_uf("SP")).unwrap())
+            .collect();
+        assert!(seen.len() > 1990);
+    }
+
+    #[test]
+    fn generate_formatted_takes_the_display_mask() {
+        for _ in 0..2000 {
+            let v = generate_with(GenerateOptions {
+                uf: Some("sp ".to_string()),
+                formatted: true,
+            })
+            .unwrap();
+            assert_eq!(v.len(), 15);
+            for (i, b) in v.bytes().enumerate() {
+                let want_dot = matches!(i, 3 | 7 | 11);
+                assert!(
+                    if want_dot {
+                        b == b'.'
+                    } else {
+                        b.is_ascii_digit()
+                    },
+                    "{v}"
+                );
+            }
+            assert_eq!(is_valid(&v, "SP"), Ok(true), "{v}");
+        }
+    }
+
+    #[test]
+    fn generate_is_unsupported_for_each_uf_on_hold() {
+        for code in [
+            "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA",
+            "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SE", "TO",
+        ] {
+            assert_eq!(
+                generate_with(with_uf(code)),
+                Err(unsupported("ie.generate", "ie.R1", "only SP has rules")),
+                "{code}"
+            );
+        }
+    }
+
+    #[test]
+    fn generate_rejects_a_code_outside_the_27() {
+        for code in ["XX", "SPX", "", "S P"] {
+            assert_eq!(
+                generate_with(with_uf(code)),
+                Err(invalid_argument(
+                    "ie.generate",
+                    "uf",
+                    "C-NORM-9",
+                    "uf is not one of the 27 codes"
+                )),
+                "{code}"
+            );
         }
     }
 

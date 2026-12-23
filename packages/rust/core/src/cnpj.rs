@@ -10,7 +10,7 @@
 //! ```
 
 use crate::check::{mod11_complement, text, weighted};
-use crate::error::invalid_input;
+use crate::error::{bad_check_digit, invalid_input};
 use crate::norm::{canonical as normalise, mask};
 use crate::{Error, random};
 
@@ -23,6 +23,17 @@ const MASK: &str = "dd.ddd.ddd/dddd-dd";
 pub struct GenerateOptions {
     /// Return the masked form `dd.ddd.ddd/dddd-dd`.
     pub formatted: bool,
+}
+
+/// Result of [`get_info`] (`cnpj.R12`). Root and branch may hold letters.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CnpjInfo {
+    /// Positions 1-8.
+    pub root: String,
+    /// Positions 9-12.
+    pub branch: String,
+    /// Positions 13-14: the two check digits.
+    pub check_digits: String,
 }
 
 /// Character value used by the weighted sums (`cnpj.R4`).
@@ -51,9 +62,19 @@ fn check_digits(v: &[u32]) -> [u32; 2] {
     [dv1, dv2]
 }
 
-fn holds(v: &[u32]) -> bool {
-    let [dv1, dv2] = check_digits(v);
-    matches!(v, [.., a, b] if *a == dv1 && *b == dv2)
+/// The rule of the first wrong check digit: `cnpj.R5` for DV1, `cnpj.R6` for DV2, `None` when both hold.
+/// `s` is a canonical 14-character CNPJ.
+fn wrong_digit_rule(s: &str) -> Option<&'static str> {
+    let (root, given) = s.split_at(12);
+    let [dv1, dv2] = check_digits(&values(root));
+    let given = values(given);
+    if given.first() != Some(&dv1) {
+        Some("cnpj.R5")
+    } else if given.get(1) != Some(&dv2) {
+        Some("cnpj.R6")
+    } else {
+        None
+    }
 }
 
 fn values(s: &str) -> Vec<u32> {
@@ -65,7 +86,7 @@ fn values(s: &str) -> Vec<u32> {
 /// Never fails: any bad value gives `false`.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    canonical("cnpj.isValid", value).is_ok_and(|s| holds(&values(&s)))
+    canonical("cnpj.isValid", value).is_ok_and(|s| wrong_digit_rule(&s).is_none())
 }
 
 /// Mask a CNPJ (`cnpj.R9`). Checks the shape only.
@@ -84,6 +105,25 @@ pub fn format(value: &str) -> Result<String, Error> {
 /// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not 14 characters after normalisation.
 pub fn parse(value: &str) -> Result<String, Error> {
     canonical("cnpj.parse", value)
+}
+
+/// Root, branch and check digits of a valid CNPJ (`cnpj.R12`).
+///
+/// # Errors
+///
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) (`cnpj.R1`) for a bad shape, checked first;
+/// [`ErrorKind::InvalidCheckDigit`](crate::ErrorKind::InvalidCheckDigit) with `cnpj.R5` or `cnpj.R6` when a check
+/// digit is wrong.
+pub fn get_info(value: &str) -> Result<CnpjInfo, Error> {
+    let s = canonical("cnpj.getInfo", value)?;
+    if let Some(rule) = wrong_digit_rule(&s) {
+        return Err(bad_check_digit("cnpj.getInfo", rule));
+    }
+    Ok(CnpjInfo {
+        root: s[..8].to_owned(),
+        branch: s[8..12].to_owned(),
+        check_digits: s[12..].to_owned(),
+    })
 }
 
 /// A random valid CNPJ in canonical form. Test data only (`cnpj.R11`).
@@ -145,6 +185,42 @@ mod tests {
             let masked = generate_with(GenerateOptions { formatted: true });
             assert!(is_valid(&masked));
             assert_eq!(masked.len(), 18);
+        }
+    }
+
+    #[test]
+    fn get_info_splits_root_branch_and_check_digits() {
+        assert_eq!(
+            get_info("12.ABC.345/01DE-35"),
+            Ok(CnpjInfo {
+                root: "12ABC345".into(),
+                branch: "01DE".into(),
+                check_digits: "35".into(),
+            })
+        );
+        assert_eq!(get_info("11222333000181").unwrap().branch, "0001");
+    }
+
+    #[test]
+    fn get_info_names_the_wrong_check_digit() {
+        assert_eq!(
+            get_info("12ABC34501DE25"),
+            Err(bad_check_digit("cnpj.getInfo", "cnpj.R5"))
+        );
+        assert_eq!(
+            get_info("12ABC34501DE36"),
+            Err(bad_check_digit("cnpj.getInfo", "cnpj.R6"))
+        );
+    }
+
+    #[test]
+    fn get_info_checks_the_shape_first() {
+        for v in ["12ABC34501DE3", "", "12ABC34501DE35X", "12ABC34501DE3A"] {
+            assert_eq!(
+                get_info(v),
+                Err(invalid_input("cnpj.getInfo", "cnpj.R1")),
+                "{v}"
+            );
         }
     }
 }

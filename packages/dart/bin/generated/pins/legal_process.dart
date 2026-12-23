@@ -7,3 +7,9 @@ typedef PinLegalProcessFormat = String Function(String value);
 const PinLegalProcessFormat pinLegalProcessFormat = legal_process.format;
 typedef PinLegalProcessGenerate = String Function({bool formatted});
 const PinLegalProcessGenerate pinLegalProcessGenerate = legal_process.generate;
+typedef PinLegalProcessParse = String Function(String value);
+const PinLegalProcessParse pinLegalProcessParse = legal_process.parse;
+typedef PinLegalProcessGetInfo = legal_process.LegalProcessInfo Function(
+  String value,
+);
+const PinLegalProcessGetInfo pinLegalProcessGetInfo = legal_process.getInfo;

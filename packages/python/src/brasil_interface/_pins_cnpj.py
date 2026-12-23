@@ -49,3 +49,14 @@ class PinCnpjGenerate(Protocol):
 
 
 pin_cnpj_generate: PinCnpjGenerate = cnpj.generate
+
+
+class PinCnpjGetInfo(Protocol):
+    """Signature of cnpj.getInfo. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> cnpj.CnpjInfo:
+        """Call the function."""
+        ...
+
+
+pin_cnpj_get_info: PinCnpjGetInfo = cnpj.get_info

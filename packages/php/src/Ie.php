@@ -65,6 +65,25 @@ final class Ie
         return Normalise::canonicalOrThrow('ie.parse', $value, self::SEPARATORS, self::PATTERN, 'ie.R2', upper: true);
     }
 
+    /**
+     * A valid SP state registration, commercial form (ie.R10). Test data only: it can belong to a real company.
+     * Without `uf`, draws a supported UF (SP today).
+     *
+     * @throws BrasilInterfaceException invalid_argument when `uf` is not one of the 27 codes
+     * @throws BrasilInterfaceException unsupported when `uf` is not SP
+     */
+    public static function generate(?string $uf = null, bool $formatted = false): string
+    {
+        if ($uf !== null) {
+            self::requireSupported('ie.generate', $uf);
+        }
+        $head = Digits::random(8, Digits::DIGITS);
+        $s = $head . self::digit($head, self::W1) . Digits::random(2, Digits::DIGITS);
+        $full = $s . self::digit($s, self::W2);
+
+        return $formatted ? Digits::mask(self::COMMERCIAL_MASK, $full) : $full;
+    }
+
     /** Only SP has rules (ie.R1). The UF is checked before the value is read (C-SIG-1, C-SIG-12). */
     private static function requireSupported(string $fn, string $uf): void
     {

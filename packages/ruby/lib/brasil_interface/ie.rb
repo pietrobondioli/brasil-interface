@@ -32,6 +32,18 @@ module BrasilInterface
       Normalise.canonical!("ie.parse", value, SHAPE)
     end
 
+    # Return a random valid SP registration, commercial form (R10). Test data only. Without `uf`, draws a supported UF
+    # (today SP). Checks `formatted` first, then the UF: invalid_argument for a code that is not one of the 27,
+    # unsupported for one other than SP.
+    def generate(uf: nil, formatted: false)
+      Options.check_bool("ie.generate", "formatted", formatted)
+      require_supported("ie.generate", uf) unless uf.nil?
+      head = Digits.random_chars(8, Digits::DIGITS)
+      s = "#{head}#{digit(head, W1)}#{Digits.random_chars(2, Digits::DIGITS)}"
+      full = "#{s}#{digit(s, W2)}"
+      formatted ? Digits.mask(COMMERCIAL_MASK, full) : full
+    end
+
     # The UF is one whose rules are written: SP (R1). Runs before the value is read (C-SIG-1).
     def require_supported(fn, uf)
       raise Error.new(:unsupported, fn, "ie.R1", "#{fn}: only SP has rules") unless Normalise.uf(fn, uf) == "SP"

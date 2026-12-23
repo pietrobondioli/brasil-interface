@@ -26,4 +26,8 @@ ENTRIES: Final[
         lambda _a, o: cnpj.generate(**o),
         ("formatted",),
     ),
+    "cnpj.getInfo": (
+        lambda a, _o: cnpj.get_info(a[0]),
+        (),
+    ),
 }

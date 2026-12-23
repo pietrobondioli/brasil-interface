@@ -76,4 +76,49 @@ class LegalProcessTest {
     Function<LegalProcess.GenerateOptions, String> generate = LegalProcess::generate;
     assertTrue(PLAIN.matcher(generate.apply(null)).matches());
   }
+
+  @Test
+  void parseReturnsTheCanonicalDigitsWithoutCheckingThem() {
+    assertEquals("01223866920251000000", LegalProcess.parse("0122386-69.2025.1.00.0000"));
+    assertEquals("01223860020251000000", LegalProcess.parse("0122386-00.2025.1.00.0000"));
+    assertEquals("00001003420089210000", LegalProcess.parse("0000100-34.2008.9.21.0000"));
+  }
+
+  @Test
+  void parseChecksTheShapeNamingR1() {
+    BrasilInterfaceException e =
+        assertThrows(
+            BrasilInterfaceException.class, () -> LegalProcess.parse("0122386-69.2025.1.00.000"));
+    assertEquals(ErrorKind.INVALID_INPUT, e.getKind());
+    assertEquals("legalProcess.parse", e.getFunction());
+    assertEquals("legalProcess.R1", e.getRule());
+  }
+
+  @Test
+  void getInfoSplitsTheNumberKeepingLeadingZeros() {
+    assertEquals(
+        new LegalProcess.LegalProcessInfo("0122386", "69", "2025", "1", "00", "0000"),
+        LegalProcess.getInfo("0122386-69.2025.1.00.0000"));
+    assertEquals("0000100", LegalProcess.getInfo("0000100-34.2008.9.21.0000").sequence());
+  }
+
+  @Test
+  void getInfoNamesR4WhenModNinetySevenFails() {
+    BrasilInterfaceException e =
+        assertThrows(
+            BrasilInterfaceException.class,
+            () -> LegalProcess.getInfo("0122386-00.2025.1.00.0000"));
+    assertEquals(ErrorKind.INVALID_CHECK_DIGIT, e.getKind());
+    assertEquals("legalProcess.getInfo", e.getFunction());
+    assertEquals("legalProcess.R4", e.getRule());
+  }
+
+  @Test
+  void getInfoChecksTheShapeBeforeTheCheckDigits() {
+    BrasilInterfaceException e =
+        assertThrows(
+            BrasilInterfaceException.class, () -> LegalProcess.getInfo("0122386-00.2025.1.00.000"));
+    assertEquals(ErrorKind.INVALID_INPUT, e.getKind());
+    assertEquals("legalProcess.R1", e.getRule());
+  }
 }

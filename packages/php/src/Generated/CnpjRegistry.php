@@ -18,6 +18,7 @@ final class CnpjRegistry
             'cnpj.format' => static fn(array $args, array $options): mixed => Cnpj::format(\BrasilInterface\Generated\Readers::argText('cnpj.format', 'value', $args[0])),
             'cnpj.parse' => static fn(array $args, array $options): mixed => Cnpj::parse(\BrasilInterface\Generated\Readers::argText('cnpj.parse', 'value', $args[0])),
             'cnpj.generate' => static fn(array $args, array $options): mixed => Cnpj::generate(formatted: \BrasilInterface\Generated\Readers::flag('cnpj.generate', $options, 'formatted', false)),
+            'cnpj.getInfo' => static fn(array $args, array $options): mixed => Cnpj::getInfo(\BrasilInterface\Generated\Readers::argText('cnpj.getInfo', 'value', $args[0])),
         ];
     }
 
@@ -27,6 +28,7 @@ final class CnpjRegistry
         return [
             'cnpj.format' => [],
             'cnpj.generate' => ['formatted'],
+            'cnpj.getInfo' => [],
             'cnpj.isValid' => [],
             'cnpj.parse' => [],
         ];

@@ -10,3 +10,5 @@ export const pinCnpjParse: PinCnpjParse = cnpj.parse;
 type PinCnpjGenerate = (options?: cnpj.GenerateOptions) => string;
 export const pinCnpjGenerate: PinCnpjGenerate = cnpj.generate;
 export const optsCnpjGenerate: cnpj.GenerateOptions = { formatted: false };
+type PinCnpjGetInfo = (value: string) => cnpj.CnpjInfo;
+export const pinCnpjGetInfo: PinCnpjGetInfo = cnpj.getInfo;

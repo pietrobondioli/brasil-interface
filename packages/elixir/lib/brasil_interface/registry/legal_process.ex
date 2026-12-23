@@ -21,5 +21,15 @@ defmodule BrasilInterface.Registry.LegalProcess do
     {:ok, {call, [formatted: :boolean]}}
   end
 
+  def fetch("legalProcess.parse") do
+    call = fn [value], _o -> LegalProcess.parse(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("legalProcess.getInfo") do
+    call = fn [value], _o -> LegalProcess.get_info(value) end
+    {:ok, {call, []}}
+  end
+
   def fetch(_id), do: :error
 end

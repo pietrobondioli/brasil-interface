@@ -22,4 +22,12 @@ ENTRIES: Final[
         lambda _a, o: legal_process.generate(**o),
         ("formatted",),
     ),
+    "legalProcess.parse": (
+        lambda a, _o: legal_process.parse(a[0]),
+        (),
+    ),
+    "legalProcess.getInfo": (
+        lambda a, _o: legal_process.get_info(a[0]),
+        (),
+    ),
 }

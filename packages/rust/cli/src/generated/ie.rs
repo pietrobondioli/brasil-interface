@@ -53,6 +53,40 @@ pub const COMMANDS: &[CommandSpec] = &[
         mcp_tool: "parse",
         options: &[],
     },
+    CommandSpec {
+        id: "ie.generate",
+        domain: "ie",
+        op: "generate",
+        cli_domain: "ie",
+        cli_op: "generate",
+        params: &[],
+        summary: "Generates a valid state registration, commercial form. Without `uf`, draws a supported UF (only SP today). Test data only.",
+        help: "Generates a valid state registration, commercial form. Without `uf`, draws a supported UF (only SP today). Test data only.\n\nProvenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.",
+        mcp_tool: "generate",
+        options: &[
+            OptionSpec {
+                cli: "uf",
+                json: "uf",
+                kind: Kind::Text,
+                choices: &[],
+                default: "",
+            },
+            OptionSpec {
+                cli: "formatted",
+                json: "formatted",
+                kind: Kind::Flag,
+                choices: &[],
+                default: "false",
+            },
+            OptionSpec {
+                cli: "no-formatted",
+                json: "formatted",
+                kind: Kind::Unset,
+                choices: &[],
+                default: "false",
+            },
+        ],
+    },
 ];
 
 pub const MCP_MEMBERS: &[McpMember] = &[
@@ -77,6 +111,13 @@ pub const MCP_MEMBERS: &[McpMember] = &[
         output: "{\"type\":\"string\"}",
         object: false,
     },
+    McpMember {
+        tool: "generate",
+        line: "- ie.generate(): Generates a valid state registration, commercial form. Without `uf`, draws a supported UF (only SP today). Test data only. Provenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"ie\"},\"op\":{\"type\":\"string\",\"const\":\"generate\"},\"args\":{\"type\":\"array\",\"maxItems\":0},\"options\":{\"type\":\"object\",\"properties\":{\"uf\":{\"type\":\"string\"},\"formatted\":{\"type\":\"boolean\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"string\"}",
+        object: false,
+    },
 ];
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
@@ -84,6 +125,7 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
         "isValid" => call_ie_is_valid(request),
         "format" => call_ie_format(request),
         "parse" => call_ie_parse(request),
+        "generate" => call_ie_generate(request),
         _ => Err(request.unknown()),
     }
 }
@@ -112,5 +154,13 @@ fn call_ie_parse(request: &Request) -> Result<Value, Failure> {
     let value = request.text(0)?;
     let uf = request.text(1)?;
     let result = ie::parse(value, uf)?;
+    Ok(Value::from(result))
+}
+
+fn call_ie_generate(request: &Request) -> Result<Value, Failure> {
+    let uf = request.option_text("uf")?;
+    let formatted = request.flag("formatted")?;
+    let options = ie::GenerateOptions { uf, formatted };
+    let result = ie::generate_with(options)?;
     Ok(Value::from(result))
 }
