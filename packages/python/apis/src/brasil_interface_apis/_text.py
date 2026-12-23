@@ -67,13 +67,14 @@ def trim(value: object) -> str:
     return value.strip(WHITE_SPACE) if isinstance(value, str) else ""
 
 
-def check_utf8(fn: str, field: str, value: object) -> None:
-    """Raise invalid_input for a lone surrogate, which is not valid UTF-8 (C-NORM-1)."""
-    if isinstance(value, str):
-        try:
-            value.encode("utf-8")
-        except UnicodeEncodeError:
-            raise bad_input(fn, field, "C-NORM-1", f"{field} is not valid text") from None
+def check_text(fn: str, field: str, value: object) -> None:
+    """Raise invalid_input for a non-string identifier or a lone surrogate (C-NORM-1)."""
+    if not isinstance(value, str):
+        raise bad_input(fn, field, "C-NORM-1", f"{field} must be a string")
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError:
+        raise bad_input(fn, field, "C-NORM-1", f"{field} is not valid text") from None
 
 
 def within_cap(value: object) -> bool:
@@ -92,6 +93,7 @@ def uf_of(fn: str, value: object) -> str:
 
 def code_of(fn: str, value: object) -> str:
     """Return a code of seven ASCII digits, or raise invalid_argument (ibge.R2)."""
+    check_text(fn, "code", value)
     code = trim(value)
     if SEVEN_DIGITS.fullmatch(code) is None:
         raise bad_argument(fn, "code", "ibge.R2", "code is not 7 digits")

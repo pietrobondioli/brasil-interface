@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Final, Literal, cast
 from urllib.parse import quote
 
-from brasil_interface_apis._text import check_utf8, trim, uf_of, within_cap
+from brasil_interface_apis._text import check_text, trim, uf_of, within_cap
 from brasil_interface_apis.errors import bad_argument, bad_input
 from brasil_interface_apis.http import (
     client_of,
@@ -49,6 +49,7 @@ def _cep_of(fn: str, value: object) -> str:
     """Return the CEP without its separators, or raise invalid_input (cep.R9, C-NORM-8)."""
     if not within_cap(value):
         raise bad_input(fn, "cep", "C-NORM-8", "cep is over 256 code points")
+    check_text(fn, "cep", value)
     key = _SEPARATORS.sub("", trim(value))
     if _EIGHT_DIGITS.fullmatch(key) is None:
         raise bad_input(fn, "cep", "cep.R9", "cep is not 8 digits")
@@ -64,7 +65,7 @@ def _digits_of(fn: str, value: str) -> str:
 
 def _term_of(fn: str, field: str, value: object) -> str:
     """Return the trimmed term, or raise invalid_input if it is not text or too short (cep.R13)."""
-    check_utf8(fn, field, value)
+    check_text(fn, field, value)
     term = trim(value)
     if len(term) < _MIN_SEARCH:
         raise bad_input(fn, field, "cep.R13", f"{field} has fewer than 3 characters")

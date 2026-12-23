@@ -19,11 +19,18 @@ from brasil_interface_apis.http import Client, client_of, get, get_json
 from tests.support import Answer, Serve
 
 SKEW: Final = 2  # seconds of clock drift the date test allows
+BODY_LIMIT: Final = 10_485_760  # 10 MiB: a 2xx body over this is upstream (DEC-340)
 WAIT: Final = 30  # the Retry-After seconds the 429 test sends
 MAX_SECONDS: Final = 3  # a slow reply, with 3 tries at 0.2 s each, must give up well before this
 TRICKLE_BYTES: Final = 30  # the body of the trickle test, one byte at a time
 TRICKLE_GAP: Final = 0.1  # seconds between bytes: under the socket timeout, so the deadline cuts
 TRICKLE_LIMIT: Final = 0.9  # the timeout is 0.5 s; a deadline floored at 1 s would miss this
+TLS_TRICKLES: Final = (
+    50  # bytes of a TLS handshake that trickles in, one every TRICKLE_GAP: 5 s in all
+)
+TLS_LIMIT: Final = (
+    2.5  # the timeout is 1 s; a handshake left to run would take the 5 s of the trickle
+)
 
 
 @pytest.fixture
@@ -127,6 +134,14 @@ def test_each_http_date_form_in_the_past_gives_zero(form: int) -> None:
         ("Sun Nov 6 08:49:37 1994", None),  # asctime pads the day to two places
         ("Wed, 21 Out 2015 07:28:00 GMT", None),  # Portuguese month: not the English form
         ("Sun, 06 Nov 1994 08:49:37", None),  # the GMT is required
+        ("2147483647", 2147483647),  # the largest count DEC-343 allows
+        ("2147483648", None),  # one more second than the cap: no wait
+        ("4294967296", None),
+        ("Sun, 06 Nov 9999 08:49:37 GMT", None),  # a date past the cap gives no wait
+        ("Sun, 29 Feb 2027 08:49:37 GMT", None),  # 2027 is a common year
+        ("Sun, 29 Feb 2000 08:49:37 GMT", 0),  # 2000 is a leap year: a past date
+        ("Sun, 06 Nov 1994 08:49:60 GMT", None),  # a leap second is refused (DEC-344)
+        ("Sun, 06 Nov 1994 08:60:00 GMT", None),
     ],
 )
 def test_retry_after_forms_and_their_limits(header: str, expected: int | None) -> None:
@@ -179,10 +194,47 @@ def test_each_request_asks_for_json(serve: Serve) -> None:
     assert recorder.accepts == ["application/json"]
 
 
-def test_a_body_that_is_not_utf8_is_read_with_replacement_characters(serve: Serve) -> None:
-    """A reply body is decoded as UTF-8 with replacements, never a network failure."""
-    base, _ = serve([Answer(200, b'["\xff"]')])
-    assert get(client(base), "/x").text == '["\ufffd"]'
+@pytest.mark.usefixtures("no_waits")
+def test_a_body_that_is_not_utf8_raises_upstream_without_retry(serve: Serve) -> None:
+    """DEC-341: a 2xx body that is not valid UTF-8 is upstream, sent once, never replaced."""
+    base, recorder = serve([Answer(200, b'["\xff"]')])
+    assert failure(lambda: get(client(base), "/x")).kind is ApiErrorKind.UPSTREAM
+    assert len(recorder.requests) == 1
+
+
+@pytest.mark.usefixtures("no_waits")
+def test_a_body_over_10_mib_raises_upstream_without_retry(serve: Serve) -> None:
+    """DEC-340: a 2xx or 404 body over 10 MiB is upstream, sent once."""
+    big = b"[" + b" " * BODY_LIMIT + b"]"
+    base, recorder = serve([Answer(200, big)])
+    assert failure(lambda: get(client(base), "/x")).kind is ApiErrorKind.UPSTREAM
+    assert len(recorder.requests) == 1
+    base, _ = serve([Answer(404, big)])
+    assert failure(lambda: get_json(client(base), "/x")).kind is ApiErrorKind.UPSTREAM
+
+
+@pytest.mark.usefixtures("no_waits")
+def test_a_404_body_that_is_not_utf8_raises_upstream(serve: Serve) -> None:
+    """DEC-341: a 404 body is read too, so bytes that are not UTF-8 are upstream."""
+    base, _ = serve([Answer(404, b'{"erro": "\xff"}')])
+    assert failure(lambda: get_json(client(base), "/x")).kind is ApiErrorKind.UPSTREAM
+
+
+@pytest.mark.usefixtures("no_waits")
+def test_a_slow_dns_lookup_counts_against_the_timeout(monkeypatch: pytest.MonkeyPatch) -> None:
+    """DEC-346: the lookup is inside the deadline, so a DNS that never answers times out in time."""
+
+    def slow_lookup(*_args: object, **_kwargs: object) -> list[object]:
+        """Take longer than the timeout, then fail."""
+        threading.Event().wait(1.5)
+        msg = "slow"
+        raise socket.gaierror(msg)
+
+    monkeypatch.setattr(socket, "getaddrinfo", slow_lookup)
+    started = time.monotonic()
+    err = failure(lambda: get(client("http://slow.test", timeout=0.3), "/x"))
+    assert err.kind is ApiErrorKind.TIMEOUT
+    assert time.monotonic() - started < MAX_SECONDS
 
 
 @pytest.mark.parametrize(("years", "ahead"), [(50, True), (51, False)])
@@ -311,6 +363,44 @@ def test_a_body_that_trickles_in_is_cut_off_at_the_timeout(
     assert time.monotonic() - started < TRICKLE_LIMIT
 
 
+def test_a_tls_handshake_that_trickles_in_is_cut_off_at_the_timeout(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """DEC-346: a TLS handshake still running at the deadline is cut short."""
+
+    def trickle(listener: socket.socket) -> None:
+        """Send a byte every TRICKLE_GAP seconds, until the client hangs up."""
+        conn, _ = listener.accept()
+        with conn, contextlib.suppress(OSError):
+            for _ in range(TLS_TRICKLES):
+                time.sleep(TRICKLE_GAP)
+                conn.sendall(b"x")
+
+    class Handshake:
+        """Stands in for TLS: reads until the connection ends, as a slow handshake does."""
+
+        def wrap_socket(self, sock: socket.socket, server_hostname: str) -> socket.socket:
+            """Read until the connection is cut short, then fail the handshake."""
+            while sock.recv(1):
+                pass
+            msg = f"the handshake with {server_hostname} was cut short"
+            raise OSError(msg)
+
+    monkeypatch.setattr(http.ssl, "create_default_context", Handshake)
+    listener = socket.create_server(("127.0.0.1", 0))
+    try:
+        threading.Thread(target=trickle, args=(listener,), daemon=True).start()
+        port: int = listener.getsockname()[1]
+        started = time.monotonic()
+        err = failure(
+            lambda: get(client(f"https://127.0.0.1:{port}", 1), "/x", attempt=len(http.WAITS)),
+        )
+    finally:
+        listener.close()
+    assert err.kind is ApiErrorKind.TIMEOUT
+    assert time.monotonic() - started < TLS_LIMIT
+
+
 def test_a_closed_port_is_a_network_error() -> None:
     """Nothing listening is a network error, after the retries, with its rule."""
     probe = socket.socket()
@@ -376,3 +466,30 @@ def test_a_reply_slower_than_the_timeout_is_a_timeout(serve: Serve) -> None:
     started = time.monotonic()
     assert failure(lambda: get(client(base, timeout=0.2), "/x")).kind is ApiErrorKind.TIMEOUT
     assert time.monotonic() - started < MAX_SECONDS
+
+
+def test_a_base_url_char_is_sent_as_given(serve: Serve) -> None:
+    """DEC-348: every C-NET-2 character of the base URL reaches the service unchanged."""
+    base, recorder = serve([Answer(200, "[]")])
+    odd = '/a{b}|^"<>\\`x'
+    get(client_of("test.fn", base + odd, None, 5, None), "/y")
+    assert recorder.requests == [(odd + "/y", f"brasil-interface/{http.VERSION}")]
+
+
+@pytest.mark.parametrize(
+    "base_url",
+    ["HTTPS://h.example", "http://my_host.example:8080", "http://[::1]:8080"],
+)
+def test_a_scheme_in_any_ascii_case_and_a_host_with_underscore_or_ipv6_are_accepted(
+    base_url: str,
+) -> None:
+    """DEC-349 and DEC-350: the scheme is ASCII in any case; `_` is allowed in a host."""
+    assert client_of("test.fn", base_url, None, 5, None).base_url == base_url
+
+
+@pytest.mark.parametrize("base_url", ["https://\u017f.example", "https://K\u212a.example"])
+def test_a_non_ascii_letter_in_the_url_is_refused(base_url: str) -> None:
+    """DEC-349: U+017F and U+212A never pass as ASCII letters."""
+    assert failure(lambda: client_of("test.fn", base_url, None, 5, None)).kind is (
+        ApiErrorKind.INVALID_ARGUMENT
+    )
