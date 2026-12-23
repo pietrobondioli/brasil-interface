@@ -16,14 +16,22 @@ final class GeneratedBrDate {
   /** The option keys each function declares. The JSON boundary rejects any other (C-OPT-1). */
   static final Map<String, Set<String>> OPTION_KEYS =
       Map.ofEntries(
+          Map.entry("date.addBusinessDays", Set.of("uf")),
           Map.entry("date.convertToWords", Set.of()),
+          Map.entry("date.differenceInBusinessDays", Set.of("uf")),
           Map.entry("date.getHolidays", Set.of("uf")),
-          Map.entry("date.isHoliday", Set.of("uf")));
+          Map.entry("date.isBusinessDay", Set.of("uf")),
+          Map.entry("date.isHoliday", Set.of("uf")),
+          Map.entry("date.subBusinessDays", Set.of("uf")));
 
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "date.isHoliday" -> dateIsHoliday(args, o);
       case "date.getHolidays" -> dateGetHolidays(args, o);
+      case "date.isBusinessDay" -> dateIsBusinessDay(args, o);
+      case "date.addBusinessDays" -> dateAddBusinessDays(args, o);
+      case "date.subBusinessDays" -> dateSubBusinessDays(args, o);
+      case "date.differenceInBusinessDays" -> dateDifferenceInBusinessDays(args, o);
       case "date.convertToWords" -> dateConvertToWords(args);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
@@ -44,6 +52,41 @@ final class GeneratedBrDate {
     var options = b.build();
     var result = BrDate.getHolidays(year, options);
     return result.stream().map(GeneratedBrDate::holidayJson).toList();
+  }
+
+  private static @Nullable Object dateIsBusinessDay(List<?> args, Map<?, ?> o) {
+    var date = Adapter.text(args, 0);
+    var b = BrDate.IsBusinessDayOptions.builder();
+    Adapter.string("date.isBusinessDay", o, "uf").ifPresent(b::uf);
+    var options = b.build();
+    return BrDate.isBusinessDay(date, options);
+  }
+
+  private static @Nullable Object dateAddBusinessDays(List<?> args, Map<?, ?> o) {
+    var date = Adapter.text(args, 0);
+    var n = Adapter.number(args, 1);
+    var b = BrDate.AddBusinessDaysOptions.builder();
+    Adapter.string("date.addBusinessDays", o, "uf").ifPresent(b::uf);
+    var options = b.build();
+    return BrDate.addBusinessDays(date, n, options);
+  }
+
+  private static @Nullable Object dateSubBusinessDays(List<?> args, Map<?, ?> o) {
+    var date = Adapter.text(args, 0);
+    var n = Adapter.number(args, 1);
+    var b = BrDate.SubBusinessDaysOptions.builder();
+    Adapter.string("date.subBusinessDays", o, "uf").ifPresent(b::uf);
+    var options = b.build();
+    return BrDate.subBusinessDays(date, n, options);
+  }
+
+  private static @Nullable Object dateDifferenceInBusinessDays(List<?> args, Map<?, ?> o) {
+    var startDate = Adapter.text(args, 0);
+    var endDate = Adapter.text(args, 1);
+    var b = BrDate.DifferenceInBusinessDaysOptions.builder();
+    Adapter.string("date.differenceInBusinessDays", o, "uf").ifPresent(b::uf);
+    var options = b.build();
+    return BrDate.differenceInBusinessDays(startDate, endDate, options);
   }
 
   private static @Nullable Object dateConvertToWords(List<?> args) {

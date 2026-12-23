@@ -16,6 +16,29 @@ defmodule BrasilInterface.Registry.BrDate do
     {:ok, {call, [uf: :string]}}
   end
 
+  def fetch("date.isBusinessDay") do
+    call = fn [date], o -> BrDate.business_day?(date, o) end
+    {:ok, {call, [uf: :string]}}
+  end
+
+  def fetch("date.addBusinessDays") do
+    call = fn [date, n], o -> BrDate.add_business_days(date, n, o) end
+    {:ok, {call, [uf: :string]}}
+  end
+
+  def fetch("date.subBusinessDays") do
+    call = fn [date, n], o -> BrDate.sub_business_days(date, n, o) end
+    {:ok, {call, [uf: :string]}}
+  end
+
+  def fetch("date.differenceInBusinessDays") do
+    call = fn [start_date, end_date], o ->
+      BrDate.difference_in_business_days(start_date, end_date, o)
+    end
+
+    {:ok, {call, [uf: :string]}}
+  end
+
   def fetch("date.convertToWords") do
     call = fn [value], _o -> BrDate.convert_to_words(value) end
     {:ok, {call, []}}

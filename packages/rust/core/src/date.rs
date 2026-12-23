@@ -1,4 +1,4 @@
-//! National and state holidays (`date.R1`-`date.R17`).
+//! National and state holidays (`date.R1`-`date.R16`), and business days (`date.R17`-`date.R20`).
 //!
 //! Dates are ISO strings. With the option `uf`, the holidays of that state count too; a state with
 //! a row on hold gives [`ErrorKind::Unsupported`](crate::ErrorKind::Unsupported) for every date.
@@ -69,14 +69,19 @@ fn day_of_rule(rule: &str, year: i64) -> i64 {
     day(year, number(month), number(d))
 }
 
-/// The date a row gives in a year, or `None` when its law is not in force on that date
+/// The day a row gives in a year, or `None` when its law is not in force on that day
 /// (`date.R5`). ISO dates compare as text.
+fn day_of_row(row: &DateHolidaysRow, year: i64) -> Option<i64> {
+    let day = day_of_rule(row.rule, year);
+    let date = iso_date(day)?;
+    let from = row.valid_from.unwrap_or(&date);
+    let until = row.valid_until.unwrap_or(&date);
+    (from..=until).contains(&date.as_str()).then_some(day)
+}
+
+/// The date a row gives in a year, or `None` as [`day_of_row`].
 fn date_of(row: &DateHolidaysRow, year: i64) -> Option<String> {
-    iso_date(day_of_rule(row.rule, year)).filter(|date| {
-        let from = row.valid_from.unwrap_or(date);
-        let until = row.valid_until.unwrap_or(date);
-        (from..=until).contains(&date.as_str())
-    })
+    day_of_row(row, year).and_then(iso_date)
 }
 
 /// The holiday rows of the country and of the UF given, if any (`date.R7`).
@@ -161,6 +166,14 @@ pub fn get_holidays_with(year: i64, options: GetHolidaysOptions) -> Result<Vec<H
     Ok(holidays)
 }
 
+mod business;
+pub use business::{
+    AddBusinessDaysOptions, BusinessDayOptions, DifferenceInBusinessDaysOptions,
+    IsBusinessDayOptions, SubBusinessDaysOptions, add_business_days, add_business_days_with,
+    difference_in_business_days, difference_in_business_days_with, is_business_day,
+    is_business_day_with, sub_business_days, sub_business_days_with,
+};
+
 const MONTHS: [&str; 12] = [
     "janeiro",
     "fevereiro",
@@ -210,6 +223,42 @@ pub fn convert_to_words(value: &str) -> Result<String, Error> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::ErrorKind;
+
+    #[test]
+    fn business_days_match_the_hand_checked_values() {
+        assert_eq!(is_business_day("2026-12-25"), Ok(false));
+        assert_eq!(is_business_day("2026-12-28"), Ok(true));
+        assert_eq!(
+            add_business_days("2026-12-24", 1).as_deref(),
+            Ok("2026-12-28")
+        );
+        assert_eq!(
+            sub_business_days("2026-12-28", 1).as_deref(),
+            Ok("2026-12-24")
+        );
+        assert_eq!(
+            difference_in_business_days("2026-12-24", "2026-12-28"),
+            Ok(1)
+        );
+        assert_eq!(
+            difference_in_business_days("2026-12-28", "2026-12-24"),
+            Ok(-1)
+        );
+        assert_eq!(
+            add_business_days("2000-01-03", 26_000).as_deref(),
+            Ok("2102-06-30")
+        );
+        assert_eq!(
+            add_business_days("9999-12-31", 1).map_err(|e| e.kind),
+            Err(ErrorKind::OutOfRange)
+        );
+        // 0001-01-01 is a holiday, so the walk back from 0001-01-02 leaves the calendar.
+        assert_eq!(
+            sub_business_days("0001-01-02", 1).map_err(|e| e.kind),
+            Err(ErrorKind::OutOfRange)
+        );
+    }
 
     #[test]
     fn convert_to_words_writes_an_existing_date_and_rejects_the_rest() {

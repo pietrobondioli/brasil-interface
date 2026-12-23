@@ -29,6 +29,18 @@ public class OverloadTests
     }
 
     [Fact]
+    public void DateBusinessDaysWithoutOptionsIsTheNationalCalendar()
+    {
+        Assert.False(BrDate.IsBusinessDay("2026-12-25"));
+        Assert.Equal(BrDate.IsBusinessDay("2026-12-24", new BrDate.IsBusinessDayOptions()), BrDate.IsBusinessDay("2026-12-24"));
+        Assert.Equal(BrDate.AddBusinessDays("2026-12-24", 1, new BrDate.AddBusinessDaysOptions()), BrDate.AddBusinessDays("2026-12-24", 1));
+        Assert.Equal(BrDate.SubBusinessDays("2026-12-28", 1, new BrDate.SubBusinessDaysOptions()), BrDate.SubBusinessDays("2026-12-28", 1));
+        Assert.Equal(
+            BrDate.DifferenceInBusinessDays("2026-12-24", "2026-12-28", new BrDate.DifferenceInBusinessDaysOptions()),
+            BrDate.DifferenceInBusinessDays("2026-12-24", "2026-12-28"));
+    }
+
+    [Fact]
     public void CurrencyConvertToWordsWithoutOptionsIsTheDefaultOptions()
     {
         Assert.Equal(Currency.ConvertToWords("1.00", new Currency.ConvertToWordsOptions()), Currency.ConvertToWords("1.00"));

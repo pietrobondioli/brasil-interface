@@ -15,9 +15,13 @@ internal static class BrDateRegistry
     internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> DeclaredOptions =
         new Dictionary<string, IReadOnlyList<string>>
         {
+            ["date.addBusinessDays"] = ["uf"],
             ["date.convertToWords"] = [],
+            ["date.differenceInBusinessDays"] = ["uf"],
             ["date.getHolidays"] = ["uf"],
+            ["date.isBusinessDay"] = ["uf"],
             ["date.isHoliday"] = ["uf"],
+            ["date.subBusinessDays"] = ["uf"],
         };
 
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
@@ -25,6 +29,10 @@ internal static class BrDateRegistry
         {
             ["date.isHoliday"] = r => BrDate.IsHoliday(Args.Str(r, 0), new BrDate.IsHolidayOptions { Uf = Args.Text(r, "uf") }),
             ["date.getHolidays"] = r => BrDate.GetHolidays(Args.Whole(r, 0), new BrDate.GetHolidaysOptions { Uf = Args.Text(r, "uf") }),
+            ["date.isBusinessDay"] = r => BrDate.IsBusinessDay(Args.Str(r, 0), new BrDate.IsBusinessDayOptions { Uf = Args.Text(r, "uf") }),
+            ["date.addBusinessDays"] = r => BrDate.AddBusinessDays(Args.Str(r, 0), Args.Whole(r, 1), new BrDate.AddBusinessDaysOptions { Uf = Args.Text(r, "uf") }),
+            ["date.subBusinessDays"] = r => BrDate.SubBusinessDays(Args.Str(r, 0), Args.Whole(r, 1), new BrDate.SubBusinessDaysOptions { Uf = Args.Text(r, "uf") }),
+            ["date.differenceInBusinessDays"] = r => BrDate.DifferenceInBusinessDays(Args.Str(r, 0), Args.Str(r, 1), new BrDate.DifferenceInBusinessDaysOptions { Uf = Args.Text(r, "uf") }),
             ["date.convertToWords"] = r => BrDate.ConvertToWords(Args.Str(r, 0)),
         };
 }

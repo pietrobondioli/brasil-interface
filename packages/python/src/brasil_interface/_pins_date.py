@@ -29,6 +29,52 @@ class PinDateGetHolidays(Protocol):
 pin_date_get_holidays: PinDateGetHolidays = date.get_holidays
 
 
+class PinDateIsBusinessDay(Protocol):
+    """Signature of date.isBusinessDay. pyright checks the library against it."""
+
+    def __call__(self, date: str, /, *, uf: str | None = None) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_date_is_business_day: PinDateIsBusinessDay = date.is_business_day
+
+
+class PinDateAddBusinessDays(Protocol):
+    """Signature of date.addBusinessDays. pyright checks the library against it."""
+
+    def __call__(self, date: str, n: int, /, *, uf: str | None = None) -> str:
+        """Call the function."""
+        ...
+
+
+pin_date_add_business_days: PinDateAddBusinessDays = date.add_business_days
+
+
+class PinDateSubBusinessDays(Protocol):
+    """Signature of date.subBusinessDays. pyright checks the library against it."""
+
+    def __call__(self, date: str, n: int, /, *, uf: str | None = None) -> str:
+        """Call the function."""
+        ...
+
+
+pin_date_sub_business_days: PinDateSubBusinessDays = date.sub_business_days
+
+
+class PinDateDifferenceInBusinessDays(Protocol):
+    """Signature of date.differenceInBusinessDays. pyright checks the library against it."""
+
+    def __call__(self, start_date: str, end_date: str, /, *, uf: str | None = None) -> int:
+        """Call the function."""
+        ...
+
+
+pin_date_difference_in_business_days: PinDateDifferenceInBusinessDays = (
+    date.difference_in_business_days
+)
+
+
 class PinDateConvertToWords(Protocol):
     """Signature of date.convertToWords. pyright checks the library against it."""
 

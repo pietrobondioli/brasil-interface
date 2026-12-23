@@ -5,7 +5,7 @@ namespace BrasilInterface;
 /// <summary>One national or state holiday on a date. <see cref="Scope"/> is BR or a UF.</summary>
 public sealed record Holiday(string Date, string Name, string Scope);
 
-/// <summary>Brazilian holidays by rule, and the calendar that gives them (date.R1 to R14).</summary>
+/// <summary>Brazilian holidays by rule, the calendar that gives them, and business days (date.R1 to R20).</summary>
 public static class BrDate
 {
     /// <summary>Options of <see cref="IsHoliday(string?, IsHolidayOptions?)"/>.</summary>
@@ -17,6 +17,34 @@ public static class BrDate
 
     /// <summary>Options of <see cref="GetHolidays(long, GetHolidaysOptions?)"/>.</summary>
     public sealed record GetHolidaysOptions
+    {
+        /// <summary>The UF whose holidays count too; null for the national holidays only.</summary>
+        public string? Uf { get; init; }
+    }
+
+    /// <summary>Options of <see cref="IsBusinessDay(string?, IsBusinessDayOptions?)"/>.</summary>
+    public sealed record IsBusinessDayOptions
+    {
+        /// <summary>The UF whose holidays count too; null for the national holidays only.</summary>
+        public string? Uf { get; init; }
+    }
+
+    /// <summary>Options of <see cref="AddBusinessDays(string?, long, AddBusinessDaysOptions?)"/>.</summary>
+    public sealed record AddBusinessDaysOptions
+    {
+        /// <summary>The UF whose holidays count too; null for the national holidays only.</summary>
+        public string? Uf { get; init; }
+    }
+
+    /// <summary>Options of <see cref="SubBusinessDays(string?, long, SubBusinessDaysOptions?)"/>.</summary>
+    public sealed record SubBusinessDaysOptions
+    {
+        /// <summary>The UF whose holidays count too; null for the national holidays only.</summary>
+        public string? Uf { get; init; }
+    }
+
+    /// <summary>Options of <see cref="DifferenceInBusinessDays(string?, string?, DifferenceInBusinessDaysOptions?)"/>.</summary>
+    public sealed record DifferenceInBusinessDaysOptions
     {
         /// <summary>The UF whose holidays count too; null for the national holidays only.</summary>
         public string? Uf { get; init; }
@@ -72,14 +100,19 @@ public static class BrDate
         return IsoDate.DayOf(year, int.Parse(rule[..2], CultureInfo.InvariantCulture), int.Parse(rule[3..], CultureInfo.InvariantCulture));
     }
 
-    /// <summary>The date a row gives in a year, or null when its law is not in force on that date (R5).</summary>
-    internal static string? DateOf(DateHolidaysRow row, long year)
+    /// <summary>The day a row gives in a year, or null when its law is not in force on that day (R5).</summary>
+    private static long? DayOfRow(DateHolidaysRow row, long year)
     {
-        string date = IsoDate.Of(DayOfRule(row.Rule, year));
+        long day = DayOfRule(row.Rule, year);
+        string date = IsoDate.Of(day);
         string from = row.ValidFrom ?? date;
         string until = row.ValidUntil ?? date;
-        return string.CompareOrdinal(from, date) <= 0 && string.CompareOrdinal(date, until) <= 0 ? date : null;
+        return string.CompareOrdinal(from, date) <= 0 && string.CompareOrdinal(date, until) <= 0 ? day : null;
     }
+
+    /// <summary>The date a row gives in a year, or null when its law is not in force on that date (R5).</summary>
+    internal static string? DateOf(DateHolidaysRow row, long year) =>
+        DayOfRow(row, year) is { } day ? IsoDate.Of(day) : null;
 
     /// <summary>True when the date is a holiday in the national calendar, with the default options.</summary>
     public static bool IsHoliday(string? date) => IsHoliday(date, new IsHolidayOptions());
@@ -127,6 +160,135 @@ public static class BrDate
             .ThenBy(h => h.Scope, StringComparer.Ordinal)
             .ThenBy(h => h.Name, StringComparer.Ordinal)
             .ToList();
+    }
+
+    /// <summary>True when the date is a business day in the national calendar, with the default options.</summary>
+    public static bool IsBusinessDay(string? date) => IsBusinessDay(date, new IsBusinessDayOptions());
+
+    /// <summary>
+    /// True when the date is a business day under the options: Monday to Friday and not a holiday of the scope
+    /// (date.R17). A date that is not real is false (DEC-260).
+    /// </summary>
+    public static bool IsBusinessDay(string? date, IsBusinessDayOptions? options)
+    {
+        Options.Require(options, "date.isBusinessDay");
+        var days = new BusinessDays(RowsFor("date.isBusinessDay", options.Uf));
+        return IsoDate.ParseDay(date) is { } day && days.IsBusiness(day);
+    }
+
+    /// <summary>The n-th business day after a date, with the default options. Zero gives the date unchanged.</summary>
+    public static string AddBusinessDays(string? date, long n) => AddBusinessDays(date, n, new AddBusinessDaysOptions());
+
+    /// <summary>The n-th business day after a date under the options (date.R18).</summary>
+    public static string AddBusinessDays(string? date, long n, AddBusinessDaysOptions? options)
+    {
+        Options.Require(options, "date.addBusinessDays");
+        return Walk("date.addBusinessDays", "date.R18", date, n, options.Uf, 1);
+    }
+
+    /// <summary>The n-th business day before a date, with the default options. Zero gives the date unchanged.</summary>
+    public static string SubBusinessDays(string? date, long n) => SubBusinessDays(date, n, new SubBusinessDaysOptions());
+
+    /// <summary>The n-th business day before a date under the options (date.R19).</summary>
+    public static string SubBusinessDays(string? date, long n, SubBusinessDaysOptions? options)
+    {
+        Options.Require(options, "date.subBusinessDays");
+        return Walk("date.subBusinessDays", "date.R19", date, n, options.Uf, -1);
+    }
+
+    /// <summary>The business days after the start date up to and including the end date, with the default options.</summary>
+    public static long DifferenceInBusinessDays(string? startDate, string? endDate) =>
+        DifferenceInBusinessDays(startDate, endDate, new DifferenceInBusinessDaysOptions());
+
+    /// <summary>
+    /// The business days after the start date up to and including the end date (date.R20). The count is negative
+    /// when the end date comes first.
+    /// </summary>
+    public static long DifferenceInBusinessDays(string? startDate, string? endDate, DifferenceInBusinessDaysOptions? options)
+    {
+        const string fn = "date.differenceInBusinessDays";
+        Options.Require(options, fn);
+        var days = new BusinessDays(RowsFor(fn, options.Uf));
+        long start = IsoDate.ParseDay(startDate) ?? throw InvalidDate(fn);
+        long end = IsoDate.ParseDay(endDate) ?? throw InvalidDate(fn);
+        long count = 0;
+        for (long day = Math.Min(start, end) + 1; day <= Math.Max(start, end); day++)
+        {
+            if (days.IsBusiness(day))
+            {
+                count++;
+            }
+        }
+
+        return start <= end ? count : -count;
+    }
+
+    /// <summary>
+    /// Steps n business days from a date: forward for step 1, back for step -1. The UF, then n, then the date are
+    /// checked (C-SIG-12). The walk stops at the first day outside the calendar, which is out of range.
+    /// </summary>
+    private static string Walk(string function, string rule, string? date, long n, string? uf, int step)
+    {
+        var days = new BusinessDays(RowsFor(function, uf));
+        if (n < 0)
+        {
+            throw BrasilInterfaceException.BadArgument(function, "n", rule, $"{function}: n must be a whole number, 0 or more");
+        }
+
+        long cur = IsoDate.ParseDay(date) ?? throw InvalidDate(function);
+        long left = n;
+        while (left > 0)
+        {
+            cur += step;
+            if (!IsoDate.InRange(cur))
+            {
+                throw new BrasilInterfaceException(
+                    ErrorKind.OutOfRange,
+                    function,
+                    rule,
+                    $"{function}: the result is outside 0001-01-01 to 9999-12-31");
+            }
+
+            if (days.IsBusiness(cur))
+            {
+                left--;
+            }
+        }
+
+        return IsoDate.Of(cur);
+    }
+
+    private static BrasilInterfaceException InvalidDate(string function) =>
+        new(ErrorKind.InvalidInput, function, "date.R2", $"{function}: the date is not a real day");
+
+    /// <summary>
+    /// The business days of one scope (date.R17). Each year's holidays are read once per call, when the walk first
+    /// reaches that year (DEC-261).
+    /// </summary>
+    private sealed class BusinessDays
+    {
+        private readonly List<DateHolidaysRow> _rows;
+        private readonly Dictionary<long, HashSet<long>> _years = new();
+
+        public BusinessDays(List<DateHolidaysRow> rows) => _rows = rows;
+
+        /// <summary>Monday to Friday, and not a holiday of the scope.</summary>
+        public bool IsBusiness(long day)
+        {
+            if (IsoDate.Weekday(day) is 0 or 6)
+            {
+                return false;
+            }
+
+            long year = int.Parse(IsoDate.Of(day)[..4], CultureInfo.InvariantCulture);
+            if (!_years.TryGetValue(year, out HashSet<long>? holidays))
+            {
+                holidays = _rows.Select(row => DayOfRow(row, year)).OfType<long>().ToHashSet();
+                _years[year] = holidays;
+            }
+
+            return !holidays.Contains(day);
+        }
     }
 
     private static readonly string[] Months = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];

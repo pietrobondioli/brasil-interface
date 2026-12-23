@@ -16,6 +16,18 @@ func TestIsHolidayIsFalseForAShapeThatIsNotADate(t *testing.T) {
 	}
 }
 
+func TestASaturdayIsNotABusinessDayAndTheNextOneIsMonday(t *testing.T) {
+	t.Parallel()
+	got, err := date.IsBusinessDay("2026-12-26")
+	if err != nil || got {
+		t.Fatalf("IsBusinessDay(Saturday) = %v, %v; want false, nil", got, err)
+	}
+	next, err := date.AddBusinessDays("2026-12-26", 1)
+	if err != nil || next != "2026-12-28" {
+		t.Fatalf("AddBusinessDays(Saturday, 1) = %q, %v; want 2026-12-28, nil", next, err)
+	}
+}
+
 func TestConvertToWordsWritesAnExistingDate(t *testing.T) {
 	t.Parallel()
 	got, err := date.ConvertToWords("2024-03-02")
