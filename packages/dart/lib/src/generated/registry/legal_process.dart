@@ -12,11 +12,11 @@ const Map<String, List<String>> legalProcessDeclared = {
 /// The entries of legalProcess, by function id.
 final Map<String, Entry> legalProcessEntries = {
   'legalProcess.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'legalProcess.isValid', 'value');
     return legal_process.isValid(arg0);
   },
   'legalProcess.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'legalProcess.format', 'value');
     return legal_process.format(arg0);
   },
   'legalProcess.generate': (a, o) {

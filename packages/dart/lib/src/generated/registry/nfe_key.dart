@@ -25,19 +25,19 @@ Map<String, Object?> _jsonNfeKeyInfo(nfe_key.NfeKeyInfo r) => {
 /// The entries of nfeKey, by function id.
 final Map<String, Entry> nfeKeyEntries = {
   'nfeKey.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'nfeKey.isValid', 'value');
     return nfe_key.isValid(arg0);
   },
   'nfeKey.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'nfeKey.format', 'value');
     return nfe_key.format(arg0);
   },
   'nfeKey.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'nfeKey.parse', 'value');
     return nfe_key.parse(arg0);
   },
   'nfeKey.getInfo': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'nfeKey.getInfo', 'value');
     final result = nfe_key.getInfo(arg0);
     return _jsonNfeKeyInfo(result);
   },

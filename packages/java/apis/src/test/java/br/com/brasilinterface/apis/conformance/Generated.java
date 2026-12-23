@@ -14,6 +14,8 @@ final class Generated {
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (area(fn)) {
       case "bcbSgs" -> GeneratedBcbSgs.dispatch(fn, args, o);
+      case "brasilApi" -> GeneratedBrasilApi.dispatch(fn, args, o);
+      case "cep" -> GeneratedCep.dispatch(fn, args, o);
       case "ibge" -> GeneratedIbge.dispatch(fn, args, o);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
@@ -23,6 +25,8 @@ final class Generated {
   static Set<String> optionKeys(String fn) {
     return switch (area(fn)) {
       case "bcbSgs" -> GeneratedBcbSgs.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "brasilApi" -> GeneratedBrasilApi.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "cep" -> GeneratedCep.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "ibge" -> GeneratedIbge.OPTION_KEYS.getOrDefault(fn, Set.of());
       default -> Set.of();
     };

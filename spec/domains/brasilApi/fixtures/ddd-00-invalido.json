@@ -1,0 +1,19 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://brasilapi.com.br/api/ddd/v1/00"
+    },
+    "response": {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "message": "DDD deve conter apenas 2 dígitos",
+        "type": "ddd_error",
+        "name": "DDD_INVALID"
+      }
+    }
+  }
+]

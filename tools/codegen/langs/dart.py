@@ -23,11 +23,12 @@ class Package:
     path: str
     name: str
     is_async: bool
+    error: str
 
 
 PACKAGES = {
-    "core": Package("packages/dart", "brasil_interface", is_async=False),
-    "apis": Package("packages/dart/apis", "brasil_interface_apis", is_async=True),
+    "core": Package("packages/dart", "brasil_interface", is_async=False, error="BrasilInterfaceException"),
+    "apis": Package("packages/dart/apis", "brasil_interface_apis", is_async=True, error="BrasilInterfaceApiException"),
 }
 WIDTH = 80  # dart format's default page width
 ENTRY_INDENT = 4  # a registry entry's body sits in a block, four spaces in
@@ -72,13 +73,34 @@ def fit(head: str, items: list[str], tail: str, width: int = WIDTH) -> list[str]
     return [head, *(f"{indent}  {x}," for x in items), f"{indent}{tail}"]
 
 
-def option_lines(d: model.Domain, o: model.Option) -> list[str]:
-    """Return the statements that read one option, or its default when absent, into a variable."""
+def option_rule(d: model.Domain, f: model.Function, o: model.Option) -> str:
+    """Return the rule id that governs an option, such as `cep.R23`. Raise if its contract gives none."""
+    for x in d.contract["functions"][f.op].get("options", []):
+        if x["name"] == o.name and "rule" in x:
+            return x["rule"]
+    msg = f"{f.id}: option {o.name} has no rule in its contract"
+    raise ValueError(msg)
+
+
+def option_lines(d: model.Domain, f: model.Function, o: model.Option) -> list[str]:
+    """Return the statements that read one option, or its default when absent, into a variable.
+
+    An enum value that is not one of its choices is invalid_argument, raised before the call (C-OPT-2).
+    """
     name = names.camel(o.name)
     if o.enum_values:
+        typ = option_type(d, o)
         return [
             f"final {name}Name = o.read('{o.name}', '{o.default}');",
-            *fit(f"final {name} = {option_type(d, o)}.values.byName(", [f"{name}Name"], ");", WIDTH - ENTRY_INDENT),
+            *fit(f"if (!{typ}.values.any(", [f"(v) => v.name == {name}Name"], ")) {", WIDTH - ENTRY_INDENT),
+            "  throw badArgument(",
+            f"    '{f.id}',",
+            f"    '{o.name}',",
+            f"    '{option_rule(d, f, o)}',",
+            f"    '{o.name} is not {' or '.join(o.enum_values)}',",
+            "  );",
+            "}",
+            *fit(f"final {name} = {typ}.values.byName(", [f"{name}Name"], ");", WIDTH - ENTRY_INDENT),
         ]
     if o.type == "bool":
         return [f"final {name} = o.read('{o.name}', {str(o.default).lower()});"]
@@ -113,12 +135,34 @@ def options_class() -> list[str]:
     ]
 
 
-def argument_line(fn: str, p: model.Param, i: int) -> str:
+def argument_lines(fn: str, p: model.Param, i: int) -> list[str]:
     """Return the statement that reads argument i into `arg<i>`: its own name could hide an import, as `date` does."""
     record = model.record_name(p["type"])
     if record is not None:
-        return f"final arg{i} = _{names.camel(record)}(a[{i}]! as Map<String, Object?>, '{fn}');"
-    return f"final arg{i} = a[{i}]! as {SCALARS[p['type']]};"
+        return [f"final arg{i} = _{names.camel(record)}(a[{i}]! as Map<String, Object?>, '{fn}');"]
+    if SCALARS[p["type"]] == "String":
+        return fit(f"final arg{i} = readText(", ["a", str(i), f"'{fn}'", f"'{p['name']}'"], ");", WIDTH - ENTRY_INDENT)
+    return [f"final arg{i} = a[{i}]! as {SCALARS[p['type']]};"]
+
+
+def text_helper(p: Package) -> list[str]:
+    """Return the reader of a text argument: a missing one, or one that is not a string, is invalid_input (C-NORM-1)."""
+    return [
+        "/// Argument [i] of [fn] as text. A missing argument, or one that is not a",
+        "/// string, is `invalid_input` before the call (C-NORM-1).",
+        "String readText(List<Object?> a, int i, String fn, String field) {",
+        "  final value = i < a.length ? a[i] : null;",
+        "  if (value is String) return value;",
+        f"  throw {p.error}(",
+        "    ErrorKind.invalidInput,",
+        "    fn,",
+        "    '$fn: $field is not text',",
+        "    rule: 'C-NORM-1',",
+        "    field: field,",
+        "  );",
+        "}",
+        "",
+    ]
 
 
 def to_json(t: str, expr: str) -> str:
@@ -137,8 +181,8 @@ def to_json(t: str, expr: str) -> str:
 
 def registry_entry(p: Package, d: model.Domain, f: model.Function) -> list[str]:
     """Return one map entry: a statement per argument and option, then the call."""
-    lines = [argument_line(f.id, x, i) for i, x in enumerate(f.params)]
-    lines += [line for o in f.options for line in option_lines(d, o)]
+    lines = [line for i, x in enumerate(f.params) for line in argument_lines(f.id, x, i)]
+    lines += [line for o in f.options for line in option_lines(d, f, o)]
     args = [f"arg{i}" for i in range(len(f.params))] + [
         f"{names.camel(o.name)}: {names.camel(o.name)}" for o in f.options
     ]
@@ -187,12 +231,16 @@ def declared_area(d: model.Domain) -> list[str]:
 def json_helper(d: model.Domain, record: str) -> list[str]:
     """Return the record -> JSON map helper, with the spec's field names (C-NAME-5).
 
-    A head too wide for one line takes its parameter on a line of its own, as dart format lays it out.
+    As dart format lays it out: a head that fits with the `{` stays on one line. Otherwise the map moves
+    to the line after `=>` when the head up to `=>` fits. Otherwise the parameter takes a line of its own.
     """
     items = [f"'{k}': {to_json(t, f'r.{names.camel(k)}')}" for k, t in d.types[record].items()]
-    head = f"Map<String, Object?> _json{record}({alias(d)}.{record} r) => {{"
-    if len(head) <= WIDTH:
-        return fit(head, items, "};")
+    arrow = f"Map<String, Object?> _json{record}({alias(d)}.{record} r) =>"
+    if len(f"{arrow} {{") <= WIDTH:
+        return fit(f"{arrow} {{", items, "};")
+    body = f"    {{{', '.join(items)}}};"
+    if len(arrow) <= WIDTH and len(body) <= WIDTH:
+        return [arrow, body]
     return [
         f"Map<String, Object?> _json{record}(",
         f"  {alias(d)}.{record} r,",
@@ -234,6 +282,8 @@ def registry(p: Package, domains: list[model.Domain]) -> str:
     )
     result = "Future<Object?>" if p.is_async else "Object?"
     typedef = fit(f"typedef Entry = {result} Function(", ["List<Object?> a", "Options o"], ");")
+    # one text reader for every area, so its error path is one piece of code to cover
+    texts = any(SCALARS.get(x["type"]) == "String" for d in domains for f in d.functions for x in f.params)
     return "\n".join(
         [
             f"// {model.HEADER}",
@@ -247,6 +297,7 @@ def registry(p: Package, domains: list[model.Domain]) -> str:
             "/// rejects any other key.",
             *fit("const Map<String, List<String>> declared = {", [f"...{area_var(d)}Declared" for d in domains], "};"),
             "",
+            *(text_helper(p) if texts else []),
             "/// Every public function by id, as the eval program dispatches it.",
             *fit("final Map<String, Entry> registry = {", [f"...{area_var(d)}Entries" for d in domains], "};"),
             "",
@@ -265,7 +316,8 @@ def registry_area(p: Package, d: model.Domain) -> str:
         helpers += record_helper(d, record)
     head = [f"import 'package:{p.name}/{names.snake(d.id)}.dart' as {alias(d)};"]
     head += [f"import 'package:{p.name}/src/generated/registry.dart';"]
-    if args:  # only the argument readers throw invalid_argument; an import nothing uses is a lint error
+    # record readers and enum option checks throw; an import nothing uses is a lint error
+    if args or any(o.enum_values for f in d.functions for o in f.options):
         head += [f"import 'package:{p.name}/src/errors.dart';"]
     return "\n".join(
         [
@@ -301,14 +353,19 @@ def pin(p: Package, d: model.Domain, f: model.Function) -> list[str]:
         opened = [*params[:-1], f"{params[-1]}, {{"] if params and options else params
         body = [f"  {x}{'' if x.endswith('{') else ','}" for x in [*opened, *options]]
         opening = "{" if options and not params else ""
-        typedef = [f"typedef Pin{stem} = {head}{opening}", *body, "});" if options else ");"]
+        closing = "});" if options else ");"
+        first = f"typedef Pin{stem} = {head}{opening}"
+        if len(first) <= WIDTH:
+            typedef = [first, *body, closing]
+        else:  # dart format breaks after `=` and indents the signature by four
+            typedef = [f"typedef Pin{stem} =", f"    {head}{opening}", *(f"    {x}" for x in body), f"    {closing}"]
     target = f"{alias(d)}.{names.camel(f.op)}"
-    head = f"const Pin{stem} pin{stem} ="
-    const = f"{head} {target};"
+    decl = f"const Pin{stem} pin{stem} ="
+    const = f"{decl} {target};"
     if len(const) <= WIDTH:
         return [*typedef, const]
-    if len(head) <= WIDTH:  # dart format's own break: after "=", indented four
-        return [*typedef, head, f"    {target};"]
+    if len(decl) <= WIDTH:  # dart format's own break: after "=", indented four
+        return [*typedef, decl, f"    {target};"]
     return [*typedef, f"const Pin{stem}", f"pin{stem} = {target};"]
 
 

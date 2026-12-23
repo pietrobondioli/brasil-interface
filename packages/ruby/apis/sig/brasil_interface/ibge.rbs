@@ -34,18 +34,6 @@ module BrasilInterface
       def self.new: (code: String, description: String, class_code: String, observations: Array[String]) -> instance
     end
 
-    class Item
-      @fn: String
-      @fields: untyped
-
-      def initialize: (String fn, untyped value) -> void
-      def item: (String name) -> Item
-      def text: (String name) -> String
-      def texts: (String name) -> Array[String]
-      def id: () -> String
-    end
-
-
     def self?.list_states: (?base_url: String, ?timeout: Numeric, ?user_agent: String) -> Array[State]
     def self?.list_regions: (?base_url: String, ?timeout: Numeric, ?user_agent: String) -> Array[Region]
     def self?.list_municipalities: (untyped uf, ?base_url: String, ?timeout: Numeric, ?user_agent: String) -> Array[Municipality]

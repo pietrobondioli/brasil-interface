@@ -12,11 +12,11 @@ const Map<String, List<String>> cepDeclared = {
 /// The entries of cep, by function id.
 final Map<String, Entry> cepEntries = {
   'cep.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'cep.isValid', 'value');
     return cep.isValid(arg0);
   },
   'cep.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'cep.format', 'value');
     return cep.format(arg0);
   },
   'cep.generate': (a, o) {

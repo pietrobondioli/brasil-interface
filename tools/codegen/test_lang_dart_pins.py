@@ -76,6 +76,14 @@ def test_pin_breaks_a_const_after_the_type_when_the_head_is_too_long() -> None:
     ]
 
 
+def test_pin_moves_a_typedef_too_wide_for_one_line_after_the_equals_sign() -> None:
+    op = "checkSomethingVeryLongForTheTypedefHeaderLineThatOverflows"
+    options = [model.Option("obfuscate", "bool", default=False)]
+    lines = dart.pin(CORE, make_domain([]), make_fn(op=op, params=[], options=options))
+    assert lines[0].endswith(" =")
+    assert lines[1:4] == ["    bool Function({", "      bool obfuscate,", "    });"]
+
+
 def test_pins_area_writes_one_const_per_function_under_the_header() -> None:
     text = dart.pins_area(CORE, make_domain([make_fn()]))
     assert text.startswith(f"// {model.HEADER}\n")

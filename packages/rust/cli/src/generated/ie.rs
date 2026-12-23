@@ -81,30 +81,36 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let uf = request.text(1)?;
-            let mode = match request.choice("mode", "permissive")? {
-                "permissive" => ie::Mode::Permissive,
-                "strict" => ie::Mode::Strict,
-                other => return Err(request.bad_choice("mode", other)),
-            };
-            let options = ie::IsValidOptions { mode };
-            let result = ie::is_valid_with(value, uf, options)?;
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let uf = request.text(1)?;
-            let result = ie::format(value, uf)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let uf = request.text(1)?;
-            let result = ie::parse(value, uf)?;
-            Ok(Value::from(result))
-        }
+        "isValid" => call_ie_is_valid(request),
+        "format" => call_ie_format(request),
+        "parse" => call_ie_parse(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_ie_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let uf = request.text(1)?;
+    let mode = match request.choice("mode", "permissive")? {
+        "permissive" => ie::Mode::Permissive,
+        "strict" => ie::Mode::Strict,
+        other => return Err(request.bad_choice("mode", other)),
+    };
+    let options = ie::IsValidOptions { mode };
+    let result = ie::is_valid_with(value, uf, options)?;
+    Ok(Value::from(result))
+}
+
+fn call_ie_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let uf = request.text(1)?;
+    let result = ie::format(value, uf)?;
+    Ok(Value::from(result))
+}
+
+fn call_ie_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let uf = request.text(1)?;
+    let result = ie::parse(value, uf)?;
+    Ok(Value::from(result))
 }

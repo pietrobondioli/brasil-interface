@@ -9,6 +9,8 @@ module BrasilInterface
 end
 
 require_relative "registry/bcb_sgs"
+require_relative "registry/brasil_api"
+require_relative "registry/cep"
 require_relative "registry/ibge"
 
 module BrasilInterface

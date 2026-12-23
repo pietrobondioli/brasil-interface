@@ -56,18 +56,22 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = gtin::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "getInfo" => {
-            let value = request.text(0)?;
-            let result = gtin::get_info(value)?;
-            Ok(gtin_gtin_info(&result))
-        }
+        "isValid" => call_gtin_is_valid(request),
+        "getInfo" => call_gtin_get_info(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_gtin_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = gtin::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_gtin_get_info(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = gtin::get_info(value)?;
+    Ok(gtin_gtin_info(&result))
 }
 
 fn gtin_gtin_info(item: &gtin::GtinInfo) -> Value {

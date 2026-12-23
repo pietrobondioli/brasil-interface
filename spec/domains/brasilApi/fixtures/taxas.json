@@ -1,0 +1,28 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://brasilapi.com.br/api/taxas/v1"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": [
+        {
+          "nome": "Selic",
+          "valor": 13.75
+        },
+        {
+          "nome": "CDI",
+          "valor": 13.65
+        },
+        {
+          "nome": "IPCA",
+          "valor": 4.82
+        }
+      ]
+    }
+  }
+]

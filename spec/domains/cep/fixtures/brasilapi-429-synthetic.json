@@ -1,0 +1,19 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://brasilapi.com.br/api/cep/v2/01001000"
+    },
+    "response": {
+      "status": 429,
+      "headers": {
+        "content-type": "application/json",
+        "retry-after": "30"
+      },
+      "body": {
+        "message": "Too many requests",
+        "type": "rate_limit"
+      }
+    }
+  }
+]

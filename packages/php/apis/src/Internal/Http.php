@@ -90,13 +90,16 @@ final class Http
             && \parse_url($url, PHP_URL_PORT) !== 0;
     }
 
-    /** One GET with the C-NET-3 retries. Gives a 2xx or a 404 reply, and raises for any other status. */
-    public static function get(Client $client, string $path): Reply
+    /**
+     * One GET with the C-NET-3 retries. Gives a 2xx or a 404 reply, and raises for any other status. A 400 raises
+     * invalid_input when the call has a refusal (brasilApi.R2).
+     */
+    public static function get(Client $client, string $path, ?Refusal $refusal = null): Reply
     {
-        $failure = self::attempt($client, $path);
+        $failure = self::attempt($client, $path, $refusal);
         for ($attempt = 0; !$failure instanceof Reply && isset(self::WAITS[$attempt]); $attempt++) {
             \sleep(self::WAITS[$attempt]);
-            $failure = self::attempt($client, $path);
+            $failure = self::attempt($client, $path, $refusal);
         }
         if ($failure instanceof Reply) {
             return $failure;
@@ -105,15 +108,46 @@ final class Http
         throw $failure;
     }
 
-    /** The JSON of a 2xx reply: objects are stdClass, arrays are lists. A 404 raises not_found. */
-    public static function getJson(Client $client, string $path): mixed
+    /**
+     * The JSON of a 2xx reply: objects are stdClass, arrays are lists. A 404 raises not_found. With $keepNumbers each
+     * number is read as its text (numbersAsText).
+     */
+    public static function getJson(Client $client, string $path, ?Refusal $refusal = null, bool $keepNumbers = false): mixed
     {
-        $reply = self::get($client, $path);
+        $reply = self::get($client, $path, $refusal);
         if ($reply->status === 404) {
             throw new BrasilInterfaceApiException(ApiErrorKind::NotFound, $client->fn, "{$client->fn}: HTTP 404", rule: 'C-ERR-2');
         }
 
-        return \json_decode($reply->body);
+        return \json_decode($keepNumbers ? self::numbersAsText($reply->body) : $reply->body);
+    }
+
+    /**
+     * The body with each JSON number written as {"\u0001": "<its text>"}, so json_decode keeps the digits of 0.0000001
+     * and of 1e-3 (brasilApi.R18). Only an object with that key is a number; a string never is.
+     */
+    public static function numbersAsText(string $body): string
+    {
+        // Null only when PCRE fails. The body then keeps bare numbers, and decimal() refuses them.
+        return \preg_replace_callback(
+            '/"(?:[^"\\\\]|\\\\.)*"?|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/',
+            static fn(array $m): string => $m[0][0] === '"' ? $m[0] : '{"\\u0001":"' . $m[0] . '"}',
+            $body,
+        ) ?? $body;
+    }
+
+    /**
+     * The record of a 2xx reply, or null for a 404 reply (C-NULL-1). Any other status raises (C-NET-3).
+     *
+     * @template T
+     * @param \Closure(Item): T $read
+     * @return T|null
+     */
+    public static function recordOr404(Client $client, string $path, \Closure $read, ?Refusal $refusal = null): mixed
+    {
+        $reply = self::get($client, $path, $refusal);
+
+        return $reply->status === 404 ? null : $read(new Item($client->fn, \json_decode($reply->body)));
     }
 
     /** An upstream error: a status with no kind of its own, or a body outside the shape the rules give. */
@@ -128,7 +162,7 @@ final class Http
      *
      * @return Reply|BrasilInterfaceApiException
      */
-    private static function attempt(Client $client, string $path): Reply|BrasilInterfaceApiException
+    private static function attempt(Client $client, string $path, ?Refusal $refusal): Reply|BrasilInterfaceApiException
     {
         try {
             $reply = self::send($client, $path);
@@ -146,6 +180,15 @@ final class Http
         }
         if (($reply->status >= 200 && $reply->status < 300) || $reply->status === 404) {
             return $reply;
+        }
+        if ($reply->status === 400 && $refusal !== null) {
+            throw new BrasilInterfaceApiException(
+                ApiErrorKind::InvalidInput,
+                $client->fn,
+                "{$client->fn}: refused by the service",
+                rule: $refusal->rule,
+                field: $refusal->field,
+            );
         }
         $failure = self::upstream($client->fn, "HTTP {$reply->status}");
         if (\in_array($reply->status, self::RETRY_STATUS, true)) {
