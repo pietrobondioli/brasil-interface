@@ -117,9 +117,18 @@ jobs:
         if: github.ref != 'refs/heads/main' && inputs.full
         env:
           DIR: ${{ matrix.dir }}
+          UNIT: ${{ matrix.unit }}
+          PART: ${{ matrix.part }}
         run: |
           mapfile -t files < <(git ls-files "$DIR")
-          python3 -I scripts/mutation_survivors.py "$DIR" "${files[@]}" >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p survivors
+          python3 -I scripts/mutation_survivors.py "$DIR" "${files[@]}" > "survivors/$UNIT${PART:+-$PART}.md"
+          cat "survivors/$UNIT${PART:+-$PART}.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.ref != 'refs/heads/main' && inputs.full
+        with:
+          name: survivors-${{ matrix.unit }}${{ matrix.part && format('-{0}', matrix.part) || '' }}
+          path: survivors/
       - name: make mutation on the changed code, and list its survivors
         if: github.ref != 'refs/heads/main' && !inputs.full
         env:
