@@ -12,6 +12,7 @@
 
 use crate::Error;
 use crate::error::{bad_check_digit, invalid_argument, invalid_input};
+use crate::explain::{Link, Outcome, Recorder, Step, Trace};
 use crate::norm::{all_digits, trim};
 
 /// The cap of this domain, instead of the 256 of C-NORM-8 (`pixCode.R1`).
@@ -77,19 +78,30 @@ pub struct PixCodeInfo {
     pub merchant_city: String,
 }
 
-/// CRC-16/CCITT-FALSE, as four upper-case hex digits (`pixCode.R9`).
-fn crc16(text: &str) -> String {
-    let mut crc: u16 = 0xFFFF;
-    for byte in text.bytes() {
-        crc ^= u16::from(byte) << 8;
-        for _ in 0..8 {
-            let carry = crc & 0x8000 != 0;
-            crc <<= 1;
-            if carry {
-                crc ^= 0x1021;
+/// CRC-16/CCITT-FALSE: polynomial 0x1021, start 0xFFFF, no reflection (`pixCode.R9`).
+fn crc16(text: &str, t: &mut impl Trace) -> String {
+    let links = (1..)
+        .zip(text.bytes())
+        .scan(0xFFFF, |crc: &mut u16, (position, byte)| {
+            *crc ^= u16::from(byte) << 8;
+            for _ in 0..8 {
+                let carry = *crc & 0x8000 != 0;
+                *crc <<= 1;
+                if carry {
+                    *crc ^= 0x1021;
+                }
             }
-        }
-    }
+            Some(Link {
+                position: Some(position),
+                value: byte.into(),
+                after: (*crc).into(),
+            })
+        });
+    let crc = links.clone().last().map_or(0xFFFF, |link| link.after);
+    t.step(|| Step::Crc {
+        rule: "pixCode.R9",
+        links: links.collect(),
+    });
     format!("{crc:04X}")
 }
 
@@ -173,7 +185,7 @@ fn pix_template<'a>(root: &Fields<'a>) -> Option<Fields<'a>> {
 
 /// Reads a payload: its fields, and whether the CRC matches. `None` when any shape rule fails,
 /// which is every rule but the CRC (`pixCode.R30`).
-fn read(value: &str) -> Option<(PixCodeInfo, bool)> {
+fn read(value: &str, t: &mut impl Trace) -> Option<(PixCodeInfo, bool)> {
     let payload = Some(trim(value)).filter(|s| s.len() <= MAX_CHARS && printable(s))?;
     let root = Fields::read(payload)?;
     let (body, crc) = payload.split_at(payload.len().saturating_sub(4));
@@ -212,13 +224,24 @@ fn read(value: &str) -> Option<(PixCodeInfo, bool)> {
         merchant_name: name.to_owned(),
         merchant_city: city.to_owned(),
     };
-    (shape_ok && pix_ok).then(|| (info, crc16(body) == crc))
+    (shape_ok && pix_ok).then(|| {
+        let expected = crc16(body, t);
+        let ok = expected == crc;
+        let at = body.len() + 1..=payload.len();
+        (info, t.digit("pixCode.R9", at, [expected], ok))
+    })
+}
+
+/// The steps of `isValid`, for `brasili explain`.
+pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
+    let (_, ok) = read(value, t).ok_or_else(|| invalid_input("pixCode.explain", "pixCode.R3"))?;
+    Ok((trim(value).to_owned(), ok))
 }
 
 /// Whether `value` is a Pix code with the right CRC (`pixCode.R1`-`R29`). Never fails.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    read(value).is_some_and(|(_, crc_ok)| crc_ok)
+    read(value, &mut ()).is_some_and(|(_, crc_ok)| crc_ok)
 }
 
 /// The fields of a Pix code.
@@ -229,7 +252,8 @@ pub fn is_valid(value: &str) -> bool {
 /// the CRC is wrong.
 pub fn get_info(value: &str) -> Result<PixCodeInfo, Error> {
     const FUNCTION: &str = "pixCode.getInfo";
-    let (info, crc_ok) = read(value).ok_or_else(|| invalid_input(FUNCTION, "pixCode.R3"))?;
+    let (info, crc_ok) =
+        read(value, &mut ()).ok_or_else(|| invalid_input(FUNCTION, "pixCode.R3"))?;
     if crc_ok {
         Ok(info)
     } else {
@@ -295,7 +319,7 @@ pub fn build(fields: &PixCodeInput) -> Result<String, Error> {
         "6304".to_owned(),
     ]
     .concat();
-    let crc = crc16(&body);
+    let crc = crc16(&body, &mut ());
     Ok(body + &crc)
 }
 
@@ -305,7 +329,7 @@ mod tests {
 
     #[test]
     fn crc_check_value() {
-        assert_eq!(crc16("123456789"), "29B1");
+        assert_eq!(crc16("123456789", &mut ()), "29B1");
     }
 
     #[test]

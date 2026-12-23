@@ -11,8 +11,9 @@
 //! assert!(!voter_id::is_valid_with("100000010108", IsValidOptions { mode: Mode::Strict }));
 //! ```
 
-use crate::check::{digits, text, weighted};
+use crate::check::{digits, remainder, ten_is_zero, text, weighted};
 use crate::error::{bad_check_digit, invalid_input};
+use crate::explain::{Outcome, Recorder, Trace};
 use crate::generated_data::VOTER_ID_UF_CODES;
 use crate::norm::canonical as normalise;
 use crate::{Error, random};
@@ -48,34 +49,76 @@ fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
     normalise(function, value, &SEPARATORS, false, &LENGTHS, "voterId.R1")
 }
 
-/// The digit a remainder gives in strict mode (`voterId.R7`).
-const fn strict_digit(remainder: u32, sp_or_mg: bool) -> u32 {
-    match remainder {
-        10 => 0,
-        0 if sp_or_mg => 1,
-        r => r,
+/// The digit a strict value has for `remainder` (`voterId.R7`): 10 gives 0, and 0 gives 1 in SP and MG.
+fn strict_digit(t: &mut impl Trace, remainder: u32, sp_or_mg: bool) -> u32 {
+    if remainder == 0 && sp_or_mg {
+        t.note("voterId.R7", || {
+            "in SP and MG (01, 02) 0 gives 1".to_owned()
+        });
+        1
+    } else {
+        ten_is_zero(t, "voterId.R7", remainder)
     }
 }
 
-/// Whether a written check digit is accepted for a remainder in the given mode.
-fn digit_ok(written: u32, remainder: u32, sp_or_mg: bool, mode: Mode) -> bool {
-    written == strict_digit(remainder, sp_or_mg)
-        || (mode == Mode::Permissive && remainder == 0 && sp_or_mg && written == 0)
+/// Whether the digit at `position` is the one `sum` gives. In permissive mode SP and MG may also
+/// write the 0 of a remainder of 0 (`voterId.R7`).
+fn digit_ok(
+    t: &mut impl Trace,
+    rule: &'static str,
+    d: &[u32],
+    position: usize,
+    sum: u32,
+    mode: Mode,
+) -> bool {
+    let r = remainder(t, rule, sum, 11);
+    let expected = strict_digit(t, r, is_sp_or_mg(d));
+    let zero_too = mode == Mode::Permissive && r == 0 && expected == 1;
+    if zero_too {
+        t.note("voterId.R7", || "permissive mode also takes 0".to_owned());
+    }
+    let written = d.get(position - 1);
+    let ok = written == Some(&expected) || (zero_too && written == Some(&0));
+    let accepted = [Some(expected), zero_too.then_some(0)];
+    t.digit(rule, [position], accepted.into_iter().flatten(), ok)
 }
 
-/// Holds for 12 digits. `canonical` guarantees the length, so every read below finds its position.
-fn holds(d: &[u32], mode: Mode) -> bool {
-    let at = |i: usize| d.get(i).copied().unwrap_or_default();
-    // UF code from positions 9-10.
-    let uf = at(8) * 10 + at(9);
-    if !(1..=28).contains(&uf) {
-        return false;
-    }
-    let sp_or_mg = uf == 1 || uf == 2;
-    let r1 = weighted(d, &[2, 3, 4, 5, 6, 7, 8, 9]) % 11;
-    // DV2 reads DV1 as written (`voterId.R6`), in both modes.
-    let r2 = weighted(d.get(8..).unwrap_or(&[]), &[7, 8, 9]) % 11;
-    digit_ok(at(10), r1, sp_or_mg, mode) && digit_ok(at(11), r2, sp_or_mg, mode)
+/// The UF code, positions 9-10.
+fn uf_code(d: &[u32]) -> u32 {
+    d.iter().skip(8).take(2).fold(0, |n, x| n * 10 + x)
+}
+
+/// UF 01 and 02 have their own remainder map (`voterId.R7`).
+fn is_sp_or_mg(d: &[u32]) -> bool {
+    matches!(uf_code(d), 1 | 2)
+}
+
+/// The sum for DV1 (`voterId.R5`).
+fn sum1(t: &mut impl Trace, d: &[u32]) -> u32 {
+    weighted(t, "voterId.R5", 1.., d, &[2, 3, 4, 5, 6, 7, 8, 9])
+}
+
+/// The sum for DV2, which reads DV1 as written (`voterId.R6`), in both modes.
+fn sum2(t: &mut impl Trace, d: &[u32]) -> u32 {
+    weighted(t, "voterId.R6", 9.., d.get(8..).unwrap_or(&[]), &[7, 8, 9])
+}
+
+/// Both check digits, and the UF code (`voterId.R4`-`voterId.R7`), of the 12 digits `d`.
+fn holds(d: &[u32], mode: Mode, t: &mut impl Trace) -> bool {
+    let uf = (1..=28).contains(&uf_code(d));
+    let uf_ok = t.rule("voterId.R4", "the UF code (positions 9-10) is 01 to 28", uf);
+    let s1 = sum1(t, d);
+    let first = digit_ok(t, "voterId.R5", d, 11, s1, mode);
+    let s2 = sum2(t, d);
+    let second = digit_ok(t, "voterId.R6", d, 12, s2, mode);
+    uf_ok && first && second
+}
+
+/// The steps of `isValid`, for `brasili explain`.
+pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
+    let s = canonical("voterId.explain", value)?;
+    let ok = holds(&digits(&s), Mode::Permissive, t);
+    Ok((s, ok))
 }
 
 /// Whether `value` is a voter ID with valid check digits (`voterId.R1`-`voterId.R9`).
@@ -89,7 +132,7 @@ pub fn is_valid(value: &str) -> bool {
 /// [`is_valid`] with options.
 #[must_use]
 pub fn is_valid_with(value: &str, options: IsValidOptions) -> bool {
-    canonical("voterId.isValid", value).is_ok_and(|s| holds(&digits(&s), options.mode))
+    canonical("voterId.isValid", value).is_ok_and(|s| holds(&digits(&s), options.mode, &mut ()))
 }
 
 /// The canonical form, 12 digits. Checks the shape only (`voterId.R12`).
@@ -116,7 +159,7 @@ pub fn get_info(value: &str) -> Result<VoterIdInfo, Error> {
     else {
         return Err(invalid_input("voterId.getInfo", "voterId.R4"));
     };
-    if !holds(&digits(&s), Mode::Permissive) {
+    if !holds(&digits(&s), Mode::Permissive, &mut ()) {
         return Err(bad_check_digit("voterId.getInfo", "voterId.R8"));
     }
     Ok(VoterIdInfo { uf })
@@ -127,12 +170,12 @@ pub fn get_info(value: &str) -> Result<VoterIdInfo, Error> {
 pub fn generate() -> String {
     let mut d = random::digits(8);
     let uf = 1 + random::below(28);
-    let (hi, lo) = (uf / 10, uf % 10);
-    d.extend([hi, lo]);
-    let sp_or_mg = uf == 1 || uf == 2;
-    let dv1 = strict_digit(weighted(&d, &[2, 3, 4, 5, 6, 7, 8, 9]) % 11, sp_or_mg);
-    let dv2 = strict_digit(weighted(&[hi, lo, dv1], &[7, 8, 9]) % 11, sp_or_mg);
-    d.extend([dv1, dv2]);
+    d.extend([uf / 10, uf % 10]);
+    let sp_or_mg = is_sp_or_mg(&d);
+    for sum in [sum1, sum2] {
+        let r = sum(&mut (), &d) % 11;
+        d.push(strict_digit(&mut (), r, sp_or_mg));
+    }
     text(&d)
 }
 

@@ -11,8 +11,9 @@
 //! ```
 
 use crate::Error;
-use crate::check::weighted;
+use crate::check::{remainder, weighted};
 use crate::error::invalid_input;
+use crate::explain::{Outcome, Recorder, Trace};
 use crate::norm::canonical as normalise;
 
 const SEPARATORS: [char; 1] = [' '];
@@ -69,18 +70,37 @@ fn transliterate(c: char) -> u32 {
     }
 }
 
-/// The check digit of a canonical VIN (`vin.R7`): the weighted sum mod 11, with 10 written as `X`.
-fn check_char(s: &str) -> char {
+/// The 9th character that `strict` mode asks for (`vin.R7`, `vin.R8`).
+fn check_char(s: &str, t: &mut impl Trace) -> char {
     let values: Vec<u32> = s.chars().map(transliterate).collect();
-    char::from_digit(weighted(&values, &WEIGHTS) % 11, 10).unwrap_or('X')
+    t.note("vin.R8", || {
+        "a letter counts as the value from 1 to 9 the rule gives it".to_owned()
+    });
+    let sum = weighted(t, "vin.R7", 1.., &values, &WEIGHTS);
+    let r = remainder(t, "vin.R7", sum, 11);
+    char::from_digit(r, 10).unwrap_or_else(|| {
+        t.note("vin.R7", || "10 is written X".to_owned());
+        'X'
+    })
 }
 
-/// Holds for a canonical value: the model year code (`vin.R3`, `vin.R4`), and in strict mode the
-/// 9th position (`vin.R6`).
-fn holds(s: &str, mode: Mode) -> bool {
-    let model_year_ok = s.chars().nth(9).is_some_and(|c| MODEL_YEARS.contains(c));
-    let check_ok = mode == Mode::Permissive || s.chars().nth(8) == Some(check_char(s));
-    model_year_ok && check_ok
+fn holds(s: &str, mode: Mode, t: &mut impl Trace) -> bool {
+    let model_year = s.chars().nth(9).is_some_and(|c| MODEL_YEARS.contains(c));
+    let model_year_ok = t.rule("vin.R4", "position 10 is a model year code", model_year);
+    if mode == Mode::Permissive {
+        return model_year_ok;
+    }
+    let expected = check_char(s, t);
+    let ok = s.chars().nth(8) == Some(expected);
+    t.digit("vin.R6", [9], [expected], ok) && model_year_ok
+}
+
+/// The steps of `isValid` in strict mode, the only one that checks the digit (`vin.R9`), for
+/// `brasili explain`.
+pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
+    let s = canonical("vin.explain", value)?;
+    let ok = holds(&s, Mode::Strict, t);
+    Ok((s, ok))
 }
 
 /// Whether `value` is a VIN in permissive mode (`vin.R1`-`vin.R5`).
@@ -94,7 +114,7 @@ pub fn is_valid(value: &str) -> bool {
 /// [`is_valid`] with options. Strict mode also checks the 9th position (`vin.R6`).
 #[must_use]
 pub fn is_valid_with(value: &str, options: IsValidOptions) -> bool {
-    canonical("vin.isValid", value).is_ok_and(|s| holds(&s, options.mode))
+    canonical("vin.isValid", value).is_ok_and(|s| holds(&s, options.mode, &mut ()))
 }
 
 #[cfg(test)]

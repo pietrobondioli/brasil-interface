@@ -84,6 +84,43 @@ Passe `-` como primeiro argumento para ler uma entrada por linha da entrada padr
 cat cpfs.txt | brasili cpf is-valid - --json | jq -c .
 ```
 
+## Dígitos verificadores passo a passo (`explain`)
+
+`brasili explain <domínio> <valor>` mostra como cada dígito verificador é calculado: os caracteres, seus valores, os pesos, os produtos, a soma, o resto, a exceção que se aplicar, o dígito esperado e o dígito encontrado. Cada passo traz o id da regra na especificação. A saída é em inglês.
+
+```sh
+brasili explain cnpj 12.ABC.345/01DE-35
+```
+
+```text
+cnpj 12ABC34501DE35
+
+Check digit at position 13
+  cnpj.R4          a letter counts as its ASCII code minus 48 (A = 17, Z = 42)
+  cnpj.R5          each value times its weight
+    position     1    2    3    4    5    6    7    8    9   10   11   12
+    character    1    2    A    B    C    3    4    5    0    1    D    E
+    value        1    2   17   18   19    3    4    5    0    1   20   21
+    weight       5    4    3    2    9    8    7    6    5    4    3    2
+    product      5    8   51   36  171   24   28   30    0    4   60   42
+
+  cnpj.R5          sum = 459
+  cnpj.R5          459 mod 11 = 8
+  cnpj.R5          11 - 8 = 3
+  cnpj.R5          expected 3, found 3: ok
+...
+valid
+```
+
+- Domínios: `boleto`, `caepf`, `cei`, `certidao`, `cnh`, `cno`, `cnpj`, `cns`, `cpf`, `credit-card`, `gtin`, `iban`, `ie`, `isbn`, `legal-process`, `nfe-key`, `nfse-key`, `pis`, `pix-code`, `pix-key`, `renavam`, `rg`, `suframa`, `vin`, `voter-id`.
+- `ie` e `rg` dependem do estado, que vem depois do valor: `brasili explain ie 110.042.490.114 SP`.
+- `iban`, `legal-process` e `certidao` usam módulo 97, e `pix-code` usa um CRC. Eles não têm pesos: a tabela mostra o resto ou o CRC depois de cada caractere.
+- `vin` é explicado no modo `strict`, o único que confere o dígito.
+- Quando um dígito verificador anterior está errado, o seguinte ainda é calculado a partir do dígito escrito, e o texto avisa.
+- `--json` traz os mesmos dados, em `returns`.
+
+O comando sai com `0` para um valor válido. Um dígito verificador errado imprime todos os passos e sai com `1`. Um valor fora do formato imprime o erro da biblioteca e sai com `1`. Um domínio sem dígito verificador sai com `2` e a lista de domínios.
+
 ## Códigos de saída
 
 | Código | Significado |

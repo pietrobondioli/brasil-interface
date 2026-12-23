@@ -64,6 +64,10 @@ claude mcp add brasili -- brasili mcp
 
 Cada ferramenta declara `outputSchema` e retorna `structuredContent` acompanhado de texto JSON como fallback para clientes mais antigos. Todas são marcadas como `readOnly: true` e `destructive: false`; apenas `generate` não é idempotente (gera valores aleatórios de teste).
 
+## Dígitos verificadores passo a passo
+
+A ferramenta `inspect` também aceita a operação `explain`, a mesma do [`brasili explain`](/cli/): `{"domain": "cnpj", "op": "explain", "args": ["12ABC34501DE35"]}`. Um dígito verificador errado não é erro: o resultado traz os passos e `valid: false`.
+
 ## Segurança: offline por padrão
 
 <Aside type="caution" title="Acesso à rede exige permissão explícita">

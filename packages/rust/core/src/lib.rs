@@ -37,6 +37,8 @@ pub mod cst_ibs_cbs;
 pub mod currency;
 pub mod date;
 pub mod email;
+#[doc(hidden)]
+pub mod explain;
 pub mod gtin;
 pub mod iban;
 pub mod ie;

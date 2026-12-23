@@ -15,9 +15,12 @@ use rmcp::{ErrorData, RoleServer, ServerHandler, ServiceExt};
 use serde_json::{Map, Value};
 
 use crate::call::{self, Failure, Request};
+use crate::explain;
 use crate::generated::{COMMANDS, MCP_TOOLS};
 
 const API_TOOL: &str = "api_call";
+/// The tool that also has the op `explain`, which is no spec function (DEC-360).
+const INSPECT_TOOL: &str = "inspect";
 /// The option `api_call` does not take: whoever writes the tool call must not choose the host
 /// this machine sends requests to.
 const BASE_URL: &str = "baseUrl";
@@ -119,10 +122,14 @@ fn run_tool(
         .copied()
         .flatten()
         .find(|c| c.mcp_tool == tool && c.domain == domain && c.op == op);
-    let command = command.ok_or_else(|| {
-        Failure::request(tool, format!("no function {domain}.{op} for this tool"))
-    })?;
-    let id = command.id;
+    let id = match command {
+        Some(command) => command.id,
+        None if tool == INSPECT_TOOL && op == explain::OP => explain::OP,
+        None => {
+            let message = format!("no function {domain}.{op} for this tool");
+            return Err(Failure::request(tool, message));
+        }
+    };
     let args = arguments.get("args").and_then(Value::as_array);
     let args = args.ok_or_else(|| Failure::request(id, "args must be an array"))?;
     let empty = Map::new();
@@ -133,6 +140,9 @@ fn run_tool(
     if options.contains_key(BASE_URL) {
         let message = "baseUrl cannot be set from an MCP client";
         return Err(Failure::request(id, message));
+    }
+    if id == explain::OP {
+        return explain::call(domain, args, options);
     }
     call::run(&Request { id, args, options })
 }

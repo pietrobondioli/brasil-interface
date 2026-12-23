@@ -7,7 +7,8 @@
 //! assert!(cnh::is_valid("62472927637"));
 //! ```
 
-use crate::check::{all_same, digits, text, weighted};
+use crate::check::{NOT_ALL_SAME, all_same, digits, remainder, ten_is_zero, text, weighted};
+use crate::explain::{Outcome, Recorder, Trace};
 use crate::norm::canonical as normalise;
 use crate::{Error, random};
 
@@ -19,17 +20,42 @@ fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
 }
 
 /// DV1 and DV2 from the nine base digits (`cnh.R4`, `cnh.R5`).
-fn check_digits(d: &[u32]) -> [u32; 2] {
-    let r1 = weighted(d, &[9, 8, 7, 6, 5, 4, 3, 2, 1]) % 11;
-    let (dv1, dsc) = if r1 == 10 { (0, 2) } else { (r1, 0) };
-    let r2 = weighted(d, &[1, 2, 3, 4, 5, 6, 7, 8, 9]) % 11;
+fn check_digits(d: &[u32], t: &mut impl Trace) -> [u32; 2] {
+    let s1 = weighted(t, "cnh.R4", 1.., d, &[9, 8, 7, 6, 5, 4, 3, 2, 1]);
+    let r1 = remainder(t, "cnh.R4", s1, 11);
+    let dv1 = ten_is_zero(t, "cnh.R4", r1);
+    let dsc = if r1 == 10 {
+        t.note("cnh.R4", || "and sets a discount of 2 on DV2".to_owned());
+        2
+    } else {
+        0
+    };
+    t.digit("cnh.R4", [10], [dv1], d.get(9) == Some(&dv1));
+    let s2 = weighted(t, "cnh.R5", 1.., d, &[1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    let r2 = remainder(t, "cnh.R5", s2, 11);
     let x2 = if r2 >= dsc { r2 - dsc } else { r2 + 11 - dsc };
-    [dv1, if x2 >= 10 { 0 } else { x2 }]
+    if dsc > 0 {
+        t.note("cnh.R5", || {
+            let wrap = if r2 >= dsc { "" } else { " + 11" };
+            format!("discount from DV1: {r2} - {dsc}{wrap} = {x2}")
+        });
+    }
+    let dv2 = ten_is_zero(t, "cnh.R5", x2);
+    t.digit("cnh.R5", [11], [dv2], d.get(10) == Some(&dv2));
+    [dv1, dv2]
 }
 
-fn holds(d: &[u32]) -> bool {
-    let [dv1, dv2] = check_digits(d);
-    matches!(d, [.., a, b] if *a == dv1 && *b == dv2) && !all_same(d)
+fn holds(d: &[u32], t: &mut impl Trace) -> bool {
+    let [dv1, dv2] = check_digits(d, t);
+    let digits_ok = matches!(d, [.., a, b] if *a == dv1 && *b == dv2);
+    t.rule("cnh.R6", NOT_ALL_SAME, !all_same(d)) && digits_ok
+}
+
+/// The steps of `isValid`, for `brasili explain`.
+pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
+    let s = canonical("cnh.explain", value)?;
+    let ok = holds(&digits(&s), t);
+    Ok((s, ok))
 }
 
 /// Whether `value` is a CNH with valid check digits (`cnh.R1`-`cnh.R7`).
@@ -37,7 +63,7 @@ fn holds(d: &[u32]) -> bool {
 /// Never fails: any bad value gives `false`.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    canonical("cnh.isValid", value).is_ok_and(|s| holds(&digits(&s)))
+    canonical("cnh.isValid", value).is_ok_and(|s| holds(&digits(&s), &mut ()))
 }
 
 /// The canonical form, 11 digits. Checks the shape only (`cnh.R10`).
@@ -53,7 +79,7 @@ pub fn parse(value: &str) -> Result<String, Error> {
 #[must_use]
 pub fn generate() -> String {
     let mut d = random::digits_not_all_same(9);
-    d.extend(check_digits(&d));
+    d.extend(check_digits(&d, &mut ()));
     text(&d)
 }
 

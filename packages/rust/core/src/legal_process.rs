@@ -11,8 +11,9 @@
 //! );
 //! ```
 
-use crate::check::text;
+use crate::check::{digits, mod97_pair, remainder, text};
 use crate::error::bad_check_digit;
+use crate::explain::{Outcome, Recorder, Trace};
 use crate::norm::{canonical as normalise, mask};
 use crate::{Error, random};
 
@@ -55,18 +56,38 @@ fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
     )
 }
 
-/// `digits` read as one number, mod 97, one digit at a time so it never leaves `u32` range.
-fn mod97(digits: impl IntoIterator<Item = u32>) -> u32 {
-    digits.into_iter().fold(0, |r, d| (r * 10 + d) % 97)
+/// `legalProcess.R4`: with the check digits at the end, the 20 digits leave remainder 1 mod 97.
+fn holds(s: &str, t: &mut impl Trace) -> bool {
+    let digits = (1..).zip(digits(s));
+    let others = digits.filter(|(at, _)| !(8..=9).contains(at));
+    let written = s[7..9].parse().unwrap_or(0);
+    let expected = mod97_pair(t, "legalProcess.R3", others);
+    // 98 - expected is the remainder with `00` at the end, so this is the remainder with the digits.
+    let r = remainder(t, "legalProcess.R4", 98 - expected + written, 97);
+    let ok = r == 1;
+    t.note("legalProcess.R4", || {
+        format!("with {written:02} at the end the remainder is {r}; it must be 1")
+    });
+    // R5: a pair 97 above or below leaves the same remainder.
+    let twins = [
+        Some(expected),
+        expected.checked_sub(97),
+        Some(expected + 97),
+    ];
+    let accepted = twins.into_iter().flatten().filter(|dd| *dd < 100);
+    t.digit(
+        "legalProcess.R4",
+        8..=9,
+        accepted.map(|dd| format!("{dd:02}")),
+        ok,
+    )
 }
 
-/// The check (`legalProcess.R4`): `NNNNNNN AAAA J TR OOOO DD` as one number is 1 mod 97.
-/// `s` is a canonical 20-digit form.
-fn holds(s: &str) -> bool {
-    let (head, tail) = s.split_at(7);
-    let (check, rest) = tail.split_at(2);
-    let digits = head.chars().chain(rest.chars()).chain(check.chars());
-    mod97(digits.filter_map(|c| c.to_digit(10))) == 1
+/// The steps of `isValid`, for `brasili explain`.
+pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
+    let s = canonical("legalProcess.explain", value)?;
+    let ok = holds(&s, t);
+    Ok((s, ok))
 }
 
 /// Whether `value` is a CNJ process number whose check digits pass (`legalProcess.R1`, `R2`, `R4`).
@@ -74,7 +95,7 @@ fn holds(s: &str) -> bool {
 /// Never fails: any bad value gives `false`.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    canonical("legalProcess.isValid", value).is_ok_and(|s| holds(&s))
+    canonical("legalProcess.isValid", value).is_ok_and(|s| holds(&s, &mut ()))
 }
 
 /// Mask a process number as `NNNNNNN-DD.AAAA.J.TR.OOOO` (`legalProcess.R8`). Checks the shape
@@ -107,7 +128,7 @@ pub fn parse(value: &str) -> Result<String, Error> {
 /// fails.
 pub fn get_info(value: &str) -> Result<LegalProcessInfo, Error> {
     let s = canonical("legalProcess.getInfo", value)?;
-    if !holds(&s) {
+    if !holds(&s, &mut ()) {
         return Err(bad_check_digit("legalProcess.getInfo", "legalProcess.R4"));
     }
     Ok(LegalProcessInfo {
@@ -131,7 +152,11 @@ pub fn generate() -> String {
 pub fn generate_with(options: GenerateOptions) -> String {
     let head = random::digits(7);
     let rest = random::digits(11);
-    let check = 98 - mod97(head.iter().chain(&rest).copied().chain([0, 0]));
+    let check = mod97_pair(
+        &mut (),
+        "legalProcess.R3",
+        (1..).zip([&head[..], &rest].concat()),
+    );
     let s = format!("{}{check:02}{}", text(&head), text(&rest));
     if options.formatted { mask(MASK, &s) } else { s }
 }

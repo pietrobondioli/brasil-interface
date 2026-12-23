@@ -8,8 +8,9 @@
 //! ```
 
 use crate::Error;
-use crate::check::{digits, weighted};
+use crate::check::{digit_is, digits, mod10_complement, weighted};
 use crate::error::{bad_check_digit, invalid_input};
+use crate::explain::{Outcome, Recorder, Trace};
 use crate::norm::{bounded, canonical};
 
 const SEPARATORS: [char; 2] = ['-', ' '];
@@ -34,9 +35,17 @@ fn prefix_ok(s: &str) -> bool {
 
 /// Whether the 13th digit is the check digit: the first 12 weighted 1 and 3 alternately from the
 /// left, then `(10 - S mod 10) mod 10` (`isbn.R4`). `weighted` stops at the 12 weights.
-fn check_ok(d: &[u32]) -> bool {
-    let check = (10 - weighted(d, &WEIGHTS) % 10) % 10;
-    d.get(12) == Some(&check)
+fn check_ok(d: &[u32], t: &mut impl Trace) -> bool {
+    let sum = weighted(t, "isbn.R4", 1.., d, &WEIGHTS);
+    let expected = mod10_complement(t, "isbn.R4", sum);
+    digit_is(t, "isbn.R4", d, 13, expected)
+}
+
+/// The steps of `isValid`, for `brasili explain`.
+pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
+    let s = checked("isbn.explain", value)?;
+    let ok = check_ok(&digits(&s), t);
+    Ok((s, ok))
 }
 
 /// Whether `value` is an ISBN-13 with a prefix of 978 or 979 and the right check digit
@@ -53,7 +62,7 @@ pub fn is_valid(value: &str) -> bool {
         &LENGTHS,
         "isbn.R1",
     )
-    .is_ok_and(|s| prefix_ok(&s) && check_ok(&digits(&s)))
+    .is_ok_and(|s| prefix_ok(&s) && check_ok(&digits(&s), &mut ()))
 }
 
 /// The 13 digits with no separators. Checks the prefix (`isbn.R3`), not the check digit.
@@ -110,7 +119,7 @@ pub fn get_info(value: &str) -> Result<IsbnInfo, Error> {
     if !prefix_ok(&s) {
         return Err(invalid_input("isbn.getInfo", "isbn.R3"));
     }
-    if !check_ok(&digits(&s)) {
+    if !check_ok(&digits(&s), &mut ()) {
         return Err(bad_check_digit("isbn.getInfo", "isbn.R4"));
     }
     Ok(IsbnInfo {

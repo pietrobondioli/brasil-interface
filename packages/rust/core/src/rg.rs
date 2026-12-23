@@ -8,8 +8,9 @@
 //! assert_eq!(rg::is_valid("1234567890", "RS").unwrap_err().kind.as_str(), "unsupported");
 //! ```
 
-use crate::check::{digits, mod10, text, weighted};
-use crate::error::{bad_check_digit, invalid_argument, invalid_input, unsupported};
+use crate::check::{digits, mod10, remainder, text, weighted};
+use crate::error::{invalid_argument, invalid_input, unsupported};
+use crate::explain::{Outcome, Recorder, Trace};
 use crate::norm::{all_digits, bounded, mask};
 use crate::{Error, random, uf};
 
@@ -85,16 +86,31 @@ fn sp_shape(s: &str) -> bool {
 
 /// The SP check character of the eight digits `d` (`rg.R3`): `11 - (sum mod 11)`, with 11 giving
 /// `0` and 10 giving `X`.
-fn sp_check(d: &[u32]) -> char {
-    let check = (11 - weighted(d, &SP_WEIGHTS) % 11) % 11;
-    char::from_digit(check, 10).unwrap_or('X')
+fn sp_check(d: &[u32], t: &mut impl Trace) -> char {
+    let sum = weighted(t, "rg.R3", 1.., d, &SP_WEIGHTS);
+    let r = remainder(t, "rg.R3", sum, 11);
+    let check = (11 - r) % 11;
+    let written = char::from_digit(check, 10).unwrap_or('X');
+    t.note("rg.R3", || match r {
+        0 => "11 - 0 = 11, written 0".to_owned(),
+        1 => "11 - 1 = 10, written X".to_owned(),
+        _ => format!("11 - {r} = {check}"),
+    });
+    written
 }
 
-/// The check character of an SP value of [`sp_shape`]: the eighth byte is the body, the ninth
-/// the check (`rg.R3`).
-fn sp_check_ok(s: &str) -> bool {
-    let (body, last) = s.split_at(8);
-    last.starts_with(sp_check(&digits(body)))
+/// The check character of a canonical value (`rg.R3`, `rg.R5`, `rg.R7`).
+fn check_ok(rule: Rule, s: &str, t: &mut impl Trace) -> bool {
+    let d = digits(s);
+    match rule {
+        Rule::Sp => {
+            let expected = sp_check(&d, t);
+            t.digit("rg.R3", [9], [expected], s.ends_with(expected))
+        }
+        Rule::Rj => rj_check_ok("rg.R5", 1, &d, t),
+        // Position 1 is the `M`.
+        Rule::Mg => rj_check_ok("rg.R7", 2, &d, t),
+    }
 }
 
 /// Exactly `n` ASCII digits (`rg.R4`, `rg.R6`).
@@ -102,44 +118,35 @@ fn digits_only(s: &str, n: usize) -> bool {
     s.len() == n && all_digits(s)
 }
 
-/// The check digit of eight digits (`rg.R5`, `rg.R7`): the mod-10 digit of the first seven.
-fn rj_check_ok(s: &str) -> bool {
-    digits(s)
-        .split_last()
-        .is_some_and(|(last, body)| *last == mod10(body))
+/// The check digit of the eight digits `d`, the first at position `from`: the mod-10 digit of the
+/// first seven.
+fn rj_check_ok(rule: &'static str, from: usize, d: &[u32], t: &mut impl Trace) -> bool {
+    d.split_last().is_some_and(|(last, body)| {
+        let expected = mod10(t, rule, from.., body);
+        t.digit(rule, [from + 7], [expected], *last == expected)
+    })
 }
 
-/// SP: eight digits and a check character (`rg.R2`, `rg.R3`).
-fn sp(function: &'static str, value: &str, check: bool) -> Result<String, Error> {
-    let s = fold(value)
+/// SP: eight digits and a check character (`rg.R2`).
+fn sp(function: &'static str, value: &str) -> Result<String, Error> {
+    fold(value)
         .filter(|s| sp_shape(s))
-        .ok_or_else(|| invalid_input(function, "rg.R2"))?;
-    if check && !sp_check_ok(&s) {
-        return Err(bad_check_digit(function, "rg.R3"));
-    }
-    Ok(s)
+        .ok_or_else(|| invalid_input(function, "rg.R2"))
 }
 
-/// RJ: eight digits, the last one a check digit (`rg.R4`, `rg.R5`).
-fn rj(function: &'static str, value: &str, check: bool) -> Result<String, Error> {
-    let s = fold(value)
+/// RJ: eight digits, the last one a check digit (`rg.R4`).
+fn rj(function: &'static str, value: &str) -> Result<String, Error> {
+    fold(value)
         .filter(|s| digits_only(s, 8))
-        .ok_or_else(|| invalid_input(function, "rg.R4"))?;
-    if check && !rj_check_ok(&s) {
-        return Err(bad_check_digit(function, "rg.R5"));
-    }
-    Ok(s)
+        .ok_or_else(|| invalid_input(function, "rg.R4"))
 }
 
-/// MG: an optional `M`, then eight digits (`rg.R6`, `rg.R7`). The canonical form has the `M`.
-fn mg(function: &'static str, value: &str, check: bool) -> Result<String, Error> {
+/// MG: an optional `M`, then eight digits (`rg.R6`). The canonical form has the `M`.
+fn mg(function: &'static str, value: &str) -> Result<String, Error> {
     let s = fold(value).ok_or_else(|| invalid_input(function, "rg.R6"))?;
     let number = s.strip_prefix('M').unwrap_or(&s);
     if !digits_only(number, 8) {
         return Err(invalid_input(function, "rg.R6"));
-    }
-    if check && !rj_check_ok(number) {
-        return Err(bad_check_digit(function, "rg.R7"));
     }
     Ok(format!("M{number}"))
 }
@@ -151,17 +158,12 @@ fn other(function: &'static str, value: &str) -> Result<String, Error> {
         .ok_or_else(|| invalid_input(function, "rg.R8"))
 }
 
-/// The canonical value of `value` for `rule`. With `check`, also its check digit.
-fn canonical(
-    function: &'static str,
-    rule: Option<Rule>,
-    value: &str,
-    check: bool,
-) -> Result<String, Error> {
+/// The canonical value of `value` for `rule`. Checks the shape only.
+fn canonical(function: &'static str, rule: Option<Rule>, value: &str) -> Result<String, Error> {
     match rule {
-        Some(Rule::Sp) => sp(function, value, check),
-        Some(Rule::Rj) => rj(function, value, check),
-        Some(Rule::Mg) => mg(function, value, check),
+        Some(Rule::Sp) => sp(function, value),
+        Some(Rule::Rj) => rj(function, value),
+        Some(Rule::Mg) => mg(function, value),
         None => other(function, value),
     }
 }
@@ -180,11 +182,11 @@ fn sample(rule: Rule) -> String {
     match rule {
         Rule::Sp => {
             let d = random::digits(8);
-            format!("{}{}", text(&d), sp_check(&d))
+            format!("{}{}", text(&d), sp_check(&d, &mut ()))
         }
         Rule::Rj => {
             let d = random::digits(7);
-            format!("{}{}", text(&d), mod10(&d))
+            format!("{}{}", text(&d), mod10(&mut (), "rg.R5", 1.., &d))
         }
         Rule::Mg => format!("M{}", sample(Rule::Rj)),
     }
@@ -208,14 +210,28 @@ pub fn is_valid(value: &str, uf: &str) -> Result<bool, Error> {
 /// As [`is_valid`].
 pub fn is_valid_with(value: &str, uf: &str, options: IsValidOptions) -> Result<bool, Error> {
     let rule = uf_rule("rg.isValid", uf)?;
-    if options.check_digit && rule.is_none() {
-        return Err(unsupported(
-            "rg.isValid",
-            "rg.R9",
-            "the check digit is not written for this UF",
-        ));
-    }
-    Ok(canonical("rg.isValid", rule, value, options.check_digit).is_ok())
+    let check = if options.check_digit {
+        Some(require_rule("rg.isValid", rule)?)
+    } else {
+        None
+    };
+    Ok(canonical("rg.isValid", rule, value)
+        .is_ok_and(|s| check.is_none_or(|rule| check_ok(rule, &s, &mut ()))))
+}
+
+/// The rule of a UF whose check digit is written; any other UF is refused (`rg.R9`).
+fn require_rule(function: &'static str, rule: Option<Rule>) -> Result<Rule, Error> {
+    let message = "the check digit is not written for this UF";
+    rule.ok_or_else(|| unsupported(function, "rg.R9", message))
+}
+
+/// The steps of `isValid`, for `brasili explain`.
+pub(crate) fn explain(value: &str, uf: &str, t: &mut Recorder) -> Outcome {
+    let rule = uf_rule("rg.explain", uf)?;
+    let check = require_rule("rg.explain", rule)?;
+    let s = canonical("rg.explain", rule, value)?;
+    let ok = check_ok(check, &s, t);
+    Ok((s, ok))
 }
 
 /// The display form of the RG of `uf`: SP `dd.ddd.ddd-d`, RJ `d.ddd.ddd-d`, MG unmasked. Checks
@@ -227,7 +243,7 @@ pub fn is_valid_with(value: &str, uf: &str, options: IsValidOptions) -> Result<b
 /// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) for a value of the wrong shape.
 pub fn format(value: &str, uf: &str) -> Result<String, Error> {
     let rule = uf_rule("rg.format", uf)?;
-    Ok(mask_of(rule, &canonical("rg.format", rule, value, false)?))
+    Ok(mask_of(rule, &canonical("rg.format", rule, value)?))
 }
 
 /// The canonical form of the RG of `uf`, without separators. Checks the shape only.
@@ -236,7 +252,7 @@ pub fn format(value: &str, uf: &str) -> Result<String, Error> {
 ///
 /// As [`format()`].
 pub fn parse(value: &str, uf: &str) -> Result<String, Error> {
-    canonical("rg.parse", uf_rule("rg.parse", uf)?, value, false)
+    canonical("rg.parse", uf_rule("rg.parse", uf)?, value)
 }
 
 /// A random RG of SP, RJ or MG, unmasked. Test data only (`rg.R10`).

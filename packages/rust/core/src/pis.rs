@@ -5,7 +5,8 @@
 //! assert!(pis::is_valid("120.12345.67-2"));
 //! ```
 
-use crate::check::{all_same, digits, mod11_complement, text, weighted};
+use crate::check::{all_same, digit_is, digits, mod11_complement, text, weighted};
+use crate::explain::{Outcome, Recorder, Trace};
 use crate::norm::{canonical as normalise, mask};
 use crate::{Error, random};
 
@@ -24,13 +25,23 @@ fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
     normalise(function, value, &SEPARATORS, false, &LENGTHS, "pis.R1")
 }
 
-/// The check digit over the first ten digits (`pis.R3`, `pis.R4`).
-fn check_digit(d: &[u32]) -> u32 {
-    mod11_complement(weighted(d, &[3, 2, 9, 8, 7, 6, 5, 4, 3, 2]))
+/// Digit 11 (`pis.R3`, `pis.R4`). Reads the first ten digits of `d`.
+fn check_digit(d: &[u32], t: &mut impl Trace) -> u32 {
+    let sum = weighted(t, "pis.R3", 1.., d, &[3, 2, 9, 8, 7, 6, 5, 4, 3, 2]);
+    mod11_complement(t, "pis.R4", sum)
 }
 
-fn holds(d: &[u32]) -> bool {
-    d.get(10) == Some(&check_digit(d)) && !all_same(d)
+fn holds(d: &[u32], t: &mut impl Trace) -> bool {
+    let expected = check_digit(d, t);
+    let ok = digit_is(t, "pis.R5", d, 11, expected);
+    t.rule("pis.R6", "the digits are not all 0", !all_same(d)) && ok
+}
+
+/// The steps of `isValid`, for `brasili explain`.
+pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
+    let s = canonical("pis.explain", value)?;
+    let ok = holds(&digits(&s), t);
+    Ok((s, ok))
 }
 
 /// Whether `value` is a PIS with a valid check digit (`pis.R1`-`pis.R6`).
@@ -38,7 +49,7 @@ fn holds(d: &[u32]) -> bool {
 /// Never fails: any bad value gives `false`.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    canonical("pis.isValid", value).is_ok_and(|s| holds(&digits(&s)))
+    canonical("pis.isValid", value).is_ok_and(|s| holds(&digits(&s), &mut ()))
 }
 
 /// Mask a PIS (`pis.R7`). Checks the shape only.
@@ -69,7 +80,7 @@ pub fn generate() -> String {
 #[must_use]
 pub fn generate_with(options: GenerateOptions) -> String {
     let mut d = random::digits_not_all_same(10);
-    d.push(check_digit(&d));
+    d.push(check_digit(&d, &mut ()));
     if options.formatted {
         mask(MASK, &text(&d))
     } else {
