@@ -129,6 +129,24 @@ void main() {
         },
       },
     );
+    for (final option in ['gender', 'fourteen']) {
+      final rule = option == 'gender' ? 'number.R8' : 'number.R9';
+      expect(
+        respond(
+          '{"fn": "number.convertToWords", "args": ["1"], '
+          '"options": {"$option": "x"}}',
+        ),
+        {
+          'error': {
+            'kind': 'invalid_argument',
+            'function': 'number.convertToWords',
+            'message': isNotEmpty,
+            'rule': rule,
+            'field': option,
+          },
+        },
+      );
+    }
     expect(
       respond(
         '{"fn": "vin.isValid", "args": ["1M8GDM9AXKP042788"], '
