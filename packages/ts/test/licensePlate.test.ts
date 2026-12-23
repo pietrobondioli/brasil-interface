@@ -46,6 +46,9 @@ describe("licensePlate.format", () => {
       rule: "licensePlate.R2",
     });
     expect(thrown(() => licensePlate.format("ABC1Ç23"))).toMatchObject({ rule: "licensePlate.R3" });
+    expect(thrown(() => licensePlate.format("ÇABC/1234"))).toMatchObject({
+      rule: "licensePlate.R2",
+    });
     expect(thrown(() => licensePlate.format("ABC1DE3"))).toMatchObject({ rule: "licensePlate.R4" });
     expect(thrown(() => licensePlate.format("AB1C234"))).toMatchObject({ rule: "licensePlate.R4" });
   });

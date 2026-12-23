@@ -7,6 +7,7 @@ defmodule BrasilInterface.Cep do
   `generate/1` is test data only.
   """
 
+  alias BrasilInterface.Data.CepCepRanges
   alias BrasilInterface.Digits
   alias BrasilInterface.Error
   alias BrasilInterface.Normalise
@@ -34,6 +35,73 @@ defmodule BrasilInterface.Cep do
     value
     |> format()
     |> Error.unwrap!()
+  end
+
+  defmodule State do
+    @moduledoc "The UF that owns a CEP's range (cep.R19)."
+    @enforce_keys [:uf]
+    defstruct [:uf]
+
+    @type t :: %__MODULE__{uf: String.t()}
+  end
+
+  @doc "The canonical form, 8 digits with no mask. A bad shape is invalid_input (cep.R1 to R3)."
+  @spec parse(term()) :: {:ok, String.t()} | {:error, Error.t()}
+  def parse(value), do: canonical("cep.parse", value)
+
+  @doc "Like `parse/1`, raising on error."
+  @spec parse!(term()) :: String.t()
+  def parse!(value) do
+    value
+    |> parse()
+    |> Error.unwrap!()
+  end
+
+  @doc """
+  The UF that owns the CEP's range (cep.R19). A bad shape is invalid_input (cep.R1 to R3);
+  00000000 to 00999999 is out_of_range (cep.R21); a CEP in a range with no UF is unsupported (cep.R20).
+  """
+  @spec get_state(term()) :: {:ok, State.t()} | {:error, Error.t()}
+  def get_state(value) do
+    with {:ok, s} <- canonical("cep.getState", value) do
+      if s < "01000000" do
+        {:error,
+         Error.new(
+           :out_of_range,
+           "cep.getState",
+           "cep.getState: 00000000 to 00999999 is out of range",
+           "cep.R21"
+         )}
+      else
+        state_of(s)
+      end
+    end
+  end
+
+  @doc "Like `get_state/1`, raising on error."
+  @spec get_state!(term()) :: State.t()
+  def get_state!(value) do
+    value
+    |> get_state()
+    |> Error.unwrap!()
+  end
+
+  # The table covers 01000000 to 99999999 with no gap (cep.R22): the first range that ends at or after s holds it.
+  defp state_of(s) do
+    [_start, _end, uf, _note] =
+      Enum.find(CepCepRanges.rows(), fn [_start, finish, _uf, _note] -> s <= finish end)
+
+    if uf == "" do
+      {:error,
+       Error.new(
+         :unsupported,
+         "cep.getState",
+         "cep.getState: no UF for this CEP range",
+         "cep.R20"
+       )}
+    else
+      {:ok, %State{uf: uf}}
+    end
   end
 
   @doc "Return a random 8-digit CEP in canonical form, or masked with `formatted: true`. Test data only (cep.R7)."

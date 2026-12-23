@@ -7,3 +7,5 @@ const _: fn(&str) -> bool = cep::is_valid;
 const _: fn(&str) -> Result<String, Error> = cep::format;
 const _: fn() -> String = cep::generate;
 const _: fn(cep::GenerateOptions) -> String = cep::generate_with;
+const _: fn(&str) -> Result<String, Error> = cep::parse;
+const _: fn(&str) -> Result<cep::CepState, Error> = cep::get_state;

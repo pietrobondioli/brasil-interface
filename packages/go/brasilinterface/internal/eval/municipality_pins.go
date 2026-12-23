@@ -9,6 +9,8 @@ import (
 
 // Signature pins: each fails to build when a public function drifts from the spec.
 var (
-	_ func(string) (municipality.Info, bool) = municipality.GetByCode
-	_ func(string, string) (*string, error)  = municipality.GetCodeByName
+	_ func(string) (municipality.Info, bool)    = municipality.GetByCode
+	_ func(string, string) (*string, error)     = municipality.GetCodeByName
+	_ func() []municipality.Info                = municipality.List
+	_ func(string) ([]municipality.Info, error) = municipality.ListByAreaCode
 )

@@ -13,6 +13,7 @@ final class Pins
     public static function check(): array
     {
         return [
+            ...AreaCodePins::check(),
             ...BankPins::check(),
             ...BoletoPins::check(),
             ...CaepfPins::check(),

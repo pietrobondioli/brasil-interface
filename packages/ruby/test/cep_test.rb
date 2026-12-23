@@ -42,6 +42,40 @@ class CepTest < Minitest::Test
     assert_error(:invalid_input, "cep.format", "cep.R1") { CEP.format(nil) }
   end
 
+  def test_parse_gives_the_canonical_eight_digits
+    assert_equal "01310100", CEP.parse("01310-100")
+    assert_equal "01310100", CEP.parse(" 01310.100 ")
+  end
+
+  def test_parse_names_the_rule_each_break_breaks
+    assert_error(:invalid_input, "cep.parse", "cep.R1") { CEP.parse("1310100") }
+    assert_error(:invalid_input, "cep.parse", "cep.R2") { CEP.parse("01310/100") }
+    assert_error(:invalid_input, "cep.parse", "cep.R3") { CEP.parse("01310-10a") }
+  end
+
+  def test_a_symbol_is_r2_even_after_a_letter
+    assert_error(:invalid_input, "cep.format", "cep.R2") { CEP.format("0131a/100") }
+    assert_error(:invalid_input, "cep.getState", "cep.R2") { CEP.get_state("01310/10a") }
+  end
+
+  def test_get_state_gives_the_uf_that_owns_the_range
+    assert_equal "SP", CEP.get_state("01311-000").uf
+    assert_equal "RO", CEP.get_state("78900000").uf
+  end
+
+  def test_get_state_names_the_rule_of_a_bad_shape
+    assert_error(:invalid_input, "cep.getState", "cep.R1") { CEP.get_state("1310100") }
+    assert_error(:invalid_input, "cep.getState", "cep.R3") { CEP.get_state("01310-10a") }
+  end
+
+  def test_get_state_raises_out_of_range_below_01000000
+    assert_error(:out_of_range, "cep.getState", "cep.R21") { CEP.get_state("00500-000") }
+  end
+
+  def test_get_state_raises_unsupported_for_a_range_with_no_uf
+    assert_error(:unsupported, "cep.getState", "cep.R20") { CEP.get_state("69300-000") }
+  end
+
   def test_generate_is_valid_in_canonical_form
     value = CEP.generate
 

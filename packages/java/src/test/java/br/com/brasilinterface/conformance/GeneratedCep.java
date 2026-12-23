@@ -3,6 +3,7 @@
 package br.com.brasilinterface.conformance;
 
 import br.com.brasilinterface.Cep;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -17,13 +18,17 @@ final class GeneratedCep {
       Map.ofEntries(
           Map.entry("cep.format", Set.of()),
           Map.entry("cep.generate", Set.of("formatted")),
-          Map.entry("cep.isValid", Set.of()));
+          Map.entry("cep.getState", Set.of()),
+          Map.entry("cep.isValid", Set.of()),
+          Map.entry("cep.parse", Set.of()));
 
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "cep.isValid" -> cepIsValid(args);
       case "cep.format" -> cepFormat(args);
       case "cep.generate" -> cepGenerate(o);
+      case "cep.parse" -> cepParse(args);
+      case "cep.getState" -> cepGetState(args);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
   }
@@ -43,5 +48,22 @@ final class GeneratedCep {
     Adapter.flag("cep.generate", o, "formatted").ifPresent(b::formatted);
     var options = b.build();
     return Cep.generate(options);
+  }
+
+  private static @Nullable Object cepParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cep.parse(value);
+  }
+
+  private static @Nullable Object cepGetState(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = Cep.getState(value);
+    return cepStateJson(result);
+  }
+
+  private static Object cepStateJson(Cep.CepState i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("uf", i.uf());
+    return json;
   }
 }

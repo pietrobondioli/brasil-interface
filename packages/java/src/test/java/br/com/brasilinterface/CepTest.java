@@ -94,4 +94,35 @@ class CepTest {
   void nullOptionsMeanTheDefaults() {
     assertTrue(Cep.generate((Cep.GenerateOptions) null).matches("[0-9]{8}"));
   }
+
+  @Test
+  void parseGivesTheEightDigits() {
+    assertEquals("01310100", Cep.parse(" 01310-100 "));
+    assertEquals("01311000", Cep.parse("01311.000"));
+    BrasilInterfaceException error =
+        assertThrows(BrasilInterfaceException.class, () -> Cep.parse("1310100"));
+    assertEquals("cep.parse", error.getFunction());
+    assertEquals("cep.R1", error.getRule());
+  }
+
+  @Test
+  void getStateGivesTheUfOfTheRange() {
+    assertEquals("SP", Cep.getState("01310-100").uf());
+  }
+
+  @Test
+  void getStateRaisesOutOfRangeBelowTheFirstRange() {
+    BrasilInterfaceException error =
+        assertThrows(BrasilInterfaceException.class, () -> Cep.getState("00999999"));
+    assertEquals(ErrorKind.OUT_OF_RANGE, error.getKind());
+    assertEquals("cep.R21", error.getRule());
+  }
+
+  @Test
+  void getStateRaisesUnsupportedForRangeWithNoUf() {
+    BrasilInterfaceException error =
+        assertThrows(BrasilInterfaceException.class, () -> Cep.getState("01000500"));
+    assertEquals(ErrorKind.UNSUPPORTED, error.getKind());
+    assertEquals("cep.R20", error.getRule());
+  }
 }

@@ -38,3 +38,25 @@ class PinCepGenerate(Protocol):
 
 
 pin_cep_generate: PinCepGenerate = cep.generate
+
+
+class PinCepParse(Protocol):
+    """Signature of cep.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_cep_parse: PinCepParse = cep.parse
+
+
+class PinCepGetState(Protocol):
+    """Signature of cep.getState. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> cep.CepState:
+        """Call the function."""
+        ...
+
+
+pin_cep_get_state: PinCepGetState = cep.get_state

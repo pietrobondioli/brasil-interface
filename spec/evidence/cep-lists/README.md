@@ -1,6 +1,6 @@
 # CEP lists: comparison only
 
-These lists are not a basis of `spec/data/cep-ranges.json` (DEC-151). None of their files is kept in this repo. Each one is linked from `spec/catalog/sources.json` (commit, fetch date, sha256) and `spec/evidence/index.json`. The copies were removed in afd9241 and remain in git history at 33b75f9.
+These lists are not a basis of `spec/data/cepRanges.json` (DEC-151). None of their files is kept in this repo. Each one is linked from `spec/catalog/sources.json` (commit, fetch date, sha256) and `spec/evidence/index.json`. The copies were removed in afd9241 and remain in git history at 33b75f9.
 
 Only `crosscheck.json` is kept here: one CEP per state, from official site pages (search results, not fetched or archived). Each CEP lands in the settled range of its state (R19 in `spec/domains/cep`).
 

@@ -160,6 +160,16 @@ fn batch_reads_the_first_argument_and_keeps_the_others() -> TestResult {
 }
 
 #[test]
+fn municipality_list_prints_every_municipality() -> TestResult {
+    // municipality.list has no shared case (DEC-256), so this is the only CLI check of it.
+    let output = run(&["municipality", "list"])?;
+    assert_eq!(output.status.code(), Some(0));
+    let rows: Value = serde_json::from_slice(&output.stdout)?;
+    assert_eq!(rows.as_array().map(Vec::len), Some(5571));
+    Ok(())
+}
+
+#[test]
 fn usage_errors_exit_2() -> TestResult {
     assert_eq!(run(&["cpf", "is-valid"])?.status.code(), Some(2));
     assert_eq!(run(&["cpf", "generate", "x"])?.status.code(), Some(2));

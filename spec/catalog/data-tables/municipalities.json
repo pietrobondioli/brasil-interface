@@ -6,8 +6,7 @@
   ],
   "licence": "IBGE public data",
   "usedBy": [
-    "municipality.*",
-    "areaCode.*"
+    "municipality.*"
   ],
   "partialHolds": [],
   "status": "ship",

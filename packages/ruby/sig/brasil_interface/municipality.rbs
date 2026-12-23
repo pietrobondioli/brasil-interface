@@ -11,5 +11,7 @@ module BrasilInterface
 
     def self?.get_by_code: (value code) -> MunicipalityInfo?
     def self?.get_code_by_name: (value name, value uf) -> String?
+    def self?.list: () -> Array[MunicipalityInfo]
+    def self?.list_by_area_code: (value ddd) -> Array[MunicipalityInfo]
   end
 end

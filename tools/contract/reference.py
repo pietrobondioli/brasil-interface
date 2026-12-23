@@ -47,7 +47,7 @@ def contract(domain: str) -> tuple[dict[str, Any], Path]:
     return json.loads(path.read_text()), path
 
 
-def answer(fn: str, args: list[object], options: dict[str, Any]) -> dict[str, Any]:
-    """Return `{"returns": ...}` or `{"error": {"kind": ...}}` for one call."""
+def answer(fn: str, args: list[object], options: dict[str, Any]) -> dict[str, Any] | None:
+    """Return `{"returns": ...}` or `{"error": {"kind": ...}}` for one call, None when the evaluator has none."""
     body, path = contract(fn.split(".", maxsplit=1)[0])
     return evaluator().run(body, {"fn": fn, "args": args, "options": options}, path)

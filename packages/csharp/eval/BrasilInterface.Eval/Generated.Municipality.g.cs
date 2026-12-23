@@ -17,6 +17,8 @@ internal static class MunicipalityRegistry
         {
             ["municipality.getByCode"] = [],
             ["municipality.getCodeByName"] = [],
+            ["municipality.list"] = [],
+            ["municipality.listByAreaCode"] = [],
         };
 
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
@@ -24,5 +26,7 @@ internal static class MunicipalityRegistry
         {
             ["municipality.getByCode"] = r => Municipality.GetByCode(Args.Str(r, 0)),
             ["municipality.getCodeByName"] = r => Municipality.GetCodeByName(Args.Str(r, 0), Args.Str(r, 1)),
+            ["municipality.list"] = r => Municipality.List(),
+            ["municipality.listByAreaCode"] = r => Municipality.ListByAreaCode(Args.Str(r, 0)),
         };
 }

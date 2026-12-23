@@ -1,4 +1,4 @@
-"""Checks spec/data/cep-ranges.json against the Receita CNPJ and CNES totals (DEC-151).
+"""Checks spec/data/cepRanges.json against the Receita CNPJ and CNES totals (DEC-151).
 
 The table is derived from the committed totals per CEP block and state. CNES is a
 second source: it must not contradict any settled range, and it alone may settle a
@@ -16,7 +16,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 EVID = ROOT / "spec/evidence/cep-receita"
-DATA = ROOT / "spec/data/cep-ranges.json"
+DATA = ROOT / "spec/data/cepRanges.json"
 CROSS = ROOT / "spec/evidence/cep-lists/crosscheck.json"
 MIN_ROWS = 5  # our choice (DEC-151); 3 and 10 only test stability
 SHARE = 0.95

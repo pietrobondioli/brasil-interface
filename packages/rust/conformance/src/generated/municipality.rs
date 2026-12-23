@@ -5,3 +5,6 @@ use brasil_interface::{Error, municipality};
 
 const _: fn(&str) -> Option<municipality::MunicipalityInfo> = municipality::get_by_code;
 const _: fn(&str, &str) -> Result<Option<String>, Error> = municipality::get_code_by_name;
+const _: fn() -> Vec<municipality::MunicipalityInfo> = municipality::list;
+const _: fn(&str) -> Result<Vec<municipality::MunicipalityInfo>, Error> =
+    municipality::list_by_area_code;

@@ -142,6 +142,30 @@ pub const COMMANDS: &[CommandSpec] = &[
             },
         ],
     },
+    CommandSpec {
+        id: "cep.parse",
+        domain: "cep",
+        op: "parse",
+        cli_domain: "cep",
+        cli_op: "parse",
+        params: &[("value", Kind::Text)],
+        summary: "The canonical form of a CEP: 8 digits, no mask. invalid_input if the shape does not match.",
+        help: "The canonical form of a CEP: 8 digits, no mask. invalid_input if the shape does not match.\n\nProvenance: official, sources: Guia de Endereçamento; Secondary research compilation (Dec 2026), Part E public APIs.",
+        mcp_tool: "parse",
+        options: &[],
+    },
+    CommandSpec {
+        id: "cep.getState",
+        domain: "cep",
+        op: "getState",
+        cli_domain: "cep",
+        cli_op: "get-state",
+        params: &[("value", Kind::Text)],
+        summary: "The UF of a CEP, from the CEP ranges of each UF. Raises for a CEP in a range with no UF or outside the table.",
+        help: "The UF of a CEP, from the CEP ranges of each UF. Raises for a CEP in a range with no UF or outside the table.\n\nProvenance: consensus, sources: Guia de Endereçamento; Receita Federal, CNPJ open data: Estabelecimentos (CEP and UF of each establishment); DATASUS, CNES base de dados (health establishments: CEP and municipality code); Receita Federal, Dados Públicos CNPJ page (footer licence); Official tribunal and government site pages naming one CEP per state (cross-check).",
+        mcp_tool: "inspect",
+        options: &[],
+    },
 ];
 
 pub const MCP_MEMBERS: &[McpMember] = &[
@@ -180,6 +204,20 @@ pub const MCP_MEMBERS: &[McpMember] = &[
         output: "{\"type\":\"string\"}",
         object: false,
     },
+    McpMember {
+        tool: "parse",
+        line: "- cep.parse(value): The canonical form of a CEP: 8 digits, no mask. invalid_input if the shape does not match. Provenance: official, sources: Guia de Endereçamento; Secondary research compilation (Dec 2026), Part E public APIs.",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"cep\"},\"op\":{\"type\":\"string\",\"const\":\"parse\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"string\"}",
+        object: false,
+    },
+    McpMember {
+        tool: "inspect",
+        line: "- cep.getState(value): The UF of a CEP, from the CEP ranges of each UF. Raises for a CEP in a range with no UF or outside the table. Provenance: consensus, sources: Guia de Endereçamento; Receita Federal, CNPJ open data: Estabelecimentos (CEP and UF of each establishment); DATASUS, CNES base de dados (health establishments: CEP and municipality code); Receita Federal, Dados Públicos CNPJ page (footer licence); Official tribunal and government site pages naming one CEP per state (cross-check).",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"cep\"},\"op\":{\"type\":\"string\",\"const\":\"getState\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"object\",\"properties\":{\"uf\":{\"type\":\"string\"}},\"required\":[\"uf\"],\"additionalProperties\":false}",
+        object: true,
+    },
 ];
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
@@ -189,6 +227,8 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
         "isValid" => call_cep_is_valid(request),
         "format" => call_cep_format(request),
         "generate" => call_cep_generate(request),
+        "parse" => call_cep_parse(request),
+        "getState" => call_cep_get_state(request),
         _ => Err(request.unknown()),
     }
 }
@@ -248,6 +288,18 @@ fn call_cep_generate(request: &Request) -> Result<Value, Failure> {
     Ok(Value::from(result))
 }
 
+fn call_cep_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cep::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cep_get_state(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cep::get_state(value)?;
+    Ok(cep_cep_state(&result))
+}
+
 fn cep_apis_cep_address(item: &brasil_interface_apis::cep::CepAddress) -> Value {
     json!({
         "cep": item.cep,
@@ -255,5 +307,11 @@ fn cep_apis_cep_address(item: &brasil_interface_apis::cep::CepAddress) -> Value 
         "city": item.city,
         "neighborhood": item.neighborhood,
         "street": item.street,
+    })
+}
+
+fn cep_cep_state(item: &cep::CepState) -> Value {
+    json!({
+        "uf": item.uf,
     })
 }

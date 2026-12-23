@@ -15,4 +15,12 @@ export const entries: Readonly<Record<string, Entry>> = {
     options: ["formatted"],
     call: (_a, o) => cep.generate(o as cep.GenerateOptions),
   },
+  "cep.parse": {
+    options: [],
+    call: (a) => cep.parse(a[0] as string),
+  },
+  "cep.getState": {
+    options: [],
+    call: (a) => cep.getState(a[0] as string),
+  },
 };

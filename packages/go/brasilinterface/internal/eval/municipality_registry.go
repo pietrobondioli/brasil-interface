@@ -33,9 +33,21 @@ func init() {
 			}
 			return municipality.GetCodeByName(v0, v1)
 		},
+		"municipality.list": func(_ []any, _ map[string]any) (any, error) {
+			return municipality.List(), nil
+		},
+		"municipality.listByAreaCode": func(a []any, _ map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			return municipality.ListByAreaCode(v0)
+		},
 	})
 	maps.Copy(optionKeys, map[string][]string{
-		"municipality.getByCode":     {},
-		"municipality.getCodeByName": {},
+		"municipality.getByCode":      {},
+		"municipality.getCodeByName":  {},
+		"municipality.list":           {},
+		"municipality.listByAreaCode": {},
 	})
 }

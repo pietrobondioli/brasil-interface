@@ -372,8 +372,11 @@ def pin(p: Package, d: model.Domain, f: model.Function) -> list[str]:
         opening = "{" if options and not params else ""
         closing = "});" if options else ");"
         first = f"typedef Pin{stem} = {head}{opening}"
+        flat = f"    {head}{', '.join(both)});"
         if len(first) <= WIDTH:
             typedef = [first, *body, closing]
+        elif len(flat) <= WIDTH:  # dart format breaks after `=` and keeps the signature on one line
+            typedef = [f"typedef Pin{stem} =", flat]
         else:  # dart format breaks after `=` and indents the signature by four
             typedef = [f"typedef Pin{stem} =", f"    {head}{opening}", *(f"    {x}" for x in body), f"    {closing}"]
     target = f"{alias(d)}.{names.camel(f.op)}"

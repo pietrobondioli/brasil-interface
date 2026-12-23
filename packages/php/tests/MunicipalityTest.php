@@ -50,4 +50,38 @@ final class MunicipalityTest extends TestCase
             self::assertSame('municipality.getCodeByName', $e->function);
         }
     }
+
+    public function testListGivesEveryMunicipalityInCodeOrder(): void
+    {
+        $everyone = Municipality::list();
+
+        self::assertCount(5571, $everyone);
+        self::assertSame('1100015', $everyone[0]->code);
+        self::assertSame("Alta Floresta D'Oeste", $everyone[0]->name);
+        self::assertSame('RO', $everyone[0]->uf);
+        self::assertSame('5300108', $everyone[5570]->code);
+        self::assertSame('Brasília', $everyone[5570]->name);
+        self::assertSame('DF', $everyone[5570]->uf);
+    }
+
+    public function testListByAreaCodeGivesTheMunicipalitiesOfTheDddInCodeOrder(): void
+    {
+        $rows = Municipality::listByAreaCode(' 69 ');
+
+        self::assertCount(52, $rows);
+        self::assertSame('1100015', $rows[0]->code);
+    }
+
+    public function testListByAreaCodeNamesR11ForAWrongShapeAndForAnUnknownDdd(): void
+    {
+        foreach (['6', '10'] as $ddd) {
+            try {
+                Municipality::listByAreaCode($ddd);
+                self::fail('expected invalid_input');
+            } catch (BrasilInterfaceException $e) {
+                self::assertSame(ErrorKind::InvalidInput, $e->kind);
+                self::assertSame('municipality.R11', $e->rule);
+            }
+        }
+    }
 }

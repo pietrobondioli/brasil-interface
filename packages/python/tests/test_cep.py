@@ -49,6 +49,7 @@ def test_format_applies_the_mask() -> None:
         ("013101000", "cep.R1"),
         ("01310/100", "cep.R2"),
         ("01310-10a", "cep.R3"),
+        ("0131a/100", "cep.R2"),
         ("\uff10\uff11\uff13\uff11\uff10\uff11\uff10\uff10", "cep.R3"),
         (cast("str", None), "cep.R1"),
     ],
@@ -59,6 +60,22 @@ def test_format_raises_invalid_input_naming_the_rule_broken(value: str, rule: st
         cep.format(value)
     assert caught.value.kind == ErrorKind.INVALID_INPUT
     assert caught.value.function == "cep.format"
+    assert caught.value.rule == rule
+
+
+@pytest.mark.parametrize(
+    ("value", "rule"),
+    [
+        ("0000", "cep.R1"),
+        ("0000/000", "cep.R2"),
+    ],
+)
+def test_get_state_checks_the_shape_before_the_range(value: str, rule: str) -> None:
+    """A wrong shape is invalid_input even when it sorts below 01000000 (R1 to R3 before R21)."""
+    with pytest.raises(BrasilInterfaceError) as caught:
+        cep.get_state(value)
+    assert caught.value.kind == ErrorKind.INVALID_INPUT
+    assert caught.value.function == "cep.getState"
     assert caught.value.rule == rule
 
 

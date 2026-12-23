@@ -19,10 +19,16 @@ final class CepPins
         $cepFormat = Cep::format(...);
         /** @var \Closure(bool=): (string) $cepGenerate */
         $cepGenerate = Cep::generate(...);
+        /** @var \Closure(string): (string) $cepParse */
+        $cepParse = Cep::parse(...);
+        /** @var \Closure(string): (\BrasilInterface\CepState) $cepGetState */
+        $cepGetState = Cep::getState(...);
         return [
             $cepIsValid,
             $cepFormat,
             $cepGenerate,
+            $cepParse,
+            $cepGetState,
         ];
     }
 }

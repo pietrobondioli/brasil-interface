@@ -8,3 +8,7 @@ export const pinCepFormat: PinCepFormat = cep.format;
 type PinCepGenerate = (options?: cep.GenerateOptions) => string;
 export const pinCepGenerate: PinCepGenerate = cep.generate;
 export const optsCepGenerate: cep.GenerateOptions = { formatted: false };
+type PinCepParse = (value: string) => string;
+export const pinCepParse: PinCepParse = cep.parse;
+type PinCepGetState = (value: string) => cep.CepState;
+export const pinCepGetState: PinCepGetState = cep.getState;

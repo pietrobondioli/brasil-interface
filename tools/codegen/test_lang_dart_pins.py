@@ -81,7 +81,20 @@ def test_pin_moves_a_typedef_too_wide_for_one_line_after_the_equals_sign() -> No
     options = [model.Option("obfuscate", "bool", default=False)]
     lines = dart.pin(CORE, make_domain([]), make_fn(op=op, params=[], options=options))
     assert lines[0].endswith(" =")
-    assert lines[1:4] == ["    bool Function({", "      bool obfuscate,", "    });"]
+    assert lines[1] == "    bool Function({bool obfuscate});"
+    assert lines[2].startswith("const ")
+
+
+def test_pin_breaks_a_signature_too_wide_even_after_the_equals_sign() -> None:
+    params: list[model.Param] = [{"name": f"parameterNumber{i}", "type": "string"} for i in range(4)]
+    op = "checkSomethingVeryLongForTheTypedefHeaderLineThatOverflows"
+    lines = dart.pin(CORE, make_domain([]), make_fn(op=op, params=params))
+    assert lines[:3] == [
+        "typedef PinDemoCheckSomethingVeryLongForTheTypedefHeaderLineThatOverflows =",
+        "    bool Function(",
+        "      String parameterNumber0,",
+    ]
+    assert lines[6] == "    );"
 
 
 def test_pins_area_writes_one_const_per_function_under_the_header() -> None:

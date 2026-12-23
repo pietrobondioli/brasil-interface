@@ -1,12 +1,12 @@
 # Município (`municipality`)
 
-> Catálogo (gerado, não editar): família `territory` · `municipality.getByCode` (official, read), `municipality.getCodeByName` (official, read), `municipality.list` (official, read, ainda sem contrato), `municipality.listByAreaCode` (official, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `territory` · `municipality.getByCode` (official, read), `municipality.getCodeByName` (official, read), `municipality.list` (official, read), `municipality.listByAreaCode` (official, read)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
 ## O que é
 
-A Divisão Territorial Brasileira (DTB) do IBGE lista as UFs, os municípios, os distritos e os subdistritos. Cada município tem um código do IBGE de 7 dígitos. Usamos a planilha de municípios da DTB 2025 (data-base 31/12/2025) como fonte de códigos e nomes: 5.571 municípios, nas 27 UFs. Esta doc cobre `getByCode` e `getCodeByName`. `list` e `listByAreaCode` seguem pendentes.
+A Divisão Territorial Brasileira (DTB) do IBGE lista as UFs, os municípios, os distritos e os subdistritos. Cada município tem um código do IBGE de 7 dígitos. Usamos a planilha de municípios da DTB 2025 (data-base 31/12/2025) como fonte de códigos e nomes: 5.571 municípios, nas 27 UFs. Esta doc cobre `getByCode`, `getCodeByName`, `list` e `listByAreaCode`.
 
 ## Fontes
 
@@ -16,7 +16,7 @@ A Divisão Territorial Brasileira (DTB) do IBGE lista as UFs, os municípios, os
 | `ibge-localidades-api` | IBGE, API de localidades | 1 | `/estados`: campos `id` e `sigla` | read | Usada só para a sigla de cada UF (R9). A rota `/estados/{UF}/municipios` não é usada. |
 | `dr-a16` | Compilação secundária de pesquisa (dez/2026), A16 chaves NF-e/NFS-e | 2 | Seção A16 | read | Diz que o cMun do IBGE tem 7 dígitos. A DTB confirma. Tier 2, só reforço. |
 | `dr-partd` | Compilação secundária de pesquisa (dez/2026), Parte D | 2 | Listagem da DTB 2025 | read | Diz a data de publicação (30/03/2026) e que a licença formal não consta nos excertos. Tier 2. |
-| `anatel-pgcn` | Anatel, `pgcn.zip` | 1 | `pgcn.zip` (arquivo município para CN) | read | Cabeçalho confirmado. Não é usada por `getByCode` nem por `getCodeByName`. Serve `listByAreaCode`, pendente. |
+| `anatel-pgcn` | Anatel, `pgcn.zip` | 1 | `pgcn.zip` (arquivo município para CN) | read | Cabeçalho confirmado. Não é usada por `getByCode` nem por `getCodeByName`. Serve `listByAreaCode` (R11, R12). |
 
 O que as fontes **não** resolvem: a regra de casamento por nome (a decisão é DEC-45, não uma fonte) e os caracteres especiais dos nomes (Pontos em aberto, itens 2 e 3).
 

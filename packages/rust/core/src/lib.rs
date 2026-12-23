@@ -12,6 +12,7 @@
 //! assert_eq!(err.kind.as_str(), "invalid_input");
 //! ```
 
+pub mod area_code;
 pub mod bank;
 pub mod boleto;
 pub mod caepf;
@@ -66,8 +67,10 @@ pub mod voter_id;
 mod calendar;
 mod check;
 mod error;
+mod generated_area_code_area_codes;
 mod generated_bank_banks;
 mod generated_cbo_cbo;
+mod generated_cep_cep_ranges;
 mod generated_cest_cest;
 mod generated_cest_segments;
 mod generated_cfop_cfop;

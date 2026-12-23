@@ -21,5 +21,15 @@ defmodule BrasilInterface.Registry.Cep do
     {:ok, {call, [formatted: :boolean]}}
   end
 
+  def fetch("cep.parse") do
+    call = fn [value], _o -> Cep.parse(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cep.getState") do
+    call = fn [value], _o -> Cep.get_state(value) end
+    {:ok, {call, []}}
+  end
+
   def fetch(_id), do: :error
 end

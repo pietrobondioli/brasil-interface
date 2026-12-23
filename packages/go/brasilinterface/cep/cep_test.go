@@ -111,3 +111,36 @@ func TestGenerateScripted(t *testing.T) {
 		t.Fatalf("GenerateFrom formatted = %q, want 01234-567", got)
 	}
 }
+
+func TestParse(t *testing.T) {
+	t.Parallel()
+	for _, c := range []struct{ in, want string }{
+		{"01310100", "01310100"},
+		{"\t01310-100\n", "01310100"},
+		{"01311.000", "01311000"},
+	} {
+		got, err := cep.Parse(c.in)
+		if err != nil || got != c.want {
+			t.Errorf("Parse(%q) = %q, %v; want %q", c.in, got, err, c.want)
+		}
+	}
+	_, err := cep.Parse("1310100")
+	wantError(t, err, brasilinterface.KindInvalidInput, "cep.parse", ruleLength)
+	_, err = cep.Parse("01310-10a")
+	wantError(t, err, brasilinterface.KindInvalidInput, "cep.parse", ruleLetter)
+}
+
+func TestGetState(t *testing.T) {
+	t.Parallel()
+	got, err := cep.GetState("01310-100")
+	if err != nil || got.Uf != "SP" {
+		t.Fatalf("GetState(01310-100) = %+v, %v; want SP", got, err)
+	}
+	_, err = cep.GetState("1310100")
+	wantError(t, err, brasilinterface.KindInvalidInput, "cep.getState", ruleLength)
+	_, err = cep.GetState("00999999")
+	wantError(t, err, brasilinterface.KindOutOfRange, "cep.getState", "cep.R21")
+	// 01000000 to 01000999 has no UF (cep.R20).
+	_, err = cep.GetState("01000500")
+	wantError(t, err, brasilinterface.KindUnsupported, "cep.getState", "cep.R20")
+}

@@ -6,6 +6,8 @@ import 'package:brasil_interface/src/generated/registry.dart';
 const Map<String, List<String>> municipalityDeclared = {
   'municipality.getByCode': [],
   'municipality.getCodeByName': [],
+  'municipality.list': [],
+  'municipality.listByAreaCode': [],
 };
 
 Map<String, Object?> _jsonMunicipalityInfo(municipality.MunicipalityInfo r) => {
@@ -25,5 +27,14 @@ final Map<String, Entry> municipalityEntries = {
     final arg0 = readText(a, 0, 'municipality.getCodeByName', 'name');
     final arg1 = readText(a, 1, 'municipality.getCodeByName', 'uf');
     return municipality.getCodeByName(arg0, arg1);
+  },
+  'municipality.list': (a, o) {
+    final result = municipality.list();
+    return [for (final r in result) _jsonMunicipalityInfo(r)];
+  },
+  'municipality.listByAreaCode': (a, o) {
+    final arg0 = readText(a, 0, 'municipality.listByAreaCode', 'ddd');
+    final result = municipality.listByAreaCode(arg0);
+    return [for (final r in result) _jsonMunicipalityInfo(r)];
   },
 };

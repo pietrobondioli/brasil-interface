@@ -1,0 +1,6 @@
+module BrasilInterface
+  module AreaCode
+    CODE: Normalise::Shape
+    DDD: Normalise::Shape
+  end
+end

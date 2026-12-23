@@ -1,7 +1,15 @@
 module BrasilInterface
   module Cep
+    class CepState < Data
+      attr_reader uf: String
+
+      def self.new: (uf: String) -> instance
+    end
+
     def self?.valid?: (value) -> bool
     def self?.format: (value) -> String
     def self?.generate: (?formatted: bool) -> String
+    def self?.parse: (value) -> String
+    def self?.get_state: (value) -> CepState
   end
 end

@@ -5,6 +5,7 @@ package cep
 import (
 	"crypto/rand"
 	"io"
+	"slices"
 
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
@@ -25,6 +26,11 @@ type generateOptions struct {
 	formatted bool
 }
 
+// State is the UF that owns a CEP's range (cep.R19).
+type State struct {
+	Uf string `json:"uf"`
+}
+
 // WithFormatted returns the masked form 00000-000 instead of the 8 digits (cep.R7).
 func WithFormatted(on bool) GenerateOption {
 	return func(o *generateOptions) { o.formatted = on }
@@ -36,15 +42,54 @@ func IsValid(v string) bool {
 	return ok
 }
 
-// Format returns 00000-000. A value that breaks cep.R1 to R3 is invalid_input, with the rule it breaks (cep.R6).
-func Format(v string) (string, error) {
+// canonical is the 8-digit form of v for fn. A value that breaks cep.R1 to R3 is invalid_input, with the rule it
+// breaks (cep.R6).
+func canonical(fn, v string) (string, error) {
 	s, ok := norm.Canonical(v, shape)
 	if !ok {
 		return "", norm.Fail(
-			brasilinterface.KindInvalidInput, "cep.format", "", norm.Reason(v, shape), "value has the wrong shape",
+			brasilinterface.KindInvalidInput, fn, "", norm.Reason(v, shape), "value has the wrong shape",
 		)
 	}
+	return s, nil
+}
+
+// Format returns 00000-000. A value that breaks cep.R1 to R3 is invalid_input, with the rule it breaks (cep.R6).
+func Format(v string) (string, error) {
+	s, err := canonical("cep.format", v)
+	if err != nil {
+		return "", err
+	}
 	return check.Mask(mask, s), nil
+}
+
+// Parse returns the canonical form of a CEP: 8 digits, no mask. A value of the wrong shape is invalid_input, with
+// the rule it breaks (cep.R1 to R3).
+func Parse(v string) (string, error) {
+	return canonical("cep.parse", v)
+}
+
+// GetState returns the UF that owns the CEP's range (cep.R19). A value of the wrong shape is invalid_input
+// (cep.R1 to R3); 00000000 to 00999999 is out_of_range (cep.R21); a CEP in a range with no UF is unsupported
+// (cep.R20).
+func GetState(v string) (State, error) {
+	s, err := canonical("cep.getState", v)
+	if err != nil {
+		return State{}, err
+	}
+	if s < "01000000" {
+		return State{}, norm.Fail(
+			brasilinterface.KindOutOfRange, "cep.getState", "", "cep.R21", "00000000 to 00999999 is out of range",
+		)
+	}
+	// The table covers 01000000 to 99999999 with no gap (cep.R22), so one row always matches.
+	i := slices.IndexFunc(cepRanges, func(r cepRangesRow) bool { return r.start <= s && s <= r.end })
+	if cepRanges[i].uf == "" {
+		return State{}, norm.Fail(
+			brasilinterface.KindUnsupported, "cep.getState", "", "cep.R20", "no UF for this CEP range",
+		)
+	}
+	return State{Uf: cepRanges[i].uf}, nil
 }
 
 // Generate returns a random 8-digit CEP, canonical unless WithFormatted(true). Test data only (cep.R7).

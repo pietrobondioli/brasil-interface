@@ -66,4 +66,61 @@ void main() {
       matches(RegExp(r'^[0-9]{5}-[0-9]{3}$')),
     );
   });
+
+  test('parse gives the 8 digits without the mask (R16)', () {
+    expect(cep.parse('01310-100'), '01310100');
+    expect(cep.parse(' 01310.100 '), '01310100');
+  });
+
+  test('parse names the rule of each wrong shape', () {
+    expect(
+      () => cep.parse('1310100'),
+      _error(cep.ErrorKind.invalidInput, 'cep.R1'),
+    );
+    expect(
+      () => cep.parse('01310/100'),
+      _error(cep.ErrorKind.invalidInput, 'cep.R2'),
+    );
+    expect(
+      () => cep.parse('01310-10a'),
+      _error(cep.ErrorKind.invalidInput, 'cep.R3'),
+    );
+  });
+
+  test('a symbol is R2 even after a letter, as in the TS package', () {
+    expect(
+      () => cep.parse('0131a/100'),
+      _error(cep.ErrorKind.invalidInput, 'cep.R2'),
+    );
+  });
+
+  test('getState gives the UF that owns the range (R19)', () {
+    expect(cep.getState('01311-000').uf, 'SP');
+    expect(cep.getState('78900000').uf, 'RO');
+  });
+
+  test('getState names the shape rule of a wrong value', () {
+    expect(
+      () => cep.getState('1310100'),
+      _error(cep.ErrorKind.invalidInput, 'cep.R1'),
+    );
+    expect(
+      () => cep.getState('01310-10a'),
+      _error(cep.ErrorKind.invalidInput, 'cep.R3'),
+    );
+  });
+
+  test('getState raises out_of_range below 01000000 (R21)', () {
+    expect(
+      () => cep.getState('00500-000'),
+      _error(cep.ErrorKind.outOfRange, 'cep.R21'),
+    );
+  });
+
+  test('getState raises unsupported for a range with no UF (R20)', () {
+    expect(
+      () => cep.getState('69300-000'),
+      _error(cep.ErrorKind.unsupported, 'cep.R20'),
+    );
+  });
 }

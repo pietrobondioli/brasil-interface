@@ -5,6 +5,8 @@ module BrasilInterface
     VOTER_ID_UF_CODES: Hash[String, String]
     DATE_HOLIDAYS: Array[Array[String?]]
     MUNICIPALITY_MUNICIPALITIES: Array[[String, String, String]]
+    AREA_CODE_AREA_CODES: Array[[String, String, String]]
+    CEP_CEP_RANGES: Array[[String, String, String, String]]
     PIX_KEY_AREA_CODES: Array[[String]]
     BANK_BANKS: Array[[String, String, String?, String, String, String, String]]
     CBO_CBO: Array[[String, String]]

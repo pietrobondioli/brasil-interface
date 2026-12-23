@@ -63,4 +63,51 @@ final class CepTest extends TestCase
         RandomScript::use([9, 8, 7, 6, 5, 4, 3, 2]);
         self::assertSame('98765-432', Cep::generate(formatted: true));
     }
+
+    public function testParseGivesTheEightDigitsWithoutTheMask(): void
+    {
+        self::assertSame('01310100', Cep::parse('01310-100'));
+        self::assertSame('01310100', Cep::parse(' 01310.100 '));
+    }
+
+    public function testParseAndGetStateNameTheRuleOfAWrongShape(): void
+    {
+        $cases = [['1310100', 'cep.R1'], ['01310/100', 'cep.R2'], ['01310-10a', 'cep.R3'], ['0131a/100', 'cep.R2']];
+        foreach ($cases as [$value, $rule]) {
+            foreach ([static fn() => Cep::parse($value), static fn() => Cep::getState($value)] as $call) {
+                try {
+                    $call();
+                    self::fail('expected invalid_input');
+                } catch (BrasilInterfaceException $e) {
+                    self::assertSame(ErrorKind::InvalidInput, $e->kind);
+                    self::assertSame($rule, $e->rule);
+                }
+            }
+        }
+    }
+
+    public function testGetStateGivesTheUfThatOwnsTheRange(): void
+    {
+        self::assertSame('SP', Cep::getState('01311-000')->uf);
+        self::assertSame('RO', Cep::getState('78900000')->uf);
+    }
+
+    public function testGetStateRaisesOutOfRangeBelowOneMillionAndUnsupportedForAGap(): void
+    {
+        try {
+            Cep::getState('00500-000');
+            self::fail('expected out_of_range');
+        } catch (BrasilInterfaceException $e) {
+            self::assertSame(ErrorKind::OutOfRange, $e->kind);
+            self::assertSame('cep.R21', $e->rule);
+        }
+
+        try {
+            Cep::getState('69300-000');
+            self::fail('expected unsupported');
+        } catch (BrasilInterfaceException $e) {
+            self::assertSame(ErrorKind::Unsupported, $e->kind);
+            self::assertSame('cep.R20', $e->rule);
+        }
+    }
 }

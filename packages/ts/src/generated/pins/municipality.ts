@@ -6,3 +6,8 @@ export const pinMunicipalityGetByCode: PinMunicipalityGetByCode = municipality.g
 type PinMunicipalityGetCodeByName = (name: string, uf: string) => string | null;
 export const pinMunicipalityGetCodeByName: PinMunicipalityGetCodeByName =
   municipality.getCodeByName;
+type PinMunicipalityList = () => readonly municipality.MunicipalityInfo[];
+export const pinMunicipalityList: PinMunicipalityList = municipality.list;
+type PinMunicipalityListByAreaCode = (ddd: string) => readonly municipality.MunicipalityInfo[];
+export const pinMunicipalityListByAreaCode: PinMunicipalityListByAreaCode =
+  municipality.listByAreaCode;

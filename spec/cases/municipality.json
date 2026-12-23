@@ -779,6 +779,644 @@
    "tags": [
     "dynamic-only"
    ]
+  },
+  {
+   "id": "municipality.listByAreaCode.0001",
+   "fn": "municipality.listByAreaCode",
+   "args": [
+    "61"
+   ],
+   "expect": {
+    "returns": [
+     {
+      "code": "5200258",
+      "name": "Águas Lindas de Goiás",
+      "uf": "GO"
+     },
+     {
+      "code": "5204003",
+      "name": "Cabeceiras",
+      "uf": "GO"
+     },
+     {
+      "code": "5205497",
+      "name": "Cidade Ocidental",
+      "uf": "GO"
+     },
+     {
+      "code": "5206206",
+      "name": "Cristalina",
+      "uf": "GO"
+     },
+     {
+      "code": "5208004",
+      "name": "Formosa",
+      "uf": "GO"
+     },
+     {
+      "code": "5212501",
+      "name": "Luziânia",
+      "uf": "GO"
+     },
+     {
+      "code": "5215231",
+      "name": "Novo Gama",
+      "uf": "GO"
+     },
+     {
+      "code": "5215603",
+      "name": "Padre Bernardo",
+      "uf": "GO"
+     },
+     {
+      "code": "5217609",
+      "name": "Planaltina",
+      "uf": "GO"
+     },
+     {
+      "code": "5219753",
+      "name": "Santo Antônio do Descoberto",
+      "uf": "GO"
+     },
+     {
+      "code": "5221858",
+      "name": "Valparaíso de Goiás",
+      "uf": "GO"
+     },
+     {
+      "code": "5222203",
+      "name": "Vila Boa",
+      "uf": "GO"
+     },
+     {
+      "code": "5300108",
+      "name": "Brasília",
+      "uf": "DF"
+     }
+    ]
+   },
+   "rules": [
+    "municipality.R11",
+    "municipality.R12"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "anatel-pgcn",
+    "locator": "CN 61: 13 current rows (DF 1, GO 12)"
+   }
+  },
+  {
+   "id": "municipality.listByAreaCode.0002",
+   "fn": "municipality.listByAreaCode",
+   "args": [
+    "68"
+   ],
+   "expect": {
+    "returns": [
+     {
+      "code": "1200013",
+      "name": "Acrelândia",
+      "uf": "AC"
+     },
+     {
+      "code": "1200054",
+      "name": "Assis Brasil",
+      "uf": "AC"
+     },
+     {
+      "code": "1200104",
+      "name": "Brasiléia",
+      "uf": "AC"
+     },
+     {
+      "code": "1200138",
+      "name": "Bujari",
+      "uf": "AC"
+     },
+     {
+      "code": "1200179",
+      "name": "Capixaba",
+      "uf": "AC"
+     },
+     {
+      "code": "1200203",
+      "name": "Cruzeiro do Sul",
+      "uf": "AC"
+     },
+     {
+      "code": "1200252",
+      "name": "Epitaciolândia",
+      "uf": "AC"
+     },
+     {
+      "code": "1200302",
+      "name": "Feijó",
+      "uf": "AC"
+     },
+     {
+      "code": "1200328",
+      "name": "Jordão",
+      "uf": "AC"
+     },
+     {
+      "code": "1200336",
+      "name": "Mâncio Lima",
+      "uf": "AC"
+     },
+     {
+      "code": "1200344",
+      "name": "Manoel Urbano",
+      "uf": "AC"
+     },
+     {
+      "code": "1200351",
+      "name": "Marechal Thaumaturgo",
+      "uf": "AC"
+     },
+     {
+      "code": "1200385",
+      "name": "Plácido de Castro",
+      "uf": "AC"
+     },
+     {
+      "code": "1200393",
+      "name": "Porto Walter",
+      "uf": "AC"
+     },
+     {
+      "code": "1200401",
+      "name": "Rio Branco",
+      "uf": "AC"
+     },
+     {
+      "code": "1200427",
+      "name": "Rodrigues Alves",
+      "uf": "AC"
+     },
+     {
+      "code": "1200435",
+      "name": "Santa Rosa do Purus",
+      "uf": "AC"
+     },
+     {
+      "code": "1200450",
+      "name": "Senador Guiomard",
+      "uf": "AC"
+     },
+     {
+      "code": "1200500",
+      "name": "Sena Madureira",
+      "uf": "AC"
+     },
+     {
+      "code": "1200609",
+      "name": "Tarauacá",
+      "uf": "AC"
+     },
+     {
+      "code": "1200708",
+      "name": "Xapuri",
+      "uf": "AC"
+     },
+     {
+      "code": "1200807",
+      "name": "Porto Acre",
+      "uf": "AC"
+     }
+    ]
+   },
+   "rules": [
+    "municipality.R11",
+    "municipality.R12"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "anatel-pgcn",
+    "locator": "CN 68: 22 current rows (AC)"
+   }
+  },
+  {
+   "id": "municipality.listByAreaCode.0003",
+   "fn": "municipality.listByAreaCode",
+   "args": [
+    " 61 "
+   ],
+   "expect": {
+    "returns": [
+     {
+      "code": "5200258",
+      "name": "Águas Lindas de Goiás",
+      "uf": "GO"
+     },
+     {
+      "code": "5204003",
+      "name": "Cabeceiras",
+      "uf": "GO"
+     },
+     {
+      "code": "5205497",
+      "name": "Cidade Ocidental",
+      "uf": "GO"
+     },
+     {
+      "code": "5206206",
+      "name": "Cristalina",
+      "uf": "GO"
+     },
+     {
+      "code": "5208004",
+      "name": "Formosa",
+      "uf": "GO"
+     },
+     {
+      "code": "5212501",
+      "name": "Luziânia",
+      "uf": "GO"
+     },
+     {
+      "code": "5215231",
+      "name": "Novo Gama",
+      "uf": "GO"
+     },
+     {
+      "code": "5215603",
+      "name": "Padre Bernardo",
+      "uf": "GO"
+     },
+     {
+      "code": "5217609",
+      "name": "Planaltina",
+      "uf": "GO"
+     },
+     {
+      "code": "5219753",
+      "name": "Santo Antônio do Descoberto",
+      "uf": "GO"
+     },
+     {
+      "code": "5221858",
+      "name": "Valparaíso de Goiás",
+      "uf": "GO"
+     },
+     {
+      "code": "5222203",
+      "name": "Vila Boa",
+      "uf": "GO"
+     },
+     {
+      "code": "5300108",
+      "name": "Brasília",
+      "uf": "DF"
+     }
+    ]
+   },
+   "rules": [
+    "municipality.R11"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "municipality.listByAreaCode.0004",
+   "fn": "municipality.listByAreaCode",
+   "args": [
+    " 61"
+   ],
+   "expect": {
+    "returns": [
+     {
+      "code": "5200258",
+      "name": "Águas Lindas de Goiás",
+      "uf": "GO"
+     },
+     {
+      "code": "5204003",
+      "name": "Cabeceiras",
+      "uf": "GO"
+     },
+     {
+      "code": "5205497",
+      "name": "Cidade Ocidental",
+      "uf": "GO"
+     },
+     {
+      "code": "5206206",
+      "name": "Cristalina",
+      "uf": "GO"
+     },
+     {
+      "code": "5208004",
+      "name": "Formosa",
+      "uf": "GO"
+     },
+     {
+      "code": "5212501",
+      "name": "Luziânia",
+      "uf": "GO"
+     },
+     {
+      "code": "5215231",
+      "name": "Novo Gama",
+      "uf": "GO"
+     },
+     {
+      "code": "5215603",
+      "name": "Padre Bernardo",
+      "uf": "GO"
+     },
+     {
+      "code": "5217609",
+      "name": "Planaltina",
+      "uf": "GO"
+     },
+     {
+      "code": "5219753",
+      "name": "Santo Antônio do Descoberto",
+      "uf": "GO"
+     },
+     {
+      "code": "5221858",
+      "name": "Valparaíso de Goiás",
+      "uf": "GO"
+     },
+     {
+      "code": "5222203",
+      "name": "Vila Boa",
+      "uf": "GO"
+     },
+     {
+      "code": "5300108",
+      "name": "Brasília",
+      "uf": "DF"
+     }
+    ]
+   },
+   "rules": [
+    "municipality.R11"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "municipality.listByAreaCode.0005",
+   "fn": "municipality.listByAreaCode",
+   "args": [
+    "6 1"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "municipality.R11"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "municipality.R11"
+   }
+  },
+  {
+   "id": "municipality.listByAreaCode.0006",
+   "fn": "municipality.listByAreaCode",
+   "args": [
+    "10"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "municipality.R11"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "municipality.R11"
+   }
+  },
+  {
+   "id": "municipality.listByAreaCode.0007",
+   "fn": "municipality.listByAreaCode",
+   "args": [
+    "061"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "municipality.R11"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "municipality.R11"
+   }
+  },
+  {
+   "id": "municipality.listByAreaCode.0008",
+   "fn": "municipality.listByAreaCode",
+   "args": [
+    "6"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "municipality.R11"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "municipality.R11"
+   }
+  },
+  {
+   "id": "municipality.listByAreaCode.0009",
+   "fn": "municipality.listByAreaCode",
+   "args": [
+    ""
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "municipality.R11"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NULL-1"
+   }
+  },
+  {
+   "id": "municipality.listByAreaCode.0010",
+   "fn": "municipality.listByAreaCode",
+   "args": [
+    null
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "municipality.R11"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "municipality.listByAreaCode.0011",
+   "fn": "municipality.listByAreaCode",
+   "args": [
+    "１１"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "municipality.R11"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  },
+  {
+   "id": "municipality.listByAreaCode.0012",
+   "fn": "municipality.listByAreaCode",
+   "args": [
+    "﻿61"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "municipality.R11"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "municipality.listByAreaCode.0013",
+   "fn": "municipality.listByAreaCode",
+   "args": [
+    "                                                                                                                                                                                                                                                              61"
+   ],
+   "expect": {
+    "returns": [
+     {
+      "code": "5200258",
+      "name": "Águas Lindas de Goiás",
+      "uf": "GO"
+     },
+     {
+      "code": "5204003",
+      "name": "Cabeceiras",
+      "uf": "GO"
+     },
+     {
+      "code": "5205497",
+      "name": "Cidade Ocidental",
+      "uf": "GO"
+     },
+     {
+      "code": "5206206",
+      "name": "Cristalina",
+      "uf": "GO"
+     },
+     {
+      "code": "5208004",
+      "name": "Formosa",
+      "uf": "GO"
+     },
+     {
+      "code": "5212501",
+      "name": "Luziânia",
+      "uf": "GO"
+     },
+     {
+      "code": "5215231",
+      "name": "Novo Gama",
+      "uf": "GO"
+     },
+     {
+      "code": "5215603",
+      "name": "Padre Bernardo",
+      "uf": "GO"
+     },
+     {
+      "code": "5217609",
+      "name": "Planaltina",
+      "uf": "GO"
+     },
+     {
+      "code": "5219753",
+      "name": "Santo Antônio do Descoberto",
+      "uf": "GO"
+     },
+     {
+      "code": "5221858",
+      "name": "Valparaíso de Goiás",
+      "uf": "GO"
+     },
+     {
+      "code": "5222203",
+      "name": "Vila Boa",
+      "uf": "GO"
+     },
+     {
+      "code": "5300108",
+      "name": "Brasília",
+      "uf": "DF"
+     }
+    ]
+   },
+   "rules": [
+    "municipality.R11"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "municipality.listByAreaCode.0014",
+   "fn": "municipality.listByAreaCode",
+   "args": [
+    "                                                                                                                                                                                                                                                               61"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "municipality.R11"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
   }
  ]
 }

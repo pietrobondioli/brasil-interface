@@ -12,6 +12,8 @@ internal delegate bool PinCepIsValid(string? value);
 internal delegate string PinCepFormat(string? value);
 internal delegate string PinCepGenerate();
 internal delegate string PinCepGenerateWithOptions(Cep.GenerateOptions? options);
+internal delegate string PinCepParse(string? value);
+internal delegate CepState PinCepGetState(string? value);
 
 internal static partial class Pins
 {
@@ -19,4 +21,6 @@ internal static partial class Pins
     internal static readonly PinCepFormat CepFormat = Cep.Format;
     internal static readonly PinCepGenerate CepGenerate = Cep.Generate;
     internal static readonly PinCepGenerateWithOptions CepGenerateWithOptions = Cep.Generate;
+    internal static readonly PinCepParse CepParse = Cep.Parse;
+    internal static readonly PinCepGetState CepGetState = Cep.GetState;
 }

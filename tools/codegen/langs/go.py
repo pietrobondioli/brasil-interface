@@ -210,9 +210,10 @@ def go_row(row: Sequence[str | list[str] | None], table: model.RowTable) -> str:
     return "{" + ", ".join(cells) + "}"
 
 
-def table_lines(key: str, table: model.KeyTable | model.RowTable) -> list[str]:
-    """Return one contract table as an unexported var: a map by key, or a slice of `<key>Row`."""
-    var = names.camel(key)
+def table_lines(key: str, table: model.KeyTable | model.RowTable, *, exported: bool = False) -> list[str]:
+    """Return one contract table as a var: a map by key, or a slice of `<key>Row`. Exported names for a shared table."""
+    var = names.pascal(key) if exported else names.camel(key)
+    field = names.pascal if exported else names.camel
     if isinstance(table, model.KeyTable):
         elem = "[]string" if any(isinstance(v, list) for v in table.values.values()) else "string"
         width = max(len(json.dumps(k)) for k in table.values) + 1
@@ -222,9 +223,9 @@ def table_lines(key: str, table: model.KeyTable | model.RowTable) -> list[str]:
     for i, c in enumerate(table.columns):
         kind = "[]string" if model.is_list_column(table, i) else "string"
         if groups and groups[-1][1] == kind:
-            groups[-1][0].append(names.camel(c))
+            groups[-1][0].append(field(c))
         else:
-            groups.append(([names.camel(c)], kind))
+            groups.append(([field(c)], kind))
     fields = [(", ".join(cols), kind) for cols, kind in groups]
     width = max(len(name) for name, _ in fields)
     return [
@@ -241,10 +242,22 @@ def table_lines(key: str, table: model.KeyTable | model.RowTable) -> list[str]:
     ]
 
 
+def own_tables(d: model.Domain) -> dict[str, model.KeyTable | model.RowTable]:
+    """Return the tables that the domain's own package holds: a shared table is in internal/tables instead."""
+    return {k: t for k, t in d.tables.items() if k not in d.shared}
+
+
 def data_file(d: model.Domain) -> str:
     """Return <domain>/data_generated.go: each contract data table as an unexported var."""
     lines = [GENERATED, f"// {model.HEADER}", "", f"package {pkg(d)}", ""]
-    lines += [line for key, table in d.tables.items() for line in table_lines(key, table)]
+    lines += [line for key, table in own_tables(d).items() for line in table_lines(key, table)]
+    return "\n".join(lines[:-1]) + "\n"
+
+
+def shared_file(key: str, table: model.KeyTable | model.RowTable) -> str:
+    """Return internal/tables/<name>/data_generated.go: a table that two domains read, with exported names."""
+    lines = [GENERATED, f"// {model.HEADER}", "", f"package {names.lower(key)}", ""]
+    lines += table_lines(key, table, exported=True)
     return "\n".join(lines[:-1]) + "\n"
 
 
@@ -330,5 +343,9 @@ def render(domains: list[model.Domain]) -> dict[str, str]:
         for d in (x for x in own if x.functions):
             out[f"{root}/{d.id}_registry.go"] = registry_file(package, d)
             out[f"{root}/{d.id}_pins.go"] = pins_file(package, d)
-        out.update({f"{folder(package)}/{pkg(d)}/data_generated.go": data_file(d) for d in own if d.tables})
+        out.update({f"{folder(package)}/{pkg(d)}/data_generated.go": data_file(d) for d in own if own_tables(d)})
+        for d in own:
+            for key in sorted(d.shared & d.tables.keys()):
+                path = f"{folder(package)}/internal/tables/{names.lower(key)}/data_generated.go"
+                out[path] = shared_file(key, d.tables[key])
     return out

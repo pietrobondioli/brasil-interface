@@ -14,6 +14,7 @@ internal static class Registry
     // The option names each function declares: any other key is invalid_argument (C-OPT-1).
     internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> DeclaredOptions =
         Merge<IReadOnlyList<string>>(
+            AreaCodeRegistry.DeclaredOptions,
             BankRegistry.DeclaredOptions,
             BoletoRegistry.DeclaredOptions,
             CaepfRegistry.DeclaredOptions,
@@ -68,6 +69,7 @@ internal static class Registry
 
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         Merge<Func<JsonElement, object?>>(
+            AreaCodeRegistry.Calls,
             BankRegistry.Calls,
             BoletoRegistry.Calls,
             CaepfRegistry.Calls,

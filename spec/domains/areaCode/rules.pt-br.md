@@ -1,6 +1,6 @@
 # Código de área, DDD (`areaCode`)
 
-> Catálogo (gerado, não editar): família `territory` · `areaCode.getByMunicipalityCode` (official, read, ainda sem contrato), `areaCode.getInfo` (official, read, ainda sem contrato), `areaCode.listByState` (official, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `territory` · `areaCode.getByMunicipalityCode` (official, read), `areaCode.getInfo` (official, read), `areaCode.listByState` (official, read)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

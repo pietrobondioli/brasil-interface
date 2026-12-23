@@ -10,9 +10,13 @@ namespace BrasilInterface.Eval;
 // library fails to compile here.
 internal delegate MunicipalityInfo? PinMunicipalityGetByCode(string? code);
 internal delegate string? PinMunicipalityGetCodeByName(string? name, string? uf);
+internal delegate IReadOnlyList<MunicipalityInfo> PinMunicipalityList();
+internal delegate IReadOnlyList<MunicipalityInfo> PinMunicipalityListByAreaCode(string? ddd);
 
 internal static partial class Pins
 {
     internal static readonly PinMunicipalityGetByCode MunicipalityGetByCode = Municipality.GetByCode;
     internal static readonly PinMunicipalityGetCodeByName MunicipalityGetCodeByName = Municipality.GetCodeByName;
+    internal static readonly PinMunicipalityList MunicipalityList = Municipality.List;
+    internal static readonly PinMunicipalityListByAreaCode MunicipalityListByAreaCode = Municipality.ListByAreaCode;
 }

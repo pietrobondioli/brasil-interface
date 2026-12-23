@@ -1,6 +1,6 @@
 # CEP and state totals from Receita Federal CNPJ and DATASUS CNES (DEC-151)
 
-These files are the basis of `spec/data/cep-ranges.json`. They hold totals only: one row per CEP block (first five digits of a CEP) and state. No rows, company names or addresses are committed.
+These files are the basis of `spec/data/cepRanges.json`. They hold totals only: one row per CEP block (first five digits of a CEP) and state. No rows, company names or addresses are committed.
 
 ## Files
 
@@ -47,4 +47,4 @@ The committed totals do reproduce from the CSVs: Receita 4,539,203 rows over 24,
 
 ## Reproduce
 
-`derive(totals(estabelecimentos1-2026-12.csv), totals(cnes-estabelecimentos-202611.csv))` in `scripts/test_cep_ranges.py` gives the rows of `spec/data/cep-ranges.json`. The tests check that they match, that CNES contradicts no settled range, and the 158-block count.
+`derive(totals(estabelecimentos1-2026-12.csv), totals(cnes-estabelecimentos-202611.csv))` in `scripts/test_cep_ranges.py` gives the rows of `spec/data/cepRanges.json`. The tests check that they match, that CNES contradicts no settled range, and the 158-block count.

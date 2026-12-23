@@ -7,3 +7,7 @@ typedef PinCepFormat = String Function(String value);
 const PinCepFormat pinCepFormat = cep.format;
 typedef PinCepGenerate = String Function({bool formatted});
 const PinCepGenerate pinCepGenerate = cep.generate;
+typedef PinCepParse = String Function(String value);
+const PinCepParse pinCepParse = cep.parse;
+typedef PinCepGetState = cep.CepState Function(String value);
+const PinCepGetState pinCepGetState = cep.getState;

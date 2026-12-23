@@ -1,0 +1,14 @@
+module BrasilInterface
+  module AreaCode
+    class AreaCodeInfo < Data
+      attr_reader ddd: String
+      attr_reader states: Array[String]
+
+      def self.new: (ddd: String, states: Array[String]) -> instance
+    end
+
+    def self?.get_by_municipality_code: (value code) -> String?
+    def self?.get_info: (value ddd) -> AreaCodeInfo
+    def self?.list_by_state: (value uf) -> Array[String]
+  end
+end

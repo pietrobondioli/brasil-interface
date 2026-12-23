@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace BrasilInterface;
 
+use BrasilInterface\Generated\AreaCodeData;
 use BrasilInterface\Generated\MunicipalityData;
 use BrasilInterface\Internal\Normalise;
 use BrasilInterface\Internal\Uf;
@@ -16,6 +17,7 @@ use BrasilInterface\Internal\Uf;
 final class Municipality
 {
     private const CODE = '/\A[0-9]{7}\z/';
+    private const DDD = '/\A[0-9]{2}\z/';
 
     /**
      * The municipality of a seven-digit IBGE code, or null when there is none (C-NULL-1).
@@ -56,5 +58,47 @@ final class Municipality
         }
 
         return null;
+    }
+
+    /**
+     * Every municipality, in code order (municipality.R10).
+     *
+     * @return list<MunicipalityInfo>
+     */
+    public static function list(): array
+    {
+        $everyone = [];
+        foreach (MunicipalityData::MUNICIPALITIES as [$code, $name, $uf]) {
+            $everyone[] = new MunicipalityInfo($code, $name, $uf);
+        }
+
+        return $everyone;
+    }
+
+    /**
+     * The current municipalities of one DDD, in code order (municipality.R11).
+     *
+     * @return list<MunicipalityInfo>
+     * @throws BrasilInterfaceException invalid_input with municipality.R11 for a wrong shape, and for a DDD that is not one of the 67
+     */
+    public static function listByAreaCode(string $ddd): array
+    {
+        $s = Normalise::canonicalOrThrow('municipality.listByAreaCode', $ddd, '', self::DDD, 'municipality.R11');
+        $codes = [];
+        foreach (AreaCodeData::AREA_CODES as [$code, $known]) {
+            if ($known === $s) {
+                $codes[$code] = true;
+            }
+        }
+        if ($codes === []) {
+            throw new BrasilInterfaceException(
+                ErrorKind::InvalidInput,
+                'municipality.listByAreaCode',
+                'municipality.listByAreaCode: not one of the 67 DDDs',
+                rule: 'municipality.R11',
+            );
+        }
+
+        return \array_values(\array_filter(self::list(), static fn(MunicipalityInfo $m): bool => isset($codes[$m->code])));
     }
 }

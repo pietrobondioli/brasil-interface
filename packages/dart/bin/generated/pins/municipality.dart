@@ -9,3 +9,9 @@ const PinMunicipalityGetByCode pinMunicipalityGetByCode =
 typedef PinMunicipalityGetCodeByName = String? Function(String name, String uf);
 const PinMunicipalityGetCodeByName pinMunicipalityGetCodeByName =
     municipality.getCodeByName;
+typedef PinMunicipalityList = List<municipality.MunicipalityInfo> Function();
+const PinMunicipalityList pinMunicipalityList = municipality.list;
+typedef PinMunicipalityListByAreaCode =
+    List<municipality.MunicipalityInfo> Function(String ddd);
+const PinMunicipalityListByAreaCode pinMunicipalityListByAreaCode =
+    municipality.listByAreaCode;
