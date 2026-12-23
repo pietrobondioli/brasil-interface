@@ -51,7 +51,7 @@ final class Text
     public static function codeOf(string $fn, mixed $value): string
     {
         if (!self::withinCap($value)) {
-            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: code is over 256 code points", rule: 'C-NORM-8', field: 'code');
+            throw BrasilInterfaceApiException::badArgument($fn, 'code', 'C-NORM-8', 'code is over 256 code points');
         }
         if (!self::wellFormed($value)) {
             throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: code is not valid text", rule: 'C-NORM-1', field: 'code');

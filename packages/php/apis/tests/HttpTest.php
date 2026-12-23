@@ -47,6 +47,14 @@ final class HttpTest extends TestCase
         yield 'a query' => ['https://api.example/a?b=1'];
         yield 'an empty fragment' => ['http://h#'];
         yield 'a fragment' => ['https://api.example/a#x'];
+        yield 'user info' => ['https://user@api.example'];
+        yield 'user info with a password' => ['https://user:secret@api.example'];
+        yield 'a backslash in the path' => ['http://127.0.0.1:1/a\\b'];
+        yield 'a percent in the host' => ['https://api%41.example'];
+        yield 'a dot segment' => ['https://api.example/a/../b'];
+        yield 'an encoded dot segment' => ['https://api.example/%2e/b'];
+        yield 'a port with a leading zero' => ['https://api.example:08'];
+        yield 'a port above 65535' => ['https://api.example:65536'];
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('badBaseUrls')]
@@ -314,9 +322,9 @@ final class HttpTest extends TestCase
         $this->expectRejectionOf(ApiErrorKind::InvalidInput, fn() => Ibge::getCnae(str_repeat("\xff", 256)));
         try {
             Ibge::getCnae(str_repeat("\xff", 257));
-            self::fail('expected invalid_input');
+            self::fail('expected invalid_argument');
         } catch (BrasilInterfaceApiException $e) {
-            self::assertSame(ApiErrorKind::InvalidInput, $e->kind);
+            self::assertSame(ApiErrorKind::InvalidArgument, $e->kind);
             self::assertSame('C-NORM-8', $e->rule);
         }
     }
@@ -324,9 +332,9 @@ final class HttpTest extends TestCase
     /** A base URL with the characters an HTTP library refuses is accepted and sent percent-encoded (DEC-348). */
     public function testRefusedUrlCharsAreSentPercentEncoded(): void
     {
-        $client = Http::client('x.y', 'https://d', self::$base . '/a"<>\\^`{|}[]b', 10, null);
+        $client = Http::client('x.y', 'https://d', self::$base . '/a"<>^`{|}[]b', 10, null);
         Http::get($client, '/x');
-        self::assertSame('/a%22%3C%3E%5C%5E%60%7B%7C%7D%5B%5Db/x', self::lastTarget());
+        self::assertSame('/a%22%3C%3E%5E%60%7B%7C%7D%5B%5Db/x', self::lastTarget());
     }
 
     /** The scheme and the host are ASCII; no Unicode case folding (DEC-349). */
@@ -343,6 +351,59 @@ final class HttpTest extends TestCase
     {
         self::assertSame('http://my_host.example:8080', Http::client('x.y', 'https://d', 'http://my_host.example:8080', 10, null)->baseUrl);
         self::assertSame('http://[::1]:8080', Http::client('x.y', 'https://d', 'http://[::1]:8080', 10, null)->baseUrl);
+    }
+
+    /** The user info is refused, and the message does not show it (DEC-348). */
+    public function testUserInfoIsRefusedAndNeverShown(): void
+    {
+        try {
+            Ibge::listStates(baseUrl: 'https://user:secret@api.example');
+            self::fail('expected invalid_argument');
+        } catch (BrasilInterfaceApiException $e) {
+            self::assertSame(ApiErrorKind::InvalidArgument, $e->kind);
+            self::assertStringNotContainsString('secret', $e->getMessage());
+            self::assertStringNotContainsString('user', $e->getMessage());
+        }
+    }
+
+    /** A 429 or a 500 whose body stalls is decided by its status once the headers are in (DEC-340). */
+    public function testAStalledBodyOfA429Or500IsDecidedByItsStatusAtOnce(): void
+    {
+        $client = Http::client('x.y', 'https://d', self::$base, 10, null);
+        $started = microtime(true);
+        $this->expectRejectionOf(ApiErrorKind::RateLimited, fn() => Http::get($client, '/stall429'));
+        $this->expectRejectionOf(ApiErrorKind::Upstream, fn() => Http::get($client, '/stall500'));
+        self::assertLessThan(2.0, microtime(true) - $started);
+        self::assertSame(1, self::hits('/stall429'));
+        self::assertSame(1, self::hits('/stall500'));
+    }
+
+    /** A body cut before its Content-Length is a network error, retried twice (C-NET-3). */
+    public function testABodyCutBeforeItsLengthIsNetworkAfterRetries(): void
+    {
+        $client = Http::client('x.y', 'https://d', self::$base, 10, null);
+        $this->expectRejectionOf(ApiErrorKind::Network, fn() => Http::get($client, '/cut200'));
+        self::assertSame(3, self::hits('/cut200'));
+    }
+
+    /** Two Retry-After headers give no wait (DEC-343). */
+    public function testTwoRetryAfterHeadersGiveNoWait(): void
+    {
+        $client = Http::client('x.y', 'https://d', self::$base, 10, null);
+        try {
+            Http::get($client, '/retry2');
+            self::fail('expected rate_limited');
+        } catch (BrasilInterfaceApiException $e) {
+            self::assertSame(ApiErrorKind::RateLimited, $e->kind);
+            self::assertNull($e->retryAfter);
+        }
+    }
+
+    /** A byte order mark is kept, so the body is not JSON and is upstream (DEC-341). */
+    public function testAByteOrderMarkIsUpstream(): void
+    {
+        Http::$transport = static fn(): Reply => new Reply(200, "\xEF\xBB\xBF[]", null);
+        $this->expectRejectionOf(ApiErrorKind::Upstream, fn() => Ibge::listStates(baseUrl: 'https://api.example'));
     }
 
     /** The underscore host reaches the network; the name needs the resolver to map it to loopback, so skipped otherwise. */
@@ -379,7 +440,7 @@ final class HttpTest extends TestCase
             [0 => ['file', '/dev/null', 'r'], 1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']],
             $pipes,
             null,
-            ['BI_LOG' => self::$dir . '/requests.log'],
+            ['BI_LOG' => self::$dir . '/requests.log', 'PHP_CLI_SERVER_WORKERS' => '4'],
         );
         if ($server === false) {
             self::fail('the loopback server did not start');
@@ -435,6 +496,27 @@ final class HttpTest extends TestCase
         file_put_contents((string) getenv('BI_LOG'), $_SERVER['REQUEST_URI'] . "\n", FILE_APPEND);
         $path = (string) parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
         $big = str_repeat('a', 10485761);
+        if (\in_array($path, ['/stall429', '/stall500'], true)) {
+            http_response_code($path === '/stall429' ? 429 : 500);
+            header('Retry-After: 7');
+            flush();
+            sleep(3);
+
+            return true;
+        }
+        if ($path === '/cut200') {
+            header('Content-Length: 100');
+            echo 'short';
+
+            return true;
+        }
+        if ($path === '/retry2') {
+            http_response_code(429);
+            header('Retry-After: 5', false);
+            header('Retry-After: 9', false);
+
+            return true;
+        }
         $reply = match ($path) {
             '/exact200' => [200, str_repeat('a', 10485760)],
             '/big200' => [200, $big],

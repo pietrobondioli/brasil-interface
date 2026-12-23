@@ -26,11 +26,13 @@ final class Http
      * An absolute http or https URL: the scheme in ASCII letters of any case (DEC-349), a host that is a name (an underscore
      * allowed, DEC-350) or an IPv6 literal, a port, and a path with no query or fragment (C-NET-2).
      */
-    private const BASE_URL = '/\A((?i:https?)):\/\/(\[[0-9A-Fa-f:.]+\]|[^\/?#:\[\]]+)(?::([0-9]{1,5}))?(\/[^?#]*)?\z/';
+    private const BASE_URL = '/\A((?i:https?)):\/\/(\[[0-9A-Fa-f:.]+\]|[^\/?#:@%\[\]\\\\]+)(?::([1-9][0-9]{0,4}))?(\/[^?#]*)?\z/';
+    /** A path segment that is a dot segment, `.`, `..` or their encoded forms (DEC-348). */
+    private const DOT_SEGMENT = '/\A(?:\.|%2[eE]){1,2}\z/';
     /** The characters an HTTP library refuses, and a % not followed by two hex digits (DEC-348). */
     private const REFUSED = '/["<>\\\\^`{|}\[\]]|%(?![0-9A-Fa-f]{2})/';
-    // A host has no brackets but an IPv6 literal, which keeps them.
-    private const REFUSED_HOST = '/["<>\\\\^`{|}]|%(?![0-9A-Fa-f]{2})/';
+    // A host has no brackets but an IPv6 literal, which keeps them. A host has no % (DEC-350).
+    private const REFUSED_HOST = '/["<>\\\\^`{|}]/';
     private const DAY = 'Mon|Tue|Wed|Thu|Fri|Sat|Sun';
     private const DAY_LONG = 'Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday';
     private const MONTH = 'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec';
@@ -84,14 +86,22 @@ final class Http
         );
     }
 
-    /** An absolute http or https URL with a host, printable ASCII, no query or fragment, and a port of 1 to 65535 (C-NET-2). */
+    /**
+     * An absolute http or https URL with a host, printable ASCII, no backslash, user info, query or fragment, no dot segment in its
+     * path, and a port of 1 to 65535 (C-NET-2, DEC-348, DEC-350).
+     */
     private static function isAbsoluteHttp(string $url): bool
     {
-        if (\preg_match('/\A[!-~]+\z/', $url) !== 1 || \preg_match(self::BASE_URL, $url, $m) !== 1) {
+        if (\preg_match('/\A[!-~]+\z/', $url) !== 1 || \str_contains($url, '\\') || \preg_match(self::BASE_URL, $url, $m) !== 1) {
             return false;
         }
+        foreach (\explode('/', $m[4] ?? '') as $segment) {
+            if (\preg_match(self::DOT_SEGMENT, $segment) === 1) {
+                return false;
+            }
+        }
 
-        return ($m[3] ?? '') === '' || (\intval($m[3]) >= 1 && \intval($m[3]) <= 65535);
+        return ($m[3] ?? '') === '' || (int) $m[3] <= 65535;
     }
 
     /**
@@ -248,7 +258,9 @@ final class Http
      */
     private static function curl(Client $client, string $url): Reply
     {
-        $retryAfter = null;
+        /** @var list<string> $retryAfter */
+        $retryAfter = [];
+        $headersDone = false;
         $body = '';
         $tooBig = false;
         $curl = \curl_init($url);
@@ -257,17 +269,20 @@ final class Http
             CURLOPT_HTTPHEADER => ['accept: application/json'],
             CURLOPT_USERAGENT => $client->userAgent,
             CURLOPT_TIMEOUT_MS => $client->timeoutMs,
-            CURLOPT_HEADERFUNCTION => static function (\CurlHandle $handle, string $line) use (&$retryAfter): int {
+            CURLOPT_HEADERFUNCTION => static function (\CurlHandle $handle, string $line) use (&$retryAfter, &$headersDone): int {
                 if (\stripos($line, 'retry-after:') === 0) {
-                    $retryAfter = \rtrim(\substr($line, 12), "\r\n");
+                    $retryAfter[] = \rtrim(\substr($line, 12), "\r\n");
                 }
+                if (\trim($line) !== '') {
+                    return \strlen($line);
+                }
+                // The headers are in. A reply that is not read ends the transfer here, so its body costs nothing (DEC-340).
+                $headersDone = true;
+                $status = \curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
 
-                return \strlen($line);
+                return $status >= 200 && !self::readsBody($status) ? 0 : \strlen($line);
             },
             CURLOPT_WRITEFUNCTION => static function (\CurlHandle $handle, string $chunk) use (&$body, &$tooBig): int {
-                if (!self::readsBody(\curl_getinfo($handle, CURLINFO_RESPONSE_CODE))) {
-                    return \strlen($chunk);
-                }
                 if (\strlen($body) + \strlen($chunk) > self::MAX_BODY) {
                     $tooBig = true;
 
@@ -279,6 +294,12 @@ final class Http
             },
         ]);
         $done = \curl_exec($curl);
+        $status = \curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+        // One Retry-After header is read; two or more give no wait (DEC-343).
+        $retryAfterHeader = \count($retryAfter) === 1 ? $retryAfter[0] : null;
+        if ($headersDone && $status >= 200 && !self::readsBody($status)) {
+            return new Reply($status, '', $retryAfterHeader);
+        }
         if ($tooBig) {
             throw self::upstream($client->fn, 'reply body is over 10 MiB');
         }
@@ -286,12 +307,11 @@ final class Http
             $kind = \curl_errno($curl) === CURLE_OPERATION_TIMEDOUT ? ApiErrorKind::Timeout : ApiErrorKind::Network;
             throw new BrasilInterfaceApiException($kind, $client->fn, "{$client->fn}: {$kind->value}", rule: 'C-ERR-2');
         }
-        $status = \curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
         if (self::readsBody($status) && \preg_match('//u', $body) !== 1) {
             throw self::upstream($client->fn, 'reply body is not UTF-8');
         }
 
-        return new Reply($status, $body, $retryAfter);
+        return new Reply($status, $body, $retryAfterHeader);
     }
 
     /** Whether the body of a reply with this status is read: a 2xx, and a 404 that can carry the reason (DEC-340). */
