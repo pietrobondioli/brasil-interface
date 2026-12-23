@@ -58,6 +58,7 @@ internal delegate string PinCpfParse(string? value);
 internal delegate string PinCpfGenerate();
 internal delegate string PinCpfGenerateWithOptions(Cpf.GenerateOptions? options);
 internal delegate CpfInfo PinCpfGetInfo(string? value);
+internal delegate bool PinCreditCardIsValid(string? value);
 internal delegate bool PinCsosnIsValid(string? value);
 internal delegate bool PinCstIsValid(string? value);
 internal delegate string PinCurrencyFormat(string? value);
@@ -68,6 +69,8 @@ internal delegate bool PinBrDateIsHolidayWithOptions(string? date, BrDate.IsHoli
 internal delegate IReadOnlyList<Holiday> PinBrDateGetHolidays(long year);
 internal delegate IReadOnlyList<Holiday> PinBrDateGetHolidaysWithOptions(long year, BrDate.GetHolidaysOptions? options);
 internal delegate bool PinEmailIsValid(string? value);
+internal delegate bool PinGtinIsValid(string? value);
+internal delegate GtinInfo PinGtinGetInfo(string? value);
 internal delegate bool PinIbanIsValid(string? value);
 internal delegate string PinIbanFormat(string? value);
 internal delegate string PinIbanParse(string? value);
@@ -76,6 +79,10 @@ internal delegate bool PinIeIsValid(string? value, string? uf);
 internal delegate bool PinIeIsValidWithOptions(string? value, string? uf, Ie.IsValidOptions? options);
 internal delegate string PinIeFormat(string? value, string? uf);
 internal delegate string PinIeParse(string? value, string? uf);
+internal delegate bool PinIsbnIsValid(string? value);
+internal delegate string PinIsbnFormat(string? value);
+internal delegate string PinIsbnParse(string? value);
+internal delegate IsbnInfo PinIsbnGetInfo(string? value);
 internal delegate bool PinLegalProcessIsValid(string? value);
 internal delegate string PinLegalProcessFormat(string? value);
 internal delegate string PinLegalProcessGenerate();
@@ -95,6 +102,10 @@ internal delegate NfeKeyInfo PinNfeKeyGetInfo(string? value);
 internal delegate bool PinNfseKeyIsValid(string? value);
 internal delegate string PinNfseKeyParse(string? value);
 internal delegate NfseKeyInfo PinNfseKeyGetInfo(string? value);
+internal delegate bool PinPassportIsValid(string? value);
+internal delegate string PinPassportFormat(string? value);
+internal delegate string PinPassportParse(string? value);
+internal delegate string PinPassportGenerate();
 internal delegate bool PinPhoneIsValid(string? value);
 internal delegate string PinPhoneFormat(string? value);
 internal delegate string PinPhoneGenerate();
@@ -116,6 +127,16 @@ internal delegate string PinRgFormat(string? value, string? uf);
 internal delegate string PinRgParse(string? value, string? uf);
 internal delegate string PinRgGenerate();
 internal delegate string PinRgGenerateWithOptions(Rg.GenerateOptions? options);
+internal delegate StateInfo? PinStateGetByIbgeCode(string? code);
+internal delegate string? PinStateGetNameByCode(string? code);
+internal delegate string? PinStateGetCodeByName(string? name);
+internal delegate string PinStateGetTimezone(string? uf);
+internal delegate IReadOnlyList<StateInfo> PinStateList();
+internal delegate IReadOnlyList<StateInfo> PinStateListByRegion(string? region);
+internal delegate IReadOnlyList<RegionInfo> PinStateGetRegions();
+internal delegate string PinStateGetCapital(string? uf);
+internal delegate bool PinVinIsValid(string? value);
+internal delegate bool PinVinIsValidWithOptions(string? value, Vin.IsValidOptions? options);
 internal delegate bool PinVoterIdIsValid(string? value);
 internal delegate bool PinVoterIdIsValidWithOptions(string? value, VoterId.IsValidOptions? options);
 internal delegate string PinVoterIdParse(string? value);
@@ -172,6 +193,7 @@ internal static class Pins
     internal static readonly PinCpfGenerate CpfGenerate = Cpf.Generate;
     internal static readonly PinCpfGenerateWithOptions CpfGenerateWithOptions = Cpf.Generate;
     internal static readonly PinCpfGetInfo CpfGetInfo = Cpf.GetInfo;
+    internal static readonly PinCreditCardIsValid CreditCardIsValid = CreditCard.IsValid;
     internal static readonly PinCsosnIsValid CsosnIsValid = Csosn.IsValid;
     internal static readonly PinCstIsValid CstIsValid = Cst.IsValid;
     internal static readonly PinCurrencyFormat CurrencyFormat = Currency.Format;
@@ -182,6 +204,8 @@ internal static class Pins
     internal static readonly PinBrDateGetHolidays BrDateGetHolidays = BrDate.GetHolidays;
     internal static readonly PinBrDateGetHolidaysWithOptions BrDateGetHolidaysWithOptions = BrDate.GetHolidays;
     internal static readonly PinEmailIsValid EmailIsValid = Email.IsValid;
+    internal static readonly PinGtinIsValid GtinIsValid = Gtin.IsValid;
+    internal static readonly PinGtinGetInfo GtinGetInfo = Gtin.GetInfo;
     internal static readonly PinIbanIsValid IbanIsValid = Iban.IsValid;
     internal static readonly PinIbanFormat IbanFormat = Iban.Format;
     internal static readonly PinIbanParse IbanParse = Iban.Parse;
@@ -190,6 +214,10 @@ internal static class Pins
     internal static readonly PinIeIsValidWithOptions IeIsValidWithOptions = Ie.IsValid;
     internal static readonly PinIeFormat IeFormat = Ie.Format;
     internal static readonly PinIeParse IeParse = Ie.Parse;
+    internal static readonly PinIsbnIsValid IsbnIsValid = Isbn.IsValid;
+    internal static readonly PinIsbnFormat IsbnFormat = Isbn.Format;
+    internal static readonly PinIsbnParse IsbnParse = Isbn.Parse;
+    internal static readonly PinIsbnGetInfo IsbnGetInfo = Isbn.GetInfo;
     internal static readonly PinLegalProcessIsValid LegalProcessIsValid = LegalProcess.IsValid;
     internal static readonly PinLegalProcessFormat LegalProcessFormat = LegalProcess.Format;
     internal static readonly PinLegalProcessGenerate LegalProcessGenerate = LegalProcess.Generate;
@@ -209,6 +237,10 @@ internal static class Pins
     internal static readonly PinNfseKeyIsValid NfseKeyIsValid = NfseKey.IsValid;
     internal static readonly PinNfseKeyParse NfseKeyParse = NfseKey.Parse;
     internal static readonly PinNfseKeyGetInfo NfseKeyGetInfo = NfseKey.GetInfo;
+    internal static readonly PinPassportIsValid PassportIsValid = Passport.IsValid;
+    internal static readonly PinPassportFormat PassportFormat = Passport.Format;
+    internal static readonly PinPassportParse PassportParse = Passport.Parse;
+    internal static readonly PinPassportGenerate PassportGenerate = Passport.Generate;
     internal static readonly PinPhoneIsValid PhoneIsValid = Phone.IsValid;
     internal static readonly PinPhoneFormat PhoneFormat = Phone.Format;
     internal static readonly PinPhoneGenerate PhoneGenerate = Phone.Generate;
@@ -230,6 +262,16 @@ internal static class Pins
     internal static readonly PinRgParse RgParse = Rg.Parse;
     internal static readonly PinRgGenerate RgGenerate = Rg.Generate;
     internal static readonly PinRgGenerateWithOptions RgGenerateWithOptions = Rg.Generate;
+    internal static readonly PinStateGetByIbgeCode StateGetByIbgeCode = State.GetByIbgeCode;
+    internal static readonly PinStateGetNameByCode StateGetNameByCode = State.GetNameByCode;
+    internal static readonly PinStateGetCodeByName StateGetCodeByName = State.GetCodeByName;
+    internal static readonly PinStateGetTimezone StateGetTimezone = State.GetTimezone;
+    internal static readonly PinStateList StateList = State.List;
+    internal static readonly PinStateListByRegion StateListByRegion = State.ListByRegion;
+    internal static readonly PinStateGetRegions StateGetRegions = State.GetRegions;
+    internal static readonly PinStateGetCapital StateGetCapital = State.GetCapital;
+    internal static readonly PinVinIsValid VinIsValid = Vin.IsValid;
+    internal static readonly PinVinIsValidWithOptions VinIsValidWithOptions = Vin.IsValid;
     internal static readonly PinVoterIdIsValid VoterIdIsValid = VoterId.IsValid;
     internal static readonly PinVoterIdIsValidWithOptions VoterIdIsValidWithOptions = VoterId.IsValid;
     internal static readonly PinVoterIdParse VoterIdParse = VoterId.Parse;
@@ -287,6 +329,7 @@ internal static class Registry
             ["cpf.getInfo"] = [],
             ["cpf.isValid"] = [],
             ["cpf.parse"] = [],
+            ["creditCard.isValid"] = [],
             ["csosn.isValid"] = [],
             ["cst.isValid"] = [],
             ["currency.convertToWords"] = ["fourteen"],
@@ -294,6 +337,8 @@ internal static class Registry
             ["date.getHolidays"] = ["uf"],
             ["date.isHoliday"] = ["uf"],
             ["email.isValid"] = [],
+            ["gtin.getInfo"] = [],
+            ["gtin.isValid"] = [],
             ["iban.format"] = [],
             ["iban.getInfo"] = [],
             ["iban.isValid"] = [],
@@ -301,6 +346,10 @@ internal static class Registry
             ["ie.format"] = [],
             ["ie.isValid"] = ["mode"],
             ["ie.parse"] = [],
+            ["isbn.format"] = [],
+            ["isbn.getInfo"] = [],
+            ["isbn.isValid"] = [],
+            ["isbn.parse"] = [],
             ["legalProcess.format"] = [],
             ["legalProcess.generate"] = ["formatted"],
             ["legalProcess.isValid"] = [],
@@ -318,6 +367,10 @@ internal static class Registry
             ["nfseKey.getInfo"] = [],
             ["nfseKey.isValid"] = [],
             ["nfseKey.parse"] = [],
+            ["passport.format"] = [],
+            ["passport.generate"] = [],
+            ["passport.isValid"] = [],
+            ["passport.parse"] = [],
             ["phone.format"] = [],
             ["phone.generate"] = ["formatted"],
             ["phone.isValid"] = [],
@@ -335,6 +388,15 @@ internal static class Registry
             ["rg.generate"] = ["formatted", "uf"],
             ["rg.isValid"] = ["checkDigit"],
             ["rg.parse"] = [],
+            ["state.getByIbgeCode"] = [],
+            ["state.getCapital"] = [],
+            ["state.getCodeByName"] = [],
+            ["state.getNameByCode"] = [],
+            ["state.getRegions"] = [],
+            ["state.getTimezone"] = [],
+            ["state.list"] = [],
+            ["state.listByRegion"] = [],
+            ["vin.isValid"] = ["mode"],
             ["voterId.generate"] = [],
             ["voterId.getInfo"] = [],
             ["voterId.isValid"] = ["mode"],
@@ -387,6 +449,7 @@ internal static class Registry
             ["cpf.parse"] = r => Cpf.Parse(Args.Str(r, 0)),
             ["cpf.generate"] = r => Cpf.Generate(new Cpf.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
             ["cpf.getInfo"] = r => Cpf.GetInfo(Args.Str(r, 0)),
+            ["creditCard.isValid"] = r => CreditCard.IsValid(Args.Str(r, 0)),
             ["csosn.isValid"] = r => Csosn.IsValid(Args.Str(r, 0)),
             ["cst.isValid"] = r => Cst.IsValid(Args.Str(r, 0)),
             ["currency.format"] = r => Currency.Format(Args.Str(r, 0)),
@@ -394,6 +457,8 @@ internal static class Registry
             ["date.isHoliday"] = r => BrDate.IsHoliday(Args.Str(r, 0), new BrDate.IsHolidayOptions { Uf = Args.Text(r, "uf") }),
             ["date.getHolidays"] = r => BrDate.GetHolidays(Args.Whole(r, 0), new BrDate.GetHolidaysOptions { Uf = Args.Text(r, "uf") }),
             ["email.isValid"] = r => Email.IsValid(Args.Str(r, 0)),
+            ["gtin.isValid"] = r => Gtin.IsValid(Args.Str(r, 0)),
+            ["gtin.getInfo"] = r => Gtin.GetInfo(Args.Str(r, 0)),
             ["iban.isValid"] = r => Iban.IsValid(Args.Str(r, 0)),
             ["iban.format"] = r => Iban.Format(Args.Str(r, 0)),
             ["iban.parse"] = r => Iban.Parse(Args.Str(r, 0)),
@@ -401,6 +466,10 @@ internal static class Registry
             ["ie.isValid"] = r => Ie.IsValid(Args.Str(r, 0), Args.Str(r, 1), new Ie.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") }),
             ["ie.format"] = r => Ie.Format(Args.Str(r, 0), Args.Str(r, 1)),
             ["ie.parse"] = r => Ie.Parse(Args.Str(r, 0), Args.Str(r, 1)),
+            ["isbn.isValid"] = r => Isbn.IsValid(Args.Str(r, 0)),
+            ["isbn.format"] = r => Isbn.Format(Args.Str(r, 0)),
+            ["isbn.parse"] = r => Isbn.Parse(Args.Str(r, 0)),
+            ["isbn.getInfo"] = r => Isbn.GetInfo(Args.Str(r, 0)),
             ["legalProcess.isValid"] = r => LegalProcess.IsValid(Args.Str(r, 0)),
             ["legalProcess.format"] = r => LegalProcess.Format(Args.Str(r, 0)),
             ["legalProcess.generate"] = r => LegalProcess.Generate(new LegalProcess.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
@@ -418,6 +487,10 @@ internal static class Registry
             ["nfseKey.isValid"] = r => NfseKey.IsValid(Args.Str(r, 0)),
             ["nfseKey.parse"] = r => NfseKey.Parse(Args.Str(r, 0)),
             ["nfseKey.getInfo"] = r => NfseKey.GetInfo(Args.Str(r, 0)),
+            ["passport.isValid"] = r => Passport.IsValid(Args.Str(r, 0)),
+            ["passport.format"] = r => Passport.Format(Args.Str(r, 0)),
+            ["passport.parse"] = r => Passport.Parse(Args.Str(r, 0)),
+            ["passport.generate"] = r => Passport.Generate(),
             ["phone.isValid"] = r => Phone.IsValid(Args.Str(r, 0)),
             ["phone.format"] = r => Phone.Format(Args.Str(r, 0)),
             ["phone.generate"] = r => Phone.Generate(new Phone.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
@@ -435,6 +508,15 @@ internal static class Registry
             ["rg.format"] = r => Rg.Format(Args.Str(r, 0), Args.Str(r, 1)),
             ["rg.parse"] = r => Rg.Parse(Args.Str(r, 0), Args.Str(r, 1)),
             ["rg.generate"] = r => Rg.Generate(new Rg.GenerateOptions { Uf = Args.Text(r, "uf"), Formatted = Args.Flag(r, "formatted", false) }),
+            ["state.getByIbgeCode"] = r => State.GetByIbgeCode(Args.Str(r, 0)),
+            ["state.getNameByCode"] = r => State.GetNameByCode(Args.Str(r, 0)),
+            ["state.getCodeByName"] = r => State.GetCodeByName(Args.Str(r, 0)),
+            ["state.getTimezone"] = r => State.GetTimezone(Args.Str(r, 0)),
+            ["state.list"] = r => State.List(),
+            ["state.listByRegion"] = r => State.ListByRegion(Args.Str(r, 0)),
+            ["state.getRegions"] = r => State.GetRegions(),
+            ["state.getCapital"] = r => State.GetCapital(Args.Str(r, 0)),
+            ["vin.isValid"] = r => Vin.IsValid(Args.Str(r, 0), new Vin.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") }),
             ["voterId.isValid"] = r => VoterId.IsValid(Args.Str(r, 0), new VoterId.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") }),
             ["voterId.parse"] = r => VoterId.Parse(Args.Str(r, 0)),
             ["voterId.generate"] = r => VoterId.Generate(),

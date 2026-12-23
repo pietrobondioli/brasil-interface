@@ -1,0 +1,513 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "creditCard",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "$comment": "Card number (PAN) check with the Luhn check digit. No BIN, IIN or issuer check (DEC-117). Consensus rules, with provenance per rule.",
+  "title": {
+    "pt-BR": "Número de cartão de crédito",
+    "en": "Credit card number"
+  },
+  "summary": {
+    "pt-BR": "Número de cartão (PAN) de 12 a 19 dígitos, com o dígito verificador de Luhn. Só checa o formato e o dígito, não a bandeira nem o emissor.",
+    "en": "Card number (PAN) of 12 to 19 digits, with the Luhn check digit. Checks format and digit only, not brand or issuer."
+  },
+  "normalisation": {
+    "separators": [
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "padding": null,
+    "mask": null
+  },
+  "rules": [
+    {
+      "id": "creditCard.R1",
+      "text": {
+        "pt-BR": "Depois da normalização, o valor tem de 12 a 19 dígitos ASCII",
+        "en": "After normalisation the value has 12 to 19 ASCII digits"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a17",
+          "locator": "A17: \"PANs de 12 a 19 dígitos\"",
+          "status": "read"
+        },
+        {
+          "id": "iso-iec-7812-1",
+          "locator": "not read (paid standard)",
+          "status": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "id": "creditCard.R2",
+      "text": {
+        "pt-BR": "Só o espaço ASCII é separador. Qualquer outro caractere torna o valor inválido",
+        "en": "Only the ASCII space is a separator. Any other character makes the value invalid"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "creditCard.R3",
+      "text": {
+        "pt-BR": "O último dígito é o verificador. O valor passa quando a soma S de Luhn (R4) é divisível por 10 (S mod 10 = 0)",
+        "en": "The last digit is the check digit. The value passes when the Luhn sum S (R4) is divisible by 10 (S mod 10 = 0)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a17",
+          "locator": "A17: \"último dígito pelo Algoritmo de Luhn (Módulo 10)\"",
+          "status": "read"
+        },
+        {
+          "id": "luhn-wikipedia",
+          "locator": "Description: sum divisible by 10",
+          "status": "read"
+        },
+        {
+          "id": "iso-iec-7812-1",
+          "locator": "not read (paid standard)",
+          "status": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "id": "creditCard.R4",
+      "text": {
+        "pt-BR": "Passos de Luhn. Começando pelo dígito mais à direita, dobra-se o segundo, o quarto, o sexto dígito, e assim por diante, sempre contando da direita. Se o dobro passa de 9, subtrai-se 9. S = soma de todos os dígitos depois dessa conta",
+        "en": "Luhn steps. Starting from the rightmost digit, double every second digit, counting from the right (the second, fourth, sixth and so on). If a doubled digit is greater than 9, subtract 9. S = sum of all digits after this step"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "luhn-wikipedia",
+          "locator": "Description: double every second digit from the right; subtract 9 above 9; sum",
+          "status": "read"
+        },
+        {
+          "id": "stripe-testing-cards",
+          "locator": "test numbers used as vectors",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "creditCard.R5",
+      "text": {
+        "pt-BR": "Um valor só de zeros, com tamanho válido, passa (S = 0). Nenhuma regra o rejeita",
+        "en": "A value of only zeros, with a valid length, passes (S = 0). No rule rejects it"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "creditCard.R6",
+      "text": {
+        "pt-BR": "Não há checagem de bandeira, BIN, IIN nem emissor (DEC-117). Um número que passa no Luhn pode não existir",
+        "en": "No check of brand, BIN, IIN or issuer (DEC-117). A number that passes Luhn may not exist"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "creditCard.R7",
+      "text": {
+        "pt-BR": "`isValid` devolve `true` quando R1 a R4 valem, e `false` caso contrário. Um valor ruim nunca levanta erro (C-SIG-1)",
+        "en": "`isValid` returns `true` when R1 to R4 hold, and `false` otherwise. A bad value never raises an error (C-SIG-1)"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor é um número de cartão válido pelo dígito verificador de Luhn.",
+        "en": "Tells whether the value is a card number that passes the Luhn check digit."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "creditCard.R1",
+        "creditCard.R2",
+        "creditCard.R3",
+        "creditCard.R4",
+        "creditCard.R5",
+        "creditCard.R6",
+        "creditCard.R7"
+      ],
+      "errors": []
+    }
+  },
+  "cases": [
+    {
+      "id": "creditCard.isValid.0001",
+      "fn": "creditCard.isValid",
+      "args": [
+        "4242424242424242"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "creditCard.R1",
+        "creditCard.R3",
+        "creditCard.R4"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "stripe-testing-cards",
+        "locator": "test-mode card numbers: Visa"
+      }
+    },
+    {
+      "id": "creditCard.isValid.0002",
+      "fn": "creditCard.isValid",
+      "args": [
+        "5555555555554444"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "creditCard.R1",
+        "creditCard.R3",
+        "creditCard.R4"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "stripe-testing-cards",
+        "locator": "test-mode card numbers: Mastercard"
+      }
+    },
+    {
+      "id": "creditCard.isValid.0003",
+      "fn": "creditCard.isValid",
+      "args": [
+        "378282246310005"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "creditCard.R1",
+        "creditCard.R3",
+        "creditCard.R4"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "stripe-testing-cards",
+        "locator": "test-mode card numbers: American Express, 15 digits"
+      }
+    },
+    {
+      "id": "creditCard.isValid.0004",
+      "fn": "creditCard.isValid",
+      "args": [
+        "6011111111111117"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "creditCard.R1",
+        "creditCard.R3",
+        "creditCard.R4"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "stripe-testing-cards",
+        "locator": "test-mode card numbers: Discover"
+      }
+    },
+    {
+      "id": "creditCard.isValid.0005",
+      "fn": "creditCard.isValid",
+      "args": [
+        "3566002020360505"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "creditCard.R1",
+        "creditCard.R3",
+        "creditCard.R4"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "stripe-testing-cards",
+        "locator": "test-mode card numbers: JCB"
+      }
+    },
+    {
+      "id": "creditCard.isValid.0006",
+      "fn": "creditCard.isValid",
+      "args": [
+        "4000056655665556"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "creditCard.R1",
+        "creditCard.R3",
+        "creditCard.R4"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "stripe-testing-cards",
+        "locator": "test-mode card numbers: Visa debit"
+      }
+    },
+    {
+      "id": "creditCard.isValid.0007",
+      "fn": "creditCard.isValid",
+      "args": [
+        "4000000000000002"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "creditCard.R3",
+        "creditCard.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "stripe-testing-cards",
+        "locator": "test-mode card numbers: generic decline; Luhn-valid, declined by the provider, valid here (R6)"
+      }
+    },
+    {
+      "id": "creditCard.isValid.0008",
+      "fn": "creditCard.isValid",
+      "args": [
+        "4242 4242 4242 4242"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "creditCard.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "creditCard.R2"
+      }
+    },
+    {
+      "id": "creditCard.isValid.0009",
+      "fn": "creditCard.isValid",
+      "args": [
+        "4242-4242-4242-4242"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "creditCard.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "creditCard.R2"
+      }
+    },
+    {
+      "id": "creditCard.isValid.0010",
+      "fn": "creditCard.isValid",
+      "args": [
+        "4242424242424243"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "creditCard.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "creditCard.R3"
+      }
+    },
+    {
+      "id": "creditCard.isValid.0011",
+      "fn": "creditCard.isValid",
+      "args": [
+        "424242424242"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "creditCard.R1",
+        "creditCard.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "creditCard.R1"
+      }
+    },
+    {
+      "id": "creditCard.isValid.0012",
+      "fn": "creditCard.isValid",
+      "args": [
+        "42424242424"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "creditCard.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "creditCard.R1"
+      }
+    },
+    {
+      "id": "creditCard.isValid.0013",
+      "fn": "creditCard.isValid",
+      "args": [
+        "4242424242424242428"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "creditCard.R1",
+        "creditCard.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "creditCard.R1"
+      }
+    },
+    {
+      "id": "creditCard.isValid.0014",
+      "fn": "creditCard.isValid",
+      "args": [
+        "42424242424242424242"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "creditCard.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "creditCard.R1"
+      }
+    },
+    {
+      "id": "creditCard.isValid.0015",
+      "fn": "creditCard.isValid",
+      "args": [
+        "0000000000000000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "creditCard.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "creditCard.R5"
+      }
+    },
+    {
+      "id": "creditCard.isValid.0016",
+      "fn": "creditCard.isValid",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "creditCard.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "creditCard.R1"
+      }
+    },
+    {
+      "id": "creditCard.isValid.0017",
+      "fn": "creditCard.isValid",
+      "args": [
+        "4242a42424242424"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "creditCard.R2",
+        "creditCard.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "creditCard.R7"
+      }
+    },
+    {
+      "id": "creditCard.isValid.0018",
+      "fn": "creditCard.isValid",
+      "args": [
+        "4242424242424242                                                                                                                                                                                                                                                                                                            "
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "creditCard.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "creditCard.isValid.0019",
+      "fn": "creditCard.isValid",
+      "args": [
+        "4242\n4242424242424242"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "creditCard.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "creditCard.R2"
+      }
+    }
+  ]
+}

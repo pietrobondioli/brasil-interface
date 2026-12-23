@@ -19,23 +19,29 @@ use BrasilInterface\Cno;
 use BrasilInterface\Cnpj;
 use BrasilInterface\Cns;
 use BrasilInterface\Cpf;
+use BrasilInterface\CreditCard;
 use BrasilInterface\Csosn;
 use BrasilInterface\Cst;
 use BrasilInterface\Currency;
 use BrasilInterface\Date;
 use BrasilInterface\Email;
+use BrasilInterface\Gtin;
 use BrasilInterface\Iban;
 use BrasilInterface\Ie;
+use BrasilInterface\Isbn;
 use BrasilInterface\LegalProcess;
 use BrasilInterface\LicensePlate;
 use BrasilInterface\Municipality;
 use BrasilInterface\NfeKey;
 use BrasilInterface\NfseKey;
+use BrasilInterface\Passport;
 use BrasilInterface\Phone;
 use BrasilInterface\Pis;
 use BrasilInterface\PixCode;
 use BrasilInterface\Renavam;
 use BrasilInterface\Rg;
+use BrasilInterface\State;
+use BrasilInterface\Vin;
 use BrasilInterface\VoterId;
 
 final class Registry
@@ -90,6 +96,7 @@ final class Registry
             'cpf.parse' => Cpf::parse(self::argText('cpf.parse', 'value', $args[0])),
             'cpf.generate' => Cpf::generate(formatted: self::flag('cpf.generate', $options, 'formatted', false)),
             'cpf.getInfo' => Cpf::getInfo(self::argText('cpf.getInfo', 'value', $args[0])),
+            'creditCard.isValid' => CreditCard::isValid(self::argText('creditCard.isValid', 'value', $args[0])),
             'csosn.isValid' => Csosn::isValid(self::argText('csosn.isValid', 'value', $args[0])),
             'cst.isValid' => Cst::isValid(self::argText('cst.isValid', 'value', $args[0])),
             'currency.format' => Currency::format(self::argText('currency.format', 'value', $args[0])),
@@ -97,6 +104,8 @@ final class Registry
             'date.isHoliday' => Date::isHoliday(self::argText('date.isHoliday', 'date', $args[0]), uf: self::optionalText('date.isHoliday', $options, 'uf', null)),
             'date.getHolidays' => Date::getHolidays($args[0], uf: self::optionalText('date.getHolidays', $options, 'uf', null)),
             'email.isValid' => Email::isValid(self::argText('email.isValid', 'value', $args[0])),
+            'gtin.isValid' => Gtin::isValid(self::argText('gtin.isValid', 'value', $args[0])),
+            'gtin.getInfo' => Gtin::getInfo(self::argText('gtin.getInfo', 'value', $args[0])),
             'iban.isValid' => Iban::isValid(self::argText('iban.isValid', 'value', $args[0])),
             'iban.format' => Iban::format(self::argText('iban.format', 'value', $args[0])),
             'iban.parse' => Iban::parse(self::argText('iban.parse', 'value', $args[0])),
@@ -104,6 +113,10 @@ final class Registry
             'ie.isValid' => Ie::isValid(self::argText('ie.isValid', 'value', $args[0]), self::argText('ie.isValid', 'uf', $args[1]), mode: \BrasilInterface\Mode::tryFrom(self::text('ie.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('ie.isValid', 'mode', 'C-OPT-2', 'mode is not a known value')),
             'ie.format' => Ie::format(self::argText('ie.format', 'value', $args[0]), self::argText('ie.format', 'uf', $args[1])),
             'ie.parse' => Ie::parse(self::argText('ie.parse', 'value', $args[0]), self::argText('ie.parse', 'uf', $args[1])),
+            'isbn.isValid' => Isbn::isValid(self::argText('isbn.isValid', 'value', $args[0])),
+            'isbn.format' => Isbn::format(self::argText('isbn.format', 'value', $args[0])),
+            'isbn.parse' => Isbn::parse(self::argText('isbn.parse', 'value', $args[0])),
+            'isbn.getInfo' => Isbn::getInfo(self::argText('isbn.getInfo', 'value', $args[0])),
             'legalProcess.isValid' => LegalProcess::isValid(self::argText('legalProcess.isValid', 'value', $args[0])),
             'legalProcess.format' => LegalProcess::format(self::argText('legalProcess.format', 'value', $args[0])),
             'legalProcess.generate' => LegalProcess::generate(formatted: self::flag('legalProcess.generate', $options, 'formatted', false)),
@@ -121,6 +134,10 @@ final class Registry
             'nfseKey.isValid' => NfseKey::isValid(self::argText('nfseKey.isValid', 'value', $args[0])),
             'nfseKey.parse' => NfseKey::parse(self::argText('nfseKey.parse', 'value', $args[0])),
             'nfseKey.getInfo' => NfseKey::getInfo(self::argText('nfseKey.getInfo', 'value', $args[0])),
+            'passport.isValid' => Passport::isValid(self::argText('passport.isValid', 'value', $args[0])),
+            'passport.format' => Passport::format(self::argText('passport.format', 'value', $args[0])),
+            'passport.parse' => Passport::parse(self::argText('passport.parse', 'value', $args[0])),
+            'passport.generate' => Passport::generate(),
             'phone.isValid' => Phone::isValid(self::argText('phone.isValid', 'value', $args[0])),
             'phone.format' => Phone::format(self::argText('phone.format', 'value', $args[0])),
             'phone.generate' => Phone::generate(formatted: self::flag('phone.generate', $options, 'formatted', false)),
@@ -138,6 +155,15 @@ final class Registry
             'rg.format' => Rg::format(self::argText('rg.format', 'value', $args[0]), self::argText('rg.format', 'uf', $args[1])),
             'rg.parse' => Rg::parse(self::argText('rg.parse', 'value', $args[0]), self::argText('rg.parse', 'uf', $args[1])),
             'rg.generate' => Rg::generate(uf: self::optionalText('rg.generate', $options, 'uf', null), formatted: self::flag('rg.generate', $options, 'formatted', false)),
+            'state.getByIbgeCode' => State::getByIbgeCode(self::argText('state.getByIbgeCode', 'code', $args[0])),
+            'state.getNameByCode' => State::getNameByCode(self::argText('state.getNameByCode', 'code', $args[0])),
+            'state.getCodeByName' => State::getCodeByName(self::argText('state.getCodeByName', 'name', $args[0])),
+            'state.getTimezone' => State::getTimezone(self::argText('state.getTimezone', 'uf', $args[0])),
+            'state.list' => State::list(),
+            'state.listByRegion' => State::listByRegion(self::argText('state.listByRegion', 'region', $args[0])),
+            'state.getRegions' => State::getRegions(),
+            'state.getCapital' => State::getCapital(self::argText('state.getCapital', 'uf', $args[0])),
+            'vin.isValid' => Vin::isValid(self::argText('vin.isValid', 'value', $args[0]), mode: \BrasilInterface\Mode::tryFrom(self::text('vin.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('vin.isValid', 'mode', 'C-OPT-2', 'mode is not a known value')),
             'voterId.isValid' => VoterId::isValid(self::argText('voterId.isValid', 'value', $args[0]), mode: \BrasilInterface\Mode::tryFrom(self::text('voterId.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('voterId.isValid', 'mode', 'C-OPT-2', 'mode is not a known value')),
             'voterId.parse' => VoterId::parse(self::argText('voterId.parse', 'value', $args[0])),
             'voterId.generate' => VoterId::generate(),
@@ -191,6 +217,7 @@ final class Registry
         'cpf.getInfo' => [],
         'cpf.isValid' => [],
         'cpf.parse' => [],
+        'creditCard.isValid' => [],
         'csosn.isValid' => [],
         'cst.isValid' => [],
         'currency.convertToWords' => ['fourteen'],
@@ -198,6 +225,8 @@ final class Registry
         'date.getHolidays' => ['uf'],
         'date.isHoliday' => ['uf'],
         'email.isValid' => [],
+        'gtin.getInfo' => [],
+        'gtin.isValid' => [],
         'iban.format' => [],
         'iban.getInfo' => [],
         'iban.isValid' => [],
@@ -205,6 +234,10 @@ final class Registry
         'ie.format' => [],
         'ie.isValid' => ['mode'],
         'ie.parse' => [],
+        'isbn.format' => [],
+        'isbn.getInfo' => [],
+        'isbn.isValid' => [],
+        'isbn.parse' => [],
         'legalProcess.format' => [],
         'legalProcess.generate' => ['formatted'],
         'legalProcess.isValid' => [],
@@ -222,6 +255,10 @@ final class Registry
         'nfseKey.getInfo' => [],
         'nfseKey.isValid' => [],
         'nfseKey.parse' => [],
+        'passport.format' => [],
+        'passport.generate' => [],
+        'passport.isValid' => [],
+        'passport.parse' => [],
         'phone.format' => [],
         'phone.generate' => ['formatted'],
         'phone.isValid' => [],
@@ -239,6 +276,15 @@ final class Registry
         'rg.generate' => ['formatted', 'uf'],
         'rg.isValid' => ['checkDigit'],
         'rg.parse' => [],
+        'state.getByIbgeCode' => [],
+        'state.getCapital' => [],
+        'state.getCodeByName' => [],
+        'state.getNameByCode' => [],
+        'state.getRegions' => [],
+        'state.getTimezone' => [],
+        'state.list' => [],
+        'state.listByRegion' => [],
+        'vin.isValid' => ['mode'],
         'voterId.generate' => [],
         'voterId.getInfo' => [],
         'voterId.isValid' => ['mode'],

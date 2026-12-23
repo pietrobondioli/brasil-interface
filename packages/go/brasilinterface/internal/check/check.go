@@ -9,8 +9,11 @@ import (
 // Decimal is the ASCII digit alphabet (C-NORM-4).
 const Decimal = "0123456789"
 
+// Upper is the ASCII capital letters A to Z.
+const Upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
 // AlnumUpper is the alphabet of CNPJ positions 1-12 (cnpj.R1).
-const AlnumUpper = Decimal + "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+const AlnumUpper = Decimal + Upper
 
 // Value is the character value: code minus 48, so 0-9 give 0-9 and A-Z give 17-42 (cnpj.R4).
 func Value(c byte) int {

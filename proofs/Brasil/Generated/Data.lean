@@ -85,6 +85,14 @@ def phoneAreaCodes : List (String × String) :=
     ("98", "MA"),
     ("99", "MA") ]
 
+/-- state.R3 -/
+def stateRegions : List (String × String) :=
+  [ ("CO", "Centro-Oeste"),
+    ("N", "Norte"),
+    ("NE", "Nordeste"),
+    ("S", "Sul"),
+    ("SE", "Sudeste") ]
+
 /-- voterId.R3 -/
 def voterIdUfCodes : List (String × String) :=
   [ ("01", "SP"),

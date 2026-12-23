@@ -1,6 +1,6 @@
 # Federative Units (`state`)
 
-> Catalog (generated, do not edit): family `territory` · `state.getByIbgeCode` (official, read, no contract yet), `state.getCapital` (consensus, unconfirmed, no contract yet), `state.getCodeByName` (official, read, no contract yet), `state.getNameByCode` (official, read, no contract yet), `state.getRegions` (official, read, no contract yet), `state.getTimezone` (official, read, no contract yet), `state.list` (official, read, no contract yet), `state.listByRegion` (official, read, no contract yet)
+> Catalog (generated, do not edit): family `territory` · `state.getByIbgeCode` (official, read), `state.getCapital` (official, read), `state.getCodeByName` (official, read), `state.getNameByCode` (official, read), `state.getRegions` (official, read), `state.getTimezone` (official, read), `state.list` (official, read), `state.listByRegion` (official, read)
 
 > This PT-BR text is the normative one (C-DOC-1). It must carry the same rule ids as `rules.pt-br.md`. This English text is a translation.
 
@@ -35,15 +35,15 @@ What the sources do **not** settle: (a) which municipalities are capitals. The I
 
 Records (the same field names in every language, after the contract is generated):
 
-- `State`: `{ibgeCode, uf, name, region}`. `ibgeCode` is 2-digit text. `uf` is the abbreviation. `region` is the region abbreviation (`N`, `NE`, `SE`, `S`, `CO`).
-- `Region`: `{code, name}`. Example: `{code: "N", name: "Norte"}`.
+- `StateInfo`: `{ibgeCode, uf, name, region}`. `ibgeCode` is 2-digit text. `uf` is the abbreviation. `region` is the region abbreviation (`N`, `NE`, `SE`, `S`, `CO`).
+- `RegionInfo`: `{code, name}`. Example: `{code: "N", name: "Norte"}`.
 
 ## Normalisation
 
 - Codes (`getByIbgeCode`, `getNameByCode`): text. C-NORM-1 and C-NORM-2 apply. A code is 2 ASCII digits (`11` to `53`). Any other value has no row in the table (R4).
 - UF (`getCapital`, `getTimezone`): C-NORM-9. Two ASCII letters, case-insensitive, trimmed. An abbreviation that is not one of the 27 is `invalid_argument`.
 - Region (`listByRegion`): trim, and ASCII letters become upper case (C-NORM-5). A value other than `N`, `NE`, `SE`, `S` and `CO` is `invalid_argument`.
-- Name (`getCodeByName`): trim (C-NORM-2), accent and case folding (C-NORM-10), and runs of ASCII spaces become one space, as in DEC-45 for municipalities. Exact equality with one of the 27 names after folding.
+- Name (`getCodeByName`): trim (C-NORM-2), accent and case folding (C-NORM-10), and runs of C-NORM-2 spaces become one space, as in DEC-45 for municipalities. Exact equality with one of the 27 names after folding.
 - Canonical form of a code: 2 digits, such as `35`. Canonical form of a UF: upper-case abbreviation, such as `SP`.
 
 ## Rules
@@ -54,15 +54,15 @@ Records (the same field names in every language, after the contract is generated
 | `state.R2` | The name of each UF is the `nome` field of the IBGE API, with accents and title case | getNameByCode, getCodeByName, list, listByRegion | `ibge-localidades-api` (field `nome`) | official | read |
 | `state.R3` | There are five regions: `N` (Norte), `NE` (Nordeste), `SE` (Sudeste), `S` (Sul) and `CO` (Centro-Oeste). Each UF belongs to one region | getRegions, listByRegion, list, getByIbgeCode | `ibge-localidades-api` (field `regiao`) | official | read |
 | `state.R4` | A code that is not 2 digits, or that has no row in the table (for example `3`, `SP`, `99`), returns none. It never raises an error because of the key (C-NULL-1) | getByIbgeCode, getNameByCode | C-NULL-1 | convention | n/a |
-| `state.R5` | An abbreviation that is not one of the 27 (after trim and case, C-NORM-9) raises `invalid_argument` with `field` = `uf` | getCapital, getTimezone | C-NORM-9; C-ERR-1 | convention | n/a |
-| `state.R6` | A region that is not `N`, `NE`, `SE`, `S` or `CO` (after trim and case) raises `invalid_argument` with `field` = `region` | listByRegion | C-NORM-5; C-ERR-1 | convention | n/a |
+| `state.R5` | An abbreviation that is not text, or is not one of the 27 (after trim and case, C-NORM-9), raises `invalid_argument` with `field` = `uf` | getCapital, getTimezone | C-NORM-9; C-ERR-1 | convention | n/a |
+| `state.R6` | A region that is not text, or is not `N`, `NE`, `SE`, `S` or `CO` (after trim and case), raises `invalid_argument` with `field` = `region` | listByRegion | C-NORM-5; C-ERR-1 | convention | n/a |
 | `state.R7` | Name search: exact equality after trim, accent and case folding, and with repeated spaces reduced to one. No partial match. No match returns none | getCodeByName | C-NORM-10; DEC-45 | convention | n/a |
 | `state.R8` | Zone `-03:00`: DF, RS, SC, PR, SP, RJ, MG, ES, GO, TO, BA, SE, AL, PE, PB, RN, CE, PI, MA, PA and AP | getTimezone | `lei-12876-2013` (art. 1, item b) | official | read |
 | `state.R9` | Zone `-04:00`: MT, MS, RO and RR. The part of AM east of the line in R11 is also `-04:00` | getTimezone | `lei-12876-2013` (art. 1, item c) | official | read |
 | `state.R10` | Zone `-05:00`: AC. The part of AM west of the line in R11 is also `-05:00` | getTimezone | `lei-12876-2013` (art. 1, item e, points 1 and 2) | official | read |
 | `state.R11` | AM has two zones, split by the line from Tabatinga to Porto Acre. With no municipality table for that stretch, `getTimezone("AM")` raises `unsupported` (DEC-118) | getTimezone | `lei-12876-2013` (art. 1, items c and e); DEC-118 | official | read |
 | `state.R12` | `getTimezone` returns the Greenwich offset as text `-HH:MM`: `-03:00`, `-04:00` or `-05:00`. It is not an IANA zone name | getTimezone | C-SIG-2; DEC-118 | convention | n/a |
-| `state.R13` | Each UF has the capital in the capital table below. The municipality names and codes are confirmed in DTB 2025. No source we read gives the capital flag | getCapital | `ibge-dtb-2025` (names and codes checked); capital flag: our reading | consensus | unconfirmed |
+| `state.R13` | Each UF has the capital in the capital table below, as in the Capital field of the UF page on IBGE Cidades e Estados. The names match DTB 2025 | getCapital | `ibge-cidades-e-estados` (Capital field of the 27 pages) | official | read |
 
 UF table (R1, R2, R3, R8 to R11). The zone is the Greenwich offset:
 
@@ -162,7 +162,7 @@ Capital table (R13). The code is the municipality code in DTB 2025, with 7 digit
 
 ## Open points
 
-1. **Capital** (R13). No source we read says a municipality is a capital. The names and codes are confirmed in DTB 2025. Next step: find a federal or IBGE text that names the capitals.
+1. **Capital** (R13). Closed. The Capital field of the 27 IBGE UF pages, read on 2026-12-22, matches the table.
 2. **Amazonas** (R11, DEC-118). To return the right zone for AM, the municipality table west of the Tabatinga to Porto Acre line is needed. Until then the function is `unsupported`.
 3. **Fernando de Noronha** (art. 2, item a, of the decree, offset `-02:00`). The archipelago belongs to Pernambuco but is not in the UF table. This function does not model it.
 4. **Summer time.** No source we read covers it, and the function does not model it. By our reading (not read), summer time is not in force. Next step: read the current federal rule.

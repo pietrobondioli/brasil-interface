@@ -1079,6 +1079,27 @@
           "fnIds": [
             "licensePlate.convertToMercosul"
           ]
+        },
+        {
+          "domain": "vin",
+          "ruleId": "vin.R2",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        },
+        {
+          "domain": "vin",
+          "ruleId": "vin.R6",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        },
+        {
+          "domain": "vin",
+          "ruleId": "vin.R7",
+          "fnIds": [
+            "vin.isValid"
+          ]
         }
       ]
     },
@@ -1133,7 +1154,24 @@
       "status": "read",
       "url": null,
       "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "passport",
+          "ruleId": "passport.R2",
+          "fnIds": [
+            "passport.isValid",
+            "passport.format",
+            "passport.parse"
+          ]
+        },
+        {
+          "domain": "passport",
+          "ruleId": "passport.R3",
+          "fnIds": [
+            "passport.isValid"
+          ]
+        }
+      ]
     },
     {
       "id": "dr-a14",
@@ -1253,7 +1291,22 @@
       "status": "read",
       "url": null,
       "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "creditCard",
+          "ruleId": "creditCard.R1",
+          "fnIds": [
+            "creditCard.isValid"
+          ]
+        },
+        {
+          "domain": "creditCard",
+          "ruleId": "creditCard.R3",
+          "fnIds": [
+            "creditCard.isValid"
+          ]
+        }
+      ]
     },
     {
       "id": "dr-a18",
@@ -2061,13 +2114,38 @@
     },
     {
       "id": "gs1-gtin",
-      "title": "GS1 General Specifications (GTIN check digit)",
+      "title": "GS1, calculadora do dígito verificador (cálculo manual)",
       "issuer": "GS1",
       "tier": 2,
       "status": "read",
       "url": "https://www.gs1.org/services/how-calculate-check-digit-manually",
       "note": "",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "gtin",
+          "ruleId": "gtin.R1",
+          "fnIds": [
+            "gtin.isValid",
+            "gtin.getInfo"
+          ]
+        },
+        {
+          "domain": "gtin",
+          "ruleId": "gtin.R2",
+          "fnIds": [
+            "gtin.isValid",
+            "gtin.getInfo"
+          ]
+        },
+        {
+          "domain": "gtin",
+          "ruleId": "gtin.R3",
+          "fnIds": [
+            "gtin.isValid",
+            "gtin.getInfo"
+          ]
+        }
+      ]
     },
     {
       "id": "ibge-cnae-api",
@@ -2206,6 +2284,33 @@
             "municipality.getByCode",
             "municipality.getCodeByName"
           ]
+        },
+        {
+          "domain": "state",
+          "ruleId": "state.R1",
+          "fnIds": [
+            "state.getByIbgeCode",
+            "state.list"
+          ]
+        },
+        {
+          "domain": "state",
+          "ruleId": "state.R2",
+          "fnIds": [
+            "state.getNameByCode",
+            "state.getCodeByName",
+            "state.list"
+          ]
+        },
+        {
+          "domain": "state",
+          "ruleId": "state.R3",
+          "fnIds": [
+            "state.getByIbgeCode",
+            "state.list",
+            "state.listByRegion",
+            "state.getRegions"
+          ]
         }
       ]
     },
@@ -2301,23 +2406,67 @@
     },
     {
       "id": "isbn-international",
-      "title": "ISBN International users' manual and ranges",
+      "title": "ISBN International, users' manual",
       "issuer": "ISBN International / CBL",
       "tier": 2,
       "status": "read",
       "url": "https://www.isbn-international.org/content/isbn-users-manual/29",
       "note": "Parte 1: página de entrada do manual. Parte 2: Users' Manual em inglês, 7ª edição (docx), usada para §5, §5.1, §5.5 e Apêndice A1.1.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "isbn",
+          "ruleId": "isbn.R1",
+          "fnIds": [
+            "isbn.isValid",
+            "isbn.format",
+            "isbn.parse",
+            "isbn.getInfo"
+          ]
+        },
+        {
+          "domain": "isbn",
+          "ruleId": "isbn.R3",
+          "fnIds": [
+            "isbn.isValid",
+            "isbn.format",
+            "isbn.parse",
+            "isbn.getInfo"
+          ]
+        },
+        {
+          "domain": "isbn",
+          "ruleId": "isbn.R4",
+          "fnIds": [
+            "isbn.isValid",
+            "isbn.getInfo"
+          ]
+        }
+      ]
     },
     {
       "id": "iso-iec-7812-1",
-      "title": "ISO/IEC 7812-1:2017",
+      "title": "ISO/IEC 7812-1:2017 (paid standard, not read)",
       "issuer": "ISO",
       "tier": 2,
       "status": "unconfirmed",
       "url": "https://www.iso.org/standard/70484.html",
       "note": "Paid standard, unread.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "creditCard",
+          "ruleId": "creditCard.R1",
+          "fnIds": [
+            "creditCard.isValid"
+          ]
+        },
+        {
+          "domain": "creditCard",
+          "ruleId": "creditCard.R3",
+          "fnIds": [
+            "creditCard.isValid"
+          ]
+        }
+      ]
     },
     {
       "id": "kmee-fator-2025",
@@ -2406,7 +2555,36 @@
       "status": "read",
       "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12876.htm",
       "note": "Texto lido no arquivo. Fonte dos fusos vigentes (art. 1º, alíneas b, c e e).",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "state",
+          "ruleId": "state.R8",
+          "fnIds": [
+            "state.getTimezone"
+          ]
+        },
+        {
+          "domain": "state",
+          "ruleId": "state.R9",
+          "fnIds": [
+            "state.getTimezone"
+          ]
+        },
+        {
+          "domain": "state",
+          "ruleId": "state.R10",
+          "fnIds": [
+            "state.getTimezone"
+          ]
+        },
+        {
+          "domain": "state",
+          "ruleId": "state.R11",
+          "fnIds": [
+            "state.getTimezone"
+          ]
+        }
+      ]
     },
     {
       "id": "lei-14534-2023",
@@ -2758,7 +2936,17 @@
       "status": "read",
       "url": "https://www.gov.br/pf/pt-br/assuntos/passaporte/ajuda/duvidas_/caderneta/caderneta-numero-onde-fica-e",
       "note": "",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "passport",
+          "ruleId": "passport.R1",
+          "fnIds": [
+            "passport.isValid",
+            "passport.format",
+            "passport.parse"
+          ]
+        }
+      ]
     },
     {
       "id": "portaria-denatran-27-2013",
@@ -2964,7 +3152,22 @@
       "status": "read",
       "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9682022.pdf/@@download/file",
       "note": "Texto lido no PDF arquivado (art. 3º, I; art. 5º, §§3º e 4º; Anexo 3.1.3). Não traz regra de dígito verificador nem tabela de códigos de ano (NBR 6066:2022, paga, não lida).",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "vin",
+          "ruleId": "vin.R1",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        },
+        {
+          "domain": "vin",
+          "ruleId": "vin.R3",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        }
+      ]
     },
     {
       "id": "res-contran-969-2022",
@@ -3592,6 +3795,154 @@
       "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/cbo2002_lista.pdf",
       "note": "Read 2026-12-22 (428 pages; report dated 22/06/2023). Prints codes as NNNN-NN (for example 6125-10). Its 2,694 codes are the same set as mte-cbo-ocupacao. Same site footer as mte-cbo (CC BY-ND 3.0).",
       "citedBy": []
+    },
+    {
+      "id": "stripe-testing-cards",
+      "title": "Stripe: testing (test-mode card numbers)",
+      "issuer": "Stripe",
+      "tier": 2,
+      "status": "read",
+      "url": "https://docs.stripe.com/testing",
+      "note": "Test-mode card numbers published by the provider. Not real cards. Read 2026-12-22 (pt-BR page).",
+      "citedBy": [
+        {
+          "domain": "creditCard",
+          "ruleId": "creditCard.R4",
+          "fnIds": [
+            "creditCard.isValid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wikipedia-vin",
+      "title": "Wikipedia: Vehicle identification number",
+      "issuer": "Wikipedia (public encyclopedia)",
+      "tier": 3,
+      "status": "read",
+      "url": "https://en.wikipedia.org/wiki/Vehicle_identification_number",
+      "note": "Used only for the public example VINs and the article's statement on which one is valid.",
+      "citedBy": [
+        {
+          "domain": "vin",
+          "ruleId": "vin.R2",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        },
+        {
+          "domain": "vin",
+          "ruleId": "vin.R4",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        },
+        {
+          "domain": "vin",
+          "ruleId": "vin.R6",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        },
+        {
+          "domain": "vin",
+          "ruleId": "vin.R7",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        },
+        {
+          "domain": "vin",
+          "ruleId": "vin.R8",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luhn-wikipedia",
+      "title": "Wikipedia: Luhn algorithm",
+      "issuer": "Wikipedia (public encyclopedia)",
+      "tier": 3,
+      "status": "read",
+      "url": "https://en.wikipedia.org/wiki/Luhn_algorithm",
+      "note": "Public description of the Luhn steps (creditCard.R4). Not the ISO/IEC 7812-1 text.",
+      "citedBy": [
+        {
+          "domain": "creditCard",
+          "ruleId": "creditCard.R3",
+          "fnIds": [
+            "creditCard.isValid"
+          ]
+        },
+        {
+          "domain": "creditCard",
+          "ruleId": "creditCard.R4",
+          "fnIds": [
+            "creditCard.isValid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iso-3779",
+      "title": "ISO 3779:2009 (vehicle identification number, content and structure; paid standard, not read)",
+      "issuer": "ISO",
+      "tier": 2,
+      "status": "unconfirmed",
+      "note": "Not read. Paid standard. Cited through dr-a10 only.",
+      "citedBy": [
+        {
+          "domain": "vin",
+          "ruleId": "vin.R2",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abnt-nbr-6066-2022",
+      "title": "ABNT NBR 6066:2022 (gravação do VIN; paid standard, not read)",
+      "issuer": "ABNT",
+      "tier": 2,
+      "status": "unconfirmed",
+      "note": "Not read. Paid standard. Named by Resolução CONTRAN 968/2022, art. 5º, §3º.",
+      "citedBy": [
+        {
+          "domain": "vin",
+          "ruleId": "vin.R4",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        },
+        {
+          "domain": "vin",
+          "ruleId": "vin.R8",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibge-cidades-e-estados",
+      "title": "IBGE Cidades e Estados (Capital field of each UF page)",
+      "issuer": "IBGE",
+      "tier": 1,
+      "status": "read",
+      "url": "https://www.ibge.gov.br/cidades-e-estados/ac.html",
+      "note": "Capital field of the 27 UF pages, read 2026-12-22 in the browser. Matches the state.R13 table.",
+      "citedBy": [
+        {
+          "domain": "state",
+          "ruleId": "state.R13",
+          "fnIds": [
+            "state.getCapital"
+          ]
+        }
+      ]
     }
   ]
 }

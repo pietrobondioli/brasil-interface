@@ -1,0 +1,28 @@
+module BrasilInterface
+  module State
+    class StateInfo < Data
+      attr_reader ibge_code: String
+      attr_reader uf: String
+      attr_reader name: String
+      attr_reader region: String
+
+      def self.new: (ibge_code: String, uf: String, name: String, region: String) -> instance
+    end
+
+    class RegionInfo < Data
+      attr_reader code: String
+      attr_reader name: String
+
+      def self.new: (code: String, name: String) -> instance
+    end
+
+    def self?.get_by_ibge_code: (value code) -> StateInfo?
+    def self?.get_name_by_code: (value code) -> String?
+    def self?.get_code_by_name: (value name) -> String?
+    def self?.get_timezone: (value uf) -> String
+    def self?.get_capital: (value uf) -> String
+    def self?.list: () -> Array[StateInfo]
+    def self?.list_by_region: (value region) -> Array[StateInfo]
+    def self?.get_regions: () -> Array[RegionInfo]
+  end
+end

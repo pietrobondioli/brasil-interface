@@ -18,23 +18,29 @@ from brasil_interface import (
     cnpj,
     cns,
     cpf,
+    credit_card,
     csosn,
     cst,
     currency,
     date,
     email,
+    gtin,
     iban,
     ie,
+    isbn,
     legal_process,
     license_plate,
     municipality,
     nfe_key,
     nfse_key,
+    passport,
     phone,
     pis,
     pix_code,
     renavam,
     rg,
+    state,
+    vin,
     voter_id,
 )
 
@@ -512,6 +518,17 @@ class PinCpfGetInfo(Protocol):
 pin_cpf_get_info: PinCpfGetInfo = cpf.get_info
 
 
+class PinCreditCardIsValid(Protocol):
+    """Signature of creditCard.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_credit_card_is_valid: PinCreditCardIsValid = credit_card.is_valid
+
+
 class PinCsosnIsValid(Protocol):
     """Signature of csosn.isValid. pyright checks the library against it."""
 
@@ -593,6 +610,28 @@ class PinEmailIsValid(Protocol):
 
 
 pin_email_is_valid: PinEmailIsValid = email.is_valid
+
+
+class PinGtinIsValid(Protocol):
+    """Signature of gtin.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_gtin_is_valid: PinGtinIsValid = gtin.is_valid
+
+
+class PinGtinGetInfo(Protocol):
+    """Signature of gtin.getInfo. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> gtin.GtinInfo:
+        """Call the function."""
+        ...
+
+
+pin_gtin_get_info: PinGtinGetInfo = gtin.get_info
 
 
 class PinIbanIsValid(Protocol):
@@ -677,6 +716,50 @@ class PinIeParse(Protocol):
 
 
 pin_ie_parse: PinIeParse = ie.parse
+
+
+class PinIsbnIsValid(Protocol):
+    """Signature of isbn.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_isbn_is_valid: PinIsbnIsValid = isbn.is_valid
+
+
+class PinIsbnFormat(Protocol):
+    """Signature of isbn.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_isbn_format: PinIsbnFormat = isbn.format
+
+
+class PinIsbnParse(Protocol):
+    """Signature of isbn.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_isbn_parse: PinIsbnParse = isbn.parse
+
+
+class PinIsbnGetInfo(Protocol):
+    """Signature of isbn.getInfo. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> isbn.IsbnInfo:
+        """Call the function."""
+        ...
+
+
+pin_isbn_get_info: PinIsbnGetInfo = isbn.get_info
 
 
 class PinLegalProcessIsValid(Protocol):
@@ -873,6 +956,50 @@ class PinNfseKeyGetInfo(Protocol):
 pin_nfse_key_get_info: PinNfseKeyGetInfo = nfse_key.get_info
 
 
+class PinPassportIsValid(Protocol):
+    """Signature of passport.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_passport_is_valid: PinPassportIsValid = passport.is_valid
+
+
+class PinPassportFormat(Protocol):
+    """Signature of passport.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_passport_format: PinPassportFormat = passport.format
+
+
+class PinPassportParse(Protocol):
+    """Signature of passport.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_passport_parse: PinPassportParse = passport.parse
+
+
+class PinPassportGenerate(Protocol):
+    """Signature of passport.generate. pyright checks the library against it."""
+
+    def __call__(self) -> str:
+        """Call the function."""
+        ...
+
+
+pin_passport_generate: PinPassportGenerate = passport.generate
+
+
 class PinPhoneIsValid(Protocol):
     """Signature of phone.isValid. pyright checks the library against it."""
 
@@ -1060,6 +1187,111 @@ class PinRgGenerate(Protocol):
 
 
 pin_rg_generate: PinRgGenerate = rg.generate
+
+
+class PinStateGetByIbgeCode(Protocol):
+    """Signature of state.getByIbgeCode. pyright checks the library against it."""
+
+    def __call__(self, code: str, /) -> state.StateInfo | None:
+        """Call the function."""
+        ...
+
+
+pin_state_get_by_ibge_code: PinStateGetByIbgeCode = state.get_by_ibge_code
+
+
+class PinStateGetNameByCode(Protocol):
+    """Signature of state.getNameByCode. pyright checks the library against it."""
+
+    def __call__(self, code: str, /) -> str | None:
+        """Call the function."""
+        ...
+
+
+pin_state_get_name_by_code: PinStateGetNameByCode = state.get_name_by_code
+
+
+class PinStateGetCodeByName(Protocol):
+    """Signature of state.getCodeByName. pyright checks the library against it."""
+
+    def __call__(self, name: str, /) -> str | None:
+        """Call the function."""
+        ...
+
+
+pin_state_get_code_by_name: PinStateGetCodeByName = state.get_code_by_name
+
+
+class PinStateGetTimezone(Protocol):
+    """Signature of state.getTimezone. pyright checks the library against it."""
+
+    def __call__(self, uf: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_state_get_timezone: PinStateGetTimezone = state.get_timezone
+
+
+class PinStateList(Protocol):
+    """Signature of state.list. pyright checks the library against it."""
+
+    def __call__(self) -> list[state.StateInfo]:
+        """Call the function."""
+        ...
+
+
+pin_state_list: PinStateList = state.list
+
+
+class PinStateListByRegion(Protocol):
+    """Signature of state.listByRegion. pyright checks the library against it."""
+
+    def __call__(self, region: str, /) -> list[state.StateInfo]:
+        """Call the function."""
+        ...
+
+
+pin_state_list_by_region: PinStateListByRegion = state.list_by_region
+
+
+class PinStateGetRegions(Protocol):
+    """Signature of state.getRegions. pyright checks the library against it."""
+
+    def __call__(self) -> list[state.RegionInfo]:
+        """Call the function."""
+        ...
+
+
+pin_state_get_regions: PinStateGetRegions = state.get_regions
+
+
+class PinStateGetCapital(Protocol):
+    """Signature of state.getCapital. pyright checks the library against it."""
+
+    def __call__(self, uf: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_state_get_capital: PinStateGetCapital = state.get_capital
+
+
+class PinVinIsValid(Protocol):
+    """Signature of vin.isValid. pyright checks the library against it."""
+
+    def __call__(
+        self,
+        value: str,
+        /,
+        *,
+        mode: Literal["permissive", "strict"] = "permissive",
+    ) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_vin_is_valid: PinVinIsValid = vin.is_valid
 
 
 class PinVoterIdIsValid(Protocol):

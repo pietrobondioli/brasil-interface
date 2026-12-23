@@ -2,12 +2,11 @@
 """Municipalities by IBGE code and by name within a UF (municipality.R1 to R8)."""
 
 import re
-import string
 from dataclasses import dataclass
 from typing import Final
 
 from brasil_interface._data_municipality_municipalities import MUNICIPALITY_MUNICIPALITIES
-from brasil_interface._normalise import Shape, bounded, canonical, collapse
+from brasil_interface._normalise import Shape, bounded, canonical, fold_name
 from brasil_interface._uf import uf_of
 
 __all__ = [
@@ -27,22 +26,6 @@ class MunicipalityInfo:
 
 
 _CODE: Final = Shape(separators="", pattern=re.compile(r"[0-9]{7}"), rule="municipality.R1")
-# Accented letters that fold to their base letter (C-NORM-10), upper case included.
-_ACCENTS: Final = {
-    "a": "áàâãäÁÀÂÃÄ",
-    "c": "çÇ",
-    "e": "éêÉÊ",
-    "i": "íÍ",
-    "o": "óôõÓÔÕ",
-    "u": "úüÚÜ",
-}
-_BASE: Final = {c: base for base, letters in _ACCENTS.items() for c in letters}
-_ASCII_LOWER: Final = str.maketrans(string.ascii_uppercase, string.ascii_lowercase)
-
-
-def _fold(name: str) -> str:
-    """Return the form names are compared in: single spaces, no accents (municipality.R3)."""
-    return "".join(_BASE.get(c, c) for c in collapse(name).translate(_ASCII_LOWER))
 
 
 def get_by_code(code: str) -> MunicipalityInfo | None:
@@ -60,8 +43,8 @@ def get_code_by_name(name: str, uf: str) -> str | None:
     wanted = bounded(name)
     if not wanted:
         return None
-    key = _fold(wanted)
+    key = fold_name(wanted)
     for row in MUNICIPALITY_MUNICIPALITIES:
-        if row.uf == state and _fold(row.name) == key:
+        if row.uf == state and fold_name(row.name) == key:
             return row.code
     return None

@@ -2,9 +2,10 @@
 // Signature pins: the public API must match the spec signatures.
 
 use brasil_interface::{
-    Error, bank, boleto, caepf, cei, cep, cest, cfop, cid10, cnh, cno, cnpj, cns, cpf, csosn, cst,
-    currency, date, email, iban, ie, legal_process, license_plate, municipality, nfe_key, nfse_key,
-    phone, pis, pix_code, renavam, rg, voter_id,
+    Error, bank, boleto, caepf, cei, cep, cest, cfop, cid10, cnh, cno, cnpj, cns, cpf, credit_card,
+    csosn, cst, currency, date, email, gtin, iban, ie, isbn, legal_process, license_plate,
+    municipality, nfe_key, nfse_key, passport, phone, pis, pix_code, renavam, rg, state, vin,
+    voter_id,
 };
 use brasil_interface_apis::{ApiError, ClientOptions, bcb_sgs, ibge};
 
@@ -62,6 +63,7 @@ const _: fn(&str) -> Result<String, Error> = cpf::parse;
 const _: fn() -> String = cpf::generate;
 const _: fn(cpf::GenerateOptions) -> String = cpf::generate_with;
 const _: fn(&str) -> Result<cpf::CpfInfo, Error> = cpf::get_info;
+const _: fn(&str) -> bool = credit_card::is_valid;
 const _: fn(&str) -> bool = csosn::is_valid;
 const _: fn(&str) -> bool = cst::is_valid;
 const _: fn(&str) -> Result<String, Error> = currency::format;
@@ -74,6 +76,8 @@ const _: fn(i64) -> Result<Vec<date::Holiday>, Error> = date::get_holidays;
 const _: fn(i64, date::GetHolidaysOptions) -> Result<Vec<date::Holiday>, Error> =
     date::get_holidays_with;
 const _: fn(&str) -> bool = email::is_valid;
+const _: fn(&str) -> bool = gtin::is_valid;
+const _: fn(&str) -> Result<gtin::GtinInfo, Error> = gtin::get_info;
 const _: fn(&str) -> bool = iban::is_valid;
 const _: fn(&str) -> Result<String, Error> = iban::format;
 const _: fn(&str) -> Result<String, Error> = iban::parse;
@@ -94,6 +98,10 @@ const _: fn(&str, &str) -> Result<bool, Error> = ie::is_valid;
 const _: fn(&str, &str, ie::IsValidOptions) -> Result<bool, Error> = ie::is_valid_with;
 const _: fn(&str, &str) -> Result<String, Error> = ie::format;
 const _: fn(&str, &str) -> Result<String, Error> = ie::parse;
+const _: fn(&str) -> bool = isbn::is_valid;
+const _: fn(&str) -> Result<String, Error> = isbn::format;
+const _: fn(&str) -> Result<String, Error> = isbn::parse;
+const _: fn(&str) -> Result<isbn::IsbnInfo, Error> = isbn::get_info;
 const _: fn(&str) -> bool = legal_process::is_valid;
 const _: fn(&str) -> Result<String, Error> = legal_process::format;
 const _: fn() -> String = legal_process::generate;
@@ -113,6 +121,10 @@ const _: fn(&str) -> Result<nfe_key::NfeKeyInfo, Error> = nfe_key::get_info;
 const _: fn(&str) -> bool = nfse_key::is_valid;
 const _: fn(&str) -> Result<String, Error> = nfse_key::parse;
 const _: fn(&str) -> Result<nfse_key::NfseKeyInfo, Error> = nfse_key::get_info;
+const _: fn(&str) -> bool = passport::is_valid;
+const _: fn(&str) -> Result<String, Error> = passport::format;
+const _: fn(&str) -> Result<String, Error> = passport::parse;
+const _: fn() -> String = passport::generate;
 const _: fn(&str) -> bool = phone::is_valid;
 const _: fn(&str) -> Result<String, Error> = phone::format;
 const _: fn() -> String = phone::generate;
@@ -134,6 +146,16 @@ const _: fn(&str, &str) -> Result<String, Error> = rg::format;
 const _: fn(&str, &str) -> Result<String, Error> = rg::parse;
 const _: fn() -> Result<String, Error> = rg::generate;
 const _: fn(rg::GenerateOptions) -> Result<String, Error> = rg::generate_with;
+const _: fn(&str) -> Option<state::StateInfo> = state::get_by_ibge_code;
+const _: fn(&str) -> Option<String> = state::get_name_by_code;
+const _: fn(&str) -> Option<String> = state::get_code_by_name;
+const _: fn(&str) -> Result<String, Error> = state::get_timezone;
+const _: fn() -> Vec<state::StateInfo> = state::list;
+const _: fn(&str) -> Result<Vec<state::StateInfo>, Error> = state::list_by_region;
+const _: fn() -> Vec<state::RegionInfo> = state::get_regions;
+const _: fn(&str) -> Result<String, Error> = state::get_capital;
+const _: fn(&str) -> bool = vin::is_valid;
+const _: fn(&str, vin::IsValidOptions) -> bool = vin::is_valid_with;
 const _: fn(&str) -> bool = voter_id::is_valid;
 const _: fn(&str, voter_id::IsValidOptions) -> bool = voter_id::is_valid_with;
 const _: fn(&str) -> Result<String, Error> = voter_id::parse;

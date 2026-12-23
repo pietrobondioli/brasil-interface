@@ -19,23 +19,29 @@ use BrasilInterface\Cno;
 use BrasilInterface\Cnpj;
 use BrasilInterface\Cns;
 use BrasilInterface\Cpf;
+use BrasilInterface\CreditCard;
 use BrasilInterface\Csosn;
 use BrasilInterface\Cst;
 use BrasilInterface\Currency;
 use BrasilInterface\Date;
 use BrasilInterface\Email;
+use BrasilInterface\Gtin;
 use BrasilInterface\Iban;
 use BrasilInterface\Ie;
+use BrasilInterface\Isbn;
 use BrasilInterface\LegalProcess;
 use BrasilInterface\LicensePlate;
 use BrasilInterface\Municipality;
 use BrasilInterface\NfeKey;
 use BrasilInterface\NfseKey;
+use BrasilInterface\Passport;
 use BrasilInterface\Phone;
 use BrasilInterface\Pis;
 use BrasilInterface\PixCode;
 use BrasilInterface\Renavam;
 use BrasilInterface\Rg;
+use BrasilInterface\State;
+use BrasilInterface\Vin;
 use BrasilInterface\VoterId;
 
 /** Signature pins: PHPStan (level max) checks each closure against its method. Tests call check(). */
@@ -130,6 +136,8 @@ final class Pins
         $cpfGenerate = Cpf::generate(...);
         /** @var \Closure(string): (\BrasilInterface\CpfInfo) $cpfGetInfo */
         $cpfGetInfo = Cpf::getInfo(...);
+        /** @var \Closure(string): (bool) $creditCardIsValid */
+        $creditCardIsValid = CreditCard::isValid(...);
         /** @var \Closure(string): (bool) $csosnIsValid */
         $csosnIsValid = Csosn::isValid(...);
         /** @var \Closure(string): (bool) $cstIsValid */
@@ -144,6 +152,10 @@ final class Pins
         $dateGetHolidays = Date::getHolidays(...);
         /** @var \Closure(string): (bool) $emailIsValid */
         $emailIsValid = Email::isValid(...);
+        /** @var \Closure(string): (bool) $gtinIsValid */
+        $gtinIsValid = Gtin::isValid(...);
+        /** @var \Closure(string): (\BrasilInterface\GtinInfo) $gtinGetInfo */
+        $gtinGetInfo = Gtin::getInfo(...);
         /** @var \Closure(string): (bool) $ibanIsValid */
         $ibanIsValid = Iban::isValid(...);
         /** @var \Closure(string): (string) $ibanFormat */
@@ -158,6 +170,14 @@ final class Pins
         $ieFormat = Ie::format(...);
         /** @var \Closure(string, string): (string) $ieParse */
         $ieParse = Ie::parse(...);
+        /** @var \Closure(string): (bool) $isbnIsValid */
+        $isbnIsValid = Isbn::isValid(...);
+        /** @var \Closure(string): (string) $isbnFormat */
+        $isbnFormat = Isbn::format(...);
+        /** @var \Closure(string): (string) $isbnParse */
+        $isbnParse = Isbn::parse(...);
+        /** @var \Closure(string): (\BrasilInterface\IsbnInfo) $isbnGetInfo */
+        $isbnGetInfo = Isbn::getInfo(...);
         /** @var \Closure(string): (bool) $legalProcessIsValid */
         $legalProcessIsValid = LegalProcess::isValid(...);
         /** @var \Closure(string): (string) $legalProcessFormat */
@@ -192,6 +212,14 @@ final class Pins
         $nfseKeyParse = NfseKey::parse(...);
         /** @var \Closure(string): (\BrasilInterface\NfseKeyInfo) $nfseKeyGetInfo */
         $nfseKeyGetInfo = NfseKey::getInfo(...);
+        /** @var \Closure(string): (bool) $passportIsValid */
+        $passportIsValid = Passport::isValid(...);
+        /** @var \Closure(string): (string) $passportFormat */
+        $passportFormat = Passport::format(...);
+        /** @var \Closure(string): (string) $passportParse */
+        $passportParse = Passport::parse(...);
+        /** @var \Closure(): (string) $passportGenerate */
+        $passportGenerate = Passport::generate(...);
         /** @var \Closure(string): (bool) $phoneIsValid */
         $phoneIsValid = Phone::isValid(...);
         /** @var \Closure(string): (string) $phoneFormat */
@@ -226,6 +254,24 @@ final class Pins
         $rgParse = Rg::parse(...);
         /** @var \Closure(?string=, bool=): (string) $rgGenerate */
         $rgGenerate = Rg::generate(...);
+        /** @var \Closure(string): (\BrasilInterface\StateInfo|null) $stateGetByIbgeCode */
+        $stateGetByIbgeCode = State::getByIbgeCode(...);
+        /** @var \Closure(string): (string|null) $stateGetNameByCode */
+        $stateGetNameByCode = State::getNameByCode(...);
+        /** @var \Closure(string): (string|null) $stateGetCodeByName */
+        $stateGetCodeByName = State::getCodeByName(...);
+        /** @var \Closure(string): (string) $stateGetTimezone */
+        $stateGetTimezone = State::getTimezone(...);
+        /** @var \Closure(): (list<\BrasilInterface\StateInfo>) $stateList */
+        $stateList = State::list(...);
+        /** @var \Closure(string): (list<\BrasilInterface\StateInfo>) $stateListByRegion */
+        $stateListByRegion = State::listByRegion(...);
+        /** @var \Closure(): (list<\BrasilInterface\RegionInfo>) $stateGetRegions */
+        $stateGetRegions = State::getRegions(...);
+        /** @var \Closure(string): (string) $stateGetCapital */
+        $stateGetCapital = State::getCapital(...);
+        /** @var \Closure(string, \BrasilInterface\Mode=): (bool) $vinIsValid */
+        $vinIsValid = Vin::isValid(...);
         /** @var \Closure(string, \BrasilInterface\Mode=): (bool) $voterIdIsValid */
         $voterIdIsValid = VoterId::isValid(...);
         /** @var \Closure(string): (string) $voterIdParse */
@@ -278,6 +324,7 @@ final class Pins
             $cpfParse,
             $cpfGenerate,
             $cpfGetInfo,
+            $creditCardIsValid,
             $csosnIsValid,
             $cstIsValid,
             $currencyFormat,
@@ -285,6 +332,8 @@ final class Pins
             $dateIsHoliday,
             $dateGetHolidays,
             $emailIsValid,
+            $gtinIsValid,
+            $gtinGetInfo,
             $ibanIsValid,
             $ibanFormat,
             $ibanParse,
@@ -292,6 +341,10 @@ final class Pins
             $ieIsValid,
             $ieFormat,
             $ieParse,
+            $isbnIsValid,
+            $isbnFormat,
+            $isbnParse,
+            $isbnGetInfo,
             $legalProcessIsValid,
             $legalProcessFormat,
             $legalProcessGenerate,
@@ -309,6 +362,10 @@ final class Pins
             $nfseKeyIsValid,
             $nfseKeyParse,
             $nfseKeyGetInfo,
+            $passportIsValid,
+            $passportFormat,
+            $passportParse,
+            $passportGenerate,
             $phoneIsValid,
             $phoneFormat,
             $phoneGenerate,
@@ -326,6 +383,15 @@ final class Pins
             $rgFormat,
             $rgParse,
             $rgGenerate,
+            $stateGetByIbgeCode,
+            $stateGetNameByCode,
+            $stateGetCodeByName,
+            $stateGetTimezone,
+            $stateList,
+            $stateListByRegion,
+            $stateGetRegions,
+            $stateGetCapital,
+            $vinIsValid,
             $voterIdIsValid,
             $voterIdParse,
             $voterIdGenerate,

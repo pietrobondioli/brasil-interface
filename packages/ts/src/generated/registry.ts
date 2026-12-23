@@ -12,23 +12,29 @@ import * as cno from "../domains/cno.js";
 import * as cnpj from "../domains/cnpj.js";
 import * as cns from "../domains/cns.js";
 import * as cpf from "../domains/cpf.js";
+import * as creditCard from "../domains/creditCard.js";
 import * as csosn from "../domains/csosn.js";
 import * as cst from "../domains/cst.js";
 import * as currency from "../domains/currency.js";
 import * as date from "../domains/date.js";
 import * as email from "../domains/email.js";
+import * as gtin from "../domains/gtin.js";
 import * as iban from "../domains/iban.js";
 import * as ie from "../domains/ie.js";
+import * as isbn from "../domains/isbn.js";
 import * as legalProcess from "../domains/legalProcess.js";
 import * as licensePlate from "../domains/licensePlate.js";
 import * as municipality from "../domains/municipality.js";
 import * as nfeKey from "../domains/nfeKey.js";
 import * as nfseKey from "../domains/nfseKey.js";
+import * as passport from "../domains/passport.js";
 import * as phone from "../domains/phone.js";
 import * as pis from "../domains/pis.js";
 import * as pixCode from "../domains/pixCode.js";
 import * as renavam from "../domains/renavam.js";
 import * as rg from "../domains/rg.js";
+import * as state from "../domains/state.js";
+import * as vin from "../domains/vin.js";
 import * as voterId from "../domains/voterId.js";
 
 /** One function: the option names it declares (any other key is invalid_argument) and its call. */
@@ -210,6 +216,10 @@ export const registry: Readonly<Record<string, Entry>> = {
     options: [],
     call: (a) => cpf.getInfo(a[0] as string),
   },
+  "creditCard.isValid": {
+    options: [],
+    call: (a) => creditCard.isValid(a[0] as string),
+  },
   "csosn.isValid": {
     options: [],
     call: (a) => csosn.isValid(a[0] as string),
@@ -238,6 +248,14 @@ export const registry: Readonly<Record<string, Entry>> = {
     options: [],
     call: (a) => email.isValid(a[0] as string),
   },
+  "gtin.isValid": {
+    options: [],
+    call: (a) => gtin.isValid(a[0] as string),
+  },
+  "gtin.getInfo": {
+    options: [],
+    call: (a) => gtin.getInfo(a[0] as string),
+  },
   "iban.isValid": {
     options: [],
     call: (a) => iban.isValid(a[0] as string),
@@ -265,6 +283,22 @@ export const registry: Readonly<Record<string, Entry>> = {
   "ie.parse": {
     options: [],
     call: (a) => ie.parse(a[0] as string, a[1] as string),
+  },
+  "isbn.isValid": {
+    options: [],
+    call: (a) => isbn.isValid(a[0] as string),
+  },
+  "isbn.format": {
+    options: [],
+    call: (a) => isbn.format(a[0] as string),
+  },
+  "isbn.parse": {
+    options: [],
+    call: (a) => isbn.parse(a[0] as string),
+  },
+  "isbn.getInfo": {
+    options: [],
+    call: (a) => isbn.getInfo(a[0] as string),
   },
   "legalProcess.isValid": {
     options: [],
@@ -334,6 +368,22 @@ export const registry: Readonly<Record<string, Entry>> = {
     options: [],
     call: (a) => nfseKey.getInfo(a[0] as string),
   },
+  "passport.isValid": {
+    options: [],
+    call: (a) => passport.isValid(a[0] as string),
+  },
+  "passport.format": {
+    options: [],
+    call: (a) => passport.format(a[0] as string),
+  },
+  "passport.parse": {
+    options: [],
+    call: (a) => passport.parse(a[0] as string),
+  },
+  "passport.generate": {
+    options: [],
+    call: () => passport.generate(),
+  },
   "phone.isValid": {
     options: [],
     call: (a) => phone.isValid(a[0] as string),
@@ -401,6 +451,42 @@ export const registry: Readonly<Record<string, Entry>> = {
   "rg.generate": {
     options: ["uf", "formatted"],
     call: (_a, o) => rg.generate(o as rg.GenerateOptions),
+  },
+  "state.getByIbgeCode": {
+    options: [],
+    call: (a) => state.getByIbgeCode(a[0] as string),
+  },
+  "state.getNameByCode": {
+    options: [],
+    call: (a) => state.getNameByCode(a[0] as string),
+  },
+  "state.getCodeByName": {
+    options: [],
+    call: (a) => state.getCodeByName(a[0] as string),
+  },
+  "state.getTimezone": {
+    options: [],
+    call: (a) => state.getTimezone(a[0] as string),
+  },
+  "state.list": {
+    options: [],
+    call: () => state.list(),
+  },
+  "state.listByRegion": {
+    options: [],
+    call: (a) => state.listByRegion(a[0] as string),
+  },
+  "state.getRegions": {
+    options: [],
+    call: () => state.getRegions(),
+  },
+  "state.getCapital": {
+    options: [],
+    call: (a) => state.getCapital(a[0] as string),
+  },
+  "vin.isValid": {
+    options: ["mode"],
+    call: (a, o) => vin.isValid(a[0] as string, o as vin.IsValidOptions),
   },
   "voterId.isValid": {
     options: ["mode"],

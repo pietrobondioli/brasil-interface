@@ -1067,6 +1067,29 @@
       "options": []
     },
     {
+      "id": "creditCard.isValid",
+      "domain": "creditCard",
+      "op": "isValid",
+      "slug": "creditcard/isvalid",
+      "cliDomain": "credit-card",
+      "cliOp": "is-valid",
+      "usage": "brasili credit-card is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor é um número de cartão válido pelo dígito verificador de Luhn.",
+        "en": "Tells whether the value is a card number that passes the Luhn check digit."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
       "id": "csosn.isValid",
       "domain": "csosn",
       "op": "isValid",
@@ -1249,6 +1272,52 @@
       "package": "core",
       "kind": "predicate",
       "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "gtin.isValid",
+      "domain": "gtin",
+      "op": "isValid",
+      "slug": "gtin/isvalid",
+      "cliDomain": "gtin",
+      "cliOp": "is-valid",
+      "usage": "brasili gtin is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor tem 8, 12, 13 ou 14 dígitos e o dígito verificador certo.",
+        "en": "Tells whether the value has 8, 12, 13 or 14 digits and the right check digit."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "gtin.getInfo",
+      "domain": "gtin",
+      "op": "getInfo",
+      "slug": "gtin/getinfo",
+      "cliDomain": "gtin",
+      "cliOp": "get-info",
+      "usage": "brasili gtin get-info <value>",
+      "summary": {
+        "pt-BR": "Tipo, valor canônico e dígito verificador de um GTIN válido.",
+        "en": "Type, canonical value and check digit of a valid GTIN."
+      },
+      "package": "core",
+      "kind": "inspect",
+      "mcpTool": "inspect",
       "params": [
         {
           "name": "value",
@@ -1673,6 +1742,98 @@
       "options": []
     },
     {
+      "id": "isbn.isValid",
+      "domain": "isbn",
+      "op": "isValid",
+      "slug": "isbn/isvalid",
+      "cliDomain": "isbn",
+      "cliOp": "is-valid",
+      "usage": "brasili isbn is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor é um ISBN-13 com prefixo 978 ou 979 e dígito verificador certo.",
+        "en": "Tells whether the value is an ISBN-13 with prefix 978 or 979 and the right check digit."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "isbn.format",
+      "domain": "isbn",
+      "op": "format",
+      "slug": "isbn/format",
+      "cliDomain": "isbn",
+      "cliOp": "format",
+      "usage": "brasili isbn format <value>",
+      "summary": {
+        "pt-BR": "Devolve os 13 dígitos sem separadores.",
+        "en": "Returns the 13 digits without separators."
+      },
+      "package": "core",
+      "kind": "format",
+      "mcpTool": "format",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "isbn.parse",
+      "domain": "isbn",
+      "op": "parse",
+      "slug": "isbn/parse",
+      "cliDomain": "isbn",
+      "cliOp": "parse",
+      "usage": "brasili isbn parse <value>",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica de 13 dígitos.",
+        "en": "Returns the 13-digit canonical form."
+      },
+      "package": "core",
+      "kind": "parse",
+      "mcpTool": "parse",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "isbn.getInfo",
+      "domain": "isbn",
+      "op": "getInfo",
+      "slug": "isbn/getinfo",
+      "cliDomain": "isbn",
+      "cliOp": "get-info",
+      "usage": "brasili isbn get-info <value>",
+      "summary": {
+        "pt-BR": "Forma canônica, prefixo e dígito verificador de um ISBN-13 com prefixo válido.",
+        "en": "Canonical form, prefix and check digit of an ISBN-13 with a valid prefix."
+      },
+      "package": "core",
+      "kind": "inspect",
+      "mcpTool": "inspect",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
       "id": "legalProcess.isValid",
       "domain": "legalProcess",
       "op": "isValid",
@@ -2084,6 +2245,93 @@
           "type": "string"
         }
       ],
+      "options": []
+    },
+    {
+      "id": "passport.isValid",
+      "domain": "passport",
+      "op": "isValid",
+      "slug": "passport/isvalid",
+      "cliDomain": "passport",
+      "cliOp": "is-valid",
+      "usage": "brasili passport is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor é um número de passaporte: duas letras e seis dígitos.",
+        "en": "Tells whether the value is a passport number: two letters and six digits."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "passport.format",
+      "domain": "passport",
+      "op": "format",
+      "slug": "passport/format",
+      "cliDomain": "passport",
+      "cliOp": "format",
+      "usage": "brasili passport format <value>",
+      "summary": {
+        "pt-BR": "A forma canônica de 8 caracteres, sem espaços, em maiúsculas.",
+        "en": "The canonical 8-character form, with no spaces, in upper case."
+      },
+      "package": "core",
+      "kind": "format",
+      "mcpTool": "format",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "passport.parse",
+      "domain": "passport",
+      "op": "parse",
+      "slug": "passport/parse",
+      "cliDomain": "passport",
+      "cliOp": "parse",
+      "usage": "brasili passport parse <value>",
+      "summary": {
+        "pt-BR": "A forma canônica de 8 caracteres de um número de passaporte.",
+        "en": "The canonical 8-character form of a passport number."
+      },
+      "package": "core",
+      "kind": "parse",
+      "mcpTool": "parse",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "passport.generate",
+      "domain": "passport",
+      "op": "generate",
+      "slug": "passport/generate",
+      "cliDomain": "passport",
+      "cliOp": "generate",
+      "usage": "brasili passport generate",
+      "summary": {
+        "pt-BR": "Gera um número de passaporte válido. Só para dados de teste.",
+        "en": "Generates a valid passport number. Test data only."
+      },
+      "package": "core",
+      "kind": "generate",
+      "mcpTool": "generate",
+      "params": [],
       "options": []
     },
     {
@@ -2514,6 +2762,215 @@
       ]
     },
     {
+      "id": "state.getByIbgeCode",
+      "domain": "state",
+      "op": "getByIbgeCode",
+      "slug": "state/getbyibgecode",
+      "cliDomain": "state",
+      "cliOp": "get-by-ibge-code",
+      "usage": "brasili state get-by-ibge-code <code>",
+      "summary": {
+        "pt-BR": "Estado do código IBGE de 2 dígitos. none se não existe.",
+        "en": "State for the 2-digit IBGE code. none if there is none."
+      },
+      "package": "core",
+      "kind": "lookup",
+      "mcpTool": "lookup",
+      "params": [
+        {
+          "name": "code",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "state.getNameByCode",
+      "domain": "state",
+      "op": "getNameByCode",
+      "slug": "state/getnamebycode",
+      "cliDomain": "state",
+      "cliOp": "get-name-by-code",
+      "usage": "brasili state get-name-by-code <code>",
+      "summary": {
+        "pt-BR": "Nome da UF pelo código IBGE de 2 dígitos. none se não existe.",
+        "en": "Name of the UF for the 2-digit IBGE code. none if there is none."
+      },
+      "package": "core",
+      "kind": "lookup",
+      "mcpTool": "lookup",
+      "params": [
+        {
+          "name": "code",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "state.getCodeByName",
+      "domain": "state",
+      "op": "getCodeByName",
+      "slug": "state/getcodebyname",
+      "cliDomain": "state",
+      "cliOp": "get-code-by-name",
+      "usage": "brasili state get-code-by-name <name>",
+      "summary": {
+        "pt-BR": "Código IBGE da UF com este nome (acentos e caixa ignorados). none se não existe.",
+        "en": "IBGE code of the UF with this name (accents and case ignored). none if there is none."
+      },
+      "package": "core",
+      "kind": "lookup",
+      "mcpTool": "lookup",
+      "params": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "state.getTimezone",
+      "domain": "state",
+      "op": "getTimezone",
+      "slug": "state/gettimezone",
+      "cliDomain": "state",
+      "cliOp": "get-timezone",
+      "usage": "brasili state get-timezone <uf>",
+      "summary": {
+        "pt-BR": "Deslocamento UTC da UF, como `-HH:MM`. Levanta para UF desconhecida e para o AM.",
+        "en": "UTC offset of the UF, as `-HH:MM`. Raises for an unknown UF and for AM."
+      },
+      "package": "core",
+      "kind": "lookup",
+      "mcpTool": "lookup",
+      "params": [
+        {
+          "name": "uf",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "state.list",
+      "domain": "state",
+      "op": "list",
+      "slug": "state/list",
+      "cliDomain": "state",
+      "cliOp": "list",
+      "usage": "brasili state list",
+      "summary": {
+        "pt-BR": "As 27 UFs, em ordem de código IBGE.",
+        "en": "The 27 UFs, ordered by IBGE code."
+      },
+      "package": "core",
+      "kind": "list",
+      "mcpTool": "lookup",
+      "params": [],
+      "options": []
+    },
+    {
+      "id": "state.listByRegion",
+      "domain": "state",
+      "op": "listByRegion",
+      "slug": "state/listbyregion",
+      "cliDomain": "state",
+      "cliOp": "list-by-region",
+      "usage": "brasili state list-by-region <region>",
+      "summary": {
+        "pt-BR": "As UFs de uma região, em ordem de código IBGE.",
+        "en": "The UFs of one region, ordered by IBGE code."
+      },
+      "package": "core",
+      "kind": "list",
+      "mcpTool": "lookup",
+      "params": [
+        {
+          "name": "region",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "state.getRegions",
+      "domain": "state",
+      "op": "getRegions",
+      "slug": "state/getregions",
+      "cliDomain": "state",
+      "cliOp": "get-regions",
+      "usage": "brasili state get-regions",
+      "summary": {
+        "pt-BR": "As cinco regiões, em ordem de código.",
+        "en": "The five regions, ordered by code."
+      },
+      "package": "core",
+      "kind": "list",
+      "mcpTool": "lookup",
+      "params": [],
+      "options": []
+    },
+    {
+      "id": "state.getCapital",
+      "domain": "state",
+      "op": "getCapital",
+      "slug": "state/getcapital",
+      "cliDomain": "state",
+      "cliOp": "get-capital",
+      "usage": "brasili state get-capital <uf>",
+      "summary": {
+        "pt-BR": "Capital da UF, como nome de município. Levanta para UF desconhecida.",
+        "en": "Capital of the UF, as a municipality name. Raises for an unknown UF."
+      },
+      "package": "core",
+      "kind": "lookup",
+      "mcpTool": "lookup",
+      "params": [
+        {
+          "name": "uf",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "vin.isValid",
+      "domain": "vin",
+      "op": "isValid",
+      "slug": "vin/isvalid",
+      "cliDomain": "vin",
+      "cliOp": "is-valid",
+      "usage": "brasili vin is-valid <value> [--mode <permissive|strict>]",
+      "summary": {
+        "pt-BR": "Diz se o valor é um VIN válido: 17 caracteres, código de ano válido e, no modo strict, dígito verificador.",
+        "en": "Tells whether the value is a valid VIN: 17 characters, a valid model year code, and in strict mode the check digit."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": [
+        {
+          "name": "mode",
+          "flag": "--mode",
+          "type": "enum<permissive,strict>",
+          "default": "permissive",
+          "choices": [
+            "permissive",
+            "strict"
+          ],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
       "id": "voterId.isValid",
       "domain": "voterId",
       "op": "isValid",
@@ -2616,7 +3073,7 @@
   "mcpTools": [
     {
       "name": "validate",
-      "description": "Checks whether a Brazilian document number is valid, check digits included, or whether a date is a holiday. A bad value gives false, not an error.",
+      "description": "Checks whether a value is valid, such as a Brazilian document number, a GTIN or an ISBN, check digits included, or whether a date is a holiday. A bad value gives false, not an error.",
       "idempotent": true,
       "openWorld": false,
       "requiresNetwork": false,
@@ -2689,6 +3146,12 @@
           "slug": "cpf/isvalid"
         },
         {
+          "id": "creditCard.isValid",
+          "domain": "creditCard",
+          "op": "isValid",
+          "slug": "creditcard/isvalid"
+        },
+        {
           "id": "csosn.isValid",
           "domain": "csosn",
           "op": "isValid",
@@ -2713,6 +3176,12 @@
           "slug": "email/isvalid"
         },
         {
+          "id": "gtin.isValid",
+          "domain": "gtin",
+          "op": "isValid",
+          "slug": "gtin/isvalid"
+        },
+        {
           "id": "iban.isValid",
           "domain": "iban",
           "op": "isValid",
@@ -2723,6 +3192,12 @@
           "domain": "ie",
           "op": "isValid",
           "slug": "ie/isvalid"
+        },
+        {
+          "id": "isbn.isValid",
+          "domain": "isbn",
+          "op": "isValid",
+          "slug": "isbn/isvalid"
         },
         {
           "id": "legalProcess.isValid",
@@ -2747,6 +3222,12 @@
           "domain": "nfseKey",
           "op": "isValid",
           "slug": "nfsekey/isvalid"
+        },
+        {
+          "id": "passport.isValid",
+          "domain": "passport",
+          "op": "isValid",
+          "slug": "passport/isvalid"
         },
         {
           "id": "phone.isValid",
@@ -2777,6 +3258,12 @@
           "domain": "rg",
           "op": "isValid",
           "slug": "rg/isvalid"
+        },
+        {
+          "id": "vin.isValid",
+          "domain": "vin",
+          "op": "isValid",
+          "slug": "vin/isvalid"
         },
         {
           "id": "voterId.isValid",
@@ -2873,6 +3360,12 @@
           "slug": "ie/format"
         },
         {
+          "id": "isbn.format",
+          "domain": "isbn",
+          "op": "format",
+          "slug": "isbn/format"
+        },
+        {
           "id": "legalProcess.format",
           "domain": "legalProcess",
           "op": "format",
@@ -2889,6 +3382,12 @@
           "domain": "nfeKey",
           "op": "format",
           "slug": "nfekey/format"
+        },
+        {
+          "id": "passport.format",
+          "domain": "passport",
+          "op": "format",
+          "slug": "passport/format"
         },
         {
           "id": "phone.format",
@@ -2997,6 +3496,12 @@
           "slug": "ie/parse"
         },
         {
+          "id": "isbn.parse",
+          "domain": "isbn",
+          "op": "parse",
+          "slug": "isbn/parse"
+        },
+        {
           "id": "nfeKey.parse",
           "domain": "nfeKey",
           "op": "parse",
@@ -3007,6 +3512,12 @@
           "domain": "nfseKey",
           "op": "parse",
           "slug": "nfsekey/parse"
+        },
+        {
+          "id": "passport.parse",
+          "domain": "passport",
+          "op": "parse",
+          "slug": "passport/parse"
         },
         {
           "id": "pis.parse",
@@ -3073,6 +3584,12 @@
           "slug": "licenseplate/generate"
         },
         {
+          "id": "passport.generate",
+          "domain": "passport",
+          "op": "generate",
+          "slug": "passport/generate"
+        },
+        {
           "id": "phone.generate",
           "domain": "phone",
           "op": "generate",
@@ -3125,10 +3642,22 @@
           "slug": "cpf/getinfo"
         },
         {
+          "id": "gtin.getInfo",
+          "domain": "gtin",
+          "op": "getInfo",
+          "slug": "gtin/getinfo"
+        },
+        {
           "id": "iban.getInfo",
           "domain": "iban",
           "op": "getInfo",
           "slug": "iban/getinfo"
+        },
+        {
+          "id": "isbn.getInfo",
+          "domain": "isbn",
+          "op": "getInfo",
+          "slug": "isbn/getinfo"
         },
         {
           "id": "licensePlate.getFormat",
@@ -3217,6 +3746,54 @@
           "domain": "municipality",
           "op": "getCodeByName",
           "slug": "municipality/getcodebyname"
+        },
+        {
+          "id": "state.getByIbgeCode",
+          "domain": "state",
+          "op": "getByIbgeCode",
+          "slug": "state/getbyibgecode"
+        },
+        {
+          "id": "state.getNameByCode",
+          "domain": "state",
+          "op": "getNameByCode",
+          "slug": "state/getnamebycode"
+        },
+        {
+          "id": "state.getCodeByName",
+          "domain": "state",
+          "op": "getCodeByName",
+          "slug": "state/getcodebyname"
+        },
+        {
+          "id": "state.getTimezone",
+          "domain": "state",
+          "op": "getTimezone",
+          "slug": "state/gettimezone"
+        },
+        {
+          "id": "state.list",
+          "domain": "state",
+          "op": "list",
+          "slug": "state/list"
+        },
+        {
+          "id": "state.listByRegion",
+          "domain": "state",
+          "op": "listByRegion",
+          "slug": "state/listbyregion"
+        },
+        {
+          "id": "state.getRegions",
+          "domain": "state",
+          "op": "getRegions",
+          "slug": "state/getregions"
+        },
+        {
+          "id": "state.getCapital",
+          "domain": "state",
+          "op": "getCapital",
+          "slug": "state/getcapital"
         }
       ]
     },

@@ -22,23 +22,29 @@ defmodule BrasilInterface.Registry do
     "cnpj" => "Cnpj",
     "cns" => "Cns",
     "cpf" => "Cpf",
+    "creditCard" => "CreditCard",
     "csosn" => "Csosn",
     "cst" => "Cst",
     "currency" => "Currency",
     "date" => "BrDate",
     "email" => "Email",
+    "gtin" => "Gtin",
     "iban" => "Iban",
     "ie" => "Ie",
+    "isbn" => "Isbn",
     "legalProcess" => "LegalProcess",
     "licensePlate" => "LicensePlate",
     "municipality" => "Municipality",
     "nfeKey" => "NfeKey",
     "nfseKey" => "NfseKey",
+    "passport" => "Passport",
     "phone" => "Phone",
     "pis" => "Pis",
     "pixCode" => "PixCode",
     "renavam" => "Renavam",
     "rg" => "Rg",
+    "state" => "State",
+    "vin" => "Vin",
     "voterId" => "VoterId"
   }
   @domains Map.new(@names, fn {id, name} -> {id, Module.concat(__MODULE__, name)} end)
@@ -386,6 +392,20 @@ defmodule BrasilInterface.Registry.Cpf do
   def fetch(_id), do: :error
 end
 
+defmodule BrasilInterface.Registry.CreditCard do
+  @moduledoc false
+
+  alias BrasilInterface.CreditCard
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("creditCard.isValid") do
+    call = fn [value], _o -> CreditCard.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
 defmodule BrasilInterface.Registry.Csosn do
   @moduledoc false
 
@@ -466,6 +486,25 @@ defmodule BrasilInterface.Registry.Email do
   def fetch(_id), do: :error
 end
 
+defmodule BrasilInterface.Registry.Gtin do
+  @moduledoc false
+
+  alias BrasilInterface.Gtin
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("gtin.isValid") do
+    call = fn [value], _o -> Gtin.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("gtin.getInfo") do
+    call = fn [value], _o -> Gtin.get_info(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
 defmodule BrasilInterface.Registry.Iban do
   @moduledoc false
 
@@ -513,6 +552,35 @@ defmodule BrasilInterface.Registry.Ie do
 
   def fetch("ie.parse") do
     call = fn [value, uf], _o -> Ie.parse(value, uf) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Isbn do
+  @moduledoc false
+
+  alias BrasilInterface.Isbn
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("isbn.isValid") do
+    call = fn [value], _o -> Isbn.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("isbn.format") do
+    call = fn [value], _o -> Isbn.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("isbn.parse") do
+    call = fn [value], _o -> Isbn.parse(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("isbn.getInfo") do
+    call = fn [value], _o -> Isbn.get_info(value) end
     {:ok, {call, []}}
   end
 
@@ -649,6 +717,35 @@ defmodule BrasilInterface.Registry.NfseKey do
   def fetch(_id), do: :error
 end
 
+defmodule BrasilInterface.Registry.Passport do
+  @moduledoc false
+
+  alias BrasilInterface.Passport
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("passport.isValid") do
+    call = fn [value], _o -> Passport.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("passport.format") do
+    call = fn [value], _o -> Passport.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("passport.parse") do
+    call = fn [value], _o -> Passport.parse(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("passport.generate") do
+    call = fn [], _o -> Passport.generate() end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
 defmodule BrasilInterface.Registry.Phone do
   @moduledoc false
 
@@ -779,6 +876,69 @@ defmodule BrasilInterface.Registry.Rg do
   def fetch("rg.generate") do
     call = fn [], o -> Rg.generate(o) end
     {:ok, {call, [uf: :string, formatted: :boolean]}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.State do
+  @moduledoc false
+
+  alias BrasilInterface.State
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("state.getByIbgeCode") do
+    call = fn [code], _o -> State.get_by_ibge_code(code) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("state.getNameByCode") do
+    call = fn [code], _o -> State.get_name_by_code(code) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("state.getCodeByName") do
+    call = fn [name], _o -> State.get_code_by_name(name) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("state.getTimezone") do
+    call = fn [uf], _o -> State.get_timezone(uf) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("state.list") do
+    call = fn [], _o -> State.list() end
+    {:ok, {call, []}}
+  end
+
+  def fetch("state.listByRegion") do
+    call = fn [region], _o -> State.list_by_region(region) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("state.getRegions") do
+    call = fn [], _o -> State.get_regions() end
+    {:ok, {call, []}}
+  end
+
+  def fetch("state.getCapital") do
+    call = fn [uf], _o -> State.get_capital(uf) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Vin do
+  @moduledoc false
+
+  alias BrasilInterface.Vin
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("vin.isValid") do
+    call = fn [value], o -> Vin.valid?(value, o) end
+    {:ok, {call, [mode: [:permissive, :strict]]}}
   end
 
   def fetch(_id), do: :error

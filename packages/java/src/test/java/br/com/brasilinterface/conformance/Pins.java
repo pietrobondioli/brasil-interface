@@ -17,21 +17,27 @@ import br.com.brasilinterface.Cno;
 import br.com.brasilinterface.Cnpj;
 import br.com.brasilinterface.Cns;
 import br.com.brasilinterface.Cpf;
+import br.com.brasilinterface.CreditCard;
 import br.com.brasilinterface.Csosn;
 import br.com.brasilinterface.Cst;
 import br.com.brasilinterface.Email;
+import br.com.brasilinterface.Gtin;
 import br.com.brasilinterface.Iban;
 import br.com.brasilinterface.Ie;
+import br.com.brasilinterface.Isbn;
 import br.com.brasilinterface.LegalProcess;
 import br.com.brasilinterface.LicensePlate;
 import br.com.brasilinterface.Municipality;
 import br.com.brasilinterface.NfeKey;
 import br.com.brasilinterface.NfseKey;
+import br.com.brasilinterface.Passport;
 import br.com.brasilinterface.Phone;
 import br.com.brasilinterface.Pis;
 import br.com.brasilinterface.PixCode;
 import br.com.brasilinterface.Renavam;
 import br.com.brasilinterface.Rg;
+import br.com.brasilinterface.State;
+import br.com.brasilinterface.Vin;
 import br.com.brasilinterface.VoterId;
 import java.util.List;
 import java.util.Optional;
@@ -96,6 +102,7 @@ final class Pins {
   static final Supplier<String> CPF_GENERATE = Cpf::generate;
   static final Function<Cpf.GenerateOptions, String> CPF_GENERATE_WITH_OPTIONS = Cpf::generate;
   static final Function<String, Cpf.CpfInfo> CPF_GET_INFO = Cpf::getInfo;
+  static final Function<String, Boolean> CREDIT_CARD_IS_VALID = CreditCard::isValid;
   static final Function<String, Boolean> CSOSN_IS_VALID = Csosn::isValid;
   static final Function<String, Boolean> CST_IS_VALID = Cst::isValid;
   static final Function<String, String> CURRENCY_FORMAT = BrCurrency::format;
@@ -109,6 +116,8 @@ final class Pins {
   static final BiFunction<Long, BrDate.GetHolidaysOptions, List<BrDate.Holiday>>
       DATE_GET_HOLIDAYS_WITH_OPTIONS = BrDate::getHolidays;
   static final Function<String, Boolean> EMAIL_IS_VALID = Email::isValid;
+  static final Function<String, Boolean> GTIN_IS_VALID = Gtin::isValid;
+  static final Function<String, Gtin.GtinInfo> GTIN_GET_INFO = Gtin::getInfo;
   static final Function<String, Boolean> IBAN_IS_VALID = Iban::isValid;
   static final Function<String, String> IBAN_FORMAT = Iban::format;
   static final Function<String, String> IBAN_PARSE = Iban::parse;
@@ -118,6 +127,10 @@ final class Pins {
       Ie::isValid;
   static final BiFunction<String, String, String> IE_FORMAT = Ie::format;
   static final BiFunction<String, String, String> IE_PARSE = Ie::parse;
+  static final Function<String, Boolean> ISBN_IS_VALID = Isbn::isValid;
+  static final Function<String, String> ISBN_FORMAT = Isbn::format;
+  static final Function<String, String> ISBN_PARSE = Isbn::parse;
+  static final Function<String, Isbn.IsbnInfo> ISBN_GET_INFO = Isbn::getInfo;
   static final Function<String, Boolean> LEGAL_PROCESS_IS_VALID = LegalProcess::isValid;
   static final Function<String, String> LEGAL_PROCESS_FORMAT = LegalProcess::format;
   static final Supplier<String> LEGAL_PROCESS_GENERATE = LegalProcess::generate;
@@ -143,6 +156,10 @@ final class Pins {
   static final Function<String, Boolean> NFSE_KEY_IS_VALID = NfseKey::isValid;
   static final Function<String, String> NFSE_KEY_PARSE = NfseKey::parse;
   static final Function<String, NfseKey.NfseKeyInfo> NFSE_KEY_GET_INFO = NfseKey::getInfo;
+  static final Function<String, Boolean> PASSPORT_IS_VALID = Passport::isValid;
+  static final Function<String, String> PASSPORT_FORMAT = Passport::format;
+  static final Function<String, String> PASSPORT_PARSE = Passport::parse;
+  static final Supplier<String> PASSPORT_GENERATE = Passport::generate;
   static final Function<String, Boolean> PHONE_IS_VALID = Phone::isValid;
   static final Function<String, String> PHONE_FORMAT = Phone::format;
   static final Supplier<String> PHONE_GENERATE = Phone::generate;
@@ -167,6 +184,18 @@ final class Pins {
   static final BiFunction<String, String, String> RG_PARSE = Rg::parse;
   static final Supplier<String> RG_GENERATE = Rg::generate;
   static final Function<Rg.GenerateOptions, String> RG_GENERATE_WITH_OPTIONS = Rg::generate;
+  static final Function<String, Optional<State.StateInfo>> STATE_GET_BY_IBGE_CODE =
+      State::getByIbgeCode;
+  static final Function<String, Optional<String>> STATE_GET_NAME_BY_CODE = State::getNameByCode;
+  static final Function<String, Optional<String>> STATE_GET_CODE_BY_NAME = State::getCodeByName;
+  static final Function<String, String> STATE_GET_TIMEZONE = State::getTimezone;
+  static final Supplier<List<State.StateInfo>> STATE_LIST = State::list;
+  static final Function<String, List<State.StateInfo>> STATE_LIST_BY_REGION = State::listByRegion;
+  static final Supplier<List<State.RegionInfo>> STATE_GET_REGIONS = State::getRegions;
+  static final Function<String, String> STATE_GET_CAPITAL = State::getCapital;
+  static final Function<String, Boolean> VIN_IS_VALID = Vin::isValid;
+  static final BiFunction<String, Vin.IsValidOptions, Boolean> VIN_IS_VALID_WITH_OPTIONS =
+      Vin::isValid;
   static final Function<String, Boolean> VOTER_ID_IS_VALID = VoterId::isValid;
   static final BiFunction<String, VoterId.IsValidOptions, Boolean> VOTER_ID_IS_VALID_WITH_OPTIONS =
       VoterId::isValid;

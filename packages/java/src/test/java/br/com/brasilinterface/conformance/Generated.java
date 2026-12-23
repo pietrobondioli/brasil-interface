@@ -17,24 +17,30 @@ import br.com.brasilinterface.Cno;
 import br.com.brasilinterface.Cnpj;
 import br.com.brasilinterface.Cns;
 import br.com.brasilinterface.Cpf;
+import br.com.brasilinterface.CreditCard;
 import br.com.brasilinterface.Csosn;
 import br.com.brasilinterface.Cst;
 import br.com.brasilinterface.Email;
 import br.com.brasilinterface.Fourteen;
+import br.com.brasilinterface.Gtin;
 import br.com.brasilinterface.Iban;
 import br.com.brasilinterface.Ie;
+import br.com.brasilinterface.Isbn;
 import br.com.brasilinterface.LegalProcess;
 import br.com.brasilinterface.LicensePlate;
 import br.com.brasilinterface.Mode;
 import br.com.brasilinterface.Municipality;
 import br.com.brasilinterface.NfeKey;
 import br.com.brasilinterface.NfseKey;
+import br.com.brasilinterface.Passport;
 import br.com.brasilinterface.Phone;
 import br.com.brasilinterface.Pis;
 import br.com.brasilinterface.PixCode;
 import br.com.brasilinterface.PlateFormat;
 import br.com.brasilinterface.Renavam;
 import br.com.brasilinterface.Rg;
+import br.com.brasilinterface.State;
+import br.com.brasilinterface.Vin;
 import br.com.brasilinterface.VoterId;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -92,6 +98,7 @@ final class Generated {
           Map.entry("cpf.getInfo", Set.of()),
           Map.entry("cpf.isValid", Set.of()),
           Map.entry("cpf.parse", Set.of()),
+          Map.entry("creditCard.isValid", Set.of()),
           Map.entry("csosn.isValid", Set.of()),
           Map.entry("cst.isValid", Set.of()),
           Map.entry("currency.convertToWords", Set.of("fourteen")),
@@ -99,6 +106,8 @@ final class Generated {
           Map.entry("date.getHolidays", Set.of("uf")),
           Map.entry("date.isHoliday", Set.of("uf")),
           Map.entry("email.isValid", Set.of()),
+          Map.entry("gtin.getInfo", Set.of()),
+          Map.entry("gtin.isValid", Set.of()),
           Map.entry("iban.format", Set.of()),
           Map.entry("iban.getInfo", Set.of()),
           Map.entry("iban.isValid", Set.of()),
@@ -106,6 +115,10 @@ final class Generated {
           Map.entry("ie.format", Set.of()),
           Map.entry("ie.isValid", Set.of("mode")),
           Map.entry("ie.parse", Set.of()),
+          Map.entry("isbn.format", Set.of()),
+          Map.entry("isbn.getInfo", Set.of()),
+          Map.entry("isbn.isValid", Set.of()),
+          Map.entry("isbn.parse", Set.of()),
           Map.entry("legalProcess.format", Set.of()),
           Map.entry("legalProcess.generate", Set.of("formatted")),
           Map.entry("legalProcess.isValid", Set.of()),
@@ -123,6 +136,10 @@ final class Generated {
           Map.entry("nfseKey.getInfo", Set.of()),
           Map.entry("nfseKey.isValid", Set.of()),
           Map.entry("nfseKey.parse", Set.of()),
+          Map.entry("passport.format", Set.of()),
+          Map.entry("passport.generate", Set.of()),
+          Map.entry("passport.isValid", Set.of()),
+          Map.entry("passport.parse", Set.of()),
           Map.entry("phone.format", Set.of()),
           Map.entry("phone.generate", Set.of("formatted")),
           Map.entry("phone.isValid", Set.of()),
@@ -140,6 +157,15 @@ final class Generated {
           Map.entry("rg.generate", Set.of("formatted", "uf")),
           Map.entry("rg.isValid", Set.of("checkDigit")),
           Map.entry("rg.parse", Set.of()),
+          Map.entry("state.getByIbgeCode", Set.of()),
+          Map.entry("state.getCapital", Set.of()),
+          Map.entry("state.getCodeByName", Set.of()),
+          Map.entry("state.getNameByCode", Set.of()),
+          Map.entry("state.getRegions", Set.of()),
+          Map.entry("state.getTimezone", Set.of()),
+          Map.entry("state.list", Set.of()),
+          Map.entry("state.listByRegion", Set.of()),
+          Map.entry("vin.isValid", Set.of("mode")),
           Map.entry("voterId.generate", Set.of()),
           Map.entry("voterId.getInfo", Set.of()),
           Map.entry("voterId.isValid", Set.of("mode")),
@@ -190,6 +216,7 @@ final class Generated {
       case "cpf.parse" -> cpfParse(args);
       case "cpf.generate" -> cpfGenerate(o);
       case "cpf.getInfo" -> cpfGetInfo(args);
+      case "creditCard.isValid" -> creditCardIsValid(args);
       case "csosn.isValid" -> csosnIsValid(args);
       case "cst.isValid" -> cstIsValid(args);
       case "currency.format" -> currencyFormat(args);
@@ -197,6 +224,8 @@ final class Generated {
       case "date.isHoliday" -> dateIsHoliday(args, o);
       case "date.getHolidays" -> dateGetHolidays(args, o);
       case "email.isValid" -> emailIsValid(args);
+      case "gtin.isValid" -> gtinIsValid(args);
+      case "gtin.getInfo" -> gtinGetInfo(args);
       case "iban.isValid" -> ibanIsValid(args);
       case "iban.format" -> ibanFormat(args);
       case "iban.parse" -> ibanParse(args);
@@ -204,6 +233,10 @@ final class Generated {
       case "ie.isValid" -> ieIsValid(args, o);
       case "ie.format" -> ieFormat(args);
       case "ie.parse" -> ieParse(args);
+      case "isbn.isValid" -> isbnIsValid(args);
+      case "isbn.format" -> isbnFormat(args);
+      case "isbn.parse" -> isbnParse(args);
+      case "isbn.getInfo" -> isbnGetInfo(args);
       case "legalProcess.isValid" -> legalProcessIsValid(args);
       case "legalProcess.format" -> legalProcessFormat(args);
       case "legalProcess.generate" -> legalProcessGenerate(o);
@@ -221,6 +254,10 @@ final class Generated {
       case "nfseKey.isValid" -> nfseKeyIsValid(args);
       case "nfseKey.parse" -> nfseKeyParse(args);
       case "nfseKey.getInfo" -> nfseKeyGetInfo(args);
+      case "passport.isValid" -> passportIsValid(args);
+      case "passport.format" -> passportFormat(args);
+      case "passport.parse" -> passportParse(args);
+      case "passport.generate" -> passportGenerate();
       case "phone.isValid" -> phoneIsValid(args);
       case "phone.format" -> phoneFormat(args);
       case "phone.generate" -> phoneGenerate(o);
@@ -238,6 +275,15 @@ final class Generated {
       case "rg.format" -> rgFormat(args);
       case "rg.parse" -> rgParse(args);
       case "rg.generate" -> rgGenerate(o);
+      case "state.getByIbgeCode" -> stateGetByIbgeCode(args);
+      case "state.getNameByCode" -> stateGetNameByCode(args);
+      case "state.getCodeByName" -> stateGetCodeByName(args);
+      case "state.getTimezone" -> stateGetTimezone(args);
+      case "state.list" -> stateList();
+      case "state.listByRegion" -> stateListByRegion(args);
+      case "state.getRegions" -> stateGetRegions();
+      case "state.getCapital" -> stateGetCapital(args);
+      case "vin.isValid" -> vinIsValid(args, o);
       case "voterId.isValid" -> voterIdIsValid(args, o);
       case "voterId.parse" -> voterIdParse(args);
       case "voterId.generate" -> voterIdGenerate();
@@ -478,6 +524,11 @@ final class Generated {
     return cpfInfoJson(result);
   }
 
+  private static @Nullable Object creditCardIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return CreditCard.isValid(value);
+  }
+
   private static @Nullable Object csosnIsValid(List<?> args) {
     var value = Adapter.text(args, 0);
     return Csosn.isValid(value);
@@ -523,6 +574,17 @@ final class Generated {
     return Email.isValid(value);
   }
 
+  private static @Nullable Object gtinIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Gtin.isValid(value);
+  }
+
+  private static @Nullable Object gtinGetInfo(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = Gtin.getInfo(value);
+    return gtinInfoJson(result);
+  }
+
   private static @Nullable Object ibanIsValid(List<?> args) {
     var value = Adapter.text(args, 0);
     return Iban.isValid(value);
@@ -563,6 +625,27 @@ final class Generated {
     var value = Adapter.text(args, 0);
     var uf = Adapter.text(args, 1);
     return Ie.parse(value, uf);
+  }
+
+  private static @Nullable Object isbnIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Isbn.isValid(value);
+  }
+
+  private static @Nullable Object isbnFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Isbn.format(value);
+  }
+
+  private static @Nullable Object isbnParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Isbn.parse(value);
+  }
+
+  private static @Nullable Object isbnGetInfo(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = Isbn.getInfo(value);
+    return isbnInfoJson(result);
   }
 
   private static @Nullable Object legalProcessIsValid(List<?> args) {
@@ -660,6 +743,25 @@ final class Generated {
     var value = Adapter.text(args, 0);
     var result = NfseKey.getInfo(value);
     return nfseKeyInfoJson(result);
+  }
+
+  private static @Nullable Object passportIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Passport.isValid(value);
+  }
+
+  private static @Nullable Object passportFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Passport.format(value);
+  }
+
+  private static @Nullable Object passportParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Passport.parse(value);
+  }
+
+  private static @Nullable Object passportGenerate() {
+    return Passport.generate();
   }
 
   private static @Nullable Object phoneIsValid(List<?> args) {
@@ -760,6 +862,58 @@ final class Generated {
     return Rg.generate(options);
   }
 
+  private static @Nullable Object stateGetByIbgeCode(List<?> args) {
+    var code = Adapter.text(args, 0);
+    var result = State.getByIbgeCode(code);
+    return Adapter.orNull(result.map(Generated::stateInfoJson));
+  }
+
+  private static @Nullable Object stateGetNameByCode(List<?> args) {
+    var code = Adapter.text(args, 0);
+    var result = State.getNameByCode(code);
+    return Adapter.orNull(result);
+  }
+
+  private static @Nullable Object stateGetCodeByName(List<?> args) {
+    var name = Adapter.text(args, 0);
+    var result = State.getCodeByName(name);
+    return Adapter.orNull(result);
+  }
+
+  private static @Nullable Object stateGetTimezone(List<?> args) {
+    var uf = Adapter.text(args, 0);
+    return State.getTimezone(uf);
+  }
+
+  private static @Nullable Object stateList() {
+    var result = State.list();
+    return result.stream().map(Generated::stateInfoJson).toList();
+  }
+
+  private static @Nullable Object stateListByRegion(List<?> args) {
+    var region = Adapter.text(args, 0);
+    var result = State.listByRegion(region);
+    return result.stream().map(Generated::stateInfoJson).toList();
+  }
+
+  private static @Nullable Object stateGetRegions() {
+    var result = State.getRegions();
+    return result.stream().map(Generated::regionInfoJson).toList();
+  }
+
+  private static @Nullable Object stateGetCapital(List<?> args) {
+    var uf = Adapter.text(args, 0);
+    return State.getCapital(uf);
+  }
+
+  private static @Nullable Object vinIsValid(List<?> args, Map<?, ?> o) {
+    var value = Adapter.text(args, 0);
+    var b = Vin.IsValidOptions.builder();
+    Adapter.choice("vin.isValid", o, "mode", Mode.class).ifPresent(b::mode);
+    var options = b.build();
+    return Vin.isValid(value, options);
+  }
+
   private static @Nullable Object voterIdIsValid(List<?> args, Map<?, ?> o) {
     var value = Adapter.text(args, 0);
     var b = VoterId.IsValidOptions.builder();
@@ -844,6 +998,14 @@ final class Generated {
     return json;
   }
 
+  private static Object gtinInfoJson(Gtin.GtinInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("type", i.type());
+    json.put("value", i.value());
+    json.put("checkDigit", i.checkDigit());
+    return json;
+  }
+
   private static Object ibanInfoJson(Iban.IbanInfo i) {
     Map<String, @Nullable Object> json = new LinkedHashMap<>();
     json.put("ispb", i.ispb());
@@ -851,6 +1013,14 @@ final class Generated {
     json.put("account", i.account());
     json.put("accountType", i.accountType());
     json.put("holder", i.holder());
+    return json;
+  }
+
+  private static Object isbnInfoJson(Isbn.IsbnInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("canonical", i.canonical());
+    json.put("prefix", i.prefix());
+    json.put("checkDigit", i.checkDigit());
     return json;
   }
 
@@ -916,6 +1086,22 @@ final class Generated {
     json.put("txid", i.txid());
     json.put("merchantName", i.merchantName());
     json.put("merchantCity", i.merchantCity());
+    return json;
+  }
+
+  private static Object stateInfoJson(State.StateInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("ibgeCode", i.ibgeCode());
+    json.put("uf", i.uf());
+    json.put("name", i.name());
+    json.put("region", i.region());
+    return json;
+  }
+
+  private static Object regionInfoJson(State.RegionInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("code", i.code());
+    json.put("name", i.name());
     return json;
   }
 

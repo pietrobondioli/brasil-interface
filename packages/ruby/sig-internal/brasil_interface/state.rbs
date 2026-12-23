@@ -1,0 +1,9 @@
+module BrasilInterface
+  module State
+    private def self.info: ([String, String, String, String, String?, String] row) -> StateInfo
+    private def info: ([String, String, String, String, String?, String] row) -> StateInfo
+    CODE: Normalise::Shape
+    ZONES: Hash[String, String?]
+    CAPITALS: Hash[String, String]
+  end
+end

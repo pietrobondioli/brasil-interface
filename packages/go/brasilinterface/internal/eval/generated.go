@@ -17,23 +17,29 @@ import (
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cnpj"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cns"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cpf"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/creditcard"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/csosn"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cst"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/currency"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/date"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/email"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/gtin"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/iban"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/ie"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/isbn"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/legalprocess"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/licenseplate"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/municipality"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/nfekey"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/nfsekey"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/passport"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/phone"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/pis"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/pixcode"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/renavam"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/rg"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/state"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/vin"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/voterid"
 )
 
@@ -355,6 +361,13 @@ var registry = map[string]entry{
 		}
 		return cpf.GetInfo(v0)
 	},
+	"creditCard.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return creditcard.IsValid(v0), nil
+	},
 	"csosn.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
@@ -418,6 +431,20 @@ var registry = map[string]entry{
 			return nil, err
 		}
 		return email.IsValid(v0), nil
+	},
+	"gtin.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return gtin.IsValid(v0), nil
+	},
+	"gtin.getInfo": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return gtin.GetInfo(v0)
 	},
 	"iban.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
@@ -486,6 +513,34 @@ var registry = map[string]entry{
 			return nil, err
 		}
 		return ie.Parse(v0, v1)
+	},
+	"isbn.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return isbn.IsValid(v0), nil
+	},
+	"isbn.format": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return isbn.Format(v0)
+	},
+	"isbn.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return isbn.Parse(v0)
+	},
+	"isbn.getInfo": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return isbn.GetInfo(v0)
 	},
 	"legalProcess.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
@@ -621,6 +676,30 @@ var registry = map[string]entry{
 			return nil, err
 		}
 		return nfsekey.GetInfo(v0)
+	},
+	"passport.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return passport.IsValid(v0), nil
+	},
+	"passport.format": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return passport.Format(v0)
+	},
+	"passport.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return passport.Parse(v0)
+	},
+	"passport.generate": func(_ []any, _ map[string]any) (any, error) {
+		return passport.Generate(), nil
 	},
 	"phone.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
@@ -758,6 +837,80 @@ var registry = map[string]entry{
 		opts = append(opts, opts1...)
 		return rg.Generate(opts...)
 	},
+	"state.getByIbgeCode": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		v, ok := state.GetByIbgeCode(v0)
+		if !ok {
+			return nil, nil
+		}
+		return v, nil
+	},
+	"state.getNameByCode": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		v, ok := state.GetNameByCode(v0)
+		if !ok {
+			return nil, nil
+		}
+		return v, nil
+	},
+	"state.getCodeByName": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		v, ok := state.GetCodeByName(v0)
+		if !ok {
+			return nil, nil
+		}
+		return v, nil
+	},
+	"state.getTimezone": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return state.GetTimezone(v0)
+	},
+	"state.list": func(_ []any, _ map[string]any) (any, error) {
+		return state.List(), nil
+	},
+	"state.listByRegion": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return state.ListByRegion(v0)
+	},
+	"state.getRegions": func(_ []any, _ map[string]any) (any, error) {
+		return state.GetRegions(), nil
+	},
+	"state.getCapital": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return state.GetCapital(v0)
+	},
+	"vin.isValid": func(a []any, o map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		opts, err := enumOpts(o, "mode", map[string]vin.Mode{
+			"permissive": vin.ModePermissive,
+			"strict":     vin.ModeStrict,
+		}, vin.WithMode)
+		if err != nil {
+			return nil, err
+		}
+		return vin.IsValid(v0, opts...), nil
+	},
 	"voterId.isValid": func(a []any, o map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
@@ -836,6 +989,7 @@ var optionKeys = map[string][]string{
 	"cpf.getInfo":                          {},
 	"cpf.isValid":                          {},
 	"cpf.parse":                            {},
+	"creditCard.isValid":                   {},
 	"csosn.isValid":                        {},
 	"cst.isValid":                          {},
 	"currency.convertToWords":              {"fourteen"},
@@ -843,6 +997,8 @@ var optionKeys = map[string][]string{
 	"date.getHolidays":                     {"uf"},
 	"date.isHoliday":                       {"uf"},
 	"email.isValid":                        {},
+	"gtin.getInfo":                         {},
+	"gtin.isValid":                         {},
 	"iban.format":                          {},
 	"iban.getInfo":                         {},
 	"iban.isValid":                         {},
@@ -850,6 +1006,10 @@ var optionKeys = map[string][]string{
 	"ie.format":                            {},
 	"ie.isValid":                           {"mode"},
 	"ie.parse":                             {},
+	"isbn.format":                          {},
+	"isbn.getInfo":                         {},
+	"isbn.isValid":                         {},
+	"isbn.parse":                           {},
 	"legalProcess.format":                  {},
 	"legalProcess.generate":                {"formatted"},
 	"legalProcess.isValid":                 {},
@@ -867,6 +1027,10 @@ var optionKeys = map[string][]string{
 	"nfseKey.getInfo":                      {},
 	"nfseKey.isValid":                      {},
 	"nfseKey.parse":                        {},
+	"passport.format":                      {},
+	"passport.generate":                    {},
+	"passport.isValid":                     {},
+	"passport.parse":                       {},
 	"phone.format":                         {},
 	"phone.generate":                       {"formatted"},
 	"phone.isValid":                        {},
@@ -884,6 +1048,15 @@ var optionKeys = map[string][]string{
 	"rg.generate":                          {"formatted", "uf"},
 	"rg.isValid":                           {"checkDigit"},
 	"rg.parse":                             {},
+	"state.getByIbgeCode":                  {},
+	"state.getCapital":                     {},
+	"state.getCodeByName":                  {},
+	"state.getNameByCode":                  {},
+	"state.getRegions":                     {},
+	"state.getTimezone":                    {},
+	"state.list":                           {},
+	"state.listByRegion":                   {},
+	"vin.isValid":                          {"mode"},
 	"voterId.generate":                     {},
 	"voterId.getInfo":                      {},
 	"voterId.isValid":                      {"mode"},
@@ -935,6 +1108,7 @@ var (
 	_ func(string) (string, error)                                   = cpf.Parse
 	_ func(...cpf.GenerateOption) string                             = cpf.Generate
 	_ func(string) (cpf.Info, error)                                 = cpf.GetInfo
+	_ func(string) bool                                              = creditcard.IsValid
 	_ func(string) bool                                              = csosn.IsValid
 	_ func(string) bool                                              = cst.IsValid
 	_ func(string) (string, error)                                   = currency.Format
@@ -942,6 +1116,8 @@ var (
 	_ func(string, ...date.IsHolidayOption) (bool, error)            = date.IsHoliday
 	_ func(int64, ...date.GetHolidaysOption) ([]date.Holiday, error) = date.GetHolidays
 	_ func(string) bool                                              = email.IsValid
+	_ func(string) bool                                              = gtin.IsValid
+	_ func(string) (gtin.Info, error)                                = gtin.GetInfo
 	_ func(string) bool                                              = iban.IsValid
 	_ func(string) (string, error)                                   = iban.Format
 	_ func(string) (string, error)                                   = iban.Parse
@@ -949,6 +1125,10 @@ var (
 	_ func(string, string, ...ie.IsValidOption) (bool, error)        = ie.IsValid
 	_ func(string, string) (string, error)                           = ie.Format
 	_ func(string, string) (string, error)                           = ie.Parse
+	_ func(string) bool                                              = isbn.IsValid
+	_ func(string) (string, error)                                   = isbn.Format
+	_ func(string) (string, error)                                   = isbn.Parse
+	_ func(string) (isbn.Info, error)                                = isbn.GetInfo
 	_ func(string) bool                                              = legalprocess.IsValid
 	_ func(string) (string, error)                                   = legalprocess.Format
 	_ func(...legalprocess.GenerateOption) string                    = legalprocess.Generate
@@ -966,6 +1146,10 @@ var (
 	_ func(string) bool                                              = nfsekey.IsValid
 	_ func(string) (string, error)                                   = nfsekey.Parse
 	_ func(string) (nfsekey.Info, error)                             = nfsekey.GetInfo
+	_ func(string) bool                                              = passport.IsValid
+	_ func(string) (string, error)                                   = passport.Format
+	_ func(string) (string, error)                                   = passport.Parse
+	_ func() string                                                  = passport.Generate
 	_ func(string) bool                                              = phone.IsValid
 	_ func(string) (string, error)                                   = phone.Format
 	_ func(...phone.GenerateOption) string                           = phone.Generate
@@ -983,6 +1167,15 @@ var (
 	_ func(string, string) (string, error)                           = rg.Format
 	_ func(string, string) (string, error)                           = rg.Parse
 	_ func(...rg.GenerateOption) (string, error)                     = rg.Generate
+	_ func(string) (state.Info, bool)                                = state.GetByIbgeCode
+	_ func(string) (string, bool)                                    = state.GetNameByCode
+	_ func(string) (string, bool)                                    = state.GetCodeByName
+	_ func(string) (string, error)                                   = state.GetTimezone
+	_ func() []state.Info                                            = state.List
+	_ func(string) ([]state.Info, error)                             = state.ListByRegion
+	_ func() []state.RegionInfo                                      = state.GetRegions
+	_ func(string) (string, error)                                   = state.GetCapital
+	_ func(string, ...vin.IsValidOption) bool                        = vin.IsValid
 	_ func(string, ...voterid.IsValidOption) bool                    = voterid.IsValid
 	_ func(string) (string, error)                                   = voterid.Parse
 	_ func() string                                                  = voterid.Generate

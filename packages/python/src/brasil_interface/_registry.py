@@ -20,23 +20,29 @@ from brasil_interface import (
     cnpj,
     cns,
     cpf,
+    credit_card,
     csosn,
     cst,
     currency,
     date,
     email,
+    gtin,
     iban,
     ie,
+    isbn,
     legal_process,
     license_plate,
     municipality,
     nfe_key,
     nfse_key,
+    passport,
     phone,
     pis,
     pix_code,
     renavam,
     rg,
+    state,
+    vin,
     voter_id,
 )
 from brasil_interface._json import record
@@ -223,6 +229,10 @@ REGISTRY: Final[Mapping[str, Entry]] = {
         lambda a, _o: cpf.get_info(a[0]),
         (),
     ),
+    "creditCard.isValid": Entry(
+        lambda a, _o: credit_card.is_valid(a[0]),
+        (),
+    ),
     "csosn.isValid": Entry(
         lambda a, _o: csosn.is_valid(a[0]),
         (),
@@ -251,6 +261,14 @@ REGISTRY: Final[Mapping[str, Entry]] = {
         lambda a, _o: email.is_valid(a[0]),
         (),
     ),
+    "gtin.isValid": Entry(
+        lambda a, _o: gtin.is_valid(a[0]),
+        (),
+    ),
+    "gtin.getInfo": Entry(
+        lambda a, _o: gtin.get_info(a[0]),
+        (),
+    ),
     "iban.isValid": Entry(
         lambda a, _o: iban.is_valid(a[0]),
         (),
@@ -277,6 +295,22 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     ),
     "ie.parse": Entry(
         lambda a, _o: ie.parse(a[0], a[1]),
+        (),
+    ),
+    "isbn.isValid": Entry(
+        lambda a, _o: isbn.is_valid(a[0]),
+        (),
+    ),
+    "isbn.format": Entry(
+        lambda a, _o: isbn.format(a[0]),
+        (),
+    ),
+    "isbn.parse": Entry(
+        lambda a, _o: isbn.parse(a[0]),
+        (),
+    ),
+    "isbn.getInfo": Entry(
+        lambda a, _o: isbn.get_info(a[0]),
         (),
     ),
     "legalProcess.isValid": Entry(
@@ -347,6 +381,22 @@ REGISTRY: Final[Mapping[str, Entry]] = {
         lambda a, _o: nfse_key.get_info(a[0]),
         (),
     ),
+    "passport.isValid": Entry(
+        lambda a, _o: passport.is_valid(a[0]),
+        (),
+    ),
+    "passport.format": Entry(
+        lambda a, _o: passport.format(a[0]),
+        (),
+    ),
+    "passport.parse": Entry(
+        lambda a, _o: passport.parse(a[0]),
+        (),
+    ),
+    "passport.generate": Entry(
+        lambda _a, _o: passport.generate(),
+        (),
+    ),
     "phone.isValid": Entry(
         lambda a, _o: phone.is_valid(a[0]),
         (),
@@ -414,6 +464,42 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     "rg.generate": Entry(
         lambda _a, o: rg.generate(**o),
         ("uf", "formatted"),
+    ),
+    "state.getByIbgeCode": Entry(
+        lambda a, _o: state.get_by_ibge_code(a[0]),
+        (),
+    ),
+    "state.getNameByCode": Entry(
+        lambda a, _o: state.get_name_by_code(a[0]),
+        (),
+    ),
+    "state.getCodeByName": Entry(
+        lambda a, _o: state.get_code_by_name(a[0]),
+        (),
+    ),
+    "state.getTimezone": Entry(
+        lambda a, _o: state.get_timezone(a[0]),
+        (),
+    ),
+    "state.list": Entry(
+        lambda _a, _o: state.list(),
+        (),
+    ),
+    "state.listByRegion": Entry(
+        lambda a, _o: state.list_by_region(a[0]),
+        (),
+    ),
+    "state.getRegions": Entry(
+        lambda _a, _o: state.get_regions(),
+        (),
+    ),
+    "state.getCapital": Entry(
+        lambda a, _o: state.get_capital(a[0]),
+        (),
+    ),
+    "vin.isValid": Entry(
+        lambda a, o: vin.is_valid(a[0], **o),
+        ("mode",),
     ),
     "voterId.isValid": Entry(
         lambda a, o: voter_id.is_valid(a[0], **o),

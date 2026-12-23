@@ -187,6 +187,11 @@ export function getPresets(domain: string, op: string, locale: Locale = 'pt-BR')
     'cid10.format': [{ label: 'A000', patch: { value: 'A000' } }],
     'cid10.parse': [{ label: 'A00.0', patch: { value: 'A00.0' } }],
     'cid10.get': [{ label: 'A00.0', patch: { value: 'A00.0' } }],
+    'gtin.isValid': [
+      { label: '73513537', patch: { value: '73513537' } },
+      { label: '6291041500214', patch: { value: '6291041500214' } },
+    ],
+    'gtin.getInfo': [{ label: '6291041500213', patch: { value: '6291041500213' } }],
     'iban.isValid': [
       { label: 'BR18 0036 0305 0000 1000 9795 493C 1', patch: { value: 'BR18 0036 0305 0000 1000 9795 493C 1' } },
       { label: 'BR1800360305000010009795493C1', patch: { value: 'BR1800360305000010009795493C1' } },
@@ -194,6 +199,13 @@ export function getPresets(domain: string, op: string, locale: Locale = 'pt-BR')
     'iban.format': [{ label: 'BR1800360305000010009795493C1', patch: { value: 'BR1800360305000010009795493C1' } }],
     'iban.parse': [{ label: 'BR1800360305000010009795493C1', patch: { value: 'BR1800360305000010009795493C1' } }],
     'iban.getInfo': [{ label: 'BR1800360305000010009795493C1', patch: { value: 'BR1800360305000010009795493C1' } }],
+    'isbn.isValid': [
+      { label: '978-92-95055-12-4', patch: { value: '978-92-95055-12-4' } },
+      { label: '9780306406158', patch: { value: '9780306406158' } },
+    ],
+    'isbn.format': [{ label: '978-92-95055-12-4', patch: { value: '978-92-95055-12-4' } }],
+    'isbn.parse': [{ label: '978 92 95055 12 4', patch: { value: '978 92 95055 12 4' } }],
+    'isbn.getInfo': [{ label: '9780306406157', patch: { value: '9780306406157' } }],
     'bank.getByCode': [
       { label: '001', patch: { value: '001' } },
       { label: '341', patch: { value: '341' } },
@@ -283,6 +295,50 @@ export function getPresets(domain: string, op: string, locale: Locale = 'pt-BR')
       { label: 'ABC1D23', patch: { value: 'ABC1D23' } },
     ],
     'licensePlate.convertToMercosul': [{ label: 'ABC-1234', patch: { value: 'ABC-1234' } }],
+    'state.getByIbgeCode': [
+      { label: '35 (São Paulo)', patch: { value: '35' } },
+      { label: '53 (Distrito Federal)', patch: { value: '53' } },
+      { label: '99', patch: { value: '99' } },
+    ],
+    'state.getNameByCode': [
+      { label: '35 (São Paulo)', patch: { value: '35' } },
+      { label: '11 (Rondônia)', patch: { value: '11' } },
+    ],
+    'state.getCodeByName': [
+      { label: 'Pará', patch: { value: 'Pará' } },
+      { label: 'sao  paulo', patch: { value: 'sao  paulo' } },
+    ],
+    'state.getTimezone': [
+      { label: 'SP', patch: { value: 'SP' } },
+      { label: 'AC', patch: { value: 'AC' } },
+      { label: 'AM', patch: { value: 'AM' } },
+    ],
+    'state.listByRegion': [
+      { label: 'SE', patch: { value: 'SE' } },
+      { label: 'CO', patch: { value: 'CO' } },
+      { label: 'XX', patch: { value: 'XX' } },
+    ],
+    'passport.isValid': [
+      { label: 'CS265436', patch: { value: 'CS265436' } },
+      { label: 'cs 265436', patch: { value: 'cs 265436' } },
+      { label: 'C5265436', patch: { value: 'C5265436' } },
+    ],
+    'passport.format': [
+      { label: 'cs 265436', patch: { value: 'cs 265436' } },
+      { label: 'CS26543', patch: { value: 'CS26543' } },
+    ],
+    'passport.parse': [
+      { label: 'AB 123456', patch: { value: 'AB 123456' } },
+      { label: '1H123456', patch: { value: '1H123456' } },
+    ],
+    'creditCard.isValid': [
+      { label: '4242424242424242', patch: { value: '4242424242424242' } },
+      { label: '4242 4242 4242 4243', patch: { value: '4242 4242 4242 4243' } },
+    ],
+    'vin.isValid': [
+      { label: '1M8GDM9AXKP042788', patch: { value: '1M8GDM9AXKP042788', mode: 'strict' } },
+      { label: '1M8GDM9A0KP042788', patch: { value: '1M8GDM9A0KP042788', mode: 'permissive' } },
+    ],
   };
   return table[`${domain}.${op}`] ?? [];
 }

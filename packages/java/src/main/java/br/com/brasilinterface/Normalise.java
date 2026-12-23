@@ -9,6 +9,10 @@ final class Normalise {
   /** The longest input accepted, in code points (C-NORM-8). */
   private static final int MAX_CODE_POINTS = 256;
 
+  // The accented letters that fold, and the base letter of each (C-NORM-10).
+  private static final String ACCENTED = "áàâãäÁÀÂÃÄçÇéêÉÊíÍóôõÓÔÕúüÚÜ";
+  private static final String PLAIN = "aaaaaaaaaa" + "cc" + "eeee" + "ii" + "oooooo" + "uuuu";
+
   /**
    * What normalisation keeps of one identifier: the separators to drop (C-NORM-3), whether to fold
    * ASCII a-z to upper case (C-NORM-5), the canonical form the result must match, and the rule id
@@ -31,11 +35,19 @@ final class Normalise {
 
   /** The canonical form of {@code value}, or empty when it has the wrong shape. Never throws. */
   static Optional<String> canonical(@Nullable String value, Shape shape) {
-    Optional<String> trimmed = bounded(value);
-    if (trimmed.isEmpty()) {
-      return Optional.empty();
-    }
-    String bare = stripSeparators(trimmed.get(), shape.separators());
+    return bounded(value).flatMap(trimmed -> match(trimmed, shape));
+  }
+
+  /**
+   * As {@link #canonical}, with no length cap: for a text argument that is not the value
+   * (C-NORM-8).
+   */
+  static Optional<String> canonicalText(@Nullable String text, Shape shape) {
+    return text == null ? Optional.empty() : match(trim(text), shape);
+  }
+
+  private static Optional<String> match(String trimmed, Shape shape) {
+    String bare = stripSeparators(trimmed, shape.separators());
     String folded = shape.upper() ? foldUpper(bare) : bare;
     return shape.pattern().matcher(folded).matches() ? Optional.of(folded) : Optional.empty();
   }
@@ -78,6 +90,20 @@ final class Normalise {
         gap = false;
         out.append(c);
       }
+    }
+    return out.toString();
+  }
+
+  /**
+   * The form two names compare in (C-NORM-10): one space between words, no accents, ASCII lower
+   * case.
+   */
+  static String fold(String name) {
+    StringBuilder out = new StringBuilder();
+    for (char c : collapse(name).toCharArray()) {
+      char lower = c >= 'A' && c <= 'Z' ? (char) (c + 32) : c;
+      int at = ACCENTED.indexOf(lower);
+      out.append(at < 0 ? lower : PLAIN.charAt(at));
     }
     return out.toString();
   }

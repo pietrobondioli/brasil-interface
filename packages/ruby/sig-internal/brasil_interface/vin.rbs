@@ -1,0 +1,10 @@
+module BrasilInterface
+  module Vin
+    private def self.check_digit: (String s) -> String
+    private def check_digit: (String s) -> String
+    SHAPE: Normalise::Shape
+    YEAR_CODES: String
+    WEIGHTS: Array[Integer]
+    LETTER_VALUES: Hash[String, Integer]
+  end
+end

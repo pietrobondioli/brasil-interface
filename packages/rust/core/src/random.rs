@@ -21,6 +21,11 @@ pub fn below(n: u32) -> u32 {
         .unwrap_or(0)
 }
 
+/// A random capital letter, `A` to `Z`.
+pub fn upper_letter() -> char {
+    char::from_digit(10 + below(26), 36).map_or('A', |c| c.to_ascii_uppercase())
+}
+
 /// `count` random decimal digits.
 pub fn digits(count: usize) -> Vec<u32> {
     (0..count).map(|_| below(10)).collect()

@@ -158,6 +158,15 @@ final class Data {
           Map.entry("98", "MA"),
           Map.entry("99", "MA"));
 
+  // state.R3
+  static final Map<String, String> STATE_REGIONS =
+      Map.ofEntries(
+          Map.entry("CO", "Centro-Oeste"),
+          Map.entry("N", "Norte"),
+          Map.entry("NE", "Nordeste"),
+          Map.entry("S", "Sul"),
+          Map.entry("SE", "Sudeste"));
+
   // voterId.R3
   static final Map<String, String> VOTER_ID_UF_CODES =
       Map.ofEntries(

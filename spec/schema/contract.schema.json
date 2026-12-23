@@ -512,6 +512,10 @@
      },
      "rule": {
       "$ref": "#/$defs/ruleId"
+     },
+     "parseAndFormat": {
+      "type": "boolean",
+      "description": "True when format and parse also check this list (C-SIG-2). Default: only isValid checks it."
      }
     }
    }
