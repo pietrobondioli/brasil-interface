@@ -15,6 +15,7 @@ defmodule BrasilInterface.Registry do
     "cbo" => "Cbo",
     "cei" => "Cei",
     "cep" => "Cep",
+    "certidao" => "Certidao",
     "cest" => "Cest",
     "cfop" => "Cfop",
     "cid10" => "Cid10",
@@ -51,6 +52,7 @@ defmodule BrasilInterface.Registry do
     "rg" => "Rg",
     "serviceItem" => "ServiceItem",
     "state" => "State",
+    "suframa" => "Suframa",
     "vin" => "Vin",
     "voterId" => "VoterId"
   }

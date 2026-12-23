@@ -83,4 +83,46 @@ final class PhoneTest extends TestCase
             self::assertTrue(Phone::isValid(Phone::generate(formatted: true)));
         }
     }
+
+    public function testLandlineAndMobileSplitByLength(): void
+    {
+        foreach (['1133333333', '(11) 3333-3333'] as $v) {
+            self::assertTrue(Phone::isValidLandline($v), $v);
+            self::assertFalse(Phone::isValidMobile($v), $v);
+        }
+        foreach (['11999999999', '(11) 99999-9999'] as $v) {
+            self::assertTrue(Phone::isValidMobile($v), $v);
+            self::assertFalse(Phone::isValidLandline($v), $v);
+        }
+        foreach (['', '1199999999', '11 55555-5555', '00 33333333', '+5511999999999'] as $v) {
+            self::assertFalse(Phone::isValidLandline($v), $v);
+            self::assertFalse(Phone::isValidMobile($v), $v);
+        }
+    }
+
+    public function testServiceNumbersAreTenDigitsInTheCngSeries(): void
+    {
+        foreach (['3001234567', '303 123-4567', '(500) 123-4567', '8001234567', '900 1234567', "\n3001234567\n"] as $v) {
+            self::assertTrue(Phone::isValidService($v), $v);
+        }
+        foreach (['', '300123456', '30012345678', '03001234567', '1001234567', '3011234567', '11 4444-4444', '+3001234567', '190', "\xff3001234567"] as $v) {
+            self::assertFalse(Phone::isValidService($v), $v);
+        }
+    }
+
+    public function testParseReturnsDigitsWithoutTheDddCheck(): void
+    {
+        self::assertSame('1144444444', Phone::parse('11 4444-4444'));
+        self::assertSame('11988888888', Phone::parse('(11) 98888-8888'));
+        self::assertSame('1144444444', Phone::parse(' 11-4444-4444 '));
+        self::assertSame('1033333333', Phone::parse('10 3333-3333'));
+    }
+
+    public function testParseNamesEachFailingRule(): void
+    {
+        self::assertSame('phone.R2', $this->raised(fn() => Phone::parse('+55 11 99999-9999'), 'phone.parse'));
+        self::assertSame('phone.R1', $this->raised(fn() => Phone::parse('11 9999999'), 'phone.parse'));
+        self::assertSame('phone.R4', $this->raised(fn() => Phone::parse('11 55555-5555'), 'phone.parse'));
+        self::assertSame('phone.R5', $this->raised(fn() => Phone::parse('1199999999'), 'phone.parse'));
+    }
 }

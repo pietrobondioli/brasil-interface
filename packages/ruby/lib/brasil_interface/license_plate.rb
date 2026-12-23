@@ -27,6 +27,11 @@ module BrasilInterface
       display_mask(Normalise.canonical!("licensePlate.format", value, SHAPE, broken_rule(value)))
     end
 
+    # Return the canonical form (7 characters, uppercase, no separator) of a plate valid under R6, no mask (licensePlate.R14).
+    def parse(value)
+      Normalise.canonical!("licensePlate.parse", value, SHAPE, broken_rule(value))
+    end
+
     # Return the plate format of a valid plate (licensePlate.R9).
     def get_format(value)
       Format.new(format: format_name(Normalise.canonical!("licensePlate.getFormat", value, SHAPE, broken_rule(value))))
@@ -46,13 +51,12 @@ module BrasilInterface
       formatted ? display_mask(s) : s
     end
 
-    # The rule a value that is not a plate breaks first: licensePlate.R3 for a letter or digit that is not ASCII,
-    # R2 for another character, R4 for seven characters in the wrong positions, else R1 (the length).
+    # The rule a value that is not a plate breaks first, in ts order: R2 for a character that is neither a letter
+    # nor a digit (anywhere in the value), R3 for a letter or digit that is not ASCII, R1 for the length, else R4.
     def broken_rule(value)
       bare = Normalise.bounded(value).to_s.delete(SHAPE.separators)
-      rest = bare.delete("A-Za-z0-9")
-      return "licensePlate.R3" if rest.match?(/\p{Alnum}/)
-      return "licensePlate.R2" unless rest.empty?
+      return "licensePlate.R2" if bare.match?(/[^\p{L}\p{N}]/)
+      return "licensePlate.R3" if bare.match?(/[^A-Za-z0-9]/)
 
       (bare.length == 7) ? "licensePlate.R4" : "licensePlate.R1"
     end

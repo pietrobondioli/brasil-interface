@@ -5,6 +5,7 @@ import { entries as caepf } from "./registry/caepf.js";
 import { entries as cbo } from "./registry/cbo.js";
 import { entries as cei } from "./registry/cei.js";
 import { entries as cep } from "./registry/cep.js";
+import { entries as certidao } from "./registry/certidao.js";
 import { entries as cest } from "./registry/cest.js";
 import { entries as cfop } from "./registry/cfop.js";
 import { entries as cid10 } from "./registry/cid10.js";
@@ -41,6 +42,7 @@ import { entries as renavam } from "./registry/renavam.js";
 import { entries as rg } from "./registry/rg.js";
 import { entries as serviceItem } from "./registry/serviceItem.js";
 import { entries as state } from "./registry/state.js";
+import { entries as suframa } from "./registry/suframa.js";
 import { entries as vin } from "./registry/vin.js";
 import { entries as voterId } from "./registry/voterId.js";
 
@@ -57,6 +59,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...cbo,
   ...cei,
   ...cep,
+  ...certidao,
   ...cest,
   ...cfop,
   ...cid10,
@@ -93,6 +96,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...rg,
   ...serviceItem,
   ...state,
+  ...suframa,
   ...vin,
   ...voterId,
 };

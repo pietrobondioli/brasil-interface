@@ -23,6 +23,7 @@ Map<String, Object?> _jsonLegalNatureInfo(legal_nature.LegalNatureInfo r) => {
 /// The entries of legalNature, by function id.
 final Map<String, Entry> legalNatureEntries = {
   'legalNature.isValid': (a, o) {
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'legalNature.isValid', 'value');
     return legal_nature.isValid(arg0);
   },

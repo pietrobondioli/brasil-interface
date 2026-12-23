@@ -1,0 +1,17 @@
+module BrasilInterface
+  module Certidao
+    class CertidaoInfo < Data
+      attr_reader cns: String
+      attr_reader book: String
+      attr_reader number: String
+      attr_reader check_digits: String
+
+      def self.new: (cns: String, book: String, number: String, check_digits: String) -> instance
+    end
+
+
+    def self?.format: (value) -> String
+    def self?.parse: (value) -> String
+    def self?.get_info: (value) -> CertidaoInfo
+  end
+end

@@ -6,6 +6,7 @@ import 'package:brasil_interface/src/generated/registry/caepf.dart';
 import 'package:brasil_interface/src/generated/registry/cbo.dart';
 import 'package:brasil_interface/src/generated/registry/cei.dart';
 import 'package:brasil_interface/src/generated/registry/cep.dart';
+import 'package:brasil_interface/src/generated/registry/certidao.dart';
 import 'package:brasil_interface/src/generated/registry/cest.dart';
 import 'package:brasil_interface/src/generated/registry/cfop.dart';
 import 'package:brasil_interface/src/generated/registry/cid10.dart';
@@ -42,6 +43,7 @@ import 'package:brasil_interface/src/generated/registry/renavam.dart';
 import 'package:brasil_interface/src/generated/registry/rg.dart';
 import 'package:brasil_interface/src/generated/registry/service_item.dart';
 import 'package:brasil_interface/src/generated/registry/state.dart';
+import 'package:brasil_interface/src/generated/registry/suframa.dart';
 import 'package:brasil_interface/src/generated/registry/vin.dart';
 import 'package:brasil_interface/src/generated/registry/voter_id.dart';
 
@@ -77,6 +79,7 @@ const Map<String, List<String>> declared = {
   ...cboDeclared,
   ...ceiDeclared,
   ...cepDeclared,
+  ...certidaoDeclared,
   ...cestDeclared,
   ...cfopDeclared,
   ...cid10Declared,
@@ -113,12 +116,14 @@ const Map<String, List<String>> declared = {
   ...rgDeclared,
   ...serviceItemDeclared,
   ...stateDeclared,
+  ...suframaDeclared,
   ...vinDeclared,
   ...voterIdDeclared,
 };
 
 /// Argument [i] of [fn] as text. A missing argument, or one that is not a
-/// string, is `invalid_input` before the call (C-NORM-1).
+/// string, is `invalid_input` before the call (C-NORM-1). A predicate checks
+/// its value's type first and answers `false` (C-SIG-1).
 String readText(List<Object?> a, int i, String fn, String field) {
   final value = i < a.length ? a[i] : null;
   if (value is String) return value;
@@ -139,6 +144,7 @@ final Map<String, Entry> registry = {
   ...cboEntries,
   ...ceiEntries,
   ...cepEntries,
+  ...certidaoEntries,
   ...cestEntries,
   ...cfopEntries,
   ...cid10Entries,
@@ -175,6 +181,7 @@ final Map<String, Entry> registry = {
   ...rgEntries,
   ...serviceItemEntries,
   ...stateEntries,
+  ...suframaEntries,
   ...vinEntries,
   ...voterIdEntries,
 };

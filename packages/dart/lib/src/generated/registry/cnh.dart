@@ -12,6 +12,7 @@ const Map<String, List<String>> cnhDeclared = {
 /// The entries of cnh, by function id.
 final Map<String, Entry> cnhEntries = {
   'cnh.isValid': (a, o) {
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'cnh.isValid', 'value');
     return cnh.isValid(arg0);
   },

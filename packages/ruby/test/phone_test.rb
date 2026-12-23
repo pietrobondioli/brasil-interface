@@ -76,4 +76,48 @@ class PhoneTest < Minitest::Test
   def test_generate_rejects_a_bad_option_value
     assert_error(:invalid_argument, "phone.generate", "C-OPT-2") { Phone.generate(formatted: "yes") }
   end
+
+  def test_landline_and_mobile_split_by_the_length
+    {"11 3333-3333" => [true, false], "11 99999-9999" => [false, true], "10 3333-3333" => [false, false]}.each do |value, (landline, mobile)|
+      assert_equal landline, Phone.valid_landline?(value)
+      assert_equal mobile, Phone.valid_mobile?(value)
+    end
+  end
+
+  def test_service_numbers_are_the_cng_series
+    assert Phone.valid_service?("300 123-4567")
+    assert Phone.valid_service?("900 123-4567")
+    refute Phone.valid_service?("100 123-4567")
+  end
+
+  def test_service_rejects_a_leading_zero
+    refute Phone.valid_service?("0800 123 4567")
+  end
+
+  def test_service_rejects_a_plus_sign_and_a_utility_code
+    refute Phone.valid_service?("+8001234567")
+    refute Phone.valid_service?("190")
+  end
+
+  def test_the_predicates_are_false_for_a_value_that_is_not_text
+    refute Phone.valid_landline?(nil)
+    refute Phone.valid_mobile?(nil)
+    refute Phone.valid_service?(nil)
+  end
+
+  def test_parse_returns_the_canonical_digits_without_checking_the_ddd
+    assert_equal "11999999999", Phone.parse("(11) 99999-9999")
+    assert_equal "1033333333", Phone.parse("10 3333-3333")
+  end
+
+  def test_parse_names_r2_and_r1_for_a_bad_shape
+    assert_error(:invalid_input, "phone.parse", "phone.R2") { Phone.parse("+55 11 99999-9999") }
+    assert_error(:invalid_input, "phone.parse", "phone.R1") { Phone.parse("1133333") }
+    assert_error(:invalid_input, "phone.parse", "phone.R1") { Phone.parse(nil) }
+  end
+
+  def test_parse_names_r4_and_r5_for_a_bad_subscriber
+    assert_error(:invalid_input, "phone.parse", "phone.R4") { Phone.parse("11 66666-6666") }
+    assert_error(:invalid_input, "phone.parse", "phone.R5") { Phone.parse("1199999999") }
+  end
 end

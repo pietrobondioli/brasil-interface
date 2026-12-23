@@ -160,6 +160,12 @@
       ]
      }
     },
+    "separatorsAt": {
+     "enum": [
+      "mask"
+     ],
+     "description": "Remove the separators only where the mask prints them, and only when the value is exactly the mask's length (DEC-292). Default: remove them anywhere (C-NORM-3)."
+    },
     "case": {
      "enum": [
       "none",

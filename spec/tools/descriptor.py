@@ -231,13 +231,23 @@ def evaluate(d: dict[str, Any], s: str, mode: str, chosen: dict[str, str], *, di
     raise ValueError(d["type"])
 
 
+def strip_separators(norm: dict[str, Any], s: str) -> str:
+    """Remove the separators anywhere (C-NORM-3), or only where the mask prints them (DEC-292, DEC-297)."""
+    if norm.get("separatorsAt") == "mask":
+        mask = norm["mask"]
+        if len(s) != len(mask) or any(m not in ("d", c) for c, m in zip(s, mask, strict=True)):
+            return s
+        return "".join(c for c, m in zip(s, mask, strict=True) if m == "d")
+    for sep in norm["separators"]:
+        s = s.replace(sep, "")
+    return s
+
+
 def canonical(norm: dict[str, Any], value: object) -> str | None:
     """Return the canonical string of a value under the normalisation, or None when its shape is wrong."""
     if not isinstance(value, str) or len(value) > CAP:  # C-NORM-1, C-NORM-8
         return None
-    s = value.strip(WHITE)
-    for sep in norm["separators"]:
-        s = s.replace(sep, "")
+    s = strip_separators(norm, value.strip(WHITE))
     printed = norm.get("printed")  # DEC-122, DEC-244: the printed separator counts only at its printed places
     if printed:
         places = printed["after"] if isinstance(printed["after"], list) else [printed["after"]]
@@ -427,8 +437,12 @@ def generic(
     if fn["kind"] in ("predicate", "format", "parse") and "normalisation" in c and "length" in c["normalisation"]:
         if any(r.get("descriptor") and r["descriptor"]["type"] not in ("weighted-sum", "select") for r in c["rules"]):
             return None
-        if fn["kind"] == "predicate" and not any(r.get("descriptor") for r in c["rules"]):
-            return None  # prose-only rules: shape alone is not the answer
+        prose_only = not any(r.get("descriptor") for r in c["rules"])
+        # phone and licensePlate parse rules are prose only: shape alone is not the answer.
+        if prose_only and (
+            fn["kind"] == "predicate" or (fn["kind"] == "parse" and c["domain"] in ("phone", "licensePlate"))
+        ):
+            return None
         got = normalised(c, fn, op, opts, args)
         if got is not None:
             return got

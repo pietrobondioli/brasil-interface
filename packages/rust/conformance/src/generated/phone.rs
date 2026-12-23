@@ -8,3 +8,7 @@ const _: fn(&str) -> Result<String, Error> = phone::format;
 const _: fn() -> String = phone::generate;
 const _: fn(phone::GenerateOptions) -> String = phone::generate_with;
 const _: fn(&str) -> Result<String, Error> = phone::remove_international_dialing_code;
+const _: fn(&str) -> bool = phone::is_valid_landline;
+const _: fn(&str) -> bool = phone::is_valid_mobile;
+const _: fn(&str) -> bool = phone::is_valid_service;
+const _: fn(&str) -> Result<String, Error> = phone::parse;

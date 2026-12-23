@@ -23,6 +23,7 @@ final Map<String, Entry> cstIbsCbsEntries = {
     return result == null ? null : _jsonCstIbsCbsInfo(result);
   },
   'cstIbsCbs.isValid': (a, o) {
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'cstIbsCbs.isValid', 'value');
     return cst_ibs_cbs.isValid(arg0);
   },

@@ -61,6 +61,14 @@ export function getFormat(value: string): LicensePlateFormat {
 }
 
 /**
+ * Returns the canonical form (7 characters, uppercase, no separator) of a plate valid under R6. Any
+ * other value throws {@link BrasilInterfaceError} (`invalid_input`). No mask is added (R14).
+ */
+export function parse(value: string): string {
+  return canonicalOrThrow("licensePlate.parse", value, SHAPE);
+}
+
+/**
  * Converts an old-format plate to Mercosul: the 5th character, a digit, becomes the letter at its
  * index (`0` gives `A`, `9` gives `J`). A Mercosul plate comes back unchanged. Throws
  * {@link BrasilInterfaceError} (`invalid_input`) for a value of neither format.

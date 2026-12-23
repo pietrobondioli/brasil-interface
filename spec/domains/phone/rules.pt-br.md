@@ -1,6 +1,6 @@
 # Telefone (`phone`)
 
-> Catálogo (gerado, não editar): família `contact` · `phone.format` (consensus, cited), `phone.generate` (consensus, cited), `phone.isValid` (consensus, cited), `phone.isValidLandline` (consensus, cited, ainda sem contrato), `phone.isValidMobile` (consensus, cited, ainda sem contrato), `phone.isValidService` (consensus, unconfirmed, ainda sem contrato), `phone.parse` (consensus, cited, ainda sem contrato), `phone.removeInternationalDialingCode` (consensus, cited)
+> Catálogo (gerado, não editar): família `contact` · `phone.format` (consensus, cited), `phone.generate` (consensus, cited), `phone.isValid` (consensus, cited), `phone.isValidLandline` (consensus, cited), `phone.isValidMobile` (consensus, cited), `phone.isValidService` (consensus, unconfirmed), `phone.parse` (consensus, cited), `phone.removeInternationalDialingCode` (consensus, cited)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
