@@ -7,8 +7,10 @@
 //! assert_eq!(certidao::get_info("123456.2.0000001-88").unwrap().book, "2");
 //! ```
 
+use std::iter::once;
+
 use crate::Error;
-use crate::check::{digits, mod97_pair};
+use crate::check::mod97_pair;
 use crate::error::{bad_check_digit, invalid_input};
 use crate::explain::{Outcome, Recorder, Trace};
 use crate::norm::{bounded, mask};
@@ -72,12 +74,11 @@ fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
 /// two digits (`certidao.R4`).
 fn holds(s: &str, t: &mut impl Trace) -> bool {
     let (head, check) = s.split_at(14);
-    let expected = format!(
-        "{:02}",
-        mod97_pair(t, "certidao.R4", (1..).zip(digits(head)))
-    );
-    let ok = expected == check;
-    t.digit("certidao.R4", 15..=16, [expected], ok)
+    let digits = head.chars().filter_map(|c| c.to_digit(10));
+    let expected = mod97_pair(t, "certidao.R4", (1..).zip(digits));
+    let ok = check.parse() == Ok(expected);
+    let accepted = once(expected).map(|dd| format!("{dd:02}"));
+    t.digit("certidao.R4", 15..=16, accepted, ok)
 }
 
 /// Mask a CNM as `CCCCCC.L.NNNNNNN-DD` (`certidao.R6`). Checks the shape and the book, not the check

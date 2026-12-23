@@ -115,7 +115,7 @@ valid
 - Domains: `boleto`, `caepf`, `cei`, `certidao`, `cnh`, `cno`, `cnpj`, `cns`, `cpf`, `credit-card`, `gtin`, `iban`, `ie`, `isbn`, `legal-process`, `nfe-key`, `nfse-key`, `pis`, `pix-code`, `pix-key`, `renavam`, `rg`, `suframa`, `vin`, `voter-id`.
 - `ie` and `rg` depend on the state, which comes after the value: `brasili explain ie 110.042.490.114 SP`.
 - `iban`, `legal-process` and `certidao` use mod 97, and `pix-code` a CRC. They have no weights: the table shows the remainder or the CRC after each character.
-- `vin` is explained in `strict` mode, the only one that checks the digit.
+- `vin` is explained in `strict` mode, the only one that checks the digit. `isValid` is permissive by default, so it can accept a VIN that `explain` calls not valid. The text and the JSON field `mode` say so.
 - When an earlier check digit is wrong, the next one is still calculated from the digit written, and the text says so.
 - `--json` gives the same facts, in `returns`.
 

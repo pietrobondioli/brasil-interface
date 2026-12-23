@@ -115,7 +115,7 @@ valid
 - Domínios: `boleto`, `caepf`, `cei`, `certidao`, `cnh`, `cno`, `cnpj`, `cns`, `cpf`, `credit-card`, `gtin`, `iban`, `ie`, `isbn`, `legal-process`, `nfe-key`, `nfse-key`, `pis`, `pix-code`, `pix-key`, `renavam`, `rg`, `suframa`, `vin`, `voter-id`.
 - `ie` e `rg` dependem do estado, que vem depois do valor: `brasili explain ie 110.042.490.114 SP`.
 - `iban`, `legal-process` e `certidao` usam módulo 97, e `pix-code` usa um CRC. Eles não têm pesos: a tabela mostra o resto ou o CRC depois de cada caractere.
-- `vin` é explicado no modo `strict`, o único que confere o dígito.
+- `vin` é explicado no modo `strict`, o único que confere o dígito. O `isValid` é permissivo por padrão, então pode aceitar um VIN que o `explain` diz não ser válido. O texto e o campo `mode` do JSON dizem isso.
 - Quando um dígito verificador anterior está errado, o seguinte ainda é calculado a partir do dígito escrito, e o texto avisa.
 - `--json` traz os mesmos dados, em `returns`.
 

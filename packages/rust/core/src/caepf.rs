@@ -7,6 +7,8 @@
 //! assert_eq!(caepf::format("12345678900100").unwrap(), "123.456.789/001-00");
 //! ```
 
+use std::iter::once;
+
 use crate::Error;
 use crate::check::{digits, remainder, ten_is_zero, weighted};
 use crate::error::invalid_input;
@@ -52,7 +54,12 @@ fn check_digits_ok(d: &[u32], t: &mut impl Trace) -> bool {
         format!("({dv1}{dv2} + 12) mod 100 = {expected:02}")
     });
     let ok = tail == [expected / 10, expected % 10];
-    t.digit("caepf.R6", 13..=14, [format!("{expected:02}")], ok)
+    t.digit(
+        "caepf.R6",
+        13..=14,
+        once(expected).map(|dd| format!("{dd:02}")),
+        ok,
+    )
 }
 
 /// The steps of `isValid`, for `brasili explain`.

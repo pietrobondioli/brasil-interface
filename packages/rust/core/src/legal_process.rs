@@ -11,7 +11,7 @@
 //! );
 //! ```
 
-use crate::check::{digits, mod97_pair, remainder, text};
+use crate::check::{mod97_pair, remainder, text};
 use crate::error::bad_check_digit;
 use crate::explain::{Outcome, Recorder, Trace};
 use crate::norm::{canonical as normalise, mask};
@@ -58,7 +58,7 @@ fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
 
 /// `legalProcess.R4`: with the check digits at the end, the 20 digits leave remainder 1 mod 97.
 fn holds(s: &str, t: &mut impl Trace) -> bool {
-    let digits = (1..).zip(digits(s));
+    let digits = (1..).zip(s.chars().filter_map(|c| c.to_digit(10)));
     let others = digits.filter(|(at, _)| !(8..=9).contains(at));
     let written = s[7..9].parse().unwrap_or(0);
     let expected = mod97_pair(t, "legalProcess.R3", others);

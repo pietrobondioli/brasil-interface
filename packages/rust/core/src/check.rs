@@ -3,17 +3,24 @@
 
 use crate::explain::{Link, Step, Term, Trace};
 
-/// Sum of `value * weight`, each product through `add`. `at` gives the position of each value in
-/// the canonical form. `zip` stops at the shorter slice, so no index can fail.
+/// The end of the value the first weight belongs to.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum End {
+    Left,
+    Right,
+}
+
+/// Sum of `value * weight`, each product through `add`. `inputs` are the values and their weights,
+/// starting at the end `from`; `at` gives the positions in the canonical form, always from the left.
 fn sum(
     t: &mut impl Trace,
     rule: &'static str,
     at: impl IntoIterator<Item = usize>,
-    values: &[u32],
-    weights: &[u32],
+    from: End,
+    inputs: impl Iterator<Item = (u32, u32)> + Clone,
     add: fn(u32) -> u32,
 ) -> u32 {
-    let terms = values.iter().zip(weights).map(|(&value, &weight)| Term {
+    let terms = inputs.map(|(value, weight)| Term {
         position: None,
         value,
         weight,
@@ -21,18 +28,20 @@ fn sum(
         added: add(value * weight),
     });
     let total = terms.clone().map(|term| term.added).sum();
-    t.step(|| Step::Sum {
-        rule,
-        terms: terms
-            .zip(at.into_iter().map(Some).chain(std::iter::repeat(None)))
-            .map(|(term, position)| Term { position, ..term })
-            .collect(),
-        total,
+    t.step(|| {
+        let mut terms: Vec<Term> = terms.collect();
+        if from == End::Right {
+            terms.reverse();
+        }
+        for (term, position) in terms.iter_mut().zip(at) {
+            term.position = Some(position);
+        }
+        Step::Sum { rule, terms, total }
     });
     total
 }
 
-/// Sum of `value * weight`.
+/// Sum of `value * weight`. `zip` stops at the shorter slice, so no index can fail.
 pub fn weighted(
     t: &mut impl Trace,
     rule: &'static str,
@@ -40,14 +49,21 @@ pub fn weighted(
     values: &[u32],
     weights: &[u32],
 ) -> u32 {
-    sum(t, rule, at, values, weights, |product| product)
+    let inputs = values.iter().copied().zip(weights.iter().copied());
+    sum(t, rule, at, End::Left, inputs, |product| product)
 }
 
-/// `n` weights that repeat `cycle` from the right.
-pub fn from_right(n: usize, cycle: &[u32]) -> Vec<u32> {
-    let mut weights: Vec<u32> = cycle.iter().copied().cycle().take(n).collect();
-    weights.reverse();
-    weights
+/// Sum of `value * weight`, the weights being `cycle` from the right, repeated.
+#[inline]
+pub fn weighted_from_right(
+    t: &mut impl Trace,
+    rule: &'static str,
+    at: impl IntoIterator<Item = usize>,
+    values: &[u32],
+    cycle: impl Iterator<Item = u32> + Clone,
+) -> u32 {
+    let inputs = values.iter().rev().copied().zip(cycle.cycle());
+    sum(t, rule, at, End::Right, inputs, |product| product)
 }
 
 /// `of mod modulus`.
@@ -104,8 +120,8 @@ pub fn mod10(
     at: impl IntoIterator<Item = usize>,
     d: &[u32],
 ) -> u32 {
-    let weights = from_right(d.len(), &[2, 1]);
-    let total = sum(t, rule, at, d, &weights, |p| p / 10 + p % 10);
+    let inputs = d.iter().rev().copied().zip([2, 1].into_iter().cycle());
+    let total = sum(t, rule, at, End::Right, inputs, |p| p / 10 + p % 10);
     mod10_complement(t, rule, total)
 }
 
@@ -116,8 +132,7 @@ pub fn cyclic_sum(
     at: impl IntoIterator<Item = usize>,
     d: &[u32],
 ) -> u32 {
-    let weights = from_right(d.len(), &[2, 3, 4, 5, 6, 7, 8, 9]);
-    weighted(t, rule, at, d, &weights)
+    weighted_from_right(t, rule, at, d, 2..=9)
 }
 
 /// Mod-11 digit of [`cyclic_sum`].
@@ -138,21 +153,22 @@ pub fn mod97_pair(
     rule: &'static str,
     items: impl Iterator<Item = (usize, u32)> + Clone,
 ) -> u32 {
-    let links = items
-        .map(|(at, value)| (Some(at), value))
-        .chain([(None, 0), (None, 0)])
-        .scan(0, |r, (position, value)| {
-            *r = (*r * if value < 10 { 10 } else { 100 } + value) % 97;
-            Some(Link {
-                position,
-                value,
-                after: *r,
-            })
-        });
-    let r = links.clone().last().map_or(0, |link| link.after);
+    let append = |r: u32, value: u32| (r * if value < 10 { 10 } else { 100 } + value) % 97;
+    let r = items.clone().fold(0, |r, (_, value)| append(r, value)) * 100 % 97;
     t.step(|| Step::Mod97 {
         rule,
-        links: links.collect(),
+        links: items
+            .map(|(at, value)| (Some(at), value))
+            .chain([(None, 0), (None, 0)])
+            .scan(0, |r, (position, value)| {
+                *r = append(*r, value);
+                Some(Link {
+                    position,
+                    value,
+                    after: *r,
+                })
+            })
+            .collect(),
     });
     t.note(rule, || format!("98 - {r} = {}", 98 - r));
     98 - r

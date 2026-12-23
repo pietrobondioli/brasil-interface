@@ -101,15 +101,15 @@ fn sp_check(d: &[u32], t: &mut impl Trace) -> char {
 
 /// The check character of a canonical value (`rg.R3`, `rg.R5`, `rg.R7`).
 fn check_ok(rule: Rule, s: &str, t: &mut impl Trace) -> bool {
-    let d = digits(s);
     match rule {
         Rule::Sp => {
-            let expected = sp_check(&d, t);
+            let (body, _) = s.split_at(8);
+            let expected = sp_check(&digits(body), t);
             t.digit("rg.R3", [9], [expected], s.ends_with(expected))
         }
-        Rule::Rj => rj_check_ok("rg.R5", 1, &d, t),
+        Rule::Rj => rj_check_ok("rg.R5", 1, &digits(s), t),
         // Position 1 is the `M`.
-        Rule::Mg => rj_check_ok("rg.R7", 2, &d, t),
+        Rule::Mg => rj_check_ok("rg.R7", 2, &digits(s), t),
     }
 }
 

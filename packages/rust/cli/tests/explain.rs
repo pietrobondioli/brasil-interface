@@ -47,48 +47,45 @@ fn holds(items: &[Value]) -> bool {
         .all(|item| item.get("ok") == Some(&json!(true)))
 }
 
+/// Every domain the library judges has `isValid` or an `invalid_check_digit` error in its contract.
+/// Each one is explained or listed here, whatever words its rules use.
 #[test]
 fn every_domain_with_a_check_digit_is_explained() -> TestResult {
-    // Words of a check digit in the English rules. The domains of `none` use them and have none.
-    let words = [
-        "check digit",
-        "check-digit",
-        "check char",
-        "check pair",
-        " dv",
-        "dv1",
-        "mod 1",
-        "mod 9",
-        "modulus",
-        "remainder",
-        "crc",
-        "luhn",
-        "checksum",
+    let without_check_digit = [
+        "cbo",
+        "cep",
+        "cest",
+        "cfop",
+        "cid10",
+        "classTrib",
+        "cnae",
+        "csosn",
+        "cst",
+        "cstIbsCbs",
+        "email",
+        "legalNature",
+        "licensePlate",
+        "nbs",
+        "ncm",
+        "passport",
+        "phone",
+        "serviceItem",
     ];
-    let none = [
-        ("brasilApi", "passes on what the API answers"),
-        ("cep", "R4 says a CEP has no check digit"),
-        ("date", "the remainders are those of Easter"),
-        ("licensePlate", "R7 says a plate has no check digit"),
-        ("passport", "R3 says the number has no check digit"),
-    ];
-    let mut found = BTreeSet::new();
+    let mut judged = BTreeSet::new();
     for contract in contracts()? {
-        let rules = list(&contract, "rules");
-        if rules
-            .iter()
-            .filter_map(|rule| rule["text"]["en"].as_str())
-            .any(|text| words.iter().any(|word| text.to_lowercase().contains(word)))
-        {
-            found.insert(contract["domain"].as_str().unwrap().to_owned());
+        let functions = contract["functions"].as_object().unwrap();
+        let refuses = |f: &Value| list(f, "errors").contains(&json!("invalid_check_digit"));
+        if functions.contains_key("isValid") || functions.values().any(refuses) {
+            judged.insert(contract["domain"].as_str().unwrap().to_owned());
         }
     }
     let names = DOMAINS.iter().map(|(name, _)| *name);
-    let known = names.chain(none.map(|(name, _)| name));
+    let known = names.chain(without_check_digit).map(str::to_owned);
     assert_eq!(
-        found,
-        known.map(str::to_owned).collect(),
-        "a domain with a check digit needs a row in brasil_interface::explain::DOMAINS"
+        judged,
+        known.collect(),
+        "a new domain with a check digit goes in brasil_interface::explain::DOMAINS, one without in \
+         without_check_digit"
     );
     Ok(())
 }

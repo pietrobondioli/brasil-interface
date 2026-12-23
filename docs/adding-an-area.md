@@ -33,6 +33,8 @@ Add your line anywhere in the TypeScript, Ruby and Python lists; `python3 -I scr
 - `packages/ruby/lib/brasil_interface.rb`: `require_relative "brasil_interface/<snake>"`
 - `packages/python/pyproject.toml`, only when a function is named `format` or `list`: `"src/brasil_interface/<snake>.py" = ["A001"]`
 
+An area with an `isValid` also needs a row in `DOMAINS` of `packages/rust/core/src/explain.rs` if it has a check digit, or its id in `without_check_digit` of `packages/rust/cli/tests/explain.rs` if it has none.
+
 Every other list (registries, pins, catalog, cases, site data, docs pages) is generated. Edit no file with a `GENERATED` header.
 
 ## 3. Decisions

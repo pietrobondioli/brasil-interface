@@ -7,7 +7,7 @@
 //! ```
 
 use crate::Error;
-use crate::check::{digit_is, digits, from_right, mod10_complement, weighted};
+use crate::check::{digit_is, digits, mod10_complement, weighted_from_right};
 use crate::error::bad_check_digit;
 use crate::explain::{Outcome, Recorder, Trace};
 use crate::norm::canonical as normalise;
@@ -30,9 +30,9 @@ pub struct GtinInfo {
 /// (`gtin.R2`, `gtin.R3`).
 fn check_ok(d: &[u32], t: &mut impl Trace) -> bool {
     d.split_last().is_some_and(|(_, data)| {
-        let sum = weighted(t, "gtin.R2", 1.., data, &from_right(data.len(), &[3, 1]));
+        let sum = weighted_from_right(t, "gtin.R2", 1.., data, [3, 1].into_iter());
         let expected = mod10_complement(t, "gtin.R3", sum);
-        digit_is(t, "gtin.R3", d, d.len(), expected)
+        digit_is(t, "gtin.R4", d, d.len(), expected)
     })
 }
 

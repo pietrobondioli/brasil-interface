@@ -31,6 +31,14 @@ const LIMITS: &[(&str, &str, &str)] = &[
     ),
 ];
 
+/// The domains explained in a mode that is not the default of `isValid`, with the rule that says so.
+const MODES: &[(&str, &str, &str, &str)] = &[(
+    "vin",
+    "strict",
+    "vin.R9",
+    "isValid is permissive by default and does not check the digit",
+)];
+
 /// The members `explain` adds to the MCP tool `inspect`: the domains that take a value, and the
 /// two whose rules depend on the state.
 pub const MCP_MEMBERS: &[McpMember] = &[
@@ -50,7 +58,7 @@ pub const MCP_MEMBERS: &[McpMember] = &[
     },
 ];
 
-const OUTPUT: &str = r#"{"type":"object","properties":{"domain":{"type":"string"},"value":{"type":"string"},"valid":{"type":"boolean"},"checkDigits":{"type":"array","items":{"type":"object","properties":{"rule":{"type":"string"},"positions":{"type":"array","items":{"type":"integer"}},"steps":{"type":"array","items":{"type":"object","properties":{"kind":{"type":"string","enum":["sum","remainder","mod97","crc16","note"]},"rule":{"type":"string"}},"required":["kind","rule"]}},"expected":{"type":["string","null"]},"accepted":{"type":"array","items":{"type":"string"}},"found":{"type":["string","null"]},"ok":{"type":"boolean"}},"required":["rule","positions","steps","expected","accepted","found","ok"],"additionalProperties":false}},"rules":{"type":"array","items":{"type":"object","properties":{"rule":{"type":"string"},"text":{"type":"string"},"ok":{"type":"boolean"}},"required":["rule","text","ok"],"additionalProperties":false}},"limits":{"type":"array","items":{"type":"object","properties":{"rule":{"type":"string"},"text":{"type":"string"}},"required":["rule","text"],"additionalProperties":false}}},"required":["domain","value","valid","checkDigits","rules","limits"],"additionalProperties":false}"#;
+const OUTPUT: &str = r#"{"type":"object","properties":{"domain":{"type":"string"},"value":{"type":"string"},"valid":{"type":"boolean"},"mode":{"type":["object","null"],"properties":{"name":{"type":"string"},"rule":{"type":"string"},"text":{"type":"string"}},"required":["name","rule","text"],"additionalProperties":false},"checkDigits":{"type":"array","items":{"type":"object","properties":{"rule":{"type":"string"},"positions":{"type":"array","items":{"type":"integer"}},"steps":{"type":"array","items":{"type":"object","properties":{"kind":{"type":"string","enum":["sum","remainder","mod97","crc16","note"]},"rule":{"type":"string"}},"required":["kind","rule"]}},"expected":{"type":["string","null"]},"accepted":{"type":"array","items":{"type":"string"}},"found":{"type":["string","null"]},"ok":{"type":"boolean"}},"required":["rule","positions","steps","expected","accepted","found","ok"],"additionalProperties":false}},"rules":{"type":"array","items":{"type":"object","properties":{"rule":{"type":"string"},"text":{"type":"string"},"ok":{"type":"boolean"}},"required":["rule","text","ok"],"additionalProperties":false}},"limits":{"type":"array","items":{"type":"object","properties":{"rule":{"type":"string"},"text":{"type":"string"}},"required":["rule","text"],"additionalProperties":false}}},"required":["domain","value","valid","mode","checkDigits","rules","limits"],"additionalProperties":false}"#;
 
 /// The clap command. An unknown domain exits 2 with the list of domains.
 #[must_use]
@@ -220,10 +228,19 @@ impl Report {
             "domain": self.domain,
             "value": self.value,
             "valid": self.valid,
+            "mode": self.mode().map(|(name, rule, text)| json!({ "name": name, "rule": rule, "text": text })),
             "checkDigits": checks,
             "rules": rules,
             "limits": self.limits().map(|(rule, text)| json!({ "rule": rule, "text": text })).collect::<Vec<_>>(),
         })
+    }
+
+    /// Name, rule and text of the mode, for a domain of [`MODES`].
+    fn mode(&self) -> Option<(&'static str, &'static str, &'static str)> {
+        let mut modes = MODES.iter().filter(|(domain, ..)| *domain == self.domain);
+        modes
+            .next()
+            .map(|(_, name, rule, text)| (*name, *rule, *text))
     }
 
     fn limits(&self) -> impl Iterator<Item = (&'static str, &'static str)> {
@@ -290,6 +307,9 @@ impl Report {
 
     fn to_text(&self) -> String {
         let mut out = format!("{} {}\n", self.domain, self.value);
+        if let Some((name, rule, text)) = self.mode() {
+            line(&mut out, rule, &format!("{name} mode: {text}"));
+        }
         for check in &self.checks {
             self.write_check(&mut out, check);
         }
@@ -310,6 +330,9 @@ impl Report {
         let verdict = if self.valid { "valid" } else { "not valid" };
         out.push('\n');
         out.push_str(verdict);
+        if let Some((name, ..)) = self.mode() {
+            let _ = write!(out, " in {name} mode");
+        }
         out.push('\n');
         out
     }

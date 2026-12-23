@@ -7,6 +7,8 @@
 //! assert_eq!(info.amount.as_deref(), Some("1.00"));
 //! ```
 
+use std::ops::Range;
+
 use crate::Error;
 use crate::calendar::{day, iso_date, parse as parse_day};
 use crate::check::{cyclic_sum, digit_is, digits, mod10, mod11_cyclic, remainder, text};
@@ -149,46 +151,53 @@ fn shape(function: &'static str, value: &str) -> Result<String, Error> {
     Ok(s)
 }
 
+/// The parts of a value of this length that make the barcode, in the order of the barcode.
+const fn layout(length: usize) -> &'static [Range<usize>] {
+    match length {
+        // R6: the DAC and the value come last in the line, and first in the barcode.
+        BANK_LINE => &[0..4, 32..47, 4..9, 10..20, 21..31],
+        SLIP_LINE => &[0..11, 12..23, 24..35, 36..47],
+        _ => &[0..4, 4..BARCODE],
+    }
+}
+
 /// The barcode of a value of [`shape`], and whether its check digits match.
-fn read(s: &str, t: &mut impl Trace) -> (String, bool) {
-    let d = digits(s);
-    let slip = s.starts_with('8').then(|| Module::of_slip(s)).flatten();
-    let line_ok = match (s.len(), slip) {
-        (BANK_LINE, _) => parts_ok(t, "boleto.R5", &d, &[10, 21, 32], Module::Ten),
-        (SLIP_LINE, Some(module)) => parts_ok(t, "boleto.R10", &d, &[12, 24, 36, 48], module),
+fn read(s: String, t: &mut impl Trace) -> (String, bool) {
+    let length = s.len();
+    let slip = s.starts_with('8').then(|| Module::of_slip(&s)).flatten();
+    let line_ok = match (length, slip) {
+        (BANK_LINE, _) => parts_ok(t, "boleto.R5", &digits(&s), &[10, 21, 32], Module::Ten),
+        (SLIP_LINE, Some(module)) => {
+            parts_ok(t, "boleto.R10", &digits(&s), &[12, 24, 36, 48], module)
+        }
         _ => true,
     };
-    // Where each digit of the barcode is in `s`.
-    let mut at: Vec<usize> = match s.len() {
-        // R6: the DAC and the value come last in the line, and first in the barcode.
-        BANK_LINE => (1..=4)
-            .chain(33..=47)
-            .chain(5..=9)
-            .chain(11..=20)
-            .chain(22..=31)
-            .collect(),
-        SLIP_LINE => (1..=48).filter(|at| at % 12 != 0).collect(),
-        _ => (1..=44).collect(),
+    let parts = layout(length);
+    let barcode = if length == BARCODE {
+        s
+    } else {
+        let mut barcode = String::with_capacity(BARCODE);
+        for part in parts {
+            barcode.push_str(&s[part.clone()]);
+        }
+        barcode
     };
-    let pick =
-        |at: &[usize]| -> Vec<u32> { at.iter().filter_map(|at| d.get(at - 1).copied()).collect() };
-    let barcode = text(&pick(&at));
-    let (rule, dv_at, module) = match slip {
-        Some(module) => ("boleto.R9", 3, module),
-        None if s.len() == BANK_LINE => ("boleto.R6", 4, Module::Bank),
-        None => ("boleto.R4", 4, Module::Bank),
-    };
-    let dv_at = at.remove(dv_at);
-    let body = pick(&at);
-    let expected = module.digit(t, rule, at, &body);
-    let ok = digit_is(t, rule, &d, dv_at, expected);
+    let (rule, dv_at, module) = slip.map_or(("boleto.R4", 4, Module::Bank), |module| {
+        ("boleto.R9", 3, module)
+    });
+    let mut d = digits(&barcode);
+    let dv = d.remove(dv_at);
+    let at = parts.iter().cloned().flatten().map(|i| i + 1);
+    let body = at.clone().enumerate().filter(|(i, _)| *i != dv_at);
+    let expected = module.digit(t, rule, body.map(|(_, at)| at), &d);
+    let ok = t.digit(rule, at.skip(dv_at).take(1), [expected], expected == dv);
     (barcode, line_ok && ok)
 }
 
 /// The steps of `isValid`, for `brasili explain`.
 pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
     let s = shape("boleto.explain", value)?;
-    let (_, ok) = read(&s, t);
+    let (_, ok) = read(s.clone(), t);
     Ok((s, ok))
 }
 
@@ -211,7 +220,7 @@ fn amount(cents: &str) -> String {
 /// Never fails.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    shape("boleto.isValid", value).is_ok_and(|s| read(&s, &mut ()).1)
+    shape("boleto.isValid", value).is_ok_and(|s| read(s, &mut ()).1)
 }
 
 /// The 44 digits of a barcode. A payment line is refused, and no check digit is checked
@@ -259,7 +268,7 @@ pub fn get_info_with(value: &str, options: GetInfoOptions) -> Result<BoletoInfo,
             day - CYCLE / 2 + 1
         }
     };
-    let (barcode, digits_ok) = read(&shape(FUNCTION, value)?, &mut ());
+    let (barcode, digits_ok) = read(shape(FUNCTION, value)?, &mut ());
     if !digits_ok {
         return Err(bad_check_digit(FUNCTION, "boleto.R14"));
     }

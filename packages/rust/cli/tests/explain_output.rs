@@ -94,6 +94,27 @@ fn the_text_names_what_each_rule_does() -> TestResult {
                 "ie.R3            10 gives 0",
             ],
         ),
+        (
+            &["pis", "00000000000"],
+            1,
+            &["pis.R6           the digits are not all the same: FAILS"],
+        ),
+        (
+            &["gtin", "7891000315507"],
+            0,
+            &[
+                "gtin.R3          10 - ",
+                "gtin.R4          expected 7, found 7: ok",
+            ],
+        ),
+        (
+            &[
+                "boleto",
+                "00190.50095 40144.816069 06809.350314 3 37370000000100",
+            ],
+            0,
+            &["boleto.R4        expected 3, found 3: ok"],
+        ),
     ];
     for (args, exit, lines) in cases {
         let (code, stdout, _) = text(args)?;
@@ -117,13 +138,47 @@ fn the_text_of_every_domain_ends_in_its_verdict() -> TestResult {
         let (code, stdout, stderr) = text(&words)?;
         assert_eq!((code, stderr.as_str()), (Some(0), ""), "{explain:?}");
         assert!(stdout.starts_with(&format!("{name} ")), "{stdout}");
-        assert!(stdout.ends_with("\nvalid\n"), "{stdout}");
+        let verdict = if *name == "vin" {
+            "\nvalid in strict mode\n"
+        } else {
+            "\nvalid\n"
+        };
+        assert!(stdout.ends_with(verdict), "{stdout}");
         // The first line has the value, which can be long.
         assert!(
             stdout.lines().skip(1).all(|l| l.chars().count() <= 100),
             "{stdout}"
         );
     }
+    Ok(())
+}
+
+/// `isValid` is permissive for a VIN and takes a wrong check digit, so the mode is always named.
+#[test]
+fn a_vin_names_its_mode() -> TestResult {
+    let vin = "SGZCZ43D13S812715";
+    let (code, stdout, _) = text(&["vin", vin])?;
+    let header = "vin SGZCZ43D13S812715\n  vin.R9           strict mode: isValid is permissive by \
+                  default and does not check the digit\n\n";
+    assert!(stdout.starts_with(header), "{stdout}");
+    assert!(stdout.ends_with("\nnot valid in strict mode\n"), "{stdout}");
+    assert_eq!(code, Some(1));
+    let is_valid = |mode: &[&str]| -> Result<Vec<u8>, Box<dyn Error>> {
+        let out = Command::new(env!("CARGO_BIN_EXE_brasili"))
+            .args(["vin", "is-valid", vin])
+            .args(mode)
+            .output()?;
+        Ok(out.stdout)
+    };
+    assert_eq!(is_valid(&[])?, b"true\n");
+    assert_eq!(is_valid(&["--mode", "strict"])?, b"false\n");
+
+    let mode = |args: &[&str]| -> Result<Value, Box<dyn Error>> {
+        let (_, stdout, _) = text(args)?;
+        Ok(serde_json::from_str::<Value>(&stdout)?["returns"]["mode"].clone())
+    };
+    assert_eq!(mode(&["vin", vin, "--json"])?["name"], "strict");
+    assert_eq!(mode(&["cpf", "00000000000", "--json"])?, Value::Null);
     Ok(())
 }
 

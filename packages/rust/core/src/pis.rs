@@ -5,7 +5,7 @@
 //! assert!(pis::is_valid("120.12345.67-2"));
 //! ```
 
-use crate::check::{all_same, digit_is, digits, mod11_complement, text, weighted};
+use crate::check::{NOT_ALL_SAME, all_same, digit_is, digits, mod11_complement, text, weighted};
 use crate::explain::{Outcome, Recorder, Trace};
 use crate::norm::{canonical as normalise, mask};
 use crate::{Error, random};
@@ -34,7 +34,7 @@ fn check_digit(d: &[u32], t: &mut impl Trace) -> u32 {
 fn holds(d: &[u32], t: &mut impl Trace) -> bool {
     let expected = check_digit(d, t);
     let ok = digit_is(t, "pis.R5", d, 11, expected);
-    t.rule("pis.R6", "the digits are not all 0", !all_same(d)) && ok
+    t.rule("pis.R6", NOT_ALL_SAME, !all_same(d)) && ok
 }
 
 /// The steps of `isValid`, for `brasili explain`.

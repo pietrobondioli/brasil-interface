@@ -7,6 +7,8 @@
 //! assert_eq!(iban::format("BR1800360305000010009795493C1").unwrap(), "BR18 0036 0305 0000 1000 9795 493C 1");
 //! ```
 
+use std::iter::once;
+
 use crate::Error;
 use crate::check::mod97_pair;
 use crate::error::{bad_check_digit, invalid_input};
@@ -72,7 +74,12 @@ fn check_ok(s: &str, t: &mut impl Trace) -> bool {
     });
     let expected = mod97_pair(t, "iban.R4", rest.chain(country));
     let ok = check_pair(s) == expected;
-    t.digit("iban.R4", 3..=4, [format!("{expected:02}")], ok)
+    t.digit(
+        "iban.R4",
+        3..=4,
+        once(expected).map(|dd| format!("{dd:02}")),
+        ok,
+    )
 }
 
 /// The characters from position `from` up to `to` (the canonical form is ASCII).
