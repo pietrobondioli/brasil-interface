@@ -98,7 +98,6 @@ public static class LicensePlate
     /// <summary>
     /// The rule a plate breaks first, in the ts brokenRule order: a symbol anywhere (R2), then a character outside A-Z and 0-9
     /// (R3), else the length (R1). Only called when Canonical rejects the value, so the length is the one failure left.
-    /// Letters are folded to upper case first (ASCII only).
     /// </summary>
     private static string BrokenRule(string? value)
     {
@@ -109,7 +108,6 @@ public static class LicensePlate
 
         Rune[] kept = trimmed.EnumerateRunes()
             .Where(r => r.Value is not ('-' or ' '))
-            .Select(r => r.Value is >= 'a' and <= 'z' ? new Rune(r.Value - 32) : r)
             .ToArray();
         if (kept.Any(r => !(Rune.IsLetter(r) || Rune.IsNumber(r))))
         {

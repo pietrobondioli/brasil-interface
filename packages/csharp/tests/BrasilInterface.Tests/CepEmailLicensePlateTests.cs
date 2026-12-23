@@ -97,6 +97,10 @@ public class CepEmailLicensePlateTests
     [InlineData("ABC/1234", "licensePlate.R2")]
     [InlineData("ABC1\u00C723", "licensePlate.R3")]
     [InlineData("ABC123", "licensePlate.R1")]
+    [InlineData("abc123", "licensePlate.R1")]
+    [InlineData("ABC-12", "licensePlate.R1")]
+    [InlineData("ABC 12", "licensePlate.R1")]
+    [InlineData("abc\u00E9123", "licensePlate.R3")]
     [InlineData("ABC1DE3", "licensePlate.R4")]
     [InlineData("AB1C234", "licensePlate.R4")]
     public void LicensePlateParseNamesTheRuleTheValueBreaks(string value, string rule)
