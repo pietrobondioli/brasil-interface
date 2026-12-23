@@ -1,7 +1,7 @@
 # Copyright 2023-2026 Pietro Bondioli
 defmodule BrasilInterface.Currency do
   @moduledoc """
-  Brazilian real amounts (currency.R1 to R19). An amount is text, such as `1234.5`:
+  Brazilian real amounts (currency.R1 to R23). An amount is text, such as `1234.5`:
   whole reais with no sign, and up to two decimal places. Money is never a float.
   """
 
@@ -75,8 +75,18 @@ defmodule BrasilInterface.Currency do
   end
 
   defp display(nil, function, value) do
-    rule = if is_binary(value), do: "currency.R23", else: "currency.R20"
-    {:error, Error.new(:invalid_input, function, "#{function}: value is not text", rule)}
+    if is_binary(value) and String.valid?(value) do
+      {:error,
+       Error.new(
+         :invalid_input,
+         function,
+         "#{function}: value is over 256 code points",
+         "currency.R23"
+       )}
+    else
+      {:error,
+       Error.new(:invalid_input, function, "#{function}: value is not text", "currency.R20")}
+    end
   end
 
   defp display(text, function, _value) do

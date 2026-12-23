@@ -56,12 +56,22 @@ defmodule BrasilInterface.Number do
   # The digits without leading zeros (R1 to R3, R10). "0" is the zero of R3.
   defp digits(function, value) do
     case Normalise.bounded(value) do
-      nil ->
-        rule = if is_binary(value), do: "number.R2", else: "number.R1"
-        {:error, Error.new(:invalid_input, function, "#{function}: value is not digits", rule)}
+      nil -> {:error, invalid_value(function, value)}
+      trimmed -> check_digits(function, trimmed)
+    end
+  end
 
-      trimmed ->
-        check_digits(function, trimmed)
+  # Valid UTF-8 that is nil is over 256 code points (R2). Other non-text is R1, as in PHP and Ruby.
+  defp invalid_value(function, value) do
+    if is_binary(value) and String.valid?(value) do
+      Error.new(
+        :invalid_input,
+        function,
+        "#{function}: value is over 256 code points",
+        "number.R2"
+      )
+    else
+      Error.new(:invalid_input, function, "#{function}: value is not digits", "number.R1")
     end
   end
 

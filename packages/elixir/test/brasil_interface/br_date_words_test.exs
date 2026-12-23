@@ -8,4 +8,9 @@ defmodule BrasilInterface.BrDateWordsTest do
     assert BrDate.convert_to_words!("2024-03-02") == "dois de março de dois mil e vinte e quatro"
     assert_raise Error, fn -> BrDate.convert_to_words!("2024-04-31") end
   end
+
+  test "a value that is not valid UTF-8 is date.R21" do
+    assert {:error, %Error{kind: :invalid_input, rule: "date.R21"}} =
+             BrDate.convert_to_words(<<0xFF>>)
+  end
 end
