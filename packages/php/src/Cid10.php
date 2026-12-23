@@ -6,6 +6,7 @@ namespace BrasilInterface;
 
 use BrasilInterface\Generated\Cid10Data;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Steps;
 
 /** A CID-10 code of the list, 3 or 4 characters (cid10.R1 to cid10.R6). */
 final class Cid10
@@ -55,23 +56,10 @@ final class Cid10
     /** The canonical code, or invalid_input naming the rule of the first check the value fails. */
     private static function canonical(string $fn, string $value): string
     {
-        return Normalise::canonical($value, self::SEPARATORS, self::PATTERN, true)
-            ?? throw new BrasilInterfaceException(
-                ErrorKind::InvalidInput,
-                $fn,
-                "{$fn}: value has the wrong shape",
-                rule: self::failedRule($value),
-            );
+        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, 'cid10.R1', upper: true, steps: new Steps('cid10.R2', 'cid10.R1', 'cid10.R1', size: self::FULL_LENGTH, chars: 'A-Z0-9'));
     }
 
     /** cid10.R2 for a character that is neither a letter nor a number, else cid10.R1 (alphabet or length). */
-    private static function failedRule(string $value): string
-    {
-        $bare = \strtoupper(\str_replace(\str_split(self::SEPARATORS), '', Normalise::bounded($value) ?? ''));
-
-        return \preg_match('/[^\p{L}\p{N}]/u', $bare) === 1 ? 'cid10.R2' : 'cid10.R1';
-    }
-
     /** The record of a code of the list, or null when it is not there. */
     private static function find(string $code): ?Cid10Info
     {

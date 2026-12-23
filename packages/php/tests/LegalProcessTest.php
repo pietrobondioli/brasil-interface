@@ -16,16 +16,17 @@ final class LegalProcessTest extends TestCase
         RandomScript::reset();
     }
 
-    public function testFormatRaisesInvalidInputWithRuleR1(): void
+    public function testFormatRaisesInvalidInputWithTheRuleOfTheFailedCheck(): void
     {
-        foreach (['', '0122386/69.2025.1.00.0000', '0122386-69.2025.1.00.000'] as $value) {
+        $cases = [['', 'legalProcess.R1'], ['0122386-69.2025.1.00.000', 'legalProcess.R1'], ['0122386/69.2025.1.00.0000', 'legalProcess.R2']];
+        foreach ($cases as [$value, $rule]) {
             try {
                 LegalProcess::format($value);
                 self::fail('format must raise');
             } catch (BrasilInterfaceException $e) {
                 self::assertSame(ErrorKind::InvalidInput, $e->kind);
                 self::assertSame('legalProcess.format', $e->function);
-                self::assertSame('legalProcess.R1', $e->rule);
+                self::assertSame($rule, $e->rule);
             }
         }
     }

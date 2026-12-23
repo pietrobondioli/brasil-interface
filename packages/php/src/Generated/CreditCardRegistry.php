@@ -14,7 +14,7 @@ final class CreditCardRegistry
     public static function calls(): array
     {
         return [
-            'creditCard.isValid' => static fn(array $args, array $options): mixed => CreditCard::isValid(\BrasilInterface\Generated\Readers::argText('creditCard.isValid', 'value', $args[0])),
+            'creditCard.isValid' => static fn(array $args, array $options): mixed => CreditCard::isValid(value: \BrasilInterface\Generated\Readers::argText('creditCard.isValid', 'value', $args[0])),
         ];
     }
 

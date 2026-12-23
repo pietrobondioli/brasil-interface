@@ -14,8 +14,8 @@ final class TextRegistry
     public static function calls(): array
     {
         return [
-            'text.capitalize' => static fn(array $args, array $options): mixed => Text::capitalize(\BrasilInterface\Generated\Readers::argText('text.capitalize', 'value', $args[0])),
-            'text.removeAccents' => static fn(array $args, array $options): mixed => Text::removeAccents(\BrasilInterface\Generated\Readers::argText('text.removeAccents', 'value', $args[0])),
+            'text.capitalize' => static fn(array $args, array $options): mixed => Text::capitalize(value: \BrasilInterface\Generated\Readers::argText('text.capitalize', 'value', $args[0])),
+            'text.removeAccents' => static fn(array $args, array $options): mixed => Text::removeAccents(value: \BrasilInterface\Generated\Readers::argText('text.removeAccents', 'value', $args[0])),
         ];
     }
 

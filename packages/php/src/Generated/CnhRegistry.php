@@ -14,8 +14,8 @@ final class CnhRegistry
     public static function calls(): array
     {
         return [
-            'cnh.isValid' => static fn(array $args, array $options): mixed => Cnh::isValid(\BrasilInterface\Generated\Readers::argText('cnh.isValid', 'value', $args[0])),
-            'cnh.parse' => static fn(array $args, array $options): mixed => Cnh::parse(\BrasilInterface\Generated\Readers::argText('cnh.parse', 'value', $args[0])),
+            'cnh.isValid' => static fn(array $args, array $options): mixed => Cnh::isValid(value: \BrasilInterface\Generated\Readers::argText('cnh.isValid', 'value', $args[0])),
+            'cnh.parse' => static fn(array $args, array $options): mixed => Cnh::parse(value: \BrasilInterface\Generated\Readers::argText('cnh.parse', 'value', $args[0])),
             'cnh.generate' => static fn(array $args, array $options): mixed => Cnh::generate(),
         ];
     }

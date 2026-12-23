@@ -6,6 +6,7 @@ namespace BrasilInterface;
 
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Steps;
 
 /**
  * PIS/PASEP, the worker number (pis.R1 to pis.R9). `generate()` returns test data only.
@@ -36,7 +37,7 @@ final class Pis
      */
     public static function format(string $value): string
     {
-        return Digits::mask(self::MASK, Normalise::canonicalOrThrow('pis.format', $value, self::SEPARATORS, self::PATTERN, 'pis.R1'));
+        return Digits::mask(self::MASK, Normalise::canonicalOrThrow('pis.format', $value, self::SEPARATORS, self::PATTERN, 'pis.R1', steps: new Steps('pis.R2', 'pis.R1', 'pis.R1')));
     }
 
     /**
@@ -46,7 +47,7 @@ final class Pis
      */
     public static function parse(string $value): string
     {
-        return Normalise::canonicalOrThrow('pis.parse', $value, self::SEPARATORS, self::PATTERN, 'pis.R1');
+        return Normalise::canonicalOrThrow('pis.parse', $value, self::SEPARATORS, self::PATTERN, 'pis.R1', steps: new Steps('pis.R2', 'pis.R1', 'pis.R1'));
     }
 
     /**

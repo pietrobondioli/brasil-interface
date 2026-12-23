@@ -38,14 +38,15 @@ final class Respond
     }
 
     /**
-     * The options of a request (C-OPT-1): an object whose keys the function declares. A missing `options` is {}. A
-     * list, a string, a number or null is invalid_argument naming `options`; an undeclared key names itself.
+     * The options of a request (C-OPT-1): an object whose keys the function declares. A missing or null `options` is {},
+     * a list, a string or a number is invalid_argument naming `options`, and an undeclared key names itself. A null option
+     * value is not given (DEC-334), so it is dropped after the key check: an undeclared key with null is still C-OPT-1.
      *
      * @return array<array-key, mixed>
      */
     private static function optionsOf(string $fn, \stdClass $req): array
     {
-        if (!\property_exists($req, 'options')) {
+        if (!\property_exists($req, 'options') || $req->options === null) {
             return [];
         }
         $options = $req->options;
@@ -59,6 +60,6 @@ final class Respond
             }
         }
 
-        return $given;
+        return \array_filter($given, static fn(mixed $value): bool => $value !== null);
     }
 }

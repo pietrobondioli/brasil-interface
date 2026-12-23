@@ -78,7 +78,7 @@ final class Cbo
         }
         $spaced = \str_replace(' ', '', $text);
         foreach (\mb_str_split($spaced, 1, 'UTF-8') as $i => $c) {
-            if ($c === '-' ? $i !== self::HYPHEN_AT : \preg_match('/[\p{L}\p{N}]/u', $c) !== 1) {
+            if ($c === '-' ? $i !== self::HYPHEN_AT : \preg_match('/[0-9A-Za-z]/', $c) !== 1) {
                 return [null, 'cbo.R2'];
             }
         }

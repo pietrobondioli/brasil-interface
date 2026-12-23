@@ -14,9 +14,9 @@ final class AreaCodeRegistry
     public static function calls(): array
     {
         return [
-            'areaCode.getByMunicipalityCode' => static fn(array $args, array $options): mixed => AreaCode::getByMunicipalityCode(\BrasilInterface\Generated\Readers::argText('areaCode.getByMunicipalityCode', 'code', $args[0])),
-            'areaCode.getInfo' => static fn(array $args, array $options): mixed => AreaCode::getInfo(\BrasilInterface\Generated\Readers::argText('areaCode.getInfo', 'ddd', $args[0])),
-            'areaCode.listByState' => static fn(array $args, array $options): mixed => AreaCode::listByState(\BrasilInterface\Generated\Readers::argText('areaCode.listByState', 'uf', $args[0])),
+            'areaCode.getByMunicipalityCode' => static fn(array $args, array $options): mixed => AreaCode::getByMunicipalityCode(code: \BrasilInterface\Generated\Readers::argText('areaCode.getByMunicipalityCode', 'code', $args[0])),
+            'areaCode.getInfo' => static fn(array $args, array $options): mixed => AreaCode::getInfo(ddd: \BrasilInterface\Generated\Readers::argText('areaCode.getInfo', 'ddd', $args[0])),
+            'areaCode.listByState' => static fn(array $args, array $options): mixed => AreaCode::listByState(uf: \BrasilInterface\Generated\Readers::argUf('areaCode.listByState', $args[0], 'C-NORM-9')),
         ];
     }
 

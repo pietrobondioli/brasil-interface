@@ -17,6 +17,8 @@ final class Iban
     private const MASK = 'dddd dddd dddd dddd dddd dddd dddd d';
     private const PAIR_MIN = 2; // R3: the check pair is 02 to 98
     private const PAIR_MAX = 98;
+    /** The parts of the 29 characters, in order, and the rule a wrong one breaks (Python `_PARTS`). */
+    private const PARTS = [['BR', 'iban.R2'], ['[0-9]{2}', 'iban.R3'], ['[0-9]{8}', 'iban.R5'], ['[0-9]{5}', 'iban.R6'], ['[0-9]{10}', 'iban.R7'], ['[0-9A-Z]', 'iban.R8'], ['[0-9A-Z]', 'iban.R9']];
 
     /** Whether the value is a Brazilian IBAN with the right check pair and mod-97 check (iban.R1, R3, R4). */
     public static function isValid(string $value): bool
@@ -67,10 +69,34 @@ final class Iban
         return new IbanInfo(\substr($s, 4, 8), \substr($s, 12, 5), \substr($s, 17, 10), \substr($s, 27, 1), \substr($s, 28));
     }
 
-    /** The canonical IBAN, or invalid_input naming iban.R1. */
+    /** The canonical IBAN, or invalid_input naming the first rule the value breaks (see `brokenRule`). */
     private static function canonical(string $fn, string $value): string
     {
-        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, 'iban.R1', true);
+        return Normalise::canonical($value, self::SEPARATORS, self::PATTERN, true)
+            ?? throw new BrasilInterfaceException(ErrorKind::InvalidInput, $fn, "{$fn}: value has the wrong shape", rule: self::brokenRule($value));
+    }
+
+    /**
+     * The rule of the first part a wrong value breaks: the length (iban.R1), then each part in order, each one checked
+     * on the prefix of the parts before it, as the Python port does.
+     */
+    private static function brokenRule(string $value): string
+    {
+        $bounded = Normalise::bounded($value);
+        $s = $bounded === null ? '' : \strtoupper(\str_replace(' ', '', $bounded));
+        $rule = 'iban.R1';
+        if (\mb_strlen($s, 'UTF-8') === 29) {
+            $prefix = '';
+            foreach (self::PARTS as [$part, $partRule]) {
+                $prefix .= $part;
+                if (\preg_match("/\A{$prefix}/", $s) !== 1) {
+                    $rule = $partRule;
+                    break;
+                }
+            }
+        }
+
+        return $rule;
     }
 
     private static function pairInRange(string $s): bool

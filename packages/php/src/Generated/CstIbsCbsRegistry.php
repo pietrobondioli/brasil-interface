@@ -14,8 +14,8 @@ final class CstIbsCbsRegistry
     public static function calls(): array
     {
         return [
-            'cstIbsCbs.get' => static fn(array $args, array $options): mixed => CstIbsCbs::get(\BrasilInterface\Generated\Readers::argText('cstIbsCbs.get', 'value', $args[0])),
-            'cstIbsCbs.isValid' => static fn(array $args, array $options): mixed => CstIbsCbs::isValid(\BrasilInterface\Generated\Readers::argText('cstIbsCbs.isValid', 'value', $args[0])),
+            'cstIbsCbs.get' => static fn(array $args, array $options): mixed => CstIbsCbs::get(value: \BrasilInterface\Generated\Readers::argText('cstIbsCbs.get', 'value', $args[0])),
+            'cstIbsCbs.isValid' => static fn(array $args, array $options): mixed => CstIbsCbs::isValid(value: \BrasilInterface\Generated\Readers::argText('cstIbsCbs.isValid', 'value', $args[0])),
         ];
     }
 

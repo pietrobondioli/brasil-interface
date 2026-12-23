@@ -14,14 +14,14 @@ final class StateRegistry
     public static function calls(): array
     {
         return [
-            'state.getByIbgeCode' => static fn(array $args, array $options): mixed => State::getByIbgeCode(\BrasilInterface\Generated\Readers::argText('state.getByIbgeCode', 'code', $args[0])),
-            'state.getNameByCode' => static fn(array $args, array $options): mixed => State::getNameByCode(\BrasilInterface\Generated\Readers::argText('state.getNameByCode', 'code', $args[0])),
-            'state.getCodeByName' => static fn(array $args, array $options): mixed => State::getCodeByName(\BrasilInterface\Generated\Readers::argText('state.getCodeByName', 'name', $args[0])),
-            'state.getTimezone' => static fn(array $args, array $options): mixed => State::getTimezone(\BrasilInterface\Generated\Readers::argText('state.getTimezone', 'uf', $args[0])),
+            'state.getByIbgeCode' => static fn(array $args, array $options): mixed => State::getByIbgeCode(code: \BrasilInterface\Generated\Readers::argText('state.getByIbgeCode', 'code', $args[0])),
+            'state.getNameByCode' => static fn(array $args, array $options): mixed => State::getNameByCode(code: \BrasilInterface\Generated\Readers::argText('state.getNameByCode', 'code', $args[0])),
+            'state.getCodeByName' => static fn(array $args, array $options): mixed => State::getCodeByName(name: \BrasilInterface\Generated\Readers::argText('state.getCodeByName', 'name', $args[0])),
+            'state.getTimezone' => static fn(array $args, array $options): mixed => State::getTimezone(uf: \BrasilInterface\Generated\Readers::argUf('state.getTimezone', $args[0], 'state.R5')),
             'state.list' => static fn(array $args, array $options): mixed => State::list(),
-            'state.listByRegion' => static fn(array $args, array $options): mixed => State::listByRegion(\BrasilInterface\Generated\Readers::argText('state.listByRegion', 'region', $args[0])),
+            'state.listByRegion' => static fn(array $args, array $options): mixed => State::listByRegion(region: \BrasilInterface\Generated\Readers::argText('state.listByRegion', 'region', $args[0])),
             'state.getRegions' => static fn(array $args, array $options): mixed => State::getRegions(),
-            'state.getCapital' => static fn(array $args, array $options): mixed => State::getCapital(\BrasilInterface\Generated\Readers::argText('state.getCapital', 'uf', $args[0])),
+            'state.getCapital' => static fn(array $args, array $options): mixed => State::getCapital(uf: \BrasilInterface\Generated\Readers::argUf('state.getCapital', $args[0], 'state.R5')),
         ];
     }
 

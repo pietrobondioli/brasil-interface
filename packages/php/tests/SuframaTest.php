@@ -47,8 +47,8 @@ final class SuframaTest extends TestCase
         yield 'a dot' => ['20.012.345-9', 'suframa.R2'];
         yield 'an inner space' => ['200 123 459', 'suframa.R2'];
         yield 'a letter' => ['12345678A', 'suframa.R1'];
-        yield 'a superscript two' => ["12345678\u{B2}", 'suframa.R1'];
-        yield 'non-ASCII digits' => ['١٢٣٤٥٦٧٨', 'suframa.R1'];
+        yield 'a superscript two' => ["12345678\u{B2}", 'suframa.R2'];
+        yield 'non-ASCII digits' => ['١٢٣٤٥٦٧٨', 'suframa.R2'];
         yield 'ten digits' => ['1234567890', 'suframa.R1'];
         yield 'empty' => ['', 'suframa.R1'];
         yield 'too long' => [str_repeat('1', 257), 'suframa.R1'];

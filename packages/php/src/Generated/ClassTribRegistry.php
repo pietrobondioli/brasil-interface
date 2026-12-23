@@ -14,8 +14,8 @@ final class ClassTribRegistry
     public static function calls(): array
     {
         return [
-            'classTrib.get' => static fn(array $args, array $options): mixed => ClassTrib::get(\BrasilInterface\Generated\Readers::argText('classTrib.get', 'value', $args[0])),
-            'classTrib.isValid' => static fn(array $args, array $options): mixed => ClassTrib::isValid(\BrasilInterface\Generated\Readers::argText('classTrib.isValid', 'value', $args[0])),
+            'classTrib.get' => static fn(array $args, array $options): mixed => ClassTrib::get(value: \BrasilInterface\Generated\Readers::argText('classTrib.get', 'value', $args[0])),
+            'classTrib.isValid' => static fn(array $args, array $options): mixed => ClassTrib::isValid(value: \BrasilInterface\Generated\Readers::argText('classTrib.isValid', 'value', $args[0])),
         ];
     }
 

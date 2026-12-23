@@ -14,7 +14,7 @@ final class BcbFocusRegistry
     public static function calls(): array
     {
         return [
-            'bcbFocus.getExpectations' => static fn(array $args, array $options): mixed => BcbFocus::getExpectations(\BrasilInterface\Apis\Generated\Readers::argText('bcbFocus.getExpectations', 'indicator', $args[0]), baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbFocus.getExpectations', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('bcbFocus.getExpectations', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbFocus.getExpectations', $options, 'userAgent', null)),
+            'bcbFocus.getExpectations' => static fn(array $args, array $options): mixed => BcbFocus::getExpectations(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbFocus.getExpectations', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('bcbFocus.getExpectations', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbFocus.getExpectations', $options, 'userAgent', null), indicator: \BrasilInterface\Apis\Generated\Readers::argText('bcbFocus.getExpectations', 'indicator', $args[0])),
         ];
     }
 

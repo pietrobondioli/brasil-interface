@@ -6,6 +6,7 @@ namespace BrasilInterface;
 
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Steps;
 
 /**
  * CAEPF, the rural producer registration (caepf.R1 to caepf.R8): 14 digits, the first nine are a CPF base and the
@@ -18,8 +19,6 @@ final class Caepf
     private const MASK = 'ddd.ddd.ddd/ddd-dd';
     private const W1 = [6, 7, 8, 9, 2, 3, 4, 5, 6, 7, 8, 9];
     private const W2 = [5, 6, 7, 8, 9, 2, 3, 4, 5, 6, 7, 8, 9];
-    /** The rule of each failed check (C-ERR-3): a length is caepf.R1, any other character caepf.R2. */
-    private const RULES = ['length' => 'caepf.R1', 'mark' => 'caepf.R2', 'letter' => 'caepf.R2', 'shape' => 'caepf.R1'];
 
     /**
      * Whether the value has the shape and both check digits of a CAEPF (caepf.R1 to caepf.R6).
@@ -54,13 +53,7 @@ final class Caepf
     /** The canonical CAEPF, or invalid_input naming the rule of the first check the value fails. */
     private static function canonical(string $fn, string $value): string
     {
-        return Normalise::canonical($value, self::SEPARATORS, self::PATTERN)
-            ?? throw new BrasilInterfaceException(
-                ErrorKind::InvalidInput,
-                $fn,
-                "{$fn}: value has the wrong shape",
-                rule: self::RULES[Normalise::failedCheck($value, self::SEPARATORS, '0-9', 14)],
-            );
+        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, 'caepf.R1', steps: new Steps('caepf.R2', 'caepf.R2', 'caepf.R1'));
     }
 
     /** DV1 and DV2 (caepf.R4, R5), then the last two digits (caepf.R6). */

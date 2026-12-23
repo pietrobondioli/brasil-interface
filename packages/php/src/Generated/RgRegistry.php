@@ -14,10 +14,10 @@ final class RgRegistry
     public static function calls(): array
     {
         return [
-            'rg.isValid' => static fn(array $args, array $options): mixed => Rg::isValid(\BrasilInterface\Generated\Readers::argText('rg.isValid', 'value', $args[0]), \BrasilInterface\Generated\Readers::argText('rg.isValid', 'uf', $args[1]), checkDigit: \BrasilInterface\Generated\Readers::flag('rg.isValid', $options, 'checkDigit', true)),
-            'rg.format' => static fn(array $args, array $options): mixed => Rg::format(\BrasilInterface\Generated\Readers::argText('rg.format', 'value', $args[0]), \BrasilInterface\Generated\Readers::argText('rg.format', 'uf', $args[1])),
-            'rg.parse' => static fn(array $args, array $options): mixed => Rg::parse(\BrasilInterface\Generated\Readers::argText('rg.parse', 'value', $args[0]), \BrasilInterface\Generated\Readers::argText('rg.parse', 'uf', $args[1])),
-            'rg.generate' => static fn(array $args, array $options): mixed => Rg::generate(uf: \BrasilInterface\Generated\Readers::optionalText('rg.generate', $options, 'uf', null), formatted: \BrasilInterface\Generated\Readers::flag('rg.generate', $options, 'formatted', false)),
+            'rg.isValid' => static fn(array $args, array $options): mixed => Rg::isValid(checkDigit: \BrasilInterface\Generated\Readers::flag('rg.isValid', $options, 'checkDigit', true), uf: \BrasilInterface\Generated\Readers::argUf('rg.isValid', $args[1], 'C-NORM-9'), value: \BrasilInterface\Generated\Readers::argText('rg.isValid', 'value', $args[0])),
+            'rg.format' => static fn(array $args, array $options): mixed => Rg::format(uf: \BrasilInterface\Generated\Readers::argUf('rg.format', $args[1], 'C-NORM-9'), value: \BrasilInterface\Generated\Readers::argText('rg.format', 'value', $args[0])),
+            'rg.parse' => static fn(array $args, array $options): mixed => Rg::parse(uf: \BrasilInterface\Generated\Readers::argUf('rg.parse', $args[1], 'C-NORM-9'), value: \BrasilInterface\Generated\Readers::argText('rg.parse', 'value', $args[0])),
+            'rg.generate' => static fn(array $args, array $options): mixed => Rg::generate(uf: \BrasilInterface\Generated\Readers::uf('rg.generate', $options, 'uf', null), formatted: \BrasilInterface\Generated\Readers::flag('rg.generate', $options, 'formatted', false)),
         ];
     }
 

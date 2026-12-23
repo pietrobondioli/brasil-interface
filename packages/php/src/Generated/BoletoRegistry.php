@@ -14,10 +14,10 @@ final class BoletoRegistry
     public static function calls(): array
     {
         return [
-            'boleto.isValid' => static fn(array $args, array $options): mixed => Boleto::isValid(\BrasilInterface\Generated\Readers::argText('boleto.isValid', 'value', $args[0])),
-            'boleto.parse' => static fn(array $args, array $options): mixed => Boleto::parse(\BrasilInterface\Generated\Readers::argText('boleto.parse', 'value', $args[0])),
-            'boleto.getInfo' => static fn(array $args, array $options): mixed => Boleto::getInfo(\BrasilInterface\Generated\Readers::argText('boleto.getInfo', 'value', $args[0]), asOf: \BrasilInterface\Generated\Readers::optionalText('boleto.getInfo', $options, 'asOf', null)),
-            'boleto.format' => static fn(array $args, array $options): mixed => Boleto::format(\BrasilInterface\Generated\Readers::argText('boleto.format', 'value', $args[0])),
+            'boleto.isValid' => static fn(array $args, array $options): mixed => Boleto::isValid(value: \BrasilInterface\Generated\Readers::argText('boleto.isValid', 'value', $args[0])),
+            'boleto.parse' => static fn(array $args, array $options): mixed => Boleto::parse(value: \BrasilInterface\Generated\Readers::argText('boleto.parse', 'value', $args[0])),
+            'boleto.getInfo' => static fn(array $args, array $options): mixed => Boleto::getInfo(asOf: \BrasilInterface\Generated\Readers::optionalText('boleto.getInfo', $options, 'asOf', null), value: \BrasilInterface\Generated\Readers::argText('boleto.getInfo', 'value', $args[0])),
+            'boleto.format' => static fn(array $args, array $options): mixed => Boleto::format(value: \BrasilInterface\Generated\Readers::argText('boleto.format', 'value', $args[0])),
             'boleto.generate' => static fn(array $args, array $options): mixed => Boleto::generate(formatted: \BrasilInterface\Generated\Readers::flag('boleto.generate', $options, 'formatted', false)),
         ];
     }

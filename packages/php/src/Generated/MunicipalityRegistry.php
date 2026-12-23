@@ -14,10 +14,10 @@ final class MunicipalityRegistry
     public static function calls(): array
     {
         return [
-            'municipality.getByCode' => static fn(array $args, array $options): mixed => Municipality::getByCode(\BrasilInterface\Generated\Readers::argText('municipality.getByCode', 'code', $args[0])),
-            'municipality.getCodeByName' => static fn(array $args, array $options): mixed => Municipality::getCodeByName(\BrasilInterface\Generated\Readers::argText('municipality.getCodeByName', 'name', $args[0]), \BrasilInterface\Generated\Readers::argText('municipality.getCodeByName', 'uf', $args[1])),
+            'municipality.getByCode' => static fn(array $args, array $options): mixed => Municipality::getByCode(code: \BrasilInterface\Generated\Readers::argText('municipality.getByCode', 'code', $args[0])),
+            'municipality.getCodeByName' => static fn(array $args, array $options): mixed => Municipality::getCodeByName(uf: \BrasilInterface\Generated\Readers::argUf('municipality.getCodeByName', $args[1], 'C-NORM-9'), name: \BrasilInterface\Generated\Readers::argText('municipality.getCodeByName', 'name', $args[0])),
             'municipality.list' => static fn(array $args, array $options): mixed => Municipality::list(),
-            'municipality.listByAreaCode' => static fn(array $args, array $options): mixed => Municipality::listByAreaCode(\BrasilInterface\Generated\Readers::argText('municipality.listByAreaCode', 'ddd', $args[0])),
+            'municipality.listByAreaCode' => static fn(array $args, array $options): mixed => Municipality::listByAreaCode(ddd: \BrasilInterface\Generated\Readers::argText('municipality.listByAreaCode', 'ddd', $args[0])),
         ];
     }
 

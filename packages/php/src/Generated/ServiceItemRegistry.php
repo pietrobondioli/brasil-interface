@@ -14,8 +14,8 @@ final class ServiceItemRegistry
     public static function calls(): array
     {
         return [
-            'serviceItem.isValid' => static fn(array $args, array $options): mixed => ServiceItem::isValid(\BrasilInterface\Generated\Readers::argText('serviceItem.isValid', 'value', $args[0])),
-            'serviceItem.get' => static fn(array $args, array $options): mixed => ServiceItem::get(\BrasilInterface\Generated\Readers::argText('serviceItem.get', 'value', $args[0])),
+            'serviceItem.isValid' => static fn(array $args, array $options): mixed => ServiceItem::isValid(value: \BrasilInterface\Generated\Readers::argText('serviceItem.isValid', 'value', $args[0])),
+            'serviceItem.get' => static fn(array $args, array $options): mixed => ServiceItem::get(value: \BrasilInterface\Generated\Readers::argText('serviceItem.get', 'value', $args[0])),
         ];
     }
 

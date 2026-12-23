@@ -14,7 +14,7 @@ final class BcbPtaxRegistry
     public static function calls(): array
     {
         return [
-            'bcbPtax.getRate' => static fn(array $args, array $options): mixed => BcbPtax::getRate(\BrasilInterface\Apis\Generated\Readers::argText('bcbPtax.getRate', 'currency', $args[0]), \BrasilInterface\Apis\Generated\Readers::argText('bcbPtax.getRate', 'date', $args[1]), baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbPtax.getRate', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('bcbPtax.getRate', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbPtax.getRate', $options, 'userAgent', null)),
+            'bcbPtax.getRate' => static fn(array $args, array $options): mixed => BcbPtax::getRate(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbPtax.getRate', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('bcbPtax.getRate', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbPtax.getRate', $options, 'userAgent', null), date: \BrasilInterface\Apis\Generated\Readers::argText('bcbPtax.getRate', 'date', $args[1]), currency: \BrasilInterface\Apis\Generated\Readers::argText('bcbPtax.getRate', 'currency', $args[0])),
         ];
     }
 

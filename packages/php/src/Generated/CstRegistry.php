@@ -14,7 +14,7 @@ final class CstRegistry
     public static function calls(): array
     {
         return [
-            'cst.isValid' => static fn(array $args, array $options): mixed => Cst::isValid(\BrasilInterface\Generated\Readers::argText('cst.isValid', 'value', $args[0])),
+            'cst.isValid' => static fn(array $args, array $options): mixed => Cst::isValid(value: \BrasilInterface\Generated\Readers::argText('cst.isValid', 'value', $args[0])),
         ];
     }
 

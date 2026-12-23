@@ -83,9 +83,9 @@ final class Cnae
     }
 
     /**
-     * The rule a wrong value breaks, in the order of cnae.R6 (DEC-211): an ASCII symbol other than `-` and `/` is
-     * cnae.R3, another character but a digit, `-` or `/` is cnae.R1, a `-` or `/` outside the printed form is cnae.R3,
-     * and the count is cnae.R1. Over 256 code points or not UTF-8 is cnae.R1 (C-NORM-8).
+     * The rule a wrong value breaks, in the order of cnae.R6 (DEC-211): a symbol, any character but an ASCII letter,
+     * digit, `-` or `/`, is cnae.R3; an ASCII letter is cnae.R1; a `-` or `/` outside the printed form is cnae.R3, and
+     * the count is cnae.R1. Over 256 code points or not UTF-8 is cnae.R1 (C-NORM-8).
      */
     private static function brokenRule(string $value): string
     {
@@ -94,10 +94,10 @@ final class Cnae
             return 'cnae.R1';
         }
         $bare = \str_replace(' ', '', $trimmed);
-        if (\preg_match('/[!-,.:-@\[-`{-~]/', $bare) === 1) {
+        if (\preg_match('~[^A-Za-z0-9/-]~', $bare) === 1) {
             return 'cnae.R3';
         }
-        if (\preg_match('~[^0-9/-]~', $bare) === 1) {
+        if (\preg_match('/[A-Za-z]/', $bare) === 1) {
             return 'cnae.R1';
         }
 

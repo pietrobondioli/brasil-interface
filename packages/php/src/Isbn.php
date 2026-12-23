@@ -6,6 +6,7 @@ namespace BrasilInterface;
 
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Steps;
 
 /**
  * ISBN-13: 13 digits with the prefix 978 or 979 and a check digit (isbn.R1 to isbn.R5). ISBN-10 is out (DEC-115).
@@ -14,7 +15,6 @@ final class Isbn
 {
     private const SEPARATORS = '- ';
     private const PATTERN = '/\A[0-9]{13}\z/';
-    private const RULES = ['length' => 'isbn.R1', 'mark' => 'isbn.R2', 'letter' => 'isbn.R2', 'shape' => 'isbn.R1'];
 
     /** Whether the value is an ISBN-13 with a 978 or 979 prefix and the right check digit (isbn.R1 to R4). Never throws for the value. */
     public static function isValid(string $value): bool
@@ -76,13 +76,7 @@ final class Isbn
     /** The canonical 13 digits, or invalid_input naming the rule of the first check the value fails. */
     private static function canonical(string $fn, string $value): string
     {
-        return Normalise::canonical($value, self::SEPARATORS, self::PATTERN)
-            ?? throw new BrasilInterfaceException(
-                ErrorKind::InvalidInput,
-                $fn,
-                "{$fn}: value has the wrong shape",
-                rule: self::RULES[Normalise::failedCheck($value, self::SEPARATORS, '0-9', 13)],
-            );
+        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, 'isbn.R1', steps: new Steps('isbn.R2', 'isbn.R2', 'isbn.R1', size: 13));
     }
 
     /** The canonical 13 digits, or invalid_input naming isbn.R3 for a prefix other than 978 or 979. */

@@ -14,10 +14,10 @@ final class NfeKeyRegistry
     public static function calls(): array
     {
         return [
-            'nfeKey.isValid' => static fn(array $args, array $options): mixed => NfeKey::isValid(\BrasilInterface\Generated\Readers::argText('nfeKey.isValid', 'value', $args[0])),
-            'nfeKey.format' => static fn(array $args, array $options): mixed => NfeKey::format(\BrasilInterface\Generated\Readers::argText('nfeKey.format', 'value', $args[0])),
-            'nfeKey.parse' => static fn(array $args, array $options): mixed => NfeKey::parse(\BrasilInterface\Generated\Readers::argText('nfeKey.parse', 'value', $args[0])),
-            'nfeKey.getInfo' => static fn(array $args, array $options): mixed => NfeKey::getInfo(\BrasilInterface\Generated\Readers::argText('nfeKey.getInfo', 'value', $args[0])),
+            'nfeKey.isValid' => static fn(array $args, array $options): mixed => NfeKey::isValid(value: \BrasilInterface\Generated\Readers::argText('nfeKey.isValid', 'value', $args[0])),
+            'nfeKey.format' => static fn(array $args, array $options): mixed => NfeKey::format(value: \BrasilInterface\Generated\Readers::argText('nfeKey.format', 'value', $args[0])),
+            'nfeKey.parse' => static fn(array $args, array $options): mixed => NfeKey::parse(value: \BrasilInterface\Generated\Readers::argText('nfeKey.parse', 'value', $args[0])),
+            'nfeKey.getInfo' => static fn(array $args, array $options): mixed => NfeKey::getInfo(value: \BrasilInterface\Generated\Readers::argText('nfeKey.getInfo', 'value', $args[0])),
         ];
     }
 

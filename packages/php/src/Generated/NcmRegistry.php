@@ -14,9 +14,9 @@ final class NcmRegistry
     public static function calls(): array
     {
         return [
-            'ncm.format' => static fn(array $args, array $options): mixed => Ncm::format(\BrasilInterface\Generated\Readers::argText('ncm.format', 'value', $args[0])),
-            'ncm.parse' => static fn(array $args, array $options): mixed => Ncm::parse(\BrasilInterface\Generated\Readers::argText('ncm.parse', 'value', $args[0])),
-            'ncm.isValid' => static fn(array $args, array $options): mixed => Ncm::isValid(\BrasilInterface\Generated\Readers::argText('ncm.isValid', 'value', $args[0])),
+            'ncm.format' => static fn(array $args, array $options): mixed => Ncm::format(value: \BrasilInterface\Generated\Readers::argText('ncm.format', 'value', $args[0])),
+            'ncm.parse' => static fn(array $args, array $options): mixed => Ncm::parse(value: \BrasilInterface\Generated\Readers::argText('ncm.parse', 'value', $args[0])),
+            'ncm.isValid' => static fn(array $args, array $options): mixed => Ncm::isValid(value: \BrasilInterface\Generated\Readers::argText('ncm.isValid', 'value', $args[0])),
         ];
     }
 

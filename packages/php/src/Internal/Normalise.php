@@ -81,33 +81,35 @@ final class Normalise
     }
 
     /**
-     * The first check a value that did not normalise fails: 'length' (not text, longer than 256 code points, or the
-     * wrong count), 'mark' (a character that is neither a letter nor a number of any script, anywhere in the value),
-     * 'letter' (a letter or digit outside `$alphabet`), else 'shape'. Marks are checked before letters, as the
-     * TypeScript steps do, and characters before the count, so `01310/100` is a mark and not a length. `$alphabet` is
-     * a character class body, e.g. `0-9`. Only call it when `canonical` returned null.
+     * The rule a value that did not normalise breaks first (as the Python `_broken_rule`): the length rule when it is not
+     * text or is over the cap; the symbol rule for a character that is not an ASCII letter, digit or separator; the
+     * alphabet rule for an ASCII letter or digit outside `$steps->chars`; the length rule for the wrong count; else `$rule`.
+     * Only call it when `canonical` returned null.
      */
-    public static function failedCheck(string $value, string $separators, string $alphabet, int $length, bool $upper = false): string
+    public static function brokenRule(string $value, string $separators, Steps $steps, string $rule, bool $upper = false): string
     {
         $trimmed = self::bounded($value);
         if ($trimmed === null) {
-            return 'length';
+            return $steps->length;
         }
         $bare = \str_replace(\str_split($separators), '', $trimmed);
         if ($upper) {
             $bare = \strtoupper($bare);
         }
-        if (\preg_match('/[^\p{L}\p{N}]/u', $bare) === 1) {
-            return 'mark';
+        if (\preg_match('/[^0-9A-Za-z]/', $bare) === 1) {
+            return $steps->symbol;
         }
-        if (\preg_match("/[^{$alphabet}]/u", $bare) === 1) {
-            return 'letter';
+        if (\preg_match("/[^{$steps->chars}]/", $bare) === 1) {
+            return $steps->alphabet;
         }
 
-        return \strlen($bare) === $length ? 'shape' : 'length';
+        return \strlen($bare) === $steps->size ? $rule : $steps->length;
     }
 
-    /** `canonical`, or invalid_input naming the function and the domain's shape rule (`$rule`, e.g. `cpf.R1`). */
+    /**
+     * `canonical`, or invalid_input naming the function and the rule of the first step the value breaks: `$steps` when
+     * the domain has them (see `brokenRule`), else its shape rule `$rule`, e.g. `cpf.R1`.
+     */
     public static function canonicalOrThrow(
         string $fn,
         string $value,
@@ -115,9 +117,15 @@ final class Normalise
         string $pattern,
         string $rule,
         bool $upper = false,
+        ?Steps $steps = null,
     ): string {
         return self::canonical($value, $separators, $pattern, $upper)
-            ?? throw new BrasilInterfaceException(ErrorKind::InvalidInput, $fn, "{$fn}: value has the wrong shape", rule: $rule);
+            ?? throw new BrasilInterfaceException(
+                ErrorKind::InvalidInput,
+                $fn,
+                "{$fn}: value has the wrong shape",
+                rule: $steps === null ? $rule : self::brokenRule($value, $separators, $steps, $rule, $upper),
+            );
     }
 
     /** The accented letters that fold, by base letter (C-NORM-10). */

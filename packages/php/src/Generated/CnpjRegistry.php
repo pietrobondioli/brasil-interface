@@ -14,11 +14,11 @@ final class CnpjRegistry
     public static function calls(): array
     {
         return [
-            'cnpj.isValid' => static fn(array $args, array $options): mixed => Cnpj::isValid(\BrasilInterface\Generated\Readers::argText('cnpj.isValid', 'value', $args[0])),
-            'cnpj.format' => static fn(array $args, array $options): mixed => Cnpj::format(\BrasilInterface\Generated\Readers::argText('cnpj.format', 'value', $args[0])),
-            'cnpj.parse' => static fn(array $args, array $options): mixed => Cnpj::parse(\BrasilInterface\Generated\Readers::argText('cnpj.parse', 'value', $args[0])),
+            'cnpj.isValid' => static fn(array $args, array $options): mixed => Cnpj::isValid(value: \BrasilInterface\Generated\Readers::argText('cnpj.isValid', 'value', $args[0])),
+            'cnpj.format' => static fn(array $args, array $options): mixed => Cnpj::format(value: \BrasilInterface\Generated\Readers::argText('cnpj.format', 'value', $args[0])),
+            'cnpj.parse' => static fn(array $args, array $options): mixed => Cnpj::parse(value: \BrasilInterface\Generated\Readers::argText('cnpj.parse', 'value', $args[0])),
             'cnpj.generate' => static fn(array $args, array $options): mixed => Cnpj::generate(formatted: \BrasilInterface\Generated\Readers::flag('cnpj.generate', $options, 'formatted', false)),
-            'cnpj.getInfo' => static fn(array $args, array $options): mixed => Cnpj::getInfo(\BrasilInterface\Generated\Readers::argText('cnpj.getInfo', 'value', $args[0])),
+            'cnpj.getInfo' => static fn(array $args, array $options): mixed => Cnpj::getInfo(value: \BrasilInterface\Generated\Readers::argText('cnpj.getInfo', 'value', $args[0])),
         ];
     }
 

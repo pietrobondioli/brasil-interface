@@ -18,6 +18,16 @@ final class Readers
         throw new \TypeError("{$fn}: {$name} must be a string");
     }
 
+    /** A uf argument, which is text or invalid_argument naming uf and the rule (C-NORM-9). */
+    public static function argUf(string $fn, mixed $value, string $rule): string
+    {
+        if (\is_string($value)) {
+            return $value;
+        }
+
+        throw \BrasilInterface\Apis\BrasilInterfaceApiException::badArgument($fn, "uf", $rule, "uf must be a string");
+    }
+
     /** @param array<mixed> $given */
     public static function text(string $fn, array $given, string $name, string $default): string
     {

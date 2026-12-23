@@ -14,9 +14,9 @@ final class CurrencyRegistry
     public static function calls(): array
     {
         return [
-            'currency.format' => static fn(array $args, array $options): mixed => Currency::format(\BrasilInterface\Generated\Readers::argText('currency.format', 'value', $args[0])),
-            'currency.convertToWords' => static fn(array $args, array $options): mixed => Currency::convertToWords(\BrasilInterface\Generated\Readers::argText('currency.convertToWords', 'value', $args[0]), fourteen: \BrasilInterface\Fourteen::tryFrom(\BrasilInterface\Generated\Readers::text('currency.convertToWords', $options, 'fourteen', 'quatorze')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('currency.convertToWords', 'fourteen', 'C-OPT-2', 'fourteen is not a known value')),
-            'currency.parse' => static fn(array $args, array $options): mixed => Currency::parse(\BrasilInterface\Generated\Readers::argText('currency.parse', 'value', $args[0])),
+            'currency.format' => static fn(array $args, array $options): mixed => Currency::format(value: \BrasilInterface\Generated\Readers::argText('currency.format', 'value', $args[0])),
+            'currency.convertToWords' => static fn(array $args, array $options): mixed => Currency::convertToWords(fourteen: \BrasilInterface\Fourteen::tryFrom(\BrasilInterface\Generated\Readers::text('currency.convertToWords', $options, 'fourteen', 'quatorze')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('currency.convertToWords', 'fourteen', 'C-OPT-2', 'fourteen is not a known value'), value: \BrasilInterface\Generated\Readers::argText('currency.convertToWords', 'value', $args[0])),
+            'currency.parse' => static fn(array $args, array $options): mixed => Currency::parse(value: \BrasilInterface\Generated\Readers::argText('currency.parse', 'value', $args[0])),
         ];
     }
 

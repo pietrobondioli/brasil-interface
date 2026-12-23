@@ -14,9 +14,9 @@ final class CertidaoRegistry
     public static function calls(): array
     {
         return [
-            'certidao.format' => static fn(array $args, array $options): mixed => Certidao::format(\BrasilInterface\Generated\Readers::argText('certidao.format', 'value', $args[0])),
-            'certidao.parse' => static fn(array $args, array $options): mixed => Certidao::parse(\BrasilInterface\Generated\Readers::argText('certidao.parse', 'value', $args[0])),
-            'certidao.getInfo' => static fn(array $args, array $options): mixed => Certidao::getInfo(\BrasilInterface\Generated\Readers::argText('certidao.getInfo', 'value', $args[0])),
+            'certidao.format' => static fn(array $args, array $options): mixed => Certidao::format(value: \BrasilInterface\Generated\Readers::argText('certidao.format', 'value', $args[0])),
+            'certidao.parse' => static fn(array $args, array $options): mixed => Certidao::parse(value: \BrasilInterface\Generated\Readers::argText('certidao.parse', 'value', $args[0])),
+            'certidao.getInfo' => static fn(array $args, array $options): mixed => Certidao::getInfo(value: \BrasilInterface\Generated\Readers::argText('certidao.getInfo', 'value', $args[0])),
         ];
     }
 

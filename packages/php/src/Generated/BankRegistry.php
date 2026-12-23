@@ -14,8 +14,8 @@ final class BankRegistry
     public static function calls(): array
     {
         return [
-            'bank.getByCode' => static fn(array $args, array $options): mixed => Bank::getByCode(\BrasilInterface\Generated\Readers::argText('bank.getByCode', 'code', $args[0])),
-            'bank.getByIspb' => static fn(array $args, array $options): mixed => Bank::getByIspb(\BrasilInterface\Generated\Readers::argText('bank.getByIspb', 'ispb', $args[0])),
+            'bank.getByCode' => static fn(array $args, array $options): mixed => Bank::getByCode(code: \BrasilInterface\Generated\Readers::argText('bank.getByCode', 'code', $args[0])),
+            'bank.getByIspb' => static fn(array $args, array $options): mixed => Bank::getByIspb(ispb: \BrasilInterface\Generated\Readers::argText('bank.getByIspb', 'ispb', $args[0])),
             'bank.list' => static fn(array $args, array $options): mixed => Bank::list(),
         ];
     }

@@ -14,12 +14,12 @@ final class LicensePlateRegistry
     public static function calls(): array
     {
         return [
-            'licensePlate.isValid' => static fn(array $args, array $options): mixed => LicensePlate::isValid(\BrasilInterface\Generated\Readers::argText('licensePlate.isValid', 'value', $args[0])),
-            'licensePlate.format' => static fn(array $args, array $options): mixed => LicensePlate::format(\BrasilInterface\Generated\Readers::argText('licensePlate.format', 'value', $args[0])),
+            'licensePlate.isValid' => static fn(array $args, array $options): mixed => LicensePlate::isValid(value: \BrasilInterface\Generated\Readers::argText('licensePlate.isValid', 'value', $args[0])),
+            'licensePlate.format' => static fn(array $args, array $options): mixed => LicensePlate::format(value: \BrasilInterface\Generated\Readers::argText('licensePlate.format', 'value', $args[0])),
             'licensePlate.generate' => static fn(array $args, array $options): mixed => LicensePlate::generate(formatted: \BrasilInterface\Generated\Readers::flag('licensePlate.generate', $options, 'formatted', false), plateFormat: \BrasilInterface\PlateFormat::tryFrom(\BrasilInterface\Generated\Readers::text('licensePlate.generate', $options, 'plateFormat', 'mercosul')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('licensePlate.generate', 'plateFormat', 'C-OPT-2', 'plateFormat is not a known value')),
-            'licensePlate.getFormat' => static fn(array $args, array $options): mixed => LicensePlate::getFormat(\BrasilInterface\Generated\Readers::argText('licensePlate.getFormat', 'value', $args[0])),
-            'licensePlate.convertToMercosul' => static fn(array $args, array $options): mixed => LicensePlate::convertToMercosul(\BrasilInterface\Generated\Readers::argText('licensePlate.convertToMercosul', 'value', $args[0])),
-            'licensePlate.parse' => static fn(array $args, array $options): mixed => LicensePlate::parse(\BrasilInterface\Generated\Readers::argText('licensePlate.parse', 'value', $args[0])),
+            'licensePlate.getFormat' => static fn(array $args, array $options): mixed => LicensePlate::getFormat(value: \BrasilInterface\Generated\Readers::argText('licensePlate.getFormat', 'value', $args[0])),
+            'licensePlate.convertToMercosul' => static fn(array $args, array $options): mixed => LicensePlate::convertToMercosul(value: \BrasilInterface\Generated\Readers::argText('licensePlate.convertToMercosul', 'value', $args[0])),
+            'licensePlate.parse' => static fn(array $args, array $options): mixed => LicensePlate::parse(value: \BrasilInterface\Generated\Readers::argText('licensePlate.parse', 'value', $args[0])),
         ];
     }
 

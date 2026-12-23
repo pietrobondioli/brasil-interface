@@ -6,6 +6,7 @@ namespace BrasilInterface;
 
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Steps;
 
 /**
  * CNPJ, the company number, including the alphanumeric form (cnpj.R1 to cnpj.R13).
@@ -39,7 +40,7 @@ final class Cnpj
      */
     public static function getInfo(string $value): CnpjInfo
     {
-        $s = Normalise::canonicalOrThrow('cnpj.getInfo', $value, self::SEPARATORS, self::PATTERN, 'cnpj.R1', upper: true);
+        $s = Normalise::canonicalOrThrow('cnpj.getInfo', $value, self::SEPARATORS, self::PATTERN, 'cnpj.R1', upper: true, steps: new Steps('cnpj.R2', 'cnpj.R1', 'cnpj.R1', chars: 'A-Z0-9'));
         $wrong = self::wrongDigitRule($s);
         if ($wrong !== null) {
             throw new BrasilInterfaceException(ErrorKind::InvalidCheckDigit, 'cnpj.getInfo', 'cnpj.getInfo: check digits do not match', rule: $wrong);
@@ -55,7 +56,7 @@ final class Cnpj
      */
     public static function format(string $value): string
     {
-        return Digits::mask(self::MASK, Normalise::canonicalOrThrow('cnpj.format', $value, self::SEPARATORS, self::PATTERN, 'cnpj.R1', upper: true));
+        return Digits::mask(self::MASK, Normalise::canonicalOrThrow('cnpj.format', $value, self::SEPARATORS, self::PATTERN, 'cnpj.R1', upper: true, steps: new Steps('cnpj.R2', 'cnpj.R1', 'cnpj.R1', chars: 'A-Z0-9')));
     }
 
     /**
@@ -65,7 +66,7 @@ final class Cnpj
      */
     public static function parse(string $value): string
     {
-        return Normalise::canonicalOrThrow('cnpj.parse', $value, self::SEPARATORS, self::PATTERN, 'cnpj.R1', upper: true);
+        return Normalise::canonicalOrThrow('cnpj.parse', $value, self::SEPARATORS, self::PATTERN, 'cnpj.R1', upper: true, steps: new Steps('cnpj.R2', 'cnpj.R1', 'cnpj.R1', chars: 'A-Z0-9'));
     }
 
     /**

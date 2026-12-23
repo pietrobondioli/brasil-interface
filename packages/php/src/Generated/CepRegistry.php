@@ -14,11 +14,11 @@ final class CepRegistry
     public static function calls(): array
     {
         return [
-            'cep.isValid' => static fn(array $args, array $options): mixed => Cep::isValid(\BrasilInterface\Generated\Readers::argText('cep.isValid', 'value', $args[0])),
-            'cep.format' => static fn(array $args, array $options): mixed => Cep::format(\BrasilInterface\Generated\Readers::argText('cep.format', 'value', $args[0])),
+            'cep.isValid' => static fn(array $args, array $options): mixed => Cep::isValid(value: \BrasilInterface\Generated\Readers::argText('cep.isValid', 'value', $args[0])),
+            'cep.format' => static fn(array $args, array $options): mixed => Cep::format(value: \BrasilInterface\Generated\Readers::argText('cep.format', 'value', $args[0])),
             'cep.generate' => static fn(array $args, array $options): mixed => Cep::generate(formatted: \BrasilInterface\Generated\Readers::flag('cep.generate', $options, 'formatted', false)),
-            'cep.parse' => static fn(array $args, array $options): mixed => Cep::parse(\BrasilInterface\Generated\Readers::argText('cep.parse', 'value', $args[0])),
-            'cep.getState' => static fn(array $args, array $options): mixed => Cep::getState(\BrasilInterface\Generated\Readers::argText('cep.getState', 'value', $args[0])),
+            'cep.parse' => static fn(array $args, array $options): mixed => Cep::parse(value: \BrasilInterface\Generated\Readers::argText('cep.parse', 'value', $args[0])),
+            'cep.getState' => static fn(array $args, array $options): mixed => Cep::getState(value: \BrasilInterface\Generated\Readers::argText('cep.getState', 'value', $args[0])),
         ];
     }
 

@@ -36,7 +36,15 @@ HELPERS = {
     "text": ("string", "is_string($value)", "must be a string"),
     "optionalText": ("?string", "$value === null || is_string($value)", "must be a string"),
     "seconds": ("int|float", "is_int($value) || is_float($value)", "must be a number of seconds"),
+    "uf": ("?string", "$value === null || is_string($value)", "must be a string"),
 }
+# The rule a wrong value of a helper breaks: a UF is C-NORM-9 (argument or option, DEC-333); the rest is C-OPT-2.
+HELPER_RULE = {"uf": "C-NORM-9"}
+# The rule of a uf argument that is not text, where the domain has its own.
+UF_RULES = {"state": "state.R5"}
+# The rule of a record argument and of its fields when they are wrong. A record the spec names breaks its own rule
+# (PixCodeInput is R34); the others keep C-OPT-1 for the argument and C-OPT-2 for a field.
+RECORD_RULES = {"PixCodeInput": "pixCode.R34"}
 
 
 def cls(d: model.Domain) -> str:
@@ -61,6 +69,8 @@ def shared(p: Package) -> str:
 
 def helper(o: model.Option) -> str:
     """Return the Registry helper that reads an option."""
+    if o.type == "uf":
+        return "uf"
     if o.type == "bool":
         return "flag"
     if o.type == "int":
@@ -70,7 +80,7 @@ def helper(o: model.Option) -> str:
 
 def default(o: model.Option) -> object:
     """Return the default of an option. A text the contract has no value for, or the client fills in, is null."""
-    return None if helper(o) == "optionalText" else o.default
+    return None if helper(o) in ("optionalText", "uf") else o.default
 
 
 def lit(v: object) -> str:
@@ -115,24 +125,33 @@ def option(p: Package, fn: str, o: model.Option) -> str:
     return f"{o.name}: {case} ?? throw {bad}"
 
 
+def argument(p: Package, d: model.Domain, f: model.Function, i: int) -> str:
+    """Return argument i by name. A uf that is not text breaks C-NORM-9, or the rule of its domain (DEC-333)."""
+    name, typ = f.params[i]["name"], f.params[i]["type"]
+    record = model.record_name(typ)
+    if record is not None:
+        return f"{name}: self::{names.camel(record)}('{f.id}', '{name}', $args[{i}])"
+    if name == "uf":
+        return f"uf: {shared(p)}::argUf('{f.id}', $args[{i}], '{UF_RULES.get(d.id, 'C-NORM-9')}')"
+    if typ in TEXT_TYPES:
+        return f"{name}: {shared(p)}::argText('{f.id}', '{name}', $args[{i}])"
+    return f"{name}: $args[{i}]"
+
+
 def call(p: Package, d: model.Domain, f: model.Function) -> str:
-    """Return the call of one match arm: positional arguments, then the options by name."""
-    args: list[str] = []
-    for i, param in enumerate(f.params):
-        record = model.record_name(param["type"])
-        if record is not None:
-            args.append(f"self::{names.camel(record)}('{f.id}', '{param['name']}', $args[{i}])")
-        elif param["type"] in TEXT_TYPES:
-            args.append(f"{shared(p)}::argText('{f.id}', '{param['name']}', $args[{i}])")
-        else:
-            args.append(f"$args[{i}]")
-    args += [option(p, f.id, o) for o in f.options]
+    """Return the call of one match arm.
+
+    PHP reads named arguments in the order written: the options, the other arguments, then the value (C-SIG-12).
+    """
+    order = [*range(1, len(f.params)), 0] if f.params else []
+    args = [*(option(p, f.id, o) for o in f.options), *(argument(p, d, f, i) for i in order)]
     return f"{cls(d)}::{f.op}({', '.join(args)})"
 
 
 def helper_lines(p: Package, name: str) -> list[str]:
     """Return one Registry helper: the value when it has the type, its default when absent, else invalid_argument."""
     typ, test, want = HELPERS[name]
+    rule = HELPER_RULE.get(name, "C-OPT-2")
     return [
         "    /** @param array<mixed> $given */",
         f"    public static function {name}(string $fn, array $given, string $name, {typ} $default): {typ}",
@@ -143,30 +162,61 @@ def helper_lines(p: Package, name: str) -> list[str]:
         "            return $value;",
         "        }",
         "",
-        f'        throw \\{p.ns}\\{p.error}::badArgument($fn, $name, "C-OPT-2", "{{$name}} {want}");',
+        f'        throw \\{p.ns}\\{p.error}::badArgument($fn, $name, "{rule}", "{{$name}} {want}");',
         "    }",
         "",
     ]
 
 
-def field_helper(t: str) -> str:
-    """Return the Registry helper that reads a field of a record argument."""
-    return "text" if model.inner(t, "optional") is None else "optionalText"
+def record_rules(record: str) -> tuple[str, str]:
+    """Return the rule of a record argument that is not an object, and the rule of a field of it that is wrong."""
+    named = RECORD_RULES.get(record)
+    return (named, named) if named is not None else ("C-OPT-1", "C-OPT-2")
+
+
+def record_field_readers(p: Package) -> list[str]:
+    """Return the readers of a record's text fields: a field that is not text, or null when required, is refused."""
+    error = f"\\{p.ns}\\{p.error}::badArgument"
+    return [
+        "    /** @param array<mixed> $given */",
+        "    public static function requiredField(string $fn, array $given, string $name, string $rule): string",
+        "    {",
+        "        $value = $given[$name] ?? null;",
+        "",
+        "        if (is_string($value)) {",
+        "            return $value;",
+        "        }",
+        "",
+        f'        throw {error}($fn, $name, $rule, "bad {{$name}}");',
+        "    }",
+        "",
+        "    /** @param array<mixed> $given */",
+        "    public static function optionalField(string $fn, array $given, string $name, string $rule): ?string",
+        "    {",
+        "        $value = $given[$name] ?? null;",
+        "",
+        "        if ($value === null || is_string($value)) {",
+        "            return $value;",
+        "        }",
+        "",
+        f'        throw {error}($fn, $name, $rule, "bad {{$name}}");',
+        "    }",
+        "",
+    ]
 
 
 def record_lines(p: Package, d: model.Domain, record: str) -> list[str]:
     """Return the Registry function that builds a record argument from its JSON object, refusing an undeclared key."""
+    whole, field = record_rules(record)
     rows: list[str] = []
     for name, t in d.types[record].items():
-        kind = field_helper(t)
-        rows.append(
-            f"            {name}: {shared(p)}::{kind}($fn, $given, '{name}', {'null' if kind != 'text' else lit('')}),"
-        )
+        reader = "optionalField" if model.inner(t, "optional") is not None else "requiredField"
+        rows.append(f"            {name}: {shared(p)}::{reader}($fn, $given, '{name}', '{field}'),")
     return [
         f"    private static function {names.camel(record)}(string $fn, string $arg, mixed $json): \\{p.ns}\\{record}",
         "    {",
         "        if (!$json instanceof \\stdClass) {",
-        f'            throw \\{p.ns}\\{p.error}::badArgument($fn, $arg, "C-OPT-1", "{{$arg}} must be an object");',
+        f'            throw \\{p.ns}\\{p.error}::badArgument($fn, $arg, "{whole}", "{{$arg}} must be an object");',
         "        }",
         "        $given = get_object_vars($json);",
         f"        $unknown = array_diff_key($given, array_flip({lit(sorted(d.types[record]))}));",
@@ -183,29 +233,42 @@ def record_lines(p: Package, d: model.Domain, record: str) -> list[str]:
     ]
 
 
-# The Registry helper that types a text argument as a string (C-NORM-1): another type is a TypeError.
-ARG_TEXT = [
-    "    /** A text argument, which the function takes as a string (C-NORM-1). Another type is a TypeError. */",
-    "    public static function argText(string $fn, string $name, mixed $value): string",
-    "    {",
-    "        if (\\is_string($value)) {",
-    "            return $value;",
-    "        }",
-    "",
-    '        throw new \\TypeError("{$fn}: {$name} must be a string");',
-    "    }",
-    "",
-]
+def arg_readers(p: Package) -> list[str]:
+    """Return the argument readers: a text argument (C-NORM-1, another type a TypeError) and a uf (C-NORM-9)."""
+    return [
+        "    /** A text argument, which the function takes as a string (C-NORM-1). Another type is a TypeError. */",
+        "    public static function argText(string $fn, string $name, mixed $value): string",
+        "    {",
+        "        if (\\is_string($value)) {",
+        "            return $value;",
+        "        }",
+        "",
+        '        throw new \\TypeError("{$fn}: {$name} must be a string");',
+        "    }",
+        "",
+        "    /** A uf argument, which is text or invalid_argument naming uf and the rule (C-NORM-9). */",
+        "    public static function argUf(string $fn, mixed $value, string $rule): string",
+        "    {",
+        "        if (\\is_string($value)) {",
+        "            return $value;",
+        "        }",
+        "",
+        f'        throw \\{p.ns}\\{p.error}::badArgument($fn, "uf", $rule, "uf must be a string");',
+        "    }",
+        "",
+    ]
 
 
 def readers(p: Package, domains: list[model.Domain]) -> str:
     """Return Readers.php: the readers the package's domains use, so a new domain touches it only for a new kind."""
     used = {helper(o) for d in domains for f in d.functions for o in f.options}
     text = any(x["type"] in TEXT_TYPES for d in domains for f in d.functions for x in f.params)
-    for d in domains:
-        for record in model.records_in(d, [x["type"] for f in d.functions for x in f.params]):
-            used |= {field_helper(t) for t in d.types[record].values()}
-    body = [*(ARG_TEXT if text else []), *(line for name in HELPERS if name in used for line in helper_lines(p, name))]
+    records = any(model.records_in(d, [x["type"] for f in d.functions for x in f.params]) for d in domains)
+    body = [
+        *(arg_readers(p) if text else []),
+        *(line for name in HELPERS if name in used for line in helper_lines(p, name)),
+        *(record_field_readers(p) if records else []),
+    ]
     return file(p, ["final class Readers", "{", *body])
 
 

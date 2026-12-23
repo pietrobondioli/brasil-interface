@@ -14,7 +14,7 @@ final class RenavamRegistry
     public static function calls(): array
     {
         return [
-            'renavam.isValid' => static fn(array $args, array $options): mixed => Renavam::isValid(\BrasilInterface\Generated\Readers::argText('renavam.isValid', 'value', $args[0])),
+            'renavam.isValid' => static fn(array $args, array $options): mixed => Renavam::isValid(value: \BrasilInterface\Generated\Readers::argText('renavam.isValid', 'value', $args[0])),
             'renavam.generate' => static fn(array $args, array $options): mixed => Renavam::generate(),
         ];
     }

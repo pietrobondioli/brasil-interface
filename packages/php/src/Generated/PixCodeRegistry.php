@@ -14,9 +14,9 @@ final class PixCodeRegistry
     public static function calls(): array
     {
         return [
-            'pixCode.isValid' => static fn(array $args, array $options): mixed => PixCode::isValid(\BrasilInterface\Generated\Readers::argText('pixCode.isValid', 'value', $args[0])),
-            'pixCode.getInfo' => static fn(array $args, array $options): mixed => PixCode::getInfo(\BrasilInterface\Generated\Readers::argText('pixCode.getInfo', 'value', $args[0])),
-            'pixCode.build' => static fn(array $args, array $options): mixed => PixCode::build(self::pixCodeInput('pixCode.build', 'fields', $args[0])),
+            'pixCode.isValid' => static fn(array $args, array $options): mixed => PixCode::isValid(value: \BrasilInterface\Generated\Readers::argText('pixCode.isValid', 'value', $args[0])),
+            'pixCode.getInfo' => static fn(array $args, array $options): mixed => PixCode::getInfo(value: \BrasilInterface\Generated\Readers::argText('pixCode.getInfo', 'value', $args[0])),
+            'pixCode.build' => static fn(array $args, array $options): mixed => PixCode::build(fields: self::pixCodeInput('pixCode.build', 'fields', $args[0])),
         ];
     }
 
@@ -33,7 +33,7 @@ final class PixCodeRegistry
     private static function pixCodeInput(string $fn, string $arg, mixed $json): \BrasilInterface\PixCodeInput
     {
         if (!$json instanceof \stdClass) {
-            throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $arg, "C-OPT-1", "{$arg} must be an object");
+            throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $arg, "pixCode.R34", "{$arg} must be an object");
         }
         $given = get_object_vars($json);
         $unknown = array_diff_key($given, array_flip(['amount', 'description', 'merchantCity', 'merchantName', 'pixKey', 'txid']));
@@ -43,12 +43,12 @@ final class PixCodeRegistry
         }
 
         return new \BrasilInterface\PixCodeInput(
-            pixKey: \BrasilInterface\Generated\Readers::text($fn, $given, 'pixKey', ''),
-            merchantName: \BrasilInterface\Generated\Readers::text($fn, $given, 'merchantName', ''),
-            merchantCity: \BrasilInterface\Generated\Readers::text($fn, $given, 'merchantCity', ''),
-            amount: \BrasilInterface\Generated\Readers::optionalText($fn, $given, 'amount', null),
-            txid: \BrasilInterface\Generated\Readers::optionalText($fn, $given, 'txid', null),
-            description: \BrasilInterface\Generated\Readers::optionalText($fn, $given, 'description', null),
+            pixKey: \BrasilInterface\Generated\Readers::requiredField($fn, $given, 'pixKey', 'pixCode.R34'),
+            merchantName: \BrasilInterface\Generated\Readers::requiredField($fn, $given, 'merchantName', 'pixCode.R34'),
+            merchantCity: \BrasilInterface\Generated\Readers::requiredField($fn, $given, 'merchantCity', 'pixCode.R34'),
+            amount: \BrasilInterface\Generated\Readers::optionalField($fn, $given, 'amount', 'pixCode.R34'),
+            txid: \BrasilInterface\Generated\Readers::optionalField($fn, $given, 'txid', 'pixCode.R34'),
+            description: \BrasilInterface\Generated\Readers::optionalField($fn, $given, 'description', 'pixCode.R34'),
         );
     }
 }

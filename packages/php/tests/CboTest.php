@@ -45,23 +45,23 @@ final class CboTest extends TestCase
         $this->expectInvalidInput('cbo.parse', 'cbo.R2', fn() => Cbo::parse($value));
     }
 
-    /** @return iterable<string, array{string}> */
+    /** @return iterable<string, array{string, string}> */
     public static function wrongShapes(): iterable
     {
-        yield 'five digits' => ['01010'];
-        yield 'seven digits' => ['0101050'];
-        yield 'a short hyphenated form' => ['0101-5'];
-        yield 'a letter O' => ['0101O5'];
-        yield 'fullwidth digits' => ['０１０１０５'];
-        yield 'an accent' => ['010105é'];
-        yield 'empty' => [''];
-        yield 'blank' => ['   '];
+        yield 'five digits' => ['01010', 'cbo.R1'];
+        yield 'seven digits' => ['0101050', 'cbo.R1'];
+        yield 'a short hyphenated form' => ['0101-5', 'cbo.R1'];
+        yield 'a letter O' => ['0101O5', 'cbo.R1'];
+        yield 'fullwidth digits' => ['０１０１０５', 'cbo.R2'];
+        yield 'an accent' => ['010105é', 'cbo.R2'];
+        yield 'empty' => ['', 'cbo.R1'];
+        yield 'blank' => ['   ', 'cbo.R1'];
     }
 
     #[DataProvider('wrongShapes')]
-    public function testAWrongLengthOrNonDigitIsR1(string $value): void
+    public function testAWrongLengthOrNonDigitNamesItsRule(string $value, string $rule): void
     {
-        $this->expectInvalidInput('cbo.format', 'cbo.R1', fn() => Cbo::format($value));
+        $this->expectInvalidInput('cbo.format', $rule, fn() => Cbo::format($value));
     }
 
     public function testTheCapComesBeforeTheSymbolCheckAndCountsCodePointsBeforeTheTrim(): void

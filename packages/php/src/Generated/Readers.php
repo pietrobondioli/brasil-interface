@@ -18,6 +18,16 @@ final class Readers
         throw new \TypeError("{$fn}: {$name} must be a string");
     }
 
+    /** A uf argument, which is text or invalid_argument naming uf and the rule (C-NORM-9). */
+    public static function argUf(string $fn, mixed $value, string $rule): string
+    {
+        if (\is_string($value)) {
+            return $value;
+        }
+
+        throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, "uf", $rule, "uf must be a string");
+    }
+
     /** @param array<mixed> $given */
     public static function flag(string $fn, array $given, string $name, bool $default): bool
     {
@@ -52,5 +62,41 @@ final class Readers
         }
 
         throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $name, "C-OPT-2", "{$name} must be a string");
+    }
+
+    /** @param array<mixed> $given */
+    public static function uf(string $fn, array $given, string $name, ?string $default): ?string
+    {
+        $value = array_key_exists($name, $given) ? $given[$name] : $default;
+
+        if ($value === null || is_string($value)) {
+            return $value;
+        }
+
+        throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $name, "C-NORM-9", "{$name} must be a string");
+    }
+
+    /** @param array<mixed> $given */
+    public static function requiredField(string $fn, array $given, string $name, string $rule): string
+    {
+        $value = $given[$name] ?? null;
+
+        if (is_string($value)) {
+            return $value;
+        }
+
+        throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $name, $rule, "bad {$name}");
+    }
+
+    /** @param array<mixed> $given */
+    public static function optionalField(string $fn, array $given, string $name, string $rule): ?string
+    {
+        $value = $given[$name] ?? null;
+
+        if ($value === null || is_string($value)) {
+            return $value;
+        }
+
+        throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $name, $rule, "bad {$name}");
     }
 }

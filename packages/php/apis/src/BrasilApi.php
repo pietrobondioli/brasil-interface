@@ -231,7 +231,7 @@ final class BrasilApi
     private static function keyOf(string $fn, string $field, string $rule, string $value, string $form, ?string $strip = null): string
     {
         if (!Text::withinCap($value)) {
-            throw BrasilInterfaceApiException::badArgument($fn, $field, 'C-NORM-8', "{$field} is over 256 code points");
+            throw BrasilInterfaceApiException::badArgument($fn, $field, $rule, "{$field} is over 256 code points");
         }
         if (!Text::wellFormed($value)) {
             throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: {$field} is not valid text", rule: 'C-NORM-1', field: $field);
@@ -249,7 +249,7 @@ final class BrasilApi
     private static function domainOf(string $fn, string $value): string
     {
         if (!Text::withinCap($value)) {
-            throw BrasilInterfaceApiException::badArgument($fn, 'domain', 'C-NORM-8', 'domain is over 256 code points');
+            throw BrasilInterfaceApiException::badArgument($fn, 'domain', 'brasilApi.R16', 'domain is over 256 code points');
         }
         if (!Text::wellFormed($value)) {
             throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: domain is not valid text", rule: 'C-NORM-1', field: 'domain');

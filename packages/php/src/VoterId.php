@@ -7,6 +7,7 @@ namespace BrasilInterface;
 use BrasilInterface\Generated\VoterIdData;
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Steps;
 use BrasilInterface\Internal\Random;
 
 /**
@@ -28,7 +29,7 @@ final class VoterId
     {
         $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN);
 
-        return $s !== null && self::ufOk($s) && self::checkDigitsOk($s, $mode);
+        return $s !== null && self::ufOk($s) && self::digitRule($s, $mode) === null;
     }
 
     /**
@@ -38,7 +39,7 @@ final class VoterId
      */
     public static function parse(string $value): string
     {
-        return Normalise::canonicalOrThrow('voterId.parse', $value, self::SEPARATORS, self::PATTERN, 'voterId.R1');
+        return Normalise::canonicalOrThrow('voterId.parse', $value, self::SEPARATORS, self::PATTERN, 'voterId.R1', steps: new Steps('voterId.R2', 'voterId.R2', 'voterId.R1'));
     }
 
     /**
@@ -62,7 +63,7 @@ final class VoterId
      */
     public static function getInfo(string $value): VoterIdInfo
     {
-        $s = Normalise::canonicalOrThrow('voterId.getInfo', $value, self::SEPARATORS, self::PATTERN, 'voterId.R1');
+        $s = Normalise::canonicalOrThrow('voterId.getInfo', $value, self::SEPARATORS, self::PATTERN, 'voterId.R1', steps: new Steps('voterId.R2', 'voterId.R2', 'voterId.R1'));
         $uf = VoterIdData::UF_CODES[self::ufCode($s)] ?? null;
         if ($uf === null) {
             throw new BrasilInterfaceException(
@@ -72,12 +73,13 @@ final class VoterId
                 rule: 'voterId.R4',
             );
         }
-        if (!self::checkDigitsOk($s, Mode::Permissive)) {
+        $rule = self::digitRule($s, Mode::Permissive);
+        if ($rule !== null) {
             throw new BrasilInterfaceException(
                 ErrorKind::InvalidCheckDigit,
                 'voterId.getInfo',
                 'voterId.getInfo: check digits do not match',
-                rule: 'voterId.R8',
+                rule: $rule,
             );
         }
 
@@ -115,15 +117,21 @@ final class VoterId
         return [$r, $r];
     }
 
-    /** DV1 (position 11) and DV2 (position 12) match in `mode` (voterId.R5, R6). DV2 uses DV1 as written. */
-    private static function checkDigitsOk(string $s, Mode $mode): bool
+    /**
+     * The rule of the first check digit that does not match in `mode`: DV1 (position 11) is voterId.R5, DV2 (position 12)
+     * voterId.R6, else null. DV2 uses DV1 as written.
+     */
+    private static function digitRule(string $s, Mode $mode): ?string
     {
         $uf = self::ufCode($s);
         $dv1 = self::accepted(Digits::weightedSum($s, self::W1), $uf, $mode);
-        $dv2 = self::accepted(Digits::weightedSum(\substr($s, 8), self::W2), $uf, $mode);
         $d1 = Digits::value($s, 10);
+        if ($d1 < $dv1[0] || $d1 > $dv1[1]) {
+            return 'voterId.R5';
+        }
+        $dv2 = self::accepted(Digits::weightedSum(\substr($s, 8), self::W2), $uf, $mode);
         $d2 = Digits::value($s, 11);
 
-        return $dv1[0] <= $d1 && $d1 <= $dv1[1] && $dv2[0] <= $d2 && $d2 <= $dv2[1];
+        return $d2 < $dv2[0] || $d2 > $dv2[1] ? 'voterId.R6' : null;
     }
 }

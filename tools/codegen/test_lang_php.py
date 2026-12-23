@@ -108,20 +108,25 @@ def test_default_is_null_for_optional_text_and_the_contract_value_otherwise() ->
     assert php.default(model.Option("formatted", "bool", default=False)) is False
 
 
-def test_call_passes_the_arguments_then_the_options_by_name() -> None:
+def test_call_reads_the_options_then_the_other_arguments_then_the_value() -> None:
     options = [
         model.Option("formatted", "bool", default=False),
         model.Option("base_url", "string", default=None),
     ]
     fn = make_fn(
-        params=[{"name": "info", "type": "record<Info>"}, {"name": "value", "type": "string"}],
+        params=[
+            {"name": "info", "type": "record<Info>"},
+            {"name": "text", "type": "string"},
+            {"name": "uf", "type": "string"},
+        ],
         options=options,
     )
     assert php.call(CORE, make_domain(), fn) == (
-        r"Demo::check(self::info('demo.check', 'info', $args[0]), \BrasilInterface\Generated\Readers::argText("
-        r"'demo.check', 'value', $args[1]), "
-        r"formatted: \BrasilInterface\Generated\Readers::flag('demo.check', $options, 'formatted', false), "
-        r"base_url: \BrasilInterface\Generated\Readers::optionalText('demo.check', $options, 'base_url', null))"
+        r"Demo::check(formatted: \BrasilInterface\Generated\Readers::flag('demo.check', $options, 'formatted', false), "
+        r"base_url: \BrasilInterface\Generated\Readers::optionalText('demo.check', $options, 'base_url', null), "
+        r"text: \BrasilInterface\Generated\Readers::argText('demo.check', 'text', $args[1]), "
+        r"uf: \BrasilInterface\Generated\Readers::argUf('demo.check', $args[2], 'C-NORM-9'), "
+        r"info: self::info('demo.check', 'info', $args[0]))"
     )
 
 
@@ -151,9 +156,16 @@ def test_helper_lines_uses_the_apis_exception_in_the_apis_package() -> None:
     assert r"\BrasilInterface\Apis\BrasilInterfaceApiException::badArgument($fn, $name, " in text
 
 
-def test_field_helper_reads_an_optional_field_as_optional_text() -> None:
-    assert php.field_helper("string") == "text"
-    assert php.field_helper("optional<string>") == "optionalText"
+def test_record_rules_names_the_spec_rule_of_pix_code_input_and_keeps_the_option_rules_for_the_rest() -> None:
+    assert php.record_rules("PixCodeInput") == ("pixCode.R34", "pixCode.R34")
+    assert php.record_rules("Info") == ("C-OPT-1", "C-OPT-2")
+
+
+def test_record_field_readers_refuse_a_field_that_is_not_text_with_the_rule() -> None:
+    text = "\n".join(php.record_field_readers(CORE))
+    assert "public static function requiredField(string $fn, array $given, string $name, string $rule): string" in text
+    assert "public static function optionalField(string $fn, array $given, string $name, string $rule): ?string" in text
+    assert text.count("throw \\BrasilInterface\\BrasilInterfaceException::badArgument($fn, $name, $rule, ") == 2
 
 
 def test_record_lines_reads_each_field_and_defaults_an_absent_optional_to_null() -> None:
@@ -177,8 +189,8 @@ def test_record_lines_reads_each_field_and_defaults_an_absent_optional_to_null()
         "        }",
         "",
         r"        return new \BrasilInterface\Info(",
-        r"            code: \BrasilInterface\Generated\Readers::text($fn, $given, 'code', ''),",
-        r"            note: \BrasilInterface\Generated\Readers::optionalText($fn, $given, 'note', null),",
+        r"            code: \BrasilInterface\Generated\Readers::requiredField($fn, $given, 'code', 'C-OPT-2'),",
+        r"            note: \BrasilInterface\Generated\Readers::optionalField($fn, $given, 'note', 'C-OPT-2'),",
         "        );",
         "    }",
         "",
@@ -199,8 +211,9 @@ def test_readers_adds_each_option_and_field_kind_in_use() -> None:
         options=[model.Option("formatted", "bool", default=False), model.Option("timeout", "int", default=10)],
     )
     text = php.readers(CORE, [make_domain([fn], types={"Info": INFO})])
-    for name in ("flag", "seconds", "text", "optionalText"):
+    for name in ("flag", "seconds", "requiredField", "optionalField"):
         assert f"    public static function {name}(" in text
+    assert "public static function text(" not in text
     assert "public static function argText(" not in text
 
 

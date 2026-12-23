@@ -14,10 +14,10 @@ final class Cid10Registry
     public static function calls(): array
     {
         return [
-            'cid10.isValid' => static fn(array $args, array $options): mixed => Cid10::isValid(\BrasilInterface\Generated\Readers::argText('cid10.isValid', 'value', $args[0])),
-            'cid10.format' => static fn(array $args, array $options): mixed => Cid10::format(\BrasilInterface\Generated\Readers::argText('cid10.format', 'value', $args[0])),
-            'cid10.parse' => static fn(array $args, array $options): mixed => Cid10::parse(\BrasilInterface\Generated\Readers::argText('cid10.parse', 'value', $args[0])),
-            'cid10.get' => static fn(array $args, array $options): mixed => Cid10::get(\BrasilInterface\Generated\Readers::argText('cid10.get', 'value', $args[0])),
+            'cid10.isValid' => static fn(array $args, array $options): mixed => Cid10::isValid(value: \BrasilInterface\Generated\Readers::argText('cid10.isValid', 'value', $args[0])),
+            'cid10.format' => static fn(array $args, array $options): mixed => Cid10::format(value: \BrasilInterface\Generated\Readers::argText('cid10.format', 'value', $args[0])),
+            'cid10.parse' => static fn(array $args, array $options): mixed => Cid10::parse(value: \BrasilInterface\Generated\Readers::argText('cid10.parse', 'value', $args[0])),
+            'cid10.get' => static fn(array $args, array $options): mixed => Cid10::get(value: \BrasilInterface\Generated\Readers::argText('cid10.get', 'value', $args[0])),
         ];
     }
 

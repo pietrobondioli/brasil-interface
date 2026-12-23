@@ -14,9 +14,9 @@ final class CeiRegistry
     public static function calls(): array
     {
         return [
-            'cei.isValid' => static fn(array $args, array $options): mixed => Cei::isValid(\BrasilInterface\Generated\Readers::argText('cei.isValid', 'value', $args[0])),
-            'cei.format' => static fn(array $args, array $options): mixed => Cei::format(\BrasilInterface\Generated\Readers::argText('cei.format', 'value', $args[0])),
-            'cei.parse' => static fn(array $args, array $options): mixed => Cei::parse(\BrasilInterface\Generated\Readers::argText('cei.parse', 'value', $args[0])),
+            'cei.isValid' => static fn(array $args, array $options): mixed => Cei::isValid(value: \BrasilInterface\Generated\Readers::argText('cei.isValid', 'value', $args[0])),
+            'cei.format' => static fn(array $args, array $options): mixed => Cei::format(value: \BrasilInterface\Generated\Readers::argText('cei.format', 'value', $args[0])),
+            'cei.parse' => static fn(array $args, array $options): mixed => Cei::parse(value: \BrasilInterface\Generated\Readers::argText('cei.parse', 'value', $args[0])),
         ];
     }
 

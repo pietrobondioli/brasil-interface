@@ -14,7 +14,7 @@ final class EmailRegistry
     public static function calls(): array
     {
         return [
-            'email.isValid' => static fn(array $args, array $options): mixed => Email::isValid(\BrasilInterface\Generated\Readers::argText('email.isValid', 'value', $args[0])),
+            'email.isValid' => static fn(array $args, array $options): mixed => Email::isValid(value: \BrasilInterface\Generated\Readers::argText('email.isValid', 'value', $args[0])),
         ];
     }
 

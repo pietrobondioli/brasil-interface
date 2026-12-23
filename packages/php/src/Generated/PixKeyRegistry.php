@@ -14,8 +14,8 @@ final class PixKeyRegistry
     public static function calls(): array
     {
         return [
-            'pixKey.isValid' => static fn(array $args, array $options): mixed => PixKey::isValid(\BrasilInterface\Generated\Readers::argText('pixKey.isValid', 'value', $args[0])),
-            'pixKey.getInfo' => static fn(array $args, array $options): mixed => PixKey::getInfo(\BrasilInterface\Generated\Readers::argText('pixKey.getInfo', 'value', $args[0])),
+            'pixKey.isValid' => static fn(array $args, array $options): mixed => PixKey::isValid(value: \BrasilInterface\Generated\Readers::argText('pixKey.isValid', 'value', $args[0])),
+            'pixKey.getInfo' => static fn(array $args, array $options): mixed => PixKey::getInfo(value: \BrasilInterface\Generated\Readers::argText('pixKey.getInfo', 'value', $args[0])),
         ];
     }
 

@@ -7,6 +7,7 @@ namespace BrasilInterface;
 use BrasilInterface\Generated\CepData;
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Steps;
 
 /**
  * CEP, the Correios postal code (cep.R1 to cep.R7). It has no check digit, so `isValid()` checks the shape only.
@@ -17,8 +18,6 @@ final class Cep
     private const SEPARATORS = ' .-';
     private const PATTERN = '/\A[0-9]{8}\z/';
     private const MASK = 'ddddd-ddd';
-    /** The rule of each failed check (C-ERR-3): a mark is cep.R2, a letter or a digit of another script cep.R3. */
-    private const RULES = ['length' => 'cep.R1', 'mark' => 'cep.R2', 'letter' => 'cep.R3', 'shape' => 'cep.R1'];
 
     /**
      * The canonical CEP: eight digits, no mask (cep.R16).
@@ -85,13 +84,7 @@ final class Cep
     /** The canonical CEP, or invalid_input naming the rule of the first check the value fails. */
     private static function canonical(string $fn, string $value): string
     {
-        return Normalise::canonical($value, self::SEPARATORS, self::PATTERN)
-            ?? throw new BrasilInterfaceException(
-                ErrorKind::InvalidInput,
-                $fn,
-                "{$fn}: value has the wrong shape",
-                rule: self::RULES[Normalise::failedCheck($value, self::SEPARATORS, '0-9', 8)],
-            );
+        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, 'cep.R1', steps: new Steps('cep.R2', 'cep.R3', 'cep.R1'));
     }
 
     /**

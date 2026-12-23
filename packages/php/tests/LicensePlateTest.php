@@ -28,7 +28,7 @@ final class LicensePlateTest extends TestCase
     {
         $this->assertRaisesWithRule(static fn() => LicensePlate::format('ABC123'), 'licensePlate.format', 'licensePlate.R1');
         $this->assertRaisesWithRule(static fn() => LicensePlate::format('ABC/1234'), 'licensePlate.format', 'licensePlate.R2');
-        $this->assertRaisesWithRule(static fn() => LicensePlate::format('ABC1Ç23'), 'licensePlate.format', 'licensePlate.R3');
+        $this->assertRaisesWithRule(static fn() => LicensePlate::format('ABC1Ç23'), 'licensePlate.format', 'licensePlate.R2');
         $this->assertRaisesWithRule(static fn() => LicensePlate::format('ABC1DE3'), 'licensePlate.format', 'licensePlate.R4');
     }
 
@@ -91,7 +91,7 @@ final class LicensePlateTest extends TestCase
     {
         $this->assertRaisesWithRule(static fn() => LicensePlate::parse('ABC/1234'), 'licensePlate.parse', 'licensePlate.R2');
         $this->assertRaisesWithRule(static fn() => LicensePlate::parse('ABÇ!D23'), 'licensePlate.parse', 'licensePlate.R2');
-        $this->assertRaisesWithRule(static fn() => LicensePlate::parse('ABC1Ç23'), 'licensePlate.parse', 'licensePlate.R3');
+        $this->assertRaisesWithRule(static fn() => LicensePlate::parse('ABC1Ç23'), 'licensePlate.parse', 'licensePlate.R2');
         $this->assertRaisesWithRule(static fn() => LicensePlate::parse('ABC123'), 'licensePlate.parse', 'licensePlate.R1');
         $this->assertRaisesWithRule(static fn() => LicensePlate::parse('ABC1DE3'), 'licensePlate.parse', 'licensePlate.R4');
     }
