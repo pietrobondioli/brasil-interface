@@ -10,11 +10,8 @@ export interface IsHolidayOptions {
   uf?: string;
 }
 
-/** Options of the business-day functions: a UF code, as {@link IsHolidayOptions}. */
-export interface BusinessDayOptions {
-  /** A UF code, e.g. `"SP"`. Adds that UF's holidays to the national ones. Omit for national holidays only. */
-  uf?: string;
-}
+/** Options of the business-day functions: the same as {@link IsHolidayOptions}. */
+export type BusinessDayOptions = IsHolidayOptions;
 
 export type IsBusinessDayOptions = BusinessDayOptions;
 export type AddBusinessDaysOptions = BusinessDayOptions;

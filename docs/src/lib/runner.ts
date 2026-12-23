@@ -37,6 +37,8 @@ export interface RunInput {
   uf: string;
   asOf: string;
   year: string;
+  n: string;
+  endDate: string;
   obfuscate: boolean;
   formatted: boolean;
   mode: 'permissive' | 'strict';
@@ -100,6 +102,11 @@ for (const id of Object.keys(AREA_RUNNERS)) {
   OFFLINE_DOMAINS.add(id.slice(0, id.indexOf('.')));
 }
 
+
+// An empty count is not a number, so the core reports it as invalid_argument instead of as 0.
+function dayCount(text: string): number {
+  return text.trim() === '' ? Number.NaN : Number(text);
+}
 
 async function runCore(domain: string, op: string, i: RunInput): Promise<unknown> {
   const key = `${domain}.${op}`;
@@ -192,6 +199,16 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
     }
     case 'date.isBusinessDay':
       return date.isBusinessDay(i.value, i.uf.trim() ? { uf: i.uf.trim().toUpperCase() } : undefined);
+    case 'date.addBusinessDays':
+      return date.addBusinessDays(i.value, dayCount(i.n), i.uf.trim() ? { uf: i.uf.trim().toUpperCase() } : undefined);
+    case 'date.subBusinessDays':
+      return date.subBusinessDays(i.value, dayCount(i.n), i.uf.trim() ? { uf: i.uf.trim().toUpperCase() } : undefined);
+    case 'date.differenceInBusinessDays':
+      return date.differenceInBusinessDays(
+        i.value,
+        i.endDate,
+        i.uf.trim() ? { uf: i.uf.trim().toUpperCase() } : undefined,
+      );
     case 'pixCode.isValid':
       return pixCode.isValid(i.value);
     case 'pixCode.getInfo':

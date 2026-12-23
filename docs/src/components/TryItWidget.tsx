@@ -35,6 +35,8 @@ export default function TryItWidget({ locale, domain, op, kind, embedded = true 
     isGenerate && (domain === 'cpf' || domain === 'cnpj' || domain === 'pis' || domain === 'cep' || domain === 'licensePlate' || domain === 'rg');
   const acceptsMode = (domain === 'voterId' || domain === 'ie') && op === 'isValid';
   const acceptsFourteen = domain === 'currency' && op === 'convertToWords';
+  const isAddOrSub = domain === 'date' && (op === 'addBusinessDays' || op === 'subBusinessDays');
+  const isDifference = domain === 'date' && op === 'differenceInBusinessDays';
 
   async function run(next: RunInput) {
     setLoading(domain === 'municipality');
@@ -115,6 +117,31 @@ export default function TryItWidget({ locale, domain, op, kind, embedded = true 
               class="bi-try-input mono"
               value={input.year}
               onInput={(e) => update({ year: (e.currentTarget as HTMLInputElement).value })}
+            />
+          </label>
+        )}
+
+        {isAddOrSub && (
+          <label class="bi-try-field bi-try-field--short">
+            <span>{t.nLabel}</span>
+            <input
+              type="number"
+              min="0"
+              class="bi-try-input mono"
+              value={input.n}
+              onInput={(e) => update({ n: (e.currentTarget as HTMLInputElement).value })}
+            />
+          </label>
+        )}
+
+        {isDifference && (
+          <label class="bi-try-field">
+            <span>{t.endDateLabel}</span>
+            <input
+              type="text"
+              class="bi-try-input mono"
+              value={input.endDate}
+              onInput={(e) => update({ endDate: (e.currentTarget as HTMLInputElement).value })}
             />
           </label>
         )}
