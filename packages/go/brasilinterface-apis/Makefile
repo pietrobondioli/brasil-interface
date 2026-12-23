@@ -29,7 +29,7 @@ test: ## Native unit tests with the race detector; fails below 100% statement co
 
 mutation: ## gremlins mutation score, run once: writes mutation.json as {killed, total}; exits 0 when mutants survive
 	mkdir -p coverage
-	go tool -modfile=../brasilinterface/gremlins.mod gremlins unleash --silent --cross-package -o coverage/gremlins.json $(if $(DIFF_BASE),--diff "$(DIFF_BASE)" || [ $$? = 20 ])
+	go tool -modfile=../brasilinterface/gremlins.mod gremlins unleash --silent --cross-package --test-memory-limit 2G -o coverage/gremlins.json $(if $(DIFF_BASE),--diff "$(DIFF_BASE)" || [ $$? = 20 ])
 	[ -n "$(DIFF_BASE)" ] || jq '{killed: (.mutants_killed + .mutants_timed_out + .mutants_run_timed_out), total: (.mutants_total - .mutants_not_viable)}' coverage/gremlins.json > mutation.json
 	@[ -n "$(DIFF_BASE)" ] || cat mutation.json
 
