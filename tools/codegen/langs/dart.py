@@ -150,7 +150,9 @@ def argument_lines(fn: str, p: model.Param, i: int) -> list[str]:
         return [f"final arg{i} = _{names.camel(record)}(a[{i}]! as Map<String, Object?>, '{fn}');"]
     if SCALARS[p["type"]] == "String":
         rule = [f"rule: '{NOT_TEXT_RULE[fn]}'"] if fn in NOT_TEXT_RULE else []
-        return fit(f"final arg{i} = readText(", ["a", str(i), f"'{fn}'", f"'{p['name']}'", *rule], ");", WIDTH - ENTRY_INDENT)
+        return fit(
+            f"final arg{i} = readText(", ["a", str(i), f"'{fn}'", f"'{p['name']}'", *rule], ");", WIDTH - ENTRY_INDENT
+        )
     return [f"final arg{i} = a[{i}]! as {SCALARS[p['type']]};"]
 
 
