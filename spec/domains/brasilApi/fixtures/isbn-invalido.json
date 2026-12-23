@@ -1,0 +1,19 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://brasilapi.com.br/api/isbn/v1/9780306406157"
+    },
+    "response": {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "message": "ISBN inválido",
+        "type": "bad_request",
+        "name": "BadRequestError"
+      }
+    }
+  }
+]

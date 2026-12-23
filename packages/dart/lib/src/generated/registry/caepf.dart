@@ -12,15 +12,15 @@ const Map<String, List<String>> caepfDeclared = {
 /// The entries of caepf, by function id.
 final Map<String, Entry> caepfEntries = {
   'caepf.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'caepf.isValid', 'value');
     return caepf.isValid(arg0);
   },
   'caepf.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'caepf.format', 'value');
     return caepf.format(arg0);
   },
   'caepf.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'caepf.parse', 'value');
     return caepf.parse(arg0);
   },
 };

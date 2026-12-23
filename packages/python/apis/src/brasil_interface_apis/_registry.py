@@ -6,7 +6,12 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, Final
 
-from brasil_interface_apis import _registry_bcb_sgs, _registry_ibge
+from brasil_interface_apis import (
+    _registry_bcb_sgs,
+    _registry_brasil_api,
+    _registry_cep,
+    _registry_ibge,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -19,5 +24,7 @@ class Entry:
 
 REGISTRY: Final[Mapping[str, Entry]] = {
     **{k: Entry(*v) for k, v in _registry_bcb_sgs.ENTRIES.items()},
+    **{k: Entry(*v) for k, v in _registry_brasil_api.ENTRIES.items()},
+    **{k: Entry(*v) for k, v in _registry_cep.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_ibge.ENTRIES.items()},
 }

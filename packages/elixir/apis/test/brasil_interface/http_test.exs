@@ -6,6 +6,18 @@ defmodule BrasilInterface.Apis.HttpTest do
 
   @default "https://api.example.test/"
 
+  test "numbers_as_text keeps each number as its text, and leaves a string alone" do
+    assert Http.json(~s({"v": 0.0000001, "w": "1e-3"}), true) == %{
+             "v" => %{"\u0001" => "0.0000001"},
+             "w" => "1e-3"
+           }
+  end
+
+  test "an unclosed string is copied whole, in linear time" do
+    unclosed = "\"" <> String.duplicate("\\\"", 100_000)
+    assert Http.numbers_as_text(unclosed) == unclosed
+  end
+
   test "Retry-After as seconds" do
     assert Http.retry_after("120") == 120
     assert Http.retry_after("0") == 0
@@ -188,5 +200,45 @@ defmodule BrasilInterface.Apis.HttpTest do
     assert_in_delta second - first - 1000, 300, 250
     assert_in_delta third - second - 2000, 300, 250
     Process.exit(server, :kill)
+  end
+
+  test "a 503 with Retry-After is retried by the client alone: the first try and two retries (C-NET-3)" do
+    parent = self()
+    server = spawn(fn -> unavailable_server(parent) end)
+    assert_receive {:port, port}, 5_000
+    {:ok, client} = Http.client("ibge.listStates", "http://127.0.0.1:#{port}", timeout: 5_000)
+
+    assert {:error, %Error{kind: :upstream}} = Http.get(client, "/x")
+
+    # httpc would resend at once on its own; the client waits 1 s and then 2 s, and nothing more.
+    assert [first, second, third] = accepted_times()
+    assert_in_delta second - first, 1000, 250
+    assert_in_delta third - second, 2000, 250
+    Process.exit(server, :kill)
+  end
+
+  # A server that answers every connection with 503 and Retry-After: 0, and reports each accept.
+  defp unavailable_server(parent) do
+    {:ok, socket} =
+      :gen_tcp.listen(0, [:binary, active: false, reuseaddr: true, ip: {127, 0, 0, 1}])
+
+    {:ok, port} = :inet.port(socket)
+    send(parent, {:port, port})
+    unavailable_accept(socket, parent)
+  end
+
+  defp unavailable_accept(socket, parent) do
+    {:ok, conn} = :gen_tcp.accept(socket)
+    send(parent, {:accepted, System.monotonic_time(:millisecond)})
+    {:ok, _request} = :gen_tcp.recv(conn, 0)
+
+    :ok =
+      :gen_tcp.send(
+        conn,
+        "HTTP/1.1 503 Service Unavailable\r\nRetry-After: 0\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+      )
+
+    :ok = :gen_tcp.close(conn)
+    unavailable_accept(socket, parent)
   end
 end

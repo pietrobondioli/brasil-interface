@@ -11,11 +11,11 @@ const Map<String, List<String>> cestDeclared = {
 /// The entries of cest, by function id.
 final Map<String, Entry> cestEntries = {
   'cest.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'cest.format', 'value');
     return cest.format(arg0);
   },
   'cest.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'cest.parse', 'value');
     return cest.parse(arg0);
   },
 };

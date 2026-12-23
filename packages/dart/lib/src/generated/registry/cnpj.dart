@@ -13,15 +13,15 @@ const Map<String, List<String>> cnpjDeclared = {
 /// The entries of cnpj, by function id.
 final Map<String, Entry> cnpjEntries = {
   'cnpj.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'cnpj.isValid', 'value');
     return cnpj.isValid(arg0);
   },
   'cnpj.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'cnpj.format', 'value');
     return cnpj.format(arg0);
   },
   'cnpj.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'cnpj.parse', 'value');
     return cnpj.parse(arg0);
   },
   'cnpj.generate': (a, o) {

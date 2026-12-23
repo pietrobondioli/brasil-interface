@@ -14,6 +14,8 @@ final class Pins
     {
         return [
             ...BcbSgsPins::check(),
+            ...BrasilApiPins::check(),
+            ...CepPins::check(),
             ...IbgePins::check(),
         ];
     }

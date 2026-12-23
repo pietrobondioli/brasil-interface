@@ -8,7 +8,7 @@ const Map<String, List<String>> emailDeclared = {'email.isValid': []};
 /// The entries of email, by function id.
 final Map<String, Entry> emailEntries = {
   'email.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'email.isValid', 'value');
     return email.isValid(arg0);
   },
 };

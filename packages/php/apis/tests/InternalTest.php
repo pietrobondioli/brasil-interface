@@ -30,6 +30,14 @@ final class InternalTest extends TestCase
         $this->expectInvalid(fn() => Text::codeOf('x.y', '355030'));
     }
 
+    public function testTheCapCountsEachInvalidByteAsOneCodePoint(): void
+    {
+        self::assertTrue(Text::withinCap(str_repeat("\xFF", 256)));
+        self::assertFalse(Text::withinCap(str_repeat("\xFF", 257)));
+        self::assertTrue(Text::withinCap(str_repeat("\u{1F600}", 256)));
+        self::assertFalse(Text::withinCap(str_repeat("\u{1F600}", 257)));
+    }
+
     public function testIsoDatesAreRealDaysInRange(): void
     {
         self::assertNull(Isodate::parseDay(42));

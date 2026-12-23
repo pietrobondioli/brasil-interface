@@ -25,15 +25,15 @@ Map<String, Object?> _jsonBoletoInfo(boleto.BoletoInfo r) => {
 /// The entries of boleto, by function id.
 final Map<String, Entry> boletoEntries = {
   'boleto.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'boleto.isValid', 'value');
     return boleto.isValid(arg0);
   },
   'boleto.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'boleto.parse', 'value');
     return boleto.parse(arg0);
   },
   'boleto.getInfo': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'boleto.getInfo', 'value');
     final asOf = o.read<String?>('asOf', null);
     final result = boleto.getInfo(arg0, asOf: asOf);
     return _jsonBoletoInfo(result);

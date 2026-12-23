@@ -10,6 +10,8 @@ defmodule BrasilInterface.Apis.Registry do
   # Domain id to the module below that holds its calls.
   @names %{
     "bcbSgs" => "BcbSgs",
+    "brasilApi" => "BrasilApi",
+    "cep" => "Cep",
     "ibge" => "Ibge"
   }
   @domains Map.new(@names, fn {id, name} -> {id, Module.concat(__MODULE__, name)} end)

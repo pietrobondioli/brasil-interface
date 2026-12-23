@@ -3,14 +3,10 @@
 use serde::{Deserialize, Deserializer};
 
 use crate::http::Client;
+use crate::text::uf_of;
 use crate::{ApiError, ApiErrorKind, ClientOptions};
 
 const BASE_URL: &str = "https://servicodados.ibge.gov.br";
-
-const UFS: [&str; 27] = [
-    "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR",
-    "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO",
-];
 
 /// One of the five regions.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
@@ -144,23 +140,6 @@ impl From<RawCnae> for CnaeSubclass {
     }
 }
 
-/// The canonical UF (`ibge.R1`, C-NORM-9). `str::trim` strips exactly the C-NORM-2 spaces.
-fn uf_of(function: &'static str, value: &str) -> Result<&'static str, ApiError> {
-    let known = UFS
-        .into_iter()
-        .find(|uf| uf.eq_ignore_ascii_case(value.trim()));
-    known.ok_or_else(|| {
-        let message = "uf is not one of the 27 codes";
-        ApiError::refused(
-            ApiErrorKind::InvalidArgument,
-            function,
-            "uf",
-            "C-NORM-9",
-            message,
-        )
-    })
-}
-
 /// A code of 7 ASCII digits (`ibge.R2`).
 fn code_of<'a>(function: &'static str, value: &'a str) -> Result<&'a str, ApiError> {
     let code = value.trim();
@@ -193,7 +172,7 @@ pub fn list_states() -> Result<Vec<State>, ApiError> {
 /// As [`list_states`], and `InvalidArgument` for a timeout of 0.
 pub fn list_states_with(options: ClientOptions) -> Result<Vec<State>, ApiError> {
     let client = Client::new("ibge.listStates", BASE_URL, options)?;
-    let body = client.get_body("/api/v1/localidades/estados")?;
+    let body = client.get_body("/api/v1/localidades/estados", None)?;
     let mut states: Vec<State> = client.read(&body)?;
     states.sort_by(|a, b| a.uf.cmp(&b.uf));
     Ok(states)
@@ -215,7 +194,7 @@ pub fn list_regions() -> Result<Vec<Region>, ApiError> {
 /// As [`list_regions`], and `InvalidArgument` for a timeout of 0.
 pub fn list_regions_with(options: ClientOptions) -> Result<Vec<Region>, ApiError> {
     let client = Client::new("ibge.listRegions", BASE_URL, options)?;
-    let body = client.get_body("/api/v1/localidades/regioes")?;
+    let body = client.get_body("/api/v1/localidades/regioes", None)?;
     let mut regions: Vec<Region> = client.read(&body)?;
     regions.sort_by(|a, b| a.code.cmp(&b.code));
     Ok(regions)
@@ -242,7 +221,10 @@ pub fn list_municipalities_with(
     const FUNCTION: &str = "ibge.listMunicipalities";
     let client = Client::new(FUNCTION, BASE_URL, options)?;
     let uf = uf_of(FUNCTION, uf)?;
-    let body = client.get_body(&format!("/api/v1/localidades/estados/{uf}/municipios"))?;
+    let body = client.get_body(
+        &format!("/api/v1/localidades/estados/{uf}/municipios"),
+        None,
+    )?;
     let raw: Vec<RawMunicipality> = client.read(&body)?;
     let mut municipalities: Vec<Municipality> = raw.into_iter().map(Into::into).collect();
     municipalities.sort_by(|a, b| a.ibge_code.cmp(&b.ibge_code));
@@ -255,7 +237,7 @@ fn one<Raw: serde::de::DeserializeOwned, T: From<Raw>>(
     client: &Client,
     path: &str,
 ) -> Result<Option<T>, ApiError> {
-    let body = client.get_body(path)?;
+    let body = client.get_body(path, None)?;
     if body.trim() == "[]" {
         return Ok(None);
     }

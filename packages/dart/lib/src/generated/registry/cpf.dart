@@ -19,16 +19,16 @@ Map<String, Object?> _jsonCpfInfo(cpf.CpfInfo r) => {
 /// The entries of cpf, by function id.
 final Map<String, Entry> cpfEntries = {
   'cpf.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'cpf.isValid', 'value');
     return cpf.isValid(arg0);
   },
   'cpf.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'cpf.format', 'value');
     final obfuscate = o.read('obfuscate', false);
     return cpf.format(arg0, obfuscate: obfuscate);
   },
   'cpf.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'cpf.parse', 'value');
     return cpf.parse(arg0);
   },
   'cpf.generate': (a, o) {
@@ -36,7 +36,7 @@ final Map<String, Entry> cpfEntries = {
     return cpf.generate(formatted: formatted);
   },
   'cpf.getInfo': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'cpf.getInfo', 'value');
     final result = cpf.getInfo(arg0);
     return _jsonCpfInfo(result);
   },

@@ -26,7 +26,7 @@ Network clients go in each package's `apis/` instead, and the case file says `"p
 
 ## 2. Add one line to each list
 
-Add your line anywhere in the list; `python3 -I scripts/split_areas.py` sorts them.
+Add your line anywhere in the TypeScript, Ruby and Python lists; `python3 -I scripts/split_areas.py` sorts them. It does not touch the Rust list: put that line in sorted order by hand (`cargo fmt` checks it).
 
 - `packages/ts/src/index.ts`: `export * as <d> from "./domains/<d>.js";`
 - `packages/rust/core/src/lib.rs`: `pub mod <snake>;`

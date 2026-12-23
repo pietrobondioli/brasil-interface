@@ -88,6 +88,16 @@ def test_options_type_is_nested_for_core_and_shared_for_a_client() -> None:
     assert csharp.options_type(APIS, make_domain(), fn) == "ClientOptions"
 
 
+def test_options_type_of_a_client_depends_on_whether_it_has_an_option_of_its_own() -> None:
+    client_only = make_fn(op="getInfo", options=[model.Option(name="baseUrl", type="string", default="")])
+    own = make_fn(
+        op="getInfo",
+        options=[model.Option(name="provider", type="enum<viaCep,brasilApi>", default="viaCep"), *client_only.options],
+    )
+    assert csharp.options_type(APIS, make_domain(), client_only) == "ClientOptions"
+    assert csharp.options_type(APIS, make_domain(), own) == "Demo.GetInfoOptions"
+
+
 def test_option_init_reads_each_option_type_from_the_request() -> None:
     assert csharp.option_init(model.Option(name="obfuscate", type="bool", default=False)) == (
         'Obfuscate = Args.Flag(r, "obfuscate", false)'
@@ -129,6 +139,16 @@ def test_call_of_a_client_takes_client_options_and_no_await() -> None:
         'Demo.CheckAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl") })'
     )
     assert csharp.call(APIS, make_domain(), make_fn()) == "Demo.CheckAsync(Args.Str(r, 0))"
+    own = make_fn(
+        options=[
+            model.Option(name="provider", type="enum<viaCep,brasilApi>", default="viaCep"),
+            model.Option(name="baseUrl", type="string", default=""),
+        ],
+    )
+    assert csharp.call(APIS, make_domain(), own) == (
+        "Demo.CheckAsync(Args.Str(r, 0), new Demo.CheckOptions { "
+        'Provider = Args.Choice<Provider>(r, "provider", "viaCep"), BaseUrl = Args.Url(r, "baseUrl") })'
+    )
 
 
 def test_declared_options_lists_each_function_sorted_by_id_with_its_option_names() -> None:
@@ -190,6 +210,14 @@ def test_pins_of_a_client_return_tasks_and_take_client_options() -> None:
             "    internal static readonly PinDemoCheckWithOptions DemoCheckWithOptions = Demo.CheckAsync;",
         ),
     ]
+
+
+def test_pins_of_a_client_with_an_option_of_its_own_take_that_record() -> None:
+    fn = make_fn(options=[model.Option(name="provider", type="enum<viaCep,brasilApi>", default="viaCep")])
+    assert csharp.pins(APIS, make_domain(), fn)[1] == (
+        "internal delegate Task<bool> PinDemoCheckWithOptions(string? value, Demo.CheckOptions? options);",
+        "    internal static readonly PinDemoCheckWithOptions DemoCheckWithOptions = Demo.CheckAsync;",
+    )
 
 
 def test_pins_of_a_function_without_options_are_one_pair() -> None:

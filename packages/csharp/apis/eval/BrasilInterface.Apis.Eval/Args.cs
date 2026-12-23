@@ -22,6 +22,30 @@ internal static class Args
     };
 
     /// <summary>
+    /// An enum option by its camelCase name (C-NAME-4). Text with no variant gives an undefined value, which the library
+    /// refuses with its own rule (C-OPT-2, cep.R23).
+    /// </summary>
+    internal static T Choice<T>(JsonElement request, string name, string fallback)
+        where T : struct, Enum
+    {
+        string? text = Option(request, name) switch
+        {
+            null or { ValueKind: JsonValueKind.Null } => fallback,
+            { ValueKind: JsonValueKind.String } value => value.GetString(),
+            _ => throw WrongType(request, name),
+        };
+        foreach (T variant in Enum.GetValues<T>())
+        {
+            if (JsonNamingPolicy.CamelCase.ConvertName(variant.ToString()) == text)
+            {
+                return variant;
+            }
+        }
+
+        return (T)Enum.ToObject(typeof(T), -1);
+    }
+
+    /// <summary>
     /// The URL as the client gets it. Text no Uri accepts becomes a relative one, which the client refuses as invalid_argument
     /// for baseUrl, so the error the reply carries is the library's own.
     /// </summary>

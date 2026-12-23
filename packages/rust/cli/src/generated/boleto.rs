@@ -81,25 +81,31 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = boleto::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = boleto::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "getInfo" => {
-            let value = request.text(0)?;
-            let as_of = request.option_text("asOf")?;
-            let options = boleto::GetInfoOptions { as_of };
-            let result = boleto::get_info_with(value, options)?;
-            Ok(boleto_boleto_info(&result))
-        }
+        "isValid" => call_boleto_is_valid(request),
+        "parse" => call_boleto_parse(request),
+        "getInfo" => call_boleto_get_info(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_boleto_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = boleto::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_boleto_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = boleto::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_boleto_get_info(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let as_of = request.option_text("asOf")?;
+    let options = boleto::GetInfoOptions { as_of };
+    let result = boleto::get_info_with(value, options)?;
+    Ok(boleto_boleto_info(&result))
 }
 
 fn boleto_boleto_info(item: &boleto::BoletoInfo) -> Value {

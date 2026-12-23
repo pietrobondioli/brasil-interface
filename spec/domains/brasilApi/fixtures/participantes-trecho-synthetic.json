@@ -1,0 +1,40 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://brasilapi.com.br/api/pix/v1/participants"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": [
+        {
+          "ispb": "24313102",
+          "nome": "99PAY IP S.A.",
+          "nome_reduzido": "99PAY IP S.A.",
+          "modalidade_participacao": "Provedor de Conta Transacional",
+          "tipo_participacao": "Direta",
+          "inicio_operacao": null
+        },
+        {
+          "ispb": "35534511",
+          "nome": "A27 IP S/A",
+          "nome_reduzido": "A27 IP S/A",
+          "modalidade_participacao": "Provedor de Conta Transacional",
+          "tipo_participacao": "Indireta",
+          "inicio_operacao": null
+        },
+        {
+          "ispb": "48756121",
+          "nome": "A55 SCD S.A.",
+          "nome_reduzido": "A55 SCD S.A.",
+          "modalidade_participacao": "Provedor de Conta Transacional",
+          "tipo_participacao": "Direta",
+          "inicio_operacao": null
+        }
+      ]
+    }
+  }
+]

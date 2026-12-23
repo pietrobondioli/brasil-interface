@@ -21,6 +21,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The transport of the clients: one GET with its C-NET-3 retries, and the C-NET-6 no-redirect rule.
@@ -76,12 +77,16 @@ final class Http {
   /** A 2xx or 404 reply. */
   record Reply(int status, String text) {}
 
+  /** The field and rule of a 400 the service sends for the caller's value (brasilApi.R2). */
+  record Refusal(String field, String rule) {}
+
   /**
    * The client for a call, or {@code invalid_argument} for a timeout of 0 or less, a base URL that
    * is not an absolute http or https URL with a host, or a user agent that is not printable ASCII
    * with a visible character (C-NET-2).
    */
-  static Client clientOf(String fn, String defaultUrl, ClientOptions options) {
+  static Client clientOf(String fn, String defaultUrl, @Nullable ClientOptions given) {
+    ClientOptions options = given == null ? ClientOptions.builder().build() : given;
     Duration timeout = options.timeout();
     if (timeout.isNegative() || timeout.isZero()) {
       throw invalidArgument(fn, "timeout", "C-NET-2", fn + ": timeout must be above 0");
@@ -141,6 +146,13 @@ final class Http {
         ApiErrorKind.INVALID_INPUT, fn, rule, message, Optional.empty(), Optional.empty());
   }
 
+  /** An {@code invalid_input} that names the argument it is about (cep.R9, cep.R13). */
+  static BrasilInterfaceApiException invalidInput(
+      String fn, String field, String rule, String message) {
+    return new BrasilInterfaceApiException(
+        ApiErrorKind.INVALID_INPUT, fn, rule, message, Optional.of(field), Optional.empty());
+  }
+
   /** A 404 on a resource lookup, named by the rule that gives it. */
   static BrasilInterfaceApiException notFound(String fn, String rule) {
     return error(ApiErrorKind.NOT_FOUND, fn, rule, "HTTP 404");
@@ -153,17 +165,29 @@ final class Http {
 
   /** GET with the C-NET-3 retries. Gives a 2xx or 404 reply, and raises for anything else. */
   static Reply get(Client client, String path) {
-    return get(client, path, 0);
+    return get(client, path, null);
   }
 
-  private static Reply get(Client client, String path, int attempt) {
+  /**
+   * As {@link #get(Client, String)}. A 400 raises {@code invalid_input} when the call gives a
+   * refusal, and {@code upstream} otherwise.
+   */
+  static Reply get(Client client, String path, @Nullable Refusal refusal) {
+    return attempt(client, path, refusal, 0);
+  }
+
+  private static Reply attempt(Client client, String path, @Nullable Refusal refusal, int attempt) {
     BrasilInterfaceApiException failure;
     try {
       Reply reply = request(client, path);
       if (reply.status() / 100 == 2 || reply.status() == 404) {
         return reply;
       }
-      failure = error(ApiErrorKind.UPSTREAM, client.fn(), "C-ERR-2", "HTTP " + reply.status());
+      failure =
+          reply.status() == 400 && refusal != null
+              ? invalidInput(
+                  client.fn(), refusal.field(), refusal.rule(), client.fn() + ": refused")
+              : error(ApiErrorKind.UPSTREAM, client.fn(), "C-ERR-2", "HTTP " + reply.status());
       if (!RETRY_STATUS.contains(reply.status())) {
         throw failure;
       }
@@ -177,16 +201,41 @@ final class Http {
       throw failure;
     }
     pause(WAITS.get(attempt), client.fn());
-    return get(client, path, attempt + 1);
+    return attempt(client, path, refusal, attempt + 1);
   }
 
   /** The JSON of a 2xx reply, or {@link Json#NONE}. A 404 raises {@code not_found}. */
   static Object getJson(Client client, String path) {
-    Reply reply = get(client, path);
+    return getJson(client, path, null);
+  }
+
+  /**
+   * As {@link #getJson(Client, String)}, with the refusal of {@link #get(Client, String, Refusal)}.
+   */
+  static Object getJson(Client client, String path, @Nullable Refusal refusal) {
+    return jsonOf(client, path, refusal, false);
+  }
+
+  /**
+   * As {@link #getJson(Client, String)}, but each number is read as its text (Json.numbersAsText).
+   */
+  static Object getJsonKeepingNumbers(Client client, String path) {
+    return jsonOf(client, path, null, true);
+  }
+
+  private static Object jsonOf(
+      Client client, String path, @Nullable Refusal refusal, boolean keepNumbers) {
+    Reply reply = get(client, path, refusal);
     if (reply.status() == 404) {
       throw notFound(client.fn(), "C-ERR-2");
     }
-    return Json.parseOrNone(reply.text());
+    return Json.parseOrNone(keepNumbers ? Json.numbersAsText(reply.text()) : reply.text());
+  }
+
+  /** The JSON of a 2xx reply, or empty for a 404 reply: the record gives none (C-NULL-1). */
+  static Optional<Object> getJsonOr404(Client client, String path, @Nullable Refusal refusal) {
+    Reply reply = get(client, path, refusal);
+    return reply.status() == 404 ? Optional.empty() : Optional.of(Json.parseOrNone(reply.text()));
   }
 
   /** One request, with no retry. A 429 raises here; any other status comes back. */

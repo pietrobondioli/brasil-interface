@@ -1,6 +1,7 @@
 """Tests for the Python backend: every branch of langs/python.py, and the exact text it writes."""
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -134,6 +135,14 @@ def test_pin_puts_options_after_a_positional_marker() -> None:
     assert lines[0] == "class PinDemoCheck(Protocol):"
     assert "    def __call__(self, value: str, /, *, obfuscate: bool = False) -> bool:" in lines
     assert lines[8] == "pin_demo_check: PinDemoCheck = demo.check"
+
+
+def test_pin_wraps_a_long_assignment_in_parentheses() -> None:
+    op = "a_very_long_operation_name_for_the_pin_test"
+    fn = replace(make_fn(params=[], returns="string"), id=f"demo.{op}", op=op)
+    text = "\n".join(python.pin(make_domain([]), fn))
+    assert f"pin_demo_{op}: PinDemo" in text
+    assert f" = (\n    demo.{op}\n)\n" in text
 
 
 def test_pin_without_parameters_has_only_self() -> None:

@@ -82,4 +82,114 @@ public class DefaultHostTests
             Http.Shared = original;
         }
     }
+
+    [Fact]
+    public async Task EachBrasilApiAndCepFunctionWithoutOptionsCallsItsDefaultHost()
+    {
+        using var script = new Script(
+            Script.Reply(200, """{"cnpj":"00000000000191","razao_social":"","nome_fantasia":"","descricao_situacao_cadastral":"","data_inicio_atividade":null,"municipio":"","uf":"","cep":"70040912"}"""),
+            Script.Reply(200, "[]"),
+            Script.Reply(200, """{"state":"SP","cities":[]}"""),
+            Script.Reply(200, "[]"),
+            Script.Reply(200, "[]"),
+            Script.Reply(200, """{"isbn":"9788535902778","title":"","subtitle":null,"authors":[],"publisher":null,"year":null}"""),
+            Script.Reply(200, """{"codigo":"84713012","descricao":"","data_inicio":"","data_fim":""}"""),
+            Script.Reply(200, "[]"),
+            Script.Reply(200, """{"fqdn":"exemplo.com.br","status":"AVAILABLE"}"""),
+            Script.Reply(200, "[]"),
+            Script.Reply(200, """{"cidade":"","estado":"","atualizado_em":"","clima":[]}"""),
+            Script.Reply(200, "[]"),
+            Script.Reply(200, """{"cep":"01001-000","logradouro":"Praça da Sé","bairro":"Sé","localidade":"São Paulo","uf":"SP"}"""));
+        HttpClient original = Http.Shared;
+        Http.Shared = script.Http;
+        try
+        {
+            await BrasilApi.CnpjAsync("00000000000191").ConfigureAwait(true);
+            await BrasilApi.BanksAsync().ConfigureAwait(true);
+            await BrasilApi.DddAsync("11").ConfigureAwait(true);
+            await BrasilApi.HolidaysAsync(2026).ConfigureAwait(true);
+            await BrasilApi.FipeAsync().ConfigureAwait(true);
+            await BrasilApi.IsbnAsync("9788535902778").ConfigureAwait(true);
+            await BrasilApi.NcmAsync("84713012").ConfigureAwait(true);
+            await BrasilApi.PixParticipantsAsync().ConfigureAwait(true);
+            await BrasilApi.RegistroBrAvailabilityAsync("exemplo.com.br").ConfigureAwait(true);
+            await BrasilApi.RatesAsync().ConfigureAwait(true);
+            await BrasilApi.CptecAsync(244).ConfigureAwait(true);
+            await Cep.GetInfoByAddressAsync("SP", "Sao Paulo", "Paulista").ConfigureAwait(true);
+            await Cep.GetAddressInfoAsync("01001000").ConfigureAwait(true);
+        }
+        finally
+        {
+            Http.Shared = original;
+        }
+
+        string[] expected =
+        [
+            "https://brasilapi.com.br/api/cnpj/v1/00000000000191",
+            "https://brasilapi.com.br/api/banks/v1",
+            "https://brasilapi.com.br/api/ddd/v1/11",
+            "https://brasilapi.com.br/api/feriados/v1/2026",
+            "https://brasilapi.com.br/api/fipe/marcas/v1",
+            "https://brasilapi.com.br/api/isbn/v1/9788535902778",
+            "https://brasilapi.com.br/api/ncm/v1/84713012",
+            "https://brasilapi.com.br/api/pix/v1/participants",
+            "https://brasilapi.com.br/api/registrobr/v1/exemplo.com.br",
+            "https://brasilapi.com.br/api/taxas/v1",
+            "https://brasilapi.com.br/api/cptec/v1/clima/previsao/244",
+            "https://viacep.com.br/ws/SP/Sao%20Paulo/Paulista/json/",
+            "https://viacep.com.br/ws/01001000/json/",
+        ];
+        Assert.Equal(expected, script.Uris);
+    }
+
+    [Fact]
+    public async Task EachBrasilApiAndCepFunctionStopsWithCancellationWhenItsTokenIsCancelled()
+    {
+        using var script = new Script(Enumerable.Range(0, 26).Select(_ => Script.Hang()).ToArray());
+        using var cancelled = new CancellationTokenSource();
+        await cancelled.CancelAsync().ConfigureAwait(true);
+        CancellationToken token = cancelled.Token;
+        HttpClient original = Http.Shared;
+        Http.Shared = script.Http;
+        try
+        {
+            Func<Task>[] calls =
+            [
+                () => BrasilApi.CnpjAsync("00000000000191", token),
+                () => BrasilApi.CnpjAsync("00000000000191", null, token),
+                () => BrasilApi.BanksAsync(token),
+                () => BrasilApi.BanksAsync(null, token),
+                () => BrasilApi.DddAsync("11", token),
+                () => BrasilApi.DddAsync("11", null, token),
+                () => BrasilApi.HolidaysAsync(2026, token),
+                () => BrasilApi.HolidaysAsync(2026, null, token),
+                () => BrasilApi.FipeAsync(token),
+                () => BrasilApi.FipeAsync(null, token),
+                () => BrasilApi.IsbnAsync("9788535902778", token),
+                () => BrasilApi.IsbnAsync("9788535902778", null, token),
+                () => BrasilApi.NcmAsync("84713012", token),
+                () => BrasilApi.NcmAsync("84713012", null, token),
+                () => BrasilApi.PixParticipantsAsync(token),
+                () => BrasilApi.PixParticipantsAsync(null, token),
+                () => BrasilApi.RegistroBrAvailabilityAsync("exemplo.com.br", token),
+                () => BrasilApi.RegistroBrAvailabilityAsync("exemplo.com.br", null, token),
+                () => BrasilApi.RatesAsync(token),
+                () => BrasilApi.RatesAsync(null, token),
+                () => BrasilApi.CptecAsync(244, token),
+                () => BrasilApi.CptecAsync(244, null, token),
+                () => Cep.GetInfoByAddressAsync("SP", "Sao Paulo", "Paulista", token),
+                () => Cep.GetInfoByAddressAsync("SP", "Sao Paulo", "Paulista", null, token),
+                () => Cep.GetAddressInfoAsync("01001000", token),
+                () => Cep.GetAddressInfoAsync("01001000", null, token),
+            ];
+            foreach (Func<Task> call in calls)
+            {
+                await Assert.ThrowsAnyAsync<OperationCanceledException>(call).ConfigureAwait(true);
+            }
+        }
+        finally
+        {
+            Http.Shared = original;
+        }
+    }
 }
