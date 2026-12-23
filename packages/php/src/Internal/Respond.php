@@ -23,7 +23,7 @@ final class Respond
                 throw new \LogicException('malformed request');
             }
 
-            return ['returns' => Registry::call($fn, $args, self::optionsOf($fn, $req))];
+            return ['returns' => Registry::call($fn, \array_map(self::whole(...), $args), self::optionsOf($fn, $req))];
         } catch (BrasilInterfaceException $e) {
             return ['error' => [
                 'kind' => $e->kind->value,
@@ -35,6 +35,20 @@ final class Respond
         } catch (Throwable $e) {
             return ['crash' => $e::class . ': ' . $e->getMessage()];
         }
+    }
+
+    /** A whole float (2.0, 1e20) as the integer, held at the ends of the int range (DEC-336). Other values stay. */
+    private static function whole(mixed $value): mixed
+    {
+        if (!\is_float($value) || \floor($value) !== $value) {
+            return $value;
+        }
+
+        return match (true) {
+            $value >= 2.0 ** 63 => PHP_INT_MAX,
+            $value <= -(2.0 ** 63) => PHP_INT_MIN,
+            default => (int) $value,
+        };
     }
 
     /**

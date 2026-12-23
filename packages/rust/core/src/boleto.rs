@@ -7,10 +7,13 @@
 //! assert_eq!(info.amount.as_deref(), Some("1.00"));
 //! ```
 
+use std::ops::Range;
+
 use crate::Error;
 use crate::calendar::{day, iso_date, parse as parse_day};
-use crate::check::{digits, mod10, mod11_cyclic, text};
+use crate::check::{cyclic_sum, digit_is, digits, mod10, mod11_cyclic, remainder, text};
 use crate::error::{bad_check_digit, invalid_argument, invalid_input, unsupported};
+use crate::explain::{Outcome, Recorder, Trace};
 use crate::norm::{Shape, Steps, canonical, mask};
 use crate::random;
 
@@ -73,30 +76,67 @@ pub struct BoletoInfo {
     pub company_id: Option<String>,
 }
 
-/// Whether each part of a line, cut at `ends`, ends in the digit `check` gives for the rest of it.
-fn parts_ok(line: &str, ends: &[usize], check: fn(&[u32]) -> u32) -> bool {
-    let mut start = 0;
-    ends.iter().all(|&end| {
-        let part = digits(&line[start..end]);
-        start = end;
-        part.split_last()
-            .is_some_and(|(dv, rest)| check(rest) == *dv)
-    })
+/// How a check digit is computed.
+#[derive(Clone, Copy)]
+enum Module {
+    /// The DAC of a bancario barcode (`boleto.R4`).
+    Bank,
+    Ten,
+    Eleven,
 }
 
-/// The mod-11 digit of a bancario barcode, which is 1 where arrecadacao has 0 (`boleto.R4`).
-fn bank_digit(d: &[u32]) -> u32 {
-    mod11_cyclic(d).max(1)
-}
-
-/// The 44-digit barcode behind a canonical barcode or payment line (`boleto.R6`, `R10`).
-fn barcode_of(s: &str) -> String {
-    match s.len() {
-        // R6: the DAC and the value come last in the line, and first in the barcode.
-        BANK_LINE => [&s[..4], &s[32..], &s[4..9], &s[10..20], &s[21..31]].concat(),
-        SLIP_LINE => [&s[..11], &s[12..23], &s[24..35], &s[36..47]].concat(),
-        _ => s.to_owned(),
+impl Module {
+    /// The module of an arrecadacao, from the third digit of `s` (`boleto.R8`).
+    fn of_slip(s: &str) -> Option<Self> {
+        match s.get(2..3) {
+            Some("6" | "7") => Some(Self::Ten),
+            Some("8" | "9") => Some(Self::Eleven),
+            _ => None,
+        }
     }
+
+    /// The check digit of `d`, whose digits are at the positions `at`.
+    fn digit(
+        self,
+        t: &mut impl Trace,
+        rule: &'static str,
+        at: impl IntoIterator<Item = usize>,
+        d: &[u32],
+    ) -> u32 {
+        match self {
+            Self::Ten => mod10(t, rule, at, d),
+            Self::Eleven => mod11_cyclic(t, rule, at, d),
+            Self::Bank => {
+                let sum = cyclic_sum(t, rule, at, d);
+                let r = remainder(t, rule, sum, 11);
+                if matches!(r, 0 | 1 | 10) {
+                    t.note(rule, || "a remainder of 0, 1 or 10 gives 1".to_owned());
+                    return 1;
+                }
+                t.note(rule, || format!("11 - {r} = {}", 11 - r));
+                11 - r
+            }
+        }
+    }
+}
+
+/// Whether each part of a line, cut at `ends`, ends in its check digit.
+fn parts_ok(
+    t: &mut impl Trace,
+    rule: &'static str,
+    line: &[u32],
+    ends: &[usize],
+    module: Module,
+) -> bool {
+    let mut start = 0;
+    let mut ok = true;
+    for &end in ends {
+        let body = line.get(start..end - 1).unwrap_or(&[]);
+        let expected = module.digit(t, rule, start + 1.., body);
+        ok &= digit_is(t, rule, line, end, expected);
+        start = end;
+    }
+    ok
 }
 
 /// The kind rule a canonical value breaks: a 47-digit line that starts with 8, or a 48-digit line
@@ -106,31 +146,68 @@ fn kind_rule(s: &str) -> Option<&'static str> {
     if s.len() == if slip { BANK_LINE } else { SLIP_LINE } {
         return Some("boleto.R3");
     }
-    (slip && !matches!(s.get(2..3), Some("6" | "7" | "8" | "9"))).then_some("boleto.R8")
+    (slip && Module::of_slip(s).is_none()).then_some("boleto.R8")
 }
 
-/// The rule of the first check digit that is wrong: the bank DAC (`boleto.R4`), the fields of a
-/// payment line (`boleto.R5`), the slip check digit (`boleto.R9`), then its blocks (`boleto.R10`).
-fn wrong_digit_rule(s: &str) -> Option<&'static str> {
-    let is_slip = s.starts_with('8');
-    let mut d = digits(&barcode_of(s));
-    let dv = d.remove(if is_slip { 3 } else { 4 });
-    if is_slip {
-        let check = if matches!(s.get(2..3), Some("6" | "7")) {
-            mod10
-        } else {
-            mod11_cyclic
-        };
-        if check(&d) != dv {
-            return Some("boleto.R9");
-        }
-        (s.len() == SLIP_LINE && !parts_ok(s, &[12, 24, 36, 48], check)).then_some("boleto.R10")
-    } else {
-        if bank_digit(&d) != dv {
-            return Some("boleto.R4");
-        }
-        (s.len() == BANK_LINE && !parts_ok(s, &[10, 21, 32], mod10)).then_some("boleto.R5")
+/// The canonical digits of a value of the right shape (`boleto.R1`-`R3`, `R8`).
+fn shape(function: &'static str, value: &str) -> Result<String, Error> {
+    let s = canonical(function, value, &SHAPE)?;
+    kind_rule(&s).map_or(Ok(s), |rule| Err(invalid_input(function, rule)))
+}
+
+/// The parts of a value of this length that make the barcode, in the order of the barcode.
+const fn layout(length: usize) -> &'static [Range<usize>] {
+    match length {
+        // R6: the DAC and the value come last in the line, and first in the barcode.
+        BANK_LINE => &[0..4, 32..47, 4..9, 10..20, 21..31],
+        SLIP_LINE => &[0..11, 12..23, 24..35, 36..47],
+        _ => &[0..4, 4..BARCODE],
     }
+}
+
+/// The barcode of a value of [`shape`], and the rule of the first check digit that is wrong: the
+/// one of the barcode (`boleto.R4`, `R9`), then those of the payment line (`boleto.R5`, `R10`).
+fn read(s: String, t: &mut impl Trace) -> (String, Option<&'static str>) {
+    let length = s.len();
+    let slip = s.starts_with('8').then(|| Module::of_slip(&s)).flatten();
+    let line_rule = match (length, slip) {
+        (BANK_LINE, _) => {
+            let ok = parts_ok(t, "boleto.R5", &digits(&s), &[10, 21, 32], Module::Ten);
+            (!ok).then_some("boleto.R5")
+        }
+        (SLIP_LINE, Some(module)) => {
+            let ok = parts_ok(t, "boleto.R10", &digits(&s), &[12, 24, 36, 48], module);
+            (!ok).then_some("boleto.R10")
+        }
+        _ => None,
+    };
+    let parts = layout(length);
+    let barcode = if length == BARCODE {
+        s
+    } else {
+        let mut barcode = String::with_capacity(BARCODE);
+        for part in parts {
+            barcode.push_str(&s[part.clone()]);
+        }
+        barcode
+    };
+    let (rule, dv_at, module) = slip.map_or(("boleto.R4", 4, Module::Bank), |module| {
+        ("boleto.R9", 3, module)
+    });
+    let mut d = digits(&barcode);
+    let dv = d.remove(dv_at);
+    let at = parts.iter().cloned().flatten().map(|i| i + 1);
+    let body = at.clone().enumerate().filter(|(i, _)| *i != dv_at);
+    let expected = module.digit(t, rule, body.map(|(_, at)| at), &d);
+    let ok = t.digit(rule, at.skip(dv_at).take(1), [expected], expected == dv);
+    (barcode, if ok { line_rule } else { Some(rule) })
+}
+
+/// The steps of `isValid`, for `brasili explain`.
+pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
+    let s = shape("boleto.explain", value)?;
+    let (_, wrong) = read(s.clone(), t);
+    Ok((s, wrong.is_none()))
 }
 
 /// Options for [`generate_with`].
@@ -152,8 +229,7 @@ fn amount(cents: &str) -> String {
 /// Never fails.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    canonical("boleto.isValid", value, &SHAPE)
-        .is_ok_and(|s| kind_rule(&s).is_none() && wrong_digit_rule(&s).is_none())
+    shape("boleto.isValid", value).is_ok_and(|s| read(s, &mut ()).1.is_none())
 }
 
 /// The 44 digits of a barcode. A payment line is refused, and no check digit is checked
@@ -204,14 +280,10 @@ pub fn get_info_with(value: &str, options: GetInfoOptions) -> Result<BoletoInfo,
             day - CYCLE / 2 + 1
         }
     };
-    let line = canonical(FUNCTION, value, &SHAPE)?;
-    if let Some(rule) = kind_rule(&line) {
-        return Err(invalid_input(FUNCTION, rule));
-    }
-    if let Some(rule) = wrong_digit_rule(&line) {
+    let (barcode, wrong) = read(shape(FUNCTION, value)?, &mut ());
+    if let Some(rule) = wrong {
         return Err(bad_check_digit(FUNCTION, rule));
     }
-    let barcode = barcode_of(&line);
     if barcode.starts_with('8') {
         return Ok(slip_info(&barcode));
     }
@@ -285,7 +357,7 @@ fn slip_info(barcode: &str) -> BoletoInfo {
 /// for an arrecadacao identifier outside 6 to 9 (`boleto.R8`).
 pub fn format(value: &str) -> Result<String, Error> {
     let s = barcode("boleto.format", value)?;
-    if s.starts_with('8') && !matches!(s.get(2..3), Some("6" | "7" | "8" | "9")) {
+    if s.starts_with('8') && Module::of_slip(&s).is_none() {
         return Err(invalid_input("boleto.format", "boleto.R8"));
     }
     Ok(ld_of(&s))
@@ -310,29 +382,35 @@ pub fn generate_with(options: GenerateOptions) -> String {
         text(&random::digits(2)),
         text(&random::digits(38))
     );
-    let s = format!("{}{}{}", &body[..4], bank_digit(&digits(&body)), &body[4..]);
+    let s = format!(
+        "{}{}{}",
+        &body[..4],
+        Module::Bank.digit(&mut (), "boleto.R4", 1.., &digits(&body)),
+        &body[4..]
+    );
     if options.formatted { ld_of(&s) } else { s }
 }
 
 /// The digitable line of a canonical 44-digit barcode: four blocks of an arrecadacao, each with its
 /// check digit (`boleto.R24`), or the bancario layout (`boleto.R25`).
 fn ld_of(s: &str) -> String {
-    if s.starts_with('8') {
-        let check: fn(&[u32]) -> u32 = if matches!(s.get(2..3), Some("6" | "7")) {
-            mod10
-        } else {
-            mod11_cyclic
-        };
+    if let Some(module) = s.starts_with('8').then(|| Module::of_slip(s)).flatten() {
         return [0, 11, 22, 33]
             .iter()
             .map(|&at| {
                 let block = &s[at..at + 11];
-                format!("{block}-{}", check(&digits(block)))
+                let dv = module.digit(&mut (), "boleto.R10", at + 1.., &digits(block));
+                format!("{block}-{dv}")
             })
             .collect::<Vec<_>>()
             .join(" ");
     }
-    let with_dv = |field: &str| format!("{field}{}", mod10(&digits(field)));
+    let with_dv = |field: &str| {
+        format!(
+            "{field}{}",
+            mod10(&mut (), "boleto.R5", 1.., &digits(field))
+        )
+    };
     format!(
         "{} {} {} {} {}",
         mask(

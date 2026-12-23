@@ -26,6 +26,17 @@ final class RespondTest extends TestCase
         self::assertStringStartsWith('JsonException:', $notJson['crash']);
     }
 
+    public function testAWholeNumberWrittenAsAFloatIsAnInteger(): void
+    {
+        $add = static fn(string $n): array => Respond::line('{"fn":"date.addBusinessDays","args":["2026-12-21",' . $n . ']}');
+        self::assertSame(['returns' => '2026-12-23'], $add('2.0'));
+        foreach (['1e20' => 'out_of_range', '-1e20' => 'invalid_argument', '1.5' => 'invalid_argument'] as $n => $kind) {
+            $error = $add($n)['error'] ?? null;
+            self::assertIsArray($error);
+            self::assertSame($kind, $error['kind']);
+        }
+    }
+
     public function testRejectsAMalformedRequest(): void
     {
         $malformed = ['crash' => 'LogicException: malformed request'];

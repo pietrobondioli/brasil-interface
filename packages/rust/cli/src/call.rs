@@ -290,7 +290,11 @@ impl Fields<'_> {
 pub fn value_of(kind: Kind, text: &str) -> Value {
     let parsed = match kind {
         Kind::Text | Kind::Flag | Kind::Unset => None,
-        Kind::Int => text.parse::<i64>().ok().map(Value::from),
+        // A number past i64, or written 1e20, stays a number: `Request::int` reads it (DEC-336).
+        Kind::Int => {
+            let int = text.parse::<i64>().ok().map(Value::from);
+            int.or_else(|| text.parse::<f64>().ok().map(Value::from))
+        }
         Kind::Record => serde_json::from_str(text).ok(),
     };
     parsed.unwrap_or_else(|| Value::String(text.to_owned()))

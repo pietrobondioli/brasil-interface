@@ -6,8 +6,9 @@
 //! assert_eq!(cpf::format("52998224725").unwrap(), "529.982.247-25");
 //! ```
 
-use crate::check::{all_same, digits, mod11_complement, text, weighted};
+use crate::check::{NOT_ALL_SAME, all_same, digit_is, digits, mod11_complement, text, weighted};
 use crate::error::{bad_check_digit, invalid_input};
+use crate::explain::{Outcome, Recorder, Trace};
 use crate::generated_data::CPF_REGIONS;
 use crate::norm::{Shape, Steps, canonical as normalise, mask};
 use crate::{Error, random};
@@ -52,27 +53,41 @@ fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
     normalise(function, value, &SHAPE)
 }
 
-/// DV1 over the first nine digits (`cpf.R3`). Weights stop at the shorter input.
-fn dv1(d: &[u32]) -> u32 {
-    mod11_complement(weighted(d, &[10, 9, 8, 7, 6, 5, 4, 3, 2]))
+/// DV1, position 10 (`cpf.R3`). Reads the first nine digits of `d`.
+fn dv1(d: &[u32], t: &mut impl Trace) -> u32 {
+    let sum = weighted(t, "cpf.R3", 1.., d, &[10, 9, 8, 7, 6, 5, 4, 3, 2]);
+    mod11_complement(t, "cpf.R3", sum)
 }
 
 /// The rule the wrong check digit breaks: `cpf.R4` when DV1 is right, else `cpf.R3`.
 fn wrong_digit_rule(d: &[u32]) -> &'static str {
-    if d.get(9).copied() == Some(dv1(d)) {
+    if d.get(9).copied() == Some(dv1(d, &mut ())) {
         "cpf.R4"
     } else {
         "cpf.R3"
     }
 }
 
-/// DV2 over the first ten digits, DV1 included (`cpf.R4`).
-fn dv2(d: &[u32]) -> u32 {
-    mod11_complement(weighted(d, &[11, 10, 9, 8, 7, 6, 5, 4, 3, 2]))
+/// DV2, position 11 (`cpf.R4`). Reads the first ten digits of `d`.
+fn dv2(d: &[u32], t: &mut impl Trace) -> u32 {
+    let sum = weighted(t, "cpf.R4", 1.., d, &[11, 10, 9, 8, 7, 6, 5, 4, 3, 2]);
+    mod11_complement(t, "cpf.R4", sum)
 }
 
-fn holds(d: &[u32]) -> bool {
-    matches!(d, [.., a, b] if *a == dv1(d) && *b == dv2(d)) && !all_same(d)
+/// The check digits match and the digits are not all the same (`cpf.R3`-`cpf.R5`).
+pub(crate) fn holds(d: &[u32], t: &mut impl Trace) -> bool {
+    let first = dv1(d, t);
+    let first_ok = digit_is(t, "cpf.R3", d, 10, first);
+    let second = dv2(d, t);
+    let second_ok = digit_is(t, "cpf.R4", d, 11, second);
+    t.rule("cpf.R5", NOT_ALL_SAME, !all_same(d)) && first_ok && second_ok
+}
+
+/// The steps of `isValid`, for `brasili explain`.
+pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
+    let s = canonical("cpf.explain", value)?;
+    let ok = holds(&digits(&s), t);
+    Ok((s, ok))
 }
 
 /// Whether `value` is a CPF with valid check digits (`cpf.R1`-`cpf.R5`).
@@ -80,7 +95,7 @@ fn holds(d: &[u32]) -> bool {
 /// Never fails: any bad value gives `false`.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    canonical("cpf.isValid", value).is_ok_and(|s| holds(&digits(&s)))
+    canonical("cpf.isValid", value).is_ok_and(|s| holds(&digits(&s), &mut ()))
 }
 
 /// Mask a CPF (`cpf.R7`). Checks the shape only.
@@ -128,8 +143,8 @@ pub fn generate() -> String {
 #[must_use]
 pub fn generate_with(options: GenerateOptions) -> String {
     let mut d = random::digits_not_all_same(9);
-    d.push(dv1(&d));
-    d.push(dv2(&d));
+    d.push(dv1(&d, &mut ()));
+    d.push(dv2(&d, &mut ()));
     if options.formatted {
         mask(MASK, &text(&d))
     } else {
@@ -148,7 +163,7 @@ pub fn get_info(value: &str) -> Result<CpfInfo, Error> {
     if all_same(&d) {
         return Err(invalid_input("cpf.getInfo", "cpf.R5"));
     }
-    if !holds(&d) {
+    if !holds(&d, &mut ()) {
         return Err(bad_check_digit("cpf.getInfo", wrong_digit_rule(&d)));
     }
     let fiscal_region = d.get(8).map(u32::to_string).unwrap_or_default();

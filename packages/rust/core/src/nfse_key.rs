@@ -9,8 +9,9 @@
 //! ```
 
 use crate::Error;
-use crate::check::{alnum_values, mod11_cyclic};
+use crate::check::{alnum_values, digit_is, mod11_cyclic, note_letters};
 use crate::error::{bad_check_digit, invalid_input};
+use crate::explain::{Outcome, Recorder, Trace};
 use crate::norm::{self, Shape, Steps, all_digits};
 
 /// Result of [`get_info`] (`nfseKey.R9`, `nfseKey.R10`).
@@ -37,9 +38,6 @@ pub struct NfseKeyInfo {
     pub check_digit: String,
 }
 
-/// Trim, drop the spaces, fold ASCII case, then check the characters: a symbol gives `nfseKey.R2`,
-/// a letter or digit outside `0-9A-Z` gives `nfseKey.R4`. Then the length (`nfseKey.R1`) and the
-/// layout (`nfseKey.R4`). Each error names the rule that failed.
 const SHAPE: Shape = Shape {
     separators: &[' '],
     alnum: true,
@@ -53,6 +51,9 @@ const SHAPE: Shape = Shape {
 };
 const LENGTH: usize = 50;
 
+/// Trim, drop the spaces, fold ASCII case, then check the characters: a symbol gives `nfseKey.R2`,
+/// a letter or digit outside `0-9A-Z` gives `nfseKey.R4`. Then the length (`nfseKey.R1`) and the
+/// layout (`nfseKey.R4`). Each error names the rule that failed.
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
     let s = norm::canonical(function, value, &SHAPE)?;
     if layout_ok(&s) {
@@ -91,11 +92,24 @@ fn shape(function: &'static str, value: &str) -> Result<String, Error> {
     }
 }
 
-/// The check digit (`nfseKey.R8`): position 50 is the mod-11 digit of the first 49 characters.
-fn holds(s: &str) -> bool {
+/// Whether the last digit is the mod-11 digit of the characters before it (`nfseKey.R8`).
+fn holds(s: &str, t: &mut impl Trace) -> bool {
     let values = alnum_values(s);
-    let (body, last) = values.split_at(LENGTH - 1);
-    last == [mod11_cyclic(body)]
+    note_letters(t, "nfseKey.R8", s);
+    let expected = mod11_cyclic(
+        t,
+        "nfseKey.R8",
+        1..,
+        values.get(..LENGTH - 1).unwrap_or(&values),
+    );
+    digit_is(t, "nfseKey.R8", &values, LENGTH, expected)
+}
+
+/// The steps of `isValid`, for `brasili explain`.
+pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
+    let s = shape("nfseKey.explain", value)?;
+    let ok = holds(&s, t);
+    Ok((s, ok))
 }
 
 /// Whether `value` is an NFS-e access key: 50 characters after normalisation, the layout and the
@@ -104,7 +118,7 @@ fn holds(s: &str) -> bool {
 /// Never fails: any bad value gives `false`.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    shape("nfseKey.isValid", value).is_ok_and(|s| holds(&s))
+    shape("nfseKey.isValid", value).is_ok_and(|s| holds(&s, &mut ()))
 }
 
 /// The 50-character canonical form (`nfseKey.R11`). Checks the shape and the federal identifier
@@ -125,7 +139,7 @@ pub fn parse(value: &str) -> Result<String, Error> {
 /// [`ErrorKind::InvalidCheckDigit`](crate::ErrorKind::InvalidCheckDigit) when the check digit is wrong.
 pub fn get_info(value: &str) -> Result<NfseKeyInfo, Error> {
     let s = shape("nfseKey.getInfo", value)?;
-    if !holds(&s) {
+    if !holds(&s, &mut ()) {
         return Err(bad_check_digit("nfseKey.getInfo", "nfseKey.R8"));
     }
     Ok(NfseKeyInfo {

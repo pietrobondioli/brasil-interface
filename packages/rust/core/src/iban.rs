@@ -7,8 +7,12 @@
 //! assert_eq!(iban::format("BR1800360305000010009795493C1").unwrap(), "BR18 0036 0305 0000 1000 9795 493C 1");
 //! ```
 
+use std::iter::once;
+
 use crate::Error;
+use crate::check::mod97_pair;
 use crate::error::{bad_check_digit, invalid_input};
+use crate::explain::{Outcome, Recorder, Trace};
 use crate::norm::{bounded, mask};
 
 const MASK: &str = "dddd dddd dddd dddd dddd dddd dddd d";
@@ -84,25 +88,28 @@ fn check_pair(s: &str) -> u32 {
         .fold(0, |n, d| n * 10 + d)
 }
 
-/// The number mod 97 of the value moved to the end, each letter as A=10 to Z=35 (R4).
-fn mod97(s: &str) -> u32 {
-    s.chars()
-        .skip(4)
-        .chain("BR".chars())
-        .chain(s.chars().skip(2).take(2))
-        .filter_map(|c| c.to_digit(36))
-        .fold(0, |r, v| {
-            if v < 10 {
-                (r * 10 + v) % 97
-            } else {
-                (r * 100 + v) % 97
-            }
-        })
-}
-
-/// Whether the check pair is 02 to 98 and the mod-97 check holds (R3, R4).
-fn check_ok(s: &str) -> bool {
-    (2..=98).contains(&check_pair(s)) && mod97(s) == 1
+/// The check pair is the one that gives remainder 1 (`iban.R4`), so it is from 02 to 98 (`iban.R3`).
+/// The number is positions 5 to 29, then `BR`, a letter being worth 10 (A) to 35 (Z).
+fn check_ok(s: &str, t: &mut impl Trace) -> bool {
+    let values = (1..).zip(s.chars().filter_map(|c| c.to_digit(36)));
+    let (country, rest) = (values.clone().take(2), values.skip(4));
+    t.note("iban.R4", || {
+        "BR goes to the end, and a letter counts as two digits (A = 10, Z = 35)".to_owned()
+    });
+    let expected = mod97_pair(t, "iban.R4", rest.chain(country));
+    let pair = check_pair(s);
+    let ok = pair == expected;
+    t.rule(
+        "iban.R3",
+        "the check digits are 02 to 98",
+        (2..=98).contains(&pair),
+    );
+    t.digit(
+        "iban.R4",
+        3..=4,
+        once(expected).map(|dd| format!("{dd:02}")),
+        ok,
+    )
 }
 
 /// The characters from position `from` up to `to` (the canonical form is ASCII).
@@ -110,12 +117,19 @@ fn part(s: &str, from: usize, to: usize) -> String {
     s.chars().skip(from).take(to - from).collect()
 }
 
+/// The steps of `isValid`, for `brasili explain`.
+pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
+    let s = canonical("iban.explain", value)?;
+    let ok = check_ok(&s, t);
+    Ok((s, ok))
+}
+
 /// Whether `value` is a Brazilian IBAN with the right check digits (`iban.R1`, `iban.R3`, `iban.R4`).
 ///
 /// Never fails: any bad value gives `false`.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    canonical("iban.isValid", value).is_ok_and(|s| check_ok(&s))
+    canonical("iban.isValid", value).is_ok_and(|s| check_ok(&s, &mut ()))
 }
 
 /// The canonical form in groups of four, separated by a space. No check of the check digits.
@@ -145,7 +159,7 @@ pub fn parse(value: &str) -> Result<String, Error> {
 /// `iban.R3` when the pair is out of range, `iban.R4` otherwise.
 pub fn get_info(value: &str) -> Result<IbanInfo, Error> {
     let s = canonical("iban.getInfo", value)?;
-    if !check_ok(&s) {
+    if !check_ok(&s, &mut ()) {
         let rule = if (2..=98).contains(&check_pair(&s)) {
             "iban.R4"
         } else {

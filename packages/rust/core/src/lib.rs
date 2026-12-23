@@ -37,6 +37,8 @@ pub mod cst_ibs_cbs;
 pub mod currency;
 pub mod date;
 pub mod email;
+#[doc(hidden)]
+pub mod explain;
 pub mod gtin;
 pub mod iban;
 pub mod ie;
@@ -67,25 +69,42 @@ pub mod voter_id;
 mod calendar;
 mod check;
 mod error;
-mod generated_area_code_area_codes;
-mod generated_bank_banks;
-mod generated_cbo_cbo;
+#[doc(hidden)]
+pub mod generated_area_code_area_codes;
+#[doc(hidden)]
+pub mod generated_bank_banks;
+#[doc(hidden)]
+pub mod generated_cbo_cbo;
 mod generated_cep_cep_ranges;
-mod generated_cest_cest;
-mod generated_cest_segments;
-mod generated_cfop_cfop;
-mod generated_cid10_cid10;
-mod generated_class_trib_class_trib;
-mod generated_cnae_cnae;
-mod generated_cst_ibs_cbs_cst_ibs_cbs;
+#[doc(hidden)]
+pub mod generated_cest_cest;
+#[doc(hidden)]
+pub mod generated_cest_segments;
+#[doc(hidden)]
+pub mod generated_cfop_cfop;
+#[doc(hidden)]
+pub mod generated_cid10_cid10;
+#[doc(hidden)]
+pub mod generated_class_trib_class_trib;
+#[doc(hidden)]
+pub mod generated_cnae_cnae;
+#[doc(hidden)]
+pub mod generated_cst_ibs_cbs_cst_ibs_cbs;
 mod generated_data;
-mod generated_legal_nature_legal_nature;
-mod generated_municipality_municipalities;
-mod generated_nbs_codes;
-mod generated_ncm_ncm;
-mod generated_pix_key_area_codes;
-mod generated_service_item_subitems;
-mod generated_state_states;
+#[doc(hidden)]
+pub mod generated_legal_nature_legal_nature;
+#[doc(hidden)]
+pub mod generated_municipality_municipalities;
+#[doc(hidden)]
+pub mod generated_nbs_codes;
+#[doc(hidden)]
+pub mod generated_ncm_ncm;
+#[doc(hidden)]
+pub mod generated_pix_key_area_codes;
+#[doc(hidden)]
+pub mod generated_service_item_subitems;
+#[doc(hidden)]
+pub mod generated_state_states;
 mod norm;
 mod random;
 mod uf;

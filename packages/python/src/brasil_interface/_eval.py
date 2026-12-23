@@ -46,10 +46,16 @@ def _error_reply(e: BrasilInterfaceError) -> dict[str, object]:
     return {"error": error}
 
 
+def _number(text: str) -> float:
+    """Read a JSON number with a point or an exponent. A whole one (2.0, 1e20) is an int."""
+    number = float(text)
+    return int(number) if number.is_integer() else number
+
+
 def respond(line: bytes) -> dict[str, object]:
     """One request line in, one response object out (PROTOCOL.md)."""
     try:
-        req: dict[str, Any] = json.loads(line)
+        req: dict[str, Any] = json.loads(line, parse_float=_number)
         fn: str = req["fn"]
         entry = REGISTRY.get(fn)
         if entry is None:

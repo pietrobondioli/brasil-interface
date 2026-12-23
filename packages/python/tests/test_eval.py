@@ -56,6 +56,13 @@ def test_non_library_exception_is_crash() -> None:
     assert "crash" in ask({"fn": "cpf.isValid", "args": []})
 
 
+def test_a_whole_number_written_as_a_float_is_an_integer() -> None:
+    """2.0 is a count of 2, and 1e20 is a count past the calendar (DEC-336)."""
+    line = '{"fn": "date.addBusinessDays", "args": ["2026-12-21", %s]}'
+    assert respond((line % "2.0").encode()) == {"returns": "2026-12-23"}
+    assert respond((line % "1e20").encode())["error"]
+
+
 def test_line_that_is_not_json_is_crash() -> None:
     """Invalid JSON on the line is a crash."""
     assert "crash" in respond(b"not json")

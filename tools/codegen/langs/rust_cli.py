@@ -434,6 +434,7 @@ def index_file(domains: list[Domain]) -> str:
         f"// {HEADER}",
         "",
         "use crate::call::{Failure, Request};",
+        "use crate::explain;",
         "use serde_json::Value;",
         "use std::sync::LazyLock;",
         "",

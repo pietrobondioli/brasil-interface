@@ -104,7 +104,7 @@ def mcp_input_variant(d: Domain, f: Function) -> dict[str, object]:
 
 
 MCP_ASSEMBLY = r"""/// Every MCP tool, assembled on first use from its header and the members that name it, in area
-/// order.
+/// order. `explain` is no spec function, so its members are written by hand.
 pub static MCP_TOOLS: LazyLock<Vec<McpTool>> =
     LazyLock::new(|| MCP_HEADERS.iter().map(mcp_tool).collect());
 
@@ -114,6 +114,7 @@ fn mcp_tool(header: &McpHeader) -> McpTool {
         .iter()
         .copied()
         .flatten()
+        .chain(explain::MCP_MEMBERS)
         .filter(|m| m.tool == header.name)
         .collect();
     let mut description = format!("{}\n\nFunctions:", header.intro);

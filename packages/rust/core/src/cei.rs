@@ -8,8 +8,9 @@
 //! ```
 
 use crate::Error;
-use crate::check::{digits, weighted};
+use crate::check::{digit_is, digits, mod10_complement, weighted};
 use crate::error::invalid_input;
+use crate::explain::{Outcome, Recorder, Trace};
 use crate::norm::{bounded, mask};
 
 const SEPARATORS: [char; 4] = ['.', '/', '-', ' '];
@@ -35,11 +36,21 @@ fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
 }
 
 /// The check digit (`cei.R3`) of the 12 digits `d`.
-fn check_digit_ok(d: &[u32]) -> bool {
-    let (base, tail) = d.split_at(11);
-    let s = weighted(base, &WEIGHTS);
-    let t = (s / 10) % 10 + s % 10;
-    tail == [(10 - t % 10) % 10]
+fn check_digit_ok(d: &[u32], t: &mut impl Trace) -> bool {
+    let s = weighted(t, "cei.R3", 1.., d, &WEIGHTS);
+    let (tens, units) = ((s / 10) % 10, s % 10);
+    t.note("cei.R3", || {
+        format!("tens and units of {s}: {tens} + {units} = {}", tens + units)
+    });
+    let dv = mod10_complement(t, "cei.R3", tens + units);
+    digit_is(t, "cei.R3", d, 12, dv)
+}
+
+/// The steps of `isValid`, for `brasili explain`.
+pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
+    let s = canonical("cei.explain", value)?;
+    let ok = check_digit_ok(&digits(&s), t);
+    Ok((s, ok))
 }
 
 /// Whether `value` is a CEI: 12 digits after normalisation, with its check digit (`cei.R1`-`cei.R3`).
@@ -47,7 +58,7 @@ fn check_digit_ok(d: &[u32]) -> bool {
 /// Never fails: any bad value gives `false`.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    canonical("cei.isValid", value).is_ok_and(|s| check_digit_ok(&digits(&s)))
+    canonical("cei.isValid", value).is_ok_and(|s| check_digit_ok(&digits(&s), &mut ()))
 }
 
 /// Mask a CEI as `XX.XXX.XXXXX/XX` (`cei.R4`). Checks the shape only.

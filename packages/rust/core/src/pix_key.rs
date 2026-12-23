@@ -6,11 +6,12 @@
 //! assert_eq!(pix_key::get_info("pix@bcb.gov.br").unwrap().r#type, "email");
 //! ```
 
-use crate::Error;
-use crate::check::{all_same, alnum_values, digits, mod11_complement, weighted};
+use crate::check::digits;
 use crate::error::invalid_input;
+use crate::explain::{Outcome, Recorder, Trace};
 use crate::generated_pix_key_area_codes::PIX_KEY_AREA_CODES;
-use crate::norm::bounded;
+use crate::norm::{bounded, trim};
+use crate::{Error, cnpj, cpf};
 
 /// The type of a valid key: `phone`, `email`, `cpf`, `cnpj` or `random`.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -24,15 +25,21 @@ const EMAIL_MAX: usize = 77;
 const CPF_LEN: usize = 11;
 const CNPJ_LEN: usize = 14;
 const RANDOM_LEN: usize = 36;
-const CPF_W1: [u32; 9] = [10, 9, 8, 7, 6, 5, 4, 3, 2];
-const CPF_W2: [u32; 10] = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2];
-const CNPJ_W1: [u32; 12] = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
-const CNPJ_W2: [u32; 13] = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+
+/// The steps of `isValid`, for `brasili explain`. Only CPF and CNPJ keys have check digits.
+pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
+    let read = reading(value, t);
+    match read {
+        // A wrong rule with no step reported is a wrong shape.
+        Err(rule) if t.checks.is_empty() => Err(invalid_input("pixKey.explain", rule)),
+        _ => Ok((trim(value).to_owned(), read.is_ok())),
+    }
+}
 
 /// Whether the value is a Pix key of one of the five types. Never fails.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    reading(value).is_ok()
+    reading(value, &mut ()).is_ok()
 }
 
 /// The type of a key that is valid by format.
@@ -42,7 +49,7 @@ pub fn is_valid(value: &str) -> bool {
 /// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) for any other value, with the rule
 /// it fails (`pixKey.R1`-`R6`, `R9`).
 pub fn get_info(value: &str) -> Result<PixKeyInfo, Error> {
-    match reading(value) {
+    match reading(value, &mut ()) {
         Ok(kind) => Ok(PixKeyInfo {
             r#type: kind.to_string(),
         }),
@@ -51,7 +58,7 @@ pub fn get_info(value: &str) -> Result<PixKeyInfo, Error> {
 }
 
 /// The type of a value that passes its format, or the rule it fails.
-fn reading(value: &str) -> Result<&'static str, &'static str> {
+fn reading(value: &str, t: &mut impl Trace) -> Result<&'static str, &'static str> {
     let s = bounded(value).ok_or("pixKey.R1")?;
     if s.starts_with('+') {
         // pixKey.R2: the DDD must be one of the 67 codes of the table (strict mode, DEC-65).
@@ -66,9 +73,9 @@ fn reading(value: &str) -> Result<&'static str, &'static str> {
         return email(s);
     }
     match s.chars().count() {
-        CPF_LEN if cpf_ok(s) => Ok("cpf"),
+        CPF_LEN if cpf_ok(s, t) => Ok("cpf"),
         CPF_LEN => Err("pixKey.R4"),
-        CNPJ_LEN if cnpj_ok(s) => Ok("cnpj"),
+        CNPJ_LEN if cnpj_ok(s, t) => Ok("cnpj"),
         CNPJ_LEN => Err("pixKey.R5"),
         RANDOM_LEN if random_ok(s) => Ok("random"),
         RANDOM_LEN => Err("pixKey.R6"),
@@ -101,31 +108,26 @@ fn email(s: &str) -> Result<&'static str, &'static str> {
     }
 }
 
-/// Eleven digits, not all the same, with the two check digits of a CPF (`pixKey.R4`). DEC-303.
-fn cpf_ok(s: &str) -> bool {
-    if !s.bytes().all(|b| b.is_ascii_digit()) {
-        return false;
+/// Eleven digits that are a valid CPF (`pixKey.R4`).
+fn cpf_ok(s: &str, t: &mut impl Trace) -> bool {
+    s.bytes().all(|b| b.is_ascii_digit()) && {
+        let ok = cpf::holds(&digits(s), t);
+        t.rule("pixKey.R4", "a key of 11 digits is a valid CPF", ok)
     }
-    let d = digits(s);
-    !all_same(&d) && check_digit_ok(&d, 9, &CPF_W1) && check_digit_ok(&d, 10, &CPF_W2)
-}
-
-/// Whether the digit at `at` is the mod-11 complement of the `weights` sum of the digits before it.
-fn check_digit_ok(d: &[u32], at: usize, weights: &[u32]) -> bool {
-    let body: Vec<u32> = d.iter().copied().take(at).collect();
-    d.get(at) == Some(&mod11_complement(weighted(&body, weights)))
 }
 
 /// Fourteen characters `0-9` and `A-Z`, with the two check digits of a CNPJ (`pixKey.R5`). DEC-303.
-fn cnpj_ok(s: &str) -> bool {
-    if !s
-        .bytes()
+fn cnpj_ok(s: &str, t: &mut impl Trace) -> bool {
+    s.bytes()
         .all(|b| b.is_ascii_digit() || b.is_ascii_uppercase())
-    {
-        return false;
-    }
-    let v = alnum_values(s);
-    check_digit_ok(&v, 12, &CNPJ_W1) && check_digit_ok(&v, 13, &CNPJ_W2)
+        && {
+            let ok = cnpj::wrong_digit_rule(s, t).is_none();
+            t.rule(
+                "pixKey.R5",
+                "a key of 14 digits or capital letters is a valid CNPJ",
+                ok,
+            )
+        }
 }
 
 /// The 8-4-4-4-12 form of a random key, lower-case hex (`pixKey.R6`).

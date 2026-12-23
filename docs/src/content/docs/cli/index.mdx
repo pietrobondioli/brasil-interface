@@ -84,13 +84,74 @@ Passe `-` como primeiro argumento para ler uma entrada por linha da entrada padr
 cat cpfs.txt | brasili cpf is-valid - --json | jq -c .
 ```
 
+### Coluna de um CSV
+
+Com `--column <nome>`, a entrada padrão é um CSV cuja primeira linha é o cabeçalho, e o valor de cada linha nessa coluna é o primeiro argumento. Sai uma linha de resultado por linha do arquivo, como acima:
+
+```sh
+cat pessoas.csv | brasili cpf is-valid - --column cpf
+cat planilha.csv | brasili cpf is-valid - --column cpf --separator ';'
+```
+
+Campos entre aspas, aspas duplicadas, vírgulas e quebras de linha dentro das aspas, fins de linha CRLF ou LF (um CR isolado também encerra a linha) e a marca de ordem de bytes UTF-8 são lidos como descreve a RFC 4180. Uma linha em branco é uma linha com valor vazio, então cada linha gera um resultado; a quebra de linha que termina o arquivo não conta como linha. O separador é a vírgula, a não ser que `--separator` indique outro caractere; use `;` para um arquivo de planilha brasileira. Uma coluna ausente, uma linha com número de campos diferente do cabeçalho ou uma entrada que não é UTF-8 saem com código `2` e não imprimem nada.
+
+## Tabelas de dados (`brasili data`)
+
+`brasili data list` imprime o nome de cada tabela incluída. `brasili data export <tabela> --format csv` imprime na saída padrão a linha de cabeçalho e uma linha por registro. A procedência (versão dos dados, licença, fontes e o aviso, quando a tabela tem um) vai para a saída de erro. `--format json` imprime um único objeto: a procedência em `provenance`, depois `columns` e `rows`, em que cada linha tem as chaves pelo nome da coluna. Se quem lê fecha o canal antes do fim, como faz `| head`, o comando para em silêncio e sai com código `0`.
+
+`data export` cobre as 18 tabelas que têm um arquivo em `spec/data`: `area-codes`, `banks`, `cbo`, `cep-ranges`, `cest`, `cest-segments`, `cfop`, `cid10`, `class-trib`, `cnae`, `cst-ibs-cbs`, `legal-nature`, `municipalities`, `nbs`, `ncm`, `pix-key-area-codes`, `service-item` e `states`. As tabelas `classifications`, `fiscal`, `holidays` e `isbnRanges` do catálogo ainda não têm esse arquivo, por isso não são exportadas.
+
+```sh
+brasili data export cbo --format csv > cbo.csv 2> cbo.NOTICE.md
+brasili data export banks --format json | jq .provenance
+```
+
+Uma célula de lista, como os códigos NCM de um item CEST, é um só campo CSV com os itens separados por `;`, e um array JSON no formato JSON. Um valor ausente é um campo CSV vazio e `null` no JSON. A tabela CBO (CC BY-ND 3.0) sai sem alterações, e o aviso dela vai junto nos dois formatos.
+
+## Dígitos verificadores passo a passo (`explain`)
+
+`brasili explain <domínio> <valor>` mostra como cada dígito verificador é calculado: os caracteres, seus valores, os pesos, os produtos, a soma, o resto, a exceção que se aplicar, o dígito esperado e o dígito encontrado. Cada passo traz o id da regra na especificação. A saída é em inglês.
+
+```sh
+brasili explain cnpj 12.ABC.345/01DE-35
+```
+
+```text
+cnpj 12ABC34501DE35
+
+Check digit at position 13
+  cnpj.R4          a letter counts as its ASCII code minus 48 (A = 17, Z = 42)
+  cnpj.R5          each value times its weight
+    position     1    2    3    4    5    6    7    8    9   10   11   12
+    character    1    2    A    B    C    3    4    5    0    1    D    E
+    value        1    2   17   18   19    3    4    5    0    1   20   21
+    weight       5    4    3    2    9    8    7    6    5    4    3    2
+    product      5    8   51   36  171   24   28   30    0    4   60   42
+
+  cnpj.R5          sum = 459
+  cnpj.R5          459 mod 11 = 8
+  cnpj.R5          11 - 8 = 3
+  cnpj.R5          expected 3, found 3: ok
+...
+valid
+```
+
+- Domínios: `boleto`, `caepf`, `cei`, `certidao`, `cnh`, `cno`, `cnpj`, `cns`, `cpf`, `credit-card`, `gtin`, `iban`, `ie`, `isbn`, `legal-process`, `nfe-key`, `nfse-key`, `pis`, `pix-code`, `pix-key`, `renavam`, `rg`, `suframa`, `vin`, `voter-id`.
+- `ie` e `rg` dependem do estado, que vem depois do valor: `brasili explain ie 110.042.490.114 SP`.
+- `iban`, `legal-process` e `certidao` usam módulo 97, e `pix-code` usa um CRC. Eles não têm pesos: a tabela mostra o resto ou o CRC depois de cada caractere.
+- `vin` é explicado no modo `strict`, o único que confere o dígito. O `isValid` é permissivo por padrão, então pode aceitar um VIN que o `explain` diz não ser válido. O texto e o campo `mode` do JSON dizem isso.
+- Quando um dígito verificador anterior está errado, o seguinte ainda é calculado a partir do dígito escrito, e o texto avisa.
+- `--json` traz os mesmos dados, em `returns`.
+
+O comando sai com `0` para um valor válido. Um dígito verificador errado imprime todos os passos e sai com `1`. Um valor fora do formato imprime o erro da biblioteca e sai com `1`. Um domínio sem dígito verificador sai com `2` e a lista de domínios.
+
 ## Códigos de saída
 
 | Código | Significado |
 |---|---|
 | `0` | Sucesso (todas as linhas processadas sem erro) |
 | `1` | Erro de execução ou de validação (por exemplo `invalid_input`, `invalid_check_digit` ou falha ao ler `stdin`) |
-| `2` | Erro de uso da CLI (subcomando desconhecido ou argumento obrigatório ausente) |
+| `2` | Erro de uso da CLI (subcomando desconhecido, argumento obrigatório ausente, nome de tabela desconhecido ou entrada CSV inválida) |
 
 ## Usando como servidor MCP
 

@@ -5043,6 +5043,27 @@
       ]
     },
     {
+      "id": "date.addBusinessDays.0043",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-07-08",
+        1e+20
+      ],
+      "expect": {
+        "error": {
+          "kind": "out_of_range",
+          "rule": "date.R18"
+        }
+      },
+      "rules": [
+        "date.R18"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-336"
+      }
+    },
+    {
       "id": "date.subBusinessDays.0001",
       "fn": "date.subBusinessDays",
       "args": [
@@ -5504,6 +5525,27 @@
       "tags": [
         "dynamic-only"
       ]
+    },
+    {
+      "id": "date.subBusinessDays.0022",
+      "fn": "date.subBusinessDays",
+      "args": [
+        "2026-07-10",
+        1e+20
+      ],
+      "expect": {
+        "error": {
+          "kind": "out_of_range",
+          "rule": "date.R19"
+        }
+      },
+      "rules": [
+        "date.R19"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-336"
+      }
     },
     {
       "id": "date.differenceInBusinessDays.0001",
