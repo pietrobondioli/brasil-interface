@@ -1,6 +1,6 @@
 # cClassTrib codes (`classTrib`)
 
-> Catalog (generated, do not edit): family `tax-and-classification-tables` · `classTrib.get` (consensus, read, no contract yet), `classTrib.isValid` (consensus, read, no contract yet)
+> Catalog (generated, do not edit): family `tax-and-classification-tables` · `classTrib.get` (consensus, read), `classTrib.isValid` (consensus, read)
 
 > This PT-BR text is the normative one (C-DOC-1). It must carry the same rule ids as `rules.pt-br.md`. This English text is a translation.
 
@@ -31,10 +31,12 @@ A record is `{code, description, cst}`: the six-digit code, its description as p
 
 ## Normalisation
 
-- C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4 and C-NORM-7 apply.
+- C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4, C-NORM-7 and C-NORM-8 apply.
 - Separators (C-NORM-3): the ASCII space at any position (DEC-11). The page prints no separator. A hyphen or a dot is an invalid character.
 - Canonical form: six ASCII digits, for example `000001`.
 - Display mask: none. There is no `format`.
+- When a value fails both the shape rule (R1) and the membership rule (R2), the rule reported is R1 (DEC-242). The table is built and checked by `spec/tools/classtrib_data.py` (DEC-241).
+- Validity (DEC-245): 220001, 220002 and 220003 ended on 2026-01-01. They stay valid, because a row counts if it was ever in force (C-SIG-11), and `get` returns their `validUntil`. A date argument (`asOf`) can come later without breaking this.
 
 ## Rules
 
@@ -42,7 +44,7 @@ A record is `{code, description, cst}`: the six-digit code, its description as p
 |---|---|---|---|---|---|
 | `classTrib.R1` | A cClassTrib code has six digits. Its first three digits are a CST code, so every code begins with one of the 18 CST codes (DEC-129) | get, isValid | `svrs-cclasstrib`, cClassTrib list and CST list | consensus | read |
 | `classTrib.R2` | A code is valid when it is one of the 173 codes on the SVRS page (DEC-128) | isValid | `svrs-cclasstrib`, cClassTrib list | consensus | read |
-| `classTrib.R3` | `get` returns the code, its description and its CST, as printed on the page | get | `svrs-cclasstrib`, cClassTrib list | convention | n/a |
+| `classTrib.R3` | `get` returns the code, its description, its CST and its validity: `validFrom` (the page's start date) and `validUntil` (the end date, null while the row is in force). A row that ended is still valid (C-SIG-11, DEC-245) | get | `svrs-cclasstrib`, cClassTrib list | convention | n/a |
 
 ## Edge cases
 

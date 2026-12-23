@@ -167,6 +167,7 @@ def row_table(name: str, stem: str, table: RowTable) -> list[str]:
 
 TUPLE_ARGS_WIDTH = 60  # rustfmt's fn_call_width for a tuple of table cells
 ALIAS_WIDTH = 100  # rustfmt's max_width for a row type alias
+TUPLE_WIDTH = 60  # rustfmt's fn_call_width: a tuple type wider than this breaks one item per line
 
 
 def tuple_lines(cells: list[str], head: str, tail: str) -> list[str]:
@@ -182,8 +183,6 @@ def large_table(name: str, table: RowTable) -> str:
     nullable = [any(row[i] is None for row in table.rows) for i in range(len(table.columns))]
     types = ["Option<&'static str>" if none else "&'static str" for none in nullable]
     row = f"{names.pascal(name.lower())}Row"
-    # A one-column row is the bare value: `(x)` is not a tuple, and rustc warns about its parentheses.
-    single = len(table.columns) == 1
 
     def cell(value: str | None, *, none: bool) -> str:
         if value is None:
@@ -191,19 +190,19 @@ def large_table(name: str, table: RowTable) -> str:
         text = json.dumps(value, ensure_ascii=False)
         return f"Some({text})" if none else text
 
-    body = [
-        line
-        for r in table.rows
-        for line in (
-            [f"    {cell(r[0], none=nullable[0])},"]
-            if single
-            else tuple_lines([cell(v, none=n) for v, n in zip(r, nullable, strict=True)], "    ", ",")
-        )
-    ]
-    one = f"pub type {row} = {types[0]};" if single else f"pub type {row} = ({', '.join(types)});"
-    # rustfmt packs short values several to a line; a one-value row keeps one value per line instead.
-    skip = ["#[rustfmt::skip]"] if single else []
-    alias = [one] if len(one) <= ALIAS_WIDTH or single else [f"pub type {row} = (", *(f"    {t}," for t in types), ");"]
+    if len(types) == 1:  # a one-column row is a bare value, not a 1-tuple: "(x)" is a parenthesised type or value
+        body = [f"    {cell(r[0], none=nullable[0])}," for r in table.rows]
+        alias = [f"pub type {row} = {types[0]};"]
+    else:
+        body = [
+            line
+            for r in table.rows
+            for line in tuple_lines([cell(v, none=n) for v, n in zip(r, nullable, strict=True)], "    ", ",")
+        ]
+        inner = ", ".join(types)
+        one = f"pub type {row} = ({inner});"
+        wide = len(one) > ALIAS_WIDTH or len(inner) > TUPLE_WIDTH
+        alias = [f"pub type {row} = (", *(f"    {t}," for t in types), ");"] if wide else [one]
     return "\n".join(
         [
             f"// {HEADER}",
@@ -212,7 +211,9 @@ def large_table(name: str, table: RowTable) -> str:
             *alias,
             "",
             f"/// {table.rule}.",
-            *skip,
+            # rustfmt packs values of 10 characters or less several to a line (short_array_element_width_threshold):
+            # a table of those keeps one value per line only under rustfmt::skip.
+            *(["#[rustfmt::skip]"] if len(types) == 1 and all(len(b.strip().removesuffix(",")) <= 10 for b in body) else []),
             f"pub static {name}: &[{row}] = &[",
             *body,
             "];",

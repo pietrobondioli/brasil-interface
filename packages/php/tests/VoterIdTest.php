@@ -8,6 +8,7 @@ use BrasilInterface\BrasilInterfaceException;
 use BrasilInterface\ErrorKind;
 use BrasilInterface\Mode;
 use BrasilInterface\VoterId;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 final class VoterIdTest extends TestCase
@@ -44,6 +45,7 @@ final class VoterIdTest extends TestCase
     }
 
     /** Every pair of check digits for several heads and both modes, against voterId.R5 to R7 written out here. */
+    #[Group('skip-coverage')]
     public function testEveryCheckDigitPairFollowsTheRemainderRules(): void
     {
         foreach ([1, 2, 28] as $uf) {
