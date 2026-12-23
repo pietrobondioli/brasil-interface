@@ -19,7 +19,7 @@ defmodule BrasilInterface.BcbChecksTest do
              BcbPtax.get_rate("\uFEFFUSD", "2024-03-15")
   end
 
-  test "a PTAX currency that is not text, or is over 256 code points, is invalid_input" do
+  test "a PTAX currency that is not text is invalid_input, and one over 256 code points is invalid_argument (C-NORM-8)" do
     assert {:error, %Error{kind: :invalid_input, field: "currency", rule: "bcbPtax.R1"}} =
              BcbPtax.get_rate(nil, "2024-03-15")
 
@@ -28,7 +28,7 @@ defmodule BrasilInterface.BcbChecksTest do
 
     long = String.duplicate("A", 257)
 
-    assert {:error, %Error{kind: :invalid_input, field: "currency"}} =
+    assert {:error, %Error{kind: :invalid_argument, field: "currency", rule: "C-NORM-8"}} =
              BcbPtax.get_rate(long, "2024-03-15")
   end
 
@@ -53,7 +53,7 @@ defmodule BrasilInterface.BcbChecksTest do
     assert_raise Error, fn -> BcbFocus.get_expectations!("") end
   end
 
-  test "a Focus indicator that is not text, or is over 256 code points, is invalid_input" do
+  test "a Focus indicator that is not text is invalid_input, and one over 256 code points is invalid_argument (C-NORM-8)" do
     assert {:error, %Error{kind: :invalid_input, field: "indicator", rule: "bcbFocus.R1"}} =
              BcbFocus.get_expectations(42)
 
@@ -62,7 +62,7 @@ defmodule BrasilInterface.BcbChecksTest do
 
     long = String.duplicate("A", 257)
 
-    assert {:error, %Error{kind: :invalid_input, field: "indicator"}} =
+    assert {:error, %Error{kind: :invalid_argument, field: "indicator", rule: "C-NORM-8"}} =
              BcbFocus.get_expectations(long)
   end
 

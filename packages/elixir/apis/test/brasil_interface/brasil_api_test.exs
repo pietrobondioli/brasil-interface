@@ -63,6 +63,21 @@ defmodule BrasilInterface.BrasilApiTest do
     assert_raise Error, fn -> BrasilApi.cptec!(0) end
   end
 
+  test "a null identifier is invalid_input before any request (DEC-342)" do
+    assert {:error, %Error{kind: :invalid_input, field: "cnpj"}} = BrasilApi.cnpj(nil)
+    assert {:error, %Error{kind: :invalid_input, field: "ddd"}} = BrasilApi.ddd(nil)
+    assert {:error, %Error{kind: :invalid_input, field: "isbn"}} = BrasilApi.isbn(nil)
+    assert {:error, %Error{kind: :invalid_input, field: "code"}} = BrasilApi.ncm(nil)
+
+    assert {:error, %Error{kind: :invalid_input, field: "domain"}} =
+             BrasilApi.registro_br_availability(nil)
+  end
+
+  test "a city over 256 code points is invalid_input (C-NORM-8)" do
+    assert {:error, %Error{kind: :invalid_input, field: "city", rule: "C-NORM-8"}} =
+             Cep.get_info_by_address("SP", String.duplicate("a", 257), "Rua")
+  end
+
   test "a CEP that is not 8 digits is invalid_input before any request, in every provider" do
     assert {:error, %Error{kind: :invalid_input, field: "cep", rule: "cep.R9"}} =
              Cep.get_address_info("1310100")

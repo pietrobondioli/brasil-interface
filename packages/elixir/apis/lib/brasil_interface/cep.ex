@@ -179,14 +179,20 @@ defmodule BrasilInterface.Cep do
   end
 
   # A city or street once trimmed: at least 3 characters, valid UTF-8 (cep.R13). Else invalid_input.
+  # Over 256 code points is invalid_input too, under C-NORM-8, before the trim (DEC-345).
   defp term_of(fun, field, value) do
-    term = Text.trim(value)
+    if Text.over_cap?(value) do
+      {:error,
+       Error.bad_input(fun, field, "C-NORM-8", "#{fun}: #{field} is over 256 code points")}
+    else
+      term = Text.trim(value)
 
-    if String.valid?(term) and length(String.codepoints(term)) >= 3,
-      do: {:ok, term},
-      else:
-        {:error,
-         Error.bad_input(fun, field, "cep.R13", "#{fun}: #{field} has fewer than 3 characters")}
+      if String.valid?(term) and length(String.codepoints(term)) >= 3,
+        do: {:ok, term},
+        else:
+          {:error,
+           Error.bad_input(fun, field, "cep.R13", "#{fun}: #{field} has fewer than 3 characters")}
+    end
   end
 
   defp encode(term), do: URI.encode(term, &URI.char_unreserved?/1)

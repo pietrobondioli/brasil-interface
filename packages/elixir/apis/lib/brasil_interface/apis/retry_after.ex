@@ -2,9 +2,11 @@
 defmodule BrasilInterface.Apis.RetryAfter do
   @moduledoc false
   # The HTTP-date form of Retry-After (C-NET-3). The three forms of RFC 9110 section 5.6.7 are read as
-  # UTC, with no locale or time zone. A weekday name is not checked, as in the TS client.
+  # UTC, with no locale or time zone. The weekday is one of the seven names (DEC-344).
 
   @months ~w(Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec)
+  @short_days "Mon|Tue|Wed|Thu|Fri|Sat|Sun"
+  @long_days "Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday"
   # DEC-343: a wait longer than this is no wait.
   @max_seconds 2_147_483_647
 
@@ -15,9 +17,9 @@ defmodule BrasilInterface.Apis.RetryAfter do
   @spec seconds(String.t()) :: non_neg_integer() | nil
   def seconds(text) do
     forms = [
-      ~r/\A[A-Z][a-z]{2}, (?<day>[0-9]{2}) (?<month>[A-Z][a-z]{2}) (?<year>[0-9]{4}) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) GMT\z/,
-      ~r/\A[A-Z][a-z]{5,8}, (?<day>[0-9]{2})-(?<month>[A-Z][a-z]{2})-(?<year>[0-9]{2}) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) GMT\z/,
-      ~r/\A[A-Z][a-z]{2} (?<month>[A-Z][a-z]{2}) (?<day>[ 0-9][0-9]) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) (?<year>[0-9]{4})\z/
+      ~r/\A(?:#{@short_days}), (?<day>[0-9]{2}) (?<month>[A-Z][a-z]{2}) (?<year>[0-9]{4}) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) GMT\z/,
+      ~r/\A(?:#{@long_days}), (?<day>[0-9]{2})-(?<month>[A-Z][a-z]{2})-(?<year>[0-9]{2}) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) GMT\z/,
+      ~r/\A(?:#{@short_days}) (?<month>[A-Z][a-z]{2}) (?<day>[ 0-9][0-9]) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) (?<year>[0-9]{4})\z/
     ]
 
     case Enum.find_value(forms, &Regex.named_captures(&1, text)) do

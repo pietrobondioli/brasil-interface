@@ -3,6 +3,7 @@ defmodule BrasilInterface.Apis.HttpTest do
 
   alias BrasilInterface.Apis.Error
   alias BrasilInterface.Apis.Http
+  alias BrasilInterface.Apis.Transport
 
   @default "https://api.example.test/"
   @limit 10 * 1024 * 1024
@@ -313,7 +314,7 @@ defmodule BrasilInterface.Apis.HttpTest do
   end
 
   test "the request keeps the brackets of an IPv6 host, and brackets in the path are percent-encoded (DEC-350, DEC-348)" do
-    assert Http.wire("http://[::1]:8443/a[b]") == "http://[::1]:8443/a%5Bb%5D"
+    assert Transport.wire("http://[::1]:8443/a[b]") == "http://[::1]:8443/a%5Bb%5D"
   end
 
   # DEC-347: httpc resends a GET on a kept-alive connection that the server closed without a reply.
@@ -329,6 +330,158 @@ defmodule BrasilInterface.Apis.HttpTest do
 
     assert Enum.count(targets(), &(&1 == "/silent")) == 3
     Process.exit(server, :kill)
+  end
+
+  test "a baseUrl with user info, a backslash, a dot segment or a bad port is invalid_argument, and never shows the user info" do
+    for url <- [
+          "https://user:secret@api.example.test",
+          "https://api.example.test\\x",
+          "https://api.example.test:08080",
+          "https://api.example.test:",
+          "https://api.example.test:65536",
+          "https://api.example.test/a/../b",
+          "https://api.example.test/./b",
+          "https://api.example.test/%2e%2E/b",
+          "https://api.example.test%41"
+        ] do
+      assert {:error, %Error{kind: :invalid_argument, field: "baseUrl"} = error} =
+               Http.client("ibge.listStates", @default, base_url: url)
+
+      refute error.message =~ "user"
+      refute error.message =~ "secret"
+    end
+  end
+
+  test "a Retry-After date has one of the seven weekday names (DEC-344)" do
+    assert Http.retry_after("Xyz, 06 Nov 1994 08:49:37 GMT") == nil
+    assert Http.retry_after("Xyzday, 06-Nov-94 08:49:37 GMT") == nil
+    assert Http.retry_after("Xyz Nov  6 08:49:37 1994") == nil
+  end
+
+  test "a body cut short, or a chunked body without its last chunk, is a network error after two retries" do
+    short = "HTTP/1.1 200 OK\r\nContent-Length: 100\r\nConnection: close\r\n\r\n[]"
+
+    chunked =
+      "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n2\r\n[]\r\n"
+
+    for reply <- [short, chunked] do
+      {result, targets} = get_from(fn _target -> reply end)
+      assert kind(result) == :network
+      assert length(targets) == 3
+    end
+  end
+
+  test "a byte order mark is kept, so the body is not JSON (DEC-341)" do
+    {result, targets} =
+      get_from(fn _target -> response("200 OK", <<0xEF, 0xBB, 0xBF>> <> "[]") end)
+
+    assert {:ok, %{text: text}} = result
+    assert Http.json(text) == nil
+    assert length(targets) == 1
+  end
+
+  test "a 2xx body that never ends is cut off at 10 MiB, and its connection is closed (DEC-340)" do
+    parent = self()
+    head = "HTTP/1.1 200 OK\r\nContent-Length: 1000000000000\r\nConnection: close\r\n\r\n"
+    server = spawn(fn -> endless_server(parent, head, 0) end)
+    assert_receive {:port, port}, 5_000
+    {:ok, client} = Http.client("ibge.listStates", "http://127.0.0.1:#{port}", timeout: 20_000)
+
+    assert {:error, %Error{kind: :upstream}} = Http.get(client, "/x")
+    assert_receive :closed, 5_000
+    Process.exit(server, :kill)
+  end
+
+  test "a 429 body that never ends is ended by the timeout on each try, and each connection is closed (DEC-340)" do
+    parent = self()
+
+    head =
+      "HTTP/1.1 429 Too Many Requests\r\nContent-Length: 1000000000000\r\nConnection: close\r\n\r\n"
+
+    server = spawn(fn -> endless_server(parent, head, 20) end)
+    assert_receive {:port, port}, 5_000
+    {:ok, client} = Http.client("ibge.listStates", "http://127.0.0.1:#{port}", timeout: 200)
+
+    assert {:error, %Error{kind: :timeout}} = Http.get(client, "/x")
+    assert_receive :closed, 5_000
+    assert_receive :closed, 5_000
+    assert_receive :closed, 5_000
+    Process.exit(server, :kill)
+  end
+
+  test "a URL httpc cannot read is a network error, with no reply (C-ERR-2)" do
+    # Http.get never builds such a URL: a `%` not starting an escape is percent-encoded (DEC-348).
+    client = %{function: "x.y", base_url: "http://127.0.0.1:1", timeout: 1_000, user_agent: "x"}
+
+    assert {:error, %Error{kind: :network}} = Transport.request(client, "/%zz")
+  end
+
+  test "an IPv6 literal host is reached over IPv6 (DEC-350)" do
+    case :gen_tcp.listen(0, [
+           :binary,
+           :inet6,
+           active: false,
+           reuseaddr: true,
+           ip: {0, 0, 0, 0, 0, 0, 0, 1}
+         ]) do
+      {:ok, socket} ->
+        {:ok, port} = :inet.port(socket)
+
+        spawn(fn ->
+          for _call <- 1..2 do
+            {:ok, conn} = :gen_tcp.accept(socket)
+            {:ok, _request} = :gen_tcp.recv(conn, 0)
+            :ok = :gen_tcp.send(conn, response("200 OK", "[]"))
+            :gen_tcp.close(conn)
+          end
+        end)
+
+        {:ok, client} =
+          Http.client("ibge.listStates", @default,
+            base_url: "http://[::1]:#{port}",
+            timeout: 5_000
+          )
+
+        # The second call finds the IPv6 profile already started.
+        assert {:ok, %{status: 200}} = Http.get(client, "/x")
+        assert {:ok, %{status: 200}} = Http.get(client, "/x")
+        :gen_tcp.close(socket)
+
+      {:error, _reason} ->
+        # This machine has no IPv6 loopback, so there is no socket to reach.
+        :ok
+    end
+  end
+
+  # Accepts each connection, reads its request, sends `head`, then sends a body that does not end.
+  # `pause` is in milliseconds between the 64 KiB pieces. Reports :closed when a send fails.
+  defp endless_server(parent, head, pause) do
+    {:ok, socket} =
+      :gen_tcp.listen(0, [:binary, active: false, reuseaddr: true, ip: {127, 0, 0, 1}])
+
+    {:ok, port} = :inet.port(socket)
+    send(parent, {:port, port})
+    endless_accept(socket, parent, head, pause)
+  end
+
+  defp endless_accept(socket, parent, head, pause) do
+    {:ok, conn} = :gen_tcp.accept(socket)
+    {:ok, _request} = :gen_tcp.recv(conn, 0)
+    :ok = :gen_tcp.send(conn, head)
+    flood(conn, pause)
+    send(parent, :closed)
+    endless_accept(socket, parent, head, pause)
+  end
+
+  defp flood(conn, pause) do
+    case :gen_tcp.send(conn, String.duplicate("a", 65_536)) do
+      :ok ->
+        if pause > 0, do: Process.sleep(pause)
+        flood(conn, pause)
+
+      {:error, _reason} ->
+        :ok
+    end
   end
 
   defp response(status_line, body) do

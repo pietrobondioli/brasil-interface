@@ -1,12 +1,13 @@
 # Copyright 2023-2026 Pietro Bondioli
 defmodule BrasilInterface.Apis.Http do
   @moduledoc false
-  # The GET client of every network function (C-NET-2 to C-NET-6): :httpc with redirects off,
-  # at most two retries on network, timeout, 502, 503 and 504 (1 s, then 2 s), and Retry-After
-  # read on 429. Nothing here calls a live service: the tests point `base_url` at a replay.
+  # The GET client of every network function (C-NET-2 to C-NET-6): the URL and the options are checked
+  # here, the retries are here, and each try is `BrasilInterface.Apis.Transport.request/2`. Nothing here
+  # calls a live service: the tests point `base_url` at a replay.
 
   alias BrasilInterface.Apis.Error
   alias BrasilInterface.Apis.RetryAfter
+  alias BrasilInterface.Apis.Transport
 
   @version "0.1.0"
   @default_timeout 10_000
@@ -14,10 +15,6 @@ defmodule BrasilInterface.Apis.Http do
   @longest 2_147_483_647
   @waits [1000, 2000]
   @retry_status [502, 503, 504]
-  # DEC-340: a 2xx or 404 body is read up to this many bytes, and must be UTF-8 (DEC-341).
-  @max_body 10 * 1024 * 1024
-  # DEC-348: chars the transport refuses in a base URL, and a % not starting an escape.
-  @refused ~r/["<>\\^`{|}\[\]]|%(?![0-9A-Fa-f]{2})/
   @declared [:base_url, :timeout, :user_agent]
 
   @typedoc "A client option, shared by every network function (C-NET-5)."
@@ -77,14 +74,34 @@ defmodule BrasilInterface.Apis.Http do
     end
   end
 
-  # C-NET-2 (DEC-97): an absolute http or https URL with a host and no query or fragment, read by
-  # the platform's URI parser. The path goes at the end, so a `?` or `#` would swallow it.
+  # C-NET-2 (DEC-97): an absolute http or https URL with a host and no query, fragment or backslash,
+  # read by the platform's URI parser. The path goes at the end, so a `?` or `#` would swallow it.
   defp absolute_url?(url) do
-    %URI{scheme: scheme, host: host, port: port} = URI.parse(url)
+    %URI{scheme: scheme, host: host} = URI.parse(url)
 
-    Regex.match?(~r/\A[!-~]+\z/, url) and not String.contains?(url, ["?", "#"]) and
-      scheme in ["http", "https"] and is_binary(host) and host != "" and port in 1..65_535
+    Regex.match?(~r/\A[!-~]+\z/, url) and not String.contains?(url, ["?", "#", "\\"]) and
+      scheme in ["http", "https"] and is_binary(host) and host != "" and one_host?(url)
   end
+
+  # DEC-348, DEC-350: the authority names one host, with no user info and no `%`, and its port is 1 to
+  # 65535 written with no leading zero. A dot segment in the path is refused too.
+  defp one_host?(url) do
+    [_scheme, rest] = String.split(url, "//", parts: 2)
+    [authority | segments] = String.split(rest, "/")
+
+    not String.contains?(authority, ["@", "%"]) and not Enum.any?(segments, &dot_segment?/1) and
+      port_ok?(authority)
+  end
+
+  # The text after the last colon, unless that colon is inside the brackets of an IPv6 literal.
+  defp port_ok?(authority) do
+    case Regex.run(~r/:([^:\]]*)\z/, authority, capture: :all_but_first) do
+      nil -> true
+      [port] -> Regex.match?(~r/\A[1-9][0-9]{0,4}\z/, port) and String.to_integer(port) <= 65_535
+    end
+  end
+
+  defp dot_segment?(segment), do: Regex.match?(~r/\A(?:\.|%2[eE]){1,2}\z/, segment)
 
   @doc "Runs `parse`, whose shape errors are raised, and gives its value or the error."
   @spec shaped(String.t(), (-> term())) :: {:ok, term()} | {:error, Error.t()}
@@ -132,7 +149,7 @@ defmodule BrasilInterface.Apis.Http do
   def get(client, path, refusal \\ nil), do: send_get(client, path, refusal, 0)
 
   defp send_get(client, path, refusal, attempt) do
-    result = request(client, path)
+    result = Transport.request(client, path)
     outcome(result, client, path, refusal, attempt)
   end
 
@@ -208,78 +225,6 @@ defmodule BrasilInterface.Apis.Http do
     end
   end
 
-  # One request, with no retry. `timeout` is the deadline of the whole request, connect and body
-  # included (C-NET-2). A 429 is rate_limited, with the Retry-After it carried.
-  defp request(client, path) do
-    url = String.to_charlist(wire(client.base_url) <> path)
-
-    # httpc resends a GET that a kept-alive connection lost without a reply (DEC-347). A connection
-    # per request stops that, so each try is one request and the client's retries are the only ones.
-    headers = [
-      {~c"accept", ~c"application/json"},
-      {~c"connection", ~c"close"},
-      {~c"user-agent", String.to_charlist(client.user_agent)}
-    ]
-
-    # httpc resends a 503 that has Retry-After by itself (autoretry defaults to infinity). C-NET-3
-    # allows only the client's own retries, so the option is off.
-    options = [
-      autoredirect: false,
-      autoretry: 0,
-      ssl: [
-        verify: :verify_peer,
-        cacerts: :public_key.cacerts_get(),
-        customize_hostname_check: [match_fun: :public_key.pkix_verify_hostname_match_fun(:https)]
-      ]
-    ]
-
-    task =
-      Task.async(fn -> :httpc.request(:get, {url, headers}, options, body_format: :binary) end)
-
-    case Task.yield(task, client.timeout) || Task.shutdown(task, :brutal_kill) do
-      nil ->
-        {:error, Error.new(:timeout, client.function, "#{client.function}: timeout", "C-ERR-2")}
-
-      {:ok, result} ->
-        reply(result, client)
-    end
-  end
-
-  defp reply({:ok, {{_version, 429, _reason}, reply_headers, _body}}, client) do
-    {:error,
-     Error.new(:rate_limited, client.function, "#{client.function}: HTTP 429", "C-ERR-2",
-       retry_after: retry_after_header(reply_headers)
-     )}
-  end
-
-  # DEC-340, DEC-341: a 2xx or 404 body is read, up to 10 MiB and as UTF-8. Another status is not read.
-  defp reply({:ok, {{_version, status, _reason}, _headers, body}}, client)
-       when status in 200..299 or status == 404 do
-    cond do
-      byte_size(body) > @max_body -> {:error, broken(client, "reply body is over 10 MiB")}
-      not String.valid?(body) -> {:error, broken(client, "reply body is not UTF-8")}
-      true -> {:ok, %{status: status, text: body}}
-    end
-  end
-
-  defp reply({:ok, {{_version, status, _reason}, _headers, _body}}, _client),
-    do: {:ok, %{status: status, text: ""}}
-
-  defp reply({:error, _reason}, client),
-    do: {:error, Error.new(:network, client.function, "#{client.function}: network", "C-ERR-2")}
-
-  defp retry_after_header(headers) do
-    case Enum.find(headers, fn {name, _value} -> name == ~c"retry-after" end) do
-      {_name, value} ->
-        value
-        |> to_string()
-        |> retry_after()
-
-      nil ->
-        nil
-    end
-  end
-
   defp retry(client, path, refusal, attempt, failure) do
     if attempt < length(@waits) do
       wait = Enum.at(@waits, attempt)
@@ -292,23 +237,6 @@ defmodule BrasilInterface.Apis.Http do
 
   defp upstream(client, status),
     do: Error.new(:upstream, client.function, "#{client.function}: HTTP #{status}", "C-ERR-2")
-
-  defp broken(client, message),
-    do: Error.new(:upstream, client.function, "#{client.function}: #{message}", "C-ERR-2")
-
-  # DEC-348: a char the transport refuses is percent-encoded, in the base URL as it is sent. The brackets of an
-  # IPv6 literal in the host stay (DEC-350); httpc refuses brackets anywhere else.
-  @doc false
-  @spec wire(String.t()) :: String.t()
-  def wire(url) do
-    [_all, scheme, host, rest] = Regex.run(~r{\A([^:/]+://)(\[[^\]]*\]|[^/]*)(.*)\z}s, url)
-    scheme <> host_text(host) <> encode(rest)
-  end
-
-  defp host_text("[" <> _rest = literal), do: literal
-  defp host_text(host), do: encode(host)
-
-  defp encode(text), do: Regex.replace(@refused, text, &:uri_string.quote/1)
 
   defp bad(function, field, rule, message),
     do: {:error, Error.bad_argument(function, field, rule, "#{function}: #{message}")}
