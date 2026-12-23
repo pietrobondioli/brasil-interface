@@ -34,6 +34,11 @@ test: ## Native unit tests with the race detector; fails below 100% statement co
 TEST_MEMORY := 2G
 # SHARD=0/2 runs core and SHARD=1/2 the apis module, each in its own job (mutation.yml): gremlins's disk and memory grow
 # with every mutant. Empty runs both and sums them.
+ifneq ($(SHARD),)
+ifeq ($(filter 0/2 1/2,$(SHARD)),)
+$(error SHARD must be 0/2 (core) or 1/2 (apis), not "$(SHARD)")
+endif
+endif
 RUN_CORE := $(if $(filter 1/2,$(SHARD)),,1)
 RUN_APIS := $(if $(filter 0/2,$(SHARD)),,1)
 

@@ -16,25 +16,35 @@ from pathlib import Path
 SHARD = re.compile(r"(?P<unit>.+)-(?P<k>\d+)of(?P<n>\d+)")
 
 
-def join(results: Path) -> None:
-    """Write `<unit>.json` for each unit whose shards are all there, and remove the shard files."""
+def join(results: Path) -> list[str]:
+    """Write `<unit>.json` for each unit whose shards are all readable, and remove the shard files.
+
+    Return the problems: a unit left without a result, and why.
+    """
     shards: dict[tuple[str, int], dict[int, Path]] = defaultdict(dict)
     for path in sorted(results.glob("*.json")):
         found = SHARD.fullmatch(path.stem)
         if found:
             shards[found["unit"], int(found["n"])][int(found["k"])] = path
+    problems: list[str] = []
     for (unit, n), files in shards.items():
-        if set(files) == set(range(1, n + 1)):
-            total = {"killed": 0, "total": 0}
-            for path in files.values():
-                data = json.loads(path.read_text(encoding="utf-8"))
-                total = {key: total[key] + data[key] for key in total}
-            (results / f"{unit}.json").write_text(json.dumps(total), encoding="utf-8")
+        if set(files) != set(range(1, n + 1)):
+            problems.append(f"{unit}: shards {sorted(files)} of {n}, a shard is missing; no result")
         else:
-            sys.stderr.write(f"{unit}: shards {sorted(files)} of {n}; no result\n")
+            try:
+                total = {"killed": 0, "total": 0}
+                for path in files.values():
+                    data = json.loads(path.read_text(encoding="utf-8"))
+                    total = {key: total[key] + data[key] for key in total}
+            except (OSError, ValueError, KeyError, TypeError) as error:
+                problems.append(f"{unit}: a shard is unreadable ({error.__class__.__name__}); no result")
+            else:
+                (results / f"{unit}.json").write_text(json.dumps(total), encoding="utf-8")
         for path in files.values():
             path.unlink()
+    return problems
 
 
 if __name__ == "__main__":
-    join(Path(sys.argv[1]))
+    for problem in join(Path(sys.argv[1])):
+        sys.stdout.write(problem + "\n")

@@ -105,13 +105,24 @@ def survivors(unit_dir: str, changed: list[str], root: Path = ROOT) -> list[Surv
     return sorted((s for s in found if s[0] in set(changed)), key=lambda s: (s[0], s[1] or 0, s[2]))
 
 
-def main(argv: list[str]) -> None:
-    """Print the survivors in the changed files as a Markdown list."""
-    found = survivors(argv[0], argv[1:])
-    lines = [f"## Surviving mutants in the changed files: {argv[0]}", ""]
-    lines += [f"- `{path}{'' if line is None else f':{line}'}` {what}" for path, line, what in found]
+def one_line(text: str) -> str:
+    """Show a carriage return or newline as an escape, so mutant text stays on one log line."""
+    return text.replace("\r", "\\r").replace("\n", "\\n")
+
+
+def render(unit_dir: str, found: list[Survivor]) -> str:
+    """Return the survivors as a Markdown list, one line each."""
+    lines = [f"## Surviving mutants: {unit_dir}", ""]
+    for path, line, what in found:
+        where = path if line is None else f"{path}:{line}"
+        lines.append(f"- `{one_line(where)}` {one_line(what)}")
     lines += [] if found else ["None."]
-    sys.stdout.write("\n".join(lines) + "\n")
+    return "\n".join(lines) + "\n"
+
+
+def main(argv: list[str]) -> None:
+    """Print the survivors in the changed files, or in the whole unit."""
+    sys.stdout.write(render(argv[0], survivors(argv[0], argv[1:])))
 
 
 if __name__ == "__main__":

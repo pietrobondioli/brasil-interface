@@ -9,9 +9,10 @@ The repo is public and will use self-hosted runners. The rule: **code from a pul
 | `pull_request` from a fork | GitHub-hosted only | read-only (`contents: read`) | none |
 | `pull_request` from a branch in this repo | GitHub-hosted only | read-only | none |
 | `push` to `main` | self-hosted when `vars.TRUSTED_RUNNER_LABEL` is set, else GitHub-hosted | `contents: read` | none |
-| `schedule`, `workflow_dispatch` on `main` (mutation) | self-hosted when the label is set | `contents: read`; the issue job adds `issues: write` | none |
+| `schedule`, `workflow_dispatch` on `main` (mutation) | self-hosted when the label is set | `contents: read` | none |
+| mutation issue job (`mutation.yml`, `issue`, main only, after the ratchet) | GitHub-hosted (`ubuntu-latest`) | `contents: read`; only this job adds `issues: write` | none |
 | `pull_request` touching the CLI build (`cli-build.yml`) | GitHub-hosted only (Linux, macOS, Windows) | read-only | none |
-| `workflow_dispatch` on another branch (mutation) | GitHub-hosted only | `contents: read`; a `full` run reports the scores, but no issue and no baseline change | none |
+| `workflow_dispatch` on another branch (mutation) | GitHub-hosted only | `contents: read`; a `full` run reports the scores, but no issue job and no baseline change | none |
 | release (`release.yml`, tags `<id>-v<version>`) | GitHub-hosted only | widened per job | only in the `release` or `release-apis` environment, after a required review |
 
 Same-repo pull requests stay on GitHub-hosted runners on purpose. The runner group can only allow or deny by workflow ref, and a fork pull request and a same-repo pull request share the same ref shape (`refs/pull/N/merge`). Allowing one would allow the other. Members lose nothing: the same checks run on GitHub-hosted runners.
@@ -26,7 +27,7 @@ A fork can edit any workflow file in its pull request, so no single line in a wo
 2. **Approval for outside contributors (repo setting).** Actions runs from every outside contributor wait for a maintainer to approve them (`fork-pr-contributor-approval: all_external_contributors`). Read the workflow diff before approving.
 3. **Job-level runner choice.** Every job picks `vars.TRUSTED_RUNNER_LABEL` only for `push` to `main` (or scheduled and manual runs on `main`), and `ubuntu-latest` otherwise. Until the variable is set, everything runs on GitHub-hosted runners.
 4. **Guard step.** The first step of every job that may run self-hosted fails when `runner.environment == 'self-hosted'` and the event is not trusted. It catches a misconfigured runner group.
-5. **Least privilege.** Every workflow starts with `permissions: contents: read`; a job widens only what it needs (`security-events: write` for CodeQL upload, `issues: write` for the mutation issue). Checkout uses `persist-credentials: false`.
+5. **Least privilege.** Every workflow starts with `permissions: contents: read`; a job widens only what it needs (`security-events: write` for CodeQL upload, `issues: write` for the mutation issue job, main only). Checkout uses `persist-credentials: false`.
 6. **No secrets in pull request workflows.** None of `ci.yml`, `codeql.yml`, `spec.yml` reads a secret. Fork pull requests get no secrets from GitHub anyway; the rule keeps same-repo pull requests the same.
 7. **Release credentials behind a reviewer.** Only the publish jobs of `release.yml` hold a publishing credential, and only in the `release` or `release-apis` environment, after Pietro approves. Every registry but Maven Central and the PHP mirror uses OIDC trusted publishing, so there is no long-lived secret for it at all. Section 6 has the details.
 

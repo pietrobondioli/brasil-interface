@@ -5,10 +5,11 @@
 # A unit too big for one job runs in shards (SHARDS below): one job per shard writes <unit>-<k>of<n>.json, and the
 # ratchet joins them (scripts/mutation_join.py). A missing shard leaves the unit without a result: a drop.
 #
-# On main (nightly or manual) the ratchet judges the scores. A manual run on another branch is a review aid: it passes
-# DIFF_BASE=origin/main, so the units whose tool can mutate only the changed code do so (rust, php, go), the others run
-# in full; it lists the surviving mutants of the changed files in the job summary. Set `full` to run every unit in
-# full on a branch too: it reports the scores against the baseline, and opens no issue and changes no baseline.
+# On main (nightly or manual) the ratchet judges the scores, and the issue job opens or updates the issue on a drop; only
+# that job has `issues: write`. A manual run on another branch is a review aid: it passes DIFF_BASE=origin/main, so the
+# units whose tool can mutate only the changed code do so (rust, php, go), the others run in full. Set `full` to run
+# every unit in full on a branch too: it reports the scores against the baseline, and opens no issue and changes no
+# baseline. Every mode lists the surviving mutants in the job log (between stop-commands tokens) and as an artifact.
 name: Mutation
 
 on:
@@ -105,43 +106,48 @@ jobs:
           SHARD: ${{ matrix.shard }}
           PART: ${{ matrix.part }}
         run: |
-          # Diagnostic, to remove: free memory, disk and the top process every 30 seconds.
-          (while sleep 30; do echo "resources $(date -u +%T) avail_mb=$(free -m | awk '/Mem:/{print $7}') disk_avail=$(df -BM --output=avail / | tail -1 | tr -d ' ') cache=$(du -sm "$HOME/.cache/go-build" 2>/dev/null | cut -f1) top=$(ps -eo rss=,comm= --sort=-rss | head -2 | tr -s ' ' | tr '\n' ' ')"; done) &
-          sampler=$!
-          nix develop ".#$UNIT" -c make -C "$DIR" mutation SHARD="$SHARD" || { kill $sampler; exit 1; }
-          kill $sampler
+          nix develop ".#$UNIT" -c make -C "$DIR" mutation SHARD="$SHARD"
           mkdir -p results && cp "$DIR/mutation.json" "results/$UNIT${PART:+-$PART}.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: github.ref == 'refs/heads/main' || inputs.full
         with:
           name: mutation-${{ matrix.unit }}${{ matrix.part && format('-{0}', matrix.part) || '' }}
           path: results/
-      - name: List the surviving mutants of the unit (a full run on a branch)
-        if: github.ref != 'refs/heads/main' && inputs.full
-        env:
-          DIR: ${{ matrix.dir }}
-          UNIT: ${{ matrix.unit }}
-          PART: ${{ matrix.part }}
-        run: |
-          mapfile -t files < <(git ls-files "$DIR" "$DIR-apis")
-          mkdir -p survivors
-          python3 -I scripts/mutation_survivors.py "$DIR" "${files[@]}" > "survivors/$UNIT${PART:+-$PART}.md"
-          tee -a "$GITHUB_STEP_SUMMARY" < "survivors/$UNIT${PART:+-$PART}.md"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: github.ref != 'refs/heads/main' && inputs.full
-        with:
-          name: survivors-${{ matrix.unit }}${{ matrix.part && format('-{0}', matrix.part) || '' }}
-          path: survivors/
-      - name: make mutation on the changed code, and list its survivors
+      - name: make mutation on the changed code
         if: github.ref != 'refs/heads/main' && !inputs.full
         env:
           UNIT: ${{ matrix.unit }}
           DIR: ${{ matrix.dir }}
           SHARD: ${{ matrix.shard }}
+        run: nix develop ".#$UNIT" -c make -C "$DIR" mutation DIFF_BASE=origin/main SHARD="$SHARD"
+      - name: List the surviving mutants of the unit
+        if: success()
+        env:
+          UNIT: ${{ matrix.unit }}
+          DIR: ${{ matrix.dir }}
+          PART: ${{ matrix.part }}
+          MODE: ${{ github.ref != 'refs/heads/main' && !inputs.full && 'changed' || 'all' }}
         run: |
-          nix develop ".#$UNIT" -c make -C "$DIR" mutation DIFF_BASE=origin/main SHARD="$SHARD"
-          mapfile -t files < <(git diff --name-only --no-renames origin/main...HEAD)
-          python3 -I scripts/mutation_survivors.py "$DIR" "${files[@]}" >> "$GITHUB_STEP_SUMMARY"
+          # The survivors go to the job log between two tokens that stop the workflow commands: a mutant's text can
+          # hold anything, and the token is random, so the text cannot end the stop.
+          if [ "$MODE" = changed ]; then
+            mapfile -t files < <(git diff --name-only --no-renames origin/main...HEAD)
+          else
+            mapfile -t files < <(git ls-files "$DIR" "$DIR-apis")
+          fi
+          mkdir -p survivors
+          out="survivors/$UNIT${PART:+-$PART}.md"
+          python3 -I scripts/mutation_survivors.py "$DIR" "${files[@]}" > "$out"
+          cat "$out" >> "$GITHUB_STEP_SUMMARY"
+          token=$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n')
+          printf '::stop-commands::%s\n' "$token"
+          cat "$out"
+          printf '::%s::\n' "$token"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: success()
+        with:
+          name: survivors-${{ matrix.unit }}${{ matrix.part && format('-{0}', matrix.part) || '' }}
+          path: survivors/
 
   ratchet:
     name: Mutation ratchet
@@ -151,7 +157,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      issues: write # open or comment on the "Mutation score dropped" issue (main only)
+    outputs:
+      drop: ${{ steps.compare.outputs.drop }}
     steps:
       - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
@@ -159,16 +166,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - id: download
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true # an unreadable artifact is a drop with a reason, not a failed ratchet
         with:
           pattern: mutation-*
           path: results
           merge-multiple: true
-      - name: Compare with the baseline; open or update the issue on a drop
+      - id: compare
+        name: Compare with the baseline
         env:
-          GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           MUTATION_JOBS: ${{ needs.mutation.result }}
+          DOWNLOAD: ${{ steps.download.outcome }}
           WANT: ${{ inputs.units }}
           UNITS: ${{ needs.units.outputs.units }}
         run: |
@@ -178,21 +188,56 @@ jobs:
             jq --argjson units "$UNITS" 'with_entries(select(.key as $k | $units | map(.unit) | index($k)))' "$baseline" > "$RUNNER_TEMP/baseline.json"
             baseline=$RUNNER_TEMP/baseline.json
           fi
-          python3 -I scripts/mutation_join.py results
+          mkdir -p results
+          python3 -I scripts/mutation_join.py results > problems.txt 2>&1 || echo "joining the shards failed" >> problems.txt
           set +e
           python3 -I scripts/mutation_ratchet.py "$baseline" results > report.md
           status=$?
           set -e
+          if [ "$DOWNLOAD" != success ]; then
+            echo "the mutation results could not be downloaded" >> problems.txt
+          fi
+          if [ -s problems.txt ]; then
+            printf '\nShard problems (no result for these units):\n' >> report.md
+            sed 's/^/- /' problems.txt >> report.md
+          fi
           if [ "$MUTATION_JOBS" != success ]; then
             printf '\nA mutation job failed: %s\n' "$RUN_URL" >> report.md
             status=1
           fi
           printf '\nRun: %s\n' "$RUN_URL" >> report.md
           cat report.md >> "$GITHUB_STEP_SUMMARY"
-          [ "$status" = 0 ] && exit 0
-          # A branch run with `full` judges nothing: it shows the drop, and it opens no issue.
-          [ "$GITHUB_REF" = refs/heads/main ] || exit 1
+          if [ "$status" = 0 ]; then echo "drop=false" >> "$GITHUB_OUTPUT"; else echo "drop=true" >> "$GITHUB_OUTPUT"; fi
+          # A branch run with `full` judges nothing: it shows the drop, and no issue is opened.
+          [ "$GITHUB_REF" = refs/heads/main ] || exit "$status"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: mutation-report
+          path: report.md
+
+  issue:
+    name: Mutation issue
+    needs: ratchet
+    # Main only, and only on a drop. This is the one job with `issues: write`.
+    if: always() && github.ref == 'refs/heads/main' && needs.ratchet.outputs.drop == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write # open or comment on the "Mutation score dropped" issue; main only
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mutation-report
+          path: report
+      - name: Open or update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           title="Mutation score dropped"
           number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
-          if [ -n "$number" ]; then gh issue comment "$number" --body-file report.md
-          else gh issue create --title "$title" --body-file report.md; fi
+          if [ -n "$number" ]; then gh issue comment "$number" --body-file report/report.md
+          else gh issue create --title "$title" --body-file report/report.md; fi

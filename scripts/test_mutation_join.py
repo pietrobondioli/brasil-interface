@@ -32,3 +32,17 @@ def test_a_missing_shard_gives_no_result(tmp_path: Path) -> None:
 def test_no_shard_gives_no_result(tmp_path: Path) -> None:
     join(tmp_path)
     assert list(tmp_path.iterdir()) == []
+
+
+def test_an_unreadable_shard_gives_no_result_and_a_reason(tmp_path: Path) -> None:
+    write(tmp_path, "rust-1of2", 8, 10)
+    (tmp_path / "rust-2of2.json").write_text("{not json")
+    problems = join(tmp_path)
+    assert not (tmp_path / "rust.json").exists()
+    assert problems == ["rust: a shard is unreadable (JSONDecodeError); no result"]
+    assert list(tmp_path.glob("*.json")) == []
+
+
+def test_a_missing_shard_gives_a_reason(tmp_path: Path) -> None:
+    write(tmp_path, "rust-1of2", 8, 10)
+    assert join(tmp_path) == ["rust: shards [1] of 2, a shard is missing; no result"]
