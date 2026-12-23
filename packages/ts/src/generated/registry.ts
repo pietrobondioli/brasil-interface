@@ -4,9 +4,11 @@ import { entries as boleto } from "./registry/boleto.js";
 import { entries as caepf } from "./registry/caepf.js";
 import { entries as cei } from "./registry/cei.js";
 import { entries as cep } from "./registry/cep.js";
+import { entries as certidao } from "./registry/certidao.js";
 import { entries as cest } from "./registry/cest.js";
 import { entries as cfop } from "./registry/cfop.js";
 import { entries as cid10 } from "./registry/cid10.js";
+import { entries as classTrib } from "./registry/classTrib.js";
 import { entries as cnh } from "./registry/cnh.js";
 import { entries as cno } from "./registry/cno.js";
 import { entries as cnpj } from "./registry/cnpj.js";
@@ -15,6 +17,7 @@ import { entries as cpf } from "./registry/cpf.js";
 import { entries as creditCard } from "./registry/creditCard.js";
 import { entries as csosn } from "./registry/csosn.js";
 import { entries as cst } from "./registry/cst.js";
+import { entries as cstIbsCbs } from "./registry/cstIbsCbs.js";
 import { entries as currency } from "./registry/currency.js";
 import { entries as date } from "./registry/date.js";
 import { entries as email } from "./registry/email.js";
@@ -27,6 +30,7 @@ import { entries as legalProcess } from "./registry/legalProcess.js";
 import { entries as licensePlate } from "./registry/licensePlate.js";
 import { entries as municipality } from "./registry/municipality.js";
 import { entries as nbs } from "./registry/nbs.js";
+import { entries as ncm } from "./registry/ncm.js";
 import { entries as nfeKey } from "./registry/nfeKey.js";
 import { entries as nfseKey } from "./registry/nfseKey.js";
 import { entries as number } from "./registry/number.js";
@@ -38,6 +42,7 @@ import { entries as renavam } from "./registry/renavam.js";
 import { entries as rg } from "./registry/rg.js";
 import { entries as serviceItem } from "./registry/serviceItem.js";
 import { entries as state } from "./registry/state.js";
+import { entries as suframa } from "./registry/suframa.js";
 import { entries as text } from "./registry/text.js";
 import { entries as vin } from "./registry/vin.js";
 import { entries as voterId } from "./registry/voterId.js";
@@ -54,9 +59,11 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...caepf,
   ...cei,
   ...cep,
+  ...certidao,
   ...cest,
   ...cfop,
   ...cid10,
+  ...classTrib,
   ...cnh,
   ...cno,
   ...cnpj,
@@ -65,6 +72,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...creditCard,
   ...csosn,
   ...cst,
+  ...cstIbsCbs,
   ...currency,
   ...date,
   ...email,
@@ -77,6 +85,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...licensePlate,
   ...municipality,
   ...nbs,
+  ...ncm,
   ...nfeKey,
   ...nfseKey,
   ...number,
@@ -88,6 +97,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...rg,
   ...serviceItem,
   ...state,
+  ...suframa,
   ...text,
   ...vin,
   ...voterId,

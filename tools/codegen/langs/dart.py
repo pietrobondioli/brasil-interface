@@ -160,7 +160,8 @@ def text_helper(p: Package) -> list[str]:
     """Return the reader of a text argument: a missing one, or one that is not a string, is invalid_input (C-NORM-1)."""
     return [
         "/// Argument [i] of [fn] as text. A missing argument, or one that is not a",
-        "/// string, is `invalid_input` before the call (C-NORM-1).",
+        "/// string, is `invalid_input` before the call (C-NORM-1). A predicate checks",
+        "/// its value's type first and answers `false` (C-SIG-1).",
         "String readText(",
         "  List<Object?> a,",
         "  int i,",
@@ -198,8 +199,13 @@ def to_json(t: str, expr: str) -> str:
 
 def registry_entry(p: Package, d: model.Domain, f: model.Function) -> list[str]:
     """Return one map entry: a statement per argument and option, then the call."""
-    lines = [line for i, x in enumerate(f.params) for line in argument_lines(f.id, x, i)]
-    lines += [line for o in f.options for line in option_lines(d, f, o)]
+    read_args = [line for i, x in enumerate(f.params) for line in argument_lines(f.id, x, i)]
+    read_opts = [line for o in f.options for line in option_lines(d, f, o)]
+    if f.kind == "predicate" and f.params and SCALARS.get(f.params[0]["type"]) == "String":
+        # C-SIG-1: a predicate answers false for a value that is not a string, after its option checks (C-SIG-12)
+        lines = [*read_opts, "if (a.isNotEmpty && a[0] is! String) return false;", *read_args]
+    else:
+        lines = [*read_args, *read_opts]
     args = [f"arg{i}" for i in range(len(f.params))] + [
         f"{names.camel(o.name)}: {names.camel(o.name)}" for o in f.options
     ]
@@ -443,10 +449,15 @@ def table_lines(d: model.Domain, name: str, table: model.KeyTable | model.RowTab
         rows = [f"  {literal(k)}: {literal(v)}," for k, v in table.values.items()]
         return [doc, head, *rows, "};", ""]
     cells = ["String?" if any(r[i] is None for r in table.rows) else "String" for i in range(len(table.columns))]
-    rows = [line for r in table.rows for line in row_lines(r)]
-    head = f"const List<({', '.join(cells)})> {var} = ["
+    if len(cells) == 1:  # one column is a list of strings: Dart has no one-field record type, "(String)" is invalid
+        typ = f"List<{cells[0]}>"
+        rows = [f"  {literal(r[0])}," for r in table.rows]
+    else:
+        typ = f"List<({', '.join(cells)})>"
+        rows = [line for r in table.rows for line in row_lines(r)]
+    head = f"const {typ} {var} = ["
     if len(head) > WIDTH:  # dart format keeps the name on its own line
-        head = f"const List<({', '.join(cells)})>\n{var} = ["
+        head = f"const {typ}\n{var} = ["
     columns = textwrap.wrap(f"/// Columns: {', '.join(table.columns)}.", WIDTH, subsequent_indent="/// ")
     return [
         doc,

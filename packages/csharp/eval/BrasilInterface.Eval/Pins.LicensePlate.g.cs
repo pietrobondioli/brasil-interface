@@ -14,6 +14,7 @@ internal delegate string PinLicensePlateGenerate();
 internal delegate string PinLicensePlateGenerateWithOptions(LicensePlate.GenerateOptions? options);
 internal delegate LicensePlateFormat PinLicensePlateGetFormat(string? value);
 internal delegate string PinLicensePlateConvertToMercosul(string? value);
+internal delegate string PinLicensePlateParse(string? value);
 
 internal static partial class Pins
 {
@@ -23,4 +24,5 @@ internal static partial class Pins
     internal static readonly PinLicensePlateGenerateWithOptions LicensePlateGenerateWithOptions = LicensePlate.Generate;
     internal static readonly PinLicensePlateGetFormat LicensePlateGetFormat = LicensePlate.GetFormat;
     internal static readonly PinLicensePlateConvertToMercosul LicensePlateConvertToMercosul = LicensePlate.ConvertToMercosul;
+    internal static readonly PinLicensePlateParse LicensePlateParse = LicensePlate.Parse;
 }

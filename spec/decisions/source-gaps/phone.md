@@ -1,5 +1,3 @@
 ## Source gaps (they block an `official` label)
 
-| Gap | Affects | Next step |
-|---|---|---|
-| Anatel Res. 749/2022 not read | `phone.*`, `areaCode.*` | Read; or check the 67 DDDs against `pgcn.zip` |
+None open for `phone.*`. Anatel Res. 749/2022 is read (`evidence/anatel-res-749-2022.txt`; arts 11, 12, 14, 18 and 28 are cited). The 67 DDDs agree with the CN column of `evidence/anatel-pgcn.zip`, in both directions.

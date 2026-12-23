@@ -10,3 +10,11 @@ const PinPhoneGenerate pinPhoneGenerate = phone.generate;
 typedef PinPhoneRemoveInternationalDialingCode = String Function(String value);
 const PinPhoneRemoveInternationalDialingCode
 pinPhoneRemoveInternationalDialingCode = phone.removeInternationalDialingCode;
+typedef PinPhoneIsValidLandline = bool Function(String value);
+const PinPhoneIsValidLandline pinPhoneIsValidLandline = phone.isValidLandline;
+typedef PinPhoneIsValidMobile = bool Function(String value);
+const PinPhoneIsValidMobile pinPhoneIsValidMobile = phone.isValidMobile;
+typedef PinPhoneIsValidService = bool Function(String value);
+const PinPhoneIsValidService pinPhoneIsValidService = phone.isValidService;
+typedef PinPhoneParse = String Function(String value);
+const PinPhoneParse pinPhoneParse = phone.parse;

@@ -67,3 +67,14 @@ class PinLicensePlateConvertToMercosul(Protocol):
 pin_license_plate_convert_to_mercosul: PinLicensePlateConvertToMercosul = (
     license_plate.convert_to_mercosul
 )
+
+
+class PinLicensePlateParse(Protocol):
+    """Signature of licensePlate.parse. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_license_plate_parse: PinLicensePlateParse = license_plate.parse

@@ -90,6 +90,16 @@ def test_normalise_separators_and_upper_case() -> None:
     assert interp.normalise(n, "a.b1") == "AB1"
 
 
+def test_normalise_separators_only_where_the_mask_prints_them() -> None:
+    """DEC-292: the mask's separators go only in the mask's places; a value of another shape keeps them and fails."""
+    n: Obj = {"alphabet": "digits", "length": [4], "separators": [], "separatorsAt": "mask", "mask": "dd.dd"}
+    assert interp.normalise(n, "12.34") == "1234"
+    assert interp.normalise(n, "1234") == "1234"
+    for bad in ["1.234", "12.3.", "12345"]:
+        with pytest.raises(interp.Error, match="invalid_input"):
+            interp.normalise(n, bad)
+
+
 def test_normalise_rejects_bad_length_and_characters() -> None:
     """Wrong length or a character outside the alphabet is invalid_input."""
     n: Obj = {"alphabet": "digits", "length": [2], "separators": ""}
@@ -111,6 +121,17 @@ def test_normalise_pads_only_listed_lengths() -> None:
     n: Obj = {"alphabet": "digits", "length": [2, 4], "separators": "", "padding": {"from": [2], "to": 4}}
     assert interp.normalise(n, "12") == "0012"
     assert interp.normalise(n, "1234") == "1234"
+
+
+def test_printed_separator_counts_only_at_its_places() -> None:
+    """A complete value carries the printed separator at its places (DEC-122, DEC-244). Any other place is invalid."""
+    n: Obj = {"alphabet": "digits", "length": [4], "separators": [" "], "printed": {"separator": ".", "after": [2]}}
+    assert interp.normalise(n, "12.34") == "1234"
+    assert interp.normalise(n, "1 2.34") == "1234"
+    with pytest.raises(interp.Error):
+        interp.normalise(n, "1.234")
+    with pytest.raises(interp.Error):
+        interp.normalise(n, "1234.")
 
 
 def test_char_value_digit_and_letter() -> None:
@@ -345,3 +366,11 @@ def test_format_value_refuses_a_position_class_mask_with_option_masks() -> None:
     fn: Obj = {"options": [{"name": "obf", "type": "bool", "default": False, "mask": "obf"}]}
     with pytest.raises(ValueError, match="cannot combine"):
         interp.format_value(contract(normalisation=n), fn, {"obf": True}, "ABC1D23")
+
+
+def test_parse_refuses_a_fixed_prefix_its_constraint_names() -> None:
+    """C-SIG-2: parse checks the constraints marked parseAndFormat (suframa.R4), not the check digits."""
+    c = interp.load("suframa")
+    assert interp.parse_value(c, "200123459") == "200123459"
+    with pytest.raises(interp.Error, match="invalid_input"):
+        interp.parse_value(c, "001234560")

@@ -1,0 +1,1020 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "certidao",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "Código Nacional de Matrícula (CNM)",
+    "en": "National Matrícula Code (CNM)"
+  },
+  "summary": {
+    "pt-BR": "CNM: 16 dígitos em quatro campos, exibido como CCCCCC.L.NNNNNNN-DD. Forma é checada offline; o dígito verificador ISO 7064 MOD 97-10 é checado em getInfo.",
+    "en": "CNM: 16 digits in four fields, shown as CCCCCC.L.NNNNNNN-DD. Shape is checked offline; the ISO 7064 MOD 97-10 check digits are checked in getInfo."
+  },
+  "normalisation": {
+    "separators": [],
+    "separatorsAt": "mask",
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      16
+    ],
+    "padding": null,
+    "mask": "dddddd.d.ddddddd-dd",
+    "positionAlphabet": {
+      "7": [
+        "2",
+        "3"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "certidao.R1",
+      "text": {
+        "pt-BR": "Depois da normalização, o valor tem 16 dígitos ASCII em quatro campos: CCCCCC (6), L (1), NNNNNNN (7), DD (2)",
+        "en": "After normalisation the value has 16 ASCII digits in four fields: CCCCCC (6), L (1), NNNNNNN (7), DD (2)"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "cnj-provimento-certidoes",
+          "locator": "art. 330, caput (\"16 (dezesseis) dígitos, em quatro campos\")",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "certidao.R2",
+      "text": {
+        "pt-BR": "A forma com máscara tem `.` após o 6º dígito, `.` após o 7º e `-` antes dos dois últimos. Esses são os únicos separadores aceitos, e só nessas posições. Qualquer outro separador, ou um separador em outro lugar, torna o valor inválido (DEC-292)",
+        "en": "The masked form has `.` after the 6th digit, `.` after the 7th, and `-` before the last two digits. Those separators are the only ones accepted, and only in those places. Any other separator, or a separator elsewhere, makes the value invalid (DEC-292)"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "cnj-provimento-certidoes",
+          "locator": "art. 330, estrutura `CCCCCC.L.NNNNNNN-DD`",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "certidao.R3",
+      "text": {
+        "pt-BR": "L (o livro) é `2` (Livro 2, Registro Geral) ou `3` (Livro 3, Registro Auxiliar). Qualquer outro dígito torna o valor inválido",
+        "en": "L (the book) is `2` (Livro 2, Registro Geral) or `3` (Livro 3, Registro Auxiliar). Any other digit makes the value invalid"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "cnj-provimento-certidoes",
+          "locator": "art. 330, II",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "certidao.R4",
+      "text": {
+        "pt-BR": "Dígitos verificadores DD = 98 − ((N × 100) mod 97), em que N é o número de 14 dígitos CCCCCC L NNNNNNN como inteiro. O resultado vai de 02 a 98, com dois dígitos. DD é exatamente esse valor: 01 é inválido, mesmo quando o número de 16 dígitos dá resto 1 na divisão por 97 (DEC-293)",
+        "en": "Check digits DD = 98 − ((N × 100) mod 97), where N is the 14-digit number CCCCCC L NNNNNNN as an integer. The result runs from 02 to 98, two digits. DD is exactly that value: 01 is invalid, even when the 16-digit number leaves remainder 1 mod 97 (DEC-293)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "cnj-provimento-certidoes",
+          "locator": "art. 330 §2 (nomeia o algoritmo)",
+          "status": "read"
+        },
+        {
+          "id": "iso-7064",
+          "locator": "MOD 97-10, citado pelo art. 330 §2",
+          "status": "cited"
+        }
+      ]
+    },
+    {
+      "id": "certidao.R5",
+      "text": {
+        "pt-BR": "NNNNNNN tem exatamente 7 dígitos. Número menor não é preenchido por `format`, `parse` nem `getInfo` (C-NORM-7). O preenchimento do art. 330 §1 serve para montar o código a partir do número de ordem, não para ler",
+        "en": "NNNNNNN is exactly 7 digits. A shorter number is not padded by `format`, `parse` or `getInfo` (C-NORM-7). The padding of art. 330 §1 is for building the code from the entry number, not for reading it"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "cnj-provimento-certidoes",
+          "locator": "art. 330 §1; C-NORM-7",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "certidao.R6",
+      "text": {
+        "pt-BR": "`format` devolve `CCCCCC.L.NNNNNNN-DD` para um valor que cumpre R1, R2 e R3. Não confere R4 (C-SIG-2). Qualquer outro valor levanta `invalid_input`",
+        "en": "`format` returns `CCCCCC.L.NNNNNNN-DD` for a value that meets R1, R2 and R3. It does not check R4 (C-SIG-2). Any other value raises `invalid_input`"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "cnj-provimento-certidoes",
+          "locator": "art. 330; C-SIG-2",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "certidao.R7",
+      "text": {
+        "pt-BR": "`parse` devolve os 16 dígitos sem máscara para um valor que cumpre R1, R2 e R3. Não confere R4 (C-SIG-2). Qualquer outro valor levanta `invalid_input`",
+        "en": "`parse` returns the 16 digits without the mask for a value that meets R1, R2 and R3. It does not check R4 (C-SIG-2). Any other value raises `invalid_input`"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "certidao.R8",
+      "text": {
+        "pt-BR": "`getInfo` devolve `{ cns, book, number, checkDigits }` como texto, os quatro campos de R1. Precisa de um valor que cumpra R1-R4 (C-SIG-6). Valor que falha R1-R3 levanta `invalid_input`; o que falha R4 levanta `invalid_check_digit`",
+        "en": "`getInfo` returns `{ cns, book, number, checkDigits }` as text, the four fields of R1. It needs a value that meets R1-R4 (C-SIG-6). A value that fails R1-R3 raises `invalid_input`; one that fails R4 raises `invalid_check_digit`"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "certidao.R9",
+      "text": {
+        "pt-BR": "Um CNM que passa R1-R4 não é conferido com nenhum registro. Se a matrícula existe, está ativa ou pertence à certidão não é questão desta biblioteca (o PGV-CNM, art. 333, é online)",
+        "en": "A CNM that passes R1-R4 is not checked against any registry entry. Whether the entry exists, is active, or belongs to the certificate is not a question for this library (PGV-CNM, art. 333, is online)"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "types": {
+    "CertidaoInfo": {
+      "cns": "string",
+      "book": "string",
+      "number": "string",
+      "checkDigits": "string"
+    }
+  },
+  "functions": {
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "Formata como CCCCCC.L.NNNNNNN-DD.",
+        "en": "Formats as CCCCCC.L.NNNNNNN-DD."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "certidao.R1",
+        "certidao.R2",
+        "certidao.R3",
+        "certidao.R6"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "parse": {
+      "kind": "parse",
+      "summary": {
+        "pt-BR": "Devolve os 16 dígitos sem máscara.",
+        "en": "Returns the 16 digits without the mask."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "certidao.R1",
+        "certidao.R2",
+        "certidao.R3",
+        "certidao.R7"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "getInfo": {
+      "kind": "inspect",
+      "summary": {
+        "pt-BR": "Os quatro campos de um CNM válido: código da serventia, livro, número e dígitos verificadores.",
+        "en": "The four fields of a valid CNM: registry office code, book, number and check digits."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "record<CertidaoInfo>"
+      },
+      "rules": [
+        "certidao.R1",
+        "certidao.R2",
+        "certidao.R3",
+        "certidao.R4",
+        "certidao.R5",
+        "certidao.R8"
+      ],
+      "errors": [
+        "invalid_input",
+        "invalid_check_digit"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "certidao.format.0001",
+      "fn": "certidao.format",
+      "args": [
+        "1234562000000188"
+      ],
+      "expect": {
+        "returns": "123456.2.0000001-88"
+      },
+      "rules": [
+        "certidao.R1",
+        "certidao.R2",
+        "certidao.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "certidao.R6"
+      }
+    },
+    {
+      "id": "certidao.format.0002",
+      "fn": "certidao.format",
+      "args": [
+        "123456.2.0000001-88"
+      ],
+      "expect": {
+        "returns": "123456.2.0000001-88"
+      },
+      "rules": [
+        "certidao.R2",
+        "certidao.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-292"
+      }
+    },
+    {
+      "id": "certidao.format.0003",
+      "fn": "certidao.format",
+      "args": [
+        "123456.2.0000001-87"
+      ],
+      "expect": {
+        "returns": "123456.2.0000001-87"
+      },
+      "rules": [
+        "certidao.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "certidao.format.0004",
+      "fn": "certidao.format",
+      "args": [
+        "123456.3.0000001-88"
+      ],
+      "expect": {
+        "returns": "123456.3.0000001-88"
+      },
+      "rules": [
+        "certidao.R3",
+        "certidao.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "certidao.R3"
+      }
+    },
+    {
+      "id": "certidao.format.0005",
+      "fn": "certidao.format",
+      "args": [
+        "123456.4.0000001-88"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R3",
+        "certidao.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "certidao.R3"
+      }
+    },
+    {
+      "id": "certidao.format.0006",
+      "fn": "certidao.format",
+      "args": [
+        "123456.2.000001-88"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R1",
+        "certidao.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "certidao.R5"
+      }
+    },
+    {
+      "id": "certidao.format.0007",
+      "fn": "certidao.format",
+      "args": [
+        "123456.2.0000001-88."
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-292"
+      }
+    },
+    {
+      "id": "certidao.format.0008",
+      "fn": "certidao.format",
+      "args": [
+        "1234.56.2000000188"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-292"
+      }
+    },
+    {
+      "id": "certidao.format.0009",
+      "fn": "certidao.format",
+      "args": [
+        "123456/2/0000001-88"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "certidao.format.0010",
+      "fn": "certidao.format",
+      "args": [
+        "123456.2.0000001 88"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-155"
+      }
+    },
+    {
+      "id": "certidao.format.0011",
+      "fn": "certidao.format",
+      "args": [
+        "123456.2.0000001-88\n"
+      ],
+      "expect": {
+        "returns": "123456.2.0000001-88"
+      },
+      "rules": [
+        "certidao.R2",
+        "certidao.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "certidao.format.0012",
+      "fn": "certidao.format",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "certidao.format.0013",
+      "fn": "certidao.format",
+      "args": [
+        "   "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "certidao.format.0014",
+      "fn": "certidao.format",
+      "args": [
+        "12345620000001"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "certidao.R1"
+      }
+    },
+    {
+      "id": "certidao.format.0015",
+      "fn": "certidao.format",
+      "args": [
+        "１２３４５６２００００００１８８"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "certidao.format.0016",
+      "fn": "certidao.format",
+      "args": [
+        "12345620000001AB"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "certidao.format.0017",
+      "fn": "certidao.format",
+      "args": [
+        "                                                                                                                                                                                                                                                1234562000000188"
+      ],
+      "expect": {
+        "returns": "123456.2.0000001-88"
+      },
+      "rules": [
+        "certidao.R1",
+        "certidao.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "certidao.format.0018",
+      "fn": "certidao.format",
+      "args": [
+        "                                                                                                                                                                                                                                                 1234562000000188"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "certidao.parse.0019",
+      "fn": "certidao.parse",
+      "args": [
+        "123456.2.0000001-88"
+      ],
+      "expect": {
+        "returns": "1234562000000188"
+      },
+      "rules": [
+        "certidao.R2",
+        "certidao.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "certidao.R7"
+      }
+    },
+    {
+      "id": "certidao.parse.0020",
+      "fn": "certidao.parse",
+      "args": [
+        "1234562000000188"
+      ],
+      "expect": {
+        "returns": "1234562000000188"
+      },
+      "rules": [
+        "certidao.R1",
+        "certidao.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "certidao.R7"
+      }
+    },
+    {
+      "id": "certidao.parse.0021",
+      "fn": "certidao.parse",
+      "args": [
+        "123456.4.0000001-88"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R3",
+        "certidao.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "certidao.R3"
+      }
+    },
+    {
+      "id": "certidao.parse.0022",
+      "fn": "certidao.parse",
+      "args": [
+        "123456.2.0000001-87"
+      ],
+      "expect": {
+        "returns": "1234562000000187"
+      },
+      "rules": [
+        "certidao.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "certidao.parse.0023",
+      "fn": "certidao.parse",
+      "args": [
+        "123456/2/0000001-88"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R2",
+        "certidao.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "certidao.parse.0024",
+      "fn": "certidao.parse",
+      "args": [
+        "1234.56.2000000188"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R2",
+        "certidao.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-292"
+      }
+    },
+    {
+      "id": "certidao.parse.0025",
+      "fn": "certidao.parse",
+      "args": [
+        "123456-2.0000001-88"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R2",
+        "certidao.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-292"
+      }
+    },
+    {
+      "id": "certidao.parse.0026",
+      "fn": "certidao.parse",
+      "args": [
+        " 1234562000000188 "
+      ],
+      "expect": {
+        "returns": "1234562000000188"
+      },
+      "rules": [
+        "certidao.R1",
+        "certidao.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "certidao.parse.0027",
+      "fn": "certidao.parse",
+      "args": [
+        "123456.2.0000001 88"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R2",
+        "certidao.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-155"
+      }
+    },
+    {
+      "id": "certidao.parse.0028",
+      "fn": "certidao.parse",
+      "args": [
+        "12345620000001AB"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R1",
+        "certidao.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "certidao.parse.0029",
+      "fn": "certidao.parse",
+      "args": [
+        "                                                                                                                                                                                                                                                 1234562000000188"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R1",
+        "certidao.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "certidao.getInfo.0030",
+      "fn": "certidao.getInfo",
+      "args": [
+        "123456.2.0000001-88"
+      ],
+      "expect": {
+        "returns": {
+          "cns": "123456",
+          "book": "2",
+          "number": "0000001",
+          "checkDigits": "88"
+        }
+      },
+      "rules": [
+        "certidao.R1",
+        "certidao.R2",
+        "certidao.R4",
+        "certidao.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "certidao.R8"
+      }
+    },
+    {
+      "id": "certidao.getInfo.0031",
+      "fn": "certidao.getInfo",
+      "args": [
+        "1234562000000188"
+      ],
+      "expect": {
+        "returns": {
+          "cns": "123456",
+          "book": "2",
+          "number": "0000001",
+          "checkDigits": "88"
+        }
+      },
+      "rules": [
+        "certidao.R1",
+        "certidao.R4",
+        "certidao.R8",
+        "certidao.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "certidao.R8"
+      }
+    },
+    {
+      "id": "certidao.getInfo.0032",
+      "fn": "certidao.getInfo",
+      "args": [
+        "123456.2.0000001-87"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_check_digit"
+        }
+      },
+      "rules": [
+        "certidao.R4",
+        "certidao.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "certidao.R4"
+      }
+    },
+    {
+      "id": "certidao.getInfo.0033",
+      "fn": "certidao.getInfo",
+      "args": [
+        "970000.2.0000042-01"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_check_digit"
+        }
+      },
+      "rules": [
+        "certidao.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-293"
+      }
+    },
+    {
+      "id": "certidao.getInfo.0034",
+      "fn": "certidao.getInfo",
+      "args": [
+        "970000.2.0000042-98"
+      ],
+      "expect": {
+        "returns": {
+          "cns": "970000",
+          "book": "2",
+          "number": "0000042",
+          "checkDigits": "98"
+        }
+      },
+      "rules": [
+        "certidao.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-293"
+      }
+    },
+    {
+      "id": "certidao.getInfo.0035",
+      "fn": "certidao.getInfo",
+      "args": [
+        "123456.4.0000001-87"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R3",
+        "certidao.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-6"
+      }
+    },
+    {
+      "id": "certidao.getInfo.0036",
+      "fn": "certidao.getInfo",
+      "args": [
+        "123456.2.000001-88"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R5",
+        "certidao.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-6"
+      }
+    },
+    {
+      "id": "certidao.getInfo.0037",
+      "fn": "certidao.getInfo",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R1",
+        "certidao.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-6"
+      }
+    },
+    {
+      "id": "certidao.format.0019",
+      "fn": "certidao.format",
+      "args": [
+        "                                                                                                                                                                                                                                                1234562000000188"
+      ],
+      "expect": {
+        "returns": "123456.2.0000001-88"
+      },
+      "rules": [
+        "certidao.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "certidao.format.0020",
+      "fn": "certidao.format",
+      "args": [
+        "                                                                                                                                                                                                                                                 1234562000000188"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "certidao.format.0021",
+      "fn": "certidao.format",
+      "args": [
+        "🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "certidao.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    }
+  ]
+}
