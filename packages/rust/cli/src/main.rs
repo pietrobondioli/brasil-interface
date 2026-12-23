@@ -1,10 +1,10 @@
 //! `brasili`: the brasil-interface command line and its MCP server. The commands are built from
 //! the table in `generated.rs`, so the names and help text come from the spec.
 
-use brasili::{call, generated, mcp};
+use brasili::{call, csv, data, generated, mcp, output};
 
 use std::error::Error as StdError;
-use std::io::{self, BufRead};
+use std::io::{self, BufRead, Read};
 use std::process::ExitCode;
 
 use call::{Failure, Request, value_of};
@@ -26,10 +26,8 @@ fn main() -> ExitCode {
         .subcommand()
         .map_or(usage, |(name, sub)| match name {
             "mcp" => run_mcp(sub),
-            "notice" => {
-                print!("{CBO_NOTICE}");
-                ExitCode::SUCCESS
-            }
+            "data" => data::run(sub),
+            "notice" => output::write(CBO_NOTICE).unwrap_or(ExitCode::SUCCESS),
             domain => run_command(domain, sub, json),
         })
 }
@@ -63,6 +61,7 @@ fn cli() -> Command {
     root = root.subcommand(
         Command::new("notice").about("Print the notice of the CBO 2002 table (DEC-203)"),
     );
+    root = root.subcommand(data::command());
     root.subcommand(
         Command::new("mcp")
             .about("Serve the MCP tools over stdio")
@@ -114,7 +113,29 @@ fn operation(command: &CommandSpec) -> Command {
                 ))
         });
     }
-    cmd
+    cmd.arg(
+        Arg::new("column")
+            .long("column")
+            .value_name("NAME")
+            .help("With -, the column of the CSV on stdin (its first line is the header)"),
+    )
+    .arg(
+        Arg::new("separator")
+            .long("separator")
+            .value_name("CHAR")
+            .requires("column")
+            .value_parser(separator)
+            .help("The separator of the CSV, one character; default ,"),
+    )
+}
+
+/// The value of `--separator`: one character that is not a quote or a line break.
+fn separator(text: &str) -> Result<char, String> {
+    let mut chars = text.chars();
+    match (chars.next(), chars.next()) {
+        (Some(c), None) if !matches!(c, '"' | '\r' | '\n') => Ok(c),
+        _ => Err("the separator is one character, not a quote or a line break".to_owned()),
+    }
 }
 
 /// Spec function from a command line: `<domain> <op> [arguments] [options]`.
@@ -153,15 +174,36 @@ fn run_operation(command: &CommandSpec, matches: &ArgMatches, json: bool) -> Exi
                 .map(|text| value_of(*kind, text))
         })
         .collect();
+    let column = matches.get_one::<String>("column");
     if let ([(_, kind), ..], [first, rest @ ..]) = (command.params, args.as_slice())
         && first == "-"
     {
-        return batch(command, *kind, rest, &options, json);
+        let separator = matches.get_one::<char>("separator").copied();
+        let separator = separator.unwrap_or(',');
+        return column.map_or_else(
+            || {
+                batch(
+                    command,
+                    *kind,
+                    io::stdin().lock().lines(),
+                    rest,
+                    &options,
+                    json,
+                )
+            },
+            |name| batch_column(command, *kind, name, separator, rest, &options, json),
+        );
+    }
+    if column.is_some() {
+        eprintln!("brasili: --column needs - as the first argument");
+        return ExitCode::from(USAGE);
     }
     let outcome = invoke(command, &args, &options);
     let text = result_line(&outcome, json);
     if outcome.is_ok() || json {
-        println!("{text}");
+        if let Some(code) = output::line(&text) {
+            return code;
+        }
     } else {
         eprintln!("{text}");
     }
@@ -182,12 +224,13 @@ fn invoke(
 fn batch(
     command: &CommandSpec,
     kind: Kind,
+    lines: impl Iterator<Item = io::Result<String>>,
     rest: &[Value],
     options: &Map<String, Value>,
     json: bool,
 ) -> ExitCode {
     let mut failed = false;
-    for line in io::stdin().lock().lines() {
+    for line in lines {
         let line = match line {
             Ok(line) => line,
             Err(error) => {
@@ -199,9 +242,44 @@ fn batch(
         args.extend_from_slice(rest);
         let outcome = invoke(command, &args, options);
         failed |= outcome.is_err();
-        println!("{}", result_line(&outcome, json));
+        if let Some(code) = output::line(&result_line(&outcome, json)) {
+            return if failed { ExitCode::from(FAILED) } else { code };
+        }
     }
     exit_code(failed)
+}
+
+/// `-` with `--column`: the values of that column of the CSV on stdin, one result line each. A
+/// missing column or a broken file exits 2 before any line is printed.
+fn batch_column(
+    command: &CommandSpec,
+    kind: Kind,
+    name: &str,
+    separator: char,
+    rest: &[Value],
+    options: &Map<String, Value>,
+    json: bool,
+) -> ExitCode {
+    let mut bytes = Vec::new();
+    let read = io::stdin().lock().read_to_end(&mut bytes);
+    if let Err(error) = read {
+        eprintln!("brasili: cannot read stdin: {error}");
+        return ExitCode::from(FAILED);
+    }
+    match csv::column(&bytes, name, separator) {
+        Ok(values) => batch(
+            command,
+            kind,
+            values.into_iter().map(Ok),
+            rest,
+            options,
+            json,
+        ),
+        Err(message) => {
+            eprintln!("brasili: {message}");
+            ExitCode::from(USAGE)
+        }
+    }
 }
 
 /// The result of one call as text. Plain: the value, or `function: kind: message`.

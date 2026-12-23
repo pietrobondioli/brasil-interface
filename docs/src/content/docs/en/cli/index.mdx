@@ -84,13 +84,37 @@ Pass `-` as the first argument to stream one input per line from `stdin`. One re
 cat cpfs.txt | brasili cpf is-valid - --json | jq -c .
 ```
 
+### CSV column
+
+With `--column <name>`, stdin is a CSV file whose first line is the header, and each row's value in that column is the first argument. One result line is printed per row, as above:
+
+```sh
+cat people.csv | brasili cpf is-valid - --column cpf
+cat planilha.csv | brasili cpf is-valid - --column cpf --separator ';'
+```
+
+Quoted fields, doubled quotes, commas and line breaks inside quotes, CRLF or LF line ends (a lone CR also ends a line) and a UTF-8 byte order mark are read as RFC 4180 describes them. A blank line is a row with an empty value, so every row gives one result line; the line break that ends the file adds no row. The separator is a comma unless `--separator` names one character, so use `;` for a file from a Brazilian spreadsheet. A missing column, a row with another number of fields than the header, or input that is not UTF-8 exits `2` and prints nothing.
+
+## Data tables (`brasili data`)
+
+`brasili data list` prints the name of each bundled table. `brasili data export <table> --format csv` prints the header line and one line per row on stdout. The provenance (data version, licence, sources, and the notice when the table has one) goes to stderr. `--format json` prints one object: the provenance under `provenance`, then `columns`, and `rows`, where each row is keyed by column name. If the reader closes the pipe early, as `| head` does, the command stops quietly and exits `0`.
+
+`data export` covers the 18 tables that have a file in `spec/data`: `area-codes`, `banks`, `cbo`, `cep-ranges`, `cest`, `cest-segments`, `cfop`, `cid10`, `class-trib`, `cnae`, `cst-ibs-cbs`, `legal-nature`, `municipalities`, `nbs`, `ncm`, `pix-key-area-codes`, `service-item` and `states`. The catalog's `classifications`, `fiscal`, `holidays` and `isbnRanges` tables have no such file yet, so they are not exported.
+
+```sh
+brasili data export cbo --format csv > cbo.csv 2> cbo.NOTICE.md
+brasili data export banks --format json | jq .provenance
+```
+
+A list cell, such as the NCM codes of a CEST entry, is one CSV field with its entries joined by `;`, and a JSON array in JSON. A missing value is an empty CSV field and `null` in JSON. The CBO table (CC BY-ND 3.0) is exported unchanged, and its notice comes with it in both formats.
+
 ## Exit codes
 
 | Code | Meaning |
 |---|---|
 | `0` | Success (every line completed without error) |
 | `1` | Runtime or domain error (for example `invalid_input`, `invalid_check_digit`, or a `stdin` read error) |
-| `2` | CLI usage error (unknown subcommand or missing required argument) |
+| `2` | CLI usage error (unknown subcommand, missing required argument, unknown table name, or a broken CSV input) |
 
 ## Using as an MCP server
 
