@@ -320,7 +320,9 @@ def literal(v: str | list[str] | None) -> str:
         return "[" + ", ".join(literal(x) for x in v) + "]"
     if v is None:
         return "null"
-    return f'"{v}"' if "'" in str(v) else f"'{v}'"
+    text = str(v)
+    quote = '"' if "'" in text else "'"
+    return f"{'r' if '$' in text else ''}{quote}{text}{quote}"  # a raw string keeps a bare $ literal
 
 
 def cell_lines(cell: str | None) -> list[str]:

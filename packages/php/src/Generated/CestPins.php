@@ -17,9 +17,15 @@ final class CestPins
         $cestFormat = Cest::format(...);
         /** @var \Closure(string): (string) $cestParse */
         $cestParse = Cest::parse(...);
+        /** @var \Closure(string): (bool) $cestIsValid */
+        $cestIsValid = Cest::isValid(...);
+        /** @var \Closure(string): (\BrasilInterface\CestInfo|null) $cestGet */
+        $cestGet = Cest::get(...);
         return [
             $cestFormat,
             $cestParse,
+            $cestIsValid,
+            $cestGet,
         ];
     }
 }

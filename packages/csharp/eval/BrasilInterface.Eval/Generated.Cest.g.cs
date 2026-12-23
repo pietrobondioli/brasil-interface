@@ -16,6 +16,8 @@ internal static class CestRegistry
         new Dictionary<string, IReadOnlyList<string>>
         {
             ["cest.format"] = [],
+            ["cest.get"] = [],
+            ["cest.isValid"] = [],
             ["cest.parse"] = [],
         };
 
@@ -24,5 +26,7 @@ internal static class CestRegistry
         {
             ["cest.format"] = r => Cest.Format(Args.Str(r, 0)),
             ["cest.parse"] = r => Cest.Parse(Args.Str(r, 0)),
+            ["cest.isValid"] = r => Cest.IsValid(Args.Str(r, 0)),
+            ["cest.get"] = r => Cest.Get(Args.Str(r, 0)),
         };
 }

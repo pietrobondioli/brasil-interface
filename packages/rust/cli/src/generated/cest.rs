@@ -3,11 +3,11 @@
 use crate::call::{Failure, Request};
 use crate::generated::{CommandSpec, DomainSpec, Kind, McpMember};
 use brasil_interface::cest;
-use serde_json::Value;
+use serde_json::{Value, json};
 
 pub const DOMAINS: &[DomainSpec] = &[DomainSpec {
     cli_domain: "cest",
-    summary: "CEST: 7 digits, shown as SS.III.SS. Formats and normalises the shape; whether an item is valid depends on the table of items in force, which is not built yet.",
+    summary: "CEST: 7 digits, shown as SS.III.SS. Formats and normalises the shape; tells whether the code is an item in force and returns the record of the code (segment and items in force).",
 }];
 
 pub const COMMANDS: &[CommandSpec] = &[
@@ -35,6 +35,30 @@ pub const COMMANDS: &[CommandSpec] = &[
         mcp_tool: "parse",
         options: &[],
     },
+    CommandSpec {
+        id: "cest.isValid",
+        domain: "cest",
+        op: "isValid",
+        cli_domain: "cest",
+        cli_op: "is-valid",
+        params: &[("value", Kind::Text)],
+        summary: "Tells whether the code is an item in force in the table of 22/12/2026.",
+        help: "Tells whether the code is an item in force in the table of 22/12/2026.\n\nProvenance: official, sources: Convênio ICMS 142/2018 (CEST).",
+        mcp_tool: "validate",
+        options: &[],
+    },
+    CommandSpec {
+        id: "cest.get",
+        domain: "cest",
+        op: "get",
+        cli_domain: "cest",
+        cli_op: "get",
+        params: &[("value", Kind::Text)],
+        summary: "Record of the code: SSIIISS form, segment name and the items in force, in annex order. none if the code has no item in force.",
+        help: "Record of the code: SSIIISS form, segment name and the items in force, in annex order. none if the code has no item in force.\n\nProvenance: official, sources: Convênio ICMS 142/2018 (CEST).",
+        mcp_tool: "lookup",
+        options: &[],
+    },
 ];
 
 pub const MCP_MEMBERS: &[McpMember] = &[
@@ -52,6 +76,20 @@ pub const MCP_MEMBERS: &[McpMember] = &[
         output: "{\"type\":\"string\"}",
         object: false,
     },
+    McpMember {
+        tool: "validate",
+        line: "- cest.isValid(value): Tells whether the code is an item in force in the table of 22/12/2026. Provenance: official, sources: Convênio ICMS 142/2018 (CEST).",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"cest\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"boolean\"}",
+        object: false,
+    },
+    McpMember {
+        tool: "lookup",
+        line: "- cest.get(value): Record of the code: SSIIISS form, segment name and the items in force, in annex order. none if the code has no item in force. Provenance: official, sources: Convênio ICMS 142/2018 (CEST).",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"cest\"},\"op\":{\"type\":\"string\",\"const\":\"get\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":[\"object\",\"null\"],\"properties\":{\"cest\":{\"type\":\"string\"},\"segment\":{\"type\":\"string\"},\"items\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"annex\":{\"type\":\"string\"},\"item\":{\"type\":\"string\"},\"ncm\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"description\":{\"type\":\"string\"}},\"required\":[\"annex\",\"item\",\"ncm\",\"description\"],\"additionalProperties\":false}}},\"required\":[\"cest\",\"segment\",\"items\"],\"additionalProperties\":false}",
+        object: false,
+    },
 ];
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
@@ -66,6 +104,33 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
             let result = cest::parse(value)?;
             Ok(Value::from(result))
         }
+        "isValid" => {
+            let value = request.text(0)?;
+            let result = cest::is_valid(value);
+            Ok(Value::from(result))
+        }
+        "get" => {
+            let value = request.text(0)?;
+            let result = cest::get(value);
+            Ok(result.as_ref().map(cest_cest_info).into())
+        }
         _ => Err(request.unknown()),
     }
+}
+
+fn cest_cest_info(item: &cest::CestInfo) -> Value {
+    json!({
+        "cest": item.cest,
+        "segment": item.segment,
+        "items": item.items.iter().map(cest_cest_item).collect::<Value>(),
+    })
+}
+
+fn cest_cest_item(item: &cest::CestItem) -> Value {
+    json!({
+        "annex": item.annex,
+        "item": item.item,
+        "ncm": item.ncm,
+        "description": item.description,
+    })
 }

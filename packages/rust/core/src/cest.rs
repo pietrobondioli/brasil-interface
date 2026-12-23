@@ -1,19 +1,92 @@
 //! CEST, the fiscal code of goods under substitution: 7 digits, shown as `SS.III.SS` (`cest.R1`-`cest.R3`).
 //!
-//! The item table is not built yet, so this module has no `is_valid` or `get`. It checks the shape
-//! only.
+//! `get` and `is_valid` read the item table of the Convênio ICMS 142/2018, in force on 22/12/2026.
 //!
 //! ```
 //! use brasil_interface::cest;
 //! assert_eq!(cest::format("1000100").unwrap(), "10.001.00");
+//! assert!(cest::is_valid("03.010.00"));
 //! ```
 
 use crate::Error;
 use crate::error::invalid_input;
+use crate::generated_cest_cest::CEST_CEST;
+use crate::generated_cest_segments::CEST_SEGMENTS;
 use crate::norm::{self, bounded, mask};
 
 const SEPARATORS: [char; 2] = ['.', ' '];
 const MASK: &str = "dd.ddd.dd";
+
+/// One item in force of a CEST code (`cest.R6`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CestItem {
+    /// The annex, in Roman numerals.
+    pub annex: String,
+    /// The item as printed in the annex.
+    pub item: String,
+    /// The NCM entries as printed, in order (`cest.R9`). Empty when the item has none.
+    pub ncm: Vec<String>,
+    /// The description as printed.
+    pub description: String,
+}
+
+/// Result of [`get`] (`cest.R4`, `cest.R5`, `cest.R6`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CestInfo {
+    /// The 7-digit canonical code.
+    pub cest: String,
+    /// The name of the segment (Annex I, `cest.R4`).
+    pub segment: String,
+    /// The items in force of the code, in annex order (`cest.R5`).
+    pub items: Vec<CestItem>,
+}
+
+/// Whether `value` is an item in force of the table, after the shape checks (`cest.R1` to `cest.R5`).
+///
+/// Never fails: any bad value gives `false`.
+#[must_use]
+pub fn is_valid(value: &str) -> bool {
+    get(value).is_some()
+}
+
+/// The record of a code (`cest.R4`, `cest.R5`, `cest.R6`), or `None` when the value is not an item
+/// in force, malformed values included (`C-NULL-1`). Never fails.
+#[must_use]
+pub fn get(value: &str) -> Option<CestInfo> {
+    let digits = canonical("cest.get", value).ok()?;
+    let segment = CEST_SEGMENTS
+        .iter()
+        .find(|(code, _)| *code == &digits[..2])?
+        .1;
+    let mut items: Vec<CestItem> = Vec::new();
+    for &(cest, annex, item, ncm, description) in CEST_CEST {
+        if cest.replace('.', "") != digits {
+            continue;
+        }
+        let ncm = ncm.map(str::to_owned);
+        if let Some(found) = items
+            .iter_mut()
+            .find(|i| i.annex == annex && i.item == item)
+        {
+            found.ncm.extend(ncm);
+        } else {
+            items.push(CestItem {
+                annex: annex.to_owned(),
+                item: item.to_owned(),
+                ncm: ncm.into_iter().collect(),
+                description: description.to_owned(),
+            });
+        }
+    }
+    if items.is_empty() {
+        return None;
+    }
+    Some(CestInfo {
+        cest: digits,
+        segment: segment.to_owned(),
+        items,
+    })
+}
 
 /// Trim, drop the dots and spaces, then check the characters: a symbol gives `cest.R3`, a letter or
 /// another digit gives `cest.R1`. Then the length (`cest.R1`). Each error names the rule that failed.
@@ -78,5 +151,19 @@ mod tests {
             assert_eq!(format(v).unwrap_err().kind.as_str(), "invalid_input");
         }
         assert_eq!(parse(&"1".repeat(257)).unwrap_err().rule, "cest.R1");
+    }
+
+    #[test]
+    fn gets_the_items_in_force() {
+        let info = get("03.010.00").unwrap();
+        assert_eq!(info.cest, "0301000");
+        assert_eq!(
+            info.segment,
+            "Cervejas, chopes, refrigerantes, águas e outras bebidas"
+        );
+        assert_eq!(info.items.len(), 3);
+        assert!(get("01.110.00").is_none());
+        assert!(!is_valid("99.999.99"));
+        assert!(get("1").is_none());
     }
 }

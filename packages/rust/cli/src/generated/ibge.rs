@@ -233,7 +233,7 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
                 user_agent,
             };
             let result = ibge::list_states_with(options)?;
-            Ok(result.iter().map(ibge_state).collect())
+            Ok(result.iter().map(ibge_state).collect::<Value>())
         }
         "listRegions" => {
             let base_url = request.option_text("baseUrl")?;
@@ -245,7 +245,7 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
                 user_agent,
             };
             let result = ibge::list_regions_with(options)?;
-            Ok(result.iter().map(ibge_region).collect())
+            Ok(result.iter().map(ibge_region).collect::<Value>())
         }
         "listMunicipalities" => {
             let uf = request.text(0)?;
@@ -258,7 +258,7 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
                 user_agent,
             };
             let result = ibge::list_municipalities_with(uf, options)?;
-            Ok(result.iter().map(ibge_municipality).collect())
+            Ok(result.iter().map(ibge_municipality).collect::<Value>())
         }
         "getMunicipality" => {
             let code = request.text(0)?;

@@ -3,6 +3,7 @@
 package br.com.brasilinterface.conformance;
 
 import br.com.brasilinterface.Cest;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -14,12 +15,18 @@ final class GeneratedCest {
 
   /** The option keys each function declares. The JSON boundary rejects any other (C-OPT-1). */
   static final Map<String, Set<String>> OPTION_KEYS =
-      Map.ofEntries(Map.entry("cest.format", Set.of()), Map.entry("cest.parse", Set.of()));
+      Map.ofEntries(
+          Map.entry("cest.format", Set.of()),
+          Map.entry("cest.get", Set.of()),
+          Map.entry("cest.isValid", Set.of()),
+          Map.entry("cest.parse", Set.of()));
 
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "cest.format" -> cestFormat(args);
       case "cest.parse" -> cestParse(args);
+      case "cest.isValid" -> cestIsValid(args);
+      case "cest.get" -> cestGet(args);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
   }
@@ -32,5 +39,33 @@ final class GeneratedCest {
   private static @Nullable Object cestParse(List<?> args) {
     var value = Adapter.text(args, 0);
     return Cest.parse(value);
+  }
+
+  private static @Nullable Object cestIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cest.isValid(value);
+  }
+
+  private static @Nullable Object cestGet(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = Cest.get(value);
+    return Adapter.orNull(result.map(GeneratedCest::cestInfoJson));
+  }
+
+  private static Object cestInfoJson(Cest.CestInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("cest", i.cest());
+    json.put("segment", i.segment());
+    json.put("items", i.items().stream().map(GeneratedCest::cestItemJson).toList());
+    return json;
+  }
+
+  private static Object cestItemJson(Cest.CestItem i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("annex", i.annex());
+    json.put("item", i.item());
+    json.put("ncm", i.ncm());
+    json.put("description", i.description());
+    return json;
   }
 }

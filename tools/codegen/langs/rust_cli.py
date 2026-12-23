@@ -152,7 +152,7 @@ def json_of(t: str, expr: str, m: str) -> str:
     name = record_name(t)
     if name is not None:
         return f"{m}_{names.snake(name)}(&{expr})"
-    for wrapper, form in (("list", "{0}.iter().map({1}).collect()"), ("optional", "{0}.as_ref().map({1}).into()")):
+    for wrapper, form in (("list", "{0}.iter().map({1}).collect::<Value>()"), ("optional", "{0}.as_ref().map({1}).into()")):
         item = inner(t, wrapper)
         name = record_name(item) if item is not None else None
         if name is not None:

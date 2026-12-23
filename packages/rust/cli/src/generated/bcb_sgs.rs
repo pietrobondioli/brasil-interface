@@ -72,7 +72,7 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
                 user_agent,
             };
             let result = bcb_sgs::get_series_with(code, start_date, end_date, options)?;
-            Ok(result.iter().map(bcb_sgs_series_point).collect())
+            Ok(result.iter().map(bcb_sgs_series_point).collect::<Value>())
         }
         _ => Err(request.unknown()),
     }

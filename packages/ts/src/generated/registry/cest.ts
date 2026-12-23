@@ -11,4 +11,12 @@ export const entries: Readonly<Record<string, Entry>> = {
     options: [],
     call: (a) => cest.parse(a[0] as string),
   },
+  "cest.isValid": {
+    options: [],
+    call: (a) => cest.isValid(a[0] as string),
+  },
+  "cest.get": {
+    options: [],
+    call: (a) => cest.get(a[0] as string),
+  },
 };

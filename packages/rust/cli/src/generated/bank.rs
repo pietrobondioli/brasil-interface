@@ -87,7 +87,7 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
         }
         "list" => {
             let result = bank::list();
-            Ok(result.iter().map(bank_bank_info).collect())
+            Ok(result.iter().map(bank_bank_info).collect::<Value>())
         }
         _ => Err(request.unknown()),
     }

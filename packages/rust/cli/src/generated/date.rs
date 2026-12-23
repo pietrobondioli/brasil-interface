@@ -80,7 +80,7 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
             let uf = request.option_text("uf")?;
             let options = date::GetHolidaysOptions { uf };
             let result = date::get_holidays_with(year, options)?;
-            Ok(result.iter().map(date_holiday).collect())
+            Ok(result.iter().map(date_holiday).collect::<Value>())
         }
         _ => Err(request.unknown()),
     }

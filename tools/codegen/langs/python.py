@@ -10,6 +10,7 @@ output is already in ruff's layout.
 """
 
 import json
+import unicodedata
 
 from tools.codegen import model, names
 
@@ -211,8 +212,13 @@ def literal(v: object) -> str:
     if v is None:
         return "None"
     if isinstance(v, str) and '"' in v and "'" not in v:
-        return "'" + v.replace("\\", "\\\\") + "'"
-    return json.dumps(v, ensure_ascii=False)
+        text = "'" + v.replace("\\", "\\\\") + "'"
+    else:
+        text = json.dumps(v, ensure_ascii=False)
+    # Non-ASCII dashes and quote marks look like ASCII to ruff RUF001, so they are written as escapes.
+    return "".join(
+        f"\\u{ord(c):04x}" if ord(c) > 127 and unicodedata.category(c) in ("Pd", "Pi", "Pf") else c for c in text
+    )
 
 
 def key_table(name: str, table: model.KeyTable) -> list[str]:
@@ -225,7 +231,14 @@ def split_cell(text: str) -> list[str]:
     """Return a long text as literals that each fit a line, cut after a space. The value does not change."""
     pieces: list[str] = []
     rest = text
-    while len(literal(rest)) > LINE_LENGTH - 14 and (cut := rest.rfind(" ", 0, LINE_LENGTH - 16) + 1) > 0:
+    while len(literal(rest)) > LINE_LENGTH - 14:
+        # The longest prefix that ends after a space and fits, measured as written (escapes included).
+        cut = max(
+            (i + 1 for i, c in enumerate(rest) if c == " " and len(literal(rest[: i + 1])) <= LINE_LENGTH - 14),
+            default=0,
+        )
+        if cut == 0:
+            break
         pieces.append(literal(rest[:cut]))
         rest = rest[cut:]
     return [*pieces, literal(rest)]

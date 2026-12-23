@@ -3,14 +3,14 @@
   "domain": "cest",
   "status": "draft",
   "specVersion": "0.1.0",
-  "$comment": "Partial contract. Only format and parse are contracted: they need shape only (R1, R2, R3, R7, R8). isValid (R4, R5) and get (R4, R5, R6) wait for the item data table of the Convênio ICMS 142/2018 (open point 1 of rules.en.md); they stay uncontracted in spec/catalog/catalog.json.",
+  "$comment": "Full contract: format, parse, isValid and get. Item validity (R5) and the record (R6, R9) read spec/data/cest.json and spec/data/cestSegments.json, built from the Convênio ICMS 142/2018 by spec/tools/cest_data.py. The checker cannot answer them from the contract alone (the item table is data).",
   "title": {
     "pt-BR": "CEST",
     "en": "CEST"
   },
   "summary": {
-    "pt-BR": "CEST: 7 dígitos, exibido como SS.III.SS. Formata e normaliza a forma; a validade do item depende da tabela de itens em vigor, que ainda não foi construída.",
-    "en": "CEST: 7 digits, shown as SS.III.SS. Formats and normalises the shape; whether an item is valid depends on the table of items in force, which is not built yet."
+    "pt-BR": "CEST: 7 dígitos, exibido como SS.III.SS. Formata e normaliza a forma; diz se o código é um item em vigor e devolve o registro do código (segmento e itens em vigor).",
+    "en": "CEST: 7 digits, shown as SS.III.SS. Formats and normalises the shape; tells whether the code is an item in force and returns the record of the code (segment and items in force)."
   },
   "normalisation": {
     "separators": [
@@ -24,6 +24,29 @@
     ],
     "padding": null,
     "mask": "dd.ddd.dd"
+  },
+  "types": {
+    "CestInfo": {
+      "cest": "string",
+      "segment": "string",
+      "items": "list<CestItem>"
+    },
+    "CestItem": {
+      "annex": "string",
+      "item": "string",
+      "ncm": "list<string>",
+      "description": "string"
+    }
+  },
+  "data": {
+    "cest": {
+      "table": "data.cest",
+      "rule": "cest.R5"
+    },
+    "segments": {
+      "table": "data.cestSegments",
+      "rule": "cest.R6"
+    }
   },
   "rules": [
     {
@@ -66,6 +89,51 @@
       "sources": []
     },
     {
+      "id": "cest.R4",
+      "text": {
+        "pt-BR": "O segmento (posições 1 e 2) deve ser um dos 25 códigos da coluna CÓDIGO DO SEGMENTO do Anexo I (`spec/data/cestSegments.json`): 01 a 14, 16, 17, 19 a 26 e 28",
+        "en": "The segment (positions 1 and 2) must be one of the 25 codes in the CÓDIGO DO SEGMENTO column of Annex I (`spec/data/cestSegments.json`): 01 to 14, 16, 17, 19 to 26 and 28"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "conv-icms-142-2018",
+          "locator": "Anexo I, coluna CÓDIGO DO SEGMENTO",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cest.R5",
+      "text": {
+        "pt-BR": "`isValid` é verdadeiro quando o código passa em R1, R2 e R4 e é um item vigente em `spec/data/cest.json` (CEST, ANEXO, ITEM, NCM, DESCRICAO) na data da tabela, que é a data de leitura da fonte (22/12/2026). Para outra data, a fonte precisa ser lida nessa data. Uma linha está vigente quando não é REVOGADO, não é texto anterior e, se tem nota, o período da nota inclui a data (início até a data; fim depois da data, se houver). Texto anterior são as notas \"Redação original\", \"Redação anterior\" e \"sem efeitos\", e as linhas em cor de texto superado sem nota. \"Nova redação\", \"Redação dada\", \"Acrescido\" e \"Redação acrescida\" valem quando o período inclui a data; a nota vence a cor. Revogado: uma linha com REVOGADO e nota que começa com \"Revogado\" está revogada. Não está em vigor, qualquer que seja a data ou outra nota. Retificação: as cinco linhas do Anexo XXIX com \"onde se lê\" e \"leia-se\" (2018) repetem os itens 6 e 7 do Anexo XXVII, substituídos pelas notas de 150/20, e ficam fora de vigor. Um leitor literal contaria quatro delas e somaria itens extras a `get` de 03.006.00 e 03.007.00",
+        "en": "`isValid` is true when the code passes R1, R2 and R4 and is an item in force in `spec/data/cest.json` (CEST, ANEXO, ITEM, NCM, DESCRICAO) on the table's date, which is the read date of the source (22/12/2026). For another date, the source must be read on that date. A row is in force when it is not REVOGADO, is not prior text and, if it has a note, the note's period includes the date (from its start to the date, and from the date to its end, when there is one). Prior text is the notes \"Redação original\", \"Redação anterior\" and \"sem efeitos\", and the rows in the superseded colour with no note. \"Nova redação\", \"Redação dada\", \"Acrescido\" and \"Redação acrescida\" count when their period includes the date; the note beats the colour. Revoked: a row with REVOGADO and a note that starts with \"Revogado\" is revoked. It is not in force, whatever the date or other note. Errata: the five rows of Annex XXIX with \"onde se lê\" and \"leia-se\" (2018) repeat items 6 and 7 of Annex XXVII, replaced by the notes of 150/20, and are not in force. A literal reader of R5 would count four of them and add extra items to `get` for 03.006.00 and 03.007.00"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "conv-icms-142-2018",
+          "locator": "Anexos II a XXVII e suas notas de alteração; retificação do Anexo XXIX",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cest.R6",
+      "text": {
+        "pt-BR": "`get` devolve o registro do código, como em \"Retorno de `get`\": o código canônico, o nome do segmento (Anexo I, `spec/data/cestSegments.json`) e os itens vigentes do código, cada um com anexo, item, NCM (R9) e descrição. Devolve `none` quando o código não tem linha vigente (C-NULL-1)",
+        "en": "`get` returns the record of the code, as in \"Return of `get`\": the canonical code, the segment name (Annex I, `spec/data/cestSegments.json`) and the items in force for the code, each with annex, item, NCM (R9) and description. It returns `none` when the code has no row in force (C-NULL-1)"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "conv-icms-142-2018",
+          "locator": "colunas de cada anexo: ITEM, CEST, NCM/SH, DESCRIÇÃO; Anexo I",
+          "status": "read"
+        }
+      ]
+    },
+    {
       "id": "cest.R7",
       "text": {
         "pt-BR": "`format` devolve `SS.III.SS` a partir de um valor que satisfaz R1 e R3. Não confere a lista de segmentos nem os itens em vigor (C-SIG-2)",
@@ -85,6 +153,15 @@
       "text": {
         "pt-BR": "`parse` devolve a forma canônica (7 dígitos) de um valor que satisfaz R1 e R3. Não confere a lista de segmentos nem os itens em vigor (C-SIG-2)",
         "en": "`parse` returns the canonical form (7 digits) of a value that satisfies R1 and R3. It does not check the list of segments or the items in force (C-SIG-2)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cest.R9",
+      "text": {
+        "pt-BR": "Cada NCM é uma lista de textos como estão impressos na fonte. Uma entrada começa em um texto de três ou mais dígitos, ou em \"Capítulo\" ou \"Capítulos\"; os outros textos ficam na entrada anterior. Juntar a lista com espaços dá a célula impressa. Uma entrada pode ser um código completo, um prefixo (`4010.3`) ou um capítulo (`Capítulo 33`), e não é sempre uma NCM válida. A vírgula final impressa fica na entrada (`8704.31.30,`). Célula vazia dá lista vazia. A tabela `data.cest` tem uma linha por entrada de NCM: um item com duas entradas ocupa duas linhas com o mesmo CEST, anexo, item e descrição; um item sem NCM ocupa uma linha com NCM `null`. `get` junta as linhas de cada item, na ordem da tabela. Nada é completado, descartado ou corrigido",
+        "en": "Each NCM is a list of texts exactly as printed in the source. An entry starts at a text of three or more digits, or at \"Capítulo\" or \"Capítulos\"; the other texts stay in the entry before them. Joining the list with spaces gives the printed cell. An entry can be a full code, a prefix (`4010.3`) or a chapter (`Capítulo 33`), and is not always a valid NCM. A trailing comma as printed stays in the entry (`8704.31.30,`). An empty cell gives an empty list. Table `data.cest` has one row per NCM entry: an item with two entries takes two rows with the same CEST, annex, item and description; an item with no NCM takes one row with a null NCM. `get` joins the rows of each item, in table order. Nothing is completed, dropped or fixed"
       },
       "provenance": "convention",
       "sources": []
@@ -140,6 +217,55 @@
       "errors": [
         "invalid_input"
       ]
+    },
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o código é um item em vigor na tabela de 22/12/2026.",
+        "en": "Tells whether the code is an item in force in the table of 22/12/2026."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R2",
+        "cest.R3",
+        "cest.R4",
+        "cest.R5"
+      ],
+      "errors": []
+    },
+    "get": {
+      "kind": "lookup",
+      "summary": {
+        "pt-BR": "Registro do código: forma SSIIISS, nome do segmento e os itens em vigor, em ordem de anexo. none se o código não tem item em vigor.",
+        "en": "Record of the code: SSIIISS form, segment name and the items in force, in annex order. none if the code has no item in force."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "optional<record<CestInfo>>"
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R2",
+        "cest.R3",
+        "cest.R4",
+        "cest.R6",
+        "cest.R9"
+      ],
+      "errors": []
     }
   },
   "cases": [
@@ -361,6 +487,581 @@
       "source": {
         "kind": "derived",
         "rule": "cest.R1"
+      }
+    },
+    {
+      "id": "cest.get.0001",
+      "fn": "cest.get",
+      "args": [
+        "01.001.00"
+      ],
+      "expect": {
+        "returns": {
+          "cest": "0100100",
+          "segment": "Autopeças",
+          "items": [
+            {
+              "annex": "II",
+              "item": "1.0",
+              "ncm": [
+                "3815.12.10",
+                "3815.12.90"
+              ],
+              "description": "Catalisadores em colmeia cerâmica ou metálica para conversão catalítica de gases de escape de veículos e outros catalisadores"
+            }
+          ]
+        }
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R2",
+        "cest.R3",
+        "cest.R4",
+        "cest.R6",
+        "cest.R9"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "conv-icms-142-2018",
+        "locator": "Anexo II, item 1.0"
+      }
+    },
+    {
+      "id": "cest.get.0002",
+      "fn": "cest.get",
+      "args": [
+        "03.003.00"
+      ],
+      "expect": {
+        "returns": {
+          "cest": "0300300",
+          "segment": "Cervejas, chopes, refrigerantes, águas e outras bebidas",
+          "items": [
+            {
+              "annex": "IV",
+              "item": "3.0",
+              "ncm": [
+                "2201.10.00",
+                "2201.90.00"
+              ],
+              "description": "Água mineral, gasosa ou não, ou potável, naturais, em embalagem de vidro descartável"
+            },
+            {
+              "annex": "XXVII",
+              "item": "3.0",
+              "ncm": [
+                "2201.10.00",
+                "2201.90.00"
+              ],
+              "description": "Água mineral, gasosa ou não, ou potável, naturais, em embalagem de vidro descartável"
+            }
+          ]
+        }
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R2",
+        "cest.R3",
+        "cest.R4",
+        "cest.R6",
+        "cest.R9"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "conv-icms-142-2018",
+        "locator": "Anexos IV e XXVII, item 3.0"
+      }
+    },
+    {
+      "id": "cest.get.0003",
+      "fn": "cest.get",
+      "args": [
+        "03.010.00"
+      ],
+      "expect": {
+        "returns": {
+          "cest": "0301000",
+          "segment": "Cervejas, chopes, refrigerantes, águas e outras bebidas",
+          "items": [
+            {
+              "annex": "IV",
+              "item": "10.0",
+              "ncm": [
+                "2202.10.00",
+                "2202.99.00"
+              ],
+              "description": "Refrigerante em vidro descartável"
+            },
+            {
+              "annex": "XXVII",
+              "item": "9.0",
+              "ncm": [
+                "2202"
+              ],
+              "description": "Refrigerante em garrafa com capacidade igual ou superior a 600ml"
+            },
+            {
+              "annex": "XXVII",
+              "item": "10.0",
+              "ncm": [
+                "2202.10.00",
+                "2202.99.00"
+              ],
+              "description": "Refrigerante em vidro descartável"
+            }
+          ]
+        }
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R2",
+        "cest.R3",
+        "cest.R4",
+        "cest.R6",
+        "cest.R9"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "conv-icms-142-2018",
+        "locator": "Anexos IV e XXVII, itens 10.0 e 9.0"
+      }
+    },
+    {
+      "id": "cest.get.0004",
+      "fn": "cest.get",
+      "args": [
+        "01.999.00"
+      ],
+      "expect": {
+        "returns": {
+          "cest": "0199900",
+          "segment": "Autopeças",
+          "items": [
+            {
+              "annex": "II",
+              "item": "999.0",
+              "ncm": [],
+              "description": "Outras peças, partes e acessórios para veículos automotores não relacionados nos demais itens deste anexo"
+            }
+          ]
+        }
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R2",
+        "cest.R3",
+        "cest.R4",
+        "cest.R6",
+        "cest.R9"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "conv-icms-142-2018",
+        "locator": "Anexo II, item 999.0"
+      }
+    },
+    {
+      "id": "cest.get.0005",
+      "fn": "cest.get",
+      "args": [
+        "28.055.00"
+      ],
+      "expect": {
+        "returns": {
+          "cest": "2805500",
+          "segment": "Venda de mercadorias pelo sistema porta a porta",
+          "items": [
+            {
+              "annex": "XXVI",
+              "item": "55.0",
+              "ncm": [
+                "Capítulo 33"
+              ],
+              "description": "Produtos destinados à higiene bucal"
+            }
+          ]
+        }
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R2",
+        "cest.R3",
+        "cest.R4",
+        "cest.R6",
+        "cest.R9"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "conv-icms-142-2018",
+        "locator": "Anexo XXVI, item 55.0"
+      }
+    },
+    {
+      "id": "cest.get.0006",
+      "fn": "cest.get",
+      "args": [
+        "01.110.00"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R2",
+        "cest.R3",
+        "cest.R4",
+        "cest.R6",
+        "cest.R9"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "conv-icms-142-2018",
+        "locator": "Anexo II, item 110.0, revogado pelo Convênio ICMS 165/19"
+      }
+    },
+    {
+      "id": "cest.get.0007",
+      "fn": "cest.get",
+      "args": [
+        "15.001.00"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "cest.R4",
+        "cest.R6"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "conv-icms-142-2018",
+        "locator": "Anexo I, segmento 15 ausente"
+      }
+    },
+    {
+      "id": "cest.get.0008",
+      "fn": "cest.get",
+      "args": [
+        "99.999.99"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "cest.R4",
+        "cest.R6"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "conv-icms-142-2018",
+        "locator": "Anexo I, segmento 99 ausente"
+      }
+    },
+    {
+      "id": "cest.get.0009",
+      "fn": "cest.get",
+      "args": [
+        " 01 001 00 "
+      ],
+      "expect": {
+        "returns": {
+          "cest": "0100100",
+          "segment": "Autopeças",
+          "items": [
+            {
+              "annex": "II",
+              "item": "1.0",
+              "ncm": [
+                "3815.12.10",
+                "3815.12.90"
+              ],
+              "description": "Catalisadores em colmeia cerâmica ou metálica para conversão catalítica de gases de escape de veículos e outros catalisadores"
+            }
+          ]
+        }
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R2",
+        "cest.R3",
+        "cest.R4",
+        "cest.R6",
+        "cest.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cest.get.0010",
+      "fn": "cest.get",
+      "args": [
+        "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cest.get.0011",
+      "fn": "cest.get",
+      "args": [
+        "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cest.get.0012",
+      "fn": "cest.get",
+      "args": [
+        null
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NULL-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "cest.isValid.0001",
+      "fn": "cest.isValid",
+      "args": [
+        "01.001.00"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R2",
+        "cest.R3",
+        "cest.R4",
+        "cest.R5"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "conv-icms-142-2018",
+        "locator": "Anexo II, item 1.0"
+      }
+    },
+    {
+      "id": "cest.isValid.0002",
+      "fn": "cest.isValid",
+      "args": [
+        "03.003.00"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R2",
+        "cest.R3",
+        "cest.R4",
+        "cest.R5"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "conv-icms-142-2018",
+        "locator": "Anexos IV e XXVII, item 3.0"
+      }
+    },
+    {
+      "id": "cest.isValid.0003",
+      "fn": "cest.isValid",
+      "args": [
+        "01.110.00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cest.R5"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "conv-icms-142-2018",
+        "locator": "Anexo II, item 110.0, revogado pelo Convênio ICMS 165/19"
+      }
+    },
+    {
+      "id": "cest.isValid.0004",
+      "fn": "cest.isValid",
+      "args": [
+        "15.001.00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cest.R4"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "conv-icms-142-2018",
+        "locator": "Anexo I, segmento 15 ausente"
+      }
+    },
+    {
+      "id": "cest.isValid.0005",
+      "fn": "cest.isValid",
+      "args": [
+        "99.999.99"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cest.R4"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "conv-icms-142-2018",
+        "locator": "Anexo I, segmento 99 ausente"
+      }
+    },
+    {
+      "id": "cest.isValid.0006",
+      "fn": "cest.isValid",
+      "args": [
+        " 01 001 00 "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cest.R3",
+        "cest.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cest.isValid.0007",
+      "fn": "cest.isValid",
+      "args": [
+        "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cest.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cest.isValid.0008",
+      "fn": "cest.isValid",
+      "args": [
+        "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cest.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cest.isValid.0009",
+      "fn": "cest.isValid",
+      "args": [
+        null
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cest.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NULL-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "cest.isValid.0010",
+      "fn": "cest.isValid",
+      "args": [
+        "01.999.00"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R2",
+        "cest.R3",
+        "cest.R4",
+        "cest.R5"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "conv-icms-142-2018",
+        "locator": "Anexo II, item 999.0, NCM vazia"
+      }
+    },
+    {
+      "id": "cest.isValid.0011",
+      "fn": "cest.isValid",
+      "args": [
+        "28.055.00"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cest.R1",
+        "cest.R2",
+        "cest.R3",
+        "cest.R4",
+        "cest.R5"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "conv-icms-142-2018",
+        "locator": "Anexo XXVI, item 55.0"
       }
     }
   ]
