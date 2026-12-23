@@ -1,6 +1,8 @@
 # Copyright 2023-2026 Pietro Bondioli
 """Parsing the display amount to the canonical one (currency.R20 to R23)."""
 
+from typing import Any, cast
+
 import pytest
 
 from brasil_interface import BrasilInterfaceError, ErrorKind, currency
@@ -208,7 +210,7 @@ def test_convert_to_words_rejects_a_bad_value_as_invalid_input(value: str) -> No
 def test_convert_to_words_rejects_an_unknown_fourteen_option_as_an_argument_error() -> None:
     """Only quatorze and catorze are allowed for the option (currency.R13, C-OPT-2)."""
     with pytest.raises(BrasilInterfaceError) as caught:
-        currency.convert_to_words("14", fourteen="quartoze")  # type: ignore[arg-type]
+        currency.convert_to_words("14", fourteen=cast("Any", "quartoze"))
     assert caught.value.kind == ErrorKind.INVALID_ARGUMENT
     assert caught.value.field == "fourteen"
 

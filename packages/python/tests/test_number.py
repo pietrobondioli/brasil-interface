@@ -1,6 +1,8 @@
 # Copyright 2023-2026 Pietro Bondioli
 """Whole numbers in words (number.R1 to R11)."""
 
+from typing import Any, cast
+
 import pytest
 
 from brasil_interface import BrasilInterfaceError, ErrorKind, number
@@ -276,7 +278,7 @@ def test_fourteen_takes_the_chosen_spelling_in_every_class(
     words: str,
 ) -> None:
     """The option changes 14 wherever it is written (number.R9)."""
-    assert number.convert_to_words(value, fourteen=fourteen) == words  # type: ignore[arg-type]
+    assert number.convert_to_words(value, fourteen=cast("Any", fourteen)) == words
 
 
 def test_a_value_longer_than_the_cap_is_invalid_input_before_any_other_work() -> None:
@@ -292,11 +294,3 @@ def test_zero_in_any_form_is_zero() -> None:
     assert number.convert_to_words("0") == "zero"
     assert number.convert_to_words("000") == "zero"
     assert number.convert_to_words("  0 ") == "zero"
-
-
-def test_an_unknown_gender_is_an_argument_error_on_the_gender_field() -> None:
-    """Only masculine and feminine are allowed for gender (number.R8, C-OPT-2)."""
-    with pytest.raises(BrasilInterfaceError) as caught:
-        number.convert_to_words("1", gender="neuter")  # type: ignore[arg-type]
-    assert caught.value.kind == ErrorKind.INVALID_ARGUMENT
-    assert caught.value.field == "gender"

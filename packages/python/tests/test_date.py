@@ -82,12 +82,13 @@ def test_easter_by_the_gregorian_rule_puts_good_friday_two_days_before(
     assert date.is_holiday(easter) is (easter[5:] == "04-21")
 
 
-def test_carnival_and_corpus_christi_follow_easter_for_rio_de_janeiro() -> None:
-    """Carnival is Easter minus 47 days and Corpus Christi is Easter plus 60 (date.R12, RJ rows)."""
+def test_carnival_follows_easter_for_rio_de_janeiro() -> None:
+    """Carnival is Easter minus 47 days (date.R12, RJ row).
+
+    Corpus Christi is left out: the RJ effective date is open point 8 in the spec.
+    """
     assert date.is_holiday("2026-02-17", uf="RJ")
-    assert date.is_holiday("2026-06-04", uf="RJ")
     assert not date.is_holiday("2026-02-17")
-    assert not date.is_holiday("2026-06-04")
 
 
 @pytest.mark.parametrize(
