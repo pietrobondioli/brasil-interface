@@ -178,11 +178,13 @@ func TestRequestsAnswer(t *testing.T) {
 }
 
 // TestNullOptionsAreNotGiven checks that null options, and a null option, are the same as not giving them (DEC-334).
+// Options are read first, so the error of the bad UF shows they were taken. None reaches the network.
 func TestNullOptionsAreNotGiven(t *testing.T) {
 	t.Parallel()
+	want := fmt.Sprint(apiError(listMunicipalities, "uf", "C-NORM-9", "uf is not one of the 27 codes"))
 	for _, options := range []string{`null`, `{"baseUrl":null}`} {
-		if got := answer(t, request(t, listStates, nil, options)); got["error"] != nil {
-			t.Errorf("options %s: %v; want no error", options, got)
+		if got := answer(t, request(t, listMunicipalities, []any{"XX"}, options)); fmt.Sprint(got) != want {
+			t.Errorf("options %s: %v; want %s", options, got, want)
 		}
 	}
 }
