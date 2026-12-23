@@ -105,11 +105,10 @@ pub fn get_timezone(uf: &str) -> Result<String, Error> {
 /// [`ErrorKind::InvalidArgument`](crate::ErrorKind::InvalidArgument) with field `uf` when `uf` is
 /// not one of the 27 codes (`state.R5`).
 pub fn get_capital(uf: &str) -> Result<String, Error> {
-    let uf = uf::canonical("state.getCapital", uf)
-        .map_err(|e| invalid_argument("state.getCapital", "uf", "state.R5", e.message))?;
+    let code = trim(uf);
     STATE_STATES
         .iter()
-        .find(|row| row.1 == uf)
+        .find(|row| row.1.eq_ignore_ascii_case(code))
         .map(|row| row.5.to_owned())
         .ok_or_else(|| {
             invalid_argument(
