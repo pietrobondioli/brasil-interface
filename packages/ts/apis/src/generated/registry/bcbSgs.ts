@@ -13,4 +13,12 @@ export const entries: Readonly<Record<string, Entry>> = {
     options: ["baseUrl", "timeout", "userAgent"],
     call: (a, o) => bcbSgs.selic(a[0] as string, a[1] as string, o as ClientOptions),
   },
+  "bcbSgs.ipca": {
+    options: ["baseUrl", "timeout", "userAgent"],
+    call: (a, o) => bcbSgs.ipca(a[0] as string, a[1] as string, o as ClientOptions),
+  },
+  "bcbSgs.cdi": {
+    options: ["baseUrl", "timeout", "userAgent"],
+    call: (a, o) => bcbSgs.cdi(a[0] as string, a[1] as string, o as ClientOptions),
+  },
 };

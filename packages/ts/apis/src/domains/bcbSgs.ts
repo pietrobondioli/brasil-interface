@@ -119,3 +119,27 @@ export async function selic(
 ): Promise<readonly SeriesPoint[]> {
   return await series("bcbSgs.selic", 11, [startDate, endDate], options);
 }
+
+/**
+ * The monthly IPCA change (SGS series 433, "Var. % mensal") between two ISO dates, in date order (bcbSgs.R12).
+ * Same checks and errors as {@link getSeries}.
+ */
+export async function ipca(
+  startDate: string,
+  endDate: string,
+  options?: ClientOptions,
+): Promise<readonly SeriesPoint[]> {
+  return await series("bcbSgs.ipca", 433, [startDate, endDate], options);
+}
+
+/**
+ * The daily CDI rate (SGS series 12, in % a.d.) between two ISO dates, in date order (bcbSgs.R13).
+ * Same checks and errors as {@link getSeries}.
+ */
+export async function cdi(
+  startDate: string,
+  endDate: string,
+  options?: ClientOptions,
+): Promise<readonly SeriesPoint[]> {
+  return await series("bcbSgs.cdi", 12, [startDate, endDate], options);
+}

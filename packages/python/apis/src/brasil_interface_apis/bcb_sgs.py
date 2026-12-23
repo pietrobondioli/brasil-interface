@@ -21,7 +21,9 @@ from brasil_interface_apis.http import (
 
 __all__ = [
     "SeriesPoint",
+    "cdi",
     "get_series",
+    "ipca",
     "selic",
 ]
 
@@ -138,3 +140,31 @@ def selic(
     """Return the daily Selic rate (SGS 11, % a.d.) from `start_date` to `end_date` (bcbSgs.R11)."""
     client = client_of("bcbSgs.selic", _BASE_URL, base_url, timeout, user_agent)
     return _series(client, 11, start_date, end_date)
+
+
+def ipca(
+    start_date: str,
+    end_date: str,
+    /,
+    *,
+    base_url: str | None = None,
+    timeout: float = 10,
+    user_agent: str | None = None,
+) -> list[SeriesPoint]:
+    """Return the monthly IPCA change (SGS 433, "Var. % mensal") between two dates (bcbSgs.R12)."""
+    client = client_of("bcbSgs.ipca", _BASE_URL, base_url, timeout, user_agent)
+    return _series(client, 433, start_date, end_date)
+
+
+def cdi(
+    start_date: str,
+    end_date: str,
+    /,
+    *,
+    base_url: str | None = None,
+    timeout: float = 10,
+    user_agent: str | None = None,
+) -> list[SeriesPoint]:
+    """Return the daily CDI rate (SGS 12, in % a.d.) between two dates (bcbSgs.R13)."""
+    client = client_of("bcbSgs.cdi", _BASE_URL, base_url, timeout, user_agent)
+    return _series(client, 12, start_date, end_date)
