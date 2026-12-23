@@ -241,6 +241,14 @@ def canonical(norm: dict[str, Any], value: object) -> str | None:
     mask = norm.get("mask")
     if isinstance(mask, str) and len(s) == len(mask) and all(m in ("d", c) for m, c in zip(mask, s, strict=True)):
         s = "".join(c for m, c in zip(mask, s, strict=True) if m == "d")  # DEC-122: a printed mark counts in its place
+    printed = norm.get("printed")  # DEC-122, DEC-244: the printed separator counts only at its printed places
+    if printed:
+        places = printed["after"] if isinstance(printed["after"], list) else [printed["after"]]
+        dots = [i for i, ch in enumerate(s) if ch == printed["separator"]]
+        complete = len(s) - len(dots) in norm["length"]  # a complete value carries every printed separator
+        if any(i not in places for i in dots) or (complete and dots and dots != places):
+            return None
+        s = s.replace(printed["separator"], "")
     if norm.get("case") == "upper":  # C-NORM-5: ASCII a-z only
         s = "".join(chr(ord(c) - CASE_OFFSET) if "a" <= c <= "z" else c for c in s)
     pad = norm.get("padding")

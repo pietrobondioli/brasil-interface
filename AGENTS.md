@@ -13,6 +13,7 @@ What an agent cannot learn from the code. Keep it a map: rules that grow move in
 | Git hooks (gitleaks, commit message) | `make setup-hooks` | Committing without them |
 | Regenerate stubs, registries, cases, docs data | `make generate` | Editing generated files |
 | See what a change touches | `make plan` | Guessing |
+| Quick type check while editing (not the gate) | `nix develop .#python -c make ty UNIT=python` | Waiting for `make lint` (pyright is the gate) |
 | Rules for a function | `spec/domains/<d>/rules.pt-br.md` (normative), `spec/conventions/conventions.md`, `spec/decisions/` | Other libraries, v1 code |
 | Add an area (domain) | `docs/adding-an-area.md`: files to create, the 4 one-line lists, DEC numbers | Editing a shared or generated list |
 
@@ -23,7 +24,7 @@ Small and early first, heavy work once. This is one attempt at a better workflow
 1. Each edit: `make test-one UNIT=<u> ONLY=<runner args>`, the tests of the function you changed, in one language. ONLY goes to the language's own runner: `ONLY=./cpf/` for go, `ONLY=CpfTest` for java, `ONLY=cpf` for ts or rust. It fails when no test ran.
 2. It works: `make cases UNIT=<u> DOMAIN=<d>`, that domain's shared cases, same language.
 3. Then the other languages, same two steps. Never start all ten before one passes, so a wrong rule fails once.
-4. Before a push: `make pre-push`, the repo checks then fmt and lint of the changed units; it stops at the first failure.
+4. Before a push: `make pre-push`, the repo checks then fmt and lint of the units changed since the branch's last push (since main's fork point for a new branch); it stops at the first failure. GitHub still runs the full set on every push, so a lint error a local run skipped still shows there.
 5. Push: GitHub runs the full set. After two rounds of fixes that stay red, report instead of looping.
 6. After review approval: mutation on GitHub, changed code only where the tool can (`gh workflow run mutation.yml --ref <branch> -f units=<u>`).
 7. Nightly: everything, with the mutation ratchet.
