@@ -596,7 +596,7 @@
   },
   {
    "id": "iso-iec-7812-1",
-   "title": "ISO/IEC 7812-1:2017",
+   "title": "ISO/IEC 7812-1:2017 (paid standard, not read)",
    "issuer": "ISO",
    "tier": 2,
    "status": "unconfirmed",
@@ -1262,7 +1262,7 @@
   },
   {
    "id": "iso-3779",
-   "title": "ISO 3779:2009 (vehicle identification number, content and structure; paid standard)",
+   "title": "ISO 3779:2009 (vehicle identification number, content and structure; paid standard, not read)",
    "issuer": "ISO",
    "tier": 2,
    "status": "unconfirmed",
@@ -1270,7 +1270,7 @@
   },
   {
    "id": "abnt-nbr-6066-2022",
-   "title": "ABNT NBR 6066:2022 (gravação do VIN; paid standard)",
+   "title": "ABNT NBR 6066:2022 (gravação do VIN; paid standard, not read)",
    "issuer": "ABNT",
    "tier": 2,
    "status": "unconfirmed",

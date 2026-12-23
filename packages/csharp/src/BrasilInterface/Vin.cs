@@ -23,13 +23,13 @@ public static class Vin
     /// <summary>True when the value is a valid VIN in permissive mode (vin.R1 to R5). Never throws for the value.</summary>
     public static bool IsValid(string? value) => IsValid(value, new IsValidOptions());
 
-    /// <summary>True when the value is a valid VIN under the options. Raises invalid_argument for a mode that is not a Mode (vin.R5).</summary>
+    /// <summary>True when the value is a valid VIN under the options. Raises invalid_argument for a mode that is not a Mode (C-OPT-2).</summary>
     public static bool IsValid(string? value, IsValidOptions? options)
     {
         Options.Require(options, "vin.isValid");
         if (!Enum.IsDefined(options.Mode))
         {
-            throw BrasilInterfaceException.BadArgument("vin.isValid", "mode", "vin.R5", "mode must be Permissive or Strict");
+            throw BrasilInterfaceException.BadArgument("vin.isValid", "mode", "C-OPT-2", "mode must be Permissive or Strict");
         }
 
         return Normalise.Canonical(value, ShapeOf) is { } s

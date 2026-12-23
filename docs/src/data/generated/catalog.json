@@ -15900,7 +15900,7 @@
             },
             {
               "id": "iso-iec-7812-1",
-              "title": "ISO/IEC 7812-1:2017",
+              "title": "ISO/IEC 7812-1:2017 (paid standard, not read)",
               "tier": 2,
               "status": "unconfirmed"
             },
@@ -15938,7 +15938,7 @@
                   "id": "iso-iec-7812-1",
                   "locator": "not read (paid standard)",
                   "status": "unconfirmed",
-                  "title": "ISO/IEC 7812-1:2017",
+                  "title": "ISO/IEC 7812-1:2017 (paid standard, not read)",
                   "tier": 2
                 }
               ]
@@ -15980,7 +15980,7 @@
                   "id": "iso-iec-7812-1",
                   "locator": "not read (paid standard)",
                   "status": "unconfirmed",
-                  "title": "ISO/IEC 7812-1:2017",
+                  "title": "ISO/IEC 7812-1:2017 (paid standard, not read)",
                   "tier": 2
                 }
               ]
@@ -43869,13 +43869,13 @@
             },
             {
               "id": "iso-3779",
-              "title": "ISO 3779:2009 (vehicle identification number, content and structure; paid standard)",
+              "title": "ISO 3779:2009 (vehicle identification number, content and structure; paid standard, not read)",
               "tier": 2,
               "status": "unconfirmed"
             },
             {
               "id": "abnt-nbr-6066-2022",
-              "title": "ABNT NBR 6066:2022 (gravação do VIN; paid standard)",
+              "title": "ABNT NBR 6066:2022 (gravação do VIN; paid standard, not read)",
               "tier": 2,
               "status": "unconfirmed"
             }
@@ -43926,7 +43926,7 @@
                   "id": "iso-3779",
                   "locator": "not read (paid standard)",
                   "status": "unconfirmed",
-                  "title": "ISO 3779:2009 (vehicle identification number, content and structure; paid standard)",
+                  "title": "ISO 3779:2009 (vehicle identification number, content and structure; paid standard, not read)",
                   "tier": 2
                 }
               ]
@@ -43969,7 +43969,7 @@
                   "id": "abnt-nbr-6066-2022",
                   "locator": "not read (paid standard)",
                   "status": "unconfirmed",
-                  "title": "ABNT NBR 6066:2022 (gravação do VIN; paid standard)",
+                  "title": "ABNT NBR 6066:2022 (gravação do VIN; paid standard, not read)",
                   "tier": 2
                 }
               ]
@@ -44054,7 +44054,7 @@
                   "id": "abnt-nbr-6066-2022",
                   "locator": "not read (paid standard)",
                   "status": "unconfirmed",
-                  "title": "ABNT NBR 6066:2022 (gravação do VIN; paid standard)",
+                  "title": "ABNT NBR 6066:2022 (gravação do VIN; paid standard, not read)",
                   "tier": 2
                 }
               ]

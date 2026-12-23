@@ -2407,7 +2407,7 @@
    "id": "stripe-testing-cards",
    "status": "present",
    "fetched": "2026-12-22",
-   "note": "Extract only (the table of test card numbers and one decline row). The full page is not kept: its scripts carry a generic-api-key-like string that the repo secret scan flags. Read 2026-12-22.",
+   "note": "Extract only (the table of test card numbers and one decline row). The full page is not kept: its scripts carry a generic-api-key-like string that the repo secret scan flags. The sha256 covers the original HTML as fetched, not this extract. Read 2026-12-22.",
    "parts": [
     {
      "url": "https://docs.stripe.com/testing",
@@ -2424,7 +2424,7 @@
    "id": "wikipedia-vin",
    "status": "present",
    "fetched": "2026-12-22",
-   "note": "Plain-text extract of the page, scripts removed. The HTML is not kept: its scripts carry a generic-api-key-like string that the repo secret scan flags. Read 2026-12-22.",
+   "note": "Plain-text extract of the page, scripts removed. The HTML is not kept: its scripts carry a generic-api-key-like string that the repo secret scan flags. The sha256 covers the original HTML as fetched, not this extract. Read 2026-12-22.",
    "parts": [
     {
      "url": "https://en.wikipedia.org/wiki/Vehicle_identification_number",
@@ -2441,7 +2441,7 @@
    "id": "luhn-wikipedia",
    "status": "present",
    "fetched": "2026-12-22",
-   "note": "Plain-text extract of the page, scripts removed. The HTML is not kept: its scripts carry a generic-api-key-like string that the repo secret scan flags. Read 2026-12-22.",
+   "note": "Plain-text extract of the page, scripts removed. The HTML is not kept: its scripts carry a generic-api-key-like string that the repo secret scan flags. The sha256 covers the original HTML as fetched, not this extract. Read 2026-12-22.",
    "parts": [
     {
      "url": "https://en.wikipedia.org/wiki/Luhn_algorithm",
