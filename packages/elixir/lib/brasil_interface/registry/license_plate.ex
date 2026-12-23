@@ -31,5 +31,10 @@ defmodule BrasilInterface.Registry.LicensePlate do
     {:ok, {call, []}}
   end
 
+  def fetch("licensePlate.parse") do
+    call = fn [value], _o -> LicensePlate.parse(value) end
+    {:ok, {call, []}}
+  end
+
   def fetch(_id), do: :error
 end

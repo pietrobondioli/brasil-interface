@@ -19,4 +19,20 @@ export const entries: Readonly<Record<string, Entry>> = {
     options: [],
     call: (a) => phone.removeInternationalDialingCode(a[0] as string),
   },
+  "phone.isValidLandline": {
+    options: [],
+    call: (a) => phone.isValidLandline(a[0] as string),
+  },
+  "phone.isValidMobile": {
+    options: [],
+    call: (a) => phone.isValidMobile(a[0] as string),
+  },
+  "phone.isValidService": {
+    options: [],
+    call: (a) => phone.isValidService(a[0] as string),
+  },
+  "phone.parse": {
+    options: [],
+    call: (a) => phone.parse(a[0] as string),
+  },
 };

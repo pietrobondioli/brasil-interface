@@ -8,6 +8,7 @@ module BrasilInterface
 
     def self?.valid?: (value) -> bool
     def self?.format: (value) -> String
+    def self?.parse: (value) -> String
     def self?.get_format: (value) -> Format
     def self?.convert_to_mercosul: (value) -> String
     def self?.generate: (?formatted: bool, ?plate_format: Symbol) -> String

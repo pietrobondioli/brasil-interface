@@ -14,8 +14,6 @@ const Map<String, List<String>> ieDeclared = {
 /// The entries of ie, by function id.
 final Map<String, Entry> ieEntries = {
   'ie.isValid': (a, o) {
-    final arg0 = readText(a, 0, 'ie.isValid', 'value');
-    final arg1 = readText(a, 1, 'ie.isValid', 'uf');
     final modeName = o.read('mode', 'permissive');
     if (!ie.Mode.values.any((v) => v.name == modeName)) {
       throw badArgument(
@@ -26,6 +24,9 @@ final Map<String, Entry> ieEntries = {
       );
     }
     final mode = ie.Mode.values.byName(modeName);
+    if (a.isNotEmpty && a[0] is! String) return false;
+    final arg0 = readText(a, 0, 'ie.isValid', 'value');
+    final arg1 = readText(a, 1, 'ie.isValid', 'uf');
     return ie.isValid(arg0, arg1, mode: mode);
   },
   'ie.format': (a, o) {

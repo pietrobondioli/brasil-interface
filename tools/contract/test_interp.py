@@ -90,6 +90,16 @@ def test_normalise_separators_and_upper_case() -> None:
     assert interp.normalise(n, "a.b1") == "AB1"
 
 
+def test_normalise_separators_only_where_the_mask_prints_them() -> None:
+    """DEC-292: the mask's separators go only in the mask's places; a value of another shape keeps them and fails."""
+    n: Obj = {"alphabet": "digits", "length": [4], "separators": [], "separatorsAt": "mask", "mask": "dd.dd"}
+    assert interp.normalise(n, "12.34") == "1234"
+    assert interp.normalise(n, "1234") == "1234"
+    for bad in ["1.234", "12.3.", "12345"]:
+        with pytest.raises(interp.Error, match="invalid_input"):
+            interp.normalise(n, bad)
+
+
 def test_normalise_rejects_bad_length_and_characters() -> None:
     """Wrong length or a character outside the alphabet is invalid_input."""
     n: Obj = {"alphabet": "digits", "length": [2], "separators": ""}
@@ -361,4 +371,12 @@ def test_format_value_refuses_a_position_class_mask_with_option_masks() -> None:
 def test_reference_domain_op_without_a_row_is_a_gap() -> None:
     """ie.generate is answered by the reference evaluator, which has no generate rows: a gap, not a crash."""
     with pytest.raises(interp.NotInContractError, match="has no row for generate"):
-        interp.call("ie.generate", ["SP"], {"formatted": True})
+        interp.call("ie.generate", [], {"uf": "SP", "formatted": True})
+
+
+def test_parse_refuses_a_fixed_prefix_its_constraint_names() -> None:
+    """C-SIG-2: parse checks the constraints marked parseAndFormat (suframa.R4), not the check digits."""
+    c = interp.load("suframa")
+    assert interp.parse_value(c, "200123459") == "200123459"
+    with pytest.raises(interp.Error, match="invalid_input"):
+        interp.parse_value(c, "001234560")

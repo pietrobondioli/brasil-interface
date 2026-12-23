@@ -1,12 +1,17 @@
 module BrasilInterface
   module Phone
+    private def self.valid_digits: (value value) -> String?
+    private def valid_digits: (value value) -> String?
     private def self.canonical!: (String fn, value value) -> String
     private def canonical!: (String fn, value value) -> String
+    private def self.checked!: (String fn, value value) -> String
+    private def checked!: (String fn, value value) -> String
     private def self.subscriber_ok?: (String s) -> bool
     private def subscriber_ok?: (String s) -> bool
     SHAPE: Normalise::Shape
     DDDS: Array[String]
     FIXED_MASK: String
     MOBILE_MASK: String
+    SERVICE: Regexp
   end
 end

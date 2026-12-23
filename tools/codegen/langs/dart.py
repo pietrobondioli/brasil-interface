@@ -149,7 +149,8 @@ def text_helper(p: Package) -> list[str]:
     """Return the reader of a text argument: a missing one, or one that is not a string, is invalid_input (C-NORM-1)."""
     return [
         "/// Argument [i] of [fn] as text. A missing argument, or one that is not a",
-        "/// string, is `invalid_input` before the call (C-NORM-1).",
+        "/// string, is `invalid_input` before the call (C-NORM-1). A predicate checks",
+        "/// its value's type first and answers `false` (C-SIG-1).",
         "String readText(List<Object?> a, int i, String fn, String field) {",
         "  final value = i < a.length ? a[i] : null;",
         "  if (value is String) return value;",
@@ -181,8 +182,13 @@ def to_json(t: str, expr: str) -> str:
 
 def registry_entry(p: Package, d: model.Domain, f: model.Function) -> list[str]:
     """Return one map entry: a statement per argument and option, then the call."""
-    lines = [line for i, x in enumerate(f.params) for line in argument_lines(f.id, x, i)]
-    lines += [line for o in f.options for line in option_lines(d, f, o)]
+    read_args = [line for i, x in enumerate(f.params) for line in argument_lines(f.id, x, i)]
+    read_opts = [line for o in f.options for line in option_lines(d, f, o)]
+    if f.kind == "predicate" and f.params and SCALARS.get(f.params[0]["type"]) == "String":
+        # C-SIG-1: a predicate answers false for a value that is not a string, after its option checks (C-SIG-12)
+        lines = [*read_opts, "if (a.isNotEmpty && a[0] is! String) return false;", *read_args]
+    else:
+        lines = [*read_args, *read_opts]
     args = [f"arg{i}" for i in range(len(f.params))] + [
         f"{names.camel(o.name)}: {names.camel(o.name)}" for o in f.options
     ]
@@ -384,37 +390,71 @@ def literal(v: str | list[str] | None) -> str:
         return "[" + ", ".join(literal(x) for x in v) + "]"
     if v is None:
         return "null"
-    return f'"{v}"' if "'" in str(v) else f"'{v}'"
+    text = str(v)
+    quote = '"' if "'" in text else "'"
+    return f"{'r' if '$' in text else ''}{quote}{text}{quote}"  # a raw string keeps a bare $ literal
 
 
-def cell_lines(cell: str | None) -> list[str]:
-    """Return one cell as Dart literals. A value too long for a line splits into adjacent literals."""
-    text = literal(cell)
-    room = WIDTH - 6  # four spaces of indent, a comma, and a closing bracket's margin
-    if cell is None or len(text) <= room:
-        return [text]
-    size = WIDTH - 11  # a continuation line: 8 spaces of indent, the quotes and the comma
-    chunks: list[str] = []
-    rest = cell
-    while len(rest) > size:  # cut after a space, so adjacent literals keep a space between them (lint)
+def parts_of(text: str, size: int) -> list[str]:
+    """Return a text as Dart literals of at most `size` characters, cut after spaces so the lint keeps a space."""
+    parts: list[str] = []
+    rest = text
+    while len(rest) > size:
         cut = rest.rfind(" ", 0, size) + 1
         if cut == 0:
-            msg = f"dart table cell has no space to split at: {cell!r}"
+            msg = f"dart table text has no space to split at: {text!r}"
             raise ValueError(msg)
-        chunks.append(rest[:cut])
+        parts.append(rest[:cut])
         rest = rest[cut:]
-    return [literal(c) for c in [*chunks, rest]]
+    return [literal(p) for p in [*parts, rest]]
 
 
-def row_lines(row: list[str | None]) -> list[str]:
+def adjacent(text: str | None, indent: int) -> list[str]:
+    """Return a text as Dart lines at `indent`, no comma: adjacent literals when too long, four more each."""
+    if text is None or len(literal(text)) + indent + 1 <= WIDTH:
+        return [" " * indent + literal(text)]
+    parts = parts_of(text, WIDTH - indent - 7)
+    return [" " * indent + parts[0], *(" " * (indent + 4) + p for p in parts[1:])]
+
+
+def long_texts(var: str, table: model.RowTable) -> dict[str, str]:
+    """Name each list item too long for its line. Adjacent literals are no list item (lint): the list names a const."""
+    long = [x for r in table.rows for c in r if isinstance(c, list) for x in c if len(literal(x)) + 7 > WIDTH]
+    return {x: f"_{var}Text{i}" for i, x in enumerate(dict.fromkeys(long), 1)}
+
+
+def text_decl(name: str, text: str) -> list[str]:
+    """Return the top-level const of a long list item: adjacent literals, each line within WIDTH."""
+    parts = parts_of(text, WIDTH - 7)
+    return [f"const {name} =", *(f"    {p}" for p in parts[:-1]), f"    {parts[-1]};", ""]
+
+
+def cell_text(cell: str | list[str] | None, names: dict[str, str]) -> str:
+    """Return a cell as one Dart literal; a list item too long for its line is written as its const's name."""
+    if isinstance(cell, list):
+        return "[" + ", ".join(names.get(x, literal(x)) for x in cell) + "]"
+    return literal(cell)
+
+
+def cell_lines(cell: str | list[str] | None, names: dict[str, str]) -> list[str]:
+    """Return one cell at the cell indent, no comma. A list too long for a line gets one item per line."""
+    if not isinstance(cell, list):
+        return adjacent(cell, 4)
+    if len(cell_text(cell, names)) + 5 <= WIDTH:
+        return ["    " + cell_text(cell, names)]
+    return ["    [", *(f"      {names.get(x, literal(x))}," for x in cell), "    ]"]
+
+
+def row_lines(row: list[str | list[str] | None], names: dict[str, str]) -> list[str]:
     """Return one row of a record table; a row that does not fit a line gets one cell per line."""
-    flat = fit("  (", [literal(c) for c in row], "),")
+    if len(row) == 1:  # a one-column row is a bare value: Dart has no one-field record type
+        return [f"  {cell_text(row[0], names)},"]
+    flat = fit("  (", [cell_text(c, names) for c in row], "),")
     if all(len(line) <= WIDTH for line in flat):
         return flat
     lines = ["  ("]
     for c in row:
-        parts = cell_lines(c)
-        lines += [f"    {p}" if i == 0 else f"        {p}" for i, p in enumerate(parts)]  # dart format's indent
+        lines += cell_lines(c, names)
         lines[-1] += ","
     return [*lines, "  ),"]
 
@@ -428,18 +468,20 @@ def table_lines(d: model.Domain, name: str, table: model.KeyTable | model.RowTab
         head = f"const Map<String, {'List<String>' if lists else 'String'}> {var} = {{"
         rows = [f"  {literal(k)}: {literal(v)}," for k, v in table.values.items()]
         return [doc, head, *rows, "};", ""]
-    cells = ["String?" if any(r[i] is None for r in table.rows) else "String" for i in range(len(table.columns))]
-    if len(cells) == 1:  # one column is a list of strings: Dart has no one-field record type, "(String)" is invalid
-        typ = f"List<{cells[0]}>"
-        rows = [f"  {literal(r[0])}," for r in table.rows]
-    else:
-        typ = f"List<({', '.join(cells)})>"
-        rows = [line for r in table.rows for line in row_lines(r)]
+    cells = [
+        ("List<String>" if model.is_list_column(table, i) else "String")
+        + ("?" if any(r[i] is None for r in table.rows) else "")
+        for i in range(len(table.columns))
+    ]
+    long_names = long_texts(var, table)
+    typ = f"List<{cells[0]}>" if len(cells) == 1 else f"List<({', '.join(cells)})>"
+    rows = [line for r in table.rows for line in row_lines(r, long_names)]
     head = f"const {typ} {var} = ["
     if len(head) > WIDTH:  # dart format keeps the name on its own line
         head = f"const {typ}\n{var} = ["
     columns = textwrap.wrap(f"/// Columns: {', '.join(table.columns)}.", WIDTH, subsequent_indent="/// ")
     return [
+        *(line for text, name in long_names.items() for line in text_decl(name, text)),
         doc,
         *columns,
         *head.split("\n"),

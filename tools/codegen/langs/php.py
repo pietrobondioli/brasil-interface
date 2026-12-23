@@ -379,7 +379,9 @@ def table_lines(name: str, table: model.KeyTable | model.RowTable) -> list[str]:
         rows = [f"        {lit(k)} => {lit(v)}," for k, v in table.values.items()]
     else:
         cells = ", ".join(
-            f"{'string|null' if any(r[i] is None for r in table.rows) else 'string'}" for i in range(len(table.columns))
+            ("list<string>" if model.is_list_column(table, i) else "string")
+            + ("|null" if any(r[i] is None for r in table.rows) else "")
+            for i in range(len(table.columns))
         )
         doc = f"    /** {table.rule}: {', '.join(table.columns)}. @var list<array{{{cells}}}> */"
         rows = [f"        {lit(r)}," for r in table.rows]

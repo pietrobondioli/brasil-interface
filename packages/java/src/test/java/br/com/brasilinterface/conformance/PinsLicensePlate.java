@@ -19,4 +19,5 @@ final class PinsLicensePlate {
       LicensePlate::getFormat;
   static final Function<String, String> LICENSE_PLATE_CONVERT_TO_MERCOSUL =
       LicensePlate::convertToMercosul;
+  static final Function<String, String> LICENSE_PLATE_PARSE = LicensePlate::parse;
 }

@@ -42,6 +42,14 @@ public class NormaliseTests
     }
 
     [Fact]
+    public void BrokenRuleFoldsLettersOfUpperShapes()
+    {
+        var shape = new Shape("", true, Digits.AlnumUpper, [4], "x.R1");
+        Assert.Equal("x.R1", Normalise.BrokenRule("ab1", shape));
+        Assert.Equal("x.R2", Normalise.BrokenRule("ab!2", shape));
+    }
+
+    [Fact]
     public void NullIsNotAValue()
     {
         Assert.False(Cpf.IsValid(null));

@@ -11,3 +11,11 @@ export const optsPhoneGenerate: phone.GenerateOptions = { formatted: false };
 type PinPhoneRemoveInternationalDialingCode = (value: string) => string;
 export const pinPhoneRemoveInternationalDialingCode: PinPhoneRemoveInternationalDialingCode =
   phone.removeInternationalDialingCode;
+type PinPhoneIsValidLandline = (value: string) => boolean;
+export const pinPhoneIsValidLandline: PinPhoneIsValidLandline = phone.isValidLandline;
+type PinPhoneIsValidMobile = (value: string) => boolean;
+export const pinPhoneIsValidMobile: PinPhoneIsValidMobile = phone.isValidMobile;
+type PinPhoneIsValidService = (value: string) => boolean;
+export const pinPhoneIsValidService: PinPhoneIsValidService = phone.isValidService;
+type PinPhoneParse = (value: string) => string;
+export const pinPhoneParse: PinPhoneParse = phone.parse;

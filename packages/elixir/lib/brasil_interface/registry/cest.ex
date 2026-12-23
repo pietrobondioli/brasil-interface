@@ -16,5 +16,15 @@ defmodule BrasilInterface.Registry.Cest do
     {:ok, {call, []}}
   end
 
+  def fetch("cest.isValid") do
+    call = fn [value], _o -> Cest.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("cest.get") do
+    call = fn [value], _o -> Cest.get(value) end
+    {:ok, {call, []}}
+  end
+
   def fetch(_id), do: :error
 end

@@ -41,4 +41,23 @@ describe("phone", () => {
       expect(phone.isValid(phone.generate({ formatted: true }))).toBe(true);
     }
   });
+
+  it("splits the predicates by subscriber length and series, and parse keeps the canonical form", () => {
+    expect(phone.isValidLandline("11 3333-3333")).toBe(true);
+    expect(phone.isValidLandline("11 99999-9999")).toBe(false);
+    expect(phone.isValidMobile("11 99999-9999")).toBe(true);
+    expect(phone.isValidMobile("11 3333-3333")).toBe(false);
+    expect(phone.isValidService("300 123-4567")).toBe(true);
+    expect(phone.isValidService("190")).toBe(false);
+    expect(phone.parse("(11) 99999-9999")).toBe("11999999999");
+    expect(phone.parse("10 3333-3333")).toBe("1033333333");
+  });
+
+  it("names the rule of a parse error the way format does: R2, R1, R4 or R5", () => {
+    expect(ruleOf(() => phone.parse("+55 11 99999-9999"))).toBe("phone.R2");
+    expect(ruleOf(() => phone.parse("11 9999999"))).toBe("phone.R1");
+    expect(ruleOf(() => phone.parse("11 66666-6666"))).toBe("phone.R4");
+    expect(ruleOf(() => phone.parse("1199999999"))).toBe("phone.R5");
+    expect(ruleOf(() => phone.parse(12 as unknown as string))).toBe("phone.R1");
+  });
 });

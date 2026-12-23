@@ -5,3 +5,5 @@ use brasil_interface::{Error, cest};
 
 const _: fn(&str) -> Result<String, Error> = cest::format;
 const _: fn(&str) -> Result<String, Error> = cest::parse;
+const _: fn(&str) -> bool = cest::is_valid;
+const _: fn(&str) -> Option<cest::CestInfo> = cest::get;

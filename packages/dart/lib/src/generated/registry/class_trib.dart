@@ -24,6 +24,7 @@ final Map<String, Entry> classTribEntries = {
     return result == null ? null : _jsonClassTribInfo(result);
   },
   'classTrib.isValid': (a, o) {
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'classTrib.isValid', 'value');
     return class_trib.isValid(arg0);
   },

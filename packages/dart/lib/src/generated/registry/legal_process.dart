@@ -24,6 +24,7 @@ Map<String, Object?> _jsonLegalProcessInfo(legal_process.LegalProcessInfo r) =>
 /// The entries of legalProcess, by function id.
 final Map<String, Entry> legalProcessEntries = {
   'legalProcess.isValid': (a, o) {
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'legalProcess.isValid', 'value');
     return legal_process.isValid(arg0);
   },

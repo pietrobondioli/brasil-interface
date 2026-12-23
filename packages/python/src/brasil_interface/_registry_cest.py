@@ -18,4 +18,12 @@ ENTRIES: Final[
         lambda a, _o: cest.parse(a[0]),
         (),
     ),
+    "cest.isValid": (
+        lambda a, _o: cest.is_valid(a[0]),
+        (),
+    ),
+    "cest.get": (
+        lambda a, _o: cest.get(a[0]),
+        (),
+    ),
 }

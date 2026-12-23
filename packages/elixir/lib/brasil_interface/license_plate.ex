@@ -47,6 +47,10 @@ defmodule BrasilInterface.LicensePlate do
     |> Error.unwrap!()
   end
 
+  @doc "Return the canonical 7-character form of a plate valid under licensePlate.R6, with no mask (licensePlate.R14)."
+  @spec parse(String.t()) :: {:ok, String.t()} | {:error, Error.t()}
+  def parse(value), do: canonical("licensePlate.parse", value)
+
   @doc "Return the format of a valid plate, `mercosul` or `legacy` (licensePlate.R9)."
   @spec get_format(String.t()) :: {:ok, Format.t()} | {:error, Error.t()}
   def get_format(value) do

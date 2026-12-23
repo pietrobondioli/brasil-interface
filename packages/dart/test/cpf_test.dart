@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:brasil_interface/cpf.dart' as cpf;
 import 'package:brasil_interface/src/digits.dart';
+import 'package:brasil_interface/src/respond.dart';
 import 'package:test/test.dart';
 
 /// A random source that returns [_values] in turn, then starts again.
@@ -22,6 +23,12 @@ final class _Scripted implements Random {
 }
 
 void main() {
+  test('isValid is false for a value that is not a string (C-SIG-1)', () {
+    expect(respond('{"fn":"cpf.isValid","args":[52998224725]}'), {
+      'returns': false,
+    });
+  });
+
   test('draws again when the first base is one repeated digit', () {
     final saved = random;
     addTearDown(() => random = saved);

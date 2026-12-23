@@ -16,6 +16,8 @@ final class CestRegistry
         return [
             'cest.format' => static fn(array $args, array $options): mixed => Cest::format(\BrasilInterface\Generated\Readers::argText('cest.format', 'value', $args[0])),
             'cest.parse' => static fn(array $args, array $options): mixed => Cest::parse(\BrasilInterface\Generated\Readers::argText('cest.parse', 'value', $args[0])),
+            'cest.isValid' => static fn(array $args, array $options): mixed => Cest::isValid(\BrasilInterface\Generated\Readers::argText('cest.isValid', 'value', $args[0])),
+            'cest.get' => static fn(array $args, array $options): mixed => Cest::get(\BrasilInterface\Generated\Readers::argText('cest.get', 'value', $args[0])),
         ];
     }
 
@@ -24,6 +26,8 @@ final class CestRegistry
     {
         return [
             'cest.format' => [],
+            'cest.get' => [],
+            'cest.isValid' => [],
             'cest.parse' => [],
         ];
     }

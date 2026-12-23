@@ -8,6 +8,7 @@ const Map<String, List<String>> cstDeclared = {'cst.isValid': []};
 /// The entries of cst, by function id.
 final Map<String, Entry> cstEntries = {
   'cst.isValid': (a, o) {
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'cst.isValid', 'value');
     return cst.isValid(arg0);
   },
