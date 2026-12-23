@@ -31,8 +31,8 @@ A record is `{code, description, cst}`: the six-digit code, its description as p
 
 ## Normalisation
 
-- C-NORM-1, C-NORM-2, C-NORM-4 and C-NORM-7 apply.
-- Separators (C-NORM-3): none. Leading and trailing spaces are trimmed. A hyphen or any inner space is invalid.
+- C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4 and C-NORM-7 apply.
+- Separators (C-NORM-3): the ASCII space at any position (DEC-11). The page prints no separator. A hyphen or a dot is an invalid character.
 - Canonical form: six ASCII digits, for example `000001`.
 - Display mask: none. There is no `format`.
 
@@ -51,6 +51,7 @@ A record is `{code, description, cst}`: the six-digit code, its description as p
 - `"000007"`: not on the page. `isValid` is `false`.
 - `"000-001"` and `"00001"`: invalid (R1).
 - `" 410999 "`: valid after trim (C-NORM-3).
+- `"41 0999"`: valid, as `"410999"` (C-NORM-3).
 - `"550029"`: valid, description `Zona de Processamento de Exportação`. `550014` has the same description; equal descriptions do not make two codes one.
 - `"000006"`: valid. The page prints its description as `Situações tributadas integralmente pelo IBS e CBS.realizadas por autônomo` (no space after the full stop). The text is kept as printed.
 

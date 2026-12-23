@@ -47,13 +47,11 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
+   "doc": "uncontracted",
+   "provenance": "convention",
    "sourceStatus": null,
-   "sources": [
-    "dr-a18"
-   ],
-   "note": "DEC-146: stays in date, built on number.convertToWords (number R4 to R9). Pending: no source gives the date form (date open point 10)."
+   "sources": [],
+   "note": "DEC-154. Convention helper (DEC-150), built on number.convertToWords. Takes an ISO date (C-SIG-10). The form is our own convention (primeiro for day 1); no outside source settles it. Contract cases come with the implementation."
   },
   {
    "id": "date.differenceInBusinessDays",
@@ -3368,7 +3366,7 @@
     "correios-guia-enderecamento",
     "dr-parte"
    ],
-   "note": "Generates a CEP inside a known UF range; ranges source (Correios faixas) unread. Format from Correios guide (title read); CEP ranges per UF not read."
+   "note": "Generates a CEP that meets R1-R3 (R7). It is not guaranteed to fall in a UF range: generate does not draw from data.cepRanges (DEC-153, R8). Format from the Correios guide (title read). Test data only."
   },
   {
    "id": "cep.getAddressInfo",
@@ -3420,14 +3418,17 @@
    "status": "ship",
    "hold": null,
    "partialHolds": [],
-   "doc": "pending",
-   "provenance": "unverified",
-   "sourceStatus": null,
+   "doc": "uncontracted",
+   "provenance": "consensus",
+   "sourceStatus": "unconfirmed",
    "sources": [
     "correios-guia-enderecamento",
-    "dr-parte"
+    "receita-cnpj-estabelecimentos",
+    "cnes-base-dados",
+    "receita-dados-publicos-cnpj",
+    "cep-crosscheck-sites"
    ],
-   "note": "Blocked by DEC-135: data.cepRanges cannot be bundled (correios-edne-basica, read)."
+   "note": "DEC-135, DEC-151 to DEC-152. Values from the Receita CNPJ and CNES totals (DEC-151), not from the Correios page. 31 unsettled runs raise unsupported. No contract yet."
   },
   {
    "id": "cep.isValid",
@@ -4702,10 +4703,11 @@
    "id": "data.cepRanges",
    "table": "CEP ranges per UF",
    "sources": [
-    "correios-edne-basica",
-    "correios-busca-cep"
+    "receita-cnpj-estabelecimentos",
+    "cnes-base-dados",
+    "receita-dados-publicos-cnpj"
    ],
-   "licence": "No licence found (DEC-135). Owner decision: treat as public facts, credit Correios, accept the risk. Not permission.",
+   "licence": "Neither dataset licence is confirmed. The archived Receita page footer says its site content is CC BY-ND 3.0 (DEC-135). No licence was found for CNES. Credited in NOTICE. Only totals per CEP block and state are committed (spec/evidence/cep-receita/).",
    "usedBy": [
     "cep.getState",
     "cep.generate"
@@ -4713,9 +4715,9 @@
    "partialHolds": [],
    "status": "ship",
    "hold": null,
-   "doc": "pending",
-   "provenance": "unverified",
-   "note": "Not read yet: the Correios range page shows a CAPTCHA before each lookup (DEC-135). Owner decision to ship cep.getState, 2026-12-22, and to credit Correios in NOTICE together with the table (DEC-135). doc pending."
+   "doc": "written",
+   "provenance": "consensus",
+   "note": "DEC-151: built from the Receita CNPJ Estabelecimentos totals and confirmed by CNES (no contradictions). 32 settled ranges for 27 states; 31 unsupported runs, including 158 blocks whose state moves with the threshold. The MIT lists are a comparison only. Not from the Correios page (CAPTCHA per lookup)."
   },
   {
    "id": "data.holidays",

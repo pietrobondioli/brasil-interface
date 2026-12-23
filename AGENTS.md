@@ -9,11 +9,23 @@ What an agent cannot learn from the code. Keep it a map: rules that grow move in
 | A toolchain | `nix develop .#<unit>` (`ts`, `rust`, `lean`, `python`, `java`, `php`, `csharp`, `go`, `ruby`, `dart`, `elixir`, `docs`, `tools`, `repo`) | Global installs |
 | Run a unit's gates | `nix develop .#<unit> -c make ci UNIT=<unit>` | Calling the linters by hand |
 | Repo-wide gates (spec, Python lint, architecture, commit lint, secrets, workflows, dependency audit, drift) | `nix develop .#repo -c make repo-check` | Calling the tools by hand |
-| Before every push | `make pr-ready` | Pushing and waiting for CI |
+| Before every push | `make pre-push` (see Order of checks) | The full set locally; `make full` is for runs by hand |
 | Git hooks (gitleaks, commit message) | `make setup-hooks` | Committing without them |
 | Regenerate stubs, registries, cases, docs data | `make generate` | Editing generated files |
 | See what a change touches | `make plan` | Guessing |
 | Rules for a function | `spec/domains/<d>/rules.pt-br.md` (normative), `spec/conventions/conventions.md`, `spec/DECISIONS.md` | Other libraries, v1 code |
+
+## Order of checks
+
+Small and early first, heavy work once. This is one attempt at a better workflow; it will change with what we measure.
+
+1. Each edit: `make test-one UNIT=<u> ONLY=<runner args>`, the tests of the function you changed, in one language. ONLY goes to the language's own runner: `ONLY=./cpf/` for go, `ONLY=CpfTest` for java, `ONLY=cpf` for ts or rust. It fails when no test ran.
+2. It works: `make cases UNIT=<u> DOMAIN=<d>`, that domain's shared cases, same language.
+3. Then the other languages, same two steps. Never start all ten before one passes, so a wrong rule fails once.
+4. Before a push: `make pre-push`, the repo checks then fmt and lint of the changed units; it stops at the first failure.
+5. Push: GitHub runs the full set. After two rounds of fixes that stay red, report instead of looping.
+6. After review approval: mutation on GitHub, changed code only where the tool can (`gh workflow run mutation.yml --ref <branch> -f units=<u>`).
+7. Nightly: everything, with the mutation ratchet.
 
 ## Rules the code does not show
 

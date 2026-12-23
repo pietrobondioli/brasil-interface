@@ -26,6 +26,30 @@ not include an embedded licence file inside the archive.
 Changes: Extracted columns code, name, and uf (sorted ascending by code) into
 JSON and generated language tables. Published values are unchanged.
 
+---
+
+data.cepRanges (state CEP blocks, spec/data/cep-ranges.json, DEC-151)
+
+The ranges are derived from the Receita Federal CNPJ and DATASUS CNES open data. Only
+totals per CEP block and state are committed (spec/evidence/cep-receita/). No rows are
+included.
+
+  Receita Federal, CNPJ open data: Estabelecimentos1.zip (folder 2026-12, file
+  dated 2026-12-13). CEP and UF fields.
+    https://arquivos.receitafederal.gov.br/index.php/s/YggdBLfdninEJX9
+
+  DATASUS, CNES base de dados: BASE_DE_DADOS_CNES_202611.ZIP, table
+  tbEstabelecimento202611.csv (CO_CEP; UF from CO_UNIDADE). Confirmation only.
+    ftp://ftp.datasus.gov.br/cnes/BASE_DE_DADOS_CNES_202611.ZIP
+
+Terms: no licence is confirmed for either dataset. The archived Receita page footer
+reads: "Todo o conteúdo deste site está publicado sob a licença Creative Commons
+Atribuição-SemDerivações 3.0 Não Adaptada" (CC BY-ND 3.0). The dataset page did not
+render, so the licence of the CNPJ files was not read. No licence text was found for
+the CNES files. The owner accepted the licence risk on 2026-12-22 (DEC-135).
+
+---
+
 data.cbo (spec/data/cbo.json)
 
 Título: Classificação Brasileira de Ocupações (CBO 2002), lista de ocupações

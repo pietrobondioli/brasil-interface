@@ -11,5 +11,6 @@ v2 is being rebuilt from scratch. The contract lives in [`spec/`](spec/). v1 is 
 ```sh
 nix develop            # every toolchain
 make help              # verbs
-make pr-ready          # what CI runs, for the units you touched
+make pre-push          # before a push: repo checks, fmt and lint of the units you changed
+make full              # what CI runs, for the units you touched
 ```
