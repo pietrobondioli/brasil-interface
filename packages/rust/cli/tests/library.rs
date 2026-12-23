@@ -156,7 +156,7 @@ fn a_whole_number_past_i64_and_minus_zero_are_judged_like_the_other_languages() 
                     ..
                 })
             ),
-            "{err:?}"
+            "a count past i64 is out_of_range"
         );
     }
     let args = [day, minus_zero.clone()];
@@ -181,7 +181,7 @@ fn a_whole_number_past_i64_and_minus_zero_are_judged_like_the_other_languages() 
                     ..
                 })
             ),
-            "{err:?}"
+            "a year past i64 is invalid_argument"
         );
     }
     Ok(())
