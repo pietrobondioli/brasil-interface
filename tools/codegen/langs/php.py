@@ -372,8 +372,7 @@ def pins_area(p: Package, d: model.Domain) -> str:
     )
 
 
-# Tables the PHP classes read by key: one constant per listed column (BANKS, BANKS_BY_CODE). A constant is a shared,
-# immutable array, so a lookup builds nothing. A repeated key stops the generator; a null key is left out.
+# Tables the PHP classes read by key: one shared constant per listed column. A repeated key stops the generator.
 CODE_KEYED = ("cbo", "cfop", "classTrib", "cid10", "cnae", "nbs", "areaCodes", "municipalities", "ncm", "serviceItem")
 KEYED: dict[str, tuple[str, ...]] = {"data.banks": ("ispb", "code"), **{f"data.{t}": ("code",) for t in CODE_KEYED}}
 
@@ -453,10 +452,18 @@ def grouped(d: model.Domain) -> list[tuple[str, dict[str, list[str]]]]:
         areas = row_table(d.tables["areaCodes"])
         return [("UFS_BY_DDD", group(areas, "ddd", "uf")), ("DDDS_BY_UF", group(areas, "uf", "ddd"))]
     if d.id == "municipality":
-        muni = row_table(d.tables["municipalities"])
         areas = row_table(model.read_table(model.load_contract("areaCode").get("data", {})["areaCodes"]))
-        return [("CODES_BY_UF", group(muni, "uf", "code")), ("CODES_BY_DDD", group(areas, "ddd", "code"))]
+        return municipality_groups(row_table(d.tables["municipalities"]), areas)
     return []
+
+
+def municipality_groups(muni: model.RowTable, areas: model.RowTable) -> list[tuple[str, dict[str, list[str]]]]:
+    """Return the codes of each UF and of each DDD. An area code with no municipality row stops the generator."""
+    missing = sorted({text(r[0]) for r in areas.rows} - {text(r[0]) for r in muni.rows})
+    if missing:
+        msg = f"areaCodes names {missing[0]!r}, which municipalities does not have"
+        raise SystemExit(msg)
+    return [("CODES_BY_UF", group(muni, "uf", "code")), ("CODES_BY_DDD", group(areas, "ddd", "code"))]
 
 
 def group_lines(name: str, values: dict[str, list[str]]) -> list[str]:

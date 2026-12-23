@@ -18,6 +18,9 @@ final class Municipality
     private const CODE = '/\A[0-9]{7}\z/';
     private const DDD = '/\A[0-9]{2}\z/';
 
+    /** @var array<string, array<string, string>> the code of each municipality of a UF by folded name, built per UF on first use */
+    private static array $codesByName = [];
+
     /**
      * The municipality of a seven-digit IBGE code, or null when there is none (C-NULL-1).
      */
@@ -46,14 +49,25 @@ final class Municipality
         }
         $accents = Normalise::accents();
         $key = Normalise::foldName($wanted, $accents);
+        self::$codesByName[$state] ??= self::codesByName($state, $accents);
+
+        return self::$codesByName[$state][$key] ?? null;
+    }
+
+    /**
+     * The code of each municipality of one UF by its folded name; the first row of a name wins.
+     *
+     * @param array<string, string> $accents from `Normalise::accents()`
+     * @return array<string, string>
+     */
+    private static function codesByName(string $state, array $accents): array
+    {
+        $codes = [];
         foreach (MunicipalityData::CODES_BY_UF[$state] ?? [] as $code) {
-            $known = MunicipalityData::MUNICIPALITIES[$code][1];
-            if (Normalise::foldName($known, $accents) === $key) {
-                return $code;
-            }
+            $codes[Normalise::foldName(MunicipalityData::MUNICIPALITIES[$code][1], $accents)] ??= $code;
         }
 
-        return null;
+        return $codes;
     }
 
     /**

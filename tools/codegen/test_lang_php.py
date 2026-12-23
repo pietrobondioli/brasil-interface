@@ -321,9 +321,29 @@ def test_table_lines_refuses_a_key_that_is_not_text() -> None:
         php.table_lines("cities", table, ("code",))
 
 
+def test_municipality_groups_refuses_an_area_code_with_no_municipality() -> None:
+    muni = model.RowTable("the rule", ["code", "name", "uf"], [["1100015", "A", "RO"]], large=False)
+    areas = model.RowTable(
+        "the rule", ["code", "ddd", "uf"], [["1100015", "69", "RO"], ["9999999", "69", "RO"]], large=False
+    )
+    with pytest.raises(SystemExit, match=r"9999999'.*does not have"):
+        php.municipality_groups(muni, areas)
+
+
+def test_municipality_groups_gives_the_codes_of_each_uf_and_ddd_in_table_order() -> None:
+    muni_rows: list[list[str | list[str] | None]] = [["1100015", "A", "RO"], ["1100023", "B", "RO"]]
+    muni = model.RowTable("the rule", ["code", "name", "uf"], muni_rows, large=False)
+    codes = ("1100015", "1100023")
+    areas = model.RowTable("the rule", ["code", "ddd", "uf"], [[c, "69", "RO"] for c in codes], large=False)
+    assert php.municipality_groups(muni, areas) == [
+        ("CODES_BY_UF", {"RO": ["1100015", "1100023"]}),
+        ("CODES_BY_DDD", {"69": ["1100015", "1100023"]}),
+    ]
+
+
 def test_grouped_refuses_an_area_table_that_is_a_key_map() -> None:
     d = make_domain(domain_id="areaCode", data={"areaCodes": {"rule": "the rule", "values": {"DF": "x"}}})
-    with pytest.raises(SystemExit, match="must have rows"):
+    with pytest.raises(SystemExit, match=r"must have rows"):
         php.grouped(d)
 
 
