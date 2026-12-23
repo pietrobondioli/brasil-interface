@@ -1,0 +1,17 @@
+{
+  "id": "data.serviceItem",
+  "table": "LC 116/2003 service list subitems (200 rows: N.NN code and wording in force; LC 157/2016 wording where printed twice; vetoed subitems left out)",
+  "sources": [
+    "lc-116-2003"
+  ],
+  "licence": "Lei Complementar 116/2003, a legal act (Lei 9.610/1998 art. 8 IV, DEC-133). No licence stated in the archived copy",
+  "usedBy": [
+    "serviceItem.get",
+    "serviceItem.isValid"
+  ],
+  "partialHolds": [],
+  "status": "ship",
+  "hold": null,
+  "doc": "written",
+  "provenance": "official"
+}

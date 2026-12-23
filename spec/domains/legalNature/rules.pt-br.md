@@ -1,6 +1,6 @@
 # Natureza jurídica (`legalNature`)
 
-> Catálogo (gerado, não editar): família `legal-and-registries` · `legalNature.format` (consensus, read, ainda sem contrato), `legalNature.generate` (consensus, read, ainda sem contrato), `legalNature.get` (consensus, read, ainda sem contrato), `legalNature.getDescription` (consensus, read, ainda sem contrato), `legalNature.isValid` (consensus, read, ainda sem contrato), `legalNature.list` (consensus, read, ainda sem contrato), `legalNature.listByCategory` (consensus, read, ainda sem contrato), `legalNature.parse` (consensus, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `legal-and-registries` · `legalNature.format` (consensus, read), `legalNature.generate` (consensus, read), `legalNature.get` (consensus, read), `legalNature.getDescription` (consensus, read), `legalNature.isValid` (consensus, read), `legalNature.list` (consensus, read), `legalNature.listByCategory` (consensus, read), `legalNature.parse` (consensus, read)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -15,7 +15,7 @@ O código de natureza jurídica diz que tipo de entidade é uma empresa ou organ
 | `concla-natureza-juridica` | IBGE/CONCLA, Tabela de Natureza Jurídica 2021, estrutura detalhada | 1 | p. 1-2: códigos e denominações | read | Lida pela camada de texto do PDF. Data de criação nos metadados do PDF: 2022-05-24. O texto não dá fórmula para o último dígito |
 | `dr-partd` | Compilação secundária de pesquisa (dez. 2026), parte D, entrada CONCLA | 2 | parte D, entrada CONCLA | read | Diz "92 códigos vigentes em 5 grupos". Nossa contagem do PDF também dá 92. Não usada como dado |
 
-Dados: licença não declarada na cópia arquivada (DEC-133). Versão: TNJ 2021. dataVersion: 2021, o ano que a tabela descreve (DEC-132). Obtida em 2026-12-20.
+Dados: licença não declarada na cópia arquivada (DEC-133). Versão: TNJ 2021. dataVersion: 2022-05-24, data de criação do PDF (DEC-221). Obtida em 2026-12-20.
 
 O que a fonte não resolve: a fórmula do último dígito (DEC-119) e qualquer edição posterior da tabela. O texto não dá nome a esse dígito; nesta doc ele é só "último dígito impresso".
 
@@ -54,17 +54,17 @@ O id R7 foi retirado: perguntava o formato do código, que o TNJ responde (quatr
 | Id da regra | Enunciado | Aplica-se a | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
 | `legalNature.R1` | A tabela é a Tabela de Natureza Jurídica 2021 do CONCLA. É a única fonte de códigos e descrições, para todas as funções | todas | `concla-natureza-juridica` | official | read |
-| `legalNature.R2` | Os dados saem do PDF de 2021, em `data.classifications` (linhas de natureza jurídica). Um registro por código do PDF. Nenhum código ou descrição é digitado à mão. A versão dos dados é a data de publicação do PDF (C-VER-3), ainda não informada | todas | `concla-natureza-juridica`; catálogo `data.classifications` | consensus | read (tabela não lida em dados) |
-| `legalNature.R3` | `isValid(value)` dá `true` quando o valor, depois do R6, é igual a um código da tabela. Senão dá `false`. Nunca lança erro por causa do valor | isValid | `concla-natureza-juridica`; C-SIG-1 | official | read |
-| `legalNature.R4` | `getDescription(key)` devolve o registro de um código da tabela. Código bem formado que não está na tabela dá `none`. Chave vazia, não string ou malformada também dá `none` | getDescription | `concla-natureza-juridica`; C-NULL-1 | convention | read |
-| `legalNature.R5` | `list()` devolve todos os registros da tabela, um por código, na ordem do PDF. Uma lista vazia nunca sai para a tabela completa. Sem filtro (DEC-72) | list | `concla-natureza-juridica`; C-NULL-2 | convention | read |
-| `legalNature.R6` | Normalização: o valor é uma string, e espaços do começo e do fim saem (C-NORM-1, C-NORM-2). Nada mais sai até o R8 ser lido | todas | C-NORM-1, C-NORM-2 | convention | - |
-| `legalNature.R8` | Depois da normalização o código tem quatro dígitos. A TNJ imprime cada código como três dígitos, um hífen e um último dígito | todas | `concla-natureza-juridica`, p. 1-2 | official | read |
+| `legalNature.R2` | Os dados saem do PDF de 2021, na tabela `data.legalNature` (`spec/data/legalNature.json`), um registro por código impresso. Nenhum código ou denominação é digitado à mão. A versão dos dados é a data de criação do PDF, 2022-05-24 (C-VER-3, DEC-221) | todas | `concla-natureza-juridica`; `data.legalNature` (DEC-220, DEC-229) | consensus | read |
+| `legalNature.R3` | `isValid(value)` dá `true` quando o valor, depois de R6 e R8, é um dos 92 códigos da tabela (R9). Senão dá `false`. Nunca lança erro por causa do valor | isValid | `concla-natureza-juridica`; C-SIG-1 | official | read |
+| `legalNature.R4` | `getDescription(key)` devolve a denominação de um código da tabela. Código bem formado que não está na tabela dá `none`. Chave vazia, que não é texto ou malformada também dá `none` | getDescription | `concla-natureza-juridica`; C-NULL-1 | convention | read |
+| `legalNature.R5` | `list()` devolve os 92 registros da tabela, um por código, em ordem crescente de código (R14). Lista vazia nunca sai para a tabela completa. Sem filtro (DEC-72) | list | `concla-natureza-juridica`; C-NULL-2 | convention | read |
+| `legalNature.R6` | Normalização. Antes de tudo, um valor que não é texto não é valor (C-NORM-1) e cai em R8. Um texto com mais de 256 pontos de código, contados antes do trim, é recusado pela R8 antes de qualquer outro trabalho (C-NORM-8, DEC-223). Depois saem os espaços do começo e do fim (C-NORM-2). Nada mais sai até R8 ser aplicada | todas | C-NORM-1, C-NORM-2, C-NORM-8 | convention | - |
+| `legalNature.R8` | Depois da normalização o código tem quatro dígitos ASCII. Os separadores são o hífen e o espaço ASCII, em qualquer posição, e saem (C-NORM-3, DEC-119). A TNJ imprime cada código como três dígitos, um hífen e um último dígito. Qualquer outro caractere torna o valor inválido (DEC-225) | todas | `concla-natureza-juridica`, p. 1-2; C-NORM-3 | official | read |
 | `legalNature.R9` | Um código é válido quando é um dos 92 códigos impressos na TNJ, com o último dígito como impresso. Qualquer outro conjunto de quatro dígitos não é válido | isValid, get, getDescription, generate, list, listByCategory | `concla-natureza-juridica`, p. 1-2 | official | read |
-| `legalNature.R10` | O primeiro dígito é a categoria: 1 Administração Pública; 2 Entidades empresariais; 3 Entidades sem fins lucrativos; 4 Pessoas físicas; 5 Organizações internacionais e outras instituições extraterritoriais | listByCategory | `concla-natureza-juridica`, p. 1-2 (os cinco cabeçalhos) | official | read |
+| `legalNature.R10` | O primeiro dígito é a categoria: 1 Administração Pública; 2 Entidades Empresariais; 3 Entidades sem Fins Lucrativos; 4 Pessoas Físicas; 5 Organizações Internacionais e Outras Instituições Extraterritoriais. A categoria sai dos espaços do começo e do fim (trim, C-NORM-2, R6), sem o limite de 256 pontos de código, e então `" 1"` é válida. Categoria que não é um destes cinco dígitos, ou que não é texto, levanta `invalid_argument` com o campo `category` (DEC-224, DEC-226) | listByCategory | `concla-natureza-juridica`, p. 1-2 (os cinco cabeçalhos); `data.categories` | official | read |
 | `legalNature.R11` | Nenhuma fórmula para o último dígito é aplicada. Nenhuma consta do texto arquivado, então vale a pertinência em R9 (DEC-119) | isValid | DEC-119 | convention | n/a |
-| `legalNature.R12` | `format` devolve `NNN-D` para quatro dígitos. `parse` devolve os quatro dígitos. Nenhuma consulta a tabela (C-SIG-2) | format, parse | C-SIG-2, C-SIG-3 | convention | n/a |
-| `legalNature.R13` | `generate` devolve um código que R9 aceita, então `isValid` da saída é verdadeiro | generate | R9 | convention | n/a |
+| `legalNature.R12` | `format` devolve `NNN-D` para um valor que satisfaz R6 e R8. `parse` devolve os quatro dígitos. Nenhum dos dois consulta a tabela (C-SIG-2) | format, parse | C-SIG-2, C-SIG-3 | convention | n/a |
+| `legalNature.R13` | `generate` devolve um dos 92 códigos da tabela, na forma canônica de 4 dígitos. Por isso `isValid` da saída é verdadeiro (R9, DEC-228) | generate | R9 | convention | n/a |
 | `legalNature.R14` | As listas saem ordenadas por código, em ordem crescente (C-NULL-2) | list, listByCategory | C-NULL-2 | convention | n/a |
 
 ## Casos de borda

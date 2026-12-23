@@ -23,9 +23,11 @@ import 'package:brasil_interface/src/generated/registry/gtin.dart';
 import 'package:brasil_interface/src/generated/registry/iban.dart';
 import 'package:brasil_interface/src/generated/registry/ie.dart';
 import 'package:brasil_interface/src/generated/registry/isbn.dart';
+import 'package:brasil_interface/src/generated/registry/legal_nature.dart';
 import 'package:brasil_interface/src/generated/registry/legal_process.dart';
 import 'package:brasil_interface/src/generated/registry/license_plate.dart';
 import 'package:brasil_interface/src/generated/registry/municipality.dart';
+import 'package:brasil_interface/src/generated/registry/nbs.dart';
 import 'package:brasil_interface/src/generated/registry/nfe_key.dart';
 import 'package:brasil_interface/src/generated/registry/nfse_key.dart';
 import 'package:brasil_interface/src/generated/registry/number.dart';
@@ -35,6 +37,7 @@ import 'package:brasil_interface/src/generated/registry/pis.dart';
 import 'package:brasil_interface/src/generated/registry/pix_code.dart';
 import 'package:brasil_interface/src/generated/registry/renavam.dart';
 import 'package:brasil_interface/src/generated/registry/rg.dart';
+import 'package:brasil_interface/src/generated/registry/service_item.dart';
 import 'package:brasil_interface/src/generated/registry/state.dart';
 import 'package:brasil_interface/src/generated/registry/text.dart';
 import 'package:brasil_interface/src/generated/registry/vin.dart';
@@ -89,9 +92,11 @@ const Map<String, List<String>> declared = {
   ...ibanDeclared,
   ...ieDeclared,
   ...isbnDeclared,
+  ...legalNatureDeclared,
   ...legalProcessDeclared,
   ...licensePlateDeclared,
   ...municipalityDeclared,
+  ...nbsDeclared,
   ...nfeKeyDeclared,
   ...nfseKeyDeclared,
   ...numberDeclared,
@@ -101,6 +106,7 @@ const Map<String, List<String>> declared = {
   ...pixCodeDeclared,
   ...renavamDeclared,
   ...rgDeclared,
+  ...serviceItemDeclared,
   ...stateDeclared,
   ...textDeclared,
   ...vinDeclared,
@@ -146,9 +152,11 @@ final Map<String, Entry> registry = {
   ...ibanEntries,
   ...ieEntries,
   ...isbnEntries,
+  ...legalNatureEntries,
   ...legalProcessEntries,
   ...licensePlateEntries,
   ...municipalityEntries,
+  ...nbsEntries,
   ...nfeKeyEntries,
   ...nfseKeyEntries,
   ...numberEntries,
@@ -158,6 +166,7 @@ final Map<String, Entry> registry = {
   ...pixCodeEntries,
   ...renavamEntries,
   ...rgEntries,
+  ...serviceItemEntries,
   ...stateEntries,
   ...textEntries,
   ...vinEntries,

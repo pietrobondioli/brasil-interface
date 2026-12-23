@@ -22,9 +22,11 @@ import { entries as gtin } from "./registry/gtin.js";
 import { entries as iban } from "./registry/iban.js";
 import { entries as ie } from "./registry/ie.js";
 import { entries as isbn } from "./registry/isbn.js";
+import { entries as legalNature } from "./registry/legalNature.js";
 import { entries as legalProcess } from "./registry/legalProcess.js";
 import { entries as licensePlate } from "./registry/licensePlate.js";
 import { entries as municipality } from "./registry/municipality.js";
+import { entries as nbs } from "./registry/nbs.js";
 import { entries as nfeKey } from "./registry/nfeKey.js";
 import { entries as nfseKey } from "./registry/nfseKey.js";
 import { entries as number } from "./registry/number.js";
@@ -34,6 +36,7 @@ import { entries as pis } from "./registry/pis.js";
 import { entries as pixCode } from "./registry/pixCode.js";
 import { entries as renavam } from "./registry/renavam.js";
 import { entries as rg } from "./registry/rg.js";
+import { entries as serviceItem } from "./registry/serviceItem.js";
 import { entries as state } from "./registry/state.js";
 import { entries as text } from "./registry/text.js";
 import { entries as vin } from "./registry/vin.js";
@@ -69,9 +72,11 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...iban,
   ...ie,
   ...isbn,
+  ...legalNature,
   ...legalProcess,
   ...licensePlate,
   ...municipality,
+  ...nbs,
   ...nfeKey,
   ...nfseKey,
   ...number,
@@ -81,6 +86,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...pixCode,
   ...renavam,
   ...rg,
+  ...serviceItem,
   ...state,
   ...text,
   ...vin,

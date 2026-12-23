@@ -8,7 +8,8 @@ Usage:
   python3 -I scripts/ci_plan.py [BASE]     JSON plan for the change since BASE (default origin/main):
                                            {"units": [{"unit": "ts", "dir": "packages/ts"}, ...]}
   python3 -I scripts/ci_plan.py --touched [BASE]
-                                           the units whose own files changed, one name per line (the pre-push gate)
+                                           the units whose own files changed, one name per line (the pre-push gate);
+                                           BASE defaults to the last push of this branch, see pushed_base
   python3 -I scripts/ci_plan.py --dir UNIT print the directory of one unit
   python3 -I scripts/ci_plan.py --with-target T
                                            JSON list of the units whose Makefile has target T (e.g. mutation)
@@ -115,6 +116,20 @@ def changed(base: str, root: Path = ROOT) -> list[str]:
     return [line for line in out.stdout.splitlines() if line]
 
 
+def pushed_base(root: Path = ROOT) -> str:
+    """Return the last push of this branch, origin/<branch>, or origin/main when the branch was never pushed."""
+    branch = subprocess.run(
+        ["git", "branch", "--show-current"], cwd=root, capture_output=True, text=True, check=True
+    ).stdout.strip()
+    pushed = subprocess.run(
+        ["git", "rev-parse", "--verify", "--quiet", f"refs/remotes/origin/{branch}"],
+        cwd=root,
+        capture_output=True,
+        check=False,
+    )
+    return f"origin/{branch}" if pushed.returncode == 0 else "origin/main"
+
+
 def own_folders(unit_dir: str) -> tuple[str, str]:
     """Return the folders a unit owns. The Go module of the network clients is the folder next to its unit."""
     return f"{unit_dir}/", f"{unit_dir}-apis/"
@@ -150,7 +165,7 @@ def main(argv: list[str]) -> None:
         sys.stdout.write(unit_dir(argv[1]) + "\n")
         return
     if argv[:1] == ["--touched"]:
-        base = argv[1] if argv[1:] else "origin/main"
+        base = argv[1] if argv[1:] else pushed_base()
         sys.stdout.write("".join(f"{u}\n" for u in touched(changed(base), all_units())))
         return
     if argv[:1] == ["--with-target"]:
