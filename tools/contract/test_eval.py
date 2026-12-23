@@ -44,7 +44,7 @@ def test_bad_json_line_is_not_answered(monkeypatch: pytest.MonkeyPatch) -> None:
         contract_eval.main()
 
 
-@pytest.mark.parametrize("options", ["x", [], None])
+@pytest.mark.parametrize("options", ["x", []])
 def test_options_that_are_not_an_object_are_invalid_argument(
     options: object, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:

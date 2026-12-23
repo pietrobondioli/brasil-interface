@@ -986,7 +986,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -1009,7 +1010,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -1117,7 +1119,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -1539,7 +1542,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "municipality.R11"
         }
       },
       "rules": [
@@ -1558,7 +1562,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "municipality.R11"
         }
       },
       "rules": [
@@ -1577,7 +1582,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "municipality.R11"
         }
       },
       "rules": [
@@ -1596,7 +1602,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "municipality.R11"
         }
       },
       "rules": [
@@ -1615,7 +1622,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "municipality.R11"
         }
       },
       "rules": [
@@ -1634,7 +1642,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "municipality.R11"
         }
       },
       "rules": [
@@ -1656,7 +1665,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "municipality.R11"
         }
       },
       "rules": [
@@ -1675,7 +1685,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "municipality.R11"
         }
       },
       "rules": [
@@ -1777,7 +1788,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "municipality.R11"
         }
       },
       "rules": [

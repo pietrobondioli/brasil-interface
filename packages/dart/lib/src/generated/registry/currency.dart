@@ -23,7 +23,7 @@ final Map<String, Entry> currencyEntries = {
       throw badArgument(
         'currency.convertToWords',
         'fourteen',
-        'currency.R13',
+        'C-OPT-2',
         'fourteen is not quatorze or catorze',
       );
     }

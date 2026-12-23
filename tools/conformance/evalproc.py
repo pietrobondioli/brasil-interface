@@ -62,7 +62,7 @@ class EvalProc:
 
     def call(self, fn: str, args: list[JSON], options: dict[str, JSON] | None = None) -> Response:
         """Send one request and return the parsed response line."""
-        self.stdin.write(json.dumps({"fn": fn, "args": args, "options": options or {}}, ensure_ascii=False) + "\n")
+        self.stdin.write(json.dumps({"fn": fn, "args": args, "options": options}, ensure_ascii=False) + "\n")
         self.stdin.flush()
         watchdog = threading.Timer(ANSWER_LIMIT, self.p.kill)
         watchdog.start()

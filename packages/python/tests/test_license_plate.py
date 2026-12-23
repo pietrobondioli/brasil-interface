@@ -49,7 +49,7 @@ def test_format_applies_the_mask_of_each_format() -> None:
         ("ABC123", "licensePlate.R1"),
         ("ABC12345", "licensePlate.R1"),
         ("ABC/1234", "licensePlate.R2"),
-        ("ABC1\u00c723", "licensePlate.R3"),
+        ("ABC1\u00c723", "licensePlate.R2"),
         ("ABC1DE3", "licensePlate.R4"),
         ("ABC12X4", "licensePlate.R4"),
         ("ABC1\u00c7/23", "licensePlate.R2"),
@@ -168,7 +168,7 @@ def test_parse_gives_the_canonical_form_with_no_mask() -> None:
     ("value", "rule"),
     [
         ("ABC/1234", "licensePlate.R2"),
-        ("ABC1\u00c723", "licensePlate.R3"),
+        ("ABC1\u00c723", "licensePlate.R2"),
         ("ABC123", "licensePlate.R1"),
         ("ABC1DE3", "licensePlate.R4"),
         ("ABC12X4", "licensePlate.R4"),

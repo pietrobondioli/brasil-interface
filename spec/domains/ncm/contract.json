@@ -212,7 +212,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R3"
         }
       },
       "rules": [
@@ -285,7 +286,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R1"
         }
       },
       "rules": [
@@ -305,7 +307,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R1"
         }
       },
       "rules": [
@@ -325,7 +328,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R1"
         }
       },
       "rules": [
@@ -345,7 +349,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R1"
         }
       },
       "rules": [
@@ -365,7 +370,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R1"
         }
       },
       "rules": [
@@ -385,7 +391,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R1"
         }
       },
       "rules": [
@@ -405,7 +412,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R1"
         }
       },
       "rules": [
@@ -425,7 +433,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R1"
         }
       },
       "rules": [
@@ -445,7 +454,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R1"
         }
       },
       "rules": [
@@ -464,7 +474,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R1"
         }
       },
       "rules": [
@@ -483,7 +494,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R1"
         }
       },
       "rules": [
@@ -505,7 +517,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R1"
         }
       },
       "rules": [
@@ -545,7 +558,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R1"
         }
       },
       "rules": [
@@ -565,7 +579,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R1"
         }
       },
       "rules": [
@@ -640,7 +655,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R3"
         }
       },
       "rules": [
@@ -677,7 +693,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R1"
         }
       },
       "rules": [
@@ -697,7 +714,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R1"
         }
       },
       "rules": [
@@ -717,7 +735,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R1"
         }
       },
       "rules": [
@@ -736,7 +755,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R1"
         }
       },
       "rules": [
@@ -755,7 +775,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R1"
         }
       },
       "rules": [
@@ -795,7 +816,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R1"
         }
       },
       "rules": [
@@ -1302,7 +1324,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ncm.R3"
         }
       },
       "rules": [

@@ -478,10 +478,12 @@ NETWORK: dict[str, Callable[[dict[str, Any], dict[str, Any], network.Http], obje
 
 
 def bad_option(fn: dict[str, Any], opts: dict[str, Any]) -> bool:
-    """Return whether an option is unknown, of the wrong type, or outside its enum (C-OPT-1, C-OPT-2)."""
+    """Return whether an option is unknown, of the wrong type, or outside its enum (C-OPT-1, C-OPT-2). A null passes."""
     known = {o["name"]: o for o in fn.get("options", [])}
     for k, v in opts.items():
         t = known.get(k, {}).get("type", "")
+        if t and v is None:
+            continue
         if not t or (t.startswith("enum<") and v not in t[5:-1].split(",")) or (t in TYPES and type(v) is not TYPES[t]):
             return True
     return False
@@ -512,6 +514,8 @@ def run(c: dict[str, Any], case: dict[str, Any], path: Path) -> object:
     opts: dict[str, Any] = case.get("options") or {}
     if bad_option(fn, opts):
         return {"error": {"kind": "invalid_argument"}}
+    opts = {k: v for k, v in opts.items() if v is not None}  # not given (C-OPT-2)
+    case = {**case, "options": opts}
     if fn["kind"] == "network":
         return network.run(lambda http: NETWORK[c["domain"]](c, case, http), case, path.parent / "fixtures")
     try:

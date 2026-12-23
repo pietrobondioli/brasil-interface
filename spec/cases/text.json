@@ -375,7 +375,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "text.R5"
     }
    },
    "rules": [
@@ -396,7 +397,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "text.R5"
     }
    },
    "rules": [
@@ -417,7 +419,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "text.R5"
     }
    },
    "rules": [
@@ -440,7 +443,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "text.R5"
     }
    },
    "rules": [
@@ -862,7 +866,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "text.R5"
     }
    },
    "rules": [
@@ -883,7 +888,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "text.R5"
     }
    },
    "rules": [
@@ -904,7 +910,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "text.R5"
     }
    },
    "rules": [
@@ -927,7 +934,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "text.R5"
     }
    },
    "rules": [

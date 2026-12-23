@@ -28,6 +28,8 @@ _VIA_CEP: Final = "https://viacep.com.br"
 _BRASIL_API: Final = "https://brasilapi.com.br"
 _SEPARATORS: Final = re.compile(r"[.\- ]")
 _EIGHT_DIGITS: Final = re.compile(r"[0-9]{8}")
+_SYMBOL: Final = re.compile(r"[^A-Za-z0-9]")
+_LETTER: Final = re.compile(r"[A-Za-z]")
 _MIN_SEARCH: Final = 3
 
 
@@ -46,12 +48,14 @@ class CepAddress:
 
 
 def _cep_of(fn: str, value: object) -> str:
-    """Return the CEP without its separators, or raise invalid_input (cep.R9, C-NORM-8)."""
+    """Return the CEP without its separators, or raise invalid_input (cep.R1 to R3)."""
     if not within_cap(value):
-        raise bad_input(fn, "cep", "C-NORM-8", "cep is over 256 code points")
+        raise bad_input(fn, "cep", "cep.R1", "cep is over 256 code points")
     key = _SEPARATORS.sub("", trim(value))
     if _EIGHT_DIGITS.fullmatch(key) is None:
-        raise bad_input(fn, "cep", "cep.R9", "cep is not 8 digits")
+        rule = "cep.R3" if _LETTER.search(key) else "cep.R1"
+        rule = "cep.R2" if _SYMBOL.search(key) else rule
+        raise bad_input(fn, "cep", rule, "cep is not 8 digits")
     return key
 
 
@@ -72,12 +76,12 @@ def _term_of(fn: str, field: str, value: object) -> str:
 
 
 def _provider_url(fn: str, provider: object) -> str:
-    """Return the default base URL of a provider, or raise invalid_argument (cep.R23)."""
-    if provider == "viaCep":
+    """Return the default base URL of a provider, or raise invalid_argument (cep.R23, C-OPT-2)."""
+    if provider is None or provider == "viaCep":
         return _VIA_CEP
     if provider == "brasilApi":
         return _BRASIL_API
-    raise bad_argument(fn, "provider", "cep.R23", "provider is not viaCep or brasilApi")
+    raise bad_argument(fn, "provider", "C-OPT-2", "provider is not viaCep or brasilApi")
 
 
 def _via_cep_of(fn: str, raw: dict[str, object]) -> CepAddress:

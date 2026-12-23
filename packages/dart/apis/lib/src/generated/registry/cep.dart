@@ -26,7 +26,7 @@ final Map<String, Entry> cepEntries = {
       throw badArgument(
         'cep.getAddressInfo',
         'provider',
-        'cep.R23',
+        'C-OPT-2',
         'provider is not viaCep or brasilApi',
       );
     }

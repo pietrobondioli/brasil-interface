@@ -64,8 +64,8 @@
     {
       "id": "cnpj.R3",
       "text": {
-        "pt-BR": "Letras minúsculas ASCII são dobradas para maiúsculas antes de qualquer outra conferência (C-NORM-5), então `a`-`z` são aceitas e lidas como `A`-`Z`. Outras letras tornam o valor inválido, em qualquer posição",
-        "en": "Lower-case ASCII letters are folded to upper case before any other check (C-NORM-5), so `a`-`z` are accepted and read as `A`-`Z`. Other letters make the value invalid, in any position"
+        "pt-BR": "Letras minúsculas ASCII são dobradas para maiúsculas antes de qualquer outra conferência (C-NORM-5), então `a`-`z` são aceitas e lidas como `A`-`Z`. Letra fora do ASCII é símbolo e torna o valor inválido pela R2, em qualquer posição",
+        "en": "Lower-case ASCII letters are folded to upper case before any other check (C-NORM-5), so `a`-`z` are accepted and read as `A`-`Z`. A letter outside ASCII is a symbol and makes the value invalid by R2, in any position"
       },
       "provenance": "consensus",
       "sources": [
@@ -1025,7 +1025,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnpj.R1"
         }
       },
       "rules": [
@@ -1044,7 +1045,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnpj.R1"
         }
       },
       "rules": [
@@ -1066,7 +1068,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnpj.R1"
         }
       },
       "rules": [
@@ -1088,7 +1091,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnpj.R1"
         }
       },
       "rules": [
@@ -1176,7 +1180,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnpj.R1"
         }
       },
       "rules": [
@@ -1195,7 +1200,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnpj.R1"
         }
       },
       "rules": [
@@ -1266,7 +1272,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnpj.R1"
         }
       },
       "rules": [
@@ -1476,7 +1483,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_check_digit"
+          "kind": "invalid_check_digit",
+          "rule": "cnpj.R6"
         }
       },
       "rules": [
@@ -1496,7 +1504,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnpj.R1"
         }
       },
       "rules": [
@@ -1515,7 +1524,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnpj.R1"
         }
       },
       "rules": [
@@ -1534,7 +1544,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnpj.R1"
         }
       },
       "rules": [
@@ -1556,7 +1567,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnpj.R1"
         }
       },
       "rules": [
@@ -1603,7 +1615,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnpj.R1"
         }
       },
       "rules": [
@@ -1697,7 +1710,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnpj.R2"
         }
       },
       "rules": [
@@ -1719,7 +1733,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnpj.R2"
         }
       },
       "rules": [
@@ -1765,7 +1780,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnpj.R2"
         }
       },
       "rules": [
@@ -1808,7 +1824,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnpj.R2"
         }
       },
       "rules": [
@@ -1827,7 +1844,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnpj.R2"
         }
       },
       "rules": [
@@ -1849,7 +1867,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnpj.R2"
         }
       },
       "rules": [
@@ -1871,7 +1890,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnpj.R2"
         }
       },
       "rules": [
@@ -1894,7 +1914,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnpj.R1"
         }
       },
       "rules": [
@@ -1913,7 +1934,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_check_digit"
+          "kind": "invalid_check_digit",
+          "rule": "cnpj.R6"
         }
       },
       "rules": [
@@ -1922,6 +1944,166 @@
       "source": {
         "kind": "convention",
         "rule": "C-SIG-6"
+      }
+    },
+    {
+      "id": "cnpj.parse.0008",
+      "fn": "cnpj.parse",
+      "args": [
+        "12ABC34é01DE35"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cnpj.R2"
+        }
+      },
+      "rules": [
+        "cnpj.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cnpj.parse.0009",
+      "fn": "cnpj.parse",
+      "args": [
+        "12ABC34ा01DE35"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cnpj.R2"
+        }
+      },
+      "rules": [
+        "cnpj.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cnpj.parse.0010",
+      "fn": "cnpj.parse",
+      "args": [
+        "12ABC34²01DE35"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cnpj.R2"
+        }
+      },
+      "rules": [
+        "cnpj.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cnpj.parse.0011",
+      "fn": "cnpj.parse",
+      "args": [
+        "12ABC34½01DE35"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cnpj.R2"
+        }
+      },
+      "rules": [
+        "cnpj.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cnpj.parse.0012",
+      "fn": "cnpj.parse",
+      "args": [
+        "12ABC34Ⅻ01DE35"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cnpj.R2"
+        }
+      },
+      "rules": [
+        "cnpj.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cnpj.parse.0013",
+      "fn": "cnpj.parse",
+      "args": [
+        "12ABC34🙂01DE35"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cnpj.R2"
+        }
+      },
+      "rules": [
+        "cnpj.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cnpj.parse.0014",
+      "fn": "cnpj.parse",
+      "args": [
+        "12ABC34﻿01DE35"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cnpj.R2"
+        }
+      },
+      "rules": [
+        "cnpj.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cnpj.parse.0015",
+      "fn": "cnpj.parse",
+      "args": [
+        "12ABC34501DE35                                                                                                                                                                                                                                                                 "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cnpj.R1"
+        }
+      },
+      "rules": [
+        "cnpj.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
       }
     }
   ]

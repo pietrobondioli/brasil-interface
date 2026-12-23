@@ -23,7 +23,7 @@ final Map<String, Entry> numberEntries = {
       throw badArgument(
         'number.convertToWords',
         'gender',
-        'number.R8',
+        'C-OPT-2',
         'gender is not masculine or feminine',
       );
     }
@@ -33,7 +33,7 @@ final Map<String, Entry> numberEntries = {
       throw badArgument(
         'number.convertToWords',
         'fourteen',
-        'number.R9',
+        'C-OPT-2',
         'fourteen is not quatorze or catorze',
       );
     }

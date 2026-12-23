@@ -831,7 +831,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "suframa.R4"
         }
       },
       "rules": [
@@ -851,7 +852,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "suframa.R4"
         }
       },
       "rules": [
@@ -871,7 +873,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "suframa.R1"
         }
       },
       "rules": [
@@ -891,7 +894,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "suframa.R2"
         }
       },
       "rules": [
@@ -911,7 +915,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "suframa.R1"
         }
       },
       "rules": [
@@ -931,7 +936,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "suframa.R1"
         }
       },
       "rules": [
@@ -987,7 +993,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "suframa.R2"
         }
       },
       "rules": [
@@ -1007,7 +1014,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "suframa.R2"
         }
       },
       "rules": [
@@ -1027,7 +1035,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "suframa.R1"
         }
       },
       "rules": [
@@ -1065,7 +1074,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "suframa.R1"
         }
       },
       "rules": [
@@ -1158,7 +1168,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "suframa.R1"
         }
       },
       "rules": [
@@ -1177,6 +1188,106 @@
       ],
       "expect": {
         "returns": false
+      },
+      "rules": [
+        "suframa.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "suframa.parse.0040",
+      "fn": "suframa.parse",
+      "args": [
+        "1234ा678"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "suframa.R2"
+        }
+      },
+      "rules": [
+        "suframa.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "suframa.parse.0041",
+      "fn": "suframa.parse",
+      "args": [
+        "1234²678"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "suframa.R2"
+        }
+      },
+      "rules": [
+        "suframa.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "suframa.parse.0042",
+      "fn": "suframa.parse",
+      "args": [
+        "1234🙂678"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "suframa.R2"
+        }
+      },
+      "rules": [
+        "suframa.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "suframa.parse.0043",
+      "fn": "suframa.parse",
+      "args": [
+        "1234A678"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "suframa.R1"
+        }
+      },
+      "rules": [
+        "suframa.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "suframa.parse.0044",
+      "fn": "suframa.parse",
+      "args": [
+        "12345678                                                                                                                                                                                                                                                                 "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "suframa.R1"
+        }
       },
       "rules": [
         "suframa.R1"

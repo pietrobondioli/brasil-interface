@@ -21,7 +21,7 @@ final Map<String, Entry> voterIdEntries = {
       throw badArgument(
         'voterId.isValid',
         'mode',
-        'voterId.R7',
+        'C-OPT-2',
         'mode is not permissive or strict',
       );
     }

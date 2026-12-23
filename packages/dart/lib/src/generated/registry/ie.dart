@@ -19,7 +19,7 @@ final Map<String, Entry> ieEntries = {
       throw badArgument(
         'ie.isValid',
         'mode',
-        'ie.R8',
+        'C-OPT-2',
         'mode is not permissive or strict',
       );
     }

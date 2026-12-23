@@ -84,7 +84,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "isbn.R3"
     }
    },
    "rules": [
@@ -104,7 +105,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "isbn.R1"
     }
    },
    "rules": [
@@ -124,7 +126,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "isbn.R1"
     }
    },
    "rules": [
@@ -143,7 +146,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "isbn.R1"
     }
    },
    "rules": [
@@ -162,7 +166,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "isbn.R2"
     }
    },
    "rules": [
@@ -181,7 +186,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "isbn.R3"
     }
    },
    "rules": [
@@ -225,7 +231,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_check_digit"
+     "kind": "invalid_check_digit",
+     "rule": "isbn.R4"
     }
    },
    "rules": [
@@ -245,7 +252,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "isbn.R3"
     }
    },
    "rules": [
@@ -311,7 +319,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "isbn.R1"
     }
    },
    "rules": [
@@ -694,7 +703,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "isbn.R3"
     }
    },
    "rules": [
@@ -714,7 +724,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "isbn.R2"
     }
    },
    "rules": [
@@ -734,7 +745,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "isbn.R1"
     }
    },
    "rules": [
@@ -744,6 +756,86 @@
    "source": {
     "kind": "derived",
     "rule": "isbn.R1"
+   }
+  },
+  {
+   "id": "isbn.parse.0006",
+   "fn": "isbn.parse",
+   "args": [
+    "978 92 9ा055 12 4"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "isbn.R2"
+    }
+   },
+   "rules": [
+    "isbn.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "isbn.parse.0007",
+   "fn": "isbn.parse",
+   "args": [
+    "978 92 9²055 12 4"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "isbn.R2"
+    }
+   },
+   "rules": [
+    "isbn.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "isbn.parse.0008",
+   "fn": "isbn.parse",
+   "args": [
+    "978 92 9🙂055 12 4"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "isbn.R2"
+    }
+   },
+   "rules": [
+    "isbn.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "isbn.parse.0009",
+   "fn": "isbn.parse",
+   "args": [
+    "978 92 95055 12 4                                                                                                                                                                                                                                                                 "
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "isbn.R1"
+    }
+   },
+   "rules": [
+    "isbn.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
    }
   }
  ]

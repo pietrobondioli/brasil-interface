@@ -405,7 +405,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "bcbFocus.R1"
         }
       },
       "rules": [
@@ -429,7 +430,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "bcbFocus.R1"
         }
       },
       "rules": [
@@ -453,7 +455,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "bcbFocus.R1"
         }
       },
       "rules": [
@@ -475,7 +478,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "bcbFocus.R1"
         }
       },
       "rules": [
@@ -497,7 +501,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "bcbFocus.R1"
         }
       },
       "rules": [
@@ -521,7 +526,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NET-2"
         }
       },
       "rules": [
@@ -545,7 +551,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NET-2"
         }
       },
       "rules": [
@@ -572,7 +579,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-1"
         }
       },
       "rules": [
@@ -596,7 +604,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "upstream"
+          "kind": "upstream",
+          "rule": "C-ERR-2"
         }
       },
       "rules": [

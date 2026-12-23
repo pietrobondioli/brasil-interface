@@ -5,7 +5,8 @@ import re
 from typing import Final, Literal
 
 from brasil_interface._normalise import bounded
-from brasil_interface.errors import BrasilInterfaceError, ErrorKind, bad_argument
+from brasil_interface._options import check_choice
+from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
 __all__ = [
     "convert_to_words",
@@ -131,8 +132,7 @@ def format(value: str) -> str:
 def convert_to_words(value: str, *, fourteen: Fourteen = "quatorze") -> str:
     """Return the amount in Portuguese words (currency.R9 to R19)."""
     fn = "currency.convertToWords"
-    if fourteen not in _FOURTEEN_CHOICES:
-        raise bad_argument(fn, "fourteen", "C-OPT-2", 'fourteen must be "quatorze" or "catorze"')
+    fourteen = check_choice(fn, "fourteen", fourteen, _FOURTEEN_CHOICES)
     whole, cents = _amount(fn, value)
     if len(whole) > _MAX_DIGITS:
         msg = f"{fn}: value is one trillion or more"

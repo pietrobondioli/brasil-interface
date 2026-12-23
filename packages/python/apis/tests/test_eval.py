@@ -47,6 +47,14 @@ def test_unknown_option_is_invalid_argument() -> None:
     assert (error["kind"], error["field"], error["rule"]) == ("invalid_argument", "nope", "C-OPT-1")
 
 
+def test_null_options_are_no_options() -> None:
+    """A null options value means that no option is given (C-OPT-2): the bad argument answers."""
+    got = respond(b'{"fn": "ibge.listMunicipalities", "args": ["XX"], "options": null}')
+    error = got["error"]
+    assert isinstance(error, dict)
+    assert (error["rule"], error["field"]) == ("C-NORM-9", "uf")
+
+
 def test_options_that_are_not_an_object_are_invalid_argument() -> None:
     """An options value that is not a JSON object names `options` and its function (C-OPT-1)."""
     got = respond(b'{"fn": "ibge.listStates", "options": "baseUrl"}')

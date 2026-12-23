@@ -10,8 +10,9 @@ from typing import Final
 
 from brasil_interface._digits import DIGITS, char_value, mask, random_chars, weighted_sum
 from brasil_interface._normalise import Shape, canonical
+from brasil_interface._options import check_bool
 from brasil_interface._uf import uf_of
-from brasil_interface.errors import BrasilInterfaceError, ErrorKind, bad_argument
+from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
 __all__ = [
     "format",
@@ -54,13 +55,6 @@ _SP_W: Final = (2, 3, 4, 5, 6, 7, 8, 9)
 # The SP check character, indexed by r = s mod 11 (rg.R3): 0 gives 0, 1 gives X, 2 gives 9, ...
 _SP_CHECK: Final = "0X987654321"
 _RJ_W: Final = (2, 1, 2, 1, 2, 1, 2)
-
-
-def _flag(fn: str, field: str, rule: str, value: object) -> bool:
-    """Return the option value, or raise invalid_argument unless it is a bool."""
-    if isinstance(value, bool):
-        return value
-    raise bad_argument(fn, field, rule, f"{field} must be true or false")
 
 
 def _shape(code: str) -> Shape:
@@ -122,8 +116,8 @@ def is_valid(value: str, uf: str, *, check_digit: bool = True) -> bool:
     With `check_digit` true, a UF without a check digit rule is unsupported (rg.R9).
     """
     fn = "rg.isValid"
-    check = _flag(fn, "checkDigit", "rg.R9", check_digit)
-    code = uf_of(fn, uf, "rg.R1")
+    check = check_bool(fn, "checkDigit", check_digit, default=True)
+    code = uf_of(fn, uf)
     if check and code not in _CHECKED:
         msg = f"{fn}: {code} has no check digit rule"
         raise BrasilInterfaceError(ErrorKind.UNSUPPORTED, fn, msg, rule="rg.R9")
@@ -133,21 +127,21 @@ def is_valid(value: str, uf: str, *, check_digit: bool = True) -> bool:
 
 def format(value: str, uf: str) -> str:
     """Return the RG with the mask of its UF (rg.R2, R4), or the canonical form (rg.R6, R8)."""
-    code = uf_of("rg.format", uf, "rg.R1")
+    code = uf_of("rg.format", uf)
     return _shown(code, _require("rg.format", code, value))
 
 
 def parse(value: str, uf: str) -> str:
     """Return the canonical form of the RG of `uf` (rg.R2, R4, R6, R8)."""
-    code = uf_of("rg.parse", uf, "rg.R1")
+    code = uf_of("rg.parse", uf)
     return _require("rg.parse", code, value)
 
 
 def generate(*, uf: str | None = None, formatted: bool = False) -> str:
     """Return a random RG of SP, RJ or MG with a right check digit (rg.R10). Test data only."""
     fn = "rg.generate"
-    flag = _flag(fn, "formatted", "rg.R10", formatted)
-    code = secrets.choice(_CHECKED) if uf is None else uf_of(fn, uf, "rg.R1")
+    flag = check_bool(fn, "formatted", formatted)
+    code = secrets.choice(_CHECKED) if uf is None else uf_of(fn, uf)
     if code not in _CHECKED:
         msg = f"{fn}: {code} is not generated"
         raise BrasilInterfaceError(ErrorKind.UNSUPPORTED, fn, msg, rule="rg.R10")

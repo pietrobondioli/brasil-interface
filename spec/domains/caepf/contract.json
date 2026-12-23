@@ -554,7 +554,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "caepf.R1"
         }
       },
       "rules": [
@@ -573,7 +574,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "caepf.R2"
         }
       },
       "rules": [
@@ -592,7 +594,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "caepf.R1"
         }
       },
       "rules": [
@@ -647,7 +650,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "caepf.R1"
         }
       },
       "rules": [
@@ -666,7 +670,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "caepf.R2"
         }
       },
       "rules": [
@@ -675,6 +680,106 @@
       "source": {
         "kind": "convention",
         "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "caepf.parse.0005",
+      "fn": "caepf.parse",
+      "args": [
+        "123.456.7ा9/001-00"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "caepf.R2"
+        }
+      },
+      "rules": [
+        "caepf.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "caepf.parse.0006",
+      "fn": "caepf.parse",
+      "args": [
+        "123.456.7²9/001-00"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "caepf.R2"
+        }
+      },
+      "rules": [
+        "caepf.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "caepf.parse.0007",
+      "fn": "caepf.parse",
+      "args": [
+        "123.456.7🙂9/001-00"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "caepf.R2"
+        }
+      },
+      "rules": [
+        "caepf.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "caepf.parse.0008",
+      "fn": "caepf.parse",
+      "args": [
+        "123.456.7A9/001-00"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "caepf.R2"
+        }
+      },
+      "rules": [
+        "caepf.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "caepf.parse.0009",
+      "fn": "caepf.parse",
+      "args": [
+        "123.456.789/001-00                                                                                                                                                                                                                                                                 "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "caepf.R1"
+        }
+      },
+      "rules": [
+        "caepf.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
       }
     }
   ]

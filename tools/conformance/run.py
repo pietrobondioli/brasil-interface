@@ -47,7 +47,7 @@ class Case(TypedDict):
     id: str
     fn: str
     args: list[JSON]
-    options: NotRequired[dict[str, JSON]]
+    options: NotRequired[dict[str, JSON] | None]
     tags: NotRequired[list[str]]
     fixture: NotRequired[str]
     expect: Expect
@@ -61,11 +61,14 @@ class CaseFile(TypedDict):
     cases: list[Case]
 
 
-def same_error(want: dict[str, JSON], got: JSON, fn: str) -> bool:
-    """Return whether an error reply is the wanted one. `rule` and `retryAfter` count only when the case names them."""
+def same_error(want: dict[str, JSON], got: JSON, fn: str, *, oracle: bool = False) -> bool:
+    """Return whether an error reply is the wanted one: kind, function, rule (DEC-338), and `retryAfter` if named.
+
+    An oracle is not a library: its errors have no rule.
+    """
     if not isinstance(got, dict) or (got.get("kind"), got.get("function")) != (want["kind"], fn):
         return False
-    if "rule" in want and got.get("rule") != want["rule"]:
+    if not oracle and got.get("rule") != want["rule"]:
         return False
     after, seen = want.get("retryAfter"), got.get("retryAfter")
     if isinstance(after, int) and isinstance(seen, int):
@@ -90,7 +93,7 @@ def field_names(case: Case) -> set[str]:
     contract = json.loads((ROOT / "spec/domains" / domain / "contract.json").read_text(encoding="utf-8"))
     record = {name for fields in contract.get("types", {}).values() for name in fields}
     given = {key for arg in case["args"] if isinstance(arg, dict) for key in arg}
-    return argument_names(contract["functions"][op]) | record | given | {*case.get("options", {}), "options"}
+    return argument_names(contract["functions"][op]) | record | given | {*(case.get("options") or {}), "options"}
 
 
 def misshapen(error: dict[str, JSON], allowed: set[str]) -> str | None:
@@ -114,7 +117,7 @@ def replayed(ev: EvalProc, case: Case, replay: server.Server, *, oracle: bool = 
     A case that must send no request keeps a `baseUrl` of its own.
     """
     key = f"{case['id']}/{case['fn'].split('.')[0]}/{case.get('fixture')}"
-    given = case.get("options", {})
+    given = case.get("options") or {}
     slash = "/" if str(given.get("baseUrl", "")).endswith("/") else ""
     url = {"baseUrl": f"{replay.url}/{key}{slash}"}
     options: dict[str, JSON] = {**url, **given} if case.get("fixture") == NO_REQUEST else {**given, **url}
@@ -129,7 +132,7 @@ def check(ev: EvalProc, case: Case, *, oracle: bool = False) -> str | None:
         return properties.check(ev.call, exp["property"]["name"], fn, args, opts)
     r = ev.call(fn, args, opts)
     if "error" in exp:
-        ok = r.keys() == {"error"} and same_error(exp["error"], cast("JSON", r.get("error")), fn)
+        ok = r.keys() == {"error"} and same_error(exp["error"], cast("JSON", r.get("error")), fn, oracle=oracle)
         if not ok:
             return f"want error {exp['error']} from {fn}, got {r}"
         return None if oracle else misshapen(cast("dict[str, JSON]", r.get("error")), field_names(case))

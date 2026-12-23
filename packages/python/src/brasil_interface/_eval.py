@@ -27,7 +27,9 @@ def check_options(fn: str, given: Mapping[str, object], declared: Sequence[str])
 
 
 def options_of(fn: str, value: object) -> dict[str, Any]:
-    """Return a request's options object, or raise invalid_argument when it is not an object."""
+    """Return a request's options, none for null, or raise invalid_argument (C-OPT-1, C-OPT-2)."""
+    if value is None:
+        return {}
     if not isinstance(value, dict):
         raise bad_argument(fn, "options", "C-OPT-1", "options must be an object")
     return cast("dict[str, Any]", value)

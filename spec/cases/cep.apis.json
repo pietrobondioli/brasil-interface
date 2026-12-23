@@ -129,7 +129,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cep.R1"
     }
    },
    "rules": [
@@ -152,7 +153,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-OPT-2"
     }
    },
    "rules": [
@@ -176,7 +178,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -232,7 +235,8 @@
    },
    "expect": {
     "error": {
-     "kind": "rate_limited"
+     "kind": "rate_limited",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -257,7 +261,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -284,7 +289,8 @@
    },
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -309,7 +315,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cep.R1"
     }
    },
    "rules": [
@@ -393,7 +400,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cep.R1"
     }
    },
    "fixture": "sem-requisicao"
@@ -414,7 +422,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cep.R1"
     }
    },
    "fixture": "sem-requisicao"
@@ -835,7 +844,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
     }
    },
    "rules": [
@@ -858,7 +868,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cep.R13"
     }
    },
    "rules": [
@@ -881,7 +892,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cep.R13"
     }
    },
    "rules": [
@@ -904,7 +916,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [

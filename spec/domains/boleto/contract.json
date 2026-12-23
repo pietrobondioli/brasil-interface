@@ -4844,7 +4844,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R15"
         }
       },
       "rules": [
@@ -4867,7 +4868,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R15"
         }
       },
       "rules": [
@@ -4887,7 +4889,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R15"
         }
       },
       "rules": [
@@ -4910,7 +4913,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R1"
         }
       },
       "rules": [
@@ -4966,7 +4970,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R2"
         }
       },
       "rules": [
@@ -4986,7 +4991,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R1"
         }
       },
       "rules": [
@@ -5420,7 +5426,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R20"
         }
       },
       "rules": [
@@ -5440,7 +5447,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_check_digit"
+          "kind": "invalid_check_digit",
+          "rule": "boleto.R4"
         }
       },
       "rules": [
@@ -5460,7 +5468,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R1"
         }
       },
       "rules": [
@@ -5482,7 +5491,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-2"
         }
       },
       "rules": [
@@ -5504,7 +5514,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-1"
         }
       },
       "rules": [
@@ -5527,7 +5538,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "unsupported"
+          "kind": "unsupported",
+          "rule": "boleto.R17"
         }
       },
       "rules": [
@@ -5547,7 +5559,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_check_digit"
+          "kind": "invalid_check_digit",
+          "rule": "boleto.R4"
         }
       },
       "rules": [
@@ -5830,7 +5843,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_check_digit"
+          "kind": "invalid_check_digit",
+          "rule": "boleto.R9"
         }
       },
       "rules": [
@@ -5850,7 +5864,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_check_digit"
+          "kind": "invalid_check_digit",
+          "rule": "boleto.R10"
         }
       },
       "rules": [
@@ -5870,7 +5885,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R1"
         }
       },
       "rules": [
@@ -5892,7 +5908,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "boleto.R19"
         }
       },
       "rules": [
@@ -5915,7 +5932,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "boleto.R19"
         }
       },
       "rules": [
@@ -5938,7 +5956,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-2"
         }
       },
       "rules": [
@@ -6104,7 +6123,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R15"
         }
       },
       "rules": [
@@ -6124,7 +6144,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R15"
         }
       },
       "rules": [
@@ -6144,7 +6165,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R8"
         }
       },
       "rules": [
@@ -6164,7 +6186,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R2"
         }
       },
       "rules": [
@@ -6184,7 +6207,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R2"
         }
       },
       "rules": [
@@ -6204,7 +6228,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R1"
         }
       },
       "rules": [
@@ -6223,7 +6248,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R1"
         }
       },
       "rules": [
@@ -6242,7 +6268,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R1"
         }
       },
       "rules": [
@@ -6264,7 +6291,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R1"
         }
       },
       "rules": [
@@ -6286,7 +6314,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R1"
         }
       },
       "rules": [
@@ -6305,7 +6334,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R1"
         }
       },
       "rules": [
@@ -6324,7 +6354,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R1"
         }
       },
       "rules": [
@@ -6343,7 +6374,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "boleto.R2"
         }
       },
       "rules": [
@@ -6435,7 +6467,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-1"
         }
       },
       "rules": [
@@ -6458,7 +6491,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-2"
         }
       },
       "rules": [
@@ -6529,6 +6563,129 @@
       "source": {
         "kind": "derived",
         "rule": "boleto.R19"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0037",
+      "fn": "boleto.getInfo",
+      "args": [
+        "0019!"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "boleto.R2"
+        }
+      },
+      "rules": [
+        "boleto.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-3"
+      }
+    },
+    {
+      "id": "boleto.parse.0011",
+      "fn": "boleto.parse",
+      "args": [
+        null
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "boleto.R1"
+        }
+      },
+      "rules": [
+        "boleto.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-3"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "boleto.getInfo.0038",
+      "fn": "boleto.getInfo",
+      "args": [
+        "80000000000000000000000000000000000000000000000"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "boleto.R3"
+        }
+      },
+      "rules": [
+        "boleto.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-3"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0039",
+      "fn": "boleto.getInfo",
+      "args": [
+        "111111111111111111111111111111111111111111111111"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "boleto.R3"
+        }
+      },
+      "rules": [
+        "boleto.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-3"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0040",
+      "fn": "boleto.getInfo",
+      "args": [
+        "84030000001435900240200240500024384221010811"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "boleto.R8"
+        }
+      },
+      "rules": [
+        "boleto.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-3"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0041",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00190000000123456789701234567897610000000012345"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_check_digit",
+          "rule": "boleto.R5"
+        }
+      },
+      "rules": [
+        "boleto.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-3"
       }
     }
   ]

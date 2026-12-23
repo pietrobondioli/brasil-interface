@@ -74,14 +74,14 @@ def test_format_masks_the_code_as_n_nnnn_nn_nn() -> None:
     "value",
     ["1.0101.11", "2.0101.11.00", "", "1" * 300, cast("str", None)],
 )
-def test_bad_values_raise_invalid_input_naming_nbs_r4(value: str) -> None:
-    """Each wrong shape raises invalid_input naming nbs.R4, for format and parse alike."""
+def test_bad_values_raise_invalid_input_naming_nbs_r1(value: str) -> None:
+    """Each wrong shape raises invalid_input naming nbs.R1, for format and parse alike."""
     for call, fn in ((nbs.format, "nbs.format"), (nbs.parse, "nbs.parse")):
         with pytest.raises(BrasilInterfaceError) as caught:
             call(value)
         assert caught.value.kind == ErrorKind.INVALID_INPUT
         assert caught.value.function == fn
-        assert caught.value.rule == "nbs.R4"
+        assert caught.value.rule == "nbs.R1"
 
 
 def test_parse_returns_the_nine_digit_form_without_checking_the_table() -> None:

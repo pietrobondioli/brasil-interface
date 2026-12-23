@@ -459,7 +459,7 @@
           "name": "mode",
           "type": "enum<permissive,strict>",
           "default": "permissive",
-          "rule": "ie.R8"
+          "rule": "C-OPT-2"
         }
       ],
       "returns": {
@@ -1130,7 +1130,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -1153,7 +1154,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -1176,7 +1178,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "unsupported"
+          "kind": "unsupported",
+          "rule": "ie.R1"
         }
       },
       "rules": [
@@ -1278,7 +1281,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-2"
         }
       },
       "rules": [
@@ -1304,7 +1308,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-1"
         }
       },
       "rules": [
@@ -1328,7 +1333,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -1349,7 +1355,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "unsupported"
+          "kind": "unsupported",
+          "rule": "ie.R1"
         }
       },
       "rules": [
@@ -1373,7 +1380,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -1510,7 +1518,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ie.R2"
         }
       },
       "rules": [
@@ -1533,7 +1542,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ie.R2"
         }
       },
       "rules": [
@@ -1556,7 +1566,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ie.R2"
         }
       },
       "rules": [
@@ -1579,7 +1590,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ie.R2"
         }
       },
       "rules": [
@@ -1602,7 +1614,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ie.R2"
         }
       },
       "rules": [
@@ -1625,7 +1638,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -1648,7 +1662,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "unsupported"
+          "kind": "unsupported",
+          "rule": "ie.R1"
         }
       },
       "rules": [
@@ -1672,7 +1687,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -1693,7 +1709,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "unsupported"
+          "kind": "unsupported",
+          "rule": "ie.R1"
         }
       },
       "rules": [
@@ -1808,7 +1825,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "ie.R2"
         }
       },
       "rules": [
@@ -1831,7 +1849,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -1854,7 +1873,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "unsupported"
+          "kind": "unsupported",
+          "rule": "ie.R1"
         }
       },
       "rules": [
@@ -1897,7 +1917,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -1918,7 +1939,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "unsupported"
+          "kind": "unsupported",
+          "rule": "ie.R1"
         }
       },
       "rules": [
@@ -2060,7 +2082,8 @@
       "args": [],
       "expect": {
         "error": {
-          "kind": "unsupported"
+          "kind": "unsupported",
+          "rule": "ie.R1"
         }
       },
       "rules": [
@@ -2083,7 +2106,8 @@
       "args": [],
       "expect": {
         "error": {
-          "kind": "unsupported"
+          "kind": "unsupported",
+          "rule": "ie.R1"
         }
       },
       "rules": [
@@ -2107,7 +2131,8 @@
       "args": [],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -2130,7 +2155,8 @@
       "args": [],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -2153,7 +2179,8 @@
       "args": [],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -2176,7 +2203,8 @@
       "args": [],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-2"
         }
       },
       "rules": [
@@ -2200,7 +2228,8 @@
       "args": [],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-1"
         }
       },
       "rules": [
@@ -2224,7 +2253,8 @@
       "args": [],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-1"
         }
       },
       "rules": [
@@ -2247,7 +2277,8 @@
       "args": [],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -2291,7 +2322,8 @@
       "args": [],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -2314,7 +2346,8 @@
       "args": [],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -2326,6 +2359,51 @@
       },
       "options": {
         "uf": "S P"
+      }
+    },
+    {
+      "id": "ie.isValid.0036",
+      "fn": "ie.isValid",
+      "args": [
+        "110042490114",
+        5
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
+        }
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "ie.isValid.0037",
+      "fn": "ie.isValid",
+      "args": [
+        "110042490114",
+        "SP"
+      ],
+      "options": {
+        "mode": null
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "ie.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-2"
       }
     }
   ]

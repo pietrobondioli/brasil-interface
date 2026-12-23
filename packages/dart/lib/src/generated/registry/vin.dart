@@ -16,7 +16,7 @@ final Map<String, Entry> vinEntries = {
       throw badArgument(
         'vin.isValid',
         'mode',
-        'vin.R5',
+        'C-OPT-2',
         'mode is not permissive or strict',
       );
     }

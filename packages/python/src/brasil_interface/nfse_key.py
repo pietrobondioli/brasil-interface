@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Final
 
 from brasil_interface._digits import key_check_digit
-from brasil_interface._normalise import MAX_CODE_POINTS, Shape, canonical, trim
+from brasil_interface._normalise import Shape, Steps, canonical, canonical_or_raise
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
 __all__ = [
@@ -38,20 +38,14 @@ _SHAPE: Final = Shape(
     pattern=re.compile(r"[0-9]{9}[A-Z0-9]{12}[0-9]{19}[A-Z0-9]{9}[0-9]"),
     rule="nfseKey.R4",
     upper=True,
+    steps=Steps(
+        symbol="nfseKey.R2",
+        alphabet="nfseKey.R1",
+        length="nfseKey.R1",
+        chars=re.compile(r"[A-Z0-9]"),
+        size=50,
+    ),
 )
-_SIZE: Final = 50
-
-
-def _rule(value: object) -> str:
-    """Return the rule a bad value breaks: R1 for the length, R2 for a symbol, else R4."""
-    if not isinstance(value, str) or len(value) > MAX_CODE_POINTS:
-        return "nfseKey.R1"
-    bare = "".join(c for c in trim(value) if c not in _SHAPE.separators)
-    if not all(c.isalnum() for c in bare):
-        return "nfseKey.R2"
-    if not all(c.isascii() for c in bare):
-        return "nfseKey.R4"
-    return "nfseKey.R4" if len(bare) == _SIZE else "nfseKey.R1"
 
 
 def _federal_id_ok(s: str) -> bool:
@@ -69,10 +63,7 @@ def _check_ok(s: str) -> bool:
 
 def _canonical(fn: str, value: object) -> str:
     """Return the canonical key, or raise invalid_input naming the rule broken (R1 to R5)."""
-    s = canonical(value, _SHAPE)
-    if s is None:
-        msg = f"{fn}: value has the wrong shape"
-        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg, rule=_rule(value))
+    s = canonical_or_raise(fn, value, _SHAPE)
     if not _federal_id_ok(s):
         msg = f"{fn}: the federal identifier has the wrong shape"
         raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg, rule="nfseKey.R5")

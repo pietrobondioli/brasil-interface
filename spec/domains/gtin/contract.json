@@ -542,7 +542,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_check_digit"
+          "kind": "invalid_check_digit",
+          "rule": "gtin.R3"
         }
       },
       "rules": [
@@ -629,7 +630,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "gtin.R1"
         }
       },
       "rules": [
@@ -671,7 +673,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "gtin.R1"
         }
       },
       "rules": [

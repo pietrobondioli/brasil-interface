@@ -13,12 +13,14 @@ Response, exactly one key besides nothing else:
 | Key | When |
 |---|---|
 | `{"returns": <json>}` | The function returned. Records use the spec's lowerCamel field names; "no result" is `null`; Go `(T, false)` and Rust `None` become `null` |
-| `{"error": {"kind": "invalid_input", "function": "cpf.format", "message": "...", "rule": null, "field": null}}` | The library raised **its own** error type (C-ERR-4). All five are read from the public fields of the error object, never made up by the adapter. `rule` and `field` are `null` when the error does not say; an `invalid_argument` always names its `field`. A `rate_limited` error also has `retryAfter`, in seconds, when the reply gave one |
+| `{"error": {"kind": "invalid_input", "function": "cpf.format", "message": "...", "rule": null, "field": null}}` | The library raised **its own** error type (C-ERR-4). All five are read from the public fields of the error object, never made up by the adapter. The runner compares `kind`, `function` and `rule` with the case (DEC-338), never `message`. `field` is `null` when the error does not say; an `invalid_argument` always names its `field`. A `rate_limited` error also has `retryAfter`, in seconds, when the reply gave one |
 | `{"crash": "<text>"}` | Anything else escaped: another exception type, a panic, an unknown `fn`. Always a failure (C-ERR-6) |
 
 Rules for the adapter (the only per-language code besides the library):
 
 - Map `fn` to the native call through the generated registry. Convert JSON args and options with the canonical types (`string`, `bool`, `enum<...>` to the language's enum).
+- Check the options before reading the value (C-SIG-12). A null option value, or `"options": null`, means not given (C-OPT-2).
+- Split the input at the newline only: U+2028 can be part of a value. A whole number written `2.0` or `1e20` gives an answer, never a crash (DEC-336).
 - Never catch broad exceptions into `error`. Only the library error type becomes `error`; everything else is `crash`.
 - An option value the type system cannot represent (an unknown enum string in a typed-enum language) cannot be sent. Such cases carry the tag `bad-option-value`; a language lists it in `na_tags` (below) instead of faking it.
 - Numbers as identifier args (tag `dynamic-only`, C-NORM-1) are sent only to dynamic languages.

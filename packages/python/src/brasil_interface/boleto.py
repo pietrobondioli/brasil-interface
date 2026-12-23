@@ -8,7 +8,7 @@ from typing import Final
 
 from brasil_interface._digits import DIGITS, char_value, mask, mod11, random_chars, weighted_sum
 from brasil_interface._isodate import FIRST, LAST, day_of, iso_date, parse_day
-from brasil_interface._normalise import Shape, canonical, canonical_or_raise
+from brasil_interface._normalise import Shape, Steps, canonical, canonical_or_raise
 from brasil_interface._options import check_bool
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
@@ -38,21 +38,18 @@ class BoletoInfo:
     company_id: str | None
 
 
-@dataclass(frozen=True, slots=True)
-class _Reading:
-    """A value of the right shape, as its 44-digit barcode, and whether its check digits match."""
-
-    barcode: str
-    digits_ok: bool
-
-
-# boleto.R1, R3, R8: a barcode or a bank line, or an arrecadacao barcode or line (first digit 8).
 _SHAPE: Final = Shape(
     separators=".- ",
-    pattern=re.compile(r"8[0-9][6-9][0-9]{41}(?:[0-9]{4})?|[0-79][0-9]{43}(?:[0-9]{3})?"),
+    pattern=re.compile(r"[0-9]{44}(?:[0-9]{3,4})?"),
     rule="boleto.R1",
+    steps=Steps(
+        symbol="boleto.R2",
+        alphabet="boleto.R2",
+        length="boleto.R1",
+        chars=re.compile(r"[0-9]"),
+    ),
 )
-_BARCODE: Final = Shape(separators=".- ", pattern=re.compile(r"[0-9]{44}"), rule="boleto.R15")
+_BARCODE: Final = 44
 _BANK_LINE: Final = 47
 _SLIP_LINE: Final = 48
 # The three fields of a bank line that end in a check digit, as (start, end) (boleto.R6).
@@ -101,6 +98,14 @@ def _parts_ok(parts: Sequence[str], check: Callable[[str], int]) -> bool:
     return all(check(p[:-1]) == char_value(p[-1]) for p in parts)
 
 
+def _kind_rule(s: str) -> str | None:
+    """Return the rule the first digits break for the length, or None (boleto.R3, R8)."""
+    slip = s.startswith("8")
+    if len(s) == (_BANK_LINE if slip else _SLIP_LINE):
+        return "boleto.R3"
+    return "boleto.R8" if slip and s[2] not in "6789" else None
+
+
 def _barcode_of(s: str) -> str:
     """Return the 44 digits of the barcode behind a line, or the barcode itself (boleto.R6, R10)."""
     if len(s) == _SLIP_LINE:
@@ -110,11 +115,8 @@ def _barcode_of(s: str) -> str:
     return s
 
 
-def _read(value: object) -> _Reading | None:
-    """Return the reading of a value, or None if it is not a barcode or line of the right shape."""
-    s = canonical(value, _SHAPE)
-    if s is None:
-        return None
+def _wrong_digit_rule(s: str) -> str | None:
+    """Return the rule of the first check digit that is wrong, or None (boleto.R4, R5, R9, R10)."""
     barcode = _barcode_of(s)
     bank = not s.startswith("8")
     dv_at = 4 if bank else 3
@@ -122,10 +124,23 @@ def _read(value: object) -> _Reading | None:
     dv = char_value(barcode[dv_at])
     if bank:
         fields = [s[a:b] for a, b in _BANK_FIELDS] if len(s) == _BANK_LINE else []
-        return _Reading(barcode, _bank_dac(rest) == dv and _parts_ok(fields, _mod10))
+        if _bank_dac(rest) != dv:
+            return "boleto.R4"
+        return None if _parts_ok(fields, _mod10) else "boleto.R5"
     blocks = [s[at : at + 12] for at in _SLIP_BLOCKS] if len(s) == _SLIP_LINE else []
     check = _mod10 if s[2] in "67" else _mod11
-    return _Reading(barcode, check(rest) == dv and _parts_ok(blocks, check))
+    if check(rest) != dv:
+        return "boleto.R9"
+    return None if _parts_ok(blocks, check) else "boleto.R10"
+
+
+def _barcode_or_raise(fn: str, value: object) -> str:
+    """Return the 44 digits of a barcode, or raise invalid_input (boleto.R1, R2, R15)."""
+    s = canonical_or_raise(fn, value, _SHAPE)
+    if len(s) != _BARCODE:
+        msg = f"{fn}: value is a payment line, not a barcode"
+        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg, rule="boleto.R15")
+    return s
 
 
 def _amount_of(cents: str) -> str:
@@ -149,7 +164,7 @@ def _window_start(as_of: str | None) -> int:
         return _RESTART
     day = parse_day(as_of)
     if day is None:
-        raise _fail(ErrorKind.INVALID_ARGUMENT, "boleto.R23", "asOf is not an ISO date", "asOf")
+        raise _fail(ErrorKind.INVALID_ARGUMENT, "C-OPT-2", "asOf is not an ISO date", "asOf")
     return day - _CYCLE // 2 + 1
 
 
@@ -190,29 +205,26 @@ def _slip_info(barcode: str) -> BoletoInfo:
 
 def is_valid(value: str) -> bool:
     """Return whether the value is a barcode or line whose check digits match (boleto.R15)."""
-    reading = _read(value)
-    return reading is not None and reading.digits_ok
+    s = canonical(value, _SHAPE)
+    return s is not None and _kind_rule(s) is None and _wrong_digit_rule(s) is None
 
 
 def parse(value: str) -> str:
     """Return the 44-digit barcode. No check digit is checked (boleto.R15)."""
-    return canonical_or_raise("boleto.parse", value, _BARCODE)
+    return _barcode_or_raise("boleto.parse", value)
 
 
 def get_info(value: str, *, as_of: str | None = None) -> BoletoInfo:
     """Return the fields of a valid barcode or payment line, due dates read around `as_of`."""
     start = _window_start(as_of)
-    reading = _read(value)
-    if reading is None:
-        raise _fail(
-            ErrorKind.INVALID_INPUT,
-            "boleto.R14",
-            "value is not a barcode or a payment line",
-            None,
-        )
-    if not reading.digits_ok:
-        raise _fail(ErrorKind.INVALID_CHECK_DIGIT, "boleto.R14", "check digits do not match", None)
-    barcode = reading.barcode
+    s = canonical_or_raise("boleto.getInfo", value, _SHAPE)
+    rule = _kind_rule(s)
+    if rule is not None:
+        raise _fail(ErrorKind.INVALID_INPUT, rule, "value is not a barcode or a payment line", None)
+    rule = _wrong_digit_rule(s)
+    if rule is not None:
+        raise _fail(ErrorKind.INVALID_CHECK_DIGIT, rule, "check digits do not match", None)
+    barcode = _barcode_of(s)
     if barcode.startswith("8"):
         return _slip_info(barcode)
     bank_code = barcode[:3]
@@ -252,10 +264,11 @@ def format(value: str) -> str:
     Raises `invalid_input` for a line or a value of the wrong shape, and for an arrecadacao
     identifier outside 6 to 9 (boleto.R8).
     """
-    s = canonical_or_raise("boleto.format", value, _BARCODE)
-    if s.startswith("8") and s[2] not in "6789":
+    s = _barcode_or_raise("boleto.format", value)
+    rule = _kind_rule(s)
+    if rule is not None:
         msg = "boleto.format: the identifier of an arrecadacao barcode is not 6 to 9"
-        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, "boleto.format", msg, rule="boleto.R8")
+        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, "boleto.format", msg, rule=rule)
     return _ld_of(s)
 
 

@@ -11,8 +11,10 @@ from tools.contract import interp
 
 
 def options_of(req: dict[str, Any]) -> dict[str, Any]:
-    """Return the options of a request, or raise invalid_argument when they are not an object (C-OPT-1)."""
-    options = req.get("options", {})
+    """Return the options of a request: none for a null (C-OPT-2), invalid_argument for another non-object (C-OPT-1)."""
+    options = req.get("options")
+    if options is None:
+        return {}
     if not isinstance(options, dict):
         raise interp.Error(kind="invalid_argument")
     return cast("dict[str, Any]", options)

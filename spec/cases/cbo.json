@@ -317,7 +317,7 @@
    "expect": {
     "error": {
      "kind": "invalid_input",
-     "rule": "cbo.R1"
+     "rule": "cbo.R2"
     }
    },
    "rules": [
@@ -337,7 +337,7 @@
    "expect": {
     "error": {
      "kind": "invalid_input",
-     "rule": "cbo.R1"
+     "rule": "cbo.R2"
     }
    },
    "rules": [
@@ -1548,7 +1548,7 @@
    "expect": {
     "error": {
      "kind": "invalid_input",
-     "rule": "cbo.R1"
+     "rule": "cbo.R2"
     }
    },
    "rules": [
@@ -1568,7 +1568,7 @@
    "expect": {
     "error": {
      "kind": "invalid_input",
-     "rule": "cbo.R1"
+     "rule": "cbo.R2"
     }
    },
    "rules": [
@@ -1807,6 +1807,106 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "cbo.parse.0034",
+   "fn": "cbo.parse",
+   "args": [
+    "010ा05"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cbo.R2"
+    }
+   },
+   "rules": [
+    "cbo.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cbo.parse.0035",
+   "fn": "cbo.parse",
+   "args": [
+    "010²05"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cbo.R2"
+    }
+   },
+   "rules": [
+    "cbo.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cbo.parse.0036",
+   "fn": "cbo.parse",
+   "args": [
+    "010🙂05"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cbo.R2"
+    }
+   },
+   "rules": [
+    "cbo.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cbo.parse.0037",
+   "fn": "cbo.parse",
+   "args": [
+    "010A05"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cbo.R1"
+    }
+   },
+   "rules": [
+    "cbo.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  },
+  {
+   "id": "cbo.parse.0038",
+   "fn": "cbo.parse",
+   "args": [
+    "010105                                                                                                                                                                                                                                                                 "
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cbo.R1"
+    }
+   },
+   "rules": [
+    "cbo.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
    }
   }
  ]

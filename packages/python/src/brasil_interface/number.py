@@ -5,7 +5,8 @@ import re
 from typing import Final, Literal
 
 from brasil_interface._normalise import bounded
-from brasil_interface.errors import BrasilInterfaceError, ErrorKind, bad_argument
+from brasil_interface._options import check_choice
+from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
 __all__ = ["convert_to_words"]
 
@@ -156,12 +157,8 @@ def convert_to_words(
     The options are checked before the value.
     """
     fn = "number.convertToWords"
-    if gender not in _GENDERS:
-        msg = 'gender must be "masculine" or "feminine"'
-        raise bad_argument(fn, "gender", "C-OPT-2", msg)
-    if fourteen not in _FOURTEEN_CHOICES:
-        msg = 'fourteen must be "quatorze" or "catorze"'
-        raise bad_argument(fn, "fourteen", "C-OPT-2", msg)
+    gender = check_choice(fn, "gender", gender, _GENDERS)
+    fourteen = check_choice(fn, "fourteen", fourteen, _FOURTEEN_CHOICES)
     digits = _digits(value).lstrip("0") or "0"
     if len(digits) > _MAX_DIGITS:
         msg = f"{fn}: value is ten to the twelfth or more"

@@ -37,7 +37,7 @@ final Map<String, Entry> licensePlateEntries = {
       throw badArgument(
         'licensePlate.generate',
         'plateFormat',
-        'licensePlate.R13',
+        'C-OPT-2',
         'plateFormat is not mercosul or legacy',
       );
     }

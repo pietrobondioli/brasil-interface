@@ -11,7 +11,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cpf.R1"
     }
    },
    "rules": [
@@ -102,7 +103,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cpf.R1"
     }
    },
    "rules": [
@@ -121,7 +123,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cpf.R2"
     }
    },
    "rules": [
@@ -163,7 +166,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-OPT-1"
     }
    },
    "rules": [
@@ -175,6 +179,123 @@
    },
    "tags": [
     "unknown-option"
+   ]
+  },
+  {
+   "id": "cpf.format.0102",
+   "fn": "cpf.format",
+   "args": [
+    "52998224725"
+   ],
+   "options": null,
+   "expect": {
+    "returns": "529.982.247-25"
+   },
+   "rules": [
+    "cpf.R7"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-2"
+   }
+  },
+  {
+   "id": "cpf.format.0103",
+   "fn": "cpf.format",
+   "args": [
+    "52998224725"
+   ],
+   "options": {
+    "obfuscate": null
+   },
+   "expect": {
+    "returns": "529.982.247-25"
+   },
+   "rules": [
+    "cpf.R8"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-2"
+   }
+  },
+  {
+   "id": "cpf.format.0104",
+   "fn": "cpf.format",
+   "args": [
+    "52998224725"
+   ],
+   "options": {
+    "obfusc": null
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-OPT-1"
+    }
+   },
+   "rules": [
+    "cpf.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-1"
+   },
+   "tags": [
+    "unknown-option"
+   ]
+  },
+  {
+   "id": "cpf.format.0105",
+   "fn": "cpf.format",
+   "args": [
+    null
+   ],
+   "options": {
+    "obfusc": true
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-OPT-1"
+    }
+   },
+   "rules": [
+    "cpf.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-12"
+   },
+   "tags": [
+    "unknown-option"
+   ]
+  },
+  {
+   "id": "cpf.format.0106",
+   "fn": "cpf.format",
+   "args": [
+    null
+   ],
+   "options": {
+    "obfuscate": "yes"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-OPT-2"
+    }
+   },
+   "rules": [
+    "cpf.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-12"
+   },
+   "tags": [
+    "dynamic-only",
+    "bad-option-value"
    ]
   },
   {
@@ -281,7 +402,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_check_digit"
+     "kind": "invalid_check_digit",
+     "rule": "cpf.R4"
     }
    },
    "rules": [
@@ -300,7 +422,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cpf.R5"
     }
    },
    "rules": [
@@ -319,7 +442,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cpf.R1"
     }
    },
    "rules": [
@@ -1202,7 +1326,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cpf.R1"
     }
    },
    "rules": [
@@ -1221,7 +1346,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cpf.R1"
     }
    },
    "rules": [
@@ -1243,7 +1369,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cpf.R1"
     }
    },
    "rules": [
@@ -1299,7 +1426,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cpf.R1"
     }
    },
    "rules": [
@@ -1318,7 +1446,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cpf.R1"
     }
    },
    "rules": [
@@ -1340,7 +1469,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-OPT-1"
     }
    },
    "rules": [
@@ -1353,6 +1483,186 @@
    "tags": [
     "unknown-option"
    ]
+  },
+  {
+   "id": "cpf.parse.0102",
+   "fn": "cpf.parse",
+   "args": [
+    "529.982é247-25"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cpf.R2"
+    }
+   },
+   "rules": [
+    "cpf.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cpf.parse.0103",
+   "fn": "cpf.parse",
+   "args": [
+    "529.982ा247-25"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cpf.R2"
+    }
+   },
+   "rules": [
+    "cpf.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cpf.parse.0104",
+   "fn": "cpf.parse",
+   "args": [
+    "529.982²247-25"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cpf.R2"
+    }
+   },
+   "rules": [
+    "cpf.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cpf.parse.0105",
+   "fn": "cpf.parse",
+   "args": [
+    "529.982½247-25"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cpf.R2"
+    }
+   },
+   "rules": [
+    "cpf.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cpf.parse.0106",
+   "fn": "cpf.parse",
+   "args": [
+    "529.982Ⅻ247-25"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cpf.R2"
+    }
+   },
+   "rules": [
+    "cpf.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cpf.parse.0107",
+   "fn": "cpf.parse",
+   "args": [
+    "529.982🙂247-25"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cpf.R2"
+    }
+   },
+   "rules": [
+    "cpf.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cpf.parse.0108",
+   "fn": "cpf.parse",
+   "args": [
+    "529.982﻿247-25"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cpf.R2"
+    }
+   },
+   "rules": [
+    "cpf.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cpf.parse.0109",
+   "fn": "cpf.parse",
+   "args": [
+    "529.982A247-25"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cpf.R1"
+    }
+   },
+   "rules": [
+    "cpf.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  },
+  {
+   "id": "cpf.parse.0110",
+   "fn": "cpf.parse",
+   "args": [
+    "529.982.247-25                                                                                                                                                                                                                                                                 "
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cpf.R1"
+    }
+   },
+   "rules": [
+    "cpf.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
   }
  ]
 }

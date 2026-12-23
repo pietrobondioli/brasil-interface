@@ -762,7 +762,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "unsupported"
+          "kind": "unsupported",
+          "rule": "state.R11"
         }
       },
       "rules": [
@@ -781,7 +782,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "state.R5"
         }
       },
       "rules": [
@@ -1133,7 +1135,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "state.R6"
         }
       },
       "rules": [
@@ -1376,7 +1379,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "state.R5"
         }
       },
       "rules": [

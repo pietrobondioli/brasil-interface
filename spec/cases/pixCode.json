@@ -272,7 +272,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R2"
     }
    },
    "rules": [
@@ -299,7 +300,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R24"
     }
    },
    "rules": [
@@ -326,7 +328,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R24"
     }
    },
    "rules": [
@@ -352,7 +355,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R25"
     }
    },
    "rules": [
@@ -378,7 +382,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R20"
     }
    },
    "rules": [
@@ -404,7 +409,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R20"
     }
    },
    "rules": [
@@ -431,7 +437,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R20"
     }
    },
    "rules": [
@@ -457,7 +464,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R21"
     }
    },
    "rules": [
@@ -483,7 +491,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R22"
     }
    },
    "rules": [
@@ -509,7 +518,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R22"
     }
    },
    "rules": [
@@ -535,7 +545,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R22"
     }
    },
    "rules": [
@@ -561,7 +572,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R22"
     }
    },
    "rules": [
@@ -587,7 +599,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R33"
     }
    },
    "rules": [
@@ -613,7 +626,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R33"
     }
    },
    "rules": [
@@ -640,7 +654,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R33"
     }
    },
    "rules": [
@@ -666,7 +681,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R15"
     }
    },
    "rules": [
@@ -692,7 +708,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R16"
     }
    },
    "rules": [
@@ -718,7 +735,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R34"
     }
    },
    "rules": [
@@ -746,7 +764,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-OPT-1"
     }
    },
    "rules": [
@@ -768,7 +787,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R34"
     }
    },
    "rules": [
@@ -790,7 +810,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R34"
     }
    },
    "rules": [
@@ -812,7 +833,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "pixCode.R34"
     }
    },
    "rules": [
@@ -821,6 +843,29 @@
    "source": {
     "kind": "convention",
     "rule": "C-ERR-3"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "pixCode.build.0033",
+   "fn": "pixCode.build",
+   "args": [
+    null
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "pixCode.R34"
+    }
+   },
+   "rules": [
+    "pixCode.R34"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-4"
    },
    "tags": [
     "dynamic-only"
@@ -1001,7 +1046,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_check_digit"
+     "kind": "invalid_check_digit",
+     "rule": "pixCode.R9"
     }
    },
    "rules": [
@@ -1021,7 +1067,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "pixCode.R3"
     }
    },
    "rules": [
@@ -1040,7 +1087,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "pixCode.R7"
     }
    },
    "rules": [
@@ -1059,7 +1107,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_check_digit"
+     "kind": "invalid_check_digit",
+     "rule": "pixCode.R9"
     }
    },
    "rules": [
@@ -1078,7 +1127,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "pixCode.R3"
     }
    },
    "rules": [
@@ -1097,7 +1147,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "pixCode.R11"
     }
    },
    "rules": [
@@ -1116,7 +1167,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "pixCode.R11"
     }
    },
    "rules": [
@@ -1135,7 +1187,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "pixCode.R1"
     }
    },
    "rules": [
@@ -1157,7 +1210,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "pixCode.R10"
     }
    },
    "rules": [
@@ -1176,7 +1230,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "pixCode.R2"
     }
    },
    "rules": [
@@ -1270,7 +1325,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "pixCode.R5"
     }
    },
    "rules": [
@@ -1357,6 +1413,466 @@
    "source": {
     "kind": "derived",
     "rule": "pixCode.R31"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0024",
+   "fn": "pixCode.getInfo",
+   "args": [
+    ""
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R7"
+    }
+   },
+   "rules": [
+    "pixCode.R7"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0025",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "0002012602005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63044B31"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R4"
+    }
+   },
+   "rules": [
+    "pixCode.R4"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0026",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA620205630466E2"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R4"
+    }
+   },
+   "rules": [
+    "pixCode.R4"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0027",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020226580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304BAA3"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R6"
+    }
+   },
+   "rules": [
+    "pixCode.R6"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0028",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62050101x63047773"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R7"
+    }
+   },
+   "rules": [
+    "pixCode.R7"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0029",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D8001x"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R8"
+    }
+   },
+   "rules": [
+    "pixCode.R8"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0030",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304ZZZZ"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R9"
+    }
+   },
+   "rules": [
+    "pixCode.R9"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0031",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000027050101x5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***630427F1"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R11"
+    }
+   },
+   "rules": [
+    "pixCode.R11"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0032",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000027580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304DFB0"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R12"
+    }
+   },
+   "rules": [
+    "pixCode.R12"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0033",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126180014br.gov.bcb.pix5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304A335"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R13"
+    }
+   },
+   "rules": [
+    "pixCode.R13"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0034",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126220014br.gov.bcb.pix01005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63042234"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R14"
+    }
+   },
+   "rules": [
+    "pixCode.R14"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0035",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126620014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000002005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63040410"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R15"
+    }
+   },
+   "rules": [
+    "pixCode.R15"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0036",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126220014br.gov.bcb.pix25005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***630409DA"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R17"
+    }
+   },
+   "rules": [
+    "pixCode.R17"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0037",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA6204050063049410"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R18"
+    }
+   },
+   "rules": [
+    "pixCode.R18"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0038",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62300526aaaaaaaaaaaaaaaaaaaaaaaaaa6304FA6A"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R18"
+    }
+   },
+   "rules": [
+    "pixCode.R18"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0039",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530398654041,005802BR5913Fulano de Tal6008BRASILIA62070503***6304B7EF"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R21"
+    }
+   },
+   "rules": [
+    "pixCode.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0040",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000520400005303986540501.005802BR5913Fulano de Tal6008BRASILIA62070503***630491DD"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R22"
+    }
+   },
+   "rules": [
+    "pixCode.R22"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0041",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052020053039865802BR5913Fulano de Tal6008BRASILIA62070503***63040DDD"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R23"
+    }
+   },
+   "rules": [
+    "pixCode.R23"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0042",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053038405802BR5913Fulano de Tal6008BRASILIA62070503***63040C88"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R23"
+    }
+   },
+   "rules": [
+    "pixCode.R23"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0043",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802PT5913Fulano de Tal6008BRASILIA62070503***6304AABC"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R23"
+    }
+   },
+   "rules": [
+    "pixCode.R23"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0044",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR59006008BRASILIA62070503***63049383"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R24"
+    }
+   },
+   "rules": [
+    "pixCode.R24"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0045",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6016XXXXXXXXXXXXXXXX62070503***6304EA18"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R25"
+    }
+   },
+   "rules": [
+    "pixCode.R25"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
+   }
+  },
+  {
+   "id": "pixCode.getInfo.0046",
+   "fn": "pixCode.getInfo",
+   "args": [
+    "00020126980014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400000136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304F6CB"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pixCode.R35"
+    }
+   },
+   "rules": [
+    "pixCode.R35"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-3"
    }
   },
   {

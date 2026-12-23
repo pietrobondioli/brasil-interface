@@ -50,15 +50,15 @@ Um registro é `{code, title}`: o código canônico de nove dígitos e o título
 | `nbs.R1` | Um código NBS 2.0 tem nove dígitos. O primeiro é `1`, o dígito de serviço. Depois vêm o capítulo (2 dígitos), a posição (2), a subposição de primeiro nível (1), a subposição de segundo nível (1), o item (1) e o subitem (1). Impresso `N.NNNN.NN.NN` | todas | `nbs-anexo-i-2.0`, p. 5 (itens a a f) | official | read |
 | `nbs.R2` | Um código é válido quando é um dos 915 códigos finais que as duas cópias do Anexo I dão com o mesmo código e o mesmo título. Os 7 códigos em disputa (ponto em aberto 1) são inválidos. Linhas de cabeçalho, como `1.0101.2`, não são códigos (DEC-126, DEC-127) | isValid, get | `nbs-anexo-i-2.0`, `rfb-scs-2000-2018-anexo-i`, linhas de código | official | read |
 | `nbs.R3` | `get` devolve o código de nove dígitos e o título impresso na sua linha. Título que passa de uma linha, ou de uma página, é unido; hífen impresso no fim da linha fica (DEC-232) | get | `nbs-anexo-i-2.0`, linhas de código | convention | n/a |
-| `nbs.R4` | `format` devolve a máscara de R1. `parse` devolve os nove dígitos. Valor que não tem nove dígitos depois da normalização, ou cujo primeiro dígito não é `1`, é entrada inválida | format, parse | R1, C-SIG-2 | convention | n/a |
+| `nbs.R4` | `format` devolve a máscara de R1. `parse` devolve os nove dígitos. Valor que não tem nove dígitos depois da normalização, ou cujo primeiro dígito não é `1`, é entrada inválida pela R1 | format, parse | R1, C-SIG-2 | convention | n/a |
 
 ## Casos de borda
 
 - `"1.0101.11.00"`: válido. `get` devolve `Serviços de construção de edificações residenciais de um e dois pavimentos`.
 - `"101011100"`: válido. Não precisa de pontos.
 - `"1.0101.2"`: `isValid` é `false`. Linha de cabeçalho, não é código (R2).
-- `"2.0101.11.00"`: `parse` lança `invalid_input` (o primeiro dígito deve ser 1, R4). `isValid` é `false`.
-- `"1.0101.11"` (oito dígitos): `parse` lança `invalid_input` (R4).
+- `"2.0101.11.00"`: `parse` lança `invalid_input` (o primeiro dígito deve ser 1, R1). `isValid` é `false`.
+- `"1.0101.11"` (oito dígitos): `parse` lança `invalid_input` (R1).
 - `"1.0101.99.00"`: `isValid` é `false`. Não é linha do Anexo I.
 - `"1.0402.11.10"`: `isValid` é `false` (R2). Código em disputa: a Receita o imprime, o MDIC não (ponto em aberto 1). `format` ainda devolve `1.0402.11.10`, porque é a forma sintática (R1).
 - Letras ou dígitos de largura total: inválidos.
@@ -70,7 +70,7 @@ Um registro é `{code, title}`: o código canônico de nove dígitos e o título
 | `1.0101.11.00` | get | título `Serviços de construção de edificações residenciais de um e dois pavimentos` | R2, R3 | official | `nbs-anexo-i-2.0`, linha de código |
 | `101011100` | format | `1.0101.11.00` | R1, R4 | derived | forma canônica para máscara |
 | `1.0101.2` | isValid | false | R2 | derived | linha de cabeçalho |
-| `2.0101.11.00` | parse | `invalid_input` | R4 | derived | primeiro dígito não é 1 |
+| `2.0101.11.00` | parse | `invalid_input` | R1 | derived | primeiro dígito não é 1 |
 | `1.0101.99.00` | isValid | false | R2 | derived | não é linha do Anexo I |
 | `1.0402.11.10` | isValid | false | R2 | derived | código em disputa entre as duas cópias (ponto em aberto 1) |
 

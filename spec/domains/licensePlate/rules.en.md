@@ -54,7 +54,7 @@ Positions by format:
 |---|---|---|---|---|---|
 | `licensePlate.R1` | After normalisation the value has 7 ASCII characters, upper-case letters and digits, no separator | all | C-NORM-5, C-NORM-6 | convention | - |
 | `licensePlate.R2` | Separators are `-` and space, at any position and any number of times. Any other character makes the value invalid | all | C-NORM-3; `res-contran-969-2022` Art. 2 §3 (spelling `AAA-1111`) | convention | - |
-| `licensePlate.R3` | ASCII letters `a`-`z` are upper-cased before any other check, after separators are removed. Other letters are invalid. `format` returns upper case | all | C-NORM-5, DEC-13 | convention | - |
+| `licensePlate.R3` | ASCII letters `a`-`z` are upper-cased before any other check, after separators are removed. A letter outside ASCII is a symbol, invalid by R2. `format` returns upper case | all | C-NORM-5, DEC-13 | convention | - |
 | `licensePlate.R4` | Mercosul format `LLLNLNN`: positions 1-3 letters `A`-`Z`; position 4 digit; position 5 letter `A`-`Z`; positions 6-7 digits | isValid, format, getFormat, convertToMercosul, generate, parse | `dr-a10` A10 | consensus | read |
 | `licensePlate.R5` | Old format `LLLNNNN`: positions 1-3 letters `A`-`Z`; positions 4-7 digits | isValid, format, getFormat, convertToMercosul, generate, parse | `res-contran-969-2022` Art. 2 §3; `res-contran-231-2007` Art. 1 (origin, revoked by art. 64 VI of 969) | official | read |
 | `licensePlate.R6` | `isValid` is true if the value, after R1 to R3, matches R4 or R5. An old-format plate stays valid | isValid, parse | `res-contran-969-2022` Art. 2 §3 and art. 57 | official | read |

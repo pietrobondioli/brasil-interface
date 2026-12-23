@@ -8,8 +8,7 @@ from typing import Final
 from brasil_interface._data_cest_cest import CEST_CEST, CestCestRow
 from brasil_interface._data_cest_segments import CEST_SEGMENTS
 from brasil_interface._digits import mask
-from brasil_interface._normalise import MAX_CODE_POINTS, Shape, canonical, trim
-from brasil_interface.errors import BrasilInterfaceError, ErrorKind
+from brasil_interface._normalise import Shape, Steps, canonical, canonical_or_raise
 
 __all__ = ["CestInfo", "CestItem", "format", "get", "is_valid", "parse"]
 
@@ -34,29 +33,22 @@ class CestInfo:
 
 
 # C-NORM-3: the dot and the space are removed. Seven ASCII digits remain (R1, R2, R3).
-_SHAPE: Final = Shape(separators=". ", pattern=re.compile(r"[0-9]{7}"), rule="cest.R1")
+_SHAPE: Final = Shape(
+    separators=". ",
+    pattern=re.compile(r"[0-9]{7}"),
+    rule="cest.R1",
+    steps=Steps(
+        symbol="cest.R3",
+        alphabet="cest.R1",
+        length="cest.R1",
+        chars=re.compile(r"[0-9]"),
+    ),
+)
 _SEGMENTS: Final = dict(CEST_SEGMENTS)
 # The rows of each code, built once: the table is already in annex and item order (cest_data.py).
 _ROWS: Final[dict[str, list[CestCestRow]]] = {}
 for _row in CEST_CEST:
     _ROWS.setdefault(_row.cest.replace(".", ""), []).append(_row)
-
-
-def _rule(value: object) -> str:
-    """Return the rule a bad value breaks: R3 for a symbol, else R1 for the length or a letter."""
-    if not isinstance(value, str) or len(value) > MAX_CODE_POINTS:
-        return "cest.R1"
-    bare = "".join(c for c in trim(value) if c not in _SHAPE.separators)
-    return "cest.R1" if all(c.isalnum() for c in bare) else "cest.R3"
-
-
-def _canonical(fn: str, value: object) -> str:
-    """Return the 7-digit form, or raise invalid_input naming the rule the value breaks."""
-    s = canonical(value, _SHAPE)
-    if s is None:
-        msg = f"{fn}: value has the wrong shape"
-        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg, rule=_rule(value))
-    return s
 
 
 def is_valid(value: str) -> bool:
@@ -78,9 +70,9 @@ def get(value: str) -> CestInfo | None:
 
 def format(value: str) -> str:
     """Return the 7 digits as `SS.III.SS` (R7). Segments and items are not checked (C-SIG-2)."""
-    return mask("dd.ddd.dd", _canonical("cest.format", value))
+    return mask("dd.ddd.dd", canonical_or_raise("cest.format", value, _SHAPE))
 
 
 def parse(value: str) -> str:
     """Return the 7-digit canonical form (R8). Segments and items are not checked (C-SIG-2)."""
-    return _canonical("cest.parse", value)
+    return canonical_or_raise("cest.parse", value, _SHAPE)

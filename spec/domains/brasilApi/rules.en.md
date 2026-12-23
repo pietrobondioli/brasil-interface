@@ -36,7 +36,7 @@ All functions are network operations (C-NET-1): async in TS and Dart, sync in Py
 
 ## Normalisation
 
-Identifiers go through C-NORM-1 to C-NORM-8 before any request. A value of more than 256 code points, counted before `trim`, raises `invalid_argument` (field of the argument) before any request. This covers `cnpj`, `ddd`, `isbn`, `ncm` and `registroBrAvailability`. Each function then has its own rule (R3, R6, R8, R11, R13, R16, R19).
+Identifiers go through C-NORM-1 to C-NORM-8 before any request. A value of more than 256 code points, counted before `trim`, raises `invalid_argument` (field of the argument) before any request, with the rule of that argument (R3, R6, R11, R13, R16), not R1, which is about the client options. This covers `cnpj`, `ddd`, `isbn`, `ncm` and `registroBrAvailability`. Each function then has its own rule (R3, R6, R8, R11, R13, R16, R19).
 
 ## Rules
 

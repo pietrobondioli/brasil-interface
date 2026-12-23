@@ -2,7 +2,6 @@
 """CNAE: 7 digits, 1,332 subclasses of CNAE-Subclasses 2.3 (R1 to R6)."""
 
 import re
-import string
 from dataclasses import dataclass
 from typing import Final
 
@@ -25,7 +24,8 @@ class CnaeInfo:
 _SEVEN: Final = re.compile(r"[0-9]{7}")
 _PRINTED: Final = re.compile(r"([0-9]{4})-([0-9])/([0-9]{2})")  # the printed form NNNN-N/NN (R3)
 _BY_CODE: Final = {row.code: row for row in CNAE_CNAE}
-_SYMBOLS: Final = frozenset(string.punctuation) - {"-", "/"}
+_SYMBOL: Final = re.compile(r"[^A-Za-z0-9/-]")
+_LETTER: Final = re.compile(r"[A-Za-z]")
 
 
 def _digits(value: object) -> str | None:
@@ -40,13 +40,13 @@ def _digits(value: object) -> str | None:
 
 
 def _rule(value: object) -> str:
-    """Return the rule a wrong value breaks, in the order of R6: symbol, non-digit, then mask."""
+    """Return the rule a wrong value breaks, in the order of R6: symbol, letter, then mask."""
     if not isinstance(value, str) or len(value) > MAX_CODE_POINTS:
         return "cnae.R1"
     s = trim(value).replace(" ", "")
-    if any(c in _SYMBOLS for c in s):
+    if _SYMBOL.search(s):
         return "cnae.R3"
-    if any(c not in "0123456789-/" for c in s):
+    if _LETTER.search(s):
         return "cnae.R1"
     return "cnae.R3" if "-" in s or "/" in s else "cnae.R1"
 
