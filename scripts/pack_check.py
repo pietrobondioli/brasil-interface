@@ -79,6 +79,7 @@ def main(argv: list[str]) -> int:
         return 2
     failed = False
     for arg in argv:
+        files: list[tuple[str, bytes | None]]
         if arg == "-":
             files = [(m[1], None) for line in sys.stdin if (m := TREE.match(line.rstrip()))]
         else:
