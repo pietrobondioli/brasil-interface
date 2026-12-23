@@ -99,6 +99,8 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           # One core base for both Mix projects (apis reads it from core's _build/plts), then each project's own PLT.
+          # Entries are per ref: a PR reads its own and main's, never another PR's, so main must run this step to share a PLT.
+          # The repo's 10 GB cache quota evicts the oldest entries first, so a run much later than the save can miss.
           path: |
             packages/elixir/_build/plts
             packages/elixir/apis/_build/plts
