@@ -26,6 +26,29 @@ function unit(string $name): string
     return '^' . preg_quote(explode('::', $name, 2)[0] . '::', '~');
 }
 
+/**
+ * The conditional total of each source file in a clover report. Every shard loads every file, so a
+ * merged total that differs from a shard's total means the merge added branches that do not match.
+ *
+ * @return array<string, int>
+ */
+function conditionals(string $report): array
+{
+    $xml = simplexml_load_file($report);
+    if ($xml === false) {
+        fwrite(STDERR, "covered: cannot read {$report}\n");
+        exit(1);
+    }
+
+    $totals = [];
+    $files = $xml->xpath('//file');
+    foreach (is_array($files) ? $files : [] as $file) {
+        $totals[(string) $file['name']] = (int) $file->metrics['conditionals'];
+    }
+
+    return $totals;
+}
+
 /** The coverage one shard wrote: a file that returns a CodeCoverage. */
 function load(string $file): CodeCoverage
 {
@@ -40,7 +63,8 @@ function load(string $file): CodeCoverage
 
 $root = dirname(__DIR__);
 $cov = $root . '/build/cov';
-$phpunit = PHP_BINARY . ' ' . escapeshellarg($root . '/vendor/bin/phpunit');
+$phpunit = PHP_BINARY . ' -d auto_prepend_file=' . escapeshellarg($root . '/bin/load-src.php')
+    . ' ' . escapeshellarg($root . '/vendor/bin/phpunit');
 $run = 'cd ' . escapeshellarg($root) . ' && XDEBUG_MODE=coverage ' . $phpunit;
 
 exec($run . ' --list-tests --exclude-group skip-coverage 2>&1', $listed, $code);
@@ -91,10 +115,23 @@ if ($failed) {
     exit(1);
 }
 
+for ($i = 0; $i < SHARDS; $i++) {
+    (new Clover())->process(load("{$cov}/{$i}.cov"), "{$cov}/{$i}.xml");
+}
 $merged = load("{$cov}/0.cov");
 for ($i = 1; $i < SHARDS; $i++) {
     $merged->merge(load("{$cov}/{$i}.cov"));
 }
 (new Clover())->process($merged, $root . '/build/clover.xml');
+
+$total = conditionals($root . '/build/clover.xml');
+for ($i = 0; $i < SHARDS; $i++) {
+    foreach (conditionals("{$cov}/{$i}.xml") as $file => $count) {
+        if (($total[$file] ?? null) !== $count) {
+            fwrite(STDERR, "covered: merged conditionals of {$file} are " . ($total[$file] ?? 'missing') . ", shard {$i} has {$count}\n");
+            exit(1);
+        }
+    }
+}
 
 printf("covered: %d tests in %d shards merged into build/clover.xml\n", count($names), SHARDS);
