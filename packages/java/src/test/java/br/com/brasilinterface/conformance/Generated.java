@@ -32,8 +32,10 @@ final class Generated {
       case "currency" -> GeneratedBrCurrency.dispatch(fn, args, o);
       case "date" -> GeneratedBrDate.dispatch(fn, args, o);
       case "email" -> GeneratedEmail.dispatch(fn, args, o);
+      case "gtin" -> GeneratedGtin.dispatch(fn, args, o);
       case "iban" -> GeneratedIban.dispatch(fn, args, o);
       case "ie" -> GeneratedIe.dispatch(fn, args, o);
+      case "isbn" -> GeneratedIsbn.dispatch(fn, args, o);
       case "legalProcess" -> GeneratedLegalProcess.dispatch(fn, args, o);
       case "licensePlate" -> GeneratedLicensePlate.dispatch(fn, args, o);
       case "municipality" -> GeneratedMunicipality.dispatch(fn, args, o);
@@ -76,8 +78,10 @@ final class Generated {
       case "currency" -> GeneratedBrCurrency.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "date" -> GeneratedBrDate.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "email" -> GeneratedEmail.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "gtin" -> GeneratedGtin.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "iban" -> GeneratedIban.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "ie" -> GeneratedIe.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "isbn" -> GeneratedIsbn.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "legalProcess" -> GeneratedLegalProcess.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "licensePlate" -> GeneratedLicensePlate.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "municipality" -> GeneratedMunicipality.OPTION_KEYS.getOrDefault(fn, Set.of());

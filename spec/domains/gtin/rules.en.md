@@ -1,6 +1,6 @@
 # Global Trade Item Number (`gtin`)
 
-> Catalog (generated, do not edit): family `products` · `gtin.getInfo` (consensus, read, no contract yet), `gtin.isValid` (consensus, read, no contract yet)
+> Catalog (generated, do not edit): family `products` · `gtin.getInfo` (consensus, read), `gtin.isValid` (consensus, read)
 
 > This PT-BR text is the normative one (C-DOC-1). It must carry the same rule ids as `rules.pt-br.md`. This English text is a translation.
 
