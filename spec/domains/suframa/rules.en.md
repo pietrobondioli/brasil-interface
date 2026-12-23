@@ -1,6 +1,6 @@
 # SUFRAMA registration (`suframa`)
 
-> Catalog (generated, do not edit): family `check-digit-documents` · `suframa.format` (consensus, read, no contract yet), `suframa.generate` (consensus, read, no contract yet), `suframa.isValid` (consensus, read, no contract yet), `suframa.parse` (consensus, read, no contract yet)
+> Catalog (generated, do not edit): family `check-digit-documents` · `suframa.format` (consensus, read), `suframa.generate` (consensus, read), `suframa.isValid` (consensus, read), `suframa.parse` (consensus, read)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -56,7 +56,7 @@ Worked example (R5), `200123459`: digits 2 0 0 1 2 3 4 5, weights 9 8 7 6 5 4 3 
 ## Edge cases
 
 - `""` and `"   "`: `isValid` gives `false`; `format` and `parse` raise `invalid_input` (R1, C-SIG-1). Convention.
-- `"12345678"` (8 digits): valid shape. Canonical `012345678`. Its DV is 8, but R5 gives 9: `isValid` is `false`. The 8-digit input form is open point 4.
+- `"12345678"` (8 digits): valid shape. Canonical `012345678`. Its DV is 8, but R5 gives 9: `isValid` is `false`. The 8-digit input form is decided in DEC-291.
 - `"200123459"`: valid (R5). `"200123450"`: DV 0 is not 9: invalid (R5).
 - `"001234560"` (prefix `00`): invalid (R4), even if the DV is right.
 - `"1234567890"` (10 digits) and `"12345678A"`: invalid (R1). No padding beyond 9 (C-NORM-7).
@@ -82,5 +82,5 @@ Worked example (R5), `200123459`: digits 2 0 0 1 2 3 4 5, weights 9 8 7 6 5 4 3 
 
 1. **No Tier 1 act read.** The rules rest on the compilation `dr-a12` (Tier 2, consensus). To move to `official`, the SUFRAMA or Receita text that fixes the field has to be read and archived. Until then the provenance is `consensus` (DEC-60, DEC-147).
 2. **NT 2026.002 not found.** `nfe-nt-2026-002` is `missing` in `spec/evidence/index.json`. The NF-e note that `dr-a12` names for the field and for `Rejeição 1186` was not located. Open: the right note id, if one exists.
-3. **`format` and `parse` are the same.** The sources give no mask, so both return the canonical form. Open: keep both (catalog as is) or drop one.
-4. **8-digit input (R3).** The field is 9 positions, and 8-digit values are stored padded. Open: should `isValid` accept an 8-digit input (R1), or only the 9-digit form? This document accepts it, because the source says so for stored values, not for input.
+3. **Settled (DEC-290): `format` and `parse` are the same.** The sources give no mask, so both return the canonical form. Both are kept, as in the catalog.
+4. **Settled (DEC-291): 8-digit input (R3).** The field is 9 positions, and 8-digit values are padded with `0` on the left. `isValid`, `format` and `parse` accept the 8 digits. The source speaks of stored values, not of input: this is a call, not a Tier 1 reading.

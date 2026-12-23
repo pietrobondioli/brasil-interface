@@ -5,6 +5,7 @@ import 'package:brasil_interface/src/generated/registry/boleto.dart';
 import 'package:brasil_interface/src/generated/registry/caepf.dart';
 import 'package:brasil_interface/src/generated/registry/cei.dart';
 import 'package:brasil_interface/src/generated/registry/cep.dart';
+import 'package:brasil_interface/src/generated/registry/certidao.dart';
 import 'package:brasil_interface/src/generated/registry/cest.dart';
 import 'package:brasil_interface/src/generated/registry/cfop.dart';
 import 'package:brasil_interface/src/generated/registry/cid10.dart';
@@ -35,6 +36,7 @@ import 'package:brasil_interface/src/generated/registry/pix_code.dart';
 import 'package:brasil_interface/src/generated/registry/renavam.dart';
 import 'package:brasil_interface/src/generated/registry/rg.dart';
 import 'package:brasil_interface/src/generated/registry/state.dart';
+import 'package:brasil_interface/src/generated/registry/suframa.dart';
 import 'package:brasil_interface/src/generated/registry/vin.dart';
 import 'package:brasil_interface/src/generated/registry/voter_id.dart';
 
@@ -69,6 +71,7 @@ const Map<String, List<String>> declared = {
   ...caepfDeclared,
   ...ceiDeclared,
   ...cepDeclared,
+  ...certidaoDeclared,
   ...cestDeclared,
   ...cfopDeclared,
   ...cid10Declared,
@@ -99,6 +102,7 @@ const Map<String, List<String>> declared = {
   ...renavamDeclared,
   ...rgDeclared,
   ...stateDeclared,
+  ...suframaDeclared,
   ...vinDeclared,
   ...voterIdDeclared,
 };
@@ -110,6 +114,7 @@ final Map<String, Entry> registry = {
   ...caepfEntries,
   ...ceiEntries,
   ...cepEntries,
+  ...certidaoEntries,
   ...cestEntries,
   ...cfopEntries,
   ...cid10Entries,
@@ -140,6 +145,7 @@ final Map<String, Entry> registry = {
   ...renavamEntries,
   ...rgEntries,
   ...stateEntries,
+  ...suframaEntries,
   ...vinEntries,
   ...voterIdEntries,
 };

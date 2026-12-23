@@ -17,6 +17,7 @@ final class Registry
             ...CaepfRegistry::calls(),
             ...CeiRegistry::calls(),
             ...CepRegistry::calls(),
+            ...CertidaoRegistry::calls(),
             ...CestRegistry::calls(),
             ...CfopRegistry::calls(),
             ...Cid10Registry::calls(),
@@ -47,6 +48,7 @@ final class Registry
             ...RenavamRegistry::calls(),
             ...RgRegistry::calls(),
             ...StateRegistry::calls(),
+            ...SuframaRegistry::calls(),
             ...VinRegistry::calls(),
             ...VoterIdRegistry::calls(),
         ];
@@ -61,6 +63,7 @@ final class Registry
             ...CaepfRegistry::options(),
             ...CeiRegistry::options(),
             ...CepRegistry::options(),
+            ...CertidaoRegistry::options(),
             ...CestRegistry::options(),
             ...CfopRegistry::options(),
             ...Cid10Registry::options(),
@@ -91,6 +94,7 @@ final class Registry
             ...RenavamRegistry::options(),
             ...RgRegistry::options(),
             ...StateRegistry::options(),
+            ...SuframaRegistry::options(),
             ...VinRegistry::options(),
             ...VoterIdRegistry::options(),
         ];

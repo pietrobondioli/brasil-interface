@@ -1,6 +1,6 @@
 # Inscrição SUFRAMA (`suframa`)
 
-> Catálogo (gerado, não editar): família `check-digit-documents` · `suframa.format` (consensus, read, ainda sem contrato), `suframa.generate` (consensus, read, ainda sem contrato), `suframa.isValid` (consensus, read, ainda sem contrato), `suframa.parse` (consensus, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `check-digit-documents` · `suframa.format` (consensus, read), `suframa.generate` (consensus, read), `suframa.isValid` (consensus, read), `suframa.parse` (consensus, read)
 >
 > O texto em PT-BR é normativo (C-DOC-1). Este arquivo deve ter os mesmos ids de regra de `rules.en.md`.
 
@@ -56,7 +56,7 @@ Exemplo trabalhado (R5), `200123459`: dígitos 2 0 0 1 2 3 4 5, pesos 9 8 7 6 5 
 ## Casos de borda
 
 - `""` e `"   "`: `isValid` dá `false`; `format` e `parse` levantam `invalid_input` (R1, C-SIG-1). Convenção.
-- `"12345678"` (8 dígitos): forma válida. Canônica `012345678`. O DV dela é 8, mas R5 dá 9: `isValid` é `false`. A forma de entrada de 8 dígitos é o ponto em aberto 4.
+- `"12345678"` (8 dígitos): forma válida. Canônica `012345678`. O DV dela é 8, mas R5 dá 9: `isValid` é `false`. A forma de entrada de 8 dígitos é decidida em DEC-291.
 - `"200123459"`: válido (R5). `"200123450"`: DV 0 não é 9: inválido (R5).
 - `"001234560"` (prefixo `00`): inválido (R4), mesmo com o DV certo.
 - `"1234567890"` (10 dígitos) e `"12345678A"`: inválidos (R1). Sem preenchimento além de 9 (C-NORM-7).
@@ -82,5 +82,5 @@ Exemplo trabalhado (R5), `200123459`: dígitos 2 0 0 1 2 3 4 5, pesos 9 8 7 6 5 
 
 1. **Nenhum ato Tier 1 lido.** As regras se apoiam na compilação `dr-a12` (Tier 2, consenso). Para passar a `official`, é preciso ler e arquivar o texto da SUFRAMA ou da Receita que fixa o campo. Até lá a proveniência é `consensus` (DEC-60, DEC-147).
 2. **NT 2026.002 não achada.** `nfe-nt-2026-002` está `missing` em `spec/evidence/index.json`. A nota da NF-e que o `dr-a12` cita para o campo e para a `Rejeição 1186` não foi localizada. Em aberto: o id correto da nota, se existir.
-3. **`format` e `parse` são iguais.** As fontes não dão máscara, então as duas devolvem a forma canônica. Em aberto: manter as duas (como está no catálogo) ou tirar uma.
-4. **Entrada de 8 dígitos (R3).** O campo tem 9 posições, e valores de 8 são guardados com preenchimento. Em aberto: `isValid` deve aceitar entrada de 8 dígitos (R1), ou só a forma de 9? Este documento aceita, porque a fonte diz isso para dados guardados, não para entrada.
+3. **Resolvido (DEC-290): `format` e `parse` são iguais.** As fontes não dão máscara, então as duas devolvem a forma canônica. Mantidas as duas, como no catálogo.
+4. **Resolvido (DEC-291): entrada de 8 dígitos (R3).** O campo tem 9 posições, e valores de 8 são preenchidos com `0` à esquerda. `isValid`, `format` e `parse` aceitam os 8 dígitos. A fonte fala de dados guardados, não de entrada: é uma escolha, não uma leitura de Tier 1.

@@ -90,6 +90,16 @@ def test_normalise_separators_and_upper_case() -> None:
     assert interp.normalise(n, "a.b1") == "AB1"
 
 
+def test_normalise_separators_only_where_the_mask_prints_them() -> None:
+    """DEC-292: the mask's separators go only in the mask's places; a value of another shape keeps them and fails."""
+    n: Obj = {"alphabet": "digits", "length": [4], "separators": [], "separatorsAt": "mask", "mask": "dd.dd"}
+    assert interp.normalise(n, "12.34") == "1234"
+    assert interp.normalise(n, "1234") == "1234"
+    for bad in ["1.234", "12.3.", "12345"]:
+        with pytest.raises(interp.Error, match="invalid_input"):
+            interp.normalise(n, bad)
+
+
 def test_normalise_rejects_bad_length_and_characters() -> None:
     """Wrong length or a character outside the alphabet is invalid_input."""
     n: Obj = {"alphabet": "digits", "length": [2], "separators": ""}

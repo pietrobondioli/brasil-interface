@@ -1,0 +1,12 @@
+module BrasilInterface
+  module Suframa
+    private def self.nine: (String digits) -> String
+    private def nine: (String digits) -> String
+    private def self.check_digit: (String body) -> String
+    private def check_digit: (String body) -> String
+    private def self.broken_rule: (value value) -> String
+    private def broken_rule: (value value) -> String
+    SHAPE: Normalise::Shape
+    W: Array[Integer]
+  end
+end

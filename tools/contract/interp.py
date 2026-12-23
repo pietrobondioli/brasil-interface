@@ -81,12 +81,21 @@ def trim(s: str) -> str:
     return s[a:b]
 
 
+def strip_separators(n: Obj, s: str) -> str:
+    """Remove the separators anywhere (C-NORM-3), or with `separatorsAt: "mask"` only when `s` is the mask (DEC-292)."""
+    if n.get("separatorsAt") == "mask":
+        mask = n["mask"]
+        if len(s) != len(mask) or any(m != "d" and c != m for c, m in zip(s, mask, strict=True)):
+            return s
+        return "".join(c for c, m in zip(s, mask, strict=True) if m == "d")
+    return "".join(c for c in s if c not in n["separators"])
+
+
 def normalise(n: Obj, value: object) -> str:
     """C-NORM-1..8 for one domain. Returns the canonical form, or raises Error(invalid_input)."""
     if not isinstance(value, str) or len(value) > CAP:
         raise Error(kind="invalid_input")
-    s = trim(value)
-    s = "".join(c for c in s if c not in n["separators"])
+    s = strip_separators(n, trim(value))
     if n.get("case") == "upper":
         s = "".join(chr(ord(c) - 32) if "a" <= c <= "z" else c for c in s)
     alpha = alphabet(n["alphabet"])

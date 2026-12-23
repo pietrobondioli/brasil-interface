@@ -231,13 +231,23 @@ def evaluate(d: dict[str, Any], s: str, mode: str, chosen: dict[str, str], *, di
     raise ValueError(d["type"])
 
 
+def strip_separators(norm: dict[str, Any], s: str) -> str:
+    """Remove the separators anywhere (C-NORM-3), or with separatorsAt "mask" only when s is the mask (DEC-292, DEC-297)."""
+    if norm.get("separatorsAt") == "mask":
+        mask = norm["mask"]
+        if len(s) != len(mask) or any(m != "d" and c != m for c, m in zip(s, mask, strict=True)):
+            return s
+        return "".join(c for c, m in zip(s, mask, strict=True) if m == "d")
+    for sep in norm["separators"]:
+        s = s.replace(sep, "")
+    return s
+
+
 def canonical(norm: dict[str, Any], value: object) -> str | None:
     """Return the canonical string of a value under the normalisation, or None when its shape is wrong."""
     if not isinstance(value, str) or len(value) > CAP:  # C-NORM-1, C-NORM-8
         return None
-    s = value.strip(WHITE)
-    for sep in norm["separators"]:
-        s = s.replace(sep, "")
+    s = strip_separators(norm, value.strip(WHITE))
     if norm.get("case") == "upper":  # C-NORM-5: ASCII a-z only
         s = "".join(chr(ord(c) - CASE_OFFSET) if "a" <= c <= "z" else c for c in s)
     pad = norm.get("padding")

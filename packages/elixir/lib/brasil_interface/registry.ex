@@ -14,6 +14,7 @@ defmodule BrasilInterface.Registry do
     "caepf" => "Caepf",
     "cei" => "Cei",
     "cep" => "Cep",
+    "certidao" => "Certidao",
     "cest" => "Cest",
     "cfop" => "Cfop",
     "cid10" => "Cid10",
@@ -44,6 +45,7 @@ defmodule BrasilInterface.Registry do
     "renavam" => "Renavam",
     "rg" => "Rg",
     "state" => "State",
+    "suframa" => "Suframa",
     "vin" => "Vin",
     "voterId" => "VoterId"
   }

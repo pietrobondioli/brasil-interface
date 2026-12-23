@@ -17,6 +17,7 @@ pub mod boleto;
 pub mod caepf;
 pub mod cei;
 pub mod cep;
+pub mod certidao;
 pub mod cest;
 pub mod cfop;
 pub mod cid10;
@@ -47,6 +48,7 @@ pub mod pix_code;
 pub mod renavam;
 pub mod rg;
 pub mod state;
+pub mod suframa;
 pub mod vin;
 pub mod voter_id;
 

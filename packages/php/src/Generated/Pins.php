@@ -18,6 +18,7 @@ final class Pins
             ...CaepfPins::check(),
             ...CeiPins::check(),
             ...CepPins::check(),
+            ...CertidaoPins::check(),
             ...CestPins::check(),
             ...CfopPins::check(),
             ...Cid10Pins::check(),
@@ -48,6 +49,7 @@ final class Pins
             ...RenavamPins::check(),
             ...RgPins::check(),
             ...StatePins::check(),
+            ...SuframaPins::check(),
             ...VinPins::check(),
             ...VoterIdPins::check(),
         ];
