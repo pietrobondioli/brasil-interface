@@ -329,9 +329,11 @@ fn the_default_host_is_the_public_one() -> TestResult {
 fn calls_without_options() {
     // Without the proxy these would reach the live services.
     assert!(std::env::var_os("ALL_PROXY").is_some());
-    let calls: [fn() -> Option<ApiError>; 22] = [
+    let calls: [fn() -> Option<ApiError>; 24] = [
         || bcb_sgs::get_series(433, "2024-01-01", "2024-01-01").err(),
         || bcb_sgs::selic("2024-01-01", "2024-01-01").err(),
+        || bcb_sgs::ipca("2024-01-01", "2024-01-01").err(),
+        || bcb_sgs::cdi("2024-01-01", "2024-01-01").err(),
         || bcb_ptax::get_rate("USD", "2024-03-15").err(),
         || bcb_focus::get_expectations("IPCA").err(),
         || ibge::list_regions().err(),
@@ -358,7 +360,7 @@ fn calls_without_options() {
         .into_iter()
         .map(|call| call.join().ok().flatten().map(|error| error.kind))
         .collect();
-    assert_eq!(kinds, [Some(ApiErrorKind::Network); 22]);
+    assert_eq!(kinds, [Some(ApiErrorKind::Network); 24]);
 }
 
 #[test]

@@ -18,4 +18,10 @@ final class PinsBcbSgs {
   static final BiFunction<String, String, List<BcbSgs.SeriesPoint>> BCB_SGS_SELIC = BcbSgs::selic;
   static final Function3<String, String, ClientOptions, List<BcbSgs.SeriesPoint>>
       BCB_SGS_SELIC_WITH_OPTIONS = BcbSgs::selic;
+  static final BiFunction<String, String, List<BcbSgs.SeriesPoint>> BCB_SGS_IPCA = BcbSgs::ipca;
+  static final Function3<String, String, ClientOptions, List<BcbSgs.SeriesPoint>>
+      BCB_SGS_IPCA_WITH_OPTIONS = BcbSgs::ipca;
+  static final BiFunction<String, String, List<BcbSgs.SeriesPoint>> BCB_SGS_CDI = BcbSgs::cdi;
+  static final Function3<String, String, ClientOptions, List<BcbSgs.SeriesPoint>>
+      BCB_SGS_CDI_WITH_OPTIONS = BcbSgs::cdi;
 }

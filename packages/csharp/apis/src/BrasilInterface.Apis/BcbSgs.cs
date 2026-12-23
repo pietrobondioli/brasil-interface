@@ -8,7 +8,7 @@ namespace BrasilInterface.Apis;
 /// <summary>One point of a series: its ISO date, and its value as the API wrote it.</summary>
 public sealed record SeriesPoint(string Date, string Value);
 
-/// <summary>The BCB SGS time series (bcbSgs.R1 to R7, R11).</summary>
+/// <summary>The BCB SGS time series (bcbSgs.R1 to R7, R11 to R13).</summary>
 public static class BcbSgs
 {
     private const string DefaultRoot = "https://api.bcb.gov.br";
@@ -60,6 +60,58 @@ public static class BcbSgs
         HttpClient http,
         CancellationToken cancellationToken = default) =>
         SeriesAsync("bcbSgs.selic", SelicCode, startDate, endDate, options, http, cancellationToken);
+
+    /// <summary>The monthly IPCA change (% a month) from startDate to endDate, both included, in date order, with the default options (R12).</summary>
+    public static Task<IReadOnlyList<SeriesPoint>> IpcaAsync(string? startDate, string? endDate) =>
+        IpcaAsync(startDate, endDate, null);
+
+    /// <summary>The monthly IPCA change (% a month) from startDate to endDate, both included, in date order.</summary>
+    public static Task<IReadOnlyList<SeriesPoint>> IpcaAsync(string? startDate, string? endDate, ClientOptions? options) =>
+        IpcaAsync(startDate, endDate, options, Http.Shared);
+
+    /// <summary>The monthly IPCA change (% a month) from startDate to endDate, with the default options, until the token is cancelled.</summary>
+    public static Task<IReadOnlyList<SeriesPoint>> IpcaAsync(
+        string? startDate, string? endDate, CancellationToken cancellationToken = default) =>
+        IpcaAsync(startDate, endDate, null, cancellationToken);
+
+    /// <summary>The monthly IPCA change (% a month) from startDate to endDate, until the token is cancelled.</summary>
+    public static Task<IReadOnlyList<SeriesPoint>> IpcaAsync(
+        string? startDate, string? endDate, ClientOptions? options, CancellationToken cancellationToken = default) =>
+        IpcaAsync(startDate, endDate, options, Http.Shared, cancellationToken);
+
+    internal static Task<IReadOnlyList<SeriesPoint>> IpcaAsync(
+        string? startDate,
+        string? endDate,
+        ClientOptions? options,
+        HttpClient http,
+        CancellationToken cancellationToken = default) =>
+        SeriesAsync("bcbSgs.ipca", 433, startDate, endDate, options, http, cancellationToken);
+
+    /// <summary>The daily CDI rate (% a.d.) from startDate to endDate, both included, in date order, with the default options (R13).</summary>
+    public static Task<IReadOnlyList<SeriesPoint>> CdiAsync(string? startDate, string? endDate) =>
+        CdiAsync(startDate, endDate, null);
+
+    /// <summary>The daily CDI rate (% a.d.) from startDate to endDate, both included, in date order.</summary>
+    public static Task<IReadOnlyList<SeriesPoint>> CdiAsync(string? startDate, string? endDate, ClientOptions? options) =>
+        CdiAsync(startDate, endDate, options, Http.Shared);
+
+    /// <summary>The daily CDI rate (% a.d.) from startDate to endDate, with the default options, until the token is cancelled.</summary>
+    public static Task<IReadOnlyList<SeriesPoint>> CdiAsync(
+        string? startDate, string? endDate, CancellationToken cancellationToken = default) =>
+        CdiAsync(startDate, endDate, null, cancellationToken);
+
+    /// <summary>The daily CDI rate (% a.d.) from startDate to endDate, until the token is cancelled.</summary>
+    public static Task<IReadOnlyList<SeriesPoint>> CdiAsync(
+        string? startDate, string? endDate, ClientOptions? options, CancellationToken cancellationToken = default) =>
+        CdiAsync(startDate, endDate, options, Http.Shared, cancellationToken);
+
+    internal static Task<IReadOnlyList<SeriesPoint>> CdiAsync(
+        string? startDate,
+        string? endDate,
+        ClientOptions? options,
+        HttpClient http,
+        CancellationToken cancellationToken = default) =>
+        SeriesAsync("bcbSgs.cdi", 12, startDate, endDate, options, http, cancellationToken);
 
     internal static Task<IReadOnlyList<SeriesPoint>> GetSeriesAsync(
         long code,

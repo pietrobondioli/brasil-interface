@@ -1,4 +1,4 @@
-//! Banco Central time series, SGS (`bcbSgs.R1`-`bcbSgs.R10`).
+//! Banco Central time series, SGS (`bcbSgs.R1`-`bcbSgs.R13`).
 
 use serde::Deserialize;
 use serde_json::Value;
@@ -9,6 +9,8 @@ use crate::{ApiError, ApiErrorKind, ClientOptions, calendar};
 
 const FUNCTION: &str = "bcbSgs.getSeries";
 const SELIC_FUNCTION: &str = "bcbSgs.selic";
+const IPCA_FUNCTION: &str = "bcbSgs.ipca";
+const CDI_FUNCTION: &str = "bcbSgs.cdi";
 const SELIC_CODE: i64 = 11;
 const BASE_URL: &str = "https://api.bcb.gov.br";
 const ISO: &str = "yyyy-mm-dd";
@@ -141,6 +143,50 @@ pub fn selic_with(
     options: ClientOptions,
 ) -> Result<Vec<SeriesPoint>, ApiError> {
     series(SELIC_FUNCTION, SELIC_CODE, start_date, end_date, options)
+}
+
+/// The monthly IPCA change, in percent a month: series 433 (`bcbSgs.ipca`), in date order.
+///
+/// # Errors
+///
+/// As [`get_series`], with `bcbSgs.ipca` as the function of each error.
+pub fn ipca(start_date: &str, end_date: &str) -> Result<Vec<SeriesPoint>, ApiError> {
+    ipca_with(start_date, end_date, ClientOptions::default())
+}
+
+/// [`ipca`] with options.
+///
+/// # Errors
+///
+/// As [`ipca`], and `InvalidArgument` for a timeout of 0.
+pub fn ipca_with(
+    start_date: &str,
+    end_date: &str,
+    options: ClientOptions,
+) -> Result<Vec<SeriesPoint>, ApiError> {
+    series(IPCA_FUNCTION, 433, start_date, end_date, options)
+}
+
+/// The CDI daily rate, in percent a day: series 12 (`bcbSgs.cdi`), in date order.
+///
+/// # Errors
+///
+/// As [`get_series`], with `bcbSgs.cdi` as the function of each error.
+pub fn cdi(start_date: &str, end_date: &str) -> Result<Vec<SeriesPoint>, ApiError> {
+    cdi_with(start_date, end_date, ClientOptions::default())
+}
+
+/// [`cdi`] with options.
+///
+/// # Errors
+///
+/// As [`cdi`], and `InvalidArgument` for a timeout of 0.
+pub fn cdi_with(
+    start_date: &str,
+    end_date: &str,
+    options: ClientOptions,
+) -> Result<Vec<SeriesPoint>, ApiError> {
+    series(CDI_FUNCTION, 12, start_date, end_date, options)
 }
 
 /// The body of [`get_series`] and [`selic`]: `function` is the spec id the errors carry.

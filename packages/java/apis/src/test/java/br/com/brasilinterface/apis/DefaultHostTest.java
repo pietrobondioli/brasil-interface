@@ -272,6 +272,16 @@ class DefaultHostTest {
         "https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados?formato=json"
             + "&dataInicial=02/01/2024&dataFinal=02/01/2024",
         () -> BcbSgs.selic("2024-01-02", "2024-01-02"));
+    assertDefaultHost(
+        "[]",
+        "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json"
+            + "&dataInicial=02/01/2024&dataFinal=02/01/2024",
+        () -> BcbSgs.ipca("2024-01-02", "2024-01-02"));
+    assertDefaultHost(
+        "[]",
+        "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json"
+            + "&dataInicial=02/01/2024&dataFinal=02/01/2024",
+        () -> BcbSgs.cdi("2024-01-02", "2024-01-02"));
   }
 
   @Test

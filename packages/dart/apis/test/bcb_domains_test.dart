@@ -453,4 +453,90 @@ void main() {
       );
     });
   });
+
+  group('IPCA and CDI', () {
+    test('ipca reads series 433 and keeps the value text', () async {
+      final server = await _serve(
+        body:
+            '[{"data":"01/01/2024","valor":"0.42"},'
+            '{"data":"01/02/2024","valor":"0.83"}]',
+      );
+      final points = await bcb_sgs.ipca(
+        '2024-01-01',
+        '2024-02-29',
+        baseUrl: server.url.toString(),
+      );
+      expect(points.map((p) => (p.date, p.value)), [
+        ('2024-01-01', '0.42'),
+        ('2024-02-01', '0.83'),
+      ]);
+      const target =
+          '/dados/serie/bcdata.sgs.433/dados?formato=json'
+          '&dataInicial=01/01/2024&dataFinal=29/02/2024';
+      expect(server.targets, [target]);
+    });
+
+    test('cdi reads series 12 and keeps the value text', () async {
+      final server = await _serve(
+        body: '[{"data":"02/01/2024","valor":"0.043739"}]',
+      );
+      final points = await bcb_sgs.cdi(
+        '2024-01-02',
+        '2024-01-02',
+        baseUrl: server.url.toString(),
+      );
+      expect(points.single.date, '2024-01-02');
+      expect(points.single.value, '0.043739');
+      const target =
+          '/dados/serie/bcdata.sgs.12/dados?formato=json'
+          '&dataInicial=02/01/2024&dataFinal=02/01/2024';
+      expect(server.targets, [target]);
+    });
+
+    test('their errors name bcbSgs.ipca and bcbSgs.cdi', () async {
+      final server = await _serve(body: '[]');
+      final ipcaOrder = await _failure(
+        bcb_sgs.ipca(
+          '2024-01-05',
+          '2024-01-02',
+          baseUrl: server.url.toString(),
+        ),
+      );
+      expect(ipcaOrder.function, 'bcbSgs.ipca');
+      expect(ipcaOrder.kind, ErrorKind.invalidArgument);
+
+      final cdiDay = await _failure(
+        bcb_sgs.cdi('2024-02-30', '2024-03-31', baseUrl: server.url.toString()),
+      );
+      expect(cdiDay.function, 'bcbSgs.cdi');
+      expect(cdiDay.kind, ErrorKind.invalidInput);
+      expect(server.targets, isEmpty);
+    });
+
+    test('the default host is api.bcb.gov.br', () async {
+      final stub = _Refusing();
+      await _failure(
+        HttpOverrides.runZoned(
+          () => bcb_sgs.ipca('2024-01-02', '2024-01-02'),
+          createHttpClient: (_) => stub,
+        ),
+      );
+      expect(
+        stub.urls.first.toString(),
+        startsWith('https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados'),
+      );
+
+      final cdiStub = _Refusing();
+      await _failure(
+        HttpOverrides.runZoned(
+          () => bcb_sgs.cdi('2024-01-02', '2024-01-02'),
+          createHttpClient: (_) => cdiStub,
+        ),
+      );
+      expect(
+        cdiStub.urls.first.toString(),
+        startsWith('https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados'),
+      );
+    });
+  });
 }

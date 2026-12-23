@@ -13,6 +13,10 @@ internal delegate Task<IReadOnlyList<SeriesPoint>> PinBcbSgsGetSeries(long code,
 internal delegate Task<IReadOnlyList<SeriesPoint>> PinBcbSgsGetSeriesWithOptions(long code, string? startDate, string? endDate, ClientOptions? options);
 internal delegate Task<IReadOnlyList<SeriesPoint>> PinBcbSgsSelic(string? startDate, string? endDate);
 internal delegate Task<IReadOnlyList<SeriesPoint>> PinBcbSgsSelicWithOptions(string? startDate, string? endDate, ClientOptions? options);
+internal delegate Task<IReadOnlyList<SeriesPoint>> PinBcbSgsIpca(string? startDate, string? endDate);
+internal delegate Task<IReadOnlyList<SeriesPoint>> PinBcbSgsIpcaWithOptions(string? startDate, string? endDate, ClientOptions? options);
+internal delegate Task<IReadOnlyList<SeriesPoint>> PinBcbSgsCdi(string? startDate, string? endDate);
+internal delegate Task<IReadOnlyList<SeriesPoint>> PinBcbSgsCdiWithOptions(string? startDate, string? endDate, ClientOptions? options);
 
 internal static partial class Pins
 {
@@ -20,4 +24,8 @@ internal static partial class Pins
     internal static readonly PinBcbSgsGetSeriesWithOptions BcbSgsGetSeriesWithOptions = BcbSgs.GetSeriesAsync;
     internal static readonly PinBcbSgsSelic BcbSgsSelic = BcbSgs.SelicAsync;
     internal static readonly PinBcbSgsSelicWithOptions BcbSgsSelicWithOptions = BcbSgs.SelicAsync;
+    internal static readonly PinBcbSgsIpca BcbSgsIpca = BcbSgs.IpcaAsync;
+    internal static readonly PinBcbSgsIpcaWithOptions BcbSgsIpcaWithOptions = BcbSgs.IpcaAsync;
+    internal static readonly PinBcbSgsCdi BcbSgsCdi = BcbSgs.CdiAsync;
+    internal static readonly PinBcbSgsCdiWithOptions BcbSgsCdiWithOptions = BcbSgs.CdiAsync;
 }

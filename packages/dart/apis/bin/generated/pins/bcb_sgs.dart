@@ -18,3 +18,19 @@ typedef PinBcbSgsSelic = Future<List<bcb_sgs.SeriesPoint>> Function(
   String? userAgent,
 });
 const PinBcbSgsSelic pinBcbSgsSelic = bcb_sgs.selic;
+typedef PinBcbSgsIpca = Future<List<bcb_sgs.SeriesPoint>> Function(
+  String startDate,
+  String endDate, {
+  String? baseUrl,
+  Duration timeout,
+  String? userAgent,
+});
+const PinBcbSgsIpca pinBcbSgsIpca = bcb_sgs.ipca;
+typedef PinBcbSgsCdi = Future<List<bcb_sgs.SeriesPoint>> Function(
+  String startDate,
+  String endDate, {
+  String? baseUrl,
+  Duration timeout,
+  String? userAgent,
+});
+const PinBcbSgsCdi pinBcbSgsCdi = bcb_sgs.cdi;

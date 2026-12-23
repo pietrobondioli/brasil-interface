@@ -88,6 +88,8 @@ public class DefaultHostTests
     {
         using var script = new Script(
             Script.Reply(200, "[]"),
+            Script.Reply(200, "[]"),
+            Script.Reply(200, "[]"),
             Script.Reply(200, "{\"value\":[]}"),
             Script.Reply(200, "{\"value\":[]}"));
         HttpClient original = Http.Shared;
@@ -95,6 +97,8 @@ public class DefaultHostTests
         try
         {
             Assert.Empty(await BcbSgs.SelicAsync("2024-01-02", "2024-01-02").ConfigureAwait(true));
+            Assert.Empty(await BcbSgs.IpcaAsync("2024-01-02", "2024-01-02").ConfigureAwait(true));
+            Assert.Empty(await BcbSgs.CdiAsync("2024-01-02", "2024-01-02").ConfigureAwait(true));
             Assert.Null(await BcbPtax.GetRateAsync("USD", "2024-03-15").ConfigureAwait(true));
             Assert.Empty(await BcbFocus.GetExpectationsAsync("IPCA").ConfigureAwait(true));
         }
@@ -106,6 +110,8 @@ public class DefaultHostTests
         string[] expected =
         [
             "https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados?formato=json&dataInicial=02/01/2024&dataFinal=02/01/2024",
+            "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=02/01/2024&dataFinal=02/01/2024",
+            "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=02/01/2024&dataFinal=02/01/2024",
             "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json",
             "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?$filter=Indicador%20eq%20%27IPCA%27&$orderby=Data%20desc,DataReferencia%20desc&$format=json",
         ];
@@ -115,7 +121,7 @@ public class DefaultHostTests
     [Fact]
     public async Task EachBcbSelicPtaxAndFocusFunctionStopsWithCancellationWhenItsTokenIsCancelled()
     {
-        using var script = new Script(Enumerable.Range(0, 8).Select(_ => Script.Hang()).ToArray());
+        using var script = new Script(Enumerable.Range(0, 10).Select(_ => Script.Hang()).ToArray());
         using var cancelled = new CancellationTokenSource();
         await cancelled.CancelAsync().ConfigureAwait(true);
         CancellationToken token = cancelled.Token;
@@ -127,6 +133,10 @@ public class DefaultHostTests
             [
                 () => BcbSgs.SelicAsync("2024-01-02", "2024-01-02", token),
                 () => BcbSgs.SelicAsync("2024-01-02", "2024-01-02", null, token),
+                () => BcbSgs.IpcaAsync("2024-01-02", "2024-01-02", token),
+                () => BcbSgs.IpcaAsync("2024-01-02", "2024-01-02", null, token),
+                () => BcbSgs.CdiAsync("2024-01-02", "2024-01-02", token),
+                () => BcbSgs.CdiAsync("2024-01-02", "2024-01-02", null, token),
                 () => BcbPtax.GetRateAsync("USD", "2024-03-15", token),
                 () => BcbPtax.GetRateAsync("USD", "2024-03-15", null, token),
                 () => BcbFocus.GetExpectationsAsync("IPCA", token),

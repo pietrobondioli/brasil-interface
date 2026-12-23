@@ -59,6 +59,34 @@ public final class BcbSgs {
     return series(SELIC_FN, SELIC_CODE, startDate, endDate, options);
   }
 
+  /**
+   * The monthly IPCA change (% a month) from {@code startDate} to {@code endDate}, both included,
+   * in date order: series 433 (bcbSgs.R12).
+   */
+  public static List<SeriesPoint> ipca(@Nullable String startDate, @Nullable String endDate) {
+    return ipca(startDate, endDate, ClientOptions.builder().build());
+  }
+
+  /** As {@link #ipca(String, String)}, with the client options. */
+  public static List<SeriesPoint> ipca(
+      @Nullable String startDate, @Nullable String endDate, ClientOptions options) {
+    return series("bcbSgs.ipca", 433, startDate, endDate, options);
+  }
+
+  /**
+   * The daily CDI rate (% a.d.) from {@code startDate} to {@code endDate}, both included, in date
+   * order: series 12 (bcbSgs.R13).
+   */
+  public static List<SeriesPoint> cdi(@Nullable String startDate, @Nullable String endDate) {
+    return cdi(startDate, endDate, ClientOptions.builder().build());
+  }
+
+  /** As {@link #cdi(String, String)}, with the client options. */
+  public static List<SeriesPoint> cdi(
+      @Nullable String startDate, @Nullable String endDate, ClientOptions options) {
+    return series("bcbSgs.cdi", 12, startDate, endDate, options);
+  }
+
   /** The points of a series; {@code fn} is the spec id the errors name (getSeries or selic). */
   private static List<SeriesPoint> series(
       String fn,

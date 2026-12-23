@@ -57,7 +57,75 @@ pub const COMMANDS: &[CommandSpec] = &[
         cli_op: "selic",
         params: &[("startDate", Kind::Text), ("endDate", Kind::Text)],
         summary: "The daily Selic rate (% a.d.) between two dates, in ascending date order.",
-        help: "The daily Selic rate (% a.d.) between two dates, in ascending date order.\n\nProvenance: consensus, sources: Taxa de juros - Selic, dataset 11 (Portal de Dados Abertos).",
+        help: "The daily Selic rate (% a.d.) between two dates, in ascending date order.\n\nProvenance: consensus, sources: Taxa de juros - Selic, dataset 11 (Portal de Dados Abertos); Taxa de juros - Selic, SGS 11 (web service SGS).",
+        mcp_tool: "api_call",
+        options: &[
+            OptionSpec {
+                cli: "base-url",
+                json: "baseUrl",
+                kind: Kind::Text,
+                choices: &[],
+                default: "https://api.bcb.gov.br",
+            },
+            OptionSpec {
+                cli: "timeout",
+                json: "timeout",
+                kind: Kind::Int,
+                choices: &[],
+                default: "10",
+            },
+            OptionSpec {
+                cli: "user-agent",
+                json: "userAgent",
+                kind: Kind::Text,
+                choices: &[],
+                default: "brasil-interface/<version>",
+            },
+        ],
+    },
+    CommandSpec {
+        id: "bcbSgs.ipca",
+        domain: "bcbSgs",
+        op: "ipca",
+        cli_domain: "bcb-sgs",
+        cli_op: "ipca",
+        params: &[("startDate", Kind::Text), ("endDate", Kind::Text)],
+        summary: "The monthly IPCA change (SGS 433, % in the month) between two dates, in ascending date order.",
+        help: "The monthly IPCA change (SGS 433, % in the month) between two dates, in ascending date order.\n\nProvenance: consensus, sources: Índice nacional de preços ao consumidor-amplo (IPCA), SGS 433 (web service SGS).",
+        mcp_tool: "api_call",
+        options: &[
+            OptionSpec {
+                cli: "base-url",
+                json: "baseUrl",
+                kind: Kind::Text,
+                choices: &[],
+                default: "https://api.bcb.gov.br",
+            },
+            OptionSpec {
+                cli: "timeout",
+                json: "timeout",
+                kind: Kind::Int,
+                choices: &[],
+                default: "10",
+            },
+            OptionSpec {
+                cli: "user-agent",
+                json: "userAgent",
+                kind: Kind::Text,
+                choices: &[],
+                default: "brasil-interface/<version>",
+            },
+        ],
+    },
+    CommandSpec {
+        id: "bcbSgs.cdi",
+        domain: "bcbSgs",
+        op: "cdi",
+        cli_domain: "bcb-sgs",
+        cli_op: "cdi",
+        params: &[("startDate", Kind::Text), ("endDate", Kind::Text)],
+        summary: "The daily CDI rate (SGS 12, % a.d.) between two dates, in ascending date order.",
+        help: "The daily CDI rate (SGS 12, % a.d.) between two dates, in ascending date order.\n\nProvenance: consensus, sources: Taxa de juros - CDI, SGS 12 (web service SGS).",
         mcp_tool: "api_call",
         options: &[
             OptionSpec {
@@ -95,8 +163,22 @@ pub const MCP_MEMBERS: &[McpMember] = &[
     },
     McpMember {
         tool: "api_call",
-        line: "- bcbSgs.selic(startDate, endDate): The daily Selic rate (% a.d.) between two dates, in ascending date order. Provenance: consensus, sources: Taxa de juros - Selic, dataset 11 (Portal de Dados Abertos).",
+        line: "- bcbSgs.selic(startDate, endDate): The daily Selic rate (% a.d.) between two dates, in ascending date order. Provenance: consensus, sources: Taxa de juros - Selic, dataset 11 (Portal de Dados Abertos); Taxa de juros - Selic, SGS 11 (web service SGS).",
         input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"bcbSgs\"},\"op\":{\"type\":\"string\",\"const\":\"selic\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"},{\"type\":\"string\"}],\"items\":false,\"minItems\":2,\"maxItems\":2},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"date\":{\"type\":\"string\"},\"value\":{\"type\":\"string\"}},\"required\":[\"date\",\"value\"],\"additionalProperties\":false}}",
+        object: false,
+    },
+    McpMember {
+        tool: "api_call",
+        line: "- bcbSgs.ipca(startDate, endDate): The monthly IPCA change (SGS 433, % in the month) between two dates, in ascending date order. Provenance: consensus, sources: Índice nacional de preços ao consumidor-amplo (IPCA), SGS 433 (web service SGS).",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"bcbSgs\"},\"op\":{\"type\":\"string\",\"const\":\"ipca\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"},{\"type\":\"string\"}],\"items\":false,\"minItems\":2,\"maxItems\":2},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"date\":{\"type\":\"string\"},\"value\":{\"type\":\"string\"}},\"required\":[\"date\",\"value\"],\"additionalProperties\":false}}",
+        object: false,
+    },
+    McpMember {
+        tool: "api_call",
+        line: "- bcbSgs.cdi(startDate, endDate): The daily CDI rate (SGS 12, % a.d.) between two dates, in ascending date order. Provenance: consensus, sources: Taxa de juros - CDI, SGS 12 (web service SGS).",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"bcbSgs\"},\"op\":{\"type\":\"string\",\"const\":\"cdi\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"},{\"type\":\"string\"}],\"items\":false,\"minItems\":2,\"maxItems\":2},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
         output: "{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"date\":{\"type\":\"string\"},\"value\":{\"type\":\"string\"}},\"required\":[\"date\",\"value\"],\"additionalProperties\":false}}",
         object: false,
     },
@@ -106,6 +188,8 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
         "getSeries" => call_bcb_sgs_get_series(request),
         "selic" => call_bcb_sgs_selic(request),
+        "ipca" => call_bcb_sgs_ipca(request),
+        "cdi" => call_bcb_sgs_cdi(request),
         _ => Err(request.unknown()),
     }
 }
@@ -138,6 +222,36 @@ fn call_bcb_sgs_selic(request: &Request) -> Result<Value, Failure> {
         user_agent,
     };
     let result = bcb_sgs::selic_with(start_date, end_date, options)?;
+    Ok(array(result.iter().map(bcb_sgs_series_point)))
+}
+
+fn call_bcb_sgs_ipca(request: &Request) -> Result<Value, Failure> {
+    let start_date = request.text(0)?;
+    let end_date = request.text(1)?;
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = bcb_sgs::ipca_with(start_date, end_date, options)?;
+    Ok(array(result.iter().map(bcb_sgs_series_point)))
+}
+
+fn call_bcb_sgs_cdi(request: &Request) -> Result<Value, Failure> {
+    let start_date = request.text(0)?;
+    let end_date = request.text(1)?;
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = bcb_sgs::cdi_with(start_date, end_date, options)?;
     Ok(array(result.iter().map(bcb_sgs_series_point)))
 }
 

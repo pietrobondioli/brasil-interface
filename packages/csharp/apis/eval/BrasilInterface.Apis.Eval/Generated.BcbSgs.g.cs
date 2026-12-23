@@ -16,7 +16,9 @@ internal static class BcbSgsRegistry
     internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> DeclaredOptions =
         new Dictionary<string, IReadOnlyList<string>>
         {
+            ["bcbSgs.cdi"] = ["baseUrl", "timeout", "userAgent"],
             ["bcbSgs.getSeries"] = ["baseUrl", "timeout", "userAgent"],
+            ["bcbSgs.ipca"] = ["baseUrl", "timeout", "userAgent"],
             ["bcbSgs.selic"] = ["baseUrl", "timeout", "userAgent"],
         };
 
@@ -25,5 +27,7 @@ internal static class BcbSgsRegistry
         {
             ["bcbSgs.getSeries"] = async r => await BcbSgs.GetSeriesAsync(Args.Whole(r, 0), Args.Str(r, 1), Args.Str(r, 2), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
             ["bcbSgs.selic"] = async r => await BcbSgs.SelicAsync(Args.Str(r, 0), Args.Str(r, 1), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
+            ["bcbSgs.ipca"] = async r => await BcbSgs.IpcaAsync(Args.Str(r, 0), Args.Str(r, 1), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
+            ["bcbSgs.cdi"] = async r => await BcbSgs.CdiAsync(Args.Str(r, 0), Args.Str(r, 1), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
         };
 }
