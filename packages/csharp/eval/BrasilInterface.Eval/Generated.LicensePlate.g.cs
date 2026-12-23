@@ -20,6 +20,7 @@ internal static class LicensePlateRegistry
             ["licensePlate.generate"] = ["formatted", "plateFormat"],
             ["licensePlate.getFormat"] = [],
             ["licensePlate.isValid"] = [],
+            ["licensePlate.parse"] = [],
         };
 
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
@@ -30,5 +31,6 @@ internal static class LicensePlateRegistry
             ["licensePlate.generate"] = r => LicensePlate.Generate(new LicensePlate.GenerateOptions { Formatted = Args.Flag(r, "formatted", false), PlateFormat = Args.Choice<PlateFormat>(r, "plateFormat", "mercosul") }),
             ["licensePlate.getFormat"] = r => LicensePlate.GetFormat(Args.Str(r, 0)),
             ["licensePlate.convertToMercosul"] = r => LicensePlate.ConvertToMercosul(Args.Str(r, 0)),
+            ["licensePlate.parse"] = r => LicensePlate.Parse(Args.Str(r, 0)),
         };
 }

@@ -11,7 +11,6 @@ const Map<String, List<String>> vinDeclared = {
 /// The entries of vin, by function id.
 final Map<String, Entry> vinEntries = {
   'vin.isValid': (a, o) {
-    final arg0 = readText(a, 0, 'vin.isValid', 'value');
     final modeName = o.read('mode', 'permissive');
     if (!vin.Mode.values.any((v) => v.name == modeName)) {
       throw badArgument(
@@ -22,6 +21,8 @@ final Map<String, Entry> vinEntries = {
       );
     }
     final mode = vin.Mode.values.byName(modeName);
+    if (a.isNotEmpty && a[0] is! String) return false;
+    final arg0 = readText(a, 0, 'vin.isValid', 'value');
     return vin.isValid(arg0, mode: mode);
   },
 };

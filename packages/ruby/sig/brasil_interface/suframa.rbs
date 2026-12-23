@@ -1,0 +1,8 @@
+module BrasilInterface
+  module Suframa
+    def self?.valid?: (value) -> bool
+    def self?.format: (value) -> String
+    def self?.parse: (value) -> String
+    def self?.generate: () -> String
+  end
+end

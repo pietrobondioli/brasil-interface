@@ -31,6 +31,7 @@ final Map<String, Entry> cnaeEntries = {
     return result == null ? null : _jsonCnaeInfo(result);
   },
   'cnae.isValid': (a, o) {
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'cnae.isValid', 'value');
     return cnae.isValid(arg0);
   },

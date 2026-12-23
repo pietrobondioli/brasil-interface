@@ -16,3 +16,5 @@ export const pinLicensePlateGetFormat: PinLicensePlateGetFormat = licensePlate.g
 type PinLicensePlateConvertToMercosul = (value: string) => string;
 export const pinLicensePlateConvertToMercosul: PinLicensePlateConvertToMercosul =
   licensePlate.convertToMercosul;
+type PinLicensePlateParse = (value: string) => string;
+export const pinLicensePlateParse: PinLicensePlateParse = licensePlate.parse;

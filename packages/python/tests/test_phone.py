@@ -106,3 +106,71 @@ def test_generate_rejects_a_non_bool_option() -> None:
         phone.generate(formatted=cast("bool", "yes"))
     assert caught.value.kind is ErrorKind.INVALID_ARGUMENT
     assert caught.value.field == "formatted"
+
+
+@pytest.mark.parametrize(
+    ("value", "landline", "mobile"),
+    [
+        ("11 3333-3333", True, False),
+        ("11 99999-9999", False, True),
+        ("10 3333-3333", False, False),
+    ],
+)
+def test_landline_and_mobile_split_by_the_length(
+    *,
+    value: str,
+    landline: bool,
+    mobile: bool,
+) -> None:
+    """R13, R14: 10 digits is a landline, 11 digits a mobile. A DDD outside the table is neither."""
+    assert phone.is_valid_landline(value) is landline
+    assert phone.is_valid_mobile(value) is mobile
+
+
+@pytest.mark.parametrize(
+    ("value", "want"),
+    [
+        ("300 123-4567", True),
+        ("900 123-4567", True),
+        ("100 123-4567", False),
+        ("0800 123 4567", False),
+        ("+8001234567", False),
+        ("190", False),
+    ],
+)
+def test_service_numbers_are_the_cng_series(*, value: str, want: bool) -> None:
+    """R15: 10 digits in series 300 to 900, no DDD check. R16: a 3-digit code is not accepted."""
+    assert phone.is_valid_service(value) is want
+
+
+def test_the_predicates_are_false_for_a_value_that_is_not_text() -> None:
+    """A non-string value gives False from every predicate, and never raises (C-SIG-1)."""
+    value = cast("str", 12)
+    assert phone.is_valid_landline(value) is False
+    assert phone.is_valid_mobile(value) is False
+    assert phone.is_valid_service(value) is False
+
+
+def test_parse_gives_the_digits_without_checking_the_ddd() -> None:
+    """R11: parse returns the canonical digits and does not check the DDD."""
+    assert phone.parse("(11) 99999-9999") == "11999999999"
+    assert phone.parse("10 3333-3333") == "1033333333"
+
+
+@pytest.mark.parametrize(
+    ("value", "rule"),
+    [
+        ("+55 11 99999-9999", "phone.R2"),
+        ("1133333", "phone.R1"),
+        ("11 66666-6666", "phone.R4"),
+        ("1199999999", "phone.R5"),
+        (cast("str", 12), "phone.R1"),
+    ],
+)
+def test_parse_names_the_failing_rule(value: str, rule: str) -> None:
+    """R2 for a plus sign, R1 for the length, R4 or R5 for the subscriber, as in format."""
+    with pytest.raises(BrasilInterfaceError) as caught:
+        phone.parse(value)
+    assert caught.value.kind is ErrorKind.INVALID_INPUT
+    assert caught.value.function == "phone.parse"
+    assert caught.value.rule == rule
