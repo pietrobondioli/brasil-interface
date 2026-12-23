@@ -67,7 +67,9 @@ func GetCodeByName(name string) (string, bool) {
 func findUF(fn, uf string) (*statesRow, error) {
 	code, err := norm.UF(fn, uf)
 	if err != nil {
-		return nil, norm.Fail(brasilinterface.KindInvalidArgument, fn, "uf", "state.R5", "uf is not one of the 27 codes")
+		return nil, norm.Fail(
+			brasilinterface.KindInvalidArgument, fn, "uf", "state.R5", "uf is not one of the 27 codes",
+		)
 	}
 	return &states[slices.IndexFunc(states, func(r statesRow) bool { return r.uf == code })], nil
 }
