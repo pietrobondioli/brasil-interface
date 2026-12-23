@@ -5,6 +5,7 @@ import 'package:brasil_interface/state.dart' as state;
 /// The option names each function declares (C-OPT-1).
 const Map<String, List<String>> stateDeclared = {
   'state.getByIbgeCode': [],
+  'state.getCapital': [],
   'state.getCodeByName': [],
   'state.getNameByCode': [],
   'state.getRegions': [],
@@ -56,5 +57,9 @@ final Map<String, Entry> stateEntries = {
   'state.getRegions': (a, o) {
     final result = state.getRegions();
     return [for (final r in result) _jsonRegionInfo(r)];
+  },
+  'state.getCapital': (a, o) {
+    final arg0 = a[0]! as String;
+    return state.getCapital(arg0);
   },
 };

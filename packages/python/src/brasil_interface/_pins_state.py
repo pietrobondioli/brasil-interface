@@ -82,3 +82,14 @@ class PinStateGetRegions(Protocol):
 
 
 pin_state_get_regions: PinStateGetRegions = state.get_regions
+
+
+class PinStateGetCapital(Protocol):
+    """Signature of state.getCapital. pyright checks the library against it."""
+
+    def __call__(self, uf: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_state_get_capital: PinStateGetCapital = state.get_capital

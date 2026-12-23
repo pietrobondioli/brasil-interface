@@ -18,6 +18,7 @@ mod cno;
 mod cnpj;
 mod cns;
 mod cpf;
+mod credit_card;
 mod csosn;
 mod cst;
 mod currency;
@@ -38,6 +39,7 @@ mod pix_code;
 mod renavam;
 mod rg;
 mod state;
+mod vin;
 mod voter_id;
 
 /// What an argument or an option takes.
@@ -122,6 +124,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     cnpj::DOMAINS,
     cns::DOMAINS,
     cpf::DOMAINS,
+    credit_card::DOMAINS,
     csosn::DOMAINS,
     cst::DOMAINS,
     currency::DOMAINS,
@@ -142,6 +145,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     renavam::DOMAINS,
     rg::DOMAINS,
     state::DOMAINS,
+    vin::DOMAINS,
     voter_id::DOMAINS,
 ];
 
@@ -160,6 +164,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     cnpj::COMMANDS,
     cns::COMMANDS,
     cpf::COMMANDS,
+    credit_card::COMMANDS,
     csosn::COMMANDS,
     cst::COMMANDS,
     currency::COMMANDS,
@@ -180,6 +185,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     renavam::COMMANDS,
     rg::COMMANDS,
     state::COMMANDS,
+    vin::COMMANDS,
     voter_id::COMMANDS,
 ];
 
@@ -198,6 +204,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     cnpj::MCP_MEMBERS,
     cns::MCP_MEMBERS,
     cpf::MCP_MEMBERS,
+    credit_card::MCP_MEMBERS,
     csosn::MCP_MEMBERS,
     cst::MCP_MEMBERS,
     currency::MCP_MEMBERS,
@@ -218,6 +225,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     renavam::MCP_MEMBERS,
     rg::MCP_MEMBERS,
     state::MCP_MEMBERS,
+    vin::MCP_MEMBERS,
     voter_id::MCP_MEMBERS,
 ];
 
@@ -339,6 +347,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "cnpj" => cnpj::call(op, request),
         "cns" => cns::call(op, request),
         "cpf" => cpf::call(op, request),
+        "creditCard" => credit_card::call(op, request),
         "csosn" => csosn::call(op, request),
         "cst" => cst::call(op, request),
         "currency" => currency::call(op, request),
@@ -359,6 +368,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "renavam" => renavam::call(op, request),
         "rg" => rg::call(op, request),
         "state" => state::call(op, request),
+        "vin" => vin::call(op, request),
         "voterId" => voter_id::call(op, request),
         _ => Err(request.unknown()),
     }

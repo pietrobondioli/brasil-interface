@@ -1,5 +1,5 @@
 //! Federative units: the 26 states and the Federal District, by IBGE code, abbreviation, name,
-//! region and time zone (`state.R1`-`state.R12`).
+//! region, time zone and capital (`state.R1`-`state.R13`).
 //!
 //! ```
 //! use brasil_interface::state;
@@ -36,7 +36,7 @@ pub struct RegionInfo {
     pub name: &'static str,
 }
 
-const fn info((ibge_code, uf, name, region, _timezone): StateStatesRow) -> StateInfo {
+const fn info((ibge_code, uf, name, region, _timezone, _capital): StateStatesRow) -> StateInfo {
     StateInfo {
         ibge_code,
         uf,
@@ -94,6 +94,28 @@ pub fn get_timezone(uf: &str) -> Result<String, Error> {
                 "state.getTimezone",
                 "state.R11",
                 "AM has two time zones and no table for the split",
+            )
+        })
+}
+
+/// The capital of a UF, as a municipality name, such as `Brasília` for `DF` (`state.R13`).
+///
+/// # Errors
+///
+/// [`ErrorKind::InvalidArgument`](crate::ErrorKind::InvalidArgument) with field `uf` when `uf` is
+/// not one of the 27 codes (`state.R5`).
+pub fn get_capital(uf: &str) -> Result<String, Error> {
+    let code = trim(uf);
+    STATE_STATES
+        .iter()
+        .find(|row| row.1.eq_ignore_ascii_case(code))
+        .map(|row| row.5.to_owned())
+        .ok_or_else(|| {
+            invalid_argument(
+                "state.getCapital",
+                "uf",
+                "state.R5",
+                "uf is not one of the 27 codes",
             )
         })
 }
@@ -192,6 +214,18 @@ mod tests {
         );
         assert_eq!(
             kind_of(get_timezone("XX")),
+            Some(crate::ErrorKind::InvalidArgument)
+        );
+    }
+
+    #[test]
+    fn capitals_come_from_the_table_am_included_and_unknown_ufs_raise() {
+        assert_eq!(get_capital("SP").unwrap(), "São Paulo");
+        assert_eq!(get_capital(" df ").unwrap(), "Brasília");
+        assert_eq!(get_capital("AC").unwrap(), "Rio Branco");
+        assert_eq!(get_capital("AM").unwrap(), "Manaus");
+        assert_eq!(
+            kind_of(get_capital("XX")),
             Some(crate::ErrorKind::InvalidArgument)
         );
     }

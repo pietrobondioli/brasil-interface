@@ -64,9 +64,17 @@ func init() {
 		"state.getRegions": func(_ []any, _ map[string]any) (any, error) {
 			return state.GetRegions(), nil
 		},
+		"state.getCapital": func(a []any, _ map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			return state.GetCapital(v0)
+		},
 	})
 	maps.Copy(optionKeys, map[string][]string{
 		"state.getByIbgeCode": {},
+		"state.getCapital":    {},
 		"state.getCodeByName": {},
 		"state.getNameByCode": {},
 		"state.getRegions":    {},

@@ -27,6 +27,8 @@ final class StatePins
         $stateListByRegion = State::listByRegion(...);
         /** @var \Closure(): (list<\BrasilInterface\RegionInfo>) $stateGetRegions */
         $stateGetRegions = State::getRegions(...);
+        /** @var \Closure(string): (string) $stateGetCapital */
+        $stateGetCapital = State::getCapital(...);
         return [
             $stateGetByIbgeCode,
             $stateGetNameByCode,
@@ -35,6 +37,7 @@ final class StatePins
             $stateList,
             $stateListByRegion,
             $stateGetRegions,
+            $stateGetCapital,
         ];
     }
 }

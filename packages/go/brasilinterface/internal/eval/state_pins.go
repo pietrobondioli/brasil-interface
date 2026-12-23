@@ -16,4 +16,5 @@ var (
 	_ func() []state.Info                = state.List
 	_ func(string) ([]state.Info, error) = state.ListByRegion
 	_ func() []state.RegionInfo          = state.GetRegions
+	_ func(string) (string, error)       = state.GetCapital
 )

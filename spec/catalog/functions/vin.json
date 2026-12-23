@@ -10,12 +10,15 @@
     "status": "ship",
     "hold": null,
     "partialHolds": [],
-    "doc": "uncontracted",
+    "doc": "written",
     "provenance": "consensus",
-    "sourceStatus": "unconfirmed",
+    "sourceStatus": "read",
     "sources": [
       "res-contran-968-2022",
-      "dr-a10"
+      "dr-a10",
+      "wikipedia-vin",
+      "iso-3779",
+      "abnt-nbr-6066-2022"
     ],
     "note": "DEC-65: no check digit by default; ISO 3779 check in strict mode."
   }

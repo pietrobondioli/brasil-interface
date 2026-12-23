@@ -12,6 +12,7 @@ import { entries as cno } from "./registry/cno.js";
 import { entries as cnpj } from "./registry/cnpj.js";
 import { entries as cns } from "./registry/cns.js";
 import { entries as cpf } from "./registry/cpf.js";
+import { entries as creditCard } from "./registry/creditCard.js";
 import { entries as csosn } from "./registry/csosn.js";
 import { entries as cst } from "./registry/cst.js";
 import { entries as currency } from "./registry/currency.js";
@@ -31,6 +32,7 @@ import { entries as pixCode } from "./registry/pixCode.js";
 import { entries as renavam } from "./registry/renavam.js";
 import { entries as rg } from "./registry/rg.js";
 import { entries as state } from "./registry/state.js";
+import { entries as vin } from "./registry/vin.js";
 import { entries as voterId } from "./registry/voterId.js";
 
 /** One function: the option names it declares (any other key is invalid_argument) and its call. */
@@ -53,6 +55,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...cnpj,
   ...cns,
   ...cpf,
+  ...creditCard,
   ...csosn,
   ...cst,
   ...currency,
@@ -72,5 +75,6 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...renavam,
   ...rg,
   ...state,
+  ...vin,
   ...voterId,
 };

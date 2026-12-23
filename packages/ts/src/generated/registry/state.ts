@@ -31,4 +31,8 @@ export const entries: Readonly<Record<string, Entry>> = {
     options: [],
     call: () => state.getRegions(),
   },
+  "state.getCapital": {
+    options: [],
+    call: (a) => state.getCapital(a[0] as string),
+  },
 };

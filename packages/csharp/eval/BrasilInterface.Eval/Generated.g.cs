@@ -27,6 +27,7 @@ internal static class Registry
             CnpjRegistry.DeclaredOptions,
             CnsRegistry.DeclaredOptions,
             CpfRegistry.DeclaredOptions,
+            CreditCardRegistry.DeclaredOptions,
             CsosnRegistry.DeclaredOptions,
             CstRegistry.DeclaredOptions,
             CurrencyRegistry.DeclaredOptions,
@@ -46,6 +47,7 @@ internal static class Registry
             RenavamRegistry.DeclaredOptions,
             RgRegistry.DeclaredOptions,
             StateRegistry.DeclaredOptions,
+            VinRegistry.DeclaredOptions,
             VoterIdRegistry.DeclaredOptions
         );
 
@@ -64,6 +66,7 @@ internal static class Registry
             CnpjRegistry.Calls,
             CnsRegistry.Calls,
             CpfRegistry.Calls,
+            CreditCardRegistry.Calls,
             CsosnRegistry.Calls,
             CstRegistry.Calls,
             CurrencyRegistry.Calls,
@@ -83,6 +86,7 @@ internal static class Registry
             RenavamRegistry.Calls,
             RgRegistry.Calls,
             StateRegistry.Calls,
+            VinRegistry.Calls,
             VoterIdRegistry.Calls
         );
 

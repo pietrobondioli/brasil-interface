@@ -95,6 +95,18 @@ pub const COMMANDS: &[CommandSpec] = &[
         mcp_tool: "lookup",
         options: &[],
     },
+    CommandSpec {
+        id: "state.getCapital",
+        domain: "state",
+        op: "getCapital",
+        cli_domain: "state",
+        cli_op: "get-capital",
+        params: &[("uf", Kind::Text)],
+        summary: "Capital of the UF, as a municipality name. Raises for an unknown UF.",
+        help: "Capital of the UF, as a municipality name. Raises for an unknown UF.\n\nProvenance: official, sources: IBGE Cidades e Estados (Capital field of each UF page).",
+        mcp_tool: "lookup",
+        options: &[],
+    },
 ];
 
 pub const MCP_MEMBERS: &[McpMember] = &[
@@ -147,6 +159,13 @@ pub const MCP_MEMBERS: &[McpMember] = &[
         output: "{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"code\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"}},\"required\":[\"code\",\"name\"],\"additionalProperties\":false}}",
         object: false,
     },
+    McpMember {
+        tool: "lookup",
+        line: "- state.getCapital(uf): Capital of the UF, as a municipality name. Raises for an unknown UF. Provenance: official, sources: IBGE Cidades e Estados (Capital field of each UF page).",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"state\"},\"op\":{\"type\":\"string\",\"const\":\"getCapital\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"string\"}",
+        object: false,
+    },
 ];
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
@@ -183,6 +202,11 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
         "getRegions" => {
             let result = state::get_regions();
             Ok(result.iter().map(state_region_info).collect())
+        }
+        "getCapital" => {
+            let uf = request.text(0)?;
+            let result = state::get_capital(uf)?;
+            Ok(Value::from(result))
         }
         _ => Err(request.unknown()),
     }

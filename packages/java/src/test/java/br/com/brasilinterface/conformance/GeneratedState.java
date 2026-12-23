@@ -17,6 +17,7 @@ final class GeneratedState {
   static final Map<String, Set<String>> OPTION_KEYS =
       Map.ofEntries(
           Map.entry("state.getByIbgeCode", Set.of()),
+          Map.entry("state.getCapital", Set.of()),
           Map.entry("state.getCodeByName", Set.of()),
           Map.entry("state.getNameByCode", Set.of()),
           Map.entry("state.getRegions", Set.of()),
@@ -33,6 +34,7 @@ final class GeneratedState {
       case "state.list" -> stateList();
       case "state.listByRegion" -> stateListByRegion(args);
       case "state.getRegions" -> stateGetRegions();
+      case "state.getCapital" -> stateGetCapital(args);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
   }
@@ -74,6 +76,11 @@ final class GeneratedState {
   private static @Nullable Object stateGetRegions() {
     var result = State.getRegions();
     return result.stream().map(GeneratedState::regionInfoJson).toList();
+  }
+
+  private static @Nullable Object stateGetCapital(List<?> args) {
+    var uf = Adapter.text(args, 0);
+    return State.getCapital(uf);
   }
 
   private static Object stateInfoJson(State.StateInfo i) {

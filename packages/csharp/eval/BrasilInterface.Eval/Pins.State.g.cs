@@ -15,6 +15,7 @@ internal delegate string PinStateGetTimezone(string? uf);
 internal delegate IReadOnlyList<StateInfo> PinStateList();
 internal delegate IReadOnlyList<StateInfo> PinStateListByRegion(string? region);
 internal delegate IReadOnlyList<RegionInfo> PinStateGetRegions();
+internal delegate string PinStateGetCapital(string? uf);
 
 internal static partial class Pins
 {
@@ -25,4 +26,5 @@ internal static partial class Pins
     internal static readonly PinStateList StateList = State.List;
     internal static readonly PinStateListByRegion StateListByRegion = State.ListByRegion;
     internal static readonly PinStateGetRegions StateGetRegions = State.GetRegions;
+    internal static readonly PinStateGetCapital StateGetCapital = State.GetCapital;
 }

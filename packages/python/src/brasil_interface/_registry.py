@@ -20,6 +20,7 @@ from brasil_interface import (
     _registry_cnpj,
     _registry_cns,
     _registry_cpf,
+    _registry_credit_card,
     _registry_csosn,
     _registry_cst,
     _registry_currency,
@@ -39,6 +40,7 @@ from brasil_interface import (
     _registry_renavam,
     _registry_rg,
     _registry_state,
+    _registry_vin,
     _registry_voter_id,
 )
 
@@ -65,6 +67,7 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     **{k: Entry(*v) for k, v in _registry_cnpj.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_cns.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_cpf.ENTRIES.items()},
+    **{k: Entry(*v) for k, v in _registry_credit_card.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_csosn.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_cst.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_currency.ENTRIES.items()},
@@ -84,5 +87,6 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     **{k: Entry(*v) for k, v in _registry_renavam.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_rg.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_state.ENTRIES.items()},
+    **{k: Entry(*v) for k, v in _registry_vin.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_voter_id.ENTRIES.items()},
 }

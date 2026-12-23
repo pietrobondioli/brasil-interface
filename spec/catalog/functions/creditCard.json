@@ -10,12 +10,14 @@
     "status": "ship",
     "hold": null,
     "partialHolds": [],
-    "doc": "uncontracted",
+    "doc": "written",
     "provenance": "consensus",
-    "sourceStatus": "unconfirmed",
+    "sourceStatus": "read",
     "sources": [
-      "iso-iec-7812-1",
-      "dr-a17"
+      "dr-a17",
+      "luhn-wikipedia",
+      "stripe-testing-cards",
+      "iso-iec-7812-1"
     ],
     "note": "DEC-60: Luhn; test-data note in docs. DEC-60: Luhn; ISO/IEC 7812-1 is paid and unread; brand prefixes from acquirer tables; test-data note."
   }

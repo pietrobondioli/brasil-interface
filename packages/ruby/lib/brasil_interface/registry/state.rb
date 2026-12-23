@@ -10,6 +10,7 @@ module BrasilInterface
     "state.getTimezone" => [->(args, _opts) { State.public_send(:get_timezone, *args) }, %w[]],
     "state.list" => [->(_args, _opts) { State.public_send(:list) }, %w[]],
     "state.listByRegion" => [->(args, _opts) { State.public_send(:list_by_region, *args) }, %w[]],
-    "state.getRegions" => [->(_args, _opts) { State.public_send(:get_regions) }, %w[]]
+    "state.getRegions" => [->(_args, _opts) { State.public_send(:get_regions) }, %w[]],
+    "state.getCapital" => [->(args, _opts) { State.public_send(:get_capital, *args) }, %w[]]
   })
 end

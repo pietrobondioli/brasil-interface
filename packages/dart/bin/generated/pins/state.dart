@@ -15,3 +15,5 @@ typedef PinStateListByRegion = List<state.StateInfo> Function(String region);
 const PinStateListByRegion pinStateListByRegion = state.listByRegion;
 typedef PinStateGetRegions = List<state.RegionInfo> Function();
 const PinStateGetRegions pinStateGetRegions = state.getRegions;
+typedef PinStateGetCapital = String Function(String uf);
+const PinStateGetCapital pinStateGetCapital = state.getCapital;

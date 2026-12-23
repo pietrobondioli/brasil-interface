@@ -71,6 +71,26 @@ void main() {
     },
   );
 
+  test('getCapital gives the capital municipality, AM included', () {
+    expect(state.getCapital('SP'), 'São Paulo');
+    expect(state.getCapital('DF'), 'Brasília');
+    expect(state.getCapital('AC'), 'Rio Branco');
+    expect(state.getCapital('AM'), 'Manaus');
+    expect(state.getCapital(' sp '), 'São Paulo');
+  });
+
+  test('getCapital raises invalid_argument for an unknown UF', () {
+    expect(
+      () => state.getCapital('XX'),
+      _error(
+        state.ErrorKind.invalidArgument,
+        'state.getCapital',
+        'state.R5',
+        'uf',
+      ),
+    );
+  });
+
   test('list gives the 27 UFs in IBGE code order', () {
     final all = state.list();
     expect(all, hasLength(27));

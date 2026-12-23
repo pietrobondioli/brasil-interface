@@ -46,6 +46,25 @@ defmodule BrasilInterface.StateTest do
     assert_raise Error, fn -> State.get_timezone!(nil) end
   end
 
+  test "get_capital gives the capital of a UF, AM included, and invalid_argument for an unknown UF" do
+    assert State.get_capital("SP") == {:ok, "São Paulo"}
+    assert State.get_capital(" df ") == {:ok, "Brasília"}
+    assert State.get_capital("AC") == {:ok, "Rio Branco"}
+    assert State.get_capital("AM") == {:ok, "Manaus"}
+    assert State.get_capital!("am") == "Manaus"
+
+    assert {:error,
+            %Error{
+              kind: :invalid_argument,
+              function: "state.getCapital",
+              field: "uf",
+              rule: "state.R5"
+            }} =
+             State.get_capital("XX")
+
+    assert_raise Error, fn -> State.get_capital!("XX") end
+  end
+
   test "a uf or region that is not text is invalid_argument, named by its field" do
     for value <- [nil, 5, ["SP"]] do
       assert {:error, %Error{kind: :invalid_argument, field: "uf", rule: "state.R5"}} =

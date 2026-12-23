@@ -21,6 +21,7 @@ final class StateRegistry
             'state.list' => static fn(array $args, array $options): mixed => State::list(),
             'state.listByRegion' => static fn(array $args, array $options): mixed => State::listByRegion(\BrasilInterface\Generated\Readers::argText('state.listByRegion', 'region', $args[0])),
             'state.getRegions' => static fn(array $args, array $options): mixed => State::getRegions(),
+            'state.getCapital' => static fn(array $args, array $options): mixed => State::getCapital(\BrasilInterface\Generated\Readers::argText('state.getCapital', 'uf', $args[0])),
         ];
     }
 
@@ -29,6 +30,7 @@ final class StateRegistry
     {
         return [
             'state.getByIbgeCode' => [],
+            'state.getCapital' => [],
             'state.getCodeByName' => [],
             'state.getNameByCode' => [],
             'state.getRegions' => [],

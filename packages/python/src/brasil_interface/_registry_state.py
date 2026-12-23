@@ -38,4 +38,8 @@ ENTRIES: Final[
         lambda _a, _o: state.get_regions(),
         (),
     ),
+    "state.getCapital": (
+        lambda a, _o: state.get_capital(a[0]),
+        (),
+    ),
 }

@@ -72,6 +72,23 @@ def test_get_timezone_raises_unsupported_for_am_and_argument_error_for_unknown_u
     assert unknown.value.field == "uf"
 
 
+@pytest.mark.parametrize(
+    ("uf", "capital"),
+    [("SP", "São Paulo"), ("DF", "Brasília"), ("AC", "Rio Branco"), ("AM", "Manaus")],
+)
+def test_get_capital_gives_the_capital_municipality_even_for_am(uf: str, capital: str) -> None:
+    """The capital of the UF, AM included, which has no timezone table (state.R13)."""
+    assert state.get_capital(uf) == capital
+
+
+def test_get_capital_raises_invalid_argument_for_unknown_uf() -> None:
+    """An unknown UF is an argument error, not unsupported (state.R5)."""
+    with pytest.raises(BrasilInterfaceError) as caught:
+        state.get_capital("XX")
+    assert caught.value.kind == ErrorKind.INVALID_ARGUMENT
+    assert caught.value.field == "uf"
+
+
 def test_list_gives_the_27_ufs_in_ibge_code_order() -> None:
     """All 27 rows, in ascending IBGE code order (state.R1)."""
     everyone = state.list()

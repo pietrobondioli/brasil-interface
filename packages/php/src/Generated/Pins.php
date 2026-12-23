@@ -26,6 +26,7 @@ final class Pins
             ...CnpjPins::check(),
             ...CnsPins::check(),
             ...CpfPins::check(),
+            ...CreditCardPins::check(),
             ...CsosnPins::check(),
             ...CstPins::check(),
             ...CurrencyPins::check(),
@@ -45,6 +46,7 @@ final class Pins
             ...RenavamPins::check(),
             ...RgPins::check(),
             ...StatePins::check(),
+            ...VinPins::check(),
             ...VoterIdPins::check(),
         ];
     }

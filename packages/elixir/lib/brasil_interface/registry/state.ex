@@ -41,5 +41,10 @@ defmodule BrasilInterface.Registry.State do
     {:ok, {call, []}}
   end
 
+  def fetch("state.getCapital") do
+    call = fn [uf], _o -> State.get_capital(uf) end
+    {:ok, {call, []}}
+  end
+
   def fetch(_id), do: :error
 end

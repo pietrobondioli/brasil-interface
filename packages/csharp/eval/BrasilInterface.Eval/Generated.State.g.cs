@@ -16,6 +16,7 @@ internal static class StateRegistry
         new Dictionary<string, IReadOnlyList<string>>
         {
             ["state.getByIbgeCode"] = [],
+            ["state.getCapital"] = [],
             ["state.getCodeByName"] = [],
             ["state.getNameByCode"] = [],
             ["state.getRegions"] = [],
@@ -34,5 +35,6 @@ internal static class StateRegistry
             ["state.list"] = r => State.List(),
             ["state.listByRegion"] = r => State.ListByRegion(Args.Str(r, 0)),
             ["state.getRegions"] = r => State.GetRegions(),
+            ["state.getCapital"] = r => State.GetCapital(Args.Str(r, 0)),
         };
 }

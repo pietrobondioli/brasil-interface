@@ -10,3 +10,4 @@ const _: fn(&str) -> Result<String, Error> = state::get_timezone;
 const _: fn() -> Vec<state::StateInfo> = state::list;
 const _: fn(&str) -> Result<Vec<state::StateInfo>, Error> = state::list_by_region;
 const _: fn() -> Vec<state::RegionInfo> = state::get_regions;
+const _: fn(&str) -> Result<String, Error> = state::get_capital;

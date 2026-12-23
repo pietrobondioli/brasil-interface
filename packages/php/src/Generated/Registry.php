@@ -25,6 +25,7 @@ final class Registry
             ...CnpjRegistry::calls(),
             ...CnsRegistry::calls(),
             ...CpfRegistry::calls(),
+            ...CreditCardRegistry::calls(),
             ...CsosnRegistry::calls(),
             ...CstRegistry::calls(),
             ...CurrencyRegistry::calls(),
@@ -44,6 +45,7 @@ final class Registry
             ...RenavamRegistry::calls(),
             ...RgRegistry::calls(),
             ...StateRegistry::calls(),
+            ...VinRegistry::calls(),
             ...VoterIdRegistry::calls(),
         ];
     }
@@ -65,6 +67,7 @@ final class Registry
             ...CnpjRegistry::options(),
             ...CnsRegistry::options(),
             ...CpfRegistry::options(),
+            ...CreditCardRegistry::options(),
             ...CsosnRegistry::options(),
             ...CstRegistry::options(),
             ...CurrencyRegistry::options(),
@@ -84,6 +87,7 @@ final class Registry
             ...RenavamRegistry::options(),
             ...RgRegistry::options(),
             ...StateRegistry::options(),
+            ...VinRegistry::options(),
             ...VoterIdRegistry::options(),
         ];
     }

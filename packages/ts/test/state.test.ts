@@ -69,7 +69,20 @@ describe("state", () => {
     });
   });
 
+  it("gives the capital of each UF as a municipality name (state.R13)", () => {
+    expect(state.getCapital("SP")).toBe("São Paulo");
+    expect(state.getCapital("DF")).toBe("Brasília");
+    expect(state.getCapital("AC")).toBe("Rio Branco");
+    expect(state.getCapital(" am ")).toBe("Manaus");
+  });
+
   it("raises invalid_argument for a UF that is not one of the 27, or not text (state.R5)", () => {
+    expect(thrown(() => state.getCapital("XX"))).toMatchObject({
+      kind: "invalid_argument",
+      function: "state.getCapital",
+      field: "uf",
+      rule: "state.R5",
+    });
     for (const uf of ["XX", 51, null, {}]) {
       expect(thrown(() => state.getTimezone(uf as unknown as string))).toMatchObject({
         kind: "invalid_argument",

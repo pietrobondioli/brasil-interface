@@ -22,6 +22,7 @@ defmodule BrasilInterface.Registry do
     "cnpj" => "Cnpj",
     "cns" => "Cns",
     "cpf" => "Cpf",
+    "creditCard" => "CreditCard",
     "csosn" => "Csosn",
     "cst" => "Cst",
     "currency" => "Currency",
@@ -41,6 +42,7 @@ defmodule BrasilInterface.Registry do
     "renavam" => "Renavam",
     "rg" => "Rg",
     "state" => "State",
+    "vin" => "Vin",
     "voterId" => "VoterId"
   }
   @domains Map.new(@names, fn {id, name} -> {id, Module.concat(__MODULE__, name)} end)

@@ -26,6 +26,7 @@ final class Generated {
       case "cnpj" -> GeneratedCnpj.dispatch(fn, args, o);
       case "cns" -> GeneratedCns.dispatch(fn, args, o);
       case "cpf" -> GeneratedCpf.dispatch(fn, args, o);
+      case "creditCard" -> GeneratedCreditCard.dispatch(fn, args, o);
       case "csosn" -> GeneratedCsosn.dispatch(fn, args, o);
       case "cst" -> GeneratedCst.dispatch(fn, args, o);
       case "currency" -> GeneratedBrCurrency.dispatch(fn, args, o);
@@ -45,6 +46,7 @@ final class Generated {
       case "renavam" -> GeneratedRenavam.dispatch(fn, args, o);
       case "rg" -> GeneratedRg.dispatch(fn, args, o);
       case "state" -> GeneratedState.dispatch(fn, args, o);
+      case "vin" -> GeneratedVin.dispatch(fn, args, o);
       case "voterId" -> GeneratedVoterId.dispatch(fn, args, o);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
@@ -66,6 +68,7 @@ final class Generated {
       case "cnpj" -> GeneratedCnpj.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cns" -> GeneratedCns.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cpf" -> GeneratedCpf.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "creditCard" -> GeneratedCreditCard.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "csosn" -> GeneratedCsosn.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cst" -> GeneratedCst.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "currency" -> GeneratedBrCurrency.OPTION_KEYS.getOrDefault(fn, Set.of());
@@ -85,6 +88,7 @@ final class Generated {
       case "renavam" -> GeneratedRenavam.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "rg" -> GeneratedRg.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "state" -> GeneratedState.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "vin" -> GeneratedVin.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "voterId" -> GeneratedVoterId.OPTION_KEYS.getOrDefault(fn, Set.of());
       default -> Set.of();
     };

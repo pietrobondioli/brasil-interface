@@ -13,6 +13,7 @@ import 'package:brasil_interface/src/generated/registry/cno.dart';
 import 'package:brasil_interface/src/generated/registry/cnpj.dart';
 import 'package:brasil_interface/src/generated/registry/cns.dart';
 import 'package:brasil_interface/src/generated/registry/cpf.dart';
+import 'package:brasil_interface/src/generated/registry/credit_card.dart';
 import 'package:brasil_interface/src/generated/registry/csosn.dart';
 import 'package:brasil_interface/src/generated/registry/cst.dart';
 import 'package:brasil_interface/src/generated/registry/currency.dart';
@@ -32,6 +33,7 @@ import 'package:brasil_interface/src/generated/registry/pix_code.dart';
 import 'package:brasil_interface/src/generated/registry/renavam.dart';
 import 'package:brasil_interface/src/generated/registry/rg.dart';
 import 'package:brasil_interface/src/generated/registry/state.dart';
+import 'package:brasil_interface/src/generated/registry/vin.dart';
 import 'package:brasil_interface/src/generated/registry/voter_id.dart';
 
 /// One eval call: the JSON arguments and options in, the result out.
@@ -73,6 +75,7 @@ const Map<String, List<String>> declared = {
   ...cnpjDeclared,
   ...cnsDeclared,
   ...cpfDeclared,
+  ...creditCardDeclared,
   ...csosnDeclared,
   ...cstDeclared,
   ...currencyDeclared,
@@ -92,6 +95,7 @@ const Map<String, List<String>> declared = {
   ...renavamDeclared,
   ...rgDeclared,
   ...stateDeclared,
+  ...vinDeclared,
   ...voterIdDeclared,
 };
 
@@ -110,6 +114,7 @@ final Map<String, Entry> registry = {
   ...cnpjEntries,
   ...cnsEntries,
   ...cpfEntries,
+  ...creditCardEntries,
   ...csosnEntries,
   ...cstEntries,
   ...currencyEntries,
@@ -129,5 +134,6 @@ final Map<String, Entry> registry = {
   ...renavamEntries,
   ...rgEntries,
   ...stateEntries,
+  ...vinEntries,
   ...voterIdEntries,
 };
