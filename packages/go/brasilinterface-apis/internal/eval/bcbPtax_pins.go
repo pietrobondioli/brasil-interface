@@ -6,8 +6,8 @@ package eval
 import (
 	"context"
 
-	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/bcbptax"
+	apis "github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/bcbptax"
 )
 
 // Signature pins: each fails to build when a public function drifts from the spec.

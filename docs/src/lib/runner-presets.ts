@@ -16,6 +16,8 @@ export const DEFAULT_INPUT: RunInput = {
   uf: '',
   asOf: '',
   year: '2026',
+  n: '1',
+  endDate: '',
   obfuscate: false,
   formatted: true,
   mode: 'permissive',

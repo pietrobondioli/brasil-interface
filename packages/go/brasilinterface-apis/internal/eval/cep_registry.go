@@ -7,7 +7,7 @@ import (
 	"context"
 	"maps"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/cep"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/cep"
 )
 
 func init() {

@@ -4,8 +4,8 @@ package text
 import (
 	"unicode/utf8"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
 // maxRunes is the longest value, in code points, counted as given (C-NORM-8, DEC-271).

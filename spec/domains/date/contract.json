@@ -629,8 +629,8 @@
     {
       "id": "date.R2",
       "text": {
-        "pt-BR": "Uma string que não é data real (`2026-02-30`, `2026-2-3`, `2026-12-25T00:00`) é valor ruim: `isHoliday` devolve `false`; as demais funções com data levantam `invalid_input`",
-        "en": "A string that is not a real date (`2026-02-30`, `2026-2-3`, `2026-12-25T00:00`) is a bad value: `isHoliday` returns `false`; the other functions with a date raise `invalid_input`"
+        "pt-BR": "Uma string que não é data real (`2026-02-30`, `2026-2-3`, `2026-12-25T00:00`) é valor ruim: `isHoliday` e `isBusinessDay` devolvem `false`; as demais funções com data levantam `invalid_input`",
+        "en": "A string that is not a real date (`2026-02-30`, `2026-2-3`, `2026-12-25T00:00`) is a bad value: `isHoliday` and `isBusinessDay` return `false`; the other functions with a date raise `invalid_input`"
       },
       "provenance": "convention",
       "sources": []
@@ -883,6 +883,42 @@
       "sources": []
     },
     {
+      "id": "date.R17",
+      "text": {
+        "pt-BR": "Dia útil é um dia de segunda a sexta que não é feriado no escopo: com `uf`, R6; sem ele, R8. Sábado e domingo nunca são dia útil. Data ruim dá `false` em isBusinessDay (C-SIG-1, DEC-260); as demais funções seguem R2 (DEC-262: sem trim)",
+        "en": "A business day is a day from Monday to Friday that is not a holiday in the scope: with `uf`, R6; without it, R8. Saturday and Sunday are never business days. A bad date gives `false` in isBusinessDay (C-SIG-1, DEC-260); the other functions follow R2 (DEC-262: no trim)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "date.R18",
+      "text": {
+        "pt-BR": "`addBusinessDays(date, n)` devolve o n-ésimo dia útil estritamente depois de `date`. Com `n` = 0 devolve `date` sem mudança, qualquer que seja o dia da semana. `n` negativo levanta `invalid_argument`. Resultado antes de 0001-01-01 ou depois de 9999-12-31 levanta `out_of_range`",
+        "en": "`addBusinessDays(date, n)` returns the n-th business day strictly after `date`. With `n` = 0 it returns `date` unchanged, whatever its weekday. A negative `n` raises `invalid_argument`. A result before 0001-01-01 or after 9999-12-31 raises `out_of_range`"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "date.R19",
+      "text": {
+        "pt-BR": "`subBusinessDays(date, n)` devolve o n-ésimo dia útil estritamente antes de `date`, com os mesmos limites e erros de R18",
+        "en": "`subBusinessDays(date, n)` returns the n-th business day strictly before `date`, with the same limits and errors as R18"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "date.R20",
+      "text": {
+        "pt-BR": "`differenceInBusinessDays(startDate, endDate)` conta os dias úteis d com `startDate` < d ≤ `endDate`. Se `endDate` vier antes de `startDate`, o resultado é o negativo da contagem de dias úteis d com `endDate` < d ≤ `startDate`. Datas iguais dão 0. Ida e volta (C-SIG-3): `differenceInBusinessDays(d, addBusinessDays(d, n))` = n para n ≥ 0",
+        "en": "`differenceInBusinessDays(startDate, endDate)` counts the business days d with `startDate` < d ≤ `endDate`. If `endDate` is before `startDate`, the result is the negative of the count of business days d with `endDate` < d ≤ `startDate`. Equal dates give 0. Round trip (C-SIG-3): `differenceInBusinessDays(d, addBusinessDays(d, n))` = n for n ≥ 0"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
       "id": "date.R21",
       "text": {
         "pt-BR": "`convertToWords(value)` recebe uma data ISO `YYYY-MM-DD` que existe (C-SIG-10). Qualquer outro valor lança `invalid_input`, inclusive uma data impossível como `2024-04-31`, um valor sem zeros à esquerda como `2024-2-3`, e um ano fora de 1 a 9999 (R16)",
@@ -986,6 +1022,206 @@
         "date.R16"
       ],
       "errors": [
+        "invalid_argument",
+        "unsupported"
+      ]
+    },
+    "isBusinessDay": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se a data é dia útil: de segunda a sexta e fora dos feriados do escopo.",
+        "en": "Tells whether the date is a business day: Monday to Friday and not a holiday of the scope."
+      },
+      "params": [
+        {
+          "name": "date",
+          "type": "date"
+        }
+      ],
+      "options": [
+        {
+          "name": "uf",
+          "type": "uf",
+          "default": null,
+          "rule": "date.R8"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "date.R1",
+        "date.R2",
+        "date.R3",
+        "date.R4",
+        "date.R5",
+        "date.R6",
+        "date.R7",
+        "date.R8",
+        "date.R9",
+        "date.R10",
+        "date.R11",
+        "date.R12",
+        "date.R13",
+        "date.R14",
+        "date.R17"
+      ],
+      "errors": [
+        "invalid_argument",
+        "unsupported"
+      ]
+    },
+    "addBusinessDays": {
+      "kind": "calendar",
+      "summary": {
+        "pt-BR": "Devolve o n-ésimo dia útil depois da data.",
+        "en": "Returns the n-th business day after the date."
+      },
+      "params": [
+        {
+          "name": "date",
+          "type": "date"
+        },
+        {
+          "name": "n",
+          "type": "int"
+        }
+      ],
+      "options": [
+        {
+          "name": "uf",
+          "type": "uf",
+          "default": null,
+          "rule": "date.R8"
+        }
+      ],
+      "returns": {
+        "type": "date"
+      },
+      "rules": [
+        "date.R1",
+        "date.R2",
+        "date.R3",
+        "date.R4",
+        "date.R5",
+        "date.R6",
+        "date.R7",
+        "date.R8",
+        "date.R9",
+        "date.R10",
+        "date.R11",
+        "date.R12",
+        "date.R13",
+        "date.R14",
+        "date.R17",
+        "date.R18"
+      ],
+      "errors": [
+        "invalid_input",
+        "invalid_argument",
+        "unsupported",
+        "out_of_range"
+      ]
+    },
+    "subBusinessDays": {
+      "kind": "calendar",
+      "summary": {
+        "pt-BR": "Devolve o n-ésimo dia útil antes da data.",
+        "en": "Returns the n-th business day before the date."
+      },
+      "params": [
+        {
+          "name": "date",
+          "type": "date"
+        },
+        {
+          "name": "n",
+          "type": "int"
+        }
+      ],
+      "options": [
+        {
+          "name": "uf",
+          "type": "uf",
+          "default": null,
+          "rule": "date.R8"
+        }
+      ],
+      "returns": {
+        "type": "date"
+      },
+      "rules": [
+        "date.R1",
+        "date.R2",
+        "date.R3",
+        "date.R4",
+        "date.R5",
+        "date.R6",
+        "date.R7",
+        "date.R8",
+        "date.R9",
+        "date.R10",
+        "date.R11",
+        "date.R12",
+        "date.R13",
+        "date.R14",
+        "date.R17",
+        "date.R19"
+      ],
+      "errors": [
+        "invalid_input",
+        "invalid_argument",
+        "unsupported",
+        "out_of_range"
+      ]
+    },
+    "differenceInBusinessDays": {
+      "kind": "calendar",
+      "summary": {
+        "pt-BR": "Conta os dias úteis de uma data a outra: negativo se a final vier antes.",
+        "en": "Counts the business days from one date to another: negative when the end comes first."
+      },
+      "params": [
+        {
+          "name": "startDate",
+          "type": "date"
+        },
+        {
+          "name": "endDate",
+          "type": "date"
+        }
+      ],
+      "options": [
+        {
+          "name": "uf",
+          "type": "uf",
+          "default": null,
+          "rule": "date.R8"
+        }
+      ],
+      "returns": {
+        "type": "int"
+      },
+      "rules": [
+        "date.R1",
+        "date.R2",
+        "date.R3",
+        "date.R4",
+        "date.R5",
+        "date.R6",
+        "date.R7",
+        "date.R8",
+        "date.R9",
+        "date.R10",
+        "date.R11",
+        "date.R12",
+        "date.R13",
+        "date.R14",
+        "date.R17",
+        "date.R20"
+      ],
+      "errors": [
+        "invalid_input",
         "invalid_argument",
         "unsupported"
       ]
@@ -3217,6 +3453,2021 @@
       "source": {
         "kind": "derived",
         "rule": "date.R15"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0001",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2026-12-22"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R17"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0002",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2026-12-26"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R17"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0003",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2026-12-27"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R17"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0004",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2026-12-25"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R3",
+        "date.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R3"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0005",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2026-12-28"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R17"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0006",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2026-07-09"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R8",
+        "date.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R8"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0007",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2026-07-09"
+      ],
+      "options": {
+        "uf": "SP"
+      },
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R6",
+        "date.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R6"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0008",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2026-07-09"
+      ],
+      "options": {
+        "uf": "AC"
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R6"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0009",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "9999-12-31"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R17"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0010",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2026-02-30"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R17",
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-1"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0011",
+      "fn": "date.isBusinessDay",
+      "args": [
+        null
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "date.isBusinessDay.0012",
+      "fn": "date.isBusinessDay",
+      "args": [
+        20261222
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "date.isBusinessDay.0013",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2026-12-22 "
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R1",
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-262"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0014",
+      "fn": "date.isBusinessDay",
+      "args": [
+        " 2026-12-22"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R1",
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-262"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0015",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2026-12-22\n"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R1",
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-262"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0016",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2026/12/22"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R2"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0017",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "20261222"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R2"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0018",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2026-12-22T00:00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R1",
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R2"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0019",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "２０２６-12-22"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0020",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "٢٠٢٦-١٢-٢٢"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0021",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2026-12-2é"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R2"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0022",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2026-2-4"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R2"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0023",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "0000-12-22"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R2"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0024",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "                                                                                                                                                                                                                                                      2026-12-22"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R1",
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-262"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0025",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "                                                                                                                                                                                                                                                      2026-12-22 "
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R1",
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-262"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0026",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2026-12-22"
+      ],
+      "options": {
+        "uf": "ES"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-57"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0027",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2026-12-26"
+      ],
+      "options": {
+        "uf": "ES"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-57"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0028",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2026-02-30"
+      ],
+      "options": {
+        "uf": "ES"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-12"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0029",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2026-12-22"
+      ],
+      "options": {
+        "uf": "AM"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7",
+        "date.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-48"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0030",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2026-12-22"
+      ],
+      "options": {
+        "uf": "XX"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "date.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      }
+    },
+    {
+      "id": "date.isBusinessDay.0031",
+      "fn": "date.isBusinessDay",
+      "args": [
+        null
+      ],
+      "options": {
+        "uf": "XX"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "date.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-12"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "date.addBusinessDays.0001",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-12-24",
+        1
+      ],
+      "expect": {
+        "returns": "2026-12-28"
+      },
+      "rules": [
+        "date.R18",
+        "date.R3",
+        "date.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R18"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0002",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-12-24",
+        0
+      ],
+      "expect": {
+        "returns": "2026-12-24"
+      },
+      "rules": [
+        "date.R18"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R18"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0003",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-12-26",
+        0
+      ],
+      "expect": {
+        "returns": "2026-12-26"
+      },
+      "rules": [
+        "date.R18"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R18"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0004",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-12-31",
+        1
+      ],
+      "expect": {
+        "returns": "2027-01-04"
+      },
+      "rules": [
+        "date.R18",
+        "date.R3",
+        "date.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R18"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0005",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-01-30",
+        1
+      ],
+      "expect": {
+        "returns": "2026-02-02"
+      },
+      "rules": [
+        "date.R18",
+        "date.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R18"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0006",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2028-02-28",
+        2
+      ],
+      "expect": {
+        "returns": "2028-03-01"
+      },
+      "rules": [
+        "date.R18",
+        "date.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R18"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0007",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-07-08",
+        1
+      ],
+      "expect": {
+        "returns": "2026-07-09"
+      },
+      "rules": [
+        "date.R18",
+        "date.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R18"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0008",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-07-08",
+        1
+      ],
+      "options": {
+        "uf": "SP"
+      },
+      "expect": {
+        "returns": "2026-07-10"
+      },
+      "rules": [
+        "date.R18",
+        "date.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R18"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0009",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-07-08",
+        1
+      ],
+      "options": {
+        "uf": "AC"
+      },
+      "expect": {
+        "returns": "2026-07-09"
+      },
+      "rules": [
+        "date.R18",
+        "date.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R18"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0010",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-02-13",
+        2
+      ],
+      "options": {
+        "uf": "RJ"
+      },
+      "expect": {
+        "returns": "2026-02-18"
+      },
+      "rules": [
+        "date.R18",
+        "date.R6",
+        "date.R12"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R18"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0011",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-02-13",
+        2
+      ],
+      "expect": {
+        "returns": "2026-02-17"
+      },
+      "rules": [
+        "date.R18",
+        "date.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R18"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0012",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-04-02",
+        1
+      ],
+      "expect": {
+        "returns": "2026-04-06"
+      },
+      "rules": [
+        "date.R18",
+        "date.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R18"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "date.addBusinessDays.0013",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "9999-12-30",
+        1
+      ],
+      "expect": {
+        "returns": "9999-12-31"
+      },
+      "rules": [
+        "date.R18"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R18"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0014",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "9999-12-31",
+        0
+      ],
+      "expect": {
+        "returns": "9999-12-31"
+      },
+      "rules": [
+        "date.R18"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R18"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0015",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "9999-12-31",
+        1
+      ],
+      "expect": {
+        "error": {
+          "kind": "out_of_range"
+        }
+      },
+      "rules": [
+        "date.R18"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R18"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0016",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "9999-12-30",
+        2
+      ],
+      "expect": {
+        "error": {
+          "kind": "out_of_range"
+        }
+      },
+      "rules": [
+        "date.R18"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R18"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0017",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-12-24",
+        1000000000000000
+      ],
+      "expect": {
+        "error": {
+          "kind": "out_of_range"
+        }
+      },
+      "rules": [
+        "date.R18"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R18"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0018",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2000-01-03",
+        26000
+      ],
+      "expect": {
+        "returns": "2102-06-30"
+      },
+      "rules": [
+        "date.R18",
+        "date.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R18"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0019",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "9999-12-25",
+        6
+      ],
+      "expect": {
+        "error": {
+          "kind": "out_of_range"
+        }
+      },
+      "rules": [
+        "date.R18"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R18"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0020",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-12-24",
+        -1
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "date.R18"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-6"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0021",
+      "fn": "date.addBusinessDays",
+      "args": [
+        null,
+        1
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-10"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "date.addBusinessDays.0022",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-12-24",
+        "1"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "date.R18"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R18"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "date.addBusinessDays.0023",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-12-24",
+        true
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "date.R18"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R18"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "date.addBusinessDays.0024",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-12-24",
+        null
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "date.R18"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R18"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "date.addBusinessDays.0025",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-02-30",
+        -1
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "date.R18"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-12"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0026",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-02-30",
+        1
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-10"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0027",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-02-30",
+        1
+      ],
+      "options": {
+        "uf": "ES"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-12"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0028",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-12-24",
+        1
+      ],
+      "options": {
+        "uf": "ES"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-57"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0029",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-12-24",
+        1
+      ],
+      "options": {
+        "uf": "XX"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "date.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0030",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-12-24 ",
+        1
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-262"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0031",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026-12-24\n",
+        1
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-262"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0032",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "                                                                                                                                                                                                                                                      2026-12-24",
+        1
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-262"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0033",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "                                                                                                                                                                                                                                                      2026-12-24 ",
+        1
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-262"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0034",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "2026/12/24",
+        1
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R2"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0035",
+      "fn": "date.addBusinessDays",
+      "args": [
+        "２０２６-12-24",
+        1
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "date.addBusinessDays.0036",
+      "fn": "date.addBusinessDays",
+      "args": [
+        20261224,
+        1
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R2"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "date.subBusinessDays.0001",
+      "fn": "date.subBusinessDays",
+      "args": [
+        "2026-12-28",
+        1
+      ],
+      "expect": {
+        "returns": "2026-12-24"
+      },
+      "rules": [
+        "date.R19",
+        "date.R3",
+        "date.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R19"
+      }
+    },
+    {
+      "id": "date.subBusinessDays.0002",
+      "fn": "date.subBusinessDays",
+      "args": [
+        "2026-12-28",
+        0
+      ],
+      "expect": {
+        "returns": "2026-12-28"
+      },
+      "rules": [
+        "date.R19"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R19"
+      }
+    },
+    {
+      "id": "date.subBusinessDays.0003",
+      "fn": "date.subBusinessDays",
+      "args": [
+        "2027-01-04",
+        1
+      ],
+      "expect": {
+        "returns": "2026-12-31"
+      },
+      "rules": [
+        "date.R19",
+        "date.R3",
+        "date.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R19"
+      }
+    },
+    {
+      "id": "date.subBusinessDays.0004",
+      "fn": "date.subBusinessDays",
+      "args": [
+        "2026-03-02",
+        1
+      ],
+      "expect": {
+        "returns": "2026-02-27"
+      },
+      "rules": [
+        "date.R19",
+        "date.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R19"
+      }
+    },
+    {
+      "id": "date.subBusinessDays.0005",
+      "fn": "date.subBusinessDays",
+      "args": [
+        "2026-07-10",
+        1
+      ],
+      "options": {
+        "uf": "SP"
+      },
+      "expect": {
+        "returns": "2026-07-08"
+      },
+      "rules": [
+        "date.R19",
+        "date.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R19"
+      }
+    },
+    {
+      "id": "date.subBusinessDays.0006",
+      "fn": "date.subBusinessDays",
+      "args": [
+        "9999-12-31",
+        1
+      ],
+      "expect": {
+        "returns": "9999-12-30"
+      },
+      "rules": [
+        "date.R19"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R19"
+      }
+    },
+    {
+      "id": "date.subBusinessDays.0007",
+      "fn": "date.subBusinessDays",
+      "args": [
+        "0001-01-01",
+        1
+      ],
+      "expect": {
+        "error": {
+          "kind": "out_of_range"
+        }
+      },
+      "rules": [
+        "date.R19"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R19"
+      }
+    },
+    {
+      "id": "date.subBusinessDays.0008",
+      "fn": "date.subBusinessDays",
+      "args": [
+        "2026-12-28",
+        1000000000000000
+      ],
+      "expect": {
+        "error": {
+          "kind": "out_of_range"
+        }
+      },
+      "rules": [
+        "date.R19"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R19"
+      }
+    },
+    {
+      "id": "date.subBusinessDays.0009",
+      "fn": "date.subBusinessDays",
+      "args": [
+        "2026-12-28",
+        -1
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "date.R19"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-6"
+      }
+    },
+    {
+      "id": "date.subBusinessDays.0010",
+      "fn": "date.subBusinessDays",
+      "args": [
+        null,
+        1
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-10"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "date.subBusinessDays.0011",
+      "fn": "date.subBusinessDays",
+      "args": [
+        "2026-12-28",
+        "1"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "date.R19"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "date.R19"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "date.subBusinessDays.0012",
+      "fn": "date.subBusinessDays",
+      "args": [
+        "2026-02-30",
+        -1
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "date.R19"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-12"
+      }
+    },
+    {
+      "id": "date.subBusinessDays.0013",
+      "fn": "date.subBusinessDays",
+      "args": [
+        "2026-12-28",
+        1
+      ],
+      "options": {
+        "uf": "ES"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-57"
+      }
+    },
+    {
+      "id": "date.subBusinessDays.0014",
+      "fn": "date.subBusinessDays",
+      "args": [
+        "2026-12-28 ",
+        1
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-262"
+      }
+    },
+    {
+      "id": "date.subBusinessDays.0015",
+      "fn": "date.subBusinessDays",
+      "args": [
+        "                                                                                                                                                                                                                                                      2026-12-28",
+        1
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-262"
+      }
+    },
+    {
+      "id": "date.differenceInBusinessDays.0001",
+      "fn": "date.differenceInBusinessDays",
+      "args": [
+        "2026-12-24",
+        "2026-12-28"
+      ],
+      "expect": {
+        "returns": 1
+      },
+      "rules": [
+        "date.R20",
+        "date.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R20"
+      }
+    },
+    {
+      "id": "date.differenceInBusinessDays.0002",
+      "fn": "date.differenceInBusinessDays",
+      "args": [
+        "2026-12-22",
+        "2026-12-28"
+      ],
+      "expect": {
+        "returns": 3
+      },
+      "rules": [
+        "date.R20",
+        "date.R3",
+        "date.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R20"
+      }
+    },
+    {
+      "id": "date.differenceInBusinessDays.0003",
+      "fn": "date.differenceInBusinessDays",
+      "args": [
+        "2026-12-28",
+        "2026-12-22"
+      ],
+      "expect": {
+        "returns": -3
+      },
+      "rules": [
+        "date.R20"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R20"
+      }
+    },
+    {
+      "id": "date.differenceInBusinessDays.0004",
+      "fn": "date.differenceInBusinessDays",
+      "args": [
+        "2026-12-24",
+        "2026-12-24"
+      ],
+      "expect": {
+        "returns": 0
+      },
+      "rules": [
+        "date.R20"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R20"
+      }
+    },
+    {
+      "id": "date.differenceInBusinessDays.0005",
+      "fn": "date.differenceInBusinessDays",
+      "args": [
+        "2026-12-25",
+        "2026-12-25"
+      ],
+      "expect": {
+        "returns": 0
+      },
+      "rules": [
+        "date.R20",
+        "date.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R20"
+      }
+    },
+    {
+      "id": "date.differenceInBusinessDays.0006",
+      "fn": "date.differenceInBusinessDays",
+      "args": [
+        "2026-12-27",
+        "2026-12-26"
+      ],
+      "expect": {
+        "returns": 0
+      },
+      "rules": [
+        "date.R20",
+        "date.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R20"
+      }
+    },
+    {
+      "id": "date.differenceInBusinessDays.0007",
+      "fn": "date.differenceInBusinessDays",
+      "args": [
+        "2026-12-25",
+        "2026-12-28"
+      ],
+      "expect": {
+        "returns": 1
+      },
+      "rules": [
+        "date.R20",
+        "date.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R20"
+      }
+    },
+    {
+      "id": "date.differenceInBusinessDays.0008",
+      "fn": "date.differenceInBusinessDays",
+      "args": [
+        "2026-07-08",
+        "2026-07-10"
+      ],
+      "expect": {
+        "returns": 2
+      },
+      "rules": [
+        "date.R20",
+        "date.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R20"
+      }
+    },
+    {
+      "id": "date.differenceInBusinessDays.0009",
+      "fn": "date.differenceInBusinessDays",
+      "args": [
+        "2026-07-08",
+        "2026-07-10"
+      ],
+      "options": {
+        "uf": "SP"
+      },
+      "expect": {
+        "returns": 1
+      },
+      "rules": [
+        "date.R20",
+        "date.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R20"
+      }
+    },
+    {
+      "id": "date.differenceInBusinessDays.0010",
+      "fn": "date.differenceInBusinessDays",
+      "args": [
+        "1926-01-01",
+        "2026-01-01"
+      ],
+      "expect": {
+        "returns": 25419
+      },
+      "rules": [
+        "date.R20"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R20"
+      }
+    },
+    {
+      "id": "date.differenceInBusinessDays.0011",
+      "fn": "date.differenceInBusinessDays",
+      "args": [
+        null,
+        "2026-12-24"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-10"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "date.differenceInBusinessDays.0012",
+      "fn": "date.differenceInBusinessDays",
+      "args": [
+        "2026-12-24",
+        null
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-10"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "date.differenceInBusinessDays.0013",
+      "fn": "date.differenceInBusinessDays",
+      "args": [
+        "2026-02-30",
+        "2026-12-24"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-10"
+      }
+    },
+    {
+      "id": "date.differenceInBusinessDays.0014",
+      "fn": "date.differenceInBusinessDays",
+      "args": [
+        "2026-12-24",
+        "2026-12-24 "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-262"
+      }
+    },
+    {
+      "id": "date.differenceInBusinessDays.0015",
+      "fn": "date.differenceInBusinessDays",
+      "args": [
+        "                                                                                                                                                                                                                                                      2026-12-24",
+        "2026-12-28"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-262"
+      }
+    },
+    {
+      "id": "date.differenceInBusinessDays.0016",
+      "fn": "date.differenceInBusinessDays",
+      "args": [
+        "２０２６-12-24",
+        "2026-12-28"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "date.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "date.differenceInBusinessDays.0017",
+      "fn": "date.differenceInBusinessDays",
+      "args": [
+        "2026-12-24",
+        "2026-12-28"
+      ],
+      "options": {
+        "uf": "ES"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-57"
+      }
+    },
+    {
+      "id": "date.differenceInBusinessDays.0018",
+      "fn": "date.differenceInBusinessDays",
+      "args": [
+        "2026-02-30",
+        "2026-12-24"
+      ],
+      "options": {
+        "uf": "ES"
+      },
+      "expect": {
+        "error": {
+          "kind": "unsupported"
+        }
+      },
+      "rules": [
+        "date.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-12"
+      }
+    },
+    {
+      "id": "date.differenceInBusinessDays.0019",
+      "fn": "date.differenceInBusinessDays",
+      "args": [
+        "2026-12-24",
+        "2026-12-28"
+      ],
+      "options": {
+        "uf": "XX"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "date.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
       }
     },
     {

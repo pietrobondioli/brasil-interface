@@ -8,10 +8,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/calendar"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/number"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/calendar"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/number"
 )
 
 // Holiday is one holiday of a year: its ISO date, its name in Portuguese, and its scope, BR for a national
@@ -184,6 +184,185 @@ func easter(year int64) int64 {
 	late := (golden + 11*epact + 22*toSunday) / 451
 	n := epact + toSunday - 7*late + 114
 	return calendar.Day(year, n/31, n%31+1)
+}
+
+// BusinessDayOption configures the business-day functions: the UF whose holidays also count (date.R17).
+type BusinessDayOption func(*businessDayOptions)
+
+type businessDayOptions struct {
+	uf *string
+}
+
+// IsBusinessDayOption is the option type of IsBusinessDay.
+type IsBusinessDayOption = BusinessDayOption
+
+// AddBusinessDaysOption is the option type of AddBusinessDays.
+type AddBusinessDaysOption = BusinessDayOption
+
+// SubBusinessDaysOption is the option type of SubBusinessDays.
+type SubBusinessDaysOption = BusinessDayOption
+
+// DifferenceInBusinessDaysOption is the option type of DifferenceInBusinessDays.
+type DifferenceInBusinessDaysOption = BusinessDayOption
+
+func withUf(uf string) BusinessDayOption {
+	return func(o *businessDayOptions) { o.uf = &uf }
+}
+
+// IsBusinessDayWithUf also counts the holidays of the UF (date.R6). Without it only the national ones count (R8).
+func IsBusinessDayWithUf(uf string) BusinessDayOption { return withUf(uf) }
+
+// AddBusinessDaysWithUf is IsBusinessDayWithUf for AddBusinessDays.
+func AddBusinessDaysWithUf(uf string) BusinessDayOption { return withUf(uf) }
+
+// SubBusinessDaysWithUf is IsBusinessDayWithUf for SubBusinessDays.
+func SubBusinessDaysWithUf(uf string) BusinessDayOption { return withUf(uf) }
+
+// DifferenceInBusinessDaysWithUf is IsBusinessDayWithUf for DifferenceInBusinessDays.
+func DifferenceInBusinessDaysWithUf(uf string) BusinessDayOption { return withUf(uf) }
+
+// firstDay and lastDay bound the dates (C-SIG-10): 0001-01-01 and 9999-12-31.
+var (
+	firstDay = calendar.Day(1, 1, 1)
+	lastDay  = calendar.Day(9999, 12, 31)
+)
+
+// businessDays is the calendar of one scope (date.R17). Each year's holidays are read once (DEC-261).
+type businessDays struct {
+	rows  []*holidaysRow
+	years map[int64]map[int64]bool
+}
+
+func newBusinessDays(rows []*holidaysRow) *businessDays {
+	return &businessDays{rows: rows, years: map[int64]map[int64]bool{}}
+}
+
+// holidays is the set of holiday days of a year, read once per year.
+func (c *businessDays) holidays(year int64) map[int64]bool {
+	if h, ok := c.years[year]; ok {
+		return h
+	}
+	h := map[int64]bool{}
+	for _, r := range c.rows {
+		if iso, ok := dateOf(r, year); ok {
+			d, _ := calendar.Parse(iso)
+			h[d] = true
+		}
+	}
+	c.years[year] = h
+	return h
+}
+
+// business reports Monday to Friday, and not a holiday of the scope.
+func (c *businessDays) business(day int64) bool {
+	if w := calendar.Weekday(day); w == 0 || w == 6 {
+		return false
+	}
+	return !c.holidays(calendar.Year(day))[day]
+}
+
+// rangeMessage is the message of an out_of_range result (C-SIG-10).
+const rangeMessage = "the result is outside 0001-01-01 to 9999-12-31"
+
+// nthBusinessDay steps from day, by step, past n business days. False when the walk leaves the range.
+func nthBusinessDay(cal *businessDays, day, n, step int64) (int64, bool) {
+	cur := day
+	for left := n; left > 0; {
+		cur += step
+		if cur < firstDay || cur > lastDay {
+			return 0, false
+		}
+		if cal.business(cur) {
+			left--
+		}
+	}
+	return cur, true
+}
+
+// IsBusinessDay reports whether a date is a business day: Monday to Friday and not a holiday of the scope
+// (date.R17). A date that does not exist is false (C-SIG-1, DEC-260). A UF on hold is unsupported (R7).
+func IsBusinessDay(date string, opts ...BusinessDayOption) (bool, error) {
+	o := norm.Options(opts)
+	rows, err := holidayRows("date.isBusinessDay", o.uf)
+	if err != nil {
+		return false, err
+	}
+	day, ok := calendar.Parse(date)
+	if !ok {
+		return false, nil
+	}
+	return newBusinessDays(rows).business(day), nil
+}
+
+// walk moves n business days from a date: forward for step 1, back for step -1. The UF, then n, then the date
+// are checked (C-SIG-12). Each business day is at least one day away, so more days than are left is out of range.
+func walk(fn, rule, date string, n int64, opts []BusinessDayOption, step int64) (string, error) {
+	o := norm.Options(opts)
+	rows, err := holidayRows(fn, o.uf)
+	if err != nil {
+		return "", err
+	}
+	if n < 0 {
+		return "", norm.Fail(brasilinterface.KindInvalidArgument, fn, "n", rule, "n must be a whole number, 0 or more")
+	}
+	day, ok := calendar.Parse(date)
+	if !ok {
+		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", "date.R2", "the date is not a real day")
+	}
+	outOfRange := norm.Fail(brasilinterface.KindOutOfRange, fn, "", rule, rangeMessage)
+	room := lastDay - day
+	if step < 0 {
+		room = day - firstDay
+	}
+	if n > room {
+		return "", outOfRange
+	}
+	cur, ok := nthBusinessDay(newBusinessDays(rows), day, n, step)
+	if !ok {
+		return "", outOfRange
+	}
+	iso, _ := calendar.ISO(cur)
+	return iso, nil
+}
+
+// AddBusinessDays returns the n-th business day after the date. n 0 returns the date unchanged (date.R18).
+// n below 0 is invalid_argument, a bad date is invalid_input, and a result past 9999-12-31 is out_of_range.
+func AddBusinessDays(date string, n int64, opts ...BusinessDayOption) (string, error) {
+	return walk("date.addBusinessDays", "date.R18", date, n, opts, 1)
+}
+
+// SubBusinessDays returns the n-th business day before the date. n 0 returns the date unchanged (date.R19).
+// A result before 0001-01-01 is out_of_range.
+func SubBusinessDays(date string, n int64, opts ...BusinessDayOption) (string, error) {
+	return walk("date.subBusinessDays", "date.R19", date, n, opts, -1)
+}
+
+// DifferenceInBusinessDays counts the business days after startDate up to and including endDate (date.R20). When
+// endDate is before startDate the count is negative.
+func DifferenceInBusinessDays(startDate, endDate string, opts ...BusinessDayOption) (int64, error) {
+	const fn = "date.differenceInBusinessDays"
+	o := norm.Options(opts)
+	rows, err := holidayRows(fn, o.uf)
+	if err != nil {
+		return 0, err
+	}
+	start, okStart := calendar.Parse(startDate)
+	end, okEnd := calendar.Parse(endDate)
+	if !okStart || !okEnd {
+		return 0, norm.Fail(brasilinterface.KindInvalidInput, fn, "", "date.R2", "a date is not a real day")
+	}
+	lo, hi, sign := start, end, int64(1)
+	if start > end {
+		lo, hi, sign = end, start, -1
+	}
+	calendarOf := newBusinessDays(rows)
+	var count int64
+	for day := lo + 1; day <= hi; day++ {
+		if calendarOf.business(day) {
+			count++
+		}
+	}
+	return sign * count, nil
 }
 
 var months = [12]string{

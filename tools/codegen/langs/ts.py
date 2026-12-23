@@ -92,9 +92,20 @@ def registry_entry(d: model.Domain, f: model.Function) -> list[str]:
     return [
         f'  "{f.id}": {{',
         f"    options: [{', '.join(json.dumps(o.name) for o in f.options)}],",
-        *wrap(f"    call: {arrow_params(f)} =>", f"{ns(d)}.{f.op}({', '.join(args)}),", pad="    "),
+        *call_lines(f"    call: {arrow_params(f)} =>", f"{ns(d)}.{f.op}", args),
         "  },",
     ]
+
+
+def call_lines(head: str, callee: str, args: list[str]) -> list[str]:
+    """Return a registry call: on the head line, on its own line, or with one argument per line, as Biome breaks it."""
+    one = f"{head} {callee}({', '.join(args)}),"
+    if len(one) <= WIDTH:
+        return [one]
+    body = f"      {callee}({', '.join(args)}),"
+    if len(body) <= WIDTH:
+        return [head, body]
+    return [head, f"      {callee}(", *(f"        {a}," for a in args), "      ),"]
 
 
 def domain_imports(domains: list[model.Domain], up: str = "..") -> list[str]:

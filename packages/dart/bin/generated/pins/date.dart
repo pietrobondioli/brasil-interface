@@ -8,5 +8,26 @@ typedef PinDateGetHolidays = List<date.Holiday> Function(
   String? uf,
 });
 const PinDateGetHolidays pinDateGetHolidays = date.getHolidays;
+typedef PinDateIsBusinessDay = bool Function(String date, {String? uf});
+const PinDateIsBusinessDay pinDateIsBusinessDay = date.isBusinessDay;
+typedef PinDateAddBusinessDays = String Function(
+  String date,
+  int n, {
+  String? uf,
+});
+const PinDateAddBusinessDays pinDateAddBusinessDays = date.addBusinessDays;
+typedef PinDateSubBusinessDays = String Function(
+  String date,
+  int n, {
+  String? uf,
+});
+const PinDateSubBusinessDays pinDateSubBusinessDays = date.subBusinessDays;
+typedef PinDateDifferenceInBusinessDays = int Function(
+  String startDate,
+  String endDate, {
+  String? uf,
+});
+const PinDateDifferenceInBusinessDays pinDateDifferenceInBusinessDays =
+    date.differenceInBusinessDays;
 typedef PinDateConvertToWords = String Function(String value);
 const PinDateConvertToWords pinDateConvertToWords = date.convertToWords;

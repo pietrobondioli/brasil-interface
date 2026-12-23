@@ -4,8 +4,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cns"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/cns"
 )
 
 func TestIsValidChecksTheDefinitiveAndProvisionalNumbers(t *testing.T) {

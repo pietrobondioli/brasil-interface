@@ -6,7 +6,7 @@ package eval
 import (
 	"maps"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/suframa"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/suframa"
 )
 
 func init() {

@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/isbn"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/isbn"
 )
 
 // isbnHyphenated is a valid ISBN-13 with hyphens.

@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/renavam"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/renavam"
 )
 
 func TestIsValid(t *testing.T) {

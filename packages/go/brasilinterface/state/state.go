@@ -6,8 +6,8 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
 // Info is one UF: its 2-digit IBGE code, its abbreviation, its name as IBGE writes it, and its region code.

@@ -9,10 +9,10 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/calendar"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/client"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/jsonnum"
+	apis "github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/internal/calendar"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/internal/client"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/internal/jsonnum"
 )
 
 const (

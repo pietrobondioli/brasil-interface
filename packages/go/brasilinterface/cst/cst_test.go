@@ -3,7 +3,7 @@ package cst_test
 import (
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cst"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/cst"
 )
 
 func TestIsValid(t *testing.T) {

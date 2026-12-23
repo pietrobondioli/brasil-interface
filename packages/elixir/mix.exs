@@ -19,7 +19,7 @@ defmodule BrasilInterface.MixProject do
         files: ~w(lib .formatter.exs mix.exs README* LICENSE* cbo.NOTICE.md),
         links: %{
           "GitHub" =>
-            "https://github.com/pietrobondioli/brasil-interface/tree/main/packages/elixir"
+            "https://github.com/brasil-interface/brasil-interface/tree/main/packages/elixir"
         },
         exclude_patterns: [~r"/brasil_interface/(eval\.ex|registry\.ex|registry/)", ~r"/mix/"]
       ],

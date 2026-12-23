@@ -16,7 +16,7 @@ defmodule BrasilInterface.Apis.MixProject do
         licenses: ["MIT"],
         links: %{
           "GitHub" =>
-            "https://github.com/pietrobondioli/brasil-interface/tree/main/packages/elixir/apis"
+            "https://github.com/brasil-interface/brasil-interface/tree/main/packages/elixir/apis"
         },
         exclude_patterns: [~r"/apis/(eval\.ex|registry\.ex|registry/)", ~r"/mix/"]
       ],

@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/eval"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/internal/eval"
 )
 
 // exit is os.Exit, a variable so a test can see the failure path.

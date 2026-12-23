@@ -4,7 +4,7 @@ package csosn
 import (
 	"slices"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
 // codes are the 10 codes of Annex III-A (csosn.R3).

@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/check"
 )
 
 // failingReader is a random source that always fails.

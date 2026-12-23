@@ -132,3 +132,87 @@ fn an_unknown_function_is_refused() -> TestResult {
     }
     Ok(())
 }
+
+/// A count or a year that JSON writes past i64, or as -0, reaches the library as the other languages see it.
+#[test]
+fn a_whole_number_past_i64_and_minus_zero_are_judged_like_the_other_languages() -> TestResult {
+    let options = Map::new();
+    let huge: Value = serde_json::from_str("18446744073709551615")?;
+    let past_i64: Value = serde_json::from_str("9223372036854775808")?;
+    let over_u64: Value = serde_json::from_str("18446744073709551616")?;
+    let below_i64: Value = serde_json::from_str("-9223372036854775809")?;
+    let minus_zero: Value = serde_json::from_str("-0")?;
+    let day = json!("2026-12-24");
+    for n in [huge, past_i64, over_u64] {
+        let args = [day.clone(), n];
+        let err = call::run(&Request {
+            id: "date.addBusinessDays",
+            args: &args,
+            options: &options,
+        });
+        assert!(
+            matches!(
+                err,
+                Err(Failure::Library {
+                    kind: "out_of_range",
+                    ..
+                })
+            ),
+            "a count past i64 is out_of_range"
+        );
+    }
+    let args = [day.clone(), below_i64];
+    let err = call::run(&Request {
+        id: "date.addBusinessDays",
+        args: &args,
+        options: &options,
+    });
+    assert!(
+        matches!(
+            err,
+            Err(Failure::Library {
+                kind: "invalid_argument",
+                ..
+            })
+        ),
+        "a count below i64 is invalid_argument"
+    );
+    let args = [day, minus_zero.clone()];
+    let same = call::run(&Request {
+        id: "date.addBusinessDays",
+        args: &args,
+        options: &options,
+    });
+    assert_eq!(same.expect("-0 is 0"), json!("2026-12-24"));
+    for year in [minus_zero, serde_json::from_str("18446744073709551616")?] {
+        let args = [year];
+        let err = call::run(&Request {
+            id: "date.getHolidays",
+            args: &args,
+            options: &options,
+        });
+        assert!(
+            matches!(
+                err,
+                Err(Failure::Library {
+                    kind: "invalid_argument",
+                    ..
+                })
+            ),
+            "a year past i64 is invalid_argument"
+        );
+    }
+    Ok(())
+}
+
+/// A float inside the i64 range is not a whole number the reader takes: it is refused as before, since
+/// what a float count means is still open.
+#[test]
+fn a_float_inside_the_i64_range_is_refused_as_a_request() -> TestResult {
+    refusal(
+        "date.addBusinessDays",
+        &[json!("2026-12-24"), json!(2.0)],
+        &json!({}),
+    )?;
+    Ok(())
+}

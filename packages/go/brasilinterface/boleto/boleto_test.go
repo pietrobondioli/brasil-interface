@@ -3,7 +3,7 @@ package boleto_test
 import (
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/boleto"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/boleto"
 )
 
 // TestGenerateIsValidAndGetInfoAccepts checks that every draw, plain or formatted, passes IsValid and that
