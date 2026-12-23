@@ -34,7 +34,7 @@ Fonte: IBGE/CONCLA — CNAE-Subclasses 2.3: livro (© IBGE. 2020) e API de subcl
 - Livro: IBGE/CONCLA, CNAE-Subclasses para Uso da Administração Pública, Versão 2.3 (ISBN 978-65-87201-07-8)
 - API: https://servicodados.ibge.gov.br/api/v2/cnae/subclasses
 
-Terms: neither the book nor the API states a licence. The table is treated as data.municipalities is (DEC-214, DEC-66): reuse, redistribution and commercial use with attribution are taken on the basis of Decreto nº 8.777/2016 (Art. 2º III and Art. 3º IV) and LAI (Lei nº 12.527/2011, Art. 8º §3º II–III). IBGE's library page says that selected data from its publications may be used by third parties in publications, citing IBGE as the source (read from a search result; check the page before a release).
+Terms: neither the book nor the API states a licence. The table is treated the way data.municipalities is (DEC-214, DEC-66): reuse, redistribution and commercial use with attribution are taken on the basis of the Decreto nº 8.777/2016 (Art. 2º III and Art. 3º IV) and LAI (Lei nº 12.527/2011, Art. 8º §3º II–III).
 
 Changes: the 1,332 subclass codes and their descricao text, unchanged, sorted by code. Left out: 8 codes of version 2.2 that the 2.3 list does not have (spec/decisions/source-gaps/cnae.md).
 
