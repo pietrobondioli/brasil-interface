@@ -112,6 +112,13 @@ class ApisHttpTest < Minitest::Test
     assert_nil Http.retry_after("Sun, 06 Nov 2027 24:00:00 GMT")
   end
 
+  def test_numbers_as_text_wraps_each_number_and_takes_an_unclosed_string_whole
+    assert_equal '[{"\\u0001":"1.5"},"a\\"1"]', Http.numbers_as_text('[1.5,"a\\"1"]')
+    unclosed = '"' + ('\\"' * 100_000)
+
+    assert_equal unclosed, Http.numbers_as_text(unclosed)
+  end
+
   def test_json_of_is_nil_for_text_that_is_not_json
     assert_nil Http.json_of("<html>")
     assert_equal [1], Http.json_of("[1]")

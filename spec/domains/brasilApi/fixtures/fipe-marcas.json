@@ -1,0 +1,984 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://brasilapi.com.br/api/fipe/marcas/v1"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": [
+        {
+          "nome": "Acura",
+          "valor": "1"
+        },
+        {
+          "nome": "Agrale",
+          "valor": "2"
+        },
+        {
+          "nome": "Alfa Romeo",
+          "valor": "3"
+        },
+        {
+          "nome": "AM Gen",
+          "valor": "4"
+        },
+        {
+          "nome": "Asia Motors",
+          "valor": "5"
+        },
+        {
+          "nome": "Audi",
+          "valor": "6"
+        },
+        {
+          "nome": "BMW",
+          "valor": "7"
+        },
+        {
+          "nome": "BRM",
+          "valor": "8"
+        },
+        {
+          "nome": "Cadillac",
+          "valor": "10"
+        },
+        {
+          "nome": "CBT Jipe",
+          "valor": "11"
+        },
+        {
+          "nome": "Chrysler",
+          "valor": "12"
+        },
+        {
+          "nome": "Citroën",
+          "valor": "13"
+        },
+        {
+          "nome": "Cross Lander",
+          "valor": "14"
+        },
+        {
+          "nome": "Daewoo",
+          "valor": "15"
+        },
+        {
+          "nome": "Daihatsu",
+          "valor": "16"
+        },
+        {
+          "nome": "Dodge",
+          "valor": "17"
+        },
+        {
+          "nome": "Engesa",
+          "valor": "18"
+        },
+        {
+          "nome": "Envemo",
+          "valor": "19"
+        },
+        {
+          "nome": "Ferrari",
+          "valor": "20"
+        },
+        {
+          "nome": "Fiat",
+          "valor": "21"
+        },
+        {
+          "nome": "Ford",
+          "valor": "22"
+        },
+        {
+          "nome": "GM - Chevrolet",
+          "valor": "23"
+        },
+        {
+          "nome": "Gurgel",
+          "valor": "24"
+        },
+        {
+          "nome": "Honda",
+          "valor": "25"
+        },
+        {
+          "nome": "Hyundai",
+          "valor": "26"
+        },
+        {
+          "nome": "Isuzu",
+          "valor": "27"
+        },
+        {
+          "nome": "Jaguar",
+          "valor": "28"
+        },
+        {
+          "nome": "Jeep",
+          "valor": "29"
+        },
+        {
+          "nome": "JPX",
+          "valor": "30"
+        },
+        {
+          "nome": "Kia Motors",
+          "valor": "31"
+        },
+        {
+          "nome": "Lada",
+          "valor": "32"
+        },
+        {
+          "nome": "Land Rover",
+          "valor": "33"
+        },
+        {
+          "nome": "Lexus",
+          "valor": "34"
+        },
+        {
+          "nome": "Lotus",
+          "valor": "35"
+        },
+        {
+          "nome": "Maserati",
+          "valor": "36"
+        },
+        {
+          "nome": "Matra",
+          "valor": "37"
+        },
+        {
+          "nome": "Mazda",
+          "valor": "38"
+        },
+        {
+          "nome": "Mercedes-Benz",
+          "valor": "39"
+        },
+        {
+          "nome": "Mercury",
+          "valor": "40"
+        },
+        {
+          "nome": "Mitsubishi",
+          "valor": "41"
+        },
+        {
+          "nome": "Miura",
+          "valor": "42"
+        },
+        {
+          "nome": "Nissan",
+          "valor": "43"
+        },
+        {
+          "nome": "Peugeot",
+          "valor": "44"
+        },
+        {
+          "nome": "Plymouth",
+          "valor": "45"
+        },
+        {
+          "nome": "Pontiac",
+          "valor": "46"
+        },
+        {
+          "nome": "Porsche",
+          "valor": "47"
+        },
+        {
+          "nome": "Renault",
+          "valor": "48"
+        },
+        {
+          "nome": "Rover",
+          "valor": "49"
+        },
+        {
+          "nome": "Saab",
+          "valor": "50"
+        },
+        {
+          "nome": "Saturn",
+          "valor": "51"
+        },
+        {
+          "nome": "Seat",
+          "valor": "52"
+        },
+        {
+          "nome": "Subaru",
+          "valor": "54"
+        },
+        {
+          "nome": "Suzuki",
+          "valor": "55"
+        },
+        {
+          "nome": "Toyota",
+          "valor": "56"
+        },
+        {
+          "nome": "Troller",
+          "valor": "57"
+        },
+        {
+          "nome": "Volvo",
+          "valor": "58"
+        },
+        {
+          "nome": "VW - VolksWagen",
+          "valor": "59"
+        },
+        {
+          "nome": "ADLY",
+          "valor": "60"
+        },
+        {
+          "nome": "AGRALE",
+          "valor": "61"
+        },
+        {
+          "nome": "APRILIA",
+          "valor": "62"
+        },
+        {
+          "nome": "ATALA",
+          "valor": "63"
+        },
+        {
+          "nome": "BAJAJ",
+          "valor": "64"
+        },
+        {
+          "nome": "BETA",
+          "valor": "65"
+        },
+        {
+          "nome": "BIMOTA",
+          "valor": "66"
+        },
+        {
+          "nome": "BMW",
+          "valor": "67"
+        },
+        {
+          "nome": "BRANDY",
+          "valor": "68"
+        },
+        {
+          "nome": "byCristo",
+          "valor": "69"
+        },
+        {
+          "nome": "CAGIVA",
+          "valor": "70"
+        },
+        {
+          "nome": "CALOI",
+          "valor": "71"
+        },
+        {
+          "nome": "DAELIM",
+          "valor": "72"
+        },
+        {
+          "nome": "DERBI",
+          "valor": "73"
+        },
+        {
+          "nome": "DUCATI",
+          "valor": "74"
+        },
+        {
+          "nome": "EMME",
+          "valor": "75"
+        },
+        {
+          "nome": "GAS GAS",
+          "valor": "76"
+        },
+        {
+          "nome": "HARLEY-DAVIDSON",
+          "valor": "77"
+        },
+        {
+          "nome": "HARTFORD",
+          "valor": "78"
+        },
+        {
+          "nome": "HERO",
+          "valor": "79"
+        },
+        {
+          "nome": "HONDA",
+          "valor": "80"
+        },
+        {
+          "nome": "HUSABERG",
+          "valor": "81"
+        },
+        {
+          "nome": "HUSQVARNA",
+          "valor": "82"
+        },
+        {
+          "nome": "KAWASAKI",
+          "valor": "85"
+        },
+        {
+          "nome": "KTM",
+          "valor": "87"
+        },
+        {
+          "nome": "L'AQUILA",
+          "valor": "88"
+        },
+        {
+          "nome": "LAVRALE",
+          "valor": "89"
+        },
+        {
+          "nome": "MOTO GUZZI",
+          "valor": "90"
+        },
+        {
+          "nome": "MV AGUSTA",
+          "valor": "91"
+        },
+        {
+          "nome": "MVK",
+          "valor": "92"
+        },
+        {
+          "nome": "ORCA",
+          "valor": "93"
+        },
+        {
+          "nome": "PEUGEOT",
+          "valor": "94"
+        },
+        {
+          "nome": "PIAGGIO",
+          "valor": "95"
+        },
+        {
+          "nome": "SANYANG",
+          "valor": "96"
+        },
+        {
+          "nome": "SIAMOTO",
+          "valor": "97"
+        },
+        {
+          "nome": "SUNDOWN",
+          "valor": "98"
+        },
+        {
+          "nome": "SUZUKI",
+          "valor": "99"
+        },
+        {
+          "nome": "TRIUMPH",
+          "valor": "100"
+        },
+        {
+          "nome": "YAMAHA",
+          "valor": "101"
+        },
+        {
+          "nome": "AGRALE",
+          "valor": "102"
+        },
+        {
+          "nome": "CHEVROLET",
+          "valor": "103"
+        },
+        {
+          "nome": "FIAT",
+          "valor": "104"
+        },
+        {
+          "nome": "FORD",
+          "valor": "105"
+        },
+        {
+          "nome": "GMC",
+          "valor": "106"
+        },
+        {
+          "nome": "MARCOPOLO",
+          "valor": "108"
+        },
+        {
+          "nome": "MERCEDES-BENZ",
+          "valor": "109"
+        },
+        {
+          "nome": "NAVISTAR",
+          "valor": "110"
+        },
+        {
+          "nome": "NEOBUS",
+          "valor": "111"
+        },
+        {
+          "nome": "PUMA-ALFA",
+          "valor": "112"
+        },
+        {
+          "nome": "SAAB-SCANIA",
+          "valor": "113"
+        },
+        {
+          "nome": "SCANIA",
+          "valor": "114"
+        },
+        {
+          "nome": "VOLKSWAGEN",
+          "valor": "115"
+        },
+        {
+          "nome": "VOLVO",
+          "valor": "116"
+        },
+        {
+          "nome": "BUELL",
+          "valor": "117"
+        },
+        {
+          "nome": "KASINSKI",
+          "valor": "118"
+        },
+        {
+          "nome": "TRAXX",
+          "valor": "119"
+        },
+        {
+          "nome": "Walk",
+          "valor": "120"
+        },
+        {
+          "nome": "CICCOBUS",
+          "valor": "121"
+        },
+        {
+          "nome": "IVECO",
+          "valor": "122"
+        },
+        {
+          "nome": "Bugre",
+          "valor": "123"
+        },
+        {
+          "nome": "SSANGYONG",
+          "valor": "125"
+        },
+        {
+          "nome": "MIZA",
+          "valor": "126"
+        },
+        {
+          "nome": "LOBINI",
+          "valor": "127"
+        },
+        {
+          "nome": "FYM",
+          "valor": "128"
+        },
+        {
+          "nome": "KAHENA",
+          "valor": "129"
+        },
+        {
+          "nome": "BRAVA",
+          "valor": "130"
+        },
+        {
+          "nome": "AMAZONAS",
+          "valor": "131"
+        },
+        {
+          "nome": "FOX",
+          "valor": "132"
+        },
+        {
+          "nome": "GREEN",
+          "valor": "133"
+        },
+        {
+          "nome": "SHINERAY",
+          "valor": "134"
+        },
+        {
+          "nome": "WUYANG",
+          "valor": "135"
+        },
+        {
+          "nome": "CHANA",
+          "valor": "136"
+        },
+        {
+          "nome": "DAYANG",
+          "valor": "137"
+        },
+        {
+          "nome": "HAOBAO",
+          "valor": "138"
+        },
+        {
+          "nome": "LERIVO",
+          "valor": "139"
+        },
+        {
+          "nome": "Mahindra",
+          "valor": "140"
+        },
+        {
+          "nome": "JIAPENG VOLCANO",
+          "valor": "141"
+        },
+        {
+          "nome": "DAYUN",
+          "valor": "142"
+        },
+        {
+          "nome": "GARINNI",
+          "valor": "143"
+        },
+        {
+          "nome": "WALKBUS",
+          "valor": "144"
+        },
+        {
+          "nome": "DAFRA",
+          "valor": "145"
+        },
+        {
+          "nome": "Malaguti",
+          "valor": "146"
+        },
+        {
+          "nome": "EFFA",
+          "valor": "147"
+        },
+        {
+          "nome": "Lon-V",
+          "valor": "148"
+        },
+        {
+          "nome": "Fibravan",
+          "valor": "149"
+        },
+        {
+          "nome": "BRP",
+          "valor": "150"
+        },
+        {
+          "nome": "JONNY",
+          "valor": "151"
+        },
+        {
+          "nome": "HAFEI",
+          "valor": "152"
+        },
+        {
+          "nome": "GREAT WALL",
+          "valor": "153"
+        },
+        {
+          "nome": "JINBEI",
+          "valor": "154"
+        },
+        {
+          "nome": "BUENO",
+          "valor": "155"
+        },
+        {
+          "nome": "MINI",
+          "valor": "156"
+        },
+        {
+          "nome": "smart",
+          "valor": "157"
+        },
+        {
+          "nome": "IROS",
+          "valor": "158"
+        },
+        {
+          "nome": "LANDUM",
+          "valor": "159"
+        },
+        {
+          "nome": "MRX",
+          "valor": "160"
+        },
+        {
+          "nome": "Caoa Chery/Chery",
+          "valor": "161"
+        },
+        {
+          "nome": "Benelli",
+          "valor": "162"
+        },
+        {
+          "nome": "Wake",
+          "valor": "163"
+        },
+        {
+          "nome": "PEGASSI",
+          "valor": "164"
+        },
+        {
+          "nome": "TAC",
+          "valor": "165"
+        },
+        {
+          "nome": "SINOTRUK",
+          "valor": "166"
+        },
+        {
+          "nome": "MG",
+          "valor": "167"
+        },
+        {
+          "nome": "LIFAN",
+          "valor": "168"
+        },
+        {
+          "nome": "Fyber",
+          "valor": "170"
+        },
+        {
+          "nome": "LAMBORGHINI",
+          "valor": "171"
+        },
+        {
+          "nome": "REGAL RAPTOR",
+          "valor": "173"
+        },
+        {
+          "nome": "JOHNNYPAG",
+          "valor": "174"
+        },
+        {
+          "nome": "MAGRÃO TRICICLOS",
+          "valor": "175"
+        },
+        {
+          "nome": "TARGOS",
+          "valor": "176"
+        },
+        {
+          "nome": "JAC",
+          "valor": "177"
+        },
+        {
+          "nome": "LIFAN",
+          "valor": "178"
+        },
+        {
+          "nome": "EFFA-JMC",
+          "valor": "179"
+        },
+        {
+          "nome": "VENTO",
+          "valor": "180"
+        },
+        {
+          "nome": "HYUNDAI",
+          "valor": "181"
+        },
+        {
+          "nome": "CHANGAN",
+          "valor": "182"
+        },
+        {
+          "nome": "SHINERAY",
+          "valor": "183"
+        },
+        {
+          "nome": "MAN",
+          "valor": "184"
+        },
+        {
+          "nome": "RAM",
+          "valor": "185"
+        },
+        {
+          "nome": "RELY",
+          "valor": "186"
+        },
+        {
+          "nome": "TIGER",
+          "valor": "187"
+        },
+        {
+          "nome": "JAC",
+          "valor": "188"
+        },
+        {
+          "nome": "ASTON MARTIN",
+          "valor": "189"
+        },
+        {
+          "nome": "FOTON",
+          "valor": "190"
+        },
+        {
+          "nome": "FOTON",
+          "valor": "191"
+        },
+        {
+          "nome": "Royal Enfield",
+          "valor": "192"
+        },
+        {
+          "nome": "SHACMAN",
+          "valor": "193"
+        },
+        {
+          "nome": "MAXIBUS",
+          "valor": "194"
+        },
+        {
+          "nome": "Rolls-Royce",
+          "valor": "195"
+        },
+        {
+          "nome": "MASCARELLO",
+          "valor": "196"
+        },
+        {
+          "nome": "DAF",
+          "valor": "197"
+        },
+        {
+          "nome": "RIGUETE",
+          "valor": "198"
+        },
+        {
+          "nome": "GEELY",
+          "valor": "199"
+        },
+        {
+          "nome": "MOTORINO",
+          "valor": "200"
+        },
+        {
+          "nome": "MOTOCAR",
+          "valor": "201"
+        },
+        {
+          "nome": "INDIAN",
+          "valor": "202"
+        },
+        {
+          "nome": "HAOJUE",
+          "valor": "203"
+        },
+        {
+          "nome": "KYMCO",
+          "valor": "204"
+        },
+        {
+          "nome": "BEE",
+          "valor": "205"
+        },
+        {
+          "nome": "BEPOBUS",
+          "valor": "206"
+        },
+        {
+          "nome": "Baby",
+          "valor": "207"
+        },
+        {
+          "nome": "IVECO",
+          "valor": "208"
+        },
+        {
+          "nome": "FUSCO MOTOSEGURA",
+          "valor": "209"
+        },
+        {
+          "nome": "POLARIS",
+          "valor": "210"
+        },
+        {
+          "nome": "Mclaren",
+          "valor": "211"
+        },
+        {
+          "nome": "BULL",
+          "valor": "212"
+        },
+        {
+          "nome": "HITECH ELECTRIC",
+          "valor": "214"
+        },
+        {
+          "nome": "VOLTZ",
+          "valor": "215"
+        },
+        {
+          "nome": "AVELLOZ",
+          "valor": "216"
+        },
+        {
+          "nome": "CAB Motors",
+          "valor": "236"
+        },
+        {
+          "nome": "SUPER SOCO",
+          "valor": "237"
+        },
+        {
+          "nome": "BYD",
+          "valor": "238"
+        },
+        {
+          "nome": "NIU",
+          "valor": "239"
+        },
+        {
+          "nome": "GWM",
+          "valor": "240"
+        },
+        {
+          "nome": "D2D Motors",
+          "valor": "241"
+        },
+        {
+          "nome": "ZONTES",
+          "valor": "242"
+        },
+        {
+          "nome": "WATTS",
+          "valor": "243"
+        },
+        {
+          "nome": "Ventane Motors",
+          "valor": "244"
+        },
+        {
+          "nome": "Caoa Chery",
+          "valor": "245"
+        },
+        {
+          "nome": "DFSK",
+          "valor": "246"
+        },
+        {
+          "nome": "SERES",
+          "valor": "247"
+        },
+        {
+          "nome": "FEVER",
+          "valor": "248"
+        },
+        {
+          "nome": "FEVER",
+          "valor": "249"
+        },
+        {
+          "nome": "NETA",
+          "valor": "250"
+        },
+        {
+          "nome": "Jaecoo",
+          "valor": "251"
+        },
+        {
+          "nome": "Omoda",
+          "valor": "252"
+        },
+        {
+          "nome": "ZEEKR",
+          "valor": "253"
+        },
+        {
+          "nome": "GAC",
+          "valor": "254"
+        },
+        {
+          "nome": "MOTOMORINI",
+          "valor": "255"
+        },
+        {
+          "nome": "VESPA",
+          "valor": "256"
+        },
+        {
+          "nome": "ARROW",
+          "valor": "257"
+        },
+        {
+          "nome": "LEVA",
+          "valor": "258"
+        },
+        {
+          "nome": "Mobílli",
+          "valor": "259"
+        },
+        {
+          "nome": "Leapmotor",
+          "valor": "260"
+        },
+        {
+          "nome": "Hisun",
+          "valor": "261"
+        },
+        {
+          "nome": "SBM",
+          "valor": "262"
+        },
+        {
+          "nome": "Denza",
+          "valor": "263"
+        },
+        {
+          "nome": "Jetour",
+          "valor": "264"
+        },
+        {
+          "nome": "Caoa Changan",
+          "valor": "265"
+        },
+        {
+          "nome": "CFMOTO",
+          "valor": "266"
+        },
+        {
+          "nome": "SWM",
+          "valor": "267"
+        },
+        {
+          "nome": "VOGE",
+          "valor": "268"
+        },
+        {
+          "nome": "ARROW",
+          "valor": "269"
+        },
+        {
+          "nome": "VAMMO",
+          "valor": "270"
+        },
+        {
+          "nome": "BAIC",
+          "valor": "271"
+        }
+      ]
+    }
+  }
+]

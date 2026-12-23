@@ -1,4 +1,5 @@
 import { BrasilInterfaceApiError, badArgument } from "./errors.js";
+import { Item } from "./reply.js";
 
 /** Options of every client (C-NET-2). */
 export interface ClientOptions {
@@ -135,8 +136,19 @@ async function request(client: Client, path: string): Promise<Reply> {
   }
 }
 
+/** A 400 the service sends for the value: `invalid_input`, naming the field and the rule (brasilApi.R2). */
+export interface Refusal {
+  readonly field: string;
+  readonly rule: string;
+}
+
 /** GET with the C-NET-3 retries. Gives a 2xx or 404 reply, and raises for anything else. */
-export async function get(client: Client, path: string, attempt = 0): Promise<Reply> {
+export async function get(
+  client: Client,
+  path: string,
+  refusal?: Refusal,
+  attempt = 0,
+): Promise<Reply> {
   const wait = WAITS[attempt];
   let failure: BrasilInterfaceApiError;
   try {
@@ -144,8 +156,20 @@ export async function get(client: Client, path: string, attempt = 0): Promise<Re
     if ((reply.status >= 200 && reply.status < 300) || reply.status === 404) {
       return reply;
     }
-    const message = `${client.fn}: HTTP ${reply.status}`;
-    failure = new BrasilInterfaceApiError("upstream", client.fn, message, { rule: "C-ERR-2" });
+    failure =
+      reply.status === 400 && refusal !== undefined
+        ? new BrasilInterfaceApiError(
+            "invalid_input",
+            client.fn,
+            `${client.fn}: refused by the service`,
+            {
+              rule: refusal.rule,
+              field: refusal.field,
+            },
+          )
+        : new BrasilInterfaceApiError("upstream", client.fn, `${client.fn}: HTTP ${reply.status}`, {
+            rule: "C-ERR-2",
+          });
     if (!RETRY_STATUS.includes(reply.status)) {
       throw failure;
     }
@@ -161,32 +185,55 @@ export async function get(client: Client, path: string, attempt = 0): Promise<Re
   await new Promise((resolve) => {
     setTimeout(resolve, wait);
   });
-  return get(client, path, attempt + 1);
+  return get(client, path, refusal, attempt + 1);
+}
+
+// A string, or a JSON number. A string is matched first, so a number inside one is not a token. The closing quote
+// is optional: an unclosed string then takes the rest of the text, so matching never restarts inside it.
+const JSON_TOKEN = /"(?:[^"\\]|\\.)*"?|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/gu;
+
+/**
+ * The body with each JSON number written as `{"\u0001": "<its text>"}`, so JSON.parse keeps the digits of
+ * `0.0000001` and of `1e-3` (brasilApi.R18). Only an object with that key is a number; a string never is.
+ */
+export function numbersAsText(text: string): string {
+  return text.replace(JSON_TOKEN, (token) =>
+    token.startsWith('"') ? token : `{"\\u0001":"${token}"}`,
+  );
 }
 
 /** The JSON of a reply body, or undefined when it is not JSON: no reply shape accepts undefined. */
-export function jsonOf(text: string): unknown {
+export function jsonOf(text: string, keepNumbers = false): unknown {
   try {
-    return JSON.parse(text);
+    return JSON.parse(keepNumbers ? numbersAsText(text) : text);
   } catch {
     return undefined;
   }
 }
 
-/** The JSON of a 2xx reply. A 404 raises `not_found`. */
-export async function getJson(client: Client, path: string): Promise<unknown> {
-  const reply = await get(client, path);
+/** The record of a 2xx reply, or null for a 404 reply (C-NULL-1). Any other status raises (C-NET-3). */
+export async function recordOr404<T>(
+  client: Client,
+  path: string,
+  read: (raw: Item) => T,
+  refusal?: Refusal,
+): Promise<T | null> {
+  const reply = await get(client, path, refusal);
+  return reply.status === 404 ? null : read(new Item(client.fn, jsonOf(reply.text)));
+}
+
+/** The JSON of a 2xx reply. A 404 raises `not_found`. `keepNumbers` reads each number as its text (see numbersAsText). */
+export async function getJson(
+  client: Client,
+  path: string,
+  refusal?: Refusal,
+  keepNumbers = false,
+): Promise<unknown> {
+  const reply = await get(client, path, refusal);
   if (reply.status === 404) {
     throw new BrasilInterfaceApiError("not_found", client.fn, `${client.fn}: HTTP 404`, {
       rule: "C-ERR-2",
     });
   }
-  return jsonOf(reply.text);
-}
-
-/** A reply body outside the shape the rules give. */
-export function mismatch(fn: string): BrasilInterfaceApiError {
-  return new BrasilInterfaceApiError("upstream", fn, `${fn}: the reply has an unknown shape`, {
-    rule: "C-ERR-2",
-  });
+  return jsonOf(reply.text, keepNumbers);
 }

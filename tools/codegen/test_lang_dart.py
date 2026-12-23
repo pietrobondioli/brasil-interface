@@ -45,7 +45,7 @@ def make_domain(
         "title": {"en": "Demo"},
         "summary": {"en": "Demo."},
         "rules": [],
-        "functions": {"demo.x": function},
+        "functions": {"check": function},
         "cases": [],
     }
     if data is not None:
@@ -118,38 +118,47 @@ def test_fit_puts_each_item_on_its_own_line_when_too_wide() -> None:
     ]
 
 
-def test_option_lines_read_an_enum_by_name() -> None:
+def test_option_lines_check_an_enum_against_its_choices_then_read_it() -> None:
     d = make_domain([])
     opt = model.Option("mode", "enum<permissive,strict>", "permissive")
-    assert dart.option_lines(d, opt) == [
+    rule: model.ContractOption = {"name": "mode", "type": opt.type, "default": "permissive", "rule": "demo.R7"}
+    d.contract["functions"]["check"]["options"] = [rule]
+    assert dart.option_lines(d, make_fn(options=[opt]), opt) == [
         "final modeName = o.read('mode', 'permissive');",
+        "if (!demo.Mode.values.any((v) => v.name == modeName)) {",
+        "  throw badArgument(",
+        "    'demo.check',",
+        "    'mode',",
+        "    'demo.R7',",
+        "    'mode is not permissive or strict',",
+        "  );",
+        "}",
         "final mode = demo.Mode.values.byName(modeName);",
     ]
 
 
 def test_option_lines_read_a_bool_with_its_default() -> None:
     opt = model.Option("obfuscate", "bool", default=False)
-    assert dart.option_lines(make_domain([]), opt) == [
-        "final obfuscate = o.read('obfuscate', false);",
-    ]
+    lines = dart.option_lines(make_domain([]), make_fn(options=[opt]), opt)
+    assert lines == ["final obfuscate = o.read('obfuscate', false);"]
 
 
 def test_option_lines_read_a_time_in_seconds_as_a_duration() -> None:
     opt = model.Option("timeout", "int", default=10)
-    assert dart.option_lines(make_domain([]), opt) == [
-        "final timeout = Duration(seconds: o.read('timeout', 10));",
-    ]
+    lines = dart.option_lines(make_domain([]), make_fn(options=[opt]), opt)
+    assert lines == ["final timeout = Duration(seconds: o.read('timeout', 10));"]
 
 
 def test_option_lines_read_any_other_option_as_a_nullable_string() -> None:
     opt = model.Option("baseUrl", "string", "https://x")
-    assert dart.option_lines(make_domain([]), opt) == [
-        "final baseUrl = o.read<String?>('baseUrl', null);",
-    ]
+    lines = dart.option_lines(make_domain([]), make_fn(options=[opt]), opt)
+    assert lines == ["final baseUrl = o.read<String?>('baseUrl', null);"]
 
 
 def test_argument_line_reads_a_scalar() -> None:
-    assert dart.argument_line("demo.check", {"name": "value", "type": "string"}, 1) == ("final arg1 = a[1]! as String;")
+    assert dart.argument_line("demo.check", {"name": "value", "type": "string"}, 1) == (
+        "final arg1 = _text(a, 1, 'demo.check', 'value');"
+    )
 
 
 def test_argument_line_reads_a_record_through_its_helper() -> None:
@@ -183,7 +192,7 @@ def test_registry_entry_is_one_line_for_a_call_with_no_arguments() -> None:
 def test_registry_entry_is_a_block_when_an_argument_is_read() -> None:
     assert dart.registry_entry(CORE, make_domain([]), make_fn()) == [
         "  'demo.check': (a, o) {",
-        "    final arg0 = a[0]! as String;",
+        "    final arg0 = _text(a, 0, 'demo.check', 'value');",
         "    return demo.check(arg0);",
         "  },",
     ]
@@ -192,7 +201,7 @@ def test_registry_entry_is_a_block_when_an_argument_is_read() -> None:
 def test_registry_entry_marks_an_apis_entry_async_and_awaits_the_call() -> None:
     assert dart.registry_entry(APIS, make_domain([]), make_fn()) == [
         "  'demo.check': (a, o) async {",
-        "    final arg0 = a[0]! as String;",
+        "    final arg0 = _text(a, 0, 'demo.check', 'value');",
         "    return await demo.check(arg0);",
         "  },",
     ]
@@ -219,7 +228,7 @@ def test_registry_entry_stores_a_record_result_then_converts_it() -> None:
     fn = make_fn(returns="record<Info>")
     assert dart.registry_entry(CORE, make_domain([]), fn) == [
         "  'demo.check': (a, o) {",
-        "    final arg0 = a[0]! as String;",
+        "    final arg0 = _text(a, 0, 'demo.check', 'value');",
         "    final result = demo.check(arg0);",
         "    return _jsonInfo(result);",
         "  },",
@@ -255,6 +264,12 @@ def test_json_helper_wraps_a_long_record_one_field_per_line() -> None:
     assert lines[0] == "Map<String, Object?> _jsonInfo(demo.Info r) => {"
     assert lines[1] == "  'field0': r.field0,"
     assert lines[-1] == "};"
+
+
+def test_json_helper_moves_the_map_after_the_arrow_when_only_the_brace_is_too_wide() -> None:
+    record = "A" * 21  # the head up to `=>` is 80 columns, the brace makes it 82
+    lines = dart.json_helper(make_domain([], {record: {"uf": "string"}}), record)
+    assert lines == [f"Map<String, Object?> _json{record}(demo.{record} r) =>", "    {'uf': r.uf};"]
 
 
 def test_json_helper_puts_a_parameter_of_a_long_head_on_its_own_line() -> None:
@@ -306,8 +321,8 @@ def test_imports_lists_each_domain_library_sorted() -> None:
 
 
 def test_registry_area_lists_the_record_helpers_and_every_entry() -> None:
-    domain = make_domain([make_fn(returns="record<Info>")], {"Info": {"uf": "string"}})
-    text = dart.registry_area(CORE, domain)
+    fn = make_fn(params=[{"name": "n", "type": "int"}], returns="record<Info>")
+    text = dart.registry_area(CORE, make_domain([fn], {"Info": {"uf": "string"}}))
     assert text.startswith(f"// {model.HEADER}\n")
     assert "import 'package:brasil_interface/demo.dart' as demo;" in text
     assert "import 'package:brasil_interface/src/errors.dart';" not in text
@@ -324,8 +339,12 @@ def test_registry_area_adds_an_argument_record_helper_when_one_is_read() -> None
     assert "final arg0 = _info(a[0]! as Map<String, Object?>, 'demo.check');" in text
 
 
-def test_registry_area_imports_the_errors_only_when_a_record_helper_throws() -> None:
-    assert "src/errors.dart" not in dart.registry_area(CORE, make_domain([make_fn()]))
+def test_registry_area_imports_the_errors_only_when_a_reader_or_option_check_throws() -> None:
+    int_only = make_fn(params=[{"name": "n", "type": "int"}])
+    assert "src/errors.dart" not in dart.registry_area(CORE, make_domain([int_only]))
+    text = dart.registry_area(CORE, make_domain([make_fn()]))
+    assert "import 'package:brasil_interface/src/errors.dart';" in text
+    assert "String _text(List<Object?> a, int i, String fn, String field) {" in text
 
 
 def test_registry_index_joins_the_declared_options_and_entries_of_each_area() -> None:
@@ -460,3 +479,9 @@ def test_declared_keeps_one_entry_on_the_map_line_only_without_names() -> None:
     assert "demoDeclared = {\n  'demo.isValid': ['mode'],\n};" in text
     long = "\n".join(dart.declared_area(make_domain([make_fn(op="x" * 60)])))
     assert f"demoDeclared = {{\n  'demo.{'x' * 60}': [],\n}};" in long
+
+
+def test_an_option_with_no_rule_in_its_contract_is_refused_by_name() -> None:
+    option = model.Option("mode", "enum<a,b>", "a")
+    with pytest.raises(ValueError, match="option mode has no rule in its contract"):
+        dart.option_rule(make_domain([]), make_fn(options=[option]), option)

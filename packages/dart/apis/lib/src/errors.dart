@@ -78,3 +78,18 @@ BrasilInterfaceApiException badArgument(
   rule: rule,
   field: field,
 );
+
+/// The error for a value the rules refuse (C-ERR-3). [field] is the spec name
+/// of the argument that is wrong.
+BrasilInterfaceApiException badInput(
+  String fn,
+  String field,
+  String rule,
+  String message,
+) => BrasilInterfaceApiException(
+  ErrorKind.invalidInput,
+  fn,
+  '$fn: $message',
+  rule: rule,
+  field: field,
+);

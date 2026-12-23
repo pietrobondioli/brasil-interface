@@ -137,6 +137,41 @@ def file_errors() -> list[str]:
     return errs
 
 
+DEC_CITE = re.compile(r"\bDEC-\d+\b")
+RULE_CITE = re.compile(r"(?<![\w.])R\d+\b")  # a bare R-id is a rule of the function's own domain
+
+
+@functools.cache
+def decision_ids() -> frozenset[str]:
+    """Return the DEC ids that have a file in spec/decisions (DEC-<n>.md, one per decision)."""
+    return frozenset(p.stem for p in (SPEC / "decisions").glob("DEC-*.md"))
+
+
+@functools.cache
+def rule_ids(domain: str) -> frozenset[str]:
+    """Return the bare R-ids (R1, R2 ...) of a domain's English rules table."""
+    path = doc_path(domain, "en")
+    if not path.exists():
+        return frozenset()
+    return frozenset(re.findall(rf"`{re.escape(domain)}\.(R\d+)`", path.read_text()))
+
+
+def cite_errors(f: Row) -> list[str]:
+    """Check the DEC and R ids in a function note.
+
+    Existence only: a DEC must have a file in spec/decisions, and an R must be a rule of the function's domain.
+    Whether the DEC or R fits the function is not checked.
+    """
+    note = f.get("note") or ""
+    errs = [
+        f"{f['id']}: cites {d}, which has no file in spec/decisions"
+        for d in sorted(set(DEC_CITE.findall(note)))
+        if d not in decision_ids()
+    ]
+    bad = set(RULE_CITE.findall(note)) - rule_ids(f["domain"])
+    return errs + [f"{f['id']}: cites {r}, which is not a rule of {f['domain']}" for r in sorted(bad)]
+
+
 @functools.cache
 def function_ids() -> frozenset[str]:
     """Return the function ids of the catalog, as `domain.op`."""
@@ -256,6 +291,7 @@ def function_errors(fs: list[Row], src: set[str]) -> list[str]:
         seen.add(fid)
         errs += shape_errors(f)
         errs += status_errors(f, src)
+        errs += cite_errors(f)
     return errs
 
 

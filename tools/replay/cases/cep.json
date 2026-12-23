@@ -1,0 +1,406 @@
+{
+ "$comment": "Error replies and odd bodies that no recorded fixture shows, with the answer the cited rules give. Read by tools/conformance/run.py and by each language's tests; served by tools/replay/server.py.",
+ "domain": "cep",
+ "package": "apis",
+ "fixtures": {
+  "getAddressInfo-x001": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://viacep.com.br/ws/01001000/json/"
+    },
+    "response": {
+     "status": 404,
+     "body": ""
+    }
+   }
+  ],
+  "getAddressInfo-x002": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://viacep.com.br/ws/01001000/json/"
+    },
+    "response": {
+     "close": true
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://viacep.com.br/ws/01001000/json/"
+    },
+    "response": {
+     "close": true
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://viacep.com.br/ws/01001000/json/"
+    },
+    "response": {
+     "close": true
+    }
+   }
+  ],
+  "getAddressInfo-x003": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://viacep.com.br/ws/01001000/json/"
+    },
+    "response": {
+     "status": 429,
+     "body": "",
+     "headers": {
+      "retry-after": "30"
+     }
+    }
+   }
+  ],
+  "getAddressInfo-x004": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://brasilapi.com.br/api/cep/v2/01001000"
+    },
+    "response": {
+     "status": 503,
+     "body": ""
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://brasilapi.com.br/api/cep/v2/01001000"
+    },
+    "response": {
+     "status": 503,
+     "body": ""
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://brasilapi.com.br/api/cep/v2/01001000"
+    },
+    "response": {
+     "status": 503,
+     "body": ""
+    }
+   }
+  ],
+  "getAddressInfo-x005": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://brasilapi.com.br/api/cep/v2/01001000"
+    },
+    "response": {
+     "status": 200,
+     "body": {
+      "cep": "0100-1000",
+      "state": "SP",
+      "city": "São Paulo",
+      "neighborhood": "Sé",
+      "street": "Praça"
+     }
+    }
+   }
+  ],
+  "getAddressInfo-x006": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://viacep.com.br/ws/01001000/json/"
+    },
+    "response": {
+     "status": 200,
+     "body": "{"
+    }
+   }
+  ],
+  "getAddressInfo-x007": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://viacep.com.br/ws/01001000/json/"
+    },
+    "response": {
+     "status": 200,
+     "body": {
+      "erro": true
+     }
+    }
+   }
+  ],
+  "getInfoByAddress-x001": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://viacep.com.br/ws/SP/S%C3%A3o%20Paulo/Paulista/json/"
+    },
+    "response": {
+     "status": 429,
+     "body": "",
+     "headers": {
+      "retry-after": "30"
+     }
+    }
+   }
+  ],
+  "getInfoByAddress-x002": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://viacep.com.br/ws/SP/S%C3%A3o%20Paulo/Paulista/json/"
+    },
+    "response": {
+     "status": 404,
+     "body": ""
+    }
+   }
+  ],
+  "getInfoByAddress-x003": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://viacep.com.br/ws/SP/S%C3%A3o%20Paulo/Paulista/json/"
+    },
+    "response": {
+     "status": 200,
+     "body": "[{"
+    }
+   }
+  ],
+  "getInfoByAddress-x004": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://viacep.com.br/ws/SP/S%C3%A3o%20Paulo/Paulista/json/"
+    },
+    "response": {
+     "close": true
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://viacep.com.br/ws/SP/S%C3%A3o%20Paulo/Paulista/json/"
+    },
+    "response": {
+     "close": true
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://viacep.com.br/ws/SP/S%C3%A3o%20Paulo/Paulista/json/"
+    },
+    "response": {
+     "close": true
+    }
+   }
+  ]
+ },
+ "cases": [
+  {
+   "id": "cep.getAddressInfo.x001",
+   "fn": "cep.getAddressInfo",
+   "args": [
+    "01001-000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "not_found"
+    }
+   },
+   "rules": [
+    "cep.R12"
+   ],
+   "fixture": "getAddressInfo-x001"
+  },
+  {
+   "id": "cep.getAddressInfo.x002",
+   "fn": "cep.getAddressInfo",
+   "args": [
+    "01001-000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "network"
+    }
+   },
+   "rules": [
+    "cep.R12"
+   ],
+   "fixture": "getAddressInfo-x002",
+   "tags": [
+    "library-resend"
+   ]
+  },
+  {
+   "id": "cep.getAddressInfo.x003",
+   "fn": "cep.getAddressInfo",
+   "args": [
+    "01001-000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "rate_limited",
+     "retryAfter": 30
+    }
+   },
+   "rules": [
+    "cep.R12"
+   ],
+   "fixture": "getAddressInfo-x003"
+  },
+  {
+   "id": "cep.getAddressInfo.x004",
+   "fn": "cep.getAddressInfo",
+   "args": [
+    "01001-000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "cep.R12",
+    "cep.R23"
+   ],
+   "fixture": "getAddressInfo-x004",
+   "options": {
+    "provider": "brasilApi"
+   }
+  },
+  {
+   "id": "cep.getAddressInfo.x005",
+   "fn": "cep.getAddressInfo",
+   "args": [
+    "01001-000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "cep.R25"
+   ],
+   "fixture": "getAddressInfo-x005",
+   "options": {
+    "provider": "brasilApi"
+   }
+  },
+  {
+   "id": "cep.getAddressInfo.x006",
+   "fn": "cep.getAddressInfo",
+   "args": [
+    "01001-000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "cep.R25"
+   ],
+   "fixture": "getAddressInfo-x006"
+  },
+  {
+   "id": "cep.getAddressInfo.x007",
+   "fn": "cep.getAddressInfo",
+   "args": [
+    "01001-000"
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "cep.R26"
+   ],
+   "fixture": "getAddressInfo-x007"
+  },
+  {
+   "id": "cep.getInfoByAddress.x001",
+   "fn": "cep.getInfoByAddress",
+   "args": [
+    "SP",
+    "São Paulo",
+    "Paulista"
+   ],
+   "expect": {
+    "error": {
+     "kind": "rate_limited",
+     "retryAfter": 30
+    }
+   },
+   "rules": [
+    "cep.R12"
+   ],
+   "fixture": "getInfoByAddress-x001"
+  },
+  {
+   "id": "cep.getInfoByAddress.x002",
+   "fn": "cep.getInfoByAddress",
+   "args": [
+    "SP",
+    "São Paulo",
+    "Paulista"
+   ],
+   "expect": {
+    "error": {
+     "kind": "not_found"
+    }
+   },
+   "rules": [
+    "cep.R12"
+   ],
+   "fixture": "getInfoByAddress-x002"
+  },
+  {
+   "id": "cep.getInfoByAddress.x003",
+   "fn": "cep.getInfoByAddress",
+   "args": [
+    "SP",
+    "São Paulo",
+    "Paulista"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "cep.R28"
+   ],
+   "fixture": "getInfoByAddress-x003"
+  },
+  {
+   "id": "cep.getInfoByAddress.x004",
+   "fn": "cep.getInfoByAddress",
+   "args": [
+    "SP",
+    "São Paulo",
+    "Paulista"
+   ],
+   "expect": {
+    "error": {
+     "kind": "network"
+    }
+   },
+   "rules": [
+    "cep.R12"
+   ],
+   "fixture": "getInfoByAddress-x004",
+   "tags": [
+    "library-resend"
+   ]
+  }
+ ]
+}
