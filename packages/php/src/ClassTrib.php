@@ -16,9 +16,6 @@ final class ClassTrib
     private const SEPARATORS = ' ';
     private const PATTERN = '/\A[0-9]{6}\z/';
 
-    /** @var array<array-key, ClassTribInfo>|null the record of each code, built on first use */
-    private static ?array $rowsByCode = null;
-
     /**
      * Whether the value is one of the 173 codes of the table (classTrib.R2).
      */
@@ -34,19 +31,8 @@ final class ClassTrib
         if ($s === null) {
             return null;
         }
-        return self::rowsByCode()[$s] ?? null;
-    }
+        $row = ClassTribData::CLASS_TRIB[$s] ?? null;
 
-    /** @return array<array-key, ClassTribInfo> */
-    private static function rowsByCode(): array
-    {
-        if (self::$rowsByCode === null) {
-            self::$rowsByCode = [];
-            foreach (ClassTribData::CLASS_TRIB as [$code, $description, $cst, $validFrom, $validUntil]) {
-                self::$rowsByCode[$code] = new ClassTribInfo($code, $description, $cst, $validFrom, $validUntil);
-            }
-        }
-
-        return self::$rowsByCode;
+        return $row === null ? null : new ClassTribInfo($row[0], $row[1], $row[2], $row[3], $row[4]);
     }
 }
