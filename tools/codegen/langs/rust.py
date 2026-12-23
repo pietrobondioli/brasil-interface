@@ -168,6 +168,7 @@ def row_table(name: str, stem: str, table: RowTable) -> list[str]:
 TUPLE_ARGS_WIDTH = 60  # rustfmt's fn_call_width for a tuple of table cells
 ARRAY_WIDTH = 60  # rustfmt's array_width: an array literal wider than this goes one item per line
 ALIAS_WIDTH = 100  # rustfmt's max_width for a row type alias
+TUPLE_WIDTH = 60  # rustfmt's fn_call_width: a tuple type wider than this breaks one item per line
 
 
 def tuple_lines(cells: list[str], head: str, tail: str) -> list[str]:
@@ -212,20 +213,26 @@ def large_table(name: str, table: RowTable) -> str:
     types = [rust_type(table, i, none=none) for i, none in enumerate(nullable)]
     row = f"{names.pascal(name.lower())}Row"
 
-    body: list[str] = []
-    for r in table.rows:
-        cells = [cell_lines(v, none=n) for v, n in zip(r, nullable, strict=True)]
-        if len(", ".join(c[0] for c in cells)) <= TUPLE_ARGS_WIDTH and all(len(c) == 1 for c in cells):
-            body.append(f"    ({', '.join(c[0] for c in cells)}),")
-            continue
-        body.append("    (")
-        for lines in cells:
-            body.append(f"        {lines[0]}")
-            body.extend(lines[1:])
-            body[-1] += ","
-        body.append("    ),")
-    one = f"pub type {row} = ({', '.join(types)});"
-    alias = [one] if len(one) <= ALIAS_WIDTH else [f"pub type {row} = (", *(f"    {t}," for t in types), ");"]
+    if len(types) == 1:  # a one-column row is a bare value, not a 1-tuple: "(x)" is a parenthesised type or value
+        body: list[str] = [f"    {' '.join(cell_lines(r[0], none=nullable[0]))}," for r in table.rows]
+        alias = [f"pub type {row} = {types[0]};"]
+    else:
+        body = []
+        for r in table.rows:
+            cells = [cell_lines(v, none=n) for v, n in zip(r, nullable, strict=True)]
+            if len(", ".join(c[0] for c in cells)) <= TUPLE_ARGS_WIDTH and all(len(c) == 1 for c in cells):
+                body.append(f"    ({', '.join(c[0] for c in cells)}),")
+                continue
+            body.append("    (")
+            for lines in cells:
+                body.append(f"        {lines[0]}")
+                body.extend(lines[1:])
+                body[-1] += ","
+            body.append("    ),")
+        inner = ", ".join(types)
+        one = f"pub type {row} = ({inner});"
+        wide = len(one) > ALIAS_WIDTH or len(inner) > TUPLE_WIDTH
+        alias = [f"pub type {row} = (", *(f"    {t}," for t in types), ");"] if wide else [one]
     return "\n".join(
         [
             f"// {HEADER}",

@@ -410,8 +410,7 @@ def adjacent(text: str | None, indent: int) -> list[str]:
 
 def long_texts(var: str, table: model.RowTable) -> dict[str, str]:
     """Name each list item too long for its line. Adjacent literals are no list item (lint): the list names a const."""
-    items = [x for r in table.rows for c in r if isinstance(c, list) for x in c]
-    long = [x for x in items if len(literal(x)) + 7 > WIDTH]
+    long = [x for r in table.rows for c in r if isinstance(c, list) for x in c if len(literal(x)) + 7 > WIDTH]
     return {x: f"_{var}Text{i}" for i, x in enumerate(dict.fromkeys(long), 1)}
 
 
@@ -432,14 +431,15 @@ def cell_lines(cell: str | list[str] | None, names: dict[str, str]) -> list[str]
     """Return one cell at the cell indent, no comma. A list too long for a line gets one item per line."""
     if not isinstance(cell, list):
         return adjacent(cell, 4)
-    flat = cell_text(cell, names)
-    if len(flat) + 5 <= WIDTH:
-        return ["    " + flat]
+    if len(cell_text(cell, names)) + 5 <= WIDTH:
+        return ["    " + cell_text(cell, names)]
     return ["    [", *(f"      {names.get(x, literal(x))}," for x in cell), "    ]"]
 
 
 def row_lines(row: list[str | list[str] | None], names: dict[str, str]) -> list[str]:
     """Return one row of a record table; a row that does not fit a line gets one cell per line."""
+    if len(row) == 1:  # a one-column row is a bare value: Dart has no one-field record type
+        return [f"  {cell_text(row[0], names)},"]
     flat = fit("  (", [cell_text(c, names) for c in row], "),")
     if all(len(line) <= WIDTH for line in flat):
         return flat
@@ -465,10 +465,11 @@ def table_lines(d: model.Domain, name: str, table: model.KeyTable | model.RowTab
         for i in range(len(table.columns))
     ]
     long_names = long_texts(var, table)
+    typ = f"List<{cells[0]}>" if len(cells) == 1 else f"List<({', '.join(cells)})>"
     rows = [line for r in table.rows for line in row_lines(r, long_names)]
-    head = f"const List<({', '.join(cells)})> {var} = ["
+    head = f"const {typ} {var} = ["
     if len(head) > WIDTH:  # dart format keeps the name on its own line
-        head = f"const List<({', '.join(cells)})>\n{var} = ["
+        head = f"const {typ}\n{var} = ["
     columns = textwrap.wrap(f"/// Columns: {', '.join(table.columns)}.", WIDTH, subsequent_indent="/// ")
     return [
         *(line for text, name in long_names.items() for line in text_decl(name, text)),
