@@ -20,7 +20,7 @@ const MAX_BODY: u64 = 10 * 1024 * 1024;
 /// The longest wait a `Retry-After` gives, in seconds (DEC-343).
 const MAX_WAIT: u64 = 2_147_483_647;
 /// Characters that C-NET-2 allows and `http::Uri` refuses: each goes out percent-encoded (DEC-348).
-const REFUSED_BY_URI: &str = "\"<>\\^`{|}";
+const REFUSED_BY_URI: &str = "\"<>^`{|}";
 const SHORT_DAYS: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const LONG_DAYS: [&str; 7] = [
     "Monday",
@@ -54,21 +54,41 @@ pub struct Refusal {
 }
 
 fn is_web_root(url: &str) -> bool {
-    // The path goes at the end of the URL, so a query or a fragment would swallow it.
-    !url.contains(['?', '#'])
+    // The path goes at the end of the URL, so a query or a fragment would swallow it. A backslash
+    // names another host in some parsers (DEC-348).
+    !url.contains(['?', '#', '\\'])
         && url.parse::<ureq::http::Uri>().is_ok_and(|uri| {
             matches!(uri.scheme_str(), Some("http" | "https"))
                 && uri.host().is_some_and(|host| !host.is_empty())
-                && uri.authority().is_some_and(has_real_port)
+                && uri.authority().is_some_and(names_one_host)
+                && !uri.path().split('/').any(is_dot_segment)
         })
 }
 
-/// `Uri` reads a port above 65535 as no port, and the request would go to the default one.
-fn has_real_port(authority: &ureq::http::uri::Authority) -> bool {
-    authority.port_u16().map_or_else(
-        || authority.as_str().rsplit('@').next() == Some(authority.host()),
-        |port| port > 0,
-    )
+/// One host and a port, as DEC-348 and DEC-350 read them: no user info, no `%` in the host, and a
+/// port of 1 to 5 digits with no leading zero, up to 65535. An empty port is refused.
+fn names_one_host(authority: &ureq::http::uri::Authority) -> bool {
+    let text = authority.as_str();
+    if text.contains(['@', '%']) {
+        return false;
+    }
+    // The last `:` starts the port, unless a `]` comes after it (an IPv6 literal with no port).
+    text.rfind(':')
+        .filter(|&at| !text[at..].contains(']'))
+        .is_none_or(|at| {
+            let port = &text[at + 1..];
+            !port.is_empty()
+                && port.len() <= 5
+                && port.bytes().all(|b| b.is_ascii_digit())
+                && !port.starts_with('0')
+                && port.parse::<u16>().is_ok()
+        })
+}
+
+/// A `.` or `..` path segment, with its dots percent-encoded or not (DEC-348).
+fn is_dot_segment(segment: &str) -> bool {
+    let plain = segment.replace("%2e", ".").replace("%2E", ".");
+    plain == "." || plain == ".."
 }
 
 impl Client {
@@ -158,8 +178,12 @@ impl Client {
         let mut reply = self.agent.get(url).call().map_err(|e| self.transport(&e))?;
         let status = reply.status().as_u16();
         if status == 429 {
-            let header = reply.headers().get("retry-after");
-            let retry_after = header.and_then(|v| v.to_str().ok()).and_then(retry_after);
+            // Two Retry-After headers give no wait (DEC-343).
+            let mut headers = reply.headers().get_all("retry-after").iter();
+            let retry_after = match (headers.next(), headers.next()) {
+                (Some(value), None) => value.to_str().ok().and_then(retry_after),
+                _ => None,
+            };
             let error = self.error(ApiErrorKind::RateLimited, "HTTP 429");
             return Err((
                 ApiError {
@@ -395,11 +419,15 @@ mod tests {
 
     #[test]
     fn a_base_url_takes_each_character_c_net_2_allows() {
-        for c in (b'!'..=b'~').map(char::from).filter(|c| !"?#".contains(*c)) {
+        for c in (b'!'..=b'~')
+            .map(char::from)
+            .filter(|c| !"?#\\".contains(*c))
+        {
             let url = format!("http://127.0.0.1:1/a{c}b");
             assert!(is_web_root(&encoded(&url)), "{url}");
         }
         assert_eq!(encoded("http://h/a{b}|c"), "http://h/a%7Bb%7D%7Cc");
+        assert!(!is_web_root("http://h/a\\b"));
     }
 
     #[test]

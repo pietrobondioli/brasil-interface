@@ -151,8 +151,19 @@ fn cep_key(function: &'static str, value: &str) -> Result<String, ApiError> {
     ))
 }
 
-/// A search term once trimmed, or `invalid_input` when it has fewer than 3 characters (`cep.R13`).
+/// A search term once trimmed, or `invalid_input` when it has fewer than 3 characters (`cep.R13`),
+/// or more than 256 code points, counted before the trim (C-NORM-8).
 fn term_of(function: &'static str, field: &'static str, value: &str) -> Result<String, ApiError> {
+    if !within_cap(value) {
+        let message = format!("{field} is over 256 code points");
+        return Err(ApiError::refused(
+            ApiErrorKind::InvalidInput,
+            function,
+            field,
+            "C-NORM-8",
+            &message,
+        ));
+    }
     let term = value.trim();
     if term.chars().count() >= 3 {
         return Ok(term.to_owned());
