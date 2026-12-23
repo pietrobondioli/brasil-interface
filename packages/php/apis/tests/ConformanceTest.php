@@ -89,7 +89,10 @@ final class ConformanceTest extends TestCase
             self::assertTrue(is_string($seen['message'] ?? null) && $seen['message'] !== '');
             self::assertArrayHasKey('rule', $seen);
             self::assertIsString($seen['rule']);
-            self::assertSame(($want['kind'] ?? null) === 'invalid_argument', is_string($seen['field'] ?? null));
+            // C-ERR-3: an invalid_argument names its field; an invalid_input may name the field it refuses (brasilApi.R2).
+            if (($want['kind'] ?? null) === 'invalid_argument') {
+                self::assertIsString($seen['field'] ?? null);
+            }
             self::assertRetryAfter($want, $seen);
         } elseif (array_key_exists('matches', $expect)) {
             self::assertArrayHasKey('returns', $got);

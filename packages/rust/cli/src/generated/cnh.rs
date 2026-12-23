@@ -75,20 +75,26 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cnh::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = cnh::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let result = cnh::generate();
-            Ok(Value::from(result))
-        }
+        "isValid" => call_cnh_is_valid(request),
+        "parse" => call_cnh_parse(request),
+        "generate" => Ok(call_cnh_generate()),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cnh_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cnh::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_cnh_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cnh::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cnh_generate() -> Value {
+    let result = cnh::generate();
+    Value::from(result)
 }

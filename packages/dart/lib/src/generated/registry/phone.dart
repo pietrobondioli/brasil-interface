@@ -17,11 +17,11 @@ const Map<String, List<String>> phoneDeclared = {
 /// The entries of phone, by function id.
 final Map<String, Entry> phoneEntries = {
   'phone.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'phone.isValid', 'value');
     return phone.isValid(arg0);
   },
   'phone.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'phone.format', 'value');
     return phone.format(arg0);
   },
   'phone.generate': (a, o) {
@@ -29,7 +29,12 @@ final Map<String, Entry> phoneEntries = {
     return phone.generate(formatted: formatted);
   },
   'phone.removeInternationalDialingCode': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(
+      a,
+      0,
+      'phone.removeInternationalDialingCode',
+      'value',
+    );
     return phone.removeInternationalDialingCode(arg0);
   },
   'phone.isValidLandline': (a, o) {

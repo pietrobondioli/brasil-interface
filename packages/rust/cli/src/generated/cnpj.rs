@@ -109,27 +109,35 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cnpj::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = cnpj::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = cnpj::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let formatted = request.flag("formatted")?;
-            let options = cnpj::GenerateOptions { formatted };
-            let result = cnpj::generate_with(options);
-            Ok(Value::from(result))
-        }
+        "isValid" => call_cnpj_is_valid(request),
+        "format" => call_cnpj_format(request),
+        "parse" => call_cnpj_parse(request),
+        "generate" => call_cnpj_generate(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cnpj_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cnpj::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_cnpj_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cnpj::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cnpj_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cnpj::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cnpj_generate(request: &Request) -> Result<Value, Failure> {
+    let formatted = request.flag("formatted")?;
+    let options = cnpj::GenerateOptions { formatted };
+    let result = cnpj::generate_with(options);
+    Ok(Value::from(result))
 }

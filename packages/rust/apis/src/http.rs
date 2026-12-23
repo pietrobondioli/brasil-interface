@@ -14,6 +14,7 @@ const LONGEST: Duration = Duration::from_hours(24 * 365);
 /// Waits before the first and the second retry (C-NET-3).
 const WAITS: [Duration; 2] = [Duration::from_secs(1), Duration::from_secs(2)];
 const NOT_FOUND: u16 = 404;
+const BAD_REQUEST: u16 = 400;
 
 /// Where and how one call sends its requests. `function` is the spec id its errors carry.
 pub struct Client {
@@ -26,6 +27,14 @@ pub struct Client {
 pub struct Reply {
     pub not_found: bool,
     pub body: String,
+}
+
+/// A 400 that the service sends for the caller's value: `invalid_input`, with the field and the rule
+/// (brasilApi.R2). Without one, a 400 is `upstream`.
+#[derive(Debug, Clone, Copy)]
+pub struct Refusal {
+    pub field: &'static str,
+    pub rule: &'static str,
 }
 
 fn is_web_root(url: &str) -> bool {
@@ -112,11 +121,11 @@ impl Client {
         ApiError::new(kind, self.function, "C-ERR-2", message.to_string())
     }
 
-    /// GET with the C-NET-3 retries.
-    pub fn get(&self, path: &str) -> Result<Reply, ApiError> {
+    /// GET with the C-NET-3 retries. A 400 is `invalid_input` when `refusal` names its rule.
+    pub fn get(&self, path: &str, refusal: Option<Refusal>) -> Result<Reply, ApiError> {
         let mut waits = WAITS.into_iter();
         loop {
-            let (error, retry) = match self.request(path) {
+            let (error, retry) = match self.request(path, refusal) {
                 Ok(reply) => return Ok(reply),
                 Err(failure) => failure,
             };
@@ -128,7 +137,7 @@ impl Client {
     }
 
     /// One request. The flag of a failure says whether another try can help.
-    fn request(&self, path: &str) -> Result<Reply, (ApiError, bool)> {
+    fn request(&self, path: &str, refusal: Option<Refusal>) -> Result<Reply, (ApiError, bool)> {
         let url = format!("{}{path}", self.base_url);
         let mut reply = self.agent.get(url).call().map_err(|e| self.transport(&e))?;
         let status = reply.status().as_u16();
@@ -143,6 +152,16 @@ impl Client {
                 },
                 false,
             ));
+        }
+        if let (BAD_REQUEST, Some(refusal)) = (status, refusal) {
+            let error = ApiError::refused(
+                ApiErrorKind::InvalidInput,
+                self.function,
+                refusal.field,
+                refusal.rule,
+                "HTTP 400",
+            );
+            return Err((error, false));
         }
         if !(200..300).contains(&status) && status != NOT_FOUND {
             let error = self.error(ApiErrorKind::Upstream, format_args!("HTTP {status}"));
@@ -176,8 +195,8 @@ impl Client {
     }
 
     /// GET, then the body of a 2xx reply. A 404 is `NotFound`.
-    pub fn get_body(&self, path: &str) -> Result<String, ApiError> {
-        let reply = self.get(path)?;
+    pub fn get_body(&self, path: &str, refusal: Option<Refusal>) -> Result<String, ApiError> {
+        let reply = self.get(path, refusal)?;
         if reply.not_found {
             return Err(self.error(ApiErrorKind::NotFound, "HTTP 404"));
         }

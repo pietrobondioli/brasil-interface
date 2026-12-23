@@ -1,0 +1,377 @@
+{
+ "$comment": "Error replies and odd bodies that no recorded fixture shows, with the answer the cited rules give. Read by tools/conformance/run.py and by each language's tests; served by tools/replay/server.py.",
+ "domain": "brasilApi",
+ "package": "apis",
+ "fixtures": {
+  "cnpj-x001": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://brasilapi.com.br/api/cnpj/v1/11222333000181"
+    },
+    "response": {
+     "status": 429,
+     "body": "",
+     "headers": {
+      "retry-after": "30"
+     }
+    }
+   }
+  ],
+  "cnpj-x002": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://brasilapi.com.br/api/cnpj/v1/11222333000181"
+    },
+    "response": {
+     "status": 500,
+     "body": ""
+    }
+   }
+  ],
+  "cnpj-x003": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://brasilapi.com.br/api/cnpj/v1/11222333000181"
+    },
+    "response": {
+     "status": 301,
+     "body": "",
+     "headers": {
+      "location": "https://example.com/"
+     }
+    }
+   }
+  ],
+  "banks-x001": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://brasilapi.com.br/api/banks/v1"
+    },
+    "response": {
+     "close": true
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://brasilapi.com.br/api/banks/v1"
+    },
+    "response": {
+     "close": true
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://brasilapi.com.br/api/banks/v1"
+    },
+    "response": {
+     "close": true
+    }
+   }
+  ],
+  "holidays-x001": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://brasilapi.com.br/api/feriados/v1/2026"
+    },
+    "response": {
+     "status": 503,
+     "body": ""
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://brasilapi.com.br/api/feriados/v1/2026"
+    },
+    "response": {
+     "status": 503,
+     "body": ""
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://brasilapi.com.br/api/feriados/v1/2026"
+    },
+    "response": {
+     "status": 503,
+     "body": ""
+    }
+   }
+  ],
+  "rates-x001": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://brasilapi.com.br/api/taxas/v1"
+    },
+    "response": {
+     "status": 200,
+     "body": [
+      {
+       "nome": "Taxa",
+       "valor": 1e-07
+      }
+     ]
+    }
+   }
+  ],
+  "registrobr-x001": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://brasilapi.com.br/api/registrobr/v1/exemplo.com.br"
+    },
+    "response": {
+     "status": 200,
+     "body": {
+      "fqdn": "exemplo.com.br",
+      "status": "PENDING"
+     }
+    }
+   }
+  ],
+  "isbn-x001": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://brasilapi.com.br/api/isbn/v1/9788535902778"
+    },
+    "response": {
+     "status": 200,
+     "delay": 2,
+     "body": {
+      "isbn": "9788535902778",
+      "title": "T"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://brasilapi.com.br/api/isbn/v1/9788535902778"
+    },
+    "response": {
+     "status": 200,
+     "delay": 2,
+     "body": {
+      "isbn": "9788535902778",
+      "title": "T"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://brasilapi.com.br/api/isbn/v1/9788535902778"
+    },
+    "response": {
+     "status": 200,
+     "delay": 2,
+     "body": {
+      "isbn": "9788535902778",
+      "title": "T"
+     }
+    }
+   }
+  ],
+  "ddd-x001": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://brasilapi.com.br/api/ddd/v1/11"
+    },
+    "response": {
+     "status": 200,
+     "body": {
+      "state": "SP"
+     }
+    }
+   }
+  ],
+  "cptec-x001": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://brasilapi.com.br/api/cptec/v1/clima/previsao/244"
+    },
+    "response": {
+     "status": 500,
+     "body": ""
+    }
+   }
+  ]
+ },
+ "cases": [
+  {
+   "id": "brasilApi.cnpj.x001",
+   "fn": "brasilApi.cnpj",
+   "args": [
+    "11.222.333/0001-81"
+   ],
+   "expect": {
+    "error": {
+     "kind": "rate_limited",
+     "retryAfter": 30
+    }
+   },
+   "rules": [
+    "brasilApi.R2"
+   ],
+   "fixture": "cnpj-x001"
+  },
+  {
+   "id": "brasilApi.cnpj.x002",
+   "fn": "brasilApi.cnpj",
+   "args": [
+    "11222333000181"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "brasilApi.R2"
+   ],
+   "fixture": "cnpj-x002"
+  },
+  {
+   "id": "brasilApi.cnpj.x003",
+   "fn": "brasilApi.cnpj",
+   "args": [
+    "11222333000181"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "brasilApi.R2"
+   ],
+   "fixture": "cnpj-x003"
+  },
+  {
+   "id": "brasilApi.banks.x001",
+   "fn": "brasilApi.banks",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "network"
+    }
+   },
+   "rules": [
+    "brasilApi.R2"
+   ],
+   "fixture": "banks-x001",
+   "tags": [
+    "library-resend"
+   ]
+  },
+  {
+   "id": "brasilApi.holidays.x001",
+   "fn": "brasilApi.holidays",
+   "args": [
+    2026
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "brasilApi.R2"
+   ],
+   "fixture": "holidays-x001"
+  },
+  {
+   "id": "brasilApi.rates.x001",
+   "fn": "brasilApi.rates",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "brasilApi.R18"
+   ],
+   "fixture": "rates-x001"
+  },
+  {
+   "id": "brasilApi.registroBrAvailability.x001",
+   "fn": "brasilApi.registroBrAvailability",
+   "args": [
+    "exemplo.com.br"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "brasilApi.R17"
+   ],
+   "fixture": "registrobr-x001"
+  },
+  {
+   "id": "brasilApi.isbn.x001",
+   "fn": "brasilApi.isbn",
+   "args": [
+    "9788535902778"
+   ],
+   "expect": {
+    "error": {
+     "kind": "timeout"
+    }
+   },
+   "rules": [
+    "brasilApi.R2"
+   ],
+   "fixture": "isbn-x001",
+   "options": {
+    "timeout": 1
+   }
+  },
+  {
+   "id": "brasilApi.ddd.x001",
+   "fn": "brasilApi.ddd",
+   "args": [
+    "11"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "brasilApi.R7"
+   ],
+   "fixture": "ddd-x001"
+  },
+  {
+   "id": "brasilApi.cptec.x001",
+   "fn": "brasilApi.cptec",
+   "args": [
+    244
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "brasilApi.R2"
+   ],
+   "fixture": "cptec-x001"
+  }
+ ]
+}

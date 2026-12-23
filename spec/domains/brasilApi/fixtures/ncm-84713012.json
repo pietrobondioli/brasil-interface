@@ -1,0 +1,23 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://brasilapi.com.br/api/ncm/v1/84713012"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "codigo": "8471.30.12",
+        "descricao": "De peso inferior a 3,5 kg, com tela de área superior a 140 cm<sup>2</sup>, mas inferior a 560 cm<sup>2</sup>",
+        "data_inicio": "2022-04-01",
+        "data_fim": "9999-12-31",
+        "tipo_ato": "Res Camex",
+        "numero_ato": "000272",
+        "ano_ato": "2021"
+      }
+    }
+  }
+]

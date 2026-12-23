@@ -15,6 +15,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
 )
@@ -32,12 +33,27 @@ var transport = &http.Transport{Proxy: http.ProxyFromEnvironment, DisableKeepAli
 // waits are the pauses before the first and the second retry (C-NET-3).
 var waits = [...]time.Duration{time.Second, 2 * time.Second}
 
-// Client is the settings and HTTP client of one call. function is the spec id its errors carry.
+// Client is the settings and HTTP client of one call. function is the spec id its errors carry. refusal is set
+// by Refusing.
 type Client struct {
 	function  string
 	baseURL   string
 	userAgent string
 	http      *http.Client
+	refusal   *refusal
+}
+
+// refusal names the argument that a 400 reply refuses (brasilApi.R2).
+type refusal struct {
+	field, rule string
+}
+
+// Refusing is the client of a call whose 400 replies refuse the value named by field and rule: invalid_input.
+// Any other status is as before.
+func (c *Client) Refusing(field, rule string) *Client {
+	d := *c
+	d.refusal = &refusal{field: field, rule: rule}
+	return &d
 }
 
 // Reply is a 2xx or a 404 answer. A 404 is a reply here, because some APIs say something in its body.
@@ -52,13 +68,18 @@ func New(ctx context.Context, function, defaultBaseURL string, opts []apis.Optio
 	if ctx == nil {
 		return nil, Refuse(function, apis.KindInvalidArgument, "ctx", "C-OPT-2", "ctx is nil")
 	}
+	return newClient(Settings(opts), function, defaultBaseURL)
+}
+
+// Settings is what the options set, before any is checked. A nil option is skipped.
+func Settings(opts []apis.Option) apis.Config {
 	var cfg apis.Config
 	for _, opt := range opts {
 		if opt != nil {
 			opt(&cfg)
 		}
 	}
-	return newClient(cfg, function, defaultBaseURL)
+	return cfg
 }
 
 // newClient is the client the options describe. Each option is checked here.
@@ -190,11 +211,23 @@ func (c *Client) reply(resp *http.Response) (Reply, bool, error) {
 			return Reply{}, true, c.noReply(err)
 		}
 		return Reply{NotFound: status == http.StatusNotFound, Body: body}, false, nil
+	case status == http.StatusBadRequest && c.refusal != nil:
+		return Reply{}, false, &apis.Error{
+			Kind: apis.KindInvalidInput, Function: c.function, Message: "refused by the service",
+			Rule: c.refusal.rule, Field: c.refusal.field,
+		}
 	default:
-		retry := status == http.StatusBadGateway || status == http.StatusServiceUnavailable ||
-			status == http.StatusGatewayTimeout
-		return Reply{}, retry, c.Error(apis.KindUpstream, "C-ERR-2", fmt.Sprintf("HTTP %d", status))
+		return Reply{}, retryable(status), c.Error(apis.KindUpstream, "C-ERR-2", fmt.Sprintf("HTTP %d", status))
 	}
+}
+
+// retryable is whether a status can pass on a second try: only 502, 503 and 504 (C-NET-3).
+func retryable(status int) bool {
+	switch status {
+	case http.StatusBadGateway, http.StatusServiceUnavailable, http.StatusGatewayTimeout:
+		return true
+	}
+	return false
 }
 
 // noReply is the error of a request that got no reply: timeout when the time ran out, else network.
@@ -321,6 +354,11 @@ func fullYear(yy string) int {
 	return near
 }
 
+// OverCap reports whether v has more than 256 code points. It is counted before Trim (C-NORM-8).
+func OverCap(v string) bool {
+	return utf8.RuneCountInString(v) > 256
+}
+
 // Trim is v without the C-NORM-2 spaces at its ends. Unlike strings.TrimSpace it keeps U+FEFF and U+001C to U+001F.
 func Trim(v string) string {
 	return strings.TrimFunc(v, isWhiteSpace)
@@ -333,4 +371,37 @@ func isWhiteSpace(r rune) bool {
 		return true
 	}
 	return false
+}
+
+// Plain is v trimmed (C-NORM-2), with every character of seps removed from it (C-NORM-3).
+func Plain(v, seps string) string {
+	return strings.Map(func(r rune) rune {
+		if strings.ContainsRune(seps, r) {
+			return -1
+		}
+		return r
+	}, Trim(v))
+}
+
+// ufs are the 27 UF codes (C-NORM-9).
+var ufs = []string{
+	"AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR",
+	"PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO",
+}
+
+// UfOf is the canonical UF of v: ASCII letters upper-cased, and one of the 27 codes (C-NORM-9). Only ASCII case
+// is folded, so a long s does not become S. v is not trimmed here.
+func UfOf(v string) (string, bool) {
+	up := strings.Map(func(r rune) rune {
+		if r >= 'a' && r <= 'z' {
+			return r - 'a' + 'A'
+		}
+		return r
+	}, v)
+	for _, uf := range ufs {
+		if up == uf {
+			return uf, true
+		}
+	}
+	return "", false
 }

@@ -8,7 +8,7 @@ const Map<String, List<String>> csosnDeclared = {'csosn.isValid': []};
 /// The entries of csosn, by function id.
 final Map<String, Entry> csosnEntries = {
   'csosn.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'csosn.isValid', 'value');
     return csosn.isValid(arg0);
   },
 };

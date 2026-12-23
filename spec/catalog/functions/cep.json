@@ -50,14 +50,14 @@
     "status": "ship",
     "hold": null,
     "partialHolds": [],
-    "doc": "pending",
-    "provenance": "unverified",
-    "sourceStatus": null,
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
     "sources": [
       "viacep",
       "brasilapi"
     ],
-    "note": "DEC-53: ViaCEP/BrasilAPI as optional providers; moved from core to apis (C-NET-4, DEC-3). Format from Correios guide (title read); CEP ranges per UF not read."
+    "note": "Provider option viaCep (default) or brasilApi (DEC-158). Record CepAddress (DEC-159). Unknown CEP gives none (R26 ViaCEP, R27 BrasilAPI 404, DEC-160)."
   },
   {
     "id": "cep.getInfoByAddress",
@@ -70,13 +70,13 @@
     "status": "ship",
     "hold": null,
     "partialHolds": [],
-    "doc": "pending",
-    "provenance": "unverified",
-    "sourceStatus": null,
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
     "sources": [
       "viacep"
     ],
-    "note": "DEC-53: ViaCEP search by UF/city/street; moved to apis (DEC-3). Format from Correios guide (title read); CEP ranges per UF not read."
+    "note": "ViaCEP search by UF, city and street; at least 3 characters for city and street (R13); up to 50 results (R14)."
   },
   {
     "id": "cep.getState",

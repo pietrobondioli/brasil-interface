@@ -1,6 +1,6 @@
 # brasil-interface-apis
 
-Clients for public Brazilian APIs. Today: Banco Central time series (`BcbSgs`) and IBGE localities and CNAE (`Ibge`). Needs Java 21 or newer.
+Clients for public Brazilian APIs. Today: Banco Central time series (`BcbSgs`), IBGE localities and CNAE (`Ibge`), BrasilAPI (`BrasilApi`) and the CEP address search on ViaCEP (`Cep`). Needs Java 21 or newer.
 
 ```java
 import br.com.brasilinterface.apis.BcbSgs;

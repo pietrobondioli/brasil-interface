@@ -4,8 +4,8 @@ Usage: pack_check.py ARCHIVE...   or   <listing> | pack_check.py -
 
 Each ARCHIVE is what a registry would receive: an npm .tgz, a wheel or sdist, a .gem, a Hex .tar or a
 Composer .tar/.zip. Nested archives (data.tar.gz in a gem, contents.tar.gz in a Hex package) are read too.
-With -, the paths come from standard input, one per line; the tree that `dart pub publish --dry-run`
-prints also works, as each part is checked on its own.
+With -, standard input is the tree that `dart pub publish --dry-run` prints: only its tree lines count,
+each part on its own, and a listing with none fails.
 A path is test-only when one of its parts, split on dots and without a leading underscore, is eval,
 respond, readers, registry, registry_<area> or <Area>Registry. These are the generated function lists and
 the eval programs: the packaging excludes of every package must leave them out.
@@ -22,7 +22,7 @@ from pathlib import Path
 
 TEST_ONLY = re.compile(r"(eval|respond|readers|registry(_\w+)?|\w+registry)", re.IGNORECASE)
 NESTED = ("data.tar.gz", "contents.tar.gz")
-TREE = re.compile(r"^[\s│├└─]*|\s*\([^)]*\)\s*$")
+TREE = re.compile(r"^[│ ]*[├└]── (.+?)(?: \([^)]*\))?$")
 
 
 def is_test_only(path: str) -> bool:
@@ -57,7 +57,7 @@ def main(argv: list[str]) -> int:
     failed = False
     for arg in argv:
         if arg == "-":
-            found = [p for line in sys.stdin if (p := TREE.sub("", line.rstrip()))]
+            found = [m[1] for line in sys.stdin if (m := TREE.match(line.rstrip()))]
         else:
             found = members(arg, Path(arg).read_bytes())
         bad = [p for p in found if is_test_only(p)]
