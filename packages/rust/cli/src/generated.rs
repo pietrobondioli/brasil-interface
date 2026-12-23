@@ -24,9 +24,11 @@ mod cst;
 mod currency;
 mod date;
 mod email;
+mod gtin;
 mod iban;
 mod ibge;
 mod ie;
+mod isbn;
 mod legal_process;
 mod license_plate;
 mod municipality;
@@ -130,9 +132,11 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     currency::DOMAINS,
     date::DOMAINS,
     email::DOMAINS,
+    gtin::DOMAINS,
     iban::DOMAINS,
     ibge::DOMAINS,
     ie::DOMAINS,
+    isbn::DOMAINS,
     legal_process::DOMAINS,
     license_plate::DOMAINS,
     municipality::DOMAINS,
@@ -170,9 +174,11 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     currency::COMMANDS,
     date::COMMANDS,
     email::COMMANDS,
+    gtin::COMMANDS,
     iban::COMMANDS,
     ibge::COMMANDS,
     ie::COMMANDS,
+    isbn::COMMANDS,
     legal_process::COMMANDS,
     license_plate::COMMANDS,
     municipality::COMMANDS,
@@ -210,9 +216,11 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     currency::MCP_MEMBERS,
     date::MCP_MEMBERS,
     email::MCP_MEMBERS,
+    gtin::MCP_MEMBERS,
     iban::MCP_MEMBERS,
     ibge::MCP_MEMBERS,
     ie::MCP_MEMBERS,
+    isbn::MCP_MEMBERS,
     legal_process::MCP_MEMBERS,
     license_plate::MCP_MEMBERS,
     municipality::MCP_MEMBERS,
@@ -232,7 +240,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
 const MCP_HEADERS: &[McpHeader] = &[
     McpHeader {
         name: "validate",
-        intro: "Checks whether a Brazilian document number is valid, check digits included, or whether a date is a holiday. A bad value gives false, not an error.",
+        intro: "Checks whether a value is valid, such as a Brazilian document number, a GTIN or an ISBN, check digits included, or whether a date is a holiday. A bad value gives false, not an error.",
         idempotent: true,
         open_world: false,
     },
@@ -353,9 +361,11 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "currency" => currency::call(op, request),
         "date" => date::call(op, request),
         "email" => email::call(op, request),
+        "gtin" => gtin::call(op, request),
         "iban" => iban::call(op, request),
         "ibge" => ibge::call(op, request),
         "ie" => ie::call(op, request),
+        "isbn" => isbn::call(op, request),
         "legalProcess" => legal_process::call(op, request),
         "licensePlate" => license_plate::call(op, request),
         "municipality" => municipality::call(op, request),
