@@ -17,11 +17,23 @@ final class DatePins
         $dateIsHoliday = Date::isHoliday(...);
         /** @var \Closure(mixed, ?string=): (list<\BrasilInterface\Holiday>) $dateGetHolidays */
         $dateGetHolidays = Date::getHolidays(...);
+        /** @var \Closure(string, ?string=): (bool) $dateIsBusinessDay */
+        $dateIsBusinessDay = Date::isBusinessDay(...);
+        /** @var \Closure(string, mixed, ?string=): (string) $dateAddBusinessDays */
+        $dateAddBusinessDays = Date::addBusinessDays(...);
+        /** @var \Closure(string, mixed, ?string=): (string) $dateSubBusinessDays */
+        $dateSubBusinessDays = Date::subBusinessDays(...);
+        /** @var \Closure(string, string, ?string=): (int) $dateDifferenceInBusinessDays */
+        $dateDifferenceInBusinessDays = Date::differenceInBusinessDays(...);
         /** @var \Closure(string): (string) $dateConvertToWords */
         $dateConvertToWords = Date::convertToWords(...);
         return [
             $dateIsHoliday,
             $dateGetHolidays,
+            $dateIsBusinessDay,
+            $dateAddBusinessDays,
+            $dateSubBusinessDays,
+            $dateDifferenceInBusinessDays,
             $dateConvertToWords,
         ];
     }

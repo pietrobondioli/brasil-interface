@@ -4,15 +4,15 @@
     "type": "library",
     "license": "MIT",
     "keywords": ["brazil", "brasil", "bcb", "sgs", "ibge", "cnae", "municipality", "api"],
-    "homepage": "https://github.com/pietrobondioli/brasil-interface",
+    "homepage": "https://github.com/brasil-interface/brasil-interface",
     "authors": [
         {
             "name": "Pietro Bondioli"
         }
     ],
     "support": {
-        "issues": "https://github.com/pietrobondioli/brasil-interface/issues",
-        "source": "https://github.com/pietrobondioli/brasil-interface"
+        "issues": "https://github.com/brasil-interface/brasil-interface/issues",
+        "source": "https://github.com/brasil-interface/brasil-interface"
     },
     "require": {
         "php": "^8.4",

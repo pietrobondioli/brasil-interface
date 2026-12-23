@@ -5,8 +5,8 @@ package cbo
 import (
 	"strings"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
 // Info is one occupation of the list, as Get returns it.

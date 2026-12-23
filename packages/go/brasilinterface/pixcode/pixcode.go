@@ -7,8 +7,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
 const (

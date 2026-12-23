@@ -4,8 +4,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/iban"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/iban"
 )
 
 const valid = "BR1800360305000010009795493C1"

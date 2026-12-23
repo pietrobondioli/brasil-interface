@@ -8,4 +8,15 @@ const _: fn(&str, date::IsHolidayOptions) -> Result<bool, Error> = date::is_holi
 const _: fn(i64) -> Result<Vec<date::Holiday>, Error> = date::get_holidays;
 const _: fn(i64, date::GetHolidaysOptions) -> Result<Vec<date::Holiday>, Error> =
     date::get_holidays_with;
+const _: fn(&str) -> Result<bool, Error> = date::is_business_day;
+const _: fn(&str, date::IsBusinessDayOptions) -> Result<bool, Error> = date::is_business_day_with;
+const _: fn(&str, i64) -> Result<String, Error> = date::add_business_days;
+const _: fn(&str, i64, date::AddBusinessDaysOptions) -> Result<String, Error> =
+    date::add_business_days_with;
+const _: fn(&str, i64) -> Result<String, Error> = date::sub_business_days;
+const _: fn(&str, i64, date::SubBusinessDaysOptions) -> Result<String, Error> =
+    date::sub_business_days_with;
+const _: fn(&str, &str) -> Result<i64, Error> = date::difference_in_business_days;
+const _: fn(&str, &str, date::DifferenceInBusinessDaysOptions) -> Result<i64, Error> =
+    date::difference_in_business_days_with;
 const _: fn(&str) -> Result<String, Error> = date::convert_to_words;

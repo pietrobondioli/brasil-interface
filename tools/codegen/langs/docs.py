@@ -37,7 +37,7 @@ SOURCE_FILE = cast(
 )
 SOURCES_BY_ID: dict[str, dict[str, Any]] = {s["id"]: s for s in SOURCE_FILE["sources"]}
 CLI_COMMAND = cast("dict[str, str]", NAMING["languages"]["cli"])["command"]
-REPO_BLOB = "https://github.com/pietrobondioli/brasil-interface/blob/main"
+REPO_BLOB = "https://github.com/brasil-interface/brasil-interface/blob/main"
 BEHAVIOUR_URL = f"{REPO_BLOB}/spec/domains/{{d}}/rules.pt-br.md"
 CASES_URL = f"{REPO_BLOB}/spec/cases/{{d}}.json"
 SITE = "docs/src/content/docs"

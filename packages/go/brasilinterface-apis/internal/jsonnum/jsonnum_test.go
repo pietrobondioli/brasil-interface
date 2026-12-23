@@ -3,7 +3,7 @@ package jsonnum_test
 import (
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/jsonnum"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/internal/jsonnum"
 )
 
 func TestShort(t *testing.T) {

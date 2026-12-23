@@ -14,8 +14,8 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>brazil;brazilian;bcb;sgs;selic;ibge;cnae;api</PackageTags>
-    <PackageProjectUrl>https://github.com/pietrobondioli/brasil-interface/tree/main/packages/csharp/apis</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/pietrobondioli/brasil-interface</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/brasil-interface/brasil-interface/tree/main/packages/csharp/apis</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/brasil-interface/brasil-interface</RepositoryUrl>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <IncludeSymbols>true</IncludeSymbols>

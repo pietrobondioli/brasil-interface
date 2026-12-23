@@ -10,8 +10,8 @@ import (
 	"strconv"
 	"strings"
 
-	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/client"
+	apis "github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/internal/client"
 )
 
 const baseURL = "https://servicodados.ibge.gov.br"

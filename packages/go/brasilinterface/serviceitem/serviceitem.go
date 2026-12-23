@@ -5,8 +5,8 @@ package serviceitem
 import (
 	"slices"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/check"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
 // shape is the normalisation of R1: the space is removed and any length is kept. The table lookup then needs an exact

@@ -17,7 +17,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
+	apis "github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis"
 )
 
 const (

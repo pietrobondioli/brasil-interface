@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/rg"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/rg"
 )
 
 // Values the tests repeat, so a typo shows in one place.

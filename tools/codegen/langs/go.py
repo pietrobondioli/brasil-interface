@@ -211,9 +211,9 @@ def go_value(v: str | Sequence[str | None] | None) -> str:
     return "{" + ", ".join(go_value(x) for x in v) + "}"
 
 
-def go_row(row: Sequence[str | list[str] | None], table: model.RowTable) -> str:
+def go_row(row: Sequence[str | list[str] | None], lists: Sequence[bool]) -> str:
     """Return one row as a Go struct literal. A list cell writes its type out: a struct field has no elided type."""
-    cells = [f"[]string{go_value(c)}" if model.is_list_column(table, i) else go_value(c) for i, c in enumerate(row)]
+    cells = [f"[]string{go_value(c)}" if lists[i] else go_value(c) for i, c in enumerate(row)]
     return "{" + ", ".join(cells) + "}"
 
 
@@ -226,9 +226,10 @@ def table_lines(key: str, table: model.KeyTable | model.RowTable, *, exported: b
         width = max(len(json.dumps(k)) for k in table.values) + 1
         rows = [f"\t{(json.dumps(k) + ':').ljust(width)} {go_value(v)}," for k, v in table.values.items()]
         return [f"// Data for {table.rule}.", f"var {var} = map[string]{elem}{{", *rows, "}", ""]
+    lists = [model.is_list_column(table, i) for i in range(len(table.columns))]  # one scan per column, not per cell
     groups: list[tuple[list[str], str]] = []  # consecutive columns of one type share a field line
     for i, c in enumerate(table.columns):
-        kind = "[]string" if model.is_list_column(table, i) else "string"
+        kind = "[]string" if lists[i] else "string"
         if groups and groups[-1][1] == kind:
             groups[-1][0].append(field(c))
         else:
@@ -243,7 +244,7 @@ def table_lines(key: str, table: model.KeyTable | model.RowTable, *, exported: b
         "",
         f"// Data for {table.rule}.",
         f"var {var} = []{var}Row{{",
-        *(f"\t{go_row(r, table)}," for r in table.rows),
+        *(f"\t{go_row(r, lists)}," for r in table.rows),
         "}",
         "",
     ]

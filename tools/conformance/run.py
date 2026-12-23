@@ -129,7 +129,7 @@ def check(ev: EvalProc, case: Case, *, oracle: bool = False) -> str | None:
     """None when the case passes, else the reason. An oracle is not a library: its errors have only the kind."""
     fn, args, opts, exp = case["fn"], case["args"], case.get("options", {}), case["expect"]
     if "property" in exp:
-        return properties.check(ev.call, exp["property"]["name"], fn, args, opts)
+        return properties.check(ev.call, exp["property"]["name"], fn, args, opts or {})
     r = ev.call(fn, args, opts)
     if "error" in exp:
         ok = r.keys() == {"error"} and same_error(exp["error"], cast("JSON", r.get("error")), fn, oracle=oracle)

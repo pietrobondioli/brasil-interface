@@ -15,9 +15,13 @@ internal static class BrDateRegistry
     internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> DeclaredOptions =
         new Dictionary<string, IReadOnlyList<string>>
         {
+            ["date.addBusinessDays"] = ["uf"],
             ["date.convertToWords"] = [],
+            ["date.differenceInBusinessDays"] = ["uf"],
             ["date.getHolidays"] = ["uf"],
+            ["date.isBusinessDay"] = ["uf"],
             ["date.isHoliday"] = ["uf"],
+            ["date.subBusinessDays"] = ["uf"],
         };
 
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
@@ -32,6 +36,26 @@ internal static class BrDateRegistry
             {
                 var options = new BrDate.GetHolidaysOptions { Uf = Args.Text(r, "uf", "C-NORM-9") };
                 return BrDate.GetHolidays(Args.Whole(r, 0), options);
+            },
+            ["date.isBusinessDay"] = r =>
+            {
+                var options = new BrDate.IsBusinessDayOptions { Uf = Args.Text(r, "uf", "C-NORM-9") };
+                return BrDate.IsBusinessDay(Args.Str(r, 0), options);
+            },
+            ["date.addBusinessDays"] = r =>
+            {
+                var options = new BrDate.AddBusinessDaysOptions { Uf = Args.Text(r, "uf", "C-NORM-9") };
+                return BrDate.AddBusinessDays(Args.Str(r, 0), Args.Whole(r, 1), options);
+            },
+            ["date.subBusinessDays"] = r =>
+            {
+                var options = new BrDate.SubBusinessDaysOptions { Uf = Args.Text(r, "uf", "C-NORM-9") };
+                return BrDate.SubBusinessDays(Args.Str(r, 0), Args.Whole(r, 1), options);
+            },
+            ["date.differenceInBusinessDays"] = r =>
+            {
+                var options = new BrDate.DifferenceInBusinessDaysOptions { Uf = Args.Text(r, "uf", "C-NORM-9") };
+                return BrDate.DifferenceInBusinessDays(Args.Str(r, 0), Args.Str(r, 1), options);
             },
             ["date.convertToWords"] = r => BrDate.ConvertToWords(Args.Str(r, 0)),
         };

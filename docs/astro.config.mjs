@@ -28,7 +28,7 @@ export default defineConfig({
         {
           icon: 'github',
           label: 'GitHub',
-          href: 'https://github.com/pietrobondioli/brasil-interface',
+          href: 'https://github.com/brasil-interface/brasil-interface',
         },
       ],
       credits: false,

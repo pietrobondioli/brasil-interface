@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/csosn"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/csosn"
 )
 
 func TestIsValid(t *testing.T) {

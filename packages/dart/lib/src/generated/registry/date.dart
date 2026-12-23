@@ -4,9 +4,13 @@ import 'package:brasil_interface/src/generated/registry.dart';
 
 /// The option names each function declares (C-OPT-1).
 const Map<String, List<String>> dateDeclared = {
+  'date.addBusinessDays': ['uf'],
   'date.convertToWords': [],
+  'date.differenceInBusinessDays': ['uf'],
   'date.getHolidays': ['uf'],
+  'date.isBusinessDay': ['uf'],
   'date.isHoliday': ['uf'],
+  'date.subBusinessDays': ['uf'],
 };
 
 Map<String, Object?> _jsonHoliday(date.Holiday r) => {
@@ -27,6 +31,29 @@ final Map<String, Entry> dateEntries = {
     final arg0 = readInt(a[0]);
     final result = date.getHolidays(arg0, uf: uf);
     return [for (final r in result) _jsonHoliday(r)];
+  },
+  'date.isBusinessDay': (a, o) {
+    final uf = o.read<String?>('uf', null, 'C-NORM-9');
+    final arg0 = textOrEmpty(a, 0);
+    return date.isBusinessDay(arg0, uf: uf);
+  },
+  'date.addBusinessDays': (a, o) {
+    final uf = o.read<String?>('uf', null, 'C-NORM-9');
+    final arg0 = textOrEmpty(a, 0);
+    final arg1 = readInt(a[1]);
+    return date.addBusinessDays(arg0, arg1, uf: uf);
+  },
+  'date.subBusinessDays': (a, o) {
+    final uf = o.read<String?>('uf', null, 'C-NORM-9');
+    final arg0 = textOrEmpty(a, 0);
+    final arg1 = readInt(a[1]);
+    return date.subBusinessDays(arg0, arg1, uf: uf);
+  },
+  'date.differenceInBusinessDays': (a, o) {
+    final uf = o.read<String?>('uf', null, 'C-NORM-9');
+    final arg0 = textOrEmpty(a, 0);
+    final arg1 = textOrEmpty(a, 1);
+    return date.differenceInBusinessDays(arg0, arg1, uf: uf);
   },
   'date.convertToWords': (a, o) {
     final arg0 = textOrEmpty(a, 0);

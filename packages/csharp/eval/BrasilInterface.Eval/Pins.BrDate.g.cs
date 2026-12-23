@@ -12,6 +12,14 @@ internal delegate bool PinBrDateIsHoliday(string? date);
 internal delegate bool PinBrDateIsHolidayWithOptions(string? date, BrDate.IsHolidayOptions? options);
 internal delegate IReadOnlyList<Holiday> PinBrDateGetHolidays(long year);
 internal delegate IReadOnlyList<Holiday> PinBrDateGetHolidaysWithOptions(long year, BrDate.GetHolidaysOptions? options);
+internal delegate bool PinBrDateIsBusinessDay(string? date);
+internal delegate bool PinBrDateIsBusinessDayWithOptions(string? date, BrDate.IsBusinessDayOptions? options);
+internal delegate string PinBrDateAddBusinessDays(string? date, long n);
+internal delegate string PinBrDateAddBusinessDaysWithOptions(string? date, long n, BrDate.AddBusinessDaysOptions? options);
+internal delegate string PinBrDateSubBusinessDays(string? date, long n);
+internal delegate string PinBrDateSubBusinessDaysWithOptions(string? date, long n, BrDate.SubBusinessDaysOptions? options);
+internal delegate long PinBrDateDifferenceInBusinessDays(string? startDate, string? endDate);
+internal delegate long PinBrDateDifferenceInBusinessDaysWithOptions(string? startDate, string? endDate, BrDate.DifferenceInBusinessDaysOptions? options);
 internal delegate string PinBrDateConvertToWords(string? value);
 
 internal static partial class Pins
@@ -20,5 +28,13 @@ internal static partial class Pins
     internal static readonly PinBrDateIsHolidayWithOptions BrDateIsHolidayWithOptions = BrDate.IsHoliday;
     internal static readonly PinBrDateGetHolidays BrDateGetHolidays = BrDate.GetHolidays;
     internal static readonly PinBrDateGetHolidaysWithOptions BrDateGetHolidaysWithOptions = BrDate.GetHolidays;
+    internal static readonly PinBrDateIsBusinessDay BrDateIsBusinessDay = BrDate.IsBusinessDay;
+    internal static readonly PinBrDateIsBusinessDayWithOptions BrDateIsBusinessDayWithOptions = BrDate.IsBusinessDay;
+    internal static readonly PinBrDateAddBusinessDays BrDateAddBusinessDays = BrDate.AddBusinessDays;
+    internal static readonly PinBrDateAddBusinessDaysWithOptions BrDateAddBusinessDaysWithOptions = BrDate.AddBusinessDays;
+    internal static readonly PinBrDateSubBusinessDays BrDateSubBusinessDays = BrDate.SubBusinessDays;
+    internal static readonly PinBrDateSubBusinessDaysWithOptions BrDateSubBusinessDaysWithOptions = BrDate.SubBusinessDays;
+    internal static readonly PinBrDateDifferenceInBusinessDays BrDateDifferenceInBusinessDays = BrDate.DifferenceInBusinessDays;
+    internal static readonly PinBrDateDifferenceInBusinessDaysWithOptions BrDateDifferenceInBusinessDaysWithOptions = BrDate.DifferenceInBusinessDays;
     internal static readonly PinBrDateConvertToWords BrDateConvertToWords = BrDate.ConvertToWords;
 }

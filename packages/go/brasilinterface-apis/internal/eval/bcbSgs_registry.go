@@ -7,7 +7,7 @@ import (
 	"context"
 	"maps"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/bcbsgs"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/bcbsgs"
 )
 
 func init() {

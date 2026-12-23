@@ -4,7 +4,7 @@
 package eval
 
 import (
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cep"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/cep"
 )
 
 // Signature pins: each fails to build when a public function drifts from the spec.

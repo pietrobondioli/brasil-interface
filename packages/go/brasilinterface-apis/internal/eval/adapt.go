@@ -5,8 +5,8 @@ import (
 	"math"
 	"time"
 
-	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/cep"
+	apis "github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/cep"
 )
 
 // The argument readers return a plain error, never an apis error: a bad argument type is a crash, because Go

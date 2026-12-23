@@ -3,7 +3,7 @@ package cpf_test
 import (
 	"fmt"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cpf"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/cpf"
 )
 
 func ExampleIsValid() {

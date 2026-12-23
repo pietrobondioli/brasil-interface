@@ -12,7 +12,7 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
 )
 
 // entry calls one public function with JSON arguments and options and returns its Go result.

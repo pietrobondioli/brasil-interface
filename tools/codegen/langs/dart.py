@@ -147,9 +147,7 @@ def argument_lines(fn: str, p: model.Param, i: int) -> list[str]:
     rule = NOT_TEXT_RULE.get((fn, p["name"]))
     if rule is not None:
         return [f"final arg{i} = readText(a, {i}, '{fn}', '{rule}');"]
-    if SCALARS[p["type"]] == "String":
-        return [f"final arg{i} = textOrEmpty(a, {i});"]
-    return [f"final arg{i} = a[{i}]! as {SCALARS[p['type']]};"]
+    return [f"final arg{i} = textOrEmpty(a, {i});"]
 
 
 def int_helper() -> list[str]:

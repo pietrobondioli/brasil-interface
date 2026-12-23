@@ -127,8 +127,7 @@ def options_lines(d: model.Domain, f: model.Function) -> list[str]:
 
 def argument(p: model.Param, i: int, fn: str) -> str:
     """Return the expression that reads argument i, for the function fn that errors name."""
-    name = model.record_name(p["type"])
-    if name is not None:
+    if name := model.record_name(p["type"]):
         return f'{names.camel(name)}("{fn}", args, {i})'
     reader = "number" if p["type"] == "int" else "uf" if p["name"] == "uf" else "text"
     return f"Adapter.{reader}(args, {i})"
@@ -158,15 +157,13 @@ def to_json(d: model.Domain, t: str, value: str) -> str:
 
 
 def handler(d: model.Domain, f: model.Function) -> list[str]:
-    """Return the private method that answers one function."""
+    """Return the private method that answers one function. Options are read before the arguments (DEC-331)."""
     signature = [*(["List<?> args"] if f.params else []), *(["Map<?, ?> o"] if f.options else [])]
     head = f"private static @Nullable Object {handler_name(d, f)}({', '.join(signature)}) {{"
     args = [names.camel(p["name"]) for p in f.params]
-    # Options come first: they are checked before the value (DEC-331).
     body = options_lines(d, f) if f.options else []
     body += [f"var {a} = {argument(p, i, f.id)};" for i, (a, p) in enumerate(zip(args, f.params, strict=True))]
-    if f.options:
-        args.append("options")
+    args += ["options"] if f.options else []
     call = f"{cls(d)}.{names.camel(f.op)}({', '.join(args)})"
     result = to_json(d, f.returns, "result")
     body += [f"return {call};"] if result == "result" else [f"var result = {call};", f"return {result};"]

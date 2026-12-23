@@ -10,6 +10,10 @@ module BrasilInterface
 
     def self?.holiday?: (untyped date, ?uf: untyped) -> bool
     def self?.get_holidays: (value year, ?uf: value) -> Array[Holiday]
+    def self?.business_day?: (untyped date, ?uf: untyped) -> bool
+    def self?.add_business_days: (untyped date, untyped n, ?uf: untyped) -> String
+    def self?.sub_business_days: (untyped date, untyped n, ?uf: untyped) -> String
+    def self?.difference_in_business_days: (untyped start_date, untyped end_date, ?uf: untyped) -> Integer
 
     MONTHS: Array[String]
     def self?.convert_to_words: (untyped value) -> String

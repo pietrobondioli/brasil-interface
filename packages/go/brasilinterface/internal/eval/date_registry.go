@@ -6,7 +6,7 @@ package eval
 import (
 	"maps"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/date"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/date"
 )
 
 func init() {
@@ -33,6 +33,62 @@ func init() {
 			}
 			return date.GetHolidays(v0, opts...)
 		},
+		"date.isBusinessDay": func(a []any, o map[string]any) (any, error) {
+			opts, err := ufOpts(o, date.IsBusinessDayWithUf)
+			if err != nil {
+				return nil, err
+			}
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			return date.IsBusinessDay(v0, opts...)
+		},
+		"date.addBusinessDays": func(a []any, o map[string]any) (any, error) {
+			opts, err := ufOpts(o, date.AddBusinessDaysWithUf)
+			if err != nil {
+				return nil, err
+			}
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			v1, err := argInt(a, 1)
+			if err != nil {
+				return nil, err
+			}
+			return date.AddBusinessDays(v0, v1, opts...)
+		},
+		"date.subBusinessDays": func(a []any, o map[string]any) (any, error) {
+			opts, err := ufOpts(o, date.SubBusinessDaysWithUf)
+			if err != nil {
+				return nil, err
+			}
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			v1, err := argInt(a, 1)
+			if err != nil {
+				return nil, err
+			}
+			return date.SubBusinessDays(v0, v1, opts...)
+		},
+		"date.differenceInBusinessDays": func(a []any, o map[string]any) (any, error) {
+			opts, err := ufOpts(o, date.DifferenceInBusinessDaysWithUf)
+			if err != nil {
+				return nil, err
+			}
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			v1, err := argString(a, 1)
+			if err != nil {
+				return nil, err
+			}
+			return date.DifferenceInBusinessDays(v0, v1, opts...)
+		},
 		"date.convertToWords": func(a []any, _ map[string]any) (any, error) {
 			v0, err := argString(a, 0)
 			if err != nil {
@@ -42,8 +98,12 @@ func init() {
 		},
 	})
 	maps.Copy(optionKeys, map[string][]string{
-		"date.convertToWords": {},
-		"date.getHolidays":    {"uf"},
-		"date.isHoliday":      {"uf"},
+		"date.addBusinessDays":          {"uf"},
+		"date.convertToWords":           {},
+		"date.differenceInBusinessDays": {"uf"},
+		"date.getHolidays":              {"uf"},
+		"date.isBusinessDay":            {"uf"},
+		"date.isHoliday":                {"uf"},
+		"date.subBusinessDays":          {"uf"},
 	})
 }
