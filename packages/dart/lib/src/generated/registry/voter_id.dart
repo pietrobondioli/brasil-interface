@@ -11,26 +11,12 @@ const Map<String, List<String>> voterIdDeclared = {
   'voterId.parse': [],
 };
 
-/// Argument [i] of [fn] as text. A missing argument, or one that is not a
-/// string, is `invalid_input` before the call (C-NORM-1).
-String _text(List<Object?> a, int i, String fn, String field) {
-  final value = i < a.length ? a[i] : null;
-  if (value is String) return value;
-  throw BrasilInterfaceException(
-    ErrorKind.invalidInput,
-    fn,
-    '$fn: $field is not text',
-    rule: 'C-NORM-1',
-    field: field,
-  );
-}
-
 Map<String, Object?> _jsonVoterIdInfo(voter_id.VoterIdInfo r) => {'uf': r.uf};
 
 /// The entries of voterId, by function id.
 final Map<String, Entry> voterIdEntries = {
   'voterId.isValid': (a, o) {
-    final arg0 = _text(a, 0, 'voterId.isValid', 'value');
+    final arg0 = readText(a, 0, 'voterId.isValid', 'value');
     final modeName = o.read('mode', 'permissive');
     if (!voter_id.Mode.values.any((v) => v.name == modeName)) {
       throw badArgument(
@@ -44,12 +30,12 @@ final Map<String, Entry> voterIdEntries = {
     return voter_id.isValid(arg0, mode: mode);
   },
   'voterId.parse': (a, o) {
-    final arg0 = _text(a, 0, 'voterId.parse', 'value');
+    final arg0 = readText(a, 0, 'voterId.parse', 'value');
     return voter_id.parse(arg0);
   },
   'voterId.generate': (a, o) => voter_id.generate(),
   'voterId.getInfo': (a, o) {
-    final arg0 = _text(a, 0, 'voterId.getInfo', 'value');
+    final arg0 = readText(a, 0, 'voterId.getInfo', 'value');
     final result = voter_id.getInfo(arg0);
     return _jsonVoterIdInfo(result);
   },
