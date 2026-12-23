@@ -1,6 +1,6 @@
 //! One call's client: its options, the GET with retries, and the reading of replies.
 
-use std::fmt;
+use std::fmt::{self, Write as _};
 use std::thread;
 use std::time::{Duration, SystemTime};
 
@@ -15,6 +15,22 @@ const LONGEST: Duration = Duration::from_hours(24 * 365);
 const WAITS: [Duration; 2] = [Duration::from_secs(1), Duration::from_secs(2)];
 const NOT_FOUND: u16 = 404;
 const BAD_REQUEST: u16 = 400;
+/// The most body bytes a 2xx or 404 reply may have (DEC-340).
+const MAX_BODY: u64 = 10 * 1024 * 1024;
+/// The longest wait a `Retry-After` gives, in seconds (DEC-343).
+const MAX_WAIT: u64 = 2_147_483_647;
+/// Characters that C-NET-2 allows and `http::Uri` refuses: each goes out percent-encoded (DEC-348).
+const REFUSED_BY_URI: &str = "\"<>\\^`{|}";
+const SHORT_DAYS: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const LONG_DAYS: [&str; 7] = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday",
+];
 
 /// Where and how one call sends its requests. `function` is the spec id its errors carry.
 pub struct Client {
@@ -78,7 +94,7 @@ impl Client {
                 "timeout must be above 0",
             ));
         }
-        let base_url = base_url.unwrap_or_else(|| default_url.to_owned());
+        let base_url = encoded(&base_url.unwrap_or_else(|| default_url.to_owned()));
         if !is_web_root(&base_url) {
             return Err(ApiError::refused(
                 ApiErrorKind::InvalidArgument,
@@ -167,10 +183,19 @@ impl Client {
             let error = self.error(ApiErrorKind::Upstream, format_args!("HTTP {status}"));
             return Err((error, matches!(status, 502..=504)));
         }
-        let body = reply
+        // A 2xx or 404 body: at most MAX_BODY bytes, and valid UTF-8 (DEC-340, DEC-341).
+        let bytes = reply
             .body_mut()
-            .read_to_string()
-            .map_err(|e| self.transport(&e))?;
+            .with_config()
+            .limit(MAX_BODY)
+            .read_to_vec()
+            .map_err(|e| self.body(&e))?;
+        let body = String::from_utf8(bytes).map_err(|_| {
+            (
+                self.error(ApiErrorKind::Upstream, "the reply is not UTF-8"),
+                false,
+            )
+        })?;
         Ok(Reply {
             not_found: status == NOT_FOUND,
             body,
@@ -185,6 +210,17 @@ impl Client {
             (ApiErrorKind::Network, "network")
         };
         (self.error(kind, message), true)
+    }
+
+    /// The error of a body that could not be read. Over the limit is `upstream` with no retry (DEC-340).
+    fn body(&self, error: &ureq::Error) -> (ApiError, bool) {
+        if matches!(error, ureq::Error::BodyExceedsLimit(_)) {
+            return (
+                self.error(ApiErrorKind::Upstream, "the reply is over 10 MiB"),
+                false,
+            );
+        }
+        self.transport(error)
     }
 
     /// The JSON of a body, or `Upstream` when it does not have the expected shape.
@@ -218,35 +254,70 @@ impl Client {
     }
 }
 
-/// How long a `Retry-After` header asks to wait: seconds, or an HTTP date. A date in the past gives
-/// 0, and text in neither form gives nothing (C-NET-3).
+/// The URL with each character that `http::Uri` refuses written as its percent-encoding (DEC-348).
+fn encoded(url: &str) -> String {
+    let mut out = String::with_capacity(url.len());
+    for c in url.chars() {
+        if REFUSED_BY_URI.contains(c) {
+            let _ = write!(out, "%{:02X}", c as u8);
+        } else {
+            out.push(c);
+        }
+    }
+    out
+}
+
+/// How long a `Retry-After` header asks to wait: whole seconds, or an HTTP date. A date in the past
+/// gives 0. Text in neither form gives nothing, and so does a wait over `MAX_WAIT` (C-NET-3, DEC-343).
 fn retry_after(header: &str) -> Option<Duration> {
     let text = header.trim_matches([' ', '\t']);
     if text.bytes().all(|b| b.is_ascii_digit()) {
-        return text.parse().ok().map(Duration::from_secs);
+        return text
+            .parse::<u64>()
+            .ok()
+            .filter(|seconds| *seconds <= MAX_WAIT)
+            .map(Duration::from_secs);
     }
-    let now = SystemTime::UNIX_EPOCH.elapsed().unwrap_or_default();
-    let today = i64::try_from(now.as_secs() / 86_400).unwrap_or_default();
-    http_date(text, calendar::civil(today).0).map(|until| until.saturating_sub(now))
+    let now = SystemTime::UNIX_EPOCH
+        .elapsed()
+        .unwrap_or_default()
+        .as_secs();
+    let today = i64::try_from(now / 86_400).unwrap_or_default();
+    let until = http_date(text, calendar::civil(today).0)?;
+    let wait = u64::try_from(until - i64::try_from(now).unwrap_or_default()).unwrap_or(0);
+    (wait <= MAX_WAIT).then(|| Duration::from_secs(wait))
 }
 
-/// An HTTP date in one of the three formats of RFC 9110, section 5.6.7, as time since 1970.
-fn http_date(text: &str, this_year: i64) -> Option<Duration> {
+/// An HTTP date in one of the three formats of RFC 9110, section 5.6.7, as seconds since 1970.
+fn http_date(text: &str, this_year: i64) -> Option<i64> {
     let parts: Vec<&str> = text.split(' ').collect();
+    let day_of = |name: &str, names: &[&str]| names.contains(&name);
     match parts[..] {
         // Sun, 06 Nov 1994 08:49:37 GMT
-        [weekday, day, month, year, time, "GMT"] if weekday.ends_with(',') => {
+        [weekday, day, month, year, time, "GMT"]
+            if weekday
+                .strip_suffix(',')
+                .is_some_and(|d| day_of(d, &SHORT_DAYS)) =>
+        {
             instant(year, month, day, time)
         }
         // Sunday, 06-Nov-94 08:49:37 GMT
-        [weekday, date, time, "GMT"] if weekday.ends_with(',') => {
+        [weekday, date, time, "GMT"]
+            if weekday
+                .strip_suffix(',')
+                .is_some_and(|d| day_of(d, &LONG_DAYS)) =>
+        {
             let (day, rest) = date.split_once('-')?;
             let (month, year) = rest.split_once('-')?;
             instant(&full_year(year, this_year)?.to_string(), month, day, time)
         }
         // Sun Nov  6 08:49:37 1994, or Sun Nov 16 08:49:37 1994
-        [_, month, "", day, time, year] => instant(year, month, &format!("0{day}"), time),
-        [_, month, day, time, year] => instant(year, month, day, time),
+        [weekday, month, "", day, time, year] if day_of(weekday, &SHORT_DAYS) => {
+            instant(year, month, &format!("0{day}"), time)
+        }
+        [weekday, month, day, time, year] if day_of(weekday, &SHORT_DAYS) => {
+            instant(year, month, day, time)
+        }
         _ => None,
     }
 }
@@ -263,8 +334,9 @@ fn full_year(year: &str, this_year: i64) -> Option<i64> {
     })
 }
 
-/// A date and a time of day, as time since 1970.
-fn instant(year: &str, month: &str, day: &str, time: &str) -> Option<Duration> {
+/// A date and a time of day, as seconds since 1970. The clock is hh:mm:ss with hh up to 23 and mm and
+/// ss up to 59: a leap second gives nothing (DEC-344). The day must exist in its month.
+fn instant(year: &str, month: &str, day: &str, time: &str) -> Option<i64> {
     const MONTHS: [&str; 12] = [
         "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
     ];
@@ -274,11 +346,14 @@ fn instant(year: &str, month: &str, day: &str, time: &str) -> Option<Duration> {
     let [h, min, s] = parts[..] else {
         return None;
     };
-    let part = |s: &str| s.parse::<u64>().ok().filter(|n| *n <= 60);
-    let seconds = part(h)? * 3600 + part(min)? * 60 + part(s)?;
-    Some(Duration::from_secs(
-        u64::try_from(day).ok()? * 86_400 + seconds,
-    ))
+    // Exactly two digits, as the other clients read them.
+    let part = |text: &str, most: i64| -> Option<i64> {
+        if text.len() != 2 || !text.bytes().all(|b| b.is_ascii_digit()) {
+            return None;
+        }
+        text.parse::<i64>().ok().filter(|n| *n <= most)
+    };
+    Some(day * 86_400 + part(h, 23)? * 3600 + part(min, 59)? * 60 + part(s, 59)?)
 }
 
 #[cfg(test)]
@@ -295,15 +370,42 @@ mod tests {
             ("Sun Nov  6 08:49:37 1994", 784_111_777),
             ("Wed Nov 16 08:49:37 1994", 784_975_777),
         ] {
-            let want = Some(Duration::from_secs(seconds));
-            assert_eq!(http_date(text, 2026), want, "{text}");
+            assert_eq!(http_date(text, 2026), Some(seconds), "{text}");
         }
         assert_eq!(
             retry_after("Wed, 21 Oct 2015 07:28:00 GMT"),
             Some(Duration::ZERO)
         );
-        let far = retry_after("Fri, 31 Dec 9999 23:59:59 GMT").unwrap();
-        assert!(far > Duration::from_hours(24 * 365 * 7000));
+        // A date before 1970 is in the past too (C-NET-3).
+        assert_eq!(
+            retry_after("Wed, 31 Dec 1969 07:28:00 GMT"),
+            Some(Duration::ZERO)
+        );
+    }
+
+    #[test]
+    fn a_wait_or_a_count_over_2_147_483_647_seconds_gives_nothing() {
+        assert_eq!(
+            retry_after("2147483647"),
+            Some(Duration::from_secs(2_147_483_647))
+        );
+        assert_eq!(retry_after("2147483648"), None);
+        assert_eq!(retry_after("Fri, 31 Dec 9999 23:59:59 GMT"), None);
+    }
+
+    #[test]
+    fn a_base_url_takes_each_character_c_net_2_allows() {
+        for c in (b'!'..=b'~').map(char::from).filter(|c| !"?#".contains(*c)) {
+            let url = format!("http://127.0.0.1:1/a{c}b");
+            assert!(is_web_root(&encoded(&url)), "{url}");
+        }
+        assert_eq!(encoded("http://h/a{b}|c"), "http://h/a%7Bb%7D%7Cc");
+    }
+
+    #[test]
+    fn a_host_with_an_underscore_or_an_ipv6_literal_is_a_web_root() {
+        assert!(is_web_root("http://my_host.example:8080"));
+        assert!(is_web_root("http://[::1]:8080"));
     }
 
     #[test]
@@ -328,7 +430,14 @@ mod tests {
             "Wed, 21 Oct 2015 xx:28:00 GMT",
             "Wed, 21 Oct 2015 07:99:00 GMT",
             "Wed, 21 Oct 2015 07:28:-1 GMT",
-            "Wed, 31 Dec 1969 07:28:00 GMT",
+            "Wed, 21 Oct 2015 25:00:00 GMT",
+            "Wed, 21 Oct 2015 23:59:60 GMT",
+            "Wed, 21 Oct 2015 7:28:00 GMT",
+            "Wed, 31 Feb 2015 07:28:00 GMT",
+            "Sun, 29 Feb 2026 08:49:37 GMT",
+            "Xyz, 21 Oct 2015 07:28:00 GMT",
+            "Sunnyday, 06-Nov-94 08:49:37 GMT",
+            "Sun Nov  6 25:00:00 1994",
             "Wed, 21 Oct 2015 07:28 GMT",
             "Wed 21 Oct 2015 07:28:00 GMT",
             "Sunday 06-Nov-94 08:49:37 GMT",
