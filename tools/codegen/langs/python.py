@@ -215,9 +215,9 @@ def literal(v: object) -> str:
         text = "'" + v.replace("\\", "\\\\") + "'"
     else:
         text = json.dumps(v, ensure_ascii=False)
-    # Non-ASCII dashes and quote marks look like ASCII to ruff RUF001, so they are written as escapes.
+    # RUF001 reads a dash and the right single quote as ASCII look-alikes, so they are written as escapes.
     return "".join(
-        f"\\u{ord(c):04x}" if ord(c) > 127 and unicodedata.category(c) in ("Pd", "Pi", "Pf") else c for c in text
+        f"\\u{ord(c):04x}" if ord(c) > 127 and (c == "\u2019" or unicodedata.category(c) == "Pd") else c for c in text
     )
 
 

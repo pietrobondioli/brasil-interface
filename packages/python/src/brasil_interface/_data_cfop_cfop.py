@@ -1763,7 +1763,7 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     ),
     CfopCfopRow(
         "3.127",
-        "Compra para industrialização sob o regime de \u201cdrawback\u201d.",
+        "Compra para industrialização sob o regime de “drawback”.",
         "inbound",
         "abroad",
     ),
@@ -1810,7 +1810,7 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     ),
     CfopCfopRow(
         "3.211",
-        "Devolução de venda de produção do estabelecimento sob o regime de \u201cdrawback\u201d.",
+        "Devolução de venda de produção do estabelecimento sob o regime de “drawback”.",
         "inbound",
         "abroad",
     ),
@@ -4153,7 +4153,7 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     ),
     CfopCfopRow(
         "7.127",
-        "Venda de produção do estabelecimento sob o regime de \u201cdrawback\u201d.",
+        "Venda de produção do estabelecimento sob o regime de “drawback”.",
         "outbound",
         "abroad",
     ),
@@ -4200,7 +4200,7 @@ CFOP_CFOP: Final[tuple[CfopCfopRow, ...]] = (
     ),
     CfopCfopRow(
         "7.211",
-        "Devolução de compras para industrialização sob o regime de \u201cdrawback\u201d.",
+        "Devolução de compras para industrialização sob o regime de “drawback”.",
         "outbound",
         "abroad",
     ),

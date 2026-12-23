@@ -22,7 +22,7 @@ CEST_SEGMENTS: Final[tuple[CestSegmentsRow, ...]] = (
     CestSegmentsRow("06", "Combustíveis e lubrificantes"),
     CestSegmentsRow("07", "Energia elétrica"),
     CestSegmentsRow("08", "Ferramentas"),
-    CestSegmentsRow("09", "Lâmpadas, reatores e \u201cstarter\u201d"),
+    CestSegmentsRow("09", "Lâmpadas, reatores e “starter”"),
     CestSegmentsRow("10", "Materiais de construção e congêneres"),
     CestSegmentsRow("11", "Materiais de limpeza"),
     CestSegmentsRow("12", "Materiais elétricos"),
