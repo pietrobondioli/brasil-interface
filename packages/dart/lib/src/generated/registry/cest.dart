@@ -34,6 +34,7 @@ final Map<String, Entry> cestEntries = {
     return cest.parse(arg0);
   },
   'cest.isValid': (a, o) {
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'cest.isValid', 'value');
     return cest.isValid(arg0);
   },

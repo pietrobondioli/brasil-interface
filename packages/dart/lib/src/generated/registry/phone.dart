@@ -39,14 +39,17 @@ final Map<String, Entry> phoneEntries = {
     return phone.removeInternationalDialingCode(arg0);
   },
   'phone.isValidLandline': (a, o) {
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'phone.isValidLandline', 'value');
     return phone.isValidLandline(arg0);
   },
   'phone.isValidMobile': (a, o) {
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'phone.isValidMobile', 'value');
     return phone.isValidMobile(arg0);
   },
   'phone.isValidService': (a, o) {
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'phone.isValidService', 'value');
     return phone.isValidService(arg0);
   },
