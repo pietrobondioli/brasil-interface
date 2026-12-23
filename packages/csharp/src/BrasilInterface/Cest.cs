@@ -13,15 +13,26 @@ public static class Cest
 {
     private static readonly Shape ShapeOf = new(". ", false, Digits.Decimal, [7], "cest.R1");
 
-    /// <summary>One row of the table: the code as printed, annex, item, one NCM entry (or empty) and description.</summary>
-    private sealed record Row(string Cest, string Annex, string Item, string Ncm, string Description);
+    /// <summary>One row of the table: the 7-digit code, annex, item, NCM entries (empty when none) and description.</summary>
+    private sealed record Row(string Code, string Annex, string Item, IReadOnlyList<string> Ncm, string Description);
 
-    private static readonly Lazy<IReadOnlyList<Row>> Rows = new(() =>
+    /// <summary>The items in force of each code, in table order (annex, then item). Built once, on first use.</summary>
+    private static readonly Lazy<IReadOnlyDictionary<string, IReadOnlyList<CestItem>>> ItemsByCode = new(() =>
         CestCestData.Rows
             .Split('\n', StringSplitOptions.RemoveEmptyEntries)
             .Select(line => line.Split('|'))
-            .Select(cells => new Row(cells[0], cells[1], cells[2], cells[3], cells[4]))
-            .ToList());
+            .Select(cells => new Row(
+                cells[0].Replace(".", "", StringComparison.Ordinal),
+                cells[1],
+                cells[2],
+                cells[3].Split(';', StringSplitOptions.RemoveEmptyEntries),
+                cells[4]))
+            .GroupBy(row => row.Code)
+            .ToDictionary(
+                group => group.Key,
+                group => (IReadOnlyList<CestItem>)group
+                    .Select(row => new CestItem(row.Annex, row.Item, row.Ncm, row.Description))
+                    .ToList()));
 
     private static readonly Lazy<IReadOnlyList<(string Code, string Name)>> Segments = new(() =>
         CestSegmentsData.Rows
@@ -41,24 +52,15 @@ public static class Cest
             return null;
         }
 
-        string printed = Digits.Mask("dd.ddd.dd", s);
         string? segment = Segments.Value.FirstOrDefault(x => x.Code == s[..2]).Name;
         if (segment is null)
         {
             return null;
         }
 
-        // The rows of an item are adjacent in the table: one group per annex and item, NCM entries in order.
-        IReadOnlyList<CestItem> items = Rows.Value
-            .Where(row => row.Cest == printed)
-            .GroupBy(row => (row.Annex, row.Item))
-            .Select(group => new CestItem(
-                group.Key.Annex,
-                group.Key.Item,
-                group.Where(row => row.Ncm.Length > 0).Select(row => row.Ncm).ToList(),
-                group.First().Description))
-            .ToList();
-        return items.Count == 0 ? null : new CestInfo(s, segment, items);
+        return ItemsByCode.Value.TryGetValue(s, out IReadOnlyList<CestItem>? items)
+            ? new CestInfo(s, segment, items)
+            : null;
     }
 
     /// <summary>The code as SS.III.SS (cest.R7). Raises invalid_input for a value of the wrong shape.</summary>

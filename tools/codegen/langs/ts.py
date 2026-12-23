@@ -195,7 +195,10 @@ def key_table(name: str, table: model.KeyTable) -> list[str]:
 def column_types(table: model.RowTable) -> list[tuple[str, str]]:
     """Return each column with its type: a column with an absent cell can be null."""
     nullable = [any(row[i] is None for row in table.rows) for i in range(len(table.columns))]
-    return [(c, "string | null" if n else "string") for c, n in zip(table.columns, nullable, strict=True)]
+    types = [
+        "readonly string[]" if model.is_list_column(table, i) else "string" for i in range(len(table.columns))
+    ]
+    return [(c, f"{t} | null" if n else t) for c, t, n in zip(table.columns, types, nullable, strict=True)]
 
 
 def row_table(name: str, table: model.RowTable) -> list[str]:

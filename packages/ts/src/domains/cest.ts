@@ -40,12 +40,13 @@ export interface CestItem {
   readonly description: string;
 }
 
-/** An item being read, with its NCM entries still open to add to. */
-interface Draft {
-  annex: string;
-  item: string;
-  ncm: string[];
-  description: string;
+/** The items of each code, built once. The table is already in annex and item order (cest_data.py). */
+const itemsByCode = new Map<string, CestItem[]>();
+for (const [cest, annex, item, ncm, description] of rows) {
+  const code = cest.replace(/\./gu, "");
+  const items = itemsByCode.get(code) ?? [];
+  items.push({ annex, item, ncm: [...ncm], description });
+  itemsByCode.set(code, items);
 }
 
 /** The record of a CEST code, as {@link get} returns it (R6). */
@@ -67,18 +68,9 @@ export function isValid(value: string): boolean {
 export function get(value: string): CestInfo | null {
   const s = canonical(value, SHAPE);
   const segment = s === undefined ? undefined : segments.find(([code]) => code === s.slice(0, 2));
-  if (s === undefined || segment === undefined) {
+  const items = s === undefined ? undefined : itemsByCode.get(s);
+  if (s === undefined || segment === undefined || items === undefined) {
     return null;
   }
-  const items = new Map<string, Draft>();
-  const own = rows.filter(([cest]) => cest.replace(/\./gu, "") === s);
-  for (const [, annex, item, ncm, description] of own) {
-    const key = `${annex}|${item}`;
-    const found = items.get(key) ?? { annex, item, ncm: [], description };
-    if (ncm !== null) {
-      found.ncm.push(ncm);
-    }
-    items.set(key, found);
-  }
-  return items.size === 0 ? null : { cest: s, segment: segment[1], items: [...items.values()] };
+  return { cest: s, segment: segment[1], items };
 }

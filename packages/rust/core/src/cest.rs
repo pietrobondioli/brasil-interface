@@ -8,6 +8,9 @@
 //! assert!(cest::is_valid("03.010.00"));
 //! ```
 
+use std::collections::HashMap;
+use std::sync::OnceLock;
+
 use crate::Error;
 use crate::error::invalid_input;
 use crate::generated_cest_cest::CEST_CEST;
@@ -58,33 +61,31 @@ pub fn get(value: &str) -> Option<CestInfo> {
         .iter()
         .find(|(code, _)| *code == &digits[..2])?
         .1;
-    let mut items: Vec<CestItem> = Vec::new();
-    for &(cest, annex, item, ncm, description) in CEST_CEST {
-        if cest.replace('.', "") != digits {
-            continue;
-        }
-        let ncm = ncm.map(str::to_owned);
-        if let Some(found) = items
-            .iter_mut()
-            .find(|i| i.annex == annex && i.item == item)
-        {
-            found.ncm.extend(ncm);
-        } else {
-            items.push(CestItem {
-                annex: annex.to_owned(),
-                item: item.to_owned(),
-                ncm: ncm.into_iter().collect(),
-                description: description.to_owned(),
-            });
-        }
-    }
-    if items.is_empty() {
-        return None;
-    }
+    let items = items_by_code().get(&digits)?.clone();
     Some(CestInfo {
         cest: digits,
         segment: segment.to_owned(),
         items,
+    })
+}
+
+/// The items of each code, built once from [`CEST_CEST`] in table order (annex, then item).
+fn items_by_code() -> &'static HashMap<String, Vec<CestItem>> {
+    static INDEX: OnceLock<HashMap<String, Vec<CestItem>>> = OnceLock::new();
+    INDEX.get_or_init(|| {
+        let mut index: HashMap<String, Vec<CestItem>> = HashMap::new();
+        for &(cest, annex, item, ncm, description) in CEST_CEST {
+            index
+                .entry(cest.replace('.', ""))
+                .or_default()
+                .push(CestItem {
+                    annex: annex.to_owned(),
+                    item: item.to_owned(),
+                    ncm: ncm.iter().map(|&n| n.to_owned()).collect(),
+                    description: description.to_owned(),
+                });
+        }
+        index
     })
 }
 
@@ -162,6 +163,8 @@ mod tests {
             "Cervejas, chopes, refrigerantes, águas e outras bebidas"
         );
         assert_eq!(info.items.len(), 3);
+        assert_eq!(info.items[0].ncm, ["2202.10.00", "2202.99.00"]);
+        assert_eq!(get("01.999.00").unwrap().items[0].ncm, Vec::<String>::new());
         assert!(get("01.110.00").is_none());
         assert!(!is_valid("99.999.99"));
         assert!(get("1").is_none());

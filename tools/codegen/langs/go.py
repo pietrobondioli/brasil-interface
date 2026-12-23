@@ -204,6 +204,14 @@ def go_value(v: str | Sequence[str | None] | None) -> str:
     return "{" + ", ".join(go_value(x) for x in v) + "}"
 
 
+def go_row(row: Sequence[str | list[str] | None], table: model.RowTable) -> str:
+    """Return one row as a Go struct literal. A list cell needs its type written out, as a struct field has no elided type."""
+    cells = [
+        f"[]string{go_value(c)}" if model.is_list_column(table, i) else go_value(c) for i, c in enumerate(row)
+    ]
+    return "{" + ", ".join(cells) + "}"
+
+
 def table_lines(key: str, table: model.KeyTable | model.RowTable) -> list[str]:
     """Return one contract table as an unexported var: a map by key, or a slice of `<key>Row`."""
     var = names.camel(key)
@@ -212,15 +220,24 @@ def table_lines(key: str, table: model.KeyTable | model.RowTable) -> list[str]:
         width = max(len(json.dumps(k)) for k in table.values) + 1
         rows = [f"\t{(json.dumps(k) + ':').ljust(width)} {go_value(v)}," for k, v in table.values.items()]
         return [f"// Data for {table.rule}.", f"var {var} = map[string]{elem}{{", *rows, "}", ""]
+    groups: list[tuple[list[str], str]] = []  # consecutive columns of one type share a field line
+    for i, c in enumerate(table.columns):
+        kind = "[]string" if model.is_list_column(table, i) else "string"
+        if groups and groups[-1][1] == kind:
+            groups[-1][0].append(names.camel(c))
+        else:
+            groups.append(([names.camel(c)], kind))
+    fields = [(", ".join(cols), kind) for cols, kind in groups]
+    width = max(len(name) for name, _ in fields)
     return [
         f"// {var}Row is one row of {var}. An absent cell is empty.",
         f"type {var}Row struct {{",
-        f"\t{', '.join(names.camel(c) for c in table.columns)} string",
+        *(f"\t{name.ljust(width)} {kind}" for name, kind in fields),
         "}",
         "",
         f"// Data for {table.rule}.",
         f"var {var} = []{var}Row{{",
-        *(f"\t{go_value(r)}," for r in table.rows),
+        *(f"\t{go_row(r, table)}," for r in table.rows),
         "}",
         "",
     ]

@@ -156,14 +156,26 @@ def changes_md(reading: src.Reading, coming: list[src.Row]) -> str:
     return "\n".join(lines) + "\n"
 
 
+ROMAN: Final = {"I": 1, "V": 5, "X": 10, "L": 50}
+
+
+def roman(numeral: str) -> int:
+    """Return the value of a Roman numeral of an annex, so that the annexes sort by number."""
+    values = [ROMAN[c] for c in numeral]
+    return sum(v if v >= nxt else -v for v, nxt in zip(values, [*values[1:], 0], strict=True))
+
+
+def item_key(item: str) -> tuple[int, ...]:
+    """Return the item number as numbers, so that 9.0 comes before 10.0."""
+    return tuple(int(part) for part in item.split("."))
+
+
 def outputs(reading: src.Reading, coming: list[src.Row]) -> dict[Path, str]:
     """Return the text of every generated file, keyed by path."""
     if reading.problems:
         sys.exit("cest_data: the source does not read cleanly:\n  " + "\n  ".join(reading.problems))
-    # One row per NCM entry (R9): an item with no NCM keeps one row with a null NCM.
-    items: list[list[object]] = [
-        [r.cest, r.annex, r.item, ncm, r.description] for r in reading.in_force() for ncm in (r.ncm or [None])
-    ]
+    in_order = sorted(reading.in_force(), key=lambda r: (roman(r.annex), item_key(r.item)))  # DEC-156: annex, then item
+    items: list[list[object]] = [[r.cest, r.annex, r.item, r.ncm, r.description] for r in in_order]
     segments: list[list[object]] = [list(s) for s in reading.segments]
     items_head = head(
         "data.cest",

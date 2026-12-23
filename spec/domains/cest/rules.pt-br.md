@@ -34,7 +34,7 @@ Quais itens estão em vigor depois das notas de alteração é resolvido pela ta
 
 - `cest`: o código canônico (`0100100`).
 - `segment`: o nome do segmento no Anexo I (`spec/data/cestSegments.json`).
-- `items`: os itens em vigor do código, em ordem numérica de anexo (V antes de IX, IX antes de X) e, dentro de um anexo, na ordem em que aparecem. Cada item tem `annex` (algarismos romanos, `II`), `item` (como consta no anexo, `1.0`), `ncm` (lista de textos, regra R9) e `description`.
+- `items`: os itens em vigor do código, em ordem numérica de anexo (V antes de IX, IX antes de X) e, dentro de cada anexo, em ordem numérica de item (1.0 antes de 10.0). Cada item tem `annex` (algarismos romanos, `II`), `item` (como consta no anexo, `1.0`), `ncm` (lista de textos, regra R9) e `description`.
 
 Um código em dois anexos devolve os dois itens, mesmo quando são iguais. Um código sem linha em vigor devolve `none`.
 
@@ -57,7 +57,7 @@ Um código em dois anexos devolve os dois itens, mesmo quando são iguais. Um c�
 | `cest.R6` | `get` devolve o registro do código, como em "Retorno de `get`": o código canônico, o nome do segmento (Anexo I, `spec/data/cestSegments.json`) e os itens vigentes do código, cada um com anexo, item, NCM (R9) e descrição. Devolve `none` quando o código não tem linha vigente (C-NULL-1) | get | `conv-icms-142-2018` (colunas de cada anexo: ITEM, CEST, NCM/SH, DESCRIÇÃO; Anexo I) | official | read |
 | `cest.R7` | `format` devolve `SS.III.SS` a partir de um valor que satisfaz R1 e R3. Não confere R4 e R5 (C-SIG-2) | format | `conv-icms-142-2018` (forma `01.001.00` nos anexos); C-SIG-2 | official | read |
 | `cest.R8` | `parse` devolve a forma canônica (7 dígitos) de um valor que satisfaz R1 e R3. Não confere R4 e R5 (C-SIG-2) | parse | C-NORM-6, C-SIG-2 | convention | n/a |
-| `cest.R9` | Cada NCM é uma lista de textos como estão impressos na fonte. Uma entrada começa em um texto de três ou mais dígitos, ou em "Capítulo" ou "Capítulos"; os outros textos ficam na entrada anterior. Juntar a lista com espaços dá a célula impressa. Uma entrada pode ser um código completo, um prefixo (`4010.3`) ou um capítulo (`Capítulo 33`), e não é sempre uma NCM válida. A vírgula final impressa fica na entrada (`8704.31.30,`). Célula vazia dá lista vazia. A tabela `data.cest` tem uma linha por entrada de NCM: um item com duas entradas ocupa duas linhas com o mesmo CEST, anexo, item e descrição; um item sem NCM ocupa uma linha com NCM `null`. `get` junta as linhas de cada item, na ordem da tabela. Nada é completado, descartado ou corrigido | get | `conv-icms-142-2018` (colunas NCM/SH de cada anexo); `spec/tools/cest_data.py` | convention | n/a |
+| `cest.R9` | Cada NCM é uma lista de textos como estão impressos na fonte. Uma entrada começa em um texto de três ou mais dígitos, ou em "Capítulo" ou "Capítulos"; os outros textos ficam na entrada anterior. Juntar a lista com espaços dá a célula impressa. Uma entrada pode ser um código completo, um prefixo (`4010.3`) ou um capítulo (`Capítulo 33`), e não é sempre uma NCM válida. A vírgula final impressa fica na entrada (`8704.31.30,`). Célula vazia dá lista vazia. Nada é completado, descartado ou corrigido | get | `conv-icms-142-2018` (colunas NCM/SH de cada anexo); `spec/tools/cest_data.py` | convention | n/a |
 
 ## Casos de borda
 

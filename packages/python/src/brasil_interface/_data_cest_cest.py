@@ -11,7 +11,7 @@ class CestCestRow(NamedTuple):
     cest: str
     anexo: str
     item: str
-    ncm: str | None
+    ncm: list[str]
     descricao: str
 
 
@@ -21,17 +21,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "01.001.00",
         "II",
         "1.0",
-        "3815.12.10",
-        (
-            "Catalisadores em colmeia cerâmica ou metálica para conversão catalítica de gases de "
-            "escape de veículos e outros catalisadores"
-        ),
-    ),
-    CestCestRow(
-        "01.001.00",
-        "II",
-        "1.0",
-        "3815.12.90",
+        ["3815.12.10", "3815.12.90"],
         (
             "Catalisadores em colmeia cerâmica ou metálica para conversão catalítica de gases de "
             "escape de veículos e outros catalisadores"
@@ -41,34 +31,23 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "01.002.00",
         "II",
         "2.0",
-        "3917",
+        ["3917"],
         "Tubos e seus acessórios (por exemplo, juntas, cotovelos, flanges, uniões), de plásticos",
     ),
-    CestCestRow("01.003.00", "II", "3.0", "3918.10.00", "Protetores de caçamba"),
-    CestCestRow("01.004.00", "II", "4.0", "3923.30.00", "Reservatórios de óleo"),
+    CestCestRow("01.003.00", "II", "3.0", ["3918.10.00"], "Protetores de caçamba"),
+    CestCestRow("01.004.00", "II", "4.0", ["3923.30.00"], "Reservatórios de óleo"),
     CestCestRow(
         "01.005.00",
         "II",
         "5.0",
-        "3926.30.00",
+        ["3926.30.00"],
         "Frisos, decalques, molduras e acabamentos",
     ),
     CestCestRow(
         "01.006.00",
         "II",
         "6.0",
-        "4010.3",
-        (
-            "Correias de transmissão de borracha vulcanizada, de matérias têxteis, mesmo "
-            "impregnadas, revestidas ou recobertas, de plástico, ou estratificadas com plástico "
-            "ou reforçadas com metal ou com outras matérias"
-        ),
-    ),
-    CestCestRow(
-        "01.006.00",
-        "II",
-        "6.0",
-        "5910.00.00",
+        ["4010.3", "5910.00.00"],
         (
             "Correias de transmissão de borracha vulcanizada, de matérias têxteis, mesmo "
             "impregnadas, revestidas ou recobertas, de plástico, ou estratificadas com plástico "
@@ -79,60 +58,46 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "01.007.00",
         "II",
         "7.0",
-        "4016.93.00",
-        "Juntas, gaxetas e outros elementos com função semelhante de vedação",
-    ),
-    CestCestRow(
-        "01.007.00",
-        "II",
-        "7.0",
-        "4823.90.9",
+        ["4016.93.00", "4823.90.9"],
         "Juntas, gaxetas e outros elementos com função semelhante de vedação",
     ),
     CestCestRow(
         "01.008.00",
         "II",
         "8.0",
-        "4016.10.10",
+        ["4016.10.10"],
         "Partes de veículos automóveis, tratores e máquinas autopropulsadas",
     ),
     CestCestRow(
         "01.009.00",
         "II",
         "9.0",
-        "4016.99.90",
-        "Tapetes, revestimentos, mesmo confeccionados, batentes, buchas e coxins",
-    ),
-    CestCestRow(
-        "01.009.00",
-        "II",
-        "9.0",
-        "5705.00.00",
+        ["4016.99.90", "5705.00.00"],
         "Tapetes, revestimentos, mesmo confeccionados, batentes, buchas e coxins",
     ),
     CestCestRow(
         "01.010.00",
         "II",
         "10.0",
-        "5903.90.00",
+        ["5903.90.00"],
         "Tecidos impregnados, revestidos, recobertos ou estratificados, com plástico",
     ),
     CestCestRow(
         "01.011.00",
         "II",
         "11.0",
-        "5909.00.00",
+        ["5909.00.00"],
         (
             "Mangueiras e tubos semelhantes, de matérias têxteis, mesmo com reforço ou "
             "acessórios de outras matérias"
         ),
     ),
-    CestCestRow("01.012.00", "II", "12.0", "6306.1", "Encerados e toldos"),
+    CestCestRow("01.012.00", "II", "12.0", ["6306.1"], "Encerados e toldos"),
     CestCestRow(
         "01.013.00",
         "II",
         "13.0",
-        "6506.10.00",
+        ["6506.10.00"],
         (
             "Capacetes e artefatos de uso semelhante, de proteção, para uso em motocicletas, "
             "incluídos ciclomotores"
@@ -142,7 +107,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "01.014.00",
         "II",
         "14.0",
-        "6813",
+        ["6813"],
         (
             "Guarnições de fricção (por exemplo, placas, rolos, tiras, segmentos, discos, anéis, "
             "pastilhas), não montadas, para freios, embreagens ou qualquer outro mecanismo de "
@@ -154,80 +119,77 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "01.015.00",
         "II",
         "15.0",
-        "7007.11.00",
+        ["7007.11.00", "7007.21.00"],
         "Vidros de dimensões e formatos que permitam aplicação automotiva",
     ),
-    CestCestRow(
-        "01.015.00",
-        "II",
-        "15.0",
-        "7007.21.00",
-        "Vidros de dimensões e formatos que permitam aplicação automotiva",
-    ),
-    CestCestRow("01.016.00", "II", "16.0", "7009.10.00", "Espelhos retrovisores"),
+    CestCestRow("01.016.00", "II", "16.0", ["7009.10.00"], "Espelhos retrovisores"),
     CestCestRow(
         "01.017.00",
         "II",
         "17.0",
-        "7014.00.00",
+        ["7014.00.00"],
         "Lentes de faróis, lanternas e outros utensílios",
     ),
     CestCestRow(
         "01.018.00",
         "II",
         "18.0",
-        "7311.00.00",
+        ["7311.00.00"],
         "Cilindro de aço para GNV (gás natural veicular)",
     ),
     CestCestRow(
         "01.019.00",
         "II",
         "19.0",
-        "7311.00.00",
+        ["7311.00.00"],
         (
             "Recipientes para gases comprimidos ou liquefeitos, de ferro fundido, ferro ou aço, "
             "exceto o descrito no item 18.0"
         ),
     ),
-    CestCestRow("01.020.00", "II", "20.0", "7320", "Molas e folhas de molas, de ferro ou aço"),
+    CestCestRow("01.020.00", "II", "20.0", ["7320"], "Molas e folhas de molas, de ferro ou aço"),
     CestCestRow(
         "01.021.00",
         "II",
         "21.0",
-        "7325",
+        ["7325"],
         "Obras moldadas, de ferro fundido, ferro ou aço, exceto as do código 7325.91.00",
     ),
-    CestCestRow("01.022.00", "II", "22.0", "7806.00", "Peso de chumbo para balanceamento de roda"),
+    CestCestRow(
+        "01.022.00",
+        "II",
+        "22.0",
+        ["7806.00"],
+        "Peso de chumbo para balanceamento de roda",
+    ),
     CestCestRow(
         "01.023.00",
         "II",
         "23.0",
-        "8007.00.90",
+        ["8007.00.90"],
         "Peso para balanceamento de roda e outros utensílios de estanho",
     ),
-    CestCestRow("01.024.00", "II", "24.0", "8301.20", "Fechaduras e partes de fechaduras"),
-    CestCestRow("01.024.00", "II", "24.0", "8301.60", "Fechaduras e partes de fechaduras"),
-    CestCestRow("01.025.00", "II", "25.0", "8301.70", "Chaves apresentadas isoladamente"),
+    CestCestRow(
+        "01.024.00",
+        "II",
+        "24.0",
+        ["8301.20", "8301.60"],
+        "Fechaduras e partes de fechaduras",
+    ),
+    CestCestRow("01.025.00", "II", "25.0", ["8301.70"], "Chaves apresentadas isoladamente"),
     CestCestRow(
         "01.026.00",
         "II",
         "26.0",
-        "8302.10.00",
+        ["8302.10.00", "8302.30.00"],
         "Dobradiças, guarnições, ferragens e artigos semelhantes de metais comuns",
     ),
-    CestCestRow(
-        "01.026.00",
-        "II",
-        "26.0",
-        "8302.30.00",
-        "Dobradiças, guarnições, ferragens e artigos semelhantes de metais comuns",
-    ),
-    CestCestRow("01.027.00", "II", "27.0", "8310.00", "Triângulo de segurança"),
+    CestCestRow("01.027.00", "II", "27.0", ["8310.00"], "Triângulo de segurança"),
     CestCestRow(
         "01.028.00",
         "II",
         "28.0",
-        "8407.3",
+        ["8407.3"],
         (
             "Motores de pistão alternativo dos tipos utilizados para propulsão de veículos do "
             "Capítulo 87"
@@ -237,114 +199,89 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "01.029.00",
         "II",
         "29.0",
-        "8408.20",
+        ["8408.20"],
         "Motores dos tipos utilizados para propulsão de veículos automotores",
     ),
     CestCestRow(
         "01.030.00",
         "II",
         "30.0",
-        "8409.9",
+        ["8409.9"],
         (
             "Partes reconhecíveis como exclusiva ou principalmente destinadas aos motores das "
             "posições 8407 ou 8408"
         ),
     ),
-    CestCestRow("01.031.00", "II", "31.0", "8412.2", "Motores hidráulicos"),
+    CestCestRow("01.031.00", "II", "31.0", ["8412.2"], "Motores hidráulicos"),
     CestCestRow(
         "01.032.00",
         "II",
         "32.0",
-        "8413.30",
+        ["8413.30"],
         (
             "Bombas para combustíveis, lubrificantes ou líquidos de arrefecimento, próprias para "
             "motores de ignição por centelha ou por compressão"
         ),
     ),
-    CestCestRow("01.033.00", "II", "33.0", "8414.10.00", "Bombas de vácuo"),
-    CestCestRow("01.034.00", "II", "34.0", "8414.80.1", "Compressores e turbocompressores de ar"),
-    CestCestRow("01.034.00", "II", "34.0", "8414.80.2", "Compressores e turbocompressores de ar"),
+    CestCestRow("01.033.00", "II", "33.0", ["8414.10.00"], "Bombas de vácuo"),
     CestCestRow(
-        "01.035.00",
+        "01.034.00",
         "II",
-        "35.0",
-        "8413.91.90",
-        (
-            "Partes das bombas, compressores e turbocompressores dos CEST 01.032.00, 01.033.00 e "
-            "01.034.00"
-        ),
+        "34.0",
+        ["8414.80.1", "8414.80.2"],
+        "Compressores e turbocompressores de ar",
     ),
     CestCestRow(
         "01.035.00",
         "II",
         "35.0",
-        "8414.90.10",
+        ["8413.91.90", "8414.90.10", "8414.90.3", "8414.90.39"],
         (
             "Partes das bombas, compressores e turbocompressores dos CEST 01.032.00, 01.033.00 e "
             "01.034.00"
         ),
     ),
-    CestCestRow(
-        "01.035.00",
-        "II",
-        "35.0",
-        "8414.90.3",
-        (
-            "Partes das bombas, compressores e turbocompressores dos CEST 01.032.00, 01.033.00 e "
-            "01.034.00"
-        ),
-    ),
-    CestCestRow(
-        "01.035.00",
-        "II",
-        "35.0",
-        "8414.90.39",
-        (
-            "Partes das bombas, compressores e turbocompressores dos CEST 01.032.00, 01.033.00 e "
-            "01.034.00"
-        ),
-    ),
-    CestCestRow("01.036.00", "II", "36.0", "8415.20", "Máquinas e aparelhos de ar condicionado"),
+    CestCestRow("01.036.00", "II", "36.0", ["8415.20"], "Máquinas e aparelhos de ar condicionado"),
     CestCestRow(
         "01.037.00",
         "II",
         "37.0",
-        "8421.23.00",
+        ["8421.23.00"],
         (
             "Aparelhos para filtrar óleos minerais nos motores de ignição por centelha ou por "
             "compressão"
         ),
     ),
-    CestCestRow("01.038.00", "II", "38.0", "8421.29.90", "Filtros a vácuo"),
+    CestCestRow("01.038.00", "II", "38.0", ["8421.29.90"], "Filtros a vácuo"),
     CestCestRow(
         "01.039.00",
         "II",
         "39.0",
-        "8421.9",
+        ["8421.9"],
         "Partes dos aparelhos para filtrar ou depurar líquidos ou gases",
     ),
-    CestCestRow("01.040.00", "II", "40.0", "8424.10.00", "Extintores, mesmo carregados"),
+    CestCestRow("01.040.00", "II", "40.0", ["8424.10.00"], "Extintores, mesmo carregados"),
     CestCestRow(
         "01.041.00",
         "II",
         "41.0",
-        "8421.31.00",
+        ["8421.31.00"],
         "Filtros de entrada de ar para motores de ignição por centelha ou por compressão",
     ),
     CestCestRow(
         "01.042.00",
         "II",
         "42.0",
-        "8421.32.00",
+        ["8421.32.00"],
         "Depuradores por conversão catalítica de gases de escape",
     ),
-    CestCestRow("01.043.00", "II", "43.0", "8425.42.00", "Macacos"),
-    CestCestRow("01.044.00", "II", "44.0", "8431.10.10", "Partes para macacos do CEST 01.043.00"),
+    CestCestRow("01.043.00", "II", "43.0", ["8425.42.00"], "Macacos"),
+    CestCestRow("01.044.00", "II", "44.0", ["8431.10.10"], "Partes para macacos do CEST 01.043.00"),
     CestCestRow(
         "01.045.00",
         "II",
         "45.0",
-        "8431.49.2",
+        ["8431.49.2"],
         (
             "Partes reconhecíveis como exclusiva ou principalmente destinadas às máquinas "
             "agrícolas ou rodoviárias"
@@ -354,27 +291,27 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "01.045.01",
         "II",
         "45.1",
-        "8433.90.90",
+        ["8433.90.90"],
         (
             "Partes reconhecíveis como exclusiva ou principalmente destinadas às máquinas "
             "agrícolas ou rodoviárias"
         ),
     ),
-    CestCestRow("01.046.00", "II", "46.0", "8481.10.00", "Válvulas redutoras de pressão"),
+    CestCestRow("01.046.00", "II", "46.0", ["8481.10.00"], "Válvulas redutoras de pressão"),
     CestCestRow(
         "01.047.00",
         "II",
         "47.0",
-        "8481.2",
+        ["8481.2"],
         "Válvulas para transmissão óleo-hidráulicas ou pneumáticas",
     ),
-    CestCestRow("01.048.00", "II", "48.0", "8481.80.92", "Válvulas solenoides"),
-    CestCestRow("01.049.00", "II", "49.0", "8482", "Rolamentos"),
+    CestCestRow("01.048.00", "II", "48.0", ["8481.80.92"], "Válvulas solenoides"),
+    CestCestRow("01.049.00", "II", "49.0", ["8482"], "Rolamentos"),
     CestCestRow(
         "01.050.00",
         "II",
         "50.0",
-        "8483",
+        ["8483"],
         (
             "Árvores de transmissão (incluídas as árvores de \u201ccames\u201d e virabrequins) e "
             "manivelas; mancais e \u201cbronzes\u201d; engrenagens e rodas de fricção; eixos de "
@@ -388,7 +325,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "01.051.00",
         "II",
         "51.0",
-        "8484",
+        ["8484"],
         (
             "Juntas metaloplásticas; jogos ou sortidos de juntas de composições diferentes, "
             "apresentados em bolsas, envelopes ou embalagens semelhantes; juntas de vedação "
@@ -399,14 +336,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "01.052.00",
         "II",
         "52.0",
-        "8505.20",
+        ["8505.20"],
         "Acoplamentos, embreagens, variadores de velocidade e freios, eletromagnéticos",
     ),
     CestCestRow(
         "01.053.00",
         "II",
         "53.0",
-        "8507.10",
+        ["8507.10"],
         (
             "Acumuladores elétricos de chumbo, do tipo utilizado para o arranque dos motores de "
             "pistão, exceto os classificados no CEST 01.053.01"
@@ -416,7 +353,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "01.053.01",
         "II",
         "53.1",
-        "8507.10.10",
+        ["8507.10.10"],
         (
             "Acumuladores elétricos de chumbo, do tipo utilizado para o arranque dos motores de "
             "pistão e de capacidade inferior ou igual a 20 Ah e tensão inferior ou igual a 12 V"
@@ -426,7 +363,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "01.054.00",
         "II",
         "54.0",
-        "8511",
+        ["8511"],
         (
             "Aparelhos e dispositivos elétricos de ignição ou de arranque para motores de "
             "ignição por centelha ou por compressão (por exemplo, magnetos, dínamos-magnetos, "
@@ -439,29 +376,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "01.055.00",
         "II",
         "55.0",
-        "8512.20",
-        (
-            "Aparelhos elétricos de iluminação ou de sinalização (exceto os da posição 8539), "
-            "limpadores de para-brisas, degeladores e desembaçadores (desembaciadores) elétricos "
-            "e suas partes"
-        ),
-    ),
-    CestCestRow(
-        "01.055.00",
-        "II",
-        "55.0",
-        "8512.40",
-        (
-            "Aparelhos elétricos de iluminação ou de sinalização (exceto os da posição 8539), "
-            "limpadores de para-brisas, degeladores e desembaçadores (desembaciadores) elétricos "
-            "e suas partes"
-        ),
-    ),
-    CestCestRow(
-        "01.055.00",
-        "II",
-        "55.0",
-        "8512.90.00",
+        ["8512.20", "8512.40", "8512.90.00"],
         (
             "Aparelhos elétricos de iluminação ou de sinalização (exceto os da posição 8539), "
             "limpadores de para-brisas, degeladores e desembaçadores (desembaciadores) elétricos "
@@ -472,39 +387,29 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "01.056.00",
         "II",
         "56.0",
-        "8517.14.10",
+        ["8517.14.10"],
         "Telefones móveis do tipo dos utilizados em veículos automóveis",
     ),
     CestCestRow(
         "01.057.00",
         "II",
         "57.0",
-        "8518",
+        ["8518"],
         "Alto-falantes, amplificadores elétricos de audiofrequência e partes",
     ),
     CestCestRow(
         "01.058.00",
         "II",
         "58.0",
-        "8518.50.00",
+        ["8518.50.00"],
         "Aparelhos elétricos de amplificação de som para veículos automotores",
     ),
-    CestCestRow("01.059.00", "II", "59.0", "8519.81", "Aparelhos de reprodução de som"),
+    CestCestRow("01.059.00", "II", "59.0", ["8519.81"], "Aparelhos de reprodução de som"),
     CestCestRow(
         "01.060.00",
         "II",
         "60.0",
-        "8525.50.1",
-        (
-            "Aparelhos transmissores (emissores) de radiotelefonia ou radiotelegrafia (rádio "
-            "receptor/transmissor)"
-        ),
-    ),
-    CestCestRow(
-        "01.060.00",
-        "II",
-        "60.0",
-        "8525.60.10",
+        ["8525.50.1", "8525.60.10"],
         (
             "Aparelhos transmissores (emissores) de radiotelefonia ou radiotelegrafia (rádio "
             "receptor/transmissor)"
@@ -514,7 +419,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "01.061.00",
         "II",
         "61.0",
-        "8527.21.00",
+        ["8527.21.00"],
         (
             "Aparelhos receptores de radiodifusão que só funcionem com fonte externa de energia "
             "combinados com um aparelho de gravação ou de reprodução de som, do tipo utilizado "
@@ -525,7 +430,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "01.062.00",
         "II",
         "62.0",
-        "8527.29.00",
+        ["8527.29.00"],
         (
             "Outros aparelhos receptores de radiodifusão que só funcionem com fonte externa de "
             "energia, do tipo utilizado em veículos automóveis"
@@ -535,151 +440,154 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "01.062.01",
         "II",
         "62.1",
-        "8521.90.90",
+        ["8521.90.90"],
         (
             "Outros aparelhos videofônicos de gravação ou de reprodução, mesmo incorporando um "
             "receptor de sinais videofônicos, dos tipos utilizados exclusivamente em veículos "
             "automotores"
         ),
     ),
-    CestCestRow("01.063.00", "II", "63.0", "8529.10", "Antenas"),
-    CestCestRow("01.064.00", "II", "64.0", "8534.00", "Circuitos impressos"),
+    CestCestRow("01.063.00", "II", "63.0", ["8529.10"], "Antenas"),
+    CestCestRow("01.064.00", "II", "64.0", ["8534.00"], "Circuitos impressos"),
     CestCestRow(
         "01.065.00",
         "II",
         "65.0",
-        "8535.30",
+        ["8535.30", "8536.50"],
         "Interruptores e seccionadores e comutadores",
     ),
     CestCestRow(
-        "01.065.00",
+        "01.066.00",
         "II",
-        "65.0",
-        "8536.50",
-        "Interruptores e seccionadores e comutadores",
+        "66.0",
+        ["8536.10.00"],
+        "Fusíveis e corta-circuitos de fusíveis",
     ),
-    CestCestRow("01.066.00", "II", "66.0", "8536.10.00", "Fusíveis e corta-circuitos de fusíveis"),
-    CestCestRow("01.067.00", "II", "67.0", "8536.20.00", "Disjuntores"),
-    CestCestRow("01.068.00", "II", "68.0", "8536.4", "Relés"),
+    CestCestRow("01.067.00", "II", "67.0", ["8536.20.00"], "Disjuntores"),
+    CestCestRow("01.068.00", "II", "68.0", ["8536.4"], "Relés"),
     CestCestRow(
         "01.069.00",
         "II",
         "69.0",
-        "8538",
+        ["8538"],
         (
             "Partes reconhecíveis como exclusivas ou principalmente destinados aos aparelhos dos "
             "CEST 01.065.00, 01.066.00, 01.067.00 e 01.068.00"
         ),
     ),
-    CestCestRow("01.070.00", "II", "70.0", "8539.10", "Faróis e projetores, em unidades seladas"),
+    CestCestRow("01.070.00", "II", "70.0", ["8539.10"], "Faróis e projetores, em unidades seladas"),
     CestCestRow(
         "01.071.00",
         "II",
         "71.0",
-        "8539.2",
+        ["8539.2"],
         "Lâmpadas e tubos de incandescência, exceto de raios ultravioleta ou infravermelhos",
     ),
     CestCestRow(
         "01.072.00",
         "II",
         "72.0",
-        "8544.20.00",
+        ["8544.20.00"],
         "Cabos coaxiais e outros condutores elétricos coaxiais",
     ),
     CestCestRow(
         "01.073.00",
         "II",
         "73.0",
-        "8544.30.00",
+        ["8544.30.00"],
         "Jogos de fios para velas de ignição e outros jogos de fios",
     ),
     CestCestRow(
         "01.074.00",
         "II",
         "74.0",
-        "8707",
+        ["8707"],
         "Carroçarias para os veículos automóveis das posições 8701 a 8705, incluídas as cabinas",
     ),
     CestCestRow(
         "01.075.00",
         "II",
         "75.0",
-        "8708",
+        ["8708"],
         "Partes e acessórios dos veículos automóveis das posições 8701 a 8705",
     ),
     CestCestRow(
         "01.076.00",
         "II",
         "76.0",
-        "8714.1",
+        ["8714.1"],
         "Parte e acessórios de motocicletas (incluídos os ciclomotores)",
     ),
-    CestCestRow("01.077.00", "II", "77.0", "8716.90.90", "Engates para reboques e semirreboques"),
-    CestCestRow("01.078.00", "II", "78.0", "9026.10", "Medidores de nível; Medidores de vazão"),
+    CestCestRow("01.077.00", "II", "77.0", ["8716.90.90"], "Engates para reboques e semirreboques"),
+    CestCestRow("01.078.00", "II", "78.0", ["9026.10"], "Medidores de nível; Medidores de vazão"),
     CestCestRow(
         "01.079.00",
         "II",
         "79.0",
-        "9026.20",
+        ["9026.20"],
         "Aparelhos para medida ou controle da pressão",
     ),
     CestCestRow(
         "01.080.00",
         "II",
         "80.0",
-        "9029",
+        ["9029"],
         "Contadores, indicadores de velocidade e tacômetros, suas partes e acessórios",
     ),
-    CestCestRow("01.081.00", "II", "81.0", "9030.33.21", "Amperímetros"),
+    CestCestRow("01.081.00", "II", "81.0", ["9030.33.21"], "Amperímetros"),
     CestCestRow(
         "01.082.00",
         "II",
         "82.0",
-        "9031.80.40",
+        ["9031.80.40"],
         (
             "Aparelhos digitais, de uso em veículos automóveis, para medida e indicação de "
             "múltiplas grandezas tais como: velocidade média, consumos instantâneo e médio e "
             "autonomia (computador de bordo)"
         ),
     ),
-    CestCestRow("01.083.00", "II", "83.0", "9032.89.2", "Controladores eletrônicos"),
+    CestCestRow("01.083.00", "II", "83.0", ["9032.89.2"], "Controladores eletrônicos"),
     CestCestRow(
         "01.084.00",
         "II",
         "84.0",
-        "9104.00.00",
+        ["9104.00.00"],
         "Relógios para painéis de instrumentos e relógios semelhantes",
     ),
-    CestCestRow("01.085.00", "II", "85.0", "9401.20.00", "Assentos e partes de assentos"),
-    CestCestRow("01.085.00", "II", "85.0", "9401.99.00", "Assentos e partes de assentos"),
-    CestCestRow("01.086.00", "II", "86.0", "9613.80.00", "Acendedores"),
+    CestCestRow(
+        "01.085.00",
+        "II",
+        "85.0",
+        ["9401.20.00", "9401.99.00"],
+        "Assentos e partes de assentos",
+    ),
+    CestCestRow("01.086.00", "II", "86.0", ["9613.80.00"], "Acendedores"),
     CestCestRow(
         "01.087.00",
         "II",
         "87.0",
-        "4009",
+        ["4009"],
         "Tubos de borracha vulcanizada não endurecida, mesmo providos de seus acessórios",
     ),
     CestCestRow(
         "01.088.00",
         "II",
         "88.0",
-        "4504.90.00",
+        ["4504.90.00", "6812.99.10"],
         "Juntas de vedação de cortiça natural e de amianto",
     ),
     CestCestRow(
-        "01.088.00",
+        "01.089.00",
         "II",
-        "88.0",
-        "6812.99.10",
-        "Juntas de vedação de cortiça natural e de amianto",
+        "89.0",
+        ["4823.40.00"],
+        "Papel-diagrama para tacógrafo, em disco",
     ),
-    CestCestRow("01.089.00", "II", "89.0", "4823.40.00", "Papel-diagrama para tacógrafo, em disco"),
     CestCestRow(
         "01.090.00",
         "II",
         "90.0",
-        "3919.10",
+        ["3919.10", "3919.90", "8708.29.99"],
         (
             "Fitas, tiras, adesivos, autocolantes, de plástico, refletores, mesmo em rolos; "
             "placas metálicas com película de plástico refletora, próprias para colocação em "
@@ -688,169 +596,149 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
             "dispositivos refletivos de segurança rodoviários"
         ),
     ),
+    CestCestRow("01.091.00", "II", "91.0", ["8412.31.10"], "Cilindros pneumáticos"),
     CestCestRow(
-        "01.090.00",
+        "01.092.00",
         "II",
-        "90.0",
-        "3919.90",
-        (
-            "Fitas, tiras, adesivos, autocolantes, de plástico, refletores, mesmo em rolos; "
-            "placas metálicas com película de plástico refletora, próprias para colocação em "
-            "carrocerias, para-choques de veículos de carga, motocicletas, ciclomotores, "
-            "capacetes, bonés de agentes de trânsito e de condutores de veículos, atuando como "
-            "dispositivos refletivos de segurança rodoviários"
-        ),
-    ),
-    CestCestRow(
-        "01.090.00",
-        "II",
-        "90.0",
-        "8708.29.99",
-        (
-            "Fitas, tiras, adesivos, autocolantes, de plástico, refletores, mesmo em rolos; "
-            "placas metálicas com película de plástico refletora, próprias para colocação em "
-            "carrocerias, para-choques de veículos de carga, motocicletas, ciclomotores, "
-            "capacetes, bonés de agentes de trânsito e de condutores de veículos, atuando como "
-            "dispositivos refletivos de segurança rodoviários"
-        ),
-    ),
-    CestCestRow("01.091.00", "II", "91.0", "8412.31.10", "Cilindros pneumáticos"),
-    CestCestRow("01.092.00", "II", "92.0", "8413.19.00", "Bomba elétrica de lavador de para-brisa"),
-    CestCestRow("01.092.00", "II", "92.0", "8413.50.90", "Bomba elétrica de lavador de para-brisa"),
-    CestCestRow("01.092.00", "II", "92.0", "8413.81.00", "Bomba elétrica de lavador de para-brisa"),
-    CestCestRow(
-        "01.093.00",
-        "II",
-        "93.0",
-        "8413.60.19",
-        "Bomba de assistência de direção hidráulica",
+        "92.0",
+        ["8413.19.00", "8413.50.90", "8413.81.00"],
+        "Bomba elétrica de lavador de para-brisa",
     ),
     CestCestRow(
         "01.093.00",
         "II",
         "93.0",
-        "8413.70.10",
+        ["8413.60.19", "8413.70.10"],
         "Bomba de assistência de direção hidráulica",
     ),
-    CestCestRow("01.094.00", "II", "94.0", "8414.59.10", "Motoventiladores"),
-    CestCestRow("01.094.00", "II", "94.0", "8414.59.90", "Motoventiladores"),
-    CestCestRow("01.095.00", "II", "95.0", "8421.39.90", "Filtros de pólen do ar-condicionado"),
+    CestCestRow("01.094.00", "II", "94.0", ["8414.59.10", "8414.59.90"], "Motoventiladores"),
+    CestCestRow("01.095.00", "II", "95.0", ["8421.39.90"], "Filtros de pólen do ar-condicionado"),
     CestCestRow(
         "01.096.00",
         "II",
         "96.0",
-        "8501.10.19",
+        ["8501.10.19"],
         "\u201cMáquina\u201d de vidro elétrico de porta",
     ),
-    CestCestRow("01.097.00", "II", "97.0", "8501.31.10", "Motor de limpador de para-brisa"),
-    CestCestRow("01.098.00", "II", "98.0", "8504.50.00", "Bobinas de reatância e de autoindução"),
-    CestCestRow("01.099.00", "II", "99.0", "8507.20", "Baterias de chumbo e de níquel-cádmio"),
-    CestCestRow("01.099.00", "II", "99.0", "8507.30", "Baterias de chumbo e de níquel-cádmio"),
+    CestCestRow("01.097.00", "II", "97.0", ["8501.31.10"], "Motor de limpador de para-brisa"),
+    CestCestRow("01.098.00", "II", "98.0", ["8504.50.00"], "Bobinas de reatância e de autoindução"),
+    CestCestRow(
+        "01.099.00",
+        "II",
+        "99.0",
+        ["8507.20", "8507.30"],
+        "Baterias de chumbo e de níquel-cádmio",
+    ),
     CestCestRow(
         "01.100.00",
         "II",
         "100.0",
-        "8512.30.00",
+        ["8512.30.00"],
         "Aparelhos de sinalização acústica (buzina)",
     ),
     CestCestRow(
         "01.101.00",
         "II",
         "101.0",
-        "9032.89.8",
-        "Instrumentos para regulação de grandezas não elétricas",
-    ),
-    CestCestRow(
-        "01.101.00",
-        "II",
-        "101.0",
-        "9032.89.9",
+        ["9032.89.8", "9032.89.9"],
         "Instrumentos para regulação de grandezas não elétricas",
     ),
     CestCestRow(
         "01.102.00",
         "II",
         "102.0",
-        "9027.10.00",
+        ["9027.10.00"],
         "Analisadores de gases ou de fumaça (sonda lambda)",
     ),
     CestCestRow(
         "01.103.00",
         "II",
         "103.0",
-        "4008.11.00",
+        ["4008.11.00"],
         "Perfilados de borracha vulcanizada não endurecida",
     ),
     CestCestRow(
         "01.104.00",
         "II",
         "104.0",
-        "5601.22.19",
+        ["5601.22.19"],
         "Artefatos de pasta de fibra de uso automotivo",
     ),
-    CestCestRow("01.105.00", "II", "105.0", "5703.29.00", "Tapetes/carpetes \u2013 náilon"),
-    CestCestRow("01.106.00", "II", "106.0", "5703.39.00", "Tapetes de matérias têxteis sintéticas"),
-    CestCestRow("01.107.00", "II", "107.0", "5911.90.00", "Forração interior capacete"),
-    CestCestRow("01.108.00", "II", "108.0", "6903.90.99", "Outros para-brisas"),
-    CestCestRow("01.109.00", "II", "109.0", "7007.29.00", "Moldura com espelho"),
-    CestCestRow("01.111.00", "II", "111.0", "7315.11.00", "Corrente transmissão"),
-    CestCestRow("01.112.00", "II", "112.0", "7315.12.10", "Outras correntes de transmissão"),
-    CestCestRow("01.113.00", "II", "113.0", "8418.99.00", "Condensador tubular metálico"),
-    CestCestRow("01.114.00", "II", "114.0", "8419.50", "Trocadores de calor"),
+    CestCestRow("01.105.00", "II", "105.0", ["5703.29.00"], "Tapetes/carpetes \u2013 náilon"),
+    CestCestRow(
+        "01.106.00",
+        "II",
+        "106.0",
+        ["5703.39.00"],
+        "Tapetes de matérias têxteis sintéticas",
+    ),
+    CestCestRow("01.107.00", "II", "107.0", ["5911.90.00"], "Forração interior capacete"),
+    CestCestRow("01.108.00", "II", "108.0", ["6903.90.99"], "Outros para-brisas"),
+    CestCestRow("01.109.00", "II", "109.0", ["7007.29.00"], "Moldura com espelho"),
+    CestCestRow("01.111.00", "II", "111.0", ["7315.11.00"], "Corrente transmissão"),
+    CestCestRow("01.112.00", "II", "112.0", ["7315.12.10"], "Outras correntes de transmissão"),
+    CestCestRow("01.113.00", "II", "113.0", ["8418.99.00"], "Condensador tubular metálico"),
+    CestCestRow("01.114.00", "II", "114.0", ["8419.50"], "Trocadores de calor"),
     CestCestRow(
         "01.115.00",
         "II",
         "115.0",
-        "8424.90.90",
+        ["8424.90.90"],
         "Partes de aparelhos mecânicos de pulverizar ou dispersar",
     ),
-    CestCestRow("01.116.00", "II", "116.0", "8425.49.10", "Macacos manuais para veículos"),
+    CestCestRow("01.116.00", "II", "116.0", ["8425.49.10"], "Macacos manuais para veículos"),
     CestCestRow(
         "01.117.00",
         "II",
         "117.0",
-        "8431.41.00",
+        ["8431.41.00"],
         "Caçambas, pás, ganchos e tenazes para máquinas rodoviárias",
     ),
     CestCestRow(
         "01.118.00",
         "II",
         "118.0",
-        "8501.61.00",
+        ["8501.61.00"],
         "Geradores de corrente alternada de potência não superior a 75 kva",
     ),
     CestCestRow(
         "01.119.00",
         "II",
         "119.0",
-        "8531.10.90",
+        ["8531.10.90"],
         "Aparelhos elétricos para alarme de uso automotivo",
     ),
-    CestCestRow("01.120.00", "II", "120.0", "9014.10.00", "Bússolas"),
-    CestCestRow("01.121.00", "II", "121.0", "9025.19.90", "Indicadores de temperatura"),
-    CestCestRow("01.122.00", "II", "122.0", "9025.90.10", "Partes de indicadores de temperatura"),
-    CestCestRow("01.123.00", "II", "123.0", "9026.90", "Partes de aparelhos de medida ou controle"),
-    CestCestRow("01.124.00", "II", "124.0", "9032.10.10", "Termostatos"),
+    CestCestRow("01.120.00", "II", "120.0", ["9014.10.00"], "Bússolas"),
+    CestCestRow("01.121.00", "II", "121.0", ["9025.19.90"], "Indicadores de temperatura"),
+    CestCestRow("01.122.00", "II", "122.0", ["9025.90.10"], "Partes de indicadores de temperatura"),
+    CestCestRow(
+        "01.123.00",
+        "II",
+        "123.0",
+        ["9026.90"],
+        "Partes de aparelhos de medida ou controle",
+    ),
+    CestCestRow("01.124.00", "II", "124.0", ["9032.10.10"], "Termostatos"),
     CestCestRow(
         "01.125.00",
         "II",
         "125.0",
-        "9032.10.90",
+        ["9032.10.90"],
         "Instrumentos e aparelhos para regulação",
     ),
-    CestCestRow("01.126.00", "II", "126.0", "9032.20.00", "Pressostatos"),
+    CestCestRow("01.126.00", "II", "126.0", ["9032.20.00"], "Pressostatos"),
     CestCestRow(
         "01.127.00",
         "II",
         "127.0",
-        "8716.90",
+        ["8716.90"],
         "Peças para reboques e semirreboques, exceto os itens classificados no CEST 01.077.00",
     ),
     CestCestRow(
         "01.128.00",
         "II",
         "128.0",
-        "7322.90.10",
+        ["7322.90.10"],
         (
             "Geradores de ar quente a combustível líquido, com capacidade superior ou igual a "
             "1.500 kcal/h, mas inferior ou igual a 10.400 kcal/h, do tipo dos utilizados em "
@@ -861,108 +749,85 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "01.999.00",
         "II",
         "999.0",
-        None,
+        [],
         (
             "Outras peças, partes e acessórios para veículos automotores não relacionados nos "
             "demais itens deste anexo"
         ),
     ),
-    CestCestRow("02.001.00", "III", "1.0", "2205", "Aperitivos, amargos, bitter e similares"),
-    CestCestRow("02.001.00", "III", "1.0", "2208.90.00", "Aperitivos, amargos, bitter e similares"),
-    CestCestRow("02.002.00", "III", "2.0", "2208.90.00", "Batida e similares"),
-    CestCestRow("02.003.00", "III", "3.0", "2208.90.00", "Bebida ice"),
-    CestCestRow("02.004.00", "III", "4.0", "2207.20", "Cachaça e aguardentes"),
-    CestCestRow("02.004.00", "III", "4.0", "2208.40.00", "Cachaça e aguardentes"),
-    CestCestRow("02.005.00", "III", "5.0", "2205", "Catuaba e similares"),
-    CestCestRow("02.005.00", "III", "5.0", "2206.00.90", "Catuaba e similares"),
-    CestCestRow("02.005.00", "III", "5.0", "2208.90.00", "Catuaba e similares"),
-    CestCestRow("02.006.00", "III", "6.0", "2208.20.00", "Conhaque, brandy e similares"),
-    CestCestRow("02.007.00", "III", "7.0", "2206.00.90", "Cooler"),
-    CestCestRow("02.007.00", "III", "7.0", "2208.90.00", "Cooler"),
-    CestCestRow("02.008.00", "III", "8.0", "2208.50.00", "Gim (gin) e genebra"),
-    CestCestRow("02.009.00", "III", "9.0", "2205", "Jurubeba e similares"),
-    CestCestRow("02.009.00", "III", "9.0", "2206.00.90", "Jurubeba e similares"),
-    CestCestRow("02.009.00", "III", "9.0", "2208.90.00", "Jurubeba e similares"),
-    CestCestRow("02.010.00", "III", "10.0", "2208.70.00", "Licores e similares"),
-    CestCestRow("02.011.00", "III", "11.0", "2208.20.00", "Pisco"),
-    CestCestRow("02.012.00", "III", "12.0", "2208.40.00", "Rum"),
-    CestCestRow("02.013.00", "III", "13.0", "2206.00.90", "Saquê"),
-    CestCestRow("02.014.00", "III", "14.0", "2208.90.00", "Steinhaeger"),
-    CestCestRow("02.015.00", "III", "15.0", "2208.90.00", "Tequila"),
-    CestCestRow("02.016.00", "III", "16.0", "2208.30", "Uísque"),
-    CestCestRow("02.017.00", "III", "17.0", "2205", "Vermute e similares"),
-    CestCestRow("02.018.00", "III", "18.0", "2208.60.00", "Vodka"),
-    CestCestRow("02.019.00", "III", "19.0", "2208.90.00", "Derivados de vodka"),
-    CestCestRow("02.020.00", "III", "20.0", "2208.90.00", "Arak"),
-    CestCestRow("02.021.00", "III", "21.0", "2208.20.00", "Aguardente vínica / grappa"),
-    CestCestRow("02.022.00", "III", "22.0", "2206.00.10", "Sidra e similares"),
-    CestCestRow("02.023.00", "III", "23.0", "2205", "Sangrias e coquetéis"),
-    CestCestRow("02.023.00", "III", "23.0", "2206.00.90", "Sangrias e coquetéis"),
-    CestCestRow("02.023.00", "III", "23.0", "2208.90.00", "Sangrias e coquetéis"),
+    CestCestRow(
+        "02.001.00",
+        "III",
+        "1.0",
+        ["2205", "2208.90.00"],
+        "Aperitivos, amargos, bitter e similares",
+    ),
+    CestCestRow("02.002.00", "III", "2.0", ["2208.90.00"], "Batida e similares"),
+    CestCestRow("02.003.00", "III", "3.0", ["2208.90.00"], "Bebida ice"),
+    CestCestRow("02.004.00", "III", "4.0", ["2207.20", "2208.40.00"], "Cachaça e aguardentes"),
+    CestCestRow(
+        "02.005.00",
+        "III",
+        "5.0",
+        ["2205", "2206.00.90", "2208.90.00"],
+        "Catuaba e similares",
+    ),
+    CestCestRow("02.006.00", "III", "6.0", ["2208.20.00"], "Conhaque, brandy e similares"),
+    CestCestRow("02.007.00", "III", "7.0", ["2206.00.90", "2208.90.00"], "Cooler"),
+    CestCestRow("02.008.00", "III", "8.0", ["2208.50.00"], "Gim (gin) e genebra"),
+    CestCestRow(
+        "02.009.00",
+        "III",
+        "9.0",
+        ["2205", "2206.00.90", "2208.90.00"],
+        "Jurubeba e similares",
+    ),
+    CestCestRow("02.010.00", "III", "10.0", ["2208.70.00"], "Licores e similares"),
+    CestCestRow("02.011.00", "III", "11.0", ["2208.20.00"], "Pisco"),
+    CestCestRow("02.012.00", "III", "12.0", ["2208.40.00"], "Rum"),
+    CestCestRow("02.013.00", "III", "13.0", ["2206.00.90"], "Saquê"),
+    CestCestRow("02.014.00", "III", "14.0", ["2208.90.00"], "Steinhaeger"),
+    CestCestRow("02.015.00", "III", "15.0", ["2208.90.00"], "Tequila"),
+    CestCestRow("02.016.00", "III", "16.0", ["2208.30"], "Uísque"),
+    CestCestRow("02.017.00", "III", "17.0", ["2205"], "Vermute e similares"),
+    CestCestRow("02.018.00", "III", "18.0", ["2208.60.00"], "Vodka"),
+    CestCestRow("02.019.00", "III", "19.0", ["2208.90.00"], "Derivados de vodka"),
+    CestCestRow("02.020.00", "III", "20.0", ["2208.90.00"], "Arak"),
+    CestCestRow("02.021.00", "III", "21.0", ["2208.20.00"], "Aguardente vínica / grappa"),
+    CestCestRow("02.022.00", "III", "22.0", ["2206.00.10"], "Sidra e similares"),
+    CestCestRow(
+        "02.023.00",
+        "III",
+        "23.0",
+        ["2205", "2206.00.90", "2208.90.00"],
+        "Sangrias e coquetéis",
+    ),
     CestCestRow(
         "02.024.00",
         "III",
         "24.0",
-        "2204",
+        ["2204"],
         "Vinhos de uvas frescas, incluindo os vinhos enriquecidos com álcool; mostos de uvas.",
     ),
     CestCestRow(
         "02.999.00",
         "III",
         "999.0",
-        "2205",
-        "Outras bebidas alcoólicas não especificadas nos itens anteriores",
-    ),
-    CestCestRow(
-        "02.999.00",
-        "III",
-        "999.0",
-        "2206",
-        "Outras bebidas alcoólicas não especificadas nos itens anteriores",
-    ),
-    CestCestRow(
-        "02.999.00",
-        "III",
-        "999.0",
-        "2207",
-        "Outras bebidas alcoólicas não especificadas nos itens anteriores",
-    ),
-    CestCestRow(
-        "02.999.00",
-        "III",
-        "999.0",
-        "2208",
+        ["2205", "2206", "2207", "2208"],
         "Outras bebidas alcoólicas não especificadas nos itens anteriores",
     ),
     CestCestRow(
         "03.003.00",
         "IV",
         "3.0",
-        "2201.10.00",
-        "Água mineral, gasosa ou não, ou potável, naturais, em embalagem de vidro descartável",
-    ),
-    CestCestRow(
-        "03.003.00",
-        "IV",
-        "3.0",
-        "2201.90.00",
+        ["2201.10.00", "2201.90.00"],
         "Água mineral, gasosa ou não, ou potável, naturais, em embalagem de vidro descartável",
     ),
     CestCestRow(
         "03.003.01",
         "IV",
         "3.1",
-        "2201.10.00",
-        (
-            "Água mineral, gasosa ou não, ou potável, naturais, adicionadas de sais, em "
-            "embalagem de vidro descartável"
-        ),
-    ),
-    CestCestRow(
-        "03.003.01",
-        "IV",
-        "3.1",
-        "2201.90.00",
+        ["2201.10.00", "2201.90.00"],
         (
             "Água mineral, gasosa ou não, ou potável, naturais, adicionadas de sais, em "
             "embalagem de vidro descartável"
@@ -972,31 +837,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "03.005.00",
         "IV",
         "5.0",
-        "2201.10.00",
-        "Água mineral, gasosa ou não, ou potável, naturais, em copo plástico descartável",
-    ),
-    CestCestRow(
-        "03.005.00",
-        "IV",
-        "5.0",
-        "2201.90.00",
+        ["2201.10.00", "2201.90.00"],
         "Água mineral, gasosa ou não, ou potável, naturais, em copo plástico descartável",
     ),
     CestCestRow(
         "03.005.01",
         "IV",
         "5.1",
-        "2201.10.00",
-        (
-            "Água mineral, gasosa ou não, ou potável, naturais, adicionadas de sais, em copo "
-            "plástico descartável"
-        ),
-    ),
-    CestCestRow(
-        "03.005.01",
-        "IV",
-        "5.1",
-        "2201.90.00",
+        ["2201.10.00", "2201.90.00"],
         (
             "Água mineral, gasosa ou não, ou potável, naturais, adicionadas de sais, em copo "
             "plástico descartável"
@@ -1006,31 +854,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "03.005.02",
         "IV",
         "5.2",
-        "2201.10.00",
-        "Água mineral, gasosa ou não, ou potável, naturais, em jarra descartável",
-    ),
-    CestCestRow(
-        "03.005.02",
-        "IV",
-        "5.2",
-        "2201.90.00",
+        ["2201.10.00", "2201.90.00"],
         "Água mineral, gasosa ou não, ou potável, naturais, em jarra descartável",
     ),
     CestCestRow(
         "03.005.03",
         "IV",
         "5.3",
-        "2201.10.00",
-        (
-            "Água mineral, gasosa ou não, ou potável, naturais, adicionadas de sais, em jarra "
-            "descartável"
-        ),
-    ),
-    CestCestRow(
-        "03.005.03",
-        "IV",
-        "5.3",
-        "2201.90.00",
+        ["2201.10.00", "2201.90.00"],
         (
             "Água mineral, gasosa ou não, ou potável, naturais, adicionadas de sais, em jarra "
             "descartável"
@@ -1040,31 +871,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "03.005.04",
         "IV",
         "5.4",
-        "2201.10.00",
-        "Água mineral, gasosa ou não, ou potável, naturais, em demais embalagens descartáveis",
-    ),
-    CestCestRow(
-        "03.005.04",
-        "IV",
-        "5.4",
-        "2201.90.00",
+        ["2201.10.00", "2201.90.00"],
         "Água mineral, gasosa ou não, ou potável, naturais, em demais embalagens descartáveis",
     ),
     CestCestRow(
         "03.005.05",
         "IV",
         "5.5",
-        "2201.10.00",
-        (
-            "Água mineral, gasosa ou não, ou potável, naturais, adicionadas de sais, em demais "
-            "embalagens descartáveis"
-        ),
-    ),
-    CestCestRow(
-        "03.005.05",
-        "IV",
-        "5.5",
-        "2201.90.00",
+        ["2201.10.00", "2201.90.00"],
         (
             "Água mineral, gasosa ou não, ou potável, naturais, adicionadas de sais, em demais "
             "embalagens descartáveis"
@@ -1074,7 +888,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "03.006.00",
         "IV",
         "6.0",
-        "2201",
+        ["2201"],
         (
             "Outras águas minerais, gasosa ou não, ou potável, naturais; exceto as classificadas "
             "no CEST 03.003.00, 03.003.01, 03.005.00, 03.005.01 a 03.005.05, 03.024.00 e "
@@ -1085,103 +899,134 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "03.007.00",
         "IV",
         "7.0",
-        "2202.10.00",
+        ["2202.10.00"],
         "Água aromatizada artificialmente, exceto os refrescos e refrigerantes",
     ),
     CestCestRow(
         "03.008.00",
         "IV",
         "8.0",
-        "2202.99.00",
+        ["2202.99.00"],
         (
             "Outras águas minerais, gasosa ou não, ou potável, naturais, inclusive gaseificadas "
             "ou aromatizadas artificialmente, exceto os refrescos e refrigerantes"
         ),
     ),
-    CestCestRow("03.010.00", "IV", "10.0", "2202.10.00", "Refrigerante em vidro descartável"),
-    CestCestRow("03.010.00", "IV", "10.0", "2202.99.00", "Refrigerante em vidro descartável"),
-    CestCestRow("03.010.01", "IV", "10.1", "2202.10.00", "Refrigerante em embalagem pet"),
-    CestCestRow("03.010.01", "IV", "10.1", "2202.99.00", "Refrigerante em embalagem pet"),
-    CestCestRow("03.010.02", "IV", "10.2", "2202.10.00", "Refrigerante em lata"),
-    CestCestRow("03.010.02", "IV", "10.2", "2202.99.00", "Refrigerante em lata"),
+    CestCestRow(
+        "03.010.00",
+        "IV",
+        "10.0",
+        ["2202.10.00", "2202.99.00"],
+        "Refrigerante em vidro descartável",
+    ),
+    CestCestRow(
+        "03.010.01",
+        "IV",
+        "10.1",
+        ["2202.10.00", "2202.99.00"],
+        "Refrigerante em embalagem pet",
+    ),
+    CestCestRow("03.010.02", "IV", "10.2", ["2202.10.00", "2202.99.00"], "Refrigerante em lata"),
     CestCestRow(
         "03.011.00",
         "IV",
         "11.0",
-        "2202.10.00",
+        ["2202.10.00", "2202.99.00"],
         (
             "Demais refrigerantes, exceto os classificados no CEST 03.010.00, 03.010.01, "
             "03.010.02 e 03.011.01"
         ),
     ),
-    CestCestRow(
-        "03.011.00",
-        "IV",
-        "11.0",
-        "2202.99.00",
-        (
-            "Demais refrigerantes, exceto os classificados no CEST 03.010.00, 03.010.01, "
-            "03.010.02 e 03.011.01"
-        ),
-    ),
-    CestCestRow("03.011.01", "IV", "11.1", "2202", "Espumantes sem álcool"),
+    CestCestRow("03.011.01", "IV", "11.1", ["2202"], "Espumantes sem álcool"),
     CestCestRow(
         "03.012.00",
         "IV",
         "12.0",
-        "2106.90.10",
+        ["2106.90.10"],
         (
             "Xarope ou extrato concentrado destinados ao preparo de refrigerante em máquina "
             "\u201cpré-mix\u201d ou \u201cpost-mix\u201d, exceto o classificado no CEST 03.012.01"
         ),
     ),
-    CestCestRow("03.012.01", "IV", "12.1", "2106.90.10", "Cápsula de refrigerante"),
-    CestCestRow("03.013.00", "IV", "13.0", "2106.90", "Bebidas energéticas em lata"),
-    CestCestRow("03.013.00", "IV", "13.0", "2202.99.00", "Bebidas energéticas em lata"),
-    CestCestRow("03.013.01", "IV", "13.1", "2106.90", "Bebidas energéticas em embalagem PET"),
-    CestCestRow("03.013.01", "IV", "13.1", "2202.99.00", "Bebidas energéticas em embalagem PET"),
-    CestCestRow("03.013.02", "IV", "13.2", "2106.90", "Bebidas energéticas em vidro"),
-    CestCestRow("03.013.02", "IV", "13.2", "2202.99.00", "Bebidas energéticas em vidro"),
-    CestCestRow("03.015.00", "IV", "15.0", "2106.90", "Bebidas hidroeletrolíticas"),
-    CestCestRow("03.015.00", "IV", "15.0", "2202.99.00", "Bebidas hidroeletrolíticas"),
-    CestCestRow("03.021.00", "IV", "21.0", "2203.00.00", "Cerveja em garrafa de vidro retornável"),
-    CestCestRow("03.021.01", "IV", "21.1", "2203.00.00", "Cerveja em garrafa de vidro descartável"),
-    CestCestRow("03.021.02", "IV", "21.2", "2203.00.00", "Cerveja em garrafa de alumínio"),
-    CestCestRow("03.021.03", "IV", "21.3", "2203.00.00", "Cerveja em lata"),
-    CestCestRow("03.021.04", "IV", "21.4", "2203.00.00", "Cerveja em barril"),
-    CestCestRow("03.021.05", "IV", "21.5", "2203.00.00", "Cerveja em embalagem PET"),
-    CestCestRow("03.021.06", "IV", "21.6", "2203.00.00", "Cerveja em outras embalagens"),
+    CestCestRow("03.012.01", "IV", "12.1", ["2106.90.10"], "Cápsula de refrigerante"),
+    CestCestRow(
+        "03.013.00",
+        "IV",
+        "13.0",
+        ["2106.90", "2202.99.00"],
+        "Bebidas energéticas em lata",
+    ),
+    CestCestRow(
+        "03.013.01",
+        "IV",
+        "13.1",
+        ["2106.90", "2202.99.00"],
+        "Bebidas energéticas em embalagem PET",
+    ),
+    CestCestRow(
+        "03.013.02",
+        "IV",
+        "13.2",
+        ["2106.90", "2202.99.00"],
+        "Bebidas energéticas em vidro",
+    ),
+    CestCestRow("03.015.00", "IV", "15.0", ["2106.90", "2202.99.00"], "Bebidas hidroeletrolíticas"),
+    CestCestRow(
+        "03.021.00",
+        "IV",
+        "21.0",
+        ["2203.00.00"],
+        "Cerveja em garrafa de vidro retornável",
+    ),
+    CestCestRow(
+        "03.021.01",
+        "IV",
+        "21.1",
+        ["2203.00.00"],
+        "Cerveja em garrafa de vidro descartável",
+    ),
+    CestCestRow("03.021.02", "IV", "21.2", ["2203.00.00"], "Cerveja em garrafa de alumínio"),
+    CestCestRow("03.021.03", "IV", "21.3", ["2203.00.00"], "Cerveja em lata"),
+    CestCestRow("03.021.04", "IV", "21.4", ["2203.00.00"], "Cerveja em barril"),
+    CestCestRow("03.021.05", "IV", "21.5", ["2203.00.00"], "Cerveja em embalagem PET"),
+    CestCestRow("03.021.06", "IV", "21.6", ["2203.00.00"], "Cerveja em outras embalagens"),
     CestCestRow(
         "03.022.00",
         "IV",
         "22.0",
-        "2202.91.00",
+        ["2202.91.00"],
         "Cerveja sem álcool em garrafa de vidro retornável",
     ),
     CestCestRow(
         "03.022.01",
         "IV",
         "22.1",
-        "2202.91.00",
+        ["2202.91.00"],
         "Cerveja sem álcool em garrafa de vidro descartável",
     ),
     CestCestRow(
         "03.022.02",
         "IV",
         "22.2",
-        "2202.91.00",
+        ["2202.91.00"],
         "Cerveja sem álcool em garrafa de alumínio",
     ),
-    CestCestRow("03.022.03", "IV", "22.3", "2202.91.00", "Cerveja sem álcool em lata"),
-    CestCestRow("03.022.04", "IV", "22.4", "2202.91.00", "Cerveja sem álcool em barril"),
-    CestCestRow("03.022.05", "IV", "22.5", "2202.91.00", "Cerveja sem álcool em embalagem PET"),
-    CestCestRow("03.022.06", "IV", "22.6", "2202.91.00", "Cerveja sem álcool em outras embalagens"),
-    CestCestRow("03.023.00", "IV", "23.0", "2203.00.00", "Chope"),
+    CestCestRow("03.022.03", "IV", "22.3", ["2202.91.00"], "Cerveja sem álcool em lata"),
+    CestCestRow("03.022.04", "IV", "22.4", ["2202.91.00"], "Cerveja sem álcool em barril"),
+    CestCestRow("03.022.05", "IV", "22.5", ["2202.91.00"], "Cerveja sem álcool em embalagem PET"),
+    CestCestRow(
+        "03.022.06",
+        "IV",
+        "22.6",
+        ["2202.91.00"],
+        "Cerveja sem álcool em outras embalagens",
+    ),
+    CestCestRow("03.023.00", "IV", "23.0", ["2203.00.00"], "Chope"),
     CestCestRow(
         "03.024.00",
         "IV",
         "24.0",
-        "2201.10.00",
+        ["2201.10.00"],
         (
             "Água mineral em embalagens retornáveis com capacidade igual ou superior a 10 (dez) "
             "e inferior a 20 (vinte) litros"
@@ -1191,7 +1036,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "03.025.00",
         "IV",
         "25.0",
-        "2201.10.00",
+        ["2201.10.00"],
         (
             "Água mineral em embalagens retornáveis com capacidade igual ou superior a 20 "
             "(vinte) litros"
@@ -1201,22 +1046,22 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "04.001.00",
         "V",
         "1.0",
-        "2402",
+        ["2402"],
         "Charutos, cigarrilhas e cigarros, de tabaco ou dos seus sucedâneos",
     ),
     CestCestRow(
         "04.002.00",
         "V",
         "2.0",
-        "2403.1",
+        ["2403.1"],
         "Tabaco para fumar, mesmo contendo sucedâneos de tabaco em qualquer proporção",
     ),
-    CestCestRow("05.001.00", "VI", "1.0", "2523", "Cimento"),
+    CestCestRow("05.001.00", "VI", "1.0", ["2523"], "Cimento"),
     CestCestRow(
         "06.001.00",
         "VII",
         "1.0",
-        "2207.10.10",
+        ["2207.10.10"],
         (
             "Álcool etílico não desnaturado, com um teor alcoólico em volume igual ou superior a "
             "80% vol - Com um teor de água igual ou inferior a 1 % vol (álcool etílico anidro "
@@ -1227,73 +1072,79 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "06.001.01",
         "VII",
         "1.1",
-        "2207.10.90",
+        ["2207.10.90"],
         (
             "Álcool etílico não desnaturado, com um teor alcoólico em volume igual ou superior a "
             "80% vol - Outros (álcool etílico hidratado combustível)"
         ),
     ),
-    CestCestRow("06.002.00", "VII", "2.0", "2710.12.59", "Gasolina automotiva A, exceto Premium"),
-    CestCestRow("06.002.01", "VII", "2.1", "2710.12.59", "Gasolina automotiva C, exceto Premium"),
-    CestCestRow("06.002.02", "VII", "2.2", "2710.12.59", "Gasolina automotiva A Premium"),
-    CestCestRow("06.002.03", "VII", "2.3", "2710.12.59", "Gasolina automotiva C Premium"),
-    CestCestRow("06.003.00", "VII", "3.0", "2710.12.51", "Gasolina de aviação"),
-    CestCestRow("06.004.00", "VII", "4.0", "2710.19.19", "Querosenes, exceto de aviação"),
-    CestCestRow("06.005.00", "VII", "5.0", "2710.19.11", "Querosene de aviação"),
-    CestCestRow("06.006.00", "VII", "6.0", "2710.19.2", "Óleo diesel A, exceto S10 e Marítimo"),
+    CestCestRow("06.002.00", "VII", "2.0", ["2710.12.59"], "Gasolina automotiva A, exceto Premium"),
+    CestCestRow("06.002.01", "VII", "2.1", ["2710.12.59"], "Gasolina automotiva C, exceto Premium"),
+    CestCestRow("06.002.02", "VII", "2.2", ["2710.12.59"], "Gasolina automotiva A Premium"),
+    CestCestRow("06.002.03", "VII", "2.3", ["2710.12.59"], "Gasolina automotiva C Premium"),
+    CestCestRow("06.003.00", "VII", "3.0", ["2710.12.51"], "Gasolina de aviação"),
+    CestCestRow("06.004.00", "VII", "4.0", ["2710.19.19"], "Querosenes, exceto de aviação"),
+    CestCestRow("06.005.00", "VII", "5.0", ["2710.19.11"], "Querosene de aviação"),
+    CestCestRow("06.006.00", "VII", "6.0", ["2710.19.2"], "Óleo diesel A, exceto S10 e Marítimo"),
     CestCestRow(
         "06.006.01",
         "VII",
         "6.1",
-        "2710.19.2",
+        ["2710.19.2"],
         "Óleo diesel B, exceto S10 (mistura obrigatória)",
     ),
     CestCestRow(
         "06.006.02",
         "VII",
         "6.2",
-        "2710.19.2",
+        ["2710.19.2"],
         "Óleo diesel B, exceto S10 (misturas autorizativas)",
     ),
     CestCestRow(
         "06.006.03",
         "VII",
         "6.3",
-        "2710.19.2",
+        ["2710.19.2"],
         "Óleo diesel B, exceto S10 (misturas experimentais)",
     ),
-    CestCestRow("06.006.04", "VII", "6.4", "2710.19.2", "Óleo diesel A S10"),
-    CestCestRow("06.006.05", "VII", "6.5", "2710.19.2", "Óleo diesel B S10 (mistura obrigatória)"),
+    CestCestRow("06.006.04", "VII", "6.4", ["2710.19.2"], "Óleo diesel A S10"),
+    CestCestRow(
+        "06.006.05",
+        "VII",
+        "6.5",
+        ["2710.19.2"],
+        "Óleo diesel B S10 (mistura obrigatória)",
+    ),
     CestCestRow(
         "06.006.06",
         "VII",
         "6.6",
-        "2710.19.2",
+        ["2710.19.2"],
         "Óleo diesel B S10 (misturas autorizativas)",
     ),
     CestCestRow(
         "06.006.07",
         "VII",
         "6.7",
-        "2710.19.2",
+        ["2710.19.2"],
         "Óleo diesel B S10 (misturas experimentais)",
     ),
-    CestCestRow("06.006.08", "VII", "6.8", "2710.19.2", "Óleo Diesel Marítimo"),
+    CestCestRow("06.006.08", "VII", "6.8", ["2710.19.2"], "Óleo Diesel Marítimo"),
     CestCestRow(
         "06.006.09",
         "VII",
         "6.9",
-        "2710.19.2",
+        ["2710.19.2"],
         "Outros óleos combustíveis, exceto os classificados no CEST 06.006.10 e 06.006.11",
     ),
-    CestCestRow("06.006.10", "VII", "6.10", "2710.19.2", "Óleo combustível derivado de xisto"),
-    CestCestRow("06.006.11", "VII", "6.11", "2710.19.22", "Óleo combustível pesado"),
-    CestCestRow("06.007.00", "VII", "7.0", "2710.19.3", "Óleos lubrificantes"),
+    CestCestRow("06.006.10", "VII", "6.10", ["2710.19.2"], "Óleo combustível derivado de xisto"),
+    CestCestRow("06.006.11", "VII", "6.11", ["2710.19.22"], "Óleo combustível pesado"),
+    CestCestRow("06.007.00", "VII", "7.0", ["2710.19.3"], "Óleos lubrificantes"),
     CestCestRow(
         "06.008.00",
         "VII",
         "8.0",
-        "2710.19.9",
+        ["2710.19.9"],
         (
             "Outros óleos de petróleo ou de minerais betuminosos (exceto óleos brutos) e "
             "preparações não especificadas nem compreendidas noutras posições, que contenham, "
@@ -1302,13 +1153,13 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
             "óleos e exceto as graxas lubrificantes"
         ),
     ),
-    CestCestRow("06.008.01", "VII", "8.1", "2710.19.9", "Graxa lubrificante"),
-    CestCestRow("06.009.00", "VII", "9.0", "2710.9", "Resíduos de óleos"),
+    CestCestRow("06.008.01", "VII", "8.1", ["2710.19.9"], "Graxa lubrificante"),
+    CestCestRow("06.009.00", "VII", "9.0", ["2710.9"], "Resíduos de óleos"),
     CestCestRow(
         "06.010.00",
         "VII",
         "10.0",
-        "2711",
+        ["2711"],
         (
             "Gás de petróleo e outros hidrocarbonetos gasosos, exceto GLP, GLGN, Gás Natural e "
             "Gás de xisto."
@@ -1318,73 +1169,73 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "06.011.00",
         "VII",
         "11.0",
-        "2711.19.10",
+        ["2711.19.10"],
         "Gás liquefeito de petróleo em botijão de 13 Kg (GLP)",
     ),
     CestCestRow(
         "06.011.01",
         "VII",
         "11.1",
-        "2711.19.10",
+        ["2711.19.10"],
         "Gás liquefeito de petróleo (GLP), exceto em botijão de 13 Kg",
     ),
     CestCestRow(
         "06.011.02",
         "VII",
         "11.2",
-        "2711.19.10",
+        ["2711.19.10"],
         "Gás liquefeito de petróleo em botijão de 13 Kg (GLGNn)",
     ),
     CestCestRow(
         "06.011.03",
         "VII",
         "11.3",
-        "2711.19.10",
+        ["2711.19.10"],
         "Gás liquefeito de petróleo (GLGNn), exceto em botijão de 13 Kg",
     ),
     CestCestRow(
         "06.011.04",
         "VII",
         "11.4",
-        "2711.19.10",
+        ["2711.19.10"],
         "Gás liquefeito de petróleo em botijão de 13 Kg (GLGNi)",
     ),
     CestCestRow(
         "06.011.05",
         "VII",
         "11.5",
-        "2711.19.10",
+        ["2711.19.10"],
         "Gás liquefeito de petróleo (GLGNi), exceto em botijão de 13 Kg",
     ),
     CestCestRow(
         "06.011.06",
         "VII",
         "11.6",
-        "2711.19.10",
+        ["2711.19.10"],
         "Gás liquefeito de petróleo em botijão de 13 kg (Misturas)",
     ),
     CestCestRow(
         "06.011.07",
         "VII",
         "11.7",
-        "2711.19.10",
+        ["2711.19.10"],
         "Gás liquefeito de petróleo (Misturas), exceto em botijão de 13 Kg",
     ),
-    CestCestRow("06.012.00", "VII", "12.0", "2711.11.00", "Gás Natural Liquefeito"),
-    CestCestRow("06.013.00", "VII", "13.0", "2711.21.00", "Gás Natural Gasoso"),
-    CestCestRow("06.014.00", "VII", "14.0", "2711.29.90", "Gás de xisto"),
+    CestCestRow("06.012.00", "VII", "12.0", ["2711.11.00"], "Gás Natural Liquefeito"),
+    CestCestRow("06.013.00", "VII", "13.0", ["2711.21.00"], "Gás Natural Gasoso"),
+    CestCestRow("06.014.00", "VII", "14.0", ["2711.29.90"], "Gás de xisto"),
     CestCestRow(
         "06.015.00",
         "VII",
         "15.0",
-        "2713",
+        ["2713"],
         "Coque de petróleo e outros resíduos de óleo de petróleo ou de minerais betuminosos",
     ),
     CestCestRow(
         "06.016.00",
         "VII",
         "16.0",
-        "3826.00.00",
+        ["3826.00.00"],
         (
             "Biodiesel e suas misturas, que não contenham ou que contenham menos de 70%, em "
             "peso, de óleos de petróleo ou de óleos minerais betuminosos"
@@ -1394,7 +1245,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "06.017.00",
         "VII",
         "17.0",
-        "3403",
+        ["3403"],
         (
             "Preparações lubrificantes, exceto as contendo, como constituintes de base, 70% ou "
             "mais, em peso, de óleos de petróleo ou de minerais betuminosos"
@@ -1404,7 +1255,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "06.018.00",
         "VII",
         "18.0",
-        "2710.20.00",
+        ["2710.20.00"],
         (
             "Óleos de petróleo ou de minerais betuminosos (exceto óleos brutos) e preparações "
             "não especificadas nem compreendidas noutras posições, que contenham, como "
@@ -1412,34 +1263,27 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
             "betuminosos, que contenham biodiesel, exceto os resíduos de óleos"
         ),
     ),
-    CestCestRow("06.019.00", "VII", "19.0", "2710", "Naftas, exceto a Nafta petroquímica."),
-    CestCestRow("07.001.00", "VIII", "1.0", "2716.00.00", "Energia elétrica"),
+    CestCestRow("06.019.00", "VII", "19.0", ["2710"], "Naftas, exceto a Nafta petroquímica."),
+    CestCestRow("07.001.00", "VIII", "1.0", ["2716.00.00"], "Energia elétrica"),
     CestCestRow(
         "08.001.00",
         "IX",
         "1.0",
-        "4016.99.90",
+        ["4016.99.90"],
         "Ferramentas de borracha vulcanizada não endurecida",
     ),
     CestCestRow(
         "08.002.00",
         "IX",
         "2.0",
-        "4417.00.10",
-        "Ferramentas, armações e cabos de ferramentas, de madeira",
-    ),
-    CestCestRow(
-        "08.002.00",
-        "IX",
-        "2.0",
-        "4417.00.90",
+        ["4417.00.10", "4417.00.90"],
         "Ferramentas, armações e cabos de ferramentas, de madeira",
     ),
     CestCestRow(
         "08.003.00",
         "IX",
         "3.0",
-        "6804",
+        ["6804"],
         (
             "Mós e artefatos semelhantes, sem armação, para moer, desfibrar, triturar, amolar, "
             "polir, retificar ou cortar; pedras para amolar ou para polir, manualmente, e suas "
@@ -1451,7 +1295,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "08.004.00",
         "IX",
         "4.0",
-        "8201",
+        ["8201"],
         (
             "Pás, alviões, picaretas, enxadas, sachos, forcados e forquilhas, ancinhos e "
             "raspadeiras; machados, podões e ferramentas semelhantes com gume; tesouras de podar "
@@ -1460,13 +1304,13 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
             "silvicultura"
         ),
     ),
-    CestCestRow("08.005.00", "IX", "5.0", "8202.20.00", "Folhas de serras de fita"),
-    CestCestRow("08.006.00", "IX", "6.0", "8202.91.00", "Lâminas de serras máquinas"),
+    CestCestRow("08.005.00", "IX", "5.0", ["8202.20.00"], "Folhas de serras de fita"),
+    CestCestRow("08.006.00", "IX", "6.0", ["8202.91.00"], "Lâminas de serras máquinas"),
     CestCestRow(
         "08.007.00",
         "IX",
         "7.0",
-        "8202",
+        ["8202"],
         (
             "Serras manuais e outras folhas de serras (incluídas as fresas-serras e as folhas "
             "não dentadas para serrar), exceto as classificadas nos CEST 08.005.00 e 08.006.00"
@@ -1476,7 +1320,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "08.008.00",
         "IX",
         "8.0",
-        "8203",
+        ["8203"],
         (
             "Limas, grosas, alicates (mesmo cortantes), tenazes, pinças, cisalhas para metais, "
             "corta-tubos, corta-pinos, saca-bocados e ferramentas semelhantes, manuais, exceto "
@@ -1487,7 +1331,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "08.009.00",
         "IX",
         "9.0",
-        "8204",
+        ["8204"],
         (
             "Chaves de porcas, manuais (incluídas as chaves dinamométricas); chaves de caixa "
             "intercambiáveis, mesmo com cabos"
@@ -1497,7 +1341,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "08.010.00",
         "IX",
         "10.0",
-        "8205",
+        ["8205"],
         (
             "Ferramentas manuais (incluídos os diamantes de vidraceiro) não especificadas nem "
             "compreendidas em outras posições, lamparinas ou lâmpadas de soldar (maçaricos) e "
@@ -1510,7 +1354,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "08.011.00",
         "IX",
         "11.0",
-        "8206.00.00",
+        ["8206.00.00"],
         (
             "Ferramentas de pelo menos duas das posições 8202 a 8205, acondicionadas em sortidos "
             "para venda a retalho"
@@ -1520,28 +1364,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "08.012.00",
         "IX",
         "12.0",
-        "8207.40",
-        "Ferramentas de roscar interior ou exteriormente; de mandrilar ou de brochar; e de fresar",
-    ),
-    CestCestRow(
-        "08.012.00",
-        "IX",
-        "12.0",
-        "8207.60",
-        "Ferramentas de roscar interior ou exteriormente; de mandrilar ou de brochar; e de fresar",
-    ),
-    CestCestRow(
-        "08.012.00",
-        "IX",
-        "12.0",
-        "8207.70",
+        ["8207.40", "8207.60", "8207.70"],
         "Ferramentas de roscar interior ou exteriormente; de mandrilar ou de brochar; e de fresar",
     ),
     CestCestRow(
         "08.013.00",
         "IX",
         "13.0",
-        "8207",
+        ["8207"],
         (
             "Outras ferramentas intercambiáveis para ferramentas manuais, mesmo mecânicas, ou "
             "para máquinas-ferramentas (por exemplo, de embutir, estampar, puncionar, furar, "
@@ -1554,15 +1384,21 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "08.014.00",
         "IX",
         "14.0",
-        "8208",
+        ["8208"],
         "Facas e lâminas cortantes, para máquinas ou para aparelhos mecânicos",
     ),
-    CestCestRow("08.015.00", "IX", "15.0", "8209.00.11", "Plaquetas ou pastilhas intercambiáveis"),
+    CestCestRow(
+        "08.015.00",
+        "IX",
+        "15.0",
+        ["8209.00.11"],
+        "Plaquetas ou pastilhas intercambiáveis",
+    ),
     CestCestRow(
         "08.016.00",
         "IX",
         "16.0",
-        "8209.00",
+        ["8209.00"],
         (
             "Outras plaquetas, varetas, pontas e objetos semelhantes para ferramentas, não "
             "montados, de ceramais (\u201ccermets\u201d), exceto as classificadas no CEST "
@@ -1573,18 +1409,18 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "08.017.00",
         "IX",
         "17.0",
-        "8211",
+        ["8211"],
         (
             "Facas de lâmina cortante ou serrilhada, incluídas as podadeiras de lâmina móvel, e "
             "suas lâminas, exceto as de uso doméstico"
         ),
     ),
-    CestCestRow("08.018.00", "IX", "18.0", "8213", "Tesouras e suas lâminas"),
+    CestCestRow("08.018.00", "IX", "18.0", ["8213"], "Tesouras e suas lâminas"),
     CestCestRow(
         "08.019.00",
         "IX",
         "19.0",
-        "8467",
+        ["8467"],
         (
             "Ferramentas pneumáticas, hidráulicas ou com motor (elétrico ou não elétrico) "
             "incorporado, de uso manual, exceto o descrito no CEST 08.019.01"
@@ -1594,14 +1430,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "08.019.01",
         "IX",
         "19.1",
-        "8467.81.00",
+        ["8467.81.00"],
         "Moto-serras portáteis de corrente, com motor incorporado, não elétrico, de uso agrícola",
     ),
     CestCestRow(
         "08.020.00",
         "IX",
         "20.0",
-        "9015",
+        ["9015"],
         (
             "Instrumentos e aparelhos de geodesia, topografia, agrimensura, nivelamento, "
             "fotogrametria, hidrografia, oceanografia, hidrologia, meteorologia ou de geofísica, "
@@ -1612,73 +1448,58 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "08.021.00",
         "IX",
         "21.0",
-        "9017.20.00",
+        ["9017.20.00", "9017.30", "9017.80", "9017.90.90"],
         (
             "Instrumentos de desenho, de traçado ou de cálculo; metros, micrômetros, "
             "paquímetros, calibres e semelhantes; partes e acessórios"
         ),
     ),
     CestCestRow(
-        "08.021.00",
+        "08.022.00",
         "IX",
-        "21.0",
-        "9017.30",
-        (
-            "Instrumentos de desenho, de traçado ou de cálculo; metros, micrômetros, "
-            "paquímetros, calibres e semelhantes; partes e acessórios"
-        ),
+        "22.0",
+        ["9025.11.90", "9025.90.10"],
+        "Termômetros, suas partes e acessórios",
     ),
     CestCestRow(
-        "08.021.00",
+        "08.023.00",
         "IX",
-        "21.0",
-        "9017.80",
-        (
-            "Instrumentos de desenho, de traçado ou de cálculo; metros, micrômetros, "
-            "paquímetros, calibres e semelhantes; partes e acessórios"
-        ),
+        "23.0",
+        ["9025.19", "9025.90.90"],
+        "Pirômetros, suas partes e acessórios",
     ),
-    CestCestRow(
-        "08.021.00",
-        "IX",
-        "21.0",
-        "9017.90.90",
-        (
-            "Instrumentos de desenho, de traçado ou de cálculo; metros, micrômetros, "
-            "paquímetros, calibres e semelhantes; partes e acessórios"
-        ),
-    ),
-    CestCestRow("08.022.00", "IX", "22.0", "9025.11.90", "Termômetros, suas partes e acessórios"),
-    CestCestRow("08.022.00", "IX", "22.0", "9025.90.10", "Termômetros, suas partes e acessórios"),
-    CestCestRow("08.023.00", "IX", "23.0", "9025.19", "Pirômetros, suas partes e acessórios"),
-    CestCestRow("08.023.00", "IX", "23.0", "9025.90.90", "Pirômetros, suas partes e acessórios"),
-    CestCestRow("09.001.00", "X", "1.0", "8539", "Lâmpadas elétricas"),
-    CestCestRow("09.002.00", "X", "2.0", "8540", "Lâmpadas eletrônicas"),
+    CestCestRow("09.001.00", "X", "1.0", ["8539"], "Lâmpadas elétricas"),
+    CestCestRow("09.002.00", "X", "2.0", ["8540"], "Lâmpadas eletrônicas"),
     CestCestRow(
         "09.003.00",
         "X",
         "3.0",
-        "8504.10.00",
+        ["8504.10.00"],
         "Reatores para lâmpadas ou tubos de descargas",
     ),
-    CestCestRow("09.004.00", "X", "4.0", "8536.50", "\u201cStarter\u201d"),
-    CestCestRow("09.005.00", "X", "5.0", "8539.52.00", "Lâmpadas de LED (diodos emissores de luz)"),
-    CestCestRow("10.001.00", "XI", "1.0", "2522", "Cal"),
-    CestCestRow("10.002.00", "XI", "2.0", "3816.00.1", "Argamassas"),
-    CestCestRow("10.002.00", "XI", "2.0", "3824.50.00", "Argamassas"),
-    CestCestRow("10.003.00", "XI", "3.0", "3214.90.00", "Outras argamassas"),
+    CestCestRow("09.004.00", "X", "4.0", ["8536.50"], "\u201cStarter\u201d"),
+    CestCestRow(
+        "09.005.00",
+        "X",
+        "5.0",
+        ["8539.52.00"],
+        "Lâmpadas de LED (diodos emissores de luz)",
+    ),
+    CestCestRow("10.001.00", "XI", "1.0", ["2522"], "Cal"),
+    CestCestRow("10.002.00", "XI", "2.0", ["3816.00.1", "3824.50.00"], "Argamassas"),
+    CestCestRow("10.003.00", "XI", "3.0", ["3214.90.00"], "Outras argamassas"),
     CestCestRow(
         "10.004.00",
         "XI",
         "4.0",
-        "3910.00",
+        ["3910.00"],
         "Silicones em formas primárias, para uso na construção",
     ),
     CestCestRow(
         "10.005.00",
         "XI",
         "5.0",
-        "3916",
+        ["3916"],
         (
             "Revestimentos de PVC e outros plásticos; forro, sancas e afins de PVC, para uso na "
             "construção"
@@ -1688,7 +1509,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.006.00",
         "XI",
         "6.0",
-        "3917",
+        ["3917"],
         (
             "Tubos, e seus acessórios (por exemplo, juntas, cotovelos, flanges, uniões), de "
             "plásticos, para uso na construção"
@@ -1698,14 +1519,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.007.00",
         "XI",
         "7.0",
-        "3918",
+        ["3918"],
         "Revestimento de pavimento de PVC e outros plásticos",
     ),
     CestCestRow(
         "10.008.00",
         "XI",
         "8.0",
-        "3919",
+        ["3919"],
         (
             "Chapas, folhas, tiras, fitas, películas e outras formas planas, autoadesivas, de "
             "plásticos, mesmo em rolos, para uso na construção"
@@ -1715,42 +1536,28 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.009.00",
         "XI",
         "9.0",
-        "3919",
-        "Veda rosca, lona plástica para uso na construção, fitas isolantes e afins",
-    ),
-    CestCestRow(
-        "10.009.00",
-        "XI",
-        "9.0",
-        "3920",
-        "Veda rosca, lona plástica para uso na construção, fitas isolantes e afins",
-    ),
-    CestCestRow(
-        "10.009.00",
-        "XI",
-        "9.0",
-        "3921",
+        ["3919", "3920", "3921"],
         "Veda rosca, lona plástica para uso na construção, fitas isolantes e afins",
     ),
     CestCestRow(
         "10.010.00",
         "XI",
         "10.0",
-        "3921",
+        ["3921"],
         "Telha de plástico, mesmo reforçada com fibra de vidro",
     ),
     CestCestRow(
         "10.011.00",
         "XI",
         "11.0",
-        "3921",
+        ["3921"],
         "Cumeeira de plástico, mesmo reforçada com fibra de vidro",
     ),
     CestCestRow(
         "10.012.00",
         "XI",
         "12.0",
-        "3921",
+        ["3921"],
         (
             "Chapas, laminados plásticos em bobina, para uso na construção, exceto os descritos "
             "no CEST 10.010.00 e 10.011.00"
@@ -1760,7 +1567,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.013.00",
         "XI",
         "13.0",
-        "3922",
+        ["3922"],
         (
             "Banheiras, boxes para chuveiros, pias, lavatórios, bidês, sanitários e seus "
             "assentos e tampas, caixas de descarga e artigos semelhantes para usos sanitários ou "
@@ -1771,21 +1578,21 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.014.00",
         "XI",
         "14.0",
-        "3924",
+        ["3924"],
         "Artefatos de higiene/toucador de plástico, para uso na construção",
     ),
     CestCestRow(
         "10.015.00",
         "XI",
         "15.0",
-        "3925.10.00",
+        ["3925.10.00"],
         "Caixa d\u2019água, inclusive sua tampa, de plástico, mesmo reforçadas com fibra de vidro",
     ),
     CestCestRow(
         "10.016.00",
         "XI",
         "16.0",
-        "3925.90",
+        ["3925.90"],
         (
             "Outras telhas, cumeeira e caixa d\u2019água, inclusive sua tampa, de plástico, "
             "mesmo reforçadas com fibra de vidro"
@@ -1795,19 +1602,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.017.00",
         "XI",
         "17.0",
-        "3925.10.00",
-        (
-            "Artefatos para apetrechamento de construções, de plásticos, não especificados nem "
-            "compreendidos em outras posições, incluindo persianas, sancas, molduras, apliques e "
-            "rosetas, caixilhos de polietileno e outros plásticos, exceto os descritos nos CEST "
-            "10.015.00 e 10.016.00"
-        ),
-    ),
-    CestCestRow(
-        "10.017.00",
-        "XI",
-        "17.0",
-        "3925.90",
+        ["3925.10.00", "3925.90"],
         (
             "Artefatos para apetrechamento de construções, de plásticos, não especificados nem "
             "compreendidos em outras posições, incluindo persianas, sancas, molduras, apliques e "
@@ -1819,36 +1614,36 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.018.00",
         "XI",
         "18.0",
-        "3925.20.00",
+        ["3925.20.00"],
         "Portas, janelas e seus caixilhos, alizares e soleiras",
     ),
     CestCestRow(
         "10.019.00",
         "XI",
         "19.0",
-        "3925.30.00",
+        ["3925.30.00"],
         "Postigos, estores (incluídas as venezianas) e artefatos semelhantes e suas partes",
     ),
     CestCestRow(
         "10.020.00",
         "XI",
         "20.0",
-        "3926.90",
+        ["3926.90"],
         "Outras obras de plástico, para uso na construção",
     ),
     CestCestRow(
         "10.021.00",
         "XI",
         "21.0",
-        "4814",
+        ["4814"],
         "Papel de parede e revestimentos de parede semelhantes; papel para vitrais",
     ),
-    CestCestRow("10.022.00", "XI", "22.0", "6810.19.00", "Telhas de concreto"),
+    CestCestRow("10.022.00", "XI", "22.0", ["6810.19.00"], "Telhas de concreto"),
     CestCestRow(
         "10.024.00",
         "XI",
         "24.0",
-        "6811",
+        ["6811"],
         (
             "Caixas d\u2019água, tanques e reservatórios e suas tampas, telhas, calhas, "
             "cumeeiras e afins, de fibrocimento, cimento-celulose ou semelhantes, contendo ou "
@@ -1859,7 +1654,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.025.00",
         "XI",
         "25.0",
-        "6901.00.00",
+        ["6901.00.00"],
         (
             "Tijolos, placas (lajes), ladrilhos e outras peças cerâmicas de farinhas siliciosas "
             "fósseis (\u201ckieselghur\u201d, tripolita, diatomita, por exemplo) ou de terras "
@@ -1870,7 +1665,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.026.00",
         "XI",
         "26.0",
-        "6902",
+        ["6902"],
         (
             "Tijolos, placas (lajes), ladrilhos e peças cerâmicas semelhantes, para uso na "
             "construção, refratários, que não sejam de farinhas siliciosas fósseis nem de terras "
@@ -1881,14 +1676,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.027.00",
         "XI",
         "27.0",
-        "6904",
+        ["6904"],
         "Tijolos para construção, tijoleiras, tapa-vigas e produtos semelhantes, de cerâmica",
     ),
     CestCestRow(
         "10.028.00",
         "XI",
         "28.0",
-        "6905",
+        ["6905"],
         (
             "Telhas, elementos de chaminés, condutores de fumaça, ornamentos arquitetônicos, de "
             "cerâmica, e outros produtos cerâmicos para uso na construção"
@@ -1898,21 +1693,21 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.029.00",
         "XI",
         "29.0",
-        "6906.00.00",
+        ["6906.00.00"],
         "Tubos, calhas ou algerozes e acessórios para canalizações, de cerâmica",
     ),
     CestCestRow(
         "10.030.00",
         "XI",
         "30.0",
-        "6907",
+        ["6907"],
         "Ladrilhos e placas de cerâmica, exclusivamente para pavimentação ou revestimento",
     ),
     CestCestRow(
         "10.030.01",
         "XI",
         "30.1",
-        "6907",
+        ["6907"],
         (
             "Cubos, pastilhas e artigos semelhantes de cerâmica, mesmo com suporte, exceto os "
             "descritos CEST 10.030.00"
@@ -1922,7 +1717,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.031.00",
         "XI",
         "31.0",
-        "6910",
+        ["6910"],
         (
             "Pias, lavatórios, colunas para lavatórios, banheiras, bidês, sanitários, caixas de "
             "descarga, mictórios e aparelhos fixos semelhantes para usos sanitários, de cerâmica"
@@ -1932,14 +1727,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.032.00",
         "XI",
         "32.0",
-        "6912.00.00",
+        ["6912.00.00"],
         "Artefatos de higiene/toucador de cerâmica",
     ),
     CestCestRow(
         "10.033.00",
         "XI",
         "33.0",
-        "7003",
+        ["7003"],
         (
             "Vidro vazado ou laminado, em chapas, folhas ou perfis, mesmo com camada absorvente, "
             "refletora ou não, mas sem qualquer outro trabalho"
@@ -1949,7 +1744,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.034.00",
         "XI",
         "34.0",
-        "7004",
+        ["7004"],
         (
             "Vidro estirado ou soprado, em folhas, mesmo com camada absorvente, refletora ou "
             "não, mas sem qualquer outro trabalho"
@@ -1959,21 +1754,21 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.035.00",
         "XI",
         "35.0",
-        "7005",
+        ["7005"],
         (
             "Vidro flotado e vidro desbastado ou polido em uma ou em ambas as faces, em chapas "
             "ou em folhas, mesmo com camada absorvente, refletora ou não, mas sem qualquer outro "
             "trabalho"
         ),
     ),
-    CestCestRow("10.036.00", "XI", "36.0", "7007.19.00", "Vidros temperados"),
-    CestCestRow("10.037.00", "XI", "37.0", "7007.29.00", "Vidros laminados"),
-    CestCestRow("10.038.00", "XI", "38.0", "7008", "Vidros isolantes de paredes múltiplas"),
+    CestCestRow("10.036.00", "XI", "36.0", ["7007.19.00"], "Vidros temperados"),
+    CestCestRow("10.037.00", "XI", "37.0", ["7007.29.00"], "Vidros laminados"),
+    CestCestRow("10.038.00", "XI", "38.0", ["7008"], "Vidros isolantes de paredes múltiplas"),
     CestCestRow(
         "10.039.00",
         "XI",
         "39.0",
-        "7016",
+        ["7016"],
         (
             "Blocos, placas, tijolos, ladrilhos, telhas e outros artefatos, de vidro prensado ou "
             "moldado, mesmo armado, para uso na construção; cubos, pastilhas e outros artigos "
@@ -1984,35 +1779,24 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.040.00",
         "XI",
         "40.0",
-        "7214.20.00",
+        ["7214.20.00"],
         "Barras próprias para construções, exceto vergalhões",
     ),
     CestCestRow(
         "10.041.00",
         "XI",
         "41.0",
-        "7308.90.10",
+        ["7308.90.10"],
         "Outras barras próprias para construções, exceto vergalhões",
     ),
-    CestCestRow("10.041.01", "XI", "41.1", "7308.90.10", "Outros vergalhões"),
-    CestCestRow("10.042.00", "XI", "42.0", "7214.20.00", "Vergalhões"),
-    CestCestRow("10.043.00", "XI", "43.0", "7213", "Outros vergalhões"),
+    CestCestRow("10.041.01", "XI", "41.1", ["7308.90.10"], "Outros vergalhões"),
+    CestCestRow("10.042.00", "XI", "42.0", ["7214.20.00"], "Vergalhões"),
+    CestCestRow("10.043.00", "XI", "43.0", ["7213"], "Outros vergalhões"),
     CestCestRow(
         "10.044.00",
         "XI",
         "44.0",
-        "7217.10.90",
-        (
-            "Fios de ferro ou aço não ligados, não revestidos, mesmo polidos; cordas, cabos, "
-            "tranças (entrançados), lingas e artefatos semelhantes, de ferro ou aço, não "
-            "isolados para usos elétricos"
-        ),
-    ),
-    CestCestRow(
-        "10.044.00",
-        "XI",
-        "44.0",
-        "7312",
+        ["7217.10.90", "7312"],
         (
             "Fios de ferro ou aço não ligados, não revestidos, mesmo polidos; cordas, cabos, "
             "tranças (entrançados), lingas e artefatos semelhantes, de ferro ou aço, não "
@@ -2023,7 +1807,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.045.00",
         "XI",
         "45.0",
-        "7217.20.10",
+        ["7217.20.10"],
         (
             "Outros fios de ferro ou aço, não ligados, galvanizados com teor de carbono superior "
             "ou igual a 0,6%, em peso"
@@ -2033,14 +1817,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.045.01",
         "XI",
         "45.1",
-        "7217.20.90",
+        ["7217.20.90"],
         "Outros fios de ferro ou aço, não ligados, galvanizados",
     ),
     CestCestRow(
         "10.046.00",
         "XI",
         "46.0",
-        "7307",
+        ["7307"],
         (
             "Acessórios para tubos (inclusive uniões, cotovelos, luvas ou mangas), de ferro "
             "fundido, ferro ou aço"
@@ -2050,14 +1834,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.047.00",
         "XI",
         "47.0",
-        "7308.30.00",
+        ["7308.30.00"],
         "Portas e janelas, e seus caixilhos, alizares e soleiras de ferro fundido, ferro ou aço",
     ),
     CestCestRow(
         "10.048.00",
         "XI",
         "48.0",
-        "7308.40.00",
+        ["7308.40.00", "7308.90"],
         (
             "Material para andaimes, para armações (cofragens) e para escoramentos, (inclusive "
             "armações prontas, para estruturas de concreto armado ou argamassa armada), "
@@ -2065,25 +1849,13 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
             "exceto treliças de aço"
         ),
     ),
-    CestCestRow(
-        "10.048.00",
-        "XI",
-        "48.0",
-        "7308.90",
-        (
-            "Material para andaimes, para armações (cofragens) e para escoramentos, (inclusive "
-            "armações prontas, para estruturas de concreto armado ou argamassa armada), "
-            "eletrocalhas e perfilados de ferro fundido, ferro ou aço, próprios para construção, "
-            "exceto treliças de aço"
-        ),
-    ),
-    CestCestRow("10.049.00", "XI", "49.0", "7308.40.00", "Treliças de aço"),
-    CestCestRow("10.050.00", "XI", "50.0", "7308.90.90", "Telhas metálicas"),
+    CestCestRow("10.049.00", "XI", "49.0", ["7308.40.00"], "Treliças de aço"),
+    CestCestRow("10.050.00", "XI", "50.0", ["7308.90.90"], "Telhas metálicas"),
     CestCestRow(
         "10.051.00",
         "XI",
         "51.0",
-        "7310",
+        ["7310"],
         (
             "Caixas diversas (tais como caixa de correio, de entrada de água, de energia, de "
             "instalação) de ferro fundido, ferro ou aço; próprias para a construção"
@@ -2093,7 +1865,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.052.00",
         "XI",
         "52.0",
-        "7313.00.00",
+        ["7313.00.00"],
         (
             "Arame farpado, de ferro ou aço, arames ou tiras, retorcidos, mesmo farpados, de "
             "ferro ou aço, dos tipos utilizados em cercas"
@@ -2103,35 +1875,35 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.053.00",
         "XI",
         "53.0",
-        "7314",
+        ["7314"],
         "Telas metálicas, grades e redes, de fios de ferro ou aço",
     ),
     CestCestRow(
         "10.054.00",
         "XI",
         "54.0",
-        "7315.11.00",
+        ["7315.11.00"],
         "Correntes de rolos, de ferro fundido, ferro ou aço",
     ),
     CestCestRow(
         "10.055.00",
         "XI",
         "55.0",
-        "7315.12.90",
+        ["7315.12.90"],
         "Outras correntes de elos articulados, de ferro fundido, ferro ou aço",
     ),
     CestCestRow(
         "10.056.00",
         "XI",
         "56.0",
-        "7315.82.00",
+        ["7315.82.00"],
         "Correntes de elos soldados, de ferro fundido, de ferro ou aço",
     ),
     CestCestRow(
         "10.057.00",
         "XI",
         "57.0",
-        "7317.00",
+        ["7317.00"],
         (
             "Tachas, pregos, percevejos, escápulas, grampos ondulados ou biselados e artefatos "
             "semelhantes, de ferro fundido, ferro ou aço, mesmo com a cabeça de outra matéria, "
@@ -2142,7 +1914,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.058.00",
         "XI",
         "58.0",
-        "7318",
+        ["7318"],
         (
             "Parafusos, pinos ou pernos, roscados, porcas, tira-fundos, ganchos roscados, "
             "rebites, chavetas, contrapinos ou troços, arruelas (anilhas) (incluindo as de "
@@ -2153,14 +1925,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.059.00",
         "XI",
         "59.0",
-        "7323",
+        ["7323"],
         "Palha de ferro ou aço, exceto os de uso doméstico classificados na posição NCM 7323.10.00",
     ),
     CestCestRow(
         "10.059.01",
         "XI",
         "59.1",
-        "7323",
+        ["7323"],
         (
             "Esponjas, esfregões, luvas e artefatos semelhantes para limpeza, polimento e usos "
             "semelhantes, de ferro ou aço, exceto os de uso doméstico classificados na posição "
@@ -2171,7 +1943,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.060.00",
         "XI",
         "60.0",
-        "7324",
+        ["7324"],
         (
             "Artefatos de higiene ou de toucador, e suas partes, de ferro fundido, ferro ou aço, "
             "incluídas as pias, banheiras, lavatórios, cubas, mictórios, tanques e afins de "
@@ -2182,16 +1954,16 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.061.00",
         "XI",
         "61.0",
-        "7325",
+        ["7325"],
         "Outras obras moldadas, de ferro fundido, ferro ou aço, para uso na construção",
     ),
-    CestCestRow("10.062.00", "XI", "62.0", "7326", "Abraçadeiras"),
-    CestCestRow("10.063.00", "XI", "63.0", "7407", "Barras de cobre"),
+    CestCestRow("10.062.00", "XI", "62.0", ["7326"], "Abraçadeiras"),
+    CestCestRow("10.063.00", "XI", "63.0", ["7407"], "Barras de cobre"),
     CestCestRow(
         "10.064.00",
         "XI",
         "64.0",
-        "7411.10.10",
+        ["7411.10.10"],
         (
             "Tubos de cobre e suas ligas, para instalações de água quente e gás, para uso na "
             "construção"
@@ -2201,7 +1973,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.065.00",
         "XI",
         "65.0",
-        "7412",
+        ["7412"],
         (
             "Acessórios para tubos (por exemplo, uniões, cotovelos, luvas ou mangas) de cobre e "
             "suas ligas, para uso na construção"
@@ -2211,7 +1983,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.066.00",
         "XI",
         "66.0",
-        "7415",
+        ["7415"],
         (
             "Tachas, pregos, percevejos, escápulas e artefatos semelhantes, de cobre, ou de "
             "ferro ou aço com cabeça de cobre, parafusos, pinos ou pernos, roscados, porcas, "
@@ -2223,15 +1995,15 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.067.00",
         "XI",
         "67.0",
-        "7418.20.00",
+        ["7418.20.00"],
         "Artefatos de higiene/toucador de cobre, para uso na construção",
     ),
-    CestCestRow("10.068.00", "XI", "68.0", "7607.19.90", "Manta de subcobertura aluminizada"),
+    CestCestRow("10.068.00", "XI", "68.0", ["7607.19.90"], "Manta de subcobertura aluminizada"),
     CestCestRow(
         "10.069.00",
         "XI",
         "69.0",
-        "7608",
+        ["7608"],
         (
             "Tubos de alumínio e suas ligas, para refrigeração e ar condicionado, para uso na "
             "construção"
@@ -2241,7 +2013,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.070.00",
         "XI",
         "70.0",
-        "7609.00.00",
+        ["7609.00.00"],
         (
             "Acessórios para tubos (por exemplo, uniões, cotovelos, luvas ou mangas), de "
             "alumínio, para uso na construção"
@@ -2251,7 +2023,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.071.00",
         "XI",
         "71.0",
-        "7610",
+        ["7610"],
         (
             "Construções e suas partes (por exemplo, pontes e elementos de pontes, torres, "
             "pórticos ou pilones, pilares, colunas, armações, estruturas para telhados, portas e "
@@ -2264,21 +2036,21 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.072.00",
         "XI",
         "72.0",
-        "7615.20.00",
+        ["7615.20.00"],
         "Artefatos de higiene/toucador de alumínio, para uso na construção",
     ),
     CestCestRow(
         "10.073.00",
         "XI",
         "73.0",
-        "7616",
+        ["7616"],
         "Outras obras de alumínio, próprias para construções, incluídas as persianas",
     ),
     CestCestRow(
         "10.074.00",
         "XI",
         "74.0",
-        "8302.41.00",
+        ["8302.41.00"],
         (
             "Outras guarnições, ferragens e artigos semelhantes de metais comuns, para "
             "construções, inclusive puxadores."
@@ -2288,7 +2060,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.075.00",
         "XI",
         "75.0",
-        "8301",
+        ["8301"],
         (
             "Fechaduras e ferrolhos (de chave, de segredo ou elétricos), de metais comuns, "
             "incluídas as suas partes fechos e armações com fecho, com fechadura, de metais "
@@ -2299,21 +2071,21 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.076.00",
         "XI",
         "76.0",
-        "8302.10.00",
+        ["8302.10.00"],
         "Dobradiças de metais comuns, de qualquer tipo",
     ),
     CestCestRow(
         "10.077.00",
         "XI",
         "77.0",
-        "8307",
+        ["8307"],
         "Tubos flexíveis de metais comuns, mesmo com acessórios, para uso na construção",
     ),
     CestCestRow(
         "10.078.00",
         "XI",
         "78.0",
-        "8311",
+        ["8311"],
         (
             "Fios, varetas, tubos, chapas, eletrodos e artefatos semelhantes, de metais comuns "
             "ou de carbonetos metálicos, revestidos exterior ou interiormente de decapantes ou "
@@ -2326,7 +2098,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.079.00",
         "XI",
         "79.0",
-        "8481",
+        ["8481"],
         (
             "Torneiras, válvulas (incluídas as redutoras de pressão e as termostáticas) e "
             "dispositivos semelhantes, para canalizações, caldeiras, reservatórios, cubas e "
@@ -2337,59 +2109,21 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "10.080.00",
         "XI",
         "80.0",
-        "7009",
+        ["7009"],
         "Espelhos de vidro, mesmo emoldurados, exceto os de uso automotivo",
     ),
     CestCestRow(
         "11.001.00",
         "XII",
         "1.0",
-        "2828.90.11",
-        "Água sanitária, branqueador e outros alvejantes",
-    ),
-    CestCestRow(
-        "11.001.00",
-        "XII",
-        "1.0",
-        "2828.90.19",
-        "Água sanitária, branqueador e outros alvejantes",
-    ),
-    CestCestRow(
-        "11.001.00",
-        "XII",
-        "1.0",
-        "3206.41.00",
-        "Água sanitária, branqueador e outros alvejantes",
-    ),
-    CestCestRow(
-        "11.001.00",
-        "XII",
-        "1.0",
-        "3402.50.00",
-        "Água sanitária, branqueador e outros alvejantes",
-    ),
-    CestCestRow(
-        "11.001.00",
-        "XII",
-        "1.0",
-        "3808.94.19",
+        ["2828.90.11", "2828.90.19", "3206.41.00", "3402.50.00", "3808.94.19"],
         "Água sanitária, branqueador e outros alvejantes",
     ),
     CestCestRow(
         "11.002.00",
         "XII",
         "2.0",
-        "3401.20.90",
-        (
-            "Sabões, desinfetantes e sanitizantes, todos em pó, flocos, palhetas, grânulos ou "
-            "outras formas semelhantes, para lavar roupas"
-        ),
-    ),
-    CestCestRow(
-        "11.002.00",
-        "XII",
-        "2.0",
-        "3808.94.19",
+        ["3401.20.90", "3808.94.19"],
         (
             "Sabões, desinfetantes e sanitizantes, todos em pó, flocos, palhetas, grânulos ou "
             "outras formas semelhantes, para lavar roupas"
@@ -2399,21 +2133,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "11.003.00",
         "XII",
         "3.0",
-        "3401.20.90",
-        "Sabões, desinfetantes e sanitizantes, todos líquidos para lavar roupas",
-    ),
-    CestCestRow(
-        "11.003.00",
-        "XII",
-        "3.0",
-        "3808.94.19",
+        ["3401.20.90", "3808.94.19"],
         "Sabões, desinfetantes e sanitizantes, todos líquidos para lavar roupas",
     ),
     CestCestRow(
         "11.004.00",
         "XII",
         "4.0",
-        "3402.50.00",
+        ["3402.50.00"],
         (
             "Detergentes em pó, flocos, palhetas, grânulos ou outras formas semelhantes, "
             "inclusive adicionados de propriedades desinfetantes ou sanitizantes."
@@ -2423,14 +2150,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "11.005.00",
         "XII",
         "5.0",
-        "3402.50.00",
+        ["3402.50.00"],
         "Detergentes líquidos, exceto para lavar roupa",
     ),
     CestCestRow(
         "11.006.00",
         "XII",
         "6.0",
-        "3402.50.00",
+        ["3402.50.00"],
         (
             "Detergente líquido para lavar roupa, inclusive adicionados de propriedades "
             "desinfetantes ou sanitizantes."
@@ -2440,7 +2167,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "11.007.00",
         "XII",
         "7.0",
-        "3402",
+        ["3402"],
         (
             "Outros agentes orgânicos de superfície (exceto sabões); preparações tensoativas, "
             "preparações para lavagem (incluídas as preparações auxiliares para lavagem) e "
@@ -2449,18 +2176,20 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
             "em embalagem de conteúdo inferior ou igual a 50 litros ou 50 kg"
         ),
     ),
-    CestCestRow("11.008.00", "XII", "8.0", "3809.91.90", "Amaciante/suavizante"),
-    CestCestRow("11.009.00", "XII", "9.0", "3924.10.00", "Esponjas para limpeza"),
-    CestCestRow("11.009.00", "XII", "9.0", "3924.90.00", "Esponjas para limpeza"),
-    CestCestRow("11.009.00", "XII", "9.0", "6805.30.10", "Esponjas para limpeza"),
-    CestCestRow("11.009.00", "XII", "9.0", "6805.30.90", "Esponjas para limpeza"),
-    CestCestRow("11.010.00", "XII", "10.0", "2207", "Álcool etílico para limpeza"),
-    CestCestRow("11.010.00", "XII", "10.0", "2208.90.00", "Álcool etílico para limpeza"),
+    CestCestRow("11.008.00", "XII", "8.0", ["3809.91.90"], "Amaciante/suavizante"),
+    CestCestRow(
+        "11.009.00",
+        "XII",
+        "9.0",
+        ["3924.10.00", "3924.90.00", "6805.30.10", "6805.30.90"],
+        "Esponjas para limpeza",
+    ),
+    CestCestRow("11.010.00", "XII", "10.0", ["2207", "2208.90.00"], "Álcool etílico para limpeza"),
     CestCestRow(
         "11.011.00",
         "XII",
         "11.0",
-        "7323.10.00",
+        ["7323.10.00"],
         (
             "Esponjas e palhas de aço; esponjas para limpeza, polimento ou uso semelhantes; "
             "todas de uso doméstico"
@@ -2470,14 +2199,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "11.012.00",
         "XII",
         "12.0",
-        "3923.2",
+        ["3923.2"],
         "Sacos de lixo de conteúdo igual ou inferior a 100 litros",
     ),
     CestCestRow(
         "12.001.00",
         "XIII",
         "1.0",
-        "8504",
+        ["8504"],
         (
             "Transformadores, bobinas de reatância e de auto indução, inclusive os "
             "transformadores de potência superior a 16 KVA, classificados nas posições "
@@ -2492,7 +2221,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "12.002.00",
         "XIII",
         "2.0",
-        "8516",
+        ["8516"],
         (
             "Aquecedores elétricos de água, incluídos os de imersão, chuveiros ou duchas "
             "elétricos, torneiras elétricas, resistências de aquecimento, inclusive as de duchas "
@@ -2504,7 +2233,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "12.003.00",
         "XIII",
         "3.0",
-        "8535",
+        ["8535"],
         (
             "Aparelhos para interrupção, seccionamento, proteção, derivação, ligação ou conexão "
             "de circuitos elétricos (por exemplo, interruptores, comutadores, corta-circuitos, "
@@ -2517,7 +2246,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "12.004.00",
         "XIII",
         "4.0",
-        "8536",
+        ["8536"],
         (
             "Aparelhos para interrupção, seccionamento, proteção, derivação, ligação ou conexão "
             "de circuitos elétricos (por exemplo, interruptores, comutadores, relés, "
@@ -2531,7 +2260,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "12.005.00",
         "XIII",
         "5.0",
-        "8538",
+        ["8538"],
         (
             "Partes reconhecíveis como exclusiva ou principalmente destinadas aos aparelhos das "
             "posições 8535 e 8536"
@@ -2541,7 +2270,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "12.006.00",
         "XIII",
         "6.0",
-        "7413.00.00",
+        ["7413.00.00"],
         (
             "Cabos, tranças e semelhantes, de cobre, não isolados para usos elétricos, exceto os "
             "de uso automotivo"
@@ -2551,39 +2280,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "12.007.00",
         "XIII",
         "7.0",
-        "8544",
-        (
-            "Fios, cabos (incluídos os cabos coaxiais) e outros condutores, isolados ou não, "
-            "para usos elétricos (incluídos os de cobre ou alumínio, envernizados ou oxidados "
-            "anodicamente), mesmo com peças de conexão, inclusive fios e cabos elétricos, para "
-            "tensão não superior a 1000V, para uso na construção; fios e cabos telefônicos e "
-            "para transmissão de dados; cabos de fibras ópticas, constituídos de fibras "
-            "embainhadas individualmente, mesmo com condutores elétricos ou munidos de peças de "
-            "conexão; cordas, cabos, tranças e semelhantes, de alumínio, não isolados para uso "
-            "elétricos; exceto os de uso automotivo"
-        ),
-    ),
-    CestCestRow(
-        "12.007.00",
-        "XIII",
-        "7.0",
-        "7605",
-        (
-            "Fios, cabos (incluídos os cabos coaxiais) e outros condutores, isolados ou não, "
-            "para usos elétricos (incluídos os de cobre ou alumínio, envernizados ou oxidados "
-            "anodicamente), mesmo com peças de conexão, inclusive fios e cabos elétricos, para "
-            "tensão não superior a 1000V, para uso na construção; fios e cabos telefônicos e "
-            "para transmissão de dados; cabos de fibras ópticas, constituídos de fibras "
-            "embainhadas individualmente, mesmo com condutores elétricos ou munidos de peças de "
-            "conexão; cordas, cabos, tranças e semelhantes, de alumínio, não isolados para uso "
-            "elétricos; exceto os de uso automotivo"
-        ),
-    ),
-    CestCestRow(
-        "12.007.00",
-        "XIII",
-        "7.0",
-        "7614",
+        ["8544", "7605", "7614"],
         (
             "Fios, cabos (incluídos os cabos coaxiais) e outros condutores, isolados ou não, "
             "para usos elétricos (incluídos os de cobre ou alumínio, envernizados ou oxidados "
@@ -2599,14 +2296,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "12.008.00",
         "XIII",
         "8.0",
-        "8546",
+        ["8546"],
         "Isoladores de qualquer matéria, para usos elétricos",
     ),
     CestCestRow(
         "12.009.00",
         "XIII",
         "9.0",
-        "8547",
+        ["8547"],
         (
             "Peças isolantes inteiramente de matérias isolantes, ou com simples peças metálicas "
             "de montagem (suportes roscados, por exemplo) incorporadas na massa, para máquinas, "
@@ -2618,175 +2315,91 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "13.001.00",
         "XIV",
         "1.0",
-        "3003",
-        "Medicamentos de referência - positiva, exceto para uso veterinário",
-    ),
-    CestCestRow(
-        "13.001.00",
-        "XIV",
-        "1.0",
-        "3004",
+        ["3003", "3004"],
         "Medicamentos de referência - positiva, exceto para uso veterinário",
     ),
     CestCestRow(
         "13.001.01",
         "XIV",
         "1.1",
-        "3003",
-        "Medicamentos de referência - negativa, exceto para uso veterinário",
-    ),
-    CestCestRow(
-        "13.001.01",
-        "XIV",
-        "1.1",
-        "3004",
+        ["3003", "3004"],
         "Medicamentos de referência - negativa, exceto para uso veterinário",
     ),
     CestCestRow(
         "13.001.02",
         "XIV",
         "1.2",
-        "3003",
-        "Medicamentos de referência - neutra, exceto para uso veterinário",
-    ),
-    CestCestRow(
-        "13.001.02",
-        "XIV",
-        "1.2",
-        "3004",
+        ["3003", "3004"],
         "Medicamentos de referência - neutra, exceto para uso veterinário",
     ),
     CestCestRow(
         "13.002.00",
         "XIV",
         "2.0",
-        "3003",
-        "Medicamentos genérico - positiva, exceto para uso veterinário",
-    ),
-    CestCestRow(
-        "13.002.00",
-        "XIV",
-        "2.0",
-        "3004",
+        ["3003", "3004"],
         "Medicamentos genérico - positiva, exceto para uso veterinário",
     ),
     CestCestRow(
         "13.002.01",
         "XIV",
         "2.1",
-        "3003",
-        "Medicamentos genérico - negativa, exceto para uso veterinário",
-    ),
-    CestCestRow(
-        "13.002.01",
-        "XIV",
-        "2.1",
-        "3004",
+        ["3003", "3004"],
         "Medicamentos genérico - negativa, exceto para uso veterinário",
     ),
     CestCestRow(
         "13.002.02",
         "XIV",
         "2.2",
-        "3003",
-        "Medicamentos genérico - neutra, exceto para uso veterinário",
-    ),
-    CestCestRow(
-        "13.002.02",
-        "XIV",
-        "2.2",
-        "3004",
+        ["3003", "3004"],
         "Medicamentos genérico - neutra, exceto para uso veterinário",
     ),
     CestCestRow(
         "13.003.00",
         "XIV",
         "3.0",
-        "3003",
-        "Medicamentos similar - positiva, exceto para uso veterinário",
-    ),
-    CestCestRow(
-        "13.003.00",
-        "XIV",
-        "3.0",
-        "3004",
+        ["3003", "3004"],
         "Medicamentos similar - positiva, exceto para uso veterinário",
     ),
     CestCestRow(
         "13.003.01",
         "XIV",
         "3.1",
-        "3003",
-        "Medicamentos similar - negativa, exceto para uso veterinário",
-    ),
-    CestCestRow(
-        "13.003.01",
-        "XIV",
-        "3.1",
-        "3004",
+        ["3003", "3004"],
         "Medicamentos similar - negativa, exceto para uso veterinário",
     ),
     CestCestRow(
         "13.003.02",
         "XIV",
         "3.2",
-        "3003",
-        "Medicamentos similar - neutra, exceto para uso veterinário",
-    ),
-    CestCestRow(
-        "13.003.02",
-        "XIV",
-        "3.2",
-        "3004",
+        ["3003", "3004"],
         "Medicamentos similar - neutra, exceto para uso veterinário",
     ),
     CestCestRow(
         "13.004.00",
         "XIV",
         "4.0",
-        "3003",
-        "Outros tipos de medicamentos - positiva, exceto para uso veterinário",
-    ),
-    CestCestRow(
-        "13.004.00",
-        "XIV",
-        "4.0",
-        "3004",
+        ["3003", "3004"],
         "Outros tipos de medicamentos - positiva, exceto para uso veterinário",
     ),
     CestCestRow(
         "13.004.01",
         "XIV",
         "4.1",
-        "3003",
-        "Outros tipos de medicamentos - negativa, exceto para uso veterinário",
-    ),
-    CestCestRow(
-        "13.004.01",
-        "XIV",
-        "4.1",
-        "3004",
+        ["3003", "3004"],
         "Outros tipos de medicamentos - negativa, exceto para uso veterinário",
     ),
     CestCestRow(
         "13.004.02",
         "XIV",
         "4.2",
-        "3003",
-        "Outros tipos de medicamentos - neutra, exceto para uso veterinário",
-    ),
-    CestCestRow(
-        "13.004.02",
-        "XIV",
-        "4.2",
-        "3004",
+        ["3003", "3004"],
         "Outros tipos de medicamentos - neutra, exceto para uso veterinário",
     ),
     CestCestRow(
         "13.005.00",
         "XIV",
         "5.0",
-        "3006.60.00",
+        ["3006.60.00"],
         (
             "Preparações químicas contraceptivas de referência, à base de hormônios, de outros "
             "produtos da posição 29.37 ou de espermicidas - positiva."
@@ -2796,7 +2409,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "13.005.01",
         "XIV",
         "5.1",
-        "3006.60.00",
+        ["3006.60.00"],
         (
             "Preparações químicas contraceptivas de referência, à base de hormônios, de outros "
             "produtos da posição 29.37 ou de espermicidas - negativa."
@@ -2806,7 +2419,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "13.005.02",
         "XIV",
         "5.2",
-        "3006.60.00",
+        ["3006.60.00"],
         (
             "Preparações químicas contraceptivas genérico, à base de hormônios, de outros "
             "produtos da posição 29.37 ou de espermicidas \u2013 positiva."
@@ -2816,7 +2429,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "13.005.03",
         "XIV",
         "5.3",
-        "3006.60.00",
+        ["3006.60.00"],
         (
             "Preparações químicas contraceptivas genérico, à base de hormônios, de outros "
             "produtos da posição 29.37 ou de espermicidas \u2013 negativa."
@@ -2826,7 +2439,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "13.005.04",
         "XIV",
         "5.4",
-        "3006.60.00",
+        ["3006.60.00"],
         (
             "Preparações químicas contraceptivas similar, à base de hormônios, de outros "
             "produtos da posição 29.37 ou de espermicidas \u2013 positiva."
@@ -2836,7 +2449,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "13.005.05",
         "XIV",
         "5.5",
-        "3006.60.00",
+        ["3006.60.00"],
         (
             "Preparações químicas contraceptivas similar, à base de hormônios, de outros "
             "produtos da posição 29.37 ou de espermicidas \u2013 negativa."
@@ -2846,7 +2459,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "13.006.00",
         "XIV",
         "6.0",
-        "2936",
+        ["2936"],
         (
             "Provitaminas e vitaminas, naturais ou reproduzidas por síntese (incluídos os "
             "concentrados naturais), bem como os seus derivados utilizados principalmente como "
@@ -2857,7 +2470,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "13.007.00",
         "XIV",
         "7.0",
-        "3006.30",
+        ["3006.30"],
         (
             "Preparações opacificantes (contrastantes) para exames radiográficos e reagentes de "
             "diagnóstico concebidos para serem administrados ao paciente - positiva"
@@ -2867,7 +2480,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "13.007.01",
         "XIV",
         "7.1",
-        "3006.30",
+        ["3006.30"],
         (
             "Preparações opacificantes (contrastantes) para exames radiográficos e reagentes de "
             "diagnóstico concebidos para serem administrados ao paciente - negativa"
@@ -2877,7 +2490,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "13.008.00",
         "XIV",
         "8.0",
-        "3002",
+        ["3002"],
         (
             "Antissoro, outras frações do sangue, produtos imunológicos modificados, mesmo "
             "obtidos por via biotecnológica, exceto para uso veterinário - positiva"
@@ -2887,7 +2500,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "13.008.01",
         "XIV",
         "8.1",
-        "3002",
+        ["3002"],
         (
             "Antissoro, outras frações do sangue, produtos imunológicos modificados, mesmo "
             "obtidos por via biotecnológica, exceto para uso veterinário - negativa"
@@ -2897,21 +2510,21 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "13.009.00",
         "XIV",
         "9.0",
-        "3002",
+        ["3002"],
         "Vacinas e produtos semelhantes, exceto para uso veterinário - positiva;",
     ),
     CestCestRow(
         "13.009.01",
         "XIV",
         "9.1",
-        "3002",
+        ["3002"],
         "Vacinas e produtos semelhantes, exceto para uso veterinário - negativa;",
     ),
     CestCestRow(
         "13.010.00",
         "XIV",
         "10.0",
-        "3005.10.10",
+        ["3005.10.10"],
         (
             "Curativos (pensos) adesivos e outros artigos com uma camada adesiva, impregnados ou "
             "recobertos de substâncias farmacêuticas - Lista Positiva"
@@ -2921,7 +2534,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "13.010.01",
         "XIV",
         "10.1",
-        "3005.10.10",
+        ["3005.10.10"],
         (
             "Curativos (pensos) adesivos e outros artigos com uma camada adesiva, impregnados ou "
             "recobertos de substâncias farmacêuticas - Lista Negativa"
@@ -2931,7 +2544,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "13.011.00",
         "XIV",
         "11.0",
-        "3005",
+        ["3005"],
         (
             "Algodão, atadura, esparadrapo, gazes, pensos, sinapismos, e outros, acondicionados "
             "para venda a retalho para usos medicinais, cirúrgicos ou dentários, não impregnados "
@@ -2942,95 +2555,67 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "13.012.00",
         "XIV",
         "12.0",
-        "4015.12.00",
+        ["4015.12.00", "4015.19.00"],
         "Luvas cirúrgicas e luvas de procedimento - neutra",
     ),
-    CestCestRow(
-        "13.012.00",
-        "XIV",
-        "12.0",
-        "4015.19.00",
-        "Luvas cirúrgicas e luvas de procedimento - neutra",
-    ),
-    CestCestRow("13.013.00", "XIV", "13.0", "4014.10.00", "Preservativo \u2013 neutra"),
-    CestCestRow("13.014.00", "XIV", "14.0", "9018.31", "Seringas, mesmo com agulhas - neutra"),
-    CestCestRow("13.015.00", "XIV", "15.0", "9018.32.1", "Agulhas para seringas - neutra"),
+    CestCestRow("13.013.00", "XIV", "13.0", ["4014.10.00"], "Preservativo \u2013 neutra"),
+    CestCestRow("13.014.00", "XIV", "14.0", ["9018.31"], "Seringas, mesmo com agulhas - neutra"),
+    CestCestRow("13.015.00", "XIV", "15.0", ["9018.32.1"], "Agulhas para seringas - neutra"),
     CestCestRow(
         "13.016.00",
         "XIV",
         "16.0",
-        "3926.90.90",
-        "Contraceptivos (dispositivos intrauterinos - DIU) - neutra",
-    ),
-    CestCestRow(
-        "13.016.00",
-        "XIV",
-        "16.0",
-        "9018.90.99",
+        ["3926.90.90", "9018.90.99"],
         "Contraceptivos (dispositivos intrauterinos - DIU) - neutra",
     ),
     CestCestRow(
         "14.001.00",
         "XV",
         "1.0",
-        "7013",
+        ["7013"],
         "Objetos de vidro para serviço de mesa ou de cozinha",
     ),
-    CestCestRow("14.002.00", "XV", "2.0", "7013.37.00", "Outros copos, exceto de vitrocerâmica"),
+    CestCestRow("14.002.00", "XV", "2.0", ["7013.37.00"], "Outros copos, exceto de vitrocerâmica"),
     CestCestRow(
         "14.003.00",
         "XV",
         "3.0",
-        "7013.42.90",
+        ["7013.42.90"],
         "Objetos para serviço de mesa (exceto copos) ou de cozinha, exceto de vitrocerâmica",
     ),
     CestCestRow(
         "14.004.00",
         "XV",
         "4.0",
-        "3919",
-        "Lonas plásticas, exceto as para uso na construção",
-    ),
-    CestCestRow(
-        "14.004.00",
-        "XV",
-        "4.0",
-        "3920",
-        "Lonas plásticas, exceto as para uso na construção",
-    ),
-    CestCestRow(
-        "14.004.00",
-        "XV",
-        "4.0",
-        "3921",
+        ["3919", "3920", "3921"],
         "Lonas plásticas, exceto as para uso na construção",
     ),
     CestCestRow(
         "14.005.00",
         "XV",
         "5.0",
-        "3924",
+        ["3924"],
         "Artefatos de higiene/toucador de plástico, exceto os para uso na construção",
     ),
     CestCestRow(
         "14.006.00",
         "XV",
         "6.0",
-        "3924.10.00",
+        ["3924.10.00"],
         "Serviços de mesa e outros utensílios de mesa ou de cozinha, de plástico, não descartáveis",
     ),
     CestCestRow(
         "14.006.01",
         "XV",
         "6.1",
-        "3924.10.00",
+        ["3924.10.00"],
         "Serviços de mesa e outros utensílios de mesa ou de cozinha, de plástico, descartáveis",
     ),
     CestCestRow(
         "14.007.00",
         "XV",
         "7.0",
-        "6911.10.10",
+        ["6911.10.10"],
         (
             "Artigos para serviço de mesa ou de cozinha, de porcelana, inclusive os descartáveis "
             "- estojos"
@@ -3040,7 +2625,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "14.008.00",
         "XV",
         "8.0",
-        "6911.10.90",
+        ["6911.10.90"],
         (
             "Artigos para serviço de mesa ou de cozinha, de porcelana, inclusive os descartáveis "
             "- avulsos"
@@ -3050,33 +2635,33 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "14.009.00",
         "XV",
         "9.0",
-        "6912.00.00",
+        ["6912.00.00"],
         "Artigos para serviço de mesa ou de cozinha, de cerâmica",
     ),
-    CestCestRow("14.010.00", "XV", "10.0", "6912.00.00", "Velas para filtros"),
+    CestCestRow("14.010.00", "XV", "10.0", ["6912.00.00"], "Velas para filtros"),
     CestCestRow(
         "14.011.00",
         "XV",
         "11.0",
-        "4823.20.9",
+        ["4823.20.9"],
         "Filtros descartáveis para coar café ou chá",
     ),
     CestCestRow(
         "14.012.00",
         "XV",
         "12.0",
-        "4823.6",
+        ["4823.6"],
         (
             "Bandejas, travessas, pratos, xícaras ou chávenas, taças, copos e artigos "
             "semelhantes, de papel ou cartão"
         ),
     ),
-    CestCestRow("14.013.00", "XV", "13.0", "4813.10.00", "Papel para cigarro"),
+    CestCestRow("14.013.00", "XV", "13.0", ["4813.10.00"], "Papel para cigarro"),
     CestCestRow(
         "16.001.00",
         "XVI",
         "1.0",
-        "4011.10.00",
+        ["4011.10.00"],
         (
             "Pneus novos, dos tipos utilizados em automóveis de passageiros (incluídos os "
             "veículos de uso misto - camionetas e os automóveis de corrida)"
@@ -3086,56 +2671,56 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "16.002.00",
         "XVI",
         "2.0",
-        "4011",
+        ["4011"],
         (
             "Pneus novos, dos tipos utilizados em caminhões (inclusive para os fora-de-estrada), "
             "ônibus, aviões, máquinas de terraplenagem, de construção e conservação de estradas, "
             "máquinas e tratores agrícolas, pá-carregadeira"
         ),
     ),
-    CestCestRow("16.003.00", "XVI", "3.0", "4011.40.00", "Pneus novos para motocicletas"),
+    CestCestRow("16.003.00", "XVI", "3.0", ["4011.40.00"], "Pneus novos para motocicletas"),
     CestCestRow(
         "16.004.00",
         "XVI",
         "4.0",
-        "4011",
+        ["4011"],
         "Outros tipos de pneus novos, exceto os itens classificados no CEST 16.005.00",
     ),
     CestCestRow(
         "16.005.00",
         "XVI",
         "5.0",
-        "4011.50.00",
+        ["4011.50.00"],
         "Pneus novos de borracha dos tipos utilizados em bicicletas",
     ),
-    CestCestRow("16.006.00", "XVI", "6.0", "4012.1", "Pneus recauchutados"),
+    CestCestRow("16.006.00", "XVI", "6.0", ["4012.1"], "Pneus recauchutados"),
     CestCestRow(
         "16.007.00",
         "XVI",
         "7.0",
-        "4012.90",
+        ["4012.90"],
         "Protetores de borracha, exceto os itens classificados no CEST 16.007.01",
     ),
-    CestCestRow("16.007.01", "XVI", "7.1", "4012.90", "Protetores de borracha para bicicletas"),
+    CestCestRow("16.007.01", "XVI", "7.1", ["4012.90"], "Protetores de borracha para bicicletas"),
     CestCestRow(
         "16.008.00",
         "XVI",
         "8.0",
-        "4013",
+        ["4013"],
         "Câmaras de ar de borracha, exceto os itens classificados no CEST 16.009.00",
     ),
     CestCestRow(
         "16.009.00",
         "XVI",
         "9.0",
-        "4013.20.00",
+        ["4013.20.00"],
         "Câmaras de ar de borracha dos tipos utilizados em bicicletas",
     ),
     CestCestRow(
         "17.001.00",
         "XVII",
         "1.0",
-        "1704.90.10",
+        ["1704.90.10"],
         (
             "Chocolate branco, em embalagens de conteúdo inferior ou igual a 1 kg, exceto os "
             "classificados no CEST 17.005.00"
@@ -3145,7 +2730,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.001.01",
         "XVII",
         "1.1",
-        "1704.90.10",
+        ["1704.90.10"],
         (
             "Chocolate branco, em embalagens de conteúdo superior a 1 kg e inferior ou igual a 2 "
             "kg, exceto os classificados no CEST 17.005.00"
@@ -3155,7 +2740,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.001.02",
         "XVII",
         "1.2",
-        "1704.90.90",
+        ["1704.90.90"],
         (
             "Coberturas de chocolate branco e outros produtos de confeitaria com manteiga de "
             "cacau, em embalagens de conteúdo inferior ou igual a 1 kg, exceto os classificados "
@@ -3166,7 +2751,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.001.03",
         "XVII",
         "1.3",
-        "1704.90.90",
+        ["1704.90.90"],
         (
             "Coberturas de chocolate branco e outros produtos de confeitaria com manteiga de "
             "cacau, em embalagens de conteúdo superior a 1 kg e inferior ou igual a 2 kg, exceto "
@@ -3177,7 +2762,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.002.00",
         "XVII",
         "2.0",
-        "1806.31.10",
+        ["1806.31.10"],
         (
             "Chocolates, em tabletes, barras ou paus, recheados, em recipientes ou embalagens "
             "imediatas de conteúdo inferior ou igual a 1 kg"
@@ -3187,7 +2772,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.002.01",
         "XVII",
         "2.1",
-        "1806.31.10",
+        ["1806.31.10"],
         (
             "Chocolates, em tabletes, barras ou paus, recheados, em recipientes ou embalagens de "
             "conteúdo superior a 1 kg e inferior ou igual a 2 kg"
@@ -3197,7 +2782,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.002.02",
         "XVII",
         "2.2",
-        "1806.31.20",
+        ["1806.31.20"],
         (
             "Outras preparações alimentícias que contenham cacau, em tabletes, barras ou paus, "
             "recheados, em recipientes ou embalagens imediatas de conteúdo inferior ou igual a 1 "
@@ -3208,7 +2793,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.002.03",
         "XVII",
         "2.3",
-        "1806.31.20",
+        ["1806.31.20"],
         (
             "Outras preparações alimentícias que contenham cacau, em tabletes, barras ou paus, "
             "recheados, em recipientes ou embalagens de conteúdo superior a 1 kg e inferior ou "
@@ -3219,7 +2804,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.003.00",
         "XVII",
         "3.0",
-        "1806.32.10",
+        ["1806.32.10"],
         (
             "Chocolates, em tabletes, barras ou paus, não recheados, em recipientes ou "
             "embalagens imediatas de conteúdo inferior ou igual a 2 kg"
@@ -3229,7 +2814,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.003.01",
         "XVII",
         "3.1",
-        "1806.32.20",
+        ["1806.32.20"],
         (
             "Outras preparações alimentícias que contenham cacau, em tabletes, barras ou paus, "
             "não recheados, em recipientes ou embalagens imediatas de conteúdo inferior ou igual "
@@ -3240,7 +2825,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.004.00",
         "XVII",
         "4.0",
-        "1806.90.00",
+        ["1806.90.00"],
         (
             "Chocolates e outras preparações alimentícias contendo cacau, em embalagens de "
             "conteúdo inferior ou igual a 1 kg, exceto os classificados nos CEST 17.005.01, "
@@ -3251,20 +2836,20 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.004.01",
         "XVII",
         "4.1",
-        "1806.90.00",
+        ["1806.90.00"],
         (
             "Chocolates e outras preparações alimentícias contendo cacau, em embalagens de "
             "conteúdo superior a 1 kg e inferior ou igual a 2 kg, exceto os classificados nos "
             "CEST 17.005.01, 17.006.00, 17.006.02 e 17.007.00"
         ),
     ),
-    CestCestRow("17.005.00", "XVII", "5.0", "1704.90.10", "Ovos de páscoa de chocolate branco"),
-    CestCestRow("17.005.01", "XVII", "5.1", "1806.90.00", "Ovos de páscoa de chocolate"),
+    CestCestRow("17.005.00", "XVII", "5.0", ["1704.90.10"], "Ovos de páscoa de chocolate branco"),
+    CestCestRow("17.005.01", "XVII", "5.1", ["1806.90.00"], "Ovos de páscoa de chocolate"),
     CestCestRow(
         "17.006.00",
         "XVII",
         "6.0",
-        "1806.90.00",
+        ["1806.90.00"],
         (
             "Achocolatados em pó, em embalagens de conteúdo inferior ou igual a 1 kg, exceto os "
             "classificados no CEST 17.006.02"
@@ -3274,32 +2859,32 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.006.01",
         "XVII",
         "6.1",
-        "1806.10.00",
+        ["1806.10.00"],
         (
             "Cacau em pó, com adição de açúcar ou de outros edulcorantes, em embalagens de "
             "conteúdo inferior ou igual a 1kg"
         ),
     ),
-    CestCestRow("17.006.02", "XVII", "6.2", "1806.90.00", "Achocolatados em pó, em cápsulas"),
+    CestCestRow("17.006.02", "XVII", "6.2", ["1806.90.00"], "Achocolatados em pó, em cápsulas"),
     CestCestRow(
         "17.007.00",
         "XVII",
         "7.0",
-        "1806.90.00",
+        ["1806.90.00"],
         "Caixas de bombons contendo cacau, em embalagens de conteúdo inferior ou igual a 1 kg",
     ),
     CestCestRow(
         "17.008.00",
         "XVII",
         "8.0",
-        "1704.90.90",
+        ["1704.90.90"],
         "Bombons, inclusive à base de chocolate branco sem cacau",
     ),
     CestCestRow(
         "17.009.00",
         "XVII",
         "9.0",
-        "1806.90.00",
+        ["1806.90.00"],
         (
             "Bombons, balas, caramelos, confeitos, pastilhas e outros produtos de confeitaria, "
             "contendo cacau"
@@ -3309,54 +2894,30 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.010.00",
         "XVII",
         "10.0",
-        "2009",
+        ["2009"],
         "Sucos de frutas ou de produtos hortícolas; mistura de sucos",
     ),
-    CestCestRow("17.011.00", "XVII", "11.0", "2009.89.2", "Água de coco"),
+    CestCestRow("17.011.00", "XVII", "11.0", ["2009.89.2"], "Água de coco"),
     CestCestRow(
         "17.012.00",
         "XVII",
         "12.0",
-        "0402.1",
+        ["0402.1", "0402.2", "0402.9"],
         "Leite em pó, blocos ou grânulos, exceto creme de leite",
     ),
-    CestCestRow(
-        "17.012.00",
-        "XVII",
-        "12.0",
-        "0402.2",
-        "Leite em pó, blocos ou grânulos, exceto creme de leite",
-    ),
-    CestCestRow(
-        "17.012.00",
-        "XVII",
-        "12.0",
-        "0402.9",
-        "Leite em pó, blocos ou grânulos, exceto creme de leite",
-    ),
-    CestCestRow("17.013.00", "XVII", "13.0", "1901.10.20", "Farinha láctea"),
+    CestCestRow("17.013.00", "XVII", "13.0", ["1901.10.20"], "Farinha láctea"),
     CestCestRow(
         "17.014.00",
         "XVII",
         "14.0",
-        "1901.10.10",
+        ["1901.10.10"],
         "Leite modificado para alimentação de crianças",
     ),
     CestCestRow(
         "17.015.00",
         "XVII",
         "15.0",
-        "1901.10.90",
-        (
-            "Preparações para alimentação infantil à base de farinhas, grumos, sêmolas ou amidos "
-            "e outros"
-        ),
-    ),
-    CestCestRow(
-        "17.015.00",
-        "XVII",
-        "15.0",
-        "1901.10.30",
+        ["1901.10.90", "1901.10.30"],
         (
             "Preparações para alimentação infantil à base de farinhas, grumos, sêmolas ou amidos "
             "e outros"
@@ -3366,17 +2927,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.016.00",
         "XVII",
         "16.0",
-        "0401.10.10",
-        (
-            "Leite \u201clonga vida\u201d (UHT - \u201cUltra High Temperature\u201d), em "
-            "recipiente de conteúdo inferior ou igual a 2 litros"
-        ),
-    ),
-    CestCestRow(
-        "17.016.00",
-        "XVII",
-        "16.0",
-        "0401.20.10",
+        ["0401.10.10", "0401.20.10"],
         (
             "Leite \u201clonga vida\u201d (UHT - \u201cUltra High Temperature\u201d), em "
             "recipiente de conteúdo inferior ou igual a 2 litros"
@@ -3386,17 +2937,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.016.01",
         "XVII",
         "16.1",
-        "0401.10.10",
-        (
-            "Leite \u201clonga vida\u201d (UHT - \u201cUltra High Temperature\u201d), em "
-            "recipiente de conteúdo superior a 2 litros e inferior ou igual a 5 litros"
-        ),
-    ),
-    CestCestRow(
-        "17.016.01",
-        "XVII",
-        "16.1",
-        "0401.20.10",
+        ["0401.10.10", "0401.20.10"],
         (
             "Leite \u201clonga vida\u201d (UHT - \u201cUltra High Temperature\u201d), em "
             "recipiente de conteúdo superior a 2 litros e inferior ou igual a 5 litros"
@@ -3406,59 +2947,28 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.017.00",
         "XVII",
         "17.0",
-        "0401.40.10",
-        "Leite em recipiente de conteúdo inferior ou igual a 1 litro",
-    ),
-    CestCestRow(
-        "17.017.00",
-        "XVII",
-        "17.0",
-        "0401.50.10",
+        ["0401.40.10", "0401.50.10"],
         "Leite em recipiente de conteúdo inferior ou igual a 1 litro",
     ),
     CestCestRow(
         "17.017.01",
         "XVII",
         "17.1",
-        "0401.40.10",
-        "Leite em recipiente de conteúdo superior a 1 litro e inferior ou igual a 5 litros",
-    ),
-    CestCestRow(
-        "17.017.01",
-        "XVII",
-        "17.1",
-        "0401.50.10",
+        ["0401.40.10", "0401.50.10"],
         "Leite em recipiente de conteúdo superior a 1 litro e inferior ou igual a 5 litros",
     ),
     CestCestRow(
         "17.018.00",
         "XVII",
         "18.0",
-        "0401.10.90",
-        "Leite do tipo pasteurizado em recipiente de conteúdo inferior ou igual a 1 litro",
-    ),
-    CestCestRow(
-        "17.018.00",
-        "XVII",
-        "18.0",
-        "0401.20.90",
+        ["0401.10.90", "0401.20.90"],
         "Leite do tipo pasteurizado em recipiente de conteúdo inferior ou igual a 1 litro",
     ),
     CestCestRow(
         "17.018.01",
         "XVII",
         "18.1",
-        "0401.10.90",
-        (
-            "Leite do tipo pasteurizado em recipiente de conteúdo superior a 1 litro e inferior "
-            "ou igual a 5 litros"
-        ),
-    ),
-    CestCestRow(
-        "17.018.01",
-        "XVII",
-        "18.1",
-        "0401.20.90",
+        ["0401.10.90", "0401.20.90"],
         (
             "Leite do tipo pasteurizado em recipiente de conteúdo superior a 1 litro e inferior "
             "ou igual a 5 litros"
@@ -3468,147 +2978,49 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.019.00",
         "XVII",
         "19.0",
-        "0401.40.2",
-        "Creme de leite, em recipiente de conteúdo inferior ou igual a 1 kg",
-    ),
-    CestCestRow(
-        "17.019.00",
-        "XVII",
-        "19.0",
-        "0402.21.30",
-        "Creme de leite, em recipiente de conteúdo inferior ou igual a 1 kg",
-    ),
-    CestCestRow(
-        "17.019.00",
-        "XVII",
-        "19.0",
-        "0402.29.30",
-        "Creme de leite, em recipiente de conteúdo inferior ou igual a 1 kg",
-    ),
-    CestCestRow(
-        "17.019.00",
-        "XVII",
-        "19.0",
-        "0402.9",
+        ["0401.40.2", "0402.21.30", "0402.29.30", "0402.9"],
         "Creme de leite, em recipiente de conteúdo inferior ou igual a 1 kg",
     ),
     CestCestRow(
         "17.019.01",
         "XVII",
         "19.1",
-        "0401.40.2",
-        "Creme de leite, em recipiente de conteúdo superior a 1 kg",
-    ),
-    CestCestRow(
-        "17.019.01",
-        "XVII",
-        "19.1",
-        "0402.21.30",
-        "Creme de leite, em recipiente de conteúdo superior a 1 kg",
-    ),
-    CestCestRow(
-        "17.019.01",
-        "XVII",
-        "19.1",
-        "0402.29.30",
-        "Creme de leite, em recipiente de conteúdo superior a 1 kg",
-    ),
-    CestCestRow(
-        "17.019.01",
-        "XVII",
-        "19.1",
-        "0402.9",
+        ["0401.40.2", "0402.21.30", "0402.29.30", "0402.9"],
         "Creme de leite, em recipiente de conteúdo superior a 1 kg",
     ),
     CestCestRow(
         "17.019.02",
         "XVII",
         "19.2",
-        "0401.10",
-        "Outros cremes de leite, em recipiente de conteúdo inferior ou igual a 1kg",
-    ),
-    CestCestRow(
-        "17.019.02",
-        "XVII",
-        "19.2",
-        "0401.20",
-        "Outros cremes de leite, em recipiente de conteúdo inferior ou igual a 1kg",
-    ),
-    CestCestRow(
-        "17.019.02",
-        "XVII",
-        "19.2",
-        "0401.50",
-        "Outros cremes de leite, em recipiente de conteúdo inferior ou igual a 1kg",
-    ),
-    CestCestRow(
-        "17.019.02",
-        "XVII",
-        "19.2",
-        "0402.10",
-        "Outros cremes de leite, em recipiente de conteúdo inferior ou igual a 1kg",
-    ),
-    CestCestRow(
-        "17.019.02",
-        "XVII",
-        "19.2",
-        "0402.29.20",
+        ["0401.10", "0401.20", "0401.50", "0402.10", "0402.29.20"],
         "Outros cremes de leite, em recipiente de conteúdo inferior ou igual a 1kg",
     ),
     CestCestRow(
         "17.019.03",
         "XVII",
         "19.3",
-        "0401.10",
-        "Outros cremes de leite, em recipiente de conteúdo superior a 1kg",
-    ),
-    CestCestRow(
-        "17.019.03",
-        "XVII",
-        "19.3",
-        "0401.20",
-        "Outros cremes de leite, em recipiente de conteúdo superior a 1kg",
-    ),
-    CestCestRow(
-        "17.019.03",
-        "XVII",
-        "19.3",
-        "0401.50",
-        "Outros cremes de leite, em recipiente de conteúdo superior a 1kg",
-    ),
-    CestCestRow(
-        "17.019.03",
-        "XVII",
-        "19.3",
-        "0402.10",
-        "Outros cremes de leite, em recipiente de conteúdo superior a 1kg",
-    ),
-    CestCestRow(
-        "17.019.03",
-        "XVII",
-        "19.3",
-        "0402.29.20",
+        ["0401.10", "0401.20", "0401.50", "0402.10", "0402.29.20"],
         "Outros cremes de leite, em recipiente de conteúdo superior a 1kg",
     ),
     CestCestRow(
         "17.020.00",
         "XVII",
         "20.0",
-        "0402.9",
+        ["0402.9"],
         "Leite condensado, em recipiente de conteúdo inferior ou igual a 1 kg",
     ),
     CestCestRow(
         "17.020.01",
         "XVII",
         "20.1",
-        "0402.9",
+        ["0402.9"],
         "Leite condensado, em recipiente de conteúdo superior a 1 kg",
     ),
     CestCestRow(
         "17.021.00",
         "XVII",
         "21.0",
-        "0403",
+        ["0403"],
         (
             "Iogurte e leite fermentado em recipiente de conteúdo inferior ou igual a 2 litros, "
             "exceto o item classificado no CEST 17.022.00"
@@ -3618,18 +3030,18 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.021.01",
         "XVII",
         "21.1",
-        "0403",
+        ["0403"],
         (
             "Iogurte e leite fermentado em recipiente de conteúdo superior a 2 litros, exceto o "
             "item classificado no CEST 17.022.00"
         ),
     ),
-    CestCestRow("17.022.00", "XVII", "22.0", "0403.90.00", "Coalhada"),
+    CestCestRow("17.022.00", "XVII", "22.0", ["0403.90.00"], "Coalhada"),
     CestCestRow(
         "17.023.00",
         "XVII",
         "23.0",
-        "0406",
+        ["0406"],
         (
             "Requeijão e similares, em recipiente de conteúdo inferior ou igual a 1 kg, exceto "
             "as embalagens individuais de conteúdo inferior ou igual a 10 g"
@@ -3639,32 +3051,32 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.023.01",
         "XVII",
         "23.1",
-        "0406",
+        ["0406"],
         "Requeijão e similares, em recipiente de conteúdo superior a 1 kg",
     ),
     CestCestRow(
         "17.024.00",
         "XVII",
         "24.0",
-        "0406",
+        ["0406"],
         "Queijos, exceto os dos CEST 17.024.01, 17.024.02, 17.024.03, 17.024.04 e 17.024.05",
     ),
-    CestCestRow("17.024.01", "XVII", "24.1", "0406.10.10", "Queijo muçarela"),
-    CestCestRow("17.024.02", "XVII", "24.2", "0406.10.90", "Queijo minas frescal"),
-    CestCestRow("17.024.03", "XVII", "24.3", "0406.10.90", "Queijo ricota"),
-    CestCestRow("17.024.04", "XVII", "24.4", "0406.10.90", "Queijo petitsuisse"),
+    CestCestRow("17.024.01", "XVII", "24.1", ["0406.10.10"], "Queijo muçarela"),
+    CestCestRow("17.024.02", "XVII", "24.2", ["0406.10.90"], "Queijo minas frescal"),
+    CestCestRow("17.024.03", "XVII", "24.3", ["0406.10.90"], "Queijo ricota"),
+    CestCestRow("17.024.04", "XVII", "24.4", ["0406.10.90"], "Queijo petitsuisse"),
     CestCestRow(
         "17.024.05",
         "XVII",
         "24.5",
-        "0406.10.90",
+        ["0406.10.90"],
         "Queijo cremoso (\u201ccream cheese\u201d)",
     ),
     CestCestRow(
         "17.025.00",
         "XVII",
         "25.0",
-        "0405.10.00",
+        ["0405.10.00"],
         (
             "Manteiga, em embalagem de conteúdo inferior ou igual a 1 kg, exceto as embalagens "
             "individuais de conteúdo inferior ou igual a 10 g"
@@ -3674,15 +3086,15 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.025.01",
         "XVII",
         "25.1",
-        "0405.10.00",
+        ["0405.10.00"],
         "Manteiga, em embalagem de conteúdo superior a 1 kg",
     ),
-    CestCestRow("17.025.02", "XVII", "25.2", "0405.90.90", "Manteiga de garrafa"),
+    CestCestRow("17.025.02", "XVII", "25.2", ["0405.90.90"], "Manteiga de garrafa"),
     CestCestRow(
         "17.026.00",
         "XVII",
         "26.0",
-        "1517.10.00",
+        ["1517.10.00"],
         (
             "Margarina e creme vegetal em recipiente de conteúdo inferior ou igual a 500 g, "
             "exceto as embalagens individuais de conteúdo inferior ou igual a 10 g"
@@ -3692,7 +3104,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.027.00",
         "XVII",
         "27.0",
-        "1517.10.00",
+        ["1517.10.00"],
         (
             "Margarina e creme vegetal, em recipiente de conteúdo superior a 500 g e inferior ou "
             "igual a 1 kg, exceto as embalagens individuais de conteúdo inferior ou igual a 10 g"
@@ -3702,14 +3114,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.027.01",
         "XVII",
         "27.1",
-        "1517.10.00",
+        ["1517.10.00"],
         "Margarina e creme vegetal, em recipiente de conteúdo superior a 1 kg",
     ),
     CestCestRow(
         "17.027.02",
         "XVII",
         "27.2",
-        "1517.90",
+        ["1517.90"],
         (
             "Outras margarinas e cremes vegetais em recipiente de conteúdo inferior a 1 kg, "
             "exceto as embalagens individuais de conteúdo inferior ou igual a 10 g"
@@ -3719,7 +3131,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.028.00",
         "XVII",
         "28.0",
-        "1516.20.00",
+        ["1516.20.00"],
         (
             "Gorduras e óleos vegetais e respectivas frações, parcial ou totalmente "
             "hidrogenados, interesterificados, reesterificados ou elaidinizados, mesmo "
@@ -3731,7 +3143,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.028.01",
         "XVII",
         "28.1",
-        "1516.20.00",
+        ["1516.20.00"],
         (
             "Gorduras e óleos vegetais e respectivas frações, parcial ou totalmente "
             "hidrogenados, interesterificados, reesterificados ou elaidinizados, mesmo "
@@ -3739,63 +3151,55 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
             "kg, exceto as embalagens individuais de conteúdo inferior ou igual a 10 g"
         ),
     ),
-    CestCestRow("17.029.00", "XVII", "29.0", "1901.90.20", "Doces de leite"),
+    CestCestRow("17.029.00", "XVII", "29.0", ["1901.90.20"], "Doces de leite"),
     CestCestRow(
         "17.030.00",
         "XVII",
         "30.0",
-        "1904.10.00",
-        "Produtos à base de cereais, obtidos por expansão ou torrefação",
-    ),
-    CestCestRow(
-        "17.030.00",
-        "XVII",
-        "30.0",
-        "1904.90.00",
+        ["1904.10.00", "1904.90.00"],
         "Produtos à base de cereais, obtidos por expansão ou torrefação",
     ),
     CestCestRow(
         "17.031.00",
         "XVII",
         "31.0",
-        "1905.90.90",
+        ["1905.90.90"],
         "Salgadinhos diversos, exceto os classificados no CEST 17.031.01 e 17.031.02",
     ),
     CestCestRow(
         "17.031.01",
         "XVII",
         "31.1",
-        "1905.90.90",
+        ["1905.90.90"],
         "Salgadinhos diversos, derivados de farinha de trigo",
     ),
-    CestCestRow("17.031.02", "XVII", "31.2", "1905.90.90", "Biscoitos de polvilho"),
+    CestCestRow("17.031.02", "XVII", "31.2", ["1905.90.90"], "Biscoitos de polvilho"),
     CestCestRow(
         "17.032.00",
         "XVII",
         "32.0",
-        "2005.20.00",
+        ["2005.20.00", "2005.9"],
         "Batata frita, inhame e mandioca fritos",
     ),
-    CestCestRow("17.032.00", "XVII", "32.0", "2005.9", "Batata frita, inhame e mandioca fritos"),
     CestCestRow(
         "17.033.00",
         "XVII",
         "33.0",
-        "2008.1",
+        ["2008.1"],
         "Amendoim e castanhas tipo aperitivo, em embalagem de conteúdo inferior ou igual a 1 kg",
     ),
     CestCestRow(
         "17.033.01",
         "XVII",
         "33.1",
-        "2008.1",
+        ["2008.1"],
         "Amendoim e castanhas tipo aperitivo, em embalagem de conteúdo superior a 1 kg",
     ),
     CestCestRow(
         "17.034.00",
         "XVII",
         "34.0",
-        "2103.20.10",
+        ["2103.20.10"],
         (
             "Catchup em embalagens imediatas de conteúdo inferior ou igual a 650 g, exceto as "
             "embalagens contendo envelopes individualizados (sachês) de conteúdo inferior ou "
@@ -3806,18 +3210,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.035.00",
         "XVII",
         "35.0",
-        "2103.90.21",
-        (
-            "Condimentos e temperos compostos, incluindo molho de pimenta e outros molhos, em "
-            "embalagens imediatas de conteúdo inferior ou igual a 1 kg, exceto as embalagens "
-            "contendo envelopes individualizados (sachês) de conteúdo inferior ou igual a 3 g"
-        ),
-    ),
-    CestCestRow(
-        "17.035.00",
-        "XVII",
-        "35.0",
-        "2103.90.91",
+        ["2103.90.21", "2103.90.91"],
         (
             "Condimentos e temperos compostos, incluindo molho de pimenta e outros molhos, em "
             "embalagens imediatas de conteúdo inferior ou igual a 1 kg, exceto as embalagens "
@@ -3828,7 +3221,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.036.00",
         "XVII",
         "36.0",
-        "2103.10.10",
+        ["2103.10.10"],
         (
             "Molhos de soja preparados em embalagens imediatas de conteúdo inferior ou igual a "
             "650 g, exceto as embalagens contendo envelopes individualizados (sachês) de "
@@ -3839,14 +3232,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.037.00",
         "XVII",
         "37.0",
-        "2103.30.10",
+        ["2103.30.10"],
         "Farinha de mostarda em embalagens de conteúdo inferior ou igual a 1 kg",
     ),
     CestCestRow(
         "17.038.00",
         "XVII",
         "38.0",
-        "2103.30.21",
+        ["2103.30.21"],
         (
             "Mostarda preparada em embalagens imediatas de conteúdo inferior ou igual a 650 g, "
             "exceto as embalagens contendo envelopes individualizados (sachês) de conteúdo "
@@ -3857,7 +3250,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.039.00",
         "XVII",
         "39.0",
-        "2103.90.11",
+        ["2103.90.11"],
         (
             "Maionese em embalagens imediatas de conteúdo inferior ou igual a 650 g, exceto as "
             "embalagens contendo envelopes individualizados (sachês) de conteúdo inferior ou "
@@ -3868,7 +3261,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.040.00",
         "XVII",
         "40.0",
-        "2002",
+        ["2002"],
         (
             "Tomates preparados ou conservados, exceto em vinagre ou em ácido acético, em "
             "embalagens de conteúdo inferior ou igual a 1 kg"
@@ -3878,76 +3271,84 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.041.00",
         "XVII",
         "41.0",
-        "2103.20.10",
+        ["2103.20.10"],
         "Molhos de tomate em embalagens imediatas de conteúdo inferior ou igual a 1 kg",
     ),
-    CestCestRow("17.042.00", "XVII", "42.0", "1704.90.90", "Barra de cereais"),
-    CestCestRow("17.042.00", "XVII", "42.0", "1904.20.00", "Barra de cereais"),
-    CestCestRow("17.042.00", "XVII", "42.0", "1904.90.00", "Barra de cereais"),
-    CestCestRow("17.043.00", "XVII", "43.0", "1806.31.20", "Barra de cereais contendo cacau"),
-    CestCestRow("17.043.00", "XVII", "43.0", "1806.32.20", "Barra de cereais contendo cacau"),
-    CestCestRow("17.043.00", "XVII", "43.0", "1806.90.00", "Barra de cereais contendo cacau"),
+    CestCestRow(
+        "17.042.00",
+        "XVII",
+        "42.0",
+        ["1704.90.90", "1904.20.00", "1904.90.00"],
+        "Barra de cereais",
+    ),
+    CestCestRow(
+        "17.043.00",
+        "XVII",
+        "43.0",
+        ["1806.31.20", "1806.32.20", "1806.90.00"],
+        "Barra de cereais contendo cacau",
+    ),
     CestCestRow(
         "17.044.00",
         "XVII",
         "44.0",
-        "1101.00.10",
+        ["1101.00.10"],
         "Farinha de trigo especial, em embalagem inferior ou igual a 1 kg",
     ),
     CestCestRow(
         "17.044.01",
         "XVII",
         "44.1",
-        "1101.00.10",
+        ["1101.00.10"],
         "Farinha de trigo especial, em embalagem superior a 1 kg e inferior a 5 kg",
     ),
     CestCestRow(
         "17.044.02",
         "XVII",
         "44.2",
-        "1101.00.10",
+        ["1101.00.10"],
         "Farinha de trigo especial, em embalagem igual a 5 kg",
     ),
     CestCestRow(
         "17.044.03",
         "XVII",
         "44.3",
-        "1101.00.10",
+        ["1101.00.10"],
         "Farinha de trigo especial, em embalagem superior a 5 kg e inferior ou igual a 25 kg",
     ),
     CestCestRow(
         "17.044.04",
         "XVII",
         "44.4",
-        "1101.00.10",
+        ["1101.00.10"],
         "Farinha de trigo especial, em embalagem superior a 25 kg e inferior ou igual a 50 kg",
     ),
     CestCestRow(
         "17.044.05",
         "XVII",
         "44.5",
-        "1101.00.10",
+        ["1101.00.10"],
         "Farinha de trigo comum, em embalagem igual a 5 kg",
     ),
     CestCestRow(
         "17.044.06",
         "XVII",
         "44.6",
-        "1101.00.10",
+        ["1101.00.10"],
         "Farinha de trigo comum, em embalagem superior a 5 kg e inferior ou igual a 25 kg",
     ),
     CestCestRow(
         "17.044.07",
         "XVII",
         "44.7",
-        "1101.00.10",
+        ["1101.00.10"],
         "Farinha de trigo comum, em embalagem superior a 25 kg e inferior ou igual a 50 kg",
     ),
     CestCestRow(
         "17.044.08",
         "XVII",
         "44.8",
-        "1101.00.10",
+        ["1101.00.10"],
         (
             "Farinha de trigo doméstica especial, em embalagem superior a 5 kg e inferior e "
             "igual a 10 kg"
@@ -3957,7 +3358,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.044.09",
         "XVII",
         "44.9",
-        "1101.00.10",
+        ["1101.00.10"],
         (
             "Farinha de trigo doméstica com fermento, em embalagem superior a 5 kg e inferior e "
             "igual a 10 kg"
@@ -3967,178 +3368,154 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.044.10",
         "XVII",
         "44.10",
-        "1101.00.10",
+        ["1101.00.10"],
         "Farinha de trigo especial, em embalagem superior a 50 Kg",
     ),
     CestCestRow(
         "17.044.11",
         "XVII",
         "44.11",
-        "1101.00.10",
+        ["1101.00.10"],
         "Farinha de trigo comum, em embalagem inferior ou igual a 1 kg",
     ),
     CestCestRow(
         "17.044.12",
         "XVII",
         "44.12",
-        "1101.00.10",
+        ["1101.00.10"],
         "Farinha de trigo comum, em embalagem superior a 1 kg e inferior a 5 Kg",
     ),
     CestCestRow(
         "17.044.13",
         "XVII",
         "44.13",
-        "1101.00.10",
+        ["1101.00.10"],
         "Farinha de trigo comum, em embalagem superior a 50 kg",
     ),
     CestCestRow(
         "17.044.14",
         "XVII",
         "44.14",
-        "1101.00.10",
+        ["1101.00.10"],
         "Farinha de trigo doméstica especial, em embalagem inferior ou igual a 1 kg",
     ),
     CestCestRow(
         "17.044.15",
         "XVII",
         "44.15",
-        "1101.00.10",
+        ["1101.00.10"],
         "Farinha de trigo doméstica especial, em embalagem superior a 1 kg e inferior a 5 Kg",
     ),
     CestCestRow(
         "17.044.16",
         "XVII",
         "44.16",
-        "1101.00.10",
+        ["1101.00.10"],
         "Farinha de trigo doméstica especial, em embalagem igual a 5 Kg",
     ),
     CestCestRow(
         "17.044.17",
         "XVII",
         "44.17",
-        "1101.00.10",
+        ["1101.00.10"],
         "Farinha de trigo doméstica especial, em embalagem superior a 10 Kg",
     ),
     CestCestRow(
         "17.044.18",
         "XVII",
         "44.18",
-        "1101.00.10",
+        ["1101.00.10"],
         "Farinha de trigo doméstica com fermento, em embalagem inferior ou igual a 1 kg",
     ),
     CestCestRow(
         "17.044.19",
         "XVII",
         "44.19",
-        "1101.00.10",
+        ["1101.00.10"],
         "Farinha de trigo doméstica com fermento, em embalagem superior a 1 kg e inferior a 5 Kg",
     ),
     CestCestRow(
         "17.044.20",
         "XVII",
         "44.20",
-        "1101.00.10",
+        ["1101.00.10"],
         "Farinha de trigo doméstica com fermento, em embalagem igual a 5 Kg",
     ),
     CestCestRow(
         "17.044.21",
         "XVII",
         "44.21",
-        "1101.00.10",
+        ["1101.00.10"],
         "Farinha de trigo doméstica com fermento, em embalagem superior a 10 Kg",
     ),
     CestCestRow(
         "17.044.22",
         "XVII",
         "44.22",
-        "1101.00.10",
+        ["1101.00.10"],
         "Outras farinhas de trigo, em embalagem inferior ou igual a 1 kg",
     ),
     CestCestRow(
         "17.044.23",
         "XVII",
         "44.23",
-        "1101.00.10",
+        ["1101.00.10"],
         "Outras farinhas de trigo, em embalagem superior a 1 kg e inferior a 5 Kg",
     ),
     CestCestRow(
         "17.044.24",
         "XVII",
         "44.24",
-        "1101.00.10",
+        ["1101.00.10"],
         "Outras farinhas de trigo, em embalagem igual a 5 Kg",
     ),
     CestCestRow(
         "17.044.25",
         "XVII",
         "44.25",
-        "1101.00.10",
+        ["1101.00.10"],
         "Outras farinhas de trigo, em embalagem superior a 5 Kg e inferior ou igual a 25 kg",
     ),
     CestCestRow(
         "17.044.26",
         "XVII",
         "44.26",
-        "1101.00.10",
+        ["1101.00.10"],
         "Outras farinhas de trigo, em embalagem superior a 25 Kg e inferior ou igual a 50 kg",
     ),
     CestCestRow(
         "17.044.27",
         "XVII",
         "44.27",
-        "1101.00.10",
+        ["1101.00.10"],
         "Outras farinhas de trigo, em embalagem superior a 50 Kg",
     ),
     CestCestRow(
         "17.045.00",
         "XVII",
         "45.0",
-        "1101.00.20",
+        ["1101.00.20"],
         "Farinha de mistura de trigo com centeio (méteil)",
     ),
     CestCestRow(
         "17.046.00",
         "XVII",
         "46.0",
-        "1901.20",
-        "Misturas e preparações para bolos, em embalagem inferior 5 kg",
-    ),
-    CestCestRow(
-        "17.046.00",
-        "XVII",
-        "46.0",
-        "1901.90.90",
+        ["1901.20", "1901.90.90"],
         "Misturas e preparações para bolos, em embalagem inferior 5 kg",
     ),
     CestCestRow(
         "17.046.01",
         "XVII",
         "46.1",
-        "1901.20",
-        "Misturas e preparações para bolos, em embalagem igual a 5 kg",
-    ),
-    CestCestRow(
-        "17.046.01",
-        "XVII",
-        "46.1",
-        "1901.90.90",
+        ["1901.20", "1901.90.90"],
         "Misturas e preparações para bolos, em embalagem igual a 5 kg",
     ),
     CestCestRow(
         "17.046.02",
         "XVII",
         "46.2",
-        "1901.20",
-        (
-            "Misturas e preparações para bolos, em embalagem superior a 5 kg e inferior ou igual "
-            "a 25 Kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.02",
-        "XVII",
-        "46.2",
-        "1901.90.90",
+        ["1901.20", "1901.90.90"],
         (
             "Misturas e preparações para bolos, em embalagem superior a 5 kg e inferior ou igual "
             "a 25 Kg"
@@ -4148,17 +3525,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.046.03",
         "XVII",
         "46.3",
-        "1901.20",
-        (
-            "Misturas e preparações para bolos, em embalagem superior a 25 kg e inferior ou "
-            "igual a 50 Kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.03",
-        "XVII",
-        "46.3",
-        "1901.90.90",
+        ["1901.20", "1901.90.90"],
         (
             "Misturas e preparações para bolos, em embalagem superior a 25 kg e inferior ou "
             "igual a 50 Kg"
@@ -4168,31 +3535,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.046.04",
         "XVII",
         "46.4",
-        "1901.20",
-        "Misturas e preparações para bolos, em embalagem superior a 50 Kg",
-    ),
-    CestCestRow(
-        "17.046.04",
-        "XVII",
-        "46.4",
-        "1901.90.90",
+        ["1901.20", "1901.90.90"],
         "Misturas e preparações para bolos, em embalagem superior a 50 Kg",
     ),
     CestCestRow(
         "17.046.05",
         "XVII",
         "46.5",
-        "1901.20",
-        (
-            "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
-            "composição final, em embalagem inferior a 5 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.05",
-        "XVII",
-        "46.5",
-        "1901.90.90",
+        ["1901.20", "1901.90.90"],
         (
             "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
             "composição final, em embalagem inferior a 5 kg"
@@ -4202,17 +3552,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.046.06",
         "XVII",
         "46.6",
-        "1901.20",
-        (
-            "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
-            "composição final, em embalagem igual a 5 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.06",
-        "XVII",
-        "46.6",
-        "1901.90.90",
+        ["1901.20", "1901.90.90"],
         (
             "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
             "composição final, em embalagem igual a 5 kg"
@@ -4222,17 +3562,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.046.07",
         "XVII",
         "46.7",
-        "1901.20",
-        (
-            "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
-            "composição final, em embalagem superior a 5 kg e inferior ou igual a 25 Kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.07",
-        "XVII",
-        "46.7",
-        "1901.90.90",
+        ["1901.20", "1901.90.90"],
         (
             "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
             "composição final, em embalagem superior a 5 kg e inferior ou igual a 25 Kg"
@@ -4242,17 +3572,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.046.08",
         "XVII",
         "46.8",
-        "1901.20",
-        (
-            "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
-            "composição final, em embalagem superior a 25 kg e inferior ou igual a 50 Kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.08",
-        "XVII",
-        "46.8",
-        "1901.90.90",
+        ["1901.20", "1901.90.90"],
         (
             "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
             "composição final, em embalagem superior a 25 kg e inferior ou igual a 50 Kg"
@@ -4262,17 +3582,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.046.09",
         "XVII",
         "46.9",
-        "1901.20",
-        (
-            "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
-            "composição final, em embalagem superior a 50 Kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.09",
-        "XVII",
-        "46.9",
-        "1901.90.90",
+        ["1901.20", "1901.90.90"],
         (
             "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
             "composição final, em embalagem superior a 50 Kg"
@@ -4282,17 +3592,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.046.10",
         "XVII",
         "46.10",
-        "1901.20",
-        (
-            "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
-            "composição final, em embalagem inferior a 5 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.10",
-        "XVII",
-        "46.10",
-        "1901.90.90",
+        ["1901.20", "1901.90.90"],
         (
             "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
             "composição final, em embalagem inferior a 5 kg"
@@ -4302,17 +3602,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.046.11",
         "XVII",
         "46.11",
-        "1901.20",
-        (
-            "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
-            "composição final, em embalagem igual a 5 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.11",
-        "XVII",
-        "46.11",
-        "1901.90.90",
+        ["1901.20", "1901.90.90"],
         (
             "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
             "composição final, em embalagem igual a 5 kg"
@@ -4322,17 +3612,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.046.12",
         "XVII",
         "46.12",
-        "1901.20",
-        (
-            "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
-            "composição final, em embalagem superior a 5 kg e inferior ou igual a 25 Kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.12",
-        "XVII",
-        "46.12",
-        "1901.90.90",
+        ["1901.20", "1901.90.90"],
         (
             "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
             "composição final, em embalagem superior a 5 kg e inferior ou igual a 25 Kg"
@@ -4342,17 +3622,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.046.13",
         "XVII",
         "46.13",
-        "1901.20",
-        (
-            "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
-            "composição final, em embalagem superior a 25 kg e inferior ou igual a 50 Kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.13",
-        "XVII",
-        "46.13",
-        "1901.90.90",
+        ["1901.20", "1901.90.90"],
         (
             "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
             "composição final, em embalagem superior a 25 kg e inferior ou igual a 50 Kg"
@@ -4362,17 +3632,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.046.14",
         "XVII",
         "46.14",
-        "1901.20",
-        (
-            "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
-            "composição final, em embalagem superior a 50 Kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.14",
-        "XVII",
-        "46.14",
-        "1901.90.90",
+        ["1901.20", "1901.90.90"],
         (
             "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
             "composição final, em embalagem superior a 50 Kg"
@@ -4382,18 +3642,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.046.15",
         "XVII",
         "46.15",
-        "1901.20",
-        (
-            "Misturas e pastas para a preparação de produtos de padaria, pastelaria e da "
-            "indústria de bolachas e biscoitos, da posição 19.05, exceto os previstos nos CEST "
-            "17.046.00 a 17.046.14 e 17.046.16."
-        ),
-    ),
-    CestCestRow(
-        "17.046.15",
-        "XVII",
-        "46.15",
-        "1901.90.90",
+        ["1901.20", "1901.90.90"],
         (
             "Misturas e pastas para a preparação de produtos de padaria, pastelaria e da "
             "indústria de bolachas e biscoitos, da posição 19.05, exceto os previstos nos CEST "
@@ -4404,17 +3653,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.046.16",
         "XVII",
         "46.16",
-        "1901.20",
-        (
-            "Misturas e preparações com, no mínimo, 80% de farinha de trigo na sua composição "
-            "final, exceto as descritas nos CEST 17.046.10 a 17.046.15."
-        ),
-    ),
-    CestCestRow(
-        "17.046.16",
-        "XVII",
-        "46.16",
-        "1901.90.90",
+        ["1901.20", "1901.90.90"],
         (
             "Misturas e preparações com, no mínimo, 80% de farinha de trigo na sua composição "
             "final, exceto as descritas nos CEST 17.046.10 a 17.046.15."
@@ -4424,40 +3663,40 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.047.00",
         "XVII",
         "47.0",
-        "1902.30.00",
+        ["1902.30.00"],
         "Massas alimentícias tipo instantânea, exceto as descritas no CEST 17047.01.",
     ),
     CestCestRow(
         "17.047.01",
         "XVII",
         "47.1",
-        "1902.30.00",
+        ["1902.30.00"],
         "Massas alimentícias tipo instantânea, derivadas de farinha de trigo.",
     ),
     CestCestRow(
         "17.048.00",
         "XVII",
         "48.0",
-        "1902",
+        ["1902"],
         (
             "Massas alimentícias, cozidas ou recheadas (de carne ou de outras substâncias) ou "
             "preparadas de outro modo, exceto as descritas nos CEST 17.047.00, 17.048.01, e "
             "17.048.02"
         ),
     ),
-    CestCestRow("17.048.01", "XVII", "48.1", "1902.40.00", "Cuscuz"),
+    CestCestRow("17.048.01", "XVII", "48.1", ["1902.40.00"], "Cuscuz"),
     CestCestRow(
         "17.048.02",
         "XVII",
         "48.2",
-        "1902.20.00",
+        ["1902.20.00"],
         "Massas alimentícias recheadas (mesmo cozidas ou preparadas de outro modo)",
     ),
     CestCestRow(
         "17.049.00",
         "XVII",
         "49.0",
-        "1902.1",
+        ["1902.1"],
         (
             "Massas alimentícias do tipo comum, não cozidas, nem recheadas, nem preparadas de "
             "outro modo, não derivadas do trigo"
@@ -4467,7 +3706,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.049.01",
         "XVII",
         "49.1",
-        "1902.1",
+        ["1902.1"],
         (
             "Massas alimentícias do tipo sêmola, não cozidas, nem recheadas, nem preparadas de "
             "outro modo, não derivadas do trigo"
@@ -4477,7 +3716,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.049.02",
         "XVII",
         "49.2",
-        "1902.11.00",
+        ["1902.11.00"],
         (
             "Massas alimentícias do tipo grano duro, não cozidas, nem recheadas, nem preparadas "
             "de outro modo, que contenham ovos"
@@ -4487,7 +3726,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.049.03",
         "XVII",
         "49.3",
-        "1902.19.00",
+        ["1902.19.00"],
         (
             "Outras massas alimentícias do tipo comum, não cozidas, nem recheadas, nem "
             "preparadas de outro modo, que não contenham ovos, derivadas de farinha de trigo"
@@ -4497,7 +3736,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.049.04",
         "XVII",
         "49.4",
-        "1902.19.00",
+        ["1902.19.00"],
         (
             "Outras massas alimentícias do tipo sêmola, não cozidas, nem recheadas, nem "
             "preparadas de outro modo, que não contenham ovos, derivadas do trigo"
@@ -4507,7 +3746,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.049.05",
         "XVII",
         "49.5",
-        "1902.19.00",
+        ["1902.19.00"],
         (
             "Outras massas alimentícias do tipo grano duro, não cozidas, nem recheadas, nem "
             "preparadas de outro modo, que não contenham ovos"
@@ -4517,7 +3756,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.049.06",
         "XVII",
         "49.6",
-        "1902.11.00",
+        ["1902.11.00"],
         (
             "Massas alimentícias do tipo comum, não cozidas, nem recheadas, nem preparadas de "
             "outro modo, que contenham ovos, derivadas de farinha de trigo"
@@ -4527,7 +3766,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.049.07",
         "XVII",
         "49.7",
-        "1902.11.00",
+        ["1902.11.00"],
         (
             "Massas alimentícias do tipo sêmola, não cozidas, nem recheadas, nem preparadas de "
             "outro modo, que contenham ovos, derivadas do trigo"
@@ -4537,22 +3776,22 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.050.00",
         "XVII",
         "50.0",
-        "1905.20",
+        ["1905.20"],
         "Pães industrializados, inclusive de especiarias, exceto panetones e bolo de forma",
     ),
     CestCestRow(
         "17.051.00",
         "XVII",
         "51.0",
-        "1905.20.90",
+        ["1905.20.90"],
         "Bolo de forma, inclusive de especiarias",
     ),
-    CestCestRow("17.052.00", "XVII", "52.0", "1905.20.10", "Panetones"),
+    CestCestRow("17.052.00", "XVII", "52.0", ["1905.20.10"], "Panetones"),
     CestCestRow(
         "17.053.00",
         "XVII",
         "53.0",
-        "1905.31.00",
+        ["1905.31.00"],
         (
             "Biscoitos e bolachas derivados de farinha de trigo; (exceto dos tipos \u201ccream "
             "cracker\u201d, \u201cágua e sal\u201d, \u201cmaisena\u201d, \u201cmaria\u201d e "
@@ -4564,7 +3803,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.053.01",
         "XVII",
         "53.1",
-        "1905.31.00",
+        ["1905.31.00"],
         (
             "Biscoitos e bolachas derivados de farinha de trigo dos tipos \u201cmaisena\u201d e "
             "\u201cmaria\u201d e outros de consumo popular que não sejam adicionados de cacau, "
@@ -4576,7 +3815,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.053.02",
         "XVII",
         "53.2",
-        "1905.31.00",
+        ["1905.31.00"],
         (
             'Biscoitos e bolachas derivados de farinha de trigo dos tipos "cream cracker" e '
             '"água e sal" de consumo popular'
@@ -4586,7 +3825,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.054.00",
         "XVII",
         "54.0",
-        "1905.31.00",
+        ["1905.31.00"],
         (
             'Biscoitos e bolachas não derivados de farinha de trigo; (exceto dos tipos "cream '
             'cracker", "água e sal", "maisena" e "maria" e outros de consumo popular que não '
@@ -4598,7 +3837,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.054.01",
         "XVII",
         "54.1",
-        "1905.31.00",
+        ["1905.31.00"],
         (
             'Biscoitos e bolachas não derivados de farinha de trigo dos tipos "maisena" e '
             '"maria" e outros de consumo popular que não sejam adicionados de cacau, nem '
@@ -4610,7 +3849,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.054.02",
         "XVII",
         "54.2",
-        "1905.31.00",
+        ["1905.31.00"],
         (
             'Biscoitos e bolachas não derivados de farinha de trigo dos tipos "cream cracker" e '
             '"água e sal" de consumo popular'
@@ -4620,7 +3859,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.056.00",
         "XVII",
         "56.0",
-        "1905.90.20",
+        ["1905.90.20"],
         (
             "Biscoitos e bolachas derivados de farinha de trigo dos tipos \u201ccream "
             "cracker\u201d e \u201cágua e sal\u201d"
@@ -4630,7 +3869,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.056.01",
         "XVII",
         "56.1",
-        "1905.90.20",
+        ["1905.90.20"],
         (
             "Biscoitos e bolachas não derivados de farinha de trigo dos tipos \u201ccream "
             "cracker\u201d e \u201cágua e sal\u201d"
@@ -4640,7 +3879,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.056.02",
         "XVII",
         "56.2",
-        "1905.90.20",
+        ["1905.90.20"],
         (
             "Outras bolachas, exceto casquinhas para sorvete e os biscoitos e bolachas "
             "relacionados nos CEST 17.056.00 e 17.056.01"
@@ -4650,52 +3889,57 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.057.00",
         "XVII",
         "57.0",
-        "1905.32.00",
+        ["1905.32.00"],
         "\u201cWaffles\u201d e \u201cwafers\u201d - sem cobertura",
     ),
     CestCestRow(
         "17.058.00",
         "XVII",
         "58.0",
-        "1905.32.00",
+        ["1905.32.00"],
         "\u201cWaffles\u201d e \u201cwafers\u201d - com cobertura",
     ),
     CestCestRow(
         "17.059.00",
         "XVII",
         "59.0",
-        "1905.40.00",
+        ["1905.40.00"],
         "Torradas, pão torrado e produtos semelhantes torrados",
     ),
-    CestCestRow("17.060.00", "XVII", "60.0", "1905.90.10", "Outros pães de forma"),
+    CestCestRow("17.060.00", "XVII", "60.0", ["1905.90.10"], "Outros pães de forma"),
     CestCestRow(
         "17.062.00",
         "XVII",
         "62.0",
-        "1905.90.90",
+        ["1905.90.90"],
         "Outros pães, exceto o classificado no CEST 17.062.03",
     ),
     CestCestRow(
         "17.062.01",
         "XVII",
         "62.1",
-        "1905.90.90",
+        ["1905.90.90"],
         (
             "Outros bolos industrializados e produtos de panificação não especificados "
             "anteriormente, incluindo as pizzas; exceto os classificados nos CEST 17.062.02 e "
             "17.062.03"
         ),
     ),
-    CestCestRow("17.062.02", "XVII", "62.2", "1905.90.20", "Casquinhas para sorvete"),
-    CestCestRow("17.062.02", "XVII", "62.2", "1905.90.90", "Casquinhas para sorvete"),
-    CestCestRow("17.062.03", "XVII", "62.3", "1905.90.90", "Pão francês até 200g"),
-    CestCestRow("17.063.00", "XVII", "63.0", "1905.10.00", "Pão denominado knackebrot"),
-    CestCestRow("17.064.00", "XVII", "64.0", "1905.90", "Demais pães industrializados"),
+    CestCestRow(
+        "17.062.02",
+        "XVII",
+        "62.2",
+        ["1905.90.20", "1905.90.90"],
+        "Casquinhas para sorvete",
+    ),
+    CestCestRow("17.062.03", "XVII", "62.3", ["1905.90.90"], "Pão francês até 200g"),
+    CestCestRow("17.063.00", "XVII", "63.0", ["1905.10.00"], "Pão denominado knackebrot"),
+    CestCestRow("17.064.00", "XVII", "64.0", ["1905.90"], "Demais pães industrializados"),
     CestCestRow(
         "17.065.00",
         "XVII",
         "65.0",
-        "1507.90.11",
+        ["1507.90.11"],
         (
             "Óleo de soja refinado, em recipientes com capacidade inferior ou igual a 5 litros, "
             "exceto as embalagens individuais de conteúdo inferior ou igual a 15 mililitros"
@@ -4705,7 +3949,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.066.00",
         "XVII",
         "66.0",
-        "1508",
+        ["1508"],
         (
             "Óleo de amendoim refinado, em recipientes com capacidade inferior ou igual a 5 "
             "litros, exceto as embalagens individuais de conteúdo inferior ou igual a 15 "
@@ -4716,7 +3960,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.067.00",
         "XVII",
         "67.0",
-        "1509",
+        ["1509"],
         (
             "Azeites de oliva, em recipientes com capacidade inferior a 2 litros, exceto as "
             "embalagens individuais de conteúdo inferior ou igual a 20 mililitros"
@@ -4726,7 +3970,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.067.01",
         "XVII",
         "67.1",
-        "1509",
+        ["1509"],
         (
             "Azeites de oliva, em recipientes com capacidade igual ou superior a 2 litros e "
             "inferior ou igual a 5 litros"
@@ -4736,14 +3980,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.067.02",
         "XVII",
         "67.2",
-        "1509",
+        ["1509"],
         "Azeites de oliva, em recipientes com capacidade superior a 5 litros",
     ),
     CestCestRow(
         "17.068.00",
         "XVII",
         "68.0",
-        "1510",
+        ["1510"],
         (
             "Outros óleos e respectivas frações, obtidos exclusivamente a partir de azeitonas, "
             "mesmo refinados, mas não quimicamente modificados, e misturas desses óleos ou "
@@ -4756,7 +4000,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.069.00",
         "XVII",
         "69.0",
-        "1512.19.11",
+        ["1512.19.11"],
         (
             "Óleo de girassol em recipientes com capacidade inferior ou igual a 5 litros, exceto "
             "as embalagens individuais de conteúdo inferior ou igual a 15 mililitros"
@@ -4766,7 +4010,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.069.01",
         "XVII",
         "69.1",
-        "1512.29.10",
+        ["1512.29.10"],
         (
             "Óleo de algodão refinado em recipientes com capacidade inferior ou igual a 5 "
             "litros, exceto as embalagens individuais de conteúdo inferior ou igual a 15 "
@@ -4777,7 +4021,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.070.00",
         "XVII",
         "70.0",
-        "1514.1",
+        ["1514.1"],
         (
             "Óleo de canola, em recipientes com capacidade inferior ou igual a 5 litros, exceto "
             "as embalagens individuais de conteúdo inferior ou igual a 15 mililitros"
@@ -4787,7 +4031,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.071.00",
         "XVII",
         "71.0",
-        "1515.19.00",
+        ["1515.19.00"],
         (
             "Óleo de linhaça refinado, em recipientes com capacidade inferior ou igual a 5 "
             "litros, exceto as embalagens individuais de conteúdo inferior ou igual a 15 "
@@ -4798,7 +4042,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.072.00",
         "XVII",
         "72.0",
-        "1515.29.10",
+        ["1515.29.10"],
         (
             "Óleo de milho refinado, em recipientes com capacidade inferior ou igual a 5 litros, "
             "exceto as embalagens individuais de conteúdo inferior ou igual a 15 mililitros"
@@ -4808,7 +4052,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.073.00",
         "XVII",
         "73.0",
-        "1512.29.90",
+        ["1512.29.90"],
         (
             "Outros óleos refinados, em recipientes com capacidade inferior ou igual a 5 litros, "
             "exceto as embalagens individuais de conteúdo inferior ou igual a 15 mililitros"
@@ -4818,7 +4062,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.074.00",
         "XVII",
         "74.0",
-        "1517.90.10",
+        ["1517.90.10"],
         (
             "Misturas de óleos refinados, para consumo humano, em recipientes com capacidade "
             "inferior ou igual a 5 litros, exceto as embalagens individuais de conteúdo inferior "
@@ -4829,49 +4073,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.075.00",
         "XVII",
         "75.0",
-        "1511",
-        "Outros óleos vegetais comestíveis não especificados anteriormente",
-    ),
-    CestCestRow(
-        "17.075.00",
-        "XVII",
-        "75.0",
-        "1513",
-        "Outros óleos vegetais comestíveis não especificados anteriormente",
-    ),
-    CestCestRow(
-        "17.075.00",
-        "XVII",
-        "75.0",
-        "1514",
-        "Outros óleos vegetais comestíveis não especificados anteriormente",
-    ),
-    CestCestRow(
-        "17.075.00",
-        "XVII",
-        "75.0",
-        "1515",
-        "Outros óleos vegetais comestíveis não especificados anteriormente",
-    ),
-    CestCestRow(
-        "17.075.00",
-        "XVII",
-        "75.0",
-        "1516",
-        "Outros óleos vegetais comestíveis não especificados anteriormente",
-    ),
-    CestCestRow(
-        "17.075.00",
-        "XVII",
-        "75.0",
-        "1518",
+        ["1511", "1513", "1514", "1515", "1516", "1518"],
         "Outros óleos vegetais comestíveis não especificados anteriormente",
     ),
     CestCestRow(
         "17.076.00",
         "XVII",
         "76.0",
-        "1601.00.00",
+        ["1601.00.00"],
         (
             "Enchidos (embutidos) e produtos semelhantes, de carne, miudezas ou sangue; exceto "
             "salsicha, linguiça e mortadela"
@@ -4881,16 +4090,16 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.077.00",
         "XVII",
         "77.0",
-        "1601.00.00",
+        ["1601.00.00"],
         "Salsicha e linguiça, exceto as descritas nos CEST 17.077.01",
     ),
-    CestCestRow("17.077.01", "XVII", "77.1", "1601.00.00", "Salsicha em lata"),
-    CestCestRow("17.078.00", "XVII", "78.0", "1601.00.00", "Mortadela"),
+    CestCestRow("17.077.01", "XVII", "77.1", ["1601.00.00"], "Salsicha em lata"),
+    CestCestRow("17.078.00", "XVII", "78.0", ["1601.00.00"], "Mortadela"),
     CestCestRow(
         "17.079.00",
         "XVII",
         "79.0",
-        "1602",
+        ["1602"],
         (
             "Outras preparações e conservas de carne, miudezas ou de sangue, exceto as descritas "
             "nos CEST 17.079.01, 17.079.02, 17.079.03, 17.079.04, 17.079.05, 17.079.06, "
@@ -4901,7 +4110,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.079.01",
         "XVII",
         "79.1",
-        "1602.31.00",
+        ["1602.31.00"],
         (
             "Outras preparações e conservas de carne, de miudezas ou de sangue, de aves da "
             "posição 01.05: de peruas e de perus, exceto as descritas no CEST 17.079.08"
@@ -4911,7 +4120,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.079.02",
         "XVII",
         "79.2",
-        "1602.32.10",
+        ["1602.32.10"],
         (
             "Outras preparações e conservas de carne, de miudezas ou de sangue, de aves da "
             "posição 01.05: de galos e de galinhas, com conteúdo de carne ou de miudezas "
@@ -4923,7 +4132,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.079.03",
         "XVII",
         "79.3",
-        "1602.32.20",
+        ["1602.32.20"],
         (
             "Outras preparações e conservas de carne, de miudezas ou de sangue, de aves da "
             "posição 01.05: de galos e de galinhas, com conteúdo de carne ou de miudezas "
@@ -4934,7 +4143,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.079.04",
         "XVII",
         "79.4",
-        "1602.41.00",
+        ["1602.41.00"],
         (
             "Outras preparações e conservas de carne, de miudezas ou de sangue, da espécie "
             "suína: pernas e respectivos pedaços"
@@ -4944,7 +4153,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.079.05",
         "XVII",
         "79.5",
-        "1602.49.00",
+        ["1602.49.00"],
         (
             "Outras preparações e conservas de carne, de miudezas ou de sangue, da espécie "
             "suína: outras, incluindo as misturas, exceto os descritos no CEST 17.079.07"
@@ -4954,29 +4163,22 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.079.06",
         "XVII",
         "79.6",
-        "1602.50.00",
+        ["1602.50.00"],
         "Outras preparações e conservas de carne, de miudezas ou de sangue, da espécie bovina",
     ),
-    CestCestRow("17.079.07", "XVII", "79.7", "1602.49.00", "Apresuntado"),
+    CestCestRow("17.079.07", "XVII", "79.7", ["1602.49.00"], "Apresuntado"),
     CestCestRow(
         "17.079.08",
         "XVII",
         "79.8",
-        "1602.31",
-        "Carnes de aves inteiras e com peso unitário superior a 3 kg, temperadas",
-    ),
-    CestCestRow(
-        "17.079.08",
-        "XVII",
-        "79.8",
-        "1602.32",
+        ["1602.31", "1602.32"],
         "Carnes de aves inteiras e com peso unitário superior a 3 kg, temperadas",
     ),
     CestCestRow(
         "17.080.00",
         "XVII",
         "80.0",
-        "1604",
+        ["1604"],
         (
             "Preparações e conservas de peixes; caviar e seus sucedâneos preparados a partir de "
             "ovas de peixe; exceto os descritos nos CEST 17.080.01 e 17.081.00"
@@ -4986,86 +4188,34 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.080.01",
         "XVII",
         "80.1",
-        "1604.20.10",
+        ["1604.20.10"],
         "Outras preparações e conservas de atuns",
     ),
-    CestCestRow("17.081.00", "XVII", "81.0", "1604", "Sardinha em conserva"),
+    CestCestRow("17.081.00", "XVII", "81.0", ["1604"], "Sardinha em conserva"),
     CestCestRow(
         "17.082.00",
         "XVII",
         "82.0",
-        "1605",
+        ["1605"],
         "Crustáceos, moluscos e outros invertebrados aquáticos, preparados ou em conservas",
     ),
     CestCestRow(
         "17.083.00",
         "XVII",
         "83.0",
-        "0210.20.00",
+        ["0210.20.00", "0210.99.00", "1502"],
         (
             "Carne de gado bovino, ovino e bufalino e produtos comestíveis resultantes da "
             "matança desse gado submetidos à salga, secagem ou desidratação, exceto os descritos "
             "no CEST 17.083.01"
         ),
     ),
-    CestCestRow(
-        "17.083.00",
-        "XVII",
-        "83.0",
-        "0210.99.00",
-        (
-            "Carne de gado bovino, ovino e bufalino e produtos comestíveis resultantes da "
-            "matança desse gado submetidos à salga, secagem ou desidratação, exceto os descritos "
-            "no CEST 17.083.01"
-        ),
-    ),
-    CestCestRow(
-        "17.083.00",
-        "XVII",
-        "83.0",
-        "1502",
-        (
-            "Carne de gado bovino, ovino e bufalino e produtos comestíveis resultantes da "
-            "matança desse gado submetidos à salga, secagem ou desidratação, exceto os descritos "
-            "no CEST 17.083.01"
-        ),
-    ),
-    CestCestRow("17.083.01", "XVII", "83.1", "0210.20.00", "Charque e jerkedbeef"),
+    CestCestRow("17.083.01", "XVII", "83.1", ["0210.20.00"], "Charque e jerkedbeef"),
     CestCestRow(
         "17.084.00",
         "XVII",
         "84.0",
-        "0201",
-        (
-            "Carne de gado bovino, ovino e bufalino e demais produtos comestíveis resultantes da "
-            "matança desse gado frescos, refrigerados ou congelados"
-        ),
-    ),
-    CestCestRow(
-        "17.084.00",
-        "XVII",
-        "84.0",
-        "0202",
-        (
-            "Carne de gado bovino, ovino e bufalino e demais produtos comestíveis resultantes da "
-            "matança desse gado frescos, refrigerados ou congelados"
-        ),
-    ),
-    CestCestRow(
-        "17.084.00",
-        "XVII",
-        "84.0",
-        "0204",
-        (
-            "Carne de gado bovino, ovino e bufalino e demais produtos comestíveis resultantes da "
-            "matança desse gado frescos, refrigerados ou congelados"
-        ),
-    ),
-    CestCestRow(
-        "17.084.00",
-        "XVII",
-        "84.0",
-        "0206",
+        ["0201", "0202", "0204", "0206"],
         (
             "Carne de gado bovino, ovino e bufalino e demais produtos comestíveis resultantes da "
             "matança desse gado frescos, refrigerados ou congelados"
@@ -5075,34 +4225,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.085.00",
         "XVII",
         "85.0",
-        "0204",
+        ["0204"],
         "Carnes de animais das espécies caprina, frescas, refrigeradas ou congeladas",
     ),
     CestCestRow(
         "17.086.00",
         "XVII",
         "86.0",
-        "0210.99.00",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados ou "
-            "salmourados resultantes do abate de caprinos"
-        ),
-    ),
-    CestCestRow(
-        "17.086.00",
-        "XVII",
-        "86.0",
-        "1502.10.19",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados ou "
-            "salmourados resultantes do abate de caprinos"
-        ),
-    ),
-    CestCestRow(
-        "17.086.00",
-        "XVII",
-        "86.0",
-        "1502.90.00",
+        ["0210.99.00", "1502.10.19", "1502.90.00"],
         (
             "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados ou "
             "salmourados resultantes do abate de caprinos"
@@ -5112,40 +4242,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.087.00",
         "XVII",
         "87.0",
-        "0207",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
-            "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
-            "aves, exceto os descritos no CEST 17.087.02"
-        ),
-    ),
-    CestCestRow(
-        "17.087.00",
-        "XVII",
-        "87.0",
-        "0209",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
-            "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
-            "aves, exceto os descritos no CEST 17.087.02"
-        ),
-    ),
-    CestCestRow(
-        "17.087.00",
-        "XVII",
-        "87.0",
-        "0210.99.00",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
-            "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
-            "aves, exceto os descritos no CEST 17.087.02"
-        ),
-    ),
-    CestCestRow(
-        "17.087.00",
-        "XVII",
-        "87.0",
-        "1501",
+        ["0207", "0209", "0210.99.00", "1501"],
         (
             "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
             "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
@@ -5156,62 +4253,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.087.01",
         "XVII",
         "87.1",
-        "0203",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
-            "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
-            "suínos"
-        ),
-    ),
-    CestCestRow(
-        "17.087.01",
-        "XVII",
-        "87.1",
-        "0206",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
-            "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
-            "suínos"
-        ),
-    ),
-    CestCestRow(
-        "17.087.01",
-        "XVII",
-        "87.1",
-        "0209",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
-            "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
-            "suínos"
-        ),
-    ),
-    CestCestRow(
-        "17.087.01",
-        "XVII",
-        "87.1",
-        "0210.1",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
-            "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
-            "suínos"
-        ),
-    ),
-    CestCestRow(
-        "17.087.01",
-        "XVII",
-        "87.1",
-        "0210.99.00",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
-            "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
-            "suínos"
-        ),
-    ),
-    CestCestRow(
-        "17.087.01",
-        "XVII",
-        "87.1",
-        "1501",
+        ["0203", "0206", "0209", "0210.1", "0210.99.00", "1501"],
         (
             "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
             "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
@@ -5222,21 +4264,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.087.02",
         "XVII",
         "87.2",
-        "0207.1",
-        "Carnes de aves inteiras e com peso unitário superior a 3 kg",
-    ),
-    CestCestRow(
-        "17.087.02",
-        "XVII",
-        "87.2",
-        "0207.2",
+        ["0207.1", "0207.2"],
         "Carnes de aves inteiras e com peso unitário superior a 3 kg",
     ),
     CestCestRow(
         "17.088.00",
         "XVII",
         "88.0",
-        "0710",
+        ["0710"],
         (
             "Produtos hortícolas, cozidos em água ou vapor, congelados, em embalagens de "
             "conteúdo inferior ou igual a 1 kg"
@@ -5246,7 +4281,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.088.01",
         "XVII",
         "88.1",
-        "0710",
+        ["0710"],
         (
             "Produtos hortícolas, cozidos em água ou vapor, congelados, em embalagens de "
             "conteúdo superior a 1 kg"
@@ -5256,7 +4291,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.089.00",
         "XVII",
         "89.0",
-        "0811",
+        ["0811"],
         (
             "Frutas, não cozidas ou cozidas em água ou vapor, congeladas, mesmo adicionadas de "
             "açúcar ou de outros edulcorantes, em embalagens de conteúdo inferior ou igual a 1 kg"
@@ -5266,7 +4301,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.089.01",
         "XVII",
         "89.1",
-        "0811",
+        ["0811"],
         (
             "Frutas, não cozidas ou cozidas em água ou vapor, congeladas, mesmo adicionadas de "
             "açúcar ou de outros edulcorantes, em embalagens de conteúdo superior a 1 kg"
@@ -5276,7 +4311,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.090.00",
         "XVII",
         "90.0",
-        "2001",
+        ["2001"],
         (
             "Produtos hortícolas, frutas e outras partes comestíveis de plantas, preparados ou "
             "conservados em vinagre ou em ácido acético, em embalagens de conteúdo inferior ou "
@@ -5287,7 +4322,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.090.01",
         "XVII",
         "90.1",
-        "2001",
+        ["2001"],
         (
             "Produtos hortícolas, frutas e outras partes comestíveis de plantas, preparados ou "
             "conservados em vinagre ou em ácido acético, em embalagens de conteúdo superior a 1 "
@@ -5298,7 +4333,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.091.00",
         "XVII",
         "91.0",
-        "2004",
+        ["2004"],
         (
             "Outros produtos hortícolas preparados ou conservados, exceto em vinagre ou em ácido "
             "acético, congelados, com exceção dos produtos da posição 20.06, em embalagens de "
@@ -5309,7 +4344,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.091.01",
         "XVII",
         "91.1",
-        "2004",
+        ["2004"],
         (
             "Outros produtos hortícolas preparados ou conservados, exceto em vinagre ou em ácido "
             "acético, congelados, com exceção dos produtos da posição 20.06, em embalagens de "
@@ -5320,7 +4355,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.092.00",
         "XVII",
         "92.0",
-        "2005",
+        ["2005"],
         (
             "Outros produtos hortícolas preparados ou conservados, exceto em vinagre ou em ácido "
             "acético, não congelados, com exceção dos produtos da posição 20.06, excluídos "
@@ -5331,7 +4366,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.092.01",
         "XVII",
         "92.1",
-        "2005",
+        ["2005"],
         (
             "Outros produtos hortícolas preparados ou conservados, exceto em vinagre ou em ácido "
             "acético, não congelados, com exceção dos produtos da posição 20.06, excluídos "
@@ -5342,7 +4377,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.093.00",
         "XVII",
         "93.0",
-        "2006.00.00",
+        ["2006.00.00"],
         (
             "Produtos hortícolas, frutas, cascas de frutas e outras partes de plantas, "
             "conservados com açúcar (passados por calda, glaceados ou cristalizados), em "
@@ -5353,7 +4388,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.093.01",
         "XVII",
         "93.1",
-        "2006.00.00",
+        ["2006.00.00"],
         (
             "Produtos hortícolas, frutas, cascas de frutas e outras partes de plantas, "
             "conservados com açúcar (passados por calda, glaceados ou cristalizados), em "
@@ -5364,7 +4399,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.094.00",
         "XVII",
         "94.0",
-        "2007",
+        ["2007"],
         (
             "Doces, geleias, \u201cmarmelades\u201d, purês e pastas de frutas, obtidos por "
             "cozimento, com ou sem adição de açúcar ou de outros edulcorantes, em embalagens de "
@@ -5376,7 +4411,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.094.01",
         "XVII",
         "94.1",
-        "2007",
+        ["2007"],
         (
             "Doces, geleias, \u201cmarmelades\u201d, purês e pastas de frutas, obtidos por "
             "cozimento, com ou sem adição de açúcar ou de outros edulcorantes, em embalagens de "
@@ -5387,7 +4422,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.095.00",
         "XVII",
         "95.0",
-        "2008",
+        ["2008"],
         (
             "Frutas e outras partes comestíveis de plantas, preparadas ou conservadas de outro "
             "modo, com ou sem adição de açúcar ou de outros edulcorantes ou de álcool, não "
@@ -5400,7 +4435,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.095.01",
         "XVII",
         "95.1",
-        "2008",
+        ["2008"],
         (
             "Frutas e outras partes comestíveis de plantas, preparadas ou conservadas de outro "
             "modo, com ou sem adição de açúcar ou de outros edulcorantes ou de álcool, não "
@@ -5412,7 +4447,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.096.00",
         "XVII",
         "96.0",
-        "0901",
+        ["0901"],
         (
             "Café torrado e moído, em embalagens de conteúdo inferior ou igual a 2 kg, exceto os "
             "classificados nos CEST 17.096.04 e 17.096.05"
@@ -5422,57 +4457,50 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.096.01",
         "XVII",
         "96.1",
-        "0901",
+        ["0901"],
         "Café torrado e moído, em embalagens de conteúdo superior a 2 kg",
     ),
     CestCestRow(
         "17.096.02",
         "XVII",
         "96.2",
-        "0901",
+        ["0901"],
         "Café torrado em grão, em embalagens de conteúdo inferior ou igual a 2 kg",
     ),
     CestCestRow(
         "17.096.03",
         "XVII",
         "96.3",
-        "0901",
+        ["0901"],
         "Café torrado em grão, em embalagens de conteúdo superior a 2 kg",
     ),
     CestCestRow(
         "17.096.04",
         "XVII",
         "96.4",
-        "0901",
+        ["0901"],
         "Café torrado e moído, em cápsulas, exceto os descritos no CEST 17.096.05",
     ),
     CestCestRow(
         "17.096.05",
         "XVII",
         "96.5",
-        "0901",
+        ["0901"],
         "Café descafeinado torrado e moído, em cápsulas",
     ),
-    CestCestRow("17.097.00", "XVII", "97.0", "0902", "Chá, mesmo aromatizado"),
-    CestCestRow("17.097.00", "XVII", "97.0", "1211.90.90", "Chá, mesmo aromatizado"),
-    CestCestRow("17.097.00", "XVII", "97.0", "2106.90.90", "Chá, mesmo aromatizado"),
-    CestCestRow("17.098.00", "XVII", "98.0", "0903.00", "Mate"),
     CestCestRow(
-        "17.099.00",
+        "17.097.00",
         "XVII",
-        "99.0",
-        "1701.1",
-        (
-            "Açúcar refinado, em embalagens de conteúdo inferior ou igual a 2 kg, exceto as "
-            "embalagens contendo envelopes individualizados (sachês) de conteúdo inferior ou "
-            "igual a 10 g"
-        ),
+        "97.0",
+        ["0902", "1211.90.90", "2106.90.90"],
+        "Chá, mesmo aromatizado",
     ),
+    CestCestRow("17.098.00", "XVII", "98.0", ["0903.00"], "Mate"),
     CestCestRow(
         "17.099.00",
         "XVII",
         "99.0",
-        "1701.99.00",
+        ["1701.1", "1701.99.00"],
         (
             "Açúcar refinado, em embalagens de conteúdo inferior ou igual a 2 kg, exceto as "
             "embalagens contendo envelopes individualizados (sachês) de conteúdo inferior ou "
@@ -5483,35 +4511,21 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.099.01",
         "XVII",
         "99.1",
-        "1701.1",
-        "Açúcar refinado, em embalagens de conteúdo superior a 2 kg e inferior ou igual a 5 kg",
-    ),
-    CestCestRow(
-        "17.099.01",
-        "XVII",
-        "99.1",
-        "1701.99.00",
+        ["1701.1", "1701.99.00"],
         "Açúcar refinado, em embalagens de conteúdo superior a 2 kg e inferior ou igual a 5 kg",
     ),
     CestCestRow(
         "17.099.02",
         "XVII",
         "99.2",
-        "1701.1",
-        "Açúcar refinado, em embalagens de conteúdo superior a 5 kg",
-    ),
-    CestCestRow(
-        "17.099.02",
-        "XVII",
-        "99.2",
-        "1701.99.00",
+        ["1701.1", "1701.99.00"],
         "Açúcar refinado, em embalagens de conteúdo superior a 5 kg",
     ),
     CestCestRow(
         "17.100.00",
         "XVII",
         "100.0",
-        "1701.91.00",
+        ["1701.91.00"],
         (
             "Açúcar refinado adicionado de aromatizante ou de corante em embalagens de conteúdo "
             "inferior ou igual a 2 kg, exceto as embalagens contendo envelopes individualizados "
@@ -5522,7 +4536,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.100.01",
         "XVII",
         "100.1",
-        "1701.91.00",
+        ["1701.91.00"],
         (
             "Açúcar refinado adicionado de aromatizante ou de corante em embalagens de conteúdo "
             "superior a 2 kg e inferior ou igual a 5 kg"
@@ -5532,7 +4546,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.100.02",
         "XVII",
         "100.2",
-        "1701.91.00",
+        ["1701.91.00"],
         (
             "Açúcar refinado adicionado de aromatizante ou de corante em embalagens de conteúdo "
             "superior a 5 kg"
@@ -5542,18 +4556,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.101.00",
         "XVII",
         "101.0",
-        "1701.1",
-        (
-            "Açúcar cristal, em embalagens de conteúdo inferior ou igual a 2 kg, exceto as "
-            "embalagens contendo envelopes individualizados (sachês) de conteúdo inferior ou "
-            "igual a 10 g"
-        ),
-    ),
-    CestCestRow(
-        "17.101.00",
-        "XVII",
-        "101.0",
-        "1701.99.00",
+        ["1701.1", "1701.99.00"],
         (
             "Açúcar cristal, em embalagens de conteúdo inferior ou igual a 2 kg, exceto as "
             "embalagens contendo envelopes individualizados (sachês) de conteúdo inferior ou "
@@ -5564,35 +4567,21 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.101.01",
         "XVII",
         "101.1",
-        "1701.1",
-        "Açúcar cristal, em embalagens de conteúdo superior a 2 kg e inferior ou igual a 5 kg",
-    ),
-    CestCestRow(
-        "17.101.01",
-        "XVII",
-        "101.1",
-        "1701.99.00",
+        ["1701.1", "1701.99.00"],
         "Açúcar cristal, em embalagens de conteúdo superior a 2 kg e inferior ou igual a 5 kg",
     ),
     CestCestRow(
         "17.101.02",
         "XVII",
         "101.2",
-        "1701.1",
-        "Açúcar cristal, em embalagens de conteúdo superior a 5 kg",
-    ),
-    CestCestRow(
-        "17.101.02",
-        "XVII",
-        "101.2",
-        "1701.99.00",
+        ["1701.1", "1701.99.00"],
         "Açúcar cristal, em embalagens de conteúdo superior a 5 kg",
     ),
     CestCestRow(
         "17.102.00",
         "XVII",
         "102.0",
-        "1701.91.00",
+        ["1701.91.00"],
         (
             "Açúcar cristal adicionado de aromatizante ou de corante, em embalagens de conteúdo "
             "inferior ou igual a 2 kg, exceto as embalagens contendo envelopes individualizados "
@@ -5603,7 +4592,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.102.01",
         "XVII",
         "102.1",
-        "1701.91.00",
+        ["1701.91.00"],
         (
             "Açúcar cristal adicionado de aromatizante ou de corante, em embalagens de conteúdo "
             "superior a 2 kg e inferior ou igual a 5 kg"
@@ -5613,7 +4602,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.102.02",
         "XVII",
         "102.2",
-        "1701.91",
+        ["1701.91"],
         (
             "Açúcar cristal adicionado de aromatizante ou de corante, em embalagens de conteúdo "
             "superior a 5 kg"
@@ -5623,18 +4612,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.103.00",
         "XVII",
         "103.0",
-        "1701.1",
-        (
-            "Outros tipos de açúcar, em embalagens de conteúdo inferior ou igual a 2 kg, exceto "
-            "as embalagens contendo envelopes individualizados (sachês) de conteúdo inferior ou "
-            "igual a 10 g"
-        ),
-    ),
-    CestCestRow(
-        "17.103.00",
-        "XVII",
-        "103.0",
-        "1701.99.00",
+        ["1701.1", "1701.99.00"],
         (
             "Outros tipos de açúcar, em embalagens de conteúdo inferior ou igual a 2 kg, exceto "
             "as embalagens contendo envelopes individualizados (sachês) de conteúdo inferior ou "
@@ -5645,17 +4623,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.103.01",
         "XVII",
         "103.1",
-        "1701.1",
-        (
-            "Outros tipos de açúcar, em embalagens de conteúdo superior a 2 kg e inferior ou "
-            "igual a 5 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.103.01",
-        "XVII",
-        "103.1",
-        "1701.99.00",
+        ["1701.1", "1701.99.00"],
         (
             "Outros tipos de açúcar, em embalagens de conteúdo superior a 2 kg e inferior ou "
             "igual a 5 kg"
@@ -5665,21 +4633,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.103.02",
         "XVII",
         "103.2",
-        "1701.1",
-        "Outros tipos de açúcar, em embalagens de conteúdo superior a 5 kg",
-    ),
-    CestCestRow(
-        "17.103.02",
-        "XVII",
-        "103.2",
-        "1701.99.00",
+        ["1701.1", "1701.99.00"],
         "Outros tipos de açúcar, em embalagens de conteúdo superior a 5 kg",
     ),
     CestCestRow(
         "17.104.00",
         "XVII",
         "104.0",
-        "1701.91.00",
+        ["1701.91.00"],
         (
             "Outros tipos de açúcar adicionado de aromatizante ou de corante, em embalagens de "
             "conteúdo inferior ou igual a 2 kg, exceto as embalagens contendo envelopes "
@@ -5690,7 +4651,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.104.01",
         "XVII",
         "104.1",
-        "1701.91.00",
+        ["1701.91.00"],
         (
             "Outros tipos de açúcar adicionado de aromatizante ou de corante, em embalagens de "
             "conteúdo superior a 2 kg e inferior ou igual a 5 kg"
@@ -5700,7 +4661,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.104.02",
         "XVII",
         "104.2",
-        "1701.91.00",
+        ["1701.91.00"],
         (
             "Outros tipos de açúcar adicionado de aromatizante ou de corante, em embalagens de "
             "conteúdo superior a 5 kg"
@@ -5710,7 +4671,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.105.00",
         "XVII",
         "105.0",
-        "1702",
+        ["1702"],
         (
             "Outros açúcares em embalagens de conteúdo inferior ou igual a 2 kg, exceto as "
             "embalagens contendo envelopes individualizados (sachês) de conteúdo inferior ou "
@@ -5721,22 +4682,22 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.105.01",
         "XVII",
         "105.1",
-        "1702",
+        ["1702"],
         "Outros açúcares, em embalagens de conteúdo superior a 2 kg e inferior ou igual a 5 kg",
     ),
     CestCestRow(
         "17.105.02",
         "XVII",
         "105.2",
-        "1702",
+        ["1702"],
         "Outros açúcares, em embalagens de conteúdo superior a 5 kg",
     ),
-    CestCestRow("17.106.00", "XVII", "106.0", "2008.19.00", "Milho para pipoca (micro-ondas)"),
+    CestCestRow("17.106.00", "XVII", "106.0", ["2008.19.00"], "Milho para pipoca (micro-ondas)"),
     CestCestRow(
         "17.107.00",
         "XVII",
         "107.0",
-        "2101.1",
+        ["2101.1"],
         (
             "Extratos, essências e concentrados de café e preparações à base destes extratos, "
             "essências ou concentrados ou à base de café, em embalagens de conteúdo inferior ou "
@@ -5747,7 +4708,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.107.01",
         "XVII",
         "107.1",
-        "2101.1",
+        ["2101.1"],
         (
             "Extratos, essências e concentrados de café e preparações à base destes extratos, "
             "essências ou concentrados ou à base de café, em cápsulas"
@@ -5757,7 +4718,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.108.00",
         "XVII",
         "108.0",
-        "2101.20",
+        ["2101.20"],
         (
             "Extratos, essências e concentrados de chá ou de mate e preparações à base destes "
             "extratos, essências ou concentrados ou à base de chá ou de mate, em embalagens de "
@@ -5769,7 +4730,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.108.01",
         "XVII",
         "108.1",
-        "2101.20",
+        ["2101.20"],
         (
             "Extratos, essências e concentrados de chá ou de mate e preparações à base destes "
             "extratos, essências ou concentrados ou à base de chá ou de mate, em cápsulas"
@@ -5779,37 +4740,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.109.00",
         "XVII",
         "109.0",
-        "1806.90.00",
-        (
-            "Preparações em pó para cappuccino e similares, em embalagens de conteúdo inferior "
-            "ou igual a 500 g"
-        ),
-    ),
-    CestCestRow(
-        "17.109.00",
-        "XVII",
-        "109.0",
-        "1901.90.90",
-        (
-            "Preparações em pó para cappuccino e similares, em embalagens de conteúdo inferior "
-            "ou igual a 500 g"
-        ),
-    ),
-    CestCestRow(
-        "17.109.00",
-        "XVII",
-        "109.0",
-        "2101.11.90",
-        (
-            "Preparações em pó para cappuccino e similares, em embalagens de conteúdo inferior "
-            "ou igual a 500 g"
-        ),
-    ),
-    CestCestRow(
-        "17.109.00",
-        "XVII",
-        "109.0",
-        "2101.12.00",
+        ["1806.90.00", "1901.90.90", "2101.11.90", "2101.12.00"],
         (
             "Preparações em pó para cappuccino e similares, em embalagens de conteúdo inferior "
             "ou igual a 500 g"
@@ -5819,14 +4750,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.110.00",
         "XVII",
         "110.0",
-        "2202.10.00",
+        ["2202.10.00"],
         "Refrescos e outras bebidas prontas para beber, à base de chá e mate",
     ),
     CestCestRow(
         "17.111.00",
         "XVII",
         "111.0",
-        "2202.10.00",
+        ["2202.10.00"],
         (
             "Refrescos e outras bebidas não alcoólicas, exceto os refrigerantes e as demais "
             "bebidas nos CEST 03.007.00 e 17.110.00"
@@ -5836,26 +4767,25 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.112.00",
         "XVII",
         "112.0",
-        "2202.99.00",
+        ["2202.99.00"],
         (
             "Néctares de frutas e outras bebidas não alcoólicas prontas para beber, exceto "
             "bebidas hidroeletrolíticas e energéticos"
         ),
     ),
-    CestCestRow("17.113.00", "XVII", "113.0", "2101.20", "Bebidas prontas à base de mate ou chá"),
     CestCestRow(
         "17.113.00",
         "XVII",
         "113.0",
-        "2202.99.00",
+        ["2101.20", "2202.99.00"],
         "Bebidas prontas à base de mate ou chá",
     ),
-    CestCestRow("17.114.00", "XVII", "114.0", "2202.99.00", "Bebidas prontas à base de café"),
+    CestCestRow("17.114.00", "XVII", "114.0", ["2202.99.00"], "Bebidas prontas à base de café"),
     CestCestRow(
         "17.115.00",
         "XVII",
         "115.0",
-        "2202.99.00",
+        ["2202.99.00"],
         (
             "Bebidas alimentares prontas à base de soja, leite ou cacau, inclusive os produtos "
             "denominados bebidas lácteas"
@@ -5865,19 +4795,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.116.00",
         "XVII",
         "116.0",
-        "008.13",
-        (
-            "Sementes de anis (erva-doce), badiana (anis-estrelado), funcho, coentro, cominho ou "
-            "alcaravia; bagas de zimbro; fruta seca, misturas de fruta seca ou de fruta de casa "
-            "rija; quando acondicionadas em saquinhos, especialmente, para a preparação de "
-            "infusões ou de tisanas (\u201cchás\u201d)"
-        ),
-    ),
-    CestCestRow(
-        "17.116.00",
-        "XVII",
-        "116.0",
-        "009.09",
+        ["008.13", "009.09"],
         (
             "Sementes de anis (erva-doce), badiana (anis-estrelado), funcho, coentro, cominho ou "
             "alcaravia; bagas de zimbro; fruta seca, misturas de fruta seca ou de fruta de casa "
@@ -5889,19 +4807,19 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.117.00",
         "XVII",
         "117.0",
-        "1806.20.00",
+        ["1806.20.00"],
         (
             "Outras preparações em blocos ou em barras, com peso superior a 2kg, ou no estado "
             "líquido, em pasta, em pó, grânulos ou formas semelhantes, em recipientes ou "
             "embalagens imediatas de conteúdo superior a 2kg"
         ),
     ),
-    CestCestRow("19.001.00", "XVIII", "1.0", "3213.10.00", "Tinta guache"),
+    CestCestRow("19.001.00", "XVIII", "1.0", ["3213.10.00"], "Tinta guache"),
     CestCestRow(
         "19.002.00",
         "XVIII",
         "2.0",
-        "3916.20.00",
+        ["3916.20.00"],
         (
             "Espiral - perfil para encadernação, de plástico e outros materiais classificados "
             "nas posições 3901 a 3914"
@@ -5911,17 +4829,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "19.003.00",
         "XVIII",
         "3.0",
-        "3916.10.00",
-        (
-            "Outros espirais - perfil para encadernação, de plástico e outros materiais "
-            "classificados nas posições 3901 a 3914"
-        ),
-    ),
-    CestCestRow(
-        "19.003.00",
-        "XVIII",
-        "3.0",
-        "3916.90",
+        ["3916.10.00", "3916.90"],
         (
             "Outros espirais - perfil para encadernação, de plástico e outros materiais "
             "classificados nas posições 3901 a 3914"
@@ -5931,7 +4839,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "19.004.00",
         "XVIII",
         "4.0",
-        "3926.10.00",
+        ["3926.10.00"],
         (
             "Artigos de escritório e artigos escolares de plástico e outros materiais "
             "classificados nas posições 3901 a 3914, exceto estojos"
@@ -5941,72 +4849,31 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "19.005.00",
         "XVIII",
         "5.0",
-        "4202.1",
+        ["4202.1", "4202.9"],
         "Maletas e pastas para documentos e de estudante, e artefatos semelhantes",
     ),
     CestCestRow(
-        "19.005.00",
+        "19.005.01",
         "XVIII",
-        "5.0",
-        "4202.9",
-        "Maletas e pastas para documentos e de estudante, e artefatos semelhantes",
+        "5.1",
+        ["4202.1", "4202.9"],
+        "Baús, malas e maletas para viagem",
     ),
-    CestCestRow("19.005.01", "XVIII", "5.1", "4202.1", "Baús, malas e maletas para viagem"),
-    CestCestRow("19.005.01", "XVIII", "5.1", "4202.9", "Baús, malas e maletas para viagem"),
-    CestCestRow("19.006.00", "XVIII", "6.0", "3926.90.90", "Prancheta de plástico"),
-    CestCestRow("19.007.00", "XVIII", "7.0", "4802.20.90", "Bobina para fax"),
-    CestCestRow("19.007.00", "XVIII", "7.0", "4811.90.90", "Bobina para fax"),
-    CestCestRow("19.008.00", "XVIII", "8.0", "4802.54.9", "Papel seda"),
+    CestCestRow("19.006.00", "XVIII", "6.0", ["3926.90.90"], "Prancheta de plástico"),
+    CestCestRow("19.007.00", "XVIII", "7.0", ["4802.20.90", "4811.90.90"], "Bobina para fax"),
+    CestCestRow("19.008.00", "XVIII", "8.0", ["4802.54.9"], "Papel seda"),
     CestCestRow(
         "19.009.00",
         "XVIII",
         "9.0",
-        "4802.54.99",
-        "Bobina para máquina de calcular, PDV ou equipamentos similares",
-    ),
-    CestCestRow(
-        "19.009.00",
-        "XVIII",
-        "9.0",
-        "4802.57.99",
-        "Bobina para máquina de calcular, PDV ou equipamentos similares",
-    ),
-    CestCestRow(
-        "19.009.00",
-        "XVIII",
-        "9.0",
-        "4816.20.00",
+        ["4802.54.99", "4802.57.99", "4816.20.00"],
         "Bobina para máquina de calcular, PDV ou equipamentos similares",
     ),
     CestCestRow(
         "19.010.00",
         "XVIII",
         "10.0",
-        "4802.56.9",
-        (
-            "Cartolina escolar e papel cartão, brancos e coloridos, cortados em folhas em que um "
-            "lado seja inferior ou igual a 500 mm e o outro inferior ou igual a 700 mm, quando "
-            "não dobradas, e peso igual ou superior a 120g/m²; recados autoadesivos (LP note); "
-            "papéis de presente; todos cortados em tamanho pronto para uso escolar e doméstico"
-        ),
-    ),
-    CestCestRow(
-        "19.010.00",
-        "XVIII",
-        "10.0",
-        "4802.57.9",
-        (
-            "Cartolina escolar e papel cartão, brancos e coloridos, cortados em folhas em que um "
-            "lado seja inferior ou igual a 500 mm e o outro inferior ou igual a 700 mm, quando "
-            "não dobradas, e peso igual ou superior a 120g/m²; recados autoadesivos (LP note); "
-            "papéis de presente; todos cortados em tamanho pronto para uso escolar e doméstico"
-        ),
-    ),
-    CestCestRow(
-        "19.010.00",
-        "XVIII",
-        "10.0",
-        "4802.58.9",
+        ["4802.56.9", "4802.57.9", "4802.58.9"],
         (
             "Cartolina escolar e papel cartão, brancos e coloridos, cortados em folhas em que um "
             "lado seja inferior ou igual a 500 mm e o outro inferior ou igual a 700 mm, quando "
@@ -6018,7 +4885,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "19.011.00",
         "XVIII",
         "11.0",
-        "3703.10.10",
+        ["3703.10.10", "3703.10.29", "3703.20.00", "3703.90.10", "3704.00.00", "4802.20.00"],
         (
             "Papel fotográfico, exceto: (i) os papéis fotográficos emulsionados com haleto de "
             "prata tipo brilhante, matte ou lustre, em rolo e, com largura igual ou superior a "
@@ -6030,110 +4897,17 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
             "combinação das camadas cyan, magenta e amarela"
         ),
     ),
-    CestCestRow(
-        "19.011.00",
-        "XVIII",
-        "11.0",
-        "3703.10.29",
-        (
-            "Papel fotográfico, exceto: (i) os papéis fotográficos emulsionados com haleto de "
-            "prata tipo brilhante, matte ou lustre, em rolo e, com largura igual ou superior a "
-            "102 mm e comprimento inferior ou igual a 350 m, (ii) os papéis fotográficos "
-            "emulsionados com haleto de prata tipo brilhante ou fosco, em folha e com largura "
-            "igual ou superior a 152 mm e comprimento inferior ou igual a 307 mm, (iii) papel de "
-            "qualidade fotográfica com tecnologia \u201cThermo-autochrome\u201d, que submetido a "
-            "um processo de aquecimento seja capaz de formar imagens por reação química e "
-            "combinação das camadas cyan, magenta e amarela"
-        ),
-    ),
-    CestCestRow(
-        "19.011.00",
-        "XVIII",
-        "11.0",
-        "3703.20.00",
-        (
-            "Papel fotográfico, exceto: (i) os papéis fotográficos emulsionados com haleto de "
-            "prata tipo brilhante, matte ou lustre, em rolo e, com largura igual ou superior a "
-            "102 mm e comprimento inferior ou igual a 350 m, (ii) os papéis fotográficos "
-            "emulsionados com haleto de prata tipo brilhante ou fosco, em folha e com largura "
-            "igual ou superior a 152 mm e comprimento inferior ou igual a 307 mm, (iii) papel de "
-            "qualidade fotográfica com tecnologia \u201cThermo-autochrome\u201d, que submetido a "
-            "um processo de aquecimento seja capaz de formar imagens por reação química e "
-            "combinação das camadas cyan, magenta e amarela"
-        ),
-    ),
-    CestCestRow(
-        "19.011.00",
-        "XVIII",
-        "11.0",
-        "3703.90.10",
-        (
-            "Papel fotográfico, exceto: (i) os papéis fotográficos emulsionados com haleto de "
-            "prata tipo brilhante, matte ou lustre, em rolo e, com largura igual ou superior a "
-            "102 mm e comprimento inferior ou igual a 350 m, (ii) os papéis fotográficos "
-            "emulsionados com haleto de prata tipo brilhante ou fosco, em folha e com largura "
-            "igual ou superior a 152 mm e comprimento inferior ou igual a 307 mm, (iii) papel de "
-            "qualidade fotográfica com tecnologia \u201cThermo-autochrome\u201d, que submetido a "
-            "um processo de aquecimento seja capaz de formar imagens por reação química e "
-            "combinação das camadas cyan, magenta e amarela"
-        ),
-    ),
-    CestCestRow(
-        "19.011.00",
-        "XVIII",
-        "11.0",
-        "3704.00.00",
-        (
-            "Papel fotográfico, exceto: (i) os papéis fotográficos emulsionados com haleto de "
-            "prata tipo brilhante, matte ou lustre, em rolo e, com largura igual ou superior a "
-            "102 mm e comprimento inferior ou igual a 350 m, (ii) os papéis fotográficos "
-            "emulsionados com haleto de prata tipo brilhante ou fosco, em folha e com largura "
-            "igual ou superior a 152 mm e comprimento inferior ou igual a 307 mm, (iii) papel de "
-            "qualidade fotográfica com tecnologia \u201cThermo-autochrome\u201d, que submetido a "
-            "um processo de aquecimento seja capaz de formar imagens por reação química e "
-            "combinação das camadas cyan, magenta e amarela"
-        ),
-    ),
-    CestCestRow(
-        "19.011.00",
-        "XVIII",
-        "11.0",
-        "4802.20.00",
-        (
-            "Papel fotográfico, exceto: (i) os papéis fotográficos emulsionados com haleto de "
-            "prata tipo brilhante, matte ou lustre, em rolo e, com largura igual ou superior a "
-            "102 mm e comprimento inferior ou igual a 350 m, (ii) os papéis fotográficos "
-            "emulsionados com haleto de prata tipo brilhante ou fosco, em folha e com largura "
-            "igual ou superior a 152 mm e comprimento inferior ou igual a 307 mm, (iii) papel de "
-            "qualidade fotográfica com tecnologia \u201cThermo-autochrome\u201d, que submetido a "
-            "um processo de aquecimento seja capaz de formar imagens por reação química e "
-            "combinação das camadas cyan, magenta e amarela"
-        ),
-    ),
-    CestCestRow("19.012.00", "XVIII", "12.0", "4810.13.90", "Papel almaço"),
-    CestCestRow("19.013.00", "XVIII", "13.0", "4816.90.10", "Papel hectográfico"),
-    CestCestRow("19.014.00", "XVIII", "14.0", "3920.20.19", "Papel celofane e tipo celofane"),
-    CestCestRow("19.015.00", "XVIII", "15.0", "4806.20.00", "Papel impermeável"),
-    CestCestRow("19.016.00", "XVIII", "16.0", "4808.10.00", "Papel crepon"),
-    CestCestRow("19.017.00", "XVIII", "17.0", "4810.22.90", "Papel fantasia"),
+    CestCestRow("19.012.00", "XVIII", "12.0", ["4810.13.90"], "Papel almaço"),
+    CestCestRow("19.013.00", "XVIII", "13.0", ["4816.90.10"], "Papel hectográfico"),
+    CestCestRow("19.014.00", "XVIII", "14.0", ["3920.20.19"], "Papel celofane e tipo celofane"),
+    CestCestRow("19.015.00", "XVIII", "15.0", ["4806.20.00"], "Papel impermeável"),
+    CestCestRow("19.016.00", "XVIII", "16.0", ["4808.10.00"], "Papel crepon"),
+    CestCestRow("19.017.00", "XVIII", "17.0", ["4810.22.90"], "Papel fantasia"),
     CestCestRow(
         "19.018.00",
         "XVIII",
         "18.0",
-        "4809",
-        (
-            "Papel-carbono, papel autocopiativo (exceto os vendidos em rolos de diâmetro igual "
-            "ou superior a 60 cm e os vendidos em folhas de formato igual ou superior a 60 cm de "
-            "altura e igual ou superior a 90 cm de largura) e outros papéis para cópia ou "
-            "duplicação (incluídos os papéis para estênceis ou para chapas ofsete), estênceis "
-            "completos e chapas ofsete, de papel, em folhas, mesmo acondicionados em caixas"
-        ),
-    ),
-    CestCestRow(
-        "19.018.00",
-        "XVIII",
-        "18.0",
-        "4816",
+        ["4809", "4816"],
         (
             "Papel-carbono, papel autocopiativo (exceto os vendidos em rolos de diâmetro igual "
             "ou superior a 60 cm e os vendidos em folhas de formato igual ou superior a 60 cm de "
@@ -6146,7 +4920,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "19.019.00",
         "XVIII",
         "19.0",
-        "4817",
+        ["4817"],
         (
             "Envelopes, aerogramas, bilhetes-postais não ilustrados e cartões para "
             "correspondência, de papel ou cartão, caixas, sacos e semelhantes, de papel ou "
@@ -6157,18 +4931,18 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "19.020.00",
         "XVIII",
         "20.0",
-        "4820.10.00",
+        ["4820.10.00"],
         (
             "Livros de registro e de contabilidade, blocos de notas, de encomendas, de recibos, "
             "de apontamentos, de papel para cartas, agendas e artigos semelhantes"
         ),
     ),
-    CestCestRow("19.021.00", "XVIII", "21.0", "4820.20.00", "Cadernos"),
+    CestCestRow("19.021.00", "XVIII", "21.0", ["4820.20.00"], "Cadernos"),
     CestCestRow(
         "19.022.00",
         "XVIII",
         "22.0",
-        "4820.30.00",
+        ["4820.30.00"],
         (
             "Classificadores, capas para encadernação (exceto as capas para livros) e capas de "
             "processos"
@@ -6178,7 +4952,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "19.023.00",
         "XVIII",
         "23.0",
-        "4820.40.00",
+        ["4820.40.00"],
         (
             "Formulários em blocos tipo \u201cmanifold\u201d, mesmo com folhas intercaladas de "
             "papel-carbono"
@@ -6188,14 +4962,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "19.024.00",
         "XVIII",
         "24.0",
-        "4820.50.00",
+        ["4820.50.00"],
         "Álbuns para amostras ou para coleções",
     ),
     CestCestRow(
         "19.025.00",
         "XVIII",
         "25.0",
-        "4820.90.00",
+        ["4820.90.00"],
         (
             "Pastas para documentos, outros artigos escolares, de escritório ou de papelaria, de "
             "papel ou cartão e capas para livros, de papel ou cartão"
@@ -6205,61 +4979,61 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "19.026.00",
         "XVIII",
         "26.0",
-        "4909.00.00",
+        ["4909.00.00"],
         (
             "Cartões postais impressos ou ilustrados, cartões impressos com votos ou mensagens "
             "pessoais, mesmo ilustrados, com ou sem envelopes, guarnições ou aplicações "
             "(conhecidos como cartões de expressão social - de época/sentimento)"
         ),
     ),
-    CestCestRow("19.027.00", "XVIII", "27.0", "9608.10.00", "Canetas esferográficas"),
+    CestCestRow("19.027.00", "XVIII", "27.0", ["9608.10.00"], "Canetas esferográficas"),
     CestCestRow(
         "19.028.00",
         "XVIII",
         "28.0",
-        "9608.20.00",
+        ["9608.20.00"],
         "Canetas e marcadores, com ponta de feltro ou com outras pontas porosas",
     ),
-    CestCestRow("19.029.00", "XVIII", "29.0", "9608.30.00", "Canetas tinteiro"),
-    CestCestRow("19.030.00", "XVIII", "30.0", "9608", "Outras canetas; sortidos de canetas"),
+    CestCestRow("19.029.00", "XVIII", "29.0", ["9608.30.00"], "Canetas tinteiro"),
+    CestCestRow("19.030.00", "XVIII", "30.0", ["9608"], "Outras canetas; sortidos de canetas"),
     CestCestRow(
         "19.031.00",
         "XVIII",
         "31.0",
-        "4802.56",
+        ["4802.56"],
         "Papel cortado \u201ccutsize\u201d (tipo A3, A4, ofício I e II, carta e outros)",
     ),
-    CestCestRow("19.032.00", "XVIII", "32.0", "5210.59.90", "Papel camurça"),
-    CestCestRow("19.033.00", "XVIII", "33.0", "7607.11.90", "Papel laminado e papel espelho"),
+    CestCestRow("19.032.00", "XVIII", "32.0", ["5210.59.90"], "Papel camurça"),
+    CestCestRow("19.033.00", "XVIII", "33.0", ["7607.11.90"], "Papel laminado e papel espelho"),
     CestCestRow(
         "20.001.00",
         "XIX",
         "1.0",
-        "1211.90.90",
+        ["1211.90.90"],
         "Henna (embalagens de conteúdo inferior ou igual a 200 g)",
     ),
     CestCestRow(
         "20.001.01",
         "XIX",
         "1.1",
-        "1211.90.90",
+        ["1211.90.90"],
         "Henna (embalagens de conteúdo superior a 200 g)",
     ),
-    CestCestRow("20.002.00", "XIX", "2.0", "2712.10.00", "Vaselina"),
-    CestCestRow("20.003.00", "XIX", "3.0", "2814.20.00", "Amoníaco em solução aquosa (amônia)"),
+    CestCestRow("20.002.00", "XIX", "2.0", ["2712.10.00"], "Vaselina"),
+    CestCestRow("20.003.00", "XIX", "3.0", ["2814.20.00"], "Amoníaco em solução aquosa (amônia)"),
     CestCestRow(
         "20.004.00",
         "XIX",
         "4.0",
-        "2847.00.00",
+        ["2847.00.00"],
         "Peróxido de hidrogênio, em embalagens de conteúdo inferior ou igual a 500 ml",
     ),
-    CestCestRow("20.005.00", "XIX", "5.0", "3006.70.00", "Lubrificação íntima"),
+    CestCestRow("20.005.00", "XIX", "5.0", ["3006.70.00"], "Lubrificação íntima"),
     CestCestRow(
         "20.006.00",
         "XIX",
         "6.0",
-        "3301",
+        ["3301"],
         (
             "Óleos essenciais (desterpenados ou não), incluídos os chamados "
             "\u201cconcretos\u201d ou \u201cabsolutos\u201d; resinoides; oleorresinas de "
@@ -6270,97 +5044,97 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
             "de óleos essenciais, em embalagens de conteúdo inferior ou igual a 500 ml"
         ),
     ),
-    CestCestRow("20.007.00", "XIX", "7.0", "3303.00.10", "Perfumes (extratos)"),
-    CestCestRow("20.008.00", "XIX", "8.0", "3303.00.20", "Águas-de-colônia"),
-    CestCestRow("20.009.00", "XIX", "9.0", "3304.10.00", "Produtos de maquilagem para os lábios"),
+    CestCestRow("20.007.00", "XIX", "7.0", ["3303.00.10"], "Perfumes (extratos)"),
+    CestCestRow("20.008.00", "XIX", "8.0", ["3303.00.20"], "Águas-de-colônia"),
+    CestCestRow("20.009.00", "XIX", "9.0", ["3304.10.00"], "Produtos de maquilagem para os lábios"),
     CestCestRow(
         "20.010.00",
         "XIX",
         "10.0",
-        "3304.20.10",
+        ["3304.20.10"],
         "Sombra, delineador, lápis para sobrancelhas e rímel",
     ),
     CestCestRow(
         "20.011.00",
         "XIX",
         "11.0",
-        "3304.20.90",
+        ["3304.20.90"],
         "Outros produtos de maquilagem para os olhos",
     ),
     CestCestRow(
         "20.012.00",
         "XIX",
         "12.0",
-        "3304.30.00",
+        ["3304.30.00"],
         (
             "Preparações para manicuros e pedicuros, incluindo removedores de esmalte à base de "
             "acetona"
         ),
     ),
-    CestCestRow("20.013.00", "XIX", "13.0", "3304.91.00", "Pós, incluídos os compactos"),
+    CestCestRow("20.013.00", "XIX", "13.0", ["3304.91.00"], "Pós, incluídos os compactos"),
     CestCestRow(
         "20.014.00",
         "XIX",
         "14.0",
-        "3304.99.10",
+        ["3304.99.10"],
         "Cremes de beleza, cremes nutritivos e loções tônicas",
     ),
     CestCestRow(
         "20.015.00",
         "XIX",
         "15.0",
-        "3304.99.90",
+        ["3304.99.90"],
         (
             "Outros produtos de beleza ou de maquilagem preparados e preparações para "
             "conservação ou cuidados da pele, exceto as preparações solares e antissolares"
         ),
     ),
-    CestCestRow("20.016.00", "XIX", "16.0", "3304.99.90", "Preparações solares e antissolares"),
-    CestCestRow("20.017.00", "XIX", "17.0", "3305.10.00", "Xampus para o cabelo"),
+    CestCestRow("20.016.00", "XIX", "16.0", ["3304.99.90"], "Preparações solares e antissolares"),
+    CestCestRow("20.017.00", "XIX", "17.0", ["3305.10.00"], "Xampus para o cabelo"),
     CestCestRow(
         "20.018.00",
         "XIX",
         "18.0",
-        "3305.20.00",
+        ["3305.20.00"],
         "Preparações para ondulação ou alisamento, permanentes, dos cabelos",
     ),
-    CestCestRow("20.019.00", "XIX", "19.0", "3305.30.00", "Laquês para o cabelo"),
+    CestCestRow("20.019.00", "XIX", "19.0", ["3305.30.00"], "Laquês para o cabelo"),
     CestCestRow(
         "20.020.00",
         "XIX",
         "20.0",
-        "3305.90.00",
+        ["3305.90.00"],
         "Outras preparações capilares, incluindo máscaras e finalizadores",
     ),
-    CestCestRow("20.021.00", "XIX", "21.0", "3305.90.00", "Condicionadores"),
-    CestCestRow("20.022.00", "XIX", "22.0", "3305.90.00", "Tintura para o cabelo"),
-    CestCestRow("20.023.00", "XIX", "23.0", "3306.10.00", "Dentifrícios"),
+    CestCestRow("20.021.00", "XIX", "21.0", ["3305.90.00"], "Condicionadores"),
+    CestCestRow("20.022.00", "XIX", "22.0", ["3305.90.00"], "Tintura para o cabelo"),
+    CestCestRow("20.023.00", "XIX", "23.0", ["3306.10.00"], "Dentifrícios"),
     CestCestRow(
         "20.024.00",
         "XIX",
         "24.0",
-        "3306.20.00",
+        ["3306.20.00"],
         "Fios utilizados para limpar os espaços interdentais (fios dentais)",
     ),
     CestCestRow(
         "20.025.00",
         "XIX",
         "25.0",
-        "3306.90.00",
+        ["3306.90.00"],
         "Outras preparações para higiene bucal ou dentária",
     ),
     CestCestRow(
         "20.026.00",
         "XIX",
         "26.0",
-        "3307.10.00",
+        ["3307.10.00"],
         "Preparações para barbear (antes, durante ou após)",
     ),
     CestCestRow(
         "20.027.00",
         "XIX",
         "27.0",
-        "3307.20.10",
+        ["3307.20.10"],
         (
             "Desodorantes (desodorizantes) corporais líquidos, exceto os classificados no CEST "
             "20.027.01"
@@ -6370,173 +5144,170 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "20.027.01",
         "XIX",
         "27.1",
-        "3307.20.10",
+        ["3307.20.10"],
         "Loções e óleos desodorantes hidratantes líquidos",
     ),
-    CestCestRow("20.028.00", "XIX", "28.0", "3307.20.10", "Antiperspirantes líquidos"),
+    CestCestRow("20.028.00", "XIX", "28.0", ["3307.20.10"], "Antiperspirantes líquidos"),
     CestCestRow(
         "20.029.00",
         "XIX",
         "29.0",
-        "3307.20.90",
+        ["3307.20.90"],
         "Outros desodorantes (desodorizantes) corporais, exceto os classificados no CEST 20.029.01",
     ),
     CestCestRow(
         "20.029.01",
         "XIX",
         "29.1",
-        "3307.20.90",
+        ["3307.20.90"],
         "Outras loções e óleos desodorantes hidratantes",
     ),
-    CestCestRow("20.030.00", "XIX", "30.0", "3307.20.90", "Outros antiperspirantes"),
+    CestCestRow("20.030.00", "XIX", "30.0", ["3307.20.90"], "Outros antiperspirantes"),
     CestCestRow(
         "20.031.00",
         "XIX",
         "31.0",
-        "3307.30.00",
+        ["3307.30.00"],
         "Sais perfumados e outras preparações para banhos",
     ),
     CestCestRow(
         "20.032.00",
         "XIX",
         "32.0",
-        "3307.90.00",
+        ["3307.90.00"],
         "Outros produtos de perfumaria preparados",
     ),
-    CestCestRow("20.032.01", "XIX", "32.1", "3307.90.00", "Outros produtos de toucador preparados"),
+    CestCestRow(
+        "20.032.01",
+        "XIX",
+        "32.1",
+        ["3307.90.00"],
+        "Outros produtos de toucador preparados",
+    ),
     CestCestRow(
         "20.033.00",
         "XIX",
         "33.0",
-        "3307.90.00",
+        ["3307.90.00"],
         "Soluções para lentes de contato ou para olhos artificiais",
     ),
     CestCestRow(
         "20.034.00",
         "XIX",
         "34.0",
-        "3401.11.90",
+        ["3401.11.90"],
         "Sabões de toucador em barras, pedaços ou figuras moldados, exceto CEST 20.034.01",
     ),
-    CestCestRow("20.034.01", "XIX", "34.1", "3401.11.90", "Lenços umedecidos"),
+    CestCestRow("20.034.01", "XIX", "34.1", ["3401.11.90"], "Lenços umedecidos"),
     CestCestRow(
         "20.035.00",
         "XIX",
         "35.0",
-        "3401.19.00",
+        ["3401.19.00"],
         "Outros sabões, produtos e preparações, em barras, pedaços ou figuras moldados",
     ),
-    CestCestRow("20.036.00", "XIX", "36.0", "3401.20.10", "Sabões de toucador sob outras formas"),
+    CestCestRow("20.036.00", "XIX", "36.0", ["3401.20.10"], "Sabões de toucador sob outras formas"),
     CestCestRow(
         "20.037.00",
         "XIX",
         "37.0",
-        "3401.30.00",
+        ["3401.30.00"],
         (
             "Produtos e preparações orgânicos tensoativos para lavagem da pele, na forma de "
             "líquido ou de creme, acondicionados para venda a retalho, mesmo contendo sabão"
         ),
     ),
-    CestCestRow("20.038.00", "XIX", "38.0", "4014.90.10", "Bolsa para gelo ou para água quente"),
+    CestCestRow("20.038.00", "XIX", "38.0", ["4014.90.10"], "Bolsa para gelo ou para água quente"),
     CestCestRow(
         "20.039.00",
         "XIX",
         "39.0",
-        "4014.90.90",
+        ["4014.90.90"],
         "Chupetas e bicos para mamadeiras e para chupetas, de borracha",
     ),
     CestCestRow(
         "20.040.00",
         "XIX",
         "40.0",
-        "3924.90.00",
+        ["3924.90.00", "3926.90.40", "926.90.90"],
         "Chupetas e bicos para mamadeiras e para chupetas, de silicone",
     ),
-    CestCestRow(
-        "20.040.00",
-        "XIX",
-        "40.0",
-        "3926.90.40",
-        "Chupetas e bicos para mamadeiras e para chupetas, de silicone",
-    ),
-    CestCestRow(
-        "20.040.00",
-        "XIX",
-        "40.0",
-        "926.90.90",
-        "Chupetas e bicos para mamadeiras e para chupetas, de silicone",
-    ),
-    CestCestRow("20.041.00", "XIX", "41.0", "4202.1", "Malas e maletas de toucador"),
-    CestCestRow("20.042.00", "XIX", "42.0", "4818.10.00", "Papel higiênico - folha simples"),
+    CestCestRow("20.041.00", "XIX", "41.0", ["4202.1"], "Malas e maletas de toucador"),
+    CestCestRow("20.042.00", "XIX", "42.0", ["4818.10.00"], "Papel higiênico - folha simples"),
     CestCestRow(
         "20.043.00",
         "XIX",
         "43.0",
-        "4818.10.00",
+        ["4818.10.00"],
         "Papel higiênico - folha dupla, tripla e quádrupla",
     ),
     CestCestRow(
         "20.044.00",
         "XIX",
         "44.0",
-        "4818.20.00",
+        ["4818.20.00"],
         "Lenços (incluídos os de maquilagem) e toalhas de mão",
     ),
     CestCestRow(
         "20.045.00",
         "XIX",
         "45.0",
-        "4818.20.00",
+        ["4818.20.00"],
         (
             "Papel toalha de uso institucional do tipo comercializado em rolos igual ou superior "
             "a 80 metros e do tipo comercializado em folhas intercaladas"
         ),
     ),
-    CestCestRow("20.046.00", "XIX", "46.0", "4818.30.00", "Toalhas e guardanapos de mesa"),
+    CestCestRow("20.046.00", "XIX", "46.0", ["4818.30.00"], "Toalhas e guardanapos de mesa"),
     CestCestRow(
         "20.047.00",
         "XIX",
         "47.0",
-        "4818.90.90",
+        ["4818.90.90"],
         "Toalhas de cozinha (papel toalha de uso doméstico)",
     ),
     CestCestRow(
         "20.048.00",
         "XIX",
         "48.0",
-        "9619.00.00",
+        ["9619.00.00"],
         "Fraldas, exceto os descritos no CEST 20.048.01",
     ),
-    CestCestRow("20.048.01", "XIX", "48.1", "9619.00.00", "Fraldas de fibras têxteis"),
-    CestCestRow("20.049.00", "XIX", "49.0", "9619.00.00", "Tampões higiênicos"),
-    CestCestRow("20.050.00", "XIX", "50.0", "9619.00.00", "Absorventes higiênicos externos"),
-    CestCestRow("20.051.00", "XIX", "51.0", "5601.21.90", "Hastes flexíveis (uso não medicinal)"),
+    CestCestRow("20.048.01", "XIX", "48.1", ["9619.00.00"], "Fraldas de fibras têxteis"),
+    CestCestRow("20.049.00", "XIX", "49.0", ["9619.00.00"], "Tampões higiênicos"),
+    CestCestRow("20.050.00", "XIX", "50.0", ["9619.00.00"], "Absorventes higiênicos externos"),
+    CestCestRow("20.051.00", "XIX", "51.0", ["5601.21.90"], "Hastes flexíveis (uso não medicinal)"),
     CestCestRow(
         "20.052.00",
         "XIX",
         "52.0",
-        "5603.92.90",
+        ["5603.92.90"],
         "Sutiã descartável, assemelhados e papel para depilação",
     ),
-    CestCestRow("20.053.00", "XIX", "53.0", "8203.20.90", "Pinças para sobrancelhas"),
-    CestCestRow("20.054.00", "XIX", "54.0", "8214.10.00", "Espátulas (artigos de cutelaria)"),
+    CestCestRow("20.053.00", "XIX", "53.0", ["8203.20.90"], "Pinças para sobrancelhas"),
+    CestCestRow("20.054.00", "XIX", "54.0", ["8214.10.00"], "Espátulas (artigos de cutelaria)"),
     CestCestRow(
         "20.055.00",
         "XIX",
         "55.0",
-        "8214.20.00",
+        ["8214.20.00"],
         (
             "Utensílios e sortidos de utensílios de manicuros ou de pedicuros (incluídas as "
             "limas para unhas)"
         ),
     ),
-    CestCestRow("20.056.00", "XIX", "56.0", "9025.11.10", "Termômetros, inclusive o digital"),
-    CestCestRow("20.056.00", "XIX", "56.0", "9025.19.90", "Termômetros, inclusive o digital"),
+    CestCestRow(
+        "20.056.00",
+        "XIX",
+        "56.0",
+        ["9025.11.10", "9025.19.90"],
+        "Termômetros, inclusive o digital",
+    ),
     CestCestRow(
         "20.057.00",
         "XIX",
         "57.0",
-        "9603.2",
+        ["9603.2"],
         (
             "Escovas e pincéis de barba, escovas para cabelos, para cílios ou para unhas e "
             "outras escovas de toucador de pessoas, incluídas as que sejam partes de aparelhos, "
@@ -6547,21 +5318,21 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "20.058.00",
         "XIX",
         "58.0",
-        "9603.21.00",
+        ["9603.21.00"],
         "Escovas de dentes, incluídas as escovas para dentaduras",
     ),
     CestCestRow(
         "20.059.00",
         "XIX",
         "59.0",
-        "9603.30.00",
+        ["9603.30.00"],
         "Pincéis para aplicação de produtos cosméticos",
     ),
     CestCestRow(
         "20.060.00",
         "XIX",
         "60.0",
-        "9605.00.00",
+        ["9605.00.00"],
         (
             "Sortidos de viagem, para toucador de pessoas para costura ou para limpeza de "
             "calçado ou de roupas"
@@ -6571,7 +5342,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "20.061.00",
         "XIX",
         "61.0",
-        "9615",
+        ["9615"],
         (
             "Pentes, travessas para cabelo e artigos semelhantes; grampos (alfinetes) para "
             "cabelo; pinças (pinceguiches), onduladores, bobes (rolos) e artefatos semelhantes "
@@ -6582,52 +5353,45 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "20.062.00",
         "XIX",
         "62.0",
-        "9616.20.00",
+        ["9616.20.00"],
         (
             "Borlas ou esponjas para pós ou para aplicação de outros cosméticos ou de produtos "
             "de toucador"
         ),
     ),
-    CestCestRow("20.063.00", "XIX", "63.0", "3923.30.90", "Mamadeiras"),
-    CestCestRow("20.063.00", "XIX", "63.0", "3924.10.00", "Mamadeiras"),
-    CestCestRow("20.063.00", "XIX", "63.0", "3924.90.00", "Mamadeiras"),
-    CestCestRow("20.063.00", "XIX", "63.0", "4014.90.90", "Mamadeiras"),
-    CestCestRow("20.063.00", "XIX", "63.0", "7013", "Mamadeiras"),
-    CestCestRow("20.064.00", "XIX", "64.0", "8212.10.20", "Aparelhos e lâminas de barbear"),
-    CestCestRow("20.064.00", "XIX", "64.0", "8212.20.10", "Aparelhos e lâminas de barbear"),
+    CestCestRow(
+        "20.063.00",
+        "XIX",
+        "63.0",
+        ["3923.30.90", "3924.10.00", "3924.90.00", "4014.90.90", "7013"],
+        "Mamadeiras",
+    ),
+    CestCestRow(
+        "20.064.00",
+        "XIX",
+        "64.0",
+        ["8212.10.20", "8212.20.10"],
+        "Aparelhos e lâminas de barbear",
+    ),
     CestCestRow(
         "20.065.00",
         "XIX",
         "65.0",
-        "5601.21.10",
+        ["5601.21.10"],
         "Algodão hidrófilo, não estéril, destinado à higiene pessoal.",
     ),
     CestCestRow(
         "21.001.00",
         "XX",
         "1.0",
-        "7321.11.00",
-        "Fogões de cozinha de uso doméstico e suas partes",
-    ),
-    CestCestRow(
-        "21.001.00",
-        "XX",
-        "1.0",
-        "7321.81.00",
-        "Fogões de cozinha de uso doméstico e suas partes",
-    ),
-    CestCestRow(
-        "21.001.00",
-        "XX",
-        "1.0",
-        "7321.90.00",
+        ["7321.11.00", "7321.81.00", "7321.90.00"],
         "Fogões de cozinha de uso doméstico e suas partes",
     ),
     CestCestRow(
         "21.002.00",
         "XX",
         "2.0",
-        "8418.10.00",
+        ["8418.10.00"],
         (
             "Combinações de refrigeradores e congeladores (\u201cfreezers\u201d), munidos de "
             "portas exteriores separadas"
@@ -6637,15 +5401,21 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.003.00",
         "XX",
         "3.0",
-        "8418.21.00",
+        ["8418.21.00"],
         "Refrigeradores do tipo doméstico, de compressão",
     ),
-    CestCestRow("21.004.00", "XX", "4.0", "8418.29.00", "Outros refrigeradores do tipo doméstico"),
+    CestCestRow(
+        "21.004.00",
+        "XX",
+        "4.0",
+        ["8418.29.00"],
+        "Outros refrigeradores do tipo doméstico",
+    ),
     CestCestRow(
         "21.005.00",
         "XX",
         "5.0",
-        "8418.30.00",
+        ["8418.30.00"],
         (
             "Congeladores (\u201cfreezers\u201d) horizontais tipo arca, de capacidade não "
             "superior a 800 litros"
@@ -6655,7 +5425,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.006.00",
         "XX",
         "6.0",
-        "8418.40.00",
+        ["8418.40.00"],
         (
             "Congeladores (\u201cfreezers\u201d) verticais tipo armário, de capacidade não "
             "superior a 900 litros"
@@ -6665,40 +5435,40 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.007.00",
         "XX",
         "7.0",
-        "8418.50",
+        ["8418.50"],
         (
             "Outros móveis (arcas, armários, vitrines, balcões e móveis semelhantes) para a "
             "conservação e exposição de produtos, que incorporem um equipamento para a produção "
             "de frio"
         ),
     ),
-    CestCestRow("21.008.00", "XX", "8.0", "8418.69.9", "Mini adega e similares"),
-    CestCestRow("21.009.00", "XX", "9.0", "8418.69.99", "Máquinas para produção de gelo"),
+    CestCestRow("21.008.00", "XX", "8.0", ["8418.69.9"], "Mini adega e similares"),
+    CestCestRow("21.009.00", "XX", "9.0", ["8418.69.99"], "Máquinas para produção de gelo"),
     CestCestRow(
         "21.010.00",
         "XX",
         "10.0",
-        "8418.99.00",
+        ["8418.99.00"],
         (
             "Partes dos refrigeradores, congeladores, mini adegas e similares, máquinas para "
             "produção de gelo e bebedouros descritos nos CEST 21.002.00, 21.003.00, 21.004.00, "
             "21.005.00, 21.006.00, 21.007.00, 21.008.00, 21.009.00 e 21.013.00"
         ),
     ),
-    CestCestRow("21.011.00", "XX", "11.0", "8421.12", "Secadoras de roupa de uso doméstico"),
+    CestCestRow("21.011.00", "XX", "11.0", ["8421.12"], "Secadoras de roupa de uso doméstico"),
     CestCestRow(
         "21.012.00",
         "XX",
         "12.0",
-        "8421.19.90",
+        ["8421.19.90"],
         "Outras secadoras de roupas e centrífugas de uso doméstico",
     ),
-    CestCestRow("21.013.00", "XX", "13.0", "8418.69.31", "Bebedouros refrigerados para água"),
+    CestCestRow("21.013.00", "XX", "13.0", ["8418.69.31"], "Bebedouros refrigerados para água"),
     CestCestRow(
         "21.014.00",
         "XX",
         "14.0",
-        "8421.9",
+        ["8421.9"],
         (
             "Partes das secadoras de roupas e centrífugas de uso doméstico e dos aparelhos para "
             "filtrar ou depurar água, descritos nos CEST 21.011.00 e 21.012.00 e 21.098.00"
@@ -6708,21 +5478,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.015.00",
         "XX",
         "15.0",
-        "8422.11.00",
-        "Máquinas de lavar louça do tipo doméstico e suas partes",
-    ),
-    CestCestRow(
-        "21.015.00",
-        "XX",
-        "15.0",
-        "8422.90.10",
+        ["8422.11.00", "8422.90.10"],
         "Máquinas de lavar louça do tipo doméstico e suas partes",
     ),
     CestCestRow(
         "21.016.00",
         "XX",
         "16.0",
-        "8443.31",
+        ["8443.31"],
         (
             "Máquinas que executem pelo menos duas das seguintes funções: impressão, cópia ou "
             "transmissão de telecópia (fax), capazes de ser conectadas a uma máquina automática "
@@ -6733,7 +5496,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.017.00",
         "XX",
         "17.0",
-        "8443.32",
+        ["8443.32"],
         (
             "Outras impressoras, máquinas copiadoras e telecopiadores (fax), mesmo combinados "
             "entre si, capazes de ser conectados a uma máquina automática para processamento de "
@@ -6744,7 +5507,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.018.00",
         "XX",
         "18.0",
-        "8443.9",
+        ["8443.9"],
         (
             "Partes e acessórios de máquinas e aparelhos de impressão por meio de blocos, "
             "cilindros e outros elementos de impressão da posição 8442; e de outras impressoras, "
@@ -6755,7 +5518,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.019.00",
         "XX",
         "19.0",
-        "8450.11.00",
+        ["8450.11.00"],
         (
             "Máquinas de lavar roupa, mesmo com dispositivos de secagem, de uso doméstico, de "
             "capacidade não superior a 10 kg, em peso de roupa seca, inteiramente automáticas"
@@ -6765,7 +5528,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.020.00",
         "XX",
         "20.0",
-        "8450.12.00",
+        ["8450.12.00"],
         (
             "Outras máquinas de lavar roupa, mesmo com dispositivos de secagem, de uso "
             "doméstico, com secador centrífugo incorporado"
@@ -6775,14 +5538,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.021.00",
         "XX",
         "21.0",
-        "8450.19.00",
+        ["8450.19.00"],
         "Outras máquinas de lavar roupa, mesmo com dispositivos de secagem, de uso doméstico",
     ),
     CestCestRow(
         "21.022.00",
         "XX",
         "22.0",
-        "8450.20",
+        ["8450.20"],
         (
             "Máquinas de lavar roupa, mesmo com dispositivos de secagem, de uso doméstico, de "
             "capacidade superior a 10 kg, em peso de roupa seca"
@@ -6792,14 +5555,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.023.00",
         "XX",
         "23.0",
-        "8450.90",
+        ["8450.90"],
         "Partes de máquinas de lavar roupa, mesmo com dispositivos de secagem, de uso doméstico",
     ),
     CestCestRow(
         "21.024.00",
         "XX",
         "24.0",
-        "8451.21.00",
+        ["8451.21.00"],
         (
             "Máquinas de secar de uso doméstico de capacidade não superior a 10 kg, em peso de "
             "roupa seca"
@@ -6809,22 +5572,22 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.025.00",
         "XX",
         "25.0",
-        "8451.29.90",
+        ["8451.29.90"],
         "Outras máquinas de secar de uso doméstico",
     ),
     CestCestRow(
         "21.026.00",
         "XX",
         "26.0",
-        "8451.90",
+        ["8451.90"],
         "Partes de máquinas de secar de uso doméstico",
     ),
-    CestCestRow("21.027.00", "XX", "27.0", "8452.10.00", "Máquinas de costura de uso doméstico"),
+    CestCestRow("21.027.00", "XX", "27.0", ["8452.10.00"], "Máquinas de costura de uso doméstico"),
     CestCestRow(
         "21.028.00",
         "XX",
         "28.0",
-        "8471.30",
+        ["8471.30"],
         (
             "Máquinas automáticas para processamento de dados, portáteis, de peso não superior a "
             "10 kg, contendo pelo menos uma unidade central de processamento, um teclado e uma "
@@ -6835,14 +5598,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.029.00",
         "XX",
         "29.0",
-        "8471.4",
+        ["8471.4"],
         "Outras máquinas automáticas para processamento de dados",
     ),
     CestCestRow(
         "21.030.00",
         "XX",
         "30.0",
-        "8471.50.10",
+        ["8471.50.10"],
         (
             "Unidades de processamento, de pequena capacidade, exceto as das subposições 8471.41 "
             "ou 8471.49, podendo conter, no mesmo corpo, um ou dois dos seguintes tipos de "
@@ -6857,25 +5620,25 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.031.00",
         "XX",
         "31.0",
-        "8471.60.5",
+        ["8471.60.5"],
         "Unidades de entrada, exceto as classificadas no código 8471.60.54",
     ),
     CestCestRow(
         "21.032.00",
         "XX",
         "32.0",
-        "8471.60.90",
+        ["8471.60.90"],
         (
             "Outras unidades de entrada ou de saída, podendo conter, no mesmo corpo, unidades de "
             "memória"
         ),
     ),
-    CestCestRow("21.033.00", "XX", "33.0", "8471.70", "Unidades de memória"),
+    CestCestRow("21.033.00", "XX", "33.0", ["8471.70"], "Unidades de memória"),
     CestCestRow(
         "21.034.00",
         "XX",
         "34.0",
-        "8471.90",
+        ["8471.90"],
         (
             "Outras máquinas automáticas para processamento de dados e suas unidades; leitores "
             "magnéticos ou ópticos, máquinas para registrar dados em suporte sob forma "
@@ -6887,85 +5650,91 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.035.00",
         "XX",
         "35.0",
-        "8473.30",
+        ["8473.30"],
         "Partes e acessórios das máquinas da posição 84.71",
     ),
     CestCestRow(
         "21.036.00",
         "XX",
         "36.0",
-        "8504.3",
+        ["8504.3"],
         "Outros transformadores, exceto os classificados nos códigos 8504.33.00 e 8504.34.00",
     ),
-    CestCestRow("21.037.00", "XX", "37.0", "8504.40.10", "Carregadores de acumuladores"),
+    CestCestRow("21.037.00", "XX", "37.0", ["8504.40.10"], "Carregadores de acumuladores"),
     CestCestRow(
         "21.038.00",
         "XX",
         "38.0",
-        "8504.40.40",
+        ["8504.40.40"],
         "Equipamentos de alimentação ininterrupta de energia (UPS ou \u201cno break\u201d)",
     ),
-    CestCestRow("21.039.00", "XX", "39.0", "8507.80.00", "Outros acumuladores"),
-    CestCestRow("21.040.00", "XX", "40.0", "8508", "Aspiradores"),
+    CestCestRow("21.039.00", "XX", "39.0", ["8507.80.00"], "Outros acumuladores"),
+    CestCestRow("21.040.00", "XX", "40.0", ["8508"], "Aspiradores"),
     CestCestRow(
         "21.041.00",
         "XX",
         "41.0",
-        "8509",
+        ["8509"],
         "Aparelhos eletromecânicos de motor elétrico incorporado, de uso doméstico e suas partes",
     ),
-    CestCestRow("21.042.00", "XX", "42.0", "8509.80.10", "Enceradeiras"),
-    CestCestRow("21.043.00", "XX", "43.0", "8516.10.00", "Chaleiras elétricas"),
-    CestCestRow("21.044.00", "XX", "44.0", "8516.40.00", "Ferros elétricos de passar"),
-    CestCestRow("21.045.00", "XX", "45.0", "8516.50.00", "Fornos de micro-ondas"),
+    CestCestRow("21.042.00", "XX", "42.0", ["8509.80.10"], "Enceradeiras"),
+    CestCestRow("21.043.00", "XX", "43.0", ["8516.10.00"], "Chaleiras elétricas"),
+    CestCestRow("21.044.00", "XX", "44.0", ["8516.40.00"], "Ferros elétricos de passar"),
+    CestCestRow("21.045.00", "XX", "45.0", ["8516.50.00"], "Fornos de micro-ondas"),
     CestCestRow(
         "21.046.00",
         "XX",
         "46.0",
-        "8516.60.00",
+        ["8516.60.00"],
         (
             "Outros fornos; fogareiros (incluindo as chapas de cocção), grelhas e assadeiras, "
             "exceto os portáteis e os classificados no CEST 21.046.01"
         ),
     ),
-    CestCestRow("21.046.01", "XX", "46.1", "8516.60.00", "Fogões de cozinha, exceto os portáteis"),
+    CestCestRow(
+        "21.046.01",
+        "XX",
+        "46.1",
+        ["8516.60.00"],
+        "Fogões de cozinha, exceto os portáteis",
+    ),
     CestCestRow(
         "21.047.00",
         "XX",
         "47.0",
-        "8516.60.00",
+        ["8516.60.00"],
         (
             "Outros fornos; fogareiros (incluindo as chapas de cocção), grelhas e assadeiras, "
             "portáteis, exceto os classificados no CEST 21.047.01"
         ),
     ),
-    CestCestRow("21.047.01", "XX", "47.1", "8516.60.00", "Fogões portáteis de cozinha"),
+    CestCestRow("21.047.01", "XX", "47.1", ["8516.60.00"], "Fogões portáteis de cozinha"),
     CestCestRow(
         "21.048.00",
         "XX",
         "48.0",
-        "8516.71.00",
+        ["8516.71.00"],
         "Outros aparelhos eletrotérmicos de uso doméstico - Cafeteiras",
     ),
     CestCestRow(
         "21.049.00",
         "XX",
         "49.0",
-        "8516.72.00",
+        ["8516.72.00"],
         "Outros aparelhos eletrotérmicos de uso doméstico - Torradeiras",
     ),
     CestCestRow(
         "21.050.00",
         "XX",
         "50.0",
-        "8516.79",
+        ["8516.79"],
         "Outros aparelhos eletrotérmicos de uso doméstico",
     ),
     CestCestRow(
         "21.051.00",
         "XX",
         "51.0",
-        "8516.90.00",
+        ["8516.90.00"],
         (
             "Partes das chaleiras, ferros, fornos e outros aparelhos eletrotérmicos da posição "
             "85.16, descritos nos CEST 21.043.00, 21.044.00, 21.045.00, 21.046.00, 21.047.00, "
@@ -6976,31 +5745,21 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.051.01",
         "XX",
         "51.1",
-        "8516.90.00",
+        ["8516.90.00"],
         "Partes dos fogões de cozinha da posição 85.16, descritos nos CEST 21.046.01 e 21.047.01",
     ),
     CestCestRow(
         "21.052.00",
         "XX",
         "52.0",
-        "8517.11.00",
+        ["8517.11.00"],
         "Aparelhos telefônicos por fio com unidade auscultador - microfone sem fio",
     ),
     CestCestRow(
         "21.053.00",
         "XX",
         "53.0",
-        "8517.13.00",
-        (
-            "Telefones inteligentes (\u201csmartphones\u201d) e para redes celulares, excetos "
-            "por satélite, os de uso automotivo e os classificados nos CEST 21.053.01"
-        ),
-    ),
-    CestCestRow(
-        "21.053.00",
-        "XX",
-        "53.0",
-        "8517.14.3",
+        ["8517.13.00", "8517.14.3"],
         (
             "Telefones inteligentes (\u201csmartphones\u201d) e para redes celulares, excetos "
             "por satélite, os de uso automotivo e os classificados nos CEST 21.053.01"
@@ -7010,17 +5769,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.053.01",
         "XX",
         "53.1",
-        "8517.13.00",
-        (
-            "Telefones inteligentes (\u201csmartphones\u201d) e para redes celulares portáteis, "
-            "excetos por satélite"
-        ),
-    ),
-    CestCestRow(
-        "21.053.01",
-        "XX",
-        "53.1",
-        "8517.14.31",
+        ["8517.13.00", "8517.14.31"],
         (
             "Telefones inteligentes (\u201csmartphones\u201d) e para redes celulares portáteis, "
             "excetos por satélite"
@@ -7030,7 +5779,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.054.00",
         "XX",
         "54.0",
-        "8517.14",
+        ["8517.14"],
         (
             "Outros telefones para outras redes sem fio, excetos os de uso automotivo e os "
             "classificados nos CEST 21.053.00 e 21.053.01"
@@ -7040,15 +5789,15 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.055.00",
         "XX",
         "55.0",
-        "8517.18.30",
+        ["8517.18.30"],
         "Outros aparelhos telefônicos não combinados com outros aparelhos",
     ),
-    CestCestRow("21.055.01", "XX", "55.1", "8517.18.90", "Outros aparelhos telefônicos"),
+    CestCestRow("21.055.01", "XX", "55.1", ["8517.18.90"], "Outros aparelhos telefônicos"),
     CestCestRow(
         "21.056.00",
         "XX",
         "56.0",
-        "8517.62.59",
+        ["8517.62.59"],
         (
             "Outros aparelhos para transmissão ou recepção de voz, imagem ou outros dados em "
             "rede com fio."
@@ -7058,17 +5807,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.056.01",
         "XX",
         "56.1",
-        "8517.62.54",
-        (
-            "Distribuidores de conexões para rede (\u201chubs\u201d) e moduladores/demoduladores "
-            "(\u201cmodens\u201d)."
-        ),
-    ),
-    CestCestRow(
-        "21.056.01",
-        "XX",
-        "56.1",
-        "8517.62.55",
+        ["8517.62.54", "8517.62.55"],
         (
             "Distribuidores de conexões para rede (\u201chubs\u201d) e moduladores/demoduladores "
             "(\u201cmodens\u201d)."
@@ -7078,7 +5817,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.057.00",
         "XX",
         "57.0",
-        "8518",
+        ["8518"],
         (
             "Microfones e seus suportes; alto-falantes, mesmo montados nos seus receptáculos, "
             "fones de ouvido (auscultadores), mesmo combinados com microfone e conjuntos ou "
@@ -7091,29 +5830,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.058.00",
         "XX",
         "58.0",
-        "8519",
-        (
-            "Aparelhos de radiodifusão suscetíveis de funcionarem sem fonte externa de energia. "
-            "Aparelhos de gravação de som; aparelhos de reprodução de som; aparelhos de gravação "
-            "e de reprodução de som; partes e acessórios; exceto os de uso automotivo"
-        ),
-    ),
-    CestCestRow(
-        "21.058.00",
-        "XX",
-        "58.0",
-        "8522",
-        (
-            "Aparelhos de radiodifusão suscetíveis de funcionarem sem fonte externa de energia. "
-            "Aparelhos de gravação de som; aparelhos de reprodução de som; aparelhos de gravação "
-            "e de reprodução de som; partes e acessórios; exceto os de uso automotivo"
-        ),
-    ),
-    CestCestRow(
-        "21.058.00",
-        "XX",
-        "58.0",
-        "8527.1",
+        ["8519", "8522", "8527.1"],
         (
             "Aparelhos de radiodifusão suscetíveis de funcionarem sem fonte externa de energia. "
             "Aparelhos de gravação de som; aparelhos de reprodução de som; aparelhos de gravação "
@@ -7124,7 +5841,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.059.00",
         "XX",
         "59.0",
-        "8519.81.90",
+        ["8519.81.90"],
         (
             "Outros aparelhos de gravação de som; aparelhos de reprodução de som; aparelhos de "
             "gravação e de reprodução de som; partes e acessórios; exceto os de uso automotivo"
@@ -7134,7 +5851,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.060.00",
         "XX",
         "60.0",
-        "8521.90.10",
+        ["8521.90.10"],
         (
             "Gravador-reprodutor e editor de imagem e som, em discos, por meio magnético, óptico "
             "ou optomagnético, exceto de uso automotivo"
@@ -7144,33 +5861,33 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.061.00",
         "XX",
         "61.0",
-        "8521.90.90",
+        ["8521.90.90"],
         (
             "Outros aparelhos videofônicos de gravação ou reprodução, mesmo incorporando um "
             "receptor de sinais videofônicos, exceto os de uso automotivo"
         ),
     ),
-    CestCestRow("21.062.00", "XX", "62.0", "8523.51.10", 'Cartões de memória ("memorycards")'),
+    CestCestRow("21.062.00", "XX", "62.0", ["8523.51.10"], 'Cartões de memória ("memorycards")'),
     CestCestRow(
         "21.063.00",
         "XX",
         "63.0",
-        "8523.52",
+        ["8523.52"],
         'Cartões inteligentes ("smartcards"), exceto o item classificado no CEST 21.064.00',
     ),
-    CestCestRow("21.064.00", "XX", "64.0", "8523.52", 'Cartões inteligentes ("sim cards")'),
+    CestCestRow("21.064.00", "XX", "64.0", ["8523.52"], 'Cartões inteligentes ("sim cards")'),
     CestCestRow(
         "21.065.00",
         "XX",
         "65.0",
-        "8525.89.2",
+        ["8525.89.2"],
         "Câmeras fotográficas digitais e câmeras de vídeo",
     ),
     CestCestRow(
         "21.066.00",
         "XX",
         "66.0",
-        "8527.9",
+        ["8527.9"],
         (
             "Outros aparelhos receptores para radiodifusão, mesmo combinados num invólucro, com "
             "um aparelho de gravação ou de reprodução de som, ou com um relógio, inclusive caixa "
@@ -7181,27 +5898,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.067.00",
         "XX",
         "67.0",
-        "8528.49.90",
-        (
-            "Monitores e projetores que não incorporem aparelhos receptores de televisão, "
-            "policromáticos"
-        ),
-    ),
-    CestCestRow(
-        "21.067.00",
-        "XX",
-        "67.0",
-        "8528.59.00",
-        (
-            "Monitores e projetores que não incorporem aparelhos receptores de televisão, "
-            "policromáticos"
-        ),
-    ),
-    CestCestRow(
-        "21.067.00",
-        "XX",
-        "67.0",
-        "8528.69",
+        ["8528.49.90", "8528.59.00", "8528.69"],
         (
             "Monitores e projetores que não incorporem aparelhos receptores de televisão, "
             "policromáticos"
@@ -7211,7 +5908,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.067.01",
         "XX",
         "67.1",
-        "8528.62.00",
+        ["8528.62.00"],
         (
             "Projetores capazes de serem conectados diretamente a uma máquina automática para "
             "processamento de dados da posição 84.71 e concebidos para serem utilizados com esta "
@@ -7222,7 +5919,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.068.00",
         "XX",
         "68.0",
-        "8528.52.00",
+        ["8528.52.00"],
         (
             "Outros monitores capazes de serem conectados diretamente a uma máquina automática "
             "para processamento de dados da posição 84.71 e concebidos para serem utilizados com "
@@ -7233,7 +5930,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.069.00",
         "XX",
         "69.0",
-        "8528.7",
+        ["8528.7"],
         (
             "Aparelhos receptores de televisão, mesmo que incorporem um aparelho receptor de "
             "radiodifusão ou um aparelho de gravação ou reprodução de som ou de imagens - "
@@ -7244,7 +5941,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.070.00",
         "XX",
         "70.0",
-        "8528.7",
+        ["8528.7"],
         (
             "Aparelhos receptores de televisão, mesmo que incorporem um aparelho receptor de "
             "radiodifusão ou um aparelho de gravação ou reprodução de som ou de imagens - "
@@ -7255,7 +5952,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.071.00",
         "XX",
         "71.0",
-        "8528.7",
+        ["8528.7"],
         (
             "Aparelhos receptores de televisão, mesmo que incorporem um aparelho receptor de "
             "radiodifusão ou um aparelho de gravação ou reprodução de som ou de imagens - "
@@ -7266,14 +5963,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.072.00",
         "XX",
         "72.0",
-        "8528.7",
+        ["8528.7"],
         "Outros aparelhos receptores de televisão não dotados de monitores ou display de vídeo",
     ),
     CestCestRow(
         "21.073.00",
         "XX",
         "73.0",
-        "8528.7",
+        ["8528.7"],
         (
             "Outros aparelhos receptores de televisão não relacionados nos CEST 21.069.00, "
             "21.070.00, 21.071.00 e 21.072.00"
@@ -7283,7 +5980,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.074.00",
         "XX",
         "74.0",
-        "9006.59",
+        ["9006.59"],
         (
             "Câmeras fotográficas dos tipos utilizadas para preparação de clichês ou cilindros "
             "de impressão"
@@ -7293,47 +5990,47 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.075.00",
         "XX",
         "75.0",
-        "9006.40.00",
+        ["9006.40.00"],
         "Câmeras fotográficas para filmes de revelação e copiagem instantâneas",
     ),
-    CestCestRow("21.076.00", "XX", "76.0", "9018.90.50", "Aparelhos de diatermia"),
-    CestCestRow("21.077.00", "XX", "77.0", "9019.10.00", "Aparelhos de massagem"),
-    CestCestRow("21.078.00", "XX", "78.0", "9032.89.11", "Reguladores de voltagem eletrônicos"),
+    CestCestRow("21.076.00", "XX", "76.0", ["9018.90.50"], "Aparelhos de diatermia"),
+    CestCestRow("21.077.00", "XX", "77.0", ["9019.10.00"], "Aparelhos de massagem"),
+    CestCestRow("21.078.00", "XX", "78.0", ["9032.89.11"], "Reguladores de voltagem eletrônicos"),
     CestCestRow(
         "21.079.00",
         "XX",
         "79.0",
-        "9504.50.00",
+        ["9504.50.00"],
         "Consoles e máquinas de jogos de vídeo, exceto os classificados na subposição 9504.30",
     ),
-    CestCestRow("21.080.00", "XX", "80.0", "8517.62.1", "Multiplexadores e concentradores"),
+    CestCestRow("21.080.00", "XX", "80.0", ["8517.62.1"], "Multiplexadores e concentradores"),
     CestCestRow(
         "21.081.00",
         "XX",
         "81.0",
-        "8517.62.29",
+        ["8517.62.29"],
         "Centrais automáticas privadas, de capacidade inferior ou igual a 25 ramais",
     ),
-    CestCestRow("21.082.00", "XX", "82.0", "8517.62.39", "Outros aparelhos para comutação"),
+    CestCestRow("21.082.00", "XX", "82.0", ["8517.62.39"], "Outros aparelhos para comutação"),
     CestCestRow(
         "21.083.00",
         "XX",
         "83.0",
-        "8517.62.4",
+        ["8517.62.4"],
         "Roteadores digitais, em redes com ou sem fio",
     ),
     CestCestRow(
         "21.084.00",
         "XX",
         "84.0",
-        "8517.62.62",
+        ["8517.62.62"],
         "Aparelhos emissores com receptor incorporado de tecnologia celular",
     ),
     CestCestRow(
         "21.085.00",
         "XX",
         "85.0",
-        "8517.62.9",
+        ["8517.62.9"],
         (
             "Outros aparelhos de recepção, conversão e transmissão ou regeneração de voz, "
             "imagens ou outros dados, incluindo os aparelhos de comutação e roteamento"
@@ -7343,24 +6040,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.086.00",
         "XX",
         "86.0",
-        "8517.71.10",
+        ["8517.71.10"],
         "Antenas próprias para telefones celulares portáteis, exceto as telescópicas",
     ),
     CestCestRow(
         "21.087.00",
         "XX",
         "87.0",
-        "8214.90",
-        (
-            "Aparelhos ou máquinas de barbear, máquinas de cortar o cabelo ou de tosquiar e "
-            "aparelhos de depilar, e suas partes"
-        ),
-    ),
-    CestCestRow(
-        "21.087.00",
-        "XX",
-        "87.0",
-        "8510",
+        ["8214.90", "8510"],
         (
             "Aparelhos ou máquinas de barbear, máquinas de cortar o cabelo ou de tosquiar e "
             "aparelhos de depilar, e suas partes"
@@ -7370,47 +6057,36 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.088.00",
         "XX",
         "88.0",
-        "8414.5",
+        ["8414.5"],
         "Ventiladores, exceto os de uso agrícola e do CEST 21.088.01",
     ),
     CestCestRow(
         "21.088.01",
         "XX",
         "88.1",
-        "8414.59.10",
+        ["8414.59.10"],
         "Microventiladores com área de carcaça inferior a 90 cm²",
     ),
-    CestCestRow("21.089.00", "XX", "89.0", "8414.59.90", "Ventiladores de uso agrícola"),
+    CestCestRow("21.089.00", "XX", "89.0", ["8414.59.90"], "Ventiladores de uso agrícola"),
     CestCestRow(
         "21.090.00",
         "XX",
         "90.0",
-        "8414.60.00",
+        ["8414.60.00"],
         "Coifas com dimensão horizontal máxima não superior a 120 cm",
     ),
     CestCestRow(
         "21.091.00",
         "XX",
         "91.0",
-        "8414.90.20",
+        ["8414.90.20"],
         "Partes de ventiladores ou coifas aspirantes",
     ),
     CestCestRow(
         "21.092.00",
         "XX",
         "92.0",
-        "8415.10",
-        (
-            "Máquinas e aparelhos de ar condicionado contendo um ventilador motorizado e "
-            "dispositivos próprios para modificar a temperatura e a umidade, incluídos as "
-            "máquinas e aparelhos em que a umidade não seja regulável separadamente"
-        ),
-    ),
-    CestCestRow(
-        "21.092.00",
-        "XX",
-        "92.0",
-        "8415.8",
+        ["8415.10", "8415.8"],
         (
             "Máquinas e aparelhos de ar condicionado contendo um ventilador motorizado e "
             "dispositivos próprios para modificar a temperatura e a umidade, incluídos as "
@@ -7421,7 +6097,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.093.00",
         "XX",
         "93.0",
-        "8415.10.11",
+        ["8415.10.11"],
         (
             "Aparelhos de ar-condicionado tipo Split System (sistema com elementos separados) "
             "com unidade externa e interna"
@@ -7431,21 +6107,21 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.094.00",
         "XX",
         "94.0",
-        "8415.10.19",
+        ["8415.10.19"],
         "Aparelhos de ar-condicionado com capacidade inferior ou igual a 30.000 frigorias/hora",
     ),
     CestCestRow(
         "21.095.00",
         "XX",
         "95.0",
-        "8415.10.90",
+        ["8415.10.90"],
         "Aparelhos de ar-condicionado com capacidade acima de 30.000 frigorias/hora",
     ),
     CestCestRow(
         "21.096.00",
         "XX",
         "96.0",
-        "8415.90.10",
+        ["8415.90.10"],
         (
             "Unidades evaporadoras (internas) de aparelho de ar-condicionado do tipo Split "
             "System (sistema com elementos separados), com capacidade inferior ou igual a 30.000 "
@@ -7456,7 +6132,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.097.00",
         "XX",
         "97.0",
-        "8415.90.20",
+        ["8415.90.20"],
         (
             "Unidades condensadoras (externas) de aparelho de ar-condicionado do tipo Split "
             "System (sistema com elementos separados), com capacidade inferior ou igual a 30.000 "
@@ -7467,7 +6143,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.098.00",
         "XX",
         "98.0",
-        "8421.21.00",
+        ["8421.21.00"],
         (
             "Aparelhos elétricos para filtrar ou depurar água (purificadores de água "
             "refrigerados), exceto os itens classificados no CEST 21.098.01"
@@ -7477,45 +6153,49 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.098.01",
         "XX",
         "98.1",
-        "8421.21.00",
+        ["8421.21.00"],
         "Outros aparelhos elétricos para filtrar ou depurar água",
     ),
-    CestCestRow("21.099.00", "XX", "99.0", "8424.30.10", "Lavadora de alta pressão e suas partes"),
-    CestCestRow("21.099.00", "XX", "99.0", "8424.30.90", "Lavadora de alta pressão e suas partes"),
-    CestCestRow("21.099.00", "XX", "99.0", "8424.90.90", "Lavadora de alta pressão e suas partes"),
-    CestCestRow("21.100.00", "XX", "100.0", "8467.21.00", "Furadeiras elétricas"),
+    CestCestRow(
+        "21.099.00",
+        "XX",
+        "99.0",
+        ["8424.30.10", "8424.30.90", "8424.90.90"],
+        "Lavadora de alta pressão e suas partes",
+    ),
+    CestCestRow("21.100.00", "XX", "100.0", ["8467.21.00"], "Furadeiras elétricas"),
     CestCestRow(
         "21.101.00",
         "XX",
         "101.0",
-        "8516.2",
+        ["8516.2"],
         "Aparelhos elétricos para aquecimento de ambientes",
     ),
-    CestCestRow("21.102.00", "XX", "102.0", "8516.31.00", "Secadores de cabelo"),
+    CestCestRow("21.102.00", "XX", "102.0", ["8516.31.00"], "Secadores de cabelo"),
     CestCestRow(
         "21.103.00",
         "XX",
         "103.0",
-        "8516.32.00",
+        ["8516.32.00"],
         "Outros aparelhos para arranjos do cabelo",
     ),
     CestCestRow(
         "21.104.00",
         "XX",
         "104.0",
-        "8527",
+        ["8527"],
         (
             "Aparelhos receptores para radiodifusão, mesmo combinados num mesmo invólucro, com "
             "um aparelho de gravação ou de reprodução de som, ou com um relógio, exceto os "
             "classificados na posição 8527.1, 8527.2 e 8527.9 que sejam de uso automotivo"
         ),
     ),
-    CestCestRow("21.105.00", "XX", "105.0", "8479.60.00", "Climatizadores de ar"),
+    CestCestRow("21.105.00", "XX", "105.0", ["8479.60.00"], "Climatizadores de ar"),
     CestCestRow(
         "21.106.00",
         "XX",
         "106.0",
-        "8415.90.90",
+        ["8415.90.90"],
         (
             "Outras partes para máquinas e aparelhos de ar-condicionado que contenham um "
             "ventilador motorizado e dispositivos próprios para modificar a temperatura e a "
@@ -7523,13 +6203,13 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
             "separadamente"
         ),
     ),
-    CestCestRow("21.107.00", "XX", "107.0", "8525.89.1", "Câmeras de televisão"),
-    CestCestRow("21.108.00", "XX", "108.0", "8423.10.00", "Balanças de uso doméstico"),
+    CestCestRow("21.107.00", "XX", "107.0", ["8525.89.1"], "Câmeras de televisão"),
+    CestCestRow("21.108.00", "XX", "108.0", ["8423.10.00"], "Balanças de uso doméstico"),
     CestCestRow(
         "21.109.00",
         "XX",
         "109.0",
-        "8540",
+        ["8540"],
         (
             "Tubos e válvulas, eletrônicos, de cátodo quente, cátodo frio ou fotocátodo (por "
             "exemplo, tubos e válvulas, de vácuo, de vapor ou de gás, ampolas retificadoras de "
@@ -7540,7 +6220,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.110.00",
         "XX",
         "110.0",
-        "8517",
+        ["8517"],
         (
             "Aparelhos elétricos para telefonia; outros aparelhos para transmissão ou recepção "
             "de voz, imagens ou outros dados, incluídos os aparelhos para comunicação em redes "
@@ -7554,14 +6234,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.111.00",
         "XX",
         "111.0",
-        "8517",
+        ["8517"],
         "Interfones, seus acessórios, tomadas e \u201cplugs\u201d",
     ),
     CestCestRow(
         "21.112.00",
         "XX",
         "112.0",
-        "8529",
+        ["8529"],
         (
             "Partes reconhecíveis como exclusiva ou principalmente destinadas aos aparelhos das "
             "posições 8525 a 8528; exceto as de uso automotivo"
@@ -7571,7 +6251,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.113.00",
         "XX",
         "113.0",
-        "8531",
+        ["8531"],
         (
             "Aparelhos elétricos de sinalização acústica ou visual (por exemplo, campainhas, "
             "sirenes, quadros indicadores, aparelhos de alarme para proteção contra roubo ou "
@@ -7583,7 +6263,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.114.00",
         "XX",
         "114.0",
-        "8531.10",
+        ["8531.10"],
         (
             "Aparelhos elétricos de alarme, para proteção contra roubo ou incêndio e aparelhos "
             "semelhantes, exceto os de uso automotivo"
@@ -7593,36 +6273,35 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.115.00",
         "XX",
         "115.0",
-        "8531.80.00",
+        ["8531.80.00"],
         "Outros aparelhos de sinalização acústica ou visual, exceto os de uso automotivo",
     ),
     CestCestRow(
         "21.116.00",
         "XX",
         "116.0",
-        "8534.00",
+        ["8534.00"],
         "Circuitos impressos, exceto os de uso automotivo",
     ),
     CestCestRow(
         "21.117.00",
         "XX",
         "117.0",
-        "8541.41.11",
+        ["8541.41.11", "8541.41.21"],
         "Diodos emissores de luz (LED), exceto diodos \u201claser\u201d",
     ),
     CestCestRow(
-        "21.117.00",
+        "21.118.00",
         "XX",
-        "117.0",
-        "8541.41.21",
-        "Diodos emissores de luz (LED), exceto diodos \u201claser\u201d",
+        "118.0",
+        ["8543.70.92"],
+        "Eletrificadores de cercas eletrônicos",
     ),
-    CestCestRow("21.118.00", "XX", "118.0", "8543.70.92", "Eletrificadores de cercas eletrônicos"),
     CestCestRow(
         "21.119.00",
         "XX",
         "119.0",
-        "9030.3",
+        ["9030.3"],
         (
             "Aparelhos e instrumentos para medida ou controle da tensão, intensidade, "
             "resistência ou da potência, sem dispositivo registrador; exceto os de uso automotivo"
@@ -7632,7 +6311,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.120.00",
         "XX",
         "120.0",
-        "9030.89",
+        ["9030.89"],
         (
             "Analisadores lógicos de circuitos digitais, de espectro de frequência, "
             "frequencímetros, fasímetros, e outros instrumentos e aparelhos de controle de "
@@ -7643,7 +6322,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.121.00",
         "XX",
         "121.0",
-        "9107.00",
+        ["9107.00"],
         (
             "Interruptores horários e outros aparelhos que permitam acionar um mecanismo em "
             "tempo determinado, munidos de maquinismo de aparelhos de relojoaria ou de motor "
@@ -7654,7 +6333,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.122.00",
         "XX",
         "122.0",
-        "9405",
+        ["9405"],
         (
             "Aparelhos de iluminação (incluídos os projetores) e suas partes, não especificados "
             "nem compreendidos em outras posições; anúncios, cartazes ou tabuletas e placas "
@@ -7667,18 +6346,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.123.00",
         "XX",
         "123.0",
-        "9405.1",
-        (
-            "Lustres e outros aparelhos elétricos de iluminação, próprios para serem suspensos "
-            "ou fixados no teto ou na parede, exceto os dos tipos utilizados na iluminação "
-            "pública; e suas partes"
-        ),
-    ),
-    CestCestRow(
-        "21.123.00",
-        "XX",
-        "123.0",
-        "9405.9",
+        ["9405.1", "9405.9"],
         (
             "Lustres e outros aparelhos elétricos de iluminação, próprios para serem suspensos "
             "ou fixados no teto ou na parede, exceto os dos tipos utilizados na iluminação "
@@ -7689,36 +6357,22 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "21.124.00",
         "XX",
         "124.0",
-        "9405.2",
-        "Abajures de cabeceiras, de escritório e lampadários de interior, elétricos e suas partes",
-    ),
-    CestCestRow(
-        "21.124.00",
-        "XX",
-        "124.0",
-        "9405.9",
+        ["9405.2", "9405.9"],
         "Abajures de cabeceiras, de escritório e lampadários de interior, elétricos e suas partes",
     ),
     CestCestRow(
         "21.125.00",
         "XX",
         "125.0",
-        "9405.4",
+        ["9405.4", "9405.9"],
         "Outras luminárias e aparelhos de iluminação, elétricos, e suas partes",
     ),
-    CestCestRow(
-        "21.125.00",
-        "XX",
-        "125.0",
-        "9405.9",
-        "Outras luminárias e aparelhos de iluminação, elétricos, e suas partes",
-    ),
-    CestCestRow("21.126.00", "XX", "126", "8542.31.90", "Microprocessador"),
+    CestCestRow("21.126.00", "XX", "126", ["8542.31.90"], "Microprocessador"),
     CestCestRow(
         "21.127.00",
         "XX",
         "127.0",
-        "8517.62.77",
+        ["8517.62.77"],
         (
             "Aparelho emissor com receptor incorporado, digital, com tecnologias de "
             "transmissão/recepção sem fio, tela sensível ao toque \u201csmartwatch\u201d"
@@ -7728,66 +6382,23 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "22.001.00",
         "XXI",
         "1.0",
-        "2309",
+        ["2309"],
         "Ração tipo \u201cpet\u201d para animais domésticos",
     ),
-    CestCestRow("23.001.00", "XXII", "1.0", "2105.00", "Sorvetes de qualquer espécie"),
+    CestCestRow("23.001.00", "XXII", "1.0", ["2105.00"], "Sorvetes de qualquer espécie"),
     CestCestRow(
         "23.002.00",
         "XXII",
         "2.0",
-        "1806",
+        ["1806", "1901", "2106", "0404"],
         "Preparados para fabricação de sorvete em máquina",
     ),
-    CestCestRow(
-        "23.002.00",
-        "XXII",
-        "2.0",
-        "1901",
-        "Preparados para fabricação de sorvete em máquina",
-    ),
-    CestCestRow(
-        "23.002.00",
-        "XXII",
-        "2.0",
-        "2106",
-        "Preparados para fabricação de sorvete em máquina",
-    ),
-    CestCestRow(
-        "23.002.00",
-        "XXII",
-        "2.0",
-        "0404",
-        "Preparados para fabricação de sorvete em máquina",
-    ),
-    CestCestRow("24.001.00", "XXIII", "1.0", "3208", "Tintas, vernizes"),
-    CestCestRow("24.001.00", "XXIII", "1.0", "3209", "Tintas, vernizes"),
-    CestCestRow("24.001.00", "XXIII", "1.0", "3210.00", "Tintas, vernizes"),
+    CestCestRow("24.001.00", "XXIII", "1.0", ["3208", "3209", "3210.00"], "Tintas, vernizes"),
     CestCestRow(
         "24.002.00",
         "XXIII",
         "2.0",
-        "2821",
-        (
-            "Xadrez e pós assemelhados, em embalagem de conteúdo inferior ou igual a 1 kg, "
-            "exceto pigmentos à base de dióxido de titânio classificados no código NCM 3206.11.10"
-        ),
-    ),
-    CestCestRow(
-        "24.002.00",
-        "XXIII",
-        "2.0",
-        "3204.17.00",
-        (
-            "Xadrez e pós assemelhados, em embalagem de conteúdo inferior ou igual a 1 kg, "
-            "exceto pigmentos à base de dióxido de titânio classificados no código NCM 3206.11.10"
-        ),
-    ),
-    CestCestRow(
-        "24.002.00",
-        "XXIII",
-        "2.0",
-        "3206",
+        ["2821", "3204.17.00", "3206"],
         (
             "Xadrez e pós assemelhados, em embalagem de conteúdo inferior ou igual a 1 kg, "
             "exceto pigmentos à base de dióxido de titânio classificados no código NCM 3206.11.10"
@@ -7797,27 +6408,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "24.002.01",
         "XXIII",
         "2.1",
-        "2821",
-        (
-            "Xadrez e pós assemelhados, em embalagem de conteúdo superior a 1 kg, exceto "
-            "pigmentos à base de dióxido de titânio classificados no código NCM 3206.11.10"
-        ),
-    ),
-    CestCestRow(
-        "24.002.01",
-        "XXIII",
-        "2.1",
-        "3204.17.00",
-        (
-            "Xadrez e pós assemelhados, em embalagem de conteúdo superior a 1 kg, exceto "
-            "pigmentos à base de dióxido de titânio classificados no código NCM 3206.11.10"
-        ),
-    ),
-    CestCestRow(
-        "24.002.01",
-        "XXIII",
-        "2.1",
-        "3206",
+        ["2821", "3204.17.00", "3206"],
         (
             "Xadrez e pós assemelhados, em embalagem de conteúdo superior a 1 kg, exceto "
             "pigmentos à base de dióxido de titânio classificados no código NCM 3206.11.10"
@@ -7827,35 +6418,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "24.003.00",
         "XXIII",
         "3.0",
-        "3204",
-        "Corantes para aplicação em bases, tintas e vernizes",
-    ),
-    CestCestRow(
-        "24.003.00",
-        "XXIII",
-        "3.0",
-        "3205.00.00",
-        "Corantes para aplicação em bases, tintas e vernizes",
-    ),
-    CestCestRow(
-        "24.003.00",
-        "XXIII",
-        "3.0",
-        "3206",
-        "Corantes para aplicação em bases, tintas e vernizes",
-    ),
-    CestCestRow(
-        "24.003.00",
-        "XXIII",
-        "3.0",
-        "3212",
+        ["3204", "3205.00.00", "3206", "3212"],
         "Corantes para aplicação em bases, tintas e vernizes",
     ),
     CestCestRow(
         "25.001.00",
         "XXIV",
         "1.0",
-        "8702.10.00",
+        ["8702.10.00"],
         (
             "Veículos automóveis para transporte de 10 pessoas ou mais, incluindo o motorista, "
             "unicamente com motor de pistão, de ignição por compressão (diesel ou semidiesel), "
@@ -7867,7 +6437,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.002.00",
         "XXIV",
         "2.0",
-        "8702.40.90",
+        ["8702.40.90"],
         (
             "Veículos automóveis para transporte de 10 pessoas ou mais, incluindo o motorista, "
             "unicamente com motor elétrico para propulsão, com volume interno de habitáculo, "
@@ -7878,7 +6448,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.003.00",
         "XXIV",
         "3.0",
-        "8703.21.00",
+        ["8703.21.00"],
         (
             "Automóveis unicamente com motor de pistão alternativo de ignição por centelha "
             "(faísca*), de cilindrada não superior a 1000 cm³"
@@ -7888,7 +6458,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.004.00",
         "XXIV",
         "4.0",
-        "8703.22.10",
+        ["8703.22.10"],
         (
             "Automóveis unicamente com motor de pistão alternativo de ignição por centelha "
             "(faísca*), de cilindrada superior a 1000 cm³, mas não superior a 1500 cm³, com "
@@ -7900,7 +6470,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.005.00",
         "XXIV",
         "5.0",
-        "8703.22.90",
+        ["8703.22.90"],
         (
             "Outros automóveis unicamente com motor de pistão alternativo de ignição por "
             "centelha (faísca*), de cilindrada superior a 1000 cm³, mas não superior a 1500 cm³, "
@@ -7911,7 +6481,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.006.00",
         "XXIV",
         "6.0",
-        "8703.23.10",
+        ["8703.23.10"],
         (
             "Automóveis unicamente com motor de pistão alternativo de ignição por centelha "
             "(faísca*), de cilindrada superior a 1500 cm³, mas não superior a 3000 cm³, com "
@@ -7923,7 +6493,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.007.00",
         "XXIV",
         "7.0",
-        "8703.23.90",
+        ["8703.23.90"],
         (
             "Outros automóveis unicamente com motor de pistão alternativo de ignição por "
             "centelha (faísca*), de cilindrada superior a 1500 cm³, mas não superior a 3000 cm³, "
@@ -7934,7 +6504,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.008.00",
         "XXIV",
         "8.0",
-        "8703.24.10",
+        ["8703.24.10"],
         (
             "Automóveis unicamente com motor de pistão alternativo de ignição por centelha "
             "(faísca*), de cilindrada superior a 3000 cm³, com capacidade de transporte de "
@@ -7946,7 +6516,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.009.00",
         "XXIV",
         "9.0",
-        "8703.24.90",
+        ["8703.24.90"],
         (
             "Outros automóveis unicamente com motor de pistão alternativo de ignição por "
             "centelha (faísca*), de cilindrada superior a 3000 cm³, exceto carro celular, carro "
@@ -7957,7 +6527,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.010.00",
         "XXIV",
         "10.0",
-        "8703.32.10",
+        ["8703.32.10"],
         (
             "Automóveis unicamente com motor diesel ou semidiesel, de cilindrada superior a 1500 "
             "cm³, mas não superior a 2500 cm³, com capacidade de transporte de pessoas sentadas "
@@ -7969,7 +6539,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.011.00",
         "XXIV",
         "11.0",
-        "8703.32.90",
+        ["8703.32.90"],
         (
             "Outros automóveis unicamente com motor diesel ou semidiesel, de cilindrada superior "
             "a 1500 cm³, mas não superior a 2500 cm³, exceto ambulância, carro celular e carro "
@@ -7980,7 +6550,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.012.00",
         "XXIV",
         "12.0",
-        "8703.33.10",
+        ["8703.33.10"],
         (
             "Automóveis unicamente com motor diesel ou semidiesel, de cilindrada superior a 2500 "
             "cm³, com capacidade de transporte de pessoas sentadas inferior ou igual a 6, "
@@ -7991,7 +6561,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.013.00",
         "XXIV",
         "13.0",
-        "8703.33.90",
+        ["8703.33.90"],
         (
             "Outros automóveis unicamente com motor diesel ou semidiesel, de cilindrada superior "
             "a 2500 cm³, exceto carro celular e carro funerário"
@@ -8001,7 +6571,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.014.00",
         "XXIV",
         "14.0",
-        "8704.21.10",
+        ["8704.21.10"],
         (
             "Veículos automóveis para transporte de mercadorias, de peso em carga máxima não "
             "superior a 5 toneladas, chassis com motor diesel ou semidiesel e cabina, exceto "
@@ -8012,7 +6582,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.015.00",
         "XXIV",
         "15.0",
-        "8704.21.20",
+        ["8704.21.20"],
         (
             "Veículos automóveis para transporte de mercadorias, de peso em carga máxima não "
             "superior a 5 toneladas, com motor diesel ou semidiesel, com caixa basculante, "
@@ -8023,7 +6593,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.016.00",
         "XXIV",
         "16.0",
-        "8704.21.30",
+        ["8704.21.30"],
         (
             "Veículos automóveis para transporte de mercadorias, de peso em carga máxima não "
             "superior a 5 toneladas, frigoríficos ou isotérmicos, com motor diesel ou "
@@ -8034,7 +6604,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.017.00",
         "XXIV",
         "17.0",
-        "8704.21.90",
+        ["8704.21.90"],
         (
             "Outros veículos automóveis para transporte de mercadorias, de peso em carga máxima "
             "não superior a 5 toneladas, com motor diesel ou semidiesel, exceto carro-forte para "
@@ -8045,7 +6615,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.018.00",
         "XXIV",
         "18.0",
-        "8704.31.10",
+        ["8704.31.10"],
         (
             "Veículos automóveis para transporte de mercadorias, de peso em carga máxima não "
             "superior a 5 toneladas, com motor a explosão, chassis e cabina, exceto caminhão de "
@@ -8056,7 +6626,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.019.00",
         "XXIV",
         "19.0",
-        "8704.31.20",
+        ["8704.31.20"],
         (
             "Veículos automóveis para transporte de mercadorias, de peso em carga máxima não "
             "superior a 5 toneladas, com motor explosão com caixa basculante, exceto caminhão de "
@@ -8067,7 +6637,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.020.00",
         "XXIV",
         "20.0",
-        "8704.31.30,",
+        ["8704.31.30,"],
         (
             "Veículos automóveis para transporte de mercadorias, de peso em carga máxima não "
             "superior a 5 toneladas, frigoríficos ou isotérmicos com motor explosão, exceto "
@@ -8078,7 +6648,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.021.00",
         "XXIV",
         "21.0",
-        "8704.31.90,",
+        ["8704.31.90,"],
         (
             "Outros veículos automóveis para transporte de mercadorias, de peso em carga máxima "
             "não superior a 5 toneladas, com motor a explosão, exceto carro-forte para "
@@ -8089,7 +6659,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.022.00",
         "XXIV",
         "22.0",
-        "8702.20.00",
+        ["8702.20.00"],
         (
             "Veículos automóveis para transporte de 10 pessoas ou mais, incluindo o motorista, "
             "com motor de pistão, de ignição por compressão (diesel ou semidiesel) e um motor "
@@ -8101,7 +6671,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.023.00",
         "XXIV",
         "23.0",
-        "8702.30.00",
+        ["8702.30.00"],
         (
             "Veículos automóveis para transporte de 10 pessoas ou mais, incluindo o motorista, "
             "com motor de pistão alternativo, de ignição por centelha (faísca) e um motor "
@@ -8113,7 +6683,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.024.00",
         "XXIV",
         "24.0",
-        "8702.90.00",
+        ["8702.90.00"],
         (
             "Outros veículos automóveis para transporte de 10 pessoas ou mais, incluindo o "
             "motorista, com volume interno de habitáculo, destinado a passageiros e motorista, "
@@ -8124,7 +6694,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.025.00",
         "XXIV",
         "25.0",
-        "8703.40.00",
+        ["8703.40.00"],
         (
             "Automóveis equipados para propulsão, simultaneamente, com um motor de pistão "
             "alternativo de ignição por centelha (faísca*) e um motor elétrico, exceto os "
@@ -8136,7 +6706,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.026.00",
         "XXIV",
         "26.0",
-        "8703.50.00",
+        ["8703.50.00"],
         (
             "Automóveis equipados para propulsão, simultaneamente, com um motor de pistão por "
             "compressão (diesel ou semidiesel) e um motor elétrico, exceto os suscetíveis de "
@@ -8148,7 +6718,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.027.00",
         "XXIV",
         "27.0",
-        "8703.60.00",
+        ["8703.60.00"],
         (
             "Automóveis equipados para propulsão, simultaneamente, com um motor de pistão "
             "alternativo de ignição por centelha (faísca*) e um motor elétrico, suscetíveis de "
@@ -8160,7 +6730,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.028.00",
         "XXIV",
         "28.0",
-        "8703.70.00",
+        ["8703.70.00"],
         (
             "Automóveis equipados para propulsão, simultaneamente, com um motor de pistão por "
             "compressão (diesel ou semidiesel) e um motor elétrico, suscetíveis de serem "
@@ -8172,14 +6742,14 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.029.00",
         "XXIV",
         "29.0",
-        "8703.80.00",
+        ["8703.80.00"],
         "Outros veículos, equipados unicamente com motor elétrico para propulsão",
     ),
     CestCestRow(
         "25.030.00",
         "XXIV",
         "30.0",
-        "8704.41.00",
+        ["8704.41.00"],
         (
             "Outros veículos para transportes de mercadorias equipados para propulsão, "
             "simultaneamente, com motor de pistão de ignição por compressão (diesel ou "
@@ -8191,7 +6761,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.031.00",
         "XXIV",
         "31.0",
-        "8704.51.00",
+        ["8704.51.00"],
         (
             "Outros veículos para transportes de mercadorias equipados para propulsão, "
             "simultaneamente, com motor de pistão de ignição por centelha (faísca) e motor "
@@ -8203,7 +6773,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "25.032.00",
         "XXIV",
         "32.0",
-        "8704.60.00",
+        ["8704.60.00"],
         (
             "Outros veículos para transporte de mercadorias, unicamente com motor elétrico para "
             "propulsão, exceto veículo de peso em carga máxima superior a 3,9 toneladas"
@@ -8213,7 +6783,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "26.001.00",
         "XXV",
         "1.0",
-        "8711",
+        ["8711"],
         (
             "Motocicletas (incluídos os ciclomotores) e outros ciclos equipados com motor "
             "auxiliar, mesmo com carro lateral, exceto os classificados no CEST 26.001.01; "
@@ -8224,49 +6794,55 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "26.001.01",
         "XXV",
         "1.1",
-        "8711",
+        ["8711"],
         (
             "Bicicletas e outros ciclos (incluídos os triciclos) com propulsão de motor elétrico "
             "auxiliar assistido pela força humana."
         ),
     ),
-    CestCestRow("28.001.00", "XXVI", "1.0", "3303.00.10", "Perfumes (extratos)"),
-    CestCestRow("28.002.00", "XXVI", "2.0", "3303.00.20", "Águas-de-colônia"),
-    CestCestRow("28.003.00", "XXVI", "3.0", "3304.10.00", "Produtos de maquiagem para os lábios"),
+    CestCestRow("28.001.00", "XXVI", "1.0", ["3303.00.10"], "Perfumes (extratos)"),
+    CestCestRow("28.002.00", "XXVI", "2.0", ["3303.00.20"], "Águas-de-colônia"),
+    CestCestRow("28.003.00", "XXVI", "3.0", ["3304.10.00"], "Produtos de maquiagem para os lábios"),
     CestCestRow(
         "28.004.00",
         "XXVI",
         "4.0",
-        "3304.20.10",
+        ["3304.20.10"],
         "Sombra, delineador, lápis para sobrancelhas e rímel",
     ),
     CestCestRow(
         "28.005.00",
         "XXVI",
         "5.0",
-        "3304.20.90",
+        ["3304.20.90"],
         "Outros produtos de maquiagem para os olhos",
     ),
-    CestCestRow("28.006.00", "XXVI", "6.0", "3304.30.00", "Preparações para manicuros e pedicuros"),
+    CestCestRow(
+        "28.006.00",
+        "XXVI",
+        "6.0",
+        ["3304.30.00"],
+        "Preparações para manicuros e pedicuros",
+    ),
     CestCestRow(
         "28.007.00",
         "XXVI",
         "7.0",
-        "3304.91.00",
+        ["3304.91.00"],
         "Pós para maquiagem, incluindo os compactos",
     ),
     CestCestRow(
         "28.008.00",
         "XXVI",
         "8.0",
-        "3304.99.10",
+        ["3304.99.10"],
         "Cremes de beleza, cremes nutritivos e loções tônicas",
     ),
     CestCestRow(
         "28.009.00",
         "XXVI",
         "9.0",
-        "3304.99.90",
+        ["3304.99.90"],
         (
             "Outros produtos de beleza ou de maquiagem preparados e preparações para conservação "
             "ou cuidados da pele, exceto as preparações antissolares e os bronzeadores"
@@ -8276,31 +6852,31 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "28.010.00",
         "XXVI",
         "10.0",
-        "3304.99.90",
+        ["3304.99.90"],
         "Preparações antissolares e os bronzeadores",
     ),
-    CestCestRow("28.011.00", "XXVI", "11.0", "3305.10.00", "Xampus para o cabelo"),
+    CestCestRow("28.011.00", "XXVI", "11.0", ["3305.10.00"], "Xampus para o cabelo"),
     CestCestRow(
         "28.012.00",
         "XXVI",
         "12.0",
-        "3305.20.00",
+        ["3305.20.00"],
         "Preparações para ondulação ou alisamento, permanentes, dos cabelos",
     ),
-    CestCestRow("28.013.00", "XXVI", "13.0", "3305.90.00", "Outras preparações capilares"),
-    CestCestRow("28.014.00", "XXVI", "14.0", "3305.90.00", "Tintura para o cabelo"),
+    CestCestRow("28.013.00", "XXVI", "13.0", ["3305.90.00"], "Outras preparações capilares"),
+    CestCestRow("28.014.00", "XXVI", "14.0", ["3305.90.00"], "Tintura para o cabelo"),
     CestCestRow(
         "28.015.00",
         "XXVI",
         "15.0",
-        "3307.10.00",
+        ["3307.10.00"],
         "Preparações para barbear (antes, durante ou após)",
     ),
     CestCestRow(
         "28.016.00",
         "XXVI",
         "16.0",
-        "3307.20.10",
+        ["3307.20.10"],
         (
             "Desodorantes (desodorizantes) corporais líquidos, exceto os classificados no CEST "
             "28.016.01"
@@ -8310,58 +6886,64 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "28.016.01",
         "XXVI",
         "16.1",
-        "3307.20.10",
+        ["3307.20.10"],
         "Loções e óleos desodorantes hidratantes líquidos",
     ),
-    CestCestRow("28.016.02", "XXVI", "16.2", "3307.20.10", "Antiperspirantes líquidos"),
+    CestCestRow("28.016.02", "XXVI", "16.2", ["3307.20.10"], "Antiperspirantes líquidos"),
     CestCestRow(
         "28.017.00",
         "XXVI",
         "17.0",
-        "3307.20.90",
+        ["3307.20.90"],
         "Outros desodorantes (desodorizantes) corporais, exceto os classificados no CEST 28.017.01",
     ),
     CestCestRow(
         "28.017.01",
         "XXVI",
         "17.1",
-        "3307.20.90",
+        ["3307.20.90"],
         "Outras loções e óleos desodorantes hidratantes",
     ),
-    CestCestRow("28.017.02", "XXVI", "17.2", "3307.20.90", "Outros antiperspirantes"),
+    CestCestRow("28.017.02", "XXVI", "17.2", ["3307.20.90"], "Outros antiperspirantes"),
     CestCestRow(
         "28.018.00",
         "XXVI",
         "18.0",
-        "3307.90.00",
+        ["3307.90.00"],
         "Outros produtos de perfumaria ou de toucador preparados",
     ),
-    CestCestRow("28.019.00", "XXVI", "19.0", "3307.90.00", "Outras preparações cosméticas"),
+    CestCestRow("28.019.00", "XXVI", "19.0", ["3307.90.00"], "Outras preparações cosméticas"),
     CestCestRow(
         "28.020.00",
         "XXVI",
         "20.0",
-        "3401.11.90",
+        ["3401.11.90"],
         "Sabões de toucador em barras, pedaços ou figuras moldados, exceto CEST 28.020.01",
     ),
-    CestCestRow("28.020.01", "XXVI", "20.1", "3401.11.90", "Lenços umedecidos"),
+    CestCestRow("28.020.01", "XXVI", "20.1", ["3401.11.90"], "Lenços umedecidos"),
     CestCestRow(
         "28.021.00",
         "XXVI",
         "21.0",
-        "3401.19.00",
+        ["3401.19.00"],
         (
             "Outros sabões, produtos e preparações orgânicos tensoativos, inclusive papel, "
             "pastas (ouates), feltros e falsos tecidos, impregnados, revestidos ou recobertos de "
             "sabão ou de detergentes"
         ),
     ),
-    CestCestRow("28.022.00", "XXVI", "22.0", "3401.20.10", "Sabões de toucador sob outras formas"),
+    CestCestRow(
+        "28.022.00",
+        "XXVI",
+        "22.0",
+        ["3401.20.10"],
+        "Sabões de toucador sob outras formas",
+    ),
     CestCestRow(
         "28.023.00",
         "XXVI",
         "23.0",
-        "3401.30.00",
+        ["3401.30.00"],
         (
             "Produtos e preparações orgânicos tensoativos para lavagem da pele, em forma de "
             "líquido ou de creme, acondicionados para venda a retalho, mesmo contendo sabão"
@@ -8371,24 +6953,30 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "28.024.00",
         "XXVI",
         "24.0",
-        "4818.20.00",
+        ["4818.20.00"],
         "Lenços de papel, incluindo os de desmaquiar",
     ),
-    CestCestRow("28.024.01", "XXVI", "24.1", "4818.20.00", "Toalhas de mão"),
-    CestCestRow("28.025.00", "XXVI", "25.0", "8214.10.00", "Apontadores de lápis para maquiagem"),
-    CestCestRow("28.025.01", "XXVI", "25.1", "8214.10.00", "Espátulas, abre-cartas e raspadeiras"),
+    CestCestRow("28.024.01", "XXVI", "24.1", ["4818.20.00"], "Toalhas de mão"),
+    CestCestRow("28.025.00", "XXVI", "25.0", ["8214.10.00"], "Apontadores de lápis para maquiagem"),
+    CestCestRow(
+        "28.025.01",
+        "XXVI",
+        "25.1",
+        ["8214.10.00"],
+        "Espátulas, abre-cartas e raspadeiras",
+    ),
     CestCestRow(
         "28.025.02",
         "XXVI",
         "25.2",
-        "8214.10.00",
+        ["8214.10.00"],
         "Lâminas de espátulas, de abre-cartas, de raspadeiras e de apontadores de lápis",
     ),
     CestCestRow(
         "28.026.00",
         "XXVI",
         "26.0",
-        "8214.20.00",
+        ["8214.20.00"],
         (
             "Utensílios e sortidos de utensílios de manicuros ou de pedicuros (incluindo as "
             "limas para unhas)"
@@ -8398,7 +6986,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "28.027.00",
         "XXVI",
         "27.0",
-        "9603.29.00",
+        ["9603.29.00"],
         (
             "Escovas e pincéis de barba, escovas para cabelos, para cílios ou para unhas e "
             "outras escovas de toucador de pessoas"
@@ -8408,7 +6996,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "28.027.01",
         "XXVI",
         "27.1",
-        "9603.29.00",
+        ["9603.29.00"],
         (
             "Vassouras e escovas, mesmo constituindo partes de máquinas, de aparelhos ou de "
             "veículos, vassouras mecânicas de uso manual não motorizadas, pincéis e espanadores; "
@@ -8420,173 +7008,187 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "28.028.00",
         "XXVI",
         "28.0",
-        "9603.30.00",
+        ["9603.30.00"],
         "Pincéis para aplicação de produtos cosméticos",
     ),
     CestCestRow(
         "28.028.01",
         "XXVI",
         "28.1",
-        "9603.30.00",
+        ["9603.30.00"],
         "Pincéis e escovas, para artistas e pincéis de escrever",
     ),
     CestCestRow(
         "28.029.00",
         "XXVI",
         "29.0",
-        "9616.10.00",
+        ["9616.10.00"],
         "Vaporizadores de toucador, suas armações e cabeças de armações",
     ),
     CestCestRow(
         "28.030.00",
         "XXVI",
         "30.0",
-        "9616.20.00",
+        ["9616.20.00"],
         (
             "Borlas ou esponjas para pós ou para aplicação de outros cosméticos ou de produtos "
             "de toucador"
         ),
     ),
-    CestCestRow("28.031.00", "XXVI", "31.0", "4202.1", "Malas e maletas de toucador"),
+    CestCestRow("28.031.00", "XXVI", "31.0", ["4202.1"], "Malas e maletas de toucador"),
     CestCestRow(
         "28.032.00",
         "XXVI",
         "32.0",
-        "9615",
+        ["9615"],
         (
             "Pentes, travessas para cabelo e artigos semelhantes; grampos (alfinetes) para "
             "cabelo; pinças (\u201cpinceguiches\u201d), onduladores, bobs (rolos) e artefatos "
             "semelhantes para penteados, e suas partes"
         ),
     ),
-    CestCestRow("28.033.00", "XXVI", "33.0", "3923.30.90", "Mamadeiras"),
-    CestCestRow("28.033.00", "XXVI", "33.0", "3924.10.00", "Mamadeiras"),
-    CestCestRow("28.033.00", "XXVI", "33.0", "3924.90.00", "Mamadeiras"),
-    CestCestRow("28.033.00", "XXVI", "33.0", "4014.90.90", "Mamadeiras"),
-    CestCestRow("28.033.00", "XXVI", "33.0", "7013", "Mamadeiras"),
+    CestCestRow(
+        "28.033.00",
+        "XXVI",
+        "33.0",
+        ["3923.30.90", "3924.10.00", "3924.90.00", "4014.90.90", "7013"],
+        "Mamadeiras",
+    ),
     CestCestRow(
         "28.034.00",
         "XXVI",
         "34.0",
-        "4014.90.90",
+        ["4014.90.90"],
         "Chupetas e bicos para mamadeiras e para chupetas",
     ),
     CestCestRow(
         "28.035.00",
         "XXVI",
         "35.0",
-        "1211.90.90",
+        ["1211.90.90"],
         "Outras plantas e partes, para perfumaria, medicina e semelhantes",
     ),
     CestCestRow(
         "28.036.00",
         "XXVI",
         "36.0",
-        "3926.20.00",
+        ["3926.20.00"],
         "Vestuário e seus acessórios, de plásticos, inclusive luvas",
     ),
     CestCestRow(
         "28.037.00",
         "XXVI",
         "37.0",
-        "3926.40.00",
+        ["3926.40.00"],
         "Estatuetas e outros objetos de ornamentação, de plásticos",
     ),
-    CestCestRow("28.038.00", "XXVI", "38.0", "3926.90.90", "Outras obras de plásticos"),
-    CestCestRow("28.039.00", "XXVI", "39.0", "4202.22.10", "Bolsas de folhas de plástico"),
-    CestCestRow("28.040.00", "XXVI", "40.0", "4202.22.20", "Bolsas de matérias têxteis"),
-    CestCestRow("28.041.00", "XXVI", "41.0", "4202.29.00", "Bolsas de outras matérias"),
+    CestCestRow("28.038.00", "XXVI", "38.0", ["3926.90.90"], "Outras obras de plásticos"),
+    CestCestRow("28.039.00", "XXVI", "39.0", ["4202.22.10"], "Bolsas de folhas de plástico"),
+    CestCestRow("28.040.00", "XXVI", "40.0", ["4202.22.20"], "Bolsas de matérias têxteis"),
+    CestCestRow("28.041.00", "XXVI", "41.0", ["4202.29.00"], "Bolsas de outras matérias"),
     CestCestRow(
         "28.042.00",
         "XXVI",
         "42.0",
-        "4202.39.00",
+        ["4202.39.00"],
         "Artigos de bolsos/bolsas, de outras matérias",
     ),
     CestCestRow(
         "28.043.00",
         "XXVI",
         "43.0",
-        "4202.92.00",
+        ["4202.92.00"],
         "Outros artefatos, de folhas de plásticos ou matérias têxteis",
     ),
-    CestCestRow("28.044.00", "XXVI", "44.0", "4202.99.00", "Outros artefatos, de outras matérias"),
+    CestCestRow(
+        "28.044.00",
+        "XXVI",
+        "44.0",
+        ["4202.99.00"],
+        "Outros artefatos, de outras matérias",
+    ),
     CestCestRow(
         "28.045.00",
         "XXVI",
         "45.0",
-        "4819.20.00",
+        ["4819.20.00"],
         "Caixas e cartonagens, dobráveis, de papel/cartão, não ondulados",
     ),
     CestCestRow(
         "28.046.00",
         "XXVI",
         "46.0",
-        "4819.40.00",
+        ["4819.40.00"],
         "Outros sacos, bolsas e cartuchos, de papel ou cartão",
     ),
     CestCestRow(
         "28.047.00",
         "XXVI",
         "47.0",
-        "4821.10.00",
+        ["4821.10.00"],
         "Etiquetas de papel ou cartão, impressas",
     ),
     CestCestRow(
         "28.048.00",
         "XXVI",
         "48.0",
-        "4911.10.90",
+        ["4911.10.90"],
         "Outros impressos publicitários, catálogos comerciais e semelhantes",
     ),
     CestCestRow(
         "28.049.00",
         "XXVI",
         "49.0",
-        "6115.99.00",
+        ["6115.99.00"],
         "Outras meias de malha de outras matérias têxteis",
     ),
     CestCestRow(
         "28.050.00",
         "XXVI",
         "50.0",
-        "6217.10.00",
+        ["6217.10.00"],
         "Outros acessórios confeccionados, de vestuário",
     ),
     CestCestRow(
         "28.051.00",
         "XXVI",
         "51.0",
-        "6302.60.00",
+        ["6302.60.00"],
         "Roupas de toucador/cozinha, de tecidos atoalhados de algodão",
     ),
     CestCestRow(
         "28.052.00",
         "XXVI",
         "52.0",
-        "6307.90.90",
+        ["6307.90.90"],
         "Outros artefatos têxteis confeccionados",
     ),
     CestCestRow(
         "28.053.00",
         "XXVI",
         "53.0",
-        "6506.99.00",
+        ["6506.99.00"],
         "Chapéus e outros artefatos de outras matérias, exceto de malha",
     ),
     CestCestRow(
         "28.054.00",
         "XXVI",
         "54.0",
-        "9505.90.00",
+        ["9505.90.00"],
         "Artigos para outras festas, carnaval ou outros divertimentos",
     ),
-    CestCestRow("28.055.00", "XXVI", "55.0", "Capítulo 33", "Produtos destinados à higiene bucal"),
+    CestCestRow(
+        "28.055.00",
+        "XXVI",
+        "55.0",
+        ["Capítulo 33"],
+        "Produtos destinados à higiene bucal",
+    ),
     CestCestRow(
         "28.056.00",
         "XXVI",
         "56.0",
-        "Capítulos 33 e 34",
+        ["Capítulos 33 e 34"],
         (
             "Outros produtos cosméticos e de higiene pessoal não relacionados em outros itens "
             "deste anexo"
@@ -8596,7 +7198,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "28.057.00",
         "XXVI",
         "57.0",
-        "Capítulos 14, 39, 40, 44, 48, 63, 64, 65, 67, 70, 82, 90 e 96",
+        ["Capítulos 14, 39, 40, 44, 48, 63, 64, 65, 67, 70, 82, 90 e 96"],
         (
             "Outros artigos destinados a cuidados pessoais não relacionados em outros itens "
             "deste anexo"
@@ -8606,7 +7208,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "28.058.00",
         "XXVI",
         "58.0",
-        "Capítulos 39, 42, 48, 52, 61, 71, 83, 90 e 91",
+        ["Capítulos 39, 42, 48, 52, 61, 71, 83, 90 e 91"],
         (
             "Acessórios (por exemplo, bijuterias, relógios, óculos de sol, bolsas, mochilas, "
             "frasqueiras, carteiras, porta-cartões, porta-documentos, porta-celulares e "
@@ -8618,1231 +7220,134 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "28.059.00",
         "XXVI",
         "59.0",
-        "Capítulos 61, 62 e 64",
+        ["Capítulos 61, 62 e 64"],
         "Vestuário e seus acessórios; calçados, polainas e artefatos semelhantes, e suas partes",
     ),
     CestCestRow(
         "28.060.00",
         "XXVI",
         "60.0",
-        "Capítulos 42, 52, 55, 58, 63 e 65",
+        ["Capítulos 42, 52, 55, 58, 63 e 65"],
         "Outros artigos de vestuário em geral, exceto os relacionados no item anterior",
     ),
     CestCestRow(
         "28.061.00",
         "XXVI",
         "61.0",
-        "Capítulos 39, 40, 52, 56, 62, 63, 66, 69, 70, 73, 76, 82, 83, 84, 91, 94 e 96",
+        ["Capítulos 39, 40, 52, 56, 62, 63, 66, 69, 70, 73, 76, 82, 83, 84, 91, 94 e 96"],
         "Artigos de casa",
     ),
     CestCestRow(
         "28.062.00",
         "XXVI",
         "62.0",
-        "Capítulos 13 e 15 a 23",
+        ["Capítulos 13 e 15 a 23"],
         "Produtos das indústrias alimentares e bebidas",
     ),
     CestCestRow(
         "28.063.00",
         "XXVI",
         "63.0",
-        "Capítulos 22, 27, 28, 29, 33, 34, 35, 38, 39, 63, 68, 73, 84, 85 e 96",
+        ["Capítulos 22, 27, 28, 29, 33, 34, 35, 38, 39, 63, 68, 73, 84, 85 e 96"],
         "Produtos de limpeza e conservação doméstica",
     ),
-    CestCestRow("28.064.00", "XXVI", "64.0", "Capítulos 39, 49, 95, 96", "Artigos infantis"),
+    CestCestRow("28.064.00", "XXVI", "64.0", ["Capítulos 39, 49, 95, 96"], "Artigos infantis"),
     CestCestRow(
         "28.999.00",
         "XXVI",
         "999.0",
-        None,
+        [],
         (
             "Outros produtos comercializados pelo sistema de marketing direto porta-a-porta a "
             "consumidor final não relacionados em outros itens deste anexo"
         ),
     ),
     CestCestRow(
-        "03.003.00",
-        "XXVII",
-        "3.0",
-        "2201.10.00",
-        "Água mineral, gasosa ou não, ou potável, naturais, em embalagem de vidro descartável",
-    ),
-    CestCestRow(
-        "03.003.00",
-        "XXVII",
-        "3.0",
-        "2201.90.00",
-        "Água mineral, gasosa ou não, ou potável, naturais, em embalagem de vidro descartável",
-    ),
-    CestCestRow(
-        "03.005.00",
-        "XXVII",
-        "5.0",
-        "2201.10.00",
-        "Água mineral, gasosa ou não, ou potável, naturais, em copo plástico descartável",
-    ),
-    CestCestRow(
-        "03.005.00",
-        "XXVII",
-        "5.0",
-        "2201.90.00",
-        "Água mineral, gasosa ou não, ou potável, naturais, em copo plástico descartável",
-    ),
-    CestCestRow(
-        "03.006.00",
-        "XXVII",
-        "6.0",
-        "2201",
-        (
-            "Outras águas minerais, gasosa ou não, ou potável, naturais; exceto as classificadas "
-            "no CEST 03.003.00, 03.003.01, 03.005.00, 03.005.01 a 03.005.05, 03.024.00 e "
-            "03.025.00"
-        ),
-    ),
-    CestCestRow(
-        "03.007.00",
-        "XXVII",
-        "7.0",
-        "2202.10.00",
-        "Água aromatizada artificialmente, exceto os refrescos e refrigerantes",
-    ),
-    CestCestRow(
-        "03.008.00",
-        "XXVII",
-        "8.0",
-        "2202.99.00",
-        (
-            "Outras águas minerais, gasosa ou não, ou potável, naturais, inclusive gaseificadas "
-            "ou aromatizadas artificialmente, exceto os refrescos e refrigerantes"
-        ),
-    ),
-    CestCestRow(
-        "03.010.00",
-        "XXVII",
-        "9.0",
-        "2202",
-        "Refrigerante em garrafa com capacidade igual ou superior a 600ml",
-    ),
-    CestCestRow("03.010.00", "XXVII", "10.0", "2202.10.00", "Refrigerante em vidro descartável"),
-    CestCestRow("03.010.00", "XXVII", "10.0", "2202.99.00", "Refrigerante em vidro descartável"),
-    CestCestRow(
-        "03.011.00",
-        "XXVII",
-        "11.0",
-        "2202.10.00",
-        (
-            "Demais refrigerantes, exceto os classificados no CEST 03.010.00, 03.010.01, "
-            "03.010.02 e 03.011.01"
-        ),
-    ),
-    CestCestRow(
-        "03.011.00",
-        "XXVII",
-        "11.0",
-        "2202.99.00",
-        (
-            "Demais refrigerantes, exceto os classificados no CEST 03.010.00, 03.010.01, "
-            "03.010.02 e 03.011.01"
-        ),
-    ),
-    CestCestRow("03.013.00", "XXVII", "12.0", "2106.90", "Bebidas energéticas em lata"),
-    CestCestRow("03.013.00", "XXVII", "12.0", "2202.99.00", "Bebidas energéticas em lata"),
-    CestCestRow("03.015.00", "XXVII", "16.0", "2106.90", "Bebidas hidroeletrolíticas"),
-    CestCestRow("03.015.00", "XXVII", "16.0", "2202.99.00", "Bebidas hidroeletrolíticas"),
-    CestCestRow(
-        "03.022.00",
-        "XXVII",
-        "18",
-        "2202.91.00",
-        "Cerveja sem álcool em garrafa de vidro retornável",
-    ),
-    CestCestRow(
-        "17.110.00",
-        "XXVII",
-        "19",
-        "2202.10.00",
-        "Refrescos e outras bebidas prontas para beber à base de chá e mate",
-    ),
-    CestCestRow(
-        "17.111.00",
-        "XXVII",
-        "20",
-        "2202.10.00",
-        (
-            "Refrescos e outras bebidas não alcoólicas, exceto os refrigerantes e as demais "
-            "bebidas nos CEST 03.007.00 e 17.110.00"
-        ),
-    ),
-    CestCestRow(
-        "17.112.00",
-        "XXVII",
-        "21.0",
-        "2202.99.00",
-        (
-            "Néctares de frutas e outras bebidas não alcoólicas prontas para beber, exceto "
-            "bebidas hidroeletrolíticas e energéticos"
-        ),
-    ),
-    CestCestRow("17.113.00", "XXVII", "22", "2101.20", "Bebidas prontas à base de mate ou chá"),
-    CestCestRow("17.113.00", "XXVII", "22", "2202.99.00", "Bebidas prontas à base de mate ou chá"),
-    CestCestRow("17.114.00", "XXVII", "23", "2202.99.00", "Bebidas prontas à base de café"),
-    CestCestRow(
-        "17.115.00",
-        "XXVII",
-        "25",
-        "2202.99.00",
-        (
-            "Bebidas alimentares prontas à base de soja, leite ou cacau, inclusive os produtos "
-            "denominados bebidas lácteas"
-        ),
-    ),
-    CestCestRow(
-        "03.024.00",
-        "XXVII",
-        "26",
-        "2201.10.00",
-        (
-            "Água mineral em embalagens retornáveis com capacidade igual ou superior a 10 (dez) "
-            "e inferior a 20 (vinte) litros"
-        ),
-    ),
-    CestCestRow(
-        "03.025.00",
-        "XXVII",
-        "27",
-        "2201.10.00",
-        (
-            "Água mineral em embalagens retornáveis com capacidade igual ou superior a 20 "
-            "(vinte) litros"
-        ),
-    ),
-    CestCestRow(
-        "03.003.01",
-        "XXVII",
-        "28",
-        "2201.10.00",
-        (
-            "Água mineral, gasosa ou não, ou potável, naturais, adicionadas de sais, em "
-            "embalagem de vidro descartável"
-        ),
-    ),
-    CestCestRow(
-        "03.003.01",
-        "XXVII",
-        "28",
-        "2201.90.00",
-        (
-            "Água mineral, gasosa ou não, ou potável, naturais, adicionadas de sais, em "
-            "embalagem de vidro descartável"
-        ),
-    ),
-    CestCestRow(
-        "03.005.01",
-        "XXVII",
-        "29",
-        "2201.10.00",
-        (
-            "Água mineral, gasosa ou não, ou potável, naturais, adicionadas de sais, em copo "
-            "plástico descartável"
-        ),
-    ),
-    CestCestRow(
-        "03.005.01",
-        "XXVII",
-        "29",
-        "2201.90.00",
-        (
-            "Água mineral, gasosa ou não, ou potável, naturais, adicionadas de sais, em copo "
-            "plástico descartável"
-        ),
-    ),
-    CestCestRow(
-        "03.005.02",
-        "XXVII",
-        "30",
-        "2201.10.00",
-        "Água mineral, gasosa ou não, ou potável, naturais, em jarra descartável",
-    ),
-    CestCestRow(
-        "03.005.02",
-        "XXVII",
-        "30",
-        "2201.90.00",
-        "Água mineral, gasosa ou não, ou potável, naturais, em jarra descartável",
-    ),
-    CestCestRow(
-        "03.005.03",
-        "XXVII",
-        "31",
-        "2201.10.00",
-        (
-            "Água mineral, gasosa ou não, ou potável, naturais, adicionadas de sais, em jarra "
-            "descartável"
-        ),
-    ),
-    CestCestRow(
-        "03.005.03",
-        "XXVII",
-        "31",
-        "2201.90.00",
-        (
-            "Água mineral, gasosa ou não, ou potável, naturais, adicionadas de sais, em jarra "
-            "descartável"
-        ),
-    ),
-    CestCestRow(
-        "03.005.04",
-        "XXVII",
-        "32",
-        "2201.10.00",
-        "Água mineral, gasosa ou não, ou potável, naturais, em demais embalagens descartáveis",
-    ),
-    CestCestRow(
-        "03.005.04",
-        "XXVII",
-        "32",
-        "2201.90.00",
-        "Água mineral, gasosa ou não, ou potável, naturais, em demais embalagens descartáveis",
-    ),
-    CestCestRow(
-        "03.005.05",
-        "XXVII",
-        "33",
-        "2201.10.00",
-        (
-            "Água mineral, gasosa ou não, ou potável, naturais, adicionadas de sais, em demais "
-            "embalagens descartáveis"
-        ),
-    ),
-    CestCestRow(
-        "03.005.05",
-        "XXVII",
-        "33",
-        "2201.90.00",
-        (
-            "Água mineral, gasosa ou não, ou potável, naturais, adicionadas de sais, em demais "
-            "embalagens descartáveis"
-        ),
-    ),
-    CestCestRow("03.010.01", "XXVII", "34", "2202.10.00", "Refrigerante em embalagem pet"),
-    CestCestRow("03.010.01", "XXVII", "34", "2202.99.00", "Refrigerante em embalagem pet"),
-    CestCestRow("03.010.02", "XXVII", "35", "2202.10.00", "Refrigerante em lata"),
-    CestCestRow("03.010.02", "XXVII", "35", "2202.99.00", "Refrigerante em lata"),
-    CestCestRow("03.013.01", "XXVII", "37", "2106.90", "Bebidas energéticas em embalagem PET"),
-    CestCestRow("03.013.01", "XXVII", "37", "2202.99.00", "Bebidas energéticas em embalagem PET"),
-    CestCestRow("03.013.02", "XXVII", "38", "2106.90", "Bebidas energéticas em vidro"),
-    CestCestRow("03.013.02", "XXVII", "38", "2202.99.00", "Bebidas energéticas em vidro"),
-    CestCestRow(
-        "03.022.01",
-        "XXVII",
-        "39",
-        "2202.91.00",
-        "Cerveja sem álcool em garrafa de vidro descartável",
-    ),
-    CestCestRow(
-        "03.022.02",
-        "XXVII",
-        "40",
-        "2202.91.00",
-        "Cerveja sem álcool em garrafa de alumínio",
-    ),
-    CestCestRow("03.022.03", "XXVII", "41", "2202.91.00", "Cerveja sem álcool em lata"),
-    CestCestRow("03.022.04", "XXVII", "42", "2202.91.00", "Cerveja sem álcool em barril"),
-    CestCestRow("03.022.05", "XXVII", "43", "2202.91.00", "Cerveja sem álcool em embalagem PET"),
-    CestCestRow(
-        "03.022.06",
-        "XXVII",
-        "44",
-        "2202.91.00",
-        "Cerveja sem álcool em outras embalagens",
-    ),
-    CestCestRow(
-        "17.047.01",
-        "XXVII",
-        "1.1",
-        "1902.30.00",
-        "Massas alimentícias tipo instantânea, derivadas de farinha de trigo.",
-    ),
-    CestCestRow(
-        "17.048.00",
-        "XXVII",
-        "2",
-        "1902",
-        (
-            "Massas alimentícias, cozidas ou recheadas (de carne ou de outras substâncias) ou "
-            "preparadas de outro modo, exceto as descritas nos CEST 17.047.00, 17.048.01, e "
-            "17.048.02"
-        ),
-    ),
-    CestCestRow(
-        "17.048.02",
-        "XXVII",
-        "3",
-        "1902.20.00",
-        "Massas alimentícias recheadas (mesmo cozidas ou preparadas de outro modo)",
-    ),
-    CestCestRow(
-        "17.049.00",
-        "XXVII",
-        "4",
-        "1902.1",
-        (
-            "Massas alimentícias do tipo comum, não cozidas, nem recheadas, nem preparadas de "
-            "outro modo, não derivadas do trigo"
-        ),
-    ),
-    CestCestRow(
-        "17.049.01",
-        "XXVII",
-        "5",
-        "1902.1",
-        (
-            "Massas alimentícias do tipo sêmola, não cozidas, nem recheadas, nem preparadas de "
-            "outro modo, não derivadas do trigo"
-        ),
-    ),
-    CestCestRow(
-        "17.049.02",
-        "XXVII",
-        "6",
-        "1902.11.00",
-        (
-            "Massas alimentícias do tipo grano duro, não cozidas, nem recheadas, nem preparadas "
-            "de outro modo, que contenham ovos"
-        ),
-    ),
-    CestCestRow(
-        "17.049.03",
-        "XXVII",
-        "7",
-        "1902.19.00",
-        (
-            "Outras massas alimentícias do tipo comum, não cozidas, nem recheadas, nem "
-            "preparadas de outro modo, que não contenham ovos, derivadas de farinha de trigo"
-        ),
-    ),
-    CestCestRow(
-        "17.049.04",
-        "XXVII",
-        "8",
-        "1902.19.00",
-        (
-            "Outras massas alimentícias do tipo sêmola, não cozidas, nem recheadas, nem "
-            "preparadas de outro modo, que não contenham ovos, derivadas do trigo"
-        ),
-    ),
-    CestCestRow(
-        "17.049.05",
-        "XXVII",
-        "9",
-        "1902.19.00",
-        (
-            "Outras massas alimentícias do tipo grano duro, não cozidas, nem recheadas, nem "
-            "preparadas de outro modo, que não contenham ovos"
-        ),
-    ),
-    CestCestRow(
-        "17.049.06",
-        "XXVII",
-        "10",
-        "1902.11.00",
-        (
-            "Massas alimentícias do tipo comum, não cozidas, nem recheadas, nem preparadas de "
-            "outro modo, que contenham ovos, derivadas de farinha de trigo"
-        ),
-    ),
-    CestCestRow(
-        "17.049.07",
-        "XXVII",
-        "11",
-        "1902.11.00",
-        (
-            "Massas alimentícias do tipo sêmola, não cozidas, nem recheadas, nem preparadas de "
-            "outro modo, que contenham ovos, derivadas do trigo"
-        ),
-    ),
-    CestCestRow(
         "17.012.00",
         "XXVII",
         "1",
-        "0402.1",
+        ["0402.1", "0402.2", "0402.9"],
         "Leite em pó, blocos ou grânulos, exceto creme de leite",
     ),
-    CestCestRow(
-        "17.012.00",
-        "XXVII",
-        "1",
-        "0402.2",
-        "Leite em pó, blocos ou grânulos, exceto creme de leite",
-    ),
-    CestCestRow(
-        "17.012.00",
-        "XXVII",
-        "1",
-        "0402.9",
-        "Leite em pó, blocos ou grânulos, exceto creme de leite",
-    ),
-    CestCestRow(
-        "17.014.00",
-        "XXVII",
-        "2",
-        "1901.10.10",
-        "Leite modificado para alimentação de crianças",
-    ),
-    CestCestRow(
-        "17.016.00",
-        "XXVII",
-        "3",
-        "0401.10.10",
-        (
-            "Leite \u201clonga vida\u201d (UHT - \u201cUltra High Temperature\u201d), em "
-            "recipiente de conteúdo inferior ou igual a 2 litros"
-        ),
-    ),
-    CestCestRow(
-        "17.016.00",
-        "XXVII",
-        "3",
-        "0401.20.10",
-        (
-            "Leite \u201clonga vida\u201d (UHT - \u201cUltra High Temperature\u201d), em "
-            "recipiente de conteúdo inferior ou igual a 2 litros"
-        ),
-    ),
-    CestCestRow(
-        "17.016.01",
-        "XXVII",
-        "4",
-        "0401.10.10",
-        (
-            "Leite \u201clonga vida\u201d (UHT - \u201cUltra High Temperature\u201d), em "
-            "recipiente de conteúdo superior a 2 litros e inferior ou igual a 5 litros"
-        ),
-    ),
-    CestCestRow(
-        "17.016.01",
-        "XXVII",
-        "4",
-        "0401.20.10",
-        (
-            "Leite \u201clonga vida\u201d (UHT - \u201cUltra High Temperature\u201d), em "
-            "recipiente de conteúdo superior a 2 litros e inferior ou igual a 5 litros"
-        ),
-    ),
-    CestCestRow(
-        "17.017.00",
-        "XXVII",
-        "5",
-        "0401.40.10",
-        "Leite em recipiente de conteúdo inferior ou igual a 1 litro",
-    ),
-    CestCestRow(
-        "17.017.00",
-        "XXVII",
-        "5",
-        "0401.50.10",
-        "Leite em recipiente de conteúdo inferior ou igual a 1 litro",
-    ),
-    CestCestRow(
-        "17.017.01",
-        "XXVII",
-        "6",
-        "0401.40.10",
-        "Leite em recipiente de conteúdo superior a 1 litro e inferior ou igual a 5 litros",
-    ),
-    CestCestRow(
-        "17.017.01",
-        "XXVII",
-        "6",
-        "0401.50.10",
-        "Leite em recipiente de conteúdo superior a 1 litro e inferior ou igual a 5 litros",
-    ),
-    CestCestRow(
-        "17.018.00",
-        "XXVII",
-        "7",
-        "0401.10.90",
-        "Leite do tipo pasteurizado em recipiente de conteúdo inferior ou igual a 1 litro",
-    ),
-    CestCestRow(
-        "17.018.00",
-        "XXVII",
-        "7",
-        "0401.20.90",
-        "Leite do tipo pasteurizado em recipiente de conteúdo inferior ou igual a 1 litro",
-    ),
-    CestCestRow(
-        "17.018.01",
-        "XXVII",
-        "8",
-        "0401.10.90",
-        (
-            "Leite do tipo pasteurizado em recipiente de conteúdo superior a 1 litro e inferior "
-            "ou igual a 5 litros"
-        ),
-    ),
-    CestCestRow(
-        "17.018.01",
-        "XXVII",
-        "8",
-        "0401.20.90",
-        (
-            "Leite do tipo pasteurizado em recipiente de conteúdo superior a 1 litro e inferior "
-            "ou igual a 5 litros"
-        ),
-    ),
-    CestCestRow(
-        "17.019.00",
-        "XXVII",
-        "9",
-        "0401.40.2",
-        "Creme de leite, em recipiente de conteúdo inferior ou igual a 1 kg",
-    ),
-    CestCestRow(
-        "17.019.00",
-        "XXVII",
-        "9",
-        "0402.21.30",
-        "Creme de leite, em recipiente de conteúdo inferior ou igual a 1 kg",
-    ),
-    CestCestRow(
-        "17.019.00",
-        "XXVII",
-        "9",
-        "0402.29.30",
-        "Creme de leite, em recipiente de conteúdo inferior ou igual a 1 kg",
-    ),
-    CestCestRow(
-        "17.019.00",
-        "XXVII",
-        "9",
-        "0402.9",
-        "Creme de leite, em recipiente de conteúdo inferior ou igual a 1 kg",
-    ),
-    CestCestRow(
-        "17.019.01",
-        "XXVII",
-        "10",
-        "0401.40.2",
-        "Creme de leite, em recipiente de conteúdo superior a 1 kg",
-    ),
-    CestCestRow(
-        "17.019.01",
-        "XXVII",
-        "10",
-        "0402.21.30",
-        "Creme de leite, em recipiente de conteúdo superior a 1 kg",
-    ),
-    CestCestRow(
-        "17.019.01",
-        "XXVII",
-        "10",
-        "0402.29.30",
-        "Creme de leite, em recipiente de conteúdo superior a 1 kg",
-    ),
-    CestCestRow(
-        "17.019.01",
-        "XXVII",
-        "10",
-        "0402.9",
-        "Creme de leite, em recipiente de conteúdo superior a 1 kg",
-    ),
-    CestCestRow(
-        "17.019.02",
-        "XXVII",
-        "11",
-        "0401.10",
-        "Outros cremes de leite, em recipiente de conteúdo inferior ou igual a 1kg",
-    ),
-    CestCestRow(
-        "17.019.02",
-        "XXVII",
-        "11",
-        "0401.20",
-        "Outros cremes de leite, em recipiente de conteúdo inferior ou igual a 1kg",
-    ),
-    CestCestRow(
-        "17.019.02",
-        "XXVII",
-        "11",
-        "0401.50",
-        "Outros cremes de leite, em recipiente de conteúdo inferior ou igual a 1kg",
-    ),
-    CestCestRow(
-        "17.019.02",
-        "XXVII",
-        "11",
-        "0402.10",
-        "Outros cremes de leite, em recipiente de conteúdo inferior ou igual a 1kg",
-    ),
-    CestCestRow(
-        "17.019.02",
-        "XXVII",
-        "11",
-        "0402.29.20",
-        "Outros cremes de leite, em recipiente de conteúdo inferior ou igual a 1kg",
-    ),
-    CestCestRow(
-        "17.019.03",
-        "XXVII",
-        "11.1",
-        "0401.10",
-        "Outros cremes de leite, em recipiente de conteúdo superior a 1kg",
-    ),
-    CestCestRow(
-        "17.019.03",
-        "XXVII",
-        "11.1",
-        "0401.20",
-        "Outros cremes de leite, em recipiente de conteúdo superior a 1kg",
-    ),
-    CestCestRow(
-        "17.019.03",
-        "XXVII",
-        "11.1",
-        "0401.50",
-        "Outros cremes de leite, em recipiente de conteúdo superior a 1kg",
-    ),
-    CestCestRow(
-        "17.019.03",
-        "XXVII",
-        "11.1",
-        "0402.10",
-        "Outros cremes de leite, em recipiente de conteúdo superior a 1kg",
-    ),
-    CestCestRow(
-        "17.019.03",
-        "XXVII",
-        "11.1",
-        "0402.29.20",
-        "Outros cremes de leite, em recipiente de conteúdo superior a 1kg",
-    ),
-    CestCestRow(
-        "17.020.00",
-        "XXVII",
-        "12",
-        "0402.9",
-        "Leite condensado, em recipiente de conteúdo inferior ou igual a 1 kg",
-    ),
-    CestCestRow(
-        "17.020.01",
-        "XXVII",
-        "13",
-        "0402.9",
-        "Leite condensado, em recipiente de conteúdo superior a 1 kg",
-    ),
-    CestCestRow(
-        "17.021.00",
-        "XXVII",
-        "14",
-        "0403",
-        (
-            "Iogurte e leite fermentado em recipiente de conteúdo inferior ou igual a 2 litros, "
-            "exceto o item classificado no CEST 17.022.00"
-        ),
-    ),
-    CestCestRow(
-        "17.021.01",
-        "XXVII",
-        "15",
-        "0403",
-        (
-            "Iogurte e leite fermentado em recipiente de conteúdo superior a 2 litros, exceto o "
-            "item classificado no CEST 17.022.00"
-        ),
-    ),
-    CestCestRow("17.022.00", "XXVII", "16", "0403.90.00", "Coalhada"),
-    CestCestRow(
-        "17.023.00",
-        "XXVII",
-        "17",
-        "0406",
-        (
-            "Requeijão e similares, em recipiente de conteúdo inferior ou igual a 1 kg, exceto "
-            "as embalagens individuais de conteúdo inferior ou igual a 10 g"
-        ),
-    ),
-    CestCestRow(
-        "17.023.01",
-        "XXVII",
-        "18",
-        "0406",
-        "Requeijão e similares, em recipiente de conteúdo superior a 1 kg",
-    ),
-    CestCestRow(
-        "17.024.00",
-        "XXVII",
-        "19",
-        "0406",
-        "Queijos, exceto os dos CEST 17.024.01, 17.024.02, 17.024.03, 17.024.04 e 17.024.05",
-    ),
-    CestCestRow("17.024.01", "XXVII", "20", "0406.10.10", "Queijo muçarela"),
-    CestCestRow("17.024.02", "XXVII", "21", "0406.10.90", "Queijo minas frescal"),
-    CestCestRow("17.024.03", "XXVII", "22", "0406.10.90", "Queijo ricota"),
-    CestCestRow("17.024.04", "XXVII", "23", "0406.10.90", "Queijo petitsuisse"),
-    CestCestRow(
-        "17.024.05",
-        "XXVII",
-        "23.1",
-        "0406.10.90",
-        "Queijo cremoso (\u201ccream cheese\u201d)",
-    ),
-    CestCestRow(
-        "17.025.00",
-        "XXVII",
-        "24",
-        "0405.10.00",
-        (
-            "Manteiga, em embalagem de conteúdo inferior ou igual a 1 kg, exceto as embalagens "
-            "individuais de conteúdo inferior ou igual a 10 g"
-        ),
-    ),
-    CestCestRow(
-        "17.025.01",
-        "XXVII",
-        "25",
-        "0405.10.00",
-        "Manteiga, em embalagem de conteúdo superior a 1 kg",
-    ),
-    CestCestRow("17.025.02", "XXVII", "26", "0405.90.90", "Manteiga de garrafa"),
-    CestCestRow("17.029.00", "XXVII", "27", "1901.90.20", "Doces de leite"),
     CestCestRow(
         "17.076.00",
         "XXVII",
         "1",
-        "1601.00.00",
+        ["1601.00.00"],
         (
             "Enchidos (embutidos) e produtos semelhantes, de carne, miudezas ou sangue; exceto "
             "salsicha, linguiça e mortadela"
         ),
     ),
-    CestCestRow(
-        "17.077.00",
-        "XXVII",
-        "2",
-        "1601.00.00",
-        "Salsicha e linguiça, exceto as descritas nos CEST 17.077.01",
-    ),
-    CestCestRow("17.077.01", "XXVII", "2.1", "1601.00.00", "Salsicha em lata"),
-    CestCestRow("17.078.00", "XXVII", "3", "1601.00.00", "Mortadela"),
-    CestCestRow(
-        "17.079.00",
-        "XXVII",
-        "4",
-        "1602",
-        (
-            "Outras preparações e conservas de carne, miudezas ou de sangue, exceto as descritas "
-            "nos CEST 17.079.01, 17.079.02, 17.079.03, 17.079.04, 17.079.05, 17.079.06 e "
-            "17.079.08"
-        ),
-    ),
-    CestCestRow(
-        "17.079.01",
-        "XXVII",
-        "5",
-        "1602.31.00",
-        (
-            "Outras preparações e conservas de carne, de miudezas ou de sangue, de aves da "
-            "posição 01.05: de peruas e de perus, exceto as descritas no CEST 17.079.08"
-        ),
-    ),
-    CestCestRow(
-        "17.079.02",
-        "XXVII",
-        "6",
-        "1602.32.10",
-        (
-            "Outras preparações e conservas de carne, de miudezas ou de sangue, de aves da "
-            "posição 01.05: de galos e de galinhas, com conteúdo de carne ou de miudezas "
-            "superior ou igual a 57 %, em peso, não cozidas, exceto as descritas no CEST "
-            "17.079.08"
-        ),
-    ),
-    CestCestRow(
-        "17.079.03",
-        "XXVII",
-        "7",
-        "1602.32.20",
-        (
-            "Outras preparações e conservas de carne, de miudezas ou de sangue, de aves da "
-            "posição 01.05: de galos e de galinhas, com conteúdo de carne ou de miudezas "
-            "superior ou igual a 57 %, em peso, cozidas, exceto as descritas no CEST 17.079.08"
-        ),
-    ),
-    CestCestRow(
-        "17.079.04",
-        "XXVII",
-        "8",
-        "1602.41.00",
-        (
-            "Outras preparações e conservas de carne, de miudezas ou de sangue, da espécie "
-            "suína: pernas e respectivos pedaços"
-        ),
-    ),
-    CestCestRow(
-        "17.079.05",
-        "XXVII",
-        "9",
-        "1602.49.00",
-        (
-            "Outras preparações e conservas de carne, de miudezas ou de sangue, da espécie "
-            "suína: outras, incluindo as misturas"
-        ),
-    ),
-    CestCestRow(
-        "17.079.06",
-        "XXVII",
-        "10",
-        "1602.50.00",
-        "Outras preparações e conservas de carne, de miudezas ou de sangue, da espécie bovina",
-    ),
-    CestCestRow("17.079.07", "XXVII", "10.1", "1602.49.00", "Apresuntado"),
-    CestCestRow(
-        "17.079.08",
-        "XXVII",
-        "10.2",
-        "1602.31",
-        "Carnes de aves inteiras e com peso unitário superior a 3 kg, temperadas",
-    ),
-    CestCestRow(
-        "17.079.08",
-        "XXVII",
-        "10.2",
-        "1602.32",
-        "Carnes de aves inteiras e com peso unitário superior a 3 kg, temperadas",
-    ),
-    CestCestRow(
-        "17.080.00",
-        "XXVII",
-        "11",
-        "1604",
-        (
-            "Preparações e conservas de peixes; caviar e seus sucedâneos preparados a partir de "
-            "ovas de peixe; exceto os descritos nos CEST 17.080.01 e 17.081.00"
-        ),
-    ),
-    CestCestRow(
-        "17.080.01",
-        "XXVII",
-        "12",
-        "1604.20.10",
-        "Outras preparações e conservas de atuns",
-    ),
-    CestCestRow("17.081.00", "XXVII", "13", "1604", "Sardinha em conserva"),
-    CestCestRow(
-        "17.082.00",
-        "XXVII",
-        "14",
-        "1605",
-        "Crustáceos, moluscos e outros invertebrados aquáticos, preparados ou em conservas",
-    ),
-    CestCestRow(
-        "17.083.00",
-        "XXVII",
-        "15",
-        "0210.20.00",
-        (
-            "Carne de gado bovino, ovino e bufalino e produtos comestíveis resultantes da "
-            "matança desse gado submetidos à salga, secagem ou desidratação, exceto os descritos "
-            "no CEST 17.083.01"
-        ),
-    ),
-    CestCestRow(
-        "17.083.00",
-        "XXVII",
-        "15",
-        "0210.99.00",
-        (
-            "Carne de gado bovino, ovino e bufalino e produtos comestíveis resultantes da "
-            "matança desse gado submetidos à salga, secagem ou desidratação, exceto os descritos "
-            "no CEST 17.083.01"
-        ),
-    ),
-    CestCestRow(
-        "17.083.00",
-        "XXVII",
-        "15",
-        "1502",
-        (
-            "Carne de gado bovino, ovino e bufalino e produtos comestíveis resultantes da "
-            "matança desse gado submetidos à salga, secagem ou desidratação, exceto os descritos "
-            "no CEST 17.083.01"
-        ),
-    ),
-    CestCestRow("17.083.01", "XXVII", "15.1", "0210.20.00", "Charque e jerkedbeef"),
-    CestCestRow(
-        "17.084.00",
-        "XXVII",
-        "16",
-        "0201",
-        (
-            "Carne de gado bovino, ovino e bufalino e demais produtos comestíveis resultantes da "
-            "matança desse gado frescos, refrigerados ou congelados"
-        ),
-    ),
-    CestCestRow(
-        "17.084.00",
-        "XXVII",
-        "16",
-        "0202",
-        (
-            "Carne de gado bovino, ovino e bufalino e demais produtos comestíveis resultantes da "
-            "matança desse gado frescos, refrigerados ou congelados"
-        ),
-    ),
-    CestCestRow(
-        "17.084.00",
-        "XXVII",
-        "16",
-        "0204",
-        (
-            "Carne de gado bovino, ovino e bufalino e demais produtos comestíveis resultantes da "
-            "matança desse gado frescos, refrigerados ou congelados"
-        ),
-    ),
-    CestCestRow(
-        "17.084.00",
-        "XXVII",
-        "16",
-        "0206",
-        (
-            "Carne de gado bovino, ovino e bufalino e demais produtos comestíveis resultantes da "
-            "matança desse gado frescos, refrigerados ou congelados"
-        ),
-    ),
-    CestCestRow(
-        "17.085.00",
-        "XXVII",
-        "17",
-        "0204",
-        "Carnes de animais das espécies caprina, frescas, refrigeradas ou congeladas",
-    ),
-    CestCestRow(
-        "17.086.00",
-        "XXVII",
-        "18",
-        "0210.99.00",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados ou "
-            "salmourados resultantes do abate de caprinos"
-        ),
-    ),
-    CestCestRow(
-        "17.086.00",
-        "XXVII",
-        "18",
-        "1502.10.19",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados ou "
-            "salmourados resultantes do abate de caprinos"
-        ),
-    ),
-    CestCestRow(
-        "17.086.00",
-        "XXVII",
-        "18",
-        "1502.90.00",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados ou "
-            "salmourados resultantes do abate de caprinos"
-        ),
-    ),
-    CestCestRow(
-        "17.087.00",
-        "XXVII",
-        "19",
-        "0207",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
-            "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
-            "aves, exceto os descritos no CEST 17.087.02"
-        ),
-    ),
-    CestCestRow(
-        "17.087.00",
-        "XXVII",
-        "19",
-        "0209",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
-            "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
-            "aves, exceto os descritos no CEST 17.087.02"
-        ),
-    ),
-    CestCestRow(
-        "17.087.00",
-        "XXVII",
-        "19",
-        "0210.99.00",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
-            "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
-            "aves, exceto os descritos no CEST 17.087.02"
-        ),
-    ),
-    CestCestRow(
-        "17.087.00",
-        "XXVII",
-        "19",
-        "1501",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
-            "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
-            "aves, exceto os descritos no CEST 17.087.02"
-        ),
-    ),
-    CestCestRow(
-        "17.087.01",
-        "XXVII",
-        "20",
-        "0203",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
-            "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
-            "suínos"
-        ),
-    ),
-    CestCestRow(
-        "17.087.01",
-        "XXVII",
-        "20",
-        "0206",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
-            "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
-            "suínos"
-        ),
-    ),
-    CestCestRow(
-        "17.087.01",
-        "XXVII",
-        "20",
-        "0209",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
-            "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
-            "suínos"
-        ),
-    ),
-    CestCestRow(
-        "17.087.01",
-        "XXVII",
-        "20",
-        "0210.1",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
-            "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
-            "suínos"
-        ),
-    ),
-    CestCestRow(
-        "17.087.01",
-        "XXVII",
-        "20",
-        "0210.99.00",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
-            "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
-            "suínos"
-        ),
-    ),
-    CestCestRow(
-        "17.087.01",
-        "XXVII",
-        "20",
-        "1501",
-        (
-            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
-            "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
-            "suínos"
-        ),
-    ),
-    CestCestRow(
-        "17.087.02",
-        "XXVII",
-        "21",
-        "0207.1",
-        "Carnes de aves inteiras e com peso unitário superior a 3 kg",
-    ),
-    CestCestRow(
-        "17.087.02",
-        "XXVII",
-        "21",
-        "0207.2",
-        "Carnes de aves inteiras e com peso unitário superior a 3 kg",
-    ),
-    CestCestRow("17.013.00", "XXVII", "1", "1901.10.20", "Farinha láctea"),
-    CestCestRow(
-        "17.015.00",
-        "XXVII",
-        "2",
-        "1901.10.90",
-        (
-            "Preparações para alimentação infantil à base de farinhas, grumos, sêmolas ou amidos "
-            "e outros"
-        ),
-    ),
-    CestCestRow(
-        "17.015.00",
-        "XXVII",
-        "2",
-        "1901.10.30",
-        (
-            "Preparações para alimentação infantil à base de farinhas, grumos, sêmolas ou amidos "
-            "e outros"
-        ),
-    ),
-    CestCestRow(
-        "17.030.00",
-        "XXVII",
-        "3",
-        "1904.10.00",
-        "Produtos à base de cereais, obtidos por expansão ou torrefação",
-    ),
-    CestCestRow(
-        "17.030.00",
-        "XXVII",
-        "3",
-        "1904.90.00",
-        "Produtos à base de cereais, obtidos por expansão ou torrefação",
-    ),
-    CestCestRow(
-        "17.031.00",
-        "XXVII",
-        "4",
-        "1905.90.90",
-        "Salgadinhos diversos, exceto os classificados no CEST 17.031.01 e 17.031.02",
-    ),
-    CestCestRow(
-        "17.031.01",
-        "XXVII",
-        "4.1",
-        "1905.90.90",
-        "Salgadinhos diversos, derivados de farinha de trigo",
-    ),
-    CestCestRow("17.031.02", "XXVII", "4.2", "1905.90.90", "Biscoitos de polvilho"),
-    CestCestRow("17.042.00", "XXVII", "5", "1704.90.90", "Barra de cereais"),
-    CestCestRow("17.042.00", "XXVII", "5", "1904.20.00", "Barra de cereais"),
-    CestCestRow("17.042.00", "XXVII", "5", "1904.90.00", "Barra de cereais"),
-    CestCestRow("17.043.00", "XXVII", "6", "1806.31.20", "Barra de cereais contendo cacau"),
-    CestCestRow("17.043.00", "XXVII", "6", "1806.32.20", "Barra de cereais contendo cacau"),
-    CestCestRow("17.043.00", "XXVII", "6", "1806.90.00", "Barra de cereais contendo cacau"),
-    CestCestRow("17.048.01", "XXVII", "7", "1902.40.00", "Cuscuz"),
+    CestCestRow("17.013.00", "XXVII", "1", ["1901.10.20"], "Farinha láctea"),
     CestCestRow(
         "17.001.00",
         "XXVII",
         "1",
-        "1704.90.10",
+        ["1704.90.10"],
         (
             "Chocolate branco, em embalagens de conteúdo inferior ou igual a 1 kg, exceto os "
             "classificados no CEST 17.005.00"
         ),
     ),
     CestCestRow(
+        "17.046.00",
+        "XXVII",
+        "1",
+        ["1901.20", "1901.90.90"],
+        "Misturas e preparações para bolos, em embalagem inferior 5 kg",
+    ),
+    CestCestRow(
+        "17.034.00",
+        "XXVII",
+        "1",
+        ["2103.20.10"],
+        (
+            "Catchup em embalagens imediatas de conteúdo inferior ou igual a 650 g, exceto as "
+            "embalagens contendo envelopes individualizados (sachês) de conteúdo inferior ou "
+            "igual a 10 g"
+        ),
+    ),
+    CestCestRow(
+        "17.010.00",
+        "XXVII",
+        "1",
+        ["2009"],
+        "Sucos de frutas ou de produtos hortícolas; mistura de sucos",
+    ),
+    CestCestRow(
+        "10.025.00",
+        "XXVII",
+        "1",
+        ["6901.00.00"],
+        (
+            "Tijolos, placas (lajes), ladrilhos e outras peças cerâmicas de farinhas siliciosas "
+            'fósseis ("kieselghur", tripolita, diatomita, por exemplo) ou de terras siliciosas '
+            "semelhantes"
+        ),
+    ),
+    CestCestRow(
+        "11.004.00",
+        "XXVII",
+        "1",
+        ["3402.50.00"],
+        (
+            "Detergentes em pó, flocos, palhetas, grânulos ou outras formas semelhantes, "
+            "inclusive adicionados de propriedades desinfetantes ou sanitizantes"
+        ),
+    ),
+    CestCestRow(
+        "17.047.01",
+        "XXVII",
+        "1.1",
+        ["1902.30.00"],
+        "Massas alimentícias tipo instantânea, derivadas de farinha de trigo.",
+    ),
+    CestCestRow(
         "17.001.01",
         "XXVII",
         "1.1",
-        "1704.90.10",
+        ["1704.90.10"],
         (
             "Chocolate branco, em embalagens de conteúdo superior a 1 kg e inferior ou igual a 2 "
             "kg, exceto os classificados no CEST 17.005.00"
@@ -9852,7 +7357,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.001.02",
         "XXVII",
         "1.2",
-        "1704.90.90",
+        ["1704.90.90"],
         (
             "Coberturas de chocolate branco e outros produtos de confeitaria com manteiga de "
             "cacau, em embalagens de conteúdo inferior ou igual a 1 kg, exceto os classificados "
@@ -9863,7 +7368,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.001.03",
         "XXVII",
         "1.3",
-        "1704.90.90",
+        ["1704.90.90"],
         (
             "Coberturas de chocolate branco e outros produtos de confeitaria com manteiga de "
             "cacau, em embalagens de conteúdo superior a 1 kg e inferior ou igual a 2 kg, exceto "
@@ -9871,20 +7376,93 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         ),
     ),
     CestCestRow(
+        "17.048.00",
+        "XXVII",
+        "2",
+        ["1902"],
+        (
+            "Massas alimentícias, cozidas ou recheadas (de carne ou de outras substâncias) ou "
+            "preparadas de outro modo, exceto as descritas nos CEST 17.047.00, 17.048.01, e "
+            "17.048.02"
+        ),
+    ),
+    CestCestRow(
+        "17.014.00",
+        "XXVII",
+        "2",
+        ["1901.10.10"],
+        "Leite modificado para alimentação de crianças",
+    ),
+    CestCestRow(
+        "17.077.00",
+        "XXVII",
+        "2",
+        ["1601.00.00"],
+        "Salsicha e linguiça, exceto as descritas nos CEST 17.077.01",
+    ),
+    CestCestRow(
+        "17.015.00",
+        "XXVII",
+        "2",
+        ["1901.10.90", "1901.10.30"],
+        (
+            "Preparações para alimentação infantil à base de farinhas, grumos, sêmolas ou amidos "
+            "e outros"
+        ),
+    ),
+    CestCestRow(
         "17.002.00",
         "XXVII",
         "2",
-        "1806.31.10",
+        ["1806.31.10"],
         (
             "Chocolates, em tabletes, barras ou paus, recheados, em recipientes ou embalagens "
             "imediatas de conteúdo inferior ou igual a 1 kg"
         ),
     ),
     CestCestRow(
+        "17.046.01",
+        "XXVII",
+        "2",
+        ["1901.20", "1901.90.90"],
+        "Misturas e preparações para bolos, em embalagem igual a 5 kg",
+    ),
+    CestCestRow(
+        "17.035.00",
+        "XXVII",
+        "2",
+        ["2103.90.21", "2103.90.91"],
+        (
+            "Condimentos e temperos compostos, incluindo molho de pimenta e outros molhos, em "
+            "embalagens imediatas de conteúdo inferior ou igual a 1 kg, exceto as embalagens "
+            "contendo envelopes individualizados (sachês) de conteúdo inferior ou igual a 3 g"
+        ),
+    ),
+    CestCestRow("17.011.00", "XXVII", "2", ["2009.89.2"], "Água de coco"),
+    CestCestRow(
+        "10.026.00",
+        "XXVII",
+        "2",
+        ["6902"],
+        (
+            "Tijolos, placas (lajes), ladrilhos e peças cerâmicas semelhantes, para uso na "
+            "construção, refratários, que não sejam de farinhas siliciosas fósseis nem de terras "
+            "siliciosas semelhantes"
+        ),
+    ),
+    CestCestRow(
+        "11.005.00",
+        "XXVII",
+        "2",
+        ["3402.50.00"],
+        "Detergentes líquidos, exceto para lavar roupa",
+    ),
+    CestCestRow("17.077.01", "XXVII", "2.1", ["1601.00.00"], "Salsicha em lata"),
+    CestCestRow(
         "17.002.01",
         "XXVII",
         "2.1",
-        "1806.31.10",
+        ["1806.31.10"],
         (
             "Chocolates, em tabletes, barras ou paus, recheados, em recipientes ou embalagens de "
             "conteúdo superior a 1 kg e inferior ou igual a 2 kg"
@@ -9894,7 +7472,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.002.02",
         "XXVII",
         "2.2",
-        "1806.31.20",
+        ["1806.31.20"],
         (
             "Outras preparações alimentícias que contenham cacau, em tabletes, barras ou paus, "
             "recheados, em recipientes ou embalagens imediatas de conteúdo inferior ou igual a 1 "
@@ -9905,7 +7483,7 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.002.03",
         "XXVII",
         "2.3",
-        "1806.31.20",
+        ["1806.31.20"],
         (
             "Outras preparações alimentícias que contenham cacau, em tabletes, barras ou paus, "
             "recheados, em recipientes ou embalagens de conteúdo superior a 1 kg e inferior ou "
@@ -9913,20 +7491,100 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         ),
     ),
     CestCestRow(
+        "17.048.02",
+        "XXVII",
+        "3",
+        ["1902.20.00"],
+        "Massas alimentícias recheadas (mesmo cozidas ou preparadas de outro modo)",
+    ),
+    CestCestRow(
+        "17.016.00",
+        "XXVII",
+        "3",
+        ["0401.10.10", "0401.20.10"],
+        (
+            "Leite \u201clonga vida\u201d (UHT - \u201cUltra High Temperature\u201d), em "
+            "recipiente de conteúdo inferior ou igual a 2 litros"
+        ),
+    ),
+    CestCestRow("17.078.00", "XXVII", "3", ["1601.00.00"], "Mortadela"),
+    CestCestRow(
+        "17.030.00",
+        "XXVII",
+        "3",
+        ["1904.10.00", "1904.90.00"],
+        "Produtos à base de cereais, obtidos por expansão ou torrefação",
+    ),
+    CestCestRow(
         "17.003.00",
         "XXVII",
         "3",
-        "1806.32.10",
+        ["1806.32.10"],
         (
             "Chocolates, em tabletes, barras ou paus, não recheados, em recipientes ou "
             "embalagens imediatas de conteúdo inferior ou igual a 2 kg"
         ),
     ),
     CestCestRow(
+        "17.046.02",
+        "XXVII",
+        "3",
+        ["1901.20", "1901.90.90"],
+        (
+            "Misturas e preparações para bolos, em embalagem superior a 5 kg e inferior ou igual "
+            "a 25 Kg"
+        ),
+    ),
+    CestCestRow(
+        "17.036.00",
+        "XXVII",
+        "3",
+        ["2103.10.10"],
+        (
+            "Molhos de soja preparados em embalagens imediatas de conteúdo inferior ou igual a "
+            "650 g, exceto as embalagens contendo envelopes individualizados (sachês) de "
+            "conteúdo inferior ou igual a 10 g"
+        ),
+    ),
+    CestCestRow(
+        "17.026.00",
+        "XXVII",
+        "3",
+        ["1517.10.00"],
+        (
+            "Margarina e creme vegetal em recipiente de conteúdo inferior ou igual a 500 g, "
+            "exceto as embalagens individuais de conteúdo inferior ou igual a 10 g"
+        ),
+    ),
+    CestCestRow(
+        "10.027.00",
+        "XXVII",
+        "3",
+        ["6904"],
+        "Tijolos para construção, tijoleiras, tapa-vigas e produtos semelhantes, de cerâmica",
+    ),
+    CestCestRow(
+        "11.006.00",
+        "XXVII",
+        "3",
+        ["3402.50.00"],
+        (
+            "Detergente líquido para lavar roupa, inclusive adicionados de propriedades "
+            "desinfetantes ou sanitizantes"
+        ),
+    ),
+    CestCestRow(
+        "03.003.00",
+        "XXVII",
+        "3.0",
+        ["2201.10.00", "2201.90.00"],
+        "Água mineral, gasosa ou não, ou potável, naturais, em embalagem de vidro descartável",
+    ),
+    CestCestRow(
         "17.003.01",
         "XXVII",
         "3.1",
-        "1806.32.20",
+        ["1806.32.20"],
         (
             "Outras preparações alimentícias que contenham cacau, em tabletes, barras ou paus, "
             "não recheados, em recipientes ou embalagens imediatas de conteúdo inferior ou igual "
@@ -9934,10 +7592,48 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         ),
     ),
     CestCestRow(
+        "17.049.00",
+        "XXVII",
+        "4",
+        ["1902.1"],
+        (
+            "Massas alimentícias do tipo comum, não cozidas, nem recheadas, nem preparadas de "
+            "outro modo, não derivadas do trigo"
+        ),
+    ),
+    CestCestRow(
+        "17.016.01",
+        "XXVII",
+        "4",
+        ["0401.10.10", "0401.20.10"],
+        (
+            "Leite \u201clonga vida\u201d (UHT - \u201cUltra High Temperature\u201d), em "
+            "recipiente de conteúdo superior a 2 litros e inferior ou igual a 5 litros"
+        ),
+    ),
+    CestCestRow(
+        "17.079.00",
+        "XXVII",
+        "4",
+        ["1602"],
+        (
+            "Outras preparações e conservas de carne, miudezas ou de sangue, exceto as descritas "
+            "nos CEST 17.079.01, 17.079.02, 17.079.03, 17.079.04, 17.079.05, 17.079.06 e "
+            "17.079.08"
+        ),
+    ),
+    CestCestRow(
+        "17.031.00",
+        "XXVII",
+        "4",
+        ["1905.90.90"],
+        "Salgadinhos diversos, exceto os classificados no CEST 17.031.01 e 17.031.02",
+    ),
+    CestCestRow(
         "17.004.00",
         "XXVII",
         "4",
-        "1806.90.00",
+        ["1806.90.00"],
         (
             "Chocolates e outras preparações alimentícias contendo cacau, em embalagens de "
             "conteúdo inferior ou igual a 1 kg, exceto os classificados nos CEST 17.005.01, "
@@ -9945,68 +7641,621 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         ),
     ),
     CestCestRow(
+        "17.046.03",
+        "XXVII",
+        "4",
+        ["1901.20", "1901.90.90"],
+        (
+            "Misturas e preparações para bolos, em embalagem superior a 25 kg e inferior ou "
+            "igual a 50 Kg"
+        ),
+    ),
+    CestCestRow(
+        "17.038.00",
+        "XXVII",
+        "4",
+        ["2103.30.21"],
+        (
+            "Mostarda preparada em embalagens imediatas de conteúdo inferior ou igual a 650 g, "
+            "exceto as embalagens contendo envelopes individualizados (sachês) de conteúdo "
+            "inferior ou igual a 10 g"
+        ),
+    ),
+    CestCestRow(
+        "17.027.00",
+        "XXVII",
+        "4",
+        ["1517.10.00"],
+        (
+            "Margarina e creme vegetal, em recipiente de conteúdo superior a 500 g e inferior ou "
+            "igual a 1 kg, exceto as embalagens individuais de conteúdo inferior ou igual a 10 g"
+        ),
+    ),
+    CestCestRow(
+        "10.028.00",
+        "XXVII",
+        "4",
+        ["6905"],
+        (
+            "Telhas, elementos de chaminés, condutores de fumaça, ornamentos arquitetônicos, de "
+            "cerâmica, e outros produtos cerâmicos para uso na construção"
+        ),
+    ),
+    CestCestRow(
+        "17.031.01",
+        "XXVII",
+        "4.1",
+        ["1905.90.90"],
+        "Salgadinhos diversos, derivados de farinha de trigo",
+    ),
+    CestCestRow(
         "17.004.01",
         "XXVII",
         "4.1",
-        "1806.90.00",
+        ["1806.90.00"],
         (
             "Chocolates e outras preparações alimentícias contendo cacau, em embalagens de "
             "conteúdo superior a 1 kg e inferior ou igual a 2 kg, exceto os classificados nos "
             "CEST 17.005.01, 17.006.00, 17.006.02 e 17.007.00"
         ),
     ),
-    CestCestRow("17.005.00", "XXVII", "5", "1704.90.10", "Ovos de páscoa de chocolate branco"),
-    CestCestRow("17.005.01", "XXVII", "6", "1806.90.00", "Ovos de páscoa de chocolate"),
+    CestCestRow("17.031.02", "XXVII", "4.2", ["1905.90.90"], "Biscoitos de polvilho"),
+    CestCestRow(
+        "17.049.01",
+        "XXVII",
+        "5",
+        ["1902.1"],
+        (
+            "Massas alimentícias do tipo sêmola, não cozidas, nem recheadas, nem preparadas de "
+            "outro modo, não derivadas do trigo"
+        ),
+    ),
+    CestCestRow(
+        "17.017.00",
+        "XXVII",
+        "5",
+        ["0401.40.10", "0401.50.10"],
+        "Leite em recipiente de conteúdo inferior ou igual a 1 litro",
+    ),
+    CestCestRow(
+        "17.079.01",
+        "XXVII",
+        "5",
+        ["1602.31.00"],
+        (
+            "Outras preparações e conservas de carne, de miudezas ou de sangue, de aves da "
+            "posição 01.05: de peruas e de perus, exceto as descritas no CEST 17.079.08"
+        ),
+    ),
+    CestCestRow(
+        "17.042.00",
+        "XXVII",
+        "5",
+        ["1704.90.90", "1904.20.00", "1904.90.00"],
+        "Barra de cereais",
+    ),
+    CestCestRow("17.005.00", "XXVII", "5", ["1704.90.10"], "Ovos de páscoa de chocolate branco"),
+    CestCestRow(
+        "17.046.04",
+        "XXVII",
+        "5",
+        ["1901.20", "1901.90.90"],
+        "Misturas e preparações para bolos, em embalagem superior a 50 Kg",
+    ),
+    CestCestRow(
+        "17.039.00",
+        "XXVII",
+        "5",
+        ["2103.90.11"],
+        (
+            "Maionese em embalagens imediatas de conteúdo inferior ou igual a 650 g, exceto as "
+            "embalagens contendo envelopes individualizados (sachês) de conteúdo inferior ou "
+            "igual a 10 g"
+        ),
+    ),
+    CestCestRow(
+        "17.027.01",
+        "XXVII",
+        "5",
+        ["1517.10.00"],
+        "Margarina e creme vegetal, em recipiente de conteúdo superior a 1 kg",
+    ),
+    CestCestRow(
+        "10.029.00",
+        "XXVII",
+        "5",
+        ["6906.00.00"],
+        "Tubos, calhas ou algerozes e acessórios para canalizações, de cerâmica",
+    ),
+    CestCestRow(
+        "03.005.00",
+        "XXVII",
+        "5.0",
+        ["2201.10.00", "2201.90.00"],
+        "Água mineral, gasosa ou não, ou potável, naturais, em copo plástico descartável",
+    ),
+    CestCestRow(
+        "17.049.02",
+        "XXVII",
+        "6",
+        ["1902.11.00"],
+        (
+            "Massas alimentícias do tipo grano duro, não cozidas, nem recheadas, nem preparadas "
+            "de outro modo, que contenham ovos"
+        ),
+    ),
+    CestCestRow(
+        "17.017.01",
+        "XXVII",
+        "6",
+        ["0401.40.10", "0401.50.10"],
+        "Leite em recipiente de conteúdo superior a 1 litro e inferior ou igual a 5 litros",
+    ),
+    CestCestRow(
+        "17.079.02",
+        "XXVII",
+        "6",
+        ["1602.32.10"],
+        (
+            "Outras preparações e conservas de carne, de miudezas ou de sangue, de aves da "
+            "posição 01.05: de galos e de galinhas, com conteúdo de carne ou de miudezas "
+            "superior ou igual a 57 %, em peso, não cozidas, exceto as descritas no CEST "
+            "17.079.08"
+        ),
+    ),
+    CestCestRow(
+        "17.043.00",
+        "XXVII",
+        "6",
+        ["1806.31.20", "1806.32.20", "1806.90.00"],
+        "Barra de cereais contendo cacau",
+    ),
+    CestCestRow("17.005.01", "XXVII", "6", ["1806.90.00"], "Ovos de páscoa de chocolate"),
+    CestCestRow(
+        "17.046.05",
+        "XXVII",
+        "6",
+        ["1901.20", "1901.90.90"],
+        (
+            "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
+            "composição final, em embalagem inferior a 5 kg"
+        ),
+    ),
+    CestCestRow(
+        "17.041.00",
+        "XXVII",
+        "6",
+        ["2103.20.10"],
+        "Molhos de tomate em embalagens imediatas de conteúdo inferior ou igual a 1 kg",
+    ),
+    CestCestRow(
+        "17.027.02",
+        "XXVII",
+        "6",
+        ["1517.90"],
+        (
+            "Outras margarinas e cremes vegetais em recipiente de conteúdo inferior a 1 kg, "
+            "exceto as embalagens individuais de conteúdo inferior ou igual a 10 g"
+        ),
+    ),
+    CestCestRow(
+        "10.030.00",
+        "XXVII",
+        "6",
+        ["6907"],
+        "Ladrilhos e placas de cerâmica, exclusivamente para pavimentação ou revestimento",
+    ),
+    CestCestRow(
+        "03.006.00",
+        "XXVII",
+        "6.0",
+        ["2201"],
+        (
+            "Outras águas minerais, gasosa ou não, ou potável, naturais; exceto as classificadas "
+            "no CEST 03.003.00, 03.003.01, 03.005.00, 03.005.01 a 03.005.05, 03.024.00 e "
+            "03.025.00"
+        ),
+    ),
+    CestCestRow(
+        "17.049.03",
+        "XXVII",
+        "7",
+        ["1902.19.00"],
+        (
+            "Outras massas alimentícias do tipo comum, não cozidas, nem recheadas, nem "
+            "preparadas de outro modo, que não contenham ovos, derivadas de farinha de trigo"
+        ),
+    ),
+    CestCestRow(
+        "17.018.00",
+        "XXVII",
+        "7",
+        ["0401.10.90", "0401.20.90"],
+        "Leite do tipo pasteurizado em recipiente de conteúdo inferior ou igual a 1 litro",
+    ),
+    CestCestRow(
+        "17.079.03",
+        "XXVII",
+        "7",
+        ["1602.32.20"],
+        (
+            "Outras preparações e conservas de carne, de miudezas ou de sangue, de aves da "
+            "posição 01.05: de galos e de galinhas, com conteúdo de carne ou de miudezas "
+            "superior ou igual a 57 %, em peso, cozidas, exceto as descritas no CEST 17.079.08"
+        ),
+    ),
+    CestCestRow("17.048.01", "XXVII", "7", ["1902.40.00"], "Cuscuz"),
     CestCestRow(
         "17.006.00",
         "XXVII",
         "7",
-        "1806.90.00",
+        ["1806.90.00"],
         (
             "Achocolatados em pó, em embalagens de conteúdo inferior ou igual a 1 kg, exceto os "
             "classificados no CEST 17.006.02"
         ),
     ),
     CestCestRow(
+        "17.046.06",
+        "XXVII",
+        "7",
+        ["1901.20", "1901.90.90"],
+        (
+            "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
+            "composição final, em embalagem igual a 5 kg"
+        ),
+    ),
+    CestCestRow(
+        "17.032.00",
+        "XXVII",
+        "7",
+        ["2005.20.00", "2005.9"],
+        "Batata frita, inhame e mandioca fritos",
+    ),
+    CestCestRow(
+        "10.030.01",
+        "XXVII",
+        "7",
+        ["6907"],
+        (
+            "Cubos, pastilhas e artigos semelhantes de cerâmica, mesmo com suporte, exceto os "
+            "descritos CEST 10.030.00"
+        ),
+    ),
+    CestCestRow(
+        "03.007.00",
+        "XXVII",
+        "7.0",
+        ["2202.10.00"],
+        "Água aromatizada artificialmente, exceto os refrescos e refrigerantes",
+    ),
+    CestCestRow(
+        "17.049.04",
+        "XXVII",
+        "8",
+        ["1902.19.00"],
+        (
+            "Outras massas alimentícias do tipo sêmola, não cozidas, nem recheadas, nem "
+            "preparadas de outro modo, que não contenham ovos, derivadas do trigo"
+        ),
+    ),
+    CestCestRow(
+        "17.018.01",
+        "XXVII",
+        "8",
+        ["0401.10.90", "0401.20.90"],
+        (
+            "Leite do tipo pasteurizado em recipiente de conteúdo superior a 1 litro e inferior "
+            "ou igual a 5 litros"
+        ),
+    ),
+    CestCestRow(
+        "17.079.04",
+        "XXVII",
+        "8",
+        ["1602.41.00"],
+        (
+            "Outras preparações e conservas de carne, de miudezas ou de sangue, da espécie "
+            "suína: pernas e respectivos pedaços"
+        ),
+    ),
+    CestCestRow(
         "17.006.01",
         "XXVII",
         "8",
-        "1806.10.00",
+        ["1806.10.00"],
         (
             "Cacau em pó, com adição de açúcar ou de outros edulcorantes, em embalagens de "
             "conteúdo inferior ou igual a 1 kg"
         ),
     ),
-    CestCestRow("17.006.02", "XXVII", "9", "1806.90.00", "Achocolatados em pó, em cápsulas"),
+    CestCestRow(
+        "17.046.07",
+        "XXVII",
+        "8",
+        ["1901.20", "1901.90.90"],
+        (
+            "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
+            "composição final, em embalagem superior a 5 kg e inferior ou igual a 25 Kg"
+        ),
+    ),
+    CestCestRow(
+        "17.033.00",
+        "XXVII",
+        "8",
+        ["2008.1"],
+        "Amendoim e castanhas tipo aperitivo, em embalagem de conteúdo inferior ou igual a 1 kg",
+    ),
+    CestCestRow(
+        "10.031.00",
+        "XXVII",
+        "8",
+        ["6910"],
+        (
+            "Pias, lavatórios, colunas para lavatórios, banheiras, bidês, sanitários, caixas de "
+            "descarga, mictórios e aparelhos fixos semelhantes para usos sanitários, de cerâmica"
+        ),
+    ),
+    CestCestRow(
+        "03.008.00",
+        "XXVII",
+        "8.0",
+        ["2202.99.00"],
+        (
+            "Outras águas minerais, gasosa ou não, ou potável, naturais, inclusive gaseificadas "
+            "ou aromatizadas artificialmente, exceto os refrescos e refrigerantes"
+        ),
+    ),
+    CestCestRow(
+        "17.049.05",
+        "XXVII",
+        "9",
+        ["1902.19.00"],
+        (
+            "Outras massas alimentícias do tipo grano duro, não cozidas, nem recheadas, nem "
+            "preparadas de outro modo, que não contenham ovos"
+        ),
+    ),
+    CestCestRow(
+        "17.019.00",
+        "XXVII",
+        "9",
+        ["0401.40.2", "0402.21.30", "0402.29.30", "0402.9"],
+        "Creme de leite, em recipiente de conteúdo inferior ou igual a 1 kg",
+    ),
+    CestCestRow(
+        "17.079.05",
+        "XXVII",
+        "9",
+        ["1602.49.00"],
+        (
+            "Outras preparações e conservas de carne, de miudezas ou de sangue, da espécie "
+            "suína: outras, incluindo as misturas"
+        ),
+    ),
+    CestCestRow("17.006.02", "XXVII", "9", ["1806.90.00"], "Achocolatados em pó, em cápsulas"),
+    CestCestRow(
+        "17.046.08",
+        "XXVII",
+        "9",
+        ["1901.20", "1901.90.90"],
+        (
+            "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
+            "composição final, em embalagem superior a 25 kg e inferior ou igual a 50 Kg"
+        ),
+    ),
+    CestCestRow(
+        "17.033.01",
+        "XXVII",
+        "9",
+        ["2008.1"],
+        "Amendoim e castanhas tipo aperitivo, em embalagem de conteúdo superior a 1 kg",
+    ),
+    CestCestRow(
+        "03.010.00",
+        "XXVII",
+        "9.0",
+        ["2202"],
+        "Refrigerante em garrafa com capacidade igual ou superior a 600ml",
+    ),
+    CestCestRow(
+        "17.049.06",
+        "XXVII",
+        "10",
+        ["1902.11.00"],
+        (
+            "Massas alimentícias do tipo comum, não cozidas, nem recheadas, nem preparadas de "
+            "outro modo, que contenham ovos, derivadas de farinha de trigo"
+        ),
+    ),
+    CestCestRow(
+        "17.019.01",
+        "XXVII",
+        "10",
+        ["0401.40.2", "0402.21.30", "0402.29.30", "0402.9"],
+        "Creme de leite, em recipiente de conteúdo superior a 1 kg",
+    ),
+    CestCestRow(
+        "17.079.06",
+        "XXVII",
+        "10",
+        ["1602.50.00"],
+        "Outras preparações e conservas de carne, de miudezas ou de sangue, da espécie bovina",
+    ),
     CestCestRow(
         "17.007.00",
         "XXVII",
         "10",
-        "1806.90.00",
+        ["1806.90.00"],
         "Caixas de bombons contendo cacau, em embalagens de conteúdo inferior ou igual a 1 kg",
+    ),
+    CestCestRow(
+        "17.046.09",
+        "XXVII",
+        "10",
+        ["1901.20", "1901.90.90"],
+        (
+            "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
+            "composição final, em embalagem superior a 50 Kg"
+        ),
+    ),
+    CestCestRow(
+        "17.037.00",
+        "XXVII",
+        "10",
+        ["2103.30.10"],
+        "Farinha de mostarda em embalagens de conteúdo inferior ou igual a 1 kg",
+    ),
+    CestCestRow(
+        "03.010.00",
+        "XXVII",
+        "10.0",
+        ["2202.10.00", "2202.99.00"],
+        "Refrigerante em vidro descartável",
+    ),
+    CestCestRow("17.079.07", "XXVII", "10.1", ["1602.49.00"], "Apresuntado"),
+    CestCestRow(
+        "17.079.08",
+        "XXVII",
+        "10.2",
+        ["1602.31", "1602.32"],
+        "Carnes de aves inteiras e com peso unitário superior a 3 kg, temperadas",
+    ),
+    CestCestRow(
+        "17.049.07",
+        "XXVII",
+        "11",
+        ["1902.11.00"],
+        (
+            "Massas alimentícias do tipo sêmola, não cozidas, nem recheadas, nem preparadas de "
+            "outro modo, que contenham ovos, derivadas do trigo"
+        ),
+    ),
+    CestCestRow(
+        "17.019.02",
+        "XXVII",
+        "11",
+        ["0401.10", "0401.20", "0401.50", "0402.10", "0402.29.20"],
+        "Outros cremes de leite, em recipiente de conteúdo inferior ou igual a 1kg",
+    ),
+    CestCestRow(
+        "17.080.00",
+        "XXVII",
+        "11",
+        ["1604"],
+        (
+            "Preparações e conservas de peixes; caviar e seus sucedâneos preparados a partir de "
+            "ovas de peixe; exceto os descritos nos CEST 17.080.01 e 17.081.00"
+        ),
     ),
     CestCestRow(
         "17.008.00",
         "XXVII",
         "11",
-        "1704.90.90",
+        ["1704.90.90"],
         "Bombons, inclusive à base de chocolate branco sem cacau",
+    ),
+    CestCestRow(
+        "17.046.10",
+        "XXVII",
+        "11",
+        ["1901.20", "1901.90.90"],
+        (
+            "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
+            "composição final, em embalagem inferior a 5 kg"
+        ),
+    ),
+    CestCestRow(
+        "17.040.00",
+        "XXVII",
+        "11",
+        ["2002"],
+        (
+            "Tomates preparados ou conservados, exceto em vinagre ou em ácido acético, em "
+            "embalagens de conteúdo inferior ou igual a 1 kg"
+        ),
+    ),
+    CestCestRow(
+        "03.011.00",
+        "XXVII",
+        "11.0",
+        ["2202.10.00", "2202.99.00"],
+        (
+            "Demais refrigerantes, exceto os classificados no CEST 03.010.00, 03.010.01, "
+            "03.010.02 e 03.011.01"
+        ),
+    ),
+    CestCestRow(
+        "17.019.03",
+        "XXVII",
+        "11.1",
+        ["0401.10", "0401.20", "0401.50", "0402.10", "0402.29.20"],
+        "Outros cremes de leite, em recipiente de conteúdo superior a 1kg",
+    ),
+    CestCestRow(
+        "17.020.00",
+        "XXVII",
+        "12",
+        ["0402.9"],
+        "Leite condensado, em recipiente de conteúdo inferior ou igual a 1 kg",
+    ),
+    CestCestRow(
+        "17.080.01",
+        "XXVII",
+        "12",
+        ["1604.20.10"],
+        "Outras preparações e conservas de atuns",
     ),
     CestCestRow(
         "17.009.00",
         "XXVII",
         "12",
-        "1806.90.00",
+        ["1806.90.00"],
         (
             "Bombons, balas, caramelos, confeitos, pastilhas e outros produtos de confeitaria, "
             "contendo cacau"
         ),
     ),
     CestCestRow(
+        "17.046.11",
+        "XXVII",
+        "12",
+        ["1901.20", "1901.90.90"],
+        (
+            "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
+            "composição final, em embalagem igual a 5 kg"
+        ),
+    ),
+    CestCestRow(
+        "17.088.00",
+        "XXVII",
+        "12",
+        ["0710"],
+        (
+            "Produtos hortícolas, cozidos em água ou vapor, congelados, em embalagens de "
+            "conteúdo inferior ou igual a 1 kg"
+        ),
+    ),
+    CestCestRow(
+        "03.013.00",
+        "XXVII",
+        "12.0",
+        ["2106.90", "2202.99.00"],
+        "Bebidas energéticas em lata",
+    ),
+    CestCestRow(
+        "17.020.01",
+        "XXVII",
+        "13",
+        ["0402.9"],
+        "Leite condensado, em recipiente de conteúdo superior a 1 kg",
+    ),
+    CestCestRow("17.081.00", "XXVII", "13", ["1604"], "Sardinha em conserva"),
+    CestCestRow(
         "17.117.00",
         "XXVII",
         "13",
-        "1806.20.00",
+        ["1806.20.00"],
         (
             "Outras preparações em blocos ou em barras, com peso superior a 2kg, ou no estado "
             "líquido, em pasta, em pó, grânulos ou formas semelhantes, em recipientes ou "
@@ -10014,307 +8263,507 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         ),
     ),
     CestCestRow(
-        "17.046.00",
-        "XXVII",
-        "1",
-        "1901.20",
-        "Misturas e preparações para bolos, em embalagem inferior 5 kg",
-    ),
-    CestCestRow(
-        "17.046.00",
-        "XXVII",
-        "1",
-        "1901.90.90",
-        "Misturas e preparações para bolos, em embalagem inferior 5 kg",
-    ),
-    CestCestRow(
-        "17.046.01",
-        "XXVII",
-        "2",
-        "1901.20",
-        "Misturas e preparações para bolos, em embalagem igual a 5 kg",
-    ),
-    CestCestRow(
-        "17.046.01",
-        "XXVII",
-        "2",
-        "1901.90.90",
-        "Misturas e preparações para bolos, em embalagem igual a 5 kg",
-    ),
-    CestCestRow(
-        "17.046.02",
-        "XXVII",
-        "3",
-        "1901.20",
-        (
-            "Misturas e preparações para bolos, em embalagem superior a 5 kg e inferior ou igual "
-            "a 25 Kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.02",
-        "XXVII",
-        "3",
-        "1901.90.90",
-        (
-            "Misturas e preparações para bolos, em embalagem superior a 5 kg e inferior ou igual "
-            "a 25 Kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.03",
-        "XXVII",
-        "4",
-        "1901.20",
-        (
-            "Misturas e preparações para bolos, em embalagem superior a 25 kg e inferior ou "
-            "igual a 50 Kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.03",
-        "XXVII",
-        "4",
-        "1901.90.90",
-        (
-            "Misturas e preparações para bolos, em embalagem superior a 25 kg e inferior ou "
-            "igual a 50 Kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.04",
-        "XXVII",
-        "5",
-        "1901.20",
-        "Misturas e preparações para bolos, em embalagem superior a 50 Kg",
-    ),
-    CestCestRow(
-        "17.046.04",
-        "XXVII",
-        "5",
-        "1901.90.90",
-        "Misturas e preparações para bolos, em embalagem superior a 50 Kg",
-    ),
-    CestCestRow(
-        "17.046.05",
-        "XXVII",
-        "6",
-        "1901.20",
-        (
-            "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
-            "composição final, em embalagem inferior a 5 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.05",
-        "XXVII",
-        "6",
-        "1901.90.90",
-        (
-            "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
-            "composição final, em embalagem inferior a 5 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.06",
-        "XXVII",
-        "7",
-        "1901.20",
-        (
-            "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
-            "composição final, em embalagem igual a 5 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.06",
-        "XXVII",
-        "7",
-        "1901.90.90",
-        (
-            "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
-            "composição final, em embalagem igual a 5 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.07",
-        "XXVII",
-        "8",
-        "1901.20",
-        (
-            "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
-            "composição final, em embalagem superior a 5 kg e inferior ou igual a 25 Kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.07",
-        "XXVII",
-        "8",
-        "1901.90.90",
-        (
-            "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
-            "composição final, em embalagem superior a 5 kg e inferior ou igual a 25 Kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.08",
-        "XXVII",
-        "9",
-        "1901.20",
-        (
-            "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
-            "composição final, em embalagem superior a 25 kg e inferior ou igual a 50 Kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.08",
-        "XXVII",
-        "9",
-        "1901.90.90",
-        (
-            "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
-            "composição final, em embalagem superior a 25 kg e inferior ou igual a 50 Kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.09",
-        "XXVII",
-        "10",
-        "1901.20",
-        (
-            "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
-            "composição final, em embalagem superior a 50 Kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.09",
-        "XXVII",
-        "10",
-        "1901.90.90",
-        (
-            "Misturas e preparações para pães com menos de 80% de farinha de trigo na sua "
-            "composição final, em embalagem superior a 50 Kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.10",
-        "XXVII",
-        "11",
-        "1901.20",
-        (
-            "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
-            "composição final, em embalagem inferior a 5 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.10",
-        "XXVII",
-        "11",
-        "1901.90.90",
-        (
-            "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
-            "composição final, em embalagem inferior a 5 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.11",
-        "XXVII",
-        "12",
-        "1901.20",
-        (
-            "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
-            "composição final, em embalagem igual a 5 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.046.11",
-        "XXVII",
-        "12",
-        "1901.90.90",
-        (
-            "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
-            "composição final, em embalagem igual a 5 kg"
-        ),
-    ),
-    CestCestRow(
         "17.046.12",
         "XXVII",
         "13",
-        "1901.20",
+        ["1901.20", "1901.90.90"],
         (
             "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
             "composição final, em embalagem superior a 5 kg e inferior ou igual a 25 Kg"
         ),
     ),
     CestCestRow(
-        "17.046.12",
+        "17.088.01",
         "XXVII",
         "13",
-        "1901.90.90",
+        ["0710"],
         (
-            "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
-            "composição final, em embalagem superior a 5 kg e inferior ou igual a 25 Kg"
+            "Produtos hortícolas, cozidos em água ou vapor, congelados, em embalagens de "
+            "conteúdo superior a 1 kg"
         ),
+    ),
+    CestCestRow(
+        "17.021.00",
+        "XXVII",
+        "14",
+        ["0403"],
+        (
+            "Iogurte e leite fermentado em recipiente de conteúdo inferior ou igual a 2 litros, "
+            "exceto o item classificado no CEST 17.022.00"
+        ),
+    ),
+    CestCestRow(
+        "17.082.00",
+        "XXVII",
+        "14",
+        ["1605"],
+        "Crustáceos, moluscos e outros invertebrados aquáticos, preparados ou em conservas",
     ),
     CestCestRow(
         "17.046.13",
         "XXVII",
         "14",
-        "1901.20",
+        ["1901.20", "1901.90.90"],
         (
             "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
             "composição final, em embalagem superior a 25 kg e inferior ou igual a 50 Kg"
         ),
     ),
     CestCestRow(
-        "17.046.13",
+        "17.089.00",
         "XXVII",
         "14",
-        "1901.90.90",
+        ["0811"],
         (
-            "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
-            "composição final, em embalagem superior a 25 kg e inferior ou igual a 50 Kg"
+            "Frutas, não cozidas ou cozidas em água ou vapor, congeladas, mesmo adicionadas de "
+            "açúcar ou de outros edulcorantes, em embalagens de conteúdo inferior ou igual a 1 kg"
+        ),
+    ),
+    CestCestRow(
+        "17.021.01",
+        "XXVII",
+        "15",
+        ["0403"],
+        (
+            "Iogurte e leite fermentado em recipiente de conteúdo superior a 2 litros, exceto o "
+            "item classificado no CEST 17.022.00"
+        ),
+    ),
+    CestCestRow(
+        "17.083.00",
+        "XXVII",
+        "15",
+        ["0210.20.00", "0210.99.00", "1502"],
+        (
+            "Carne de gado bovino, ovino e bufalino e produtos comestíveis resultantes da "
+            "matança desse gado submetidos à salga, secagem ou desidratação, exceto os descritos "
+            "no CEST 17.083.01"
         ),
     ),
     CestCestRow(
         "17.046.14",
         "XXVII",
         "15",
-        "1901.20",
+        ["1901.20", "1901.90.90"],
         (
             "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
             "composição final, em embalagem superior a 50 Kg"
         ),
     ),
     CestCestRow(
-        "17.046.14",
+        "17.089.01",
         "XXVII",
         "15",
-        "1901.90.90",
+        ["0811"],
         (
-            "Misturas e preparações para pães com, no mínimo, 80% de farinha de trigo na sua "
-            "composição final, em embalagem superior a 50 Kg"
+            "Frutas, não cozidas ou cozidas em água ou vapor, congeladas, mesmo adicionadas de "
+            "açúcar ou de outros edulcorantes, em embalagens de conteúdo superior a 1 kg"
+        ),
+    ),
+    CestCestRow("17.083.01", "XXVII", "15.1", ["0210.20.00"], "Charque e jerkedbeef"),
+    CestCestRow("17.022.00", "XXVII", "16", ["0403.90.00"], "Coalhada"),
+    CestCestRow(
+        "17.084.00",
+        "XXVII",
+        "16",
+        ["0201", "0202", "0204", "0206"],
+        (
+            "Carne de gado bovino, ovino e bufalino e demais produtos comestíveis resultantes da "
+            "matança desse gado frescos, refrigerados ou congelados"
+        ),
+    ),
+    CestCestRow(
+        "17.090.00",
+        "XXVII",
+        "16",
+        ["2001"],
+        (
+            "Produtos hortícolas, frutas e outras partes comestíveis de plantas, preparados ou "
+            "conservados em vinagre ou em ácido acético, em embalagens de conteúdo inferior ou "
+            "igual a 1 kg"
+        ),
+    ),
+    CestCestRow(
+        "03.015.00",
+        "XXVII",
+        "16.0",
+        ["2106.90", "2202.99.00"],
+        "Bebidas hidroeletrolíticas",
+    ),
+    CestCestRow(
+        "17.023.00",
+        "XXVII",
+        "17",
+        ["0406"],
+        (
+            "Requeijão e similares, em recipiente de conteúdo inferior ou igual a 1 kg, exceto "
+            "as embalagens individuais de conteúdo inferior ou igual a 10 g"
+        ),
+    ),
+    CestCestRow(
+        "17.085.00",
+        "XXVII",
+        "17",
+        ["0204"],
+        "Carnes de animais das espécies caprina, frescas, refrigeradas ou congeladas",
+    ),
+    CestCestRow(
+        "17.090.01",
+        "XXVII",
+        "17",
+        ["2001"],
+        (
+            "Produtos hortícolas, frutas e outras partes comestíveis de plantas, preparados ou "
+            "conservados em vinagre ou em ácido acético, em embalagens de conteúdo superior a 1 "
+            "kg"
+        ),
+    ),
+    CestCestRow(
+        "03.022.00",
+        "XXVII",
+        "18",
+        ["2202.91.00"],
+        "Cerveja sem álcool em garrafa de vidro retornável",
+    ),
+    CestCestRow(
+        "17.023.01",
+        "XXVII",
+        "18",
+        ["0406"],
+        "Requeijão e similares, em recipiente de conteúdo superior a 1 kg",
+    ),
+    CestCestRow(
+        "17.086.00",
+        "XXVII",
+        "18",
+        ["0210.99.00", "1502.10.19", "1502.90.00"],
+        (
+            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados ou "
+            "salmourados resultantes do abate de caprinos"
+        ),
+    ),
+    CestCestRow(
+        "17.091.00",
+        "XXVII",
+        "18",
+        ["2004"],
+        (
+            "Outros produtos hortícolas preparados ou conservados, exceto em vinagre ou em ácido "
+            "acético, congelados, com exceção dos produtos da posição 20.06, em embalagens de "
+            "conteúdo inferior ou igual a 1 kg"
+        ),
+    ),
+    CestCestRow(
+        "17.110.00",
+        "XXVII",
+        "19",
+        ["2202.10.00"],
+        "Refrescos e outras bebidas prontas para beber à base de chá e mate",
+    ),
+    CestCestRow(
+        "17.024.00",
+        "XXVII",
+        "19",
+        ["0406"],
+        "Queijos, exceto os dos CEST 17.024.01, 17.024.02, 17.024.03, 17.024.04 e 17.024.05",
+    ),
+    CestCestRow(
+        "17.087.00",
+        "XXVII",
+        "19",
+        ["0207", "0209", "0210.99.00", "1501"],
+        (
+            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
+            "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
+            "aves, exceto os descritos no CEST 17.087.02"
+        ),
+    ),
+    CestCestRow(
+        "17.091.01",
+        "XXVII",
+        "19",
+        ["2004"],
+        (
+            "Outros produtos hortícolas preparados ou conservados, exceto em vinagre ou em ácido "
+            "acético, congelados, com exceção dos produtos da posição 20.06, em embalagens de "
+            "conteúdo superior a 1 kg"
+        ),
+    ),
+    CestCestRow(
+        "17.111.00",
+        "XXVII",
+        "20",
+        ["2202.10.00"],
+        (
+            "Refrescos e outras bebidas não alcoólicas, exceto os refrigerantes e as demais "
+            "bebidas nos CEST 03.007.00 e 17.110.00"
+        ),
+    ),
+    CestCestRow("17.024.01", "XXVII", "20", ["0406.10.10"], "Queijo muçarela"),
+    CestCestRow(
+        "17.087.01",
+        "XXVII",
+        "20",
+        ["0203", "0206", "0209", "0210.1", "0210.99.00", "1501"],
+        (
+            "Carnes e demais produtos comestíveis frescos, resfriados, congelados, salgados, em "
+            "salmoura, simplesmente temperados, secos ou defumados, resultantes do abate de "
+            "suínos"
+        ),
+    ),
+    CestCestRow(
+        "17.092.00",
+        "XXVII",
+        "20",
+        ["2005"],
+        (
+            "Outros produtos hortícolas preparados ou conservados, exceto em vinagre ou em ácido "
+            "acético, não congelados, com exceção dos produtos da posição 20.06, excluídos "
+            "batata, inhame e mandioca fritos, em embalagens de conteúdo inferior ou igual a 1 kg"
+        ),
+    ),
+    CestCestRow("17.024.02", "XXVII", "21", ["0406.10.90"], "Queijo minas frescal"),
+    CestCestRow(
+        "17.087.02",
+        "XXVII",
+        "21",
+        ["0207.1", "0207.2"],
+        "Carnes de aves inteiras e com peso unitário superior a 3 kg",
+    ),
+    CestCestRow(
+        "17.092.01",
+        "XXVII",
+        "21",
+        ["2005"],
+        (
+            "Outros produtos hortícolas preparados ou conservados, exceto em vinagre ou em ácido "
+            "acético, não congelados, com exceção dos produtos da posição 20.06, excluídos "
+            "batata, inhame e mandioca fritos, em embalagens de conteúdo superior a 1 kg"
+        ),
+    ),
+    CestCestRow(
+        "17.112.00",
+        "XXVII",
+        "21.0",
+        ["2202.99.00"],
+        (
+            "Néctares de frutas e outras bebidas não alcoólicas prontas para beber, exceto "
+            "bebidas hidroeletrolíticas e energéticos"
+        ),
+    ),
+    CestCestRow(
+        "17.113.00",
+        "XXVII",
+        "22",
+        ["2101.20", "2202.99.00"],
+        "Bebidas prontas à base de mate ou chá",
+    ),
+    CestCestRow("17.024.03", "XXVII", "22", ["0406.10.90"], "Queijo ricota"),
+    CestCestRow(
+        "17.093.00",
+        "XXVII",
+        "22",
+        ["2006.00.00"],
+        (
+            "Produtos hortícolas, frutas, cascas de frutas e outras partes de plantas, "
+            "conservados com açúcar (passados por calda, glaceados ou cristalizados), em "
+            "embalagens de conteúdo inferior ou igual a 1 kg"
+        ),
+    ),
+    CestCestRow("17.114.00", "XXVII", "23", ["2202.99.00"], "Bebidas prontas à base de café"),
+    CestCestRow("17.024.04", "XXVII", "23", ["0406.10.90"], "Queijo petitsuisse"),
+    CestCestRow(
+        "17.093.01",
+        "XXVII",
+        "23",
+        ["2006.00.00"],
+        (
+            "Produtos hortícolas, frutas, cascas de frutas e outras partes de plantas, "
+            "conservados com açúcar (passados por calda, glaceados ou cristalizados), em "
+            "embalagens de conteúdo superior a 1 kg"
+        ),
+    ),
+    CestCestRow(
+        "17.024.05",
+        "XXVII",
+        "23.1",
+        ["0406.10.90"],
+        "Queijo cremoso (\u201ccream cheese\u201d)",
+    ),
+    CestCestRow(
+        "17.025.00",
+        "XXVII",
+        "24",
+        ["0405.10.00"],
+        (
+            "Manteiga, em embalagem de conteúdo inferior ou igual a 1 kg, exceto as embalagens "
+            "individuais de conteúdo inferior ou igual a 10 g"
+        ),
+    ),
+    CestCestRow(
+        "17.094.00",
+        "XXVII",
+        "24",
+        ["2007"],
+        (
+            "Doces, geleias, \u201cmarmelades\u201d, purês e pastas de frutas, obtidos por "
+            "cozimento, com ou sem adição de açúcar ou de outros edulcorantes, em embalagens de "
+            "conteúdo inferior ou igual a 1 kg, exceto as embalagens individuais de conteúdo "
+            "igual ou inferior a 10 gramas"
+        ),
+    ),
+    CestCestRow(
+        "17.115.00",
+        "XXVII",
+        "25",
+        ["2202.99.00"],
+        (
+            "Bebidas alimentares prontas à base de soja, leite ou cacau, inclusive os produtos "
+            "denominados bebidas lácteas"
+        ),
+    ),
+    CestCestRow(
+        "17.025.01",
+        "XXVII",
+        "25",
+        ["0405.10.00"],
+        "Manteiga, em embalagem de conteúdo superior a 1 kg",
+    ),
+    CestCestRow(
+        "17.094.01",
+        "XXVII",
+        "25",
+        ["2007"],
+        (
+            "Doces, geleias, \u201cmarmelades\u201d, purês e pastas de frutas, obtidos por "
+            "cozimento, com ou sem adição de açúcar ou de outros edulcorantes, em embalagens de "
+            "conteúdo superior a 1 kg"
+        ),
+    ),
+    CestCestRow(
+        "03.024.00",
+        "XXVII",
+        "26",
+        ["2201.10.00"],
+        (
+            "Água mineral em embalagens retornáveis com capacidade igual ou superior a 10 (dez) "
+            "e inferior a 20 (vinte) litros"
+        ),
+    ),
+    CestCestRow("17.025.02", "XXVII", "26", ["0405.90.90"], "Manteiga de garrafa"),
+    CestCestRow(
+        "17.095.00",
+        "XXVII",
+        "26",
+        ["2008"],
+        (
+            "Frutas e outras partes comestíveis de plantas, preparadas ou conservadas de outro "
+            "modo, com ou sem adição de açúcar ou de outros edulcorantes ou de álcool, não "
+            "especificadas nem compreendidas em outras posições, excluídos os amendoins e "
+            "castanhas tipo aperitivo, da posição 2008.1, em embalagens de conteúdo inferior ou "
+            "igual a 1 kg"
+        ),
+    ),
+    CestCestRow(
+        "03.025.00",
+        "XXVII",
+        "27",
+        ["2201.10.00"],
+        (
+            "Água mineral em embalagens retornáveis com capacidade igual ou superior a 20 "
+            "(vinte) litros"
+        ),
+    ),
+    CestCestRow("17.029.00", "XXVII", "27", ["1901.90.20"], "Doces de leite"),
+    CestCestRow(
+        "17.095.01",
+        "XXVII",
+        "27",
+        ["2008"],
+        (
+            "Frutas e outras partes comestíveis de plantas, preparadas ou conservadas de outro "
+            "modo, com ou sem adição de açúcar ou de outros edulcorantes ou de álcool, não "
+            "especificadas nem compreendidas em outras posições, excluídos os amendoins e "
+            "castanhas tipo aperitivo, da posição 2008.1, em embalagens superior a 1 kg"
+        ),
+    ),
+    CestCestRow(
+        "03.003.01",
+        "XXVII",
+        "28",
+        ["2201.10.00", "2201.90.00"],
+        (
+            "Água mineral, gasosa ou não, ou potável, naturais, adicionadas de sais, em "
+            "embalagem de vidro descartável"
         ),
     ),
     CestCestRow(
         "17.050.00",
         "XXVII",
         "28",
-        "1905.20",
+        ["1905.20"],
         "Pães industrializados, inclusive de especiarias, exceto panetones e bolo de forma",
+    ),
+    CestCestRow(
+        "17.097.00",
+        "XXVII",
+        "28",
+        ["0902", "1211.90.90", "2106.90.90"],
+        "Chá, mesmo aromatizado",
+    ),
+    CestCestRow(
+        "03.005.01",
+        "XXVII",
+        "29",
+        ["2201.10.00", "2201.90.00"],
+        (
+            "Água mineral, gasosa ou não, ou potável, naturais, adicionadas de sais, em copo "
+            "plástico descartável"
+        ),
     ),
     CestCestRow(
         "17.051.00",
         "XXVII",
         "29",
-        "1905.20.90",
+        ["1905.20.90"],
         "Bolo de forma, inclusive de especiarias",
     ),
-    CestCestRow("17.052.00", "XXVII", "30", "1905.20.10", "Panetones"),
+    CestCestRow("17.106.00", "XXVII", "29", ["2008.19.00"], "Milho para pipoca (micro-ondas)"),
+    CestCestRow(
+        "03.005.02",
+        "XXVII",
+        "30",
+        ["2201.10.00", "2201.90.00"],
+        "Água mineral, gasosa ou não, ou potável, naturais, em jarra descartável",
+    ),
+    CestCestRow("17.052.00", "XXVII", "30", ["1905.20.10"], "Panetones"),
+    CestCestRow(
+        "17.116.00",
+        "XXVII",
+        "30",
+        ["008.13", "00909"],
+        (
+            "Sementes de anis (erva-doce), badiana (anis-estrelado), funcho, coentro, cominho ou "
+            "alcaravia; bagas de zimbro; fruta seca, misturas de fruta seca ou de fruta de casa "
+            "rija; quando acondicionadas em saquinhos, especialmente, para a preparação de "
+            "infusões ou de tisanas (\u201cchás\u201d)"
+        ),
+    ),
+    CestCestRow(
+        "03.005.03",
+        "XXVII",
+        "31",
+        ["2201.10.00", "2201.90.00"],
+        (
+            "Água mineral, gasosa ou não, ou potável, naturais, adicionadas de sais, em jarra "
+            "descartável"
+        ),
+    ),
     CestCestRow(
         "17.053.00",
         "XXVII",
         "31",
-        "1905.31.00",
+        ["1905.31.00"],
         (
             'Biscoitos e bolachas derivados de farinha de trigo; (exceto dos tipos "cream '
             'cracker", "água e sal", "maisena", "maria" e outros de consumo popular que não '
@@ -10323,10 +8772,17 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         ),
     ),
     CestCestRow(
+        "03.005.04",
+        "XXVII",
+        "32",
+        ["2201.10.00", "2201.90.00"],
+        "Água mineral, gasosa ou não, ou potável, naturais, em demais embalagens descartáveis",
+    ),
+    CestCestRow(
         "17.053.01",
         "XXVII",
         "32",
-        "1905.31.00",
+        ["1905.31.00"],
         (
             'Biscoitos e bolachas derivados de farinha de trigo dos tipos "maisena" e "maria" e '
             "outros de consumo popular que não sejam adicionados de cacau, nem recheados, "
@@ -10335,20 +8791,37 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         ),
     ),
     CestCestRow(
+        "03.005.05",
+        "XXVII",
+        "33",
+        ["2201.10.00", "2201.90.00"],
+        (
+            "Água mineral, gasosa ou não, ou potável, naturais, adicionadas de sais, em demais "
+            "embalagens descartáveis"
+        ),
+    ),
+    CestCestRow(
         "17.053.02",
         "XXVII",
         "33",
-        "1905.31.00",
+        ["1905.31.00"],
         (
             'Biscoitos e bolachas derivados de farinha de trigo dos tipos "cream cracker" e '
             '"água e sal" de consumo popular'
         ),
     ),
     CestCestRow(
+        "03.010.01",
+        "XXVII",
+        "34",
+        ["2202.10.00", "2202.99.00"],
+        "Refrigerante em embalagem pet",
+    ),
+    CestCestRow(
         "17.054.00",
         "XXVII",
         "34",
-        "1905.31.00",
+        ["1905.31.00"],
         (
             'Biscoitos e bolachas não derivados de farinha de trigo; (exceto dos tipos "cream '
             'cracker", "água e sal", "maisena" e "maria" e outros de consumo popular que não '
@@ -10356,11 +8829,12 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
             "independentemente de sua denominação comercial)"
         ),
     ),
+    CestCestRow("03.010.02", "XXVII", "35", ["2202.10.00", "2202.99.00"], "Refrigerante em lata"),
     CestCestRow(
         "17.054.01",
         "XXVII",
         "35",
-        "1905.31.00",
+        ["1905.31.00"],
         (
             'Biscoitos e bolachas não derivados de farinha de trigo dos tipos "maisena" e '
             '"maria" e outros de consumo popular que não sejam adicionados de cacau, nem '
@@ -10372,103 +8846,135 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.054.02",
         "XXVII",
         "36",
-        "1905.31.00",
+        ["1905.31.00"],
         (
             'Biscoitos e bolachas não derivados de farinha de trigo dos tipos "cream cracker" e '
             '"água e sal" de consumo popular'
         ),
     ),
     CestCestRow(
+        "03.013.01",
+        "XXVII",
+        "37",
+        ["2106.90", "2202.99.00"],
+        "Bebidas energéticas em embalagem PET",
+    ),
+    CestCestRow(
         "17.056.00",
         "XXVII",
         "37",
-        "1905.90.20",
+        ["1905.90.20"],
         (
             'Biscoitos e bolachas derivados de farinha de trigo dos tipos "cream cracker" e '
             '"água e sal"'
         ),
     ),
     CestCestRow(
+        "03.013.02",
+        "XXVII",
+        "38",
+        ["2106.90", "2202.99.00"],
+        "Bebidas energéticas em vidro",
+    ),
+    CestCestRow(
         "17.056.01",
         "XXVII",
         "38",
-        "1905.90.20",
+        ["1905.90.20"],
         (
             'Biscoitos e bolachas não derivados de farinha de trigo dos tipos "cream cracker" e '
             '"água e sal"'
         ),
     ),
     CestCestRow(
+        "03.022.01",
+        "XXVII",
+        "39",
+        ["2202.91.00"],
+        "Cerveja sem álcool em garrafa de vidro descartável",
+    ),
+    CestCestRow(
         "17.056.02",
         "XXVII",
         "39",
-        "1905.90.20",
+        ["1905.90.20"],
         (
             "Outras bolachas, exceto casquinhas para sorvete e os biscoitos e bolachas "
             "relacionados nos CEST 17.056.00 e 17.056.01"
         ),
     ),
     CestCestRow(
+        "03.022.02",
+        "XXVII",
+        "40",
+        ["2202.91.00"],
+        "Cerveja sem álcool em garrafa de alumínio",
+    ),
+    CestCestRow(
         "17.057.00",
         "XXVII",
         "40",
-        "1905.32.00",
+        ["1905.32.00"],
         "\u201cWaffles\u201d e \u201cwafers\u201d - sem cobertura",
     ),
+    CestCestRow("03.022.03", "XXVII", "41", ["2202.91.00"], "Cerveja sem álcool em lata"),
     CestCestRow(
         "17.058.00",
         "XXVII",
         "41",
-        "1905.32.00",
+        ["1905.32.00"],
         "\u201cWaffles\u201d e \u201cwafers\u201d - com cobertura",
     ),
+    CestCestRow("03.022.04", "XXVII", "42", ["2202.91.00"], "Cerveja sem álcool em barril"),
     CestCestRow(
         "17.059.00",
         "XXVII",
         "42",
-        "1905.40.00",
+        ["1905.40.00"],
         "Torradas, pão torrado e produtos semelhantes torrados",
     ),
-    CestCestRow("17.060.00", "XXVII", "43", "1905.90.10", "Outros pães de forma"),
+    CestCestRow("03.022.05", "XXVII", "43", ["2202.91.00"], "Cerveja sem álcool em embalagem PET"),
+    CestCestRow("17.060.00", "XXVII", "43", ["1905.90.10"], "Outros pães de forma"),
+    CestCestRow(
+        "03.022.06",
+        "XXVII",
+        "44",
+        ["2202.91.00"],
+        "Cerveja sem álcool em outras embalagens",
+    ),
     CestCestRow(
         "17.062.00",
         "XXVII",
         "44",
-        "1905.90.90",
+        ["1905.90.90"],
         "Outros pães, exceto o classificado no CEST 17.062.03",
     ),
     CestCestRow(
         "17.062.01",
         "XXVII",
         "45",
-        "1905.90.90",
+        ["1905.90.90"],
         (
             "Outros bolos industrializados e produtos de panificação não especificados "
             "anteriormente, incluindo as pizzas; exceto os classificados nos CEST 17.062.02 e "
             "17.062.03"
         ),
     ),
-    CestCestRow("17.062.02", "XXVII", "46", "1905.90.20", "Casquinhas para sorvete"),
-    CestCestRow("17.062.02", "XXVII", "46", "1905.90.90", "Casquinhas para sorvete"),
-    CestCestRow("17.062.03", "XXVII", "47", "1905.90.90", "Pão francês até 200g"),
-    CestCestRow("17.063.00", "XXVII", "48", "1905.10.00", "Pão denominado knackebrot"),
-    CestCestRow("17.064.00", "XXVII", "49", "1905.90", "Demais pães industrializados"),
     CestCestRow(
-        "17.046.15",
+        "17.062.02",
         "XXVII",
-        "50",
-        "1901.20",
-        (
-            "Misturas e pastas para a preparação de produtos de padaria, pastelaria e da "
-            "indústria de bolachas e biscoitos, da posição 19.05, exceto os previstos nos CEST "
-            "17.046.00 a 17.046.14 e 17.046.16."
-        ),
+        "46",
+        ["1905.90.20", "1905.90.90"],
+        "Casquinhas para sorvete",
     ),
+    CestCestRow("17.062.03", "XXVII", "47", ["1905.90.90"], "Pão francês até 200g"),
+    CestCestRow("17.063.00", "XXVII", "48", ["1905.10.00"], "Pão denominado knackebrot"),
+    CestCestRow("17.064.00", "XXVII", "49", ["1905.90"], "Demais pães industrializados"),
     CestCestRow(
         "17.046.15",
         "XXVII",
         "50",
-        "1901.90.90",
+        ["1901.20", "1901.90.90"],
         (
             "Misturas e pastas para a preparação de produtos de padaria, pastelaria e da "
             "indústria de bolachas e biscoitos, da posição 19.05, exceto os previstos nos CEST "
@@ -10479,475 +8985,10 @@ CEST_CEST: Final[tuple[CestCestRow, ...]] = (
         "17.046.16",
         "XXVII",
         "51",
-        "1901.20",
+        ["1901.20", "1901.90.90"],
         (
             "Misturas e preparações com, no mínimo, 80% de farinha de trigo na sua composição "
             "final, exceto as descritas nos CEST 17.046.10 a 17.046.15."
-        ),
-    ),
-    CestCestRow(
-        "17.046.16",
-        "XXVII",
-        "51",
-        "1901.90.90",
-        (
-            "Misturas e preparações com, no mínimo, 80% de farinha de trigo na sua composição "
-            "final, exceto as descritas nos CEST 17.046.10 a 17.046.15."
-        ),
-    ),
-    CestCestRow(
-        "17.034.00",
-        "XXVII",
-        "1",
-        "2103.20.10",
-        (
-            "Catchup em embalagens imediatas de conteúdo inferior ou igual a 650 g, exceto as "
-            "embalagens contendo envelopes individualizados (sachês) de conteúdo inferior ou "
-            "igual a 10 g"
-        ),
-    ),
-    CestCestRow(
-        "17.035.00",
-        "XXVII",
-        "2",
-        "2103.90.21",
-        (
-            "Condimentos e temperos compostos, incluindo molho de pimenta e outros molhos, em "
-            "embalagens imediatas de conteúdo inferior ou igual a 1 kg, exceto as embalagens "
-            "contendo envelopes individualizados (sachês) de conteúdo inferior ou igual a 3 g"
-        ),
-    ),
-    CestCestRow(
-        "17.035.00",
-        "XXVII",
-        "2",
-        "2103.90.91",
-        (
-            "Condimentos e temperos compostos, incluindo molho de pimenta e outros molhos, em "
-            "embalagens imediatas de conteúdo inferior ou igual a 1 kg, exceto as embalagens "
-            "contendo envelopes individualizados (sachês) de conteúdo inferior ou igual a 3 g"
-        ),
-    ),
-    CestCestRow(
-        "17.036.00",
-        "XXVII",
-        "3",
-        "2103.10.10",
-        (
-            "Molhos de soja preparados em embalagens imediatas de conteúdo inferior ou igual a "
-            "650 g, exceto as embalagens contendo envelopes individualizados (sachês) de "
-            "conteúdo inferior ou igual a 10 g"
-        ),
-    ),
-    CestCestRow(
-        "17.038.00",
-        "XXVII",
-        "4",
-        "2103.30.21",
-        (
-            "Mostarda preparada em embalagens imediatas de conteúdo inferior ou igual a 650 g, "
-            "exceto as embalagens contendo envelopes individualizados (sachês) de conteúdo "
-            "inferior ou igual a 10 g"
-        ),
-    ),
-    CestCestRow(
-        "17.039.00",
-        "XXVII",
-        "5",
-        "2103.90.11",
-        (
-            "Maionese em embalagens imediatas de conteúdo inferior ou igual a 650 g, exceto as "
-            "embalagens contendo envelopes individualizados (sachês) de conteúdo inferior ou "
-            "igual a 10 g"
-        ),
-    ),
-    CestCestRow(
-        "17.041.00",
-        "XXVII",
-        "6",
-        "2103.20.10",
-        "Molhos de tomate em embalagens imediatas de conteúdo inferior ou igual a 1 kg",
-    ),
-    CestCestRow(
-        "17.010.00",
-        "XXVII",
-        "1",
-        "2009",
-        "Sucos de frutas ou de produtos hortícolas; mistura de sucos",
-    ),
-    CestCestRow("17.011.00", "XXVII", "2", "2009.89.2", "Água de coco"),
-    CestCestRow(
-        "17.026.00",
-        "XXVII",
-        "3",
-        "1517.10.00",
-        (
-            "Margarina e creme vegetal em recipiente de conteúdo inferior ou igual a 500 g, "
-            "exceto as embalagens individuais de conteúdo inferior ou igual a 10 g"
-        ),
-    ),
-    CestCestRow(
-        "17.027.00",
-        "XXVII",
-        "4",
-        "1517.10.00",
-        (
-            "Margarina e creme vegetal, em recipiente de conteúdo superior a 500 g e inferior ou "
-            "igual a 1 kg, exceto as embalagens individuais de conteúdo inferior ou igual a 10 g"
-        ),
-    ),
-    CestCestRow(
-        "17.027.01",
-        "XXVII",
-        "5",
-        "1517.10.00",
-        "Margarina e creme vegetal, em recipiente de conteúdo superior a 1 kg",
-    ),
-    CestCestRow(
-        "17.027.02",
-        "XXVII",
-        "6",
-        "1517.90",
-        (
-            "Outras margarinas e cremes vegetais em recipiente de conteúdo inferior a 1 kg, "
-            "exceto as embalagens individuais de conteúdo inferior ou igual a 10 g"
-        ),
-    ),
-    CestCestRow("17.032.00", "XXVII", "7", "2005.20.00", "Batata frita, inhame e mandioca fritos"),
-    CestCestRow("17.032.00", "XXVII", "7", "2005.9", "Batata frita, inhame e mandioca fritos"),
-    CestCestRow(
-        "17.033.00",
-        "XXVII",
-        "8",
-        "2008.1",
-        "Amendoim e castanhas tipo aperitivo, em embalagem de conteúdo inferior ou igual a 1 kg",
-    ),
-    CestCestRow(
-        "17.033.01",
-        "XXVII",
-        "9",
-        "2008.1",
-        "Amendoim e castanhas tipo aperitivo, em embalagem de conteúdo superior a 1 kg",
-    ),
-    CestCestRow(
-        "17.037.00",
-        "XXVII",
-        "10",
-        "2103.30.10",
-        "Farinha de mostarda em embalagens de conteúdo inferior ou igual a 1 kg",
-    ),
-    CestCestRow(
-        "17.040.00",
-        "XXVII",
-        "11",
-        "2002",
-        (
-            "Tomates preparados ou conservados, exceto em vinagre ou em ácido acético, em "
-            "embalagens de conteúdo inferior ou igual a 1 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.088.00",
-        "XXVII",
-        "12",
-        "0710",
-        (
-            "Produtos hortícolas, cozidos em água ou vapor, congelados, em embalagens de "
-            "conteúdo inferior ou igual a 1 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.088.01",
-        "XXVII",
-        "13",
-        "0710",
-        (
-            "Produtos hortícolas, cozidos em água ou vapor, congelados, em embalagens de "
-            "conteúdo superior a 1 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.089.00",
-        "XXVII",
-        "14",
-        "0811",
-        (
-            "Frutas, não cozidas ou cozidas em água ou vapor, congeladas, mesmo adicionadas de "
-            "açúcar ou de outros edulcorantes, em embalagens de conteúdo inferior ou igual a 1 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.089.01",
-        "XXVII",
-        "15",
-        "0811",
-        (
-            "Frutas, não cozidas ou cozidas em água ou vapor, congeladas, mesmo adicionadas de "
-            "açúcar ou de outros edulcorantes, em embalagens de conteúdo superior a 1 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.090.00",
-        "XXVII",
-        "16",
-        "2001",
-        (
-            "Produtos hortícolas, frutas e outras partes comestíveis de plantas, preparados ou "
-            "conservados em vinagre ou em ácido acético, em embalagens de conteúdo inferior ou "
-            "igual a 1 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.090.01",
-        "XXVII",
-        "17",
-        "2001",
-        (
-            "Produtos hortícolas, frutas e outras partes comestíveis de plantas, preparados ou "
-            "conservados em vinagre ou em ácido acético, em embalagens de conteúdo superior a 1 "
-            "kg"
-        ),
-    ),
-    CestCestRow(
-        "17.091.00",
-        "XXVII",
-        "18",
-        "2004",
-        (
-            "Outros produtos hortícolas preparados ou conservados, exceto em vinagre ou em ácido "
-            "acético, congelados, com exceção dos produtos da posição 20.06, em embalagens de "
-            "conteúdo inferior ou igual a 1 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.091.01",
-        "XXVII",
-        "19",
-        "2004",
-        (
-            "Outros produtos hortícolas preparados ou conservados, exceto em vinagre ou em ácido "
-            "acético, congelados, com exceção dos produtos da posição 20.06, em embalagens de "
-            "conteúdo superior a 1 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.092.00",
-        "XXVII",
-        "20",
-        "2005",
-        (
-            "Outros produtos hortícolas preparados ou conservados, exceto em vinagre ou em ácido "
-            "acético, não congelados, com exceção dos produtos da posição 20.06, excluídos "
-            "batata, inhame e mandioca fritos, em embalagens de conteúdo inferior ou igual a 1 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.092.01",
-        "XXVII",
-        "21",
-        "2005",
-        (
-            "Outros produtos hortícolas preparados ou conservados, exceto em vinagre ou em ácido "
-            "acético, não congelados, com exceção dos produtos da posição 20.06, excluídos "
-            "batata, inhame e mandioca fritos, em embalagens de conteúdo superior a 1 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.093.00",
-        "XXVII",
-        "22",
-        "2006.00.00",
-        (
-            "Produtos hortícolas, frutas, cascas de frutas e outras partes de plantas, "
-            "conservados com açúcar (passados por calda, glaceados ou cristalizados), em "
-            "embalagens de conteúdo inferior ou igual a 1 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.093.01",
-        "XXVII",
-        "23",
-        "2006.00.00",
-        (
-            "Produtos hortícolas, frutas, cascas de frutas e outras partes de plantas, "
-            "conservados com açúcar (passados por calda, glaceados ou cristalizados), em "
-            "embalagens de conteúdo superior a 1 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.094.00",
-        "XXVII",
-        "24",
-        "2007",
-        (
-            "Doces, geleias, \u201cmarmelades\u201d, purês e pastas de frutas, obtidos por "
-            "cozimento, com ou sem adição de açúcar ou de outros edulcorantes, em embalagens de "
-            "conteúdo inferior ou igual a 1 kg, exceto as embalagens individuais de conteúdo "
-            "igual ou inferior a 10 gramas"
-        ),
-    ),
-    CestCestRow(
-        "17.094.01",
-        "XXVII",
-        "25",
-        "2007",
-        (
-            "Doces, geleias, \u201cmarmelades\u201d, purês e pastas de frutas, obtidos por "
-            "cozimento, com ou sem adição de açúcar ou de outros edulcorantes, em embalagens de "
-            "conteúdo superior a 1 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.095.00",
-        "XXVII",
-        "26",
-        "2008",
-        (
-            "Frutas e outras partes comestíveis de plantas, preparadas ou conservadas de outro "
-            "modo, com ou sem adição de açúcar ou de outros edulcorantes ou de álcool, não "
-            "especificadas nem compreendidas em outras posições, excluídos os amendoins e "
-            "castanhas tipo aperitivo, da posição 2008.1, em embalagens de conteúdo inferior ou "
-            "igual a 1 kg"
-        ),
-    ),
-    CestCestRow(
-        "17.095.01",
-        "XXVII",
-        "27",
-        "2008",
-        (
-            "Frutas e outras partes comestíveis de plantas, preparadas ou conservadas de outro "
-            "modo, com ou sem adição de açúcar ou de outros edulcorantes ou de álcool, não "
-            "especificadas nem compreendidas em outras posições, excluídos os amendoins e "
-            "castanhas tipo aperitivo, da posição 2008.1, em embalagens superior a 1 kg"
-        ),
-    ),
-    CestCestRow("17.097.00", "XXVII", "28", "0902", "Chá, mesmo aromatizado"),
-    CestCestRow("17.097.00", "XXVII", "28", "1211.90.90", "Chá, mesmo aromatizado"),
-    CestCestRow("17.097.00", "XXVII", "28", "2106.90.90", "Chá, mesmo aromatizado"),
-    CestCestRow("17.106.00", "XXVII", "29", "2008.19.00", "Milho para pipoca (micro-ondas)"),
-    CestCestRow(
-        "17.116.00",
-        "XXVII",
-        "30",
-        "008.13",
-        (
-            "Sementes de anis (erva-doce), badiana (anis-estrelado), funcho, coentro, cominho ou "
-            "alcaravia; bagas de zimbro; fruta seca, misturas de fruta seca ou de fruta de casa "
-            "rija; quando acondicionadas em saquinhos, especialmente, para a preparação de "
-            "infusões ou de tisanas (\u201cchás\u201d)"
-        ),
-    ),
-    CestCestRow(
-        "17.116.00",
-        "XXVII",
-        "30",
-        "00909",
-        (
-            "Sementes de anis (erva-doce), badiana (anis-estrelado), funcho, coentro, cominho ou "
-            "alcaravia; bagas de zimbro; fruta seca, misturas de fruta seca ou de fruta de casa "
-            "rija; quando acondicionadas em saquinhos, especialmente, para a preparação de "
-            "infusões ou de tisanas (\u201cchás\u201d)"
-        ),
-    ),
-    CestCestRow(
-        "10.025.00",
-        "XXVII",
-        "1",
-        "6901.00.00",
-        (
-            "Tijolos, placas (lajes), ladrilhos e outras peças cerâmicas de farinhas siliciosas "
-            'fósseis ("kieselghur", tripolita, diatomita, por exemplo) ou de terras siliciosas '
-            "semelhantes"
-        ),
-    ),
-    CestCestRow(
-        "10.026.00",
-        "XXVII",
-        "2",
-        "6902",
-        (
-            "Tijolos, placas (lajes), ladrilhos e peças cerâmicas semelhantes, para uso na "
-            "construção, refratários, que não sejam de farinhas siliciosas fósseis nem de terras "
-            "siliciosas semelhantes"
-        ),
-    ),
-    CestCestRow(
-        "10.027.00",
-        "XXVII",
-        "3",
-        "6904",
-        "Tijolos para construção, tijoleiras, tapa-vigas e produtos semelhantes, de cerâmica",
-    ),
-    CestCestRow(
-        "10.028.00",
-        "XXVII",
-        "4",
-        "6905",
-        (
-            "Telhas, elementos de chaminés, condutores de fumaça, ornamentos arquitetônicos, de "
-            "cerâmica, e outros produtos cerâmicos para uso na construção"
-        ),
-    ),
-    CestCestRow(
-        "10.029.00",
-        "XXVII",
-        "5",
-        "6906.00.00",
-        "Tubos, calhas ou algerozes e acessórios para canalizações, de cerâmica",
-    ),
-    CestCestRow(
-        "10.030.00",
-        "XXVII",
-        "6",
-        "6907",
-        "Ladrilhos e placas de cerâmica, exclusivamente para pavimentação ou revestimento",
-    ),
-    CestCestRow(
-        "10.030.01",
-        "XXVII",
-        "7",
-        "6907",
-        (
-            "Cubos, pastilhas e artigos semelhantes de cerâmica, mesmo com suporte, exceto os "
-            "descritos CEST 10.030.00"
-        ),
-    ),
-    CestCestRow(
-        "10.031.00",
-        "XXVII",
-        "8",
-        "6910",
-        (
-            "Pias, lavatórios, colunas para lavatórios, banheiras, bidês, sanitários, caixas de "
-            "descarga, mictórios e aparelhos fixos semelhantes para usos sanitários, de cerâmica"
-        ),
-    ),
-    CestCestRow(
-        "11.004.00",
-        "XXVII",
-        "1",
-        "3402.50.00",
-        (
-            "Detergentes em pó, flocos, palhetas, grânulos ou outras formas semelhantes, "
-            "inclusive adicionados de propriedades desinfetantes ou sanitizantes"
-        ),
-    ),
-    CestCestRow(
-        "11.005.00",
-        "XXVII",
-        "2",
-        "3402.50.00",
-        "Detergentes líquidos, exceto para lavar roupa",
-    ),
-    CestCestRow(
-        "11.006.00",
-        "XXVII",
-        "3",
-        "3402.50.00",
-        (
-            "Detergente líquido para lavar roupa, inclusive adicionados de propriedades "
-            "desinfetantes ou sanitizantes"
         ),
     ),
 )

@@ -1,7 +1,7 @@
 package br.com.brasilinterface;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -18,8 +18,8 @@ public final class Cest {
       new Normalise.Shape(". ", false, Pattern.compile("[0-9]{7}"), "cest.R1");
   private static final Pattern SYMBOL = Pattern.compile("[^\\p{L}\\p{N}]");
   private static final String MASK = "dd.ddd.dd";
-  private static final List<String[]> ROWS = Rows.of(CestCestData.ROWS);
   private static final List<String[]> SEGMENTS = Rows.of(CestSegmentsData.ROWS);
+  private static final Map<String, List<String[]>> ROWS_BY_CODE = rowsByCode();
 
   private Cest() {}
 
@@ -37,6 +37,17 @@ public final class Cest {
   }
 
   /**
+   * The rows of each code, built once: the table is already in annex and item order (cest_data.py).
+   */
+  private static Map<String, List<String[]>> rowsByCode() {
+    Map<String, List<String[]>> byCode = new HashMap<>();
+    for (String[] r : Rows.of(CestCestData.ROWS)) {
+      byCode.computeIfAbsent(r[0].replace(".", ""), k -> new ArrayList<>()).add(r);
+    }
+    return byCode;
+  }
+
+  /**
    * The record of a code, or empty when it is not an item in force (cest.R4, R5, C-NULL-1). Never
    * throws.
    */
@@ -51,30 +62,13 @@ public final class Cest {
         .filter(info -> !info.items().isEmpty());
   }
 
-  /**
-   * The items of a code in annex order; the NCM entries of an item are its rows, in table order.
-   */
+  /** The items of a code, each with its NCM entries (a `;` between them in the table). */
   private static List<CestItem> items(String code) {
-    Map<String, String[]> first = new LinkedHashMap<>();
-    Map<String, List<String>> ncms = new LinkedHashMap<>();
-    for (String[] r : ROWS) {
-      if (r[0].replace(".", "").equals(code)) {
-        String key = r[1] + "|" + r[2];
-        first.putIfAbsent(key, r);
-        List<String> list = ncms.computeIfAbsent(key, k -> new ArrayList<>());
-        if (!r[3].isEmpty()) {
-          list.add(r[3]);
-        }
-      }
-    }
-    return first.entrySet().stream()
+    return ROWS_BY_CODE.getOrDefault(code, List.of()).stream()
         .map(
-            e ->
+            r ->
                 new CestItem(
-                    e.getValue()[1],
-                    e.getValue()[2],
-                    ncms.getOrDefault(e.getKey(), List.of()),
-                    e.getValue()[4]))
+                    r[1], r[2], r[3].isEmpty() ? List.of() : List.of(r[3].split(";")), r[4]))
         .toList();
   }
 

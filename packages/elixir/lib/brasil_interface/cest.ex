@@ -34,6 +34,10 @@ defmodule BrasilInterface.Cest do
   @separators ". "
   @shape ~r/\A[0-9]{7}\z/
   @mask "dd.ddd.dd"
+  # The rows of each code, built once: the table is already in annex and item order (cest_data.py).
+  @rows_by_code Enum.group_by(CestCest.rows(), fn [cest | _rest] ->
+                  String.replace(cest, ".", "")
+                end)
 
   @doc "Whether `value` is an item in force in the table of 22/12/2026 (cest.R1 to cest.R5). A bad value gives `false`."
   @spec valid?(String.t()) :: boolean()
@@ -44,8 +48,8 @@ defmodule BrasilInterface.Cest do
   def get(value) do
     with {:ok, s} <- canonical("cest.get", value),
          segment when segment != nil <- segment_name(s),
-         [_first | _more] = rows <- rows_of(s) do
-      %Info{cest: s, segment: segment, items: items(rows)}
+         [_first | _more] = rows <- Map.get(@rows_by_code, s) do
+      %Info{cest: s, segment: segment, items: Enum.map(rows, &item/1)}
     else
       _other -> nil
     end
@@ -83,18 +87,8 @@ defmodule BrasilInterface.Cest do
         if code == String.slice(s, 0, 2), do: name
       end)
 
-  defp rows_of(s),
-    do: Enum.filter(CestCest.rows(), fn [cest | _rest] -> String.replace(cest, ".", "") == s end)
-
-  # The rows of an item are adjacent in the table: each run of rows with one annex and item is an item.
-  defp items(rows) do
-    rows
-    |> Enum.chunk_by(fn [_cest, annex, item | _rest] -> {annex, item} end)
-    |> Enum.map(fn [[_cest, annex, item, _ncm, description] | _rest] = group ->
-      ncm = for [_cest, _annex, _item, ncm, _description] <- group, ncm != nil, do: ncm
-      %Item{annex: annex, item: item, ncm: ncm, description: description}
-    end)
-  end
+  defp item([_cest, annex, item, ncm, description]),
+    do: %Item{annex: annex, item: item, ncm: ncm, description: description}
 
   defp canonical(function, value),
     do: Normalise.canonical(function, value, @separators, @shape, &rule/1)

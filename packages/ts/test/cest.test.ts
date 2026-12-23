@@ -38,4 +38,24 @@ describe("cest", () => {
       rule: "cest.R1",
     });
   });
+
+  it("gets the items in force of a code, in annex and item order, with their NCM lists", () => {
+    const info = cest.get("03.010.00");
+    expect(info?.cest).toBe("0301000");
+    expect(info?.segment).toBe("Cervejas, chopes, refrigerantes, águas e outras bebidas");
+    expect(info?.items.map(({ annex, item, ncm }) => [annex, item, ncm])).toEqual([
+      ["IV", "10.0", ["2202.10.00", "2202.99.00"]],
+      ["XXVII", "9.0", ["2202"]],
+      ["XXVII", "10.0", ["2202.10.00", "2202.99.00"]],
+    ]);
+    expect(cest.get("01.999.00")?.items[0]?.ncm).toEqual([]);
+  });
+
+  it("answers null for a bad value, an unknown segment, a code with no item in force", () => {
+    expect(cest.get("")).toBeNull();
+    expect(cest.get("99.999.99")).toBeNull();
+    expect(cest.get("01.110.00")).toBeNull();
+    expect(cest.isValid("03.010.00")).toBe(true);
+    expect(cest.isValid("01.110.00")).toBe(false);
+  });
 });

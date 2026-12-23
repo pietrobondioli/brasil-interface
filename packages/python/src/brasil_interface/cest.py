@@ -36,6 +36,7 @@ class CestInfo:
 # C-NORM-3: the dot and the space are removed. Seven ASCII digits remain (R1, R2, R3).
 _SHAPE: Final = Shape(separators=". ", pattern=re.compile(r"[0-9]{7}"), rule="cest.R1")
 _SEGMENTS: Final = dict(CEST_SEGMENTS)
+# The rows of each code, built once: the table is already in annex and item order (cest_data.py).
 _ROWS: Final[dict[str, list[CestCestRow]]] = {}
 for _row in CEST_CEST:
     _ROWS.setdefault(_row.cest.replace(".", ""), []).append(_row)
@@ -72,13 +73,7 @@ def get(value: str) -> CestInfo | None:
     rows = _ROWS.get(s)
     if segment is None or rows is None:
         return None
-    items: dict[tuple[str, str], CestItem] = {}
-    for row in rows:
-        new = CestItem(row.anexo, row.item, [], row.descricao)
-        item = items.setdefault((row.anexo, row.item), new)
-        if row.ncm is not None:
-            item.ncm.append(row.ncm)
-    return CestInfo(s, segment, list(items.values()))
+    return CestInfo(s, segment, [CestItem(r.anexo, r.item, list(r.ncm), r.descricao) for r in rows])
 
 
 def format(value: str) -> str:

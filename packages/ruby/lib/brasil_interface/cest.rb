@@ -11,6 +11,8 @@ module BrasilInterface
 
     SHAPE = Normalise::Shape.new(rule: "cest.R1", separators: ". ", pattern: /\A[0-9]{7}\z/, upper: false)
     MASK = "dd.ddd.dd"
+    # The rows of each code, built once: the table is already in annex and item order (cest_data.py).
+    ROWS_BY_CODE = Tables::CEST_CEST.group_by { |cest, *| cest.delete(".") }.freeze
 
     module_function
 
@@ -25,13 +27,10 @@ module BrasilInterface
       return nil if key.nil?
 
       segment = Tables::CEST_SEGMENTS.to_h[key[0, 2]]
-      rows = Tables::CEST_CEST.select { |cest, *| cest.delete(SHAPE.separators) == key }
-      return nil if segment.nil? || rows.empty?
+      rows = ROWS_BY_CODE[key]
+      return nil if segment.nil? || rows.nil?
 
-      items = rows.group_by { |row| row[1, 2] }.map do |_key, group|
-        first = group.first
-        CestItem.new(annex: first[1], item: first[2], ncm: group.filter_map { |row| row[3] }, description: first[4])
-      end
+      items = rows.map { |_cest, annex, item, ncm, description| CestItem.new(annex: annex, item: item, ncm: ncm.dup, description: description) }
       CestInfo.new(cest: key, segment: segment, items: items)
     end
 
@@ -55,6 +54,6 @@ module BrasilInterface
     end
 
     private_class_method :broken_rule
-    private_constant :SHAPE, :MASK
+    private_constant :SHAPE, :MASK, :ROWS_BY_CODE
   end
 end

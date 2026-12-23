@@ -17,6 +17,8 @@ module BrasilInterface
       def self.new: (cest: String, segment: String, items: Array[CestItem]) -> instance
     end
 
+    ROWS_BY_CODE: Hash[String, Array[[String, String, String, Array[String], String]]]
+
     def self?.valid?: (value) -> bool
     def self?.format: (value) -> String
     def self?.parse: (value) -> String

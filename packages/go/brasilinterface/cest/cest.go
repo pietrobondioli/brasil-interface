@@ -39,6 +39,16 @@ func IsValid(v string) bool {
 	return ok
 }
 
+// rowsByCode holds the rows of each code, built once: the table is already in annex and item order (cest_data.py).
+var rowsByCode = func() map[string][]cestRow {
+	m := map[string][]cestRow{}
+	for _, r := range cest {
+		code := strings.ReplaceAll(r.cest, ".", "")
+		m[code] = append(m[code], r)
+	}
+	return m
+}()
+
 // Get returns the record of a code, and false when it is not an item in force (R4, R5, C-NULL-1). It never fails.
 func Get(v string) (Info, bool) {
 	c, ok := norm.Canonical(v, shape)
@@ -46,35 +56,16 @@ func Get(v string) (Info, bool) {
 		return Info{}, false
 	}
 	i := slices.IndexFunc(segments, func(s segmentsRow) bool { return s.codigo == c[:2] })
-	if i < 0 {
+	rows, found := rowsByCode[c]
+	if i < 0 || !found {
 		return Info{}, false
 	}
-	items := itemsOf(c)
-	return Info{Cest: c, Segment: segments[i].nome, Items: items}, len(items) > 0
-}
-
-// itemsOf returns the items in force of the 7-digit code c, in table order.
-func itemsOf(c string) []Item {
-	var items []Item
-	for _, r := range cest {
-		if strings.ReplaceAll(r.cest, ".", "") == c {
-			items = addRow(items, &r)
-		}
+	items := make([]Item, 0, len(rows))
+	for _, r := range rows {
+		ncm := append([]string{}, r.ncm...)
+		items = append(items, Item{Annex: r.anexo, Item: r.item, NCM: ncm, Description: r.descricao})
 	}
-	return items
-}
-
-// addRow adds one row to items. The rows of an item are adjacent in the table, so a row joins the
-// item of the row before.
-func addRow(items []Item, r *cestRow) []Item {
-	if n := len(items); n == 0 || items[n-1].Annex != r.anexo || items[n-1].Item != r.item {
-		items = append(items, Item{Annex: r.anexo, Item: r.item, NCM: []string{}, Description: r.descricao})
-	}
-	last := &items[len(items)-1]
-	if r.ncm != "" {
-		last.NCM = append(last.NCM, r.ncm)
-	}
-	return items
+	return Info{Cest: c, Segment: segments[i].nome, Items: items}, true
 }
 
 // Format returns the code as SS.III.SS (cest.R7). A value of the wrong shape is invalid_input.

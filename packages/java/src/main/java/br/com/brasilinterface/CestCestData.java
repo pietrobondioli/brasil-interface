@@ -12,31 +12,22 @@ final class CestCestData {
   static final List<String> ROWS =
       List.of(
           """
-          01.001.00|II|1.0|3815.12.10|Catalisadores em colmeia cerâmica ou metálica para conversão\
-           catalítica de gases de escape de veículos e outros catalisadores
-          01.001.00|II|1.0|3815.12.90|Catalisadores em colmeia cerâmica ou metálica para conversão\
-           catalítica de gases de escape de veículos e outros catalisadores
+          01.001.00|II|1.0|3815.12.10;3815.12.90|Catalisadores em colmeia cerâmica ou metálica para\
+           conversão catalítica de gases de escape de veículos e outros catalisadores
           01.002.00|II|2.0|3917|Tubos e seus acessórios (por exemplo, juntas, cotovelos, flanges,\
            uniões), de plásticos
           01.003.00|II|3.0|3918.10.00|Protetores de caçamba
           01.004.00|II|4.0|3923.30.00|Reservatórios de óleo
           01.005.00|II|5.0|3926.30.00|Frisos, decalques, molduras e acabamentos
-          01.006.00|II|6.0|4010.3|Correias de transmissão de borracha vulcanizada, de matérias\
-           têxteis, mesmo impregnadas, revestidas ou recobertas, de plástico, ou estratificadas com\
-           plástico ou reforçadas com metal ou com outras matérias
-          01.006.00|II|6.0|5910.00.00|Correias de transmissão de borracha vulcanizada, de matérias\
-           têxteis, mesmo impregnadas, revestidas ou recobertas, de plástico, ou estratificadas com\
-           plástico ou reforçadas com metal ou com outras matérias
-          01.007.00|II|7.0|4016.93.00|Juntas, gaxetas e outros elementos com função semelhante de\
-           vedação
-          01.007.00|II|7.0|4823.90.9|Juntas, gaxetas e outros elementos com função semelhante de\
-           vedação
+          01.006.00|II|6.0|4010.3;5910.00.00|Correias de transmissão de borracha vulcanizada, de\
+           matérias têxteis, mesmo impregnadas, revestidas ou recobertas, de plástico, ou\
+           estratificadas com plástico ou reforçadas com metal ou com outras matérias
+          01.007.00|II|7.0|4016.93.00;4823.90.9|Juntas, gaxetas e outros elementos com função\
+           semelhante de vedação
           01.008.00|II|8.0|4016.10.10|Partes de veículos automóveis, tratores e máquinas\
            autopropulsadas
-          01.009.00|II|9.0|4016.99.90|Tapetes, revestimentos, mesmo confeccionados, batentes,\
-           buchas e coxins
-          01.009.00|II|9.0|5705.00.00|Tapetes, revestimentos, mesmo confeccionados, batentes,\
-           buchas e coxins
+          01.009.00|II|9.0|4016.99.90;5705.00.00|Tapetes, revestimentos, mesmo confeccionados,\
+           batentes, buchas e coxins
           01.010.00|II|10.0|5903.90.00|Tecidos impregnados, revestidos, recobertos ou\
            estratificados, com plástico
           01.011.00|II|11.0|5909.00.00|Mangueiras e tubos semelhantes, de matérias têxteis, mesmo\
@@ -48,10 +39,8 @@ final class CestCestData {
            segmentos, discos, anéis, pastilhas), não montadas, para freios, embreagens ou qualquer\
            outro mecanismo de fricção, à base de amianto, de outras substâncias minerais ou de\
            celulose, mesmo combinadas com têxteis ou outras matérias
-          01.015.00|II|15.0|7007.11.00|Vidros de dimensões e formatos que permitam aplicação\
-           automotiva
-          01.015.00|II|15.0|7007.21.00|Vidros de dimensões e formatos que permitam aplicação\
-           automotiva
+          01.015.00|II|15.0|7007.11.00;7007.21.00|Vidros de dimensões e formatos que permitam\
+           aplicação automotiva
           01.016.00|II|16.0|7009.10.00|Espelhos retrovisores
           01.017.00|II|17.0|7014.00.00|Lentes de faróis, lanternas e outros utensílios
           01.018.00|II|18.0|7311.00.00|Cilindro de aço para GNV (gás natural veicular)
@@ -63,13 +52,10 @@ final class CestCestData {
           01.022.00|II|22.0|7806.00|Peso de chumbo para balanceamento de roda
           01.023.00|II|23.0|8007.00.90|Peso para balanceamento de roda e outros utensílios de\
            estanho
-          01.024.00|II|24.0|8301.20|Fechaduras e partes de fechaduras
-          01.024.00|II|24.0|8301.60|Fechaduras e partes de fechaduras
+          01.024.00|II|24.0|8301.20;8301.60|Fechaduras e partes de fechaduras
           01.025.00|II|25.0|8301.70|Chaves apresentadas isoladamente
-          01.026.00|II|26.0|8302.10.00|Dobradiças, guarnições, ferragens e artigos semelhantes de\
-           metais comuns
-          01.026.00|II|26.0|8302.30.00|Dobradiças, guarnições, ferragens e artigos semelhantes de\
-           metais comuns
+          01.026.00|II|26.0|8302.10.00;8302.30.00|Dobradiças, guarnições, ferragens e artigos\
+           semelhantes de metais comuns
           01.027.00|II|27.0|8310.00|Triângulo de segurança
           01.028.00|II|28.0|8407.3|Motores de pistão alternativo dos tipos utilizados para\
            propulsão de veículos do Capítulo 87
@@ -81,16 +67,9 @@ final class CestCestData {
           01.032.00|II|32.0|8413.30|Bombas para combustíveis, lubrificantes ou líquidos de\
            arrefecimento, próprias para motores de ignição por centelha ou por compressão
           01.033.00|II|33.0|8414.10.00|Bombas de vácuo
-          01.034.00|II|34.0|8414.80.1|Compressores e turbocompressores de ar
-          01.034.00|II|34.0|8414.80.2|Compressores e turbocompressores de ar
-          01.035.00|II|35.0|8413.91.90|Partes das bombas, compressores e turbocompressores dos CEST\
-           01.032.00, 01.033.00 e 01.034.00
-          01.035.00|II|35.0|8414.90.10|Partes das bombas, compressores e turbocompressores dos CEST\
-           01.032.00, 01.033.00 e 01.034.00
-          01.035.00|II|35.0|8414.90.3|Partes das bombas, compressores e turbocompressores dos CEST\
-           01.032.00, 01.033.00 e 01.034.00
-          01.035.00|II|35.0|8414.90.39|Partes das bombas, compressores e turbocompressores dos CEST\
-           01.032.00, 01.033.00 e 01.034.00
+          01.034.00|II|34.0|8414.80.1;8414.80.2|Compressores e turbocompressores de ar
+          01.035.00|II|35.0|8413.91.90;8414.90.10;8414.90.3;8414.90.39|Partes das bombas,\
+           compressores e turbocompressores dos CEST 01.032.00, 01.033.00 e 01.034.00
           01.036.00|II|36.0|8415.20|Máquinas e aparelhos de ar condicionado
           01.037.00|II|37.0|8421.23.00|Aparelhos para filtrar óleos minerais nos motores de ignição\
            por centelha ou por compressão
@@ -131,15 +110,9 @@ final class CestCestData {
            dínamos-magnetos, bobinas de ignição, velas de ignição ou de aquecimento, motores de\
            arranque); geradores (dínamos e alternadores, por exemplo) e conjuntores-disjuntores\
            utilizados com estes motores
-          01.055.00|II|55.0|8512.20|Aparelhos elétricos de iluminação ou de sinalização (exceto os\
-           da posição 8539), limpadores de para-brisas, degeladores e desembaçadores\
-           (desembaciadores) elétricos e suas partes
-          01.055.00|II|55.0|8512.40|Aparelhos elétricos de iluminação ou de sinalização (exceto os\
-           da posição 8539), limpadores de para-brisas, degeladores e desembaçadores\
-           (desembaciadores) elétricos e suas partes
-          01.055.00|II|55.0|8512.90.00|Aparelhos elétricos de iluminação ou de sinalização (exceto\
-           os da posição 8539), limpadores de para-brisas, degeladores e desembaçadores\
-           (desembaciadores) elétricos e suas partes
+          01.055.00|II|55.0|8512.20;8512.40;8512.90.00|Aparelhos elétricos de iluminação ou de\
+           sinalização (exceto os da posição 8539), limpadores de para-brisas, degeladores e\
+           desembaçadores (desembaciadores) elétricos e suas partes
           01.056.00|II|56.0|8517.14.10|Telefones móveis do tipo dos utilizados em veículos\
            automóveis
           01.057.00|II|57.0|8518|Alto-falantes, amplificadores elétricos de audiofrequência e\
@@ -147,10 +120,8 @@ final class CestCestData {
           01.058.00|II|58.0|8518.50.00|Aparelhos elétricos de amplificação de som para veículos\
            automotores
           01.059.00|II|59.0|8519.81|Aparelhos de reprodução de som
-          01.060.00|II|60.0|8525.50.1|Aparelhos transmissores (emissores) de radiotelefonia ou\
-           radiotelegrafia (rádio receptor/transmissor)
-          01.060.00|II|60.0|8525.60.10|Aparelhos transmissores (emissores) de radiotelefonia ou\
-           radiotelegrafia (rádio receptor/transmissor)
+          01.060.00|II|60.0|8525.50.1;8525.60.10|Aparelhos transmissores (emissores) de\
+           radiotelefonia ou radiotelegrafia (rádio receptor/transmissor)
           01.061.00|II|61.0|8527.21.00|Aparelhos receptores de radiodifusão que só funcionem com\
            fonte externa de energia combinados com um aparelho de gravação ou de reprodução de som,\
            do tipo utilizado em veículos automóveis
@@ -161,8 +132,7 @@ final class CestCestData {
            exclusivamente em veículos automotores
           01.063.00|II|63.0|8529.10|Antenas
           01.064.00|II|64.0|8534.00|Circuitos impressos
-          01.065.00|II|65.0|8535.30|Interruptores e seccionadores e comutadores
-          01.065.00|II|65.0|8536.50|Interruptores e seccionadores e comutadores
+          01.065.00|II|65.0|8535.30;8536.50|Interruptores e seccionadores e comutadores
           01.066.00|II|66.0|8536.10.00|Fusíveis e corta-circuitos de fusíveis
           01.067.00|II|67.0|8536.20.00|Disjuntores
           01.068.00|II|68.0|8536.4|Relés
@@ -189,46 +159,30 @@ final class CestCestData {
            instantâneo e médio e autonomia (computador de bordo)
           01.083.00|II|83.0|9032.89.2|Controladores eletrônicos
           01.084.00|II|84.0|9104.00.00|Relógios para painéis de instrumentos e relógios semelhantes
-          01.085.00|II|85.0|9401.20.00|Assentos e partes de assentos
-          01.085.00|II|85.0|9401.99.00|Assentos e partes de assentos
+          01.085.00|II|85.0|9401.20.00;9401.99.00|Assentos e partes de assentos
           01.086.00|II|86.0|9613.80.00|Acendedores
           01.087.00|II|87.0|4009|Tubos de borracha vulcanizada não endurecida, mesmo providos de\
            seus acessórios
-          01.088.00|II|88.0|4504.90.00|Juntas de vedação de cortiça natural e de amianto
-          01.088.00|II|88.0|6812.99.10|Juntas de vedação de cortiça natural e de amianto
+          01.088.00|II|88.0|4504.90.00;6812.99.10|Juntas de vedação de cortiça natural e de amianto
           01.089.00|II|89.0|4823.40.00|Papel-diagrama para tacógrafo, em disco
-          01.090.00|II|90.0|3919.10|Fitas, tiras, adesivos, autocolantes, de plástico, refletores,\
-           mesmo em rolos; placas metálicas com película de plástico refletora, próprias para\
-           colocação em carrocerias, para-choques de veículos de carga, motocicletas, ciclomotores,\
-           capacetes, bonés de agentes de trânsito e de condutores de veículos, atuando como\
-           dispositivos refletivos de segurança rodoviários
-          01.090.00|II|90.0|3919.90|Fitas, tiras, adesivos, autocolantes, de plástico, refletores,\
-           mesmo em rolos; placas metálicas com película de plástico refletora, próprias para\
-           colocação em carrocerias, para-choques de veículos de carga, motocicletas, ciclomotores,\
-           capacetes, bonés de agentes de trânsito e de condutores de veículos, atuando como\
-           dispositivos refletivos de segurança rodoviários
-          01.090.00|II|90.0|8708.29.99|Fitas, tiras, adesivos, autocolantes, de plástico,\
-           refletores, mesmo em rolos; placas metálicas com película de plástico refletora,\
-           próprias para colocação em carrocerias, para-choques de veículos de carga, motocicletas,\
-           ciclomotores, capacetes, bonés de agentes de trânsito e de condutores de veículos,\
-           atuando como dispositivos refletivos de segurança rodoviários
+          01.090.00|II|90.0|3919.10;3919.90;8708.29.99|Fitas, tiras, adesivos, autocolantes, de\
+           plástico, refletores, mesmo em rolos; placas metálicas com película de plástico\
+           refletora, próprias para colocação em carrocerias, para-choques de veículos de carga,\
+           motocicletas, ciclomotores, capacetes, bonés de agentes de trânsito e de condutores de\
+           veículos, atuando como dispositivos refletivos de segurança rodoviários
           01.091.00|II|91.0|8412.31.10|Cilindros pneumáticos
-          01.092.00|II|92.0|8413.19.00|Bomba elétrica de lavador de para-brisa
-          01.092.00|II|92.0|8413.50.90|Bomba elétrica de lavador de para-brisa
-          01.092.00|II|92.0|8413.81.00|Bomba elétrica de lavador de para-brisa
-          01.093.00|II|93.0|8413.60.19|Bomba de assistência de direção hidráulica
-          01.093.00|II|93.0|8413.70.10|Bomba de assistência de direção hidráulica
-          01.094.00|II|94.0|8414.59.10|Motoventiladores
-          01.094.00|II|94.0|8414.59.90|Motoventiladores
+          01.092.00|II|92.0|8413.19.00;8413.50.90;8413.81.00|Bomba elétrica de lavador de\
+           para-brisa
+          01.093.00|II|93.0|8413.60.19;8413.70.10|Bomba de assistência de direção hidráulica
+          01.094.00|II|94.0|8414.59.10;8414.59.90|Motoventiladores
           01.095.00|II|95.0|8421.39.90|Filtros de pólen do ar-condicionado
           01.096.00|II|96.0|8501.10.19|“Máquina” de vidro elétrico de porta
           01.097.00|II|97.0|8501.31.10|Motor de limpador de para-brisa
           01.098.00|II|98.0|8504.50.00|Bobinas de reatância e de autoindução
-          01.099.00|II|99.0|8507.20|Baterias de chumbo e de níquel-cádmio
-          01.099.00|II|99.0|8507.30|Baterias de chumbo e de níquel-cádmio
+          01.099.00|II|99.0|8507.20;8507.30|Baterias de chumbo e de níquel-cádmio
           01.100.00|II|100.0|8512.30.00|Aparelhos de sinalização acústica (buzina)
-          01.101.00|II|101.0|9032.89.8|Instrumentos para regulação de grandezas não elétricas
-          01.101.00|II|101.0|9032.89.9|Instrumentos para regulação de grandezas não elétricas
+          01.101.00|II|101.0|9032.89.8;9032.89.9|Instrumentos para regulação de grandezas não\
+           elétricas
           01.102.00|II|102.0|9027.10.00|Analisadores de gases ou de fumaça (sonda lambda)
           01.103.00|II|103.0|4008.11.00|Perfilados de borracha vulcanizada não endurecida
           01.104.00|II|104.0|5601.22.19|Artefatos de pasta de fibra de uso automotivo
@@ -261,22 +215,15 @@ final class CestCestData {
            tipo dos utilizados em veículos automóveis
           01.999.00|II|999.0||Outras peças, partes e acessórios para veículos automotores não\
            relacionados nos demais itens deste anexo
-          02.001.00|III|1.0|2205|Aperitivos, amargos, bitter e similares
-          02.001.00|III|1.0|2208.90.00|Aperitivos, amargos, bitter e similares
+          02.001.00|III|1.0|2205;2208.90.00|Aperitivos, amargos, bitter e similares
           02.002.00|III|2.0|2208.90.00|Batida e similares
           02.003.00|III|3.0|2208.90.00|Bebida ice
-          02.004.00|III|4.0|2207.20|Cachaça e aguardentes
-          02.004.00|III|4.0|2208.40.00|Cachaça e aguardentes
-          02.005.00|III|5.0|2205|Catuaba e similares
-          02.005.00|III|5.0|2206.00.90|Catuaba e similares
-          02.005.00|III|5.0|2208.90.00|Catuaba e similares
+          02.004.00|III|4.0|2207.20;2208.40.00|Cachaça e aguardentes
+          02.005.00|III|5.0|2205;2206.00.90;2208.90.00|Catuaba e similares
           02.006.00|III|6.0|2208.20.00|Conhaque, brandy e similares
-          02.007.00|III|7.0|2206.00.90|Cooler
-          02.007.00|III|7.0|2208.90.00|Cooler
+          02.007.00|III|7.0|2206.00.90;2208.90.00|Cooler
           02.008.00|III|8.0|2208.50.00|Gim (gin) e genebra
-          02.009.00|III|9.0|2205|Jurubeba e similares
-          02.009.00|III|9.0|2206.00.90|Jurubeba e similares
-          02.009.00|III|9.0|2208.90.00|Jurubeba e similares
+          02.009.00|III|9.0|2205;2206.00.90;2208.90.00|Jurubeba e similares
           02.010.00|III|10.0|2208.70.00|Licores e similares
           02.011.00|III|11.0|2208.20.00|Pisco
           02.012.00|III|12.0|2208.40.00|Rum
@@ -290,46 +237,26 @@ final class CestCestData {
           02.020.00|III|20.0|2208.90.00|Arak
           02.021.00|III|21.0|2208.20.00|Aguardente vínica / grappa
           02.022.00|III|22.0|2206.00.10|Sidra e similares
-          02.023.00|III|23.0|2205|Sangrias e coquetéis
-          02.023.00|III|23.0|2206.00.90|Sangrias e coquetéis
-          02.023.00|III|23.0|2208.90.00|Sangrias e coquetéis
+          02.023.00|III|23.0|2205;2206.00.90;2208.90.00|Sangrias e coquetéis
           02.024.00|III|24.0|2204|Vinhos de uvas frescas, incluindo os vinhos enriquecidos com\
            álcool; mostos de uvas.
-          02.999.00|III|999.0|2205|Outras bebidas alcoólicas não especificadas nos itens anteriores
-          02.999.00|III|999.0|2206|Outras bebidas alcoólicas não especificadas nos itens anteriores
-          02.999.00|III|999.0|2207|Outras bebidas alcoólicas não especificadas nos itens anteriores
-          02.999.00|III|999.0|2208|Outras bebidas alcoólicas não especificadas nos itens anteriores
-          03.003.00|IV|3.0|2201.10.00|Água mineral, gasosa ou não, ou potável, naturais, em\
-           embalagem de vidro descartável
-          03.003.00|IV|3.0|2201.90.00|Água mineral, gasosa ou não, ou potável, naturais, em\
-           embalagem de vidro descartável
-          03.003.01|IV|3.1|2201.10.00|Água mineral, gasosa ou não, ou potável, naturais,\
+          02.999.00|III|999.0|2205;2206;2207;2208|Outras bebidas alcoólicas não especificadas nos\
+           itens anteriores
+          03.003.00|IV|3.0|2201.10.00;2201.90.00|Água mineral, gasosa ou não, ou potável, naturais,\
+           em embalagem de vidro descartável
+          03.003.01|IV|3.1|2201.10.00;2201.90.00|Água mineral, gasosa ou não, ou potável, naturais,\
            adicionadas de sais, em embalagem de vidro descartável
-          03.003.01|IV|3.1|2201.90.00|Água mineral, gasosa ou não, ou potável, naturais,\
-           adicionadas de sais, em embalagem de vidro descartável
-          03.005.00|IV|5.0|2201.10.00|Água mineral, gasosa ou não, ou potável, naturais, em copo\
-           plástico descartável
-          03.005.00|IV|5.0|2201.90.00|Água mineral, gasosa ou não, ou potável, naturais, em copo\
-           plástico descartável
-          03.005.01|IV|5.1|2201.10.00|Água mineral, gasosa ou não, ou potável, naturais,\
+          03.005.00|IV|5.0|2201.10.00;2201.90.00|Água mineral, gasosa ou não, ou potável, naturais,\
+           em copo plástico descartável
+          03.005.01|IV|5.1|2201.10.00;2201.90.00|Água mineral, gasosa ou não, ou potável, naturais,\
            adicionadas de sais, em copo plástico descartável
-          03.005.01|IV|5.1|2201.90.00|Água mineral, gasosa ou não, ou potável, naturais,\
-           adicionadas de sais, em copo plástico descartável
-          03.005.02|IV|5.2|2201.10.00|Água mineral, gasosa ou não, ou potável, naturais, em jarra\
-           descartável
-          03.005.02|IV|5.2|2201.90.00|Água mineral, gasosa ou não, ou potável, naturais, em jarra\
-           descartável
-          03.005.03|IV|5.3|2201.10.00|Água mineral, gasosa ou não, ou potável, naturais,\
+          03.005.02|IV|5.2|2201.10.00;2201.90.00|Água mineral, gasosa ou não, ou potável, naturais,\
+           em jarra descartável
+          03.005.03|IV|5.3|2201.10.00;2201.90.00|Água mineral, gasosa ou não, ou potável, naturais,\
            adicionadas de sais, em jarra descartável
-          03.005.03|IV|5.3|2201.90.00|Água mineral, gasosa ou não, ou potável, naturais,\
-           adicionadas de sais, em jarra descartável
-          03.005.04|IV|5.4|2201.10.00|Água mineral, gasosa ou não, ou potável, naturais, em demais\
-           embalagens descartáveis
-          03.005.04|IV|5.4|2201.90.00|Água mineral, gasosa ou não, ou potável, naturais, em demais\
-           embalagens descartáveis
-          03.005.05|IV|5.5|2201.10.00|Água mineral, gasosa ou não, ou potável, naturais,\
-           adicionadas de sais, em demais embalagens descartáveis
-          03.005.05|IV|5.5|2201.90.00|Água mineral, gasosa ou não, ou potável, naturais,\
+          03.005.04|IV|5.4|2201.10.00;2201.90.00|Água mineral, gasosa ou não, ou potável, naturais,\
+           em demais embalagens descartáveis
+          03.005.05|IV|5.5|2201.10.00;2201.90.00|Água mineral, gasosa ou não, ou potável, naturais,\
            adicionadas de sais, em demais embalagens descartáveis
           03.006.00|IV|6.0|2201|Outras águas minerais, gasosa ou não, ou potável, naturais; exceto\
            as classificadas no CEST 03.003.00, 03.003.01, 03.005.00, 03.005.01 a 03.005.05,\
@@ -339,28 +266,19 @@ final class CestCestData {
           03.008.00|IV|8.0|2202.99.00|Outras águas minerais, gasosa ou não, ou potável, naturais,\
            inclusive gaseificadas ou aromatizadas artificialmente, exceto os refrescos e\
            refrigerantes
-          03.010.00|IV|10.0|2202.10.00|Refrigerante em vidro descartável
-          03.010.00|IV|10.0|2202.99.00|Refrigerante em vidro descartável
-          03.010.01|IV|10.1|2202.10.00|Refrigerante em embalagem pet
-          03.010.01|IV|10.1|2202.99.00|Refrigerante em embalagem pet
-          03.010.02|IV|10.2|2202.10.00|Refrigerante em lata
-          03.010.02|IV|10.2|2202.99.00|Refrigerante em lata
-          03.011.00|IV|11.0|2202.10.00|Demais refrigerantes, exceto os classificados no CEST\
-           03.010.00, 03.010.01, 03.010.02 e 03.011.01
-          03.011.00|IV|11.0|2202.99.00|Demais refrigerantes, exceto os classificados no CEST\
-           03.010.00, 03.010.01, 03.010.02 e 03.011.01
+          03.010.00|IV|10.0|2202.10.00;2202.99.00|Refrigerante em vidro descartável
+          03.010.01|IV|10.1|2202.10.00;2202.99.00|Refrigerante em embalagem pet
+          03.010.02|IV|10.2|2202.10.00;2202.99.00|Refrigerante em lata
+          03.011.00|IV|11.0|2202.10.00;2202.99.00|Demais refrigerantes, exceto os classificados no\
+           CEST 03.010.00, 03.010.01, 03.010.02 e 03.011.01
           03.011.01|IV|11.1|2202|Espumantes sem álcool
           03.012.00|IV|12.0|2106.90.10|Xarope ou extrato concentrado destinados ao preparo de\
            refrigerante em máquina “pré-mix” ou “post-mix”, exceto o classificado no CEST 03.012.01
           03.012.01|IV|12.1|2106.90.10|Cápsula de refrigerante
-          03.013.00|IV|13.0|2106.90|Bebidas energéticas em lata
-          03.013.00|IV|13.0|2202.99.00|Bebidas energéticas em lata
-          03.013.01|IV|13.1|2106.90|Bebidas energéticas em embalagem PET
-          03.013.01|IV|13.1|2202.99.00|Bebidas energéticas em embalagem PET
-          03.013.02|IV|13.2|2106.90|Bebidas energéticas em vidro
-          03.013.02|IV|13.2|2202.99.00|Bebidas energéticas em vidro
-          03.015.00|IV|15.0|2106.90|Bebidas hidroeletrolíticas
-          03.015.00|IV|15.0|2202.99.00|Bebidas hidroeletrolíticas
+          03.013.00|IV|13.0|2106.90;2202.99.00|Bebidas energéticas em lata
+          03.013.01|IV|13.1|2106.90;2202.99.00|Bebidas energéticas em embalagem PET
+          03.013.02|IV|13.2|2106.90;2202.99.00|Bebidas energéticas em vidro
+          03.015.00|IV|15.0|2106.90;2202.99.00|Bebidas hidroeletrolíticas
           03.021.00|IV|21.0|2203.00.00|Cerveja em garrafa de vidro retornável
           03.021.01|IV|21.1|2203.00.00|Cerveja em garrafa de vidro descartável
           03.021.02|IV|21.2|2203.00.00|Cerveja em garrafa de alumínio
@@ -447,8 +365,8 @@ final class CestCestData {
           06.019.00|VII|19.0|2710|Naftas, exceto a Nafta petroquímica.
           07.001.00|VIII|1.0|2716.00.00|Energia elétrica
           08.001.00|IX|1.0|4016.99.90|Ferramentas de borracha vulcanizada não endurecida
-          08.002.00|IX|2.0|4417.00.10|Ferramentas, armações e cabos de ferramentas, de madeira
-          08.002.00|IX|2.0|4417.00.90|Ferramentas, armações e cabos de ferramentas, de madeira
+          08.002.00|IX|2.0|4417.00.10;4417.00.90|Ferramentas, armações e cabos de ferramentas, de\
+           madeira
           08.003.00|IX|3.0|6804|Mós e artefatos semelhantes, sem armação, para moer, desfibrar,\
            triturar, amolar, polir, retificar ou cortar; pedras para amolar ou para polir,\
            manualmente, e suas partes, de pedras naturais, de abrasivos naturais ou artificiais\
@@ -475,12 +393,8 @@ final class CestCestData {
            armação, manuais ou de pedal
           08.011.00|IX|11.0|8206.00.00|Ferramentas de pelo menos duas das posições 8202 a 8205,\
            acondicionadas em sortidos para venda a retalho
-          08.012.00|IX|12.0|8207.40|Ferramentas de roscar interior ou exteriormente; de mandrilar\
-           ou de brochar; e de fresar
-          08.012.00|IX|12.0|8207.60|Ferramentas de roscar interior ou exteriormente; de mandrilar\
-           ou de brochar; e de fresar
-          08.012.00|IX|12.0|8207.70|Ferramentas de roscar interior ou exteriormente; de mandrilar\
-           ou de brochar; e de fresar
+          08.012.00|IX|12.0|8207.40;8207.60;8207.70|Ferramentas de roscar interior ou\
+           exteriormente; de mandrilar ou de brochar; e de fresar
           08.013.00|IX|13.0|8207|Outras ferramentas intercambiáveis para ferramentas manuais, mesmo\
            mecânicas, ou para máquinas-ferramentas (por exemplo, de embutir, estampar, puncionar,\
            furar, tornear, aparafusar), incluídas as fieiras de estiragem ou de extrusão, para\
@@ -502,26 +416,18 @@ final class CestCestData {
           08.020.00|IX|20.0|9015|Instrumentos e aparelhos de geodesia, topografia, agrimensura,\
            nivelamento, fotogrametria, hidrografia, oceanografia, hidrologia, meteorologia ou de\
            geofísica, exceto bussolas; telêmetros
-          08.021.00|IX|21.0|9017.20.00|Instrumentos de desenho, de traçado ou de cálculo; metros,\
-           micrômetros, paquímetros, calibres e semelhantes; partes e acessórios
-          08.021.00|IX|21.0|9017.30|Instrumentos de desenho, de traçado ou de cálculo; metros,\
-           micrômetros, paquímetros, calibres e semelhantes; partes e acessórios
-          08.021.00|IX|21.0|9017.80|Instrumentos de desenho, de traçado ou de cálculo; metros,\
-           micrômetros, paquímetros, calibres e semelhantes; partes e acessórios
-          08.021.00|IX|21.0|9017.90.90|Instrumentos de desenho, de traçado ou de cálculo; metros,\
-           micrômetros, paquímetros, calibres e semelhantes; partes e acessórios
-          08.022.00|IX|22.0|9025.11.90|Termômetros, suas partes e acessórios
-          08.022.00|IX|22.0|9025.90.10|Termômetros, suas partes e acessórios
-          08.023.00|IX|23.0|9025.19|Pirômetros, suas partes e acessórios
-          08.023.00|IX|23.0|9025.90.90|Pirômetros, suas partes e acessórios
+          08.021.00|IX|21.0|9017.20.00;9017.30;9017.80;9017.90.90|Instrumentos de desenho, de\
+           traçado ou de cálculo; metros, micrômetros, paquímetros, calibres e semelhantes; partes\
+           e acessórios
+          08.022.00|IX|22.0|9025.11.90;9025.90.10|Termômetros, suas partes e acessórios
+          08.023.00|IX|23.0|9025.19;9025.90.90|Pirômetros, suas partes e acessórios
           09.001.00|X|1.0|8539|Lâmpadas elétricas
           09.002.00|X|2.0|8540|Lâmpadas eletrônicas
           09.003.00|X|3.0|8504.10.00|Reatores para lâmpadas ou tubos de descargas
           09.004.00|X|4.0|8536.50|“Starter”
           09.005.00|X|5.0|8539.52.00|Lâmpadas de LED (diodos emissores de luz)
           10.001.00|XI|1.0|2522|Cal
-          10.002.00|XI|2.0|3816.00.1|Argamassas
-          10.002.00|XI|2.0|3824.50.00|Argamassas
+          10.002.00|XI|2.0|3816.00.1;3824.50.00|Argamassas
           10.003.00|XI|3.0|3214.90.00|Outras argamassas
           10.004.00|XI|4.0|3910.00|Silicones em formas primárias, para uso na construção
           10.005.00|XI|5.0|3916|Revestimentos de PVC e outros plásticos; forro, sancas e afins de\
@@ -531,12 +437,8 @@ final class CestCestData {
           10.007.00|XI|7.0|3918|Revestimento de pavimento de PVC e outros plásticos
           10.008.00|XI|8.0|3919|Chapas, folhas, tiras, fitas, películas e outras formas planas,\
            autoadesivas, de plásticos, mesmo em rolos, para uso na construção
-          10.009.00|XI|9.0|3919|Veda rosca, lona plástica para uso na construção, fitas isolantes e\
-           afins
-          10.009.00|XI|9.0|3920|Veda rosca, lona plástica para uso na construção, fitas isolantes e\
-           afins
-          10.009.00|XI|9.0|3921|Veda rosca, lona plástica para uso na construção, fitas isolantes e\
-           afins
+          10.009.00|XI|9.0|3919;3920;3921|Veda rosca, lona plástica para uso na construção, fitas\
+           isolantes e afins
           10.010.00|XI|10.0|3921|Telha de plástico, mesmo reforçada com fibra de vidro
           10.011.00|XI|11.0|3921|Cumeeira de plástico, mesmo reforçada com fibra de vidro
           10.012.00|XI|12.0|3921|Chapas, laminados plásticos em bobina, para uso na construção,\
@@ -549,14 +451,10 @@ final class CestCestData {
            reforçadas com fibra de vidro
           10.016.00|XI|16.0|3925.90|Outras telhas, cumeeira e caixa d’água, inclusive sua tampa, de\
            plástico, mesmo reforçadas com fibra de vidro
-          10.017.00|XI|17.0|3925.10.00|Artefatos para apetrechamento de construções, de plásticos,\
-           não especificados nem compreendidos em outras posições, incluindo persianas, sancas,\
-           molduras, apliques e rosetas, caixilhos de polietileno e outros plásticos, exceto os\
-           descritos nos CEST 10.015.00 e 10.016.00
-          10.017.00|XI|17.0|3925.90|Artefatos para apetrechamento de construções, de plásticos, não\
-           especificados nem compreendidos em outras posições, incluindo persianas, sancas,\
-           molduras, apliques e rosetas, caixilhos de polietileno e outros plásticos, exceto os\
-           descritos nos CEST 10.015.00 e 10.016.00
+          10.017.00|XI|17.0|3925.10.00;3925.90|Artefatos para apetrechamento de construções, de\
+           plásticos, não especificados nem compreendidos em outras posições, incluindo persianas,\
+           sancas, molduras, apliques e rosetas, caixilhos de polietileno e outros plásticos,\
+           exceto os descritos nos CEST 10.015.00 e 10.016.00
           10.018.00|XI|18.0|3925.20.00|Portas, janelas e seus caixilhos, alizares e soleiras
           10.019.00|XI|19.0|3925.30.00|Postigos, estores (incluídas as venezianas) e artefatos\
            semelhantes e suas partes
@@ -605,12 +503,9 @@ final class CestCestData {
           10.041.01|XI|41.1|7308.90.10|Outros vergalhões
           10.042.00|XI|42.0|7214.20.00|Vergalhões
           10.043.00|XI|43.0|7213|Outros vergalhões
-          10.044.00|XI|44.0|7217.10.90|Fios de ferro ou aço não ligados, não revestidos, mesmo\
+          10.044.00|XI|44.0|7217.10.90;7312|Fios de ferro ou aço não ligados, não revestidos, mesmo\
            polidos; cordas, cabos, tranças (entrançados), lingas e artefatos semelhantes, de ferro\
            ou aço, não isolados para usos elétricos
-          10.044.00|XI|44.0|7312|Fios de ferro ou aço não ligados, não revestidos, mesmo polidos;\
-           cordas, cabos, tranças (entrançados), lingas e artefatos semelhantes, de ferro ou aço,\
-           não isolados para usos elétricos
           10.045.00|XI|45.0|7217.20.10|Outros fios de ferro ou aço, não ligados, galvanizados com\
            teor de carbono superior ou igual a 0,6%, em peso
           10.045.01|XI|45.1|7217.20.90|Outros fios de ferro ou aço, não ligados, galvanizados
@@ -618,12 +513,8 @@ final class CestCestData {
            mangas), de ferro fundido, ferro ou aço
           10.047.00|XI|47.0|7308.30.00|Portas e janelas, e seus caixilhos, alizares e soleiras de\
            ferro fundido, ferro ou aço
-          10.048.00|XI|48.0|7308.40.00|Material para andaimes, para armações (cofragens) e para\
-           escoramentos, (inclusive armações prontas, para estruturas de concreto armado ou\
-           argamassa armada), eletrocalhas e perfilados de ferro fundido, ferro ou aço, próprios\
-           para construção, exceto treliças de aço
-          10.048.00|XI|48.0|7308.90|Material para andaimes, para armações (cofragens) e para\
-           escoramentos, (inclusive armações prontas, para estruturas de concreto armado ou\
+          10.048.00|XI|48.0|7308.40.00;7308.90|Material para andaimes, para armações (cofragens) e\
+           para escoramentos, (inclusive armações prontas, para estruturas de concreto armado ou\
            argamassa armada), eletrocalhas e perfilados de ferro fundido, ferro ou aço, próprios\
            para construção, exceto treliças de aço
           10.049.00|XI|49.0|7308.40.00|Treliças de aço
@@ -697,19 +588,12 @@ final class CestCestData {
            termostáticas) e dispositivos semelhantes, para canalizações, caldeiras, reservatórios,\
            cubas e outros recipientes
           10.080.00|XI|80.0|7009|Espelhos de vidro, mesmo emoldurados, exceto os de uso automotivo
-          11.001.00|XII|1.0|2828.90.11|Água sanitária, branqueador e outros alvejantes
-          11.001.00|XII|1.0|2828.90.19|Água sanitária, branqueador e outros alvejantes
-          11.001.00|XII|1.0|3206.41.00|Água sanitária, branqueador e outros alvejantes
-          11.001.00|XII|1.0|3402.50.00|Água sanitária, branqueador e outros alvejantes
-          11.001.00|XII|1.0|3808.94.19|Água sanitária, branqueador e outros alvejantes
-          11.002.00|XII|2.0|3401.20.90|Sabões, desinfetantes e sanitizantes, todos em pó, flocos,\
-           palhetas, grânulos ou outras formas semelhantes, para lavar roupas
-          11.002.00|XII|2.0|3808.94.19|Sabões, desinfetantes e sanitizantes, todos em pó, flocos,\
-           palhetas, grânulos ou outras formas semelhantes, para lavar roupas
-          11.003.00|XII|3.0|3401.20.90|Sabões, desinfetantes e sanitizantes, todos líquidos para\
-           lavar roupas
-          11.003.00|XII|3.0|3808.94.19|Sabões, desinfetantes e sanitizantes, todos líquidos para\
-           lavar roupas
+          11.001.00|XII|1.0|2828.90.11;2828.90.19;3206.41.00;3402.50.00;3808.94.19|Água sanitária,\
+           branqueador e outros alvejantes
+          11.002.00|XII|2.0|3401.20.90;3808.94.19|Sabões, desinfetantes e sanitizantes, todos em\
+           pó, flocos, palhetas, grânulos ou outras formas semelhantes, para lavar roupas
+          11.003.00|XII|3.0|3401.20.90;3808.94.19|Sabões, desinfetantes e sanitizantes, todos\
+           líquidos para lavar roupas
           11.004.00|XII|4.0|3402.50.00|Detergentes em pó, flocos, palhetas, grânulos ou outras\
            formas semelhantes, inclusive adicionados de propriedades desinfetantes ou sanitizantes.
           11.005.00|XII|5.0|3402.50.00|Detergentes líquidos, exceto para lavar roupa
@@ -721,12 +605,8 @@ final class CestCestData {
            contendo sabão, exceto os produtos descritos nos CEST 11.001.00, 11.004.00, 11.005.00 e\
            11.006.00; em embalagem de conteúdo inferior ou igual a 50 litros ou 50 kg
           11.008.00|XII|8.0|3809.91.90|Amaciante/suavizante
-          11.009.00|XII|9.0|3924.10.00|Esponjas para limpeza
-          11.009.00|XII|9.0|3924.90.00|Esponjas para limpeza
-          11.009.00|XII|9.0|6805.30.10|Esponjas para limpeza
-          11.009.00|XII|9.0|6805.30.90|Esponjas para limpeza
-          11.010.00|XII|10.0|2207|Álcool etílico para limpeza
-          11.010.00|XII|10.0|2208.90.00|Álcool etílico para limpeza
+          11.009.00|XII|9.0|3924.10.00;3924.90.00;6805.30.10;6805.30.90|Esponjas para limpeza
+          11.010.00|XII|10.0|2207;2208.90.00|Álcool etílico para limpeza
           11.011.00|XII|11.0|7323.10.00|Esponjas e palhas de aço; esponjas para limpeza, polimento\
            ou uso semelhantes; todas de uso doméstico
           11.012.00|XII|12.0|3923.2|Sacos de lixo de conteúdo igual ou inferior a 100 litros
@@ -755,63 +635,37 @@ final class CestCestData {
            aos aparelhos das posições 8535 e 8536
           12.006.00|XIII|6.0|7413.00.00|Cabos, tranças e semelhantes, de cobre, não isolados para\
            usos elétricos, exceto os de uso automotivo
-          12.007.00|XIII|7.0|8544|Fios, cabos (incluídos os cabos coaxiais) e outros condutores,\
-           isolados ou não, para usos elétricos (incluídos os de cobre ou alumínio, envernizados ou\
-           oxidados anodicamente), mesmo com peças de conexão, inclusive fios e cabos elétricos,\
-           para tensão não superior a 1000V, para uso na construção; fios e cabos telefônicos e\
-           para transmissão de dados; cabos de fibras ópticas, constituídos de fibras embainhadas\
-           individualmente, mesmo com condutores elétricos ou munidos de peças de conexão; cordas,\
-           cabos, tranças e semelhantes, de alumínio, não isolados para uso elétricos; exceto os de\
-           uso automotivo
-          12.007.00|XIII|7.0|7605|Fios, cabos (incluídos os cabos coaxiais) e outros condutores,\
-           isolados ou não, para usos elétricos (incluídos os de cobre ou alumínio, envernizados ou\
-           oxidados anodicamente), mesmo com peças de conexão, inclusive fios e cabos elétricos,\
-           para tensão não superior a 1000V, para uso na construção; fios e cabos telefônicos e\
-           para transmissão de dados; cabos de fibras ópticas, constituídos de fibras embainhadas\
-           individualmente, mesmo com condutores elétricos ou munidos de peças de conexão; cordas,\
-           cabos, tranças e semelhantes, de alumínio, não isolados para uso elétricos; exceto os de\
-           uso automotivo
-          12.007.00|XIII|7.0|7614|Fios, cabos (incluídos os cabos coaxiais) e outros condutores,\
-           isolados ou não, para usos elétricos (incluídos os de cobre ou alumínio, envernizados ou\
-           oxidados anodicamente), mesmo com peças de conexão, inclusive fios e cabos elétricos,\
-           para tensão não superior a 1000V, para uso na construção; fios e cabos telefônicos e\
-           para transmissão de dados; cabos de fibras ópticas, constituídos de fibras embainhadas\
-           individualmente, mesmo com condutores elétricos ou munidos de peças de conexão; cordas,\
-           cabos, tranças e semelhantes, de alumínio, não isolados para uso elétricos; exceto os de\
-           uso automotivo
+          12.007.00|XIII|7.0|8544;7605;7614|Fios, cabos (incluídos os cabos coaxiais) e outros\
+           condutores, isolados ou não, para usos elétricos (incluídos os de cobre ou alumínio,\
+           envernizados ou oxidados anodicamente), mesmo com peças de conexão, inclusive fios e\
+           cabos elétricos, para tensão não superior a 1000V, para uso na construção; fios e cabos\
+           telefônicos e para transmissão de dados; cabos de fibras ópticas, constituídos de fibras\
+           embainhadas individualmente, mesmo com condutores elétricos ou munidos de peças de\
+           conexão; cordas, cabos, tranças e semelhantes, de alumínio, não isolados para uso\
+           elétricos; exceto os de uso automotivo
           12.008.00|XIII|8.0|8546|Isoladores de qualquer matéria, para usos elétricos
           12.009.00|XIII|9.0|8547|Peças isolantes inteiramente de matérias isolantes, ou com\
            simples peças metálicas de montagem (suportes roscados, por exemplo) incorporadas na\
            massa, para máquinas, aparelhos e instalações elétricas; tubos isoladores e suas peças\
            de ligação, de metais comuns, isolados interiormente
-          13.001.00|XIV|1.0|3003|Medicamentos de referência - positiva, exceto para uso veterinário
-          13.001.00|XIV|1.0|3004|Medicamentos de referência - positiva, exceto para uso veterinário
-          13.001.01|XIV|1.1|3003|Medicamentos de referência - negativa, exceto para uso veterinário
-          13.001.01|XIV|1.1|3004|Medicamentos de referência - negativa, exceto para uso veterinário
-          13.001.02|XIV|1.2|3003|Medicamentos de referência - neutra, exceto para uso veterinário
-          13.001.02|XIV|1.2|3004|Medicamentos de referência - neutra, exceto para uso veterinário
-          13.002.00|XIV|2.0|3003|Medicamentos genérico - positiva, exceto para uso veterinário
-          13.002.00|XIV|2.0|3004|Medicamentos genérico - positiva, exceto para uso veterinário
-          13.002.01|XIV|2.1|3003|Medicamentos genérico - negativa, exceto para uso veterinário
-          13.002.01|XIV|2.1|3004|Medicamentos genérico - negativa, exceto para uso veterinário
-          13.002.02|XIV|2.2|3003|Medicamentos genérico - neutra, exceto para uso veterinário
-          13.002.02|XIV|2.2|3004|Medicamentos genérico - neutra, exceto para uso veterinário
-          13.003.00|XIV|3.0|3003|Medicamentos similar - positiva, exceto para uso veterinário
-          13.003.00|XIV|3.0|3004|Medicamentos similar - positiva, exceto para uso veterinário
-          13.003.01|XIV|3.1|3003|Medicamentos similar - negativa, exceto para uso veterinário
-          13.003.01|XIV|3.1|3004|Medicamentos similar - negativa, exceto para uso veterinário
-          13.003.02|XIV|3.2|3003|Medicamentos similar - neutra, exceto para uso veterinário
-          13.003.02|XIV|3.2|3004|Medicamentos similar - neutra, exceto para uso veterinário
-          13.004.00|XIV|4.0|3003|Outros tipos de medicamentos - positiva, exceto para uso\
+          13.001.00|XIV|1.0|3003;3004|Medicamentos de referência - positiva, exceto para uso\
            veterinário
-          13.004.00|XIV|4.0|3004|Outros tipos de medicamentos - positiva, exceto para uso\
+          13.001.01|XIV|1.1|3003;3004|Medicamentos de referência - negativa, exceto para uso\
            veterinário
-          13.004.01|XIV|4.1|3003|Outros tipos de medicamentos - negativa, exceto para uso\
+          13.001.02|XIV|1.2|3003;3004|Medicamentos de referência - neutra, exceto para uso\
            veterinário
-          13.004.01|XIV|4.1|3004|Outros tipos de medicamentos - negativa, exceto para uso\
+          13.002.00|XIV|2.0|3003;3004|Medicamentos genérico - positiva, exceto para uso veterinário
+          13.002.01|XIV|2.1|3003;3004|Medicamentos genérico - negativa, exceto para uso veterinário
+          13.002.02|XIV|2.2|3003;3004|Medicamentos genérico - neutra, exceto para uso veterinário
+          13.003.00|XIV|3.0|3003;3004|Medicamentos similar - positiva, exceto para uso veterinário
+          13.003.01|XIV|3.1|3003;3004|Medicamentos similar - negativa, exceto para uso veterinário
+          13.003.02|XIV|3.2|3003;3004|Medicamentos similar - neutra, exceto para uso veterinário
+          13.004.00|XIV|4.0|3003;3004|Outros tipos de medicamentos - positiva, exceto para uso\
            veterinário
-          13.004.02|XIV|4.2|3003|Outros tipos de medicamentos - neutra, exceto para uso veterinário
-          13.004.02|XIV|4.2|3004|Outros tipos de medicamentos - neutra, exceto para uso veterinário
+          13.004.01|XIV|4.1|3003;3004|Outros tipos de medicamentos - negativa, exceto para uso\
+           veterinário
+          13.004.02|XIV|4.2|3003;3004|Outros tipos de medicamentos - neutra, exceto para uso\
+           veterinário
           13.005.00|XIV|5.0|3006.60.00|Preparações químicas contraceptivas de referência, à base de\
            hormônios, de outros produtos da posição 29.37 ou de espermicidas - positiva.
           13.005.01|XIV|5.1|3006.60.00|Preparações químicas contraceptivas de referência, à base de\
@@ -851,20 +705,18 @@ final class CestCestData {
           13.011.00|XIV|11.0|3005|Algodão, atadura, esparadrapo, gazes, pensos, sinapismos, e\
            outros, acondicionados para venda a retalho para usos medicinais, cirúrgicos ou\
            dentários, não impregnados ou recobertos de substâncias farmacêuticas - Lista Neutra
-          13.012.00|XIV|12.0|4015.12.00|Luvas cirúrgicas e luvas de procedimento - neutra
-          13.012.00|XIV|12.0|4015.19.00|Luvas cirúrgicas e luvas de procedimento - neutra
+          13.012.00|XIV|12.0|4015.12.00;4015.19.00|Luvas cirúrgicas e luvas de procedimento -\
+           neutra
           13.013.00|XIV|13.0|4014.10.00|Preservativo – neutra
           13.014.00|XIV|14.0|9018.31|Seringas, mesmo com agulhas - neutra
           13.015.00|XIV|15.0|9018.32.1|Agulhas para seringas - neutra
-          13.016.00|XIV|16.0|3926.90.90|Contraceptivos (dispositivos intrauterinos - DIU) - neutra
-          13.016.00|XIV|16.0|9018.90.99|Contraceptivos (dispositivos intrauterinos - DIU) - neutra
+          13.016.00|XIV|16.0|3926.90.90;9018.90.99|Contraceptivos (dispositivos intrauterinos -\
+           DIU) - neutra
           14.001.00|XV|1.0|7013|Objetos de vidro para serviço de mesa ou de cozinha
           14.002.00|XV|2.0|7013.37.00|Outros copos, exceto de vitrocerâmica
           14.003.00|XV|3.0|7013.42.90|Objetos para serviço de mesa (exceto copos) ou de cozinha,\
            exceto de vitrocerâmica
-          14.004.00|XV|4.0|3919|Lonas plásticas, exceto as para uso na construção
-          14.004.00|XV|4.0|3920|Lonas plásticas, exceto as para uso na construção
-          14.004.00|XV|4.0|3921|Lonas plásticas, exceto as para uso na construção
+          14.004.00|XV|4.0|3919;3920;3921|Lonas plásticas, exceto as para uso na construção
           14.005.00|XV|5.0|3924|Artefatos de higiene/toucador de plástico, exceto os para uso na\
            construção
           14.006.00|XV|6.0|3924.10.00|Serviços de mesa e outros utensílios de mesa ou de cozinha,\
@@ -904,8 +756,6 @@ final class CestCestData {
           17.001.02|XVII|1.2|1704.90.90|Coberturas de chocolate branco e outros produtos de\
            confeitaria com manteiga de cacau, em embalagens de conteúdo inferior ou igual a 1 kg,\
            exceto os classificados no CEST 17.008.00
-          """,
-          """
           17.001.03|XVII|1.3|1704.90.90|Coberturas de chocolate branco e outros produtos de\
            confeitaria com manteiga de cacau, em embalagens de conteúdo superior a 1 kg e inferior\
            ou igual a 2 kg, exceto os classificados no CEST 17.008.00
@@ -944,71 +794,33 @@ final class CestCestData {
            produtos de confeitaria, contendo cacau
           17.010.00|XVII|10.0|2009|Sucos de frutas ou de produtos hortícolas; mistura de sucos
           17.011.00|XVII|11.0|2009.89.2|Água de coco
-          17.012.00|XVII|12.0|0402.1|Leite em pó, blocos ou grânulos, exceto creme de leite
-          17.012.00|XVII|12.0|0402.2|Leite em pó, blocos ou grânulos, exceto creme de leite
-          17.012.00|XVII|12.0|0402.9|Leite em pó, blocos ou grânulos, exceto creme de leite
+          17.012.00|XVII|12.0|0402.1;0402.2;0402.9|Leite em pó, blocos ou grânulos, exceto creme de\
+           leite
           17.013.00|XVII|13.0|1901.10.20|Farinha láctea
           17.014.00|XVII|14.0|1901.10.10|Leite modificado para alimentação de crianças
-          17.015.00|XVII|15.0|1901.10.90|Preparações para alimentação infantil à base de farinhas,\
-           grumos, sêmolas ou amidos e outros
-          17.015.00|XVII|15.0|1901.10.30|Preparações para alimentação infantil à base de farinhas,\
-           grumos, sêmolas ou amidos e outros
-          17.016.00|XVII|16.0|0401.10.10|Leite “longa vida” (UHT - “Ultra High Temperature”), em\
-           recipiente de conteúdo inferior ou igual a 2 litros
-          17.016.00|XVII|16.0|0401.20.10|Leite “longa vida” (UHT - “Ultra High Temperature”), em\
-           recipiente de conteúdo inferior ou igual a 2 litros
-          17.016.01|XVII|16.1|0401.10.10|Leite “longa vida” (UHT - “Ultra High Temperature”), em\
-           recipiente de conteúdo superior a 2 litros e inferior ou igual a 5 litros
-          17.016.01|XVII|16.1|0401.20.10|Leite “longa vida” (UHT - “Ultra High Temperature”), em\
-           recipiente de conteúdo superior a 2 litros e inferior ou igual a 5 litros
-          17.017.00|XVII|17.0|0401.40.10|Leite em recipiente de conteúdo inferior ou igual a 1\
-           litro
-          17.017.00|XVII|17.0|0401.50.10|Leite em recipiente de conteúdo inferior ou igual a 1\
-           litro
-          17.017.01|XVII|17.1|0401.40.10|Leite em recipiente de conteúdo superior a 1 litro e\
-           inferior ou igual a 5 litros
-          17.017.01|XVII|17.1|0401.50.10|Leite em recipiente de conteúdo superior a 1 litro e\
-           inferior ou igual a 5 litros
-          17.018.00|XVII|18.0|0401.10.90|Leite do tipo pasteurizado em recipiente de conteúdo\
-           inferior ou igual a 1 litro
-          17.018.00|XVII|18.0|0401.20.90|Leite do tipo pasteurizado em recipiente de conteúdo\
-           inferior ou igual a 1 litro
-          17.018.01|XVII|18.1|0401.10.90|Leite do tipo pasteurizado em recipiente de conteúdo\
-           superior a 1 litro e inferior ou igual a 5 litros
-          17.018.01|XVII|18.1|0401.20.90|Leite do tipo pasteurizado em recipiente de conteúdo\
-           superior a 1 litro e inferior ou igual a 5 litros
-          17.019.00|XVII|19.0|0401.40.2|Creme de leite, em recipiente de conteúdo inferior ou igual\
-           a 1 kg
-          17.019.00|XVII|19.0|0402.21.30|Creme de leite, em recipiente de conteúdo inferior ou\
-           igual a 1 kg
-          17.019.00|XVII|19.0|0402.29.30|Creme de leite, em recipiente de conteúdo inferior ou\
-           igual a 1 kg
-          17.019.00|XVII|19.0|0402.9|Creme de leite, em recipiente de conteúdo inferior ou igual a\
-           1 kg
-          17.019.01|XVII|19.1|0401.40.2|Creme de leite, em recipiente de conteúdo superior a 1 kg
-          17.019.01|XVII|19.1|0402.21.30|Creme de leite, em recipiente de conteúdo superior a 1 kg
-          17.019.01|XVII|19.1|0402.29.30|Creme de leite, em recipiente de conteúdo superior a 1 kg
-          17.019.01|XVII|19.1|0402.9|Creme de leite, em recipiente de conteúdo superior a 1 kg
-          17.019.02|XVII|19.2|0401.10|Outros cremes de leite, em recipiente de conteúdo inferior ou\
-           igual a 1kg
-          17.019.02|XVII|19.2|0401.20|Outros cremes de leite, em recipiente de conteúdo inferior ou\
-           igual a 1kg
-          17.019.02|XVII|19.2|0401.50|Outros cremes de leite, em recipiente de conteúdo inferior ou\
-           igual a 1kg
-          17.019.02|XVII|19.2|0402.10|Outros cremes de leite, em recipiente de conteúdo inferior ou\
-           igual a 1kg
-          17.019.02|XVII|19.2|0402.29.20|Outros cremes de leite, em recipiente de conteúdo inferior\
-           ou igual a 1kg
-          17.019.03|XVII|19.3|0401.10|Outros cremes de leite, em recipiente de conteúdo superior a\
-           1kg
-          17.019.03|XVII|19.3|0401.20|Outros cremes de leite, em recipiente de conteúdo superior a\
-           1kg
-          17.019.03|XVII|19.3|0401.50|Outros cremes de leite, em recipiente de conteúdo superior a\
-           1kg
-          17.019.03|XVII|19.3|0402.10|Outros cremes de leite, em recipiente de conteúdo superior a\
-           1kg
-          17.019.03|XVII|19.3|0402.29.20|Outros cremes de leite, em recipiente de conteúdo superior\
-           a 1kg
+          17.015.00|XVII|15.0|1901.10.90;1901.10.30|Preparações para alimentação infantil à base de\
+           farinhas, grumos, sêmolas ou amidos e outros
+          17.016.00|XVII|16.0|0401.10.10;0401.20.10|Leite “longa vida” (UHT - “Ultra High\
+           Temperature”), em recipiente de conteúdo inferior ou igual a 2 litros
+          17.016.01|XVII|16.1|0401.10.10;0401.20.10|Leite “longa vida” (UHT - “Ultra High\
+           Temperature”), em recipiente de conteúdo superior a 2 litros e inferior ou igual a 5\
+           litros
+          17.017.00|XVII|17.0|0401.40.10;0401.50.10|Leite em recipiente de conteúdo inferior ou\
+           igual a 1 litro
+          17.017.01|XVII|17.1|0401.40.10;0401.50.10|Leite em recipiente de conteúdo superior a 1\
+           litro e inferior ou igual a 5 litros
+          17.018.00|XVII|18.0|0401.10.90;0401.20.90|Leite do tipo pasteurizado em recipiente de\
+           conteúdo inferior ou igual a 1 litro
+          17.018.01|XVII|18.1|0401.10.90;0401.20.90|Leite do tipo pasteurizado em recipiente de\
+           conteúdo superior a 1 litro e inferior ou igual a 5 litros
+          17.019.00|XVII|19.0|0401.40.2;0402.21.30;0402.29.30;0402.9|Creme de leite, em recipiente\
+           de conteúdo inferior ou igual a 1 kg
+          17.019.01|XVII|19.1|0401.40.2;0402.21.30;0402.29.30;0402.9|Creme de leite, em recipiente\
+           de conteúdo superior a 1 kg
+          17.019.02|XVII|19.2|0401.10;0401.20;0401.50;0402.10;0402.29.20|Outros cremes de leite, em\
+           recipiente de conteúdo inferior ou igual a 1kg
+          17.019.03|XVII|19.3|0401.10;0401.20;0401.50;0402.10;0402.29.20|Outros cremes de leite, em\
+           recipiente de conteúdo superior a 1kg
           17.020.00|XVII|20.0|0402.9|Leite condensado, em recipiente de conteúdo inferior ou igual\
            a 1 kg
           17.020.01|XVII|20.1|0402.9|Leite condensado, em recipiente de conteúdo superior a 1 kg
@@ -1050,16 +862,13 @@ final class CestCestData {
            refinados, mas não preparados de outro modo, em recipiente de conteúdo superior a 1 kg,\
            exceto as embalagens individuais de conteúdo inferior ou igual a 10 g
           17.029.00|XVII|29.0|1901.90.20|Doces de leite
-          17.030.00|XVII|30.0|1904.10.00|Produtos à base de cereais, obtidos por expansão ou\
-           torrefação
-          17.030.00|XVII|30.0|1904.90.00|Produtos à base de cereais, obtidos por expansão ou\
-           torrefação
+          17.030.00|XVII|30.0|1904.10.00;1904.90.00|Produtos à base de cereais, obtidos por\
+           expansão ou torrefação
           17.031.00|XVII|31.0|1905.90.90|Salgadinhos diversos, exceto os classificados no CEST\
            17.031.01 e 17.031.02
           17.031.01|XVII|31.1|1905.90.90|Salgadinhos diversos, derivados de farinha de trigo
           17.031.02|XVII|31.2|1905.90.90|Biscoitos de polvilho
-          17.032.00|XVII|32.0|2005.20.00|Batata frita, inhame e mandioca fritos
-          17.032.00|XVII|32.0|2005.9|Batata frita, inhame e mandioca fritos
+          17.032.00|XVII|32.0|2005.20.00;2005.9|Batata frita, inhame e mandioca fritos
           17.033.00|XVII|33.0|2008.1|Amendoim e castanhas tipo aperitivo, em embalagem de conteúdo\
            inferior ou igual a 1 kg
           17.033.01|XVII|33.1|2008.1|Amendoim e castanhas tipo aperitivo, em embalagem de conteúdo\
@@ -1067,14 +876,10 @@ final class CestCestData {
           17.034.00|XVII|34.0|2103.20.10|Catchup em embalagens imediatas de conteúdo inferior ou\
            igual a 650 g, exceto as embalagens contendo envelopes individualizados (sachês) de\
            conteúdo inferior ou igual a 10 g
-          17.035.00|XVII|35.0|2103.90.21|Condimentos e temperos compostos, incluindo molho de\
-           pimenta e outros molhos, em embalagens imediatas de conteúdo inferior ou igual a 1 kg,\
-           exceto as embalagens contendo envelopes individualizados (sachês) de conteúdo inferior\
-           ou igual a 3 g
-          17.035.00|XVII|35.0|2103.90.91|Condimentos e temperos compostos, incluindo molho de\
-           pimenta e outros molhos, em embalagens imediatas de conteúdo inferior ou igual a 1 kg,\
-           exceto as embalagens contendo envelopes individualizados (sachês) de conteúdo inferior\
-           ou igual a 3 g
+          17.035.00|XVII|35.0|2103.90.21;2103.90.91|Condimentos e temperos compostos, incluindo\
+           molho de pimenta e outros molhos, em embalagens imediatas de conteúdo inferior ou igual\
+           a 1 kg, exceto as embalagens contendo envelopes individualizados (sachês) de conteúdo\
+           inferior ou igual a 3 g
           17.036.00|XVII|36.0|2103.10.10|Molhos de soja preparados em embalagens imediatas de\
            conteúdo inferior ou igual a 650 g, exceto as embalagens contendo envelopes\
            individualizados (sachês) de conteúdo inferior ou igual a 10 g
@@ -1090,12 +895,8 @@ final class CestCestData {
            acético, em embalagens de conteúdo inferior ou igual a 1 kg
           17.041.00|XVII|41.0|2103.20.10|Molhos de tomate em embalagens imediatas de conteúdo\
            inferior ou igual a 1 kg
-          17.042.00|XVII|42.0|1704.90.90|Barra de cereais
-          17.042.00|XVII|42.0|1904.20.00|Barra de cereais
-          17.042.00|XVII|42.0|1904.90.00|Barra de cereais
-          17.043.00|XVII|43.0|1806.31.20|Barra de cereais contendo cacau
-          17.043.00|XVII|43.0|1806.32.20|Barra de cereais contendo cacau
-          17.043.00|XVII|43.0|1806.90.00|Barra de cereais contendo cacau
+          17.042.00|XVII|42.0|1704.90.90;1904.20.00;1904.90.00|Barra de cereais
+          17.043.00|XVII|43.0|1806.31.20;1806.32.20;1806.90.00|Barra de cereais contendo cacau
           17.044.00|XVII|44.0|1101.00.10|Farinha de trigo especial, em embalagem inferior ou igual\
            a 1 kg
           17.044.01|XVII|44.1|1101.00.10|Farinha de trigo especial, em embalagem superior a 1 kg e\
@@ -1106,6 +907,8 @@ final class CestCestData {
           17.044.04|XVII|44.4|1101.00.10|Farinha de trigo especial, em embalagem superior a 25 kg e\
            inferior ou igual a 50 kg
           17.044.05|XVII|44.5|1101.00.10|Farinha de trigo comum, em embalagem igual a 5 kg
+          """,
+          """
           17.044.06|XVII|44.6|1101.00.10|Farinha de trigo comum, em embalagem superior a 5 kg e\
            inferior ou igual a 25 kg
           17.044.07|XVII|44.7|1101.00.10|Farinha de trigo comum, em embalagem superior a 25 kg e\
@@ -1147,82 +950,46 @@ final class CestCestData {
            inferior ou igual a 50 kg
           17.044.27|XVII|44.27|1101.00.10|Outras farinhas de trigo, em embalagem superior a 50 Kg
           17.045.00|XVII|45.0|1101.00.20|Farinha de mistura de trigo com centeio (méteil)
-          17.046.00|XVII|46.0|1901.20|Misturas e preparações para bolos, em embalagem inferior 5 kg
-          17.046.00|XVII|46.0|1901.90.90|Misturas e preparações para bolos, em embalagem inferior 5\
-           kg
-          17.046.01|XVII|46.1|1901.20|Misturas e preparações para bolos, em embalagem igual a 5 kg
-          17.046.01|XVII|46.1|1901.90.90|Misturas e preparações para bolos, em embalagem igual a 5\
-           kg
-          17.046.02|XVII|46.2|1901.20|Misturas e preparações para bolos, em embalagem superior a 5\
-           kg e inferior ou igual a 25 Kg
-          17.046.02|XVII|46.2|1901.90.90|Misturas e preparações para bolos, em embalagem superior a\
-           5 kg e inferior ou igual a 25 Kg
-          17.046.03|XVII|46.3|1901.20|Misturas e preparações para bolos, em embalagem superior a 25\
-           kg e inferior ou igual a 50 Kg
-          17.046.03|XVII|46.3|1901.90.90|Misturas e preparações para bolos, em embalagem superior a\
-           25 kg e inferior ou igual a 50 Kg
-          17.046.04|XVII|46.4|1901.20|Misturas e preparações para bolos, em embalagem superior a 50\
-           Kg
-          17.046.04|XVII|46.4|1901.90.90|Misturas e preparações para bolos, em embalagem superior a\
-           50 Kg
-          17.046.05|XVII|46.5|1901.20|Misturas e preparações para pães com menos de 80% de farinha\
-           de trigo na sua composição final, em embalagem inferior a 5 kg
-          17.046.05|XVII|46.5|1901.90.90|Misturas e preparações para pães com menos de 80% de\
-           farinha de trigo na sua composição final, em embalagem inferior a 5 kg
-          17.046.06|XVII|46.6|1901.20|Misturas e preparações para pães com menos de 80% de farinha\
-           de trigo na sua composição final, em embalagem igual a 5 kg
-          17.046.06|XVII|46.6|1901.90.90|Misturas e preparações para pães com menos de 80% de\
-           farinha de trigo na sua composição final, em embalagem igual a 5 kg
-          17.046.07|XVII|46.7|1901.20|Misturas e preparações para pães com menos de 80% de farinha\
-           de trigo na sua composição final, em embalagem superior a 5 kg e inferior ou igual a 25\
-           Kg
-          17.046.07|XVII|46.7|1901.90.90|Misturas e preparações para pães com menos de 80% de\
-           farinha de trigo na sua composição final, em embalagem superior a 5 kg e inferior ou\
+          17.046.00|XVII|46.0|1901.20;1901.90.90|Misturas e preparações para bolos, em embalagem\
+           inferior 5 kg
+          17.046.01|XVII|46.1|1901.20;1901.90.90|Misturas e preparações para bolos, em embalagem\
+           igual a 5 kg
+          17.046.02|XVII|46.2|1901.20;1901.90.90|Misturas e preparações para bolos, em embalagem\
+           superior a 5 kg e inferior ou igual a 25 Kg
+          17.046.03|XVII|46.3|1901.20;1901.90.90|Misturas e preparações para bolos, em embalagem\
+           superior a 25 kg e inferior ou igual a 50 Kg
+          17.046.04|XVII|46.4|1901.20;1901.90.90|Misturas e preparações para bolos, em embalagem\
+           superior a 50 Kg
+          17.046.05|XVII|46.5|1901.20;1901.90.90|Misturas e preparações para pães com menos de 80%\
+           de farinha de trigo na sua composição final, em embalagem inferior a 5 kg
+          17.046.06|XVII|46.6|1901.20;1901.90.90|Misturas e preparações para pães com menos de 80%\
+           de farinha de trigo na sua composição final, em embalagem igual a 5 kg
+          17.046.07|XVII|46.7|1901.20;1901.90.90|Misturas e preparações para pães com menos de 80%\
+           de farinha de trigo na sua composição final, em embalagem superior a 5 kg e inferior ou\
            igual a 25 Kg
-          17.046.08|XVII|46.8|1901.20|Misturas e preparações para pães com menos de 80% de farinha\
-           de trigo na sua composição final, em embalagem superior a 25 kg e inferior ou igual a 50\
-           Kg
-          17.046.08|XVII|46.8|1901.90.90|Misturas e preparações para pães com menos de 80% de\
-           farinha de trigo na sua composição final, em embalagem superior a 25 kg e inferior ou\
+          17.046.08|XVII|46.8|1901.20;1901.90.90|Misturas e preparações para pães com menos de 80%\
+           de farinha de trigo na sua composição final, em embalagem superior a 25 kg e inferior ou\
            igual a 50 Kg
-          17.046.09|XVII|46.9|1901.20|Misturas e preparações para pães com menos de 80% de farinha\
-           de trigo na sua composição final, em embalagem superior a 50 Kg
-          17.046.09|XVII|46.9|1901.90.90|Misturas e preparações para pães com menos de 80% de\
-           farinha de trigo na sua composição final, em embalagem superior a 50 Kg
-          17.046.10|XVII|46.10|1901.20|Misturas e preparações para pães com, no mínimo, 80% de\
-           farinha de trigo na sua composição final, em embalagem inferior a 5 kg
-          17.046.10|XVII|46.10|1901.90.90|Misturas e preparações para pães com, no mínimo, 80% de\
-           farinha de trigo na sua composição final, em embalagem inferior a 5 kg
-          17.046.11|XVII|46.11|1901.20|Misturas e preparações para pães com, no mínimo, 80% de\
-           farinha de trigo na sua composição final, em embalagem igual a 5 kg
-          17.046.11|XVII|46.11|1901.90.90|Misturas e preparações para pães com, no mínimo, 80% de\
-           farinha de trigo na sua composição final, em embalagem igual a 5 kg
-          17.046.12|XVII|46.12|1901.20|Misturas e preparações para pães com, no mínimo, 80% de\
-           farinha de trigo na sua composição final, em embalagem superior a 5 kg e inferior ou\
-           igual a 25 Kg
-          17.046.12|XVII|46.12|1901.90.90|Misturas e preparações para pães com, no mínimo, 80% de\
-           farinha de trigo na sua composição final, em embalagem superior a 5 kg e inferior ou\
-           igual a 25 Kg
-          17.046.13|XVII|46.13|1901.20|Misturas e preparações para pães com, no mínimo, 80% de\
-           farinha de trigo na sua composição final, em embalagem superior a 25 kg e inferior ou\
-           igual a 50 Kg
-          17.046.13|XVII|46.13|1901.90.90|Misturas e preparações para pães com, no mínimo, 80% de\
-           farinha de trigo na sua composição final, em embalagem superior a 25 kg e inferior ou\
-           igual a 50 Kg
-          17.046.14|XVII|46.14|1901.20|Misturas e preparações para pães com, no mínimo, 80% de\
-           farinha de trigo na sua composição final, em embalagem superior a 50 Kg
-          17.046.14|XVII|46.14|1901.90.90|Misturas e preparações para pães com, no mínimo, 80% de\
-           farinha de trigo na sua composição final, em embalagem superior a 50 Kg
-          17.046.15|XVII|46.15|1901.20|Misturas e pastas para a preparação de produtos de padaria,\
-           pastelaria e da indústria de bolachas e biscoitos, da posição 19.05, exceto os previstos\
-           nos CEST 17.046.00 a 17.046.14 e 17.046.16.
-          17.046.15|XVII|46.15|1901.90.90|Misturas e pastas para a preparação de produtos de\
-           padaria, pastelaria e da indústria de bolachas e biscoitos, da posição 19.05, exceto os\
-           previstos nos CEST 17.046.00 a 17.046.14 e 17.046.16.
-          17.046.16|XVII|46.16|1901.20|Misturas e preparações com, no mínimo, 80% de farinha de\
-           trigo na sua composição final, exceto as descritas nos CEST 17.046.10 a 17.046.15.
-          17.046.16|XVII|46.16|1901.90.90|Misturas e preparações com, no mínimo, 80% de farinha de\
-           trigo na sua composição final, exceto as descritas nos CEST 17.046.10 a 17.046.15.
+          17.046.09|XVII|46.9|1901.20;1901.90.90|Misturas e preparações para pães com menos de 80%\
+           de farinha de trigo na sua composição final, em embalagem superior a 50 Kg
+          17.046.10|XVII|46.10|1901.20;1901.90.90|Misturas e preparações para pães com, no mínimo,\
+           80% de farinha de trigo na sua composição final, em embalagem inferior a 5 kg
+          17.046.11|XVII|46.11|1901.20;1901.90.90|Misturas e preparações para pães com, no mínimo,\
+           80% de farinha de trigo na sua composição final, em embalagem igual a 5 kg
+          17.046.12|XVII|46.12|1901.20;1901.90.90|Misturas e preparações para pães com, no mínimo,\
+           80% de farinha de trigo na sua composição final, em embalagem superior a 5 kg e inferior\
+           ou igual a 25 Kg
+          17.046.13|XVII|46.13|1901.20;1901.90.90|Misturas e preparações para pães com, no mínimo,\
+           80% de farinha de trigo na sua composição final, em embalagem superior a 25 kg e\
+           inferior ou igual a 50 Kg
+          17.046.14|XVII|46.14|1901.20;1901.90.90|Misturas e preparações para pães com, no mínimo,\
+           80% de farinha de trigo na sua composição final, em embalagem superior a 50 Kg
+          17.046.15|XVII|46.15|1901.20;1901.90.90|Misturas e pastas para a preparação de produtos\
+           de padaria, pastelaria e da indústria de bolachas e biscoitos, da posição 19.05, exceto\
+           os previstos nos CEST 17.046.00 a 17.046.14 e 17.046.16.
+          17.046.16|XVII|46.16|1901.20;1901.90.90|Misturas e preparações com, no mínimo, 80% de\
+           farinha de trigo na sua composição final, exceto as descritas nos CEST 17.046.10 a\
+           17.046.15.
           17.047.00|XVII|47.0|1902.30.00|Massas alimentícias tipo instantânea, exceto as descritas\
            no CEST 17047.01.
           17.047.01|XVII|47.1|1902.30.00|Massas alimentícias tipo instantânea, derivadas de farinha\
@@ -1289,8 +1056,7 @@ final class CestCestData {
           17.062.01|XVII|62.1|1905.90.90|Outros bolos industrializados e produtos de panificação\
            não especificados anteriormente, incluindo as pizzas; exceto os classificados nos CEST\
            17.062.02 e 17.062.03
-          17.062.02|XVII|62.2|1905.90.20|Casquinhas para sorvete
-          17.062.02|XVII|62.2|1905.90.90|Casquinhas para sorvete
+          17.062.02|XVII|62.2|1905.90.20;1905.90.90|Casquinhas para sorvete
           17.062.03|XVII|62.3|1905.90.90|Pão francês até 200g
           17.063.00|XVII|63.0|1905.10.00|Pão denominado knackebrot
           17.064.00|XVII|64.0|1905.90|Demais pães industrializados
@@ -1332,18 +1098,8 @@ final class CestCestData {
           17.074.00|XVII|74.0|1517.90.10|Misturas de óleos refinados, para consumo humano, em\
            recipientes com capacidade inferior ou igual a 5 litros, exceto as embalagens\
            individuais de conteúdo inferior ou igual a 15 mililitros
-          17.075.00|XVII|75.0|1511|Outros óleos vegetais comestíveis não especificados\
-           anteriormente
-          17.075.00|XVII|75.0|1513|Outros óleos vegetais comestíveis não especificados\
-           anteriormente
-          17.075.00|XVII|75.0|1514|Outros óleos vegetais comestíveis não especificados\
-           anteriormente
-          17.075.00|XVII|75.0|1515|Outros óleos vegetais comestíveis não especificados\
-           anteriormente
-          17.075.00|XVII|75.0|1516|Outros óleos vegetais comestíveis não especificados\
-           anteriormente
-          17.075.00|XVII|75.0|1518|Outros óleos vegetais comestíveis não especificados\
-           anteriormente
+          17.075.00|XVII|75.0|1511;1513;1514;1515;1516;1518|Outros óleos vegetais comestíveis não\
+           especificados anteriormente
           17.076.00|XVII|76.0|1601.00.00|Enchidos (embutidos) e produtos semelhantes, de carne,\
            miudezas ou sangue; exceto salsicha, linguiça e mortadela
           17.077.00|XVII|77.0|1601.00.00|Salsicha e linguiça, exceto as descritas nos CEST\
@@ -1372,74 +1128,34 @@ final class CestCestData {
           17.079.06|XVII|79.6|1602.50.00|Outras preparações e conservas de carne, de miudezas ou de\
            sangue, da espécie bovina
           17.079.07|XVII|79.7|1602.49.00|Apresuntado
-          17.079.08|XVII|79.8|1602.31|Carnes de aves inteiras e com peso unitário superior a 3 kg,\
-           temperadas
-          17.079.08|XVII|79.8|1602.32|Carnes de aves inteiras e com peso unitário superior a 3 kg,\
-           temperadas
+          17.079.08|XVII|79.8|1602.31;1602.32|Carnes de aves inteiras e com peso unitário superior\
+           a 3 kg, temperadas
           17.080.00|XVII|80.0|1604|Preparações e conservas de peixes; caviar e seus sucedâneos\
            preparados a partir de ovas de peixe; exceto os descritos nos CEST 17.080.01 e 17.081.00
           17.080.01|XVII|80.1|1604.20.10|Outras preparações e conservas de atuns
           17.081.00|XVII|81.0|1604|Sardinha em conserva
           17.082.00|XVII|82.0|1605|Crustáceos, moluscos e outros invertebrados aquáticos,\
            preparados ou em conservas
-          17.083.00|XVII|83.0|0210.20.00|Carne de gado bovino, ovino e bufalino e produtos\
-           comestíveis resultantes da matança desse gado submetidos à salga, secagem ou\
+          17.083.00|XVII|83.0|0210.20.00;0210.99.00;1502|Carne de gado bovino, ovino e bufalino e\
+           produtos comestíveis resultantes da matança desse gado submetidos à salga, secagem ou\
            desidratação, exceto os descritos no CEST 17.083.01
-          17.083.00|XVII|83.0|0210.99.00|Carne de gado bovino, ovino e bufalino e produtos\
-           comestíveis resultantes da matança desse gado submetidos à salga, secagem ou\
-           desidratação, exceto os descritos no CEST 17.083.01
-          17.083.00|XVII|83.0|1502|Carne de gado bovino, ovino e bufalino e produtos comestíveis\
-           resultantes da matança desse gado submetidos à salga, secagem ou desidratação, exceto os\
-           descritos no CEST 17.083.01
           17.083.01|XVII|83.1|0210.20.00|Charque e jerkedbeef
-          17.084.00|XVII|84.0|0201|Carne de gado bovino, ovino e bufalino e demais produtos\
-           comestíveis resultantes da matança desse gado frescos, refrigerados ou congelados
-          17.084.00|XVII|84.0|0202|Carne de gado bovino, ovino e bufalino e demais produtos\
-           comestíveis resultantes da matança desse gado frescos, refrigerados ou congelados
-          17.084.00|XVII|84.0|0204|Carne de gado bovino, ovino e bufalino e demais produtos\
-           comestíveis resultantes da matança desse gado frescos, refrigerados ou congelados
-          17.084.00|XVII|84.0|0206|Carne de gado bovino, ovino e bufalino e demais produtos\
-           comestíveis resultantes da matança desse gado frescos, refrigerados ou congelados
+          17.084.00|XVII|84.0|0201;0202;0204;0206|Carne de gado bovino, ovino e bufalino e demais\
+           produtos comestíveis resultantes da matança desse gado frescos, refrigerados ou\
+           congelados
           17.085.00|XVII|85.0|0204|Carnes de animais das espécies caprina, frescas, refrigeradas ou\
            congeladas
-          17.086.00|XVII|86.0|0210.99.00|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados ou salmourados resultantes do abate de caprinos
-          17.086.00|XVII|86.0|1502.10.19|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados ou salmourados resultantes do abate de caprinos
-          17.086.00|XVII|86.0|1502.90.00|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados ou salmourados resultantes do abate de caprinos
-          17.087.00|XVII|87.0|0207|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados, em salmoura, simplesmente temperados, secos ou defumados,\
-           resultantes do abate de aves, exceto os descritos no CEST 17.087.02
-          17.087.00|XVII|87.0|0209|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados, em salmoura, simplesmente temperados, secos ou defumados,\
-           resultantes do abate de aves, exceto os descritos no CEST 17.087.02
-          17.087.00|XVII|87.0|0210.99.00|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados, em salmoura, simplesmente temperados, secos ou defumados,\
-           resultantes do abate de aves, exceto os descritos no CEST 17.087.02
-          17.087.00|XVII|87.0|1501|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados, em salmoura, simplesmente temperados, secos ou defumados,\
-           resultantes do abate de aves, exceto os descritos no CEST 17.087.02
-          17.087.01|XVII|87.1|0203|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados, em salmoura, simplesmente temperados, secos ou defumados,\
-           resultantes do abate de suínos
-          17.087.01|XVII|87.1|0206|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados, em salmoura, simplesmente temperados, secos ou defumados,\
-           resultantes do abate de suínos
-          17.087.01|XVII|87.1|0209|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados, em salmoura, simplesmente temperados, secos ou defumados,\
-           resultantes do abate de suínos
-          17.087.01|XVII|87.1|0210.1|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados, em salmoura, simplesmente temperados, secos ou defumados,\
-           resultantes do abate de suínos
-          17.087.01|XVII|87.1|0210.99.00|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados, em salmoura, simplesmente temperados, secos ou defumados,\
-           resultantes do abate de suínos
-          17.087.01|XVII|87.1|1501|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados, em salmoura, simplesmente temperados, secos ou defumados,\
-           resultantes do abate de suínos
-          17.087.02|XVII|87.2|0207.1|Carnes de aves inteiras e com peso unitário superior a 3 kg
-          17.087.02|XVII|87.2|0207.2|Carnes de aves inteiras e com peso unitário superior a 3 kg
+          17.086.00|XVII|86.0|0210.99.00;1502.10.19;1502.90.00|Carnes e demais produtos comestíveis\
+           frescos, resfriados, congelados, salgados ou salmourados resultantes do abate de\
+           caprinos
+          17.087.00|XVII|87.0|0207;0209;0210.99.00;1501|Carnes e demais produtos comestíveis\
+           frescos, resfriados, congelados, salgados, em salmoura, simplesmente temperados, secos\
+           ou defumados, resultantes do abate de aves, exceto os descritos no CEST 17.087.02
+          17.087.01|XVII|87.1|0203;0206;0209;0210.1;0210.99.00;1501|Carnes e demais produtos\
+           comestíveis frescos, resfriados, congelados, salgados, em salmoura, simplesmente\
+           temperados, secos ou defumados, resultantes do abate de suínos
+          17.087.02|XVII|87.2|0207.1;0207.2|Carnes de aves inteiras e com peso unitário superior a\
+           3 kg
           17.088.00|XVII|88.0|0710|Produtos hortícolas, cozidos em água ou vapor, congelados, em\
            embalagens de conteúdo inferior ou igual a 1 kg
           17.088.01|XVII|88.1|0710|Produtos hortícolas, cozidos em água ou vapor, congelados, em\
@@ -1500,22 +1216,15 @@ final class CestCestData {
           17.096.04|XVII|96.4|0901|Café torrado e moído, em cápsulas, exceto os descritos no CEST\
            17.096.05
           17.096.05|XVII|96.5|0901|Café descafeinado torrado e moído, em cápsulas
-          17.097.00|XVII|97.0|0902|Chá, mesmo aromatizado
-          17.097.00|XVII|97.0|1211.90.90|Chá, mesmo aromatizado
-          17.097.00|XVII|97.0|2106.90.90|Chá, mesmo aromatizado
+          17.097.00|XVII|97.0|0902;1211.90.90;2106.90.90|Chá, mesmo aromatizado
           17.098.00|XVII|98.0|0903.00|Mate
-          17.099.00|XVII|99.0|1701.1|Açúcar refinado, em embalagens de conteúdo inferior ou igual a\
-           2 kg, exceto as embalagens contendo envelopes individualizados (sachês) de conteúdo\
-           inferior ou igual a 10 g
-          17.099.00|XVII|99.0|1701.99.00|Açúcar refinado, em embalagens de conteúdo inferior ou\
-           igual a 2 kg, exceto as embalagens contendo envelopes individualizados (sachês) de\
+          17.099.00|XVII|99.0|1701.1;1701.99.00|Açúcar refinado, em embalagens de conteúdo inferior\
+           ou igual a 2 kg, exceto as embalagens contendo envelopes individualizados (sachês) de\
            conteúdo inferior ou igual a 10 g
-          17.099.01|XVII|99.1|1701.1|Açúcar refinado, em embalagens de conteúdo superior a 2 kg e\
-           inferior ou igual a 5 kg
-          17.099.01|XVII|99.1|1701.99.00|Açúcar refinado, em embalagens de conteúdo superior a 2 kg\
-           e inferior ou igual a 5 kg
-          17.099.02|XVII|99.2|1701.1|Açúcar refinado, em embalagens de conteúdo superior a 5 kg
-          17.099.02|XVII|99.2|1701.99.00|Açúcar refinado, em embalagens de conteúdo superior a 5 kg
+          17.099.01|XVII|99.1|1701.1;1701.99.00|Açúcar refinado, em embalagens de conteúdo superior\
+           a 2 kg e inferior ou igual a 5 kg
+          17.099.02|XVII|99.2|1701.1;1701.99.00|Açúcar refinado, em embalagens de conteúdo superior\
+           a 5 kg
           17.100.00|XVII|100.0|1701.91.00|Açúcar refinado adicionado de aromatizante ou de corante\
            em embalagens de conteúdo inferior ou igual a 2 kg, exceto as embalagens contendo\
            envelopes individualizados (sachês) de conteúdo inferior ou igual a 10 g
@@ -1523,18 +1232,13 @@ final class CestCestData {
            em embalagens de conteúdo superior a 2 kg e inferior ou igual a 5 kg
           17.100.02|XVII|100.2|1701.91.00|Açúcar refinado adicionado de aromatizante ou de corante\
            em embalagens de conteúdo superior a 5 kg
-          17.101.00|XVII|101.0|1701.1|Açúcar cristal, em embalagens de conteúdo inferior ou igual a\
-           2 kg, exceto as embalagens contendo envelopes individualizados (sachês) de conteúdo\
-           inferior ou igual a 10 g
-          17.101.00|XVII|101.0|1701.99.00|Açúcar cristal, em embalagens de conteúdo inferior ou\
-           igual a 2 kg, exceto as embalagens contendo envelopes individualizados (sachês) de\
+          17.101.00|XVII|101.0|1701.1;1701.99.00|Açúcar cristal, em embalagens de conteúdo inferior\
+           ou igual a 2 kg, exceto as embalagens contendo envelopes individualizados (sachês) de\
            conteúdo inferior ou igual a 10 g
-          17.101.01|XVII|101.1|1701.1|Açúcar cristal, em embalagens de conteúdo superior a 2 kg e\
-           inferior ou igual a 5 kg
-          17.101.01|XVII|101.1|1701.99.00|Açúcar cristal, em embalagens de conteúdo superior a 2 kg\
-           e inferior ou igual a 5 kg
-          17.101.02|XVII|101.2|1701.1|Açúcar cristal, em embalagens de conteúdo superior a 5 kg
-          17.101.02|XVII|101.2|1701.99.00|Açúcar cristal, em embalagens de conteúdo superior a 5 kg
+          17.101.01|XVII|101.1|1701.1;1701.99.00|Açúcar cristal, em embalagens de conteúdo superior\
+           a 2 kg e inferior ou igual a 5 kg
+          17.101.02|XVII|101.2|1701.1;1701.99.00|Açúcar cristal, em embalagens de conteúdo superior\
+           a 5 kg
           17.102.00|XVII|102.0|1701.91.00|Açúcar cristal adicionado de aromatizante ou de corante,\
            em embalagens de conteúdo inferior ou igual a 2 kg, exceto as embalagens contendo\
            envelopes individualizados (sachês) de conteúdo inferior ou igual a 10 g
@@ -1542,19 +1246,12 @@ final class CestCestData {
            em embalagens de conteúdo superior a 2 kg e inferior ou igual a 5 kg
           17.102.02|XVII|102.2|1701.91|Açúcar cristal adicionado de aromatizante ou de corante, em\
            embalagens de conteúdo superior a 5 kg
-          17.103.00|XVII|103.0|1701.1|Outros tipos de açúcar, em embalagens de conteúdo inferior ou\
-           igual a 2 kg, exceto as embalagens contendo envelopes individualizados (sachês) de\
-           conteúdo inferior ou igual a 10 g
-          17.103.00|XVII|103.0|1701.99.00|Outros tipos de açúcar, em embalagens de conteúdo\
+          17.103.00|XVII|103.0|1701.1;1701.99.00|Outros tipos de açúcar, em embalagens de conteúdo\
            inferior ou igual a 2 kg, exceto as embalagens contendo envelopes individualizados\
            (sachês) de conteúdo inferior ou igual a 10 g
-          17.103.01|XVII|103.1|1701.1|Outros tipos de açúcar, em embalagens de conteúdo superior a\
-           2 kg e inferior ou igual a 5 kg
-          17.103.01|XVII|103.1|1701.99.00|Outros tipos de açúcar, em embalagens de conteúdo\
+          17.103.01|XVII|103.1|1701.1;1701.99.00|Outros tipos de açúcar, em embalagens de conteúdo\
            superior a 2 kg e inferior ou igual a 5 kg
-          17.103.02|XVII|103.2|1701.1|Outros tipos de açúcar, em embalagens de conteúdo superior a\
-           5 kg
-          17.103.02|XVII|103.2|1701.99.00|Outros tipos de açúcar, em embalagens de conteúdo\
+          17.103.02|XVII|103.2|1701.1;1701.99.00|Outros tipos de açúcar, em embalagens de conteúdo\
            superior a 5 kg
           17.104.00|XVII|104.0|1701.91.00|Outros tipos de açúcar adicionado de aromatizante ou de\
            corante, em embalagens de conteúdo inferior ou igual a 2 kg, exceto as embalagens\
@@ -1582,137 +1279,61 @@ final class CestCestData {
           17.108.01|XVII|108.1|2101.20|Extratos, essências e concentrados de chá ou de mate e\
            preparações à base destes extratos, essências ou concentrados ou à base de chá ou de\
            mate, em cápsulas
-          17.109.00|XVII|109.0|1806.90.00|Preparações em pó para cappuccino e similares, em\
-           embalagens de conteúdo inferior ou igual a 500 g
-          17.109.00|XVII|109.0|1901.90.90|Preparações em pó para cappuccino e similares, em\
-           embalagens de conteúdo inferior ou igual a 500 g
-          17.109.00|XVII|109.0|2101.11.90|Preparações em pó para cappuccino e similares, em\
-           embalagens de conteúdo inferior ou igual a 500 g
-          17.109.00|XVII|109.0|2101.12.00|Preparações em pó para cappuccino e similares, em\
-           embalagens de conteúdo inferior ou igual a 500 g
+          17.109.00|XVII|109.0|1806.90.00;1901.90.90;2101.11.90;2101.12.00|Preparações em pó para\
+           cappuccino e similares, em embalagens de conteúdo inferior ou igual a 500 g
           17.110.00|XVII|110.0|2202.10.00|Refrescos e outras bebidas prontas para beber, à base de\
            chá e mate
           17.111.00|XVII|111.0|2202.10.00|Refrescos e outras bebidas não alcoólicas, exceto os\
            refrigerantes e as demais bebidas nos CEST 03.007.00 e 17.110.00
           17.112.00|XVII|112.0|2202.99.00|Néctares de frutas e outras bebidas não alcoólicas\
            prontas para beber, exceto bebidas hidroeletrolíticas e energéticos
-          17.113.00|XVII|113.0|2101.20|Bebidas prontas à base de mate ou chá
-          17.113.00|XVII|113.0|2202.99.00|Bebidas prontas à base de mate ou chá
+          17.113.00|XVII|113.0|2101.20;2202.99.00|Bebidas prontas à base de mate ou chá
           17.114.00|XVII|114.0|2202.99.00|Bebidas prontas à base de café
           17.115.00|XVII|115.0|2202.99.00|Bebidas alimentares prontas à base de soja, leite ou\
            cacau, inclusive os produtos denominados bebidas lácteas
-          17.116.00|XVII|116.0|008.13|Sementes de anis (erva-doce), badiana (anis-estrelado),\
-           funcho, coentro, cominho ou alcaravia; bagas de zimbro; fruta seca, misturas de fruta\
-           seca ou de fruta de casa rija; quando acondicionadas em saquinhos, especialmente, para a\
-           preparação de infusões ou de tisanas (“chás”)
-          17.116.00|XVII|116.0|009.09|Sementes de anis (erva-doce), badiana (anis-estrelado),\
-           funcho, coentro, cominho ou alcaravia; bagas de zimbro; fruta seca, misturas de fruta\
-           seca ou de fruta de casa rija; quando acondicionadas em saquinhos, especialmente, para a\
-           preparação de infusões ou de tisanas (“chás”)
+          17.116.00|XVII|116.0|008.13;009.09|Sementes de anis (erva-doce), badiana\
+           (anis-estrelado), funcho, coentro, cominho ou alcaravia; bagas de zimbro; fruta seca,\
+           misturas de fruta seca ou de fruta de casa rija; quando acondicionadas em saquinhos,\
+           especialmente, para a preparação de infusões ou de tisanas (“chás”)
           17.117.00|XVII|117.0|1806.20.00|Outras preparações em blocos ou em barras, com peso\
            superior a 2kg, ou no estado líquido, em pasta, em pó, grânulos ou formas semelhantes,\
            em recipientes ou embalagens imediatas de conteúdo superior a 2kg
           19.001.00|XVIII|1.0|3213.10.00|Tinta guache
           19.002.00|XVIII|2.0|3916.20.00|Espiral - perfil para encadernação, de plástico e outros\
            materiais classificados nas posições 3901 a 3914
-          19.003.00|XVIII|3.0|3916.10.00|Outros espirais - perfil para encadernação, de plástico e\
-           outros materiais classificados nas posições 3901 a 3914
-          19.003.00|XVIII|3.0|3916.90|Outros espirais - perfil para encadernação, de plástico e\
-           outros materiais classificados nas posições 3901 a 3914
+          19.003.00|XVIII|3.0|3916.10.00;3916.90|Outros espirais - perfil para encadernação, de\
+           plástico e outros materiais classificados nas posições 3901 a 3914
           19.004.00|XVIII|4.0|3926.10.00|Artigos de escritório e artigos escolares de plástico e\
            outros materiais classificados nas posições 3901 a 3914, exceto estojos
-          19.005.00|XVIII|5.0|4202.1|Maletas e pastas para documentos e de estudante, e artefatos\
-           semelhantes
-          19.005.00|XVIII|5.0|4202.9|Maletas e pastas para documentos e de estudante, e artefatos\
-           semelhantes
-          19.005.01|XVIII|5.1|4202.1|Baús, malas e maletas para viagem
-          19.005.01|XVIII|5.1|4202.9|Baús, malas e maletas para viagem
+          19.005.00|XVIII|5.0|4202.1;4202.9|Maletas e pastas para documentos e de estudante, e\
+           artefatos semelhantes
+          19.005.01|XVIII|5.1|4202.1;4202.9|Baús, malas e maletas para viagem
           19.006.00|XVIII|6.0|3926.90.90|Prancheta de plástico
-          19.007.00|XVIII|7.0|4802.20.90|Bobina para fax
-          19.007.00|XVIII|7.0|4811.90.90|Bobina para fax
+          19.007.00|XVIII|7.0|4802.20.90;4811.90.90|Bobina para fax
           19.008.00|XVIII|8.0|4802.54.9|Papel seda
-          19.009.00|XVIII|9.0|4802.54.99|Bobina para máquina de calcular, PDV ou equipamentos\
-           similares
-          19.009.00|XVIII|9.0|4802.57.99|Bobina para máquina de calcular, PDV ou equipamentos\
-           similares
-          19.009.00|XVIII|9.0|4816.20.00|Bobina para máquina de calcular, PDV ou equipamentos\
-           similares
-          19.010.00|XVIII|10.0|4802.56.9|Cartolina escolar e papel cartão, brancos e coloridos,\
-           cortados em folhas em que um lado seja inferior ou igual a 500 mm e o outro inferior ou\
-           igual a 700 mm, quando não dobradas, e peso igual ou superior a 120g/m²; recados\
-           autoadesivos (LP note); papéis de presente; todos cortados em tamanho pronto para uso\
-           escolar e doméstico
-          19.010.00|XVIII|10.0|4802.57.9|Cartolina escolar e papel cartão, brancos e coloridos,\
-           cortados em folhas em que um lado seja inferior ou igual a 500 mm e o outro inferior ou\
-           igual a 700 mm, quando não dobradas, e peso igual ou superior a 120g/m²; recados\
-           autoadesivos (LP note); papéis de presente; todos cortados em tamanho pronto para uso\
-           escolar e doméstico
-          19.010.00|XVIII|10.0|4802.58.9|Cartolina escolar e papel cartão, brancos e coloridos,\
-           cortados em folhas em que um lado seja inferior ou igual a 500 mm e o outro inferior ou\
-           igual a 700 mm, quando não dobradas, e peso igual ou superior a 120g/m²; recados\
-           autoadesivos (LP note); papéis de presente; todos cortados em tamanho pronto para uso\
-           escolar e doméstico
-          19.011.00|XVIII|11.0|3703.10.10|Papel fotográfico, exceto: (i) os papéis fotográficos\
-           emulsionados com haleto de prata tipo brilhante, matte ou lustre, em rolo e, com largura\
-           igual ou superior a 102 mm e comprimento inferior ou igual a 350 m, (ii) os papéis\
-           fotográficos emulsionados com haleto de prata tipo brilhante ou fosco, em folha e com\
-           largura igual ou superior a 152 mm e comprimento inferior ou igual a 307 mm, (iii) papel\
-           de qualidade fotográfica com tecnologia “Thermo-autochrome”, que submetido a um processo\
-           de aquecimento seja capaz de formar imagens por reação química e combinação das camadas\
-           cyan, magenta e amarela
-          19.011.00|XVIII|11.0|3703.10.29|Papel fotográfico, exceto: (i) os papéis fotográficos\
-           emulsionados com haleto de prata tipo brilhante, matte ou lustre, em rolo e, com largura\
-           igual ou superior a 102 mm e comprimento inferior ou igual a 350 m, (ii) os papéis\
-           fotográficos emulsionados com haleto de prata tipo brilhante ou fosco, em folha e com\
-           largura igual ou superior a 152 mm e comprimento inferior ou igual a 307 mm, (iii) papel\
-           de qualidade fotográfica com tecnologia “Thermo-autochrome”, que submetido a um processo\
-           de aquecimento seja capaz de formar imagens por reação química e combinação das camadas\
-           cyan, magenta e amarela
-          19.011.00|XVIII|11.0|3703.20.00|Papel fotográfico, exceto: (i) os papéis fotográficos\
-           emulsionados com haleto de prata tipo brilhante, matte ou lustre, em rolo e, com largura\
-           igual ou superior a 102 mm e comprimento inferior ou igual a 350 m, (ii) os papéis\
-           fotográficos emulsionados com haleto de prata tipo brilhante ou fosco, em folha e com\
-           largura igual ou superior a 152 mm e comprimento inferior ou igual a 307 mm, (iii) papel\
-           de qualidade fotográfica com tecnologia “Thermo-autochrome”, que submetido a um processo\
-           de aquecimento seja capaz de formar imagens por reação química e combinação das camadas\
-           cyan, magenta e amarela
-          19.011.00|XVIII|11.0|3703.90.10|Papel fotográfico, exceto: (i) os papéis fotográficos\
-           emulsionados com haleto de prata tipo brilhante, matte ou lustre, em rolo e, com largura\
-           igual ou superior a 102 mm e comprimento inferior ou igual a 350 m, (ii) os papéis\
-           fotográficos emulsionados com haleto de prata tipo brilhante ou fosco, em folha e com\
-           largura igual ou superior a 152 mm e comprimento inferior ou igual a 307 mm, (iii) papel\
-           de qualidade fotográfica com tecnologia “Thermo-autochrome”, que submetido a um processo\
-           de aquecimento seja capaz de formar imagens por reação química e combinação das camadas\
-           cyan, magenta e amarela
-          19.011.00|XVIII|11.0|3704.00.00|Papel fotográfico, exceto: (i) os papéis fotográficos\
-           emulsionados com haleto de prata tipo brilhante, matte ou lustre, em rolo e, com largura\
-           igual ou superior a 102 mm e comprimento inferior ou igual a 350 m, (ii) os papéis\
-           fotográficos emulsionados com haleto de prata tipo brilhante ou fosco, em folha e com\
-           largura igual ou superior a 152 mm e comprimento inferior ou igual a 307 mm, (iii) papel\
-           de qualidade fotográfica com tecnologia “Thermo-autochrome”, que submetido a um processo\
-           de aquecimento seja capaz de formar imagens por reação química e combinação das camadas\
-           cyan, magenta e amarela
-          19.011.00|XVIII|11.0|4802.20.00|Papel fotográfico, exceto: (i) os papéis fotográficos\
-           emulsionados com haleto de prata tipo brilhante, matte ou lustre, em rolo e, com largura\
-           igual ou superior a 102 mm e comprimento inferior ou igual a 350 m, (ii) os papéis\
-           fotográficos emulsionados com haleto de prata tipo brilhante ou fosco, em folha e com\
-           largura igual ou superior a 152 mm e comprimento inferior ou igual a 307 mm, (iii) papel\
-           de qualidade fotográfica com tecnologia “Thermo-autochrome”, que submetido a um processo\
-           de aquecimento seja capaz de formar imagens por reação química e combinação das camadas\
-           cyan, magenta e amarela
+          19.009.00|XVIII|9.0|4802.54.99;4802.57.99;4816.20.00|Bobina para máquina de calcular, PDV\
+           ou equipamentos similares
+          19.010.00|XVIII|10.0|4802.56.9;4802.57.9;4802.58.9|Cartolina escolar e papel cartão,\
+           brancos e coloridos, cortados em folhas em que um lado seja inferior ou igual a 500 mm e\
+           o outro inferior ou igual a 700 mm, quando não dobradas, e peso igual ou superior a\
+           120g/m²; recados autoadesivos (LP note); papéis de presente; todos cortados em tamanho\
+           pronto para uso escolar e doméstico
+          19.011.00|XVIII|11.0|3703.10.10;3703.10.29;3703.20.00;3703.90.10;3704.00.00;4802.20.00|Pa\
+          pel fotográfico, exceto: (i) os papéis fotográficos emulsionados com haleto de prata tipo\
+           brilhante, matte ou lustre, em rolo e, com largura igual ou superior a 102 mm e\
+           comprimento inferior ou igual a 350 m, (ii) os papéis fotográficos emulsionados com\
+           haleto de prata tipo brilhante ou fosco, em folha e com largura igual ou superior a 152\
+           mm e comprimento inferior ou igual a 307 mm, (iii) papel de qualidade fotográfica com\
+           tecnologia “Thermo-autochrome”, que submetido a um processo de aquecimento seja capaz de\
+           formar imagens por reação química e combinação das camadas cyan, magenta e amarela
           19.012.00|XVIII|12.0|4810.13.90|Papel almaço
           19.013.00|XVIII|13.0|4816.90.10|Papel hectográfico
           19.014.00|XVIII|14.0|3920.20.19|Papel celofane e tipo celofane
           19.015.00|XVIII|15.0|4806.20.00|Papel impermeável
           19.016.00|XVIII|16.0|4808.10.00|Papel crepon
           19.017.00|XVIII|17.0|4810.22.90|Papel fantasia
-          19.018.00|XVIII|18.0|4809|Papel-carbono, papel autocopiativo (exceto os vendidos em rolos\
-           de diâmetro igual ou superior a 60 cm e os vendidos em folhas de formato igual ou\
-           superior a 60 cm de altura e igual ou superior a 90 cm de largura) e outros papéis para\
-           cópia ou duplicação (incluídos os papéis para estênceis ou para chapas ofsete),\
-           estênceis completos e chapas ofsete, de papel, em folhas, mesmo acondicionados em caixas
-          19.018.00|XVIII|18.0|4816|Papel-carbono, papel autocopiativo (exceto os vendidos em rolos\
-           de diâmetro igual ou superior a 60 cm e os vendidos em folhas de formato igual ou\
+          19.018.00|XVIII|18.0|4809;4816|Papel-carbono, papel autocopiativo (exceto os vendidos em\
+           rolos de diâmetro igual ou superior a 60 cm e os vendidos em folhas de formato igual ou\
            superior a 60 cm de altura e igual ou superior a 90 cm de largura) e outros papéis para\
            cópia ou duplicação (incluídos os papéis para estênceis ou para chapas ofsete),\
            estênceis completos e chapas ofsete, de papel, em folhas, mesmo acondicionados em caixas
@@ -1789,8 +1410,6 @@ final class CestCestData {
           20.028.00|XIX|28.0|3307.20.10|Antiperspirantes líquidos
           20.029.00|XIX|29.0|3307.20.90|Outros desodorantes (desodorizantes) corporais, exceto os\
            classificados no CEST 20.029.01
-          """,
-          """
           20.029.01|XIX|29.1|3307.20.90|Outras loções e óleos desodorantes hidratantes
           20.030.00|XIX|30.0|3307.20.90|Outros antiperspirantes
           20.031.00|XIX|31.0|3307.30.00|Sais perfumados e outras preparações para banhos
@@ -1809,12 +1428,8 @@ final class CestCestData {
           20.038.00|XIX|38.0|4014.90.10|Bolsa para gelo ou para água quente
           20.039.00|XIX|39.0|4014.90.90|Chupetas e bicos para mamadeiras e para chupetas, de\
            borracha
-          20.040.00|XIX|40.0|3924.90.00|Chupetas e bicos para mamadeiras e para chupetas, de\
-           silicone
-          20.040.00|XIX|40.0|3926.90.40|Chupetas e bicos para mamadeiras e para chupetas, de\
-           silicone
-          20.040.00|XIX|40.0|926.90.90|Chupetas e bicos para mamadeiras e para chupetas, de\
-           silicone
+          20.040.00|XIX|40.0|3924.90.00;3926.90.40;926.90.90|Chupetas e bicos para mamadeiras e\
+           para chupetas, de silicone
           20.041.00|XIX|41.0|4202.1|Malas e maletas de toucador
           20.042.00|XIX|42.0|4818.10.00|Papel higiênico - folha simples
           20.043.00|XIX|43.0|4818.10.00|Papel higiênico - folha dupla, tripla e quádrupla
@@ -1833,8 +1448,7 @@ final class CestCestData {
           20.054.00|XIX|54.0|8214.10.00|Espátulas (artigos de cutelaria)
           20.055.00|XIX|55.0|8214.20.00|Utensílios e sortidos de utensílios de manicuros ou de\
            pedicuros (incluídas as limas para unhas)
-          20.056.00|XIX|56.0|9025.11.10|Termômetros, inclusive o digital
-          20.056.00|XIX|56.0|9025.19.90|Termômetros, inclusive o digital
+          20.056.00|XIX|56.0|9025.11.10;9025.19.90|Termômetros, inclusive o digital
           20.057.00|XIX|57.0|9603.2|Escovas e pincéis de barba, escovas para cabelos, para cílios\
            ou para unhas e outras escovas de toucador de pessoas, incluídas as que sejam partes de\
            aparelhos, exceto escovas de dentes
@@ -1848,18 +1462,12 @@ final class CestCestData {
            suas partes
           20.062.00|XIX|62.0|9616.20.00|Borlas ou esponjas para pós ou para aplicação de outros\
            cosméticos ou de produtos de toucador
-          20.063.00|XIX|63.0|3923.30.90|Mamadeiras
-          20.063.00|XIX|63.0|3924.10.00|Mamadeiras
-          20.063.00|XIX|63.0|3924.90.00|Mamadeiras
-          20.063.00|XIX|63.0|4014.90.90|Mamadeiras
-          20.063.00|XIX|63.0|7013|Mamadeiras
-          20.064.00|XIX|64.0|8212.10.20|Aparelhos e lâminas de barbear
-          20.064.00|XIX|64.0|8212.20.10|Aparelhos e lâminas de barbear
+          20.063.00|XIX|63.0|3923.30.90;3924.10.00;3924.90.00;4014.90.90;7013|Mamadeiras
+          20.064.00|XIX|64.0|8212.10.20;8212.20.10|Aparelhos e lâminas de barbear
           20.065.00|XIX|65.0|5601.21.10|Algodão hidrófilo, não estéril, destinado à higiene\
            pessoal.
-          21.001.00|XX|1.0|7321.11.00|Fogões de cozinha de uso doméstico e suas partes
-          21.001.00|XX|1.0|7321.81.00|Fogões de cozinha de uso doméstico e suas partes
-          21.001.00|XX|1.0|7321.90.00|Fogões de cozinha de uso doméstico e suas partes
+          21.001.00|XX|1.0|7321.11.00;7321.81.00;7321.90.00|Fogões de cozinha de uso doméstico e\
+           suas partes
           21.002.00|XX|2.0|8418.10.00|Combinações de refrigeradores e congeladores (“freezers”),\
            munidos de portas exteriores separadas
           21.003.00|XX|3.0|8418.21.00|Refrigeradores do tipo doméstico, de compressão
@@ -1882,8 +1490,8 @@ final class CestCestData {
           21.014.00|XX|14.0|8421.9|Partes das secadoras de roupas e centrífugas de uso doméstico e\
            dos aparelhos para filtrar ou depurar água, descritos nos CEST 21.011.00 e 21.012.00 e\
            21.098.00
-          21.015.00|XX|15.0|8422.11.00|Máquinas de lavar louça do tipo doméstico e suas partes
-          21.015.00|XX|15.0|8422.90.10|Máquinas de lavar louça do tipo doméstico e suas partes
+          21.015.00|XX|15.0|8422.11.00;8422.90.10|Máquinas de lavar louça do tipo doméstico e suas\
+           partes
           21.016.00|XX|16.0|8443.31|Máquinas que executem pelo menos duas das seguintes funções:\
            impressão, cópia ou transmissão de telecópia (fax), capazes de ser conectadas a uma\
            máquina automática para processamento de dados ou a uma rede
@@ -1960,16 +1568,11 @@ final class CestCestData {
            CEST 21.046.01 e 21.047.01
           21.052.00|XX|52.0|8517.11.00|Aparelhos telefônicos por fio com unidade auscultador -\
            microfone sem fio
-          21.053.00|XX|53.0|8517.13.00|Telefones inteligentes (“smartphones”) e para redes\
-           celulares, excetos por satélite, os de uso automotivo e os classificados nos CEST\
+          21.053.00|XX|53.0|8517.13.00;8517.14.3|Telefones inteligentes (“smartphones”) e para\
+           redes celulares, excetos por satélite, os de uso automotivo e os classificados nos CEST\
            21.053.01
-          21.053.00|XX|53.0|8517.14.3|Telefones inteligentes (“smartphones”) e para redes\
-           celulares, excetos por satélite, os de uso automotivo e os classificados nos CEST\
-           21.053.01
-          21.053.01|XX|53.1|8517.13.00|Telefones inteligentes (“smartphones”) e para redes\
-           celulares portáteis, excetos por satélite
-          21.053.01|XX|53.1|8517.14.31|Telefones inteligentes (“smartphones”) e para redes\
-           celulares portáteis, excetos por satélite
+          21.053.01|XX|53.1|8517.13.00;8517.14.31|Telefones inteligentes (“smartphones”) e para\
+           redes celulares portáteis, excetos por satélite
           21.054.00|XX|54.0|8517.14|Outros telefones para outras redes sem fio, excetos os de uso\
            automotivo e os classificados nos CEST 21.053.00 e 21.053.01
           21.055.00|XX|55.0|8517.18.30|Outros aparelhos telefônicos não combinados com outros\
@@ -1977,26 +1580,16 @@ final class CestCestData {
           21.055.01|XX|55.1|8517.18.90|Outros aparelhos telefônicos
           21.056.00|XX|56.0|8517.62.59|Outros aparelhos para transmissão ou recepção de voz, imagem\
            ou outros dados em rede com fio.
-          21.056.01|XX|56.1|8517.62.54|Distribuidores de conexões para rede (“hubs”) e\
-           moduladores/demoduladores (“modens”).
-          21.056.01|XX|56.1|8517.62.55|Distribuidores de conexões para rede (“hubs”) e\
+          21.056.01|XX|56.1|8517.62.54;8517.62.55|Distribuidores de conexões para rede (“hubs”) e\
            moduladores/demoduladores (“modens”).
           21.057.00|XX|57.0|8518|Microfones e seus suportes; alto-falantes, mesmo montados nos seus\
            receptáculos, fones de ouvido (auscultadores), mesmo combinados com microfone e\
            conjuntos ou sortidos constituídos por um microfone e um ou mais alto-falantes,\
            amplificadores elétricos de audiofrequência, aparelhos elétricos de amplificação de som;\
            suas partes e acessórios; exceto os de uso automotivo
-          21.058.00|XX|58.0|8519|Aparelhos de radiodifusão suscetíveis de funcionarem sem fonte\
-           externa de energia. Aparelhos de gravação de som; aparelhos de reprodução de som;\
-           aparelhos de gravação e de reprodução de som; partes e acessórios; exceto os de uso\
-           automotivo
-          21.058.00|XX|58.0|8522|Aparelhos de radiodifusão suscetíveis de funcionarem sem fonte\
-           externa de energia. Aparelhos de gravação de som; aparelhos de reprodução de som;\
-           aparelhos de gravação e de reprodução de som; partes e acessórios; exceto os de uso\
-           automotivo
-          21.058.00|XX|58.0|8527.1|Aparelhos de radiodifusão suscetíveis de funcionarem sem fonte\
-           externa de energia. Aparelhos de gravação de som; aparelhos de reprodução de som;\
-           aparelhos de gravação e de reprodução de som; partes e acessórios; exceto os de uso\
+          21.058.00|XX|58.0|8519;8522;8527.1|Aparelhos de radiodifusão suscetíveis de funcionarem\
+           sem fonte externa de energia. Aparelhos de gravação de som; aparelhos de reprodução de\
+           som; aparelhos de gravação e de reprodução de som; partes e acessórios; exceto os de uso\
            automotivo
           21.059.00|XX|59.0|8519.81.90|Outros aparelhos de gravação de som; aparelhos de reprodução\
            de som; aparelhos de gravação e de reprodução de som; partes e acessórios; exceto os de\
@@ -2013,12 +1606,8 @@ final class CestCestData {
           21.066.00|XX|66.0|8527.9|Outros aparelhos receptores para radiodifusão, mesmo combinados\
            num invólucro, com um aparelho de gravação ou de reprodução de som, ou com um relógio,\
            inclusive caixa acústica para Home Theaters classificados na posição 8518
-          21.067.00|XX|67.0|8528.49.90|Monitores e projetores que não incorporem aparelhos\
-           receptores de televisão, policromáticos
-          21.067.00|XX|67.0|8528.59.00|Monitores e projetores que não incorporem aparelhos\
-           receptores de televisão, policromáticos
-          21.067.00|XX|67.0|8528.69|Monitores e projetores que não incorporem aparelhos receptores\
-           de televisão, policromáticos
+          21.067.00|XX|67.0|8528.49.90;8528.59.00;8528.69|Monitores e projetores que não incorporem\
+           aparelhos receptores de televisão, policromáticos
           21.067.01|XX|67.1|8528.62.00|Projetores capazes de serem conectados diretamente a uma\
            máquina automática para processamento de dados da posição 84.71 e concebidos para serem\
            utilizados com esta máquina
@@ -2059,21 +1648,16 @@ final class CestCestData {
            roteamento
           21.086.00|XX|86.0|8517.71.10|Antenas próprias para telefones celulares portáteis, exceto\
            as telescópicas
-          21.087.00|XX|87.0|8214.90|Aparelhos ou máquinas de barbear, máquinas de cortar o cabelo\
-           ou de tosquiar e aparelhos de depilar, e suas partes
-          21.087.00|XX|87.0|8510|Aparelhos ou máquinas de barbear, máquinas de cortar o cabelo ou\
-           de tosquiar e aparelhos de depilar, e suas partes
+          21.087.00|XX|87.0|8214.90;8510|Aparelhos ou máquinas de barbear, máquinas de cortar o\
+           cabelo ou de tosquiar e aparelhos de depilar, e suas partes
           21.088.00|XX|88.0|8414.5|Ventiladores, exceto os de uso agrícola e do CEST 21.088.01
           21.088.01|XX|88.1|8414.59.10|Microventiladores com área de carcaça inferior a 90 cm²
           21.089.00|XX|89.0|8414.59.90|Ventiladores de uso agrícola
           21.090.00|XX|90.0|8414.60.00|Coifas com dimensão horizontal máxima não superior a 120 cm
           21.091.00|XX|91.0|8414.90.20|Partes de ventiladores ou coifas aspirantes
-          21.092.00|XX|92.0|8415.10|Máquinas e aparelhos de ar condicionado contendo um ventilador\
-           motorizado e dispositivos próprios para modificar a temperatura e a umidade, incluídos\
-           as máquinas e aparelhos em que a umidade não seja regulável separadamente
-          21.092.00|XX|92.0|8415.8|Máquinas e aparelhos de ar condicionado contendo um ventilador\
-           motorizado e dispositivos próprios para modificar a temperatura e a umidade, incluídos\
-           as máquinas e aparelhos em que a umidade não seja regulável separadamente
+          21.092.00|XX|92.0|8415.10;8415.8|Máquinas e aparelhos de ar condicionado contendo um\
+           ventilador motorizado e dispositivos próprios para modificar a temperatura e a umidade,\
+           incluídos as máquinas e aparelhos em que a umidade não seja regulável separadamente
           21.093.00|XX|93.0|8415.10.11|Aparelhos de ar-condicionado tipo Split System (sistema com\
            elementos separados) com unidade externa e interna
           21.094.00|XX|94.0|8415.10.19|Aparelhos de ar-condicionado com capacidade inferior ou\
@@ -2089,9 +1673,7 @@ final class CestCestData {
           21.098.00|XX|98.0|8421.21.00|Aparelhos elétricos para filtrar ou depurar água\
            (purificadores de água refrigerados), exceto os itens classificados no CEST 21.098.01
           21.098.01|XX|98.1|8421.21.00|Outros aparelhos elétricos para filtrar ou depurar água
-          21.099.00|XX|99.0|8424.30.10|Lavadora de alta pressão e suas partes
-          21.099.00|XX|99.0|8424.30.90|Lavadora de alta pressão e suas partes
-          21.099.00|XX|99.0|8424.90.90|Lavadora de alta pressão e suas partes
+          21.099.00|XX|99.0|8424.30.10;8424.30.90;8424.90.90|Lavadora de alta pressão e suas partes
           21.100.00|XX|100.0|8467.21.00|Furadeiras elétricas
           21.101.00|XX|101.0|8516.2|Aparelhos elétricos para aquecimento de ambientes
           21.102.00|XX|102.0|8516.31.00|Secadores de cabelo
@@ -2128,8 +1710,8 @@ final class CestCestData {
           21.115.00|XX|115.0|8531.80.00|Outros aparelhos de sinalização acústica ou visual, exceto\
            os de uso automotivo
           21.116.00|XX|116.0|8534.00|Circuitos impressos, exceto os de uso automotivo
-          21.117.00|XX|117.0|8541.41.11|Diodos emissores de luz (LED), exceto diodos “laser”
-          21.117.00|XX|117.0|8541.41.21|Diodos emissores de luz (LED), exceto diodos “laser”
+          21.117.00|XX|117.0|8541.41.11;8541.41.21|Diodos emissores de luz (LED), exceto diodos\
+           “laser”
           21.118.00|XX|118.0|8543.70.92|Eletrificadores de cercas eletrônicos
           21.119.00|XX|119.0|9030.3|Aparelhos e instrumentos para medida ou controle da tensão,\
            intensidade, resistência ou da potência, sem dispositivo registrador; exceto os de uso\
@@ -2145,52 +1727,28 @@ final class CestCestData {
            e placas indicadoras luminosos, e artigos semelhantes, contendo uma fonte luminosa fixa\
            permanente, e suas partes não especificadas nem compreendidas em outras posições, com\
            exceção dos itens classificados nos CEST 21.123.00, 21.124.00 e 21.125.00
-          21.123.00|XX|123.0|9405.1|Lustres e outros aparelhos elétricos de iluminação, próprios\
-           para serem suspensos ou fixados no teto ou na parede, exceto os dos tipos utilizados na\
-           iluminação pública; e suas partes
-          21.123.00|XX|123.0|9405.9|Lustres e outros aparelhos elétricos de iluminação, próprios\
-           para serem suspensos ou fixados no teto ou na parede, exceto os dos tipos utilizados na\
-           iluminação pública; e suas partes
-          21.124.00|XX|124.0|9405.2|Abajures de cabeceiras, de escritório e lampadários de\
+          21.123.00|XX|123.0|9405.1;9405.9|Lustres e outros aparelhos elétricos de iluminação,\
+           próprios para serem suspensos ou fixados no teto ou na parede, exceto os dos tipos\
+           utilizados na iluminação pública; e suas partes
+          21.124.00|XX|124.0|9405.2;9405.9|Abajures de cabeceiras, de escritório e lampadários de\
            interior, elétricos e suas partes
-          21.124.00|XX|124.0|9405.9|Abajures de cabeceiras, de escritório e lampadários de\
-           interior, elétricos e suas partes
-          21.125.00|XX|125.0|9405.4|Outras luminárias e aparelhos de iluminação, elétricos, e suas\
-           partes
-          21.125.00|XX|125.0|9405.9|Outras luminárias e aparelhos de iluminação, elétricos, e suas\
-           partes
+          21.125.00|XX|125.0|9405.4;9405.9|Outras luminárias e aparelhos de iluminação, elétricos,\
+           e suas partes
           21.126.00|XX|126|8542.31.90|Microprocessador
           21.127.00|XX|127.0|8517.62.77|Aparelho emissor com receptor incorporado, digital, com\
            tecnologias de transmissão/recepção sem fio, tela sensível ao toque “smartwatch”
           22.001.00|XXI|1.0|2309|Ração tipo “pet” para animais domésticos
           23.001.00|XXII|1.0|2105.00|Sorvetes de qualquer espécie
-          23.002.00|XXII|2.0|1806|Preparados para fabricação de sorvete em máquina
-          23.002.00|XXII|2.0|1901|Preparados para fabricação de sorvete em máquina
-          23.002.00|XXII|2.0|2106|Preparados para fabricação de sorvete em máquina
-          23.002.00|XXII|2.0|0404|Preparados para fabricação de sorvete em máquina
-          24.001.00|XXIII|1.0|3208|Tintas, vernizes
-          24.001.00|XXIII|1.0|3209|Tintas, vernizes
-          24.001.00|XXIII|1.0|3210.00|Tintas, vernizes
-          24.002.00|XXIII|2.0|2821|Xadrez e pós assemelhados, em embalagem de conteúdo inferior ou\
-           igual a 1 kg, exceto pigmentos à base de dióxido de titânio classificados no código NCM\
-           3206.11.10
-          24.002.00|XXIII|2.0|3204.17.00|Xadrez e pós assemelhados, em embalagem de conteúdo\
-           inferior ou igual a 1 kg, exceto pigmentos à base de dióxido de titânio classificados no\
+          23.002.00|XXII|2.0|1806;1901;2106;0404|Preparados para fabricação de sorvete em máquina
+          24.001.00|XXIII|1.0|3208;3209;3210.00|Tintas, vernizes
+          24.002.00|XXIII|2.0|2821;3204.17.00;3206|Xadrez e pós assemelhados, em embalagem de\
+           conteúdo inferior ou igual a 1 kg, exceto pigmentos à base de dióxido de titânio\
+           classificados no código NCM 3206.11.10
+          24.002.01|XXIII|2.1|2821;3204.17.00;3206|Xadrez e pós assemelhados, em embalagem de\
+           conteúdo superior a 1 kg, exceto pigmentos à base de dióxido de titânio classificados no\
            código NCM 3206.11.10
-          24.002.00|XXIII|2.0|3206|Xadrez e pós assemelhados, em embalagem de conteúdo inferior ou\
-           igual a 1 kg, exceto pigmentos à base de dióxido de titânio classificados no código NCM\
-           3206.11.10
-          24.002.01|XXIII|2.1|2821|Xadrez e pós assemelhados, em embalagem de conteúdo superior a 1\
-           kg, exceto pigmentos à base de dióxido de titânio classificados no código NCM 3206.11.10
-          24.002.01|XXIII|2.1|3204.17.00|Xadrez e pós assemelhados, em embalagem de conteúdo\
-           superior a 1 kg, exceto pigmentos à base de dióxido de titânio classificados no código\
-           NCM 3206.11.10
-          24.002.01|XXIII|2.1|3206|Xadrez e pós assemelhados, em embalagem de conteúdo superior a 1\
-           kg, exceto pigmentos à base de dióxido de titânio classificados no código NCM 3206.11.10
-          24.003.00|XXIII|3.0|3204|Corantes para aplicação em bases, tintas e vernizes
-          24.003.00|XXIII|3.0|3205.00.00|Corantes para aplicação em bases, tintas e vernizes
-          24.003.00|XXIII|3.0|3206|Corantes para aplicação em bases, tintas e vernizes
-          24.003.00|XXIII|3.0|3212|Corantes para aplicação em bases, tintas e vernizes
+          24.003.00|XXIII|3.0|3204;3205.00.00;3206;3212|Corantes para aplicação em bases, tintas e\
+           vernizes
           25.001.00|XXIV|1.0|8702.10.00|Veículos automóveis para transporte de 10 pessoas ou mais,\
            incluindo o motorista, unicamente com motor de pistão, de ignição por compressão (diesel\
            ou semidiesel), com volume interno de habitáculo, destinado a passageiros e motorista,\
@@ -2225,6 +1783,8 @@ final class CestCestData {
            cilindrada superior a 1500 cm³, mas não superior a 2500 cm³, com capacidade de\
            transporte de pessoas sentadas inferior ou igual a 6, incluído o condutor, exceto\
            ambulância, carro celular e carro funerário
+          """,
+          """
           25.011.00|XXIV|11.0|8703.32.90|Outros automóveis unicamente com motor diesel ou\
            semidiesel, de cilindrada superior a 1500 cm³, mas não superior a 2500 cm³, exceto\
            ambulância, carro celular e carro funerário
@@ -2367,11 +1927,7 @@ final class CestCestData {
           28.032.00|XXVI|32.0|9615|Pentes, travessas para cabelo e artigos semelhantes; grampos\
            (alfinetes) para cabelo; pinças (“pinceguiches”), onduladores, bobs (rolos) e artefatos\
            semelhantes para penteados, e suas partes
-          28.033.00|XXVI|33.0|3923.30.90|Mamadeiras
-          28.033.00|XXVI|33.0|3924.10.00|Mamadeiras
-          28.033.00|XXVI|33.0|3924.90.00|Mamadeiras
-          28.033.00|XXVI|33.0|4014.90.90|Mamadeiras
-          28.033.00|XXVI|33.0|7013|Mamadeiras
+          28.033.00|XXVI|33.0|3923.30.90;3924.10.00;3924.90.00;4014.90.90;7013|Mamadeiras
           28.034.00|XXVI|34.0|4014.90.90|Chupetas e bicos para mamadeiras e para chupetas
           28.035.00|XXVI|35.0|1211.90.90|Outras plantas e partes, para perfumaria, medicina e\
            semelhantes
@@ -2421,311 +1977,26 @@ final class CestCestData {
           28.064.00|XXVI|64.0|Capítulos 39, 49, 95, 96|Artigos infantis
           28.999.00|XXVI|999.0||Outros produtos comercializados pelo sistema de marketing direto\
            porta-a-porta a consumidor final não relacionados em outros itens deste anexo
-          03.003.00|XXVII|3.0|2201.10.00|Água mineral, gasosa ou não, ou potável, naturais, em\
-           embalagem de vidro descartável
-          03.003.00|XXVII|3.0|2201.90.00|Água mineral, gasosa ou não, ou potável, naturais, em\
-           embalagem de vidro descartável
-          03.005.00|XXVII|5.0|2201.10.00|Água mineral, gasosa ou não, ou potável, naturais, em copo\
-           plástico descartável
-          03.005.00|XXVII|5.0|2201.90.00|Água mineral, gasosa ou não, ou potável, naturais, em copo\
-           plástico descartável
-          03.006.00|XXVII|6.0|2201|Outras águas minerais, gasosa ou não, ou potável, naturais;\
-           exceto as classificadas no CEST 03.003.00, 03.003.01, 03.005.00, 03.005.01 a 03.005.05,\
-           03.024.00 e 03.025.00
-          03.007.00|XXVII|7.0|2202.10.00|Água aromatizada artificialmente, exceto os refrescos e\
-           refrigerantes
-          03.008.00|XXVII|8.0|2202.99.00|Outras águas minerais, gasosa ou não, ou potável,\
-           naturais, inclusive gaseificadas ou aromatizadas artificialmente, exceto os refrescos e\
-           refrigerantes
-          03.010.00|XXVII|9.0|2202|Refrigerante em garrafa com capacidade igual ou superior a 600ml
-          03.010.00|XXVII|10.0|2202.10.00|Refrigerante em vidro descartável
-          03.010.00|XXVII|10.0|2202.99.00|Refrigerante em vidro descartável
-          03.011.00|XXVII|11.0|2202.10.00|Demais refrigerantes, exceto os classificados no CEST\
-           03.010.00, 03.010.01, 03.010.02 e 03.011.01
-          03.011.00|XXVII|11.0|2202.99.00|Demais refrigerantes, exceto os classificados no CEST\
-           03.010.00, 03.010.01, 03.010.02 e 03.011.01
-          03.013.00|XXVII|12.0|2106.90|Bebidas energéticas em lata
-          03.013.00|XXVII|12.0|2202.99.00|Bebidas energéticas em lata
-          03.015.00|XXVII|16.0|2106.90|Bebidas hidroeletrolíticas
-          03.015.00|XXVII|16.0|2202.99.00|Bebidas hidroeletrolíticas
-          03.022.00|XXVII|18|2202.91.00|Cerveja sem álcool em garrafa de vidro retornável
-          17.110.00|XXVII|19|2202.10.00|Refrescos e outras bebidas prontas para beber à base de chá\
-           e mate
-          17.111.00|XXVII|20|2202.10.00|Refrescos e outras bebidas não alcoólicas, exceto os\
-           refrigerantes e as demais bebidas nos CEST 03.007.00 e 17.110.00
-          17.112.00|XXVII|21.0|2202.99.00|Néctares de frutas e outras bebidas não alcoólicas\
-           prontas para beber, exceto bebidas hidroeletrolíticas e energéticos
-          17.113.00|XXVII|22|2101.20|Bebidas prontas à base de mate ou chá
-          17.113.00|XXVII|22|2202.99.00|Bebidas prontas à base de mate ou chá
-          17.114.00|XXVII|23|2202.99.00|Bebidas prontas à base de café
-          17.115.00|XXVII|25|2202.99.00|Bebidas alimentares prontas à base de soja, leite ou cacau,\
-           inclusive os produtos denominados bebidas lácteas
-          03.024.00|XXVII|26|2201.10.00|Água mineral em embalagens retornáveis com capacidade igual\
-           ou superior a 10 (dez) e inferior a 20 (vinte) litros
-          03.025.00|XXVII|27|2201.10.00|Água mineral em embalagens retornáveis com capacidade igual\
-           ou superior a 20 (vinte) litros
-          03.003.01|XXVII|28|2201.10.00|Água mineral, gasosa ou não, ou potável, naturais,\
-           adicionadas de sais, em embalagem de vidro descartável
-          03.003.01|XXVII|28|2201.90.00|Água mineral, gasosa ou não, ou potável, naturais,\
-           adicionadas de sais, em embalagem de vidro descartável
-          03.005.01|XXVII|29|2201.10.00|Água mineral, gasosa ou não, ou potável, naturais,\
-           adicionadas de sais, em copo plástico descartável
-          03.005.01|XXVII|29|2201.90.00|Água mineral, gasosa ou não, ou potável, naturais,\
-           adicionadas de sais, em copo plástico descartável
-          03.005.02|XXVII|30|2201.10.00|Água mineral, gasosa ou não, ou potável, naturais, em jarra\
-           descartável
-          03.005.02|XXVII|30|2201.90.00|Água mineral, gasosa ou não, ou potável, naturais, em jarra\
-           descartável
-          03.005.03|XXVII|31|2201.10.00|Água mineral, gasosa ou não, ou potável, naturais,\
-           adicionadas de sais, em jarra descartável
-          03.005.03|XXVII|31|2201.90.00|Água mineral, gasosa ou não, ou potável, naturais,\
-           adicionadas de sais, em jarra descartável
-          03.005.04|XXVII|32|2201.10.00|Água mineral, gasosa ou não, ou potável, naturais, em\
-           demais embalagens descartáveis
-          03.005.04|XXVII|32|2201.90.00|Água mineral, gasosa ou não, ou potável, naturais, em\
-           demais embalagens descartáveis
-          03.005.05|XXVII|33|2201.10.00|Água mineral, gasosa ou não, ou potável, naturais,\
-           adicionadas de sais, em demais embalagens descartáveis
-          03.005.05|XXVII|33|2201.90.00|Água mineral, gasosa ou não, ou potável, naturais,\
-           adicionadas de sais, em demais embalagens descartáveis
-          03.010.01|XXVII|34|2202.10.00|Refrigerante em embalagem pet
-          03.010.01|XXVII|34|2202.99.00|Refrigerante em embalagem pet
-          03.010.02|XXVII|35|2202.10.00|Refrigerante em lata
-          03.010.02|XXVII|35|2202.99.00|Refrigerante em lata
-          03.013.01|XXVII|37|2106.90|Bebidas energéticas em embalagem PET
-          03.013.01|XXVII|37|2202.99.00|Bebidas energéticas em embalagem PET
-          03.013.02|XXVII|38|2106.90|Bebidas energéticas em vidro
-          03.013.02|XXVII|38|2202.99.00|Bebidas energéticas em vidro
-          03.022.01|XXVII|39|2202.91.00|Cerveja sem álcool em garrafa de vidro descartável
-          03.022.02|XXVII|40|2202.91.00|Cerveja sem álcool em garrafa de alumínio
-          03.022.03|XXVII|41|2202.91.00|Cerveja sem álcool em lata
-          03.022.04|XXVII|42|2202.91.00|Cerveja sem álcool em barril
-          03.022.05|XXVII|43|2202.91.00|Cerveja sem álcool em embalagem PET
-          03.022.06|XXVII|44|2202.91.00|Cerveja sem álcool em outras embalagens
-          17.047.01|XXVII|1.1|1902.30.00|Massas alimentícias tipo instantânea, derivadas de farinha\
-           de trigo.
-          17.048.00|XXVII|2|1902|Massas alimentícias, cozidas ou recheadas (de carne ou de outras\
-           substâncias) ou preparadas de outro modo, exceto as descritas nos CEST 17.047.00,\
-           17.048.01, e 17.048.02
-          17.048.02|XXVII|3|1902.20.00|Massas alimentícias recheadas (mesmo cozidas ou preparadas\
-           de outro modo)
-          17.049.00|XXVII|4|1902.1|Massas alimentícias do tipo comum, não cozidas, nem recheadas,\
-           nem preparadas de outro modo, não derivadas do trigo
-          17.049.01|XXVII|5|1902.1|Massas alimentícias do tipo sêmola, não cozidas, nem recheadas,\
-           nem preparadas de outro modo, não derivadas do trigo
-          17.049.02|XXVII|6|1902.11.00|Massas alimentícias do tipo grano duro, não cozidas, nem\
-           recheadas, nem preparadas de outro modo, que contenham ovos
-          17.049.03|XXVII|7|1902.19.00|Outras massas alimentícias do tipo comum, não cozidas, nem\
-           recheadas, nem preparadas de outro modo, que não contenham ovos, derivadas de farinha de\
-           trigo
-          17.049.04|XXVII|8|1902.19.00|Outras massas alimentícias do tipo sêmola, não cozidas, nem\
-           recheadas, nem preparadas de outro modo, que não contenham ovos, derivadas do trigo
-          17.049.05|XXVII|9|1902.19.00|Outras massas alimentícias do tipo grano duro, não cozidas,\
-           nem recheadas, nem preparadas de outro modo, que não contenham ovos
-          17.049.06|XXVII|10|1902.11.00|Massas alimentícias do tipo comum, não cozidas, nem\
-           recheadas, nem preparadas de outro modo, que contenham ovos, derivadas de farinha de\
-           trigo
-          17.049.07|XXVII|11|1902.11.00|Massas alimentícias do tipo sêmola, não cozidas, nem\
-           recheadas, nem preparadas de outro modo, que contenham ovos, derivadas do trigo
-          17.012.00|XXVII|1|0402.1|Leite em pó, blocos ou grânulos, exceto creme de leite
-          17.012.00|XXVII|1|0402.2|Leite em pó, blocos ou grânulos, exceto creme de leite
-          17.012.00|XXVII|1|0402.9|Leite em pó, blocos ou grânulos, exceto creme de leite
-          17.014.00|XXVII|2|1901.10.10|Leite modificado para alimentação de crianças
-          17.016.00|XXVII|3|0401.10.10|Leite “longa vida” (UHT - “Ultra High Temperature”), em\
-           recipiente de conteúdo inferior ou igual a 2 litros
-          17.016.00|XXVII|3|0401.20.10|Leite “longa vida” (UHT - “Ultra High Temperature”), em\
-           recipiente de conteúdo inferior ou igual a 2 litros
-          17.016.01|XXVII|4|0401.10.10|Leite “longa vida” (UHT - “Ultra High Temperature”), em\
-           recipiente de conteúdo superior a 2 litros e inferior ou igual a 5 litros
-          17.016.01|XXVII|4|0401.20.10|Leite “longa vida” (UHT - “Ultra High Temperature”), em\
-           recipiente de conteúdo superior a 2 litros e inferior ou igual a 5 litros
-          17.017.00|XXVII|5|0401.40.10|Leite em recipiente de conteúdo inferior ou igual a 1 litro
-          17.017.00|XXVII|5|0401.50.10|Leite em recipiente de conteúdo inferior ou igual a 1 litro
-          17.017.01|XXVII|6|0401.40.10|Leite em recipiente de conteúdo superior a 1 litro e\
-           inferior ou igual a 5 litros
-          17.017.01|XXVII|6|0401.50.10|Leite em recipiente de conteúdo superior a 1 litro e\
-           inferior ou igual a 5 litros
-          17.018.00|XXVII|7|0401.10.90|Leite do tipo pasteurizado em recipiente de conteúdo\
-           inferior ou igual a 1 litro
-          17.018.00|XXVII|7|0401.20.90|Leite do tipo pasteurizado em recipiente de conteúdo\
-           inferior ou igual a 1 litro
-          17.018.01|XXVII|8|0401.10.90|Leite do tipo pasteurizado em recipiente de conteúdo\
-           superior a 1 litro e inferior ou igual a 5 litros
-          17.018.01|XXVII|8|0401.20.90|Leite do tipo pasteurizado em recipiente de conteúdo\
-           superior a 1 litro e inferior ou igual a 5 litros
-          17.019.00|XXVII|9|0401.40.2|Creme de leite, em recipiente de conteúdo inferior ou igual a\
-           1 kg
-          17.019.00|XXVII|9|0402.21.30|Creme de leite, em recipiente de conteúdo inferior ou igual\
-           a 1 kg
-          17.019.00|XXVII|9|0402.29.30|Creme de leite, em recipiente de conteúdo inferior ou igual\
-           a 1 kg
-          17.019.00|XXVII|9|0402.9|Creme de leite, em recipiente de conteúdo inferior ou igual a 1\
-           kg
-          17.019.01|XXVII|10|0401.40.2|Creme de leite, em recipiente de conteúdo superior a 1 kg
-          17.019.01|XXVII|10|0402.21.30|Creme de leite, em recipiente de conteúdo superior a 1 kg
-          17.019.01|XXVII|10|0402.29.30|Creme de leite, em recipiente de conteúdo superior a 1 kg
-          17.019.01|XXVII|10|0402.9|Creme de leite, em recipiente de conteúdo superior a 1 kg
-          17.019.02|XXVII|11|0401.10|Outros cremes de leite, em recipiente de conteúdo inferior ou\
-           igual a 1kg
-          17.019.02|XXVII|11|0401.20|Outros cremes de leite, em recipiente de conteúdo inferior ou\
-           igual a 1kg
-          17.019.02|XXVII|11|0401.50|Outros cremes de leite, em recipiente de conteúdo inferior ou\
-           igual a 1kg
-          17.019.02|XXVII|11|0402.10|Outros cremes de leite, em recipiente de conteúdo inferior ou\
-           igual a 1kg
-          17.019.02|XXVII|11|0402.29.20|Outros cremes de leite, em recipiente de conteúdo inferior\
-           ou igual a 1kg
-          17.019.03|XXVII|11.1|0401.10|Outros cremes de leite, em recipiente de conteúdo superior a\
-           1kg
-          17.019.03|XXVII|11.1|0401.20|Outros cremes de leite, em recipiente de conteúdo superior a\
-           1kg
-          17.019.03|XXVII|11.1|0401.50|Outros cremes de leite, em recipiente de conteúdo superior a\
-           1kg
-          17.019.03|XXVII|11.1|0402.10|Outros cremes de leite, em recipiente de conteúdo superior a\
-           1kg
-          17.019.03|XXVII|11.1|0402.29.20|Outros cremes de leite, em recipiente de conteúdo\
-           superior a 1kg
-          17.020.00|XXVII|12|0402.9|Leite condensado, em recipiente de conteúdo inferior ou igual a\
-           1 kg
-          17.020.01|XXVII|13|0402.9|Leite condensado, em recipiente de conteúdo superior a 1 kg
-          17.021.00|XXVII|14|0403|Iogurte e leite fermentado em recipiente de conteúdo inferior ou\
-           igual a 2 litros, exceto o item classificado no CEST 17.022.00
-          17.021.01|XXVII|15|0403|Iogurte e leite fermentado em recipiente de conteúdo superior a 2\
-           litros, exceto o item classificado no CEST 17.022.00
-          17.022.00|XXVII|16|0403.90.00|Coalhada
-          17.023.00|XXVII|17|0406|Requeijão e similares, em recipiente de conteúdo inferior ou\
-           igual a 1 kg, exceto as embalagens individuais de conteúdo inferior ou igual a 10 g
-          17.023.01|XXVII|18|0406|Requeijão e similares, em recipiente de conteúdo superior a 1 kg
-          17.024.00|XXVII|19|0406|Queijos, exceto os dos CEST 17.024.01, 17.024.02, 17.024.03,\
-           17.024.04 e 17.024.05
-          17.024.01|XXVII|20|0406.10.10|Queijo muçarela
-          17.024.02|XXVII|21|0406.10.90|Queijo minas frescal
-          17.024.03|XXVII|22|0406.10.90|Queijo ricota
-          17.024.04|XXVII|23|0406.10.90|Queijo petitsuisse
-          17.024.05|XXVII|23.1|0406.10.90|Queijo cremoso (“cream cheese”)
-          17.025.00|XXVII|24|0405.10.00|Manteiga, em embalagem de conteúdo inferior ou igual a 1\
-           kg, exceto as embalagens individuais de conteúdo inferior ou igual a 10 g
-          17.025.01|XXVII|25|0405.10.00|Manteiga, em embalagem de conteúdo superior a 1 kg
-          17.025.02|XXVII|26|0405.90.90|Manteiga de garrafa
-          17.029.00|XXVII|27|1901.90.20|Doces de leite
+          17.012.00|XXVII|1|0402.1;0402.2;0402.9|Leite em pó, blocos ou grânulos, exceto creme de\
+           leite
           17.076.00|XXVII|1|1601.00.00|Enchidos (embutidos) e produtos semelhantes, de carne,\
            miudezas ou sangue; exceto salsicha, linguiça e mortadela
-          17.077.00|XXVII|2|1601.00.00|Salsicha e linguiça, exceto as descritas nos CEST 17.077.01
-          17.077.01|XXVII|2.1|1601.00.00|Salsicha em lata
-          17.078.00|XXVII|3|1601.00.00|Mortadela
-          17.079.00|XXVII|4|1602|Outras preparações e conservas de carne, miudezas ou de sangue,\
-           exceto as descritas nos CEST 17.079.01, 17.079.02, 17.079.03, 17.079.04, 17.079.05,\
-           17.079.06 e 17.079.08
-          17.079.01|XXVII|5|1602.31.00|Outras preparações e conservas de carne, de miudezas ou de\
-           sangue, de aves da posição 01.05: de peruas e de perus, exceto as descritas no CEST\
-           17.079.08
-          17.079.02|XXVII|6|1602.32.10|Outras preparações e conservas de carne, de miudezas ou de\
-           sangue, de aves da posição 01.05: de galos e de galinhas, com conteúdo de carne ou de\
-           miudezas superior ou igual a 57 %, em peso, não cozidas, exceto as descritas no CEST\
-           17.079.08
-          17.079.03|XXVII|7|1602.32.20|Outras preparações e conservas de carne, de miudezas ou de\
-           sangue, de aves da posição 01.05: de galos e de galinhas, com conteúdo de carne ou de\
-           miudezas superior ou igual a 57 %, em peso, cozidas, exceto as descritas no CEST\
-           17.079.08
-          17.079.04|XXVII|8|1602.41.00|Outras preparações e conservas de carne, de miudezas ou de\
-           sangue, da espécie suína: pernas e respectivos pedaços
-          17.079.05|XXVII|9|1602.49.00|Outras preparações e conservas de carne, de miudezas ou de\
-           sangue, da espécie suína: outras, incluindo as misturas
-          17.079.06|XXVII|10|1602.50.00|Outras preparações e conservas de carne, de miudezas ou de\
-           sangue, da espécie bovina
-          17.079.07|XXVII|10.1|1602.49.00|Apresuntado
-          17.079.08|XXVII|10.2|1602.31|Carnes de aves inteiras e com peso unitário superior a 3 kg,\
-           temperadas
-          17.079.08|XXVII|10.2|1602.32|Carnes de aves inteiras e com peso unitário superior a 3 kg,\
-           temperadas
-          17.080.00|XXVII|11|1604|Preparações e conservas de peixes; caviar e seus sucedâneos\
-           preparados a partir de ovas de peixe; exceto os descritos nos CEST 17.080.01 e 17.081.00
-          17.080.01|XXVII|12|1604.20.10|Outras preparações e conservas de atuns
-          17.081.00|XXVII|13|1604|Sardinha em conserva
-          17.082.00|XXVII|14|1605|Crustáceos, moluscos e outros invertebrados aquáticos, preparados\
-           ou em conservas
-          17.083.00|XXVII|15|0210.20.00|Carne de gado bovino, ovino e bufalino e produtos\
-           comestíveis resultantes da matança desse gado submetidos à salga, secagem ou\
-           desidratação, exceto os descritos no CEST 17.083.01
-          17.083.00|XXVII|15|0210.99.00|Carne de gado bovino, ovino e bufalino e produtos\
-           comestíveis resultantes da matança desse gado submetidos à salga, secagem ou\
-           desidratação, exceto os descritos no CEST 17.083.01
-          17.083.00|XXVII|15|1502|Carne de gado bovino, ovino e bufalino e produtos comestíveis\
-           resultantes da matança desse gado submetidos à salga, secagem ou desidratação, exceto os\
-           descritos no CEST 17.083.01
-          17.083.01|XXVII|15.1|0210.20.00|Charque e jerkedbeef
-          17.084.00|XXVII|16|0201|Carne de gado bovino, ovino e bufalino e demais produtos\
-           comestíveis resultantes da matança desse gado frescos, refrigerados ou congelados
-          17.084.00|XXVII|16|0202|Carne de gado bovino, ovino e bufalino e demais produtos\
-           comestíveis resultantes da matança desse gado frescos, refrigerados ou congelados
-          17.084.00|XXVII|16|0204|Carne de gado bovino, ovino e bufalino e demais produtos\
-           comestíveis resultantes da matança desse gado frescos, refrigerados ou congelados
-          17.084.00|XXVII|16|0206|Carne de gado bovino, ovino e bufalino e demais produtos\
-           comestíveis resultantes da matança desse gado frescos, refrigerados ou congelados
-          17.085.00|XXVII|17|0204|Carnes de animais das espécies caprina, frescas, refrigeradas ou\
-           congeladas
-          17.086.00|XXVII|18|0210.99.00|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados ou salmourados resultantes do abate de caprinos
-          17.086.00|XXVII|18|1502.10.19|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados ou salmourados resultantes do abate de caprinos
-          17.086.00|XXVII|18|1502.90.00|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados ou salmourados resultantes do abate de caprinos
-          """,
-          """
-          17.087.00|XXVII|19|0207|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados, em salmoura, simplesmente temperados, secos ou defumados,\
-           resultantes do abate de aves, exceto os descritos no CEST 17.087.02
-          17.087.00|XXVII|19|0209|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados, em salmoura, simplesmente temperados, secos ou defumados,\
-           resultantes do abate de aves, exceto os descritos no CEST 17.087.02
-          17.087.00|XXVII|19|0210.99.00|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados, em salmoura, simplesmente temperados, secos ou defumados,\
-           resultantes do abate de aves, exceto os descritos no CEST 17.087.02
-          17.087.00|XXVII|19|1501|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados, em salmoura, simplesmente temperados, secos ou defumados,\
-           resultantes do abate de aves, exceto os descritos no CEST 17.087.02
-          17.087.01|XXVII|20|0203|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados, em salmoura, simplesmente temperados, secos ou defumados,\
-           resultantes do abate de suínos
-          17.087.01|XXVII|20|0206|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados, em salmoura, simplesmente temperados, secos ou defumados,\
-           resultantes do abate de suínos
-          17.087.01|XXVII|20|0209|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados, em salmoura, simplesmente temperados, secos ou defumados,\
-           resultantes do abate de suínos
-          17.087.01|XXVII|20|0210.1|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados, em salmoura, simplesmente temperados, secos ou defumados,\
-           resultantes do abate de suínos
-          17.087.01|XXVII|20|0210.99.00|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados, em salmoura, simplesmente temperados, secos ou defumados,\
-           resultantes do abate de suínos
-          17.087.01|XXVII|20|1501|Carnes e demais produtos comestíveis frescos, resfriados,\
-           congelados, salgados, em salmoura, simplesmente temperados, secos ou defumados,\
-           resultantes do abate de suínos
-          17.087.02|XXVII|21|0207.1|Carnes de aves inteiras e com peso unitário superior a 3 kg
-          17.087.02|XXVII|21|0207.2|Carnes de aves inteiras e com peso unitário superior a 3 kg
           17.013.00|XXVII|1|1901.10.20|Farinha láctea
-          17.015.00|XXVII|2|1901.10.90|Preparações para alimentação infantil à base de farinhas,\
-           grumos, sêmolas ou amidos e outros
-          17.015.00|XXVII|2|1901.10.30|Preparações para alimentação infantil à base de farinhas,\
-           grumos, sêmolas ou amidos e outros
-          17.030.00|XXVII|3|1904.10.00|Produtos à base de cereais, obtidos por expansão ou\
-           torrefação
-          17.030.00|XXVII|3|1904.90.00|Produtos à base de cereais, obtidos por expansão ou\
-           torrefação
-          17.031.00|XXVII|4|1905.90.90|Salgadinhos diversos, exceto os classificados no CEST\
-           17.031.01 e 17.031.02
-          17.031.01|XXVII|4.1|1905.90.90|Salgadinhos diversos, derivados de farinha de trigo
-          17.031.02|XXVII|4.2|1905.90.90|Biscoitos de polvilho
-          17.042.00|XXVII|5|1704.90.90|Barra de cereais
-          17.042.00|XXVII|5|1904.20.00|Barra de cereais
-          17.042.00|XXVII|5|1904.90.00|Barra de cereais
-          17.043.00|XXVII|6|1806.31.20|Barra de cereais contendo cacau
-          17.043.00|XXVII|6|1806.32.20|Barra de cereais contendo cacau
-          17.043.00|XXVII|6|1806.90.00|Barra de cereais contendo cacau
-          17.048.01|XXVII|7|1902.40.00|Cuscuz
           17.001.00|XXVII|1|1704.90.10|Chocolate branco, em embalagens de conteúdo inferior ou\
            igual a 1 kg, exceto os classificados no CEST 17.005.00
+          17.046.00|XXVII|1|1901.20;1901.90.90|Misturas e preparações para bolos, em embalagem\
+           inferior 5 kg
+          17.034.00|XXVII|1|2103.20.10|Catchup em embalagens imediatas de conteúdo inferior ou\
+           igual a 650 g, exceto as embalagens contendo envelopes individualizados (sachês) de\
+           conteúdo inferior ou igual a 10 g
+          17.010.00|XXVII|1|2009|Sucos de frutas ou de produtos hortícolas; mistura de sucos
+          10.025.00|XXVII|1|6901.00.00|Tijolos, placas (lajes), ladrilhos e outras peças cerâmicas\
+           de farinhas siliciosas fósseis ("kieselghur", tripolita, diatomita, por exemplo) ou de\
+           terras siliciosas semelhantes
+          11.004.00|XXVII|1|3402.50.00|Detergentes em pó, flocos, palhetas, grânulos ou outras\
+           formas semelhantes, inclusive adicionados de propriedades desinfetantes ou sanitizantes
+          17.047.01|XXVII|1.1|1902.30.00|Massas alimentícias tipo instantânea, derivadas de farinha\
+           de trigo.
           17.001.01|XXVII|1.1|1704.90.10|Chocolate branco, em embalagens de conteúdo superior a 1\
            kg e inferior ou igual a 2 kg, exceto os classificados no CEST 17.005.00
           17.001.02|XXVII|1.2|1704.90.90|Coberturas de chocolate branco e outros produtos de\
@@ -2734,8 +2005,27 @@ final class CestCestData {
           17.001.03|XXVII|1.3|1704.90.90|Coberturas de chocolate branco e outros produtos de\
            confeitaria com manteiga de cacau, em embalagens de conteúdo superior a 1 kg e inferior\
            ou igual a 2 kg, exceto os classificados no CEST 17.008.00
+          17.048.00|XXVII|2|1902|Massas alimentícias, cozidas ou recheadas (de carne ou de outras\
+           substâncias) ou preparadas de outro modo, exceto as descritas nos CEST 17.047.00,\
+           17.048.01, e 17.048.02
+          17.014.00|XXVII|2|1901.10.10|Leite modificado para alimentação de crianças
+          17.077.00|XXVII|2|1601.00.00|Salsicha e linguiça, exceto as descritas nos CEST 17.077.01
+          17.015.00|XXVII|2|1901.10.90;1901.10.30|Preparações para alimentação infantil à base de\
+           farinhas, grumos, sêmolas ou amidos e outros
           17.002.00|XXVII|2|1806.31.10|Chocolates, em tabletes, barras ou paus, recheados, em\
            recipientes ou embalagens imediatas de conteúdo inferior ou igual a 1 kg
+          17.046.01|XXVII|2|1901.20;1901.90.90|Misturas e preparações para bolos, em embalagem\
+           igual a 5 kg
+          17.035.00|XXVII|2|2103.90.21;2103.90.91|Condimentos e temperos compostos, incluindo molho\
+           de pimenta e outros molhos, em embalagens imediatas de conteúdo inferior ou igual a 1\
+           kg, exceto as embalagens contendo envelopes individualizados (sachês) de conteúdo\
+           inferior ou igual a 3 g
+          17.011.00|XXVII|2|2009.89.2|Água de coco
+          10.026.00|XXVII|2|6902|Tijolos, placas (lajes), ladrilhos e peças cerâmicas semelhantes,\
+           para uso na construção, refratários, que não sejam de farinhas siliciosas fósseis nem de\
+           terras siliciosas semelhantes
+          11.005.00|XXVII|2|3402.50.00|Detergentes líquidos, exceto para lavar roupa
+          17.077.01|XXVII|2.1|1601.00.00|Salsicha em lata
           17.002.01|XXVII|2.1|1806.31.10|Chocolates, em tabletes, barras ou paus, recheados, em\
            recipientes ou embalagens de conteúdo superior a 1 kg e inferior ou igual a 2 kg
           17.002.02|XXVII|2.2|1806.31.20|Outras preparações alimentícias que contenham cacau, em\
@@ -2744,277 +2034,388 @@ final class CestCestData {
           17.002.03|XXVII|2.3|1806.31.20|Outras preparações alimentícias que contenham cacau, em\
            tabletes, barras ou paus, recheados, em recipientes ou embalagens de conteúdo superior a\
            1 kg e inferior ou igual a 2 kg
+          17.048.02|XXVII|3|1902.20.00|Massas alimentícias recheadas (mesmo cozidas ou preparadas\
+           de outro modo)
+          17.016.00|XXVII|3|0401.10.10;0401.20.10|Leite “longa vida” (UHT - “Ultra High\
+           Temperature”), em recipiente de conteúdo inferior ou igual a 2 litros
+          17.078.00|XXVII|3|1601.00.00|Mortadela
+          17.030.00|XXVII|3|1904.10.00;1904.90.00|Produtos à base de cereais, obtidos por expansão\
+           ou torrefação
           17.003.00|XXVII|3|1806.32.10|Chocolates, em tabletes, barras ou paus, não recheados, em\
            recipientes ou embalagens imediatas de conteúdo inferior ou igual a 2 kg
+          17.046.02|XXVII|3|1901.20;1901.90.90|Misturas e preparações para bolos, em embalagem\
+           superior a 5 kg e inferior ou igual a 25 Kg
+          17.036.00|XXVII|3|2103.10.10|Molhos de soja preparados em embalagens imediatas de\
+           conteúdo inferior ou igual a 650 g, exceto as embalagens contendo envelopes\
+           individualizados (sachês) de conteúdo inferior ou igual a 10 g
+          17.026.00|XXVII|3|1517.10.00|Margarina e creme vegetal em recipiente de conteúdo inferior\
+           ou igual a 500 g, exceto as embalagens individuais de conteúdo inferior ou igual a 10 g
+          10.027.00|XXVII|3|6904|Tijolos para construção, tijoleiras, tapa-vigas e produtos\
+           semelhantes, de cerâmica
+          11.006.00|XXVII|3|3402.50.00|Detergente líquido para lavar roupa, inclusive adicionados\
+           de propriedades desinfetantes ou sanitizantes
+          03.003.00|XXVII|3.0|2201.10.00;2201.90.00|Água mineral, gasosa ou não, ou potável,\
+           naturais, em embalagem de vidro descartável
           17.003.01|XXVII|3.1|1806.32.20|Outras preparações alimentícias que contenham cacau, em\
            tabletes, barras ou paus, não recheados, em recipientes ou embalagens imediatas de\
            conteúdo inferior ou igual a 2 kg
+          17.049.00|XXVII|4|1902.1|Massas alimentícias do tipo comum, não cozidas, nem recheadas,\
+           nem preparadas de outro modo, não derivadas do trigo
+          17.016.01|XXVII|4|0401.10.10;0401.20.10|Leite “longa vida” (UHT - “Ultra High\
+           Temperature”), em recipiente de conteúdo superior a 2 litros e inferior ou igual a 5\
+           litros
+          17.079.00|XXVII|4|1602|Outras preparações e conservas de carne, miudezas ou de sangue,\
+           exceto as descritas nos CEST 17.079.01, 17.079.02, 17.079.03, 17.079.04, 17.079.05,\
+           17.079.06 e 17.079.08
+          17.031.00|XXVII|4|1905.90.90|Salgadinhos diversos, exceto os classificados no CEST\
+           17.031.01 e 17.031.02
           17.004.00|XXVII|4|1806.90.00|Chocolates e outras preparações alimentícias contendo cacau,\
            em embalagens de conteúdo inferior ou igual a 1 kg, exceto os classificados nos CEST\
            17.005.01, 17.006.00, 17.006.02, 17.007.00 e 17.109.00
+          17.046.03|XXVII|4|1901.20;1901.90.90|Misturas e preparações para bolos, em embalagem\
+           superior a 25 kg e inferior ou igual a 50 Kg
+          17.038.00|XXVII|4|2103.30.21|Mostarda preparada em embalagens imediatas de conteúdo\
+           inferior ou igual a 650 g, exceto as embalagens contendo envelopes individualizados\
+           (sachês) de conteúdo inferior ou igual a 10 g
+          17.027.00|XXVII|4|1517.10.00|Margarina e creme vegetal, em recipiente de conteúdo\
+           superior a 500 g e inferior ou igual a 1 kg, exceto as embalagens individuais de\
+           conteúdo inferior ou igual a 10 g
+          10.028.00|XXVII|4|6905|Telhas, elementos de chaminés, condutores de fumaça, ornamentos\
+           arquitetônicos, de cerâmica, e outros produtos cerâmicos para uso na construção
+          17.031.01|XXVII|4.1|1905.90.90|Salgadinhos diversos, derivados de farinha de trigo
           17.004.01|XXVII|4.1|1806.90.00|Chocolates e outras preparações alimentícias contendo\
            cacau, em embalagens de conteúdo superior a 1 kg e inferior ou igual a 2 kg, exceto os\
            classificados nos CEST 17.005.01, 17.006.00, 17.006.02 e 17.007.00
+          17.031.02|XXVII|4.2|1905.90.90|Biscoitos de polvilho
+          17.049.01|XXVII|5|1902.1|Massas alimentícias do tipo sêmola, não cozidas, nem recheadas,\
+           nem preparadas de outro modo, não derivadas do trigo
+          17.017.00|XXVII|5|0401.40.10;0401.50.10|Leite em recipiente de conteúdo inferior ou igual\
+           a 1 litro
+          17.079.01|XXVII|5|1602.31.00|Outras preparações e conservas de carne, de miudezas ou de\
+           sangue, de aves da posição 01.05: de peruas e de perus, exceto as descritas no CEST\
+           17.079.08
+          17.042.00|XXVII|5|1704.90.90;1904.20.00;1904.90.00|Barra de cereais
           17.005.00|XXVII|5|1704.90.10|Ovos de páscoa de chocolate branco
+          17.046.04|XXVII|5|1901.20;1901.90.90|Misturas e preparações para bolos, em embalagem\
+           superior a 50 Kg
+          17.039.00|XXVII|5|2103.90.11|Maionese em embalagens imediatas de conteúdo inferior ou\
+           igual a 650 g, exceto as embalagens contendo envelopes individualizados (sachês) de\
+           conteúdo inferior ou igual a 10 g
+          17.027.01|XXVII|5|1517.10.00|Margarina e creme vegetal, em recipiente de conteúdo\
+           superior a 1 kg
+          10.029.00|XXVII|5|6906.00.00|Tubos, calhas ou algerozes e acessórios para canalizações,\
+           de cerâmica
+          03.005.00|XXVII|5.0|2201.10.00;2201.90.00|Água mineral, gasosa ou não, ou potável,\
+           naturais, em copo plástico descartável
+          17.049.02|XXVII|6|1902.11.00|Massas alimentícias do tipo grano duro, não cozidas, nem\
+           recheadas, nem preparadas de outro modo, que contenham ovos
+          17.017.01|XXVII|6|0401.40.10;0401.50.10|Leite em recipiente de conteúdo superior a 1\
+           litro e inferior ou igual a 5 litros
+          17.079.02|XXVII|6|1602.32.10|Outras preparações e conservas de carne, de miudezas ou de\
+           sangue, de aves da posição 01.05: de galos e de galinhas, com conteúdo de carne ou de\
+           miudezas superior ou igual a 57 %, em peso, não cozidas, exceto as descritas no CEST\
+           17.079.08
+          17.043.00|XXVII|6|1806.31.20;1806.32.20;1806.90.00|Barra de cereais contendo cacau
           17.005.01|XXVII|6|1806.90.00|Ovos de páscoa de chocolate
+          17.046.05|XXVII|6|1901.20;1901.90.90|Misturas e preparações para pães com menos de 80% de\
+           farinha de trigo na sua composição final, em embalagem inferior a 5 kg
+          17.041.00|XXVII|6|2103.20.10|Molhos de tomate em embalagens imediatas de conteúdo\
+           inferior ou igual a 1 kg
+          17.027.02|XXVII|6|1517.90|Outras margarinas e cremes vegetais em recipiente de conteúdo\
+           inferior a 1 kg, exceto as embalagens individuais de conteúdo inferior ou igual a 10 g
+          10.030.00|XXVII|6|6907|Ladrilhos e placas de cerâmica, exclusivamente para pavimentação\
+           ou revestimento
+          03.006.00|XXVII|6.0|2201|Outras águas minerais, gasosa ou não, ou potável, naturais;\
+           exceto as classificadas no CEST 03.003.00, 03.003.01, 03.005.00, 03.005.01 a 03.005.05,\
+           03.024.00 e 03.025.00
+          17.049.03|XXVII|7|1902.19.00|Outras massas alimentícias do tipo comum, não cozidas, nem\
+           recheadas, nem preparadas de outro modo, que não contenham ovos, derivadas de farinha de\
+           trigo
+          17.018.00|XXVII|7|0401.10.90;0401.20.90|Leite do tipo pasteurizado em recipiente de\
+           conteúdo inferior ou igual a 1 litro
+          17.079.03|XXVII|7|1602.32.20|Outras preparações e conservas de carne, de miudezas ou de\
+           sangue, de aves da posição 01.05: de galos e de galinhas, com conteúdo de carne ou de\
+           miudezas superior ou igual a 57 %, em peso, cozidas, exceto as descritas no CEST\
+           17.079.08
+          17.048.01|XXVII|7|1902.40.00|Cuscuz
           17.006.00|XXVII|7|1806.90.00|Achocolatados em pó, em embalagens de conteúdo inferior ou\
            igual a 1 kg, exceto os classificados no CEST 17.006.02
+          17.046.06|XXVII|7|1901.20;1901.90.90|Misturas e preparações para pães com menos de 80% de\
+           farinha de trigo na sua composição final, em embalagem igual a 5 kg
+          17.032.00|XXVII|7|2005.20.00;2005.9|Batata frita, inhame e mandioca fritos
+          10.030.01|XXVII|7|6907|Cubos, pastilhas e artigos semelhantes de cerâmica, mesmo com\
+           suporte, exceto os descritos CEST 10.030.00
+          03.007.00|XXVII|7.0|2202.10.00|Água aromatizada artificialmente, exceto os refrescos e\
+           refrigerantes
+          17.049.04|XXVII|8|1902.19.00|Outras massas alimentícias do tipo sêmola, não cozidas, nem\
+           recheadas, nem preparadas de outro modo, que não contenham ovos, derivadas do trigo
+          17.018.01|XXVII|8|0401.10.90;0401.20.90|Leite do tipo pasteurizado em recipiente de\
+           conteúdo superior a 1 litro e inferior ou igual a 5 litros
+          17.079.04|XXVII|8|1602.41.00|Outras preparações e conservas de carne, de miudezas ou de\
+           sangue, da espécie suína: pernas e respectivos pedaços
           17.006.01|XXVII|8|1806.10.00|Cacau em pó, com adição de açúcar ou de outros edulcorantes,\
            em embalagens de conteúdo inferior ou igual a 1 kg
+          17.046.07|XXVII|8|1901.20;1901.90.90|Misturas e preparações para pães com menos de 80% de\
+           farinha de trigo na sua composição final, em embalagem superior a 5 kg e inferior ou\
+           igual a 25 Kg
+          17.033.00|XXVII|8|2008.1|Amendoim e castanhas tipo aperitivo, em embalagem de conteúdo\
+           inferior ou igual a 1 kg
+          10.031.00|XXVII|8|6910|Pias, lavatórios, colunas para lavatórios, banheiras, bidês,\
+           sanitários, caixas de descarga, mictórios e aparelhos fixos semelhantes para usos\
+           sanitários, de cerâmica
+          03.008.00|XXVII|8.0|2202.99.00|Outras águas minerais, gasosa ou não, ou potável,\
+           naturais, inclusive gaseificadas ou aromatizadas artificialmente, exceto os refrescos e\
+           refrigerantes
+          17.049.05|XXVII|9|1902.19.00|Outras massas alimentícias do tipo grano duro, não cozidas,\
+           nem recheadas, nem preparadas de outro modo, que não contenham ovos
+          17.019.00|XXVII|9|0401.40.2;0402.21.30;0402.29.30;0402.9|Creme de leite, em recipiente de\
+           conteúdo inferior ou igual a 1 kg
+          17.079.05|XXVII|9|1602.49.00|Outras preparações e conservas de carne, de miudezas ou de\
+           sangue, da espécie suína: outras, incluindo as misturas
           17.006.02|XXVII|9|1806.90.00|Achocolatados em pó, em cápsulas
+          17.046.08|XXVII|9|1901.20;1901.90.90|Misturas e preparações para pães com menos de 80% de\
+           farinha de trigo na sua composição final, em embalagem superior a 25 kg e inferior ou\
+           igual a 50 Kg
+          17.033.01|XXVII|9|2008.1|Amendoim e castanhas tipo aperitivo, em embalagem de conteúdo\
+           superior a 1 kg
+          03.010.00|XXVII|9.0|2202|Refrigerante em garrafa com capacidade igual ou superior a 600ml
+          17.049.06|XXVII|10|1902.11.00|Massas alimentícias do tipo comum, não cozidas, nem\
+           recheadas, nem preparadas de outro modo, que contenham ovos, derivadas de farinha de\
+           trigo
+          17.019.01|XXVII|10|0401.40.2;0402.21.30;0402.29.30;0402.9|Creme de leite, em recipiente\
+           de conteúdo superior a 1 kg
+          17.079.06|XXVII|10|1602.50.00|Outras preparações e conservas de carne, de miudezas ou de\
+           sangue, da espécie bovina
           17.007.00|XXVII|10|1806.90.00|Caixas de bombons contendo cacau, em embalagens de conteúdo\
            inferior ou igual a 1 kg
+          17.046.09|XXVII|10|1901.20;1901.90.90|Misturas e preparações para pães com menos de 80%\
+           de farinha de trigo na sua composição final, em embalagem superior a 50 Kg
+          17.037.00|XXVII|10|2103.30.10|Farinha de mostarda em embalagens de conteúdo inferior ou\
+           igual a 1 kg
+          03.010.00|XXVII|10.0|2202.10.00;2202.99.00|Refrigerante em vidro descartável
+          17.079.07|XXVII|10.1|1602.49.00|Apresuntado
+          17.079.08|XXVII|10.2|1602.31;1602.32|Carnes de aves inteiras e com peso unitário superior\
+           a 3 kg, temperadas
+          17.049.07|XXVII|11|1902.11.00|Massas alimentícias do tipo sêmola, não cozidas, nem\
+           recheadas, nem preparadas de outro modo, que contenham ovos, derivadas do trigo
+          17.019.02|XXVII|11|0401.10;0401.20;0401.50;0402.10;0402.29.20|Outros cremes de leite, em\
+           recipiente de conteúdo inferior ou igual a 1kg
+          17.080.00|XXVII|11|1604|Preparações e conservas de peixes; caviar e seus sucedâneos\
+           preparados a partir de ovas de peixe; exceto os descritos nos CEST 17.080.01 e 17.081.00
           17.008.00|XXVII|11|1704.90.90|Bombons, inclusive à base de chocolate branco sem cacau
+          17.046.10|XXVII|11|1901.20;1901.90.90|Misturas e preparações para pães com, no mínimo,\
+           80% de farinha de trigo na sua composição final, em embalagem inferior a 5 kg
+          17.040.00|XXVII|11|2002|Tomates preparados ou conservados, exceto em vinagre ou em ácido\
+           acético, em embalagens de conteúdo inferior ou igual a 1 kg
+          03.011.00|XXVII|11.0|2202.10.00;2202.99.00|Demais refrigerantes, exceto os classificados\
+           no CEST 03.010.00, 03.010.01, 03.010.02 e 03.011.01
+          17.019.03|XXVII|11.1|0401.10;0401.20;0401.50;0402.10;0402.29.20|Outros cremes de leite,\
+           em recipiente de conteúdo superior a 1kg
+          17.020.00|XXVII|12|0402.9|Leite condensado, em recipiente de conteúdo inferior ou igual a\
+           1 kg
+          17.080.01|XXVII|12|1604.20.10|Outras preparações e conservas de atuns
           17.009.00|XXVII|12|1806.90.00|Bombons, balas, caramelos, confeitos, pastilhas e outros\
            produtos de confeitaria, contendo cacau
+          17.046.11|XXVII|12|1901.20;1901.90.90|Misturas e preparações para pães com, no mínimo,\
+           80% de farinha de trigo na sua composição final, em embalagem igual a 5 kg
+          17.088.00|XXVII|12|0710|Produtos hortícolas, cozidos em água ou vapor, congelados, em\
+           embalagens de conteúdo inferior ou igual a 1 kg
+          03.013.00|XXVII|12.0|2106.90;2202.99.00|Bebidas energéticas em lata
+          17.020.01|XXVII|13|0402.9|Leite condensado, em recipiente de conteúdo superior a 1 kg
+          17.081.00|XXVII|13|1604|Sardinha em conserva
           17.117.00|XXVII|13|1806.20.00|Outras preparações em blocos ou em barras, com peso\
            superior a 2kg, ou no estado líquido, em pasta, em pó, grânulos ou formas semelhantes,\
            em recipientes ou embalagens imediatas de conteúdo superior a 2kg
-          17.046.00|XXVII|1|1901.20|Misturas e preparações para bolos, em embalagem inferior 5 kg
-          17.046.00|XXVII|1|1901.90.90|Misturas e preparações para bolos, em embalagem inferior 5\
+          17.046.12|XXVII|13|1901.20;1901.90.90|Misturas e preparações para pães com, no mínimo,\
+           80% de farinha de trigo na sua composição final, em embalagem superior a 5 kg e inferior\
+           ou igual a 25 Kg
+          17.088.01|XXVII|13|0710|Produtos hortícolas, cozidos em água ou vapor, congelados, em\
+           embalagens de conteúdo superior a 1 kg
+          17.021.00|XXVII|14|0403|Iogurte e leite fermentado em recipiente de conteúdo inferior ou\
+           igual a 2 litros, exceto o item classificado no CEST 17.022.00
+          17.082.00|XXVII|14|1605|Crustáceos, moluscos e outros invertebrados aquáticos, preparados\
+           ou em conservas
+          17.046.13|XXVII|14|1901.20;1901.90.90|Misturas e preparações para pães com, no mínimo,\
+           80% de farinha de trigo na sua composição final, em embalagem superior a 25 kg e\
+           inferior ou igual a 50 Kg
+          17.089.00|XXVII|14|0811|Frutas, não cozidas ou cozidas em água ou vapor, congeladas,\
+           mesmo adicionadas de açúcar ou de outros edulcorantes, em embalagens de conteúdo\
+           inferior ou igual a 1 kg
+          17.021.01|XXVII|15|0403|Iogurte e leite fermentado em recipiente de conteúdo superior a 2\
+           litros, exceto o item classificado no CEST 17.022.00
+          17.083.00|XXVII|15|0210.20.00;0210.99.00;1502|Carne de gado bovino, ovino e bufalino e\
+           produtos comestíveis resultantes da matança desse gado submetidos à salga, secagem ou\
+           desidratação, exceto os descritos no CEST 17.083.01
+          17.046.14|XXVII|15|1901.20;1901.90.90|Misturas e preparações para pães com, no mínimo,\
+           80% de farinha de trigo na sua composição final, em embalagem superior a 50 Kg
+          17.089.01|XXVII|15|0811|Frutas, não cozidas ou cozidas em água ou vapor, congeladas,\
+           mesmo adicionadas de açúcar ou de outros edulcorantes, em embalagens de conteúdo\
+           superior a 1 kg
+          17.083.01|XXVII|15.1|0210.20.00|Charque e jerkedbeef
+          17.022.00|XXVII|16|0403.90.00|Coalhada
+          17.084.00|XXVII|16|0201;0202;0204;0206|Carne de gado bovino, ovino e bufalino e demais\
+           produtos comestíveis resultantes da matança desse gado frescos, refrigerados ou\
+           congelados
+          17.090.00|XXVII|16|2001|Produtos hortícolas, frutas e outras partes comestíveis de\
+           plantas, preparados ou conservados em vinagre ou em ácido acético, em embalagens de\
+           conteúdo inferior ou igual a 1 kg
+          03.015.00|XXVII|16.0|2106.90;2202.99.00|Bebidas hidroeletrolíticas
+          17.023.00|XXVII|17|0406|Requeijão e similares, em recipiente de conteúdo inferior ou\
+           igual a 1 kg, exceto as embalagens individuais de conteúdo inferior ou igual a 10 g
+          17.085.00|XXVII|17|0204|Carnes de animais das espécies caprina, frescas, refrigeradas ou\
+           congeladas
+          17.090.01|XXVII|17|2001|Produtos hortícolas, frutas e outras partes comestíveis de\
+           plantas, preparados ou conservados em vinagre ou em ácido acético, em embalagens de\
+           conteúdo superior a 1 kg
+          03.022.00|XXVII|18|2202.91.00|Cerveja sem álcool em garrafa de vidro retornável
+          17.023.01|XXVII|18|0406|Requeijão e similares, em recipiente de conteúdo superior a 1 kg
+          17.086.00|XXVII|18|0210.99.00;1502.10.19;1502.90.00|Carnes e demais produtos comestíveis\
+           frescos, resfriados, congelados, salgados ou salmourados resultantes do abate de\
+           caprinos
+          17.091.00|XXVII|18|2004|Outros produtos hortícolas preparados ou conservados, exceto em\
+           vinagre ou em ácido acético, congelados, com exceção dos produtos da posição 20.06, em\
+           embalagens de conteúdo inferior ou igual a 1 kg
+          17.110.00|XXVII|19|2202.10.00|Refrescos e outras bebidas prontas para beber à base de chá\
+           e mate
+          17.024.00|XXVII|19|0406|Queijos, exceto os dos CEST 17.024.01, 17.024.02, 17.024.03,\
+           17.024.04 e 17.024.05
+          17.087.00|XXVII|19|0207;0209;0210.99.00;1501|Carnes e demais produtos comestíveis\
+           frescos, resfriados, congelados, salgados, em salmoura, simplesmente temperados, secos\
+           ou defumados, resultantes do abate de aves, exceto os descritos no CEST 17.087.02
+          17.091.01|XXVII|19|2004|Outros produtos hortícolas preparados ou conservados, exceto em\
+           vinagre ou em ácido acético, congelados, com exceção dos produtos da posição 20.06, em\
+           embalagens de conteúdo superior a 1 kg
+          17.111.00|XXVII|20|2202.10.00|Refrescos e outras bebidas não alcoólicas, exceto os\
+           refrigerantes e as demais bebidas nos CEST 03.007.00 e 17.110.00
+          17.024.01|XXVII|20|0406.10.10|Queijo muçarela
+          17.087.01|XXVII|20|0203;0206;0209;0210.1;0210.99.00;1501|Carnes e demais produtos\
+           comestíveis frescos, resfriados, congelados, salgados, em salmoura, simplesmente\
+           temperados, secos ou defumados, resultantes do abate de suínos
+          17.092.00|XXVII|20|2005|Outros produtos hortícolas preparados ou conservados, exceto em\
+           vinagre ou em ácido acético, não congelados, com exceção dos produtos da posição 20.06,\
+           excluídos batata, inhame e mandioca fritos, em embalagens de conteúdo inferior ou igual\
+           a 1 kg
+          17.024.02|XXVII|21|0406.10.90|Queijo minas frescal
+          17.087.02|XXVII|21|0207.1;0207.2|Carnes de aves inteiras e com peso unitário superior a 3\
            kg
-          17.046.01|XXVII|2|1901.20|Misturas e preparações para bolos, em embalagem igual a 5 kg
-          17.046.01|XXVII|2|1901.90.90|Misturas e preparações para bolos, em embalagem igual a 5 kg
-          17.046.02|XXVII|3|1901.20|Misturas e preparações para bolos, em embalagem superior a 5 kg\
-           e inferior ou igual a 25 Kg
-          17.046.02|XXVII|3|1901.90.90|Misturas e preparações para bolos, em embalagem superior a 5\
-           kg e inferior ou igual a 25 Kg
-          17.046.03|XXVII|4|1901.20|Misturas e preparações para bolos, em embalagem superior a 25\
-           kg e inferior ou igual a 50 Kg
-          17.046.03|XXVII|4|1901.90.90|Misturas e preparações para bolos, em embalagem superior a\
-           25 kg e inferior ou igual a 50 Kg
-          17.046.04|XXVII|5|1901.20|Misturas e preparações para bolos, em embalagem superior a 50\
-           Kg
-          17.046.04|XXVII|5|1901.90.90|Misturas e preparações para bolos, em embalagem superior a\
-           50 Kg
-          17.046.05|XXVII|6|1901.20|Misturas e preparações para pães com menos de 80% de farinha de\
-           trigo na sua composição final, em embalagem inferior a 5 kg
-          17.046.05|XXVII|6|1901.90.90|Misturas e preparações para pães com menos de 80% de farinha\
-           de trigo na sua composição final, em embalagem inferior a 5 kg
-          17.046.06|XXVII|7|1901.20|Misturas e preparações para pães com menos de 80% de farinha de\
-           trigo na sua composição final, em embalagem igual a 5 kg
-          17.046.06|XXVII|7|1901.90.90|Misturas e preparações para pães com menos de 80% de farinha\
-           de trigo na sua composição final, em embalagem igual a 5 kg
-          17.046.07|XXVII|8|1901.20|Misturas e preparações para pães com menos de 80% de farinha de\
-           trigo na sua composição final, em embalagem superior a 5 kg e inferior ou igual a 25 Kg
-          17.046.07|XXVII|8|1901.90.90|Misturas e preparações para pães com menos de 80% de farinha\
-           de trigo na sua composição final, em embalagem superior a 5 kg e inferior ou igual a 25\
-           Kg
-          17.046.08|XXVII|9|1901.20|Misturas e preparações para pães com menos de 80% de farinha de\
-           trigo na sua composição final, em embalagem superior a 25 kg e inferior ou igual a 50 Kg
-          17.046.08|XXVII|9|1901.90.90|Misturas e preparações para pães com menos de 80% de farinha\
-           de trigo na sua composição final, em embalagem superior a 25 kg e inferior ou igual a 50\
-           Kg
-          17.046.09|XXVII|10|1901.20|Misturas e preparações para pães com menos de 80% de farinha\
-           de trigo na sua composição final, em embalagem superior a 50 Kg
-          17.046.09|XXVII|10|1901.90.90|Misturas e preparações para pães com menos de 80% de\
-           farinha de trigo na sua composição final, em embalagem superior a 50 Kg
-          17.046.10|XXVII|11|1901.20|Misturas e preparações para pães com, no mínimo, 80% de\
-           farinha de trigo na sua composição final, em embalagem inferior a 5 kg
-          17.046.10|XXVII|11|1901.90.90|Misturas e preparações para pães com, no mínimo, 80% de\
-           farinha de trigo na sua composição final, em embalagem inferior a 5 kg
-          17.046.11|XXVII|12|1901.20|Misturas e preparações para pães com, no mínimo, 80% de\
-           farinha de trigo na sua composição final, em embalagem igual a 5 kg
-          17.046.11|XXVII|12|1901.90.90|Misturas e preparações para pães com, no mínimo, 80% de\
-           farinha de trigo na sua composição final, em embalagem igual a 5 kg
-          17.046.12|XXVII|13|1901.20|Misturas e preparações para pães com, no mínimo, 80% de\
-           farinha de trigo na sua composição final, em embalagem superior a 5 kg e inferior ou\
-           igual a 25 Kg
-          17.046.12|XXVII|13|1901.90.90|Misturas e preparações para pães com, no mínimo, 80% de\
-           farinha de trigo na sua composição final, em embalagem superior a 5 kg e inferior ou\
-           igual a 25 Kg
-          17.046.13|XXVII|14|1901.20|Misturas e preparações para pães com, no mínimo, 80% de\
-           farinha de trigo na sua composição final, em embalagem superior a 25 kg e inferior ou\
-           igual a 50 Kg
-          17.046.13|XXVII|14|1901.90.90|Misturas e preparações para pães com, no mínimo, 80% de\
-           farinha de trigo na sua composição final, em embalagem superior a 25 kg e inferior ou\
-           igual a 50 Kg
-          17.046.14|XXVII|15|1901.20|Misturas e preparações para pães com, no mínimo, 80% de\
-           farinha de trigo na sua composição final, em embalagem superior a 50 Kg
-          17.046.14|XXVII|15|1901.90.90|Misturas e preparações para pães com, no mínimo, 80% de\
-           farinha de trigo na sua composição final, em embalagem superior a 50 Kg
+          17.092.01|XXVII|21|2005|Outros produtos hortícolas preparados ou conservados, exceto em\
+           vinagre ou em ácido acético, não congelados, com exceção dos produtos da posição 20.06,\
+           excluídos batata, inhame e mandioca fritos, em embalagens de conteúdo superior a 1 kg
+          17.112.00|XXVII|21.0|2202.99.00|Néctares de frutas e outras bebidas não alcoólicas\
+           prontas para beber, exceto bebidas hidroeletrolíticas e energéticos
+          17.113.00|XXVII|22|2101.20;2202.99.00|Bebidas prontas à base de mate ou chá
+          17.024.03|XXVII|22|0406.10.90|Queijo ricota
+          17.093.00|XXVII|22|2006.00.00|Produtos hortícolas, frutas, cascas de frutas e outras\
+           partes de plantas, conservados com açúcar (passados por calda, glaceados ou\
+           cristalizados), em embalagens de conteúdo inferior ou igual a 1 kg
+          17.114.00|XXVII|23|2202.99.00|Bebidas prontas à base de café
+          17.024.04|XXVII|23|0406.10.90|Queijo petitsuisse
+          17.093.01|XXVII|23|2006.00.00|Produtos hortícolas, frutas, cascas de frutas e outras\
+           partes de plantas, conservados com açúcar (passados por calda, glaceados ou\
+           cristalizados), em embalagens de conteúdo superior a 1 kg
+          17.024.05|XXVII|23.1|0406.10.90|Queijo cremoso (“cream cheese”)
+          17.025.00|XXVII|24|0405.10.00|Manteiga, em embalagem de conteúdo inferior ou igual a 1\
+           kg, exceto as embalagens individuais de conteúdo inferior ou igual a 10 g
+          17.094.00|XXVII|24|2007|Doces, geleias, “marmelades”, purês e pastas de frutas, obtidos\
+           por cozimento, com ou sem adição de açúcar ou de outros edulcorantes, em embalagens de\
+           conteúdo inferior ou igual a 1 kg, exceto as embalagens individuais de conteúdo igual ou\
+           inferior a 10 gramas
+          17.115.00|XXVII|25|2202.99.00|Bebidas alimentares prontas à base de soja, leite ou cacau,\
+           inclusive os produtos denominados bebidas lácteas
+          17.025.01|XXVII|25|0405.10.00|Manteiga, em embalagem de conteúdo superior a 1 kg
+          17.094.01|XXVII|25|2007|Doces, geleias, “marmelades”, purês e pastas de frutas, obtidos\
+           por cozimento, com ou sem adição de açúcar ou de outros edulcorantes, em embalagens de\
+           conteúdo superior a 1 kg
+          03.024.00|XXVII|26|2201.10.00|Água mineral em embalagens retornáveis com capacidade igual\
+           ou superior a 10 (dez) e inferior a 20 (vinte) litros
+          17.025.02|XXVII|26|0405.90.90|Manteiga de garrafa
+          17.095.00|XXVII|26|2008|Frutas e outras partes comestíveis de plantas, preparadas ou\
+           conservadas de outro modo, com ou sem adição de açúcar ou de outros edulcorantes ou de\
+           álcool, não especificadas nem compreendidas em outras posições, excluídos os amendoins e\
+           castanhas tipo aperitivo, da posição 2008.1, em embalagens de conteúdo inferior ou igual\
+           a 1 kg
+          03.025.00|XXVII|27|2201.10.00|Água mineral em embalagens retornáveis com capacidade igual\
+           ou superior a 20 (vinte) litros
+          17.029.00|XXVII|27|1901.90.20|Doces de leite
+          17.095.01|XXVII|27|2008|Frutas e outras partes comestíveis de plantas, preparadas ou\
+           conservadas de outro modo, com ou sem adição de açúcar ou de outros edulcorantes ou de\
+           álcool, não especificadas nem compreendidas em outras posições, excluídos os amendoins e\
+           castanhas tipo aperitivo, da posição 2008.1, em embalagens superior a 1 kg
+          03.003.01|XXVII|28|2201.10.00;2201.90.00|Água mineral, gasosa ou não, ou potável,\
+           naturais, adicionadas de sais, em embalagem de vidro descartável
           17.050.00|XXVII|28|1905.20|Pães industrializados, inclusive de especiarias, exceto\
            panetones e bolo de forma
+          17.097.00|XXVII|28|0902;1211.90.90;2106.90.90|Chá, mesmo aromatizado
+          03.005.01|XXVII|29|2201.10.00;2201.90.00|Água mineral, gasosa ou não, ou potável,\
+           naturais, adicionadas de sais, em copo plástico descartável
           17.051.00|XXVII|29|1905.20.90|Bolo de forma, inclusive de especiarias
+          17.106.00|XXVII|29|2008.19.00|Milho para pipoca (micro-ondas)
+          03.005.02|XXVII|30|2201.10.00;2201.90.00|Água mineral, gasosa ou não, ou potável,\
+           naturais, em jarra descartável
           17.052.00|XXVII|30|1905.20.10|Panetones
+          17.116.00|XXVII|30|008.13;00909|Sementes de anis (erva-doce), badiana (anis-estrelado),\
+           funcho, coentro, cominho ou alcaravia; bagas de zimbro; fruta seca, misturas de fruta\
+           seca ou de fruta de casa rija; quando acondicionadas em saquinhos, especialmente, para a\
+           preparação de infusões ou de tisanas (“chás”)
+          03.005.03|XXVII|31|2201.10.00;2201.90.00|Água mineral, gasosa ou não, ou potável,\
+           naturais, adicionadas de sais, em jarra descartável
           17.053.00|XXVII|31|1905.31.00|Biscoitos e bolachas derivados de farinha de trigo; (exceto\
            dos tipos "cream cracker", "água e sal", "maisena", "maria" e outros de consumo popular\
            que não sejam adicionados de cacau, nem recheados, cobertos ou amanteigados,\
            independentemente de sua denominação comercial)
+          03.005.04|XXVII|32|2201.10.00;2201.90.00|Água mineral, gasosa ou não, ou potável,\
+           naturais, em demais embalagens descartáveis
           17.053.01|XXVII|32|1905.31.00|Biscoitos e bolachas derivados de farinha de trigo dos\
            tipos "maisena" e "maria" e outros de consumo popular que não sejam adicionados de\
            cacau, nem recheados, cobertos ou amanteigados, independentemente de sua denominação\
            comercial, exceto o CEST 17.053.02
+          03.005.05|XXVII|33|2201.10.00;2201.90.00|Água mineral, gasosa ou não, ou potável,\
+           naturais, adicionadas de sais, em demais embalagens descartáveis
           17.053.02|XXVII|33|1905.31.00|Biscoitos e bolachas derivados de farinha de trigo dos\
            tipos "cream cracker" e "água e sal" de consumo popular
+          03.010.01|XXVII|34|2202.10.00;2202.99.00|Refrigerante em embalagem pet
           17.054.00|XXVII|34|1905.31.00|Biscoitos e bolachas não derivados de farinha de trigo;\
            (exceto dos tipos "cream cracker", "água e sal", "maisena" e "maria" e outros de consumo\
            popular que não sejam adicionados de cacau, nem recheados, cobertos ou amanteigados,\
            independentemente de sua denominação comercial)
+          03.010.02|XXVII|35|2202.10.00;2202.99.00|Refrigerante em lata
           17.054.01|XXVII|35|1905.31.00|Biscoitos e bolachas não derivados de farinha de trigo dos\
            tipos "maisena" e "maria" e outros de consumo popular que não sejam adicionados de\
            cacau, nem recheados, cobertos ou amanteigados, independentemente de sua denominação\
            comercial, exceto o CEST 17.054.02
           17.054.02|XXVII|36|1905.31.00|Biscoitos e bolachas não derivados de farinha de trigo dos\
            tipos "cream cracker" e "água e sal" de consumo popular
+          03.013.01|XXVII|37|2106.90;2202.99.00|Bebidas energéticas em embalagem PET
           17.056.00|XXVII|37|1905.90.20|Biscoitos e bolachas derivados de farinha de trigo dos\
            tipos "cream cracker" e "água e sal"
+          03.013.02|XXVII|38|2106.90;2202.99.00|Bebidas energéticas em vidro
           17.056.01|XXVII|38|1905.90.20|Biscoitos e bolachas não derivados de farinha de trigo dos\
            tipos "cream cracker" e "água e sal"
+          03.022.01|XXVII|39|2202.91.00|Cerveja sem álcool em garrafa de vidro descartável
           17.056.02|XXVII|39|1905.90.20|Outras bolachas, exceto casquinhas para sorvete e os\
            biscoitos e bolachas relacionados nos CEST 17.056.00 e 17.056.01
+          03.022.02|XXVII|40|2202.91.00|Cerveja sem álcool em garrafa de alumínio
           17.057.00|XXVII|40|1905.32.00|“Waffles” e “wafers” - sem cobertura
+          03.022.03|XXVII|41|2202.91.00|Cerveja sem álcool em lata
           17.058.00|XXVII|41|1905.32.00|“Waffles” e “wafers” - com cobertura
+          03.022.04|XXVII|42|2202.91.00|Cerveja sem álcool em barril
           17.059.00|XXVII|42|1905.40.00|Torradas, pão torrado e produtos semelhantes torrados
+          03.022.05|XXVII|43|2202.91.00|Cerveja sem álcool em embalagem PET
           17.060.00|XXVII|43|1905.90.10|Outros pães de forma
+          03.022.06|XXVII|44|2202.91.00|Cerveja sem álcool em outras embalagens
           17.062.00|XXVII|44|1905.90.90|Outros pães, exceto o classificado no CEST 17.062.03
           17.062.01|XXVII|45|1905.90.90|Outros bolos industrializados e produtos de panificação não\
            especificados anteriormente, incluindo as pizzas; exceto os classificados nos CEST\
            17.062.02 e 17.062.03
-          17.062.02|XXVII|46|1905.90.20|Casquinhas para sorvete
-          17.062.02|XXVII|46|1905.90.90|Casquinhas para sorvete
+          17.062.02|XXVII|46|1905.90.20;1905.90.90|Casquinhas para sorvete
           17.062.03|XXVII|47|1905.90.90|Pão francês até 200g
           17.063.00|XXVII|48|1905.10.00|Pão denominado knackebrot
           17.064.00|XXVII|49|1905.90|Demais pães industrializados
-          17.046.15|XXVII|50|1901.20|Misturas e pastas para a preparação de produtos de padaria,\
-           pastelaria e da indústria de bolachas e biscoitos, da posição 19.05, exceto os previstos\
-           nos CEST 17.046.00 a 17.046.14 e 17.046.16.
-          17.046.15|XXVII|50|1901.90.90|Misturas e pastas para a preparação de produtos de padaria,\
-           pastelaria e da indústria de bolachas e biscoitos, da posição 19.05, exceto os previstos\
-           nos CEST 17.046.00 a 17.046.14 e 17.046.16.
-          17.046.16|XXVII|51|1901.20|Misturas e preparações com, no mínimo, 80% de farinha de trigo\
-           na sua composição final, exceto as descritas nos CEST 17.046.10 a 17.046.15.
-          17.046.16|XXVII|51|1901.90.90|Misturas e preparações com, no mínimo, 80% de farinha de\
-           trigo na sua composição final, exceto as descritas nos CEST 17.046.10 a 17.046.15.
-          17.034.00|XXVII|1|2103.20.10|Catchup em embalagens imediatas de conteúdo inferior ou\
-           igual a 650 g, exceto as embalagens contendo envelopes individualizados (sachês) de\
-           conteúdo inferior ou igual a 10 g
-          17.035.00|XXVII|2|2103.90.21|Condimentos e temperos compostos, incluindo molho de pimenta\
-           e outros molhos, em embalagens imediatas de conteúdo inferior ou igual a 1 kg, exceto as\
-           embalagens contendo envelopes individualizados (sachês) de conteúdo inferior ou igual a\
-           3 g
-          17.035.00|XXVII|2|2103.90.91|Condimentos e temperos compostos, incluindo molho de pimenta\
-           e outros molhos, em embalagens imediatas de conteúdo inferior ou igual a 1 kg, exceto as\
-           embalagens contendo envelopes individualizados (sachês) de conteúdo inferior ou igual a\
-           3 g
-          17.036.00|XXVII|3|2103.10.10|Molhos de soja preparados em embalagens imediatas de\
-           conteúdo inferior ou igual a 650 g, exceto as embalagens contendo envelopes\
-           individualizados (sachês) de conteúdo inferior ou igual a 10 g
-          17.038.00|XXVII|4|2103.30.21|Mostarda preparada em embalagens imediatas de conteúdo\
-           inferior ou igual a 650 g, exceto as embalagens contendo envelopes individualizados\
-           (sachês) de conteúdo inferior ou igual a 10 g
-          17.039.00|XXVII|5|2103.90.11|Maionese em embalagens imediatas de conteúdo inferior ou\
-           igual a 650 g, exceto as embalagens contendo envelopes individualizados (sachês) de\
-           conteúdo inferior ou igual a 10 g
-          17.041.00|XXVII|6|2103.20.10|Molhos de tomate em embalagens imediatas de conteúdo\
-           inferior ou igual a 1 kg
-          17.010.00|XXVII|1|2009|Sucos de frutas ou de produtos hortícolas; mistura de sucos
-          17.011.00|XXVII|2|2009.89.2|Água de coco
-          17.026.00|XXVII|3|1517.10.00|Margarina e creme vegetal em recipiente de conteúdo inferior\
-           ou igual a 500 g, exceto as embalagens individuais de conteúdo inferior ou igual a 10 g
-          17.027.00|XXVII|4|1517.10.00|Margarina e creme vegetal, em recipiente de conteúdo\
-           superior a 500 g e inferior ou igual a 1 kg, exceto as embalagens individuais de\
-           conteúdo inferior ou igual a 10 g
-          17.027.01|XXVII|5|1517.10.00|Margarina e creme vegetal, em recipiente de conteúdo\
-           superior a 1 kg
-          17.027.02|XXVII|6|1517.90|Outras margarinas e cremes vegetais em recipiente de conteúdo\
-           inferior a 1 kg, exceto as embalagens individuais de conteúdo inferior ou igual a 10 g
-          17.032.00|XXVII|7|2005.20.00|Batata frita, inhame e mandioca fritos
-          17.032.00|XXVII|7|2005.9|Batata frita, inhame e mandioca fritos
-          17.033.00|XXVII|8|2008.1|Amendoim e castanhas tipo aperitivo, em embalagem de conteúdo\
-           inferior ou igual a 1 kg
-          17.033.01|XXVII|9|2008.1|Amendoim e castanhas tipo aperitivo, em embalagem de conteúdo\
-           superior a 1 kg
-          17.037.00|XXVII|10|2103.30.10|Farinha de mostarda em embalagens de conteúdo inferior ou\
-           igual a 1 kg
-          17.040.00|XXVII|11|2002|Tomates preparados ou conservados, exceto em vinagre ou em ácido\
-           acético, em embalagens de conteúdo inferior ou igual a 1 kg
-          17.088.00|XXVII|12|0710|Produtos hortícolas, cozidos em água ou vapor, congelados, em\
-           embalagens de conteúdo inferior ou igual a 1 kg
-          17.088.01|XXVII|13|0710|Produtos hortícolas, cozidos em água ou vapor, congelados, em\
-           embalagens de conteúdo superior a 1 kg
-          17.089.00|XXVII|14|0811|Frutas, não cozidas ou cozidas em água ou vapor, congeladas,\
-           mesmo adicionadas de açúcar ou de outros edulcorantes, em embalagens de conteúdo\
-           inferior ou igual a 1 kg
-          17.089.01|XXVII|15|0811|Frutas, não cozidas ou cozidas em água ou vapor, congeladas,\
-           mesmo adicionadas de açúcar ou de outros edulcorantes, em embalagens de conteúdo\
-           superior a 1 kg
-          17.090.00|XXVII|16|2001|Produtos hortícolas, frutas e outras partes comestíveis de\
-           plantas, preparados ou conservados em vinagre ou em ácido acético, em embalagens de\
-           conteúdo inferior ou igual a 1 kg
-          17.090.01|XXVII|17|2001|Produtos hortícolas, frutas e outras partes comestíveis de\
-           plantas, preparados ou conservados em vinagre ou em ácido acético, em embalagens de\
-           conteúdo superior a 1 kg
-          17.091.00|XXVII|18|2004|Outros produtos hortícolas preparados ou conservados, exceto em\
-           vinagre ou em ácido acético, congelados, com exceção dos produtos da posição 20.06, em\
-           embalagens de conteúdo inferior ou igual a 1 kg
-          17.091.01|XXVII|19|2004|Outros produtos hortícolas preparados ou conservados, exceto em\
-           vinagre ou em ácido acético, congelados, com exceção dos produtos da posição 20.06, em\
-           embalagens de conteúdo superior a 1 kg
-          17.092.00|XXVII|20|2005|Outros produtos hortícolas preparados ou conservados, exceto em\
-           vinagre ou em ácido acético, não congelados, com exceção dos produtos da posição 20.06,\
-           excluídos batata, inhame e mandioca fritos, em embalagens de conteúdo inferior ou igual\
-           a 1 kg
-          17.092.01|XXVII|21|2005|Outros produtos hortícolas preparados ou conservados, exceto em\
-           vinagre ou em ácido acético, não congelados, com exceção dos produtos da posição 20.06,\
-           excluídos batata, inhame e mandioca fritos, em embalagens de conteúdo superior a 1 kg
-          17.093.00|XXVII|22|2006.00.00|Produtos hortícolas, frutas, cascas de frutas e outras\
-           partes de plantas, conservados com açúcar (passados por calda, glaceados ou\
-           cristalizados), em embalagens de conteúdo inferior ou igual a 1 kg
-          17.093.01|XXVII|23|2006.00.00|Produtos hortícolas, frutas, cascas de frutas e outras\
-           partes de plantas, conservados com açúcar (passados por calda, glaceados ou\
-           cristalizados), em embalagens de conteúdo superior a 1 kg
-          17.094.00|XXVII|24|2007|Doces, geleias, “marmelades”, purês e pastas de frutas, obtidos\
-           por cozimento, com ou sem adição de açúcar ou de outros edulcorantes, em embalagens de\
-           conteúdo inferior ou igual a 1 kg, exceto as embalagens individuais de conteúdo igual ou\
-           inferior a 10 gramas
-          17.094.01|XXVII|25|2007|Doces, geleias, “marmelades”, purês e pastas de frutas, obtidos\
-           por cozimento, com ou sem adição de açúcar ou de outros edulcorantes, em embalagens de\
-           conteúdo superior a 1 kg
-          17.095.00|XXVII|26|2008|Frutas e outras partes comestíveis de plantas, preparadas ou\
-           conservadas de outro modo, com ou sem adição de açúcar ou de outros edulcorantes ou de\
-           álcool, não especificadas nem compreendidas em outras posições, excluídos os amendoins e\
-           castanhas tipo aperitivo, da posição 2008.1, em embalagens de conteúdo inferior ou igual\
-           a 1 kg
-          17.095.01|XXVII|27|2008|Frutas e outras partes comestíveis de plantas, preparadas ou\
-           conservadas de outro modo, com ou sem adição de açúcar ou de outros edulcorantes ou de\
-           álcool, não especificadas nem compreendidas em outras posições, excluídos os amendoins e\
-           castanhas tipo aperitivo, da posição 2008.1, em embalagens superior a 1 kg
-          17.097.00|XXVII|28|0902|Chá, mesmo aromatizado
-          17.097.00|XXVII|28|1211.90.90|Chá, mesmo aromatizado
-          17.097.00|XXVII|28|2106.90.90|Chá, mesmo aromatizado
-          17.106.00|XXVII|29|2008.19.00|Milho para pipoca (micro-ondas)
-          17.116.00|XXVII|30|008.13|Sementes de anis (erva-doce), badiana (anis-estrelado), funcho,\
-           coentro, cominho ou alcaravia; bagas de zimbro; fruta seca, misturas de fruta seca ou de\
-           fruta de casa rija; quando acondicionadas em saquinhos, especialmente, para a preparação\
-           de infusões ou de tisanas (“chás”)
-          17.116.00|XXVII|30|00909|Sementes de anis (erva-doce), badiana (anis-estrelado), funcho,\
-           coentro, cominho ou alcaravia; bagas de zimbro; fruta seca, misturas de fruta seca ou de\
-           fruta de casa rija; quando acondicionadas em saquinhos, especialmente, para a preparação\
-           de infusões ou de tisanas (“chás”)
-          10.025.00|XXVII|1|6901.00.00|Tijolos, placas (lajes), ladrilhos e outras peças cerâmicas\
-           de farinhas siliciosas fósseis ("kieselghur", tripolita, diatomita, por exemplo) ou de\
-           terras siliciosas semelhantes
-          10.026.00|XXVII|2|6902|Tijolos, placas (lajes), ladrilhos e peças cerâmicas semelhantes,\
-           para uso na construção, refratários, que não sejam de farinhas siliciosas fósseis nem de\
-           terras siliciosas semelhantes
-          10.027.00|XXVII|3|6904|Tijolos para construção, tijoleiras, tapa-vigas e produtos\
-           semelhantes, de cerâmica
-          10.028.00|XXVII|4|6905|Telhas, elementos de chaminés, condutores de fumaça, ornamentos\
-           arquitetônicos, de cerâmica, e outros produtos cerâmicos para uso na construção
-          10.029.00|XXVII|5|6906.00.00|Tubos, calhas ou algerozes e acessórios para canalizações,\
-           de cerâmica
-          10.030.00|XXVII|6|6907|Ladrilhos e placas de cerâmica, exclusivamente para pavimentação\
-           ou revestimento
-          10.030.01|XXVII|7|6907|Cubos, pastilhas e artigos semelhantes de cerâmica, mesmo com\
-           suporte, exceto os descritos CEST 10.030.00
-          10.031.00|XXVII|8|6910|Pias, lavatórios, colunas para lavatórios, banheiras, bidês,\
-           sanitários, caixas de descarga, mictórios e aparelhos fixos semelhantes para usos\
-           sanitários, de cerâmica
-          11.004.00|XXVII|1|3402.50.00|Detergentes em pó, flocos, palhetas, grânulos ou outras\
-           formas semelhantes, inclusive adicionados de propriedades desinfetantes ou sanitizantes
-          11.005.00|XXVII|2|3402.50.00|Detergentes líquidos, exceto para lavar roupa
-          11.006.00|XXVII|3|3402.50.00|Detergente líquido para lavar roupa, inclusive adicionados\
-           de propriedades desinfetantes ou sanitizantes
+          17.046.15|XXVII|50|1901.20;1901.90.90|Misturas e pastas para a preparação de produtos de\
+           padaria, pastelaria e da indústria de bolachas e biscoitos, da posição 19.05, exceto os\
+           previstos nos CEST 17.046.00 a 17.046.14 e 17.046.16.
+          17.046.16|XXVII|51|1901.20;1901.90.90|Misturas e preparações com, no mínimo, 80% de\
+           farinha de trigo na sua composição final, exceto as descritas nos CEST 17.046.10 a\
+           17.046.15.
           """);
 }

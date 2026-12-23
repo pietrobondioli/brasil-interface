@@ -264,7 +264,8 @@ def row_table(name: str, row: str, table: model.RowTable) -> list[str]:
     fields: list[str] = []
     for i, column in enumerate(table.columns):
         absent = any(r[i] is None for r in table.rows)
-        fields.append(f"    {names.snake(column)}: str{' | None' if absent else ''}")
+        base = "list[str]" if model.is_list_column(table, i) else "str"
+        fields.append(f"    {names.snake(column)}: {base}{' | None' if absent else ''}")
     return [
         "",
         f"class {row}(NamedTuple):",

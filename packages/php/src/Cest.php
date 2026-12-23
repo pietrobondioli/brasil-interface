@@ -19,6 +19,8 @@ final class Cest
     private const MASK = 'dd.ddd.dd';
     /** The rule of each failed check (C-ERR-3): a symbol is cest.R3, a length or a letter cest.R1. */
     private const RULES = ['length' => 'cest.R1', 'mark' => 'cest.R3', 'letter' => 'cest.R1', 'shape' => 'cest.R1'];
+    /** @var array<string, list<array{string, string, list<string>, string}>>|null */
+    private static ?array $rowsByCode = null;
 
     /**
      * Whether the value is an item in force in the table of 22/12/2026 (cest.R5).
@@ -41,25 +43,33 @@ final class Cest
         if ($segment === null) {
             return null;
         }
-        $found = [];
-        foreach (CestData::CEST as [$cest, $annex, $item, $ncm, $description]) {
-            if (\str_replace('.', '', $cest) === $s) {
-                $key = $annex . '|' . $item;
-                $found[$key] ??= ['annex' => $annex, 'item' => $item, 'ncm' => [], 'description' => $description];
-                if ($ncm !== null) {
-                    $found[$key]['ncm'][] = $ncm;
-                }
-            }
-        }
-        if ($found === []) {
+        $rows = self::rowsByCode()[$s] ?? [];
+        if ($rows === []) {
             return null;
         }
         $items = array_map(
-            static fn(array $i): CestItem => new CestItem($i['annex'], $i['item'], $i['ncm'], $i['description']),
-            array_values($found),
+            static fn(array $r): CestItem => new CestItem($r[0], $r[1], $r[2], $r[3]),
+            $rows,
         );
 
         return new CestInfo($s, $segment, $items);
+    }
+
+    /**
+     * The rows of each code, built once: the table is already in annex and item order (cest_data.py).
+     *
+     * @return array<string, list<array{string, string, list<string>, string}>>
+     */
+    private static function rowsByCode(): array
+    {
+        if (self::$rowsByCode === null) {
+            self::$rowsByCode = [];
+            foreach (CestData::CEST as [$cest, $annex, $item, $ncm, $description]) {
+                self::$rowsByCode[\str_replace('.', '', $cest)][] = [$annex, $item, $ncm, $description];
+            }
+        }
+
+        return self::$rowsByCode;
     }
 
     /**

@@ -35,9 +35,6 @@ final class CestItem {
   final String description;
 }
 
-/// A row of the table: CEST, annex, item, NCM (or null), description.
-typedef _Row = (String, String, String, String?, String);
-
 /// The record of a CEST code (cest.R6).
 final class CestInfo {
   /// The record of one code: its segment and its items.
@@ -103,24 +100,28 @@ CestInfo? get(String value) {
     if (code == s.substring(0, 2)) segment = name;
   }
   if (segment == null) return null;
+  final items = _itemsByCode[s];
+  if (items == null) return null;
+  return CestInfo(cest: s, segment: segment, items: [...items]);
+}
 
-  // The rows of an item are adjacent in the table: one group per annex
-  // and item.
-  final groups = <String, List<_Row>>{};
-  for (final row in cestCest) {
-    if (row.$1.replaceAll('.', '') == s) {
-      groups.putIfAbsent('${row.$2}|${row.$3}', () => []).add(row);
-    }
+/// The items of each code, in table order (annex, then item). Dart runs this
+/// once, on the first call of [get].
+final Map<String, List<CestItem>> _itemsByCode = _indexItems();
+
+Map<String, List<CestItem>> _indexItems() {
+  final index = <String, List<CestItem>>{};
+  for (final (cest, annex, item, ncm, description) in cestCest) {
+    index
+        .putIfAbsent(cest.replaceAll('.', ''), () => [])
+        .add(
+          CestItem(
+            annex: annex,
+            item: item,
+            ncm: ncm,
+            description: description,
+          ),
+        );
   }
-  if (groups.isEmpty) return null;
-  final items = [
-    for (final group in groups.values)
-      CestItem(
-        annex: group.first.$2,
-        item: group.first.$3,
-        ncm: [for (final row in group) ?row.$4],
-        description: group.first.$5,
-      ),
-  ];
-  return CestInfo(cest: s, segment: segment, items: items);
+  return index;
 }

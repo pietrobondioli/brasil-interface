@@ -95,12 +95,28 @@ class KeyTable:
 
 @dataclass
 class RowTable:
-    """A table of rows. An absent cell is None. `large` marks a table with its own file in spec/data."""
+    """A table of rows. An absent cell is None, and a list cell holds several texts (the NCM entries of an item).
+    `large` marks a table with its own file in spec/data."""
 
     rule: str
     columns: list[str]
-    rows: list[list[str | None]]
+    rows: list[list[str | list[str] | None]]
     large: bool
+
+
+def is_list_column(table: RowTable, i: int) -> bool:
+    """Return whether column i holds lists rather than texts."""
+    return any(isinstance(row[i], list) for row in table.rows)
+
+
+def cell_text(value: object) -> str:
+    """Return one cell of a text table. A list (NCM entries) joins with `;`, and no entry may hold `;` or `|` (checked)."""
+    if isinstance(value, list):
+        if any(";" in x or "|" in x for x in value):
+            msg = f"a list cell holds `;` or `|`, so it cannot join with `;`: {value}"
+            raise SystemExit(msg)
+        return ";".join(value)
+    return value or ""
 
 
 class ErrorRef(TypedDict):
