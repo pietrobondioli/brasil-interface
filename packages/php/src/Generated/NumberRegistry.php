@@ -14,7 +14,7 @@ final class NumberRegistry
     public static function calls(): array
     {
         return [
-            'number.convertToWords' => static fn(array $args, array $options): mixed => Number::convertToWords(\BrasilInterface\Generated\Readers::argText('number.convertToWords', 'value', $args[0]), gender: \BrasilInterface\Gender::tryFrom(\BrasilInterface\Generated\Readers::text('number.convertToWords', $options, 'gender', 'masculine')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('number.convertToWords', 'gender', 'C-OPT-2', 'gender is not a known value'), fourteen: \BrasilInterface\Fourteen::tryFrom(\BrasilInterface\Generated\Readers::text('number.convertToWords', $options, 'fourteen', 'quatorze')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('number.convertToWords', 'fourteen', 'C-OPT-2', 'fourteen is not a known value')),
+            'number.convertToWords' => static fn(array $args, array $options): mixed => Number::convertToWords(gender: \BrasilInterface\Gender::tryFrom(\BrasilInterface\Generated\Readers::text('number.convertToWords', $options, 'gender', 'masculine')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('number.convertToWords', 'gender', 'C-OPT-2', 'gender is not a known value'), fourteen: \BrasilInterface\Fourteen::tryFrom(\BrasilInterface\Generated\Readers::text('number.convertToWords', $options, 'fourteen', 'quatorze')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('number.convertToWords', 'fourteen', 'C-OPT-2', 'fourteen is not a known value'), value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -23,6 +23,14 @@ final class NumberRegistry
     {
         return [
             'number.convertToWords' => ['fourteen', 'gender'],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'number.convertToWords' => ['value'],
         ];
     }
 }

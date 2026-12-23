@@ -37,8 +37,8 @@ public static class Rg
     /// <summary>True when the value has the UF's shape and, with checkDigit, its check digit (rg.R1 to R7).</summary>
     public static bool IsValid(string? value, string? uf, IsValidOptions? options)
     {
-        Options.Require(options, "rg.isValid");
-        string u = Uf.Of("rg.isValid", uf, "rg.R1");
+        options ??= new IsValidOptions();
+        string u = Uf.Of("rg.isValid", uf);
         if (options.CheckDigit && !CheckedUfs.Contains(u))
         {
             throw new BrasilInterfaceException(ErrorKind.Unsupported, "rg.isValid", "rg.R9", $"rg.isValid: {u} has no check digit rule");
@@ -50,14 +50,14 @@ public static class Rg
     /// <summary>The RG with the mask of its UF (rg.R2, R4, R6, R8). The check digit is not checked.</summary>
     public static string Format(string? value, string? uf)
     {
-        string u = Uf.Of("rg.format", uf, "rg.R1");
+        string u = Uf.Of("rg.format", uf);
         return Mask(u, Require("rg.format", u, value));
     }
 
     /// <summary>The canonical RG of the UF (rg.R2, R4, R6, R8). The check digit is not checked.</summary>
     public static string Parse(string? value, string? uf)
     {
-        string u = Uf.Of("rg.parse", uf, "rg.R1");
+        string u = Uf.Of("rg.parse", uf);
         return Require("rg.parse", u, value);
     }
 
@@ -67,10 +67,10 @@ public static class Rg
     /// <summary>Test data only: a generated RG can belong to a real person. No uf draws SP, RJ or MG (rg.R10).</summary>
     public static string Generate(GenerateOptions? options)
     {
-        Options.Require(options, "rg.generate");
+        options ??= new GenerateOptions();
         string u = options.Uf is null
             ? CheckedUfs[Digits.SystemRandom(CheckedUfs.Length)]
-            : Uf.Of("rg.generate", options.Uf, "rg.R1");
+            : Uf.Of("rg.generate", options.Uf);
         if (!CheckedUfs.Contains(u))
         {
             throw new BrasilInterfaceException(ErrorKind.Unsupported, "rg.generate", "rg.R10", $"rg.generate: {u} is not generated");

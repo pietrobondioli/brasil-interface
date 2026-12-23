@@ -112,4 +112,24 @@ final class RespondTest extends TestCase
             Respond::line('{"fn":"nope.fn","options":{"x":1}}'),
         );
     }
+
+    public function testARequestPhpCannotSendIsRefused(): void
+    {
+        $refused = [
+            'not representable: startDate is a string in PHP' => '{"fn":"bcbSgs.getSeries","args":[433,5,"2024-01-02"]}',
+            'ibge.listStates takes 0 arguments, got 1' => '{"fn":"ibge.listStates","args":["x"]}',
+        ];
+        foreach ($refused as $message => $line) {
+            self::assertSame(['refused' => $message], Respond::line($line));
+        }
+    }
+
+    public function testANumberThatIsNotWholeOrIsPastTheIntRangeIsRefusedByItsRule(): void
+    {
+        foreach (['1.5', '0.0', '1e20', '-1e20', '"433"'] as $code) {
+            $error = Respond::line('{"fn":"bcbSgs.getSeries","args":[' . $code . ',5,"2024-01-02"]}')['error'] ?? null;
+            self::assertIsArray($error, $code);
+            self::assertSame('bcbSgs.R1', $error['rule']);
+        }
+    }
 }

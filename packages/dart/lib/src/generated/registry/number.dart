@@ -8,22 +8,20 @@ const Map<String, List<String>> numberDeclared = {
   'number.convertToWords': ['fourteen', 'gender'],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> numberParams = {
+  'number.convertToWords': ['value'],
+};
+
 /// The entries of number, by function id.
 final Map<String, Entry> numberEntries = {
   'number.convertToWords': (a, o) {
-    final arg0 = readText(
-      a,
-      0,
-      'number.convertToWords',
-      'value',
-      rule: 'number.R1',
-    );
     final genderName = o.read('gender', 'masculine');
     if (!number.Gender.values.any((v) => v.name == genderName)) {
       throw badArgument(
         'number.convertToWords',
         'gender',
-        'number.R8',
+        'C-OPT-2',
         'gender is not masculine or feminine',
       );
     }
@@ -33,11 +31,12 @@ final Map<String, Entry> numberEntries = {
       throw badArgument(
         'number.convertToWords',
         'fourteen',
-        'number.R9',
+        'C-OPT-2',
         'fourteen is not quatorze or catorze',
       );
     }
     final fourteen = number.Fourteen.values.byName(fourteenName);
+    final arg0 = readText(a, 0);
     return number.convertToWords(arg0, gender: gender, fourteen: fourteen);
   },
 };

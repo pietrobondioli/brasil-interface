@@ -13,7 +13,7 @@ export 'package:brasil_interface/src/errors.dart'
 
 const int _hyphenAt =
     4; // the printed form NNNN-NN has its hyphen here (DEC-122)
-final RegExp _letterOrNumber = RegExp(r'^[\p{L}\p{N}]$', unicode: true);
+final RegExp _alnum = RegExp('[0-9A-Za-z]');
 final RegExp _sixDigits = RegExp(r'^[0-9]{6}$');
 
 /// One occupation of the list, as [get] returns it (C-NULL-2).
@@ -78,7 +78,7 @@ String _canonical(String fn, String value) {
   for (final (i, r) in spaced.runes.indexed) {
     final ok = r == 0x2D
         ? i == _hyphenAt
-        : _letterOrNumber.hasMatch(String.fromCharCode(r));
+        : _alnum.hasMatch(String.fromCharCode(r));
     if (!ok) return (null, 'cbo.R2');
   }
   final bare = spaced.replaceAll('-', '');

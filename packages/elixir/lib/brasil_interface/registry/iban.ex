@@ -8,22 +8,22 @@ defmodule BrasilInterface.Registry.Iban do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("iban.isValid") do
     call = fn [value], _o -> Iban.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("iban.format") do
     call = fn [value], _o -> Iban.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("iban.parse") do
     call = fn [value], _o -> Iban.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("iban.getInfo") do
     call = fn [value], _o -> Iban.get_info(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

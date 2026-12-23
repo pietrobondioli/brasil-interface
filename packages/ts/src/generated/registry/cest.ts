@@ -4,18 +4,22 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "cest.format": {
+    params: 1,
     options: [],
     call: (a) => cest.format(a[0] as string),
   },
   "cest.parse": {
+    params: 1,
     options: [],
     call: (a) => cest.parse(a[0] as string),
   },
   "cest.isValid": {
+    params: 1,
     options: [],
     call: (a) => cest.isValid(a[0] as string),
   },
   "cest.get": {
+    params: 1,
     options: [],
     call: (a) => cest.get(a[0] as string),
   },

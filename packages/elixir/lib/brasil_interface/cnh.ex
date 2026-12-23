@@ -47,7 +47,13 @@ defmodule BrasilInterface.Cnh do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, ~r/\A[0-9]{11}\z/, "cnh.R1")
+    do:
+      Normalise.canonical(function, value, @separators, ~r/\A[0-9]{11}\z/, "cnh.R1",
+        symbol: "cnh.R3",
+        alphabet: "cnh.R2",
+        length: "cnh.R1",
+        chars: "0-9"
+      )
 
   defp check_digits?(s) do
     <<base::binary-size(9), c1::binary-size(1), c2::binary-size(1)>> = s

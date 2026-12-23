@@ -195,7 +195,7 @@ def _key_of(
 ) -> str:
     """Return the trimmed value without its separators, or raise invalid_argument (brasilApi.R3)."""
     if not within_cap(value):
-        raise bad_argument(fn, field, "C-NORM-8", f"{field} is over 256 code points")
+        raise bad_argument(fn, field, rule, f"{field} is over 256 code points")
     check_utf8(fn, field, value)
     plain = trim(value)
     key = plain if strip is None else strip.sub("", plain)
@@ -207,7 +207,7 @@ def _key_of(
 def _domain_of(fn: str, value: object) -> str:
     """Return the domain trimmed and lower-cased in ASCII, or raise invalid_argument (R16)."""
     if not within_cap(value):
-        raise bad_argument(fn, "domain", "C-NORM-8", "domain is over 256 code points")
+        raise bad_argument(fn, "domain", "brasilApi.R16", "domain is over 256 code points")
     check_utf8(fn, "domain", value)
     key = trim(value).translate(_ASCII_LOWER)
     if len(key) > _DOMAIN_LONGEST or _DOMAIN.fullmatch(key) is None:

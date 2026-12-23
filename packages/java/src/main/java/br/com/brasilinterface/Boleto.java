@@ -12,16 +12,15 @@ import org.jspecify.annotations.Nullable;
  * Brazilian payment slips: a 44-digit barcode or a typed line, and what it says (boleto.R1 to R22).
  */
 public final class Boleto {
-  // R1, R3, R8: a barcode or a bancario line, or an arrecadacao barcode or line (first digit 8,
-  // third 6 to 9).
+  // R1, R2: 44 digits, or a line of 47 or 48. The kind (R3, R8) and the check digits come after.
   private static final Normalise.Shape SHAPE =
       new Normalise.Shape(
           ".- ",
           false,
-          Pattern.compile("(?:8[0-9][6-9][0-9]{41}(?:[0-9]{4})?|[0-79][0-9]{43}(?:[0-9]{3})?)"),
-          "boleto.R1");
-  private static final Normalise.Shape BARCODE =
-      new Normalise.Shape(".- ", false, Pattern.compile("[0-9]{44}"), "boleto.R15");
+          Pattern.compile("[0-9]{44}(?:[0-9]{3,4})?"),
+          "boleto.R1",
+          new Normalise.Steps("boleto.R2", "boleto.R2", "boleto.R1", Normalise.DIGIT));
+  private static final int BARCODE = 44;
   private static final int BANK_LINE = 47;
   private static final int SLIP_LINE = 48;
   private static final long BASE = LocalDate.of(1997, 10, 7).toEpochDay(); // factor 0 (R13)
@@ -115,15 +114,14 @@ public final class Boleto {
     }
   }
 
-  /** A value of the right shape, as its 44-digit barcode, and whether its check digits match. */
-  private record Reading(String barcode, boolean digitsOk) {}
-
   /**
-   * Whether the text is a payment slip whose check digits match (boleto.R2 to R12). Never throws
+   * Whether the text is a payment slip whose check digits match (boleto.R1 to R12). Never throws
    * for a bad value.
    */
   public static boolean isValid(@Nullable String value) {
-    return read(value).filter(Reading::digitsOk).isPresent();
+    return Normalise.canonical(value, SHAPE)
+        .filter(s -> kindRule(s) == null && wrongDigitRule(s) == null)
+        .isPresent();
   }
 
   /**
@@ -131,7 +129,7 @@ public final class Boleto {
    * digits.
    */
   public static String format(@Nullable String value) {
-    String s = Normalise.require("boleto.format", value, BARCODE);
+    String s = barcode("boleto.format", value);
     if (s.startsWith("8") && "6789".indexOf(s.charAt(2)) < 0) {
       throw new BrasilInterfaceException(
           ErrorKind.INVALID_INPUT,
@@ -165,7 +163,20 @@ public final class Boleto {
 
   /** The barcode only, 44 digits; no check digit is checked (boleto.R15). */
   public static String parse(@Nullable String value) {
-    return Normalise.require("boleto.parse", value, BARCODE);
+    return barcode("boleto.parse", value);
+  }
+
+  /** The 44 digits of a barcode: the shape rules (R1, R2), then R15 for a payment line. */
+  private static String barcode(String fn, @Nullable String value) {
+    String s = Normalise.require(fn, value, SHAPE);
+    if (s.length() != BARCODE) {
+      throw new BrasilInterfaceException(
+          ErrorKind.INVALID_INPUT,
+          fn,
+          "boleto.R15",
+          fn + ": value is a payment line, not a barcode");
+    }
+    return s;
   }
 
   /** The fields of a payment slip (boleto.R13 to R22). */
@@ -177,18 +188,16 @@ public final class Boleto {
   public static BoletoInfo getInfo(@Nullable String value, GetInfoOptions options) {
     Optional<String> asOf = options == null ? Optional.empty() : options.asOf;
     checkAsOf(asOf);
-    Reading reading =
-        read(value)
-            .orElseThrow(
-                () ->
-                    fail(
-                        ErrorKind.INVALID_INPUT,
-                        "boleto.R14",
-                        "value is not a barcode or a payment line"));
-    if (!reading.digitsOk()) {
-      throw fail(ErrorKind.INVALID_CHECK_DIGIT, "boleto.R14", "check digits do not match");
+    String s = Normalise.require("boleto.getInfo", value, SHAPE);
+    String kind = kindRule(s);
+    if (kind != null) {
+      throw fail(ErrorKind.INVALID_INPUT, kind, "value is not a barcode or a payment line");
     }
-    String barcode = reading.barcode();
+    String digits = wrongDigitRule(s);
+    if (digits != null) {
+      throw fail(ErrorKind.INVALID_CHECK_DIGIT, digits, "check digits do not match");
+    }
+    String barcode = barcodeOf(s);
     if (barcode.startsWith("8")) {
       return slipInfo(barcode);
     }
@@ -209,12 +218,20 @@ public final class Boleto {
         Optional.empty());
   }
 
-  /** Reads a value of the right shape, or empty. Never throws. */
-  private static Optional<Reading> read(@Nullable String value) {
-    String s = Normalise.canonical(value, SHAPE).orElse(null);
-    if (s == null) {
-      return Optional.empty();
+  /**
+   * The rule the kind of a value breaks, or null: a line of the wrong length (R3), an identifier
+   * outside 6 to 9 (R8).
+   */
+  private static @Nullable String kindRule(String s) {
+    boolean slip = s.startsWith("8");
+    if (s.length() == (slip ? BANK_LINE : SLIP_LINE)) {
+      return "boleto.R3";
     }
+    return slip && "6789".indexOf(s.charAt(2)) < 0 ? "boleto.R8" : null;
+  }
+
+  /** The rule of the first check digit that is wrong, or null (R4, R5, R9, R10). */
+  private static @Nullable String wrongDigitRule(String s) {
     String barcode = barcodeOf(s);
     boolean bank = !s.startsWith("8");
     int dvAt = bank ? 4 : 3;
@@ -225,16 +242,20 @@ public final class Boleto {
           s.length() == BANK_LINE
               ? List.of(s.substring(0, 10), s.substring(10, 21), s.substring(21, 32))
               : List.of();
-      return Optional.of(
-          new Reading(barcode, bankDac(rest) == dv && partsOk(fields, Boleto::mod10)));
+      if (bankDac(rest) != dv) {
+        return "boleto.R4";
+      }
+      return partsOk(fields, Boleto::mod10) ? null : "boleto.R5";
     }
     List<String> blocks =
         s.length() == SLIP_LINE
             ? List.of(s.substring(0, 12), s.substring(12, 24), s.substring(24, 36), s.substring(36))
             : List.of();
     ToIntFunction<String> check = blockCheck(s);
-    return Optional.of(
-        new Reading(barcode, check.applyAsInt(rest) == dv && partsOk(blocks, check)));
+    if (check.applyAsInt(rest) != dv) {
+      return "boleto.R9";
+    }
+    return partsOk(blocks, check) ? null : "boleto.R10";
   }
 
   /** The 44 digits of the barcode behind a line, or the barcode itself (R6, R10). */
@@ -351,11 +372,11 @@ public final class Boleto {
     return Optional.of(IsoDate.isoDate(day));
   }
 
-  /** Throws when {@code asOf} is not an ISO date (boleto.R19). */
+  /** Throws when {@code asOf} is not an ISO date (C-OPT-2). */
   private static void checkAsOf(Optional<String> asOf) {
     if (asOf.isPresent() && IsoDate.parseDay(asOf.get()).isEmpty()) {
       throw BrasilInterfaceException.badArgument(
-          "boleto.getInfo", "asOf", "boleto.R23", "boleto.getInfo: asOf is not an ISO date");
+          "boleto.getInfo", "asOf", "C-OPT-2", "boleto.getInfo: asOf is not an ISO date");
     }
   }
 

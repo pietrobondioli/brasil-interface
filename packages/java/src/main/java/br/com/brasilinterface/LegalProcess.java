@@ -10,7 +10,13 @@ import org.jspecify.annotations.Nullable;
 public final class LegalProcess {
   // Separators (C-NORM-3): hyphen, dot and space. `/` is not a separator.
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape("-. ", false, Pattern.compile("[0-9]{20}"), "legalProcess.R1");
+      new Normalise.Shape(
+          "-. ",
+          false,
+          Pattern.compile("[0-9]{20}"),
+          "legalProcess.R1",
+          new Normalise.Steps(
+              "legalProcess.R2", "legalProcess.R1", "legalProcess.R1", Normalise.DIGIT));
   private static final String MASK = "ddddddd-dd.dddd.d.dd.dddd";
 
   private LegalProcess() {}

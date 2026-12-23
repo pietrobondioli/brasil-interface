@@ -30,7 +30,7 @@ final class Rg
      */
     public static function isValid(string $value, string $uf, bool $checkDigit = true): bool
     {
-        $uf = Uf::of('rg.isValid', $uf, 'rg.R1');
+        $uf = Uf::of('rg.isValid', $uf);
         if ($checkDigit && !\in_array($uf, self::CHECKED, true)) {
             throw new BrasilInterfaceException(ErrorKind::Unsupported, 'rg.isValid', "rg.isValid: {$uf} has no check digit rule", rule: 'rg.R9');
         }
@@ -48,7 +48,7 @@ final class Rg
      */
     public static function format(string $value, string $uf): string
     {
-        $uf = Uf::of('rg.format', $uf, 'rg.R1');
+        $uf = Uf::of('rg.format', $uf);
         $s = self::canonical('rg.format', $uf, $value);
 
         return isset(self::MASKS[$uf]) ? Digits::mask(self::MASKS[$uf], $s) : $s;
@@ -62,7 +62,7 @@ final class Rg
      */
     public static function parse(string $value, string $uf): string
     {
-        return self::canonical('rg.parse', Uf::of('rg.parse', $uf, 'rg.R1'), $value);
+        return self::canonical('rg.parse', Uf::of('rg.parse', $uf), $value);
     }
 
     /**
@@ -79,7 +79,7 @@ final class Rg
         if ($uf === null) {
             $uf = self::CHECKED[Random::int(0, 2)];
         } else {
-            $uf = Uf::of('rg.generate', $uf, 'rg.R1');
+            $uf = Uf::of('rg.generate', $uf);
             if (!\in_array($uf, self::CHECKED, true)) {
                 throw new BrasilInterfaceException(ErrorKind::Unsupported, 'rg.generate', "rg.generate: {$uf} has no generator", rule: 'rg.R10');
             }

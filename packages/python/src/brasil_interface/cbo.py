@@ -33,7 +33,7 @@ def _digits(value: object) -> tuple[str | None, str]:
     """Return the six digits of `value`, or None and the rule it breaks (cbo.R6 order).
 
     The cap and the type give R1 first (C-NORM-8). A symbol is R2: the hyphen counts
-    only at index 4. Then a letter, a digit outside ASCII or a wrong length is R1.
+    only at index 4. Then a letter or a wrong length is R1.
     The ASCII space is a separator anywhere (C-NORM-3).
     """
     text = bounded(value)
@@ -41,7 +41,7 @@ def _digits(value: object) -> tuple[str | None, str]:
         return None, "cbo.R1"
     chars = list(text.replace(" ", ""))
     if any(
-        (c == "-" and i != _HYPHEN_AT) or (c != "-" and not c.isalnum())
+        (c == "-" and i != _HYPHEN_AT) or (c != "-" and not (c.isascii() and c.isalnum()))
         for i, c in enumerate(chars)
     ):
         return None, "cbo.R2"

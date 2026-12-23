@@ -177,8 +177,13 @@ def test_option_lines_for_a_bool_reads_it_with_its_with_function() -> None:
 
 
 def test_option_lines_for_a_string_uses_stringopts() -> None:
+    f = fn(options=[model.Option("name", "string", default="")])
+    assert go.option_lines(make_domain([f]), f)[0] == 'opts, err := stringOpts(o, "name", demo.WithName)'
+
+
+def test_option_lines_for_a_uf_uses_ufopts() -> None:
     f = fn(options=[model.Option("uf", "string", default="")])
-    assert go.option_lines(make_domain([f]), f)[0] == 'opts, err := stringOpts(o, "uf", demo.WithUf)'
+    assert go.option_lines(make_domain([f]), f)[0] == "opts, err := ufOpts(o, demo.WithUf)"
 
 
 def test_option_lines_for_an_enum_maps_one_entry_per_line_and_aligns_them() -> None:
@@ -219,7 +224,7 @@ def test_adapter_without_arguments_or_options_ignores_both() -> None:
     ]
 
 
-def test_adapter_reads_an_argument_and_an_option_into_a_fallible_call() -> None:
+def test_adapter_reads_an_option_first_then_an_argument_into_a_fallible_call() -> None:
     f = fn(
         options=[model.Option("strict", "bool", default=False)],
         kind="generate",
@@ -228,11 +233,11 @@ def test_adapter_reads_an_argument_and_an_option_into_a_fallible_call() -> None:
     )
     assert go.adapter(make_domain([f]), f) == [
         '"demo.check": func(a []any, o map[string]any) (any, error) {',
-        "v0, err := argString(a, 0)",
+        'opts, err := boolOpts(o, "strict", demo.WithStrict)',
         "if err != nil {",
         "return nil, err",
         "}",
-        'opts, err := boolOpts(o, "strict", demo.WithStrict)',
+        "v0, err := argString(a, 0)",
         "if err != nil {",
         "return nil, err",
         "}",
@@ -241,11 +246,11 @@ def test_adapter_reads_an_argument_and_an_option_into_a_fallible_call() -> None:
     ]
 
 
-def test_adapter_reads_an_int_and_a_record_with_their_readers() -> None:
-    f = fn(params=[{"name": "n", "type": "int"}, {"name": "info", "type": "record<DemoInfo>"}])
+def test_adapter_reads_an_int_and_a_uf_with_their_readers() -> None:
+    f = fn(params=[{"name": "n", "type": "int"}, {"name": "uf", "type": "string"}])
     lines = go.adapter(make_domain([f]), f)
     assert "v0, err := argInt(a, 0)" in lines
-    assert "v1, err := argRecord[demo.Info](a, 1)" in lines
+    assert 'v1, err := argUF(a, 1, "C-NORM-9")' in lines
     assert lines[-2] == "return demo.Check(v0, v1), nil"
 
 

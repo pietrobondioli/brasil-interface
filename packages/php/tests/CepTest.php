@@ -38,7 +38,7 @@ final class CepTest extends TestCase
         yield 'nine digits' => ['013101000', 'cep.R1'];
         yield 'a mark' => ['01310/100', 'cep.R2'];
         yield 'a letter' => ['01310-10a', 'cep.R3'];
-        yield 'a fullwidth digit' => ['０１３１０１００', 'cep.R3'];
+        yield 'a fullwidth digit' => ['０１３１０１００', 'cep.R2'];
     }
 
     #[DataProvider('badValues')]

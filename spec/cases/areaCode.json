@@ -609,7 +609,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "areaCode.R1"
     }
    },
    "rules": [
@@ -629,7 +630,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "areaCode.R1"
     }
    },
    "rules": [
@@ -649,7 +651,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "areaCode.R1"
     }
    },
    "rules": [
@@ -669,7 +672,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "areaCode.R4"
     }
    },
    "rules": [
@@ -688,7 +692,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "areaCode.R4"
     }
    },
    "rules": [
@@ -707,7 +712,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "areaCode.R4"
     }
    },
    "rules": [
@@ -726,7 +732,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "areaCode.R4"
     }
    },
    "rules": [
@@ -745,7 +752,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "areaCode.R4"
     }
    },
    "rules": [
@@ -764,7 +772,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "areaCode.R4"
     }
    },
    "rules": [
@@ -783,7 +792,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "areaCode.R4"
     }
    },
    "rules": [
@@ -802,7 +812,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "areaCode.R4"
     }
    },
    "rules": [
@@ -824,7 +835,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "areaCode.R4"
     }
    },
    "rules": [
@@ -846,7 +858,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "areaCode.R4"
     }
    },
    "rules": [
@@ -1026,7 +1039,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
     }
    },
    "rules": [
@@ -1045,7 +1059,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
     }
    },
    "rules": [
@@ -1064,7 +1079,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
     }
    },
    "rules": [
@@ -1083,7 +1099,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
     }
    },
    "rules": [
@@ -1102,7 +1119,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
     }
    },
    "rules": [
@@ -1121,7 +1139,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
     }
    },
    "rules": [
@@ -1130,10 +1149,7 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-1"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "areaCode.listByState.0013",
@@ -1143,7 +1159,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
     }
    },
    "rules": [

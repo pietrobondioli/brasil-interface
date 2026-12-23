@@ -4,8 +4,8 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "pixCode.isValid" => [->(args, _opts) { PixCode.public_send(:valid?, *args) }, %w[]],
-    "pixCode.getInfo" => [->(args, _opts) { PixCode.public_send(:get_info, *args) }, %w[]],
-    "pixCode.build" => [->(args, _opts) { PixCode.public_send(:build, Wire.record("pixCode.build", PixCode::PixCodeInput, args[0])) }, %w[]]
+    "pixCode.isValid" => [->(args, _opts) { PixCode.public_send(:valid?, *args) }, 1, %w[]],
+    "pixCode.getInfo" => [->(args, _opts) { PixCode.public_send(:get_info, *args) }, 1, %w[]],
+    "pixCode.build" => [->(args, _opts) { PixCode.public_send(:build, Wire.record("pixCode.build", PixCode::PixCodeInput, args[0])) }, 1, %w[]]
   })
 end

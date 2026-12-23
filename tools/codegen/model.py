@@ -127,6 +127,7 @@ class ErrorRef(TypedDict):
     """The error a case expects."""
 
     kind: str
+    rule: str
 
 
 class Expect(TypedDict):

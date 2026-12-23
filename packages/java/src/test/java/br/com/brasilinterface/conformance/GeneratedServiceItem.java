@@ -18,6 +18,12 @@ final class GeneratedServiceItem {
       Map.ofEntries(
           Map.entry("serviceItem.get", Set.of()), Map.entry("serviceItem.isValid", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("serviceItem.get", List.of("value")),
+          Map.entry("serviceItem.isValid", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "serviceItem.isValid" -> serviceItemIsValid(args);

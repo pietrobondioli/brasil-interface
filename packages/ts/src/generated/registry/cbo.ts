@@ -4,18 +4,22 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "cbo.format": {
+    params: 1,
     options: [],
     call: (a) => cbo.format(a[0] as string),
   },
   "cbo.parse": {
+    params: 1,
     options: [],
     call: (a) => cbo.parse(a[0] as string),
   },
   "cbo.get": {
+    params: 1,
     options: [],
     call: (a) => cbo.get(a[0] as string),
   },
   "cbo.isValid": {
+    params: 1,
     options: [],
     call: (a) => cbo.isValid(a[0] as string),
   },

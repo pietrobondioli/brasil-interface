@@ -13,6 +13,10 @@ import (
 func init() {
 	maps.Copy(registry, map[string]entry{
 		"bcbPtax.getRate": func(a []any, o map[string]any) (any, error) {
+			opts, err := clientOpts(o)
+			if err != nil {
+				return nil, err
+			}
 			v0, err := argString(a, 0)
 			if err != nil {
 				return nil, err
@@ -21,14 +25,13 @@ func init() {
 			if err != nil {
 				return nil, err
 			}
-			opts, err := clientOpts(o)
-			if err != nil {
-				return nil, err
-			}
 			return bcbptax.GetRate(context.Background(), v0, v1, opts...)
 		},
 	})
 	maps.Copy(optionKeys, map[string][]string{
 		"bcbPtax.getRate": clientOptionKeys,
+	})
+	maps.Copy(paramNames, map[string][]string{
+		"bcbPtax.getRate": {"currency", "date"},
 	})
 }

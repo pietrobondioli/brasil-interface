@@ -4,9 +4,9 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "cfop.isValid" => [->(args, _opts) { Cfop.public_send(:valid?, *args) }, %w[]],
-    "cfop.format" => [->(args, _opts) { Cfop.public_send(:format, *args) }, %w[]],
-    "cfop.parse" => [->(args, _opts) { Cfop.public_send(:parse, *args) }, %w[]],
-    "cfop.get" => [->(args, _opts) { Cfop.public_send(:get, *args) }, %w[]]
+    "cfop.isValid" => [->(args, _opts) { Cfop.public_send(:valid?, *args) }, 1, %w[]],
+    "cfop.format" => [->(args, _opts) { Cfop.public_send(:format, *args) }, 1, %w[]],
+    "cfop.parse" => [->(args, _opts) { Cfop.public_send(:parse, *args) }, 1, %w[]],
+    "cfop.get" => [->(args, _opts) { Cfop.public_send(:get, *args) }, 1, %w[]]
   })
 end

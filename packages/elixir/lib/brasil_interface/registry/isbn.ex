@@ -8,22 +8,22 @@ defmodule BrasilInterface.Registry.Isbn do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("isbn.isValid") do
     call = fn [value], _o -> Isbn.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("isbn.format") do
     call = fn [value], _o -> Isbn.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("isbn.parse") do
     call = fn [value], _o -> Isbn.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("isbn.getInfo") do
     call = fn [value], _o -> Isbn.get_info(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

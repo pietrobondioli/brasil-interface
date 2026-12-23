@@ -402,7 +402,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cno.R1"
         }
       },
       "rules": [
@@ -421,7 +422,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cno.R2"
         }
       },
       "rules": [
@@ -476,7 +478,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cno.R1"
         }
       },
       "rules": [
@@ -503,6 +506,106 @@
         "kind": "official",
         "id": "serpro-cno",
         "locator": "campo `cno`, tamanho 12"
+      }
+    },
+    {
+      "id": "cno.parse.0004",
+      "fn": "cno.parse",
+      "args": [
+        "21.234.ा6789/16"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cno.R2"
+        }
+      },
+      "rules": [
+        "cno.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cno.parse.0005",
+      "fn": "cno.parse",
+      "args": [
+        "21.234.²6789/16"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cno.R2"
+        }
+      },
+      "rules": [
+        "cno.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cno.parse.0006",
+      "fn": "cno.parse",
+      "args": [
+        "21.234.🙂6789/16"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cno.R2"
+        }
+      },
+      "rules": [
+        "cno.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cno.parse.0007",
+      "fn": "cno.parse",
+      "args": [
+        "21.234.A6789/16"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cno.R2"
+        }
+      },
+      "rules": [
+        "cno.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "cno.parse.0008",
+      "fn": "cno.parse",
+      "args": [
+        "21.234.56789/16                                                                                                                                                                                                                                                                 "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cno.R1"
+        }
+      },
+      "rules": [
+        "cno.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
       }
     }
   ]

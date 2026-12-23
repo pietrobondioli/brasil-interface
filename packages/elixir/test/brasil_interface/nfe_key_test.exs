@@ -47,10 +47,10 @@ defmodule BrasilInterface.NfeKeyTest do
     assert {:error, %Error{kind: :invalid_input, rule: "nfeKey.R4"}} =
              NfeKey.parse("A5260711222333000181550010000000011000000013")
 
-    assert {:error, %Error{kind: :invalid_input, rule: "nfeKey.R4"}} =
+    assert {:error, %Error{kind: :invalid_input, rule: "nfeKey.R2"}} =
              NfeKey.parse("３5260711222333000181550010000000011000000013")
 
-    assert {:error, %Error{kind: :invalid_input, rule: "nfeKey.R4"}} =
+    assert {:error, %Error{kind: :invalid_input, rule: "nfeKey.R2"}} =
              NfeKey.parse("é5260711222333000181550010000000011000000013")
 
     assert {:error, %Error{kind: :invalid_input, rule: "nfeKey.R1"}} =

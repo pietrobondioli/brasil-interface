@@ -4,34 +4,42 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "phone.isValid": {
+    params: 1,
     options: [],
     call: (a) => phone.isValid(a[0] as string),
   },
   "phone.format": {
+    params: 1,
     options: [],
     call: (a) => phone.format(a[0] as string),
   },
   "phone.generate": {
+    params: 0,
     options: ["formatted"],
     call: (_a, o) => phone.generate(o as phone.GenerateOptions),
   },
   "phone.removeInternationalDialingCode": {
+    params: 1,
     options: [],
     call: (a) => phone.removeInternationalDialingCode(a[0] as string),
   },
   "phone.isValidLandline": {
+    params: 1,
     options: [],
     call: (a) => phone.isValidLandline(a[0] as string),
   },
   "phone.isValidMobile": {
+    params: 1,
     options: [],
     call: (a) => phone.isValidMobile(a[0] as string),
   },
   "phone.isValidService": {
+    params: 1,
     options: [],
     call: (a) => phone.isValidService(a[0] as string),
   },
   "phone.parse": {
+    params: 1,
     options: [],
     call: (a) => phone.parse(a[0] as string),
   },

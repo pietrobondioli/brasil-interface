@@ -140,30 +140,30 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_rg_is_valid(request: &Request) -> Result<Value, Failure> {
-    let value = request.text(0)?;
-    let uf = request.text(1)?;
     let check_digit = request.flag_or("checkDigit", true)?;
+    let uf = request.uf(1, "C-NORM-9")?;
+    let value = request.text(0)?;
     let options = rg::IsValidOptions { check_digit };
     let result = rg::is_valid_with(value, uf, options)?;
     Ok(Value::from(result))
 }
 
 fn call_rg_format(request: &Request) -> Result<Value, Failure> {
+    let uf = request.uf(1, "C-NORM-9")?;
     let value = request.text(0)?;
-    let uf = request.text(1)?;
     let result = rg::format(value, uf)?;
     Ok(Value::from(result))
 }
 
 fn call_rg_parse(request: &Request) -> Result<Value, Failure> {
+    let uf = request.uf(1, "C-NORM-9")?;
     let value = request.text(0)?;
-    let uf = request.text(1)?;
     let result = rg::parse(value, uf)?;
     Ok(Value::from(result))
 }
 
 fn call_rg_generate(request: &Request) -> Result<Value, Failure> {
-    let uf = request.option_text("uf")?;
+    let uf = request.option_uf("uf", "C-NORM-9")?;
     let formatted = request.flag("formatted")?;
     let options = rg::GenerateOptions { uf, formatted };
     let result = rg::generate_with(options)?;

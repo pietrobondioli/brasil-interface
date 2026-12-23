@@ -21,12 +21,26 @@ internal static class PisRegistry
             ["pis.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["pis.format"] = ["value"],
+            ["pis.generate"] = [],
+            ["pis.isValid"] = ["value"],
+            ["pis.parse"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {
             ["pis.isValid"] = r => Pis.IsValid(Args.Str(r, 0)),
             ["pis.format"] = r => Pis.Format(Args.Str(r, 0)),
             ["pis.parse"] = r => Pis.Parse(Args.Str(r, 0)),
-            ["pis.generate"] = r => Pis.Generate(new Pis.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
+            ["pis.generate"] = r =>
+            {
+                var options = new Pis.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) };
+                return Pis.Generate(options);
+            },
         };
 }

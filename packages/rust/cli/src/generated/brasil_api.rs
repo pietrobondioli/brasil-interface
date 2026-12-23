@@ -485,10 +485,10 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_brasil_api_cnpj(request: &Request) -> Result<Value, Failure> {
-    let cnpj = request.text(0)?;
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
+    let cnpj = request.text(0)?;
     let options = ClientOptions {
         base_url,
         timeout,
@@ -512,10 +512,10 @@ fn call_brasil_api_banks(request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_brasil_api_ddd(request: &Request) -> Result<Value, Failure> {
-    let ddd = request.text(0)?;
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
+    let ddd = request.text(0)?;
     let options = ClientOptions {
         base_url,
         timeout,
@@ -526,10 +526,10 @@ fn call_brasil_api_ddd(request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_brasil_api_holidays(request: &Request) -> Result<Value, Failure> {
-    let year = request.int(0)?;
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
+    let year = request.int(0);
     let options = ClientOptions {
         base_url,
         timeout,
@@ -553,10 +553,10 @@ fn call_brasil_api_fipe(request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_brasil_api_isbn(request: &Request) -> Result<Value, Failure> {
-    let isbn = request.text(0)?;
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
+    let isbn = request.text(0)?;
     let options = ClientOptions {
         base_url,
         timeout,
@@ -567,10 +567,10 @@ fn call_brasil_api_isbn(request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_brasil_api_ncm(request: &Request) -> Result<Value, Failure> {
-    let code = request.text(0)?;
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
+    let code = request.text(0)?;
     let options = ClientOptions {
         base_url,
         timeout,
@@ -594,10 +594,10 @@ fn call_brasil_api_pix_participants(request: &Request) -> Result<Value, Failure>
 }
 
 fn call_brasil_api_registro_br_availability(request: &Request) -> Result<Value, Failure> {
-    let domain = request.text(0)?;
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
+    let domain = request.text(0)?;
     let options = ClientOptions {
         base_url,
         timeout,
@@ -621,10 +621,10 @@ fn call_brasil_api_rates(request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_brasil_api_cptec(request: &Request) -> Result<Value, Failure> {
-    let city_id = request.int(0)?;
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
+    let city_id = request.int(0);
     let options = ClientOptions {
         base_url,
         timeout,

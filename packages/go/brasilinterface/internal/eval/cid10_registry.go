@@ -50,4 +50,10 @@ func init() {
 		"cid10.isValid": {},
 		"cid10.parse":   {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"cid10.format":  {"value"},
+		"cid10.get":     {"value"},
+		"cid10.isValid": {"value"},
+		"cid10.parse":   {"value"},
+	})
 }

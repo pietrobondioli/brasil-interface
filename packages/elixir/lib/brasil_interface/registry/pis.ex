@@ -8,22 +8,22 @@ defmodule BrasilInterface.Registry.Pis do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("pis.isValid") do
     call = fn [value], _o -> Pis.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("pis.format") do
     call = fn [value], _o -> Pis.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("pis.parse") do
     call = fn [value], _o -> Pis.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("pis.generate") do
     call = fn [], o -> Pis.generate(o) end
-    {:ok, {call, [formatted: :boolean]}}
+    {:ok, {call, 0, [formatted: :boolean]}}
   end
 
   def fetch(_id), do: :error

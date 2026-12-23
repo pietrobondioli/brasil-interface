@@ -3,7 +3,8 @@
 module BrasilInterface
   # CNPJ: company number, numeric or alphanumeric (cnpj.R1 to cnpj.R14).
   module Cnpj
-    SHAPE = Normalise::Shape.new(rule: "cnpj.R1", separators: " ./-", pattern: /\A[0-9A-Z]{12}[0-9]{2}\z/, upper: true)
+    SHAPE = Normalise::Shape.new(rule: "cnpj.R1", separators: " ./-", pattern: /\A[0-9A-Z]{12}[0-9]{2}\z/, upper: true,
+      steps: Normalise::Steps.new(symbol: "cnpj.R2", alphabet: "cnpj.R1", length: "cnpj.R1", chars: /[A-Z0-9]/))
     MASK = "dd.ddd.ddd/dddd-dd"
     W1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2].freeze
     W2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2].freeze

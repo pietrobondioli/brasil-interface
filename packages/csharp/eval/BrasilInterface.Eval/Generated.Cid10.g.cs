@@ -21,6 +21,16 @@ internal static class Cid10Registry
             ["cid10.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["cid10.format"] = ["value"],
+            ["cid10.get"] = ["value"],
+            ["cid10.isValid"] = ["value"],
+            ["cid10.parse"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {

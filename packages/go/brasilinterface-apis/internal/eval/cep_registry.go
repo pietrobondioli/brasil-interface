@@ -13,18 +13,22 @@ import (
 func init() {
 	maps.Copy(registry, map[string]entry{
 		"cep.getAddressInfo": func(a []any, o map[string]any) (any, error) {
-			v0, err := argString(a, 0)
+			opts, err := cepOpts(o)
 			if err != nil {
 				return nil, err
 			}
-			opts, err := cepOpts(o)
+			v0, err := argString(a, 0)
 			if err != nil {
 				return nil, err
 			}
 			return cep.GetAddressInfo(context.Background(), v0, opts...)
 		},
 		"cep.getInfoByAddress": func(a []any, o map[string]any) (any, error) {
-			v0, err := argString(a, 0)
+			opts, err := clientOpts(o)
+			if err != nil {
+				return nil, err
+			}
+			v0, err := argUF(a, 0, "C-NORM-9")
 			if err != nil {
 				return nil, err
 			}
@@ -36,15 +40,15 @@ func init() {
 			if err != nil {
 				return nil, err
 			}
-			opts, err := clientOpts(o)
-			if err != nil {
-				return nil, err
-			}
 			return cep.GetInfoByAddress(context.Background(), v0, v1, v2, opts...)
 		},
 	})
 	maps.Copy(optionKeys, map[string][]string{
 		"cep.getAddressInfo":   {"baseUrl", "provider", "timeout", "userAgent"},
 		"cep.getInfoByAddress": clientOptionKeys,
+	})
+	maps.Copy(paramNames, map[string][]string{
+		"cep.getAddressInfo":   {"cep"},
+		"cep.getInfoByAddress": {"uf", "city", "street"},
 	})
 }

@@ -20,6 +20,13 @@ final class GeneratedBank {
           Map.entry("bank.getByIspb", Set.of()),
           Map.entry("bank.list", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("bank.getByCode", List.of("code")),
+          Map.entry("bank.getByIspb", List.of("ispb")),
+          Map.entry("bank.list", List.of()));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "bank.getByCode" -> bankGetByCode(args);

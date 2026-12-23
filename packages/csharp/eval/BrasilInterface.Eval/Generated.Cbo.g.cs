@@ -21,6 +21,16 @@ internal static class CboRegistry
             ["cbo.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["cbo.format"] = ["value"],
+            ["cbo.get"] = ["value"],
+            ["cbo.isValid"] = ["value"],
+            ["cbo.parse"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {

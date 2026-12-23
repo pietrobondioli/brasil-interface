@@ -15,6 +15,12 @@ final Shape _shape = Shape(
   separators: ' ',
   upper: false,
   pattern: RegExp(r'^[0-9]{15}$'),
+  steps: const Steps(
+    symbol: 'cns.R2',
+    alphabet: 'cns.R2',
+    length: 'cns.R1',
+    chars: digits,
+  ),
 );
 const List<int> _weights = [15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
 
@@ -26,12 +32,10 @@ bool isValid(String value) {
 }
 
 /// The 15 canonical digits, with no mask (DEC-105). Checks the shape only.
-String format(String value) =>
-    canonicalOrRefuseChar('cns.format', value, _shape, digits, 'cns.R2');
+String format(String value) => canonicalOrThrow('cns.format', value, _shape);
 
 /// The 15-digit canonical form. Checks the shape only.
-String parse(String value) =>
-    canonicalOrRefuseChar('cns.parse', value, _shape, digits, 'cns.R2');
+String parse(String value) => canonicalOrThrow('cns.parse', value, _shape);
 
 /// The first digit names the type (DEC-104): 1 or 2 is definitive, 7, 8 or 9
 /// provisional.

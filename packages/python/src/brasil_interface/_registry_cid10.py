@@ -8,22 +8,26 @@ from typing import Any, Final
 from brasil_interface import cid10
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "cid10.isValid": (
         lambda a, _o: cid10.is_valid(a[0]),
+        1,
         (),
     ),
     "cid10.format": (
         lambda a, _o: cid10.format(a[0]),
+        1,
         (),
     ),
     "cid10.parse": (
         lambda a, _o: cid10.parse(a[0]),
+        1,
         (),
     ),
     "cid10.get": (
         lambda a, _o: cid10.get(a[0]),
+        1,
         (),
     ),
 }

@@ -21,6 +21,14 @@ final class GeneratedCid10 {
           Map.entry("cid10.isValid", Set.of()),
           Map.entry("cid10.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("cid10.format", List.of("value")),
+          Map.entry("cid10.get", List.of("value")),
+          Map.entry("cid10.isValid", List.of("value")),
+          Map.entry("cid10.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "cid10.isValid" -> cid10IsValid(args);

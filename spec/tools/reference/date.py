@@ -150,6 +150,8 @@ def shift(contract: dict[str, Any], args: list[object], opts: dict[str, Any], st
     """Give the n-th business day from the date: addBusinessDays (step 1), subBusinessDays (-1). R18, R19."""
     cal = Calendar(scope(contract, opts))  # options first (C-SIG-12)
     n = args[1]
+    if isinstance(n, float) and n.is_integer():  # 1e20 is a whole number (DEC-336)
+        n = int(n)
     if not isinstance(n, int) or isinstance(n, bool) or n < 0:
         raise RefError(kind="invalid_argument")
     d = iso_date(args[0])

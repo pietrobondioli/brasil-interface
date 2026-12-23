@@ -76,7 +76,7 @@ final class RgTest extends TestCase
         self::assertFalse(Rg::isValid('X27998112', 'MG', checkDigit: false));
     }
 
-    public function testAnUnknownOrNonAsciiUfIsInvalidArgumentNamingUfWithRgR1(): void
+    public function testAnUnknownOrNonAsciiUfIsInvalidArgumentNamingUf(): void
     {
         foreach (['XX', '', 'S', "\xff", 'ＳＰ'] as $uf) {
             try {
@@ -86,7 +86,7 @@ final class RgTest extends TestCase
                 self::assertSame(ErrorKind::InvalidArgument, $e->kind);
                 self::assertSame('rg.isValid', $e->function);
                 self::assertSame('uf', $e->field);
-                self::assertSame('rg.R1', $e->rule);
+                self::assertSame('C-NORM-9', $e->rule);
             }
         }
     }
@@ -224,7 +224,7 @@ final class RgTest extends TestCase
         } catch (BrasilInterfaceException $e) {
             self::assertSame(ErrorKind::InvalidArgument, $e->kind);
             self::assertSame('uf', $e->field);
-            self::assertSame('rg.R1', $e->rule);
+            self::assertSame('C-NORM-9', $e->rule);
         }
     }
 

@@ -8,14 +8,16 @@ from typing import Any, Final
 from brasil_interface import gtin
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "gtin.isValid": (
         lambda a, _o: gtin.is_valid(a[0]),
+        1,
         (),
     ),
     "gtin.getInfo": (
         lambda a, _o: gtin.get_info(a[0]),
+        1,
         (),
     ),
 }

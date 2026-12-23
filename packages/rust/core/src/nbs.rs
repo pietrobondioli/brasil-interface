@@ -11,11 +11,17 @@
 use crate::Error;
 use crate::error::invalid_input;
 use crate::generated_nbs_codes::NBS_CODES;
-use crate::norm::{self, mask};
+use crate::norm::{self, Shape, mask};
 
-const SEPARATORS: [char; 2] = ['.', ' '];
+const SHAPE: Shape = Shape {
+    separators: &['.', ' '],
+    alnum: false,
+    lengths: &[9],
+    rule: "nbs.R1",
+    steps: None,
+};
 const MASK: &str = "d.dddd.dd.dd";
-const RULE: &str = "nbs.R4";
+const RULE: &str = "nbs.R1";
 
 /// Result of [`get`] (`nbs.R3`).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -29,7 +35,7 @@ pub struct NbsInfo {
 /// Drop the dots and spaces, then check nine digits with the first of them 1 (`nbs.R4`). Every
 /// shape error names `nbs.R4`.
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    let digits = norm::canonical(function, value, &SEPARATORS, false, &[9], RULE)?;
+    let digits = norm::canonical(function, value, &SHAPE)?;
     if digits.starts_with('1') {
         Ok(digits)
     } else {
@@ -137,11 +143,11 @@ mod tests {
     }
 
     #[test]
-    fn names_nbs_r4_for_a_wrong_shape() {
+    fn names_nbs_r1_for_a_wrong_shape() {
         for v in ["1.0101.11", "2.0101.11.00", "", "1-0101-11-00"] {
-            assert_eq!(parse(v).unwrap_err().rule, "nbs.R4", "{v}");
+            assert_eq!(parse(v).unwrap_err().rule, "nbs.R1", "{v}");
             assert_eq!(format(v).unwrap_err().kind.as_str(), "invalid_input");
         }
-        assert_eq!(parse(&"1".repeat(300)).unwrap_err().rule, "nbs.R4");
+        assert_eq!(parse(&"1".repeat(300)).unwrap_err().rule, "nbs.R1");
     }
 }

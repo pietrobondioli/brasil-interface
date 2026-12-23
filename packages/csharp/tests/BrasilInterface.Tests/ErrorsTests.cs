@@ -35,12 +35,4 @@ public class ErrorsTests
         Assert.Equal("options", error.Field);
         Assert.Equal("C-OPT-2", error.Rule);
     }
-
-    [Fact]
-    public void ANullOptionsObjectNamesOptionsAsItsField()
-    {
-        BrasilInterfaceException error = Assert.Throws<BrasilInterfaceException>(() => BrDate.IsHoliday("2026-01-01", null));
-        Assert.Equal(ErrorKind.InvalidArgument, error.Kind);
-        Assert.Equal("options", error.Field);
-    }
 }

@@ -20,11 +20,20 @@ internal static class AreaCodeRegistry
             ["areaCode.listByState"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["areaCode.getByMunicipalityCode"] = ["code"],
+            ["areaCode.getInfo"] = ["ddd"],
+            ["areaCode.listByState"] = ["uf"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {
             ["areaCode.getByMunicipalityCode"] = r => AreaCode.GetByMunicipalityCode(Args.Str(r, 0)),
             ["areaCode.getInfo"] = r => AreaCode.GetInfo(Args.Str(r, 0)),
-            ["areaCode.listByState"] = r => AreaCode.ListByState(Args.Str(r, 0)),
+            ["areaCode.listByState"] = r => AreaCode.ListByState(Args.UfArg(r, 0, "C-NORM-9")),
         };
 }

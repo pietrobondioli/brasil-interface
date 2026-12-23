@@ -21,6 +21,16 @@ internal static class IbanRegistry
             ["iban.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["iban.format"] = ["value"],
+            ["iban.getInfo"] = ["value"],
+            ["iban.isValid"] = ["value"],
+            ["iban.parse"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {

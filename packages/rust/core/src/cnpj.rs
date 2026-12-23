@@ -12,11 +12,20 @@
 use crate::check::{alnum_values, digit_is, mod11_complement, note_letters, text, weighted};
 use crate::error::{bad_check_digit, invalid_input};
 use crate::explain::{Outcome, Recorder, Trace};
-use crate::norm::{canonical as normalise, mask};
+use crate::norm::{Shape, Steps, canonical as normalise, mask};
 use crate::{Error, random};
 
-const SEPARATORS: [char; 4] = ['.', '/', '-', ' '];
-const LENGTHS: [usize; 1] = [14];
+const SHAPE: Shape = Shape {
+    separators: &['.', '/', '-', ' '],
+    alnum: true,
+    lengths: &[14],
+    rule: "cnpj.R1",
+    steps: Some(Steps {
+        symbol: "cnpj.R2",
+        alphabet: "cnpj.R1",
+        length: "cnpj.R1",
+    }),
+};
 const MASK: &str = "dd.ddd.ddd/dddd-dd";
 
 /// Options for [`generate_with`]. The default is 14 characters.
@@ -38,7 +47,7 @@ pub struct CnpjInfo {
 }
 
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    let s = normalise(function, value, &SEPARATORS, true, &LENGTHS, "cnpj.R1")?;
+    let s = normalise(function, value, &SHAPE)?;
     if s.chars().skip(12).all(|c| c.is_ascii_digit()) {
         Ok(s)
     } else {

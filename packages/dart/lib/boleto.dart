@@ -70,24 +70,18 @@ final class BoletoInfo {
       'companyId: $companyId)';
 }
 
-/// A value of the right shape: its 44-digit barcode, and whether its check
-/// digits match.
-typedef _Reading = ({String barcode, bool digitsOk});
-
-// R1, R3, R8: a barcode or a bank line, or an arrecadacao barcode or line.
+// R1, R2: 44, 47 or 48 digits.
 final Shape _shape = Shape(
   rule: 'boleto.R1',
   separators: '.- ',
   upper: false,
-  pattern: RegExp(
-    r'^(?:8[0-9][6-9][0-9]{41}(?:[0-9]{4})?|[0-79][0-9]{43}(?:[0-9]{3})?)$',
+  pattern: RegExp(r'^(?:[0-9]{44}|[0-9]{47,48})$'),
+  steps: const Steps(
+    symbol: 'boleto.R2',
+    alphabet: 'boleto.R2',
+    length: 'boleto.R1',
+    chars: digits,
   ),
-);
-final Shape _barcode = Shape(
-  rule: 'boleto.R15',
-  separators: '.- ',
-  upper: false,
-  pattern: RegExp(r'^[0-9]{44}$'),
 );
 const int _bankLine = 47;
 const int _slipLine = 48;
@@ -165,32 +159,46 @@ String _barcodeOf(String s) {
   return s;
 }
 
-/// The barcode of [value] and whether its check digits match, or null when the
-/// shape is wrong.
-_Reading? _read(String value) {
-  final s = canonical(value, _shape);
-  if (s == null) return null;
+/// The rule the first digits of [s] break for its length, or null (R3, R8).
+String? _kindRule(String s) {
+  final slip = s.startsWith('8');
+  if (s.length == (slip ? _bankLine : _slipLine)) return 'boleto.R3';
+  return slip && !'6789'.contains(s[2]) ? 'boleto.R8' : null;
+}
+
+/// The rule of the first check digit of [s] that is wrong, or null (R4, R5, R9,
+/// R10).
+String? _wrongDigitRule(String s) {
   final barcode = _barcodeOf(s);
   final bank = !s.startsWith('8');
   final dvAt = bank ? 4 : 3;
   final rest = barcode.substring(0, dvAt) + barcode.substring(dvAt + 1);
   final dv = valueAt(barcode, dvAt);
   if (bank) {
+    if (_bankDac(rest) != dv) return 'boleto.R4';
     final fields = s.length == _bankLine
         ? [for (final (a, b) in _bankFields) s.substring(a, b)]
         : <String>[];
-    return (
-      barcode: barcode,
-      digitsOk: _bankDac(rest) == dv && _partsOk(fields, _mod10),
-    );
+    return _partsOk(fields, _mod10) ? null : 'boleto.R5';
   }
+  final check = _blockCheck(s);
+  if (check(rest) != dv) return 'boleto.R9';
   final blocks = s.length == _slipLine
       ? [for (final at in _slipBlocks) s.substring(at, at + 12)]
       : <String>[];
-  final check = _blockCheck(s);
-  return (
-    barcode: barcode,
-    digitsOk: check(rest) == dv && _partsOk(blocks, check),
+  return _partsOk(blocks, check) ? null : 'boleto.R10';
+}
+
+/// The 44 digits of a barcode, or `invalid_input` raised by [fn]: a payment
+/// line is not a barcode (R15).
+String _barcodeOrThrow(String fn, String value) {
+  final s = canonicalOrThrow(fn, value, _shape);
+  if (s.length == 44) return s;
+  throw BrasilInterfaceException(
+    ErrorKind.invalidInput,
+    fn,
+    '$fn: value is a payment line, not a barcode',
+    rule: 'boleto.R15',
   );
 }
 
@@ -245,7 +253,7 @@ int _windowStart(String? asOf) {
     throw badArgument(
       'boleto.getInfo',
       'asOf',
-      'boleto.R23',
+      'C-OPT-2',
       'asOf is not an ISO date',
     );
   }
@@ -275,33 +283,38 @@ BoletoInfo _slipInfo(String barcode) {
 
 /// Whether [value] is a boleto whose check digits match (R15). Never throws
 /// for a bad value.
-bool isValid(String value) => _read(value)?.digitsOk ?? false;
+bool isValid(String value) {
+  final s = canonical(value, _shape);
+  return s != null && _kindRule(s) == null && _wrongDigitRule(s) == null;
+}
 
 /// The barcode only, 44 digits. No check digit is checked (R15). Throws
 /// `invalid_input` for a bad shape.
-String parse(String value) => canonicalOrThrow('boleto.parse', value, _barcode);
+String parse(String value) => _barcodeOrThrow('boleto.parse', value);
 
 /// The fields of a valid boleto. [asOf] (an ISO date) picks the 9000-day window
 /// of the due date (R19). Throws `invalid_input`, `invalid_check_digit`,
 /// `invalid_argument` or `unsupported` (bank 988 is on hold).
 BoletoInfo getInfo(String value, {String? asOf}) {
   final from = _windowStart(asOf);
-  final reading = _read(value);
-  if (reading == null) {
+  final s = canonicalOrThrow('boleto.getInfo', value, _shape);
+  final kindRule = _kindRule(s);
+  if (kindRule != null) {
     throw _fail(
       ErrorKind.invalidInput,
-      'boleto.R14',
+      kindRule,
       'value is not a barcode or a payment line',
     );
   }
-  if (!reading.digitsOk) {
+  final digitRule = _wrongDigitRule(s);
+  if (digitRule != null) {
     throw _fail(
       ErrorKind.invalidCheckDigit,
-      'boleto.R14',
+      digitRule,
       'check digits do not match',
     );
   }
-  final barcode = reading.barcode;
+  final barcode = _barcodeOf(s);
   if (barcode.startsWith('8')) return _slipInfo(barcode);
   final bankCode = barcode.substring(0, 3);
   if (bankCode == '988') {
@@ -349,13 +362,14 @@ String _ldOf(String s) {
 /// the check digits. Throws `invalid_input` for a bad shape, and for an
 /// arrecadacao identifier outside 6 to 9 (R8).
 String format(String value) {
-  final s = canonicalOrThrow('boleto.format', value, _barcode);
-  if (s.startsWith('8') && !'6789'.contains(s[2])) {
-    throw const BrasilInterfaceException(
+  final s = _barcodeOrThrow('boleto.format', value);
+  final rule = _kindRule(s);
+  if (rule != null) {
+    throw BrasilInterfaceException(
       ErrorKind.invalidInput,
       'boleto.format',
       'boleto.format: the identifier of an arrecadacao barcode is not 6 to 9',
-      rule: 'boleto.R8',
+      rule: rule,
     );
   }
   return _ldOf(s);

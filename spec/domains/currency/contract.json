@@ -352,7 +352,7 @@
           "name": "fourteen",
           "type": "enum<quatorze,catorze>",
           "default": "quatorze",
-          "rule": "currency.R13"
+          "rule": "C-OPT-2"
         }
       ],
       "returns": {
@@ -1406,7 +1406,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "out_of_range"
+          "kind": "out_of_range",
+          "rule": "currency.R16"
         }
       },
       "rules": [
@@ -1429,7 +1430,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "out_of_range"
+          "kind": "out_of_range",
+          "rule": "currency.R16"
         }
       },
       "rules": [
@@ -1574,7 +1576,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-2"
         }
       },
       "rules": [
@@ -1599,7 +1602,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-1"
         }
       },
       "rules": [
@@ -1622,7 +1626,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R1"
         }
       },
       "rules": [
@@ -1643,7 +1648,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R1"
         }
       },
       "rules": [
@@ -1664,7 +1670,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R1"
         }
       },
       "rules": [
@@ -1685,7 +1692,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R1"
         }
       },
       "rules": [
@@ -1706,7 +1714,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R1"
         }
       },
       "rules": [
@@ -1727,7 +1736,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R1"
         }
       },
       "rules": [
@@ -1748,7 +1758,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R1"
         }
       },
       "rules": [
@@ -1771,7 +1782,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R1"
         }
       },
       "rules": [
@@ -1792,7 +1804,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R1"
         }
       },
       "rules": [
@@ -1813,7 +1826,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R1"
         }
       },
       "rules": [
@@ -1834,7 +1848,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R1"
         }
       },
       "rules": [
@@ -1855,7 +1870,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R1"
         }
       },
       "rules": [
@@ -1938,7 +1954,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R1"
         }
       },
       "rules": [
@@ -1959,7 +1976,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R1"
         }
       },
       "rules": [
@@ -1980,7 +1998,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R1"
         }
       },
       "rules": [
@@ -2037,7 +2056,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R1"
         }
       },
       "rules": [
@@ -2444,7 +2464,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -2465,7 +2486,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -2486,7 +2508,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -2507,7 +2530,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -2528,7 +2552,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -2549,7 +2574,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -2570,7 +2596,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -2591,7 +2618,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -2612,7 +2640,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -2633,7 +2662,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -2654,7 +2684,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -2675,7 +2706,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -2696,7 +2728,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -2717,7 +2750,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -2738,7 +2772,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -2759,7 +2794,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -2780,7 +2816,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -2801,7 +2838,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -2822,7 +2860,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -2843,7 +2882,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R21"
         }
       },
       "rules": [
@@ -2864,7 +2904,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R21"
         }
       },
       "rules": [
@@ -2885,7 +2926,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R21"
         }
       },
       "rules": [
@@ -2906,7 +2948,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R21"
         }
       },
       "rules": [
@@ -2927,7 +2970,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R21"
         }
       },
       "rules": [
@@ -2948,7 +2992,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R21"
         }
       },
       "rules": [
@@ -2969,7 +3014,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R21"
         }
       },
       "rules": [
@@ -2990,7 +3036,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R23"
         }
       },
       "rules": [
@@ -3011,7 +3058,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R23"
         }
       },
       "rules": [
@@ -3032,7 +3080,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R23"
         }
       },
       "rules": [
@@ -3053,7 +3102,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R23"
         }
       },
       "rules": [
@@ -3074,7 +3124,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R23"
         }
       },
       "rules": [
@@ -3095,7 +3146,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R23"
         }
       },
       "rules": [
@@ -3116,7 +3168,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -3139,7 +3192,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "currency.R20"
         }
       },
       "rules": [
@@ -3164,7 +3218,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-1"
         }
       },
       "rules": [
@@ -3178,6 +3233,46 @@
         "unknown-option"
       ],
       "id": "currency.parse.0055"
+    },
+    {
+      "id": "currency.convertToWords.0072",
+      "fn": "currency.convertToWords",
+      "args": [
+        "14"
+      ],
+      "options": {
+        "fourteen": null
+      },
+      "expect": {
+        "returns": "quatorze reais"
+      },
+      "rules": [
+        "currency.R13"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-2"
+      }
+    },
+    {
+      "id": "currency.parse.0056",
+      "fn": "currency.parse",
+      "args": [
+        "+1,00"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "currency.R20"
+        }
+      },
+      "rules": [
+        "currency.R20"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-3"
+      }
     }
   ]
 }

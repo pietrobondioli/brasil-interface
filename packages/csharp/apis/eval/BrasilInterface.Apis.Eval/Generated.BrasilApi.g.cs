@@ -29,19 +29,80 @@ internal static class BrasilApiRegistry
             ["brasilApi.registroBrAvailability"] = ["baseUrl", "timeout", "userAgent"],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["brasilApi.banks"] = [],
+            ["brasilApi.cnpj"] = ["cnpj"],
+            ["brasilApi.cptec"] = ["cityId"],
+            ["brasilApi.ddd"] = ["ddd"],
+            ["brasilApi.fipe"] = [],
+            ["brasilApi.holidays"] = ["year"],
+            ["brasilApi.isbn"] = ["isbn"],
+            ["brasilApi.ncm"] = ["code"],
+            ["brasilApi.pixParticipants"] = [],
+            ["brasilApi.rates"] = [],
+            ["brasilApi.registroBrAvailability"] = ["domain"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, Task<object?>>> Calls =
         new Dictionary<string, Func<JsonElement, Task<object?>>>
         {
-            ["brasilApi.cnpj"] = async r => await BrasilApi.CnpjAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.banks"] = async r => await BrasilApi.BanksAsync(new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.ddd"] = async r => await BrasilApi.DddAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.holidays"] = async r => await BrasilApi.HolidaysAsync(Args.Whole(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.fipe"] = async r => await BrasilApi.FipeAsync(new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.isbn"] = async r => await BrasilApi.IsbnAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.ncm"] = async r => await BrasilApi.NcmAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.pixParticipants"] = async r => await BrasilApi.PixParticipantsAsync(new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.registroBrAvailability"] = async r => await BrasilApi.RegistroBrAvailabilityAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.rates"] = async r => await BrasilApi.RatesAsync(new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["brasilApi.cptec"] = async r => await BrasilApi.CptecAsync(Args.Whole(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
+            ["brasilApi.cnpj"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await BrasilApi.CnpjAsync(Args.Str(r, 0), options).ConfigureAwait(false);
+            },
+            ["brasilApi.banks"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await BrasilApi.BanksAsync(options).ConfigureAwait(false);
+            },
+            ["brasilApi.ddd"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await BrasilApi.DddAsync(Args.Str(r, 0), options).ConfigureAwait(false);
+            },
+            ["brasilApi.holidays"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await BrasilApi.HolidaysAsync(Args.Whole(r, 0), options).ConfigureAwait(false);
+            },
+            ["brasilApi.fipe"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await BrasilApi.FipeAsync(options).ConfigureAwait(false);
+            },
+            ["brasilApi.isbn"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await BrasilApi.IsbnAsync(Args.Str(r, 0), options).ConfigureAwait(false);
+            },
+            ["brasilApi.ncm"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await BrasilApi.NcmAsync(Args.Str(r, 0), options).ConfigureAwait(false);
+            },
+            ["brasilApi.pixParticipants"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await BrasilApi.PixParticipantsAsync(options).ConfigureAwait(false);
+            },
+            ["brasilApi.registroBrAvailability"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await BrasilApi.RegistroBrAvailabilityAsync(Args.Str(r, 0), options).ConfigureAwait(false);
+            },
+            ["brasilApi.rates"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await BrasilApi.RatesAsync(options).ConfigureAwait(false);
+            },
+            ["brasilApi.cptec"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await BrasilApi.CptecAsync(Args.Whole(r, 0), options).ConfigureAwait(false);
+            },
         };
 }

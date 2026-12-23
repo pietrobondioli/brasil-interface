@@ -49,11 +49,11 @@ void main() {
   );
 
   test(
-    'format raises invalid_input with rule R1 for a value of the wrong shape',
+    'format raises invalid_input with R2 for a symbol and R1 for the length',
     () {
       expect(
         () => legal_process.format('0122386/69.2025.1.00.0000'),
-        invalidInput('legalProcess.format', 'legalProcess.R1'),
+        invalidInput('legalProcess.format', 'legalProcess.R2'),
       );
       expect(
         () => legal_process.format('1234'),

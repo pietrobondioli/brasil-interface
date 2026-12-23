@@ -1,7 +1,7 @@
 import { badArgument } from "../errors.js";
 import { DIGITS, mask, randomChars, valueAt } from "../digits.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
-import { flagOf, rejectUndeclared } from "../options.js";
+import { flagOf, isAbsent, rejectUndeclared } from "../options.js";
 
 /** Options for {@link generate}. */
 export interface GenerateOptions {
@@ -87,19 +87,13 @@ export function convertToMercosul(value: string): string {
  */
 export function generate(options?: GenerateOptions): string {
   rejectUndeclared("licensePlate.generate", ["formatted", "plateFormat"], options);
-  const formatted = flagOf(
-    "licensePlate.generate",
-    "formatted",
-    options?.formatted,
-    "licensePlate.R8",
-  );
-  const plateFormat: unknown =
-    options?.plateFormat === undefined ? "mercosul" : options.plateFormat;
+  const formatted = flagOf("licensePlate.generate", "formatted", options?.formatted);
+  const plateFormat: unknown = isAbsent(options?.plateFormat) ? "mercosul" : options?.plateFormat;
   if (plateFormat !== "mercosul" && plateFormat !== "legacy") {
     throw badArgument(
       "licensePlate.generate",
       "plateFormat",
-      "licensePlate.R13",
+      "C-OPT-2",
       "plateFormat must be mercosul or legacy",
     );
   }

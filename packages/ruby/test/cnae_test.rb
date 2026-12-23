@@ -58,7 +58,7 @@ class CnaeTest < Minitest::Test
   def test_names_the_rule_a_bad_value_breaks
     {
       "49.29902" => "cnae.R3", "49.29-9-02" => "cnae.R3", "4929-9-02" => "cnae.R3", "4929-9/0" => "cnae.R3",
-      "4929x02" => "cnae.R1", "4929É02" => "cnae.R1", "４９２９９０２" => "cnae.R1", "4929\n902" => "cnae.R1",
+      "4929x02" => "cnae.R1", "4929É02" => "cnae.R3", "４９２９９０２" => "cnae.R3", "4929\n902" => "cnae.R3",
       "492990" => "cnae.R1", "" => "cnae.R1", "#{CAP_OK} " => "cnae.R1", "4929_902" => "cnae.R3"
     }.each do |v, rule|
       assert_error(:invalid_input, "cnae.parse", rule) { CNAE.parse(v) }

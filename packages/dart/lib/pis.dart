@@ -15,6 +15,12 @@ final Shape _shape = Shape(
   separators: ' .-',
   upper: false,
   pattern: RegExp(r'^[0-9]{11}$'),
+  steps: const Steps(
+    symbol: 'pis.R2',
+    alphabet: 'pis.R1',
+    length: 'pis.R1',
+    chars: digits,
+  ),
 );
 const String _mask = 'ddd.ddddd.dd-d';
 const List<int> _w = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2];

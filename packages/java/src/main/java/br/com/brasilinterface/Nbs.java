@@ -9,7 +9,7 @@ import org.jspecify.annotations.Nullable;
 public final class Nbs {
   // C-NORM-3: the dot and the space are removed. Nine digits, the first of them 1 (R1, R4).
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape(". ", false, Pattern.compile("1[0-9]{8}"), "nbs.R4");
+      new Normalise.Shape(". ", false, Pattern.compile("1[0-9]{8}"), "nbs.R1");
   private static final String MASK = "d.dddd.dd.dd";
   private static final List<NbsInfo> ROWS = rows(NbsCodesData.ROWS);
 

@@ -26,7 +26,7 @@ public static class Vin
     /// <summary>True when the value is a valid VIN under the options. Raises invalid_argument for a mode that is not a Mode (C-OPT-2).</summary>
     public static bool IsValid(string? value, IsValidOptions? options)
     {
-        Options.Require(options, "vin.isValid");
+        options ??= new IsValidOptions();
         if (!Enum.IsDefined(options.Mode))
         {
             throw BrasilInterfaceException.BadArgument("vin.isValid", "mode", "C-OPT-2", "mode must be Permissive or Strict");

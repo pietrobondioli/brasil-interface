@@ -1,5 +1,5 @@
 module BrasilInterface
   module Apis
-    REGISTRY: Hash[String, [^(Array[untyped], Hash[Symbol, untyped]) -> untyped, Array[String]]]
+    REGISTRY: Hash[String, [^(Array[untyped], Hash[Symbol, untyped]) -> untyped, Integer, Array[String]]]
   end
 end

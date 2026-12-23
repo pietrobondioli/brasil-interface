@@ -7,7 +7,7 @@ const CNPJ = "12ABC34501DE35";
 const BAD = { kind: "invalid_argument", field: "options" };
 
 describe("an options value", () => {
-  it.each(["strict", 1, true, null, ["mode"], new Map([["mode", "strict"]])])(
+  it.each(["strict", 1, true, ["mode"], new Map([["mode", "strict"]])])(
     "is refused when it is %o",
     (options) => {
       expect(thrown(() => voterId.isValid("000000000108", options as never))).toMatchObject({

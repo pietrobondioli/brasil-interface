@@ -5,8 +5,8 @@
 module BrasilInterface
   module Apis
     REGISTRY.merge!({
-      "cep.getAddressInfo" => [->(args, opts) { Cep.public_send(:get_address_info, *args, **opts.to_h { |k, v| [k, (v.is_a?(String) && %i[provider].include?(k)) ? v.to_sym : v] }) }, %w[provider baseUrl timeout userAgent]],
-      "cep.getInfoByAddress" => [->(args, opts) { Cep.public_send(:get_info_by_address, *args, **opts) }, %w[baseUrl timeout userAgent]]
+      "cep.getAddressInfo" => [->(args, opts) { Cep.public_send(:get_address_info, *args, **opts.to_h { |k, v| [k, (v.is_a?(String) && %i[provider].include?(k)) ? v.to_sym : v] }) }, 1, %w[provider baseUrl timeout userAgent]],
+      "cep.getInfoByAddress" => [->(args, opts) { Cep.public_send(:get_info_by_address, *args, **opts) }, 3, %w[baseUrl timeout userAgent]]
     })
   end
 end

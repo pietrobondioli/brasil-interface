@@ -41,8 +41,8 @@ public class SuframaTests
     [InlineData("20.012.345-9", "suframa.R2")] // a symbol
     [InlineData("200 123 459", "suframa.R2")] // an inner space
     [InlineData("12345678A", "suframa.R1")] // a letter
-    [InlineData("12345678\u00B2", "suframa.R1")] // a number that is not a decimal digit
-    [InlineData("\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668", "suframa.R1")] // non-ASCII digits
+    [InlineData("12345678\u00B2", "suframa.R2")] // a number that is not a decimal digit
+    [InlineData("\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668", "suframa.R2")] // non-ASCII digits
     [InlineData("001234560", "suframa.R4")] // a 00 prefix, with a right check digit
     [InlineData("1234567890", "suframa.R1")] // the length
     [InlineData("", "suframa.R1")]

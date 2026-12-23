@@ -14,14 +14,14 @@ final class LegalNatureRegistry
     public static function calls(): array
     {
         return [
-            'legalNature.isValid' => static fn(array $args, array $options): mixed => LegalNature::isValid(\BrasilInterface\Generated\Readers::argText('legalNature.isValid', 'value', $args[0])),
-            'legalNature.format' => static fn(array $args, array $options): mixed => LegalNature::format(\BrasilInterface\Generated\Readers::argText('legalNature.format', 'value', $args[0])),
-            'legalNature.parse' => static fn(array $args, array $options): mixed => LegalNature::parse(\BrasilInterface\Generated\Readers::argText('legalNature.parse', 'value', $args[0])),
+            'legalNature.isValid' => static fn(array $args, array $options): mixed => LegalNature::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'legalNature.format' => static fn(array $args, array $options): mixed => LegalNature::format(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'legalNature.parse' => static fn(array $args, array $options): mixed => LegalNature::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
             'legalNature.generate' => static fn(array $args, array $options): mixed => LegalNature::generate(),
-            'legalNature.get' => static fn(array $args, array $options): mixed => LegalNature::get(\BrasilInterface\Generated\Readers::argText('legalNature.get', 'value', $args[0])),
-            'legalNature.getDescription' => static fn(array $args, array $options): mixed => LegalNature::getDescription(\BrasilInterface\Generated\Readers::argText('legalNature.getDescription', 'value', $args[0])),
+            'legalNature.get' => static fn(array $args, array $options): mixed => LegalNature::get(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'legalNature.getDescription' => static fn(array $args, array $options): mixed => LegalNature::getDescription(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
             'legalNature.list' => static fn(array $args, array $options): mixed => LegalNature::list(),
-            'legalNature.listByCategory' => static fn(array $args, array $options): mixed => LegalNature::listByCategory(\BrasilInterface\Generated\Readers::argText('legalNature.listByCategory', 'category', $args[0])),
+            'legalNature.listByCategory' => static fn(array $args, array $options): mixed => LegalNature::listByCategory(category: \BrasilInterface\Generated\Readers::argText('category', $args[0])),
         ];
     }
 
@@ -37,6 +37,21 @@ final class LegalNatureRegistry
             'legalNature.list' => [],
             'legalNature.listByCategory' => [],
             'legalNature.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'legalNature.format' => ['value'],
+            'legalNature.generate' => [],
+            'legalNature.get' => ['value'],
+            'legalNature.getDescription' => ['value'],
+            'legalNature.isValid' => ['value'],
+            'legalNature.list' => [],
+            'legalNature.listByCategory' => ['category'],
+            'legalNature.parse' => ['value'],
         ];
     }
 }

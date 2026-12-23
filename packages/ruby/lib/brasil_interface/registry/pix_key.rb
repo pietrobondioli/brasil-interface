@@ -4,7 +4,7 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "pixKey.isValid" => [->(args, _opts) { PixKey.public_send(:valid?, *args) }, %w[]],
-    "pixKey.getInfo" => [->(args, _opts) { PixKey.public_send(:get_info, *args) }, %w[]]
+    "pixKey.isValid" => [->(args, _opts) { PixKey.public_send(:valid?, *args) }, 1, %w[]],
+    "pixKey.getInfo" => [->(args, _opts) { PixKey.public_send(:get_info, *args) }, 1, %w[]]
   })
 end

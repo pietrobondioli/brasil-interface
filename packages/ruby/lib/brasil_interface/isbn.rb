@@ -7,7 +7,8 @@ module BrasilInterface
     # The parts of a valid ISBN-13, as `get_info` gives them (C-NULL-2).
     IsbnInfo = Data.define(:canonical, :prefix, :check_digit)
 
-    SHAPE = Normalise::Shape.new(rule: "isbn.R1", separators: "- ", pattern: /\A[0-9]{13}\z/, upper: false)
+    SHAPE = Normalise::Shape.new(rule: "isbn.R1", separators: "- ", pattern: /\A[0-9]{13}\z/, upper: false,
+      steps: Normalise::Steps.new(symbol: "isbn.R2", alphabet: "isbn.R2", length: "isbn.R1", chars: /[0-9]/, size: 13))
     WEIGHTS = Array.new(12) { |i| i.even? ? 1 : 3 }.freeze # isbn.R4: weights 1 and 3 from the left
 
     module_function
@@ -38,13 +39,8 @@ module BrasilInterface
       IsbnInfo.new(canonical: s, prefix: s[0, 3].to_s, check_digit: s[12].to_s)
     end
 
-    # The canonical 13 digits, or invalid_input naming isbn.R2 for a character that is neither a digit nor a separator,
-    # and isbn.R1 for the length, a non-text or a value over the cap (C-NORM-8).
-    def shaped(fn, value)
-      bare = Normalise.bounded(value)&.delete(SHAPE.separators)
-      rule = bare&.match?(/[^0-9]/) ? "isbn.R2" : SHAPE.rule
-      Normalise.canonical!(fn, value, SHAPE, rule)
-    end
+    # The canonical 13 digits, or invalid_input naming isbn.R2 for a symbol or a letter and isbn.R1 for the length (C-NORM-8).
+    def shaped(fn, value) = Normalise.canonical!(fn, value, SHAPE)
 
     def checked(fn, value)
       s = shaped(fn, value)

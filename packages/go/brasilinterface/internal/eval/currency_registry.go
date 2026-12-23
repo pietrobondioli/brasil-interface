@@ -19,14 +19,14 @@ func init() {
 			return currency.Format(v0)
 		},
 		"currency.convertToWords": func(a []any, o map[string]any) (any, error) {
-			v0, err := argString(a, 0)
-			if err != nil {
-				return nil, err
-			}
 			opts, err := enumOpts(o, "fourteen", map[string]currency.Fourteen{
 				"quatorze": currency.FourteenQuatorze,
 				"catorze":  currency.FourteenCatorze,
 			}, currency.WithFourteen)
+			if err != nil {
+				return nil, err
+			}
+			v0, err := argString(a, 0)
 			if err != nil {
 				return nil, err
 			}
@@ -44,5 +44,10 @@ func init() {
 		"currency.convertToWords": {"fourteen"},
 		"currency.format":         {},
 		"currency.parse":          {},
+	})
+	maps.Copy(paramNames, map[string][]string{
+		"currency.convertToWords": {"value"},
+		"currency.format":         {"value"},
+		"currency.parse":          {"value"},
 	})
 }

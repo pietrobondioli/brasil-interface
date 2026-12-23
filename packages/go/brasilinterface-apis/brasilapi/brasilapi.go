@@ -201,7 +201,7 @@ func Cptec(ctx context.Context, cityID int64, opts ...apis.Option) (*CptecForeca
 func keyOf(function, field, rule, value, seps string, form *regexp.Regexp) (string, error) {
 	if client.OverCap(value) {
 		return "", client.Refuse(
-			function, apis.KindInvalidArgument, field, "C-NORM-8", field+" is over 256 code points",
+			function, apis.KindInvalidArgument, field, rule, field+" is over 256 code points",
 		)
 	}
 	if !utf8.ValidString(value) {
@@ -219,7 +219,7 @@ func keyOf(function, field, rule, value, seps string, form *regexp.Regexp) (stri
 func domainOf(function, value string) (string, error) {
 	if client.OverCap(value) {
 		return "", client.Refuse(
-			function, apis.KindInvalidArgument, "domain", "C-NORM-8", "domain is over 256 code points",
+			function, apis.KindInvalidArgument, "domain", "brasilApi.R16", "domain is over 256 code points",
 		)
 	}
 	if !utf8.ValidString(value) {

@@ -57,5 +57,5 @@ public static class LegalNature
     }
 
     private static string Require(string function, string? value) =>
-        Normalise.Require(function, Normalise.Canonical(value, ShapeOf), ShapeOf);
+        Normalise.Require(function, value, ShapeOf);
 }

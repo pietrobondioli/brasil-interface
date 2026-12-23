@@ -30,7 +30,7 @@ defmodule BrasilInterface.MunicipalityTest do
   end
 
   test "the registry runs municipality.list, which no shared case calls" do
-    assert {:ok, {call, []}} = BrasilInterface.Registry.fetch("municipality.list")
+    assert {:ok, {call, _params, []}} = BrasilInterface.Registry.fetch("municipality.list")
     assert length(call.([], [])) == 5571
   end
 end

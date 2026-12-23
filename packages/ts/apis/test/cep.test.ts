@@ -13,3 +13,12 @@ describe("cep city and street (cep.R13, C-NORM-1)", () => {
     });
   });
 });
+
+describe("cep options", () => {
+  it("takes null options as no options", async () => {
+    await expect(cep.getAddressInfo("1", null as never)).rejects.toMatchObject({
+      kind: "invalid_input",
+      rule: "cep.R1",
+    });
+  });
+});

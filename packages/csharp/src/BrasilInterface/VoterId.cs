@@ -8,7 +8,7 @@ public sealed record VoterIdInfo(string Uf);
 /// <summary>Voter registration number (12 digits: sequence, UF code, two check digits).</summary>
 public static class VoterId
 {
-    private static readonly Shape ShapeOf = new(" ", false, Digits.Decimal, [12], "voterId.R1");
+    private static readonly Shape ShapeOf = new(" ", false, Digits.Decimal, [12], "voterId.R1", new Steps("voterId.R2", "voterId.R2", "voterId.R1"));
     private static readonly int[] W1 = [2, 3, 4, 5, 6, 7, 8, 9];
     private static readonly int[] W2 = [7, 8, 9];
     /// <summary>Options of <see cref="IsValid(string?, IsValidOptions?)"/>.</summary>
@@ -47,15 +47,19 @@ public static class VoterId
         return uf >= 1 && uf <= Data.VoterIdUfCodes.Count;
     }
 
-    /// <summary>DV1 and DV2 match in the mode (voterId.R5, R6). DV2 uses DV1 as written.</summary>
-    private static bool CheckDigitsOk(string s, Mode mode)
+    /// <summary>The rule of the first check digit wrong in the mode: voterId.R5 for DV1, R6 for DV2, null when both match. DV2 uses DV1 as written.</summary>
+    private static string? WrongDigitRule(string s, Mode mode)
     {
         int uf = UfCode(s);
-        int sum1 = Digits.WeightedSum(s, W1);
-        int sum2 = Digits.WeightedSum(s.Substring(8, 3), W2);
-        return Accepts(sum1, uf, mode, Digits.Value(s[10]))
-            && Accepts(sum2, uf, mode, Digits.Value(s[11]));
+        if (!Accepts(Digits.WeightedSum(s, W1), uf, mode, Digits.Value(s[10])))
+        {
+            return "voterId.R5";
+        }
+
+        return Accepts(Digits.WeightedSum(s.Substring(8, 3), W2), uf, mode, Digits.Value(s[11])) ? null : "voterId.R6";
     }
+
+    private static bool CheckDigitsOk(string s, Mode mode) => WrongDigitRule(s, mode) is null;
 
     /// <summary>True when the value is a valid voter registration with its check digits right.</summary>
     public static bool IsValid(string? value) => IsValid(value, new IsValidOptions());
@@ -63,7 +67,7 @@ public static class VoterId
     /// <summary>True when the value is a valid voter registration under the options.</summary>
     public static bool IsValid(string? value, IsValidOptions? options)
     {
-        Options.Require(options, "voterId.isValid");
+        options ??= new IsValidOptions();
         if (!Enum.IsDefined(options.Mode))
         {
             throw BrasilInterfaceException.BadArgument("voterId.isValid", "mode", "C-OPT-2", "mode must be Permissive or Strict");
@@ -75,7 +79,7 @@ public static class VoterId
     /// <summary>The UF of issue of a valid voter ID (voterId.R10). Checks the value in permissive mode (R11).</summary>
     public static VoterIdInfo GetInfo(string? value)
     {
-        string s = Normalise.Require("voterId.getInfo", Normalise.Canonical(value, ShapeOf), ShapeOf);
+        string s = Normalise.Require("voterId.getInfo", value, ShapeOf);
         if (!UfOk(s))
         {
             throw new BrasilInterfaceException(
@@ -85,12 +89,12 @@ public static class VoterId
                 "voterId.getInfo: UF code outside 01-28");
         }
 
-        if (!CheckDigitsOk(s, Mode.Permissive))
+        if (WrongDigitRule(s, Mode.Permissive) is { } rule)
         {
             throw new BrasilInterfaceException(
                 ErrorKind.InvalidCheckDigit,
                 "voterId.getInfo",
-                "voterId.R8",
+                rule,
                 "voterId.getInfo: check digits do not match");
         }
 
@@ -99,7 +103,7 @@ public static class VoterId
 
     /// <summary>The voter registration digits without the punctuation; raises invalid_argument for a value that is not one.</summary>
     public static string Parse(string? value) =>
-        Normalise.Require("voterId.parse", Normalise.Canonical(value, ShapeOf), ShapeOf);
+        Normalise.Require("voterId.parse", value, ShapeOf);
 
     /// <summary>Strict-valid, so valid in every mode. Test data only.</summary>
     public static string Generate()

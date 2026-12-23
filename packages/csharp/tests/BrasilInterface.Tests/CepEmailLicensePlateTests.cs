@@ -18,14 +18,10 @@ public class CepEmailLicensePlateTests
     }
 
     [Fact]
-    public void CepRejectsNullValuesAndNullOptions()
+    public void CepRejectsNullValuesAndTakesNullOptionsAsNotGiven()
     {
         Assert.False(Cep.IsValid(null));
-        BrasilInterfaceException e = Thrown(() => Cep.Generate(null));
-        Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
-        Assert.Equal("cep.generate", e.Function);
-        Assert.Equal("options", e.Field);
-        Assert.NotNull(e.Rule);
+        Assert.True(Cep.IsValid(Cep.Generate(null)));
     }
 
     [Fact]
@@ -79,7 +75,7 @@ public class CepEmailLicensePlateTests
     [InlineData("ABC/1234", "licensePlate.R2")]
     [InlineData("abc/1234", "licensePlate.R2")]
     [InlineData("AB\u00C7!D23", "licensePlate.R2")]
-    [InlineData("ABC\u00C71234", "licensePlate.R3")]
+    [InlineData("ABC\u00C71234", "licensePlate.R2")]
     [InlineData("ABC123", "licensePlate.R1")]
     public void LicensePlateErrorsNameTheRuleTheValueBreaks(string value, string rule) =>
         Assert.Equal(rule, Thrown(() => LicensePlate.Format(value)).Rule);
@@ -95,12 +91,12 @@ public class CepEmailLicensePlateTests
     [Theory]
     [InlineData("AB\u00C7!D23", "licensePlate.R2")]
     [InlineData("ABC/1234", "licensePlate.R2")]
-    [InlineData("ABC1\u00C723", "licensePlate.R3")]
+    [InlineData("ABC1\u00C723", "licensePlate.R2")]
     [InlineData("ABC123", "licensePlate.R1")]
     [InlineData("abc123", "licensePlate.R1")]
     [InlineData("ABC-12", "licensePlate.R1")]
     [InlineData("ABC 12", "licensePlate.R1")]
-    [InlineData("abc\u00E9123", "licensePlate.R3")]
+    [InlineData("abc\u00E9123", "licensePlate.R2")]
     [InlineData("ABC1DE3", "licensePlate.R4")]
     [InlineData("AB1C234", "licensePlate.R4")]
     public void LicensePlateParseNamesTheRuleTheValueBreaks(string value, string rule)
@@ -149,9 +145,6 @@ public class CepEmailLicensePlateTests
         Assert.Matches("^[A-Z]{3}[0-9]{4}$", LicensePlate.Generate(new LicensePlate.GenerateOptions { PlateFormat = PlateFormat.Legacy }));
         Assert.Matches("^[A-Z]{3}-[0-9]{4}$", LicensePlate.Generate(new LicensePlate.GenerateOptions { PlateFormat = PlateFormat.Legacy, Formatted = true }));
         Assert.Matches("^[A-Z]{3}[0-9][A-Z][0-9]{2}$", LicensePlate.Generate(new LicensePlate.GenerateOptions { Formatted = true }));
-        BrasilInterfaceException e = Thrown(() => LicensePlate.Generate(null));
-        Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
-        Assert.Equal("licensePlate.generate", e.Function);
-        Assert.Equal("options", e.Field);
+        Assert.Matches("^[A-Z]{3}[0-9][A-Z][0-9]{2}$", LicensePlate.Generate(null));
     }
 }

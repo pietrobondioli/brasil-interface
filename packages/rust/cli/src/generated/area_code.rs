@@ -95,7 +95,7 @@ fn call_area_code_get_info(request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_area_code_list_by_state(request: &Request) -> Result<Value, Failure> {
-    let uf = request.text(0)?;
+    let uf = request.uf(0, "C-NORM-9")?;
     let result = area_code::list_by_state(uf)?;
     Ok(Value::from(result))
 }

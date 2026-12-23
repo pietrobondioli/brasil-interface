@@ -17,6 +17,12 @@ final class GeneratedPixKey {
   static final Map<String, Set<String>> OPTION_KEYS =
       Map.ofEntries(Map.entry("pixKey.getInfo", Set.of()), Map.entry("pixKey.isValid", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("pixKey.getInfo", List.of("value")),
+          Map.entry("pixKey.isValid", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "pixKey.isValid" -> pixKeyIsValid(args);

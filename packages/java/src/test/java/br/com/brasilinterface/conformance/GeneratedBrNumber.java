@@ -18,6 +18,10 @@ final class GeneratedBrNumber {
   static final Map<String, Set<String>> OPTION_KEYS =
       Map.ofEntries(Map.entry("number.convertToWords", Set.of("fourteen", "gender")));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(Map.entry("number.convertToWords", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "number.convertToWords" -> numberConvertToWords(args, o);
@@ -26,11 +30,11 @@ final class GeneratedBrNumber {
   }
 
   private static @Nullable Object numberConvertToWords(List<?> args, Map<?, ?> o) {
-    var value = Adapter.text(args, 0);
     var b = BrNumber.ConvertToWordsOptions.builder();
     Adapter.choice("number.convertToWords", o, "gender", Gender.class).ifPresent(b::gender);
     Adapter.choice("number.convertToWords", o, "fourteen", Fourteen.class).ifPresent(b::fourteen);
     var options = b.build();
+    var value = Adapter.text(args, 0);
     return BrNumber.convertToWords(value, options);
   }
 }

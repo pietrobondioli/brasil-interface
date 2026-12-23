@@ -28,7 +28,7 @@ module BrasilInterface
     # Return the amount in words (R9 to R19). `fourteen` picks the word for 14.
     def convert_to_words(value, fourteen: :quatorze)
       fn = "currency.convertToWords"
-      Options.check_choice(fn, "fourteen", fourteen, %i[quatorze catorze])
+      fourteen = Options.check_choice(fn, "fourteen", fourteen, %i[quatorze catorze])
       whole, cents = amount_of(fn, value)
       raise Error.new(:out_of_range, fn, "currency.R16", "#{fn}: value is one trillion or more") if whole.length > MAX_DIGITS
 

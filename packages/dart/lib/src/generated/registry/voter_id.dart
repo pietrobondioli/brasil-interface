@@ -11,6 +11,14 @@ const Map<String, List<String>> voterIdDeclared = {
   'voterId.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> voterIdParams = {
+  'voterId.generate': [],
+  'voterId.getInfo': ['value'],
+  'voterId.isValid': ['value'],
+  'voterId.parse': ['value'],
+};
+
 Map<String, Object?> _jsonVoterIdInfo(voter_id.VoterIdInfo r) => {'uf': r.uf};
 
 /// The entries of voterId, by function id.
@@ -21,22 +29,21 @@ final Map<String, Entry> voterIdEntries = {
       throw badArgument(
         'voterId.isValid',
         'mode',
-        'voterId.R7',
+        'C-OPT-2',
         'mode is not permissive or strict',
       );
     }
     final mode = voter_id.Mode.values.byName(modeName);
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'voterId.isValid', 'value');
+    final arg0 = readText(a, 0);
     return voter_id.isValid(arg0, mode: mode);
   },
   'voterId.parse': (a, o) {
-    final arg0 = readText(a, 0, 'voterId.parse', 'value');
+    final arg0 = readText(a, 0);
     return voter_id.parse(arg0);
   },
   'voterId.generate': (a, o) => voter_id.generate(),
   'voterId.getInfo': (a, o) {
-    final arg0 = readText(a, 0, 'voterId.getInfo', 'value');
+    final arg0 = readText(a, 0);
     final result = voter_id.getInfo(arg0);
     return _jsonVoterIdInfo(result);
   },

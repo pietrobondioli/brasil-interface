@@ -13,7 +13,10 @@ import (
 
 const mask = "ddd.ddddd.dd-d"
 
-var shape = &norm.Shape{Rule: "pis.R1", Separators: " .-", Alphabet: check.Decimal, Lengths: []int{11}}
+var shape = &norm.Shape{
+	Rule: "pis.R1", SymbolRule: "pis.R2",
+	Separators: " .-", Alphabet: check.Decimal, Lengths: []int{11},
+}
 
 var weights = []int{3, 2, 9, 8, 7, 6, 5, 4, 3, 2}
 

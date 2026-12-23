@@ -12,7 +12,7 @@ from brasil_interface._digits import (
     random_chars,
     weighted_sum,
 )
-from brasil_interface._normalise import Shape, canonical, canonical_or_raise
+from brasil_interface._normalise import Shape, Steps, canonical, canonical_or_raise
 
 __all__ = [
     "generate",
@@ -20,7 +20,17 @@ __all__ = [
     "parse",
 ]
 
-_SHAPE: Final = Shape(separators=" ", pattern=re.compile(r"[0-9]{11}"), rule="cnh.R1")
+_SHAPE: Final = Shape(
+    separators=" ",
+    pattern=re.compile(r"[0-9]{11}"),
+    rule="cnh.R1",
+    steps=Steps(
+        symbol="cnh.R3",
+        alphabet="cnh.R2",
+        length="cnh.R1",
+        chars=re.compile(r"[0-9]"),
+    ),
+)
 _W_DV1: Final = (9, 8, 7, 6, 5, 4, 3, 2, 1)
 _W_DV2: Final = (1, 2, 3, 4, 5, 6, 7, 8, 9)
 

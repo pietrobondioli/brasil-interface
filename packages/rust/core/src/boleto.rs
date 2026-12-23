@@ -14,10 +14,20 @@ use crate::calendar::{day, iso_date, parse as parse_day};
 use crate::check::{cyclic_sum, digit_is, digits, mod10, mod11_cyclic, remainder, text};
 use crate::error::{bad_check_digit, invalid_argument, invalid_input, unsupported};
 use crate::explain::{Outcome, Recorder, Trace};
-use crate::norm::{canonical, mask};
+use crate::norm::{Shape, Steps, canonical, mask};
 use crate::random;
 
-const SEPARATORS: [char; 3] = ['.', '-', ' '];
+const SHAPE: Shape = Shape {
+    separators: &['.', '-', ' '],
+    alnum: false,
+    lengths: &[BARCODE, BANK_LINE, SLIP_LINE],
+    rule: "boleto.R1",
+    steps: Some(Steps {
+        symbol: "boleto.R2",
+        alphabet: "boleto.R2",
+        length: "boleto.R1",
+    }),
+};
 const BARCODE: usize = 44;
 /// The length of a payment line: bancario, and arrecadacao.
 const BANK_LINE: usize = 47;
@@ -129,26 +139,20 @@ fn parts_ok(
     ok
 }
 
+/// The kind rule a canonical value breaks: a 47-digit line that starts with 8, or a 48-digit line
+/// that does not (`boleto.R3`), or an arrecadacao identifier outside 6 to 9 (`boleto.R8`).
+fn kind_rule(s: &str) -> Option<&'static str> {
+    let slip = s.starts_with('8');
+    if s.len() == if slip { BANK_LINE } else { SLIP_LINE } {
+        return Some("boleto.R3");
+    }
+    (slip && Module::of_slip(s).is_none()).then_some("boleto.R8")
+}
+
 /// The canonical digits of a value of the right shape (`boleto.R1`-`R3`, `R8`).
 fn shape(function: &'static str, value: &str) -> Result<String, Error> {
-    let s = canonical(
-        function,
-        value,
-        &SEPARATORS,
-        false,
-        &[BARCODE, BANK_LINE, SLIP_LINE],
-        "boleto.R1",
-    )?;
-    let is_slip = s.starts_with('8');
-    let shape_ok = match s.len() {
-        BANK_LINE => !is_slip,
-        SLIP_LINE => is_slip,
-        _ => true,
-    };
-    if !shape_ok || (is_slip && Module::of_slip(&s).is_none()) {
-        return Err(invalid_input(function, "boleto.R1"));
-    }
-    Ok(s)
+    let s = canonical(function, value, &SHAPE)?;
+    kind_rule(&s).map_or(Ok(s), |rule| Err(invalid_input(function, rule)))
 }
 
 /// The parts of a value of this length that make the barcode, in the order of the barcode.
@@ -161,16 +165,21 @@ const fn layout(length: usize) -> &'static [Range<usize>] {
     }
 }
 
-/// The barcode of a value of [`shape`], and whether its check digits match.
-fn read(s: String, t: &mut impl Trace) -> (String, bool) {
+/// The barcode of a value of [`shape`], and the rule of the first check digit that is wrong: the
+/// one of the barcode (`boleto.R4`, `R9`), then those of the payment line (`boleto.R5`, `R10`).
+fn read(s: String, t: &mut impl Trace) -> (String, Option<&'static str>) {
     let length = s.len();
     let slip = s.starts_with('8').then(|| Module::of_slip(&s)).flatten();
-    let line_ok = match (length, slip) {
-        (BANK_LINE, _) => parts_ok(t, "boleto.R5", &digits(&s), &[10, 21, 32], Module::Ten),
-        (SLIP_LINE, Some(module)) => {
-            parts_ok(t, "boleto.R10", &digits(&s), &[12, 24, 36, 48], module)
+    let line_rule = match (length, slip) {
+        (BANK_LINE, _) => {
+            let ok = parts_ok(t, "boleto.R5", &digits(&s), &[10, 21, 32], Module::Ten);
+            (!ok).then_some("boleto.R5")
         }
-        _ => true,
+        (SLIP_LINE, Some(module)) => {
+            let ok = parts_ok(t, "boleto.R10", &digits(&s), &[12, 24, 36, 48], module);
+            (!ok).then_some("boleto.R10")
+        }
+        _ => None,
     };
     let parts = layout(length);
     let barcode = if length == BARCODE {
@@ -191,14 +200,14 @@ fn read(s: String, t: &mut impl Trace) -> (String, bool) {
     let body = at.clone().enumerate().filter(|(i, _)| *i != dv_at);
     let expected = module.digit(t, rule, body.map(|(_, at)| at), &d);
     let ok = t.digit(rule, at.skip(dv_at).take(1), [expected], expected == dv);
-    (barcode, line_ok && ok)
+    (barcode, if ok { line_rule } else { Some(rule) })
 }
 
 /// The steps of `isValid`, for `brasili explain`.
 pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
     let s = shape("boleto.explain", value)?;
-    let (_, ok) = read(s.clone(), t);
-    Ok((s, ok))
+    let (_, wrong) = read(s.clone(), t);
+    Ok((s, wrong.is_none()))
 }
 
 /// Options for [`generate_with`].
@@ -220,7 +229,7 @@ fn amount(cents: &str) -> String {
 /// Never fails.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    shape("boleto.isValid", value).is_ok_and(|s| read(s, &mut ()).1)
+    shape("boleto.isValid", value).is_ok_and(|s| read(s, &mut ()).1.is_none())
 }
 
 /// The 44 digits of a barcode. A payment line is refused, and no check digit is checked
@@ -230,14 +239,17 @@ pub fn is_valid(value: &str) -> bool {
 ///
 /// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not 44 digits.
 pub fn parse(value: &str) -> Result<String, Error> {
-    canonical(
-        "boleto.parse",
-        value,
-        &SEPARATORS,
-        false,
-        &[BARCODE],
-        "boleto.R15",
-    )
+    barcode("boleto.parse", value)
+}
+
+/// The 44 digits of a barcode. A payment line (47 or 48 digits) breaks `boleto.R15`.
+fn barcode(function: &'static str, value: &str) -> Result<String, Error> {
+    let s = canonical(function, value, &SHAPE)?;
+    if s.len() == BARCODE {
+        Ok(s)
+    } else {
+        Err(invalid_input(function, "boleto.R15"))
+    }
 }
 
 /// The fields of a valid boleto. The due date is the one from 2025-02-22 on (`boleto.R19`).
@@ -263,14 +275,14 @@ pub fn get_info_with(value: &str, options: GetInfoOptions) -> Result<BoletoInfo,
         None => RESTART,
         Some(date) => {
             let day = parse_day(&date).ok_or_else(|| {
-                invalid_argument(FUNCTION, "asOf", "boleto.R23", "asOf is not an ISO date")
+                invalid_argument(FUNCTION, "asOf", "C-OPT-2", "asOf is not an ISO date")
             })?;
             day - CYCLE / 2 + 1
         }
     };
-    let (barcode, digits_ok) = read(shape(FUNCTION, value)?, &mut ());
-    if !digits_ok {
-        return Err(bad_check_digit(FUNCTION, "boleto.R14"));
+    let (barcode, wrong) = read(shape(FUNCTION, value)?, &mut ());
+    if let Some(rule) = wrong {
+        return Err(bad_check_digit(FUNCTION, rule));
     }
     if barcode.starts_with('8') {
         return Ok(slip_info(&barcode));
@@ -344,14 +356,7 @@ fn slip_info(barcode: &str) -> BoletoInfo {
 /// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) for a value of the wrong shape, and
 /// for an arrecadacao identifier outside 6 to 9 (`boleto.R8`).
 pub fn format(value: &str) -> Result<String, Error> {
-    let s = canonical(
-        "boleto.format",
-        value,
-        &SEPARATORS,
-        false,
-        &[BARCODE],
-        "boleto.R15",
-    )?;
+    let s = barcode("boleto.format", value)?;
     if s.starts_with('8') && Module::of_slip(&s).is_none() {
         return Err(invalid_input("boleto.format", "boleto.R8"));
     }

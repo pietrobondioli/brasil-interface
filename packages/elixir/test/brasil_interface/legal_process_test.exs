@@ -25,7 +25,7 @@ defmodule BrasilInterface.LegalProcessTest do
     assert {:error, %Error{kind: :invalid_input, rule: "legalProcess.R1"}} =
              LegalProcess.format("0122386-69.2025.1.00.000")
 
-    assert {:error, %Error{kind: :invalid_input, rule: "legalProcess.R1"}} =
+    assert {:error, %Error{kind: :invalid_input, rule: "legalProcess.R2"}} =
              LegalProcess.format("0122386/69.2025.1.00.0000")
 
     assert {:error, %Error{kind: :invalid_input, function: "legalProcess.format"}} =

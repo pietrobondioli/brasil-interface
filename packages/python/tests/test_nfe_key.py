@@ -93,8 +93,8 @@ def test_get_info_raises_invalid_check_digit_and_never_returns_partial_info() ->
         ("3526-0711222333000181550010000000011000000013", "nfeKey.R2"),
         ("3526\u00a00711222333000181550010000000011000000013", "nfeKey.R2"),
         ("A5260711222333000181550010000000011000000013", "nfeKey.R4"),
-        ("3526071122233300018155001000000001100000001\u00e9", "nfeKey.R4"),
-        ("\uff135260711222333000181550010000000011000000013", "nfeKey.R4"),
+        ("3526071122233300018155001000000001100000001\u00e9", "nfeKey.R2"),
+        ("\uff135260711222333000181550010000000011000000013", "nfeKey.R2"),
     ],
 )
 def test_bad_values_raise_invalid_input_naming_the_rule_broken(value: str, rule: str) -> None:

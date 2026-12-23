@@ -3,7 +3,7 @@
 /// Import with a prefix: `import 'package:brasil_interface/cid10.dart' as cid10;`
 library;
 
-import 'package:brasil_interface/src/errors.dart';
+import 'package:brasil_interface/src/digits.dart';
 import 'package:brasil_interface/src/generated/cid10_data.dart';
 import 'package:brasil_interface/src/normalise.dart';
 
@@ -15,8 +15,13 @@ final Shape _shape = Shape(
   separators: '. ',
   upper: true,
   pattern: RegExp(r'^[A-Z][0-9]{2}[0-9]?$'),
+  steps: const Steps(
+    symbol: 'cid10.R2',
+    alphabet: 'cid10.R1',
+    length: 'cid10.R1',
+    chars: alnumUpper,
+  ),
 );
-final RegExp _symbol = RegExp(r'[^\p{L}\p{N}]', unicode: true);
 
 /// One code of the list, as [get] returns it (C-NULL-2). A flag is null when
 /// the source leaves it empty.
@@ -52,12 +57,12 @@ bool isValid(String value) => _find(value) != null;
 /// `AAA.D` for four characters and `AAA` for three. No list check (cid10.R1,
 /// R2).
 String format(String value) {
-  final s = _canonical('cid10.format', value);
+  final s = canonicalOrThrow('cid10.format', value, _shape);
   return s.length == 4 ? '${s.substring(0, 3)}.${s.substring(3)}' : s;
 }
 
 /// The canonical form, `AAA` or `AAAD`, with no dot. No list check.
-String parse(String value) => _canonical('cid10.parse', value);
+String parse(String value) => canonicalOrThrow('cid10.parse', value, _shape);
 
 /// The record of a code in the list, or null when there is none (C-NULL-1).
 Cid10Info? get(String value) {
@@ -79,22 +84,4 @@ Cid10Info? get(String value) {
     if (row.$1 == key) return row;
   }
   return null;
-}
-
-String _canonical(String fn, String value) {
-  final s = canonical(value, _shape);
-  if (s != null) return s;
-  throw BrasilInterfaceException(
-    ErrorKind.invalidInput,
-    fn,
-    '$fn: value has the wrong shape',
-    rule: _rule(value),
-  );
-}
-
-/// cid10.R2 for a character that is neither a letter nor a number (a separator
-/// aside), else cid10.R1 (the alphabet or the length).
-String _rule(String value) {
-  final bare = (bounded(value) ?? '').replaceAll(RegExp('[. ]'), '');
-  return _symbol.hasMatch(bare) ? 'cid10.R2' : 'cid10.R1';
 }

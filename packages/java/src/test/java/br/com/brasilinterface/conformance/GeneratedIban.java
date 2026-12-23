@@ -21,6 +21,14 @@ final class GeneratedIban {
           Map.entry("iban.isValid", Set.of()),
           Map.entry("iban.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("iban.format", List.of("value")),
+          Map.entry("iban.getInfo", List.of("value")),
+          Map.entry("iban.isValid", List.of("value")),
+          Map.entry("iban.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "iban.isValid" -> ibanIsValid(args);

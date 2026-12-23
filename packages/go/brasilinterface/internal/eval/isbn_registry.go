@@ -46,4 +46,10 @@ func init() {
 		"isbn.isValid": {},
 		"isbn.parse":   {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"isbn.format":  {"value"},
+		"isbn.getInfo": {"value"},
+		"isbn.isValid": {"value"},
+		"isbn.parse":   {"value"},
+	})
 }

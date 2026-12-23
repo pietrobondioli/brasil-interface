@@ -17,7 +17,6 @@ final class Ncm
     private const SEPARATORS = '. ';
     private const PATTERN = '/\A[0-9]{8}\z/';
     private const MASK = 'dddd.dd.dd';
-    private const CODE_LENGTH = 8;
     private const PRINTED_DOTS = [4, 7];
 
     /**
@@ -71,7 +70,7 @@ final class Ncm
     }
 
     /**
-     * A dot counts only in the printed form NNNN.NN.NN, and only on a complete code: 8 characters once the spaces
+     * A dot counts only in the printed form NNNN.NN.NN, and only on a complete code: 8 digits once the spaces
      * and dots are removed (DEC-244). Never throws.
      */
     private static function dotOutOfPlace(string $value): bool
@@ -83,7 +82,7 @@ final class Ncm
         $chars = \mb_str_split(\str_replace(' ', '', $text), 1, 'UTF-8');
         $dots = \array_keys($chars, '.', true);
 
-        return \count($chars) - \count($dots) === self::CODE_LENGTH
+        return Normalise::canonical($value, self::SEPARATORS, self::PATTERN) !== null
             && $dots !== []
             && $dots !== self::PRINTED_DOTS;
     }

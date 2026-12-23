@@ -75,7 +75,7 @@ func TestFormat(t *testing.T) {
 		{"01310" + string(bytes.Repeat([]byte(" "), 252)) + "100", ruleLength},
 		{"01310/100", ruleOther},
 		{"01310-10a", ruleLetter},
-		{"０１３１０１００", ruleLetter},
+		{"０１３１０１００", ruleOther},
 	} {
 		_, err := cep.Format(c.in)
 		wantError(t, err, brasilinterface.KindInvalidInput, "cep.format", c.rule)

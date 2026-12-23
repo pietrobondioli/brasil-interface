@@ -1,5 +1,7 @@
 module BrasilInterface
   module Cep
+    private def self.cep_rule: (untyped value) -> String
+    private def cep_rule: (untyped value) -> String
     private def self.term_of: (String fn, String field, untyped value) -> String
     private def term_of: (String fn, String field, untyped value) -> String
     private def self.encode: (String term) -> String

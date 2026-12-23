@@ -8,7 +8,9 @@ module BrasilInterface
       :random_code, :check_digit)
 
     SHAPE = Normalise::Shape.new(rule: "nfseKey.R4", separators: " ", upper: true,
-      pattern: /\A[0-9]{9}[A-Z0-9]{12}[0-9]{19}[A-Z0-9]{9}[0-9]\z/)
+      pattern: /\A[0-9]{9}[A-Z0-9]{12}[0-9]{19}[A-Z0-9]{9}[0-9]\z/,
+      steps: Normalise::Steps.new(symbol: "nfseKey.R2", alphabet: "nfseKey.R1", length: "nfseKey.R1", chars: /[A-Z0-9]/,
+        size: 50))
 
     module_function
 
@@ -36,23 +38,10 @@ module BrasilInterface
     # The canonical form, or invalid_input naming the rule the value breaks: the shape (nfseKey.R1 to R4), else the federal
     # identifier (nfseKey.R5).
     def canonical_key!(fn, value)
-      s = Normalise.canonical!(fn, value, SHAPE, broken_rule(value))
+      s = Normalise.canonical!(fn, value, SHAPE)
       raise Error.new(:invalid_input, fn, "nfseKey.R5", "#{fn}: the federal identifier has the wrong shape") unless federal_id_ok?(s)
 
       s
-    end
-
-    # The rule a value that is not an NFS-e key breaks first: nfseKey.R1 for the length (and for a value that is not text or
-    # is over 256 code points, C-NORM-8), nfseKey.R2 for a symbol, nfseKey.R4 for a letter or digit in the wrong place.
-    def broken_rule(value)
-      s = Normalise.bounded(value)
-      return "nfseKey.R1" if s.nil?
-
-      bare = s.delete(SHAPE.separators).tr("a-z", "A-Z")
-      return "nfseKey.R2" if bare.match?(/[^\p{L}\p{N}]/)
-      return "nfseKey.R4" if bare.match?(/[^0-9A-Z]/)
-
-      (bare.length == 50) ? "nfseKey.R4" : "nfseKey.R1"
     end
 
     # The federal identifier (nfseKey.R5): position 9 is 1 (CPF), then 000 and eleven digits; 2 (CNPJ) needs nothing more.
@@ -69,7 +58,7 @@ module BrasilInterface
       Digits.key_check_digit(s[0, 49].to_s) == s[49].to_s
     end
 
-    private_class_method :broken_rule, :federal_id_ok?, :check_digit_ok?, :canonical_key!
+    private_class_method :federal_id_ok?, :check_digit_ok?, :canonical_key!
     private_constant :SHAPE
   end
 end

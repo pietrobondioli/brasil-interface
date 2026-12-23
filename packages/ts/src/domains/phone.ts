@@ -1,7 +1,7 @@
 import { DIGITS, randomChars, randomIndex } from "../digits.js";
 import { BrasilInterfaceError } from "../errors.js";
 import { phoneAreaCodes } from "../generated/data.js";
-import { bounded, canonical, type Shape, trim } from "../normalise.js";
+import { bounded, canonical, canonicalOrThrow, type Shape, trim } from "../normalise.js";
 import { flagOf, rejectUndeclared } from "../options.js";
 
 /** Options for {@link generate}. */
@@ -16,6 +16,7 @@ const SHAPE: Shape = {
   upper: false,
   pattern: /^[0-9]{10,11}$/u,
   rule: "phone.R1",
+  steps: { symbol: "phone.R2", alphabet: "phone.R1", length: "phone.R1", chars: /[0-9]/u },
 };
 const DDDS: readonly string[] = Object.keys(phoneAreaCodes);
 
@@ -30,21 +31,9 @@ function subscriberOk(s: string): boolean {
   return s.length === 11 ? MOBILE_START.test(s.slice(2)) : FIXED_START.test(s.slice(2));
 }
 
-/** The canonical form, or `invalid_input` naming R2 for a `+` and R1 for any other shape error. */
-function requireShape(fn: string, value: unknown): string {
-  const s = canonical(value, SHAPE);
-  if (s === undefined) {
-    const rule = bounded(value)?.includes("+") ? "phone.R2" : "phone.R1";
-    throw new BrasilInterfaceError("invalid_input", fn, `${fn}: value has the wrong shape`, {
-      rule,
-    });
-  }
-  return s;
-}
-
 /** The canonical form of a value that passes R1, R2 and the subscriber rule (R4 or R5). Throws `invalid_input` otherwise. */
 function shapeOrThrow(fn: string, value: unknown): string {
-  const s = requireShape(fn, value);
+  const s = canonicalOrThrow(fn, value, SHAPE);
   if (!subscriberOk(s)) {
     const rule = s.length === 11 ? "phone.R4" : "phone.R5";
     throw new BrasilInterfaceError("invalid_input", fn, `${fn}: subscriber shape is wrong`, {

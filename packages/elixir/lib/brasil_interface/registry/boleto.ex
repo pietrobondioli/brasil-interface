@@ -8,27 +8,27 @@ defmodule BrasilInterface.Registry.Boleto do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("boleto.isValid") do
     call = fn [value], _o -> Boleto.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("boleto.parse") do
     call = fn [value], _o -> Boleto.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("boleto.getInfo") do
     call = fn [value], o -> Boleto.get_info(value, o) end
-    {:ok, {call, [as_of: :string]}}
+    {:ok, {call, 1, [as_of: :string]}}
   end
 
   def fetch("boleto.format") do
     call = fn [value], _o -> Boleto.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("boleto.generate") do
     call = fn [], o -> Boleto.generate(o) end
-    {:ok, {call, [formatted: :boolean]}}
+    {:ok, {call, 0, [formatted: :boolean]}}
   end
 
   def fetch(_id), do: :error

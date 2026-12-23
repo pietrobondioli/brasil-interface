@@ -5,11 +5,15 @@ import 'package:brasil_interface/src/generated/registry.dart';
 /// The option names each function declares (C-OPT-1).
 const Map<String, List<String>> creditCardDeclared = {'creditCard.isValid': []};
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> creditCardParams = {
+  'creditCard.isValid': ['value'],
+};
+
 /// The entries of creditCard, by function id.
 final Map<String, Entry> creditCardEntries = {
   'creditCard.isValid': (a, o) {
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'creditCard.isValid', 'value');
+    final arg0 = readText(a, 0);
     return credit_card.isValid(arg0);
   },
 };

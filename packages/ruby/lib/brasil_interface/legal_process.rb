@@ -6,7 +6,8 @@ module BrasilInterface
   # LegalProcess: CNJ unified number of a court case, 20 digits with two check digits (legalProcess.R1 to R9).
   module LegalProcess
     # Separators (C-NORM-3): hyphen, dot and space. `/` is not a separator.
-    SHAPE = Normalise::Shape.new(rule: "legalProcess.R1", separators: "-. ", pattern: /\A[0-9]{20}\z/, upper: false)
+    SHAPE = Normalise::Shape.new(rule: "legalProcess.R1", separators: "-. ", pattern: /\A[0-9]{20}\z/, upper: false,
+      steps: Normalise::Steps.new(symbol: "legalProcess.R2", alphabet: "legalProcess.R1", length: "legalProcess.R1", chars: /[0-9]/))
     MASK = "ddddddd-dd.dddd.d.dd.dddd"
 
     # The parts of a valid number, every field text with its leading zeros (legalProcess.R11).

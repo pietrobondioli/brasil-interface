@@ -45,7 +45,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "passport.R1"
     }
    },
    "rules": [
@@ -64,7 +65,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "passport.R1"
     }
    },
    "rules": [
@@ -437,7 +439,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "passport.R2"
     }
    },
    "rules": [

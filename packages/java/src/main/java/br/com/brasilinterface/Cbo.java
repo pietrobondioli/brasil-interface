@@ -15,8 +15,8 @@ public final class Cbo {
 
   private static final Pattern SIX_DIGITS = Pattern.compile("[0-9]{6}");
 
-  /** Any letter (L) or number (N: Nd, Nl, No), one code point (cbo.R2). */
-  private static final Pattern LETTER_OR_NUMBER = Pattern.compile("[\\p{L}\\p{N}]");
+  /** One ASCII letter or digit (C-NORM-3): anything else is a symbol (cbo.R2). */
+  private static final Pattern LETTER_OR_NUMBER = Pattern.compile("[0-9A-Za-z]");
 
   private static final List<CboInfo> ROWS =
       Rows.of(CboCboData.ROWS).stream().map(Cbo::toInfo).toList();

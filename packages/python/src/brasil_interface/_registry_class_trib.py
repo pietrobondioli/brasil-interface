@@ -8,14 +8,16 @@ from typing import Any, Final
 from brasil_interface import class_trib
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "classTrib.get": (
         lambda a, _o: class_trib.get(a[0]),
+        1,
         (),
     ),
     "classTrib.isValid": (
         lambda a, _o: class_trib.is_valid(a[0]),
+        1,
         (),
     ),
 }

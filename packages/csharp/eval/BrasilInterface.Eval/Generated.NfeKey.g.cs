@@ -21,6 +21,16 @@ internal static class NfeKeyRegistry
             ["nfeKey.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["nfeKey.format"] = ["value"],
+            ["nfeKey.getInfo"] = ["value"],
+            ["nfeKey.isValid"] = ["value"],
+            ["nfeKey.parse"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {

@@ -14,10 +14,10 @@ final class BcbSgsRegistry
     public static function calls(): array
     {
         return [
-            'bcbSgs.getSeries' => static fn(array $args, array $options): mixed => BcbSgs::getSeries($args[0], \BrasilInterface\Apis\Generated\Readers::argText('bcbSgs.getSeries', 'startDate', $args[1]), \BrasilInterface\Apis\Generated\Readers::argText('bcbSgs.getSeries', 'endDate', $args[2]), baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbSgs.getSeries', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('bcbSgs.getSeries', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbSgs.getSeries', $options, 'userAgent', null)),
-            'bcbSgs.selic' => static fn(array $args, array $options): mixed => BcbSgs::selic(\BrasilInterface\Apis\Generated\Readers::argText('bcbSgs.selic', 'startDate', $args[0]), \BrasilInterface\Apis\Generated\Readers::argText('bcbSgs.selic', 'endDate', $args[1]), baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbSgs.selic', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('bcbSgs.selic', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbSgs.selic', $options, 'userAgent', null)),
-            'bcbSgs.ipca' => static fn(array $args, array $options): mixed => BcbSgs::ipca(\BrasilInterface\Apis\Generated\Readers::argText('bcbSgs.ipca', 'startDate', $args[0]), \BrasilInterface\Apis\Generated\Readers::argText('bcbSgs.ipca', 'endDate', $args[1]), baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbSgs.ipca', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('bcbSgs.ipca', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbSgs.ipca', $options, 'userAgent', null)),
-            'bcbSgs.cdi' => static fn(array $args, array $options): mixed => BcbSgs::cdi(\BrasilInterface\Apis\Generated\Readers::argText('bcbSgs.cdi', 'startDate', $args[0]), \BrasilInterface\Apis\Generated\Readers::argText('bcbSgs.cdi', 'endDate', $args[1]), baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbSgs.cdi', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('bcbSgs.cdi', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbSgs.cdi', $options, 'userAgent', null)),
+            'bcbSgs.getSeries' => static fn(array $args, array $options): mixed => BcbSgs::getSeries(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbSgs.getSeries', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('bcbSgs.getSeries', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbSgs.getSeries', $options, 'userAgent', null), startDate: \BrasilInterface\Apis\Generated\Readers::argText('startDate', $args[1]), endDate: \BrasilInterface\Apis\Generated\Readers::argText('endDate', $args[2]), code: $args[0]),
+            'bcbSgs.selic' => static fn(array $args, array $options): mixed => BcbSgs::selic(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbSgs.selic', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('bcbSgs.selic', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbSgs.selic', $options, 'userAgent', null), endDate: \BrasilInterface\Apis\Generated\Readers::argText('endDate', $args[1]), startDate: \BrasilInterface\Apis\Generated\Readers::argText('startDate', $args[0])),
+            'bcbSgs.ipca' => static fn(array $args, array $options): mixed => BcbSgs::ipca(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbSgs.ipca', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('bcbSgs.ipca', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbSgs.ipca', $options, 'userAgent', null), endDate: \BrasilInterface\Apis\Generated\Readers::argText('endDate', $args[1]), startDate: \BrasilInterface\Apis\Generated\Readers::argText('startDate', $args[0])),
+            'bcbSgs.cdi' => static fn(array $args, array $options): mixed => BcbSgs::cdi(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbSgs.cdi', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('bcbSgs.cdi', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('bcbSgs.cdi', $options, 'userAgent', null), endDate: \BrasilInterface\Apis\Generated\Readers::argText('endDate', $args[1]), startDate: \BrasilInterface\Apis\Generated\Readers::argText('startDate', $args[0])),
         ];
     }
 
@@ -29,6 +29,17 @@ final class BcbSgsRegistry
             'bcbSgs.getSeries' => ['baseUrl', 'timeout', 'userAgent'],
             'bcbSgs.ipca' => ['baseUrl', 'timeout', 'userAgent'],
             'bcbSgs.selic' => ['baseUrl', 'timeout', 'userAgent'],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'bcbSgs.cdi' => ['startDate', 'endDate'],
+            'bcbSgs.getSeries' => ['code', 'startDate', 'endDate'],
+            'bcbSgs.ipca' => ['startDate', 'endDate'],
+            'bcbSgs.selic' => ['startDate', 'endDate'],
         ];
     }
 }

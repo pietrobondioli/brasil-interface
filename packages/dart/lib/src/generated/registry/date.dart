@@ -13,6 +13,17 @@ const Map<String, List<String>> dateDeclared = {
   'date.subBusinessDays': ['uf'],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> dateParams = {
+  'date.addBusinessDays': ['date', 'n'],
+  'date.convertToWords': ['value'],
+  'date.differenceInBusinessDays': ['startDate', 'endDate'],
+  'date.getHolidays': ['year'],
+  'date.isBusinessDay': ['date'],
+  'date.isHoliday': ['date'],
+  'date.subBusinessDays': ['date', 'n'],
+};
+
 Map<String, Object?> _jsonHoliday(date.Holiday r) => {
   'date': r.date,
   'name': r.name,
@@ -22,49 +33,41 @@ Map<String, Object?> _jsonHoliday(date.Holiday r) => {
 /// The entries of date, by function id.
 final Map<String, Entry> dateEntries = {
   'date.isHoliday': (a, o) {
-    final uf = o.read<String?>('uf', null);
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'date.isHoliday', 'date');
+    final uf = o.read<String?>('uf', null, 'C-NORM-9');
+    final arg0 = readText(a, 0);
     return date.isHoliday(arg0, uf: uf);
   },
   'date.getHolidays': (a, o) {
-    final arg0 = a[0]! as int;
-    final uf = o.read<String?>('uf', null);
+    final uf = o.read<String?>('uf', null, 'C-NORM-9');
+    final arg0 = readInt(a[0]);
     final result = date.getHolidays(arg0, uf: uf);
     return [for (final r in result) _jsonHoliday(r)];
   },
   'date.isBusinessDay': (a, o) {
-    final uf = o.read<String?>('uf', null);
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'date.isBusinessDay', 'date');
+    final uf = o.read<String?>('uf', null, 'C-NORM-9');
+    final arg0 = readText(a, 0);
     return date.isBusinessDay(arg0, uf: uf);
   },
   'date.addBusinessDays': (a, o) {
-    final arg0 = readText(a, 0, 'date.addBusinessDays', 'date');
-    final arg1 = a[1]! as int;
-    final uf = o.read<String?>('uf', null);
+    final uf = o.read<String?>('uf', null, 'C-NORM-9');
+    final arg0 = readText(a, 0);
+    final arg1 = readInt(a[1]);
     return date.addBusinessDays(arg0, arg1, uf: uf);
   },
   'date.subBusinessDays': (a, o) {
-    final arg0 = readText(a, 0, 'date.subBusinessDays', 'date');
-    final arg1 = a[1]! as int;
-    final uf = o.read<String?>('uf', null);
+    final uf = o.read<String?>('uf', null, 'C-NORM-9');
+    final arg0 = readText(a, 0);
+    final arg1 = readInt(a[1]);
     return date.subBusinessDays(arg0, arg1, uf: uf);
   },
   'date.differenceInBusinessDays': (a, o) {
-    final arg0 = readText(a, 0, 'date.differenceInBusinessDays', 'startDate');
-    final arg1 = readText(a, 1, 'date.differenceInBusinessDays', 'endDate');
-    final uf = o.read<String?>('uf', null);
+    final uf = o.read<String?>('uf', null, 'C-NORM-9');
+    final arg0 = readText(a, 0);
+    final arg1 = readText(a, 1);
     return date.differenceInBusinessDays(arg0, arg1, uf: uf);
   },
   'date.convertToWords': (a, o) {
-    final arg0 = readText(
-      a,
-      0,
-      'date.convertToWords',
-      'value',
-      rule: 'date.R21',
-    );
+    final arg0 = readText(a, 0);
     return date.convertToWords(arg0);
   },
 };

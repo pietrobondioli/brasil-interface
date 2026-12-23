@@ -14,8 +14,8 @@ final class CepRegistry
     public static function calls(): array
     {
         return [
-            'cep.getAddressInfo' => static fn(array $args, array $options): mixed => Cep::getAddressInfo(\BrasilInterface\Apis\Generated\Readers::argText('cep.getAddressInfo', 'cep', $args[0]), provider: \BrasilInterface\Apis\Provider::tryFrom(\BrasilInterface\Apis\Generated\Readers::text('cep.getAddressInfo', $options, 'provider', 'viaCep')) ?? throw \BrasilInterface\Apis\BrasilInterfaceApiException::badArgument('cep.getAddressInfo', 'provider', 'C-OPT-2', 'provider is not a known value'), baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('cep.getAddressInfo', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('cep.getAddressInfo', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('cep.getAddressInfo', $options, 'userAgent', null)),
-            'cep.getInfoByAddress' => static fn(array $args, array $options): mixed => Cep::getInfoByAddress(\BrasilInterface\Apis\Generated\Readers::argText('cep.getInfoByAddress', 'uf', $args[0]), \BrasilInterface\Apis\Generated\Readers::argText('cep.getInfoByAddress', 'city', $args[1]), \BrasilInterface\Apis\Generated\Readers::argText('cep.getInfoByAddress', 'street', $args[2]), baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('cep.getInfoByAddress', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('cep.getInfoByAddress', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('cep.getInfoByAddress', $options, 'userAgent', null)),
+            'cep.getAddressInfo' => static fn(array $args, array $options): mixed => Cep::getAddressInfo(provider: \BrasilInterface\Apis\Provider::tryFrom(\BrasilInterface\Apis\Generated\Readers::text('cep.getAddressInfo', $options, 'provider', 'viaCep')) ?? throw \BrasilInterface\Apis\BrasilInterfaceApiException::badArgument('cep.getAddressInfo', 'provider', 'C-OPT-2', 'provider is not a known value'), baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('cep.getAddressInfo', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('cep.getAddressInfo', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('cep.getAddressInfo', $options, 'userAgent', null), cep: \BrasilInterface\Apis\Generated\Readers::argText('cep', $args[0])),
+            'cep.getInfoByAddress' => static fn(array $args, array $options): mixed => Cep::getInfoByAddress(baseUrl: \BrasilInterface\Apis\Generated\Readers::optionalText('cep.getInfoByAddress', $options, 'baseUrl', null), timeout: \BrasilInterface\Apis\Generated\Readers::seconds('cep.getInfoByAddress', $options, 'timeout', 10), userAgent: \BrasilInterface\Apis\Generated\Readers::optionalText('cep.getInfoByAddress', $options, 'userAgent', null), city: \BrasilInterface\Apis\Generated\Readers::argText('city', $args[1]), street: \BrasilInterface\Apis\Generated\Readers::argText('street', $args[2]), uf: \BrasilInterface\Apis\Generated\Readers::argUf('cep.getInfoByAddress', $args[0], 'C-NORM-9')),
         ];
     }
 
@@ -25,6 +25,15 @@ final class CepRegistry
         return [
             'cep.getAddressInfo' => ['baseUrl', 'provider', 'timeout', 'userAgent'],
             'cep.getInfoByAddress' => ['baseUrl', 'timeout', 'userAgent'],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'cep.getAddressInfo' => ['cep'],
+            'cep.getInfoByAddress' => ['uf', 'city', 'street'],
         ];
     }
 }

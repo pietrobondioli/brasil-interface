@@ -75,29 +75,29 @@ def test_is_valid_without_check_digit_checks_only_the_shape() -> None:
 
 
 def test_is_valid_rejects_a_check_digit_that_is_not_a_bool() -> None:
-    """A non-bool checkDigit is invalid_argument naming rg.R9 (C-OPT-2)."""
+    """A non-bool checkDigit is invalid_argument naming C-OPT-2."""
     with pytest.raises(BrasilInterfaceError) as caught:
         rg.is_valid("12.030.001-1", "SP", check_digit=cast("bool", "yes"))
     assert caught.value.kind == ErrorKind.INVALID_ARGUMENT
     assert caught.value.field == "checkDigit"
-    assert caught.value.rule == "rg.R9"
+    assert caught.value.rule == "C-OPT-2"
 
 
 def test_is_valid_checks_the_options_before_the_uf() -> None:
     """Options are checked first, so a bad checkDigit wins over a bad UF (C-SIG-12)."""
     with pytest.raises(BrasilInterfaceError) as caught:
         rg.is_valid("x", "XX", check_digit=cast("bool", "yes"))
-    assert caught.value.rule == "rg.R9"
+    assert caught.value.rule == "C-OPT-2"
 
 
 @pytest.mark.parametrize("uf", ["XX", "", "S", cast("str", None), cast("str", 1)])
 def test_is_valid_rejects_an_unknown_uf(uf: str) -> None:
-    """An unknown or non-string UF is invalid_argument, field uf, rule rg.R1 (C-NORM-9)."""
+    """An unknown or non-string UF is invalid_argument, field uf, rule C-NORM-9."""
     with pytest.raises(BrasilInterfaceError) as caught:
         rg.is_valid("12.030.001-1", uf)
     assert caught.value.kind == ErrorKind.INVALID_ARGUMENT
     assert caught.value.field == "uf"
-    assert caught.value.rule == "rg.R1"
+    assert caught.value.rule == "C-NORM-9"
 
 
 def test_is_valid_folds_the_uf() -> None:
@@ -162,7 +162,7 @@ def test_format_checks_the_uf_before_the_value() -> None:
     with pytest.raises(BrasilInterfaceError) as caught:
         rg.format("", "XX")
     assert caught.value.kind == ErrorKind.INVALID_ARGUMENT
-    assert caught.value.rule == "rg.R1"
+    assert caught.value.rule == "C-NORM-9"
 
 
 def test_parse_returns_the_canonical_form() -> None:
@@ -204,7 +204,7 @@ def test_parse_rejects_an_unknown_uf() -> None:
         rg.parse("12.030.001-1", "XX")
     assert caught.value.kind == ErrorKind.INVALID_ARGUMENT
     assert caught.value.function == "rg.parse"
-    assert caught.value.rule == "rg.R1"
+    assert caught.value.rule == "C-NORM-9"
 
 
 def test_generate_without_uf_gives_a_valid_sp_rj_or_mg_value() -> None:
@@ -276,16 +276,16 @@ def test_generate_rejects_an_unknown_uf() -> None:
             rg.generate(uf=uf)
         assert caught.value.kind == ErrorKind.INVALID_ARGUMENT
         assert caught.value.field == "uf"
-        assert caught.value.rule == "rg.R1"
+        assert caught.value.rule == "C-NORM-9"
 
 
 def test_generate_rejects_a_formatted_that_is_not_a_bool() -> None:
-    """A non-bool formatted is invalid_argument, field formatted, rule rg.R10 (C-OPT-2)."""
+    """A non-bool formatted is invalid_argument, field formatted, rule C-OPT-2."""
     with pytest.raises(BrasilInterfaceError) as caught:
         rg.generate(formatted=cast("bool", "yes"))
     assert caught.value.kind == ErrorKind.INVALID_ARGUMENT
     assert caught.value.field == "formatted"
-    assert caught.value.rule == "rg.R10"
+    assert caught.value.rule == "C-OPT-2"
 
 
 def test_generate_checks_the_options_before_the_uf() -> None:
@@ -293,4 +293,4 @@ def test_generate_checks_the_options_before_the_uf() -> None:
     with pytest.raises(BrasilInterfaceError) as caught:
         rg.generate(uf="RS", formatted=cast("bool", "yes"))
     assert caught.value.kind == ErrorKind.INVALID_ARGUMENT
-    assert caught.value.rule == "rg.R10"
+    assert caught.value.rule == "C-OPT-2"

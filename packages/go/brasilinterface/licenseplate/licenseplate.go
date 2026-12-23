@@ -6,7 +6,6 @@ import (
 	"crypto/rand"
 	"io"
 	"strings"
-	"unicode"
 
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/check"
@@ -15,13 +14,12 @@ import (
 
 const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
-var plateChars = letters + check.Decimal
-
 // ruleLength is the rule of a value whose length is not 7 (licensePlate.R1).
 const ruleLength = "licensePlate.R1"
 
 var shape = &norm.Shape{
-	Rule: ruleLength, Separators: "- ", Upper: true, Alphabet: check.AlnumUpper, Lengths: []int{7},
+	Rule: "licensePlate.R4", SymbolRule: "licensePlate.R2", LengthRule: ruleLength,
+	Separators: "- ", Upper: true, Alphabet: check.AlnumUpper, Lengths: []int{7},
 }
 
 // PlateFormat is one of the two plate formats (licensePlate.R4, R5). Its zero value is not a format: Generate
@@ -129,50 +127,13 @@ func generateWith(r io.Reader, opts ...GenerateOption) string {
 	return s
 }
 
-// wrongShapeRule is the rule a value of the wrong shape breaks, in the order of the ts brokenRule: a symbol anywhere
-// (licensePlate.R2), then a character outside A-Z and 0-9 (licensePlate.R3), then the length (licensePlate.R1). The
-// shared norm.Reason names the first offending character instead, so the order is checked here.
-func wrongShapeRule(v string) string {
-	t, ok := norm.Bounded(v)
-	if !ok {
-		return ruleLength
-	}
-	bare := foldPlate(t)
-	switch {
-	case strings.ContainsFunc(bare, isSymbol):
-		return "licensePlate.R2"
-	case strings.ContainsFunc(bare, isOutsidePlate):
-		return "licensePlate.R3"
-	}
-	return ruleLength
-}
-
-// foldPlate drops the separators of t and folds ASCII a-z to upper case, as the shape does.
-func foldPlate(t string) string {
-	return strings.Map(func(r rune) rune {
-		switch {
-		case r == '-' || r == ' ':
-			return -1
-		case r >= 'a' && r <= 'z':
-			return r - ('a' - 'A')
-		}
-		return r
-	}, t)
-}
-
-// isSymbol reports whether r is neither a letter nor a digit.
-func isSymbol(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) }
-
-// isOutsidePlate reports whether r is not one of A-Z and 0-9.
-func isOutsidePlate(r rune) bool { return !strings.ContainsRune(plateChars, r) }
-
 // plate is the canonical form of v and its format. When v is not a plate, the error is invalid_input for fn, with
 // the rule v breaks: R1 to R3 for the shape, R4 when the letters and digits are not in either layout.
 func plate(fn, v string) (string, PlateFormat, error) {
 	c, ok := norm.Canonical(v, shape)
 	if !ok {
 		return "", PlateFormat{}, norm.Fail(
-			brasilinterface.KindInvalidInput, fn, "", wrongShapeRule(v), "value has the wrong shape",
+			brasilinterface.KindInvalidInput, fn, "", norm.Reason(v, shape), "value has the wrong shape",
 		)
 	}
 	f, ok := formatOf(c)

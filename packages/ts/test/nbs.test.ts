@@ -45,24 +45,24 @@ describe("nbs", () => {
     expect(nbs.get(null as unknown as string)).toBeNull();
   });
 
-  it("formats as N.NNNN.NN.NN and names R4 for a value of the wrong shape", () => {
+  it("formats as N.NNNN.NN.NN and names R1 for a value of the wrong shape", () => {
     expect(nbs.format("101011100")).toBe("1.0101.11.00");
     expect(nbs.format(" 1.0101.11.00 ")).toBe("1.0101.11.00");
     expect(nbs.format("1.0402.11.10")).toBe("1.0402.11.10");
     expect(thrown(() => nbs.format("1.0101.11"))).toMatchObject({
       function: "nbs.format",
       kind: "invalid_input",
-      rule: "nbs.R4",
+      rule: "nbs.R1",
     });
     expect(thrown(() => nbs.format("2.0101.11.00"))).toMatchObject({
       function: "nbs.format",
       kind: "invalid_input",
-      rule: "nbs.R4",
+      rule: "nbs.R1",
     });
     expect(thrown(() => nbs.format(null as unknown as string))).toMatchObject({
       function: "nbs.format",
       kind: "invalid_input",
-      rule: "nbs.R4",
+      rule: "nbs.R1",
     });
   });
 
@@ -72,7 +72,7 @@ describe("nbs", () => {
     expect(thrown(() => nbs.parse("2.0101.11.00"))).toMatchObject({
       function: "nbs.parse",
       kind: "invalid_input",
-      rule: "nbs.R4",
+      rule: "nbs.R1",
     });
   });
 });

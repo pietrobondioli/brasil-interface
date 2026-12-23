@@ -12,7 +12,10 @@ import (
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
-var shape = &norm.Shape{Rule: "voterId.R1", Separators: " ", Alphabet: check.Decimal, Lengths: []int{12}}
+var shape = &norm.Shape{
+	Rule: "voterId.R1", SymbolRule: "voterId.R2", AlphabetRule: "voterId.R2",
+	Separators: " ", Alphabet: check.Decimal, Lengths: []int{12},
+}
 
 var (
 	w1 = []int{2, 3, 4, 5, 6, 7, 8, 9}
@@ -44,7 +47,7 @@ func WithMode(m Mode) IsValidOption {
 func IsValid(v string, opts ...IsValidOption) bool {
 	o := norm.Options(opts)
 	s, ok := norm.Canonical(v, shape)
-	return ok && ufOK(ufCode(s)) && checkDigits(s, o.mode)
+	return ok && ufOK(ufCode(s)) && wrongDigitRule(s, o.mode) == ""
 }
 
 // Info is the result of GetInfo.
@@ -64,9 +67,9 @@ func GetInfo(v string) (Info, error) {
 			brasilinterface.KindInvalidInput, "voterId.getInfo", "", "voterId.R4", "UF code outside 01-28",
 		)
 	}
-	if !checkDigits(s, ModePermissive) {
+	if rule := wrongDigitRule(s, ModePermissive); rule != "" {
 		return Info{}, norm.Fail(
-			brasilinterface.KindInvalidCheckDigit, "voterId.getInfo", "", "voterId.R8", "check digits do not match",
+			brasilinterface.KindInvalidCheckDigit, "voterId.getInfo", "", rule, "check digits do not match",
 		)
 	}
 	return Info{Uf: ufCodes[s[8:10]]}, nil
@@ -131,11 +134,15 @@ func accepts(sum, uf int, m Mode, d int) bool {
 	return d == strictDigit(sum, uf)
 }
 
-// checkDigits reports whether DV1 (position 11) and DV2 (position 12) are accepted (voterId.R5, voterId.R6).
-// DV2 uses DV1 as written.
-func checkDigits(s string, m Mode) bool {
+// wrongDigitRule is the rule of the first wrong check digit: voterId.R5 for DV1 (position 11), voterId.R6 for DV2
+// (position 12). DV2 uses DV1 as written. It is "" when both are accepted.
+func wrongDigitRule(s string, m Mode) string {
 	uf := ufCode(s)
-	sum1 := check.WeightedSum(s, w1)
-	sum2 := check.WeightedSum(s[8:], w2)
-	return accepts(sum1, uf, m, check.Value(s[10])) && accepts(sum2, uf, m, check.Value(s[11]))
+	if !accepts(check.WeightedSum(s, w1), uf, m, check.Value(s[10])) {
+		return "voterId.R5"
+	}
+	if !accepts(check.WeightedSum(s[8:], w2), uf, m, check.Value(s[11])) {
+		return "voterId.R6"
+	}
+	return ""
 }

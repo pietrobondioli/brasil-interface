@@ -4,8 +4,8 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "cei.isValid" => [->(args, _opts) { Cei.public_send(:valid?, *args) }, %w[]],
-    "cei.format" => [->(args, _opts) { Cei.public_send(:format, *args) }, %w[]],
-    "cei.parse" => [->(args, _opts) { Cei.public_send(:parse, *args) }, %w[]]
+    "cei.isValid" => [->(args, _opts) { Cei.public_send(:valid?, *args) }, 1, %w[]],
+    "cei.format" => [->(args, _opts) { Cei.public_send(:format, *args) }, 1, %w[]],
+    "cei.parse" => [->(args, _opts) { Cei.public_send(:parse, *args) }, 1, %w[]]
   })
 end

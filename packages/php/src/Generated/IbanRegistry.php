@@ -14,10 +14,10 @@ final class IbanRegistry
     public static function calls(): array
     {
         return [
-            'iban.isValid' => static fn(array $args, array $options): mixed => Iban::isValid(\BrasilInterface\Generated\Readers::argText('iban.isValid', 'value', $args[0])),
-            'iban.format' => static fn(array $args, array $options): mixed => Iban::format(\BrasilInterface\Generated\Readers::argText('iban.format', 'value', $args[0])),
-            'iban.parse' => static fn(array $args, array $options): mixed => Iban::parse(\BrasilInterface\Generated\Readers::argText('iban.parse', 'value', $args[0])),
-            'iban.getInfo' => static fn(array $args, array $options): mixed => Iban::getInfo(\BrasilInterface\Generated\Readers::argText('iban.getInfo', 'value', $args[0])),
+            'iban.isValid' => static fn(array $args, array $options): mixed => Iban::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'iban.format' => static fn(array $args, array $options): mixed => Iban::format(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'iban.parse' => static fn(array $args, array $options): mixed => Iban::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'iban.getInfo' => static fn(array $args, array $options): mixed => Iban::getInfo(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -29,6 +29,17 @@ final class IbanRegistry
             'iban.getInfo' => [],
             'iban.isValid' => [],
             'iban.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'iban.format' => ['value'],
+            'iban.getInfo' => ['value'],
+            'iban.isValid' => ['value'],
+            'iban.parse' => ['value'],
         ];
     }
 }

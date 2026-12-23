@@ -67,15 +67,3 @@ public sealed class BrasilInterfaceException : Exception
     /// <summary>The rule id that failed, e.g. cpf.R3, or the convention id of an option or network error. Null only for the standard forms.</summary>
     public string? Rule { get; }
 }
-
-/// <summary>A null options argument is a bad option (C-ERR-3): invalid_argument.</summary>
-internal static class Options
-{
-    internal static void Require([NotNull] object? options, string function)
-    {
-        if (options is null)
-        {
-            throw BrasilInterfaceException.BadArgument(function, "options", "C-OPT-2", "options must not be null");
-        }
-    }
-}

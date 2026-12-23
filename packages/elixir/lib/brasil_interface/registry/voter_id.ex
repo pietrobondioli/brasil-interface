@@ -8,22 +8,22 @@ defmodule BrasilInterface.Registry.VoterId do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("voterId.isValid") do
     call = fn [value], o -> VoterId.valid?(value, o) end
-    {:ok, {call, [mode: [:permissive, :strict]]}}
+    {:ok, {call, 1, [mode: [:permissive, :strict]]}}
   end
 
   def fetch("voterId.parse") do
     call = fn [value], _o -> VoterId.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("voterId.generate") do
     call = fn [], _o -> VoterId.generate() end
-    {:ok, {call, []}}
+    {:ok, {call, 0, []}}
   end
 
   def fetch("voterId.getInfo") do
     call = fn [value], _o -> VoterId.get_info(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

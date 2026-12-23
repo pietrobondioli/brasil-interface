@@ -6,6 +6,7 @@ namespace BrasilInterface;
 
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Steps;
 
 /**
  * Vehicle plate, Mercosul or the old format (licensePlate.R1 to licensePlate.R13). It has no check digit.
@@ -20,8 +21,6 @@ final class LicensePlate
     private const MERCOSUL = '/\A[A-Z]{3}[0-9][A-Z][0-9]{2}\z/';
     private const LEGACY_MASK = 'ddd-dddd';
     private const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    /** The rule of each failed check (C-ERR-3): a mark is licensePlate.R2, a letter or a digit of another script R3. */
-    private const RULES = ['length' => 'licensePlate.R1', 'mark' => 'licensePlate.R2', 'letter' => 'licensePlate.R3', 'shape' => 'licensePlate.R4'];
 
     /**
      * Whether the value is a plate in either format (licensePlate.R1 to R7).
@@ -95,13 +94,7 @@ final class LicensePlate
     /** The canonical plate, or invalid_input naming the rule of the first check the value fails. */
     private static function plate(string $fn, string $value): string
     {
-        return Normalise::canonical($value, self::SEPARATORS, self::SHAPE, upper: true)
-            ?? throw new BrasilInterfaceException(
-                ErrorKind::InvalidInput,
-                $fn,
-                "{$fn}: value has the wrong shape",
-                rule: self::RULES[Normalise::failedCheck($value, self::SEPARATORS, 'A-Z0-9', 7, upper: true)],
-            );
+        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::SHAPE, 'licensePlate.R4', upper: true, steps: new Steps('licensePlate.R2', 'licensePlate.R1', 'licensePlate.R1', size: 7, chars: 'A-Z0-9'));
     }
 
     /** Mercosul when position 5 is a letter (licensePlate.R4), else the old format (licensePlate.R5). */

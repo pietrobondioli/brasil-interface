@@ -41,6 +41,11 @@ defmodule BrasilInterface.NfseKey do
 
   @separators " "
   @shape ~r/\A[0-9]{9}[A-Z0-9]{12}[0-9]{19}[A-Z0-9]{9}[0-9]\z/
+  @steps symbol: "nfseKey.R2",
+         alphabet: "nfseKey.R1",
+         length: "nfseKey.R1",
+         chars: "0-9A-Z",
+         size: 50
 
   @doc "Whether `value` is an NFS-e access key with a valid federal identifier and check digit (nfseKey.R1 to nfseKey.R8). A bad value gives `false`."
   @spec valid?(String.t()) :: boolean()
@@ -81,7 +86,8 @@ defmodule BrasilInterface.NfseKey do
 
   # Normalisation and the layout (R1 to R4), then the federal identifier (R5).
   defp checked_shape(function, value) do
-    with {:ok, s} <- Normalise.canonical(function, value, @separators, @shape, &rule/1) do
+    with {:ok, s} <-
+           Normalise.canonical(function, value, @separators, @shape, "nfseKey.R4", @steps) do
       if federal_id_ok?(s),
         do: {:ok, s},
         else:
@@ -92,21 +98,6 @@ defmodule BrasilInterface.NfseKey do
              "#{function}: the federal identifier has the wrong shape",
              "nfseKey.R5"
            )}
-    end
-  end
-
-  # C-ERR-3: a character that is not a letter or digit is R2. A letter or digit outside the
-  # alphabet of its position is R4. A 50-character value in the alphabet but in the wrong layout
-  # is R4. Otherwise the length is wrong: R1. Text that is not valid UTF-8, or over 256 code
-  # points, is R1 (the shape is nil).
-  defp rule(nil), do: "nfseKey.R1"
-
-  defp rule(shape) do
-    cond do
-      shape =~ ~r/[^\p{L}\p{N}]/u -> "nfseKey.R2"
-      shape =~ ~r/[^0-9A-Z]/ -> "nfseKey.R4"
-      byte_size(shape) == 50 -> "nfseKey.R4"
-      true -> "nfseKey.R1"
     end
   end
 

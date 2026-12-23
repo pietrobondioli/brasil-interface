@@ -8,18 +8,21 @@ from typing import Any, Final
 from brasil_interface import cei
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "cei.isValid": (
         lambda a, _o: cei.is_valid(a[0]),
+        1,
         (),
     ),
     "cei.format": (
         lambda a, _o: cei.format(a[0]),
+        1,
         (),
     ),
     "cei.parse": (
         lambda a, _o: cei.parse(a[0]),
+        1,
         (),
     ),
 }

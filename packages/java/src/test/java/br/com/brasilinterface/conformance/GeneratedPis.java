@@ -20,6 +20,14 @@ final class GeneratedPis {
           Map.entry("pis.isValid", Set.of()),
           Map.entry("pis.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("pis.format", List.of("value")),
+          Map.entry("pis.generate", List.of()),
+          Map.entry("pis.isValid", List.of("value")),
+          Map.entry("pis.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "pis.isValid" -> pisIsValid(args);

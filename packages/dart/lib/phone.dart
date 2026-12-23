@@ -19,6 +19,12 @@ final Shape _shape = Shape(
   separators: '() -',
   upper: false,
   pattern: RegExp(r'^[0-9]{10,11}$'),
+  steps: const Steps(
+    symbol: 'phone.R2',
+    alphabet: 'phone.R1',
+    length: 'phone.R1',
+    chars: digits,
+  ),
 );
 
 final RegExp _mobileStart = RegExp('^[789]');
@@ -38,19 +44,6 @@ bool _subscriberOk(String s) {
 /// `DD NNNN-NNNN` for a fixed number, `DD NNNNN-NNNN` for a mobile one (R10).
 String _display(String s) =>
     mask(s.length == 10 ? 'dd dddd-dddd' : 'dd ddddd-dddd', s);
-
-/// The canonical form of [value], or `invalid_input` raised by [fn]: rule R2
-/// for a `+`, R1 for any other shape error.
-String _shapeOrThrow(String fn, String value) {
-  final s = canonical(value, _shape);
-  if (s != null) return s;
-  throw BrasilInterfaceException(
-    ErrorKind.invalidInput,
-    fn,
-    '$fn: value has the wrong shape',
-    rule: (bounded(value)?.contains('+') ?? false) ? 'phone.R2' : 'phone.R1',
-  );
-}
 
 /// The error for `removeInternationalDialingCode` when nothing is left (R9).
 BrasilInterfaceException _noNumber(String why) => BrasilInterfaceException(
@@ -94,7 +87,7 @@ bool isValidService(String value) {
 /// The canonical form after the shape (R1, R2) and subscriber (R4, R5) checks,
 /// with no DDD check.
 String _checked(String fn, String value) {
-  final s = _shapeOrThrow(fn, value);
+  final s = canonicalOrThrow(fn, value, _shape);
   if (!_subscriberOk(s)) {
     throw BrasilInterfaceException(
       ErrorKind.invalidInput,

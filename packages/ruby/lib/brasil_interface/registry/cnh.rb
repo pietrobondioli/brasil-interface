@@ -4,8 +4,8 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "cnh.isValid" => [->(args, _opts) { Cnh.public_send(:valid?, *args) }, %w[]],
-    "cnh.parse" => [->(args, _opts) { Cnh.public_send(:parse, *args) }, %w[]],
-    "cnh.generate" => [->(_args, _opts) { Cnh.public_send(:generate) }, %w[]]
+    "cnh.isValid" => [->(args, _opts) { Cnh.public_send(:valid?, *args) }, 1, %w[]],
+    "cnh.parse" => [->(args, _opts) { Cnh.public_send(:parse, *args) }, 1, %w[]],
+    "cnh.generate" => [->(_args, _opts) { Cnh.public_send(:generate) }, 0, %w[]]
   })
 end

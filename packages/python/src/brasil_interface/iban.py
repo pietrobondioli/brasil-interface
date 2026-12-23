@@ -3,10 +3,11 @@
 
 import re
 from dataclasses import dataclass
+from itertools import accumulate
 from typing import Final
 
 from brasil_interface._digits import mask
-from brasil_interface._normalise import Shape, canonical, canonical_or_raise
+from brasil_interface._normalise import Shape, canonical, folded
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
 __all__ = [
@@ -23,7 +24,17 @@ _SHAPE: Final = Shape(
     rule="iban.R1",
     upper=True,
 )
+_LENGTH: Final = 29
 _MASK: Final = "dddd dddd dddd dddd dddd dddd dddd d"
+_PARTS: Final = (  # the characters of each part, in order, and the rule a wrong one breaks
+    ("BR", "iban.R2"),
+    ("[0-9]{2}", "iban.R3"),
+    ("[0-9]{8}", "iban.R5"),
+    ("[0-9]{5}", "iban.R6"),
+    ("[0-9]{10}", "iban.R7"),
+    ("[0-9A-Z]", "iban.R8"),
+    ("[0-9A-Z]", "iban.R9"),
+)
 _PAIR_MIN: Final = 2  # R3: the check pair is 02 to 98
 _PAIR_MAX: Final = 98
 
@@ -56,6 +67,28 @@ def _check_ok(s: str) -> bool:
     return _PAIR_MIN <= _check_pair(s) <= _PAIR_MAX and _mod97(s) == 1
 
 
+def _broken_rule(s: str | None) -> str:
+    """Return the first rule a folded wrong value breaks: the length, then each part in order."""
+    if s is None or len(s) != _LENGTH:
+        return "iban.R1"
+    shapes = accumulate(part for part, _ in _PARTS)
+    rules = (rule for _, rule in _PARTS)
+    return next(r for shape, r in zip(shapes, rules, strict=True) if re.match(shape, s) is None)
+
+
+def _canonical(fn: str, value: object) -> str:
+    """Return the canonical IBAN, or raise invalid_input naming the first rule the value breaks."""
+    s = canonical(value, _SHAPE)
+    if s is None:
+        raise BrasilInterfaceError(
+            ErrorKind.INVALID_INPUT,
+            fn,
+            f"{fn}: value has the wrong shape",
+            rule=_broken_rule(folded(value, _SHAPE)),
+        )
+    return s
+
+
 def is_valid(value: str) -> bool:
     """Return whether `value` is a Brazilian IBAN with the right check digits (iban.R1, R3, R4).
 
@@ -67,12 +100,12 @@ def is_valid(value: str) -> bool:
 
 def format(value: str) -> str:
     """Return the canonical form in groups of four, separated by a space. Raises invalid_input."""
-    return mask(_MASK, canonical_or_raise("iban.format", value, _SHAPE))
+    return mask(_MASK, _canonical("iban.format", value))
 
 
 def parse(value: str) -> str:
     """Return the 29-character canonical form. Raises invalid_input. No check digits."""
-    return canonical_or_raise("iban.parse", value, _SHAPE)
+    return _canonical("iban.parse", value)
 
 
 def get_info(value: str) -> IbanInfo:
@@ -81,7 +114,7 @@ def get_info(value: str) -> IbanInfo:
     Raises invalid_input for a wrong shape, and invalid_check_digit for a wrong check pair:
     R3 when out of range, R4 otherwise.
     """
-    s = canonical_or_raise("iban.getInfo", value, _SHAPE)
+    s = _canonical("iban.getInfo", value)
     if not _check_ok(s):
         rule = "iban.R4" if _PAIR_MIN <= _check_pair(s) <= _PAIR_MAX else "iban.R3"
         raise BrasilInterfaceError(

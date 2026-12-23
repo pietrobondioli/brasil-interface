@@ -21,6 +21,14 @@ final class GeneratedCfop {
           Map.entry("cfop.isValid", Set.of()),
           Map.entry("cfop.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("cfop.format", List.of("value")),
+          Map.entry("cfop.get", List.of("value")),
+          Map.entry("cfop.isValid", List.of("value")),
+          Map.entry("cfop.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "cfop.isValid" -> cfopIsValid(args);

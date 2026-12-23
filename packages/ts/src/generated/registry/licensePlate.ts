@@ -4,26 +4,32 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "licensePlate.isValid": {
+    params: 1,
     options: [],
     call: (a) => licensePlate.isValid(a[0] as string),
   },
   "licensePlate.format": {
+    params: 1,
     options: [],
     call: (a) => licensePlate.format(a[0] as string),
   },
   "licensePlate.generate": {
+    params: 0,
     options: ["formatted", "plateFormat"],
     call: (_a, o) => licensePlate.generate(o as licensePlate.GenerateOptions),
   },
   "licensePlate.getFormat": {
+    params: 1,
     options: [],
     call: (a) => licensePlate.getFormat(a[0] as string),
   },
   "licensePlate.convertToMercosul": {
+    params: 1,
     options: [],
     call: (a) => licensePlate.convertToMercosul(a[0] as string),
   },
   "licensePlate.parse": {
+    params: 1,
     options: [],
     call: (a) => licensePlate.parse(a[0] as string),
   },

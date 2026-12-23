@@ -4,7 +4,7 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "renavam.isValid" => [->(args, _opts) { Renavam.public_send(:valid?, *args) }, %w[]],
-    "renavam.generate" => [->(_args, _opts) { Renavam.public_send(:generate) }, %w[]]
+    "renavam.isValid" => [->(args, _opts) { Renavam.public_send(:valid?, *args) }, 1, %w[]],
+    "renavam.generate" => [->(_args, _opts) { Renavam.public_send(:generate) }, 0, %w[]]
   })
 end

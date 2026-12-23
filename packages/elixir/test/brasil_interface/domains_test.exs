@@ -113,12 +113,10 @@ defmodule BrasilInterface.DomainsTest do
     assert {:error, %Error{kind: :invalid_input}} = PixCode.get_info(bad)
   end
 
-  test "wire: a record is built from an object only" do
-    assert %PixCode.Input{pix_key: "k"} =
-             Wire.record("f", PixCode.Input, %{"pixKey" => "k"}, "fields")
-
-    assert_raise Error, fn -> Wire.record("f", PixCode.Input, "x", "fields") end
-    assert_raise Error, fn -> Wire.record("f", PixCode.Input, %{"nope" => 1}, "fields") end
+  test "wire: a record is built from an object; any other value is left to the library" do
+    assert %PixCode.Input{pix_key: "k"} = Wire.record("f", PixCode.Input, %{"pixKey" => "k"})
+    assert Wire.record("f", PixCode.Input, "x") == "x"
+    assert_raise Error, fn -> Wire.record("f", PixCode.Input, %{"nope" => 1}) end
   end
 
   test "registry: an unknown domain or function is :error" do

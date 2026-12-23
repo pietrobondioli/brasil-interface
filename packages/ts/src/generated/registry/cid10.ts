@@ -4,18 +4,22 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "cid10.isValid": {
+    params: 1,
     options: [],
     call: (a) => cid10.isValid(a[0] as string),
   },
   "cid10.format": {
+    params: 1,
     options: [],
     call: (a) => cid10.format(a[0] as string),
   },
   "cid10.parse": {
+    params: 1,
     options: [],
     call: (a) => cid10.parse(a[0] as string),
   },
   "cid10.get": {
+    params: 1,
     options: [],
     call: (a) => cid10.get(a[0] as string),
   },

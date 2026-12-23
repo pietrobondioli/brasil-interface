@@ -71,14 +71,14 @@ defmodule BrasilInterface.Cnae do
          do: {:ok, String.replace(s, ["-", "/"], "")}
   end
 
-  # cnae.R3 for an ASCII symbol other than - and /; cnae.R1 for any other character but a digit, - or /;
-  # cnae.R3 for - or / outside the printed form; cnae.R1 for the count and for a value that is not text (R6).
+  # cnae.R3 for a symbol other than - and / (any non-ASCII character too), and for - or / outside
+  # the printed form. cnae.R1 for an ASCII letter, for a wrong count, and for a value that is not text.
   defp rule(nil), do: "cnae.R1"
 
   defp rule(shape) do
     cond do
-      shape =~ ~r/[!-,.:-@\[-`{-~]/ -> "cnae.R3"
-      shape =~ ~r/[^0-9\/-]/ -> "cnae.R1"
+      shape =~ ~r/[^0-9A-Za-z\/-]/ -> "cnae.R3"
+      shape =~ ~r/[A-Za-z]/ -> "cnae.R1"
       shape =~ ~r/[\/-]/ -> "cnae.R3"
       true -> "cnae.R1"
     end

@@ -8,22 +8,22 @@ defmodule BrasilInterface.Registry.Ie do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("ie.isValid") do
     call = fn [value, uf], o -> Ie.valid?(value, uf, o) end
-    {:ok, {call, [mode: [:permissive, :strict]]}}
+    {:ok, {call, 2, [mode: [:permissive, :strict]]}}
   end
 
   def fetch("ie.format") do
     call = fn [value, uf], _o -> Ie.format(value, uf) end
-    {:ok, {call, []}}
+    {:ok, {call, 2, []}}
   end
 
   def fetch("ie.parse") do
     call = fn [value, uf], _o -> Ie.parse(value, uf) end
-    {:ok, {call, []}}
+    {:ok, {call, 2, []}}
   end
 
   def fetch("ie.generate") do
     call = fn [], o -> Ie.generate(o) end
-    {:ok, {call, [uf: :string, formatted: :boolean]}}
+    {:ok, {call, 0, [uf: :string, formatted: :boolean]}}
   end
 
   def fetch(_id), do: :error

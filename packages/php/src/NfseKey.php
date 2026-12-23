@@ -6,6 +6,7 @@ namespace BrasilInterface;
 
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Steps;
 
 /**
  * NFS-e access key, the 50 characters of a national NFS-e (nfseKey.R1 to nfseKey.R8). Position 9 says whether the
@@ -15,8 +16,6 @@ final class NfseKey
 {
     private const SEPARATORS = ' ';
     private const PATTERN = '/\A[0-9]{9}[A-Z0-9]{12}[0-9]{19}[A-Z0-9]{9}[0-9]\z/';
-    /** The rule of each failed check (C-ERR-3): a length is nfseKey.R1, a symbol nfseKey.R2, a letter or digit at a wrong position nfseKey.R4. */
-    private const RULES = ['length' => 'nfseKey.R1', 'mark' => 'nfseKey.R2', 'letter' => 'nfseKey.R4', 'shape' => 'nfseKey.R4'];
 
     /**
      * Whether the value is an NFS-e access key: the layout (nfseKey.R1 to R4), the federal identifier (R5) and the check
@@ -73,13 +72,7 @@ final class NfseKey
     /** The canonical key, with its federal identifier checked (R5), or invalid_input naming the rule that fails. */
     private static function shape(string $fn, string $value): string
     {
-        $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN, upper: true)
-            ?? throw new BrasilInterfaceException(
-                ErrorKind::InvalidInput,
-                $fn,
-                "{$fn}: value has the wrong shape",
-                rule: self::RULES[Normalise::failedCheck($value, self::SEPARATORS, 'A-Z0-9', 50, upper: true)],
-            );
+        $s = Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, 'nfseKey.R4', upper: true, steps: new Steps('nfseKey.R2', 'nfseKey.R1', 'nfseKey.R1', size: 50, chars: 'A-Z0-9'));
         if (!self::federalIdOk($s)) {
             throw new BrasilInterfaceException(
                 ErrorKind::InvalidInput,

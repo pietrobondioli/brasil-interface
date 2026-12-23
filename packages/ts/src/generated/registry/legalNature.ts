@@ -4,34 +4,42 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "legalNature.isValid": {
+    params: 1,
     options: [],
     call: (a) => legalNature.isValid(a[0] as string),
   },
   "legalNature.format": {
+    params: 1,
     options: [],
     call: (a) => legalNature.format(a[0] as string),
   },
   "legalNature.parse": {
+    params: 1,
     options: [],
     call: (a) => legalNature.parse(a[0] as string),
   },
   "legalNature.generate": {
+    params: 0,
     options: [],
     call: () => legalNature.generate(),
   },
   "legalNature.get": {
+    params: 1,
     options: [],
     call: (a) => legalNature.get(a[0] as string),
   },
   "legalNature.getDescription": {
+    params: 1,
     options: [],
     call: (a) => legalNature.getDescription(a[0] as string),
   },
   "legalNature.list": {
+    params: 0,
     options: [],
     call: () => legalNature.list(),
   },
   "legalNature.listByCategory": {
+    params: 1,
     options: [],
     call: (a) => legalNature.listByCategory(a[0] as string),
   },

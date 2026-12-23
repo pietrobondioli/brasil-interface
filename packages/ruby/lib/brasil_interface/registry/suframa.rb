@@ -4,9 +4,9 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "suframa.isValid" => [->(args, _opts) { Suframa.public_send(:valid?, *args) }, %w[]],
-    "suframa.format" => [->(args, _opts) { Suframa.public_send(:format, *args) }, %w[]],
-    "suframa.parse" => [->(args, _opts) { Suframa.public_send(:parse, *args) }, %w[]],
-    "suframa.generate" => [->(_args, _opts) { Suframa.public_send(:generate) }, %w[]]
+    "suframa.isValid" => [->(args, _opts) { Suframa.public_send(:valid?, *args) }, 1, %w[]],
+    "suframa.format" => [->(args, _opts) { Suframa.public_send(:format, *args) }, 1, %w[]],
+    "suframa.parse" => [->(args, _opts) { Suframa.public_send(:parse, *args) }, 1, %w[]],
+    "suframa.generate" => [->(_args, _opts) { Suframa.public_send(:generate) }, 0, %w[]]
   })
 end

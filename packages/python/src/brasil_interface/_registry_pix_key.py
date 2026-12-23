@@ -8,14 +8,16 @@ from typing import Any, Final
 from brasil_interface import pix_key
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "pixKey.isValid": (
         lambda a, _o: pix_key.is_valid(a[0]),
+        1,
         (),
     ),
     "pixKey.getInfo": (
         lambda a, _o: pix_key.get_info(a[0]),
+        1,
         (),
     ),
 }

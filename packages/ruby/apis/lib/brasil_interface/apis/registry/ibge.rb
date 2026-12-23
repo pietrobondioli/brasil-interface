@@ -5,11 +5,11 @@
 module BrasilInterface
   module Apis
     REGISTRY.merge!({
-      "ibge.listStates" => [->(_args, opts) { Ibge.public_send(:list_states, **opts) }, %w[baseUrl timeout userAgent]],
-      "ibge.listRegions" => [->(_args, opts) { Ibge.public_send(:list_regions, **opts) }, %w[baseUrl timeout userAgent]],
-      "ibge.listMunicipalities" => [->(args, opts) { Ibge.public_send(:list_municipalities, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "ibge.getMunicipality" => [->(args, opts) { Ibge.public_send(:get_municipality, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "ibge.getCnae" => [->(args, opts) { Ibge.public_send(:get_cnae, *args, **opts) }, %w[baseUrl timeout userAgent]]
+      "ibge.listStates" => [->(_args, opts) { Ibge.public_send(:list_states, **opts) }, 0, %w[baseUrl timeout userAgent]],
+      "ibge.listRegions" => [->(_args, opts) { Ibge.public_send(:list_regions, **opts) }, 0, %w[baseUrl timeout userAgent]],
+      "ibge.listMunicipalities" => [->(args, opts) { Ibge.public_send(:list_municipalities, *args, **opts) }, 1, %w[baseUrl timeout userAgent]],
+      "ibge.getMunicipality" => [->(args, opts) { Ibge.public_send(:get_municipality, *args, **opts) }, 1, %w[baseUrl timeout userAgent]],
+      "ibge.getCnae" => [->(args, opts) { Ibge.public_send(:get_cnae, *args, **opts) }, 1, %w[baseUrl timeout userAgent]]
     })
   end
 end

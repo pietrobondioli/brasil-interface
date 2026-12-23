@@ -46,4 +46,10 @@ func init() {
 		"pis.isValid":  {},
 		"pis.parse":    {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"pis.format":   {"value"},
+		"pis.generate": {},
+		"pis.isValid":  {"value"},
+		"pis.parse":    {"value"},
+	})
 }

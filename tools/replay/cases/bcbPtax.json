@@ -392,6 +392,7 @@
    "expect": {
     "error": {
      "kind": "rate_limited",
+     "rule": "C-ERR-2",
      "retryAfter": 30
     }
    },
@@ -409,7 +410,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "not_found"
+     "kind": "not_found",
+     "rule": "bcbPtax.R6"
     }
    },
    "rules": [
@@ -426,7 +428,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -443,7 +446,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -460,7 +464,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -477,7 +482,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -494,7 +500,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -511,7 +518,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -528,7 +536,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -545,7 +554,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -562,7 +572,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -579,7 +590,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -651,7 +663,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [

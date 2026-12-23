@@ -48,11 +48,11 @@ _BASE: Final = {c: base for base, letters in _ACCENTS.items() for c in letters}
 class Steps:
     """The rules of the three normalisation steps a wrong shape can break, checked in this order."""
 
-    symbol: str  # C-NORM-3: neither a letter nor a digit
-    alphabet: str  # C-NORM-4: a letter or digit outside `chars`
+    symbol: str  # C-NORM-3: neither an ASCII letter nor an ASCII digit
+    alphabet: str  # C-NORM-4: an ASCII letter or digit outside `chars`
     length: str  # C-NORM-7, C-NORM-1, C-NORM-8: length, not text, or over the cap
     chars: re.Pattern[str]  # one allowed character, tested once per character
-    size: int  # the length of the canonical form
+    size: int | None = None  # the canonical length, when a value that has it breaks `Shape.rule`
 
 
 @dataclass(frozen=True, slots=True)
@@ -93,7 +93,7 @@ def bounded(value: object) -> str | None:
     return trim(value)
 
 
-def _folded(value: object, shape: Shape) -> str | None:
+def folded(value: object, shape: Shape) -> str | None:
     """Return the trimmed value, separators gone, a-z folded; None if not text or too long."""
     trimmed = bounded(value)
     if trimmed is None:
@@ -104,7 +104,7 @@ def _folded(value: object, shape: Shape) -> str | None:
 
 def canonical(value: object, shape: Shape) -> str | None:
     """Return the canonical form of `value`, or None if it is not a string of that shape."""
-    s = _folded(value, shape)
+    s = folded(value, shape)
     return s if s is not None and shape.pattern.fullmatch(s) else None
 
 
@@ -115,7 +115,7 @@ def _broken_rule(s: str | None, shape: Shape) -> str:
         return shape.rule
     if s is None:
         return steps.length
-    if any(not c.isalnum() for c in s):
+    if any(not (c.isascii() and c.isalnum()) for c in s):
         return steps.symbol
     if any(steps.chars.fullmatch(c) is None for c in s):
         return steps.alphabet
@@ -130,6 +130,6 @@ def canonical_or_raise(fn: str, value: object, shape: Shape) -> str:
             ErrorKind.INVALID_INPUT,
             fn,
             f"{fn}: value has the wrong shape",
-            rule=_broken_rule(_folded(value, shape), shape),
+            rule=_broken_rule(folded(value, shape), shape),
         )
     return s

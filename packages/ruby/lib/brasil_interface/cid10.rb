@@ -8,7 +8,8 @@ module BrasilInterface
     # One code, as `get` returns it (C-NULL-2). A flag is nil when the source leaves it empty.
     Cid10Info = Data.define(:code, :description, :classif, :restr_sexo, :causa_obito)
 
-    SHAPE = Normalise::Shape.new(rule: "cid10.R1", separators: ". ", pattern: /\A[A-Z][0-9]{2}[0-9]?\z/, upper: true)
+    SHAPE = Normalise::Shape.new(rule: "cid10.R1", separators: ". ", pattern: /\A[A-Z][0-9]{2}[0-9]?\z/, upper: true,
+      steps: Normalise::Steps.new(symbol: "cid10.R2", alphabet: "cid10.R1", length: "cid10.R1", chars: /[A-Z0-9]/, size: 4))
     FULL_LENGTH = 4 # a subcategory, with its subdivision digit
 
     module_function
@@ -36,15 +37,9 @@ module BrasilInterface
       key && Tables::CID10_CID10.find { |known, *| known == key }
     end
 
-    def canonical!(fn, value) = Normalise.canonical!(fn, value, SHAPE, broken_rule(value))
+    def canonical!(fn, value) = Normalise.canonical!(fn, value, SHAPE)
 
-    # cid10.R2 for a character that is neither a letter nor a number (a separator aside), else cid10.R1.
-    def broken_rule(value)
-      rest = Normalise.bounded(value).to_s.delete(SHAPE.separators)
-      rest.match?(/[^\p{L}\p{N}]/) ? "cid10.R2" : "cid10.R1"
-    end
-
-    private_class_method :find_row, :canonical!, :broken_rule
+    private_class_method :find_row, :canonical!
     private_constant :SHAPE, :FULL_LENGTH
   end
 end

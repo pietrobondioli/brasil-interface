@@ -3,7 +3,7 @@ namespace BrasilInterface;
 /// <summary>Brazilian phone number under the Anatel plan: a DDD and a fixed (8 digits) or mobile (9 digits) subscriber.</summary>
 public static class Phone
 {
-    private static readonly Shape ShapeOf = new("()- ", false, Digits.Decimal, [10, 11], "phone.R1");
+    private static readonly Shape ShapeOf = new("()- ", false, Digits.Decimal, [10, 11], "phone.R1", new Steps("phone.R2", "phone.R1", "phone.R1"));
     private static readonly string[] Ddds = [.. Data.PhoneAreaCodes.Keys];
     private const string FixedMask = "dd dddd-dddd";
     private const string MobileMask = "dd ddddd-dddd";
@@ -62,7 +62,7 @@ public static class Phone
     /// <summary>Test data only: a generated phone number can belong to a real person. A random DDD, then a mobile subscriber starting with 9.</summary>
     public static string Generate(GenerateOptions? options)
     {
-        Options.Require(options, "phone.generate");
+        options ??= new GenerateOptions();
         string s = Ddds[Digits.SystemRandom(Ddds.Length)] + "9" + Digits.RandomChars(8, Digits.Decimal, Digits.SystemRandom);
         return options.Formatted ? Digits.Mask(MobileMask, s) : s;
     }
@@ -91,13 +91,8 @@ public static class Phone
         return s;
     }
 
-    /// <summary>The canonical form, or invalid_input naming R2 for a plus sign and R1 for any other shape error.</summary>
-    private static string Shaped(string function, string? value) =>
-        Normalise.Canonical(value, ShapeOf) ?? throw new BrasilInterfaceException(
-            ErrorKind.InvalidInput,
-            function,
-            Normalise.Bounded(value)?.Contains('+', StringComparison.Ordinal) == true ? "phone.R2" : "phone.R1",
-            $"{function}: value has the wrong shape");
+    /// <summary>The canonical form, or invalid_input naming the rule the value breaks (a symbol such as + is phone.R2).</summary>
+    private static string Shaped(string function, string? value) => Normalise.Require(function, value, ShapeOf);
 
     private static BrasilInterfaceException Nine(string function, string reason) =>
         new(ErrorKind.InvalidInput, function, "phone.R9", $"{function}: {reason}");

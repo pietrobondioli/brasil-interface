@@ -45,8 +45,8 @@ class LicensePlateTest < Minitest::Test
     assert_error(:invalid_input, "licensePlate.format", "licensePlate.R1") { LP.format("") }
   end
 
-  def test_a_non_ascii_letter_is_r3_and_a_short_value_is_r1
-    assert_error(:invalid_input, "licensePlate.format", "licensePlate.R3") { LP.format("ABC1Ç23") }
+  def test_a_non_ascii_letter_is_r2_and_a_short_value_is_r1
+    assert_error(:invalid_input, "licensePlate.format", "licensePlate.R2") { LP.format("ABC1Ç23") }
     assert_error(:invalid_input, "licensePlate.format", "licensePlate.R1") { LP.format("ABC123") }
   end
 
@@ -107,9 +107,9 @@ class LicensePlateTest < Minitest::Test
     assert_equal "ABC1234", LP.parse(" abc 1234 ")
   end
 
-  def test_parse_names_r2_and_r3_for_a_bad_character
+  def test_parse_names_r2_for_a_bad_character
     assert_error(:invalid_input, "licensePlate.parse", "licensePlate.R2") { LP.parse("ABC/1234") }
-    assert_error(:invalid_input, "licensePlate.parse", "licensePlate.R3") { LP.parse("ABC1\u00c723") }
+    assert_error(:invalid_input, "licensePlate.parse", "licensePlate.R2") { LP.parse("ABC1\u00c723") }
   end
 
   def test_parse_names_r1_and_r4_for_a_bad_length_or_shape
@@ -123,8 +123,8 @@ class LicensePlateTest < Minitest::Test
     assert_error(:invalid_input, "licensePlate.parse", "licensePlate.R2") { LP.parse("ABÇ!D23") }
   end
 
-  def test_a_non_ascii_letter_is_r3
-    assert_error(:invalid_input, "licensePlate.format", "licensePlate.R3") { LP.format("ABÇ1D2") }
-    assert_error(:invalid_input, "licensePlate.parse", "licensePlate.R3") { LP.parse("ABÇ1D2") }
+  def test_a_non_ascii_letter_is_r2
+    assert_error(:invalid_input, "licensePlate.format", "licensePlate.R2") { LP.format("ABÇ1D2") }
+    assert_error(:invalid_input, "licensePlate.parse", "licensePlate.R2") { LP.parse("ABÇ1D2") }
   end
 end

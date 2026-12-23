@@ -4,14 +4,17 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "pixCode.isValid": {
+    params: 1,
     options: [],
     call: (a) => pixCode.isValid(a[0] as string),
   },
   "pixCode.getInfo": {
+    params: 1,
     options: [],
     call: (a) => pixCode.getInfo(a[0] as string),
   },
   "pixCode.build": {
+    params: 1,
     options: [],
     call: (a) => pixCode.build(a[0] as pixCode.PixCodeInput),
   },

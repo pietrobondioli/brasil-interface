@@ -8,7 +8,7 @@ from typing import Final
 
 from brasil_interface._data import VOTER_ID_UF_CODES
 from brasil_interface._digits import DIGITS, MODULUS, char_value, random_chars, weighted_sum
-from brasil_interface._normalise import Shape, canonical, canonical_or_raise
+from brasil_interface._normalise import Shape, Steps, canonical, canonical_or_raise
 from brasil_interface._options import Mode, check_mode
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
@@ -28,7 +28,17 @@ class VoterIdInfo:
     uf: str
 
 
-_SHAPE: Final = Shape(separators=" ", pattern=re.compile(r"[0-9]{12}"), rule="voterId.R1")
+_SHAPE: Final = Shape(
+    separators=" ",
+    pattern=re.compile(r"[0-9]{12}"),
+    rule="voterId.R1",
+    steps=Steps(
+        symbol="voterId.R2",
+        alphabet="voterId.R2",
+        length="voterId.R1",
+        chars=re.compile(r"[0-9]"),
+    ),
+)
 _W1: Final = (2, 3, 4, 5, 6, 7, 8, 9)
 _W2: Final = (7, 8, 9)
 
@@ -53,23 +63,21 @@ def _accepted(total: int, uf: int, mode: Mode) -> tuple[int, ...]:
     return (r,)
 
 
-def _checks_ok(s: str, mode: Mode) -> bool:
-    """Return whether DV1 and DV2 match in `mode` (R5, R6). DV2 uses DV1 as written."""
+def _wrong_digit_rule(s: str, mode: Mode) -> str | None:
+    """Return the rule of the first check digit wrong in `mode` (R5, R6). DV2 reads DV1 as is."""
     uf = _uf_code(s)
-    dv1 = char_value(s[10])
-    dv2 = char_value(s[11])
-    return dv1 in _accepted(weighted_sum(s[:8], _W1), uf, mode) and dv2 in _accepted(
-        weighted_sum(s[8:11], _W2),
-        uf,
-        mode,
-    )
+    if char_value(s[10]) not in _accepted(weighted_sum(s[:8], _W1), uf, mode):
+        return "voterId.R5"
+    if char_value(s[11]) not in _accepted(weighted_sum(s[8:11], _W2), uf, mode):
+        return "voterId.R6"
+    return None
 
 
 def is_valid(value: str, *, mode: Mode = "permissive") -> bool:
     """Return whether `value` is a valid voter ID. `strict` removes the SP/MG remainder-0 case."""
     checked = check_mode("voterId.isValid", mode)
     s = canonical(value, _SHAPE)
-    return s is not None and _uf_ok(s) and _checks_ok(s, checked)
+    return s is not None and _uf_ok(s) and _wrong_digit_rule(s, checked) is None
 
 
 def parse(value: str) -> str:
@@ -96,11 +104,12 @@ def get_info(value: str) -> VoterIdInfo:
             "voterId.getInfo: UF code outside 01-28",
             rule="voterId.R4",
         )
-    if not _checks_ok(s, "permissive"):
+    rule = _wrong_digit_rule(s, "permissive")
+    if rule is not None:
         raise BrasilInterfaceError(
             ErrorKind.INVALID_CHECK_DIGIT,
             "voterId.getInfo",
             "voterId.getInfo: check digits do not match",
-            rule="voterId.R8",
+            rule=rule,
         )
     return VoterIdInfo(uf=VOTER_ID_UF_CODES[s[8:10]])

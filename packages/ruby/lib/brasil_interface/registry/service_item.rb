@@ -4,7 +4,7 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "serviceItem.isValid" => [->(args, _opts) { ServiceItem.public_send(:valid?, *args) }, %w[]],
-    "serviceItem.get" => [->(args, _opts) { ServiceItem.public_send(:get, *args) }, %w[]]
+    "serviceItem.isValid" => [->(args, _opts) { ServiceItem.public_send(:valid?, *args) }, 1, %w[]],
+    "serviceItem.get" => [->(args, _opts) { ServiceItem.public_send(:get, *args) }, 1, %w[]]
   })
 end

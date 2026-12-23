@@ -1,5 +1,9 @@
 module BrasilInterface
   module Iban
+    private def self.canonical!: (String fn, value value) -> String
+    private def canonical!: (String fn, value value) -> String
+    private def self.broken_rule: (value value) -> String
+    private def broken_rule: (value value) -> String
     private def self.pair_in_range?: (String s) -> bool
     private def pair_in_range?: (String s) -> bool
     private def self.check_ok?: (String s) -> bool
@@ -9,5 +13,6 @@ module BrasilInterface
     SHAPE: Normalise::Shape
     MASK: String
     PAIR_RANGE: Range[Integer]
+    PARTS: Array[[String, String]]
   end
 end

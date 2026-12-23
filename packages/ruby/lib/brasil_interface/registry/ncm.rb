@@ -4,8 +4,8 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "ncm.format" => [->(args, _opts) { Ncm.public_send(:format, *args) }, %w[]],
-    "ncm.parse" => [->(args, _opts) { Ncm.public_send(:parse, *args) }, %w[]],
-    "ncm.isValid" => [->(args, _opts) { Ncm.public_send(:valid?, *args) }, %w[]]
+    "ncm.format" => [->(args, _opts) { Ncm.public_send(:format, *args) }, 1, %w[]],
+    "ncm.parse" => [->(args, _opts) { Ncm.public_send(:parse, *args) }, 1, %w[]],
+    "ncm.isValid" => [->(args, _opts) { Ncm.public_send(:valid?, *args) }, 1, %w[]]
   })
 end

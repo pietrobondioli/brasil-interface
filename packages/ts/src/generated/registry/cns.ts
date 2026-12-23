@@ -4,14 +4,17 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "cns.isValid": {
+    params: 1,
     options: [],
     call: (a) => cns.isValid(a[0] as string),
   },
   "cns.format": {
+    params: 1,
     options: [],
     call: (a) => cns.format(a[0] as string),
   },
   "cns.parse": {
+    params: 1,
     options: [],
     call: (a) => cns.parse(a[0] as string),
   },

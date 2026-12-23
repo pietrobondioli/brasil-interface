@@ -4,18 +4,22 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "isbn.isValid": {
+    params: 1,
     options: [],
     call: (a) => isbn.isValid(a[0] as string),
   },
   "isbn.format": {
+    params: 1,
     options: [],
     call: (a) => isbn.format(a[0] as string),
   },
   "isbn.parse": {
+    params: 1,
     options: [],
     call: (a) => isbn.parse(a[0] as string),
   },
   "isbn.getInfo": {
+    params: 1,
     options: [],
     call: (a) => isbn.getInfo(a[0] as string),
   },

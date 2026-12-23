@@ -11,13 +11,17 @@ use crate::Error;
 use crate::error::invalid_argument;
 use crate::generated_data::LEGAL_NATURE_CATEGORIES;
 use crate::generated_legal_nature_legal_nature::LEGAL_NATURE_LEGAL_NATURE;
-use crate::norm::{self, mask, trim};
+use crate::norm::{self, Shape, mask, trim};
 use crate::random;
 
-const SEPARATORS: [char; 2] = ['-', ' '];
+const SHAPE: Shape = Shape {
+    separators: &['-', ' '],
+    alnum: false,
+    lengths: &[4],
+    rule: "legalNature.R8",
+    steps: None,
+};
 const MASK: &str = "ddd-d";
-/// Every shape failure, a value over the cap included, is `legalNature.R8` (DEC-223, DEC-225).
-const RULE: &str = "legalNature.R8";
 
 /// Result of [`get`] and [`list`] (`legalNature.R9`, `legalNature.R10`).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -31,7 +35,7 @@ pub struct LegalNatureInfo {
 }
 
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    norm::canonical(function, value, &SEPARATORS, false, &[4], RULE)
+    norm::canonical(function, value, &SHAPE)
 }
 
 fn info(&(code, description, category): &(&str, &str, &str)) -> LegalNatureInfo {

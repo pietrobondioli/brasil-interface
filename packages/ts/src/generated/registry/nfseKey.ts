@@ -4,14 +4,17 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "nfseKey.isValid": {
+    params: 1,
     options: [],
     call: (a) => nfseKey.isValid(a[0] as string),
   },
   "nfseKey.parse": {
+    params: 1,
     options: [],
     call: (a) => nfseKey.parse(a[0] as string),
   },
   "nfseKey.getInfo": {
+    params: 1,
     options: [],
     call: (a) => nfseKey.getInfo(a[0] as string),
   },

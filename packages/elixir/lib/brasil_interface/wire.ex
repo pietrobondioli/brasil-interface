@@ -5,9 +5,9 @@ defmodule BrasilInterface.Wire do
 
   alias BrasilInterface.Error
 
-  @doc "The struct `module` with the fields of `map`; a key it does not have is invalid_argument."
-  @spec record(String.t(), module(), term(), String.t()) :: struct()
-  def record(function, module, map, _param) when is_map(map) do
+  @doc "The struct `module` with the fields of `map`; a key it does not have is invalid_argument. Any other value is returned for the library to refuse."
+  @spec record(String.t(), module(), term()) :: struct() | term()
+  def record(function, module, map) when is_map(map) do
     known =
       module
       |> struct()
@@ -26,14 +26,7 @@ defmodule BrasilInterface.Wire do
     end)
   end
 
-  def record(function, _module, _value, param) do
-    raise Error.bad_argument(
-            function,
-            param,
-            "C-OPT-1",
-            "#{function}: #{param} must be an object"
-          )
-  end
+  def record(_function, _module, value), do: value
 
   @doc "C-NAME-5: the JSON name of a snake_case field."
   @spec camel(atom()) :: String.t()

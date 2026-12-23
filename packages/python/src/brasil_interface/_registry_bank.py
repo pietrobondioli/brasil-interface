@@ -8,18 +8,21 @@ from typing import Any, Final
 from brasil_interface import bank
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "bank.getByCode": (
         lambda a, _o: bank.get_by_code(a[0]),
+        1,
         (),
     ),
     "bank.getByIspb": (
         lambda a, _o: bank.get_by_ispb(a[0]),
+        1,
         (),
     ),
     "bank.list": (
         lambda _a, _o: bank.list(),
+        0,
         (),
     ),
 }

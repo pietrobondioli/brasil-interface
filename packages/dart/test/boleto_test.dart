@@ -30,7 +30,9 @@ void main() {
 
   test('rejects a digitable line in format (R15)', () {
     expect(
-      () => boleto.format('00190.00009 01234.567897 01234.567897 6 1'),
+      () => boleto.format(
+        '00190.00009 01234.567897 01234.567897 6 10000000012345',
+      ),
       throwsA(
         isA<boleto.BrasilInterfaceException>().having(
           (e) => e.rule,

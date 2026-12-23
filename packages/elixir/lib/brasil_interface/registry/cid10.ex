@@ -8,22 +8,22 @@ defmodule BrasilInterface.Registry.Cid10 do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("cid10.isValid") do
     call = fn [value], _o -> Cid10.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cid10.format") do
     call = fn [value], _o -> Cid10.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cid10.parse") do
     call = fn [value], _o -> Cid10.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cid10.get") do
     call = fn [value], _o -> Cid10.get(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

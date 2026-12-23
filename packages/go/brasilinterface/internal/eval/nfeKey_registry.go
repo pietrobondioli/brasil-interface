@@ -46,4 +46,10 @@ func init() {
 		"nfeKey.isValid": {},
 		"nfeKey.parse":   {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"nfeKey.format":  {"value"},
+		"nfeKey.getInfo": {"value"},
+		"nfeKey.isValid": {"value"},
+		"nfeKey.parse":   {"value"},
+	})
 }

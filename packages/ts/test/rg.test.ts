@@ -147,7 +147,11 @@ describe("rg, values and UFs that are not strings", () => {
       () => rg.format("12030001", "XX"),
       () => rg.parse("12030001", undefined as unknown as string),
     ]) {
-      expect(thrown(call)).toMatchObject({ kind: "invalid_argument", field: "uf", rule: "rg.R1" });
+      expect(thrown(call)).toMatchObject({
+        kind: "invalid_argument",
+        field: "uf",
+        rule: "C-NORM-9",
+      });
     }
   });
 
@@ -166,13 +170,11 @@ describe("rg.isValid options", () => {
     ).toMatchObject({
       kind: "invalid_argument",
       field: "checkDigit",
-      rule: "rg.R9",
+      rule: "C-OPT-2",
     });
-    expect(thrown(() => rg.isValid("", "XX", { checkDigit: null } as never))).toMatchObject({
-      kind: "invalid_argument",
-      field: "checkDigit",
-      rule: "rg.R9",
-    });
+    expect(rg.isValid("12.030.001-1", "SP", { checkDigit: null } as never)).toBe(
+      rg.isValid("12.030.001-1", "SP"),
+    );
   });
 
   it("raises invalid_argument for an unknown key, or options that are not an object", () => {
@@ -217,12 +219,12 @@ describe("rg.generate", () => {
     expect(thrown(() => rg.generate({ uf: "XX" }))).toMatchObject({
       kind: "invalid_argument",
       field: "uf",
-      rule: "rg.R1",
+      rule: "C-NORM-9",
     });
     expect(thrown(() => rg.generate({ uf: 1 } as never))).toMatchObject({
       kind: "invalid_argument",
       field: "uf",
-      rule: "rg.R1",
+      rule: "C-NORM-9",
     });
   });
 
@@ -237,7 +239,7 @@ describe("rg.generate", () => {
     expect(thrown(() => rg.generate({ formatted: "yes" } as never))).toMatchObject({
       kind: "invalid_argument",
       field: "formatted",
-      rule: "rg.R10",
+      rule: "C-OPT-2",
     });
     expect(thrown(() => rg.generate({ obfusc: true } as never))).toMatchObject({
       kind: "invalid_argument",

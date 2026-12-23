@@ -20,6 +20,13 @@ final class GeneratedBrCurrency {
           Map.entry("currency.format", Set.of()),
           Map.entry("currency.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("currency.convertToWords", List.of("value")),
+          Map.entry("currency.format", List.of("value")),
+          Map.entry("currency.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "currency.format" -> currencyFormat(args);
@@ -35,10 +42,10 @@ final class GeneratedBrCurrency {
   }
 
   private static @Nullable Object currencyConvertToWords(List<?> args, Map<?, ?> o) {
-    var value = Adapter.text(args, 0);
     var b = BrCurrency.ConvertToWordsOptions.builder();
     Adapter.choice("currency.convertToWords", o, "fourteen", Fourteen.class).ifPresent(b::fourteen);
     var options = b.build();
+    var value = Adapter.text(args, 0);
     return BrCurrency.convertToWords(value, options);
   }
 

@@ -289,7 +289,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "out_of_range"
+     "kind": "out_of_range",
+     "rule": "date.R18"
     }
    },
    "rules": [
@@ -309,7 +310,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "out_of_range"
+     "kind": "out_of_range",
+     "rule": "date.R18"
     }
    },
    "rules": [
@@ -329,7 +331,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "out_of_range"
+     "kind": "out_of_range",
+     "rule": "date.R18"
     }
    },
    "rules": [
@@ -368,7 +371,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "out_of_range"
+     "kind": "out_of_range",
+     "rule": "date.R18"
     }
    },
    "rules": [
@@ -388,7 +392,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "date.R18"
     }
    },
    "rules": [
@@ -408,7 +413,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R2"
     }
    },
    "rules": [
@@ -431,7 +437,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "date.R18"
     }
    },
    "rules": [
@@ -440,10 +447,7 @@
    "source": {
     "kind": "convention",
     "rule": "date.R18"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "date.addBusinessDays.0023",
@@ -454,7 +458,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "date.R18"
     }
    },
    "rules": [
@@ -463,10 +468,7 @@
    "source": {
     "kind": "convention",
     "rule": "date.R18"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "date.addBusinessDays.0024",
@@ -477,7 +479,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "date.R18"
     }
    },
    "rules": [
@@ -486,10 +489,7 @@
    "source": {
     "kind": "convention",
     "rule": "date.R18"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "date.addBusinessDays.0025",
@@ -500,7 +500,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "date.R18"
     }
    },
    "rules": [
@@ -520,7 +521,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R2"
     }
    },
    "rules": [
@@ -543,7 +545,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -566,7 +569,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -589,7 +593,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
     }
    },
    "rules": [
@@ -609,7 +614,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R2"
     }
    },
    "rules": [
@@ -629,7 +635,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R2"
     }
    },
    "rules": [
@@ -649,7 +656,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R2"
     }
    },
    "rules": [
@@ -669,7 +677,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R2"
     }
    },
    "rules": [
@@ -689,7 +698,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R2"
     }
    },
    "rules": [
@@ -709,7 +719,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R2"
     }
    },
    "rules": [
@@ -729,7 +740,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R2"
     }
    },
    "rules": [
@@ -742,6 +754,166 @@
    "tags": [
     "dynamic-only"
    ]
+  },
+  {
+   "id": "date.addBusinessDays.0037",
+   "fn": "date.addBusinessDays",
+   "args": [
+    "2026-07-08",
+    1
+   ],
+   "options": {
+    "uf": null
+   },
+   "expect": {
+    "returns": "2026-07-09"
+   },
+   "rules": [
+    "date.R18"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-2"
+   }
+  },
+  {
+   "id": "date.addBusinessDays.0038",
+   "fn": "date.addBusinessDays",
+   "args": [
+    "2026-07-08",
+    1
+   ],
+   "options": {
+    "uf": 5
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
+    }
+   },
+   "rules": [
+    "date.R18"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-9"
+   }
+  },
+  {
+   "id": "date.addBusinessDays.0039",
+   "fn": "date.addBusinessDays",
+   "args": [
+    "2026-07-08",
+    1
+   ],
+   "options": {
+    "state": "SP"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-OPT-1"
+    }
+   },
+   "rules": [],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-1"
+   },
+   "tags": [
+    "unknown-option"
+   ]
+  },
+  {
+   "id": "date.addBusinessDays.0040",
+   "fn": "date.addBusinessDays",
+   "args": [
+    null,
+    1
+   ],
+   "options": {
+    "uf": "XX"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
+    }
+   },
+   "rules": [
+    "date.R18"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-12"
+   }
+  },
+  {
+   "id": "date.addBusinessDays.0041",
+   "fn": "date.addBusinessDays",
+   "args": [
+    "2026-07-08",
+    -1
+   ],
+   "options": {
+    "uf": "XX"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
+    }
+   },
+   "rules": [
+    "date.R18"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-12"
+   }
+  },
+  {
+   "id": "date.addBusinessDays.0042",
+   "fn": "date.addBusinessDays",
+   "args": [
+    "2026-07-08",
+    1.5
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "date.R18"
+    }
+   },
+   "rules": [
+    "date.R18"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "date.R18"
+   }
+  },
+  {
+   "id": "date.addBusinessDays.0043",
+   "fn": "date.addBusinessDays",
+   "args": [
+    "2026-07-08",
+    1e+20
+   ],
+   "expect": {
+    "error": {
+     "kind": "out_of_range",
+     "rule": "date.R18"
+    }
+   },
+   "rules": [
+    "date.R18"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "DEC-336"
+   }
   },
   {
    "fn": "date.convertToWords",
@@ -941,7 +1113,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R21"
     }
    },
    "rules": [
@@ -961,7 +1134,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R21"
     }
    },
    "rules": [
@@ -981,7 +1155,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R21"
     }
    },
    "rules": [
@@ -1001,7 +1176,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R21"
     }
    },
    "rules": [
@@ -1021,7 +1197,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R21"
     }
    },
    "rules": [
@@ -1041,7 +1218,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R21"
     }
    },
    "rules": [
@@ -1061,7 +1239,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R21"
     }
    },
    "rules": [
@@ -1081,7 +1260,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R21"
     }
    },
    "rules": [
@@ -1101,7 +1281,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R21"
     }
    },
    "rules": [
@@ -1121,7 +1302,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R21"
     }
    },
    "rules": [
@@ -1141,7 +1323,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R21"
     }
    },
    "rules": [
@@ -1161,7 +1344,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R21"
     }
    },
    "rules": [
@@ -1181,7 +1365,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R21"
     }
    },
    "rules": [
@@ -1204,7 +1389,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R21"
     }
    },
    "rules": [
@@ -1218,6 +1404,29 @@
     "dynamic-only"
    ],
    "id": "date.convertToWords.0024"
+  },
+  {
+   "id": "date.convertToWords.0025",
+   "fn": "date.convertToWords",
+   "args": [
+    null
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "date.R21"
+    }
+   },
+   "rules": [
+    "date.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
   },
   {
    "id": "date.differenceInBusinessDays.0001",
@@ -1419,7 +1628,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R2"
     }
    },
    "rules": [
@@ -1442,7 +1652,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R2"
     }
    },
    "rules": [
@@ -1465,7 +1676,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R2"
     }
    },
    "rules": [
@@ -1485,7 +1697,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R2"
     }
    },
    "rules": [
@@ -1505,7 +1718,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R2"
     }
    },
    "rules": [
@@ -1525,7 +1739,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R2"
     }
    },
    "rules": [
@@ -1548,7 +1763,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -1571,7 +1787,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -1594,7 +1811,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
     }
    },
    "rules": [
@@ -1603,6 +1821,100 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-9"
+   }
+  },
+  {
+   "id": "date.differenceInBusinessDays.0020",
+   "fn": "date.differenceInBusinessDays",
+   "args": [
+    "2026-07-08",
+    "2026-07-09"
+   ],
+   "options": {
+    "uf": null
+   },
+   "expect": {
+    "returns": 1
+   },
+   "rules": [
+    "date.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-2"
+   }
+  },
+  {
+   "id": "date.differenceInBusinessDays.0021",
+   "fn": "date.differenceInBusinessDays",
+   "args": [
+    "2026-07-08",
+    "2026-07-09"
+   ],
+   "options": {
+    "uf": 5
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
+    }
+   },
+   "rules": [
+    "date.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-9"
+   }
+  },
+  {
+   "id": "date.differenceInBusinessDays.0022",
+   "fn": "date.differenceInBusinessDays",
+   "args": [
+    "2026-07-08",
+    "2026-07-09"
+   ],
+   "options": {
+    "state": "SP"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-OPT-1"
+    }
+   },
+   "rules": [],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-1"
+   },
+   "tags": [
+    "unknown-option"
+   ]
+  },
+  {
+   "id": "date.differenceInBusinessDays.0023",
+   "fn": "date.differenceInBusinessDays",
+   "args": [
+    null,
+    "2026-07-09"
+   ],
+   "options": {
+    "uf": "XX"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
+    }
+   },
+   "rules": [
+    "date.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-12"
    }
   },
   {
@@ -2020,7 +2332,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -2042,7 +2355,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
     }
    },
    "rules": [],
@@ -2059,7 +2373,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "date.R16"
     }
    },
    "rules": [
@@ -2081,7 +2396,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "date.R16"
     }
    },
    "rules": [
@@ -2392,7 +2708,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -2467,6 +2784,26 @@
    "source": {
     "kind": "derived",
     "rule": "date.R15"
+   }
+  },
+  {
+   "id": "date.getHolidays.0016",
+   "fn": "date.getHolidays",
+   "args": [
+    1e+20
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "date.R16"
+    }
+   },
+   "rules": [
+    "date.R16"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-6"
    }
   },
   {
@@ -2927,7 +3264,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -2949,7 +3287,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -2971,7 +3310,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -2993,7 +3333,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -3016,7 +3357,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
     }
    },
    "rules": [
@@ -3038,7 +3380,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
     }
    },
    "rules": [
@@ -3046,10 +3389,74 @@
    ],
    "source": {
     "kind": "convention",
-    "rule": "C-SIG-12"
+    "rule": "C-NORM-9"
+   }
+  },
+  {
+   "id": "date.isBusinessDay.0032",
+   "fn": "date.isBusinessDay",
+   "args": [
+    "2026-07-09"
+   ],
+   "options": {
+    "uf": null
+   },
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "date.R17"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-2"
+   }
+  },
+  {
+   "id": "date.isBusinessDay.0033",
+   "fn": "date.isBusinessDay",
+   "args": [
+    "2026-07-09"
+   ],
+   "options": {
+    "uf": 5
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
+    }
+   },
+   "rules": [
+    "date.R17"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-9"
+   }
+  },
+  {
+   "id": "date.isBusinessDay.0034",
+   "fn": "date.isBusinessDay",
+   "args": [
+    "2026-07-09"
+   ],
+   "options": {
+    "state": "SP"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-OPT-1"
+    }
+   },
+   "rules": [],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-1"
    },
    "tags": [
-    "dynamic-only"
+    "unknown-option"
    ]
   },
   {
@@ -4086,7 +4493,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -4113,7 +4521,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -4136,7 +4545,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -4162,7 +4572,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -4184,7 +4595,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -4206,7 +4618,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -4228,7 +4641,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -4250,7 +4664,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -4272,7 +4687,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -4294,7 +4710,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -4316,7 +4733,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -4339,7 +4757,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
     }
    },
    "rules": [],
@@ -4359,7 +4778,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
     }
    },
    "rules": [],
@@ -4379,7 +4799,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-OPT-1"
     }
    },
    "rules": [],
@@ -4390,6 +4811,72 @@
    "tags": [
     "unknown-option"
    ]
+  },
+  {
+   "id": "date.isHoliday.0064",
+   "fn": "date.isHoliday",
+   "args": [
+    null
+   ],
+   "options": {
+    "uf": "XX"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
+    }
+   },
+   "rules": [
+    "date.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-12"
+   }
+  },
+  {
+   "id": "date.isHoliday.0065",
+   "fn": "date.isHoliday",
+   "args": [
+    "2026-12-25"
+   ],
+   "options": {
+    "uf": 5
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
+    }
+   },
+   "rules": [
+    "date.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-9"
+   }
+  },
+  {
+   "id": "date.isHoliday.0066",
+   "fn": "date.isHoliday",
+   "args": [
+    "2026-12-25"
+   ],
+   "options": {
+    "uf": null
+   },
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "date.R8"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-2"
+   }
   },
   {
    "id": "date.subBusinessDays.0001",
@@ -4517,7 +5004,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "out_of_range"
+     "kind": "out_of_range",
+     "rule": "date.R19"
     }
    },
    "rules": [
@@ -4537,7 +5025,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "out_of_range"
+     "kind": "out_of_range",
+     "rule": "date.R19"
     }
    },
    "rules": [
@@ -4557,7 +5046,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "date.R19"
     }
    },
    "rules": [
@@ -4577,7 +5067,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R2"
     }
    },
    "rules": [
@@ -4600,7 +5091,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "date.R19"
     }
    },
    "rules": [
@@ -4609,10 +5101,7 @@
    "source": {
     "kind": "convention",
     "rule": "date.R19"
-   },
-   "tags": [
-    "dynamic-only"
-   ]
+   }
   },
   {
    "id": "date.subBusinessDays.0012",
@@ -4623,7 +5112,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "date.R19"
     }
    },
    "rules": [
@@ -4646,7 +5136,8 @@
    },
    "expect": {
     "error": {
-     "kind": "unsupported"
+     "kind": "unsupported",
+     "rule": "date.R7"
     }
    },
    "rules": [
@@ -4666,7 +5157,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R2"
     }
    },
    "rules": [
@@ -4686,7 +5178,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "date.R2"
     }
    },
    "rules": [
@@ -4695,6 +5188,166 @@
    "source": {
     "kind": "convention",
     "rule": "DEC-262"
+   }
+  },
+  {
+   "id": "date.subBusinessDays.0016",
+   "fn": "date.subBusinessDays",
+   "args": [
+    "2026-07-10",
+    1
+   ],
+   "options": {
+    "uf": null
+   },
+   "expect": {
+    "returns": "2026-07-09"
+   },
+   "rules": [
+    "date.R19"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-2"
+   }
+  },
+  {
+   "id": "date.subBusinessDays.0017",
+   "fn": "date.subBusinessDays",
+   "args": [
+    "2026-07-10",
+    1
+   ],
+   "options": {
+    "uf": 5
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
+    }
+   },
+   "rules": [
+    "date.R19"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-9"
+   }
+  },
+  {
+   "id": "date.subBusinessDays.0018",
+   "fn": "date.subBusinessDays",
+   "args": [
+    "2026-07-10",
+    1
+   ],
+   "options": {
+    "state": "SP"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-OPT-1"
+    }
+   },
+   "rules": [],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-1"
+   },
+   "tags": [
+    "unknown-option"
+   ]
+  },
+  {
+   "id": "date.subBusinessDays.0019",
+   "fn": "date.subBusinessDays",
+   "args": [
+    null,
+    1
+   ],
+   "options": {
+    "uf": "XX"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
+    }
+   },
+   "rules": [
+    "date.R19"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-12"
+   }
+  },
+  {
+   "id": "date.subBusinessDays.0020",
+   "fn": "date.subBusinessDays",
+   "args": [
+    "2026-07-10",
+    -1
+   ],
+   "options": {
+    "uf": "XX"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
+    }
+   },
+   "rules": [
+    "date.R19"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-12"
+   }
+  },
+  {
+   "id": "date.subBusinessDays.0021",
+   "fn": "date.subBusinessDays",
+   "args": [
+    "2026-07-10",
+    1.5
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "date.R19"
+    }
+   },
+   "rules": [
+    "date.R19"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "date.R19"
+   }
+  },
+  {
+   "id": "date.subBusinessDays.0022",
+   "fn": "date.subBusinessDays",
+   "args": [
+    "2026-07-10",
+    1e+20
+   ],
+   "expect": {
+    "error": {
+     "kind": "out_of_range",
+     "rule": "date.R19"
+    }
+   },
+   "rules": [
+    "date.R19"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "DEC-336"
    }
   }
  ]

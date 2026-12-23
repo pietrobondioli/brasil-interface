@@ -76,7 +76,7 @@ final class NbsTest extends TestCase
     }
 
     #[DataProvider('wrongShapes')]
-    public function testFormatAndParseRaiseInvalidInputNamingNbsR4(string $value): void
+    public function testFormatAndParseRaiseInvalidInputNamingNbsR1(string $value): void
     {
         $this->expectInvalidInput('nbs.format', fn() => Nbs::format($value));
         $this->expectInvalidInput('nbs.parse', fn() => Nbs::parse($value));
@@ -97,7 +97,7 @@ final class NbsTest extends TestCase
         } catch (BrasilInterfaceException $e) {
             self::assertSame(ErrorKind::InvalidInput, $e->kind);
             self::assertSame($fn, $e->function);
-            self::assertSame('nbs.R4', $e->rule);
+            self::assertSame('nbs.R1', $e->rule);
             self::assertNull($e->field);
         }
     }

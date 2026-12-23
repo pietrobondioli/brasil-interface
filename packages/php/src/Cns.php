@@ -6,6 +6,7 @@ namespace BrasilInterface;
 
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Steps;
 
 /**
  * CNS, the Brazilian health card number: 15 digits, definitive (first digit 1 or 2) or provisional (7, 8 or 9)
@@ -49,23 +50,10 @@ final class Cns
     /** The canonical CNS, or invalid_input naming the rule of the first check the value fails. */
     private static function canonical(string $fn, string $value): string
     {
-        return Normalise::canonical($value, self::SEPARATORS, self::PATTERN)
-            ?? throw new BrasilInterfaceException(
-                ErrorKind::InvalidInput,
-                $fn,
-                "{$fn}: value has the wrong shape",
-                rule: self::failedRule($value),
-            );
+        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, 'cns.R1', steps: new Steps('cns.R2', 'cns.R2', 'cns.R1', size: 15));
     }
 
     /** cns.R2 for any character that is not a digit, else cns.R1 (the length). */
-    private static function failedRule(string $value): string
-    {
-        $bare = \str_replace(self::SEPARATORS, '', Normalise::bounded($value) ?? '');
-
-        return \preg_match('/[^0-9]/', $bare) === 1 ? 'cns.R2' : 'cns.R1';
-    }
-
     /** The first digit names the type (DEC-104): 1 or 2 is definitive, 7, 8 or 9 provisional. */
     private static function checksOk(string $s): bool
     {

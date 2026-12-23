@@ -117,22 +117,20 @@ defmodule BrasilInterface.Phone do
     end
   end
 
-  # The canonical form (C-NORM-6). A `+` is never a separator, so a value with one fails here, and
-  # its rule is phone.R2 (phone.R1 for any other shape error).
-  defp canonical(function, value) do
-    case Normalise.canonical(function, value, @separators, @shape, "phone.R1") do
-      {:ok, s} ->
-        {:ok, s}
-
-      {:error, error} ->
-        rule =
-          if String.contains?(Normalise.bounded(value) || "", "+"),
-            do: "phone.R2",
-            else: "phone.R1"
-
-        {:error, %{error | rule: rule}}
-    end
-  end
+  # The canonical form (C-NORM-6). A `+` is never a separator, so it is a symbol (phone.R2).
+  defp canonical(function, value),
+    do:
+      Normalise.canonical(
+        function,
+        value,
+        @separators,
+        @shape,
+        "phone.R1",
+        symbol: "phone.R2",
+        alphabet: "phone.R1",
+        length: "phone.R1",
+        chars: "0-9"
+      )
 
   defp without_dialing_code(rest) do
     case Normalise.trim(rest) do

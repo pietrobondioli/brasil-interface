@@ -22,6 +22,15 @@ final class GeneratedCpf {
           Map.entry("cpf.isValid", Set.of()),
           Map.entry("cpf.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("cpf.format", List.of("value")),
+          Map.entry("cpf.generate", List.of()),
+          Map.entry("cpf.getInfo", List.of("value")),
+          Map.entry("cpf.isValid", List.of("value")),
+          Map.entry("cpf.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "cpf.isValid" -> cpfIsValid(args);
@@ -39,10 +48,10 @@ final class GeneratedCpf {
   }
 
   private static @Nullable Object cpfFormat(List<?> args, Map<?, ?> o) {
-    var value = Adapter.text(args, 0);
     var b = Cpf.FormatOptions.builder();
     Adapter.flag("cpf.format", o, "obfuscate").ifPresent(b::obfuscate);
     var options = b.build();
+    var value = Adapter.text(args, 0);
     return Cpf.format(value, options);
   }
 

@@ -24,8 +24,8 @@ public class CboTests
     [InlineData("61251", "cbo.R1")]
     [InlineData("6125100", "cbo.R1")]
     [InlineData("61251A", "cbo.R1")]
-    [InlineData("\uFF16125" + "10", "cbo.R1")] // a full-width digit
-    [InlineData("6125\u00E910", "cbo.R1")] // an accent
+    [InlineData("\uFF16125" + "10", "cbo.R2")] // a full-width digit
+    [InlineData("6125\u00E910", "cbo.R2")] // an accent
     [InlineData("6125-1", "cbo.R1")]
     [InlineData("", "cbo.R1")]
     public void MalformedValuesNameTheRuleTheyBreak(string value, string rule)

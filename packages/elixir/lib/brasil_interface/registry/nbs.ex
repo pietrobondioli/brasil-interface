@@ -8,22 +8,22 @@ defmodule BrasilInterface.Registry.Nbs do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("nbs.isValid") do
     call = fn [value], _o -> Nbs.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("nbs.format") do
     call = fn [value], _o -> Nbs.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("nbs.parse") do
     call = fn [value], _o -> Nbs.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("nbs.get") do
     call = fn [value], _o -> Nbs.get(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

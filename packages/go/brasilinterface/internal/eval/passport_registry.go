@@ -42,4 +42,10 @@ func init() {
 		"passport.isValid":  {},
 		"passport.parse":    {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"passport.format":   {"value"},
+		"passport.generate": {},
+		"passport.isValid":  {"value"},
+		"passport.parse":    {"value"},
+	})
 }

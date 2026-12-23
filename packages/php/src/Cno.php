@@ -6,6 +6,7 @@ namespace BrasilInterface;
 
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Steps;
 
 /**
  * CNO, the Cadastro Nacional de Obras number of a construction work (cno.R1 to cno.R5): 12 digits, the last one a check
@@ -17,8 +18,6 @@ final class Cno
     private const PATTERN = '/\A[0-9]{12}\z/';
     private const MASK = 'dd.ddd.ddddd/dd';
     private const W = [7, 4, 1, 8, 5, 2, 1, 6, 3, 7, 4];
-    /** The rule of each failed check (C-ERR-3): a length is cno.R1, any other character cno.R2. */
-    private const RULES = ['length' => 'cno.R1', 'mark' => 'cno.R2', 'letter' => 'cno.R2', 'shape' => 'cno.R1'];
 
     /**
      * Whether the value has the shape and the check digit of a CNO (cno.R1 to cno.R3).
@@ -53,13 +52,7 @@ final class Cno
     /** The canonical CNO, or invalid_input naming the rule of the first check the value fails. */
     private static function canonical(string $fn, string $value): string
     {
-        return Normalise::canonical($value, self::SEPARATORS, self::PATTERN)
-            ?? throw new BrasilInterfaceException(
-                ErrorKind::InvalidInput,
-                $fn,
-                "{$fn}: value has the wrong shape",
-                rule: self::RULES[Normalise::failedCheck($value, self::SEPARATORS, '0-9', 12)],
-            );
+        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, 'cno.R1', steps: new Steps('cno.R2', 'cno.R2', 'cno.R1'));
     }
 
     /** The tens and units digits of the weighted sum, added, then the complement to ten (cno.R3). */

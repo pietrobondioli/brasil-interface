@@ -4,6 +4,6 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "number.convertToWords" => [->(args, opts) { Number.public_send(:convert_to_words, *args, **opts) }, %w[gender fourteen]]
+    "number.convertToWords" => [->(args, opts) { Number.public_send(:convert_to_words, *args, **opts) }, 1, %w[gender fourteen]]
   })
 end

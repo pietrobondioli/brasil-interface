@@ -22,4 +22,7 @@ func init() {
 	maps.Copy(optionKeys, map[string][]string{
 		"csosn.isValid": {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"csosn.isValid": {"value"},
+	})
 }

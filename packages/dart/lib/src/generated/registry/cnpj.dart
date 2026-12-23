@@ -11,6 +11,15 @@ const Map<String, List<String>> cnpjDeclared = {
   'cnpj.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> cnpjParams = {
+  'cnpj.format': ['value'],
+  'cnpj.generate': [],
+  'cnpj.getInfo': ['value'],
+  'cnpj.isValid': ['value'],
+  'cnpj.parse': ['value'],
+};
+
 Map<String, Object?> _jsonCnpjInfo(cnpj.CnpjInfo r) => {
   'root': r.root,
   'branch': r.branch,
@@ -20,16 +29,15 @@ Map<String, Object?> _jsonCnpjInfo(cnpj.CnpjInfo r) => {
 /// The entries of cnpj, by function id.
 final Map<String, Entry> cnpjEntries = {
   'cnpj.isValid': (a, o) {
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'cnpj.isValid', 'value');
+    final arg0 = readText(a, 0);
     return cnpj.isValid(arg0);
   },
   'cnpj.format': (a, o) {
-    final arg0 = readText(a, 0, 'cnpj.format', 'value');
+    final arg0 = readText(a, 0);
     return cnpj.format(arg0);
   },
   'cnpj.parse': (a, o) {
-    final arg0 = readText(a, 0, 'cnpj.parse', 'value');
+    final arg0 = readText(a, 0);
     return cnpj.parse(arg0);
   },
   'cnpj.generate': (a, o) {
@@ -37,7 +45,7 @@ final Map<String, Entry> cnpjEntries = {
     return cnpj.generate(formatted: formatted);
   },
   'cnpj.getInfo': (a, o) {
-    final arg0 = readText(a, 0, 'cnpj.getInfo', 'value');
+    final arg0 = readText(a, 0);
     final result = cnpj.getInfo(arg0);
     return _jsonCnpjInfo(result);
   },

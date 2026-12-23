@@ -9,7 +9,6 @@ import org.jspecify.annotations.Nullable;
 
 /** NCM, the Mercosur item code: 8 digits, shown as NNNN.NN.NN (ncm.R1 to R3). */
 public final class Ncm {
-  private static final int CODE_LENGTH = 8;
   private static final List<Integer> PRINTED_DOTS = List.of(4, 7);
   // C-NORM-3: the dot and the space are removed, anywhere. A letter or a symbol is invalid (R1).
   private static final Normalise.Shape SHAPE =
@@ -51,8 +50,8 @@ public final class Ncm {
   }
 
   /**
-   * A dot counts only in the printed form NNNN.NN.NN, and only on a complete code: 8 characters
-   * once the spaces and dots are removed (DEC-244). Never throws.
+   * A dot counts only in the printed form NNNN.NN.NN, and only on a complete code: eight digits
+   * once the spaces and dots are removed (DEC-244). Any other value is judged by R1. Never throws.
    */
   private static boolean dotOutOfPlace(@Nullable String value) {
     return Normalise.bounded(value)
@@ -65,7 +64,7 @@ public final class Ncm {
                   dots.add(i);
                 }
               }
-              return chars.length() - dots.size() == CODE_LENGTH
+              return Normalise.canonical(value, SHAPE).isPresent()
                   && !dots.isEmpty()
                   && !dots.equals(PRINTED_DOTS);
             })

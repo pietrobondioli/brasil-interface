@@ -6,6 +6,7 @@ namespace BrasilInterface;
 
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Steps;
 
 /**
  * CNH, the driver licence number (cnh.R1 to cnh.R11). `generate()` returns test data only.
@@ -36,7 +37,7 @@ final class Cnh
      */
     public static function parse(string $value): string
     {
-        return Normalise::canonicalOrThrow('cnh.parse', $value, self::SEPARATORS, self::PATTERN, 'cnh.R1');
+        return Normalise::canonicalOrThrow('cnh.parse', $value, self::SEPARATORS, self::PATTERN, 'cnh.R1', steps: new Steps('cnh.R3', 'cnh.R2', 'cnh.R1'));
     }
 
     /**

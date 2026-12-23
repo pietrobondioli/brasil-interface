@@ -57,7 +57,7 @@ describe("nfeKey", () => {
     });
     expect(thrown(() => nfeKey.parse(`\uff13${VALID.slice(1)}`))).toMatchObject({
       kind: "invalid_input",
-      rule: "nfeKey.R4",
+      rule: "nfeKey.R2",
     });
   });
 

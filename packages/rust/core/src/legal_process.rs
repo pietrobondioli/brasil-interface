@@ -14,11 +14,20 @@
 use crate::check::{mod97_pair, remainder, text};
 use crate::error::bad_check_digit;
 use crate::explain::{Outcome, Recorder, Trace};
-use crate::norm::{canonical as normalise, mask};
+use crate::norm::{Shape, Steps, canonical as normalise, mask};
 use crate::{Error, random};
 
-const SEPARATORS: [char; 3] = ['-', '.', ' '];
-const LENGTHS: [usize; 1] = [20];
+const SHAPE: Shape = Shape {
+    separators: &['-', '.', ' '],
+    alnum: false,
+    lengths: &[20],
+    rule: "legalProcess.R1",
+    steps: Some(Steps {
+        symbol: "legalProcess.R2",
+        alphabet: "legalProcess.R1",
+        length: "legalProcess.R1",
+    }),
+};
 const MASK: &str = "ddddddd-dd.dddd.d.dd.dddd";
 
 /// Options for [`generate_with`]. The default is 20 digits.
@@ -46,14 +55,7 @@ pub struct LegalProcessInfo {
 }
 
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    normalise(
-        function,
-        value,
-        &SEPARATORS,
-        false,
-        &LENGTHS,
-        "legalProcess.R1",
-    )
+    normalise(function, value, &SHAPE)
 }
 
 /// `legalProcess.R4`: with the check digits at the end, the 20 digits leave remainder 1 mod 97.
@@ -216,7 +218,10 @@ mod tests {
         );
         let r1 = Err(invalid_input(FORMAT, "legalProcess.R1"));
         assert_eq!(format("0122386-69.2025.1.00.000"), r1);
-        assert_eq!(format("0122386/69.2025.1.00.0000"), r1);
+        assert_eq!(
+            format("0122386/69.2025.1.00.0000"),
+            Err(invalid_input(FORMAT, "legalProcess.R2"))
+        );
         assert_eq!(format(""), r1);
     }
 
@@ -232,7 +237,7 @@ mod tests {
         );
         assert_eq!(
             parse("0122386/69.2025.1.00.0000"),
-            Err(invalid_input("legalProcess.parse", "legalProcess.R1"))
+            Err(invalid_input("legalProcess.parse", "legalProcess.R2"))
         );
     }
 

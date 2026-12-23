@@ -8,6 +8,7 @@ use BrasilInterface\Generated\PhoneData;
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
 use BrasilInterface\Internal\Random;
+use BrasilInterface\Internal\Steps;
 
 /**
  * Brazilian phone numbers: a DDD from the table, then the subscriber (phone.R1 to phone.R12). `generate()` returns test data only.
@@ -122,13 +123,10 @@ final class Phone
         return $formatted ? self::mask($s) : $s;
     }
 
-    /** The canonical form, or invalid_input naming phone.R2 for a `+` and phone.R1 for any other shape error. */
+    /** The canonical form, or invalid_input naming phone.R2 for a symbol such as `+`, and phone.R1 for any other shape error. */
     private static function requireShape(string $fn, string $value): string
     {
-        $bounded = Normalise::bounded($value);
-        $rule = $bounded !== null && \str_contains($bounded, '+') ? 'phone.R2' : 'phone.R1';
-
-        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, $rule);
+        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, 'phone.R1', steps: new Steps('phone.R2', 'phone.R1', 'phone.R1'));
     }
 
     /** The canonical form of a value that passes the shape and the subscriber rule, or invalid_input for `$fn`. */

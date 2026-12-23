@@ -4,9 +4,8 @@
 import re
 from typing import Final
 
-from brasil_interface._digits import DIGITS, char_value, mask, weighted_sum
-from brasil_interface._normalise import MAX_CODE_POINTS, Shape, canonical, trim
-from brasil_interface.errors import BrasilInterfaceError, ErrorKind
+from brasil_interface._digits import char_value, mask, weighted_sum
+from brasil_interface._normalise import Shape, Steps, canonical, canonical_or_raise
 
 __all__ = [
     "format",
@@ -14,18 +13,19 @@ __all__ = [
     "parse",
 ]
 
-_SHAPE: Final = Shape(separators=" ./-", pattern=re.compile(r"[0-9]{12}"), rule="cei.R1")
+_SHAPE: Final = Shape(
+    separators=" ./-",
+    pattern=re.compile(r"[0-9]{12}"),
+    rule="cei.R1",
+    steps=Steps(
+        symbol="cei.R2",
+        alphabet="cei.R2",
+        length="cei.R1",
+        chars=re.compile(r"[0-9]"),
+    ),
+)
 _MASK: Final = "dd.ddd.ddddd/dd"
 _W: Final = (7, 4, 1, 8, 5, 2, 1, 6, 3, 7, 4)
-
-
-def _rule(value: object) -> str:
-    """Return the rule a bad value breaks: R2 for a bad mark, else R1."""
-    if isinstance(value, str) and len(value) <= MAX_CODE_POINTS:
-        for c in trim(value):
-            if c not in _SHAPE.separators and c not in DIGITS:
-                return "cei.R2"
-    return "cei.R1"
 
 
 def _check_ok(s: str) -> bool:
@@ -33,15 +33,6 @@ def _check_ok(s: str) -> bool:
     total = weighted_sum(s[:11], _W)
     t = (total // 10) % 10 + total % 10
     return char_value(s[11]) == (10 - t % 10) % 10
-
-
-def _canonical(fn: str, value: object) -> str:
-    """Return the canonical CEI, or raise invalid_input naming the rule the value breaks."""
-    s = canonical(value, _SHAPE)
-    if s is None:
-        msg = f"{fn}: value has the wrong shape"
-        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg, rule=_rule(value))
-    return s
 
 
 def is_valid(value: str) -> bool:
@@ -52,9 +43,9 @@ def is_valid(value: str) -> bool:
 
 def format(value: str) -> str:
     """Return the mask `dd.ddd.ddddd/dd` (cei.R4)."""
-    return mask(_MASK, _canonical("cei.format", value))
+    return mask(_MASK, canonical_or_raise("cei.format", value, _SHAPE))
 
 
 def parse(value: str) -> str:
     """Return the 12-digit canonical form (cei.R5)."""
-    return _canonical("cei.parse", value)
+    return canonical_or_raise("cei.parse", value, _SHAPE)

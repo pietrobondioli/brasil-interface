@@ -17,9 +17,6 @@ const (
 	ruleR3 = "cnae.R3"
 )
 
-// symbols are the ASCII symbols that are not the hyphen and the slash (R6, step 1).
-const symbols = "!\"#$%&'()*+,.:;<=>?@[\\]^_`{|}~"
-
 // Info is the record of a subclass (cnae.R4): the seven-digit code and the description as the API serves it.
 type Info struct {
 	Code        string `json:"code"`
@@ -42,14 +39,15 @@ func digits(v string) (string, bool) {
 	return "", false
 }
 
-// rule is the rule a wrong value breaks, in the order of R6 (DEC-211): a symbol, then a non-digit, then the mask.
+// rule is the rule a wrong value breaks, in the order of R6 (DEC-211): a symbol other than - and / (non-ASCII
+// included), then an ASCII letter, then a misplaced - or /, then the count.
 func rule(v string) string {
 	t, ok := norm.Bounded(v)
 	if !ok {
 		return ruleR1
 	}
 	s := strings.ReplaceAll(t, " ", "")
-	if strings.ContainsFunc(s, func(r rune) bool { return strings.ContainsRune(symbols, r) }) {
+	if strings.ContainsFunc(s, func(r rune) bool { return r != '-' && r != '/' && !norm.ASCIIAlnum(r) }) {
 		return ruleR3
 	}
 	if strings.ContainsFunc(s, func(r rune) bool { return !strings.ContainsRune("0123456789-/", r) }) {

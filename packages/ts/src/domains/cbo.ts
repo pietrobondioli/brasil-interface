@@ -12,7 +12,7 @@ export interface CboInfo {
 
 const R1 = "cbo.R1";
 const R2 = "cbo.R2";
-const ALNUM = /[\p{L}\p{N}]/u;
+const ALNUM = /[0-9A-Za-z]/u;
 const DIGIT = /^[0-9]$/;
 /** The printed form NNNN-NN has its hyphen at index 4 (cbo.R2, DEC-122). */
 const HYPHEN_AT = 4;

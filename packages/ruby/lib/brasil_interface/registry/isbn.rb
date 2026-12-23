@@ -4,9 +4,9 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "isbn.isValid" => [->(args, _opts) { Isbn.public_send(:valid?, *args) }, %w[]],
-    "isbn.format" => [->(args, _opts) { Isbn.public_send(:format, *args) }, %w[]],
-    "isbn.parse" => [->(args, _opts) { Isbn.public_send(:parse, *args) }, %w[]],
-    "isbn.getInfo" => [->(args, _opts) { Isbn.public_send(:get_info, *args) }, %w[]]
+    "isbn.isValid" => [->(args, _opts) { Isbn.public_send(:valid?, *args) }, 1, %w[]],
+    "isbn.format" => [->(args, _opts) { Isbn.public_send(:format, *args) }, 1, %w[]],
+    "isbn.parse" => [->(args, _opts) { Isbn.public_send(:parse, *args) }, 1, %w[]],
+    "isbn.getInfo" => [->(args, _opts) { Isbn.public_send(:get_info, *args) }, 1, %w[]]
   })
 end

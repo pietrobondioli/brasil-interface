@@ -23,11 +23,17 @@ class ApisEvalTest < Minitest::Test
   end
 
   def test_options_that_are_not_an_object_are_invalid_argument_naming_options
-    %w[[] null "x"].each do |options|
+    %w[[] "x"].each do |options|
       response = run_line(%({"fn":"ibge.listRegions","args":[],"options":#{options}}))
 
       assert_equal "options", response.dig("error", "field"), options
     end
+  end
+
+  def test_a_null_options_object_is_not_given
+    response = with_reply(ok("[]")) { run_line('{"fn":"ibge.listRegions","args":[],"options":null}') }
+
+    assert_equal({"returns" => []}, response)
   end
 
   def test_a_base_url_that_is_not_absolute_http_is_invalid_argument_before_any_request
@@ -62,5 +68,14 @@ class ApisEvalTest < Minitest::Test
 
     assert_equal({kind: "rate_limited", function: "ibge.listRegions", message: "x", rule: "C-ERR-2", field: nil,
                   retryAfter: 30}, BrasilInterface::Apis::Eval.error_body(error))
+  end
+
+  def test_more_arguments_than_the_function_takes_are_refused
+    assert_equal({"refused" => "ibge.listStates takes 0 arguments, got 1"},
+      run_line('{"fn":"ibge.listStates","args":["x"]}'))
+  end
+
+  def test_a_city_that_is_not_text_is_refused_by_the_rule_of_the_city
+    assert_equal "cep.R13", run_line('{"fn":"cep.getInfoByAddress","args":["SP",5,"Paulista"]}').dig("error", "rule")
   end
 end

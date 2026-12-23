@@ -54,4 +54,11 @@ func init() {
 		"cep.isValid":  {},
 		"cep.parse":    {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"cep.format":   {"value"},
+		"cep.generate": {},
+		"cep.getState": {"value"},
+		"cep.isValid":  {"value"},
+		"cep.parse":    {"value"},
+	})
 }

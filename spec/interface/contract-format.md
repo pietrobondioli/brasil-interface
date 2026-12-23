@@ -187,7 +187,7 @@ A value with no `cases` entry gets none of the selected rules (the other rules s
   "kind": "predicate",                     // must equal the catalog kind; fixes the shape (C-SIG)
   "summary": { "pt-BR": "…", "en": "…" },
   "params":  [ { "name": "value", "type": "string" } ],
-  "options": [ { "name": "mode", "type": "enum<permissive,strict>", "default": "permissive", "rule": "voterId.R7" } ],
+  "options": [ { "name": "mode", "type": "enum<permissive,strict>", "default": "permissive", "rule": "C-OPT-2" } ],   // an enum option names C-OPT-2, the rule of a wrong value (DEC-332)
   "returns": { "type": "bool" },
   "rules":   ["voterId.R1", "voterId.R2", "voterId.R3", "voterId.R4", "voterId.R5", "voterId.R6", "voterId.R7", "voterId.R8", "voterId.R9"],
   "errors":  ["invalid_argument"],       // kinds this function may raise (C-ERR-1/2), in any language; see "Errors" below

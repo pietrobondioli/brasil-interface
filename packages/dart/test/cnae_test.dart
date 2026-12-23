@@ -95,9 +95,9 @@ void main() {
       '4929-9/0': 'cnae.R3',
       '4929_902': 'cnae.R3',
       '4929x02': 'cnae.R1',
-      '4929É02': 'cnae.R1',
-      '\uFF14\uFF19\uFF12\uFF19\uFF19\uFF10\uFF12': 'cnae.R1',
-      '4929\n902': 'cnae.R1',
+      '4929É02': 'cnae.R3',
+      '\uFF14\uFF19\uFF12\uFF19\uFF19\uFF10\uFF12': 'cnae.R3',
+      '4929\n902': 'cnae.R3',
       '492990': 'cnae.R1',
       '': 'cnae.R1',
     };

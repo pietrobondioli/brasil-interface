@@ -1,34 +1,11 @@
-// Text arguments and the CEP checks that run before any request: a value that
-// is not text, a city or street with a lone surrogate, and a CEP over the cap.
+// Text arguments and the CEP checks that run before any request: a city
+// or street with a lone surrogate, and a CEP over the cap.
 import 'package:brasil_interface_apis/brasil_api.dart' as brasil_api;
 import 'package:brasil_interface_apis/cep.dart' as cep;
 import 'package:brasil_interface_apis/src/errors.dart';
-import 'package:brasil_interface_apis/src/generated/registry.dart';
 import 'package:test/test.dart';
 
 void main() {
-  test('a text argument that is not a string is invalid_input', () async {
-    for (final args in <List<Object?>>[
-      [],
-      [1],
-      [null],
-    ]) {
-      await expectLater(
-        registry['cep.getAddressInfo']!(
-          args,
-          const Options('cep.getAddressInfo', {}),
-        ),
-        throwsA(
-          isA<BrasilInterfaceApiException>().having(
-            (e) => e.kind,
-            'kind',
-            ErrorKind.invalidInput,
-          ),
-        ),
-      );
-    }
-  });
-
   test(
     'a city or street that is not well-formed text is invalid_input',
     () async {

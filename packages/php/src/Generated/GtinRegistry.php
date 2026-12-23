@@ -14,8 +14,8 @@ final class GtinRegistry
     public static function calls(): array
     {
         return [
-            'gtin.isValid' => static fn(array $args, array $options): mixed => Gtin::isValid(\BrasilInterface\Generated\Readers::argText('gtin.isValid', 'value', $args[0])),
-            'gtin.getInfo' => static fn(array $args, array $options): mixed => Gtin::getInfo(\BrasilInterface\Generated\Readers::argText('gtin.getInfo', 'value', $args[0])),
+            'gtin.isValid' => static fn(array $args, array $options): mixed => Gtin::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'gtin.getInfo' => static fn(array $args, array $options): mixed => Gtin::getInfo(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -25,6 +25,15 @@ final class GtinRegistry
         return [
             'gtin.getInfo' => [],
             'gtin.isValid' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'gtin.getInfo' => ['value'],
+            'gtin.isValid' => ['value'],
         ];
     }
 }

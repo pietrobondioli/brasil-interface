@@ -7,6 +7,7 @@ namespace BrasilInterface;
 use BrasilInterface\Generated\CpfData;
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Steps;
 
 /**
  * CPF, the individual taxpayer number (cpf.R1 to cpf.R11). `generate()` returns test data only.
@@ -39,7 +40,7 @@ final class Cpf
      */
     public static function format(string $value, bool $obfuscate = false): string
     {
-        $s = Normalise::canonicalOrThrow('cpf.format', $value, self::SEPARATORS, self::PATTERN, 'cpf.R1');
+        $s = Normalise::canonicalOrThrow('cpf.format', $value, self::SEPARATORS, self::PATTERN, 'cpf.R1', steps: new Steps('cpf.R2', 'cpf.R1', 'cpf.R1'));
         if ($obfuscate) {
             $s = '***' . \substr($s, 3, 6) . '**';
         }
@@ -54,7 +55,7 @@ final class Cpf
      */
     public static function parse(string $value): string
     {
-        return Normalise::canonicalOrThrow('cpf.parse', $value, self::SEPARATORS, self::PATTERN, 'cpf.R1');
+        return Normalise::canonicalOrThrow('cpf.parse', $value, self::SEPARATORS, self::PATTERN, 'cpf.R1', steps: new Steps('cpf.R2', 'cpf.R1', 'cpf.R1'));
     }
 
     /**
@@ -79,7 +80,7 @@ final class Cpf
      */
     public static function getInfo(string $value): CpfInfo
     {
-        $s = Normalise::canonicalOrThrow('cpf.getInfo', $value, self::SEPARATORS, self::PATTERN, 'cpf.R1');
+        $s = Normalise::canonicalOrThrow('cpf.getInfo', $value, self::SEPARATORS, self::PATTERN, 'cpf.R1', steps: new Steps('cpf.R2', 'cpf.R1', 'cpf.R1'));
         if (Digits::allSame($s)) {
             throw new BrasilInterfaceException(ErrorKind::InvalidInput, 'cpf.getInfo', 'cpf.getInfo: all digits the same', rule: 'cpf.R5');
         }

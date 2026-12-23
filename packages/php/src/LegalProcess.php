@@ -6,6 +6,7 @@ namespace BrasilInterface;
 
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Steps;
 
 /**
  * CNJ process numbers, `NNNNNNN-DD.AAAA.J.TR.OOOO` (legalProcess.R1 to legalProcess.R9). `generate()` returns test data only.
@@ -36,7 +37,7 @@ final class LegalProcess
      */
     public static function format(string $value): string
     {
-        return Digits::mask(self::MASK, Normalise::canonicalOrThrow('legalProcess.format', $value, self::SEPARATORS, self::PATTERN, 'legalProcess.R1'));
+        return Digits::mask(self::MASK, Normalise::canonicalOrThrow('legalProcess.format', $value, self::SEPARATORS, self::PATTERN, 'legalProcess.R1', steps: new Steps('legalProcess.R2', 'legalProcess.R1', 'legalProcess.R1')));
     }
 
     /**
@@ -46,7 +47,7 @@ final class LegalProcess
      */
     public static function parse(string $value): string
     {
-        return Normalise::canonicalOrThrow('legalProcess.parse', $value, self::SEPARATORS, self::PATTERN, 'legalProcess.R1');
+        return Normalise::canonicalOrThrow('legalProcess.parse', $value, self::SEPARATORS, self::PATTERN, 'legalProcess.R1', steps: new Steps('legalProcess.R2', 'legalProcess.R1', 'legalProcess.R1'));
     }
 
     /**
@@ -57,7 +58,7 @@ final class LegalProcess
      */
     public static function getInfo(string $value): LegalProcessInfo
     {
-        $s = Normalise::canonicalOrThrow('legalProcess.getInfo', $value, self::SEPARATORS, self::PATTERN, 'legalProcess.R1');
+        $s = Normalise::canonicalOrThrow('legalProcess.getInfo', $value, self::SEPARATORS, self::PATTERN, 'legalProcess.R1', steps: new Steps('legalProcess.R2', 'legalProcess.R1', 'legalProcess.R1'));
         if (!self::valid($s)) {
             throw new BrasilInterfaceException(ErrorKind::InvalidCheckDigit, 'legalProcess.getInfo', 'legalProcess.getInfo: check digits do not match', rule: 'legalProcess.R4');
         }

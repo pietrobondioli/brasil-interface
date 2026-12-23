@@ -66,7 +66,7 @@ func TestGetInfoNamesTheCheckOrTheShape(t *testing.T) {
 	}
 	_, err := iban.GetInfo("PT1800360305000010009795493C1")
 	var lib *brasilinterface.Error
-	if !errors.As(err, &lib) || lib.Kind != brasilinterface.KindInvalidInput || lib.Rule != "iban.R1" {
-		t.Errorf("GetInfo(wrong country) = %v, want invalid_input iban.R1", err)
+	if !errors.As(err, &lib) || lib.Kind != brasilinterface.KindInvalidInput || lib.Rule != "iban.R2" {
+		t.Errorf("GetInfo(wrong country) = %v, want invalid_input iban.R2", err)
 	}
 }

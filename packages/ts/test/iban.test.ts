@@ -61,7 +61,7 @@ describe("iban", () => {
     });
     expect(thrown(() => iban.parse("XR1800360305000010009795493C1"))).toMatchObject({
       kind: "invalid_input",
-      rule: "iban.R1",
+      rule: "iban.R2",
     });
     expect(thrown(() => iban.parse(29 as unknown as string))).toMatchObject({
       kind: "invalid_input",
@@ -101,7 +101,7 @@ describe("iban", () => {
   it("gives invalid_input for a wrong shape in getInfo", () => {
     expect(thrown(() => iban.getInfo("PT1800360305000010009795493C1"))).toMatchObject({
       kind: "invalid_input",
-      rule: "iban.R1",
+      rule: "iban.R2",
     });
   });
 });

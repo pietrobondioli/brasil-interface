@@ -6,7 +6,12 @@ import org.jspecify.annotations.Nullable;
 /** CAEPF: 14 digits, shown XXX.XXX.XXX/XXX-XX (caepf.R1 to R8). */
 public final class Caepf {
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape("./- ", false, Pattern.compile("[0-9]{14}"), "caepf.R1");
+      new Normalise.Shape(
+          "./- ",
+          false,
+          Pattern.compile("[0-9]{14}"),
+          "caepf.R1",
+          new Normalise.Steps("caepf.R2", "caepf.R2", "caepf.R1", Normalise.DIGIT));
   private static final String MASK = "ddd.ddd.ddd/ddd-dd";
   private static final int[] W1 = {6, 7, 8, 9, 2, 3, 4, 5, 6, 7, 8, 9};
   private static final int[] W2 = {5, 6, 7, 8, 9, 2, 3, 4, 5, 6, 7, 8, 9};
@@ -30,20 +35,7 @@ public final class Caepf {
 
   /** The canonical form, or {@code invalid_input} naming the rule the value fails. */
   private static String canonical(String fn, @Nullable String value) {
-    return Normalise.canonical(value, SHAPE)
-        .orElseThrow(
-            () ->
-                new BrasilInterfaceException(
-                    ErrorKind.INVALID_INPUT, fn, failedRule(value), fn + ": wrong shape"));
-  }
-
-  /**
-   * The first rule a value fails: a character that is not an ASCII digit or separator (R2), else
-   * the length (R1).
-   */
-  private static String failedRule(@Nullable String value) {
-    String bare = Normalise.bounded(value).orElse("").replaceAll("[./ -]", "");
-    return bare.matches("[0-9]*") ? "caepf.R1" : "caepf.R2";
+    return Normalise.require(fn, value, SHAPE);
   }
 
   /** The two check digits (caepf.R4 to R6): positions 13-14 are (dv1 × 10 + dv2 + 12) mod 100. */

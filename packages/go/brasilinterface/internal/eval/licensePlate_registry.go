@@ -70,4 +70,12 @@ func init() {
 		"licensePlate.isValid":           {},
 		"licensePlate.parse":             {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"licensePlate.convertToMercosul": {"value"},
+		"licensePlate.format":            {"value"},
+		"licensePlate.generate":          {},
+		"licensePlate.getFormat":         {"value"},
+		"licensePlate.isValid":           {"value"},
+		"licensePlate.parse":             {"value"},
+	})
 }

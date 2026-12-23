@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
 module BrasilInterface
-  # RG: state identity number. SP, RJ and MG have a check digit (rg.R1 to rg.R10); other UFs are checked by shape only.
+  # RG: state identity number. SP, RJ and MG have a check digit (rg.R2 to rg.R10); other UFs are checked by shape only.
   module Rg
     # The UFs with a check digit rule (DEC-56).
     CHECKED = %w[SP RJ MG].freeze
-    # The shape of each UF's RG (rg.R2, R4, R6). The separators are `.`, `-` and space only, not `/` (rg.R1).
+    # The shape of each UF's RG (rg.R2, R4, R6). The separators are `.`, `-` and space only, not `/` (rg.R8).
     SHAPES = {
       "SP" => Normalise::Shape.new(rule: "rg.R2", separators: " .-", pattern: /\A[0-9]{8}[0-9X]\z/, upper: true),
       "RJ" => Normalise::Shape.new(rule: "rg.R4", separators: " .-", pattern: /\A[0-9]{8}\z/, upper: true),
@@ -23,8 +23,8 @@ module BrasilInterface
     # Return whether `value` is a valid RG of `uf`: the shape, and for SP, RJ and MG the check digit when
     # `check_digit` is true. Another UF with `check_digit` true raises unsupported (rg.R9). A bad value is false.
     def valid?(value, uf, check_digit: true)
-      check = flag("rg.isValid", "checkDigit", "rg.R9", check_digit)
-      code = uf_code("rg.isValid", uf)
+      check = check_digit.nil? || Options.check_bool("rg.isValid", "checkDigit", check_digit)
+      code = Normalise.uf("rg.isValid", uf)
       raise Error.new(:unsupported, "rg.isValid", "rg.R9", "rg.isValid: #{code} has no check digit rule") if check && !CHECKED.include?(code)
 
       s = canonical(value, code)
@@ -34,20 +34,20 @@ module BrasilInterface
     # Return the RG of `uf` with its mask: SP `dd.ddd.ddd-d`, RJ `d.ddd.ddd-d`, MG and other UFs unmasked.
     # Checks the shape, not the check digit (C-SIG-2).
     def format(value, uf)
-      code = uf_code("rg.format", uf)
+      code = Normalise.uf("rg.format", uf)
       s = canonical!("rg.format", value, code)
       MASKS.key?(code) ? Digits.mask(MASKS.fetch(code), s) : s
     end
 
     # Return the canonical RG of `uf` (MG with its `M`). Checks the shape, not the check digit (C-SIG-2).
     def parse(value, uf)
-      canonical!("rg.parse", value, uf_code("rg.parse", uf))
+      canonical!("rg.parse", value, Normalise.uf("rg.parse", uf))
     end
 
     # Return a random RG of SP, RJ or MG with its check digit, of `uf` when given. Masked when `formatted`
     # (rg.R10). Test data only.
     def generate(uf: nil, formatted: false)
-      formatted = flag("rg.generate", "formatted", "rg.R10", formatted)
+      formatted = Options.check_bool("rg.generate", "formatted", formatted)
       code = uf.nil? ? CHECKED.sample : generated_uf(uf)
       s = random_value(code)
       (formatted && MASKS.key?(code)) ? Digits.mask(MASKS.fetch(code), s) : s
@@ -86,24 +86,9 @@ module BrasilInterface
       ((10 - sum % 10) % 10).to_s
     end
 
-    # Return the flag, or raise invalid_argument naming `rule` unless it is true or false.
-    def flag(fn, field, rule, value)
-      return value if [true, false].include?(value)
-
-      raise Error.bad_argument(fn, field, rule, "#{field} must be true or false")
-    end
-
-    # The canonical UF of a UF argument: trimmed and folded, one of the 27 codes (rg.R1).
-    def uf_code(fn, value)
-      code = Normalise.trim(value).to_s.tr("a-z", "A-Z")
-      return code if Normalise::UFS.include?(code)
-
-      raise Error.bad_argument(fn, "uf", "rg.R1", "uf is not one of the 27 codes")
-    end
-
     # The UF of a generated value: SP, RJ or MG (rg.R10).
     def generated_uf(uf)
-      code = uf_code("rg.generate", uf)
+      code = Normalise.uf("rg.generate", uf)
       return code if CHECKED.include?(code)
 
       raise Error.new(:unsupported, "rg.generate", "rg.R10", "rg.generate: only SP, RJ and MG are generated")
@@ -116,8 +101,7 @@ module BrasilInterface
       (code == "MG") ? "M#{s}" : s
     end
 
-    private_class_method :canonical, :canonical!, :check_char, :check_ok?, :rj_check, :flag, :uf_code,
-      :generated_uf, :random_value
+    private_class_method :canonical, :canonical!, :check_char, :check_ok?, :rj_check, :generated_uf, :random_value
     private_constant :CHECKED, :SHAPES, :OTHER, :MASKS, :SP_WEIGHTS, :RJ_WEIGHTS, :SP_CHECKS
   end
 end

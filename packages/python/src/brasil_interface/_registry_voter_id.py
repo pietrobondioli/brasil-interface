@@ -8,22 +8,26 @@ from typing import Any, Final
 from brasil_interface import voter_id
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "voterId.isValid": (
         lambda a, o: voter_id.is_valid(a[0], **o),
+        1,
         ("mode",),
     ),
     "voterId.parse": (
         lambda a, _o: voter_id.parse(a[0]),
+        1,
         (),
     ),
     "voterId.generate": (
         lambda _a, _o: voter_id.generate(),
+        0,
         (),
     ),
     "voterId.getInfo": (
         lambda a, _o: voter_id.get_info(a[0]),
+        1,
         (),
     ),
 }

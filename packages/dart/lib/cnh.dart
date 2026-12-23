@@ -14,6 +14,12 @@ final Shape _shape = Shape(
   separators: ' ',
   upper: false,
   pattern: RegExp(r'^[0-9]{11}$'),
+  steps: const Steps(
+    symbol: 'cnh.R3',
+    alphabet: 'cnh.R2',
+    length: 'cnh.R1',
+    chars: digits,
+  ),
 );
 const List<int> _wDv1 = [9, 8, 7, 6, 5, 4, 3, 2, 1];
 const List<int> _wDv2 = [1, 2, 3, 4, 5, 6, 7, 8, 9];

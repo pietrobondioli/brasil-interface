@@ -52,13 +52,13 @@ defmodule BrasilInterface.RegistryNewTest do
     ]
 
     for {id, args, expected} <- checks do
-      assert {:ok, {call, _options}} = Registry.fetch(id)
+      assert {:ok, {call, _params, _options}} = Registry.fetch(id)
       assert call.(args, []) == expected, id
     end
   end
 
   test "registry: passport.generate is random, and unknown ids are not found" do
-    assert {:ok, {call, []}} = Registry.fetch("passport.generate")
+    assert {:ok, {call, _params, []}} = Registry.fetch("passport.generate")
     value = call.([], [])
     assert Passport.valid?(value)
 

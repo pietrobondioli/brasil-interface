@@ -17,6 +17,12 @@ final Shape _shape = Shape(
   separators: '-. ',
   upper: false,
   pattern: RegExp(r'^[0-9]{20}$'),
+  steps: const Steps(
+    symbol: 'legalProcess.R2',
+    alphabet: 'legalProcess.R1',
+    length: 'legalProcess.R1',
+    chars: digits,
+  ),
 );
 const String _mask = 'ddddddd-dd.dddd.d.dd.dddd';
 

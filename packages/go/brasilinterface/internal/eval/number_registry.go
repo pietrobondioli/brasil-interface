@@ -12,10 +12,6 @@ import (
 func init() {
 	maps.Copy(registry, map[string]entry{
 		"number.convertToWords": func(a []any, o map[string]any) (any, error) {
-			v0, err := argString(a, 0)
-			if err != nil {
-				return nil, err
-			}
 			opts, err := enumOpts(o, "gender", map[string]number.Gender{
 				"masculine": number.GenderMasculine,
 				"feminine":  number.GenderFeminine,
@@ -31,10 +27,17 @@ func init() {
 				return nil, err
 			}
 			opts = append(opts, opts1...)
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
 			return number.ConvertToWords(v0, opts...)
 		},
 	})
 	maps.Copy(optionKeys, map[string][]string{
 		"number.convertToWords": {"fourteen", "gender"},
+	})
+	maps.Copy(paramNames, map[string][]string{
+		"number.convertToWords": {"value"},
 	})
 }

@@ -8,14 +8,16 @@ from typing import Any, Final
 from brasil_interface import service_item
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "serviceItem.isValid": (
         lambda a, _o: service_item.is_valid(a[0]),
+        1,
         (),
     ),
     "serviceItem.get": (
         lambda a, _o: service_item.get(a[0]),
+        1,
         (),
     ),
 }

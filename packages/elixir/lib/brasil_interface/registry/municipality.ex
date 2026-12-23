@@ -8,22 +8,22 @@ defmodule BrasilInterface.Registry.Municipality do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("municipality.getByCode") do
     call = fn [code], _o -> Municipality.get_by_code(code) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("municipality.getCodeByName") do
     call = fn [name, uf], _o -> Municipality.get_code_by_name(name, uf) end
-    {:ok, {call, []}}
+    {:ok, {call, 2, []}}
   end
 
   def fetch("municipality.list") do
     call = fn [], _o -> Municipality.list() end
-    {:ok, {call, []}}
+    {:ok, {call, 0, []}}
   end
 
   def fetch("municipality.listByAreaCode") do
     call = fn [ddd], _o -> Municipality.list_by_area_code(ddd) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

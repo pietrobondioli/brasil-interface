@@ -17,7 +17,7 @@ final class Nbs
     private const SEPARATORS = '. ';
     private const PATTERN = '/\A1[0-9]{8}\z/';
     private const MASK = 'd.dddd.dd.dd';
-    private const RULE = 'nbs.R4';
+    private const RULE = 'nbs.R1';
 
     /**
      * Whether the value is one of the 915 codes of the table (nbs.R2).
@@ -28,9 +28,9 @@ final class Nbs
     }
 
     /**
-     * The code as `N.NNNN.NN.NN` (nbs.R4).
+     * The code as `N.NNNN.NN.NN` (nbs.R1).
      *
-     * @throws BrasilInterfaceException invalid_input when the value is not nine digits starting with 1 (nbs.R4)
+     * @throws BrasilInterfaceException invalid_input when the value is not nine digits starting with 1 (nbs.R1)
      */
     public static function format(string $value): string
     {
@@ -38,9 +38,9 @@ final class Nbs
     }
 
     /**
-     * The nine-digit canonical form. The table is not checked (nbs.R4).
+     * The nine-digit canonical form. The table is not checked (nbs.R1).
      *
-     * @throws BrasilInterfaceException invalid_input when the value is not nine digits starting with 1 (nbs.R4)
+     * @throws BrasilInterfaceException invalid_input when the value is not nine digits starting with 1 (nbs.R1)
      */
     public static function parse(string $value): string
     {

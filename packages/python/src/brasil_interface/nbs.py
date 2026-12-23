@@ -21,7 +21,7 @@ class NbsInfo:
 
 
 # C-NORM-3: the dot and the space are removed. Nine digits, the first of them 1 (R1, R4).
-_SHAPE: Final = Shape(separators=". ", pattern=re.compile(r"1[0-9]{8}"), rule="nbs.R4")
+_SHAPE: Final = Shape(separators=". ", pattern=re.compile(r"1[0-9]{8}"), rule="nbs.R1")
 _BY_CODE: Final = {row.code: row for row in NBS_CODES}
 
 
