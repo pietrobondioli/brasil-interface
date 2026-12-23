@@ -68,6 +68,8 @@ select = ["ALL"]
 "src/brasil_interface/cest.py" = ["A001"]
 "src/brasil_interface/cfop.py" = ["A001"]
 "src/brasil_interface/cid10.py" = ["A001"]
+# cnae: approved by bob (coordinating agent) in this PR: `format` is the public name the interface fixes (cnae.format, C-NAME-1), as cfop.format is.
+"src/brasil_interface/cnae.py" = ["A001"]
 "src/brasil_interface/cno.py" = ["A001"]
 "src/brasil_interface/cnpj.py" = ["A001"]
 "src/brasil_interface/cns.py" = ["A001"]

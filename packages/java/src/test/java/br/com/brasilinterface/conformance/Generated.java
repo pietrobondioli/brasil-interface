@@ -23,6 +23,7 @@ final class Generated {
       case "cfop" -> GeneratedCfop.dispatch(fn, args, o);
       case "cid10" -> GeneratedCid10.dispatch(fn, args, o);
       case "classTrib" -> GeneratedClassTrib.dispatch(fn, args, o);
+      case "cnae" -> GeneratedCnae.dispatch(fn, args, o);
       case "cnh" -> GeneratedCnh.dispatch(fn, args, o);
       case "cno" -> GeneratedCno.dispatch(fn, args, o);
       case "cnpj" -> GeneratedCnpj.dispatch(fn, args, o);
@@ -75,6 +76,7 @@ final class Generated {
       case "cfop" -> GeneratedCfop.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cid10" -> GeneratedCid10.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "classTrib" -> GeneratedClassTrib.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "cnae" -> GeneratedCnae.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cnh" -> GeneratedCnh.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cno" -> GeneratedCno.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cnpj" -> GeneratedCnpj.OPTION_KEYS.getOrDefault(fn, Set.of());

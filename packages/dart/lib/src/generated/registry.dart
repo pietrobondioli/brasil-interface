@@ -10,6 +10,7 @@ import 'package:brasil_interface/src/generated/registry/cest.dart';
 import 'package:brasil_interface/src/generated/registry/cfop.dart';
 import 'package:brasil_interface/src/generated/registry/cid10.dart';
 import 'package:brasil_interface/src/generated/registry/class_trib.dart';
+import 'package:brasil_interface/src/generated/registry/cnae.dart';
 import 'package:brasil_interface/src/generated/registry/cnh.dart';
 import 'package:brasil_interface/src/generated/registry/cno.dart';
 import 'package:brasil_interface/src/generated/registry/cnpj.dart';
@@ -82,6 +83,7 @@ const Map<String, List<String>> declared = {
   ...cfopDeclared,
   ...cid10Declared,
   ...classTribDeclared,
+  ...cnaeDeclared,
   ...cnhDeclared,
   ...cnoDeclared,
   ...cnpjDeclared,
@@ -146,6 +148,7 @@ final Map<String, Entry> registry = {
   ...cfopEntries,
   ...cid10Entries,
   ...classTribEntries,
+  ...cnaeEntries,
   ...cnhEntries,
   ...cnoEntries,
   ...cnpjEntries,
