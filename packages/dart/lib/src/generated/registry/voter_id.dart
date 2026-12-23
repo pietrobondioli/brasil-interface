@@ -16,7 +16,6 @@ Map<String, Object?> _jsonVoterIdInfo(voter_id.VoterIdInfo r) => {'uf': r.uf};
 /// The entries of voterId, by function id.
 final Map<String, Entry> voterIdEntries = {
   'voterId.isValid': (a, o) {
-    final arg0 = readText(a, 0, 'voterId.isValid', 'value');
     final modeName = o.read('mode', 'permissive');
     if (!voter_id.Mode.values.any((v) => v.name == modeName)) {
       throw badArgument(
@@ -27,6 +26,8 @@ final Map<String, Entry> voterIdEntries = {
       );
     }
     final mode = voter_id.Mode.values.byName(modeName);
+    if (a.isNotEmpty && a[0] is! String) return false;
+    final arg0 = readText(a, 0, 'voterId.isValid', 'value');
     return voter_id.isValid(arg0, mode: mode);
   },
   'voterId.parse': (a, o) {

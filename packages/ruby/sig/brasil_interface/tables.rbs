@@ -9,6 +9,8 @@ module BrasilInterface
     BANK_BANKS: Array[[String, String, String?, String, String, String, String]]
     CID10_CID10: Array[[String, String, String?, String?, String?]]
     CFOP_CFOP: Array[[String, String, String, String]]
+    CEST_CEST: Array[[String, String, String, Array[String], String]]
+    CEST_SEGMENTS: Array[[String, String]]
     CLASS_TRIB_CLASS_TRIB: Array[[String, String, String, String, String?]]
     CST_IBS_CBS_CST_IBS_CBS: Array[[String, String, String, String?]]
     NBS_CODES: Array[[String, String]]

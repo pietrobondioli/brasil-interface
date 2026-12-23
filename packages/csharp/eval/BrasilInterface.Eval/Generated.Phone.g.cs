@@ -18,6 +18,10 @@ internal static class PhoneRegistry
             ["phone.format"] = [],
             ["phone.generate"] = ["formatted"],
             ["phone.isValid"] = [],
+            ["phone.isValidLandline"] = [],
+            ["phone.isValidMobile"] = [],
+            ["phone.isValidService"] = [],
+            ["phone.parse"] = [],
             ["phone.removeInternationalDialingCode"] = [],
         };
 
@@ -28,5 +32,9 @@ internal static class PhoneRegistry
             ["phone.format"] = r => Phone.Format(Args.Str(r, 0)),
             ["phone.generate"] = r => Phone.Generate(new Phone.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
             ["phone.removeInternationalDialingCode"] = r => Phone.RemoveInternationalDialingCode(Args.Str(r, 0)),
+            ["phone.isValidLandline"] = r => Phone.IsValidLandline(Args.Str(r, 0)),
+            ["phone.isValidMobile"] = r => Phone.IsValidMobile(Args.Str(r, 0)),
+            ["phone.isValidService"] = r => Phone.IsValidService(Args.Str(r, 0)),
+            ["phone.parse"] = r => Phone.Parse(Args.Str(r, 0)),
         };
 }

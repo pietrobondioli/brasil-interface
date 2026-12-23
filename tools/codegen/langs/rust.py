@@ -10,7 +10,7 @@ already be rustfmt-clean, because `make fmt` checks it and nothing reformats it 
 import json
 
 from tools.codegen import names
-from tools.codegen.model import HEADER, Domain, Function, KeyTable, RowTable, inner, record_name
+from tools.codegen.model import HEADER, Domain, Function, KeyTable, RowTable, inner, is_list_column, record_name
 
 OUT = "packages/rust/conformance/src/generated.rs"
 AREAS = "packages/rust/conformance/src/generated"
@@ -153,19 +153,20 @@ def row_table(name: str, stem: str, table: RowTable) -> list[str]:
     nullable = [any(row[i] is None for row in table.rows) for i in range(len(table.columns))]
     fields = [names.snake(c) for c in table.columns]
     out = [f"/// One row of [`{name}`] ({table.rule}).", f"pub struct {stem}Row {{"]
-    for field, none in zip(fields, nullable, strict=True):
-        out.append(f"    pub {field}: {"Option<&'static str>" if none else "&'static str"},")
+    for i, (field, none) in enumerate(zip(fields, nullable, strict=True)):
+        out.append(f"    pub {field}: {rust_type(table, i, none=none)},")
     out += ["}", "", f"/// {table.rule}.", f"pub const {name}: &[{stem}Row] = &["]
     for row in table.rows:
         out.append(f"    {stem}Row {{")
         for field, none, value in zip(fields, nullable, row, strict=True):
-            text = json.dumps(value, ensure_ascii=False)
+            text = rust_value(value)
             out.append(f"        {field}: {'None' if value is None else f'Some({text})' if none else text},")
         out.append("    },")
     return [*out, "];", ""]
 
 
 TUPLE_ARGS_WIDTH = 60  # rustfmt's fn_call_width for a tuple of table cells
+ARRAY_WIDTH = 60  # rustfmt's array_width: an array literal wider than this goes one item per line
 ALIAS_WIDTH = 100  # rustfmt's max_width for a row type alias
 # rustfmt packs a list of values this long or shorter several to a line (short_array_element_width_threshold).
 SHORT_VALUE = 10
@@ -180,27 +181,56 @@ def tuple_lines(cells: list[str], head: str, tail: str) -> list[str]:
     return [f"{head}(", *(f"        {c}," for c in cells), f"    ){tail}"]
 
 
+def rust_type(table: RowTable, i: int, *, none: bool) -> str:
+    """Return the Rust type of a column: a text, a list of texts (a slice), each optional when a cell is absent."""
+    base = "&'static [&'static str]" if is_list_column(table, i) else "&'static str"
+    return f"Option<{base}>" if none else base
+
+
+def rust_value(value: str | list[str] | None) -> str:
+    """Return a cell as a Rust literal: a text, or a slice of texts."""
+    if isinstance(value, list):
+        return "&[" + ", ".join(json.dumps(x, ensure_ascii=False) for x in value) + "]"
+    return json.dumps(value, ensure_ascii=False)
+
+
+def cell_lines(value: str | list[str] | None, *, none: bool) -> list[str]:
+    """Return a cell of a large table as rustfmt lays it out in a tuple that runs one cell per line.
+
+    An array wider than ARRAY_WIDTH runs one item per line, at the depth of a tuple cell, unless it holds one
+    item: rustfmt keeps that on the `&[` line. Its item lines are not broken when the cell is wrapped in Some,
+    which no table has yet.
+    """
+    if value is None:
+        return ["None"]
+    text = rust_value(value)
+    if isinstance(value, list) and len(value) > 1 and len(text) > ARRAY_WIDTH and not none:
+        return ["&[", *(f"            {json.dumps(x, ensure_ascii=False)}," for x in value), "        ]"]
+    return [f"Some({text})" if none else text]
+
+
 def large_table(name: str, table: RowTable) -> str:
     """Return the module of a large table: a row type and a static slice of its tuples, read by one domain."""
     nullable = [any(row[i] is None for row in table.rows) for i in range(len(table.columns))]
-    types = ["Option<&'static str>" if none else "&'static str" for none in nullable]
+    types = [rust_type(table, i, none=none) for i, none in enumerate(nullable)]
     row = f"{names.pascal(name.lower())}Row"
 
-    def cell(value: str | None, *, none: bool) -> str:
-        if value is None:
-            return "None"
-        text = json.dumps(value, ensure_ascii=False)
-        return f"Some({text})" if none else text
-
     if len(types) == 1:  # a one-column row is a bare value, not a 1-tuple: "(x)" is a parenthesised type or value
-        body = [f"    {cell(r[0], none=nullable[0])}," for r in table.rows]
+        body: list[str] = [f"    {' '.join(cell_lines(r[0], none=nullable[0]))}," for r in table.rows]
         alias = [f"pub type {row} = {types[0]};"]
     else:
-        body = [
-            line
-            for r in table.rows
-            for line in tuple_lines([cell(v, none=n) for v, n in zip(r, nullable, strict=True)], "    ", ",")
-        ]
+        body = []
+        for r in table.rows:
+            cells = [cell_lines(v, none=n) for v, n in zip(r, nullable, strict=True)]
+            if len(", ".join(c[0] for c in cells)) <= TUPLE_ARGS_WIDTH and all(len(c) == 1 for c in cells):
+                body.append(f"    ({', '.join(c[0] for c in cells)}),")
+                continue
+            body.append("    (")
+            for lines in cells:
+                body.append(f"        {lines[0]}")
+                body.extend(lines[1:])
+                body[-1] += ","
+            body.append("    ),")
         inner = ", ".join(types)
         one = f"pub type {row} = ({inner});"
         wide = len(one) > ALIAS_WIDTH or len(inner) > TUPLE_WIDTH

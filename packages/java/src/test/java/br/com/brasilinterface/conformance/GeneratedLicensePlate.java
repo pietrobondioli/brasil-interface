@@ -21,7 +21,8 @@ final class GeneratedLicensePlate {
           Map.entry("licensePlate.format", Set.of()),
           Map.entry("licensePlate.generate", Set.of("formatted", "plateFormat")),
           Map.entry("licensePlate.getFormat", Set.of()),
-          Map.entry("licensePlate.isValid", Set.of()));
+          Map.entry("licensePlate.isValid", Set.of()),
+          Map.entry("licensePlate.parse", Set.of()));
 
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
@@ -30,6 +31,7 @@ final class GeneratedLicensePlate {
       case "licensePlate.generate" -> licensePlateGenerate(o);
       case "licensePlate.getFormat" -> licensePlateGetFormat(args);
       case "licensePlate.convertToMercosul" -> licensePlateConvertToMercosul(args);
+      case "licensePlate.parse" -> licensePlateParse(args);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
   }
@@ -62,6 +64,11 @@ final class GeneratedLicensePlate {
   private static @Nullable Object licensePlateConvertToMercosul(List<?> args) {
     var value = Adapter.text(args, 0);
     return LicensePlate.convertToMercosul(value);
+  }
+
+  private static @Nullable Object licensePlateParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return LicensePlate.parse(value);
   }
 
   private static Object licensePlateFormatJson(LicensePlate.LicensePlateFormat i) {

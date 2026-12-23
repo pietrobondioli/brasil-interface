@@ -1,6 +1,6 @@
 # Certificate: Código Nacional de Matrícula (`certidao`)
 
-> Catalog (generated, do not edit): family `legal-and-registries` · `certidao.format` (official, read, no contract yet), `certidao.getInfo` (consensus, cited, no contract yet), `certidao.isValid` (hold, DEC-60), `certidao.parse` (official, read, no contract yet)
+> Catalog (generated, do not edit): family `legal-and-registries` · `certidao.format` (official, read), `certidao.getInfo` (consensus, cited), `certidao.isValid` (hold, DEC-60), `certidao.parse` (official, read)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -26,7 +26,7 @@ Wrong citations, do not re-add: none. The catalog note said no check-digit text 
 |---|---|---|---|---|
 | `certidao.format` | format | `(value: string) -> string` | none | `invalid_input` |
 | `certidao.parse` | parse | `(value: string) -> string` | none | `invalid_input` |
-| `certidao.getInfo` | inspect | `(value: string) -> record<CnmInfo>`, where `CnmInfo = { cns: string, book: string, number: string, checkDigits: string }` (field names are ours) | none | `invalid_input` (shape); `invalid_check_digit` (R4) |
+| `certidao.getInfo` | inspect | `(value: string) -> record<CertidaoInfo>`, where `CertidaoInfo = { cns: string, book: string, number: string, checkDigits: string }` (field names are ours) | none | `invalid_input` (shape); `invalid_check_digit` (R4) |
 | `certidao.isValid` | predicate · **hold** | not written (DEC-2) | - | - |
 
 ## Normalisation
@@ -42,9 +42,9 @@ Wrong citations, do not re-add: none. The catalog note said no check-digit text 
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
 | `certidao.R1` | After normalisation the value has 16 ASCII digits in four fields: CCCCCC (6), L (1), NNNNNNN (7), DD (2) | all | `cnj-provimento-certidoes` art. 330 (caput, "16 (dezesseis) dígitos, em quatro campos") | official | read |
-| `certidao.R2` | The masked form has `.` after the 6th digit, `.` after the 7th, and `-` before the last two digits. Those separators are the only ones accepted, and only in those positions. Any other separator, or a separator elsewhere, makes the value invalid | all | `cnj-provimento-certidoes` art. 330, structure `CCCCCC.L.NNNNNNN-DD`; C-NORM-3 | official | read |
+| `certidao.R2` | The masked form has `.` after the 6th digit, `.` after the 7th, and `-` before the last two digits. Those separators are the only ones accepted, and only in those positions. Any other separator, or a separator elsewhere, makes the value invalid | all | `cnj-provimento-certidoes` art. 330, structure `CCCCCC.L.NNNNNNN-DD`; DEC-292 (exception to C-NORM-3, DEC-155) | official | read |
 | `certidao.R3` | L (the book) is `2` (Livro 2, Registro Geral) or `3` (Livro 3, Registro Auxiliar). Any other digit makes the value invalid | all | `cnj-provimento-certidoes` art. 330, II | official | read |
-| `certidao.R4` | Check digits DD = 98 − ((N × 100) mod 97), where N is the 14-digit number CCCCCC L NNNNNNN as an integer. The result is 02 to 98, two digits. Equivalent: the 16-digit number is 1 mod 97 | isValid (hold), getInfo | `cnj-provimento-certidoes` art. 330 §2 (names "Módulo 97 Base 10, conforme Norma ISO 7064:2003"); the formula is the standard MOD 97-10 of `iso-7064`, not read | consensus | cited |
+| `certidao.R4` | Check digits DD = 98 − ((N × 100) mod 97), where N is the 14-digit number CCCCCC L NNNNNNN as an integer. The result is 02 to 98, two digits. DD is exactly that value: 01 is invalid, even when the 16-digit number leaves remainder 1 mod 97 (DEC-293) | isValid (hold), getInfo | `cnj-provimento-certidoes` art. 330 §2 (names "Módulo 97 Base 10, conforme Norma ISO 7064:2003"); the formula is the standard MOD 97-10 of `iso-7064`, not read | consensus | cited |
 | `certidao.R5` | NNNNNNN is exactly 7 digits. A shorter number is not padded by `format`, `parse` or `getInfo` (C-NORM-7). The padding of art. 330 §1 is for building the code from the entry number, not for reading it | format, parse, getInfo | `cnj-provimento-certidoes` art. 330 §1; C-NORM-7 | official | read |
 | `certidao.R6` | `format` returns `CCCCCC.L.NNNNNNN-DD` for a value that meets R1, R2 and R3. It does not check R4 (C-SIG-2). Any other value raises `invalid_input` | format | `cnj-provimento-certidoes` art. 330; C-SIG-2; C-SIG-4 | official | read |
 | `certidao.R7` | `parse` returns the 16 digits without mask for a value that meets R1, R2 and R3. It does not check R4 (C-SIG-2). Any other value raises `invalid_input` | parse | C-SIG-2; C-SIG-4 | convention | - |
@@ -66,6 +66,7 @@ Worked example (R4), CNM with CNS `123456`, book `2`, number `0000001`:
 - `"123456.2.000001-88"` (6-digit number): invalid (R1, R5). No padding (C-NORM-7).
 - `"123456.4.0000001-88"` (book 4): invalid (R3).
 - `"123456.2.0000001-87"`: shape valid; `getInfo` raises `invalid_check_digit` (R4).
+- `"970000.2.0000042-01"`: `getInfo` raises `invalid_check_digit` (R4). The remainder is 0, and the formula gives 98, not 01 (DEC-293). `"970000.2.0000042-98"` is valid.
 - `"123456/2/0000001-88"` or `"123456.2.0000001 88"`: invalid (R2). Convention.
 - Letters, or full-width digits: invalid (R1, C-NORM-4).
 - A value over 256 characters: `format`, `parse` and `getInfo` raise `invalid_input` (C-NORM-8).
@@ -89,4 +90,4 @@ The examples are derived from R1-R5 and R8. No CNM from a real entry is used (C-
 2. **Which CNJ act is in force.** The archived text is the consolidated Provimento 149/2023, marked "Alterado". The catalog note also lists Provimentos 2/2009 and 3/2009 for the same matter. Their status is unconfirmed. Until it is settled, this document follows the consolidated text.
 3. **Scope.** The Matrícula Notarial Eletrônica (MNE, 24 digits, `CCCCCC.AAAA.MM.DD.NNNNNNNN-DD`, art. 295 §1) and the protocol number (NNP, `AAAAMMDD.NNNNNNNN-VV`, Provimento 242) also use the ISO 7064 Mod 97 check digits. They are not written here.
 4. **`isValid` stays on hold (DEC-2).** The brief keeps holds out of this change. With R4 in place, the hold reason ("check-digit text not found") is out of date. The decision to release `isValid` is for a later change.
-5. **Field names of `getInfo`.** `cns`, `book`, `number` and `checkDigits` are this library's names. The sources give the fields in words only.
+5. **Field names of `getInfo`.** `cns`, `book`, `number` and `checkDigits` are this library's names. The sources give the fields in words only. Kept (DEC-294).

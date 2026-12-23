@@ -1,3 +1,6 @@
+using System.Linq;
+using System.Text;
+
 namespace BrasilInterface;
 
 /// <summary>Result of <see cref="LicensePlate.GetFormat"/>: <c>mercosul</c> or <c>legacy</c>.</summary>
@@ -37,31 +40,38 @@ public static class LicensePlate
     /// <summary>The plate with its display mask: AAA-1111 for legacy, AAA1A11 for Mercosul (licensePlate.R8).</summary>
     public static string Format(string? value)
     {
-        string s = Normalise.RequireValue("licensePlate.format", value, ShapeOf);
+        string s = Require("licensePlate.format", value);
         return FormatOf(s) is null ? throw NotAPlate("licensePlate.format", "licensePlate.R4") : Mask(s);
+    }
+
+    /// <summary>The canonical 7-character form of a valid plate, with no mask (licensePlate.R14).</summary>
+    public static string Parse(string? value)
+    {
+        string s = Require("licensePlate.parse", value);
+        return FormatOf(s) is null ? throw NotAPlate("licensePlate.parse", "licensePlate.R4") : s;
     }
 
     /// <summary>The format of a valid plate: mercosul or legacy (licensePlate.R9).</summary>
     public static LicensePlateFormat GetFormat(string? value)
     {
-        string s = Normalise.RequireValue("licensePlate.getFormat", value, ShapeOf);
+        string s = Require("licensePlate.getFormat", value);
         return FormatOf(s) switch
         {
             PlateFormat.Mercosul => new LicensePlateFormat("mercosul"),
             PlateFormat.Legacy => new LicensePlateFormat("legacy"),
-            _ => throw NotAPlate("licensePlate.getFormat", "licensePlate.R9"),
+            _ => throw NotAPlate("licensePlate.getFormat", "licensePlate.R4"),
         };
     }
 
     /// <summary>A legacy plate in the Mercosul form: its 5th position, a digit, becomes a letter (0 to A ... 9 to J, licensePlate.R10).</summary>
     public static string ConvertToMercosul(string? value)
     {
-        string s = Normalise.RequireValue("licensePlate.convertToMercosul", value, ShapeOf);
+        string s = Require("licensePlate.convertToMercosul", value);
         return FormatOf(s) switch
         {
             PlateFormat.Mercosul => s,
             PlateFormat.Legacy => s[..4] + (char)('A' + (s[4] - '0')) + s[5..],
-            _ => throw NotAPlate("licensePlate.convertToMercosul", "licensePlate.R12"),
+            _ => throw NotAPlate("licensePlate.convertToMercosul", "licensePlate.R4"),
         };
     }
 
@@ -75,6 +85,41 @@ public static class LicensePlate
         string pattern = options.PlateFormat == PlateFormat.Legacy ? LegacyPattern : MercosulPattern;
         string s = string.Concat(pattern.Select(c => Digits.RandomChars(1, c == 'L' ? Letters : Digits.Decimal, Digits.SystemRandom)));
         return options.Formatted ? Mask(s) : s;
+    }
+
+    /// <summary>The canonical form, or invalid_input naming the rule the value breaks (see <see cref="BrokenRule"/>).</summary>
+    private static string Require(string function, string? value) =>
+        Normalise.Canonical(value, ShapeOf) ?? throw new BrasilInterfaceException(
+            ErrorKind.InvalidInput,
+            function,
+            BrokenRule(value),
+            $"{function}: value has the wrong shape");
+
+    /// <summary>
+    /// The rule a plate breaks first, in the ts brokenRule order: a symbol anywhere (R2), then a character outside A-Z and 0-9
+    /// (R3), else the length (R1). Only called when Canonical rejects the value, so the length is the one failure left.
+    /// </summary>
+    private static string BrokenRule(string? value)
+    {
+        if (Normalise.Bounded(value) is not { } trimmed)
+        {
+            return "licensePlate.R1";
+        }
+
+        Rune[] kept = trimmed.EnumerateRunes()
+            .Where(r => r.Value is not ('-' or ' '))
+            .ToArray();
+        if (kept.Any(r => !(Rune.IsLetter(r) || Rune.IsNumber(r))))
+        {
+            return "licensePlate.R2";
+        }
+
+        if (kept.Any(r => r.Value > 127))
+        {
+            return "licensePlate.R3";
+        }
+
+        return "licensePlate.R1";
     }
 
     /// <summary>The format of a canonical plate (R4, R5), or null when it fits neither.</summary>

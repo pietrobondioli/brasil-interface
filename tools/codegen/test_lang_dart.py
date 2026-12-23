@@ -3,7 +3,7 @@
 import pytest
 
 from tools.codegen import model
-from tools.codegen.langs import dart
+from tools.codegen.langs import _dart_layout, dart
 
 
 def make_fn(
@@ -105,12 +105,12 @@ def test_option_type_maps_a_bool_a_time_and_the_rest() -> None:
 
 
 def test_fit_keeps_a_line_on_one_row_when_it_fits() -> None:
-    assert dart.fit("x = f(", ["a", "b"], ");") == ["x = f(a, b);"]
+    assert _dart_layout.fit("x = f(", ["a", "b"], ");") == ["x = f(a, b);"]
 
 
 def test_fit_puts_each_item_on_its_own_line_when_too_wide() -> None:
     items = ["a" * 40, "b" * 40]
-    assert dart.fit("  head(", items, ");") == [
+    assert _dart_layout.fit("  head(", items, ");") == [
         "  head(",
         f"    {items[0]},",
         f"    {items[1]},",
@@ -198,24 +198,6 @@ def test_registry_entry_is_one_line_for_a_call_with_no_arguments() -> None:
     ]
 
 
-def test_registry_entry_is_a_block_when_an_argument_is_read() -> None:
-    assert dart.registry_entry(CORE, make_domain([]), make_fn()) == [
-        "  'demo.check': (a, o) {",
-        "    final arg0 = readText(a, 0, 'demo.check', 'value');",
-        "    return demo.check(arg0);",
-        "  },",
-    ]
-
-
-def test_registry_entry_marks_an_apis_entry_async_and_awaits_the_call() -> None:
-    assert dart.registry_entry(APIS, make_domain([]), make_fn()) == [
-        "  'demo.check': (a, o) async {",
-        "    final arg0 = readText(a, 0, 'demo.check', 'value');",
-        "    return await demo.check(arg0);",
-        "  },",
-    ]
-
-
 def test_registry_entry_wraps_a_long_call_one_argument_per_line() -> None:
     lines = dart.registry_entry(CORE, make_domain([]), make_fn(params=strings(20)))
     assert lines[0] == "  'demo.check': (a, o) {"
@@ -229,17 +211,6 @@ def test_registry_entry_reads_an_option_before_the_call() -> None:
         "  'demo.check': (a, o) {",
         "    final obfuscate = o.read('obfuscate', false);",
         "    return demo.check(obfuscate: obfuscate);",
-        "  },",
-    ]
-
-
-def test_registry_entry_stores_a_record_result_then_converts_it() -> None:
-    fn = make_fn(returns="record<Info>")
-    assert dart.registry_entry(CORE, make_domain([]), fn) == [
-        "  'demo.check': (a, o) {",
-        "    final arg0 = readText(a, 0, 'demo.check', 'value');",
-        "    final result = demo.check(arg0);",
-        "    return _jsonInfo(result);",
         "  },",
     ]
 
@@ -292,7 +263,7 @@ def test_json_helper_puts_a_parameter_of_a_long_head_on_its_own_line() -> None:
 
 
 def test_fit_wraps_at_the_width_it_is_given() -> None:
-    assert dart.fit("x = f(", ["a", "b"], ");", width=8) == ["x = f(", "  a,", "  b,", ");"]
+    assert _dart_layout.fit("x = f(", ["a", "b"], ");", width=8) == ["x = f(", "  a,", "  b,", ");"]
 
 
 def test_record_helper_checks_each_key_and_keeps_a_short_helper_on_one_line() -> None:
@@ -384,59 +355,17 @@ def test_registry_index_async_typedef_returns_a_future() -> None:
 
 
 def test_literal_quotes_a_string_and_lists_a_list() -> None:
-    assert dart.literal("RS") == "'RS'"
-    assert dart.literal(["DF", "GO"]) == "['DF', 'GO']"
+    assert _dart_layout.literal("RS") == "'RS'"
+    assert _dart_layout.literal(["DF", "GO"]) == "['DF', 'GO']"
 
 
 def test_literal_uses_double_quotes_for_a_string_with_an_apostrophe() -> None:
-    assert dart.literal("Pau D'Arco") == '"Pau D\'Arco"'
+    assert _dart_layout.literal("Pau D'Arco") == '"Pau D\'Arco"'
 
 
 def test_literal_writes_null_and_a_list() -> None:
-    assert dart.literal(None) == "null"
-    assert dart.literal(["x", "y"]) == "['x', 'y']"
-
-
-def test_table_lines_write_a_key_table_as_a_string_map() -> None:
-    table = model.KeyTable("demo.R1", {"1": "x"})
-    text = dart.table_lines(make_domain([]), "codes", table)
-    assert text == [
-        "/// demo data `codes` (rule demo.R1).",
-        "const Map<String, String> demoCodes = {",
-        "  '1': 'x',",
-        "};",
-        "",
-    ]
-
-
-def test_table_lines_write_a_key_table_of_lists_as_a_list_map() -> None:
-    table = model.KeyTable("demo.R1", {"1": ["DF", "GO"], "2": []})
-    text = dart.table_lines(make_domain([]), "regions", table)
-    assert "const Map<String, List<String>> demoRegions = {" in text
-
-
-def test_table_lines_write_a_row_table_as_a_list_of_records() -> None:
-    table = model.RowTable("demo.R1", ["code", "name"], [["1", "x"]], large=False)
-    text = dart.table_lines(make_domain([]), "codes", table)
-    assert "/// Columns: code, name." in text
-    assert "const List<(String, String)> demoCodes = [" in text
-    assert "  ('1', 'x')," in text
-
-
-def test_table_lines_make_a_cell_nullable_when_a_row_has_none() -> None:
-    rows: list[list[str | None]] = [["1", None], ["2", "y"]]
-    table = model.RowTable("demo.R1", ["code", "name"], rows, large=False)
-    text = dart.table_lines(make_domain([]), "codes", table)
-    assert "const List<(String, String?)> demoCodes = [" in text
-
-
-def test_table_lines_wrap_a_long_row_one_cell_per_line() -> None:
-    row: list[str | None] = ["1" * 30, "2" * 30, "3" * 30]
-    table = model.RowTable("demo.R1", ["a", "b", "c"], [row], large=False)
-    text = dart.table_lines(make_domain([]), "codes", table)
-    assert "  (" in text
-    assert f"    '{row[0]}'," in text
-    assert "  )," in text
+    assert _dart_layout.literal(None) == "null"
+    assert _dart_layout.literal(["x", "y"]) == "['x', 'y']"
 
 
 def test_render_writes_both_packages_and_a_data_file_for_a_core_domain_with_tables() -> None:

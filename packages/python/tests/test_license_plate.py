@@ -51,7 +51,8 @@ def test_format_applies_the_mask_of_each_format() -> None:
         ("ABC/1234", "licensePlate.R2"),
         ("ABC1\u00c723", "licensePlate.R3"),
         ("ABC1DE3", "licensePlate.R4"),
-        ("ABC12X4", "licensePlate.R5"),
+        ("ABC12X4", "licensePlate.R4"),
+        ("ABC1\u00c7/23", "licensePlate.R2"),
         (cast("str", None), "licensePlate.R1"),
         ("A" * 300, "licensePlate.R1"),
     ],
@@ -154,3 +155,31 @@ def test_generate_rejects_a_formatted_that_is_not_a_bool() -> None:
     assert caught.value.kind == ErrorKind.INVALID_ARGUMENT
     assert caught.value.field == "formatted"
     assert caught.value.rule == "C-OPT-2"
+
+
+def test_parse_gives_the_canonical_form_with_no_mask() -> None:
+    """R14: parse returns the 7-character uppercase form, an old plate with no dash."""
+    assert license_plate.parse("abc-1d23") == "ABC1D23"
+    assert license_plate.parse("ABC-1234") == "ABC1234"
+    assert license_plate.parse(" abc 1234 ") == "ABC1234"
+
+
+@pytest.mark.parametrize(
+    ("value", "rule"),
+    [
+        ("ABC/1234", "licensePlate.R2"),
+        ("ABC1\u00c723", "licensePlate.R3"),
+        ("ABC123", "licensePlate.R1"),
+        ("ABC1DE3", "licensePlate.R4"),
+        ("ABC12X4", "licensePlate.R4"),
+        ("ABC1\u00c7/23", "licensePlate.R2"),
+        (cast("str", None), "licensePlate.R1"),
+    ],
+)
+def test_parse_raises_invalid_input_naming_the_rule_broken(value: str, rule: str) -> None:
+    """A bad plate raises invalid_input naming the rule it breaks (C-ERR-3)."""
+    with pytest.raises(BrasilInterfaceError) as caught:
+        license_plate.parse(value)
+    assert caught.value.kind == ErrorKind.INVALID_INPUT
+    assert caught.value.function == "licensePlate.parse"
+    assert caught.value.rule == rule

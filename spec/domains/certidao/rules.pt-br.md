@@ -1,6 +1,6 @@
 # Certidão: Código Nacional de Matrícula (`certidao`)
 
-> Catálogo (gerado, não editar): família `legal-and-registries` · `certidao.format` (official, read, ainda sem contrato), `certidao.getInfo` (consensus, cited, ainda sem contrato), `certidao.isValid` (em espera, DEC-60), `certidao.parse` (official, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `legal-and-registries` · `certidao.format` (official, read), `certidao.getInfo` (consensus, cited), `certidao.isValid` (em espera, DEC-60), `certidao.parse` (official, read)
 >
 > O texto em PT-BR é normativo (C-DOC-1). Este arquivo deve ter os mesmos ids de regra de `rules.en.md`.
 
@@ -26,7 +26,7 @@ Citações erradas, não readicionar: nenhuma. A nota do catálogo dizia que nã
 |---|---|---|---|---|
 | `certidao.format` | format | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `certidao.parse` | parse | `(value: string) -> string` | nenhuma | `invalid_input` |
-| `certidao.getInfo` | inspect | `(value: string) -> record<CnmInfo>`, onde `CnmInfo = { cns: string, book: string, number: string, checkDigits: string }` (nomes dos campos são nossos) | nenhuma | `invalid_input` (forma); `invalid_check_digit` (R4) |
+| `certidao.getInfo` | inspect | `(value: string) -> record<CertidaoInfo>`, onde `CertidaoInfo = { cns: string, book: string, number: string, checkDigits: string }` (nomes dos campos são nossos) | nenhuma | `invalid_input` (forma); `invalid_check_digit` (R4) |
 | `certidao.isValid` | predicado · **em espera** | não escrita (DEC-2) | - | - |
 
 ## Normalização
@@ -42,9 +42,9 @@ Citações erradas, não readicionar: nenhuma. A nota do catálogo dizia que nã
 | Id da regra | Enunciado | Aplica-se a | Fonte (id + localizador) | Proveniência | Status |
 |---|---|---|---|---|---|
 | `certidao.R1` | Depois da normalização, o valor tem 16 dígitos ASCII em quatro campos: CCCCCC (6), L (1), NNNNNNN (7), DD (2) | todas | `cnj-provimento-certidoes` art. 330 (caput, "16 (dezesseis) dígitos, em quatro campos") | official | read |
-| `certidao.R2` | A forma com máscara tem `.` após o 6º dígito, `.` após o 7º e `-` antes dos dois últimos. Esses são os únicos separadores aceitos, e só nessas posições. Qualquer outro separador, ou um separador em outro lugar, torna o valor inválido | todas | `cnj-provimento-certidoes` art. 330, estrutura `CCCCCC.L.NNNNNNN-DD`; C-NORM-3 | official | read |
+| `certidao.R2` | A forma com máscara tem `.` após o 6º dígito, `.` após o 7º e `-` antes dos dois últimos. Esses são os únicos separadores aceitos, e só nessas posições. Qualquer outro separador, ou um separador em outro lugar, torna o valor inválido | todas | `cnj-provimento-certidoes` art. 330, estrutura `CCCCCC.L.NNNNNNN-DD`; DEC-292 (exceção a C-NORM-3, DEC-155) | official | read |
 | `certidao.R3` | L (o livro) é `2` (Livro 2, Registro Geral) ou `3` (Livro 3, Registro Auxiliar). Qualquer outro dígito torna o valor inválido | todas | `cnj-provimento-certidoes` art. 330, II | official | read |
-| `certidao.R4` | Dígitos verificadores DD = 98 − ((N × 100) mod 97), em que N é o número de 14 dígitos CCCCCC L NNNNNNN como inteiro. O resultado vai de 02 a 98, com dois dígitos. Equivalente: o número de 16 dígitos dá resto 1 na divisão por 97 | isValid (hold), getInfo | `cnj-provimento-certidoes` art. 330 §2 (nomeia "Módulo 97 Base 10, conforme Norma ISO 7064:2003"); a fórmula é o MOD 97-10 padrão de `iso-7064`, não lida | consensus | cited |
+| `certidao.R4` | Dígitos verificadores DD = 98 − ((N × 100) mod 97), em que N é o número de 14 dígitos CCCCCC L NNNNNNN como inteiro. O resultado vai de 02 a 98, com dois dígitos. DD é exatamente esse valor: 01 é inválido, mesmo quando o número de 16 dígitos dá resto 1 na divisão por 97 (DEC-293) | isValid (hold), getInfo | `cnj-provimento-certidoes` art. 330 §2 (nomeia "Módulo 97 Base 10, conforme Norma ISO 7064:2003"); a fórmula é o MOD 97-10 padrão de `iso-7064`, não lida | consensus | cited |
 | `certidao.R5` | NNNNNNN tem exatamente 7 dígitos. Número menor não é preenchido por `format`, `parse` nem `getInfo` (C-NORM-7). O preenchimento do art. 330 §1 serve para montar o código a partir do número de ordem, não para ler | format, parse, getInfo | `cnj-provimento-certidoes` art. 330 §1; C-NORM-7 | official | read |
 | `certidao.R6` | `format` devolve `CCCCCC.L.NNNNNNN-DD` para um valor que cumpre R1, R2 e R3. Não confere R4 (C-SIG-2). Qualquer outro valor levanta `invalid_input` | format | `cnj-provimento-certidoes` art. 330; C-SIG-2; C-SIG-4 | official | read |
 | `certidao.R7` | `parse` devolve os 16 dígitos sem máscara para um valor que cumpre R1, R2 e R3. Não confere R4 (C-SIG-2). Qualquer outro valor levanta `invalid_input` | parse | C-SIG-2; C-SIG-4 | convention | - |
@@ -66,6 +66,7 @@ Exemplo trabalhado (R4), CNM com CNS `123456`, livro `2`, número `0000001`:
 - `"123456.2.000001-88"` (número de 6 dígitos): inválido (R1, R5). Sem preenchimento (C-NORM-7).
 - `"123456.4.0000001-88"` (livro 4): inválido (R3).
 - `"123456.2.0000001-87"`: forma válida; `getInfo` levanta `invalid_check_digit` (R4).
+- `"970000.2.0000042-01"`: `getInfo` levanta `invalid_check_digit` (R4). O resto é 0, e a fórmula dá 98, não 01 (DEC-293). `"970000.2.0000042-98"` é válido.
 - `"123456/2/0000001-88"` ou `"123456.2.0000001 88"`: inválidos (R2). Convenção.
 - Letras ou dígitos de largura total: inválidos (R1, C-NORM-4).
 - Valor com mais de 256 caracteres: `format`, `parse` e `getInfo` levantam `invalid_input` (C-NORM-8).
@@ -89,4 +90,4 @@ Os exemplos são derivados de R1-R5 e R8. Nenhum CNM de registro real é usado (
 2. **Qual ato do CNJ vale.** O texto arquivado é o Provimento 149/2023 consolidado, marcado "Alterado". A nota do catálogo também cita os Provimentos 2/2009 e 3/2009 para a mesma matéria. A situação deles é não confirmada. Até resolver, este documento segue o texto consolidado.
 3. **Escopo.** A matrícula notarial eletrônica (MNE, 24 dígitos, `CCCCCC.AAAA.MM.DD.NNNNNNNN-DD`, art. 295 §1) e o número de protocolo (NNP, `AAAAMMDD.NNNNNNNN-VV`, Provimento 242) também usam os dígitos ISO 7064 Mod 97. Não são escritos aqui.
 4. **`isValid` continua em hold (DEC-2).** O pedido mantém os holds fora desta mudança. Com R4 escrita, o motivo do hold ("texto do dígito verificador não encontrado") está desatualizado. A decisão de liberar `isValid` cabe a uma mudança posterior.
-5. **Nomes dos campos de `getInfo`.** `cns`, `book`, `number` e `checkDigits` são nomes desta biblioteca. As fontes dão os campos só por extenso.
+5. **Nomes dos campos de `getInfo`.** `cns`, `book`, `number` e `checkDigits` são nomes desta biblioteca. As fontes dão os campos só por extenso. Mantidos (DEC-294).
