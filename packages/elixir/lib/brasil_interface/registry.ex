@@ -33,6 +33,7 @@ defmodule BrasilInterface.Registry do
     "iban" => "Iban",
     "ie" => "Ie",
     "isbn" => "Isbn",
+    "legalNature" => "LegalNature",
     "legalProcess" => "LegalProcess",
     "licensePlate" => "LicensePlate",
     "municipality" => "Municipality",

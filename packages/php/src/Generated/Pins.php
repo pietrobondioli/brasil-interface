@@ -37,6 +37,7 @@ final class Pins
             ...IbanPins::check(),
             ...IePins::check(),
             ...IsbnPins::check(),
+            ...LegalNaturePins::check(),
             ...LegalProcessPins::check(),
             ...LicensePlatePins::check(),
             ...MunicipalityPins::check(),

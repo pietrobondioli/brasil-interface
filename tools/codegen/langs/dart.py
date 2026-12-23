@@ -350,8 +350,11 @@ def pin(p: Package, d: model.Domain, f: model.Function) -> list[str]:
     head = f"{f'Future<{returns}>' if p.is_async else returns} Function("
     both = [*params, *(["{" + ", ".join(options) + "}"] if options else [])]
     one = f"typedef Pin{stem} = {head}{', '.join(both)});"
+    after_equals = f"    {head}{', '.join(both)});"
     if len(one) <= WIDTH:
         typedef = [one]
+    elif not options and len(f"typedef Pin{stem} = {head}") > WIDTH and len(after_equals) <= WIDTH:
+        typedef = [f"typedef Pin{stem} =", after_equals]  # dart format breaks after "=" when even the head is too wide
     else:
         opened = [*params[:-1], f"{params[-1]}, {{"] if params and options else params
         body = [f"  {x}{'' if x.endswith('{') else ','}" for x in [*opened, *options]]
