@@ -259,10 +259,10 @@ fn call_ibge_list_regions(request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_ibge_list_municipalities(request: &Request) -> Result<Value, Failure> {
-    let uf = request.text(0)?;
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
+    let uf = request.uf(0, "C-NORM-9")?;
     let options = ClientOptions {
         base_url,
         timeout,
@@ -273,10 +273,10 @@ fn call_ibge_list_municipalities(request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_ibge_get_municipality(request: &Request) -> Result<Value, Failure> {
-    let code = request.text(0)?;
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
+    let code = request.text(0)?;
     let options = ClientOptions {
         base_url,
         timeout,
@@ -287,10 +287,10 @@ fn call_ibge_get_municipality(request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_ibge_get_cnae(request: &Request) -> Result<Value, Failure> {
-    let code = request.text(0)?;
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
+    let code = request.text(0)?;
     let options = ClientOptions {
         base_url,
         timeout,

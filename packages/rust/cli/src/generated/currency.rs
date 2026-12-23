@@ -95,12 +95,12 @@ fn call_currency_format(request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_currency_convert_to_words(request: &Request) -> Result<Value, Failure> {
-    let value = request.text(0)?;
     let fourteen = match request.choice("fourteen", "quatorze")? {
         "quatorze" => currency::Fourteen::Quatorze,
         "catorze" => currency::Fourteen::Catorze,
         other => return Err(request.bad_choice("fourteen", other)),
     };
+    let value = request.text(0)?;
     let options = currency::ConvertToWordsOptions { fourteen };
     let result = currency::convert_to_words_with(value, options)?;
     Ok(Value::from(result))

@@ -10,9 +10,7 @@
 use crate::Error;
 use crate::error::invalid_input;
 use crate::generated_cid10_cid10::CID10_CID10;
-use crate::norm::bounded;
-
-const SEPARATORS: [char; 2] = ['.', ' '];
+use crate::norm::{self, Shape, Steps};
 
 /// One CID-10 code, as [`get`] returns it. A flag is `None` when the source leaves it empty.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -31,24 +29,27 @@ pub struct Cid10Info {
 
 /// Trim, drop the separators, fold a-z, then check the characters (`cid10.R2` for a symbol) and the
 /// shape (`cid10.R1`).
+const SHAPE: Shape = Shape {
+    separators: &['.', ' '],
+    alnum: true,
+    lengths: &[3, 4],
+    rule: "cid10.R1",
+    steps: Some(Steps {
+        symbol: "cid10.R2",
+        alphabet: "cid10.R1",
+        length: "cid10.R1",
+    }),
+};
+
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    let s: String = bounded(value)
-        .ok_or_else(|| invalid_input(function, "cid10.R1"))?
-        .chars()
-        .filter(|c| !SEPARATORS.contains(c))
-        .map(|c| c.to_ascii_uppercase())
-        .collect();
-    if s.chars().any(|c| !c.is_alphanumeric()) {
-        return Err(invalid_input(function, "cid10.R2"));
-    }
-    let shape_ok = (3..=4).contains(&s.len())
-        && s.chars().enumerate().all(|(i, c)| {
-            if i == 0 {
-                c.is_ascii_uppercase()
-            } else {
-                c.is_ascii_digit()
-            }
-        });
+    let s = norm::canonical(function, value, &SHAPE)?;
+    let shape_ok = s.chars().enumerate().all(|(i, c)| {
+        if i == 0 {
+            c.is_ascii_uppercase()
+        } else {
+            c.is_ascii_digit()
+        }
+    });
     if shape_ok {
         Ok(s)
     } else {

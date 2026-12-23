@@ -13,10 +13,15 @@
 use crate::Error;
 use crate::check::weighted;
 use crate::error::invalid_input;
-use crate::norm::canonical as normalise;
+use crate::norm::{Shape, canonical as normalise};
 
-const SEPARATORS: [char; 1] = [' '];
-const LENGTHS: [usize; 1] = [17];
+const SHAPE: Shape = Shape {
+    separators: &[' '],
+    alnum: true,
+    lengths: &[17],
+    rule: "vin.R1",
+    steps: None,
+};
 /// The characters a VIN uses: no I, O or Q (`vin.R2`).
 const ALPHABET: &str = "ABCDEFGHJKLMNPRSTUVWXYZ0123456789";
 /// The model year codes of position 10: no U, Z or 0 (`vin.R4`).
@@ -44,7 +49,7 @@ pub struct IsValidOptions {
 /// Trim, drop the spaces, fold ASCII case, then check the length (`vin.R1`) and the alphabet
 /// (`vin.R2`).
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    let s = normalise(function, value, &SEPARATORS, true, &LENGTHS, "vin.R1")?;
+    let s = normalise(function, value, &SHAPE)?;
     if s.chars().all(|c| ALPHABET.contains(c)) {
         Ok(s)
     } else {

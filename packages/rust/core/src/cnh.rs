@@ -9,13 +9,23 @@
 
 use crate::check::{all_same, digits, text, weighted};
 use crate::norm::canonical as normalise;
+use crate::norm::{Shape, Steps};
 use crate::{Error, random};
 
-const SEPARATORS: [char; 1] = [' '];
-const LENGTHS: [usize; 1] = [11];
+const SHAPE: Shape = Shape {
+    separators: &[' '],
+    alnum: false,
+    lengths: &[11],
+    rule: "cnh.R1",
+    steps: Some(Steps {
+        symbol: "cnh.R3",
+        alphabet: "cnh.R2",
+        length: "cnh.R1",
+    }),
+};
 
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    normalise(function, value, &SEPARATORS, false, &LENGTHS, "cnh.R1")
+    normalise(function, value, &SHAPE)
 }
 
 /// DV1 and DV2 from the nine base digits (`cnh.R4`, `cnh.R5`).

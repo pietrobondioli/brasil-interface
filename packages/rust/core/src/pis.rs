@@ -6,11 +6,20 @@
 //! ```
 
 use crate::check::{all_same, digits, mod11_complement, text, weighted};
-use crate::norm::{canonical as normalise, mask};
+use crate::norm::{Shape, Steps, canonical as normalise, mask};
 use crate::{Error, random};
 
-const SEPARATORS: [char; 3] = ['.', '-', ' '];
-const LENGTHS: [usize; 1] = [11];
+const SHAPE: Shape = Shape {
+    separators: &['.', '-', ' '],
+    alnum: false,
+    lengths: &[11],
+    rule: "pis.R1",
+    steps: Some(Steps {
+        symbol: "pis.R2",
+        alphabet: "pis.R1",
+        length: "pis.R1",
+    }),
+};
 const MASK: &str = "ddd.ddddd.dd-d";
 
 /// Options for [`generate_with`]. The default is 11 digits.
@@ -21,7 +30,7 @@ pub struct GenerateOptions {
 }
 
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    normalise(function, value, &SEPARATORS, false, &LENGTHS, "pis.R1")
+    normalise(function, value, &SHAPE)
 }
 
 /// The check digit over the first ten digits (`pis.R3`, `pis.R4`).

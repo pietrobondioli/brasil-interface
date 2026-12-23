@@ -195,12 +195,12 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_bcb_sgs_get_series(request: &Request) -> Result<Value, Failure> {
-    let code = request.int(0)?;
-    let start_date = request.text(1)?;
-    let end_date = request.text(2)?;
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
+    let start_date = request.text(1)?;
+    let end_date = request.text(2)?;
+    let code = request.int(0)?;
     let options = ClientOptions {
         base_url,
         timeout,
@@ -211,11 +211,11 @@ fn call_bcb_sgs_get_series(request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_bcb_sgs_selic(request: &Request) -> Result<Value, Failure> {
-    let start_date = request.text(0)?;
-    let end_date = request.text(1)?;
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
+    let end_date = request.text(1)?;
+    let start_date = request.text(0)?;
     let options = ClientOptions {
         base_url,
         timeout,
@@ -226,11 +226,11 @@ fn call_bcb_sgs_selic(request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_bcb_sgs_ipca(request: &Request) -> Result<Value, Failure> {
-    let start_date = request.text(0)?;
-    let end_date = request.text(1)?;
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
+    let end_date = request.text(1)?;
+    let start_date = request.text(0)?;
     let options = ClientOptions {
         base_url,
         timeout,
@@ -241,11 +241,11 @@ fn call_bcb_sgs_ipca(request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_bcb_sgs_cdi(request: &Request) -> Result<Value, Failure> {
-    let start_date = request.text(0)?;
-    let end_date = request.text(1)?;
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
+    let end_date = request.text(1)?;
+    let start_date = request.text(0)?;
     let options = ClientOptions {
         base_url,
         timeout,

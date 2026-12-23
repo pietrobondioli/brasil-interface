@@ -130,10 +130,8 @@ fn bad_requests_are_crashes() {
 #[test]
 fn a_bad_option_is_invalid_argument_naming_it() {
     for (options, field) in [
-        ("null", "options"),
         ("[]", "options"),
         (r#"{"mode":1}"#, "mode"),
-        (r#"{"mode":null}"#, "mode"),
         (r#"{"nope":1}"#, "nope"),
     ] {
         let request =
@@ -142,6 +140,18 @@ fn a_bad_option_is_invalid_argument_naming_it() {
         assert_eq!(got["error"]["kind"], "invalid_argument", "{request}");
         assert_eq!(got["error"]["field"], field, "{request}");
     }
+}
+
+#[test]
+fn a_null_options_value_means_no_options() {
+    let got = respond(r#"{"fn":"voterId.isValid","args":["102345670388"],"options":null}"#);
+    assert_eq!(
+        got,
+        respond(r#"{"fn":"voterId.isValid","args":["102345670388"]}"#)
+    );
+    let null_value =
+        respond(r#"{"fn":"voterId.isValid","args":["102345670388"],"options":{"mode":null}}"#);
+    assert_eq!(null_value, got);
 }
 
 #[test]

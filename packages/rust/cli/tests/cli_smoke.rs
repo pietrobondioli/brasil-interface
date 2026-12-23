@@ -66,6 +66,11 @@ fn command(case: &Value) -> Option<(Vec<String>, i32, Value)> {
         if name == "formatted" && !value.is_boolean() {
             return None;
         }
+        // A null option is absent (DEC-334), but the command line has no null: `--mode null` is a
+        // word. The eval conformance run covers the JSON null.
+        if value.is_null() {
+            return None;
+        }
         match value {
             Value::Bool(true) => argv.push(format!("--{}", kebab(name))),
             Value::Bool(false) => argv.push(format!("--no-{}", kebab(name))),

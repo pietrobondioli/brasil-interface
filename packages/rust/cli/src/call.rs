@@ -158,16 +158,40 @@ impl<'a> Request<'a> {
         text.ok_or_else(|| self.refuse(format!("argument {i} is not a string")))
     }
 
-    /// An integer argument.
+    /// An integer argument. A whole JSON float is that integer (`2.0`, `1e20`), saturated at the
+    /// ends of the `i64` range (DEC-336).
     pub fn int(&self, i: usize) -> Result<i64, Failure> {
-        let int = self.args.get(i).and_then(Value::as_i64);
+        let int = self.args.get(i).and_then(whole);
         int.ok_or_else(|| self.refuse(format!("argument {i} is not an integer")))
+    }
+
+    /// A UF argument: text, else `rule` (`C-NORM-9`, or the state domain's own `state.R5`).
+    pub fn uf(&self, i: usize, rule: &'static str) -> Result<&'a str, Failure> {
+        let uf = self.args.get(i).and_then(Value::as_str);
+        let message = format!("argument {i} is not a string");
+        uf.ok_or_else(|| Failure::naming(self.id, "uf", rule, message))
+    }
+
+    /// A UF option, `None` when absent or null. Not text gives `rule`.
+    pub fn option_uf(&self, name: &str, rule: &'static str) -> Result<Option<String>, Failure> {
+        self.given(name).map_or(Ok(None), |value| {
+            let uf = value.as_str().map(|s| Some(s.to_owned()));
+            uf.ok_or_else(|| self.refuse_option(name, rule, "is not a string"))
+        })
+    }
+
+    /// The value of an option that is given: absent and null both mean not given (DEC-334).
+    fn given(&self, name: &str) -> Option<&'a Value> {
+        self.options.get(name).filter(|value| !value.is_null())
     }
 
     /// The fields of a record argument.
     pub fn record(&self, i: usize) -> Result<Fields<'a>, Failure> {
         let fields = self.args.get(i).and_then(Value::as_object);
-        let fields = fields.ok_or_else(|| self.refuse(format!("argument {i} is not an object")))?;
+        let fields = fields.ok_or_else(|| {
+            let message = format!("argument {i} is not an object");
+            Failure::naming(self.id, "fields", "pixCode.R34", message)
+        })?;
         Ok(Fields {
             function: self.id,
             fields,
@@ -181,7 +205,7 @@ impl<'a> Request<'a> {
 
     /// A boolean option, `default` when absent.
     pub fn flag_or(&self, name: &str, default: bool) -> Result<bool, Failure> {
-        self.options.get(name).map_or(Ok(default), |value| {
+        self.given(name).map_or(Ok(default), |value| {
             let flag = value.as_bool();
             flag.ok_or_else(|| self.refuse_option(name, "C-OPT-2", "is not a boolean"))
         })
@@ -189,7 +213,7 @@ impl<'a> Request<'a> {
 
     /// An enum option as its spec string, `default` when absent. The generated code matches it.
     pub fn choice(&self, name: &str, default: &'a str) -> Result<&'a str, Failure> {
-        self.options.get(name).map_or(Ok(default), |value| {
+        self.given(name).map_or(Ok(default), |value| {
             let choice = value.as_str();
             choice.ok_or_else(|| self.refuse_option(name, "C-OPT-2", "is not a string"))
         })
@@ -197,7 +221,7 @@ impl<'a> Request<'a> {
 
     /// A string option, `None` when absent.
     pub fn option_text(&self, name: &str) -> Result<Option<String>, Failure> {
-        self.options.get(name).map_or(Ok(None), |value| {
+        self.given(name).map_or(Ok(None), |value| {
             let text = value.as_str().map(|s| Some(s.to_owned()));
             text.ok_or_else(|| self.refuse_option(name, "C-OPT-2", "is not a string"))
         })
@@ -205,11 +229,24 @@ impl<'a> Request<'a> {
 
     /// A time in whole seconds, `None` when absent.
     pub fn seconds(&self, name: &str) -> Result<Option<Duration>, Failure> {
-        self.options.get(name).map_or(Ok(None), |value| {
+        self.given(name).map_or(Ok(None), |value| {
             let seconds = value.as_u64().map(|s| Some(Duration::from_secs(s)));
             seconds.ok_or_else(|| self.refuse_option(name, "C-OPT-2", "is not a number of seconds"))
         })
     }
+}
+
+/// The integer a JSON number stands for: an integer, or a whole float, saturated to the `i64` range.
+fn whole(value: &Value) -> Option<i64> {
+    if let Some(int) = value.as_i64() {
+        return Some(int);
+    }
+    let float = value.as_f64()?;
+    if float.fract().abs().total_cmp(&0.0).is_ne() {
+        return None;
+    }
+    let saturated = if float < 0.0 { i64::MIN } else { i64::MAX };
+    Some(format!("{float:.0}").parse().unwrap_or(saturated))
 }
 
 /// The fields of a record argument.
@@ -263,4 +300,20 @@ pub fn value_of(kind: Kind, text: &str) -> Value {
 #[must_use]
 pub fn array(items: impl Iterator<Item = Value>) -> Value {
     items.collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::whole;
+    use serde_json::json;
+
+    #[test]
+    fn a_whole_float_is_its_integer_saturated_at_the_ends() {
+        assert_eq!(whole(&json!(2.0)), Some(2));
+        assert_eq!(whole(&json!(-2.0)), Some(-2));
+        assert_eq!(whole(&json!(1e20)), Some(i64::MAX));
+        assert_eq!(whole(&json!(-1e20)), Some(i64::MIN));
+        assert_eq!(whole(&json!(2.5)), None);
+        assert_eq!(whole(&json!("2")), None);
+    }
 }

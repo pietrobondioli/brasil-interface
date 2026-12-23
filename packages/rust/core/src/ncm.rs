@@ -13,9 +13,15 @@ use std::collections::HashSet;
 use std::sync::OnceLock;
 
 use crate::generated_ncm_ncm::NCM_NCM;
-use crate::norm::{self, bounded, mask};
+use crate::norm::{self, Shape, bounded, mask};
 
-const SEPARATORS: [char; 2] = ['.', ' '];
+const SHAPE: Shape = Shape {
+    separators: &['.', ' '],
+    alnum: false,
+    lengths: &[8],
+    rule: "ncm.R1",
+    steps: None,
+};
 const MASK: &str = "dddd.dd.dd";
 /// The printed places of the dots of NNNN.NN.NN, in characters (DEC-244).
 const PRINTED_DOTS: [usize; 2] = [4, 7];
@@ -40,7 +46,7 @@ fn dot_out_of_place(value: &str) -> bool {
 
 /// Trim, drop the dots and spaces, then check that eight ASCII digits remain (`ncm.R1`).
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    norm::canonical(function, value, &SEPARATORS, false, &[8], "ncm.R1")
+    norm::canonical(function, value, &SHAPE)
 }
 
 /// Whether `value` is one of the 10,516 items of the table, after the shape and dot checks (`ncm.R2`).

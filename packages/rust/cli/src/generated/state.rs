@@ -201,7 +201,7 @@ fn call_state_get_code_by_name(request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_state_get_timezone(request: &Request) -> Result<Value, Failure> {
-    let uf = request.text(0)?;
+    let uf = request.uf(0, "state.R5")?;
     let result = state::get_timezone(uf)?;
     Ok(Value::from(result))
 }
@@ -223,7 +223,7 @@ fn call_state_get_regions() -> Value {
 }
 
 fn call_state_get_capital(request: &Request) -> Result<Value, Failure> {
-    let uf = request.text(0)?;
+    let uf = request.uf(0, "state.R5")?;
     let result = state::get_capital(uf)?;
     Ok(Value::from(result))
 }

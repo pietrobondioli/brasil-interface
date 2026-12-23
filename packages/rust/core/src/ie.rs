@@ -12,12 +12,17 @@
 
 use crate::check::{digits, text, weighted};
 use crate::error::{invalid_input, unsupported};
-use crate::norm::{all_digits, canonical, mask};
+use crate::norm::{Shape, all_digits, canonical, mask};
 use crate::uf;
 use crate::{Error, ErrorKind, random};
 
-const SEPARATORS: [char; 4] = ['.', '-', '/', ' '];
-const LENGTHS: [usize; 2] = [12, 13];
+const SHAPE: Shape = Shape {
+    separators: &['.', '-', '/', ' '],
+    alnum: true,
+    lengths: &[12, 13],
+    rule: "ie.R2",
+    steps: None,
+};
 const COMMERCIAL_MASK: &str = "ddd.ddd.ddd.ddd";
 const W1: [u32; 8] = [1, 3, 4, 5, 6, 7, 8, 10];
 const W2: [u32; 11] = [3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2];
@@ -53,7 +58,7 @@ fn require_sp(function: &'static str, uf: &str) -> Result<(), Error> {
 /// The canonical SP registration: 12 digits, or `P` and 12 digits (`ie.R2`).
 fn normalise(function: &'static str, value: &str, uf: &str) -> Result<String, Error> {
     require_sp(function, uf)?;
-    let s = canonical(function, value, &SEPARATORS, true, &LENGTHS, "ie.R2")?;
+    let s = canonical(function, value, &SHAPE)?;
     let number = s.strip_prefix('P').unwrap_or(&s);
     if number.len() == 12 && all_digits(number) {
         Ok(s)

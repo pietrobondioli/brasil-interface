@@ -132,3 +132,18 @@ fn an_unknown_function_is_refused() -> TestResult {
     }
     Ok(())
 }
+
+#[test]
+fn a_whole_float_argument_is_an_integer_saturated_at_the_ends() {
+    let args = [json!(2.0), json!(-1e20), json!(1e20), json!(2.5)];
+    let options = Map::new();
+    let request = Request {
+        id: "x",
+        args: &args,
+        options: &options,
+    };
+    assert_eq!(request.int(0).ok(), Some(2));
+    assert_eq!(request.int(1).ok(), Some(i64::MIN));
+    assert_eq!(request.int(2).ok(), Some(i64::MAX));
+    assert!(request.int(3).is_err());
+}

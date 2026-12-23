@@ -9,7 +9,7 @@
 //! ```
 
 use crate::check::{digits, mod10, text, weighted};
-use crate::error::{bad_check_digit, invalid_argument, invalid_input, unsupported};
+use crate::error::{bad_check_digit, invalid_input, unsupported};
 use crate::norm::{all_digits, bounded, mask};
 use crate::{Error, random, uf};
 
@@ -50,8 +50,7 @@ pub struct GenerateOptions {
 
 /// The rule of a UF, after the UF is trimmed, folded and checked against the 27 codes (`rg.R1`).
 fn uf_rule(function: &'static str, uf: &str) -> Result<Option<Rule>, Error> {
-    let code = uf::canonical(function, uf)
-        .map_err(|e| invalid_argument(function, "uf", "rg.R1", e.message))?;
+    let code = uf::canonical(function, uf)?;
     Ok(match code {
         "SP" => Some(Rule::Sp),
         "RJ" => Some(Rule::Rj),
@@ -388,7 +387,7 @@ mod tests {
             .unwrap_err(),
         ] {
             assert_eq!(error.kind.as_str(), "invalid_argument");
-            assert_eq!((error.field, error.rule), (Some("uf"), "rg.R1"));
+            assert_eq!((error.field, error.rule), (Some("uf"), "C-NORM-9"));
         }
         assert_eq!(is_valid("", "SP"), Ok(false));
     }

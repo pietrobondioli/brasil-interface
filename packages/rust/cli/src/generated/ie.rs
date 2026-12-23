@@ -131,34 +131,34 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_ie_is_valid(request: &Request) -> Result<Value, Failure> {
-    let value = request.text(0)?;
-    let uf = request.text(1)?;
     let mode = match request.choice("mode", "permissive")? {
         "permissive" => ie::Mode::Permissive,
         "strict" => ie::Mode::Strict,
         other => return Err(request.bad_choice("mode", other)),
     };
+    let uf = request.uf(1, "C-NORM-9")?;
+    let value = request.text(0)?;
     let options = ie::IsValidOptions { mode };
     let result = ie::is_valid_with(value, uf, options)?;
     Ok(Value::from(result))
 }
 
 fn call_ie_format(request: &Request) -> Result<Value, Failure> {
+    let uf = request.uf(1, "C-NORM-9")?;
     let value = request.text(0)?;
-    let uf = request.text(1)?;
     let result = ie::format(value, uf)?;
     Ok(Value::from(result))
 }
 
 fn call_ie_parse(request: &Request) -> Result<Value, Failure> {
+    let uf = request.uf(1, "C-NORM-9")?;
     let value = request.text(0)?;
-    let uf = request.text(1)?;
     let result = ie::parse(value, uf)?;
     Ok(Value::from(result))
 }
 
 fn call_ie_generate(request: &Request) -> Result<Value, Failure> {
-    let uf = request.option_text("uf")?;
+    let uf = request.option_uf("uf", "C-NORM-9")?;
     let formatted = request.flag("formatted")?;
     let options = ie::GenerateOptions { uf, formatted };
     let result = ie::generate_with(options)?;

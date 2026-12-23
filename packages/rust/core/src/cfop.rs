@@ -8,11 +8,20 @@
 //! ```
 
 use crate::Error;
-use crate::error::invalid_input;
 use crate::generated_cfop_cfop::CFOP_CFOP;
-use crate::norm::{self, bounded, mask};
+use crate::norm::{self, Shape, Steps, mask};
 
-const SEPARATORS: [char; 2] = ['.', ' '];
+const SHAPE: Shape = Shape {
+    separators: &['.', ' '],
+    alnum: false,
+    lengths: &[4],
+    rule: "cfop.R1",
+    steps: Some(Steps {
+        symbol: "cfop.R2",
+        alphabet: "cfop.R1",
+        length: "cfop.R1",
+    }),
+};
 const MASK: &str = "d.ddd";
 
 /// Result of [`get`] (`cfop.R4`, `cfop.R5`).
@@ -31,15 +40,7 @@ pub struct CfopInfo {
 /// Trim, drop the dots and spaces, then check the characters: a symbol gives `cfop.R2`, a letter or
 /// another digit gives `cfop.R1`. Then the length (`cfop.R1`). Each error names the rule that failed.
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    let trimmed = bounded(value).ok_or_else(|| invalid_input(function, "cfop.R1"))?;
-    let bare: String = trimmed
-        .chars()
-        .filter(|c| !SEPARATORS.contains(c))
-        .collect();
-    if bare.chars().any(|c| !c.is_alphanumeric()) {
-        return Err(invalid_input(function, "cfop.R2"));
-    }
-    norm::canonical(function, &bare, &[], false, &[4], "cfop.R1")
+    norm::canonical(function, value, &SHAPE)
 }
 
 /// Whether `value` is one of the 619 codes of the table, after the shape checks (`cfop.R3`).
@@ -141,7 +142,7 @@ mod tests {
             ("5/102", "cfop.R2"),
             ("5\u{a0}1\u{a0}02", "cfop.R2"),
             ("5a02", "cfop.R1"),
-            ("５102", "cfop.R1"),
+            ("５102", "cfop.R2"),
             ("510", "cfop.R1"),
             ("51022", "cfop.R1"),
             ("", "cfop.R1"),

@@ -9,10 +9,15 @@
 use crate::Error;
 use crate::check::digits;
 use crate::error::bad_check_digit;
-use crate::norm::canonical;
+use crate::norm::{Shape, canonical};
 
-const SEPARATORS: [char; 1] = [' '];
-const LENGTHS: [usize; 4] = [8, 12, 13, 14];
+const SHAPE: Shape = Shape {
+    separators: &[' '],
+    alnum: false,
+    lengths: &[8, 12, 13, 14],
+    rule: "gtin.R1",
+    steps: None,
+};
 
 /// The parts of a GTIN, as [`get_info`] returns them.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -45,15 +50,7 @@ fn check_ok(d: &[u32]) -> bool {
 /// Never fails: any bad value gives `false`.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    canonical(
-        "gtin.isValid",
-        value,
-        &SEPARATORS,
-        false,
-        &LENGTHS,
-        "gtin.R1",
-    )
-    .is_ok_and(|s| check_ok(&digits(&s)))
+    canonical("gtin.isValid", value, &SHAPE).is_ok_and(|s| check_ok(&digits(&s)))
 }
 
 /// The type, canonical value and check digit of a valid GTIN.
@@ -64,14 +61,7 @@ pub fn is_valid(value: &str) -> bool {
 /// [`ErrorKind::InvalidCheckDigit`](crate::ErrorKind::InvalidCheckDigit) for a wrong check digit
 /// (`gtin.R3`).
 pub fn get_info(value: &str) -> Result<GtinInfo, Error> {
-    let s = canonical(
-        "gtin.getInfo",
-        value,
-        &SEPARATORS,
-        false,
-        &LENGTHS,
-        "gtin.R1",
-    )?;
+    let s = canonical("gtin.getInfo", value, &SHAPE)?;
     if !check_ok(&digits(&s)) {
         return Err(bad_check_digit("gtin.getInfo", "gtin.R3"));
     }

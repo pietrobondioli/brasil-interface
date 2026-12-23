@@ -54,7 +54,6 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_number_convert_to_words(request: &Request) -> Result<Value, Failure> {
-    let value = request.text(0)?;
     let gender = match request.choice("gender", "masculine")? {
         "masculine" => number::Gender::Masculine,
         "feminine" => number::Gender::Feminine,
@@ -65,6 +64,7 @@ fn call_number_convert_to_words(request: &Request) -> Result<Value, Failure> {
         "catorze" => number::Fourteen::Catorze,
         other => return Err(request.bad_choice("fourteen", other)),
     };
+    let value = request.text(0)?;
     let options = number::ConvertToWordsOptions { gender, fourteen };
     let result = number::convert_to_words_with(value, options)?;
     Ok(Value::from(result))

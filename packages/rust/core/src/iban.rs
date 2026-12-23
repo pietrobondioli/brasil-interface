@@ -29,26 +29,50 @@ pub struct IbanInfo {
     pub holder: String,
 }
 
-/// Trim, drop the spaces, fold a-z, then check the shape (`iban.R1`).
-fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    let s: String = bounded(value)
-        .ok_or_else(|| invalid_input(function, "iban.R1"))?
+/// Trim, drop the spaces, fold ASCII letters to upper case. Empty when the value is over the cap.
+fn folded(value: &str) -> Vec<char> {
+    bounded(value)
+        .unwrap_or_default()
         .chars()
         .filter(|c| *c != ' ')
         .map(|c| c.to_ascii_uppercase())
-        .collect();
-    // `BR`, then 25 digits (R1), then 2 characters that are digits or capitals (`[0-9A-Z]{2}`).
-    let shape_ok = s.len() == LENGTH
-        && s.starts_with("BR")
-        && s.chars()
-            .skip(2)
-            .enumerate()
-            .all(|(i, c)| c.is_ascii_digit() || (i >= 25 && c.is_ascii_uppercase()));
-    if shape_ok {
-        Ok(s)
-    } else {
-        Err(invalid_input(function, "iban.R1"))
+        .collect()
+}
+
+/// The first rule the folded value breaks, in the spec's order: the length (`iban.R1`), `BR`
+/// (`iban.R2`), then each part (`iban.R3` to `iban.R9`). A character in a digit part is read as
+/// the part it is in, not as a symbol.
+fn wrong_part(s: &[char]) -> Option<&'static str> {
+    if s.len() != LENGTH {
+        return Some("iban.R1");
     }
+    let all = |from: usize, to: usize, ok: fn(&char) -> bool| {
+        s.get(from..to).is_some_and(|p| p.iter().all(ok))
+    };
+    if s.get(0..2) != Some(&['B', 'R'][..]) {
+        return Some("iban.R2");
+    }
+    let digit = |c: &char| c.is_ascii_digit();
+    let alnum = |c: &char| c.is_ascii_digit() || c.is_ascii_uppercase();
+    [
+        (all(2, 4, digit), "iban.R3"),
+        (all(4, 12, digit), "iban.R5"),
+        (all(12, 17, digit), "iban.R6"),
+        (all(17, 27, digit), "iban.R7"),
+        (all(27, 28, alnum), "iban.R8"),
+        (all(28, 29, alnum), "iban.R9"),
+    ]
+    .into_iter()
+    .find_map(|(ok, rule)| (!ok).then_some(rule))
+}
+
+/// Trim, drop the spaces, fold ASCII letters to upper case, then check the shape (`iban.R1`-`R9`).
+fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
+    let s = folded(value);
+    wrong_part(&s).map_or_else(
+        || Ok(s.into_iter().collect()),
+        |rule| Err(invalid_input(function, rule)),
+    )
 }
 
 /// The check pair (positions 3 and 4) as a number. The canonical form has digits there.

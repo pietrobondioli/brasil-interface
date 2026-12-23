@@ -8,16 +8,22 @@
 //! ```
 
 use crate::check::{digits, text, weighted};
+use crate::norm::Shape;
 use crate::norm::canonical as normalise;
 use crate::{Error, random};
 
-const SEPARATORS: [char; 1] = [' '];
-const LENGTHS: [usize; 2] = [9, 11];
+const SHAPE: Shape = Shape {
+    separators: &[' '],
+    alnum: false,
+    lengths: &[9, 11],
+    rule: "renavam.R1",
+    steps: None,
+};
 const WEIGHTS: [u32; 10] = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
 
 /// Normalise, then pad a 9-digit value to 11 (`renavam.R3`).
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    let s = normalise(function, value, &SEPARATORS, false, &LENGTHS, "renavam.R1")?;
+    let s = normalise(function, value, &SHAPE)?;
     Ok(if s.len() == 9 { format!("00{s}") } else { s })
 }
 

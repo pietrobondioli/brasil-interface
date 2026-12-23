@@ -15,10 +15,20 @@ use crate::check::{digits, text, weighted};
 use crate::error::{bad_check_digit, invalid_input};
 use crate::generated_data::VOTER_ID_UF_CODES;
 use crate::norm::canonical as normalise;
+use crate::norm::{Shape, Steps};
 use crate::{Error, random};
 
-const SEPARATORS: [char; 1] = [' '];
-const LENGTHS: [usize; 1] = [12];
+const SHAPE: Shape = Shape {
+    separators: &[' '],
+    alnum: false,
+    lengths: &[12],
+    rule: "voterId.R1",
+    steps: Some(Steps {
+        symbol: "voterId.R2",
+        alphabet: "voterId.R2",
+        length: "voterId.R1",
+    }),
+};
 
 /// How strictly the check digits are read (`voterId.R7`, C-MODE-1).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -45,7 +55,7 @@ pub struct VoterIdInfo {
 }
 
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    normalise(function, value, &SEPARATORS, false, &LENGTHS, "voterId.R1")
+    normalise(function, value, &SHAPE)
 }
 
 /// The digit a remainder gives in strict mode (`voterId.R7`).
@@ -63,19 +73,27 @@ fn digit_ok(written: u32, remainder: u32, sp_or_mg: bool, mode: Mode) -> bool {
         || (mode == Mode::Permissive && remainder == 0 && sp_or_mg && written == 0)
 }
 
-/// Holds for 12 digits. `canonical` guarantees the length, so every read below finds its position.
-fn holds(d: &[u32], mode: Mode) -> bool {
+/// The rule of the first wrong check digit in `mode`: DV1 (`voterId.R5`), then DV2 (`voterId.R6`).
+/// `d` has 12 digits.
+fn wrong_digit_rule(d: &[u32], mode: Mode) -> Option<&'static str> {
     let at = |i: usize| d.get(i).copied().unwrap_or_default();
-    // UF code from positions 9-10.
-    let uf = at(8) * 10 + at(9);
-    if !(1..=28).contains(&uf) {
-        return false;
-    }
-    let sp_or_mg = uf == 1 || uf == 2;
+    let sp_or_mg = matches!(at(8) * 10 + at(9), 1 | 2);
     let r1 = weighted(d, &[2, 3, 4, 5, 6, 7, 8, 9]) % 11;
     // DV2 reads DV1 as written (`voterId.R6`), in both modes.
     let r2 = weighted(d.get(8..).unwrap_or(&[]), &[7, 8, 9]) % 11;
-    digit_ok(at(10), r1, sp_or_mg, mode) && digit_ok(at(11), r2, sp_or_mg, mode)
+    if !digit_ok(at(10), r1, sp_or_mg, mode) {
+        Some("voterId.R5")
+    } else if !digit_ok(at(11), r2, sp_or_mg, mode) {
+        Some("voterId.R6")
+    } else {
+        None
+    }
+}
+
+/// Holds for 12 digits. `canonical` guarantees the length, so every read below finds its position.
+fn holds(d: &[u32], mode: Mode) -> bool {
+    let uf = d.get(8).copied().unwrap_or_default() * 10 + d.get(9).copied().unwrap_or_default();
+    (1..=28).contains(&uf) && wrong_digit_rule(d, mode).is_none()
 }
 
 /// Whether `value` is a voter ID with valid check digits (`voterId.R1`-`voterId.R9`).
@@ -116,8 +134,8 @@ pub fn get_info(value: &str) -> Result<VoterIdInfo, Error> {
     else {
         return Err(invalid_input("voterId.getInfo", "voterId.R4"));
     };
-    if !holds(&digits(&s), Mode::Permissive) {
-        return Err(bad_check_digit("voterId.getInfo", "voterId.R8"));
+    if let Some(rule) = wrong_digit_rule(&digits(&s), Mode::Permissive) {
+        return Err(bad_check_digit("voterId.getInfo", rule));
     }
     Ok(VoterIdInfo { uf })
 }
@@ -195,7 +213,7 @@ mod tests {
         assert_eq!(get_info("102345672887").unwrap().uf, "Exterior");
         assert_eq!(
             get_info("102345670389"),
-            Err(bad_check_digit("voterId.getInfo", "voterId.R8"))
+            Err(bad_check_digit("voterId.getInfo", "voterId.R6"))
         );
         assert_eq!(
             get_info("100000290000"),

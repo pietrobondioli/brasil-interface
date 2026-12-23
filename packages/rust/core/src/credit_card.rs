@@ -8,10 +8,15 @@
 //! ```
 
 use crate::check::{digits, mod10};
-use crate::norm::canonical;
+use crate::norm::{Shape, canonical};
 
-const SEPARATORS: [char; 1] = [' '];
-const LENGTHS: [usize; 8] = [12, 13, 14, 15, 16, 17, 18, 19];
+const SHAPE: Shape = Shape {
+    separators: &[' '],
+    alnum: false,
+    lengths: &[12, 13, 14, 15, 16, 17, 18, 19],
+    rule: "creditCard.R1",
+    steps: None,
+};
 
 /// Whether `value` is a card number of 12 to 19 digits that passes the Luhn check
 /// (`creditCard.R1`-`creditCard.R4`).
@@ -19,15 +24,7 @@ const LENGTHS: [usize; 8] = [12, 13, 14, 15, 16, 17, 18, 19];
 /// Never fails: any bad value gives `false`.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    canonical(
-        "creditCard.isValid",
-        value,
-        &SEPARATORS,
-        false,
-        &LENGTHS,
-        "creditCard.R1",
-    )
-    .is_ok_and(|s| luhn_ok(&digits(&s)))
+    canonical("creditCard.isValid", value, &SHAPE).is_ok_and(|s| luhn_ok(&digits(&s)))
 }
 
 /// The Luhn check (`creditCard.R3`, `creditCard.R4`). Luhn doubles every second digit from the

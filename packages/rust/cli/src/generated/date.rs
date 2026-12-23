@@ -95,16 +95,16 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_date_is_holiday(request: &Request) -> Result<Value, Failure> {
+    let uf = request.option_uf("uf", "C-NORM-9")?;
     let date = request.text(0)?;
-    let uf = request.option_text("uf")?;
     let options = date::IsHolidayOptions { uf };
     let result = date::is_holiday_with(date, options)?;
     Ok(Value::from(result))
 }
 
 fn call_date_get_holidays(request: &Request) -> Result<Value, Failure> {
+    let uf = request.option_uf("uf", "C-NORM-9")?;
     let year = request.int(0)?;
-    let uf = request.option_text("uf")?;
     let options = date::GetHolidaysOptions { uf };
     let result = date::get_holidays_with(year, options)?;
     Ok(array(result.iter().map(date_holiday)))

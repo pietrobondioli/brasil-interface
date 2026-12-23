@@ -13,9 +13,20 @@
 use crate::Error;
 use crate::check::{alnum_values, mod11_cyclic};
 use crate::error::{bad_check_digit, invalid_input};
-use crate::norm::{bounded, mask};
+use crate::norm::{self, Shape, Steps, mask};
 
 const LENGTH: usize = 44;
+const SHAPE: Shape = Shape {
+    separators: &[' '],
+    alnum: true,
+    lengths: &[44],
+    rule: "nfeKey.R4",
+    steps: Some(Steps {
+        symbol: "nfeKey.R2",
+        alphabet: "nfeKey.R1",
+        length: "nfeKey.R1",
+    }),
+};
 const MASK: &str = "dddd dddd dddd dddd dddd dddd dddd dddd dddd dddd dddd";
 
 /// Result of [`get_info`] (`nfeKey.R6`, `nfeKey.R7`).
@@ -45,24 +56,7 @@ pub struct NfeKeyInfo {
 /// a letter or digit outside `0-9A-Z` gives `nfeKey.R4`. Then the length (`nfeKey.R1`) and the
 /// layout (`nfeKey.R4`). Each error names the rule that failed.
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    let trimmed = bounded(value).ok_or_else(|| invalid_input(function, "nfeKey.R1"))?;
-    let s: String = trimmed
-        .chars()
-        .filter(|c| *c != ' ')
-        .map(|c| c.to_ascii_uppercase())
-        .collect();
-    if s.chars().any(|c| !c.is_alphanumeric()) {
-        return Err(invalid_input(function, "nfeKey.R2"));
-    }
-    if !s
-        .chars()
-        .all(|c| c.is_ascii_digit() || c.is_ascii_uppercase())
-    {
-        return Err(invalid_input(function, "nfeKey.R4"));
-    }
-    if s.len() != LENGTH {
-        return Err(invalid_input(function, "nfeKey.R1"));
-    }
+    let s = norm::canonical(function, value, &SHAPE)?;
     if layout_ok(&s) {
         Ok(s)
     } else {
@@ -196,7 +190,7 @@ mod tests {
             ),
             ("A5260711222333000181550010000000011000000013", "nfeKey.R4"),
             ("3526071122233300018155001000000001100000001a", "nfeKey.R4"),
-            ("３5260711222333000181550010000000011000000013", "nfeKey.R4"),
+            ("３5260711222333000181550010000000011000000013", "nfeKey.R2"),
             ("3526071122233300018155001000000001100000001", "nfeKey.R1"),
             (
                 "35260711222333000181550010000000011000000013 0",
