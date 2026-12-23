@@ -37,7 +37,7 @@ mutation: ## PIT over src/main of core and apis with the JUnit 5 tests; writes m
 
 pack: ## Package core as Maven does; fail if a jar holds the CBO table without its notice (scripts/pack_check.py)
 	$(MVN) package -DskipTests
-	for jar in target/*.jar; do jar tf "$$jar" | python3 -I $(ROOT)/scripts/pack_check.py - || exit 1; done
+	for jar in target/*.jar; do python3 -I $(ROOT)/scripts/pack_check.py "$$jar" || exit 1; done
 
 ci: fmt lint test conformance pack ## Everything CI runs for this unit
 

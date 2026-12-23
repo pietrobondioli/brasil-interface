@@ -115,7 +115,7 @@ def test_a_package_without_the_cbo_table_needs_no_notice(tmp_path: Path) -> None
 def test_the_listing_names_a_cbo_table_file(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    monkeypatch.setattr("sys.stdin", io.StringIO("lib/src/generated/cbo_data.dart\n"))
+    monkeypatch.setattr("sys.stdin", io.StringIO("├── lib/src/generated/cbo_data.dart\n"))
     assert main(["-"]) == 1
     assert "no cbo.NOTICE.md" in capsys.readouterr().err
 
