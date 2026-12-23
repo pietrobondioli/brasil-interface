@@ -3,23 +3,20 @@
 package serviceitem
 
 import (
-	"regexp"
 	"slices"
 
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
-// shape is the normalisation of R1: the space is removed and any length is kept. subitemPattern checks the form.
+// shape is the normalisation of R1: the space is removed and any length is kept. The table lookup then needs an exact
+// code of the table, so no pattern check is needed.
 const rule = "serviceItem.R1"
 
 var shape = &norm.Shape{
 	Rule: rule, OtherRule: rule, LetterRule: rule,
 	Separators: " ", Alphabet: check.Decimal + ".", AnyLength: true,
 }
-
-// subitemPattern is the form of R1 once the space is gone: item 1 to 40 with no leading zero, a dot, two digits.
-var subitemPattern = regexp.MustCompile(`^(?:[1-9]|[123][0-9]|40)\.[0-9]{2}$`)
 
 // Info is the record of a subitem (serviceItem.R3): the code in the N.NN form and the wording in force.
 type Info struct {
@@ -37,7 +34,7 @@ func IsValid(v string) bool {
 // found, so Get never fails.
 func Get(v string) (Info, bool) {
 	c, ok := norm.Canonical(v, shape)
-	if !ok || !subitemPattern.MatchString(c) {
+	if !ok {
 		return Info{}, false
 	}
 	i := slices.IndexFunc(subitems, func(r subitemsRow) bool { return r.code == c })
