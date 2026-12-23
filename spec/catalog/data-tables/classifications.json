@@ -1,15 +1,13 @@
 {
   "id": "data.classifications",
-  "table": "CNAE 2.3 subclasses (IBGE), legal nature (CONCLA TNJ 2021)",
+  "table": "CNAE 2.3 subclasses (IBGE)",
   "sources": [
     "ibge-cnae-v23-livro",
-    "ibge-cnae-api",
-    "concla-natureza-juridica"
+    "ibge-cnae-api"
   ],
-  "licence": "CONCLA TNJ 2021 and IBGE CNAE API: no licence stated in the archived copies. IBGE CNAE 2.3 book: no licence stated",
+  "licence": "IBGE CNAE API and CNAE 2.3 book: no licence stated in the archived copies",
   "usedBy": [
-    "cnae.*",
-    "legalNature.*"
+    "cnae.*"
   ],
   "partialHolds": [],
   "status": "ship",
