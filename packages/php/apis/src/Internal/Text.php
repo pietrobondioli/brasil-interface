@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace BrasilInterface\Apis\Internal;
 
+use BrasilInterface\Apis\ApiErrorKind;
 use BrasilInterface\Apis\BrasilInterfaceApiException;
 
 /** The UF and IBGE code arguments (C-NORM-2, C-NORM-9, ibge.R2). This package does not import the core. */
@@ -46,9 +47,15 @@ final class Text
         return $uf;
     }
 
-    /** A code of seven ASCII digits, or invalid_argument (ibge.R2). */
+    /** A code of seven ASCII digits, or invalid_argument (ibge.R2). Text that is too long or not UTF-8 is invalid_input first (DEC-342, DEC-345). */
     public static function codeOf(string $fn, mixed $value): string
     {
+        if (!self::withinCap($value)) {
+            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: code is over 256 code points", rule: 'C-NORM-8', field: 'code');
+        }
+        if (!self::wellFormed($value)) {
+            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: code is not valid text", rule: 'C-NORM-1', field: 'code');
+        }
         $code = self::trimmed($value);
         if (\preg_match('/\A[0-9]{7}\z/', $code) !== 1) {
             throw BrasilInterfaceApiException::badArgument($fn, 'code', 'ibge.R2', 'code is not 7 digits');

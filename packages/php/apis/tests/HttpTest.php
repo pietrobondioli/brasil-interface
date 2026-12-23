@@ -152,7 +152,14 @@ final class HttpTest extends TestCase
         yield 'rfc 850 form, past' => ['Sunday, 06-Nov-94 08:49:37 GMT', 0];
         yield 'asctime form, past' => ['Sun Nov  6 08:49:37 1994', 0];
         yield 'asctime form with a zero-padded day' => ['Sun Nov 06 08:49:37 1994', 0];
-        yield 'a leap second' => ['Sun, 06 Nov 1994 08:49:60 GMT', 0];
+        yield 'a leap second is refused' => ['Sun, 06 Nov 1994 08:49:60 GMT', null];
+        yield 'a 29 February in a common year' => ['Sun, 29 Feb 2027 08:49:37 GMT', null];
+        yield 'hour 25' => ['Sun, 06 Nov 1994 25:00:00 GMT', null];
+        yield 'minute 60' => ['Sun, 06 Nov 1994 08:60:00 GMT', null];
+        yield 'the cap, 2147483647' => ['2147483647', 2147483647];
+        yield 'one above the cap' => ['2147483648', null];
+        yield 'more digits than a long' => ['99999999999999999999', null];
+        yield 'a date beyond the cap' => ['Fri, 31 Dec 9999 23:59:59 GMT', null];
         yield 'spaces and tabs around the value' => ["\t Sun, 06 Nov 1994 08:49:37 GMT \t", 0];
         yield 'lower-case month' => ['Sun, 06 nov 1994 08:49:37 GMT', null];
         yield 'no GMT' => ['Sun, 06 Nov 1994 08:49:37', null];
@@ -262,6 +269,186 @@ final class HttpTest extends TestCase
         self::assertArrayHasKey('crash', Respond::line('{"fn":"nope.nope"}'));
         self::assertArrayHasKey('crash', Respond::line('{"fn":5}'));
     }
+
+    /** The body limit and the UTF-8 rule of a 2xx or 404 reply, through curl and a loopback server (DEC-340, DEC-341). */
+    public function testABodyOverTheLimitOn2xxIsUpstreamWithoutRetry(): void
+    {
+        $client = Http::client('x.y', 'https://d', self::$base, 10, null);
+        $this->expectRejectionOf(ApiErrorKind::Upstream, fn() => Http::getJson($client, '/big200'));
+        self::assertSame(1, self::hits('/big200'));
+    }
+
+    public function testABodyOfExactlyTheLimitIsRead(): void
+    {
+        $client = Http::client('x.y', 'https://d', self::$base, 10, null);
+        self::assertSame(10485760, strlen(Http::get($client, '/exact200')->body));
+    }
+
+    public function testA404BodyIsReadWithTheSameLimit(): void
+    {
+        $client = Http::client('x.y', 'https://d', self::$base, 10, null);
+        $this->expectRejectionOf(ApiErrorKind::Upstream, fn() => Http::getJson($client, '/big404'));
+        $this->expectRejectionOf(ApiErrorKind::Upstream, fn() => Http::getJson($client, '/bad404'));
+        self::assertSame(1, self::hits('/big404'));
+    }
+
+    public function testA2xxBodyThatIsNotUtf8IsUpstreamWithoutRetry(): void
+    {
+        $client = Http::client('x.y', 'https://d', self::$base, 10, null);
+        $this->expectRejectionOf(ApiErrorKind::Upstream, fn() => Http::getJson($client, '/bad200'));
+        self::assertSame(1, self::hits('/bad200'));
+    }
+
+    public function testAnotherStatusDoesNotReadItsBody(): void
+    {
+        $client = Http::client('x.y', 'https://d', self::$base, 10, null);
+        $this->expectRejectionOf(ApiErrorKind::Upstream, fn() => Http::getJson($client, '/big500'));
+        self::assertSame(1, self::hits('/big500'));
+    }
+
+    /** An identifier that is not valid UTF-8 is invalid_input before any request, and the cap runs first (DEC-342, DEC-345). */
+    public function testAnIdentifierThatIsNotUtf8IsInvalidInputBeforeAnyRequest(): void
+    {
+        $this->expectRejectionOf(ApiErrorKind::InvalidInput, fn() => Ibge::getMunicipality("\xED\xA0\x80"));
+        $this->expectRejectionOf(ApiErrorKind::InvalidInput, fn() => Ibge::getCnae("\xff"));
+        $this->expectRejectionOf(ApiErrorKind::InvalidInput, fn() => Ibge::getCnae(str_repeat("\xff", 256)));
+        try {
+            Ibge::getCnae(str_repeat("\xff", 257));
+            self::fail('expected invalid_input');
+        } catch (BrasilInterfaceApiException $e) {
+            self::assertSame(ApiErrorKind::InvalidInput, $e->kind);
+            self::assertSame('C-NORM-8', $e->rule);
+        }
+    }
+
+    /** A base URL with the characters an HTTP library refuses is accepted and sent percent-encoded (DEC-348). */
+    public function testRefusedUrlCharsAreSentPercentEncoded(): void
+    {
+        $client = Http::client('x.y', 'https://d', self::$base . '/a"<>\\^`{|}[]b', 10, null);
+        Http::get($client, '/x');
+        self::assertSame('/a%22%3C%3E%5C%5E%60%7B%7C%7D%5B%5Db/x', self::lastTarget());
+    }
+
+    /** The scheme and the host are ASCII; no Unicode case folding (DEC-349). */
+    public function testTheSchemeIsAsciiLettersInAnyCaseAndNotFolded(): void
+    {
+        self::assertSame('Http://api.example', Http::client('x.y', 'https://d', 'Http://api.example', 10, null)->baseUrl);
+        foreach (["htt\u{17F}s://api.example", "https://\u{212A}.example", "https://api.example/\u{17F}"] as $url) {
+            $this->expectRejectionOf(ApiErrorKind::InvalidArgument, fn() => Ibge::listStates(baseUrl: $url));
+        }
+    }
+
+    /** A host may hold an underscore, and an IPv6 literal in brackets is accepted (DEC-350). */
+    public function testAnUnderscoreHostAndAnIpv6LiteralAreAccepted(): void
+    {
+        self::assertSame('http://my_host.example:8080', Http::client('x.y', 'https://d', 'http://my_host.example:8080', 10, null)->baseUrl);
+        self::assertSame('http://[::1]:8080', Http::client('x.y', 'https://d', 'http://[::1]:8080', 10, null)->baseUrl);
+    }
+
+    /** The underscore host reaches the network; the name needs the resolver to map it to loopback, so skipped otherwise. */
+    public function testAnUnderscoreHostIsRequested(): void
+    {
+        if (gethostbyname('my_host.localhost') !== '127.0.0.1') {
+            self::markTestSkipped('my_host.localhost does not resolve to loopback here');
+        }
+        $client = Http::client('x.y', 'https://d', 'http://my_host.localhost:' . self::$port, 10, null);
+        self::assertSame('ok', Http::get($client, '/ok')->body);
+    }
+
+    /** Server for the curl tests: `php -S` on loopback with a router that logs each target (see the router below). */
+    private static string $base = '';
+    private static int $port = 0;
+    private static string $dir = '';
+    /** @var resource|null */
+    private static $server = null;
+
+    public static function setUpBeforeClass(): void
+    {
+        self::$dir = sys_get_temp_dir() . '/bi-http-' . bin2hex(random_bytes(6));
+        mkdir(self::$dir);
+        file_put_contents(self::$dir . '/router.php', self::ROUTER);
+        $probe = stream_socket_server('tcp://127.0.0.1:0');
+        if ($probe === false) {
+            self::fail('no loopback port');
+        }
+        self::$port = (int) parse_url((string) stream_socket_get_name($probe, false), PHP_URL_PORT);
+        fclose($probe);
+        self::$base = 'http://127.0.0.1:' . self::$port;
+        $server = proc_open(
+            [PHP_BINARY, '-S', '127.0.0.1:' . self::$port, self::$dir . '/router.php'],
+            [0 => ['file', '/dev/null', 'r'], 1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']],
+            $pipes,
+            null,
+            ['BI_LOG' => self::$dir . '/requests.log'],
+        );
+        if ($server === false) {
+            self::fail('the loopback server did not start');
+        }
+        self::$server = $server;
+        for ($i = 0; $i < 100; $i++) {
+            $conn = @fsockopen('127.0.0.1', self::$port);
+            if ($conn !== false) {
+                fclose($conn);
+
+                return;
+            }
+            usleep(50000);
+        }
+        self::fail('the loopback server did not start');
+    }
+
+    public static function tearDownAfterClass(): void
+    {
+        if (is_resource(self::$server)) {
+            proc_terminate(self::$server);
+            proc_close(self::$server);
+        }
+        @unlink(self::$dir . '/requests.log');
+        @unlink(self::$dir . '/router.php');
+        @rmdir(self::$dir);
+    }
+
+    protected function setUp(): void
+    {
+        @unlink(self::$dir . '/requests.log');
+    }
+
+    /** How many times the router got this target. */
+    private static function hits(string $target): int
+    {
+        $lines = @file(self::$dir . '/requests.log', FILE_IGNORE_NEW_LINES);
+        $log = $lines === false ? [] : $lines;
+
+        return count(array_filter($log, static fn(string $line): bool => $line === $target));
+    }
+
+    private static function lastTarget(): string
+    {
+        $lines = @file(self::$dir . '/requests.log', FILE_IGNORE_NEW_LINES);
+        $log = $lines === false ? [] : $lines;
+
+        return (string) end($log);
+    }
+
+    private const ROUTER = <<<'PHP'
+        <?php
+        file_put_contents((string) getenv('BI_LOG'), $_SERVER['REQUEST_URI'] . "\n", FILE_APPEND);
+        $path = (string) parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+        $big = str_repeat('a', 10485761);
+        $reply = match ($path) {
+            '/exact200' => [200, str_repeat('a', 10485760)],
+            '/big200' => [200, $big],
+            '/big404' => [404, $big],
+            '/big500' => [500, $big],
+            '/bad200' => [200, "\xff"],
+            '/bad404' => [404, "\xff"],
+            '/ok' => [200, 'ok'],
+            default => [404, '{}'],
+        };
+        http_response_code($reply[0]);
+        echo $reply[1];
+        return true;
+        PHP;
 
     /** The retryAfter of a 429 whose Retry-After header is `$header`. */
     private function rateLimitedWith(string $header): ?int
