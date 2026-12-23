@@ -116,7 +116,8 @@ public final class BrNumber {
   }
 
   /** The whole number in words, in lower case: {@code 1205} is {@code mil duzentos e cinco}. */
-  public static String convertToWords(@Nullable String value, ConvertToWordsOptions options) {
+  public static String convertToWords(
+      @Nullable String value, @Nullable ConvertToWordsOptions options) {
     String fn = "number.convertToWords";
     var trimmed = Normalise.bounded(value);
     if (trimmed.isEmpty()) {
@@ -136,8 +137,9 @@ public final class BrNumber {
     if ("0".equals(digits)) {
       return "zero";
     }
-    boolean feminine = options.gender == Gender.FEMININE;
-    String fourteen = options.fourteen == Fourteen.QUATORZE ? "quatorze" : "catorze";
+    boolean feminine = options != null && options.gender == Gender.FEMININE;
+    String fourteen =
+        options == null || options.fourteen == Fourteen.QUATORZE ? "quatorze" : "catorze";
     return wordsOf(Long.parseLong(digits), feminine, fourteen);
   }
 

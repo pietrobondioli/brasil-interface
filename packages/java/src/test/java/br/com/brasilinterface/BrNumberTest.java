@@ -3,6 +3,7 @@ package br.com.brasilinterface;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.util.List;
 import java.util.function.Function;
 import org.junit.jupiter.api.Test;
 
@@ -56,15 +57,18 @@ class BrNumberTest {
     var options = gender.apply(null).build();
     assertEquals("dois", BrNumber.convertToWords("2", options));
     assertEquals("quatorze", BrNumber.convertToWords("14", fourteen.apply(null).build()));
+    assertEquals("quatorze", BrNumber.convertToWords("14", null));
   }
 
   @Test
   void trimsTheValueAndRejectsWhatIsNotDigits() {
     assertEquals("doze", BrNumber.convertToWords("  012 "));
-    assertThrows(BrasilInterfaceException.class, () -> BrNumber.convertToWords("1,5"));
-    assertThrows(BrasilInterfaceException.class, () -> BrNumber.convertToWords("1 000"));
-    assertThrows(BrasilInterfaceException.class, () -> BrNumber.convertToWords("-1"));
-    assertThrows(BrasilInterfaceException.class, () -> BrNumber.convertToWords(""));
+    for (String bad : List.of("1,5", "1 000", "-1", "")) {
+      BrasilInterfaceException e =
+          assertThrows(BrasilInterfaceException.class, () -> BrNumber.convertToWords(bad));
+      assertEquals(ErrorKind.INVALID_INPUT, e.getKind());
+      assertEquals("number.R1", e.getRule());
+    }
   }
 
   @Test
