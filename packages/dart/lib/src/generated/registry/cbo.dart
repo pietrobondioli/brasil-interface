@@ -31,6 +31,7 @@ final Map<String, Entry> cboEntries = {
     return result == null ? null : _jsonCboInfo(result);
   },
   'cbo.isValid': (a, o) {
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'cbo.isValid', 'value');
     return cbo.isValid(arg0);
   },
