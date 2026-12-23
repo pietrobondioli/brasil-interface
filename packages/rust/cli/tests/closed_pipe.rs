@@ -54,6 +54,14 @@ fn a_closed_pipe_ends_a_batch_quietly() -> TestResult {
 }
 
 #[test]
+fn a_failed_line_before_a_closed_pipe_still_exits_1() -> TestResult {
+    let out = into_closed_pipe(&["cpf", "parse", "-"], b"12\n")?;
+    assert_eq!(out.status.code(), Some(1));
+    assert_eq!(out.stderr, Vec::<u8>::new());
+    Ok(())
+}
+
+#[test]
 fn a_closed_pipe_ends_a_single_result_quietly() -> TestResult {
     assert_quiet(&into_closed_pipe(
         &["cpf", "is-valid", "529.982.247-25"],

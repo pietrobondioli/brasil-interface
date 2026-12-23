@@ -133,6 +133,14 @@ fn a_column_read_refuses_input_with_no_header_line() {
 }
 
 #[test]
+fn a_column_read_refuses_a_blank_header_line() {
+    assert_eq!(
+        column(b"\ncpf\n", "cpf", ',').unwrap_err(),
+        "the header line is blank"
+    );
+}
+
+#[test]
 fn a_column_read_names_the_columns_it_has_when_one_is_missing() {
     assert_eq!(
         column(b"a,b\n1,2\n", "cpf", ',').unwrap_err(),

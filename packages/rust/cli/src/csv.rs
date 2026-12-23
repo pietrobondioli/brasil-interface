@@ -102,6 +102,9 @@ pub fn column(bytes: &[u8], name: &str, separator: char) -> Result<Vec<String>, 
         return Err("stdin has no header line".to_owned());
     }
     let header = records.remove(0);
+    if header.is_empty() {
+        return Err("the header line is blank".to_owned());
+    }
     let Some(index) = header.iter().position(|h| h == name) else {
         return Err(format!(
             "no column `{name}` in the header ({})",

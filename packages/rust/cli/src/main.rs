@@ -243,7 +243,7 @@ fn batch(
         let outcome = invoke(command, &args, options);
         failed |= outcome.is_err();
         if let Some(code) = output::line(&result_line(&outcome, json)) {
-            return code;
+            return if failed { ExitCode::from(FAILED) } else { code };
         }
     }
     exit_code(failed)
