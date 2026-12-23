@@ -21,6 +21,7 @@ const (
 	argsKey         = "args"
 	optionsKey      = "options"
 	modeKey         = "mode"
+	formattedKey    = "formatted"
 	invalidArgument = "invalid_argument"
 	cpfParse        = "cpf.parse"
 )
@@ -405,10 +406,10 @@ func TestUndeclaredKeysAreRefused(t *testing.T) {
 // reaches it is bad-option-value, which Go marks n/a, so the conformance run never gets here.
 func TestRgGenerateRefusesANonBoolFormatted(t *testing.T) {
 	t.Parallel()
-	req := map[string]any{"fn": "rg.generate", argsKey: []any{}, optionsKey: map[string]any{"formatted": "yes"}}
+	req := map[string]any{"fn": "rg.generate", argsKey: []any{}, optionsKey: map[string]any{formattedKey: "yes"}}
 	got := serve(t, req)
 	e, ok := got["error"].(map[string]any)
-	if !ok || e["kind"] != invalidArgument || e["field"] != "formatted" {
+	if !ok || e["kind"] != invalidArgument || e["field"] != formattedKey {
 		t.Fatalf("formatted \"yes\" gave %v, want invalid_argument naming formatted", got)
 	}
 }
@@ -417,10 +418,11 @@ func TestRgGenerateRefusesANonBoolFormatted(t *testing.T) {
 // names an unsupported UF first, so the check that refuses the option runs only here.
 func TestIeGenerateRefusesANonBoolFormatted(t *testing.T) {
 	t.Parallel()
-	req := map[string]any{"fn": "ie.generate", argsKey: []any{}, optionsKey: map[string]any{"uf": "SP", "formatted": "yes"}}
+	opts := map[string]any{"uf": "SP", formattedKey: "yes"}
+	req := map[string]any{"fn": "ie.generate", argsKey: []any{}, optionsKey: opts}
 	got := serve(t, req)
 	e, ok := got["error"].(map[string]any)
-	if !ok || e["kind"] != invalidArgument || e["field"] != "formatted" {
+	if !ok || e["kind"] != invalidArgument || e["field"] != formattedKey {
 		t.Fatalf("formatted \"yes\" gave %v, want invalid_argument naming formatted", got)
 	}
 }
