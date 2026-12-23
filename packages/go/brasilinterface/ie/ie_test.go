@@ -6,8 +6,8 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/ie"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/ie"
 )
 
 var (

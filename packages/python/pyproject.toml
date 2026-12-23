@@ -21,9 +21,9 @@ requires-python = ">=3.12"
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/pietrobondioli/brasil-interface/tree/main/packages/python#readme"
-Repository = "https://github.com/pietrobondioli/brasil-interface"
-Issues = "https://github.com/pietrobondioli/brasil-interface/issues"
+Homepage = "https://github.com/brasil-interface/brasil-interface/tree/main/packages/python#readme"
+Repository = "https://github.com/brasil-interface/brasil-interface"
+Issues = "https://github.com/brasil-interface/brasil-interface/issues"
 
 [dependency-groups]
 dev = [

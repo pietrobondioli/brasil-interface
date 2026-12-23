@@ -4,11 +4,11 @@ Clients for public Brazilian APIs. Today: Banco Central time series (`bcbsgs`), 
 
 ```go
 import (
-	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/bcbsgs"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/brasilapi"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/cep"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/ibge"
+	apis "github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/bcbsgs"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/brasilapi"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/cep"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/ibge"
 )
 
 states, err := ibge.ListStates(ctx)

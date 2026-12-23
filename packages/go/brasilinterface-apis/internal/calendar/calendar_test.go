@@ -3,7 +3,7 @@ package calendar_test
 import (
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/calendar"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/internal/calendar"
 )
 
 func TestDayAndCivilAreInverse(t *testing.T) {

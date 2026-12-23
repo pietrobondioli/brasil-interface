@@ -3,7 +3,7 @@ package bank_test
 import (
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/bank"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/bank"
 )
 
 func TestGetByCodeFindsAParticipantAndItsNullCode(t *testing.T) {

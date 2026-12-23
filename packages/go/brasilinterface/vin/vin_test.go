@@ -3,7 +3,7 @@ package vin_test
 import (
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/vin"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/vin"
 )
 
 func TestIsValidPermissiveDoesNotCheckPosition9(t *testing.T) {

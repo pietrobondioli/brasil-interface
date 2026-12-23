@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/gtin"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/gtin"
 )
 
 // gtin12 and gtin14 are a GTIN-12 and a GTIN-14 with their check digits right.

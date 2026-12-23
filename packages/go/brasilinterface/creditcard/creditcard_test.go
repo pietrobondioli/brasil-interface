@@ -3,7 +3,7 @@ package creditcard_test
 import (
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/creditcard"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/creditcard"
 )
 
 func TestIsValid(t *testing.T) {

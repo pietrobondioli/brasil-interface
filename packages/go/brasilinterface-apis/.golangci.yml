@@ -53,7 +53,7 @@ linters:
       # internal/norm builds the library's own *Error. Wrapping it would prefix Error() and change the message
       # callers see, so errors from the internal packages are returned as they are.
       ignore-package-globs:
-        - "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/*"
+        - "github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/internal/*"
 
 formatters:
   enable:

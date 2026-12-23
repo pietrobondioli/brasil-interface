@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"net/http/httptest"
 
-	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/brasilapi"
+	apis "github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/brasilapi"
 )
 
 func ExampleDdd() {

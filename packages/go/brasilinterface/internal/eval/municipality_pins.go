@@ -4,7 +4,7 @@
 package eval
 
 import (
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/municipality"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/municipality"
 )
 
 // Signature pins: each fails to build when a public function drifts from the spec.

@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
 // taxation is the 15 Table B codes in force (cst.R4).

@@ -17,13 +17,13 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const REPO = 'https://github.com/pietrobondioli/brasil-interface';
+const REPO = 'https://github.com/brasil-interface/brasil-interface';
 
 const installCmds = [
   { label: 'npm', cmd: 'npm install @brasil-interface/core' },
   { label: 'pip', cmd: 'pip install brasil-interface' },
   { label: 'cargo', cmd: 'cargo add brasil-interface' },
-  { label: 'go', cmd: 'go get github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface' },
+  { label: 'go', cmd: 'go get github.com/brasil-interface/brasil-interface/packages/go/brasilinterface' },
   { label: 'composer', cmd: 'composer require brasil-interface/core' },
   { label: 'gem', cmd: 'gem install brasil_interface' },
   { label: 'dotnet', cmd: 'dotnet add package BrasilInterface' },

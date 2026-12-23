@@ -5,7 +5,7 @@ package calendar
 import (
 	"fmt"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
 // Day returns the days from 1970-01-01 to a date. Years count from March, so a leap day ends its year.

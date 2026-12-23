@@ -10,7 +10,7 @@
   <version>0.1.0</version>
   <packaging>pom</packaging>
   <name>brasil-interface (Java) build rules</name>
-  <url>https://github.com/pietrobondioli/brasil-interface</url>
+  <url>https://github.com/brasil-interface/brasil-interface</url>
   <licenses>
     <license>
       <name>MIT</name>
@@ -23,9 +23,9 @@
     </developer>
   </developers>
   <scm>
-    <url>https://github.com/pietrobondioli/brasil-interface</url>
-    <connection>scm:git:https://github.com/pietrobondioli/brasil-interface.git</connection>
-    <developerConnection>scm:git:git@github.com:pietrobondioli/brasil-interface.git</developerConnection>
+    <url>https://github.com/brasil-interface/brasil-interface</url>
+    <connection>scm:git:https://github.com/brasil-interface/brasil-interface.git</connection>
+    <developerConnection>scm:git:git@github.com:brasil-interface/brasil-interface.git</developerConnection>
   </scm>
 
   <properties>

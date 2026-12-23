@@ -8,10 +8,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/calendar"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/number"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/calendar"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/number"
 )
 
 // Holiday is one holiday of a year: its ISO date, its name in Portuguese, and its scope, BR for a national

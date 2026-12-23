@@ -3,7 +3,7 @@ package pixcode_test
 import (
 	"fmt"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/pixcode"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/pixcode"
 )
 
 func ExampleBuild() {

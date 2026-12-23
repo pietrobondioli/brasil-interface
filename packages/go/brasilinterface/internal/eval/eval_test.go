@@ -14,7 +14,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/eval"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/eval"
 )
 
 const (

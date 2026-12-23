@@ -13,13 +13,13 @@
     "cnae",
     "api"
   ],
-  "homepage": "https://github.com/pietrobondioli/brasil-interface/tree/main/packages/ts/apis#readme",
+  "homepage": "https://github.com/brasil-interface/brasil-interface/tree/main/packages/ts/apis#readme",
   "bugs": {
-    "url": "https://github.com/pietrobondioli/brasil-interface/issues"
+    "url": "https://github.com/brasil-interface/brasil-interface/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/pietrobondioli/brasil-interface.git",
+    "url": "git+https://github.com/brasil-interface/brasil-interface.git",
     "directory": "packages/ts/apis"
   },
   "license": "MIT",

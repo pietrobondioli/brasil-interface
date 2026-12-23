@@ -5,7 +5,7 @@ package email
 import (
 	"regexp"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
 // address is the WHATWG "valid e-mail address" expression, as in the source (email.R3). Only ASCII is accepted
