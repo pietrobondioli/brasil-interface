@@ -164,6 +164,8 @@ export const cliMcp = cliMcpRaw as { commands: CliCommandData[]; mcpTools: McpTo
 
 const DOMAIN_TITLE_ES: Record<string, string> = {
   bank: 'Bancos (código y ISPB)',
+  bcbFocus: 'BCB Focus (expectativas de mercado)',
+  bcbPtax: 'BCB PTAX (tipo de cambio)',
   bcbSgs: 'BCB SGS (series temporales del Banco Central)',
   boleto: 'Boleto',
   brasilApi: 'BrasilAPI',
@@ -295,6 +297,6 @@ export const CATEGORY_GROUPS: {
     id: 'apis',
     label: { 'pt-BR': 'APIs Públicas (rede)', en: 'Public APIs (network)', es: 'APIs Públicas (red)' },
     package: 'apis',
-    domains: ['ibge', 'bcbSgs', 'brasilApi', 'cep'],
+    domains: ['ibge', 'bcbFocus', 'bcbPtax', 'bcbSgs', 'brasilApi', 'cep'],
   },
 ];

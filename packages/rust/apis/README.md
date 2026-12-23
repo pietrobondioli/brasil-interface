@@ -1,6 +1,6 @@
 # brasil_interface_apis
 
-Blocking clients for Brazilian public APIs and services: Banco Central time series (`bcb_sgs`), IBGE localities and CNAE (`ibge`), BrasilAPI (`brasil_api`) and addresses by CEP from ViaCEP or BrasilAPI (`cep`).
+Blocking clients for Brazilian public APIs and services: Banco Central time series (`bcb_sgs`), PTAX rates (`bcb_ptax`) and Focus expectations (`bcb_focus`), IBGE localities and CNAE (`ibge`), BrasilAPI (`brasil_api`) and addresses by CEP from ViaCEP or BrasilAPI (`cep`).
 
 ```rust
 use std::time::Duration;
