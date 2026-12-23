@@ -45,16 +45,19 @@ public class IsbnTests
     }
 
     [Fact]
-    public void FormatAndParseDoNotCheckThePrefixOrTheCheckDigit()
+    public void FormatAndParseCheckThePrefixButNotTheCheckDigit()
     {
         Assert.Equal("9780306406158", Isbn.Format("9780306406158"));
-        Assert.Equal("9770306406157", Isbn.Format("9770306406157"));
-        Assert.Equal("9770306406157", Isbn.Parse("9770306406157"));
+        foreach (Func<string?, string> call in new Func<string?, string>[] { Isbn.Format, Isbn.Parse })
+        {
+            BrasilInterfaceException e = Thrown(() => call("9770306406157"));
+            Assert.Equal(ErrorKind.InvalidInput, e.Kind);
+            Assert.Equal("isbn.R3", e.Rule);
+        }
     }
 
     [Theory]
     [InlineData("0306406152")]
-    [InlineData("030640615X")]
     [InlineData("")]
     [InlineData(null)]
     public void FormatAndParseRaiseInvalidInputNamingIsbnR1(string? value)
@@ -64,6 +67,19 @@ public class IsbnTests
             BrasilInterfaceException e = Thrown(() => call(value));
             Assert.Equal(ErrorKind.InvalidInput, e.Kind);
             Assert.Equal("isbn.R1", e.Rule);
+        }
+    }
+
+    [Theory]
+    [InlineData("030640615X")]
+    [InlineData("97803064061X7")]
+    public void FormatAndParseRaiseInvalidInputNamingIsbnR2ForAnotherCharacter(string value)
+    {
+        foreach (Func<string?, string> call in new Func<string?, string>[] { Isbn.Format, Isbn.Parse })
+        {
+            BrasilInterfaceException e = Thrown(() => call(value));
+            Assert.Equal(ErrorKind.InvalidInput, e.Kind);
+            Assert.Equal("isbn.R2", e.Rule);
         }
     }
 

@@ -12,11 +12,11 @@ public static class Isbn
     /// <summary>True when the value is an ISBN-13 with prefix 978 or 979 and the right check digit (isbn.R1 to R5). Never throws for the value.</summary>
     public static bool IsValid(string? value) => Normalise.Canonical(value, ShapeOf) is { } s && PrefixOk(s) && CheckDigitOf(s) == Digits.Value(s[12]);
 
-    /// <summary>The 13 digits, with no hyphens. Checks the shape only (isbn.R6).</summary>
-    public static string Format(string? value) => Require("isbn.format", value);
+    /// <summary>The 13 digits, with no hyphens. Checks the prefix (R3), not the check digit (C-SIG-2) (isbn.R6).</summary>
+    public static string Format(string? value) => Checked("isbn.format", value);
 
-    /// <summary>The 13-digit canonical form. Checks the shape only (isbn.R7).</summary>
-    public static string Parse(string? value) => Require("isbn.parse", value);
+    /// <summary>The 13-digit canonical form. Checks the prefix (R3), not the check digit (C-SIG-2) (isbn.R7).</summary>
+    public static string Parse(string? value) => Checked("isbn.parse", value);
 
     /// <summary>The canonical form, the prefix and the check digit. invalid_input for a wrong shape or prefix (R3), invalid_check_digit for a wrong digit (R4).</summary>
     public static IsbnInfo GetInfo(string? value)
@@ -36,7 +36,29 @@ public static class Isbn
     }
 
     private static string Require(string function, string? value) =>
-        Normalise.Require(function, Normalise.Canonical(value, ShapeOf), ShapeOf);
+        Normalise.Canonical(value, ShapeOf) ?? throw new BrasilInterfaceException(
+            ErrorKind.InvalidInput,
+            function,
+            BrokenRule(value),
+            $"{function}: value has the wrong shape");
+
+    private static string Checked(string function, string? value)
+    {
+        string s = Require(function, value);
+        if (!PrefixOk(s))
+        {
+            throw new BrasilInterfaceException(ErrorKind.InvalidInput, function, "isbn.R3", $"{function}: prefix is not 978 or 979");
+        }
+
+        return s;
+    }
+
+    /// <summary>isbn.R2 when a character is neither a digit nor a separator; isbn.R1 for the length, a null or a value over the cap.</summary>
+    private static string BrokenRule(string? value) =>
+        Normalise.Bounded(value)?.Replace("-", string.Empty).Replace(" ", string.Empty) is { } bare
+        && bare.AsSpan().IndexOfAnyExcept(Digits.Decimal) >= 0
+            ? "isbn.R2"
+            : "isbn.R1";
 
     private static bool PrefixOk(string s) => s[..3] is "978" or "979";
 

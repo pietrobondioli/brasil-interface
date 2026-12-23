@@ -70,13 +70,12 @@ func TestIsValidRejectsEmptyAndOverlongValues(t *testing.T) {
 	}
 }
 
-func TestFormatAndParseGiveTheThirteenDigitsWithNoCheck(t *testing.T) {
+func TestFormatAndParseGiveTheThirteenDigitsAndCheckThePrefixNotTheDigit(t *testing.T) {
 	t.Parallel()
 	cases := map[string]string{
 		isbnHyphenated:      "9789295055124",
 		"978 92 95055 12 4": "9789295055124",
 		"9780306406158":     "9780306406158",
-		"9770306406157":     "9770306406157",
 	}
 	for v, want := range cases {
 		if got, err := isbn.Format(v); err != nil || got != want {
@@ -88,20 +87,24 @@ func TestFormatAndParseGiveTheThirteenDigitsWithNoCheck(t *testing.T) {
 	}
 }
 
-func TestFormatAndParseRejectTheWrongShape(t *testing.T) {
+// wrongShape maps each value that format and parse reject to the rule it breaks.
+func TestFormatAndParseRejectTheWrongShapeByRule(t *testing.T) {
 	t.Parallel()
-	for _, v := range []string{"0306406152", "030640615X", ""} {
-		if _, err := isbn.Format(v); err == nil {
-			t.Errorf("Format(%q) returned no error", v)
-		}
-		if _, err := isbn.Parse(v); err == nil {
-			t.Errorf("Parse(%q) returned no error", v)
-		}
+	cases := map[string]string{
+		"0306406152":    "isbn.R1",
+		"":              "isbn.R1",
+		"030640615X":    "isbn.R2",
+		"97803064061X7": "isbn.R2",
+		"9770306406157": "isbn.R3",
 	}
-	_, err := isbn.Format("0306406152")
-	var lib *brasilinterface.Error
-	if !errors.As(err, &lib) || lib.Kind != brasilinterface.KindInvalidInput || lib.Rule != "isbn.R1" {
-		t.Errorf("Format(ISBN-10) = %v, want invalid_input isbn.R1", err)
+	for v, rule := range cases {
+		for name, call := range map[string]func(string) (string, error){"Format": isbn.Format, "Parse": isbn.Parse} {
+			_, err := call(v)
+			var lib *brasilinterface.Error
+			if !errors.As(err, &lib) || lib.Kind != brasilinterface.KindInvalidInput || lib.Rule != rule {
+				t.Errorf("%s(%q) = %v, want invalid_input %s", name, v, err, rule)
+			}
+		}
 	}
 }
 

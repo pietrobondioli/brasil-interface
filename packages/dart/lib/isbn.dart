@@ -11,6 +11,8 @@ import 'package:brasil_interface/src/normalise.dart';
 export 'package:brasil_interface/src/errors.dart'
     show BrasilInterfaceException, ErrorKind;
 
+const String _digits = '0123456789';
+
 final Shape _shape = Shape(
   rule: 'isbn.R1',
   separators: '- ',
@@ -44,20 +46,40 @@ bool isValid(String value) {
   return s != null && _prefixOk(s) && _checkDigit(s) == valueAt(s, 12);
 }
 
-/// The 13 canonical digits, with no hyphens (isbn.R6). Does not check the
-/// prefix or the check digit (C-SIG-2).
-String format(String value) => canonicalOrThrow('isbn.format', value, _shape);
+/// The 13 canonical digits, with no hyphens (isbn.R6). Checks the prefix
+/// (isbn.R3), not the check digit (C-SIG-2).
+String format(String value) => _checked('isbn.format', value);
 
-/// The 13-digit canonical form (isbn.R7). Does not check the prefix or the
+/// The 13-digit canonical form (isbn.R7). Checks the prefix (isbn.R3), not the
 /// check digit (C-SIG-2).
-String parse(String value) => canonicalOrThrow('isbn.parse', value, _shape);
+String parse(String value) => _checked('isbn.parse', value);
+
+/// The canonical digits, or `invalid_input` for a wrong shape (isbn.R1, R2) or
+/// a prefix other than 978 or 979 (isbn.R3).
+String _checked(String fn, String value) {
+  final s = _shaped(fn, value);
+  if (!_prefixOk(s)) {
+    throw BrasilInterfaceException(
+      ErrorKind.invalidInput,
+      fn,
+      '$fn: prefix is not 978 or 979',
+      rule: 'isbn.R3',
+    );
+  }
+  return s;
+}
+
+/// The canonical digits. A character that is neither a digit nor a separator
+/// breaks isbn.R2; the length, a value over the cap, breaks isbn.R1.
+String _shaped(String fn, String value) =>
+    canonicalOrRefuseChar(fn, value, _shape, _digits, 'isbn.R2');
 
 /// The canonical form, prefix and check digit of an ISBN-13. Throws
 /// `invalid_input` for a wrong shape or a prefix other than 978 or 979
 /// (isbn.R3), and `invalid_check_digit` when the prefix is right and the check
 /// digit is wrong (isbn.R4).
 IsbnInfo getInfo(String value) {
-  final s = canonicalOrThrow('isbn.getInfo', value, _shape);
+  final s = _shaped('isbn.getInfo', value);
   if (!_prefixOk(s)) {
     throw const BrasilInterfaceException(
       ErrorKind.invalidInput,

@@ -42,8 +42,8 @@ What the source does **not** settle: the split into registration group, publishe
 | `isbn.R3` | The first three digits are 978 or 979, the GS1 prefixes made available to the ISBN system | all | `isbn-international` (§5.1) | consensus | read |
 | `isbn.R4` | Check digit. The first 12 digits are multiplied alternately by 1 and 3, from left to right. S = sum of the products. Check digit = (10 − S mod 10) mod 10. If S mod 10 is 0, the check digit is 0 | getInfo, isValid | `isbn-international` (§5.5; Appendix A1.1, steps 1 to 3 and formula) | consensus | read |
 | `isbn.R5` | `isValid` returns `true` when R1 to R4 hold. Otherwise it returns `false` | isValid | R1 to R4 | convention | n/a |
-| `isbn.R6` | `format` returns the 13 digits without separators when R1 and R2 hold. It does not check R3 or R4 (C-SIG-2). There is no hyphenated display (DEC-116) | format | C-SIG-2; DEC-116 | convention | n/a |
-| `isbn.R7` | `parse` returns the canonical form when R1 and R2 hold. It does not check R3 or R4 (C-SIG-2) | parse | C-NORM-6; C-SIG-2 | convention | n/a |
+| `isbn.R6` | `format` returns the 13 digits without separators when R1, R2 and R3 hold. It does not check R4 (C-SIG-2). There is no hyphenated display (DEC-116) | format | C-SIG-2; DEC-116 | convention | n/a |
+| `isbn.R7` | `parse` returns the canonical form when R1, R2 and R3 hold. It does not check R4 (C-SIG-2) | parse | C-NORM-6; C-SIG-2 | convention | n/a |
 | `isbn.R8` | `getInfo` returns `{canonical, prefix, checkDigit}`: `prefix` is "978" or "979", `checkDigit` is one digit as text. If R1, R2 or R3 fails, it raises `invalid_input`. If R1 to R3 hold and R4 fails, it raises `invalid_check_digit` | getInfo | R1 to R4; C-ERR-1 | convention | n/a |
 
 Worked example (ISBN `978-92-95055-12-4`, the manual's own example):

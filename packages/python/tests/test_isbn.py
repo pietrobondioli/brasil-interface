@@ -63,14 +63,12 @@ def test_is_valid_gives_false_for_a_value_that_is_not_a_string() -> None:
 
 
 def test_format_and_parse_give_the_13_digits_with_no_hyphens_and_no_check() -> None:
-    """Format and parse give the 13 digits and check neither the prefix nor the check digit."""
+    """Format and parse give the 13 digits, check the prefix (R3) and not the check digit."""
     assert isbn.format("978-92-95055-12-4") == "9789295055124"
     assert isbn.format("978-0-306-40615-7") == "9780306406157"
     assert isbn.format("9780306406158") == "9780306406158"
-    assert isbn.format("9770306406157") == "9770306406157"
     assert isbn.parse("978 92 95055 12 4") == "9789295055124"
     assert isbn.parse("978-92-95055-12-4") == "9789295055124"
-    assert isbn.parse("9770306406157") == "9770306406157"
 
 
 def test_get_info_gives_the_canonical_form_prefix_and_check_digit() -> None:
@@ -99,7 +97,10 @@ def test_get_info_gives_check_digit_zero_when_the_weighted_sum_is_a_multiple_of_
 
 WRONG_CALLS: list[tuple[Callable[[object], object], object, ErrorKind, str]] = [
     (lambda v: isbn.format(cast("str", v)), "0306406152", ErrorKind.INVALID_INPUT, "isbn.R1"),
-    (lambda v: isbn.parse(cast("str", v)), "030640615X", ErrorKind.INVALID_INPUT, "isbn.R1"),
+    (lambda v: isbn.parse(cast("str", v)), "030640615X", ErrorKind.INVALID_INPUT, "isbn.R2"),
+    (lambda v: isbn.format(cast("str", v)), "97803064061X7", ErrorKind.INVALID_INPUT, "isbn.R2"),
+    (lambda v: isbn.format(cast("str", v)), "9770306406157", ErrorKind.INVALID_INPUT, "isbn.R3"),
+    (lambda v: isbn.parse(cast("str", v)), "9770306406157", ErrorKind.INVALID_INPUT, "isbn.R3"),
     (lambda v: isbn.format(cast("str", v)), "", ErrorKind.INVALID_INPUT, "isbn.R1"),
     (lambda v: isbn.get_info(cast("str", v)), "", ErrorKind.INVALID_INPUT, "isbn.R1"),
     (

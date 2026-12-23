@@ -17,6 +17,7 @@ const SHAPE: Shape = {
   upper: false,
   pattern: /^[0-9]{13}$/u,
   rule: "isbn.R1",
+  steps: { symbol: "isbn.R2", alphabet: "isbn.R2", length: "isbn.R1", chars: /[0-9]/u, size: 13 },
 };
 
 /** Tells whether the first three digits are a GS1 prefix of the ISBN system, 978 or 979 (R3). */
@@ -39,14 +40,25 @@ export function isValid(value: string): boolean {
   return s !== undefined && prefixOk(s) && checkDigit(s) === s.slice(12);
 }
 
-/** Formats as the 13 digits, with no hyphens (R6). Does not check the prefix or the check digit (C-SIG-2). Throws `invalid_input`. */
-export function format(value: string): string {
-  return canonicalOrThrow("isbn.format", value, SHAPE);
+/** The canonical 13 digits, or `invalid_input` for a wrong shape (R1, R2) or a prefix other than 978 or 979 (R3). */
+function checked(fn: string, value: string): string {
+  const s = canonicalOrThrow(fn, value, SHAPE);
+  if (!prefixOk(s)) {
+    throw new BrasilInterfaceError("invalid_input", fn, `${fn}: prefix is not 978 or 979`, {
+      rule: "isbn.R3",
+    });
+  }
+  return s;
 }
 
-/** Returns the 13-digit canonical form (R7). Does not check the prefix or the check digit (C-SIG-2). Throws `invalid_input`. */
+/** Formats as the 13 digits, with no hyphens (R6). Checks the prefix (R3), not the check digit (C-SIG-2). Throws `invalid_input`. */
+export function format(value: string): string {
+  return checked("isbn.format", value);
+}
+
+/** Returns the 13-digit canonical form (R7). Checks the prefix (R3), not the check digit (C-SIG-2). Throws `invalid_input`. */
 export function parse(value: string): string {
-  return canonicalOrThrow("isbn.parse", value, SHAPE);
+  return checked("isbn.parse", value);
 }
 
 /**

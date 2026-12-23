@@ -55,18 +55,23 @@ class IsbnTest {
   }
 
   @Test
-  void formatsAsThirteenDigitsWithNoHyphensWithoutCheckingThePrefixOrDigit() {
+  void formatsAsThirteenDigitsWithNoHyphensCheckingThePrefixButNotTheDigit() {
     assertEquals("9789295055124", Isbn.format("978-92-95055-12-4"));
     assertEquals("9780306406157", Isbn.format("978-0-306-40615-7"));
     assertEquals("9780306406158", Isbn.format("9780306406158"));
-    assertEquals("9770306406157", Isbn.format("9770306406157"));
+    BrasilInterfaceException prefix =
+        assertThrows(BrasilInterfaceException.class, () -> Isbn.format("9770306406157"));
+    assertEquals(ErrorKind.INVALID_INPUT, prefix.getKind());
+    assertEquals("isbn.R3", prefix.getRule());
   }
 
   @Test
-  void parsesToTheCanonicalFormWithoutCheckingThePrefixOrDigit() {
+  void parsesToTheCanonicalFormCheckingThePrefixButNotTheDigit() {
     assertEquals("9789295055124", Isbn.parse("978 92 95055 12 4"));
     assertEquals("9789295055124", Isbn.parse("978-92-95055-12-4"));
-    assertEquals("9770306406157", Isbn.parse("9770306406157"));
+    BrasilInterfaceException prefix =
+        assertThrows(BrasilInterfaceException.class, () -> Isbn.parse("9770306406157"));
+    assertEquals("isbn.R3", prefix.getRule());
   }
 
   @Test
@@ -75,9 +80,10 @@ class IsbnTest {
         assertThrows(BrasilInterfaceException.class, () -> Isbn.format("0306406152"));
     assertEquals(ErrorKind.INVALID_INPUT, tenDigits.getKind());
     assertEquals("isbn.R1", tenDigits.getRule());
-    assertEquals(
-        ErrorKind.INVALID_INPUT,
-        assertThrows(BrasilInterfaceException.class, () -> Isbn.parse("030640615X")).getKind());
+    BrasilInterfaceException letter =
+        assertThrows(BrasilInterfaceException.class, () -> Isbn.parse("030640615X"));
+    assertEquals(ErrorKind.INVALID_INPUT, letter.getKind());
+    assertEquals("isbn.R2", letter.getRule());
     assertEquals(
         ErrorKind.INVALID_INPUT,
         assertThrows(BrasilInterfaceException.class, () -> Isbn.format("")).getKind());

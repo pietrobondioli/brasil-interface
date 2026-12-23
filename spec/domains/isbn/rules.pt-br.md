@@ -42,8 +42,8 @@ O que a fonte **não** resolve: a divisão em grupo de registro, editor, título
 | `isbn.R3` | Os três primeiros dígitos são 978 ou 979, os prefixos GS1 disponíveis para o ISBN | all | `isbn-international` (§5.1) | consensus | read |
 | `isbn.R4` | Dígito verificador. Os 12 primeiros dígitos são multiplicados alternadamente por 1 e 3, da esquerda para a direita. S = soma dos produtos. Dígito = (10 − S mod 10) mod 10. Se S mod 10 é 0, o dígito é 0 | getInfo, isValid | `isbn-international` (§5.5; Apêndice A1.1, passos 1 a 3 e fórmula) | consensus | read |
 | `isbn.R5` | `isValid` devolve `true` quando R1 a R4 valem. Caso contrário devolve `false` | isValid | R1 a R4 | convention | n/a |
-| `isbn.R6` | `format` devolve os 13 dígitos sem separadores quando R1 e R2 valem. Não confere R3 nem R4 (C-SIG-2). Não há máscara com hífen (DEC-116) | format | C-SIG-2; DEC-116 | convention | n/a |
-| `isbn.R7` | `parse` devolve a forma canônica quando R1 e R2 valem. Não confere R3 nem R4 (C-SIG-2) | parse | C-NORM-6; C-SIG-2 | convention | n/a |
+| `isbn.R6` | `format` devolve os 13 dígitos sem separadores quando R1, R2 e R3 valem. Não confere R4 (C-SIG-2). Não há máscara com hífen (DEC-116) | format | C-SIG-2; DEC-116 | convention | n/a |
+| `isbn.R7` | `parse` devolve a forma canônica quando R1, R2 e R3 valem. Não confere R4 (C-SIG-2) | parse | C-NORM-6; C-SIG-2 | convention | n/a |
 | `isbn.R8` | `getInfo` devolve `{canonical, prefix, checkDigit}`: `prefix` é "978" ou "979", `checkDigit` é um dígito em texto. Se R1 ou R2 ou R3 falham, levanta `invalid_input`. Se R1 a R3 valem e R4 falha, levanta `invalid_check_digit` | getInfo | R1 a R4; C-ERR-1 | convention | n/a |
 
 Exemplo trabalhado (ISBN `978-92-95055-12-4`, o exemplo do próprio manual):

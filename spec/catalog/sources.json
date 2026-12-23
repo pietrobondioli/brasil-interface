@@ -488,7 +488,7 @@
   },
   {
    "id": "gs1-gtin",
-   "title": "GS1 General Specifications (GTIN check digit)",
+   "title": "GS1, calculadora do dígito verificador (cálculo manual)",
    "issuer": "GS1",
    "tier": 2,
    "status": "read",
@@ -578,7 +578,7 @@
   },
   {
    "id": "isbn-international",
-   "title": "ISBN International users' manual and ranges",
+   "title": "ISBN International, users' manual",
    "issuer": "ISBN International / CBL",
    "tier": 2,
    "status": "read",

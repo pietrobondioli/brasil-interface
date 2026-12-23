@@ -1,5 +1,9 @@
 module BrasilInterface
   module Isbn
+    private def self.shaped: (String fn, value value) -> String
+    private def shaped: (String fn, value value) -> String
+    private def self.checked: (String fn, value value) -> String
+    private def checked: (String fn, value value) -> String
     private def self.prefix_ok?: (String s) -> bool
     private def prefix_ok?: (String s) -> bool
     private def self.check_ok?: (String s) -> bool

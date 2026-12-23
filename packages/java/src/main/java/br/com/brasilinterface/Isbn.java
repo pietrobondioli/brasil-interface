@@ -24,14 +24,14 @@ public final class Isbn {
     return Normalise.canonical(value, SHAPE).filter(Isbn::checksOk).isPresent();
   }
 
-  /** The 13 digits with no hyphens. Checks the shape only (C-SIG-2). */
+  /** The 13 digits with no hyphens. Checks the prefix (R3), not the check digit (C-SIG-2). */
   public static String format(@Nullable String value) {
-    return Normalise.require("isbn.format", value, SHAPE);
+    return checked("isbn.format", value);
   }
 
-  /** The 13-digit canonical form. Checks the shape only (C-SIG-2). */
+  /** The 13-digit canonical form. Checks the prefix (R3), not the check digit (C-SIG-2). */
   public static String parse(@Nullable String value) {
-    return Normalise.require("isbn.parse", value, SHAPE);
+    return checked("isbn.parse", value);
   }
 
   /**
@@ -40,7 +40,7 @@ public final class Isbn {
    * wrong (isbn.R4).
    */
   public static IsbnInfo getInfo(@Nullable String value) {
-    String s = Normalise.require("isbn.getInfo", value, SHAPE);
+    String s = require("isbn.getInfo", value);
     if (!prefixOk(s)) {
       throw new BrasilInterfaceException(
           ErrorKind.INVALID_INPUT,
@@ -56,6 +56,43 @@ public final class Isbn {
           "isbn.getInfo: wrong check digit");
     }
     return new IsbnInfo(s, s.substring(0, 3), s.substring(12));
+  }
+
+  /**
+   * The canonical digits, or {@code INVALID_INPUT} for a wrong shape (R1, R2) or a prefix other
+   * than 978 or 979 (R3).
+   */
+  private static String checked(String fn, @Nullable String value) {
+    String s = require(fn, value);
+    if (!prefixOk(s)) {
+      throw new BrasilInterfaceException(
+          ErrorKind.INVALID_INPUT, fn, "isbn.R3", fn + ": prefix is not 978 or 979");
+    }
+    return s;
+  }
+
+  /**
+   * The canonical digits, or {@code INVALID_INPUT} naming isbn.R2 for a character that is neither a
+   * digit nor a separator.
+   */
+  private static String require(String fn, @Nullable String value) {
+    return Normalise.canonical(value, SHAPE)
+        .orElseThrow(
+            () ->
+                new BrasilInterfaceException(
+                    ErrorKind.INVALID_INPUT,
+                    fn,
+                    brokenRule(value),
+                    fn + ": value has the wrong shape"));
+  }
+
+  /**
+   * The rule a bad value breaks: R2 when a character is neither a digit nor a separator, else R1
+   * for the length, a null or a value over the cap.
+   */
+  private static String brokenRule(@Nullable String value) {
+    String bare = Normalise.bounded(value).orElse("").replace("-", "").replace(" ", "");
+    return bare.chars().allMatch(c -> c >= '0' && c <= '9') ? "isbn.R1" : "isbn.R2";
   }
 
   private static boolean prefixOk(String s) {

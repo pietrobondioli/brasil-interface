@@ -19,7 +19,7 @@ type Info struct {
 
 // The hyphen and the space are separators (C-NORM-3). Thirteen digits remain (R1, R2).
 var shape = &norm.Shape{
-	Separators: "- ", Alphabet: check.Decimal, Lengths: []int{13}, Rule: "isbn.R1",
+	Separators: "- ", Alphabet: check.Decimal, Lengths: []int{13}, Rule: "isbn.R1", OtherRule: "isbn.R2", LetterRule: "isbn.R2",
 }
 
 // weights are 1 and 3 alternating from the left, over the first 12 digits (R4).
@@ -42,20 +42,41 @@ func IsValid(v string) bool {
 	return ok && prefixOK(c) && checkOK(c)
 }
 
-// Format returns the 13 digits with no hyphens. It does not check the prefix or the check digit (C-SIG-2).
-func Format(v string) (string, error) {
-	return norm.Require("isbn.format", v, shape)
+// require is norm.Require with the rule the value breaks: R2 for a character that is no digit or separator, else R1.
+func require(fn, v string) (string, error) {
+	c, ok := norm.Canonical(v, shape)
+	if !ok {
+		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", norm.Reason(v, shape), "value has the wrong shape")
+	}
+	return c, nil
 }
 
-// Parse returns the 13-digit canonical form. It does not check the prefix or the check digit (C-SIG-2).
+// checked is require plus the prefix check (R3): invalid_input for a prefix other than 978 or 979.
+func checked(fn, v string) (string, error) {
+	c, err := require(fn, v)
+	if err != nil {
+		return "", err
+	}
+	if !prefixOK(c) {
+		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", "isbn.R3", "prefix is not 978 or 979")
+	}
+	return c, nil
+}
+
+// Format returns the 13 digits with no hyphens. It checks the prefix (R3), not the check digit (C-SIG-2).
+func Format(v string) (string, error) {
+	return checked("isbn.format", v)
+}
+
+// Parse returns the 13-digit canonical form. It checks the prefix (R3), not the check digit (C-SIG-2).
 func Parse(v string) (string, error) {
-	return norm.Require("isbn.parse", v, shape)
+	return checked("isbn.parse", v)
 }
 
 // GetInfo returns the canonical form, prefix and check digit of a valid ISBN-13. A wrong shape or prefix is
-// invalid_input (isbn.R1, isbn.R3); a right prefix with a wrong check digit is invalid_check_digit (isbn.R4).
+// invalid_input (isbn.R1, isbn.R2, isbn.R3); a right prefix with a wrong check digit is invalid_check_digit (isbn.R4).
 func GetInfo(v string) (Info, error) {
-	c, err := norm.Require("isbn.getInfo", v, shape)
+	c, err := require("isbn.getInfo", v)
 	if err != nil {
 		return Info{}, err
 	}

@@ -44,22 +44,25 @@ defmodule BrasilInterface.IsbnTest do
     refute Isbn.valid?(nil)
   end
 
-  test "format and parse give the 13 digits, and do not check the prefix or the check digit" do
+  test "format and parse give the 13 digits, and check the prefix but not the check digit" do
     assert Isbn.format("978-92-95055-12-4") == {:ok, "9789295055124"}
     assert Isbn.format!("978-0-306-40615-7") == "9780306406157"
     assert Isbn.format("9780306406158") == {:ok, "9780306406158"}
-    assert Isbn.format("9770306406157") == {:ok, "9770306406157"}
 
     assert Isbn.parse("978 92 95055 12 4") == {:ok, "9789295055124"}
     assert Isbn.parse!("978-92-95055-12-4") == "9789295055124"
-    assert Isbn.parse("9770306406157") == {:ok, "9770306406157"}
+    assert {:error, %Error{kind: :invalid_input, function: "isbn.parse", rule: "isbn.R3"}} =
+             Isbn.parse("9770306406157")
+
+    assert {:error, %Error{kind: :invalid_input, function: "isbn.format", rule: "isbn.R3"}} =
+             Isbn.format("9770306406157")
   end
 
   test "format and parse give invalid_input for ISBN-10 and for an empty value" do
     assert {:error, %Error{kind: :invalid_input, function: "isbn.format", rule: "isbn.R1"}} =
              Isbn.format("0306406152")
 
-    assert {:error, %Error{kind: :invalid_input, function: "isbn.parse"}} =
+    assert {:error, %Error{kind: :invalid_input, function: "isbn.parse", rule: "isbn.R2"}} =
              Isbn.parse("030640615X")
 
     assert {:error, %Error{kind: :invalid_input}} = Isbn.format("")

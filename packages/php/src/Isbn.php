@@ -14,6 +14,7 @@ final class Isbn
 {
     private const SEPARATORS = '- ';
     private const PATTERN = '/\A[0-9]{13}\z/';
+    private const RULES = ['length' => 'isbn.R1', 'mark' => 'isbn.R2', 'letter' => 'isbn.R2', 'shape' => 'isbn.R1'];
 
     /** Whether the value is an ISBN-13 with a 978 or 979 prefix and the right check digit (isbn.R1 to R4). Never throws for the value. */
     public static function isValid(string $value): bool
@@ -24,23 +25,23 @@ final class Isbn
     }
 
     /**
-     * The 13 digits with no hyphens. Does not check the prefix or the check digit.
+     * The 13 digits with no hyphens. Checks the prefix (R3), not the check digit (C-SIG-2).
      *
-     * @throws BrasilInterfaceException invalid_input for a wrong shape
+     * @throws BrasilInterfaceException invalid_input for a wrong shape (isbn.R1, isbn.R2) or a prefix other than 978 or 979 (isbn.R3)
      */
     public static function format(string $value): string
     {
-        return self::canonical('isbn.format', $value);
+        return self::checked('isbn.format', $value);
     }
 
     /**
-     * The 13-digit canonical form. Does not check the prefix or the check digit.
+     * The 13-digit canonical form. Checks the prefix (R3), not the check digit (C-SIG-2).
      *
-     * @throws BrasilInterfaceException invalid_input for a wrong shape
+     * @throws BrasilInterfaceException invalid_input for a wrong shape (isbn.R1, isbn.R2) or a prefix other than 978 or 979 (isbn.R3)
      */
     public static function parse(string $value): string
     {
-        return self::canonical('isbn.parse', $value);
+        return self::checked('isbn.parse', $value);
     }
 
     /**
@@ -72,10 +73,27 @@ final class Isbn
         return new IsbnInfo($s, \substr($s, 0, 3), $s[12]);
     }
 
-    /** The canonical 13 digits, or invalid_input naming isbn.R1. */
+    /** The canonical 13 digits, or invalid_input naming the rule of the first check the value fails. */
     private static function canonical(string $fn, string $value): string
     {
-        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, 'isbn.R1');
+        return Normalise::canonical($value, self::SEPARATORS, self::PATTERN)
+            ?? throw new BrasilInterfaceException(
+                ErrorKind::InvalidInput,
+                $fn,
+                "{$fn}: value has the wrong shape",
+                rule: self::RULES[Normalise::failedCheck($value, self::SEPARATORS, '0-9', 13)],
+            );
+    }
+
+    /** The canonical 13 digits, or invalid_input naming isbn.R3 for a prefix other than 978 or 979. */
+    private static function checked(string $fn, string $value): string
+    {
+        $s = self::canonical($fn, $value);
+        if (!self::prefixOk($s)) {
+            throw new BrasilInterfaceException(ErrorKind::InvalidInput, $fn, "{$fn}: prefix is not 978 or 979", rule: 'isbn.R3');
+        }
+
+        return $s;
     }
 
     private static function prefixOk(string $s): bool

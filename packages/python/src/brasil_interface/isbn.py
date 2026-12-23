@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Final
 
 from brasil_interface._digits import char_value
-from brasil_interface._normalise import Shape, canonical, canonical_or_raise
+from brasil_interface._normalise import Shape, Steps, canonical, canonical_or_raise
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
 __all__ = [
@@ -21,6 +21,13 @@ _SHAPE: Final = Shape(
     separators="- ",
     pattern=re.compile(r"[0-9]{13}"),
     rule="isbn.R1",
+    steps=Steps(
+        symbol="isbn.R2",
+        alphabet="isbn.R2",
+        length="isbn.R1",
+        chars=re.compile(r"[0-9]"),
+        size=13,
+    ),
 )
 _PREFIXES: Final = ("978", "979")  # R3: the GS1 prefixes of the ISBN system
 
@@ -49,20 +56,33 @@ def is_valid(value: str) -> bool:
     return s is not None and s.startswith(_PREFIXES) and _check_digit(s) == char_value(s[12])
 
 
+def _checked(fn: str, value: str) -> str:
+    """Return the 13 digits, or raise invalid_input for a bad shape (R1, R2) or prefix (R3)."""
+    s = canonical_or_raise(fn, value, _SHAPE)
+    if not s.startswith(_PREFIXES):
+        raise BrasilInterfaceError(
+            ErrorKind.INVALID_INPUT,
+            fn,
+            f"{fn}: prefix is not 978 or 979",
+            rule="isbn.R3",
+        )
+    return s
+
+
 def format(value: str) -> str:
-    """Return the 13 digits with no hyphens. Does not check the prefix or the check digit.
+    """Return the 13 digits with no hyphens. Checks the prefix (R3), not the check digit (C-SIG-2).
 
     Raises invalid_input if malformed.
     """
-    return canonical_or_raise("isbn.format", value, _SHAPE)
+    return _checked("isbn.format", value)
 
 
 def parse(value: str) -> str:
-    """Return the 13-digit canonical form. Does not check the prefix or the check digit.
+    """Return the 13-digit canonical form. Checks the prefix (R3), not the check digit (C-SIG-2).
 
     Raises invalid_input if malformed.
     """
-    return canonical_or_raise("isbn.parse", value, _SHAPE)
+    return _checked("isbn.parse", value)
 
 
 def get_info(value: str) -> IsbnInfo:

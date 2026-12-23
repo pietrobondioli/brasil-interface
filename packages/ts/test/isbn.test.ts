@@ -43,17 +43,23 @@ describe("isbn", () => {
     expect(isbn.isValid(9_780_306_406_157 as unknown as string)).toBe(false);
   });
 
-  it("formats as 13 digits with no hyphens, and does not check the prefix or the check digit (R6)", () => {
+  it("formats as 13 digits with no hyphens, checks the prefix and not the check digit (R3, R6)", () => {
     expect(isbn.format("978-92-95055-12-4")).toBe("9789295055124");
     expect(isbn.format("978-0-306-40615-7")).toBe("9780306406157");
     expect(isbn.format("9780306406158")).toBe("9780306406158");
-    expect(isbn.format("9770306406157")).toBe("9770306406157");
+    expect(thrown(() => isbn.format("9770306406157"))).toMatchObject({
+      kind: "invalid_input",
+      rule: "isbn.R3",
+    });
   });
 
-  it("parses to the 13-digit canonical form, and does not check the prefix or the check digit (R7)", () => {
+  it("parses to the 13-digit canonical form, checks the prefix and not the check digit (R3, R7)", () => {
     expect(isbn.parse("978 92 95055 12 4")).toBe("9789295055124");
     expect(isbn.parse("978-92-95055-12-4")).toBe("9789295055124");
-    expect(isbn.parse("9770306406157")).toBe("9770306406157");
+    expect(thrown(() => isbn.parse("9770306406157"))).toMatchObject({
+      kind: "invalid_input",
+      rule: "isbn.R3",
+    });
   });
 
   it("raises invalid_input from format and parse for ISBN-10 and for an empty value", () => {
@@ -63,6 +69,14 @@ describe("isbn", () => {
     });
     expect(thrown(() => isbn.parse("030640615X"))).toMatchObject({ kind: "invalid_input" });
     expect(thrown(() => isbn.format(""))).toMatchObject({ kind: "invalid_input" });
+    expect(thrown(() => isbn.format("97803064061X7"))).toMatchObject({
+      kind: "invalid_input",
+      rule: "isbn.R2",
+    });
+    expect(thrown(() => isbn.format("978030640615"))).toMatchObject({
+      kind: "invalid_input",
+      rule: "isbn.R1",
+    });
   });
 
   it("gets the canonical form, prefix and check digit (R8)", () => {

@@ -51,42 +51,39 @@ void main() {
     expect(isbn.isValid('9' * 257), isFalse);
   });
 
-  test(
-    'formats as 13 digits with no hyphens, and does not check the digits',
-    () {
-      expect(isbn.format('978-92-95055-12-4'), '9789295055124');
-      expect(isbn.format('978-0-306-40615-7'), '9780306406157');
-      expect(isbn.format('9780306406158'), '9780306406158');
-      expect(isbn.format('9770306406157'), '9770306406157');
-    },
-  );
+  test('formats as 13 digits, checks the prefix but not the digit', () {
+    expect(isbn.format('978-92-95055-12-4'), '9789295055124');
+    expect(isbn.format('978-0-306-40615-7'), '9780306406157');
+    expect(isbn.format('9780306406158'), '9780306406158');
+    expect(
+      () => isbn.format('9770306406157'),
+      _error(isbn.ErrorKind.invalidInput, 'isbn.R3'),
+    );
+  });
 
-  test(
-    'parses to the 13-digit canonical form, and does not check the digits',
-    () {
-      expect(isbn.parse('978 92 95055 12 4'), '9789295055124');
-      expect(isbn.parse('978-92-95055-12-4'), '9789295055124');
-      expect(isbn.parse('9770306406157'), '9770306406157');
-    },
-  );
+  test('parses to 13 digits, checks the prefix but not the digit', () {
+    expect(isbn.parse('978 92 95055 12 4'), '9789295055124');
+    expect(isbn.parse('978-92-95055-12-4'), '9789295055124');
+    expect(
+      () => isbn.parse('9770306406157'),
+      _error(isbn.ErrorKind.invalidInput, 'isbn.R3'),
+    );
+  });
 
-  test(
-    'format and parse raise invalid_input (R1) for ISBN-10 and for empty',
-    () {
-      expect(
-        () => isbn.format('0306406152'),
-        _error(isbn.ErrorKind.invalidInput, 'isbn.R1'),
-      );
-      expect(
-        () => isbn.parse('030640615X'),
-        _error(isbn.ErrorKind.invalidInput, 'isbn.R1'),
-      );
-      expect(
-        () => isbn.format(''),
-        _error(isbn.ErrorKind.invalidInput, 'isbn.R1'),
-      );
-    },
-  );
+  test('format and parse reject ISBN-10, a letter and empty (R1, R2)', () {
+    expect(
+      () => isbn.format('0306406152'),
+      _error(isbn.ErrorKind.invalidInput, 'isbn.R1'),
+    );
+    expect(
+      () => isbn.parse('030640615X'),
+      _error(isbn.ErrorKind.invalidInput, 'isbn.R2'),
+    );
+    expect(
+      () => isbn.format(''),
+      _error(isbn.ErrorKind.invalidInput, 'isbn.R1'),
+    );
+  });
 
   test('gets the canonical form, prefix and check digit', () {
     final a = isbn.getInfo('9780306406157');

@@ -5,7 +5,7 @@ defmodule BrasilInterface.Isbn do
   ISBN-10 is not accepted (DEC-115).
 
   `valid?/1` checks the shape, the prefix and the check digit. `format/1` and `parse/1` check the
-  shape only.
+  shape and the prefix, not the check digit (C-SIG-2).
   """
 
   alias BrasilInterface.Digits
@@ -33,9 +33,9 @@ defmodule BrasilInterface.Isbn do
     end
   end
 
-  @doc "The 13 digits, with no hyphens (isbn.R6). Does not check the prefix or the check digit."
+  @doc "The 13 digits, with no hyphens (isbn.R6). Checks the prefix (isbn.R3), not the check digit."
   @spec format(term()) :: {:ok, String.t()} | {:error, Error.t()}
-  def format(value), do: canonical("isbn.format", value)
+  def format(value), do: checked("isbn.format", value)
 
   @doc "Like `format/1`, raising on error."
   @spec format!(term()) :: String.t()
@@ -45,9 +45,9 @@ defmodule BrasilInterface.Isbn do
     |> Error.unwrap!()
   end
 
-  @doc "The 13-digit canonical form (isbn.R7). Does not check the prefix or the check digit."
+  @doc "The 13-digit canonical form (isbn.R7). Checks the prefix (isbn.R3), not the check digit."
   @spec parse(term()) :: {:ok, String.t()} | {:error, Error.t()}
-  def parse(value), do: canonical("isbn.parse", value)
+  def parse(value), do: checked("isbn.parse", value)
 
   @doc "Like `parse/1`, raising on error."
   @spec parse!(term()) :: String.t()
@@ -100,7 +100,25 @@ defmodule BrasilInterface.Isbn do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, @shape, "isbn.R1")
+    do: Normalise.canonical(function, value, @separators, @shape, &rule/1)
+
+  defp checked(function, value) do
+    with {:ok, s} <- canonical(function, value) do
+      if prefix_ok?(s),
+        do: {:ok, s},
+        else:
+          {:error,
+           Error.new(:invalid_input, function, "#{function}: prefix is not 978 or 979", "isbn.R3")}
+    end
+  end
+
+  # C-ERR-3: the rule that failed. Not text, or over 256 code points, is R1. A character that is
+  # not an ASCII digit is R2. Otherwise the length is wrong: R1.
+  defp rule(nil), do: "isbn.R1"
+
+  defp rule(shape) do
+    if shape =~ ~r/[^0-9]/, do: "isbn.R2", else: "isbn.R1"
+  end
 
   defp prefix_ok?(s), do: binary_part(s, 0, 3) in ["978", "979"]
 

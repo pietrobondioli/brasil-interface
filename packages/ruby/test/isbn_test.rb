@@ -42,30 +42,40 @@ class IsbnTest < Minitest::Test
     end
   end
 
-  def test_format_gives_the_13_digits_and_does_not_check_the_prefix_or_the_check_digit
+  def test_format_gives_the_13_digits_and_checks_the_prefix_but_not_the_check_digit
     {
       "978-92-95055-12-4" => "9789295055124",
       "978-0-306-40615-7" => "9780306406157",
-      "9780306406158" => "9780306406158",
-      "9770306406157" => "9770306406157"
+      "9780306406158" => "9780306406158"
     }.each { |value, digits| assert_equal digits, ISBN.format(value), value }
+    assert_error :invalid_input, "isbn.format", "isbn.R3" do
+      ISBN.format("9770306406157")
+    end
   end
 
-  def test_parse_gives_the_13_digit_canonical_form_and_does_not_check_the_prefix_or_the_check_digit
+  def test_parse_gives_the_13_digit_canonical_form_and_checks_the_prefix_but_not_the_check_digit
     assert_equal "9789295055124", ISBN.parse("978 92 95055 12 4")
     assert_equal "9789295055124", ISBN.parse("978-92-95055-12-4")
-    assert_equal "9770306406157", ISBN.parse("9770306406157")
+    assert_error :invalid_input, "isbn.parse", "isbn.R3" do
+      ISBN.parse("9770306406157")
+    end
   end
 
-  def test_format_and_parse_a_wrong_shape_are_isbn_r1
+  def test_format_and_parse_a_wrong_length_are_isbn_r1
     assert_error :invalid_input, "isbn.format", "isbn.R1" do
       ISBN.format("0306406152")
     end
-    assert_error :invalid_input, "isbn.parse", "isbn.R1" do
-      ISBN.parse("030640615X")
-    end
     assert_error :invalid_input, "isbn.format", "isbn.R1" do
       ISBN.format("")
+    end
+  end
+
+  def test_format_and_parse_a_character_that_is_not_a_digit_are_isbn_r2
+    assert_error :invalid_input, "isbn.parse", "isbn.R2" do
+      ISBN.parse("030640615X")
+    end
+    assert_error :invalid_input, "isbn.format", "isbn.R2" do
+      ISBN.format("97803064061X7")
     end
   end
 

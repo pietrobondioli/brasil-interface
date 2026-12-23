@@ -704,6 +704,58 @@
         "kind": "derived",
         "rule": "gtin.R5"
       }
+    },
+    {
+      "id": "gtin.isValid.0020",
+      "fn": "gtin.isValid",
+      "args": [
+        "                                                                                                                                                                                                                                                   4006381333931"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "gtin.R1",
+        "gtin.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "gtin.isValid.0021",
+      "fn": "gtin.isValid",
+      "args": [
+        "                                                                                                                                                                                                                                                    4006381333931"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "gtin.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "gtin.isValid.0022",
+      "fn": "gtin.isValid",
+      "args": [
+        "40063813339X1"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "gtin.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
     }
   ]
 }

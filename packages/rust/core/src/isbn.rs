@@ -10,7 +10,7 @@
 use crate::Error;
 use crate::check::{digits, weighted};
 use crate::error::{bad_check_digit, invalid_input};
-use crate::norm::canonical;
+use crate::norm::{bounded, canonical};
 
 const SEPARATORS: [char; 2] = ['-', ' '];
 const LENGTHS: [usize; 1] = [13];
@@ -63,24 +63,39 @@ pub fn is_valid(value: &str) -> bool {
 /// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not 13 digits after
 /// normalisation.
 pub fn format(value: &str) -> Result<String, Error> {
-    canonical(
-        "isbn.format",
-        value,
-        &SEPARATORS,
-        false,
-        &LENGTHS,
-        "isbn.R1",
-    )
+    checked("isbn.format", value)
 }
 
-/// The 13-digit canonical form. No check of the prefix or the check digit.
+/// The 13-digit canonical form. Checks the prefix (`isbn.R3`), not the check digit.
 ///
 /// # Errors
 ///
 /// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not 13 digits after
-/// normalisation.
+/// normalisation, or its prefix is not 978 or 979.
 pub fn parse(value: &str) -> Result<String, Error> {
-    canonical("isbn.parse", value, &SEPARATORS, false, &LENGTHS, "isbn.R1")
+    checked("isbn.parse", value)
+}
+
+/// The canonical digits, or `invalid_input` for a wrong shape (`isbn.R1`, `isbn.R2`) or a prefix
+/// other than 978 or 979 (`isbn.R3`).
+fn checked(function: &'static str, value: &str) -> Result<String, Error> {
+    let s = shaped(function, value)?;
+    if prefix_ok(&s) {
+        Ok(s)
+    } else {
+        Err(invalid_input(function, "isbn.R3"))
+    }
+}
+
+/// The canonical digits. A character that is neither a digit nor a separator breaks `isbn.R2`; the
+/// length, a value over the cap, or a value that is not text breaks `isbn.R1`.
+fn shaped(function: &'static str, value: &str) -> Result<String, Error> {
+    let other = bounded(value).is_some_and(|t| {
+        t.chars()
+            .any(|c| !SEPARATORS.contains(&c) && !c.is_ascii_digit())
+    });
+    let rule = if other { "isbn.R2" } else { "isbn.R1" };
+    canonical(function, value, &SEPARATORS, false, &LENGTHS, rule)
 }
 
 /// The canonical form, prefix and check digit of a valid ISBN-13.
@@ -91,14 +106,7 @@ pub fn parse(value: &str) -> Result<String, Error> {
 /// than 978 or 979 (`isbn.R3`), and [`ErrorKind::InvalidCheckDigit`](crate::ErrorKind::InvalidCheckDigit)
 /// for a wrong check digit (`isbn.R4`).
 pub fn get_info(value: &str) -> Result<IsbnInfo, Error> {
-    let s = canonical(
-        "isbn.getInfo",
-        value,
-        &SEPARATORS,
-        false,
-        &LENGTHS,
-        "isbn.R1",
-    )?;
+    let s = shaped("isbn.getInfo", value)?;
     if !prefix_ok(&s) {
         return Err(invalid_input("isbn.getInfo", "isbn.R3"));
     }

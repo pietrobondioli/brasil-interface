@@ -99,8 +99,8 @@
     {
       "id": "isbn.R6",
       "text": {
-        "pt-BR": "`format` devolve os 13 dígitos sem separadores quando R1 e R2 valem. Não confere R3 nem R4 (C-SIG-2). Não há máscara com hífen (DEC-116)",
-        "en": "`format` returns the 13 digits without separators when R1 and R2 hold. It does not check R3 or R4 (C-SIG-2). There is no hyphenated display (DEC-116)"
+        "pt-BR": "`format` devolve os 13 dígitos sem separadores quando R1, R2 e R3 valem. Não confere R4 (C-SIG-2). Não há máscara com hífen (DEC-116)",
+        "en": "`format` returns the 13 digits without separators when R1, R2 and R3 hold. It does not check R4 (C-SIG-2). There is no hyphenated display (DEC-116)"
       },
       "provenance": "convention",
       "sources": []
@@ -108,8 +108,8 @@
     {
       "id": "isbn.R7",
       "text": {
-        "pt-BR": "`parse` devolve a forma canônica quando R1 e R2 valem. Não confere R3 nem R4 (C-SIG-2)",
-        "en": "`parse` returns the canonical form when R1 and R2 hold. It does not check R3 or R4 (C-SIG-2)"
+        "pt-BR": "`parse` devolve a forma canônica quando R1, R2 e R3 valem. Não confere R4 (C-SIG-2)",
+        "en": "`parse` returns the canonical form when R1, R2 and R3 hold. It does not check R4 (C-SIG-2)"
       },
       "provenance": "convention",
       "sources": []
@@ -167,6 +167,7 @@
       "rules": [
         "isbn.R1",
         "isbn.R2",
+        "isbn.R3",
         "isbn.R6"
       ],
       "errors": [
@@ -191,6 +192,7 @@
       "rules": [
         "isbn.R1",
         "isbn.R2",
+        "isbn.R3",
         "isbn.R7"
       ],
       "errors": [
@@ -596,10 +598,13 @@
         "9770306406157"
       ],
       "expect": {
-        "returns": "9770306406157"
+        "error": {
+          "kind": "invalid_input"
+        }
       },
       "rules": [
-        "isbn.R6"
+        "isbn.R1",
+        "isbn.R3"
       ],
       "source": {
         "kind": "convention",
@@ -689,10 +694,13 @@
         "9770306406157"
       ],
       "expect": {
-        "returns": "9770306406157"
+        "error": {
+          "kind": "invalid_input"
+        }
       },
       "rules": [
-        "isbn.R7"
+        "isbn.R1",
+        "isbn.R3"
       ],
       "source": {
         "kind": "convention",
@@ -867,6 +875,100 @@
       "source": {
         "kind": "convention",
         "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "isbn.isValid.0017",
+      "fn": "isbn.isValid",
+      "args": [
+        "                                                                                                                                                                                                                                                   9780306406157"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "isbn.R1",
+        "isbn.R2",
+        "isbn.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "isbn.isValid.0018",
+      "fn": "isbn.isValid",
+      "args": [
+        "                                                                                                                                                                                                                                                    9780306406157"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "isbn.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "isbn.format.0009",
+      "fn": "isbn.format",
+      "args": [
+        "                                                                                                                                                                                                                                                    9780306406157"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "isbn.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "isbn.format.0010",
+      "fn": "isbn.format",
+      "args": [
+        "97803064061X7"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "isbn.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "isbn.format.0011",
+      "fn": "isbn.format",
+      "args": [
+        "9770306406157"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "isbn.R3"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "isbn-international",
+        "locator": "§5.1 (prefixos 978 e 979)"
       }
     }
   ]
