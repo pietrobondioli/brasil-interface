@@ -153,13 +153,25 @@ void main() {
     );
   });
 
-  test('reports an unknown function and any other failure as a crash', () {
+  test('reports an unknown function and a bad JSON line as a crash', () {
     expect(respond('{"fn": "nope.fn"}'), {
       'crash': 'unknown function: nope.fn',
     });
     expect(respond('not json'), {'crash': contains('FormatException')});
-    expect(respond('{"fn": "cpf.isValid", "args": [1]}'), {
-      'crash': isA<String>(),
-    });
   });
+
+  test(
+    'a text argument that is not a string is invalid_input, not a crash',
+    () {
+      expect(respond('{"fn": "cpf.isValid", "args": [1]}'), {
+        'error': {
+          'kind': 'invalid_input',
+          'function': 'cpf.isValid',
+          'message': isNotEmpty,
+          'rule': 'C-NORM-1',
+          'field': 'value',
+        },
+      });
+    },
+  );
 }

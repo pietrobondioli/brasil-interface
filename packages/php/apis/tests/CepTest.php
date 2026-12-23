@@ -130,6 +130,19 @@ final class CepTest extends TestCase
         }
     }
 
+    public function testACepThatIsNotValidUtf8IsInvalidInputBeforeAnyRequest(): void
+    {
+        Http::$transport = static function (): never {
+            self::fail('a request was made');
+        };
+        try {
+            Cep::getAddressInfo("0131\x8000", baseUrl: self::BASE);
+            self::fail('expected invalid_input');
+        } catch (BrasilInterfaceApiException $e) {
+            self::assertSame([ApiErrorKind::InvalidInput, 'cep', 'C-NORM-1'], [$e->kind, $e->field, $e->rule]);
+        }
+    }
+
     public function testAProviderOptionThatIsNotTextIsInvalidArgument(): void
     {
         try {

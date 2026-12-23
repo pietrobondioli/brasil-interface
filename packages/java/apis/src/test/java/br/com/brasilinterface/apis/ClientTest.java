@@ -277,7 +277,7 @@ class ClientTest {
   }
 
   @Test
-  void aMissingCityIsInvalidInputBeforeAnyRequest() {
+  void missingCityIsInvalidInputBeforeAnyRequest() {
     assertEquals(
         ApiErrorKind.INVALID_INPUT,
         assertThrows(

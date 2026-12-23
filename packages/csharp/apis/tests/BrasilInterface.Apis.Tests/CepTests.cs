@@ -206,6 +206,13 @@ public class CepTests
     }
 
     [Fact]
+    public async Task AValidSurrogatePairInCityIsText()
+    {
+        using var script = new Script(Script.Reply(200, "[]"));
+        Assert.Empty(await Cep.GetInfoByAddressAsync("SP", "Sao" + (char)0xD83D + (char)0xDE00, "Paulista", null, script.Http));
+    }
+
+    [Fact]
     public async Task AProviderGivenAsClientOptionsKeepsIt()
     {
         ClientOptions options = new Cep.GetAddressInfoOptions { Provider = (Provider)99 };

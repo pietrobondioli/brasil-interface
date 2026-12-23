@@ -354,13 +354,14 @@ mod tests {
     fn a_cnpj_zip_code_is_eight_digits() {
         let company = |cep: &str| {
             let json = format!(
-                r#"{{"cnpj":"00000000000191","razao_social":"r","nome_fantasia":"","descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":null,"municipio":"m","uf":"DF","cep":"{cep}"}}"#
+                r#"{{"cnpj":"00000000000191","razao_social":"r","nome_fantasia":"","descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":null,"municipio":"m","uf":"DF","cep":{cep}}}"#
             );
             serde_json::from_str::<CnpjInfo>(&json).map(|c| c.zip_code)
         };
-        assert_eq!(company("70040912").ok().as_deref(), Some("70040912"));
-        assert!(company("7004091").is_err());
-        assert!(company("7004-0912").is_err());
+        assert_eq!(company(r#""70040912""#).ok().as_deref(), Some("70040912"));
+        assert!(company(r#""7004091""#).is_err());
+        assert!(company(r#""7004-0912""#).is_err());
+        assert!(company("70040912").is_err());
     }
 
     #[test]

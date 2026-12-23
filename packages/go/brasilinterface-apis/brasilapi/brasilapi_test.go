@@ -109,7 +109,8 @@ func TestCnpj(t *testing.T) {
 	wantKind(t, err, apis.KindUpstream)
 	_, err = brasilapi.Cnpj(context.Background(), "00000000000191",
 		serve(t, one(cnpjPath, `{"cnpj":"00000000000191","razao_social":"X","nome_fantasia":"",`+
-			`"descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":1,"municipio":"","uf":"","cep":"70040912"}`)))
+			`"descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":1,`+
+			`"municipio":"","uf":"","cep":"70040912"}`)))
 	wantKind(t, err, apis.KindUpstream)
 }
 
