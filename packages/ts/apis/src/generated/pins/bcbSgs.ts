@@ -14,3 +14,14 @@ export const optsBcbSgsGetSeries: ClientOptions = {
   timeout: 10_000,
   userAgent: "brasil-interface/<version>",
 };
+type PinBcbSgsSelic = (
+  startDate: string,
+  endDate: string,
+  options?: ClientOptions,
+) => Promise<readonly bcbSgs.SeriesPoint[]>;
+export const pinBcbSgsSelic: PinBcbSgsSelic = bcbSgs.selic;
+export const optsBcbSgsSelic: ClientOptions = {
+  baseUrl: "https://api.bcb.gov.br",
+  timeout: 10_000,
+  userAgent: "brasil-interface/<version>",
+};

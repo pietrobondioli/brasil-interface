@@ -26,3 +26,23 @@ class PinBcbSgsGetSeries(Protocol):
 
 
 pin_bcb_sgs_get_series: PinBcbSgsGetSeries = bcb_sgs.get_series
+
+
+class PinBcbSgsSelic(Protocol):
+    """Signature of bcbSgs.selic. pyright checks the library against it."""
+
+    def __call__(
+        self,
+        start_date: str,
+        end_date: str,
+        /,
+        *,
+        base_url: str | None = None,
+        timeout: float = 10,
+        user_agent: str | None = None,
+    ) -> list[bcb_sgs.SeriesPoint]:
+        """Call the function."""
+        ...
+
+
+pin_bcb_sgs_selic: PinBcbSgsSelic = bcb_sgs.selic

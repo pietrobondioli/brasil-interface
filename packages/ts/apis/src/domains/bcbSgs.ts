@@ -67,22 +67,15 @@ async function windowPoints(client: Client, path: string): Promise<SeriesPoint[]
   return body.map((item) => pointOf(fn, item));
 }
 
-/**
- * Values of an SGS series (Banco Central do Brasil) between two ISO dates, both included, in date order.
- * A range longer than ten years is split into several requests. Throws {@link BrasilInterfaceApiError}:
- * `invalid_argument` for a bad code or option, `invalid_input` for a bad date, and a network or upstream kind when the call fails.
- */
-export async function getSeries(
+/** The points of one series between two dates, in date order (R2 to R11). `fn` is the spec id of the caller. */
+async function series(
+  fn: string,
   code: number,
   startDate: string,
   endDate: string,
-  options?: ClientOptions,
+  options: ClientOptions | undefined,
 ): Promise<readonly SeriesPoint[]> {
-  const fn = "bcbSgs.getSeries";
   const client = clientOf(fn, BASE_URL, options);
-  if (!Number.isSafeInteger(code) || code < 1) {
-    throw badArgument(fn, "code", "bcbSgs.R1", "code must be 1 or more");
-  }
   const start = dateOf(fn, "startDate", startDate);
   const end = dateOf(fn, "endDate", endDate);
   if (start > end) {
@@ -95,4 +88,35 @@ export async function getSeries(
     points.push(...(await windowPoints(client, path)));
   }
   return points.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/**
+ * Values of an SGS series (Banco Central do Brasil) between two ISO dates, both included, in date order.
+ * A range longer than ten years is split into several requests. Throws {@link BrasilInterfaceApiError}:
+ * `invalid_argument` for a bad code or option, `invalid_input` for a bad date, and a network or upstream kind when the call fails.
+ */
+export async function getSeries(
+  code: number,
+  startDate: string,
+  endDate: string,
+  options?: ClientOptions,
+): Promise<readonly SeriesPoint[]> {
+  const fn = "bcbSgs.getSeries";
+  clientOf(fn, BASE_URL, options);
+  if (!Number.isSafeInteger(code) || code < 1) {
+    throw badArgument(fn, "code", "bcbSgs.R1", "code must be 1 or more");
+  }
+  return series(fn, code, startDate, endDate, options);
+}
+
+/**
+ * The daily Selic rate (SGS series 11, in % a.d.) between two ISO dates, in date order (bcbSgs.R11).
+ * Same checks and errors as {@link getSeries}.
+ */
+export async function selic(
+  startDate: string,
+  endDate: string,
+  options?: ClientOptions,
+): Promise<readonly SeriesPoint[]> {
+  return series("bcbSgs.selic", 11, startDate, endDate, options);
 }
