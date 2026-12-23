@@ -1,14 +1,14 @@
 """Reference client for bcbPtax.getRate (domains/bcbPtax/rules.pt-br.md), run against recorded fixtures."""
 
 import datetime as dt
-import re
-from typing import Any
+from typing import Any, cast
 
 from bcbsgs import iso
-from network import base_url, get
-from norm import CAP, JSON, RefError, trim
+from network import NOT_FOUND, Http, base_url, get
+from norm import CAP, RefError, trim
 
 CLOSING = "Fechamento PTAX"  # bcbPtax.R4: the closing bulletin
+CODE_LENGTH = 3  # bcbPtax.R1: a currency code is three letters
 ALPHA = {chr(c) for c in range(ord("A"), ord("Z") + 1)}
 
 
@@ -21,7 +21,7 @@ def currency_of(raw: object) -> str:
     except UnicodeEncodeError:  # a lone surrogate is not text (C-NORM-1)
         raise RefError(kind="invalid_input") from None
     text = trim(raw).translate({c: c - 32 for c in range(ord("a"), ord("z") + 1)})
-    if len(text) != 3 or not set(text) <= ALPHA:
+    if len(text) != CODE_LENGTH or not set(text) <= ALPHA:
         raise RefError(kind="invalid_argument")
     return text
 
@@ -38,25 +38,31 @@ def decimal_of(v: object) -> str:
     return text
 
 
-def closing_rate(body: JSON) -> dict[str, Any] | None:
-    """bcbPtax.R4 and R5: the latest closing bulletin of the day, or None when there is none."""
-    if not isinstance(body, dict) or not isinstance(body.get("value"), list):
+def value_list(body: object) -> list[object]:
+    """Return the `value` list of a reply, or raise upstream (bcbPtax.R4, bcbFocus.R3)."""
+    value = cast("dict[str, object]", body).get("value") if isinstance(body, dict) else None
+    if not isinstance(value, list):
         raise RefError(kind="upstream")
+    return cast("list[object]", value)
+
+
+def closing_rate(body: object) -> dict[str, Any] | None:
+    """bcbPtax.R4 and R5: the latest closing bulletin of the day, or None when there is none."""
     rows: list[dict[str, Any]] = []
-    for r in body["value"]:
-        if not isinstance(r, dict) or not isinstance(r.get("tipoBoletim"), str):
+    for item in value_list(body):
+        if not isinstance(item, dict):
             raise RefError(kind="upstream")
-        if not isinstance(r.get("dataHoraCotacao"), str):
+        r = cast("dict[str, Any]", item)
+        if not isinstance(r.get("tipoBoletim"), str) or not isinstance(r.get("dataHoraCotacao"), str):
             raise RefError(kind="upstream")
         rows.append(r)
     closing = [r for r in rows if r["tipoBoletim"] == CLOSING]
     if not closing:
         return None
-    best = max(closing, key=lambda r: r["dataHoraCotacao"])
-    return best
+    return max(closing, key=lambda r: r["dataHoraCotacao"])
 
 
-def answer(contract: dict[str, Any], case: dict[str, Any], http: Any) -> dict[str, object]:
+def answer(contract: dict[str, Any], case: dict[str, Any], http: Http) -> dict[str, object]:
     """Answer one bcbPtax.getRate case with `returns`, or raise the error kind (options, currency, date: R8)."""
     del contract  # the request is fixed by bcbPtax.R3
     a = case["args"]
@@ -68,8 +74,8 @@ def answer(contract: dict[str, Any], case: dict[str, Any], http: Any) -> dict[st
         f"{base}/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)"
         f"?@moeda='{code}'&@dataCotacao='{day.month:02d}-{day.day:02d}-{day.year:04d}'&$format=json"
     )
-    status, body = get(http, url, also=(404,))
-    if status == 404:
+    status, body = get(http, url, also=(NOT_FOUND,))
+    if status == NOT_FOUND:
         raise RefError(kind="not_found")
     row = closing_rate(body)
     if row is None:
