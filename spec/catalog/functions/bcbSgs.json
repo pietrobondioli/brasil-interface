@@ -32,7 +32,7 @@
     "partialHolds": [],
     "doc": "written",
     "provenance": "consensus",
-    "sourceStatus": "read",
+    "sourceStatus": "unconfirmed",
     "sources": [
       "bcb-dados-abertos-selic-11",
       "bcb-sgs-soap-11"
@@ -52,7 +52,7 @@
     "partialHolds": [],
     "doc": "written",
     "provenance": "consensus",
-    "sourceStatus": "read",
+    "sourceStatus": "unconfirmed",
     "sources": [
       "bcb-sgs-soap-433"
     ],
@@ -71,7 +71,7 @@
     "partialHolds": [],
     "doc": "written",
     "provenance": "consensus",
-    "sourceStatus": "read",
+    "sourceStatus": "unconfirmed",
     "sources": [
       "bcb-sgs-soap-12"
     ],

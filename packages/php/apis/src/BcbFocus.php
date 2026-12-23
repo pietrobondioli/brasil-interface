@@ -33,7 +33,7 @@ final class BcbFocus
         // The OData string literal doubles each quote; the value is then percent-encoded (bcbFocus.R2).
         $filter = 'Indicador%20eq%20%27' . \rawurlencode(\str_replace("'", "''", $name)) . '%27';
         $path = self::PATH . "?\$filter={$filter}&\$orderby=Data%20desc,DataReferencia%20desc&\$format=json";
-        $body = Http::getJson($client, $path, null, true);
+        $body = Http::getJson($client, $path, null, true, 'bcbFocus.R6');
         $value = $body instanceof \stdClass ? ($body->value ?? null) : null;
         if (!\is_array($value)) {
             throw Http::upstream($fn, 'the reply has an unknown shape');
@@ -81,8 +81,8 @@ final class BcbFocus
             standardDeviation: $row->decimal('DesvioPadrao'),
             min: self::sentNull($fn, $value, 'Minimo') ? null : $row->decimal('Minimo'),
             max: self::sentNull($fn, $value, 'Maximo') ? null : $row->decimal('Maximo'),
-            respondents: self::sentNull($fn, $value, 'numeroRespondentes') ? null : self::wholeOf($fn, $value, 'numeroRespondentes'),
-            baseCount: self::wholeOf($fn, $value, 'baseCalculo'),
+            respondents: self::sentNull($fn, $value, 'numeroRespondentes') ? null : self::wholeOf($fn, $row, 'numeroRespondentes'),
+            baseCount: self::wholeOf($fn, $row, 'baseCalculo'),
         );
     }
 
@@ -99,19 +99,14 @@ final class BcbFocus
         return $row->{$name} === null;
     }
 
-    /**
-     * A whole number (bcbFocus.R3), read from the text of its JSON number, so that `16.0` and `1e3` are not whole.
-     * The number arrives as {"\u0001": text} (Http::numbersAsText).
-     */
-    private static function wholeOf(string $fn, \stdClass $row, string $name): int
+    /** A count (bcbFocus.R3): a whole number from 0 to 2^53 - 1, from its decimal text, so 118.0 is 118. */
+    private static function wholeOf(string $fn, Item $row, string $name): int
     {
-        $number = $row->{$name} ?? null;
-        $text = $number instanceof \stdClass && \count(\get_object_vars($number)) === 1 ? ($number->{"\u{1}"} ?? null) : null;
-        $whole = \is_string($text) ? \filter_var($text, FILTER_VALIDATE_INT) : false;
-        if ($whole === false) {
+        $text = $row->decimal($name);
+        if (!\ctype_digit($text) || (float) $text > 9007199254740991.0) {
             throw Http::upstream($fn, 'the reply has an unknown shape');
         }
 
-        return $whole;
+        return (int) $text;
     }
 }

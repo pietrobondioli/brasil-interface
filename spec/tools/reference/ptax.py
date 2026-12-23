@@ -5,7 +5,7 @@ from typing import Any, cast
 
 from bcbsgs import iso
 from network import NOT_FOUND, Http, base_url, get
-from norm import CAP, RefError, trim
+from norm import CAP, RefError, decimal_text, trim
 
 CLOSING = "Fechamento PTAX"  # bcbPtax.R4: the closing bulletin
 CODE_LENGTH = 3  # bcbPtax.R1: a currency code is three letters
@@ -23,18 +23,6 @@ def currency_of(raw: object) -> str:
     text = trim(raw).translate({c: c - 32 for c in range(ord("a"), ord("z") + 1)})
     if len(text) != CODE_LENGTH or not set(text) <= ALPHA:
         raise RefError(kind="invalid_argument")
-    return text
-
-
-def decimal_of(v: object) -> str:
-    """bcbPtax.R4 and bcbFocus.R3: the JSON number's text, no trailing zeros in the fraction, no final point."""
-    if isinstance(v, bool) or not isinstance(v, int | float):
-        raise RefError(kind="upstream")
-    text = str(v) if isinstance(v, int) else repr(v)
-    if "e" in text or "E" in text:
-        raise RefError(kind="upstream")
-    if "." in text:
-        text = text.rstrip("0").rstrip(".")
     return text
 
 
@@ -84,7 +72,7 @@ def answer(contract: dict[str, Any], case: dict[str, Any], http: Http) -> dict[s
         "returns": {
             "date": dt.date.isoformat(day),
             "currency": code,
-            "buy": decimal_of(row.get("cotacaoCompra")),
-            "sell": decimal_of(row.get("cotacaoVenda")),
+            "buy": decimal_text(row.get("cotacaoCompra")),
+            "sell": decimal_text(row.get("cotacaoVenda")),
         }
     }

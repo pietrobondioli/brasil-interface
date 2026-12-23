@@ -44,16 +44,6 @@ pub fn is_decimal(s: &str) -> bool {
     digits(whole.strip_prefix('-').unwrap_or(whole)) && digits(fraction)
 }
 
-/// `-?(0|[1-9][0-9]{0,15})`: a whole number of at most 16 digits (`bcbFocus.R3`).
-pub fn is_whole(s: &str) -> bool {
-    let digits = s.strip_prefix('-').unwrap_or(s);
-    digits == "0"
-        || (!digits.is_empty()
-            && !digits.starts_with('0')
-            && digits.len() <= 16
-            && digits.bytes().all(|b| b.is_ascii_digit()))
-}
-
 /// A decimal in short form (`bcbPtax.R4`): `13.50` gives `13.5`, and `13.0` gives `13`.
 pub fn short_decimal(text: &str) -> String {
     if !text.contains('.') {
@@ -79,12 +69,14 @@ pub fn optional_decimal(client: &Client, raw: &RawValue) -> Result<Option<String
     decimal(client, raw).map(Some)
 }
 
-/// The number of a reply as a whole number (`bcbFocus.R3`). Anything else is `upstream`.
+/// The number of a reply as a count (`bcbFocus.R3`): a whole number from 0 to 2^53 - 1, from its decimal text, so
+/// `118.0` is 118. Anything else is `upstream`.
 pub fn whole(client: &Client, raw: &RawValue) -> Result<i64, ApiError> {
-    let text = raw.get();
+    const MAX: i64 = 9_007_199_254_740_991;
+    let text = decimal(client, raw)?;
     text.parse::<i64>()
         .ok()
-        .filter(|_| is_whole(text))
+        .filter(|n| text.bytes().all(|b| b.is_ascii_digit()) && *n <= MAX)
         .ok_or_else(|| client.error(ApiErrorKind::Upstream, "a number is not a whole number"))
 }
 
@@ -132,21 +124,25 @@ mod tests {
     }
 
     #[test]
-    fn whole_numbers_have_no_fraction_and_at_most_16_digits() {
-        for good in ["0", "-0", "118", "-7", "9999999999999999"] {
-            assert!(is_whole(good), "{good}");
-        }
-        for bad in [
-            "",
-            "-",
-            "00",
-            "01",
-            "118.0",
-            "1e2",
-            "10000000000000000",
-            "+1",
+    fn counts_are_whole_in_value_from_0_to_2_to_the_53_minus_1() {
+        let client = Client::new(
+            "bcbFocus.getExpectations",
+            "http://localhost",
+            ClientOptions::default(),
+        )
+        .unwrap();
+        for (text, want) in [
+            ("0", 0),
+            ("118", 118),
+            ("118.0", 118),
+            ("9007199254740991", 9_007_199_254_740_991),
         ] {
-            assert!(!is_whole(bad), "{bad}");
+            let raw = RawValue::from_string(text.to_owned()).unwrap();
+            assert_eq!(whole(&client, &raw).unwrap(), want, "{text}");
+        }
+        for bad in ["-1", "118.5", "9007199254740992", "1e300", "-0.5"] {
+            let raw = RawValue::from_string(bad.to_owned()).unwrap();
+            assert!(whole(&client, &raw).is_err(), "{bad}");
         }
     }
 
@@ -178,9 +174,9 @@ mod tests {
             Some("3".to_owned())
         );
         assert_eq!(whole(&client, &raw("118")).unwrap(), 118);
-        assert_eq!(whole(&client, &raw("-7")).unwrap(), -7);
+        assert_eq!(whole(&client, &raw("118.0")).unwrap(), 118);
         assert_eq!(
-            whole(&client, &raw("118.0")).unwrap_err().kind,
+            whole(&client, &raw("-7")).unwrap_err().kind,
             ApiErrorKind::Upstream
         );
         assert_eq!(

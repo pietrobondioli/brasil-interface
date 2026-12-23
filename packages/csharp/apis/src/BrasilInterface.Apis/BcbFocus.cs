@@ -54,7 +54,7 @@ public static class BcbFocus
         Client client = Http.ClientOf(Fn, DefaultRoot, options);
         string text = IndicatorOf(indicator);
         string path = $"{RowsPath}?$filter=Indicador%20eq%20%27{LiteralOf(text)}%27&$orderby=Data%20desc,DataReferencia%20desc&$format=json";
-        JsonElement? body = await Http.GetJsonAsync(http, client, path, cancellationToken).ConfigureAwait(false);
+        JsonElement? body = await Http.GetJsonAsync(http, client, path, cancellationToken, notFoundRule: "bcbFocus.R6").ConfigureAwait(false);
         return new Item(Fn, body).Items("value").Select(Row).ToList();
     }
 
@@ -121,7 +121,7 @@ public static class BcbFocus
             row.DecimalText("DesvioPadrao"),
             row.OptDecimalText("Minimo"),
             row.OptDecimalText("Maximo"),
-            row.OptInt("numeroRespondentes"),
-            row.OptInt("baseCalculo") ?? throw Item.Mismatch(Fn));
+            row.OptCount("numeroRespondentes"),
+            row.OptCount("baseCalculo") ?? throw Item.Mismatch(Fn));
     }
 }

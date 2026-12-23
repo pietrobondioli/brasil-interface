@@ -50,13 +50,13 @@ function indicatorOf(fn: string, value: unknown): string {
   return text;
 }
 
-/** A whole number (bcbFocus.R3): an integer JSON number, else `upstream`. */
+/** A count (bcbFocus.R3): a whole number from 0 to 2^53 - 1, from its decimal text (118.0 is 118), else `upstream`. */
 function wholeOf(fn: string, item: Item, name: string): number {
-  const value = Number(item.decimal(name));
-  if (!Number.isSafeInteger(value)) {
+  const text = item.decimal(name);
+  if (!/^[0-9]+$/.test(text) || Number(text) > Number.MAX_SAFE_INTEGER) {
     throw mismatch(fn);
   }
-  return value;
+  return Number(text);
 }
 
 /** A decimal field that the reply may send as null (bcbFocus.R3). */

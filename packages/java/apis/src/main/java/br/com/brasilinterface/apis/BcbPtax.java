@@ -48,7 +48,7 @@ public final class BcbPtax {
             + "'&@dataCotacao='"
             + MDY.format(day)
             + "'&$format=json";
-    Object body = Http.getJsonKeepingNumbers(client, path);
+    Object body = Http.getJsonKeepingNumbers(client, path, "bcbPtax.R6");
     return closingOf(body)
         .map(
             row ->

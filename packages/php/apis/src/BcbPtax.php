@@ -39,7 +39,7 @@ final class BcbPtax
         $path = '/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)'
             . "?@moeda='{$code}'&@dataCotacao='{$month}-{$day}-{$year}'"
             . '&$format=json';
-        $closing = self::closingOf($fn, Http::getJson($client, $path, null, true));
+        $closing = self::closingOf($fn, Http::getJson($client, $path, null, true, 'bcbPtax.R6'));
         if ($closing === null) {
             return null;
         }

@@ -150,7 +150,7 @@ pub fn get_expectations_with(
         "/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?$filter=Indicador%20eq%20%27{}%27&$orderby=Data%20desc,DataReferencia%20desc&$format=json",
         literal_of(name)
     );
-    let body = client.get_body(&path, None)?;
+    let body = client.get_body_or_404(&path, None, "bcbFocus.R6")?;
     let reply: Reply = client.read(&body)?;
     reply
         .value

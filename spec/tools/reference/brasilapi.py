@@ -5,7 +5,7 @@ from collections.abc import Callable
 from typing import Any
 
 from network import NOT_FOUND, Http, base_url, get
-from norm import CAP, JSON, RefError, is_digits, trim
+from norm import CAP, JSON, RefError, decimal_text, is_digits, trim
 
 BASE = "https://brasilapi.com.br"
 BAD_REQUEST = 400
@@ -112,16 +112,11 @@ def participant_of(p: dict[str, Any]) -> dict[str, Any]:
 
 def decimal_of(v: object) -> str:
     """brasilApi.R18: the JSON number as a decimal string; an exponent or a non-number is upstream."""
-    if isinstance(v, bool) or not isinstance(v, int | float):
+    try:
+        return decimal_text(v)
+    except RefError:
         msg = "valor"
-        raise TypeError(msg)
-    if isinstance(v, int):
-        return str(v)
-    text = repr(v)
-    if "e" in text or "E" in text:
-        msg = "valor"
-        raise TypeError(msg)
-    return text
+        raise TypeError(msg) from None
 
 
 def rate_of(r: dict[str, Any]) -> dict[str, Any]:

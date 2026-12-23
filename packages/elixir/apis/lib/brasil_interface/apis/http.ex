@@ -154,14 +154,15 @@ defmodule BrasilInterface.Apis.Http do
 
   defp outcome({:error, error}, _client, _path, _refusal, _attempt), do: {:error, error}
 
-  @doc "The JSON of a 2xx reply. A 404 is not_found. `keep_numbers` reads each number as its text (see numbers_as_text)."
-  @spec get_json(map(), String.t(), refusal(), boolean()) :: {:ok, term()} | {:error, Error.t()}
-  def get_json(client, path, refusal \\ nil, keep_numbers \\ false) do
+  @doc "The JSON of a 2xx reply. A 404 is not_found under `not_found_rule`. `keep_numbers` reads each number as its text (see numbers_as_text)."
+  @spec get_json(map(), String.t(), refusal(), boolean(), String.t()) ::
+          {:ok, term()} | {:error, Error.t()}
+  def get_json(client, path, refusal \\ nil, keep_numbers \\ false, not_found_rule \\ "C-ERR-2") do
     with {:ok, reply} <- get(client, path, refusal) do
       if reply.status == 404,
         do:
           {:error,
-           Error.new(:not_found, client.function, "#{client.function}: HTTP 404", "C-ERR-2")},
+           Error.new(:not_found, client.function, "#{client.function}: HTTP 404", not_found_rule)},
         else: {:ok, json(reply.text, keep_numbers)}
     end
   end

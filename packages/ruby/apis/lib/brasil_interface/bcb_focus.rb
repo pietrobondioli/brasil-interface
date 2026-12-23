@@ -12,7 +12,7 @@ module BrasilInterface
     ORDER = "$orderby=Data%20desc,DataReferencia%20desc&$format=json"
     # Every field a row sends, null or not. An absent field is upstream, a null one is none (bcbFocus.R3).
     FIELDS = %w[Indicador IndicadorDetalhe Data DataReferencia Media Mediana DesvioPadrao Minimo Maximo numeroRespondentes baseCalculo].freeze
-    INTEGER = /\A-?(?:0|[1-9][0-9]*)\z/
+    COUNT_MAX = 2**53 - 1
 
     module_function
 
@@ -53,8 +53,8 @@ module BrasilInterface
       Expectation.new(indicator: row.text("Indicador"), detail: row.opt_text("IndicadorDetalhe"), survey_date: row.text("Data"),
         reference_year: row.text("DataReferencia"), mean: row.decimal("Media"), median: row.decimal("Mediana"),
         standard_deviation: row.decimal("DesvioPadrao"), min: optional_decimal(row, raw, "Minimo"),
-        max: optional_decimal(row, raw, "Maximo"), respondents: integer_of(fn, row, raw, "numeroRespondentes"),
-        base_count: integer_of(fn, row, raw, "baseCalculo") || raise(Apis::Http.mismatch(fn)))
+        max: optional_decimal(row, raw, "Maximo"), respondents: count_of(fn, row, raw, "numeroRespondentes"),
+        base_count: count_of(fn, row, raw, "baseCalculo") || raise(Apis::Http.mismatch(fn)))
     end
 
     # A decimal field, or nil when the reply sends null.
@@ -62,17 +62,17 @@ module BrasilInterface
       row.decimal(name) unless raw[name].nil?
     end
 
-    # An integer field, or nil when the reply sends null. The body keeps numbers as text, so the text is read here.
-    def integer_of(fn, row, raw, name)
+    # A count, or nil when the reply sends null: a whole number from 0 to 2^53 - 1 from its decimal text, so 118.0 is 118.
+    def count_of(fn, row, raw, name)
       return nil if raw[name].nil?
 
-      text = row.number_text(raw[name])
-      raise Apis::Http.mismatch(fn) unless text&.match?(INTEGER)
+      text = row.decimal(name)
+      raise Apis::Http.mismatch(fn) unless text.match?(/\A[0-9]+\z/) && text.to_i <= COUNT_MAX
 
-      Integer(text, 10)
+      text.to_i
     end
 
-    private_class_method :indicator_of, :expectation_of, :optional_decimal, :integer_of
-    private_constant :BASE_URL, :PATH, :ORDER, :FIELDS, :INTEGER
+    private_class_method :indicator_of, :expectation_of, :optional_decimal, :count_of
+    private_constant :BASE_URL, :PATH, :ORDER, :FIELDS, :COUNT_MAX
   end
 end

@@ -126,7 +126,7 @@ pub fn get_rate_with(
     let path = format!(
         "/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='{code}'&@dataCotacao='{month:02}-{of_day:02}-{year:04}'&$format=json"
     );
-    let body = client.get_body(&path, None)?;
+    let body = client.get_body_or_404(&path, None, "bcbPtax.R6")?;
     let reply: Reply = client.read(&body)?;
     let Some(row) = closing_of(&client, &reply.value)? else {
         return Ok(None);

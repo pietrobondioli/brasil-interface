@@ -109,14 +109,19 @@ final class Http
     }
 
     /**
-     * The JSON of a 2xx reply: objects are stdClass, arrays are lists. A 404 raises not_found. With $keepNumbers each
+     * The JSON of a 2xx reply: objects are stdClass, arrays are lists. A 404 raises not_found under $notFoundRule. With $keepNumbers each
      * number is read as its text (numbersAsText).
      */
-    public static function getJson(Client $client, string $path, ?Refusal $refusal = null, bool $keepNumbers = false): mixed
-    {
+    public static function getJson(
+        Client $client,
+        string $path,
+        ?Refusal $refusal = null,
+        bool $keepNumbers = false,
+        string $notFoundRule = 'C-ERR-2',
+    ): mixed {
         $reply = self::get($client, $path, $refusal);
         if ($reply->status === 404) {
-            throw new BrasilInterfaceApiException(ApiErrorKind::NotFound, $client->fn, "{$client->fn}: HTTP 404", rule: 'C-ERR-2');
+            throw new BrasilInterfaceApiException(ApiErrorKind::NotFound, $client->fn, "{$client->fn}: HTTP 404", rule: $notFoundRule);
         }
 
         return \json_decode($keepNumbers ? self::numbersAsText($reply->body) : $reply->body);

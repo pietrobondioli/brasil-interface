@@ -6,14 +6,13 @@ import (
 	"context"
 	"encoding/json"
 	"net/url"
-	"regexp"
-	"strconv"
 	"strings"
 	"unicode/utf8"
 
 	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/calendar"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/client"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/jsonnum"
 )
 
 const (
@@ -22,11 +21,6 @@ const (
 	route    = "/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais"
 	order    = "$orderby=Data%20desc,DataReferencia%20desc&$format=json"
 	jsonNull = "null"
-)
-
-var (
-	decimalForm = regexp.MustCompile(`^-?\d+(\.\d+)?$`)
-	integerForm = regexp.MustCompile(`^-?\d+$`)
 )
 
 // Expectation is one annual row of a survey. Decimals are texts, as the BCB writes them. Detail, Min, Max and
@@ -176,11 +170,11 @@ func (r *reader) optText(raw json.RawMessage) *string {
 	return &s
 }
 
-// decimal is a JSON number with no exponent, as short decimal text (bcbFocus.R3, brasilApi.R18).
+// decimal is a JSON number with no exponent, as short decimal text (bcbFocus.R3, bcbPtax.R4).
 func (r *reader) decimal(raw json.RawMessage) string {
-	ok := decimalForm.Match(raw)
+	text, ok := jsonnum.Short(raw)
 	r.ok = r.ok && ok
-	return shortDecimal(string(raw))
+	return text
 }
 
 // optDecimal is a decimal, or nil for null.
@@ -192,10 +186,10 @@ func (r *reader) optDecimal(raw json.RawMessage) *string {
 	return &s
 }
 
-// count is a JSON number that is a whole number.
+// count is a count: a whole number from 0 to 2^53 - 1 (bcbFocus.R3).
 func (r *reader) count(raw json.RawMessage) int64 {
-	n, err := strconv.ParseInt(string(raw), 10, 64)
-	r.ok = r.ok && integerForm.Match(raw) && err == nil
+	n, ok := jsonnum.Count(raw)
+	r.ok = r.ok && ok
 	return n
 }
 
@@ -206,12 +200,4 @@ func (r *reader) optCount(raw json.RawMessage) *int64 {
 	}
 	n := r.count(raw)
 	return &n
-}
-
-// shortDecimal drops the zeros after the point, and the point when nothing follows it: 13.50 is 13.5, 13.0 is 13.
-func shortDecimal(text string) string {
-	if !strings.Contains(text, ".") {
-		return text
-	}
-	return strings.TrimRight(strings.TrimRight(text, "0"), ".")
 }

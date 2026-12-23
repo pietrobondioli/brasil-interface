@@ -421,7 +421,136 @@
      }
     }
    }
-  ]
+  ],
+  "getExpectations-x017": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?$filter=Indicador%20eq%20%27IPCA%27&$orderby=Data%20desc,DataReferencia%20desc&$format=json"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json;charset=UTF-8"
+     },
+     "body": {
+      "@odata.context": "x",
+      "value": [
+       {
+        "Indicador": "IPCA",
+        "IndicadorDetalhe": null,
+        "Data": "2026-12-18",
+        "DataReferencia": "2030",
+        "Media": 3.8708,
+        "Mediana": 4.3,
+        "DesvioPadrao": 0.5804,
+        "Minimo": 3,
+        "Maximo": 6.78,
+        "numeroRespondentes": 9007199254740991,
+        "baseCalculo": 9007199254740991
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "getExpectations-x018": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?$filter=Indicador%20eq%20%27IPCA%27&$orderby=Data%20desc,DataReferencia%20desc&$format=json"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json;charset=UTF-8"
+     },
+     "body": {
+      "@odata.context": "x",
+      "value": [
+       {
+        "Indicador": "IPCA",
+        "IndicadorDetalhe": null,
+        "Data": "2026-12-18",
+        "DataReferencia": "2030",
+        "Media": 3.8708,
+        "Mediana": 4.3,
+        "DesvioPadrao": 0.5804,
+        "Minimo": 3,
+        "Maximo": 6.78,
+        "numeroRespondentes": 9007199254740992,
+        "baseCalculo": 0
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "getExpectations-x019": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?$filter=Indicador%20eq%20%27IPCA%27&$orderby=Data%20desc,DataReferencia%20desc&$format=json"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json;charset=UTF-8"
+     },
+     "body": {
+      "@odata.context": "x",
+      "value": [
+       {
+        "Indicador": "IPCA",
+        "IndicadorDetalhe": null,
+        "Data": "2026-12-18",
+        "DataReferencia": "2030",
+        "Media": 3.8708,
+        "Mediana": 4.3,
+        "DesvioPadrao": 0.5804,
+        "Minimo": 3,
+        "Maximo": 6.78,
+        "numeroRespondentes": 118.0,
+        "baseCalculo": 0
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "getExpectations-x020": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?$filter=Indicador%20eq%20%27IPCA%27&$orderby=Data%20desc,DataReferencia%20desc&$format=json"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json;charset=UTF-8"
+     },
+     "body": {
+      "@odata.context": "x",
+      "value": [
+       {
+        "Indicador": "IPCA",
+        "IndicadorDetalhe": null,
+        "Data": "2026-12-18",
+        "DataReferencia": "2030",
+        "Media": 3.8708,
+        "Mediana": 4.3,
+        "DesvioPadrao": 0.5804,
+        "Minimo": 3,
+        "Maximo": 6.78,
+        "numeroRespondentes": 118.5,
+        "baseCalculo": 0
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "getExpectations-x021": []
  },
  "cases": [
   {
@@ -704,6 +833,110 @@
     "bcbFocus.R3"
    ],
    "fixture": "getExpectations-x016"
+  },
+  {
+   "id": "bcbFocus.getExpectations.x017",
+   "fn": "bcbFocus.getExpectations",
+   "args": [
+    "IPCA"
+   ],
+   "expect": {
+    "returns": [
+     {
+      "indicator": "IPCA",
+      "detail": null,
+      "surveyDate": "2026-12-18",
+      "referenceYear": "2030",
+      "mean": "3.8708",
+      "median": "4.3",
+      "standardDeviation": "0.5804",
+      "min": "3",
+      "max": "6.78",
+      "respondents": 9007199254740991,
+      "baseCount": 9007199254740991
+     }
+    ]
+   },
+   "rules": [
+    "bcbFocus.R3"
+   ],
+   "fixture": "getExpectations-x017"
+  },
+  {
+   "id": "bcbFocus.getExpectations.x018",
+   "fn": "bcbFocus.getExpectations",
+   "args": [
+    "IPCA"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbFocus.R3"
+   ],
+   "fixture": "getExpectations-x018"
+  },
+  {
+   "id": "bcbFocus.getExpectations.x019",
+   "fn": "bcbFocus.getExpectations",
+   "args": [
+    "IPCA"
+   ],
+   "expect": {
+    "returns": [
+     {
+      "indicator": "IPCA",
+      "detail": null,
+      "surveyDate": "2026-12-18",
+      "referenceYear": "2030",
+      "mean": "3.8708",
+      "median": "4.3",
+      "standardDeviation": "0.5804",
+      "min": "3",
+      "max": "6.78",
+      "respondents": 118,
+      "baseCount": 0
+     }
+    ]
+   },
+   "rules": [
+    "bcbFocus.R3"
+   ],
+   "fixture": "getExpectations-x019"
+  },
+  {
+   "id": "bcbFocus.getExpectations.x020",
+   "fn": "bcbFocus.getExpectations",
+   "args": [
+    "IPCA"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbFocus.R3"
+   ],
+   "fixture": "getExpectations-x020"
+  },
+  {
+   "id": "bcbFocus.getExpectations.x021",
+   "fn": "bcbFocus.getExpectations",
+   "args": [
+    "  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  "
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "bcbFocus.R1"
+   ],
+   "fixture": "getExpectations-x021"
   }
  ]
 }

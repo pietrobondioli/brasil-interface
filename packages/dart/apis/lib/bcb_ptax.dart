@@ -51,7 +51,13 @@ final RegExp _threeLetters = RegExp(r'^[A-Za-z]{3}$');
 /// well-formed text, trimmed, then three ASCII letters in upper case.
 String _currencyOf(String fn, String value) {
   final code = trim(
-    underCap(fn, 'currency', value, kind: ErrorKind.invalidInput),
+    underCap(
+      fn,
+      'currency',
+      value,
+      rule: 'bcbPtax.R1',
+      kind: ErrorKind.invalidInput,
+    ),
   );
   if (!_threeLetters.hasMatch(code)) {
     throw badArgument(
@@ -113,7 +119,12 @@ Future<PtaxRate?> getRate(
   final path =
       '/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)'
       "?@moeda='$code'&@dataCotacao='$monthFirst'&\$format=json";
-  final body = await getJson(client, path, keepNumbers: true);
+  final body = await getJson(
+    client,
+    path,
+    keepNumbers: true,
+    notFoundRule: 'bcbPtax.R6',
+  );
   final row = _closingOf(fn, body);
   if (row == null) return null;
   return PtaxRate(

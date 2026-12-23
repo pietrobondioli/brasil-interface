@@ -24,7 +24,7 @@ defmodule BrasilInterface.BcbFocus do
 
     with {:ok, client} <- Http.client(fun, @base_url, opts),
          {:ok, name} <- indicator_of(fun, indicator),
-         {:ok, body} <- Http.get_json(client, path(name), nil, true) do
+         {:ok, body} <- Http.get_json(client, path(name), nil, true, "bcbFocus.R6") do
       Http.shaped(fun, fn -> expectations(fun, body) end)
     end
   end

@@ -86,7 +86,13 @@ const String _unreserved =
 /// points, well-formed, and not empty.
 String _indicatorOf(String fn, String value) {
   final text = trim(
-    underCap(fn, 'indicator', value, kind: ErrorKind.invalidInput),
+    underCap(
+      fn,
+      'indicator',
+      value,
+      rule: 'bcbFocus.R1',
+      kind: ErrorKind.invalidInput,
+    ),
   );
   if (text.isEmpty) {
     throw badArgument(fn, 'indicator', 'bcbFocus.R1', 'indicator is empty');
@@ -152,7 +158,12 @@ Future<List<Expectation>> getExpectations(
   final path =
       '$_path?\$filter=Indicador%20eq%20%27$literal%27'
       r'&$orderby=Data%20desc,DataReferencia%20desc&$format=json';
-  final body = await getJson(client, path, keepNumbers: true);
+  final body = await getJson(
+    client,
+    path,
+    keepNumbers: true,
+    notFoundRule: 'bcbFocus.R6',
+  );
   return [
     for (final raw in Item(fn, body).array('value')) _expectationOf(fn, raw),
   ];

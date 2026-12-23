@@ -17,8 +17,9 @@ final class Item {
   // The key that wraps a number's text (Json.numbersAsText): a JSON escape in the body, the
   // character here.
   static final String NUMBER_KEY = "\u0001";
+  private static final Pattern COUNT = Pattern.compile("[0-9]{1,16}");
+  private static final long MAX_COUNT = 9_007_199_254_740_991L; // 2^53 - 1 (bcbFocus.R3)
   private static final Pattern SHORT_DECIMAL = Pattern.compile("-?[0-9]+(?:\\.[0-9]+)?");
-  private static final Pattern WHOLE = Pattern.compile("-?(?:0|[1-9][0-9]{0,15})");
   private final String fn;
   private final Map<?, ?> fields;
 
@@ -105,15 +106,15 @@ final class Item {
   }
 
   /**
-   * The whole-number field {@code name}, read from the number's text (so {@code 1.5} and {@code
-   * 1.0} are not whole), or empty when the reply sends null (bcbFocus.R3).
+   * The count {@code name}: a whole number from 0 to 2^53 - 1, from its decimal text (so {@code
+   * 118.0} is 118), or empty when the reply sends null (bcbFocus.R3).
    */
   Optional<Long> optWhole(String name) {
     if (nullField(name)) {
       return Optional.empty();
     }
-    String text = numberText(field(name));
-    if (text == null || !WHOLE.matcher(text).matches()) {
+    String text = decimal(name);
+    if (!COUNT.matcher(text).matches() || Long.parseLong(text) > MAX_COUNT) {
       throw Http.mismatch(fn);
     }
     return Optional.of(Long.parseLong(text));

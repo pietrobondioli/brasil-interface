@@ -24,7 +24,7 @@ defmodule BrasilInterface.BcbPtax do
     with {:ok, client} <- Http.client(fun, @base_url, opts),
          {:ok, code} <- currency_of(fun, currency),
          {:ok, _day} <- date_of(fun, date),
-         {:ok, body} <- Http.get_json(client, path(code, date), nil, true) do
+         {:ok, body} <- Http.get_json(client, path(code, date), nil, true, "bcbPtax.R6") do
       Http.shaped(fun, fn -> PtaxRate.from_reply(fun, body, code, date) end)
     end
   end

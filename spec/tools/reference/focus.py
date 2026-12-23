@@ -6,9 +6,10 @@ from typing import Any, cast
 from urllib.parse import quote
 
 from network import NOT_FOUND, Http, base_url, get
-from norm import CAP, RefError, trim
-from ptax import decimal_of, value_list
+from norm import CAP, RefError, decimal_text, is_digits, trim
+from ptax import value_list
 
+WHOLE_MAX = 2**53 - 1  # bcbFocus.R3: a count is a whole number from 0 to 2^53 - 1
 PATH = "/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais"
 ORDER = "$orderby=Data%20desc,DataReferencia%20desc&$format=json"
 
@@ -39,17 +40,18 @@ def number_or_none(row: dict[str, Any], name: str, *, required: bool) -> str | N
     v = present(row, name)
     if v is None and not required:
         return None
-    return decimal_of(v)
+    return decimal_text(v)
 
 
-def int_or_none(row: dict[str, Any], name: str, *, required: bool) -> int | None:
-    """Return an integer field: a JSON integer, or None when it may be null (bcbFocus.R3)."""
+def count_or_none(row: dict[str, Any], name: str, *, required: bool) -> int | None:
+    """Return a count: a whole number in value from 0 to 2^53 - 1, or None when it may be null (bcbFocus.R3)."""
     v = present(row, name)
     if v is None and not required:
         return None
-    if isinstance(v, bool) or not isinstance(v, int):
+    text = decimal_text(v)  # 118.0 is 118; an exponent, a fraction or a non-number is upstream
+    if not is_digits(text) or int(text) > WHOLE_MAX:
         raise RefError(kind="upstream")
-    return v
+    return int(text)
 
 
 def text_or_none(row: dict[str, Any], name: str) -> str | None:
@@ -86,8 +88,8 @@ def expectation(item: object) -> dict[str, Any]:
         "standardDeviation": number_or_none(row, "DesvioPadrao", required=True),
         "min": number_or_none(row, "Minimo", required=False),
         "max": number_or_none(row, "Maximo", required=False),
-        "respondents": int_or_none(row, "numeroRespondentes", required=False),
-        "baseCount": int_or_none(row, "baseCalculo", required=True),
+        "respondents": count_or_none(row, "numeroRespondentes", required=False),
+        "baseCount": count_or_none(row, "baseCalculo", required=True),
     }
 
 

@@ -43,7 +43,7 @@ public static class BcbPtax
         string monthFirst = DateOnly.FromDayNumber(day).ToString("MM-dd-yyyy", CultureInfo.InvariantCulture);
         string path = "/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)"
             + $"?@moeda='{code}'&@dataCotacao='{monthFirst}'&$format=json";
-        JsonElement? body = await Http.GetJsonAsync(http, client, path, cancellationToken).ConfigureAwait(false);
+        JsonElement? body = await Http.GetJsonAsync(http, client, path, cancellationToken, notFoundRule: "bcbPtax.R6").ConfigureAwait(false);
         Item? row = ClosingOf(client.Fn, body);
         return row is null
             ? null

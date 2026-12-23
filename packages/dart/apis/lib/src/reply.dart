@@ -7,8 +7,8 @@ import 'package:brasil_interface_apis/src/http.dart';
 
 const int _maxSafe = 9007199254740991;
 final RegExp _digits = RegExp(r'^[0-9]+$');
+const int _maxCount = 9007199254740991; // 2^53 - 1 (bcbFocus.R3)
 final RegExp _decimal = RegExp(r'^-?[0-9]+(?:\.[0-9]+)?$');
-final RegExp _whole = RegExp(r'^-?(?:0|[1-9][0-9]{0,15})$');
 
 /// One object of a reply. Its fields are read for the function that owns it.
 final class Item {
@@ -75,15 +75,18 @@ final class Item {
     return _fields[name] == null ? null : decimal(name);
   }
 
-  /// The whole number at [name], read from the number's text (so `1.5` and
-  /// `1.0` are not whole), or null when the reply sends null. A key the reply
-  /// does not send is `upstream` (bcbFocus.R3).
+  /// The count at [name]: a whole number from 0 to 2^53 - 1, from its decimal
+  /// text (so `118.0` is 118), or null when the reply sends null. A key the
+  /// reply does not send is `upstream` (bcbFocus.R3).
   int? wholeOrNull(String name) {
     _present(name);
-    final value = _fields[name];
-    if (value == null) return null;
-    final text = _numberText(value);
-    if (text == null || !_whole.hasMatch(text)) throw mismatch(_fn);
+    if (_fields[name] == null) return null;
+    final text = decimal(name);
+    if (!_digits.hasMatch(text) ||
+        text.length > 16 ||
+        int.parse(text) > _maxCount) {
+      throw mismatch(_fn);
+    }
     return int.parse(text);
   }
 

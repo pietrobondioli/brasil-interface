@@ -86,7 +86,7 @@ final class BcbFocusTest extends TestCase
         yield 'baseCalculo missing' => [str_replace(',"baseCalculo":0', '', self::ROW)];
         yield 'mean with an exponent' => [str_replace('"Media":3.8708', '"Media":1e3', self::ROW)];
         yield 'mean as text' => [str_replace('"Media":3.8708', '"Media":"3.8"', self::ROW)];
-        yield 'baseCalculo with a point' => [str_replace('"baseCalculo":0', '"baseCalculo":16.0', self::ROW)];
+        yield 'baseCalculo with a fraction' => [str_replace('"baseCalculo":0', '"baseCalculo":16.5', self::ROW)];
         yield 'baseCalculo with an exponent' => [str_replace('"baseCalculo":0', '"baseCalculo":1e3', self::ROW)];
         yield 'baseCalculo as text' => [str_replace('"baseCalculo":0', '"baseCalculo":"0"', self::ROW)];
         yield 'baseCalculo as an object' => [str_replace('"baseCalculo":0', '"baseCalculo":{"x":1}', self::ROW)];

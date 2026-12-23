@@ -64,14 +64,12 @@ defmodule BrasilInterface.BcbFocus.Expectation do
     if Map.fetch(raw, key) == {:ok, nil}, do: nil, else: whole(fun, raw, key)
   end
 
-  # A whole number, read from the text of its JSON number, so `16.0` and `1e3` are not whole (R3).
+  # A count (R3): a whole number from 0 to 2^53 - 1, from its decimal text, so `118.0` is 118.
   defp whole(fun, raw, key) do
-    with %{"\u0001" => text} = number when map_size(number) == 1 and is_binary(text) <-
-           Map.get(raw, key),
-         true <- Regex.match?(~r/\A-?(?:0|[1-9][0-9]*)\z/, text) do
-      String.to_integer(text)
-    else
-      _other -> raise Shape.mismatch(fun)
-    end
+    text = Shape.decimal(fun, raw, key)
+
+    if Regex.match?(~r/\A[0-9]+\z/, text) and String.to_integer(text) <= 9_007_199_254_740_991,
+      do: String.to_integer(text),
+      else: raise(Shape.mismatch(fun))
   end
 end

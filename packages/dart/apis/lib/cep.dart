@@ -58,8 +58,9 @@ final RegExp _eight = RegExp(r'^[0-9]{8}$');
 /// The CEP once trimmed and without its separators, or `invalid_input`
 /// (cep.R9).
 String _cepOf(String fn, String value) {
-  final key = trim(underCap(fn, 'cep', value, kind: ErrorKind.invalidInput))
-      .replaceAll(_separators, '');
+  final key = trim(
+    underCap(fn, 'cep', value, rule: 'cep.R1', kind: ErrorKind.invalidInput),
+  ).replaceAll(_separators, '');
   if (!_eight.hasMatch(key)) {
     throw badInput(fn, 'cep', 'cep.R9', 'cep is not 8 digits');
   }

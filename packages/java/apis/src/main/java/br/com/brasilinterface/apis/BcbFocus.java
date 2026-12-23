@@ -50,7 +50,7 @@ public final class BcbFocus {
             + "?$filter=Indicador%20eq%20%27"
             + literalOf(indicatorOf(indicator))
             + "%27&$orderby=Data%20desc,DataReferencia%20desc&$format=json";
-    Object body = Http.getJsonKeepingNumbers(client, path);
+    Object body = Http.getJsonKeepingNumbers(client, path, "bcbFocus.R6");
     return new Item(FN, body).items("value").stream().map(BcbFocus::expectationOf).toList();
   }
 

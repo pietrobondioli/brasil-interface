@@ -12,6 +12,7 @@ import (
 	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/calendar"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/client"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/jsonnum"
 )
 
 const (
@@ -20,10 +21,7 @@ const (
 	closing  = "Fechamento PTAX" // bcbPtax.R4: the closing bulletin
 )
 
-var (
-	currencyForm = regexp.MustCompile(`^[A-Z]{3}$`)
-	decimal      = regexp.MustCompile(`^-?\d+(\.\d+)?$`)
-)
+var currencyForm = regexp.MustCompile(`^[A-Z]{3}$`)
 
 // PtaxRate is the closing rate of one currency on one day. Buy and Sell are decimal texts, as the BCB writes
 // them, without zeros after the point (bcbPtax.R4).
@@ -158,16 +156,9 @@ func latest(rows []rawRate) *rawRate {
 
 // shortRate is a JSON number as short decimal text, with no exponent (bcbPtax.R4). Anything else is upstream.
 func shortRate(c *client.Client, raw json.RawMessage) (string, error) {
-	if !decimal.Match(raw) {
+	text, ok := jsonnum.Short(raw)
+	if !ok {
 		return "", c.Shape()
 	}
-	return shortDecimal(string(raw)), nil
-}
-
-// shortDecimal drops the zeros after the point, and the point when nothing follows it: 13.50 is 13.5, 13.0 is 13.
-func shortDecimal(text string) string {
-	if !strings.Contains(text, ".") {
-		return text
-	}
-	return strings.TrimRight(strings.TrimRight(text, "0"), ".")
+	return text, nil
 }

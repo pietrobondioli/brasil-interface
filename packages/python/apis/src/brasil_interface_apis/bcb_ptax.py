@@ -7,6 +7,7 @@ import string
 from dataclasses import dataclass
 from typing import Final
 
+from brasil_interface_apis._decimal import decimal_of
 from brasil_interface_apis._isodate import parse_day
 from brasil_interface_apis._text import check_utf8, trim, within_cap
 from brasil_interface_apis.errors import (
@@ -17,13 +18,11 @@ from brasil_interface_apis.errors import (
 )
 from brasil_interface_apis.http import (
     NOT_FOUND_STATUS,
-    JsonNumber,
     client_of,
     field_of,
     get,
     items_of,
     json_of,
-    mismatch,
     object_of,
     text_field,
 )
@@ -37,7 +36,6 @@ _BASE_URL: Final = "https://olinda.bcb.gov.br"
 _CLOSING: Final = "Fechamento PTAX"  # bcbPtax.R4: the closing bulletin
 _CURRENCY: Final = re.compile(r"[A-Z]{3}")
 _UPPER: Final = str.maketrans(string.ascii_lowercase, string.ascii_uppercase)
-_DECIMAL: Final = re.compile(r"-?[0-9]+(?:\.[0-9]+)?")
 
 
 @dataclass(frozen=True, slots=True)
@@ -61,17 +59,6 @@ def _currency_of(fn: str, value: object) -> str:
     if _CURRENCY.fullmatch(code) is None:
         raise bad_argument(fn, "currency", "bcbPtax.R1", "currency must be three letters")
     return code
-
-
-def _decimal_of(fn: str, raw: dict[str, object], name: str) -> str:
-    """Return a JSON number as short decimal text, no exponent (bcbPtax.R4, brasilApi.R18)."""
-    value = field_of(fn, raw, name)
-    if type(value) is int:
-        return str(value)
-    if not isinstance(value, JsonNumber) or _DECIMAL.fullmatch(value.text) is None:
-        raise mismatch(fn)
-    text = value.text
-    return text.rstrip("0").rstrip(".") if "." in text else text
 
 
 def _closing_of(fn: str, body: object) -> dict[str, object] | None:
@@ -121,6 +108,6 @@ def get_rate(
     return PtaxRate(
         date=asked.isoformat(),
         currency=code,
-        buy=_decimal_of(fn, row, "cotacaoCompra"),
-        sell=_decimal_of(fn, row, "cotacaoVenda"),
+        buy=decimal_of(fn, row, "cotacaoCompra"),
+        sell=decimal_of(fn, row, "cotacaoVenda"),
     )

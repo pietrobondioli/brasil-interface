@@ -1,11 +1,11 @@
 # Copyright 2023-2026 Pietro Bondioli
 """Banco Central Focus: the annual market expectations of one indicator (bcbFocus.R1 to R8)."""
 
-import re
 import urllib.parse
 from dataclasses import dataclass
 from typing import Final
 
+from brasil_interface_apis._decimal import count_of, decimal_of
 from brasil_interface_apis._isodate import parse_day
 from brasil_interface_apis._text import check_utf8, trim, within_cap
 from brasil_interface_apis.errors import (
@@ -16,11 +16,9 @@ from brasil_interface_apis.errors import (
 )
 from brasil_interface_apis.http import (
     NOT_FOUND_STATUS,
-    JsonNumber,
     client_of,
     field_of,
     get,
-    int_or_null,
     items_of,
     json_of,
     mismatch,
@@ -37,7 +35,6 @@ __all__ = [
 _BASE_URL: Final = "https://olinda.bcb.gov.br"
 _PATH: Final = "/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais"
 _ORDER: Final = "$orderby=Data%20desc,DataReferencia%20desc&$format=json"
-_DECIMAL: Final = re.compile(r"-?[0-9]+(?:\.[0-9]+)?")
 
 
 @dataclass(frozen=True, slots=True)
@@ -70,20 +67,14 @@ def _indicator_of(fn: str, value: object) -> str:
     return text
 
 
-def _decimal_of(fn: str, raw: dict[str, object], name: str) -> str:
-    """Return a JSON number as short decimal text, no exponent (bcbFocus.R3, brasilApi.R18)."""
-    value = field_of(fn, raw, name)
-    if type(value) is int:
-        return str(value)
-    if not isinstance(value, JsonNumber) or _DECIMAL.fullmatch(value.text) is None:
-        raise mismatch(fn)
-    text = value.text
-    return text.rstrip("0").rstrip(".") if "." in text else text
-
-
 def _optional_decimal_of(fn: str, raw: dict[str, object], name: str) -> str | None:
     """Return a decimal field, or None when the reply sends null (bcbFocus.R3)."""
-    return None if field_of(fn, raw, name) is None else _decimal_of(fn, raw, name)
+    return None if field_of(fn, raw, name) is None else decimal_of(fn, raw, name)
+
+
+def _optional_count_of(fn: str, raw: dict[str, object], name: str) -> int | None:
+    """Return a count field, or None when the reply sends null (bcbFocus.R3)."""
+    return None if field_of(fn, raw, name) is None else count_of(fn, raw, name)
 
 
 def _expectation_of(fn: str, item: object) -> Expectation:
@@ -92,20 +83,18 @@ def _expectation_of(fn: str, item: object) -> Expectation:
     survey_date = text_field(fn, raw, "Data")
     if parse_day(survey_date) is None:
         raise mismatch(fn)
-    base_count = field_of(fn, raw, "baseCalculo")
-    if type(base_count) is not int:
-        raise mismatch(fn)
+    base_count = count_of(fn, raw, "baseCalculo")
     return Expectation(
         indicator=text_field(fn, raw, "Indicador"),
         detail=text_or_null(fn, raw, "IndicadorDetalhe"),
         survey_date=survey_date,
         reference_year=text_field(fn, raw, "DataReferencia"),
-        mean=_decimal_of(fn, raw, "Media"),
-        median=_decimal_of(fn, raw, "Mediana"),
-        standard_deviation=_decimal_of(fn, raw, "DesvioPadrao"),
+        mean=decimal_of(fn, raw, "Media"),
+        median=decimal_of(fn, raw, "Mediana"),
+        standard_deviation=decimal_of(fn, raw, "DesvioPadrao"),
         min=_optional_decimal_of(fn, raw, "Minimo"),
         max=_optional_decimal_of(fn, raw, "Maximo"),
-        respondents=int_or_null(fn, raw, "numeroRespondentes"),
+        respondents=_optional_count_of(fn, raw, "numeroRespondentes"),
         base_count=base_count,
     )
 

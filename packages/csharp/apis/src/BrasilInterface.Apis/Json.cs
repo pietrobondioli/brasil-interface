@@ -9,6 +9,7 @@ internal sealed class Item
 {
     private const long MaxSafeInteger = 9_007_199_254_740_991;
     private static readonly Regex ShortDecimal = new(@"\A-?[0-9]+(?:\.[0-9]+)?\z", RegexOptions.CultureInvariant);
+    private static readonly Regex CountText = new(@"\A[0-9]{1,16}\z", RegexOptions.CultureInvariant);
     private readonly string _fn;
     private readonly JsonElement _object;
 
@@ -40,6 +41,23 @@ internal sealed class Item
     {
         JsonElement value = Field(name);
         return value.ValueKind == JsonValueKind.Null ? null : TextOf(_fn, value);
+    }
+
+    /// <summary>A count (bcbFocus.R3): a whole number from 0 to 2^53 - 1, from its decimal text (118.0 is 118), or null when the reply sends null.</summary>
+    internal long? OptCount(string name)
+    {
+        if (Field(name).ValueKind == JsonValueKind.Null)
+        {
+            return null;
+        }
+
+        string text = DecimalText(name);
+        if (!CountText.IsMatch(text) || long.Parse(text, CultureInfo.InvariantCulture) > MaxSafeInteger)
+        {
+            throw Mismatch(_fn);
+        }
+
+        return long.Parse(text, CultureInfo.InvariantCulture);
     }
 
     /// <summary>A whole number, or null when the reply sends null. A number outside the safe integers is upstream.</summary>
