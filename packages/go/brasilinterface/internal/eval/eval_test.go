@@ -98,7 +98,7 @@ func naTags(t *testing.T) map[string]bool {
 }
 
 // apiFiles are the spec case files of the apis module, which this module does not run (C-NET-4).
-var apiFiles = map[string]bool{"bcbSgs.json": true, "ibge.json": true}
+var apiFiles = map[string]bool{"bcbSgs.json": true, "brasilApi.json": true, "cep.apis.json": true, "ibge.json": true}
 
 // specDir is spec/cases in the nearest ancestor of the working directory that has it.
 func specDir(t *testing.T) string {

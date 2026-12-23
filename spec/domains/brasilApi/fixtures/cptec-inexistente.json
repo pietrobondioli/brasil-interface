@@ -1,0 +1,19 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://brasilapi.com.br/api/cptec/v1/clima/previsao/99999999"
+    },
+    "response": {
+      "status": 404,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "message": "Cidade não localizada",
+        "type": "city_error",
+        "name": "CITY_NOT_FOUND"
+      }
+    }
+  }
+]

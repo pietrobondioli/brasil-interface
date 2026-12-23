@@ -8,6 +8,8 @@ import (
 
 	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/bcbsgs"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/brasilapi"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/cep"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/ibge"
 )
 
@@ -30,6 +32,141 @@ var registry = map[string]entry{
 			return nil, err
 		}
 		return bcbsgs.GetSeries(context.Background(), v0, v1, v2, opts...)
+	},
+	"brasilApi.cnpj": func(a []any, o map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		opts, err := clientOpts(o)
+		if err != nil {
+			return nil, err
+		}
+		return brasilapi.Cnpj(context.Background(), v0, opts...)
+	},
+	"brasilApi.banks": func(_ []any, o map[string]any) (any, error) {
+		opts, err := clientOpts(o)
+		if err != nil {
+			return nil, err
+		}
+		return brasilapi.Banks(context.Background(), opts...)
+	},
+	"brasilApi.ddd": func(a []any, o map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		opts, err := clientOpts(o)
+		if err != nil {
+			return nil, err
+		}
+		return brasilapi.Ddd(context.Background(), v0, opts...)
+	},
+	"brasilApi.holidays": func(a []any, o map[string]any) (any, error) {
+		v0, err := argInt(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		opts, err := clientOpts(o)
+		if err != nil {
+			return nil, err
+		}
+		return brasilapi.Holidays(context.Background(), v0, opts...)
+	},
+	"brasilApi.fipe": func(_ []any, o map[string]any) (any, error) {
+		opts, err := clientOpts(o)
+		if err != nil {
+			return nil, err
+		}
+		return brasilapi.Fipe(context.Background(), opts...)
+	},
+	"brasilApi.isbn": func(a []any, o map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		opts, err := clientOpts(o)
+		if err != nil {
+			return nil, err
+		}
+		return brasilapi.Isbn(context.Background(), v0, opts...)
+	},
+	"brasilApi.ncm": func(a []any, o map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		opts, err := clientOpts(o)
+		if err != nil {
+			return nil, err
+		}
+		return brasilapi.Ncm(context.Background(), v0, opts...)
+	},
+	"brasilApi.pixParticipants": func(_ []any, o map[string]any) (any, error) {
+		opts, err := clientOpts(o)
+		if err != nil {
+			return nil, err
+		}
+		return brasilapi.PixParticipants(context.Background(), opts...)
+	},
+	"brasilApi.registroBrAvailability": func(a []any, o map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		opts, err := clientOpts(o)
+		if err != nil {
+			return nil, err
+		}
+		return brasilapi.RegistroBrAvailability(context.Background(), v0, opts...)
+	},
+	"brasilApi.rates": func(_ []any, o map[string]any) (any, error) {
+		opts, err := clientOpts(o)
+		if err != nil {
+			return nil, err
+		}
+		return brasilapi.Rates(context.Background(), opts...)
+	},
+	"brasilApi.cptec": func(a []any, o map[string]any) (any, error) {
+		v0, err := argInt(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		opts, err := clientOpts(o)
+		if err != nil {
+			return nil, err
+		}
+		return brasilapi.Cptec(context.Background(), v0, opts...)
+	},
+	"cep.getAddressInfo": func(a []any, o map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		opts, err := cepOpts(o)
+		if err != nil {
+			return nil, err
+		}
+		return cep.GetAddressInfo(context.Background(), v0, opts...)
+	},
+	"cep.getInfoByAddress": func(a []any, o map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		v1, err := argString(a, 1)
+		if err != nil {
+			return nil, err
+		}
+		v2, err := argString(a, 2)
+		if err != nil {
+			return nil, err
+		}
+		opts, err := clientOpts(o)
+		if err != nil {
+			return nil, err
+		}
+		return cep.GetInfoByAddress(context.Background(), v0, v1, v2, opts...)
 	},
 	"ibge.listStates": func(_ []any, o map[string]any) (any, error) {
 		opts, err := clientOpts(o)
@@ -84,17 +221,43 @@ var clientOptionKeys = []string{"baseUrl", "timeout", "userAgent"}
 
 // optionKeys are the option keys each function declares (C-OPT-1).
 var optionKeys = map[string][]string{
-	"bcbSgs.getSeries":        clientOptionKeys,
-	"ibge.getCnae":            clientOptionKeys,
-	"ibge.getMunicipality":    clientOptionKeys,
-	"ibge.listMunicipalities": clientOptionKeys,
-	"ibge.listRegions":        clientOptionKeys,
-	"ibge.listStates":         clientOptionKeys,
+	"bcbSgs.getSeries":                 clientOptionKeys,
+	"brasilApi.banks":                  clientOptionKeys,
+	"brasilApi.cnpj":                   clientOptionKeys,
+	"brasilApi.cptec":                  clientOptionKeys,
+	"brasilApi.ddd":                    clientOptionKeys,
+	"brasilApi.fipe":                   clientOptionKeys,
+	"brasilApi.holidays":               clientOptionKeys,
+	"brasilApi.isbn":                   clientOptionKeys,
+	"brasilApi.ncm":                    clientOptionKeys,
+	"brasilApi.pixParticipants":        clientOptionKeys,
+	"brasilApi.rates":                  clientOptionKeys,
+	"brasilApi.registroBrAvailability": clientOptionKeys,
+	"cep.getAddressInfo":               {"baseUrl", "provider", "timeout", "userAgent"},
+	"cep.getInfoByAddress":             clientOptionKeys,
+	"ibge.getCnae":                     clientOptionKeys,
+	"ibge.getMunicipality":             clientOptionKeys,
+	"ibge.listMunicipalities":          clientOptionKeys,
+	"ibge.listRegions":                 clientOptionKeys,
+	"ibge.listStates":                  clientOptionKeys,
 }
 
 // Signature pins: each fails to build when a public function drifts from the spec.
 var (
 	_ func(context.Context, int64, string, string, ...apis.Option) ([]bcbsgs.SeriesPoint, error) = bcbsgs.GetSeries
+	_ func(context.Context, string, ...apis.Option) (brasilapi.CnpjInfo, error)                  = brasilapi.Cnpj
+	_ func(context.Context, ...apis.Option) ([]brasilapi.Bank, error)                            = brasilapi.Banks
+	_ func(context.Context, string, ...apis.Option) (*brasilapi.DddInfo, error)                  = brasilapi.Ddd
+	_ func(context.Context, int64, ...apis.Option) ([]brasilapi.Holiday, error)                  = brasilapi.Holidays
+	_ func(context.Context, ...apis.Option) ([]brasilapi.FipeBrand, error)                       = brasilapi.Fipe
+	_ func(context.Context, string, ...apis.Option) (brasilapi.IsbnBook, error)                  = brasilapi.Isbn
+	_ func(context.Context, string, ...apis.Option) (*brasilapi.NcmCode, error)                  = brasilapi.Ncm
+	_ func(context.Context, ...apis.Option) ([]brasilapi.PixParticipant, error)                  = brasilapi.PixParticipants
+	_ func(context.Context, string, ...apis.Option) (brasilapi.DomainAvailability, error)        = brasilapi.RegistroBrAvailability
+	_ func(context.Context, ...apis.Option) ([]brasilapi.Rate, error)                            = brasilapi.Rates
+	_ func(context.Context, int64, ...apis.Option) (*brasilapi.CptecForecast, error)             = brasilapi.Cptec
+	_ func(context.Context, string, ...cep.GetAddressInfoOption) (*cep.Address, error)           = cep.GetAddressInfo
+	_ func(context.Context, string, string, string, ...apis.Option) ([]cep.Address, error)       = cep.GetInfoByAddress
 	_ func(context.Context, ...apis.Option) ([]ibge.State, error)                                = ibge.ListStates
 	_ func(context.Context, ...apis.Option) ([]ibge.Region, error)                               = ibge.ListRegions
 	_ func(context.Context, string, ...apis.Option) ([]ibge.Municipality, error)                 = ibge.ListMunicipalities

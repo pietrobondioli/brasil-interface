@@ -44,6 +44,21 @@ def fit(head: str, items: list[str], tail: str, room: int = WIDTH) -> list[str]:
     return [head, *(f"{indent}  {x}{c}" for x, c in zip(items, commas, strict=True)), f"{indent}{tail}"]
 
 
+def options_tuple(spec: list[str]) -> list[str]:
+    """Return the `{:ok, {call, options}}` result on one line, or in mix format's layout when it is wider."""
+    one = f"    {{:ok, {{call, [{', '.join(spec)}]}}}}"
+    if len(one) <= WIDTH:
+        return [one]
+    commas = [","] * (len(spec) - 1) + [""]
+    return [
+        "    {:ok,",
+        "     {call,",
+        "      [",
+        *(f"        {x}{c}" for x, c in zip(spec, commas, strict=True)),
+        "      ]}}",
+    ]
+
+
 def option_spec(o: model.Option) -> str:
     """Return how the adapter reads an option: a type, or the list of allowed atoms of an enum."""
     if o.enum_values:
@@ -66,12 +81,16 @@ def clause(d: model.Domain, f: model.Function) -> list[str]:
     head = f"    call = fn [{', '.join(params)}], {opt} ->"
     lines = [f"{head} {call} end"]
     if records or len(lines[0]) > WIDTH:
-        lines = [head, *records, f"      {call}", "    end", ""]
+        lines = [head, *records, f"      {call}", "    end"]
     spec = [f"{names.snake(o.name)}: {option_spec(o)}" for o in f.options]
+    result = options_tuple(spec)
+    # mix format puts a blank line between two statements when either one spans several lines.
+    gap = [""] if len(lines) > 1 or len(result) > 1 else []
     return [
         f'  def fetch("{f.id}") do',
         *lines,
-        *fit("    {:ok, {call, [", spec, "]}}"),
+        *gap,
+        *result,
         "  end",
         "",
     ]

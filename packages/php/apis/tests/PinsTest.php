@@ -12,6 +12,6 @@ final class PinsTest extends TestCase
     /** Every public function of the apis is pinned, and check() returns all of them. */
     public function testEveryPublicSignatureIsPinned(): void
     {
-        self::assertCount(6, Pins::check());
+        self::assertCount(19, Pins::check());
     }
 }

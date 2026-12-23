@@ -16,12 +16,6 @@ import (
 
 const baseURL = "https://servicodados.ibge.gov.br"
 
-// ufs are the 27 UF codes (C-NORM-9).
-var ufs = []string{
-	"AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR",
-	"PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO",
-}
-
 var sevenDigits = regexp.MustCompile(`^\d{7}$`)
 
 // Region is one of the five regions.
@@ -155,7 +149,7 @@ func ListMunicipalities(ctx context.Context, uf string, opts ...apis.Option) ([]
 	if err != nil {
 		return nil, err
 	}
-	code, ok := ufOf(client.Trim(uf))
+	code, ok := client.UfOf(client.Trim(uf))
 	if !ok {
 		return nil, client.Refuse(function, apis.KindInvalidArgument, "uf", "C-NORM-9", "uf is not one of the 27 codes")
 	}
@@ -219,23 +213,6 @@ func GetCnae(ctx context.Context, code string, opts ...apis.Option) (*CnaeSubcla
 		return none, nil
 	}
 	return client.One(c, body, cnaeOf)
-}
-
-// ufOf is the canonical UF of v: ASCII letters upper-cased, and one of the 27 codes (C-NORM-9). Only ASCII case
-// is folded, so a long s does not become S.
-func ufOf(v string) (string, bool) {
-	up := strings.Map(func(r rune) rune {
-		if r >= 'a' && r <= 'z' {
-			return r - 'a' + 'A'
-		}
-		return r
-	}, v)
-	for _, uf := range ufs {
-		if up == uf {
-			return uf, true
-		}
-	}
-	return "", false
 }
 
 func regionOf(r rawRegion) (Region, bool) {

@@ -5,10 +5,10 @@ use brasil_interface::{
     cst, currency, date, email, gtin, iban, ie, isbn, legal_process, license_plate, municipality,
     nfe_key, nfse_key, passport, phone, pis, pix_code, renavam, rg, state, vin, voter_id,
 };
-use brasil_interface_apis::{ClientOptions, bcb_sgs, ibge};
+use brasil_interface_apis::{ClientOptions, bcb_sgs, brasil_api, ibge};
 use serde_json::{Value, json};
 
-use crate::call::{Failure, Fields, Request};
+use crate::call::{Failure, Fields, Request, array};
 
 /// What an argument or an option takes.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -73,6 +73,10 @@ pub const DOMAINS: &[DomainSpec] = &[
         summary: "Bancário and arrecadação slips: validation, barcode and field reading.",
     },
     DomainSpec {
+        cli_domain: "brasil-api",
+        summary: "Network client (apis) for BrasilAPI: CNPJ, banks, area codes (DDD), holidays, FIPE brands, ISBN, NCM, Pix participants, .br domain availability, rates and CPTEC forecast. No key.",
+    },
+    DomainSpec {
         cli_domain: "caepf",
         summary: "CAEPF: 14 digits, shown as XXX.XXX.XXX/XXX-XX. Shape and check digits are checked offline; the CPF base is not checked.",
     },
@@ -82,7 +86,7 @@ pub const DOMAINS: &[DomainSpec] = &[
     },
     DomainSpec {
         cli_domain: "cep",
-        summary: "CEP: 8 digits, shown as 00000-000. Only the shape is checked offline.",
+        summary: "CEP: 8 digits, shown as 00000-000. Only the shape is checked offline. Addresses by CEP, and by UF, city and street: ViaCEP and BrasilAPI. No key.",
     },
     DomainSpec {
         cli_domain: "cest",
@@ -336,6 +340,380 @@ pub const COMMANDS: &[CommandSpec] = &[
         }],
     },
     CommandSpec {
+        id: "brasilApi.cnpj",
+        domain: "brasilApi",
+        op: "cnpj",
+        cli_domain: "brasil-api",
+        cli_op: "cnpj",
+        params: &[("cnpj", Kind::Text)],
+        summary: "One CNPJ in the Receita register, by its 14 digits.",
+        help: "One CNPJ in the Receita register, by its 14 digits.\n\nProvenance: consensus, sources: BrasilAPI.",
+        mcp_tool: "api_call",
+        options: &[
+            OptionSpec {
+                cli: "base-url",
+                json: "baseUrl",
+                kind: Kind::Text,
+                choices: &[],
+                default: "https://brasilapi.com.br",
+            },
+            OptionSpec {
+                cli: "timeout",
+                json: "timeout",
+                kind: Kind::Int,
+                choices: &[],
+                default: "10",
+            },
+            OptionSpec {
+                cli: "user-agent",
+                json: "userAgent",
+                kind: Kind::Text,
+                choices: &[],
+                default: "brasil-interface/<version>",
+            },
+        ],
+    },
+    CommandSpec {
+        id: "brasilApi.banks",
+        domain: "brasilApi",
+        op: "banks",
+        cli_domain: "brasil-api",
+        cli_op: "banks",
+        params: &[],
+        summary: "The banks and payment institutions with ISPB, by ISPB.",
+        help: "The banks and payment institutions with ISPB, by ISPB.\n\nProvenance: consensus, sources: BrasilAPI.",
+        mcp_tool: "api_call",
+        options: &[
+            OptionSpec {
+                cli: "base-url",
+                json: "baseUrl",
+                kind: Kind::Text,
+                choices: &[],
+                default: "https://brasilapi.com.br",
+            },
+            OptionSpec {
+                cli: "timeout",
+                json: "timeout",
+                kind: Kind::Int,
+                choices: &[],
+                default: "10",
+            },
+            OptionSpec {
+                cli: "user-agent",
+                json: "userAgent",
+                kind: Kind::Text,
+                choices: &[],
+                default: "brasil-interface/<version>",
+            },
+        ],
+    },
+    CommandSpec {
+        id: "brasilApi.ddd",
+        domain: "brasilApi",
+        op: "ddd",
+        cli_domain: "brasil-api",
+        cli_op: "ddd",
+        params: &[("ddd", Kind::Text)],
+        summary: "The state and the cities of an area code (DDD).",
+        help: "The state and the cities of an area code (DDD).\n\nProvenance: consensus, sources: BrasilAPI.",
+        mcp_tool: "api_call",
+        options: &[
+            OptionSpec {
+                cli: "base-url",
+                json: "baseUrl",
+                kind: Kind::Text,
+                choices: &[],
+                default: "https://brasilapi.com.br",
+            },
+            OptionSpec {
+                cli: "timeout",
+                json: "timeout",
+                kind: Kind::Int,
+                choices: &[],
+                default: "10",
+            },
+            OptionSpec {
+                cli: "user-agent",
+                json: "userAgent",
+                kind: Kind::Text,
+                choices: &[],
+                default: "brasil-interface/<version>",
+            },
+        ],
+    },
+    CommandSpec {
+        id: "brasilApi.holidays",
+        domain: "brasilApi",
+        op: "holidays",
+        cli_domain: "brasil-api",
+        cli_op: "holidays",
+        params: &[("year", Kind::Int)],
+        summary: "The national holidays of one year, from 1900 to 2199.",
+        help: "The national holidays of one year, from 1900 to 2199.\n\nProvenance: consensus, sources: BrasilAPI.",
+        mcp_tool: "api_call",
+        options: &[
+            OptionSpec {
+                cli: "base-url",
+                json: "baseUrl",
+                kind: Kind::Text,
+                choices: &[],
+                default: "https://brasilapi.com.br",
+            },
+            OptionSpec {
+                cli: "timeout",
+                json: "timeout",
+                kind: Kind::Int,
+                choices: &[],
+                default: "10",
+            },
+            OptionSpec {
+                cli: "user-agent",
+                json: "userAgent",
+                kind: Kind::Text,
+                choices: &[],
+                default: "brasil-interface/<version>",
+            },
+        ],
+    },
+    CommandSpec {
+        id: "brasilApi.fipe",
+        domain: "brasilApi",
+        op: "fipe",
+        cli_domain: "brasil-api",
+        cli_op: "fipe",
+        params: &[],
+        summary: "The car brands of the FIPE table, by code.",
+        help: "The car brands of the FIPE table, by code.\n\nProvenance: consensus, sources: BrasilAPI.",
+        mcp_tool: "api_call",
+        options: &[
+            OptionSpec {
+                cli: "base-url",
+                json: "baseUrl",
+                kind: Kind::Text,
+                choices: &[],
+                default: "https://brasilapi.com.br",
+            },
+            OptionSpec {
+                cli: "timeout",
+                json: "timeout",
+                kind: Kind::Int,
+                choices: &[],
+                default: "10",
+            },
+            OptionSpec {
+                cli: "user-agent",
+                json: "userAgent",
+                kind: Kind::Text,
+                choices: &[],
+                default: "brasil-interface/<version>",
+            },
+        ],
+    },
+    CommandSpec {
+        id: "brasilApi.isbn",
+        domain: "brasilApi",
+        op: "isbn",
+        cli_domain: "brasil-api",
+        cli_op: "isbn",
+        params: &[("isbn", Kind::Text)],
+        summary: "One book by its 10- or 13-digit ISBN.",
+        help: "One book by its 10- or 13-digit ISBN.\n\nProvenance: consensus, sources: BrasilAPI.",
+        mcp_tool: "api_call",
+        options: &[
+            OptionSpec {
+                cli: "base-url",
+                json: "baseUrl",
+                kind: Kind::Text,
+                choices: &[],
+                default: "https://brasilapi.com.br",
+            },
+            OptionSpec {
+                cli: "timeout",
+                json: "timeout",
+                kind: Kind::Int,
+                choices: &[],
+                default: "10",
+            },
+            OptionSpec {
+                cli: "user-agent",
+                json: "userAgent",
+                kind: Kind::Text,
+                choices: &[],
+                default: "brasil-interface/<version>",
+            },
+        ],
+    },
+    CommandSpec {
+        id: "brasilApi.ncm",
+        domain: "brasilApi",
+        op: "ncm",
+        cli_domain: "brasil-api",
+        cli_op: "ncm",
+        params: &[("code", Kind::Text)],
+        summary: "One NCM (Mercosur Common Nomenclature) code, with 8 digits.",
+        help: "One NCM (Mercosur Common Nomenclature) code, with 8 digits.\n\nProvenance: consensus, sources: BrasilAPI.",
+        mcp_tool: "api_call",
+        options: &[
+            OptionSpec {
+                cli: "base-url",
+                json: "baseUrl",
+                kind: Kind::Text,
+                choices: &[],
+                default: "https://brasilapi.com.br",
+            },
+            OptionSpec {
+                cli: "timeout",
+                json: "timeout",
+                kind: Kind::Int,
+                choices: &[],
+                default: "10",
+            },
+            OptionSpec {
+                cli: "user-agent",
+                json: "userAgent",
+                kind: Kind::Text,
+                choices: &[],
+                default: "brasil-interface/<version>",
+            },
+        ],
+    },
+    CommandSpec {
+        id: "brasilApi.pixParticipants",
+        domain: "brasilApi",
+        op: "pixParticipants",
+        cli_domain: "brasil-api",
+        cli_op: "pix-participants",
+        params: &[],
+        summary: "The institutions that take part in Pix, by ISPB.",
+        help: "The institutions that take part in Pix, by ISPB.\n\nProvenance: consensus, sources: BrasilAPI.",
+        mcp_tool: "api_call",
+        options: &[
+            OptionSpec {
+                cli: "base-url",
+                json: "baseUrl",
+                kind: Kind::Text,
+                choices: &[],
+                default: "https://brasilapi.com.br",
+            },
+            OptionSpec {
+                cli: "timeout",
+                json: "timeout",
+                kind: Kind::Int,
+                choices: &[],
+                default: "10",
+            },
+            OptionSpec {
+                cli: "user-agent",
+                json: "userAgent",
+                kind: Kind::Text,
+                choices: &[],
+                default: "brasil-interface/<version>",
+            },
+        ],
+    },
+    CommandSpec {
+        id: "brasilApi.registroBrAvailability",
+        domain: "brasilApi",
+        op: "registroBrAvailability",
+        cli_domain: "brasil-api",
+        cli_op: "registro-br-availability",
+        params: &[("domain", Kind::Text)],
+        summary: "Whether a .br domain is free to register, by the Registro.br lookup.",
+        help: "Whether a .br domain is free to register, by the Registro.br lookup.\n\nProvenance: consensus, sources: BrasilAPI.",
+        mcp_tool: "api_call",
+        options: &[
+            OptionSpec {
+                cli: "base-url",
+                json: "baseUrl",
+                kind: Kind::Text,
+                choices: &[],
+                default: "https://brasilapi.com.br",
+            },
+            OptionSpec {
+                cli: "timeout",
+                json: "timeout",
+                kind: Kind::Int,
+                choices: &[],
+                default: "10",
+            },
+            OptionSpec {
+                cli: "user-agent",
+                json: "userAgent",
+                kind: Kind::Text,
+                choices: &[],
+                default: "brasil-interface/<version>",
+            },
+        ],
+    },
+    CommandSpec {
+        id: "brasilApi.rates",
+        domain: "brasilApi",
+        op: "rates",
+        cli_domain: "brasil-api",
+        cli_op: "rates",
+        params: &[],
+        summary: "The reference rates and indexes, such as Selic, CDI and IPCA.",
+        help: "The reference rates and indexes, such as Selic, CDI and IPCA.\n\nProvenance: consensus, sources: BrasilAPI.",
+        mcp_tool: "api_call",
+        options: &[
+            OptionSpec {
+                cli: "base-url",
+                json: "baseUrl",
+                kind: Kind::Text,
+                choices: &[],
+                default: "https://brasilapi.com.br",
+            },
+            OptionSpec {
+                cli: "timeout",
+                json: "timeout",
+                kind: Kind::Int,
+                choices: &[],
+                default: "10",
+            },
+            OptionSpec {
+                cli: "user-agent",
+                json: "userAgent",
+                kind: Kind::Text,
+                choices: &[],
+                default: "brasil-interface/<version>",
+            },
+        ],
+    },
+    CommandSpec {
+        id: "brasilApi.cptec",
+        domain: "brasilApi",
+        op: "cptec",
+        cli_domain: "brasil-api",
+        cli_op: "cptec",
+        params: &[("cityId", Kind::Int)],
+        summary: "The weather forecast of a city of CPTEC, by its city code.",
+        help: "The weather forecast of a city of CPTEC, by its city code.\n\nProvenance: consensus, sources: BrasilAPI.",
+        mcp_tool: "api_call",
+        options: &[
+            OptionSpec {
+                cli: "base-url",
+                json: "baseUrl",
+                kind: Kind::Text,
+                choices: &[],
+                default: "https://brasilapi.com.br",
+            },
+            OptionSpec {
+                cli: "timeout",
+                json: "timeout",
+                kind: Kind::Int,
+                choices: &[],
+                default: "10",
+            },
+            OptionSpec {
+                cli: "user-agent",
+                json: "userAgent",
+                kind: Kind::Text,
+                choices: &[],
+                default: "brasil-interface/<version>",
+            },
+        ],
+    },
+    CommandSpec {
         id: "caepf.isValid",
         domain: "caepf",
         op: "isValid",
@@ -406,6 +784,85 @@ pub const COMMANDS: &[CommandSpec] = &[
         help: "Returns the 12-digit canonical form.\n\nProvenance: consensus, sources: IN RFB 1.828/2018 (CAEPF); Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO.",
         mcp_tool: "parse",
         options: &[],
+    },
+    CommandSpec {
+        id: "cep.getAddressInfo",
+        domain: "cep",
+        op: "getAddressInfo",
+        cli_domain: "cep",
+        cli_op: "get-address-info",
+        params: &[("cep", Kind::Text)],
+        summary: "The address of a CEP, from ViaCEP (default) or BrasilAPI.",
+        help: "The address of a CEP, from ViaCEP (default) or BrasilAPI.\n\nProvenance: consensus, sources: ViaCEP; BrasilAPI.",
+        mcp_tool: "api_call",
+        options: &[
+            OptionSpec {
+                cli: "provider",
+                json: "provider",
+                kind: Kind::Text,
+                choices: &["viaCep", "brasilApi"],
+                default: "viaCep",
+            },
+            OptionSpec {
+                cli: "base-url",
+                json: "baseUrl",
+                kind: Kind::Text,
+                choices: &[],
+                default: "https://viacep.com.br",
+            },
+            OptionSpec {
+                cli: "timeout",
+                json: "timeout",
+                kind: Kind::Int,
+                choices: &[],
+                default: "10",
+            },
+            OptionSpec {
+                cli: "user-agent",
+                json: "userAgent",
+                kind: Kind::Text,
+                choices: &[],
+                default: "brasil-interface/<version>",
+            },
+        ],
+    },
+    CommandSpec {
+        id: "cep.getInfoByAddress",
+        domain: "cep",
+        op: "getInfoByAddress",
+        cli_domain: "cep",
+        cli_op: "get-info-by-address",
+        params: &[
+            ("uf", Kind::Text),
+            ("city", Kind::Text),
+            ("street", Kind::Text),
+        ],
+        summary: "The addresses of a UF, city and street, from ViaCEP (up to 50).",
+        help: "The addresses of a UF, city and street, from ViaCEP (up to 50).\n\nProvenance: consensus, sources: ViaCEP.",
+        mcp_tool: "api_call",
+        options: &[
+            OptionSpec {
+                cli: "base-url",
+                json: "baseUrl",
+                kind: Kind::Text,
+                choices: &[],
+                default: "https://viacep.com.br",
+            },
+            OptionSpec {
+                cli: "timeout",
+                json: "timeout",
+                kind: Kind::Int,
+                choices: &[],
+                default: "10",
+            },
+            OptionSpec {
+                cli: "user-agent",
+                json: "userAgent",
+                kind: Kind::Text,
+                choices: &[],
+                default: "brasil-interface/<version>",
+            },
+        ],
     },
     CommandSpec {
         id: "cep.isValid",
@@ -2018,7 +2475,7 @@ pub const COMMANDS: &[CommandSpec] = &[
 pub const MCP_TOOLS: &[McpTool] = &[
     McpTool {
         name: "validate",
-        description: "Checks whether a value is valid, such as a Brazilian document number, a GTIN or an ISBN, check digits included, or whether a date is a holiday. A bad value gives false, not an error.\n\nFunctions:\n- boleto.isValid(value): Validates the form and check digits of bancário (44 and 47 digits) and arrecadação (44 and 48 digits) slips. Provenance: consensus, sources: Convenção da Cobrança FEBRABAN FB-0061/2021; Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026); Carta-Circular BCB 2.926/2000 (due-date factor origin); Resolução BCB 443/2024 (revokes Circular 3.598/2012); Secondary research compilation (Dec 2026), A14 boleto.\n- caepf.isValid(value): Tells whether the value has the shape and check digits of a CAEPF. Provenance: consensus, sources: IN RFB 1.828/2018 (CAEPF); Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO.\n- cei.isValid(value): Tells whether the value has the shape and check digit of a CEI: 12 digits after normalisation. Provenance: consensus, sources: IN RFB 1.828/2018 (CAEPF); Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO.\n- cep.isValid(value): Tells whether the value has the shape of a CEP: 8 digits after normalisation. Provenance: consensus, sources: Guia de Endereçamento; Secondary research compilation (Dec 2026), Part E public APIs.\n- cfop.isValid(value): Tells whether the value is one of the 619 CFOP codes. Provenance: official, sources: CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24); Convênio s/nº de 15/12/1970 (consolidated).\n- cid10.isValid(value): Tells whether the code is in the CID-10 list (edition V2008). Provenance: official, sources: DATASUS CID-10.\n- cnh.isValid(value): Tells whether the value is a valid CNH number. Provenance: consensus, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.\n- cno.isValid(value): Tells whether the value has the shape and check digit of a CNO: 12 digits after normalisation. Provenance: consensus, sources: IN RFB 2.061/2021 (CNO); Serpro CNO documentation; Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO.\n- cnpj.isValid(value): Tells whether the value is a valid CNPJ (numeric or alphanumeric). Provenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.\n- cns.isValid(value): Tells whether the value has 15 digits and the check digits of a definitive or provisional CNS. Provenance: consensus, sources: Portaria GM/MS 940/2011 (Cartão SUS); Secondary research compilation (Dec 2026), A7 CNS.\n- cpf.isValid(value): Tells whether the value is a valid CPF. Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog).\n- creditCard.isValid(value): Tells whether the value is a card number that passes the Luhn check digit. Provenance: consensus, sources: Secondary research compilation (Dec 2026), A17 credit cards; Wikipedia: Luhn algorithm; Stripe: testing (test-mode card numbers); ISO/IEC 7812-1:2017 (paid standard, not read).\n- csosn.isValid(value): Tells whether the value is one of the 10 CSOSN codes of Annex III-A. Provenance: official, sources: Convênio s/nº de 15/12/1970 (consolidated).\n- cst.isValid(value): Tells whether the value is a valid ICMS CST: an origin from Table A and a taxation from Table B in force. Provenance: official, sources: Convênio s/nº de 15/12/1970 (consolidated).\n- date.isHoliday(date): Tells whether the day is a national holiday, or with uf a national or UF holiday. Provenance: consensus, sources: Lei 662/1949 as amended by Lei 10.607/2002; Lei 6.802/1980 (12 Oct); Lei 14.759/2023 (20 Nov); Lei 9.093/1995 (civil and religious holidays); Portaria MGI 11.460/2025 (federal calendar 2026); STF ADI 7898 (RJ, Corpus Christi); STF ADI 4820 (AP, 25/07); STF ADI 3940 (RO, 18/06); Secondary research compilation (Dec 2026), Part C holidays.\n- email.isValid(value): Tells whether the value is a valid e-mail address under the WHATWG syntax. Provenance: consensus, sources: WHATWG HTML: valid e-mail address.\n- gtin.isValid(value): Tells whether the value has 8, 12, 13 or 14 digits and the right check digit. Provenance: consensus, sources: GS1, calculadora do dígito verificador (cálculo manual).\n- iban.isValid(value): Tells whether the value has 29 characters, the Brazilian IBAN shape and the right check digits. Provenance: consensus, sources: BCB IBAN guideline.\n- ie.isValid(value, uf): Tells whether the state registration is valid for the UF. Only SP for now. Provenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.\n- isbn.isValid(value): Tells whether the value is an ISBN-13 with prefix 978 or 979 and the right check digit. Provenance: consensus, sources: ISBN International, users' manual.\n- legalProcess.isValid(value): Tells whether the value is a CNJ process number with correct check digits. Provenance: consensus, sources: Resolução CNJ 65/2008 art. 1 §2, Anexo VIII; Secondary research compilation (Dec 2026), A19 CNJ process number; Resolução CNJ 477/2022 (amends Res. 65/2008).\n- licensePlate.isValid(value): Tells whether the value is a valid plate, Mercosul or old format. Provenance: consensus, sources: Resolução CONTRAN 969/2022 (PIV plates); Secondary research compilation (Dec 2026), A10 plates and VIN; Resolução CONTRAN 231/2007 (legacy plates).\n- nfeKey.isValid(value): Tells whether the value is a valid NF-e access key. Provenance: official, sources: NF-e NT 2025.002 v1.61; NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e); Secondary research compilation (Dec 2026), A16 NF-e/NFS-e keys.\n- nfseKey.isValid(value): Tells whether the value is a valid NFS-e access key. Provenance: consensus, sources: NFS-e Nacional NT 009/2026 v1.02; NFS-e Nacional NT 008/2026 v1.02; Secondary research compilation (Dec 2026), A16 NF-e/NFS-e keys.\n- passport.isValid(value): Tells whether the value is a passport number: two letters and six digits. Provenance: consensus, sources: Polícia Federal passport FAQ; Secondary research compilation (Dec 2026), A13 passport.\n- phone.isValid(value): Tells whether the value is a valid phone number under the Anatel numbering plan. Provenance: consensus, sources: Resolução ANATEL 749/2022 (numbering); Resolução ANATEL 777/2025 (RGST); Resolução ANATEL 794/2026; Secondary research compilation (Dec 2026), A11 phone/DDD.\n- pis.isValid(value): Tells whether the value is a valid PIS/PASEP. Provenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.\n- pixCode.isValid(value): Says whether the payload is a valid Pix BR Code: layout, mandatory fields, Pix GUI and CRC. Provenance: consensus, sources: Manual de Padrões para Iniciação do Pix; Manual BR Code; Secondary research compilation (Dec 2026), A15 Pix.\n- renavam.isValid(value): Tells whether the value is a valid RENAVAM. Provenance: consensus, sources: Portaria DENATRAN 27/2013 (RENAVAM); Secondary research compilation (Dec 2026), A9 RENAVAM.\n- rg.isValid(value, uf): Tells whether the value has the shape of an RG and, for SP, RJ and MG, its check digit. Other UFs: shape only, unless `checkDigit` is false. Provenance: consensus, sources: Decreto 10.977/2022 (CIN uses CPF); Secondary research compilation (Dec 2026), A5 RG/CIN.\n- vin.isValid(value): Tells whether the value is a valid VIN: 17 characters, a valid model year code, and in strict mode the check digit. Provenance: consensus, sources: Resolução CONTRAN 968/2022 (VIN); Secondary research compilation (Dec 2026), A10 plates and VIN; Wikipedia: Vehicle identification number; ISO 3779:2009 (vehicle identification number, content and structure; paid standard, not read); ABNT NBR 6066:2022 (gravação do VIN; paid standard, not read).\n- voterId.isValid(value): Tells whether the value is a valid voter ID. Provenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
+        description: "Checks whether a Brazilian document number is valid, check digits included, or whether a date is a holiday. A bad value gives false, not an error.\n\nFunctions:\n- boleto.isValid(value): Validates the form and check digits of bancário (44 and 47 digits) and arrecadação (44 and 48 digits) slips. Provenance: consensus, sources: Convenção da Cobrança FEBRABAN FB-0061/2021; Layout Padrão de Arrecadação FEBRABAN v8 (11/05/2026); Carta-Circular BCB 2.926/2000 (due-date factor origin); Resolução BCB 443/2024 (revokes Circular 3.598/2012); Secondary research compilation (Dec 2026), A14 boleto.\n- caepf.isValid(value): Tells whether the value has the shape and check digits of a CAEPF. Provenance: consensus, sources: IN RFB 1.828/2018 (CAEPF); Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO.\n- cei.isValid(value): Tells whether the value has the shape and check digit of a CEI: 12 digits after normalisation. Provenance: consensus, sources: IN RFB 1.828/2018 (CAEPF); Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO.\n- cep.isValid(value): Tells whether the value has the shape of a CEP: 8 digits after normalisation. Provenance: consensus, sources: Guia de Endereçamento; Secondary research compilation (Dec 2026), Part E public APIs.\n- cfop.isValid(value): Tells whether the value is one of the 619 CFOP codes. Provenance: official, sources: CFOP, Anexo II do Convênio s/nº de 15/12/1970 (versão 1.6.24); Convênio s/nº de 15/12/1970 (consolidated).\n- cid10.isValid(value): Tells whether the code is in the CID-10 list (edition V2008). Provenance: official, sources: DATASUS CID-10.\n- cnh.isValid(value): Tells whether the value is a valid CNH number. Provenance: consensus, sources: Resolução CONTRAN 1.020/2025; Resolução CONTRAN 886/2021; Secondary research compilation (Dec 2026), A3 CNH.\n- cno.isValid(value): Tells whether the value has the shape and check digit of a CNO: 12 digits after normalisation. Provenance: consensus, sources: IN RFB 2.061/2021 (CNO); Serpro CNO documentation; Secondary research compilation (Dec 2026), A8 CAEPF/CEI/CNO.\n- cnpj.isValid(value): Tells whether the value is a valid CNPJ (numeric or alphanumeric). Provenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.\n- cns.isValid(value): Tells whether the value has 15 digits and the check digits of a definitive or provisional CNS. Provenance: consensus, sources: Portaria GM/MS 940/2011 (Cartão SUS); Secondary research compilation (Dec 2026), A7 CNS.\n- cpf.isValid(value): Tells whether the value is a valid CPF. Provenance: consensus, sources: Lei 14.534/2023 (CPF as single identifier); Secondary research compilation (Dec 2026), A1 CPF/CNPJ; A matemática dos CPFs (OBMEP clubes blog).\n- creditCard.isValid(value): Tells whether the value is a card number that passes the Luhn check digit. Provenance: consensus, sources: Secondary research compilation (Dec 2026), A17 credit cards; Wikipedia: Luhn algorithm; Stripe: testing (test-mode card numbers); ISO/IEC 7812-1:2017 (paid standard, not read).\n- csosn.isValid(value): Tells whether the value is one of the 10 CSOSN codes of Annex III-A. Provenance: official, sources: Convênio s/nº de 15/12/1970 (consolidated).\n- cst.isValid(value): Tells whether the value is a valid ICMS CST: an origin from Table A and a taxation from Table B in force. Provenance: official, sources: Convênio s/nº de 15/12/1970 (consolidated).\n- date.isHoliday(date): Tells whether the day is a national holiday, or with uf a national or UF holiday. Provenance: consensus, sources: Lei 662/1949 as amended by Lei 10.607/2002; Lei 6.802/1980 (12 Oct); Lei 14.759/2023 (20 Nov); Lei 9.093/1995 (civil and religious holidays); Portaria MGI 11.460/2025 (federal calendar 2026); STF ADI 7898 (RJ, Corpus Christi); STF ADI 4820 (AP, 25/07); STF ADI 3940 (RO, 18/06); Secondary research compilation (Dec 2026), Part C holidays.\n- email.isValid(value): Tells whether the value is a valid e-mail address under the WHATWG syntax. Provenance: consensus, sources: WHATWG HTML: valid e-mail address.\n- gtin.isValid(value): Tells whether the value has 8, 12, 13 or 14 digits and the right check digit. Provenance: consensus, sources: GS1, calculadora do dígito verificador (cálculo manual).\n- iban.isValid(value): Tells whether the value has 29 characters, the Brazilian IBAN shape and the right check digits. Provenance: consensus, sources: BCB IBAN guideline.\n- ie.isValid(value, uf): Tells whether the state registration is valid for the UF. Only SP for now. Provenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.\n- isbn.isValid(value): Tells whether the value is an ISBN-13 with prefix 978 or 979 and the right check digit. Provenance: consensus, sources: ISBN International, users' manual.\n- legalProcess.isValid(value): Tells whether the value is a CNJ process number with correct check digits. Provenance: consensus, sources: Resolução CNJ 65/2008 art. 1 §2, Anexo VIII; Secondary research compilation (Dec 2026), A19 CNJ process number; Resolução CNJ 477/2022 (amends Res. 65/2008).\n- licensePlate.isValid(value): Tells whether the value is a valid plate, Mercosul or old format. Provenance: consensus, sources: Resolução CONTRAN 969/2022 (PIV plates); Secondary research compilation (Dec 2026), A10 plates and VIN; Resolução CONTRAN 231/2007 (legacy plates).\n- nfeKey.isValid(value): Tells whether the value is a valid NF-e access key. Provenance: official, sources: NF-e NT 2025.002 v1.61; NT Conjunta 2025.001 (alphanumeric CNPJ in DF-e); Secondary research compilation (Dec 2026), A16 NF-e/NFS-e keys.\n- nfseKey.isValid(value): Tells whether the value is a valid NFS-e access key. Provenance: consensus, sources: NFS-e Nacional NT 009/2026 v1.02; NFS-e Nacional NT 008/2026 v1.02; Secondary research compilation (Dec 2026), A16 NF-e/NFS-e keys.\n- passport.isValid(value): Tells whether the value is a passport number: two letters and six digits. Provenance: consensus, sources: Polícia Federal passport FAQ; Secondary research compilation (Dec 2026), A13 passport.\n- phone.isValid(value): Tells whether the value is a valid phone number under the Anatel numbering plan. Provenance: consensus, sources: Resolução ANATEL 749/2022 (numbering); Resolução ANATEL 777/2025 (RGST); Resolução ANATEL 794/2026; Secondary research compilation (Dec 2026), A11 phone/DDD.\n- pis.isValid(value): Tells whether the value is a valid PIS/PASEP. Provenance: consensus, sources: SIPREV Regras de Validação v1.14, RV_03; Algoritmos SIB-XML (17/01/2019), section 7 PIS/PASEP; Secondary research compilation (Dec 2026), A6 PIS.\n- pixCode.isValid(value): Says whether the payload is a valid Pix BR Code: layout, mandatory fields, Pix GUI and CRC. Provenance: consensus, sources: Manual de Padrões para Iniciação do Pix; Manual BR Code; Secondary research compilation (Dec 2026), A15 Pix.\n- renavam.isValid(value): Tells whether the value is a valid RENAVAM. Provenance: consensus, sources: Portaria DENATRAN 27/2013 (RENAVAM); Secondary research compilation (Dec 2026), A9 RENAVAM.\n- rg.isValid(value, uf): Tells whether the value has the shape of an RG and, for SP, RJ and MG, its check digit. Other UFs: shape only, unless `checkDigit` is false. Provenance: consensus, sources: Decreto 10.977/2022 (CIN uses CPF); Secondary research compilation (Dec 2026), A5 RG/CIN.\n- vin.isValid(value): Tells whether the value is a valid VIN: 17 characters, a valid model year code, and in strict mode the check digit. Provenance: consensus, sources: Resolução CONTRAN 968/2022 (VIN); Secondary research compilation (Dec 2026), A10 plates and VIN; Wikipedia: Vehicle identification number; ISO 3779:2009 (vehicle identification number, content and structure; paid standard, not read); ABNT NBR 6066:2022 (gravação do VIN; paid standard, not read).\n- voterId.isValid(value): Tells whether the value is a valid voter ID. Provenance: consensus, sources: Resolução TSE 23.659/2021; Resolução TSE 20.132/1998 art. 10; Secondary research compilation (Dec 2026), A4 Título de eleitor.",
         idempotent: true,
         open_world: false,
         input_schema: "{\"type\":\"object\",\"oneOf\":[{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"boleto\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"caepf\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"cei\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"cep\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"cfop\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"cid10\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"cnh\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"cno\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"cnpj\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"cns\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"cpf\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"creditCard\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"csosn\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"cst\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"date\"},\"op\":{\"type\":\"string\",\"const\":\"isHoliday\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"uf\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"email\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"gtin\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"iban\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"ie\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"},{\"type\":\"string\"}],\"items\":false,\"minItems\":2,\"maxItems\":2},\"options\":{\"type\":\"object\",\"properties\":{\"mode\":{\"type\":\"string\",\"enum\":[\"permissive\",\"strict\"]}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"isbn\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"legalProcess\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"licensePlate\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"nfeKey\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"nfseKey\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"passport\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"phone\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"pis\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"pixCode\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"renavam\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"rg\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"},{\"type\":\"string\"}],\"items\":false,\"minItems\":2,\"maxItems\":2},\"options\":{\"type\":\"object\",\"properties\":{\"checkDigit\":{\"type\":\"boolean\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"vin\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"mode\":{\"type\":\"string\",\"enum\":[\"permissive\",\"strict\"]}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"voterId\"},\"op\":{\"type\":\"string\",\"const\":\"isValid\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"mode\":{\"type\":\"string\",\"enum\":[\"permissive\",\"strict\"]}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}]}",
@@ -2082,11 +2539,11 @@ pub const MCP_TOOLS: &[McpTool] = &[
     },
     McpTool {
         name: "api_call",
-        description: "Calls a public Brazilian API over the network. Offered only when brasili mcp runs with --allow-network.\n\nFunctions:\n- bcbSgs.getSeries(code, startDate, endDate): Values of an SGS series between two dates, in ascending date order. Provenance: consensus, sources: BCB SGS REST API (series data); Secondary research compilation (Dec 2026), Part E public APIs.\n- ibge.listStates(): The 27 states, by uf code. Provenance: official, sources: IBGE API localidades /estados.\n- ibge.listRegions(): The 5 macro-regions. Provenance: consensus, sources: IBGE API localidades /estados.\n- ibge.listMunicipalities(uf): The municipalities of a UF, by IBGE code. Provenance: consensus, sources: IBGE API localidades /estados.\n- ibge.getMunicipality(code): One municipality by its 7-digit IBGE code. Provenance: consensus, sources: IBGE API localidades /estados.\n- ibge.getCnae(code): One CNAE subclass by its 7-digit code. Provenance: consensus, sources: IBGE CNAE API (subclasses).",
+        description: "Calls a public Brazilian API over the network. Offered only when brasili mcp runs with --allow-network.\n\nFunctions:\n- bcbSgs.getSeries(code, startDate, endDate): Values of an SGS series between two dates, in ascending date order. Provenance: consensus, sources: BCB SGS REST API (series data); Secondary research compilation (Dec 2026), Part E public APIs.\n- brasilApi.cnpj(cnpj): One CNPJ in the Receita register, by its 14 digits. Provenance: consensus, sources: BrasilAPI.\n- brasilApi.banks(): The banks and payment institutions with ISPB, by ISPB. Provenance: consensus, sources: BrasilAPI.\n- brasilApi.ddd(ddd): The state and the cities of an area code (DDD). Provenance: consensus, sources: BrasilAPI.\n- brasilApi.holidays(year): The national holidays of one year, from 1900 to 2199. Provenance: consensus, sources: BrasilAPI.\n- brasilApi.fipe(): The car brands of the FIPE table, by code. Provenance: consensus, sources: BrasilAPI.\n- brasilApi.isbn(isbn): One book by its 10- or 13-digit ISBN. Provenance: consensus, sources: BrasilAPI.\n- brasilApi.ncm(code): One NCM (Mercosur Common Nomenclature) code, with 8 digits. Provenance: consensus, sources: BrasilAPI.\n- brasilApi.pixParticipants(): The institutions that take part in Pix, by ISPB. Provenance: consensus, sources: BrasilAPI.\n- brasilApi.registroBrAvailability(domain): Whether a .br domain is free to register, by the Registro.br lookup. Provenance: consensus, sources: BrasilAPI.\n- brasilApi.rates(): The reference rates and indexes, such as Selic, CDI and IPCA. Provenance: consensus, sources: BrasilAPI.\n- brasilApi.cptec(cityId): The weather forecast of a city of CPTEC, by its city code. Provenance: consensus, sources: BrasilAPI.\n- cep.getAddressInfo(cep): The address of a CEP, from ViaCEP (default) or BrasilAPI. Provenance: consensus, sources: ViaCEP; BrasilAPI.\n- cep.getInfoByAddress(uf, city, street): The addresses of a UF, city and street, from ViaCEP (up to 50). Provenance: consensus, sources: ViaCEP.\n- ibge.listStates(): The 27 states, by uf code. Provenance: official, sources: IBGE API localidades /estados.\n- ibge.listRegions(): The 5 macro-regions. Provenance: consensus, sources: IBGE API localidades /estados.\n- ibge.listMunicipalities(uf): The municipalities of a UF, by IBGE code. Provenance: consensus, sources: IBGE API localidades /estados.\n- ibge.getMunicipality(code): One municipality by its 7-digit IBGE code. Provenance: consensus, sources: IBGE API localidades /estados.\n- ibge.getCnae(code): One CNAE subclass by its 7-digit code. Provenance: consensus, sources: IBGE CNAE API (subclasses).",
         idempotent: true,
         open_world: true,
-        input_schema: "{\"type\":\"object\",\"oneOf\":[{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"bcbSgs\"},\"op\":{\"type\":\"string\",\"const\":\"getSeries\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"integer\"},{\"type\":\"string\"},{\"type\":\"string\"}],\"items\":false,\"minItems\":3,\"maxItems\":3},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"ibge\"},\"op\":{\"type\":\"string\",\"const\":\"listStates\"},\"args\":{\"type\":\"array\",\"maxItems\":0},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"ibge\"},\"op\":{\"type\":\"string\",\"const\":\"listRegions\"},\"args\":{\"type\":\"array\",\"maxItems\":0},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"ibge\"},\"op\":{\"type\":\"string\",\"const\":\"listMunicipalities\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"ibge\"},\"op\":{\"type\":\"string\",\"const\":\"getMunicipality\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"ibge\"},\"op\":{\"type\":\"string\",\"const\":\"getCnae\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}]}",
-        output_schema: "{\"oneOf\":[{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"date\":{\"type\":\"string\"},\"value\":{\"type\":\"string\"}},\"required\":[\"date\",\"value\"],\"additionalProperties\":false}},{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ibgeCode\":{\"type\":\"string\"},\"uf\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"region\":{\"type\":\"object\",\"properties\":{\"ibgeCode\":{\"type\":\"string\"},\"code\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"}},\"required\":[\"ibgeCode\",\"code\",\"name\"],\"additionalProperties\":false}},\"required\":[\"ibgeCode\",\"uf\",\"name\",\"region\"],\"additionalProperties\":false}},{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ibgeCode\":{\"type\":\"string\"},\"code\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"}},\"required\":[\"ibgeCode\",\"code\",\"name\"],\"additionalProperties\":false}},{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ibgeCode\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"uf\":{\"type\":\"string\"}},\"required\":[\"ibgeCode\",\"name\",\"uf\"],\"additionalProperties\":false}},{\"type\":[\"object\",\"null\"],\"properties\":{\"ibgeCode\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"uf\":{\"type\":\"string\"}},\"required\":[\"ibgeCode\",\"name\",\"uf\"],\"additionalProperties\":false},{\"type\":[\"object\",\"null\"],\"properties\":{\"code\":{\"type\":\"string\"},\"description\":{\"type\":\"string\"},\"classCode\":{\"type\":\"string\"},\"observations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"code\",\"description\",\"classCode\",\"observations\"],\"additionalProperties\":false}]}",
+        input_schema: "{\"type\":\"object\",\"oneOf\":[{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"bcbSgs\"},\"op\":{\"type\":\"string\",\"const\":\"getSeries\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"integer\"},{\"type\":\"string\"},{\"type\":\"string\"}],\"items\":false,\"minItems\":3,\"maxItems\":3},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"brasilApi\"},\"op\":{\"type\":\"string\",\"const\":\"cnpj\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"brasilApi\"},\"op\":{\"type\":\"string\",\"const\":\"banks\"},\"args\":{\"type\":\"array\",\"maxItems\":0},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"brasilApi\"},\"op\":{\"type\":\"string\",\"const\":\"ddd\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"brasilApi\"},\"op\":{\"type\":\"string\",\"const\":\"holidays\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"integer\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"brasilApi\"},\"op\":{\"type\":\"string\",\"const\":\"fipe\"},\"args\":{\"type\":\"array\",\"maxItems\":0},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"brasilApi\"},\"op\":{\"type\":\"string\",\"const\":\"isbn\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"brasilApi\"},\"op\":{\"type\":\"string\",\"const\":\"ncm\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"brasilApi\"},\"op\":{\"type\":\"string\",\"const\":\"pixParticipants\"},\"args\":{\"type\":\"array\",\"maxItems\":0},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"brasilApi\"},\"op\":{\"type\":\"string\",\"const\":\"registroBrAvailability\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"brasilApi\"},\"op\":{\"type\":\"string\",\"const\":\"rates\"},\"args\":{\"type\":\"array\",\"maxItems\":0},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"brasilApi\"},\"op\":{\"type\":\"string\",\"const\":\"cptec\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"integer\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"cep\"},\"op\":{\"type\":\"string\",\"const\":\"getAddressInfo\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"provider\":{\"type\":\"string\",\"enum\":[\"viaCep\",\"brasilApi\"]},\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"cep\"},\"op\":{\"type\":\"string\",\"const\":\"getInfoByAddress\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"},{\"type\":\"string\"},{\"type\":\"string\"}],\"items\":false,\"minItems\":3,\"maxItems\":3},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"ibge\"},\"op\":{\"type\":\"string\",\"const\":\"listStates\"},\"args\":{\"type\":\"array\",\"maxItems\":0},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"ibge\"},\"op\":{\"type\":\"string\",\"const\":\"listRegions\"},\"args\":{\"type\":\"array\",\"maxItems\":0},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"ibge\"},\"op\":{\"type\":\"string\",\"const\":\"listMunicipalities\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"ibge\"},\"op\":{\"type\":\"string\",\"const\":\"getMunicipality\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"ibge\"},\"op\":{\"type\":\"string\",\"const\":\"getCnae\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}]}",
+        output_schema: "{\"oneOf\":[{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"date\":{\"type\":\"string\"},\"value\":{\"type\":\"string\"}},\"required\":[\"date\",\"value\"],\"additionalProperties\":false}},{\"type\":\"object\",\"properties\":{\"cnpj\":{\"type\":\"string\"},\"legalName\":{\"type\":\"string\"},\"tradeName\":{\"type\":\"string\"},\"status\":{\"type\":\"string\"},\"openedOn\":{\"type\":[\"string\",\"null\"]},\"city\":{\"type\":\"string\"},\"uf\":{\"type\":\"string\"},\"zipCode\":{\"type\":\"string\"}},\"required\":[\"cnpj\",\"legalName\",\"tradeName\",\"status\",\"openedOn\",\"city\",\"uf\",\"zipCode\"],\"additionalProperties\":false},{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ispb\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"code\":{\"type\":[\"integer\",\"null\"]},\"fullName\":{\"type\":\"string\"}},\"required\":[\"ispb\",\"name\",\"code\",\"fullName\"],\"additionalProperties\":false}},{\"type\":[\"object\",\"null\"],\"properties\":{\"state\":{\"type\":\"string\"},\"cities\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"state\",\"cities\"],\"additionalProperties\":false},{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"date\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"category\":{\"type\":\"string\"}},\"required\":[\"date\",\"name\",\"category\"],\"additionalProperties\":false}},{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"code\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"}},\"required\":[\"code\",\"name\"],\"additionalProperties\":false}},{\"type\":\"object\",\"properties\":{\"isbn\":{\"type\":\"string\"},\"title\":{\"type\":\"string\"},\"subtitle\":{\"type\":[\"string\",\"null\"]},\"authors\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"publisher\":{\"type\":[\"string\",\"null\"]},\"year\":{\"type\":[\"integer\",\"null\"]}},\"required\":[\"isbn\",\"title\",\"subtitle\",\"authors\",\"publisher\",\"year\"],\"additionalProperties\":false},{\"type\":[\"object\",\"null\"],\"properties\":{\"code\":{\"type\":\"string\"},\"description\":{\"type\":\"string\"},\"startDate\":{\"type\":\"string\"},\"endDate\":{\"type\":\"string\"}},\"required\":[\"code\",\"description\",\"startDate\",\"endDate\"],\"additionalProperties\":false},{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ispb\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"shortName\":{\"type\":\"string\"},\"modality\":{\"type\":\"string\"},\"participationType\":{\"type\":\"string\"},\"startedOn\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"ispb\",\"name\",\"shortName\",\"modality\",\"participationType\",\"startedOn\"],\"additionalProperties\":false}},{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\"},\"available\":{\"type\":\"boolean\"}},\"required\":[\"domain\",\"available\"],\"additionalProperties\":false},{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\"},\"value\":{\"type\":\"string\"}},\"required\":[\"name\",\"value\"],\"additionalProperties\":false}},{\"type\":[\"object\",\"null\"],\"properties\":{\"city\":{\"type\":\"string\"},\"state\":{\"type\":\"string\"},\"updatedOn\":{\"type\":\"string\"},\"days\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"date\":{\"type\":\"string\"},\"condition\":{\"type\":\"string\"},\"min\":{\"type\":[\"integer\",\"null\"]},\"max\":{\"type\":[\"integer\",\"null\"]}},\"required\":[\"date\",\"condition\",\"min\",\"max\"],\"additionalProperties\":false}}},\"required\":[\"city\",\"state\",\"updatedOn\",\"days\"],\"additionalProperties\":false},{\"type\":[\"object\",\"null\"],\"properties\":{\"cep\":{\"type\":\"string\"},\"uf\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"neighborhood\":{\"type\":\"string\"},\"street\":{\"type\":\"string\"}},\"required\":[\"cep\",\"uf\",\"city\",\"neighborhood\",\"street\"],\"additionalProperties\":false},{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"cep\":{\"type\":\"string\"},\"uf\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"neighborhood\":{\"type\":\"string\"},\"street\":{\"type\":\"string\"}},\"required\":[\"cep\",\"uf\",\"city\",\"neighborhood\",\"street\"],\"additionalProperties\":false}},{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ibgeCode\":{\"type\":\"string\"},\"uf\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"region\":{\"type\":\"object\",\"properties\":{\"ibgeCode\":{\"type\":\"string\"},\"code\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"}},\"required\":[\"ibgeCode\",\"code\",\"name\"],\"additionalProperties\":false}},\"required\":[\"ibgeCode\",\"uf\",\"name\",\"region\"],\"additionalProperties\":false}},{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ibgeCode\":{\"type\":\"string\"},\"code\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"}},\"required\":[\"ibgeCode\",\"code\",\"name\"],\"additionalProperties\":false}},{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ibgeCode\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"uf\":{\"type\":\"string\"}},\"required\":[\"ibgeCode\",\"name\",\"uf\"],\"additionalProperties\":false}},{\"type\":[\"object\",\"null\"],\"properties\":{\"ibgeCode\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"uf\":{\"type\":\"string\"}},\"required\":[\"ibgeCode\",\"name\",\"uf\"],\"additionalProperties\":false},{\"type\":[\"object\",\"null\"],\"properties\":{\"code\":{\"type\":\"string\"},\"description\":{\"type\":\"string\"},\"classCode\":{\"type\":\"string\"},\"observations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"code\",\"description\",\"classCode\",\"observations\"],\"additionalProperties\":false}]}",
     },
 ];
 
@@ -2097,6 +2554,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "bank" => call_bank(op, request),
         "bcbSgs" => call_bcb_sgs(op, request),
         "boleto" => call_boleto(op, request),
+        "brasilApi" => call_brasil_api(op, request),
         "caepf" => call_caepf(op, request),
         "cei" => call_cei(op, request),
         "cep" => call_cep(op, request),
@@ -2139,940 +2597,1387 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
 
 fn call_bank(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "getByCode" => {
-            let code = request.text(0)?;
-            let result = bank::get_by_code(code);
-            Ok(result.as_ref().map(bank_bank_info).into())
-        }
-        "getByIspb" => {
-            let ispb = request.text(0)?;
-            let result = bank::get_by_ispb(ispb);
-            Ok(result.as_ref().map(bank_bank_info).into())
-        }
-        "list" => {
-            let result = bank::list();
-            Ok(result.iter().map(bank_bank_info).collect())
-        }
+        "getByCode" => call_bank_get_by_code(request),
+        "getByIspb" => call_bank_get_by_ispb(request),
+        "list" => Ok(call_bank_list()),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_bank_get_by_code(request: &Request) -> Result<Value, Failure> {
+    let code = request.text(0)?;
+    let result = bank::get_by_code(code);
+    Ok(result.as_ref().map(bank_bank_info).into())
+}
+
+fn call_bank_get_by_ispb(request: &Request) -> Result<Value, Failure> {
+    let ispb = request.text(0)?;
+    let result = bank::get_by_ispb(ispb);
+    Ok(result.as_ref().map(bank_bank_info).into())
+}
+
+fn call_bank_list() -> Value {
+    let result = bank::list();
+    array(result.iter().map(bank_bank_info))
 }
 
 fn call_bcb_sgs(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "getSeries" => {
-            let code = request.int(0)?;
-            let start_date = request.text(1)?;
-            let end_date = request.text(2)?;
-            let base_url = request.option_text("baseUrl")?;
-            let timeout = request.seconds("timeout")?;
-            let user_agent = request.option_text("userAgent")?;
-            let options = ClientOptions {
-                base_url,
-                timeout,
-                user_agent,
-            };
-            let result = bcb_sgs::get_series_with(code, start_date, end_date, options)?;
-            Ok(result.iter().map(bcb_sgs_series_point).collect())
-        }
+        "getSeries" => call_bcb_sgs_get_series(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_bcb_sgs_get_series(request: &Request) -> Result<Value, Failure> {
+    let code = request.int(0)?;
+    let start_date = request.text(1)?;
+    let end_date = request.text(2)?;
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = bcb_sgs::get_series_with(code, start_date, end_date, options)?;
+    Ok(array(result.iter().map(bcb_sgs_series_point)))
 }
 
 fn call_boleto(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = boleto::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = boleto::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "getInfo" => {
-            let value = request.text(0)?;
-            let as_of = request.option_text("asOf")?;
-            let options = boleto::GetInfoOptions { as_of };
-            let result = boleto::get_info_with(value, options)?;
-            Ok(boleto_boleto_info(&result))
-        }
+        "isValid" => call_boleto_is_valid(request),
+        "parse" => call_boleto_parse(request),
+        "getInfo" => call_boleto_get_info(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_boleto_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = boleto::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_boleto_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = boleto::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_boleto_get_info(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let as_of = request.option_text("asOf")?;
+    let options = boleto::GetInfoOptions { as_of };
+    let result = boleto::get_info_with(value, options)?;
+    Ok(boleto_boleto_info(&result))
+}
+
+fn call_brasil_api(op: &str, request: &Request) -> Result<Value, Failure> {
+    match op {
+        "cnpj" => call_brasil_api_cnpj(request),
+        "banks" => call_brasil_api_banks(request),
+        "ddd" => call_brasil_api_ddd(request),
+        "holidays" => call_brasil_api_holidays(request),
+        "fipe" => call_brasil_api_fipe(request),
+        "isbn" => call_brasil_api_isbn(request),
+        "ncm" => call_brasil_api_ncm(request),
+        "pixParticipants" => call_brasil_api_pix_participants(request),
+        "registroBrAvailability" => call_brasil_api_registro_br_availability(request),
+        "rates" => call_brasil_api_rates(request),
+        "cptec" => call_brasil_api_cptec(request),
+        _ => Err(request.unknown()),
+    }
+}
+
+fn call_brasil_api_cnpj(request: &Request) -> Result<Value, Failure> {
+    let cnpj = request.text(0)?;
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = brasil_api::cnpj_with(cnpj, options)?;
+    Ok(brasil_api_cnpj_info(&result))
+}
+
+fn call_brasil_api_banks(request: &Request) -> Result<Value, Failure> {
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = brasil_api::banks_with(options)?;
+    Ok(array(result.iter().map(brasil_api_bank)))
+}
+
+fn call_brasil_api_ddd(request: &Request) -> Result<Value, Failure> {
+    let ddd = request.text(0)?;
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = brasil_api::ddd_with(ddd, options)?;
+    Ok(result.as_ref().map(brasil_api_ddd_info).into())
+}
+
+fn call_brasil_api_holidays(request: &Request) -> Result<Value, Failure> {
+    let year = request.int(0)?;
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = brasil_api::holidays_with(year, options)?;
+    Ok(array(result.iter().map(brasil_api_holiday)))
+}
+
+fn call_brasil_api_fipe(request: &Request) -> Result<Value, Failure> {
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = brasil_api::fipe_with(options)?;
+    Ok(array(result.iter().map(brasil_api_fipe_brand)))
+}
+
+fn call_brasil_api_isbn(request: &Request) -> Result<Value, Failure> {
+    let isbn = request.text(0)?;
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = brasil_api::isbn_with(isbn, options)?;
+    Ok(brasil_api_isbn_book(&result))
+}
+
+fn call_brasil_api_ncm(request: &Request) -> Result<Value, Failure> {
+    let code = request.text(0)?;
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = brasil_api::ncm_with(code, options)?;
+    Ok(result.as_ref().map(brasil_api_ncm_code).into())
+}
+
+fn call_brasil_api_pix_participants(request: &Request) -> Result<Value, Failure> {
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = brasil_api::pix_participants_with(options)?;
+    Ok(array(result.iter().map(brasil_api_pix_participant)))
+}
+
+fn call_brasil_api_registro_br_availability(request: &Request) -> Result<Value, Failure> {
+    let domain = request.text(0)?;
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = brasil_api::registro_br_availability_with(domain, options)?;
+    Ok(brasil_api_domain_availability(&result))
+}
+
+fn call_brasil_api_rates(request: &Request) -> Result<Value, Failure> {
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = brasil_api::rates_with(options)?;
+    Ok(array(result.iter().map(brasil_api_rate)))
+}
+
+fn call_brasil_api_cptec(request: &Request) -> Result<Value, Failure> {
+    let city_id = request.int(0)?;
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = brasil_api::cptec_with(city_id, options)?;
+    Ok(result.as_ref().map(brasil_api_cptec_forecast).into())
 }
 
 fn call_caepf(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = caepf::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = caepf::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = caepf::parse(value)?;
-            Ok(Value::from(result))
-        }
+        "isValid" => call_caepf_is_valid(request),
+        "format" => call_caepf_format(request),
+        "parse" => call_caepf_parse(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_caepf_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = caepf::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_caepf_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = caepf::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_caepf_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = caepf::parse(value)?;
+    Ok(Value::from(result))
 }
 
 fn call_cei(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cei::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = cei::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = cei::parse(value)?;
-            Ok(Value::from(result))
-        }
+        "isValid" => call_cei_is_valid(request),
+        "format" => call_cei_format(request),
+        "parse" => call_cei_parse(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cei_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cei::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_cei_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cei::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cei_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cei::parse(value)?;
+    Ok(Value::from(result))
 }
 
 fn call_cep(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cep::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = cep::format(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let formatted = request.flag("formatted")?;
-            let options = cep::GenerateOptions { formatted };
-            let result = cep::generate_with(options);
-            Ok(Value::from(result))
-        }
+        "getAddressInfo" => call_cep_apis_get_address_info(request),
+        "getInfoByAddress" => call_cep_apis_get_info_by_address(request),
+        "isValid" => call_cep_is_valid(request),
+        "format" => call_cep_format(request),
+        "generate" => call_cep_generate(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cep_apis_get_address_info(request: &Request) -> Result<Value, Failure> {
+    let cep = request.text(0)?;
+    let provider = match request.choice("provider", "viaCep")? {
+        "viaCep" => brasil_interface_apis::cep::Provider::ViaCep,
+        "brasilApi" => brasil_interface_apis::cep::Provider::BrasilApi,
+        other => return Err(request.bad_choice("provider", other)),
+    };
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = brasil_interface_apis::cep::GetAddressInfoOptions {
+        provider,
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = brasil_interface_apis::cep::get_address_info_with(cep, options)?;
+    Ok(result.as_ref().map(cep_apis_cep_address).into())
+}
+
+fn call_cep_apis_get_info_by_address(request: &Request) -> Result<Value, Failure> {
+    let uf = request.text(0)?;
+    let city = request.text(1)?;
+    let street = request.text(2)?;
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = brasil_interface_apis::cep::get_info_by_address_with(uf, city, street, options)?;
+    Ok(array(result.iter().map(cep_apis_cep_address)))
+}
+
+fn call_cep_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cep::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_cep_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cep::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cep_generate(request: &Request) -> Result<Value, Failure> {
+    let formatted = request.flag("formatted")?;
+    let options = cep::GenerateOptions { formatted };
+    let result = cep::generate_with(options);
+    Ok(Value::from(result))
 }
 
 fn call_cest(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "format" => {
-            let value = request.text(0)?;
-            let result = cest::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = cest::parse(value)?;
-            Ok(Value::from(result))
-        }
+        "format" => call_cest_format(request),
+        "parse" => call_cest_parse(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cest_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cest::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cest_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cest::parse(value)?;
+    Ok(Value::from(result))
 }
 
 fn call_cfop(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cfop::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = cfop::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = cfop::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "get" => {
-            let value = request.text(0)?;
-            let result = cfop::get(value);
-            Ok(result.as_ref().map(cfop_cfop_info).into())
-        }
+        "isValid" => call_cfop_is_valid(request),
+        "format" => call_cfop_format(request),
+        "parse" => call_cfop_parse(request),
+        "get" => call_cfop_get(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cfop_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cfop::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_cfop_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cfop::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cfop_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cfop::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cfop_get(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cfop::get(value);
+    Ok(result.as_ref().map(cfop_cfop_info).into())
 }
 
 fn call_cid10(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cid10::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = cid10::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = cid10::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "get" => {
-            let value = request.text(0)?;
-            let result = cid10::get(value);
-            Ok(result.as_ref().map(cid10_cid10_info).into())
-        }
+        "isValid" => call_cid10_is_valid(request),
+        "format" => call_cid10_format(request),
+        "parse" => call_cid10_parse(request),
+        "get" => call_cid10_get(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cid10_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cid10::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_cid10_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cid10::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cid10_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cid10::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cid10_get(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cid10::get(value);
+    Ok(result.as_ref().map(cid10_cid10_info).into())
 }
 
 fn call_cnh(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cnh::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = cnh::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let result = cnh::generate();
-            Ok(Value::from(result))
-        }
+        "isValid" => call_cnh_is_valid(request),
+        "parse" => call_cnh_parse(request),
+        "generate" => Ok(call_cnh_generate()),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cnh_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cnh::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_cnh_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cnh::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cnh_generate() -> Value {
+    let result = cnh::generate();
+    Value::from(result)
 }
 
 fn call_cno(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cno::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = cno::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = cno::parse(value)?;
-            Ok(Value::from(result))
-        }
+        "isValid" => call_cno_is_valid(request),
+        "format" => call_cno_format(request),
+        "parse" => call_cno_parse(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cno_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cno::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_cno_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cno::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cno_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cno::parse(value)?;
+    Ok(Value::from(result))
 }
 
 fn call_cnpj(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cnpj::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = cnpj::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = cnpj::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let formatted = request.flag("formatted")?;
-            let options = cnpj::GenerateOptions { formatted };
-            let result = cnpj::generate_with(options);
-            Ok(Value::from(result))
-        }
+        "isValid" => call_cnpj_is_valid(request),
+        "format" => call_cnpj_format(request),
+        "parse" => call_cnpj_parse(request),
+        "generate" => call_cnpj_generate(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cnpj_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cnpj::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_cnpj_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cnpj::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cnpj_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cnpj::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cnpj_generate(request: &Request) -> Result<Value, Failure> {
+    let formatted = request.flag("formatted")?;
+    let options = cnpj::GenerateOptions { formatted };
+    let result = cnpj::generate_with(options);
+    Ok(Value::from(result))
 }
 
 fn call_cns(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cns::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = cns::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = cns::parse(value)?;
-            Ok(Value::from(result))
-        }
+        "isValid" => call_cns_is_valid(request),
+        "format" => call_cns_format(request),
+        "parse" => call_cns_parse(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cns_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cns::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_cns_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cns::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cns_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cns::parse(value)?;
+    Ok(Value::from(result))
 }
 
 fn call_cpf(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cpf::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let obfuscate = request.flag("obfuscate")?;
-            let options = cpf::FormatOptions { obfuscate };
-            let result = cpf::format_with(value, options)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = cpf::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let formatted = request.flag("formatted")?;
-            let options = cpf::GenerateOptions { formatted };
-            let result = cpf::generate_with(options);
-            Ok(Value::from(result))
-        }
-        "getInfo" => {
-            let value = request.text(0)?;
-            let result = cpf::get_info(value)?;
-            Ok(cpf_cpf_info(&result))
-        }
+        "isValid" => call_cpf_is_valid(request),
+        "format" => call_cpf_format(request),
+        "parse" => call_cpf_parse(request),
+        "generate" => call_cpf_generate(request),
+        "getInfo" => call_cpf_get_info(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cpf_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cpf::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_cpf_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let obfuscate = request.flag("obfuscate")?;
+    let options = cpf::FormatOptions { obfuscate };
+    let result = cpf::format_with(value, options)?;
+    Ok(Value::from(result))
+}
+
+fn call_cpf_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cpf::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cpf_generate(request: &Request) -> Result<Value, Failure> {
+    let formatted = request.flag("formatted")?;
+    let options = cpf::GenerateOptions { formatted };
+    let result = cpf::generate_with(options);
+    Ok(Value::from(result))
+}
+
+fn call_cpf_get_info(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cpf::get_info(value)?;
+    Ok(cpf_cpf_info(&result))
 }
 
 fn call_credit_card(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = credit_card::is_valid(value);
-            Ok(Value::from(result))
-        }
+        "isValid" => call_credit_card_is_valid(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_credit_card_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = credit_card::is_valid(value);
+    Ok(Value::from(result))
 }
 
 fn call_csosn(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = csosn::is_valid(value);
-            Ok(Value::from(result))
-        }
+        "isValid" => call_csosn_is_valid(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_csosn_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = csosn::is_valid(value);
+    Ok(Value::from(result))
 }
 
 fn call_cst(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cst::is_valid(value);
-            Ok(Value::from(result))
-        }
+        "isValid" => call_cst_is_valid(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cst_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cst::is_valid(value);
+    Ok(Value::from(result))
 }
 
 fn call_currency(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "format" => {
-            let value = request.text(0)?;
-            let result = currency::format(value)?;
-            Ok(Value::from(result))
-        }
-        "convertToWords" => {
-            let value = request.text(0)?;
-            let fourteen = match request.choice("fourteen", "quatorze")? {
-                "quatorze" => currency::Fourteen::Quatorze,
-                "catorze" => currency::Fourteen::Catorze,
-                other => return Err(request.bad_choice("fourteen", other)),
-            };
-            let options = currency::ConvertToWordsOptions { fourteen };
-            let result = currency::convert_to_words_with(value, options)?;
-            Ok(Value::from(result))
-        }
+        "format" => call_currency_format(request),
+        "convertToWords" => call_currency_convert_to_words(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_currency_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = currency::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_currency_convert_to_words(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let fourteen = match request.choice("fourteen", "quatorze")? {
+        "quatorze" => currency::Fourteen::Quatorze,
+        "catorze" => currency::Fourteen::Catorze,
+        other => return Err(request.bad_choice("fourteen", other)),
+    };
+    let options = currency::ConvertToWordsOptions { fourteen };
+    let result = currency::convert_to_words_with(value, options)?;
+    Ok(Value::from(result))
 }
 
 fn call_date(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isHoliday" => {
-            let date = request.text(0)?;
-            let uf = request.option_text("uf")?;
-            let options = date::IsHolidayOptions { uf };
-            let result = date::is_holiday_with(date, options)?;
-            Ok(Value::from(result))
-        }
-        "getHolidays" => {
-            let year = request.int(0)?;
-            let uf = request.option_text("uf")?;
-            let options = date::GetHolidaysOptions { uf };
-            let result = date::get_holidays_with(year, options)?;
-            Ok(result.iter().map(date_holiday).collect())
-        }
+        "isHoliday" => call_date_is_holiday(request),
+        "getHolidays" => call_date_get_holidays(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_date_is_holiday(request: &Request) -> Result<Value, Failure> {
+    let date = request.text(0)?;
+    let uf = request.option_text("uf")?;
+    let options = date::IsHolidayOptions { uf };
+    let result = date::is_holiday_with(date, options)?;
+    Ok(Value::from(result))
+}
+
+fn call_date_get_holidays(request: &Request) -> Result<Value, Failure> {
+    let year = request.int(0)?;
+    let uf = request.option_text("uf")?;
+    let options = date::GetHolidaysOptions { uf };
+    let result = date::get_holidays_with(year, options)?;
+    Ok(array(result.iter().map(date_holiday)))
 }
 
 fn call_email(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = email::is_valid(value);
-            Ok(Value::from(result))
-        }
+        "isValid" => call_email_is_valid(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_email_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = email::is_valid(value);
+    Ok(Value::from(result))
 }
 
 fn call_gtin(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = gtin::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "getInfo" => {
-            let value = request.text(0)?;
-            let result = gtin::get_info(value)?;
-            Ok(gtin_gtin_info(&result))
-        }
+        "isValid" => call_gtin_is_valid(request),
+        "getInfo" => call_gtin_get_info(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_gtin_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = gtin::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_gtin_get_info(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = gtin::get_info(value)?;
+    Ok(gtin_gtin_info(&result))
 }
 
 fn call_iban(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = iban::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = iban::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = iban::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "getInfo" => {
-            let value = request.text(0)?;
-            let result = iban::get_info(value)?;
-            Ok(iban_iban_info(&result))
-        }
+        "isValid" => call_iban_is_valid(request),
+        "format" => call_iban_format(request),
+        "parse" => call_iban_parse(request),
+        "getInfo" => call_iban_get_info(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_iban_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = iban::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_iban_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = iban::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_iban_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = iban::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_iban_get_info(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = iban::get_info(value)?;
+    Ok(iban_iban_info(&result))
 }
 
 fn call_ibge(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "listStates" => {
-            let base_url = request.option_text("baseUrl")?;
-            let timeout = request.seconds("timeout")?;
-            let user_agent = request.option_text("userAgent")?;
-            let options = ClientOptions {
-                base_url,
-                timeout,
-                user_agent,
-            };
-            let result = ibge::list_states_with(options)?;
-            Ok(result.iter().map(ibge_state).collect())
-        }
-        "listRegions" => {
-            let base_url = request.option_text("baseUrl")?;
-            let timeout = request.seconds("timeout")?;
-            let user_agent = request.option_text("userAgent")?;
-            let options = ClientOptions {
-                base_url,
-                timeout,
-                user_agent,
-            };
-            let result = ibge::list_regions_with(options)?;
-            Ok(result.iter().map(ibge_region).collect())
-        }
-        "listMunicipalities" => {
-            let uf = request.text(0)?;
-            let base_url = request.option_text("baseUrl")?;
-            let timeout = request.seconds("timeout")?;
-            let user_agent = request.option_text("userAgent")?;
-            let options = ClientOptions {
-                base_url,
-                timeout,
-                user_agent,
-            };
-            let result = ibge::list_municipalities_with(uf, options)?;
-            Ok(result.iter().map(ibge_municipality).collect())
-        }
-        "getMunicipality" => {
-            let code = request.text(0)?;
-            let base_url = request.option_text("baseUrl")?;
-            let timeout = request.seconds("timeout")?;
-            let user_agent = request.option_text("userAgent")?;
-            let options = ClientOptions {
-                base_url,
-                timeout,
-                user_agent,
-            };
-            let result = ibge::get_municipality_with(code, options)?;
-            Ok(result.as_ref().map(ibge_municipality).into())
-        }
-        "getCnae" => {
-            let code = request.text(0)?;
-            let base_url = request.option_text("baseUrl")?;
-            let timeout = request.seconds("timeout")?;
-            let user_agent = request.option_text("userAgent")?;
-            let options = ClientOptions {
-                base_url,
-                timeout,
-                user_agent,
-            };
-            let result = ibge::get_cnae_with(code, options)?;
-            Ok(result.as_ref().map(ibge_cnae_subclass).into())
-        }
+        "listStates" => call_ibge_list_states(request),
+        "listRegions" => call_ibge_list_regions(request),
+        "listMunicipalities" => call_ibge_list_municipalities(request),
+        "getMunicipality" => call_ibge_get_municipality(request),
+        "getCnae" => call_ibge_get_cnae(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_ibge_list_states(request: &Request) -> Result<Value, Failure> {
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = ibge::list_states_with(options)?;
+    Ok(array(result.iter().map(ibge_state)))
+}
+
+fn call_ibge_list_regions(request: &Request) -> Result<Value, Failure> {
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = ibge::list_regions_with(options)?;
+    Ok(array(result.iter().map(ibge_region)))
+}
+
+fn call_ibge_list_municipalities(request: &Request) -> Result<Value, Failure> {
+    let uf = request.text(0)?;
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = ibge::list_municipalities_with(uf, options)?;
+    Ok(array(result.iter().map(ibge_municipality)))
+}
+
+fn call_ibge_get_municipality(request: &Request) -> Result<Value, Failure> {
+    let code = request.text(0)?;
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = ibge::get_municipality_with(code, options)?;
+    Ok(result.as_ref().map(ibge_municipality).into())
+}
+
+fn call_ibge_get_cnae(request: &Request) -> Result<Value, Failure> {
+    let code = request.text(0)?;
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = ibge::get_cnae_with(code, options)?;
+    Ok(result.as_ref().map(ibge_cnae_subclass).into())
 }
 
 fn call_ie(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let uf = request.text(1)?;
-            let mode = match request.choice("mode", "permissive")? {
-                "permissive" => ie::Mode::Permissive,
-                "strict" => ie::Mode::Strict,
-                other => return Err(request.bad_choice("mode", other)),
-            };
-            let options = ie::IsValidOptions { mode };
-            let result = ie::is_valid_with(value, uf, options)?;
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let uf = request.text(1)?;
-            let result = ie::format(value, uf)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let uf = request.text(1)?;
-            let result = ie::parse(value, uf)?;
-            Ok(Value::from(result))
-        }
+        "isValid" => call_ie_is_valid(request),
+        "format" => call_ie_format(request),
+        "parse" => call_ie_parse(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_ie_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let uf = request.text(1)?;
+    let mode = match request.choice("mode", "permissive")? {
+        "permissive" => ie::Mode::Permissive,
+        "strict" => ie::Mode::Strict,
+        other => return Err(request.bad_choice("mode", other)),
+    };
+    let options = ie::IsValidOptions { mode };
+    let result = ie::is_valid_with(value, uf, options)?;
+    Ok(Value::from(result))
+}
+
+fn call_ie_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let uf = request.text(1)?;
+    let result = ie::format(value, uf)?;
+    Ok(Value::from(result))
+}
+
+fn call_ie_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let uf = request.text(1)?;
+    let result = ie::parse(value, uf)?;
+    Ok(Value::from(result))
 }
 
 fn call_isbn(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = isbn::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = isbn::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = isbn::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "getInfo" => {
-            let value = request.text(0)?;
-            let result = isbn::get_info(value)?;
-            Ok(isbn_isbn_info(&result))
-        }
+        "isValid" => call_isbn_is_valid(request),
+        "format" => call_isbn_format(request),
+        "parse" => call_isbn_parse(request),
+        "getInfo" => call_isbn_get_info(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_isbn_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = isbn::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_isbn_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = isbn::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_isbn_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = isbn::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_isbn_get_info(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = isbn::get_info(value)?;
+    Ok(isbn_isbn_info(&result))
 }
 
 fn call_legal_process(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = legal_process::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = legal_process::format(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let formatted = request.flag("formatted")?;
-            let options = legal_process::GenerateOptions { formatted };
-            let result = legal_process::generate_with(options);
-            Ok(Value::from(result))
-        }
+        "isValid" => call_legal_process_is_valid(request),
+        "format" => call_legal_process_format(request),
+        "generate" => call_legal_process_generate(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_legal_process_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = legal_process::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_legal_process_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = legal_process::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_legal_process_generate(request: &Request) -> Result<Value, Failure> {
+    let formatted = request.flag("formatted")?;
+    let options = legal_process::GenerateOptions { formatted };
+    let result = legal_process::generate_with(options);
+    Ok(Value::from(result))
 }
 
 fn call_license_plate(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = license_plate::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = license_plate::format(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let formatted = request.flag("formatted")?;
-            let plate_format = match request.choice("plateFormat", "mercosul")? {
-                "mercosul" => license_plate::PlateFormat::Mercosul,
-                "legacy" => license_plate::PlateFormat::Legacy,
-                other => return Err(request.bad_choice("plateFormat", other)),
-            };
-            let options = license_plate::GenerateOptions {
-                formatted,
-                plate_format,
-            };
-            let result = license_plate::generate_with(options);
-            Ok(Value::from(result))
-        }
-        "getFormat" => {
-            let value = request.text(0)?;
-            let result = license_plate::get_format(value)?;
-            Ok(license_plate_license_plate_format(&result))
-        }
-        "convertToMercosul" => {
-            let value = request.text(0)?;
-            let result = license_plate::convert_to_mercosul(value)?;
-            Ok(Value::from(result))
-        }
+        "isValid" => call_license_plate_is_valid(request),
+        "format" => call_license_plate_format(request),
+        "generate" => call_license_plate_generate(request),
+        "getFormat" => call_license_plate_get_format(request),
+        "convertToMercosul" => call_license_plate_convert_to_mercosul(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_license_plate_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = license_plate::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_license_plate_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = license_plate::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_license_plate_generate(request: &Request) -> Result<Value, Failure> {
+    let formatted = request.flag("formatted")?;
+    let plate_format = match request.choice("plateFormat", "mercosul")? {
+        "mercosul" => license_plate::PlateFormat::Mercosul,
+        "legacy" => license_plate::PlateFormat::Legacy,
+        other => return Err(request.bad_choice("plateFormat", other)),
+    };
+    let options = license_plate::GenerateOptions {
+        formatted,
+        plate_format,
+    };
+    let result = license_plate::generate_with(options);
+    Ok(Value::from(result))
+}
+
+fn call_license_plate_get_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = license_plate::get_format(value)?;
+    Ok(license_plate_license_plate_format(&result))
+}
+
+fn call_license_plate_convert_to_mercosul(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = license_plate::convert_to_mercosul(value)?;
+    Ok(Value::from(result))
 }
 
 fn call_municipality(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "getByCode" => {
-            let code = request.text(0)?;
-            let result = municipality::get_by_code(code);
-            Ok(result.as_ref().map(municipality_municipality_info).into())
-        }
-        "getCodeByName" => {
-            let name = request.text(0)?;
-            let uf = request.text(1)?;
-            let result = municipality::get_code_by_name(name, uf)?;
-            Ok(Value::from(result))
-        }
+        "getByCode" => call_municipality_get_by_code(request),
+        "getCodeByName" => call_municipality_get_code_by_name(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_municipality_get_by_code(request: &Request) -> Result<Value, Failure> {
+    let code = request.text(0)?;
+    let result = municipality::get_by_code(code);
+    Ok(result.as_ref().map(municipality_municipality_info).into())
+}
+
+fn call_municipality_get_code_by_name(request: &Request) -> Result<Value, Failure> {
+    let name = request.text(0)?;
+    let uf = request.text(1)?;
+    let result = municipality::get_code_by_name(name, uf)?;
+    Ok(Value::from(result))
 }
 
 fn call_nfe_key(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = nfe_key::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = nfe_key::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = nfe_key::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "getInfo" => {
-            let value = request.text(0)?;
-            let result = nfe_key::get_info(value)?;
-            Ok(nfe_key_nfe_key_info(&result))
-        }
+        "isValid" => call_nfe_key_is_valid(request),
+        "format" => call_nfe_key_format(request),
+        "parse" => call_nfe_key_parse(request),
+        "getInfo" => call_nfe_key_get_info(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_nfe_key_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = nfe_key::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_nfe_key_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = nfe_key::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_nfe_key_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = nfe_key::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_nfe_key_get_info(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = nfe_key::get_info(value)?;
+    Ok(nfe_key_nfe_key_info(&result))
 }
 
 fn call_nfse_key(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = nfse_key::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = nfse_key::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "getInfo" => {
-            let value = request.text(0)?;
-            let result = nfse_key::get_info(value)?;
-            Ok(nfse_key_nfse_key_info(&result))
-        }
+        "isValid" => call_nfse_key_is_valid(request),
+        "parse" => call_nfse_key_parse(request),
+        "getInfo" => call_nfse_key_get_info(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_nfse_key_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = nfse_key::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_nfse_key_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = nfse_key::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_nfse_key_get_info(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = nfse_key::get_info(value)?;
+    Ok(nfse_key_nfse_key_info(&result))
 }
 
 fn call_passport(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = passport::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = passport::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = passport::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let result = passport::generate();
-            Ok(Value::from(result))
-        }
+        "isValid" => call_passport_is_valid(request),
+        "format" => call_passport_format(request),
+        "parse" => call_passport_parse(request),
+        "generate" => Ok(call_passport_generate()),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_passport_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = passport::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_passport_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = passport::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_passport_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = passport::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_passport_generate() -> Value {
+    let result = passport::generate();
+    Value::from(result)
 }
 
 fn call_phone(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = phone::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = phone::format(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let formatted = request.flag("formatted")?;
-            let options = phone::GenerateOptions { formatted };
-            let result = phone::generate_with(options);
-            Ok(Value::from(result))
-        }
-        "removeInternationalDialingCode" => {
-            let value = request.text(0)?;
-            let result = phone::remove_international_dialing_code(value)?;
-            Ok(Value::from(result))
-        }
+        "isValid" => call_phone_is_valid(request),
+        "format" => call_phone_format(request),
+        "generate" => call_phone_generate(request),
+        "removeInternationalDialingCode" => call_phone_remove_international_dialing_code(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_phone_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = phone::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_phone_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = phone::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_phone_generate(request: &Request) -> Result<Value, Failure> {
+    let formatted = request.flag("formatted")?;
+    let options = phone::GenerateOptions { formatted };
+    let result = phone::generate_with(options);
+    Ok(Value::from(result))
+}
+
+fn call_phone_remove_international_dialing_code(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = phone::remove_international_dialing_code(value)?;
+    Ok(Value::from(result))
 }
 
 fn call_pis(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = pis::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = pis::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = pis::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let formatted = request.flag("formatted")?;
-            let options = pis::GenerateOptions { formatted };
-            let result = pis::generate_with(options);
-            Ok(Value::from(result))
-        }
+        "isValid" => call_pis_is_valid(request),
+        "format" => call_pis_format(request),
+        "parse" => call_pis_parse(request),
+        "generate" => call_pis_generate(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_pis_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = pis::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_pis_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = pis::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_pis_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = pis::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_pis_generate(request: &Request) -> Result<Value, Failure> {
+    let formatted = request.flag("formatted")?;
+    let options = pis::GenerateOptions { formatted };
+    let result = pis::generate_with(options);
+    Ok(Value::from(result))
 }
 
 fn call_pix_code(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = pix_code::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "getInfo" => {
-            let value = request.text(0)?;
-            let result = pix_code::get_info(value)?;
-            Ok(pix_code_pix_code_info(&result))
-        }
-        "build" => {
-            let fields = &pix_code_pix_code_input(&request.record(0)?)?;
-            let result = pix_code::build(fields)?;
-            Ok(Value::from(result))
-        }
+        "isValid" => call_pix_code_is_valid(request),
+        "getInfo" => call_pix_code_get_info(request),
+        "build" => call_pix_code_build(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_pix_code_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = pix_code::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_pix_code_get_info(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = pix_code::get_info(value)?;
+    Ok(pix_code_pix_code_info(&result))
+}
+
+fn call_pix_code_build(request: &Request) -> Result<Value, Failure> {
+    let fields = &pix_code_pix_code_input(&request.record(0)?)?;
+    let result = pix_code::build(fields)?;
+    Ok(Value::from(result))
 }
 
 fn call_renavam(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = renavam::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let result = renavam::generate();
-            Ok(Value::from(result))
-        }
+        "isValid" => call_renavam_is_valid(request),
+        "generate" => Ok(call_renavam_generate()),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_renavam_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = renavam::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_renavam_generate() -> Value {
+    let result = renavam::generate();
+    Value::from(result)
 }
 
 fn call_rg(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let uf = request.text(1)?;
-            let check_digit = request.flag_or("checkDigit", true)?;
-            let options = rg::IsValidOptions { check_digit };
-            let result = rg::is_valid_with(value, uf, options)?;
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let uf = request.text(1)?;
-            let result = rg::format(value, uf)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let uf = request.text(1)?;
-            let result = rg::parse(value, uf)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let uf = request.option_text("uf")?;
-            let formatted = request.flag("formatted")?;
-            let options = rg::GenerateOptions { uf, formatted };
-            let result = rg::generate_with(options)?;
-            Ok(Value::from(result))
-        }
+        "isValid" => call_rg_is_valid(request),
+        "format" => call_rg_format(request),
+        "parse" => call_rg_parse(request),
+        "generate" => call_rg_generate(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_rg_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let uf = request.text(1)?;
+    let check_digit = request.flag_or("checkDigit", true)?;
+    let options = rg::IsValidOptions { check_digit };
+    let result = rg::is_valid_with(value, uf, options)?;
+    Ok(Value::from(result))
+}
+
+fn call_rg_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let uf = request.text(1)?;
+    let result = rg::format(value, uf)?;
+    Ok(Value::from(result))
+}
+
+fn call_rg_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let uf = request.text(1)?;
+    let result = rg::parse(value, uf)?;
+    Ok(Value::from(result))
+}
+
+fn call_rg_generate(request: &Request) -> Result<Value, Failure> {
+    let uf = request.option_text("uf")?;
+    let formatted = request.flag("formatted")?;
+    let options = rg::GenerateOptions { uf, formatted };
+    let result = rg::generate_with(options)?;
+    Ok(Value::from(result))
 }
 
 fn call_state(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "getByIbgeCode" => {
-            let code = request.text(0)?;
-            let result = state::get_by_ibge_code(code);
-            Ok(result.as_ref().map(state_state_info).into())
-        }
-        "getNameByCode" => {
-            let code = request.text(0)?;
-            let result = state::get_name_by_code(code);
-            Ok(Value::from(result))
-        }
-        "getCodeByName" => {
-            let name = request.text(0)?;
-            let result = state::get_code_by_name(name);
-            Ok(Value::from(result))
-        }
-        "getTimezone" => {
-            let uf = request.text(0)?;
-            let result = state::get_timezone(uf)?;
-            Ok(Value::from(result))
-        }
-        "list" => {
-            let result = state::list();
-            Ok(result.iter().map(state_state_info).collect())
-        }
-        "listByRegion" => {
-            let region = request.text(0)?;
-            let result = state::list_by_region(region)?;
-            Ok(result.iter().map(state_state_info).collect())
-        }
-        "getRegions" => {
-            let result = state::get_regions();
-            Ok(result.iter().map(state_region_info).collect())
-        }
-        "getCapital" => {
-            let uf = request.text(0)?;
-            let result = state::get_capital(uf)?;
-            Ok(Value::from(result))
-        }
+        "getByIbgeCode" => call_state_get_by_ibge_code(request),
+        "getNameByCode" => call_state_get_name_by_code(request),
+        "getCodeByName" => call_state_get_code_by_name(request),
+        "getTimezone" => call_state_get_timezone(request),
+        "list" => Ok(call_state_list()),
+        "listByRegion" => call_state_list_by_region(request),
+        "getRegions" => Ok(call_state_get_regions()),
+        "getCapital" => call_state_get_capital(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_state_get_by_ibge_code(request: &Request) -> Result<Value, Failure> {
+    let code = request.text(0)?;
+    let result = state::get_by_ibge_code(code);
+    Ok(result.as_ref().map(state_state_info).into())
+}
+
+fn call_state_get_name_by_code(request: &Request) -> Result<Value, Failure> {
+    let code = request.text(0)?;
+    let result = state::get_name_by_code(code);
+    Ok(Value::from(result))
+}
+
+fn call_state_get_code_by_name(request: &Request) -> Result<Value, Failure> {
+    let name = request.text(0)?;
+    let result = state::get_code_by_name(name);
+    Ok(Value::from(result))
+}
+
+fn call_state_get_timezone(request: &Request) -> Result<Value, Failure> {
+    let uf = request.text(0)?;
+    let result = state::get_timezone(uf)?;
+    Ok(Value::from(result))
+}
+
+fn call_state_list() -> Value {
+    let result = state::list();
+    array(result.iter().map(state_state_info))
+}
+
+fn call_state_list_by_region(request: &Request) -> Result<Value, Failure> {
+    let region = request.text(0)?;
+    let result = state::list_by_region(region)?;
+    Ok(array(result.iter().map(state_state_info)))
+}
+
+fn call_state_get_regions() -> Value {
+    let result = state::get_regions();
+    array(result.iter().map(state_region_info))
+}
+
+fn call_state_get_capital(request: &Request) -> Result<Value, Failure> {
+    let uf = request.text(0)?;
+    let result = state::get_capital(uf)?;
+    Ok(Value::from(result))
 }
 
 fn call_vin(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let mode = match request.choice("mode", "permissive")? {
-                "permissive" => vin::Mode::Permissive,
-                "strict" => vin::Mode::Strict,
-                other => return Err(request.bad_choice("mode", other)),
-            };
-            let options = vin::IsValidOptions { mode };
-            let result = vin::is_valid_with(value, options);
-            Ok(Value::from(result))
-        }
+        "isValid" => call_vin_is_valid(request),
         _ => Err(request.unknown()),
     }
 }
 
+fn call_vin_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let mode = match request.choice("mode", "permissive")? {
+        "permissive" => vin::Mode::Permissive,
+        "strict" => vin::Mode::Strict,
+        other => return Err(request.bad_choice("mode", other)),
+    };
+    let options = vin::IsValidOptions { mode };
+    let result = vin::is_valid_with(value, options);
+    Ok(Value::from(result))
+}
+
 fn call_voter_id(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let mode = match request.choice("mode", "permissive")? {
-                "permissive" => voter_id::Mode::Permissive,
-                "strict" => voter_id::Mode::Strict,
-                other => return Err(request.bad_choice("mode", other)),
-            };
-            let options = voter_id::IsValidOptions { mode };
-            let result = voter_id::is_valid_with(value, options);
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = voter_id::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let result = voter_id::generate();
-            Ok(Value::from(result))
-        }
-        "getInfo" => {
-            let value = request.text(0)?;
-            let result = voter_id::get_info(value)?;
-            Ok(voter_id_voter_id_info(&result))
-        }
+        "isValid" => call_voter_id_is_valid(request),
+        "parse" => call_voter_id_parse(request),
+        "generate" => Ok(call_voter_id_generate()),
+        "getInfo" => call_voter_id_get_info(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_voter_id_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let mode = match request.choice("mode", "permissive")? {
+        "permissive" => voter_id::Mode::Permissive,
+        "strict" => voter_id::Mode::Strict,
+        other => return Err(request.bad_choice("mode", other)),
+    };
+    let options = voter_id::IsValidOptions { mode };
+    let result = voter_id::is_valid_with(value, options);
+    Ok(Value::from(result))
+}
+
+fn call_voter_id_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = voter_id::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_voter_id_generate() -> Value {
+    let result = voter_id::generate();
+    Value::from(result)
+}
+
+fn call_voter_id_get_info(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = voter_id::get_info(value)?;
+    Ok(voter_id_voter_id_info(&result))
 }
 
 fn bank_bank_info(item: &bank::BankInfo) -> Value {
@@ -3106,6 +4011,123 @@ fn boleto_boleto_info(item: &boleto::BoletoInfo) -> Value {
         "valueType": item.value_type,
         "reference": item.reference,
         "companyId": item.company_id,
+    })
+}
+
+fn brasil_api_bank(item: &brasil_api::Bank) -> Value {
+    json!({
+        "ispb": item.ispb,
+        "name": item.name,
+        "code": item.code,
+        "fullName": item.full_name,
+    })
+}
+
+fn brasil_api_ddd_info(item: &brasil_api::DddInfo) -> Value {
+    json!({
+        "state": item.state,
+        "cities": item.cities,
+    })
+}
+
+fn brasil_api_holiday(item: &brasil_api::Holiday) -> Value {
+    json!({
+        "date": item.date,
+        "name": item.name,
+        "category": item.category,
+    })
+}
+
+fn brasil_api_fipe_brand(item: &brasil_api::FipeBrand) -> Value {
+    json!({
+        "code": item.code,
+        "name": item.name,
+    })
+}
+
+fn brasil_api_cnpj_info(item: &brasil_api::CnpjInfo) -> Value {
+    json!({
+        "cnpj": item.cnpj,
+        "legalName": item.legal_name,
+        "tradeName": item.trade_name,
+        "status": item.status,
+        "openedOn": item.opened_on,
+        "city": item.city,
+        "uf": item.uf,
+        "zipCode": item.zip_code,
+    })
+}
+
+fn brasil_api_isbn_book(item: &brasil_api::IsbnBook) -> Value {
+    json!({
+        "isbn": item.isbn,
+        "title": item.title,
+        "subtitle": item.subtitle,
+        "authors": item.authors,
+        "publisher": item.publisher,
+        "year": item.year,
+    })
+}
+
+fn brasil_api_ncm_code(item: &brasil_api::NcmCode) -> Value {
+    json!({
+        "code": item.code,
+        "description": item.description,
+        "startDate": item.start_date,
+        "endDate": item.end_date,
+    })
+}
+
+fn brasil_api_pix_participant(item: &brasil_api::PixParticipant) -> Value {
+    json!({
+        "ispb": item.ispb,
+        "name": item.name,
+        "shortName": item.short_name,
+        "modality": item.modality,
+        "participationType": item.participation_type,
+        "startedOn": item.started_on,
+    })
+}
+
+fn brasil_api_domain_availability(item: &brasil_api::DomainAvailability) -> Value {
+    json!({
+        "domain": item.domain,
+        "available": item.available,
+    })
+}
+
+fn brasil_api_rate(item: &brasil_api::Rate) -> Value {
+    json!({
+        "name": item.name,
+        "value": item.value,
+    })
+}
+
+fn brasil_api_cptec_day(item: &brasil_api::CptecDay) -> Value {
+    json!({
+        "date": item.date,
+        "condition": item.condition,
+        "min": item.min,
+        "max": item.max,
+    })
+}
+
+fn brasil_api_cptec_forecast(item: &brasil_api::CptecForecast) -> Value {
+    json!({
+        "city": item.city,
+        "state": item.state,
+        "updatedOn": item.updated_on,
+        "days": array(item.days.iter().map(brasil_api_cptec_day)),
+    })
+}
+
+fn cep_apis_cep_address(item: &brasil_interface_apis::cep::CepAddress) -> Value {
+    json!({
+        "cep": item.cep,
+        "uf": item.uf,
+        "city": item.city,
+        "neighborhood": item.neighborhood,
+        "street": item.street,
     })
 }
 

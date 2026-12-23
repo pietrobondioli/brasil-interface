@@ -38,6 +38,7 @@ PACKAGES = {
 }
 SCALARS = {"string": "string", "bool": "bool", "decimal": "string", "date": "string", "uf": "string", "int": "long"}
 CLIENT_OPTIONS = "ClientOptions"
+CLIENT_KEYS = {"baseUrl", "timeout", "userAgent"}
 
 
 def owner(d: model.Domain) -> str:
@@ -73,8 +74,15 @@ def method(p: Package, f: model.Function) -> str:
 
 
 def options_type(p: Package, d: model.Domain, f: model.Function) -> str:
-    """Return the options record: nested in its domain class, or the one all clients share (C-NET-5)."""
-    return CLIENT_OPTIONS if p.is_async else f"{owner(d)}.{names.pascal(f.op)}Options"
+    """Return the options record for a function.
+
+    A client call whose options are only the client options takes ClientOptions. One with an option of its own has a
+    record nested in its domain class, which extends ClientOptions (C-NET-5, DEC-95).
+    """
+    own = {o.name for o in f.options} - CLIENT_KEYS
+    if p.is_async and not own:
+        return CLIENT_OPTIONS
+    return f"{owner(d)}.{names.pascal(f.op)}Options"
 
 
 def option_init(o: model.Option) -> str:

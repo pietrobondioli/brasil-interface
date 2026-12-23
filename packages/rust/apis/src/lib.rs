@@ -1,5 +1,6 @@
-//! Clients for official Brazilian public APIs: Banco Central time series ([`bcb_sgs`]) and IBGE
-//! localities and CNAE ([`ibge`]). Calls are blocking (`ureq`, C-NET-1).
+//! Clients for Brazilian public APIs and services: Banco Central time series ([`bcb_sgs`]), IBGE
+//! localities and CNAE ([`ibge`]), `BrasilAPI` ([`brasil_api`]) and addresses by CEP ([`cep`]). Calls
+//! are blocking (`ureq`, C-NET-1).
 //!
 //! Every function has a `_with` form that takes [`ClientOptions`]:
 //!
@@ -17,10 +18,13 @@
 pub const SPEC_VERSION: &str = "0.1.0";
 
 pub mod bcb_sgs;
+pub mod brasil_api;
+pub mod cep;
 pub mod ibge;
 
 mod calendar;
 mod http;
+mod text;
 
 use std::fmt;
 use std::time::Duration;

@@ -136,6 +136,9 @@ STEPS: dict[str, Callable[[str], str]] = {
 }
 
 
+CLIENT_KEYS = {"baseUrl", "timeout", "userAgent"}
+
+
 def fill(tpl: str, domain: str, op: str) -> str:
     """Expand naming.json placeholders such as {op:strip-is:snake}."""
     vals = {"domain": domain, "op": op}
@@ -168,22 +171,43 @@ def local_name(lang: str, name: str) -> str:
 
 
 def go_option(d: model.Domain, fn: model.Function, option: str) -> str:
-    """Return the Go constructor of an option. Two functions that share its name each get their own."""
-    if d.package == "apis":
+    """Return the Go constructor of an option.
+
+    A client option is in the root package. Any other is in its own package, and two functions that share its name
+    each get their own.
+    """
+    if d.package == "apis" and option in CLIENT_KEYS:
         return f"brasilinterfaceapis.With{names.pascal(option)}"
     shared = sum(any(o.name == option for o in f.options) for f in d.functions) > 1
     return f"{names.lower(d.id)}.{names.pascal(fn.op) if shared else ''}With{names.pascal(option)}"
+
+
+def java_options(d: model.Domain, fn: model.Function, keys: list[str], typ: str) -> str:
+    """Return the Java builder chain.
+
+    A network call with an option of its own uses its top-level options class, and its client options go in
+    clientOptions(...) (C-NET-5).
+    """
+    if d.package != "apis" or all(o.name in CLIENT_KEYS for o in fn.options):
+        return f"{typ}.builder()" + "".join(f".{k}(…)" for k in keys) + ".build()"
+    own = [k for o, k in zip(fn.options, keys, strict=True) if o.name not in CLIENT_KEYS]
+    client = [k for o, k in zip(fn.options, keys, strict=True) if o.name in CLIENT_KEYS]
+    chain = f"{names.pascal(fn.op)}Options.builder()" + "".join(f".{k}(…)" for k in own)
+    if client:
+        chain += ".clientOptions(ClientOptions.builder()" + "".join(f".{k}(…)" for k in client) + ".build())"
+    return chain + ".build()"
 
 
 def option_args(lang: str, d: model.Domain, fn: model.Function) -> str:
     """Return the options argument in the language's style; each value is an ellipsis."""
     keys = [local_name(lang, o.name) for o in fn.options]
     own = f"{namespace(lang, d.id)}{SEPARATOR.get(lang, '.')}{names.pascal(fn.op)}Options"
-    typ = "ClientOptions" if d.package == "apis" else own
+    client_only = all(o.name in CLIENT_KEYS for o in fn.options)
+    typ = "ClientOptions" if d.package == "apis" and client_only else own
     styles: dict[str, Callable[[], str]] = {
         "ts": lambda: "{ " + ", ".join(f"{k}: …" for k in keys) + " }",
         "python": lambda: ", ".join(f"{k}=…" for k in keys),
-        "java": lambda: f"{typ}.builder()" + "".join(f".{k}(…)" for k in keys) + ".build()",
+        "java": lambda: java_options(d, fn, keys, typ),
         "csharp": lambda: f"new {typ} {{ " + ", ".join(f"{names.pascal(k)} = …" for k in keys) + " }",
         "go": lambda: ", ".join(f"{go_option(d, fn, o.name)}(…)" for o in fn.options),
         "rust": lambda: f"{typ} {{ " + ", ".join(f"{k}: …" for k in keys) + ", ..Default::default() }",
@@ -310,11 +334,19 @@ def _build_function_data(d: model.Domain, fn: model.Function, all_cases: list[mo
     }
 
 
+def _by_id(domains: list[model.Domain]) -> dict[str, list[model.Domain]]:
+    """Group the halves of each domain under its id; an unsplit domain is a group of one."""
+    out: dict[str, list[model.Domain]] = {}
+    for d in domains:
+        out.setdefault(d.id, []).append(d)
+    return out
+
+
 def _build_catalog(domains: list[model.Domain]) -> dict[str, Any]:
     """Serialize all domains and functions for docs/src/data/generated/catalog.json."""
     out_domains: list[dict[str, Any]] = []
     for d in domains:
-        all_cases = model.cases(d.id)
+        all_cases = d.own_cases()
         pfile = proof_path(d.id)
         out_domains.append(
             {
@@ -325,7 +357,7 @@ def _build_catalog(domains: list[model.Domain]) -> dict[str, Any]:
                 "proofFile": pfile,
                 "proofUrl": f"{REPO_BLOB}/{pfile}" if pfile is not None else None,
                 "behaviourUrl": BEHAVIOUR_URL.format(d=d.id),
-                "casesUrl": CASES_URL.format(d=d.id),
+                "casesUrl": CASES_URL.format(d=d.case_file),
                 "functions": [_build_function_data(d, fn, all_cases) for fn in d.functions],
             }
         )
@@ -335,15 +367,16 @@ def _build_catalog(domains: list[model.Domain]) -> dict[str, Any]:
 def _build_sources(domains: list[model.Domain]) -> dict[str, Any]:
     """Enrich spec/catalog/sources.json with reverse links to citing rules and functions."""
     cited_by: dict[str, list[dict[str, Any]]] = {}
-    for d in domains:
+    for did, halves in _by_id(domains).items():
+        # a split domain has one contract and one entry per package; its rules are cited once, with all functions
         fn_by_rule: dict[str, list[str]] = {}
-        for fn in d.functions:
+        for fn in (fn for half in halves for fn in half.functions):
             for rid in fn.rules:
                 fn_by_rule.setdefault(rid, []).append(fn.id)
-        for r in d.contract["rules"]:
+        for r in halves[0].contract["rules"]:
             for s in r["sources"]:
                 cited_by.setdefault(s["id"], []).append(
-                    {"domain": d.id, "ruleId": r["id"], "fnIds": fn_by_rule.get(r["id"], [])}
+                    {"domain": did, "ruleId": r["id"], "fnIds": fn_by_rule.get(r["id"], [])}
                 )
     enriched = [{**src, "citedBy": cited_by.get(src["id"], [])} for src in SOURCE_FILE["sources"]]
     return {"header": model.HEADER, "sources": enriched}
@@ -352,18 +385,19 @@ def _build_sources(domains: list[model.Domain]) -> dict[str, Any]:
 def _build_stats(domains: list[model.Domain]) -> dict[str, Any]:
     """Compute live, verifiable repository counts for docs pages."""
     spec_dirs = [p for p in (model.ROOT / "spec/domains").iterdir() if p.is_dir()]
-    total_cases = sum(len(model.cases(d.id)) for d in domains)
+    ids = _by_id(domains)  # a split domain is one domain, however many halves it has
+    total_cases = sum(len(d.own_cases()) for d in domains)
     funcs = [fn for d in domains for fn in d.functions]
     srcs = SOURCE_FILE["sources"]
     evidence_files = sum(1 for p in (model.ROOT / "spec/evidence").rglob("*") if p.is_file())
     lean_files = sum(1 for _ in (model.ROOT / "proofs").rglob("*.lean"))
-    lean_domains = sum(1 for d in domains if proof_path(d.id) is not None)
+    lean_domains = sum(1 for did in ids if proof_path(did) is not None)
     return {
         "header": model.HEADER,
         "languages": len(LANG_SPECS) - 1,
-        "domains": len(domains),
+        "domains": len(ids),
         "totalSpecDomains": len(spec_dirs),
-        "pendingDomains": len(spec_dirs) - len(domains),
+        "pendingDomains": len(spec_dirs) - len(ids),
         "functions": len(funcs),
         "coreFunctions": sum(1 for d in domains if d.package == "core" for _ in d.functions),
         "apisFunctions": sum(1 for d in domains if d.package == "apis" for _ in d.functions),

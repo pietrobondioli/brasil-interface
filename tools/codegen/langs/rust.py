@@ -29,6 +29,14 @@ def module_of(d: Domain) -> str:
     return names.snake(d.id)
 
 
+def path_of(d: Domain) -> str:
+    """Return a domain's module path where both crates are in view.
+
+    The apis half of a split domain (DEC-3) is written in full, because its module has the core half's name.
+    """
+    return f"brasil_interface_apis::{module_of(d)}" if d.split == "apis" else module_of(d)
+
+
 def owned_type(t: str, m: str) -> str:
     """Return the Rust type of a returned contract type, in the domain's module."""
     if (item := inner(t, "list")) is not None:
@@ -46,7 +54,7 @@ def param_type(t: str, m: str) -> str:
 
 def ret_type(f: Function, d: Domain) -> str:
     """Return the Rust return type of a function's public signature."""
-    plain = owned_type(f.returns, module_of(d))
+    plain = owned_type(f.returns, path_of(d))
     if not f.can_fail:
         return plain
     return f"Called<{plain}>" if d.package == "apis" else f"Result<{plain}, Error>"
@@ -60,17 +68,30 @@ def pin(params: list[str], returns: str, target: str) -> list[str]:
         return [one]
     if len(head) <= WIDTH:
         return [head, f"    {target};"]
-    return ["const _: fn(", *(f"    {p}," for p in params), f") -> {returns} = {target};"]
+    last = f") -> {returns} = {target};"
+    if len(last) <= WIDTH:
+        return ["const _: fn(", *(f"    {p}," for p in params), last]
+    return ["const _: fn(", *(f"    {p}," for p in params), f") -> {returns} =", f"    {target};"]
 
 
-def options_type(d: Domain, f: Function) -> str:
-    """Return the options type of a function. All clients share one (C-NET-5)."""
-    return "ClientOptions" if d.package == "apis" else f"{module_of(d)}::{names.pascal(f.op)}Options"
+CLIENT_KEYS = {"baseUrl", "timeout", "userAgent"}
+
+
+def options_type(d: Domain, f: Function, module: str | None = None) -> str:
+    """Return the options type of a function.
+
+    The clients share ClientOptions. A call with an option of its own has its own type, which holds the client options
+    too (C-NET-5).
+    """
+    own = {o.name for o in f.options} - CLIENT_KEYS
+    if d.package == "apis" and not own:
+        return "ClientOptions"
+    return f"{module or path_of(d)}::{names.pascal(f.op)}Options"
 
 
 def pins(d: Domain) -> list[str]:
     """Return the signature pins of a domain: one per function, and one per options form."""
-    m = module_of(d)
+    m = path_of(d)
     out: list[str] = []
     for f in d.functions:
         params = [param_type(p["type"], m) for p in f.params]
@@ -93,10 +114,13 @@ def fit(head: str, items: list[str], tail: str, width: int, pad: str = "") -> li
 
 
 def imports(domains: list[Domain], *, errors: bool = True) -> list[str]:
-    """Return the use lines of both crates, in rustfmt's order (types, then modules)."""
+    """Return the use lines of both crates, in rustfmt's order (types, then modules).
+
+    The apis half of a split domain (DEC-3) is not imported: its module has the core half's name.
+    """
     out: list[str] = []
     for package, crate in CRATES.items():
-        modules = sorted(module_of(d) for d in domains if d.package == package)
+        modules = sorted(module_of(d) for d in domains if d.package == package and d.split != "apis")
         error = ["ApiError" if package == "apis" else "Error"] if errors else []
         shared = ["ClientOptions"] if package == "apis" else []
         out += use(crate, [*error, *shared, *modules])

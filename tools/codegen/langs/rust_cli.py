@@ -12,6 +12,7 @@ from typing import cast
 
 from tools.codegen import names
 from tools.codegen.langs import rust
+from tools.codegen.langs._rust_cli_mcp import Row, mcp_tools_table
 from tools.codegen.model import (
     HEADER,
     ROOT,
@@ -70,9 +71,6 @@ JSON_TYPES = {
 }
 # What a parameter or an option takes, by contract type. Every other type is text.
 KINDS = {"bool": "Flag", "int": "Int"}
-
-# (spec domain, spec function, CLI domain, CLI op, provenance text)
-Row = tuple[Domain, Function, str, str, str]
 
 
 def rs(text: str) -> str:
@@ -185,7 +183,10 @@ def json_of(t: str, expr: str, m: str) -> str:
     name = record_name(t)
     if name is not None:
         return f"{m}_{names.snake(name)}(&{expr})"
-    for wrapper, form in (("list", "{0}.iter().map({1}).collect()"), ("optional", "{0}.as_ref().map({1}).into()")):
+    for wrapper, form in (
+        ("list", "array({0}.iter().map({1}))"),
+        ("optional", "{0}.as_ref().map({1}).into()"),
+    ):
         item = inner(t, wrapper)
         name = record_name(item) if item is not None else None
         if name is not None:
@@ -198,57 +199,100 @@ def argument(d: Domain, f: Function, i: int) -> str:
     t, var = f.params[i]["type"], names.snake(f.params[i]["name"])
     name = record_name(t)
     if name is not None:
-        return f"let {var} = &{rust.module_of(d)}_{names.snake(name)}(&request.record({i})?)?;"
+        return f"let {var} = &{ident(d)}_{names.snake(name)}(&request.record({i})?)?;"
     return f"let {var} = request.{'int' if t == 'int' else 'text'}({i})?;"
 
 
-def arm_lines(d: Domain, f: Function) -> list[str]:
-    """Return one match arm of a domain dispatch fn: one short statement per step, so rustfmt never wraps one."""
-    m = rust.module_of(d)
+def ident(d: Domain) -> str:
+    """Return a domain's module name as an identifier. The apis half of a split domain (DEC-3) has its own."""
+    return f"{rust.module_of(d)}_apis" if d.split == "apis" else rust.module_of(d)
+
+
+def by_id(domains: list[Domain]) -> list[list[Domain]]:
+    """Return the domains grouped by id: a split domain has one half per package, and one dispatch serves both."""
+    groups: dict[str, list[Domain]] = {}
+    for d in domains:
+        groups.setdefault(d.id, []).append(d)
+    return list(groups.values())
+
+
+def call_fn(d: Domain, f: Function) -> str:
+    """Return the name of the fn that runs one function of a domain."""
+    return f"call_{ident(d)}_{names.snake(f.op)}"
+
+
+def fallible(f: Function) -> bool:
+    """Return whether the fn that runs a function reads its request or can fail."""
+    return bool(f.params or f.options or f.can_fail)
+
+
+def arm_call(d: Domain, f: Function) -> str:
+    """Return the expression of a domain's match arm that runs one function."""
+    return f"{call_fn(d, f)}(request)" if fallible(f) else f"Ok({call_fn(d, f)}())"
+
+
+def op_fn_lines(d: Domain, f: Function) -> list[str]:
+    """Return the fn that runs one function: one short statement per step, so rustfmt never wraps one."""
+    m = rust.path_of(d)
     args = [names.snake(p["name"]) for p in f.params]
     body = [argument(d, f, i) for i in range(len(args))]
     target = f"{m}::{names.snake(f.op)}"
     if f.options:
         fields = [names.snake(o.name) for o in f.options]
         body += [line for o in f.options for line in option_value(m, f, o)]
-        body += rust.fit(f"let options = {rust.options_type(d, f)} {{", fields, "};", STRUCT_WIDTH, " ")
+        body += rust.fit(f"let options = {rust.options_type(d, f, m)} {{", fields, "};", STRUCT_WIDTH, " ")
         target += "_with"
         args.append("options")
     body.append(f"let result = {target}({', '.join(args)}){'?' if f.can_fail else ''};")
-    body.append(f"Ok({json_of(f.returns, 'result', m)})")
-    return [f'        "{f.op}" => {{', *["            " + line for line in body], "        }"]
+    value = json_of(f.returns, "result", ident(d))
+    if fallible(f):
+        return [
+            f"fn {call_fn(d, f)}(request: &Request) -> Result<Value, Failure> {{",
+            *["    " + line for line in [*body, f"Ok({value})"]],
+            "}",
+            "",
+        ]
+    # Nothing here can fail, so the fn does not return a Result (clippy's unnecessary_wraps).
+    return [f"fn {call_fn(d, f)}() -> Value {{", *["    " + line for line in [*body, value]], "}", ""]
 
 
-def domain_lines(d: Domain) -> list[str]:
-    """Return the call fn of one domain: one arm per function."""
+def domain_lines(halves: list[Domain]) -> list[str]:
+    """Return the call fn of one domain id: one arm per function of each half, then one fn per function.
+
+    The arms are split from the fns so clippy's too_many_lines stays quiet.
+    """
     out = [
-        f"fn call_{rust.module_of(d)}(op: &str, request: &Request) -> Result<Value, Failure> {{",
+        f"fn call_{rust.module_of(halves[0])}(op: &str, request: &Request) -> Result<Value, Failure> {{",
         "    match op {",
+        *(f'        "{f.op}" => {arm_call(d, f)},' for d in halves for f in d.functions),
+        "        _ => Err(request.unknown()),",
+        "    }",
+        "}",
+        "",
     ]
-    for f in d.functions:
-        out += arm_lines(d, f)
-    return [*out, "        _ => Err(request.unknown()),", "    }", "}", ""]
+    for d in halves:
+        for f in d.functions:
+            out += op_fn_lines(d, f)
+    return out
 
 
 def to_json_fn(d: Domain, record: str) -> list[str]:
     """Return the fn that writes a returned record as JSON, with the spec's field names (C-NAME-5)."""
-    m = rust.module_of(d)
-    out = [f"fn {m}_{names.snake(record)}(item: &{m}::{record}) -> Value {{", "    json!({"]
+    out = [f"fn {ident(d)}_{names.snake(record)}(item: &{rust.path_of(d)}::{record}) -> Value {{", "    json!({"]
     for name, t in d.types[record].items():
         field = f"item.{rust.field(name)}"
-        value = json_of(t, field, m)
+        value = json_of(t, field, ident(d))
         out.append(f'        "{name}": {field if value.startswith("Value::from") else value},')
     return [*out, "    })", "}", ""]
 
 
 def from_json_fn(d: Domain, record: str) -> list[str]:
     """Return the fn that reads a record argument. A field the record does not have is refused (C-OPT-1)."""
-    m = rust.module_of(d)
     fields = d.types[record]
     out = [
-        f"fn {m}_{names.snake(record)}(fields: &Fields) -> Result<{m}::{record}, Failure> {{",
+        f"fn {ident(d)}_{names.snake(record)}(fields: &Fields) -> Result<{rust.path_of(d)}::{record}, Failure> {{",
         *("    " + line for line in rust.fit("fields.only(&[", [f'"{n}"' for n in fields], "])?;", ARRAY_WIDTH)),
-        f"    Ok({m}::{record} {{",
+        f"    Ok({rust.path_of(d)}::{record} {{",
     ]
     for name, t in fields.items():
         read = "optional" if inner(t, "optional") is not None else "required"
@@ -274,7 +318,7 @@ def header_lines(domains: list[Domain]) -> list[str]:
         *rust.imports(domains, errors=False),
         "use serde_json::{Value, json};",
         "",
-        "use crate::call::{Failure, Fields, Request};",
+        "use crate::call::{Failure, Fields, Request, array};",
         "",
         "/// What an argument or an option takes.",
         "#[derive(Clone, Copy, PartialEq, Eq)]",
@@ -331,7 +375,7 @@ def header_lines(domains: list[Domain]) -> list[str]:
 def domains_table(domains: list[Domain]) -> list[str]:
     """Return the DOMAINS table."""
     out = ["pub const DOMAINS: &[DomainSpec] = &["]
-    for d in domains:
+    for [d, *_] in by_id(domains):
         out += [
             "    DomainSpec {",
             f"        cli_domain: {rs(names.kebab(d.id))},",
@@ -349,112 +393,6 @@ def commands_table(rows: list[Row]) -> list[str]:
     return [*out, "];", ""]
 
 
-def json_schema(t: str, d: Domain, *, is_output: bool) -> dict[str, object]:
-    """Return the JSON Schema Draft 2020-12 object for a contract type."""
-    if t in JSON_TYPES:
-        return {"type": JSON_TYPES[t]}
-    item = inner(t, "list")
-    if item is not None:
-        return {"type": "array", "items": json_schema(item, d, is_output=is_output)}
-    item = inner(t, "optional")
-    if item is not None:
-        sub = json_schema(item, d, is_output=is_output)
-        return {**sub, "type": [sub["type"], "null"]}
-    name = record_name(t)
-    fields = d.types[name or t]
-    # Returned records always emit every field (as null when None); input records allow omitting optionals.
-    required = list(fields) if is_output else [k for k, v in fields.items() if inner(v, "optional") is None]
-    return {
-        "type": "object",
-        "properties": {k: json_schema(v, d, is_output=is_output) for k, v in fields.items()},
-        "required": required,
-        "additionalProperties": False,
-    }
-
-
-def option_json_schema(o: Option, d: Domain) -> dict[str, object]:
-    """Return the JSON Schema for one option."""
-    if o.enum_values:
-        return {"type": "string", "enum": o.enum_values}
-    return json_schema(o.type, d, is_output=False)
-
-
-def mcp_input_variant(d: Domain, f: Function) -> dict[str, object]:
-    """Return the discriminated input schema branch for one (domain, op)."""
-    if f.params:
-        args_schema: dict[str, object] = {
-            "type": "array",
-            "prefixItems": [json_schema(p["type"], d, is_output=False) for p in f.params],
-            "items": False,
-            "minItems": len(f.params),
-            "maxItems": len(f.params),
-        }
-    else:
-        args_schema = {"type": "array", "maxItems": 0}
-    options = {names.camel(o.name): option_json_schema(o, d) for o in f.options if o.name != STRIPPED_MCP_OPTION}
-    return {
-        "type": "object",
-        "properties": {
-            "domain": {"type": "string", "const": f.domain},
-            "op": {"type": "string", "const": f.op},
-            "args": args_schema,
-            "options": {"type": "object", "properties": options, "additionalProperties": False},
-        },
-        "required": ["domain", "op", "args"],
-        "additionalProperties": False,
-    }
-
-
-def mcp_output_schema(members: list[tuple[Domain, Function, str]]) -> dict[str, object]:
-    """Return the outputSchema for one MCP tool."""
-    schemas: list[dict[str, object]] = []
-    for d, f, _ in members:
-        candidate = json_schema(f.returns, d, is_output=True)
-        if candidate not in schemas:
-            schemas.append(candidate)
-    if len(schemas) == 1:
-        return schemas[0]
-    if all(s.get("type") == "object" for s in schemas):
-        return {"type": "object", "oneOf": schemas}
-    return {"oneOf": schemas}
-
-
-def compact_json(value: dict[str, object]) -> str:
-    """Serialize a JSON schema compactly as a Rust string literal."""
-    return rs(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
-
-
-def mcp_tool_lines(tool: str, rows: list[Row]) -> list[str]:
-    """Return the McpTool literal of one tool: its intro, functions, annotations and schemas."""
-    members = [(d, f, prov) for d, f, _, _, prov in rows if f.mcp_tool == tool]
-    lines = [MCP_INTRO[tool], "", "Functions:"]
-    for _, f, prov in members:
-        args = ", ".join(p["name"] for p in f.params)
-        lines.append(f"- {f.id}({args}): {f.summary['en']} Provenance: {prov}.")
-    description = "\n".join(lines)
-    idempotent, open_world = MCP_ANNOTATIONS[tool]
-    input_schema: dict[str, object] = {"type": "object", "oneOf": [mcp_input_variant(d, f) for d, f, _ in members]}
-    output_schema = mcp_output_schema(members)
-    return [
-        "    McpTool {",
-        f"        name: {rs(tool)},",
-        f"        description: {rs(description)},",
-        f"        idempotent: {str(idempotent).lower()},",
-        f"        open_world: {str(open_world).lower()},",
-        f"        input_schema: {compact_json(input_schema)},",
-        f"        output_schema: {compact_json(output_schema)},",
-        "    },",
-    ]
-
-
-def mcp_tools_table(rows: list[Row]) -> list[str]:
-    """Return the MCP_TOOLS table."""
-    out = ["pub const MCP_TOOLS: &[McpTool] = &["]
-    for tool in MCP_INTRO:
-        out += mcp_tool_lines(tool, rows)
-    return [*out, "];", ""]
-
-
 def call_lines(domains: list[Domain]) -> list[str]:
     """Return the `call` dispatch, which picks the domain fn for a spec function id."""
     out = [
@@ -463,7 +401,9 @@ def call_lines(domains: list[Domain]) -> list[str]:
         "    let (domain, op) = request.id.split_once('.').unwrap_or((request.id, \"\"));",
         "    match domain {",
     ]
-    out.extend(f'        "{d.id}" => call_{rust.module_of(d)}(op, request),' for d in domains)
+    out.extend(
+        f'        "{halves[0].id}" => call_{rust.module_of(halves[0])}(op, request),' for halves in by_id(domains)
+    )
     return [*out, "        _ => Err(request.unknown()),", "    }", "}", ""]
 
 
@@ -480,8 +420,8 @@ def render(domains: list[Domain]) -> dict[str, str]:
     ]
     out = header_lines(domains) + domains_table(domains) + commands_table(rows) + mcp_tools_table(rows)
     out += call_lines(domains)
-    for d in domains:
-        out += domain_lines(d)
+    for halves in by_id(domains):
+        out += domain_lines(halves)
     for d in domains:
         out += record_lines(d)
     return {OUT: "\n".join(out).rstrip("\n") + "\n"}

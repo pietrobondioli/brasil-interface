@@ -6,12 +6,15 @@ defmodule BrasilInterface.Apis.ConformanceTest do
 
   alias BrasilInterface.Apis.Eval
 
-  @domains ["bcbSgs", "ibge"]
-  @dirs ["spec/cases", "tools/replay/cases"]
+  # cep.apis: the apis half of the split cep domain (DEC-3). The replay file keeps the plain name.
+  @stems %{
+    "spec/cases" => ["bcbSgs", "brasilApi", "cep.apis", "ibge"],
+    "tools/replay/cases" => ["bcbSgs", "brasilApi", "cep", "ibge"]
+  }
 
   test "every network case passes against the replay server" do
     root = Path.expand("../../../../..", __DIR__)
-    cases = Enum.flat_map(@dirs, &cases_in(Path.join(root, &1)))
+    cases = Enum.flat_map(@stems, fn {dir, stems} -> cases_in(Path.join(root, dir), stems) end)
     assert cases != []
 
     {port, number} = start_replay(root)
@@ -26,8 +29,8 @@ defmodule BrasilInterface.Apis.ConformanceTest do
     assert failures == []
   end
 
-  defp cases_in(dir) do
-    @domains
+  defp cases_in(dir, stems) do
+    stems
     |> Enum.map(&Path.join(dir, &1 <> ".json"))
     |> Enum.filter(&File.exists?/1)
     |> Enum.flat_map(fn file ->

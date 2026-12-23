@@ -10,6 +10,8 @@ defmodule BrasilInterface.Apis.Registry do
   # Domain id to the module below that holds its calls.
   @names %{
     "bcbSgs" => "BcbSgs",
+    "brasilApi" => "BrasilApi",
+    "cep" => "Cep",
     "ibge" => "Ibge"
   }
   @domains Map.new(@names, fn {id, name} -> {id, Module.concat(__MODULE__, name)} end)
@@ -36,6 +38,97 @@ defmodule BrasilInterface.Apis.Registry.BcbSgs do
       BcbSgs.get_series(code, start_date, end_date, o)
     end
 
+    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Apis.Registry.BrasilApi do
+  @moduledoc false
+
+  alias BrasilInterface.BrasilApi
+
+  @spec fetch(String.t()) :: BrasilInterface.Apis.Registry.entry()
+  def fetch("brasilApi.cnpj") do
+    call = fn [cnpj], o -> BrasilApi.cnpj(cnpj, o) end
+    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+  end
+
+  def fetch("brasilApi.banks") do
+    call = fn [], o -> BrasilApi.banks(o) end
+    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+  end
+
+  def fetch("brasilApi.ddd") do
+    call = fn [ddd], o -> BrasilApi.ddd(ddd, o) end
+    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+  end
+
+  def fetch("brasilApi.holidays") do
+    call = fn [year], o -> BrasilApi.holidays(year, o) end
+    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+  end
+
+  def fetch("brasilApi.fipe") do
+    call = fn [], o -> BrasilApi.fipe(o) end
+    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+  end
+
+  def fetch("brasilApi.isbn") do
+    call = fn [isbn], o -> BrasilApi.isbn(isbn, o) end
+    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+  end
+
+  def fetch("brasilApi.ncm") do
+    call = fn [code], o -> BrasilApi.ncm(code, o) end
+    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+  end
+
+  def fetch("brasilApi.pixParticipants") do
+    call = fn [], o -> BrasilApi.pix_participants(o) end
+    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+  end
+
+  def fetch("brasilApi.registroBrAvailability") do
+    call = fn [domain], o -> BrasilApi.registro_br_availability(domain, o) end
+    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+  end
+
+  def fetch("brasilApi.rates") do
+    call = fn [], o -> BrasilApi.rates(o) end
+    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+  end
+
+  def fetch("brasilApi.cptec") do
+    call = fn [city_id], o -> BrasilApi.cptec(city_id, o) end
+    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Apis.Registry.Cep do
+  @moduledoc false
+
+  alias BrasilInterface.Cep
+
+  @spec fetch(String.t()) :: BrasilInterface.Apis.Registry.entry()
+  def fetch("cep.getAddressInfo") do
+    call = fn [cep], o -> Cep.get_address_info(cep, o) end
+
+    {:ok,
+     {call,
+      [
+        provider: [:viaCep, :brasilApi],
+        base_url: :string,
+        timeout: :seconds,
+        user_agent: :string
+      ]}}
+  end
+
+  def fetch("cep.getInfoByAddress") do
+    call = fn [uf, city, street], o -> Cep.get_info_by_address(uf, city, street, o) end
     {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
   end
 

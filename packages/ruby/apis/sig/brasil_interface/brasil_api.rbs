@@ -1,0 +1,122 @@
+module BrasilInterface
+  module BrasilApi
+    class Bank < Data
+      attr_reader ispb: String
+      attr_reader name: String
+      attr_reader code: Integer?
+      attr_reader full_name: String
+
+      def self.new: (ispb: String, name: String, code: Integer?, full_name: String) -> instance
+    end
+
+    class DddInfo < Data
+      attr_reader state: String
+      attr_reader cities: Array[String]
+
+      def self.new: (state: String, cities: Array[String]) -> instance
+    end
+
+    class Holiday < Data
+      attr_reader date: String
+      attr_reader name: String
+      attr_reader category: String
+
+      def self.new: (date: String, name: String, category: String) -> instance
+    end
+
+    class FipeBrand < Data
+      attr_reader code: String
+      attr_reader name: String
+
+      def self.new: (code: String, name: String) -> instance
+    end
+
+    class CnpjInfo < Data
+      attr_reader cnpj: String
+      attr_reader legal_name: String
+      attr_reader trade_name: String
+      attr_reader status: String
+      attr_reader opened_on: String?
+      attr_reader city: String
+      attr_reader uf: String
+      attr_reader zip_code: String
+
+      def self.new: (cnpj: String, legal_name: String, trade_name: String, status: String, opened_on: String?, city: String, uf: String, zip_code: String) -> instance
+    end
+
+    class IsbnBook < Data
+      attr_reader isbn: String
+      attr_reader title: String
+      attr_reader subtitle: String?
+      attr_reader authors: Array[String]
+      attr_reader publisher: String?
+      attr_reader year: Integer?
+
+      def self.new: (isbn: String, title: String, subtitle: String?, authors: Array[String], publisher: String?, year: Integer?) -> instance
+    end
+
+    class NcmCode < Data
+      attr_reader code: String
+      attr_reader description: String
+      attr_reader start_date: String
+      attr_reader end_date: String
+
+      def self.new: (code: String, description: String, start_date: String, end_date: String) -> instance
+    end
+
+    class PixParticipant < Data
+      attr_reader ispb: String
+      attr_reader name: String
+      attr_reader short_name: String
+      attr_reader modality: String
+      attr_reader participation_type: String
+      attr_reader started_on: String?
+
+      def self.new: (ispb: String, name: String, short_name: String, modality: String, participation_type: String, started_on: String?) -> instance
+    end
+
+    class DomainAvailability < Data
+      attr_reader domain: String
+      attr_reader available: bool
+
+      def self.new: (domain: String, available: bool) -> instance
+    end
+
+    class Rate < Data
+      attr_reader name: String
+      attr_reader value: String
+
+      def self.new: (name: String, value: String) -> instance
+    end
+
+    class CptecDay < Data
+      attr_reader date: String
+      attr_reader condition: String
+      attr_reader min: Integer?
+      attr_reader max: Integer?
+
+      def self.new: (date: String, condition: String, min: Integer?, max: Integer?) -> instance
+    end
+
+    class CptecForecast < Data
+      attr_reader city: String
+      attr_reader state: String
+      attr_reader updated_on: String
+      attr_reader days: Array[CptecDay]
+
+      def self.new: (city: String, state: String, updated_on: String, days: Array[CptecDay]) -> instance
+    end
+
+    def self?.cnpj: (untyped value, ?base_url: String, ?timeout: Numeric, ?user_agent: String) -> CnpjInfo
+    def self?.banks: (?base_url: String, ?timeout: Numeric, ?user_agent: String) -> Array[Bank]
+    def self?.ddd: (untyped value, ?base_url: String, ?timeout: Numeric, ?user_agent: String) -> DddInfo?
+    def self?.holidays: (untyped year, ?base_url: String, ?timeout: Numeric, ?user_agent: String) -> Array[Holiday]
+    def self?.fipe: (?base_url: String, ?timeout: Numeric, ?user_agent: String) -> Array[FipeBrand]
+    def self?.isbn: (untyped value, ?base_url: String, ?timeout: Numeric, ?user_agent: String) -> IsbnBook
+    def self?.ncm: (untyped value, ?base_url: String, ?timeout: Numeric, ?user_agent: String) -> NcmCode?
+    def self?.pix_participants: (?base_url: String, ?timeout: Numeric, ?user_agent: String) -> Array[PixParticipant]
+    def self?.registro_br_availability: (untyped domain, ?base_url: String, ?timeout: Numeric, ?user_agent: String) -> DomainAvailability
+    def self?.rates: (?base_url: String, ?timeout: Numeric, ?user_agent: String) -> Array[Rate]
+    def self?.cptec: (untyped city_id, ?base_url: String, ?timeout: Numeric, ?user_agent: String) -> CptecForecast?
+  end
+end

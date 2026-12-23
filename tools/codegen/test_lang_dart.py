@@ -45,7 +45,7 @@ def make_domain(
         "title": {"en": "Demo"},
         "summary": {"en": "Demo."},
         "rules": [],
-        "functions": {"demo.x": function},
+        "functions": {"check": function},
         "cases": [],
     }
     if data is not None:
@@ -118,38 +118,47 @@ def test_fit_puts_each_item_on_its_own_line_when_too_wide() -> None:
     ]
 
 
-def test_option_lines_read_an_enum_by_name() -> None:
+def test_option_lines_check_an_enum_against_its_choices_then_read_it() -> None:
     d = make_domain([])
     opt = model.Option("mode", "enum<permissive,strict>", "permissive")
-    assert dart.option_lines(d, opt) == [
+    rule: model.ContractOption = {"name": "mode", "type": opt.type, "default": "permissive", "rule": "demo.R7"}
+    d.contract["functions"]["check"]["options"] = [rule]
+    assert dart.option_lines(d, make_fn(options=[opt]), opt) == [
         "final modeName = o.read('mode', 'permissive');",
+        "if (!demo.Mode.values.any((v) => v.name == modeName)) {",
+        "  throw badArgument(",
+        "    'demo.check',",
+        "    'mode',",
+        "    'demo.R7',",
+        "    'mode is not permissive or strict',",
+        "  );",
+        "}",
         "final mode = demo.Mode.values.byName(modeName);",
     ]
 
 
 def test_option_lines_read_a_bool_with_its_default() -> None:
     opt = model.Option("obfuscate", "bool", default=False)
-    assert dart.option_lines(make_domain([]), opt) == [
-        "final obfuscate = o.read('obfuscate', false);",
-    ]
+    lines = dart.option_lines(make_domain([]), make_fn(options=[opt]), opt)
+    assert lines == ["final obfuscate = o.read('obfuscate', false);"]
 
 
 def test_option_lines_read_a_time_in_seconds_as_a_duration() -> None:
     opt = model.Option("timeout", "int", default=10)
-    assert dart.option_lines(make_domain([]), opt) == [
-        "final timeout = Duration(seconds: o.read('timeout', 10));",
-    ]
+    lines = dart.option_lines(make_domain([]), make_fn(options=[opt]), opt)
+    assert lines == ["final timeout = Duration(seconds: o.read('timeout', 10));"]
 
 
 def test_option_lines_read_any_other_option_as_a_nullable_string() -> None:
     opt = model.Option("baseUrl", "string", "https://x")
-    assert dart.option_lines(make_domain([]), opt) == [
-        "final baseUrl = o.read<String?>('baseUrl', null);",
-    ]
+    lines = dart.option_lines(make_domain([]), make_fn(options=[opt]), opt)
+    assert lines == ["final baseUrl = o.read<String?>('baseUrl', null);"]
 
 
 def test_argument_line_reads_a_scalar() -> None:
-    assert dart.argument_line("demo.check", {"name": "value", "type": "string"}, 1) == ("final arg1 = a[1]! as String;")
+    assert dart.argument_line("demo.check", {"name": "value", "type": "string"}, 1) == (
+        "final arg1 = _text(a, 1, 'demo.check', 'value');"
+    )
 
 
 def test_argument_line_reads_a_record_through_its_helper() -> None:
@@ -183,7 +192,7 @@ def test_registry_entry_is_one_line_for_a_call_with_no_arguments() -> None:
 def test_registry_entry_is_a_block_when_an_argument_is_read() -> None:
     assert dart.registry_entry(CORE, make_domain([]), make_fn()) == [
         "  'demo.check': (a, o) {",
-        "    final arg0 = a[0]! as String;",
+        "    final arg0 = _text(a, 0, 'demo.check', 'value');",
         "    return demo.check(arg0);",
         "  },",
     ]
@@ -192,7 +201,7 @@ def test_registry_entry_is_a_block_when_an_argument_is_read() -> None:
 def test_registry_entry_marks_an_apis_entry_async_and_awaits_the_call() -> None:
     assert dart.registry_entry(APIS, make_domain([]), make_fn()) == [
         "  'demo.check': (a, o) async {",
-        "    final arg0 = a[0]! as String;",
+        "    final arg0 = _text(a, 0, 'demo.check', 'value');",
         "    return await demo.check(arg0);",
         "  },",
     ]
@@ -219,7 +228,7 @@ def test_registry_entry_stores_a_record_result_then_converts_it() -> None:
     fn = make_fn(returns="record<Info>")
     assert dart.registry_entry(CORE, make_domain([]), fn) == [
         "  'demo.check': (a, o) {",
-        "    final arg0 = a[0]! as String;",
+        "    final arg0 = _text(a, 0, 'demo.check', 'value');",
         "    final result = demo.check(arg0);",
         "    return _jsonInfo(result);",
         "  },",
@@ -255,6 +264,12 @@ def test_json_helper_wraps_a_long_record_one_field_per_line() -> None:
     assert lines[0] == "Map<String, Object?> _jsonInfo(demo.Info r) => {"
     assert lines[1] == "  'field0': r.field0,"
     assert lines[-1] == "};"
+
+
+def test_json_helper_moves_the_map_after_the_arrow_when_only_the_brace_is_too_wide() -> None:
+    record = "A" * 21  # the head up to `=>` is 80 columns, the brace makes it 82
+    lines = dart.json_helper(make_domain([], {record: {"uf": "string"}}), record)
+    assert lines == [f"Map<String, Object?> _json{record}(demo.{record} r) =>", "    {'uf': r.uf};"]
 
 
 def test_json_helper_puts_a_parameter_of_a_long_head_on_its_own_line() -> None:
@@ -326,77 +341,6 @@ def test_registry_adds_an_argument_record_helper_when_one_is_read() -> None:
 def test_registry_async_typedef_returns_a_future() -> None:
     text = dart.registry(APIS, [make_domain([make_fn()])])
     assert "typedef Entry = Future<Object?> Function(" in text
-
-
-def test_pin_declares_a_typedef_and_a_const_tear_off() -> None:
-    assert dart.pin(CORE, make_domain([]), make_fn()) == [
-        "typedef PinDemoCheck = bool Function(String value);",
-        "const PinDemoCheck pinDemoCheck = demo.check;",
-    ]
-
-
-def test_pin_of_an_apis_function_returns_a_future() -> None:
-    lines = dart.pin(APIS, make_domain([]), make_fn(returns="string"))
-    assert lines[0] == "typedef PinDemoCheck = Future<String> Function(String value);"
-
-
-def test_pin_adds_the_named_options_to_the_signature() -> None:
-    fn = make_fn(options=[model.Option("obfuscate", "bool", default=False)])
-    assert dart.pin(CORE, make_domain([]), fn)[0] == (
-        "typedef PinDemoCheck = bool Function(String value, {bool obfuscate});"
-    )
-
-
-def test_pin_wraps_a_long_signature_with_parameters_and_options() -> None:
-    params: list[model.Param] = [{"name": f"parameterNumber{i}", "type": "string"} for i in range(3)]
-    options = [model.Option(f"optionNumber{i}", "bool", default=False) for i in range(3)]
-    lines = dart.pin(CORE, make_domain([]), make_fn(params=params, options=options))
-    assert lines[0] == "typedef PinDemoCheck = bool Function("
-    assert lines[1] == "  String parameterNumber0,"
-    assert lines[3] == "  String parameterNumber2, {"
-    assert lines[4] == "  bool optionNumber0,"
-    assert lines[-2] == "});"
-
-
-def test_pin_wraps_a_long_signature_with_options_only() -> None:
-    options = [model.Option(f"optionNumber{i}", "bool", default=False) for i in range(8)]
-    lines = dart.pin(CORE, make_domain([]), make_fn(params=[], options=options))
-    assert lines[0] == "typedef PinDemoCheck = bool Function({"
-    assert lines[1] == "  bool optionNumber0,"
-    assert lines[-2] == "});"
-
-
-def test_pin_wraps_a_long_signature_with_parameters_only() -> None:
-    lines = dart.pin(CORE, make_domain([]), make_fn(params=strings(8)))
-    assert lines[0] == "typedef PinDemoCheck = bool Function("
-    assert lines[1] == "  String p0,"
-    assert lines[-3] == "  String p7,"
-    assert lines[-2] == ");"
-    assert lines[-1] == "const PinDemoCheck pinDemoCheck = demo.check;"
-
-
-def test_pin_breaks_a_long_const_after_the_equals_sign() -> None:
-    fn = make_fn(op="checkSomethingLongerName")
-    lines = dart.pin(CORE, make_domain([]), fn)
-    assert lines[-2:] == [
-        "const PinDemoCheckSomethingLongerName pinDemoCheckSomethingLongerName =",
-        "    demo.checkSomethingLongerName;",
-    ]
-
-
-def test_pin_breaks_a_const_after_the_type_when_the_head_is_too_long() -> None:
-    fn = make_fn(op="checkSomethingVeryLongForLine")
-    lines = dart.pin(CORE, make_domain([]), fn)
-    assert lines[-2:] == [
-        "const PinDemoCheckSomethingVeryLongForLine",
-        "pinDemoCheckSomethingVeryLongForLine = demo.checkSomethingVeryLongForLine;",
-    ]
-
-
-def test_pins_writes_one_const_per_function_under_the_header() -> None:
-    text = dart.pins(CORE, [make_domain([make_fn()])])
-    assert text.startswith(f"// {model.HEADER}\n")
-    assert "const PinDemoCheck pinDemoCheck = demo.check;" in text
 
 
 def test_literal_quotes_a_string_and_lists_a_list() -> None:
@@ -498,3 +442,9 @@ def test_declared_breaks_a_long_row_one_name_per_line() -> None:
     text = "\n".join(dart.declared([make_domain([fn])]))
     assert "  'demo.build': [\n    'option0WithALongName',\n" in text
     assert "    'option4WithALongName',\n  ],\n" in text
+
+
+def test_an_option_with_no_rule_in_its_contract_is_refused_by_name() -> None:
+    option = model.Option("mode", "enum<a,b>", "a")
+    with pytest.raises(ValueError, match="option mode has no rule in its contract"):
+        dart.option_rule(make_domain([]), make_fn(options=[option]), option)

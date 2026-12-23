@@ -181,6 +181,20 @@ const Map<String, List<String>> declared = {
   'voterId.parse': [],
 };
 
+/// Argument [i] of [fn] as text. A missing argument, or one that is not a
+/// string, is `invalid_input` before the call (C-NORM-1).
+String _text(List<Object?> a, int i, String fn, String field) {
+  final value = i < a.length ? a[i] : null;
+  if (value is String) return value;
+  throw BrasilInterfaceException(
+    ErrorKind.invalidInput,
+    fn,
+    '$fn: $field is not text',
+    rule: 'C-NORM-1',
+    field: field,
+  );
+}
+
 Map<String, Object?> _jsonBankInfo(bank.BankInfo r) => {
   'ispb': r.ispb,
   'shortName': r.shortName,
@@ -335,12 +349,12 @@ Map<String, Object?> _jsonVoterIdInfo(voter_id.VoterIdInfo r) => {'uf': r.uf};
 /// Every public function by id, as the eval program dispatches it.
 final Map<String, Entry> registry = {
   'bank.getByCode': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'bank.getByCode', 'code');
     final result = bank.getByCode(arg0);
     return result == null ? null : _jsonBankInfo(result);
   },
   'bank.getByIspb': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'bank.getByIspb', 'ispb');
     final result = bank.getByIspb(arg0);
     return result == null ? null : _jsonBankInfo(result);
   },
@@ -349,49 +363,49 @@ final Map<String, Entry> registry = {
     return [for (final r in result) _jsonBankInfo(r)];
   },
   'boleto.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'boleto.isValid', 'value');
     return boleto.isValid(arg0);
   },
   'boleto.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'boleto.parse', 'value');
     return boleto.parse(arg0);
   },
   'boleto.getInfo': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'boleto.getInfo', 'value');
     final asOf = o.read<String?>('asOf', null);
     final result = boleto.getInfo(arg0, asOf: asOf);
     return _jsonBoletoInfo(result);
   },
   'caepf.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'caepf.isValid', 'value');
     return caepf.isValid(arg0);
   },
   'caepf.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'caepf.format', 'value');
     return caepf.format(arg0);
   },
   'caepf.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'caepf.parse', 'value');
     return caepf.parse(arg0);
   },
   'cei.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cei.isValid', 'value');
     return cei.isValid(arg0);
   },
   'cei.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cei.format', 'value');
     return cei.format(arg0);
   },
   'cei.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cei.parse', 'value');
     return cei.parse(arg0);
   },
   'cep.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cep.isValid', 'value');
     return cep.isValid(arg0);
   },
   'cep.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cep.format', 'value');
     return cep.format(arg0);
   },
   'cep.generate': (a, o) {
@@ -399,78 +413,78 @@ final Map<String, Entry> registry = {
     return cep.generate(formatted: formatted);
   },
   'cest.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cest.format', 'value');
     return cest.format(arg0);
   },
   'cest.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cest.parse', 'value');
     return cest.parse(arg0);
   },
   'cfop.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cfop.isValid', 'value');
     return cfop.isValid(arg0);
   },
   'cfop.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cfop.format', 'value');
     return cfop.format(arg0);
   },
   'cfop.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cfop.parse', 'value');
     return cfop.parse(arg0);
   },
   'cfop.get': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cfop.get', 'value');
     final result = cfop.get(arg0);
     return result == null ? null : _jsonCfopInfo(result);
   },
   'cid10.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cid10.isValid', 'value');
     return cid10.isValid(arg0);
   },
   'cid10.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cid10.format', 'value');
     return cid10.format(arg0);
   },
   'cid10.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cid10.parse', 'value');
     return cid10.parse(arg0);
   },
   'cid10.get': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cid10.get', 'value');
     final result = cid10.get(arg0);
     return result == null ? null : _jsonCid10Info(result);
   },
   'cnh.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cnh.isValid', 'value');
     return cnh.isValid(arg0);
   },
   'cnh.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cnh.parse', 'value');
     return cnh.parse(arg0);
   },
   'cnh.generate': (a, o) => cnh.generate(),
   'cno.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cno.isValid', 'value');
     return cno.isValid(arg0);
   },
   'cno.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cno.format', 'value');
     return cno.format(arg0);
   },
   'cno.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cno.parse', 'value');
     return cno.parse(arg0);
   },
   'cnpj.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cnpj.isValid', 'value');
     return cnpj.isValid(arg0);
   },
   'cnpj.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cnpj.format', 'value');
     return cnpj.format(arg0);
   },
   'cnpj.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cnpj.parse', 'value');
     return cnpj.parse(arg0);
   },
   'cnpj.generate': (a, o) {
@@ -478,28 +492,28 @@ final Map<String, Entry> registry = {
     return cnpj.generate(formatted: formatted);
   },
   'cns.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cns.isValid', 'value');
     return cns.isValid(arg0);
   },
   'cns.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cns.format', 'value');
     return cns.format(arg0);
   },
   'cns.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cns.parse', 'value');
     return cns.parse(arg0);
   },
   'cpf.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cpf.isValid', 'value');
     return cpf.isValid(arg0);
   },
   'cpf.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cpf.format', 'value');
     final obfuscate = o.read('obfuscate', false);
     return cpf.format(arg0, obfuscate: obfuscate);
   },
   'cpf.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cpf.parse', 'value');
     return cpf.parse(arg0);
   },
   'cpf.generate': (a, o) {
@@ -507,34 +521,42 @@ final Map<String, Entry> registry = {
     return cpf.generate(formatted: formatted);
   },
   'cpf.getInfo': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cpf.getInfo', 'value');
     final result = cpf.getInfo(arg0);
     return _jsonCpfInfo(result);
   },
   'creditCard.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'creditCard.isValid', 'value');
     return credit_card.isValid(arg0);
   },
   'csosn.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'csosn.isValid', 'value');
     return csosn.isValid(arg0);
   },
   'cst.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'cst.isValid', 'value');
     return cst.isValid(arg0);
   },
   'currency.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'currency.format', 'value');
     return currency.format(arg0);
   },
   'currency.convertToWords': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'currency.convertToWords', 'value');
     final fourteenName = o.read('fourteen', 'quatorze');
+    if (!currency.Fourteen.values.any((v) => v.name == fourteenName)) {
+      throw badArgument(
+        'currency.convertToWords',
+        'fourteen',
+        'currency.R13',
+        'fourteen is not quatorze or catorze',
+      );
+    }
     final fourteen = currency.Fourteen.values.byName(fourteenName);
     return currency.convertToWords(arg0, fourteen: fourteen);
   },
   'date.isHoliday': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'date.isHoliday', 'date');
     final uf = o.read<String?>('uf', null);
     return date.isHoliday(arg0, uf: uf);
   },
@@ -545,75 +567,83 @@ final Map<String, Entry> registry = {
     return [for (final r in result) _jsonHoliday(r)];
   },
   'email.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'email.isValid', 'value');
     return email.isValid(arg0);
   },
   'gtin.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'gtin.isValid', 'value');
     return gtin.isValid(arg0);
   },
   'gtin.getInfo': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'gtin.getInfo', 'value');
     final result = gtin.getInfo(arg0);
     return _jsonGtinInfo(result);
   },
   'iban.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'iban.isValid', 'value');
     return iban.isValid(arg0);
   },
   'iban.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'iban.format', 'value');
     return iban.format(arg0);
   },
   'iban.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'iban.parse', 'value');
     return iban.parse(arg0);
   },
   'iban.getInfo': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'iban.getInfo', 'value');
     final result = iban.getInfo(arg0);
     return _jsonIbanInfo(result);
   },
   'ie.isValid': (a, o) {
-    final arg0 = a[0]! as String;
-    final arg1 = a[1]! as String;
+    final arg0 = _text(a, 0, 'ie.isValid', 'value');
+    final arg1 = _text(a, 1, 'ie.isValid', 'uf');
     final modeName = o.read('mode', 'permissive');
+    if (!ie.Mode.values.any((v) => v.name == modeName)) {
+      throw badArgument(
+        'ie.isValid',
+        'mode',
+        'ie.R8',
+        'mode is not permissive or strict',
+      );
+    }
     final mode = ie.Mode.values.byName(modeName);
     return ie.isValid(arg0, arg1, mode: mode);
   },
   'ie.format': (a, o) {
-    final arg0 = a[0]! as String;
-    final arg1 = a[1]! as String;
+    final arg0 = _text(a, 0, 'ie.format', 'value');
+    final arg1 = _text(a, 1, 'ie.format', 'uf');
     return ie.format(arg0, arg1);
   },
   'ie.parse': (a, o) {
-    final arg0 = a[0]! as String;
-    final arg1 = a[1]! as String;
+    final arg0 = _text(a, 0, 'ie.parse', 'value');
+    final arg1 = _text(a, 1, 'ie.parse', 'uf');
     return ie.parse(arg0, arg1);
   },
   'isbn.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'isbn.isValid', 'value');
     return isbn.isValid(arg0);
   },
   'isbn.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'isbn.format', 'value');
     return isbn.format(arg0);
   },
   'isbn.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'isbn.parse', 'value');
     return isbn.parse(arg0);
   },
   'isbn.getInfo': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'isbn.getInfo', 'value');
     final result = isbn.getInfo(arg0);
     return _jsonIsbnInfo(result);
   },
   'legalProcess.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'legalProcess.isValid', 'value');
     return legal_process.isValid(arg0);
   },
   'legalProcess.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'legalProcess.format', 'value');
     return legal_process.format(arg0);
   },
   'legalProcess.generate': (a, o) {
@@ -621,16 +651,26 @@ final Map<String, Entry> registry = {
     return legal_process.generate(formatted: formatted);
   },
   'licensePlate.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'licensePlate.isValid', 'value');
     return license_plate.isValid(arg0);
   },
   'licensePlate.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'licensePlate.format', 'value');
     return license_plate.format(arg0);
   },
   'licensePlate.generate': (a, o) {
     final formatted = o.read('formatted', false);
     final plateFormatName = o.read('plateFormat', 'mercosul');
+    if (!license_plate.PlateFormat.values.any(
+      (v) => v.name == plateFormatName,
+    )) {
+      throw badArgument(
+        'licensePlate.generate',
+        'plateFormat',
+        'licensePlate.R13',
+        'plateFormat is not mercosul or legacy',
+      );
+    }
     final plateFormat = license_plate.PlateFormat.values.byName(
       plateFormatName,
     );
@@ -640,73 +680,73 @@ final Map<String, Entry> registry = {
     );
   },
   'licensePlate.getFormat': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'licensePlate.getFormat', 'value');
     final result = license_plate.getFormat(arg0);
     return _jsonLicensePlateFormat(result);
   },
   'licensePlate.convertToMercosul': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'licensePlate.convertToMercosul', 'value');
     return license_plate.convertToMercosul(arg0);
   },
   'municipality.getByCode': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'municipality.getByCode', 'code');
     final result = municipality.getByCode(arg0);
     return result == null ? null : _jsonMunicipalityInfo(result);
   },
   'municipality.getCodeByName': (a, o) {
-    final arg0 = a[0]! as String;
-    final arg1 = a[1]! as String;
+    final arg0 = _text(a, 0, 'municipality.getCodeByName', 'name');
+    final arg1 = _text(a, 1, 'municipality.getCodeByName', 'uf');
     return municipality.getCodeByName(arg0, arg1);
   },
   'nfeKey.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'nfeKey.isValid', 'value');
     return nfe_key.isValid(arg0);
   },
   'nfeKey.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'nfeKey.format', 'value');
     return nfe_key.format(arg0);
   },
   'nfeKey.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'nfeKey.parse', 'value');
     return nfe_key.parse(arg0);
   },
   'nfeKey.getInfo': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'nfeKey.getInfo', 'value');
     final result = nfe_key.getInfo(arg0);
     return _jsonNfeKeyInfo(result);
   },
   'nfseKey.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'nfseKey.isValid', 'value');
     return nfse_key.isValid(arg0);
   },
   'nfseKey.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'nfseKey.parse', 'value');
     return nfse_key.parse(arg0);
   },
   'nfseKey.getInfo': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'nfseKey.getInfo', 'value');
     final result = nfse_key.getInfo(arg0);
     return _jsonNfseKeyInfo(result);
   },
   'passport.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'passport.isValid', 'value');
     return passport.isValid(arg0);
   },
   'passport.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'passport.format', 'value');
     return passport.format(arg0);
   },
   'passport.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'passport.parse', 'value');
     return passport.parse(arg0);
   },
   'passport.generate': (a, o) => passport.generate(),
   'phone.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'phone.isValid', 'value');
     return phone.isValid(arg0);
   },
   'phone.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'phone.format', 'value');
     return phone.format(arg0);
   },
   'phone.generate': (a, o) {
@@ -714,19 +754,19 @@ final Map<String, Entry> registry = {
     return phone.generate(formatted: formatted);
   },
   'phone.removeInternationalDialingCode': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'phone.removeInternationalDialingCode', 'value');
     return phone.removeInternationalDialingCode(arg0);
   },
   'pis.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'pis.isValid', 'value');
     return pis.isValid(arg0);
   },
   'pis.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'pis.format', 'value');
     return pis.format(arg0);
   },
   'pis.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'pis.parse', 'value');
     return pis.parse(arg0);
   },
   'pis.generate': (a, o) {
@@ -734,11 +774,11 @@ final Map<String, Entry> registry = {
     return pis.generate(formatted: formatted);
   },
   'pixCode.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'pixCode.isValid', 'value');
     return pix_code.isValid(arg0);
   },
   'pixCode.getInfo': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'pixCode.getInfo', 'value');
     final result = pix_code.getInfo(arg0);
     return _jsonPixCodeInfo(result);
   },
@@ -747,24 +787,24 @@ final Map<String, Entry> registry = {
     return pix_code.build(arg0);
   },
   'renavam.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'renavam.isValid', 'value');
     return renavam.isValid(arg0);
   },
   'renavam.generate': (a, o) => renavam.generate(),
   'rg.isValid': (a, o) {
-    final arg0 = a[0]! as String;
-    final arg1 = a[1]! as String;
+    final arg0 = _text(a, 0, 'rg.isValid', 'value');
+    final arg1 = _text(a, 1, 'rg.isValid', 'uf');
     final checkDigit = o.read('checkDigit', true);
     return rg.isValid(arg0, arg1, checkDigit: checkDigit);
   },
   'rg.format': (a, o) {
-    final arg0 = a[0]! as String;
-    final arg1 = a[1]! as String;
+    final arg0 = _text(a, 0, 'rg.format', 'value');
+    final arg1 = _text(a, 1, 'rg.format', 'uf');
     return rg.format(arg0, arg1);
   },
   'rg.parse': (a, o) {
-    final arg0 = a[0]! as String;
-    final arg1 = a[1]! as String;
+    final arg0 = _text(a, 0, 'rg.parse', 'value');
+    final arg1 = _text(a, 1, 'rg.parse', 'uf');
     return rg.parse(arg0, arg1);
   },
   'rg.generate': (a, o) {
@@ -773,20 +813,20 @@ final Map<String, Entry> registry = {
     return rg.generate(uf: uf, formatted: formatted);
   },
   'state.getByIbgeCode': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'state.getByIbgeCode', 'code');
     final result = state.getByIbgeCode(arg0);
     return result == null ? null : _jsonStateInfo(result);
   },
   'state.getNameByCode': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'state.getNameByCode', 'code');
     return state.getNameByCode(arg0);
   },
   'state.getCodeByName': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'state.getCodeByName', 'name');
     return state.getCodeByName(arg0);
   },
   'state.getTimezone': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'state.getTimezone', 'uf');
     return state.getTimezone(arg0);
   },
   'state.list': (a, o) {
@@ -794,7 +834,7 @@ final Map<String, Entry> registry = {
     return [for (final r in result) _jsonStateInfo(r)];
   },
   'state.listByRegion': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'state.listByRegion', 'region');
     final result = state.listByRegion(arg0);
     return [for (final r in result) _jsonStateInfo(r)];
   },
@@ -803,28 +843,44 @@ final Map<String, Entry> registry = {
     return [for (final r in result) _jsonRegionInfo(r)];
   },
   'state.getCapital': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'state.getCapital', 'uf');
     return state.getCapital(arg0);
   },
   'vin.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'vin.isValid', 'value');
     final modeName = o.read('mode', 'permissive');
+    if (!vin.Mode.values.any((v) => v.name == modeName)) {
+      throw badArgument(
+        'vin.isValid',
+        'mode',
+        'vin.R5',
+        'mode is not permissive or strict',
+      );
+    }
     final mode = vin.Mode.values.byName(modeName);
     return vin.isValid(arg0, mode: mode);
   },
   'voterId.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'voterId.isValid', 'value');
     final modeName = o.read('mode', 'permissive');
+    if (!voter_id.Mode.values.any((v) => v.name == modeName)) {
+      throw badArgument(
+        'voterId.isValid',
+        'mode',
+        'voterId.R7',
+        'mode is not permissive or strict',
+      );
+    }
     final mode = voter_id.Mode.values.byName(modeName);
     return voter_id.isValid(arg0, mode: mode);
   },
   'voterId.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'voterId.parse', 'value');
     return voter_id.parse(arg0);
   },
   'voterId.generate': (a, o) => voter_id.generate(),
   'voterId.getInfo': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = _text(a, 0, 'voterId.getInfo', 'value');
     final result = voter_id.getInfo(arg0);
     return _jsonVoterIdInfo(result);
   },

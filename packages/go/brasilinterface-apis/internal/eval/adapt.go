@@ -6,6 +6,7 @@ import (
 	"time"
 
 	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/cep"
 )
 
 // The argument readers return a plain error, never an apis error: a bad argument type is a crash, because Go
@@ -49,18 +50,59 @@ func clientOpts(o map[string]any) ([]apis.Option, error) {
 	return opts, nil
 }
 
-// clientOpt is one client option as an apis option: baseUrl and userAgent are strings, timeout a number of
-// seconds (C-NET-2). The default is timeout, the only other client option (C-NET-5).
+// cepOpts are the options of cep.getAddressInfo: its provider, and the client options.
+func cepOpts(o map[string]any) ([]cep.GetAddressInfoOption, error) {
+	var opts []cep.GetAddressInfoOption
+	for key, v := range o {
+		opt, err := cepOpt(key, v)
+		if err != nil {
+			return nil, err
+		}
+		opts = append(opts, opt)
+	}
+	return opts, nil
+}
+
+// cepOpt is one option of cep.getAddressInfo: the provider, or a client option.
+func cepOpt(key string, v any) (cep.GetAddressInfoOption, error) {
+	if key != providerKey {
+		return clientOpt(key, v)
+	}
+	s, ok := v.(string)
+	if !ok {
+		return nil, invalidArgError{field: key, rule: optionRule, message: "option is not a string"}
+	}
+	p, ok := providers[s]
+	if !ok {
+		return nil, invalidArgError{field: key, rule: optionRule, message: "option is not a provider"}
+	}
+	return cep.WithProvider(p), nil
+}
+
+// providers are the providers of cep.getAddressInfo by their spec names.
+var providers = map[string]cep.Provider{"viaCep": cep.ProviderViaCep, "brasilApi": cep.ProviderBrasilAPI}
+
+// The keys of the options that are not timeouts, and the rule an option of the wrong type breaks. Named here, so
+// goconst does not count them as repeated text.
+const (
+	baseURLKey   = "baseUrl"
+	userAgentKey = "userAgent"
+	providerKey  = "provider"
+	optionRule   = "C-OPT-2"
+)
+
+// clientOpt is one option as an apis option: baseUrl and userAgent are strings, timeout a number of seconds
+// (C-NET-2). The default is timeout, the one other client option (C-NET-5).
 func clientOpt(key string, v any) (apis.Option, error) {
 	switch key {
-	case "baseUrl":
+	case baseURLKey:
 		return stringOpt(key, v, apis.WithBaseUrl)
-	case "userAgent":
+	case userAgentKey:
 		return stringOpt(key, v, apis.WithUserAgent)
 	default:
 		secs, ok := v.(float64)
 		if !ok {
-			return nil, invalidArgError{field: key, rule: "C-OPT-2", message: "option is not a number"}
+			return nil, invalidArgError{field: key, rule: optionRule, message: "option is not a number"}
 		}
 		return apis.WithTimeout(seconds(secs)), nil
 	}
@@ -70,7 +112,7 @@ func clientOpt(key string, v any) (apis.Option, error) {
 func stringOpt(key string, v any, with func(string) apis.Option) (apis.Option, error) {
 	s, ok := v.(string)
 	if !ok {
-		return nil, invalidArgError{field: key, rule: "C-OPT-2", message: "option is not a string"}
+		return nil, invalidArgError{field: key, rule: optionRule, message: "option is not a string"}
 	}
 	return with(s), nil
 }

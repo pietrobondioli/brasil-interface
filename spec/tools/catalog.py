@@ -108,6 +108,42 @@ def parameter_name_errors() -> list[str]:
 CONVENTION_ITEM = re.compile(r"C-[A-Z0-9-]+|DEC-\d+")  # a C-* or DEC-* id, the only ids a convention basis may hold
 
 
+DEC_ROW = re.compile(r"^\| (DEC-\d+) \|", re.MULTILINE)
+DEC_CITE = re.compile(r"\bDEC-\d+\b")
+RULE_CITE = re.compile(r"(?<![\w.])R\d+\b")  # a bare R-id is a rule of the function's own domain
+
+
+@functools.cache
+def decision_ids() -> frozenset[str]:
+    """Return the DEC ids that have a row in spec/DECISIONS.md."""
+    return frozenset(DEC_ROW.findall((SPEC / "DECISIONS.md").read_text()))
+
+
+@functools.cache
+def rule_ids(domain: str) -> frozenset[str]:
+    """Return the bare R-ids (R1, R2 ...) of a domain's English rules table."""
+    path = doc_path(domain, "en")
+    if not path.exists():
+        return frozenset()
+    return frozenset(re.findall(rf"`{re.escape(domain)}\.(R\d+)`", path.read_text()))
+
+
+def cite_errors(f: Row) -> list[str]:
+    """Check the DEC and R ids in a function note.
+
+    Existence only: a DEC must be a row of DECISIONS.md, and an R must be a rule of the function's domain.
+    Whether the DEC or R fits the function is not checked.
+    """
+    note = f.get("note") or ""
+    errs = [
+        f"{f['id']}: cites {d}, which is not in DECISIONS.md"
+        for d in sorted(set(DEC_CITE.findall(note)))
+        if d not in decision_ids()
+    ]
+    bad = set(RULE_CITE.findall(note)) - rule_ids(f["domain"])
+    return errs + [f"{f['id']}: cites {r}, which is not a rule of {f['domain']}" for r in sorted(bad)]
+
+
 @functools.cache
 def function_ids() -> frozenset[str]:
     """Return the function ids of the catalog, as `domain.op`."""
@@ -227,6 +263,7 @@ def function_errors(fs: list[Row], src: set[str]) -> list[str]:
         seen.add(fid)
         errs += shape_errors(f)
         errs += status_errors(f, src)
+        errs += cite_errors(f)
     return errs
 
 

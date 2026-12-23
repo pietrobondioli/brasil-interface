@@ -2,6 +2,7 @@ package br.com.brasilinterface.apis;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.net.Authenticator;
 import java.net.CookieHandler;
@@ -51,6 +52,27 @@ class DefaultHostTest {
   private static final String CNAE =
       "{\"id\":4929902,\"descricao\":\"Transporte\","
           + "\"classe\":{\"id\":49299},\"observacoes\":[\"nota\"]}";
+  private static final String CNPJ =
+      "{\"cnpj\":\"00000000000191\",\"razao_social\":\"BANCO\",\"nome_fantasia\":\"\","
+          + "\"descricao_situacao_cadastral\":\"ATIVA\",\"data_inicio_atividade\":null,"
+          + "\"municipio\":\"BRASILIA\",\"uf\":\"DF\",\"cep\":\"70000000\"}";
+  private static final String DDD = "{\"state\":\"SP\",\"cities\":[\"SAO PAULO\"]}";
+  private static final String NCM =
+      "{\"codigo\":\"8471.30.12\",\"descricao\":\"Computadores\",\"data_inicio\":\"1996-01-01\","
+          + "\"data_fim\":\"9999-12-31\"}";
+  private static final String ISBN =
+      "{\"isbn\":\"9788535902778\",\"title\":\"Titulo\",\"subtitle\":null,"
+          + "\"authors\":[\"Autor\"],\"publisher\":null,\"year\":2010}";
+  private static final String DOMAIN = "{\"fqdn\":\"exemplo.com.br\",\"status\":\"AVAILABLE\"}";
+  private static final String FORECAST =
+      "{\"cidade\":\"SAO PAULO\",\"estado\":\"SP\",\"atualizado_em\":\"2026-12-22\","
+          + "\"clima\":[{\"data\":\"2026-12-22\",\"condicao_desc\":\"Sol\","
+          + "\"min\":20,\"max\":30}]}";
+  private static final String ADDRESS =
+      "{\"cep\":\"01001-000\",\"uf\":\"SP\",\"localidade\":\"Sao Paulo\","
+          + "\"bairro\":\"Se\",\"logradouro\":\"Praca da Se\"}";
+  private static final String BANK =
+      "[{\"ispb\":\"1\",\"name\":\"n\",\"code\":1,\"fullName\":\"f\"}]";
 
   /**
    * Answers every request with status 200 and the given body, and records each request URI. It is
@@ -245,5 +267,72 @@ class DefaultHostTest {
         "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json"
             + "&dataInicial=01/01/2024&dataFinal=02/01/2024",
         () -> BcbSgs.getSeries(433, "2024-01-01", "2024-01-02"));
+  }
+
+  @Test
+  void theBrasilApiRoutesUseTheBrasilApiHost() {
+    String host = "https://brasilapi.com.br";
+    assertDefaultHost(
+        CNPJ, host + "/api/cnpj/v1/00000000000191", () -> BrasilApi.cnpj("00000000000191"));
+    assertDefaultHost("[]", host + "/api/banks/v1", BrasilApi::banks);
+    assertDefaultHost(DDD, host + "/api/ddd/v1/11", () -> BrasilApi.ddd("11"));
+    assertDefaultHost("[]", host + "/api/feriados/v1/2026", () -> BrasilApi.holidays(2026));
+    assertDefaultHost("[]", host + "/api/fipe/marcas/v1", BrasilApi::fipe);
+    assertDefaultHost(
+        ISBN, host + "/api/isbn/v1/9788535902778", () -> BrasilApi.isbn("9788535902778"));
+    assertDefaultHost(NCM, host + "/api/ncm/v1/84713012", () -> BrasilApi.ncm("84713012"));
+    assertDefaultHost("[]", host + "/api/pix/v1/participants", BrasilApi::pixParticipants);
+    assertDefaultHost(
+        DOMAIN,
+        host + "/api/registrobr/v1/exemplo.com.br",
+        () -> BrasilApi.registroBrAvailability("exemplo.com.br"));
+    assertDefaultHost("[]", host + "/api/taxas/v1", BrasilApi::rates);
+    assertDefaultHost(
+        FORECAST, host + "/api/cptec/v1/clima/previsao/244", () -> BrasilApi.cptec(244));
+  }
+
+  @Test
+  void theCepLookupsUseTheProviderHosts() {
+    assertDefaultHost(
+        ADDRESS, "https://viacep.com.br/ws/01001000/json/", () -> Cep.getAddressInfo("01001000"));
+    assertDefaultHost(
+        "[]",
+        "https://viacep.com.br/ws/SP/Sao%20Paulo/Paulista/json/",
+        () -> Cep.getInfoByAddress("SP", "Sao Paulo", "Paulista"));
+    assertDefaultHost(
+        ADDRESS,
+        "https://viacep.com.br/ws/01001000/json/",
+        () -> Cep.getAddressInfo("01001000", ClientOptions.builder().build()));
+  }
+
+  @Test
+  void brasilApiReplyOutsideItsShapeIsUpstream() {
+    assertDefaultHost(
+        "[{\"nome\":\"a\",\"valor\":0}]",
+        "https://brasilapi.com.br/api/taxas/v1",
+        BrasilApi::rates);
+    assertUpstream("[{\"nome\":\"a\",\"valor\":\"13.75\"}]", BrasilApi::rates);
+    assertUpstream("[{\"nome\":\"a\",\"valor\":1e-7}]", BrasilApi::rates);
+    assertUpstream("[{\"nome\":\"a\",\"valor\":1e21}]", BrasilApi::rates);
+    assertUpstream("[{\"nome\":\"a\",\"valor\":{\"x\":1,\"y\":2}}]", BrasilApi::rates);
+    assertUpstream("[{\"nome\":\"a\",\"valor\":{\"\\u0001\":1}}]", BrasilApi::rates);
+    assertUpstream(
+        FORECAST.replace("\"clima\":[", "\"clima\":\"x\",\"x\":["), () -> BrasilApi.cptec(244));
+    assertUpstream(BANK.replace("\"code\":1", "\"code\":\"1\""), BrasilApi::banks);
+    assertUpstream(BANK.replace("\"code\":1", "\"code\":1.5"), BrasilApi::banks);
+    assertUpstream(BANK.replace("\"code\":1", "\"code\":1e16"), BrasilApi::banks);
+    assertUpstream(
+        CNPJ.replace("\"data_inicio_atividade\":null,", ""),
+        () -> BrasilApi.cnpj("00000000000191"));
+  }
+
+  /** Answers with the body, and checks the call gives {@code upstream}. */
+  private static void assertUpstream(String body, Supplier<?> call) {
+    try (Canned canned = new Canned(body).install()) {
+      BrasilInterfaceApiException error =
+          assertThrows(BrasilInterfaceApiException.class, call::get);
+      assertEquals(ApiErrorKind.UPSTREAM, error.getKind());
+      assertEquals(1, canned.uris.size());
+    }
   }
 }

@@ -1,5 +1,5 @@
 name: brasil_interface_apis
-description: "Network clients for Brazilian public data: BCB SGS series and IBGE localities. Standalone: no dependency on brasil_interface."
+description: "Network clients for Brazilian public data: BCB SGS series, IBGE localities, BrasilAPI and CEP lookups. Standalone: no dependency on brasil_interface."
 version: 0.1.0
 repository: https://github.com/pietrobondioli/brasil-interface/tree/main/packages/dart/apis
 issue_tracker: https://github.com/pietrobondioli/brasil-interface/issues

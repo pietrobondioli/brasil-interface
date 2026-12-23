@@ -1,9 +1,9 @@
 # Copyright 2023-2026 Pietro Bondioli
 """The generated signature pins: one per function, each the library function it is named for."""
 
-from brasil_interface_apis import _pins, _registry, bcb_sgs, ibge
+from brasil_interface_apis import _pins, _registry, bcb_sgs, brasil_api, cep, ibge
 
-MODULES = (bcb_sgs, ibge)
+MODULES = (bcb_sgs, brasil_api, cep, ibge)
 
 
 def test_every_pin_is_the_library_function_it_names() -> None:

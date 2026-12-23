@@ -10,7 +10,7 @@ use std::process::{Command, Output, Stdio};
 
 use serde_json::{Value, json};
 
-use replay::{NETWORK, Replay, cases, domain, get};
+use replay::{Replay, cases, domain, get};
 
 type TestResult = Result<(), Box<dyn Error>>;
 
@@ -79,7 +79,7 @@ fn spec_cases_match_the_binary() -> TestResult {
     let mut ran = 0;
     let mut failures = Vec::new();
     for case in cases("spec/cases")? {
-        if NETWORK.contains(&domain(&case)) {
+        if get(&case, "package").as_str() == Some("apis") {
             continue;
         }
         let Some((argv, code, want)) = command(&case) else {
@@ -218,6 +218,8 @@ fn each_network_domain_runs_as_a_command() -> TestResult {
     for (fixture, command) in [
         ("estados", "ibge list-states"),
         ("sgs-433-2024-q1", "bcb-sgs get-series"),
+        ("isbn-9788535902778", "brasil-api isbn"),
+        ("viacep-01001000", "cep get-address-info"),
     ] {
         let case = case(fixture)?;
         let base_url = replay.base_url(&case);
@@ -254,5 +256,22 @@ fn text_that_is_not_a_number_is_refused() -> TestResult {
         got,
         json!({ "error": { "kind": "invalid_argument", "function": "ibge.listStates", "message": message } })
     );
+    Ok(())
+}
+
+#[test]
+fn a_bad_base_url_fails_the_brasil_api_commands_before_any_request() -> TestResult {
+    for args in [
+        vec!["brasil-api", "fipe"],
+        vec!["brasil-api", "ncm", "84713012"],
+        vec!["brasil-api", "pix-participants"],
+    ] {
+        let mut words = args.clone();
+        words.extend(["--base-url", "ftp://127.0.0.1:9"]);
+        let output = run(&words)?;
+        assert_eq!(output.status.code(), Some(1), "{args:?}");
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        assert!(stderr.contains("invalid_argument"), "{args:?}: {stderr}");
+    }
     Ok(())
 }

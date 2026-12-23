@@ -624,9 +624,81 @@
       "note": "Bars crawling and exhaustive loops.",
       "citedBy": [
         {
-          "domain": "cep",
-          "ruleId": "cep.R10",
-          "fnIds": []
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R4",
+          "fnIds": [
+            "brasilApi.cnpj"
+          ]
+        },
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R5",
+          "fnIds": [
+            "brasilApi.banks"
+          ]
+        },
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R7",
+          "fnIds": [
+            "brasilApi.ddd"
+          ]
+        },
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R9",
+          "fnIds": [
+            "brasilApi.holidays"
+          ]
+        },
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R10",
+          "fnIds": [
+            "brasilApi.fipe"
+          ]
+        },
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R12",
+          "fnIds": [
+            "brasilApi.isbn"
+          ]
+        },
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R14",
+          "fnIds": [
+            "brasilApi.ncm"
+          ]
+        },
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R15",
+          "fnIds": [
+            "brasilApi.pixParticipants"
+          ]
+        },
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R17",
+          "fnIds": [
+            "brasilApi.registroBrAvailability"
+          ]
+        },
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R18",
+          "fnIds": [
+            "brasilApi.rates"
+          ]
+        },
+        {
+          "domain": "brasilApi",
+          "ruleId": "brasilApi.R20",
+          "fnIds": [
+            "brasilApi.cptec"
+          ]
         }
       ]
     },
@@ -846,6 +918,8 @@
           "domain": "cep",
           "ruleId": "cep.R1",
           "fnIds": [
+            "cep.getAddressInfo",
+            "cep.getInfoByAddress",
             "cep.isValid",
             "cep.format"
           ]
@@ -897,6 +971,8 @@
           "domain": "cep",
           "ruleId": "cep.R1",
           "fnIds": [
+            "cep.getAddressInfo",
+            "cep.getInfoByAddress",
             "cep.isValid",
             "cep.format"
           ]
@@ -1934,8 +2010,18 @@
         },
         {
           "domain": "cep",
+          "ruleId": "cep.R10",
+          "fnIds": [
+            "cep.getAddressInfo"
+          ]
+        },
+        {
+          "domain": "cep",
           "ruleId": "cep.R15",
-          "fnIds": []
+          "fnIds": [
+            "cep.getAddressInfo",
+            "cep.getInfoByAddress"
+          ]
         }
       ]
     },
@@ -3503,28 +3589,7 @@
       "status": "read",
       "url": "https://viacep.com.br/",
       "note": "No SLA.",
-      "citedBy": [
-        {
-          "domain": "cep",
-          "ruleId": "cep.R10",
-          "fnIds": []
-        },
-        {
-          "domain": "cep",
-          "ruleId": "cep.R13",
-          "fnIds": []
-        },
-        {
-          "domain": "cep",
-          "ruleId": "cep.R14",
-          "fnIds": []
-        },
-        {
-          "domain": "cep",
-          "ruleId": "cep.R15",
-          "fnIds": []
-        }
-      ]
+      "citedBy": []
     },
     {
       "id": "whatwg-html-email",

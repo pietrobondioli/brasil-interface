@@ -7,6 +7,8 @@ declare(strict_types=1);
 namespace BrasilInterface\Apis\Generated;
 
 use BrasilInterface\Apis\BcbSgs;
+use BrasilInterface\Apis\BrasilApi;
+use BrasilInterface\Apis\Cep;
 use BrasilInterface\Apis\Ibge;
 
 /** Signature pins: PHPStan (level max) checks each closure against its method. Tests call check(). */
@@ -17,6 +19,32 @@ final class Pins
     {
         /** @var \Closure(mixed, string, string, ?string=, int|float=, ?string=): (list<\BrasilInterface\Apis\SeriesPoint>) $bcbSgsGetSeries */
         $bcbSgsGetSeries = BcbSgs::getSeries(...);
+        /** @var \Closure(string, ?string=, int|float=, ?string=): (\BrasilInterface\Apis\CnpjInfo) $brasilApiCnpj */
+        $brasilApiCnpj = BrasilApi::cnpj(...);
+        /** @var \Closure(?string=, int|float=, ?string=): (list<\BrasilInterface\Apis\Bank>) $brasilApiBanks */
+        $brasilApiBanks = BrasilApi::banks(...);
+        /** @var \Closure(string, ?string=, int|float=, ?string=): (\BrasilInterface\Apis\DddInfo|null) $brasilApiDdd */
+        $brasilApiDdd = BrasilApi::ddd(...);
+        /** @var \Closure(mixed, ?string=, int|float=, ?string=): (list<\BrasilInterface\Apis\Holiday>) $brasilApiHolidays */
+        $brasilApiHolidays = BrasilApi::holidays(...);
+        /** @var \Closure(?string=, int|float=, ?string=): (list<\BrasilInterface\Apis\FipeBrand>) $brasilApiFipe */
+        $brasilApiFipe = BrasilApi::fipe(...);
+        /** @var \Closure(string, ?string=, int|float=, ?string=): (\BrasilInterface\Apis\IsbnBook) $brasilApiIsbn */
+        $brasilApiIsbn = BrasilApi::isbn(...);
+        /** @var \Closure(string, ?string=, int|float=, ?string=): (\BrasilInterface\Apis\NcmCode|null) $brasilApiNcm */
+        $brasilApiNcm = BrasilApi::ncm(...);
+        /** @var \Closure(?string=, int|float=, ?string=): (list<\BrasilInterface\Apis\PixParticipant>) $brasilApiPixParticipants */
+        $brasilApiPixParticipants = BrasilApi::pixParticipants(...);
+        /** @var \Closure(string, ?string=, int|float=, ?string=): (\BrasilInterface\Apis\DomainAvailability) $brasilApiRegistroBrAvailability */
+        $brasilApiRegistroBrAvailability = BrasilApi::registroBrAvailability(...);
+        /** @var \Closure(?string=, int|float=, ?string=): (list<\BrasilInterface\Apis\Rate>) $brasilApiRates */
+        $brasilApiRates = BrasilApi::rates(...);
+        /** @var \Closure(mixed, ?string=, int|float=, ?string=): (\BrasilInterface\Apis\CptecForecast|null) $brasilApiCptec */
+        $brasilApiCptec = BrasilApi::cptec(...);
+        /** @var \Closure(string, \BrasilInterface\Apis\Provider=, ?string=, int|float=, ?string=): (\BrasilInterface\Apis\CepAddress|null) $cepGetAddressInfo */
+        $cepGetAddressInfo = Cep::getAddressInfo(...);
+        /** @var \Closure(string, string, string, ?string=, int|float=, ?string=): (list<\BrasilInterface\Apis\CepAddress>) $cepGetInfoByAddress */
+        $cepGetInfoByAddress = Cep::getInfoByAddress(...);
         /** @var \Closure(?string=, int|float=, ?string=): (list<\BrasilInterface\Apis\State>) $ibgeListStates */
         $ibgeListStates = Ibge::listStates(...);
         /** @var \Closure(?string=, int|float=, ?string=): (list<\BrasilInterface\Apis\Region>) $ibgeListRegions */
@@ -29,6 +57,19 @@ final class Pins
         $ibgeGetCnae = Ibge::getCnae(...);
         return [
             $bcbSgsGetSeries,
+            $brasilApiCnpj,
+            $brasilApiBanks,
+            $brasilApiDdd,
+            $brasilApiHolidays,
+            $brasilApiFipe,
+            $brasilApiIsbn,
+            $brasilApiNcm,
+            $brasilApiPixParticipants,
+            $brasilApiRegistroBrAvailability,
+            $brasilApiRates,
+            $brasilApiCptec,
+            $cepGetAddressInfo,
+            $cepGetInfoByAddress,
             $ibgeListStates,
             $ibgeListRegions,
             $ibgeListMunicipalities,

@@ -16,13 +16,26 @@ CONTRACT_FN = {
     "errors": [],
     "options": [{"name": "strict", "type": "bool", "default": False}],
 }
+NET_FN = {
+    "kind": "network",
+    "summary": {"pt-BR": "Busca.", "en": "Looks up."},
+    "params": [{"name": "code", "type": "string"}],
+    "returns": {"type": "record<Address>"},
+    "rules": [],
+    "errors": [],
+}
 CASES = [
     {"id": "b", "fn": "demo.check", "args": ["x"], "expect": {"returns": True}, "source": {"kind": "test"}},
     {"id": "a", "fn": "demo.check", "args": ["y"], "expect": {"returns": False}, "source": {"kind": "test"}},
 ]
 
 
-def fake_spec(root: Path, catalog_fns: list[dict[str, object]], contract_fns: dict[str, object]) -> None:
+def fake_spec(
+    root: Path,
+    catalog_fns: list[dict[str, object]],
+    contract_fns: dict[str, object],
+    types: dict[str, object] | None = None,
+) -> None:
     """Write a one-domain spec tree under root."""
     (root / "spec/catalog").mkdir(parents=True)
     (root / "spec/catalog/catalog.json").write_text(json.dumps({"functions": catalog_fns}))
@@ -32,6 +45,7 @@ def fake_spec(root: Path, catalog_fns: list[dict[str, object]], contract_fns: di
         "title": {"en": "Demo"},
         "summary": {"en": "Demo."},
         "rules": [],
+        "types": types or {},
         "functions": contract_fns,
         "cases": CASES,
     }
@@ -77,6 +91,43 @@ def test_load_rejects_a_written_function_without_a_contract(tmp_path: Path, monk
     fake_spec(tmp_path, [{"id": "demo.check", **row}, {"id": "other.isValid", **row}], {"check": CONTRACT_FN})
     point_model_at(monkeypatch, tmp_path)
     with pytest.raises(SystemExit, match=r"in no contract: other\.isValid"):
+        model.load()
+
+
+def test_a_domain_spanning_core_and_apis_is_one_domain_per_package(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    row = {"status": "ship", "doc": "written", "provenance": "official"}
+    fake_spec(
+        tmp_path,
+        [{"id": "demo.check", "kind": "predicate", **row}, {"id": "demo.fetch", "kind": "network", **row}],
+        {"check": CONTRACT_FN, "fetch": NET_FN},
+        types={"Address": {"uf": "string"}, "Unused": {"x": "string"}},
+    )
+    point_model_at(monkeypatch, tmp_path)
+    by_package = {d.package: d for d in model.load()}
+    core, apis = by_package["core"], by_package["apis"]
+    assert len(by_package) == 2
+    assert (core.case_file, apis.case_file) == ("demo.core", "demo.apis")
+    assert [f.id for f in core.functions] == ["demo.check"]
+    assert [f.id for f in apis.functions] == ["demo.fetch"]
+    assert core.types == {}
+    assert apis.types == {"Address": {"uf": "string"}}
+
+
+def test_a_split_domain_with_data_tables_is_refused(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    row = {"status": "ship", "doc": "written", "provenance": "official"}
+    fake_spec(
+        tmp_path,
+        [{"id": "demo.check", "kind": "predicate", **row}, {"id": "demo.fetch", "kind": "network", **row}],
+        {"check": CONTRACT_FN, "fetch": NET_FN},
+    )
+    contract_path = tmp_path / "spec/domains/demo/contract.json"
+    contract = json.loads(contract_path.read_text())
+    contract["data"] = {"table": {"rule": "demo.R1", "values": ["a"]}}
+    contract_path.write_text(json.dumps(contract))
+    point_model_at(monkeypatch, tmp_path)
+    with pytest.raises(SystemExit, match="cannot have data tables"):
         model.load()
 
 

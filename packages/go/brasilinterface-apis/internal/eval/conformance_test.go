@@ -19,7 +19,7 @@ import (
 )
 
 // networkDomains are the domains with recorded requests (tools/replay).
-var networkDomains = map[string]bool{"bcbSgs": true, "ibge": true}
+var networkDomains = map[string]bool{"bcbSgs": true, "brasilApi": true, "cep": true, "ibge": true}
 
 // retrySlack is how far a retryAfter may differ from the case's, in seconds: a Retry-After date is read a moment
 // after the server wrote it.
@@ -159,7 +159,7 @@ func networkCases(t *testing.T, root string) []replayCase {
 	return out
 }
 
-// casesIn is every case of every JSON file of one directory under root.
+// casesIn is every apis case of every JSON file of one directory under root.
 func casesIn(t *testing.T, root, dir string) []replayCase {
 	t.Helper()
 	fsys := os.DirFS(filepath.Join(root, dir))
@@ -168,12 +168,16 @@ func casesIn(t *testing.T, root, dir string) []replayCase {
 	out := make([]replayCase, 0, len(files))
 	for _, f := range files {
 		var doc struct {
-			Cases []replayCase `json:"cases"`
+			Package string       `json:"package"`
+			Cases   []replayCase `json:"cases"`
 		}
 		b, err := fs.ReadFile(fsys, f)
 		must(t, err)
 		if err := json.Unmarshal(b, &doc); err != nil {
 			t.Fatalf("%s/%s: %v", dir, f, err)
+		}
+		if doc.Package == "core" { // a split domain has a core file too (DEC-3)
+			continue
 		}
 		out = append(out, doc.Cases...)
 	}

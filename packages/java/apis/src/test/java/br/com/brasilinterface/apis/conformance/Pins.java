@@ -3,7 +3,10 @@
 package br.com.brasilinterface.apis.conformance;
 
 import br.com.brasilinterface.apis.BcbSgs;
+import br.com.brasilinterface.apis.BrasilApi;
+import br.com.brasilinterface.apis.Cep;
 import br.com.brasilinterface.apis.ClientOptions;
+import br.com.brasilinterface.apis.GetAddressInfoOptions;
 import br.com.brasilinterface.apis.Ibge;
 import java.util.List;
 import java.util.Optional;
@@ -27,6 +30,50 @@ final class Pins {
       BcbSgs::getSeries;
   static final Function4<Long, String, String, ClientOptions, List<BcbSgs.SeriesPoint>>
       BCB_SGS_GET_SERIES_WITH_OPTIONS = BcbSgs::getSeries;
+  static final Function<String, BrasilApi.CnpjInfo> BRASIL_API_CNPJ = BrasilApi::cnpj;
+  static final BiFunction<String, ClientOptions, BrasilApi.CnpjInfo> BRASIL_API_CNPJ_WITH_OPTIONS =
+      BrasilApi::cnpj;
+  static final Supplier<List<BrasilApi.Bank>> BRASIL_API_BANKS = BrasilApi::banks;
+  static final Function<ClientOptions, List<BrasilApi.Bank>> BRASIL_API_BANKS_WITH_OPTIONS =
+      BrasilApi::banks;
+  static final Function<String, Optional<BrasilApi.DddInfo>> BRASIL_API_DDD = BrasilApi::ddd;
+  static final BiFunction<String, ClientOptions, Optional<BrasilApi.DddInfo>>
+      BRASIL_API_DDD_WITH_OPTIONS = BrasilApi::ddd;
+  static final Function<Long, List<BrasilApi.Holiday>> BRASIL_API_HOLIDAYS = BrasilApi::holidays;
+  static final BiFunction<Long, ClientOptions, List<BrasilApi.Holiday>>
+      BRASIL_API_HOLIDAYS_WITH_OPTIONS = BrasilApi::holidays;
+  static final Supplier<List<BrasilApi.FipeBrand>> BRASIL_API_FIPE = BrasilApi::fipe;
+  static final Function<ClientOptions, List<BrasilApi.FipeBrand>> BRASIL_API_FIPE_WITH_OPTIONS =
+      BrasilApi::fipe;
+  static final Function<String, BrasilApi.IsbnBook> BRASIL_API_ISBN = BrasilApi::isbn;
+  static final BiFunction<String, ClientOptions, BrasilApi.IsbnBook> BRASIL_API_ISBN_WITH_OPTIONS =
+      BrasilApi::isbn;
+  static final Function<String, Optional<BrasilApi.NcmCode>> BRASIL_API_NCM = BrasilApi::ncm;
+  static final BiFunction<String, ClientOptions, Optional<BrasilApi.NcmCode>>
+      BRASIL_API_NCM_WITH_OPTIONS = BrasilApi::ncm;
+  static final Supplier<List<BrasilApi.PixParticipant>> BRASIL_API_PIX_PARTICIPANTS =
+      BrasilApi::pixParticipants;
+  static final Function<ClientOptions, List<BrasilApi.PixParticipant>>
+      BRASIL_API_PIX_PARTICIPANTS_WITH_OPTIONS = BrasilApi::pixParticipants;
+  static final Function<String, BrasilApi.DomainAvailability> BRASIL_API_REGISTRO_BR_AVAILABILITY =
+      BrasilApi::registroBrAvailability;
+  static final BiFunction<String, ClientOptions, BrasilApi.DomainAvailability>
+      BRASIL_API_REGISTRO_BR_AVAILABILITY_WITH_OPTIONS = BrasilApi::registroBrAvailability;
+  static final Supplier<List<BrasilApi.Rate>> BRASIL_API_RATES = BrasilApi::rates;
+  static final Function<ClientOptions, List<BrasilApi.Rate>> BRASIL_API_RATES_WITH_OPTIONS =
+      BrasilApi::rates;
+  static final Function<Long, Optional<BrasilApi.CptecForecast>> BRASIL_API_CPTEC =
+      BrasilApi::cptec;
+  static final BiFunction<Long, ClientOptions, Optional<BrasilApi.CptecForecast>>
+      BRASIL_API_CPTEC_WITH_OPTIONS = BrasilApi::cptec;
+  static final Function<String, Optional<Cep.CepAddress>> CEP_GET_ADDRESS_INFO =
+      Cep::getAddressInfo;
+  static final BiFunction<String, GetAddressInfoOptions, Optional<Cep.CepAddress>>
+      CEP_GET_ADDRESS_INFO_WITH_OPTIONS = Cep::getAddressInfo;
+  static final Function3<String, String, String, List<Cep.CepAddress>> CEP_GET_INFO_BY_ADDRESS =
+      Cep::getInfoByAddress;
+  static final Function4<String, String, String, ClientOptions, List<Cep.CepAddress>>
+      CEP_GET_INFO_BY_ADDRESS_WITH_OPTIONS = Cep::getInfoByAddress;
   static final Supplier<List<Ibge.State>> IBGE_LIST_STATES = Ibge::listStates;
   static final Function<ClientOptions, List<Ibge.State>> IBGE_LIST_STATES_WITH_OPTIONS =
       Ibge::listStates;

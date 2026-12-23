@@ -7,6 +7,8 @@ declare(strict_types=1);
 namespace BrasilInterface\Apis\Generated;
 
 use BrasilInterface\Apis\BcbSgs;
+use BrasilInterface\Apis\BrasilApi;
+use BrasilInterface\Apis\Cep;
 use BrasilInterface\Apis\Ibge;
 
 final class Registry
@@ -19,6 +21,19 @@ final class Registry
     {
         return match ($fn) {
             'bcbSgs.getSeries' => BcbSgs::getSeries($args[0], self::argText('bcbSgs.getSeries', 'startDate', $args[1]), self::argText('bcbSgs.getSeries', 'endDate', $args[2]), baseUrl: self::optionalText('bcbSgs.getSeries', $options, 'baseUrl', null), timeout: self::seconds('bcbSgs.getSeries', $options, 'timeout', 10), userAgent: self::optionalText('bcbSgs.getSeries', $options, 'userAgent', null)),
+            'brasilApi.cnpj' => BrasilApi::cnpj(self::argText('brasilApi.cnpj', 'cnpj', $args[0]), baseUrl: self::optionalText('brasilApi.cnpj', $options, 'baseUrl', null), timeout: self::seconds('brasilApi.cnpj', $options, 'timeout', 10), userAgent: self::optionalText('brasilApi.cnpj', $options, 'userAgent', null)),
+            'brasilApi.banks' => BrasilApi::banks(baseUrl: self::optionalText('brasilApi.banks', $options, 'baseUrl', null), timeout: self::seconds('brasilApi.banks', $options, 'timeout', 10), userAgent: self::optionalText('brasilApi.banks', $options, 'userAgent', null)),
+            'brasilApi.ddd' => BrasilApi::ddd(self::argText('brasilApi.ddd', 'ddd', $args[0]), baseUrl: self::optionalText('brasilApi.ddd', $options, 'baseUrl', null), timeout: self::seconds('brasilApi.ddd', $options, 'timeout', 10), userAgent: self::optionalText('brasilApi.ddd', $options, 'userAgent', null)),
+            'brasilApi.holidays' => BrasilApi::holidays($args[0], baseUrl: self::optionalText('brasilApi.holidays', $options, 'baseUrl', null), timeout: self::seconds('brasilApi.holidays', $options, 'timeout', 10), userAgent: self::optionalText('brasilApi.holidays', $options, 'userAgent', null)),
+            'brasilApi.fipe' => BrasilApi::fipe(baseUrl: self::optionalText('brasilApi.fipe', $options, 'baseUrl', null), timeout: self::seconds('brasilApi.fipe', $options, 'timeout', 10), userAgent: self::optionalText('brasilApi.fipe', $options, 'userAgent', null)),
+            'brasilApi.isbn' => BrasilApi::isbn(self::argText('brasilApi.isbn', 'isbn', $args[0]), baseUrl: self::optionalText('brasilApi.isbn', $options, 'baseUrl', null), timeout: self::seconds('brasilApi.isbn', $options, 'timeout', 10), userAgent: self::optionalText('brasilApi.isbn', $options, 'userAgent', null)),
+            'brasilApi.ncm' => BrasilApi::ncm(self::argText('brasilApi.ncm', 'code', $args[0]), baseUrl: self::optionalText('brasilApi.ncm', $options, 'baseUrl', null), timeout: self::seconds('brasilApi.ncm', $options, 'timeout', 10), userAgent: self::optionalText('brasilApi.ncm', $options, 'userAgent', null)),
+            'brasilApi.pixParticipants' => BrasilApi::pixParticipants(baseUrl: self::optionalText('brasilApi.pixParticipants', $options, 'baseUrl', null), timeout: self::seconds('brasilApi.pixParticipants', $options, 'timeout', 10), userAgent: self::optionalText('brasilApi.pixParticipants', $options, 'userAgent', null)),
+            'brasilApi.registroBrAvailability' => BrasilApi::registroBrAvailability(self::argText('brasilApi.registroBrAvailability', 'domain', $args[0]), baseUrl: self::optionalText('brasilApi.registroBrAvailability', $options, 'baseUrl', null), timeout: self::seconds('brasilApi.registroBrAvailability', $options, 'timeout', 10), userAgent: self::optionalText('brasilApi.registroBrAvailability', $options, 'userAgent', null)),
+            'brasilApi.rates' => BrasilApi::rates(baseUrl: self::optionalText('brasilApi.rates', $options, 'baseUrl', null), timeout: self::seconds('brasilApi.rates', $options, 'timeout', 10), userAgent: self::optionalText('brasilApi.rates', $options, 'userAgent', null)),
+            'brasilApi.cptec' => BrasilApi::cptec($args[0], baseUrl: self::optionalText('brasilApi.cptec', $options, 'baseUrl', null), timeout: self::seconds('brasilApi.cptec', $options, 'timeout', 10), userAgent: self::optionalText('brasilApi.cptec', $options, 'userAgent', null)),
+            'cep.getAddressInfo' => Cep::getAddressInfo(self::argText('cep.getAddressInfo', 'cep', $args[0]), provider: \BrasilInterface\Apis\Provider::tryFrom(self::text('cep.getAddressInfo', $options, 'provider', 'viaCep')) ?? throw \BrasilInterface\Apis\BrasilInterfaceApiException::badArgument('cep.getAddressInfo', 'provider', 'C-OPT-2', 'provider is not a known value'), baseUrl: self::optionalText('cep.getAddressInfo', $options, 'baseUrl', null), timeout: self::seconds('cep.getAddressInfo', $options, 'timeout', 10), userAgent: self::optionalText('cep.getAddressInfo', $options, 'userAgent', null)),
+            'cep.getInfoByAddress' => Cep::getInfoByAddress(self::argText('cep.getInfoByAddress', 'uf', $args[0]), self::argText('cep.getInfoByAddress', 'city', $args[1]), self::argText('cep.getInfoByAddress', 'street', $args[2]), baseUrl: self::optionalText('cep.getInfoByAddress', $options, 'baseUrl', null), timeout: self::seconds('cep.getInfoByAddress', $options, 'timeout', 10), userAgent: self::optionalText('cep.getInfoByAddress', $options, 'userAgent', null)),
             'ibge.listStates' => Ibge::listStates(baseUrl: self::optionalText('ibge.listStates', $options, 'baseUrl', null), timeout: self::seconds('ibge.listStates', $options, 'timeout', 10), userAgent: self::optionalText('ibge.listStates', $options, 'userAgent', null)),
             'ibge.listRegions' => Ibge::listRegions(baseUrl: self::optionalText('ibge.listRegions', $options, 'baseUrl', null), timeout: self::seconds('ibge.listRegions', $options, 'timeout', 10), userAgent: self::optionalText('ibge.listRegions', $options, 'userAgent', null)),
             'ibge.listMunicipalities' => Ibge::listMunicipalities(self::argText('ibge.listMunicipalities', 'uf', $args[0]), baseUrl: self::optionalText('ibge.listMunicipalities', $options, 'baseUrl', null), timeout: self::seconds('ibge.listMunicipalities', $options, 'timeout', 10), userAgent: self::optionalText('ibge.listMunicipalities', $options, 'userAgent', null)),
@@ -31,6 +46,19 @@ final class Registry
     /** The option names each function declares. The JSON boundary refuses any other key (C-OPT-1). */
     public const OPTIONS = [
         'bcbSgs.getSeries' => ['baseUrl', 'timeout', 'userAgent'],
+        'brasilApi.banks' => ['baseUrl', 'timeout', 'userAgent'],
+        'brasilApi.cnpj' => ['baseUrl', 'timeout', 'userAgent'],
+        'brasilApi.cptec' => ['baseUrl', 'timeout', 'userAgent'],
+        'brasilApi.ddd' => ['baseUrl', 'timeout', 'userAgent'],
+        'brasilApi.fipe' => ['baseUrl', 'timeout', 'userAgent'],
+        'brasilApi.holidays' => ['baseUrl', 'timeout', 'userAgent'],
+        'brasilApi.isbn' => ['baseUrl', 'timeout', 'userAgent'],
+        'brasilApi.ncm' => ['baseUrl', 'timeout', 'userAgent'],
+        'brasilApi.pixParticipants' => ['baseUrl', 'timeout', 'userAgent'],
+        'brasilApi.rates' => ['baseUrl', 'timeout', 'userAgent'],
+        'brasilApi.registroBrAvailability' => ['baseUrl', 'timeout', 'userAgent'],
+        'cep.getAddressInfo' => ['baseUrl', 'provider', 'timeout', 'userAgent'],
+        'cep.getInfoByAddress' => ['baseUrl', 'timeout', 'userAgent'],
         'ibge.getCnae' => ['baseUrl', 'timeout', 'userAgent'],
         'ibge.getMunicipality' => ['baseUrl', 'timeout', 'userAgent'],
         'ibge.listMunicipalities' => ['baseUrl', 'timeout', 'userAgent'],
@@ -52,6 +80,18 @@ final class Registry
         }
 
         throw new \TypeError("{$fn}: {$name} must be a string");
+    }
+
+    /** @param array<mixed> $given */
+    private static function text(string $fn, array $given, string $name, string $default): string
+    {
+        $value = array_key_exists($name, $given) ? $given[$name] : $default;
+
+        if (is_string($value)) {
+            return $value;
+        }
+
+        throw \BrasilInterface\Apis\BrasilInterfaceApiException::badArgument($fn, $name, "C-OPT-2", "{$name} must be a string");
     }
 
     /** @param array<mixed> $given */
