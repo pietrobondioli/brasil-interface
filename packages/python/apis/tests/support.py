@@ -3,8 +3,12 @@
 
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from typing import Final
 
-from brasil_interface_apis.http import Client
+import pytest
+
+from brasil_interface_apis.errors import BrasilInterfaceApiError
+from brasil_interface_apis.http import Client, client_of
 
 Request = tuple[Client, str]  # the client of one request and its path, as _send gets them
 
@@ -28,3 +32,18 @@ class Recorder:
 
 
 Serve = Callable[[list[Answer]], tuple[str, Recorder]]  # the serve fixture: replies in, URL out
+
+
+MAX_SECONDS: Final = 3  # a slow reply, with 3 tries at 0.2 s each, must give up well before this
+
+
+def client(base: str, timeout: float = 5) -> Client:
+    """Return a client for the local server."""
+    return client_of("test.fn", base, None, timeout, None)
+
+
+def failure(call: Callable[[], object]) -> BrasilInterfaceApiError:
+    """Return the error a call raises. A call that does not fail fails the test."""
+    with pytest.raises(BrasilInterfaceApiError) as caught:
+        call()
+    return caught.value
