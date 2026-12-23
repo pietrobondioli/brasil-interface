@@ -33,8 +33,9 @@ final Map<String, Entry> dateEntries = {
     return [for (final r in result) _jsonHoliday(r)];
   },
   'date.isBusinessDay': (a, o) {
-    final arg0 = readText(a, 0, 'date.isBusinessDay', 'date');
     final uf = o.read<String?>('uf', null);
+    if (a.isNotEmpty && a[0] is! String) return false;
+    final arg0 = readText(a, 0, 'date.isBusinessDay', 'date');
     return date.isBusinessDay(arg0, uf: uf);
   },
   'date.addBusinessDays': (a, o) {
