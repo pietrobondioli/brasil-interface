@@ -7,6 +7,7 @@ import { entries as cep } from "./registry/cep.js";
 import { entries as cest } from "./registry/cest.js";
 import { entries as cfop } from "./registry/cfop.js";
 import { entries as cid10 } from "./registry/cid10.js";
+import { entries as classTrib } from "./registry/classTrib.js";
 import { entries as cnh } from "./registry/cnh.js";
 import { entries as cno } from "./registry/cno.js";
 import { entries as cnpj } from "./registry/cnpj.js";
@@ -15,6 +16,7 @@ import { entries as cpf } from "./registry/cpf.js";
 import { entries as creditCard } from "./registry/creditCard.js";
 import { entries as csosn } from "./registry/csosn.js";
 import { entries as cst } from "./registry/cst.js";
+import { entries as cstIbsCbs } from "./registry/cstIbsCbs.js";
 import { entries as currency } from "./registry/currency.js";
 import { entries as date } from "./registry/date.js";
 import { entries as email } from "./registry/email.js";
@@ -23,6 +25,7 @@ import { entries as ie } from "./registry/ie.js";
 import { entries as legalProcess } from "./registry/legalProcess.js";
 import { entries as licensePlate } from "./registry/licensePlate.js";
 import { entries as municipality } from "./registry/municipality.js";
+import { entries as ncm } from "./registry/ncm.js";
 import { entries as nfeKey } from "./registry/nfeKey.js";
 import { entries as nfseKey } from "./registry/nfseKey.js";
 import { entries as passport } from "./registry/passport.js";
@@ -50,6 +53,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...cest,
   ...cfop,
   ...cid10,
+  ...classTrib,
   ...cnh,
   ...cno,
   ...cnpj,
@@ -58,6 +62,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...creditCard,
   ...csosn,
   ...cst,
+  ...cstIbsCbs,
   ...currency,
   ...date,
   ...email,
@@ -66,6 +71,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...legalProcess,
   ...licensePlate,
   ...municipality,
+  ...ncm,
   ...nfeKey,
   ...nfseKey,
   ...passport,

@@ -1,0 +1,14 @@
+module BrasilInterface
+  module ClassTrib
+    class ClassTribInfo < Data
+      attr_reader code: String
+      attr_reader description: String
+      attr_reader cst: String
+
+      def self.new: (code: String, description: String, cst: String) -> instance
+    end
+
+    def self?.valid?: (value) -> bool
+    def self?.get: (value) -> ClassTribInfo?
+  end
+end

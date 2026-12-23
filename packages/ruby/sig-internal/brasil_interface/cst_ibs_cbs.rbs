@@ -1,0 +1,6 @@
+module BrasilInterface
+  module CstIbsCbs
+    SHAPE: Normalise::Shape
+    BY_CODE: Hash[String, CstIbsCbsInfo]
+  end
+end

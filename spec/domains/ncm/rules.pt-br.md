@@ -1,6 +1,6 @@
 # Itens NCM (`ncm`)
 
-> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `ncm.format` (official, read, ainda sem contrato), `ncm.isValid` (official, read, ainda sem contrato), `ncm.parse` (official, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `ncm.format` (official, read), `ncm.isValid` (official, read), `ncm.parse` (official, read)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -32,6 +32,8 @@ O que as fontes não resolvem: as extensões tarifárias `Ex`, que o arquivo nã
 - Separadores (C-NORM-3): o ponto, em qualquer posição, e o espaço ASCII (DEC-11, DEC-125).
 - Forma canônica (C-NORM-6): oito dígitos ASCII, por exemplo `01012100`.
 - Máscara de exibição (`format`): `NNNN.NN.NN`, como o arquivo do Siscomex a imprime.
+- Quando um valor falha a forma (R1) e a pertinência (R2), a regra informada é R1 (DEC-242).
+- A tabela guarda só os códigos dos itens, sem descrição. As demais linhas do arquivo ficam de fora (DEC-240).
 
 ## Regras
 

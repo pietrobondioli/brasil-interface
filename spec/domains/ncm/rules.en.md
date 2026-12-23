@@ -1,6 +1,6 @@
 # NCM items (`ncm`)
 
-> Catalog (generated, do not edit): family `tax-and-classification-tables` · `ncm.format` (official, read, no contract yet), `ncm.isValid` (official, read, no contract yet), `ncm.parse` (official, read, no contract yet)
+> Catalog (generated, do not edit): family `tax-and-classification-tables` · `ncm.format` (official, read), `ncm.isValid` (official, read), `ncm.parse` (official, read)
 
 > This PT-BR text is the normative one (C-DOC-1). It must carry the same rule ids as `rules.pt-br.md`. This English text is a translation.
 
@@ -32,6 +32,8 @@ What the sources do not settle: the `Ex` tariff extensions, which the file does 
 - Separators (C-NORM-3): the dot, at any position, and the ASCII space (DEC-11, DEC-125).
 - Canonical form (C-NORM-6): eight ASCII digits, for example `01012100`.
 - Display mask (`format`): `NNNN.NN.NN`, as the Siscomex file prints it.
+- When a value fails both the shape rule (R1) and the membership rule (R2), the rule reported is R1 (DEC-242).
+- The table keeps only the item codes, with no descriptions. The file's other rows are out (DEC-240).
 
 ## Rules
 

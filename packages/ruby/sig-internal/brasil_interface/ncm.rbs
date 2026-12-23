@@ -1,0 +1,7 @@
+module BrasilInterface
+  module Ncm
+    SHAPE: Normalise::Shape
+    MASK: String
+    ITEMS: Hash[String, bool]
+  end
+end

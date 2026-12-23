@@ -1,6 +1,6 @@
 # Códigos CST IBS/CBS (`cstIbsCbs`)
 
-> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `cstIbsCbs.get` (consensus, read, ainda sem contrato), `cstIbsCbs.isValid` (consensus, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `cstIbsCbs.get` (consensus, read), `cstIbsCbs.isValid` (consensus, read)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -35,6 +35,7 @@ Um registro é `{code, description}`: o código de três dígitos e a descriçã
 - Separadores (C-NORM-3): o espaço ASCII em qualquer posição (DEC-11). A fonte não imprime separador.
 - Forma canônica: três dígitos ASCII, por exemplo `000`.
 - Máscara de exibição: nenhuma. Não há `format`.
+- Quando um valor falha a forma (R1) e a pertinência (R2), a regra informada é R1 (DEC-242). A tabela é gerada e conferida por `spec/tools/classtrib_data.py` (DEC-241).
 
 ## Regras
 

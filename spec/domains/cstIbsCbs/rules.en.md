@@ -1,6 +1,6 @@
 # CST IBS/CBS codes (`cstIbsCbs`)
 
-> Catalog (generated, do not edit): family `tax-and-classification-tables` · `cstIbsCbs.get` (consensus, read, no contract yet), `cstIbsCbs.isValid` (consensus, read, no contract yet)
+> Catalog (generated, do not edit): family `tax-and-classification-tables` · `cstIbsCbs.get` (consensus, read), `cstIbsCbs.isValid` (consensus, read)
 
 > This PT-BR text is the normative one (C-DOC-1). It must carry the same rule ids as `rules.pt-br.md`. This English text is a translation.
 
@@ -35,6 +35,7 @@ A record is `{code, description}`: the three-digit code and its description as p
 - Separators (C-NORM-3): the ASCII space at any position (DEC-11). The page prints no separator.
 - Canonical form: three ASCII digits, for example `000`.
 - Display mask: none. There is no `format`.
+- When a value fails both the shape rule (R1) and the membership rule (R2), the rule reported is R1 (DEC-242). The table is built and checked by `spec/tools/classtrib_data.py` (DEC-241).
 
 ## Rules
 

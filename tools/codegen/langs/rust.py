@@ -161,13 +161,17 @@ def large_table(name: str, table: RowTable) -> str:
         text = json.dumps(value, ensure_ascii=False)
         return f"Some({text})" if none else text
 
-    body = [
-        line
-        for r in table.rows
-        for line in tuple_lines([cell(v, none=n) for v, n in zip(r, nullable, strict=True)], "    ", ",")
-    ]
-    one = f"pub type {row} = ({', '.join(types)});"
-    alias = [one] if len(one) <= ALIAS_WIDTH else [f"pub type {row} = (", *(f"    {t}," for t in types), ");"]
+    if len(types) == 1:  # a one-column row is a bare value, not a 1-tuple: "(x)" is a parenthesised type or value
+        body = [f"    {cell(r[0], none=nullable[0])}," for r in table.rows]
+        alias = [f"pub type {row} = {types[0]};"]
+    else:
+        body = [
+            line
+            for r in table.rows
+            for line in tuple_lines([cell(v, none=n) for v, n in zip(r, nullable, strict=True)], "    ", ",")
+        ]
+        one = f"pub type {row} = ({', '.join(types)});"
+        alias = [one] if len(one) <= ALIAS_WIDTH else [f"pub type {row} = (", *(f"    {t}," for t in types), ");"]
     return "\n".join(
         [
             f"// {HEADER}",
