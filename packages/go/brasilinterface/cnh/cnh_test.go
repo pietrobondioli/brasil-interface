@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cnh"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/cnh"
 )
 
 func TestIsValid(t *testing.T) {

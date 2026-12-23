@@ -4,10 +4,10 @@ package municipality
 import (
 	"slices"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/tables/areacodes"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/check"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/tables/areacodes"
 )
 
 // Info is one municipality: the 7-digit IBGE code, the name as IBGE writes it, and the UF.

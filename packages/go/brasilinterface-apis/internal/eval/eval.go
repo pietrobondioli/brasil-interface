@@ -13,8 +13,8 @@ import (
 	"math"
 	"slices"
 
-	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/client"
+	apis "github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/internal/client"
 )
 
 // entry calls one public function with JSON arguments and options and returns its Go result.

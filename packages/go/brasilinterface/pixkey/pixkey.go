@@ -8,9 +8,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/check"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
 // Info is the type of a valid key: phone, email, cpf, cnpj or random.

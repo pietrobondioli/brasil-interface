@@ -7,9 +7,9 @@ import (
 	"io"
 	"slices"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/check"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
 const mask = "ddddd-ddd"

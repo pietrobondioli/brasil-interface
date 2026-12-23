@@ -1,4 +1,4 @@
-# Unit go (github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface). From the repo root:
+# Unit go (github.com/brasil-interface/brasil-interface/packages/go/brasilinterface). From the repo root:
 #   nix develop .#go -c make ci UNIT=go
 .DEFAULT_GOAL := help
 SHELL := bash

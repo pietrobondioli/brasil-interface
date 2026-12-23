@@ -3,14 +3,14 @@ package eval_test
 import (
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/boleto"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cnpj"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cpf"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/currency"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/date"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/ie"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/pis"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/voterid"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/boleto"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/cnpj"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/cpf"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/currency"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/date"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/ie"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/pis"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/voterid"
 )
 
 // A nil option is an absent one (C-OPT-2), and a panic is never an answer (C-ERR-6).

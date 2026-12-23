@@ -6,10 +6,10 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/tables/areacodes"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/check"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/tables/areacodes"
 )
 
 // Info is a DDD and the UFs it covers: one UF, or two for DDDs 42, 47, 49 (PR and SC) and 61 (DF and GO).

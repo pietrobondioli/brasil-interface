@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
+	apis "github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis"
 )
 
 func TestIsIgnoresNilErrors(t *testing.T) {

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
 )
 
 // maxRunes is the input cap in code points, checked before any other work (C-NORM-8).

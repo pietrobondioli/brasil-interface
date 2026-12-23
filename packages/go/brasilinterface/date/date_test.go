@@ -3,7 +3,7 @@ package date_test
 import (
 	"testing"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/date"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/date"
 )
 
 func TestIsHolidayIsFalseForAShapeThatIsNotADate(t *testing.T) {

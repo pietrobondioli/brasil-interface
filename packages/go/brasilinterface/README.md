@@ -3,7 +3,7 @@
 Brazilian document validators for Go: CPF, CNPJ, PIS, CNH, voter ID, RENAVAM, state registration (SP), boleto, Pix code, currency in words, holidays and municipalities. It has no dependencies outside the standard library, and needs Go 1.24 or newer.
 
 ```go
-import "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cpf"
+import "github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/cpf"
 
 ok := cpf.IsValid("123.456.789-09")          // true
 s, err := cpf.Format("12345678909")          // "123.456.789-09"

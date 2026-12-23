@@ -6,7 +6,7 @@ package eval
 import (
 	"maps"
 
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/licenseplate"
+	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/licenseplate"
 )
 
 func init() {
