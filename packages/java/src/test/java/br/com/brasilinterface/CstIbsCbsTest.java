@@ -28,7 +28,9 @@ class CstIbsCbsTest {
   @Test
   void returnsRecordOfCodeAndNoneForUnknownOne() {
     assertEquals(
-        Optional.of(new CstIbsCbs.CstIbsCbsInfo("410", "Imunidade e não incidência")),
+        Optional.of(
+            new CstIbsCbs.CstIbsCbsInfo(
+                "410", "Imunidade e não incidência", "2025-05-01", Optional.empty())),
         CstIbsCbs.get("410"));
     assertEquals("Suspensão", CstIbsCbs.get("550").orElseThrow().description());
     assertEquals(Optional.empty(), CstIbsCbs.get("001"));

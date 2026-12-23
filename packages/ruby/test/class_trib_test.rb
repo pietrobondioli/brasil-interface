@@ -24,10 +24,15 @@ class ClassTribTest < Minitest::Test
     refute CLASS_TRIB.valid?("0" * 257)
   end
 
-  def test_get_returns_the_record_with_its_cst
-    assert_equal({code: "550029", description: "Zona de Processamento de Exportação", cst: "550"},
-      CLASS_TRIB.get("550029").to_h)
+  def test_get_returns_the_record_with_its_cst_and_validity
+    assert_equal({code: "550029", description: "Zona de Processamento de Exportação", cst: "550",
+      valid_from: "2026-01-01", valid_until: nil}, CLASS_TRIB.get("550029").to_h)
     assert_equal ["410999", "410"], CLASS_TRIB.get("41 0999").to_h.values_at(:code, :cst)
+  end
+
+  def test_get_keeps_an_ended_code_with_its_end_date
+    assert CLASS_TRIB.valid?("220001")
+    assert_equal ["2025-05-05", "2026-01-01"], CLASS_TRIB.get("220001").to_h.values_at(:valid_from, :valid_until)
   end
 
   def test_get_gives_nil_for_an_unknown_code_a_malformed_key_and_a_value_that_is_not_a_string

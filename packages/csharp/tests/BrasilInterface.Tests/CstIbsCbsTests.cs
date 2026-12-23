@@ -29,7 +29,7 @@ public class CstIbsCbsTests
     [Fact]
     public void GetReturnsTheRecordOfACode()
     {
-        Assert.Equal(new CstIbsCbsInfo("410", "Imunidade e não incidência"), CstIbsCbs.Get("410"));
+        Assert.Equal(new CstIbsCbsInfo("410", "Imunidade e não incidência", "2025-05-01", null), CstIbsCbs.Get("410"));
         Assert.Equal("Suspensão", CstIbsCbs.Get("550")?.Description);
     }
 

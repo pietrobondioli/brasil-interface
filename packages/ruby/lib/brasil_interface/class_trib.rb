@@ -5,13 +5,15 @@ require_relative "class_trib_class_trib"
 module BrasilInterface
   # classTrib: the cClassTrib code, six digits, with the 173 codes of the SVRS page (classTrib.R1 to R3).
   module ClassTrib
-    # The record of a cClassTrib code (classTrib.R3): the code, the description on the page and the CST.
-    ClassTribInfo = Data.define(:code, :description, :cst)
+    # The record of a cClassTrib code (classTrib.R3): the code, the description on the page, the CST and the validity
+    # dates. valid_until is nil while the code is in force (DEC-245).
+    ClassTribInfo = Data.define(:code, :description, :cst, :valid_from, :valid_until)
 
     # C-NORM-3: the ASCII space is the only separator. Any other character is invalid (R1).
     SHAPE = Normalise::Shape.new(rule: "classTrib.R1", separators: " ", pattern: /\A[0-9]{6}\z/, upper: false)
-    BY_CODE = Tables::CLASS_TRIB_CLASS_TRIB.to_h do |code, description, cst|
-      [code, ClassTribInfo.new(code: code, description: description, cst: cst)]
+    BY_CODE = Tables::CLASS_TRIB_CLASS_TRIB.to_h do |code, description, cst, valid_from, valid_until|
+      [code, ClassTribInfo.new(code: code, description: description, cst: cst, valid_from: valid_from,
+        valid_until: valid_until)]
     end.freeze
 
     module_function

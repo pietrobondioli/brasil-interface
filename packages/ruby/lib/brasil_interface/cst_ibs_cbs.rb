@@ -5,13 +5,15 @@ require_relative "cst_ibs_cbs_cst_ibs_cbs"
 module BrasilInterface
   # cstIbsCbs: the CST IBS/CBS code, three digits, with the 18 codes of the SVRS page (cstIbsCbs.R1 to R3).
   module CstIbsCbs
-    # The record of a CST IBS/CBS code (cstIbsCbs.R3): the code and the description on the page.
-    CstIbsCbsInfo = Data.define(:code, :description)
+    # The record of a CST IBS/CBS code (cstIbsCbs.R3): the code, the description on the page and the validity dates.
+    # valid_until is nil while the code is in force (DEC-245).
+    CstIbsCbsInfo = Data.define(:code, :description, :valid_from, :valid_until)
 
     # C-NORM-3: the ASCII space is the only separator. Any other character is invalid (R1).
     SHAPE = Normalise::Shape.new(rule: "cstIbsCbs.R1", separators: " ", pattern: /\A[0-9]{3}\z/, upper: false)
-    BY_CODE = Tables::CST_IBS_CBS_CST_IBS_CBS.to_h do |code, description|
-      [code, CstIbsCbsInfo.new(code: code, description: description)]
+    BY_CODE = Tables::CST_IBS_CBS_CST_IBS_CBS.to_h do |code, description, valid_from, valid_until|
+      [code, CstIbsCbsInfo.new(code: code, description: description, valid_from: valid_from,
+        valid_until: valid_until)]
     end.freeze
 
     module_function

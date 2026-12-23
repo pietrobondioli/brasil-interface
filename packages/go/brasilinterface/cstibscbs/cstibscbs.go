@@ -17,10 +17,13 @@ var shape = &norm.Shape{
 	Separators: " ", Alphabet: check.Decimal, Lengths: []int{3},
 }
 
-// Info is the record of a CST IBS/CBS code (cstIbsCbs.R3): the code and the description on the page.
+// Info is the record of a CST IBS/CBS code (cstIbsCbs.R3): the code, the description on the page and the validity
+// (DEC-245). ValidUntil is nil while the code is in force.
 type Info struct {
-	Code        string `json:"code"`
-	Description string `json:"description"`
+	Code        string  `json:"code"`
+	Description string  `json:"description"`
+	ValidFrom   string  `json:"validFrom"`
+	ValidUntil  *string `json:"validUntil"`
 }
 
 // IsValid reports whether v is one of the 18 codes of the table (cstIbsCbs.R2). A malformed value is false.
@@ -40,5 +43,7 @@ func Get(v string) (Info, bool) {
 		return Info{}, false
 	}
 	r := cstIbsCbs[i]
-	return Info{Code: r.code, Description: r.description}, true
+	return Info{
+		Code: r.code, Description: r.description, ValidFrom: r.validFrom, ValidUntil: norm.Optional(r.validUntil),
+	}, true
 }

@@ -11,6 +11,8 @@ const Map<String, List<String>> cstIbsCbsDeclared = {
 Map<String, Object?> _jsonCstIbsCbsInfo(cst_ibs_cbs.CstIbsCbsInfo r) => {
   'code': r.code,
   'description': r.description,
+  'validFrom': r.validFrom,
+  'validUntil': r.validUntil,
 };
 
 /// The entries of cstIbsCbs, by function id.

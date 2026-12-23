@@ -8,24 +8,50 @@
 //! ```
 
 use crate::Error;
+use crate::error::invalid_input;
 use crate::generated_ncm_ncm::NCM_NCM;
-use crate::norm::{self, mask};
+use crate::norm::{self, bounded, mask};
 
 const SEPARATORS: [char; 2] = ['.', ' '];
 const MASK: &str = "dddd.dd.dd";
+/// The printed places of the dots of NNNN.NN.NN, in characters (DEC-244).
+const PRINTED_DOTS: [usize; 2] = [4, 7];
+const CODE_LENGTH: usize = 8;
+
+/// Whether a dot of a complete code is outside its printed places (`ncm.R3`, DEC-244). A complete code has eight
+/// characters once the spaces and dots are removed; another length is judged by its length (`ncm.R1`).
+fn dot_out_of_place(value: &str) -> bool {
+    let Some(text) = bounded(value) else {
+        return false;
+    };
+    let chars: Vec<char> = text.chars().filter(|&c| c != ' ').collect();
+    let dots: Vec<usize> = chars
+        .iter()
+        .enumerate()
+        .filter(|&(_, &c)| c == '.')
+        .map(|(i, _)| i)
+        .collect();
+    let complete = chars.len() - dots.len() == CODE_LENGTH;
+    complete && !dots.is_empty() && dots != PRINTED_DOTS
+}
 
 /// Trim, drop the dots and spaces, then check that eight ASCII digits remain (`ncm.R1`).
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
     norm::canonical(function, value, &SEPARATORS, false, &[8], "ncm.R1")
 }
 
-/// Whether `value` is one of the 10,516 items of the table, after the shape check (`ncm.R2`).
+/// Whether `value` is one of the 10,516 items of the table, after the shape and dot checks (`ncm.R2`).
 ///
 /// Never fails: any bad value gives `false`.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    canonical("ncm.isValid", value)
-        .is_ok_and(|digits| NCM_NCM.iter().any(|row| *row == mask(MASK, &digits)))
+    if dot_out_of_place(value) {
+        return false;
+    }
+    canonical("ncm.isValid", value).is_ok_and(|digits| {
+        let item = mask(MASK, &digits);
+        NCM_NCM.contains(&item.as_str())
+    })
 }
 
 /// Masks the item as `NNNN.NN.NN` (`ncm.R3`). Checks the shape only, not the table.
@@ -34,7 +60,15 @@ pub fn is_valid(value: &str) -> bool {
 ///
 /// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value breaks `ncm.R1`.
 pub fn format(value: &str) -> Result<String, Error> {
-    Ok(mask(MASK, &canonical("ncm.format", value)?))
+    Ok(mask(MASK, &checked("ncm.format", value)?))
+}
+
+/// The eight digits, or `invalid_input` with `ncm.R3` for a dot out of place, else `ncm.R1`.
+fn checked(function: &'static str, value: &str) -> Result<String, Error> {
+    if dot_out_of_place(value) {
+        return Err(invalid_input(function, "ncm.R3"));
+    }
+    canonical(function, value)
 }
 
 /// The 8-digit canonical form (`ncm.R3`). Checks the shape only, not the table.
@@ -43,7 +77,7 @@ pub fn format(value: &str) -> Result<String, Error> {
 ///
 /// As [`format()`].
 pub fn parse(value: &str) -> Result<String, Error> {
-    canonical("ncm.parse", value)
+    checked("ncm.parse", value)
 }
 
 #[cfg(test)]
@@ -56,10 +90,15 @@ mod tests {
             "0101.21.00",
             "01012100",
             "0101 21 00",
-            "01.01.21.00",
+            "0101 .21.00",
             " 9706.90.00 ",
         ] {
             assert!(is_valid(v), "{v}");
+        }
+        for v in ["01.01.21.00", "0101.2100"] {
+            assert!(!is_valid(v), "{v}");
+            assert_eq!(format(v).unwrap_err().rule, "ncm.R3", "{v}");
+            assert_eq!(parse(v).unwrap_err().rule, "ncm.R3", "{v}");
         }
         for v in [
             "0101.2",

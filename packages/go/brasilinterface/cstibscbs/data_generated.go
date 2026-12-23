@@ -5,27 +5,27 @@ package cstibscbs
 
 // cstIbsCbsRow is one row of cstIbsCbs. An absent cell is empty.
 type cstIbsCbsRow struct {
-	code, description string
+	code, description, validFrom, validUntil string
 }
 
 // Data for cstIbsCbs.R2.
 var cstIbsCbs = []cstIbsCbsRow{
-	{"000", "Tributação integral"},
-	{"010", "Tributação com alíquotas uniformes"},
-	{"011", "Tributação com alíquotas uniformes reduzidas"},
-	{"200", "Alíquota reduzida"},
-	{"220", "Alíquota fixa"},
-	{"221", "Alíquota fixa proporcional"},
-	{"222", "Redução de Base de Cálculo"},
-	{"400", "Isenção"},
-	{"410", "Imunidade e não incidência"},
-	{"510", "Diferimento"},
-	{"515", "Diferimento com redução de alíquota"},
-	{"550", "Suspensão"},
-	{"620", "Tributação Monofásica"},
-	{"800", "Transferência de crédito"},
-	{"810", "Ajuste de IBS na ZFM"},
-	{"811", "Ajustes"},
-	{"820", "Tributação em documento específico"},
-	{"830", "Exclusão da Base de Cálculo"},
+	{"000", "Tributação integral", "2025-05-01", ""},
+	{"010", "Tributação com alíquotas uniformes", "2025-05-01", ""},
+	{"011", "Tributação com alíquotas uniformes reduzidas", "2025-05-01", ""},
+	{"200", "Alíquota reduzida", "2025-05-01", ""},
+	{"220", "Alíquota fixa", "2025-05-01", ""},
+	{"221", "Alíquota fixa proporcional", "2025-05-01", ""},
+	{"222", "Redução de Base de Cálculo", "2025-05-05", ""},
+	{"400", "Isenção", "2025-05-01", ""},
+	{"410", "Imunidade e não incidência", "2025-05-01", ""},
+	{"510", "Diferimento", "2025-05-01", ""},
+	{"515", "Diferimento com redução de alíquota", "2025-09-30", ""},
+	{"550", "Suspensão", "2025-05-01", ""},
+	{"620", "Tributação Monofásica", "2025-05-01", ""},
+	{"800", "Transferência de crédito", "2025-05-01", ""},
+	{"810", "Ajuste de IBS na ZFM", "2025-05-01", ""},
+	{"811", "Ajustes", "2025-09-30", ""},
+	{"820", "Tributação em documento específico", "2025-05-01", ""},
+	{"830", "Exclusão da Base de Cálculo", "2025-05-05", ""},
 }

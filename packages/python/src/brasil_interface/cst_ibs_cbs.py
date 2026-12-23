@@ -13,10 +13,12 @@ __all__ = ["CstIbsCbsInfo", "get", "is_valid"]
 
 @dataclass(frozen=True, slots=True)
 class CstIbsCbsInfo:
-    """The record of a CST IBS/CBS code (cstIbsCbs.R3): code and description."""
+    """The record of a CST IBS/CBS code (cstIbsCbs.R3): code, description and validity (DEC-245)."""
 
     code: str
     description: str
+    valid_from: str
+    valid_until: str | None
 
 
 # C-NORM-3: the ASCII space is the only separator. Any other character is invalid (R1).
@@ -35,4 +37,4 @@ def get(value: str) -> CstIbsCbsInfo | None:
     row = None if s is None else _BY_CODE.get(s)
     if row is None:
         return None
-    return CstIbsCbsInfo(row.code, row.description)
+    return CstIbsCbsInfo(row.code, row.description, row.valid_from, row.valid_until)

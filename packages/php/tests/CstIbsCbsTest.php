@@ -28,7 +28,7 @@ final class CstIbsCbsTest extends TestCase
 
     public function testGetReturnsTheRecordAndNullForAnUnknownCode(): void
     {
-        self::assertEquals(new CstIbsCbsInfo('410', 'Imunidade e não incidência'), CstIbsCbs::get('410'));
+        self::assertEquals(new CstIbsCbsInfo('410', 'Imunidade e não incidência', '2025-05-01', null), CstIbsCbs::get('410'));
         self::assertNull(CstIbsCbs::get('001'));
         self::assertNull(CstIbsCbs::get(''));
     }

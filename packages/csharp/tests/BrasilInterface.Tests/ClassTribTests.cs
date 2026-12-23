@@ -33,7 +33,7 @@ public class ClassTribTests
     public void GetReturnsTheRecordWithItsCst()
     {
         Assert.Equal(
-            new ClassTribInfo("550029", "Zona de Processamento de Exportação", "550"),
+            new ClassTribInfo("550029", "Zona de Processamento de Exportação", "550", "2026-01-01", null),
             ClassTrib.Get("550029"));
         Assert.Equal("410999", ClassTrib.Get("41 0999")?.Code);
         Assert.Equal("410", ClassTrib.Get("41 0999")?.Cst);
@@ -44,6 +44,14 @@ public class ClassTribTests
     [InlineData("000-001")]
     [InlineData("")]
     public void GetGivesNullForAKeyWithNoRow(string value) => Assert.Null(ClassTrib.Get(value));
+
+    [Fact]
+    public void GetKeepsAnEndedCodeWithItsEndDate()
+    {
+        Assert.True(ClassTrib.IsValid("220001"));
+        Assert.Equal("2025-05-05", ClassTrib.Get("220001")?.ValidFrom);
+        Assert.Equal("2026-01-01", ClassTrib.Get("220001")?.ValidUntil);
+    }
 
     [Fact]
     public void GetGivesNullForANullOrAnOverLongValue()

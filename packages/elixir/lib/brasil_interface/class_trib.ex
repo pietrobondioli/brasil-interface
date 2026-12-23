@@ -10,10 +10,16 @@ defmodule BrasilInterface.ClassTrib do
   alias BrasilInterface.Normalise
 
   defmodule Info do
-    @moduledoc "The record of a cClassTrib code: its description as printed, and its CST (classTrib.R3)."
-    defstruct [:code, :description, :cst]
+    @moduledoc "The record of a cClassTrib code: its description as printed, its CST and its validity (classTrib.R3, DEC-245)."
+    defstruct [:code, :description, :cst, :valid_from, :valid_until]
 
-    @type t :: %__MODULE__{code: String.t(), description: String.t(), cst: String.t()}
+    @type t :: %__MODULE__{
+            code: String.t(),
+            description: String.t(),
+            cst: String.t(),
+            valid_from: String.t(),
+            valid_until: String.t() | nil
+          }
   end
 
   @separators " "
@@ -32,7 +38,14 @@ defmodule BrasilInterface.ClassTrib do
     end
   end
 
-  defp info_of([code, description, cst], s) do
-    if code == s, do: %Info{code: code, description: description, cst: cst}
+  defp info_of([code, description, cst, valid_from, valid_until], s) do
+    if code == s,
+      do: %Info{
+        code: code,
+        description: description,
+        cst: cst,
+        valid_from: valid_from,
+        valid_until: valid_until
+      }
   end
 end

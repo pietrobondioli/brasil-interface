@@ -25,8 +25,18 @@ describe("classTrib", () => {
       code: "550029",
       description: "Zona de Processamento de Exportação",
       cst: "550",
+      validFrom: "2026-01-01",
+      validUntil: null,
     });
     expect(classTrib.get("41 0999")).toMatchObject({ code: "410999", cst: "410" });
+  });
+
+  it("keeps a row that ended on 2026-01-01 as valid, with its end date (C-SIG-11, DEC-245)", () => {
+    expect(classTrib.isValid("220001")).toBe(true);
+    expect(classTrib.get("220001")).toMatchObject({
+      validFrom: "2025-05-05",
+      validUntil: "2026-01-01",
+    });
   });
 
   it("gives null for an unknown code and for a value that is not a string", () => {

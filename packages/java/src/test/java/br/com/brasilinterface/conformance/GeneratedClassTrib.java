@@ -41,6 +41,8 @@ final class GeneratedClassTrib {
     json.put("code", i.code());
     json.put("description", i.description());
     json.put("cst", i.cst());
+    json.put("validFrom", i.validFrom());
+    json.put("validUntil", Adapter.orNull(i.validUntil()));
     return json;
   }
 }

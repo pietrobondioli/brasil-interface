@@ -11,9 +11,14 @@ defmodule BrasilInterface.CstIbsCbs do
 
   defmodule Info do
     @moduledoc "The record of a CST IBS/CBS code: its description as printed (cstIbsCbs.R3)."
-    defstruct [:code, :description]
+    defstruct [:code, :description, :valid_from, :valid_until]
 
-    @type t :: %__MODULE__{code: String.t(), description: String.t()}
+    @type t :: %__MODULE__{
+            code: String.t(),
+            description: String.t(),
+            valid_from: String.t(),
+            valid_until: String.t() | nil
+          }
   end
 
   @separators " "
@@ -32,7 +37,13 @@ defmodule BrasilInterface.CstIbsCbs do
     end
   end
 
-  defp info_of([code, description], s) do
-    if code == s, do: %Info{code: code, description: description}
+  defp info_of([code, description, valid_from, valid_until], s) do
+    if code == s,
+      do: %Info{
+        code: code,
+        description: description,
+        valid_from: valid_from,
+        valid_until: valid_until
+      }
   end
 end

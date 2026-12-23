@@ -20,6 +20,8 @@ void main() {
     final info = cst_ibs_cbs.get('410');
     expect(info?.code, '410');
     expect(info?.description, 'Imunidade e não incidência');
+    expect(info?.validFrom, '2025-05-01');
+    expect(info?.validUntil, isNull);
     expect(cst_ibs_cbs.get('001'), isNull);
     expect(cst_ibs_cbs.get(''), isNull);
   });

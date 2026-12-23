@@ -1,5 +1,7 @@
 package br.com.brasilinterface;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -7,6 +9,8 @@ import org.jspecify.annotations.Nullable;
 
 /** NCM, the Mercosur item code: 8 digits, shown as NNNN.NN.NN (ncm.R1 to R3). */
 public final class Ncm {
+  private static final int CODE_LENGTH = 8;
+  private static final List<Integer> PRINTED_DOTS = List.of(4, 7);
   // C-NORM-3: the dot and the space are removed, anywhere. A letter or a symbol is invalid (R1).
   private static final Normalise.Shape SHAPE =
       new Normalise.Shape(". ", false, Pattern.compile("[0-9]{8}"), "ncm.R1");
@@ -23,16 +27,48 @@ public final class Ncm {
    * Never throws for a bad value.
    */
   public static boolean isValid(@Nullable String value) {
-    return Normalise.canonical(value, SHAPE).filter(ITEMS::contains).isPresent();
+    return !dotOutOfPlace(value)
+        && Normalise.canonical(value, SHAPE).filter(ITEMS::contains).isPresent();
   }
 
   /** Formats as NNNN.NN.NN (ncm.R3). Checks the shape only, not the table. */
   public static String format(@Nullable String value) {
-    return Digits.mask(MASK, Normalise.require("ncm.format", value, SHAPE));
+    return Digits.mask(MASK, checked("ncm.format", value));
   }
 
   /** The 8-digit canonical form (ncm.R3). Does not check the table. */
   public static String parse(@Nullable String value) {
-    return Normalise.require("ncm.parse", value, SHAPE);
+    return checked("ncm.parse", value);
+  }
+
+  /** The canonical form, or invalid_input under ncm.R3 when a dot is out of place (DEC-244). */
+  private static String checked(String fn, @Nullable String value) {
+    if (dotOutOfPlace(value)) {
+      throw new BrasilInterfaceException(
+          ErrorKind.INVALID_INPUT, fn, "ncm.R3", fn + ": a dot is not in NNNN.NN.NN");
+    }
+    return Normalise.require(fn, value, SHAPE);
+  }
+
+  /**
+   * A dot counts only in the printed form NNNN.NN.NN, and only on a complete code: 8 characters
+   * once the spaces and dots are removed (DEC-244). Never throws.
+   */
+  private static boolean dotOutOfPlace(@Nullable String value) {
+    return Normalise.bounded(value)
+        .map(
+            text -> {
+              String chars = text.replace(" ", "");
+              List<Integer> dots = new ArrayList<>();
+              for (int i = 0; i < chars.length(); i++) {
+                if (chars.charAt(i) == '.') {
+                  dots.add(i);
+                }
+              }
+              return chars.length() - dots.size() == CODE_LENGTH
+                  && !dots.isEmpty()
+                  && !dots.equals(PRINTED_DOTS);
+            })
+        .orElse(false);
   }
 }

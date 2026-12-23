@@ -3,8 +3,10 @@ module BrasilInterface
     class CstIbsCbsInfo < Data
       attr_reader code: String
       attr_reader description: String
+      attr_reader valid_from: String
+      attr_reader valid_until: String?
 
-      def self.new: (code: String, description: String) -> instance
+      def self.new: (code: String, description: String, valid_from: String, valid_until: String?) -> instance
     end
 
     def self?.valid?: (value) -> bool

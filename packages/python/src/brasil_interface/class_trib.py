@@ -13,11 +13,13 @@ __all__ = ["ClassTribInfo", "get", "is_valid"]
 
 @dataclass(frozen=True, slots=True)
 class ClassTribInfo:
-    """The record of a cClassTrib code (classTrib.R3): code, description and CST."""
+    """A cClassTrib record (classTrib.R3): code, description, CST and validity (DEC-245)."""
 
     code: str
     description: str
     cst: str
+    valid_from: str
+    valid_until: str | None
 
 
 # C-NORM-3: the ASCII space is the only separator. Any other character is invalid (R1).
@@ -36,4 +38,4 @@ def get(value: str) -> ClassTribInfo | None:
     row = None if s is None else _BY_CODE.get(s)
     if row is None:
         return None
-    return ClassTribInfo(row.code, row.description, row.cst)
+    return ClassTribInfo(row.code, row.description, row.cst, row.valid_from, row.valid_until)

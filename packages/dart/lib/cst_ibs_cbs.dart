@@ -10,13 +10,25 @@ import 'package:brasil_interface/src/normalise.dart';
 /// What [get] returns for a code of the table.
 final class CstIbsCbsInfo {
   /// Creates the record of one code.
-  const new({required this.code, required this.description});
+  const new({
+    required this.code,
+    required this.description,
+    required this.validFrom,
+    required this.validUntil,
+  });
 
   /// The three-digit code.
   final String code;
 
   /// The description as printed on the SVRS page.
   final String description;
+
+  /// The first day the code is valid, as YYYY-MM-DD.
+  final String validFrom;
+
+  /// The last day the code is valid, as YYYY-MM-DD, or null while it is in
+  /// force (DEC-245).
+  final String? validUntil;
 }
 
 // C-NORM-3: the ASCII space is the only separator. A dot, a hyphen or any other
@@ -39,7 +51,12 @@ CstIbsCbsInfo? get(String value) {
   if (s == null) return null;
   for (final row in cstIbsCbsCstIbsCbs) {
     if (row.$1 == s) {
-      return CstIbsCbsInfo(code: row.$1, description: row.$2);
+      return CstIbsCbsInfo(
+        code: row.$1,
+        description: row.$2,
+        validFrom: row.$3,
+        validUntil: row.$4,
+      );
     }
   }
   return null;

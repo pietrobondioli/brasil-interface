@@ -17,6 +17,14 @@ class ClassTribTest {
   }
 
   @Test
+  void keepsAnEndedCodeValidWithItsEndDate() {
+    assertTrue(ClassTrib.isValid("220001"));
+    ClassTrib.ClassTribInfo info = ClassTrib.get("220001").orElseThrow();
+    assertEquals("2025-05-05", info.validFrom());
+    assertEquals(Optional.of("2026-01-01"), info.validUntil());
+  }
+
+  @Test
   void rejectsCodesOffThePageWrongLengthsHyphensDotsAndLetters() {
     assertFalse(ClassTrib.isValid("000007"));
     assertFalse(ClassTrib.isValid("999999"));
@@ -37,7 +45,12 @@ class ClassTribTest {
   void returnsTheRecordOfCodeWithItsCst() {
     assertEquals(
         Optional.of(
-            new ClassTrib.ClassTribInfo("550029", "Zona de Processamento de Exportação", "550")),
+            new ClassTrib.ClassTribInfo(
+                "550029",
+                "Zona de Processamento de Exportação",
+                "550",
+                "2026-01-01",
+                Optional.empty())),
         ClassTrib.get("550029"));
     ClassTrib.ClassTribInfo info = ClassTrib.get("41 0999").orElseThrow();
     assertEquals("410999", info.code());

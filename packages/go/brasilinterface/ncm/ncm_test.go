@@ -29,7 +29,7 @@ func wantError(t *testing.T, err error, fn, rule string) {
 
 func TestIsValid(t *testing.T) {
 	t.Parallel()
-	for _, v := range []string{item, "01012100", "0101 21 00", "01.01.21.00", " 9706.90.00 "} {
+	for _, v := range []string{item, "01012100", "0101 21 00", "0101 .21.00", " 9706.90.00 "} {
 		if !ncm.IsValid(v) {
 			t.Errorf("IsValid(%q) = false, want true", v)
 		}
@@ -79,5 +79,18 @@ func TestFormatAndParseRejectTheWrongShape(t *testing.T) {
 		wantError(t, err, "ncm.format", "ncm.R1")
 		_, err = ncm.Parse(v)
 		wantError(t, err, "ncm.parse", "ncm.R1")
+	}
+}
+
+func TestDotOutOfPlaceIsR3(t *testing.T) {
+	t.Parallel()
+	for _, v := range []string{"01.01.21.00", "0101.2100"} {
+		if ncm.IsValid(v) {
+			t.Errorf("IsValid(%q) = true, want false (R3)", v)
+		}
+		_, err := ncm.Format(v)
+		wantError(t, err, "ncm.format", "ncm.R3")
+		_, err = ncm.Parse(v)
+		wantError(t, err, "ncm.parse", "ncm.R3")
 	}
 }

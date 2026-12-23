@@ -42,7 +42,7 @@ pub const MCP_MEMBERS: &[McpMember] = &[
         tool: "lookup",
         line: "- cstIbsCbs.get(value): CST IBS/CBS record: code and description as printed. `none` if the value is not one of the 18 codes. Provenance: consensus, sources: SVRS cClassTrib / CST IBS-CBS tables (Informe Técnico 2025.002).",
         input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"cstIbsCbs\"},\"op\":{\"type\":\"string\",\"const\":\"get\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
-        output: "{\"type\":[\"object\",\"null\"],\"properties\":{\"code\":{\"type\":\"string\"},\"description\":{\"type\":\"string\"}},\"required\":[\"code\",\"description\"],\"additionalProperties\":false}",
+        output: "{\"type\":[\"object\",\"null\"],\"properties\":{\"code\":{\"type\":\"string\"},\"description\":{\"type\":\"string\"},\"validFrom\":{\"type\":\"string\"},\"validUntil\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"code\",\"description\",\"validFrom\",\"validUntil\"],\"additionalProperties\":false}",
         object: false,
     },
     McpMember {
@@ -74,5 +74,7 @@ fn cst_ibs_cbs_cst_ibs_cbs_info(item: &cst_ibs_cbs::CstIbsCbsInfo) -> Value {
     json!({
         "code": item.code,
         "description": item.description,
+        "validFrom": item.valid_from,
+        "validUntil": item.valid_until,
     })
 }

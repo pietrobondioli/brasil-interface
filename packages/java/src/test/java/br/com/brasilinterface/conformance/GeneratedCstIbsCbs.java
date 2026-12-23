@@ -40,6 +40,8 @@ final class GeneratedCstIbsCbs {
     Map<String, @Nullable Object> json = new LinkedHashMap<>();
     json.put("code", i.code());
     json.put("description", i.description());
+    json.put("validFrom", i.validFrom());
+    json.put("validUntil", Adapter.orNull(i.validUntil()));
     return json;
   }
 }

@@ -28,7 +28,9 @@
     "ClassTribInfo": {
       "code": "string",
       "description": "string",
-      "cst": "string"
+      "cst": "string",
+      "validFrom": "string",
+      "validUntil": "optional<string>"
     }
   },
   "data": {
@@ -649,7 +651,9 @@
         "returns": {
           "code": "000001",
           "description": "Situações tributadas integralmente pelo IBS e CBS.",
-          "cst": "000"
+          "cst": "000",
+          "validFrom": "2025-05-05",
+          "validUntil": null
         }
       },
       "rules": [
@@ -673,7 +677,9 @@
         "returns": {
           "code": "550029",
           "description": "Zona de Processamento de Exportação",
-          "cst": "550"
+          "cst": "550",
+          "validFrom": "2026-01-01",
+          "validUntil": null
         }
       },
       "rules": [
@@ -696,7 +702,9 @@
         "returns": {
           "code": "000006",
           "description": "Situações tributadas integralmente pelo IBS e CBS.realizadas por autônomo",
-          "cst": "000"
+          "cst": "000",
+          "validFrom": "2026-01-01",
+          "validUntil": null
         }
       },
       "rules": [
@@ -719,7 +727,9 @@
         "returns": {
           "code": "410999",
           "description": "Operações não onerosas sem previsão de tributação, não especificadas anteriormente",
-          "cst": "410"
+          "cst": "410",
+          "validFrom": "2025-05-05",
+          "validUntil": null
         }
       },
       "rules": [
@@ -741,7 +751,9 @@
         "returns": {
           "code": "410999",
           "description": "Operações não onerosas sem previsão de tributação, não especificadas anteriormente",
-          "cst": "410"
+          "cst": "410",
+          "validFrom": "2025-05-05",
+          "validUntil": null
         }
       },
       "rules": [
@@ -868,6 +880,51 @@
       "source": {
         "kind": "convention",
         "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "classTrib.get.0013",
+      "fn": "classTrib.get",
+      "args": [
+        "220001"
+      ],
+      "expect": {
+        "returns": {
+          "code": "220001",
+          "description": "Incorporação imobiliária submetida ao regime especial de tributação",
+          "cst": "220",
+          "validFrom": "2025-05-05",
+          "validUntil": "2026-01-01"
+        }
+      },
+      "rules": [
+        "classTrib.R1",
+        "classTrib.R2",
+        "classTrib.R3"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "svrs-cclasstrib",
+        "locator": "cClassTrib list, 220001 (DthFimVig 2026-01-01)"
+      }
+    },
+    {
+      "id": "classTrib.isValid.0030",
+      "fn": "classTrib.isValid",
+      "args": [
+        "220001"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "classTrib.R1",
+        "classTrib.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "svrs-cclasstrib",
+        "locator": "cClassTrib list, 220001 (ended 2026-01-01, still valid by C-SIG-11)"
       }
     }
   ]

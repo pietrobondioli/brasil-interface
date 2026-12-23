@@ -21,6 +21,8 @@ describe("cstIbsCbs", () => {
     expect(cstIbsCbs.get("410")).toEqual({
       code: "410",
       description: "Imunidade e não incidência",
+      validFrom: "2025-05-01",
+      validUntil: null,
     });
     expect(cstIbsCbs.get("550")).toMatchObject({ description: "Suspensão" });
     expect(cstIbsCbs.get("001")).toBeNull();

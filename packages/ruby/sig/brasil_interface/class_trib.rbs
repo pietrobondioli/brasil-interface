@@ -4,8 +4,10 @@ module BrasilInterface
       attr_reader code: String
       attr_reader description: String
       attr_reader cst: String
+      attr_reader valid_from: String
+      attr_reader valid_until: String?
 
-      def self.new: (code: String, description: String, cst: String) -> instance
+      def self.new: (code: String, description: String, cst: String, valid_from: String, valid_until: String?) -> instance
     end
 
     def self?.valid?: (value) -> bool

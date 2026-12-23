@@ -65,10 +65,11 @@
     "01.01.21.00"
    ],
    "expect": {
-    "returns": "0101.21.00"
+    "error": {
+     "kind": "invalid_input"
+    }
    },
    "rules": [
-    "ncm.R1",
     "ncm.R3"
    ],
    "source": {
@@ -142,7 +143,8 @@
     }
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "derived",
@@ -161,7 +163,8 @@
     }
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "derived",
@@ -180,7 +183,8 @@
     }
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "derived",
@@ -199,7 +203,8 @@
     }
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "derived",
@@ -218,7 +223,8 @@
     }
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "derived",
@@ -237,7 +243,8 @@
     }
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "derived",
@@ -256,7 +263,8 @@
     }
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "derived",
@@ -275,7 +283,8 @@
     }
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "convention",
@@ -394,7 +403,8 @@
     }
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "convention",
@@ -413,11 +423,31 @@
     }
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "convention",
     "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "ncm.format.0023",
+   "fn": "ncm.format",
+   "args": [
+    "0101.2100"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "ncm.R3"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "ncm.R3"
    }
   },
   {
@@ -431,7 +461,8 @@
    },
    "rules": [
     "ncm.R1",
-    "ncm.R2"
+    "ncm.R2",
+    "ncm.R3"
    ],
    "source": {
     "kind": "official",
@@ -482,11 +513,10 @@
     "01.01.21.00"
    ],
    "expect": {
-    "returns": true
+    "returns": false
    },
    "rules": [
-    "ncm.R1",
-    "ncm.R2"
+    "ncm.R3"
    ],
    "source": {
     "kind": "convention",
@@ -504,7 +534,8 @@
    },
    "rules": [
     "ncm.R1",
-    "ncm.R2"
+    "ncm.R2",
+    "ncm.R3"
    ],
    "source": {
     "kind": "convention",
@@ -522,7 +553,8 @@
    },
    "rules": [
     "ncm.R1",
-    "ncm.R2"
+    "ncm.R2",
+    "ncm.R3"
    ],
    "source": {
     "kind": "convention",
@@ -539,7 +571,8 @@
     "returns": true
    },
    "rules": [
-    "ncm.R2"
+    "ncm.R2",
+    "ncm.R3"
    ],
    "source": {
     "kind": "official",
@@ -557,7 +590,8 @@
     "returns": true
    },
    "rules": [
-    "ncm.R2"
+    "ncm.R2",
+    "ncm.R3"
    ],
    "source": {
     "kind": "official",
@@ -575,7 +609,8 @@
     "returns": false
    },
    "rules": [
-    "ncm.R2"
+    "ncm.R2",
+    "ncm.R3"
    ],
    "source": {
     "kind": "derived",
@@ -592,7 +627,8 @@
     "returns": false
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "derived",
@@ -609,7 +645,8 @@
     "returns": false
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "derived",
@@ -626,7 +663,8 @@
     "returns": false
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "derived",
@@ -643,7 +681,8 @@
     "returns": false
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "derived",
@@ -660,7 +699,8 @@
     "returns": false
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "derived",
@@ -677,7 +717,8 @@
     "returns": false
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "derived",
@@ -694,7 +735,8 @@
     "returns": false
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "derived",
@@ -728,7 +770,8 @@
     "returns": false
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "derived",
@@ -745,7 +788,8 @@
     "returns": false
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "convention",
@@ -762,7 +806,8 @@
     "returns": false
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "convention",
@@ -850,7 +895,8 @@
    },
    "rules": [
     "ncm.R1",
-    "ncm.R2"
+    "ncm.R2",
+    "ncm.R3"
    ],
    "source": {
     "kind": "convention",
@@ -866,10 +912,46 @@
    "expect": {
     "returns": false
    },
-   "rules": [],
+   "rules": [
+    "ncm.R3"
+   ],
    "source": {
     "kind": "convention",
     "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "ncm.isValid.0027",
+   "fn": "ncm.isValid",
+   "args": [
+    "0101.2100"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "ncm.R3"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "ncm.R3"
+   }
+  },
+  {
+   "id": "ncm.isValid.0028",
+   "fn": "ncm.isValid",
+   "args": [
+    "0101 21.00"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "ncm.R1"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "ncm.R1"
    }
   },
   {
@@ -934,10 +1016,11 @@
     "01.01.21.00"
    ],
    "expect": {
-    "returns": "01012100"
+    "error": {
+     "kind": "invalid_input"
+    }
    },
    "rules": [
-    "ncm.R1",
     "ncm.R3"
    ],
    "source": {
@@ -975,7 +1058,8 @@
     }
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "derived",
@@ -994,7 +1078,8 @@
     }
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "derived",
@@ -1091,11 +1176,30 @@
     }
    },
    "rules": [
-    "ncm.R1"
+    "ncm.R1",
+    "ncm.R3"
    ],
    "source": {
     "kind": "convention",
     "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "ncm.parse.0013",
+   "fn": "ncm.parse",
+   "args": [
+    "0101 .21.00"
+   ],
+   "expect": {
+    "returns": "01012100"
+   },
+   "rules": [
+    "ncm.R1",
+    "ncm.R3"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "ncm.R3"
    }
   }
  ]

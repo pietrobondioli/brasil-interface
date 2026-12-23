@@ -7,7 +7,7 @@ describe("ncm", () => {
     expect(ncm.isValid("0101.21.00")).toBe(true);
     expect(ncm.isValid("01012100")).toBe(true);
     expect(ncm.isValid("0101 21 00")).toBe(true);
-    expect(ncm.isValid("01.01.21.00")).toBe(true);
+    expect(ncm.isValid("0101 .21.00")).toBe(true);
     expect(ncm.isValid(" 9706.90.00 ")).toBe(true);
   });
 
@@ -20,6 +20,19 @@ describe("ncm", () => {
     expect(ncm.isValid("0101.21.0A")).toBe(false);
     expect(ncm.isValid("")).toBe(false);
     expect(ncm.isValid(null as unknown as string)).toBe(false);
+  });
+
+  it("refuses a dot outside the printed places, as R3 (DEC-244)", () => {
+    expect(ncm.isValid("01.01.21.00")).toBe(false);
+    expect(ncm.isValid("0101.2100")).toBe(false);
+    expect(thrown(() => ncm.format("01.01.21.00"))).toMatchObject({
+      kind: "invalid_input",
+      rule: "ncm.R3",
+    });
+    expect(thrown(() => ncm.parse("0101.2100"))).toMatchObject({
+      kind: "invalid_input",
+      rule: "ncm.R3",
+    });
   });
 
   it("formats an item as NNNN.NN.NN and parses it to eight digits", () => {

@@ -32,10 +32,19 @@ final class ClassTribTest extends TestCase
     public function testGetReturnsTheRecordWithItsCst(): void
     {
         self::assertEquals(
-            new ClassTribInfo('550029', 'Zona de Processamento de Exportação', '550'),
+            new ClassTribInfo('550029', 'Zona de Processamento de Exportação', '550', '2026-01-01', null),
             ClassTrib::get('550029'),
         );
-        self::assertEquals(new ClassTribInfo('410999', 'Operações não onerosas sem previsão de tributação, não especificadas anteriormente', '410'), ClassTrib::get('41 0999'));
+        self::assertSame('410', ClassTrib::get('41 0999')?->cst);
+    }
+
+    public function testGetKeepsAnEndedCodeWithItsEndDate(): void
+    {
+        self::assertTrue(ClassTrib::isValid('220001'));
+        $info = ClassTrib::get('220001');
+        self::assertNotNull($info);
+        self::assertSame('2025-05-05', $info->validFrom);
+        self::assertSame('2026-01-01', $info->validUntil);
     }
 
     public function testGetGivesNullForAnUnknownCodeAndAMalformedKey(): void

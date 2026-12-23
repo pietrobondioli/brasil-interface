@@ -12,8 +12,18 @@ class NcmTest < Minitest::Test
   end
 
   def test_accepts_an_item_with_other_separators_and_spaces
-    assert NCM.valid?("01.01.21.00")
+    assert NCM.valid?("0101 .21.00")
     assert NCM.valid?(" 9706.90.00 ")
+  end
+
+  def test_rejects_a_dot_outside_the_printed_places_on_a_complete_code
+    refute NCM.valid?("0101.2100")
+    refute NCM.valid?("101.21000")
+  end
+
+  def test_format_and_parse_raise_invalid_input_with_rule_r3_for_a_dot_out_of_place
+    assert_error(:invalid_input, "ncm.format", "ncm.R3") { NCM.format("0101.2100") }
+    assert_error(:invalid_input, "ncm.parse", "ncm.R3") { NCM.parse("101.21000") }
   end
 
   def test_rejects_a_heading_a_subheading_a_subdivision_an_unknown_item_and_a_letter

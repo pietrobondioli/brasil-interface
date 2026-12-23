@@ -33,6 +33,8 @@ def test_get_returns_the_record_of_a_code() -> None:
     assert cst_ibs_cbs.get("410") == CstIbsCbsInfo(
         code="410",
         description="Imunidade e não incidência",
+        valid_from="2025-05-01",
+        valid_until=None,
     )
     info = cst_ibs_cbs.get("550")
     assert info is not None

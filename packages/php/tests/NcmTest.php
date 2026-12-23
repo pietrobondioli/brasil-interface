@@ -16,7 +16,7 @@ final class NcmTest extends TestCase
         self::assertTrue(Ncm::isValid('0101.21.00'));
         self::assertTrue(Ncm::isValid('01012100'));
         self::assertTrue(Ncm::isValid('0101 21 00'));
-        self::assertTrue(Ncm::isValid('01.01.21.00'));
+        self::assertTrue(Ncm::isValid('0101 .21.00'));
         self::assertTrue(Ncm::isValid(' 9706.90.00 '));
     }
 
@@ -37,6 +37,19 @@ final class NcmTest extends TestCase
         self::assertSame('0101.21.01', Ncm::format('0101.21.01'));
         self::assertSame('01012100', Ncm::parse('0101.21.00'));
         self::assertSame('01012100', Ncm::parse(' 0101 21 00 '));
+    }
+
+    public function testADotOutsideThePrintedPlacesIsR3(): void
+    {
+        self::assertFalse(Ncm::isValid('0101.2100'));
+        self::assertFalse(Ncm::isValid('101.21000'));
+        try {
+            Ncm::parse('101.21000');
+            self::fail('parse must raise');
+        } catch (BrasilInterfaceException $e) {
+            self::assertSame('ncm.parse', $e->function);
+            self::assertSame('ncm.R3', $e->rule);
+        }
     }
 
     public function testFormatRaisesInvalidInputWithNcmR1ForAWrongShape(): void

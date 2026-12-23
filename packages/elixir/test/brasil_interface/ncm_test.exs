@@ -8,8 +8,19 @@ defmodule BrasilInterface.NcmTest do
     assert Ncm.valid?("0101.21.00")
     assert Ncm.valid?("01012100")
     assert Ncm.valid?("0101 21 00")
-    assert Ncm.valid?("01.01.21.00")
+    assert Ncm.valid?("0101 .21.00")
     assert Ncm.valid?(" 9706.90.00 ")
+  end
+
+  test "valid? and format and parse refuse a dot outside the printed places on a complete code, as ncm.R3" do
+    refute Ncm.valid?("01.01.21.00")
+    refute Ncm.valid?("0101.2100")
+
+    assert {:error, %Error{kind: :invalid_input, function: "ncm.format", rule: "ncm.R3"}} =
+             Ncm.format("0101.2100")
+
+    assert {:error, %Error{kind: :invalid_input, function: "ncm.parse", rule: "ncm.R3"}} =
+             Ncm.parse("01.01.21.00")
   end
 
   test "valid? rejects a heading, a subheading, a subdivision, an unknown item, a letter and a non-text value" do

@@ -31,9 +31,9 @@ final class ClassTrib
         if ($s === null) {
             return null;
         }
-        foreach (ClassTribData::CLASS_TRIB as [$code, $description, $cst]) {
+        foreach (ClassTribData::CLASS_TRIB as [$code, $description, $cst, $validFrom, $validUntil]) {
             if ($code === $s) {
-                return new ClassTribInfo($code, $description, $cst);
+                return new ClassTribInfo($code, $description, $cst, $validFrom, $validUntil);
             }
         }
 

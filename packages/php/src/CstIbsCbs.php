@@ -31,9 +31,9 @@ final class CstIbsCbs
         if ($s === null) {
             return null;
         }
-        foreach (CstIbsCbsData::CST_IBS_CBS as [$code, $description]) {
+        foreach (CstIbsCbsData::CST_IBS_CBS as [$code, $description, $validFrom, $validUntil]) {
             if ($code === $s) {
-                return new CstIbsCbsInfo($code, $description);
+                return new CstIbsCbsInfo($code, $description, $validFrom, $validUntil);
             }
         }
 

@@ -13,7 +13,7 @@ class NcmTest {
     assertTrue(Ncm.isValid("0101.21.00"));
     assertTrue(Ncm.isValid("01012100"));
     assertTrue(Ncm.isValid("0101 21 00"));
-    assertTrue(Ncm.isValid("01.012.100"));
+    assertTrue(Ncm.isValid("0101 .21.00"));
     assertTrue(Ncm.isValid(" 9706.90.00 "));
   }
 
@@ -30,6 +30,14 @@ class NcmTest {
   }
 
   @Test
+  void refusesDotsOutsidePrintedPlaces() {
+    assertFalse(Ncm.isValid("101.21000"));
+    assertFalse(Ncm.isValid("0101.2100"));
+    assertShapeError(() -> Ncm.format("0101.2100"), "ncm.format", "ncm.R3");
+    assertShapeError(() -> Ncm.parse("101.21000"), "ncm.parse", "ncm.R3");
+  }
+
+  @Test
   void formatsAnItemAsNnnnNnNnAndParsesItToEightDigits() {
     assertEquals("0101.21.00", Ncm.format("01012100"));
     assertEquals("0101.21.01", Ncm.format("0101.21.01"));
@@ -39,15 +47,15 @@ class NcmTest {
 
   @Test
   void raisesInvalidInputForWrongShape() {
-    assertShapeError(() -> Ncm.format("0101.21"), "ncm.format");
-    assertShapeError(() -> Ncm.parse("0101-21.00"), "ncm.parse");
-    assertShapeError(() -> Ncm.parse(null), "ncm.parse");
+    assertShapeError(() -> Ncm.format("0101.21"), "ncm.format", "ncm.R1");
+    assertShapeError(() -> Ncm.parse("0101-21.00"), "ncm.parse", "ncm.R1");
+    assertShapeError(() -> Ncm.parse(null), "ncm.parse", "ncm.R1");
   }
 
-  private static void assertShapeError(Runnable action, String function) {
+  private static void assertShapeError(Runnable action, String function, String rule) {
     BrasilInterfaceException error = assertThrows(BrasilInterfaceException.class, action::run);
     assertEquals(ErrorKind.INVALID_INPUT, error.getKind());
     assertEquals(function, error.getFunction());
-    assertEquals("ncm.R1", error.getRule());
+    assertEquals(rule, error.getRule());
   }
 }

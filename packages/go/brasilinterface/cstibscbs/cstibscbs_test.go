@@ -23,7 +23,7 @@ func TestIsValid(t *testing.T) {
 
 func TestGetFound(t *testing.T) {
 	t.Parallel()
-	want := cstibscbs.Info{Code: "410", Description: "Imunidade e não incidência"}
+	want := cstibscbs.Info{Code: "410", Description: "Imunidade e não incidência", ValidFrom: "2025-05-01"}
 	got, ok := cstibscbs.Get("410")
 	if !ok || got != want {
 		t.Fatalf("Get(410) = %+v, %v, want %+v, true", got, ok, want)

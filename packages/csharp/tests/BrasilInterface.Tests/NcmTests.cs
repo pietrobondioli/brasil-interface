@@ -11,7 +11,7 @@ public class NcmTests
     [InlineData("0101.21.00")]
     [InlineData("01012100")]
     [InlineData("0101 21 00")]
-    [InlineData("01.01.21.00")]
+    [InlineData("0101 .21.00")]
     [InlineData(" 9706.90.00 ")]
     public void IsValidAcceptsAnItemWithDotsOrSpacesAnywhere(string value) => Assert.True(Ncm.IsValid(value));
 
@@ -44,6 +44,23 @@ public class NcmTests
     {
         Assert.Equal("01012100", Ncm.Parse("0101.21.00"));
         Assert.Equal("01012100", Ncm.Parse(" 0101 21 00 "));
+    }
+
+    [Theory]
+    [InlineData("0101.2100")]
+    [InlineData("101.21000")]
+    public void ADotOutsideThePrintedPlacesIsR3(string value)
+    {
+        Assert.False(Ncm.IsValid(value));
+
+        BrasilInterfaceException format = Thrown(() => Ncm.Format(value));
+        Assert.Equal(ErrorKind.InvalidInput, format.Kind);
+        Assert.Equal("ncm.format", format.Function);
+        Assert.Equal("ncm.R3", format.Rule);
+
+        BrasilInterfaceException parse = Thrown(() => Ncm.Parse(value));
+        Assert.Equal("ncm.parse", parse.Function);
+        Assert.Equal("ncm.R3", parse.Rule);
     }
 
     [Fact]

@@ -10,26 +10,33 @@ class CstIbsCbsCstIbsCbsRow(NamedTuple):
 
     code: str
     description: str
+    valid_from: str
+    valid_until: str | None
 
 
 # cstIbsCbs.R2
 CST_IBS_CBS_CST_IBS_CBS: Final[tuple[CstIbsCbsCstIbsCbsRow, ...]] = (
-    CstIbsCbsCstIbsCbsRow("000", "Tributação integral"),
-    CstIbsCbsCstIbsCbsRow("010", "Tributação com alíquotas uniformes"),
-    CstIbsCbsCstIbsCbsRow("011", "Tributação com alíquotas uniformes reduzidas"),
-    CstIbsCbsCstIbsCbsRow("200", "Alíquota reduzida"),
-    CstIbsCbsCstIbsCbsRow("220", "Alíquota fixa"),
-    CstIbsCbsCstIbsCbsRow("221", "Alíquota fixa proporcional"),
-    CstIbsCbsCstIbsCbsRow("222", "Redução de Base de Cálculo"),
-    CstIbsCbsCstIbsCbsRow("400", "Isenção"),
-    CstIbsCbsCstIbsCbsRow("410", "Imunidade e não incidência"),
-    CstIbsCbsCstIbsCbsRow("510", "Diferimento"),
-    CstIbsCbsCstIbsCbsRow("515", "Diferimento com redução de alíquota"),
-    CstIbsCbsCstIbsCbsRow("550", "Suspensão"),
-    CstIbsCbsCstIbsCbsRow("620", "Tributação Monofásica"),
-    CstIbsCbsCstIbsCbsRow("800", "Transferência de crédito"),
-    CstIbsCbsCstIbsCbsRow("810", "Ajuste de IBS na ZFM"),
-    CstIbsCbsCstIbsCbsRow("811", "Ajustes"),
-    CstIbsCbsCstIbsCbsRow("820", "Tributação em documento específico"),
-    CstIbsCbsCstIbsCbsRow("830", "Exclusão da Base de Cálculo"),
+    CstIbsCbsCstIbsCbsRow("000", "Tributação integral", "2025-05-01", None),
+    CstIbsCbsCstIbsCbsRow("010", "Tributação com alíquotas uniformes", "2025-05-01", None),
+    CstIbsCbsCstIbsCbsRow(
+        "011",
+        "Tributação com alíquotas uniformes reduzidas",
+        "2025-05-01",
+        None,
+    ),
+    CstIbsCbsCstIbsCbsRow("200", "Alíquota reduzida", "2025-05-01", None),
+    CstIbsCbsCstIbsCbsRow("220", "Alíquota fixa", "2025-05-01", None),
+    CstIbsCbsCstIbsCbsRow("221", "Alíquota fixa proporcional", "2025-05-01", None),
+    CstIbsCbsCstIbsCbsRow("222", "Redução de Base de Cálculo", "2025-05-05", None),
+    CstIbsCbsCstIbsCbsRow("400", "Isenção", "2025-05-01", None),
+    CstIbsCbsCstIbsCbsRow("410", "Imunidade e não incidência", "2025-05-01", None),
+    CstIbsCbsCstIbsCbsRow("510", "Diferimento", "2025-05-01", None),
+    CstIbsCbsCstIbsCbsRow("515", "Diferimento com redução de alíquota", "2025-09-30", None),
+    CstIbsCbsCstIbsCbsRow("550", "Suspensão", "2025-05-01", None),
+    CstIbsCbsCstIbsCbsRow("620", "Tributação Monofásica", "2025-05-01", None),
+    CstIbsCbsCstIbsCbsRow("800", "Transferência de crédito", "2025-05-01", None),
+    CstIbsCbsCstIbsCbsRow("810", "Ajuste de IBS na ZFM", "2025-05-01", None),
+    CstIbsCbsCstIbsCbsRow("811", "Ajustes", "2025-09-30", None),
+    CstIbsCbsCstIbsCbsRow("820", "Tributação em documento específico", "2025-05-01", None),
+    CstIbsCbsCstIbsCbsRow("830", "Exclusão da Base de Cálculo", "2025-05-05", None),
 )

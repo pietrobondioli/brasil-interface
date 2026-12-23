@@ -22,10 +22,37 @@ final Shape _shape = Shape(
   pattern: RegExp(r'^[0-9]{8}$'),
 );
 
+const int _codeLength = 8;
+
 final Set<String> _items = {...ncmNcm};
+
+/// A dot counts only in the printed form NNNN.NN.NN, and only on a complete
+/// code: 8 characters once the spaces and dots are removed (DEC-244). Never
+/// throws.
+bool _dotOutOfPlace(String value) {
+  final text = bounded(value);
+  if (text == null) return false;
+  final runes = text.replaceAll(' ', '').runes.toList();
+  final dots = [
+    for (var i = 0; i < runes.length; i++)
+      if (runes[i] == 0x2E) i,
+  ];
+  final printed = dots.length == 2 && dots[0] == 4 && dots[1] == 7;
+  return runes.length - dots.length == _codeLength &&
+      dots.isNotEmpty &&
+      !printed;
+}
 
 /// The canonical form of [value] (R1, R3), or `invalid_input` raised by [fn].
 String _canonicalOrThrow(String fn, String value) {
+  if (_dotOutOfPlace(value)) {
+    throw BrasilInterfaceException(
+      ErrorKind.invalidInput,
+      fn,
+      '$fn: a dot is not in NNNN.NN.NN',
+      rule: 'ncm.R3',
+    );
+  }
   final s = canonical(value, _shape);
   if (s != null) return s;
   throw BrasilInterfaceException(
@@ -39,6 +66,7 @@ String _canonicalOrThrow(String fn, String value) {
 /// Whether [value] is one of the 10,516 items of the table, after R1 (R2).
 /// Never throws for a bad value.
 bool isValid(String value) {
+  if (_dotOutOfPlace(value)) return false;
   final s = canonical(value, _shape);
   return s != null && _items.contains(mask('dddd.dd.dd', s));
 }

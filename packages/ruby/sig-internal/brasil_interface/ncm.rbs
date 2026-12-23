@@ -1,7 +1,13 @@
 module BrasilInterface
   module Ncm
+    private def self.checked: (String fn, value value) -> String
+    private def checked: (String fn, value value) -> String
+    private def self.dot_out_of_place?: (value value) -> bool
+    private def dot_out_of_place?: (value value) -> bool
     SHAPE: Normalise::Shape
     MASK: String
+    CODE_LENGTH: Integer
+    PRINTED_DOTS: Array[Integer]
     ITEMS: Hash[String, bool]
   end
 end

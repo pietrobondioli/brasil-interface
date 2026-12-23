@@ -13,7 +13,7 @@ def test_is_valid_accepts_an_item_with_dots_without_them_or_with_spaces() -> Non
     assert ncm.is_valid("0101.21.00")
     assert ncm.is_valid("01012100")
     assert ncm.is_valid("0101 21 00")
-    assert ncm.is_valid("01.01.21.00")
+    assert ncm.is_valid("0101 .21.00")
     assert ncm.is_valid(" 9706.90.00 ")
 
 
@@ -24,6 +24,16 @@ def test_is_valid_accepts_an_item_with_dots_without_them_or_with_spaces() -> Non
 def test_is_valid_rejects_a_heading_an_unknown_item_and_a_letter(value: str) -> None:
     """A heading, a subheading, a subdivision, an unknown item or a letter is not an item."""
     assert not ncm.is_valid(value)
+
+
+def test_a_dot_outside_the_printed_places_is_r3() -> None:
+    """A dot of a complete code counts only at NNNN.NN.NN (DEC-244): elsewhere it is R3."""
+    assert not ncm.is_valid("01.01.21.00")
+    assert not ncm.is_valid("0101.2100")
+    for fn in (ncm.format, ncm.parse):
+        with pytest.raises(BrasilInterfaceError) as caught:
+            fn("0101.2100")
+        assert caught.value.rule == "ncm.R3"
 
 
 def test_is_valid_is_false_for_a_value_that_is_not_text_or_is_over_the_cap() -> None:

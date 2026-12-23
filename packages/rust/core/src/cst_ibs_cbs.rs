@@ -18,6 +18,10 @@ pub struct CstIbsCbsInfo {
     pub code: String,
     /// The description as printed on the SVRS page.
     pub description: String,
+    /// The first day the code is in force, as the page gives it (`YYYY-MM-DD`).
+    pub valid_from: String,
+    /// The last day the code is in force, or `None` while it is in force (DEC-245).
+    pub valid_until: Option<String>,
 }
 
 /// Trim, drop the spaces, then check that three ASCII digits remain (`cstIbsCbs.R1`).
@@ -49,10 +53,14 @@ pub fn get(value: &str) -> Option<CstIbsCbsInfo> {
     CST_IBS_CBS_CST_IBS_CBS
         .iter()
         .find(|row| row.0 == code)
-        .map(|&(code, description)| CstIbsCbsInfo {
-            code: code.to_owned(),
-            description: description.to_owned(),
-        })
+        .map(
+            |&(code, description, valid_from, valid_until)| CstIbsCbsInfo {
+                code: code.to_owned(),
+                description: description.to_owned(),
+                valid_from: valid_from.to_owned(),
+                valid_until: valid_until.map(str::to_owned),
+            },
+        )
 }
 
 #[cfg(test)]
@@ -75,6 +83,8 @@ mod tests {
         let info = get("410").unwrap();
         assert_eq!(info.code, "410");
         assert_eq!(info.description, "Imunidade e não incidência");
+        assert_eq!(info.valid_from, "2025-05-01");
+        assert_eq!(info.valid_until, None);
         assert_eq!(get("550").unwrap().description, "Suspensão");
         assert!(get("001").is_none());
         assert!(get("41O").is_none());

@@ -28,8 +28,8 @@ O que as fontes não resolvem: as extensões tarifárias `Ex`, que o arquivo nã
 
 ## Normalização
 
-- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-4 e C-NORM-7.
-- Separadores (C-NORM-3): o ponto, em qualquer posição, e o espaço ASCII (DEC-11, DEC-125).
+- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4, C-NORM-7 e C-NORM-8.
+- Separadores (C-NORM-3): o espaço ASCII em qualquer posição (DEC-11). Um ponto vale só no lugar impresso, `NNNN.NN.NN`, e só se o código estiver completo; em outro lugar ele é inválido como `ncm.R3` (DEC-244, que substitui a regra do ponto da DEC-125).
 - Forma canônica (C-NORM-6): oito dígitos ASCII, por exemplo `01012100`.
 - Máscara de exibição (`format`): `NNNN.NN.NN`, como o arquivo do Siscomex a imprime.
 - Quando um valor falha a forma (R1) e a pertinência (R2), a regra informada é R1 (DEC-242).
@@ -41,7 +41,7 @@ O que as fontes não resolvem: as extensões tarifárias `Ex`, que o arquivo nã
 |---|---|---|---|---|---|
 | `ncm.R1` | Um item NCM tem oito dígitos. O arquivo do Siscomex o imprime como NNNN.NN.NN, dez caracteres com dois pontos | format, parse, isValid | `siscomex-ncm`, `Codigo` | official | read |
 | `ncm.R2` | Um código é válido quando é um dos 10.516 itens do arquivo. Capítulos, posições e subposições não são itens. O arquivo tem o cabeçalho `0101.2`, e não tem a linha `0101.21` | isValid | `siscomex-ncm`, `Codigo` | official | read |
-| `ncm.R3` | `format` devolve a máscara de R1. `parse` devolve os oito dígitos. Pontos e espaços são retirados em qualquer posição (DEC-125) | format, parse | DEC-125, C-NORM-3 | convention | n/a |
+| `ncm.R3` | Um ponto vale só no lugar impresso, NNNN.NN.NN, e só se o código estiver completo; em outro lugar ele torna o valor inválido (`format` e `parse` levantam `invalid_input`; `isValid` é `false`). Espaços são separadores em qualquer posição. `format` devolve a máscara de R1; `parse` devolve os oito dígitos (DEC-244, DEC-125) | format, parse, isValid | DEC-244, C-NORM-3 | convention | n/a |
 
 ## Casos de borda
 
@@ -63,6 +63,7 @@ O que as fontes não resolvem: as extensões tarifárias `Ex`, que o arquivo nã
 | `0101.21` | isValid | false | R2 | derived | não é linha do arquivo, nem item |
 | `01012100` | format | `0101.21.00` | R1, R3 | derived | forma canônica para máscara |
 | `0101 21 00` | parse | `01012100` | R3 | derived | espaço é separador |
+| `01.01.21.00` | parse | `invalid_input` | R3 | derived | ponto fora do lugar impresso (DEC-244) |
 
 ## Pontos em aberto
 

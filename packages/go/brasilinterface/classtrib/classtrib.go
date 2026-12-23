@@ -17,11 +17,14 @@ var shape = &norm.Shape{
 	Separators: " ", Alphabet: check.Decimal, Lengths: []int{6},
 }
 
-// Info is the record of a cClassTrib code (classTrib.R3): the code, the description on the page and the CST.
+// Info is the record of a cClassTrib code (classTrib.R3): the code, the description on the page, the CST and the
+// validity (DEC-245). ValidUntil is nil while the row is in force.
 type Info struct {
-	Code        string `json:"code"`
-	Description string `json:"description"`
-	CST         string `json:"cst"`
+	Code        string  `json:"code"`
+	Description string  `json:"description"`
+	CST         string  `json:"cst"`
+	ValidFrom   string  `json:"validFrom"`
+	ValidUntil  *string `json:"validUntil"`
 }
 
 // IsValid reports whether v is one of the 173 codes of the table (classTrib.R2). A malformed value is false.
@@ -41,5 +44,8 @@ func Get(v string) (Info, bool) {
 		return Info{}, false
 	}
 	r := classTrib[i]
-	return Info{Code: r.code, Description: r.description, CST: r.cst}, true
+	return Info{
+		Code: r.code, Description: r.description, CST: r.cst, ValidFrom: r.validFrom,
+		ValidUntil: norm.Optional(r.validUntil),
+	}, true
 }

@@ -31,11 +31,12 @@ Um registro é `{code, description}`: o código de três dígitos e a descriçã
 
 ## Normalização
 
-- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4 e C-NORM-7.
+- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4, C-NORM-7 e C-NORM-8.
 - Separadores (C-NORM-3): o espaço ASCII em qualquer posição (DEC-11). A fonte não imprime separador.
 - Forma canônica: três dígitos ASCII, por exemplo `000`.
 - Máscara de exibição: nenhuma. Não há `format`.
 - Quando um valor falha a forma (R1) e a pertinência (R2), a regra informada é R1 (DEC-242). A tabela é gerada e conferida por `spec/tools/classtrib_data.py` (DEC-241).
+- Vigência (DEC-245): a página dá a cada CST uma data de início (`validFrom`) e nenhuma data de fim, então `get` devolve `validUntil` nulo nos 18.
 
 ## Regras
 
@@ -43,7 +44,7 @@ Um registro é `{code, description}`: o código de três dígitos e a descriçã
 |---|---|---|---|---|---|
 | `cstIbsCbs.R1` | Um código CST IBS/CBS tem três dígitos | get, isValid | `svrs-cclasstrib`, lista de CST | consensus | read |
 | `cstIbsCbs.R2` | Um código é válido quando é um dos 18 códigos da página: 000, 010, 011, 200, 220, 221, 222, 400, 410, 510, 515, 550, 620, 800, 810, 811, 820, 830 | isValid | `svrs-cclasstrib`, lista de CST | consensus | read |
-| `cstIbsCbs.R3` | `get` devolve o código e a descrição como impressos na página, por exemplo `410 - Imunidade e não incidência` | get | `svrs-cclasstrib`, lista de CST | convention | n/a |
+| `cstIbsCbs.R3` | `get` devolve o código, a descrição como impressa na página e a vigência: `validFrom` (a data de início da página) e `validUntil` (a data de fim, nula enquanto em vigor; nenhum dos 18 tem) (DEC-245) | get | `svrs-cclasstrib`, lista de CST | convention | n/a |
 
 ## Casos de borda
 

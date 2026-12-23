@@ -9,6 +9,10 @@ export interface ClassTribInfo {
   readonly description: string;
   /** The CST code: the first three digits (R1). */
   readonly cst: string;
+  /** The first day the row is in force, as the page gives it (YYYY-MM-DD). */
+  readonly validFrom: string;
+  /** The last day the row is in force, or null while it is in force (C-SIG-11, DEC-245). */
+  readonly validUntil: string | null;
 }
 
 // C-NORM-3: the ASCII space is the only separator. A dot, a hyphen or any other character is invalid (R1).
@@ -31,5 +35,7 @@ export function get(value: string): ClassTribInfo | null {
     return null;
   }
   const row = rows.find(([code]) => code === s);
-  return row === undefined ? null : { code: row[0], description: row[1], cst: row[2] };
+  return row === undefined
+    ? null
+    : { code: row[0], description: row[1], cst: row[2], validFrom: row[3], validUntil: row[4] };
 }

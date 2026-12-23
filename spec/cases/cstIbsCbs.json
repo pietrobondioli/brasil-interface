@@ -12,7 +12,9 @@
    "expect": {
     "returns": {
      "code": "000",
-     "description": "Tributação integral"
+     "description": "Tributação integral",
+     "validFrom": "2025-05-01",
+     "validUntil": null
     }
    },
    "rules": [
@@ -35,7 +37,9 @@
    "expect": {
     "returns": {
      "code": "550",
-     "description": "Suspensão"
+     "description": "Suspensão",
+     "validFrom": "2025-05-01",
+     "validUntil": null
     }
    },
    "rules": [
@@ -58,7 +62,9 @@
    "expect": {
     "returns": {
      "code": "410",
-     "description": "Imunidade e não incidência"
+     "description": "Imunidade e não incidência",
+     "validFrom": "2025-05-01",
+     "validUntil": null
     }
    },
    "rules": [
@@ -81,7 +87,9 @@
    "expect": {
     "returns": {
      "code": "410",
-     "description": "Imunidade e não incidência"
+     "description": "Imunidade e não incidência",
+     "validFrom": "2025-05-01",
+     "validUntil": null
     }
    },
    "rules": [
@@ -102,7 +110,9 @@
    "expect": {
     "returns": {
      "code": "410",
-     "description": "Imunidade e não incidência"
+     "description": "Imunidade e não incidência",
+     "validFrom": "2025-05-01",
+     "validUntil": null
     }
    },
    "rules": [

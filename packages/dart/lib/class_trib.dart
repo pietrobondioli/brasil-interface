@@ -10,7 +10,13 @@ import 'package:brasil_interface/src/normalise.dart';
 /// What [get] returns for a code of the table.
 final class ClassTribInfo {
   /// Creates the record of one code.
-  const new({required this.code, required this.description, required this.cst});
+  const new({
+    required this.code,
+    required this.description,
+    required this.cst,
+    required this.validFrom,
+    required this.validUntil,
+  });
 
   /// The six-digit code.
   final String code;
@@ -20,6 +26,13 @@ final class ClassTribInfo {
 
   /// The CST code: the first three digits (R1).
   final String cst;
+
+  /// The first day the code is valid, as YYYY-MM-DD.
+  final String validFrom;
+
+  /// The last day the code is valid, as YYYY-MM-DD, or null while it is in
+  /// force (DEC-245).
+  final String? validUntil;
 }
 
 // C-NORM-3: the ASCII space is the only separator. A dot, a hyphen or any other
@@ -42,7 +55,13 @@ ClassTribInfo? get(String value) {
   if (s == null) return null;
   for (final row in classTribClassTrib) {
     if (row.$1 == s) {
-      return ClassTribInfo(code: row.$1, description: row.$2, cst: row.$3);
+      return ClassTribInfo(
+        code: row.$1,
+        description: row.$2,
+        cst: row.$3,
+        validFrom: row.$4,
+        validUntil: row.$5,
+      );
     }
   }
   return null;

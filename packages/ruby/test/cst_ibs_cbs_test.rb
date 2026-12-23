@@ -21,7 +21,8 @@ class CstIbsCbsTest < Minitest::Test
   end
 
   def test_get_returns_the_record_of_a_code
-    assert_equal({code: "410", description: "Imunidade e não incidência"}, CST_IBS_CBS.get("410").to_h)
+    assert_equal({code: "410", description: "Imunidade e não incidência", valid_from: "2025-05-01", valid_until: nil},
+      CST_IBS_CBS.get("410").to_h)
     assert_equal "Suspensão", CST_IBS_CBS.get("550").description
   end
 

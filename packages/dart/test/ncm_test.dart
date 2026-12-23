@@ -14,7 +14,7 @@ void main() {
     expect(ncm.isValid('0101.21.00'), isTrue);
     expect(ncm.isValid('01012100'), isTrue);
     expect(ncm.isValid('0101 21 00'), isTrue);
-    expect(ncm.isValid('01.01.21.00'), isTrue);
+    expect(ncm.isValid('0101 .21.00'), isTrue);
     expect(ncm.isValid(' 9706.90.00 '), isTrue);
   });
 
@@ -27,6 +27,19 @@ void main() {
     expect(ncm.isValid('0101.21.00 Ex 01'), isFalse);
     expect(ncm.isValid('0101.21.0A'), isFalse);
     expect(ncm.isValid(''), isFalse);
+  });
+
+  test('refuses a dot out of place on a complete code, as R3', () {
+    expect(ncm.isValid('01.01.21.00'), isFalse);
+    expect(ncm.isValid('0101.2100'), isFalse);
+    expect(
+      () => ncm.format('0101.2100'),
+      _error(ncm.ErrorKind.invalidInput, 'ncm.format', 'ncm.R3'),
+    );
+    expect(
+      () => ncm.parse('01.01.21.00'),
+      _error(ncm.ErrorKind.invalidInput, 'ncm.parse', 'ncm.R3'),
+    );
   });
 
   test('formats an item as NNNN.NN.NN and parses it to eight digits', () {

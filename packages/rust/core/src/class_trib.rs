@@ -20,6 +20,10 @@ pub struct ClassTribInfo {
     pub description: String,
     /// The CST code: the first three digits (`classTrib.R1`).
     pub cst: String,
+    /// The first day the row is in force, as the page gives it (`YYYY-MM-DD`).
+    pub valid_from: String,
+    /// The last day the row is in force, or `None` while it is in force (DEC-245).
+    pub valid_until: Option<String>,
 }
 
 /// Trim, drop the spaces, then check that six ASCII digits remain (`classTrib.R1`).
@@ -48,14 +52,15 @@ pub fn is_valid(value: &str) -> bool {
 #[must_use]
 pub fn get(value: &str) -> Option<ClassTribInfo> {
     let code = canonical(value)?;
-    CLASS_TRIB_CLASS_TRIB
-        .iter()
-        .find(|row| row.0 == code)
-        .map(|&(code, description, cst)| ClassTribInfo {
+    CLASS_TRIB_CLASS_TRIB.iter().find(|row| row.0 == code).map(
+        |&(code, description, cst, valid_from, valid_until)| ClassTribInfo {
             code: code.to_owned(),
             description: description.to_owned(),
             cst: cst.to_owned(),
-        })
+            valid_from: valid_from.to_owned(),
+            valid_until: valid_until.map(str::to_owned),
+        },
+    )
 }
 
 #[cfg(test)]
@@ -88,6 +93,12 @@ mod tests {
         assert_eq!(info.code, "550029");
         assert_eq!(info.description, "Zona de Processamento de Exportação");
         assert_eq!(info.cst, "550");
+        assert_eq!(info.valid_from, "2026-01-01");
+        assert_eq!(info.valid_until, None);
+        assert_eq!(
+            get("220001").unwrap().valid_until.as_deref(),
+            Some("2026-01-01")
+        );
         assert_eq!(get("41 0999").unwrap().code, "410999");
         assert_eq!(get("41 0999").unwrap().cst, "410");
         assert!(get("000007").is_none());

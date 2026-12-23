@@ -37,7 +37,7 @@ ITEM_COUNT: Final = 10516
 LEVELS: Final = {2: "chapter", 5: "heading", 6: "subheading", 7: "subposition", 9: "subdivision"}
 
 
-def check_archive() -> dict[str, object]:
+def check_archive() -> dict[str, list[dict[str, str]]]:
     """Return the parsed file, after checking it against its sha256 in the index."""
     entries: list[dict[str, object]] = json.loads(INDEX.read_text(encoding="utf-8"))["sources"]
     entry = next(e for e in entries if e["id"] == SOURCE_ID)
@@ -45,7 +45,7 @@ def check_archive() -> dict[str, object]:
     data = SOURCE.read_bytes()
     if not isinstance(parts, list) or hashlib.sha256(data).hexdigest() != parts[0]["sha256"]:
         sys.exit("ncm_data: siscomex-ncm.json does not match its sha256 in evidence/index.json")
-    parsed: dict[str, object] = json.loads(data)
+    parsed: dict[str, list[dict[str, str]]] = json.loads(data)
     return parsed
 
 
@@ -67,7 +67,7 @@ def check_dates(rows: list[dict[str, str]]) -> None:
 def build() -> str:
     """Return the text of spec/data/ncm.json."""
     raw = check_archive()
-    rows: list[dict[str, str]] = raw["Nomenclaturas"]  # type: ignore[assignment]
+    rows: list[dict[str, str]] = raw["Nomenclaturas"]
     codes = [r["Codigo"] for r in rows]
     check_dates(rows)
     items = [c for c in codes if ITEM_RE.match(c)]

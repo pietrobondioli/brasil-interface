@@ -27,7 +27,14 @@ void main() {
     expect(info!.code, '550029');
     expect(info.description, 'Zona de Processamento de Exportação');
     expect(info.cst, '550');
+    expect(info.validFrom, '2026-01-01');
+    expect(info.validUntil, isNull);
     expect(class_trib.get('41 0999')?.code, '410999');
+  });
+
+  test('keeps an ended code valid, with its end date', () {
+    expect(class_trib.isValid('220001'), isTrue);
+    expect(class_trib.get('220001')?.validUntil, '2026-01-01');
   });
 
   test('gives null for an unknown code and for a malformed key', () {

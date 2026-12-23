@@ -11,14 +11,34 @@ class ClassTribClassTribRow(NamedTuple):
     code: str
     description: str
     cst: str
+    valid_from: str
+    valid_until: str | None
 
 
 # classTrib.R2
 CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
-    ClassTribClassTribRow("000001", "Situações tributadas integralmente pelo IBS e CBS.", "000"),
-    ClassTribClassTribRow("000002", "Exploração de via", "000"),
-    ClassTribClassTribRow("000003", "Regime automotivo - projetos incentivados (art. 311)", "000"),
-    ClassTribClassTribRow("000004", "Regime automotivo - projetos incentivados (art. 312)", "000"),
+    ClassTribClassTribRow(
+        "000001",
+        "Situações tributadas integralmente pelo IBS e CBS.",
+        "000",
+        "2025-05-05",
+        None,
+    ),
+    ClassTribClassTribRow("000002", "Exploração de via", "000", "2025-05-05", None),
+    ClassTribClassTribRow(
+        "000003",
+        "Regime automotivo - projetos incentivados (art. 311)",
+        "000",
+        "2025-05-05",
+        None,
+    ),
+    ClassTribClassTribRow(
+        "000004",
+        "Regime automotivo - projetos incentivados (art. 312)",
+        "000",
+        "2025-05-05",
+        None,
+    ),
     ClassTribClassTribRow(
         "000005",
         (
@@ -26,23 +46,41 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "biocombustível com destinação diversa"
         ),
         "000",
+        "2026-01-01",
+        None,
     ),
     ClassTribClassTribRow(
         "000006",
         "Situações tributadas integralmente pelo IBS e CBS.realizadas por autônomo",
         "000",
+        "2026-01-01",
+        None,
     ),
     ClassTribClassTribRow(
         "010001",
         "Operações do FGTS não realizadas pela Caixa Econômica Federal",
         "010",
+        "2025-05-05",
+        None,
     ),
-    ClassTribClassTribRow("010002", "Operações do serviço financeiro", "010"),
-    ClassTribClassTribRow("011001", "Planos de assistência funerária.", "011"),
-    ClassTribClassTribRow("011002", "Planos de assistência à saúde", "011"),
-    ClassTribClassTribRow("011003", "Intermediação de planos de assistência à saúde", "011"),
-    ClassTribClassTribRow("011004", "Concursos e prognósticos", "011"),
-    ClassTribClassTribRow("011005", "Planos de assistência à saúde de animais domésticos", "011"),
+    ClassTribClassTribRow("010002", "Operações do serviço financeiro", "010", "2025-09-30", None),
+    ClassTribClassTribRow("011001", "Planos de assistência funerária.", "011", "2025-05-05", None),
+    ClassTribClassTribRow("011002", "Planos de assistência à saúde", "011", "2025-05-05", None),
+    ClassTribClassTribRow(
+        "011003",
+        "Intermediação de planos de assistência à saúde",
+        "011",
+        "2025-05-05",
+        None,
+    ),
+    ClassTribClassTribRow("011004", "Concursos e prognósticos", "011", "2025-05-05", None),
+    ClassTribClassTribRow(
+        "011005",
+        "Planos de assistência à saúde de animais domésticos",
+        "011",
+        "2025-05-05",
+        None,
+    ),
     ClassTribClassTribRow(
         "200001",
         (
@@ -50,18 +88,30 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "exportados a partir das zonas de processamento de exportação"
         ),
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200002",
         "Fornecimento ou importação para produtor rural não contribuinte ou TAC",
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200003",
         "Vendas de produtos destinados à alimentação humana (Anexo I)",
         "200",
+        "2025-05-05",
+        None,
     ),
-    ClassTribClassTribRow("200004", "Fornecimento de dispositivos médicos (Anexo XII)", "200"),
+    ClassTribClassTribRow(
+        "200004",
+        "Fornecimento de dispositivos médicos (Anexo XII)",
+        "200",
+        "2025-05-05",
+        None,
+    ),
     ClassTribClassTribRow(
         "200005",
         (
@@ -69,11 +119,15 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "entidades de saúde imunes (Anexo IV)"
         ),
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200006",
         "Situação de emergência de saúde pública reconhecida pelo Poder público",
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200007",
@@ -82,6 +136,8 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "deficiência (Anexo XIII)"
         ),
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200008",
@@ -90,8 +146,16 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "deficiência adquiridos por órgãos da administração pública (Anexo V)"
         ),
         "200",
+        "2025-05-05",
+        None,
     ),
-    ClassTribClassTribRow("200009", "Fornecimento dos medicamentos registrados na Anvisa", "200"),
+    ClassTribClassTribRow(
+        "200009",
+        "Fornecimento dos medicamentos registrados na Anvisa",
+        "200",
+        "2025-05-05",
+        None,
+    ),
     ClassTribClassTribRow(
         "200010",
         (
@@ -99,6 +163,8 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "administração pública"
         ),
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200011",
@@ -107,21 +173,29 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "por órgãos da administração pública (Anexo VI)"
         ),
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200012",
         "Situação de emergência de saúde pública reconhecida pelo Poder público",
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200013",
         "Fornecimento de tampões higiênicos, absorventes higiênicos internos ou externos",
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200014",
         "Fornecimento dos produtos hortícolas, frutas e ovos (Anexo XV)",
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200015",
@@ -130,6 +204,8 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "profissionais ou pessoas com deficiência"
         ),
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200016",
@@ -138,10 +214,24 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "Tecnológica e de Inovação (ICT)"
         ),
         "200",
+        "2025-05-05",
+        None,
     ),
-    ClassTribClassTribRow("200017", "Operações relacionadas ao FGTS", "200"),
-    ClassTribClassTribRow("200018", "Operações de resseguro e retrocessão", "200"),
-    ClassTribClassTribRow("200019", "Importador dos serviços financeiros contribuinte", "200"),
+    ClassTribClassTribRow("200017", "Operações relacionadas ao FGTS", "200", "2025-05-05", None),
+    ClassTribClassTribRow(
+        "200018",
+        "Operações de resseguro e retrocessão",
+        "200",
+        "2025-05-05",
+        None,
+    ),
+    ClassTribClassTribRow(
+        "200019",
+        "Importador dos serviços financeiros contribuinte",
+        "200",
+        "2025-05-05",
+        None,
+    ),
     ClassTribClassTribRow(
         "200020",
         (
@@ -149,11 +239,15 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "IBS e CBS"
         ),
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200021",
         "Serviços de transporte público coletivo de passageiros ferroviário e hidroviário",
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200022",
@@ -162,6 +256,8 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "contribuinte estabelecido na ZFM"
         ),
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200023",
@@ -170,6 +266,8 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "para outra indústria incentivada na ZFM"
         ),
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200024",
@@ -178,6 +276,8 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "estabelecido nas Áreas de Livre Comércio"
         ),
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200025",
@@ -186,16 +286,44 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "Todos (Prouni)"
         ),
         "200",
+        "2025-05-05",
+        None,
     ),
-    ClassTribClassTribRow("200026", "Locação de imóveis localizados nas zonas reabilitadas", "200"),
+    ClassTribClassTribRow(
+        "200026",
+        "Locação de imóveis localizados nas zonas reabilitadas",
+        "200",
+        "2025-05-05",
+        None,
+    ),
     ClassTribClassTribRow(
         "200027",
         "Operações de locação, cessão onerosa e arrendamento de bens imóveis",
         "200",
+        "2025-05-05",
+        None,
     ),
-    ClassTribClassTribRow("200028", "Fornecimento dos serviços de educação (Anexo II)", "200"),
-    ClassTribClassTribRow("200029", "Fornecimento dos serviços de saúde humana (Anexo III)", "200"),
-    ClassTribClassTribRow("200030", "Venda dos dispositivos médicos (Anexo IV)", "200"),
+    ClassTribClassTribRow(
+        "200028",
+        "Fornecimento dos serviços de educação (Anexo II)",
+        "200",
+        "2025-05-05",
+        None,
+    ),
+    ClassTribClassTribRow(
+        "200029",
+        "Fornecimento dos serviços de saúde humana (Anexo III)",
+        "200",
+        "2025-05-05",
+        None,
+    ),
+    ClassTribClassTribRow(
+        "200030",
+        "Venda dos dispositivos médicos (Anexo IV)",
+        "200",
+        "2025-05-05",
+        None,
+    ),
     ClassTribClassTribRow(
         "200031",
         (
@@ -203,6 +331,8 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "deficiência (Anexo V)"
         ),
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200032",
@@ -211,21 +341,29 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "manipulação, ressalvados os medicamentos sujeitos à alíquota zero"
         ),
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200033",
         "Fornecimento das composições para nutrição enteral e parenteral (Anexo VI)",
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200034",
         "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200035",
         "Fornecimento dos produtos de higiene pessoal e limpeza (Anexo VIII)",
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200036",
@@ -234,16 +372,22 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "extrativistas vegetais in natura"
         ),
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200037",
         "Fornecimento de serviços ambientais de conservação ou recuperação da vegetação nativa",
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200038",
         "Fornecimento dos insumos agropecuários e aquícolas (Anexo IX)",
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200039",
@@ -252,21 +396,29 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "culturais, de eventos, jornalísticas e audiovisuais (Anexo X)"
         ),
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200040",
         "Fornecimento de serviços de comunicação institucional à administração pública",
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200041",
         "Fornecimento de serviço de educação desportiva (art. 141. I)",
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200042",
         "Fornecimento de serviço de gestão e exploração do desporto (art. 141. II)",
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200043",
@@ -275,6 +427,8 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "(Anexo XI)"
         ),
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200044",
@@ -283,6 +437,8 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "cibernética desenv por sociedade que tenha sócio brasileiro (Anexo XI)"
         ),
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200045",
@@ -291,22 +447,40 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "áreas críticas de recuperação e reconversão urbanística"
         ),
         "200",
+        "2025-05-05",
+        None,
     ),
-    ClassTribClassTribRow("200046", "Operações com bens imóveis", "200"),
-    ClassTribClassTribRow("200047", "Bares e Restaurantes", "200"),
-    ClassTribClassTribRow("200048", "Hotelaria, Parques de Diversão e Parques Temáticos", "200"),
+    ClassTribClassTribRow("200046", "Operações com bens imóveis", "200", "2025-05-05", None),
+    ClassTribClassTribRow("200047", "Bares e Restaurantes", "200", "2025-05-05", None),
+    ClassTribClassTribRow(
+        "200048",
+        "Hotelaria, Parques de Diversão e Parques Temáticos",
+        "200",
+        "2025-05-05",
+        None,
+    ),
     ClassTribClassTribRow(
         "200049",
         "Transporte coletivo de passageiros rodoviário, ferroviário e hidroviário",
         "200",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "200050",
         "Serviços de transporte aéreo regional coletivo de passageiros ou de carga",
         "200",
+        "2025-05-05",
+        None,
     ),
-    ClassTribClassTribRow("200051", "Agências de Turismo", "200"),
-    ClassTribClassTribRow("200052", "Prestação de serviços de profissões intelectuais", "200"),
+    ClassTribClassTribRow("200051", "Agências de Turismo", "200", "2025-05-05", None),
+    ClassTribClassTribRow(
+        "200052",
+        "Prestação de serviços de profissões intelectuais",
+        "200",
+        "2025-05-05",
+        None,
+    ),
     ClassTribClassTribRow(
         "200053",
         (
@@ -314,6 +488,8 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "ou vacinas"
         ),
         "200",
+        "2026-01-01",
+        None,
     ),
     ClassTribClassTribRow(
         "200054",
@@ -322,51 +498,71 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "não sujeito ao regime regular do IBS e da CBS"
         ),
         "200",
+        "2026-01-01",
+        None,
     ),
     ClassTribClassTribRow(
         "200055",
         "Fornecimento dos serviços com redução de alíquota de 60% realizado por autônomo",
         "200",
+        "2026-01-01",
+        None,
     ),
     ClassTribClassTribRow(
         "200056",
         "Fornecimento dos serviços com redução de alíquota de 30% realizado por autônomo",
         "200",
+        "2026-01-01",
+        None,
     ),
     ClassTribClassTribRow(
         "220001",
         "Incorporação imobiliária submetida ao regime especial de tributação",
         "220",
+        "2025-05-05",
+        "2026-01-01",
     ),
     ClassTribClassTribRow(
         "220002",
         "Incorporação imobiliária submetida ao regime especial de tributação",
         "220",
+        "2025-05-05",
+        "2026-01-01",
     ),
     ClassTribClassTribRow(
         "220003",
         "Alienação de imóvel decorrente de parcelamento do solo",
         "220",
+        "2025-05-05",
+        "2026-01-01",
     ),
     ClassTribClassTribRow(
         "221001",
         "Locação, cessão onerosa ou arrendamento de bem imóvel com alíquota sobre a receita bruta",
         "221",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "221002",
         "Incorporação imobiliária submetida ao regime especial de tributação",
         "221",
+        "2026-01-01",
+        None,
     ),
     ClassTribClassTribRow(
         "221003",
         "Incorporação imobiliária submetida ao regime especial de tributação",
         "221",
+        "2026-01-01",
+        None,
     ),
     ClassTribClassTribRow(
         "221004",
         "Alienação de imóvel decorrente de parcelamento do solo",
         "221",
+        "2026-01-01",
+        None,
     ),
     ClassTribClassTribRow(
         "222001",
@@ -375,6 +571,8 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "vendidos em conjunto"
         ),
         "222",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "400001",
@@ -383,6 +581,8 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "metroviário"
         ),
         "400",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "400002",
@@ -391,9 +591,11 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "metroviário com medição por quilômetro rodado"
         ),
         "400",
+        "2026-01-01",
+        None,
     ),
-    ClassTribClassTribRow("400003", "Bagagens", "400"),
-    ClassTribClassTribRow("400004", "Remessas internacionais", "400"),
+    ClassTribClassTribRow("400003", "Bagagens", "400", "2026-01-01", None),
+    ClassTribClassTribRow("400004", "Remessas internacionais", "400", "2026-01-01", None),
     ClassTribClassTribRow(
         "410001",
         (
@@ -401,18 +603,24 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "de evento posterior"
         ),
         "410",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "410002",
         "Transferências entre estabelecimentos pertencentes ao mesmo contribuinte",
         "410",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "410003",
         "Doações e amostras grátis sem contraprestação em benefício do doador",
         "410",
+        "2025-05-05",
+        None,
     ),
-    ClassTribClassTribRow("410004", "Exportações de bens e serviços", "410"),
+    ClassTribClassTribRow("410004", "Exportações de bens e serviços", "410", "2025-05-05", None),
     ClassTribClassTribRow(
         "410005",
         (
@@ -420,11 +628,15 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "Municípios"
         ),
         "410",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "410006",
         "Fornecimentos realizados por entidades religiosas e templos de qualquer culto",
         "410",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "410007",
@@ -433,16 +645,22 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "de educação e de assistência social"
         ),
         "410",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "410008",
         "Fornecimentos de livros, jornais, periódicos e do papel destinado a sua impressão",
         "410",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "410009",
         "Fornecimentos de fonogramas e videofonogramas musicais produzidos no Brasil",
         "410",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "410010",
@@ -451,6 +669,8 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "sons e imagens de recepção livre e gratuita"
         ),
         "410",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "410011",
@@ -459,46 +679,80 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "cambial"
         ),
         "410",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "410012",
         "Fornecimento de condomínio edilício não optante pelo regime regular",
         "410",
+        "2025-05-05",
+        None,
     ),
-    ClassTribClassTribRow("410013", "Exportações de combustíveis", "410"),
-    ClassTribClassTribRow("410014", "Fornecimento de produtor rural não contribuinte", "410"),
+    ClassTribClassTribRow("410013", "Exportações de combustíveis", "410", "2025-05-05", None),
+    ClassTribClassTribRow(
+        "410014",
+        "Fornecimento de produtor rural não contribuinte",
+        "410",
+        "2025-05-05",
+        None,
+    ),
     ClassTribClassTribRow(
         "410015",
         "Fornecimento por transportador autônomo não contribuinte",
         "410",
+        "2025-05-05",
+        None,
     ),
-    ClassTribClassTribRow("410016", "Fornecimento ou aquisição de resíduos sólidos", "410"),
+    ClassTribClassTribRow(
+        "410016",
+        "Fornecimento ou aquisição de resíduos sólidos",
+        "410",
+        "2025-05-05",
+        None,
+    ),
     ClassTribClassTribRow(
         "410017",
         "Aquisição de bem móvel com crédito presumido sob condição de revenda realizada",
         "410",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "410018",
         "Operações relacionadas aos fundos garantidores e executores de políticas públicas",
         "410",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "410019",
         "Exclusão da gorjeta na base de cálculo no fornecimento de alimentação",
         "410",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "410020",
         "Exclusão do valor de intermediação na base de cálculo no fornecimento de alimentação",
         "410",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "410021",
         "Contribuição de que trata o art. 149-A da Constituição Federal",
         "410",
+        "2025-05-05",
+        None,
     ),
-    ClassTribClassTribRow("410022", "Consolidação da propriedade do bem pelo credor", "410"),
+    ClassTribClassTribRow(
+        "410022",
+        "Consolidação da propriedade do bem pelo credor",
+        "410",
+        "2025-09-30",
+        None,
+    ),
     ClassTribClassTribRow(
         "410023",
         (
@@ -506,11 +760,15 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "prestador da garantia não seja contribuinte"
         ),
         "410",
+        "2025-09-30",
+        None,
     ),
     ClassTribClassTribRow(
         "410024",
         "Consolidação da propriedade do bem pelo grupo de consórcio",
         "410",
+        "2025-09-30",
+        None,
     ),
     ClassTribClassTribRow(
         "410025",
@@ -519,29 +777,57 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "não seja contribuinte"
         ),
         "410",
+        "2025-09-30",
+        None,
     ),
-    ClassTribClassTribRow("410026", "Doações e amostras grátis com anulação de crédito", "410"),
-    ClassTribClassTribRow("410027", "Exportação de serviço ou de bem imaterial", "410"),
+    ClassTribClassTribRow(
+        "410026",
+        "Doações e amostras grátis com anulação de crédito",
+        "410",
+        "2025-09-30",
+        None,
+    ),
+    ClassTribClassTribRow(
+        "410027",
+        "Exportação de serviço ou de bem imaterial",
+        "410",
+        "2025-11-19",
+        None,
+    ),
     ClassTribClassTribRow(
         "410028",
         "Operações com bens imóveis realizadas por pessoas físicas não consideradas contribuintes",
         "410",
+        "2025-11-19",
+        None,
     ),
-    ClassTribClassTribRow("410029", "Operações acobertadas somente pelo ICMS", "410"),
+    ClassTribClassTribRow(
+        "410029",
+        "Operações acobertadas somente pelo ICMS",
+        "410",
+        "2025-11-19",
+        None,
+    ),
     ClassTribClassTribRow(
         "410030",
         "Estorno de crédito por perecimento, deteriorização, roubo, furto ou extravio.",
         "410",
+        "2025-11-19",
+        None,
     ),
     ClassTribClassTribRow(
         "410031",
         "Fornecimento em período anterior ao início de vigência de incidências de CBS e IBS",
         "410",
+        "2025-11-19",
+        None,
     ),
     ClassTribClassTribRow(
         "410032",
         "Tributos incidentes na operação que não integram a base de cálculo do IBS e da CBS",
         "410",
+        "2026-01-01",
+        None,
     ),
     ClassTribClassTribRow(
         "410033",
@@ -550,19 +836,43 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "Cadeias Produtivas do Agronegócio (Fiagro)"
         ),
         "410",
+        "2026-01-01",
+        None,
     ),
-    ClassTribClassTribRow("410034", "Operações de fundos de investimento", "410"),
-    ClassTribClassTribRow("410035", "Fornecimento realizado por nanoempreendedor", "410"),
-    ClassTribClassTribRow("410036", "Descontos financeiros em nota fatura", "410"),
+    ClassTribClassTribRow(
+        "410034",
+        "Operações de fundos de investimento",
+        "410",
+        "2026-01-01",
+        None,
+    ),
+    ClassTribClassTribRow(
+        "410035",
+        "Fornecimento realizado por nanoempreendedor",
+        "410",
+        "2026-01-01",
+        None,
+    ),
+    ClassTribClassTribRow(
+        "410036",
+        "Descontos financeiros em nota fatura",
+        "410",
+        "2026-01-01",
+        None,
+    ),
     ClassTribClassTribRow(
         "410037",
         "Importação de bens materiais sem incidência de IBS e CBS",
         "410",
+        "2026-01-01",
+        None,
     ),
     ClassTribClassTribRow(
         "410999",
         "Operações não onerosas sem previsão de tributação, não especificadas anteriormente",
         "410",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "510001",
@@ -571,53 +881,103 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "geração, comercialização, distribuição e transmissão"
         ),
         "510",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "515001",
         "Operações, sujeitas a diferimento, com insumos agropecuários e aquícolas (Anexo IX)",
         "515",
+        "2025-09-30",
+        None,
     ),
-    ClassTribClassTribRow("550001", "Exportações de bens materiais", "550"),
-    ClassTribClassTribRow("550002", "Regime de Trânsito", "550"),
-    ClassTribClassTribRow("550003", "Regimes de Depósito (art. 85)", "550"),
-    ClassTribClassTribRow("550004", "Regimes de Depósito (art. 87)", "550"),
-    ClassTribClassTribRow("550005", "Regimes de Depósito (art. 87, Parágrafo único)", "550"),
-    ClassTribClassTribRow("550006", "Regimes de Permanência Temporária com suspensão total", "550"),
-    ClassTribClassTribRow("550007", "Regimes de Aperfeiçoamento (Recof)", "550"),
+    ClassTribClassTribRow("550001", "Exportações de bens materiais", "550", "2025-05-05", None),
+    ClassTribClassTribRow("550002", "Regime de Trânsito", "550", "2025-05-05", None),
+    ClassTribClassTribRow("550003", "Regimes de Depósito (art. 85)", "550", "2025-05-05", None),
+    ClassTribClassTribRow("550004", "Regimes de Depósito (art. 87)", "550", "2025-05-05", None),
+    ClassTribClassTribRow(
+        "550005",
+        "Regimes de Depósito (art. 87, Parágrafo único)",
+        "550",
+        "2025-05-05",
+        None,
+    ),
+    ClassTribClassTribRow(
+        "550006",
+        "Regimes de Permanência Temporária com suspensão total",
+        "550",
+        "2025-05-05",
+        None,
+    ),
+    ClassTribClassTribRow(
+        "550007",
+        "Regimes de Aperfeiçoamento (Recof)",
+        "550",
+        "2025-05-05",
+        None,
+    ),
     ClassTribClassTribRow(
         "550008",
         "Importação de bens para o Regime de Repetro-Temporário",
         "550",
+        "2025-05-05",
+        None,
     ),
-    ClassTribClassTribRow("550009", "GNL-Temporário", "550"),
-    ClassTribClassTribRow("550010", "Repetro-Permanente", "550"),
-    ClassTribClassTribRow("550011", "Repetro-Industrialização", "550"),
-    ClassTribClassTribRow("550012", "Repetro-Nacional", "550"),
-    ClassTribClassTribRow("550013", "Repetro-Entreposto", "550"),
-    ClassTribClassTribRow("550014", "Zona de Processamento de Exportação", "550"),
+    ClassTribClassTribRow("550009", "GNL-Temporário", "550", "2025-05-05", None),
+    ClassTribClassTribRow("550010", "Repetro-Permanente", "550", "2025-05-05", None),
+    ClassTribClassTribRow("550011", "Repetro-Industrialização", "550", "2025-05-05", None),
+    ClassTribClassTribRow("550012", "Repetro-Nacional", "550", "2025-05-05", None),
+    ClassTribClassTribRow("550013", "Repetro-Entreposto", "550", "2025-05-05", None),
+    ClassTribClassTribRow(
+        "550014",
+        "Zona de Processamento de Exportação",
+        "550",
+        "2025-05-05",
+        None,
+    ),
     ClassTribClassTribRow(
         "550015",
         "Regime Tributário para Incentivo à Modernização e à Ampliação da Estrutura Portuária",
         "550",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "550016",
         "Regime Especial de Incentivos para o Desenvolvimento da Infraestrutura",
         "550",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "550017",
         "Regime Tributário para Incentivo à Atividade Econômica Naval",
         "550",
+        "2025-05-05",
+        None,
     ),
-    ClassTribClassTribRow("550018", "Desoneração da aquisição de bens de capital", "550"),
+    ClassTribClassTribRow(
+        "550018",
+        "Desoneração da aquisição de bens de capital",
+        "550",
+        "2025-05-05",
+        None,
+    ),
     ClassTribClassTribRow(
         "550019",
         "Importação de bem material por indústria incentivada para utilização na ZFM",
         "550",
+        "2025-05-05",
+        None,
     ),
-    ClassTribClassTribRow("550020", "Áreas de livre comércio", "550"),
-    ClassTribClassTribRow("550021", "Industrialização destinada a exportações", "550"),
+    ClassTribClassTribRow("550020", "Áreas de livre comércio", "550", "2025-05-05", None),
+    ClassTribClassTribRow(
+        "550021",
+        "Industrialização destinada a exportações",
+        "550",
+        "2025-09-30",
+        None,
+    ),
     ClassTribClassTribRow(
         "550022",
         (
@@ -625,6 +985,8 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "Carbono (Rehidro)"
         ),
         "550",
+        "2026-01-01",
+        None,
     ),
     ClassTribClassTribRow(
         "550023",
@@ -633,35 +995,71 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "gás natural, inclusive nafta"
         ),
         "550",
+        "2026-01-01",
+        None,
     ),
     ClassTribClassTribRow(
         "550024",
         "Regime Tributário para Incentivo à Atividade Naval - Renaval (Art. 107, II)",
         "550",
+        "2026-01-01",
+        None,
     ),
     ClassTribClassTribRow(
         "550025",
         "Regime Tributário para Incentivo à Atividade Naval - Renaval (Art. 107, III)",
         "550",
+        "2026-01-01",
+        None,
     ),
     ClassTribClassTribRow(
         "550026",
         "Regimes de admissão temporária com suspensão total do pagamento dos tributos (ZFM)",
         "550",
+        "2026-01-01",
+        None,
     ),
-    ClassTribClassTribRow("550027", "Regimes de Aperfeiçoamento (Drawback)", "550"),
-    ClassTribClassTribRow("550028", "Regimes de Aperfeiçoamento (Admissão temporária)", "550"),
-    ClassTribClassTribRow("550029", "Zona de Processamento de Exportação", "550"),
-    ClassTribClassTribRow("620001", "Tributação monofásica sobre combustíveis", "620"),
+    ClassTribClassTribRow(
+        "550027",
+        "Regimes de Aperfeiçoamento (Drawback)",
+        "550",
+        "2026-01-01",
+        None,
+    ),
+    ClassTribClassTribRow(
+        "550028",
+        "Regimes de Aperfeiçoamento (Admissão temporária)",
+        "550",
+        "2026-01-01",
+        None,
+    ),
+    ClassTribClassTribRow(
+        "550029",
+        "Zona de Processamento de Exportação",
+        "550",
+        "2026-01-01",
+        None,
+    ),
+    ClassTribClassTribRow(
+        "620001",
+        "Tributação monofásica sobre combustíveis",
+        "620",
+        "2025-05-05",
+        None,
+    ),
     ClassTribClassTribRow(
         "620002",
         "Tributação monofásica com responsabilidade pela retenção sobre combustíveis",
         "620",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "620003",
         "Tributação monofásica com responsabilidade de retenção de tributos por terceiros",
         "620",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "620004",
@@ -670,6 +1068,8 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "obrigatório"
         ),
         "620",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "620005",
@@ -678,31 +1078,59 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "obrigatório"
         ),
         "620",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "620006",
         "Tributação monofásica sobre combustíveis cobrada anteriormente",
         "620",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "620007",
         "Perecimento, deteriorização, roubo, furto ou extravio no regime monofásico",
         "620",
+        "2026-01-01",
+        None,
     ),
-    ClassTribClassTribRow("800001", "Fusão, cisão ou incorporação", "800"),
+    ClassTribClassTribRow("800001", "Fusão, cisão ou incorporação", "800", "2025-05-05", None),
     ClassTribClassTribRow(
         "800002",
         "Transferência de crédito do associado, inclusive as cooperativas singulares",
         "800",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "810001",
         "Crédito presumido sobre o valor apurado nos fornecimentos a partir da ZFM",
         "810",
+        "2025-05-05",
+        None,
     ),
-    ClassTribClassTribRow("811001", "Anulação de Crédito por Saídas Imunes/Isentas", "811"),
-    ClassTribClassTribRow("811002", "Débitos de notas fiscais não processadas na apuração", "811"),
-    ClassTribClassTribRow("811003", "Desenquadramento do Simples Nacional", "811"),
+    ClassTribClassTribRow(
+        "811001",
+        "Anulação de Crédito por Saídas Imunes/Isentas",
+        "811",
+        "2025-09-30",
+        None,
+    ),
+    ClassTribClassTribRow(
+        "811002",
+        "Débitos de notas fiscais não processadas na apuração",
+        "811",
+        "2025-09-30",
+        None,
+    ),
+    ClassTribClassTribRow(
+        "811003",
+        "Desenquadramento do Simples Nacional",
+        "811",
+        "2025-09-30",
+        None,
+    ),
     ClassTribClassTribRow(
         "820001",
         (
@@ -710,11 +1138,15 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "saúde elencados no art. 234 da Lei Complementar nº214, de 2025"
         ),
         "820",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "820002",
         "Documento com informações de fornecimento de serviços de planos de assinstência funerária",
         "820",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "820003",
@@ -723,26 +1155,36 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "saúde de animais domésticos"
         ),
         "820",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "820004",
         "Documento com informações de prestação de serviços de consursos de prognósticos",
         "820",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "820005",
         "Documento com informações de alienação de bens imóveis",
         "820",
+        "2025-05-05",
+        None,
     ),
     ClassTribClassTribRow(
         "820006",
         "Documento com informações de fornecimento de serviços de exploração de via",
         "820",
+        "2025-09-30",
+        None,
     ),
     ClassTribClassTribRow(
         "820007",
         "Documento com informações de fornecimento de serviços financeiros",
         "820",
+        "2025-11-19",
+        None,
     ),
     ClassTribClassTribRow(
         "820008",
@@ -751,11 +1193,15 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "realizada em fatura anterior"
         ),
         "820",
+        "2025-11-19",
+        None,
     ),
     ClassTribClassTribRow(
         "820009",
         "Fornecimentos declarados e tributados em outro documento",
         "820",
+        "2026-01-01",
+        None,
     ),
     ClassTribClassTribRow(
         "830001",
@@ -764,5 +1210,7 @@ CLASS_TRIB_CLASS_TRIB: Final[tuple[ClassTribClassTribRow, ...]] = (
             "distribuidora à UC"
         ),
         "830",
+        "2025-05-05",
+        None,
     ),
 )

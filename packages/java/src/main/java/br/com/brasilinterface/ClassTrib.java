@@ -15,10 +15,12 @@ public final class ClassTrib {
   private ClassTrib() {}
 
   /**
-   * The record of a cClassTrib code: the six-digit code, the description as printed on the page and
-   * the CST, the first three digits (classTrib.R2, R3).
+   * The record of a cClassTrib code: the six-digit code, the description as printed on the page,
+   * the CST (the first three digits), and the validity dates, validUntil empty while in force
+   * (classTrib.R2, R3, DEC-245).
    */
-  public record ClassTribInfo(String code, String description, String cst) {}
+  public record ClassTribInfo(
+      String code, String description, String cst, String validFrom, Optional<String> validUntil) {}
 
   /**
    * Whether the value is one of the 173 codes of the table, after the shape check (classTrib.R2).
@@ -37,7 +39,14 @@ public final class ClassTrib {
         .flatMap(s -> ROWS.stream().filter(r -> r.code().equals(s)).findFirst());
   }
 
+  /** A cell of the table: empty when the cell is blank. */
+  private static Optional<String> optional(String cell) {
+    return Optional.of(cell).filter(s -> !s.isEmpty());
+  }
+
   private static List<ClassTribInfo> rows(List<String> blocks) {
-    return Rows.of(blocks).stream().map(c -> new ClassTribInfo(c[0], c[1], c[2])).toList();
+    return Rows.of(blocks).stream()
+        .map(c -> new ClassTribInfo(c[0], c[1], c[2], c[3], optional(c[4])))
+        .toList();
   }
 }

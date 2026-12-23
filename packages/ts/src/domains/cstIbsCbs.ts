@@ -7,6 +7,10 @@ export interface CstIbsCbsInfo {
   readonly code: string;
   /** The description as printed on the SVRS page. */
   readonly description: string;
+  /** The first day the code is in force, as the page gives it (YYYY-MM-DD). */
+  readonly validFrom: string;
+  /** The last day the code is in force, or null while it is in force (C-SIG-11, DEC-245). */
+  readonly validUntil: string | null;
 }
 
 // C-NORM-3: the ASCII space is the only separator. A dot, a hyphen or any other character is invalid (R1).
@@ -29,5 +33,7 @@ export function get(value: string): CstIbsCbsInfo | null {
     return null;
   }
   const row = rows.find(([code]) => code === s);
-  return row === undefined ? null : { code: row[0], description: row[1] };
+  return row === undefined
+    ? null
+    : { code: row[0], description: row[1], validFrom: row[2], validUntil: row[3] };
 }

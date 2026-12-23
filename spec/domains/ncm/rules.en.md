@@ -28,8 +28,8 @@ What the sources do not settle: the `Ex` tariff extensions, which the file does 
 
 ## Normalisation
 
-- C-NORM-1, C-NORM-2, C-NORM-4 and C-NORM-7 apply.
-- Separators (C-NORM-3): the dot, at any position, and the ASCII space (DEC-11, DEC-125).
+- C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4, C-NORM-7 and C-NORM-8 apply.
+- Separators (C-NORM-3): the ASCII space at any position (DEC-11). A dot counts only in the printed place, `NNNN.NN.NN`, and only when the code is complete; a dot anywhere else is invalid as `ncm.R3` (DEC-244, which replaces the dot rule of DEC-125).
 - Canonical form (C-NORM-6): eight ASCII digits, for example `01012100`.
 - Display mask (`format`): `NNNN.NN.NN`, as the Siscomex file prints it.
 - When a value fails both the shape rule (R1) and the membership rule (R2), the rule reported is R1 (DEC-242).
@@ -41,7 +41,7 @@ What the sources do not settle: the `Ex` tariff extensions, which the file does 
 |---|---|---|---|---|---|
 | `ncm.R1` | An NCM item has eight digits. The Siscomex file prints it as NNNN.NN.NN, ten characters with two dots | format, parse, isValid | `siscomex-ncm`, `Codigo` | official | read |
 | `ncm.R2` | A code is valid when it is one of the 10,516 items of the file. Chapters, headings and subheadings are not items. The file has the heading `0101.2`, and has no row `0101.21` | isValid | `siscomex-ncm`, `Codigo` | official | read |
-| `ncm.R3` | `format` returns the mask of R1. `parse` returns the eight digits. Dots and spaces are removed at any position (DEC-125) | format, parse | DEC-125, C-NORM-3 | convention | n/a |
+| `ncm.R3` | A dot counts only in the printed place, NNNN.NN.NN, and only when the code is complete; a dot anywhere else makes the value invalid (`format` and `parse` raise `invalid_input`; `isValid` is `false`). Spaces are separators at any position. `format` returns the mask of R1; `parse` returns the eight digits (DEC-244, DEC-125) | format, parse, isValid | DEC-244, C-NORM-3 | convention | n/a |
 
 ## Edge cases
 
@@ -62,7 +62,8 @@ What the sources do not settle: the `Ex` tariff extensions, which the file does 
 | `0101.2` | isValid | false | R2 | derived | heading row of the file (`- Cavalos:`), not an item |
 | `0101.21` | isValid | false | R2 | derived | not a row of the file, nor an item |
 | `01012100` | format | `0101.21.00` | R1, R3 | derived | canonical form to mask |
-| `0101 21 00` | parse | `01012100` | R3 | derived | space is a separator |
+| `0101 21 00` | parse |
+| `01.01.21.00` | parse | `invalid_input` | R3 | derived | a dot outside the printed place (DEC-244) |
 
 ## Open points
 

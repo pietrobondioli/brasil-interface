@@ -38,6 +38,8 @@ def test_get_returns_the_record_with_its_cst() -> None:
         code="550029",
         description="Zona de Processamento de Exportação",
         cst="550",
+        valid_from="2026-01-01",
+        valid_until=None,
     )
     info = class_trib.get("41 0999")
     assert info is not None

@@ -12,6 +12,8 @@ Map<String, Object?> _jsonClassTribInfo(class_trib.ClassTribInfo r) => {
   'code': r.code,
   'description': r.description,
   'cst': r.cst,
+  'validFrom': r.validFrom,
+  'validUntil': r.validUntil,
 };
 
 /// The entries of classTrib, by function id.

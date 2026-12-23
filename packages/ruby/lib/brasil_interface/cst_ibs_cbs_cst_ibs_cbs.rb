@@ -4,26 +4,26 @@
 
 module BrasilInterface
   module Tables
-    # cstIbsCbs.R2: code, description
+    # cstIbsCbs.R2: code, description, valid_from, valid_until
     CST_IBS_CBS_CST_IBS_CBS = [
-      ["000", "Tributação integral"],
-      ["010", "Tributação com alíquotas uniformes"],
-      ["011", "Tributação com alíquotas uniformes reduzidas"],
-      ["200", "Alíquota reduzida"],
-      ["220", "Alíquota fixa"],
-      ["221", "Alíquota fixa proporcional"],
-      ["222", "Redução de Base de Cálculo"],
-      ["400", "Isenção"],
-      ["410", "Imunidade e não incidência"],
-      ["510", "Diferimento"],
-      ["515", "Diferimento com redução de alíquota"],
-      ["550", "Suspensão"],
-      ["620", "Tributação Monofásica"],
-      ["800", "Transferência de crédito"],
-      ["810", "Ajuste de IBS na ZFM"],
-      ["811", "Ajustes"],
-      ["820", "Tributação em documento específico"],
-      ["830", "Exclusão da Base de Cálculo"]
+      ["000", "Tributação integral", "2025-05-01", nil],
+      ["010", "Tributação com alíquotas uniformes", "2025-05-01", nil],
+      ["011", "Tributação com alíquotas uniformes reduzidas", "2025-05-01", nil],
+      ["200", "Alíquota reduzida", "2025-05-01", nil],
+      ["220", "Alíquota fixa", "2025-05-01", nil],
+      ["221", "Alíquota fixa proporcional", "2025-05-01", nil],
+      ["222", "Redução de Base de Cálculo", "2025-05-05", nil],
+      ["400", "Isenção", "2025-05-01", nil],
+      ["410", "Imunidade e não incidência", "2025-05-01", nil],
+      ["510", "Diferimento", "2025-05-01", nil],
+      ["515", "Diferimento com redução de alíquota", "2025-09-30", nil],
+      ["550", "Suspensão", "2025-05-01", nil],
+      ["620", "Tributação Monofásica", "2025-05-01", nil],
+      ["800", "Transferência de crédito", "2025-05-01", nil],
+      ["810", "Ajuste de IBS na ZFM", "2025-05-01", nil],
+      ["811", "Ajustes", "2025-09-30", nil],
+      ["820", "Tributação em documento específico", "2025-05-01", nil],
+      ["830", "Exclusão da Base de Cálculo", "2025-05-05", nil]
     ]
     CST_IBS_CBS_CST_IBS_CBS.each(&:freeze).freeze
   end
