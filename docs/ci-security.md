@@ -11,7 +11,7 @@ The repo is public and will use self-hosted runners. The rule: **code from a pul
 | `push` to `main` | self-hosted when `vars.TRUSTED_RUNNER_LABEL` is set, else GitHub-hosted | `contents: read` | none |
 | `schedule`, `workflow_dispatch` on `main` (mutation) | self-hosted when the label is set | `contents: read`; the issue job adds `issues: write` | none |
 | `pull_request` touching the CLI build (`cli-build.yml`) | GitHub-hosted only (Linux, macOS, Windows) | read-only | none |
-| `workflow_dispatch` on another branch (mutation) | GitHub-hosted only | `contents: read`; no ratchet, no issue | none |
+| `workflow_dispatch` on another branch (mutation) | GitHub-hosted only | `contents: read`; a `full` run reports the scores, but no issue and no baseline change | none |
 | release (`release.yml`, tags `<id>-v<version>`) | GitHub-hosted only | widened per job | only in the `release` or `release-apis` environment, after a required review |
 
 Same-repo pull requests stay on GitHub-hosted runners on purpose. The runner group can only allow or deny by workflow ref, and a fork pull request and a same-repo pull request share the same ref shape (`refs/pull/N/merge`). Allowing one would allow the other. Members lose nothing: the same checks run on GitHub-hosted runners.
