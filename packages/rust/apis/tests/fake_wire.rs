@@ -1,13 +1,15 @@
 //! The client against raw replies from a local socket, the cases that need a reply the fixtures cannot give: a body that
 //! stalls after its headers, a body cut before its last chunk, two Retry-After headers, a byte order mark.
 
+use brasil_interface_apis::{
+    ApiErrorKind, ClientOptions, bcb_focus, bcb_ptax, brasil_api, cep, ibge,
+};
 use std::error::Error;
 use std::io::{BufRead, BufReader, Write};
 use std::net::{SocketAddr, TcpListener};
 use std::sync::mpsc;
 use std::thread;
 use std::time::{Duration, Instant};
-use brasil_interface_apis::{ApiErrorKind, ClientOptions, bcb_focus, bcb_ptax, brasil_api, cep, ibge};
 
 type TestResult = Result<(), Box<dyn Error>>;
 
