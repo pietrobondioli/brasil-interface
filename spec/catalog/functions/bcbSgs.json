@@ -34,7 +34,8 @@
     "provenance": "consensus",
     "sourceStatus": "read",
     "sources": [
-      "bcb-dados-abertos-selic-11"
+      "bcb-dados-abertos-selic-11",
+      "bcb-sgs-soap-11"
     ],
     "note": "DEC-320. Series 11, daily rate, % a.d. (rule bcbSgs.R11). Same REST call as getSeries."
   },
@@ -49,11 +50,13 @@
     "status": "ship",
     "hold": null,
     "partialHolds": [],
-    "doc": "pending",
-    "provenance": "unverified",
-    "sourceStatus": null,
-    "sources": [],
-    "note": "DEC-52, DEC-67. Lead: series 433 (live only, no source names it)."
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "bcb-sgs-soap-433"
+    ],
+    "note": "DEC-329. Series 433, monthly IPCA, unit 'Var. % mensal' (rule bcbSgs.R12). Same REST call as getSeries."
   },
   {
     "id": "bcbSgs.cdi",
@@ -66,10 +69,12 @@
     "status": "ship",
     "hold": null,
     "partialHolds": [],
-    "doc": "pending",
-    "provenance": "unverified",
-    "sourceStatus": null,
-    "sources": [],
-    "note": "DEC-52, DEC-67."
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "bcb-sgs-soap-12"
+    ],
+    "note": "DEC-329. Series 12, daily CDI, unit '% a.d.' (rule bcbSgs.R13). Same REST call as getSeries."
   }
 ]

@@ -2561,6 +2561,84 @@
      "original": "bcb-olinda-expectativas-docs.html"
     }
    ]
+  },
+  {
+   "id": "bcb-sgs-soap-11",
+   "status": "present",
+   "fetched": "2026-12-23",
+   "note": "SOAP call getUltimoValorXML, in0 = 11. Part 1 is the request, part 2 the reply, both as sent.",
+   "parts": [
+    {
+     "url": "https://www3.bcb.gov.br/wssgs/services/FachadaWSSGS",
+     "sha256": "a6454641349f93507c7111e93879894510fd0e5bd8d7f6e7f397fbaaba7de2df",
+     "format": "xml",
+     "files": [
+      "bcb-sgs-soap-11-request.xml"
+     ],
+     "original": "bcb-sgs-soap-11-request.xml"
+    },
+    {
+     "url": "https://www3.bcb.gov.br/wssgs/services/FachadaWSSGS",
+     "sha256": "bb22154966c9eba1a721ce44477dec87d63327a59596ef259efe2b62f316cbb8",
+     "format": "xml",
+     "files": [
+      "bcb-sgs-soap-11-response.xml"
+     ],
+     "original": "bcb-sgs-soap-11-response.xml"
+    }
+   ]
+  },
+  {
+   "id": "bcb-sgs-soap-12",
+   "status": "present",
+   "fetched": "2026-12-23",
+   "note": "SOAP call getUltimoValorXML, in0 = 12. Part 1 is the request, part 2 the reply, both as sent.",
+   "parts": [
+    {
+     "url": "https://www3.bcb.gov.br/wssgs/services/FachadaWSSGS",
+     "sha256": "44c969c8f6cc79f0ec165beb4a6e54a4c8562cdcb54f83568d7650ab27d2b335",
+     "format": "xml",
+     "files": [
+      "bcb-sgs-soap-12-request.xml"
+     ],
+     "original": "bcb-sgs-soap-12-request.xml"
+    },
+    {
+     "url": "https://www3.bcb.gov.br/wssgs/services/FachadaWSSGS",
+     "sha256": "8e5782ef0b832f40c13c84ed7ea9a38174daee63be20aba915d6d4df639d06c4",
+     "format": "xml",
+     "files": [
+      "bcb-sgs-soap-12-response.xml"
+     ],
+     "original": "bcb-sgs-soap-12-response.xml"
+    }
+   ]
+  },
+  {
+   "id": "bcb-sgs-soap-433",
+   "status": "present",
+   "fetched": "2026-12-23",
+   "note": "SOAP call getUltimoValorXML, in0 = 433. Part 1 is the request, part 2 the reply, both as sent.",
+   "parts": [
+    {
+     "url": "https://www3.bcb.gov.br/wssgs/services/FachadaWSSGS",
+     "sha256": "e57084d1b4f1347b180bc70b57f05f8f84d74c9d53dc627c2944293bbed5779e",
+     "format": "xml",
+     "files": [
+      "bcb-sgs-soap-433-request.xml"
+     ],
+     "original": "bcb-sgs-soap-433-request.xml"
+    },
+    {
+     "url": "https://www3.bcb.gov.br/wssgs/services/FachadaWSSGS",
+     "sha256": "e052adf9c558d29ce7af84af7c3d5981bff42cd792a78648f44c87d17b1237f9",
+     "format": "xml",
+     "files": [
+      "bcb-sgs-soap-433-response.xml"
+     ],
+     "original": "bcb-sgs-soap-433-response.xml"
+    }
+   ]
   }
  ]
 }

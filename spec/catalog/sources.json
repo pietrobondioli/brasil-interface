@@ -1329,6 +1329,33 @@
    "status": "read",
    "url": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/documentacao",
    "note": "The page is a client-side template with no values, the same as the PTAX page. Fetched 2026-12-23."
+  },
+  {
+   "id": "bcb-sgs-soap-433",
+   "title": "Índice nacional de preços ao consumidor-amplo (IPCA), SGS 433 (web service SGS)",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www3.bcb.gov.br/wssgs/services/FachadaWSSGS",
+   "note": "Official name of SGS 433 from the BCB SGS web service: monthly, unit 'Var. % mensal'. Read 2026-12-23; the request and reply are saved as evidence."
+  },
+  {
+   "id": "bcb-sgs-soap-12",
+   "title": "Taxa de juros - CDI, SGS 12 (web service SGS)",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www3.bcb.gov.br/wssgs/services/FachadaWSSGS",
+   "note": "Official name of SGS 12 from the BCB SGS web service: daily, unit '% a.d.'. Read 2026-12-23; the request and reply are saved as evidence."
+  },
+  {
+   "id": "bcb-sgs-soap-11",
+   "title": "Taxa de juros - Selic, SGS 11 (web service SGS)",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www3.bcb.gov.br/wssgs/services/FachadaWSSGS",
+   "note": "Official name of SGS 11 from the BCB SGS web service: daily, unit '% a.d.'. Read 2026-12-23; the request and reply are saved as evidence."
   }
  ]
 }
