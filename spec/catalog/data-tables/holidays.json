@@ -1,0 +1,35 @@
+{
+  "id": "data.holidays",
+  "table": "National and state holidays",
+  "sources": [
+    "lei-662-1949",
+    "lei-6802-1980",
+    "lei-14759-2023",
+    "lei-9093-1995",
+    "mgi-portaria-11460-2025",
+    "stf-adi-7898",
+    "stf-adi-4820",
+    "stf-adi-3940",
+    "dr-partc"
+  ],
+  "licence": "Public law",
+  "usedBy": [
+    "date.*"
+  ],
+  "partialHolds": [
+    {
+      "item": "ES, MS, RN, RS, RR, SE, TO state rows",
+      "decision": "DEC-57",
+      "behaviour": "rows absent until the laws are read"
+    },
+    {
+      "item": "Municipal holidays",
+      "decision": "DEC-58",
+      "behaviour": "no municipal rows"
+    }
+  ],
+  "status": "ship",
+  "hold": null,
+  "doc": "written",
+  "provenance": "consensus"
+}

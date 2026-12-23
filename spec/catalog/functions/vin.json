@@ -1,0 +1,22 @@
+[
+  {
+    "id": "vin.isValid",
+    "domain": "vin",
+    "op": "isValid",
+    "family": "vehicles",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "unconfirmed",
+    "sources": [
+      "res-contran-968-2022",
+      "dr-a10"
+    ],
+    "note": "DEC-65: no check digit by default; ISO 3779 check in strict mode."
+  }
+]

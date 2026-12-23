@@ -1,0 +1,24 @@
+[
+  {
+    "id": "pixDict.lookup",
+    "domain": "pixDict",
+    "op": "lookup",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "hold",
+    "hold": {
+      "decision": "DEC-68",
+      "reason": "Out: Pix participants only (mTLS)."
+    },
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [
+      "bcb-manual-dict"
+    ],
+    "note": ""
+  }
+]

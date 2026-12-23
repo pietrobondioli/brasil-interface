@@ -1,0 +1,40 @@
+[
+  {
+    "id": "classTrib.get",
+    "domain": "classTrib",
+    "op": "get",
+    "family": "tax-and-classification-tables",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "svrs-cclasstrib"
+    ],
+    "note": "SVRS portal (snapshot 2026-12-20), 173 cClassTrib codes, all v1.70 codes present (v1.70 or later). Informe Técnico v1.71 read from a third-party copy; its spreadsheet is not archived (DEC-128, DEC-129)."
+  },
+  {
+    "id": "classTrib.isValid",
+    "domain": "classTrib",
+    "op": "isValid",
+    "family": "tax-and-classification-tables",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "svrs-cclasstrib"
+    ],
+    "note": "SVRS portal (snapshot 2026-12-20), 173 cClassTrib codes, all v1.70 codes present (v1.70 or later). Informe Técnico v1.71 read from a third-party copy; its spreadsheet is not archived (DEC-128, DEC-129)."
+  }
+]

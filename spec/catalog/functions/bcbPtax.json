@@ -1,0 +1,19 @@
+[
+  {
+    "id": "bcbPtax.getRate",
+    "domain": "bcbPtax",
+    "op": "getRate",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [],
+    "note": "DEC-52. Olinda OData; parameter names differ by function; host not pinned. Argument lead: date, currency."
+  }
+]

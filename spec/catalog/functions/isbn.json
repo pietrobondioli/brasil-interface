@@ -1,0 +1,78 @@
+[
+  {
+    "id": "isbn.format",
+    "domain": "isbn",
+    "op": "format",
+    "family": "products",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "isbn-international"
+    ],
+    "note": "Standards body (ISBN International, CBL)."
+  },
+  {
+    "id": "isbn.getInfo",
+    "domain": "isbn",
+    "op": "getInfo",
+    "family": "products",
+    "kind": "inspect",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "isbn-international"
+    ],
+    "note": "Standards body (ISBN International, CBL)."
+  },
+  {
+    "id": "isbn.isValid",
+    "domain": "isbn",
+    "op": "isValid",
+    "family": "products",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "isbn-international"
+    ],
+    "note": "Standards body (ISBN International, CBL)."
+  },
+  {
+    "id": "isbn.parse",
+    "domain": "isbn",
+    "op": "parse",
+    "family": "products",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "isbn-international"
+    ],
+    "note": "Standards body (ISBN International, CBL)."
+  }
+]

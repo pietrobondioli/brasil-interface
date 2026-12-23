@@ -1,0 +1,108 @@
+[
+  {
+    "id": "cpf.format",
+    "domain": "cpf",
+    "op": "format",
+    "family": "check-digit-documents",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "lei-14534-2023",
+      "dr-a1",
+      "obmep-cpf",
+      "lei-15321-2025"
+    ],
+    "note": "DEC-61: algorithm is Tier 2 consensus; Receita text with the remainder rule not found. All-same-digit rejection is consensus. Digits 1 and 6 single substitutions can pass undetected (Lean model, `lean-cpf-model`)."
+  },
+  {
+    "id": "cpf.generate",
+    "domain": "cpf",
+    "op": "generate",
+    "family": "check-digit-documents",
+    "kind": "generate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "lei-14534-2023",
+      "dr-a1",
+      "obmep-cpf"
+    ],
+    "note": "DEC-61: algorithm is Tier 2 consensus; Receita text with the remainder rule not found. All-same-digit rejection is consensus. Digits 1 and 6 single substitutions can pass undetected (Lean model, `lean-cpf-model`)."
+  },
+  {
+    "id": "cpf.getInfo",
+    "domain": "cpf",
+    "op": "getInfo",
+    "family": "check-digit-documents",
+    "kind": "inspect",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "lei-14534-2023",
+      "dr-a1",
+      "obmep-cpf"
+    ],
+    "note": "DEC-61: algorithm is Tier 2 consensus; Receita text with the remainder rule not found. All-same-digit rejection is consensus. Digits 1 and 6 single substitutions can pass undetected (Lean model, `lean-cpf-model`)."
+  },
+  {
+    "id": "cpf.isValid",
+    "domain": "cpf",
+    "op": "isValid",
+    "family": "check-digit-documents",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "lei-14534-2023",
+      "dr-a1",
+      "obmep-cpf"
+    ],
+    "note": "DEC-61: algorithm is Tier 2 consensus; Receita text with the remainder rule not found. All-same-digit rejection is consensus. Digits 1 and 6 single substitutions can pass undetected (Lean model, `lean-cpf-model`)."
+  },
+  {
+    "id": "cpf.parse",
+    "domain": "cpf",
+    "op": "parse",
+    "family": "check-digit-documents",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "lei-14534-2023",
+      "dr-a1",
+      "obmep-cpf"
+    ],
+    "note": "DEC-61: algorithm is Tier 2 consensus; Receita text with the remainder rule not found. All-same-digit rejection is consensus. Digits 1 and 6 single substitutions can pass undetected (Lean model, `lean-cpf-model`)."
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "caepf.format",
+    "domain": "caepf",
+    "op": "format",
+    "family": "check-digit-documents",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "in-rfb-1828-2018",
+      "dr-a8"
+    ],
+    "note": "DEC-60: +12 mod 100 offset (community consensus via dr-a8; IN RFB 1.828/2018 gives no number format or check-digit rule)."
+  },
+  {
+    "id": "caepf.isValid",
+    "domain": "caepf",
+    "op": "isValid",
+    "family": "check-digit-documents",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "in-rfb-1828-2018",
+      "dr-a8"
+    ],
+    "note": "DEC-60: +12 mod 100 offset (community consensus via dr-a8; IN RFB 1.828/2018 gives no number format or check-digit rule)."
+  },
+  {
+    "id": "caepf.parse",
+    "domain": "caepf",
+    "op": "parse",
+    "family": "check-digit-documents",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "in-rfb-1828-2018",
+      "dr-a8"
+    ],
+    "note": "DEC-60: +12 mod 100 offset (community consensus via dr-a8; IN RFB 1.828/2018 gives no number format or check-digit rule)."
+  }
+]

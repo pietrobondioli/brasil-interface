@@ -1,0 +1,16 @@
+{
+  "id": "data.cid10",
+  "table": "CID-10",
+  "sources": [
+    "datasus-cid10"
+  ],
+  "licence": "DATASUS public data; CID-11 excluded (CC BY-ND, DEC-66)",
+  "usedBy": [
+    "cid10.*"
+  ],
+  "partialHolds": [],
+  "status": "ship",
+  "hold": null,
+  "doc": "written",
+  "provenance": "official"
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "cns.format",
+    "domain": "cns",
+    "op": "format",
+    "family": "check-digit-documents",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "portaria-gm-ms-940-2011",
+      "dr-a7"
+    ],
+    "note": "DEC-60: provisional numbers (7-9) rule from consensus."
+  },
+  {
+    "id": "cns.isValid",
+    "domain": "cns",
+    "op": "isValid",
+    "family": "check-digit-documents",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "portaria-gm-ms-940-2011",
+      "dr-a7"
+    ],
+    "note": "DEC-60: provisional numbers (7-9) rule from consensus."
+  },
+  {
+    "id": "cns.parse",
+    "domain": "cns",
+    "op": "parse",
+    "family": "check-digit-documents",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "portaria-gm-ms-940-2011",
+      "dr-a7"
+    ],
+    "note": "DEC-60: provisional numbers (7-9) rule from consensus."
+  }
+]

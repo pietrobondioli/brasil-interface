@@ -1,0 +1,86 @@
+[
+  {
+    "id": "nfeKey.format",
+    "domain": "nfeKey",
+    "op": "format",
+    "family": "fiscal-keys",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "nfe-nt-2025-002",
+      "nfe-ntcj-2025-001",
+      "dr-a16"
+    ],
+    "note": "DEC-60: layout from the NT, cited by the secondary compilation; alphanumeric CNPJ uses ASCII-48."
+  },
+  {
+    "id": "nfeKey.getInfo",
+    "domain": "nfeKey",
+    "op": "getInfo",
+    "family": "fiscal-keys",
+    "kind": "inspect",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "nfe-nt-2025-002",
+      "nfe-ntcj-2025-001",
+      "dr-a16"
+    ],
+    "note": "DEC-60: layout from the NT, cited by the secondary compilation; alphanumeric CNPJ uses ASCII-48."
+  },
+  {
+    "id": "nfeKey.isValid",
+    "domain": "nfeKey",
+    "op": "isValid",
+    "family": "fiscal-keys",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "nfe-nt-2025-002",
+      "nfe-ntcj-2025-001",
+      "dr-a16"
+    ],
+    "note": "DEC-60: layout from the NT, cited by the secondary compilation; alphanumeric CNPJ uses ASCII-48."
+  },
+  {
+    "id": "nfeKey.parse",
+    "domain": "nfeKey",
+    "op": "parse",
+    "family": "fiscal-keys",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "nfe-nt-2025-002",
+      "nfe-ntcj-2025-001",
+      "dr-a16"
+    ],
+    "note": "DEC-60: layout from the NT, cited by the secondary compilation; alphanumeric CNPJ uses ASCII-48."
+  }
+]

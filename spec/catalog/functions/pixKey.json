@@ -1,0 +1,50 @@
+[
+  {
+    "id": "pixKey.getInfo",
+    "domain": "pixKey",
+    "op": "getInfo",
+    "family": "payments",
+    "kind": "inspect",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "bcb-manual-iniciacao-pix",
+      "bcb-manual-dict",
+      "dr-a15"
+    ],
+    "note": "DEC-148: formats from the DICT manual (read) and dr-a15. Registration is not checked (DEC-60, partial hold)."
+  },
+  {
+    "id": "pixKey.isValid",
+    "domain": "pixKey",
+    "op": "isValid",
+    "family": "payments",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [
+      {
+        "item": "DICT validity rule (Manual Operacional DICT v8.5)",
+        "decision": "DEC-60",
+        "behaviour": "format checks only"
+      }
+    ],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "bcb-manual-iniciacao-pix",
+      "bcb-manual-dict",
+      "dr-a15"
+    ],
+    "note": "DEC-148: formats from the DICT manual (read) and dr-a15. Registration is not checked (DEC-60, partial hold)."
+  }
+]

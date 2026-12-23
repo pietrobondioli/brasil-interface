@@ -1,0 +1,107 @@
+[
+  {
+    "id": "legalProcess.format",
+    "domain": "legalProcess",
+    "op": "format",
+    "family": "legal-and-registries",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "res-cnj-65-2008",
+      "dr-a19",
+      "cnj-res-477-2022"
+    ],
+    "note": "DEC-64: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
+  },
+  {
+    "id": "legalProcess.generate",
+    "domain": "legalProcess",
+    "op": "generate",
+    "family": "legal-and-registries",
+    "kind": "generate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "res-cnj-65-2008",
+      "dr-a19",
+      "cnj-res-477-2022"
+    ],
+    "note": "DEC-64: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
+  },
+  {
+    "id": "legalProcess.getInfo",
+    "domain": "legalProcess",
+    "op": "getInfo",
+    "family": "legal-and-registries",
+    "kind": "inspect",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "res-cnj-65-2008",
+      "dr-a19",
+      "cnj-res-477-2022"
+    ],
+    "note": "DEC-64: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
+  },
+  {
+    "id": "legalProcess.isValid",
+    "domain": "legalProcess",
+    "op": "isValid",
+    "family": "legal-and-registries",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "res-cnj-65-2008",
+      "dr-a19",
+      "cnj-res-477-2022"
+    ],
+    "note": "DEC-64: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
+  },
+  {
+    "id": "legalProcess.parse",
+    "domain": "legalProcess",
+    "op": "parse",
+    "family": "legal-and-registries",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "res-cnj-65-2008",
+      "dr-a19",
+      "cnj-res-477-2022"
+    ],
+    "note": "DEC-64: annex examples fail mod 97 and must not be vectors; check is mod 97 == 1."
+  }
+]

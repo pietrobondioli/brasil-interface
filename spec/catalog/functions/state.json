@@ -1,0 +1,178 @@
+[
+  {
+    "id": "state.getByIbgeCode",
+    "domain": "state",
+    "op": "getByIbgeCode",
+    "family": "territory",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "ibge-localidades-api",
+      "decreto-2784-1913",
+      "lei-11662-2008",
+      "lei-12876-2013"
+    ],
+    "note": "UF list, regions, capitals, time zones."
+  },
+  {
+    "id": "state.getCapital",
+    "domain": "state",
+    "op": "getCapital",
+    "family": "territory",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "unconfirmed",
+    "sources": [
+      "ibge-localidades-api",
+      "decreto-2784-1913",
+      "lei-11662-2008",
+      "lei-12876-2013"
+    ],
+    "note": "UF list, regions, capitals, time zones."
+  },
+  {
+    "id": "state.getCodeByName",
+    "domain": "state",
+    "op": "getCodeByName",
+    "family": "territory",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "ibge-localidades-api",
+      "decreto-2784-1913",
+      "lei-11662-2008",
+      "lei-12876-2013"
+    ],
+    "note": "UF list, regions, capitals, time zones."
+  },
+  {
+    "id": "state.getNameByCode",
+    "domain": "state",
+    "op": "getNameByCode",
+    "family": "territory",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "ibge-localidades-api",
+      "decreto-2784-1913",
+      "lei-11662-2008",
+      "lei-12876-2013"
+    ],
+    "note": "UF list, regions, capitals, time zones."
+  },
+  {
+    "id": "state.getRegions",
+    "domain": "state",
+    "op": "getRegions",
+    "family": "territory",
+    "kind": "list",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "ibge-localidades-api",
+      "decreto-2784-1913",
+      "lei-11662-2008",
+      "lei-12876-2013"
+    ],
+    "note": "UF list, regions, capitals, time zones."
+  },
+  {
+    "id": "state.getTimezone",
+    "domain": "state",
+    "op": "getTimezone",
+    "family": "territory",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "ibge-localidades-api",
+      "decreto-2784-1913",
+      "lei-11662-2008",
+      "lei-12876-2013"
+    ],
+    "note": "UF list, regions, capitals, time zones."
+  },
+  {
+    "id": "state.list",
+    "domain": "state",
+    "op": "list",
+    "family": "territory",
+    "kind": "list",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "ibge-localidades-api",
+      "decreto-2784-1913",
+      "lei-11662-2008",
+      "lei-12876-2013"
+    ],
+    "note": "UF list, regions, capitals, time zones."
+  },
+  {
+    "id": "state.listByRegion",
+    "domain": "state",
+    "op": "listByRegion",
+    "family": "territory",
+    "kind": "list",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "ibge-localidades-api",
+      "decreto-2784-1913",
+      "lei-11662-2008",
+      "lei-12876-2013"
+    ],
+    "note": "UF list, regions, capitals, time zones."
+  }
+]

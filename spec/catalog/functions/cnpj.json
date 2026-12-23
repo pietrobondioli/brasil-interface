@@ -1,0 +1,107 @@
+[
+  {
+    "id": "cnpj.format",
+    "domain": "cnpj",
+    "op": "format",
+    "family": "check-digit-documents",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "rfb-faq-cnpj-alfa",
+      "in-rfb-2229-2024",
+      "dr-a1"
+    ],
+    "note": "Alphanumeric supported; lower-case letters are upper-cased first (DEC-13). Remainder 0/1 -> 0 implied by FAQ examples, not stated; confirm with Receita."
+  },
+  {
+    "id": "cnpj.generate",
+    "domain": "cnpj",
+    "op": "generate",
+    "family": "check-digit-documents",
+    "kind": "generate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "rfb-faq-cnpj-alfa",
+      "in-rfb-2229-2024",
+      "dr-a1"
+    ],
+    "note": "Alphanumeric supported; lower-case letters are upper-cased first (DEC-13). Remainder 0/1 -> 0 implied by FAQ examples, not stated; confirm with Receita."
+  },
+  {
+    "id": "cnpj.getInfo",
+    "domain": "cnpj",
+    "op": "getInfo",
+    "family": "check-digit-documents",
+    "kind": "inspect",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "rfb-faq-cnpj-alfa",
+      "in-rfb-2229-2024",
+      "dr-a1"
+    ],
+    "note": "DEC-145: positions sourced (rfb-faq-cnpj-alfa Q23, Q24); record field names are a proposal (open point 6)."
+  },
+  {
+    "id": "cnpj.isValid",
+    "domain": "cnpj",
+    "op": "isValid",
+    "family": "check-digit-documents",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "rfb-faq-cnpj-alfa",
+      "in-rfb-2229-2024",
+      "dr-a1"
+    ],
+    "note": "Alphanumeric supported; lower-case letters are upper-cased first (DEC-13). Remainder 0/1 -> 0 implied by FAQ examples, not stated; confirm with Receita."
+  },
+  {
+    "id": "cnpj.parse",
+    "domain": "cnpj",
+    "op": "parse",
+    "family": "check-digit-documents",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "rfb-faq-cnpj-alfa",
+      "in-rfb-2229-2024",
+      "dr-a1"
+    ],
+    "note": "Alphanumeric supported; lower-case letters are upper-cased first (DEC-13). Remainder 0/1 -> 0 implied by FAQ examples, not stated; confirm with Receita."
+  }
+]

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "bank.getByCode",
+    "domain": "bank",
+    "op": "getByCode",
+    "family": "payments",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "bcb-participantes-str"
+    ],
+    "note": "DEC-66: ParticipantesSTR.csv is ODbL; ship with notice."
+  },
+  {
+    "id": "bank.getByIspb",
+    "domain": "bank",
+    "op": "getByIspb",
+    "family": "payments",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "bcb-participantes-str"
+    ],
+    "note": "DEC-66: ParticipantesSTR.csv is ODbL; ship with notice."
+  },
+  {
+    "id": "bank.list",
+    "domain": "bank",
+    "op": "list",
+    "family": "payments",
+    "kind": "list",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "bcb-participantes-str"
+    ],
+    "note": "DEC-66: ParticipantesSTR.csv is ODbL; ship with notice."
+  }
+]

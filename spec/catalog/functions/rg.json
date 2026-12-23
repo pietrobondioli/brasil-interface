@@ -1,0 +1,88 @@
+[
+  {
+    "id": "rg.format",
+    "domain": "rg",
+    "op": "format",
+    "family": "check-digit-documents",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "decreto-10977-2022",
+      "dr-a5"
+    ],
+    "note": "DEC-56: SP, RJ, MG check digits as consensus; other UFs format only. No RG vector from a real document yet."
+  },
+  {
+    "id": "rg.generate",
+    "domain": "rg",
+    "op": "generate",
+    "family": "check-digit-documents",
+    "kind": "generate",
+    "package": "core",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "decreto-10977-2022",
+      "dr-a5"
+    ],
+    "note": "SP, RJ, MG only (DEC-56); other UFs raise unsupported. DEC-56: SP, RJ, MG check digits as consensus; other UFs format only. No RG vector from a real document yet."
+  },
+  {
+    "id": "rg.isValid",
+    "domain": "rg",
+    "op": "isValid",
+    "family": "check-digit-documents",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [
+      {
+        "item": "Check digit for UFs other than SP, RJ, MG",
+        "decision": "DEC-56",
+        "behaviour": "format-only check; option checkDigit raises unsupported"
+      }
+    ],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "decreto-10977-2022",
+      "dr-a5"
+    ],
+    "note": "DEC-56: SP, RJ, MG check digits as consensus; other UFs format only. No RG vector from a real document yet."
+  },
+  {
+    "id": "rg.parse",
+    "domain": "rg",
+    "op": "parse",
+    "family": "check-digit-documents",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "decreto-10977-2022",
+      "dr-a5"
+    ],
+    "note": "DEC-56: SP, RJ, MG check digits as consensus; other UFs format only. No RG vector from a real document yet."
+  }
+]

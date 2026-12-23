@@ -1,0 +1,64 @@
+[
+  {
+    "id": "pixCode.build",
+    "domain": "pixCode",
+    "op": "build",
+    "family": "payments",
+    "kind": "build",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "bcb-manual-iniciacao-pix",
+      "bcb-manual-brcode"
+    ],
+    "note": "DEC-83, DEC-91: Pix BR Code (static and dynamic parse, static build). CRC-16/CCITT-FALSE over the payload up to and including 6304; checked against the four payloads printed in the manuals."
+  },
+  {
+    "id": "pixCode.getInfo",
+    "domain": "pixCode",
+    "op": "getInfo",
+    "family": "payments",
+    "kind": "inspect",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "bcb-manual-iniciacao-pix",
+      "bcb-manual-brcode",
+      "dr-a15"
+    ],
+    "note": "DEC-83, DEC-91: Pix BR Code (static and dynamic parse, static build). CRC-16/CCITT-FALSE over the payload up to and including 6304; checked against the four payloads printed in the manuals."
+  },
+  {
+    "id": "pixCode.isValid",
+    "domain": "pixCode",
+    "op": "isValid",
+    "family": "payments",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "bcb-manual-iniciacao-pix",
+      "bcb-manual-brcode",
+      "dr-a15"
+    ],
+    "note": "DEC-83, DEC-91: Pix BR Code (static and dynamic parse, static build). CRC-16/CCITT-FALSE over the payload up to and including 6304; checked against the four payloads printed in the manuals."
+  }
+]

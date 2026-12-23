@@ -1,0 +1,211 @@
+[
+  {
+    "id": "brasilApi.cnpj",
+    "domain": "brasilApi",
+    "op": "cnpj",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53."
+  },
+  {
+    "id": "brasilApi.banks",
+    "domain": "brasilApi",
+    "op": "banks",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53."
+  },
+  {
+    "id": "brasilApi.ddd",
+    "domain": "brasilApi",
+    "op": "ddd",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53."
+  },
+  {
+    "id": "brasilApi.holidays",
+    "domain": "brasilApi",
+    "op": "holidays",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53."
+  },
+  {
+    "id": "brasilApi.fipe",
+    "domain": "brasilApi",
+    "op": "fipe",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53."
+  },
+  {
+    "id": "brasilApi.isbn",
+    "domain": "brasilApi",
+    "op": "isbn",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53."
+  },
+  {
+    "id": "brasilApi.ncm",
+    "domain": "brasilApi",
+    "op": "ncm",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53."
+  },
+  {
+    "id": "brasilApi.pixParticipants",
+    "domain": "brasilApi",
+    "op": "pixParticipants",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53."
+  },
+  {
+    "id": "brasilApi.registroBrAvailability",
+    "domain": "brasilApi",
+    "op": "registroBrAvailability",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53. Availability lookup, not RDAP (RDAP terms bar redistribution, DEC-66)."
+  },
+  {
+    "id": "brasilApi.rates",
+    "domain": "brasilApi",
+    "op": "rates",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53."
+  },
+  {
+    "id": "brasilApi.cptec",
+    "domain": "brasilApi",
+    "op": "cptec",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [
+      "brasilapi"
+    ],
+    "note": "DEC-53."
+  }
+]

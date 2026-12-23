@@ -1,0 +1,16 @@
+{
+  "id": "data.isbnRanges",
+  "table": "ISBN ranges",
+  "sources": [
+    "isbn-international"
+  ],
+  "licence": "ISBN International terms (check)",
+  "usedBy": [
+    "isbn.*"
+  ],
+  "partialHolds": [],
+  "status": "ship",
+  "hold": null,
+  "doc": "pending",
+  "provenance": "unverified"
+}

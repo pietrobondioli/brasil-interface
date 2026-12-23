@@ -1,0 +1,73 @@
+[
+  {
+    "id": "bcbSgs.getSeries",
+    "domain": "bcbSgs",
+    "op": "getSeries",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "unconfirmed",
+    "sources": [
+      "bcb-sgs-rest",
+      "dr-parte"
+    ],
+    "note": "DEC-52, DEC-67, DEC-89. REST; ranges split into 10-year windows (BCB answers 406 above 10 years for daily series)."
+  },
+  {
+    "id": "bcbSgs.selic",
+    "domain": "bcbSgs",
+    "op": "selic",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [],
+    "note": "DEC-52, DEC-67. Lead: series 11."
+  },
+  {
+    "id": "bcbSgs.ipca",
+    "domain": "bcbSgs",
+    "op": "ipca",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [],
+    "note": "DEC-52, DEC-67. Lead: series 433 (live only, no source names it)."
+  },
+  {
+    "id": "bcbSgs.cdi",
+    "domain": "bcbSgs",
+    "op": "cdi",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [],
+    "note": "DEC-52, DEC-67."
+  }
+]

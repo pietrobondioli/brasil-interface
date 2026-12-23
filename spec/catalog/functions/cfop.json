@@ -1,0 +1,82 @@
+[
+  {
+    "id": "cfop.format",
+    "domain": "cfop",
+    "op": "format",
+    "family": "tax-and-classification-tables",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "confaz-cfop-1-6-24",
+      "confaz-cvsn-1970"
+    ],
+    "note": "Anexo II (CFOP) from the Convênio 1-6.24 page, with Ajuste SINIEF 39/25 (effective 01.02.26). Anexo II header in the consolidated text."
+  },
+  {
+    "id": "cfop.get",
+    "domain": "cfop",
+    "op": "get",
+    "family": "tax-and-classification-tables",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "confaz-cfop-1-6-24",
+      "confaz-cvsn-1970"
+    ],
+    "note": "Anexo II (CFOP) from the Convênio 1-6.24 page, with Ajuste SINIEF 39/25 (effective 01.02.26). Anexo II header in the consolidated text."
+  },
+  {
+    "id": "cfop.isValid",
+    "domain": "cfop",
+    "op": "isValid",
+    "family": "tax-and-classification-tables",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "confaz-cfop-1-6-24",
+      "confaz-cvsn-1970"
+    ],
+    "note": "Anexo II (CFOP) from the Convênio 1-6.24 page, with Ajuste SINIEF 39/25 (effective 01.02.26). Anexo II header in the consolidated text."
+  },
+  {
+    "id": "cfop.parse",
+    "domain": "cfop",
+    "op": "parse",
+    "family": "tax-and-classification-tables",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "confaz-cfop-1-6-24",
+      "confaz-cvsn-1970"
+    ],
+    "note": "Anexo II (CFOP) from the Convênio 1-6.24 page, with Ajuste SINIEF 39/25 (effective 01.02.26). Anexo II header in the consolidated text."
+  }
+]

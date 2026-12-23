@@ -1,0 +1,18 @@
+{
+  "id": "data.areaCodes",
+  "table": "Area codes (67 DDDs) and municipality to DDD",
+  "sources": [
+    "anatel-pgcn"
+  ],
+  "licence": "Anatel open data",
+  "usedBy": [
+    "areaCode.*",
+    "phone.*",
+    "pixKey (strict)"
+  ],
+  "partialHolds": [],
+  "status": "ship",
+  "hold": null,
+  "doc": "written",
+  "provenance": "consensus"
+}

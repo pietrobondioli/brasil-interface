@@ -1,0 +1,42 @@
+[
+  {
+    "id": "serviceItem.get",
+    "domain": "serviceItem",
+    "op": "get",
+    "family": "tax-and-classification-tables",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "lc-116-2003",
+      "lc-214-2025"
+    ],
+    "note": "LC 116/2003 lista anexa, 205 distinct subitems (213 rows; 8 printed twice). LC 157/2016 wording where printed. LC 214/2025 does not change the list (DEC-130, DEC-131)."
+  },
+  {
+    "id": "serviceItem.isValid",
+    "domain": "serviceItem",
+    "op": "isValid",
+    "family": "tax-and-classification-tables",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "lc-116-2003",
+      "lc-214-2025"
+    ],
+    "note": "LC 116/2003 lista anexa, 205 distinct subitems (213 rows; 8 printed twice). LC 157/2016 wording where printed. LC 214/2025 does not change the list (DEC-130, DEC-131)."
+  }
+]

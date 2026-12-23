@@ -1,0 +1,21 @@
+[
+  {
+    "id": "number.convertToWords",
+    "domain": "number",
+    "op": "convertToWords",
+    "family": "words-and-text",
+    "kind": "convert",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "dr-a18"
+    ],
+    "note": "DEC-60: our own words spec."
+  }
+]
