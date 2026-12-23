@@ -23,8 +23,8 @@
     {
       "id": "bcbPtax.R1",
       "text": {
-        "pt-BR": "`currency` é um texto (C-NORM-1; outro valor, ou texto com surrogate isolado, gera `invalid_input`). Mais de 256 pontos de código (C-NORM-8) gera `invalid_input`. Tira os espaços das pontas (C-NORM-2) e põe em maiúsculas as letras ASCII (C-NORM-5). O que sobra tem de ser exatamente três letras ASCII `A` a `Z`; senão gera `invalid_argument` (campo `currency`) antes de qualquer requisição. Qualquer código de três letras é enviado: quem decide quais códigos são publicados é o BCB (R5).",
-        "en": "`currency` is a string (C-NORM-1; any other value, or text with a lone surrogate, raises `invalid_input`). More than 256 code points (C-NORM-8) raises `invalid_input`. It is trimmed (C-NORM-2) and its ASCII letters are upper-cased (C-NORM-5). What is left must be exactly three ASCII letters `A` to `Z`, else `invalid_argument` (field `currency`) before any request. Any three letters are sent: the BCB decides which codes it publishes (R5)."
+        "pt-BR": "`currency` é um texto (C-NORM-1; outro valor, ou texto com surrogate isolado, gera `invalid_input`). Mais de 256 pontos de código (C-NORM-8) gera `invalid_argument` (campo `currency`), como qualquer `currency` malformado. Tira os espaços das pontas (C-NORM-2) e põe em maiúsculas as letras ASCII (C-NORM-5). O que sobra tem de ser exatamente três letras ASCII `A` a `Z`; senão gera `invalid_argument` (campo `currency`) antes de qualquer requisição. Qualquer código de três letras é enviado: quem decide quais códigos são publicados é o BCB (R5).",
+        "en": "`currency` is a string (C-NORM-1; any other value, or text with a lone surrogate, raises `invalid_input`). More than 256 code points (C-NORM-8) raises `invalid_argument` (field `currency`), like any other malformed `currency`. It is trimmed (C-NORM-2) and its ASCII letters are upper-cased (C-NORM-5). What is left must be exactly three ASCII letters `A` to `Z`, else `invalid_argument` (field `currency`) before any request. Any three letters are sent: the BCB decides which codes it publishes (R5)."
       },
       "provenance": "convention",
       "sources": []
