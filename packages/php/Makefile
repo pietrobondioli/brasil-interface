@@ -25,7 +25,7 @@ lint: ## PHPStan level max
 
 test: ## Every test with no coverage driver, then the covered group under Xdebug path coverage; gates lines and branches at 100%. Tests tagged skip-coverage add no line or branch that the covered group misses; every other test is covered by default
 	XDEBUG_MODE=off $(BIN)/phpunit --no-coverage
-	XDEBUG_MODE=coverage $(BIN)/phpunit --exclude-group skip-coverage
+	php -d memory_limit=-1 bin/covered.php
 	php bin/check-coverage.php lines,conditionals
 
 # DIFF_BASE=<ref> (a branch run): mutate only the lines changed since that ref, and write no score.
