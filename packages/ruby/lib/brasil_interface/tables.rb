@@ -152,6 +152,15 @@ module BrasilInterface
       "99" => "MA"
     }
     PHONE_AREA_CODES.each_value(&:freeze).freeze
+    # state.R3
+    STATE_REGIONS = {
+      "CO" => "Centro-Oeste",
+      "N" => "Norte",
+      "NE" => "Nordeste",
+      "S" => "Sul",
+      "SE" => "Sudeste"
+    }
+    STATE_REGIONS.each_value(&:freeze).freeze
     # voterId.R3
     VOTER_ID_UF_CODES = {
       "01" => "SP",

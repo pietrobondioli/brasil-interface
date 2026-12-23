@@ -31,11 +31,13 @@ from brasil_interface import (
     municipality,
     nfe_key,
     nfse_key,
+    passport,
     phone,
     pis,
     pix_code,
     renavam,
     rg,
+    state,
     voter_id,
 )
 
@@ -67,11 +69,13 @@ MODULES = (
     municipality,
     nfe_key,
     nfse_key,
+    passport,
     phone,
     pis,
     pix_code,
     renavam,
     rg,
+    state,
     voter_id,
 )
 

@@ -31,11 +31,13 @@ import (
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/municipality"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/nfekey"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/nfsekey"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/passport"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/phone"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/pis"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/pixcode"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/renavam"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/rg"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/state"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/voterid"
 )
 
@@ -666,6 +668,30 @@ var registry = map[string]entry{
 		}
 		return nfsekey.GetInfo(v0)
 	},
+	"passport.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return passport.IsValid(v0), nil
+	},
+	"passport.format": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return passport.Format(v0)
+	},
+	"passport.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return passport.Parse(v0)
+	},
+	"passport.generate": func(_ []any, _ map[string]any) (any, error) {
+		return passport.Generate(), nil
+	},
 	"phone.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
@@ -802,6 +828,59 @@ var registry = map[string]entry{
 		opts = append(opts, opts1...)
 		return rg.Generate(opts...)
 	},
+	"state.getByIbgeCode": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		v, ok := state.GetByIbgeCode(v0)
+		if !ok {
+			return nil, nil
+		}
+		return v, nil
+	},
+	"state.getNameByCode": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		v, ok := state.GetNameByCode(v0)
+		if !ok {
+			return nil, nil
+		}
+		return v, nil
+	},
+	"state.getCodeByName": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		v, ok := state.GetCodeByName(v0)
+		if !ok {
+			return nil, nil
+		}
+		return v, nil
+	},
+	"state.getTimezone": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return state.GetTimezone(v0)
+	},
+	"state.list": func(_ []any, _ map[string]any) (any, error) {
+		return state.List(), nil
+	},
+	"state.listByRegion": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return state.ListByRegion(v0)
+	},
+	"state.getRegions": func(_ []any, _ map[string]any) (any, error) {
+		return state.GetRegions(), nil
+	},
 	"voterId.isValid": func(a []any, o map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
@@ -917,6 +996,10 @@ var optionKeys = map[string][]string{
 	"nfseKey.getInfo":                      {},
 	"nfseKey.isValid":                      {},
 	"nfseKey.parse":                        {},
+	"passport.format":                      {},
+	"passport.generate":                    {},
+	"passport.isValid":                     {},
+	"passport.parse":                       {},
 	"phone.format":                         {},
 	"phone.generate":                       {"formatted"},
 	"phone.isValid":                        {},
@@ -934,6 +1017,13 @@ var optionKeys = map[string][]string{
 	"rg.generate":                          {"formatted", "uf"},
 	"rg.isValid":                           {"checkDigit"},
 	"rg.parse":                             {},
+	"state.getByIbgeCode":                  {},
+	"state.getCodeByName":                  {},
+	"state.getNameByCode":                  {},
+	"state.getRegions":                     {},
+	"state.getTimezone":                    {},
+	"state.list":                           {},
+	"state.listByRegion":                   {},
 	"voterId.generate":                     {},
 	"voterId.getInfo":                      {},
 	"voterId.isValid":                      {"mode"},
@@ -1022,6 +1112,10 @@ var (
 	_ func(string) bool                                              = nfsekey.IsValid
 	_ func(string) (string, error)                                   = nfsekey.Parse
 	_ func(string) (nfsekey.Info, error)                             = nfsekey.GetInfo
+	_ func(string) bool                                              = passport.IsValid
+	_ func(string) (string, error)                                   = passport.Format
+	_ func(string) (string, error)                                   = passport.Parse
+	_ func() string                                                  = passport.Generate
 	_ func(string) bool                                              = phone.IsValid
 	_ func(string) (string, error)                                   = phone.Format
 	_ func(...phone.GenerateOption) string                           = phone.Generate
@@ -1039,6 +1133,13 @@ var (
 	_ func(string, string) (string, error)                           = rg.Format
 	_ func(string, string) (string, error)                           = rg.Parse
 	_ func(...rg.GenerateOption) (string, error)                     = rg.Generate
+	_ func(string) (state.Info, bool)                                = state.GetByIbgeCode
+	_ func(string) (string, bool)                                    = state.GetNameByCode
+	_ func(string) (string, bool)                                    = state.GetCodeByName
+	_ func(string) (string, error)                                   = state.GetTimezone
+	_ func() []state.Info                                            = state.List
+	_ func(string) ([]state.Info, error)                             = state.ListByRegion
+	_ func() []state.RegionInfo                                      = state.GetRegions
 	_ func(string, ...voterid.IsValidOption) bool                    = voterid.IsValid
 	_ func(string) (string, error)                                   = voterid.Parse
 	_ func() string                                                  = voterid.Generate

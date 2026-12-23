@@ -9,9 +9,6 @@ import org.jspecify.annotations.Nullable;
 public final class Municipality {
   private static final Normalise.Shape CODE =
       new Normalise.Shape("", false, Pattern.compile("[0-9]{7}"), "municipality.R1");
-  // The accented letters that fold, and the base letter of each (C-NORM-10).
-  private static final String ACCENTED = "áàâãäÁÀÂÃÄçÇéêÉÊíÍóôõÓÔÕúüÚÜ";
-  private static final String PLAIN = "aaaaaaaaaa" + "cc" + "eeee" + "ii" + "oooooo" + "uuuu";
   private static final List<MunicipalityInfo> ROWS = parse(MunicipalityMunicipalitiesData.ROWS);
 
   private Municipality() {}
@@ -35,25 +32,14 @@ public final class Municipality {
     if (wanted.isEmpty()) {
       return Optional.empty();
     }
-    String key = fold(wanted.get());
+    String key = Normalise.fold(wanted.get());
     return ROWS.stream()
-        .filter(r -> r.uf().equals(state) && fold(r.name()).equals(key))
+        .filter(r -> r.uf().equals(state) && Normalise.fold(r.name()).equals(key))
         .map(MunicipalityInfo::code)
         .findFirst();
   }
 
   private static List<MunicipalityInfo> parse(List<String> blocks) {
     return Rows.of(blocks).stream().map(c -> new MunicipalityInfo(c[0], c[1], c[2])).toList();
-  }
-
-  /** The form two names compare in: one space between words, no accents, ASCII lower case (R3). */
-  private static String fold(String name) {
-    StringBuilder out = new StringBuilder();
-    for (char c : Normalise.collapse(name).toCharArray()) {
-      char lower = c >= 'A' && c <= 'Z' ? (char) (c + 32) : c;
-      int at = ACCENTED.indexOf(lower);
-      out.append(at < 0 ? lower : PLAIN.charAt(at));
-    }
-    return out.toString();
   }
 }

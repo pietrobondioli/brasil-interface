@@ -22,7 +22,10 @@ export default function TryItWidget({ locale, domain, op, kind, embedded = true 
   const isGenerate = kind === 'generate';
   const isPixBuild = domain === 'pixCode' && op === 'build';
   const isGetHolidays = domain === 'date' && op === 'getHolidays';
-  const takesNoInput = domain === 'bank' && op === 'list';
+  const takesNoInput =
+    (domain === 'bank' && op === 'list') ||
+    (domain === 'state' && (op === 'list' || op === 'getRegions')) ||
+    (domain === 'passport' && op === 'generate');
   const needsUfRequired =
     domain === 'ie' || (domain === 'municipality' && op === 'getCodeByName') || (domain === 'rg' && !isGenerate);
   const acceptsUfOptional = domain === 'date' || (domain === 'rg' && isGenerate);

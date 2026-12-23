@@ -295,6 +295,42 @@ export function getPresets(domain: string, op: string, locale: Locale = 'pt-BR')
       { label: 'ABC1D23', patch: { value: 'ABC1D23' } },
     ],
     'licensePlate.convertToMercosul': [{ label: 'ABC-1234', patch: { value: 'ABC-1234' } }],
+    'state.getByIbgeCode': [
+      { label: '35 (São Paulo)', patch: { value: '35' } },
+      { label: '53 (Distrito Federal)', patch: { value: '53' } },
+      { label: '99', patch: { value: '99' } },
+    ],
+    'state.getNameByCode': [
+      { label: '35 (São Paulo)', patch: { value: '35' } },
+      { label: '11 (Rondônia)', patch: { value: '11' } },
+    ],
+    'state.getCodeByName': [
+      { label: 'Pará', patch: { value: 'Pará' } },
+      { label: 'sao  paulo', patch: { value: 'sao  paulo' } },
+    ],
+    'state.getTimezone': [
+      { label: 'SP', patch: { value: 'SP' } },
+      { label: 'AC', patch: { value: 'AC' } },
+      { label: 'AM', patch: { value: 'AM' } },
+    ],
+    'state.listByRegion': [
+      { label: 'SE', patch: { value: 'SE' } },
+      { label: 'CO', patch: { value: 'CO' } },
+      { label: 'XX', patch: { value: 'XX' } },
+    ],
+    'passport.isValid': [
+      { label: 'CS265436', patch: { value: 'CS265436' } },
+      { label: 'cs 265436', patch: { value: 'cs 265436' } },
+      { label: 'C5265436', patch: { value: 'C5265436' } },
+    ],
+    'passport.format': [
+      { label: 'cs 265436', patch: { value: 'cs 265436' } },
+      { label: 'CS26543', patch: { value: 'CS26543' } },
+    ],
+    'passport.parse': [
+      { label: 'AB 123456', patch: { value: 'AB 123456' } },
+      { label: '1H123456', patch: { value: '1H123456' } },
+    ],
   };
   return table[`${domain}.${op}`] ?? [];
 }

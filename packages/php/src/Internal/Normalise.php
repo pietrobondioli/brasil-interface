@@ -119,4 +119,41 @@ final class Normalise
         return self::canonical($value, $separators, $pattern, $upper)
             ?? throw new BrasilInterfaceException(ErrorKind::InvalidInput, $fn, "{$fn}: value has the wrong shape", rule: $rule);
     }
+
+    /** The accented letters that fold, by base letter (C-NORM-10). */
+    private const ACCENTS = [
+        'a' => 'áàâãäÁÀÂÃÄ',
+        'c' => 'çÇ',
+        'e' => 'éêÉÊ',
+        'i' => 'íÍ',
+        'o' => 'óôõÓÔÕ',
+        'u' => 'úüÚÜ',
+    ];
+
+    /**
+     * Each accented letter, as the base letter it folds to. Build it once and pass it to `foldName`.
+     *
+     * @return array<string, string>
+     */
+    public static function accents(): array
+    {
+        $map = [];
+        foreach (self::ACCENTS as $base => $letters) {
+            foreach (\mb_str_split($letters) as $letter) {
+                $map[$letter] = $base;
+            }
+        }
+
+        return $map;
+    }
+
+    /**
+     * The form two names compare in: one space between words, no accents, ASCII lower case (C-NORM-10, DEC-45).
+     *
+     * @param array<string, string> $accents from `accents()`
+     */
+    public static function foldName(string $name, array $accents): string
+    {
+        return \strtr(\strtolower(self::collapse($name)), $accents);
+    }
 }

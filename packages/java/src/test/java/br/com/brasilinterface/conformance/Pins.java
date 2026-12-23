@@ -29,11 +29,13 @@ import br.com.brasilinterface.LicensePlate;
 import br.com.brasilinterface.Municipality;
 import br.com.brasilinterface.NfeKey;
 import br.com.brasilinterface.NfseKey;
+import br.com.brasilinterface.Passport;
 import br.com.brasilinterface.Phone;
 import br.com.brasilinterface.Pis;
 import br.com.brasilinterface.PixCode;
 import br.com.brasilinterface.Renavam;
 import br.com.brasilinterface.Rg;
+import br.com.brasilinterface.State;
 import br.com.brasilinterface.VoterId;
 import java.util.List;
 import java.util.Optional;
@@ -151,6 +153,10 @@ final class Pins {
   static final Function<String, Boolean> NFSE_KEY_IS_VALID = NfseKey::isValid;
   static final Function<String, String> NFSE_KEY_PARSE = NfseKey::parse;
   static final Function<String, NfseKey.NfseKeyInfo> NFSE_KEY_GET_INFO = NfseKey::getInfo;
+  static final Function<String, Boolean> PASSPORT_IS_VALID = Passport::isValid;
+  static final Function<String, String> PASSPORT_FORMAT = Passport::format;
+  static final Function<String, String> PASSPORT_PARSE = Passport::parse;
+  static final Supplier<String> PASSPORT_GENERATE = Passport::generate;
   static final Function<String, Boolean> PHONE_IS_VALID = Phone::isValid;
   static final Function<String, String> PHONE_FORMAT = Phone::format;
   static final Supplier<String> PHONE_GENERATE = Phone::generate;
@@ -175,6 +181,14 @@ final class Pins {
   static final BiFunction<String, String, String> RG_PARSE = Rg::parse;
   static final Supplier<String> RG_GENERATE = Rg::generate;
   static final Function<Rg.GenerateOptions, String> RG_GENERATE_WITH_OPTIONS = Rg::generate;
+  static final Function<String, Optional<State.StateInfo>> STATE_GET_BY_IBGE_CODE =
+      State::getByIbgeCode;
+  static final Function<String, Optional<String>> STATE_GET_NAME_BY_CODE = State::getNameByCode;
+  static final Function<String, Optional<String>> STATE_GET_CODE_BY_NAME = State::getCodeByName;
+  static final Function<String, String> STATE_GET_TIMEZONE = State::getTimezone;
+  static final Supplier<List<State.StateInfo>> STATE_LIST = State::list;
+  static final Function<String, List<State.StateInfo>> STATE_LIST_BY_REGION = State::listByRegion;
+  static final Supplier<List<State.RegionInfo>> STATE_GET_REGIONS = State::getRegions;
   static final Function<String, Boolean> VOTER_ID_IS_VALID = VoterId::isValid;
   static final BiFunction<String, VoterId.IsValidOptions, Boolean> VOTER_ID_IS_VALID_WITH_OPTIONS =
       VoterId::isValid;

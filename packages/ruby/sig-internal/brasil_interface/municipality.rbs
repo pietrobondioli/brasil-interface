@@ -1,9 +1,5 @@
 module BrasilInterface
   module Municipality
-    private def self.fold: (String name) -> String
-    private def fold: (String name) -> String
     CODE: Normalise::Shape
-    ACCENTS: Hash[String, String]
-    BASE: Hash[String, String]
   end
 end

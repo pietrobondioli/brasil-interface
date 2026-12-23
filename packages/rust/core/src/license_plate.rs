@@ -116,10 +116,6 @@ fn letter_for(digit: char) -> char {
     char::from_u32(u32::from(digit) + u32::from(b'A' - b'0')).unwrap_or(digit)
 }
 
-fn letter() -> char {
-    char::from_digit(10 + random::below(26), 36).map_or('A', |c| c.to_ascii_uppercase())
-}
-
 fn digit() -> char {
     char::from_digit(random::below(10), 10).unwrap_or('0')
 }
@@ -159,7 +155,13 @@ pub fn generate_with(options: GenerateOptions) -> String {
     };
     let plate: String = pattern
         .chars()
-        .map(|slot| if slot == 'L' { letter() } else { digit() })
+        .map(|slot| {
+            if slot == 'L' {
+                random::upper_letter()
+            } else {
+                digit()
+            }
+        })
         .collect();
     if options.formatted {
         mask(mask_of(format), &plate)

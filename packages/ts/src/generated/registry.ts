@@ -26,11 +26,13 @@ import * as licensePlate from "../domains/licensePlate.js";
 import * as municipality from "../domains/municipality.js";
 import * as nfeKey from "../domains/nfeKey.js";
 import * as nfseKey from "../domains/nfseKey.js";
+import * as passport from "../domains/passport.js";
 import * as phone from "../domains/phone.js";
 import * as pis from "../domains/pis.js";
 import * as pixCode from "../domains/pixCode.js";
 import * as renavam from "../domains/renavam.js";
 import * as rg from "../domains/rg.js";
+import * as state from "../domains/state.js";
 import * as voterId from "../domains/voterId.js";
 
 /** One function: the option names it declares (any other key is invalid_argument) and its call. */
@@ -360,6 +362,22 @@ export const registry: Readonly<Record<string, Entry>> = {
     options: [],
     call: (a) => nfseKey.getInfo(a[0] as string),
   },
+  "passport.isValid": {
+    options: [],
+    call: (a) => passport.isValid(a[0] as string),
+  },
+  "passport.format": {
+    options: [],
+    call: (a) => passport.format(a[0] as string),
+  },
+  "passport.parse": {
+    options: [],
+    call: (a) => passport.parse(a[0] as string),
+  },
+  "passport.generate": {
+    options: [],
+    call: () => passport.generate(),
+  },
   "phone.isValid": {
     options: [],
     call: (a) => phone.isValid(a[0] as string),
@@ -427,6 +445,34 @@ export const registry: Readonly<Record<string, Entry>> = {
   "rg.generate": {
     options: ["uf", "formatted"],
     call: (_a, o) => rg.generate(o as rg.GenerateOptions),
+  },
+  "state.getByIbgeCode": {
+    options: [],
+    call: (a) => state.getByIbgeCode(a[0] as string),
+  },
+  "state.getNameByCode": {
+    options: [],
+    call: (a) => state.getNameByCode(a[0] as string),
+  },
+  "state.getCodeByName": {
+    options: [],
+    call: (a) => state.getCodeByName(a[0] as string),
+  },
+  "state.getTimezone": {
+    options: [],
+    call: (a) => state.getTimezone(a[0] as string),
+  },
+  "state.list": {
+    options: [],
+    call: () => state.list(),
+  },
+  "state.listByRegion": {
+    options: [],
+    call: (a) => state.listByRegion(a[0] as string),
+  },
+  "state.getRegions": {
+    options: [],
+    call: () => state.getRegions(),
   },
   "voterId.isValid": {
     options: ["mode"],

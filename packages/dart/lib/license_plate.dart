@@ -32,7 +32,6 @@ final class LicensePlateFormat {
   String toString() => 'LicensePlateFormat(format: $format)';
 }
 
-const String _letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 final RegExp _plate = RegExp(r'^[A-Z]{3}(?:[0-9][A-Z][0-9]{2}|[0-9]{4})$');
 final RegExp _mercosul = RegExp(r'^[A-Z]{3}[0-9][A-Z][0-9]{2}$');
 
@@ -99,10 +98,10 @@ String generate({
   bool formatted = false,
   PlateFormat plateFormat = PlateFormat.mercosul,
 }) {
-  final letters = randomChars(3, _letters);
+  final letters = randomChars(3, upperLetters);
   final plate = switch (plateFormat) {
     PlateFormat.mercosul =>
-      '$letters${randomChars(1, digits)}${randomChars(1, _letters)}'
+      '$letters${randomChars(1, digits)}${randomChars(1, upperLetters)}'
           '${randomChars(2, digits)}',
     PlateFormat.legacy => '$letters${randomChars(4, digits)}',
   };
