@@ -4,15 +4,15 @@
 
 module BrasilInterface
   module Apis
-    # Eval dispatch: function id to [call, option names] (generated, see tools/codegen/langs/ruby.py).
-    REGISTRY = {
-      "bcbSgs.getSeries" => [->(args, opts) { BcbSgs.public_send(:get_series, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "ibge.listStates" => [->(_args, opts) { Ibge.public_send(:list_states, **opts) }, %w[baseUrl timeout userAgent]],
-      "ibge.listRegions" => [->(_args, opts) { Ibge.public_send(:list_regions, **opts) }, %w[baseUrl timeout userAgent]],
-      "ibge.listMunicipalities" => [->(args, opts) { Ibge.public_send(:list_municipalities, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "ibge.getMunicipality" => [->(args, opts) { Ibge.public_send(:get_municipality, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "ibge.getCnae" => [->(args, opts) { Ibge.public_send(:get_cnae, *args, **opts) }, %w[baseUrl timeout userAgent]]
-    }
+    REGISTRY = {}
+  end
+end
+
+require_relative "registry/bcb_sgs"
+require_relative "registry/ibge"
+
+module BrasilInterface
+  module Apis
     REGISTRY.freeze
   end
 end

@@ -6,34 +6,15 @@ declare(strict_types=1);
 
 namespace BrasilInterface\Apis\Generated;
 
-use BrasilInterface\Apis\BcbSgs;
-use BrasilInterface\Apis\Ibge;
-
 /** Signature pins: PHPStan (level max) checks each closure against its method. Tests call check(). */
 final class Pins
 {
     /** @return list<\Closure> */
     public static function check(): array
     {
-        /** @var \Closure(mixed, string, string, ?string=, int|float=, ?string=): (list<\BrasilInterface\Apis\SeriesPoint>) $bcbSgsGetSeries */
-        $bcbSgsGetSeries = BcbSgs::getSeries(...);
-        /** @var \Closure(?string=, int|float=, ?string=): (list<\BrasilInterface\Apis\State>) $ibgeListStates */
-        $ibgeListStates = Ibge::listStates(...);
-        /** @var \Closure(?string=, int|float=, ?string=): (list<\BrasilInterface\Apis\Region>) $ibgeListRegions */
-        $ibgeListRegions = Ibge::listRegions(...);
-        /** @var \Closure(string, ?string=, int|float=, ?string=): (list<\BrasilInterface\Apis\Municipality>) $ibgeListMunicipalities */
-        $ibgeListMunicipalities = Ibge::listMunicipalities(...);
-        /** @var \Closure(string, ?string=, int|float=, ?string=): (\BrasilInterface\Apis\Municipality|null) $ibgeGetMunicipality */
-        $ibgeGetMunicipality = Ibge::getMunicipality(...);
-        /** @var \Closure(string, ?string=, int|float=, ?string=): (\BrasilInterface\Apis\CnaeSubclass|null) $ibgeGetCnae */
-        $ibgeGetCnae = Ibge::getCnae(...);
         return [
-            $bcbSgsGetSeries,
-            $ibgeListStates,
-            $ibgeListRegions,
-            $ibgeListMunicipalities,
-            $ibgeGetMunicipality,
-            $ibgeGetCnae,
+            ...BcbSgsPins::check(),
+            ...IbgePins::check(),
         ];
     }
 }
