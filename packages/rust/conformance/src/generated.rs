@@ -10,6 +10,7 @@ mod cep;
 mod cest;
 mod cfop;
 mod cid10;
+mod cnae;
 mod cnh;
 mod cno;
 mod cnpj;

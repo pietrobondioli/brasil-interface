@@ -7,6 +7,7 @@ import { entries as cep } from "./registry/cep.js";
 import { entries as cest } from "./registry/cest.js";
 import { entries as cfop } from "./registry/cfop.js";
 import { entries as cid10 } from "./registry/cid10.js";
+import { entries as cnae } from "./registry/cnae.js";
 import { entries as cnh } from "./registry/cnh.js";
 import { entries as cno } from "./registry/cno.js";
 import { entries as cnpj } from "./registry/cnpj.js";
@@ -50,6 +51,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...cest,
   ...cfop,
   ...cid10,
+  ...cnae,
   ...cnh,
   ...cno,
   ...cnpj,

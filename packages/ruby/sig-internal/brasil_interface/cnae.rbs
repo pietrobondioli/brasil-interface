@@ -1,0 +1,11 @@
+module BrasilInterface
+  module Cnae
+    private def self.digits: (String fn, value value) -> String
+    private def digits: (String fn, value value) -> String
+    private def self.broken_rule: (value value) -> String
+    private def broken_rule: (value value) -> String
+    SHAPE: Normalise::Shape
+    MASK: String
+    SYMBOLS: Regexp
+  end
+end

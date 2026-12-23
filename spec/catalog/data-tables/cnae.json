@@ -1,0 +1,17 @@
+{
+  "id": "data.cnae",
+  "table": "CNAE-Subclasses 2.3 codes (1,332 rows: seven-digit code and description as served)",
+  "sources": [
+    "ibge-cnae-api",
+    "ibge-cnae-v23-livro"
+  ],
+  "licence": "No licence stated in the archived copy (DEC-133)",
+  "usedBy": [
+    "cnae.*"
+  ],
+  "partialHolds": [],
+  "status": "ship",
+  "hold": null,
+  "doc": "written",
+  "provenance": "official"
+}

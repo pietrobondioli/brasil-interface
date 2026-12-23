@@ -17,6 +17,7 @@ defmodule BrasilInterface.Registry do
     "cest" => "Cest",
     "cfop" => "Cfop",
     "cid10" => "Cid10",
+    "cnae" => "Cnae",
     "cnh" => "Cnh",
     "cno" => "Cno",
     "cnpj" => "Cnpj",

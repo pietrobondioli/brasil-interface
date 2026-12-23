@@ -236,6 +236,9 @@ def canonical(norm: dict[str, Any], value: object) -> str | None:
     s = value.strip(WHITE)
     for sep in norm["separators"]:
         s = s.replace(sep, "")
+    mask = norm.get("mask")
+    if isinstance(mask, str) and len(s) == len(mask) and all(m in ("d", c) for m, c in zip(mask, s, strict=True)):
+        s = "".join(c for m, c in zip(mask, s, strict=True) if m == "d")  # DEC-122: a printed mark counts in its place
     if norm.get("case") == "upper":  # C-NORM-5: ASCII a-z only
         s = "".join(chr(ord(c) - CASE_OFFSET) if "a" <= c <= "z" else c for c in s)
     pad = norm.get("padding")
@@ -305,12 +308,22 @@ def pick_mask(masks: str | dict[str, Any], name: str, s: str) -> str:
     return masks[name]
 
 
+CNAE_MASK = "dddd-d/dd"
+
+
+def cnae_key(v: str) -> str:
+    """Return the seven digits of a CNAE value: spaces removed, the printed form NNNN-N/NN read (cnae.R3)."""
+    s = trim(v).replace(" ", "")
+    return s[:4] + s[5] + s[7:] if len(s) == len(CNAE_MASK) and s[4] == "-" and s[6] == "/" else s
+
+
 FOLDS: dict[str | None, Callable[[str], str]] = {
     None: lambda v: v,
     "C-NORM-9": norm_uf,
     "C-NORM-10": fold,
     "municipality.R3": lambda v: fold(collapse(v)),
     "cfop.R2": lambda v: trim(v).replace(".", "").replace(" ", ""),
+    "cnae.R3": cnae_key,
 }
 
 

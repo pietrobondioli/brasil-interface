@@ -8,6 +8,7 @@ import 'package:brasil_interface/src/generated/registry/cep.dart';
 import 'package:brasil_interface/src/generated/registry/cest.dart';
 import 'package:brasil_interface/src/generated/registry/cfop.dart';
 import 'package:brasil_interface/src/generated/registry/cid10.dart';
+import 'package:brasil_interface/src/generated/registry/cnae.dart';
 import 'package:brasil_interface/src/generated/registry/cnh.dart';
 import 'package:brasil_interface/src/generated/registry/cno.dart';
 import 'package:brasil_interface/src/generated/registry/cnpj.dart';
@@ -70,6 +71,7 @@ const Map<String, List<String>> declared = {
   ...cestDeclared,
   ...cfopDeclared,
   ...cid10Declared,
+  ...cnaeDeclared,
   ...cnhDeclared,
   ...cnoDeclared,
   ...cnpjDeclared,
@@ -109,6 +111,7 @@ final Map<String, Entry> registry = {
   ...cestEntries,
   ...cfopEntries,
   ...cid10Entries,
+  ...cnaeEntries,
   ...cnhEntries,
   ...cnoEntries,
   ...cnpjEntries,

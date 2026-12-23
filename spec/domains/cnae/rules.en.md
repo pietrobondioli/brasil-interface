@@ -1,6 +1,6 @@
 # CNAE subclasses (`cnae`)
 
-> Catalog (generated, do not edit): family `tax-and-classification-tables` · `cnae.format` (official, read, no contract yet), `cnae.get` (official, read, no contract yet), `cnae.isValid` (official, read, no contract yet), `cnae.parse` (official, read, no contract yet)
+> Catalog (generated, do not edit): family `tax-and-classification-tables` · `cnae.format` (official, read), `cnae.get` (official, read), `cnae.isValid` (official, read), `cnae.parse` (official, read)
 
 > This PT-BR text is the normative one (C-DOC-1). It must carry the same rule ids as `rules.pt-br.md`. This English text is a translation.
 
@@ -17,7 +17,7 @@ CNAE (Classificação Nacional de Atividades Econômicas) classifies the economi
 
 Data: neither the book nor the API states a licence (DEC-133). Version: CNAE-Subclasses 2.3, with 21 sections, 87 divisions, 285 groups, 673 classes and 1,332 subclasses, the same count as the API. dataVersion: 2018-11-20, the publication date of Resolução CONCLA 02/2018 that approved the version (DEC-132).
 
-What the sources do not settle: the list was not checked line by line against the book. The book agrees on the counts (21, 87, 285, 673 and 1,332).
+Check (DEC-212): all 1,332 codes are printed in the book, and the book prints 8 more version 2.2 codes, outside the list (source-gaps/cnae.md). The book confirms 21 sections, 87 divisions and 1,332 subclasses. It states 285 groups and 673 classes, but the codes it prints give 283 and 671: the sources do not settle this (open point 3).
 
 ## Functions
 
@@ -43,9 +43,10 @@ A record is `{code, description}`: the seven-digit code and the `descricao` text
 |---|---|---|---|---|---|
 | `cnae.R1` | A subclass code has seven digits. All 1,332 records have a seven-digit id, and no id repeats | parse, get, isValid | `ibge-cnae-api`, field `id`; `ibge-cnae-v23-livro`, section 1.6 | official | read |
 | `cnae.R2` | A code is valid when it is one of the 1,332 subclass ids the API served on 2026-12-20 (DEC-124) | get, isValid | `ibge-cnae-api`, field `id` | official | read |
-| `cnae.R3` | `parse` returns the seven digits. It removes the spaces (C-NORM-3), then accepts seven digits or the printed form `NNNN-N/NN`, returning its seven digits. Another mask, such as `NN.NN-N-NN`, is refused (DEC-123) | parse | `ibge-cnae-v23-livro`, section 2.2 (printed form) | official | read |
-| `cnae.R4` | `get` returns the id and the `descricao` text as served, with case and accents unchanged | get | `ibge-cnae-api`, field `descricao` | convention | n/a |
+| `cnae.R3` | `parse` returns the seven digits. It removes the spaces at any position (C-NORM-3), then accepts seven digits or the printed form `NNNN-N/NN`, returning its seven digits. Another mask, such as `NN.NN-N-NN`, is refused (DEC-123, DEC-155) | parse | `ibge-cnae-v23-livro`, section 2.2 (printed form) | official | read |
+| `cnae.R4` | `get` returns the id and the `descricao` text as served, with case, accents and spaces unchanged | get | `ibge-cnae-api`, field `descricao` | convention | n/a |
 | `cnae.R5` | `format` returns `NNNN-N/NN` for seven digits. It does not check the table (C-SIG-2) | format | `ibge-cnae-v23-livro`, sections 1.6 and 2.2 (example `0111-3/01`) | official | read |
+| `cnae.R6` | A wrong value breaks the first rule of this order that fails, after the 256-character cap of C-NORM-8: (1) an ASCII symbol other than `-` and `/`: R3; (2) a letter, an accented letter, a non-ASCII digit or another character: R1; (3) a `-` or `/` outside the printed form `NNNN-N/NN`: R3; (4) another count of digits: R1 (DEC-211) | format, parse | DEC-211 | convention | n/a |
 
 ## Edge cases
 
@@ -75,3 +76,4 @@ A record is `{code, description}`: the seven-digit code and the `descricao` text
 
 1. **Label.** The rules are labelled `official` because the IBGE/CONCLA book and the IBGE API are publications of the responsible body. The API is the data; the book confirms the version and the mask (DEC-124). Pietro may prefer `consensus` for the list.
 2. **Licence.** Neither the book nor the API states a licence (DEC-133). Without a stated licence, the table is not presumed open.
+3. **Groups and classes.** The book states 285 groups and 673 classes; the 1,332 codes it prints (and the API's) give 283 and 671. No row of the table changes, because the table is at subclass level. See source-gaps/cnae.md.
