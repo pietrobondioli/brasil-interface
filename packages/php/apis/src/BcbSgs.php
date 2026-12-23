@@ -8,7 +8,7 @@ use BrasilInterface\Apis\Internal\Client;
 use BrasilInterface\Apis\Internal\Http;
 use BrasilInterface\Apis\Internal\Isodate;
 
-/** Banco Central time series (SGS): the points of a series between two dates (bcbSgs.R1 to bcbSgs.R11). */
+/** Banco Central time series (SGS): the points of a series between two dates (bcbSgs.R1 to bcbSgs.R13). */
 final class BcbSgs
 {
     private const BASE_URL = 'https://api.bcb.gov.br';
@@ -16,6 +16,8 @@ final class BcbSgs
     private const DECIMAL = '/\A-?[0-9]+(?:\.[0-9]+)?\z/';
     private const MAX_CODE = 9007199254740991; // R1: 2^53 - 1
     private const SELIC = 11; // R11: the daily Selic rate
+    private const IPCA = 433; // R12: the monthly IPCA change
+    private const CDI = 12; // R13: the daily CDI rate
 
     /**
      * The points of a series from `startDate` to `endDate`, both included, in date order. Dates are ISO text (C-SIG-10).
@@ -56,6 +58,42 @@ final class BcbSgs
         $client = Http::client('bcbSgs.selic', self::BASE_URL, $baseUrl, $timeout, $userAgent);
 
         return self::pointsBetween($client, self::SELIC, $startDate, $endDate);
+    }
+
+    /**
+     * The monthly IPCA change (series 433), from `startDate` to `endDate`, both included, in date order (bcbSgs.R12).
+     *
+     * @return list<SeriesPoint>
+     * @throws BrasilInterfaceApiException invalid_argument or invalid_input for a bad argument, network, timeout, not_found, rate_limited or upstream when the API fails
+     */
+    public static function ipca(
+        string $startDate,
+        string $endDate,
+        ?string $baseUrl = null,
+        int|float $timeout = 10,
+        ?string $userAgent = null,
+    ): array {
+        $client = Http::client('bcbSgs.ipca', self::BASE_URL, $baseUrl, $timeout, $userAgent);
+
+        return self::pointsBetween($client, self::IPCA, $startDate, $endDate);
+    }
+
+    /**
+     * The daily CDI rate (series 12), from `startDate` to `endDate`, both included, in date order (bcbSgs.R13).
+     *
+     * @return list<SeriesPoint>
+     * @throws BrasilInterfaceApiException invalid_argument or invalid_input for a bad argument, network, timeout, not_found, rate_limited or upstream when the API fails
+     */
+    public static function cdi(
+        string $startDate,
+        string $endDate,
+        ?string $baseUrl = null,
+        int|float $timeout = 10,
+        ?string $userAgent = null,
+    ): array {
+        $client = Http::client('bcbSgs.cdi', self::BASE_URL, $baseUrl, $timeout, $userAgent);
+
+        return self::pointsBetween($client, self::CDI, $startDate, $endDate);
     }
 
     /**

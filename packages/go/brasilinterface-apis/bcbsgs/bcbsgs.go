@@ -18,6 +18,10 @@ const (
 	function      = "bcbSgs.getSeries"
 	selicFunction = "bcbSgs.selic"
 	selicCode     = 11 // the daily Selic series (bcbSgs.R11)
+	ipcaFunction  = "bcbSgs.ipca"
+	ipcaCode      = 433 // the monthly IPCA change series (bcbSgs.R12)
+	cdiFunction   = "bcbSgs.cdi"
+	cdiCode       = 12 // the daily CDI rate series (bcbSgs.R13)
 	baseURL       = "https://api.bcb.gov.br"
 	maxCode       = 1<<53 - 1 // the largest whole number JSON readers agree on (bcbSgs.R1)
 )
@@ -49,6 +53,18 @@ func GetSeries(ctx context.Context, code int64, startDate, endDate string, opts 
 // (bcbSgs.R11). Its checks and errors are those of GetSeries, and its errors name bcbSgs.selic.
 func Selic(ctx context.Context, startDate, endDate string, opts ...apis.Option) ([]SeriesPoint, error) {
 	return series(ctx, selicFunction, selicCode, startDate, endDate, opts)
+}
+
+// Ipca returns the monthly IPCA change (series 433, % in the month) from startDate to endDate, both included, in
+// date order (bcbSgs.R12). Its checks and errors are those of GetSeries, and its errors name bcbSgs.ipca.
+func Ipca(ctx context.Context, startDate, endDate string, opts ...apis.Option) ([]SeriesPoint, error) {
+	return series(ctx, ipcaFunction, ipcaCode, startDate, endDate, opts)
+}
+
+// Cdi returns the daily CDI rate (series 12, % a.d.) from startDate to endDate, both included, in date order
+// (bcbSgs.R13). Its checks and errors are those of GetSeries, and its errors name bcbSgs.cdi.
+func Cdi(ctx context.Context, startDate, endDate string, opts ...apis.Option) ([]SeriesPoint, error) {
+	return series(ctx, cdiFunction, cdiCode, startDate, endDate, opts)
 }
 
 // series is GetSeries for the spec id fn: the client, then the checks, then one request per window.

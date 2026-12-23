@@ -19,5 +19,15 @@ defmodule BrasilInterface.Apis.Registry.BcbSgs do
     {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
   end
 
+  def fetch("bcbSgs.ipca") do
+    call = fn [start_date, end_date], o -> BcbSgs.ipca(start_date, end_date, o) end
+    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+  end
+
+  def fetch("bcbSgs.cdi") do
+    call = fn [start_date, end_date], o -> BcbSgs.cdi(start_date, end_date, o) end
+    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+  end
+
   def fetch(_id), do: :error
 end

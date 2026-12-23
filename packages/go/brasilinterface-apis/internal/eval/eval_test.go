@@ -88,6 +88,8 @@ func TestEveryFunctionRefusesABadOption(t *testing.T) {
 	cases := map[string][]any{
 		bcbSgs:                             {433, day, day},
 		"bcbSgs.selic":                     {day, day},
+		"bcbSgs.ipca":                      {day, day},
+		"bcbSgs.cdi":                       {day, day},
 		"bcbPtax.getRate":                  {"USD", day},
 		"bcbFocus.getExpectations":         {"IPCA"},
 		listStates:                         nil,
@@ -263,6 +265,8 @@ func TestEveryEntryChecksItsArguments(t *testing.T) {
 	entries := map[string][]any{
 		bcbSgs:                             {433, day, nextDay},
 		"bcbSgs.selic":                     {day, nextDay},
+		"bcbSgs.ipca":                      {day, nextDay},
+		"bcbSgs.cdi":                       {day, nextDay},
 		"bcbPtax.getRate":                  {"USD", day},
 		"bcbFocus.getExpectations":         {"IPCA"},
 		listStates:                         {},

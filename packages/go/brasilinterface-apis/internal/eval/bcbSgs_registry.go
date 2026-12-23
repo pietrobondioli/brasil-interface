@@ -46,9 +46,41 @@ func init() {
 			}
 			return bcbsgs.Selic(context.Background(), v0, v1, opts...)
 		},
+		"bcbSgs.ipca": func(a []any, o map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			v1, err := argString(a, 1)
+			if err != nil {
+				return nil, err
+			}
+			opts, err := clientOpts(o)
+			if err != nil {
+				return nil, err
+			}
+			return bcbsgs.Ipca(context.Background(), v0, v1, opts...)
+		},
+		"bcbSgs.cdi": func(a []any, o map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			v1, err := argString(a, 1)
+			if err != nil {
+				return nil, err
+			}
+			opts, err := clientOpts(o)
+			if err != nil {
+				return nil, err
+			}
+			return bcbsgs.Cdi(context.Background(), v0, v1, opts...)
+		},
 	})
 	maps.Copy(optionKeys, map[string][]string{
+		"bcbSgs.cdi":       clientOptionKeys,
 		"bcbSgs.getSeries": clientOptionKeys,
+		"bcbSgs.ipca":      clientOptionKeys,
 		"bcbSgs.selic":     clientOptionKeys,
 	})
 }

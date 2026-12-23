@@ -29,6 +29,20 @@ module BrasilInterface
       series(client, 11, start_date, end_date)
     end
 
+    # The monthly IPCA change, % in the month: series 433 from `start_date` to `end_date` (R12).
+    def ipca(start_date, end_date, base_url: BASE_URL, timeout: Apis::Http::DEFAULT_TIMEOUT, user_agent: Apis::Http::USER_AGENT)
+      client = Apis::Http.client("bcbSgs.ipca", BASE_URL, base_url:, timeout:, user_agent:)
+
+      series(client, 433, start_date, end_date)
+    end
+
+    # The daily CDI rate, % a.d.: series 12 from `start_date` to `end_date` (R13).
+    def cdi(start_date, end_date, base_url: BASE_URL, timeout: Apis::Http::DEFAULT_TIMEOUT, user_agent: Apis::Http::USER_AGENT)
+      client = Apis::Http.client("bcbSgs.cdi", BASE_URL, base_url:, timeout:, user_agent:)
+
+      series(client, 12, start_date, end_date)
+    end
+
     # The points of series `code` between two dates, in date order (R2 to R7). The client names the function of the errors.
     def series(client, code, start_date, end_date)
       fn = client.fn

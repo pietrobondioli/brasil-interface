@@ -83,4 +83,28 @@ defmodule BrasilInterface.BcbChecksTest do
 
     assert_raise Error, fn -> BcbSgs.selic!("2020-02-30", "2020-01-02") end
   end
+
+  test "IPCA and CDI check their dates before any request, and name their own functions" do
+    assert {:error, %Error{kind: :invalid_argument, function: "bcbSgs.ipca", field: "startDate"}} =
+             BcbSgs.ipca("2021-01-02", "2021-01-01")
+
+    assert {:error, %Error{kind: :invalid_input, function: "bcbSgs.ipca"}} =
+             BcbSgs.ipca("2020-02-30", "2020-01-02")
+
+    assert {:error, %Error{kind: :invalid_argument, field: "timeout"}} =
+             BcbSgs.ipca("2020-01-01", "2020-01-02", timeout: 0)
+
+    assert_raise Error, fn -> BcbSgs.ipca!("2020-02-30", "2020-01-02") end
+
+    assert {:error, %Error{kind: :invalid_argument, function: "bcbSgs.cdi", field: "startDate"}} =
+             BcbSgs.cdi("2021-01-02", "2021-01-01")
+
+    assert {:error, %Error{kind: :invalid_input, function: "bcbSgs.cdi"}} =
+             BcbSgs.cdi("2020-02-30", "2020-01-02")
+
+    assert {:error, %Error{kind: :invalid_argument, field: "timeout"}} =
+             BcbSgs.cdi("2020-01-01", "2020-01-02", timeout: 0)
+
+    assert_raise Error, fn -> BcbSgs.cdi!("2020-02-30", "2020-01-02") end
+  end
 end
