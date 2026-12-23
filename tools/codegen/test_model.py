@@ -144,8 +144,13 @@ def test_enum_values_split_only_for_enums() -> None:
 
 def test_fields_name_the_columns_of_a_table_file() -> None:
     """A table keeps its file header and names its record fields (DEC-203)."""
-    raw = {"rule": "demo.R3", "columns": ["CODIGO", "TITULO"], "rows": [["010105", "Oficial"]], "fields": ["code", "title"]}
-    table = model.read_table(raw)  # type: ignore[arg-type]
+    raw: model.DataTable = {
+        "rule": "demo.R3",
+        "columns": ["CODIGO", "TITULO"],
+        "rows": [["010105", "Oficial"]],
+        "fields": ["code", "title"],
+    }
+    table = model.read_table(raw)
+    assert isinstance(table, model.RowTable)
     assert table.columns == ["code", "title"]
     assert table.rows == [["010105", "Oficial"]]
-
