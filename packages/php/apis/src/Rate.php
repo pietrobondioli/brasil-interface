@@ -9,7 +9,7 @@ final readonly class Rate
 {
     public function __construct(
         public string $name,
-        /** The rate as a decimal string, for example `13.75` (DEC-123). */
+        /** The rate as a decimal string, for example `13.75` (DEC-165). */
         public string $value,
     ) {}
 }

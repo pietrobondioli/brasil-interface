@@ -99,7 +99,7 @@ void main() {
           'kind': 'invalid_argument',
           'function': 'cep.getAddressInfo',
           'message': isNotEmpty,
-          'rule': 'cep.R16',
+          'rule': 'cep.R23',
           'field': 'provider',
         },
       },

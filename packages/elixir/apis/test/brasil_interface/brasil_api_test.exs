@@ -63,7 +63,7 @@ defmodule BrasilInterface.BrasilApiTest do
   end
 
   test "a provider that is not viaCep or brasilApi is invalid_argument, naming the provider" do
-    assert {:error, %Error{kind: :invalid_argument, field: "provider", rule: "cep.R16"}} =
+    assert {:error, %Error{kind: :invalid_argument, field: "provider", rule: "cep.R23"}} =
              Cep.get_address_info("01001000", provider: :cepAberto)
 
     assert {:error, %Error{kind: :invalid_argument, field: "provider"}} =

@@ -2,7 +2,7 @@
 defmodule BrasilInterface.Cep do
   @moduledoc """
   Brazilian addresses by CEP, from ViaCEP or BrasilAPI, and the ViaCEP search by UF, city and street
-  (cep.R9 to R21). Only the fields both providers give are read (DEC-117). Neither provider is a source
+  (cep.R9 to R28). Only the fields both providers give are read (DEC-159). Neither provider is a source
   of rules (DEC-53), and the library does not scan CEPs (cep.R15).
 
   `provider` (`:viaCep`, the default, or `:brasilApi`) is an option of `get_address_info`. `base_url`,
@@ -19,7 +19,7 @@ defmodule BrasilInterface.Cep do
   @brasil_api "https://brasilapi.com.br"
 
   defmodule Address do
-    @moduledoc "A Brazilian address (cep.R17). Empty text where the provider has no value."
+    @moduledoc "A Brazilian address (cep.R24). Empty text where the provider has no value."
     defstruct [:cep, :uf, :city, :neighborhood, :street]
 
     @type t :: %__MODULE__{
@@ -31,10 +31,10 @@ defmodule BrasilInterface.Cep do
           }
   end
 
-  @typedoc "A Brazilian address (cep.R17). Empty text where the provider has no value."
+  @typedoc "A Brazilian address (cep.R24). Empty text where the provider has no value."
   @type address :: Address.t()
 
-  @typedoc "The provider of `get_address_info/2` (cep.R16)."
+  @typedoc "The provider of `get_address_info/2` (cep.R23)."
   @type provider :: :viaCep | :brasilApi
 
   @typedoc "A client option (C-NET-5), or the provider of `get_address_info/2`."
@@ -42,8 +42,8 @@ defmodule BrasilInterface.Cep do
 
   @doc """
   The address of a CEP, from 8 digits with or without `.`, `-` and spaces, or nil when the provider
-  does not have it (cep.R9, R11, R16, R19, R20). ViaCEP gives an exact answer; BrasilAPI's 404 also
-  covers an outage, so `:brasilApi` can say none for a CEP it could not reach (DEC-118).
+  does not have it (cep.R9, R11, R23, R26, R27). ViaCEP gives an exact answer; BrasilAPI's 404 also
+  covers an outage, so `:brasilApi` can say none for a CEP it could not reach (DEC-160).
   """
   @spec get_address_info(String.t(), [option()]) :: {:ok, address() | nil} | {:error, Error.t()}
   def get_address_info(cep, opts \\ []) do
@@ -58,7 +58,7 @@ defmodule BrasilInterface.Cep do
 
   @doc """
   The addresses of a UF, city and street search on ViaCEP, at most 50, in the order of the reply.
-  City and street need at least 3 characters (cep.R13, R14, R21).
+  City and street need at least 3 characters (cep.R13, R14, R28).
   """
   @spec get_info_by_address(String.t(), String.t(), String.t(), [BrasilInterface.Apis.option()]) ::
           {:ok, [address()]} | {:error, Error.t()}
@@ -111,7 +111,7 @@ defmodule BrasilInterface.Cep do
       Error.bad_argument(
         fun,
         "provider",
-        "cep.R16",
+        "cep.R23",
         "#{fun}: provider is not viaCep or brasilApi"
       )
 
@@ -143,11 +143,11 @@ defmodule BrasilInterface.Cep do
     end
   end
 
-  # ViaCEP answers 200 with `erro` set when it does not have the CEP (cep.R19).
+  # ViaCEP answers 200 with `erro` set when it does not have the CEP (cep.R26).
   defp found(_fun, %{"erro" => erro}) when erro in ["true", true], do: {:ok, nil}
   defp found(fun, body), do: Http.shaped(fun, fn -> via_address(fun, body) end)
 
-  # cep.R18, BrasilAPI: `state` is the UF.
+  # cep.R25, BrasilAPI: `state` is the UF.
   defp brasil_address(fun, body) do
     raw = Shape.object(fun, body)
 
@@ -160,7 +160,7 @@ defmodule BrasilInterface.Cep do
     }
   end
 
-  # cep.R18, ViaCEP: the first hyphen goes, and the fields have their Portuguese names.
+  # cep.R25, ViaCEP: the first hyphen goes, and the fields have their Portuguese names.
   defp via_address(fun, body) do
     raw = Shape.object(fun, body)
     cep = Shape.text(fun, raw, "cep")

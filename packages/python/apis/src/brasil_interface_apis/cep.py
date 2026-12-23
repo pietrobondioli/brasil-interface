@@ -1,5 +1,5 @@
 # Copyright 2023-2026 Pietro Bondioli
-"""CEP addresses from ViaCEP or BrasilAPI, and ViaCEP address search (cep.R9 to R21)."""
+"""CEP addresses from ViaCEP or BrasilAPI, and ViaCEP address search (cep.R9 to R28)."""
 
 import re
 from dataclasses import dataclass
@@ -33,7 +33,7 @@ _MIN_SEARCH: Final = 3
 
 @dataclass(frozen=True, slots=True)
 class CepAddress:
-    """A Brazilian address by CEP: the fields ViaCEP and BrasilAPI both give (DEC-117).
+    """A Brazilian address by CEP: the fields ViaCEP and BrasilAPI both give (DEC-159).
 
     `cep` is eight digits, no hyphen. An empty field from the provider is empty text.
     """
@@ -56,7 +56,7 @@ def _cep_of(fn: str, value: object) -> str:
 
 
 def _digits_of(fn: str, value: str) -> str:
-    """Return the eight digits of a provider reply, or raise upstream (cep.R18)."""
+    """Return the eight digits of a provider reply, or raise upstream (cep.R25)."""
     if _EIGHT_DIGITS.fullmatch(value) is None:
         raise mismatch(fn)
     return value
@@ -76,16 +76,16 @@ def _term_of(fn: str, field: str, value: object) -> str:
 
 
 def _provider_url(fn: str, provider: object) -> str:
-    """Return the default base URL of a provider, or raise invalid_argument (cep.R16)."""
+    """Return the default base URL of a provider, or raise invalid_argument (cep.R23)."""
     if provider == "viaCep":
         return _VIA_CEP
     if provider == "brasilApi":
         return _BRASIL_API
-    raise bad_argument(fn, "provider", "cep.R16", "provider is not viaCep or brasilApi")
+    raise bad_argument(fn, "provider", "cep.R23", "provider is not viaCep or brasilApi")
 
 
 def _via_cep_of(fn: str, raw: dict[str, object]) -> CepAddress:
-    """Return an address of ViaCEP, its hyphen removed from the CEP (cep.R18)."""
+    """Return an address of ViaCEP, its hyphen removed from the CEP (cep.R25)."""
     return CepAddress(
         cep=_digits_of(fn, text_field(fn, raw, "cep").replace("-", "", 1)),
         uf=text_field(fn, raw, "uf"),
@@ -96,7 +96,7 @@ def _via_cep_of(fn: str, raw: dict[str, object]) -> CepAddress:
 
 
 def _brasil_api_of(fn: str, raw: dict[str, object]) -> CepAddress:
-    """Return an address of BrasilAPI (cep.R18)."""
+    """Return an address of BrasilAPI (cep.R25)."""
     return CepAddress(
         cep=_digits_of(fn, text_field(fn, raw, "cep")),
         uf=text_field(fn, raw, "state"),
@@ -107,7 +107,7 @@ def _brasil_api_of(fn: str, raw: dict[str, object]) -> CepAddress:
 
 
 def _is_not_found(body: object) -> bool:
-    """Return whether a ViaCEP body is its `erro` reply, as text or as a boolean (cep.R19)."""
+    """Return whether a ViaCEP body is its `erro` reply, as text or as a boolean (cep.R26)."""
     if not isinstance(body, dict):
         return False
     erro = cast("dict[str, object]", body).get("erro")
@@ -123,7 +123,7 @@ def get_address_info(
     timeout: float = 10,
     user_agent: str | None = None,
 ) -> CepAddress | None:
-    """Return the address of a CEP, or None when the provider does not have it (cep.R9 to R20)."""
+    """Return the address of a CEP, or None when the provider does not have it (cep.R9 to R27)."""
     fn = "cep.getAddressInfo"
     client = client_of(fn, _provider_url(fn, provider), base_url, timeout, user_agent)
     key = _cep_of(fn, cep)
@@ -143,7 +143,7 @@ def get_info_by_address(
     timeout: float = 10,
     user_agent: str | None = None,
 ) -> list[CepAddress]:
-    """Return the ViaCEP addresses of a UF, city and street search, in reply order (R13 to R21)."""
+    """Return the ViaCEP addresses of a UF, city and street search, in reply order (R13 to R28)."""
     fn = "cep.getInfoByAddress"
     client = client_of(fn, _VIA_CEP, base_url, timeout, user_agent)
     state = uf_of(fn, uf)

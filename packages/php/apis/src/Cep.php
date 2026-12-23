@@ -8,7 +8,7 @@ use BrasilInterface\Apis\Internal\Http;
 use BrasilInterface\Apis\Internal\Item;
 use BrasilInterface\Apis\Internal\Text;
 
-/** CEP lookups on ViaCEP and BrasilAPI (cep.R9 to cep.R21). Neither provider is a rule source (DEC-53). */
+/** CEP lookups on ViaCEP and BrasilAPI (cep.R9 to cep.R28). Neither provider is a rule source (DEC-53). */
 final class Cep
 {
     private const VIA_CEP = 'https://viacep.com.br';
@@ -19,7 +19,7 @@ final class Cep
     private const MIN_SEARCH = 3;
 
     /**
-     * The address of one CEP, or null when the provider does not have it (cep.R11, R19, R20). The default provider is ViaCEP.
+     * The address of one CEP, or null when the provider does not have it (cep.R11, R26, R27). The default provider is ViaCEP.
      *
      * @throws BrasilInterfaceApiException invalid_input for a CEP that is not 8 digits, invalid_argument for a bad option, network, timeout, not_found, rate_limited or upstream when the provider fails
      */
@@ -43,7 +43,7 @@ final class Cep
     }
 
     /**
-     * The addresses of a UF, city and street search on ViaCEP, in the order of the reply, at most 50 (cep.R14, R21).
+     * The addresses of a UF, city and street search on ViaCEP, in the order of the reply, at most 50 (cep.R14, R28).
      *
      * @return list<CepAddress>
      * @throws BrasilInterfaceApiException invalid_argument for a bad `uf` or option, invalid_input for a city or street under 3 characters, network, timeout, rate_limited or upstream when ViaCEP fails
@@ -97,13 +97,13 @@ final class Cep
         return $term;
     }
 
-    /** cep.R19: ViaCEP answers 200 with `erro` set when it does not have the CEP, as text or as a boolean. */
+    /** cep.R26: ViaCEP answers 200 with `erro` set when it does not have the CEP, as text or as a boolean. */
     private static function isNotFound(mixed $body): bool
     {
         return $body instanceof \stdClass && isset($body->erro) && ($body->erro === 'true' || $body->erro === true);
     }
 
-    /** cep.R18: the ViaCEP fields, with `cep` without its hyphen. */
+    /** cep.R25: the ViaCEP fields, with `cep` without its hyphen. */
     private static function viaCepOf(Item $raw): CepAddress
     {
         return new CepAddress(
@@ -115,7 +115,7 @@ final class Cep
         );
     }
 
-    /** cep.R18: the BrasilAPI fields. */
+    /** cep.R25: the BrasilAPI fields. */
     private static function brasilApiOf(Item $raw): CepAddress
     {
         return new CepAddress(
@@ -127,7 +127,7 @@ final class Cep
         );
     }
 
-    /** Eight digits from a provider reply, or upstream (cep.R18). */
+    /** Eight digits from a provider reply, or upstream (cep.R25). */
     private static function digitsOf(string $fn, string $value): string
     {
         if (\preg_match(self::EIGHT_DIGITS, $value) !== 1) {

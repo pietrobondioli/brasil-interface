@@ -32,8 +32,8 @@ Um registro é `{code, description}`: o código de sete dígitos e o texto `desc
 
 ## Normalização
 
-- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-4 e C-NORM-7.
-- Separadores (C-NORM-3): o traço, a barra e o espaço só na forma impressa `NNNN-N/NN`, e o espaço nas pontas (DEC-123). Espaços no início e no fim são retirados.
+- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4 e C-NORM-7.
+- Separadores (C-NORM-3): o espaço ASCII em qualquer posição (DEC-11). O traço e a barra só na forma impressa `NNNN-N/NN` (DEC-123).
 - Forma canônica: sete dígitos ASCII, por exemplo `4929902`.
 - Máscara de exibição (`format`): `NNNN-N/NN`, como o livro a imprime, por exemplo `4929-9/02`.
 
@@ -43,7 +43,7 @@ Um registro é `{code, description}`: o código de sete dígitos e o texto `desc
 |---|---|---|---|---|---|
 | `cnae.R1` | Um código de subclasse tem sete dígitos. Todos os 1.332 registros têm id de sete dígitos, e nenhum id se repete | parse, get, isValid | `ibge-cnae-api`, campo `id`; `ibge-cnae-v23-livro`, seção 1.6 | official | read |
 | `cnae.R2` | Um código é válido quando é um dos 1.332 ids de subclasse que a API devolve em 2026-12-20 (DEC-124) | get, isValid | `ibge-cnae-api`, campo `id` | official | read |
-| `cnae.R3` | `parse` devolve os sete dígitos. Aceita a forma impressa `NNNN-N/NN` e devolve os sete dígitos dela. Outra máscara, como `NN.NN-N-NN`, é recusada (DEC-123) | parse | `ibge-cnae-v23-livro`, seção 2.2 (forma impressa) | official | read |
+| `cnae.R3` | `parse` devolve os sete dígitos. Tira os espaços (C-NORM-3) e aceita os sete dígitos ou a forma impressa `NNNN-N/NN`, devolvendo os sete dígitos dela. Outra máscara, como `NN.NN-N-NN`, é recusada (DEC-123) | parse | `ibge-cnae-v23-livro`, seção 2.2 (forma impressa) | official | read |
 | `cnae.R4` | `get` devolve o id e o texto `descricao` como servido, sem mudar caixa ou acentos | get | `ibge-cnae-api`, campo `descricao` | convention | n/a |
 | `cnae.R5` | `format` devolve `NNNN-N/NN` para sete dígitos. Não confere a tabela (C-SIG-2) | format | `ibge-cnae-v23-livro`, seção 1.6 e 2.2 (exemplo `0111-3/01`) | official | read |
 
@@ -52,6 +52,7 @@ Um registro é `{code, description}`: o código de sete dígitos e o texto `desc
 - `""`: `parse` lança `invalid_input`. `isValid` é `false`.
 - `"4929902"`: válido. `get` devolve o registro com a descrição (R2).
 - `" 4929902 "`: válido depois de retirar os espaços.
+- `"49 29902"`: válido, `parse` devolve `4929902` (R3).
 - `"4929-9/02"`: `parse` devolve `4929902` (R3). `isValid` é `true`.
 - `"49.29-9-02"`: `parse` lança `invalid_input` (R3). `isValid` é `false`. O livro não imprime essa forma.
 - `"492990"` (seis dígitos): `parse` lança `invalid_input`; `format` também (R5).

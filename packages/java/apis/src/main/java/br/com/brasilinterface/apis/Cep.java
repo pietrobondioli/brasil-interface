@@ -21,11 +21,11 @@ public final class Cep {
 
   private Cep() {}
 
-  /** A Brazilian address. Only the fields both providers give (cep.R17, DEC-117). */
+  /** A Brazilian address. Only the fields both providers give (cep.R24, DEC-159). */
   public record CepAddress(
       String cep, String uf, String city, String neighborhood, String street) {}
 
-  /** The address of one CEP from ViaCEP, or empty when ViaCEP does not have it (cep.R11, R19). */
+  /** The address of one CEP from ViaCEP, or empty when ViaCEP does not have it (cep.R11, R26). */
   public static Optional<CepAddress> getAddressInfo(@Nullable String value) {
     return getAddressInfo(value, GetAddressInfoOptions.builder().build());
   }
@@ -99,12 +99,12 @@ public final class Cep {
     return term;
   }
 
-  /** A path segment: UTF-8, percent-encoded, with %20 for a space (cep.R21). */
+  /** A path segment: UTF-8, percent-encoded, with %20 for a space (cep.R28). */
   private static String segment(String text) {
     return URLEncoder.encode(text, StandardCharsets.UTF_8).replace("+", "%20");
   }
 
-  /** Eight digits from a provider reply, or {@code upstream} (cep.R18). */
+  /** Eight digits from a provider reply, or {@code upstream} (cep.R25). */
   private static String digitsOf(String fn, String value) {
     if (!EIGHT_DIGITS.matcher(value).matches()) {
       throw Http.mismatch(fn);
@@ -112,7 +112,7 @@ public final class Cep {
     return value;
   }
 
-  /** Reads the ViaCEP fields, with {@code cep} hyphen-free (cep.R18). */
+  /** Reads the ViaCEP fields, with {@code cep} hyphen-free (cep.R25). */
   private static CepAddress viaCepOf(String fn, Item raw) {
     return new CepAddress(
         digitsOf(fn, raw.text("cep").replaceFirst("-", "")),
@@ -122,7 +122,7 @@ public final class Cep {
         raw.text("logradouro"));
   }
 
-  /** Reads the BrasilAPI fields (cep.R18). */
+  /** Reads the BrasilAPI fields (cep.R25). */
   private static CepAddress brasilApiOf(String fn, Item raw) {
     return new CepAddress(
         digitsOf(fn, raw.text("cep")),
@@ -132,7 +132,7 @@ public final class Cep {
         raw.text("street"));
   }
 
-  /** Whether ViaCEP answered 200 with {@code erro} set: it does not have the CEP (cep.R19). */
+  /** Whether ViaCEP answered 200 with {@code erro} set: it does not have the CEP (cep.R26). */
   private static boolean isNotFound(Object body) {
     return body instanceof Map<?, ?> map
         && (Boolean.TRUE.equals(map.get("erro")) || "true".equals(map.get("erro")));

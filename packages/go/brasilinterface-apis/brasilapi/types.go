@@ -33,7 +33,7 @@ type Holiday struct {
 	Category string `json:"category"` // for example "national"
 }
 
-// FipeBrand is a car brand of the FIPE table (brasilApi.R10). The price lookup is not specified (DEC-119).
+// FipeBrand is a car brand of the FIPE table (brasilApi.R10). The price lookup is not specified (DEC-161).
 type FipeBrand struct {
 	Code string `json:"code"` // the FIPE brand code, as text
 	Name string `json:"name"`

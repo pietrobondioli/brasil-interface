@@ -23,7 +23,7 @@ internal static class Args
 
     /// <summary>
     /// An enum option by its camelCase name (C-NAME-4). Text with no variant gives an undefined value, which the library
-    /// refuses with its own rule (C-OPT-2, cep.R16).
+    /// refuses with its own rule (C-OPT-2, cep.R23).
     /// </summary>
     internal static T Choice<T>(JsonElement request, string name, string fallback)
         where T : struct, Enum

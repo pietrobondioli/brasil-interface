@@ -2,7 +2,7 @@ using Xunit;
 
 namespace BrasilInterface.Apis.Tests;
 
-/// <summary>The cep search on a scripted transport: the URL, the reply, and the checks before any request (cep.R13, R14, R21).</summary>
+/// <summary>The cep search on a scripted transport: the URL, the reply, and the checks before any request (cep.R13, R14, R28).</summary>
 public class CepTests
 {
     private const string PaulistaJson = """[{"cep":"01310-100","logradouro":"Avenida Paulista","complemento":"","bairro":"Bela Vista","localidade":"São Paulo","uf":"SP","ibge":"3550308"}]""";
@@ -186,7 +186,7 @@ public class CepTests
         BrasilInterfaceApiException provider = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetAddressInfoAsync("01001000", new Cep.GetAddressInfoOptions { Provider = (Provider)99 }, script.Http));
         Assert.Equal(ApiErrorKind.InvalidArgument, provider.Kind);
         Assert.Equal("provider", provider.Field);
-        Assert.Equal("cep.R16", provider.Rule);
+        Assert.Equal("cep.R23", provider.Rule);
         Assert.Empty(script.Uris);
     }
 

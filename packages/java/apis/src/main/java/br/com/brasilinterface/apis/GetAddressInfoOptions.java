@@ -2,7 +2,7 @@ package br.com.brasilinterface.apis;
 
 /**
  * The options of {@link Cep#getAddressInfo(String, GetAddressInfoOptions)}: the provider, and the
- * client options of that provider (cep.R16, DEC-116).
+ * client options of that provider (cep.R23, DEC-158).
  */
 public final class GetAddressInfoOptions {
   private final Provider provider;

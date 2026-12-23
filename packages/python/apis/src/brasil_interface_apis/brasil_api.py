@@ -13,6 +13,7 @@ from brasil_interface_apis.http import (
     JsonNumber,
     Refusal,
     client_of,
+    digits_field,
     field_of,
     get_json,
     int_or_null,
@@ -63,7 +64,6 @@ _DOMAIN: Final = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+br")
 _DOMAIN_LONGEST: Final = 253
 _ASCII_LOWER: Final = str.maketrans(string.ascii_uppercase, string.ascii_lowercase)
 _DECIMAL: Final = re.compile(r"-?[0-9]+(?:\.[0-9]+)?")
-_MAX_SAFE_INTEGER: Final = 2**53 - 1
 
 
 @dataclass(frozen=True, slots=True)
@@ -245,7 +245,7 @@ def _cnpj_of(fn: str, raw: dict[str, object]) -> CnpjInfo:
         opened_on=text_or_null(fn, raw, "data_inicio_atividade"),
         city=text_field(fn, raw, "municipio"),
         uf=text_field(fn, raw, "uf"),
-        zip_code=_digits_field(fn, raw, "cep", 8),
+        zip_code=digits_field(fn, raw, "cep", 8),
     )
 
 
@@ -274,17 +274,9 @@ def _brand_of(fn: str, raw: dict[str, object]) -> FipeBrand:
     return FipeBrand(code=text_field(fn, raw, "valor"), name=text_field(fn, raw, "nome"))
 
 
-def _digits_field(fn: str, raw: dict[str, object], name: str, count: int, drop: str = "") -> str:
-    """Return the field as `count` digits once `drop` is removed, else upstream (brasilApi.R12)."""
-    value = text_field(fn, raw, name).replace(drop, "")
-    if re.fullmatch(rf"[0-9]{{{count}}}", value) is None:
-        raise mismatch(fn)
-    return value
-
-
 def _isbn_of(fn: str, raw: dict[str, object]) -> IsbnBook:
     return IsbnBook(
-        isbn=_digits_field(fn, raw, "isbn", 13),
+        isbn=digits_field(fn, raw, "isbn", 13),
         title=text_field(fn, raw, "title"),
         subtitle=text_or_null(fn, raw, "subtitle"),
         authors=texts_field(fn, raw, "authors"),
@@ -295,7 +287,7 @@ def _isbn_of(fn: str, raw: dict[str, object]) -> IsbnBook:
 
 def _ncm_of(fn: str, raw: dict[str, object]) -> NcmCode:
     return NcmCode(
-        code=_digits_field(fn, raw, "codigo", 8, "."),
+        code=digits_field(fn, raw, "codigo", 8, "."),
         description=text_field(fn, raw, "descricao"),
         start_date=text_field(fn, raw, "data_inicio"),
         end_date=text_field(fn, raw, "data_fim"),
@@ -502,5 +494,5 @@ def cptec(
     """Return the forecast of a CPTEC city by code, or None when the city is unknown (R19, R20)."""
     fn = "brasilApi.cptec"
     client = client_of(fn, _BASE_URL, base_url, timeout, user_agent)
-    checked = _whole_in(fn, "cityId", "brasilApi.R19", city_id, 1, _MAX_SAFE_INTEGER)
+    checked = _whole_in(fn, "cityId", "brasilApi.R19", city_id, 1, 2**53 - 1)
     return record_or_none(client, f"/api/cptec/v1/clima/previsao/{checked}", _forecast_of)

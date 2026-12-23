@@ -9,7 +9,7 @@ from network import NOT_FOUND, Http, base_url, get
 from norm import CAP, JSON, RefError, is_digits, trim
 from norm import uf as norm_uf
 
-PROVIDERS = {"viaCep": "https://viacep.com.br", "brasilApi": "https://brasilapi.com.br"}  # cep.R16
+PROVIDERS = {"viaCep": "https://viacep.com.br", "brasilApi": "https://brasilapi.com.br"}  # cep.R23
 SEPARATORS = re.compile(r"[.\- ]")  # cep.R2: `.`, `-` and the space
 CEP_LENGTH = 8
 MIN_CITY_OR_STREET = 3  # cep.R13
@@ -26,7 +26,7 @@ def cep_of(raw: object) -> str:
 
 
 def address_of(c: JSON, keys: dict[str, str]) -> dict[str, JSON]:
-    """cep.R17: a CepAddress from one reply item; a missing field or a CEP without 8 digits is upstream."""
+    """cep.R24: a CepAddress from one reply item; a missing field or a CEP without 8 digits is upstream."""
     if not isinstance(c, dict):
         msg = "reply item"
         raise TypeError(msg)
@@ -44,8 +44,8 @@ def address_of(c: JSON, keys: dict[str, str]) -> dict[str, JSON]:
     }
 
 
-VIACEP = {"cep": "cep", "uf": "uf", "city": "localidade", "neighborhood": "bairro", "street": "logradouro"}  # cep.R18
-BRASILAPI = {"cep": "cep", "uf": "state", "city": "city", "neighborhood": "neighborhood", "street": "street"}  # cep.R18
+VIACEP = {"cep": "cep", "uf": "uf", "city": "localidade", "neighborhood": "bairro", "street": "logradouro"}  # cep.R25
+BRASILAPI = {"cep": "cep", "uf": "state", "city": "city", "neighborhood": "neighborhood", "street": "street"}  # cep.R25
 
 
 def answer(_contract: dict[str, Any], case: dict[str, Any], http: Http) -> dict[str, object]:
@@ -54,7 +54,7 @@ def answer(_contract: dict[str, Any], case: dict[str, Any], http: Http) -> dict[
     a = case["args"]
     opts: dict[str, Any] = case.get("options") or {}
     provider = opts.get("provider", "viaCep")
-    if provider not in PROVIDERS:  # cep.R16, C-OPT-2
+    if provider not in PROVIDERS:  # cep.R23, C-OPT-2
         raise RefError(kind="invalid_argument")
     base = base_url(opts, PROVIDERS[provider])
     if op == "getAddressInfo":
@@ -63,11 +63,11 @@ def answer(_contract: dict[str, Any], case: dict[str, Any], http: Http) -> dict[
             status, body = get(http, f"{base}/ws/{cep}/json/")
             if status == NOT_FOUND:
                 raise RefError(kind="not_found")
-            if isinstance(body, dict) and body.get("erro") in (True, "true"):  # cep.R19
+            if isinstance(body, dict) and body.get("erro") in (True, "true"):  # cep.R26
                 return {"returns": None}
             return {"returns": _shaped(lambda: address_of(body, VIACEP))}
         status, body = get(http, f"{base}/api/cep/v2/{cep}")
-        if status == NOT_FOUND:  # cep.R20
+        if status == NOT_FOUND:  # cep.R27
             return {"returns": None}
         return {"returns": _shaped(lambda: address_of(body, BRASILAPI))}
     if op == "getInfoByAddress":

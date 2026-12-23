@@ -14,7 +14,7 @@ import 'package:brasil_interface_apis/src/text.dart';
 export 'package:brasil_interface_apis/src/errors.dart'
     show BrasilInterfaceApiException, ErrorKind;
 
-/// The provider of [getAddressInfo] (cep.R16).
+/// The provider of [getAddressInfo] (cep.R23).
 enum Provider {
   /// ViaCEP, the default.
   viaCep,
@@ -23,7 +23,7 @@ enum Provider {
   brasilApi,
 }
 
-/// A Brazilian address by CEP: only the fields both providers give (cep.R17).
+/// A Brazilian address by CEP: only the fields both providers give (cep.R24).
 final class CepAddress {
   /// Creates an address.
   const new({
@@ -66,7 +66,7 @@ String _cepOf(String fn, String value) {
   return key;
 }
 
-/// Eight digits from a provider reply, or `upstream` (cep.R18).
+/// Eight digits from a provider reply, or `upstream` (cep.R25).
 String _digitsOf(String fn, String value) {
   if (!_eight.hasMatch(value)) throw mismatch(fn);
   return value;
@@ -85,7 +85,7 @@ String _termOf(String fn, String field, String value) {
   return term;
 }
 
-/// cep.R18: the ViaCEP fields, with the first hyphen taken out of `cep`.
+/// cep.R25: the ViaCEP fields, with the first hyphen taken out of `cep`.
 CepAddress _viaCepOf(String fn, Item raw) => CepAddress(
   cep: _digitsOf(fn, raw.text('cep').replaceFirst('-', '')),
   uf: raw.text('uf'),
@@ -94,7 +94,7 @@ CepAddress _viaCepOf(String fn, Item raw) => CepAddress(
   street: raw.text('logradouro'),
 );
 
-/// cep.R18: the BrasilAPI fields.
+/// cep.R25: the BrasilAPI fields.
 CepAddress _brasilApiOf(String fn, Item raw) => CepAddress(
   cep: _digitsOf(fn, raw.text('cep')),
   uf: raw.text('state'),
@@ -103,14 +103,14 @@ CepAddress _brasilApiOf(String fn, Item raw) => CepAddress(
   street: raw.text('street'),
 );
 
-/// cep.R19: ViaCEP answers 200 with `erro` set when it does not have the CEP.
+/// cep.R26: ViaCEP answers 200 with `erro` set when it does not have the CEP.
 /// The text `"true"` and the boolean `true` both count.
 bool _isNotFound(Object? body) =>
     body is Map<String, Object?> &&
     (body['erro'] == 'true' || body['erro'] == true);
 
 /// The address of [cep], or null when the provider does not have it
-/// (cep.R11, R19, R20). The default provider is ViaCEP (cep.R16). A value that
+/// (cep.R11, R26, R27). The default provider is ViaCEP (cep.R23). A value that
 /// is not 8 digits is `invalid_input`, before any request (cep.R9).
 Future<CepAddress?> getAddressInfo(
   String cep, {
@@ -140,7 +140,7 @@ Future<CepAddress?> getAddressInfo(
 }
 
 /// The addresses that a ViaCEP search by [uf], [city] and [street] finds, in
-/// the order of the reply (cep.R14, R21). A city or street of fewer than three
+/// the order of the reply (cep.R14, R28). A city or street of fewer than three
 /// characters is `invalid_input`; a bad UF is `invalid_argument`.
 Future<List<CepAddress>> getInfoByAddress(
   String uf,

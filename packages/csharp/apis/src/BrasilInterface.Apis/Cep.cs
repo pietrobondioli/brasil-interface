@@ -4,20 +4,20 @@ using System.Text.RegularExpressions;
 
 namespace BrasilInterface.Apis;
 
-/// <summary>A Brazilian address by CEP. Only the fields both providers give (cep.R17, DEC-117).</summary>
+/// <summary>A Brazilian address by CEP. Only the fields both providers give (cep.R24, DEC-159).</summary>
 public sealed record CepAddress(string Cep, string Uf, string City, string Neighborhood, string Street);
 
-/// <summary>The provider of cep.getAddressInfo (cep.R16).</summary>
+/// <summary>The provider of cep.getAddressInfo (cep.R23).</summary>
 public enum Provider
 {
-    /// <summary>ViaCEP, the default. Its answer for an unknown CEP is exact (cep.R19).</summary>
+    /// <summary>ViaCEP, the default. Its answer for an unknown CEP is exact (cep.R26).</summary>
     ViaCep,
 
-    /// <summary>BrasilAPI. Its 404 also covers a service that does not answer, so it gives none with that limit (cep.R20, DEC-118).</summary>
+    /// <summary>BrasilAPI. Its 404 also covers a service that does not answer, so it gives none with that limit (cep.R27, DEC-160).</summary>
     BrasilApi,
 }
 
-/// <summary>CEP lookups (cep.R9 to R21). ViaCEP and BrasilAPI are providers, not rule sources (cep.R10).</summary>
+/// <summary>CEP lookups (cep.R9 to R28). ViaCEP and BrasilAPI are providers, not rule sources (cep.R10).</summary>
 public static class Cep
 {
     private const string ViaCepRoot = "https://viacep.com.br";
@@ -25,14 +25,14 @@ public static class Cep
     private static readonly Regex FirstDash = new("-", RegexOptions.CultureInvariant);
     private static readonly Regex Separators = new(@"[.\- ]", RegexOptions.CultureInvariant);
 
-    /// <summary>The options of cep.getAddressInfo: the client options, and the provider (cep.R16).</summary>
+    /// <summary>The options of cep.getAddressInfo: the client options, and the provider (cep.R23).</summary>
     public sealed record GetAddressInfoOptions : ClientOptions
     {
-        /// <summary>The provider that answers. Default ViaCep (cep.R16).</summary>
+        /// <summary>The provider that answers. Default ViaCep (cep.R23).</summary>
         public Provider Provider { get; init; } = Provider.ViaCep;
     }
 
-    /// <summary>The address of a CEP from ViaCEP, with the default options (cep.R9 to R20).</summary>
+    /// <summary>The address of a CEP from ViaCEP, with the default options (cep.R9 to R27).</summary>
     public static Task<CepAddress?> GetAddressInfoAsync(string? cep) => GetAddressInfoAsync(cep, null);
 
     /// <summary>The address of a CEP from ViaCEP, with the client options.</summary>
@@ -43,7 +43,7 @@ public static class Cep
     public static Task<CepAddress?> GetAddressInfoAsync(string? cep, ClientOptions? options, CancellationToken cancellationToken) =>
         GetAddressInfoAsync(cep, options is GetAddressInfoOptions given ? given : Extend(options), Http.Shared, cancellationToken);
 
-    /// <summary>The address of a CEP, or null when the provider has no such CEP (cep.R11, R19, R20).</summary>
+    /// <summary>The address of a CEP, or null when the provider has no such CEP (cep.R11, R26, R27).</summary>
     public static Task<CepAddress?> GetAddressInfoAsync(string? cep, GetAddressInfoOptions? options) =>
         GetAddressInfoAsync(cep, options, Http.Shared);
 
@@ -65,7 +65,7 @@ public static class Cep
         GetAddressInfoOptions given = options ?? new GetAddressInfoOptions();
         if (!Enum.IsDefined(given.Provider))
         {
-            throw BrasilInterfaceApiException.BadArgument(fn, "provider", "cep.R16", "provider is neither viaCep nor brasilApi");
+            throw BrasilInterfaceApiException.BadArgument(fn, "provider", "cep.R23", "provider is neither viaCep nor brasilApi");
         }
 
         bool viaCep = given.Provider == Provider.ViaCep;
@@ -84,7 +84,7 @@ public static class Cep
     public static Task<IReadOnlyList<CepAddress>> GetInfoByAddressAsync(string? uf, string? city, string? street) =>
         GetInfoByAddressAsync(uf, city, street, null);
 
-    /// <summary>The addresses of a UF, city and street search on ViaCEP, at most 50, in the order of the reply (cep.R14, R21).</summary>
+    /// <summary>The addresses of a UF, city and street search on ViaCEP, at most 50, in the order of the reply (cep.R14, R28).</summary>
     public static Task<IReadOnlyList<CepAddress>> GetInfoByAddressAsync(string? uf, string? city, string? street, ClientOptions? options) =>
         GetInfoByAddressAsync(uf, city, street, options, Http.Shared);
 
@@ -119,7 +119,7 @@ public static class Cep
         return EightDigits.IsMatch(digits) ? digits : throw BrasilInterfaceApiException.BadInput(fn, "cep", "cep.R9", "cep is not 8 digits");
     }
 
-    /// <summary>cep.R19: ViaCEP answers 200 with erro "true" for a CEP it does not have. The text and the boolean both count.</summary>
+    /// <summary>cep.R26: ViaCEP answers 200 with erro "true" for a CEP it does not have. The text and the boolean both count.</summary>
     private static bool NotFoundOnViaCep(JsonElement? body) =>
         body is { ValueKind: JsonValueKind.Object } reply
         && reply.TryGetProperty("erro", out JsonElement erro)
@@ -137,14 +137,14 @@ public static class Cep
         return term.EnumerateRunes().Count() < 3 ? throw BrasilInterfaceApiException.BadInput(fn, field, "cep.R13", $"{field} has fewer than 3 characters") : term;
     }
 
-    /// <summary>cep.R18, ViaCEP: the hyphen of cep is removed, and the other fields are read as they come.</summary>
+    /// <summary>cep.R25, ViaCEP: the hyphen of cep is removed, and the other fields are read as they come.</summary>
     private static CepAddress ViaCepOf(string fn, Item raw) =>
         new(DigitsOf(fn, FirstDash.Replace(raw.Text("cep"), "", 1)), raw.Text("uf"), raw.Text("localidade"), raw.Text("bairro"), raw.Text("logradouro"));
 
-    /// <summary>cep.R18, BrasilAPI: state goes to uf, and the other fields are read as they come.</summary>
+    /// <summary>cep.R25, BrasilAPI: state goes to uf, and the other fields are read as they come.</summary>
     private static CepAddress BrasilApiOf(string fn, Item raw) =>
         new(DigitsOf(fn, raw.Text("cep")), raw.Text("state"), raw.Text("city"), raw.Text("neighborhood"), raw.Text("street"));
 
-    /// <summary>Eight digits from a reply, or upstream (cep.R18).</summary>
+    /// <summary>Eight digits from a reply, or upstream (cep.R25).</summary>
     private static string DigitsOf(string fn, string value) => EightDigits.IsMatch(value) ? value : throw Item.Mismatch(fn);
 }

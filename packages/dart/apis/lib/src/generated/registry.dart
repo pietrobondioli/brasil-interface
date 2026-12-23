@@ -347,7 +347,7 @@ final Map<String, Entry> registry = {
       throw badArgument(
         'cep.getAddressInfo',
         'provider',
-        'cep.R16',
+        'cep.R23',
         'provider is not viaCep or brasilApi',
       );
     }

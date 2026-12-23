@@ -270,7 +270,7 @@
    },
    "rules": [
     "cep.R12",
-    "cep.R16"
+    "cep.R23"
    ],
    "fixture": "getAddressInfo-x004",
    "options": {
@@ -289,7 +289,7 @@
     }
    },
    "rules": [
-    "cep.R18"
+    "cep.R25"
    ],
    "fixture": "getAddressInfo-x005",
    "options": {
@@ -308,7 +308,7 @@
     }
    },
    "rules": [
-    "cep.R18"
+    "cep.R25"
    ],
    "fixture": "getAddressInfo-x006"
   },
@@ -322,7 +322,7 @@
     "returns": null
    },
    "rules": [
-    "cep.R19"
+    "cep.R26"
    ],
    "fixture": "getAddressInfo-x007"
   },
@@ -377,7 +377,7 @@
     }
    },
    "rules": [
-    "cep.R21"
+    "cep.R28"
    ],
    "fixture": "getInfoByAddress-x003"
   },

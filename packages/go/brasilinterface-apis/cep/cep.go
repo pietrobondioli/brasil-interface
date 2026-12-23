@@ -1,5 +1,5 @@
 // Package cep reads Brazilian addresses by CEP from ViaCEP or BrasilAPI, and searches ViaCEP by UF, city and street
-// (cep.R9 to cep.R21). A provider is not a rule source, and its result does not prove that a CEP exists (DEC-53,
+// (cep.R9 to cep.R28). A provider is not a rule source, and its result does not prove that a CEP exists (DEC-53,
 // cep.R10).
 package cep
 
@@ -23,7 +23,7 @@ const (
 // eightDigits is a CEP in its canonical form (cep.R1). \d is ASCII only in Go.
 var eightDigits = regexp.MustCompile(`^\d{8}$`)
 
-// Provider is the provider of GetAddressInfo (cep.R16). Its values are the variables below, and the zero value is the
+// Provider is the provider of GetAddressInfo (cep.R23). Its values are the variables below, and the zero value is the
 // default, ViaCEP. The type makes any other provider impossible to write (C-NAME-4), so case cep.getAddressInfo.0006
 // is n/a for Go.
 type Provider struct{ name string }
@@ -34,7 +34,7 @@ var (
 	ProviderBrasilAPI = Provider{"brasilApi"}
 )
 
-// Address is an address by CEP. Only the fields both providers give (cep.R17, DEC-117). Empty text is what the
+// Address is an address by CEP. Only the fields both providers give (cep.R24, DEC-159). Empty text is what the
 // provider has none of.
 type Address struct {
 	Cep          string `json:"cep"` // eight digits, no hyphen
@@ -75,15 +75,15 @@ type providerOption struct{ provider Provider }
 // Apply sets no client option; GetAddressInfo reads the provider.
 func (providerOption) Apply(*apis.Config) {}
 
-// WithProvider sets the provider of GetAddressInfo: ProviderViaCep (the default) or ProviderBrasilAPI (cep.R16). A
+// WithProvider sets the provider of GetAddressInfo: ProviderViaCep (the default) or ProviderBrasilAPI (cep.R23). A
 // base URL given applies to the provider chosen.
 func WithProvider(p Provider) GetAddressInfoOption {
 	return providerOption{provider: p}
 }
 
-// GetAddressInfo returns the address of a CEP, or a nil pointer when the provider does not have it (cep.R11, R19,
-// R20). The value may have the separators . - and spaces; eight digits must remain (cep.R9). The provider is viaCep
-// (the default) or brasilApi (cep.R16, DEC-116).
+// GetAddressInfo returns the address of a CEP, or a nil pointer when the provider does not have it (cep.R11, R26,
+// R27). The value may have the separators . - and spaces; eight digits must remain (cep.R9). The provider is viaCep
+// (the default) or brasilApi (cep.R23, DEC-158).
 //
 // Errors: invalid_input for a value that is not eight digits, with no request; not_found when ViaCEP answers 404; the
 // kinds of C-ERR-2 otherwise.
@@ -105,7 +105,7 @@ func GetAddressInfo(ctx context.Context, value string, opts ...GetAddressInfoOpt
 }
 
 // GetInfoByAddress searches ViaCEP for the addresses of a UF, city and street. The UF is one of the 27 codes; the
-// city and the street are trimmed and need at least three characters each (cep.R13, R21). The result is in the
+// city and the street are trimmed and need at least three characters each (cep.R13, R28). The result is in the
 // order of ViaCEP, at most 50 (cep.R14). With no match it is an empty list.
 //
 // Errors: invalid_argument for an unknown UF; invalid_input for a city or street of fewer than three characters;
@@ -152,7 +152,7 @@ func settingsOf(opts []GetAddressInfoOption) (Provider, []apis.Option) {
 	return provider, clientOpts
 }
 
-// baseOf is the default base URL of a provider (cep.R16).
+// baseOf is the default base URL of a provider (cep.R23).
 func baseOf(provider Provider) string {
 	if provider == ProviderBrasilAPI {
 		return brasilAPIURL
@@ -186,7 +186,7 @@ func termOf(function, field, value string) (string, error) {
 	return term, nil
 }
 
-// viaCepOne is the address of a ViaCEP reply. A reply with erro "true" (or true) is none (cep.R19). A 404 is
+// viaCepOne is the address of a ViaCEP reply. A reply with erro "true" (or true) is none (cep.R26). A 404 is
 // not_found, from Body.
 func viaCepOne(ctx context.Context, c *client.Client, path string) (*Address, error) {
 	body, err := c.Body(ctx, path)
@@ -201,7 +201,7 @@ func viaCepOne(ctx context.Context, c *client.Client, path string) (*Address, er
 }
 
 // brasilAPIOne is the address of a BrasilAPI reply. A 404 is none for every cause, because the service does not tell
-// a CEP that is missing from one whose service is down (cep.R20, DEC-118).
+// a CEP that is missing from one whose service is down (cep.R27, DEC-160).
 func brasilAPIOne(ctx context.Context, c *client.Client, path string) (*Address, error) {
 	reply, err := c.Get(ctx, path)
 	if err != nil {
@@ -215,7 +215,7 @@ func brasilAPIOne(ctx context.Context, c *client.Client, path string) (*Address,
 }
 
 // isErro reports whether body is an object whose erro is "true" or true: ViaCEP's answer to a CEP it does not have
-// (cep.R19). Any other body is left to the reader.
+// (cep.R26). Any other body is left to the reader.
 func isErro(body []byte) bool {
 	var b struct {
 		Erro json.RawMessage `json:"erro"`
@@ -226,7 +226,7 @@ func isErro(body []byte) bool {
 	return string(b.Erro) == `"true"` || string(b.Erro) == "true"
 }
 
-// viaCepOf is an Address from a ViaCEP record. Its CEP has a hyphen to drop (cep.R18).
+// viaCepOf is an Address from a ViaCEP record. Its CEP has a hyphen to drop (cep.R25).
 func viaCepOf(r rawViaCep) (Address, bool) {
 	if r.Cep == nil || r.Uf == nil || r.Localidade == nil || r.Bairro == nil || r.Logradouro == nil {
 		return Address{}, false
@@ -238,7 +238,7 @@ func viaCepOf(r rawViaCep) (Address, bool) {
 	return Address{Cep: cep, Uf: *r.Uf, City: *r.Localidade, Neighborhood: *r.Bairro, Street: *r.Logradouro}, true
 }
 
-// brasilAPIOf is an Address from a BrasilAPI record (cep.R18).
+// brasilAPIOf is an Address from a BrasilAPI record (cep.R25).
 func brasilAPIOf(r rawBrasilAPI) (Address, bool) {
 	if r.Cep == nil || r.State == nil || r.City == nil || r.Neighborhood == nil || r.Street == nil {
 		return Address{}, false

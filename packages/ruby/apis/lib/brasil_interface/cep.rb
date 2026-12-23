@@ -2,7 +2,7 @@
 
 module BrasilInterface
   # CEP: the address of one CEP from ViaCEP or BrasilAPI, and the addresses of a UF, city and street on ViaCEP
-  # (cep.R9 to R21). Only the fields both providers give (DEC-117).
+  # (cep.R9 to R28). Only the fields both providers give (DEC-159).
   module Cep
     CepAddress = Data.define(:cep, :uf, :city, :neighborhood, :street)
 
@@ -13,17 +13,17 @@ module BrasilInterface
     EIGHT_DIGITS = /\A[0-9]{8}\z/
     # The shortest city or street a search takes (R13).
     MIN_SEARCH = 3
-    # The bytes encodeURIComponent leaves as they are. Every other byte of a search term is percent-encoded (R21).
+    # The bytes encodeURIComponent leaves as they are. Every other byte of a search term is percent-encoded (R28).
     ENCODED = /[^A-Za-z0-9\-_.!~*'()]/
 
     module_function
 
-    # The address of one CEP, or nil when the provider does not have it (R11, R19, R20). `provider` is viaCep (the
-    # default) or brasilApi, and `base_url` is that provider's address unless given (R16, DEC-116).
+    # The address of one CEP, or nil when the provider does not have it (R11, R26, R27). `provider` is viaCep (the
+    # default) or brasilApi, and `base_url` is that provider's address unless given (R23, DEC-158).
     def get_address_info(value, provider: "viaCep", base_url: PROVIDERS[provider], timeout: Apis::Http::DEFAULT_TIMEOUT,
       user_agent: Apis::Http::USER_AGENT)
       fn = "cep.getAddressInfo"
-      raise ApiError.bad_argument(fn, "provider", "cep.R16", "provider is not viaCep or brasilApi") unless PROVIDERS.key?(provider)
+      raise ApiError.bad_argument(fn, "provider", "cep.R23", "provider is not viaCep or brasilApi") unless PROVIDERS.key?(provider)
 
       client = Apis::Http.client(fn, PROVIDERS.fetch(provider), base_url:, timeout:, user_agent:)
       key = Apis::Text.key_of(fn, "cep", "cep.R9", value, EIGHT_DIGITS, SEPARATORS, kind: :invalid_input)
@@ -35,7 +35,7 @@ module BrasilInterface
       end
     end
 
-    # The addresses of a UF, city and street on ViaCEP, in the order of the reply, at most 50 (R14, R21).
+    # The addresses of a UF, city and street on ViaCEP, in the order of the reply, at most 50 (R14, R28).
     def get_info_by_address(uf, city, street, base_url: VIA_CEP, timeout: Apis::Http::DEFAULT_TIMEOUT,
       user_agent: Apis::Http::USER_AGENT)
       fn = "cep.getInfoByAddress"
@@ -58,30 +58,30 @@ module BrasilInterface
       raise ApiError.new(:invalid_input, fn, "cep.R13", "#{fn}: #{field} has fewer than 3 characters", field:)
     end
 
-    # The UTF-8 bytes of a term, percent-encoded as encodeURIComponent does (R21).
+    # The UTF-8 bytes of a term, percent-encoded as encodeURIComponent does (R28).
     def encode(term)
       term.b.gsub(ENCODED) { |byte| "%%%02X" % byte.ord } # not format: Cep.format is a different method
     end
 
-    # ViaCEP answers 200 with `erro` set when it does not have the CEP (R19).
+    # ViaCEP answers 200 with `erro` set when it does not have the CEP (R26).
     def not_found?(body)
       body.is_a?(Hash) && ["true", true].include?(body["erro"])
     end
 
-    # Eight digits from a provider reply, or upstream (R18).
+    # Eight digits from a provider reply, or upstream (R25).
     def digits_of(fn, value)
       raise Apis::Http.mismatch(fn) unless EIGHT_DIGITS.match?(value)
 
       value
     end
 
-    # R18: ViaCEP sends the CEP with a hyphen, which is removed.
+    # R25: ViaCEP sends the CEP with a hyphen, which is removed.
     def via_cep_of(fn, raw)
       CepAddress.new(cep: digits_of(fn, raw.text("cep").sub("-", "")), uf: raw.text("uf"), city: raw.text("localidade"),
         neighborhood: raw.text("bairro"), street: raw.text("logradouro"))
     end
 
-    # R18: the BrasilAPI fields.
+    # R25: the BrasilAPI fields.
     def brasil_api_of(fn, raw)
       CepAddress.new(cep: digits_of(fn, raw.text("cep")), uf: raw.text("state"), city: raw.text("city"),
         neighborhood: raw.text("neighborhood"), street: raw.text("street"))

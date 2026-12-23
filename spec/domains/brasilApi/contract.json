@@ -193,8 +193,8 @@
     {
       "id": "brasilApi.R10",
       "text": {
-        "pt-BR": "`fipe` faz GET em `{baseUrl}/api/fipe/marcas/v1`. A resposta é uma lista de marcas `{nome, valor}`. Cada item vira `FipeBrand`: `code` (`valor`, texto) e `name` (`nome`). A lista sai ordenada por `code`, em ordem de texto. A consulta de preço por código FIPE não está especificada: a fonte respondeu 500 em todas as tentativas de gravação (DEC-119).",
-        "en": "`fipe` makes a GET to `{baseUrl}/api/fipe/marcas/v1`. The reply is a list of brands `{nome, valor}`. Each item becomes `FipeBrand`: `code` (`valor`, text) and `name` (`nome`). The list is sorted by `code`, in text order. The price lookup by FIPE code is not specified: the source answered 500 on every recording try (DEC-119)."
+        "pt-BR": "`fipe` faz GET em `{baseUrl}/api/fipe/marcas/v1`. A resposta é uma lista de marcas `{nome, valor}`. Cada item vira `FipeBrand`: `code` (`valor`, texto) e `name` (`nome`). A lista sai ordenada por `code`, em ordem de texto. A consulta de preço por código FIPE não está especificada: a fonte respondeu 500 em todas as tentativas de gravação (DEC-161).",
+        "en": "`fipe` makes a GET to `{baseUrl}/api/fipe/marcas/v1`. The reply is a list of brands `{nome, valor}`. Each item becomes `FipeBrand`: `code` (`valor`, text) and `name` (`nome`). The list is sorted by `code`, in text order. The price lookup by FIPE code is not specified: the source answered 500 on every recording try (DEC-161)."
       },
       "provenance": "consensus",
       "sources": [

@@ -325,6 +325,14 @@ def text_field(fn: str, raw: dict[str, object], name: str) -> str:
     return value
 
 
+def digits_field(fn: str, raw: dict[str, object], name: str, count: int, drop: str = "") -> str:
+    """Return the field as `count` digits once `drop` is removed, else upstream (brasilApi.R12)."""
+    value = text_field(fn, raw, name).replace(drop, "")
+    if re.fullmatch(rf"[0-9]{{{count}}}", value) is None:
+        raise mismatch(fn)
+    return value
+
+
 def text_or_null(fn: str, raw: dict[str, object], name: str) -> str | None:
     """Return a text field of a reply object, or None when the reply sends null."""
     return None if field_of(fn, raw, name) is None else text_field(fn, raw, name)

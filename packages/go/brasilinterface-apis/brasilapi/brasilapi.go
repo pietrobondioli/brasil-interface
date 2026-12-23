@@ -99,7 +99,7 @@ func Holidays(ctx context.Context, year int64, opts ...apis.Option) ([]Holiday, 
 }
 
 // Fipe returns the car brands of the FIPE table, by code (brasilApi.R10). The price lookup is not specified
-// (DEC-119).
+// (DEC-161).
 //
 // Errors: the kinds of C-ERR-2.
 func Fipe(ctx context.Context, opts ...apis.Option) ([]FipeBrand, error) {
@@ -178,7 +178,7 @@ func Rates(ctx context.Context, opts ...apis.Option) ([]Rate, error) {
 }
 
 // Cptec returns the forecast of a CPTEC city by its code, or a nil pointer when the city does not exist. It does
-// not search cities by name (brasilApi.R19, R20, DEC-122).
+// not search cities by name (brasilApi.R19, R20, DEC-164).
 //
 // Errors: invalid_argument for a code that is not from 1 to 2^53 - 1; the kinds of C-ERR-2 otherwise.
 func Cptec(ctx context.Context, cityID int64, opts ...apis.Option) (*CptecForecast, error) {

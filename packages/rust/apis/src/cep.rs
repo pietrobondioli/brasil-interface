@@ -1,5 +1,5 @@
 //! Addresses by CEP from `ViaCEP` or `BrasilAPI`, and `ViaCEP`'s search by UF, city and street
-//! (`cep.R1`-`cep.R21`).
+//! (`cep.R1`-`cep.R28`).
 
 use std::time::Duration;
 
@@ -13,7 +13,7 @@ use crate::{ApiError, ApiErrorKind, ClientOptions};
 const VIA_CEP: &str = "https://viacep.com.br";
 const BRASIL_API: &str = "https://brasilapi.com.br";
 
-/// A Brazilian address, with only the fields both providers give (`cep.R17`, DEC-117).
+/// A Brazilian address, with only the fields both providers give (`cep.R24`, DEC-159).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CepAddress {
     /// The CEP, eight digits, no hyphen.
@@ -28,13 +28,13 @@ pub struct CepAddress {
     pub street: String,
 }
 
-/// The provider of `get_address_info` (DEC-116).
+/// The provider of `get_address_info` (DEC-158).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum Provider {
-    /// `ViaCEP`, which answers an unknown CEP exactly (`cep.R19`). The default.
+    /// `ViaCEP`, which answers an unknown CEP exactly (`cep.R26`). The default.
     #[default]
     ViaCep,
-    /// `BrasilAPI`. Its 404 also covers an outage, so `None` is only a likely answer (`cep.R20`).
+    /// `BrasilAPI`. Its 404 also covers an outage, so `None` is only a likely answer (`cep.R27`).
     BrasilApi,
 }
 
@@ -87,7 +87,7 @@ struct RawBrasilApi {
 }
 
 impl RawViaCep {
-    /// The fields of a `ViaCEP` address (`cep.R18`). The hyphen goes, once.
+    /// The fields of a `ViaCEP` address (`cep.R25`). The hyphen goes, once.
     fn into_address(self, client: &Client) -> Result<CepAddress, ApiError> {
         Ok(CepAddress {
             cep: eight_digits(client, &self.cep.replacen('-', "", 1))?,
@@ -100,7 +100,7 @@ impl RawViaCep {
 }
 
 impl RawBrasilApi {
-    /// The fields of a `BrasilAPI` address (`cep.R18`).
+    /// The fields of a `BrasilAPI` address (`cep.R25`).
     fn into_address(self, client: &Client) -> Result<CepAddress, ApiError> {
         Ok(CepAddress {
             cep: eight_digits(client, &self.cep)?,
@@ -112,7 +112,7 @@ impl RawBrasilApi {
     }
 }
 
-/// The CEP of a reply, which must be eight digits (`cep.R18`), else `upstream`.
+/// The CEP of a reply, which must be eight digits (`cep.R25`), else `upstream`.
 fn eight_digits(client: &Client, cep: &str) -> Result<String, ApiError> {
     if is_digits(cep, 8) {
         return Ok(cep.to_owned());
@@ -167,7 +167,7 @@ fn term_of(function: &'static str, field: &'static str, value: &str) -> Result<S
     ))
 }
 
-/// `text` as `encodeURIComponent` writes it (`cep.R21`): each UTF-8 byte that is not a letter, a
+/// `text` as `encodeURIComponent` writes it (`cep.R28`): each UTF-8 byte that is not a letter, a
 /// digit or one of `-_.!~*'()` becomes `%XX`.
 fn encode(text: &str) -> String {
     text.bytes()
@@ -181,14 +181,14 @@ fn encode(text: &str) -> String {
         .collect()
 }
 
-/// `ViaCEP` answers 200 with `erro` set to `"true"` or `true` when it does not have the CEP (`cep.R19`).
+/// `ViaCEP` answers 200 with `erro` set to `"true"` or `true` when it does not have the CEP (`cep.R26`).
 fn is_not_found(reply: &Value) -> bool {
     reply
         .get("erro")
         .is_some_and(|erro| *erro == "true" || *erro == Value::Bool(true))
 }
 
-/// The address of one CEP, or `None` when the provider does not have it (`cep.R11`, `R19`, `R20`).
+/// The address of one CEP, or `None` when the provider does not have it (`cep.R11`, `R26`, `R27`).
 ///
 /// # Errors
 ///
@@ -249,7 +249,7 @@ pub fn get_address_info_with(
     }
 }
 
-/// The addresses that `ViaCEP` gives for a UF, city and street, in its order (`cep.R14`, `R21`).
+/// The addresses that `ViaCEP` gives for a UF, city and street, in its order (`cep.R14`, `R28`).
 ///
 /// # Errors
 ///

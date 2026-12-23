@@ -3,7 +3,7 @@ import { type Client, type ClientOptions, clientOf, getJson, recordOr404 } from 
 import { Item, listOf, mismatch } from "../reply.js";
 import { trimmed, ufOf, wellFormed, withinCap } from "../text.js";
 
-/** A Brazilian address by CEP (ViaCEP or BrasilAPI). Only the fields both providers give (DEC-117). */
+/** A Brazilian address by CEP (ViaCEP or BrasilAPI). Only the fields both providers give (DEC-159). */
 export interface CepAddress {
   /** The CEP, eight digits, no hyphen. */
   readonly cep: string;
@@ -16,7 +16,7 @@ export interface CepAddress {
   readonly street: string;
 }
 
-/** Options of `getAddressInfo`: the provider, and the client options of that provider (DEC-116). */
+/** Options of `getAddressInfo`: the provider, and the client options of that provider (DEC-158). */
 export interface GetAddressInfoOptions extends ClientOptions {
   /** `viaCep` (default) or `brasilApi`. */
   provider?: "viaCep" | "brasilApi";
@@ -42,7 +42,7 @@ function cepOf(fn: string, value: unknown): string {
   return key;
 }
 
-/** Eight digits from a provider reply, or `upstream` (cep.R18). */
+/** Eight digits from a provider reply, or `upstream` (cep.R25). */
 function digitsOf(fn: string, value: string): string {
   if (!EIGHT_DIGITS.test(value)) {
     throw mismatch(fn);
@@ -69,12 +69,12 @@ function clientFor(fn: string, options: unknown): Client & { provider: "viaCep" 
   }
   const { provider = "viaCep", ...rest } = options as GetAddressInfoOptions;
   if (provider !== "viaCep" && provider !== "brasilApi") {
-    throw badArgument(fn, "provider", "cep.R16", "provider is not viaCep or brasilApi");
+    throw badArgument(fn, "provider", "cep.R23", "provider is not viaCep or brasilApi");
   }
   return { ...clientOf(fn, provider === "viaCep" ? VIA_CEP : BRASIL_API, rest), provider };
 }
 
-/** cep.R18: the ViaCEP fields, with `cep` hyphen-free. */
+/** cep.R25: the ViaCEP fields, with `cep` hyphen-free. */
 function viaCepOf(fn: string, raw: Item): CepAddress {
   return {
     cep: digitsOf(fn, raw.text("cep").replace(DASH, "")),
@@ -85,7 +85,7 @@ function viaCepOf(fn: string, raw: Item): CepAddress {
   };
 }
 
-/** cep.R18: the BrasilAPI fields. */
+/** cep.R25: the BrasilAPI fields. */
 function brasilApiOf(fn: string, raw: Item): CepAddress {
   return {
     cep: digitsOf(fn, raw.text("cep")),
@@ -96,7 +96,7 @@ function brasilApiOf(fn: string, raw: Item): CepAddress {
   };
 }
 
-/** cep.R19: ViaCEP answers 200 with `erro` set when it does not have the CEP. */
+/** cep.R26: ViaCEP answers 200 with `erro` set when it does not have the CEP. */
 function isNotFound(body: unknown): boolean {
   return (
     typeof body === "object" &&
@@ -106,7 +106,7 @@ function isNotFound(body: unknown): boolean {
   );
 }
 
-/** The address of one CEP, or null when the provider does not have it (cep.R11, R19, R20). */
+/** The address of one CEP, or null when the provider does not have it (cep.R11, R26, R27). */
 export async function getAddressInfo(
   value: string,
   options: GetAddressInfoOptions = {},
@@ -121,7 +121,7 @@ export async function getAddressInfo(
   return isNotFound(body) ? null : viaCepOf(fn, new Item(fn, body));
 }
 
-/** Addresses of a UF, city and street search on ViaCEP, in the order of the reply, at most 50 (cep.R14, R21). */
+/** Addresses of a UF, city and street search on ViaCEP, in the order of the reply, at most 50 (cep.R14, R28). */
 export async function getInfoByAddress(
   uf: string,
   city: string,

@@ -162,7 +162,7 @@ defmodule BrasilInterface.BrasilApi do
     end
   end
 
-  @doc "The car brands of the FIPE table, by code. The price lookup is not specified (brasilApi.R10, DEC-119)."
+  @doc "The car brands of the FIPE table, by code. The price lookup is not specified (brasilApi.R10, DEC-161)."
   @spec fipe([option()]) :: {:ok, [fipe_brand()]} | {:error, Error.t()}
   def fipe(opts \\ []) do
     fun = "brasilApi.fipe"
@@ -227,7 +227,7 @@ defmodule BrasilInterface.BrasilApi do
     end
   end
 
-  @doc "Whether a `.br` domain is free to register. Case is ignored (brasilApi.R16, R17, DEC-121)."
+  @doc "Whether a `.br` domain is free to register. Case is ignored (brasilApi.R16, R17, DEC-163)."
   @spec registro_br_availability(String.t(), [option()]) ::
           {:ok, domain_availability()} | {:error, Error.t()}
   def registro_br_availability(domain, opts \\ []) do
@@ -255,7 +255,7 @@ defmodule BrasilInterface.BrasilApi do
     end
   end
 
-  @doc "The forecast of a CPTEC city by its city code, or nil when there is no such city (brasilApi.R19, R20, DEC-122)."
+  @doc "The forecast of a CPTEC city by its city code, or nil when there is no such city (brasilApi.R19, R20, DEC-164)."
   @spec cptec(integer(), [option()]) :: {:ok, cptec_forecast() | nil} | {:error, Error.t()}
   def cptec(city_id, opts \\ []) do
     fun = "brasilApi.cptec"
