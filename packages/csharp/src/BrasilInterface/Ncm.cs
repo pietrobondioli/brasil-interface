@@ -30,7 +30,7 @@ public static class Ncm
             throw new BrasilInterfaceException(ErrorKind.InvalidInput, function, "ncm.R3", $"{function}: a dot is not in NNNN.NN.NN");
         }
 
-        return Normalise.Require(function, Normalise.Canonical(value, ShapeOf), ShapeOf);
+        return Normalise.Require(function, value, ShapeOf);
     }
 
     /// <summary>

@@ -24,7 +24,11 @@ internal static class CurrencyRegistry
         new Dictionary<string, Func<JsonElement, object?>>
         {
             ["currency.format"] = r => Currency.Format(Args.Str(r, 0)),
-            ["currency.convertToWords"] = r => Currency.ConvertToWords(Args.Str(r, 0), new Currency.ConvertToWordsOptions { Fourteen = Args.Choice<Fourteen>(r, "fourteen", "quatorze") }),
+            ["currency.convertToWords"] = r =>
+            {
+                var options = new Currency.ConvertToWordsOptions { Fourteen = Args.Choice<Fourteen>(r, "fourteen", "quatorze") };
+                return Currency.ConvertToWords(Args.Str(r, 0), options);
+            },
             ["currency.parse"] = r => Currency.Parse(Args.Str(r, 0)),
         };
 }

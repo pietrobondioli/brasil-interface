@@ -34,12 +34,8 @@ public static class Boleto
         public bool Formatted { get; init; }
     }
 
-    /// <summary>A value of the right shape, as its 44-digit barcode, and whether its check digits match.</summary>
-    private sealed record Reading(string Barcode, bool DigitsOk);
-
-    // R1, R3, R8: a barcode or a bancario line, or an arrecadacao barcode or line (first digit 8, third 6 to 9).
-    private static readonly Shape ShapeOf = new(".- ", false, Digits.Decimal, [44, 47, 48], "boleto.R1");
-    private static readonly Shape BarcodeShape = new(".- ", false, Digits.Decimal, [44], "boleto.R15");
+    // A barcode (44 digits) or a payment line (47 or 48); a line is R15 where only a barcode is taken.
+    private static readonly Shape ShapeOf = new(".- ", false, Digits.Decimal, [44, 47, 48], "boleto.R1", new Steps("boleto.R2", "boleto.R2", "boleto.R1"));
     private const int BankLine = 47;
     private const int SlipLine = 48;
     private static readonly int[][] BankFields = [[0, 10], [10, 21], [21, 32]]; // R6
@@ -91,7 +87,7 @@ public static class Boleto
         parts.All(p => check(p[..^1]) == Digits.Value(p[^1]));
 
     /// <summary>The 44 digits of the barcode behind a line, or the barcode itself (R6, R10).</summary>
-    private static string BarcodeOf(string s)
+    private static string LineBarcode(string s)
     {
         if (s.Length == SlipLine)
         {
@@ -106,33 +102,52 @@ public static class Boleto
         return s;
     }
 
-    /// <summary>Whether the first digit and the length of a value fit the layouts of R1, R3 and R8.</summary>
-    private static bool LayoutOk(string s) =>
-        s[0] == '8'
-            ? s.Length is 44 or SlipLine && "6789".Contains(s[2], StringComparison.Ordinal)
-            : s.Length is 44 or BankLine;
-
-    private static Reading? Read(string? value)
+    /// <summary>The rule of the layout (R3, R8), or null: a line whose length does not fit its first digit, or an arrecadacao identifier outside 6 to 9.</summary>
+    private static string? KindRule(string s)
     {
-        if (Normalise.Canonical(value, ShapeOf) is not { } s || !LayoutOk(s))
+        bool slip = s[0] == '8';
+        if (s.Length == (slip ? BankLine : SlipLine))
         {
-            return null;
+            return "boleto.R3";
         }
 
-        string barcode = BarcodeOf(s);
+        return slip && !"6789".Contains(s[2], StringComparison.Ordinal) ? "boleto.R8" : null;
+    }
+
+    /// <summary>The rule of the first check digit that is wrong (R4, R5 for a bancario; R9, R10 for an arrecadacao), or null.</summary>
+    private static string? WrongDigitRule(string s)
+    {
+        string barcode = LineBarcode(s);
         bool bank = s[0] != '8';
         int dvAt = bank ? 4 : 3;
         string rest = barcode[..dvAt] + barcode[(dvAt + 1)..];
         int dv = Digits.Value(barcode[dvAt]);
         if (bank)
         {
+            if (BankDac(rest) != dv)
+            {
+                return "boleto.R4";
+            }
+
             string[] fields = s.Length == BankLine ? BankFields.Select(f => s[f[0]..f[1]]).ToArray() : [];
-            return new Reading(barcode, BankDac(rest) == dv && PartsOk(fields, Mod10));
+            return PartsOk(fields, Mod10) ? null : "boleto.R5";
+        }
+
+        Func<string, int> check = BlockCheck(s);
+        if (check(rest) != dv)
+        {
+            return "boleto.R9";
         }
 
         string[] blocks = s.Length == SlipLine ? SlipBlocks.Select(at => s.Substring(at, 12)).ToArray() : [];
-        Func<string, int> check = BlockCheck(s);
-        return new Reading(barcode, check(rest) == dv && PartsOk(blocks, check));
+        return PartsOk(blocks, check) ? null : "boleto.R10";
+    }
+
+    /// <summary>The 44-digit barcode of a value, or invalid_input naming R15 for a payment line (R1 and R2 come first).</summary>
+    private static string BarcodeOf(string function, string? value)
+    {
+        string s = Normalise.Require(function, value, ShapeOf);
+        return s.Length == 44 ? s : throw new BrasilInterfaceException(ErrorKind.InvalidInput, function, "boleto.R15", $"{function}: value is a payment line, not a barcode");
     }
 
     /// <summary>Digits of centavos as an amount with two decimal places (R16, R22).</summary>
@@ -178,7 +193,7 @@ public static class Boleto
 
         return IsoDate.ParseDay(asOf) is { } day
             ? day - Cycle / 2 + 1
-            : throw BrasilInterfaceException.BadArgument("boleto.getInfo", "asOf", "boleto.R23", "asOf is not an ISO date");
+            : throw BrasilInterfaceException.BadArgument("boleto.getInfo", "asOf", "C-OPT-2", "asOf is not an ISO date");
     }
 
     /// <summary>Fields of an arrecadacao barcode (R21, R22).</summary>
@@ -205,10 +220,10 @@ public static class Boleto
     /// <summary>The digitable line of a 44-digit barcode (R24, R25). Checks the shape only, not the check digits.</summary>
     public static string Format(string? value)
     {
-        string s = Normalise.Require("boleto.format", Normalise.Canonical(value, BarcodeShape), BarcodeShape);
-        if (s[0] == '8' && !"6789".Contains(s[2], StringComparison.Ordinal))
+        string s = BarcodeOf("boleto.format", value);
+        if (KindRule(s) is { } rule)
         {
-            throw new BrasilInterfaceException(ErrorKind.InvalidInput, "boleto.format", "boleto.R8", "boleto.format: the identifier of an arrecadacao barcode is not 6 to 9");
+            throw new BrasilInterfaceException(ErrorKind.InvalidInput, "boleto.format", rule, "boleto.format: the identifier of an arrecadacao barcode is not 6 to 9");
         }
 
         return LineOf(s);
@@ -220,7 +235,7 @@ public static class Boleto
     /// <summary>A random bancario barcode, or its digitable line when <c>Formatted</c> is set. Test data only (R4, R26).</summary>
     public static string Generate(GenerateOptions? options)
     {
-        Options.Require(options, "boleto.generate");
+        options ??= new GenerateOptions();
         string body = Digits.RandomChars(1, BankFirst, Digits.SystemRandom)
             + Digits.RandomChars(2, Digits.Decimal, Digits.SystemRandom)
             + "9"
@@ -246,11 +261,11 @@ public static class Boleto
     }
 
     /// <summary>True when the value is a valid boleto: a barcode or digitable line with its check digits right.</summary>
-    public static bool IsValid(string? value) => Read(value)?.DigitsOk == true;
+    public static bool IsValid(string? value) =>
+        Normalise.Canonical(value, ShapeOf) is { } s && KindRule(s) is null && WrongDigitRule(s) is null;
 
     /// <summary>The barcode only, 44 digits; no check digit is checked (R15).</summary>
-    public static string Parse(string? value) =>
-        Normalise.Require("boleto.parse", Normalise.Canonical(value, BarcodeShape), BarcodeShape);
+    public static string Parse(string? value) => BarcodeOf("boleto.parse", value);
 
     /// <summary>The parts of a boleto, with the default options.</summary>
     public static BoletoInfo GetInfo(string? value) => GetInfo(value, new GetInfoOptions());
@@ -258,15 +273,20 @@ public static class Boleto
     /// <summary>The parts of a boleto, the due date read against the reference date of the options.</summary>
     public static BoletoInfo GetInfo(string? value, GetInfoOptions? options)
     {
-        Options.Require(options, "boleto.getInfo");
+        options ??= new GetInfoOptions();
         long from = WindowStart(options.AsOf);
-        Reading reading = Read(value) ?? throw Fail(ErrorKind.InvalidInput, "boleto.R14", "value is not a barcode or a payment line");
-        if (!reading.DigitsOk)
+        string s = Normalise.Require("boleto.getInfo", value, ShapeOf);
+        if (KindRule(s) is { } kind)
         {
-            throw Fail(ErrorKind.InvalidCheckDigit, "boleto.R14", "check digits do not match");
+            throw Fail(ErrorKind.InvalidInput, kind, "value is not a barcode or a payment line");
         }
 
-        string barcode = reading.Barcode;
+        if (WrongDigitRule(s) is { } digit)
+        {
+            throw Fail(ErrorKind.InvalidCheckDigit, digit, "check digits do not match");
+        }
+
+        string barcode = LineBarcode(s);
         if (barcode[0] == '8')
         {
             return SlipInfo(barcode);

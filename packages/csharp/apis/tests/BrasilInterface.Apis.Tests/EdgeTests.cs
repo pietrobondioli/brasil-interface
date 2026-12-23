@@ -184,7 +184,6 @@ public class EdgeTests
 
     [Theory]
     [InlineData("baseUrl", "1")]
-    [InlineData("timeout", "null")]
     [InlineData("timeout", "\"1\"")]
     [InlineData("userAgent", "[]")]
     public async Task AnEvalOptionOfAWrongTypeIsInvalidArgument(string key, string value)

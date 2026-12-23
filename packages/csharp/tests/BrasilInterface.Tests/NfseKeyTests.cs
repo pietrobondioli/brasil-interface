@@ -81,7 +81,7 @@ public class NfseKeyTests
 
     [Theory]
     [InlineData(0, "A", "nfseKey.R4")] // a letter at position 1
-    [InlineData(0, "\u0660", "nfseKey.R4")] // an Arabic-Indic digit is not ASCII
+    [InlineData(0, "\u0660", "nfseKey.R2")] // an Arabic-Indic digit is not ASCII
     [InlineData(8, "A", "nfseKey.R4")] // a letter at position 9, which is all digits
     [InlineData(25, "A", "nfseKey.R4")] // a letter in the number, which is all digits
     [InlineData(10, "-", "nfseKey.R2")] // a symbol

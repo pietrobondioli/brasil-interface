@@ -25,6 +25,6 @@ internal static class AreaCodeRegistry
         {
             ["areaCode.getByMunicipalityCode"] = r => AreaCode.GetByMunicipalityCode(Args.Str(r, 0)),
             ["areaCode.getInfo"] = r => AreaCode.GetInfo(Args.Str(r, 0)),
-            ["areaCode.listByState"] = r => AreaCode.ListByState(Args.Str(r, 0)),
+            ["areaCode.listByState"] = r => AreaCode.ListByState(Args.UfArg(r, 0, "C-NORM-9")),
         };
 }

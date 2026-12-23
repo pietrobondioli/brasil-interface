@@ -15,8 +15,8 @@ public class PilotDomainTests
     }
 
     [Fact]
-    public void CurrencyNeedsOptions() =>
-        Assert.Equal(ErrorKind.InvalidArgument, Thrown(() => Currency.ConvertToWords("1", null)).Kind);
+    public void CurrencyTakesNullOptionsAsNotGiven() =>
+        Assert.Equal(Currency.ConvertToWords("1", new Currency.ConvertToWordsOptions()), Currency.ConvertToWords("1", null));
 
     [Fact]
     public void IeFormatsRuralForms()
@@ -30,7 +30,7 @@ public class PilotDomainTests
     {
         Assert.False(Ie.IsValid(null, "SP", new Ie.IsValidOptions()));
         Assert.Equal(ErrorKind.Unsupported, Thrown(() => Ie.Parse("110042490114", "MG")).Kind);
-        Assert.Equal(ErrorKind.InvalidArgument, Thrown(() => Ie.IsValid("110042490114", "SP", null)).Kind);
+        Assert.True(Ie.IsValid("110042490114", "SP", null));
     }
 
     [Theory]
@@ -69,8 +69,7 @@ public class PilotDomainTests
         Assert.False(BrDate.IsHoliday(date, new BrDate.IsHolidayOptions()));
 
     [Fact]
-    public void DateRequiresOptions() =>
-        Assert.Equal(ErrorKind.InvalidArgument, Thrown(() => BrDate.IsHoliday("2026-01-01", null)).Kind);
+    public void DateTakesNullOptionsAsNotGiven() => Assert.True(BrDate.IsHoliday("2026-01-01", null));
 
     [Fact]
     public void SantaCatarinaDayMovesOnlyOnAWeekday()
@@ -145,8 +144,19 @@ public class PilotDomainTests
     }
 
     [Fact]
-    public void BoletoRejectsNullOptions() =>
-        Assert.Equal(ErrorKind.InvalidArgument, Thrown(() => Boleto.GetInfo("1", null)).Kind);
+    public void BoletoTakesNullOptionsAsNotGiven()
+    {
+        Assert.Equal(ErrorKind.InvalidInput, Thrown(() => Boleto.GetInfo("1", null)).Kind);
+        Assert.True(Boleto.IsValid(Boleto.Generate(null)));
+    }
+
+    [Fact]
+    public void BuildNamesR34ForANullRequiredField() =>
+        Assert.Equal("pixCode.R34", Thrown(() => PixCode.Build(Fields() with { MerchantCity = null! })).Rule);
+
+    [Fact]
+    public void AnAmountOfThirteenOrMoreCharactersIsR21() =>
+        Assert.Equal("pixCode.R21", Thrown(() => PixCode.Build(Fields() with { Amount = "1234567890.123" })).Rule);
 
     private static PixCodeInput Fields() => new()
     {

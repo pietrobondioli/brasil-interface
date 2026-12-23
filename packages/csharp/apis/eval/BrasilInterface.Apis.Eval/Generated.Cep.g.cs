@@ -23,7 +23,15 @@ internal static class CepRegistry
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, Task<object?>>> Calls =
         new Dictionary<string, Func<JsonElement, Task<object?>>>
         {
-            ["cep.getAddressInfo"] = async r => await Cep.GetAddressInfoAsync(Args.Str(r, 0), new Cep.GetAddressInfoOptions { Provider = Args.Choice<Provider>(r, "provider", "viaCep"), BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["cep.getInfoByAddress"] = async r => await Cep.GetInfoByAddressAsync(Args.Str(r, 0), Args.Str(r, 1), Args.Str(r, 2), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
+            ["cep.getAddressInfo"] = async r =>
+            {
+                var options = new Cep.GetAddressInfoOptions { Provider = Args.Choice<Provider>(r, "provider", "viaCep"), BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await Cep.GetAddressInfoAsync(Args.Str(r, 0), options).ConfigureAwait(false);
+            },
+            ["cep.getInfoByAddress"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await Cep.GetInfoByAddressAsync(Args.UfArg(r, 0, "C-NORM-9"), Args.Str(r, 1), Args.Str(r, 2), options).ConfigureAwait(false);
+            },
         };
 }

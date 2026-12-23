@@ -27,6 +27,10 @@ internal static class PisRegistry
             ["pis.isValid"] = r => Pis.IsValid(Args.Str(r, 0)),
             ["pis.format"] = r => Pis.Format(Args.Str(r, 0)),
             ["pis.parse"] = r => Pis.Parse(Args.Str(r, 0)),
-            ["pis.generate"] = r => Pis.Generate(new Pis.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
+            ["pis.generate"] = r =>
+            {
+                var options = new Pis.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) };
+                return Pis.Generate(options);
+            },
         };
 }

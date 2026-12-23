@@ -11,9 +11,7 @@ public class EvalOptionTests
         Program.Respond("{\"fn\":\"" + fn + "\",\"args\":[" + arg + "],\"options\":{" + option + "}}");
 
     [Theory]
-    [InlineData("cpf.format", "\"52998224725\"", "obfuscate", "null")]
     [InlineData("cpf.format", "\"52998224725\"", "obfuscate", "1")]
-    [InlineData("voterId.isValid", "\"102345670388\"", "mode", "null")]
     [InlineData("date.getHolidays", "2026", "uf", "[]")]
     public void AWrongTypeIsInvalidArgumentNamingTheOption(string fn, string arg, string key, string value)
     {

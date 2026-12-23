@@ -71,8 +71,8 @@ public class NfeKeyTests
     [Theory]
     [InlineData(0, "A", "nfeKey.R4")] // a letter at position 1
     [InlineData(0, "a", "nfeKey.R4")] // a lower-case letter at position 1, folded first
-    [InlineData(0, "\u0660", "nfeKey.R4")] // an Arabic-Indic digit is not ASCII
-    [InlineData(6, "\u00E9", "nfeKey.R4")] // an accented letter inside the issuer
+    [InlineData(0, "\u0660", "nfeKey.R2")] // an Arabic-Indic digit is not ASCII
+    [InlineData(6, "\u00E9", "nfeKey.R2")] // an accented letter inside the issuer
     [InlineData(30, "A", "nfeKey.R4")] // a letter in a digit-only run, after the issuer
     [InlineData(20, "-", "nfeKey.R2")] // a symbol
     [InlineData(20, "\t", "nfeKey.R2")] // a tab is not a separator

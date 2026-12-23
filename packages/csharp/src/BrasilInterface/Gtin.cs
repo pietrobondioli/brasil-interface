@@ -24,7 +24,7 @@ public static class Gtin
     }
 
     private static string Require(string function, string? value) =>
-        Normalise.Require(function, Normalise.Canonical(value, ShapeOf), ShapeOf);
+        Normalise.Require(function, value, ShapeOf);
 
     /// <summary>The check digit of the data digits: weights 3 and 1 counting from the right, then (10 - S mod 10) mod 10 (R2, R3).</summary>
     private static int CheckDigitOf(string s)

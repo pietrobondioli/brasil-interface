@@ -26,10 +26,30 @@ internal static class IbgeRegistry
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, Task<object?>>> Calls =
         new Dictionary<string, Func<JsonElement, Task<object?>>>
         {
-            ["ibge.listStates"] = async r => await Ibge.ListStatesAsync(new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["ibge.listRegions"] = async r => await Ibge.ListRegionsAsync(new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["ibge.listMunicipalities"] = async r => await Ibge.ListMunicipalitiesAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["ibge.getMunicipality"] = async r => await Ibge.GetMunicipalityAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["ibge.getCnae"] = async r => await Ibge.GetCnaeAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
+            ["ibge.listStates"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await Ibge.ListStatesAsync(options).ConfigureAwait(false);
+            },
+            ["ibge.listRegions"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await Ibge.ListRegionsAsync(options).ConfigureAwait(false);
+            },
+            ["ibge.listMunicipalities"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await Ibge.ListMunicipalitiesAsync(Args.UfArg(r, 0, "C-NORM-9"), options).ConfigureAwait(false);
+            },
+            ["ibge.getMunicipality"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await Ibge.GetMunicipalityAsync(Args.Str(r, 0), options).ConfigureAwait(false);
+            },
+            ["ibge.getCnae"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await Ibge.GetCnaeAsync(Args.Str(r, 0), options).ConfigureAwait(false);
+            },
         };
 }

@@ -25,7 +25,7 @@ internal static class MunicipalityRegistry
         new Dictionary<string, Func<JsonElement, object?>>
         {
             ["municipality.getByCode"] = r => Municipality.GetByCode(Args.Str(r, 0)),
-            ["municipality.getCodeByName"] = r => Municipality.GetCodeByName(Args.Str(r, 0), Args.Str(r, 1)),
+            ["municipality.getCodeByName"] = r => Municipality.GetCodeByName(Args.Str(r, 0), Args.UfArg(r, 1, "C-NORM-9")),
             ["municipality.list"] = r => Municipality.List(),
             ["municipality.listByAreaCode"] = r => Municipality.ListByAreaCode(Args.Str(r, 0)),
         };

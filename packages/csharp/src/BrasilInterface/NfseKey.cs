@@ -17,7 +17,7 @@ public sealed record NfseKeyInfo(
 /// <summary>NFS-e access key: 50 characters with a federal identifier that is a CPF or a CNPJ (nfseKey.R1 to R8).</summary>
 public static class NfseKey
 {
-    private static readonly Shape ShapeOf = new(" ", true, Digits.AlnumUpper, [50], "nfseKey.R1");
+    private static readonly Shape ShapeOf = new(" ", true, Digits.AlnumUpper, [50], "nfseKey.R4", new Steps("nfseKey.R2", "nfseKey.R1", "nfseKey.R1"));
 
     /// <summary>True when the value has the shape, the federal identifier of R5 and the check digit of R8 right.</summary>
     public static bool IsValid(string? value) =>
@@ -75,32 +75,7 @@ public static class NfseKey
     /// <summary>The shape (R1 to R4), then the federal identifier (R5). Throws invalid_input naming the rule that fails.</summary>
     private static string Require(string function, string? value)
     {
-        string s = Canonical(value) ?? throw new BrasilInterfaceException(ErrorKind.InvalidInput, function, RuleOf(value), $"{function}: value has the wrong shape");
+        string s = Canonical(value) ?? throw Normalise.Invalid(function, value, ShapeOf);
         return FederalIdOk(s) ? s : throw new BrasilInterfaceException(ErrorKind.InvalidInput, function, "nfseKey.R5", $"{function}: the federal identifier has the wrong shape");
-    }
-
-    /// <summary>
-    /// The rule a wrong value breaks, in the order of the TS reference: a symbol gives R2, then a letter or digit that is
-    /// not ASCII gives R4, then the length gives R1. A value of 50 characters that fails the layout gives R4.
-    /// </summary>
-    private static string RuleOf(string? value)
-    {
-        if (Normalise.Bounded(value) is not { } t)
-        {
-            return "nfseKey.R1";
-        }
-
-        List<Rune> runes = t.EnumerateRunes().Where(r => r.Value != ' ').ToList();
-        if (runes.Any(r => !Rune.IsLetter(r) && !Rune.IsNumber(r)))
-        {
-            return "nfseKey.R2";
-        }
-
-        if (runes.Any(r => !r.IsAscii))
-        {
-            return "nfseKey.R4";
-        }
-
-        return runes.Count == 50 ? "nfseKey.R4" : "nfseKey.R1";
     }
 }

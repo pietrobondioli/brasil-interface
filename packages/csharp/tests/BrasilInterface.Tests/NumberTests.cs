@@ -72,6 +72,6 @@ public class NumberTests
     }
 
     [Fact]
-    public void NeedsOptions() =>
-        Assert.Equal(ErrorKind.InvalidArgument, Thrown(() => Number.ConvertToWords("1", null)).Kind);
+    public void NullOptionsAreNotGiven() =>
+        Assert.Equal(Number.ConvertToWords("1", new Number.ConvertToWordsOptions()), Number.ConvertToWords("1", null));
 }

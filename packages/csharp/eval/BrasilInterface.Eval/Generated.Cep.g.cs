@@ -27,7 +27,11 @@ internal static class CepRegistry
         {
             ["cep.isValid"] = r => Cep.IsValid(Args.Str(r, 0)),
             ["cep.format"] = r => Cep.Format(Args.Str(r, 0)),
-            ["cep.generate"] = r => Cep.Generate(new Cep.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
+            ["cep.generate"] = r =>
+            {
+                var options = new Cep.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) };
+                return Cep.Generate(options);
+            },
             ["cep.parse"] = r => Cep.Parse(Args.Str(r, 0)),
             ["cep.getState"] = r => Cep.GetState(Args.Str(r, 0)),
         };

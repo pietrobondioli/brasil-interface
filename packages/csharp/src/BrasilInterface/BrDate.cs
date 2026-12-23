@@ -90,7 +90,7 @@ public static class BrDate
     /// <summary>True when the date is a holiday under the options: national, or the UF's too.</summary>
     public static bool IsHoliday(string? date, IsHolidayOptions? options)
     {
-        Options.Require(options, "date.isHoliday");
+        options ??= new IsHolidayOptions();
         List<DateHolidaysRow> rows = RowsFor("date.isHoliday", options.Uf);
         if (IsoDate.ParseDay(date) is not { } day)
         {
@@ -106,7 +106,7 @@ public static class BrDate
     public static IReadOnlyList<Holiday> GetHolidays(long year, GetHolidaysOptions? options)
     {
         const string fn = "date.getHolidays";
-        Options.Require(options, fn);
+        options ??= new GetHolidaysOptions();
         List<DateHolidaysRow> rows = RowsFor(fn, options.Uf);
         if (year < 1 || year > 9999)
         {

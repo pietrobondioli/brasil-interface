@@ -31,10 +31,10 @@ internal static class StateRegistry
             ["state.getByIbgeCode"] = r => State.GetByIbgeCode(Args.Str(r, 0)),
             ["state.getNameByCode"] = r => State.GetNameByCode(Args.Str(r, 0)),
             ["state.getCodeByName"] = r => State.GetCodeByName(Args.Str(r, 0)),
-            ["state.getTimezone"] = r => State.GetTimezone(Args.Str(r, 0)),
+            ["state.getTimezone"] = r => State.GetTimezone(Args.UfArg(r, 0, "state.R5")),
             ["state.list"] = r => State.List(),
             ["state.listByRegion"] = r => State.ListByRegion(Args.Str(r, 0)),
             ["state.getRegions"] = r => State.GetRegions(),
-            ["state.getCapital"] = r => State.GetCapital(Args.Str(r, 0)),
+            ["state.getCapital"] = r => State.GetCapital(Args.UfArg(r, 0, "state.R5")),
         };
 }

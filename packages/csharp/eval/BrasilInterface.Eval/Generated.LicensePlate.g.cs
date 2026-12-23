@@ -28,7 +28,11 @@ internal static class LicensePlateRegistry
         {
             ["licensePlate.isValid"] = r => LicensePlate.IsValid(Args.Str(r, 0)),
             ["licensePlate.format"] = r => LicensePlate.Format(Args.Str(r, 0)),
-            ["licensePlate.generate"] = r => LicensePlate.Generate(new LicensePlate.GenerateOptions { Formatted = Args.Flag(r, "formatted", false), PlateFormat = Args.Choice<PlateFormat>(r, "plateFormat", "mercosul") }),
+            ["licensePlate.generate"] = r =>
+            {
+                var options = new LicensePlate.GenerateOptions { Formatted = Args.Flag(r, "formatted", false), PlateFormat = Args.Choice<PlateFormat>(r, "plateFormat", "mercosul") };
+                return LicensePlate.Generate(options);
+            },
             ["licensePlate.getFormat"] = r => LicensePlate.GetFormat(Args.Str(r, 0)),
             ["licensePlate.convertToMercosul"] = r => LicensePlate.ConvertToMercosul(Args.Str(r, 0)),
             ["licensePlate.parse"] = r => LicensePlate.Parse(Args.Str(r, 0)),

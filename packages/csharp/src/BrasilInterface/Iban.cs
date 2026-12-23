@@ -41,7 +41,48 @@ public static class Iban
             : null;
 
     private static string Require(string function, string? value) =>
-        Normalise.Require(function, Canonical(value), ShapeOf);
+        Canonical(value) ?? throw new BrasilInterfaceException(ErrorKind.InvalidInput, function, RuleOf(value), $"{function}: value has the wrong shape");
+
+    /// <summary>
+    /// The rule a wrong value breaks, part by part: a length other than 29 is R1; then BR is R2, positions 3-4 digits R3,
+    /// 5-12 R5, 13-17 R6, 18-27 R7, position 28 R8 and position 29 R9 (each a letter or digit).
+    /// </summary>
+    private static string RuleOf(string? value)
+    {
+        if (Normalise.Bounded(value) is not { } trimmed || Normalise.Folded(trimmed, ShapeOf) is var s && Normalise.CodePoints(s) != 29)
+        {
+            return "iban.R1";
+        }
+
+        if (!s.StartsWith("BR", StringComparison.Ordinal))
+        {
+            return "iban.R2";
+        }
+
+        if (!DigitsAt(s, 2, 2))
+        {
+            return "iban.R3";
+        }
+
+        if (!DigitsAt(s, 4, 8))
+        {
+            return "iban.R5";
+        }
+
+        if (!DigitsAt(s, 12, 5))
+        {
+            return "iban.R6";
+        }
+
+        if (!DigitsAt(s, 17, 10))
+        {
+            return "iban.R7";
+        }
+
+        return char.IsAsciiLetterOrDigit(s[27]) ? "iban.R9" : "iban.R8";
+    }
+
+    private static bool DigitsAt(string s, int start, int count) => s.AsSpan(start, count).IndexOfAnyExcept(Digits.DecimalChars) < 0;
 
     private static bool PairInRange(string s)
     {

@@ -11,7 +11,7 @@ public sealed record CestInfo(string Cest, string Segment, IReadOnlyList<CestIte
 /// <summary>CEST codes: seven digits, shown as SS.III.SS (cest.R1 to R3), with the items in force of the table.</summary>
 public static class Cest
 {
-    private static readonly Shape ShapeOf = new(". ", false, Digits.Decimal, [7], "cest.R1");
+    private static readonly Shape ShapeOf = new(". ", false, Digits.Decimal, [7], "cest.R1", new Steps("cest.R3", "cest.R1", "cest.R1"));
 
     /// <summary>One row of the table: the 7-digit code, annex, item, NCM entries (empty when none) and description.</summary>
     private sealed record Row(string Code, string Annex, string Item, IReadOnlyList<string> Ncm, string Description);
@@ -66,18 +66,8 @@ public static class Cest
     private static CestItem CopyOf(CestItem item) => new(item.Annex, item.Item, item.Ncm.ToArray(), item.Description);
 
     /// <summary>The code as SS.III.SS (cest.R7). Raises invalid_input for a value of the wrong shape.</summary>
-    public static string Format(string? value) => Digits.Mask("dd.ddd.dd", Require("cest.format", value));
+    public static string Format(string? value) => Digits.Mask("dd.ddd.dd", Normalise.Require("cest.format", value, ShapeOf));
 
     /// <summary>The 7-digit canonical form (cest.R8). Raises invalid_input for a value of the wrong shape.</summary>
-    public static string Parse(string? value) => Require("cest.parse", value);
-
-    private static string Require(string function, string? value) =>
-        Normalise.Canonical(value, ShapeOf) ?? throw new BrasilInterfaceException(ErrorKind.InvalidInput, function, RuleOf(value), $"{function}: value has the wrong shape");
-
-    /// <summary>The rule a wrong value breaks: a symbol gives R3, a letter, a wrong length or a missing value gives R1.</summary>
-    private static string RuleOf(string? value) =>
-        Normalise.Bounded(value) is { } t
-        && t.EnumerateRunes().Any(r => r.Value is not ('.' or ' ') && !Rune.IsLetter(r) && !Rune.IsNumber(r))
-            ? "cest.R3"
-            : "cest.R1";
+    public static string Parse(string? value) => Normalise.Require("cest.parse", value, ShapeOf);
 }

@@ -65,9 +65,9 @@ public class NbsTests
         Assert.Equal("1.0101.11.00", Nbs.Format(" 1.0101.11.00 "));
         Assert.Equal("1.0402.11.10", Nbs.Format("1.0402.11.10"));
 
-        Assert.Equal("nbs.R4", Thrown(() => Nbs.Format("1.0101.11")).Rule);
-        Assert.Equal("nbs.R4", Thrown(() => Nbs.Format("2.0101.11.00")).Rule);
-        Assert.Equal("nbs.R4", Thrown(() => Nbs.Format(null)).Rule);
+        Assert.Equal("nbs.R1", Thrown(() => Nbs.Format("1.0101.11")).Rule);
+        Assert.Equal("nbs.R1", Thrown(() => Nbs.Format("2.0101.11.00")).Rule);
+        Assert.Equal("nbs.R1", Thrown(() => Nbs.Format(null)).Rule);
     }
 
     [Fact]
@@ -88,6 +88,6 @@ public class NbsTests
         BrasilInterfaceException e = Thrown(() => Nbs.Parse("2.0101.11.00"));
         Assert.Equal(ErrorKind.InvalidInput, e.Kind);
         Assert.Equal("nbs.parse", e.Function);
-        Assert.Equal("nbs.R4", e.Rule);
+        Assert.Equal("nbs.R1", e.Rule);
     }
 }

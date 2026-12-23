@@ -22,6 +22,10 @@ internal static class BcbPtaxRegistry
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, Task<object?>>> Calls =
         new Dictionary<string, Func<JsonElement, Task<object?>>>
         {
-            ["bcbPtax.getRate"] = async r => await BcbPtax.GetRateAsync(Args.Str(r, 0), Args.Str(r, 1), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
+            ["bcbPtax.getRate"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await BcbPtax.GetRateAsync(Args.Str(r, 0), Args.Str(r, 1), options).ConfigureAwait(false);
+            },
         };
 }

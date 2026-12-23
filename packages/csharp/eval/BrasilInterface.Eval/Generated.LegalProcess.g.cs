@@ -27,7 +27,11 @@ internal static class LegalProcessRegistry
         {
             ["legalProcess.isValid"] = r => LegalProcess.IsValid(Args.Str(r, 0)),
             ["legalProcess.format"] = r => LegalProcess.Format(Args.Str(r, 0)),
-            ["legalProcess.generate"] = r => LegalProcess.Generate(new LegalProcess.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
+            ["legalProcess.generate"] = r =>
+            {
+                var options = new LegalProcess.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) };
+                return LegalProcess.Generate(options);
+            },
             ["legalProcess.parse"] = r => LegalProcess.Parse(Args.Str(r, 0)),
             ["legalProcess.getInfo"] = r => LegalProcess.GetInfo(Args.Str(r, 0)),
         };

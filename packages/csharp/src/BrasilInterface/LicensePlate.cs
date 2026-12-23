@@ -18,7 +18,7 @@ public enum PlateFormat
 /// <summary>Brazilian vehicle plate (PIV): 7 characters in one of two formats, with no check digit.</summary>
 public static class LicensePlate
 {
-    private static readonly Shape ShapeOf = new("- ", true, Digits.AlnumUpper, [7], "licensePlate.R1");
+    private static readonly Shape ShapeOf = new("- ", true, Digits.AlnumUpper, [7], "licensePlate.R4", new Steps("licensePlate.R2", "licensePlate.R1", "licensePlate.R1"));
     private const string MercosulPattern = "LLLNLNN";
     private const string LegacyPattern = "LLLNNNN";
     private const string Letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -81,46 +81,15 @@ public static class LicensePlate
     /// <summary>Test data only: a generated plate can belong to a real vehicle. Each character is drawn uniformly from its class (licensePlate.R13).</summary>
     public static string Generate(GenerateOptions? options)
     {
-        Options.Require(options, "licensePlate.generate");
+        options ??= new GenerateOptions();
         string pattern = options.PlateFormat == PlateFormat.Legacy ? LegacyPattern : MercosulPattern;
         string s = string.Concat(pattern.Select(c => Digits.RandomChars(1, c == 'L' ? Letters : Digits.Decimal, Digits.SystemRandom)));
         return options.Formatted ? Mask(s) : s;
     }
 
-    /// <summary>The canonical form, or invalid_input naming the rule the value breaks (see <see cref="BrokenRule"/>).</summary>
+    /// <summary>The canonical form, or invalid_input naming the rule the value breaks.</summary>
     private static string Require(string function, string? value) =>
-        Normalise.Canonical(value, ShapeOf) ?? throw new BrasilInterfaceException(
-            ErrorKind.InvalidInput,
-            function,
-            BrokenRule(value),
-            $"{function}: value has the wrong shape");
-
-    /// <summary>
-    /// The rule a plate breaks first, in the ts brokenRule order: a symbol anywhere (R2), then a character outside A-Z and 0-9
-    /// (R3), else the length (R1). Only called when Canonical rejects the value, so the length is the one failure left.
-    /// </summary>
-    private static string BrokenRule(string? value)
-    {
-        if (Normalise.Bounded(value) is not { } trimmed)
-        {
-            return "licensePlate.R1";
-        }
-
-        Rune[] kept = trimmed.EnumerateRunes()
-            .Where(r => r.Value is not ('-' or ' '))
-            .ToArray();
-        if (kept.Any(r => !(Rune.IsLetter(r) || Rune.IsNumber(r))))
-        {
-            return "licensePlate.R2";
-        }
-
-        if (kept.Any(r => r.Value > 127))
-        {
-            return "licensePlate.R3";
-        }
-
-        return "licensePlate.R1";
-    }
+        Normalise.Canonical(value, ShapeOf) ?? throw Normalise.Invalid(function, value, ShapeOf);
 
     /// <summary>The format of a canonical plate (R4, R5), or null when it fits neither.</summary>
     private static PlateFormat? FormatOf(string s) =>

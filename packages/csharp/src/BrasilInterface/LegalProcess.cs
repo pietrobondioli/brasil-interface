@@ -8,7 +8,7 @@ public sealed record LegalProcessInfo(string Sequence, string CheckDigits, strin
 /// <summary>CNJ unified process number: NNNNNNN-DD.AAAA.J.TR.OOOO, 20 digits with two mod-97 check digits (Res. CNJ 65/2008).</summary>
 public static class LegalProcess
 {
-    private static readonly Shape ShapeOf = new("-. ", false, Digits.Decimal, [20], "legalProcess.R1");
+    private static readonly Shape ShapeOf = new("-. ", false, Digits.Decimal, [20], "legalProcess.R1", new Steps("legalProcess.R2", "legalProcess.R1", "legalProcess.R1"));
     private const string MaskPattern = "ddddddd-dd.dddd.d.dd.dddd";
 
     /// <summary>Options of <see cref="Generate(GenerateOptions?)"/>.</summary>
@@ -24,11 +24,11 @@ public static class LegalProcess
 
     /// <summary>The number as NNNNNNN-DD.AAAA.J.TR.OOOO; checks the shape only, not the check digits (R8).</summary>
     public static string Format(string? value) =>
-        Digits.Mask(MaskPattern, Normalise.Require("legalProcess.format", Normalise.Canonical(value, ShapeOf), ShapeOf));
+        Digits.Mask(MaskPattern, Normalise.Require("legalProcess.format", value, ShapeOf));
 
     /// <summary>The canonical 20 digits; checks the shape only, not the check digits (R10).</summary>
     public static string Parse(string? value) =>
-        Normalise.Require("legalProcess.parse", Normalise.Canonical(value, ShapeOf), ShapeOf);
+        Normalise.Require("legalProcess.parse", value, ShapeOf);
 
     /// <summary>
     /// The parts of a valid number (R11). Throws for an invalid value and never returns partial info: invalid_input for
@@ -36,7 +36,7 @@ public static class LegalProcess
     /// </summary>
     public static LegalProcessInfo GetInfo(string? value)
     {
-        string s = Normalise.Require("legalProcess.getInfo", Normalise.Canonical(value, ShapeOf), ShapeOf);
+        string s = Normalise.Require("legalProcess.getInfo", value, ShapeOf);
         if (!Valid(s))
         {
             throw new BrasilInterfaceException(
@@ -55,7 +55,7 @@ public static class LegalProcess
     /// <summary>Test data only: a generated process number can match a real case. Its check digits are right (R3, R4).</summary>
     public static string Generate(GenerateOptions? options)
     {
-        Options.Require(options, "legalProcess.generate");
+        options ??= new GenerateOptions();
         string b = Digits.RandomChars(18, Digits.Decimal, Digits.SystemRandom);
         string dd = (98 - Mod97(b + "00")).ToString("00", CultureInfo.InvariantCulture);
         string s = b[..7] + dd + b[7..];

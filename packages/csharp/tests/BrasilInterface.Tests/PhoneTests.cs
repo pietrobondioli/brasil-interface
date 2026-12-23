@@ -130,13 +130,7 @@ public class PhoneTests
     }
 
     [Fact]
-    public void GenerateRejectsNullOptionsAsInvalidArgument()
-    {
-        BrasilInterfaceException error = Thrown(() => Phone.Generate(null));
-        Assert.Equal(ErrorKind.InvalidArgument, error.Kind);
-        Assert.Equal("options", error.Field);
-        Assert.Equal("phone.generate", error.Function);
-    }
+    public void GenerateTakesNullOptionsAsNotGiven() => Assert.True(Phone.IsValid(Phone.Generate(null)));
 
     [Fact]
     public void GenerateOnlyMakesNumbersThatPassIsValid()

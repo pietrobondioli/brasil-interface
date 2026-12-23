@@ -21,6 +21,10 @@ internal static class NumberRegistry
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {
-            ["number.convertToWords"] = r => Number.ConvertToWords(Args.Str(r, 0), new Number.ConvertToWordsOptions { Gender = Args.Choice<Gender>(r, "gender", "masculine"), Fourteen = Args.Choice<Fourteen>(r, "fourteen", "quatorze") }),
+            ["number.convertToWords"] = r =>
+            {
+                var options = new Number.ConvertToWordsOptions { Gender = Args.Choice<Gender>(r, "gender", "masculine"), Fourteen = Args.Choice<Fourteen>(r, "fourteen", "quatorze") };
+                return Number.ConvertToWords(Args.Str(r, 0), options);
+            },
         };
 }
