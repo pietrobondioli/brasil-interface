@@ -155,16 +155,25 @@ def test_option_lines_read_any_other_option_as_a_nullable_string() -> None:
     assert lines == ["final baseUrl = o.read<String?>('baseUrl', null);"]
 
 
-def test_argument_line_reads_a_scalar() -> None:
-    assert dart.argument_line("demo.check", {"name": "value", "type": "string"}, 1) == (
-        "final arg1 = _text(a, 1, 'demo.check', 'value');"
-    )
+def test_argument_lines_read_a_text_through_the_shared_reader() -> None:
+    assert dart.argument_lines("demo.check", {"name": "value", "type": "string"}, 1) == [
+        "final arg1 = readText(a, 1, 'demo.check', 'value');"
+    ]
+    long = dart.argument_lines("phone.removeInternationalDialingCode", {"name": "value", "type": "string"}, 0)
+    assert long == [
+        "final arg0 = readText(",
+        "  a,",
+        "  0,",
+        "  'phone.removeInternationalDialingCode',",
+        "  'value',",
+        ");",
+    ]
 
 
-def test_argument_line_reads_a_record_through_its_helper() -> None:
-    assert dart.argument_line("demo.check", {"name": "fields", "type": "record<Info>"}, 0) == (
+def test_argument_lines_read_a_record_through_its_helper() -> None:
+    assert dart.argument_lines("demo.check", {"name": "fields", "type": "record<Info>"}, 0) == [
         "final arg0 = _info(a[0]! as Map<String, Object?>, 'demo.check');"
-    )
+    ]
 
 
 def test_to_json_leaves_a_scalar_as_it_is() -> None:
@@ -192,7 +201,7 @@ def test_registry_entry_is_one_line_for_a_call_with_no_arguments() -> None:
 def test_registry_entry_is_a_block_when_an_argument_is_read() -> None:
     assert dart.registry_entry(CORE, make_domain([]), make_fn()) == [
         "  'demo.check': (a, o) {",
-        "    final arg0 = _text(a, 0, 'demo.check', 'value');",
+        "    final arg0 = readText(a, 0, 'demo.check', 'value');",
         "    return demo.check(arg0);",
         "  },",
     ]
@@ -201,7 +210,7 @@ def test_registry_entry_is_a_block_when_an_argument_is_read() -> None:
 def test_registry_entry_marks_an_apis_entry_async_and_awaits_the_call() -> None:
     assert dart.registry_entry(APIS, make_domain([]), make_fn()) == [
         "  'demo.check': (a, o) async {",
-        "    final arg0 = _text(a, 0, 'demo.check', 'value');",
+        "    final arg0 = readText(a, 0, 'demo.check', 'value');",
         "    return await demo.check(arg0);",
         "  },",
     ]
@@ -228,7 +237,7 @@ def test_registry_entry_stores_a_record_result_then_converts_it() -> None:
     fn = make_fn(returns="record<Info>")
     assert dart.registry_entry(CORE, make_domain([]), fn) == [
         "  'demo.check': (a, o) {",
-        "    final arg0 = _text(a, 0, 'demo.check', 'value');",
+        "    final arg0 = readText(a, 0, 'demo.check', 'value');",
         "    final result = demo.check(arg0);",
         "    return _jsonInfo(result);",
         "  },",
@@ -339,12 +348,16 @@ def test_registry_area_adds_an_argument_record_helper_when_one_is_read() -> None
     assert "final arg0 = _info(a[0]! as Map<String, Object?>, 'demo.check');" in text
 
 
-def test_registry_area_imports_the_errors_only_when_a_reader_or_option_check_throws() -> None:
+def test_registry_area_imports_the_errors_only_when_a_record_reader_or_option_check_throws() -> None:
     int_only = make_fn(params=[{"name": "n", "type": "int"}])
     assert "src/errors.dart" not in dart.registry_area(CORE, make_domain([int_only]))
-    text = dart.registry_area(CORE, make_domain([make_fn()]))
-    assert "import 'package:brasil_interface/src/errors.dart';" in text
-    assert "String _text(List<Object?> a, int i, String fn, String field) {" in text
+    assert "src/errors.dart" not in dart.registry_area(CORE, make_domain([make_fn()]))
+
+
+def test_registry_index_holds_the_one_text_reader_when_an_area_reads_text() -> None:
+    reader = "String readText(List<Object?> a, int i, String fn, String field) {"
+    assert reader in dart.registry(CORE, [make_domain([make_fn()])])
+    assert reader not in dart.registry(CORE, [make_domain([make_fn(params=[{"name": "n", "type": "int"}])])])
 
 
 def test_registry_index_joins_the_declared_options_and_entries_of_each_area() -> None:

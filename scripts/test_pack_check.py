@@ -81,7 +81,8 @@ def test_no_archive_is_usage() -> None:
 
 
 def test_a_pub_tree_on_stdin_is_read(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
-    tree = "├── lib\n│   ├── src\n│   │   ├── registry\n│   │   └── respond.dart (1 KB)\n│   └── cpf.dart (3 KB)\n"
+    tree = "Publishing x 0.1.0 to https://pub.dev:\n"
+    tree += "├── lib\n│   ├── src\n│   │   ├── registry\n│   │   └── respond.dart (1 KB)\n│   └── cpf.dart (3 KB)\n"
     monkeypatch.setattr("sys.stdin", io.StringIO(tree))
     assert main(["-"]) == 1
     err = capsys.readouterr().err
@@ -129,3 +130,9 @@ def test_a_nupkg_with_the_utf16_cbo_table_needs_the_notice(tmp_path: Path, capsy
     with zipfile.ZipFile(path, "a") as z:
         z.writestr("cbo.NOTICE.md", "aviso")
     assert main([str(path)]) == 0
+
+
+def test_a_pub_listing_with_no_tree_fails(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    monkeypatch.setattr("sys.stdin", io.StringIO("Resolving dependencies...\nPackage has 0 warnings.\n"))
+    assert main(["-"]) == 1
+    assert "-: empty archive\n" in capsys.readouterr().err
