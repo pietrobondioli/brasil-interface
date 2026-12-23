@@ -105,3 +105,41 @@ describe("iban", () => {
     });
   });
 });
+
+describe("iban, the check pair and the shape at its edges", () => {
+  it("reads A as 10 in the mod-97 check (iban.R4)", () => {
+    expect(iban.isValid("BR3660701190000011234567890A1")).toBe(true);
+  });
+
+  it("names R3 for a pair out of 02 to 98 even when the mod-97 check holds (iban.R3)", () => {
+    // Pair 00 and the body below make the whole number leave remainder 1, so only R3 fails.
+    expect(iban.isValid(`BR00${"0".repeat(23)}76`)).toBe(false);
+    expect(thrown(() => iban.getInfo(`BR00${"0".repeat(23)}76`))).toMatchObject({
+      kind: "invalid_check_digit",
+      rule: "iban.R3",
+    });
+  });
+
+  it("accepts the pairs 02 and 98 at the ends of the range (iban.R3)", () => {
+    expect(iban.isValid(`BR02${"0".repeat(23)}40`)).toBe(true);
+    expect(iban.isValid(`BR98${"0".repeat(23)}58`)).toBe(true);
+  });
+
+  it("names R4 for a pair of 02 whose mod-97 check fails (iban.R4)", () => {
+    expect(thrown(() => iban.getInfo(`BR02${"0".repeat(25)}`))).toMatchObject({
+      kind: "invalid_check_digit",
+      rule: "iban.R4",
+    });
+  });
+
+  it("names R1 for one character before or after a valid IBAN (iban.R1)", () => {
+    expect(thrown(() => iban.getInfo(`X${VALID}`))).toMatchObject({
+      kind: "invalid_input",
+      rule: "iban.R1",
+    });
+    expect(thrown(() => iban.getInfo(`${VALID}1`))).toMatchObject({
+      kind: "invalid_input",
+      rule: "iban.R1",
+    });
+  });
+});
