@@ -97,6 +97,9 @@ internal static class Normalise
         return Trim(value);
     }
 
+    /// <summary>The table cell, or null when the cell is blank (an absent end date, DEC-245).</summary>
+    internal static string? NullIfEmpty(string cell) => cell.Length == 0 ? null : cell;
+
     /// <summary>Without the C-NORM-2 spaces at its ends.</summary>
     internal static string Trim(string s)
     {

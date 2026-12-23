@@ -137,10 +137,12 @@ def key_table(name: str, table: KeyTable) -> list[str]:
     """Return a table read by key, as a slice of pairs."""
     is_list = any(isinstance(v, list) for v in table.values.values())
     ty = "&[(&str, &[&str])]" if is_list else "&[(&str, &str)]"
+    pairs = [[json.dumps(k), rs_value(v)] for k, v in table.values.items()]
+    entries = [line for cells in pairs for line in tuple_lines(cells, "    ", ",")]
     return [
         f"/// {table.rule}.",
         f"pub const {name}: {ty} = &[",
-        *(f"    ({json.dumps(k)}, {rs_value(v)})," for k, v in table.values.items()),
+        *entries,
         "];",
         "",
     ]
@@ -165,6 +167,7 @@ def row_table(name: str, stem: str, table: RowTable) -> list[str]:
 
 TUPLE_ARGS_WIDTH = 60  # rustfmt's fn_call_width for a tuple of table cells
 ALIAS_WIDTH = 100  # rustfmt's max_width for a row type alias
+TUPLE_WIDTH = 60  # rustfmt's fn_call_width: a tuple type wider than this breaks one item per line
 
 
 def tuple_lines(cells: list[str], head: str, tail: str) -> list[str]:
@@ -187,13 +190,19 @@ def large_table(name: str, table: RowTable) -> str:
         text = json.dumps(value, ensure_ascii=False)
         return f"Some({text})" if none else text
 
-    body = [
-        line
-        for r in table.rows
-        for line in tuple_lines([cell(v, none=n) for v, n in zip(r, nullable, strict=True)], "    ", ",")
-    ]
-    one = f"pub type {row} = ({', '.join(types)});"
-    alias = [one] if len(one) <= ALIAS_WIDTH else [f"pub type {row} = (", *(f"    {t}," for t in types), ");"]
+    if len(types) == 1:  # a one-column row is a bare value, not a 1-tuple: "(x)" is a parenthesised type or value
+        body = [f"    {cell(r[0], none=nullable[0])}," for r in table.rows]
+        alias = [f"pub type {row} = {types[0]};"]
+    else:
+        body = [
+            line
+            for r in table.rows
+            for line in tuple_lines([cell(v, none=n) for v, n in zip(r, nullable, strict=True)], "    ", ",")
+        ]
+        inner = ", ".join(types)
+        one = f"pub type {row} = ({inner});"
+        wide = len(one) > ALIAS_WIDTH or len(inner) > TUPLE_WIDTH
+        alias = [f"pub type {row} = (", *(f"    {t}," for t in types), ");"] if wide else [one]
     return "\n".join(
         [
             f"// {HEADER}",

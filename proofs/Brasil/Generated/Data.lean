@@ -15,6 +15,14 @@ def cpfRegions : List (String × List String) :=
     ("9", ["PR", "SC"]),
     ("0", ["RS"]) ]
 
+/-- legalNature.R10 -/
+def legalNatureCategories : List (String × String) :=
+  [ ("1", "Administração Pública"),
+    ("2", "Entidades Empresariais"),
+    ("3", "Entidades sem Fins Lucrativos"),
+    ("4", "Pessoas Físicas"),
+    ("5", "Organizações Internacionais e Outras Instituições Extraterritoriais") ]
+
 /-- phone.R3 -/
 def phoneAreaCodes : List (String × String) :=
   [ ("11", "SP"),

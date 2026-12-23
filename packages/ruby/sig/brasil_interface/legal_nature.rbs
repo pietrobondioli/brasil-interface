@@ -1,0 +1,25 @@
+module BrasilInterface
+  module LegalNature
+    class LegalNatureInfo < Data
+      attr_reader code: String
+      attr_reader description: String
+      attr_reader category: String
+
+      def self.new: (code: String, description: String, category: String) -> instance
+    end
+
+    SHAPE: Normalise::Shape
+    MASK: String
+
+    def self?.info: ([String, String, String]) -> LegalNatureInfo
+
+    def self?.valid?: (value value) -> bool
+    def self?.get: (value value) -> LegalNatureInfo?
+    def self?.get_description: (value value) -> String?
+    def self?.format: (value value) -> String
+    def self?.parse: (value value) -> String
+    def self?.generate: () -> String
+    def self?.list: () -> Array[LegalNatureInfo]
+    def self?.list_by_category: (value category) -> Array[LegalNatureInfo]
+  end
+end

@@ -344,8 +344,11 @@ def pin(p: Package, d: model.Domain, f: model.Function) -> list[str]:
     head = f"{f'Future<{returns}>' if p.is_async else returns} Function("
     both = [*params, *(["{" + ", ".join(options) + "}"] if options else [])]
     one = f"typedef Pin{stem} = {head}{', '.join(both)});"
+    after_equals = f"    {head}{', '.join(both)});"
     if len(one) <= WIDTH:
         typedef = [one]
+    elif not options and len(f"typedef Pin{stem} = {head}") > WIDTH and len(after_equals) <= WIDTH:
+        typedef = [f"typedef Pin{stem} =", after_equals]  # dart format breaks after "=" when even the head is too wide
     else:
         opened = [*params[:-1], f"{params[-1]}, {{"] if params and options else params
         body = [f"  {x}{'' if x.endswith('{') else ','}" for x in [*opened, *options]]
@@ -423,10 +426,15 @@ def table_lines(d: model.Domain, name: str, table: model.KeyTable | model.RowTab
         rows = [f"  {literal(k)}: {literal(v)}," for k, v in table.values.items()]
         return [doc, head, *rows, "};", ""]
     cells = ["String?" if any(r[i] is None for r in table.rows) else "String" for i in range(len(table.columns))]
-    rows = [line for r in table.rows for line in row_lines(r)]
-    head = f"const List<({', '.join(cells)})> {var} = ["
+    if len(cells) == 1:  # one column is a list of strings: Dart has no one-field record type, "(String)" is invalid
+        typ = f"List<{cells[0]}>"
+        rows = [f"  {literal(r[0])}," for r in table.rows]
+    else:
+        typ = f"List<({', '.join(cells)})>"
+        rows = [line for r in table.rows for line in row_lines(r)]
+    head = f"const {typ} {var} = ["
     if len(head) > WIDTH:  # dart format keeps the name on its own line
-        head = f"const List<({', '.join(cells)})>\n{var} = ["
+        head = f"const {typ}\n{var} = ["
     columns = textwrap.wrap(f"/// Columns: {', '.join(table.columns)}.", WIDTH, subsequent_indent="/// ")
     return [
         doc,

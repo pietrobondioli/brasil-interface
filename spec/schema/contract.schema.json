@@ -203,6 +203,45 @@
       }
      ]
     },
+    "printed": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "required": [
+        "separator",
+        "after"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "separator": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 1
+        },
+        "after": {
+         "oneOf": [
+          {
+           "type": "integer",
+           "minimum": 1
+          },
+          {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1,
+           "uniqueItems": true
+          }
+         ]
+        }
+       }
+      }
+     ]
+    },
     "padding": {
      "oneOf": [
       {
@@ -319,26 +358,6 @@
      "properties": {
       "rule": {
        "$ref": "#/$defs/ruleId"
-      }
-     }
-    },
-    "printed": {
-     "type": "object",
-     "required": [
-      "separator",
-      "after"
-     ],
-     "additionalProperties": false,
-     "description": "a separator that the printed mask uses only in its printed place: it counts only after `after` characters of the value (DEC-122, C-NORM-3)",
-     "properties": {
-      "separator": {
-       "type": "string",
-       "minLength": 1,
-       "maxLength": 1
-      },
-      "after": {
-       "type": "integer",
-       "minimum": 1
       }
      }
     }

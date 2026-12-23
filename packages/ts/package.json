@@ -107,7 +107,19 @@
       "types": "./dist/domains/legalProcess.d.ts",
       "default": "./dist/domains/legalProcess.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./classTrib": {
+      "types": "./dist/domains/classTrib.d.ts",
+      "default": "./dist/domains/classTrib.js"
+    },
+    "./cstIbsCbs": {
+      "types": "./dist/domains/cstIbsCbs.d.ts",
+      "default": "./dist/domains/cstIbsCbs.js"
+    },
+    "./ncm": {
+      "types": "./dist/domains/ncm.d.ts",
+      "default": "./dist/domains/ncm.js"
+    }
   },
   "files": [
     "cbo.NOTICE.md",
