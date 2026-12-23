@@ -97,6 +97,10 @@ ci: ## Run one unit's CI: make ci UNIT=ts
 	@test -n "$(UNIT)" || { echo "UNIT is required"; exit 2; }
 	$(MAKE) -C $(UNIT_DIR) ci
 
+ty: ## Quick type check with ty while editing, not the gate (pyright is): make ty UNIT=python
+	@test -n "$(UNIT)" || { echo "UNIT is required"; exit 2; }
+	$(MAKE) -C $(UNIT_DIR) ty
+
 test-one: ## Step 1: UNIT's own tests that ONLY selects, no coverage gate: make test-one UNIT=rust ONLY=cpf
 	@test -n "$(UNIT)" && test -n "$(ONLY)" || { echo "UNIT and ONLY are required"; exit 2; }
 	@out=$$(mktemp); trap 'rm -f "$$out"' EXIT; rc=0; \
@@ -137,4 +141,4 @@ setup-hooks: ## Use .githooks (gitleaks on staged files, commit message lint)
 doctor: ## Show tool versions in the default shell
 	@nix develop -c bash -c 'for t in node cargo lean python3 java php dotnet go ruby dart elixir; do printf "%-8s " $$t; $$t --version 2>&1 | head -1; done'
 
-.PHONY: help spec contracts differential scripts-test py-lint arch commit-lint secrets workflows deps-audit repo-check generate check-generated ci test-one cases plan pre-push full setup-hooks doctor
+.PHONY: help spec contracts differential scripts-test py-lint arch commit-lint secrets workflows deps-audit repo-check generate check-generated ci ty test-one cases plan pre-push full setup-hooks doctor

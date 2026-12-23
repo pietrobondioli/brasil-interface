@@ -40,6 +40,10 @@ conformance: ## Shared runner (every case) for core and apis, then fresh-oracle 
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)/apis
 	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz $(CURDIR) --n 10000
 
+ty: ## ty over core and apis, a quick check while editing, not the gate (pyright is). Its one known difference: _options.py:21, which pyright accepts
+	ty check src
+	cd apis && ty check src
+
 ci: install fmt lint test conformance ## Everything CI runs for this unit
 
-.PHONY: help install fmt lint test mutation conformance ci
+.PHONY: help install fmt lint test mutation conformance ty ci
