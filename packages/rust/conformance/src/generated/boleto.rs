@@ -8,3 +8,6 @@ const _: fn(&str) -> Result<String, Error> = boleto::parse;
 const _: fn(&str) -> Result<boleto::BoletoInfo, Error> = boleto::get_info;
 const _: fn(&str, boleto::GetInfoOptions) -> Result<boleto::BoletoInfo, Error> =
     boleto::get_info_with;
+const _: fn(&str) -> Result<String, Error> = boleto::format;
+const _: fn() -> String = boleto::generate;
+const _: fn(boleto::GenerateOptions) -> String = boleto::generate_with;

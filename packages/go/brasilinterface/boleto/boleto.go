@@ -3,6 +3,7 @@
 package boleto
 
 import (
+	"crypto/rand"
 	"strconv"
 	"strings"
 
@@ -18,6 +19,9 @@ const (
 	slipLineLen = 48
 	// cycle is the days until a due-date factor repeats (boleto.R13).
 	cycle = 9000
+	// bankFirst is the first digit of a bancario barcode: not 8, which starts an arrecadacao (boleto.R26), and
+	// not 9, so the bank is never 988, which GetInfo refuses (boleto.R17).
+	bankFirst = "01234567"
 )
 
 var (
@@ -66,6 +70,18 @@ type Info struct {
 	ValueType *string `json:"valueType"`
 	Reference *string `json:"reference"`
 	CompanyId *string `json:"companyId"`
+}
+
+// GenerateOption configures Generate.
+type GenerateOption func(*generateOptions)
+
+type generateOptions struct {
+	formatted bool
+}
+
+// WithFormatted returns the digitable line (47 digits, masked) instead of the 44-digit barcode (boleto.R25).
+func WithFormatted(on bool) GenerateOption {
+	return func(o *generateOptions) { o.formatted = on }
 }
 
 // IsValid reports whether value is a barcode or a payment line with valid check digits. It never fails.
@@ -308,4 +324,55 @@ func digit(c byte) int {
 // euclid is x modulo m, never negative.
 func euclid(x, m int64) int64 {
 	return (x%m + m) % m
+}
+
+// Format returns the digitable line of a 44-digit barcode (boleto.R24, R25). It checks the shape only, not the
+// check digits. An arrecadacao identifier outside 6 to 9 is invalid_input (boleto.R8).
+func Format(value string) (string, error) {
+	s, err := norm.Require("boleto.format", value, barcodeShape)
+	if err != nil {
+		return "", err
+	}
+	if s[0] == '8' && (s[2] < '6' || s[2] > '9') {
+		return "", norm.Fail(
+			brasilinterface.KindInvalidInput, "boleto.format", "", "boleto.R8",
+			"the identifier of an arrecadacao barcode is not 6 to 9",
+		)
+	}
+	return ldOf(s), nil
+}
+
+// Generate returns a random bancario barcode of 44 digits, or its digitable line with WithFormatted(true). Test
+// data only: the bank code does not start with 8 (boleto.R26), and the DAC is computed (boleto.R4).
+func Generate(opts ...GenerateOption) string {
+	o := norm.Options(opts)
+	body := check.Chars(rand.Reader, 1, bankFirst) + check.Chars(rand.Reader, 2, check.Decimal) + "9" +
+		check.Chars(rand.Reader, 1, "123456789") + check.Chars(rand.Reader, 38, check.Decimal)
+	barcode := body[:4] + strconv.Itoa(bankDigit(body)) + body[4:]
+	if o.formatted {
+		return ldOf(barcode)
+	}
+	return barcode
+}
+
+// ldOf is the digitable line of a 44-digit barcode: four blocks of an arrecadacao with their check digits
+// (boleto.R24), or the bancario layout (boleto.R25).
+func ldOf(s string) string {
+	if s[0] == '8' {
+		digitRule := digitRuleFor(true, s[2])
+		blocks := make([]string, 0, 4)
+		for _, at := range []int{0, 11, 22, 33} {
+			block := s[at : at+11]
+			blocks = append(blocks, block+"-"+strconv.Itoa(digitRule(block)))
+		}
+		return strings.Join(blocks, " ")
+	}
+	a := s[:4] + s[19:24]
+	b := s[24:34]
+	c := s[34:44]
+	a += strconv.Itoa(mod10(a))
+	b += strconv.Itoa(mod10(b))
+	c += strconv.Itoa(mod10(c))
+	return a[:5] + "." + a[5:] + " " + b[:5] + "." + b[5:] + " " + c[:5] + "." + c[5:] +
+		" " + s[4:5] + " " + s[5:19]
 }

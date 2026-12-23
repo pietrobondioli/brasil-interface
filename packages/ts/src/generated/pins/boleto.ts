@@ -8,3 +8,8 @@ export const pinBoletoParse: PinBoletoParse = boleto.parse;
 type PinBoletoGetInfo = (value: string, options?: boleto.GetInfoOptions) => boleto.BoletoInfo;
 export const pinBoletoGetInfo: PinBoletoGetInfo = boleto.getInfo;
 export const optsBoletoGetInfo: boleto.GetInfoOptions = {};
+type PinBoletoFormat = (value: string) => string;
+export const pinBoletoFormat: PinBoletoFormat = boleto.format;
+type PinBoletoGenerate = (options?: boleto.GenerateOptions) => string;
+export const pinBoletoGenerate: PinBoletoGenerate = boleto.generate;
+export const optsBoletoGenerate: boleto.GenerateOptions = { formatted: false };

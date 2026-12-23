@@ -15,4 +15,12 @@ export const entries: Readonly<Record<string, Entry>> = {
     options: ["asOf"],
     call: (a, o) => boleto.getInfo(a[0] as string, o as boleto.GetInfoOptions),
   },
+  "boleto.format": {
+    options: [],
+    call: (a) => boleto.format(a[0] as string),
+  },
+  "boleto.generate": {
+    options: ["formatted"],
+    call: (_a, o) => boleto.generate(o as boleto.GenerateOptions),
+  },
 };

@@ -25,6 +25,8 @@ module BrasilInterface
 
     def self?.valid?: (value value) -> bool
     def self?.parse: (value value) -> String
+    def self?.format: (value value) -> String
+    def self?.generate: (?formatted: bool) -> String
     def self?.get_info: (value value, ?as_of: value) -> BoletoInfo
   end
 end

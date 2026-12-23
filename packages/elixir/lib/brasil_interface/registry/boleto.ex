@@ -21,5 +21,15 @@ defmodule BrasilInterface.Registry.Boleto do
     {:ok, {call, [as_of: :string]}}
   end
 
+  def fetch("boleto.format") do
+    call = fn [value], _o -> Boleto.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("boleto.generate") do
+    call = fn [], o -> Boleto.generate(o) end
+    {:ok, {call, [formatted: :boolean]}}
+  end
+
   def fetch(_id), do: :error
 end

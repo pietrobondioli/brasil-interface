@@ -38,3 +38,25 @@ class PinBoletoGetInfo(Protocol):
 
 
 pin_boleto_get_info: PinBoletoGetInfo = boleto.get_info
+
+
+class PinBoletoFormat(Protocol):
+    """Signature of boleto.format. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_boleto_format: PinBoletoFormat = boleto.format
+
+
+class PinBoletoGenerate(Protocol):
+    """Signature of boleto.generate. pyright checks the library against it."""
+
+    def __call__(self, *, formatted: bool = False) -> str:
+        """Call the function."""
+        ...
+
+
+pin_boleto_generate: PinBoletoGenerate = boleto.generate

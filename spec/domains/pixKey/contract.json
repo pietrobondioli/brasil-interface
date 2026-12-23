@@ -1,0 +1,1279 @@
+{
+  "$schema": "../../schema/contract.schema.json",
+  "domain": "pixKey",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "Chave Pix",
+    "en": "Pix key"
+  },
+  "summary": {
+    "pt-BR": "Chave Pix: confere o formato de cada tipo (celular, e-mail, CPF, CNPJ, chave aleatória) e diz o tipo. Não consulta o DICT.",
+    "en": "Pix key: checks the format of each type (phone, e-mail, CPF, CNPJ, random key) and tells the type. Does not query the DICT."
+  },
+  "normalisation": {
+    "separators": [],
+    "case": "none"
+  },
+  "data": {
+    "areaCodes": {
+      "table": "data.pixKeyAreaCodes",
+      "rule": "pixKey.R2"
+    }
+  },
+  "types": {
+    "PixKeyInfo": {
+      "type": "string"
+    }
+  },
+  "rules": [
+    {
+      "id": "pixKey.R1",
+      "text": {
+        "pt-BR": "O valor é primeiro aparado (C-NORM-2). Depois tem de casar com o formato de exatamente um tipo (R2 a R6). O tipo sai da forma: `+` no início é celular; `@` é e-mail; 11 dígitos são CPF; 14 caracteres `0-9` e `A-Z` são CNPJ; 36 caracteres com hífens nas posições 9, 14, 19 e 24 são chave aleatória. Qualquer outro valor é inválido",
+        "en": "The value is first trimmed (C-NORM-2). Then it must match the format of exactly one type (R2 to R6). The type comes from the shape: a `+` at the start is a phone; an `@` is an e-mail; 11 digits are a CPF; 14 characters `0-9` and `A-Z` are a CNPJ; 36 characters with hyphens at positions 9, 14, 19 and 24 are a random key. Any other value is invalid"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "bcb-manual-dict",
+          "locator": "Seção \"Chaves Pix\", tabela de formatos (one format per type); C-NORM-2",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "pixKey.R2",
+      "text": {
+        "pt-BR": "Celular: `+55`, um DDD, depois `9` e 8 dígitos: `^\\+55[1-9]{2}9[0-9]{8}$`. O DDD tem de ser um dos 67 códigos da tabela de DDD (R1 de `areaCode`), o modo estrito do DEC-65",
+        "en": "Phone: `+55`, a DDD, then `9` and 8 digits: `^\\+55[1-9]{2}9[0-9]{8}$`. The DDD must be one of the 67 codes of the DDD table (R1 of `areaCode`), the strict mode of DEC-65"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "bcb-manual-dict",
+          "locator": "E.164, `+XXXXXXXXXXXXX`",
+          "status": "read"
+        },
+        {
+          "id": "dr-a15",
+          "locator": "seção A15, expressão regular do celular",
+          "status": "read"
+        },
+        {
+          "id": "anatel-pgcn",
+          "locator": "Codigos_Nacionais.csv, coluna CN (lista de DDD)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "pixKey.R3",
+      "text": {
+        "pt-BR": "E-mail: no máximo 77 caracteres no total, no formato `xxxxxxxx@xxxxxxx.xxx(.xx)` do manual do DICT. A expressão regular da API do DICT é o ponto em aberto 1",
+        "en": "E-mail: at most 77 characters in all, in the shape `xxxxxxxx@xxxxxxx.xxx(.xx)` of the DICT manual. The regular expression of the DICT API is open point 1"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "bcb-manual-dict",
+          "locator": "linha do e-mail: formato e máximo de 77 caracteres",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "pixKey.R4",
+      "text": {
+        "pt-BR": "CPF: exatamente 11 dígitos, sem pontos nem traços. Os dígitos têm de passar nas regras de CPF de `cpf` (R3 a R5: dígitos verificadores e valor sem todos os dígitos iguais)",
+        "en": "CPF: exactly 11 digits, with no dots or dashes. The digits must pass the CPF rules of `cpf` (R3 to R5: check digits and no all-same value)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "bcb-manual-dict",
+          "locator": "CPF, 11 dígitos, sem separadores",
+          "status": "read"
+        },
+        {
+          "id": "dr-a15",
+          "locator": "seção A15, `^\\d{11}$` e DV válido",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "pixKey.R5",
+      "text": {
+        "pt-BR": "CNPJ: exatamente 14 caracteres de `0-9` e `A-Z`, sem pontos, barras ou traços. Letra minúscula não é aceita. Os dígitos verificadores têm de passar nas regras de `cnpj` (R5, R6, com o valor ASCII menos 48 de R4)",
+        "en": "CNPJ: exactly 14 characters from `0-9` and `A-Z`, with no dots, slashes or dashes. Lower-case letters are not accepted. The check digits must pass the `cnpj` rules (R5 and R6, with the ASCII value minus 48 of R4)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "bcb-manual-dict",
+          "locator": "CNPJ, 14 caracteres alfanuméricos, sem separadores",
+          "status": "read"
+        },
+        {
+          "id": "dr-a15",
+          "locator": "seção A15, `^[0-9A-Z]{12}\\d{2}$`",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "pixKey.R6",
+      "text": {
+        "pt-BR": "Chave aleatória: 36 caracteres na forma `8-4-4-4-12` hexadecimal, minúscula (`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`). Os bits de versão e de variante não são conferidos (ponto em aberto 2)",
+        "en": "Random key: 36 characters in the form `8-4-4-4-12` hexadecimal, lower case (`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`). Version and variant bits are not checked (open point 2)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "bcb-manual-dict",
+          "locator": "UUID conforme a RFC 4122",
+          "status": "read"
+        },
+        {
+          "id": "dr-a15",
+          "locator": "seção A15, expressão regular",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "pixKey.R7",
+      "text": {
+        "pt-BR": "`isValid` devolve `true` se, e só se, o valor passa em R1 e na regra do seu tipo (R2 a R6; para e-mail, R3 e R9). Nunca levanta erro por causa do valor (C-SIG-1). Não confere o cadastro no DICT (ponto em aberto 4)",
+        "en": "`isValid` returns `true` if and only if the value passes R1 and the rule of its type (R2 to R6; for an e-mail, R3 and R9). It never raises an error because of the value (C-SIG-1). It does not check the DICT registration (open point 4)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "pixKey.R8",
+      "text": {
+        "pt-BR": "`getInfo` devolve `{ type }` para um valor que `isValid` aceita. Para qualquer outro valor levanta `invalid_input` (C-SIG-6)",
+        "en": "`getInfo` returns `{ type }` for a value that `isValid` accepts. For any other value it raises `invalid_input` (C-SIG-6)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "pixKey.R9",
+      "text": {
+        "pt-BR": "E-mail: exatamente um `@`, com pelo menos um caractere de cada lado. Leitura nossa do formato, que o manual não imprime",
+        "en": "E-mail: exactly one `@`, with at least one character on each side. This is our reading of the shape, which the manual does not print"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o valor é uma chave Pix bem formada de um dos cinco tipos.",
+        "en": "Tells whether the value is a well-formed Pix key of one of the five types."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": [],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "pixKey.R1",
+        "pixKey.R2",
+        "pixKey.R3",
+        "pixKey.R4",
+        "pixKey.R5",
+        "pixKey.R6",
+        "pixKey.R7",
+        "pixKey.R9"
+      ],
+      "errors": []
+    },
+    "getInfo": {
+      "kind": "inspect",
+      "summary": {
+        "pt-BR": "Tipo de uma chave Pix válida pelo formato.",
+        "en": "Type of a Pix key that is valid by format."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": [],
+      "returns": {
+        "type": "record<PixKeyInfo>"
+      },
+      "rules": [
+        "pixKey.R1",
+        "pixKey.R2",
+        "pixKey.R3",
+        "pixKey.R4",
+        "pixKey.R5",
+        "pixKey.R6",
+        "pixKey.R8",
+        "pixKey.R9"
+      ],
+      "errors": [
+        "invalid_input"
+      ],
+      "validity": "isValid"
+    }
+  },
+  "cases": [
+    {
+      "id": "pixKey.isValid.0001",
+      "fn": "pixKey.isValid",
+      "args": [
+        "+5511987654321"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "pixKey.R1",
+        "pixKey.R2",
+        "pixKey.R7"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R2"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0002",
+      "fn": "pixKey.isValid",
+      "args": [
+        "+5510998765432"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R2"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a15",
+        "locator": "vetor de teste; o DDD 10 não existe"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0003",
+      "fn": "pixKey.isValid",
+      "args": [
+        "+5511 98765-4321"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0004",
+      "fn": "pixKey.isValid",
+      "args": [
+        "+55119876543210"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R2"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0005",
+      "fn": "pixKey.isValid",
+      "args": [
+        "+5511123456789"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R2"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0006",
+      "fn": "pixKey.isValid",
+      "args": [
+        "  +5511987654321  "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "pixKey.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0007",
+      "fn": "pixKey.isValid",
+      "args": [
+        "+5511987654321\n"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "pixKey.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0008",
+      "fn": "pixKey.isValid",
+      "args": [
+        "+a@b.co"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R1",
+        "pixKey.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R1"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0009",
+      "fn": "pixKey.isValid",
+      "args": [
+        "pix@bcb.gov.br"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "pixKey.R3",
+        "pixKey.R9"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a15",
+        "locator": "exemplo de e-mail"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0010",
+      "fn": "pixKey.isValid",
+      "args": [
+        "pix@"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R3",
+        "pixKey.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R9"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0011",
+      "fn": "pixKey.isValid",
+      "args": [
+        "@bcb.gov.br"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R9"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0012",
+      "fn": "pixKey.isValid",
+      "args": [
+        "pix@bcb@gov.br"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R9"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R9"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0013",
+      "fn": "pixKey.isValid",
+      "args": [
+        "pix@bcb.gov.br\n"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "pixKey.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0014",
+      "fn": "pixKey.isValid",
+      "args": [
+        "pïx@bcb.gov.br"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R3"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0015",
+      "fn": "pixKey.isValid",
+      "args": [
+        "pi x@bcb.gov.br"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R3"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0016",
+      "fn": "pixKey.isValid",
+      "args": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bcb.gov.br"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "pixKey.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R3"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0017",
+      "fn": "pixKey.isValid",
+      "args": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bcb.gov.br"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R3"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0018",
+      "fn": "pixKey.isValid",
+      "args": [
+        "52998224725"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "pixKey.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R4"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0019",
+      "fn": "pixKey.isValid",
+      "args": [
+        "529.982.247-25"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R4"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0020",
+      "fn": "pixKey.isValid",
+      "args": [
+        "11111111111"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cpf.R5"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0021",
+      "fn": "pixKey.isValid",
+      "args": [
+        "52998224726"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cpf.R4"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0022",
+      "fn": "pixKey.isValid",
+      "args": [
+        "５２９９８２２４７２５"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0023",
+      "fn": "pixKey.isValid",
+      "args": [
+        "12ABC34501DE35"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "pixKey.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cnpj.R5"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0024",
+      "fn": "pixKey.isValid",
+      "args": [
+        "12ABC34501DE36"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cnpj.R5"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0025",
+      "fn": "pixKey.isValid",
+      "args": [
+        "12abc34501de35"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "C-NORM-5"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0026",
+      "fn": "pixKey.isValid",
+      "args": [
+        "12.ABC.345/01DE-35"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R5"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0027",
+      "fn": "pixKey.isValid",
+      "args": [
+        "11222333000181"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "pixKey.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cnpj.R5"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0028",
+      "fn": "pixKey.isValid",
+      "args": [
+        "11222333000182"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cnpj.R6"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0029",
+      "fn": "pixKey.isValid",
+      "args": [
+        "123e4567-e89b-12d3-a456-426655440000"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "pixKey.R6"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a15",
+        "locator": "exemplo de chave aleatória"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0030",
+      "fn": "pixKey.isValid",
+      "args": [
+        "123E4567-E89B-12D3-A456-426655440000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R6"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0031",
+      "fn": "pixKey.isValid",
+      "args": [
+        "123e4567e-89b-12d3-a456-426655440000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R1"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0032",
+      "fn": "pixKey.isValid",
+      "args": [
+        "123e4567e89b12d3a456426655440000"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R1"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0033",
+      "fn": "pixKey.isValid",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0034",
+      "fn": "pixKey.isValid",
+      "args": [
+        "   "
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "pixKey.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0035",
+      "fn": "pixKey.isValid",
+      "args": [
+        null
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "pixKey.isValid.0036",
+      "fn": "pixKey.isValid",
+      "args": [
+        52998224725
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "pixKey.isValid.0037",
+      "fn": "pixKey.isValid",
+      "args": [
+        "52998224725                                                                                                                                                                                                                                                     "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0038",
+      "fn": "pixKey.isValid",
+      "args": [
+        "52998224725                                                                                                                                                                                                                                                      "
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0039",
+      "fn": "pixKey.isValid",
+      "args": [
+        "52998224725　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0040",
+      "fn": "pixKey.isValid",
+      "args": [
+        "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "pixKey.isValid.0041",
+      "fn": "pixKey.isValid",
+      "args": [
+        "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "pixKey.getInfo.0101",
+      "fn": "pixKey.getInfo",
+      "args": [
+        "+5511987654321"
+      ],
+      "expect": {
+        "returns": {
+          "type": "phone"
+        }
+      },
+      "rules": [
+        "pixKey.R2",
+        "pixKey.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R2"
+      }
+    },
+    {
+      "id": "pixKey.getInfo.0102",
+      "fn": "pixKey.getInfo",
+      "args": [
+        "pix@bcb.gov.br"
+      ],
+      "expect": {
+        "returns": {
+          "type": "email"
+        }
+      },
+      "rules": [
+        "pixKey.R3",
+        "pixKey.R8"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a15",
+        "locator": "exemplo de e-mail"
+      }
+    },
+    {
+      "id": "pixKey.getInfo.0103",
+      "fn": "pixKey.getInfo",
+      "args": [
+        "52998224725"
+      ],
+      "expect": {
+        "returns": {
+          "type": "cpf"
+        }
+      },
+      "rules": [
+        "pixKey.R4",
+        "pixKey.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R4"
+      }
+    },
+    {
+      "id": "pixKey.getInfo.0104",
+      "fn": "pixKey.getInfo",
+      "args": [
+        "12ABC34501DE35"
+      ],
+      "expect": {
+        "returns": {
+          "type": "cnpj"
+        }
+      },
+      "rules": [
+        "pixKey.R5",
+        "pixKey.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R5"
+      }
+    },
+    {
+      "id": "pixKey.getInfo.0105",
+      "fn": "pixKey.getInfo",
+      "args": [
+        "123e4567-e89b-12d3-a456-426655440000"
+      ],
+      "expect": {
+        "returns": {
+          "type": "random"
+        }
+      },
+      "rules": [
+        "pixKey.R6",
+        "pixKey.R8"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a15",
+        "locator": "exemplo de chave aleatória"
+      }
+    },
+    {
+      "id": "pixKey.getInfo.0106",
+      "fn": "pixKey.getInfo",
+      "args": [
+        "   52998224725   "
+      ],
+      "expect": {
+        "returns": {
+          "type": "cpf"
+        }
+      },
+      "rules": [
+        "pixKey.R4",
+        "pixKey.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "pixKey.getInfo.0111",
+      "fn": "pixKey.getInfo",
+      "args": [
+        "pix@"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "pixKey.R3",
+        "pixKey.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R9"
+      }
+    },
+    {
+      "id": "pixKey.getInfo.0112",
+      "fn": "pixKey.getInfo",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "pixKey.R1",
+        "pixKey.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "pixKey.getInfo.0113",
+      "fn": "pixKey.getInfo",
+      "args": [
+        "+5510998765432"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "pixKey.R2",
+        "pixKey.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R2"
+      }
+    },
+    {
+      "id": "pixKey.getInfo.0114",
+      "fn": "pixKey.getInfo",
+      "args": [
+        "+a@b.co"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "pixKey.R2",
+        "pixKey.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R1"
+      }
+    },
+    {
+      "id": "pixKey.getInfo.0115",
+      "fn": "pixKey.getInfo",
+      "args": [
+        "529.982.247-25"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "pixKey.R4",
+        "pixKey.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R4"
+      }
+    },
+    {
+      "id": "pixKey.getInfo.0116",
+      "fn": "pixKey.getInfo",
+      "args": [
+        "11111111111"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "pixKey.R4",
+        "pixKey.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cpf.R5"
+      }
+    },
+    {
+      "id": "pixKey.getInfo.0117",
+      "fn": "pixKey.getInfo",
+      "args": [
+        "12abc34501de35"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "pixKey.R5",
+        "pixKey.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R5"
+      }
+    },
+    {
+      "id": "pixKey.getInfo.0118",
+      "fn": "pixKey.getInfo",
+      "args": [
+        "123E4567-E89B-12D3-A456-426655440000"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "pixKey.R6",
+        "pixKey.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R6"
+      }
+    },
+    {
+      "id": "pixKey.getInfo.0119",
+      "fn": "pixKey.getInfo",
+      "args": [
+        null
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "pixKey.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "pixKey.getInfo.0120",
+      "fn": "pixKey.getInfo",
+      "args": [
+        52998224725
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "pixKey.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "pixKey.getInfo.0121",
+      "fn": "pixKey.getInfo",
+      "args": [
+        "52998224726"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "pixKey.R4",
+        "pixKey.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cpf.R4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+module BrasilInterface
+  module PixKey
+    class PixKeyInfo < Data
+      attr_reader type: String
+
+      def self.new: (type: String) -> instance
+    end
+
+
+    def self?.valid?: (value value) -> bool
+    def self?.get_info: (value value) -> PixKeyInfo
+  end
+end

@@ -10,3 +10,7 @@ typedef PinBoletoGetInfo = boleto.BoletoInfo Function(
   String? asOf,
 });
 const PinBoletoGetInfo pinBoletoGetInfo = boleto.getInfo;
+typedef PinBoletoFormat = String Function(String value);
+const PinBoletoFormat pinBoletoFormat = boleto.format;
+typedef PinBoletoGenerate = String Function({bool formatted});
+const PinBoletoGenerate pinBoletoGenerate = boleto.generate;

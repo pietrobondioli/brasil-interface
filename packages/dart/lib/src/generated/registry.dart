@@ -41,6 +41,7 @@ import 'package:brasil_interface/src/generated/registry/passport.dart';
 import 'package:brasil_interface/src/generated/registry/phone.dart';
 import 'package:brasil_interface/src/generated/registry/pis.dart';
 import 'package:brasil_interface/src/generated/registry/pix_code.dart';
+import 'package:brasil_interface/src/generated/registry/pix_key.dart';
 import 'package:brasil_interface/src/generated/registry/renavam.dart';
 import 'package:brasil_interface/src/generated/registry/rg.dart';
 import 'package:brasil_interface/src/generated/registry/service_item.dart';
@@ -117,6 +118,7 @@ const Map<String, List<String>> declared = {
   ...phoneDeclared,
   ...pisDeclared,
   ...pixCodeDeclared,
+  ...pixKeyDeclared,
   ...renavamDeclared,
   ...rgDeclared,
   ...serviceItemDeclared,
@@ -191,6 +193,7 @@ final Map<String, Entry> registry = {
   ...phoneEntries,
   ...pisEntries,
   ...pixCodeEntries,
+  ...pixKeyEntries,
   ...renavamEntries,
   ...rgEntries,
   ...serviceItemEntries,
