@@ -20,26 +20,23 @@ final class Bank
         if ($s === null) {
             return null; // a row with no code has null, which must not match
         }
-        foreach (BankData::BANKS as [$ispb, $shortName, $bankCode, $compe, $mainAccess, $fullName, $startDate]) {
-            if ($bankCode === $s) {
-                return self::info($ispb, $shortName, $bankCode, $compe, $mainAccess, $fullName, $startDate);
-            }
-        }
 
-        return null;
+        $row = BankData::BANKS_BY_CODE[$s] ?? null;
+
+        return $row === null ? null : self::info($row[0], $row[1], $row[2], $row[3], $row[4], $row[5], $row[6]);
     }
 
     /** The participant with this 8-digit ISPB, or null when absent or malformed (C-NULL-1). */
     public static function getByIspb(string $ispb): ?BankInfo
     {
         $s = Normalise::canonical($ispb, '', self::ISPB);
-        foreach (BankData::BANKS as [$rowIspb, $shortName, $code, $compe, $mainAccess, $fullName, $startDate]) {
-            if ($rowIspb === $s) {
-                return self::info($rowIspb, $shortName, $code, $compe, $mainAccess, $fullName, $startDate);
-            }
+        if ($s === null) {
+            return null;
         }
 
-        return null;
+        $row = BankData::BANKS[$s] ?? null;
+
+        return $row === null ? null : self::info($row[0], $row[1], $row[2], $row[3], $row[4], $row[5], $row[6]);
     }
 
     /**

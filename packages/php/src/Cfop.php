@@ -55,13 +55,9 @@ final class Cfop
         if ($s === null) {
             return null;
         }
-        foreach (CfopData::CFOP as [$code, $description, $direction, $destination]) {
-            if (\str_replace('.', '', $code) === $s) {
-                return new CfopInfo($code, $description, $direction, $destination);
-            }
-        }
+        $row = CfopData::CFOP[\substr_replace($s, '.', 1, 0)] ?? null;
 
-        return null;
+        return $row === null ? null : new CfopInfo($row[0], $row[1], $row[2], $row[3]);
     }
 
     /** The canonical code, or invalid_input naming the rule of the first check the value fails. */

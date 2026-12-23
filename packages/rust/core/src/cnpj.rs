@@ -9,8 +9,9 @@
 //! assert_eq!(cnpj::format("12abc34501de35").unwrap(), "12.ABC.345/01DE-35");
 //! ```
 
-use crate::check::{mod11_complement, text, weighted};
+use crate::check::{alnum_values, digit_is, mod11_complement, note_letters, text, weighted};
 use crate::error::{bad_check_digit, invalid_input};
+use crate::explain::{Outcome, Recorder, Trace};
 use crate::norm::{canonical as normalise, mask};
 use crate::{Error, random};
 
@@ -36,11 +37,6 @@ pub struct CnpjInfo {
     pub check_digits: String,
 }
 
-/// Character value used by the weighted sums (`cnpj.R4`).
-fn value(c: char) -> u32 {
-    u32::from(c).saturating_sub(48)
-}
-
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
     let s = normalise(function, value, &SEPARATORS, true, &LENGTHS, "cnpj.R1")?;
     if s.chars().skip(12).all(|c| c.is_ascii_digit()) {
@@ -50,35 +46,43 @@ fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
     }
 }
 
-/// DV1 and DV2 over the first twelve values (`cnpj.R5`, `cnpj.R6`).
-fn check_digits(v: &[u32]) -> [u32; 2] {
-    let dv1 = mod11_complement(weighted(v, &[5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]));
-    let mut with_dv1 = v.to_vec();
-    with_dv1.push(dv1);
-    let dv2 = mod11_complement(weighted(
-        &with_dv1,
-        &[6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2],
-    ));
-    [dv1, dv2]
+/// DV1 over the first twelve values (`cnpj.R5`).
+fn dv1(v: &[u32], t: &mut impl Trace) -> u32 {
+    let sum = weighted(t, "cnpj.R5", 1.., v, &[5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]);
+    mod11_complement(t, "cnpj.R5", sum)
+}
+
+/// DV2 over the first twelve values and DV1 (`cnpj.R6`).
+fn dv2(v: &[u32], t: &mut impl Trace) -> u32 {
+    let weights = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+    let sum = weighted(t, "cnpj.R6", 1.., v, &weights);
+    mod11_complement(t, "cnpj.R6", sum)
 }
 
 /// The rule of the first wrong check digit: `cnpj.R5` for DV1, `cnpj.R6` for DV2, `None` when both hold.
 /// `s` is a canonical 14-character CNPJ.
-fn wrong_digit_rule(s: &str) -> Option<&'static str> {
-    let (root, given) = s.split_at(12);
-    let [dv1, dv2] = check_digits(&values(root));
-    let given = values(given);
-    if given.first() != Some(&dv1) {
+pub(crate) fn wrong_digit_rule(s: &str, t: &mut impl Trace) -> Option<&'static str> {
+    let v = alnum_values(s);
+    note_letters(t, "cnpj.R4", s);
+    let first = dv1(&v, t);
+    let first_ok = digit_is(t, "cnpj.R5", &v, 13, first);
+    note_letters(t, "cnpj.R4", s);
+    let second = dv2(&v, t);
+    let second_ok = digit_is(t, "cnpj.R6", &v, 14, second);
+    if !first_ok {
         Some("cnpj.R5")
-    } else if given.get(1) != Some(&dv2) {
+    } else if !second_ok {
         Some("cnpj.R6")
     } else {
         None
     }
 }
 
-fn values(s: &str) -> Vec<u32> {
-    s.chars().map(value).collect()
+/// The steps of `isValid`, for `brasili explain`.
+pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
+    let s = canonical("cnpj.explain", value)?;
+    let ok = wrong_digit_rule(&s, t).is_none();
+    Ok((s, ok))
 }
 
 /// Whether `value` is a CNPJ with valid check digits (`cnpj.R7`).
@@ -86,7 +90,7 @@ fn values(s: &str) -> Vec<u32> {
 /// Never fails: any bad value gives `false`.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    canonical("cnpj.isValid", value).is_ok_and(|s| wrong_digit_rule(&s).is_none())
+    canonical("cnpj.isValid", value).is_ok_and(|s| wrong_digit_rule(&s, &mut ()).is_none())
 }
 
 /// Mask a CNPJ (`cnpj.R9`). Checks the shape only.
@@ -116,7 +120,7 @@ pub fn parse(value: &str) -> Result<String, Error> {
 /// digit is wrong.
 pub fn get_info(value: &str) -> Result<CnpjInfo, Error> {
     let s = canonical("cnpj.getInfo", value)?;
-    if let Some(rule) = wrong_digit_rule(&s) {
+    if let Some(rule) = wrong_digit_rule(&s, &mut ()) {
         return Err(bad_check_digit("cnpj.getInfo", rule));
     }
     Ok(CnpjInfo {
@@ -139,7 +143,10 @@ pub fn generate_with(options: GenerateOptions) -> String {
     let root: String = (0..12)
         .map(|_| char::from_digit(random::below(36), 36).map_or('0', |c| c.to_ascii_uppercase()))
         .collect();
-    let s = format!("{root}{}", text(&check_digits(&values(&root))));
+    let mut v = alnum_values(&root);
+    let first = dv1(&v, &mut ());
+    v.push(first);
+    let s = format!("{root}{}", text(&[first, dv2(&v, &mut ())]));
     if options.formatted { mask(MASK, &s) } else { s }
 }
 

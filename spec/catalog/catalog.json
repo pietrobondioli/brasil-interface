@@ -17,12 +17,12 @@
    "covers": "stdin or CSV column batch mode",
    "status": "ship",
    "hold": null,
-   "doc": "pending",
+   "doc": "written",
    "provenance": "unverified"
   },
   {
    "id": "cli.explain",
-   "command": "brasili explain <domain> <value>",
+   "command": "brasili explain <domain> <value> [uf]",
    "covers": "step-by-step check-digit calculation with rule ids",
    "status": "ship",
    "hold": null,
@@ -35,7 +35,7 @@
    "covers": "every data table with provenance",
    "status": "ship",
    "hold": null,
-   "doc": "pending",
+   "doc": "written",
    "provenance": "unverified"
   },
   {
@@ -83,7 +83,7 @@
   },
   {
    "id": "mcp.inspect",
-   "covers": "every function of kind inspect",
+   "covers": "every function of kind inspect, and cli.explain as the op explain",
    "status": "ship",
    "hold": null,
    "doc": "pending",

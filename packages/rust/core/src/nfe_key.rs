@@ -11,8 +11,9 @@
 //! ```
 
 use crate::Error;
-use crate::check::{alnum_values, mod11_cyclic};
+use crate::check::{alnum_values, digit_is, mod11_cyclic, note_letters};
 use crate::error::{bad_check_digit, invalid_input};
+use crate::explain::{Outcome, Recorder, Trace};
 use crate::norm::{bounded, mask};
 
 const LENGTH: usize = 44;
@@ -78,11 +79,24 @@ fn layout_ok(s: &str) -> bool {
     })
 }
 
-/// The check digit (`nfeKey.R5`): position 44 is the mod-11 digit of the first 43 characters.
-fn holds(s: &str) -> bool {
+/// Whether the last digit is the mod-11 digit of the characters before it (`nfeKey.R5`).
+fn holds(s: &str, t: &mut impl Trace) -> bool {
     let values = alnum_values(s);
-    let (body, last) = values.split_at(LENGTH - 1);
-    last == [mod11_cyclic(body)]
+    note_letters(t, "nfeKey.R5", s);
+    let expected = mod11_cyclic(
+        t,
+        "nfeKey.R5",
+        1..,
+        values.get(..LENGTH - 1).unwrap_or(&values),
+    );
+    digit_is(t, "nfeKey.R5", &values, LENGTH, expected)
+}
+
+/// The steps of `isValid`, for `brasili explain`.
+pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
+    let s = canonical("nfeKey.explain", value)?;
+    let ok = holds(&s, t);
+    Ok((s, ok))
 }
 
 /// Whether `value` is an NF-e access key: 44 characters after normalisation, the layout of R4 and
@@ -91,7 +105,7 @@ fn holds(s: &str) -> bool {
 /// Never fails: any bad value gives `false`.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    canonical("nfeKey.isValid", value).is_ok_and(|s| holds(&s))
+    canonical("nfeKey.isValid", value).is_ok_and(|s| holds(&s, &mut ()))
 }
 
 /// Groups the 44 characters in fours, separated by spaces (`nfeKey.R8`). Checks the shape only.
@@ -120,7 +134,7 @@ pub fn parse(value: &str) -> Result<String, Error> {
 /// [`ErrorKind::InvalidCheckDigit`](crate::ErrorKind::InvalidCheckDigit) when the check digit is wrong.
 pub fn get_info(value: &str) -> Result<NfeKeyInfo, Error> {
     let s = canonical("nfeKey.getInfo", value)?;
-    if !holds(&s) {
+    if !holds(&s, &mut ()) {
         return Err(bad_check_digit("nfeKey.getInfo", "nfeKey.R5"));
     }
     Ok(NfeKeyInfo {

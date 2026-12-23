@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace BrasilInterface;
 
-use BrasilInterface\Generated\AreaCodeData;
 use BrasilInterface\Generated\MunicipalityData;
 use BrasilInterface\Internal\Normalise;
 use BrasilInterface\Internal\Uf;
@@ -19,6 +18,9 @@ final class Municipality
     private const CODE = '/\A[0-9]{7}\z/';
     private const DDD = '/\A[0-9]{2}\z/';
 
+    /** @var array<string, array<string, string>> the code of each municipality of a UF by folded name, built per UF on first use */
+    private static array $codesByName = [];
+
     /**
      * The municipality of a seven-digit IBGE code, or null when there is none (C-NULL-1).
      */
@@ -28,13 +30,9 @@ final class Municipality
         if ($s === null) {
             return null;
         }
-        foreach (MunicipalityData::MUNICIPALITIES as [$known, $name, $uf]) {
-            if ($known === $s) {
-                return new MunicipalityInfo($known, $name, $uf);
-            }
-        }
+        $row = MunicipalityData::MUNICIPALITIES[$s] ?? null;
 
-        return null;
+        return $row === null ? null : new MunicipalityInfo($row[0], $row[1], $row[2]);
     }
 
     /**
@@ -51,13 +49,25 @@ final class Municipality
         }
         $accents = Normalise::accents();
         $key = Normalise::foldName($wanted, $accents);
-        foreach (MunicipalityData::MUNICIPALITIES as [$code, $known, $rowUf]) {
-            if ($rowUf === $state && Normalise::foldName($known, $accents) === $key) {
-                return $code;
-            }
+        self::$codesByName[$state] ??= self::codesByName($state, $accents);
+
+        return self::$codesByName[$state][$key] ?? null;
+    }
+
+    /**
+     * The code of each municipality of one UF by its folded name; the first row of a name wins.
+     *
+     * @param array<string, string> $accents from `Normalise::accents()`
+     * @return array<string, string>
+     */
+    private static function codesByName(string $state, array $accents): array
+    {
+        $codes = [];
+        foreach (MunicipalityData::CODES_BY_UF[$state] ?? [] as $code) {
+            $codes[Normalise::foldName(MunicipalityData::MUNICIPALITIES[$code][1], $accents)] ??= $code;
         }
 
-        return null;
+        return $codes;
     }
 
     /**
@@ -84,13 +94,8 @@ final class Municipality
     public static function listByAreaCode(string $ddd): array
     {
         $s = Normalise::canonicalOrThrow('municipality.listByAreaCode', $ddd, '', self::DDD, 'municipality.R11');
-        $codes = [];
-        foreach (AreaCodeData::AREA_CODES as [$code, $known]) {
-            if ($known === $s) {
-                $codes[$code] = true;
-            }
-        }
-        if ($codes === []) {
+        $codes = MunicipalityData::CODES_BY_DDD[$s] ?? null;
+        if ($codes === null) {
             throw new BrasilInterfaceException(
                 ErrorKind::InvalidInput,
                 'municipality.listByAreaCode',
@@ -99,6 +104,12 @@ final class Municipality
             );
         }
 
-        return \array_values(\array_filter(self::list(), static fn(MunicipalityInfo $m): bool => isset($codes[$m->code])));
+        $found = [];
+        foreach ($codes as $code) {
+            $row = MunicipalityData::MUNICIPALITIES[$code];
+            $found[] = new MunicipalityInfo($row[0], $row[1], $row[2]);
+        }
+
+        return $found;
     }
 }

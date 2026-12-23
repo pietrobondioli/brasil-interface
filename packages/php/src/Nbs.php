@@ -54,12 +54,8 @@ final class Nbs
         if ($s === null) {
             return null;
         }
-        foreach (NbsData::CODES as [$code, $title]) {
-            if ($code === $s) {
-                return new NbsInfo($code, $title);
-            }
-        }
+        $row = NbsData::CODES[$s] ?? null;
 
-        return null;
+        return $row === null ? null : new NbsInfo($row[0], $row[1]);
     }
 }

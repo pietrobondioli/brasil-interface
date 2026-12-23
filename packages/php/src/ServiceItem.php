@@ -31,12 +31,8 @@ final class ServiceItem
         if ($s === null) {
             return null;
         }
-        foreach (ServiceItemData::SUBITEMS as [$code, $description]) {
-            if ($code === $s) {
-                return new ServiceItemInfo($code, $description);
-            }
-        }
+        $row = ServiceItemData::SUBITEMS[$s] ?? null;
 
-        return null;
+        return $row === null ? null : new ServiceItemInfo($row[0], $row[1]);
     }
 }

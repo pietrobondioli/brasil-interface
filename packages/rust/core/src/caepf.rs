@@ -7,9 +7,12 @@
 //! assert_eq!(caepf::format("12345678900100").unwrap(), "123.456.789/001-00");
 //! ```
 
+use std::iter::once;
+
 use crate::Error;
-use crate::check::{digits, weighted};
+use crate::check::{digits, remainder, ten_is_zero, weighted};
 use crate::error::invalid_input;
+use crate::explain::{Outcome, Recorder, Trace};
 use crate::norm::{bounded, mask};
 
 const SEPARATORS: [char; 4] = ['.', '/', '-', ' '];
@@ -36,14 +39,34 @@ fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
 }
 
 /// The two check digits (`caepf.R4`-`caepf.R6`) of the 14 digits `d`.
-fn check_digits_ok(d: &[u32]) -> bool {
+fn check_digits_ok(d: &[u32], t: &mut impl Trace) -> bool {
     let (base, tail) = d.split_at(12);
-    // A remainder of 10 gives the digit 0 (`% 10`).
-    let dv1 = weighted(base, &W1) % 11 % 10;
+    let s1 = weighted(t, "caepf.R4", 1.., base, &W1);
+    let r1 = remainder(t, "caepf.R4", s1, 11);
+    let dv1 = ten_is_zero(t, "caepf.R4", r1);
     let with_dv1: Vec<u32> = base.iter().copied().chain([dv1]).collect();
-    let dv2 = weighted(&with_dv1, &W2) % 11 % 10;
+    // The first digit is not written in the value (R6 adds 12), so its position is none.
+    let s2 = weighted(t, "caepf.R5", 1..=12, &with_dv1, &W2);
+    let r2 = remainder(t, "caepf.R5", s2, 11);
+    let dv2 = ten_is_zero(t, "caepf.R5", r2);
     let expected = (dv1 * 10 + dv2 + 12) % 100;
-    tail == [expected / 10, expected % 10]
+    t.note("caepf.R6", || {
+        format!("({dv1}{dv2} + 12) mod 100 = {expected:02}")
+    });
+    let ok = tail == [expected / 10, expected % 10];
+    t.digit(
+        "caepf.R6",
+        13..=14,
+        once(expected).map(|dd| format!("{dd:02}")),
+        ok,
+    )
+}
+
+/// The steps of `isValid`, for `brasili explain`.
+pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
+    let s = canonical("caepf.explain", value)?;
+    let ok = check_digits_ok(&digits(&s), t);
+    Ok((s, ok))
 }
 
 /// Whether `value` is a CAEPF: 14 digits after normalisation, with its check digits (`caepf.R1`-`caepf.R6`).
@@ -51,7 +74,7 @@ fn check_digits_ok(d: &[u32]) -> bool {
 /// Never fails: any bad value gives `false`.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    canonical("caepf.isValid", value).is_ok_and(|s| check_digits_ok(&digits(&s)))
+    canonical("caepf.isValid", value).is_ok_and(|s| check_digits_ok(&digits(&s), &mut ()))
 }
 
 /// Mask a CAEPF as `XXX.XXX.XXX/XXX-XX` (`caepf.R7`). Checks the shape only.

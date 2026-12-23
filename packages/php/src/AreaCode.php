@@ -25,13 +25,9 @@ final class AreaCode
         if ($s === null) {
             return null;
         }
-        foreach (AreaCodeData::AREA_CODES as [$known, $ddd]) {
-            if ($known === $s) {
-                return $ddd;
-            }
-        }
+        $row = AreaCodeData::AREA_CODES[$s] ?? null;
 
-        return null;
+        return $row === null ? null : $row[1];
     }
 
     /**
@@ -42,12 +38,7 @@ final class AreaCode
     public static function getInfo(string $ddd): AreaCodeInfo
     {
         $s = Normalise::canonicalOrThrow('areaCode.getInfo', $ddd, ' ', self::DDD, 'areaCode.R4');
-        $states = [];
-        foreach (AreaCodeData::AREA_CODES as [, $known, $uf]) {
-            if ($known === $s) {
-                $states[] = $uf;
-            }
-        }
+        $states = AreaCodeData::UFS_BY_DDD[$s] ?? [];
         if ($states === []) {
             throw new BrasilInterfaceException(
                 ErrorKind::InvalidInput,
@@ -71,13 +62,7 @@ final class AreaCode
     public static function listByState(string $uf): array
     {
         $state = Uf::of('areaCode.listByState', $uf);
-        $ddds = [];
-        foreach (AreaCodeData::AREA_CODES as [, $ddd, $rowUf]) {
-            if ($rowUf === $state) {
-                $ddds[] = $ddd;
-            }
-        }
-        $ddds = \array_values(\array_unique($ddds));
+        $ddds = \array_values(\array_unique(AreaCodeData::DDDS_BY_UF[$state] ?? []));
         \sort($ddds, \SORT_STRING);
 
         return $ddds;

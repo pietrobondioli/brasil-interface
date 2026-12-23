@@ -53,13 +53,9 @@ final class Cnae
         if ($s === null) {
             return null;
         }
-        foreach (CnaeData::CNAE as [$code, $description]) {
-            if ($code === $s) {
-                return new CnaeInfo($code, $description);
-            }
-        }
+        $row = CnaeData::CNAE[$s] ?? null;
 
-        return null;
+        return $row === null ? null : new CnaeInfo($row[0], $row[1]);
     }
 
     /** The seven digits, or null when the value does not have the shape. */

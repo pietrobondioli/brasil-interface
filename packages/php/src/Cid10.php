@@ -75,12 +75,8 @@ final class Cid10
     /** The record of a code of the list, or null when it is not there. */
     private static function find(string $code): ?Cid10Info
     {
-        foreach (Cid10Data::CID10 as [$rowCode, $description, $classif, $restrSexo, $causaObito]) {
-            if ($rowCode === $code) {
-                return new Cid10Info($rowCode, $description, $classif, $restrSexo, $causaObito);
-            }
-        }
+        $row = Cid10Data::CID10[$code] ?? null;
 
-        return null;
+        return $row === null ? null : new Cid10Info($row[0], $row[1], $row[2], $row[3], $row[4]);
     }
 }

@@ -90,12 +90,8 @@ final class Cbo
     /** The record of a code of the list, or null when it is not there. */
     private static function find(string $code): ?CboInfo
     {
-        foreach (CboData::CBO as [$rowCode, $title]) {
-            if ($rowCode === $code) {
-                return new CboInfo($rowCode, $title);
-            }
-        }
+        $row = CboData::CBO[$code] ?? null;
 
-        return null;
+        return $row === null ? null : new CboInfo($row[0], $row[1]);
     }
 }
