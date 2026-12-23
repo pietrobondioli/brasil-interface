@@ -25,6 +25,10 @@ defmodule BrasilInterface.IeTest do
     end
   end
 
+  test "generate! without options draws a supported UF" do
+    assert Ie.valid?(Ie.generate!(), "SP")
+  end
+
   test "generate varies: 2000 draws give almost all different values" do
     values = for _draw <- 1..2000, do: Ie.generate!(uf: "SP")
     assert length(Enum.uniq(values)) > 1990

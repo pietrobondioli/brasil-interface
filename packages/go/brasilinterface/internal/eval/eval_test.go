@@ -413,6 +413,18 @@ func TestRgGenerateRefusesANonBoolFormatted(t *testing.T) {
 	}
 }
 
+// TestIeGenerateRefusesANonBoolFormatted covers the formatted-option error of ie.generate: its conformance case
+// names an unsupported UF first, so the check that refuses the option runs only here.
+func TestIeGenerateRefusesANonBoolFormatted(t *testing.T) {
+	t.Parallel()
+	req := map[string]any{"fn": "ie.generate", argsKey: []any{}, optionsKey: map[string]any{"uf": "SP", "formatted": "yes"}}
+	got := serve(t, req)
+	e, ok := got["error"].(map[string]any)
+	if !ok || e["kind"] != invalidArgument || e["field"] != "formatted" {
+		t.Fatalf("formatted \"yes\" gave %v, want invalid_argument naming formatted", got)
+	}
+}
+
 // TestPassportGenerateReturnsAValue covers the passport.generate entry: its only conformance case is a property the
 // runner does not call, so the entry runs only here.
 func TestPassportGenerateReturnsAValue(t *testing.T) {

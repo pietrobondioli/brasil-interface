@@ -43,6 +43,12 @@ class IeTest {
   }
 
   @Test
+  void noArgumentAndNullOptionsMeanTheDefaults() {
+    assertTrue(PLAIN.matcher(Ie.generate()).matches());
+    assertTrue(PLAIN.matcher(Ie.generate((Ie.GenerateOptions) null)).matches());
+  }
+
+  @Test
   void variesAcrossDraws() {
     Ie.GenerateOptions sp = Ie.GenerateOptions.builder().uf("SP").build();
     Set<String> values = new HashSet<>();

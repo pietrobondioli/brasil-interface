@@ -214,7 +214,7 @@ mod tests {
         let seen: HashSet<String> = (0..2000)
             .map(|_| generate_with(with_uf("SP")).unwrap())
             .collect();
-        assert!(seen.len() > 1990, "{}", seen.len());
+        assert!(seen.len() > 1990);
     }
 
     #[test]
