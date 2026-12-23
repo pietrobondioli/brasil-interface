@@ -87,6 +87,15 @@ final class Data {
           TO|03-18|||unsupported|
           """);
 
+  // legalNature.R10
+  static final Map<String, String> LEGAL_NATURE_CATEGORIES =
+      Map.ofEntries(
+          Map.entry("1", "Administração Pública"),
+          Map.entry("2", "Entidades Empresariais"),
+          Map.entry("3", "Entidades sem Fins Lucrativos"),
+          Map.entry("4", "Pessoas Físicas"),
+          Map.entry("5", "Organizações Internacionais e Outras Instituições Extraterritoriais"));
+
   // phone.R3
   static final Map<String, String> PHONE_AREA_CODES =
       Map.ofEntries(

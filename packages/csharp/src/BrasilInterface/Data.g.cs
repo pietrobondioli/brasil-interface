@@ -87,6 +87,17 @@ internal static class Data
         new("TO", "03-18", null, null, "unsupported", null),
     ];
 
+    // legalNature.R10
+    internal static readonly IReadOnlyDictionary<string, string> LegalNatureCategories =
+        new Dictionary<string, string>
+        {
+            ["1"] = "Administração Pública",
+            ["2"] = "Entidades Empresariais",
+            ["3"] = "Entidades sem Fins Lucrativos",
+            ["4"] = "Pessoas Físicas",
+            ["5"] = "Organizações Internacionais e Outras Instituições Extraterritoriais",
+        };
+
     // phone.R3
     internal static readonly IReadOnlyDictionary<string, string> PhoneAreaCodes =
         new Dictionary<string, string>

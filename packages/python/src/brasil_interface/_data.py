@@ -106,6 +106,15 @@ DATE_HOLIDAYS: Final[tuple[DateHolidaysRow, ...]] = (
     DateHolidaysRow("TO", "03-18", None, None, "unsupported", None),
 )
 
+# legalNature.R10
+LEGAL_NATURE_CATEGORIES = {
+    "1": "Administração Pública",
+    "2": "Entidades Empresariais",
+    "3": "Entidades sem Fins Lucrativos",
+    "4": "Pessoas Físicas",
+    "5": "Organizações Internacionais e Outras Instituições Extraterritoriais",
+}
+
 # phone.R3
 PHONE_AREA_CODES = {
     "11": "SP",

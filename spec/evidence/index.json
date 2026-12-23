@@ -2281,7 +2281,7 @@
    "id": "rfb-scs-2000-2018-anexo-i",
    "status": "present",
    "fetched": "2026-12-22",
-   "note": "Anexo I.pdf linked from the Receita act page (Word 2013 file, creation date 2018-12-20), downloaded with the Orca browser. Text by pdftotext -layout. Differs from nbs-anexo-i-2.0 in two codes (1.0402.11.10/.90 here, 1.0402.11.11/.19 in the MDIC copy) and in four titles.",
+   "note": "Anexo I.pdf linked from the Receita act page (Word 2013 file, creation date 2018-12-20), downloaded with the Orca browser. Text by pdftotext -layout. Differs from nbs-anexo-i-2.0 in four codes (1.0402.11.10/.90 here, 1.0402.11.11/.19 in the MDIC copy) and in three titles (1.0501.24.22, 1.0505.10.00, 1.1404.49.00).",
    "parts": [
     {
      "url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/97484",
