@@ -280,12 +280,18 @@ fn a_404_from_a_bcb_series_or_ptax_names_its_rule() -> TestResult {
     let error = bcb_sgs::get_series_with(433, "2024-01-01", "2024-01-01", at(address))
         .err()
         .ok_or("series")?;
-    assert_eq!((error.kind, error.rule), (ApiErrorKind::NotFound, "bcbSgs.R7"));
+    assert_eq!(
+        (error.kind, error.rule),
+        (ApiErrorKind::NotFound, "bcbSgs.R7")
+    );
     let (address, _) = fake("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\n\r\n")?;
     let error = bcb_ptax::get_rate_with("USD", "2024-03-15", at(address))
         .err()
         .ok_or("ptax")?;
-    assert_eq!((error.kind, error.rule), (ApiErrorKind::NotFound, "bcbPtax.R6"));
+    assert_eq!(
+        (error.kind, error.rule),
+        (ApiErrorKind::NotFound, "bcbPtax.R6")
+    );
     Ok(())
 }
 
