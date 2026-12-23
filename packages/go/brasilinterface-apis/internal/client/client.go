@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"net"
 	"net/http"
 	"net/url"
@@ -24,6 +25,8 @@ const (
 	defaultTimeout = 10 * time.Second
 	longestTimeout = 365 * 24 * time.Hour // the HTTP client adds the timeout to a clock; a longer one overflows
 	userAgent      = "brasil-interface/0.1.0"
+	maxBody        = 10 << 20  // bytes of a 2xx or 404 body, before decoding (DEC-340)
+	maxWait        = 1<<31 - 1 // seconds: the largest Retry-After wait (DEC-343)
 )
 
 // transport opens one connection for each request: a request on a kept one can be sent again by net/http itself,
@@ -88,7 +91,7 @@ func newClient(cfg apis.Config, function, defaultBaseURL string) (*Client, error
 	if timeout <= 0 {
 		return nil, Refuse(function, apis.KindInvalidArgument, "timeout", "C-NET-2", "timeout must be above 0")
 	}
-	base := valueOr(cfg.BaseURL, defaultBaseURL)
+	base := escapeBadPercents(valueOr(cfg.BaseURL, defaultBaseURL))
 	if !absoluteHTTP(base) {
 		return nil, Refuse(function, apis.KindInvalidArgument, "baseUrl", "C-NET-2",
 			"baseUrl must be an absolute http or https URL")
@@ -125,6 +128,24 @@ func absoluteHTTP(v string) bool {
 	u, err := url.Parse(v)
 	return err == nil && asciiFrom('!', v) && !strings.ContainsAny(v, "?#") &&
 		(u.Scheme == "http" || u.Scheme == "https") && u.Hostname() != "" && realPort(u.Port())
+}
+
+// escapeBadPercents writes each % that does not start an escape as %25, so the URL parser reads it as text
+// (DEC-348). The other characters of C-NET-2 are kept as they are.
+func escapeBadPercents(v string) string {
+	var b strings.Builder
+	for i := 0; i < len(v); i++ {
+		if v[i] != '%' || (i+2 < len(v) && isHex(v[i+1]) && isHex(v[i+2])) {
+			_ = b.WriteByte(v[i])
+			continue
+		}
+		_, _ = b.WriteString("%25")
+	}
+	return b.String()
+}
+
+func isHex(c byte) bool {
+	return strings.IndexByte("0123456789abcdefABCDEF", c) >= 0
 }
 
 // realPort reports whether port is empty, for the default one, or 1 to 65535.
@@ -206,11 +227,7 @@ func (c *Client) reply(resp *http.Response) (Reply, bool, error) {
 		e.RetryAfter = retryAfter(resp.Header.Get("Retry-After"))
 		return Reply{}, false, e
 	case status == http.StatusNotFound || (status >= 200 && status < 300):
-		body, err := io.ReadAll(resp.Body)
-		if err != nil {
-			return Reply{}, true, c.noReply(err)
-		}
-		return Reply{NotFound: status == http.StatusNotFound, Body: body}, false, nil
+		return c.readReply(resp)
 	case status == http.StatusBadRequest && c.refusal != nil:
 		return Reply{}, false, &apis.Error{
 			Kind: apis.KindInvalidInput, Function: c.function, Message: "refused by the service",
@@ -219,6 +236,20 @@ func (c *Client) reply(resp *http.Response) (Reply, bool, error) {
 	default:
 		return Reply{}, retryable(status), c.Error(apis.KindUpstream, "C-ERR-2", fmt.Sprintf("HTTP %d", status))
 	}
+}
+
+// readReply reads the body of a 2xx or 404 reply. It is at most 10 MiB and must be UTF-8 (DEC-340, DEC-341).
+func (c *Client) readReply(resp *http.Response) (Reply, bool, error) {
+	body, err := io.ReadAll(io.LimitReader(resp.Body, maxBody+1))
+	switch {
+	case err != nil:
+		return Reply{}, true, c.noReply(err)
+	case len(body) > maxBody:
+		return Reply{}, false, c.Error(apis.KindUpstream, "C-ERR-2", "the body is over 10 MiB")
+	case !utf8.Valid(body):
+		return Reply{}, false, c.Error(apis.KindUpstream, "C-ERR-2", "the body is not UTF-8")
+	}
+	return Reply{NotFound: resp.StatusCode == http.StatusNotFound, Body: body}, false, nil
 }
 
 // retryable is whether a status can pass on a second try: only 502, 503 and 504 (C-NET-3).
@@ -310,7 +341,11 @@ func retryAfter(header string) *time.Duration {
 	if !ok {
 		return nil
 	}
-	d := max(time.Until(when), 0)
+	secs := math.Round(time.Until(when).Seconds()) // whole seconds, as the other clients give them
+	if secs > maxWait {
+		return nil
+	}
+	d := time.Duration(max(secs, 0)) * time.Second
 	return &d
 }
 

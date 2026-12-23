@@ -267,3 +267,17 @@ func TestNilContextIsRefused(t *testing.T) {
 		}
 	}
 }
+
+// A code that is not UTF-8 is invalid_input, and no request is sent (DEC-342).
+func TestCodeThatIsNotUTF8IsInvalidInputBeforeAnyRequest(t *testing.T) {
+	t.Parallel()
+	s := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, _ *http.Request) {
+		t.Error("a request was sent for an invalid code")
+	}))
+	t.Cleanup(s.Close)
+	_, err := ibge.GetMunicipality(context.Background(), "\xff550308", apis.WithBaseUrl(s.URL))
+	var e *apis.Error
+	if !errors.As(err, &e) || e.Kind != apis.KindInvalidInput {
+		t.Errorf("GetMunicipality(invalid UTF-8) = %v; want invalid_input", err)
+	}
+}

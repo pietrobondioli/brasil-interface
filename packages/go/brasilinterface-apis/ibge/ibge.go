@@ -9,6 +9,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 
 	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/client"
@@ -17,6 +18,19 @@ import (
 const baseURL = "https://servicodados.ibge.gov.br"
 
 var sevenDigits = regexp.MustCompile(`^\d{7}$`)
+
+// codeOf is the code of a call, trimmed and of seven digits (ibge.R2). Bytes that are not UTF-8 are invalid_input
+// before any request (C-NORM-1).
+func codeOf(function, code string) (string, error) {
+	if !utf8.ValidString(code) {
+		return "", client.Refuse(function, apis.KindInvalidInput, "code", "C-NORM-1", "code is not valid text")
+	}
+	id := client.Trim(code)
+	if !sevenDigits.MatchString(id) {
+		return "", client.Refuse(function, apis.KindInvalidArgument, "code", "ibge.R2", "code is not 7 digits")
+	}
+	return id, nil
+}
 
 // Region is one of the five regions.
 type Region struct {
@@ -176,9 +190,9 @@ func GetMunicipality(ctx context.Context, code string, opts ...apis.Option) (*Mu
 	if err != nil {
 		return nil, err
 	}
-	id := client.Trim(code)
-	if !sevenDigits.MatchString(id) {
-		return nil, client.Refuse(function, apis.KindInvalidArgument, "code", "ibge.R2", "code is not 7 digits")
+	id, err := codeOf(function, code)
+	if err != nil {
+		return nil, err
 	}
 	body, err := c.Body(ctx, "/api/v1/localidades/municipios/"+id)
 	if err != nil {
@@ -200,9 +214,9 @@ func GetCnae(ctx context.Context, code string, opts ...apis.Option) (*CnaeSubcla
 	if err != nil {
 		return nil, err
 	}
-	id := client.Trim(code)
-	if !sevenDigits.MatchString(id) {
-		return nil, client.Refuse(function, apis.KindInvalidArgument, "code", "ibge.R2", "code is not 7 digits")
+	id, err := codeOf(function, code)
+	if err != nil {
+		return nil, err
 	}
 	body, err := c.Body(ctx, "/api/v2/cnae/subclasses/"+id)
 	if err != nil {

@@ -1,0 +1,107 @@
+package client_test
+
+import (
+	"io"
+	"net/http"
+	"strings"
+	"testing"
+	"time"
+
+	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/client"
+)
+
+// maxBody is the 10 MiB limit of DEC-340, before decoding.
+const maxBody = 10 << 20
+
+func TestBodyOverTenMiBIsUpstreamWithoutRetry(t *testing.T) { // DEC-340
+	t.Parallel()
+	big := "[" + strings.Repeat(" ", maxBody) + "]"
+	for _, code := range []int{http.StatusOK, http.StatusNotFound} {
+		s, hits := server(t, status(code, nil, big))
+		_, err := newClient(t, s.URL).Body(t.Context(), "/")
+		if kindOf(err) != apis.KindUpstream || hits.Load() != 1 {
+			t.Errorf("status %d: body over 10 MiB = %v after %d requests; want upstream after 1",
+				code, err, hits.Load())
+		}
+	}
+}
+
+func TestBodyThatIsNotUTF8IsUpstreamWithoutRetry(t *testing.T) { // DEC-341
+	t.Parallel()
+	s, hits := server(t, status(http.StatusOK, nil, "[\"\xff\"]"))
+	_, err := newClient(t, s.URL).Body(t.Context(), "/")
+	if kindOf(err) != apis.KindUpstream || hits.Load() != 1 {
+		t.Errorf("body that is not UTF-8 = %v after %d requests; want upstream after 1", err, hits.Load())
+	}
+}
+
+func TestRetryAfterDateIsWholeSecondsAndCapped(t *testing.T) { // DEC-343
+	t.Parallel()
+	ahead := time.Now().Add(5 * time.Minute).UTC().Format(http.TimeFormat)
+	got := client.RetryAfter(ahead)
+	if got == nil || got.Milliseconds()%1000 != 0 || got.Seconds() < 290 {
+		t.Errorf("retryAfter(%q) = %v; want whole seconds of about 300", ahead, got)
+	}
+	for _, header := range []string{"2147483648", "Sun, 06 Nov 9999 08:49:37 GMT"} {
+		if got := client.RetryAfter(header); got != nil {
+			t.Errorf("retryAfter(%q) = %v; want none above the cap", header, *got)
+		}
+	}
+}
+
+func TestLeapSecondIsNoWait(t *testing.T) { // DEC-344
+	t.Parallel()
+	for _, header := range []string{"Sun, 06 Nov 1994 08:49:60 GMT", "Sun Nov  6 08:49:60 1994"} {
+		if got := client.RetryAfter(header); got != nil {
+			t.Errorf("retryAfter(%q) = %v; want none", header, *got)
+		}
+	}
+}
+
+func TestBaseURLCharactersReachTheServiceAsGiven(t *testing.T) { // DEC-348
+	t.Parallel()
+	for _, path := range []string{"/a{b}|c^d`e\"f<g>h\\i", "/p%zz"} {
+		got := make(chan string, 1)
+		s, _ := server(t, func(w http.ResponseWriter, r *http.Request) {
+			got <- r.URL.Path
+			_, _ = io.WriteString(w, "[]")
+		})
+		c := newClient(t, s.URL+path)
+		if _, err := c.Get(t.Context(), "/x"); err != nil {
+			t.Errorf("baseUrl %q: %v", path, err)
+			continue
+		}
+		if p := <-got; p != path+"/x" {
+			t.Errorf("baseUrl %q reached the service as %q", path, p)
+		}
+	}
+}
+
+func TestUnderscoreHostAndIPv6LiteralAreAccepted(t *testing.T) { // DEC-350
+	t.Parallel()
+	for _, base := range []string{"http://my_host.example:8080", "http://[::1]:8080"} {
+		if _, err := newWithBase(base); err != nil {
+			t.Errorf("baseUrl %q refused: %v", base, err)
+		}
+	}
+}
+
+func TestOverCapCountsInvalidBytesOnce(t *testing.T) { // DEC-345
+	t.Parallel()
+	if !client.OverCap(strings.Repeat("\xff", 257)) || client.OverCap(strings.Repeat("\xff", 256)) {
+		t.Error("257 invalid bytes must be over the cap, 256 must not")
+	}
+	if !client.OverCap(strings.Repeat("é", 256) + "\xff") {
+		t.Error("256 characters and one invalid byte must be over the cap")
+	}
+}
+
+func TestNonASCIISchemeIsRefused(t *testing.T) { // DEC-349
+	t.Parallel()
+	for _, base := range []string{"https://\u017f.example", "https://\u212a.example"} {
+		if _, err := newWithBase(base); kindOf(err) != apis.KindInvalidArgument {
+			t.Errorf("baseUrl %q = %v; want invalid_argument", base, err)
+		}
+	}
+}
