@@ -17,6 +17,7 @@ __all__ = [
 ]
 
 _HYPHEN_AT: Final = 4  # the printed form NNNN-NN has its hyphen here (cbo.R2, DEC-122)
+_CODE_LENGTH: Final = 6
 _DIGITS: Final = "0123456789"
 
 
@@ -31,17 +32,21 @@ class CboInfo:
 def _digits(value: object) -> tuple[str | None, str]:
     """Return the six digits of `value`, or None and the rule it breaks (cbo.R6 order).
 
-    The cap and the type give R1 first (C-NORM-8). A symbol is R2: the hyphen counts only at index 4. Then a
-    letter, a digit outside ASCII or a wrong length is R1. The ASCII space is a separator anywhere (C-NORM-3).
+    The cap and the type give R1 first (C-NORM-8). A symbol is R2: the hyphen counts
+    only at index 4. Then a letter, a digit outside ASCII or a wrong length is R1.
+    The ASCII space is a separator anywhere (C-NORM-3).
     """
     text = bounded(value)
     if text is None:
         return None, "cbo.R1"
     chars = list(text.replace(" ", ""))
-    if any((c == "-" and i != _HYPHEN_AT) or (c != "-" and not c.isalnum()) for i, c in enumerate(chars)):
+    if any(
+        (c == "-" and i != _HYPHEN_AT) or (c != "-" and not c.isalnum())
+        for i, c in enumerate(chars)
+    ):
         return None, "cbo.R2"
     bare = "".join(c for c in chars if c != "-")
-    if len(bare) != 6 or any(c not in _DIGITS for c in bare):
+    if len(bare) != _CODE_LENGTH or any(c not in _DIGITS for c in bare):
         return None, "cbo.R1"
     return bare, ""
 

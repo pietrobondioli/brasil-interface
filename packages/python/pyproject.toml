@@ -65,6 +65,8 @@ select = ["ALL"]
 "src/brasil_interface/caepf.py" = ["A001"]
 # cbo.format: `format` is the spec name (naming.json), so the module hides the builtin. Approval from bob (coordinating agent) pending.
 "src/brasil_interface/cbo.py" = ["A001"]
+# The MTE prints a acute accent (U+00B4) in the title of 773410 ("d´água"). The table keeps the source text unchanged (DEC-121), so the generated file is exempt from RUF001 for that one character. Approval from bob (coordinating agent) pending.
+"src/brasil_interface/_data_cbo_cbo.py" = ["RUF001"]
 "src/brasil_interface/cei.py" = ["A001"]
 "src/brasil_interface/cep.py" = ["A001"]
 "src/brasil_interface/cest.py" = ["A001"]

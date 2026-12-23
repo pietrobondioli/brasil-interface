@@ -148,7 +148,7 @@ mod tests {
     fn get_returns_the_record_or_none() {
         let info = get("6125-10").unwrap();
         assert_eq!(info.code, "612510");
-        assert!(!info.title.is_empty());
+        assert_ne!(info.title, "");
         assert_eq!(get("999999"), None);
         assert_eq!(get("61251"), None);
     }

@@ -42,7 +42,7 @@ module BrasilInterface
 
     def canonical!(fn, value)
       key, rule = check(value)
-      key || raise(Error.new(:invalid_input, fn, rule, "#{fn}: value has the wrong shape"))
+      key || raise(Error.new(:invalid_input, fn, rule.to_s, "#{fn}: value has the wrong shape"))
     end
 
     # The six digits of `value`, or nil and the rule it breaks. The cap and the type give cbo.R1 first (C-NORM-8).

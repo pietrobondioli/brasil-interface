@@ -26,26 +26,34 @@ const (
 // digits returns the six digits of v, or "" and the rule it breaks. The cap and the type give cbo.R1 first
 // (C-NORM-8). A symbol is cbo.R2: the hyphen counts only at index 4. The ASCII space is a separator anywhere
 // (C-NORM-3). A letter, a digit outside ASCII or a wrong length is cbo.R1.
-func digits(v string) (string, string) {
+func digits(v string) (d, rule string) {
 	s, ok := norm.Bounded(v)
 	if !ok {
 		return "", ruleR1
 	}
-	var bare strings.Builder
-	for i, r := range []rune(strings.ReplaceAll(s, " ", "")) {
-		switch {
-		case r == '-' && i == hyphenAt:
-		case r == '-' || !unicode.IsLetter(r) && !unicode.IsNumber(r):
-			return "", ruleR2
-		default:
-			bare.WriteRune(r)
-		}
+	d, ok = stripSymbols(s)
+	if !ok {
+		return "", ruleR2
 	}
-	d := bare.String()
 	if len(d) != 6 || !norm.Digits(d) {
 		return "", ruleR1
 	}
 	return d, ""
+}
+
+// stripSymbols drops the ASCII spaces and the hyphen at hyphenAt. It returns false when another symbol is left.
+func stripSymbols(s string) (string, bool) {
+	var out []rune
+	for i, r := range []rune(strings.ReplaceAll(s, " ", "")) {
+		switch {
+		case r == '-' && i == hyphenAt:
+		case r == '-' || !unicode.IsLetter(r) && !unicode.IsNumber(r):
+			return "", false
+		default:
+			out = append(out, r)
+		}
+	}
+	return string(out), true
 }
 
 // canonical is the six digits of v, or invalid_input naming the function and the rule v breaks.

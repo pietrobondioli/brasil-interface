@@ -311,8 +311,16 @@ def test_run_replays_the_network_cases_of_an_apis_package(
         ({"kind": "rate_limited", "retryAfter": 30}, {"kind": "rate_limited", "function": "f", "retryAfter": 5}, False),
         ({"kind": "rate_limited", "retryAfter": 30}, {"kind": "rate_limited", "function": "f"}, False),
         ({"kind": "rate_limited", "retryAfter": None}, {"kind": "rate_limited", "function": "f"}, True),
-        ({"kind": "invalid_input", "rule": "cbo.R2"}, {"kind": "invalid_input", "function": "f", "rule": "cbo.R2"}, True),
-        ({"kind": "invalid_input", "rule": "cbo.R2"}, {"kind": "invalid_input", "function": "f", "rule": "cbo.R1"}, False),
+        (
+            {"kind": "invalid_input", "rule": "cbo.R2"},
+            {"kind": "invalid_input", "function": "f", "rule": "cbo.R2"},
+            True,
+        ),
+        (
+            {"kind": "invalid_input", "rule": "cbo.R2"},
+            {"kind": "invalid_input", "function": "f", "rule": "cbo.R1"},
+            False,
+        ),
         ({"kind": "invalid_input", "rule": "cbo.R2"}, {"kind": "invalid_input", "function": "f"}, False),
         ({"kind": "invalid_input"}, {"kind": "invalid_input", "function": "f", "rule": "cbo.R1"}, True),
     ],
