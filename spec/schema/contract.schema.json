@@ -1,1095 +1,1103 @@
 {
- "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "contract.schema.json",
- "title": "brasil-interface domain contract (spec/domains/<domain>/contract.json)",
- "type": "object",
- "required": [
-  "domain",
-  "status",
-  "specVersion",
-  "title",
-  "summary",
-  "rules",
-  "functions",
-  "cases"
- ],
- "additionalProperties": false,
- "properties": {
-  "$schema": {
-   "type": "string"
-  },
-  "domain": {
-   "type": "string",
-   "pattern": "^[a-z][A-Za-z0-9]*$"
-  },
-  "status": {
-   "enum": [
-    "draft",
-    "approved"
-   ]
-  },
-  "specVersion": {
-   "type": "string"
-  },
-  "title": {
-   "type": "object",
-   "required": [
-    "pt-BR",
-    "en"
-   ],
-   "properties": {
-    "pt-BR": {
-     "type": "string"
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contract.schema.json",
+  "title": "brasil-interface domain contract (spec/domains/<domain>/contract.json)",
+  "type": "object",
+  "required": [
+    "domain",
+    "status",
+    "specVersion",
+    "title",
+    "summary",
+    "rules",
+    "functions",
+    "cases"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
     },
-    "en": {
-     "type": "string"
-    }
-   },
-   "additionalProperties": false
-  },
-  "summary": {
-   "type": "object",
-   "required": [
-    "pt-BR",
-    "en"
-   ],
-   "properties": {
-    "pt-BR": {
-     "type": "string"
-    },
-    "en": {
-     "type": "string"
-    }
-   },
-   "additionalProperties": false
-  },
-  "normalisation": {
-   "type": "object",
-   "properties": {
-    "separators": {
-     "type": "array",
-     "items": {
+    "domain": {
       "type": "string",
-      "minLength": 1,
-      "maxLength": 1
-     }
+      "pattern": "^[a-z][A-Za-z0-9]*$"
     },
-    "alphabet": {
-     "oneOf": [
-      {
-       "oneOf": [
-        {
-         "enum": [
-          "digits",
-          "alnum-upper"
-         ]
-        },
-        {
-         "type": "array",
-         "items": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 1
-         },
-         "minItems": 1,
-         "uniqueItems": true
-        }
-       ]
-      },
-      {
-       "type": "object",
-       "required": [
-        "argument",
-        "cases"
-       ],
-       "additionalProperties": false,
-       "properties": {
-        "argument": {
-         "type": "string"
-        },
-        "cases": {
-         "type": "object",
-         "additionalProperties": {
-          "oneOf": [
-           {
-            "enum": [
-             "digits",
-             "alnum-upper"
-            ]
-           },
-           {
-            "type": "array",
-            "items": {
-             "type": "string",
-             "minLength": 1,
-             "maxLength": 1
-            },
-            "minItems": 1,
-            "uniqueItems": true
-           }
-          ]
-         }
-        }
-       }
-      }
-     ]
-    },
-    "positionAlphabet": {
-     "type": "object",
-     "propertyNames": {
-      "pattern": "^[0-9]+(-[0-9]+)?$"
-     },
-     "additionalProperties": {
-      "oneOf": [
-       {
-        "enum": [
-         "digits",
-         "alnum-upper"
-        ]
-       },
-       {
-        "type": "array",
-        "items": {
-         "type": "string",
-         "minLength": 1,
-         "maxLength": 1
-        },
-        "minItems": 1,
-        "uniqueItems": true
-       }
+    "status": {
+      "enum": [
+        "draft",
+        "approved"
       ]
-     }
     },
-    "case": {
-     "enum": [
-      "none",
-      "upper",
-      "lower"
-     ]
+    "specVersion": {
+      "type": "string"
     },
-    "length": {
-     "oneOf": [
-      {
-       "type": "array",
-       "items": {
-        "type": "integer",
-        "minimum": 1
-       },
-       "minItems": 1
-      },
-      {
-       "type": "object",
-       "required": [
-        "argument",
-        "cases"
-       ],
-       "additionalProperties": false,
-       "properties": {
-        "argument": {
-         "type": "string"
-        },
-        "cases": {
-         "type": "object",
-         "additionalProperties": {
-          "type": "array",
-          "items": {
-           "type": "integer",
-           "minimum": 1
-          },
-          "minItems": 1
-         }
-        }
-       }
-      }
-     ]
-    },
-    "padding": {
-     "oneOf": [
-      {
-       "type": "null"
-      },
-      {
-       "type": "object",
-       "required": [
-        "from",
-        "to",
-        "rule"
-       ],
-       "additionalProperties": false,
-       "properties": {
-        "from": {
-         "type": "array",
-         "items": {
-          "type": "integer",
-          "minimum": 1
-         },
-         "minItems": 1
-        },
-        "to": {
-         "type": "integer",
-         "minimum": 1
-        },
-        "rule": {
-         "$ref": "#/$defs/ruleId"
-        }
-       }
-      }
-     ]
-    },
-    "mask": {
-     "oneOf": [
-      {
-       "type": [
-        "string",
-        "null"
-       ]
-      },
-      {
-       "type": "object",
-       "required": [
-        "default"
-       ],
-       "additionalProperties": {
-        "type": "string"
-       }
-      },
-      {
-       "type": "object",
-       "required": [
-        "argument",
-        "cases"
-       ],
-       "additionalProperties": false,
-       "properties": {
-        "argument": {
-         "type": "string"
-        },
-        "cases": {
-         "type": "object",
-         "additionalProperties": {
-          "oneOf": [
-           {
-            "type": "string"
-           },
-           {
-            "type": "object",
-            "propertyNames": {
-             "pattern": "^[0-9]+$"
-            },
-            "additionalProperties": {
-             "type": "string"
-            },
-            "description": "mask per canonical length"
-           }
-          ]
-         }
-        }
-       }
-      },
-      {
-       "type": "object",
-       "required": [
-        "position",
-        "digit",
-        "letter"
-       ],
-       "additionalProperties": false,
-       "description": "mask follows the class of the canonical char at position: digit or letter (DEC-114)",
-       "properties": {
-        "position": {
-         "type": "integer",
-         "minimum": 1
-        },
-        "digit": {
-         "type": "string"
-        },
-        "letter": {
-         "type": "string"
-        }
-       }
-      }
-     ]
-    },
-    "rejectAllSame": {
-     "type": "object",
-     "required": [
-      "rule"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "rule": {
-       "$ref": "#/$defs/ruleId"
-      }
-     }
-    },
-    "printed": {
-     "type": "object",
-     "required": [
-      "separator",
-      "after"
-     ],
-     "additionalProperties": false,
-     "description": "a separator that the printed mask uses only in its printed place: it counts only after `after` characters of the value (DEC-122, C-NORM-3)",
-     "properties": {
-      "separator": {
-       "type": "string",
-       "minLength": 1,
-       "maxLength": 1
-      },
-      "after": {
-       "type": "integer",
-       "minimum": 1
-      }
-     }
-    }
-   },
-   "additionalProperties": false
-  },
-  "types": {
-   "type": "object"
-  },
-  "rules": {
-   "type": "array",
-   "items": {
-    "type": "object",
-    "required": [
-     "id",
-     "text",
-     "provenance",
-     "sources"
-    ],
-    "properties": {
-     "id": {
-      "$ref": "#/$defs/ruleId"
-     },
-     "text": {
+    "title": {
       "type": "object",
       "required": [
-       "pt-BR",
-       "en"
+        "pt-BR",
+        "en"
       ],
       "properties": {
-       "pt-BR": {
-        "type": "string"
-       },
-       "en": {
-        "type": "string"
-       }
+        "pt-BR": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
       },
       "additionalProperties": false
-     },
-     "provenance": {
-      "enum": [
-       "official",
-       "consensus",
-       "convention",
-       "model",
-       "none"
-      ]
-     },
-     "sources": {
-      "type": "array",
-      "items": {
-       "type": "object",
-       "required": [
-        "id",
-        "locator",
-        "status"
-       ],
-       "properties": {
-        "id": {
-         "type": "string"
-        },
-        "locator": {
-         "type": "string"
-        },
-        "status": {
-         "enum": [
-          "read",
-          "cited",
-          "unconfirmed"
-         ]
-        }
-       },
-       "additionalProperties": false
-      }
-     },
-     "descriptor": {
-      "$ref": "#/$defs/descriptor"
-     },
-     "docOnly": {
-      "type": "boolean"
-     }
     },
-    "additionalProperties": false
-   }
-  },
-  "functions": {
-   "type": "object",
-   "additionalProperties": {
-    "$ref": "#/$defs/function"
-   }
-  },
-  "cases": {
-   "type": "array",
-   "items": {
-    "$ref": "cases.schema.json#/$defs/case"
-   }
-  },
-  "$comment": {
-   "type": "string"
-  },
-  "data": {
-   "type": "object",
-   "additionalProperties": {
-    "oneOf": [
-     {
+    "summary": {
       "type": "object",
       "required": [
-       "rule",
-       "values"
+        "pt-BR",
+        "en"
       ],
-      "additionalProperties": false,
       "properties": {
-       "rule": {
-        "$ref": "#/$defs/ruleId"
-       },
-       "values": {}
-      }
-     },
-     {
-      "type": "object",
-      "required": [
-       "rule",
-       "columns",
-       "rows"
-      ],
-      "additionalProperties": false,
-      "properties": {
-       "rule": {
-        "$ref": "#/$defs/ruleId"
-       },
-       "columns": {
-        "type": "array",
-        "items": {
-         "type": "string"
+        "pt-BR": {
+          "type": "string"
         },
-        "minItems": 1
-       },
-       "rows": {
-        "type": "array",
-        "items": {
-         "type": "array"
+        "en": {
+          "type": "string"
         }
-       }
-      }
-     },
-     {
+      },
+      "additionalProperties": false
+    },
+    "normalisation": {
       "type": "object",
-      "required": [
-       "rule",
-       "table"
-      ],
-      "additionalProperties": false,
       "properties": {
-       "rule": {
-        "$ref": "#/$defs/ruleId"
-       },
-       "table": {
-        "type": "string",
-        "pattern": "^data\\.[a-z][A-Za-z0-9]*$"
-       }
-      }
-     }
-    ]
-   }
-  },
-  "constraints": {
-   "type": "array",
-   "items": {
-    "type": "object",
-    "required": [
-     "positions",
-     "in",
-     "rule"
-    ],
-    "additionalProperties": false,
-    "properties": {
-     "positions": {
-      "type": "array",
-      "items": {
-       "type": "integer",
-       "minimum": 1
-      },
-      "minItems": 1
-     },
-     "in": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      },
-      "minItems": 1
-     },
-     "rule": {
-      "$ref": "#/$defs/ruleId"
-     },
-     "parseAndFormat": {
-      "type": "boolean",
-      "description": "True when format and parse also check this list (C-SIG-2). Default: only isValid checks it."
-     }
-    }
-   }
-  }
- },
- "$defs": {
-  "descriptor": {
-   "oneOf": [
-    {
-     "type": "object",
-     "required": [
-      "type",
-      "target",
-      "inputs",
-      "charValue",
-      "weights",
-      "modulus",
-      "value",
-      "map"
-     ],
-     "properties": {
-      "type": {
-       "const": "weighted-sum"
-      },
-      "target": {
-       "type": "integer",
-       "minimum": 1
-      },
-      "inputs": {
-       "type": "array",
-       "items": {
-        "type": "integer",
-        "minimum": 1
-       },
-       "minItems": 1
-      },
-      "charValue": {
-       "enum": [
-        "digit",
-        "ascii-minus-48"
-       ]
-      },
-      "weights": {
-       "type": "array",
-       "items": {
-        "type": "integer"
-       },
-       "minItems": 1
-      },
-      "productTransform": {
-       "enum": [
-        "none",
-        "digit-sum"
-       ]
-      },
-      "modulus": {
-       "type": "integer",
-       "minimum": 2
-      },
-      "value": {
-       "enum": [
-        "remainder",
-        "complement",
-        "times10-remainder"
-       ]
-      },
-      "map": {
-       "type": "object",
-       "propertyNames": {
-        "pattern": "^[0-9]+$"
-       },
-       "additionalProperties": {
-        "$ref": "#/$defs/mapEntry"
-       }
-      },
-      "mapWhen": {
-       "type": "array",
-       "items": {
-        "type": "object",
-        "required": [
-         "if",
-         "map"
-        ],
-        "additionalProperties": false,
-        "properties": {
-         "if": {
+        "separators": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1
+          }
+        },
+        "alphabet": {
+          "oneOf": [
+            {
+              "oneOf": [
+                {
+                  "enum": [
+                    "digits",
+                    "alnum-upper"
+                  ]
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "required": [
+                "argument",
+                "cases"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "argument": {
+                  "type": "string"
+                },
+                "cases": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "oneOf": [
+                      {
+                        "enum": [
+                          "digits",
+                          "alnum-upper"
+                        ]
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1
+                        },
+                        "minItems": 1,
+                        "uniqueItems": true
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "positionAlphabet": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[0-9]+(-[0-9]+)?$"
+          },
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "enum": [
+                  "digits",
+                  "alnum-upper"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            ]
+          }
+        },
+        "case": {
+          "enum": [
+            "none",
+            "upper",
+            "lower"
+          ]
+        },
+        "length": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 1
+            },
+            {
+              "type": "object",
+              "required": [
+                "argument",
+                "cases"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "argument": {
+                  "type": "string"
+                },
+                "cases": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "padding": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "from",
+                "to",
+                "rule"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "from": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "minItems": 1
+                },
+                "to": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "rule": {
+                  "$ref": "#/$defs/ruleId"
+                }
+              }
+            }
+          ]
+        },
+        "mask": {
+          "oneOf": [
+            {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            {
+              "type": "object",
+              "required": [
+                "default"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "argument",
+                "cases"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "argument": {
+                  "type": "string"
+                },
+                "cases": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "object",
+                        "propertyNames": {
+                          "pattern": "^[0-9]+$"
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "description": "mask per canonical length"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "position",
+                "digit",
+                "letter"
+              ],
+              "additionalProperties": false,
+              "description": "mask follows the class of the canonical char at position: digit or letter (DEC-114)",
+              "properties": {
+                "position": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "digit": {
+                  "type": "string"
+                },
+                "letter": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "rejectAllSame": {
           "type": "object",
           "required": [
-           "positions",
-           "in"
+            "rule"
           ],
           "additionalProperties": false,
           "properties": {
-           "positions": {
-            "type": "array",
-            "items": {
-             "type": "integer",
-             "minimum": 1
-            },
-            "minItems": 1
-           },
-           "in": {
-            "type": "array",
-            "items": {
-             "type": "string"
-            },
-            "minItems": 1
-           }
+            "rule": {
+              "$ref": "#/$defs/ruleId"
+            }
           }
-         },
-         "map": {
+        },
+        "printed": {
           "type": "object",
-          "propertyNames": {
-           "pattern": "^[0-9]+$"
-          },
-          "additionalProperties": {
-           "$ref": "#/$defs/mapEntry"
+          "required": [
+            "separator",
+            "after"
+          ],
+          "additionalProperties": false,
+          "description": "a separator that the printed mask uses only in its printed place: it counts only after `after` characters of the value (DEC-122, C-NORM-3)",
+          "properties": {
+            "separator": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1
+            },
+            "after": {
+              "type": "integer",
+              "minimum": 1
+            }
           }
-         }
         }
-       }
-      }
-     },
-     "additionalProperties": false
-    },
-    {
-     "type": "object",
-     "required": [
-      "type"
-     ],
-     "properties": {
-      "type": {
-       "enum": [
-        "luhn",
-        "iso7064-mod97-10",
-        "crc16-ccitt-false",
-        "iso3779"
-       ]
       },
-      "reorder": {
-       "type": "array",
-       "items": {
-        "type": "integer"
-       }
-      }
-     }
+      "additionalProperties": false
     },
-    {
-     "type": "object",
-     "required": [
-      "type",
-      "lean",
-      "steps"
-     ],
-     "properties": {
-      "type": {
-       "const": "custom"
-      },
-      "lean": {
-       "type": "string"
-      },
-      "steps": {
-       "type": "object"
-      }
-     }
-    },
-    {
-     "type": "object",
-     "required": [
-      "type",
-      "on",
-      "cases"
-     ],
-     "properties": {
-      "type": {
-       "const": "select"
-      },
-      "on": {
-       "type": "object"
-      },
-      "cases": {
-       "type": "object"
-      }
-     }
-    },
-    {
-     "type": "object",
-     "required": [
-      "type"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "type": {
-       "const": "reject"
-      }
-     },
-     "description": "Inside a select case: the value fails this rule."
-    }
-   ]
-  },
-  "function": {
-   "type": "object",
-   "required": [
-    "kind",
-    "summary",
-    "params",
-    "returns",
-    "rules",
-    "errors"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "kind": {
-     "enum": [
-      "predicate",
-      "format",
-      "parse",
-      "generate",
-      "inspect",
-      "lookup",
-      "list",
-      "convert",
-      "calendar",
-      "network",
-      "build"
-     ]
-    },
-    "summary": {
-     "type": "object",
-     "required": [
-      "pt-BR",
-      "en"
-     ],
-     "properties": {
-      "pt-BR": {
-       "type": "string"
-      },
-      "en": {
-       "type": "string"
-      }
-     },
-     "additionalProperties": false
-    },
-    "params": {
-     "type": "array",
-     "items": {
-      "type": "object",
-      "required": [
-       "name",
-       "type"
-      ],
-      "properties": {
-       "name": {
-        "type": "string"
-       },
-       "type": {
-        "type": "string",
-        "pattern": "^(string|bool|int|decimal|date|uf|enum<[a-z][A-Za-z0-9]*(,[a-z][A-Za-z0-9]*)*>|record<[A-Z][A-Za-z0-9]*>|list<.+>|optional<.+>)$"
-       }
-      }
-     }
-    },
-    "options": {
-     "type": "array",
-     "items": {
-      "type": "object",
-      "required": [
-       "name",
-       "type",
-       "default"
-      ],
-      "properties": {
-       "name": {
-        "type": "string"
-       },
-       "type": {
-        "type": "string",
-        "pattern": "^(string|bool|int|decimal|date|uf|enum<[a-z][A-Za-z0-9]*(,[a-z][A-Za-z0-9]*)*>|record<[A-Z][A-Za-z0-9]*>|list<.+>|optional<.+>)$"
-       },
-       "default": {},
-       "rule": {
-        "$ref": "#/$defs/ruleId"
-       },
-       "mask": {
-        "type": "string"
-       }
-      }
-     }
-    },
-    "returns": {
-     "type": "object",
-     "required": [
-      "type"
-     ],
-     "properties": {
-      "type": {
-       "type": "string",
-       "pattern": "^(string|bool|int|decimal|date|uf|enum<[a-z][A-Za-z0-9]*(,[a-z][A-Za-z0-9]*)*>|record<[A-Z][A-Za-z0-9]*>|list<.+>|optional<.+>)$"
-      }
-     }
+    "types": {
+      "type": "object"
     },
     "rules": {
-     "type": "array",
-     "items": {
-      "$ref": "#/$defs/ruleId"
-     }
-    },
-    "errors": {
-     "type": "array",
-     "items": {
-      "enum": [
-       "invalid_input",
-       "invalid_check_digit",
-       "invalid_argument",
-       "unsupported",
-       "out_of_range",
-       "network",
-       "timeout",
-       "not_found",
-       "rate_limited",
-       "auth",
-       "upstream"
-      ]
-     }
-    },
-    "proofs": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
-    },
-    "oracle": {
-     "type": "object",
-     "properties": {
-      "lean": {
-       "type": "string"
-      },
-      "fuzz": {
-       "type": "object",
-       "properties": {
-        "lengths": {
-         "type": "array",
-         "items": {
-          "type": "integer"
-         },
-         "minItems": 2,
-         "maxItems": 2
-        },
-        "classes": {
-         "type": "array",
-         "items": {
-          "type": "string"
-         }
-        }
-       }
-      }
-     }
-    },
-    "deprecated": {
-     "$ref": "catalog.schema.json#/$defs/deprecated"
-    },
-    "lookup": {
-     "type": "object",
-     "required": [
-      "table",
-      "key",
-      "field"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "table": {
-       "type": "string"
-      },
-      "key": {
-       "type": "array",
-       "items": {
-        "type": "integer",
-        "minimum": 1
-       },
-       "minItems": 1
-      },
-      "field": {
-       "type": "string"
-      },
-      "keyField": {
-       "type": "string",
-       "description": "Also return the key itself under this field name"
-      }
-     }
-    },
-    "tableLookup": {
-     "type": "object",
-     "required": [
-      "table",
-      "match",
-      "returns"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "table": {
-       "type": "string"
-      },
-      "match": {
-       "type": "array",
-       "minItems": 1,
-       "items": {
+      "type": "array",
+      "items": {
         "type": "object",
         "required": [
-         "param",
-         "column"
+          "id",
+          "text",
+          "provenance",
+          "sources"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/ruleId"
+          },
+          "text": {
+            "type": "object",
+            "required": [
+              "pt-BR",
+              "en"
+            ],
+            "properties": {
+              "pt-BR": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "provenance": {
+            "enum": [
+              "official",
+              "consensus",
+              "convention",
+              "model",
+              "none"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "locator",
+                "status"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "locator": {
+                  "type": "string"
+                },
+                "status": {
+                  "enum": [
+                    "read",
+                    "cited",
+                    "unconfirmed"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "descriptor": {
+            "$ref": "#/$defs/descriptor"
+          },
+          "docOnly": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "functions": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/function"
+      }
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "$ref": "cases.schema.json#/$defs/case"
+      }
+    },
+    "$comment": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "rule",
+              "values"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "rule": {
+                "$ref": "#/$defs/ruleId"
+              },
+              "values": {}
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "rule",
+              "columns",
+              "rows"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "rule": {
+                "$ref": "#/$defs/ruleId"
+              },
+              "columns": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "array"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "rule",
+              "table"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "rule": {
+                "$ref": "#/$defs/ruleId"
+              },
+              "table": {
+                "type": "string",
+                "pattern": "^data\\.[a-z][A-Za-z0-9]*$"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "description": "record field names, one per column of the table file, when they differ from its header"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "positions",
+          "in",
+          "rule"
         ],
         "additionalProperties": false,
         "properties": {
-         "param": {
-          "type": "string"
-         },
-         "column": {
-          "type": "string"
-         },
-         "fold": {
-          "description": "Normalisation both sides go through before comparing: a convention (C-NORM-9 for a UF, C-NORM-10 for accents and case) or a domain rule id that defines it; null = exact",
-          "oneOf": [
-           {
-            "type": "null"
-           },
-           {
-            "type": "string",
-            "pattern": "^(C-NORM-[0-9]+|[a-z][A-Za-z0-9]*\\.R[0-9]+)$"
-           }
+          "positions": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minItems": 1
+          },
+          "in": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "rule": {
+            "$ref": "#/$defs/ruleId"
+          },
+          "parseAndFormat": {
+            "type": "boolean",
+            "description": "True when format and parse also check this list (C-SIG-2). Default: only isValid checks it."
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "descriptor": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "target",
+            "inputs",
+            "charValue",
+            "weights",
+            "modulus",
+            "value",
+            "map"
+          ],
+          "properties": {
+            "type": {
+              "const": "weighted-sum"
+            },
+            "target": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "inputs": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 1
+            },
+            "charValue": {
+              "enum": [
+                "digit",
+                "ascii-minus-48"
+              ]
+            },
+            "weights": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 1
+            },
+            "productTransform": {
+              "enum": [
+                "none",
+                "digit-sum"
+              ]
+            },
+            "modulus": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "value": {
+              "enum": [
+                "remainder",
+                "complement",
+                "times10-remainder"
+              ]
+            },
+            "map": {
+              "type": "object",
+              "propertyNames": {
+                "pattern": "^[0-9]+$"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/mapEntry"
+              }
+            },
+            "mapWhen": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "if",
+                  "map"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "if": {
+                    "type": "object",
+                    "required": [
+                      "positions",
+                      "in"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "positions": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "minItems": 1
+                      },
+                      "in": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "minItems": 1
+                      }
+                    }
+                  },
+                  "map": {
+                    "type": "object",
+                    "propertyNames": {
+                      "pattern": "^[0-9]+$"
+                    },
+                    "additionalProperties": {
+                      "$ref": "#/$defs/mapEntry"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "luhn",
+                "iso7064-mod97-10",
+                "crc16-ccitt-false",
+                "iso3779"
+              ]
+            },
+            "reorder": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "lean",
+            "steps"
+          ],
+          "properties": {
+            "type": {
+              "const": "custom"
+            },
+            "lean": {
+              "type": "string"
+            },
+            "steps": {
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "on",
+            "cases"
+          ],
+          "properties": {
+            "type": {
+              "const": "select"
+            },
+            "on": {
+              "type": "object"
+            },
+            "cases": {
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "reject"
+            }
+          },
+          "description": "Inside a select case: the value fails this rule."
+        }
+      ]
+    },
+    "function": {
+      "type": "object",
+      "required": [
+        "kind",
+        "summary",
+        "params",
+        "returns",
+        "rules",
+        "errors"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "predicate",
+            "format",
+            "parse",
+            "generate",
+            "inspect",
+            "lookup",
+            "list",
+            "convert",
+            "calendar",
+            "network",
+            "build"
           ]
-         }
+        },
+        "summary": {
+          "type": "object",
+          "required": [
+            "pt-BR",
+            "en"
+          ],
+          "properties": {
+            "pt-BR": {
+              "type": "string"
+            },
+            "en": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "type"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "pattern": "^(string|bool|int|decimal|date|uf|enum<[a-z][A-Za-z0-9]*(,[a-z][A-Za-z0-9]*)*>|record<[A-Z][A-Za-z0-9]*>|list<.+>|optional<.+>)$"
+              }
+            }
+          }
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "type",
+              "default"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "pattern": "^(string|bool|int|decimal|date|uf|enum<[a-z][A-Za-z0-9]*(,[a-z][A-Za-z0-9]*)*>|record<[A-Z][A-Za-z0-9]*>|list<.+>|optional<.+>)$"
+              },
+              "default": {},
+              "rule": {
+                "$ref": "#/$defs/ruleId"
+              },
+              "mask": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "returns": {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^(string|bool|int|decimal|date|uf|enum<[a-z][A-Za-z0-9]*(,[a-z][A-Za-z0-9]*)*>|record<[A-Z][A-Za-z0-9]*>|list<.+>|optional<.+>)$"
+            }
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ruleId"
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "invalid_input",
+              "invalid_check_digit",
+              "invalid_argument",
+              "unsupported",
+              "out_of_range",
+              "network",
+              "timeout",
+              "not_found",
+              "rate_limited",
+              "auth",
+              "upstream"
+            ]
+          }
+        },
+        "proofs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "oracle": {
+          "type": "object",
+          "properties": {
+            "lean": {
+              "type": "string"
+            },
+            "fuzz": {
+              "type": "object",
+              "properties": {
+                "lengths": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "classes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": {
+          "$ref": "catalog.schema.json#/$defs/deprecated"
+        },
+        "lookup": {
+          "type": "object",
+          "required": [
+            "table",
+            "key",
+            "field"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "table": {
+              "type": "string"
+            },
+            "key": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 1
+            },
+            "field": {
+              "type": "string"
+            },
+            "keyField": {
+              "type": "string",
+              "description": "Also return the key itself under this field name"
+            }
+          }
+        },
+        "tableLookup": {
+          "type": "object",
+          "required": [
+            "table",
+            "match",
+            "returns"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "table": {
+              "type": "string"
+            },
+            "match": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "param",
+                  "column"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "param": {
+                    "type": "string"
+                  },
+                  "column": {
+                    "type": "string"
+                  },
+                  "fold": {
+                    "description": "Normalisation both sides go through before comparing: a convention (C-NORM-9 for a UF, C-NORM-10 for accents and case) or a domain rule id that defines it; null = exact",
+                    "oneOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^(C-NORM-[0-9]+|[a-z][A-Za-z0-9]*\\.R[0-9]+)$"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "returns": {
+              "type": "string"
+            }
+          }
+        },
+        "request": {
+          "type": "object",
+          "required": [
+            "method",
+            "url"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "method": {
+              "enum": [
+                "GET"
+              ]
+            },
+            "url": {
+              "type": "string"
+            },
+            "query": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "response": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "lengths": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1,
+          "description": "Canonical lengths a parse or inspect accepts; another length is invalid_input."
+        },
+        "validity": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]*$",
+          "description": "Op of the predicate in this contract whose rules decide validity before the function reads fields (inspect)."
+        },
+        "extract": {
+          "type": "object",
+          "description": "Field positions an inspect reads, per variant: field -> { positions (1-based), optional decimalPlaces, when, rule }. Free-form below the field level."
         }
-       }
       },
-      "returns": {
-       "type": "string"
-      }
-     }
-    },
-    "request": {
-     "type": "object",
-     "required": [
-      "method",
-      "url"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "method": {
-       "enum": [
-        "GET"
-       ]
-      },
-      "url": {
-       "type": "string"
-      },
-      "query": {
-       "type": "object",
-       "additionalProperties": {
-        "type": "string"
-       }
-      }
-     }
-    },
-    "response": {
-     "type": "object",
-     "additionalProperties": true
-    },
-    "lengths": {
-     "type": "array",
-     "items": {
-      "type": "integer",
-      "minimum": 1
-     },
-     "minItems": 1,
-     "description": "Canonical lengths a parse or inspect accepts; another length is invalid_input."
-    },
-    "validity": {
-     "type": "string",
-     "pattern": "^[a-z][A-Za-z0-9]*$",
-     "description": "Op of the predicate in this contract whose rules decide validity before the function reads fields (inspect)."
-    },
-    "extract": {
-     "type": "object",
-     "description": "Field positions an inspect reads, per variant: field -> { positions (1-based), optional decimalPlaces, when, rule }. Free-form below the field level."
-    }
-   },
-   "allOf": [
-    {
-     "if": {
-      "properties": {
-       "kind": {
-        "const": "predicate"
-       }
-      }
-     },
-     "then": {
-      "properties": {
-       "returns": {
-        "properties": {
-         "type": {
-          "const": "bool"
-         }
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "predicate"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "returns": {
+                "properties": {
+                  "type": {
+                    "const": "bool"
+                  }
+                }
+              }
+            }
+          }
         }
-       }
-      }
-     }
-    }
-   ]
-  },
-  "ruleId": {
-   "type": "string",
-   "pattern": "^[a-z][A-Za-z0-9]*\\.R[0-9]+$"
-  },
-  "mapEntry": {
-   "oneOf": [
-    {
-     "type": "string",
-     "minLength": 1,
-     "maxLength": 1
+      ]
     },
-    {
-     "type": "array",
-     "items": {
+    "ruleId": {
       "type": "string",
-      "minLength": 1,
-      "maxLength": 1
-     },
-     "minItems": 1
+      "pattern": "^[a-z][A-Za-z0-9]*\\.R[0-9]+$"
     },
-    {
-     "type": "object",
-     "required": [
-      "strict",
-      "permissive"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "strict": {
-       "type": "string",
-       "minLength": 1,
-       "maxLength": 1
-      },
-      "permissive": {
-       "type": "array",
-       "items": {
-        "type": "string",
-        "minLength": 1,
-        "maxLength": 1
-       },
-       "minItems": 1
-      }
-     }
+    "mapEntry": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1
+          },
+          "minItems": 1
+        },
+        {
+          "type": "object",
+          "required": [
+            "strict",
+            "permissive"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "strict": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1
+            },
+            "permissive": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1
+              },
+              "minItems": 1
+            }
+          }
+        }
+      ]
     }
-   ]
   }
- }
 }

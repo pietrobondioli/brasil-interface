@@ -3,6 +3,10 @@ import { Aside, Code, TabItem, Tabs } from '@astrojs/starlight/components';
 import { fnHref, getFunction, specText, type Locale } from '../lib/catalog';
 import { OFFLINE_RUNNER_LABELS } from '../lib/ui-strings';
 import TryItWidget from './TryItWidget';
+import { readFileSync } from 'node:fs';
+
+// The CBO notice (DEC-203): read at build time, shown on every cbo page with the table's credit.
+const cboNotice = readFileSync(new URL('../lib/cbo.NOTICE.md', import.meta.url), 'utf8');
 
 interface Props {
   locale: Locale;
@@ -31,6 +35,8 @@ const labels =
           'timeout is in seconds in the contract. TypeScript and Elixir accept milliseconds.',
         errors: 'Possible errors',
         noErrors: 'None. Returns false on invalid input.',
+        noErrorsLookup: 'None. Returns none on invalid input, with no error.',
+        creditLine: 'Credit: the CBO 2002 table is from the Brazilian Labour Ministry (MTE), used unchanged under CC BY-ND 3.0. Notice:',
         rules: 'How it works',
         ruleHead: ['Rule', 'Description'],
         examples: 'Examples',
@@ -65,6 +71,8 @@ const labels =
             'timeout se expresa en segundos en el contrato. TypeScript y Elixir aceptan milisegundos.',
           errors: 'Errores posibles',
           noErrors: 'Ninguno. Devuelve false ante una entrada inválida.',
+          noErrorsLookup: 'Ninguno. Devuelve none ante una entrada inválida, sin error.',
+          creditLine: 'Crédito: la tabla CBO 2002 es del Ministerio de Trabajo de Brasil (MTE), usada sin cambios bajo CC BY-ND 3.0. Aviso:',
           rules: 'Cómo funciona',
           ruleHead: ['Regla', 'Descripción'],
           examples: 'Ejemplos',
@@ -98,6 +106,8 @@ const labels =
             'timeout está em segundos no contrato. TypeScript e Elixir aceitam milissegundos.',
           errors: 'Erros possíveis',
           noErrors: 'Nenhum. Retorna false para entrada inválida.',
+          noErrorsLookup: 'Nenhum. Retorna none para entrada inválida, sem erro.',
+          creditLine: 'Crédito: a tabela CBO 2002 é do Ministério do Trabalho e Emprego (MTE), usada sem alterações sob CC BY-ND 3.0. Aviso:',
           rules: 'Como funciona',
           ruleHead: ['Regra', 'Descrição'],
           examples: 'Exemplos',
@@ -229,7 +239,7 @@ function splitCodeSpans(text: string): { text: string; code: boolean }[] {
 
   <h2 id="errors">{labels.errors}</h2>
   {fn.errors.length === 0 ? (
-    <p class="bi-muted">{labels.noErrors}</p>
+    <p class="bi-muted">{fn.kind === 'lookup' ? labels.noErrorsLookup : labels.noErrors}</p>
   ) : (
     <ul class="bi-errors not-content">
       {fn.errors.map((err) => (
@@ -358,6 +368,12 @@ function splitCodeSpans(text: string): { text: string; code: boolean }[] {
     </>
   )}
 
+  {fn.domain === 'cbo' && (
+    <section class="bi-credit not-content">
+      <p>{labels.creditLine}</p>
+      <pre>{cboNotice}</pre>
+    </section>
+  )}
   <section class="bi-legal not-content" id="verification">
     <h2>{labels.sourcesTitle}</h2>
     <p>{fn.provenance === 'official' ? labels.sourcesIntroOfficial : fn.provenance === 'convention' ? labels.sourcesIntroConvention : labels.sourcesIntroConsensus}</p>

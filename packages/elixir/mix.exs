@@ -14,6 +14,8 @@ defmodule BrasilInterface.MixProject do
         description:
           "Brazilian documents, municipalities, holidays, amounts in words, Pix codes and boletos, from one cited spec. Test data only for generate().",
         licenses: ["MIT"],
+        # Hex's defaults (priv, CHANGELOG*, readme*, license*) are left out on purpose: there is no priv/ or changelog,
+        # and the README and LICENSE are named here.
         files: ~w(lib .formatter.exs mix.exs README* LICENSE* cbo.NOTICE.md),
         links: %{
           "GitHub" =>

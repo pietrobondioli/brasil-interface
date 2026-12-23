@@ -328,10 +328,9 @@ def table_file(d: dict[str, Any]) -> Path:
 
 def table(c: dict[str, Any], name: str) -> list[dict[str, Any]]:
     """Return the rows of a data table, one dict per row."""
-    d = c["data"][name]
-    if "table" in d:
-        d = json.loads(table_file(d).read_text())
-    return [dict(zip(d["columns"], r, strict=True)) for r in d["rows"]]
+    entry = c["data"][name]
+    d = json.loads(table_file(entry).read_text()) if "table" in entry else entry
+    return [dict(zip(entry.get("fields", d["columns"]), r, strict=True)) for r in d["rows"]]
 
 
 def table_lookup(c: dict[str, Any], fn: dict[str, Any], args: list[Any]) -> object:
@@ -504,7 +503,7 @@ def data_tables(c: dict[str, Any]) -> tuple[list[str], dict[str, Any]]:
                 continue
             d = json.loads(file.read_text())
         if "columns" in d:
-            tables[t] = d["columns"]
+            tables[t] = spec.get("fields", d["columns"])
             errs += [
                 f"data {t}: row {i} has {len(r)} cells, not {len(d['columns'])}"
                 for i, r in enumerate(d["rows"])

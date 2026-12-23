@@ -9,8 +9,7 @@ prints also works, as each part is checked on its own.
 A path is test-only when one of its parts, split on dots and without a leading underscore, is eval,
 respond, readers, registry, registry_<area> or <Area>Registry. These are the generated function lists and
 the eval programs: the packaging excludes of every package must leave them out.
-Java, C#, Go and Rust need no check: their runner code sits in a test source set, a project that is not
-packed, an internal package with no public surface, or a crate with publish = false.
+Java, C#, Go and Rust are checked by their own pack targets, each as its registry receives the package.
 
 A package that holds the CBO table (spec/data/cbo.json, DEC-121) must also hold cbo.NOTICE.md (DEC-203). The
 archive is read for two values of one table row; with -, only the paths are known, so the file name of the
@@ -27,8 +26,8 @@ from pathlib import Path, PurePosixPath
 TEST_ONLY = re.compile(r"(eval|respond|readers|registry(_\w+)?|\w+registry)", re.IGNORECASE)
 NESTED = ("data.tar.gz", "contents.tar.gz")
 TREE = re.compile(r"^[\s│├└─]*|\s*\([^)]*\)\s*$")
-# One row of spec/data/cbo.json, as ASCII text every language keeps: its code and its title.
-CBO_ROW = (b"251205", b"Economista")
+# One row of spec/data/cbo.json: its code and its title.
+CBO_ROW = ("251205", "Economista")
 CBO_TABLE_NAME = re.compile(r"cbo.*data|data.*cbo", re.IGNORECASE)
 NOTICE = "cbo.NOTICE.md"
 
@@ -58,11 +57,15 @@ def members(name: str, data: bytes) -> list[tuple[str, bytes | None]]:
     return files
 
 
+def has_row(data: bytes) -> bool:
+    """Whether the bytes hold one row of the table, in UTF-8 or UTF-16 (C# keeps its strings as UTF-16)."""
+    return all(v.encode() in data or v.encode("utf-16-le") in data for v in CBO_ROW)
+
+
 def holds_cbo_table(files: list[tuple[str, bytes | None]]) -> bool:
     """Whether a package holds the CBO table: a file has its row's code and title, or (listing) is named for it."""
     return any(
-        all(v in data for v in CBO_ROW) if data is not None else CBO_TABLE_NAME.search(PurePosixPath(p).name)
-        for p, data in files
+        has_row(data) if data is not None else CBO_TABLE_NAME.search(PurePosixPath(p).name) for p, data in files
     )
 
 

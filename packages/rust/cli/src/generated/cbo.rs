@@ -94,28 +94,36 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "format" => {
-            let value = request.text(0)?;
-            let result = cbo::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = cbo::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "get" => {
-            let value = request.text(0)?;
-            let result = cbo::get(value);
-            Ok(result.as_ref().map(cbo_cbo_info).into())
-        }
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cbo::is_valid(value);
-            Ok(Value::from(result))
-        }
+        "format" => call_cbo_format(request),
+        "parse" => call_cbo_parse(request),
+        "get" => call_cbo_get(request),
+        "isValid" => call_cbo_is_valid(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cbo_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cbo::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cbo_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cbo::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cbo_get(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cbo::get(value);
+    Ok(result.as_ref().map(cbo_cbo_info).into())
+}
+
+fn call_cbo_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cbo::is_valid(value);
+    Ok(Value::from(result))
 }
 
 fn cbo_cbo_info(item: &cbo::CboInfo) -> Value {

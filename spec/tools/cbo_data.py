@@ -34,6 +34,7 @@ NOTICE_COPIES = [
         "packages/dart/cbo.NOTICE.md",
         "packages/elixir/cbo.NOTICE.md",
         "packages/rust/core/cbo.NOTICE.md",
+        "docs/src/lib/cbo.NOTICE.md",
     )
 ]
 CSV_HEADER = ["CODIGO", "TITULO"]
@@ -54,10 +55,10 @@ HEAD = {
         },
     ],
     "licence": "CC BY-ND 3.0 (MTE site footer); bundled with the rows unchanged under the owner decision "
-    "in DEC-121; the column names are the record fields (DEC-200). Credit and licence notice in NOTICE and "
+    "in DEC-121. Credit and licence notice in NOTICE and "
     "spec/data/cbo.NOTICE.md. Every package that bundles this file must ship spec/data/cbo.NOTICE.md with it.",
     "rule": "cbo.R3",
-    "columns": ["code", "title"],
+    "columns": ["CODIGO", "TITULO"],
 }
 
 

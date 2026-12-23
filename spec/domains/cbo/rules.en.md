@@ -60,7 +60,7 @@ A record is `{code, title}`: the six-digit code and the title as printed.
 | `cbo.R2` | `parse` accepts the six digits or the printed form `NNNN-NN`, and returns the six digits. A hyphen outside the printed place, a dot, or any other symbol, is invalid (DEC-122). Spaces are separators at any position (C-NORM-3) | parse | `mte-cbo-lista`, column `CBO 2002` | official | read |
 | `cbo.R3` | A code is valid when it is one of the 2,694 codes of the table (membership). `get` returns the record of that code; otherwise `none` | get, isValid | `mte-cbo-ocupacao`, column CODIGO | official | read |
 | `cbo.R4` | `format` returns `NNNN-NN` for six digits. It does not check the table (C-SIG-2) | format | `mte-cbo-lista`, column `CBO 2002` (example `6125-10`) | official | read |
-| `cbo.R5` | `get` and `isValid` read the value as `parse` does (R2). A value that `parse` refuses gives `none` from `get` and `false` from `isValid`, with no error (C-NULL-1, C-SIG-1) | get, isValid | C-NULL-1, C-SIG-1 | convention | n/a |
+| `cbo.R5` | `get` and `isValid` read the value as `parse` does (R1 and R2). A value that `parse` refuses gives `none` from `get` and `false` from `isValid`, with no error (C-NULL-1, C-SIG-1) | get, isValid | C-NULL-1, C-SIG-1 | convention | n/a |
 | `cbo.R6` | When more than one rule fails, the first in this order gives the rule: cap and type of the value (C-NORM-8, R1); a symbol, that is a character that is neither a letter nor a digit and not a separator (R2); a letter, a digit outside ASCII, or a wrong length (R1) | parse, format, get, isValid | C-NORM-8, C-SIG-12 | convention | n/a |
 
 ## Edge cases

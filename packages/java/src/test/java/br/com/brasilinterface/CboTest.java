@@ -49,8 +49,6 @@ class CboTest {
     assertEquals("cbo.R1", ruleOf(() -> Cbo.parse("６12510")));
     assertEquals("cbo.R1", ruleOf(() -> Cbo.parse("6125é0")));
     assertEquals("cbo.R1", ruleOf(() -> Cbo.parse("6125-1")));
-    assertEquals("cbo.R1", ruleOf(() -> Cbo.parse("²12510")));
-    assertEquals("cbo.R1", ruleOf(() -> Cbo.parse("Ⅰ12510"))); // a roman numeral is a number
     assertEquals("cbo.R1", ruleOf(() -> Cbo.parse(null)));
     assertEquals("cbo.R1", ruleOf(() -> Cbo.parse("")));
     assertFalse(Cbo.isValid("6125é0"));

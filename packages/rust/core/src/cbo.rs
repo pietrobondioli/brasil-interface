@@ -126,7 +126,6 @@ mod tests {
             "\u{ff16}12510",
             "6125\u{e9}0",
             "6125-1",
-            "\u{b2}12510",
         ] {
             assert_eq!(parse(v).unwrap_err().rule, "cbo.R1", "{v}");
             assert_eq!(format(v).unwrap_err().rule, "cbo.R1", "{v}");

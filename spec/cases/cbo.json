@@ -521,6 +521,100 @@
    ]
   },
   {
+   "id": "cbo.format.0027",
+   "fn": "cbo.format",
+   "args": [
+    "010105"
+   ],
+   "expect": {
+    "returns": "0101-05"
+   },
+   "rules": [
+    "cbo.R1",
+    "cbo.R4"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "cbo.format.0028",
+   "fn": "cbo.format",
+   "args": [
+    " 010105 "
+   ],
+   "expect": {
+    "returns": "0101-05"
+   },
+   "rules": [
+    "cbo.R1",
+    "cbo.R4"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "cbo.format.0029",
+   "fn": "cbo.format",
+   "args": [
+    "　010105"
+   ],
+   "expect": {
+    "returns": "0101-05"
+   },
+   "rules": [
+    "cbo.R1",
+    "cbo.R4"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "cbo.format.0030",
+   "fn": "cbo.format",
+   "args": [
+    "﻿010105"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cbo.R2"
+    }
+   },
+   "rules": [
+    "cbo.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "cbo.format.0031",
+   "fn": "cbo.format",
+   "args": [
+    "\u001c010105"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cbo.R2"
+    }
+   },
+   "rules": [
+    "cbo.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
    "id": "cbo.get.0001",
    "fn": "cbo.get",
    "args": [
@@ -1677,6 +1771,43 @@
    "tags": [
     "dynamic-only"
    ]
+  },
+  {
+   "id": "cbo.parse.0032",
+   "fn": "cbo.parse",
+   "args": [
+    " 010105"
+   ],
+   "expect": {
+    "returns": "010105"
+   },
+   "rules": [
+    "cbo.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "cbo.parse.0033",
+   "fn": "cbo.parse",
+   "args": [
+    "﻿010105"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cbo.R2"
+    }
+   },
+   "rules": [
+    "cbo.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
   }
  ]
 }

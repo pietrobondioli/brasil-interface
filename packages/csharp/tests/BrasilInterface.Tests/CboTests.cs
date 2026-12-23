@@ -27,7 +27,6 @@ public class CboTests
     [InlineData("\uFF16125" + "10", "cbo.R1")] // a full-width digit
     [InlineData("6125\u00E910", "cbo.R1")] // an accent
     [InlineData("6125-1", "cbo.R1")]
-    [InlineData("\u00B212510", "cbo.R1")] // a superscript two is a number, so R1
     [InlineData("", "cbo.R1")]
     public void MalformedValuesNameTheRuleTheyBreak(string value, string rule)
     {

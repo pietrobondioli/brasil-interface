@@ -17,3 +17,5 @@ contents:
       mode: 0755
   - src: packages/rust/cli/LICENSE
     dst: /usr/share/doc/brasili/LICENSE
+  - src: packages/rust/core/cbo.NOTICE.md
+    dst: /usr/share/doc/brasili/cbo.NOTICE.md

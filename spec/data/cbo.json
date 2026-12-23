@@ -11,11 +11,11 @@
       "locator": "dataVersion: the date printed as \"Data: 22/06/2023\" on the first page"
     }
   ],
-  "licence": "CC BY-ND 3.0 (MTE site footer); bundled with the rows unchanged under the owner decision in DEC-121; the column names are the record fields (DEC-200). Credit and licence notice in NOTICE and spec/data/cbo.NOTICE.md. Every package that bundles this file must ship spec/data/cbo.NOTICE.md with it.",
+  "licence": "CC BY-ND 3.0 (MTE site footer); bundled with the rows unchanged under the owner decision in DEC-121. Credit and licence notice in NOTICE and spec/data/cbo.NOTICE.md. Every package that bundles this file must ship spec/data/cbo.NOTICE.md with it.",
   "rule": "cbo.R3",
   "columns": [
-    "code",
-    "title"
+    "CODIGO",
+    "TITULO"
   ],
   "rows": [
     ["010105", "Oficial general da aeronáutica"],

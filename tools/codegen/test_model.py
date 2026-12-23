@@ -140,3 +140,12 @@ def test_cases_come_sorted_by_id(tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 def test_enum_values_split_only_for_enums() -> None:
     assert model.Option("format", "enum<a,b>", "a").enum_values == ["a", "b"]
     assert model.Option("strict", "bool", default=False).enum_values == []
+
+
+def test_fields_name_the_columns_of_a_table_file() -> None:
+    """A table keeps its file header and names its record fields (DEC-203)."""
+    raw = {"rule": "demo.R3", "columns": ["CODIGO", "TITULO"], "rows": [["010105", "Oficial"]], "fields": ["code", "title"]}
+    table = model.read_table(raw)  # type: ignore[arg-type]
+    assert table.columns == ["code", "title"]
+    assert table.rows == [["010105", "Oficial"]]
+

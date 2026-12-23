@@ -109,6 +109,7 @@ def formula(version: str, base: str, sums: dict[str, str]) -> str:
             "",
             "  def install",
             '    bin.install "brasili"',
+            '    doc.install "cbo.NOTICE.md"',
             "  end",
             "",
             "  test do",
@@ -199,13 +200,14 @@ def npm_packages(version: str, dist: Path, out: Path, root: Path) -> None:
     for target in TARGETS:
         folder = out / target.npm.split("/")[1]
         extract(dist / target.archive, target.exe, folder / "bin" / target.exe)
+        shutil.copy(root / "packages/rust/core/cbo.NOTICE.md", folder / "cbo.NOTICE.md")
         manifest = {
             "name": target.npm,
             "description": f"The brasili binary for {target.os}-{target.cpu}. Install @brasil-interface/brasili.",
             **common,
             "os": [target.os],
             "cpu": [target.cpu],
-            "files": ["bin"],
+            "files": ["bin", "cbo.NOTICE.md"],
         }
         write_package(folder, manifest, root)
     wrapper = out / "brasili"

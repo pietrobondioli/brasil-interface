@@ -65,4 +65,13 @@ defmodule BrasilInterface.CboTest do
       assert %Cbo.Info{code: ^code, title: ^title} = Cbo.get(code)
     end
   end
+
+  test "the cap counts code points, not graphemes (C-NORM-8)" do
+    # One grapheme of 257 code points is over the cap; 256 code points get past it to the symbol check.
+    assert {:error, %Error{kind: :invalid_input, function: "cbo.parse", rule: "cbo.R1"}} =
+             Cbo.parse("1" <> String.duplicate("\u0301", 256))
+
+    assert {:error, %Error{kind: :invalid_input, function: "cbo.parse", rule: "cbo.R2"}} =
+             Cbo.parse("1" <> String.duplicate("\u0301", 255))
+  end
 end

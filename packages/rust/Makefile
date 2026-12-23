@@ -37,6 +37,9 @@ conformance:
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run packages/rust/apis
 	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz packages/rust --n 10000
 
-ci: fmt lint test conformance
+pack: ## Package the core crate as cargo does; fail if the CBO table ships without its notice (scripts/pack_check.py)
+	tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; cargo package -p brasil_interface --no-verify --allow-dirty --target-dir "$$tmp" && python3 -I $(ROOT)/scripts/pack_check.py "$$tmp"/package/*.crate
 
-.PHONY: fmt lint test mutation conformance ci
+ci: fmt lint test conformance pack
+
+.PHONY: fmt lint test mutation conformance pack ci
