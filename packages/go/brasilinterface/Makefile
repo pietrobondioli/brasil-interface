@@ -29,6 +29,9 @@ test: ## Native unit tests with the race detector; fails below 100% statement co
 
 # DIFF_BASE=<ref> (a branch run): mutate only the changes since that ref (gremlins --diff), and write no score.
 # Exit 20 is a diff whose Go files are all in the other module.
+# A mutant can make a loop grow its result without end (windows in bcbsgs): the test run is capped, so the runner is not
+# (gremlins counts a capped run as errored, a survivor).
+TEST_MEMORY := 2G
 # SHARD=0/2 runs core and SHARD=1/2 the apis module, each in its own job (mutation.yml): gremlins's disk and memory grow
 # with every mutant. Empty runs both and sums them.
 RUN_CORE := $(if $(filter 1/2,$(SHARD)),,1)
@@ -45,7 +48,7 @@ mutation: ## gremlins mutation score, run once, over the coverage of every packa
 	@[ -n "$(DIFF_BASE)" ] || cat mutation.json
 
 core-mutation:
-	go tool -modfile=gremlins.mod gremlins unleash --silent --cross-package --coverpkg ./... -o coverage/gremlins.json $(if $(DIFF_BASE),--diff "$(DIFF_BASE)" || [ $$? = 20 ])
+	go tool -modfile=gremlins.mod gremlins unleash --silent --cross-package --coverpkg ./... --test-memory-limit $(TEST_MEMORY) -o coverage/gremlins.json $(if $(DIFF_BASE),--diff "$(DIFF_BASE)" || [ $$? = 20 ])
 	[ -n "$(DIFF_BASE)" ] || jq '{killed: (.mutants_killed + .mutants_timed_out + .mutants_run_timed_out), total: (.mutants_total - .mutants_not_viable)}' coverage/gremlins.json > coverage/core.json
 
 conformance: ## Shared runner (every case), then fresh-oracle fuzz
