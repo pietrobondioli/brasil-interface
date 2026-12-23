@@ -236,6 +236,7 @@ jobs:
       - name: Open or update the issue
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           title="Mutation score dropped"
           number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
