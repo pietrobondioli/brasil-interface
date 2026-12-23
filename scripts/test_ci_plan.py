@@ -1,12 +1,47 @@
 """Tests for ci_plan."""
 
+import os
+import shutil
 import subprocess
+from functools import partial
 from pathlib import Path
 
 import pytest
-from ci_plan import GLOBAL, ROOT, all_units, changed, no_unit, own_folders, plan, touched, unit_dir, with_target
+from ci_plan import (
+    GLOBAL,
+    ROOT,
+    all_units,
+    changed,
+    no_unit,
+    own_folders,
+    plan,
+    pushed_base,
+    touched,
+    unit_dir,
+    with_target,
+)
 
 UNITS = {"ts": "packages/ts", "rust": "packages/rust", "lean": "proofs", "go": "packages/go/brasilinterface"}
+
+
+def _git(root: Path, *args: str) -> None:
+    identity = ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"]
+    subprocess.run(["git", *identity, *args], cwd=root, check=True, capture_output=True)
+
+
+def _commit(root: Path, path: str) -> None:
+    (root / path).parent.mkdir(parents=True, exist_ok=True)
+    (root / path).write_text(path)
+    _git(root, "add", ".")
+    _git(root, "commit", "-m", f"change {path}")
+
+
+def _branch_repo(root: Path) -> None:
+    """Make main with one commit, then branch work with one commit of its own."""
+    _git(root, "init", "-b", "main")
+    _commit(root, "packages/ts/a.ts")
+    _git(root, "switch", "-c", "work")
+    _commit(root, "packages/rust/b.rs")
 
 
 def test_package_change_runs_only_that_unit() -> None:
@@ -76,9 +111,7 @@ def test_a_lean_change_runs_every_package_too() -> None:
 
 
 def test_a_file_moved_out_of_the_spec_still_runs_everything(tmp_path: Path) -> None:
-    def git(*args: str) -> None:
-        identity = ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"]
-        subprocess.run(["git", *identity, *args], cwd=tmp_path, check=True, capture_output=True)
+    git = partial(_git, tmp_path)
 
     git("init", "-b", "main")
     (tmp_path / "spec").mkdir()
@@ -92,6 +125,63 @@ def test_a_file_moved_out_of_the_spec_still_runs_everything(tmp_path: Path) -> N
     files = changed("main", tmp_path)
     assert files == ["docs/rules.md", "spec/rules.md"]
     assert len(plan(files, UNITS)["units"]) == len(UNITS)
+
+
+@pytest.mark.parametrize("target", ["pre-push", "full"])
+def test_every_changed_unit_is_linted_when_a_command_in_the_loop_reads_stdin(tmp_path: Path, target: str) -> None:
+    """Two units changed. The stand-in nix reads stdin, as a real command may: both units must still run."""
+    shutil.copy(ROOT / "Makefile", tmp_path / "Makefile")
+    (tmp_path / "scripts").mkdir()
+    shutil.copy(ROOT / "scripts/ci_plan.py", tmp_path / "scripts/ci_plan.py")
+    for unit in ["packages/ts", "packages/rust"]:
+        (tmp_path / unit).mkdir(parents=True)
+        (tmp_path / unit / "Makefile").write_text("fmt:\nlint:\nci:\n")
+    _git(tmp_path, "init", "-b", "main")
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "base")
+    _git(tmp_path, "switch", "-c", "work")
+    _commit(tmp_path, "packages/ts/a.ts")
+    _commit(tmp_path, "packages/rust/b.rs")
+
+    stub = tmp_path / "bin" / "nix"
+    stub.parent.mkdir()
+    stub.write_text(
+        "#!/bin/sh\n"
+        "# Stands in for nix: the repo shell is skipped; a unit shell logs its name and reads stdin.\n"
+        '[ "$2" = .#repo ] && exit 0\n'
+        'echo "$2" >> "$LOG"\n'
+        "cat > /dev/null\n"
+    )
+    stub.chmod(0o755)
+    log = tmp_path / "shells.log"
+    env = {**os.environ, "PATH": f"{stub.parent}{os.pathsep}{os.environ['PATH']}", "LOG": str(log)}
+    subprocess.run(["make", target, "BASE=main"], cwd=tmp_path, env=env, check=True)
+    assert set(log.read_text().split()) == {".#ts", ".#rust"}
+
+
+def test_pushed_base_is_main_when_the_branch_was_never_pushed(tmp_path: Path) -> None:
+    _branch_repo(tmp_path)
+    assert pushed_base(tmp_path) == "origin/main"
+
+
+def test_pushed_base_is_the_last_push_of_the_branch(tmp_path: Path) -> None:
+    _branch_repo(tmp_path)
+    _git(tmp_path, "update-ref", "refs/remotes/origin/work", "HEAD")  # what a push leaves behind
+    _commit(tmp_path, "packages/go/brasilinterface/c.go")
+    assert pushed_base(tmp_path) == "origin/work"
+    assert changed("origin/work", tmp_path) == ["packages/go/brasilinterface/c.go"]
+
+
+def test_pushed_base_after_merging_main_is_still_the_last_push(tmp_path: Path) -> None:
+    _branch_repo(tmp_path)
+    _git(tmp_path, "update-ref", "refs/remotes/origin/work", "HEAD")
+    _git(tmp_path, "switch", "main")
+    _commit(tmp_path, "proofs/Brasil/Cpf.lean")
+    _git(tmp_path, "switch", "work")
+    _git(tmp_path, "merge", "--no-edit", "main")
+    _commit(tmp_path, "packages/go/brasilinterface/c.go")
+    assert pushed_base(tmp_path) == "origin/work"
+    assert changed("origin/work", tmp_path) == ["packages/go/brasilinterface/c.go", "proofs/Brasil/Cpf.lean"]
 
 
 def test_go_dir() -> None:
