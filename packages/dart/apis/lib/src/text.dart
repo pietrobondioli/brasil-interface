@@ -36,15 +36,14 @@ String trim(String s) {
   return String.fromCharCodes(runes.sublist(start, end));
 }
 
-/// [s] itself when it has at most 256 code points, counted before [trim]
-/// (C-NORM-8). Otherwise [kind] (`invalid_argument` by default) naming [field]
-/// and [rule], the domain's R1. A string that is not well-formed is
-/// `invalid_input` (C-NORM-1).
+/// [s] itself when it has at most 256 code points, counted before [trim]. A
+/// longer value is [kind] (`invalid_argument` by default) under C-NORM-8, the
+/// kind of the parameter's other malformed values (DEC-345). A string that is
+/// not well-formed is `invalid_input` (C-NORM-1).
 String underCap(
   String fn,
   String field,
   String s, {
-  required String rule,
   ErrorKind kind = ErrorKind.invalidArgument,
 }) {
   if (s.runes.length > 256) {
@@ -52,7 +51,7 @@ String underCap(
       kind,
       fn,
       '$fn: $field is over 256 code points',
-      rule: rule,
+      rule: 'C-NORM-8',
       field: field,
     );
   }
@@ -84,16 +83,7 @@ String ufOf(String fn, String value) {
 
 /// The seven-digit code of [value] (ibge.R2), or `invalid_argument`.
 String codeOf(String fn, String value) {
-  if (!wellFormed(value)) {
-    throw BrasilInterfaceApiException(
-      ErrorKind.invalidInput,
-      fn,
-      '$fn: code is not valid text',
-      rule: 'C-NORM-1',
-      field: 'code',
-    );
-  }
-  final code = trim(value);
+  final code = trim(underCap(fn, 'code', value));
   if (!_sevenDigits.hasMatch(code)) {
     throw badArgument(fn, 'code', 'ibge.R2', 'code is not 7 digits');
   }

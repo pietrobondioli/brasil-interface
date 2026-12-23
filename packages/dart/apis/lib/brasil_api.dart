@@ -148,8 +148,7 @@ Future<CnpjInfo> cnpj(
     fn,
     'cnpj',
     'brasilApi.R3',
-    trim(underCap(fn, 'cnpj', cnpj, rule: 'brasilApi.R3'))
-        .replaceAll(_cnpjSeparators, ''),
+    trim(underCap(fn, 'cnpj', cnpj)).replaceAll(_cnpjSeparators, ''),
     _fourteen,
   );
   final body = await getJson(
@@ -198,7 +197,7 @@ Future<DddInfo?> ddd(
     fn,
     'ddd',
     'brasilApi.R6',
-    trim(underCap(fn, 'ddd', ddd, rule: 'brasilApi.R6')),
+    trim(underCap(fn, 'ddd', ddd)),
     _two,
   );
   return await recordOr404(
@@ -271,8 +270,7 @@ Future<IsbnBook> isbn(
     fn,
     'isbn',
     'brasilApi.R11',
-    trim(underCap(fn, 'isbn', isbn, rule: 'brasilApi.R11'))
-        .replaceAll(_isbnSeparators, ''),
+    trim(underCap(fn, 'isbn', isbn)).replaceAll(_isbnSeparators, ''),
     _isbn,
   ).toUpperCase();
   final body = await getJson(
@@ -303,7 +301,7 @@ Future<NcmCode?> ncm(
     fn,
     'code',
     'brasilApi.R13',
-    trim(underCap(fn, 'code', code, rule: 'brasilApi.R13')).replaceAll('.', ''),
+    trim(underCap(fn, 'code', code)).replaceAll('.', ''),
     _eight,
   );
   return await recordOr404(client, '/api/ncm/v1/$key', _ncmOf);
@@ -345,7 +343,7 @@ Future<DomainAvailability> registroBrAvailability(
     userAgent: userAgent,
   );
   // Only ASCII capitals become small letters, as the TypeScript package does.
-  final key = trim(underCap(fn, 'domain', domain, rule: 'brasilApi.R16'))
+  final key = trim(underCap(fn, 'domain', domain))
       .replaceAllMapped(_upper, (m) => m[0]!.toLowerCase());
   if (key.length > _domainLongest || !_domain.hasMatch(key)) {
     throw badArgument(

@@ -5,8 +5,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:brasil_interface_apis/bcb_focus.dart' as bcb_focus;
+import 'package:brasil_interface_apis/bcb_ptax.dart' as bcb_ptax;
 import 'package:brasil_interface_apis/bcb_sgs.dart' as bcb_sgs;
 import 'package:brasil_interface_apis/brasil_api.dart' as brasil_api;
+import 'package:brasil_interface_apis/cep.dart' as cep;
 import 'package:brasil_interface_apis/ibge.dart' as ibge;
 import 'package:brasil_interface_apis/src/errors.dart';
 import 'package:brasil_interface_apis/src/http.dart';
@@ -33,6 +36,36 @@ Future<({Uri url, int Function() requests})> _serve({
   return (
     url: Uri.parse('http://127.0.0.1:${server.port}'),
     requests: () => count,
+  );
+}
+
+/// Answers each connection on a local port with [reply], as raw bytes, after
+/// reading and dropping the request. The connection closes after the reply,
+/// unless [hold] keeps it open.
+Future<({Uri url, int Function() connections})> _raw(
+  String reply, {
+  bool hold = false,
+}) async {
+  final server = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+  final sockets = <Socket>[];
+  var count = 0;
+  server.listen((socket) {
+    count++;
+    sockets.add(socket);
+    socket
+      ..listen((_) {}, onError: (_) {})
+      ..write(reply);
+    if (!hold) unawaited(socket.flush().then((_) => socket.close()));
+  });
+  addTearDown(() {
+    for (final socket in sockets) {
+      socket.destroy();
+    }
+    return server.close();
+  });
+  return (
+    url: Uri.parse('http://127.0.0.1:${server.port}'),
+    connections: () => count,
   );
 }
 
@@ -84,6 +117,17 @@ void main() {
       'https://h#',
       'https://h/p?q',
       'https://h/#',
+      r'https://h\x',
+      'https://user:secret@h',
+      'https://h%41',
+      'https://h:',
+      'https://h:0',
+      'https://h:08080',
+      'https://h:65536',
+      'https://h/a/../b',
+      'https://h/./b',
+      'https://h/%2e%2E/b',
+      'https://h/a/..',
     ]) {
       test('refuses the baseUrl "$url"', () {
         expect(
@@ -287,6 +331,79 @@ void main() {
       expect(connections, 3);
     });
 
+    test(
+      'a 429 with two Retry-After headers gives no wait (DEC-343)',
+      () async {
+        final server = await _raw(
+          'HTTP/1.1 429 Too Many Requests\r\n'
+          'Retry-After: 5\r\nRetry-After: 7\r\nContent-Length: 0\r\n\r\n',
+        );
+        final e = await _failure(ibge.listStates(baseUrl: '${server.url}'));
+        expect(e.kind, ErrorKind.rateLimited);
+        expect(e.retryAfter, isNull);
+      },
+    );
+
+    test('a 429 whose body stalls is decided by its status at once', () async {
+      final server = await _raw(
+        'HTTP/1.1 429 Too Many Requests\r\nRetry-After: 3\r\n'
+        'Content-Length: 100\r\n\r\n[',
+        hold: true,
+      );
+      final clock = Stopwatch()..start();
+      final e = await _failure(
+        ibge.listStates(
+          baseUrl: '${server.url}',
+          timeout: const Duration(seconds: 3),
+        ),
+      );
+      expect(e.kind, ErrorKind.rateLimited);
+      expect(e.retryAfter, const Duration(seconds: 3));
+      expect(clock.elapsed, lessThan(const Duration(seconds: 2)));
+    });
+
+    test(
+      'a 500 whose body stalls is upstream at once, with no retry',
+      () async {
+        final server = await _raw(
+          'HTTP/1.1 500 Internal Server Error\r\n'
+          'Content-Length: 100\r\n\r\n[',
+          hold: true,
+        );
+        final clock = Stopwatch()..start();
+        final e = await _failure(
+          ibge.listStates(
+            baseUrl: '${server.url}',
+            timeout: const Duration(seconds: 3),
+          ),
+        );
+        expect(e.kind, ErrorKind.upstream);
+        expect(server.connections(), 1);
+        expect(clock.elapsed, lessThan(const Duration(seconds: 2)));
+      },
+    );
+
+    test('a chunked body without its last chunk is a network error', () async {
+      final server = await _raw(
+        'HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n2\r\n[]\r\n',
+      );
+      final e = await _failure(ibge.listStates(baseUrl: '${server.url}'));
+      expect(e.kind, ErrorKind.network);
+      expect(server.connections(), 3);
+    });
+
+    test(
+      'a byte order mark is kept, so the body is upstream (DEC-341)',
+      () async {
+        final server = await _serve(
+          bytes: [0xef, 0xbb, 0xbf, ...utf8.encode('[]')],
+        );
+        final e = await _failure(ibge.listStates(baseUrl: '${server.url}'));
+        expect(e.kind, ErrorKind.upstream);
+        expect(server.requests(), 1);
+      },
+    );
+
     test('a refused connection is a network error', () async {
       final free = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
       final port = free.port;
@@ -398,6 +515,66 @@ void main() {
       expect(retryAfterOf('Sun, 06 Nov 1994 08:49:60 GMT'), isNull);
     });
 
+    test('a weekday that is not one of the seven gives none (DEC-344)', () {
+      expect(retryAfterOf('Xyz, 06 Nov 1994 08:49:37 GMT'), isNull);
+      expect(retryAfterOf('Xyzday, 06-Nov-94 08:49:37 GMT'), isNull);
+      expect(retryAfterOf('Xyz Nov  6 08:49:37 1994'), isNull);
+    });
+
+    test('a user info, a `%` host or a bad port in the baseUrl is refused '
+        'without echoing the user info (DEC-348, DEC-350)', () {
+      expect(
+        () => clientOf(
+          'x.y',
+          'https://h',
+          baseUrl: 'https://user:secret@h',
+          timeout: const Duration(seconds: 1),
+        ),
+        throwsA(
+          isA<BrasilInterfaceApiException>().having(
+            (e) => e.message,
+            'message',
+            allOf(isNot(contains('user')), isNot(contains('secret'))),
+          ),
+        ),
+      );
+    });
+
+    test(
+      'a 257 code point value is invalid_argument for the IBGE code, bcbPtax '
+      'currency and bcbFocus indicator, and invalid_input for the cep city '
+      '(DEC-345)',
+      () async {
+        final ptax = await _failure(
+          bcb_ptax.getRate(
+            'U' * 257,
+            '2024-01-02',
+            baseUrl: 'http://127.0.0.1:9',
+          ),
+        );
+        final focus = await _failure(
+          bcb_focus.getExpectations('x' * 257, baseUrl: 'http://127.0.0.1:9'),
+        );
+        final code = await _failure(
+          ibge.getMunicipality('1' * 257, baseUrl: 'http://127.0.0.1:9'),
+        );
+        final city = await _failure(
+          cep.getInfoByAddress(
+            'SP',
+            'a' * 257,
+            'Rua',
+            baseUrl: 'http://127.0.0.1:9',
+          ),
+        );
+        for (final e in [ptax, focus, code]) {
+          expect(e.kind, ErrorKind.invalidArgument);
+          expect(e.rule, 'C-NORM-8');
+        }
+        expect(city.kind, ErrorKind.invalidInput);
+        expect(city.rule, 'C-NORM-8');
+      },
+    );
+
     test(
       'a lone surrogate in a code is invalid_input, no request (DEC-342)',
       () async {
@@ -424,7 +601,7 @@ void main() {
       'the characters of C-NET-2 reach the service as given (DEC-348)',
       () async {
         final server = await _serve();
-        final base = '${server.url}/a{b}|c^d`e"f<g>h\\i';
+        final base = '${server.url}/a{b}|c^d`e"f<g>h';
         await ibge.listRegions(baseUrl: base);
         expect(server.requests(), 1);
       },

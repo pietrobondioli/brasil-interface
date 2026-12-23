@@ -50,15 +50,7 @@ final RegExp _threeLetters = RegExp(r'^[A-Za-z]{3}$');
 /// The currency code of [value] (bcbPtax.R1): at most 256 code points and
 /// well-formed text, trimmed, then three ASCII letters in upper case.
 String _currencyOf(String fn, String value) {
-  final code = trim(
-    underCap(
-      fn,
-      'currency',
-      value,
-      rule: 'bcbPtax.R1',
-      kind: ErrorKind.invalidInput,
-    ),
-  );
+  final code = trim(underCap(fn, 'currency', value));
   if (!_threeLetters.hasMatch(code)) {
     throw badArgument(
       fn,
