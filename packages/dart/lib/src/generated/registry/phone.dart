@@ -38,19 +38,19 @@ final Map<String, Entry> phoneEntries = {
     return phone.removeInternationalDialingCode(arg0);
   },
   'phone.isValidLandline': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'phone.isValidLandline', 'value');
     return phone.isValidLandline(arg0);
   },
   'phone.isValidMobile': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'phone.isValidMobile', 'value');
     return phone.isValidMobile(arg0);
   },
   'phone.isValidService': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'phone.isValidService', 'value');
     return phone.isValidService(arg0);
   },
   'phone.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'phone.parse', 'value');
     return phone.parse(arg0);
   },
 };

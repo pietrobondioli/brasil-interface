@@ -185,47 +185,63 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = phone::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = phone::format(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let formatted = request.flag("formatted")?;
-            let options = phone::GenerateOptions { formatted };
-            let result = phone::generate_with(options);
-            Ok(Value::from(result))
-        }
-        "removeInternationalDialingCode" => {
-            let value = request.text(0)?;
-            let result = phone::remove_international_dialing_code(value)?;
-            Ok(Value::from(result))
-        }
-        "isValidLandline" => {
-            let value = request.text(0)?;
-            let result = phone::is_valid_landline(value);
-            Ok(Value::from(result))
-        }
-        "isValidMobile" => {
-            let value = request.text(0)?;
-            let result = phone::is_valid_mobile(value);
-            Ok(Value::from(result))
-        }
-        "isValidService" => {
-            let value = request.text(0)?;
-            let result = phone::is_valid_service(value);
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = phone::parse(value)?;
-            Ok(Value::from(result))
-        }
+        "isValid" => call_phone_is_valid(request),
+        "format" => call_phone_format(request),
+        "generate" => call_phone_generate(request),
+        "removeInternationalDialingCode" => call_phone_remove_international_dialing_code(request),
+        "isValidLandline" => call_phone_is_valid_landline(request),
+        "isValidMobile" => call_phone_is_valid_mobile(request),
+        "isValidService" => call_phone_is_valid_service(request),
+        "parse" => call_phone_parse(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_phone_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = phone::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_phone_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = phone::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_phone_generate(request: &Request) -> Result<Value, Failure> {
+    let formatted = request.flag("formatted")?;
+    let options = phone::GenerateOptions { formatted };
+    let result = phone::generate_with(options);
+    Ok(Value::from(result))
+}
+
+fn call_phone_remove_international_dialing_code(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = phone::remove_international_dialing_code(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_phone_is_valid_landline(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = phone::is_valid_landline(value);
+    Ok(Value::from(result))
+}
+
+fn call_phone_is_valid_mobile(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = phone::is_valid_mobile(value);
+    Ok(Value::from(result))
+}
+
+fn call_phone_is_valid_service(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = phone::is_valid_service(value);
+    Ok(Value::from(result))
+}
+
+fn call_phone_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = phone::parse(value)?;
+    Ok(Value::from(result))
 }

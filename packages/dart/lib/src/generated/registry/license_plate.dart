@@ -58,7 +58,7 @@ final Map<String, Entry> licensePlateEntries = {
     return license_plate.convertToMercosul(arg0);
   },
   'licensePlate.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'licensePlate.parse', 'value');
     return license_plate.parse(arg0);
   },
 };
