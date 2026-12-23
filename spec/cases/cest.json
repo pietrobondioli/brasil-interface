@@ -133,6 +133,634 @@
    }
   },
   {
+   "id": "cest.get.0001",
+   "fn": "cest.get",
+   "args": [
+    "01.001.00"
+   ],
+   "expect": {
+    "returns": {
+     "cest": "0100100",
+     "segment": "Autopeças",
+     "items": [
+      {
+       "annex": "II",
+       "item": "1.0",
+       "ncm": [
+        "3815.12.10",
+        "3815.12.90"
+       ],
+       "description": "Catalisadores em colmeia cerâmica ou metálica para conversão catalítica de gases de escape de veículos e outros catalisadores"
+      }
+     ]
+    }
+   },
+   "rules": [
+    "cest.R1",
+    "cest.R2",
+    "cest.R3",
+    "cest.R4",
+    "cest.R6",
+    "cest.R9"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "conv-icms-142-2018",
+    "locator": "Anexo II, item 1.0"
+   }
+  },
+  {
+   "id": "cest.get.0002",
+   "fn": "cest.get",
+   "args": [
+    "03.003.00"
+   ],
+   "expect": {
+    "returns": {
+     "cest": "0300300",
+     "segment": "Cervejas, chopes, refrigerantes, águas e outras bebidas",
+     "items": [
+      {
+       "annex": "IV",
+       "item": "3.0",
+       "ncm": [
+        "2201.10.00",
+        "2201.90.00"
+       ],
+       "description": "Água mineral, gasosa ou não, ou potável, naturais, em embalagem de vidro descartável"
+      },
+      {
+       "annex": "XXVII",
+       "item": "3.0",
+       "ncm": [
+        "2201.10.00",
+        "2201.90.00"
+       ],
+       "description": "Água mineral, gasosa ou não, ou potável, naturais, em embalagem de vidro descartável"
+      }
+     ]
+    }
+   },
+   "rules": [
+    "cest.R1",
+    "cest.R2",
+    "cest.R3",
+    "cest.R4",
+    "cest.R6",
+    "cest.R9"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "conv-icms-142-2018",
+    "locator": "Anexos IV e XXVII, item 3.0"
+   }
+  },
+  {
+   "id": "cest.get.0003",
+   "fn": "cest.get",
+   "args": [
+    "03.010.00"
+   ],
+   "expect": {
+    "returns": {
+     "cest": "0301000",
+     "segment": "Cervejas, chopes, refrigerantes, águas e outras bebidas",
+     "items": [
+      {
+       "annex": "IV",
+       "item": "10.0",
+       "ncm": [
+        "2202.10.00",
+        "2202.99.00"
+       ],
+       "description": "Refrigerante em vidro descartável"
+      },
+      {
+       "annex": "XXVII",
+       "item": "9.0",
+       "ncm": [
+        "2202"
+       ],
+       "description": "Refrigerante em garrafa com capacidade igual ou superior a 600ml"
+      },
+      {
+       "annex": "XXVII",
+       "item": "10.0",
+       "ncm": [
+        "2202.10.00",
+        "2202.99.00"
+       ],
+       "description": "Refrigerante em vidro descartável"
+      }
+     ]
+    }
+   },
+   "rules": [
+    "cest.R1",
+    "cest.R2",
+    "cest.R3",
+    "cest.R4",
+    "cest.R6",
+    "cest.R9"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "conv-icms-142-2018",
+    "locator": "Anexos IV e XXVII, itens 10.0 e 9.0"
+   }
+  },
+  {
+   "id": "cest.get.0004",
+   "fn": "cest.get",
+   "args": [
+    "01.999.00"
+   ],
+   "expect": {
+    "returns": {
+     "cest": "0199900",
+     "segment": "Autopeças",
+     "items": [
+      {
+       "annex": "II",
+       "item": "999.0",
+       "ncm": [],
+       "description": "Outras peças, partes e acessórios para veículos automotores não relacionados nos demais itens deste anexo"
+      }
+     ]
+    }
+   },
+   "rules": [
+    "cest.R1",
+    "cest.R2",
+    "cest.R3",
+    "cest.R4",
+    "cest.R6",
+    "cest.R9"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "conv-icms-142-2018",
+    "locator": "Anexo II, item 999.0"
+   }
+  },
+  {
+   "id": "cest.get.0005",
+   "fn": "cest.get",
+   "args": [
+    "28.055.00"
+   ],
+   "expect": {
+    "returns": {
+     "cest": "2805500",
+     "segment": "Venda de mercadorias pelo sistema porta a porta",
+     "items": [
+      {
+       "annex": "XXVI",
+       "item": "55.0",
+       "ncm": [
+        "Capítulo 33"
+       ],
+       "description": "Produtos destinados à higiene bucal"
+      }
+     ]
+    }
+   },
+   "rules": [
+    "cest.R1",
+    "cest.R2",
+    "cest.R3",
+    "cest.R4",
+    "cest.R6",
+    "cest.R9"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "conv-icms-142-2018",
+    "locator": "Anexo XXVI, item 55.0"
+   }
+  },
+  {
+   "id": "cest.get.0006",
+   "fn": "cest.get",
+   "args": [
+    "01.110.00"
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "cest.R1",
+    "cest.R2",
+    "cest.R3",
+    "cest.R4",
+    "cest.R6",
+    "cest.R9"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "conv-icms-142-2018",
+    "locator": "Anexo II, item 110.0, revogado pelo Convênio ICMS 165/19"
+   }
+  },
+  {
+   "id": "cest.get.0007",
+   "fn": "cest.get",
+   "args": [
+    "15.001.00"
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "cest.R4",
+    "cest.R6"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "conv-icms-142-2018",
+    "locator": "Anexo I, segmento 15 ausente"
+   }
+  },
+  {
+   "id": "cest.get.0008",
+   "fn": "cest.get",
+   "args": [
+    "99.999.99"
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "cest.R4",
+    "cest.R6"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "conv-icms-142-2018",
+    "locator": "Anexo I, segmento 99 ausente"
+   }
+  },
+  {
+   "id": "cest.get.0009",
+   "fn": "cest.get",
+   "args": [
+    " 01 001 00 "
+   ],
+   "expect": {
+    "returns": {
+     "cest": "0100100",
+     "segment": "Autopeças",
+     "items": [
+      {
+       "annex": "II",
+       "item": "1.0",
+       "ncm": [
+        "3815.12.10",
+        "3815.12.90"
+       ],
+       "description": "Catalisadores em colmeia cerâmica ou metálica para conversão catalítica de gases de escape de veículos e outros catalisadores"
+      }
+     ]
+    }
+   },
+   "rules": [
+    "cest.R1",
+    "cest.R2",
+    "cest.R3",
+    "cest.R4",
+    "cest.R6",
+    "cest.R9"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cest.get.0010",
+   "fn": "cest.get",
+   "args": [
+    "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "cest.R1",
+    "cest.R6"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "cest.get.0011",
+   "fn": "cest.get",
+   "args": [
+    "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "cest.R1",
+    "cest.R6"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "cest.get.0012",
+   "fn": "cest.get",
+   "args": [
+    null
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "cest.R1",
+    "cest.R6"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NULL-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "cest.isValid.0001",
+   "fn": "cest.isValid",
+   "args": [
+    "01.001.00"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cest.R1",
+    "cest.R2",
+    "cest.R3",
+    "cest.R4",
+    "cest.R5"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "conv-icms-142-2018",
+    "locator": "Anexo II, item 1.0"
+   }
+  },
+  {
+   "id": "cest.isValid.0002",
+   "fn": "cest.isValid",
+   "args": [
+    "03.003.00"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cest.R1",
+    "cest.R2",
+    "cest.R3",
+    "cest.R4",
+    "cest.R5"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "conv-icms-142-2018",
+    "locator": "Anexos IV e XXVII, item 3.0"
+   }
+  },
+  {
+   "id": "cest.isValid.0003",
+   "fn": "cest.isValid",
+   "args": [
+    "01.110.00"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cest.R5"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "conv-icms-142-2018",
+    "locator": "Anexo II, item 110.0, revogado pelo Convênio ICMS 165/19"
+   }
+  },
+  {
+   "id": "cest.isValid.0004",
+   "fn": "cest.isValid",
+   "args": [
+    "15.001.00"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cest.R4"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "conv-icms-142-2018",
+    "locator": "Anexo I, segmento 15 ausente"
+   }
+  },
+  {
+   "id": "cest.isValid.0005",
+   "fn": "cest.isValid",
+   "args": [
+    "99.999.99"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cest.R4"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "conv-icms-142-2018",
+    "locator": "Anexo I, segmento 99 ausente"
+   }
+  },
+  {
+   "id": "cest.isValid.0006",
+   "fn": "cest.isValid",
+   "args": [
+    " 01 001 00 "
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cest.R3",
+    "cest.R5"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cest.isValid.0007",
+   "fn": "cest.isValid",
+   "args": [
+    "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cest.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "cest.isValid.0008",
+   "fn": "cest.isValid",
+   "args": [
+    "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cest.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "cest.isValid.0009",
+   "fn": "cest.isValid",
+   "args": [
+    null
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cest.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NULL-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "cest.isValid.0010",
+   "fn": "cest.isValid",
+   "args": [
+    "01.999.00"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cest.R1",
+    "cest.R2",
+    "cest.R3",
+    "cest.R4",
+    "cest.R5"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "conv-icms-142-2018",
+    "locator": "Anexo II, item 999.0, NCM vazia"
+   }
+  },
+  {
+   "id": "cest.isValid.0011",
+   "fn": "cest.isValid",
+   "args": [
+    "28.055.00"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cest.R1",
+    "cest.R2",
+    "cest.R3",
+    "cest.R4",
+    "cest.R5"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "conv-icms-142-2018",
+    "locator": "Anexo XXVI, item 55.0"
+   }
+  },
+  {
+   "id": "cest.isValid.0012",
+   "fn": "cest.isValid",
+   "args": [
+    "0100100                                                                                                                                                                                                                                                         "
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cest.R1",
+    "cest.R3",
+    "cest.R5"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "cest.isValid.0013",
+   "fn": "cest.isValid",
+   "args": [
+    "0100100                                                                                                                                                                                                                                                          "
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cest.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "cest.isValid.0014",
+   "fn": "cest.isValid",
+   "args": [
+    "0100100😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cest.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
    "id": "cest.parse.0001",
    "fn": "cest.parse",
    "args": [

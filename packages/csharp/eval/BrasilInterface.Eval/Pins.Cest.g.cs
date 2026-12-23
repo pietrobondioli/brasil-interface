@@ -10,9 +10,13 @@ namespace BrasilInterface.Eval;
 // library fails to compile here.
 internal delegate string PinCestFormat(string? value);
 internal delegate string PinCestParse(string? value);
+internal delegate bool PinCestIsValid(string? value);
+internal delegate CestInfo? PinCestGet(string? value);
 
 internal static partial class Pins
 {
     internal static readonly PinCestFormat CestFormat = Cest.Format;
     internal static readonly PinCestParse CestParse = Cest.Parse;
+    internal static readonly PinCestIsValid CestIsValid = Cest.IsValid;
+    internal static readonly PinCestGet CestGet = Cest.Get;
 }

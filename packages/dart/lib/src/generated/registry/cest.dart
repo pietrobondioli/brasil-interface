@@ -5,7 +5,22 @@ import 'package:brasil_interface/src/generated/registry.dart';
 /// The option names each function declares (C-OPT-1).
 const Map<String, List<String>> cestDeclared = {
   'cest.format': [],
+  'cest.get': [],
+  'cest.isValid': [],
   'cest.parse': [],
+};
+
+Map<String, Object?> _jsonCestInfo(cest.CestInfo r) => {
+  'cest': r.cest,
+  'segment': r.segment,
+  'items': [for (final r in r.items) _jsonCestItem(r)],
+};
+
+Map<String, Object?> _jsonCestItem(cest.CestItem r) => {
+  'annex': r.annex,
+  'item': r.item,
+  'ncm': r.ncm,
+  'description': r.description,
 };
 
 /// The entries of cest, by function id.
@@ -17,5 +32,15 @@ final Map<String, Entry> cestEntries = {
   'cest.parse': (a, o) {
     final arg0 = readText(a, 0, 'cest.parse', 'value');
     return cest.parse(arg0);
+  },
+  'cest.isValid': (a, o) {
+    if (a.isNotEmpty && a[0] is! String) return false;
+    final arg0 = readText(a, 0, 'cest.isValid', 'value');
+    return cest.isValid(arg0);
+  },
+  'cest.get': (a, o) {
+    final arg0 = readText(a, 0, 'cest.get', 'value');
+    final result = cest.get(arg0);
+    return result == null ? null : _jsonCestInfo(result);
   },
 };

@@ -1,6 +1,27 @@
 module BrasilInterface
   module Cest
+    class CestItem < Data
+      attr_reader annex: String
+      attr_reader item: String
+      attr_reader ncm: Array[String]
+      attr_reader description: String
+
+      def self.new: (annex: String, item: String, ncm: Array[String], description: String) -> instance
+    end
+
+    class CestInfo < Data
+      attr_reader cest: String
+      attr_reader segment: String
+      attr_reader items: Array[CestItem]
+
+      def self.new: (cest: String, segment: String, items: Array[CestItem]) -> instance
+    end
+
+    ROWS_BY_CODE: Hash[String, Array[[String, String, String, Array[String], String]]]
+
+    def self?.valid?: (value) -> bool
     def self?.format: (value) -> String
     def self?.parse: (value) -> String
+    def self?.get: (value) -> CestInfo?
   end
 end

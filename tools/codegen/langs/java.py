@@ -431,7 +431,7 @@ def row_table(name: str, table: model.RowTable) -> list[str]:
         f"{IND}static final List<String> {name} =",
         f"{IND * 3}List.of(",
     ]
-    for chunk in chunks(["|".join(c or "" for c in r) for r in table.rows]):
+    for chunk in chunks(["|".join(model.cell_text(c) for c in r) for r in table.rows]):
         lines += [
             f'{IND * 5}"""',
             *(f"{IND * 5}{line}" for row in chunk for line in wrap(row)),

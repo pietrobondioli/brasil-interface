@@ -41,3 +41,16 @@ def test_bad_values_raise_invalid_input_naming_the_rule_broken(value: str, rule:
         assert caught.value.kind == ErrorKind.INVALID_INPUT
         assert caught.value.function == fn
         assert caught.value.rule == rule
+
+
+def test_is_valid_and_get_read_only_items_in_force() -> None:
+    """The item in force is valid (R5). get gives its record, or None when there is none."""
+    assert cest.is_valid("03.010.00") is True
+    assert cest.is_valid("01.110.00") is False
+    info = cest.get("01.001.00")
+    assert info is not None
+    assert (info.cest, info.segment) == ("0100100", "Autopeças")
+    assert [(i.annex, i.item, i.ncm) for i in info.items] == [
+        ("II", "1.0", ["3815.12.10", "3815.12.90"]),
+    ]
+    assert cest.get("01.110.00") is None
