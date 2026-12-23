@@ -20,14 +20,16 @@ test: ## Tests under coverage: 100% lines, regions and functions (conformance ca
 MUTANTS := cargo mutants --no-shuffle -j 4 --test-package brasil_interface_conformance
 # DIFF_BASE=<ref> (a branch run): mutate only the lines changed since that ref, and write no score.
 IN_DIFF := $(if $(DIFF_BASE),--in-diff target/mutants.diff)
+# SHARD=k/n (k counts from 0; the workflow runs one job per shard): mutate only shard k of n of every invocation below.
+SHARD_ARG := $(if $(SHARD),--shard $(SHARD))
 
-mutation: ## cargo-mutants over core, apis and cli (nightly); writes mutation.json {"killed", "total"} summed over all three for the ratchet
+mutation: ## cargo-mutants over core, apis and cli (nightly); writes mutation.json {"killed", "total"} summed over all three (of SHARD) for the ratchet
 	export BRASIL_REPO_ROOT=$(abspath $(ROOT)); \
 	ok() { "$$@" || case $$? in 2|3) ;; *) return 1 ;; esac; }; \
 	if [ -n "$(DIFF_BASE)" ]; then mkdir -p target && git diff --relative "$(DIFF_BASE)...HEAD" > target/mutants.diff; fi; \
-	ok $(MUTANTS) $(IN_DIFF) -o core -p brasil_interface -p brasil_interface_conformance --test-package brasil_interface -- -- --skip every_network_case_passes; \
-	ok $(MUTANTS) $(IN_DIFF) -o apis -p brasil_interface_apis --test-package brasil_interface_apis; \
-	ok cargo mutants --no-shuffle -j 4 $(IN_DIFF) -o cli -p brasili --test-package brasili; \
+	ok $(MUTANTS) $(IN_DIFF) $(SHARD_ARG) -o core -p brasil_interface -p brasil_interface_conformance --test-package brasil_interface -- -- --skip every_network_case_passes; \
+	ok $(MUTANTS) $(IN_DIFF) $(SHARD_ARG) -o apis -p brasil_interface_apis --test-package brasil_interface_apis; \
+	ok cargo mutants --no-shuffle -j 4 $(IN_DIFF) $(SHARD_ARG) -o cli -p brasili --test-package brasili; \
 	[ -n "$(DIFF_BASE)" ] || jq -s '{killed: (map(.caught + .timeout) | add), total: (map(.caught + .timeout + .missed) | add)}' {core,apis,cli}/mutants.out/outcomes.json > mutation.json
 	# 2 is a missed mutant and 3 a timeout: the ratchet judges the score
 
