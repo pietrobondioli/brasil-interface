@@ -61,7 +61,7 @@ public class TextTests
     [Fact]
     public void ALoneSurrogateIsNotText()
     {
-        foreach (string value in new[] { "\uD800a", "a\uDC00" })
+        foreach (string value in new[] { "\uD800a", "a\uDC00", "a\uD800" })
         {
             Assert.Equal(ErrorKind.InvalidInput, Assert.Throws<BrasilInterfaceException>(() => Text.Capitalize(value)).Kind);
             Assert.Equal(ErrorKind.InvalidInput, Assert.Throws<BrasilInterfaceException>(() => Text.RemoveAccents(value)).Kind);
