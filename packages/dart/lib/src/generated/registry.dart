@@ -18,8 +18,10 @@ import 'package:brasil_interface/cst.dart' as cst;
 import 'package:brasil_interface/currency.dart' as currency;
 import 'package:brasil_interface/date.dart' as date;
 import 'package:brasil_interface/email.dart' as email;
+import 'package:brasil_interface/gtin.dart' as gtin;
 import 'package:brasil_interface/iban.dart' as iban;
 import 'package:brasil_interface/ie.dart' as ie;
+import 'package:brasil_interface/isbn.dart' as isbn;
 import 'package:brasil_interface/legal_process.dart' as legal_process;
 import 'package:brasil_interface/license_plate.dart' as license_plate;
 import 'package:brasil_interface/municipality.dart' as municipality;
@@ -113,6 +115,8 @@ const Map<String, List<String>> declared = {
   'date.getHolidays': ['uf'],
   'date.isHoliday': ['uf'],
   'email.isValid': [],
+  'gtin.getInfo': [],
+  'gtin.isValid': [],
   'iban.format': [],
   'iban.getInfo': [],
   'iban.isValid': [],
@@ -120,6 +124,10 @@ const Map<String, List<String>> declared = {
   'ie.format': [],
   'ie.isValid': ['mode'],
   'ie.parse': [],
+  'isbn.format': [],
+  'isbn.getInfo': [],
+  'isbn.isValid': [],
+  'isbn.parse': [],
   'legalProcess.format': [],
   'legalProcess.generate': ['formatted'],
   'legalProcess.isValid': [],
@@ -222,12 +230,24 @@ Map<String, Object?> _jsonHoliday(date.Holiday r) => {
   'scope': r.scope,
 };
 
+Map<String, Object?> _jsonGtinInfo(gtin.GtinInfo r) => {
+  'type': r.type,
+  'value': r.value,
+  'checkDigit': r.checkDigit,
+};
+
 Map<String, Object?> _jsonIbanInfo(iban.IbanInfo r) => {
   'ispb': r.ispb,
   'branch': r.branch,
   'account': r.account,
   'accountType': r.accountType,
   'holder': r.holder,
+};
+
+Map<String, Object?> _jsonIsbnInfo(isbn.IsbnInfo r) => {
+  'canonical': r.canonical,
+  'prefix': r.prefix,
+  'checkDigit': r.checkDigit,
 };
 
 Map<String, Object?> _jsonLicensePlateFormat(
@@ -528,6 +548,15 @@ final Map<String, Entry> registry = {
     final arg0 = a[0]! as String;
     return email.isValid(arg0);
   },
+  'gtin.isValid': (a, o) {
+    final arg0 = a[0]! as String;
+    return gtin.isValid(arg0);
+  },
+  'gtin.getInfo': (a, o) {
+    final arg0 = a[0]! as String;
+    final result = gtin.getInfo(arg0);
+    return _jsonGtinInfo(result);
+  },
   'iban.isValid': (a, o) {
     final arg0 = a[0]! as String;
     return iban.isValid(arg0);
@@ -561,6 +590,23 @@ final Map<String, Entry> registry = {
     final arg0 = a[0]! as String;
     final arg1 = a[1]! as String;
     return ie.parse(arg0, arg1);
+  },
+  'isbn.isValid': (a, o) {
+    final arg0 = a[0]! as String;
+    return isbn.isValid(arg0);
+  },
+  'isbn.format': (a, o) {
+    final arg0 = a[0]! as String;
+    return isbn.format(arg0);
+  },
+  'isbn.parse': (a, o) {
+    final arg0 = a[0]! as String;
+    return isbn.parse(arg0);
+  },
+  'isbn.getInfo': (a, o) {
+    final arg0 = a[0]! as String;
+    final result = isbn.getInfo(arg0);
+    return _jsonIsbnInfo(result);
   },
   'legalProcess.isValid': (a, o) {
     final arg0 = a[0]! as String;

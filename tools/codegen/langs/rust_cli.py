@@ -32,8 +32,8 @@ STRUCT_WIDTH = 18
 
 # Intro of each grouped MCP tool. The function lines are added from the spec.
 MCP_INTRO = {
-    "validate": "Checks whether a Brazilian document number is valid, check digits included, or whether a date is "
-    "a holiday. A bad value gives false, not an error.",
+    "validate": "Checks whether a value is valid, such as a Brazilian document number, a GTIN or an ISBN, check digits "
+    "included, or whether a date is a holiday. A bad value gives false, not an error.",
     "format": "Formats a value the way it is displayed. Checks the shape only, not the check digits.",
     "parse": "Gives the canonical form of a value. Checks the shape only, not the check digits.",
     "generate": "Generates a random valid value. Test data only: never use the output as a real person's "
