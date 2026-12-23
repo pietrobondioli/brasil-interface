@@ -6,6 +6,7 @@ module BrasilInterface
   REGISTRY = {}
 end
 
+require_relative "registry/area_code"
 require_relative "registry/bank"
 require_relative "registry/boleto"
 require_relative "registry/caepf"

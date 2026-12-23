@@ -152,13 +152,15 @@ String canonicalOrRefuseChar(
   );
 }
 
-/// The rule of the first character of [value] that is not a separator and not
-/// in [alphabet], or null when every character is allowed or the value is over
-/// the length cap.
+/// The rule of the characters of [value] that are neither a separator nor in
+/// [alphabet], or null when every character is allowed or the value is over the
+/// length cap. An ASCII symbol gives R2 wherever it is, before a letter gives
+/// R3, as the steps of the shape run in the TS package.
 String? _badCharRule(String fn, String value, Shape shape, String alphabet) {
   final trimmed = bounded(value);
   if (trimmed == null) return null;
   final domain = fn.substring(0, fn.indexOf('.'));
+  var outside = false;
   for (final r in trimmed.runes) {
     if (shape.separators.runes.contains(r)) continue;
     final c = shape.upper && r >= 0x61 && r <= 0x7A ? r - 0x20 : r;
@@ -166,7 +168,8 @@ String? _badCharRule(String fn, String value, Shape shape, String alphabet) {
     final ascii = c < 0x80;
     final alnum =
         ascii && RegExp('[A-Za-z0-9]').hasMatch(String.fromCharCode(c));
-    return ascii && !alnum ? '$domain.R2' : '$domain.R3';
+    if (ascii && !alnum) return '$domain.R2';
+    outside = true;
   }
-  return null;
+  return outside ? '$domain.R3' : null;
 }

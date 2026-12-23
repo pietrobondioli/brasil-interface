@@ -27,3 +27,25 @@ class PinMunicipalityGetCodeByName(Protocol):
 
 
 pin_municipality_get_code_by_name: PinMunicipalityGetCodeByName = municipality.get_code_by_name
+
+
+class PinMunicipalityList(Protocol):
+    """Signature of municipality.list. pyright checks the library against it."""
+
+    def __call__(self) -> list[municipality.MunicipalityInfo]:
+        """Call the function."""
+        ...
+
+
+pin_municipality_list: PinMunicipalityList = municipality.list
+
+
+class PinMunicipalityListByAreaCode(Protocol):
+    """Signature of municipality.listByAreaCode. pyright checks the library against it."""
+
+    def __call__(self, ddd: str, /) -> list[municipality.MunicipalityInfo]:
+        """Call the function."""
+        ...
+
+
+pin_municipality_list_by_area_code: PinMunicipalityListByAreaCode = municipality.list_by_area_code

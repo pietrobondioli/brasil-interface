@@ -1,6 +1,6 @@
 # CEP (`cep`)
 
-> Catalog (generated, do not edit): family `territory` · `cep.format` (official, read), `cep.generate` (consensus, unconfirmed), `cep.getAddressInfo` (consensus, cited), `cep.getInfoByAddress` (consensus, cited), `cep.getState` (consensus, unconfirmed, no contract yet), `cep.isValid` (consensus, cited), `cep.parse` (official, read, no contract yet)
+> Catalog (generated, do not edit): family `territory` · `cep.format` (official, read), `cep.generate` (consensus, unconfirmed), `cep.getAddressInfo` (consensus, cited), `cep.getInfoByAddress` (consensus, cited), `cep.getState` (consensus, unconfirmed), `cep.isValid` (consensus, cited), `cep.parse` (official, read)
 >
 > The PT-BR text is normative (C-DOC-1). This file must carry the same rule ids.
 

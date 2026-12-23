@@ -4,6 +4,7 @@ use crate::call::{Failure, Request};
 use serde_json::Value;
 use std::sync::LazyLock;
 
+mod area_code;
 mod bank;
 mod bcb_sgs;
 mod boleto;
@@ -113,6 +114,7 @@ pub struct McpTool {
 }
 
 pub const DOMAINS: &[&[DomainSpec]] = &[
+    area_code::DOMAINS,
     bank::DOMAINS,
     bcb_sgs::DOMAINS,
     boleto::DOMAINS,
@@ -156,6 +158,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
 ];
 
 pub const COMMANDS: &[&[CommandSpec]] = &[
+    area_code::COMMANDS,
     bank::COMMANDS,
     bcb_sgs::COMMANDS,
     boleto::COMMANDS,
@@ -199,6 +202,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
 ];
 
 pub const MCP_MEMBERS: &[&[McpMember]] = &[
+    area_code::MCP_MEMBERS,
     bank::MCP_MEMBERS,
     bcb_sgs::MCP_MEMBERS,
     boleto::MCP_MEMBERS,
@@ -345,6 +349,7 @@ fn mcp_tool(header: &McpHeader) -> McpTool {
 pub fn call(request: &Request) -> Result<Value, Failure> {
     let (domain, op) = request.id.split_once('.').unwrap_or((request.id, ""));
     match domain {
+        "areaCode" => area_code::call(op, request),
         "bank" => bank::call(op, request),
         "bcbSgs" => bcb_sgs::call(op, request),
         "boleto" => boleto::call(op, request),

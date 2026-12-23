@@ -4,6 +4,8 @@ package municipality
 import (
 	"slices"
 
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
@@ -12,6 +14,13 @@ type Info struct {
 	Code string `json:"code"`
 	Name string `json:"name"`
 	Uf   string `json:"uf"`
+}
+
+// dddShape is the 2-digit DDD of ListByAreaCode: trimmed, but no space is removed (municipality.R11).
+var dddShape = &norm.Shape{Alphabet: check.Decimal, Lengths: []int{2}, Rule: "municipality.R11"}
+
+func info(r municipalitiesRow) Info {
+	return Info{Code: r.code, Name: r.name, Uf: r.uf}
 }
 
 // GetByCode returns the municipality with an IBGE code, false when no row has it (municipality.R7, R8).
@@ -25,8 +34,7 @@ func GetByCode(code string) (Info, bool) {
 	if i < 0 {
 		return Info{}, false
 	}
-	r := municipalities[i]
-	return Info{Code: r.code, Name: r.name, Uf: r.uf}, true
+	return info(municipalities[i]), true
 }
 
 // GetCodeByName returns the IBGE code of the municipality with a name in a UF, or a nil pointer when no row
@@ -51,4 +59,46 @@ func GetCodeByName(name, uf string) (*string, error) {
 	}
 	code := municipalities[i].code
 	return &code, nil
+}
+
+// List returns every municipality, in code order (municipality.R10). It raises no error.
+func List() []Info {
+	out := make([]Info, 0, len(municipalities))
+	for _, r := range municipalities {
+		out = append(out, info(r))
+	}
+	return out
+}
+
+// ListByAreaCode returns the current municipalities of one DDD, in code order (municipality.R11). A value that is
+// not 2 digits is invalid_input, and so is a 2-digit value that is not one of the 67 DDDs.
+func ListByAreaCode(ddd string) ([]Info, error) {
+	d, err := norm.Require("municipality.listByAreaCode", ddd, dddShape)
+	if err != nil {
+		return nil, err
+	}
+	codes := map[string]bool{}
+	for _, r := range areaCodes {
+		if r.ddd == d {
+			codes[r.code] = true
+		}
+	}
+	if len(codes) == 0 {
+		return nil, norm.Fail(
+			brasilinterface.KindInvalidInput, "municipality.listByAreaCode", "", "municipality.R11",
+			"not one of the 67 DDDs",
+		)
+	}
+	return rowsIn(codes), nil
+}
+
+// rowsIn is the municipalities whose code is in codes, in code order.
+func rowsIn(codes map[string]bool) []Info {
+	out := []Info{}
+	for _, r := range municipalities {
+		if codes[r.code] {
+			out = append(out, info(r))
+		}
+	}
+	return out
 }

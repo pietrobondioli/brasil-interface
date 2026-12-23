@@ -13,6 +13,7 @@ final class Generated {
 
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (area(fn)) {
+      case "areaCode" -> GeneratedAreaCode.dispatch(fn, args, o);
       case "bank" -> GeneratedBank.dispatch(fn, args, o);
       case "boleto" -> GeneratedBoleto.dispatch(fn, args, o);
       case "caepf" -> GeneratedCaepf.dispatch(fn, args, o);
@@ -57,6 +58,7 @@ final class Generated {
   /** The option keys a function declares. The JSON boundary rejects any other (C-OPT-1). */
   static Set<String> optionKeys(String fn) {
     return switch (area(fn)) {
+      case "areaCode" -> GeneratedAreaCode.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "bank" -> GeneratedBank.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "boleto" -> GeneratedBoleto.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "caepf" -> GeneratedCaepf.OPTION_KEYS.getOrDefault(fn, Set.of());

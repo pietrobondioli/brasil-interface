@@ -6,8 +6,12 @@ import 'package:brasil_interface/src/generated/registry.dart';
 const Map<String, List<String>> cepDeclared = {
   'cep.format': [],
   'cep.generate': ['formatted'],
+  'cep.getState': [],
   'cep.isValid': [],
+  'cep.parse': [],
 };
+
+Map<String, Object?> _jsonCepState(cep.CepState r) => {'uf': r.uf};
 
 /// The entries of cep, by function id.
 final Map<String, Entry> cepEntries = {
@@ -22,5 +26,14 @@ final Map<String, Entry> cepEntries = {
   'cep.generate': (a, o) {
     final formatted = o.read('formatted', false);
     return cep.generate(formatted: formatted);
+  },
+  'cep.parse': (a, o) {
+    final arg0 = readText(a, 0, 'cep.parse', 'value');
+    return cep.parse(arg0);
+  },
+  'cep.getState': (a, o) {
+    final arg0 = readText(a, 0, 'cep.getState', 'value');
+    final result = cep.getState(arg0);
+    return _jsonCepState(result);
   },
 };

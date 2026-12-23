@@ -1,6 +1,6 @@
 # CEP (`cep`)
 
-> Catálogo (gerado, não editar): família `territory` · `cep.format` (official, read), `cep.generate` (consensus, unconfirmed), `cep.getAddressInfo` (consensus, cited), `cep.getInfoByAddress` (consensus, cited), `cep.getState` (consensus, unconfirmed, ainda sem contrato), `cep.isValid` (consensus, cited), `cep.parse` (official, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `territory` · `cep.format` (official, read), `cep.generate` (consensus, unconfirmed), `cep.getAddressInfo` (consensus, cited), `cep.getInfoByAddress` (consensus, cited), `cep.getState` (consensus, unconfirmed), `cep.isValid` (consensus, cited), `cep.parse` (official, read)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

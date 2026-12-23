@@ -172,14 +172,6 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
       return ie.format(i.value, i.uf.trim().toUpperCase());
     case 'ie.parse':
       return ie.parse(i.value, i.uf.trim().toUpperCase());
-    case 'municipality.getByCode': {
-      const municipality = await import('@brasil-interface/core/municipality');
-      return municipality.getByCode(i.value);
-    }
-    case 'municipality.getCodeByName': {
-      const municipality = await import('@brasil-interface/core/municipality');
-      return municipality.getCodeByName(i.value, i.uf.trim().toUpperCase());
-    }
     case 'currency.format':
       return currency.format(i.value);
     case 'currency.convertToWords':
@@ -309,6 +301,10 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
       return cep.format(i.value);
     case 'cep.generate':
       return cep.generate({ formatted: i.formatted });
+    case 'cep.parse':
+      return cep.parse(i.value);
+    case 'cep.getState':
+      return cep.getState(i.value);
     case 'email.isValid':
       return email.isValid(i.value);
     case 'licensePlate.isValid':

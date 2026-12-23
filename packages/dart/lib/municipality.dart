@@ -5,6 +5,7 @@
 /// `import 'package:brasil_interface/municipality.dart' as municipality;`
 library;
 
+import 'package:brasil_interface/src/errors.dart';
 import 'package:brasil_interface/src/fold.dart';
 import 'package:brasil_interface/src/generated/municipality_data.dart';
 import 'package:brasil_interface/src/normalise.dart';
@@ -18,6 +19,12 @@ final Shape _code = Shape(
   separators: '',
   upper: false,
   pattern: RegExp(r'^[0-9]{7}$'),
+);
+final Shape _ddd = Shape(
+  rule: 'municipality.R11',
+  separators: '',
+  upper: false,
+  pattern: RegExp(r'^[0-9]{2}$'),
 );
 
 /// What [getByCode] returns for a known code.
@@ -60,4 +67,33 @@ String? getCodeByName(String name, String uf) {
     if (rowUf == state && foldName(known) == key) return code;
   }
   return null;
+}
+
+/// Every municipality, in code order (R10). Never throws.
+List<MunicipalityInfo> list() => [
+  for (final (code, name, uf) in municipalityMunicipalities)
+    MunicipalityInfo(code: code, name: name, uf: uf),
+];
+
+/// The municipalities of one DDD, in code order (R11). Throws
+/// `invalid_input` for a wrong shape, and for a two-digit value that is not one
+/// of the 67 DDDs.
+List<MunicipalityInfo> listByAreaCode(String ddd) {
+  final s = canonicalOrThrow('municipality.listByAreaCode', ddd, _ddd);
+  final codes = <String>{
+    for (final (code, known, _) in municipalityAreaCodes)
+      if (known == s) code,
+  };
+  if (codes.isEmpty) {
+    throw const BrasilInterfaceException(
+      ErrorKind.invalidInput,
+      'municipality.listByAreaCode',
+      'municipality.listByAreaCode: not one of the 67 DDDs',
+      rule: 'municipality.R11',
+    );
+  }
+  return [
+    for (final row in list())
+      if (codes.contains(row.code)) row,
+  ];
 }

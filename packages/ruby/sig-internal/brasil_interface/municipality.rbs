@@ -1,5 +1,6 @@
 module BrasilInterface
   module Municipality
     CODE: Normalise::Shape
+    DDD: Normalise::Shape
   end
 end

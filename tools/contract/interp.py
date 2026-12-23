@@ -265,14 +265,22 @@ def lookup(c: Obj, lk: Obj, value: object) -> Obj:
     return {lk["keyField"]: key, **row} if "keyField" in lk else row
 
 
+def from_reference(fn_id: str, args: Sequence[object], options: Obj) -> object:
+    """Run a call through the reference evaluator, which has no answer for some functions."""
+    got = reference.answer(fn_id, list(args), options)
+    if got is None:
+        msg = f"{fn_id}: the evaluator has no answer for it"
+        raise NotInContractError(msg)
+    if "error" in got:
+        raise Error(kind=got["error"]["kind"])
+    return got["returns"]
+
+
 def call(fn_id: str, args: Sequence[object], options: Obj | None = None) -> object:
     """Run a contract function, such as `cpf.isValid`, on JSON args and options."""
     domain, op = fn_id.split(".")
     if domain in reference.DOMAINS:
-        got = reference.answer(fn_id, list(args), options or {})
-        if "error" in got:
-            raise Error(kind=got["error"]["kind"])
-        return got["returns"]
+        return from_reference(fn_id, args, options or {})
     c = load(domain)
     fn = c["functions"][op]
     opts = check_options(fn, options or {})

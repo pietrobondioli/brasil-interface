@@ -53,4 +53,26 @@ defmodule BrasilInterface.CepTest do
     assert error.field == "formatted"
     assert is_binary(error.rule)
   end
+
+  test "parse gives the 8 digits, and invalid_input with the rule for a bad shape" do
+    assert Cep.parse(" 01310-100 ") == {:ok, "01310100"}
+    assert Cep.parse!("01311.000") == "01311000"
+
+    assert {:error, %Error{kind: :invalid_input, function: "cep.parse", rule: "cep.R1"}} =
+             Cep.parse("1310100")
+
+    assert_raise Error, fn -> Cep.parse!("01310/100") end
+  end
+
+  test "get_state gives the UF of the range; out of range and a range with no UF are errors" do
+    assert Cep.get_state("01310-100") == {:ok, %Cep.State{uf: "SP"}}
+    assert Cep.get_state!("01310100") == %Cep.State{uf: "SP"}
+
+    assert {:error, %Error{kind: :invalid_input, function: "cep.getState", rule: "cep.R1"}} =
+             Cep.get_state("1310100")
+
+    assert {:error, %Error{kind: :out_of_range, rule: "cep.R21"}} = Cep.get_state("00999999")
+    assert {:error, %Error{kind: :unsupported, rule: "cep.R20"}} = Cep.get_state("01000500")
+    assert_raise Error, fn -> Cep.get_state!("01000500") end
+  end
 end

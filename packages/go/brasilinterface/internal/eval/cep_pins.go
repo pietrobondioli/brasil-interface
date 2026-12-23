@@ -12,4 +12,6 @@ var (
 	_ func(string) bool                  = cep.IsValid
 	_ func(string) (string, error)       = cep.Format
 	_ func(...cep.GenerateOption) string = cep.Generate
+	_ func(string) (string, error)       = cep.Parse
+	_ func(string) (cep.State, error)    = cep.GetState
 )

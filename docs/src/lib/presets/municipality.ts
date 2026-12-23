@@ -9,4 +9,5 @@ export default (_c: Record<string, string>): Record<string, PresetChip[]> => ({
     { label: 'São Paulo / SP', patch: { value: 'São Paulo', uf: 'SP' } },
     { label: 'Boa Vista / RR', patch: { value: 'Boa Vista', uf: 'RR' } },
   ],
+  'municipality.listByAreaCode': [{ label: '61 (Brasília)', patch: { value: '61' } }],
 });

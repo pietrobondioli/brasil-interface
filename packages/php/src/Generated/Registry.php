@@ -12,6 +12,7 @@ final class Registry
     private static function calls(): array
     {
         return [
+            ...AreaCodeRegistry::calls(),
             ...BankRegistry::calls(),
             ...BoletoRegistry::calls(),
             ...CaepfRegistry::calls(),
@@ -56,6 +57,7 @@ final class Registry
     private static function declared(): array
     {
         return [
+            ...AreaCodeRegistry::options(),
             ...BankRegistry::options(),
             ...BoletoRegistry::options(),
             ...CaepfRegistry::options(),

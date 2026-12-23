@@ -16,5 +16,15 @@ defmodule BrasilInterface.Registry.Municipality do
     {:ok, {call, []}}
   end
 
+  def fetch("municipality.list") do
+    call = fn [], _o -> Municipality.list() end
+    {:ok, {call, []}}
+  end
+
+  def fetch("municipality.listByAreaCode") do
+    call = fn [ddd], _o -> Municipality.list_by_area_code(ddd) end
+    {:ok, {call, []}}
+  end
+
   def fetch(_id), do: :error
 end

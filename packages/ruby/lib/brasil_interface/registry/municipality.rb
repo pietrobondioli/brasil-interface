@@ -5,6 +5,8 @@
 module BrasilInterface
   REGISTRY.merge!({
     "municipality.getByCode" => [->(args, _opts) { Municipality.public_send(:get_by_code, *args) }, %w[]],
-    "municipality.getCodeByName" => [->(args, _opts) { Municipality.public_send(:get_code_by_name, *args) }, %w[]]
+    "municipality.getCodeByName" => [->(args, _opts) { Municipality.public_send(:get_code_by_name, *args) }, %w[]],
+    "municipality.list" => [->(_args, _opts) { Municipality.public_send(:list) }, %w[]],
+    "municipality.listByAreaCode" => [->(args, _opts) { Municipality.public_send(:list_by_area_code, *args) }, %w[]]
   })
 end

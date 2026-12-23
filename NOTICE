@@ -28,7 +28,9 @@ JSON and generated language tables. Published values are unchanged.
 
 ---
 
-data.cepRanges (state CEP blocks, spec/data/cep-ranges.json, DEC-151)
+data.cepRanges (state CEP blocks, spec/data/cepRanges.json, DEC-151)
+
+The CEP (Código de Endereçamento Postal) numbering is a Correios service. Credit: Correios.
 
 The ranges are derived from the Receita Federal CNPJ and DATASUS CNES open data. Only
 totals per CEP block and state are committed (spec/evidence/cep-receita/). No rows are
@@ -47,6 +49,17 @@ reads: "Todo o conteúdo deste site está publicado sob a licença Creative Comm
 Atribuição-SemDerivações 3.0 Não Adaptada" (CC BY-ND 3.0). The dataset page did not
 render, so the licence of the CNPJ files was not read. No licence text was found for
 the CNES files. The owner accepted the licence risk on 2026-12-22 (DEC-135).
+
+---
+
+data.areaCodes (DDD by municipality, spec/data/areaCodes.json, DEC-250)
+
+Fonte: Anatel, pgcn.zip, arquivo Codigos_Nacionais.csv (municípios e CN), obtido em 2026-12-20
+https://www.anatel.gov.br/dadosabertos/paineis_de_dados/areastarifarias/pgcn.zip
+
+Terms: Anatel open data. No licence is stated in the file. Changes: the rows with
+VIGENTE = Sim are kept, with the columns CO_MUNICIPIO, CN and SG_UF renamed code, ddd
+and uf. The 14 rows with VIGENTE = Não are left out (areaCode.R7).
 
 ---
 

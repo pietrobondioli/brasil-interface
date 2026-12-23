@@ -331,11 +331,10 @@ def load() -> list[Domain]:
             out.append(Domain(d, c, functions=functions, types=c.get("types", {})))
             continue
         # A domain whose shipped functions span core and apis is one `Domain` per package (DEC-3, C-NET-4).
-        if c.get("data"):
-            msg = f"{d}: a split domain cannot have data tables yet; decide which half uses them first"
-            raise SystemExit(msg)
+        # Its data tables go to the core half: the apis half (network clients) reads none of them.
         for package in sorted(by_package):
-            dom = Domain(d, c, functions=by_package[package], types=c.get("types", {}), split=package)
+            contract: Contract = {**c, "data": c.get("data", {}) if package == "core" else {}}
+            dom = Domain(d, contract, functions=by_package[package], types=c.get("types", {}), split=package)
             # each half carries only the records its own functions reach
             roots = [t for fn in dom.functions for t in (*(p["type"] for p in fn.params), fn.returns)]
             dom.types = {n: t for n, t in dom.types.items() if n in records_in(dom, roots)}

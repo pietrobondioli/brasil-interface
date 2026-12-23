@@ -18,4 +18,12 @@ ENTRIES: Final[
         lambda a, _o: municipality.get_code_by_name(a[0], a[1]),
         (),
     ),
+    "municipality.list": (
+        lambda _a, _o: municipality.list(),
+        (),
+    ),
+    "municipality.listByAreaCode": (
+        lambda a, _o: municipality.list_by_area_code(a[0]),
+        (),
+    ),
 }

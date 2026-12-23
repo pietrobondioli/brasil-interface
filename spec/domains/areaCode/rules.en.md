@@ -1,6 +1,6 @@
 # Area code, DDD (`areaCode`)
 
-> Catalog (generated, do not edit): family `territory` · `areaCode.getByMunicipalityCode` (official, read, no contract yet), `areaCode.getInfo` (official, read, no contract yet), `areaCode.listByState` (official, read, no contract yet)
+> Catalog (generated, do not edit): family `territory` · `areaCode.getByMunicipalityCode` (official, read), `areaCode.getInfo` (official, read), `areaCode.listByState` (official, read)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 

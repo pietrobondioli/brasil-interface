@@ -1114,7 +1114,7 @@
    "tier": 1,
    "status": "cited",
    "url": "https://www.cnj.jus.br/poder-judiciario/tribunais/",
-   "note": "One CEP per state, printed on an official site (URLs in spec/data/cep-ranges.json, crossCheck). Read as search results only, not fetched or archived. Two states use archived documents instead (DF: stf-adi-3940; RJ: obmep-cpf). Checks block membership only."
+   "note": "One CEP per state, printed on an official site (URLs in spec/data/cepRanges.json, crossCheck). Read as search results only, not fetched or archived. Two states use archived documents instead (DF: stf-adi-3940; RJ: obmep-cpf). Checks block membership only."
   },
   {
    "id": "receita-cnpj-estabelecimentos",

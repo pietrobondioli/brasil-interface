@@ -363,6 +363,536 @@
    }
   },
   {
+   "id": "cep.getState.0001",
+   "fn": "cep.getState",
+   "args": [
+    "01311-000"
+   ],
+   "expect": {
+    "returns": {
+     "uf": "SP"
+    }
+   },
+   "rules": [
+    "cep.R19"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "correios-guia-enderecamento",
+    "locator": "exemplo 01311-000"
+   }
+  },
+  {
+   "id": "cep.getState.0002",
+   "fn": "cep.getState",
+   "args": [
+    "78900-000"
+   ],
+   "expect": {
+    "returns": {
+     "uf": "RO"
+    }
+   },
+   "rules": [
+    "cep.R17",
+    "cep.R19"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "receita-cnpj-estabelecimentos",
+    "locator": "CEP 78900000 to 78999999: dominant UF RO, CNES agrees"
+   }
+  },
+  {
+   "id": "cep.getState.0003",
+   "fn": "cep.getState",
+   "args": [
+    "01001000"
+   ],
+   "expect": {
+    "returns": {
+     "uf": "SP"
+    }
+   },
+   "rules": [
+    "cep.R19"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cep.R19"
+   }
+  },
+  {
+   "id": "cep.getState.0004",
+   "fn": "cep.getState",
+   "args": [
+    "19990999"
+   ],
+   "expect": {
+    "returns": {
+     "uf": "SP"
+    }
+   },
+   "rules": [
+    "cep.R19"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cep.R19"
+   }
+  },
+  {
+   "id": "cep.getState.0005",
+   "fn": "cep.getState",
+   "args": [
+    "01311000"
+   ],
+   "expect": {
+    "returns": {
+     "uf": "SP"
+    }
+   },
+   "rules": [
+    "cep.R2",
+    "cep.R19"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "cep.R2"
+   }
+  },
+  {
+   "id": "cep.getState.0006",
+   "fn": "cep.getState",
+   "args": [
+    " 01311-000 "
+   ],
+   "expect": {
+    "returns": {
+     "uf": "SP"
+    }
+   },
+   "rules": [
+    "cep.R2",
+    "cep.R19"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "cep.getState.0007",
+   "fn": "cep.getState",
+   "args": [
+    "01311.000"
+   ],
+   "expect": {
+    "returns": {
+     "uf": "SP"
+    }
+   },
+   "rules": [
+    "cep.R2",
+    "cep.R19"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "cep.R2"
+   }
+  },
+  {
+   "id": "cep.getState.0008",
+   "fn": "cep.getState",
+   "args": [
+    "69300-000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "unsupported"
+    }
+   },
+   "rules": [
+    "cep.R20"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cep.R20"
+   }
+  },
+  {
+   "id": "cep.getState.0009",
+   "fn": "cep.getState",
+   "args": [
+    "01000000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "unsupported"
+    }
+   },
+   "rules": [
+    "cep.R20"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cep.R20"
+   }
+  },
+  {
+   "id": "cep.getState.0010",
+   "fn": "cep.getState",
+   "args": [
+    "19991000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "unsupported"
+    }
+   },
+   "rules": [
+    "cep.R20"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cep.R20"
+   }
+  },
+  {
+   "id": "cep.getState.0011",
+   "fn": "cep.getState",
+   "args": [
+    "99999999"
+   ],
+   "expect": {
+    "error": {
+     "kind": "unsupported"
+    }
+   },
+   "rules": [
+    "cep.R20",
+    "cep.R22"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cep.R20"
+   }
+  },
+  {
+   "id": "cep.getState.0012",
+   "fn": "cep.getState",
+   "args": [
+    "00500000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "out_of_range"
+    }
+   },
+   "rules": [
+    "cep.R21"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cep.R21"
+   }
+  },
+  {
+   "id": "cep.getState.0013",
+   "fn": "cep.getState",
+   "args": [
+    "00000000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "out_of_range"
+    }
+   },
+   "rules": [
+    "cep.R21"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cep.R21"
+   }
+  },
+  {
+   "id": "cep.getState.0014",
+   "fn": "cep.getState",
+   "args": [
+    "00999999"
+   ],
+   "expect": {
+    "error": {
+     "kind": "out_of_range"
+    }
+   },
+   "rules": [
+    "cep.R21"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cep.R21"
+   }
+  },
+  {
+   "id": "cep.getState.0015",
+   "fn": "cep.getState",
+   "args": [
+    "1310100"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R18",
+    "cep.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "cep.R18"
+   }
+  },
+  {
+   "id": "cep.getState.0016",
+   "fn": "cep.getState",
+   "args": [
+    "0050000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R18",
+    "cep.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "cep.R18"
+   }
+  },
+  {
+   "id": "cep.getState.0017",
+   "fn": "cep.getState",
+   "args": [
+    "01310-10a"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R18",
+    "cep.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "cep.R18"
+   }
+  },
+  {
+   "id": "cep.getState.0018",
+   "fn": "cep.getState",
+   "args": [
+    "01310/100"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R18",
+    "cep.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "cep.R18"
+   }
+  },
+  {
+   "id": "cep.getState.0019",
+   "fn": "cep.getState",
+   "args": [
+    "０１３１１０００"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R18",
+    "cep.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  },
+  {
+   "id": "cep.getState.0020",
+   "fn": "cep.getState",
+   "args": [
+    ""
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R18"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NULL-1"
+   }
+  },
+  {
+   "id": "cep.getState.0021",
+   "fn": "cep.getState",
+   "args": [
+    null
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R18"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "cep.getState.0022",
+   "fn": "cep.getState",
+   "args": [
+    "﻿01311000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R18"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "cep.getState.0023",
+   "fn": "cep.getState",
+   "args": [
+    " 01311000"
+   ],
+   "expect": {
+    "returns": {
+     "uf": "SP"
+    }
+   },
+   "rules": [
+    "cep.R18",
+    "cep.R19"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "cep.getState.0024",
+   "fn": "cep.getState",
+   "args": [
+    "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R18"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "cep.getState.0025",
+   "fn": "cep.getState",
+   "args": [
+    "01311000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R18"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "cep.getState.0026",
+   "fn": "cep.getState",
+   "args": [
+    "                                                                                                                                                                                                                                                        01311000"
+   ],
+   "expect": {
+    "returns": {
+     "uf": "SP"
+    }
+   },
+   "rules": [
+    "cep.R18",
+    "cep.R19"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "cep.getState.0027",
+   "fn": "cep.getState",
+   "args": [
+    "                                                                                                                                                                                                                                                         01311000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R18"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
    "id": "cep.isValid.0001",
    "fn": "cep.isValid",
    "args": [
@@ -636,6 +1166,361 @@
    },
    "rules": [
     "cep.R5"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "cep.parse.0001",
+   "fn": "cep.parse",
+   "args": [
+    "01310-100"
+   ],
+   "expect": {
+    "returns": "01310100"
+   },
+   "rules": [
+    "cep.R16"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "correios-guia-enderecamento",
+    "locator": "exemplo 01311-000 (mask 00000-000)"
+   }
+  },
+  {
+   "id": "cep.parse.0002",
+   "fn": "cep.parse",
+   "args": [
+    "01310100"
+   ],
+   "expect": {
+    "returns": "01310100"
+   },
+   "rules": [
+    "cep.R16"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cep.R16"
+   }
+  },
+  {
+   "id": "cep.parse.0003",
+   "fn": "cep.parse",
+   "args": [
+    " 01310-100 "
+   ],
+   "expect": {
+    "returns": "01310100"
+   },
+   "rules": [
+    "cep.R2",
+    "cep.R16"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "cep.R2"
+   }
+  },
+  {
+   "id": "cep.parse.0004",
+   "fn": "cep.parse",
+   "args": [
+    "01310 100"
+   ],
+   "expect": {
+    "returns": "01310100"
+   },
+   "rules": [
+    "cep.R2",
+    "cep.R16"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "cep.R2"
+   }
+  },
+  {
+   "id": "cep.parse.0005",
+   "fn": "cep.parse",
+   "args": [
+    "01310.100"
+   ],
+   "expect": {
+    "returns": "01310100"
+   },
+   "rules": [
+    "cep.R2",
+    "cep.R16"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "cep.R2"
+   }
+  },
+  {
+   "id": "cep.parse.0006",
+   "fn": "cep.parse",
+   "args": [
+    "01310/100"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R2",
+    "cep.R16"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cep.parse.0007",
+   "fn": "cep.parse",
+   "args": [
+    "1310100"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R1",
+    "cep.R16"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-7"
+   }
+  },
+  {
+   "id": "cep.parse.0008",
+   "fn": "cep.parse",
+   "args": [
+    "013101000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R1",
+    "cep.R16"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cep.R1"
+   }
+  },
+  {
+   "id": "cep.parse.0009",
+   "fn": "cep.parse",
+   "args": [
+    "01310-10a"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R3",
+    "cep.R16"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "cep.R3"
+   }
+  },
+  {
+   "id": "cep.parse.0010",
+   "fn": "cep.parse",
+   "args": [
+    "０１３１０１００"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R3",
+    "cep.R16"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  },
+  {
+   "id": "cep.parse.0011",
+   "fn": "cep.parse",
+   "args": [
+    ""
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R16"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NULL-1"
+   }
+  },
+  {
+   "id": "cep.parse.0012",
+   "fn": "cep.parse",
+   "args": [
+    null
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R16"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "cep.parse.0013",
+   "fn": "cep.parse",
+   "args": [
+    " 01310100"
+   ],
+   "expect": {
+    "returns": "01310100"
+   },
+   "rules": [
+    "cep.R16"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "cep.parse.0014",
+   "fn": "cep.parse",
+   "args": [
+    "\n01310100"
+   ],
+   "expect": {
+    "returns": "01310100"
+   },
+   "rules": [
+    "cep.R16"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "cep.parse.0015",
+   "fn": "cep.parse",
+   "args": [
+    "﻿01310100"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R16"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "cep.parse.0016",
+   "fn": "cep.parse",
+   "args": [
+    "\u001c01310100"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R16"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "cep.parse.0017",
+   "fn": "cep.parse",
+   "args": [
+    "00000000"
+   ],
+   "expect": {
+    "returns": "00000000"
+   },
+   "rules": [
+    "cep.R16"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "cep.R16"
+   }
+  },
+  {
+   "id": "cep.parse.0018",
+   "fn": "cep.parse",
+   "args": [
+    "                                                                                                                                                                                                                                                        01310100"
+   ],
+   "expect": {
+    "returns": "01310100"
+   },
+   "rules": [
+    "cep.R16"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "cep.parse.0019",
+   "fn": "cep.parse",
+   "args": [
+    "                                                                                                                                                                                                                                                         01310100"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "cep.R16"
    ],
    "source": {
     "kind": "convention",

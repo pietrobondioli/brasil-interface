@@ -22,4 +22,12 @@ ENTRIES: Final[
         lambda _a, o: cep.generate(**o),
         ("formatted",),
     ),
+    "cep.parse": (
+        lambda a, _o: cep.parse(a[0]),
+        (),
+    ),
+    "cep.getState": (
+        lambda a, _o: cep.get_state(a[0]),
+        (),
+    ),
 }

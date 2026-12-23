@@ -17,9 +17,15 @@ final class MunicipalityPins
         $municipalityGetByCode = Municipality::getByCode(...);
         /** @var \Closure(string, string): (string|null) $municipalityGetCodeByName */
         $municipalityGetCodeByName = Municipality::getCodeByName(...);
+        /** @var \Closure(): (list<\BrasilInterface\MunicipalityInfo>) $municipalityList */
+        $municipalityList = Municipality::list(...);
+        /** @var \Closure(string): (list<\BrasilInterface\MunicipalityInfo>) $municipalityListByAreaCode */
+        $municipalityListByAreaCode = Municipality::listByAreaCode(...);
         return [
             $municipalityGetByCode,
             $municipalityGetCodeByName,
+            $municipalityList,
+            $municipalityListByAreaCode,
         ];
     }
 }

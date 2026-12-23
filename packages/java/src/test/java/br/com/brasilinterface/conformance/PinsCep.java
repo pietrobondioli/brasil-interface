@@ -14,4 +14,6 @@ final class PinsCep {
   static final Function<String, String> CEP_FORMAT = Cep::format;
   static final Supplier<String> CEP_GENERATE = Cep::generate;
   static final Function<Cep.GenerateOptions, String> CEP_GENERATE_WITH_OPTIONS = Cep::generate;
+  static final Function<String, String> CEP_PARSE = Cep::parse;
+  static final Function<String, Cep.CepState> CEP_GET_STATE = Cep::getState;
 }

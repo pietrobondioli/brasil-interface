@@ -1,12 +1,12 @@
 # Municipality (`municipality`)
 
-> Catalog (generated, do not edit): family `territory` · `municipality.getByCode` (official, read), `municipality.getCodeByName` (official, read), `municipality.list` (official, read, no contract yet), `municipality.listByAreaCode` (official, read, no contract yet)
+> Catalog (generated, do not edit): family `territory` · `municipality.getByCode` (official, read), `municipality.getCodeByName` (official, read), `municipality.list` (official, read), `municipality.listByAreaCode` (official, read)
 >
 > The PT-BR text is normative (C-DOC-1). This file must carry the same rule ids.
 
 ## What it is
 
-The IBGE Divisão Territorial Brasileira (DTB) lists the UFs, municipalities, districts and subdistricts. Each municipality has an IBGE code of 7 digits. We use the municipality sheet of the DTB 2025 (data base 31/12/2025) as the source of codes and names: 5,571 municipalities, in the 27 UFs. This doc covers `getByCode` and `getCodeByName`. `list` and `listByAreaCode` stay pending.
+The IBGE Divisão Territorial Brasileira (DTB) lists the UFs, municipalities, districts and subdistricts. Each municipality has an IBGE code of 7 digits. We use the municipality sheet of the DTB 2025 (data base 31/12/2025) as the source of codes and names: 5,571 municipalities, in the 27 UFs. This doc covers `getByCode`, `getCodeByName`, `list` and `listByAreaCode`.
 
 ## Sources
 
@@ -16,7 +16,7 @@ The IBGE Divisão Territorial Brasileira (DTB) lists the UFs, municipalities, di
 | `ibge-localidades-api` | IBGE, localities API | 1 | `/estados`: fields `id` and `sigla` | read | Used only for the sigla of each UF (R9). The route `/estados/{UF}/municipios` is not used. |
 | `dr-a16` | Secondary research compilation (Dec 2026), A16 NF-e/NFS-e keys | 2 | Section A16 | read | Says the IBGE cMun has 7 digits. The DTB confirms it. Tier 2, support only. |
 | `dr-partd` | Secondary research compilation (Dec 2026), Part D | 2 | Listing of the DTB 2025 | read | Gives the publication date (30/03/2026) and says the formal licence is not in the excerpts. Tier 2. |
-| `anatel-pgcn` | Anatel, `pgcn.zip` | 1 | `pgcn.zip` (municipality to CN file) | read | Header confirmed. Not used by `getByCode` or `getCodeByName`. Serves `listByAreaCode`, pending. |
+| `anatel-pgcn` | Anatel, `pgcn.zip` | 1 | `pgcn.zip` (municipality to CN file) | read | Header confirmed. Not used by `getByCode` or `getCodeByName`. Serves `listByAreaCode` (R11, R12). |
 
 What the sources do **not** settle: the rule for matching by name (the decision is DEC-45, not a source) and the special characters in names (Open points, items 2 and 3).
 

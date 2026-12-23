@@ -1,3 +1,4 @@
+export * as areaCode from "./domains/areaCode.js";
 export * as bank from "./domains/bank.js";
 export * as boleto from "./domains/boleto.js";
 export * as caepf from "./domains/caepf.js";

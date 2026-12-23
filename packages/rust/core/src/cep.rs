@@ -7,7 +7,8 @@
 //! ```
 
 use crate::check::text;
-use crate::error::invalid_input;
+use crate::error::{invalid_input, out_of_range, unsupported};
+use crate::generated_cep_cep_ranges::CEP_CEP_RANGES as RANGES;
 use crate::norm::{bounded, mask};
 use crate::{Error, random};
 
@@ -148,4 +149,50 @@ mod tests {
             assert_eq!(format(&masked).unwrap(), masked);
         }
     }
+}
+
+/// The UF that owns a CEP's range (`cep.R19`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct CepState {
+    /// The 2-letter abbreviation (sigla).
+    pub uf: &'static str,
+}
+
+/// The canonical form of a CEP: 8 digits, no mask (`cep.R16`).
+///
+/// # Errors
+///
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value has the wrong shape.
+pub fn parse(value: &str) -> Result<String, Error> {
+    canonical("cep.parse", value)
+}
+
+/// The UF of a CEP, from the ranges of each UF (`cep.R18`-`cep.R22`).
+///
+/// # Errors
+///
+/// `invalid_input` for a wrong shape, `out_of_range` for `00000000` to `00999999` (`cep.R21`), and
+/// `unsupported` for a CEP in a range with no UF (`cep.R20`).
+pub fn get_state(value: &str) -> Result<CepState, Error> {
+    let s = canonical("cep.getState", value)?;
+    if s.as_str() < "01000000" {
+        return Err(out_of_range(
+            "cep.getState",
+            "cep.R21",
+            "00000000 to 00999999 is out of range",
+        ));
+    }
+    // The table covers 01000000 to 99999999 with no gap (cep.R22), so one row always matches.
+    let uf = RANGES
+        .iter()
+        .find(|(start, end, _, _)| *start <= s.as_str() && s.as_str() <= *end)
+        .map_or("", |row| row.2);
+    if uf.is_empty() {
+        return Err(unsupported(
+            "cep.getState",
+            "cep.R20",
+            "no UF for this CEP range",
+        ));
+    }
+    Ok(CepState { uf })
 }

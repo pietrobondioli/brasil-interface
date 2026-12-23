@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from typing import Any, Final
 
 from brasil_interface import (
+    _registry_area_code,
     _registry_bank,
     _registry_boleto,
     _registry_caepf,
@@ -56,6 +57,7 @@ class Entry:
 
 
 REGISTRY: Final[Mapping[str, Entry]] = {
+    **{k: Entry(*v) for k, v in _registry_area_code.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_bank.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_boleto.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_caepf.ENTRIES.items()},

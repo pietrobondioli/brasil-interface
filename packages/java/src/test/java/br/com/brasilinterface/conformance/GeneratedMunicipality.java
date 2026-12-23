@@ -17,12 +17,16 @@ final class GeneratedMunicipality {
   static final Map<String, Set<String>> OPTION_KEYS =
       Map.ofEntries(
           Map.entry("municipality.getByCode", Set.of()),
-          Map.entry("municipality.getCodeByName", Set.of()));
+          Map.entry("municipality.getCodeByName", Set.of()),
+          Map.entry("municipality.list", Set.of()),
+          Map.entry("municipality.listByAreaCode", Set.of()));
 
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "municipality.getByCode" -> municipalityGetByCode(args);
       case "municipality.getCodeByName" -> municipalityGetCodeByName(args);
+      case "municipality.list" -> municipalityList();
+      case "municipality.listByAreaCode" -> municipalityListByAreaCode(args);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
   }
@@ -38,6 +42,17 @@ final class GeneratedMunicipality {
     var uf = Adapter.text(args, 1);
     var result = Municipality.getCodeByName(name, uf);
     return Adapter.orNull(result);
+  }
+
+  private static @Nullable Object municipalityList() {
+    var result = Municipality.list();
+    return result.stream().map(GeneratedMunicipality::municipalityInfoJson).toList();
+  }
+
+  private static @Nullable Object municipalityListByAreaCode(List<?> args) {
+    var ddd = Adapter.text(args, 0);
+    var result = Municipality.listByAreaCode(ddd);
+    return result.stream().map(GeneratedMunicipality::municipalityInfoJson).toList();
   }
 
   private static Object municipalityInfoJson(Municipality.MunicipalityInfo i) {

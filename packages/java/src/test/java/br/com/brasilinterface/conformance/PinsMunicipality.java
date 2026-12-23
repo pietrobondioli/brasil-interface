@@ -3,9 +3,11 @@
 package br.com.brasilinterface.conformance;
 
 import br.com.brasilinterface.Municipality;
+import java.util.List;
 import java.util.Optional;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 /** Signature pins: each public overload must match its spec signature. */
 final class PinsMunicipality {
@@ -15,4 +17,7 @@ final class PinsMunicipality {
       Municipality::getByCode;
   static final BiFunction<String, String, Optional<String>> MUNICIPALITY_GET_CODE_BY_NAME =
       Municipality::getCodeByName;
+  static final Supplier<List<Municipality.MunicipalityInfo>> MUNICIPALITY_LIST = Municipality::list;
+  static final Function<String, List<Municipality.MunicipalityInfo>>
+      MUNICIPALITY_LIST_BY_AREA_CODE = Municipality::listByAreaCode;
 }

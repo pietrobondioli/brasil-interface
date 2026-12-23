@@ -6,6 +6,7 @@ defmodule BrasilInterface.Municipality do
   Lookups never raise for their key: an unknown or malformed key gives `nil`. A bad UF raises.
   """
 
+  alias BrasilInterface.Data.MunicipalityAreaCodes
   alias BrasilInterface.Data.MunicipalityMunicipalities
   alias BrasilInterface.Error
   alias BrasilInterface.Normalise
@@ -64,6 +65,61 @@ defmodule BrasilInterface.Municipality do
       if row_uf == state and Normalise.fold(known) == key, do: code
     end)
   end
+
+  @doc "Every municipality, in code order (municipality.R10)."
+  @spec list() :: [Info.t()]
+  def list, do: Enum.map(rows(), &info_from_row/1)
+
+  @doc "The current municipalities of one DDD, in code order (municipality.R11). A bad shape or an unknown DDD is invalid_input."
+  @spec list_by_area_code(term()) :: {:ok, [Info.t()]} | {:error, Error.t()}
+  def list_by_area_code(ddd) do
+    with {:ok, code} <-
+           Normalise.canonical(
+             "municipality.listByAreaCode",
+             ddd,
+             "",
+             ~r/\A[0-9]{2}\z/,
+             "municipality.R11"
+           ) do
+      codes = area_codes_of(code)
+
+      if MapSet.size(codes) == 0 do
+        {:error,
+         Error.new(
+           :invalid_input,
+           "municipality.listByAreaCode",
+           "municipality.listByAreaCode: not one of the 67 DDDs",
+           "municipality.R11"
+         )}
+      else
+        {:ok,
+         for(
+           [known, _name, _uf] = row <- rows(),
+           MapSet.member?(codes, known),
+           do: info_from_row(row)
+         )}
+      end
+    end
+  end
+
+  @doc "Like `list_by_area_code/1`, raising on error."
+  @spec list_by_area_code!(term()) :: [Info.t()]
+  def list_by_area_code!(ddd) do
+    ddd
+    |> list_by_area_code()
+    |> Error.unwrap!()
+  end
+
+  defp area_codes_of(ddd) do
+    for(
+      [code, row_ddd, _uf] <- MunicipalityAreaCodes.rows(),
+      row_ddd == ddd,
+      into: MapSet.new(),
+      do: code
+    )
+  end
+
+  defp info_from_row([code, name, uf]), do: %Info{code: code, name: name, uf: uf}
 
   defp rows, do: MunicipalityMunicipalities.rows()
 end

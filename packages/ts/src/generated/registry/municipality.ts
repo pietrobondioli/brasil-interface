@@ -11,4 +11,12 @@ export const entries: Readonly<Record<string, Entry>> = {
     options: [],
     call: (a) => municipality.getCodeByName(a[0] as string, a[1] as string),
   },
+  "municipality.list": {
+    options: [],
+    call: () => municipality.list(),
+  },
+  "municipality.listByAreaCode": {
+    options: [],
+    call: (a) => municipality.listByAreaCode(a[0] as string),
+  },
 };

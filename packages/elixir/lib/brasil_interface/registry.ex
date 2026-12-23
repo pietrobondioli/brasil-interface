@@ -9,6 +9,7 @@ defmodule BrasilInterface.Registry do
 
   # Domain id to the module below that holds its calls.
   @names %{
+    "areaCode" => "AreaCode",
     "bank" => "Bank",
     "boleto" => "Boleto",
     "caepf" => "Caepf",

@@ -1,0 +1,1368 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "areaCode",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "$comment": "DDD from the Anatel pgcn table (data.areaCodes: one row per current municipality, DEC-139). getInfo and listByState derive the 67 codes and the UFs of each DDD from those rows. Inputs: the DDD and the code get C-NORM-2 and C-NORM-3 (areaCode.R3, R4); the UF gets C-NORM-9.",
+  "title": {
+    "pt-BR": "DDD",
+    "en": "Area code (DDD)"
+  },
+  "summary": {
+    "pt-BR": "O DDD de cada município e as UFs de cada DDD, pela tabela da Anatel (67 códigos, 5.571 municípios vigentes).",
+    "en": "The DDD of each municipality and the UFs of each DDD, from the Anatel table (67 codes, 5,571 current municipalities)."
+  },
+  "normalisation": {
+    "separators": [
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      2,
+      7
+    ],
+    "padding": null,
+    "mask": null
+  },
+  "types": {
+    "AreaCodeInfo": {
+      "ddd": "string",
+      "states": "list<string>"
+    }
+  },
+  "data": {
+    "areaCodes": {
+      "table": "data.areaCodes",
+      "rule": "areaCode.R2"
+    }
+  },
+  "rules": [
+    {
+      "id": "areaCode.R1",
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "anatel-pgcn",
+          "locator": "anatel-pgcn (CN, current rows); dr-a11 (same 67 codes)",
+          "status": "read"
+        },
+        {
+          "id": "dr-a11",
+          "locator": "anatel-pgcn (CN, current rows); dr-a11 (same 67 codes)",
+          "status": "read"
+        }
+      ],
+      "text": {
+        "en": "The DDD table has 67 codes: the `CN` values of the current rows (`VIGENTE` = `Sim`) of `pgcn`. They are 11-19, 21, 22, 24, 27, 28, 31-35, 37, 38, 41-49, 51, 53-55, 61-69, 71, 73-75, 77, 79, 81-89, 91-99",
+        "pt-BR": "A tabela de DDD tem 67 códigos: os valores de `CN` das linhas vigentes (`VIGENTE` = `Sim`) do `pgcn`. São 11-19, 21, 22, 24, 27, 28, 31-35, 37, 38, 41-49, 51, 53-55, 61-69, 71, 73-75, 77, 79, 81-89, 91-99"
+      }
+    },
+    {
+      "id": "areaCode.R2",
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "anatel-pgcn",
+          "locator": "anatel-pgcn (5,571 current rows, one CN each); ibge-dtb-2025 (same codes)",
+          "status": "read"
+        },
+        {
+          "id": "ibge-dtb-2025",
+          "locator": "anatel-pgcn (5,571 current rows, one CN each); ibge-dtb-2025 (same codes)",
+          "status": "read"
+        }
+      ],
+      "text": {
+        "en": "Each current municipality has exactly one DDD: the `CN` of its current row. No municipality has two. The current rows cover the 5,571 municipalities of the DTB 2025",
+        "pt-BR": "Cada município vigente tem exatamente um DDD: o `CN` da sua linha vigente. Nenhum município tem dois. As linhas vigentes cobrem os 5.571 municípios do DTB 2025"
+      }
+    },
+    {
+      "id": "areaCode.R3",
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "anatel-pgcn",
+          "locator": "anatel-pgcn (CO_MUNICIPIO, CN, VIGENTE); C-NULL-1",
+          "status": "read"
+        }
+      ],
+      "text": {
+        "en": "`getByMunicipalityCode`: trim the key and remove its spaces (C-NORM-2, C-NORM-3). If the result is not exactly 7 ASCII digits, the result is `none`. If the code is a current municipality, the result is its DDD as text. A code that is not a current municipality is `none`. Rows with `VIGENTE` = `Não` are not used (R7). It never raises an error",
+        "pt-BR": "`getByMunicipalityCode`: faz trim da chave e tira os espaços (C-NORM-2, C-NORM-3). Se o resultado não tiver exatamente 7 dígitos ASCII, o resultado é `none`. Se o código for um município vigente, o resultado é o seu DDD como texto. Código que não é município vigente é `none`. Linhas com `VIGENTE` = `Não` não são usadas (R7). Nunca levanta erro"
+      }
+    },
+    {
+      "id": "areaCode.R4",
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "anatel-pgcn",
+          "locator": "anatel-pgcn (SG_UF, CN); C-SIG-6 (inspect needs a valid value)",
+          "status": "read"
+        }
+      ],
+      "text": {
+        "en": "`getInfo`: trim the DDD and remove its spaces (C-NORM-2, C-NORM-3). A value that is not one of the 67 codes of R1 raises `invalid_input`. Otherwise `states` lists the `SG_UF` of every current row with that `CN`, sorted, with no repeats. Result: `{ddd, states}`",
+        "pt-BR": "`getInfo`: faz trim do DDD e tira os espaços (C-NORM-2, C-NORM-3). Valor que não é um dos 67 códigos da R1 levanta `invalid_input`. Caso contrário, `states` lista o `SG_UF` de cada linha vigente com esse `CN`, ordenado, sem repetição. Resultado: `{ddd, states}`"
+      }
+    },
+    {
+      "id": "areaCode.R5",
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "anatel-pgcn",
+          "locator": "anatel-pgcn (SG_UF, CN); C-NORM-9",
+          "status": "read"
+        }
+      ],
+      "text": {
+        "en": "`listByState`: the UF must pass C-NORM-9 and be one of the 27 siglas, else `invalid_argument`. The result is every DDD with at least one current row in that UF, as text, sorted by number, with no repeats",
+        "pt-BR": "`listByState`: a UF precisa passar no C-NORM-9 e ser uma das 27 siglas, senão `invalid_argument`. O resultado são todos os DDDs com pelo menos uma linha vigente nessa UF, como texto, ordenados por número, sem repetição"
+      }
+    },
+    {
+      "id": "areaCode.R6",
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "anatel-pgcn",
+          "locator": "anatel-pgcn (SG_UF per CN)",
+          "status": "read"
+        }
+      ],
+      "text": {
+        "en": "A DDD can cover two UFs: 42, 47 and 49 cover PR and SC, and 61 covers DF and GO. These are the only four such codes in the current rows. So `listByState(\"PR\")` includes 42, 47 and 49, and `getInfo(\"61\")` has `states` `[\"DF\", \"GO\"]`",
+        "pt-BR": "Um DDD pode cobrir duas UFs: 42, 47 e 49 cobrem PR e SC, e 61 cobre DF e GO. Estes são os únicos quatro códigos assim nas linhas vigentes. Então `listByState(\"PR\")` inclui 42, 47 e 49, e `getInfo(\"61\")` tem `states` `[\"DF\", \"GO\"]`"
+      }
+    },
+    {
+      "id": "areaCode.R7",
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "anatel-pgcn",
+          "locator": "anatel-pgcn (VIGENTE)",
+          "status": "cited"
+        }
+      ],
+      "text": {
+        "en": "Rows with `VIGENTE` = `Não` (14 rows in the file) are not used by any function. They are municipalities or codes whose validity ended, with an end date in `DT_FIM_VIGENCIA`",
+        "pt-BR": "Linhas com `VIGENTE` = `Não` (14 linhas no arquivo) não são usadas por nenhuma função. São municípios ou códigos cuja validade terminou, com data final em `DT_FIM_VIGENCIA`"
+      }
+    },
+    {
+      "id": "areaCode.R8",
+      "provenance": "convention",
+      "sources": [],
+      "text": {
+        "en": "`data.areaCodes` has the `dataVersion` `2026-12-20`, the date the file was fetched, because the file has no date of its own. A new fetch with a different file is a new data release (C-VER-3)",
+        "pt-BR": "`data.areaCodes` tem `dataVersion` `2026-12-20`, a data em que o arquivo foi buscado, porque o arquivo não tem data própria. Uma nova busca com arquivo diferente é uma nova versão de dados (C-VER-3)"
+      },
+      "docOnly": true
+    }
+  ],
+  "functions": {
+    "getByMunicipalityCode": {
+      "kind": "lookup",
+      "summary": {
+        "pt-BR": "DDD de um município, pelo código IBGE de 7 dígitos. none se a chave não existe ou é malformada.",
+        "en": "DDD of a municipality, by its 7-digit IBGE code. none if the key is absent or malformed."
+      },
+      "params": [
+        {
+          "name": "code",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "optional<string>"
+      },
+      "rules": [
+        "areaCode.R1",
+        "areaCode.R2",
+        "areaCode.R3"
+      ],
+      "errors": []
+    },
+    "getInfo": {
+      "kind": "inspect",
+      "summary": {
+        "pt-BR": "O DDD e as UFs que ele cobre (uma ou duas).",
+        "en": "A DDD and the UFs it covers (one or two)."
+      },
+      "params": [
+        {
+          "name": "ddd",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "record<AreaCodeInfo>"
+      },
+      "rules": [
+        "areaCode.R1",
+        "areaCode.R4",
+        "areaCode.R6"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "listByState": {
+      "kind": "list",
+      "summary": {
+        "pt-BR": "Os DDDs com pelo menos um município vigente na UF, em ordem numérica.",
+        "en": "The DDDs with at least one current municipality in the UF, in numeric order."
+      },
+      "params": [
+        {
+          "name": "uf",
+          "type": "uf"
+        }
+      ],
+      "returns": {
+        "type": "list<string>"
+      },
+      "rules": [
+        "areaCode.R5",
+        "areaCode.R6"
+      ],
+      "errors": [
+        "invalid_argument"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "areaCode.getByMunicipalityCode.0001",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        "1100015"
+      ],
+      "expect": {
+        "returns": "69"
+      },
+      "rules": [
+        "areaCode.R2",
+        "areaCode.R3"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "anatel-pgcn",
+        "locator": "CO_MUNICIPIO 1100015, CN 69 (Alta Floresta D'Oeste, RO), VIGENTE Sim"
+      }
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0002",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        "5300108"
+      ],
+      "expect": {
+        "returns": "61"
+      },
+      "rules": [
+        "areaCode.R3",
+        "areaCode.R6"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "anatel-pgcn",
+        "locator": "CO_MUNICIPIO 5300108, CN 61 (Brasília, DF)"
+      }
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0003",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        "3550308"
+      ],
+      "expect": {
+        "returns": "11"
+      },
+      "rules": [
+        "areaCode.R3"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "anatel-pgcn",
+        "locator": "CO_MUNICIPIO 3550308, CN 11 (São Paulo, SP)"
+      }
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0004",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        "  1100015 "
+      ],
+      "expect": {
+        "returns": "69"
+      },
+      "rules": [
+        "areaCode.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "areaCode.R3"
+      }
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0005",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        "1100 015"
+      ],
+      "expect": {
+        "returns": "69"
+      },
+      "rules": [
+        "areaCode.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "areaCode.R3"
+      }
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0006",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        "1100-015"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "areaCode.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "areaCode.R3"
+      }
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0007",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        "110001"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "areaCode.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "areaCode.R3"
+      }
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0008",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        "11000150"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "areaCode.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "areaCode.R3"
+      }
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0009",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        "9999999"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "areaCode.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "areaCode.R3"
+      }
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0010",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        "1100015 "
+      ],
+      "expect": {
+        "returns": "69"
+      },
+      "rules": [
+        "areaCode.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0011",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        "　1100015"
+      ],
+      "expect": {
+        "returns": "69"
+      },
+      "rules": [
+        "areaCode.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0012",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        "1100015"
+      ],
+      "expect": {
+        "returns": "69"
+      },
+      "rules": [
+        "areaCode.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0013",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        "1100015\n"
+      ],
+      "expect": {
+        "returns": "69"
+      },
+      "rules": [
+        "areaCode.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0014",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        "﻿1100015"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "areaCode.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0015",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        "\u001c1100015"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "areaCode.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0016",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        "１１００００１５"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "areaCode.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0017",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        null
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "areaCode.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NULL-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0018",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "areaCode.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NULL-1"
+      }
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0019",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        1100015
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "areaCode.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0020",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        "                                                                                                                                                                                                                                                         1100015"
+      ],
+      "expect": {
+        "returns": "69"
+      },
+      "rules": [
+        "areaCode.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0021",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        "                                                                                                                                                                                                                                                          1100015"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "areaCode.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0001",
+      "fn": "areaCode.getInfo",
+      "args": [
+        "11"
+      ],
+      "expect": {
+        "returns": {
+          "ddd": "11",
+          "states": [
+            "SP"
+          ]
+        }
+      },
+      "rules": [
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "anatel-pgcn",
+        "locator": "CN 11, SG_UF SP"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0002",
+      "fn": "areaCode.getInfo",
+      "args": [
+        "42"
+      ],
+      "expect": {
+        "returns": {
+          "ddd": "42",
+          "states": [
+            "PR",
+            "SC"
+          ]
+        }
+      },
+      "rules": [
+        "areaCode.R4",
+        "areaCode.R6"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "anatel-pgcn",
+        "locator": "CN 42, SG_UF PR and SC"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0003",
+      "fn": "areaCode.getInfo",
+      "args": [
+        "61"
+      ],
+      "expect": {
+        "returns": {
+          "ddd": "61",
+          "states": [
+            "DF",
+            "GO"
+          ]
+        }
+      },
+      "rules": [
+        "areaCode.R4",
+        "areaCode.R6"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "anatel-pgcn",
+        "locator": "CN 61, SG_UF DF and GO"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0004",
+      "fn": "areaCode.getInfo",
+      "args": [
+        "47"
+      ],
+      "expect": {
+        "returns": {
+          "ddd": "47",
+          "states": [
+            "PR",
+            "SC"
+          ]
+        }
+      },
+      "rules": [
+        "areaCode.R4",
+        "areaCode.R6"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "anatel-pgcn",
+        "locator": "CN 47, SG_UF PR and SC"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0005",
+      "fn": "areaCode.getInfo",
+      "args": [
+        "49"
+      ],
+      "expect": {
+        "returns": {
+          "ddd": "49",
+          "states": [
+            "PR",
+            "SC"
+          ]
+        }
+      },
+      "rules": [
+        "areaCode.R4",
+        "areaCode.R6"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "anatel-pgcn",
+        "locator": "CN 49, SG_UF PR and SC"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0006",
+      "fn": "areaCode.getInfo",
+      "args": [
+        " 11 "
+      ],
+      "expect": {
+        "returns": {
+          "ddd": "11",
+          "states": [
+            "SP"
+          ]
+        }
+      },
+      "rules": [
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "areaCode.R4"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0007",
+      "fn": "areaCode.getInfo",
+      "args": [
+        "1 1"
+      ],
+      "expect": {
+        "returns": {
+          "ddd": "11",
+          "states": [
+            "SP"
+          ]
+        }
+      },
+      "rules": [
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "areaCode.R4"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0008",
+      "fn": "areaCode.getInfo",
+      "args": [
+        " 11"
+      ],
+      "expect": {
+        "returns": {
+          "ddd": "11",
+          "states": [
+            "SP"
+          ]
+        }
+      },
+      "rules": [
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0009",
+      "fn": "areaCode.getInfo",
+      "args": [
+        "11\n"
+      ],
+      "expect": {
+        "returns": {
+          "ddd": "11",
+          "states": [
+            "SP"
+          ]
+        }
+      },
+      "rules": [
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0010",
+      "fn": "areaCode.getInfo",
+      "args": [
+        "10"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "areaCode.R1",
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "areaCode.R1"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0011",
+      "fn": "areaCode.getInfo",
+      "args": [
+        "20"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "areaCode.R1",
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "areaCode.R1"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0012",
+      "fn": "areaCode.getInfo",
+      "args": [
+        "00"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "areaCode.R1",
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "areaCode.R1"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0013",
+      "fn": "areaCode.getInfo",
+      "args": [
+        "9"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "areaCode.R4"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0014",
+      "fn": "areaCode.getInfo",
+      "args": [
+        "091"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "areaCode.R4"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0015",
+      "fn": "areaCode.getInfo",
+      "args": [
+        "   "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "areaCode.R4"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0016",
+      "fn": "areaCode.getInfo",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-6"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0017",
+      "fn": "areaCode.getInfo",
+      "args": [
+        "﻿11"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0018",
+      "fn": "areaCode.getInfo",
+      "args": [
+        "\u001c11"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0019",
+      "fn": "areaCode.getInfo",
+      "args": [
+        "１１"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0020",
+      "fn": "areaCode.getInfo",
+      "args": [
+        null
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "areaCode.getInfo.0021",
+      "fn": "areaCode.getInfo",
+      "args": [
+        11
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "areaCode.getInfo.0022",
+      "fn": "areaCode.getInfo",
+      "args": [
+        "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "areaCode.listByState.0001",
+      "fn": "areaCode.listByState",
+      "args": [
+        "DF"
+      ],
+      "expect": {
+        "returns": [
+          "61"
+        ]
+      },
+      "rules": [
+        "areaCode.R5"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "anatel-pgcn",
+        "locator": "SG_UF DF: CN 61"
+      }
+    },
+    {
+      "id": "areaCode.listByState.0002",
+      "fn": "areaCode.listByState",
+      "args": [
+        "df"
+      ],
+      "expect": {
+        "returns": [
+          "61"
+        ]
+      },
+      "rules": [
+        "areaCode.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      }
+    },
+    {
+      "id": "areaCode.listByState.0003",
+      "fn": "areaCode.listByState",
+      "args": [
+        " sp "
+      ],
+      "expect": {
+        "returns": [
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19"
+        ]
+      },
+      "rules": [
+        "areaCode.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      }
+    },
+    {
+      "id": "areaCode.listByState.0004",
+      "fn": "areaCode.listByState",
+      "args": [
+        "PR"
+      ],
+      "expect": {
+        "returns": [
+          "41",
+          "42",
+          "43",
+          "44",
+          "45",
+          "46",
+          "47",
+          "49"
+        ]
+      },
+      "rules": [
+        "areaCode.R5",
+        "areaCode.R6"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "anatel-pgcn",
+        "locator": "SG_UF PR: CN 41 to 49 that have PR rows"
+      }
+    },
+    {
+      "id": "areaCode.listByState.0005",
+      "fn": "areaCode.listByState",
+      "args": [
+        "SC"
+      ],
+      "expect": {
+        "returns": [
+          "42",
+          "47",
+          "48",
+          "49"
+        ]
+      },
+      "rules": [
+        "areaCode.R5",
+        "areaCode.R6"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "anatel-pgcn",
+        "locator": "SG_UF SC"
+      }
+    },
+    {
+      "id": "areaCode.listByState.0006",
+      "fn": "areaCode.listByState",
+      "args": [
+        "AC"
+      ],
+      "expect": {
+        "returns": [
+          "68"
+        ]
+      },
+      "rules": [
+        "areaCode.R5"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "anatel-pgcn",
+        "locator": "SG_UF AC: CN 68"
+      }
+    },
+    {
+      "id": "areaCode.listByState.0007",
+      "fn": "areaCode.listByState",
+      "args": [
+        "XX"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "areaCode.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "areaCode.R5"
+      }
+    },
+    {
+      "id": "areaCode.listByState.0008",
+      "fn": "areaCode.listByState",
+      "args": [
+        "S P"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "areaCode.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      }
+    },
+    {
+      "id": "areaCode.listByState.0009",
+      "fn": "areaCode.listByState",
+      "args": [
+        "SP1"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "areaCode.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      }
+    },
+    {
+      "id": "areaCode.listByState.0010",
+      "fn": "areaCode.listByState",
+      "args": [
+        "ＳＰ"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "areaCode.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      }
+    },
+    {
+      "id": "areaCode.listByState.0011",
+      "fn": "areaCode.listByState",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "areaCode.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      }
+    },
+    {
+      "id": "areaCode.listByState.0012",
+      "fn": "areaCode.listByState",
+      "args": [
+        null
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "areaCode.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "areaCode.listByState.0013",
+      "fn": "areaCode.listByState",
+      "args": [
+        "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "areaCode.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      }
+    },
+    {
+      "id": "areaCode.getByMunicipalityCode.0022",
+      "fn": "areaCode.getByMunicipalityCode",
+      "args": [
+        "2929750"
+      ],
+      "expect": {
+        "returns": "71"
+      },
+      "rules": [
+        "areaCode.R3",
+        "areaCode.R7"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "anatel-pgcn",
+        "locator": "CO_MUNICIPIO 2929750 (Saubara, BA): the VIGENTE Não row (CN 75, DT_FIM_VIGENCIA 01/09/2012) is not used; the current row gives CN 71"
+      }
+    }
+  ]
+}

@@ -32,10 +32,26 @@ func init() {
 			}
 			return cep.Generate(opts...), nil
 		},
+		"cep.parse": func(a []any, _ map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			return cep.Parse(v0)
+		},
+		"cep.getState": func(a []any, _ map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			return cep.GetState(v0)
+		},
 	})
 	maps.Copy(optionKeys, map[string][]string{
 		"cep.format":   {},
 		"cep.generate": {"formatted"},
+		"cep.getState": {},
 		"cep.isValid":  {},
+		"cep.parse":    {},
 	})
 }
