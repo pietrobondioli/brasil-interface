@@ -1072,6 +1072,29 @@
       }
     },
     {
+      "id": "areaCode.getInfo.0023",
+      "fn": "areaCode.getInfo",
+      "args": [
+        "                                                                                                                                                                                                                                                              61"
+      ],
+      "expect": {
+        "returns": {
+          "ddd": "61",
+          "states": [
+            "DF",
+            "GO"
+          ]
+        }
+      },
+      "rules": [
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
       "id": "areaCode.listByState.0001",
       "fn": "areaCode.listByState",
       "args": [

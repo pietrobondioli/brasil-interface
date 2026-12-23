@@ -63,6 +63,22 @@ def test_format_raises_invalid_input_naming_the_rule_broken(value: str, rule: st
     assert caught.value.rule == rule
 
 
+@pytest.mark.parametrize(
+    ("value", "rule"),
+    [
+        ("0000", "cep.R1"),
+        ("0000/000", "cep.R2"),
+    ],
+)
+def test_get_state_checks_the_shape_before_the_range(value: str, rule: str) -> None:
+    """A wrong shape is invalid_input even when it sorts below 01000000 (R1 to R3 before R21)."""
+    with pytest.raises(BrasilInterfaceError) as caught:
+        cep.get_state(value)
+    assert caught.value.kind == ErrorKind.INVALID_INPUT
+    assert caught.value.function == "cep.getState"
+    assert caught.value.rule == rule
+
+
 def test_generate_returns_a_valid_cep() -> None:
     """Generated values are 8 digits and pass isValid (R7)."""
     for _ in range(50):

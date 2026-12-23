@@ -47,6 +47,16 @@ class AreaCodeTest {
   }
 
   @Test
+  void getInfoRaisesInvalidInputOver256CodePoints() {
+    // 255 spaces and 61 are 257 code points before trim (C-NORM-8), so the cap rejects them.
+    BrasilInterfaceException over =
+        assertThrows(
+            BrasilInterfaceException.class, () -> AreaCode.getInfo(" ".repeat(255) + "61"));
+    assertEquals(ErrorKind.INVALID_INPUT, over.getKind());
+    assertEquals("areaCode.R4", over.getRule());
+  }
+
+  @Test
   void listByStateIsTheDddsOfTheUf() {
     assertEquals(
         List.of("41", "42", "43", "44", "45", "46", "47", "49"), AreaCode.listByState(" pr "));
