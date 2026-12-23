@@ -9,6 +9,9 @@ class ClassTribTest < Minitest::Test
     assert CLASS_TRIB.valid?("000001")
     assert CLASS_TRIB.valid?(" 410999 ")
     assert CLASS_TRIB.valid?("41 0999")
+  end
+
+  def test_accepts_another_code_of_the_table
     assert CLASS_TRIB.valid?("000006")
   end
 

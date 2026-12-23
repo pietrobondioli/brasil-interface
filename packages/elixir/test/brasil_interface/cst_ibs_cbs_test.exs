@@ -18,7 +18,11 @@ defmodule BrasilInterface.CstIbsCbsTest do
   end
 
   test "get returns the record of a code, and nil for an unknown one" do
-    assert CstIbsCbs.get("410") == %CstIbsCbs.Info{code: "410", description: "Imunidade e não incidência"}
+    assert CstIbsCbs.get("410") == %CstIbsCbs.Info{
+             code: "410",
+             description: "Imunidade e não incidência"
+           }
+
     assert CstIbsCbs.get("001") == nil
     assert CstIbsCbs.get(nil) == nil
   end

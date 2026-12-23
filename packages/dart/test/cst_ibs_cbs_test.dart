@@ -2,8 +2,7 @@ import 'package:brasil_interface/cst_ibs_cbs.dart' as cst_ibs_cbs;
 import 'package:test/test.dart';
 
 void main() {
-  test('accepts the three digits of a code, with spaces at any place and at the '
-      'ends', () {
+  test('accepts three digits with spaces at any place and at the ends', () {
     expect(cst_ibs_cbs.isValid('830'), isTrue);
     expect(cst_ibs_cbs.isValid(' 410 '), isTrue);
     expect(cst_ibs_cbs.isValid('4 10'), isTrue);

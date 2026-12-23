@@ -9,6 +9,9 @@ class NcmTest < Minitest::Test
     assert NCM.valid?("0101.21.00")
     assert NCM.valid?("01012100")
     assert NCM.valid?("0101 21 00")
+  end
+
+  def test_accepts_an_item_with_other_separators_and_spaces
     assert NCM.valid?("01.01.21.00")
     assert NCM.valid?(" 9706.90.00 ")
   end

@@ -10,7 +10,7 @@ import 'package:brasil_interface/src/normalise.dart';
 /// What [get] returns for a code of the table.
 final class CstIbsCbsInfo {
   /// Creates the record of one code.
-  const CstIbsCbsInfo({required this.code, required this.description});
+  const new({required this.code, required this.description});
 
   /// The three-digit code.
   final String code;

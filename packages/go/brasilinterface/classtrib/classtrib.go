@@ -9,9 +9,11 @@ import (
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
+const rule1 = "classTrib.R1"
+
 // shape is the normalisation of R1. Only the space is a separator (C-NORM-3); any other character is invalid.
 var shape = &norm.Shape{
-	Rule: "classTrib.R1", OtherRule: "classTrib.R1", LetterRule: "classTrib.R1",
+	Rule: rule1, OtherRule: rule1, LetterRule: rule1,
 	Separators: " ", Alphabet: check.Decimal, Lengths: []int{6},
 }
 

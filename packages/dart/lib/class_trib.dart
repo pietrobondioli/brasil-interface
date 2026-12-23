@@ -4,18 +4,13 @@
 /// Import with a prefix: `import 'package:brasil_interface/class_trib.dart' as class_trib;`
 library;
 
-import 'package:brasil_interface/src/errors.dart';
 import 'package:brasil_interface/src/generated/class_trib_data.dart';
 import 'package:brasil_interface/src/normalise.dart';
 
 /// What [get] returns for a code of the table.
 final class ClassTribInfo {
   /// Creates the record of one code.
-  const ClassTribInfo({
-    required this.code,
-    required this.description,
-    required this.cst,
-  });
+  const new({required this.code, required this.description, required this.cst});
 
   /// The six-digit code.
   final String code;

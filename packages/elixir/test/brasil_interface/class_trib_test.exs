@@ -34,7 +34,8 @@ defmodule BrasilInterface.ClassTribTest do
   test "get gives nil for an unknown code, a malformed key and a value that is not text" do
     assert ClassTrib.get("000007") == nil
     assert ClassTrib.get("000-001") == nil
-    assert ClassTrib.get(String.duplicate("0", 257)) == nil
+    long = String.duplicate("0", 257)
+    assert ClassTrib.get(long) == nil
     assert ClassTrib.get(nil) == nil
   end
 end

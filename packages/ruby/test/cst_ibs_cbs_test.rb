@@ -20,9 +20,12 @@ class CstIbsCbsTest < Minitest::Test
     refute CST_IBS_CBS.valid?("4" * 257)
   end
 
-  def test_get_returns_the_record_and_nil_for_an_unknown_code
+  def test_get_returns_the_record_of_a_code
     assert_equal({code: "410", description: "Imunidade e não incidência"}, CST_IBS_CBS.get("410").to_h)
     assert_equal "Suspensão", CST_IBS_CBS.get("550").description
+  end
+
+  def test_get_returns_nil_for_an_unknown_code
     assert_nil CST_IBS_CBS.get("001")
     assert_nil CST_IBS_CBS.get(nil)
   end

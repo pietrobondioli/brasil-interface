@@ -9,7 +9,7 @@ module BrasilInterface
     # C-NORM-3: the dot and the space are removed, at any position. Every value of the wrong shape breaks R1 (DEC-242).
     SHAPE = Normalise::Shape.new(rule: "ncm.R1", separators: ". ", pattern: /\A[0-9]{8}\z/, upper: false)
     MASK = "dddd.dd.dd"
-    ITEMS = Tables::NCM_NCM.to_h { |(code)| [code.delete("."), true] }.freeze
+    ITEMS = Tables::NCM_NCM.to_h { |row| [row[0].delete("."), true] }.freeze
 
     module_function
 
