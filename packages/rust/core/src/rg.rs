@@ -461,4 +461,20 @@ mod tests {
         .unwrap_err();
         assert_eq!((error.kind.as_str(), error.rule), ("unsupported", "rg.R10"));
     }
+
+    #[test]
+    fn an_unspecified_uf_draws_each_of_the_three_rules() {
+        let (mut mg, mut sp, mut rj) = (false, false, false);
+        for _ in 0..300 {
+            let value = generate().unwrap_or_default();
+            // An SP value always passes the SP check, and an RJ value always passes the RJ one.
+            // A value that passes only one of them can come from that rule alone.
+            let sp_ok = is_valid(&value, "SP") == Ok(true);
+            let rj_ok = is_valid(&value, "RJ") == Ok(true);
+            mg |= value.starts_with('M');
+            sp |= sp_ok && !rj_ok;
+            rj |= rj_ok && !sp_ok;
+        }
+        assert!(mg && sp && rj);
+    }
 }

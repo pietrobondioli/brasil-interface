@@ -160,6 +160,17 @@ internal static class Data
             ["99"] = "MA",
         };
 
+    // state.R3
+    internal static readonly IReadOnlyDictionary<string, string> StateRegions =
+        new Dictionary<string, string>
+        {
+            ["CO"] = "Centro-Oeste",
+            ["N"] = "Norte",
+            ["NE"] = "Nordeste",
+            ["S"] = "Sul",
+            ["SE"] = "Sudeste",
+        };
+
     // voterId.R3
     internal static readonly IReadOnlyDictionary<string, string> VoterIdUfCodes =
         new Dictionary<string, string>

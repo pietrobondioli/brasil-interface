@@ -8,13 +8,13 @@ const Set<String> _ufs = {
 };
 final RegExp _twoLetters = RegExp(r'^[A-Za-z]{2}$');
 
-/// The canonical UF of an argument or option, or `invalid_argument`
-/// (C-NORM-9).
-String ufOf(String fn, String value) {
+/// The canonical UF of an argument or option, or `invalid_argument` naming
+/// [rule] (C-NORM-9 unless a domain has its own rule for a bad UF).
+String ufOf(String fn, String value, [String rule = 'C-NORM-9']) {
   final code = trim(value);
   final uf = code.toUpperCase();
   if (!_twoLetters.hasMatch(code) || !_ufs.contains(uf)) {
-    throw badArgument(fn, 'uf', 'C-NORM-9', 'uf is not one of the 27 codes');
+    throw badArgument(fn, 'uf', rule, 'uf is not one of the 27 codes');
   }
   return uf;
 }

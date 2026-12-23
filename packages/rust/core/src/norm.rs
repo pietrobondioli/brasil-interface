@@ -36,6 +36,23 @@ pub fn collapse(s: &str) -> String {
     words.join(" ")
 }
 
+/// The form two names are compared in: one space between words, no accents, ASCII lower case
+/// (C-NORM-10). Accents fold by this table and nothing else.
+pub fn fold(name: &str) -> String {
+    collapse(name)
+        .chars()
+        .map(|c| match c {
+            'á' | 'à' | 'â' | 'ã' | 'ä' | 'Á' | 'À' | 'Â' | 'Ã' | 'Ä' => 'a',
+            'ç' | 'Ç' => 'c',
+            'é' | 'ê' | 'É' | 'Ê' => 'e',
+            'í' | 'Í' => 'i',
+            'ó' | 'ô' | 'õ' | 'Ó' | 'Ô' | 'Õ' => 'o',
+            'ú' | 'ü' | 'Ú' | 'Ü' => 'u',
+            other => other.to_ascii_lowercase(),
+        })
+        .collect()
+}
+
 /// `value` trimmed, or `None` when it is over the cap (C-NORM-8).
 pub fn bounded(value: &str) -> Option<&str> {
     value.chars().nth(MAX_CHARS).is_none().then(|| trim(value))

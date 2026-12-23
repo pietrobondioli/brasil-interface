@@ -47,6 +47,11 @@ def test_ts_type_rejects_an_unknown_type() -> None:
         ts.ts_type("blob", make_domain([]))
 
 
+def test_ts_keys_are_bare_only_when_identifiers() -> None:
+    assert ts.object_key("CO") == "CO"
+    assert ts.object_key("11") == '"11"'
+
+
 def test_rust_wraps_what_does_not_fit_on_a_line() -> None:
     long = [f"&parameter_number_{i}" for i in range(8)]
     assert rust.pin(["&str"], "bool", "m::f") == ["const _: fn(&str) -> bool = m::f;"]

@@ -28,7 +28,9 @@ import {
   licensePlate,
   nfeKey,
   nfseKey,
+  passport,
   rg,
+  state,
 } from '@brasil-interface/core';
 
 export interface RunInput {
@@ -84,6 +86,8 @@ export const OFFLINE_DOMAINS = new Set([
   'cest',
   'cst',
   'csosn',
+  'state',
+  'passport',
 ]);
 
 async function runCore(domain: string, op: string, i: RunInput): Promise<unknown> {
@@ -302,6 +306,28 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
       return licensePlate.getFormat(i.value);
     case 'licensePlate.convertToMercosul':
       return licensePlate.convertToMercosul(i.value);
+    case 'state.getByIbgeCode':
+      return state.getByIbgeCode(i.value);
+    case 'state.getNameByCode':
+      return state.getNameByCode(i.value);
+    case 'state.getCodeByName':
+      return state.getCodeByName(i.value);
+    case 'state.getTimezone':
+      return state.getTimezone(i.value);
+    case 'state.list':
+      return state.list();
+    case 'state.listByRegion':
+      return state.listByRegion(i.value);
+    case 'state.getRegions':
+      return state.getRegions();
+    case 'passport.isValid':
+      return passport.isValid(i.value);
+    case 'passport.format':
+      return passport.format(i.value);
+    case 'passport.parse':
+      return passport.parse(i.value);
+    case 'passport.generate':
+      return passport.generate();
     default:
       throw new Error(`Unsupported offline operation: ${key}`);
   }
