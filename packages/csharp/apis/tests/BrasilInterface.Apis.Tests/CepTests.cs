@@ -136,6 +136,20 @@ public class CepTests
     }
 
     [Fact]
+    public async Task ACepErrorNamesItsFieldAndRule()
+    {
+        using var script = new Script();
+        BrasilInterfaceApiException over = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetAddressInfoAsync(new string('1', 257), (Cep.GetAddressInfoOptions?)null, script.Http));
+        Assert.Equal("cep", over.Field);
+        Assert.Equal("C-NORM-8", over.Rule);
+
+        BrasilInterfaceApiException short7 = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetAddressInfoAsync("1234567", (Cep.GetAddressInfoOptions?)null, script.Http));
+        Assert.Equal("cep", short7.Field);
+        Assert.Equal("cep.R9", short7.Rule);
+        Assert.Empty(script.Uris);
+    }
+
+    [Fact]
     public async Task TheCapCountsCodePointsBeforeTrimAndANullCepIsNotOverIt()
     {
         using var fake = new Script(Script.Reply(200, """{"cep":"01001000","uf":"SP","localidade":"a","bairro":"b","logradouro":"c"}"""));

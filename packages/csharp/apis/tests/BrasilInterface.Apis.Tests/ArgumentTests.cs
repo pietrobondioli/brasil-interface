@@ -6,6 +6,36 @@ namespace BrasilInterface.Apis.Tests;
 public class ArgumentTests
 {
     [Fact]
+    public async Task TheSeriesAndTheRangeErrorsNameTheirFieldAndRule()
+    {
+        using var script = new Script();
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BcbSgs.GetSeriesAsync(0, "2024-01-01", "2024-01-01", null, script.Http));
+        Assert.Equal("code", error.Field);
+        Assert.Equal("bcbSgs.R1", error.Rule);
+
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BcbSgs.GetSeriesAsync(433, "2024-02-01", "2024-01-01", null, script.Http));
+        Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
+        Assert.Equal("startDate", error.Field);
+        Assert.Equal("bcbSgs.R2", error.Rule);
+        Assert.Empty(script.Uris);
+    }
+
+    [Fact]
+    public async Task AnUnknownUfAndAMalformedCodeNameTheirFieldAndRule()
+    {
+        using var script = new Script();
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.ListMunicipalitiesAsync("XX", null, script.Http));
+        Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
+        Assert.Equal("uf", error.Field);
+        Assert.Equal("C-NORM-9", error.Rule);
+
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.GetMunicipalityAsync("123456", null, script.Http));
+        Assert.Equal("code", error.Field);
+        Assert.Equal("ibge.R2", error.Rule);
+        Assert.Empty(script.Uris);
+    }
+
+    [Fact]
     public async Task TheSeriesCodeIsFromOneToTheLargestSafeInteger()
     {
         using var script = new Script(Script.Reply(200, "[]"), Script.Reply(200, "[]"));

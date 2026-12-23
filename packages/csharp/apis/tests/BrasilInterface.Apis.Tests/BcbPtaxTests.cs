@@ -9,6 +9,30 @@ public class BcbPtaxTests
     private const string Closing = "{\"cotacaoCompra\":4.9931,\"cotacaoVenda\":4.9937,\"dataHoraCotacao\":\"2024-03-15 15:16:04.201\",\"tipoBoletim\":\"Fechamento PTAX\"}";
 
     [Fact]
+    public async Task EveryPtaxErrorNamesItsRule()
+    {
+        using var script = new Script();
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BcbPtax.GetRateAsync("US", "2024-03-15", null, script.Http));
+        Assert.Equal("bcbPtax.R1", error.Rule);
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BcbPtax.GetRateAsync(new string('U', 257), "2024-03-15", null, script.Http));
+        Assert.Equal("bcbPtax.R1", error.Rule);
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BcbPtax.GetRateAsync("U" + (char)0xD800 + "D", "2024-03-15", null, script.Http));
+        Assert.Equal("bcbPtax.R1", error.Rule);
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BcbPtax.GetRateAsync("USD", "2026-02-30", null, script.Http));
+        Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
+        Assert.Equal("date", error.Field);
+        Assert.Equal("bcbPtax.R2", error.Rule);
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BcbPtax.GetRateAsync("USD", "2024-03-15", new ClientOptions { Timeout = TimeSpan.Zero }, script.Http));
+        Assert.Equal("C-NET-2", error.Rule);
+        Assert.Empty(script.Uris);
+
+        using var missing = new Script(Script.Reply(404, ""));
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BcbPtax.GetRateAsync("USD", "2024-03-15", null, missing.Http));
+        Assert.Equal(ApiErrorKind.NotFound, error.Kind);
+        Assert.Equal("bcbPtax.R6", error.Rule);
+    }
+
+    [Fact]
     public async Task TheClosingBulletinGivesTheRateWithItsDecimalText()
     {
         using var script = new Script(Script.Reply(200, "{\"value\":[{\"tipoBoletim\":\"Abertura\",\"dataHoraCotacao\":\"2024-03-15 10:00\"}," + Closing + "]}"));

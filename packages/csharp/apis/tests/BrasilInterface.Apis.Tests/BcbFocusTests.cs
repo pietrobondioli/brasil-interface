@@ -63,6 +63,25 @@ public class BcbFocusTests
     }
 
     [Fact]
+    public async Task TheIndicatorErrorsNameRuleR1AndA404NamesRuleR6()
+    {
+        using var script = new Script();
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BcbFocus.GetExpectationsAsync(null, null, script.Http));
+        Assert.Equal("bcbFocus.R1", error.Rule);
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BcbFocus.GetExpectationsAsync(new string('x', 257), null, script.Http));
+        Assert.Equal("bcbFocus.R1", error.Rule);
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BcbFocus.GetExpectationsAsync("  ", null, script.Http));
+        Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
+        Assert.Equal("bcbFocus.R1", error.Rule);
+        Assert.Empty(script.Uris);
+
+        using var missing = new Script(Script.Reply(404, ""));
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BcbFocus.GetExpectationsAsync("IPCA", null, missing.Http));
+        Assert.Equal(ApiErrorKind.NotFound, error.Kind);
+        Assert.Equal("bcbFocus.R6", error.Rule);
+    }
+
+    [Fact]
     public async Task AnIndicatorThatIsNotTextOrHasALoneSurrogateIsInvalidInput()
     {
         using var script = new Script();

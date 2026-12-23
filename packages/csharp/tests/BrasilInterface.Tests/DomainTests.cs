@@ -5,6 +5,15 @@ namespace BrasilInterface.Tests;
 
 public class CpfTests
 {
+    [Fact]
+    public void FormatNamesTheShapeRuleAndGetInfoNamesTheAllSameRule()
+    {
+        Assert.Equal("cpf.R1", Assert.Throws<BrasilInterfaceException>(() => Cpf.Format("1234")).Rule);
+        BrasilInterfaceException e = Assert.Throws<BrasilInterfaceException>(() => Cpf.GetInfo("11111111111"));
+        Assert.Equal(ErrorKind.InvalidInput, e.Kind);
+        Assert.Equal("cpf.R5", e.Rule);
+    }
+
     private static readonly string[] DfGoMsMtTo = ["DF", "GO", "MS", "MT", "TO"];
 
     [Theory]
@@ -166,6 +175,14 @@ public class CnpjTests
 
 public class IeTests
 {
+    [Fact]
+    public void FormatNamesTheShapeRuleOfSaoPaulo() =>
+        Assert.Equal("ie.R2", Assert.Throws<BrasilInterfaceException>(() => Ie.Format("1234", "SP")).Rule);
+
+    [Fact]
+    public void GenerateRefusesNullOptionsByFunction() =>
+        Assert.Equal("ie.generate", Assert.Throws<BrasilInterfaceException>(() => Ie.Generate(null)).Function);
+
     private static readonly string[] UfsOnHold =
     [
         "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB",
@@ -251,6 +268,10 @@ public class IeTests
 public class PisTests
 {
     [Fact]
+    public void FormatNamesTheLengthRule() =>
+        Assert.Equal("pis.R1", Assert.Throws<BrasilInterfaceException>(() => Pis.Format("1234")).Rule);
+
+    [Fact]
     public void IsValidRejectsAllZeros()
     {
         Assert.True(Pis.IsValid("100.27230.88-8"));
@@ -291,6 +312,10 @@ public class PisTests
 
 public class CnhTests
 {
+    [Fact]
+    public void ParseNamesTheLengthRule() =>
+        Assert.Equal("cnh.R1", Assert.Throws<BrasilInterfaceException>(() => Cnh.Parse("1234567890")).Rule);
+
     [Theory]
     [InlineData("62472927637")]
     [InlineData("54321987682")]
@@ -321,6 +346,16 @@ public class CnhTests
 
 public class VoterIdTests
 {
+    [Fact]
+    public void ParseNamesTheLengthRuleAndGetInfoNamesTheUfAndCheckDigitRules()
+    {
+        Assert.Equal("voterId.R1", Assert.Throws<BrasilInterfaceException>(() => VoterId.Parse("12345")).Rule);
+        Assert.Equal("voterId.R4", Assert.Throws<BrasilInterfaceException>(() => VoterId.GetInfo("123456780000")).Rule);
+        BrasilInterfaceException dv = Assert.Throws<BrasilInterfaceException>(() => VoterId.GetInfo("102345670389"));
+        Assert.Equal("voterId.R8", dv.Rule);
+        Assert.Equal("voterId.getInfo", dv.Function);
+    }
+
     [Fact]
     public void GetInfoReturnsUfAndRejectsBadCheckDigitWithInvalidCheckDigit()
     {
@@ -370,6 +405,13 @@ public class VoterIdTests
 
 public class RenavamTests
 {
+    [Fact]
+    public void SpacesInsideTheCodeAreIgnored()
+    {
+        string code = Renavam.Generate();
+        Assert.True(Renavam.IsValid(code.Insert(4, " ")));
+    }
+
     [Fact]
     public void NineDigitCodesArePaddedToEleven()
     {

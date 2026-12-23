@@ -6,6 +6,15 @@ namespace BrasilInterface.Tests;
 /// <summary>rg: the per-UF shapes and check digits, the options and UF order of each call, and the rule each raise names.</summary>
 public class RgTests
 {
+    [Fact]
+    public void AnUnknownUfNamesRuleR1AndGenerateNamesItsFunction()
+    {
+        Assert.Equal("rg.R1", Assert.Throws<BrasilInterfaceException>(() => Rg.IsValid("12345678", "XX")).Rule);
+        Assert.Equal(ErrorKind.InvalidInput, Assert.Throws<BrasilInterfaceException>(() => Rg.Format("A2345678", "SP")).Kind);
+        Assert.Equal("rg.generate", Assert.Throws<BrasilInterfaceException>(() => Rg.Generate(null)).Function);
+        Assert.Equal("rg.R1", Assert.Throws<BrasilInterfaceException>(() => Rg.Parse("12345678", "XX")).Rule);
+    }
+
     private static readonly Rg.IsValidOptions NoCheck = new() { CheckDigit = false };
 
     private static BrasilInterfaceException Thrown(Action action) => Assert.Throws<BrasilInterfaceException>(action);

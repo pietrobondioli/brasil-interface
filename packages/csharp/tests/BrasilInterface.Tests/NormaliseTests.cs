@@ -50,6 +50,56 @@ public class NormaliseTests
     }
 
     [Fact]
+    public void CanonicalFoldsOnlyAsciiLettersOfUpperShapes()
+    {
+        Assert.Equal("AZB", Normalise.Canonical("azb", new Shape("", true, "AZB", [], "x.R1")));
+        Assert.Null(Normalise.Canonical("a", new Shape("", false, "AB", [], "x.R1")));
+    }
+
+    [Fact]
+    public void BrokenRuleDoesNotFoldLettersOfAShapeThatIsNotUpper()
+    {
+        Assert.Equal("x.R3", Normalise.BrokenRule("a", new Shape("", false, "AB", [], "x.R1")));
+    }
+
+    [Fact]
+    public void FoldCollapsesEachRunOfSpacesToOne()
+    {
+        Assert.Equal("a b", Normalise.Fold("a   b"));
+        Assert.Equal("ab", Normalise.Fold("ab"));
+    }
+
+    [Fact]
+    public void AnEmptyCellIsNullAndAnyOtherCellIsKept()
+    {
+        Assert.Null(Normalise.NullIfEmpty(""));
+        Assert.Equal("x", Normalise.NullIfEmpty("x"));
+    }
+
+    [Fact]
+    public void TheCapAllowsTwoHundredAndFiftySixCodePointsAndCountsAPairOnce()
+    {
+        Assert.Equal(Cpf.Format("52998224725"), Cpf.Format(new string(' ', 245) + "52998224725"));
+        Assert.Throws<BrasilInterfaceException>(() => Cpf.Format(new string(' ', 246) + "52998224725"));
+
+        var emoji = new System.Text.StringBuilder();
+        for (int i = 0; i < 200; i++)
+        {
+            emoji.Append("\U0001F600");
+        }
+
+        Assert.Equal("caepf.R2", Assert.Throws<BrasilInterfaceException>(() => Caepf.Format(emoji.ToString())).Rule);
+
+        emoji.Clear();
+        for (int i = 0; i < 256; i++)
+        {
+            emoji.Append("\U0001F600");
+        }
+
+        Assert.Equal("caepf.R2", Assert.Throws<BrasilInterfaceException>(() => Caepf.Format(emoji.ToString())).Rule);
+    }
+
+    [Fact]
     public void NullIsNotAValue()
     {
         Assert.False(Cpf.IsValid(null));

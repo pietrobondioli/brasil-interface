@@ -14,6 +14,31 @@ public class PixKeyTests
     public void GetInfoGivesTheTypeOfAValidKey(string value, string type) =>
         Assert.Equal(type, PixKey.GetInfo(value).Type);
 
+    [Fact]
+    public void GetInfoNamesTheRuleEachFormatBreaks()
+    {
+        string longEmail = "a@" + new string('b', 75) + ".com";
+        var cases = new (string? Value, string Rule)[]
+        {
+            (null, "pixKey.R1"),
+            ("1234567", "pixKey.R1"),
+            ("+5523912345678", "pixKey.R2"),
+            ("a b@c.com", "pixKey.R3"),
+            (longEmail, "pixKey.R3"),
+            ("52998224726", "pixKey.R4"),
+            ("1234567890a", "pixKey.R4"),
+            ("11222333000182", "pixKey.R5"),
+            ("1122233300018a", "pixKey.R5"),
+            (new string('x', 36), "pixKey.R6"),
+            ("@c.com", "pixKey.R9"),
+            ("a@b@c.com", "pixKey.R9"),
+        };
+        foreach ((string? value, string rule) in cases)
+        {
+            Assert.Equal(rule, Assert.Throws<BrasilInterfaceException>(() => PixKey.GetInfo(value)).Rule);
+        }
+    }
+
     [Theory]
     [InlineData("+5523987654321")]
     [InlineData("52998225725")]
