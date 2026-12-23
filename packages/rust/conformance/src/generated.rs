@@ -4,10 +4,12 @@
 mod bank;
 mod bcb_sgs;
 mod boleto;
+mod brasil_api;
 mod caepf;
 mod cbo;
 mod cei;
 mod cep;
+mod cep_apis;
 mod cest;
 mod cfop;
 mod cid10;

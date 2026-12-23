@@ -135,42 +135,52 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = license_plate::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = license_plate::format(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let formatted = request.flag("formatted")?;
-            let plate_format = match request.choice("plateFormat", "mercosul")? {
-                "mercosul" => license_plate::PlateFormat::Mercosul,
-                "legacy" => license_plate::PlateFormat::Legacy,
-                other => return Err(request.bad_choice("plateFormat", other)),
-            };
-            let options = license_plate::GenerateOptions {
-                formatted,
-                plate_format,
-            };
-            let result = license_plate::generate_with(options);
-            Ok(Value::from(result))
-        }
-        "getFormat" => {
-            let value = request.text(0)?;
-            let result = license_plate::get_format(value)?;
-            Ok(license_plate_license_plate_format(&result))
-        }
-        "convertToMercosul" => {
-            let value = request.text(0)?;
-            let result = license_plate::convert_to_mercosul(value)?;
-            Ok(Value::from(result))
-        }
+        "isValid" => call_license_plate_is_valid(request),
+        "format" => call_license_plate_format(request),
+        "generate" => call_license_plate_generate(request),
+        "getFormat" => call_license_plate_get_format(request),
+        "convertToMercosul" => call_license_plate_convert_to_mercosul(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_license_plate_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = license_plate::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_license_plate_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = license_plate::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_license_plate_generate(request: &Request) -> Result<Value, Failure> {
+    let formatted = request.flag("formatted")?;
+    let plate_format = match request.choice("plateFormat", "mercosul")? {
+        "mercosul" => license_plate::PlateFormat::Mercosul,
+        "legacy" => license_plate::PlateFormat::Legacy,
+        other => return Err(request.bad_choice("plateFormat", other)),
+    };
+    let options = license_plate::GenerateOptions {
+        formatted,
+        plate_format,
+    };
+    let result = license_plate::generate_with(options);
+    Ok(Value::from(result))
+}
+
+fn call_license_plate_get_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = license_plate::get_format(value)?;
+    Ok(license_plate_license_plate_format(&result))
+}
+
+fn call_license_plate_convert_to_mercosul(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = license_plate::convert_to_mercosul(value)?;
+    Ok(Value::from(result))
 }
 
 fn license_plate_license_plate_format(item: &license_plate::LicensePlateFormat) -> Value {

@@ -56,16 +56,20 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "format" => {
-            let value = request.text(0)?;
-            let result = cest::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = cest::parse(value)?;
-            Ok(Value::from(result))
-        }
+        "format" => call_cest_format(request),
+        "parse" => call_cest_parse(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cest_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cest::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cest_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cest::parse(value)?;
+    Ok(Value::from(result))
 }

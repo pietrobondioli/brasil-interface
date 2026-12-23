@@ -1,4 +1,5 @@
-import { type ClientOptions, clientOf, getJson, mismatch } from "../http.js";
+import { type ClientOptions, clientOf, getJson } from "../http.js";
+import { Item, by, listOf } from "../reply.js";
 import { codeOf, ufOf } from "../text.js";
 
 /** One of the five macro-regions of Brazil, as IBGE publishes it. */
@@ -43,52 +44,6 @@ export interface CnaeSubclass {
 
 const BASE_URL = "https://servicodados.ibge.gov.br";
 
-/** One object of a reply. A field that is missing or has the wrong type is `upstream` (R12). */
-class Item {
-  private readonly fn: string;
-  private readonly fields: Record<string, unknown>;
-
-  constructor(fn: string, value: unknown) {
-    if (typeof value !== "object" || value === null) {
-      throw mismatch(fn);
-    }
-    this.fn = fn;
-    this.fields = value as Record<string, unknown>;
-  }
-
-  item(name: string): Item {
-    return new Item(this.fn, this.fields[name]);
-  }
-
-  text(name: string): string {
-    return textOf(this.fn, this.fields[name]);
-  }
-
-  texts(name: string): string[] {
-    return arrayOf(this.fn, this.fields[name]).map((text) => textOf(this.fn, text));
-  }
-
-  /** The `id`, as text. The API writes it as a number or as text. */
-  id(): string {
-    const { id } = this.fields;
-    return textOf(this.fn, Number.isSafeInteger(id) ? String(id) : id);
-  }
-}
-
-function textOf(fn: string, value: unknown): string {
-  if (typeof value !== "string") {
-    throw mismatch(fn);
-  }
-  return value;
-}
-
-function arrayOf(fn: string, value: unknown): unknown[] {
-  if (!Array.isArray(value)) {
-    throw mismatch(fn);
-  }
-  return value;
-}
-
 function regionOf(raw: Item): Region {
   return { ibgeCode: raw.id(), code: raw.text("sigla"), name: raw.text("nome") };
 }
@@ -117,18 +72,9 @@ function cnaeOf(raw: Item): CnaeSubclass {
   };
 }
 
-function listOf<T>(fn: string, body: unknown, read: (raw: Item) => T): T[] {
-  return arrayOf(fn, body).map((item) => read(new Item(fn, item)));
-}
-
 /** A record, or null for the empty list the API gives for an unknown code (R11). */
 function oneOf<T>(fn: string, body: unknown, read: (raw: Item) => T): T | null {
   return Array.isArray(body) && body.length === 0 ? null : read(new Item(fn, body));
-}
-
-/** Text order of a key that is ASCII letters or digits (R10). */
-function by<T>(key: (item: T) => string): (a: T, b: T) => number {
-  return (a, b) => (key(a) < key(b) ? -1 : 1);
 }
 
 /** The 27 states and their regions, by UF. */

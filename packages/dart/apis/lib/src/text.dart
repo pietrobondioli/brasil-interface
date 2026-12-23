@@ -36,6 +36,40 @@ String trim(String s) {
   return String.fromCharCodes(runes.sublist(start, end));
 }
 
+/// [s] itself when it has at most 256 code points, counted before [trim]
+/// (C-NORM-8). Otherwise [kind] (`invalid_argument` by default) naming [field].
+/// A string that is not well-formed is `invalid_input` (C-NORM-1).
+String underCap(
+  String fn,
+  String field,
+  String s, {
+  ErrorKind kind = ErrorKind.invalidArgument,
+}) {
+  if (s.runes.length > 256) {
+    throw BrasilInterfaceApiException(
+      kind,
+      fn,
+      '$fn: $field is over 256 code points',
+      rule: 'C-NORM-8',
+      field: field,
+    );
+  }
+  if (!wellFormed(s)) {
+    throw BrasilInterfaceApiException(
+      ErrorKind.invalidInput,
+      fn,
+      '$fn: $field is not valid text',
+      rule: 'C-NORM-1',
+      field: field,
+    );
+  }
+  return s;
+}
+
+/// Whether [s] is well-formed Unicode: no surrogate without its pair. Such a
+/// string is not text (C-NORM-1).
+bool wellFormed(String s) => !s.runes.any((r) => r >= 0xD800 && r <= 0xDFFF);
+
 /// The canonical UF of [value], or `invalid_argument` (C-NORM-9).
 String ufOf(String fn, String value) {
   final code = trim(value);

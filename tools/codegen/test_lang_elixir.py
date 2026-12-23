@@ -108,8 +108,10 @@ def test_clause_lists_options_one_per_line_when_they_are_wide() -> None:
     options = [model.Option(f"{chr(97 + i)}" * 30, "bool", default=False) for i in range(3)]
     fn = make_fn(options=options)
     lines = elixir.clause(make_domain([fn]), fn)
-    assert "    {:ok, {call, [" in lines
-    assert "    ]}}" in lines
+    assert lines[lines.index("    {:ok,") - 1] == ""
+    assert "     {call," in lines
+    assert "        " + options[0].name + ": :boolean," in lines
+    assert "      ]}}" in lines
 
 
 def test_clause_rebinds_a_record_parameter_to_its_struct_on_its_own_line() -> None:

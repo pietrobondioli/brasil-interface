@@ -1,30 +1,18 @@
 module BrasilInterface
   module Ibge
-    private def self.list_of: [T] (String fn, untyped body) { (Item) -> T } -> Array[T]
-    private def list_of: [T] (String fn, untyped body) { (Item) -> T } -> Array[T]
-    private def self.array_of: (String fn, untyped value) -> Array[untyped]
-    private def array_of: (String fn, untyped value) -> Array[untyped]
-    private def self.one_of: [T] (String fn, untyped body) { (Item) -> T } -> T?
-    private def one_of: [T] (String fn, untyped body) { (Item) -> T } -> T?
-    private def self.uf_of: (String fn, untyped value) -> String
-    private def uf_of: (String fn, untyped value) -> String
+    private def self.one_of: [T] (String fn, untyped body) { (Apis::Item) -> T } -> T?
+    private def one_of: [T] (String fn, untyped body) { (Apis::Item) -> T } -> T?
     private def self.code_of: (String fn, untyped value) -> String
     private def code_of: (String fn, untyped value) -> String
-    private def self.trimmed: (untyped value) -> String
-    private def trimmed: (untyped value) -> String
-    private def self.state_of: (Item raw) -> State
-    private def state_of: (Item raw) -> State
-    private def self.region_of: (Item raw) -> Region
-    private def region_of: (Item raw) -> Region
-    private def self.municipality_of: (Item raw) -> Municipality
-    private def municipality_of: (Item raw) -> Municipality
-    private def self.cnae_of: (Item raw) -> CnaeSubclass
-    private def cnae_of: (Item raw) -> CnaeSubclass
+    private def self.state_of: (Apis::Item raw) -> State
+    private def state_of: (Apis::Item raw) -> State
+    private def self.region_of: (Apis::Item raw) -> Region
+    private def region_of: (Apis::Item raw) -> Region
+    private def self.municipality_of: (Apis::Item raw) -> Municipality
+    private def municipality_of: (Apis::Item raw) -> Municipality
+    private def self.cnae_of: (Apis::Item raw) -> CnaeSubclass
+    private def cnae_of: (Apis::Item raw) -> CnaeSubclass
     BASE_URL: String
-    MAX_SAFE: Numeric
-    INNER: Regexp
-    UFS: Array[String]
-    TWO_LETTERS: Regexp
     SEVEN_DIGITS: Regexp
   end
 end

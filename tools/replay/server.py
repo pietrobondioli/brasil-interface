@@ -140,7 +140,7 @@ class Server(ThreadingHTTPServer):
 
     daemon_threads = True
     # Tests run a whole case file at once. The default of 5 waiting connections drops some of them.
-    request_queue_size = 128
+    request_queue_size = 512
 
     def __init__(self) -> None:
         """Listen on a free port of 127.0.0.1."""

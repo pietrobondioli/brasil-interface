@@ -31,6 +31,8 @@ module BrasilInterface
       Reply = Data.define(:status, :retry_after, :text)
       # Where and how one call sends its requests. `fn` is the spec id its errors carry.
       Client = Data.define(:fn, :base_url, :timeout, :user_agent)
+      # The field a 400 from the service refuses, and the rule that says so (brasilApi.R2).
+      Refusal = Data.define(:field, :rule)
 
       module_function
 
@@ -64,13 +66,13 @@ module BrasilInterface
       end
 
       # GET with the retries of C-NET-3. Gives the reply of a 2xx or 404 status, and raises for any other.
-      def get(client, path, attempt = 0)
+      def get(client, path, attempt: 0, refusal: nil)
         failure = nil
         begin
           reply = fetch(client, path)
           return reply if reply.status == 404 || reply.status.between?(200, 299)
 
-          failure = ApiError.new(:upstream, client.fn, "C-ERR-2", "#{client.fn}: HTTP #{reply.status}")
+          failure = status_error(client.fn, reply.status, refusal)
           raise failure unless RETRY_STATUS.include?(reply.status)
         rescue ApiError => e
           raise unless %i[network timeout].include?(e.kind)
@@ -80,20 +82,48 @@ module BrasilInterface
         raise failure if WAITS[attempt].nil?
 
         sleep WAITS[attempt]
-        get(client, path, attempt + 1)
+        get(client, path, attempt: attempt + 1, refusal:)
       end
 
-      # The JSON of a 2xx reply. A 404 raises not_found.
-      def get_json(client, path)
-        reply = get(client, path)
+      # The error of a status that is neither 2xx nor 404: a 400 the refusal names is invalid_input, any other is upstream.
+      def status_error(fn, status, refusal)
+        if status == 400 && refusal
+          ApiError.new(:invalid_input, fn, refusal.rule, "#{fn}: refused by the service", field: refusal.field)
+        else
+          ApiError.new(:upstream, fn, "C-ERR-2", "#{fn}: HTTP #{status}")
+        end
+      end
+
+      # The JSON of a 2xx reply. A 404 raises not_found. With keep_numbers each number is read as its text.
+      def get_json(client, path, refusal: nil, keep_numbers: false)
+        reply = get(client, path, refusal:)
         raise ApiError.new(:not_found, client.fn, "C-ERR-2", "#{client.fn}: HTTP 404") if reply.status == 404
 
-        json_of(reply.text)
+        json_of(reply.text, keep_numbers:)
+      end
+
+      # The record of a 2xx reply, read by the block, or nil for a 404 reply (C-NULL-1).
+      def record_or_404(client, path, refusal: nil)
+        reply = get(client, path, refusal:)
+        return nil if reply.status == 404
+
+        yield Item.new(client.fn, json_of(reply.text))
+      end
+
+      # A string, or a JSON number. A string is matched first, so a number inside one is not a token. The closing
+      # quote is optional: an unclosed string then takes the rest of the body, so matching never restarts inside it.
+      JSON_TOKEN = /"(?:[^"\\]|\\.)*"?|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/
+
+      # The body with each JSON number written as {"\u0001": "<its text>"}, so JSON.parse keeps the digits of
+      # 0.0000001 and of 1e-3 (brasilApi.R18). Only an object with that key is a number; a string never is.
+      def numbers_as_text(body)
+        body.b.gsub(JSON_TOKEN) { |token| token.start_with?('"') ? token : %({"\\u0001":"#{token}"}) }
       end
 
       # The JSON of a reply body, or nil when it is not JSON. The parser lets invalid UTF-8 through.
-      def json_of(body)
-        JSON.parse(text(body).to_s)
+      def json_of(body, keep_numbers: false)
+        source = text(body).to_s
+        JSON.parse(keep_numbers ? numbers_as_text(source) : source)
       rescue JSON::ParserError
         nil
       end

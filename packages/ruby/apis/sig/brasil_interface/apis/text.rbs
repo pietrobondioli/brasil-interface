@@ -1,0 +1,14 @@
+module BrasilInterface
+  module Apis
+    module Text
+      INNER: Regexp
+      UFS: Array[String]
+      TWO_LETTERS: Regexp
+
+      def self?.trimmed: (untyped value) -> String
+      def self?.within_cap?: (untyped value) -> bool
+      def self?.key_of: (String fn, String field, String rule, untyped value, Regexp form, ?Regexp? separators, ?kind: :invalid_argument | :invalid_input) -> String
+      def self?.uf_of: (String fn, untyped value) -> String
+    end
+  end
+end

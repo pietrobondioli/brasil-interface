@@ -75,21 +75,27 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cno::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = cno::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = cno::parse(value)?;
-            Ok(Value::from(result))
-        }
+        "isValid" => call_cno_is_valid(request),
+        "format" => call_cno_format(request),
+        "parse" => call_cno_parse(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cno_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cno::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_cno_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cno::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cno_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cno::parse(value)?;
+    Ok(Value::from(result))
 }

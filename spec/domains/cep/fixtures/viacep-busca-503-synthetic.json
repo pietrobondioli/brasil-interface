@@ -1,0 +1,41 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://viacep.com.br/ws/SP/S%C3%A3o%20Paulo/Paulista/json/"
+    },
+    "response": {
+      "status": 503,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body": "Service Unavailable"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://viacep.com.br/ws/SP/S%C3%A3o%20Paulo/Paulista/json/"
+    },
+    "response": {
+      "status": 503,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body": "Service Unavailable"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://viacep.com.br/ws/SP/S%C3%A3o%20Paulo/Paulista/json/"
+    },
+    "response": {
+      "status": 503,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body": "Service Unavailable"
+    }
+  }
+]

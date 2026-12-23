@@ -28,6 +28,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "reference"))  # -I lea
 
 import bcbsgs
 import boleto
+import brasilapi
+import cep
 import currency
 import date
 import ibge
@@ -436,6 +438,8 @@ def generic(
 TYPES: dict[str, type] = {"bool": bool, "int": int, "string": str}
 NETWORK: dict[str, Callable[[dict[str, Any], dict[str, Any], network.Http], object]] = {
     "bcbSgs": bcbsgs.answer,
+    "brasilApi": brasilapi.answer,
+    "cep": cep.answer,
     "ibge": ibge.answer,
 }
 

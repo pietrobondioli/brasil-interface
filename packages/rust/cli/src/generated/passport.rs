@@ -94,25 +94,33 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = passport::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = passport::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = passport::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let result = passport::generate();
-            Ok(Value::from(result))
-        }
+        "isValid" => call_passport_is_valid(request),
+        "format" => call_passport_format(request),
+        "parse" => call_passport_parse(request),
+        "generate" => Ok(call_passport_generate()),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_passport_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = passport::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_passport_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = passport::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_passport_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = passport::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_passport_generate() -> Value {
+    let result = passport::generate();
+    Value::from(result)
 }
