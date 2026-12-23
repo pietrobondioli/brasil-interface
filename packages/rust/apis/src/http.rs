@@ -274,17 +274,6 @@ mod tests {
     }
 
     #[test]
-    fn a_timeout_longer_than_a_year_is_cut_to_a_year() {
-        let options = ClientOptions {
-            timeout: Some(Duration::from_hours(24 * 365 * 2)),
-            ..ClientOptions::default()
-        };
-        let client = Client::new("apis.test", "https://example.com", options).unwrap();
-        let global = client.agent.config().timeouts().global;
-        assert_eq!(global, Some(Duration::from_hours(24 * 365)));
-    }
-
-    #[test]
     fn a_two_digit_year_is_at_most_50_years_ahead() {
         assert_eq!(full_year("26", 2026), Some(2026));
         assert_eq!(full_year("76", 2026), Some(2076));

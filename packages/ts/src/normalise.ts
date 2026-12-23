@@ -57,6 +57,11 @@ export function bounded(value: unknown): string | undefined {
   return trim(value);
 }
 
+/** `value` trimmed with no cap, or undefined when it is not a string. For region and UF, which are not identifiers (C-NORM-8). */
+export function trimmed(value: unknown): string | undefined {
+  return typeof value === "string" ? trim(value) : undefined;
+}
+
 /** The accented letters that fold, by base letter (C-NORM-10). */
 const ACCENTS = { a: "áàâãäÁÀÂÃÄ", c: "çÇ", e: "éêÉÊ", i: "íÍ", o: "óôõÓÔÕ", u: "úüÚÜ" };
 const BASE = new Map(
@@ -78,11 +83,11 @@ const SYMBOL = /[^\p{L}\p{N}]/u;
 
 /** The value trimmed, without separators and with ASCII a-z folded, or undefined when it is not a string or is over the cap. */
 function folded(value: unknown, shape: Shape): string | undefined {
-  const trimmed = bounded(value);
-  if (trimmed === undefined) {
+  const text = bounded(value);
+  if (text === undefined) {
     return undefined;
   }
-  const bare = [...trimmed].filter((c) => !shape.separators.includes(c)).join("");
+  const bare = [...text].filter((c) => !shape.separators.includes(c)).join("");
   return shape.upper ? bare.replace(/[a-z]/gu, (c) => c.toUpperCase()) : bare;
 }
 

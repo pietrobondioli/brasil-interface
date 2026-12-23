@@ -63,7 +63,8 @@ public static class State
     /// <summary>The UFs of one region in ascending IBGE code order. Raises invalid_argument for a region that is not N, NE, SE, S or CO (state.R6).</summary>
     public static IReadOnlyList<StateInfo> ListByRegion(string? region)
     {
-        if (Normalise.Canonical(region, RegionShape) is not { } key || !Data.StateRegions.ContainsKey(key))
+        // Trimmed first: Canonical applies the C-NORM-8 cap, which a region must not have. A region is 1 or 2 letters, so the cap never changes the answer.
+        if (Normalise.Canonical(Normalise.Trim(region ?? ""), RegionShape) is not { } key || !Data.StateRegions.ContainsKey(key))
         {
             throw BrasilInterfaceException.BadArgument("state.listByRegion", "region", RegionShape.Rule, "state.listByRegion: region is not N, NE, SE, S or CO");
         }

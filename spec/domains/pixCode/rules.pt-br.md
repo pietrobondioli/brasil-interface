@@ -33,7 +33,7 @@ Os CRCs impressos nos manuais (BR Code p. 12-13; Pix p. 13-14, p. 28-29 e p. 35)
 ## Normalização
 
 - C-NORM-1 vale: o valor é string. C-NORM-2 vale: tira espaços das pontas.
-- Separadores: nenhum (C-NORM-3 não se aplica). Caixa: nenhuma troca (C-NORM-5 não se aplica); o payload é o que foi lido. A única comparação sem diferença de caixa é o GUI (R11).
+- Separadores: nenhum. C-NORM-3 não se aplica, porque o payload é uma sequência de campos marcados, não um identificador, e o C-NORM-3 vale só para identificadores. Caixa: nenhuma troca (C-NORM-5 não se aplica); o payload é o que foi lido. A única comparação sem diferença de caixa é o GUI (R11).
 - Limite: 512 caracteres (R1). É maior que o limite de 256 do C-NORM-8, porque o exemplo do manual tem 270 (ponto em aberto 2).
 - Alfabeto: ASCII imprimível (R2). Nada é convertido: os campos são texto.
 - Forma canônica: o próprio payload depois do corte. `build` devolve essa forma.

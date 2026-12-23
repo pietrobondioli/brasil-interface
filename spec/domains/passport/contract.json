@@ -58,8 +58,8 @@
     {
       "id": "passport.R1",
       "text": {
-        "pt-BR": "Depois da normalização, o número tem 8 caracteres: duas letras e seis dígitos",
-        "en": "After normalisation the number has 8 characters: two letters, then six digits"
+        "pt-BR": "Depois da normalização, o número tem 8 caracteres, com seis dígitos nas posições 3 a 8",
+        "en": "After normalisation the number has 8 characters, with six digits in places 3 to 8"
       },
       "provenance": "official",
       "sources": [
@@ -73,8 +73,8 @@
     {
       "id": "passport.R2",
       "text": {
-        "pt-BR": "As duas letras são A a Z em ASCII. Qualquer outro caractere nessas posições torna o valor inválido",
-        "en": "The two letters are ASCII A to Z. Any other character in those positions makes the value invalid"
+        "pt-BR": "Só se R1 vale: as letras nas posições 1 e 2 são A a Z em ASCII. Qualquer outro caractere nessas posições (símbolo, quebra de linha, dígito, letra acentuada) dá R2",
+        "en": "Only if R1 holds: the letters in places 1 and 2 are ASCII A to Z. Any other character in those places (a symbol, a newline, a digit, an accented letter) gives R2"
       },
       "provenance": "consensus",
       "sources": [
@@ -618,6 +618,57 @@
       "source": {
         "kind": "derived",
         "rule": "passport.R1"
+      }
+    },
+    {
+      "id": "passport.isValid.0015",
+      "fn": "passport.isValid",
+      "args": [
+        "AB-123456"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "passport.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "passport.R1"
+      }
+    },
+    {
+      "id": "passport.isValid.0016",
+      "fn": "passport.isValid",
+      "args": [
+        "A-123456"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "passport.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "passport.R2"
+      }
+    },
+    {
+      "id": "passport.isValid.0017",
+      "fn": "passport.isValid",
+      "args": [
+        "F\n123456"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "passport.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "passport.R2"
       }
     }
   ]

@@ -39,8 +39,8 @@ O que as fontes **não** resolvem: as letras de série válidas. A FAQ não list
 
 | Id | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `passport.R1` | Depois da normalização, o número tem 8 caracteres: duas letras, depois seis dígitos. Outros tamanhos e outra ordem são inválidos | all | `pf-faq-passaporte` (resposta sobre o número: "duas letras ... seis dígitos") | official | read |
-| `passport.R2` | As duas letras são ASCII `A` a `Z`. Qualquer outro caractere nessas posições torna o valor inválido, inclusive letra acentuada e dígito | all | `dr-a13` (seção A13: `^[A-Z]{2}\d{6}$`) | consensus | read |
+| `passport.R1` | Depois da normalização, o número tem 8 caracteres, com seis dígitos nas posições 3 a 8. Outros tamanhos e outras posições de dígito são inválidos | all | `pf-faq-passaporte` (resposta sobre o número: "duas letras ... seis dígitos") | official | read |
+| `passport.R2` | Só se R1 vale: as letras nas posições 1 e 2 são ASCII `A` a `Z`. Qualquer outro caractere nessas posições (símbolo, quebra de linha, dígito, letra acentuada) dá R2 | all | `dr-a13` (seção A13: `^[A-Z]{2}\d{6}$`) | consensus | read |
 | `passport.R3` | O número não tem dígito verificador. Por isso nenhuma conta de dígito é feita sobre ele | all | `dr-a13` (seção A13: "não possui dígito verificador") | consensus | read |
 | `passport.R4` | O checksum do MRZ (padrão ICAO) não é conferido. Ele precisa do MRZ completo, que esta biblioteca não recebe (DEC-60) | all | `dr-a13` (seção A13: MRZ) | convention | n/a |
 | `passport.R5` | `format` e `parse` devolvem a forma canônica de 8 caracteres quando R1 e R2 valem | format, parse | C-NORM-6; C-SIG-2 | convention | n/a |

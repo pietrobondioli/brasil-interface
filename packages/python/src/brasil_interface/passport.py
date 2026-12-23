@@ -6,7 +6,7 @@ import string
 from typing import Final
 
 from brasil_interface._digits import DIGITS, random_chars
-from brasil_interface._normalise import Shape, _folded, canonical
+from brasil_interface._normalise import Shape, bounded, canonical
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
 __all__ = [
@@ -31,7 +31,7 @@ def _canonical_or_raise(fn: str, value: str) -> str:
     s = canonical(value, _SHAPE)
     if s is None:
         # R1 (8 characters, six digits after two) is checked before R2 (two letters).
-        folded = _folded(value, _SHAPE) or ""
+        folded = (bounded(value) or "").replace(" ", "")
         right_shape = len(folded) == _SIZE and _SIX_DIGITS.fullmatch(folded[2:]) is not None
         rule = "passport.R2" if right_shape else "passport.R1"
         message = f"{fn}: value has the wrong shape"

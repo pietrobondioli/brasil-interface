@@ -16,7 +16,10 @@ def test_finds_a_uf_by_its_two_digit_ibge_code_after_trimming() -> None:
     assert state.get_name_by_code("11") == "Rondônia"
 
 
-@pytest.mark.parametrize("key", ["", "3", "99", "003", "SP", "\uff13\uff15", "3" * 257, 35])
+@pytest.mark.parametrize(
+    "key",
+    ["", "3", "99", "003", "SP", "\uff13\uff15", "3" * 257, "35" + " " * 300, 35],
+)
 def test_code_lookups_give_none_for_an_absent_malformed_or_non_text_key(key: object) -> None:
     """A key with no row, malformed or not text, gives None and never raises (C-NULL-1)."""
     assert state.get_by_ibge_code(cast("str", key)) is None
@@ -45,7 +48,13 @@ def test_name_lookup_gives_none_for_a_partial_empty_or_non_text_name(name: str) 
 
 @pytest.mark.parametrize(
     ("uf", "offset"),
-    [("AC", "-05:00"), ("DF", "-03:00"), ("MS", "-04:00"), ("sp", "-03:00")],
+    [
+        ("AC", "-05:00"),
+        ("DF", "-03:00"),
+        ("MS", "-04:00"),
+        ("sp", "-03:00"),
+        ("SP" + " " * 300, "-03:00"),
+    ],
 )
 def test_get_timezone_gives_the_utc_offset_text(uf: str, offset: str) -> None:
     """The offset is `-HH:MM`, and the UF is read in any case (state.R8 to R12)."""
@@ -94,6 +103,7 @@ def test_list_gives_the_27_ufs_in_ibge_code_order() -> None:
         ("SE", ["MG", "ES", "RJ", "SP"]),
         (" co ", ["MS", "MT", "GO", "DF"]),
         ("n", ["RO", "AC", "AM", "RR", "PA", "AP", "TO"]),
+        ("N" + " " * 300, ["RO", "AC", "AM", "RR", "PA", "AP", "TO"]),
     ],
 )
 def test_list_by_region_takes_the_region_code_after_trimming_and_case(
@@ -111,6 +121,25 @@ def test_list_by_region_raises_invalid_argument_for_any_other_region(region: str
         state.list_by_region(region)
     assert caught.value.kind == ErrorKind.INVALID_ARGUMENT
     assert caught.value.field == "region"
+
+
+def test_non_text_uf_or_region_raises_invalid_argument_naming_its_field_and_rule() -> None:
+    """A uf or region that is not text is an argument error on that field (state.R5, state.R6)."""
+    with pytest.raises(BrasilInterfaceError) as uf_none:
+        state.get_timezone(cast("str", None))
+    assert uf_none.value.kind == ErrorKind.INVALID_ARGUMENT
+    assert uf_none.value.field == "uf"
+    assert uf_none.value.rule == "state.R5"
+    with pytest.raises(BrasilInterfaceError) as uf_int:
+        state.get_timezone(cast("str", 5))
+    assert uf_int.value.kind == ErrorKind.INVALID_ARGUMENT
+    assert uf_int.value.field == "uf"
+    assert uf_int.value.rule == "state.R5"
+    with pytest.raises(BrasilInterfaceError) as region_none:
+        state.list_by_region(cast("str", None))
+    assert region_none.value.kind == ErrorKind.INVALID_ARGUMENT
+    assert region_none.value.field == "region"
+    assert region_none.value.rule == "state.R6"
 
 
 def test_get_regions_gives_the_five_regions_in_code_order() -> None:

@@ -65,6 +65,27 @@ defmodule BrasilInterface.StateTest do
     assert_raise Error, fn -> State.get_capital!("XX") end
   end
 
+  test "a uf or region that is not text is invalid_argument, named by its field" do
+    for value <- [nil, 5, ["SP"]] do
+      assert {:error, %Error{kind: :invalid_argument, field: "uf", rule: "state.R5"}} =
+               State.get_timezone(value)
+
+      assert {:error, %Error{kind: :invalid_argument, field: "region", rule: "state.R6"}} =
+               State.list_by_region(value)
+    end
+
+    assert_raise Error, fn -> State.list_by_region!(nil) end
+  end
+
+  test "the 256 code point cap does not apply to a region or uf, and an over-cap key is none" do
+    padding = String.duplicate(" ", 300)
+
+    assert {:ok, states} = State.list_by_region("N" <> padding)
+    assert length(states) == 7
+    assert State.get_timezone("SP" <> padding) == {:ok, "-03:00"}
+    assert State.get_by_ibge_code("35" <> padding) == nil
+  end
+
   test "list gives the 27 UFs in IBGE code order" do
     states = State.list()
 

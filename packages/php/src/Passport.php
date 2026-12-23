@@ -65,7 +65,7 @@ final class Passport
     private static function failedRule(string $value): string
     {
         $bare = \str_replace(self::SEPARATORS, '', Normalise::bounded($value) ?? '');
-        $rightShape = \preg_match('/\A.{2}[0-9]{6}\z/u', $bare) === 1;
+        $rightShape = \preg_match('/\A.{2}[0-9]{6}\z/us', $bare) === 1;
 
         return $rightShape ? 'passport.R2' : 'passport.R1';
     }

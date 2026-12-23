@@ -42,6 +42,8 @@ final class PassportTest extends TestCase
         yield 'empty' => ['', 'passport.R1'];
         yield 'a letter in a digit place' => ['FH12345A', 'passport.R1'];
         yield 'a hyphen makes nine characters' => ['AB-123456', 'passport.R1'];
+        yield 'a hyphen in eight characters' => ['A-123456', 'passport.R2'];
+        yield 'a newline in place 2' => ["F\n123456", 'passport.R2'];
         yield 'a digit for the first letter' => ['1H123456', 'passport.R2'];
         yield 'one letter only' => ['F1234567', 'passport.R2'];
         yield 'a letter in the digit places of eight characters' => ['1H12345A', 'passport.R1'];

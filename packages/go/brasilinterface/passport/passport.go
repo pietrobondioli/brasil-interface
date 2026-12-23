@@ -17,7 +17,7 @@ const letterRule = "passport.R2"
 
 var shape = &norm.Shape{
 	Separators: " ", Upper: true, Alphabet: check.AlnumUpper, DigitTail: 6, Lengths: []int{8},
-	Rule: "passport.R1", OtherRule: "passport.R1", LetterRule: letterRule,
+	Rule: "passport.R1", OtherRule: letterRule, LetterRule: letterRule,
 }
 
 // canonical is the 8-character form of v, or invalid_input naming the rule it breaks: R1 for the shape, R2 when a

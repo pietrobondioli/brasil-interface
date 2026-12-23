@@ -601,6 +601,40 @@
       "tags": [
         "bad-option-value"
       ]
+    },
+    {
+      "id": "vin.isValid.0018",
+      "fn": "vin.isValid",
+      "args": [
+        "1M8GDM9AXKP042788                                                                                                                                                                                                                                                                                                            "
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "vin.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "vin.isValid.0019",
+      "fn": "vin.isValid",
+      "args": [
+        "1M8GDM9A\nXKP042788"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "vin.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "vin.R2"
+      }
     }
   ]
 }

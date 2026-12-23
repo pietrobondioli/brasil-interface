@@ -39,8 +39,8 @@ What the sources do **not** settle: the valid series letters. The FAQ does not l
 
 | Id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `passport.R1` | After normalisation the number has 8 characters: two letters, then six digits. Other lengths and other orders are invalid | all | `pf-faq-passaporte` (answer on the number: "two letters ... six digits") | official | read |
-| `passport.R2` | The two letters are ASCII `A` to `Z`. Any other character in those positions makes the value invalid, including accented letters and digits | all | `dr-a13` (section A13: `^[A-Z]{2}\d{6}$`) | consensus | read |
+| `passport.R1` | After normalisation the number has 8 characters, with six digits in places 3 to 8. Other lengths and other digit places are invalid | all | `pf-faq-passaporte` (answer on the number: "two letters ... six digits") | official | read |
+| `passport.R2` | Only if R1 holds: the letters in places 1 and 2 are ASCII `A` to `Z`. Any other character in those places (a symbol, a newline, a digit, an accented letter) gives R2 | all | `dr-a13` (section A13: `^[A-Z]{2}\d{6}$`) | consensus | read |
 | `passport.R3` | The number has no check digit, so no digit arithmetic is done on it | all | `dr-a13` (section A13: "has no check digit") | consensus | read |
 | `passport.R4` | The ICAO MRZ checksum is not checked. It needs the full MRZ, which this library does not receive (DEC-60) | all | `dr-a13` (section A13: MRZ) | convention | n/a |
 | `passport.R5` | `format` and `parse` return the 8-character canonical form when R1 and R2 hold | format, parse | C-NORM-6; C-SIG-2 | convention | n/a |

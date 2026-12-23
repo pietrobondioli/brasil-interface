@@ -18,6 +18,11 @@ class StateTest {
   }
 
   @Test
+  void overCapIbgeCodeGivesNone() {
+    assertTrue(State.getByIbgeCode("35" + " ".repeat(300)).isEmpty());
+  }
+
+  @Test
   void absentOrMalformedCodesGiveNone() {
     assertTrue(State.getByIbgeCode("99").isEmpty());
     assertTrue(State.getByIbgeCode("3").isEmpty());
@@ -49,6 +54,7 @@ class StateTest {
     assertEquals("-05:00", State.getTimezone("AC"));
     assertEquals("-03:00", State.getTimezone("sp"));
     assertEquals("-04:00", State.getTimezone(" MS "));
+    assertEquals("-03:00", State.getTimezone("SP" + " ".repeat(300)));
   }
 
   @Test
@@ -65,7 +71,21 @@ class StateTest {
         assertThrows(BrasilInterfaceException.class, () -> State.getTimezone("XX"));
     assertEquals(ErrorKind.INVALID_ARGUMENT, error.getKind());
     assertEquals(Optional.of("uf"), error.getField());
-    assertThrows(BrasilInterfaceException.class, () -> State.getTimezone(null));
+  }
+
+  @Test
+  void nullUfOrRegionIsInvalidArgument() {
+    BrasilInterfaceException uf =
+        assertThrows(BrasilInterfaceException.class, () -> State.getTimezone(null));
+    assertEquals(ErrorKind.INVALID_ARGUMENT, uf.getKind());
+    assertEquals(Optional.of("uf"), uf.getField());
+    assertEquals("state.R5", uf.getRule());
+
+    BrasilInterfaceException region =
+        assertThrows(BrasilInterfaceException.class, () -> State.listByRegion(null));
+    assertEquals(ErrorKind.INVALID_ARGUMENT, region.getKind());
+    assertEquals(Optional.of("region"), region.getField());
+    assertEquals("state.R6", region.getRule());
   }
 
   @Test
@@ -102,6 +122,7 @@ class StateTest {
     List<String> southeast = State.listByRegion("SE").stream().map(State.StateInfo::uf).toList();
     assertEquals(List.of("MG", "ES", "RJ", "SP"), southeast);
     assertEquals(7, State.listByRegion(" n ").size());
+    assertEquals(7, State.listByRegion("N" + " ".repeat(300)).size());
   }
 
   @Test

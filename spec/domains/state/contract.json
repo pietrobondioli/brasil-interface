@@ -108,8 +108,8 @@
     {
       "id": "state.R5",
       "text": {
-        "pt-BR": "Sigla que não é uma das 27 levanta `invalid_argument` com o campo `uf`",
-        "en": "An abbreviation that is not one of the 27 raises `invalid_argument` with field `uf`"
+        "pt-BR": "Sigla que não é texto, ou não é uma das 27, levanta `invalid_argument` com o campo `uf`",
+        "en": "An abbreviation that is not text, or is not one of the 27, raises `invalid_argument` with field `uf`"
       },
       "provenance": "convention",
       "sources": []
@@ -117,8 +117,8 @@
     {
       "id": "state.R6",
       "text": {
-        "pt-BR": "Região que não é N, NE, SE, S ou CO levanta `invalid_argument` com o campo `region`",
-        "en": "A region that is not N, NE, SE, S or CO raises `invalid_argument` with field `region`"
+        "pt-BR": "Região que não é texto, ou não é N, NE, SE, S ou CO, levanta `invalid_argument` com o campo `region`",
+        "en": "A region that is not text, or is not N, NE, SE, S or CO, raises `invalid_argument` with field `region`"
       },
       "provenance": "convention",
       "sources": []
@@ -1202,6 +1202,101 @@
       }
     },
     {
+      "id": "state.listByRegion.0005",
+      "fn": "state.listByRegion",
+      "args": [
+        "N                                                                                                                                                                                                                                                                                                            "
+      ],
+      "expect": {
+        "returns": [
+          {
+            "ibgeCode": "11",
+            "uf": "RO",
+            "name": "Rondônia",
+            "region": "N"
+          },
+          {
+            "ibgeCode": "12",
+            "uf": "AC",
+            "name": "Acre",
+            "region": "N"
+          },
+          {
+            "ibgeCode": "13",
+            "uf": "AM",
+            "name": "Amazonas",
+            "region": "N"
+          },
+          {
+            "ibgeCode": "14",
+            "uf": "RR",
+            "name": "Roraima",
+            "region": "N"
+          },
+          {
+            "ibgeCode": "15",
+            "uf": "PA",
+            "name": "Pará",
+            "region": "N"
+          },
+          {
+            "ibgeCode": "16",
+            "uf": "AP",
+            "name": "Amapá",
+            "region": "N"
+          },
+          {
+            "ibgeCode": "17",
+            "uf": "TO",
+            "name": "Tocantins",
+            "region": "N"
+          }
+        ]
+      },
+      "rules": [
+        "state.R3",
+        "state.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "state.getTimezone.0007",
+      "fn": "state.getTimezone",
+      "args": [
+        "SP                                                                                                                                                                                                                                                                                                            "
+      ],
+      "expect": {
+        "returns": "-03:00"
+      },
+      "rules": [
+        "state.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "state.getByIbgeCode.0008",
+      "fn": "state.getByIbgeCode",
+      "args": [
+        "35                                                                                                                                                                                                                                                                                                            "
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "state.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
       "id": "state.getCapital.0001",
       "fn": "state.getCapital",
       "args": [
@@ -1270,7 +1365,7 @@
       "source": {
         "kind": "official",
         "id": "ibge-cidades-e-estados",
-        "locator": "campo Capital, but a capital)"
+        "locator": "campo Capital, AM"
       }
     },
     {
@@ -1290,6 +1385,23 @@
       "source": {
         "kind": "derived",
         "rule": "state.R5"
+      }
+    },
+    {
+      "id": "state.getCapital.0006",
+      "fn": "state.getCapital",
+      "args": [
+        "SP                                                                                                                                                                                                                                                                                                            "
+      ],
+      "expect": {
+        "returns": "São Paulo"
+      },
+      "rules": [
+        "state.R13"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
       }
     }
   ]

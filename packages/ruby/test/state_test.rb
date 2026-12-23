@@ -17,6 +17,10 @@ class StateTest < Minitest::Test
     end
   end
 
+  def test_an_ibge_code_over_256_code_points_is_nil
+    assert_nil STATE.get_by_ibge_code("35" + " " * 300)
+  end
+
   def test_get_name_by_code_gives_the_name_or_nil
     assert_equal "Rondônia", STATE.get_name_by_code("11")
     assert_nil STATE.get_name_by_code("99")
@@ -38,6 +42,10 @@ class StateTest < Minitest::Test
     assert_equal "-05:00", STATE.get_timezone("AC")
     assert_equal "-04:00", STATE.get_timezone("MS")
     assert_equal "-03:00", STATE.get_timezone(" sp ")
+  end
+
+  def test_get_timezone_trims_a_uf_over_256_code_points
+    assert_equal "-03:00", STATE.get_timezone("SP" + " " * 300)
   end
 
   def test_get_timezone_raises_unsupported_for_am
@@ -66,6 +74,16 @@ class StateTest < Minitest::Test
     end
   end
 
+  def test_a_uf_that_is_not_text_raises_invalid_argument
+    assert_error(:invalid_argument, "state.getTimezone", "state.R5", field: "uf") { STATE.get_timezone(nil) }
+    assert_error(:invalid_argument, "state.getTimezone", "state.R5", field: "uf") { STATE.get_timezone(5) }
+  end
+
+  def test_a_region_that_is_not_text_raises_invalid_argument
+    assert_error(:invalid_argument, "state.listByRegion", "state.R6", field: "region") { STATE.list_by_region(nil) }
+    assert_error(:invalid_argument, "state.listByRegion", "state.R6", field: "region") { STATE.list_by_region(5) }
+  end
+
   def test_list_gives_the_27_ufs_in_ibge_order
     everyone = STATE.list
 
@@ -77,6 +95,10 @@ class StateTest < Minitest::Test
   def test_list_by_region_gives_the_ufs_of_the_region
     assert_equal %w[MG ES RJ SP], STATE.list_by_region("SE").map(&:uf)
     assert_equal %w[MS MT GO DF], STATE.list_by_region(" co ").map(&:uf)
+  end
+
+  def test_list_by_region_trims_a_region_over_256_code_points
+    assert_equal %w[RO AC AM RR PA AP TO], STATE.list_by_region("N" + " " * 300).map(&:uf)
   end
 
   def test_list_by_region_raises_for_a_region_that_is_not_one_of_the_five

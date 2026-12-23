@@ -243,4 +243,17 @@ mod tests {
         let regions: Vec<&str> = get_regions().iter().map(|r| r.code).collect();
         assert_eq!(regions, ["CO", "N", "NE", "S", "SE"]);
     }
+
+    #[test]
+    fn region_and_uf_arguments_have_no_length_cap() {
+        let padded_region = format!("N{}", " ".repeat(300));
+        assert_eq!(list_by_region(&padded_region).unwrap().len(), 7);
+        let padded_uf = format!("SP{}", " ".repeat(300));
+        assert_eq!(uf::canonical("state.test", &padded_uf).unwrap(), "SP");
+    }
+
+    #[test]
+    fn an_ibge_code_over_the_cap_is_none() {
+        assert_eq!(get_by_ibge_code(&format!("35{}", " ".repeat(300))), None);
+    }
 }

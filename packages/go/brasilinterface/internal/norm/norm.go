@@ -172,20 +172,25 @@ func FoldName(name string) string {
 	}, Collapse(name))
 }
 
-// UF is the canonical UF of v: trimmed, ASCII letters upper-cased. Only ASCII case is folded, so the long s
-// (U+017F) is not an S. Any other value is invalid_argument for fn.
-func UF(fn, v string) (string, error) {
-	code := strings.TrimFunc(v, isWhiteSpace)
-	upper := []byte(code)
-	for i, c := range upper {
+// Upper is v trimmed, with ASCII letters upper-cased and no cap. A UF or a region is not an identifier, so it has
+// no 256 code point limit (C-NORM-8). Only ASCII case is folded, so the long s (U+017F) is not an S.
+func Upper(v string) string {
+	b := []byte(Trim(v))
+	for i, c := range b {
 		if c >= 'a' && c <= 'z' {
-			upper[i] = c - ('a' - 'A')
+			b[i] = c - ('a' - 'A')
 		}
 	}
-	if !slices.Contains(ufs, string(upper)) {
+	return string(b)
+}
+
+// UF is the canonical UF of v (Upper). Any other value is invalid_argument for fn.
+func UF(fn, v string) (string, error) {
+	code := Upper(v)
+	if !slices.Contains(ufs, code) {
 		return "", Fail(brasilinterface.KindInvalidArgument, fn, "uf", "C-NORM-9", "uf is not one of the 27 codes")
 	}
-	return string(upper), nil
+	return code, nil
 }
 
 // Digits reports whether s is ASCII digits only (C-NORM-4). An empty s is true.

@@ -45,6 +45,9 @@ public class PassportTests
     [InlineData("1H12345A", "passport.R1")]
     [InlineData("FH1234-6", "passport.R1")]
     [InlineData("1\U0001F600123456", "passport.R2")]
+    [InlineData("AB-123456", "passport.R1")]
+    [InlineData("A-123456", "passport.R2")]
+    [InlineData("F\n123456", "passport.R2")]
     public void FormatRaisesInvalidInputNamingTheBrokenRule(string? value, string rule)
     {
         BrasilInterfaceException e = Assert.Throws<BrasilInterfaceException>(() => Passport.Format(value));

@@ -115,6 +115,14 @@ final class StateTest extends TestCase
         self::assertCount(7, State::listByRegion(' n '), 'the region is trimmed and folded to upper case');
     }
 
+    public function testRegionAndUfHaveNoLengthCap(): void
+    {
+        $spaces = str_repeat(' ', 300);
+        self::assertCount(7, State::listByRegion('N' . $spaces), 'a region over 256 code points is still trimmed and read');
+        self::assertSame('-03:00', State::getTimezone('SP' . $spaces));
+        self::assertNull(State::getByIbgeCode('35' . $spaces), 'an identifier over the cap is not a code (C-NORM-8)');
+    }
+
     public function testListByRegionRaisesInvalidArgumentForAnUnknownRegion(): void
     {
         foreach (['XX', '', 'S E', 'NNE'] as $region) {

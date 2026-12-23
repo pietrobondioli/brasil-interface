@@ -123,18 +123,18 @@ defmodule BrasilInterface.State do
   @doc "The UFs of one region, in IBGE code order. The region is trimmed and upper-cased (state.R6)."
   @spec list_by_region(term()) :: {:ok, [Info.t()]} | {:error, Error.t()}
   def list_by_region(region) do
-    case Normalise.canonical("state.listByRegion", region, "", @region, "state.R6") do
-      {:ok, code} ->
-        {:ok, for(row <- rows(), region_of(row) == code, do: info(row))}
+    code = ascii_upcase(Normalise.trimmed(region))
 
-      {:error, _error} ->
-        {:error,
-         Error.bad_argument(
-           "state.listByRegion",
-           "region",
-           "state.R6",
-           "state.listByRegion: region is not one of N, NE, SE, S, CO"
-         )}
+    if code && Regex.match?(@region, code) do
+      {:ok, for(row <- rows(), region_of(row) == code, do: info(row))}
+    else
+      {:error,
+       Error.bad_argument(
+         "state.listByRegion",
+         "region",
+         "state.R6",
+         "state.listByRegion: region is not one of N, NE, SE, S, CO"
+       )}
     end
   end
 
@@ -174,4 +174,7 @@ defmodule BrasilInterface.State do
     do: %Info{ibge_code: ibge_code, uf: uf, name: name, region: region}
 
   defp region_of([_ibge_code, _uf, _name, region, _timezone, _capital]), do: region
+
+  defp ascii_upcase(nil), do: nil
+  defp ascii_upcase(text), do: String.replace(text, ~r/[a-z]/, &String.upcase/1)
 end

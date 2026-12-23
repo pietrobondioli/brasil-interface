@@ -58,6 +58,7 @@ describe("state", () => {
     expect(state.getTimezone("MS")).toBe("-04:00");
     expect(state.getTimezone("sp")).toBe("-03:00");
     expect(state.getTimezone(" rr ")).toBe("-04:00");
+    expect(state.getTimezone(`SP${" ".repeat(300)}`)).toBe("-03:00");
   });
 
   it("raises unsupported for AM, whose offset depends on a municipality table (state.R11)", () => {
@@ -75,21 +76,20 @@ describe("state", () => {
     expect(state.getCapital(" am ")).toBe("Manaus");
   });
 
-  it("raises invalid_argument for a UF that is not one of the 27 (state.R5)", () => {
+  it("raises invalid_argument for a UF that is not one of the 27, or not text (state.R5)", () => {
     expect(thrown(() => state.getCapital("XX"))).toMatchObject({
       kind: "invalid_argument",
       function: "state.getCapital",
       field: "uf",
       rule: "state.R5",
     });
-    expect(thrown(() => state.getTimezone("XX"))).toMatchObject({
-      kind: "invalid_argument",
-      field: "uf",
-    });
-    expect(thrown(() => state.getTimezone(51 as unknown as string))).toMatchObject({
-      kind: "invalid_argument",
-      field: "uf",
-    });
+    for (const uf of ["XX", 51, null, {}]) {
+      expect(thrown(() => state.getTimezone(uf as unknown as string))).toMatchObject({
+        kind: "invalid_argument",
+        field: "uf",
+        rule: "state.R5",
+      });
+    }
   });
 });
 
@@ -109,10 +109,19 @@ describe("state lists", () => {
     expect(state.listByRegion("CO").map((row) => row.uf)).toEqual(["MS", "MT", "GO", "DF"]);
     expect(state.listByRegion(" n ")).toHaveLength(7);
     expect(state.listByRegion("ne")).toHaveLength(9);
+    expect(state.listByRegion(`N${" ".repeat(300)}`)).toHaveLength(7);
   });
 
   it("raises invalid_argument for a region that is not N, NE, SE, S or CO (state.R6)", () => {
-    for (const region of ["XX", "NORTE", "", "1", 3 as unknown as string]) {
+    for (const region of [
+      "XX",
+      "NORTE",
+      "",
+      "1",
+      3 as unknown as string,
+      null as unknown as string,
+      {} as unknown as string,
+    ]) {
       expect(thrown(() => state.listByRegion(region))).toMatchObject({
         kind: "invalid_argument",
         field: "region",

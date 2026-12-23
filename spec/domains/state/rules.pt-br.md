@@ -54,8 +54,8 @@ Registros (mesmo nome dos campos em todas as linguagens, depois da geração do 
 | `state.R2` | O nome de cada UF é o campo `nome` da API do IBGE, com acentos e caixa de título | getNameByCode, getCodeByName, list, listByRegion | `ibge-localidades-api` (campo `nome`) | official | read |
 | `state.R3` | Há cinco regiões: `N` (Norte), `NE` (Nordeste), `SE` (Sudeste), `S` (Sul) e `CO` (Centro-Oeste). Cada UF pertence a uma região | getRegions, listByRegion, list, getByIbgeCode | `ibge-localidades-api` (campo `regiao`) | official | read |
 | `state.R4` | Código que não é 2 dígitos, ou que não tem linha na tabela (por exemplo `3`, `SP`, `99`), devolve none. Nunca levanta erro pela chave (C-NULL-1) | getByIbgeCode, getNameByCode | C-NULL-1 | convention | n/a |
-| `state.R5` | Sigla que não é uma das 27 (depois de trim e caixa, C-NORM-9) levanta `invalid_argument` com `field` = `uf` | getCapital, getTimezone | C-NORM-9; C-ERR-1 | convention | n/a |
-| `state.R6` | Região que não é `N`, `NE`, `SE`, `S` ou `CO` (depois de trim e caixa) levanta `invalid_argument` com `field` = `region` | listByRegion | C-NORM-5; C-ERR-1 | convention | n/a |
+| `state.R5` | Sigla que não é texto, ou não é uma das 27 (depois de trim e caixa, C-NORM-9), levanta `invalid_argument` com `field` = `uf` | getCapital, getTimezone | C-NORM-9; C-ERR-1 | convention | n/a |
+| `state.R6` | Região que não é texto, ou não é `N`, `NE`, `SE`, `S` ou `CO` (depois de trim e caixa), levanta `invalid_argument` com `field` = `region` | listByRegion | C-NORM-5; C-ERR-1 | convention | n/a |
 | `state.R7` | Busca por nome: igualdade exata depois de trim, dobra de acentos e caixa, e com sequências de espaço (C-NORM-2) reduzidas a um. Sem busca parcial. Sem resultado devolve none | getCodeByName | C-NORM-10; DEC-45 | convention | n/a |
 | `state.R8` | Fuso `-03:00`: DF, RS, SC, PR, SP, RJ, MG, ES, GO, TO, BA, SE, AL, PE, PB, RN, CE, PI, MA, PA e AP | getTimezone | `lei-12876-2013` (art. 1º, alínea b) | official | read |
 | `state.R9` | Fuso `-04:00`: MT, MS, RO e RR. A parte do AM a leste da linha de R11 também é `-04:00` | getTimezone | `lei-12876-2013` (art. 1º, alínea c) | official | read |

@@ -474,6 +474,40 @@
         "kind": "convention",
         "rule": "creditCard.R7"
       }
+    },
+    {
+      "id": "creditCard.isValid.0018",
+      "fn": "creditCard.isValid",
+      "args": [
+        "4242424242424242                                                                                                                                                                                                                                                                                                            "
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "creditCard.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "creditCard.isValid.0019",
+      "fn": "creditCard.isValid",
+      "args": [
+        "4242\n4242424242424242"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "creditCard.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "creditCard.R2"
+      }
     }
   ]
 }

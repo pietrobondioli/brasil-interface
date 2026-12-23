@@ -50,6 +50,23 @@ class PassportTest {
   }
 
   @Test
+  void failsTheFirstRuleInNumberOrder() {
+    BrasilInterfaceException hyphen =
+        assertThrows(BrasilInterfaceException.class, () -> Passport.parse("AB-123456"));
+    assertEquals("passport.R1", hyphen.getRule());
+    BrasilInterfaceException oneLetter =
+        assertThrows(BrasilInterfaceException.class, () -> Passport.parse("A-123456"));
+    assertEquals("passport.R2", oneLetter.getRule());
+    BrasilInterfaceException newline =
+        assertThrows(BrasilInterfaceException.class, () -> Passport.parse("F\n123456"));
+    assertEquals("passport.R2", newline.getRule());
+    String emoji = new String(Character.toChars(0x1F600));
+    BrasilInterfaceException astral =
+        assertThrows(BrasilInterfaceException.class, () -> Passport.parse(emoji + "1234567"));
+    assertEquals("passport.R2", astral.getRule());
+  }
+
+  @Test
   void generateDrawsTwoLettersThenSixDigits() {
     Digits.source = new ScriptedRandom(0, 25, 1, 2, 3, 4, 5, 6);
     try {

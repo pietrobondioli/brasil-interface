@@ -124,7 +124,9 @@ List<StateInfo> list() => [for (final row in stateStates) _info(row)];
 /// The states of one [region], in ascending IBGE code order. Raises
 /// `invalid_argument` for a region that is not N, NE, SE, S or CO (state.R6).
 List<StateInfo> listByRegion(String region) {
-  // The region is not a value, so it has no length cap (C-NORM-8).
+  // Trimmed first, so the raw length is never capped. canonical then caps the
+  // trimmed value at 256 (C-NORM-8); no region is that long, so the result is
+  // the same as with no cap.
   final key = canonical(trim(region), _region);
   if (key == null || !stateRegions.containsKey(key)) {
     throw badArgument(
