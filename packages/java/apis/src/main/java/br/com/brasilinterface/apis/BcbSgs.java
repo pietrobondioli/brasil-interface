@@ -16,6 +16,8 @@ import org.jspecify.annotations.Nullable;
 /** The Banco Central SGS series, read through its REST API (spec domain {@code bcbSgs}). */
 public final class BcbSgs {
   private static final String FN = "bcbSgs.getSeries";
+  private static final String SELIC_FN = "bcbSgs.selic";
+  private static final long SELIC_CODE = 11;
   private static final String BASE = "https://api.bcb.gov.br";
   private static final long MAX_CODE = (1L << 53) - 1;
   private static final Pattern ISO = Pattern.compile("[0-9]{4}-[0-9]{2}-[0-9]{2}");
@@ -40,14 +42,38 @@ public final class BcbSgs {
   /** As {@link #getSeries(long, String, String)}, with the client options. */
   public static List<SeriesPoint> getSeries(
       long code, @Nullable String startDate, @Nullable String endDate, ClientOptions options) {
-    Http.Client client = Http.clientOf(FN, BASE, options);
+    return series(FN, code, startDate, endDate, options);
+  }
+
+  /**
+   * The daily Selic rate (% a.d.) from {@code startDate} to {@code endDate}, both included, in date
+   * order: series 11 (bcbSgs.R11).
+   */
+  public static List<SeriesPoint> selic(@Nullable String startDate, @Nullable String endDate) {
+    return selic(startDate, endDate, ClientOptions.builder().build());
+  }
+
+  /** As {@link #selic(String, String)}, with the client options. */
+  public static List<SeriesPoint> selic(
+      @Nullable String startDate, @Nullable String endDate, ClientOptions options) {
+    return series(SELIC_FN, SELIC_CODE, startDate, endDate, options);
+  }
+
+  /** The points of a series; {@code fn} is the spec id the errors name (getSeries or selic). */
+  private static List<SeriesPoint> series(
+      String fn,
+      long code,
+      @Nullable String startDate,
+      @Nullable String endDate,
+      ClientOptions options) {
+    Http.Client client = Http.clientOf(fn, BASE, options);
     if (code < 1 || code > MAX_CODE) {
-      throw Http.invalidArgument(FN, "code", "bcbSgs.R1", FN + ": code must be 1 to 2^53 - 1");
+      throw Http.invalidArgument(fn, "code", "bcbSgs.R1", fn + ": code must be 1 to 2^53 - 1");
     }
-    LocalDate start = isoDay(startDate);
-    LocalDate end = isoDay(endDate);
+    LocalDate start = isoDay(fn, startDate);
+    LocalDate end = isoDay(fn, endDate);
     if (start.isAfter(end)) {
-      throw Http.invalidArgument(FN, "startDate", "bcbSgs.R2", FN + ": startDate is after endDate");
+      throw Http.invalidArgument(fn, "startDate", "bcbSgs.R2", fn + ": startDate is after endDate");
     }
     List<SeriesPoint> points = new ArrayList<>();
     LocalDate from = start;
@@ -63,13 +89,13 @@ public final class BcbSgs {
    * The day of an ISO date, or {@code invalid_input} when it is not the date of a real day
    * (C-SIG-10).
    */
-  private static LocalDate isoDay(@Nullable String value) {
+  private static LocalDate isoDay(String fn, @Nullable String value) {
     return dayOf(value)
-        .orElseThrow(() -> Http.invalidInput(FN, "bcbSgs.R2", FN + ": not an ISO date: " + value));
+        .orElseThrow(() -> Http.invalidInput(fn, "bcbSgs.R2", fn + ": not an ISO date: " + value));
   }
 
   /** The day of an ISO date in years 0001 to 9999, or empty when it is not a real day. */
-  private static Optional<LocalDate> dayOf(@Nullable String value) {
+  static Optional<LocalDate> dayOf(@Nullable String value) {
     if (value == null || !ISO.matcher(value).matches()) {
       return Optional.empty();
     }
@@ -110,29 +136,29 @@ public final class BcbSgs {
       if (body instanceof Map<?, ?> map && map.get("erro") instanceof Map<?, ?>) {
         return List.of();
       }
-      throw Http.notFound(FN, "bcbSgs.R7");
+      throw Http.notFound(client.fn(), "bcbSgs.R7");
     }
     if (!(body instanceof List<?> items)) {
-      throw Http.mismatch(FN);
+      throw Http.mismatch(client.fn());
     }
     List<SeriesPoint> points = new ArrayList<>();
     for (Object item : items) {
-      points.add(pointOf(item));
+      points.add(pointOf(client.fn(), item));
     }
     return points;
   }
 
   /** One object of a reply (R5): {@code data} as dd/MM/yyyy, {@code valor} as decimal text. */
-  private static SeriesPoint pointOf(Object raw) {
-    Item item = new Item(FN, raw);
+  private static SeriesPoint pointOf(String fn, Object raw) {
+    Item item = new Item(fn, raw);
     Matcher day = REPLY_DATE.matcher(item.text("data"));
     String value = item.text("valor");
     if (!day.matches() || !DECIMAL.matcher(value).matches()) {
-      throw Http.mismatch(FN);
+      throw Http.mismatch(fn);
     }
     String date = day.group(3) + "-" + day.group(2) + "-" + day.group(1);
     if (dayOf(date).isEmpty()) {
-      throw Http.mismatch(FN);
+      throw Http.mismatch(fn);
     }
     return new SeriesPoint(date, value);
   }

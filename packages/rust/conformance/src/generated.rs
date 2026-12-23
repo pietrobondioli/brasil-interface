@@ -2,6 +2,8 @@
 // Signature pins: one module per area, in the files beside this one.
 
 mod bank;
+mod bcb_focus;
+mod bcb_ptax;
 mod bcb_sgs;
 mod boleto;
 mod brasil_api;

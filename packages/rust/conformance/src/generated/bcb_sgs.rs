@@ -8,3 +8,5 @@ type Called<T> = Result<T, ApiError>;
 const _: fn(i64, &str, &str) -> Called<Vec<bcb_sgs::SeriesPoint>> = bcb_sgs::get_series;
 const _: fn(i64, &str, &str, ClientOptions) -> Called<Vec<bcb_sgs::SeriesPoint>> =
     bcb_sgs::get_series_with;
+const _: fn(&str, &str) -> Called<Vec<bcb_sgs::SeriesPoint>> = bcb_sgs::selic;
+const _: fn(&str, &str, ClientOptions) -> Called<Vec<bcb_sgs::SeriesPoint>> = bcb_sgs::selic_with;

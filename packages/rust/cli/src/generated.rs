@@ -5,6 +5,8 @@ use serde_json::Value;
 use std::sync::LazyLock;
 
 mod bank;
+mod bcb_focus;
+mod bcb_ptax;
 mod bcb_sgs;
 mod boleto;
 mod brasil_api;
@@ -116,6 +118,8 @@ pub struct McpTool {
 
 pub const DOMAINS: &[&[DomainSpec]] = &[
     bank::DOMAINS,
+    bcb_focus::DOMAINS,
+    bcb_ptax::DOMAINS,
     bcb_sgs::DOMAINS,
     boleto::DOMAINS,
     brasil_api::DOMAINS,
@@ -161,6 +165,8 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
 
 pub const COMMANDS: &[&[CommandSpec]] = &[
     bank::COMMANDS,
+    bcb_focus::COMMANDS,
+    bcb_ptax::COMMANDS,
     bcb_sgs::COMMANDS,
     boleto::COMMANDS,
     brasil_api::COMMANDS,
@@ -206,6 +212,8 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
 
 pub const MCP_MEMBERS: &[&[McpMember]] = &[
     bank::MCP_MEMBERS,
+    bcb_focus::MCP_MEMBERS,
+    bcb_ptax::MCP_MEMBERS,
     bcb_sgs::MCP_MEMBERS,
     boleto::MCP_MEMBERS,
     brasil_api::MCP_MEMBERS,
@@ -354,6 +362,8 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
     let (domain, op) = request.id.split_once('.').unwrap_or((request.id, ""));
     match domain {
         "bank" => bank::call(op, request),
+        "bcbFocus" => bcb_focus::call(op, request),
+        "bcbPtax" => bcb_ptax::call(op, request),
         "bcbSgs" => bcb_sgs::call(op, request),
         "boleto" => boleto::call(op, request),
         "brasilApi" => brasil_api::call(op, request),

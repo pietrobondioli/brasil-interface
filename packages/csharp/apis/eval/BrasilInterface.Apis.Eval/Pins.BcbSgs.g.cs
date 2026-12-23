@@ -11,9 +11,13 @@ namespace BrasilInterface.Apis.Eval;
 // library fails to compile here.
 internal delegate Task<IReadOnlyList<SeriesPoint>> PinBcbSgsGetSeries(long code, string? startDate, string? endDate);
 internal delegate Task<IReadOnlyList<SeriesPoint>> PinBcbSgsGetSeriesWithOptions(long code, string? startDate, string? endDate, ClientOptions? options);
+internal delegate Task<IReadOnlyList<SeriesPoint>> PinBcbSgsSelic(string? startDate, string? endDate);
+internal delegate Task<IReadOnlyList<SeriesPoint>> PinBcbSgsSelicWithOptions(string? startDate, string? endDate, ClientOptions? options);
 
 internal static partial class Pins
 {
     internal static readonly PinBcbSgsGetSeries BcbSgsGetSeries = BcbSgs.GetSeriesAsync;
     internal static readonly PinBcbSgsGetSeriesWithOptions BcbSgsGetSeriesWithOptions = BcbSgs.GetSeriesAsync;
+    internal static readonly PinBcbSgsSelic BcbSgsSelic = BcbSgs.SelicAsync;
+    internal static readonly PinBcbSgsSelicWithOptions BcbSgsSelicWithOptions = BcbSgs.SelicAsync;
 }

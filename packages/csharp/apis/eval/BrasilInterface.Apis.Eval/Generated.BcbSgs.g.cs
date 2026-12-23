@@ -17,11 +17,13 @@ internal static class BcbSgsRegistry
         new Dictionary<string, IReadOnlyList<string>>
         {
             ["bcbSgs.getSeries"] = ["baseUrl", "timeout", "userAgent"],
+            ["bcbSgs.selic"] = ["baseUrl", "timeout", "userAgent"],
         };
 
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, Task<object?>>> Calls =
         new Dictionary<string, Func<JsonElement, Task<object?>>>
         {
             ["bcbSgs.getSeries"] = async r => await BcbSgs.GetSeriesAsync(Args.Whole(r, 0), Args.Str(r, 1), Args.Str(r, 2), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
+            ["bcbSgs.selic"] = async r => await BcbSgs.SelicAsync(Args.Str(r, 0), Args.Str(r, 1), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
         };
 }

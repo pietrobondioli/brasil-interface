@@ -1,6 +1,6 @@
-//! Clients for Brazilian public APIs and services: Banco Central time series ([`bcb_sgs`]), IBGE
-//! localities and CNAE ([`ibge`]), `BrasilAPI` ([`brasil_api`]) and addresses by CEP ([`cep`]). Calls
-//! are blocking (`ureq`, C-NET-1).
+//! Clients for Brazilian public APIs and services: Banco Central time series ([`bcb_sgs`]), PTAX
+//! ([`bcb_ptax`]) and Focus ([`bcb_focus`]), IBGE localities and CNAE ([`ibge`]), `BrasilAPI`
+//! ([`brasil_api`]) and addresses by CEP ([`cep`]). Calls are blocking (`ureq`, C-NET-1).
 //!
 //! Every function has a `_with` form that takes [`ClientOptions`]:
 //!
@@ -17,6 +17,8 @@
 /// The spec version this crate implements (C-VER-1).
 pub const SPEC_VERSION: &str = "0.1.0";
 
+pub mod bcb_focus;
+pub mod bcb_ptax;
 pub mod bcb_sgs;
 pub mod brasil_api;
 pub mod cep;

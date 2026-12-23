@@ -15,11 +15,14 @@ final class GeneratedBcbSgs {
 
   /** The option keys each function declares. The JSON boundary rejects any other (C-OPT-1). */
   static final Map<String, Set<String>> OPTION_KEYS =
-      Map.ofEntries(Map.entry("bcbSgs.getSeries", Set.of("baseUrl", "timeout", "userAgent")));
+      Map.ofEntries(
+          Map.entry("bcbSgs.getSeries", Set.of("baseUrl", "timeout", "userAgent")),
+          Map.entry("bcbSgs.selic", Set.of("baseUrl", "timeout", "userAgent")));
 
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "bcbSgs.getSeries" -> bcbSgsGetSeries(args, o);
+      case "bcbSgs.selic" -> bcbSgsSelic(args, o);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
   }
@@ -30,6 +33,14 @@ final class GeneratedBcbSgs {
     var endDate = Adapter.text(args, 2);
     var options = Adapter.clientOptions("bcbSgs.getSeries", o);
     var result = BcbSgs.getSeries(code, startDate, endDate, options);
+    return result.stream().map(GeneratedBcbSgs::seriesPointJson).toList();
+  }
+
+  private static @Nullable Object bcbSgsSelic(List<?> args, Map<?, ?> o) {
+    var startDate = Adapter.text(args, 0);
+    var endDate = Adapter.text(args, 1);
+    var options = Adapter.clientOptions("bcbSgs.selic", o);
+    var result = BcbSgs.selic(startDate, endDate, options);
     return result.stream().map(GeneratedBcbSgs::seriesPointJson).toList();
   }
 

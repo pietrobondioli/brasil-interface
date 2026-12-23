@@ -109,8 +109,46 @@ Future<List<SeriesPoint>> getSeries(
   String? baseUrl,
   Duration timeout = const Duration(seconds: 10),
   String? userAgent,
+}) => _series(
+  'bcbSgs.getSeries',
+  code,
+  startDate,
+  endDate,
+  baseUrl: baseUrl,
+  timeout: timeout,
+  userAgent: userAgent,
+);
+
+/// The daily Selic rate (% a.d.) from [startDate] to [endDate], both included,
+/// in date order (bcbSgs.R11): series 11, with the rules and errors of
+/// [getSeries], except that its errors name `bcbSgs.selic`.
+Future<List<SeriesPoint>> selic(
+  String startDate,
+  String endDate, {
+  String? baseUrl,
+  Duration timeout = const Duration(seconds: 10),
+  String? userAgent,
+}) => _series(
+  'bcbSgs.selic',
+  11,
+  startDate,
+  endDate,
+  baseUrl: baseUrl,
+  timeout: timeout,
+  userAgent: userAgent,
+);
+
+/// The points of a series, with the errors named after [fn] (getSeries or
+/// selic).
+Future<List<SeriesPoint>> _series(
+  String fn,
+  int code,
+  String startDate,
+  String endDate, {
+  required String? baseUrl,
+  required Duration timeout,
+  required String? userAgent,
 }) async {
-  const fn = 'bcbSgs.getSeries';
   final client = clientOf(
     fn,
     _baseUrl,

@@ -15,6 +15,8 @@ internal static class Registry
     // The option names each function declares: any other key is invalid_argument (C-OPT-1).
     internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> DeclaredOptions =
         Merge<IReadOnlyList<string>>(
+            BcbFocusRegistry.DeclaredOptions,
+            BcbPtaxRegistry.DeclaredOptions,
             BcbSgsRegistry.DeclaredOptions,
             BrasilApiRegistry.DeclaredOptions,
             CepRegistry.DeclaredOptions,
@@ -23,6 +25,8 @@ internal static class Registry
 
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, Task<object?>>> Calls =
         Merge<Func<JsonElement, Task<object?>>>(
+            BcbFocusRegistry.Calls,
+            BcbPtaxRegistry.Calls,
             BcbSgsRegistry.Calls,
             BrasilApiRegistry.Calls,
             CepRegistry.Calls,

@@ -8,6 +8,7 @@ import 'package:brasil_interface_apis/src/http.dart';
 const int _maxSafe = 9007199254740991;
 final RegExp _digits = RegExp(r'^[0-9]+$');
 final RegExp _decimal = RegExp(r'^-?[0-9]+(?:\.[0-9]+)?$');
+final RegExp _whole = RegExp(r'^-?(?:0|[1-9][0-9]{0,15})$');
 
 /// One object of a reply. Its fields are read for the function that owns it.
 final class Item {
@@ -58,6 +59,39 @@ final class Item {
   int? optInt(String name) {
     final value = _fields[name];
     return value == null ? null : _intOf(_fn, value);
+  }
+
+  /// The text at [name], or null when the reply sends null. A key the reply
+  /// does not send is `upstream` (bcbFocus.R3).
+  String? textOrNull(String name) {
+    _present(name);
+    return optText(name);
+  }
+
+  /// The decimal at [name], or null when the reply sends null. A key the reply
+  /// does not send is `upstream` (bcbFocus.R3).
+  String? decimalOrNull(String name) {
+    _present(name);
+    return _fields[name] == null ? null : decimal(name);
+  }
+
+  /// The whole number at [name], read from the number's text (so `1.5` and
+  /// `1.0` are not whole), or null when the reply sends null. A key the reply
+  /// does not send is `upstream` (bcbFocus.R3).
+  int? wholeOrNull(String name) {
+    _present(name);
+    final value = _fields[name];
+    if (value == null) return null;
+    final text = _numberText(value);
+    if (text == null || !_whole.hasMatch(text)) throw mismatch(_fn);
+    return int.parse(text);
+  }
+
+  /// The whole number at [name], which must be there (bcbFocus.R3).
+  int whole(String name) => wholeOrNull(name) ?? (throw mismatch(_fn));
+
+  void _present(String name) {
+    if (!_fields.containsKey(name)) throw mismatch(_fn);
   }
 
   /// The `id`, as text. The API writes it as a number or as text.

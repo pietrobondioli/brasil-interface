@@ -10,3 +10,11 @@ typedef PinBcbSgsGetSeries = Future<List<bcb_sgs.SeriesPoint>> Function(
   String? userAgent,
 });
 const PinBcbSgsGetSeries pinBcbSgsGetSeries = bcb_sgs.getSeries;
+typedef PinBcbSgsSelic = Future<List<bcb_sgs.SeriesPoint>> Function(
+  String startDate,
+  String endDate, {
+  String? baseUrl,
+  Duration timeout,
+  String? userAgent,
+});
+const PinBcbSgsSelic pinBcbSgsSelic = bcb_sgs.selic;

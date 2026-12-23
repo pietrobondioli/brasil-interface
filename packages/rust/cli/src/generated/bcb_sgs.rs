@@ -10,56 +10,102 @@ pub const DOMAINS: &[DomainSpec] = &[DomainSpec {
     summary: "Values of Sistema Gerenciador de Séries Temporais series, read through the REST API. Network client (apis): no key, windows of at most 10 years.",
 }];
 
-pub const COMMANDS: &[CommandSpec] = &[CommandSpec {
-    id: "bcbSgs.getSeries",
-    domain: "bcbSgs",
-    op: "getSeries",
-    cli_domain: "bcb-sgs",
-    cli_op: "get-series",
-    params: &[
-        ("code", Kind::Int),
-        ("startDate", Kind::Text),
-        ("endDate", Kind::Text),
-    ],
-    summary: "Values of an SGS series between two dates, in ascending date order.",
-    help: "Values of an SGS series between two dates, in ascending date order.\n\nProvenance: consensus, sources: BCB SGS REST API (series data); Secondary research compilation (Dec 2026), Part E public APIs.",
-    mcp_tool: "api_call",
-    options: &[
-        OptionSpec {
-            cli: "base-url",
-            json: "baseUrl",
-            kind: Kind::Text,
-            choices: &[],
-            default: "https://api.bcb.gov.br",
-        },
-        OptionSpec {
-            cli: "timeout",
-            json: "timeout",
-            kind: Kind::Int,
-            choices: &[],
-            default: "10",
-        },
-        OptionSpec {
-            cli: "user-agent",
-            json: "userAgent",
-            kind: Kind::Text,
-            choices: &[],
-            default: "brasil-interface/<version>",
-        },
-    ],
-}];
+pub const COMMANDS: &[CommandSpec] = &[
+    CommandSpec {
+        id: "bcbSgs.getSeries",
+        domain: "bcbSgs",
+        op: "getSeries",
+        cli_domain: "bcb-sgs",
+        cli_op: "get-series",
+        params: &[
+            ("code", Kind::Int),
+            ("startDate", Kind::Text),
+            ("endDate", Kind::Text),
+        ],
+        summary: "Values of an SGS series between two dates, in ascending date order.",
+        help: "Values of an SGS series between two dates, in ascending date order.\n\nProvenance: consensus, sources: BCB SGS REST API (series data); Secondary research compilation (Dec 2026), Part E public APIs.",
+        mcp_tool: "api_call",
+        options: &[
+            OptionSpec {
+                cli: "base-url",
+                json: "baseUrl",
+                kind: Kind::Text,
+                choices: &[],
+                default: "https://api.bcb.gov.br",
+            },
+            OptionSpec {
+                cli: "timeout",
+                json: "timeout",
+                kind: Kind::Int,
+                choices: &[],
+                default: "10",
+            },
+            OptionSpec {
+                cli: "user-agent",
+                json: "userAgent",
+                kind: Kind::Text,
+                choices: &[],
+                default: "brasil-interface/<version>",
+            },
+        ],
+    },
+    CommandSpec {
+        id: "bcbSgs.selic",
+        domain: "bcbSgs",
+        op: "selic",
+        cli_domain: "bcb-sgs",
+        cli_op: "selic",
+        params: &[("startDate", Kind::Text), ("endDate", Kind::Text)],
+        summary: "The daily Selic rate (% a.d.) between two dates, in ascending date order.",
+        help: "The daily Selic rate (% a.d.) between two dates, in ascending date order.\n\nProvenance: consensus, sources: Taxa de juros - Selic, dataset 11 (Portal de Dados Abertos).",
+        mcp_tool: "api_call",
+        options: &[
+            OptionSpec {
+                cli: "base-url",
+                json: "baseUrl",
+                kind: Kind::Text,
+                choices: &[],
+                default: "https://api.bcb.gov.br",
+            },
+            OptionSpec {
+                cli: "timeout",
+                json: "timeout",
+                kind: Kind::Int,
+                choices: &[],
+                default: "10",
+            },
+            OptionSpec {
+                cli: "user-agent",
+                json: "userAgent",
+                kind: Kind::Text,
+                choices: &[],
+                default: "brasil-interface/<version>",
+            },
+        ],
+    },
+];
 
-pub const MCP_MEMBERS: &[McpMember] = &[McpMember {
-    tool: "api_call",
-    line: "- bcbSgs.getSeries(code, startDate, endDate): Values of an SGS series between two dates, in ascending date order. Provenance: consensus, sources: BCB SGS REST API (series data); Secondary research compilation (Dec 2026), Part E public APIs.",
-    input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"bcbSgs\"},\"op\":{\"type\":\"string\",\"const\":\"getSeries\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"integer\"},{\"type\":\"string\"},{\"type\":\"string\"}],\"items\":false,\"minItems\":3,\"maxItems\":3},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
-    output: "{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"date\":{\"type\":\"string\"},\"value\":{\"type\":\"string\"}},\"required\":[\"date\",\"value\"],\"additionalProperties\":false}}",
-    object: false,
-}];
+pub const MCP_MEMBERS: &[McpMember] = &[
+    McpMember {
+        tool: "api_call",
+        line: "- bcbSgs.getSeries(code, startDate, endDate): Values of an SGS series between two dates, in ascending date order. Provenance: consensus, sources: BCB SGS REST API (series data); Secondary research compilation (Dec 2026), Part E public APIs.",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"bcbSgs\"},\"op\":{\"type\":\"string\",\"const\":\"getSeries\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"integer\"},{\"type\":\"string\"},{\"type\":\"string\"}],\"items\":false,\"minItems\":3,\"maxItems\":3},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"date\":{\"type\":\"string\"},\"value\":{\"type\":\"string\"}},\"required\":[\"date\",\"value\"],\"additionalProperties\":false}}",
+        object: false,
+    },
+    McpMember {
+        tool: "api_call",
+        line: "- bcbSgs.selic(startDate, endDate): The daily Selic rate (% a.d.) between two dates, in ascending date order. Provenance: consensus, sources: Taxa de juros - Selic, dataset 11 (Portal de Dados Abertos).",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"bcbSgs\"},\"op\":{\"type\":\"string\",\"const\":\"selic\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"},{\"type\":\"string\"}],\"items\":false,\"minItems\":2,\"maxItems\":2},\"options\":{\"type\":\"object\",\"properties\":{\"timeout\":{\"type\":\"integer\"},\"userAgent\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"date\":{\"type\":\"string\"},\"value\":{\"type\":\"string\"}},\"required\":[\"date\",\"value\"],\"additionalProperties\":false}}",
+        object: false,
+    },
+];
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
         "getSeries" => call_bcb_sgs_get_series(request),
+        "selic" => call_bcb_sgs_selic(request),
         _ => Err(request.unknown()),
     }
 }
@@ -77,6 +123,21 @@ fn call_bcb_sgs_get_series(request: &Request) -> Result<Value, Failure> {
         user_agent,
     };
     let result = bcb_sgs::get_series_with(code, start_date, end_date, options)?;
+    Ok(array(result.iter().map(bcb_sgs_series_point)))
+}
+
+fn call_bcb_sgs_selic(request: &Request) -> Result<Value, Failure> {
+    let start_date = request.text(0)?;
+    let end_date = request.text(1)?;
+    let base_url = request.option_text("baseUrl")?;
+    let timeout = request.seconds("timeout")?;
+    let user_agent = request.option_text("userAgent")?;
+    let options = ClientOptions {
+        base_url,
+        timeout,
+        user_agent,
+    };
+    let result = bcb_sgs::selic_with(start_date, end_date, options)?;
     Ok(array(result.iter().map(bcb_sgs_series_point)))
 }
 

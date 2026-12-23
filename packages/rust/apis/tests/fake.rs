@@ -12,7 +12,7 @@ use std::time::Duration;
 
 use brasil_interface_apis::cep::{GetAddressInfoOptions, Provider};
 use brasil_interface_apis::{
-    ApiError, ApiErrorKind, ClientOptions, bcb_sgs, brasil_api, cep, ibge,
+    ApiError, ApiErrorKind, ClientOptions, bcb_focus, bcb_ptax, bcb_sgs, brasil_api, cep, ibge,
 };
 
 type TestResult = Result<(), Box<dyn Error>>;
@@ -316,6 +316,7 @@ fn the_default_host_is_the_public_one() -> TestResult {
         [
             "CONNECT api.bcb.gov.br:443 HTTP/1.1\r\n",
             "CONNECT brasilapi.com.br:443 HTTP/1.1\r\n",
+            "CONNECT olinda.bcb.gov.br:443 HTTP/1.1\r\n",
             "CONNECT servicodados.ibge.gov.br:443 HTTP/1.1\r\n",
             "CONNECT viacep.com.br:443 HTTP/1.1\r\n"
         ]
@@ -328,8 +329,11 @@ fn the_default_host_is_the_public_one() -> TestResult {
 fn calls_without_options() {
     // Without the proxy these would reach the live services.
     assert!(std::env::var_os("ALL_PROXY").is_some());
-    let calls: [fn() -> Option<ApiError>; 19] = [
+    let calls: [fn() -> Option<ApiError>; 22] = [
         || bcb_sgs::get_series(433, "2024-01-01", "2024-01-01").err(),
+        || bcb_sgs::selic("2024-01-01", "2024-01-01").err(),
+        || bcb_ptax::get_rate("USD", "2024-03-15").err(),
+        || bcb_focus::get_expectations("IPCA").err(),
         || ibge::list_regions().err(),
         || ibge::list_states().err(),
         || ibge::list_municipalities("SP").err(),
@@ -354,7 +358,7 @@ fn calls_without_options() {
         .into_iter()
         .map(|call| call.join().ok().flatten().map(|error| error.kind))
         .collect();
-    assert_eq!(kinds, [Some(ApiErrorKind::Network); 19]);
+    assert_eq!(kinds, [Some(ApiErrorKind::Network); 22]);
 }
 
 #[test]

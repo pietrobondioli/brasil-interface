@@ -5,6 +5,7 @@ import 'package:brasil_interface_apis/src/generated/registry.dart';
 /// The option names each function declares (C-OPT-1).
 const Map<String, List<String>> bcbSgsDeclared = {
   'bcbSgs.getSeries': ['baseUrl', 'timeout', 'userAgent'],
+  'bcbSgs.selic': ['baseUrl', 'timeout', 'userAgent'],
 };
 
 Map<String, Object?> _jsonSeriesPoint(bcb_sgs.SeriesPoint r) => {
@@ -25,6 +26,21 @@ final Map<String, Entry> bcbSgsEntries = {
       arg0,
       arg1,
       arg2,
+      baseUrl: baseUrl,
+      timeout: timeout,
+      userAgent: userAgent,
+    );
+    return [for (final r in result) _jsonSeriesPoint(r)];
+  },
+  'bcbSgs.selic': (a, o) async {
+    final arg0 = readText(a, 0, 'bcbSgs.selic', 'startDate');
+    final arg1 = readText(a, 1, 'bcbSgs.selic', 'endDate');
+    final baseUrl = o.read<String?>('baseUrl', null);
+    final timeout = Duration(seconds: o.read('timeout', 10));
+    final userAgent = o.read<String?>('userAgent', null);
+    final result = await bcb_sgs.selic(
+      arg0,
+      arg1,
       baseUrl: baseUrl,
       timeout: timeout,
       userAgent: userAgent,

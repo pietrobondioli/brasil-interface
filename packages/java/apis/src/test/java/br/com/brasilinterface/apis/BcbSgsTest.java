@@ -77,6 +77,32 @@ class BcbSgsTest {
   }
 
   @Test
+  void selicReadsSeries11AndItsErrorsNameSelic() throws Exception {
+    String body = "[{\"data\":\"02/01/2024\",\"valor\":\"0.043739\"}]";
+    String raw = "HTTP/1.1 200 OK\r\nContent-Length: " + body.length() + "\r\n\r\n" + body;
+    try (LocalServer server = new LocalServer(LocalServer.reply(raw))) {
+      assertEquals(
+          List.of(new BcbSgs.SeriesPoint("2024-01-02", "0.043739")),
+          BcbSgs.selic("2024-01-02", "2024-01-02", at(server)));
+      assertEquals(
+          List.of(
+              "GET /dados/serie/bcdata.sgs.11/dados?formato=json&dataInicial=02/01/2024"
+                  + "&dataFinal=02/01/2024 HTTP/1.1"),
+          server.requestLines());
+    }
+    BrasilInterfaceApiException order =
+        assertThrows(
+            BrasilInterfaceApiException.class, () -> BcbSgs.selic("2024-01-05", "2024-01-02"));
+    assertEquals("bcbSgs.selic", order.getFunction());
+    assertEquals(ApiErrorKind.INVALID_ARGUMENT, order.getKind());
+    BrasilInterfaceApiException day =
+        assertThrows(
+            BrasilInterfaceApiException.class, () -> BcbSgs.selic("2024-02-30", "2024-03-31"));
+    assertEquals("bcbSgs.selic", day.getFunction());
+    assertEquals(ApiErrorKind.INVALID_INPUT, day.getKind());
+  }
+
+  @Test
   void replyOutsideTheShapeIsUpstream() throws Exception {
     String[] bodies = {
       "{}",

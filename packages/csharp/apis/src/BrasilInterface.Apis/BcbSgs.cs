@@ -8,11 +8,12 @@ namespace BrasilInterface.Apis;
 /// <summary>One point of a series: its ISO date, and its value as the API wrote it.</summary>
 public sealed record SeriesPoint(string Date, string Value);
 
-/// <summary>The BCB SGS time series (bcbSgs.R1 to R7).</summary>
+/// <summary>The BCB SGS time series (bcbSgs.R1 to R7, R11).</summary>
 public static class BcbSgs
 {
     private const string DefaultRoot = "https://api.bcb.gov.br";
     private const long MaxSafeInteger = 9_007_199_254_740_991; // a code is a safe integer (R1)
+    private const long SelicCode = 11; // bcbSgs.R11: the daily Selic rate
     private static readonly Regex ReplyDate = new(@"\A(?<day>[0-9]{2})/(?<month>[0-9]{2})/(?<year>[0-9]{4})\z", RegexOptions.CultureInvariant);
     private static readonly Regex Decimal = new(@"\A-?[0-9]+(?:\.[0-9]+)?\z", RegexOptions.CultureInvariant);
 
@@ -34,15 +35,51 @@ public static class BcbSgs
         long code, string? startDate, string? endDate, ClientOptions? options, CancellationToken cancellationToken = default) =>
         GetSeriesAsync(code, startDate, endDate, options, Http.Shared, cancellationToken);
 
-    internal static async Task<IReadOnlyList<SeriesPoint>> GetSeriesAsync(
+    /// <summary>The daily Selic rate (% a.d.) from startDate to endDate, both included, in date order, with the default options (R11).</summary>
+    public static Task<IReadOnlyList<SeriesPoint>> SelicAsync(string? startDate, string? endDate) =>
+        SelicAsync(startDate, endDate, null);
+
+    /// <summary>The daily Selic rate (% a.d.) from startDate to endDate, both included, in date order.</summary>
+    public static Task<IReadOnlyList<SeriesPoint>> SelicAsync(string? startDate, string? endDate, ClientOptions? options) =>
+        SelicAsync(startDate, endDate, options, Http.Shared);
+
+    /// <summary>The daily Selic rate (% a.d.) from startDate to endDate, with the default options, until the token is cancelled.</summary>
+    public static Task<IReadOnlyList<SeriesPoint>> SelicAsync(
+        string? startDate, string? endDate, CancellationToken cancellationToken = default) =>
+        SelicAsync(startDate, endDate, null, cancellationToken);
+
+    /// <summary>The daily Selic rate (% a.d.) from startDate to endDate, until the token is cancelled.</summary>
+    public static Task<IReadOnlyList<SeriesPoint>> SelicAsync(
+        string? startDate, string? endDate, ClientOptions? options, CancellationToken cancellationToken = default) =>
+        SelicAsync(startDate, endDate, options, Http.Shared, cancellationToken);
+
+    internal static Task<IReadOnlyList<SeriesPoint>> SelicAsync(
+        string? startDate,
+        string? endDate,
+        ClientOptions? options,
+        HttpClient http,
+        CancellationToken cancellationToken = default) =>
+        SeriesAsync("bcbSgs.selic", SelicCode, startDate, endDate, options, http, cancellationToken);
+
+    internal static Task<IReadOnlyList<SeriesPoint>> GetSeriesAsync(
         long code,
         string? startDate,
         string? endDate,
         ClientOptions? options,
         HttpClient http,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) =>
+        SeriesAsync("bcbSgs.getSeries", code, startDate, endDate, options, http, cancellationToken);
+
+    /// <summary>The points of a series, with the errors named after fn (getSeries or selic).</summary>
+    private static async Task<IReadOnlyList<SeriesPoint>> SeriesAsync(
+        string fn,
+        long code,
+        string? startDate,
+        string? endDate,
+        ClientOptions? options,
+        HttpClient http,
+        CancellationToken cancellationToken)
     {
-        const string fn = "bcbSgs.getSeries";
         Client client = Http.ClientOf(fn, DefaultRoot, options);
         if (code is < 1 or > MaxSafeInteger)
         {

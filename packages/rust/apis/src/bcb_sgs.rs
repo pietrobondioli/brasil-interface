@@ -4,9 +4,12 @@ use serde::Deserialize;
 use serde_json::Value;
 
 use crate::http::Client;
+use crate::text::is_decimal;
 use crate::{ApiError, ApiErrorKind, ClientOptions, calendar};
 
 const FUNCTION: &str = "bcbSgs.getSeries";
+const SELIC_FUNCTION: &str = "bcbSgs.selic";
+const SELIC_CODE: i64 = 11;
 const BASE_URL: &str = "https://api.bcb.gov.br";
 const ISO: &str = "yyyy-mm-dd";
 const BRAZILIAN: &str = "dd/mm/yyyy";
@@ -54,13 +57,6 @@ fn windows(mut start: i64, end: i64) -> Vec<(i64, i64)> {
         out.push((start, last));
         start = last + 1;
     }
-}
-
-/// `-?[0-9]+(\.[0-9]+)?`
-fn is_decimal(s: &str) -> bool {
-    let digits = |s: &str| !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit());
-    let (whole, fraction) = s.split_once('.').unwrap_or((s, "0"));
-    digits(whole.strip_prefix('-').unwrap_or(whole)) && digits(fraction)
 }
 
 /// The points of one window. A 404 with an `erro` object means there are none (`bcbSgs.R6`, `R7`).
@@ -122,9 +118,42 @@ pub fn get_series_with(
     end_date: &str,
     options: ClientOptions,
 ) -> Result<Vec<SeriesPoint>, ApiError> {
-    let client = Client::new(FUNCTION, BASE_URL, options)?;
+    series(FUNCTION, code, start_date, end_date, options)
+}
+
+/// The Selic daily rate, in percent a day: series 11 (`bcbSgs.selic`), in date order.
+///
+/// # Errors
+///
+/// As [`get_series`], with `bcbSgs.selic` as the function of each error.
+pub fn selic(start_date: &str, end_date: &str) -> Result<Vec<SeriesPoint>, ApiError> {
+    selic_with(start_date, end_date, ClientOptions::default())
+}
+
+/// [`selic`] with options.
+///
+/// # Errors
+///
+/// As [`selic`], and `InvalidArgument` for a timeout of 0.
+pub fn selic_with(
+    start_date: &str,
+    end_date: &str,
+    options: ClientOptions,
+) -> Result<Vec<SeriesPoint>, ApiError> {
+    series(SELIC_FUNCTION, SELIC_CODE, start_date, end_date, options)
+}
+
+/// The body of [`get_series`] and [`selic`]: `function` is the spec id the errors carry.
+fn series(
+    function: &'static str,
+    code: i64,
+    start_date: &str,
+    end_date: &str,
+    options: ClientOptions,
+) -> Result<Vec<SeriesPoint>, ApiError> {
+    let client = Client::new(function, BASE_URL, options)?;
     let refused =
-        |kind, field, rule, message| ApiError::refused(kind, FUNCTION, field, rule, message);
+        |kind, field, rule, message| ApiError::refused(kind, function, field, rule, message);
     if !(1..=MAX_CODE).contains(&code) {
         let message = "code must be 1 to 2^53 - 1";
         return Err(refused(
@@ -183,15 +212,5 @@ mod tests {
         );
         assert_eq!(windows(day("9995-01-01"), day("9999-12-31")).len(), 1);
         assert_eq!(windows(day("0001-01-01"), day("9999-12-31")).len(), 1000);
-    }
-
-    #[test]
-    fn decimals_have_digits_on_both_sides() {
-        for good in ["0", "-0.42", "10.5"] {
-            assert!(is_decimal(good), "{good}");
-        }
-        for bad in ["", "-", ".5", "1.", "1,5", "+1", "--1", "1.2.3"] {
-            assert!(!is_decimal(bad), "{bad}");
-        }
     }
 }

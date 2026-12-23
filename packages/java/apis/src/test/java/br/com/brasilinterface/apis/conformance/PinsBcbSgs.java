@@ -5,6 +5,7 @@ package br.com.brasilinterface.apis.conformance;
 import br.com.brasilinterface.apis.BcbSgs;
 import br.com.brasilinterface.apis.ClientOptions;
 import java.util.List;
+import java.util.function.BiFunction;
 
 /** Signature pins: each public overload must match its spec signature. */
 final class PinsBcbSgs {
@@ -14,4 +15,7 @@ final class PinsBcbSgs {
       BcbSgs::getSeries;
   static final Function4<Long, String, String, ClientOptions, List<BcbSgs.SeriesPoint>>
       BCB_SGS_GET_SERIES_WITH_OPTIONS = BcbSgs::getSeries;
+  static final BiFunction<String, String, List<BcbSgs.SeriesPoint>> BCB_SGS_SELIC = BcbSgs::selic;
+  static final Function3<String, String, ClientOptions, List<BcbSgs.SeriesPoint>>
+      BCB_SGS_SELIC_WITH_OPTIONS = BcbSgs::selic;
 }

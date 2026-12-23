@@ -72,6 +72,10 @@ internal sealed class Item
         return text.Contains('.', StringComparison.Ordinal) ? text.TrimEnd('0').TrimEnd('.') : text;
     }
 
+    /// <summary>The DecimalText of a field, or null when the reply sends null (bcbFocus.R3).</summary>
+    internal string? OptDecimalText(string name) =>
+        Field(name).ValueKind == JsonValueKind.Null ? null : DecimalText(name);
+
     /// <summary>The id, as text. The API writes it as a number or as text.</summary>
     internal string Id()
     {
