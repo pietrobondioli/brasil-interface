@@ -23,7 +23,7 @@ public static class Municipality
     private sealed record AreaRow(string Code, string Ddd, string Uf);
 
     private static readonly Lazy<IReadOnlyList<AreaRow>> AreaRows = new(() =>
-        MunicipalityAreaCodesData.Rows
+        AreaCodeAreaCodesData.Rows
             .Split('\n', StringSplitOptions.RemoveEmptyEntries)
             .Select(line => line.Split('|'))
             .Select(cells => new AreaRow(cells[0], cells[1], cells[2]))

@@ -7,6 +7,7 @@ library;
 
 import 'package:brasil_interface/src/errors.dart';
 import 'package:brasil_interface/src/fold.dart';
+import 'package:brasil_interface/src/generated/area_code_data.dart';
 import 'package:brasil_interface/src/generated/municipality_data.dart';
 import 'package:brasil_interface/src/normalise.dart';
 import 'package:brasil_interface/src/uf.dart';
@@ -81,7 +82,7 @@ List<MunicipalityInfo> list() => [
 List<MunicipalityInfo> listByAreaCode(String ddd) {
   final s = canonicalOrThrow('municipality.listByAreaCode', ddd, _ddd);
   final codes = <String>{
-    for (final (code, known, _) in municipalityAreaCodes)
+    for (final (code, known, _) in areaCodeAreaCodes)
       if (known == s) code,
   };
   if (codes.isEmpty) {

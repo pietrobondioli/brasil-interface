@@ -209,6 +209,7 @@ class Domain:
     functions: list[Function]
     types: dict[str, dict[str, str]]
     split: str | None = None  # the package of one half of a domain whose functions span core and apis (DEC-3)
+    shared: frozenset[str] = frozenset()  # the keys of its tables that another domain reads too
 
     @property
     def package(self) -> str:
@@ -294,13 +295,32 @@ def catalog() -> Catalog:
     return {"functions": [f for p in files for f in cast("list[CatalogFunction]", json.loads(p.read_text()))]}
 
 
+def table_owners() -> tuple[dict[str, str], set[str]]:
+    """Return the domain that generates each table id, and the ids that more than one contract names.
+
+    A table id that several contracts name is generated once, by the first (sorted) domain that names it.
+    """
+    owner: dict[str, str] = {}
+    readers: dict[str, set[str]] = {}
+    for d in domains():
+        for raw in load_contract(d).get("data", {}).values():
+            if "table" in raw:
+                owner.setdefault(raw["table"], d)
+                readers.setdefault(raw["table"], set()).add(d)
+    return owner, {t for t, ds in readers.items() if len(ds) > 1}
+
+
 def load() -> list[Domain]:
     """Build the model: every shipped, documented function of every domain with a contract."""
     catalog_functions = catalog()["functions"]
     by_id = {f["id"]: f for f in catalog_functions}
     out: list[Domain] = []
+    owner, shared_ids = table_owners()
     for d in domains():
         c = load_contract(d)
+        data = c.get("data", {})
+        c["data"] = {k: v for k, v in data.items() if "table" not in v or owner[v["table"]] == d}
+        shared = frozenset(k for k, v in c["data"].items() if "table" in v and v["table"] in shared_ids)
         by_package: dict[str, list[Function]] = {}
         for op, f in c["functions"].items():
             cat = by_id[f"{d}.{op}"]
@@ -328,13 +348,15 @@ def load() -> list[Domain]:
             )
         if len(by_package) <= 1:
             functions = [f for group in by_package.values() for f in group]
-            out.append(Domain(d, c, functions=functions, types=c.get("types", {})))
+            out.append(Domain(d, c, functions=functions, types=c.get("types", {}), shared=shared))
             continue
         # A domain whose shipped functions span core and apis is one `Domain` per package (DEC-3, C-NET-4).
         # Its data tables go to the core half: the apis half (network clients) reads none of them.
         for package in sorted(by_package):
             contract: Contract = {**c, "data": c.get("data", {}) if package == "core" else {}}
-            dom = Domain(d, contract, functions=by_package[package], types=c.get("types", {}), split=package)
+            dom = Domain(
+                d, contract, functions=by_package[package], types=c.get("types", {}), split=package, shared=shared
+            )
             # each half carries only the records its own functions reach
             roots = [t for fn in dom.functions for t in (*(p["type"] for p in fn.params), fn.returns)]
             dom.types = {n: t for n, t in dom.types.items() if n in records_in(dom, roots)}

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative "municipality_area_codes"
+require_relative "area_code_area_codes"
 require_relative "municipality_municipalities"
 
 module BrasilInterface
@@ -43,7 +43,7 @@ module BrasilInterface
     # 67 DDDs raises invalid_input (municipality.R11).
     def list_by_area_code(ddd)
       key = Normalise.canonical!("municipality.listByAreaCode", ddd, DDD)
-      codes = Tables::MUNICIPALITY_AREA_CODES.filter_map { |code, known| code if known == key }.to_set
+      codes = Tables::AREA_CODE_AREA_CODES.filter_map { |code, known| code if known == key }.to_set
       if codes.empty?
         raise Error.new(:invalid_input, "municipality.listByAreaCode", "municipality.R11",
           "municipality.listByAreaCode: not one of the 67 DDDs")

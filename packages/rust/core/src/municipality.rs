@@ -7,7 +7,7 @@
 //! ```
 
 use crate::error::invalid_input;
-use crate::generated_municipality_area_codes::MUNICIPALITY_AREA_CODES as AREA_ROWS;
+use crate::generated_area_code_area_codes::AREA_CODE_AREA_CODES as AREA_ROWS;
 use crate::generated_municipality_municipalities::MUNICIPALITY_MUNICIPALITIES as ROWS;
 use crate::norm::{all_digits, bounded, fold};
 use crate::{Error, uf};

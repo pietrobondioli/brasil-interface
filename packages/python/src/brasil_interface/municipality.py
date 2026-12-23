@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass
 from typing import Final
 
-from brasil_interface._data_municipality_area_codes import MUNICIPALITY_AREA_CODES
+from brasil_interface._data_area_code_area_codes import AREA_CODE_AREA_CODES
 from brasil_interface._data_municipality_municipalities import MUNICIPALITY_MUNICIPALITIES
 from brasil_interface._normalise import Shape, bounded, canonical, canonical_or_raise, fold_name
 from brasil_interface._uf import uf_of
@@ -67,7 +67,7 @@ def list_by_area_code(ddd: str) -> builtins.list[MunicipalityInfo]:
     A value that is not one of the 67 DDDs raises invalid_input (municipality.R11).
     """
     s = canonical_or_raise("municipality.listByAreaCode", ddd, _DDD)
-    codes = {row.code for row in MUNICIPALITY_AREA_CODES if row.ddd == s}
+    codes = {row.code for row in AREA_CODE_AREA_CODES if row.ddd == s}
     if not codes:
         raise BrasilInterfaceError(
             ErrorKind.INVALID_INPUT,

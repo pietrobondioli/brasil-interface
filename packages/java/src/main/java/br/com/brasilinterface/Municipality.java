@@ -15,7 +15,7 @@ public final class Municipality {
       new Normalise.Shape("", false, Pattern.compile("[0-9]{2}"), "municipality.R11");
   private static final List<MunicipalityInfo> ROWS = parse(MunicipalityMunicipalitiesData.ROWS);
   // Rows: code, ddd, uf.
-  private static final List<String[]> AREA_ROWS = Rows.of(MunicipalityAreaCodesData.ROWS);
+  private static final List<String[]> AREA_ROWS = Rows.of(AreaCodeAreaCodesData.ROWS);
 
   private Municipality() {}
 

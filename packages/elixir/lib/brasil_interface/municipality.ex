@@ -6,7 +6,7 @@ defmodule BrasilInterface.Municipality do
   Lookups never raise for their key: an unknown or malformed key gives `nil`. A bad UF raises.
   """
 
-  alias BrasilInterface.Data.MunicipalityAreaCodes
+  alias BrasilInterface.Data.AreaCodeAreaCodes
   alias BrasilInterface.Data.MunicipalityMunicipalities
   alias BrasilInterface.Error
   alias BrasilInterface.Normalise
@@ -112,7 +112,7 @@ defmodule BrasilInterface.Municipality do
 
   defp area_codes_of(ddd) do
     for(
-      [code, row_ddd, _uf] <- MunicipalityAreaCodes.rows(),
+      [code, row_ddd, _uf] <- AreaCodeAreaCodes.rows(),
       row_ddd == ddd,
       into: MapSet.new(),
       do: code

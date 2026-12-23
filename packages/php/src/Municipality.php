@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace BrasilInterface;
 
+use BrasilInterface\Generated\AreaCodeData;
 use BrasilInterface\Generated\MunicipalityData;
 use BrasilInterface\Internal\Normalise;
 use BrasilInterface\Internal\Uf;
@@ -84,7 +85,7 @@ final class Municipality
     {
         $s = Normalise::canonicalOrThrow('municipality.listByAreaCode', $ddd, '', self::DDD, 'municipality.R11');
         $codes = [];
-        foreach (MunicipalityData::AREA_CODES as [$code, $known]) {
+        foreach (AreaCodeData::AREA_CODES as [$code, $known]) {
             if ($known === $s) {
                 $codes[$code] = true;
             }

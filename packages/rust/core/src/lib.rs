@@ -64,7 +64,6 @@ mod generated_cfop_cfop;
 mod generated_cid10_cid10;
 mod generated_data;
 mod generated_legal_nature_legal_nature;
-mod generated_municipality_area_codes;
 mod generated_municipality_municipalities;
 mod generated_nbs_codes;
 mod generated_service_item_subitems;

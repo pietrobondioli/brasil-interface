@@ -7,6 +7,7 @@ import (
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/tables/areacodes"
 )
 
 // Info is one municipality: the 7-digit IBGE code, the name as IBGE writes it, and the UF.
@@ -78,9 +79,9 @@ func ListByAreaCode(ddd string) ([]Info, error) {
 		return nil, err
 	}
 	codes := map[string]bool{}
-	for _, r := range areaCodes {
-		if r.ddd == d {
-			codes[r.code] = true
+	for _, r := range areacodes.AreaCodes {
+		if r.Ddd == d {
+			codes[r.Code] = true
 		}
 	}
 	if len(codes) == 0 {

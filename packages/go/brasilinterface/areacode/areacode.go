@@ -9,6 +9,7 @@ import (
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/tables/areacodes"
 )
 
 // Info is a DDD and the UFs it covers: one UF, or two for DDDs 42, 47, 49 (PR and SC) and 61 (DF and GO).
@@ -30,11 +31,11 @@ func GetByMunicipalityCode(code string) (string, bool) {
 	if !ok {
 		return "", false
 	}
-	i := slices.IndexFunc(areaCodes, func(r areaCodesRow) bool { return r.code == c })
+	i := slices.IndexFunc(areacodes.AreaCodes, func(r areacodes.AreaCodesRow) bool { return r.Code == c })
 	if i < 0 {
 		return "", false
 	}
-	return areaCodes[i].ddd, true
+	return areacodes.AreaCodes[i].Ddd, true
 }
 
 // GetInfo returns a DDD and its UFs. A value that is not 2 digits is invalid_input (areaCode.R4); a 2-digit value
@@ -45,8 +46,8 @@ func GetInfo(ddd string) (Info, error) {
 		return Info{}, err
 	}
 	states := distinctSorted(
-		func(r areaCodesRow) bool { return r.ddd == d },
-		func(r areaCodesRow) string { return r.uf },
+		func(r areacodes.AreaCodesRow) bool { return r.Ddd == d },
+		func(r areacodes.AreaCodesRow) string { return r.Uf },
 	)
 	if len(states) == 0 {
 		return Info{}, norm.Fail(
@@ -64,15 +65,15 @@ func ListByState(uf string) ([]string, error) {
 		return nil, err
 	}
 	return distinctSorted(
-		func(r areaCodesRow) bool { return r.uf == u },
-		func(r areaCodesRow) string { return r.ddd },
+		func(r areacodes.AreaCodesRow) bool { return r.Uf == u },
+		func(r areacodes.AreaCodesRow) string { return r.Ddd },
 	), nil
 }
 
 // distinctSorted is pick of every row that match accepts, with no repeats, sorted.
-func distinctSorted(match func(areaCodesRow) bool, pick func(areaCodesRow) string) []string {
+func distinctSorted(match func(areacodes.AreaCodesRow) bool, pick func(areacodes.AreaCodesRow) string) []string {
 	set := map[string]bool{}
-	for _, r := range areaCodes {
+	for _, r := range areacodes.AreaCodes {
 		if match(r) {
 			set[pick(r)] = true
 		}

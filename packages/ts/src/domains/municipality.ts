@@ -1,4 +1,4 @@
-import { municipalityAreaCodes as areaRows } from "../generated/municipalityAreaCodes.js";
+import { areaCodeAreaCodes as areaRows } from "../generated/areaCodeAreaCodes.js";
 import { municipalityMunicipalities as rows } from "../generated/municipalityMunicipalities.js";
 import { BrasilInterfaceError } from "../errors.js";
 import { canonical, canonicalOrThrow, foldedName, type Shape } from "../normalise.js";
