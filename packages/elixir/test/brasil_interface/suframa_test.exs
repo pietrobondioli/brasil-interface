@@ -35,7 +35,7 @@ defmodule BrasilInterface.SuframaTest do
     assert Suframa.parse!(" 10234560 ") == "010234560"
   end
 
-  test "a symbol names R2, a letter, a non-ASCII digit, a length or a non-text value names R1" do
+  test "a symbol or a non-ASCII digit names R2, a letter, a length or a non-text value names R1" do
     assert {:error, %Error{kind: :invalid_input, function: "suframa.format", rule: "suframa.R2"}} =
              Suframa.format("20.012.345-9")
 
@@ -45,9 +45,9 @@ defmodule BrasilInterface.SuframaTest do
     assert {:error, %Error{kind: :invalid_input, rule: "suframa.R1"}} =
              Suframa.format("12345678A")
 
-    assert {:error, %Error{kind: :invalid_input, rule: "suframa.R1"}} = Suframa.parse("12345678²")
+    assert {:error, %Error{kind: :invalid_input, rule: "suframa.R2"}} = Suframa.parse("12345678²")
 
-    assert {:error, %Error{kind: :invalid_input, rule: "suframa.R1"}} =
+    assert {:error, %Error{kind: :invalid_input, rule: "suframa.R2"}} =
              Suframa.parse("١٢٣٤٥٦٧٨")
 
     assert {:error, %Error{kind: :invalid_input, rule: "suframa.R1"}} =

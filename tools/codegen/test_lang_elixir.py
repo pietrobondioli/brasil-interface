@@ -117,7 +117,7 @@ def test_clause_lists_options_one_per_line_when_they_are_wide() -> None:
 def test_clause_rebinds_a_record_parameter_to_its_struct_on_its_own_line() -> None:
     fn = make_fn(params=[{"name": "value", "type": "record<DemoInfo>"}])
     lines = elixir.clause(make_domain([fn]), fn)
-    assert '      value = Wire.record("demo.check", Demo.Info, value, "value")' in lines
+    assert '      value = Wire.record("demo.check", Demo.Info, value)' in lines
 
 
 def test_registry_maps_each_domain_to_its_module_and_falls_back() -> None:

@@ -106,7 +106,13 @@ defmodule BrasilInterface.Cpf do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, ~r/\A[0-9]{11}\z/, "cpf.R1")
+    do:
+      Normalise.canonical(function, value, @separators, ~r/\A[0-9]{11}\z/, "cpf.R1",
+        symbol: "cpf.R2",
+        alphabet: "cpf.R1",
+        length: "cpf.R1",
+        chars: "0-9"
+      )
 
   defp not_all_same(function, s) do
     if Digits.all_same?(s),

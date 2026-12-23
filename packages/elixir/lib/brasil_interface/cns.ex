@@ -13,6 +13,7 @@ defmodule BrasilInterface.Cns do
 
   @separators " "
   @shape ~r/\A[0-9]{15}\z/
+  @steps symbol: "cns.R2", alphabet: "cns.R2", length: "cns.R1", chars: "0-9", size: 15
   @weights [15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
 
   @doc "Whether `value` is a CNS with the right shape and check digits (cns.R1 to R7). A bad value gives `false`."
@@ -49,12 +50,7 @@ defmodule BrasilInterface.Cns do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, @shape, &rule/1)
-
-  # C-ERR-3: a character that is not a digit is cns.R2. Otherwise the length is wrong: cns.R1.
-  defp rule(shape) do
-    if is_binary(shape) and shape =~ ~r/[^0-9]/, do: "cns.R2", else: "cns.R1"
-  end
+    do: Normalise.canonical(function, value, @separators, @shape, "cns.R1", @steps)
 
   # The first digit names the type (DEC-104): 1 or 2 is definitive, 7, 8 or 9 provisional.
   defp checks_ok?(s) do

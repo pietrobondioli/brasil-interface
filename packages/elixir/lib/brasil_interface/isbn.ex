@@ -22,6 +22,7 @@ defmodule BrasilInterface.Isbn do
 
   @separators "- "
   @shape ~r/\A[0-9]{13}\z/
+  @steps symbol: "isbn.R2", alphabet: "isbn.R2", length: "isbn.R1", chars: "0-9", size: 13
   @weights [1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3]
 
   @doc "Whether `value` is an ISBN-13 with prefix 978 or 979 and the right check digit (isbn.R1 to R5). A bad value gives `false`."
@@ -100,7 +101,7 @@ defmodule BrasilInterface.Isbn do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, @shape, &rule/1)
+    do: Normalise.canonical(function, value, @separators, @shape, "isbn.R1", @steps)
 
   defp checked(function, value) do
     with {:ok, s} <- canonical(function, value) do
@@ -110,14 +111,6 @@ defmodule BrasilInterface.Isbn do
           {:error,
            Error.new(:invalid_input, function, "#{function}: prefix is not 978 or 979", "isbn.R3")}
     end
-  end
-
-  # C-ERR-3: the rule that failed. Not text, or over 256 code points, is R1. A character that is
-  # not an ASCII digit is R2. Otherwise the length is wrong: R1.
-  defp rule(nil), do: "isbn.R1"
-
-  defp rule(shape) do
-    if shape =~ ~r/[^0-9]/, do: "isbn.R2", else: "isbn.R1"
   end
 
   defp prefix_ok?(s), do: binary_part(s, 0, 3) in ["978", "979"]

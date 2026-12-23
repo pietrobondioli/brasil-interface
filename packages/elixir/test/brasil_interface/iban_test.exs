@@ -51,7 +51,7 @@ defmodule BrasilInterface.IbanTest do
   end
 
   test "a wrong shape is iban.R1 for each function" do
-    assert {:error, %Error{kind: :invalid_input, function: "iban.format", rule: "iban.R1"}} =
+    assert {:error, %Error{kind: :invalid_input, function: "iban.format", rule: "iban.R2"}} =
              Iban.format("PT1800360305000010009795493C1")
 
     assert {:error, %Error{rule: "iban.R1"}} = Iban.parse("BR1800360305000010009795493")

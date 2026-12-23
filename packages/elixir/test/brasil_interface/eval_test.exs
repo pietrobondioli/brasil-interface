@@ -81,6 +81,15 @@ defmodule BrasilInterface.EvalTest do
     assert %{"crash" => _crash} = Eval.respond(~s({"args":[]}))
   end
 
+  test "a null options object is no options, and a whole float is its integer (DEC-334, DEC-336)" do
+    assert respond(%{fn: "cpf.isValid", args: ["52998224725"], options: nil}) == %{
+             "returns" => true
+           }
+
+    assert respond(%{fn: "cpf.isValid", args: [2.0]}) == %{"returns" => false}
+    assert respond(%{fn: "cpf.isValid", args: [1.5]}) == %{"returns" => false}
+  end
+
   test "records use lowerCamel JSON keys" do
     assert respond(%{fn: "cpf.getInfo", args: ["00000000191"]}) == %{
              "returns" => %{"fiscalRegion" => "1", "states" => ["DF", "GO", "MS", "MT", "TO"]}

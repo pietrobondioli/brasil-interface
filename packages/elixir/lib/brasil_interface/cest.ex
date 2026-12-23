@@ -33,6 +33,7 @@ defmodule BrasilInterface.Cest do
 
   @separators ". "
   @shape ~r/\A[0-9]{7}\z/
+  @steps symbol: "cest.R3", alphabet: "cest.R1", length: "cest.R1", chars: "0-9"
   @mask "dd.ddd.dd"
   # The rows of each code, built once: the table is already in annex and item order (cest_data.py).
   @rows_by_code Enum.group_by(CestCest.rows(), fn [cest | _rest] ->
@@ -91,12 +92,5 @@ defmodule BrasilInterface.Cest do
     do: %Item{annex: annex, item: item, ncm: ncm, description: description}
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, @shape, &rule/1)
-
-  # cest.R3 for a character that is neither a letter nor a digit; cest.R1 for every other wrong shape.
-  defp rule(nil), do: "cest.R1"
-
-  defp rule(shape) do
-    if shape =~ ~r/[^\p{L}\p{N}]/u, do: "cest.R3", else: "cest.R1"
-  end
+    do: Normalise.canonical(function, value, @separators, @shape, "cest.R1", @steps)
 end

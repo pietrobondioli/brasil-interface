@@ -3,7 +3,8 @@ defmodule BrasilInterface.Options do
   @moduledoc false
   # Keyword options (C-OPT-1, C-OPT-2). A schema lists each option as `{type, default}`, where
   # type is `:boolean`, `:any` (checked by the caller) or the list of allowed atoms. Unknown keys
-  # and wrong values are invalid_argument. nil is absent only where the default is nil (C-OPT-2).
+  # and wrong values are invalid_argument. nil means not given, for the options and for each value
+  # (DEC-334).
 
   alias BrasilInterface.Error
   alias BrasilInterface.Wire
@@ -13,10 +14,11 @@ defmodule BrasilInterface.Options do
   @doc "Return `{:ok, map}` of every option in `schema`, or `{:error, invalid_argument}`."
   @spec take(String.t(), term(), schema()) :: {:ok, map()} | {:error, Error.t()}
   def take(function, opts, schema) do
+    opts = opts || []
+
     case problem(opts, schema) do
       nil ->
-        {:ok,
-         Map.new(schema, fn {key, {_type, default}} -> {key, Keyword.get(opts, key, default)} end)}
+        {:ok, Map.new(schema, fn {key, {_type, default}} -> {key, given(opts, key, default)} end)}
 
       {field, rule} ->
         message = "#{function}: options must be known keys with valid values"
@@ -50,7 +52,14 @@ defmodule BrasilInterface.Options do
     end
   end
 
-  defp valid?(nil, _type, default), do: is_nil(default)
+  defp given(opts, key, default) do
+    case Keyword.get(opts, key) do
+      nil -> default
+      value -> value
+    end
+  end
+
+  defp valid?(nil, _type, _default), do: true
   defp valid?(_value, :any, _default), do: true
   defp valid?(value, :boolean, _default), do: is_boolean(value)
   defp valid?(value, allowed, _default), do: value in allowed

@@ -12,6 +12,7 @@ defmodule BrasilInterface.Cei do
 
   @separators "./- "
   @shape ~r/\A[0-9]{12}\z/
+  @steps symbol: "cei.R2", alphabet: "cei.R2", length: "cei.R1", chars: "0-9"
   @mask "dd.ddd.ddddd/dd"
 
   @doc "Whether `value` is a CEI with a valid check digit (cei.R1 to cei.R3). A bad value gives `false`."
@@ -50,15 +51,7 @@ defmodule BrasilInterface.Cei do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, @shape, &rule/1)
-
-  # C-ERR-3: the rule that failed. Not text, or over 256 code points, is R1. A character that is
-  # not an ASCII digit is R2. Otherwise the length is wrong: R1.
-  defp rule(nil), do: "cei.R1"
-
-  defp rule(shape) do
-    if shape =~ ~r/[^0-9]/, do: "cei.R2", else: "cei.R1"
-  end
+    do: Normalise.canonical(function, value, @separators, @shape, "cei.R1", @steps)
 
   defp check_digit?(s) do
     body = binary_part(s, 0, 11)

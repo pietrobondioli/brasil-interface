@@ -30,11 +30,11 @@ defmodule BrasilInterface.CepTest do
     assert_raise Error, fn -> Cep.format!("01310/100") end
   end
 
-  test "an error names the rule that failed: length R1, a bad separator R2, a letter or digit R3" do
+  test "an error names the rule that failed: length R1, a bad separator R2, a symbol R2, a letter R3" do
     assert {:error, %Error{kind: :invalid_input, rule: "cep.R1"}} = Cep.format("013101000")
     assert {:error, %Error{kind: :invalid_input, rule: "cep.R2"}} = Cep.format("01310/100")
     assert {:error, %Error{kind: :invalid_input, rule: "cep.R3"}} = Cep.format("01310-10a")
-    assert {:error, %Error{kind: :invalid_input, rule: "cep.R3"}} = Cep.format("０１３１０１００")
+    assert {:error, %Error{kind: :invalid_input, rule: "cep.R2"}} = Cep.format("０１３１０１００")
   end
 
   test "generate returns 8 digits, masked with formatted: true" do

@@ -13,6 +13,7 @@ defmodule BrasilInterface.Caepf do
 
   @separators "./- "
   @shape ~r/\A[0-9]{14}\z/
+  @steps symbol: "caepf.R2", alphabet: "caepf.R2", length: "caepf.R1", chars: "0-9"
   @mask "ddd.ddd.ddd/ddd-dd"
   @w1 [6, 7, 8, 9, 2, 3, 4, 5, 6, 7, 8, 9]
   @w2 [5, 6, 7, 8, 9, 2, 3, 4, 5, 6, 7, 8, 9]
@@ -53,15 +54,7 @@ defmodule BrasilInterface.Caepf do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, @shape, &rule/1)
-
-  # C-ERR-3: the rule that failed. Not text, or over 256 code points, is R1. A character that is
-  # not an ASCII digit (a letter, a full-width digit) is R2. Otherwise the length is wrong: R1.
-  defp rule(nil), do: "caepf.R1"
-
-  defp rule(shape) do
-    if shape =~ ~r/[^0-9]/, do: "caepf.R2", else: "caepf.R1"
-  end
+    do: Normalise.canonical(function, value, @separators, @shape, "caepf.R1", @steps)
 
   defp check_digits?(s) do
     body = binary_part(s, 0, 12)

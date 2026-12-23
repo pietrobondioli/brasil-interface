@@ -32,12 +32,11 @@ defmodule BrasilInterface.Rg do
   """
   @spec valid?(String.t(), String.t(), [valid_option()]) :: boolean()
   def valid?(value, uf, opts \\ []) do
-    %{check_digit: check_digit} =
-      take!("rg.isValid", opts, [check_digit: {:boolean, true}], "rg.R9")
+    %{check_digit: check_digit} = Options.take!("rg.isValid", opts, check_digit: {:boolean, true})
 
     uf =
       "rg.isValid"
-      |> state(uf)
+      |> Uf.of(uf)
       |> Error.unwrap!()
 
     if check_digit and uf not in @checked,
@@ -52,7 +51,7 @@ defmodule BrasilInterface.Rg do
   @doc "Return the mask of the RG of `uf`: SP `dd.ddd.ddd-d`, RJ `d.ddd.ddd-d`, others unmasked."
   @spec format(String.t(), String.t()) :: {:ok, String.t()} | {:error, Error.t()}
   def format(value, uf) do
-    with {:ok, uf} <- state("rg.format", uf),
+    with {:ok, uf} <- Uf.of("rg.format", uf),
          {:ok, s} <- canonical("rg.format", value, uf) do
       {:ok, display(uf, s)}
     end
@@ -69,7 +68,7 @@ defmodule BrasilInterface.Rg do
   @doc "Return the canonical form of the RG of `uf`. MG gets its `M` added. The check digit is not checked."
   @spec parse(String.t(), String.t()) :: {:ok, String.t()} | {:error, Error.t()}
   def parse(value, uf) do
-    with {:ok, uf} <- state("rg.parse", uf) do
+    with {:ok, uf} <- Uf.of("rg.parse", uf) do
       canonical("rg.parse", value, uf)
     end
   end
@@ -89,7 +88,7 @@ defmodule BrasilInterface.Rg do
   @spec generate([generate_option()]) :: String.t()
   def generate(opts \\ []) do
     %{uf: given_uf, formatted: formatted} =
-      take!("rg.generate", opts, [uf: {:any, nil}, formatted: {:boolean, false}], "rg.R10")
+      Options.take!("rg.generate", opts, uf: {:any, nil}, formatted: {:boolean, false})
 
     uf =
       case given_uf do
@@ -98,7 +97,7 @@ defmodule BrasilInterface.Rg do
 
         value ->
           "rg.generate"
-          |> state(value)
+          |> Uf.of(value)
           |> Error.unwrap!()
       end
 
@@ -106,23 +105,6 @@ defmodule BrasilInterface.Rg do
 
     s = raw(uf)
     if formatted, do: display(uf, s), else: s
-  end
-
-  # Options names C-OPT-2 for a wrong value. RG names the option's own rule instead (rg.R9, rg.R10).
-  defp take!(function, opts, schema, rule) do
-    case Options.take(function, opts, schema) do
-      {:ok, options} -> options
-      {:error, %Error{rule: "C-OPT-2"} = error} -> raise %{error | rule: rule}
-      {:error, error} -> raise error
-    end
-  end
-
-  # The UF is one of the 27 codes (C-NORM-9). RG names its rule for the UF (rg.R1).
-  defp state(function, value) do
-    case Uf.of(function, value) do
-      {:ok, uf} -> {:ok, uf}
-      {:error, error} -> {:error, %{error | rule: "rg.R1"}}
-    end
   end
 
   defp unsupported(function, rule) do

@@ -21,7 +21,7 @@ defmodule BrasilInterface.CestTest do
     assert {:error, %Error{kind: :invalid_input, rule: "cest.R1"}} = Cest.format("")
     assert {:error, %Error{kind: :invalid_input, rule: "cest.R1"}} = Cest.format(nil)
 
-    assert {:error, %Error{kind: :invalid_input, rule: "cest.R1"}} =
+    assert {:error, %Error{kind: :invalid_input, rule: "cest.R3"}} =
              Cest.format("\uff10\uff11.\uff10\uff10\uff11.\uff10\uff10")
 
     assert_raise Error, fn -> Cest.format!("01.001.0") end

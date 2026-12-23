@@ -19,7 +19,7 @@ defmodule BrasilInterface.Registry.PixCode do
 
   def fetch("pixCode.build") do
     call = fn [fields], _o ->
-      fields = Wire.record("pixCode.build", PixCode.Input, fields, "fields")
+      fields = Wire.record("pixCode.build", PixCode.Input, fields)
       PixCode.build(fields)
     end
 

@@ -25,6 +25,11 @@ defmodule BrasilInterface.Certidao do
   end
 
   @shape ~r/\A[0-9]{16}\z/
+  @steps symbol: "certidao.R2",
+         alphabet: "certidao.R1",
+         length: "certidao.R1",
+         chars: "0-9",
+         size: 16
   @mask "dddddd.d.ddddddd-dd"
   @mask_chars String.to_charlist(@mask)
   @mask_length String.length(@mask)
@@ -89,7 +94,8 @@ defmodule BrasilInterface.Certidao do
 
   # The 16 digits, with the book (certidao.R3) checked.
   defp cnm(function, value) do
-    with {:ok, s} <- Normalise.canonical(function, unmask(value), "", @shape, &rule/1) do
+    with {:ok, s} <-
+           Normalise.canonical(function, unmask(value), "", @shape, "certidao.R1", @steps) do
       if binary_part(s, 6, 1) in ["2", "3"] do
         {:ok, s}
       else
@@ -128,14 +134,6 @@ defmodule BrasilInterface.Certidao do
       false
     end
   end
-
-  # C-ERR-3: a character that is neither a letter nor a number is R2. Not text, or over 256 code
-  # points, a letter, a non-ASCII digit or a wrong length is R1.
-  defp rule(shape) when is_binary(shape) do
-    if shape =~ ~r/[^\p{L}\p{N}]/u, do: "certidao.R2", else: "certidao.R1"
-  end
-
-  defp rule(nil), do: "certidao.R1"
 
   # The check digits DD of the 14-digit number N: 98 - ((N x 100) mod 97), as two digits (R4).
   defp check_digits(n14) do
