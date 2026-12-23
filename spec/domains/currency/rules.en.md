@@ -1,6 +1,6 @@
 # Currency (`currency`)
 
-> Catalog (generated, do not edit): family `words-and-text` · `currency.convertToWords` (consensus, cited), `currency.format` (consensus, cited), `currency.parse` (consensus, cited, no contract yet)
+> Catalog (generated, do not edit): family `words-and-text` · `currency.convertToWords` (consensus, cited), `currency.format` (consensus, cited), `currency.parse` (consensus, cited)
 >
 > PT-BR is normative (C-DOC-1). Both files carry the same rule ids.
 

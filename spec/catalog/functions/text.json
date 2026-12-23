@@ -10,11 +10,11 @@
     "status": "ship",
     "hold": null,
     "partialHolds": [],
-    "doc": "uncontracted",
+    "doc": "written",
     "provenance": "convention",
     "sourceStatus": null,
     "sources": [],
-    "note": "DEC-150: our convention (C-NORM-10, DEC-77); no outside rule. Meaning of capitalize: DEC-136."
+    "note": "DEC-150: our convention (C-NORM-10, DEC-77); no outside rule. Meaning of capitalize: DEC-136. Cap of C-NORM-8 applies, no trim (DEC-271)."
   },
   {
     "id": "text.removeAccents",
@@ -27,10 +27,10 @@
     "status": "ship",
     "hold": null,
     "partialHolds": [],
-    "doc": "uncontracted",
+    "doc": "written",
     "provenance": "convention",
     "sourceStatus": null,
     "sources": [],
-    "note": "DEC-150: our convention (C-NORM-10, DEC-77); no outside rule. Meaning of capitalize: DEC-136."
+    "note": "DEC-150: our convention (C-NORM-10, DEC-77); no outside rule. Meaning of capitalize: DEC-136. Cap of C-NORM-8 applies, no trim (DEC-271)."
   }
 ]

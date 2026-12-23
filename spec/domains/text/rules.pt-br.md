@@ -1,6 +1,6 @@
 # Auxiliares de texto (`text`)
 
-> Catálogo (gerado, não editar): família `words-and-text` · `text.capitalize` (convention, ainda sem contrato), `text.removeAccents` (convention, ainda sem contrato)
+> Catálogo (gerado, não editar): família `words-and-text` · `text.capitalize` (convention), `text.removeAccents` (convention)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -20,12 +20,12 @@ Nenhuma fonte define o sentido de `capitalize`, nem a lista de letras acentuadas
 
 | Spec id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
-| `text.capitalize` | convert | `(value: string) -> string` | nenhuma | nenhum (valor vazio devolve string vazia) |
-| `text.removeAccents` | convert | `(value: string) -> string` | nenhuma | nenhum (valor vazio devolve string vazia) |
+| `text.capitalize` | convert | `(value: string) -> string` | nenhuma | `invalid_input` (R5) para valor com mais de 256 pontos de código ou que não é string; valor vazio devolve string vazia |
+| `text.removeAccents` | convert | `(value: string) -> string` | nenhuma | `invalid_input` (R5) para valor com mais de 256 pontos de código ou que não é string; valor vazio devolve string vazia |
 
 ## Normalização
 
-Nenhuma regra C-NORM se aplica à entrada: estas funções não fazem trim, não limitam o tamanho (o C-NORM-8 é para identificadores) e não conferem o alfabeto. A tabela de acentos e caixa é o C-NORM-10. Todo ponto de código fora da tabela volta como entrou.
+Nenhuma regra C-NORM se aplica à entrada, exceto o limite de 256 pontos de código do C-NORM-8, que vale para o valor (DEC-271). Estas funções não fazem trim e não conferem o alfabeto. A tabela de acentos e caixa é o C-NORM-10. Todo ponto de código fora da tabela volta como entrou.
 
 ## Regras
 
@@ -35,7 +35,7 @@ Nenhuma regra C-NORM se aplica à entrada: estas funções não fazem trim, não
 | `text.R2` | `capitalize` usa o mapeamento simples e sem locale do C-NORM-10. Não há regra turca: `i` vira `I` e o `ı` sem ponto não está nos pares | capitalize | C-NORM-10, DEC-77 | convention | - |
 | `text.R3` | `removeAccents` dobra as letras da tabela do C-NORM-10 para a letra base: `á à â ã ä` para `a`, `ç` para `c`, `é ê` para `e`, `í` para `i`, `ó ô õ` para `o`, `ú ü` para `u`, e o mesmo em maiúscula. Nada mais dobra | removeAccents | C-NORM-10, DEC-77 | convention | - |
 | `text.R4` | Não há normalização Unicode. Uma letra base seguida de marca combinante (por exemplo `a` e U+0301) não dobra, e a marca fica. Letra fora da tabela fica, por exemplo `ß`, `ø`, `đ`, `æ`, `ñ`, `è` | removeAccents, capitalize | C-NORM-10, DEC-77 | convention | - |
-| `text.R5` | Nenhuma das duas funções levanta erro para uma string. Valor vazio devolve string vazia | capitalize, removeAccents | C-SIG-1 | convention | - |
+| `text.R5` | Um valor de até 256 pontos de código é tratado, qualquer que seja o conteúdo. Valor com mais de 256 pontos de código, contados como chegou e antes de qualquer trabalho, levanta `invalid_input` (C-NORM-8, DEC-271). Valor que não é string levanta `invalid_input` (C-NORM-1). Valor vazio devolve string vazia | capitalize, removeAccents | C-NORM-8, C-NORM-1, DEC-271 | convention | - |
 
 Exemplo trabalhado: `removeAccents("ação")` devolve `"acao"` (R3). `capitalize("josé da silva")` devolve `"José da silva"` (R1): só a primeira letra muda, então `capitalize` não faz um título.
 
@@ -47,7 +47,7 @@ Exemplo trabalhado: `removeAccents("ação")` devolve `"acao"` (R3). `capitalize
 - `"ñ"` e `"è"`: não estão na tabela, então ficam (R4). Nenhuma das duas letras é usada no português do Brasil.
 - `"ı"` (i sem ponto): não está nos pares, então fica (R2).
 - `"  ação"` (espaços no início): `capitalize` não muda o começo, porque espaço não tem caixa (R1). Não há trim.
-- Valor de qualquer tamanho: as duas funções tratam. Nenhuma regra de tamanho se aplica (R5).
+- Valor de 257 pontos de código: `invalid_input` (R5). Com 256, as duas funções tratam normalmente.
 
 ## Exemplos
 

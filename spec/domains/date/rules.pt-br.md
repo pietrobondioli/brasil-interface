@@ -1,6 +1,6 @@
 # Datas e feriados (`date`)
 
-> Catálogo (gerado, não editar): família `calendar` · `date.addBusinessDays` (consensus, cited, ainda sem contrato), `date.convertToWords` (convention, ainda sem contrato), `date.differenceInBusinessDays` (consensus, cited, ainda sem contrato), `date.getHolidays` (consensus, cited), `date.isBusinessDay` (consensus, cited, ainda sem contrato), `date.isHoliday` (consensus, cited), `date.subBusinessDays` (consensus, cited, ainda sem contrato)
+> Catálogo (gerado, não editar): família `calendar` · `date.addBusinessDays` (consensus, cited, ainda sem contrato), `date.convertToWords` (convention), `date.differenceInBusinessDays` (consensus, cited, ainda sem contrato), `date.getHolidays` (consensus, cited), `date.isBusinessDay` (consensus, cited, ainda sem contrato), `date.isHoliday` (consensus, cited), `date.subBusinessDays` (consensus, cited, ainda sem contrato)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

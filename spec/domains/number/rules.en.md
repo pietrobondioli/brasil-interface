@@ -1,6 +1,6 @@
 # Number in words (`number`)
 
-> Catalog (generated, do not edit): family `words-and-text` · `number.convertToWords` (consensus, cited, no contract yet)
+> Catalog (generated, do not edit): family `words-and-text` · `number.convertToWords` (consensus, cited)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 

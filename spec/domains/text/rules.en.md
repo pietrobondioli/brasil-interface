@@ -1,6 +1,6 @@
 # Text helpers (`text`)
 
-> Catalog (generated, do not edit): family `words-and-text` · `text.capitalize` (convention, no contract yet), `text.removeAccents` (convention, no contract yet)
+> Catalog (generated, do not edit): family `words-and-text` · `text.capitalize` (convention), `text.removeAccents` (convention)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -20,12 +20,12 @@ No source sets the meaning of `capitalize`, or the list of accented letters. Bot
 
 | Spec id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
-| `text.capitalize` | convert | `(value: string) -> string` | none | none (an empty value returns an empty string) |
-| `text.removeAccents` | convert | `(value: string) -> string` | none | none (an empty value returns an empty string) |
+| `text.capitalize` | convert | `(value: string) -> string` | none | `invalid_input` (R5) for a value over 256 code points or not a string; an empty value returns an empty string |
+| `text.removeAccents` | convert | `(value: string) -> string` | none | `invalid_input` (R5) for a value over 256 code points or not a string; an empty value returns an empty string |
 
 ## Normalisation
 
-No C-NORM rule applies to the input: these helpers do not trim, do not cap the length (C-NORM-8 is for identifiers), and do not check the alphabet. The accent and case table is C-NORM-10. Every code point outside the table is returned as it came in.
+No C-NORM rule applies to the input except the 256-code-point cap of C-NORM-8, which applies to the value (DEC-271). These helpers do not trim and do not check the alphabet. The accent and case table is C-NORM-10. Every code point outside the table is returned as it came in.
 
 ## Rules
 
@@ -35,7 +35,7 @@ No C-NORM rule applies to the input: these helpers do not trim, do not cap the l
 | `text.R2` | `capitalize` uses the simple, locale-free mapping of C-NORM-10. No Turkish rule: `i` becomes `I` and dotless `ı` is not in the pairs | capitalize | C-NORM-10, DEC-77 | convention | - |
 | `text.R3` | `removeAccents` folds the letters of the C-NORM-10 table to their base letter: `á à â ã ä` to `a`, `ç` to `c`, `é ê` to `e`, `í` to `i`, `ó ô õ` to `o`, `ú ü` to `u`, and the same in upper case. Nothing else folds | removeAccents | C-NORM-10, DEC-77 | convention | - |
 | `text.R4` | No Unicode normalisation is done. A base letter followed by a combining mark (for example `a` and U+0301) does not fold, and the mark stays. A letter outside the table stays, for example `ß`, `ø`, `đ`, `æ`, `ñ`, `è` | removeAccents, capitalize | C-NORM-10, DEC-77 | convention | - |
-| `text.R5` | Neither function raises an error for any string. An empty value returns an empty string | capitalize, removeAccents | C-SIG-1 | convention | - |
+| `text.R5` | A value of up to 256 code points is handled, whatever it contains. A value of more than 256 code points, counted as given and before any work, raises `invalid_input` (C-NORM-8, DEC-271). A value that is not a string raises `invalid_input` (C-NORM-1). An empty value returns an empty string | capitalize, removeAccents | C-NORM-8, C-NORM-1, DEC-271 | convention | - |
 
 Worked example: `removeAccents("ação")` gives `"acao"` (R3). `capitalize("josé da silva")` gives `"José da silva"` (R1): only the first letter changes, so `capitalize` does not make a title.
 
@@ -47,7 +47,7 @@ Worked example: `removeAccents("ação")` gives `"acao"` (R3). `capitalize("jos�
 - `"ñ"` and `"è"`: not in the table, so unchanged (R4). Neither letter is used in Brazilian Portuguese.
 - `"ı"` (dotless i): not in the pairs, unchanged (R2).
 - `"  ação"` (leading spaces): `capitalize` changes nothing at the start, because a space has no case (R1). No trim is done.
-- A value of any length: both functions handle it. No length rule applies (R5).
+- A value of 257 code points: `invalid_input` (R5). At 256 code points both functions work as usual.
 
 ## Examples
 

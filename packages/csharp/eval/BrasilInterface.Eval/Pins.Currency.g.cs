@@ -11,10 +11,12 @@ namespace BrasilInterface.Eval;
 internal delegate string PinCurrencyFormat(string? value);
 internal delegate string PinCurrencyConvertToWords(string? value);
 internal delegate string PinCurrencyConvertToWordsWithOptions(string? value, Currency.ConvertToWordsOptions? options);
+internal delegate string PinCurrencyParse(string? value);
 
 internal static partial class Pins
 {
     internal static readonly PinCurrencyFormat CurrencyFormat = Currency.Format;
     internal static readonly PinCurrencyConvertToWords CurrencyConvertToWords = Currency.ConvertToWords;
     internal static readonly PinCurrencyConvertToWordsWithOptions CurrencyConvertToWordsWithOptions = Currency.ConvertToWords;
+    internal static readonly PinCurrencyParse CurrencyParse = Currency.Parse;
 }

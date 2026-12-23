@@ -214,6 +214,51 @@ pub fn convert_to_words_with(value: &str, options: ConvertToWordsOptions) -> Res
     })
 }
 
+/// The canonical form of a display amount: `R$ 1.234,56` is `1234.56` (`currency.R20`-`R23`).
+///
+/// # Errors
+///
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) for any other text, a sign, misplaced
+/// thousands dots, or a value over 256 code points.
+pub fn parse(value: &str) -> Result<String, Error> {
+    const FUNCTION: &str = "currency.parse";
+    let Some(s) = bounded(value) else {
+        return Err(invalid_input(FUNCTION, "currency.R23"));
+    };
+    if s.contains('-') {
+        return Err(invalid_input(FUNCTION, "currency.R23"));
+    }
+    let body = s.strip_prefix("R$ ").unwrap_or(s);
+    let Some((int, cents)) = body.rsplit_once(',') else {
+        return Err(invalid_input(FUNCTION, "currency.R20"));
+    };
+    let digits_and_dots = !int.is_empty() && int.bytes().all(|b| b.is_ascii_digit() || b == b'.');
+    if !digits_and_dots || cents.len() != 2 || !all_digits(cents) {
+        return Err(invalid_input(FUNCTION, "currency.R20"));
+    }
+    if !grouped(int) {
+        return Err(invalid_input(FUNCTION, "currency.R21"));
+    }
+    let whole = int.replace('.', "");
+    let whole = whole.trim_start_matches('0');
+    let whole = if whole.is_empty() { "0" } else { whole };
+    Ok(format!("{whole}.{cents}"))
+}
+
+/// Whether the thousands dots of an integer part group its digits in threes (`currency.R21`).
+fn grouped(int: &str) -> bool {
+    let groups: Vec<&str> = int.split('.').collect();
+    groups.len() == 1
+        || groups.iter().enumerate().all(|(i, g)| {
+            all_digits(g)
+                && if i == 0 {
+                    (1..=3).contains(&g.len())
+                } else {
+                    g.len() == 3
+                }
+        })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -228,6 +273,16 @@ mod tests {
             "catorze mil e catorze reais e catorze centavos"
         );
         assert_eq!(convert_to_words("114").unwrap(), "cento e quatorze reais");
+    }
+
+    #[test]
+    fn parse_takes_the_display_form_back() {
+        assert_eq!(parse("R$ 1.234,56").unwrap(), "1234.56");
+        assert_eq!(parse("0.100,00").unwrap(), "100.00");
+        assert_eq!(parse("0,50").unwrap(), "0.50");
+        assert_eq!(parse("1.23,45").unwrap_err().rule, "currency.R21");
+        assert_eq!(parse(",50").unwrap_err().rule, "currency.R20");
+        assert_eq!(parse("-1,00").unwrap_err().rule, "currency.R23");
     }
 
     #[test]

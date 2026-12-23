@@ -11,4 +11,5 @@ import (
 var (
 	_ func(string, ...date.IsHolidayOption) (bool, error)            = date.IsHoliday
 	_ func(int64, ...date.GetHolidaysOption) ([]date.Holiday, error) = date.GetHolidays
+	_ func(string) (string, error)                                   = date.ConvertToWords
 )

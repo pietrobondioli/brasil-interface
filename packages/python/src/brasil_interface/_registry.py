@@ -43,6 +43,7 @@ from brasil_interface import (
     _registry_ncm,
     _registry_nfe_key,
     _registry_nfse_key,
+    _registry_number,
     _registry_passport,
     _registry_phone,
     _registry_pis,
@@ -52,6 +53,7 @@ from brasil_interface import (
     _registry_service_item,
     _registry_state,
     _registry_suframa,
+    _registry_text,
     _registry_vin,
     _registry_voter_id,
 )
@@ -102,6 +104,7 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     **{k: Entry(*v) for k, v in _registry_ncm.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_nfe_key.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_nfse_key.ENTRIES.items()},
+    **{k: Entry(*v) for k, v in _registry_number.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_passport.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_phone.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_pis.ENTRIES.items()},
@@ -111,6 +114,7 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     **{k: Entry(*v) for k, v in _registry_service_item.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_state.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_suframa.ENTRIES.items()},
+    **{k: Entry(*v) for k, v in _registry_text.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_vin.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_voter_id.ENTRIES.items()},
 }
