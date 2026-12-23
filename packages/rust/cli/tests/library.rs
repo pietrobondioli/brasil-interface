@@ -159,7 +159,7 @@ fn a_whole_number_past_i64_and_minus_zero_are_judged_like_the_other_languages() 
             "{err:?}"
         );
     }
-    let args = [day.clone(), minus_zero.clone()];
+    let args = [day, minus_zero.clone()];
     let same = call::run(&Request {
         id: "date.addBusinessDays",
         args: &args,
