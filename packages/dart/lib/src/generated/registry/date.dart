@@ -32,25 +32,25 @@ final Map<String, Entry> dateEntries = {
     return [for (final r in result) _jsonHoliday(r)];
   },
   'date.isBusinessDay': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'date.isBusinessDay', 'date');
     final uf = o.read<String?>('uf', null);
     return date.isBusinessDay(arg0, uf: uf);
   },
   'date.addBusinessDays': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'date.addBusinessDays', 'date');
     final arg1 = a[1]! as int;
     final uf = o.read<String?>('uf', null);
     return date.addBusinessDays(arg0, arg1, uf: uf);
   },
   'date.subBusinessDays': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'date.subBusinessDays', 'date');
     final arg1 = a[1]! as int;
     final uf = o.read<String?>('uf', null);
     return date.subBusinessDays(arg0, arg1, uf: uf);
   },
   'date.differenceInBusinessDays': (a, o) {
-    final arg0 = a[0]! as String;
-    final arg1 = a[1]! as String;
+    final arg0 = readText(a, 0, 'date.differenceInBusinessDays', 'startDate');
+    final arg1 = readText(a, 1, 'date.differenceInBusinessDays', 'endDate');
     final uf = o.read<String?>('uf', null);
     return date.differenceInBusinessDays(arg0, arg1, uf: uf);
   },
