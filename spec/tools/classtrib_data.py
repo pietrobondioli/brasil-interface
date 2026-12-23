@@ -89,8 +89,11 @@ def day(value: object) -> str | None:
 
 
 def json_readings(html: str) -> tuple[list[list[Any]], list[list[Any]]]:
-    """Return the cClassTrib rows [code, description, cst, validFrom, validUntil] and the CST rows
-    [code, description, validFrom, validUntil], as the page's JSON gives them."""
+    """Return the cClassTrib rows and the CST rows, as the page's JSON gives them.
+
+    The cClassTrib rows are [code, description, cst, validFrom, validUntil]; the CST rows are
+    [code, description, validFrom, validUntil].
+    """
     start = html.index(JSON_START) + len(JSON_START)
     csts: list[dict[str, Any]]
     csts, _ = json.JSONDecoder().raw_decode(html, start)
@@ -98,8 +101,10 @@ def json_readings(html: str) -> tuple[list[list[Any]], list[list[Any]]]:
     cst_rows: list[list[Any]] = []
     for cst in csts:
         cst_rows.append([cst["Cst"], cst["NomeCst"], day(cst["DthIniVig"]), day(cst["DthFimVig"])])
-        for c in cst["ClassificacoesTributarias"]:
-            classes.append([c["CodClassTrib"], c["NomeClassTrib"], cst["Cst"], day(c["DthIniVig"]), day(c["DthFimVig"])])
+        classes.extend(
+            [c["CodClassTrib"], c["NomeClassTrib"], cst["Cst"], day(c["DthIniVig"]), day(c["DthFimVig"])]
+            for c in cst["ClassificacoesTributarias"]
+        )
     return classes, cst_rows
 
 
@@ -165,7 +170,8 @@ def build() -> dict[Path, str]:
         "data.cstIbsCbs",
         "cstIbsCbs.R2",
         ["code", "description", "validFrom", "validUntil"],
-        "CST list of the page: 18 rows `NNN - descrição`; validFrom and validUntil are DthIniVig and DthFimVig (DEC-245)",
+        "CST list of the page: 18 rows `NNN - descrição`; validFrom and validUntil are DthIniVig and DthFimVig "
+        "(DEC-245)",
     )
     return {OUT_CLASS: render(class_head, class_rows), OUT_CST: render(cst_head, cst_rows)}
 

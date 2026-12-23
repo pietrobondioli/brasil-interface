@@ -16,6 +16,13 @@
     "separators": [
       " "
     ],
+    "printed": {
+      "separator": ".",
+      "after": [
+        4,
+        7
+      ]
+    },
     "alphabet": "digits",
     "case": "none",
     "length": [
