@@ -7,5 +7,5 @@ const _: fn(&str, &str) -> Result<bool, Error> = ie::is_valid;
 const _: fn(&str, &str, ie::IsValidOptions) -> Result<bool, Error> = ie::is_valid_with;
 const _: fn(&str, &str) -> Result<String, Error> = ie::format;
 const _: fn(&str, &str) -> Result<String, Error> = ie::parse;
-const _: fn(&str) -> Result<String, Error> = ie::generate;
-const _: fn(&str, ie::GenerateOptions) -> Result<String, Error> = ie::generate_with;
+const _: fn() -> Result<String, Error> = ie::generate;
+const _: fn(ie::GenerateOptions) -> Result<String, Error> = ie::generate_with;

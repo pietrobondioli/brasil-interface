@@ -17,7 +17,7 @@ final class GeneratedIe {
   static final Map<String, Set<String>> OPTION_KEYS =
       Map.ofEntries(
           Map.entry("ie.format", Set.of()),
-          Map.entry("ie.generate", Set.of("formatted")),
+          Map.entry("ie.generate", Set.of("formatted", "uf")),
           Map.entry("ie.isValid", Set.of("mode")),
           Map.entry("ie.parse", Set.of()));
 
@@ -26,7 +26,7 @@ final class GeneratedIe {
       case "ie.isValid" -> ieIsValid(args, o);
       case "ie.format" -> ieFormat(args);
       case "ie.parse" -> ieParse(args);
-      case "ie.generate" -> ieGenerate(args, o);
+      case "ie.generate" -> ieGenerate(o);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
   }
@@ -52,11 +52,11 @@ final class GeneratedIe {
     return Ie.parse(value, uf);
   }
 
-  private static @Nullable Object ieGenerate(List<?> args, Map<?, ?> o) {
-    var uf = Adapter.text(args, 0);
+  private static @Nullable Object ieGenerate(Map<?, ?> o) {
     var b = Ie.GenerateOptions.builder();
+    Adapter.string("ie.generate", o, "uf").ifPresent(b::uf);
     Adapter.flag("ie.generate", o, "formatted").ifPresent(b::formatted);
     var options = b.build();
-    return Ie.generate(uf, options);
+    return Ie.generate(options);
   }
 }

@@ -359,6 +359,6 @@ def test_format_value_refuses_a_position_class_mask_with_option_masks() -> None:
 
 
 def test_reference_domain_op_without_a_row_is_a_gap() -> None:
-    """ie.generate is answered by the reference evaluator, which has no row for it: a gap, not a crash."""
-    with pytest.raises(interp.NotInContractError, match="has no row"):
+    """ie.generate is answered by the reference evaluator, which has no generate rows: a gap, not a crash."""
+    with pytest.raises(interp.NotInContractError, match="has no row for generate"):
         interp.call("ie.generate", ["SP"], {"formatted": True})

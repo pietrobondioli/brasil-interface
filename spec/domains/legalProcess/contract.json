@@ -285,8 +285,8 @@
     "getInfo": {
       "kind": "inspect",
       "summary": {
-        "pt-BR": "Partes de um número de processo válido: sequencial, DV, ano, segmento, tribunal e unidade.",
-        "en": "Parts of a valid process number: sequence, check digits, year, segment, court and unit."
+        "pt-BR": "Partes de um número de processo válido: sequencial, DV, ano, segmento, tribunal e unidade. `branch` é o campo J, o segmento do Judiciário (Res. CNJ 65/2008).",
+        "en": "Parts of a valid process number: sequence, check digits, year, segment, court and unit. `branch` is field J, the CNJ segment of justice (Res. CNJ 65/2008)."
       },
       "params": [
         {
@@ -336,7 +336,7 @@
       "id": "legalProcess.isValid.0002",
       "fn": "legalProcess.isValid",
       "args": [
-        "5001972-51.2026.4.03.6316"
+        "7654321-75.2026.4.03.0001"
       ],
       "expect": {
         "returns": true
@@ -347,9 +347,8 @@
         "legalProcess.R4"
       ],
       "source": {
-        "kind": "secondary",
-        "id": "dr-a19",
-        "locator": "section A19 (TRF3 process)"
+        "kind": "derived",
+        "rule": "legalProcess.R4"
       }
     },
     {

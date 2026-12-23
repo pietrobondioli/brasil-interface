@@ -326,9 +326,7 @@
   {
    "id": "ie.generate.0001",
    "fn": "ie.generate",
-   "args": [
-    "SP"
-   ],
+   "args": [],
    "expect": {
     "property": {
      "name": "generateIsValid"
@@ -341,6 +339,9 @@
     "kind": "convention",
     "rule": "C-SIG-5"
    },
+   "options": {
+    "uf": "SP"
+   },
    "tags": [
     "property"
    ]
@@ -348,9 +349,7 @@
   {
    "id": "ie.generate.0002",
    "fn": "ie.generate",
-   "args": [
-    "SP"
-   ],
+   "args": [],
    "expect": {
     "matches": "^[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}$"
    },
@@ -363,6 +362,7 @@
     "rule": "C-SIG-5"
    },
    "options": {
+    "uf": "SP",
     "formatted": true
    },
    "tags": [
@@ -372,9 +372,7 @@
   {
    "id": "ie.generate.0003",
    "fn": "ie.generate",
-   "args": [
-    "SP"
-   ],
+   "args": [],
    "expect": {
     "matches": "^[0-9]{12}$"
    },
@@ -386,15 +384,30 @@
     "rule": "C-NORM-6"
    },
    "options": {
+    "uf": "SP",
     "formatted": false
    }
   },
   {
    "id": "ie.generate.0004",
    "fn": "ie.generate",
-   "args": [
-    "sp"
+   "args": [],
+   "expect": {
+    "matches": "^[0-9]{12}$"
+   },
+   "rules": [
+    "ie.R10"
    ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-9"
+   },
+   "options": {}
+  },
+  {
+   "id": "ie.generate.0005",
+   "fn": "ie.generate",
+   "args": [],
    "expect": {
     "matches": "^[0-9]{12}$"
    },
@@ -405,17 +418,18 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-9"
+   },
+   "options": {
+    "uf": "sp"
    },
    "tags": [
     "uf-lower"
    ]
   },
   {
-   "id": "ie.generate.0005",
+   "id": "ie.generate.0006",
    "fn": "ie.generate",
-   "args": [
-    " SP "
-   ],
+   "args": [],
    "expect": {
     "matches": "^[0-9]{12}$"
    },
@@ -426,36 +440,15 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-9"
+   },
+   "options": {
+    "uf": " SP "
    }
-  },
-  {
-   "id": "ie.generate.0006",
-   "fn": "ie.generate",
-   "args": [
-    "MG"
-   ],
-   "expect": {
-    "error": {
-     "kind": "unsupported"
-    }
-   },
-   "rules": [
-    "ie.R1"
-   ],
-   "source": {
-    "kind": "convention",
-    "rule": "DEC-70"
-   },
-   "tags": [
-    "uf-on-hold"
-   ]
   },
   {
    "id": "ie.generate.0007",
    "fn": "ie.generate",
-   "args": [
-    "RJ"
-   ],
+   "args": [],
    "expect": {
     "error": {
      "kind": "unsupported"
@@ -469,7 +462,7 @@
     "rule": "DEC-70"
    },
    "options": {
-    "formatted": true
+    "uf": "MG"
    },
    "tags": [
     "uf-on-hold"
@@ -478,12 +471,10 @@
   {
    "id": "ie.generate.0008",
    "fn": "ie.generate",
-   "args": [
-    "XX"
-   ],
+   "args": [],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "unsupported"
     }
    },
    "rules": [
@@ -491,18 +482,20 @@
    ],
    "source": {
     "kind": "convention",
-    "rule": "C-NORM-9"
+    "rule": "DEC-70"
+   },
+   "options": {
+    "uf": "RJ",
+    "formatted": true
    },
    "tags": [
-    "uf-unknown"
+    "uf-on-hold"
    ]
   },
   {
    "id": "ie.generate.0009",
    "fn": "ie.generate",
-   "args": [
-    "SPX"
-   ],
+   "args": [],
    "expect": {
     "error": {
      "kind": "invalid_argument"
@@ -514,6 +507,9 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-9"
+   },
+   "options": {
+    "uf": "XX"
    },
    "tags": [
     "uf-unknown"
@@ -522,9 +518,7 @@
   {
    "id": "ie.generate.0010",
    "fn": "ie.generate",
-   "args": [
-    null
-   ],
+   "args": [],
    "expect": {
     "error": {
      "kind": "invalid_argument"
@@ -535,18 +529,42 @@
    ],
    "source": {
     "kind": "convention",
-    "rule": "C-SIG-12"
+    "rule": "C-NORM-9"
+   },
+   "options": {
+    "uf": "SPX"
+   },
+   "tags": [
+    "uf-unknown"
+   ]
+  },
+  {
+   "id": "ie.generate.0011",
+   "fn": "ie.generate",
+   "args": [],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ie.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-9"
+   },
+   "options": {
+    "uf": 5
    },
    "tags": [
     "dynamic-only"
    ]
   },
   {
-   "id": "ie.generate.0011",
+   "id": "ie.generate.0012",
    "fn": "ie.generate",
-   "args": [
-    "MG"
-   ],
+   "args": [],
    "expect": {
     "error": {
      "kind": "invalid_argument"
@@ -560,6 +578,7 @@
     "rule": "C-SIG-12"
    },
    "options": {
+    "uf": "MG",
     "formatted": "yes"
    },
    "tags": [
@@ -567,11 +586,9 @@
    ]
   },
   {
-   "id": "ie.generate.0012",
+   "id": "ie.generate.0013",
    "fn": "ie.generate",
-   "args": [
-    "XX"
-   ],
+   "args": [],
    "expect": {
     "error": {
      "kind": "invalid_argument"
@@ -585,6 +602,7 @@
     "rule": "C-OPT-1"
    },
    "options": {
+    "uf": "XX",
     "modo": "strict"
    },
    "tags": [
@@ -592,11 +610,9 @@
    ]
   },
   {
-   "id": "ie.generate.0013",
+   "id": "ie.generate.0014",
    "fn": "ie.generate",
-   "args": [
-    "SP"
-   ],
+   "args": [],
    "expect": {
     "error": {
      "kind": "invalid_argument"
@@ -617,11 +633,9 @@
    ]
   },
   {
-   "id": "ie.generate.0014",
+   "id": "ie.generate.0015",
    "fn": "ie.generate",
-   "args": [
-    "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
-   ],
+   "args": [],
    "expect": {
     "error": {
      "kind": "invalid_argument"
@@ -634,16 +648,17 @@
     "kind": "convention",
     "rule": "C-NORM-8"
    },
+   "options": {
+    "uf": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+   },
    "tags": [
     "length-cap"
    ]
   },
   {
-   "id": "ie.generate.0015",
+   "id": "ie.generate.0016",
    "fn": "ie.generate",
-   "args": [
-    " SP　"
-   ],
+   "args": [],
    "expect": {
     "matches": "^[0-9]{12}$"
    },
@@ -654,16 +669,17 @@
     "kind": "convention",
     "rule": "C-NORM-2"
    },
+   "options": {
+    "uf": " SP　"
+   },
    "tags": [
     "whitespace"
    ]
   },
   {
-   "id": "ie.generate.0016",
+   "id": "ie.generate.0017",
    "fn": "ie.generate",
-   "args": [
-    "﻿SP"
-   ],
+   "args": [],
    "expect": {
     "error": {
      "kind": "invalid_argument"
@@ -676,16 +692,17 @@
     "kind": "convention",
     "rule": "C-NORM-2"
    },
+   "options": {
+    "uf": "﻿SP"
+   },
    "tags": [
     "whitespace"
    ]
   },
   {
-   "id": "ie.generate.0017",
+   "id": "ie.generate.0018",
    "fn": "ie.generate",
-   "args": [
-    "S P"
-   ],
+   "args": [],
    "expect": {
     "error": {
      "kind": "invalid_argument"
@@ -697,6 +714,9 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-9"
+   },
+   "options": {
+    "uf": "S P"
    }
   },
   {

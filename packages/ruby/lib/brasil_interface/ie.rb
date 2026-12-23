@@ -32,11 +32,12 @@ module BrasilInterface
       Normalise.canonical!("ie.parse", value, SHAPE)
     end
 
-    # Return a random valid SP registration, commercial form (R10). Test data only. Checks `formatted` first, then the
-    # UF: invalid_argument for a code that is not one of the 27, unsupported for one other than SP.
-    def generate(uf, formatted: false)
+    # Return a random valid SP registration, commercial form (R10). Test data only. Without `uf`, draws a supported UF
+    # (today SP). Checks `formatted` first, then the UF: invalid_argument for a code that is not one of the 27,
+    # unsupported for one other than SP.
+    def generate(uf: nil, formatted: false)
       Options.check_bool("ie.generate", "formatted", formatted)
-      require_supported("ie.generate", uf)
+      require_supported("ie.generate", uf) unless uf.nil?
       head = Digits.random_chars(8, Digits::DIGITS)
       s = "#{head}#{digit(head, W1)}#{Digits.random_chars(2, Digits::DIGITS)}"
       full = "#{s}#{digit(s, W2)}"

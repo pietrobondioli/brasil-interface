@@ -74,13 +74,15 @@ def parse(value: str, uf: str) -> str:
     return canonical_or_raise("ie.parse", value, _SHAPE)
 
 
-def generate(uf: str, *, formatted: bool = False) -> str:
+def generate(*, uf: str | None = None, formatted: bool = False) -> str:
     """Return a random SP registration, commercial form (ie.R10). Test data only.
 
-    The option is checked before the UF, as the spec orders them.
+    Without uf a supported UF is drawn (SP today). The options are checked before the UF.
     """
-    formatted = check_bool("ie.generate", "formatted", formatted)
-    _require_sp("ie.generate", uf)
+    fn = "ie.generate"
+    formatted = check_bool(fn, "formatted", formatted)
+    if uf is not None:
+        _require_sp(fn, uf)
     head = random_chars(8, DIGITS)
     s = f"{head}{_digit(head, _W1)}{random_chars(2, DIGITS)}"
     full = f"{s}{_digit(s, _W2)}"

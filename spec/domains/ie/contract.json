@@ -68,8 +68,8 @@
     {
       "id": "ie.R1",
       "text": {
-        "pt-BR": "UF (C-NORM-9): duas letras ASCII, sem diferença de caixa, espaços da borda removidos. Código que não está entre os 27: `invalid_argument`. Os outros 26 códigos: `unsupported` (pendente, ver Pontos em aberto). A UF é checada antes do valor, em todas as funções (C-SIG-12).",
-        "en": "UF (C-NORM-9): two ASCII letters, case-insensitive, edge spaces removed. A code that is not one of the 27: `invalid_argument`. The other 26 codes: `unsupported` (pending, see Open points). The UF is checked before the value, in every function (C-SIG-12)."
+        "pt-BR": "UF (C-NORM-9): duas letras ASCII, sem diferença de caixa, espaços da borda removidos. Código que não está entre os 27, ou valor que não é texto: `invalid_argument`. Os outros 26 códigos: `unsupported` (pendente, ver Pontos em aberto). A UF é checada antes do valor, em todas as funções (C-SIG-12).",
+        "en": "UF (C-NORM-9): two ASCII letters, case-insensitive, edge spaces removed. A code that is not one of the 27, or a value that is not text: `invalid_argument`. The other 26 codes: `unsupported` (pending, see Open points). The UF is checked before the value, in every function (C-SIG-12)."
       },
       "provenance": "convention",
       "sources": []
@@ -430,8 +430,8 @@
     {
       "id": "ie.R10",
       "text": {
-        "pt-BR": "`generate` recebe a UF e a opção `formatted` (padrão `false`). Para `SP` devolve um valor comercial: posições 1 a 8 sorteadas de forma uniforme, DV1 na posição 9 (R3), posições 10 e 11 sorteadas de forma uniforme, DV2 na posição 12 (R4). Forma canônica de 12 dígitos, salvo `formatted: true` (máscara de R7). Só a forma comercial é gerada. Outras UFs: `unsupported` (R1)",
-        "en": "`generate` takes a UF and the option `formatted` (default `false`). For `SP` it returns a commercial value: positions 1 to 8 drawn uniformly, DV1 at position 9 (R3), positions 10 and 11 drawn uniformly, DV2 at position 12 (R4). Canonical form of 12 digits, unless `formatted: true` (the mask of R7). Only the commercial form is generated. Other UFs: `unsupported` (R1)"
+        "pt-BR": "`generate` recebe as opções `uf` (padrão `null`) e `formatted` (padrão `false`). Sem `uf`, sorteia uma UF com suporte (C-SIG-9, DEC-26); hoje só SP. Para SP devolve um valor comercial: posições 1 a 8 sorteadas de forma uniforme, DV1 na posição 9 (R3), posições 10 e 11 sorteadas de forma uniforme, DV2 na posição 12 (R4). Forma canônica de 12 dígitos, salvo `formatted: true` (máscara de R7). Só a forma comercial é gerada. Outras UFs: `unsupported` (R1)",
+        "en": "`generate` takes the options `uf` (default `null`) and `formatted` (default `false`). Without `uf`, it draws a supported UF (C-SIG-9, DEC-26); today only SP. For `SP` it returns a commercial value: positions 1 to 8 drawn uniformly, DV1 at position 9 (R3), positions 10 and 11 drawn uniformly, DV2 at position 12 (R4). Canonical form of 12 digits, unless `formatted: true` (the mask of R7). Only the commercial form is generated. Other UFs: `unsupported` (R1)"
       },
       "provenance": "convention",
       "sources": []
@@ -544,15 +544,10 @@
     "generate": {
       "kind": "generate",
       "summary": {
-        "pt-BR": "Gera uma inscrição estadual de SP válida, na forma comercial. Só para dados de teste.",
-        "en": "Generates a valid SP state registration, commercial form. Test data only."
+        "pt-BR": "Gera uma inscrição estadual válida, na forma comercial. Sem `uf`, sorteia uma UF com suporte (hoje só SP). Só para dados de teste.",
+        "en": "Generates a valid state registration, commercial form. Without `uf`, draws a supported UF (only SP today). Test data only."
       },
-      "params": [
-        {
-          "name": "uf",
-          "type": "uf"
-        }
-      ],
+      "params": [],
       "returns": {
         "type": "string"
       },
@@ -565,6 +560,12 @@
         "unsupported"
       ],
       "options": [
+        {
+          "name": "uf",
+          "type": "uf",
+          "default": null,
+          "rule": "ie.R10"
+        },
         {
           "name": "formatted",
           "type": "bool",
@@ -1934,9 +1935,7 @@
     {
       "id": "ie.generate.0001",
       "fn": "ie.generate",
-      "args": [
-        "SP"
-      ],
+      "args": [],
       "expect": {
         "property": {
           "name": "generateIsValid"
@@ -1949,6 +1948,9 @@
         "kind": "convention",
         "rule": "C-SIG-5"
       },
+      "options": {
+        "uf": "SP"
+      },
       "tags": [
         "property"
       ]
@@ -1956,9 +1958,7 @@
     {
       "id": "ie.generate.0002",
       "fn": "ie.generate",
-      "args": [
-        "SP"
-      ],
+      "args": [],
       "expect": {
         "matches": "^[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}$"
       },
@@ -1971,6 +1971,7 @@
         "rule": "C-SIG-5"
       },
       "options": {
+        "uf": "SP",
         "formatted": true
       },
       "tags": [
@@ -1980,9 +1981,7 @@
     {
       "id": "ie.generate.0003",
       "fn": "ie.generate",
-      "args": [
-        "SP"
-      ],
+      "args": [],
       "expect": {
         "matches": "^[0-9]{12}$"
       },
@@ -1994,15 +1993,30 @@
         "rule": "C-NORM-6"
       },
       "options": {
+        "uf": "SP",
         "formatted": false
       }
     },
     {
       "id": "ie.generate.0004",
       "fn": "ie.generate",
-      "args": [
-        "sp"
+      "args": [],
+      "expect": {
+        "matches": "^[0-9]{12}$"
+      },
+      "rules": [
+        "ie.R10"
       ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-9"
+      },
+      "options": {}
+    },
+    {
+      "id": "ie.generate.0005",
+      "fn": "ie.generate",
+      "args": [],
       "expect": {
         "matches": "^[0-9]{12}$"
       },
@@ -2013,17 +2027,18 @@
       "source": {
         "kind": "convention",
         "rule": "C-NORM-9"
+      },
+      "options": {
+        "uf": "sp"
       },
       "tags": [
         "uf-lower"
       ]
     },
     {
-      "id": "ie.generate.0005",
+      "id": "ie.generate.0006",
       "fn": "ie.generate",
-      "args": [
-        " SP "
-      ],
+      "args": [],
       "expect": {
         "matches": "^[0-9]{12}$"
       },
@@ -2034,36 +2049,15 @@
       "source": {
         "kind": "convention",
         "rule": "C-NORM-9"
+      },
+      "options": {
+        "uf": " SP "
       }
-    },
-    {
-      "id": "ie.generate.0006",
-      "fn": "ie.generate",
-      "args": [
-        "MG"
-      ],
-      "expect": {
-        "error": {
-          "kind": "unsupported"
-        }
-      },
-      "rules": [
-        "ie.R1"
-      ],
-      "source": {
-        "kind": "convention",
-        "rule": "DEC-70"
-      },
-      "tags": [
-        "uf-on-hold"
-      ]
     },
     {
       "id": "ie.generate.0007",
       "fn": "ie.generate",
-      "args": [
-        "RJ"
-      ],
+      "args": [],
       "expect": {
         "error": {
           "kind": "unsupported"
@@ -2077,7 +2071,7 @@
         "rule": "DEC-70"
       },
       "options": {
-        "formatted": true
+        "uf": "MG"
       },
       "tags": [
         "uf-on-hold"
@@ -2086,12 +2080,10 @@
     {
       "id": "ie.generate.0008",
       "fn": "ie.generate",
-      "args": [
-        "XX"
-      ],
+      "args": [],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "unsupported"
         }
       },
       "rules": [
@@ -2099,18 +2091,20 @@
       ],
       "source": {
         "kind": "convention",
-        "rule": "C-NORM-9"
+        "rule": "DEC-70"
+      },
+      "options": {
+        "uf": "RJ",
+        "formatted": true
       },
       "tags": [
-        "uf-unknown"
+        "uf-on-hold"
       ]
     },
     {
       "id": "ie.generate.0009",
       "fn": "ie.generate",
-      "args": [
-        "SPX"
-      ],
+      "args": [],
       "expect": {
         "error": {
           "kind": "invalid_argument"
@@ -2122,6 +2116,9 @@
       "source": {
         "kind": "convention",
         "rule": "C-NORM-9"
+      },
+      "options": {
+        "uf": "XX"
       },
       "tags": [
         "uf-unknown"
@@ -2130,9 +2127,7 @@
     {
       "id": "ie.generate.0010",
       "fn": "ie.generate",
-      "args": [
-        null
-      ],
+      "args": [],
       "expect": {
         "error": {
           "kind": "invalid_argument"
@@ -2143,18 +2138,42 @@
       ],
       "source": {
         "kind": "convention",
-        "rule": "C-SIG-12"
+        "rule": "C-NORM-9"
+      },
+      "options": {
+        "uf": "SPX"
+      },
+      "tags": [
+        "uf-unknown"
+      ]
+    },
+    {
+      "id": "ie.generate.0011",
+      "fn": "ie.generate",
+      "args": [],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "ie.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      },
+      "options": {
+        "uf": 5
       },
       "tags": [
         "dynamic-only"
       ]
     },
     {
-      "id": "ie.generate.0011",
+      "id": "ie.generate.0012",
       "fn": "ie.generate",
-      "args": [
-        "MG"
-      ],
+      "args": [],
       "expect": {
         "error": {
           "kind": "invalid_argument"
@@ -2168,6 +2187,7 @@
         "rule": "C-SIG-12"
       },
       "options": {
+        "uf": "MG",
         "formatted": "yes"
       },
       "tags": [
@@ -2175,11 +2195,9 @@
       ]
     },
     {
-      "id": "ie.generate.0012",
+      "id": "ie.generate.0013",
       "fn": "ie.generate",
-      "args": [
-        "XX"
-      ],
+      "args": [],
       "expect": {
         "error": {
           "kind": "invalid_argument"
@@ -2193,6 +2211,7 @@
         "rule": "C-OPT-1"
       },
       "options": {
+        "uf": "XX",
         "modo": "strict"
       },
       "tags": [
@@ -2200,11 +2219,9 @@
       ]
     },
     {
-      "id": "ie.generate.0013",
+      "id": "ie.generate.0014",
       "fn": "ie.generate",
-      "args": [
-        "SP"
-      ],
+      "args": [],
       "expect": {
         "error": {
           "kind": "invalid_argument"
@@ -2225,11 +2242,9 @@
       ]
     },
     {
-      "id": "ie.generate.0014",
+      "id": "ie.generate.0015",
       "fn": "ie.generate",
-      "args": [
-        "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
-      ],
+      "args": [],
       "expect": {
         "error": {
           "kind": "invalid_argument"
@@ -2242,16 +2257,17 @@
         "kind": "convention",
         "rule": "C-NORM-8"
       },
+      "options": {
+        "uf": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+      },
       "tags": [
         "length-cap"
       ]
     },
     {
-      "id": "ie.generate.0015",
+      "id": "ie.generate.0016",
       "fn": "ie.generate",
-      "args": [
-        " SP　"
-      ],
+      "args": [],
       "expect": {
         "matches": "^[0-9]{12}$"
       },
@@ -2262,16 +2278,17 @@
         "kind": "convention",
         "rule": "C-NORM-2"
       },
+      "options": {
+        "uf": " SP　"
+      },
       "tags": [
         "whitespace"
       ]
     },
     {
-      "id": "ie.generate.0016",
+      "id": "ie.generate.0017",
       "fn": "ie.generate",
-      "args": [
-        "﻿SP"
-      ],
+      "args": [],
       "expect": {
         "error": {
           "kind": "invalid_argument"
@@ -2284,16 +2301,17 @@
         "kind": "convention",
         "rule": "C-NORM-2"
       },
+      "options": {
+        "uf": "﻿SP"
+      },
       "tags": [
         "whitespace"
       ]
     },
     {
-      "id": "ie.generate.0017",
+      "id": "ie.generate.0018",
       "fn": "ie.generate",
-      "args": [
-        "S P"
-      ],
+      "args": [],
       "expect": {
         "error": {
           "kind": "invalid_argument"
@@ -2305,6 +2323,9 @@
       "source": {
         "kind": "convention",
         "rule": "C-NORM-9"
+      },
+      "options": {
+        "uf": "S P"
       }
     }
   ]

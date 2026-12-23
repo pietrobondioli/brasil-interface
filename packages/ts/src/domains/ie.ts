@@ -6,6 +6,8 @@ import { ufOf } from "../uf.js";
 
 /** Options for {@link generate}. */
 export interface GenerateOptions {
+  /** The UF to draw for. Without it, a supported UF is drawn (SP today, C-SIG-9). */
+  uf?: string;
   /** Return `ddd.ddd.ddd.ddd` instead of 12 digits. Default `false`. */
   formatted?: boolean;
 }
@@ -69,12 +71,14 @@ export function format(value: string, uf: string): string {
 
 /**
  * Generates a valid SP state registration, commercial form (R10). **Test data only**: it can belong to a real company.
- * Checks the option first, then the UF: `invalid_argument` for a bad one, `unsupported` for a UF other than SP.
+ * Without `uf`, draws a supported UF (SP today). Checks the options first, then the UF: `invalid_argument` for a bad one, `unsupported` for a UF other than SP.
  */
-export function generate(uf: string, options?: GenerateOptions): string {
-  rejectUndeclared("ie.generate", ["formatted"], options);
+export function generate(options?: GenerateOptions): string {
+  rejectUndeclared("ie.generate", ["uf", "formatted"], options);
   const formatted = flagOf("ie.generate", "formatted", options?.formatted);
-  requireSupported("ie.generate", uf);
+  if (options?.uf !== undefined) {
+    requireSupported("ie.generate", options.uf);
+  }
   const head = randomChars(8, DIGITS);
   const s = `${head}${digit(head, W1)}${randomChars(2, DIGITS)}`;
   const full = `${s}${digit(s, W2)}`;

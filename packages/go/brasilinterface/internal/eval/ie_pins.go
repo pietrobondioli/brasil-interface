@@ -12,5 +12,5 @@ var (
 	_ func(string, string, ...ie.IsValidOption) (bool, error) = ie.IsValid
 	_ func(string, string) (string, error)                    = ie.Format
 	_ func(string, string) (string, error)                    = ie.Parse
-	_ func(string, ...ie.GenerateOption) (string, error)      = ie.Generate
+	_ func(...ie.GenerateOption) (string, error)              = ie.Generate
 )

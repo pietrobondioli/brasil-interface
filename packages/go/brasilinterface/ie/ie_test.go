@@ -24,9 +24,9 @@ var ufsOnHold = []string{
 func TestGenerateSPIsValidForManyDraws(t *testing.T) {
 	t.Parallel()
 	for range 2000 {
-		v, err := ie.Generate("SP")
+		v, err := ie.Generate(ie.WithUf("SP"))
 		if err != nil || !commercial.MatchString(v) {
-			t.Fatalf("Generate(SP) = %q, %v; want 12 digits", v, err)
+			t.Fatalf("Generate(WithUf SP) = %q, %v; want 12 digits", v, err)
 		}
 		if ok, err := ie.IsValid(v, "SP"); !ok || err != nil {
 			t.Fatalf("IsValid(%q, SP) = %v, %v; want true", v, ok, err)
@@ -34,16 +34,44 @@ func TestGenerateSPIsValidForManyDraws(t *testing.T) {
 	}
 }
 
-func TestGenerateFormattedTakesTheMask(t *testing.T) {
+func TestGenerateFormattedIsValidForManyDraws(t *testing.T) {
 	t.Parallel()
-	for range 100 {
-		v, err := ie.Generate("SP", ie.WithFormatted(true))
-		if err != nil || !masked.MatchString(v) {
-			t.Fatalf("Generate(WithFormatted) = %q, %v; want ddd.ddd.ddd.ddd", v, err)
+	for range 2000 {
+		m, err := ie.Generate(ie.WithUf("SP"), ie.WithFormatted(true))
+		if err != nil || !masked.MatchString(m) {
+			t.Fatalf("Generate(WithUf SP, WithFormatted) = %q, %v; want ddd.ddd.ddd.ddd", m, err)
+		}
+		if ok, _ := ie.IsValid(m, "SP"); !ok {
+			t.Fatalf("IsValid(%q, SP) = false", m)
+		}
+	}
+}
+
+func TestGenerateWithoutUfDrawsASupportedUF(t *testing.T) {
+	t.Parallel()
+	for range 200 {
+		v, err := ie.Generate()
+		if err != nil {
+			t.Fatalf("Generate() error = %v", err)
 		}
 		if ok, _ := ie.IsValid(v, "SP"); !ok {
 			t.Fatalf("IsValid(%q, SP) = false", v)
 		}
+	}
+}
+
+func TestGenerateVaries(t *testing.T) {
+	t.Parallel()
+	seen := map[string]bool{}
+	for range 2000 {
+		v, err := ie.Generate(ie.WithUf("SP"))
+		if err != nil {
+			t.Fatalf("Generate(WithUf SP) error = %v", err)
+		}
+		seen[v] = true
+	}
+	if len(seen) <= 1990 {
+		t.Fatalf("%d distinct values in 2000 draws; want more than 1990", len(seen))
 	}
 }
 
@@ -52,11 +80,11 @@ func TestGenerateFormattedTakesTheMask(t *testing.T) {
 func TestGenerateSetsDV1AndDV2(t *testing.T) {
 	t.Parallel()
 	script := []byte{1, 1, 0, 0, 4, 2, 4, 9, 1, 1}
-	got, err := ie.GenerateFrom(bytes.NewReader(script), " sp ")
+	got, err := ie.GenerateFrom(bytes.NewReader(script), ie.WithUf(" sp "))
 	if err != nil || got != "110042490114" {
 		t.Fatalf("GenerateFrom = %q, %v; want 110042490114", got, err)
 	}
-	got, err = ie.GenerateFrom(bytes.NewReader(script), "SP", ie.WithFormatted(true))
+	got, err = ie.GenerateFrom(bytes.NewReader(script), ie.WithUf("SP"), ie.WithFormatted(true))
 	if err != nil || got != "110.042.490.114" {
 		t.Fatalf("GenerateFrom(WithFormatted) = %q, %v; want 110.042.490.114", got, err)
 	}
@@ -65,7 +93,7 @@ func TestGenerateSetsDV1AndDV2(t *testing.T) {
 func TestGenerateIsUnsupportedForEachUFOnHold(t *testing.T) {
 	t.Parallel()
 	for _, uf := range ufsOnHold {
-		_, err := ie.Generate(uf)
+		_, err := ie.Generate(ie.WithUf(uf))
 		var lib *brasilinterface.Error
 		if !errors.As(err, &lib) || lib.Kind != brasilinterface.KindUnsupported || lib.Rule != "ie.R1" {
 			t.Errorf("Generate(%q) error = %v, want unsupported ie.R1", uf, err)
@@ -76,7 +104,7 @@ func TestGenerateIsUnsupportedForEachUFOnHold(t *testing.T) {
 func TestGenerateRejectsACodeOutsideThe27(t *testing.T) {
 	t.Parallel()
 	for _, uf := range []string{"XX", "SPX", "", "S P"} {
-		_, err := ie.Generate(uf)
+		_, err := ie.Generate(ie.WithUf(uf))
 		var lib *brasilinterface.Error
 		if !errors.As(err, &lib) || lib.Kind != brasilinterface.KindInvalidArgument || lib.Field != "uf" {
 			t.Errorf("Generate(%q) error = %v, want invalid_argument on uf", uf, err)

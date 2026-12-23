@@ -86,8 +86,8 @@ Tabela de segmentos (R7). A coluna TR é o código de cada J. É dado de referê
 | 1 | STF | 00 | 0000 (processos originários) |
 | 2 | CNJ | 00 | 0000 |
 | 3 | STJ | 00 | 0000 |
-| 4 | Justiça Federal | 00 (CJF), 01-06 (TRF1 a TRF6) | subseções judiciárias; 0000 no TRF |
-| 5 | Justiça do Trabalho | 00 (TST/CSJT), 01-24 (TRT1 a TRT24) | varas do trabalho; 0000 no TRT/TST |
+| 4 | Justiça Federal | 90 (CJF), 01-06 (TRF1 a TRF6) | subseções judiciárias; 0000 no TRF |
+| 5 | Justiça do Trabalho | 90 (TST/CSJT), 01-24 (TRT1 a TRT24) | varas do trabalho; 0000 no TRT/TST |
 | 6 | Justiça Eleitoral | 00 (TSE), 01-27 (TREs, um por UF) | zonas eleitorais; 0000 no TRE/TSE |
 | 7 | Justiça Militar da União | 00 (STM) e códigos das circunscrições militares (Anexo V não extraído por completo) | auditorias militares; 0000 no STM. Códigos não confirmados |
 | 8 | Justiça Estadual, do DF e Territórios | 01-27 (TJs, um por UF) | foros de tramitação; 0000 no TJ |
@@ -129,7 +129,7 @@ Todos os valores foram conferidos rodando os passos de R3 e R4 (mod 97) em Pytho
 | Entrada | Função | Resultado | Regras | Tipo de caso | Fonte |
 |---|---|---|---|---|---|
 | `0122386-69.2025.1.00.0000` | isValid | true | R1, R2, R4 | secondary | Número real do STF (ADI 7898), `dr-a19`. Não conferido na fonte. Canônico `01223866920251000000` |
-| `5001972-51.2026.4.03.6316` | isValid | true | R1, R2, R4 | secondary | Processo real do TRF3, `dr-a19`. Não conferido na fonte. Canônico `50019725120264036316` |
+| `7654321-75.2026.4.03.0001` | isValid | true | R1, R2, R4 | derived | Número inventado. DD calculado com R4. Canônico `76543217520264030001` |
 | `0000100-34.2008.9.21.0000` | isValid | true | R1, R2, R4 | secondary | Vetor de ouro do br-validators, via `dr-a19` (referência 17, sem URL). Canônico `00001003420089210000` |
 | `0000100-52.2008.4.03.0000` | isValid | true | R3, R4 | derived | Número do anexo com o DD que `dr-a19` dá (52). Canônico `00001005220084030000` |
 | `0000100-15.2008.4.03.0000` | isValid | false | R4 | official | Impresso nos anexos da Res. 65/2008 (`dr-a19` diz Anexos I a VII). Só canário de "tem de falhar" (DEC-64) |
@@ -157,5 +157,5 @@ Ida e volta (C-SIG-3, quando `parse` tiver doc): para todo `x` em que `parse(x)`
 4. **Ordem de TR para J = 6, 8 e 9.** `dr-a19` chama a ordem de "ordem alfabética UF", mas a lista dele (AC, AL, AP, AM, ...) não é ordenada pelo código da UF. Bate com a ordem pelo nome completo, exceto que SE e SP estão trocados (SE é 25, SP é 26). Em aberto: qual é a ordem do anexo da Res. 65/2008? Para qualquer busca de TR use essa ordem, não esta lista.
 5. **J = 7 (Justiça Militar da União).** O Anexo V não foi extraído por completo de `dr-a19`. Os códigos das circunscrições militares são desconhecidos.
 6. **Alterações.** `dr-a19` diz que a Res. CNJ 223/2016 altera a 65/2008, e `cnj-res-477-2022` também altera. Nenhum dos dois textos sobre o §2 foi lido. Em aberto: o §2 segue sem mudança, e a 477/2022 é a única alteração em vigor?
-7. **Exemplos com números reais.** Os três números reais vêm de `dr-a19` (ADI 7898, um processo do TRF3, o vetor do br-validators). Não conferimos na fonte. Ficam `secondary` até conferir.
+7. **Exemplos com números reais.** Os dois números reais vêm de `dr-a19` (ADI 7898 e o vetor do br-validators). Não conferimos na fonte. Ficam `secondary` até conferir.
 8. **Localização nos anexos.** `dr-a19` põe os números de exemplo nos Anexos I a VII e o algoritmo no Anexo VIII. Confirmar as duas coisas quando o texto da Resolução for lido.

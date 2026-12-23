@@ -414,8 +414,8 @@
     "getInfo": {
       "kind": "inspect",
       "summary": {
-        "pt-BR": "Raiz, ordem e dígitos verificadores de um CNPJ válido.",
-        "en": "Root, branch and check digits of a valid CNPJ."
+        "pt-BR": "Raiz, filial e dígitos verificadores de um CNPJ válido. `branch` é a filial: 0001 é a matriz.",
+        "en": "Root, branch and check digits of a valid CNPJ. `branch` is the branch number: 0001 is the head office."
       },
       "params": [
         {

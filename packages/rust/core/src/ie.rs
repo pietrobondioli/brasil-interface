@@ -1,7 +1,7 @@
 //! State registration (inscrição estadual), SP only so far (`ie.R1`-`ie.R9`).
 //!
-//! Every function takes the UF. A UF with no written rules gives [`ErrorKind::Unsupported`], whatever
-//! the value.
+//! Every function but `generate` takes the UF. A UF with no written rules gives [`ErrorKind::Unsupported`],
+//! whatever the value.
 //!
 //! ```
 //! use brasil_interface::ie;
@@ -127,9 +127,11 @@ pub fn parse(value: &str, uf: &str) -> Result<String, Error> {
     normalise("ie.parse", value, uf)
 }
 
-/// Options for [`generate_with`]. The default is 12 digits.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+/// Options for [`generate_with`]. The default draws a supported UF and gives 12 digits.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct GenerateOptions {
+    /// The UF to generate for (`ie.R10`). `None` draws a supported UF (SP today).
+    pub uf: Option<String>,
     /// Return the masked form `ddd.ddd.ddd.ddd`.
     pub formatted: bool,
 }
@@ -138,19 +140,22 @@ pub struct GenerateOptions {
 ///
 /// # Errors
 ///
-/// As [`is_valid`]: [`ErrorKind::InvalidArgument`] for a code that is not one of the 27, [`ErrorKind::Unsupported`]
-/// for the other 26.
-pub fn generate(uf: &str) -> Result<String, Error> {
-    generate_with(uf, GenerateOptions::default())
+/// As [`generate_with`].
+pub fn generate() -> Result<String, Error> {
+    generate_with(GenerateOptions::default())
 }
 
-/// [`generate`] with options.
+/// [`generate`] with options. The UF, when given, is checked first.
 ///
 /// # Errors
 ///
-/// As [`generate`].
-pub fn generate_with(uf: &str, options: GenerateOptions) -> Result<String, Error> {
-    require_sp("ie.generate", uf)?;
+/// [`ErrorKind::InvalidArgument`] for a `uf` that is not one of the 27 codes; [`ErrorKind::Unsupported`] for one
+/// of the other 26.
+pub fn generate_with(options: GenerateOptions) -> Result<String, Error> {
+    let GenerateOptions { uf, formatted } = options;
+    if let Some(uf) = uf {
+        require_sp("ie.generate", &uf)?;
+    }
     let mut d = random::digits(8);
     let dv1 = digit(&d, &W1);
     d.push(dv1);
@@ -158,7 +163,7 @@ pub fn generate_with(uf: &str, options: GenerateOptions) -> Result<String, Error
     let dv2 = digit(&d, &W2);
     d.push(dv2);
     let s = text(&d);
-    Ok(if options.formatted {
+    Ok(if formatted {
         mask(COMMERCIAL_MASK, &s)
     } else {
         s
@@ -169,6 +174,14 @@ pub fn generate_with(uf: &str, options: GenerateOptions) -> Result<String, Error
 mod tests {
     use super::*;
     use crate::error::invalid_argument;
+    use std::collections::HashSet;
+
+    fn with_uf(code: &str) -> GenerateOptions {
+        GenerateOptions {
+            uf: Some(code.to_string()),
+            ..GenerateOptions::default()
+        }
+    }
 
     #[test]
     fn both_modes_accept_both_forms() {
@@ -182,16 +195,36 @@ mod tests {
     #[test]
     fn generate_sp_is_valid_for_many_draws() {
         for _ in 0..2000 {
-            let v = generate("SP").unwrap();
+            let v = generate_with(with_uf("SP")).unwrap();
             assert_eq!(v.len(), 12);
             assert_eq!(is_valid(&v, "SP"), Ok(true), "{v}");
         }
     }
 
     #[test]
+    fn generate_without_uf_draws_a_supported_uf() {
+        for _ in 0..200 {
+            let v = generate().unwrap();
+            assert_eq!(is_valid(&v, "SP"), Ok(true), "{v}");
+        }
+    }
+
+    #[test]
+    fn generate_varies_across_draws() {
+        let seen: HashSet<String> = (0..2000)
+            .map(|_| generate_with(with_uf("SP")).unwrap())
+            .collect();
+        assert!(seen.len() > 1990, "{}", seen.len());
+    }
+
+    #[test]
     fn generate_formatted_takes_the_display_mask() {
-        for _ in 0..100 {
-            let v = generate_with("sp ", GenerateOptions { formatted: true }).unwrap();
+        for _ in 0..2000 {
+            let v = generate_with(GenerateOptions {
+                uf: Some("sp ".to_string()),
+                formatted: true,
+            })
+            .unwrap();
             assert_eq!(v.len(), 15);
             for (i, b) in v.bytes().enumerate() {
                 let want_dot = matches!(i, 3 | 7 | 11);
@@ -210,30 +243,30 @@ mod tests {
 
     #[test]
     fn generate_is_unsupported_for_each_uf_on_hold() {
-        for uf in [
+        for code in [
             "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA",
             "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SE", "TO",
         ] {
             assert_eq!(
-                generate(uf),
+                generate_with(with_uf(code)),
                 Err(unsupported("ie.generate", "ie.R1", "only SP has rules")),
-                "{uf}"
+                "{code}"
             );
         }
     }
 
     #[test]
     fn generate_rejects_a_code_outside_the_27() {
-        for uf in ["XX", "SPX", "", "S P"] {
+        for code in ["XX", "SPX", "", "S P"] {
             assert_eq!(
-                generate(uf),
+                generate_with(with_uf(code)),
                 Err(invalid_argument(
                     "ie.generate",
                     "uf",
                     "C-NORM-9",
                     "uf is not one of the 27 codes"
                 )),
-                "{uf}"
+                "{code}"
             );
         }
     }

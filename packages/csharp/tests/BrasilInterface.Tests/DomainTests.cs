@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Xunit;
 
 namespace BrasilInterface.Tests;
@@ -174,26 +175,46 @@ public class IeTests
     [Fact]
     public void GenerateIsValidForEveryDrawInBothForms()
     {
+        var plainOptions = new Ie.GenerateOptions { Uf = "SP" };
+        var maskedOptions = new Ie.GenerateOptions { Uf = "SP", Formatted = true };
         for (int i = 0; i < 2000; i++)
         {
-            string plain = Ie.Generate("SP", new Ie.GenerateOptions());
+            string plain = Ie.Generate(plainOptions);
             Assert.Matches(@"\A\d{12}\z", plain);
             Assert.True(Ie.IsValid(plain, "SP"));
-            string masked = Ie.Generate("SP", new Ie.GenerateOptions { Formatted = true });
+            string masked = Ie.Generate(maskedOptions);
             Assert.Matches(@"\A\d{3}\.\d{3}\.\d{3}\.\d{3}\z", masked);
             Assert.True(Ie.IsValid(masked, "SP"));
         }
     }
 
     [Fact]
-    public void GenerateWithOneArgumentIsUnmasked() =>
-        Assert.Matches(@"\A\d{12}\z", Ie.Generate("SP"));
+    public void GenerateDrawsASupportedUfWhenUfIsAbsent()
+    {
+        for (int i = 0; i < 200; i++)
+        {
+            string value = Ie.Generate();
+            Assert.Matches(@"\A\d{12}\z", value);
+            Assert.True(Ie.IsValid(value, "SP"));
+        }
+    }
+
+    [Fact]
+    public void GenerateVariesAcrossDraws()
+    {
+        var values = new HashSet<string>();
+        for (int i = 0; i < 2000; i++)
+        {
+            values.Add(Ie.Generate(new Ie.GenerateOptions { Uf = "SP" }));
+        }
+        Assert.True(values.Count > 1990, $"{values.Count} distinct values");
+    }
 
     [Theory]
     [MemberData(nameof(UfsOnHoldData))]
     public void GenerateRaisesUnsupportedForEveryUfOnHold(string uf)
     {
-        var e = Assert.Throws<BrasilInterfaceException>(() => Ie.Generate(uf));
+        var e = Assert.Throws<BrasilInterfaceException>(() => Ie.Generate(new Ie.GenerateOptions { Uf = uf }));
         Assert.Equal(ErrorKind.Unsupported, e.Kind);
         Assert.Equal("ie.R1", e.Rule);
     }
@@ -212,7 +233,7 @@ public class IeTests
     [Fact]
     public void GenerateRaisesInvalidArgumentNamingTheUfForACodeOutsideTheTwentySeven()
     {
-        var e = Assert.Throws<BrasilInterfaceException>(() => Ie.Generate("XX"));
+        var e = Assert.Throws<BrasilInterfaceException>(() => Ie.Generate(new Ie.GenerateOptions { Uf = "XX" }));
         Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
         Assert.Equal("ie.generate", e.Function);
         Assert.Equal("uf", e.Field);
@@ -221,7 +242,7 @@ public class IeTests
     [Fact]
     public void GenerateRaisesInvalidArgumentForNullOptions()
     {
-        var e = Assert.Throws<BrasilInterfaceException>(() => Ie.Generate("MG", null));
+        var e = Assert.Throws<BrasilInterfaceException>(() => Ie.Generate(null));
         Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
         Assert.Equal("options", e.Field);
     }

@@ -23,8 +23,8 @@ defmodule BrasilInterface.Ie do
   @typedoc "An option of valid?: `mode` is `:permissive` (default) or `:strict`."
   @type option :: {:mode, :permissive | :strict}
 
-  @typedoc "An option of generate: `formatted: true` returns the masked form."
-  @type generate_option :: {:formatted, boolean()}
+  @typedoc "An option of generate: `uf` (absent draws a supported UF) and `formatted: true` for the masked form."
+  @type generate_option :: {:uf, String.t()} | {:formatted, boolean()}
 
   @doc """
   Whether `value` is a valid SP registration (ie.R3 to ie.R5). `mode` is checked but changes
@@ -80,19 +80,30 @@ defmodule BrasilInterface.Ie do
     |> Error.unwrap!()
   end
 
-  @doc "Return a valid SP registration, commercial form (ie.R10). Test data only. A bad option or UF raises."
-  @spec generate(String.t(), [generate_option()]) :: String.t()
-  def generate(uf, opts \\ []) do
-    %{formatted: formatted} = Options.take!("ie.generate", opts, formatted: {:boolean, false})
-
-    _uf =
-      "ie.generate"
-      |> supported(uf)
-      |> Error.unwrap!()
-
-    s = build()
-    if formatted, do: Digits.mask(@commercial_mask, s), else: s
+  @doc """
+  Return a valid SP registration, commercial form (ie.R10). Test data only. Without `uf`, draws a
+  supported UF (SP today). Checks the options first, then the UF.
+  """
+  @spec generate([generate_option()]) :: {:ok, String.t()} | {:error, Error.t()}
+  def generate(opts \\ []) do
+    with {:ok, %{uf: uf, formatted: formatted}} <-
+           Options.take("ie.generate", opts, uf: {:any, nil}, formatted: {:boolean, false}),
+         {:ok, _uf} <- generate_uf(uf) do
+      s = build()
+      {:ok, if(formatted, do: Digits.mask(@commercial_mask, s), else: s)}
+    end
   end
+
+  @doc "Like `generate/1`, raising on error."
+  @spec generate!([generate_option()]) :: String.t()
+  def generate!(opts \\ []) do
+    opts
+    |> generate()
+    |> Error.unwrap!()
+  end
+
+  defp generate_uf(nil), do: {:ok, "SP"}
+  defp generate_uf(uf), do: supported("ie.generate", uf)
 
   # The UF is one whose rules are written: SP (ie.R1). Runs before the value is read (C-SIG-12).
   defp supported(function, uf) do

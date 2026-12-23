@@ -179,7 +179,7 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
     case 'ie.parse':
       return ie.parse(i.value, i.uf.trim().toUpperCase());
     case 'ie.generate':
-      return ie.generate(i.uf.trim().toUpperCase(), { formatted: i.formatted });
+      return ie.generate({ uf: i.uf.trim().toUpperCase(), formatted: i.formatted });
     case 'municipality.getByCode': {
       const municipality = await import('@brasil-interface/core/municipality');
       return municipality.getByCode(i.value);

@@ -208,12 +208,7 @@ fn offers_one_tool_per_kind_and_the_network_only_when_allowed() -> TestResult {
         .as_array()
         .ok_or("generate oneOf")?;
     for variant in gen_variants {
-        // Only ie.generate takes an argument: the UF (ie.R10).
-        let max_items = u64::from(variant["properties"]["domain"]["const"] == "ie");
-        assert_eq!(
-            variant["properties"]["args"]["maxItems"], max_items,
-            "{variant}"
-        );
+        assert_eq!(variant["properties"]["args"]["maxItems"], 0, "{variant}");
     }
     let validate_variants = tools["validate"]["inputSchema"]["oneOf"]
         .as_array()

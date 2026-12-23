@@ -16,7 +16,7 @@ export const entries: Readonly<Record<string, Entry>> = {
     call: (a) => ie.parse(a[0] as string, a[1] as string),
   },
   "ie.generate": {
-    options: ["formatted"],
-    call: (a, o) => ie.generate(a[0] as string, o as ie.GenerateOptions),
+    options: ["uf", "formatted"],
+    call: (_a, o) => ie.generate(o as ie.GenerateOptions),
   },
 };

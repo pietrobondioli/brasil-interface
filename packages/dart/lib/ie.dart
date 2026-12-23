@@ -74,10 +74,11 @@ String parse(String value, String uf) {
 }
 
 /// Generates a valid SP state registration, commercial form (ie.R10). Test data
-/// only: it can belong to a real company. Raises `invalid_argument` for a UF
-/// that is not one of the 27, and `unsupported` for a UF other than SP.
-String generate(String uf, {bool formatted = false}) {
-  _requireSupported('ie.generate', uf);
+/// only: it can belong to a real company. Without [uf], draws a supported UF
+/// (SP today). Raises `invalid_argument` for a UF that is not one of the 27,
+/// and `unsupported` for a UF other than SP.
+String generate({String? uf, bool formatted = false}) {
+  if (uf != null) _requireSupported('ie.generate', uf);
   final head = randomChars(8, digits);
   final s = '$head${_digit(head, _w1)}${randomChars(2, digits)}';
   final full = '$s${_digit(s, _w2)}';

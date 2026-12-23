@@ -91,7 +91,13 @@ func Parse(value, uf string) (string, error) {
 type GenerateOption func(*generateOptions)
 
 type generateOptions struct {
+	uf        *string
 	formatted bool
+}
+
+// WithUf sets the UF to generate: only SP has rules (ie.R10). Without it, a supported UF is drawn (SP today).
+func WithUf(uf string) GenerateOption {
+	return func(o *generateOptions) { o.uf = &uf }
 }
 
 // WithFormatted returns the masked form ddd.ddd.ddd.ddd instead of the 12 digits (ie.R7, ie.R10).
@@ -100,16 +106,19 @@ func WithFormatted(on bool) GenerateOption {
 }
 
 // Generate returns a random SP registration, commercial form (ie.R10). Test data only: it can belong to a real
-// company. The UF is checked first: a code that is not one of the 27 is invalid_argument, another UF is unsupported.
-func Generate(uf string, opts ...GenerateOption) (string, error) {
-	return generateWith(rand.Reader, uf, opts...)
+// company. The UF, when given, is checked first: a code that is not one of the 27 is invalid_argument, another UF
+// is unsupported.
+func Generate(opts ...GenerateOption) (string, error) {
+	return generateWith(rand.Reader, opts...)
 }
 
 // generateWith is Generate with the random source injected, so a test can script the draws.
-func generateWith(r io.Reader, uf string, opts ...GenerateOption) (string, error) {
+func generateWith(r io.Reader, opts ...GenerateOption) (string, error) {
 	o := norm.Options(opts)
-	if err := requireSP("ie.generate", uf); err != nil {
-		return "", err
+	if o.uf != nil {
+		if err := requireSP("ie.generate", *o.uf); err != nil {
+			return "", err
+		}
 	}
 	head := check.Chars(r, 8, check.Decimal)
 	s := head + strconv.Itoa(digit(head, w1)) + check.Chars(r, 2, check.Decimal)

@@ -12,8 +12,8 @@ internal delegate bool PinIeIsValid(string? value, string? uf);
 internal delegate bool PinIeIsValidWithOptions(string? value, string? uf, Ie.IsValidOptions? options);
 internal delegate string PinIeFormat(string? value, string? uf);
 internal delegate string PinIeParse(string? value, string? uf);
-internal delegate string PinIeGenerate(string? uf);
-internal delegate string PinIeGenerateWithOptions(string? uf, Ie.GenerateOptions? options);
+internal delegate string PinIeGenerate();
+internal delegate string PinIeGenerateWithOptions(Ie.GenerateOptions? options);
 
 internal static partial class Pins
 {

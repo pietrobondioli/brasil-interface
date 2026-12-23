@@ -274,11 +274,11 @@ def lookup(c: Obj, lk: Obj, value: object) -> Obj:
 
 
 def _reference_returns(fn_id: str, args: Sequence[object], options: Obj | None) -> object:
-    """Run an op of a reference domain. An op with no row in the reference evaluator (ie.generate) is a gap."""
-    got = reference.answer(fn_id, list(args), options or {})
-    if not got:
-        msg = f"{fn_id}: the reference evaluator has no row for this op"
+    """Run an op of a reference domain. The reference evaluator has no generate rows (ie.generate): a gap."""
+    if fn_id.endswith(".generate"):
+        msg = f"{fn_id}: the reference evaluator has no row for generate"
         raise NotInContractError(msg)
+    got = reference.answer(fn_id, list(args), options or {})
     if "error" in got:
         raise Error(kind=got["error"]["kind"])
     return got["returns"]

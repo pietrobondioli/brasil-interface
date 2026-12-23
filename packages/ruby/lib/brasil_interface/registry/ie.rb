@@ -7,6 +7,6 @@ module BrasilInterface
     "ie.isValid" => [->(args, opts) { Ie.public_send(:valid?, *args, **opts) }, %w[mode]],
     "ie.format" => [->(args, _opts) { Ie.public_send(:format, *args) }, %w[]],
     "ie.parse" => [->(args, _opts) { Ie.public_send(:parse, *args) }, %w[]],
-    "ie.generate" => [->(args, opts) { Ie.public_send(:generate, *args, **opts) }, %w[formatted]]
+    "ie.generate" => [->(_args, opts) { Ie.public_send(:generate, **opts) }, %w[uf formatted]]
   })
 end

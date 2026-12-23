@@ -59,11 +59,18 @@ pub const COMMANDS: &[CommandSpec] = &[
         op: "generate",
         cli_domain: "ie",
         cli_op: "generate",
-        params: &[("uf", Kind::Text)],
-        summary: "Generates a valid SP state registration, commercial form. Test data only.",
-        help: "Generates a valid SP state registration, commercial form. Test data only.\n\nProvenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.",
+        params: &[],
+        summary: "Generates a valid state registration, commercial form. Without `uf`, draws a supported UF (only SP today). Test data only.",
+        help: "Generates a valid state registration, commercial form. Without `uf`, draws a supported UF (only SP today). Test data only.\n\nProvenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.",
         mcp_tool: "generate",
         options: &[
+            OptionSpec {
+                cli: "uf",
+                json: "uf",
+                kind: Kind::Text,
+                choices: &[],
+                default: "",
+            },
             OptionSpec {
                 cli: "formatted",
                 json: "formatted",
@@ -106,8 +113,8 @@ pub const MCP_MEMBERS: &[McpMember] = &[
     },
     McpMember {
         tool: "generate",
-        line: "- ie.generate(uf): Generates a valid SP state registration, commercial form. Test data only. Provenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.",
-        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"ie\"},\"op\":{\"type\":\"string\",\"const\":\"generate\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"formatted\":{\"type\":\"boolean\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        line: "- ie.generate(): Generates a valid state registration, commercial form. Without `uf`, draws a supported UF (only SP today). Test data only. Provenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"ie\"},\"op\":{\"type\":\"string\",\"const\":\"generate\"},\"args\":{\"type\":\"array\",\"maxItems\":0},\"options\":{\"type\":\"object\",\"properties\":{\"uf\":{\"type\":\"string\"},\"formatted\":{\"type\":\"boolean\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
         output: "{\"type\":\"string\"}",
         object: false,
     },
@@ -151,9 +158,9 @@ fn call_ie_parse(request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_ie_generate(request: &Request) -> Result<Value, Failure> {
-    let uf = request.text(0)?;
+    let uf = request.option_text("uf")?;
     let formatted = request.flag("formatted")?;
-    let options = ie::GenerateOptions { formatted };
-    let result = ie::generate_with(uf, options)?;
+    let options = ie::GenerateOptions { uf, formatted };
+    let result = ie::generate_with(options)?;
     Ok(Value::from(result))
 }

@@ -19,7 +19,7 @@ final class IePins
         $ieFormat = Ie::format(...);
         /** @var \Closure(string, string): (string) $ieParse */
         $ieParse = Ie::parse(...);
-        /** @var \Closure(string, bool=): (string) $ieGenerate */
+        /** @var \Closure(?string=, bool=): (string) $ieGenerate */
         $ieGenerate = Ie::generate(...);
         return [
             $ieIsValid,

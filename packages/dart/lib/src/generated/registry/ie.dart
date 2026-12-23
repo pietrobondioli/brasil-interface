@@ -6,7 +6,7 @@ import 'package:brasil_interface/src/generated/registry.dart';
 /// The option names each function declares (C-OPT-1).
 const Map<String, List<String>> ieDeclared = {
   'ie.format': [],
-  'ie.generate': ['formatted'],
+  'ie.generate': ['formatted', 'uf'],
   'ie.isValid': ['mode'],
   'ie.parse': [],
 };
@@ -39,8 +39,8 @@ final Map<String, Entry> ieEntries = {
     return ie.parse(arg0, arg1);
   },
   'ie.generate': (a, o) {
-    final arg0 = readText(a, 0, 'ie.generate', 'uf');
+    final uf = o.read<String?>('uf', null);
     final formatted = o.read('formatted', false);
-    return ie.generate(arg0, formatted: formatted);
+    return ie.generate(uf: uf, formatted: formatted);
   },
 };

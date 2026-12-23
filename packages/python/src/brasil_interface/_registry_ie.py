@@ -23,7 +23,7 @@ ENTRIES: Final[
         (),
     ),
     "ie.generate": (
-        lambda a, o: ie.generate(a[0], **o),
-        ("formatted",),
+        lambda _a, o: ie.generate(**o),
+        ("uf", "formatted"),
     ),
 }
