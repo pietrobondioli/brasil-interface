@@ -5,6 +5,7 @@ package eval
 
 import (
 	"bufio"
+	"cmp"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -49,7 +50,7 @@ type notTextError struct {
 }
 
 func (e notTextError) Error() string {
-	return fmt.Sprintf("argument %d is not a string", e.index)
+	return fmt.Sprintf("not representable: argument %d is a string in Go", e.index)
 }
 
 // refusedError is a request the adapter cannot send, with the reason (PROTOCOL.md).
@@ -156,29 +157,26 @@ func send(call entry, params []string, args []any, o map[string]any) (any, error
 	var refusal notTextError
 	var unsent []string
 	v, err := call(args, o)
+	first := err
 	for errors.As(err, &refusal) {
 		args = slices.Clone(args)
 		args[refusal.index] = ""
 		unsent = append(unsent, params[refusal.index])
 		v, err = call(args, o)
 	}
-	if len(unsent) == 0 || (fieldOf(err) != "" && !slices.Contains(unsent, fieldOf(err))) {
+	if field := fieldOf(err); len(unsent) == 0 || (field != "" && !slices.Contains(unsent, field)) {
 		return v, err
 	}
-	return nil, refusedError("not representable: " + unsent[0] + " is a string in Go")
+	return nil, refusedError(first.Error())
 }
 
 // fieldOf is the argument or option an error names, "" when it names none.
 func fieldOf(err error) string {
 	var refused invalidArgError
-	if errors.As(err, &refused) {
-		return refused.field
-	}
-	var lib *brasilinterface.Error
-	if errors.As(err, &lib) {
-		return lib.Field
-	}
-	return ""
+	lib := &brasilinterface.Error{}
+	errors.As(err, &refused)
+	errors.As(err, &lib)
+	return cmp.Or(refused.field, lib.Field)
 }
 
 // orNull is s, or nil (JSON null) when s is "", the Go value of an absent rule or field.

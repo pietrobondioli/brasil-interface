@@ -3,7 +3,7 @@
 import pytest
 
 from tools.codegen import model
-from tools.codegen.langs import php
+from tools.codegen.langs import _php_tables, php
 
 CORE = php.PACKAGES["core"]
 APIS = php.PACKAGES["apis"]
@@ -64,21 +64,21 @@ def make_domain(
 
 
 def test_lit_writes_null_bools_numbers_and_strings() -> None:
-    assert php.lit(None) == "null"
-    assert php.lit(v=True) == "true"
-    assert php.lit(v=False) == "false"
-    assert php.lit(7) == "7"
-    assert php.lit("DF") == "'DF'"
+    assert _php_tables.lit(None) == "null"
+    assert _php_tables.lit(v=True) == "true"
+    assert _php_tables.lit(v=False) == "false"
+    assert _php_tables.lit(7) == "7"
+    assert _php_tables.lit("DF") == "'DF'"
 
 
 def test_lit_escapes_a_quote_and_a_backslash() -> None:
-    assert php.lit("it's") == "'it\\'s'"
-    assert php.lit("a\\b") == "'a\\\\b'"
+    assert _php_tables.lit("it's") == "'it\\'s'"
+    assert _php_tables.lit("a\\b") == "'a\\\\b'"
 
 
 def test_lit_writes_a_list_and_a_nested_list() -> None:
-    assert php.lit([]) == "[]"
-    assert php.lit(["DF", ["GO"]]) == "['DF', ['GO']]"
+    assert _php_tables.lit([]) == "[]"
+    assert _php_tables.lit(["DF", ["GO"]]) == "['DF', ['GO']]"
 
 
 def test_php_type_maps_scalars_lists_optionals_and_records_to_the_package_class() -> None:
@@ -278,7 +278,7 @@ def test_pins_index_joins_the_check_of_every_area() -> None:
 
 def test_table_lines_writes_a_key_table_as_a_map() -> None:
     table = model.KeyTable("the rule", {"DF": "x", "GO": ["a", "b"]})
-    assert php.table_lines("uf_names", table) == [
+    assert _php_tables.table_lines("uf_names", table) == [
         "    /** the rule */",
         "    public const UF_NAMES = [",
         "        'DF' => 'x',",
@@ -290,7 +290,7 @@ def test_table_lines_writes_a_key_table_as_a_map() -> None:
 
 def test_table_lines_writes_a_row_table_with_absent_cells_as_null() -> None:
     table = model.RowTable("the rule", ["code", "name"], [["DF", "Brasilia"], ["GO", None]], large=False)
-    assert php.table_lines("cities", table) == [
+    assert _php_tables.table_lines("cities", table) == [
         "    /** the rule: code, name. @var list<array{string, string|null}> */",
         "    public const CITIES = [",
         "        ['DF', 'Brasilia'],",
@@ -302,12 +302,12 @@ def test_table_lines_writes_a_row_table_with_absent_cells_as_null() -> None:
 
 def test_table_lines_types_a_row_cell_as_string_when_no_row_is_absent() -> None:
     table = model.RowTable("the rule", ["code"], [["DF"]], large=False)
-    assert php.table_lines("cities", table)[0] == "    /** the rule: code. @var list<array{string}> */"
+    assert _php_tables.table_lines("cities", table)[0] == "    /** the rule: code. @var list<array{string}> */"
 
 
 def test_table_lines_keys_a_row_table_by_each_key_column_and_skips_a_null_key() -> None:
     table = model.RowTable("the rule", ["ispb", "code"], [["1", "001"], ["2", None]], large=False)
-    assert php.table_lines("banks", table, ("ispb", "code")) == [
+    assert _php_tables.table_lines("banks", table, ("ispb", "code")) == [
         "    /** the rule: keyed by ispb. @var array<array-key, array{string, string|null}> */",
         "    public const BANKS = [",
         "        '1' => ['1', '001'],",
@@ -325,13 +325,13 @@ def test_table_lines_keys_a_row_table_by_each_key_column_and_skips_a_null_key() 
 def test_table_lines_refuses_a_repeated_key() -> None:
     table = model.RowTable("the rule", ["code"], [["DF"], ["DF"]], large=False)
     with pytest.raises(SystemExit, match="repeats"):
-        php.table_lines("cities", table, ("code",))
+        _php_tables.table_lines("cities", table, ("code",))
 
 
 def test_table_lines_refuses_a_key_that_is_not_text() -> None:
     table = model.RowTable("the rule", ["code"], [[["DF"]]], large=False)
     with pytest.raises(SystemExit, match="must be text"):
-        php.table_lines("cities", table, ("code",))
+        _php_tables.table_lines("cities", table, ("code",))
 
 
 def test_municipality_groups_refuses_an_area_code_with_no_municipality() -> None:
@@ -340,7 +340,7 @@ def test_municipality_groups_refuses_an_area_code_with_no_municipality() -> None
         "the rule", ["code", "ddd", "uf"], [["1100015", "69", "RO"], ["9999999", "69", "RO"]], large=False
     )
     with pytest.raises(SystemExit, match=r"9999999'.*does not have"):
-        php.municipality_groups(muni, areas)
+        _php_tables.municipality_groups(muni, areas)
 
 
 def test_municipality_groups_gives_the_codes_of_each_uf_and_ddd_in_table_order() -> None:
@@ -348,7 +348,7 @@ def test_municipality_groups_gives_the_codes_of_each_uf_and_ddd_in_table_order()
     muni = model.RowTable("the rule", ["code", "name", "uf"], muni_rows, large=False)
     codes = ("1100015", "1100023")
     areas = model.RowTable("the rule", ["code", "ddd", "uf"], [[c, "69", "RO"] for c in codes], large=False)
-    assert php.municipality_groups(muni, areas) == [
+    assert _php_tables.municipality_groups(muni, areas) == [
         ("CODES_BY_UF", {"RO": ["1100015", "1100023"]}),
         ("CODES_BY_DDD", {"69": ["1100015", "1100023"]}),
     ]
@@ -357,7 +357,7 @@ def test_municipality_groups_gives_the_codes_of_each_uf_and_ddd_in_table_order()
 def test_grouped_refuses_an_area_table_that_is_a_key_map() -> None:
     d = make_domain(domain_id="areaCode", data={"areaCodes": {"rule": "the rule", "values": {"DF": "x"}}})
     with pytest.raises(SystemExit, match=r"must have rows"):
-        php.grouped(d)
+        _php_tables.grouped(d)
 
 
 def test_data_file_holds_one_constant_per_table_in_its_own_class() -> None:

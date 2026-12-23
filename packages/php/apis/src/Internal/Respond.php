@@ -29,7 +29,7 @@ final class Respond
 
                 return ['refused' => "{$fn} takes {$counts}"];
             }
-            $args = \array_values(\array_map(self::whole(...), $args));
+            $args = \array_values(\array_map(static fn(mixed $arg): mixed => self::whole($arg), $args));
 
             return ['returns' => self::send($fn, $args, self::optionsOf($fn, $req), [])];
         } catch (NotText $e) {

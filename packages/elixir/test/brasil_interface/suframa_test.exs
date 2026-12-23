@@ -75,16 +75,16 @@ defmodule BrasilInterface.SuframaTest do
   end
 
   test "registry: the suframa ids call their domain, generate is random, unknown ids are not found" do
-    assert {:ok, {is_valid, []}} = Registry.fetch("suframa.isValid")
+    assert {:ok, {is_valid, _params, []}} = Registry.fetch("suframa.isValid")
     assert is_valid.(["200123459"], []) == true
 
-    assert {:ok, {format, []}} = Registry.fetch("suframa.format")
+    assert {:ok, {format, _params, []}} = Registry.fetch("suframa.format")
     assert format.(["12345678"], []) == {:ok, "012345678"}
 
-    assert {:ok, {parse, []}} = Registry.fetch("suframa.parse")
+    assert {:ok, {parse, _params, []}} = Registry.fetch("suframa.parse")
     assert parse.(["12345678"], []) == {:ok, "012345678"}
 
-    assert {:ok, {generate, []}} = Registry.fetch("suframa.generate")
+    assert {:ok, {generate, 0, []}} = Registry.fetch("suframa.generate")
     value = generate.([], [])
     assert Suframa.valid?(value)
 

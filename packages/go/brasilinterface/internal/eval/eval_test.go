@@ -32,6 +32,7 @@ const (
 	pixKeyField     = "pixKey"
 	isBusinessDay   = "date.isBusinessDay"
 	ruleUF          = "C-NORM-9"
+	notText         = "not representable: argument 0 is a string in Go"
 )
 
 // specCase is one case of spec/cases.
@@ -276,9 +277,9 @@ func TestARequestGoCannotSendIsRefused(t *testing.T) {
 		args []any
 		want string
 	}{
-		{"cpf.isValid", []any{52998224725}, "not representable: value is a string in Go"},
-		{"date.addBusinessDays", []any{nil, 1}, "not representable: date is a string in Go"},
-		{"date.differenceInBusinessDays", []any{1, 2}, "not representable: startDate is a string in Go"},
+		{"cpf.isValid", []any{52998224725}, notText},
+		{"date.addBusinessDays", []any{nil, 1}, notText},
+		{"date.differenceInBusinessDays", []any{1, 2}, notText},
 		{"cpf.isValid", []any{"52998224725", "x"}, "cpf.isValid takes 1 arguments, got 2"},
 	} {
 		got := serve(t, map[string]any{"fn": c.fn, argsKey: c.args})
@@ -299,6 +300,7 @@ func TestAnotherErrorComesBeforeARefusal(t *testing.T) {
 		{map[string]any{"fn": isBusinessDay, argsKey: []any{5}, optionsKey: map[string]any{"uf": "XX"}}, ruleUF},
 		{map[string]any{"fn": isBusinessDay, argsKey: []any{5}, optionsKey: map[string]any{"uf": 5}}, ruleUF},
 		{map[string]any{"fn": "date.addBusinessDays", argsKey: []any{5, 1.5}}, "date.R18"},
+		{map[string]any{"fn": "ie.isValid", argsKey: []any{5, 5}}, ruleUF},
 	} {
 		e, ok := serve(t, c.req)["error"].(map[string]any)
 		if !ok || e["rule"] != c.rule {

@@ -85,7 +85,7 @@ defmodule BrasilInterface.NbsTest do
     ]
 
     for {id, args, expected} <- checks do
-      assert {:ok, {call, []}} = Registry.fetch(id)
+      assert {:ok, {call, _params, []}} = Registry.fetch(id)
       assert call.(args, []) == expected, id
     end
 
