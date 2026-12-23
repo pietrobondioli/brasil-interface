@@ -216,3 +216,41 @@ fn a_float_inside_the_i64_range_is_refused_as_a_request() -> TestResult {
     )?;
     Ok(())
 }
+
+/// Every `generate` answers with a value, and the domain's `isValid` takes it.
+#[test]
+fn every_generate_answers_with_a_value_its_is_valid_takes() -> TestResult {
+    let options = Map::new();
+    for command in COMMANDS
+        .iter()
+        .copied()
+        .flatten()
+        .filter(|c| c.op == "generate")
+    {
+        let value = call::run(&Request {
+            id: command.id,
+            args: &[],
+            options: &options,
+        })
+        .map_err(|e| format!("{}: {e:?}", command.id))?;
+        assert!(!value.is_null(), "{}", command.id);
+        let is_valid = format!("{}.isValid", command.domain);
+        let one_arg = COMMANDS
+            .iter()
+            .copied()
+            .flatten()
+            .any(|c| c.id == is_valid && c.params.len() == 1);
+        if !one_arg {
+            continue;
+        }
+        let args = [value];
+        let verdict = call::run(&Request {
+            id: &is_valid,
+            args: &args,
+            options: &options,
+        })
+        .map_err(|e| format!("{is_valid}: {e:?}"))?;
+        assert_eq!(verdict, json!(true), "{}", command.id);
+    }
+    Ok(())
+}

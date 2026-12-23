@@ -192,6 +192,26 @@ fn generate_help_says_test_data_only() -> TestResult {
 }
 
 #[test]
+fn a_record_says_one_json_object_and_only_the_first_argument_reads_stdin() -> TestResult {
+    let text = String::from_utf8_lossy(&run(&["pix-code", "build", "--help"])?.stdout).into_owned();
+    assert!(
+        text.contains("One JSON object, or - to read one per line from stdin"),
+        "{text}"
+    );
+    let text = String::from_utf8_lossy(&run(&["bcb-ptax", "get-rate", "--help"])?.stdout)
+        .into_owned();
+    // clap puts each argument's help on the line under its name.
+    let help = |name: &str| {
+        let lines: Vec<&str> = text.lines().collect();
+        let at = lines.iter().position(|l| l.trim() == name).unwrap_or(0);
+        lines.get(at + 1).copied().unwrap_or("").trim().to_owned()
+    };
+    assert!(help("<currency>").contains("to read one per line"), "{text}");
+    assert!(!help("<date>").contains("to read one per line"), "{text}");
+    Ok(())
+}
+
+#[test]
 fn a_failed_call_prints_its_error_on_stderr() -> TestResult {
     let output = run(&["cpf", "parse", "12"])?;
     assert_eq!(output.status.code(), Some(1));
