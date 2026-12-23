@@ -679,6 +679,26 @@
    "tags": [
     "dynamic-only"
    ]
+  },
+  {
+   "id": "cns.parse.spaced-eight-digits",
+   "fn": "cns.parse",
+   "args": [
+    "1234 5678"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cns.R1"
+    }
+   },
+   "rules": [
+    "cns.R1"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cns.R1"
+   }
   }
  ]
 }

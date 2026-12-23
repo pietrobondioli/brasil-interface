@@ -2096,6 +2096,27 @@
         "kind": "convention",
         "rule": "licensePlate.R4"
       }
+    },
+    {
+      "id": "licensePlate.parse.lower-case-letters-in-the-wrong-shape",
+      "fn": "licensePlate.parse",
+      "args": [
+        "abcd123"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
+        }
+      },
+      "rules": [
+        "licensePlate.R3",
+        "licensePlate.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "licensePlate.R4"
+      }
     }
   ]
 }

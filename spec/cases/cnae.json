@@ -1797,6 +1797,46 @@
    "tags": [
     "whitespace"
    ]
+  },
+  {
+   "id": "cnae.parse.letter-in-the-digits",
+   "fn": "cnae.parse",
+   "args": [
+    "1234a-5"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cnae.R1"
+    }
+   },
+   "rules": [
+    "cnae.R1"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cnae.R6"
+   }
+  },
+  {
+   "id": "cnae.parse.space-outside-the-printed-form",
+   "fn": "cnae.parse",
+   "args": [
+    "1234-56 7"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cnae.R3"
+    }
+   },
+   "rules": [
+    "cnae.R3"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "cnae.R3"
+   }
   }
  ]
 }

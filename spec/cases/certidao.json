@@ -777,6 +777,26 @@
     "kind": "convention",
     "rule": "C-NORM-8"
    }
+  },
+  {
+   "id": "certidao.parse.accented-letter-in-the-mask",
+   "fn": "certidao.parse",
+   "args": [
+    "é23456.2.0000001-88"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "certidao.R1"
+    }
+   },
+   "rules": [
+    "certidao.R1"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "certidao.R1"
+   }
   }
  ]
 }

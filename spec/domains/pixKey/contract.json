@@ -1291,6 +1291,46 @@
         "kind": "derived",
         "rule": "pixKey.R5"
       }
+    },
+    {
+      "id": "pixKey.getInfo.ddd-36-is-not-a-ddd",
+      "fn": "pixKey.getInfo",
+      "args": [
+        "+5536987654321"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "pixKey.R2"
+        }
+      },
+      "rules": [
+        "pixKey.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R2"
+      }
+    },
+    {
+      "id": "pixKey.getInfo.lower-case-letters-in-the-shape",
+      "fn": "pixKey.getInfo",
+      "args": [
+        "a1222333000104"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "pixKey.R5"
+        }
+      },
+      "rules": [
+        "pixKey.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixKey.R5"
+      }
     }
   ]
 }
