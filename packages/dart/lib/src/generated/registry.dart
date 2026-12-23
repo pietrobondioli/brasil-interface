@@ -19,9 +19,11 @@ import 'package:brasil_interface/src/generated/registry/cst.dart';
 import 'package:brasil_interface/src/generated/registry/currency.dart';
 import 'package:brasil_interface/src/generated/registry/date.dart';
 import 'package:brasil_interface/src/generated/registry/email.dart';
+import 'package:brasil_interface/src/generated/registry/gtin.dart';
 import 'package:brasil_interface/src/generated/registry/iban.dart';
 import 'package:brasil_interface/src/generated/registry/ie.dart';
 import 'package:brasil_interface/src/generated/registry/legal_nature.dart';
+import 'package:brasil_interface/src/generated/registry/isbn.dart';
 import 'package:brasil_interface/src/generated/registry/legal_process.dart';
 import 'package:brasil_interface/src/generated/registry/license_plate.dart';
 import 'package:brasil_interface/src/generated/registry/municipality.dart';
@@ -82,9 +84,11 @@ const Map<String, List<String>> declared = {
   ...currencyDeclared,
   ...dateDeclared,
   ...emailDeclared,
+  ...gtinDeclared,
   ...ibanDeclared,
   ...ieDeclared,
   ...legalNatureDeclared,
+  ...isbnDeclared,
   ...legalProcessDeclared,
   ...licensePlateDeclared,
   ...municipalityDeclared,
@@ -122,9 +126,11 @@ final Map<String, Entry> registry = {
   ...currencyEntries,
   ...dateEntries,
   ...emailEntries,
+  ...gtinEntries,
   ...ibanEntries,
   ...ieEntries,
   ...legalNatureEntries,
+  ...isbnEntries,
   ...legalProcessEntries,
   ...licensePlateEntries,
   ...municipalityEntries,
