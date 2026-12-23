@@ -428,8 +428,12 @@ def generic(
     if fn["kind"] in ("predicate", "format", "parse") and "normalisation" in c and "length" in c["normalisation"]:
         if any(r.get("descriptor") and r["descriptor"]["type"] not in ("weighted-sum", "select") for r in c["rules"]):
             return None
-        if fn["kind"] == "predicate" and not any(r.get("descriptor") for r in c["rules"]):
-            return None  # prose-only rules: shape alone is not the answer
+        prose_only = not any(r.get("descriptor") for r in c["rules"])
+        # phone and licensePlate parse rules are prose only: shape alone is not the answer.
+        if prose_only and (
+            fn["kind"] == "predicate" or (fn["kind"] == "parse" and c["domain"] in ("phone", "licensePlate"))
+        ):
+            return None
         got = normalised(c, fn, op, opts, args)
         if got is not None:
             return got

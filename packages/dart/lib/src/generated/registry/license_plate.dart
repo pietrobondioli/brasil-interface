@@ -10,6 +10,7 @@ const Map<String, List<String>> licensePlateDeclared = {
   'licensePlate.generate': ['formatted', 'plateFormat'],
   'licensePlate.getFormat': [],
   'licensePlate.isValid': [],
+  'licensePlate.parse': [],
 };
 
 Map<String, Object?> _jsonLicensePlateFormat(
@@ -55,5 +56,9 @@ final Map<String, Entry> licensePlateEntries = {
   'licensePlate.convertToMercosul': (a, o) {
     final arg0 = readText(a, 0, 'licensePlate.convertToMercosul', 'value');
     return license_plate.convertToMercosul(arg0);
+  },
+  'licensePlate.parse': (a, o) {
+    final arg0 = readText(a, 0, 'licensePlate.parse', 'value');
+    return license_plate.parse(arg0);
   },
 };

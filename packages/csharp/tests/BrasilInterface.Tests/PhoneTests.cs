@@ -79,6 +79,57 @@ public class PhoneTests
         Assert.Equal(expected, Phone.RemoveInternationalDialingCode(value));
 
     [Fact]
+    public void LandlineAndMobileSplitByLength()
+    {
+        Assert.True(Phone.IsValidLandline("1133333333"));
+        Assert.True(Phone.IsValidLandline("(11) 3333-3333"));
+        Assert.False(Phone.IsValidLandline("11999999999"));
+        Assert.True(Phone.IsValidMobile("11999999999"));
+        Assert.True(Phone.IsValidMobile("(11) 99999-9999"));
+        Assert.False(Phone.IsValidMobile("1133333333"));
+        Assert.False(Phone.IsValidLandline(null));
+        Assert.False(Phone.IsValidMobile(null));
+    }
+
+    [Fact]
+    public void ServiceNumbersAreTenDigitsInTheCngSeries()
+    {
+        foreach (string v in new[] { "3001234567", "303 123-4567", "(500) 123-4567", "8001234567", "900 1234567", "\n3001234567\n" })
+        {
+            Assert.True(Phone.IsValidService(v), v);
+        }
+
+        foreach (string v in new[] { "", "300123456", "30012345678", "03001234567", "1001234567", "3011234567", "11 4444-4444", "+3001234567", "190" })
+        {
+            Assert.False(Phone.IsValidService(v), v);
+        }
+
+        Assert.False(Phone.IsValidService(null));
+    }
+
+    [Fact]
+    public void ParseReturnsDigitsWithoutTheDddCheck()
+    {
+        Assert.Equal("1144444444", Phone.Parse("11 4444-4444"));
+        Assert.Equal("11988888888", Phone.Parse("(11) 98888-8888"));
+        Assert.Equal("1033333333", Phone.Parse("10 3333-3333"));
+    }
+
+    [Theory]
+    [InlineData("+55 11 99999-9999", "phone.R2")]
+    [InlineData("11 9999999", "phone.R1")]
+    [InlineData("11 55555-5555", "phone.R4")]
+    [InlineData("1199999999", "phone.R5")]
+    [InlineData(null, "phone.R1")]
+    public void ParseNamesTheRuleThatFailed(string? value, string rule)
+    {
+        BrasilInterfaceException error = Thrown(() => Phone.Parse(value));
+        Assert.Equal(ErrorKind.InvalidInput, error.Kind);
+        Assert.Equal("phone.parse", error.Function);
+        Assert.Equal(rule, error.Rule);
+    }
+
+    [Fact]
     public void GenerateRejectsNullOptionsAsInvalidArgument()
     {
         BrasilInterfaceException error = Thrown(() => Phone.Generate(null));

@@ -26,5 +26,25 @@ defmodule BrasilInterface.Registry.Phone do
     {:ok, {call, []}}
   end
 
+  def fetch("phone.isValidLandline") do
+    call = fn [value], _o -> Phone.valid_landline?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("phone.isValidMobile") do
+    call = fn [value], _o -> Phone.valid_mobile?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("phone.isValidService") do
+    call = fn [value], _o -> Phone.valid_service?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("phone.parse") do
+    call = fn [value], _o -> Phone.parse(value) end
+    {:ok, {call, []}}
+  end
+
   def fetch(_id), do: :error
 end

@@ -6,6 +6,7 @@
 library;
 
 import 'package:brasil_interface/src/digits.dart';
+import 'package:brasil_interface/src/errors.dart';
 import 'package:brasil_interface/src/normalise.dart';
 
 export 'package:brasil_interface/src/errors.dart'
@@ -42,25 +43,39 @@ final Shape _shape = Shape(
   pattern: _plate,
 );
 
-/// Seven letters or digits in any layout. A value that passes it but not
-/// [_shape] breaks the layout (R4).
-final Shape _characters = Shape(
-  rule: 'licensePlate.R1',
-  separators: '- ',
-  upper: true,
-  pattern: RegExp(r'^[A-Z0-9]{7}$'),
-);
+final RegExp _letterOrDigit = RegExp(r'[\p{L}\p{N}]', unicode: true);
 
-/// The canonical form of [value], or `invalid_input` raised by [fn]. The rule
-/// is R2 or R3 for a bad character, R4 for seven good characters in the wrong
-/// layout, and R1 for any other length.
-String _plateOrThrow(String fn, String value) => canonicalOrRefuse(
-  fn,
-  value,
-  _shape,
-  alnumUpper,
-  canonical(value, _characters) != null ? 'licensePlate.R4' : 'licensePlate.R1',
-);
+/// The rule a plate breaks first, in the order of ts `brokenRule`: R2 when a
+/// character is neither a letter nor a digit, then R3 when a letter or digit is
+/// outside `A-Z` and `0-9` (after folding), then R1 for any other length, else
+/// R4 (seven good characters in the wrong layout).
+String _plateRule(String value) {
+  final trimmed = bounded(value);
+  if (trimmed == null) return 'licensePlate.R1';
+  final chars = <int>[];
+  for (final r in trimmed.runes) {
+    if (_shape.separators.runes.contains(r)) continue;
+    chars.add(r >= 0x61 && r <= 0x7A ? r - 0x20 : r);
+  }
+  if (chars.any((c) => !_letterOrDigit.hasMatch(String.fromCharCodes([c])))) {
+    return 'licensePlate.R2';
+  }
+  if (chars.any((c) => c >= 0x80)) return 'licensePlate.R3';
+  return chars.length == 7 ? 'licensePlate.R4' : 'licensePlate.R1';
+}
+
+/// The canonical form of [value], or `invalid_input` raised by [fn] with the
+/// rule [_plateRule] gives.
+String _plateOrThrow(String fn, String value) {
+  final s = canonical(value, _shape);
+  if (s != null) return s;
+  throw BrasilInterfaceException(
+    ErrorKind.invalidInput,
+    fn,
+    '$fn: value has the wrong shape',
+    rule: _plateRule(value),
+  );
+}
 
 /// Whether [value] is a plate in either format (R4, R5). Never throws for a
 /// bad value.
@@ -72,6 +87,11 @@ String format(String value) {
   final s = _plateOrThrow('licensePlate.format', value);
   return _mercosul.hasMatch(s) ? s : mask('ddd-dddd', s);
 }
+
+/// The canonical form of a plate valid under R6: 7 characters, uppercase, no
+/// separator. No mask is added (R14). Raises `invalid_input` for any other
+/// value.
+String parse(String value) => _plateOrThrow('licensePlate.parse', value);
 
 /// The format of a valid plate. Raises `invalid_input` for any other value.
 LicensePlateFormat getFormat(String value) {

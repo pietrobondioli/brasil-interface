@@ -13,6 +13,10 @@ internal delegate string PinPhoneFormat(string? value);
 internal delegate string PinPhoneGenerate();
 internal delegate string PinPhoneGenerateWithOptions(Phone.GenerateOptions? options);
 internal delegate string PinPhoneRemoveInternationalDialingCode(string? value);
+internal delegate bool PinPhoneIsValidLandline(string? value);
+internal delegate bool PinPhoneIsValidMobile(string? value);
+internal delegate bool PinPhoneIsValidService(string? value);
+internal delegate string PinPhoneParse(string? value);
 
 internal static partial class Pins
 {
@@ -21,4 +25,8 @@ internal static partial class Pins
     internal static readonly PinPhoneGenerate PhoneGenerate = Phone.Generate;
     internal static readonly PinPhoneGenerateWithOptions PhoneGenerateWithOptions = Phone.Generate;
     internal static readonly PinPhoneRemoveInternationalDialingCode PhoneRemoveInternationalDialingCode = Phone.RemoveInternationalDialingCode;
+    internal static readonly PinPhoneIsValidLandline PhoneIsValidLandline = Phone.IsValidLandline;
+    internal static readonly PinPhoneIsValidMobile PhoneIsValidMobile = Phone.IsValidMobile;
+    internal static readonly PinPhoneIsValidService PhoneIsValidService = Phone.IsValidService;
+    internal static readonly PinPhoneParse PhoneParse = Phone.Parse;
 }

@@ -18,6 +18,10 @@ final class PhoneRegistry
             'phone.format' => static fn(array $args, array $options): mixed => Phone::format(\BrasilInterface\Generated\Readers::argText('phone.format', 'value', $args[0])),
             'phone.generate' => static fn(array $args, array $options): mixed => Phone::generate(formatted: \BrasilInterface\Generated\Readers::flag('phone.generate', $options, 'formatted', false)),
             'phone.removeInternationalDialingCode' => static fn(array $args, array $options): mixed => Phone::removeInternationalDialingCode(\BrasilInterface\Generated\Readers::argText('phone.removeInternationalDialingCode', 'value', $args[0])),
+            'phone.isValidLandline' => static fn(array $args, array $options): mixed => Phone::isValidLandline(\BrasilInterface\Generated\Readers::argText('phone.isValidLandline', 'value', $args[0])),
+            'phone.isValidMobile' => static fn(array $args, array $options): mixed => Phone::isValidMobile(\BrasilInterface\Generated\Readers::argText('phone.isValidMobile', 'value', $args[0])),
+            'phone.isValidService' => static fn(array $args, array $options): mixed => Phone::isValidService(\BrasilInterface\Generated\Readers::argText('phone.isValidService', 'value', $args[0])),
+            'phone.parse' => static fn(array $args, array $options): mixed => Phone::parse(\BrasilInterface\Generated\Readers::argText('phone.parse', 'value', $args[0])),
         ];
     }
 
@@ -28,6 +32,10 @@ final class PhoneRegistry
             'phone.format' => [],
             'phone.generate' => ['formatted'],
             'phone.isValid' => [],
+            'phone.isValidLandline' => [],
+            'phone.isValidMobile' => [],
+            'phone.isValidService' => [],
+            'phone.parse' => [],
             'phone.removeInternationalDialingCode' => [],
         ];
     }

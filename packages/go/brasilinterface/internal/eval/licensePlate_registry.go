@@ -54,6 +54,13 @@ func init() {
 			}
 			return licenseplate.ConvertToMercosul(v0)
 		},
+		"licensePlate.parse": func(a []any, _ map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			return licenseplate.Parse(v0)
+		},
 	})
 	maps.Copy(optionKeys, map[string][]string{
 		"licensePlate.convertToMercosul": {},
@@ -61,5 +68,6 @@ func init() {
 		"licensePlate.generate":          {"formatted", "plateFormat"},
 		"licensePlate.getFormat":         {},
 		"licensePlate.isValid":           {},
+		"licensePlate.parse":             {},
 	})
 }

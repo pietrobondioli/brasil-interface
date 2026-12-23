@@ -105,4 +105,25 @@ defmodule BrasilInterface.LicensePlateTest do
     assert formatted_error.field == "formatted"
     assert formatted_error.rule == "C-OPT-2"
   end
+
+  test "parse returns the canonical plate with no mask, and names the failing rule" do
+    assert LicensePlate.parse("abc-1d23") == {:ok, "ABC1D23"}
+    assert LicensePlate.parse("ABC 1234") == {:ok, "ABC1234"}
+
+    assert {:error,
+            %Error{kind: :invalid_input, rule: "licensePlate.R2", function: "licensePlate.parse"}} =
+             LicensePlate.parse("ABÇ!D23")
+
+    assert {:error, %Error{kind: :invalid_input, rule: "licensePlate.R3"}} =
+             LicensePlate.parse("ABC1Ç23")
+
+    assert {:error, %Error{kind: :invalid_input, rule: "licensePlate.R1"}} =
+             LicensePlate.parse("ABC123")
+
+    assert {:error, %Error{kind: :invalid_input, rule: "licensePlate.R4"}} =
+             LicensePlate.parse("ABC1DE3")
+
+    assert {:error, %Error{kind: :invalid_input, rule: "licensePlate.R1"}} =
+             LicensePlate.parse(nil)
+  end
 end
