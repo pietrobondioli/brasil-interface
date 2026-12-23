@@ -47,6 +47,78 @@ pub const COMMANDS: &[CommandSpec] = &[
             default: "",
         }],
     },
+    CommandSpec {
+        id: "date.isBusinessDay",
+        domain: "date",
+        op: "isBusinessDay",
+        cli_domain: "date",
+        cli_op: "is-business-day",
+        params: &[("date", Kind::Text)],
+        summary: "Tells whether the date is a business day: Monday to Friday and not a holiday of the scope.",
+        help: "Tells whether the date is a business day: Monday to Friday and not a holiday of the scope.\n\nProvenance: consensus, sources: Lei 662/1949 as amended by Lei 10.607/2002; Lei 6.802/1980 (12 Oct); Lei 14.759/2023 (20 Nov); Lei 9.093/1995 (civil and religious holidays); Secondary research compilation (Dec 2026), Part C holidays.",
+        mcp_tool: "validate",
+        options: &[OptionSpec {
+            cli: "uf",
+            json: "uf",
+            kind: Kind::Text,
+            choices: &[],
+            default: "",
+        }],
+    },
+    CommandSpec {
+        id: "date.addBusinessDays",
+        domain: "date",
+        op: "addBusinessDays",
+        cli_domain: "date",
+        cli_op: "add-business-days",
+        params: &[("date", Kind::Text), ("n", Kind::Int)],
+        summary: "Returns the n-th business day after the date.",
+        help: "Returns the n-th business day after the date.\n\nProvenance: consensus, sources: Lei 662/1949 as amended by Lei 10.607/2002; Lei 6.802/1980 (12 Oct); Lei 14.759/2023 (20 Nov); Lei 9.093/1995 (civil and religious holidays); Secondary research compilation (Dec 2026), Part C holidays.",
+        mcp_tool: "lookup",
+        options: &[OptionSpec {
+            cli: "uf",
+            json: "uf",
+            kind: Kind::Text,
+            choices: &[],
+            default: "",
+        }],
+    },
+    CommandSpec {
+        id: "date.subBusinessDays",
+        domain: "date",
+        op: "subBusinessDays",
+        cli_domain: "date",
+        cli_op: "sub-business-days",
+        params: &[("date", Kind::Text), ("n", Kind::Int)],
+        summary: "Returns the n-th business day before the date.",
+        help: "Returns the n-th business day before the date.\n\nProvenance: consensus, sources: Lei 662/1949 as amended by Lei 10.607/2002; Lei 6.802/1980 (12 Oct); Lei 14.759/2023 (20 Nov); Lei 9.093/1995 (civil and religious holidays); Secondary research compilation (Dec 2026), Part C holidays.",
+        mcp_tool: "lookup",
+        options: &[OptionSpec {
+            cli: "uf",
+            json: "uf",
+            kind: Kind::Text,
+            choices: &[],
+            default: "",
+        }],
+    },
+    CommandSpec {
+        id: "date.differenceInBusinessDays",
+        domain: "date",
+        op: "differenceInBusinessDays",
+        cli_domain: "date",
+        cli_op: "difference-in-business-days",
+        params: &[("startDate", Kind::Text), ("endDate", Kind::Text)],
+        summary: "Counts the business days from one date to another: negative when the end comes first.",
+        help: "Counts the business days from one date to another: negative when the end comes first.\n\nProvenance: consensus, sources: Lei 662/1949 as amended by Lei 10.607/2002; Lei 6.802/1980 (12 Oct); Lei 14.759/2023 (20 Nov); Lei 9.093/1995 (civil and religious holidays); Secondary research compilation (Dec 2026), Part C holidays.",
+        mcp_tool: "lookup",
+        options: &[OptionSpec {
+            cli: "uf",
+            json: "uf",
+            kind: Kind::Text,
+            choices: &[],
+            default: "",
+        }],
+    },
 ];
 
 pub const MCP_MEMBERS: &[McpMember] = &[
@@ -62,6 +134,34 @@ pub const MCP_MEMBERS: &[McpMember] = &[
         line: "- date.getHolidays(year): Lists the holidays of a year: national ones and, with uf, the UF's. Provenance: consensus, sources: Lei 662/1949 as amended by Lei 10.607/2002; Lei 6.802/1980 (12 Oct); Lei 14.759/2023 (20 Nov); Lei 9.093/1995 (civil and religious holidays); Portaria MGI 11.460/2025 (federal calendar 2026); STF ADI 7898 (RJ, Corpus Christi); STF ADI 4820 (AP, 25/07); STF ADI 3940 (RO, 18/06); Secondary research compilation (Dec 2026), Part C holidays.",
         input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"date\"},\"op\":{\"type\":\"string\",\"const\":\"getHolidays\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"integer\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"uf\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
         output: "{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"date\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"scope\":{\"type\":\"string\"}},\"required\":[\"date\",\"name\",\"scope\"],\"additionalProperties\":false}}",
+        object: false,
+    },
+    McpMember {
+        tool: "validate",
+        line: "- date.isBusinessDay(date): Tells whether the date is a business day: Monday to Friday and not a holiday of the scope. Provenance: consensus, sources: Lei 662/1949 as amended by Lei 10.607/2002; Lei 6.802/1980 (12 Oct); Lei 14.759/2023 (20 Nov); Lei 9.093/1995 (civil and religious holidays); Secondary research compilation (Dec 2026), Part C holidays.",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"date\"},\"op\":{\"type\":\"string\",\"const\":\"isBusinessDay\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"uf\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"boolean\"}",
+        object: false,
+    },
+    McpMember {
+        tool: "lookup",
+        line: "- date.addBusinessDays(date, n): Returns the n-th business day after the date. Provenance: consensus, sources: Lei 662/1949 as amended by Lei 10.607/2002; Lei 6.802/1980 (12 Oct); Lei 14.759/2023 (20 Nov); Lei 9.093/1995 (civil and religious holidays); Secondary research compilation (Dec 2026), Part C holidays.",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"date\"},\"op\":{\"type\":\"string\",\"const\":\"addBusinessDays\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"},{\"type\":\"integer\"}],\"items\":false,\"minItems\":2,\"maxItems\":2},\"options\":{\"type\":\"object\",\"properties\":{\"uf\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"string\"}",
+        object: false,
+    },
+    McpMember {
+        tool: "lookup",
+        line: "- date.subBusinessDays(date, n): Returns the n-th business day before the date. Provenance: consensus, sources: Lei 662/1949 as amended by Lei 10.607/2002; Lei 6.802/1980 (12 Oct); Lei 14.759/2023 (20 Nov); Lei 9.093/1995 (civil and religious holidays); Secondary research compilation (Dec 2026), Part C holidays.",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"date\"},\"op\":{\"type\":\"string\",\"const\":\"subBusinessDays\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"},{\"type\":\"integer\"}],\"items\":false,\"minItems\":2,\"maxItems\":2},\"options\":{\"type\":\"object\",\"properties\":{\"uf\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"string\"}",
+        object: false,
+    },
+    McpMember {
+        tool: "lookup",
+        line: "- date.differenceInBusinessDays(startDate, endDate): Counts the business days from one date to another: negative when the end comes first. Provenance: consensus, sources: Lei 662/1949 as amended by Lei 10.607/2002; Lei 6.802/1980 (12 Oct); Lei 14.759/2023 (20 Nov); Lei 9.093/1995 (civil and religious holidays); Secondary research compilation (Dec 2026), Part C holidays.",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"date\"},\"op\":{\"type\":\"string\",\"const\":\"differenceInBusinessDays\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"},{\"type\":\"string\"}],\"items\":false,\"minItems\":2,\"maxItems\":2},\"options\":{\"type\":\"object\",\"properties\":{\"uf\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"integer\"}",
         object: false,
     },
 ];
@@ -81,6 +181,37 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
             let options = date::GetHolidaysOptions { uf };
             let result = date::get_holidays_with(year, options)?;
             Ok(result.iter().map(date_holiday).collect())
+        }
+        "isBusinessDay" => {
+            let date = request.text(0)?;
+            let uf = request.option_text("uf")?;
+            let options = date::IsBusinessDayOptions { uf };
+            let result = date::is_business_day_with(date, options)?;
+            Ok(Value::from(result))
+        }
+        "addBusinessDays" => {
+            let date = request.text(0)?;
+            let n = request.int(1)?;
+            let uf = request.option_text("uf")?;
+            let options = date::AddBusinessDaysOptions { uf };
+            let result = date::add_business_days_with(date, n, options)?;
+            Ok(Value::from(result))
+        }
+        "subBusinessDays" => {
+            let date = request.text(0)?;
+            let n = request.int(1)?;
+            let uf = request.option_text("uf")?;
+            let options = date::SubBusinessDaysOptions { uf };
+            let result = date::sub_business_days_with(date, n, options)?;
+            Ok(Value::from(result))
+        }
+        "differenceInBusinessDays" => {
+            let start_date = request.text(0)?;
+            let end_date = request.text(1)?;
+            let uf = request.option_text("uf")?;
+            let options = date::DifferenceInBusinessDaysOptions { uf };
+            let result = date::difference_in_business_days_with(start_date, end_date, options)?;
+            Ok(Value::from(result))
         }
         _ => Err(request.unknown()),
     }

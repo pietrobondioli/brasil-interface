@@ -5,6 +5,10 @@
 module BrasilInterface
   REGISTRY.merge!({
     "date.isHoliday" => [->(args, opts) { BrDate.public_send(:holiday?, *args, **opts) }, %w[uf]],
-    "date.getHolidays" => [->(args, opts) { BrDate.public_send(:get_holidays, *args, **opts) }, %w[uf]]
+    "date.getHolidays" => [->(args, opts) { BrDate.public_send(:get_holidays, *args, **opts) }, %w[uf]],
+    "date.isBusinessDay" => [->(args, opts) { BrDate.public_send(:business_day?, *args, **opts) }, %w[uf]],
+    "date.addBusinessDays" => [->(args, opts) { BrDate.public_send(:add_business_days, *args, **opts) }, %w[uf]],
+    "date.subBusinessDays" => [->(args, opts) { BrDate.public_send(:sub_business_days, *args, **opts) }, %w[uf]],
+    "date.differenceInBusinessDays" => [->(args, opts) { BrDate.public_send(:difference_in_business_days, *args, **opts) }, %w[uf]]
   })
 end

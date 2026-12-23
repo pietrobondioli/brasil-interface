@@ -17,4 +17,17 @@ final class PinsBrDate {
   static final Function<Long, List<BrDate.Holiday>> DATE_GET_HOLIDAYS = BrDate::getHolidays;
   static final BiFunction<Long, BrDate.GetHolidaysOptions, List<BrDate.Holiday>>
       DATE_GET_HOLIDAYS_WITH_OPTIONS = BrDate::getHolidays;
+  static final Function<String, Boolean> DATE_IS_BUSINESS_DAY = BrDate::isBusinessDay;
+  static final BiFunction<String, BrDate.IsBusinessDayOptions, Boolean>
+      DATE_IS_BUSINESS_DAY_WITH_OPTIONS = BrDate::isBusinessDay;
+  static final BiFunction<String, Long, String> DATE_ADD_BUSINESS_DAYS = BrDate::addBusinessDays;
+  static final Function3<String, Long, BrDate.AddBusinessDaysOptions, String>
+      DATE_ADD_BUSINESS_DAYS_WITH_OPTIONS = BrDate::addBusinessDays;
+  static final BiFunction<String, Long, String> DATE_SUB_BUSINESS_DAYS = BrDate::subBusinessDays;
+  static final Function3<String, Long, BrDate.SubBusinessDaysOptions, String>
+      DATE_SUB_BUSINESS_DAYS_WITH_OPTIONS = BrDate::subBusinessDays;
+  static final BiFunction<String, String, Long> DATE_DIFFERENCE_IN_BUSINESS_DAYS =
+      BrDate::differenceInBusinessDays;
+  static final Function3<String, String, BrDate.DifferenceInBusinessDaysOptions, Long>
+      DATE_DIFFERENCE_IN_BUSINESS_DAYS_WITH_OPTIONS = BrDate::differenceInBusinessDays;
 }

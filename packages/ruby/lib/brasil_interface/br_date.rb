@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module BrasilInterface
-  # Date: Brazilian holidays by day, national and by UF (date.R1 to R14).
+  # Date: Brazilian holidays by day, national and by UF (date.R1 to R14), and business days (R17 to R20).
   module BrDate
     # A holiday of a day: the ISO date, its name, and its scope (BR or a UF).
     Holiday = Data.define(:date, :name, :scope)
@@ -29,6 +29,38 @@ module BrasilInterface
         Holiday.new(date:, name: row[5].to_s, scope: row[0].to_s) if date
       end
       holidays.sort_by { |h| [h.date, h.scope, h.name] }
+    end
+
+    # Return whether `date` is a business day: Monday to Friday and not a holiday of the scope (R17).
+    # A value that is not a real date is false (DEC-260).
+    def business_day?(date, uf: nil)
+      business = business_days(rows_for("date.isBusinessDay", uf))
+      day = IsoDate.parse_day(date)
+      !day.nil? && business.call(day)
+    end
+
+    # The n-th business day after `date`. With n = 0 it returns `date` (R18).
+    def add_business_days(date, n, uf: nil)
+      walk("date.addBusinessDays", date, n, uf, 1)
+    end
+
+    # The n-th business day before `date`. With n = 0 it returns `date` (R19).
+    def sub_business_days(date, n, uf: nil)
+      walk("date.subBusinessDays", date, n, uf, -1)
+    end
+
+    # The business days d with start_date < d <= end_date. Negative when end_date is before start_date (R20).
+    def difference_in_business_days(start_date, end_date, uf: nil)
+      fn = "date.differenceInBusinessDays"
+      business = business_days(rows_for(fn, uf))
+      start = IsoDate.parse_day(start_date)
+      finish = IsoDate.parse_day(end_date)
+      raise Error.new(:invalid_input, fn, "date.R2", "#{fn}: a date is not a real day") if start.nil? || finish.nil?
+
+      forward = start <= finish
+      lo, hi = forward ? [start, finish] : [finish, start]
+      count = (lo + 1..hi).count { |day| business.call(day) }
+      forward ? count : -count
     end
 
     # The national rows and the UF's. A UF with a row on hold is unsupported for every day (R7).
@@ -80,6 +112,48 @@ module BrasilInterface
       Date.new(year, month, day, Date::GREGORIAN).jd
     end
 
-    private_class_method :rows_for, :date_of, :day_of_rule, :easter, :day_in
+    # The business-day test of one scope's rows (R17). A year's holidays are read once, when a walk first reaches
+    # that year (DEC-261).
+    def business_days(rows)
+      years = {} #: Hash[Integer, Array[String]]
+      lambda do |day|
+        next false if [0, 6].include?(IsoDate.weekday(day))
+
+        year = Date.jd(day, Date::GREGORIAN).year
+        years[year] ||= rows.filter_map { |row| date_of(row, year) }
+        !years[year].include?(IsoDate.iso_date(day))
+      end
+    end
+
+    # Walk n business days from `date`: forward for step 1, back for -1 (R18, R19). Options, then n, then the date
+    # (C-SIG-12).
+    def walk(fn, date, n, uf, step)
+      rule = step.positive? ? "date.R18" : "date.R19"
+      business = business_days(rows_for(fn, uf))
+      raise Error.bad_argument(fn, "n", rule, "n must be a whole number, 0 or more") unless n.is_a?(Integer) && n >= 0
+
+      day = IsoDate.parse_day(date)
+      raise Error.new(:invalid_input, fn, "date.R2", "#{fn}: the date is not a real day") if day.nil?
+
+      # Each business day is at least one day away, so more days than are left can never be reached (DEC-261).
+      room = step.positive? ? IsoDate::LAST - day : day - IsoDate::FIRST
+      raise out_of_range(fn, rule) if n > room
+
+      cur = day
+      found = 0
+      while found < n
+        cur += step
+        raise out_of_range(fn, rule) unless IsoDate.in_range?(cur)
+
+        found += 1 if business.call(cur)
+      end
+      IsoDate.iso_date(cur)
+    end
+
+    def out_of_range(fn, rule)
+      Error.new(:out_of_range, fn, rule, "#{fn}: the result is outside 0001-01-01 to 9999-12-31")
+    end
+
+    private_class_method :rows_for, :date_of, :day_of_rule, :easter, :day_in, :business_days, :walk, :out_of_range
   end
 end

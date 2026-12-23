@@ -10,3 +10,28 @@ type PinDateGetHolidays = (
 ) => readonly date.Holiday[];
 export const pinDateGetHolidays: PinDateGetHolidays = date.getHolidays;
 export const optsDateGetHolidays: date.GetHolidaysOptions = {};
+type PinDateIsBusinessDay = (date: string, options?: date.IsBusinessDayOptions) => boolean;
+export const pinDateIsBusinessDay: PinDateIsBusinessDay = date.isBusinessDay;
+export const optsDateIsBusinessDay: date.IsBusinessDayOptions = {};
+type PinDateAddBusinessDays = (
+  date: string,
+  n: number,
+  options?: date.AddBusinessDaysOptions,
+) => string;
+export const pinDateAddBusinessDays: PinDateAddBusinessDays = date.addBusinessDays;
+export const optsDateAddBusinessDays: date.AddBusinessDaysOptions = {};
+type PinDateSubBusinessDays = (
+  date: string,
+  n: number,
+  options?: date.SubBusinessDaysOptions,
+) => string;
+export const pinDateSubBusinessDays: PinDateSubBusinessDays = date.subBusinessDays;
+export const optsDateSubBusinessDays: date.SubBusinessDaysOptions = {};
+type PinDateDifferenceInBusinessDays = (
+  startDate: string,
+  endDate: string,
+  options?: date.DifferenceInBusinessDaysOptions,
+) => number;
+export const pinDateDifferenceInBusinessDays: PinDateDifferenceInBusinessDays =
+  date.differenceInBusinessDays;
+export const optsDateDifferenceInBusinessDays: date.DifferenceInBusinessDaysOptions = {};

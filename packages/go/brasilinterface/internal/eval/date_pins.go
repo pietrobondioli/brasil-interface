@@ -9,6 +9,10 @@ import (
 
 // Signature pins: each fails to build when a public function drifts from the spec.
 var (
-	_ func(string, ...date.IsHolidayOption) (bool, error)            = date.IsHoliday
-	_ func(int64, ...date.GetHolidaysOption) ([]date.Holiday, error) = date.GetHolidays
+	_ func(string, ...date.IsHolidayOption) (bool, error)                         = date.IsHoliday
+	_ func(int64, ...date.GetHolidaysOption) ([]date.Holiday, error)              = date.GetHolidays
+	_ func(string, ...date.IsBusinessDayOption) (bool, error)                     = date.IsBusinessDay
+	_ func(string, int64, ...date.AddBusinessDaysOption) (string, error)          = date.AddBusinessDays
+	_ func(string, int64, ...date.SubBusinessDaysOption) (string, error)          = date.SubBusinessDays
+	_ func(string, string, ...date.DifferenceInBusinessDaysOption) (int64, error) = date.DifferenceInBusinessDays
 )

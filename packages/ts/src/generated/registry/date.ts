@@ -11,4 +11,27 @@ export const entries: Readonly<Record<string, Entry>> = {
     options: ["uf"],
     call: (a, o) => date.getHolidays(a[0] as number, o as date.GetHolidaysOptions),
   },
+  "date.isBusinessDay": {
+    options: ["uf"],
+    call: (a, o) => date.isBusinessDay(a[0] as string, o as date.IsBusinessDayOptions),
+  },
+  "date.addBusinessDays": {
+    options: ["uf"],
+    call: (a, o) =>
+      date.addBusinessDays(a[0] as string, a[1] as number, o as date.AddBusinessDaysOptions),
+  },
+  "date.subBusinessDays": {
+    options: ["uf"],
+    call: (a, o) =>
+      date.subBusinessDays(a[0] as string, a[1] as number, o as date.SubBusinessDaysOptions),
+  },
+  "date.differenceInBusinessDays": {
+    options: ["uf"],
+    call: (a, o) =>
+      date.differenceInBusinessDays(
+        a[0] as string,
+        a[1] as string,
+        o as date.DifferenceInBusinessDaysOptions,
+      ),
+  },
 };

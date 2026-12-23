@@ -190,6 +190,8 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
       const parsedYear = Number.parseInt(i.year.trim(), 10);
       return date.getHolidays(parsedYear, i.uf.trim() ? { uf: i.uf.trim().toUpperCase() } : undefined);
     }
+    case 'date.isBusinessDay':
+      return date.isBusinessDay(i.value, i.uf.trim() ? { uf: i.uf.trim().toUpperCase() } : undefined);
     case 'pixCode.isValid':
       return pixCode.isValid(i.value);
     case 'pixCode.getInfo':

@@ -10,6 +10,7 @@ from norm import uf as norm_uf
 SATURDAY = 5  # weekday() of a Saturday; Monday is 0
 SUNDAY = 6
 MIN_YEAR, MAX_YEAR = 1, 9999
+MIN_DATE, MAX_DATE = dt.date(1, 1, 1), dt.date(9999, 12, 31)  # C-SIG-10
 GAUSS_MOON = 29  # Gauss: the day-of-month case of the Easter table
 GAUSS_WEEK = 6
 GAUSS_MARCH = 28
@@ -115,15 +116,83 @@ def get_holidays(contract: dict[str, Any], year: object, opts: dict[str, Any]) -
     return sorted(out, key=lambda h: (h["date"], h["scope"], h["name"]))
 
 
+class Calendar:
+    """Business days for one scope (date.R17). Holidays are worked out once per year."""
+
+    def __init__(self, rs: list[dict[str, Any]]) -> None:
+        self.rs = rs
+        self.years: dict[int, set[dt.date]] = {}
+
+    def business(self, d: dt.date) -> bool:
+        """Monday to Friday, and not a holiday of the scope."""
+        if d.weekday() >= SATURDAY:
+            return False
+        if d.year not in self.years:
+            found: set[dt.date] = set()
+            for r in self.rs:
+                x = rule_date(r["rule"], d.year)
+                if x is not None and in_force(r, x):
+                    found.add(x)
+            self.years[d.year] = found
+        return d not in self.years[d.year]
+
+
+def is_business_day(contract: dict[str, Any], value: object, opts: dict[str, Any]) -> bool:
+    """date.isBusinessDay: a bad date is false (C-SIG-1, DEC-260)."""
+    cal = Calendar(scope(contract, opts))
+    d = iso_date(value)
+    return d is not None and cal.business(d)
+
+
+def shift(contract: dict[str, Any], args: list[object], opts: dict[str, Any], step: int) -> dict[str, JSON]:
+    """date.addBusinessDays (step 1) and date.subBusinessDays (step -1): the n-th business day from the date (R18, R19)."""
+    cal = Calendar(scope(contract, opts))  # options first (C-SIG-12)
+    n = args[1]
+    if not isinstance(n, int) or isinstance(n, bool) or n < 0:
+        raise RefError(kind="invalid_argument")
+    d = iso_date(args[0])
+    if d is None:
+        raise RefError(kind="invalid_input")
+    # Each business day is at least one day away, so n past the calendar's end is out of range.
+    room = MAX_DATE.toordinal() - d.toordinal() if step > 0 else d.toordinal() - MIN_DATE.toordinal()
+    if n > room:
+        raise RefError(kind="out_of_range")
+    o, left = d.toordinal(), n
+    while left:
+        o += step
+        if not MIN_DATE.toordinal() <= o <= MAX_DATE.toordinal():
+            raise RefError(kind="out_of_range")
+        if cal.business(dt.date.fromordinal(o)):
+            left -= 1
+    return {"returns": dt.date.fromordinal(o).isoformat()}
+
+
+def difference(contract: dict[str, Any], args: list[object], opts: dict[str, Any]) -> int:
+    """date.differenceInBusinessDays: business days in (start, end], negated when end is before start (R20)."""
+    cal = Calendar(scope(contract, opts))
+    s, e = iso_date(args[0]), iso_date(args[1])
+    if s is None or e is None:
+        raise RefError(kind="invalid_input")
+    lo, hi, sign = (s, e, 1) if s <= e else (e, s, -1)
+    return sign * sum(cal.business(dt.date.fromordinal(o)) for o in range(lo.toordinal() + 1, hi.toordinal() + 1))
+
+
 def answer(contract: dict[str, Any], case: dict[str, Any]) -> dict[str, object] | None:
     """Answer one date case with `returns`, or with the error kind it raises."""
     op = case["fn"].split(".")[1]
     opts: dict[str, Any] = case.get("options") or {}
+    args: list[object] = case["args"]
     try:
         if op == "isHoliday":
-            return {"returns": is_holiday(contract, case["args"][0], opts)}
+            return {"returns": is_holiday(contract, args[0], opts)}
         if op == "getHolidays":
-            return {"returns": get_holidays(contract, case["args"][0], opts)}
+            return {"returns": get_holidays(contract, args[0], opts)}
+        if op == "isBusinessDay":
+            return {"returns": is_business_day(contract, args[0], opts)}
+        if op in ("addBusinessDays", "subBusinessDays"):
+            return shift(contract, args, opts, 1 if op == "addBusinessDays" else -1)
+        if op == "differenceInBusinessDays":
+            return {"returns": difference(contract, args, opts)}
     except RefError as e:
         return {"error": {"kind": e.kind}}
     return None

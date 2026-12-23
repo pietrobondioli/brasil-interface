@@ -107,6 +107,31 @@ final class DateTest extends TestCase
         $this->expectKind(ErrorKind::Unsupported, fn() => Date::isHoliday('2026-12-08', 'AM'));
     }
 
+    public function testBusinessDaysSkipWeekendsAndHolidays(): void
+    {
+        self::assertFalse(Date::isBusinessDay('2026-12-25'));
+        self::assertFalse(Date::isBusinessDay('2026-12-26'));
+        self::assertTrue(Date::isBusinessDay('2026-12-28'));
+        self::assertFalse(Date::isBusinessDay('2026-02-30'));
+        self::assertSame('2026-12-28', Date::addBusinessDays('2026-12-24', 1));
+        self::assertSame('2026-12-24', Date::subBusinessDays('2026-12-28', 1));
+        self::assertSame(1, Date::differenceInBusinessDays('2026-12-24', '2026-12-28'));
+        self::assertSame(-1, Date::differenceInBusinessDays('2026-12-28', '2026-12-24'));
+        self::assertSame('2102-06-30', Date::addBusinessDays('2000-01-03', 26000));
+    }
+
+    public function testBusinessDayErrors(): void
+    {
+        $this->expectKind(ErrorKind::InvalidArgument, fn() => Date::addBusinessDays('2026-12-24', -1));
+        $this->expectKind(ErrorKind::InvalidArgument, fn() => Date::subBusinessDays('2026-12-24', '1'));
+        $this->expectKind(ErrorKind::InvalidArgument, fn() => Date::addBusinessDays('2026-12-24', true));
+        $this->expectKind(ErrorKind::InvalidInput, fn() => Date::addBusinessDays('2026-02-30', 1));
+        $this->expectKind(ErrorKind::OutOfRange, fn() => Date::addBusinessDays('9999-12-31', 1));
+        $this->expectKind(ErrorKind::OutOfRange, fn() => Date::subBusinessDays('0001-01-01', 1));
+        $this->expectKind(ErrorKind::InvalidInput, fn() => Date::differenceInBusinessDays('2026-12-24', '2026-02-30'));
+        $this->expectKind(ErrorKind::Unsupported, fn() => Date::isBusinessDay('2026-12-24', 'AM'));
+    }
+
     private function expectKind(ErrorKind $kind, \Closure $call): void
     {
         try {

@@ -33,9 +33,69 @@ func init() {
 			}
 			return date.GetHolidays(v0, opts...)
 		},
+		"date.isBusinessDay": func(a []any, o map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			opts, err := stringOpts(o, "uf", date.IsBusinessDayWithUf)
+			if err != nil {
+				return nil, err
+			}
+			return date.IsBusinessDay(v0, opts...)
+		},
+		"date.addBusinessDays": func(a []any, o map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			v1, err := argInt(a, 1)
+			if err != nil {
+				return nil, err
+			}
+			opts, err := stringOpts(o, "uf", date.AddBusinessDaysWithUf)
+			if err != nil {
+				return nil, err
+			}
+			return date.AddBusinessDays(v0, v1, opts...)
+		},
+		"date.subBusinessDays": func(a []any, o map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			v1, err := argInt(a, 1)
+			if err != nil {
+				return nil, err
+			}
+			opts, err := stringOpts(o, "uf", date.SubBusinessDaysWithUf)
+			if err != nil {
+				return nil, err
+			}
+			return date.SubBusinessDays(v0, v1, opts...)
+		},
+		"date.differenceInBusinessDays": func(a []any, o map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			v1, err := argString(a, 1)
+			if err != nil {
+				return nil, err
+			}
+			opts, err := stringOpts(o, "uf", date.DifferenceInBusinessDaysWithUf)
+			if err != nil {
+				return nil, err
+			}
+			return date.DifferenceInBusinessDays(v0, v1, opts...)
+		},
 	})
 	maps.Copy(optionKeys, map[string][]string{
-		"date.getHolidays": {"uf"},
-		"date.isHoliday":   {"uf"},
+		"date.addBusinessDays":          {"uf"},
+		"date.differenceInBusinessDays": {"uf"},
+		"date.getHolidays":              {"uf"},
+		"date.isBusinessDay":            {"uf"},
+		"date.isHoliday":                {"uf"},
+		"date.subBusinessDays":          {"uf"},
 	})
 }

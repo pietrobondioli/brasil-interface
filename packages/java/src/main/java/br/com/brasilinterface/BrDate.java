@@ -1,12 +1,21 @@
 package br.com.brasilinterface;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalLong;
+import java.util.Set;
+import java.util.stream.Collectors;
 import org.jspecify.annotations.Nullable;
 
-/** Brazilian national and state holidays by ISO date (date.R1 to R14). */
+/**
+ * Brazilian national and state holidays by ISO date (date.R1 to R16), and business days (R17 to
+ * R20).
+ */
 public final class BrDate {
   private static final List<HolidayRow> ROWS =
       Rows.of(Data.DATE_HOLIDAYS).stream()
@@ -85,6 +94,146 @@ public final class BrDate {
     }
   }
 
+  /**
+   * Options for {@link #isBusinessDay(String, IsBusinessDayOptions)}. An absent UF means national
+   * holidays only.
+   */
+  public static final class IsBusinessDayOptions {
+    private final Optional<String> uf;
+
+    private IsBusinessDayOptions(Optional<String> uf) {
+      this.uf = uf;
+    }
+
+    /** A builder with every option at its default. */
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    /** Builds an {@link IsBusinessDayOptions}. */
+    public static final class Builder {
+      private Optional<String> uf = Optional.empty();
+
+      private Builder() {}
+
+      /** The UF whose holidays count too, for example {@code SP}. */
+      public Builder uf(@Nullable String value) {
+        this.uf = Optional.ofNullable(value);
+        return this;
+      }
+
+      /** Builds the options. */
+      public IsBusinessDayOptions build() {
+        return new IsBusinessDayOptions(uf);
+      }
+    }
+  }
+
+  /**
+   * Options for {@link #addBusinessDays(String, long, AddBusinessDaysOptions)}. An absent UF means
+   * national holidays only.
+   */
+  public static final class AddBusinessDaysOptions {
+    private final Optional<String> uf;
+
+    private AddBusinessDaysOptions(Optional<String> uf) {
+      this.uf = uf;
+    }
+
+    /** A builder with every option at its default. */
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    /** Builds an {@link AddBusinessDaysOptions}. */
+    public static final class Builder {
+      private Optional<String> uf = Optional.empty();
+
+      private Builder() {}
+
+      /** The UF whose holidays count too, for example {@code SP}. */
+      public Builder uf(@Nullable String value) {
+        this.uf = Optional.ofNullable(value);
+        return this;
+      }
+
+      /** Builds the options. */
+      public AddBusinessDaysOptions build() {
+        return new AddBusinessDaysOptions(uf);
+      }
+    }
+  }
+
+  /**
+   * Options for {@link #subBusinessDays(String, long, SubBusinessDaysOptions)}. An absent UF means
+   * national holidays only.
+   */
+  public static final class SubBusinessDaysOptions {
+    private final Optional<String> uf;
+
+    private SubBusinessDaysOptions(Optional<String> uf) {
+      this.uf = uf;
+    }
+
+    /** A builder with every option at its default. */
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    /** Builds a {@link SubBusinessDaysOptions}. */
+    public static final class Builder {
+      private Optional<String> uf = Optional.empty();
+
+      private Builder() {}
+
+      /** The UF whose holidays count too, for example {@code SP}. */
+      public Builder uf(@Nullable String value) {
+        this.uf = Optional.ofNullable(value);
+        return this;
+      }
+
+      /** Builds the options. */
+      public SubBusinessDaysOptions build() {
+        return new SubBusinessDaysOptions(uf);
+      }
+    }
+  }
+
+  /**
+   * Options for {@link #differenceInBusinessDays(String, String, DifferenceInBusinessDaysOptions)}.
+   * An absent UF means national holidays only.
+   */
+  public static final class DifferenceInBusinessDaysOptions {
+    private final Optional<String> uf;
+
+    private DifferenceInBusinessDaysOptions(Optional<String> uf) {
+      this.uf = uf;
+    }
+
+    /** A builder with every option at its default. */
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    /** Builds a {@link DifferenceInBusinessDaysOptions}. */
+    public static final class Builder {
+      private Optional<String> uf = Optional.empty();
+
+      private Builder() {}
+
+      /** The UF whose holidays count too, for example {@code SP}. */
+      public Builder uf(@Nullable String value) {
+        this.uf = Optional.ofNullable(value);
+        return this;
+      }
+
+      /** Builds the options. */
+      public DifferenceInBusinessDaysOptions build() {
+        return new DifferenceInBusinessDaysOptions(uf);
+      }
+    }
+  }
+
   /** A holiday: its ISO date, its name, and its scope, {@code BR} or a UF. */
   public record Holiday(String date, String name, String scope) {}
 
@@ -152,11 +301,17 @@ public final class BrDate {
    * (date.R5).
    */
   static Optional<String> dateOf(HolidayRow row, int year) {
-    String date = IsoDate.isoDate(dayOfRule(row.rule(), year));
+    return dayOf(row, year).stream().mapToObj(IsoDate::isoDate).findFirst();
+  }
+
+  /** The day a row gives in a year, or empty when its law is not in force on that day (date.R5). */
+  private static OptionalLong dayOf(HolidayRow row, int year) {
+    long day = dayOfRule(row.rule(), year);
+    String date = IsoDate.isoDate(day);
     String from = row.validFrom().isEmpty() ? date : row.validFrom();
     String until = row.validUntil().isEmpty() ? date : row.validUntil();
     boolean inForce = from.compareTo(date) <= 0 && date.compareTo(until) <= 0;
-    return inForce ? Optional.of(date) : Optional.empty();
+    return inForce ? OptionalLong.of(day) : OptionalLong.empty();
   }
 
   /**
@@ -191,5 +346,152 @@ public final class BrDate {
 
   private static long dayIn(int year, int month, int day) {
     return LocalDate.of(year, month, day).toEpochDay();
+  }
+
+  /**
+   * Whether the date is a business day: Monday to Friday and not a holiday of the scope (date.R17).
+   */
+  public static boolean isBusinessDay(@Nullable String date) {
+    return isBusinessDay(date, IsBusinessDayOptions.builder().build());
+  }
+
+  /**
+   * As {@link #isBusinessDay(String)}, counting the holidays of the UF given too. A date that is
+   * not real is false (DEC-260).
+   */
+  public static boolean isBusinessDay(@Nullable String date, IsBusinessDayOptions options) {
+    BusinessDays days =
+        new BusinessDays(
+            rowsFor("date.isBusinessDay", options == null ? Optional.empty() : options.uf));
+    OptionalLong day = IsoDate.parseDay(date);
+    return day.isPresent() && days.isBusiness(day.getAsLong());
+  }
+
+  /** The n-th business day after a date. Zero gives the date unchanged (date.R18). */
+  public static String addBusinessDays(@Nullable String date, long n) {
+    return addBusinessDays(date, n, AddBusinessDaysOptions.builder().build());
+  }
+
+  /** As {@link #addBusinessDays(String, long)}, counting the holidays of the UF given too. */
+  public static String addBusinessDays(
+      @Nullable String date, long n, AddBusinessDaysOptions options) {
+    return walk(
+        "date.addBusinessDays",
+        "date.R18",
+        date,
+        n,
+        options == null ? Optional.empty() : options.uf,
+        1);
+  }
+
+  /** The n-th business day before a date. Zero gives the date unchanged (date.R19). */
+  public static String subBusinessDays(@Nullable String date, long n) {
+    return subBusinessDays(date, n, SubBusinessDaysOptions.builder().build());
+  }
+
+  /** As {@link #subBusinessDays(String, long)}, counting the holidays of the UF given too. */
+  public static String subBusinessDays(
+      @Nullable String date, long n, SubBusinessDaysOptions options) {
+    return walk(
+        "date.subBusinessDays",
+        "date.R19",
+        date,
+        n,
+        options == null ? Optional.empty() : options.uf,
+        -1);
+  }
+
+  /**
+   * The business days after the start date up to and including the end date (date.R20). The count
+   * is negative when the end date comes first.
+   */
+  public static long differenceInBusinessDays(
+      @Nullable String startDate, @Nullable String endDate) {
+    return differenceInBusinessDays(
+        startDate, endDate, DifferenceInBusinessDaysOptions.builder().build());
+  }
+
+  /** As {@link #differenceInBusinessDays(String, String)}, counting the holidays of the UF too. */
+  public static long differenceInBusinessDays(
+      @Nullable String startDate,
+      @Nullable String endDate,
+      DifferenceInBusinessDaysOptions options) {
+    String fn = "date.differenceInBusinessDays";
+    BusinessDays days =
+        new BusinessDays(rowsFor(fn, options == null ? Optional.empty() : options.uf));
+    long start = IsoDate.parseDay(startDate).orElseThrow(() -> invalidDate(fn));
+    long end = IsoDate.parseDay(endDate).orElseThrow(() -> invalidDate(fn));
+    long count = 0;
+    for (long day = Math.min(start, end) + 1; day <= Math.max(start, end); day++) {
+      if (days.isBusiness(day)) {
+        count++;
+      }
+    }
+    return start <= end ? count : -count;
+  }
+
+  /**
+   * Steps n business days from a date: forward for step 1, back for step -1. The UF, then n, then
+   * the date are checked (C-SIG-12). The walk stops at the first day outside the calendar, which is
+   * out of range.
+   */
+  private static String walk(
+      String fn, String rule, @Nullable String date, long n, Optional<String> uf, int step) {
+    BusinessDays days = new BusinessDays(rowsFor(fn, uf));
+    if (n < 0) {
+      throw BrasilInterfaceException.badArgument(
+          fn, "n", rule, fn + ": n must be a whole number, 0 or more");
+    }
+    long cur = IsoDate.parseDay(date).orElseThrow(() -> invalidDate(fn));
+    long left = n;
+    while (left > 0) {
+      cur += step;
+      if (!IsoDate.inRange(cur)) {
+        throw new BrasilInterfaceException(
+            ErrorKind.OUT_OF_RANGE,
+            fn,
+            rule,
+            fn + ": the result is outside 0001-01-01 to 9999-12-31");
+      }
+      if (days.isBusiness(cur)) {
+        left--;
+      }
+    }
+    return IsoDate.isoDate(cur);
+  }
+
+  private static BrasilInterfaceException invalidDate(String fn) {
+    return new BrasilInterfaceException(
+        ErrorKind.INVALID_INPUT, fn, "date.R2", fn + ": the date is not a real day");
+  }
+
+  /**
+   * The business days of one scope (date.R17). Each year's holidays are read once per call, when
+   * the walk first reaches that year (DEC-261).
+   */
+  private static final class BusinessDays {
+    private final List<HolidayRow> rows;
+    private final Map<Integer, Set<Long>> holidays = new HashMap<>();
+
+    BusinessDays(List<HolidayRow> rows) {
+      this.rows = rows;
+    }
+
+    /** Monday to Friday, and not a holiday of the scope. */
+    boolean isBusiness(long day) {
+      LocalDate date = LocalDate.ofEpochDay(day);
+      DayOfWeek weekday = date.getDayOfWeek();
+      if (weekday == DayOfWeek.SATURDAY || weekday == DayOfWeek.SUNDAY) {
+        return false;
+      }
+      return !holidays.computeIfAbsent(date.getYear(), this::holidaysOf).contains(day);
+    }
+
+    private Set<Long> holidaysOf(int year) {
+      return rows.stream()
+          .flatMapToLong(row -> dayOf(row, year).stream())
+          .boxed()
+          .collect(Collectors.toSet());
+    }
   }
 }

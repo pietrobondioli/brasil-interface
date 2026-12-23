@@ -1,19 +1,23 @@
 # Copyright 2023-2026 Pietro Bondioli
-"""Holidays of Brazil and of its UFs, by date (date.R1 to R14). Days are ISO dates (C-SIG-10)."""
+"""Holidays of Brazil and its UFs (date.R1 to R14) and business days (R17 to R20). Dates are ISO."""
 
 import datetime as dt
 from dataclasses import dataclass
 from typing import Final
 
 from brasil_interface._data import DATE_HOLIDAYS, DateHolidaysRow
-from brasil_interface._isodate import iso_date, parse_day, weekday
+from brasil_interface._isodate import FIRST, LAST, day_of, iso_date, parse_day, weekday
 from brasil_interface._uf import uf_of
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind, bad_argument
 
 __all__ = [
     "Holiday",
+    "add_business_days",
+    "difference_in_business_days",
     "get_holidays",
+    "is_business_day",
     "is_holiday",
+    "sub_business_days",
 ]
 
 _LAST_YEAR: Final = 9999
@@ -102,3 +106,88 @@ def get_holidays(year: int, *, uf: str | None = None) -> list[Holiday]:
         (h for h in found if h is not None),
         key=lambda h: (h.date, h.scope, h.name),
     )
+
+
+class _Calendar:
+    """The business days of one scope (date.R17). Holidays are read once per year (DEC-261)."""
+
+    def __init__(self, rows: list[DateHolidaysRow]) -> None:
+        self._rows = rows
+        self._years: dict[int, set[int]] = {}
+
+    def business(self, day: int) -> bool:
+        """Monday to Friday, and not a holiday of the scope."""
+        if weekday(day) in (0, 6):
+            return False
+        year = dt.date.fromordinal(day).year
+        if year not in self._years:
+            dates = (_date_of(row, year) for row in self._rows)
+            self._years[year] = {day_of(d) for d in dates if d is not None}
+        return day not in self._years[year]
+
+
+def _out_of_range(fn: str, rule: str) -> BrasilInterfaceError:
+    msg = f"{fn}: the result is outside 0001-01-01 to 9999-12-31"
+    return BrasilInterfaceError(ErrorKind.OUT_OF_RANGE, fn, msg, rule=rule)
+
+
+def is_business_day(date: str, *, uf: str | None = None) -> bool:
+    """Return whether an ISO date is a business day: Monday to Friday, not a holiday (date.R17).
+
+    A value that is not a date gives False (C-SIG-1, DEC-260). A bad UF raises, as is_holiday does.
+    """
+    calendar = _Calendar(_rows_for("date.isBusinessDay", uf))
+    day = parse_day(date)
+    return day is not None and calendar.business(day)
+
+
+def _walk(date: str, n: int, uf: str | None, step: int) -> str:
+    """Walk n business days, forward for step 1 and back for -1. n is checked first (C-SIG-12)."""
+    fn, rule = (
+        ("date.addBusinessDays", "date.R18") if step > 0 else ("date.subBusinessDays", "date.R19")
+    )
+    calendar = _Calendar(_rows_for(fn, uf))
+    if type(n) is not int or n < 0:
+        raise bad_argument(fn, "n", rule, "n must be a whole number, 0 or more")
+    day = parse_day(date)
+    if day is None:
+        msg = f"{fn}: the date is not a real day"
+        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg, rule="date.R2")
+    # Each business day is at least one day away: more days than are left is out of range (DEC-261).
+    room = LAST - day if step > 0 else day - FIRST
+    if n > room:
+        raise _out_of_range(fn, rule)
+    cur, left = day, n
+    while left:
+        cur += step
+        if not FIRST <= cur <= LAST:
+            raise _out_of_range(fn, rule)
+        if calendar.business(cur):
+            left -= 1
+    return iso_date(cur)
+
+
+def add_business_days(date: str, n: int, *, uf: str | None = None) -> str:
+    """Return the n-th business day after the date; n = 0 returns the date (date.R18)."""
+    return _walk(date, n, uf, 1)
+
+
+def sub_business_days(date: str, n: int, *, uf: str | None = None) -> str:
+    """Return the n-th business day before the date; n = 0 returns the date (date.R19)."""
+    return _walk(date, n, uf, -1)
+
+
+def difference_in_business_days(start_date: str, end_date: str, *, uf: str | None = None) -> int:
+    """Count the business days after start_date up to and including end_date (date.R20).
+
+    When end_date is before start_date, the count is negative.
+    """
+    fn = "date.differenceInBusinessDays"
+    calendar = _Calendar(_rows_for(fn, uf))
+    start, end = parse_day(start_date), parse_day(end_date)
+    if start is None or end is None:
+        msg = f"{fn}: a date is not a real day"
+        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg, rule="date.R2")
+    lo, hi = (start, end) if start <= end else (end, start)
+    count = sum(1 for day in range(lo + 1, hi + 1) if calendar.business(day))
+    return count if start <= end else -count
