@@ -232,10 +232,10 @@ def evaluate(d: dict[str, Any], s: str, mode: str, chosen: dict[str, str], *, di
 
 
 def strip_separators(norm: dict[str, Any], s: str) -> str:
-    """Remove the separators anywhere (C-NORM-3), or with separatorsAt "mask" only when s is the mask (DEC-292, DEC-297)."""
+    """Remove the separators anywhere (C-NORM-3), or only where the mask prints them (DEC-292, DEC-297)."""
     if norm.get("separatorsAt") == "mask":
         mask = norm["mask"]
-        if len(s) != len(mask) or any(m != "d" and c != m for c, m in zip(s, mask, strict=True)):
+        if len(s) != len(mask) or any(m not in ("d", c) for c, m in zip(s, mask, strict=True)):
             return s
         return "".join(c for c, m in zip(s, mask, strict=True) if m == "d")
     for sep in norm["separators"]:

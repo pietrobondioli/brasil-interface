@@ -82,10 +82,10 @@ def trim(s: str) -> str:
 
 
 def strip_separators(n: Obj, s: str) -> str:
-    """Remove the separators anywhere (C-NORM-3), or with `separatorsAt: "mask"` only when `s` is the mask (DEC-292)."""
+    """Remove the separators anywhere (C-NORM-3), or only where the mask prints them (DEC-292, DEC-297)."""
     if n.get("separatorsAt") == "mask":
         mask = n["mask"]
-        if len(s) != len(mask) or any(m != "d" and c != m for c, m in zip(s, mask, strict=True)):
+        if len(s) != len(mask) or any(m not in ("d", c) for c, m in zip(s, mask, strict=True)):
             return s
         return "".join(c for c, m in zip(s, mask, strict=True) if m == "d")
     return "".join(c for c in s if c not in n["separators"])
