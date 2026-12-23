@@ -77,4 +77,11 @@ class SuframaTest < Minitest::Test
       assert SUFRAMA.valid?(value)
     end
   end
+
+  # The generate case is a property case, which the in-process conformance test skips, so the eval entry runs here.
+  def test_the_eval_program_generates_a_valid_number
+    value = BrasilInterface::Eval.respond('{"fn":"suframa.generate","args":[]}').fetch(:returns)
+
+    assert SUFRAMA.valid?(value)
+  end
 end
