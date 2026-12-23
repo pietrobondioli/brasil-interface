@@ -6,12 +6,12 @@ module BrasilInterface
     private def expectation_of: (String fn, untyped raw) -> Expectation
     private def self.optional_decimal: (Apis::Item row, untyped raw, String name) -> String?
     private def optional_decimal: (Apis::Item row, untyped raw, String name) -> String?
-    private def self.integer_of: (String fn, Apis::Item row, untyped raw, String name) -> Integer?
-    private def integer_of: (String fn, Apis::Item row, untyped raw, String name) -> Integer?
+    private def self.count_of: (String fn, Apis::Item row, untyped raw, String name) -> Integer?
+    private def count_of: (String fn, Apis::Item row, untyped raw, String name) -> Integer?
     BASE_URL: String
     PATH: String
     ORDER: String
     FIELDS: Array[String]
-    INTEGER: Regexp
+    COUNT_MAX: Integer
   end
 end

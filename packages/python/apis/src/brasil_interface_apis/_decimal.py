@@ -1,3 +1,4 @@
+# Copyright 2023-2026 Pietro Bondioli
 """Short decimals and counts of JSON numbers, for the bcb packages (bcbPtax.R4, bcbFocus.R3)."""
 
 import re

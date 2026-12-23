@@ -12,7 +12,7 @@ module BrasilInterface
     ORDER = "$orderby=Data%20desc,DataReferencia%20desc&$format=json"
     # Every field a row sends, null or not. An absent field is upstream, a null one is none (bcbFocus.R3).
     FIELDS = %w[Indicador IndicadorDetalhe Data DataReferencia Media Mediana DesvioPadrao Minimo Maximo numeroRespondentes baseCalculo].freeze
-    COUNT_MAX = 2**53 - 1
+    COUNT_MAX = 9_007_199_254_740_991 # 2^53 - 1 (bcbFocus.R3)
 
     module_function
 

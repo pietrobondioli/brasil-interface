@@ -24,6 +24,7 @@ export interface Expectation {
 const BASE_URL = "https://olinda.bcb.gov.br";
 const PATH = "/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais";
 const ORDER = "$orderby=Data%20desc,DataReferencia%20desc&$format=json";
+const WHOLE = /^[0-9]+$/u;
 
 /** A query value: every byte outside ASCII letters, digits and `-._~` as `%XX` (bcbFocus.R2). */
 function encodeValue(text: string): string {
@@ -53,7 +54,7 @@ function indicatorOf(fn: string, value: unknown): string {
 /** A count (bcbFocus.R3): a whole number from 0 to 2^53 - 1, from its decimal text (118.0 is 118), else `upstream`. */
 function wholeOf(fn: string, item: Item, name: string): number {
   const text = item.decimal(name);
-  if (!/^[0-9]+$/.test(text) || Number(text) > Number.MAX_SAFE_INTEGER) {
+  if (!WHOLE.test(text) || Number(text) > Number.MAX_SAFE_INTEGER) {
     throw mismatch(fn);
   }
   return Number(text);
