@@ -257,40 +257,21 @@ fn root_values_rule(root: &[(&str, &str)], sub: &[(&str, &str)]) -> Result<(), &
     if let Some(rule) = value_of(root, "54").and_then(amount_rule) {
         return Err(rule);
     }
-    let ok = [
+    let wrong = |id: &str, ok: fn(&str) -> bool| value_of(root, id).is_some_and(|v| !ok(v));
+    let broken = [
         (
-            value_of(root, "52").is_none_or(|v| v.len() == 4 && all_digits(v)),
+            wrong("52", |v| v.len() == 4 && all_digits(v)),
             "pixCode.R23",
         ),
-        (
-            value_of(root, "53").is_none_or(|v| v == "986"),
-            "pixCode.R23",
-        ),
-        (
-            value_of(root, "58").is_none_or(|v| v == "BR"),
-            "pixCode.R23",
-        ),
-        (
-            value_of(root, "59").is_none_or(|v| text(v, 25)),
-            "pixCode.R24",
-        ),
-        (
-            value_of(root, "60").is_none_or(|v| text(v, 15)),
-            "pixCode.R25",
-        ),
-        (
-            value_of(root, "61").is_none_or(|v| !v.is_empty()),
-            "pixCode.R26",
-        ),
-        (
-            value_of(root, "01").is_none_or(|v| v.len() == 2),
-            "pixCode.R27",
-        ),
+        (wrong("53", |v| v == "986"), "pixCode.R23"),
+        (wrong("58", |v| v == "BR"), "pixCode.R23"),
+        (wrong("59", |v| text(v, 25)), "pixCode.R24"),
+        (wrong("60", |v| text(v, 15)), "pixCode.R25"),
+        (wrong("61", |v| !v.is_empty()), "pixCode.R26"),
+        (wrong("01", |v| v.len() == 2), "pixCode.R27"),
     ];
-    match ok.into_iter().find(|(ok, _)| !ok) {
-        Some((_, rule)) => Err(rule),
-        None => Ok(()),
-    }
+    let first = broken.into_iter().find(|(is_wrong, _)| *is_wrong);
+    first.map_or(Ok(()), |(_, rule)| Err(rule))
 }
 
 /// What a payload says, or the first rule of its shape that it breaks (`pixCode.R1` to `R35`).
