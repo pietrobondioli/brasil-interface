@@ -62,4 +62,13 @@ class TextTest {
     assertThrows(BrasilInterfaceException.class, () -> Text.removeAccents("a" + low));
     assertEquals(ASTRAL, Text.capitalize(ASTRAL));
   }
+
+  @Test
+  void theLastLoneLowSurrogateIsNotTextEither() {
+    String low = String.valueOf((char) 0xDFFF);
+    BrasilInterfaceException error =
+        assertThrows(BrasilInterfaceException.class, () -> Text.capitalize("a" + low));
+    assertEquals(ErrorKind.INVALID_INPUT, error.getKind());
+    assertEquals("text.R5", error.getRule());
+  }
 }
