@@ -25,6 +25,7 @@ defmodule BrasilInterface.MixProject do
       dialyzer: [
         flags: [:unmatched_returns, :error_handling, :extra_return, :missing_return, :underspecs],
         plt_core_path: "_build/plts",
+        plt_local_path: "_build/plts",
         plt_add_apps: [:mix]
       ]
     ]

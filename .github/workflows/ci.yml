@@ -87,6 +87,22 @@ jobs:
       - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
         with:
           primary-key: nix-${{ matrix.unit }}-${{ hashFiles('flake.lock') }}
+      - name: Elixir versions for the Dialyzer cache key
+        id: elixir-versions
+        if: matrix.unit == 'elixir'
+        env:
+          UNIT: ${{ matrix.unit }}
+        run: |
+          echo "versions=$(nix develop ".#$UNIT" -c elixir -e 'IO.write("#{System.version()}-otp#{:erlang.system_info(:otp_release)}")')" >> "$GITHUB_OUTPUT"
+      - name: Dialyzer PLTs
+        if: matrix.unit == 'elixir'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          # One core base for both Mix projects (apis reads it from core's _build/plts), then each project's own PLT.
+          path: |
+            packages/elixir/_build/plts
+            packages/elixir/apis/_build/plts
+          key: dialyzer-${{ runner.os }}-${{ steps.elixir-versions.outputs.versions }}-${{ hashFiles('packages/elixir/mix.lock', 'packages/elixir/apis/mix.lock') }}
       - name: make ci
         env:
           UNIT: ${{ matrix.unit }}
