@@ -10,20 +10,6 @@ const Map<String, List<String>> pixCodeDeclared = {
   'pixCode.isValid': [],
 };
 
-/// Argument [i] of [fn] as text. A missing argument, or one that is not a
-/// string, is `invalid_input` before the call (C-NORM-1).
-String _text(List<Object?> a, int i, String fn, String field) {
-  final value = i < a.length ? a[i] : null;
-  if (value is String) return value;
-  throw BrasilInterfaceException(
-    ErrorKind.invalidInput,
-    fn,
-    '$fn: $field is not text',
-    rule: 'C-NORM-1',
-    field: field,
-  );
-}
-
 Map<String, Object?> _jsonPixCodeInfo(pix_code.PixCodeInfo r) => {
   'pixKey': r.pixKey,
   'url': r.url,
@@ -61,11 +47,11 @@ pix_code.PixCodeInput _pixCodeInput(Map<String, Object?> r, String fn) {
 /// The entries of pixCode, by function id.
 final Map<String, Entry> pixCodeEntries = {
   'pixCode.isValid': (a, o) {
-    final arg0 = _text(a, 0, 'pixCode.isValid', 'value');
+    final arg0 = readText(a, 0, 'pixCode.isValid', 'value');
     return pix_code.isValid(arg0);
   },
   'pixCode.getInfo': (a, o) {
-    final arg0 = _text(a, 0, 'pixCode.getInfo', 'value');
+    final arg0 = readText(a, 0, 'pixCode.getInfo', 'value');
     final result = pix_code.getInfo(arg0);
     return _jsonPixCodeInfo(result);
   },

@@ -9,20 +9,6 @@ const Map<String, List<String>> cepDeclared = {
   'cep.getInfoByAddress': ['baseUrl', 'timeout', 'userAgent'],
 };
 
-/// Argument [i] of [fn] as text. A missing argument, or one that is not a
-/// string, is `invalid_input` before the call (C-NORM-1).
-String _text(List<Object?> a, int i, String fn, String field) {
-  final value = i < a.length ? a[i] : null;
-  if (value is String) return value;
-  throw BrasilInterfaceApiException(
-    ErrorKind.invalidInput,
-    fn,
-    '$fn: $field is not text',
-    rule: 'C-NORM-1',
-    field: field,
-  );
-}
-
 Map<String, Object?> _jsonCepAddress(cep.CepAddress r) => {
   'cep': r.cep,
   'uf': r.uf,
@@ -34,7 +20,7 @@ Map<String, Object?> _jsonCepAddress(cep.CepAddress r) => {
 /// The entries of cep, by function id.
 final Map<String, Entry> cepEntries = {
   'cep.getAddressInfo': (a, o) async {
-    final arg0 = _text(a, 0, 'cep.getAddressInfo', 'cep');
+    final arg0 = readText(a, 0, 'cep.getAddressInfo', 'cep');
     final providerName = o.read('provider', 'viaCep');
     if (!cep.Provider.values.any((v) => v.name == providerName)) {
       throw badArgument(
@@ -58,9 +44,9 @@ final Map<String, Entry> cepEntries = {
     return result == null ? null : _jsonCepAddress(result);
   },
   'cep.getInfoByAddress': (a, o) async {
-    final arg0 = _text(a, 0, 'cep.getInfoByAddress', 'uf');
-    final arg1 = _text(a, 1, 'cep.getInfoByAddress', 'city');
-    final arg2 = _text(a, 2, 'cep.getInfoByAddress', 'street');
+    final arg0 = readText(a, 0, 'cep.getInfoByAddress', 'uf');
+    final arg1 = readText(a, 1, 'cep.getInfoByAddress', 'city');
+    final arg2 = readText(a, 2, 'cep.getInfoByAddress', 'street');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);

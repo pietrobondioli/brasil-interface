@@ -135,14 +135,14 @@ def options_class() -> list[str]:
     ]
 
 
-def argument_line(fn: str, p: model.Param, i: int) -> str:
+def argument_lines(fn: str, p: model.Param, i: int) -> list[str]:
     """Return the statement that reads argument i into `arg<i>`: its own name could hide an import, as `date` does."""
     record = model.record_name(p["type"])
     if record is not None:
-        return f"final arg{i} = _{names.camel(record)}(a[{i}]! as Map<String, Object?>, '{fn}');"
+        return [f"final arg{i} = _{names.camel(record)}(a[{i}]! as Map<String, Object?>, '{fn}');"]
     if SCALARS[p["type"]] == "String":
-        return f"final arg{i} = _text(a, {i}, '{fn}', '{p['name']}');"
-    return f"final arg{i} = a[{i}]! as {SCALARS[p['type']]};"
+        return fit(f"final arg{i} = readText(", ["a", str(i), f"'{fn}'", f"'{p['name']}'"], ");", WIDTH - ENTRY_INDENT)
+    return [f"final arg{i} = a[{i}]! as {SCALARS[p['type']]};"]
 
 
 def text_helper(p: Package) -> list[str]:
@@ -150,7 +150,7 @@ def text_helper(p: Package) -> list[str]:
     return [
         "/// Argument [i] of [fn] as text. A missing argument, or one that is not a",
         "/// string, is `invalid_input` before the call (C-NORM-1).",
-        "String _text(List<Object?> a, int i, String fn, String field) {",
+        "String readText(List<Object?> a, int i, String fn, String field) {",
         "  final value = i < a.length ? a[i] : null;",
         "  if (value is String) return value;",
         f"  throw {p.error}(",
@@ -181,7 +181,7 @@ def to_json(t: str, expr: str) -> str:
 
 def registry_entry(p: Package, d: model.Domain, f: model.Function) -> list[str]:
     """Return one map entry: a statement per argument and option, then the call."""
-    lines = [argument_line(f.id, x, i) for i, x in enumerate(f.params)]
+    lines = [line for i, x in enumerate(f.params) for line in argument_lines(f.id, x, i)]
     lines += [line for o in f.options for line in option_lines(d, f, o)]
     args = [f"arg{i}" for i in range(len(f.params))] + [
         f"{names.camel(o.name)}: {names.camel(o.name)}" for o in f.options
@@ -282,6 +282,8 @@ def registry(p: Package, domains: list[model.Domain]) -> str:
     )
     result = "Future<Object?>" if p.is_async else "Object?"
     typedef = fit(f"typedef Entry = {result} Function(", ["List<Object?> a", "Options o"], ");")
+    # one text reader for every area, so its error path is one piece of code to cover
+    texts = any(SCALARS.get(x["type"]) == "String" for d in domains for f in d.functions for x in f.params)
     return "\n".join(
         [
             f"// {model.HEADER}",
@@ -295,6 +297,7 @@ def registry(p: Package, domains: list[model.Domain]) -> str:
             "/// rejects any other key.",
             *fit("const Map<String, List<String>> declared = {", [f"...{area_var(d)}Declared" for d in domains], "};"),
             "",
+            *(text_helper(p) if texts else []),
             "/// Every public function by id, as the eval program dispatches it.",
             *fit("final Map<String, Entry> registry = {", [f"...{area_var(d)}Entries" for d in domains], "};"),
             "",
@@ -311,13 +314,10 @@ def registry_area(p: Package, d: model.Domain) -> str:
         helpers += [*json_helper(d, record), ""]
     for record in args:
         helpers += record_helper(d, record)
-    texts = any(SCALARS.get(x["type"]) == "String" for f in d.functions for x in f.params)
-    if texts:
-        helpers = [*text_helper(p), *helpers]
     head = [f"import 'package:{p.name}/{names.snake(d.id)}.dart' as {alias(d)};"]
     head += [f"import 'package:{p.name}/src/generated/registry.dart';"]
-    # record and text readers and enum option checks throw; an import nothing uses is a lint error
-    if args or texts or any(o.enum_values for f in d.functions for o in f.options):
+    # record readers and enum option checks throw; an import nothing uses is a lint error
+    if args or any(o.enum_values for f in d.functions for o in f.options):
         head += [f"import 'package:{p.name}/src/errors.dart';"]
     return "\n".join(
         [

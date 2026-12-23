@@ -9,28 +9,14 @@ const Map<String, List<String>> currencyDeclared = {
   'currency.format': [],
 };
 
-/// Argument [i] of [fn] as text. A missing argument, or one that is not a
-/// string, is `invalid_input` before the call (C-NORM-1).
-String _text(List<Object?> a, int i, String fn, String field) {
-  final value = i < a.length ? a[i] : null;
-  if (value is String) return value;
-  throw BrasilInterfaceException(
-    ErrorKind.invalidInput,
-    fn,
-    '$fn: $field is not text',
-    rule: 'C-NORM-1',
-    field: field,
-  );
-}
-
 /// The entries of currency, by function id.
 final Map<String, Entry> currencyEntries = {
   'currency.format': (a, o) {
-    final arg0 = _text(a, 0, 'currency.format', 'value');
+    final arg0 = readText(a, 0, 'currency.format', 'value');
     return currency.format(arg0);
   },
   'currency.convertToWords': (a, o) {
-    final arg0 = _text(a, 0, 'currency.convertToWords', 'value');
+    final arg0 = readText(a, 0, 'currency.convertToWords', 'value');
     final fourteenName = o.read('fourteen', 'quatorze');
     if (!currency.Fourteen.values.any((v) => v.name == fourteenName)) {
       throw badArgument(

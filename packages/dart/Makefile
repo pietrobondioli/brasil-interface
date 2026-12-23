@@ -43,9 +43,11 @@ conformance: build ## Shared runner (every case of both packages), then fresh-or
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)/apis
 	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz $(CURDIR) --n 10000
 
-# pub exits 65 on any validation warning, a dirty tree too, so only the file list it prints decides.
+# Each package is copied out of the checkout first, as release.yml does: .pubignore hides apis/ from the
+# core package and pub applies it to apis/ too, and a copy has no git tree to warn about. Any pub
+# warning fails, as it would fail the release.
 pack: ## List what pub would publish of both packages; fail if a runner or test module would ship (scripts/pack_check.py)
-	for p in . apis; do { dart pub publish --dry-run -C $$p || true; } | python3 -I $(ROOT)/scripts/pack_check.py - || exit 1; done
+	for p in . apis; do d=$$(mktemp -d) && cp -R $$p/. $$d && dart pub publish --dry-run -C $$d > $$d.out && python3 -I $(ROOT)/scripts/pack_check.py - < $$d.out || exit 1; done
 
 ci: install fmt lint doc test conformance pack ## Everything CI runs for this unit
 
