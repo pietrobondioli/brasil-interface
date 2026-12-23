@@ -20,7 +20,7 @@ import json
 import re
 import sys
 from collections import Counter
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
 from typing import Final
 
@@ -33,6 +33,7 @@ AS_OF: Final = date(2026, 12, 20)  # the file says it is "Vigente em 20/12/2026"
 LICENCE: Final = "No licence stated in the file (DEC-133). Legal act: Resolução Gecex 948/2026."
 ITEM_RE: Final = re.compile(r"^\d{4}\.\d{2}\.\d{2}$")
 RAW_RE: Final = re.compile(rb'"Codigo":"([^"]*)"')
+ITEM_COUNT: Final = 10516
 LEVELS: Final = {2: "chapter", 5: "heading", 6: "subheading", 7: "subposition", 9: "subdivision"}
 
 
@@ -41,19 +42,24 @@ def check_archive() -> dict[str, object]:
     entries: list[dict[str, object]] = json.loads(INDEX.read_text(encoding="utf-8"))["sources"]
     entry = next(e for e in entries if e["id"] == SOURCE_ID)
     parts = entry["parts"]
-    assert isinstance(parts, list)
     data = SOURCE.read_bytes()
-    if hashlib.sha256(data).hexdigest() != parts[0]["sha256"]:
+    if not isinstance(parts, list) or hashlib.sha256(data).hexdigest() != parts[0]["sha256"]:
         sys.exit("ncm_data: siscomex-ncm.json does not match its sha256 in evidence/index.json")
     parsed: dict[str, object] = json.loads(data)
     return parsed
 
 
+def parse_date(text: str) -> date:
+    """Return the date of a DD/MM/YYYY string."""
+    day, month, year = map(int, text.split("/"))
+    return date(year, month, day)
+
+
 def check_dates(rows: list[dict[str, str]]) -> None:
     """Fail unless every row is in force on AS_OF and has no end date."""
     for r in rows:
-        start = datetime.strptime(r["Data_Inicio"], "%d/%m/%Y").date()
-        end = datetime.strptime(r["Data_Fim"], "%d/%m/%Y").date()
+        start = parse_date(r["Data_Inicio"])
+        end = parse_date(r["Data_Fim"])
         if start > AS_OF or end != date(9999, 12, 31):
             sys.exit(f"ncm_data: row {r['Codigo']} is not in force on {AS_OF}")
 
@@ -68,8 +74,8 @@ def build() -> str:
     second = [m.decode("ascii") for m in RAW_RE.findall(SOURCE.read_bytes())]
     if second != codes:
         sys.exit("ncm_data: the parsed reading and the raw reading disagree")
-    if len(items) != 10516 or len(set(items)) != len(items):
-        sys.exit(f"ncm_data: {len(items)} items, expected 10516 distinct items")
+    if len(items) != ITEM_COUNT or len(set(items)) != len(items):
+        sys.exit(f"ncm_data: {len(items)} items, expected {ITEM_COUNT} distinct items")
     out = Counter(LEVELS.get(len(c), "other") for c in codes if not ITEM_RE.match(c))
     if "other" in out:
         sys.exit("ncm_data: a code is neither an item nor a known level")

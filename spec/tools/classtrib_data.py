@@ -31,6 +31,8 @@ AS_OF: Final = "2026-12-20"  # the snapshot date: the page states no version or 
 LICENCE: Final = "No licence stated on the page (DEC-133). Bundled as the code table of the page."
 CLASS_RE: Final = re.compile(r"^(\d{6}) - (.+)$")
 CST_RE: Final = re.compile(r"^(\d{3}) - (.+)$")
+CLASS_COUNT: Final = 173
+CST_COUNT: Final = 18
 
 
 def entry() -> dict[str, object]:
@@ -42,9 +44,8 @@ def entry() -> dict[str, object]:
 def check_archive() -> str:
     """Return the text of the archive, after checking the html and the text against their sha256 in the index."""
     parts = entry()["parts"]
-    assert isinstance(parts, list)
     html_sha = hashlib.sha256(HTML.read_bytes()).hexdigest()
-    if html_sha != parts[0]["sha256"]:
+    if not isinstance(parts, list) or html_sha != parts[0]["sha256"]:
         sys.exit("classtrib_data: svrs-cclasstrib.html does not match its sha256 in evidence/index.json")
     return TEXT.read_text(encoding="utf-8")
 
@@ -76,8 +77,10 @@ def second_reading(text: str) -> tuple[list[list[str]], list[list[str]]]:
 def check_rows(classes: list[list[str]], cst: list[list[str]]) -> None:
     """Fail when the table is not consistent: counts, duplicates, and the CST link (classTrib.R1)."""
     cst_codes = {c for c, _ in cst}
-    if len(classes) != 173 or len(cst) != 18:
-        sys.exit(f"classtrib_data: {len(classes)} cClassTrib and {len(cst)} CST rows, expected 173 and 18")
+    if len(classes) != CLASS_COUNT or len(cst) != CST_COUNT:
+        sys.exit(
+            f"classtrib_data: {len(classes)} cClassTrib and {len(cst)} CST rows, expected {CLASS_COUNT} and {CST_COUNT}"
+        )
     codes = [c for c, _, _ in classes]
     if len(set(codes)) != len(codes) or len(cst_codes) != len(cst):
         sys.exit("classtrib_data: a code appears twice")
