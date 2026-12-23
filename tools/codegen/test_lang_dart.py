@@ -395,14 +395,14 @@ def test_table_lines_write_a_row_table_as_a_list_of_records() -> None:
 
 
 def test_table_lines_make_a_cell_nullable_when_a_row_has_none() -> None:
-    rows: list[list[str | None]] = [["1", None], ["2", "y"]]
+    rows: list[list[str | list[str] | None]] = [["1", None], ["2", "y"]]
     table = model.RowTable("demo.R1", ["code", "name"], rows, large=False)
     text = dart.table_lines(make_domain([]), "codes", table)
     assert "const List<(String, String?)> demoCodes = [" in text
 
 
 def test_table_lines_wrap_a_long_row_one_cell_per_line() -> None:
-    row: list[str | None] = ["1" * 30, "2" * 30, "3" * 30]
+    row: list[str | list[str] | None] = ["1" * 30, "2" * 30, "3" * 30]
     table = model.RowTable("demo.R1", ["a", "b", "c"], [row], large=False)
     text = dart.table_lines(make_domain([]), "codes", table)
     assert "  (" in text
