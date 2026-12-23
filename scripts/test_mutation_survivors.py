@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
-from mutation_survivors import main, survivors
+from mutation_survivors import main, render, survivors
 
 
 def write(path: Path, data: object) -> None:
@@ -138,4 +138,30 @@ def test_no_report_and_no_change_list_nothing(tmp_path: Path) -> None:
 
 def test_main_prints_a_markdown_list(capsys: pytest.CaptureFixture[str]) -> None:
     main(["packages/none"])
-    assert capsys.readouterr().out == "## Surviving mutants in the changed files: packages/none\n\nNone.\n"
+    assert capsys.readouterr().out == "## Surviving mutants: packages/none\n\nNone.\n"
+
+
+def test_gremlins_marks_an_errored_mutant(tmp_path: Path) -> None:
+    report = tmp_path / "packages/go/brasilinterface/coverage/gremlins.json"
+    report.parent.mkdir(parents=True)
+    report.write_text(
+        json.dumps(
+            {
+                "files": [
+                    {"file_name": "x.go", "mutations": [{"status": "ERRORED", "line": 3, "type": "INVERT_LOGICAL"}]}
+                ]
+            }
+        )
+    )
+    found = survivors("packages/go/brasilinterface", ["packages/go/brasilinterface/x.go"], tmp_path)
+    assert found == [("packages/go/brasilinterface/x.go", 3, "INVERT_LOGICAL (errored: not killed)")]
+
+
+def test_mutant_text_stays_on_one_line() -> None:
+    # A replacement with a newline must not start a log line with a workflow command (::error::, ::add-mask::, ##[).
+    text = "CONDITIONALS_BOUNDARY\n::error::boom\r\n::add-mask::secret\n##[group]x"
+    out = render("packages/go/brasilinterface", [("packages/go/brasilinterface/x.go", 3, text)]).splitlines()
+    survivor_lines = [line for line in out if line.startswith("- ")]
+    assert len(survivor_lines) == 1
+    assert "\\n::error::boom\\r\\n::add-mask::secret\\n##[group]x" in survivor_lines[0]
+    assert not [line for line in out if line.startswith(("::", "##["))]
