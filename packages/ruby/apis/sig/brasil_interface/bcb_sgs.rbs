@@ -9,5 +9,6 @@ module BrasilInterface
 
 
     def self?.get_series: (untyped code, untyped start_date, untyped end_date, ?base_url: String, ?timeout: Numeric, ?user_agent: String) -> Array[SeriesPoint]
+    def self?.selic: (untyped start_date, untyped end_date, ?base_url: String, ?timeout: Numeric, ?user_agent: String) -> Array[SeriesPoint]
   end
 end

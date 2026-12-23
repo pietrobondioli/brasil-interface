@@ -15,9 +15,11 @@ import (
 )
 
 const (
-	function = "bcbSgs.getSeries"
-	baseURL  = "https://api.bcb.gov.br"
-	maxCode  = 1<<53 - 1 // the largest whole number JSON readers agree on (bcbSgs.R1)
+	function      = "bcbSgs.getSeries"
+	selicFunction = "bcbSgs.selic"
+	selicCode     = 11 // the daily Selic series (bcbSgs.R11)
+	baseURL       = "https://api.bcb.gov.br"
+	maxCode       = 1<<53 - 1 // the largest whole number JSON readers agree on (bcbSgs.R1)
 )
 
 var decimal = regexp.MustCompile(`^-?\d+(\.\d+)?$`)
@@ -40,11 +42,24 @@ type rawPoint struct {
 // Errors: invalid_argument for a code outside 1 to 2^53 - 1 or a start after the end; invalid_input for a date
 // that does not exist; not_found for a series that does not exist; the kinds of C-ERR-2 otherwise.
 func GetSeries(ctx context.Context, code int64, startDate, endDate string, opts ...apis.Option) ([]SeriesPoint, error) {
-	c, err := client.New(ctx, function, baseURL, opts)
+	return series(ctx, function, code, startDate, endDate, opts)
+}
+
+// Selic returns the daily Selic rate (series 11, % a.d.) from startDate to endDate, both included, in date order
+// (bcbSgs.R11). Its checks and errors are those of GetSeries, and its errors name bcbSgs.selic.
+func Selic(ctx context.Context, startDate, endDate string, opts ...apis.Option) ([]SeriesPoint, error) {
+	return series(ctx, selicFunction, selicCode, startDate, endDate, opts)
+}
+
+// series is GetSeries for the spec id fn: the client, then the checks, then one request per window.
+func series(ctx context.Context, fn string, code int64, startDate, endDate string,
+	opts []apis.Option,
+) ([]SeriesPoint, error) {
+	c, err := client.New(ctx, fn, baseURL, opts)
 	if err != nil {
 		return nil, err
 	}
-	start, end, err := span(code, startDate, endDate)
+	start, end, err := span(fn, code, startDate, endDate)
 	if err != nil {
 		return nil, err
 	}
@@ -63,24 +78,24 @@ func GetSeries(ctx context.Context, code int64, startDate, endDate string, opts 
 }
 
 // span checks the arguments, in order, before any request: the code, then the two dates (C-SIG-12).
-func span(code int64, startDate, endDate string) (start, end int64, err error) {
+func span(fn string, code int64, startDate, endDate string) (start, end int64, err error) {
 	if code < 1 || code > maxCode {
 		return 0, 0, client.Refuse(
-			function, apis.KindInvalidArgument, "code", "bcbSgs.R1", "code must be 1 to 2^53 - 1",
+			fn, apis.KindInvalidArgument, "code", "bcbSgs.R1", "code must be 1 to 2^53 - 1",
 		)
 	}
 	var ok bool
 	start, ok = calendar.ParseISO(startDate)
 	if !ok {
-		return 0, 0, client.Refuse(function, apis.KindInvalidInput, "startDate", "bcbSgs.R2", "not an ISO date")
+		return 0, 0, client.Refuse(fn, apis.KindInvalidInput, "startDate", "bcbSgs.R2", "not an ISO date")
 	}
 	end, ok = calendar.ParseISO(endDate)
 	if !ok {
-		return 0, 0, client.Refuse(function, apis.KindInvalidInput, "endDate", "bcbSgs.R2", "not an ISO date")
+		return 0, 0, client.Refuse(fn, apis.KindInvalidInput, "endDate", "bcbSgs.R2", "not an ISO date")
 	}
 	if start > end {
 		return 0, 0, client.Refuse(
-			function, apis.KindInvalidArgument, "startDate", "bcbSgs.R2", "startDate is after endDate",
+			fn, apis.KindInvalidArgument, "startDate", "bcbSgs.R2", "startDate is after endDate",
 		)
 	}
 	return start, end, nil

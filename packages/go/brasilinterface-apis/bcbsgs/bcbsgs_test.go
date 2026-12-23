@@ -215,3 +215,20 @@ func TestNilContextIsRefused(t *testing.T) {
 		t.Errorf("nil context = %v; want invalid_argument on ctx", err)
 	}
 }
+
+// TestSelicIsSeriesEleven reads series 11 for the 2024 quarter, and its errors name bcbSgs.selic.
+func TestSelicIsSeriesEleven(t *testing.T) {
+	t.Parallel()
+	opt := serve(t, map[string]reply{
+		"/dados/serie/bcdata.sgs.11/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024": ok(one),
+	})
+	got, err := bcbsgs.Selic(context.Background(), from, to, opt)
+	if err != nil || len(got) != 1 || got[0] != (bcbsgs.SeriesPoint{Date: "2025-06-01", Value: "1"}) {
+		t.Errorf("points = %v, %v", got, err)
+	}
+	_, err = bcbsgs.Selic(context.Background(), "2024-02-30", to)
+	var e *apis.Error
+	if !errors.As(err, &e) || e.Kind != apis.KindInvalidInput || e.Function != "bcbSgs.selic" {
+		t.Errorf("bad start = %v; want invalid_input from bcbSgs.selic", err)
+	}
+}

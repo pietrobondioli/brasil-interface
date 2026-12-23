@@ -24,6 +24,21 @@ class ApisBcbSgsTest < Minitest::Test
     end
   end
 
+  def test_selic_is_series_eleven
+    requests = with_reply(ok("[]")) do |seen|
+      assert_empty BrasilInterface::BcbSgs.selic("2024-01-01", "2024-03-31")
+      seen
+    end
+
+    assert_equal ["https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024"], requests
+  end
+
+  def test_a_selic_error_names_selic
+    error = assert_raises(BrasilInterface::ApiError) { BrasilInterface::BcbSgs.selic("2024-02-30", "2024-03-31") }
+
+    assert_equal [:invalid_input, "bcbSgs.selic", "bcbSgs.R2"], [error.kind, error.function, error.rule]
+  end
+
   def test_a_point_reads_the_date_in_iso_form
     point = BrasilInterface::BcbSgs.send(:point_of, "bcbSgs.getSeries", {"data" => "31/03/2024", "valor" => "-0.5"})
 

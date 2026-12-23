@@ -19,6 +19,19 @@ module BrasilInterface
       client = Apis::Http.client(fn, BASE_URL, base_url:, timeout:, user_agent:)
       raise ApiError.bad_argument(fn, "code", "bcbSgs.R1", "code must be 1 or more") unless code.is_a?(Integer) && code.between?(1, MAX_SAFE)
 
+      series(client, code, start_date, end_date)
+    end
+
+    # The daily Selic rate, % a.d.: series 11 from `start_date` to `end_date` (R11).
+    def selic(start_date, end_date, base_url: BASE_URL, timeout: Apis::Http::DEFAULT_TIMEOUT, user_agent: Apis::Http::USER_AGENT)
+      client = Apis::Http.client("bcbSgs.selic", BASE_URL, base_url:, timeout:, user_agent:)
+
+      series(client, 11, start_date, end_date)
+    end
+
+    # The points of series `code` between two dates, in date order (R2 to R7). The client names the function of the errors.
+    def series(client, code, start_date, end_date)
+      fn = client.fn
       start = day_of(fn, start_date)
       finish = day_of(fn, end_date)
       raise ApiError.bad_argument(fn, "startDate", "bcbSgs.R2", "startDate is after endDate") if start > finish
@@ -71,7 +84,7 @@ module BrasilInterface
       SeriesPoint.new(date:, value: valor)
     end
 
-    private_class_method :day_of, :windows, :brazilian, :window_points, :point_of
+    private_class_method :series, :day_of, :windows, :brazilian, :window_points, :point_of
     private_constant :BASE_URL, :REPLY_DATE, :DECIMAL, :MAX_SAFE
   end
 end

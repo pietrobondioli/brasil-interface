@@ -1,0 +1,14 @@
+module BrasilInterface
+  module BcbPtax
+    class PtaxRate < Data
+      attr_reader date: String
+      attr_reader currency: String
+      attr_reader buy: String
+      attr_reader sell: String
+
+      def self.new: (date: String, currency: String, buy: String, sell: String) -> instance
+    end
+
+    def self?.get_rate: (untyped currency, untyped date, ?base_url: String, ?timeout: Numeric, ?user_agent: String) -> PtaxRate?
+  end
+end

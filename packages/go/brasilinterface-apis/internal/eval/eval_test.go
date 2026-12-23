@@ -86,6 +86,9 @@ func TestEveryFunctionRefusesABadOption(t *testing.T) {
 	t.Parallel()
 	cases := map[string][]any{
 		bcbSgs:                             {433, day, day},
+		"bcbSgs.selic":                     {day, day},
+		"bcbPtax.getRate":                  {"USD", day},
+		"bcbFocus.getExpectations":         {"IPCA"},
 		listStates:                         nil,
 		"ibge.listRegions":                 nil,
 		"ibge.listMunicipalities":          {"SP"},
@@ -258,6 +261,9 @@ func TestEveryEntryChecksItsArguments(t *testing.T) {
 	t.Parallel()
 	entries := map[string][]any{
 		bcbSgs:                             {433, "2024-01-01", "2024-01-02"},
+		"bcbSgs.selic":                     {"2024-01-01", "2024-01-02"},
+		"bcbPtax.getRate":                  {"USD", "2024-01-01"},
+		"bcbFocus.getExpectations":         {"IPCA"},
 		listStates:                         {},
 		"ibge.listRegions":                 {},
 		"ibge.listMunicipalities":          {"SP"},

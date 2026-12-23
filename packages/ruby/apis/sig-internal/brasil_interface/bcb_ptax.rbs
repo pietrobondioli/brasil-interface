@@ -1,0 +1,13 @@
+module BrasilInterface
+  module BcbPtax
+    private def self.currency_of: (String fn, untyped value) -> String
+    private def currency_of: (String fn, untyped value) -> String
+    private def self.day_of: (String fn, untyped value) -> Integer
+    private def day_of: (String fn, untyped value) -> Integer
+    private def self.closing_of: (String fn, untyped body) -> Apis::Item?
+    private def closing_of: (String fn, untyped body) -> Apis::Item?
+    BASE_URL: String
+    CLOSING: String
+    CURRENCY: Regexp
+  end
+end
