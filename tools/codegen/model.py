@@ -83,6 +83,7 @@ class DataTable(TypedDict):
     columns: NotRequired[list[str]]
     rows: NotRequired[list[list[str | None]]]
     table: NotRequired[str]
+    fields: NotRequired[list[str]]
 
 
 @dataclass
@@ -257,14 +258,16 @@ def read_table(raw: DataTable) -> KeyTable | RowTable:
     if "values" in raw:
         return KeyTable(raw["rule"], raw["values"])
     table = raw.get("table")
+    fields = raw.get("fields")
     if table is not None:
         path = ROOT / "spec/data" / f"{table.removeprefix('data.')}.json"
         raw = cast("DataTable", json.loads(path.read_text()))
     columns, rows = raw.get("columns", []), raw.get("rows", [])
+    names = fields or columns  # record fields may differ from the file header (DEC-203)
     keep = [i for i, c in enumerate(columns) if c not in CITATION_COLUMNS]
     return RowTable(
         rule=raw["rule"],
-        columns=[columns[i] for i in keep],
+        columns=[names[i] for i in keep],
         rows=[[row[i] for i in keep] for row in rows],
         large=table is not None,
     )

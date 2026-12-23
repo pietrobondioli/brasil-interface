@@ -2,6 +2,7 @@
 import { entries as bank } from "./registry/bank.js";
 import { entries as boleto } from "./registry/boleto.js";
 import { entries as caepf } from "./registry/caepf.js";
+import { entries as cbo } from "./registry/cbo.js";
 import { entries as cei } from "./registry/cei.js";
 import { entries as cep } from "./registry/cep.js";
 import { entries as certidao } from "./registry/certidao.js";
@@ -9,6 +10,7 @@ import { entries as cest } from "./registry/cest.js";
 import { entries as cfop } from "./registry/cfop.js";
 import { entries as cid10 } from "./registry/cid10.js";
 import { entries as classTrib } from "./registry/classTrib.js";
+import { entries as cnae } from "./registry/cnae.js";
 import { entries as cnh } from "./registry/cnh.js";
 import { entries as cno } from "./registry/cno.js";
 import { entries as cnpj } from "./registry/cnpj.js";
@@ -55,6 +57,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...bank,
   ...boleto,
   ...caepf,
+  ...cbo,
   ...cei,
   ...cep,
   ...certidao,
@@ -62,6 +65,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...cfop,
   ...cid10,
   ...classTrib,
+  ...cnae,
   ...cnh,
   ...cno,
   ...cnpj,

@@ -1,0 +1,15 @@
+module BrasilInterface
+  module Cnae
+    class CnaeInfo < Data
+      attr_reader code: String
+      attr_reader description: String
+
+      def self.new: (code: String, description: String) -> instance
+    end
+
+    def self?.valid?: (value) -> bool
+    def self?.format: (value) -> String
+    def self?.parse: (value) -> String
+    def self?.get: (value) -> CnaeInfo?
+  end
+end

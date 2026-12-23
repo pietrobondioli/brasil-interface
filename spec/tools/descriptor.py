@@ -248,6 +248,9 @@ def canonical(norm: dict[str, Any], value: object) -> str | None:
     if not isinstance(value, str) or len(value) > CAP:  # C-NORM-1, C-NORM-8
         return None
     s = strip_separators(norm, value.strip(WHITE))
+    mask = norm.get("mask")
+    if isinstance(mask, str) and len(s) == len(mask) and all(m in ("d", c) for m, c in zip(mask, s, strict=True)):
+        s = "".join(c for m, c in zip(mask, s, strict=True) if m == "d")  # DEC-122: a printed mark counts in its place
     printed = norm.get("printed")  # DEC-122, DEC-244: the printed separator counts only at its printed places
     if printed:
         places = printed["after"] if isinstance(printed["after"], list) else [printed["after"]]
@@ -325,12 +328,22 @@ def pick_mask(masks: str | dict[str, Any], name: str, s: str) -> str:
     return masks[name]
 
 
+CNAE_MASK = "dddd-d/dd"
+
+
+def cnae_key(v: str) -> str:
+    """Return the seven digits of a CNAE value: spaces removed, the printed form NNNN-N/NN read (cnae.R3)."""
+    s = trim(v).replace(" ", "")
+    return s[:4] + s[5] + s[7:] if len(s) == len(CNAE_MASK) and s[4] == "-" and s[6] == "/" else s
+
+
 FOLDS: dict[str | None, Callable[[str], str]] = {
     None: lambda v: v,
     "C-NORM-9": norm_uf,
     "C-NORM-10": fold,
     "municipality.R3": lambda v: fold(collapse(v)),
     "cfop.R2": lambda v: trim(v).replace(".", "").replace(" ", ""),
+    "cnae.R3": cnae_key,
 }
 
 
@@ -341,10 +354,9 @@ def table_file(d: dict[str, Any]) -> Path:
 
 def table(c: dict[str, Any], name: str) -> list[dict[str, Any]]:
     """Return the rows of a data table, one dict per row."""
-    d = c["data"][name]
-    if "table" in d:
-        d = json.loads(table_file(d).read_text())
-    return [dict(zip(d["columns"], r, strict=True)) for r in d["rows"]]
+    entry = c["data"][name]
+    d = json.loads(table_file(entry).read_text()) if "table" in entry else entry
+    return [dict(zip(entry.get("fields", d["columns"]), r, strict=True)) for r in d["rows"]]
 
 
 def table_lookup(c: dict[str, Any], fn: dict[str, Any], args: list[Any]) -> object:
@@ -521,7 +533,7 @@ def data_tables(c: dict[str, Any]) -> tuple[list[str], dict[str, Any]]:
                 continue
             d = json.loads(file.read_text())
         if "columns" in d:
-            tables[t] = d["columns"]
+            tables[t] = spec.get("fields", d["columns"])
             errs += [
                 f"data {t}: row {i} has {len(r)} cells, not {len(d['columns'])}"
                 for i, r in enumerate(d["rows"])
@@ -684,6 +696,13 @@ def type_name_errors(files: list[Path], catalog: list[dict[str, Any]]) -> list[s
     return errs
 
 
+def kind_only(expect: dict[str, Any]) -> dict[str, Any]:
+    """Drop an error's `rule`: this answerer names none, and the conformance harness checks it (DEC-202)."""
+    if "error" not in expect:
+        return expect
+    return {**expect, "error": {"kind": expect["error"]["kind"]}}
+
+
 def main() -> None:
     """Check every contract and replay case, print the errors and counts, and exit 1 on any error."""
     errs: list[str] = []
@@ -719,7 +738,7 @@ def main() -> None:
                 continue
             ran += 1
             answered[c["domain"]] += 1
-            if got != case["expect"]:
+            if got != kind_only(case["expect"]):
                 errs.append(f"{name}: {case['id']} {repr(case['args'])[:80]} expected {case['expect']} got {got}")
     errs += replay_errors()
     errs += type_name_errors(files, catalog)

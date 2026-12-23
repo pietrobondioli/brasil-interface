@@ -14,6 +14,8 @@ use generated::{COMMANDS, CommandSpec, DOMAINS, Kind};
 use serde_json::{Map, Value, json};
 
 const USAGE: u8 = 2;
+/// The notice of the CBO 2002 table, which the binary carries (DEC-203).
+const CBO_NOTICE: &str = include_str!("../../core/cbo.NOTICE.md");
 const FAILED: u8 = 1;
 
 fn main() -> ExitCode {
@@ -24,6 +26,10 @@ fn main() -> ExitCode {
         .subcommand()
         .map_or(usage, |(name, sub)| match name {
             "mcp" => run_mcp(sub),
+            "notice" => {
+                print!("{CBO_NOTICE}");
+                ExitCode::SUCCESS
+            }
             domain => run_command(domain, sub, json),
         })
 }
@@ -54,6 +60,9 @@ fn cli() -> Command {
         }
         root = root.subcommand(group);
     }
+    root = root.subcommand(
+        Command::new("notice").about("Print the notice of the CBO 2002 table (DEC-203)"),
+    );
     root.subcommand(
         Command::new("mcp")
             .about("Serve the MCP tools over stdio")

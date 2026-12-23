@@ -90,6 +90,48 @@ def test_a_pub_tree_on_stdin_is_read(monkeypatch: pytest.MonkeyPatch, capsys: py
     assert "packed: respond.dart\n" in err
 
 
+CBO_TABLE = b'["251205", "Economista"],\n'
+
+
+def test_a_package_with_the_cbo_table_needs_the_notice(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    path = tmp_path / "a.tgz"
+    path.write_bytes(tar({"package/dist/cboCbo.js": CBO_TABLE}))
+    assert main([str(path)]) == 1
+    assert "holds the CBO table and no cbo.NOTICE.md" in capsys.readouterr().err
+
+
+def test_a_package_with_the_cbo_table_and_its_notice_passes(tmp_path: Path) -> None:
+    path = tmp_path / "a.tgz"
+    path.write_bytes(tar({"package/dist/cboCbo.js": CBO_TABLE, "package/cbo.NOTICE.md": b"x"}))
+    assert main([str(path)]) == 0
+
+
+def test_a_package_without_the_cbo_table_needs_no_notice(tmp_path: Path) -> None:
+    path = tmp_path / "a.tgz"
+    path.write_bytes(tar({"package/dist/cpf.js": b'"251205" only, no title'}))
+    assert main([str(path)]) == 0
+
+
+def test_the_listing_names_a_cbo_table_file(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr("sys.stdin", io.StringIO("├── lib/src/generated/cbo_data.dart\n"))
+    assert main(["-"]) == 1
+    assert "no cbo.NOTICE.md" in capsys.readouterr().err
+
+
+def test_a_nupkg_with_the_utf16_cbo_table_needs_the_notice(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    dll = "251205".encode("utf-16-le") + "Economista".encode("utf-16-le")
+    path = tmp_path / "brasil.nupkg"
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("lib/net8.0/BrasilInterface.dll", dll)
+    assert main([str(path)]) == 1
+    assert "holds the CBO table and no cbo.NOTICE.md" in capsys.readouterr().err
+    with zipfile.ZipFile(path, "a") as z:
+        z.writestr("cbo.NOTICE.md", "aviso")
+    assert main([str(path)]) == 0
+
+
 def test_a_pub_listing_with_no_tree_fails(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
     monkeypatch.setattr("sys.stdin", io.StringIO("Resolving dependencies...\nPackage has 0 warnings.\n"))
     assert main(["-"]) == 1
