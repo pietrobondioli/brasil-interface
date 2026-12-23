@@ -37,6 +37,15 @@ class TextTest < Minitest::Test
     end
   end
 
+  def test_rejects_bytes_that_are_not_utf8_and_encoded_surrogates
+    ["\xFF", "a\xED\xA0\x80"].each do |value|
+      assert_error :invalid_input, "text.capitalize", "text.R5" do
+        TEXT.capitalize(value)
+      end
+    end
+    assert_equal "\u{1F600}", TEXT.capitalize("\u{1F600}")
+  end
+
   def test_rejects_a_value_that_is_not_a_string
     assert_error :invalid_input, "text.capitalize", "text.R5" do
       TEXT.capitalize(nil)

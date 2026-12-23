@@ -57,6 +57,29 @@ public static class Text
             throw new BrasilInterfaceException(ErrorKind.InvalidInput, function, "text.R5", $"{function}: value is over 256 code points");
         }
 
+        if (!IsWellFormed(value))
+        {
+            throw new BrasilInterfaceException(ErrorKind.InvalidInput, function, "text.R5", $"{function}: value has a lone surrogate");
+        }
+
         return value;
+    }
+
+    // C-NORM-1: a lone surrogate is not text. A high surrogate followed by a low one is one code point.
+    private static bool IsWellFormed(string value)
+    {
+        for (int i = 0; i < value.Length; i++)
+        {
+            if (char.IsHighSurrogate(value[i]) && i + 1 < value.Length && char.IsLowSurrogate(value[i + 1]))
+            {
+                i++;
+            }
+            else if (char.IsSurrogate(value[i]))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

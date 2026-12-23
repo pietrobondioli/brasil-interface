@@ -56,6 +56,17 @@ def test_accepts_256_code_points_and_counts_astral_ones_once() -> None:
     assert caught.value.rule == "text.R5"
 
 
+def test_rejects_a_lone_surrogate_and_accepts_a_pair() -> None:
+    """A lone surrogate is not text (C-NORM-1); a valid pair is one code point."""
+    for fn in (text.capitalize, text.remove_accents):
+        for value in ("\ud800a", "a\udc00", "\udc80"):
+            with pytest.raises(BrasilInterfaceError) as caught:
+                fn(value)
+            assert caught.value.kind == ErrorKind.INVALID_INPUT
+            assert caught.value.rule == "text.R5"
+    assert text.capitalize("\U0001f600") == "\U0001f600"
+
+
 def test_rejects_a_value_that_is_not_a_string() -> None:
     """A non-string is invalid_input under text.R5 for both functions."""
     for fn in (text.capitalize, text.remove_accents):

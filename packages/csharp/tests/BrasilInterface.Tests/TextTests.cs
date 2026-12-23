@@ -58,4 +58,16 @@ public class TextTests
         Assert.Equal("text.removeAccents", remove.Function);
         Assert.Equal("text.R5", remove.Rule);
     }
+
+    [Theory]
+    [InlineData("\uD800a")]
+    [InlineData("a\uDC00")]
+    public void ALoneSurrogateIsNotText(string value)
+    {
+        Assert.Equal(ErrorKind.InvalidInput, Assert.Throws<BrasilInterfaceException>(() => Text.Capitalize(value)).Kind);
+        Assert.Equal(ErrorKind.InvalidInput, Assert.Throws<BrasilInterfaceException>(() => Text.RemoveAccents(value)).Kind);
+    }
+
+    [Fact]
+    public void AValidSurrogatePairIsText() => Assert.Equal("\U0001F600", Text.Capitalize("\U0001F600"));
 }

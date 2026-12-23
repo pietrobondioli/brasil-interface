@@ -52,5 +52,14 @@ String _textOf(String fn, String value) {
       rule: 'text.R5',
     );
   }
+  // C-NORM-1: a lone surrogate is not text. A valid pair is one rune.
+  if (value.runes.any((r) => r >= 0xD800 && r <= 0xDFFF)) {
+    throw BrasilInterfaceException(
+      ErrorKind.invalidInput,
+      fn,
+      '$fn: value has a lone surrogate',
+      rule: 'text.R5',
+    );
+  }
   return value;
 }

@@ -29,6 +29,18 @@ void main() {
     expect(text.removeAccents('ñ ß \u0131'), 'ñ ß \u0131');
   });
 
+  test('a lone surrogate is invalid_input, a pair is text (C-NORM-1)', () {
+    expect(
+      () => text.capitalize('\uD800a'),
+      _error(text.ErrorKind.invalidInput, 'text.R5'),
+    );
+    expect(
+      () => text.removeAccents('a\uDC00'),
+      _error(text.ErrorKind.invalidInput, 'text.R5'),
+    );
+    expect(text.capitalize('\u{1F600}'), '\u{1F600}');
+  });
+
   test('the cap counts code points, so 256 pass and 257 fail (R5)', () {
     expect(text.removeAccents('😀' * 256).runes.length, 256);
     expect(

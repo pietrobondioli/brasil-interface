@@ -22,7 +22,6 @@ func TestCapitalizeChangesOnlyTheFirstLetter(t *testing.T) {
 		"  x":           "  x",
 		"\U00010428a":   "\U00010428a",
 		"":              "",
-		"\xffa":         "\xffa",
 	}
 	for value, want := range cases {
 		got, err := text.Capitalize(value)
@@ -43,7 +42,6 @@ func TestRemoveAccentsFoldsTheTableAndNothingElse(t *testing.T) {
 		"a\U00010428":    "a\U00010428",
 		"a\u0301":        "a\u0301",
 		"":               "",
-		"\xffação":       "\xffacao",
 	}
 	for value, want := range cases {
 		got, err := text.RemoveAccents(value)
@@ -68,5 +66,26 @@ func TestCapsTheLengthAtTwoHundredFiftySixCodePoints(t *testing.T) {
 		if !errors.As(err, &e) || e.Kind != brasilinterface.KindInvalidInput || e.Rule != "text.R5" {
 			t.Errorf("%s over the cap: got %v, want invalid_input text.R5", name, err)
 		}
+	}
+}
+
+func TestRejectsBytesThatAreNotUTF8(t *testing.T) {
+	t.Parallel()
+	for _, value := range []string{"\xff", "a\xed\xa0\x80", "\xc3"} {
+		_, err := text.Capitalize(value)
+		assertInvalidText(t, value, err)
+		_, err = text.RemoveAccents(value)
+		assertInvalidText(t, value, err)
+	}
+	if got, err := text.Capitalize("\U0001F600a"); err != nil || got != "\U0001F600a" {
+		t.Errorf("a valid astral code point: got %q, %v", got, err)
+	}
+}
+
+func assertInvalidText(t *testing.T, value string, err error) {
+	t.Helper()
+	var e *brasilinterface.Error
+	if !errors.As(err, &e) || e.Kind != brasilinterface.KindInvalidInput || e.Rule != "text.R5" {
+		t.Errorf("%q: got %v, want invalid_input text.R5", value, err)
 	}
 }

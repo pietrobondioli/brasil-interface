@@ -41,6 +41,14 @@ final class TextTest extends TestCase
         $this->expectRule(ErrorKind::InvalidInput, 'text.R5', fn() => Text::capitalize(str_repeat('😀', 257)));
     }
 
+    public function testAnEncodedSurrogateIsNotText(): void
+    {
+        // C-NORM-1: the bytes of U+D800 are not UTF-8, so the value is invalid_input.
+        $this->expectRule(ErrorKind::InvalidInput, 'text.R5', fn() => Text::capitalize("a\xed\xa0\x80"));
+        $this->expectRule(ErrorKind::InvalidInput, 'text.R5', fn() => Text::removeAccents("\xed\xb0\x80"));
+        self::assertSame("\u{1F600}", Text::capitalize("\u{1F600}"));
+    }
+
     private function expectRule(ErrorKind $kind, string $rule, \Closure $call): void
     {
         try {

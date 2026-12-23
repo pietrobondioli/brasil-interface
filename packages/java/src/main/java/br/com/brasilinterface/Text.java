@@ -53,6 +53,14 @@ public final class Text {
       throw new BrasilInterfaceException(
           ErrorKind.INVALID_INPUT, fn, "text.R5", fn + ": value is over 256 code points");
     }
+    // C-NORM-1: a lone surrogate is not text. A valid pair reads as one code point, above the
+    // surrogate range.
+    if (value
+        .codePoints()
+        .anyMatch(c -> c >= Character.MIN_SURROGATE && c <= Character.MAX_SURROGATE)) {
+      throw new BrasilInterfaceException(
+          ErrorKind.INVALID_INPUT, fn, "text.R5", fn + ": value has a lone surrogate");
+    }
     return value;
   }
 }

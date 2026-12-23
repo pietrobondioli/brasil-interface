@@ -53,4 +53,11 @@ class TextTest {
     assertEquals("text.R5", error.getRule());
     assertThrows(BrasilInterfaceException.class, () -> Text.removeAccents(null));
   }
+
+  @Test
+  void aLoneSurrogateIsNotTextButAPairIs() {
+    assertThrows(BrasilInterfaceException.class, () -> Text.capitalize("\uD800a"));
+    assertThrows(BrasilInterfaceException.class, () -> Text.removeAccents("a\uDC00"));
+    assertEquals(ASTRAL, Text.capitalize(ASTRAL));
+  }
 }

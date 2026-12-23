@@ -1,6 +1,7 @@
 # Copyright 2023-2026 Pietro Bondioli
 """Text: the first letter in upper case, and no accents on Portuguese letters (text.R1 to R5)."""
 
+import re
 from typing import Final
 
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
@@ -20,10 +21,16 @@ _BASE: Final = str.maketrans(
 )
 
 
+_SURROGATE: Final = re.compile(r"[\ud800-\udfff]")  # C-NORM-1: a lone surrogate is not text
+
+
 def _text(fn: str, value: object) -> str:
     """Return the value, or raise invalid_input if it is not text or is over 256 code points."""
     if not isinstance(value, str) or len(value) > _MAX_CODE_POINTS:
         msg = f"{fn}: value is not text of 256 code points or fewer"
+        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg, rule="text.R5")
+    if _SURROGATE.search(value):
+        msg = f"{fn}: value has a lone surrogate"
         raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg, rule="text.R5")
     return value
 

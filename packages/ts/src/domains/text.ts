@@ -27,6 +27,12 @@ function textOf(fn: string, value: unknown): string {
       rule: "text.R5",
     });
   }
+  if (/\p{Cs}/u.test(value)) {
+    // A lone surrogate is not text (C-NORM-1). A valid pair is one code point, not Cs.
+    throw new BrasilInterfaceError("invalid_input", fn, `${fn}: value has a lone surrogate`, {
+      rule: "text.R5",
+    });
+  }
   return value;
 }
 

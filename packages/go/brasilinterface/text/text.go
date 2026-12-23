@@ -64,8 +64,12 @@ func RemoveAccents(value string) (string, error) {
 	return string(out), nil
 }
 
-// textOf is value when it has at most 256 code points, or invalid_input for fn (text.R5). It is not trimmed.
+// textOf is value when it is valid UTF-8 with at most 256 code points, or invalid_input for fn (text.R5). It is not
+// trimmed. Bytes that are not UTF-8, encoded surrogates included, are not text (C-NORM-1).
 func textOf(fn, value string) (string, error) {
+	if !utf8.ValidString(value) {
+		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", "text.R5", "value is not valid UTF-8")
+	}
 	if utf8.RuneCountInString(value) > maxRunes {
 		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", "text.R5", "value is over 256 code points")
 	}
