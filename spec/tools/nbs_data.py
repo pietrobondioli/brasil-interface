@@ -181,7 +181,7 @@ def hyphen_join(text: str) -> str:
 
 
 def flat(text: str) -> str:
-    """Return the text on one line. A page footer is dropped, since a title may run over it; a page head is a barrier."""
+    """Return the text on one line. A page footer is dropped (a title may run over it); a page head is a barrier."""
     lines = ["\x00" if PAGE_HEAD.match(line) else line for line in text.splitlines() if not FOOTER.match(line)]
     return hyphen_join(norm("\n".join(lines)))
 
@@ -206,7 +206,9 @@ def main() -> None:
         return
     if OUT_TABLE.read_bytes() != table_text.encode("utf-8") or OUT_CHANGES.read_bytes() != changes_text.encode("utf-8"):
         sys.exit("nbs_data: spec/data/nbs.json or nbs.changes.md does not equal the archived copies; run with --write")
-    sys.stdout.write(f"nbs_data: spec/data/nbs.json equals the archived copies ({EXPECTED_USED} used, {len(EXPLAINED)} out)\n")
+    sys.stdout.write(
+        f"nbs_data: spec/data/nbs.json equals the archived copies ({EXPECTED_USED} used, {len(EXPLAINED)} out)\n"
+    )
 
 
 if __name__ == "__main__":
