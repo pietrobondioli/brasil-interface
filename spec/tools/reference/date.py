@@ -120,6 +120,7 @@ class Calendar:
     """Business days for one scope (date.R17). Holidays are worked out once per year."""
 
     def __init__(self, rs: list[dict[str, Any]]) -> None:
+        """Keep the holiday rules of the scope."""
         self.rs = rs
         self.years: dict[int, set[dt.date]] = {}
 
@@ -144,8 +145,8 @@ def is_business_day(contract: dict[str, Any], value: object, opts: dict[str, Any
     return d is not None and cal.business(d)
 
 
-def shift(contract: dict[str, Any], args: list[object], opts: dict[str, Any], step: int) -> dict[str, JSON]:
-    """date.addBusinessDays (step 1) and date.subBusinessDays (step -1): the n-th business day from the date (R18, R19)."""
+def shift(contract: dict[str, Any], args: list[object], opts: dict[str, Any], step: int) -> dict[str, object]:
+    """Give the n-th business day from the date: addBusinessDays (step 1), subBusinessDays (-1). R18, R19."""
     cal = Calendar(scope(contract, opts))  # options first (C-SIG-12)
     n = args[1]
     if not isinstance(n, int) or isinstance(n, bool) or n < 0:
@@ -177,6 +178,17 @@ def difference(contract: dict[str, Any], args: list[object], opts: dict[str, Any
     return sign * sum(cal.business(dt.date.fromordinal(o)) for o in range(lo.toordinal() + 1, hi.toordinal() + 1))
 
 
+def business(op: str, contract: dict[str, Any], args: list[object], opts: dict[str, Any]) -> dict[str, object] | None:
+    """Answer one business-day case, or None when `op` is not a business-day function."""
+    if op == "isBusinessDay":
+        return {"returns": is_business_day(contract, args[0], opts)}
+    if op in ("addBusinessDays", "subBusinessDays"):
+        return shift(contract, args, opts, 1 if op == "addBusinessDays" else -1)
+    if op == "differenceInBusinessDays":
+        return {"returns": difference(contract, args, opts)}
+    return None
+
+
 def answer(contract: dict[str, Any], case: dict[str, Any]) -> dict[str, object] | None:
     """Answer one date case with `returns`, or with the error kind it raises."""
     op = case["fn"].split(".")[1]
@@ -187,12 +199,7 @@ def answer(contract: dict[str, Any], case: dict[str, Any]) -> dict[str, object] 
             return {"returns": is_holiday(contract, args[0], opts)}
         if op == "getHolidays":
             return {"returns": get_holidays(contract, args[0], opts)}
-        if op == "isBusinessDay":
-            return {"returns": is_business_day(contract, args[0], opts)}
-        if op in ("addBusinessDays", "subBusinessDays"):
-            return shift(contract, args, opts, 1 if op == "addBusinessDays" else -1)
-        if op == "differenceInBusinessDays":
-            return {"returns": difference(contract, args, opts)}
+        return business(op, contract, args, opts)
     except RefError as e:
         return {"error": {"kind": e.kind}}
     return None
