@@ -14,7 +14,7 @@ public enum Fourteen
     Catorze,
 }
 
-/// <summary>Brazilian money: the R$ form, and the amount in words (currency.R1 to R19).</summary>
+/// <summary>Brazilian money: the R$ form, and the amount in words (currency.R1 to R23).</summary>
 public static class Currency
 {
     private const int MaxDigits = 12; // R16: below one trillion

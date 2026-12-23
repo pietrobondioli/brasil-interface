@@ -1,5 +1,5 @@
 # Copyright 2023-2026 Pietro Bondioli
-"""Amounts of money as text: the R$ mask and the amount in words (currency.R1 to R19)."""
+"""Amounts of money as text: the R$ mask and the amount in words (currency.R1 to R23)."""
 
 import re
 from typing import Final, Literal

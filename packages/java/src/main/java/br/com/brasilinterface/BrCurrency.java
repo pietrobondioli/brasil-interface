@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.jspecify.annotations.Nullable;
 
-/** Brazilian real amounts: the formatted value and the words (currency.R1 to R19). */
+/** Brazilian real amounts: the formatted value and the words (currency.R1 to R23). */
 public final class BrCurrency {
   private static final String[] UNITS = {
     "",

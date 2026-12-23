@@ -1,4 +1,4 @@
-// Package currency formats amounts in reais and writes them in Portuguese words (currency.R1 to R19).
+// Package currency formats amounts in reais and writes them in Portuguese words (currency.R1 to R23).
 //
 // An amount is a decimal string: ASCII digits, an optional point, and one or two digits after it. Money is
 // never a float, and nothing is rounded.

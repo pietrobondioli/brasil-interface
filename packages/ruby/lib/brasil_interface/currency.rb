@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module BrasilInterface
-  # Currency: amounts as text, in reais with two centavos (currency.R1 to R19).
+  # Currency: amounts as text, in reais with two centavos (currency.R1 to R23).
   module Currency
     # Index 0 is empty, so a word is found by its number.
     UNITS = ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"].freeze
