@@ -203,26 +203,46 @@
       }
      ]
     },
-        "printed": {
-      "oneOf": [
-        {"type": "null"},
-        {
-          "type": "object",
-          "required": ["separator", "after"],
-          "additionalProperties": false,
-          "properties": {
-            "separator": {"type": "string", "minLength": 1, "maxLength": 1},
-            "after": {
-              "oneOf": [
-                {"type": "integer", "minimum": 1},
-                {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 1, "uniqueItems": true}
-              ]
-            }
+    "printed": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "required": [
+        "separator",
+        "after"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "separator": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 1
+        },
+        "after": {
+         "oneOf": [
+          {
+           "type": "integer",
+           "minimum": 1
+          },
+          {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1,
+           "uniqueItems": true
           }
+         ]
         }
-      ]
+       }
+      }
+     ]
     },
-"padding": {
+    "padding": {
      "oneOf": [
       {
        "type": "null"
