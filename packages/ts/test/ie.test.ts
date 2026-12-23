@@ -61,7 +61,10 @@ describe("ie.generate", () => {
 
   it("raises unsupported for every UF whose rules are on hold", () => {
     for (const uf of UFS_ON_HOLD) {
-      expect(thrown(() => ie.generate({ uf }))).toMatchObject({ kind: "unsupported", rule: "ie.R1" });
+      expect(thrown(() => ie.generate({ uf }))).toMatchObject({
+        kind: "unsupported",
+        rule: "ie.R1",
+      });
     }
   });
 
