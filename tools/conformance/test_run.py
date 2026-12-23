@@ -195,6 +195,33 @@ def test_run_marks_crashing_functions_missing(
     assert results["functions"]["cpf.isValid"] == "missing"
 
 
+@pytest.mark.usefixtures("root")
+def test_run_names_the_case_when_an_eval_process_dies(
+    program: Callable[[str, str], list[str]],
+    package: Callable[[str, list[str], list[str]], Path],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A process that dies on a case is reported with that case, not with its exit code at close."""
+    pkg = package("pkg", program("dies.py", "sys.stdin.readline()\nsys.exit(3)\n"), [])
+    monkeypatch.setattr(sys, "argv", ["run", str(pkg), "--domains", "cpf"])
+    with pytest.raises(RuntimeError, match=r"^eval process died on case cpf\.") as exc:
+        run.main()
+    assert "exited, or gave no answer" in str(exc.value.__cause__)
+
+
+@pytest.mark.usefixtures("root")
+def test_run_fails_when_an_eval_process_crashes_after_its_last_answer(
+    program: Callable[[str, str], list[str]],
+    package: Callable[[str, list[str], list[str]], Path],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Every case passes, but the process exits 3 at the end: the run still fails."""
+    pkg = package("pkg", program("late.py", "from tools.contract.eval import main\nmain()\nsys.exit(3)\n"), [])
+    monkeypatch.setattr(sys, "argv", ["run", str(pkg), "--domains", "cpf"])
+    with pytest.raises(RuntimeError, match="exited with code 3"):
+        run.main()
+
+
 def test_run_fails_a_library_whose_error_lacks_the_fields(
     root: Path,
     program: Callable[[str, str], list[str]],

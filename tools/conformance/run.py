@@ -155,15 +155,24 @@ def evaluate(
         ev = idle.get()
         try:
             return replayed(ev, case, replay, oracle=oracle) if "fixture" in case else check(ev, case, oracle=oracle)
+        except RuntimeError as exc:  # an eval process that died: name the case it was running
+            msg = f"eval process died on case {case['id']}: {exc}"
+            raise RuntimeError(msg) from exc
         finally:
             idle.put(ev)
 
+    completed = False
     try:
         with ThreadPoolExecutor(max_workers=WORKERS) as pool:
             yield from pool.map(run_case, cases)
+        completed = True
     finally:
         for proc in procs:
-            proc.close()
+            try:
+                proc.close()
+            except RuntimeError:
+                if completed:  # otherwise a case error is on its way out, and it is the one to show
+                    raise
 
 
 def record(status: dict[str, str], counts: dict[str, int], case: Case, reason: str | None) -> None:
