@@ -8,10 +8,10 @@ defmodule BrasilInterface.BrDate do
   whose rows are on hold raises `unsupported` for every date.
   """
 
+  alias BrasilInterface.BrDate.Words
   alias BrasilInterface.Data
   alias BrasilInterface.Error
   alias BrasilInterface.IsoDate
-  alias BrasilInterface.Number
   alias BrasilInterface.Options
   alias BrasilInterface.Uf
 
@@ -179,7 +179,7 @@ defmodule BrasilInterface.BrDate do
       {false, years}
     else
       {holidays, years} = holidays_of(rows, IsoDate.from_day(day).year, years)
-      {not MapSet.member?(holidays, IsoDate.iso(day)), years}
+      {IsoDate.iso(day) not in holidays, years}
     end
   end
 
@@ -193,48 +193,18 @@ defmodule BrasilInterface.BrDate do
           rows
           |> Enum.map(&date_of(&1, year))
           |> Enum.reject(&is_nil/1)
-          |> MapSet.new()
 
         {holidays, Map.put(years, year, holidays)}
     end
   end
 
-  @months ~w(janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro)
-
   @doc "The date written out in words, in lower case: `2024-03-02` is `dois de março de dois mil e vinte e quatro` (date.R22)."
   @spec convert_to_words(term()) :: {:ok, String.t()} | {:error, Error.t()}
-  def convert_to_words(value) do
-    case IsoDate.parse_day(value) do
-      nil ->
-        {:error,
-         Error.new(
-           :invalid_input,
-           "date.convertToWords",
-           "date.convertToWords: value is not an ISO date",
-           "date.R21"
-         )}
-
-      _day ->
-        {:ok, words(value)}
-    end
-  end
+  defdelegate convert_to_words(value), to: Words
 
   @doc "Like `convert_to_words/1`, raising on error."
   @spec convert_to_words!(term()) :: String.t()
-  def convert_to_words!(value) do
-    value
-    |> convert_to_words()
-    |> Error.unwrap!()
-  end
-
-  defp words(<<year::binary-size(4), "-", month::binary-size(2), "-", day::binary-size(2)>>) do
-    day_words =
-      if String.to_integer(day) == 1, do: "primeiro", else: Number.convert_to_words!(day)
-
-    month_name = Enum.at(@months, String.to_integer(month) - 1)
-    year_words = Number.convert_to_words!(year)
-    "#{day_words} de #{month_name} de #{year_words}"
-  end
+  defdelegate convert_to_words!(value), to: Words
 
   defp holiday_in([uf, _rule, _from, _until, _answer, name] = row, year) do
     case date_of(row, year) do
