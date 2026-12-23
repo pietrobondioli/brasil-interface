@@ -25,6 +25,21 @@
     "padding": null,
     "mask": null
   },
+  "constraints": [
+    {
+      "positions": [
+        1,
+        2,
+        3
+      ],
+      "in": [
+        "978",
+        "979"
+      ],
+      "rule": "isbn.R3",
+      "parseAndFormat": true
+    }
+  ],
   "types": {
     "IsbnInfo": {
       "canonical": "string",

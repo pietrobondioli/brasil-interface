@@ -267,7 +267,7 @@ def check(
     if s is None:
         return "", "shape"
     for c in contract.get("constraints", []):
-        if full and "".join(s[p - 1] for p in c["positions"]) not in c["in"]:
+        if (full or c.get("parseAndFormat")) and "".join(s[p - 1] for p in c["positions"]) not in c["in"]:
             return s, "shape"
     if full and norm.get("rejectAllSame") and len(set(s)) == 1:  # C-SIG-6: a shape error, not a check-digit one
         return s, "shape"
