@@ -18,7 +18,7 @@ module BrasilInterface
       "brasilApi.registroBrAvailability" => [->(args, opts) { BrasilApi.public_send(:registro_br_availability, *args, **opts) }, %w[baseUrl timeout userAgent]],
       "brasilApi.rates" => [->(_args, opts) { BrasilApi.public_send(:rates, **opts) }, %w[baseUrl timeout userAgent]],
       "brasilApi.cptec" => [->(args, opts) { BrasilApi.public_send(:cptec, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "cep.getAddressInfo" => [->(args, opts) { Cep.public_send(:get_address_info, *args, **opts) }, %w[provider baseUrl timeout userAgent]],
+      "cep.getAddressInfo" => [->(args, opts) { Cep.public_send(:get_address_info, *args, **opts.to_h { |k, v| [k, (v.is_a?(String) && %i[provider].include?(k)) ? v.to_sym : v] }) }, %w[provider baseUrl timeout userAgent]],
       "cep.getInfoByAddress" => [->(args, opts) { Cep.public_send(:get_info_by_address, *args, **opts) }, %w[baseUrl timeout userAgent]],
       "ibge.listStates" => [->(_args, opts) { Ibge.public_send(:list_states, **opts) }, %w[baseUrl timeout userAgent]],
       "ibge.listRegions" => [->(_args, opts) { Ibge.public_send(:list_regions, **opts) }, %w[baseUrl timeout userAgent]],

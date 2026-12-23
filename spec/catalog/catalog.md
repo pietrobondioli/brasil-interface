@@ -25,17 +25,17 @@ Provenance: consensus 136, convention 3, official 62, unverified 21.
 | `bcbSgs.cdi` | network | apis | pending | unverified |  |  | ship | new | DEC-52, DEC-67. |
 | `bcbPtax.getRate` | network | apis | pending | unverified |  |  | ship | new | DEC-52. Olinda OData; parameter names differ by function; host not pinned. Argument lead: date, currency. |
 | `bcbFocus.getExpectations` | network | apis | pending | unverified |  |  | ship | new | DEC-52. Always sets $orderby. Argument lead: indicator. |
-| `brasilApi.cnpj` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-115, DEC-120. Returns the record; 404 is not_found (not confirmed). |
-| `brasilApi.banks` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-115. Sorted by ispb. |
-| `brasilApi.ddd` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-115, DEC-120. 404 gives none. |
-| `brasilApi.holidays` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-115. Years 1900 to 2199 (the service range). |
-| `brasilApi.fipe` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-115, DEC-119. Lists the FIPE brands; the price lookup is not specified. |
-| `brasilApi.isbn` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-115, DEC-120. ISBN-10 or ISBN-13 with hyphens and spaces removed. |
-| `brasilApi.ncm` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-115. 404 (NCM_CODE_NOT_FOUND) gives none. |
-| `brasilApi.pixParticipants` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-115. Sorted by ispb. |
-| `brasilApi.registroBrAvailability` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-66, DEC-115, DEC-121. Availability lookup, not RDAP. |
-| `brasilApi.rates` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-115, DEC-123. Values are decimal. |
-| `brasilApi.cptec` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-115, DEC-122. Forecast by city id (not a city search). 404 gives none. |
+| `brasilApi.cnpj` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157, DEC-162. Returns the record; 404 is not_found (not confirmed). |
+| `brasilApi.banks` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157. Sorted by ispb. |
+| `brasilApi.ddd` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157, DEC-162. 404 gives none. |
+| `brasilApi.holidays` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157. Years 1900 to 2199 (the service range). |
+| `brasilApi.fipe` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157, DEC-161. Lists the FIPE brands; the price lookup is not specified. |
+| `brasilApi.isbn` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157, DEC-162. ISBN-10 or ISBN-13 with hyphens and spaces removed. |
+| `brasilApi.ncm` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157. 404 (NCM_CODE_NOT_FOUND) gives none. |
+| `brasilApi.pixParticipants` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157. Sorted by ispb. |
+| `brasilApi.registroBrAvailability` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-66, DEC-157, DEC-163. Availability lookup, not RDAP. |
+| `brasilApi.rates` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157, DEC-165. Values are decimal. |
+| `brasilApi.cptec` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157, DEC-164. Forecast by city id (not a city search). 404 gives none. |
 | `transparencia.sanctions` | network | apis | pending | unverified |  |  | **hold (DEC-54)** | new | v1.1 only, behind a user key; no CPF/NIS lookup until a legal read. |
 | `transparencia.spending` | network | apis | pending | unverified |  |  | **hold (DEC-54)** | new | v1.1 only. |
 | `camara.deputies` | network | apis | pending | unverified |  |  | **hold (DEC-68)** | new | v1.1. |
@@ -256,7 +256,7 @@ Provenance: consensus 136, convention 3, official 62, unverified 21.
 | `areaCode.listByState` | list | core | uncontracted | official | read | anatel-pgcn, anatel-res-749-2022, dr-a11 | ship | yes | 67 DDDs; Anatel acts not read by us (520/challenge). |
 | `cep.format` | format | core | written | official | read | correios-guia-enderecamento, dr-parte | ship | yes | Format from Correios guide (title read); CEP ranges per UF not read. |
 | `cep.generate` | generate | core | written | consensus | unconfirmed | correios-guia-enderecamento, dr-parte | ship | yes | Generates a CEP that meets R1-R3 (R7). It is not guaranteed to fall in a UF range: generate does not draw from data.cepRanges (DEC-153, R8). Format from the Correios guide (title read). Test data only. |
-| `cep.getAddressInfo` | network | apis | written | consensus | cited | viacep, brasilapi | ship | yes | Provider option viaCep (default) or brasilApi (DEC-116). Record CepAddress (DEC-117). Unknown CEP gives none (R19 ViaCEP, R20 BrasilAPI 404, DEC-118). |
+| `cep.getAddressInfo` | network | apis | written | consensus | cited | viacep, brasilapi | ship | yes | Provider option viaCep (default) or brasilApi (DEC-158). Record CepAddress (DEC-159). Unknown CEP gives none (R26 ViaCEP, R27 BrasilAPI 404, DEC-160). |
 | `cep.getInfoByAddress` | network | apis | written | consensus | cited | viacep | ship | yes | ViaCEP search by UF, city and street; at least 3 characters for city and street (R13); up to 50 results (R14). |
 | `cep.getState` | inspect | core | uncontracted | consensus | unconfirmed | correios-guia-enderecamento, receita-cnpj-estabelecimentos, cnes-base-dados, receita-dados-publicos-cnpj, cep-crosscheck-sites | ship | yes | DEC-135, DEC-151 to DEC-152. Values from the Receita CNPJ and CNES totals (DEC-151), not from the Correios page. 31 unsettled runs raise unsupported. No contract yet. |
 | `cep.isValid` | predicate | core | written | consensus | cited | correios-guia-enderecamento, dr-parte | ship | yes | Format from Correios guide (title read); CEP ranges per UF not read. |

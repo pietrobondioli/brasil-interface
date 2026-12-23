@@ -8,7 +8,7 @@ module BrasilInterface
 
     VIA_CEP = "https://viacep.com.br"
     BRASIL_API = "https://brasilapi.com.br"
-    PROVIDERS = {"viaCep" => VIA_CEP, "brasilApi" => BRASIL_API}.freeze
+    PROVIDERS = {viaCep: VIA_CEP, brasilApi: BRASIL_API}.freeze
     SEPARATORS = /[.\- ]/
     EIGHT_DIGITS = /\A[0-9]{8}\z/
     # The shortest city or street a search takes (R13).
@@ -18,16 +18,16 @@ module BrasilInterface
 
     module_function
 
-    # The address of one CEP, or nil when the provider does not have it (R11, R26, R27). `provider` is viaCep (the
-    # default) or brasilApi, and `base_url` is that provider's address unless given (R23, DEC-158).
-    def get_address_info(value, provider: "viaCep", base_url: PROVIDERS[provider], timeout: Apis::Http::DEFAULT_TIMEOUT,
+    # The address of one CEP, or nil when the provider does not have it (R11, R26, R27). `provider` is :viaCep (the
+    # default) or :brasilApi, and `base_url` is that provider's address unless given (R23, DEC-158).
+    def get_address_info(value, provider: :viaCep, base_url: PROVIDERS[provider], timeout: Apis::Http::DEFAULT_TIMEOUT,
       user_agent: Apis::Http::USER_AGENT)
       fn = "cep.getAddressInfo"
       raise ApiError.bad_argument(fn, "provider", "cep.R23", "provider is not viaCep or brasilApi") unless PROVIDERS.key?(provider)
 
       client = Apis::Http.client(fn, PROVIDERS.fetch(provider), base_url:, timeout:, user_agent:)
       key = Apis::Text.key_of(fn, "cep", "cep.R9", value, EIGHT_DIGITS, SEPARATORS, kind: :invalid_input)
-      if provider == "brasilApi"
+      if provider == :brasilApi
         Apis::Http.record_or_404(client, "/api/cep/v2/#{key}") { |raw| brasil_api_of(fn, raw) }
       else
         body = Apis::Http.get_json(client, "/ws/#{key}/json/")

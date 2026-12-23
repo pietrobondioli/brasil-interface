@@ -3386,7 +3386,7 @@
     "viacep",
     "brasilapi"
    ],
-   "note": "Provider option viaCep (default) or brasilApi (DEC-116). Record CepAddress (DEC-117). Unknown CEP gives none (R19 ViaCEP, R20 BrasilAPI 404, DEC-118)."
+   "note": "Provider option viaCep (default) or brasilApi (DEC-158). Record CepAddress (DEC-159). Unknown CEP gives none (R26 ViaCEP, R27 BrasilAPI 404, DEC-160)."
   },
   {
    "id": "cep.getInfoByAddress",
@@ -4212,7 +4212,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-115, DEC-120. Returns the record; 404 is not_found (not confirmed)."
+   "note": "DEC-53, DEC-157, DEC-162. Returns the record; 404 is not_found (not confirmed)."
   },
   {
    "id": "brasilApi.banks",
@@ -4231,7 +4231,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-115. Sorted by ispb."
+   "note": "DEC-53, DEC-157. Sorted by ispb."
   },
   {
    "id": "brasilApi.ddd",
@@ -4250,7 +4250,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-115, DEC-120. 404 gives none."
+   "note": "DEC-53, DEC-157, DEC-162. 404 gives none."
   },
   {
    "id": "brasilApi.holidays",
@@ -4269,7 +4269,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-115. Years 1900 to 2199 (the service range)."
+   "note": "DEC-53, DEC-157. Years 1900 to 2199 (the service range)."
   },
   {
    "id": "brasilApi.fipe",
@@ -4288,7 +4288,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-115, DEC-119. Lists the FIPE brands; the price lookup is not specified."
+   "note": "DEC-53, DEC-157, DEC-161. Lists the FIPE brands; the price lookup is not specified."
   },
   {
    "id": "brasilApi.isbn",
@@ -4307,7 +4307,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-115, DEC-120. ISBN-10 or ISBN-13 with hyphens and spaces removed."
+   "note": "DEC-53, DEC-157, DEC-162. ISBN-10 or ISBN-13 with hyphens and spaces removed."
   },
   {
    "id": "brasilApi.ncm",
@@ -4326,7 +4326,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-115. 404 (NCM_CODE_NOT_FOUND) gives none."
+   "note": "DEC-53, DEC-157. 404 (NCM_CODE_NOT_FOUND) gives none."
   },
   {
    "id": "brasilApi.pixParticipants",
@@ -4345,7 +4345,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-115. Sorted by ispb."
+   "note": "DEC-53, DEC-157. Sorted by ispb."
   },
   {
    "id": "brasilApi.registroBrAvailability",
@@ -4364,7 +4364,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-66, DEC-115, DEC-121. Availability lookup, not RDAP."
+   "note": "DEC-53, DEC-66, DEC-157, DEC-163. Availability lookup, not RDAP."
   },
   {
    "id": "brasilApi.rates",
@@ -4383,7 +4383,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-115, DEC-123. Values are decimal."
+   "note": "DEC-53, DEC-157, DEC-165. Values are decimal."
   },
   {
    "id": "brasilApi.cptec",
@@ -4402,7 +4402,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-115, DEC-122. Forecast by city id (not a city search). 404 gives none."
+   "note": "DEC-53, DEC-157, DEC-164. Forecast by city id (not a city search). 404 gives none."
   },
   {
    "id": "transparencia.sanctions",

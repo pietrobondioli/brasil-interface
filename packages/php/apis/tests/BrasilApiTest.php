@@ -141,6 +141,15 @@ final class BrasilApiTest extends TestCase
         }
     }
 
+    public function testTextThatIsTooLongAndNotValidUtf8IsInvalidArgument(): void
+    {
+        Http::$transport = static function (): never {
+            self::fail('a request was made');
+        };
+        // C-NORM-8 runs before the UTF-8 check, so the length decides the kind in every client.
+        $this->expectKind(ApiErrorKind::InvalidArgument, fn() => BrasilApi::ddd(str_repeat("\xFF", 300), baseUrl: self::BASE));
+    }
+
     public function testA400WithNoRefusalIsUpstream(): void
     {
         $this->answer('{}', 400);

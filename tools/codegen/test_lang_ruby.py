@@ -63,6 +63,19 @@ def test_entry_with_parameters_and_options_splats_both() -> None:
     )
 
 
+def test_entry_turns_a_wire_enum_option_into_a_symbol() -> None:
+    fn = make_fn(options=[model.Option("provider", "enum<viaCep,brasilApi>", default="viaCep")])
+    assert ruby.entry(make_domain([], kind="network"), fn) == (
+        '"demo.check" => [->(args, opts) { Demo.public_send(:check?, *args, '
+        '**opts.to_h { |k, v| [k, (v.is_a?(String) && %i[provider].include?(k)) ? v.to_sym : v] }) }, %w[provider]]'
+    )
+
+
+def test_core_enum_options_stay_strings() -> None:
+    fn = make_fn(options=[model.Option("mode", "enum<permissive,strict>", default="strict")])
+    assert "**opts)" in ruby.entry(make_domain([]), fn)
+
+
 def test_entry_without_parameters_or_options_takes_no_arguments() -> None:
     fn = make_fn(kind="generate", op="make", params=[])
     assert ruby.entry(make_domain([]), fn) == '"demo.make" => [->(_args, _opts) { Demo.public_send(:make) }, %w[]]'

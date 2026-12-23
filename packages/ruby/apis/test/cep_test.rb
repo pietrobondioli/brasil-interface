@@ -21,7 +21,13 @@ class ApisCepTest < Minitest::Test
   end
 
   def test_an_unknown_provider_is_invalid_argument_before_any_request
-    error = with_reply(ok("{}")) { assert_raises(ApiError) { Cep.get_address_info("01001000", provider: "cepAberto") } }
+    error = with_reply(ok("{}")) { assert_raises(ApiError) { Cep.get_address_info("01001000", provider: :cepAberto) } }
+
+    assert_equal [:invalid_argument, "provider", "cep.R23"], [error.kind, error.field, error.rule]
+  end
+
+  def test_a_provider_given_as_a_string_is_invalid_argument_even_when_it_is_a_provider
+    error = with_reply(ok("{}")) { assert_raises(ApiError) { Cep.get_address_info("01001000", provider: "brasilApi") } }
 
     assert_equal [:invalid_argument, "provider", "cep.R23"], [error.kind, error.field, error.rule]
   end
@@ -47,7 +53,7 @@ class ApisCepTest < Minitest::Test
 
   def test_a_brasilapi_cep_that_is_not_eight_digits_is_upstream
     error = with_reply(ok('{"cep": "1", "state": "SP", "city": "x", "neighborhood": "", "street": ""}')) do
-      assert_raises(ApiError) { Cep.get_address_info("01001000", provider: "brasilApi") }
+      assert_raises(ApiError) { Cep.get_address_info("01001000", provider: :brasilApi) }
     end
 
     assert_equal :upstream, error.kind

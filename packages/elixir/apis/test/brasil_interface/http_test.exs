@@ -211,7 +211,9 @@ defmodule BrasilInterface.Apis.HttpTest do
     assert {:error, %Error{kind: :upstream}} = Http.get(client, "/x")
 
     # httpc would resend at once on its own; the client waits 1 s and then 2 s, and nothing more.
-    assert [_first, _second, _third] = accepted_times()
+    assert [first, second, third] = accepted_times()
+    assert_in_delta second - first, 1000, 250
+    assert_in_delta third - second, 2000, 250
     Process.exit(server, :kill)
   end
 
