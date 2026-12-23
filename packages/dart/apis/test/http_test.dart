@@ -2,9 +2,11 @@
 // cannot show (refused connections, truncated bodies, timeouts, the default
 // host). The other cases, retries included, run in conformance_test.dart.
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:brasil_interface_apis/bcb_sgs.dart' as bcb_sgs;
+import 'package:brasil_interface_apis/brasil_api.dart' as brasil_api;
 import 'package:brasil_interface_apis/ibge.dart' as ibge;
 import 'package:brasil_interface_apis/src/errors.dart';
 import 'package:brasil_interface_apis/src/http.dart';
@@ -16,6 +18,7 @@ Future<({Uri url, int Function() requests})> _serve({
   int status = 200,
   Map<String, String> headers = const {},
   String body = '[]',
+  List<int>? bytes,
 }) async {
   final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
   var count = 0;
@@ -23,7 +26,7 @@ Future<({Uri url, int Function() requests})> _serve({
     count++;
     request.response.statusCode = status;
     headers.forEach(request.response.headers.set);
-    request.response.write(body);
+    request.response.add(bytes ?? utf8.encode(body));
     unawaited(request.response.close());
   });
   addTearDown(() => server.close(force: true));
@@ -339,6 +342,142 @@ void main() {
         'https://servicodados.ibge.gov.br/api/v1/localidades/estados',
       );
     });
+  });
+  group('shared client, decisions 340 to 350', () {
+    const tenMib = 10 * 1024 * 1024; // DEC-340: 10 MiB, before decoding
+
+    test(
+      'a 2xx body that is not UTF-8 is upstream, sent once (DEC-341)',
+      () async {
+        final server = await _serve(bytes: [0x5b, 0x22, 0xff, 0x22, 0x5d]);
+        final c = clientOf(
+          'x.y',
+          'https://h',
+          baseUrl: '${server.url}',
+          timeout: const Duration(seconds: 5),
+        );
+        final e = await _failure(get(c, '/x'));
+        expect(e.kind, ErrorKind.upstream);
+        expect(server.requests(), 1);
+      },
+    );
+
+    test('a 2xx body over 10 MiB is upstream, sent once (DEC-340)', () async {
+      final bytes = [0x5b, ...List.filled(tenMib, 0x20), 0x5d];
+      final server = await _serve(bytes: bytes);
+      final e = await _failure(ibge.listRegions(baseUrl: '${server.url}'));
+      expect(e.kind, ErrorKind.upstream);
+      expect(server.requests(), 1);
+    });
+
+    test(
+      'a 404 body over 10 MiB is upstream, not not_found (DEC-340)',
+      () async {
+        final bytes = [0x5b, ...List.filled(tenMib, 0x20), 0x5d];
+        final server = await _serve(status: 404, bytes: bytes);
+        final e = await _failure(ibge.listStates(baseUrl: '${server.url}'));
+        expect(e.kind, ErrorKind.upstream);
+      },
+    );
+
+    test('a retry-after count above 2147483647 gives no wait (DEC-343)', () {
+      expect(retryAfterOf('2147483647'), const Duration(seconds: 2147483647));
+      expect(retryAfterOf('2147483648'), isNull);
+      expect(retryAfterOf('99999999999'), isNull);
+    });
+
+    test('an HTTP date gives whole seconds (DEC-343)', () {
+      final ahead = HttpDate.format(
+        DateTime.now().toUtc().add(const Duration(minutes: 5)),
+      );
+      final wait = retryAfterOf(ahead)!;
+      expect(wait.inMilliseconds % 1000, 0);
+    });
+
+    test('a leap second gives no wait (DEC-344)', () {
+      expect(retryAfterOf('Sun, 06 Nov 1994 08:49:60 GMT'), isNull);
+    });
+
+    test(
+      'a lone surrogate in a code is invalid_input, no request (DEC-342)',
+      () async {
+        final server = await _serve();
+        final e = await _failure(
+          ibge.getMunicipality('\uD800550308', baseUrl: '${server.url}'),
+        );
+        expect(e.kind, ErrorKind.invalidInput);
+        expect(server.requests(), 0);
+      },
+    );
+
+    test(
+      '257 code points with lone surrogates are over the cap (DEC-345)',
+      () async {
+        final e = await _failure(
+          brasil_api.cnpj('\uD800' * 257, baseUrl: 'http://127.0.0.1:9'),
+        );
+        expect(e.message, contains('over 256'));
+      },
+    );
+
+    test(
+      'the characters of C-NET-2 reach the service as given (DEC-348)',
+      () async {
+        final server = await _serve();
+        final base = '${server.url}/a{b}|c^d`e"f<g>h\\i';
+        await ibge.listRegions(baseUrl: base);
+        expect(server.requests(), 1);
+      },
+    );
+
+    test('ASCII scheme case, `_` host and IPv6 host pass (DEC-349, 350)', () {
+      for (final url in [
+        'HTTPS://h.example',
+        'http://my_host.example:8080',
+        'http://[::1]:8080',
+      ]) {
+        expect(
+          () => clientOf(
+            'x.y',
+            'https://h',
+            baseUrl: url,
+            timeout: const Duration(seconds: 1),
+          ),
+          returnsNormally,
+          reason: url,
+        );
+      }
+    });
+
+    test('a non-ASCII letter in the scheme is refused (DEC-349)', () {
+      expect(
+        () => clientOf(
+          'x.y',
+          'https://h',
+          baseUrl: 'https://\u017F.example',
+          timeout: const Duration(seconds: 1),
+        ),
+        throwsA(isA<BrasilInterfaceApiException>()),
+      );
+    });
+
+    test(
+      'a dropped connection is sent three times in all, never more (DEC-347)',
+      () async {
+        final socket = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+        addTearDown(socket.close);
+        var accepted = 0;
+        socket.listen((conn) {
+          accepted++;
+          conn.destroy();
+        });
+        final e = await _failure(
+          ibge.listRegions(baseUrl: 'http://127.0.0.1:${socket.port}'),
+        );
+        expect(e.kind, ErrorKind.network);
+        expect(accepted, 3);
+      },
+    );
   });
 }
 

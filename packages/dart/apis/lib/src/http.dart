@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:brasil_interface_apis/src/errors.dart';
 
@@ -19,8 +20,10 @@ final RegExp _urlText = RegExp(r'^[!"$->@-~]+$');
 final RegExp _agentText = RegExp(r'^ *[!-~][ -~]*$');
 const List<String> _schemes = ['http', 'https'];
 const List<int> _retryStatus = [502, 503, 504];
-// A longer number does not fit a Duration, and no server means it.
-final RegExp _seconds = RegExp(r'^[0-9]{1,12}$');
+// Digits only. A count above the cap gives no wait (DEC-343).
+final RegExp _seconds = RegExp(r'^[0-9]+$');
+const int _maxWait = 2147483647; // seconds: the cap of DEC-343
+const int _maxBody = 10485760; // bytes, before decoding: DEC-340
 const List<String> _months = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', //
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', //
@@ -128,15 +131,22 @@ Client clientOf(
 /// for a date that does not exist.
 Duration? retryAfterOf(String header) {
   final text = header.replaceAll(RegExp(r'^[ \t]+|[ \t]+$'), '');
-  if (_seconds.hasMatch(text)) return Duration(seconds: int.parse(text));
+  if (_seconds.hasMatch(text)) {
+    final count = BigInt.parse(text); // BigInt: a long count does not overflow
+    return count > BigInt.from(_maxWait)
+        ? null
+        : Duration(seconds: count.toInt());
+  }
   final now = DateTime.now();
   for (final form in _httpDates) {
     final match = form.firstMatch(text);
     if (match == null) continue;
     final at = _instantOf(match, now.toUtc().year);
     if (at == null) return null;
-    final wait = at.difference(now);
-    return wait.isNegative ? Duration.zero : wait;
+    // Whole seconds, rounded as the other clients round (DEC-343).
+    final seconds = (at.difference(now).inMilliseconds / 1000).round();
+    if (seconds > _maxWait) return null;
+    return Duration(seconds: seconds < 0 ? 0 : seconds);
   }
   return null;
 }
@@ -221,10 +231,30 @@ Future<Reply> _exchange(HttpClient http, Client c, String path) async {
       retryAfter: retryAfterOf(header),
     );
   }
-  final text = await response
-      .transform(const Utf8Decoder(allowMalformed: true))
-      .join();
-  return Reply(status: response.statusCode, text: text);
+  final status = response.statusCode;
+  // Only a 2xx or 404 body is read (DEC-340), and it must be UTF-8 (DEC-341).
+  if (!((status >= 200 && status < 300) || status == 404)) {
+    return Reply(status: status, text: '');
+  }
+  final bytes = BytesBuilder(copy: false);
+  await for (final chunk in response) {
+    bytes.add(chunk);
+    if (bytes.length > _maxBody) {
+      throw _error(
+        ErrorKind.upstream,
+        c.fn,
+        'C-ERR-2',
+        'the body is over 10 MiB',
+      );
+    }
+  }
+  final String text;
+  try {
+    text = utf8.decode(bytes.takeBytes());
+  } on FormatException {
+    throw _error(ErrorKind.upstream, c.fn, 'C-ERR-2', 'the body is not UTF-8');
+  }
+  return Reply(status: status, text: text);
 }
 
 /// GET with the C-NET-3 retries. Gives a 2xx or 404 reply, and raises for
