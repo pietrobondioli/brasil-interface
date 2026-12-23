@@ -18,3 +18,5 @@ const PinLicensePlateGetFormat pinLicensePlateGetFormat =
 typedef PinLicensePlateConvertToMercosul = String Function(String value);
 const PinLicensePlateConvertToMercosul pinLicensePlateConvertToMercosul =
     license_plate.convertToMercosul;
+typedef PinLicensePlateParse = String Function(String value);
+const PinLicensePlateParse pinLicensePlateParse = license_plate.parse;

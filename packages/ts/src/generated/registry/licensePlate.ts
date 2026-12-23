@@ -23,4 +23,8 @@ export const entries: Readonly<Record<string, Entry>> = {
     options: [],
     call: (a) => licensePlate.convertToMercosul(a[0] as string),
   },
+  "licensePlate.parse": {
+    options: [],
+    call: (a) => licensePlate.parse(a[0] as string),
+  },
 };

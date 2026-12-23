@@ -117,4 +117,35 @@ void main() {
       expect(phone.isValid(f), isTrue);
     }
   });
+
+  test('isValidLandline and isValidMobile split by the length (R13, R14)', () {
+    expect(phone.isValidLandline('11 3333-3333'), isTrue);
+    expect(phone.isValidLandline('11 99999-9999'), isFalse);
+    expect(phone.isValidLandline('10 3333-3333'), isFalse);
+    expect(phone.isValidMobile('11 99999-9999'), isTrue);
+    expect(phone.isValidMobile('11 3333-3333'), isFalse);
+    expect(phone.isValidMobile('10 99999-9999'), isFalse);
+  });
+
+  test('isValidService takes the CNG series only (R15, R16)', () {
+    expect(phone.isValidService('300 123-4567'), isTrue);
+    expect(phone.isValidService('900 123-4567'), isTrue);
+    expect(phone.isValidService('100 123-4567'), isFalse);
+    expect(phone.isValidService('0800 123 4567'), isFalse);
+    expect(phone.isValidService('+8001234567'), isFalse);
+    expect(phone.isValidService('190'), isFalse);
+  });
+
+  test('parse gives the canonical digits and names the rule it breaks', () {
+    expect(phone.parse('(11) 99999-9999'), '11999999999');
+    expect(phone.parse('10 3333-3333'), '1033333333');
+    const fn = 'phone.parse';
+    expect(
+      () => phone.parse('+55 11 99999-9999'),
+      invalidInput(fn, 'phone.R2'),
+    );
+    expect(() => phone.parse('1133333'), invalidInput(fn, 'phone.R1'));
+    expect(() => phone.parse('11 66666-6666'), invalidInput(fn, 'phone.R4'));
+    expect(() => phone.parse('1199999999'), invalidInput(fn, 'phone.R5'));
+  });
 }

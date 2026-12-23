@@ -65,3 +65,20 @@ func TestParse(t *testing.T) {
 	_, err := cest.Parse("01.001.0")
 	wantError(t, err, fnParse, ruleR1)
 }
+
+func TestIsValidAndGet(t *testing.T) {
+	t.Parallel()
+	if !cest.IsValid("03.010.00") || cest.IsValid("01.110.00") {
+		t.Error("IsValid: want true for 03.010.00 and false for 01.110.00")
+	}
+	info, ok := cest.Get("01.001.00")
+	if !ok || info.Cest != bare || info.Segment != "Autopeças" || len(info.Items) != 1 {
+		t.Fatalf("Get(01.001.00) = %+v, %v", info, ok)
+	}
+	if item := info.Items[0]; item.Annex != "II" || item.Item != "1.0" {
+		t.Errorf("Get(01.001.00) item = %s %s, want II 1.0", item.Annex, item.Item)
+	}
+	if _, ok := cest.Get("01.110.00"); ok {
+		t.Error("Get(01.110.00) found a row, want none")
+	}
+}

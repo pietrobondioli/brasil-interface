@@ -81,12 +81,29 @@ def trim(s: str) -> str:
     return s[a:b]
 
 
+def strip_separators(n: Obj, s: str) -> str:
+    """Remove the separators anywhere (C-NORM-3), or only where the mask prints them (DEC-292, DEC-297)."""
+    if n.get("separatorsAt") == "mask":
+        mask = n["mask"]
+        if len(s) != len(mask) or any(m not in ("d", c) for c, m in zip(s, mask, strict=True)):
+            return s
+        return "".join(c for c, m in zip(s, mask, strict=True) if m == "d")
+    return "".join(c for c in s if c not in n["separators"])
+
+
 def normalise(n: Obj, value: object) -> str:
     """C-NORM-1..8 for one domain. Returns the canonical form, or raises Error(invalid_input)."""
     if not isinstance(value, str) or len(value) > CAP:
         raise Error(kind="invalid_input")
-    s = trim(value)
-    s = "".join(c for c in s if c not in n["separators"])
+    s = strip_separators(n, trim(value))
+    printed = n.get("printed")  # DEC-122, DEC-244: the printed separator counts only at its printed places
+    if printed:
+        places = printed["after"] if isinstance(printed["after"], list) else [printed["after"]]
+        dots = [i for i, c in enumerate(s) if c == printed["separator"]]
+        complete = len(s) - len(dots) in n["length"]  # a complete value carries every printed separator
+        if any(i not in places for i in dots) or (complete and dots and dots != places):
+            raise Error(kind="invalid_input")
+        s = s.replace(printed["separator"], "")
     if n.get("case") == "upper":
         s = "".join(chr(ord(c) - 32) if "a" <= c <= "z" else c for c in s)
     alpha = alphabet(n["alphabet"])
@@ -246,9 +263,24 @@ def generate(c: Obj, opts: Obj) -> str:
     return apply_mask(pick_mask(n, out), out) if opts.get("formatted") else out
 
 
+def check_prefixes(c: Obj, s: str) -> None:
+    """C-SIG-2: format and parse check the constraints marked parseAndFormat (fixed prefixes), not the check digits."""
+    for k in c.get("constraints", []):
+        if k.get("parseAndFormat") and "".join(s[p - 1] for p in k["positions"]) not in k["in"]:
+            raise Error(kind="invalid_input")
+
+
+def parse_value(c: Obj, value: object) -> str:
+    """Return the canonical form of a value that parse accepts (the shape and the prefixes, C-SIG-2)."""
+    s = normalise(c["normalisation"], value)
+    check_prefixes(c, s)
+    return s
+
+
 def format_value(c: Obj, fn: Obj, opts: Obj, value: object) -> str:
     """Format a value with the mask named by the option that is set, else the default mask."""
     s = normalise(c["normalisation"], value)
+    check_prefixes(c, s)
     mask = c["normalisation"].get("mask")
     if isinstance(mask, dict) and "position" in mask and any(o.get("mask") for o in fn.get("options", [])):
         msg = "a position-class mask cannot combine with named option masks (DEC-114)"
@@ -285,7 +317,7 @@ def call(fn_id: str, args: Sequence[object], options: Obj | None = None) -> obje
     if "unsupported" in fn["errors"] and kind == "format":
         raise Error(kind="unsupported")
     if kind == "parse":
-        return normalise(c["normalisation"], args[0])
+        return parse_value(c, args[0])
     if kind == "format":
         return format_value(c, fn, opts, args[0])
     if kind == "generate":

@@ -9,3 +9,4 @@ const _: fn() -> String = license_plate::generate;
 const _: fn(license_plate::GenerateOptions) -> String = license_plate::generate_with;
 const _: fn(&str) -> Result<license_plate::LicensePlateFormat, Error> = license_plate::get_format;
 const _: fn(&str) -> Result<String, Error> = license_plate::convert_to_mercosul;
+const _: fn(&str) -> Result<String, Error> = license_plate::parse;

@@ -11,9 +11,11 @@ mod brasil_api;
 mod caepf;
 mod cei;
 mod cep;
+mod certidao;
 mod cest;
 mod cfop;
 mod cid10;
+mod class_trib;
 mod cnh;
 mod cno;
 mod cnpj;
@@ -22,6 +24,7 @@ mod cpf;
 mod credit_card;
 mod csosn;
 mod cst;
+mod cst_ibs_cbs;
 mod currency;
 mod date;
 mod email;
@@ -35,6 +38,7 @@ mod legal_process;
 mod license_plate;
 mod municipality;
 mod nbs;
+mod ncm;
 mod nfe_key;
 mod nfse_key;
 mod passport;
@@ -45,6 +49,7 @@ mod renavam;
 mod rg;
 mod service_item;
 mod state;
+mod suframa;
 mod vin;
 mod voter_id;
 
@@ -123,9 +128,11 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     caepf::DOMAINS,
     cei::DOMAINS,
     cep::DOMAINS,
+    certidao::DOMAINS,
     cest::DOMAINS,
     cfop::DOMAINS,
     cid10::DOMAINS,
+    class_trib::DOMAINS,
     cnh::DOMAINS,
     cno::DOMAINS,
     cnpj::DOMAINS,
@@ -134,6 +141,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     credit_card::DOMAINS,
     csosn::DOMAINS,
     cst::DOMAINS,
+    cst_ibs_cbs::DOMAINS,
     currency::DOMAINS,
     date::DOMAINS,
     email::DOMAINS,
@@ -147,6 +155,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     license_plate::DOMAINS,
     municipality::DOMAINS,
     nbs::DOMAINS,
+    ncm::DOMAINS,
     nfe_key::DOMAINS,
     nfse_key::DOMAINS,
     passport::DOMAINS,
@@ -157,6 +166,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     rg::DOMAINS,
     service_item::DOMAINS,
     state::DOMAINS,
+    suframa::DOMAINS,
     vin::DOMAINS,
     voter_id::DOMAINS,
 ];
@@ -169,9 +179,11 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     caepf::COMMANDS,
     cei::COMMANDS,
     cep::COMMANDS,
+    certidao::COMMANDS,
     cest::COMMANDS,
     cfop::COMMANDS,
     cid10::COMMANDS,
+    class_trib::COMMANDS,
     cnh::COMMANDS,
     cno::COMMANDS,
     cnpj::COMMANDS,
@@ -180,6 +192,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     credit_card::COMMANDS,
     csosn::COMMANDS,
     cst::COMMANDS,
+    cst_ibs_cbs::COMMANDS,
     currency::COMMANDS,
     date::COMMANDS,
     email::COMMANDS,
@@ -193,6 +206,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     license_plate::COMMANDS,
     municipality::COMMANDS,
     nbs::COMMANDS,
+    ncm::COMMANDS,
     nfe_key::COMMANDS,
     nfse_key::COMMANDS,
     passport::COMMANDS,
@@ -203,6 +217,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     rg::COMMANDS,
     service_item::COMMANDS,
     state::COMMANDS,
+    suframa::COMMANDS,
     vin::COMMANDS,
     voter_id::COMMANDS,
 ];
@@ -215,9 +230,11 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     caepf::MCP_MEMBERS,
     cei::MCP_MEMBERS,
     cep::MCP_MEMBERS,
+    certidao::MCP_MEMBERS,
     cest::MCP_MEMBERS,
     cfop::MCP_MEMBERS,
     cid10::MCP_MEMBERS,
+    class_trib::MCP_MEMBERS,
     cnh::MCP_MEMBERS,
     cno::MCP_MEMBERS,
     cnpj::MCP_MEMBERS,
@@ -226,6 +243,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     credit_card::MCP_MEMBERS,
     csosn::MCP_MEMBERS,
     cst::MCP_MEMBERS,
+    cst_ibs_cbs::MCP_MEMBERS,
     currency::MCP_MEMBERS,
     date::MCP_MEMBERS,
     email::MCP_MEMBERS,
@@ -239,6 +257,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     license_plate::MCP_MEMBERS,
     municipality::MCP_MEMBERS,
     nbs::MCP_MEMBERS,
+    ncm::MCP_MEMBERS,
     nfe_key::MCP_MEMBERS,
     nfse_key::MCP_MEMBERS,
     passport::MCP_MEMBERS,
@@ -249,6 +268,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     rg::MCP_MEMBERS,
     service_item::MCP_MEMBERS,
     state::MCP_MEMBERS,
+    suframa::MCP_MEMBERS,
     vin::MCP_MEMBERS,
     voter_id::MCP_MEMBERS,
 ];
@@ -364,9 +384,11 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "caepf" => caepf::call(op, request),
         "cei" => cei::call(op, request),
         "cep" => cep::call(op, request),
+        "certidao" => certidao::call(op, request),
         "cest" => cest::call(op, request),
         "cfop" => cfop::call(op, request),
         "cid10" => cid10::call(op, request),
+        "classTrib" => class_trib::call(op, request),
         "cnh" => cnh::call(op, request),
         "cno" => cno::call(op, request),
         "cnpj" => cnpj::call(op, request),
@@ -375,6 +397,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "creditCard" => credit_card::call(op, request),
         "csosn" => csosn::call(op, request),
         "cst" => cst::call(op, request),
+        "cstIbsCbs" => cst_ibs_cbs::call(op, request),
         "currency" => currency::call(op, request),
         "date" => date::call(op, request),
         "email" => email::call(op, request),
@@ -388,6 +411,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "licensePlate" => license_plate::call(op, request),
         "municipality" => municipality::call(op, request),
         "nbs" => nbs::call(op, request),
+        "ncm" => ncm::call(op, request),
         "nfeKey" => nfe_key::call(op, request),
         "nfseKey" => nfse_key::call(op, request),
         "passport" => passport::call(op, request),
@@ -398,6 +422,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "rg" => rg::call(op, request),
         "serviceItem" => service_item::call(op, request),
         "state" => state::call(op, request),
+        "suframa" => suframa::call(op, request),
         "vin" => vin::call(op, request),
         "voterId" => voter_id::call(op, request),
         _ => Err(request.unknown()),

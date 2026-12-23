@@ -25,6 +25,7 @@ Map<String, Object?> _jsonBoletoInfo(boleto.BoletoInfo r) => {
 /// The entries of boleto, by function id.
 final Map<String, Entry> boletoEntries = {
   'boleto.isValid': (a, o) {
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'boleto.isValid', 'value');
     return boleto.isValid(arg0);
   },

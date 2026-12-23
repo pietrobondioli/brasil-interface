@@ -15,4 +15,5 @@ export default (_c: Record<string, string>): Record<string, PresetChip[]> => ({
     { label: 'ABC1D23', patch: { value: 'ABC1D23' } },
   ],
   'licensePlate.convertToMercosul': [{ label: 'ABC-1234', patch: { value: 'ABC-1234' } }],
+  'licensePlate.parse': [{ label: 'abc-1d23', patch: { value: 'abc-1d23' } }],
 });

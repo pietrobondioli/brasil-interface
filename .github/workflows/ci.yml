@@ -56,9 +56,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
-      - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
-        with:
-          primary-key: nix-repo-${{ hashFiles('flake.lock') }}
+      # No nix cache here: its 0.45 GB restore is no faster than the download (see the unit job).
       - name: make repo-check
         env:
           BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
@@ -84,9 +82,36 @@ jobs:
         with:
           persist-credentials: false
       - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      # Nix store cache, php only. Measured on GitHub (Dec 23 2026, CI step times): make ci runs about 47 s slower without
+      # the cache, and the restore takes about 31 s; every other unit restored in 16 to 48 s, as slow as or slower than
+      # the download from cache.nixos.org, so they are not cached. Latest entries, one per unit, add up to about 15 GB against the 10 GB repo
+      # quota: php 1.16 GB, the rest 13.8 GB. Only main saves, so a pull request or branch restores main's copy and
+      # never writes a nix entry that evicts another. Until main has saved the php entry, pull requests miss it.
       - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
+        if: matrix.unit == 'php'
         with:
           primary-key: nix-${{ matrix.unit }}-${{ hashFiles('flake.lock') }}
+          save: ${{ github.ref == 'refs/heads/main' }}
+      - name: Elixir versions for the Dialyzer cache key
+        id: elixir-versions
+        if: matrix.unit == 'elixir'
+        env:
+          UNIT: ${{ matrix.unit }}
+        run: |
+          # The full OTP version, read the way Dialyxir names its PLTs (releases/<major>/OTP_VERSION), not the major alone.
+          echo "versions=$(nix develop ".#$UNIT" -c elixir -e 'major = :erlang.system_info(:otp_release) |> List.to_string(); full = Path.join([:code.root_dir(), "releases", major, "OTP_VERSION"]) |> File.read!() |> String.trim(); IO.write("#{System.version()}-otp#{full}")')" >> "$GITHUB_OUTPUT"
+      - name: Dialyzer PLTs
+        if: matrix.unit == 'elixir'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          # One core base for both Mix projects (apis reads it from core's _build/plts), then each project's own PLT.
+          # Entries are per ref: a PR reads its own and main's, never another PR's, so main must run this step to share a PLT.
+          # The repo's 10 GB cache quota evicts the oldest entries first, so a run much later than the save can miss.
+          path: |
+            packages/elixir/_build/plts
+            packages/elixir/apis/_build/plts
+          # flake.lock pins the Erlang build, the mix.exs files list plt_add_apps, and the mix.lock files pin the deps.
+          key: dialyzer-${{ runner.os }}-${{ steps.elixir-versions.outputs.versions }}-${{ hashFiles('flake.lock', 'packages/elixir/mix.lock', 'packages/elixir/apis/mix.lock', 'packages/elixir/mix.exs', 'packages/elixir/apis/mix.exs') }}
       - name: make ci
         env:
           UNIT: ${{ matrix.unit }}

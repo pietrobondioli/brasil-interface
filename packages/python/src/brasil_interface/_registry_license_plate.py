@@ -30,4 +30,8 @@ ENTRIES: Final[
         lambda a, _o: license_plate.convert_to_mercosul(a[0]),
         (),
     ),
+    "licensePlate.parse": (
+        lambda a, _o: license_plate.parse(a[0]),
+        (),
+    ),
 }

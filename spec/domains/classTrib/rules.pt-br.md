@@ -1,6 +1,6 @@
 # Códigos cClassTrib (`classTrib`)
 
-> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `classTrib.get` (consensus, read, ainda sem contrato), `classTrib.isValid` (consensus, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `classTrib.get` (consensus, read), `classTrib.isValid` (consensus, read)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -31,10 +31,12 @@ Um registro é `{code, description, cst}`: o código de seis dígitos, a descri�
 
 ## Normalização
 
-- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4 e C-NORM-7.
+- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4, C-NORM-7 e C-NORM-8.
 - Separadores (C-NORM-3): o espaço ASCII em qualquer posição (DEC-11). A fonte imprime o código sem separador. Hífen e ponto são caracteres inválidos.
 - Forma canônica: seis dígitos ASCII, por exemplo `000001`.
 - Máscara de exibição: nenhuma. Não há `format`.
+- Quando um valor falha a forma (R1) e a pertinência (R2), a regra informada é R1 (DEC-242). A tabela é gerada e conferida por `spec/tools/classtrib_data.py` (DEC-241).
+- Vigência (DEC-245): 220001, 220002 e 220003 terminaram em 2026-01-01. Continuam válidos, porque um registro conta se esteve em vigor alguma vez (C-SIG-11), e `get` devolve o `validUntil` deles. Um argumento de data (`asOf`) pode vir depois sem quebrar isto.
 
 ## Regras
 
@@ -42,7 +44,7 @@ Um registro é `{code, description, cst}`: o código de seis dígitos, a descri�
 |---|---|---|---|---|---|
 | `classTrib.R1` | Um código cClassTrib tem seis dígitos. Os três primeiros são um código CST, então todo código começa por um dos 18 códigos CST (DEC-129) | get, isValid | `svrs-cclasstrib`, lista de cClassTrib e lista de CST | consensus | read |
 | `classTrib.R2` | Um código é válido quando é um dos 173 códigos da página da SVRS (DEC-128) | isValid | `svrs-cclasstrib`, lista de cClassTrib | consensus | read |
-| `classTrib.R3` | `get` devolve o código, a descrição e o CST, como impressos na página | get | `svrs-cclasstrib`, lista de cClassTrib | convention | n/a |
+| `classTrib.R3` | `get` devolve o código, a descrição, o CST e a vigência: `validFrom` (a data de início da página) e `validUntil` (a data de fim, nula enquanto o registro está em vigor). Um registro que terminou continua válido (C-SIG-11, DEC-245) | get | `svrs-cclasstrib`, lista de cClassTrib | convention | n/a |
 
 ## Casos de borda
 

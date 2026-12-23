@@ -7,6 +7,7 @@ namespace BrasilInterface\Tests;
 use BrasilInterface\BrasilInterfaceException;
 use BrasilInterface\Date;
 use BrasilInterface\ErrorKind;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 final class DateTest extends TestCase
@@ -50,6 +51,7 @@ final class DateTest extends TestCase
     }
 
     /** Every UF and a wide range of years, so each rule kind (easter, SC weekday, validity windows) runs. */
+    #[Group('skip-coverage')]
     public function testEveryUfAndYearRuns(): void
     {
         $unsupported = 0;
