@@ -30,8 +30,8 @@ A record is `{code, description}`: the subitem code and its wording in force.
 
 ## Normalisation
 
-- C-NORM-1 and C-NORM-2 apply.
-- Separators (C-NORM-3): only the spaces at the ends, which are trimmed. The dot is part of the code.
+- C-NORM-1, C-NORM-2 and C-NORM-3 apply.
+- Separators (C-NORM-3): the ASCII space at any position (DEC-11). The dot is part of the code.
 - Canonical form: the printed form `N.NN`. The item has no leading zero (1 to 40), then a dot, then a two-digit subitem (DEC-130).
 - Display mask: none. There is no `format`.
 
@@ -52,6 +52,7 @@ A record is `{code, description}`: the subitem code and its wording in force.
 - `"40.01"`: valid, `Obras de arte sob encomenda.`
 - `"1.03"`: valid. `get` returns the LC 157/2016 wording: `Processamento, armazenamento ou hospedagem de dados, textos, imagens, vídeos, páginas eletrônicas, aplicativos e sistemas de informação, entre outros formatos, e congêneres.`
 - `" 1.02 "`: valid after trim.
+- `"1. 02"`: valid, as `"1.02"` (C-NORM-3).
 
 ## Examples
 

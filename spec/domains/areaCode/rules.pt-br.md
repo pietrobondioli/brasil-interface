@@ -31,8 +31,8 @@ Registro `AreaCodeInfo`: `ddd` (texto, 2 dígitos), `states` (lista de siglas de
 
 ## Normalização
 
-- `ddd`: C-NORM-2 (trim), depois exatamente 2 dígitos ASCII (C-NORM-4). Sem separadores. Só valem os 67 códigos da R2. Vale o C-NORM-7: sem preenchimento, então `"9"` não é `"09"`.
-- `code` (município): C-NORM-2 (trim), depois exatamente 7 dígitos ASCII (C-NORM-4). Separadores não são removidos (R4).
+- `ddd`: C-NORM-2 (trim) e C-NORM-3 (espaços em qualquer posição), depois exatamente 2 dígitos ASCII (C-NORM-4). Sem outros separadores. Só valem os 67 códigos da R2. Vale o C-NORM-7: sem preenchimento, então `"9"` não é `"09"`.
+- `code` (município): C-NORM-2 (trim) e C-NORM-3 (espaços em qualquer posição), depois exatamente 7 dígitos ASCII (C-NORM-4). Hífen e outros separadores não são removidos (R3).
 - `uf`: C-NORM-9 (duas letras, sem diferença de caixa, com trim).
 
 ## Regras
@@ -41,8 +41,8 @@ Registro `AreaCodeInfo`: `ddd` (texto, 2 dígitos), `states` (lista de siglas de
 |---|---|---|---|---|---|
 | `areaCode.R1` | A tabela de DDD tem 67 códigos: os valores de `CN` das linhas vigentes (`VIGENTE` = `Sim`) do `pgcn`. São 11-19, 21, 22, 24, 27, 28, 31-35, 37, 38, 41-49, 51, 53-55, 61-69, 71, 73-75, 77, 79, 81-89, 91-99 | todas as funções | `anatel-pgcn` (`CN`, linhas vigentes); `dr-a11` (os mesmos 67 códigos) | official | read |
 | `areaCode.R2` | Cada município vigente tem exatamente um DDD: o `CN` da sua linha vigente. Nenhum município tem dois. As linhas vigentes cobrem os 5.571 municípios do DTB 2025 | getByMunicipalityCode, listByState, getInfo | `anatel-pgcn` (5.571 linhas vigentes, um `CN` cada); `ibge-dtb-2025` (mesmos códigos) | official | read |
-| `areaCode.R3` | `getByMunicipalityCode`: faz trim da chave (C-NORM-2). Se o resultado não tiver exatamente 7 dígitos ASCII, o resultado é `none`. Se o código for um município vigente, o resultado é o seu DDD como texto. Código que não é município vigente é `none`. Linhas com `VIGENTE` = `Não` não são usadas (R7). Nunca levanta erro | getByMunicipalityCode | `anatel-pgcn` (`CO_MUNICIPIO`, `CN`, `VIGENTE`); C-NULL-1 | official | read |
-| `areaCode.R4` | `getInfo`: faz trim do DDD (C-NORM-2). Valor que não é um dos 67 códigos da R1 levanta `invalid_input`. Caso contrário, `states` lista o `SG_UF` de cada linha vigente com esse `CN`, ordenado, sem repetição. Resultado: `{ddd, states}` | getInfo | `anatel-pgcn` (`SG_UF`, `CN`); C-SIG-6 (inspect precisa de valor válido) | official | read |
+| `areaCode.R3` | `getByMunicipalityCode`: faz trim da chave e tira os espaços (C-NORM-2, C-NORM-3). Se o resultado não tiver exatamente 7 dígitos ASCII, o resultado é `none`. Se o código for um município vigente, o resultado é o seu DDD como texto. Código que não é município vigente é `none`. Linhas com `VIGENTE` = `Não` não são usadas (R7). Nunca levanta erro | getByMunicipalityCode | `anatel-pgcn` (`CO_MUNICIPIO`, `CN`, `VIGENTE`); C-NULL-1 | official | read |
+| `areaCode.R4` | `getInfo`: faz trim do DDD e tira os espaços (C-NORM-2, C-NORM-3). Valor que não é um dos 67 códigos da R1 levanta `invalid_input`. Caso contrário, `states` lista o `SG_UF` de cada linha vigente com esse `CN`, ordenado, sem repetição. Resultado: `{ddd, states}` | getInfo | `anatel-pgcn` (`SG_UF`, `CN`); C-SIG-6 (inspect precisa de valor válido) | official | read |
 | `areaCode.R5` | `listByState`: a UF precisa passar no C-NORM-9 e ser uma das 27 siglas, senão `invalid_argument`. O resultado são todos os DDDs com pelo menos uma linha vigente nessa UF, como texto, ordenados por número, sem repetição | listByState | `anatel-pgcn` (`SG_UF`, `CN`); C-NORM-9 | official | read |
 | `areaCode.R6` | Um DDD pode cobrir duas UFs: 42, 47 e 49 cobrem PR e SC, e 61 cobre DF e GO. Estes são os únicos quatro códigos assim nas linhas vigentes. Então `listByState("PR")` inclui 42, 47 e 49, e `getInfo("61")` tem `states` `["DF", "GO"]` | getInfo, listByState | `anatel-pgcn` (`SG_UF` por `CN`) | official | read |
 | `areaCode.R7` | Linhas com `VIGENTE` = `Não` (14 linhas no arquivo) não são usadas por nenhuma função. São municípios ou códigos cuja validade terminou, com data final em `DT_FIM_VIGENCIA` | todas as funções | `anatel-pgcn` (`VIGENTE`) | convention | - |
@@ -56,8 +56,9 @@ Registro `AreaCodeInfo`: `ddd` (texto, 2 dígitos), `states` (lista de siglas de
 - `"11 "` (espaço no fim): aparado, depois válido (R4).
 - `"１１"` (dígitos de largura cheia): inválido (C-NORM-4): `getInfo` levanta `invalid_input`.
 - `"1100015 "` (código com espaço no fim): aparado, depois procurado (R3).
+- `"1100 015"` (espaço no meio): os espaços saem, depois procura `"1100015"` (R3).
 - `"110001"` (6 dígitos) e `"11000150"` (8 dígitos): `none` (R3).
-- `"1100-015"` (separador): `none` (R3). Nenhum separador é removido.
+- `"1100-015"` (hífen): `none` (R3). O hífen não é removido.
 - `"5300108"` (Brasília): `"61"` (R3). `getInfo("61")`: `states` `["DF", "GO"]` (R4, R6).
 - `listByState("df")`: `["61"]` (C-NORM-9 sem diferença de caixa).
 - `listByState("XX")`: `invalid_argument` (R5).
