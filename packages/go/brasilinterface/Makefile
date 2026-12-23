@@ -27,13 +27,15 @@ test: ## Native unit tests with the race detector; fails below 100% statement co
 	END { for (b in size) { all += size[b]; if (b in hit) seen += size[b] }; \
 	printf "statement coverage %d/%d\n", seen, all; exit (all == 0 || seen != all) }' coverage/go.out
 
+# DIFF_BASE=<ref> (a branch run): mutate only the changes since that ref (gremlins --diff), and write no score.
+# Exit 20 is a diff whose Go files are all in the other module.
 mutation: ## gremlins mutation score, run once, over the coverage of every package's tests, core and apis: writes mutation.json as {killed, total} summed over both; exits 0 when mutants survive
 	mkdir -p coverage
-	go tool -modfile=gremlins.mod gremlins unleash --silent --cross-package --coverpkg ./... -o coverage/gremlins.json
-	jq '{killed: (.mutants_killed + .mutants_timed_out + .mutants_run_timed_out), total: (.mutants_total - .mutants_not_viable)}' coverage/gremlins.json > coverage/core.json
+	go tool -modfile=gremlins.mod gremlins unleash --silent --cross-package --coverpkg ./... -o coverage/gremlins.json $(if $(DIFF_BASE),--diff "$(DIFF_BASE)" || [ $$? = 20 ])
+	[ -n "$(DIFF_BASE)" ] || jq '{killed: (.mutants_killed + .mutants_timed_out + .mutants_run_timed_out), total: (.mutants_total - .mutants_not_viable)}' coverage/gremlins.json > coverage/core.json
 	$(MAKE) -C ../brasilinterface-apis mutation
-	jq -s '{killed: map(.killed) | add, total: map(.total) | add}' coverage/core.json ../brasilinterface-apis/mutation.json > mutation.json
-	@cat mutation.json
+	[ -n "$(DIFF_BASE)" ] || jq -s '{killed: map(.killed) | add, total: map(.total) | add}' coverage/core.json ../brasilinterface-apis/mutation.json > mutation.json
+	@[ -n "$(DIFF_BASE)" ] || cat mutation.json
 
 conformance: ## Shared runner (every case), then fresh-oracle fuzz
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)

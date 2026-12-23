@@ -31,8 +31,8 @@ A record is `{code, description}`: the three-digit code and its description as p
 
 ## Normalisation
 
-- C-NORM-1, C-NORM-2, C-NORM-4 and C-NORM-7 apply.
-- Separators (C-NORM-3): none. Leading and trailing spaces are trimmed.
+- C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4 and C-NORM-7 apply.
+- Separators (C-NORM-3): the ASCII space at any position (DEC-11). The page prints no separator.
 - Canonical form: three ASCII digits, for example `000`.
 - Display mask: none. There is no `format`.
 
@@ -51,6 +51,7 @@ A record is `{code, description}`: the three-digit code and its description as p
 - `"001"` and `"0000"`: `isValid` is `false`.
 - `"00"`: `isValid` is `false`. `get` gives none.
 - `" 410 "`: valid after trim.
+- `"4 10"`: valid, as `"410"` (C-NORM-3).
 - `"41O"` (letter O for zero): `isValid` is `false`.
 
 ## Examples

@@ -30,8 +30,8 @@ Um registro é `{code, description}`: o código do subitem e a redação vigente
 
 ## Normalização
 
-- Aplicam-se C-NORM-1 e C-NORM-2.
-- Separadores (C-NORM-3): só os espaços nas pontas, que são retirados. O ponto faz parte do código.
+- Aplicam-se C-NORM-1, C-NORM-2 e C-NORM-3.
+- Separadores (C-NORM-3): o espaço ASCII em qualquer posição (DEC-11). O ponto faz parte do código.
 - Forma canônica: a forma impressa `N.NN`. O item não tem zero à esquerda (1 a 40), depois um ponto, depois um subitem de dois dígitos (DEC-130).
 - Máscara de exibição: nenhuma. Não há `format`.
 
@@ -52,6 +52,7 @@ Um registro é `{code, description}`: o código do subitem e a redação vigente
 - `"40.01"`: válido, `Obras de arte sob encomenda.`
 - `"1.03"`: válido. `get` devolve a redação da LC 157/2016: `Processamento, armazenamento ou hospedagem de dados, textos, imagens, vídeos, páginas eletrônicas, aplicativos e sistemas de informação, entre outros formatos, e congêneres.`
 - `" 1.02 "`: válido depois de retirar os espaços.
+- `"1. 02"`: válido, como `"1.02"` (C-NORM-3).
 
 ## Exemplos
 

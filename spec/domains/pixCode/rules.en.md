@@ -33,7 +33,7 @@ The CRCs printed in the manuals (BR Code p. 12-13; Pix p. 13-14, p. 28-29 and p.
 ## Normalisation
 
 - C-NORM-1 applies: the value is a string. C-NORM-2 applies: trim the ends.
-- Separators: none (C-NORM-3 does not apply). Case: nothing is folded (C-NORM-5 does not apply); the payload is read as given. The only comparison that ignores case is the GUI (R11).
+- Separators: none. C-NORM-3 does not apply, because the payload is a sequence of tagged fields, not an identifier, and C-NORM-3 covers identifiers only. Case: nothing is folded (C-NORM-5 does not apply); the payload is read as given. The only comparison that ignores case is the GUI (R11).
 - Cap: 512 characters (R1). This is more than the 256 of C-NORM-8, because the manual example has 270 (open point 2).
 - Alphabet: printable ASCII (R2). Nothing is converted: the fields are text.
 - Canonical form: the payload itself, after trimming. `build` returns that form.

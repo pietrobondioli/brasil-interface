@@ -796,6 +796,16 @@
       ]
     },
     {
+      "id": "conv-icms-166-2026",
+      "title": "Convênio ICMS 166/2026 (Anexo XIV do CEST)",
+      "issuer": "CONFAZ",
+      "tier": 1,
+      "status": "read",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/convenios/2026/CV166_26",
+      "note": "Substitui o Anexo XIV de 142/2018 a partir de 01.01.2027. Lido em 22/12/2026 para as alterações com efeito futuro.",
+      "citedBy": []
+    },
+    {
       "id": "correios-busca-cep",
       "title": "Busca CEP (Correios lookup page)",
       "issuer": "Correios",
