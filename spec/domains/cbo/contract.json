@@ -1,0 +1,2048 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "cbo",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "$comment": "Full contract. format and parse check the shape (R1, R2, R6). get and isValid read the full MTE table (R3), bundled unchanged with credit (DEC-121). The rows and the notice: spec/data/cbo.json, spec/data/cbo.NOTICE.md.",
+  "title": {
+    "pt-BR": "CBO 2002",
+    "en": "CBO 2002"
+  },
+  "summary": {
+    "pt-BR": "CBO 2002: 6 dígitos, exibidos como NNNN-NN. Formata e normaliza a forma; get e isValid usam a lista de 2.694 ocupações do MTE.",
+    "en": "CBO 2002: 6 digits, shown as NNNN-NN. Formats and normalises the shape; get and isValid use the MTE list of 2,694 occupations."
+  },
+  "normalisation": {
+    "separators": [
+      " "
+    ],
+    "alphabet": "digits",
+    "case": "none",
+    "length": [
+      6
+    ],
+    "padding": null,
+    "mask": "dddd-dd",
+    "printed": {
+      "separator": "-",
+      "after": 4
+    }
+  },
+  "types": {
+    "CboInfo": {
+      "code": "string",
+      "title": "string"
+    }
+  },
+  "data": {
+    "cbo": {
+      "table": "data.cbo",
+      "rule": "cbo.R3",
+      "fields": [
+        "code",
+        "title"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "cbo.R1",
+      "text": {
+        "pt-BR": "Depois da normalização, o valor tem 6 dígitos ASCII. As 2.694 linhas da tabela têm seis dígitos, e nenhuma se repete",
+        "en": "After normalisation the value has 6 ASCII digits. The 2,694 rows of the table have six digits, and none repeats"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "mte-cbo-ocupacao",
+          "locator": "coluna CODIGO; C-NORM-4, C-NORM-7",
+          "status": "read"
+        },
+        {
+          "id": "mte-cbo-lista",
+          "locator": "coluna CBO 2002",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cbo.R2",
+      "text": {
+        "pt-BR": "O espaço ASCII é separador em qualquer posição. O hífen só vale na forma impressa NNNN-NN, na posição 5 (DEC-122). Ponto, hífen em outra posição e qualquer outro símbolo tornam o valor inválido",
+        "en": "The ASCII space is a separator at any position. The hyphen counts only in the printed form NNNN-NN, at place 5 (DEC-122). A dot, a hyphen elsewhere and any other symbol make the value invalid"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "mte-cbo-lista",
+          "locator": "coluna CBO 2002, forma impressa NNNN-NN",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cbo.R3",
+      "text": {
+        "pt-BR": "Um código é válido quando é uma das 2.694 linhas da tabela (pertinência). get devolve o registro desse código; sem ele, devolve none",
+        "en": "A code is valid when it is one of the 2,694 rows of the table (membership). get returns the record of that code; without one it returns none"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "mte-cbo-ocupacao",
+          "locator": "coluna CODIGO",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cbo.R4",
+      "text": {
+        "pt-BR": "format devolve NNNN-NN para seis dígitos. Não confere a tabela (C-SIG-2)",
+        "en": "format returns NNNN-NN for six digits. It does not check the table (C-SIG-2)"
+      },
+      "provenance": "official",
+      "sources": [
+        {
+          "id": "mte-cbo-lista",
+          "locator": "coluna CBO 2002, exemplo 6125-10",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "cbo.R5",
+      "text": {
+        "pt-BR": "get e isValid leem o valor como parse (R1 e R2). Um valor que parse recusa dá none em get e false em isValid, sem erro (C-NULL-1, C-SIG-1)",
+        "en": "get and isValid read the value as parse does (R1 and R2). A value that parse refuses gives none from get and false from isValid, with no error (C-NULL-1, C-SIG-1)"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "cbo.R6",
+      "text": {
+        "pt-BR": "Quando mais de uma regra falha, vale a primeira nesta ordem: teto e tipo do valor (C-NORM-8, R1); símbolos, isto é, caractere que não é letra nem dígito e não é separador (R2); letra, dígito fora de ASCII ou tamanho errado (R1)",
+        "en": "When more than one rule fails, the first in this order gives the rule: cap and type of the value (C-NORM-8, R1); symbols, that is a character that is neither a letter nor a digit and not a separator (R2); a letter, a digit outside ASCII, or a wrong length (R1)"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "Formata como NNNN-NN.",
+        "en": "Formats as NNNN-NN."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R2",
+        "cbo.R4",
+        "cbo.R6"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "parse": {
+      "kind": "parse",
+      "summary": {
+        "pt-BR": "Devolve a forma canônica de 6 dígitos.",
+        "en": "Returns the 6-digit canonical form."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R2",
+        "cbo.R6"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "get": {
+      "kind": "lookup",
+      "summary": {
+        "pt-BR": "Registro da ocupação CBO 2002 pelo código. none se o código não está na lista.",
+        "en": "CBO 2002 occupation record for a code. none if the code is not in the list."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "optional<record<CboInfo>>"
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R2",
+        "cbo.R3",
+        "cbo.R5"
+      ],
+      "errors": [],
+      "tableLookup": {
+        "table": "cbo",
+        "match": [
+          {
+            "param": "value",
+            "column": "code",
+            "fold": null
+          }
+        ],
+        "returns": "record<CboInfo>"
+      }
+    },
+    "isValid": {
+      "kind": "predicate",
+      "summary": {
+        "pt-BR": "Diz se o código está na lista da CBO 2002 (2.694 ocupações).",
+        "en": "Tells whether the code is in the CBO 2002 list (2,694 occupations)."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "bool"
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R2",
+        "cbo.R3",
+        "cbo.R5"
+      ],
+      "errors": []
+    }
+  },
+  "cases": [
+    {
+      "id": "cbo.format.0001",
+      "fn": "cbo.format",
+      "args": [
+        "010105"
+      ],
+      "expect": {
+        "returns": "0101-05"
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R4"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "mte-cbo-lista",
+        "locator": "coluna CBO 2002, forma impressa NNNN-NN"
+      }
+    },
+    {
+      "id": "cbo.format.0002",
+      "fn": "cbo.format",
+      "args": [
+        "612510"
+      ],
+      "expect": {
+        "returns": "6125-10"
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R4"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "mte-cbo-lista",
+        "locator": "coluna CBO 2002, exemplo 6125-10"
+      }
+    },
+    {
+      "id": "cbo.format.0003",
+      "fn": "cbo.format",
+      "args": [
+        "0101-05"
+      ],
+      "expect": {
+        "returns": "0101-05"
+      },
+      "rules": [
+        "cbo.R2",
+        "cbo.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R2"
+      }
+    },
+    {
+      "id": "cbo.format.0004",
+      "fn": "cbo.format",
+      "args": [
+        " 010105 "
+      ],
+      "expect": {
+        "returns": "0101-05"
+      },
+      "rules": [
+        "cbo.R2",
+        "cbo.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cbo.format.0005",
+      "fn": "cbo.format",
+      "args": [
+        "010 105"
+      ],
+      "expect": {
+        "returns": "0101-05"
+      },
+      "rules": [
+        "cbo.R2",
+        "cbo.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cbo.format.0006",
+      "fn": "cbo.format",
+      "args": [
+        "010106"
+      ],
+      "expect": {
+        "returns": "0101-06"
+      },
+      "rules": [
+        "cbo.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "cbo.format.0007",
+      "fn": "cbo.format",
+      "args": [
+        "999999"
+      ],
+      "expect": {
+        "returns": "9999-99"
+      },
+      "rules": [
+        "cbo.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "cbo.format.0008",
+      "fn": "cbo.format",
+      "args": [
+        "010105\n"
+      ],
+      "expect": {
+        "returns": "0101-05"
+      },
+      "rules": [
+        "cbo.R2",
+        "cbo.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cbo.format.0009",
+      "fn": "cbo.format",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cbo.format.0010",
+      "fn": "cbo.format",
+      "args": [
+        "   "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cbo.format.0011",
+      "fn": "cbo.format",
+      "args": [
+        "01010"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R1"
+      }
+    },
+    {
+      "id": "cbo.format.0012",
+      "fn": "cbo.format",
+      "args": [
+        "0101050"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R1"
+      }
+    },
+    {
+      "id": "cbo.format.0013",
+      "fn": "cbo.format",
+      "args": [
+        "0101-5"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R1"
+      }
+    },
+    {
+      "id": "cbo.format.0014",
+      "fn": "cbo.format",
+      "args": [
+        "010105."
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R2"
+        }
+      },
+      "rules": [
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R2"
+      }
+    },
+    {
+      "id": "cbo.format.0015",
+      "fn": "cbo.format",
+      "args": [
+        "0101\n05"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R2"
+        }
+      },
+      "rules": [
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R2"
+      }
+    },
+    {
+      "id": "cbo.format.0016",
+      "fn": "cbo.format",
+      "args": [
+        "0101O5"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R1"
+      }
+    },
+    {
+      "id": "cbo.format.0017",
+      "fn": "cbo.format",
+      "args": [
+        "０１０１０５"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "cbo.format.0018",
+      "fn": "cbo.format",
+      "args": [
+        "010105é"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R1"
+      }
+    },
+    {
+      "id": "cbo.format.0019",
+      "fn": "cbo.format",
+      "args": [
+        "010105                                                                                                                                                                                                                                                          "
+      ],
+      "expect": {
+        "returns": "0101-05"
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cbo.format.0020",
+      "fn": "cbo.format",
+      "args": [
+        "010105                                                                                                                                                                                                                                                           "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cbo.format.0021",
+      "fn": "cbo.format",
+      "args": [
+        ".🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R2"
+        }
+      },
+      "rules": [
+        "cbo.R2",
+        "cbo.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cbo.format.0022",
+      "fn": "cbo.format",
+      "args": [
+        ".🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cbo.format.0023",
+      "fn": "cbo.format",
+      "args": [
+        "01.A"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R2"
+        }
+      },
+      "rules": [
+        "cbo.R2",
+        "cbo.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R6"
+      }
+    },
+    {
+      "id": "cbo.format.0024",
+      "fn": "cbo.format",
+      "args": [
+        null
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "cbo.format.0025",
+      "fn": "cbo.format",
+      "args": [
+        123456
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "cbo.format.0026",
+      "fn": "cbo.format",
+      "args": [
+        [
+          "010105"
+        ]
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "cbo.parse.0001",
+      "fn": "cbo.parse",
+      "args": [
+        "010105"
+      ],
+      "expect": {
+        "returns": "010105"
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "mte-cbo-ocupacao",
+        "locator": "linha 010105"
+      }
+    },
+    {
+      "id": "cbo.parse.0002",
+      "fn": "cbo.parse",
+      "args": [
+        "0101-05"
+      ],
+      "expect": {
+        "returns": "010105"
+      },
+      "rules": [
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "mte-cbo-lista",
+        "locator": "coluna CBO 2002, forma impressa NNNN-NN"
+      }
+    },
+    {
+      "id": "cbo.parse.0003",
+      "fn": "cbo.parse",
+      "args": [
+        " 0101-05 "
+      ],
+      "expect": {
+        "returns": "010105"
+      },
+      "rules": [
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cbo.parse.0004",
+      "fn": "cbo.parse",
+      "args": [
+        "010 105"
+      ],
+      "expect": {
+        "returns": "010105"
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cbo.parse.0005",
+      "fn": "cbo.parse",
+      "args": [
+        "0101 - 05"
+      ],
+      "expect": {
+        "returns": "010105"
+      },
+      "rules": [
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cbo.parse.0006",
+      "fn": "cbo.parse",
+      "args": [
+        "010105\n"
+      ],
+      "expect": {
+        "returns": "010105"
+      },
+      "rules": [
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cbo.parse.0007",
+      "fn": "cbo.parse",
+      "args": [
+        "010106"
+      ],
+      "expect": {
+        "returns": "010106"
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "cbo.parse.0008",
+      "fn": "cbo.parse",
+      "args": [
+        "01010-5"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R2"
+        }
+      },
+      "rules": [
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R2"
+      }
+    },
+    {
+      "id": "cbo.parse.0009",
+      "fn": "cbo.parse",
+      "args": [
+        "010-105"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R2"
+        }
+      },
+      "rules": [
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R2"
+      }
+    },
+    {
+      "id": "cbo.parse.0010",
+      "fn": "cbo.parse",
+      "args": [
+        "01-0105"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R2"
+        }
+      },
+      "rules": [
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R2"
+      }
+    },
+    {
+      "id": "cbo.parse.0011",
+      "fn": "cbo.parse",
+      "args": [
+        "010105-"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R2"
+        }
+      },
+      "rules": [
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R2"
+      }
+    },
+    {
+      "id": "cbo.parse.0012",
+      "fn": "cbo.parse",
+      "args": [
+        "-010105"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R2"
+        }
+      },
+      "rules": [
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R2"
+      }
+    },
+    {
+      "id": "cbo.parse.0013",
+      "fn": "cbo.parse",
+      "args": [
+        "0101.05"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R2"
+        }
+      },
+      "rules": [
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R2"
+      }
+    },
+    {
+      "id": "cbo.parse.0014",
+      "fn": "cbo.parse",
+      "args": [
+        "0101\n05"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R2"
+        }
+      },
+      "rules": [
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R2"
+      }
+    },
+    {
+      "id": "cbo.parse.0015",
+      "fn": "cbo.parse",
+      "args": [
+        "01010"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R1"
+      }
+    },
+    {
+      "id": "cbo.parse.0016",
+      "fn": "cbo.parse",
+      "args": [
+        "0101050"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R1"
+      }
+    },
+    {
+      "id": "cbo.parse.0017",
+      "fn": "cbo.parse",
+      "args": [
+        "0101-5"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R1"
+      }
+    },
+    {
+      "id": "cbo.parse.0018",
+      "fn": "cbo.parse",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cbo.parse.0019",
+      "fn": "cbo.parse",
+      "args": [
+        " \t "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cbo.parse.0020",
+      "fn": "cbo.parse",
+      "args": [
+        "0101O5"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R1"
+      }
+    },
+    {
+      "id": "cbo.parse.0021",
+      "fn": "cbo.parse",
+      "args": [
+        "０１０１０５"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "cbo.parse.0022",
+      "fn": "cbo.parse",
+      "args": [
+        "010105é"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R1"
+      }
+    },
+    {
+      "id": "cbo.parse.0023",
+      "fn": "cbo.parse",
+      "args": [
+        "010105                                                                                                                                                                                                                                                          "
+      ],
+      "expect": {
+        "returns": "010105"
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cbo.parse.0024",
+      "fn": "cbo.parse",
+      "args": [
+        "010105                                                                                                                                                                                                                                                           "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cbo.parse.0025",
+      "fn": "cbo.parse",
+      "args": [
+        ".                                                                                                                                                                                                                                                                "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cbo.parse.0026",
+      "fn": "cbo.parse",
+      "args": [
+        ".🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R2"
+        }
+      },
+      "rules": [
+        "cbo.R2",
+        "cbo.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cbo.parse.0027",
+      "fn": "cbo.parse",
+      "args": [
+        "01.A"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R2"
+        }
+      },
+      "rules": [
+        "cbo.R2",
+        "cbo.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R6"
+      }
+    },
+    {
+      "id": "cbo.parse.0028",
+      "fn": "cbo.parse",
+      "args": [
+        "A1010"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R6"
+      }
+    },
+    {
+      "id": "cbo.parse.0029",
+      "fn": "cbo.parse",
+      "args": [
+        null
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "cbo.parse.0030",
+      "fn": "cbo.parse",
+      "args": [
+        10105
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "cbo.parse.0031",
+      "fn": "cbo.parse",
+      "args": [
+        [
+          "010105"
+        ]
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R1"
+        }
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "cbo.isValid.0001",
+      "fn": "cbo.isValid",
+      "args": [
+        "010105"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R2",
+        "cbo.R3"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "mte-cbo-ocupacao",
+        "locator": "linha 010105"
+      }
+    },
+    {
+      "id": "cbo.isValid.0002",
+      "fn": "cbo.isValid",
+      "args": [
+        "251205"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cbo.R3"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "mte-cbo-ocupacao",
+        "locator": "linha 251205"
+      }
+    },
+    {
+      "id": "cbo.isValid.0003",
+      "fn": "cbo.isValid",
+      "args": [
+        "0101-05"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cbo.R2",
+        "cbo.R3"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "mte-cbo-lista",
+        "locator": "coluna CBO 2002, forma impressa NNNN-NN"
+      }
+    },
+    {
+      "id": "cbo.isValid.0004",
+      "fn": "cbo.isValid",
+      "args": [
+        " 010105 "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cbo.R2",
+        "cbo.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cbo.isValid.0005",
+      "fn": "cbo.isValid",
+      "args": [
+        "010 105"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cbo.R2",
+        "cbo.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cbo.isValid.0006",
+      "fn": "cbo.isValid",
+      "args": [
+        "010105\n"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cbo.R2",
+        "cbo.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cbo.isValid.0007",
+      "fn": "cbo.isValid",
+      "args": [
+        "010106"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cbo.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R3"
+      }
+    },
+    {
+      "id": "cbo.isValid.0008",
+      "fn": "cbo.isValid",
+      "args": [
+        "0101.05"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cbo.R2",
+        "cbo.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R2"
+      }
+    },
+    {
+      "id": "cbo.isValid.0009",
+      "fn": "cbo.isValid",
+      "args": [
+        "0101\n05"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cbo.R2",
+        "cbo.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R2"
+      }
+    },
+    {
+      "id": "cbo.isValid.0010",
+      "fn": "cbo.isValid",
+      "args": [
+        "0101-5"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R1"
+      }
+    },
+    {
+      "id": "cbo.isValid.0011",
+      "fn": "cbo.isValid",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cbo.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cbo.isValid.0012",
+      "fn": "cbo.isValid",
+      "args": [
+        "   "
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cbo.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cbo.isValid.0013",
+      "fn": "cbo.isValid",
+      "args": [
+        "010105é"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R1"
+      }
+    },
+    {
+      "id": "cbo.isValid.0014",
+      "fn": "cbo.isValid",
+      "args": [
+        "０１０１０５"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "cbo.isValid.0015",
+      "fn": "cbo.isValid",
+      "args": [
+        "010105                                                                                                                                                                                                                                                          "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cbo.R2",
+        "cbo.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cbo.isValid.0016",
+      "fn": "cbo.isValid",
+      "args": [
+        "010105                                                                                                                                                                                                                                                           "
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cbo.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cbo.isValid.0017",
+      "fn": "cbo.isValid",
+      "args": [
+        null
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cbo.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "cbo.isValid.0018",
+      "fn": "cbo.isValid",
+      "args": [
+        10105
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cbo.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "cbo.get.0001",
+      "fn": "cbo.get",
+      "args": [
+        "010105"
+      ],
+      "expect": {
+        "returns": {
+          "code": "010105",
+          "title": "Oficial general da aeronáutica"
+        }
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R2",
+        "cbo.R3"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "mte-cbo-ocupacao",
+        "locator": "linha 010105"
+      }
+    },
+    {
+      "id": "cbo.get.0002",
+      "fn": "cbo.get",
+      "args": [
+        "0101-05"
+      ],
+      "expect": {
+        "returns": {
+          "code": "010105",
+          "title": "Oficial general da aeronáutica"
+        }
+      },
+      "rules": [
+        "cbo.R2",
+        "cbo.R3"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "mte-cbo-lista",
+        "locator": "coluna CBO 2002, forma impressa NNNN-NN"
+      }
+    },
+    {
+      "id": "cbo.get.0003",
+      "fn": "cbo.get",
+      "args": [
+        "251205"
+      ],
+      "expect": {
+        "returns": {
+          "code": "251205",
+          "title": "Economista"
+        }
+      },
+      "rules": [
+        "cbo.R3"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "mte-cbo-ocupacao",
+        "locator": "linha 251205"
+      }
+    },
+    {
+      "id": "cbo.get.0004",
+      "fn": "cbo.get",
+      "args": [
+        " 010105 "
+      ],
+      "expect": {
+        "returns": {
+          "code": "010105",
+          "title": "Oficial general da aeronáutica"
+        }
+      },
+      "rules": [
+        "cbo.R2",
+        "cbo.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cbo.get.0005",
+      "fn": "cbo.get",
+      "args": [
+        "010106"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "cbo.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R3"
+      }
+    },
+    {
+      "id": "cbo.get.0006",
+      "fn": "cbo.get",
+      "args": [
+        "0101.05"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "cbo.R2",
+        "cbo.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R2"
+      }
+    },
+    {
+      "id": "cbo.get.0007",
+      "fn": "cbo.get",
+      "args": [
+        "01010"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "cbo.R1"
+      }
+    },
+    {
+      "id": "cbo.get.0008",
+      "fn": "cbo.get",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "cbo.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NULL-1"
+      }
+    },
+    {
+      "id": "cbo.get.0009",
+      "fn": "cbo.get",
+      "args": [
+        "010105                                                                                                                                                                                                                                                           "
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "cbo.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cbo.get.0010",
+      "fn": "cbo.get",
+      "args": [
+        null
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "cbo.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NULL-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "cbo.get.0011",
+      "fn": "cbo.get",
+      "args": [
+        10105
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "cbo.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NULL-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "cbo.format.0027",
+      "fn": "cbo.format",
+      "args": [
+        "010105"
+      ],
+      "expect": {
+        "returns": "0101-05"
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cbo.format.0028",
+      "fn": "cbo.format",
+      "args": [
+        " 010105 "
+      ],
+      "expect": {
+        "returns": "0101-05"
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cbo.format.0029",
+      "fn": "cbo.format",
+      "args": [
+        "　010105"
+      ],
+      "expect": {
+        "returns": "0101-05"
+      },
+      "rules": [
+        "cbo.R1",
+        "cbo.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cbo.format.0030",
+      "fn": "cbo.format",
+      "args": [
+        "﻿010105"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R2"
+        }
+      },
+      "rules": [
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cbo.format.0031",
+      "fn": "cbo.format",
+      "args": [
+        "\u001c010105"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R2"
+        }
+      },
+      "rules": [
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cbo.parse.0032",
+      "fn": "cbo.parse",
+      "args": [
+        " 010105"
+      ],
+      "expect": {
+        "returns": "010105"
+      },
+      "rules": [
+        "cbo.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "cbo.parse.0033",
+      "fn": "cbo.parse",
+      "args": [
+        "﻿010105"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cbo.R2"
+        }
+      },
+      "rules": [
+        "cbo.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    }
+  ]
+}

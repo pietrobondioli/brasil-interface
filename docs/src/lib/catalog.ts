@@ -177,6 +177,7 @@ const DOMAIN_TITLE_ES: Record<string, string> = {
   cfop: 'CFOP (código fiscal de operaciones)',
   cno: 'CNO',
   cnh: 'CNH (licencia de conducir)',
+  cnae: 'CNAE (clasificación nacional de actividades económicas)',
   cns: 'CNS (Cartão Nacional de Saúde)',
   cnpj: 'CNPJ',
   cpf: 'CPF',
@@ -291,7 +292,7 @@ export const CATEGORY_GROUPS: {
     id: 'data',
     label: { 'pt-BR': 'Dados e Formatação', en: 'Data & Formatting', es: 'Datos y Formato' },
     package: 'core',
-    domains: ['currency', 'date', 'municipality', 'cep', 'email', 'cid10'],
+    domains: ['currency', 'date', 'municipality', 'cep', 'email', 'cid10', 'cnae'],
   },
   {
     id: 'apis',

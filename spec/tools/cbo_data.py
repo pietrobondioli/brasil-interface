@@ -11,6 +11,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -18,6 +19,26 @@ ROOT = Path(__file__).resolve().parents[2]
 CSV = ROOT / "spec/evidence/mte-cbo-ocupacao.csv"
 INDEX = ROOT / "spec/evidence/index.json"
 OUT = ROOT / "spec/data/cbo.json"
+NOTICE = ROOT / "spec/data/cbo.NOTICE.md"
+# Every package that bundles the table ships a copy of the notice (DEC-203, cbo.NOTICE.md in the table's DEC-121).
+NOTICE_COPIES = [
+    ROOT / p
+    for p in (
+        "packages/ts/cbo.NOTICE.md",
+        "packages/python/cbo.NOTICE.md",
+        "packages/ruby/cbo.NOTICE.md",
+        "packages/go/brasilinterface/cbo/cbo.NOTICE.md",
+        "packages/java/src/main/resources/cbo.NOTICE.md",
+        "packages/csharp/cbo.NOTICE.md",
+        "packages/php/cbo.NOTICE.md",
+        "packages/dart/cbo.NOTICE.md",
+        "packages/elixir/cbo.NOTICE.md",
+        "packages/rust/core/cbo.NOTICE.md",
+        "docs/src/lib/cbo.NOTICE.md",
+    )
+]
+CSV_HEADER = ["CODIGO", "TITULO"]
+ROWS = 2694  # the MTE list (cbo.R1, cbo.R3)
 
 HEAD = {
     "id": "data.cbo",
@@ -33,10 +54,9 @@ HEAD = {
             "locator": 'dataVersion: the date printed as "Data: 22/06/2023" on the first page',
         },
     ],
-    "licence": "CC BY-ND 3.0 (MTE site footer); bundled unchanged under the owner decision "
-    "in DEC-121; credit and licence notice in NOTICE and spec/data/cbo.NOTICE.md. "
-    "Every package that bundles this file must ship spec/data/cbo.NOTICE.md with it. "
-    "This is a done condition of the task that builds the CBO packages.",
+    "licence": "CC BY-ND 3.0 (MTE site footer); bundled with the rows unchanged under the owner decision "
+    "in DEC-121. Credit and licence notice in NOTICE and "
+    "spec/data/cbo.NOTICE.md. Every package that bundles this file must ship spec/data/cbo.NOTICE.md with it.",
     "rule": "cbo.R3",
     "columns": ["CODIGO", "TITULO"],
 }
@@ -46,11 +66,16 @@ def build() -> str:
     """Return the text of spec/data/cbo.json built from the archived CSV."""
     text = CSV.read_bytes().decode("latin-1")
     rows = list(csv.reader(io.StringIO(text, newline=""), delimiter=";"))
-    if rows[0] != HEAD["columns"]:
-        sys.exit(f"cbo_data: header is {rows[0]}, expected {HEAD['columns']}")
+    if rows[0] != CSV_HEADER:
+        sys.exit(f"cbo_data: header is {rows[0]}, expected {CSV_HEADER}")
     body = rows[1:]
-    if any(len(r) != len(HEAD["columns"]) for r in body):
+    if len(body) != ROWS:
+        sys.exit(f"cbo_data: {len(body)} rows, expected {ROWS}")
+    if any(len(r) != len(CSV_HEADER) for r in body):
         sys.exit("cbo_data: a row does not have the header's number of columns")
+    codes = [r[0] for r in body]
+    if any(not re.fullmatch(r"[0-9]{6}", c) for c in codes) or len(set(codes)) != len(codes):
+        sys.exit("cbo_data: a code is not six ASCII digits, or a code repeats (cbo.R1)")
     lines = [json.dumps(r, ensure_ascii=False) for r in body]
     head = json.dumps(HEAD, ensure_ascii=False, indent=2)[:-2]  # drop the closing brace
     return head + ',\n  "rows": [\n    ' + ",\n    ".join(lines) + "\n  ]\n}\n"
@@ -71,8 +96,15 @@ def main() -> None:
     text = build()
     if "--write" in sys.argv:
         OUT.write_bytes(text.encode("utf-8"))
-        sys.stdout.write(f"wrote {OUT.relative_to(ROOT)}\n")
+        for copy in NOTICE_COPIES:
+            copy.write_bytes(NOTICE.read_bytes())
+        sys.stdout.write(f"wrote {OUT.relative_to(ROOT)} and {len(NOTICE_COPIES)} notice copies\n")
         return
+    for copy in NOTICE_COPIES:
+        if not copy.exists() or copy.read_bytes() != NOTICE.read_bytes():
+            sys.exit(
+                f"cbo_data: {copy.relative_to(ROOT)} is missing or not equal to spec/data/cbo.NOTICE.md; run --write"
+            )
     if OUT.read_bytes() != text.encode("utf-8"):
         sys.exit(
             "cbo_data: spec/data/cbo.json does not equal the archived CSV; run with --write after a deliberate change"
