@@ -23,25 +23,25 @@ Map<String, Object?> _jsonLegalNatureInfo(legal_nature.LegalNatureInfo r) => {
 /// The entries of legalNature, by function id.
 final Map<String, Entry> legalNatureEntries = {
   'legalNature.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'legalNature.isValid', 'value');
     return legal_nature.isValid(arg0);
   },
   'legalNature.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'legalNature.format', 'value');
     return legal_nature.format(arg0);
   },
   'legalNature.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'legalNature.parse', 'value');
     return legal_nature.parse(arg0);
   },
   'legalNature.generate': (a, o) => legal_nature.generate(),
   'legalNature.get': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'legalNature.get', 'value');
     final result = legal_nature.get(arg0);
     return result == null ? null : _jsonLegalNatureInfo(result);
   },
   'legalNature.getDescription': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'legalNature.getDescription', 'value');
     return legal_nature.getDescription(arg0);
   },
   'legalNature.list': (a, o) {
@@ -49,7 +49,7 @@ final Map<String, Entry> legalNatureEntries = {
     return [for (final r in result) _jsonLegalNatureInfo(r)];
   },
   'legalNature.listByCategory': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'legalNature.listByCategory', 'category');
     final result = legal_nature.listByCategory(arg0);
     return [for (final r in result) _jsonLegalNatureInfo(r)];
   },
