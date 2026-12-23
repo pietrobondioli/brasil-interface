@@ -164,7 +164,8 @@ def area_var(d: model.Domain) -> str:
 def declared_area(d: model.Domain) -> list[str]:
     """Return the table of the option names each function of one domain declares (C-OPT-1), sorted by function id."""
     head = f"const Map<String, List<String>> {area_var(d)}Declared = {{"
-    if len(d.functions) == 1:  # dart format keeps one entry on the line of its map
+    # dart format keeps one entry on the line of its map, unless its list of names is not empty
+    if len(d.functions) == 1 and not d.functions[0].options:
         f = d.functions[0]
         one = f"{head}'{f.id}': [{', '.join(literal(n) for n in sorted(o.name for o in f.options))}]}};"
         if len(one) <= WIDTH:

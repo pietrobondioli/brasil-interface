@@ -3,7 +3,9 @@ import 'package:brasil_interface/src/generated/registry.dart';
 import 'package:brasil_interface/vin.dart' as vin;
 
 /// The option names each function declares (C-OPT-1).
-const Map<String, List<String>> vinDeclared = {'vin.isValid': ['mode']};
+const Map<String, List<String>> vinDeclared = {
+  'vin.isValid': ['mode'],
+};
 
 /// The entries of vin, by function id.
 final Map<String, Entry> vinEntries = {

@@ -450,3 +450,13 @@ def test_declared_breaks_a_long_row_one_name_per_line() -> None:
     text = "\n".join(dart.declared_area(make_domain([fn])))
     assert "  'demo.build': [\n    'option0WithALongName',\n" in text
     assert "    'option4WithALongName',\n  ],\n" in text
+
+
+def test_declared_keeps_one_entry_on_the_map_line_only_without_names() -> None:
+    bare = "\n".join(dart.declared_area(make_domain([make_fn(op="isValid")])))
+    assert "demoDeclared = {'demo.isValid': []};" in bare
+    named = make_fn(op="isValid", options=[model.Option(name="mode", type="bool", default=False)])
+    text = "\n".join(dart.declared_area(make_domain([named])))
+    assert "demoDeclared = {\n  'demo.isValid': ['mode'],\n};" in text
+    long = "\n".join(dart.declared_area(make_domain([make_fn(op="x" * 60)])))
+    assert f"demoDeclared = {{\n  'demo.{'x' * 60}': [],\n}};" in long
