@@ -1,0 +1,15 @@
+module BrasilInterface
+  module Nbs
+    class NbsInfo < Data
+      attr_reader code: String
+      attr_reader title: String
+
+      def self.new: (code: String, title: String) -> instance
+    end
+
+    def self?.valid?: (value) -> bool
+    def self?.format: (value) -> String
+    def self?.parse: (value) -> String
+    def self?.get: (value) -> NbsInfo?
+  end
+end

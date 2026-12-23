@@ -27,6 +27,7 @@ import 'package:brasil_interface/src/generated/registry/legal_nature.dart';
 import 'package:brasil_interface/src/generated/registry/legal_process.dart';
 import 'package:brasil_interface/src/generated/registry/license_plate.dart';
 import 'package:brasil_interface/src/generated/registry/municipality.dart';
+import 'package:brasil_interface/src/generated/registry/nbs.dart';
 import 'package:brasil_interface/src/generated/registry/nfe_key.dart';
 import 'package:brasil_interface/src/generated/registry/nfse_key.dart';
 import 'package:brasil_interface/src/generated/registry/passport.dart';
@@ -35,6 +36,7 @@ import 'package:brasil_interface/src/generated/registry/pis.dart';
 import 'package:brasil_interface/src/generated/registry/pix_code.dart';
 import 'package:brasil_interface/src/generated/registry/renavam.dart';
 import 'package:brasil_interface/src/generated/registry/rg.dart';
+import 'package:brasil_interface/src/generated/registry/service_item.dart';
 import 'package:brasil_interface/src/generated/registry/state.dart';
 import 'package:brasil_interface/src/generated/registry/vin.dart';
 import 'package:brasil_interface/src/generated/registry/voter_id.dart';
@@ -92,6 +94,7 @@ const Map<String, List<String>> declared = {
   ...legalProcessDeclared,
   ...licensePlateDeclared,
   ...municipalityDeclared,
+  ...nbsDeclared,
   ...nfeKeyDeclared,
   ...nfseKeyDeclared,
   ...passportDeclared,
@@ -100,6 +103,7 @@ const Map<String, List<String>> declared = {
   ...pixCodeDeclared,
   ...renavamDeclared,
   ...rgDeclared,
+  ...serviceItemDeclared,
   ...stateDeclared,
   ...vinDeclared,
   ...voterIdDeclared,
@@ -148,6 +152,7 @@ final Map<String, Entry> registry = {
   ...legalProcessEntries,
   ...licensePlateEntries,
   ...municipalityEntries,
+  ...nbsEntries,
   ...nfeKeyEntries,
   ...nfseKeyEntries,
   ...passportEntries,
@@ -156,6 +161,7 @@ final Map<String, Entry> registry = {
   ...pixCodeEntries,
   ...renavamEntries,
   ...rgEntries,
+  ...serviceItemEntries,
   ...stateEntries,
   ...vinEntries,
   ...voterIdEntries,

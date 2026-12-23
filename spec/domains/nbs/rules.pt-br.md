@@ -1,6 +1,6 @@
 # Serviços NBS (`nbs`)
 
-> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `nbs.format` (official, read, ainda sem contrato), `nbs.get` (official, read, ainda sem contrato), `nbs.isValid` (official, read, ainda sem contrato), `nbs.parse` (official, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `tax-and-classification-tables` · `nbs.format` (official, read), `nbs.get` (official, read), `nbs.isValid` (official, read), `nbs.parse` (official, read)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -18,6 +18,8 @@ A NBS (Nomenclatura Brasileira de Serviços, Intangíveis e Outras Operações q
 | `portaria-me-413-2019` | Portaria ME 413/2019 (DOU 21/08/2019) | 1 | arts. 10 e 11 | read | Art. 10: até o procedimento dos arts. 5º e 8º, aplica-se a versão 2.0 dos Anexos I e II da 2.000/2018. Art. 11 II: revoga a Portaria Conjunta RFB/SCS 1.429/2018 |
 | `mdic-nbs` | Página da NBS no MDIC | 1 | a página de links da NBS | read | Diz que "As versões atuais da NBS e das NEBS podem ser obtidas na página eletrônica abaixo" (linhas 826-828). O link é a Portaria Conjunta RFB / SCS nº 2000, de 18 de dezembro de 2018. O texto arquivado não contém "2.0" nem painel de códigos |
 | `lc-214-2025` | LC 214/2025 | 1 | o texto que cita o ato da NBS | read | Cita "Portaria Conjunta RFB/SECEX nº 2.000, de 18 de dezembro de 2018". Seus anexos imprimem 84 códigos NBS, todos presentes no Anexo I |
+
+Tabela: `data.nbs`, em `spec/data/nbs.json` (915 linhas; DEC-231). Construída e conferida por `spec/tools/nbs_data.py`; as 7 linhas fora estão em `spec/data/nbs.changes.md`.
 
 Dados: o rodapé do MDIC diz que todo o conteúdo do site está sob CC BY-ND 3.0 (`mdic-nbs`, linha 1440). O anexo é ato oficial: a Lei 9.610/1998, art. 8, IV, exclui de proteção de direitos autorais os textos de leis, decretos e demais atos oficiais (`lei-9610-1998`; DEC-133). Versão: NBS 2.0 (DEC-126). dataVersion: 2018-12-20, a data de publicação no DOU que o texto arquivado declara (DEC-132).
 
@@ -47,7 +49,7 @@ Um registro é `{code, title}`: o código canônico de nove dígitos e o título
 |---|---|---|---|---|---|
 | `nbs.R1` | Um código NBS 2.0 tem nove dígitos. O primeiro é `1`, o dígito de serviço. Depois vêm o capítulo (2 dígitos), a posição (2), a subposição de primeiro nível (1), a subposição de segundo nível (1), o item (1) e o subitem (1). Impresso `N.NNNN.NN.NN` | todas | `nbs-anexo-i-2.0`, p. 5 (itens a a f) | official | read |
 | `nbs.R2` | Um código é válido quando é um dos 915 códigos finais que as duas cópias do Anexo I dão com o mesmo código e o mesmo título. Os 7 códigos em disputa (ponto em aberto 1) são inválidos. Linhas de cabeçalho, como `1.0101.2`, não são códigos (DEC-126, DEC-127) | isValid, get | `nbs-anexo-i-2.0`, `rfb-scs-2000-2018-anexo-i`, linhas de código | official | read |
-| `nbs.R3` | `get` devolve o código e o título impresso na sua linha. Título que passa de uma linha é unido | get | `nbs-anexo-i-2.0`, linhas de código | convention | n/a |
+| `nbs.R3` | `get` devolve o código de nove dígitos e o título impresso na sua linha. Título que passa de uma linha, ou de uma página, é unido; hífen impresso no fim da linha fica (DEC-232) | get | `nbs-anexo-i-2.0`, linhas de código | convention | n/a |
 | `nbs.R4` | `format` devolve a máscara de R1. `parse` devolve os nove dígitos. Valor que não tem nove dígitos depois da normalização, ou cujo primeiro dígito não é `1`, é entrada inválida | format, parse | R1, C-SIG-2 | convention | n/a |
 
 ## Casos de borda
