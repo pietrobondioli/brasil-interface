@@ -207,8 +207,8 @@ def gather(lines: list[str], keep: Callable[[str], bool], key: Callable[[str], s
     idx = [i for i, x in enumerate(lines) if keep(x)]
     if not idx:
         return lines
-    block = sorted(set(lines[i] for i in idx), key=key)
-    rest = [x for i, x in enumerate(lines) if i not in set(idx)]
+    block = sorted({lines[i] for i in idx}, key=key)
+    rest = [x for x in lines if not keep(x)]
     return [*rest[: idx[0]], *block, *rest[idx[0] :]]
 
 
