@@ -24,10 +24,10 @@ Map<String, Object?> _jsonExpectation(bcb_focus.Expectation r) => {
 /// The entries of bcbFocus, by function id.
 final Map<String, Entry> bcbFocusEntries = {
   'bcbFocus.getExpectations': (a, o) async {
-    final arg0 = readText(a, 0, 'bcbFocus.getExpectations', 'indicator');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
+    final arg0 = readText(a, 0, 'bcbFocus.getExpectations', 'bcbFocus.R1');
     final result = await bcb_focus.getExpectations(
       arg0,
       baseUrl: baseUrl,

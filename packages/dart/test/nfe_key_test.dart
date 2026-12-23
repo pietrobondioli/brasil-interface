@@ -79,7 +79,7 @@ void main() {
     );
     expect(
       () => nfe_key.parse('\uff13${_valid.substring(1)}'),
-      _error(nfe_key.ErrorKind.invalidInput, 'nfeKey.parse', 'nfeKey.R4'),
+      _error(nfe_key.ErrorKind.invalidInput, 'nfeKey.parse', 'nfeKey.R2'),
     );
   });
 

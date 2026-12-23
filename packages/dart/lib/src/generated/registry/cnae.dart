@@ -18,21 +18,20 @@ Map<String, Object?> _jsonCnaeInfo(cnae.CnaeInfo r) => {
 /// The entries of cnae, by function id.
 final Map<String, Entry> cnaeEntries = {
   'cnae.format': (a, o) {
-    final arg0 = readText(a, 0, 'cnae.format', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return cnae.format(arg0);
   },
   'cnae.parse': (a, o) {
-    final arg0 = readText(a, 0, 'cnae.parse', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return cnae.parse(arg0);
   },
   'cnae.get': (a, o) {
-    final arg0 = readText(a, 0, 'cnae.get', 'value');
+    final arg0 = textOrEmpty(a, 0);
     final result = cnae.get(arg0);
     return result == null ? null : _jsonCnaeInfo(result);
   },
   'cnae.isValid': (a, o) {
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'cnae.isValid', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return cnae.isValid(arg0);
   },
 };

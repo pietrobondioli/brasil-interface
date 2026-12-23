@@ -18,25 +18,18 @@ Map<String, Object?> _jsonHoliday(date.Holiday r) => {
 /// The entries of date, by function id.
 final Map<String, Entry> dateEntries = {
   'date.isHoliday': (a, o) {
-    final uf = o.read<String?>('uf', null);
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'date.isHoliday', 'date');
+    final uf = o.read<String?>('uf', null, 'C-NORM-9');
+    final arg0 = textOrEmpty(a, 0);
     return date.isHoliday(arg0, uf: uf);
   },
   'date.getHolidays': (a, o) {
-    final arg0 = a[0]! as int;
-    final uf = o.read<String?>('uf', null);
+    final uf = o.read<String?>('uf', null, 'C-NORM-9');
+    final arg0 = readInt(a[0]);
     final result = date.getHolidays(arg0, uf: uf);
     return [for (final r in result) _jsonHoliday(r)];
   },
   'date.convertToWords': (a, o) {
-    final arg0 = readText(
-      a,
-      0,
-      'date.convertToWords',
-      'value',
-      rule: 'date.R21',
-    );
+    final arg0 = textOrEmpty(a, 0);
     return date.convertToWords(arg0);
   },
 };

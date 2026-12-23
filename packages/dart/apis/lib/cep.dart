@@ -53,18 +53,23 @@ final class CepAddress {
 const String _viaCepUrl = 'https://viacep.com.br';
 const String _brasilApiUrl = 'https://brasilapi.com.br';
 final RegExp _separators = RegExp(r'[.\- ]');
+final RegExp _symbol = RegExp('[^0-9A-Za-z]');
+final RegExp _letter = RegExp('[A-Za-z]');
 final RegExp _eight = RegExp(r'^[0-9]{8}$');
 
-/// The CEP once trimmed and without its separators, or `invalid_input`
-/// (cep.R9).
+/// The CEP once trimmed and without its separators, or `invalid_input` (cep.R1
+/// to R3).
 String _cepOf(String fn, String value) {
   final key = trim(
     underCap(fn, 'cep', value, rule: 'cep.R1', kind: ErrorKind.invalidInput),
   ).replaceAll(_separators, '');
-  if (!_eight.hasMatch(key)) {
-    throw badInput(fn, 'cep', 'cep.R9', 'cep is not 8 digits');
-  }
-  return key;
+  if (_eight.hasMatch(key)) return key;
+  final rule = key.contains(_symbol)
+      ? 'cep.R2'
+      : key.contains(_letter)
+      ? 'cep.R3'
+      : 'cep.R1';
+  throw badInput(fn, 'cep', rule, 'cep is not 8 digits');
 }
 
 /// Eight digits from a provider reply, or `upstream` (cep.R25).

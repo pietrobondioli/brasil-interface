@@ -109,7 +109,7 @@ void main() {
           'kind': 'invalid_argument',
           'function': 'ie.isValid',
           'message': isNotEmpty,
-          'rule': 'ie.R8',
+          'rule': 'C-OPT-2',
           'field': 'mode',
         },
       },
@@ -124,13 +124,12 @@ void main() {
           'kind': 'invalid_argument',
           'function': 'currency.convertToWords',
           'message': isNotEmpty,
-          'rule': 'currency.R13',
+          'rule': 'C-OPT-2',
           'field': 'fourteen',
         },
       },
     );
     for (final option in ['gender', 'fourteen']) {
-      final rule = option == 'gender' ? 'number.R8' : 'number.R9';
       expect(
         respond(
           '{"fn": "number.convertToWords", "args": ["1"], '
@@ -141,7 +140,7 @@ void main() {
             'kind': 'invalid_argument',
             'function': 'number.convertToWords',
             'message': isNotEmpty,
-            'rule': rule,
+            'rule': 'C-OPT-2',
             'field': option,
           },
         },
@@ -157,7 +156,7 @@ void main() {
           'kind': 'invalid_argument',
           'function': 'vin.isValid',
           'message': isNotEmpty,
-          'rule': 'vin.R5',
+          'rule': 'C-OPT-2',
           'field': 'mode',
         },
       },
@@ -174,7 +173,7 @@ void main() {
           'function': fn,
           'message': isNotEmpty,
           'rule': rule,
-          'field': 'value',
+          'field': isNull,
         },
       });
     }

@@ -51,10 +51,10 @@ void main() {
     expect(iban.parse('BR18 0036 0305 0000 1000 9795 493C 1'), valid);
   });
 
-  test('a wrong shape is iban.R1 for each function', () {
+  test('another country is iban.R2 and a wrong length is iban.R1', () {
     expect(
       () => iban.format('PT1800360305000010009795493C1'),
-      _error(iban.ErrorKind.invalidInput, 'iban.R1'),
+      _error(iban.ErrorKind.invalidInput, 'iban.R2'),
     );
     expect(
       () => iban.parse('BR1800360305000010009795493'),

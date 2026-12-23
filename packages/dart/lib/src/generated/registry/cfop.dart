@@ -20,20 +20,19 @@ Map<String, Object?> _jsonCfopInfo(cfop.CfopInfo r) => {
 /// The entries of cfop, by function id.
 final Map<String, Entry> cfopEntries = {
   'cfop.isValid': (a, o) {
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'cfop.isValid', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return cfop.isValid(arg0);
   },
   'cfop.format': (a, o) {
-    final arg0 = readText(a, 0, 'cfop.format', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return cfop.format(arg0);
   },
   'cfop.parse': (a, o) {
-    final arg0 = readText(a, 0, 'cfop.parse', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return cfop.parse(arg0);
   },
   'cfop.get': (a, o) {
-    final arg0 = readText(a, 0, 'cfop.get', 'value');
+    final arg0 = textOrEmpty(a, 0);
     final result = cfop.get(arg0);
     return result == null ? null : _jsonCfopInfo(result);
   },

@@ -11,11 +11,11 @@ const Map<String, List<String>> textDeclared = {
 /// The entries of text, by function id.
 final Map<String, Entry> textEntries = {
   'text.capitalize': (a, o) {
-    final arg0 = readText(a, 0, 'text.capitalize', 'value', rule: 'text.R5');
+    final arg0 = readText(a, 0, 'text.capitalize', 'text.R5');
     return text.capitalize(arg0);
   },
   'text.removeAccents': (a, o) {
-    final arg0 = readText(a, 0, 'text.removeAccents', 'value', rule: 'text.R5');
+    final arg0 = readText(a, 0, 'text.removeAccents', 'text.R5');
     return text.removeAccents(arg0);
   },
 };

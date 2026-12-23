@@ -18,13 +18,12 @@ Map<String, Object?> _jsonCstIbsCbsInfo(cst_ibs_cbs.CstIbsCbsInfo r) => {
 /// The entries of cstIbsCbs, by function id.
 final Map<String, Entry> cstIbsCbsEntries = {
   'cstIbsCbs.get': (a, o) {
-    final arg0 = readText(a, 0, 'cstIbsCbs.get', 'value');
+    final arg0 = textOrEmpty(a, 0);
     final result = cst_ibs_cbs.get(arg0);
     return result == null ? null : _jsonCstIbsCbsInfo(result);
   },
   'cstIbsCbs.isValid': (a, o) {
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'cstIbsCbs.isValid', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return cst_ibs_cbs.isValid(arg0);
   },
 };

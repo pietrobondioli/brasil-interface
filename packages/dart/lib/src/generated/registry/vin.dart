@@ -21,8 +21,7 @@ final Map<String, Entry> vinEntries = {
       );
     }
     final mode = vin.Mode.values.byName(modeName);
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'vin.isValid', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return vin.isValid(arg0, mode: mode);
   },
 };

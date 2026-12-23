@@ -70,15 +70,15 @@ void main() {
     expect(rg.isValid('120300011', ' sp '), isTrue);
     expect(
       () => rg.isValid('120300011', 'XX'),
-      _error(rg.ErrorKind.invalidArgument, 'rg.R1'),
+      _error(rg.ErrorKind.invalidArgument, 'C-NORM-9'),
     );
     expect(
       () => rg.isValid('120300011', ''),
-      _error(rg.ErrorKind.invalidArgument, 'rg.R1'),
+      _error(rg.ErrorKind.invalidArgument, 'C-NORM-9'),
     );
     expect(
       () => rg.format('120300011', 'S P'),
-      _error(rg.ErrorKind.invalidArgument, 'rg.R1'),
+      _error(rg.ErrorKind.invalidArgument, 'C-NORM-9'),
     );
   });
 
@@ -139,7 +139,7 @@ void main() {
     );
     expect(
       () => rg.parse('27998111', 'XX'),
-      _error(rg.ErrorKind.invalidArgument, 'rg.R1'),
+      _error(rg.ErrorKind.invalidArgument, 'C-NORM-9'),
     );
   });
 
@@ -189,7 +189,7 @@ void main() {
     );
     expect(
       () => rg.generate(uf: 'XX'),
-      _error(rg.ErrorKind.invalidArgument, 'rg.R1'),
+      _error(rg.ErrorKind.invalidArgument, 'C-NORM-9'),
     );
   });
 }

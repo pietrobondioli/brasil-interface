@@ -55,7 +55,7 @@ void main() {
     );
   });
 
-  test('a symbol breaks R2; a letter, digit or length breaks R1', () {
+  test('a symbol breaks R2; a letter or length breaks R1', () {
     expect(
       () => suframa.format('20.012.345-9'),
       _error(suframa.ErrorKind.invalidInput, 'suframa.R2'),
@@ -70,11 +70,11 @@ void main() {
     );
     expect(
       () => suframa.parse('12345678\u00B2'),
-      _error(suframa.ErrorKind.invalidInput, 'suframa.R1'),
+      _error(suframa.ErrorKind.invalidInput, 'suframa.R2'),
     );
     expect(
       () => suframa.parse('\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668'),
-      _error(suframa.ErrorKind.invalidInput, 'suframa.R1'),
+      _error(suframa.ErrorKind.invalidInput, 'suframa.R2'),
     );
     expect(
       () => suframa.format('1234567890'),

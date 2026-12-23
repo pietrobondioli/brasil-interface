@@ -17,16 +17,16 @@ Map<String, Object?> _jsonAreaCodeInfo(area_code.AreaCodeInfo r) => {
 /// The entries of areaCode, by function id.
 final Map<String, Entry> areaCodeEntries = {
   'areaCode.getByMunicipalityCode': (a, o) {
-    final arg0 = readText(a, 0, 'areaCode.getByMunicipalityCode', 'code');
+    final arg0 = textOrEmpty(a, 0);
     return area_code.getByMunicipalityCode(arg0);
   },
   'areaCode.getInfo': (a, o) {
-    final arg0 = readText(a, 0, 'areaCode.getInfo', 'ddd');
+    final arg0 = textOrEmpty(a, 0);
     final result = area_code.getInfo(arg0);
     return _jsonAreaCodeInfo(result);
   },
   'areaCode.listByState': (a, o) {
-    final arg0 = readText(a, 0, 'areaCode.listByState', 'uf');
+    final arg0 = textOrEmpty(a, 0);
     return area_code.listByState(arg0);
   },
 };

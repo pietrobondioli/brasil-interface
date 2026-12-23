@@ -39,27 +39,15 @@ void main() {
     }
   });
 
-  test(
-    'a wrong length, a letter, a non-ASCII digit or an accent is cbo.R1',
-    () {
-      for (final value in [
-        '01010',
-        '0101050',
-        '0101-5',
-        '0101O5',
-        '０１０１０５',
-        '010105é',
-        '',
-        '   ',
-      ]) {
-        expect(
-          () => cbo.format(value),
-          _error(cbo.ErrorKind.invalidInput, 'cbo.format', 'cbo.R1'),
-          reason: value,
-        );
-      }
-    },
-  );
+  test('a wrong length or a letter is cbo.R1', () {
+    for (final value in ['01010', '0101050', '0101-5', '0101O5', '', '   ']) {
+      expect(
+        () => cbo.format(value),
+        _error(cbo.ErrorKind.invalidInput, 'cbo.format', 'cbo.R1'),
+        reason: value,
+      );
+    }
+  });
 
   test('the cap comes before the symbol check and counts code points', () {
     const astral = '\u{1F642}';

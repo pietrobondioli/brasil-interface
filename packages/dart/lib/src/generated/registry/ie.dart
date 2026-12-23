@@ -24,23 +24,22 @@ final Map<String, Entry> ieEntries = {
       );
     }
     final mode = ie.Mode.values.byName(modeName);
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'ie.isValid', 'value');
-    final arg1 = readText(a, 1, 'ie.isValid', 'uf');
+    final arg0 = textOrEmpty(a, 0);
+    final arg1 = textOrEmpty(a, 1);
     return ie.isValid(arg0, arg1, mode: mode);
   },
   'ie.format': (a, o) {
-    final arg0 = readText(a, 0, 'ie.format', 'value');
-    final arg1 = readText(a, 1, 'ie.format', 'uf');
+    final arg0 = textOrEmpty(a, 0);
+    final arg1 = textOrEmpty(a, 1);
     return ie.format(arg0, arg1);
   },
   'ie.parse': (a, o) {
-    final arg0 = readText(a, 0, 'ie.parse', 'value');
-    final arg1 = readText(a, 1, 'ie.parse', 'uf');
+    final arg0 = textOrEmpty(a, 0);
+    final arg1 = textOrEmpty(a, 1);
     return ie.parse(arg0, arg1);
   },
   'ie.generate': (a, o) {
-    final uf = o.read<String?>('uf', null);
+    final uf = o.read<String?>('uf', null, 'C-NORM-9');
     final formatted = o.read('formatted', false);
     return ie.generate(uf: uf, formatted: formatted);
   },

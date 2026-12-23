@@ -155,19 +155,13 @@ def test_option_lines_read_any_other_option_as_a_nullable_string() -> None:
     assert lines == ["final baseUrl = o.read<String?>('baseUrl', null);"]
 
 
-def test_argument_lines_read_a_text_through_the_shared_reader() -> None:
-    assert dart.argument_lines("demo.check", {"name": "value", "type": "string"}, 1) == [
-        "final arg1 = readText(a, 1, 'demo.check', 'value');"
+def test_argument_lines_read_a_text_through_the_shared_readers() -> None:
+    text: model.Param = {"name": "value", "type": "string"}
+    assert dart.argument_lines("demo.check", text, 1) == ["final arg1 = textOrEmpty(a, 1);"]
+    assert dart.argument_lines("text.capitalize", text, 0) == [
+        "final arg0 = readText(a, 0, 'text.capitalize', 'text.R5');"
     ]
-    long = dart.argument_lines("phone.removeInternationalDialingCode", {"name": "value", "type": "string"}, 0)
-    assert long == [
-        "final arg0 = readText(",
-        "  a,",
-        "  0,",
-        "  'phone.removeInternationalDialingCode',",
-        "  'value',",
-        ");",
-    ]
+    assert dart.argument_lines("demo.check", {"name": "year", "type": "int"}, 0) == ["final arg0 = readInt(a[0]);"]
 
 
 def test_argument_lines_read_a_record_through_its_helper() -> None:
@@ -325,13 +319,19 @@ def test_registry_area_imports_the_errors_only_when_a_record_reader_or_option_ch
     assert "src/errors.dart" not in dart.registry_area(CORE, make_domain([make_fn()]))
 
 
-def test_registry_index_holds_the_one_text_reader_when_an_area_reads_text() -> None:
-    reader = (
-        "String readText(\n  List<Object?> a,\n  int i,\n  String fn,\n"
-        "  String field, {\n  String rule = 'C-NORM-1',\n}) {"
-    )
-    assert reader in dart.registry(CORE, [make_domain([make_fn()])])
-    assert reader not in dart.registry(CORE, [make_domain([make_fn(params=[{"name": "n", "type": "int"}])])])
+def test_registry_index_holds_only_the_readers_its_areas_use() -> None:
+    text = dart.registry(CORE, [make_domain([make_fn()])])
+    assert "String textOrEmpty(List<Object?> a, int i) {" in text
+    assert "readInt" not in text
+    assert "readText" not in text
+    number = dart.registry(CORE, [make_domain([make_fn(params=[{"name": "n", "type": "int"}])])])
+    assert "int readInt(Object? value) =>" in number
+    assert "textOrEmpty" not in number
+
+
+def test_an_entry_reads_its_options_before_its_arguments() -> None:
+    entry = "\n".join(dart.registry_entry(CORE, make_domain([]), make_fn(options=[model.Option("uf", "uf", None)])))
+    assert entry.index("o.read<String?>('uf', null, 'C-NORM-9')") < entry.index("textOrEmpty(a, 0)")
 
 
 def test_registry_index_joins_the_declared_options_and_entries_of_each_area() -> None:
@@ -339,7 +339,7 @@ def test_registry_index_joins_the_declared_options_and_entries_of_each_area() ->
     assert "= {...demoDeclared, ...otherDeclared};" in text
     assert "= {...demoEntries, ...otherEntries};" in text
     assert "import 'package:brasil_interface/src/generated/registry/demo.dart';" in text
-    assert "T read<T>(String key, T fallback) {" in text
+    assert "T read<T>(String key, T fallback, [String rule = 'C-OPT-2']) {" in text
 
 
 def test_two_domains_give_two_area_files_and_one_index_line_each() -> None:

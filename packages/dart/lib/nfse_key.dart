@@ -61,22 +61,15 @@ final Shape _shape = Shape(
   separators: ' ',
   upper: true,
   pattern: RegExp(r'^[0-9]{9}[A-Z0-9]{12}[0-9]{19}[A-Z0-9]{9}[0-9]$'),
+  steps: const Steps(
+    symbol: 'nfseKey.R2',
+    alphabet: 'nfseKey.R4',
+    length: 'nfseKey.R1',
+    chars: alnumUpper,
+    size: 50,
+  ),
 );
 final RegExp _cpfDigits = RegExp(r'^[0-9]{11}$');
-final RegExp _symbol = RegExp(r'[^\p{L}\p{N}]', unicode: true);
-final RegExp _notAlnum = RegExp('[^0-9A-Za-z]');
-
-/// The rule a value of the wrong shape breaks, checked in this order: a symbol
-/// (R2), a letter or digit outside the alphabet (R4), a length other than 50
-/// or a value over 256 code points (R1), else the layout (R4).
-String _brokenRule(String value) {
-  final s = bounded(value);
-  if (s == null) return 'nfseKey.R1';
-  final bare = s.replaceAll(' ', '');
-  if (bare.contains(_symbol)) return 'nfseKey.R2';
-  if (bare.contains(_notAlnum)) return 'nfseKey.R4';
-  return bare.runes.length == 50 ? 'nfseKey.R4' : 'nfseKey.R1';
-}
 
 /// Whether the federal identifier of [s] is well formed (R5): position 9 is
 /// `1` (CPF) or `2` (CNPJ). A CPF has `000` at 10-12 and 11 digits at 13-23;
@@ -91,15 +84,7 @@ bool _federalIdOk(String s) => switch (s[8]) {
 /// The canonical form of [value] (R1 to R4), then the federal identifier (R5),
 /// or `invalid_input` raised by [fn].
 String _shapeOrThrow(String fn, String value) {
-  final s = canonical(value, _shape);
-  if (s == null) {
-    throw BrasilInterfaceException(
-      ErrorKind.invalidInput,
-      fn,
-      '$fn: value has the wrong shape',
-      rule: _brokenRule(value),
-    );
-  }
+  final s = canonicalOrThrow(fn, value, _shape);
   if (!_federalIdOk(s)) {
     throw BrasilInterfaceException(
       ErrorKind.invalidInput,

@@ -66,12 +66,12 @@ final class Options {
   /// The JSON object of the request.
   final Map<String, Object?> values;
 
-  /// The option [key], or [fallback] when the request leaves it out. A value
-  /// of another type is `invalid_argument`.
-  T read<T>(String key, T fallback) {
-    final value = values.containsKey(key) ? values[key] : fallback;
+  /// The option [key], or [fallback] when it is left out or null. A value of
+  /// another type is `invalid_argument` with [rule].
+  T read<T>(String key, T fallback, [String rule = 'C-OPT-2']) {
+    final value = values[key] ?? fallback;
     if (value is T) return value;
-    throw badArgument(fn, key, 'C-OPT-2', 'option $key has the wrong type');
+    throw badArgument(fn, key, rule, 'option $key has the wrong type');
   }
 }
 
@@ -131,26 +131,34 @@ const Map<String, List<String>> declared = {
   ...voterIdDeclared,
 };
 
-/// Argument [i] of [fn] as text. A missing argument, or one that is not a
-/// string, is `invalid_input` before the call (C-NORM-1). A predicate checks
-/// its value's type first and answers `false` (C-SIG-1).
-String readText(
-  List<Object?> a,
-  int i,
-  String fn,
-  String field, {
-  String rule = 'C-NORM-1',
-}) {
+/// Argument [i] of [fn] as text. One that is missing or not a string is
+/// `invalid_input` with [rule] (C-NORM-1).
+String readText(List<Object?> a, int i, String fn, String rule) {
   final value = i < a.length ? a[i] : null;
   if (value is String) return value;
   throw BrasilInterfaceException(
     ErrorKind.invalidInput,
     fn,
-    '$fn: $field is not text',
+    '$fn: the argument is not text',
     rule: rule,
-    field: field,
   );
 }
+
+/// Argument [i] as text. One that is missing or not a string is the empty
+/// text: the library refuses both by the same rule, after its option checks
+/// (C-NORM-1, C-SIG-12).
+String textOrEmpty(List<Object?> a, int i) {
+  final value = i < a.length ? a[i] : null;
+  return value is String ? value : '';
+}
+
+/// A JSON number as an int. A whole number written `2.0` or `1e20` is one
+/// too, held at the ends of the int range.
+int readInt(Object? value) =>
+    (value is double && value == value.truncateToDouble()
+            ? value.toInt()
+            : value)!
+        as int;
 
 /// Every public function by id, as the eval program dispatches it.
 final Map<String, Entry> registry = {

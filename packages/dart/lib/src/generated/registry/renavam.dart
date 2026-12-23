@@ -11,8 +11,7 @@ const Map<String, List<String>> renavamDeclared = {
 /// The entries of renavam, by function id.
 final Map<String, Entry> renavamEntries = {
   'renavam.isValid': (a, o) {
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'renavam.isValid', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return renavam.isValid(arg0);
   },
   'renavam.generate': (a, o) => renavam.generate(),

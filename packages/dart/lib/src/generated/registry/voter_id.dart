@@ -26,17 +26,16 @@ final Map<String, Entry> voterIdEntries = {
       );
     }
     final mode = voter_id.Mode.values.byName(modeName);
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'voterId.isValid', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return voter_id.isValid(arg0, mode: mode);
   },
   'voterId.parse': (a, o) {
-    final arg0 = readText(a, 0, 'voterId.parse', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return voter_id.parse(arg0);
   },
   'voterId.generate': (a, o) => voter_id.generate(),
   'voterId.getInfo': (a, o) {
-    final arg0 = readText(a, 0, 'voterId.getInfo', 'value');
+    final arg0 = textOrEmpty(a, 0);
     final result = voter_id.getInfo(arg0);
     return _jsonVoterIdInfo(result);
   },

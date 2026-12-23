@@ -20,6 +20,33 @@ final Shape _shape = Shape(
 const String _mask = 'dddd dddd dddd dddd dddd dddd dddd d';
 final RegExp _letter = RegExp('[A-Z]');
 
+// The value up to the end of each part, and the rule a wrong part breaks.
+final List<(RegExp, String)> _parts = [
+  (RegExp('^BR'), 'iban.R2'),
+  (RegExp('^.{2}[0-9]{2}'), 'iban.R3'),
+  (RegExp('^.{4}[0-9]{8}'), 'iban.R5'),
+  (RegExp('^.{12}[0-9]{5}'), 'iban.R6'),
+  (RegExp('^.{17}[0-9]{10}'), 'iban.R7'),
+  (RegExp('^.{27}[0-9A-Z]'), 'iban.R8'),
+  (RegExp('^.{28}[0-9A-Z]'), 'iban.R9'),
+];
+
+/// [canonical], or `invalid_input` with the first rule broken: the length, then
+/// each part in order.
+String _canonicalOrThrow(String fn, String value) {
+  final s = canonical(value, _shape);
+  if (s != null) return s;
+  final bare = folded(value, _shape);
+  throw BrasilInterfaceException(
+    ErrorKind.invalidInput,
+    fn,
+    '$fn: value has the wrong shape',
+    rule: bare == null || bare.runes.length != 29
+        ? 'iban.R1'
+        : _parts.firstWhere((p) => !p.$1.hasMatch(bare)).$2,
+  );
+}
+
 /// The parts of a valid IBAN, as [getInfo] gives them.
 final class IbanInfo {
   /// Creates the parts of one IBAN.
@@ -56,14 +83,14 @@ bool isValid(String value) {
 
 /// The canonical form in groups of four, separated by a space.
 String format(String value) =>
-    mask(_mask, canonicalOrThrow('iban.format', value, _shape));
+    mask(_mask, _canonicalOrThrow('iban.format', value));
 
 /// The 29-character canonical form. No check digits.
-String parse(String value) => canonicalOrThrow('iban.parse', value, _shape);
+String parse(String value) => _canonicalOrThrow('iban.parse', value);
 
 /// The ISPB, branch, account, account type and holder of a valid IBAN.
 IbanInfo getInfo(String value) {
-  final s = canonicalOrThrow('iban.getInfo', value, _shape);
+  final s = _canonicalOrThrow('iban.getInfo', value);
   if (!_checkOk(s)) {
     throw BrasilInterfaceException(
       ErrorKind.invalidCheckDigit,

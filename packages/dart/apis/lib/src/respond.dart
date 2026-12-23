@@ -21,9 +21,8 @@ Future<Map<String, Object?>> respond(String line) async {
     final keys = declared[fn];
     if (keys == null) return {'crash': 'unknown function: $fn'};
     final args = (req['args'] as List<Object?>?) ?? const <Object?>[];
-    final options = req.containsKey('options')
-        ? req['options']
-        : const <String, Object?>{};
+    // null options mean that none is given (C-OPT-2)
+    final options = req['options'] ?? const <String, Object?>{};
     if (options is! Map<String, Object?>) {
       throw badArgument(
         fn,

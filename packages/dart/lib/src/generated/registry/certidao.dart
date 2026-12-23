@@ -19,15 +19,15 @@ Map<String, Object?> _jsonCertidaoInfo(certidao.CertidaoInfo r) => {
 /// The entries of certidao, by function id.
 final Map<String, Entry> certidaoEntries = {
   'certidao.format': (a, o) {
-    final arg0 = readText(a, 0, 'certidao.format', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return certidao.format(arg0);
   },
   'certidao.parse': (a, o) {
-    final arg0 = readText(a, 0, 'certidao.parse', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return certidao.parse(arg0);
   },
   'certidao.getInfo': (a, o) {
-    final arg0 = readText(a, 0, 'certidao.getInfo', 'value');
+    final arg0 = textOrEmpty(a, 0);
     final result = certidao.getInfo(arg0);
     return _jsonCertidaoInfo(result);
   },

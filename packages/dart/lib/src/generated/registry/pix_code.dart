@@ -47,12 +47,11 @@ pix_code.PixCodeInput _pixCodeInput(Map<String, Object?> r, String fn) {
 /// The entries of pixCode, by function id.
 final Map<String, Entry> pixCodeEntries = {
   'pixCode.isValid': (a, o) {
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'pixCode.isValid', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return pix_code.isValid(arg0);
   },
   'pixCode.getInfo': (a, o) {
-    final arg0 = readText(a, 0, 'pixCode.getInfo', 'value');
+    final arg0 = readText(a, 0, 'pixCode.getInfo', 'pixCode.R1');
     final result = pix_code.getInfo(arg0);
     return _jsonPixCodeInfo(result);
   },

@@ -19,20 +19,19 @@ Map<String, Object?> _jsonIsbnInfo(isbn.IsbnInfo r) => {
 /// The entries of isbn, by function id.
 final Map<String, Entry> isbnEntries = {
   'isbn.isValid': (a, o) {
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'isbn.isValid', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return isbn.isValid(arg0);
   },
   'isbn.format': (a, o) {
-    final arg0 = readText(a, 0, 'isbn.format', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return isbn.format(arg0);
   },
   'isbn.parse': (a, o) {
-    final arg0 = readText(a, 0, 'isbn.parse', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return isbn.parse(arg0);
   },
   'isbn.getInfo': (a, o) {
-    final arg0 = readText(a, 0, 'isbn.getInfo', 'value');
+    final arg0 = textOrEmpty(a, 0);
     final result = isbn.getInfo(arg0);
     return _jsonIsbnInfo(result);
   },

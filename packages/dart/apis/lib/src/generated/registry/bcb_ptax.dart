@@ -17,11 +17,11 @@ Map<String, Object?> _jsonPtaxRate(bcb_ptax.PtaxRate r) => {
 /// The entries of bcbPtax, by function id.
 final Map<String, Entry> bcbPtaxEntries = {
   'bcbPtax.getRate': (a, o) async {
-    final arg0 = readText(a, 0, 'bcbPtax.getRate', 'currency');
-    final arg1 = readText(a, 1, 'bcbPtax.getRate', 'date');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
+    final arg0 = readText(a, 0, 'bcbPtax.getRate', 'bcbPtax.R1');
+    final arg1 = textOrEmpty(a, 1);
     final result = await bcb_ptax.getRate(
       arg0,
       arg1,

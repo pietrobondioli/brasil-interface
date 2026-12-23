@@ -33,13 +33,14 @@ PACKAGES = {
 }
 ENTRY_INDENT = 4  # a registry entry's body sits in a block, four spaces in
 SCALARS = {"string": "String", "bool": "bool", "decimal": "String", "date": "String", "uf": "String", "int": "int"}
-# The rule for a text argument that is not text: the domain's id where its library has one, else C-NORM-1 (readText).
+# The rule of the arguments whose function takes the empty text, or refuses it by another kind or rule than one that is
+# not text.
 NOT_TEXT_RULE = {
-    "number.convertToWords": "number.R1",
-    "text.capitalize": "text.R5",
-    "text.removeAccents": "text.R5",
-    "currency.parse": "currency.R20",
-    "date.convertToWords": "date.R21",
+    ("bcbFocus.getExpectations", "indicator"): "bcbFocus.R1",
+    ("bcbPtax.getRate", "currency"): "bcbPtax.R1",
+    ("pixCode.getInfo", "value"): "pixCode.R1",
+    ("text.capitalize", "value"): "text.R5",
+    ("text.removeAccents", "value"): "text.R5",
 }
 
 
@@ -105,11 +106,13 @@ def option_lines(d: model.Domain, f: model.Function, o: model.Option) -> list[st
         return [f"final {name} = o.read('{o.name}', {str(o.default).lower()});"]
     if o.type == "int":
         return [f"final {name} = Duration(seconds: o.read('{o.name}', {o.default}));"]
+    if o.type == "uf":
+        return [f"final {name} = o.read<String?>('{o.name}', null, 'C-NORM-9');"]
     return [f"final {name} = o.read<String?>('{o.name}', null);"]
 
 
 def options_class() -> list[str]:
-    """Return the class the adapters read options from. A null passes only where the type is nullable (C-OPT-2)."""
+    """Return the class the adapters read options from. A null means that it is absent (C-OPT-2)."""
     return [
         "/// The options of one request, for the function [fn].",
         "final class Options {",
@@ -122,12 +125,12 @@ def options_class() -> list[str]:
         "  /// The JSON object of the request.",
         "  final Map<String, Object?> values;",
         "",
-        "  /// The option [key], or [fallback] when the request leaves it out. A value",
-        "  /// of another type is `invalid_argument`.",
-        "  T read<T>(String key, T fallback) {",
-        "    final value = values.containsKey(key) ? values[key] : fallback;",
+        "  /// The option [key], or [fallback] when it is left out or null. A value of",
+        "  /// another type is `invalid_argument` with [rule].",
+        "  T read<T>(String key, T fallback, [String rule = 'C-OPT-2']) {",
+        "    final value = values[key] ?? fallback;",
         "    if (value is T) return value;",
-        "    throw badArgument(fn, key, 'C-OPT-2', 'option $key has the wrong type');",
+        "    throw badArgument(fn, key, rule, 'option $key has the wrong type');",
         "  }",
         "}",
         "",
@@ -139,35 +142,57 @@ def argument_lines(fn: str, p: model.Param, i: int) -> list[str]:
     record = model.record_name(p["type"])
     if record is not None:
         return [f"final arg{i} = _{names.camel(record)}(a[{i}]! as Map<String, Object?>, '{fn}');"]
+    if p["type"] == "int":
+        return [f"final arg{i} = readInt(a[{i}]);"]
+    rule = NOT_TEXT_RULE.get((fn, p["name"]))
+    if rule is not None:
+        return [f"final arg{i} = readText(a, {i}, '{fn}', '{rule}');"]
     if SCALARS[p["type"]] == "String":
-        rule = [f"rule: '{NOT_TEXT_RULE[fn]}'"] if fn in NOT_TEXT_RULE else []
-        return fit(
-            f"final arg{i} = readText(", ["a", str(i), f"'{fn}'", f"'{p['name']}'", *rule], ");", WIDTH - ENTRY_INDENT
-        )
+        return [f"final arg{i} = textOrEmpty(a, {i});"]
     return [f"final arg{i} = a[{i}]! as {SCALARS[p['type']]};"]
 
 
-def text_helper(p: Package) -> list[str]:
-    """Return the reader of a text argument: a missing one, or one that is not a string, is invalid_input (C-NORM-1)."""
+def int_helper() -> list[str]:
+    """Return the reader of an int argument, which a JSON number may write as 2.0 or 1e20 (DEC-336)."""
     return [
-        "/// Argument [i] of [fn] as text. A missing argument, or one that is not a",
-        "/// string, is `invalid_input` before the call (C-NORM-1). A predicate checks",
-        "/// its value's type first and answers `false` (C-SIG-1).",
-        "String readText(",
-        "  List<Object?> a,",
-        "  int i,",
-        "  String fn,",
-        "  String field, {",
-        "  String rule = 'C-NORM-1',",
-        "}) {",
+        "/// A JSON number as an int. A whole number written `2.0` or `1e20` is one",
+        "/// too, held at the ends of the int range.",
+        "int readInt(Object? value) =>",
+        "    (value is double && value == value.truncateToDouble()",
+        "            ? value.toInt()",
+        "            : value)!",
+        "        as int;",
+        "",
+    ]
+
+
+def empty_text_helper() -> list[str]:
+    """Return the reader of a text argument, which gives the library the empty text for one that is not text."""
+    return [
+        "/// Argument [i] as text. One that is missing or not a string is the empty",
+        "/// text: the library refuses both by the same rule, after its option checks",
+        "/// (C-NORM-1, C-SIG-12).",
+        "String textOrEmpty(List<Object?> a, int i) {",
+        "  final value = i < a.length ? a[i] : null;",
+        "  return value is String ? value : '';",
+        "}",
+        "",
+    ]
+
+
+def text_helper(p: Package) -> list[str]:
+    """Return the reader of a text argument whose function does not refuse the empty text by the same rule."""
+    return [
+        "/// Argument [i] of [fn] as text. One that is missing or not a string is",
+        "/// `invalid_input` with [rule] (C-NORM-1).",
+        "String readText(List<Object?> a, int i, String fn, String rule) {",
         "  final value = i < a.length ? a[i] : null;",
         "  if (value is String) return value;",
         f"  throw {p.error}(",
         "    ErrorKind.invalidInput,",
         "    fn,",
-        "    '$fn: $field is not text',",
+        "    '$fn: the argument is not text',",
         "    rule: rule,",
-        "    field: field,",
         "  );",
         "}",
         "",
@@ -192,11 +217,7 @@ def registry_entry(p: Package, d: model.Domain, f: model.Function) -> list[str]:
     """Return one map entry: a statement per argument and option, then the call."""
     read_args = [line for i, x in enumerate(f.params) for line in argument_lines(f.id, x, i)]
     read_opts = [line for o in f.options for line in option_lines(d, f, o)]
-    if f.kind == "predicate" and f.params and SCALARS.get(f.params[0]["type"]) == "String":
-        # C-SIG-1: a predicate answers false for a value that is not a string, after its option checks (C-SIG-12)
-        lines = [*read_opts, "if (a.isNotEmpty && a[0] is! String) return false;", *read_args]
-    else:
-        lines = [*read_args, *read_opts]
+    lines = [*read_opts, *read_args]  # C-SIG-12
     args = [f"arg{i}" for i in range(len(f.params))] + [
         f"{names.camel(o.name)}: {names.camel(o.name)}" for o in f.options
     ]
@@ -299,8 +320,14 @@ def registry(p: Package, domains: list[model.Domain]) -> str:
     )
     result = "Future<Object?>" if p.is_async else "Object?"
     typedef = fit(f"typedef Entry = {result} Function(", ["List<Object?> a", "Options o"], ");")
-    # one text reader for every area, so its error path is one piece of code to cover
-    texts = any(SCALARS.get(x["type"]) == "String" for d in domains for f in d.functions for x in f.params)
+    params = [(f.id, x) for d in domains for f in d.functions for x in f.params]
+    texts = [(fn, x["name"]) in NOT_TEXT_RULE for fn, x in params if SCALARS.get(x["type"]) == "String"]
+    # one reader of each sort for every area, so its paths are one piece of code to cover
+    helpers = [
+        *(text_helper(p) if any(texts) else []),
+        *(empty_text_helper() if not all(texts) else []),
+        *(int_helper() if any(x["type"] == "int" for _, x in params) else []),
+    ]
     return "\n".join(
         [
             f"// {model.HEADER}",
@@ -314,7 +341,7 @@ def registry(p: Package, domains: list[model.Domain]) -> str:
             "/// rejects any other key.",
             *fit("const Map<String, List<String>> declared = {", [f"...{area_var(d)}Declared" for d in domains], "};"),
             "",
-            *(text_helper(p) if texts else []),
+            *helpers,
             "/// Every public function by id, as the eval program dispatches it.",
             *fit("final Map<String, Entry> registry = {", [f"...{area_var(d)}Entries" for d in domains], "};"),
             "",

@@ -16,9 +16,14 @@ final Shape _shape = Shape(
   separators: '',
   upper: false,
   pattern: RegExp(r'^[0-9]{16}$'),
+  steps: const Steps(
+    symbol: 'certidao.R2',
+    alphabet: 'certidao.R1',
+    length: 'certidao.R1',
+    chars: digits,
+  ),
 );
 const String _mask = 'dddddd.d.ddddddd-dd';
-final RegExp _symbol = RegExp(r'[^\p{L}\p{N}]', unicode: true);
 
 /// What [getInfo] returns for a valid CNM (certidao.R8).
 final class CertidaoInfo {
@@ -67,26 +72,11 @@ String _unmask(String value) {
   return out.toString();
 }
 
-/// The rule a value of the wrong shape breaks: R2 for a character that is
-/// neither a letter nor a number, else R1 (letters, length, non-ASCII digits).
-String _ruleOf(String text) {
-  final t = bounded(text);
-  return t != null && _symbol.hasMatch(t) ? 'certidao.R2' : 'certidao.R1';
-}
-
 /// The 16 digits of [value], with the book (R3) checked. Raises
 /// `invalid_input` for a wrong shape or book.
 String _cnm(String fn, String value) {
   final text = _unmask(value);
-  final s = canonical(text, _shape);
-  if (s == null) {
-    throw BrasilInterfaceException(
-      ErrorKind.invalidInput,
-      fn,
-      '$fn: value has the wrong shape',
-      rule: _ruleOf(text),
-    );
-  }
+  final s = canonicalOrThrow(fn, text, _shape);
   if (s[6] != '2' && s[6] != '3') {
     throw BrasilInterfaceException(
       ErrorKind.invalidInput,

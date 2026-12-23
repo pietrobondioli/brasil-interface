@@ -47,7 +47,6 @@ void main() {
 
   test('an option of the wrong type is refused before any request', () async {
     for (final (key, value) in [
-      ('timeout', 'null'),
       ('timeout', '"1"'),
       ('baseUrl', '1'),
       ('userAgent', '[]'),
@@ -84,6 +83,20 @@ void main() {
     }
   });
 
+  test('an argument that is not text names its own rule', () async {
+    for (final args in ['[null, "2024-01-02"]', '[]']) {
+      expect(await respond('{"fn": "bcbPtax.getRate", "args": $args}'), {
+        'error': {
+          'kind': 'invalid_input',
+          'function': 'bcbPtax.getRate',
+          'message': isNotEmpty,
+          'rule': 'bcbPtax.R1',
+          'field': isNull,
+        },
+      });
+    }
+  });
+
   test('a request that is not JSON is a crash', () async {
     expect(await respond('not json'), {'crash': startsWith('FormatException')});
   });
@@ -99,7 +112,7 @@ void main() {
           'kind': 'invalid_argument',
           'function': 'cep.getAddressInfo',
           'message': isNotEmpty,
-          'rule': 'cep.R23',
+          'rule': 'C-OPT-2',
           'field': 'provider',
         },
       },

@@ -18,12 +18,12 @@ Map<String, Object?> _jsonSeriesPoint(bcb_sgs.SeriesPoint r) => {
 /// The entries of bcbSgs, by function id.
 final Map<String, Entry> bcbSgsEntries = {
   'bcbSgs.getSeries': (a, o) async {
-    final arg0 = a[0]! as int;
-    final arg1 = readText(a, 1, 'bcbSgs.getSeries', 'startDate');
-    final arg2 = readText(a, 2, 'bcbSgs.getSeries', 'endDate');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
+    final arg0 = readInt(a[0]);
+    final arg1 = textOrEmpty(a, 1);
+    final arg2 = textOrEmpty(a, 2);
     final result = await bcb_sgs.getSeries(
       arg0,
       arg1,
@@ -35,11 +35,11 @@ final Map<String, Entry> bcbSgsEntries = {
     return [for (final r in result) _jsonSeriesPoint(r)];
   },
   'bcbSgs.selic': (a, o) async {
-    final arg0 = readText(a, 0, 'bcbSgs.selic', 'startDate');
-    final arg1 = readText(a, 1, 'bcbSgs.selic', 'endDate');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
+    final arg0 = textOrEmpty(a, 0);
+    final arg1 = textOrEmpty(a, 1);
     final result = await bcb_sgs.selic(
       arg0,
       arg1,
@@ -50,11 +50,11 @@ final Map<String, Entry> bcbSgsEntries = {
     return [for (final r in result) _jsonSeriesPoint(r)];
   },
   'bcbSgs.ipca': (a, o) async {
-    final arg0 = readText(a, 0, 'bcbSgs.ipca', 'startDate');
-    final arg1 = readText(a, 1, 'bcbSgs.ipca', 'endDate');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
+    final arg0 = textOrEmpty(a, 0);
+    final arg1 = textOrEmpty(a, 1);
     final result = await bcb_sgs.ipca(
       arg0,
       arg1,
@@ -65,11 +65,11 @@ final Map<String, Entry> bcbSgsEntries = {
     return [for (final r in result) _jsonSeriesPoint(r)];
   },
   'bcbSgs.cdi': (a, o) async {
-    final arg0 = readText(a, 0, 'bcbSgs.cdi', 'startDate');
-    final arg1 = readText(a, 1, 'bcbSgs.cdi', 'endDate');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
+    final arg0 = textOrEmpty(a, 0);
+    final arg1 = textOrEmpty(a, 1);
     final result = await bcb_sgs.cdi(
       arg0,
       arg1,

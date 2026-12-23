@@ -17,12 +17,11 @@ Map<String, Object?> _jsonGtinInfo(gtin.GtinInfo r) => {
 /// The entries of gtin, by function id.
 final Map<String, Entry> gtinEntries = {
   'gtin.isValid': (a, o) {
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'gtin.isValid', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return gtin.isValid(arg0);
   },
   'gtin.getInfo': (a, o) {
-    final arg0 = readText(a, 0, 'gtin.getInfo', 'value');
+    final arg0 = textOrEmpty(a, 0);
     final result = gtin.getInfo(arg0);
     return _jsonGtinInfo(result);
   },

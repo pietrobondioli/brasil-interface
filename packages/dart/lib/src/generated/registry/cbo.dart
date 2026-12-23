@@ -18,21 +18,20 @@ Map<String, Object?> _jsonCboInfo(cbo.CboInfo r) => {
 /// The entries of cbo, by function id.
 final Map<String, Entry> cboEntries = {
   'cbo.format': (a, o) {
-    final arg0 = readText(a, 0, 'cbo.format', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return cbo.format(arg0);
   },
   'cbo.parse': (a, o) {
-    final arg0 = readText(a, 0, 'cbo.parse', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return cbo.parse(arg0);
   },
   'cbo.get': (a, o) {
-    final arg0 = readText(a, 0, 'cbo.get', 'value');
+    final arg0 = textOrEmpty(a, 0);
     final result = cbo.get(arg0);
     return result == null ? null : _jsonCboInfo(result);
   },
   'cbo.isValid': (a, o) {
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'cbo.isValid', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return cbo.isValid(arg0);
   },
 };

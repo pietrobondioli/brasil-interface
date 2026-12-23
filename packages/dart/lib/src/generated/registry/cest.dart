@@ -26,20 +26,19 @@ Map<String, Object?> _jsonCestItem(cest.CestItem r) => {
 /// The entries of cest, by function id.
 final Map<String, Entry> cestEntries = {
   'cest.format': (a, o) {
-    final arg0 = readText(a, 0, 'cest.format', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return cest.format(arg0);
   },
   'cest.parse': (a, o) {
-    final arg0 = readText(a, 0, 'cest.parse', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return cest.parse(arg0);
   },
   'cest.isValid': (a, o) {
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'cest.isValid', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return cest.isValid(arg0);
   },
   'cest.get': (a, o) {
-    final arg0 = readText(a, 0, 'cest.get', 'value');
+    final arg0 = textOrEmpty(a, 0);
     final result = cest.get(arg0);
     return result == null ? null : _jsonCestInfo(result);
   },

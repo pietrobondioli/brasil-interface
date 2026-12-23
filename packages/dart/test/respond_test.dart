@@ -68,7 +68,7 @@ void main() {
   });
 
   test('options that are not a JSON object are invalid_argument', () {
-    for (final options in ['"x"', '1', '[1]', 'null']) {
+    for (final options in ['"x"', '1', '[1]']) {
       expect(
         respond(
           '{"fn": "cpf.format", "args": ["52998224725"], "options": $options}',
@@ -88,9 +88,8 @@ void main() {
 
   test('an option of the wrong type is invalid_argument naming it', () {
     for (final (fn, arg, key, value) in [
-      ('cpf.format', '"52998224725"', 'obfuscate', 'null'),
       ('cpf.format', '"52998224725"', 'obfuscate', '1'),
-      ('voterId.isValid', '"102345670388"', 'mode', 'null'),
+      ('voterId.isValid', '"102345670388"', 'mode', '1'),
       ('date.getHolidays', '2026', 'uf', '1'),
     ]) {
       expect(
@@ -118,14 +117,14 @@ void main() {
           'kind': 'invalid_argument',
           'function': 'licensePlate.generate',
           'message': isNotEmpty,
-          'rule': 'licensePlate.R13',
+          'rule': 'C-OPT-2',
           'field': 'plateFormat',
         },
       },
     );
   });
 
-  test('null means absent for an option whose type is nullable', () {
+  test('a null option, or null options, means absent', () {
     expect(
       respond(
         '{"fn": "date.isHoliday", "args": ["2026-01-01"], '
@@ -133,6 +132,14 @@ void main() {
       ),
       {'returns': true},
     );
+    for (final options in ['null', '{"obfuscate": null}']) {
+      expect(
+        respond(
+          '{"fn": "cpf.format", "args": ["52998224725"], "options": $options}',
+        ),
+        {'returns': '529.982.247-25'},
+      );
+    }
   });
 
   test('an enum string is read exactly', () {
@@ -146,7 +153,7 @@ void main() {
           'kind': 'invalid_argument',
           'function': 'voterId.isValid',
           'message': isNotEmpty,
-          'rule': 'voterId.R7',
+          'rule': 'C-OPT-2',
           'field': 'mode',
         },
       },
@@ -170,8 +177,8 @@ void main() {
         'kind': 'invalid_input',
         'function': 'cpf.format',
         'message': isNotEmpty,
-        'rule': 'C-NORM-1',
-        'field': 'value',
+        'rule': 'cpf.R1',
+        'field': null,
       },
     });
   });

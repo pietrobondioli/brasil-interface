@@ -13,11 +13,10 @@ const Map<String, List<String>> currencyDeclared = {
 /// The entries of currency, by function id.
 final Map<String, Entry> currencyEntries = {
   'currency.format': (a, o) {
-    final arg0 = readText(a, 0, 'currency.format', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return currency.format(arg0);
   },
   'currency.convertToWords': (a, o) {
-    final arg0 = readText(a, 0, 'currency.convertToWords', 'value');
     final fourteenName = o.read('fourteen', 'quatorze');
     if (!currency.Fourteen.values.any((v) => v.name == fourteenName)) {
       throw badArgument(
@@ -28,16 +27,11 @@ final Map<String, Entry> currencyEntries = {
       );
     }
     final fourteen = currency.Fourteen.values.byName(fourteenName);
+    final arg0 = textOrEmpty(a, 0);
     return currency.convertToWords(arg0, fourteen: fourteen);
   },
   'currency.parse': (a, o) {
-    final arg0 = readText(
-      a,
-      0,
-      'currency.parse',
-      'value',
-      rule: 'currency.R20',
-    );
+    final arg0 = textOrEmpty(a, 0);
     return currency.parse(arg0);
   },
 };

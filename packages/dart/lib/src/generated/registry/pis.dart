@@ -13,16 +13,15 @@ const Map<String, List<String>> pisDeclared = {
 /// The entries of pis, by function id.
 final Map<String, Entry> pisEntries = {
   'pis.isValid': (a, o) {
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'pis.isValid', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return pis.isValid(arg0);
   },
   'pis.format': (a, o) {
-    final arg0 = readText(a, 0, 'pis.format', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return pis.format(arg0);
   },
   'pis.parse': (a, o) {
-    final arg0 = readText(a, 0, 'pis.parse', 'value');
+    final arg0 = textOrEmpty(a, 0);
     return pis.parse(arg0);
   },
   'pis.generate': (a, o) {

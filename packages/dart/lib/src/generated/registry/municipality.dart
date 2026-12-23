@@ -19,13 +19,13 @@ Map<String, Object?> _jsonMunicipalityInfo(municipality.MunicipalityInfo r) => {
 /// The entries of municipality, by function id.
 final Map<String, Entry> municipalityEntries = {
   'municipality.getByCode': (a, o) {
-    final arg0 = readText(a, 0, 'municipality.getByCode', 'code');
+    final arg0 = textOrEmpty(a, 0);
     final result = municipality.getByCode(arg0);
     return result == null ? null : _jsonMunicipalityInfo(result);
   },
   'municipality.getCodeByName': (a, o) {
-    final arg0 = readText(a, 0, 'municipality.getCodeByName', 'name');
-    final arg1 = readText(a, 1, 'municipality.getCodeByName', 'uf');
+    final arg0 = textOrEmpty(a, 0);
+    final arg1 = textOrEmpty(a, 1);
     return municipality.getCodeByName(arg0, arg1);
   },
   'municipality.list': (a, o) {
@@ -33,7 +33,7 @@ final Map<String, Entry> municipalityEntries = {
     return [for (final r in result) _jsonMunicipalityInfo(r)];
   },
   'municipality.listByAreaCode': (a, o) {
-    final arg0 = readText(a, 0, 'municipality.listByAreaCode', 'ddd');
+    final arg0 = textOrEmpty(a, 0);
     final result = municipality.listByAreaCode(arg0);
     return [for (final r in result) _jsonMunicipalityInfo(r)];
   },

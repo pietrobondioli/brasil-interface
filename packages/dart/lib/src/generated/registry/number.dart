@@ -11,13 +11,6 @@ const Map<String, List<String>> numberDeclared = {
 /// The entries of number, by function id.
 final Map<String, Entry> numberEntries = {
   'number.convertToWords': (a, o) {
-    final arg0 = readText(
-      a,
-      0,
-      'number.convertToWords',
-      'value',
-      rule: 'number.R1',
-    );
     final genderName = o.read('gender', 'masculine');
     if (!number.Gender.values.any((v) => v.name == genderName)) {
       throw badArgument(
@@ -38,6 +31,7 @@ final Map<String, Entry> numberEntries = {
       );
     }
     final fourteen = number.Fourteen.values.byName(fourteenName);
+    final arg0 = textOrEmpty(a, 0);
     return number.convertToWords(arg0, gender: gender, fourteen: fourteen);
   },
 };
