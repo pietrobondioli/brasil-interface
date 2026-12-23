@@ -8,14 +8,14 @@
 declare(strict_types=1);
 
 $root = dirname(__DIR__);
-$files = [];
 foreach (['src', 'apis/src'] as $dir) {
+    $files = [];
     foreach (['*.php', '*/*.php', '*/*/*.php'] as $pattern) {
         $found = glob($root . '/' . $dir . '/' . $pattern);
         $files = array_merge($files, is_array($found) ? $found : []);
     }
-}
-sort($files, SORT_STRING);
-foreach ($files as $file) {
-    require_once $file;
+    sort($files, SORT_STRING);
+    foreach ($files as $file) {
+        require_once $file;
+    }
 }

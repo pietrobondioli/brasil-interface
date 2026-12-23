@@ -292,6 +292,41 @@ def test_table_lines_types_a_row_cell_as_string_when_no_row_is_absent() -> None:
     assert php.table_lines("cities", table)[0] == "    /** the rule: code. @var list<array{string}> */"
 
 
+def test_table_lines_keys_a_row_table_by_each_key_column_and_skips_a_null_key() -> None:
+    table = model.RowTable("the rule", ["ispb", "code"], [["1", "001"], ["2", None]], large=False)
+    assert php.table_lines("banks", table, ("ispb", "code")) == [
+        "    /** the rule: keyed by ispb. @var array<array-key, array{string, string|null}> */",
+        "    public const BANKS = [",
+        "        '1' => ['1', '001'],",
+        "        '2' => ['2', null],",
+        "    ];",
+        "",
+        "    /** the rule: keyed by code. @var array<array-key, array{string, string|null}> */",
+        "    public const BANKS_BY_CODE = [",
+        "        '001' => ['1', '001'],",
+        "    ];",
+        "",
+    ]
+
+
+def test_table_lines_refuses_a_repeated_key() -> None:
+    table = model.RowTable("the rule", ["code"], [["DF"], ["DF"]], large=False)
+    with pytest.raises(SystemExit, match="repeats"):
+        php.table_lines("cities", table, ("code",))
+
+
+def test_table_lines_refuses_a_key_that_is_not_text() -> None:
+    table = model.RowTable("the rule", ["code"], [[["DF"]]], large=False)
+    with pytest.raises(SystemExit, match="must be text"):
+        php.table_lines("cities", table, ("code",))
+
+
+def test_grouped_refuses_an_area_table_that_is_a_key_map() -> None:
+    d = make_domain(domain_id="areaCode", data={"areaCodes": {"rule": "the rule", "values": {"DF": "x"}}})
+    with pytest.raises(SystemExit, match="must have rows"):
+        php.grouped(d)
+
+
 def test_data_file_holds_one_constant_per_table_in_its_own_class() -> None:
     d = make_domain(data={"uf_names": {"rule": "the rule", "values": {"DF": "x"}}})
     assert php.data_file(CORE, d).endswith(

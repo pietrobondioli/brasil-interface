@@ -20,9 +20,6 @@ final class Cfop
     /** The rule of each failed check (C-ERR-3): a symbol is cfop.R2, a length or a letter cfop.R1. */
     private const RULES = ['length' => 'cfop.R1', 'mark' => 'cfop.R2', 'letter' => 'cfop.R1', 'shape' => 'cfop.R1'];
 
-    /** @var array<string, CfopInfo>|null the record of each code without its dot, built on first use */
-    private static ?array $rowsByCode = null;
-
     /**
      * Whether the value is one of the 619 codes of the table (cfop.R3).
      */
@@ -58,20 +55,9 @@ final class Cfop
         if ($s === null) {
             return null;
         }
-        return self::rowsByCode()[$s] ?? null;
-    }
+        $row = CfopData::CFOP[\substr_replace($s, '.', 1, 0)] ?? null;
 
-    /** @return array<string, CfopInfo> */
-    private static function rowsByCode(): array
-    {
-        if (self::$rowsByCode === null) {
-            self::$rowsByCode = [];
-            foreach (CfopData::CFOP as [$code, $description, $direction, $destination]) {
-                self::$rowsByCode[\str_replace('.', '', $code)] = new CfopInfo($code, $description, $direction, $destination);
-            }
-        }
-
-        return self::$rowsByCode;
+        return $row === null ? null : new CfopInfo($row[0], $row[1], $row[2], $row[3]);
     }
 
     /** The canonical code, or invalid_input naming the rule of the first check the value fails. */

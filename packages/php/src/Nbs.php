@@ -19,9 +19,6 @@ final class Nbs
     private const MASK = 'd.dddd.dd.dd';
     private const RULE = 'nbs.R4';
 
-    /** @var array<array-key, string>|null the title of each code, built on first use */
-    private static ?array $titles = null;
-
     /**
      * Whether the value is one of the 915 codes of the table (nbs.R2).
      */
@@ -57,8 +54,8 @@ final class Nbs
         if ($s === null) {
             return null;
         }
-        self::$titles ??= \array_column(NbsData::CODES, 1, 0);
+        $row = NbsData::CODES[$s] ?? null;
 
-        return isset(self::$titles[$s]) ? new NbsInfo($s, self::$titles[$s]) : null;
+        return $row === null ? null : new NbsInfo($row[0], $row[1]);
     }
 }

@@ -13,11 +13,6 @@ final class Bank
     private const CODE = '/\A[0-9]{3}\z/';
     private const ISPB = '/\A[0-9]{8}\z/';
 
-    /** @var array<array-key, BankInfo>|null the record of each clearing code, built on first use */
-    private static ?array $byCode = null;
-    /** @var array<array-key, BankInfo>|null the record of each ISPB, built on first use */
-    private static ?array $byIspb = null;
-
     /** The participant with this 3-digit clearing code, or null when absent or malformed (C-NULL-1). */
     public static function getByCode(string $code): ?BankInfo
     {
@@ -26,7 +21,9 @@ final class Bank
             return null; // a row with no code has null, which must not match
         }
 
-        return self::byCode()[$s] ?? null;
+        $row = BankData::BANKS_BY_CODE[$s] ?? null;
+
+        return $row === null ? null : self::info($row[0], $row[1], $row[2], $row[3], $row[4], $row[5], $row[6]);
     }
 
     /** The participant with this 8-digit ISPB, or null when absent or malformed (C-NULL-1). */
@@ -37,34 +34,9 @@ final class Bank
             return null;
         }
 
-        return self::byIspb()[$s] ?? null;
-    }
+        $row = BankData::BANKS[$s] ?? null;
 
-    /** @return array<array-key, BankInfo> */
-    private static function byCode(): array
-    {
-        if (self::$byCode === null) {
-            self::$byCode = [];
-            foreach (BankData::BANKS as [$ispb, $shortName, $code, $compe, $mainAccess, $fullName, $startDate]) {
-                // a row with no code is keyed by '', which no code matches
-                self::$byCode[$code ?? ''] = self::info($ispb, $shortName, $code, $compe, $mainAccess, $fullName, $startDate);
-            }
-        }
-
-        return self::$byCode;
-    }
-
-    /** @return array<array-key, BankInfo> */
-    private static function byIspb(): array
-    {
-        if (self::$byIspb === null) {
-            self::$byIspb = [];
-            foreach (BankData::BANKS as [$ispb, $shortName, $code, $compe, $mainAccess, $fullName, $startDate]) {
-                self::$byIspb[$ispb] = self::info($ispb, $shortName, $code, $compe, $mainAccess, $fullName, $startDate);
-            }
-        }
-
-        return self::$byIspb;
+        return $row === null ? null : self::info($row[0], $row[1], $row[2], $row[3], $row[4], $row[5], $row[6]);
     }
 
     /**
