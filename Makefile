@@ -56,6 +56,7 @@ spec: ## Spec checks (catalog, docs, descriptor format, JSON schemas)
 	python3 -I spec/tools/cbo_data.py --check
 	python3 -I spec/tools/cest_data.py --check
 	python3 -I spec/tools/classtrib_data.py --check
+	python3 -I spec/tools/legalnature_data.py --check
 	python3 -I spec/tools/ncm_data.py --check
 	python3 -I spec/tools/nbs_data.py --check
 	python3 -I spec/tools/service_item_data.py --check

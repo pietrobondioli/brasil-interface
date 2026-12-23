@@ -1,6 +1,6 @@
 # Legal nature (`legalNature`)
 
-> Catalog (generated, do not edit): family `legal-and-registries` · `legalNature.format` (consensus, read, no contract yet), `legalNature.generate` (consensus, read, no contract yet), `legalNature.get` (consensus, read, no contract yet), `legalNature.getDescription` (consensus, read, no contract yet), `legalNature.isValid` (consensus, read, no contract yet), `legalNature.list` (consensus, read, no contract yet), `legalNature.listByCategory` (consensus, read, no contract yet), `legalNature.parse` (consensus, read, no contract yet)
+> Catalog (generated, do not edit): family `legal-and-registries` · `legalNature.format` (consensus, read), `legalNature.generate` (consensus, read), `legalNature.get` (consensus, read), `legalNature.getDescription` (consensus, read), `legalNature.isValid` (consensus, read), `legalNature.list` (consensus, read), `legalNature.listByCategory` (consensus, read), `legalNature.parse` (consensus, read)
 
 > This PT-BR text is the normative one (C-DOC-1). It must carry the same rule ids as `rules.pt-br.md`. This English text is a translation.
 
@@ -15,7 +15,7 @@ The legal nature code (natureza jurídica) says what kind of entity a company or
 | `concla-natureza-juridica` | IBGE/CONCLA, Tabela de Natureza Jurídica 2021, estrutura detalhada | 1 | p. 1-2: codes and names | read | Read from the PDF text layer. Creation date in the PDF metadata: 2022-05-24. The text gives no formula for the last digit |
 | `dr-partd` | Secondary research compilation (Dec 2026), Part D, CONCLA entry | 2 | Part D, CONCLA entry | read | Says "92 códigos vigentes em 5 grupos". Our count of the PDF is also 92. Not used as data |
 
-Data: licence not stated in the archived copy (DEC-133). Version: TNJ 2021. dataVersion: 2021, the year the table describes (DEC-132). Fetched 2026-12-20.
+Data: licence not stated in the archived copy (DEC-133). Version: TNJ 2021. dataVersion: 2022-05-24, the PDF creation date (DEC-221). Fetched 2026-12-20.
 
 What the source does not settle: the formula for the last printed digit (DEC-119), and any later edition of the table.
 
@@ -54,17 +54,17 @@ Rule R7 is retired. It asked for the code format, which the TNJ answers: four di
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
 | `legalNature.R1` | The table is CONCLA's Tabela de Natureza Jurídica 2021. It is the only source for codes and descriptions, for every function | all | `concla-natureza-juridica` | official | read |
-| `legalNature.R2` | The data is built from the 2021 PDF, into `data.classifications` (legal nature rows). One record per code in the PDF. No code or description is typed by hand. The data version is the PDF's publication date (C-VER-3), not yet stated | all | `concla-natureza-juridica`; catalog `data.classifications` | consensus | read (table not parsed) |
-| `legalNature.R3` | `isValid(value)` is `true` when the value, after R6, equals a code of the table. Otherwise `false`. It never raises because of the value | isValid | `concla-natureza-juridica`; C-SIG-1 | official | read |
-| `legalNature.R4` | `getDescription(key)` returns the record of a code in the table. A well-formed code that is not in the table gives `none`. An empty, non-string or malformed key also gives `none` | getDescription | `concla-natureza-juridica`; C-NULL-1 | convention | read |
-| `legalNature.R5` | `list()` returns every record of the table, one per code, in PDF order. An empty list is never returned for the full table. No filter (DEC-72) | list | `concla-natureza-juridica`; C-NULL-2 | convention | read |
-| `legalNature.R6` | Normalisation: the value is a string, leading and trailing whitespace are removed (C-NORM-1, C-NORM-2). Nothing else is removed until R8 is read | all | C-NORM-1, C-NORM-2 | convention | - |
-| `legalNature.R8` | After normalisation the code has four digits. The TNJ prints each code as three digits, a hyphen and one last digit | all | `concla-natureza-juridica`, p. 1-2 | official | read |
+| `legalNature.R2` | The data comes from the 2021 PDF, in the table `data.legalNature` (`spec/data/legalNature.json`), one record per printed code. No code or name is typed by hand. The data version is the PDF's creation date, 2022-05-24 (C-VER-3, DEC-221) | all | `concla-natureza-juridica`; `data.legalNature` (DEC-220, DEC-229) | consensus | read |
+| `legalNature.R3` | `isValid(value)` is `true` when the value, after R6 and R8, is one of the 92 codes of the table (R9). Otherwise it is `false`. It never raises because of the value | isValid | `concla-natureza-juridica`; C-SIG-1 | official | read |
+| `legalNature.R4` | `getDescription(key)` returns the name of a code in the table. A well-formed code that is not in the table gives `none`. An empty, non-text or malformed key also gives `none` | getDescription | `concla-natureza-juridica`; C-NULL-1 | convention | read |
+| `legalNature.R5` | `list()` returns the 92 records of the table, one per code, in ascending code order (R14). An empty list is never returned for the full table. No filter (DEC-72) | list | `concla-natureza-juridica`; C-NULL-2 | convention | read |
+| `legalNature.R6` | Normalisation. First, a value that is not text is not a value (C-NORM-1) and falls under R8. Text of more than 256 code points, counted before trim, is refused by R8 before any other work (C-NORM-8, DEC-223). Then the leading and trailing whitespace is removed (C-NORM-2). Nothing else is removed until R8 applies | all | C-NORM-1, C-NORM-2, C-NORM-8 | convention | - |
+| `legalNature.R8` | After normalisation the code has four ASCII digits. The separators are the hyphen and the ASCII space, at any position, and are removed (C-NORM-3, DEC-119). The TNJ prints each code as three digits, a hyphen and one last digit. Any other character makes the value invalid (DEC-225) | all | `concla-natureza-juridica`, p. 1-2; C-NORM-3 | official | read |
 | `legalNature.R9` | A code is valid when it is one of the 92 codes printed in the TNJ, with the last digit as printed. Any other four digits are not valid | isValid, get, getDescription, generate, list, listByCategory | `concla-natureza-juridica`, p. 1-2 | official | read |
-| `legalNature.R10` | The first digit is the category: 1 Administração Pública; 2 Entidades empresariais; 3 Entidades sem fins lucrativos; 4 Pessoas físicas; 5 Organizações internacionais e outras instituições extraterritoriais | listByCategory | `concla-natureza-juridica`, p. 1-2 (the five headings) | official | read |
+| `legalNature.R10` | The first digit is the category: 1 Administração Pública; 2 Entidades Empresariais; 3 Entidades sem Fins Lucrativos; 4 Pessoas Físicas; 5 Organizações Internacionais e Outras Instituições Extraterritoriais. The category loses leading and trailing whitespace first (trim, C-NORM-2, R6), with no 256 code point cap, so `" 1"` is valid. A category that is not one of these five digits, or is not text, raises `invalid_argument` with field `category` (DEC-224, DEC-226) | listByCategory | `concla-natureza-juridica`, p. 1-2 (the five headings); `data.categories` | official | read |
 | `legalNature.R11` | No formula for the last digit is applied. None is in the archived text, so membership in R9 decides (DEC-119) | isValid | DEC-119 | convention | n/a |
-| `legalNature.R12` | `format` returns `NNN-D` for four digits. `parse` returns the four digits. Neither checks the table (C-SIG-2) | format, parse | C-SIG-2, C-SIG-3 | convention | n/a |
-| `legalNature.R13` | `generate` returns one code that R9 accepts, so `isValid` of its output is true | generate | R9 | convention | n/a |
+| `legalNature.R12` | `format` returns `NNN-D` for a value that satisfies R6 and R8. `parse` returns the four digits. Neither looks at the table (C-SIG-2) | format, parse | C-SIG-2, C-SIG-3 | convention | n/a |
+| `legalNature.R13` | `generate` returns one of the 92 codes of the table, in the 4-digit canonical form. So `isValid` of its output is true (R9, DEC-228) | generate | R9 | convention | n/a |
 | `legalNature.R14` | Lists are sorted by code, ascending (C-NULL-2) | list, listByCategory | C-NULL-2 | convention | n/a |
 
 ## Edge cases

@@ -23,6 +23,7 @@ export * as gtin from "./domains/gtin.js";
 export * as iban from "./domains/iban.js";
 export * as ie from "./domains/ie.js";
 export * as isbn from "./domains/isbn.js";
+export * as legalNature from "./domains/legalNature.js";
 export * as legalProcess from "./domains/legalProcess.js";
 export * as licensePlate from "./domains/licensePlate.js";
 export * as municipality from "./domains/municipality.js";
