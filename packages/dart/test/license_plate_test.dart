@@ -60,6 +60,13 @@ void main() {
     );
   });
 
+  test('a symbol gives R2 even after a non-Latin letter', () {
+    expect(
+      () => license_plate.format('ÇABC/1234'),
+      _error(license_plate.ErrorKind.invalidInput, 'licensePlate.R2'),
+    );
+  });
+
   test('getFormat names the format of a valid plate', () {
     expect(license_plate.getFormat('ABC1D23').format, 'mercosul');
     expect(license_plate.getFormat('ABC-1234').format, 'legacy');
