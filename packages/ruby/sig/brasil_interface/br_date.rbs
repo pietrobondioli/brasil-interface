@@ -10,5 +10,8 @@ module BrasilInterface
 
     def self?.holiday?: (untyped date, ?uf: untyped) -> bool
     def self?.get_holidays: (value year, ?uf: value) -> Array[Holiday]
+
+    MONTHS: Array[String]
+    def self?.convert_to_words: (untyped value) -> String
   end
 end

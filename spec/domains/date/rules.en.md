@@ -1,6 +1,6 @@
 # Dates and holidays (`date`)
 
-> Catalog (generated, do not edit): family `calendar` · `date.addBusinessDays` (consensus, cited, no contract yet), `date.convertToWords` (convention, no contract yet), `date.differenceInBusinessDays` (consensus, cited, no contract yet), `date.getHolidays` (consensus, cited), `date.isBusinessDay` (consensus, cited, no contract yet), `date.isHoliday` (consensus, cited), `date.subBusinessDays` (consensus, cited, no contract yet)
+> Catalog (generated, do not edit): family `calendar` · `date.addBusinessDays` (consensus, cited, no contract yet), `date.convertToWords` (convention), `date.differenceInBusinessDays` (consensus, cited, no contract yet), `date.getHolidays` (consensus, cited), `date.isBusinessDay` (consensus, cited, no contract yet), `date.isHoliday` (consensus, cited), `date.subBusinessDays` (consensus, cited, no contract yet)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 

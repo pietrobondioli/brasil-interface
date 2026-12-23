@@ -5,6 +5,7 @@
 module BrasilInterface
   REGISTRY.merge!({
     "currency.format" => [->(args, _opts) { Currency.public_send(:format, *args) }, %w[]],
-    "currency.convertToWords" => [->(args, opts) { Currency.public_send(:convert_to_words, *args, **opts) }, %w[fourteen]]
+    "currency.convertToWords" => [->(args, opts) { Currency.public_send(:convert_to_words, *args, **opts) }, %w[fourteen]],
+    "currency.parse" => [->(args, _opts) { Currency.public_send(:parse, *args) }, %w[]]
   })
 end

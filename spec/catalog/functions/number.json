@@ -10,12 +10,12 @@
     "status": "ship",
     "hold": null,
     "partialHolds": [],
-    "doc": "uncontracted",
+    "doc": "written",
     "provenance": "consensus",
     "sourceStatus": "cited",
     "sources": [
       "dr-a18"
     ],
-    "note": "DEC-60: our own words spec."
+    "note": "DEC-60: our own words spec. Grammar consensus (DEC-137, DEC-270). Gender and fourteen options."
   }
 ]

@@ -33,6 +33,10 @@ const CLASSES = [
 const MAX_DIGITS = 12; // R16: below one trillion
 const AMOUNT = /^0*(?<whole>[0-9]+)(?:\.(?<cents>[0-9]{1,2}))?$/u;
 const THOUSANDS = /\B(?=(?:[0-9]{3})+$)/gu;
+const DISPLAY = /^(?:R\$ )?(?<whole>[0-9]{1,3}(?:\.[0-9]{3})+|[0-9]+),(?<cents>[0-9]{2})$/u;
+const GROUPED = /^(?:R\$ )?[0-9.]+,[0-9]{2}$/u;
+const LEADING_ZEROS = /^0+(?=[0-9])/u;
+const DOTS = /\./gu;
 
 /** The amount of a decimal string (R1, R2, R14, R19), or `invalid_input`. */
 function amountOf(fn: string, value: unknown): Amount {
@@ -112,4 +116,41 @@ export function convertToWords(value: string, options?: ConvertToWordsOptions): 
     parts.push(`${smallWords(Number(cents), fourteen)} ${cents === "01" ? "centavo" : "centavos"}`);
   }
   return parts.join(" e ") || "zero reais";
+}
+
+/**
+ * The canonical form of a display amount (R20 to R23): `R$ 1.234,56` is `1234.56`. Throws {@link BrasilInterfaceError}
+ * (`invalid_input`) for any other text, a value over 256 code points included (C-NORM-8, R23).
+ */
+export function parse(value: string): string {
+  const fn = "currency.parse";
+  if (typeof value !== "string") {
+    throw new BrasilInterfaceError("invalid_input", fn, `${fn}: value is not text`, {
+      rule: "currency.R20",
+    });
+  }
+  const s = bounded(value);
+  if (s === undefined) {
+    throw new BrasilInterfaceError("invalid_input", fn, `${fn}: value is over 256 code points`, {
+      rule: "currency.R23",
+    });
+  }
+  const match = DISPLAY.exec(s);
+  if (match === null) {
+    let rule = "currency.R20";
+    if (GROUPED.test(s)) {
+      rule = "currency.R21";
+    }
+    if (s.includes("-")) {
+      rule = "currency.R23";
+    }
+    throw new BrasilInterfaceError(
+      "invalid_input",
+      fn,
+      `${fn}: value is not an amount like R$ 1.234,56`,
+      { rule },
+    );
+  }
+  const { whole = "", cents = "" } = match.groups as { whole?: string; cents?: string };
+  return `${whole.replace(DOTS, "").replace(LEADING_ZEROS, "")}.${cents}`;
 }

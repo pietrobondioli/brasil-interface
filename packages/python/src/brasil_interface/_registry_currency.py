@@ -18,4 +18,8 @@ ENTRIES: Final[
         lambda a, o: currency.convert_to_words(a[0], **o),
         ("fourteen",),
     ),
+    "currency.parse": (
+        lambda a, _o: currency.parse(a[0]),
+        (),
+    ),
 }

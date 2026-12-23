@@ -15,6 +15,8 @@ final class Currency
 {
     private const AMOUNT = '/\A0*(?<whole>[0-9]+)(?:\.(?<cents>[0-9]{1,2}))?\z/';
     private const MAX_DIGITS = 12; // R16: below one trillion
+    private const DISPLAY = '/\A(?:R\$ )?(?<whole>[0-9]{1,3}(?:\.[0-9]{3})+|[0-9]+),(?<cents>[0-9]{2})\z/';
+    private const GROUPED = '/\A(?:R\$ )?[0-9.]+,[0-9]{2}\z/';
     private const UNITS = [
         '', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze',
         'treze', 'quatorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove',
@@ -69,6 +71,36 @@ final class Currency
         $text = \implode(' e ', $parts);
 
         return $text === '' ? 'zero reais' : $text;
+    }
+
+    /**
+     * The canonical amount of a display amount: `R$ 1.234,56` is `1234.56` (currency.R20 to R23).
+     *
+     * @throws BrasilInterfaceException invalid_input for any other text (R20), misplaced dots (R21), a sign or a value over 256 code points (R23)
+     */
+    public static function parse(string $value): string
+    {
+        $fn = 'currency.parse';
+        if (\preg_match('//u', $value) !== 1) {
+            throw new BrasilInterfaceException(ErrorKind::InvalidInput, $fn, "{$fn}: value is not text", rule: 'currency.R20');
+        }
+        $s = Normalise::bounded($value);
+        if ($s === null) {
+            throw new BrasilInterfaceException(ErrorKind::InvalidInput, $fn, "{$fn}: value is over 256 code points", rule: 'currency.R23');
+        }
+        if (\preg_match(self::DISPLAY, $s, $m) !== 1) {
+            $rule = 'currency.R20';
+            if (\preg_match(self::GROUPED, $s) === 1) {
+                $rule = 'currency.R21';
+            }
+            if (\str_contains($s, '-')) {
+                $rule = 'currency.R23';
+            }
+            throw new BrasilInterfaceException(ErrorKind::InvalidInput, $fn, "{$fn}: value is not an amount like R$ 1.234,56", rule: $rule);
+        }
+        $whole = \ltrim(\str_replace('.', '', $m['whole']), '0');
+
+        return ($whole === '' ? '0' : $whole) . ".{$m['cents']}";
     }
 
     /**

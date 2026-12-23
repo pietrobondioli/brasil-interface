@@ -17,4 +17,5 @@ final class PinsBrDate {
   static final Function<Long, List<BrDate.Holiday>> DATE_GET_HOLIDAYS = BrDate::getHolidays;
   static final BiFunction<Long, BrDate.GetHolidaysOptions, List<BrDate.Holiday>>
       DATE_GET_HOLIDAYS_WITH_OPTIONS = BrDate::getHolidays;
+  static final Function<String, String> DATE_CONVERT_TO_WORDS = BrDate::convertToWords;
 }

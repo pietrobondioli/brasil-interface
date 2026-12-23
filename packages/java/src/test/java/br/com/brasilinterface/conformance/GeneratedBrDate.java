@@ -16,12 +16,15 @@ final class GeneratedBrDate {
   /** The option keys each function declares. The JSON boundary rejects any other (C-OPT-1). */
   static final Map<String, Set<String>> OPTION_KEYS =
       Map.ofEntries(
-          Map.entry("date.getHolidays", Set.of("uf")), Map.entry("date.isHoliday", Set.of("uf")));
+          Map.entry("date.convertToWords", Set.of()),
+          Map.entry("date.getHolidays", Set.of("uf")),
+          Map.entry("date.isHoliday", Set.of("uf")));
 
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "date.isHoliday" -> dateIsHoliday(args, o);
       case "date.getHolidays" -> dateGetHolidays(args, o);
+      case "date.convertToWords" -> dateConvertToWords(args);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
   }
@@ -41,6 +44,11 @@ final class GeneratedBrDate {
     var options = b.build();
     var result = BrDate.getHolidays(year, options);
     return result.stream().map(GeneratedBrDate::holidayJson).toList();
+  }
+
+  private static @Nullable Object dateConvertToWords(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return BrDate.convertToWords(value);
   }
 
   private static Object holidayJson(BrDate.Holiday i) {

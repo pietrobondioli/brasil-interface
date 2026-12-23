@@ -49,6 +49,7 @@ final class Registry
             ...NcmRegistry::calls(),
             ...NfeKeyRegistry::calls(),
             ...NfseKeyRegistry::calls(),
+            ...NumberRegistry::calls(),
             ...PassportRegistry::calls(),
             ...PhoneRegistry::calls(),
             ...PisRegistry::calls(),
@@ -58,6 +59,7 @@ final class Registry
             ...ServiceItemRegistry::calls(),
             ...StateRegistry::calls(),
             ...SuframaRegistry::calls(),
+            ...TextRegistry::calls(),
             ...VinRegistry::calls(),
             ...VoterIdRegistry::calls(),
         ];
@@ -104,6 +106,7 @@ final class Registry
             ...NcmRegistry::options(),
             ...NfeKeyRegistry::options(),
             ...NfseKeyRegistry::options(),
+            ...NumberRegistry::options(),
             ...PassportRegistry::options(),
             ...PhoneRegistry::options(),
             ...PisRegistry::options(),
@@ -113,6 +116,7 @@ final class Registry
             ...ServiceItemRegistry::options(),
             ...StateRegistry::options(),
             ...SuframaRegistry::options(),
+            ...TextRegistry::options(),
             ...VinRegistry::options(),
             ...VoterIdRegistry::options(),
         ];

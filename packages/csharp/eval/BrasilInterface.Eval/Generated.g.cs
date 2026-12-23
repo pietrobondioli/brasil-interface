@@ -51,6 +51,7 @@ internal static class Registry
             NcmRegistry.DeclaredOptions,
             NfeKeyRegistry.DeclaredOptions,
             NfseKeyRegistry.DeclaredOptions,
+            NumberRegistry.DeclaredOptions,
             PassportRegistry.DeclaredOptions,
             PhoneRegistry.DeclaredOptions,
             PisRegistry.DeclaredOptions,
@@ -60,6 +61,7 @@ internal static class Registry
             ServiceItemRegistry.DeclaredOptions,
             StateRegistry.DeclaredOptions,
             SuframaRegistry.DeclaredOptions,
+            TextRegistry.DeclaredOptions,
             VinRegistry.DeclaredOptions,
             VoterIdRegistry.DeclaredOptions
         );
@@ -103,6 +105,7 @@ internal static class Registry
             NcmRegistry.Calls,
             NfeKeyRegistry.Calls,
             NfseKeyRegistry.Calls,
+            NumberRegistry.Calls,
             PassportRegistry.Calls,
             PhoneRegistry.Calls,
             PisRegistry.Calls,
@@ -112,6 +115,7 @@ internal static class Registry
             ServiceItemRegistry.Calls,
             StateRegistry.Calls,
             SuframaRegistry.Calls,
+            TextRegistry.Calls,
             VinRegistry.Calls,
             VoterIdRegistry.Calls
         );

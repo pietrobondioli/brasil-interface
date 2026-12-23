@@ -49,6 +49,7 @@ pub mod nbs;
 pub mod ncm;
 pub mod nfe_key;
 pub mod nfse_key;
+pub mod number;
 pub mod passport;
 pub mod phone;
 pub mod pis;
@@ -58,6 +59,7 @@ pub mod rg;
 pub mod service_item;
 pub mod state;
 pub mod suframa;
+pub mod text;
 pub mod vin;
 pub mod voter_id;
 

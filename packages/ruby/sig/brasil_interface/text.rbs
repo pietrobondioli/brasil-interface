@@ -1,0 +1,12 @@
+module BrasilInterface
+  module Text
+    private def self.text_of: (String fn, value value) -> String
+    private def text_of: (String fn, value value) -> String
+
+    UPPER: Hash[String, String]
+    BASE: Hash[String, String]
+
+    def self?.capitalize: (value value) -> String
+    def self?.remove_accents: (value value) -> String
+  end
+end
