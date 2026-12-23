@@ -7,8 +7,9 @@
 //! ```
 
 use crate::Error;
-use crate::check::{digits, mod11_complement, text, weighted};
+use crate::check::{digit_is, digits, mod11_complement, text, weighted};
 use crate::error::invalid_input;
+use crate::explain::{Outcome, Recorder, Trace};
 use crate::norm::bounded;
 use crate::random;
 
@@ -33,11 +34,23 @@ fn nine(s: &str) -> String {
     format!("{s:0>9}")
 }
 
-/// Whether the 9-digit form `n` has no `00` prefix (`suframa.R4`) and the right check digit (`suframa.R5`).
-fn valid(n: &str) -> bool {
-    let (body, check) = n.split_at(8);
-    let d = digits(body);
-    !n.starts_with("00") && check == mod11_complement(weighted(&d, &WEIGHTS)).to_string()
+/// Digit 9 (`suframa.R5`). Reads the first eight digits of `d`.
+fn check_digit(d: &[u32], t: &mut impl Trace) -> u32 {
+    let sum = weighted(t, "suframa.R5", 1.., d, &WEIGHTS);
+    mod11_complement(t, "suframa.R5", sum)
+}
+
+fn holds(n: &str, t: &mut impl Trace) -> bool {
+    let d = digits(n);
+    let expected = check_digit(&d, t);
+    digit_is(t, "suframa.R5", &d, 9, expected)
+}
+
+/// The steps of `isValid`, for `brasili explain`.
+pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
+    let s = shaped("suframa.explain", value)?;
+    let ok = holds(&s, t);
+    Ok((s, ok))
 }
 
 /// Whether `value` is a SUFRAMA registration (`suframa.R1`-`suframa.R5`).
@@ -45,7 +58,7 @@ fn valid(n: &str) -> bool {
 /// Never fails: any bad value gives `false`.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    canonical("suframa.isValid", value).is_ok_and(|s| valid(&nine(&s)))
+    shaped("suframa.isValid", value).is_ok_and(|n| holds(&n, &mut ()))
 }
 
 /// The 9-digit form, or `invalid_input` naming `suframa.R4` for a `00` prefix (C-SIG-2).
@@ -82,7 +95,7 @@ pub fn generate() -> String {
     let first = 1 + random::below(99);
     let rest = text(&random::digits(6));
     let body = format!("{first:02}{rest}");
-    let check = mod11_complement(weighted(&digits(&body), &WEIGHTS));
+    let check = check_digit(&digits(&body), &mut ());
     format!("{body}{check}")
 }
 

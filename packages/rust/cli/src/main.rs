@@ -1,7 +1,7 @@
 //! `brasili`: the brasil-interface command line and its MCP server. The commands are built from
 //! the table in `generated.rs`, so the names and help text come from the spec.
 
-use brasili::{call, csv, data, generated, mcp, output};
+use brasili::{call, csv, data, explain, generated, mcp, output};
 
 use std::error::Error as StdError;
 use std::io::{self, BufRead, Read};
@@ -27,6 +27,7 @@ fn main() -> ExitCode {
         .map_or(usage, |(name, sub)| match name {
             "mcp" => run_mcp(sub),
             "data" => data::run(sub),
+            explain::OP => explain::run(sub, json),
             "notice" => output::write(CBO_NOTICE).unwrap_or(ExitCode::SUCCESS),
             domain => run_command(domain, sub, json),
         })
@@ -58,6 +59,7 @@ fn cli() -> Command {
         }
         root = root.subcommand(group);
     }
+    root = root.subcommand(explain::command());
     root = root.subcommand(
         Command::new("notice").about("Print the notice of the CBO 2002 table (DEC-203)"),
     );

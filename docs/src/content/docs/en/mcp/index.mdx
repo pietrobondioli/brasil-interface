@@ -64,6 +64,10 @@ claude mcp add brasili -- brasili mcp
 
 Every tool publishes an `outputSchema` and returns `structuredContent` alongside a JSON text fallback for older clients. All tools declare `readOnly: true` and `destructive: false`; only `generate` is non-idempotent (returns random test values).
 
+## Check digits step by step
+
+The tool `inspect` also takes the op `explain`, the same as [`brasili explain`](/en/cli/): `{"domain": "cnpj", "op": "explain", "args": ["12ABC34501DE35"]}`. A wrong check digit is not an error: the result has the steps and `valid: false`.
+
 ## Security: offline by default
 
 <Aside type="caution" title="Network access is explicit opt-in">

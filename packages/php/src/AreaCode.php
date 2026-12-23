@@ -16,13 +16,6 @@ final class AreaCode
     private const CODE = '/\A[0-9]{7}\z/';
     private const DDD = '/\A[0-9]{2}\z/';
 
-    /** @var array<array-key, string>|null the DDD of each municipality code, built on first use */
-    private static ?array $dddByCode = null;
-    /** @var array<array-key, list<string>>|null the UFs of each DDD, built on first use */
-    private static ?array $ufsByDdd = null;
-    /** @var array<array-key, list<string>>|null the DDDs of each UF, built on first use */
-    private static ?array $dddsByUf = null;
-
     /**
      * The DDD of the municipality with this seven-digit IBGE code, or null when the code is absent or malformed (C-NULL-1).
      */
@@ -32,9 +25,9 @@ final class AreaCode
         if ($s === null) {
             return null;
         }
-        self::$dddByCode ??= \array_column(AreaCodeData::AREA_CODES, 1, 0);
+        $row = AreaCodeData::AREA_CODES[$s] ?? null;
 
-        return self::$dddByCode[$s] ?? null;
+        return $row === null ? null : $row[1];
     }
 
     /**
@@ -45,8 +38,7 @@ final class AreaCode
     public static function getInfo(string $ddd): AreaCodeInfo
     {
         $s = Normalise::canonicalOrThrow('areaCode.getInfo', $ddd, ' ', self::DDD, 'areaCode.R4');
-        self::$ufsByDdd ??= self::group(AreaCodeData::AREA_CODES, 1, 2);
-        $states = self::$ufsByDdd[$s] ?? [];
+        $states = AreaCodeData::UFS_BY_DDD[$s] ?? [];
         if ($states === []) {
             throw new BrasilInterfaceException(
                 ErrorKind::InvalidInput,
@@ -70,26 +62,9 @@ final class AreaCode
     public static function listByState(string $uf): array
     {
         $state = Uf::of('areaCode.listByState', $uf);
-        self::$dddsByUf ??= self::group(AreaCodeData::AREA_CODES, 2, 1);
-        $ddds = \array_values(\array_unique(self::$dddsByUf[$state] ?? []));
+        $ddds = \array_values(\array_unique(AreaCodeData::DDDS_BY_UF[$state] ?? []));
         \sort($ddds, \SORT_STRING);
 
         return $ddds;
-    }
-
-    /**
-     * The values of one column of every row, grouped by another column, in row order (the table is read once).
-     *
-     * @param list<list<string>> $rows
-     * @return array<array-key, list<string>>
-     */
-    private static function group(array $rows, int $by, int $value): array
-    {
-        $groups = [];
-        foreach ($rows as $row) {
-            $groups[$row[$by]][] = $row[$value];
-        }
-
-        return $groups;
     }
 }

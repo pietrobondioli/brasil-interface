@@ -10,8 +10,9 @@
 //! assert_eq!(ie::is_valid("110.042.490.114", "MG").unwrap_err().kind.as_str(), "unsupported");
 //! ```
 
-use crate::check::{digits, text, weighted};
+use crate::check::{digit_is, digits, remainder, ten_is_zero, text, weighted};
 use crate::error::{invalid_input, unsupported};
+use crate::explain::{Outcome, Recorder, Trace};
 use crate::norm::{all_digits, canonical, mask};
 use crate::uf;
 use crate::{Error, ErrorKind, random};
@@ -62,14 +63,35 @@ fn normalise(function: &'static str, value: &str, uf: &str) -> Result<String, Er
     }
 }
 
-/// The check digit of the weighted sum: mod 11, then mod 10, so remainder 10 gives 0 (`ie.R3`-`ie.R5`).
-fn digit(d: &[u32], weights: &[u32]) -> u32 {
-    weighted(d, weights) % 11 % 10
+/// The check digit of the digits `d` with these weights: remainder 10 gives 0 (`ie.R3`-`ie.R5`).
+/// `from` is the position of the first one.
+fn digit(t: &mut impl Trace, rule: &'static str, from: usize, d: &[u32], weights: &[u32]) -> u32 {
+    let sum = weighted(t, rule, from.., d, weights);
+    let r = remainder(t, rule, sum, 11);
+    ten_is_zero(t, rule, r)
 }
 
-/// The digit at `target` is the check digit of the digits before it.
-fn digit_ok(d: &[u32], weights: &[u32], target: usize) -> bool {
-    d.get(target) == Some(&digit(d, weights))
+/// Both check digits of a commercial value (`ie.R3`, `ie.R4`), or the one of a rural value, which
+/// starts with `P` (`ie.R5`).
+fn holds(s: &str, t: &mut impl Trace) -> bool {
+    let d = digits(s);
+    if s.starts_with('P') {
+        // `d` has no `P`, so position 2 of the value is its first digit.
+        let expected = digit(t, "ie.R5", 2, &d, &W1);
+        let ok = d.get(8) == Some(&expected);
+        return t.digit("ie.R5", [10], [expected], ok);
+    }
+    let dv1 = digit(t, "ie.R3", 1, &d, &W1);
+    let first = digit_is(t, "ie.R3", &d, 9, dv1);
+    let dv2 = digit(t, "ie.R4", 1, &d, &W2);
+    digit_is(t, "ie.R4", &d, 12, dv2) && first
+}
+
+/// The steps of `isValid`, for `brasili explain`.
+pub(crate) fn explain(value: &str, uf: &str, t: &mut Recorder) -> Outcome {
+    let s = normalise("ie.explain", value, uf)?;
+    let ok = holds(&s, t);
+    Ok((s, ok))
 }
 
 /// Whether `value` is a state registration of `uf` with valid check digits (`ie.R2`-`ie.R5`).
@@ -95,11 +117,7 @@ pub fn is_valid_with(value: &str, uf: &str, options: IsValidOptions) -> Result<b
         Err(error) if error.kind == ErrorKind::InvalidInput => return Ok(false),
         Err(error) => return Err(error),
     };
-    // `digits` drops the `P`, so both forms have their first check digit at position 9.
-    let d = digits(&s);
-    let first = digit_ok(&d, &W1, 8);
-    let rural = s.starts_with('P');
-    Ok(first && (rural || digit_ok(&d, &W2, 11)))
+    Ok(holds(&s, &mut ()))
 }
 
 /// The display form: `110.042.490.114` or `P-01100424.3/002`. Checks the shape only (`ie.R7`).
@@ -157,10 +175,10 @@ pub fn generate_with(options: GenerateOptions) -> Result<String, Error> {
         require_sp("ie.generate", &uf)?;
     }
     let mut d = random::digits(8);
-    let dv1 = digit(&d, &W1);
+    let dv1 = digit(&mut (), "ie.R3", 1, &d, &W1);
     d.push(dv1);
     d.extend(random::digits(2));
-    let dv2 = digit(&d, &W2);
+    let dv2 = digit(&mut (), "ie.R4", 1, &d, &W2);
     d.push(dv2);
     let s = text(&d);
     Ok(if formatted {

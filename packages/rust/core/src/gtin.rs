@@ -7,9 +7,10 @@
 //! ```
 
 use crate::Error;
-use crate::check::digits;
+use crate::check::{digit_is, digits, mod10_complement, weighted_from_right};
 use crate::error::bad_check_digit;
-use crate::norm::canonical;
+use crate::explain::{Outcome, Recorder, Trace};
+use crate::norm::canonical as normalise;
 
 const SEPARATORS: [char; 1] = [' '];
 const LENGTHS: [usize; 4] = [8, 12, 13, 14];
@@ -25,18 +26,25 @@ pub struct GtinInfo {
     pub check_digit: String,
 }
 
-/// Whether the last digit is the check digit of the others: weights 3 and 1 from the right, then
-/// `(10 - S mod 10) mod 10`, so a zero sum gives 0 (`gtin.R2`, `gtin.R3`).
-fn check_ok(d: &[u32]) -> bool {
-    d.split_last().is_some_and(|(last, data)| {
-        let sum: u32 = data
-            .iter()
-            .rev()
-            .zip([3, 1].into_iter().cycle())
-            .map(|(v, w)| v * w)
-            .sum();
-        (10 - sum % 10) % 10 == *last
+/// The check digit: the data digits weighted 3 and 1 from the right, then `(10 - S mod 10) mod 10`
+/// (`gtin.R2`, `gtin.R3`).
+fn check_ok(d: &[u32], t: &mut impl Trace) -> bool {
+    d.split_last().is_some_and(|(_, data)| {
+        let sum = weighted_from_right(t, "gtin.R2", 1.., data, [3, 1].into_iter());
+        let expected = mod10_complement(t, "gtin.R3", sum);
+        digit_is(t, "gtin.R4", d, d.len(), expected)
     })
+}
+
+fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
+    normalise(function, value, &SEPARATORS, false, &LENGTHS, "gtin.R1")
+}
+
+/// The steps of `isValid`, for `brasili explain`.
+pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
+    let s = canonical("gtin.explain", value)?;
+    let ok = check_ok(&digits(&s), t);
+    Ok((s, ok))
 }
 
 /// Whether `value` is a GTIN with 8, 12, 13 or 14 digits and the right check digit (`gtin.R1`,
@@ -45,15 +53,7 @@ fn check_ok(d: &[u32]) -> bool {
 /// Never fails: any bad value gives `false`.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    canonical(
-        "gtin.isValid",
-        value,
-        &SEPARATORS,
-        false,
-        &LENGTHS,
-        "gtin.R1",
-    )
-    .is_ok_and(|s| check_ok(&digits(&s)))
+    canonical("gtin.isValid", value).is_ok_and(|s| check_ok(&digits(&s), &mut ()))
 }
 
 /// The type, canonical value and check digit of a valid GTIN.
@@ -64,15 +64,8 @@ pub fn is_valid(value: &str) -> bool {
 /// [`ErrorKind::InvalidCheckDigit`](crate::ErrorKind::InvalidCheckDigit) for a wrong check digit
 /// (`gtin.R3`).
 pub fn get_info(value: &str) -> Result<GtinInfo, Error> {
-    let s = canonical(
-        "gtin.getInfo",
-        value,
-        &SEPARATORS,
-        false,
-        &LENGTHS,
-        "gtin.R1",
-    )?;
-    if !check_ok(&digits(&s)) {
+    let s = canonical("gtin.getInfo", value)?;
+    if !check_ok(&digits(&s), &mut ()) {
         return Err(bad_check_digit("gtin.getInfo", "gtin.R3"));
     }
     Ok(GtinInfo {

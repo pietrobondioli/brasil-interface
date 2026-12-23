@@ -20,9 +20,6 @@ final class Ncm
     private const CODE_LENGTH = 8;
     private const PRINTED_DOTS = [4, 7];
 
-    /** @var array<string, true>|null the items keyed by NNNN.NN.NN, built on first use */
-    private static ?array $items = null;
-
     /**
      * Whether the value is one of the 10,516 items of the table, after the shape rules (ncm.R2, R3).
      */
@@ -35,9 +32,7 @@ final class Ncm
         if ($s === null) {
             return false;
         }
-        self::$items ??= \array_fill_keys(\array_column(NcmData::NCM, 0), true);
-
-        return isset(self::$items[Digits::mask(self::MASK, $s)]);
+        return isset(NcmData::NCM[Digits::mask(self::MASK, $s)]);
     }
 
     /**

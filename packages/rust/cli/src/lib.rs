@@ -8,6 +8,8 @@ pub mod csv;
 #[doc(hidden)]
 pub mod data;
 #[doc(hidden)]
+pub mod explain;
+#[doc(hidden)]
 pub mod generated;
 #[doc(hidden)]
 pub mod generated_tables;
