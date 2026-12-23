@@ -51,9 +51,10 @@ describe("cest", () => {
     expect(cest.get("01.999.00")?.items[0]?.ncm).toEqual([]);
   });
 
-  it("returns a copy, so a change to one result does not reach the next", () => {
-    cest.get("03.010.00")?.items[0]?.ncm.push("x");
-    expect(cest.get("03.010.00")?.items[0]?.ncm).toEqual(["2202.10.00", "2202.99.00"]);
+  it("returns new lists on each call, so one result cannot change the next", () => {
+    const first = cest.get("03.010.00");
+    expect(first?.items).not.toBe(cest.get("03.010.00")?.items);
+    expect(first?.items[0]?.ncm).not.toBe(cest.get("03.010.00")?.items[0]?.ncm);
   });
 
   it("answers null for a bad value, an unknown segment, a code with no item in force", () => {

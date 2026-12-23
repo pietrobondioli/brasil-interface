@@ -429,10 +429,7 @@ def cell_text(cell: str | list[str] | None, names: dict[str, str]) -> str:
 
 
 def cell_lines(cell: str | list[str] | None, names: dict[str, str]) -> list[str]:
-    """Return one cell of a row at the indent of a row's cell, without the comma after it.
-
-    A list that does not fit a line gets one item per line, as dart format lays it out.
-    """
+    """Return one cell at the cell indent, no comma. A list too long for a line gets one item per line."""
     if not isinstance(cell, list):
         return adjacent(cell, 4)
     flat = cell_text(cell, names)

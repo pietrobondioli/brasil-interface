@@ -42,7 +42,10 @@ defmodule BrasilInterface.CestTest do
   test "valid? and get read only the items in force" do
     assert Cest.valid?("03.010.00")
     refute Cest.valid?("01.110.00")
-    assert %Cest.Info{cest: "0100100", segment: "Autopeças", items: [item]} = Cest.get("01.001.00")
+
+    assert %Cest.Info{cest: "0100100", segment: "Autopeças", items: [item]} =
+             Cest.get("01.001.00")
+
     assert {item.annex, item.item, item.ncm} == {"II", "1.0", ["3815.12.10", "3815.12.90"]}
     refute Cest.get("01.110.00")
   end

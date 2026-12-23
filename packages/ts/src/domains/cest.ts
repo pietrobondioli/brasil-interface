@@ -72,5 +72,9 @@ export function get(value: string): CestInfo | null {
   if (s === undefined || segment === undefined || items === undefined) {
     return null;
   }
-  return { cest: s, segment: segment[1], items: items.map((item) => ({ ...item, ncm: [...item.ncm] })) };
+  return {
+    cest: s,
+    segment: segment[1],
+    items: items.map((item) => ({ ...item, ncm: [...item.ncm] })),
+  };
 }

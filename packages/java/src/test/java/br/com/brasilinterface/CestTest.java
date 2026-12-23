@@ -63,7 +63,7 @@ class CestTest {
   }
 
   @Test
-  void getIsEmptyForACodeNotInForceOrWrongShape() {
+  void getIsEmptyForUnknownOrWrongValues() {
     assertTrue(Cest.get("01.110.00").isEmpty());
     assertTrue(Cest.get("99.999.99").isEmpty());
     assertTrue(Cest.get("01.001.0").isEmpty());
@@ -78,7 +78,7 @@ class CestTest {
   }
 
   @Test
-  void hyphenIsNotASeparator() {
+  void hyphenIsNotSeparator() {
     assertEquals("cest.R3", ruleOf("01-001-00"));
     assertFalse(Cest.isValid("01-001-00"));
     assertTrue(Cest.get("01-001-00").isEmpty());
