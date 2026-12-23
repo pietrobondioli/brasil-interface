@@ -170,6 +170,14 @@ ARRAY_WIDTH = 60  # rustfmt's array_width: an array literal wider than this goes
 ALIAS_WIDTH = 100  # rustfmt's max_width for a row type alias
 
 
+def tuple_lines(cells: list[str], head: str, tail: str) -> list[str]:
+    """Return a tuple as rustfmt lays it out: one line when its items fit TUPLE_ARGS_WIDTH, else one per line."""
+    args = ", ".join(cells)
+    if len(args) <= TUPLE_ARGS_WIDTH:
+        return [f"{head}({args}){tail}"]
+    return [f"{head}(", *(f"        {c}," for c in cells), f"    ){tail}"]
+
+
 def rust_type(table: RowTable, i: int, *, none: bool) -> str:
     """Return the Rust type of a column: a text, a list of texts (a slice), each optional when a cell is absent."""
     base = "&'static [&'static str]" if is_list_column(table, i) else "&'static str"
