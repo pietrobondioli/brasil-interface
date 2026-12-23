@@ -9,6 +9,7 @@ import 'package:brasil_interface/src/generated/registry/cep.dart';
 import 'package:brasil_interface/src/generated/registry/cest.dart';
 import 'package:brasil_interface/src/generated/registry/cfop.dart';
 import 'package:brasil_interface/src/generated/registry/cid10.dart';
+import 'package:brasil_interface/src/generated/registry/class_trib.dart';
 import 'package:brasil_interface/src/generated/registry/cnh.dart';
 import 'package:brasil_interface/src/generated/registry/cno.dart';
 import 'package:brasil_interface/src/generated/registry/cnpj.dart';
@@ -17,6 +18,7 @@ import 'package:brasil_interface/src/generated/registry/cpf.dart';
 import 'package:brasil_interface/src/generated/registry/credit_card.dart';
 import 'package:brasil_interface/src/generated/registry/csosn.dart';
 import 'package:brasil_interface/src/generated/registry/cst.dart';
+import 'package:brasil_interface/src/generated/registry/cst_ibs_cbs.dart';
 import 'package:brasil_interface/src/generated/registry/currency.dart';
 import 'package:brasil_interface/src/generated/registry/date.dart';
 import 'package:brasil_interface/src/generated/registry/email.dart';
@@ -29,6 +31,7 @@ import 'package:brasil_interface/src/generated/registry/legal_process.dart';
 import 'package:brasil_interface/src/generated/registry/license_plate.dart';
 import 'package:brasil_interface/src/generated/registry/municipality.dart';
 import 'package:brasil_interface/src/generated/registry/nbs.dart';
+import 'package:brasil_interface/src/generated/registry/ncm.dart';
 import 'package:brasil_interface/src/generated/registry/nfe_key.dart';
 import 'package:brasil_interface/src/generated/registry/nfse_key.dart';
 import 'package:brasil_interface/src/generated/registry/passport.dart';
@@ -77,6 +80,7 @@ const Map<String, List<String>> declared = {
   ...cestDeclared,
   ...cfopDeclared,
   ...cid10Declared,
+  ...classTribDeclared,
   ...cnhDeclared,
   ...cnoDeclared,
   ...cnpjDeclared,
@@ -85,6 +89,7 @@ const Map<String, List<String>> declared = {
   ...creditCardDeclared,
   ...csosnDeclared,
   ...cstDeclared,
+  ...cstIbsCbsDeclared,
   ...currencyDeclared,
   ...dateDeclared,
   ...emailDeclared,
@@ -97,6 +102,7 @@ const Map<String, List<String>> declared = {
   ...licensePlateDeclared,
   ...municipalityDeclared,
   ...nbsDeclared,
+  ...ncmDeclared,
   ...nfeKeyDeclared,
   ...nfseKeyDeclared,
   ...passportDeclared,
@@ -136,6 +142,7 @@ final Map<String, Entry> registry = {
   ...cestEntries,
   ...cfopEntries,
   ...cid10Entries,
+  ...classTribEntries,
   ...cnhEntries,
   ...cnoEntries,
   ...cnpjEntries,
@@ -144,6 +151,7 @@ final Map<String, Entry> registry = {
   ...creditCardEntries,
   ...csosnEntries,
   ...cstEntries,
+  ...cstIbsCbsEntries,
   ...currencyEntries,
   ...dateEntries,
   ...emailEntries,
@@ -156,6 +164,7 @@ final Map<String, Entry> registry = {
   ...licensePlateEntries,
   ...municipalityEntries,
   ...nbsEntries,
+  ...ncmEntries,
   ...nfeKeyEntries,
   ...nfseKeyEntries,
   ...passportEntries,

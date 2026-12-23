@@ -87,6 +87,14 @@ def normalise(n: Obj, value: object) -> str:
         raise Error(kind="invalid_input")
     s = trim(value)
     s = "".join(c for c in s if c not in n["separators"])
+    printed = n.get("printed")  # DEC-122, DEC-244: the printed separator counts only at its printed places
+    if printed:
+        places = printed["after"] if isinstance(printed["after"], list) else [printed["after"]]
+        dots = [i for i, c in enumerate(s) if c == printed["separator"]]
+        complete = len(s) - len(dots) in n["length"]  # a complete value carries every printed separator
+        if any(i not in places for i in dots) or (complete and dots and dots != places):
+            raise Error(kind="invalid_input")
+        s = s.replace(printed["separator"], "")
     if n.get("case") == "upper":
         s = "".join(chr(ord(c) - 32) if "a" <= c <= "z" else c for c in s)
     alpha = alphabet(n["alphabet"])

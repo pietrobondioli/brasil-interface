@@ -10,8 +10,11 @@ Exit 1 on any failing case or missing function, when no case ran, or when a name
 
 import argparse
 import json
+import queue
 import re
 import sys
+from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import NotRequired, TypedDict, cast
 
@@ -26,6 +29,7 @@ NO_REQUEST = "sem-requisicao"  # the fixture of the cases a client refuses befor
 # The reserved tags a language may list in na_tags (contract-format.md section 6). Any other tag would skip cases.
 NA_TAGS = {"bad-option-value", "dynamic-only", "library-resend", "unknown-option"}
 RETRY_AFTER_SLACK = 2  # seconds: a Retry-After date is read a moment after the server wrote it
+WORKERS = 8  # eval processes that run cases at once
 
 
 class Expect(TypedDict, total=False):
@@ -134,6 +138,58 @@ def check(ev: EvalProc, case: Case, *, oracle: bool = False) -> str | None:
     return None if r == {"returns": want_returns} else f"want {want_returns!r}, got {r}"
 
 
+def evaluate(
+    cases: list[Case], pkg: Path, conf: Conformance, replay: server.Server, *, oracle: bool
+) -> Iterator[str | None]:
+    """Yield the reason each case fails, or None, in order. The cases are independent: WORKERS eval processes run them.
+
+    A network case sleeps in its retry waits, which is why they overlap. pool.map keeps the order, so the report reads
+    as it did one case at a time.
+    """
+    procs = [EvalProc(conf["eval"], cwd=str(pkg)) for _ in range(WORKERS)]
+    idle: queue.SimpleQueue[EvalProc] = queue.SimpleQueue()
+    for proc in procs:
+        idle.put(proc)
+
+    def run_case(case: Case) -> str | None:
+        ev = idle.get()
+        try:
+            return replayed(ev, case, replay, oracle=oracle) if "fixture" in case else check(ev, case, oracle=oracle)
+        except (RuntimeError, OSError) as exc:  # an eval process that died (a broken pipe too): name the case
+            msg = f"eval process died on case {case['id']}: {exc}"
+            raise RuntimeError(msg) from exc
+        finally:
+            idle.put(ev)
+
+    completed = False
+    try:
+        with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+            yield from pool.map(run_case, cases)
+        completed = True
+    finally:
+        for proc in procs:
+            try:
+                proc.close()
+            except (RuntimeError, OSError):
+                if completed:  # otherwise a case error is on its way out, and it is the one to show
+                    raise
+
+
+def record(status: dict[str, str], counts: dict[str, int], case: Case, reason: str | None) -> None:
+    """Count one case. A failure is printed, and marks its function as failing or missing."""
+    fn = case["fn"]
+    if status.get(fn, "n/a") == "n/a":
+        status[fn] = "pass"
+    if reason is None:
+        counts["pass"] += 1
+        return
+    counts["fail"] += 1
+    missing = "unknown function" in reason
+    status[fn] = "missing" if missing and status[fn] != "fail" else "fail"
+    args = json.dumps(case["args"], ensure_ascii=False)
+    sys.stdout.write(f"FAIL {case['id']} {args} {case.get('options', {})}: {reason}\n")
+
+
 def main() -> None:
     """Run every case of one package and write its results file."""
     ap = argparse.ArgumentParser()
@@ -149,33 +205,23 @@ def main() -> None:
     files = [f for d in CASE_DIRS for f in sorted((ROOT / d).glob("*.json"))]
     replay = server.start()
     want = {d for d in a.domains.split(",") if d}
-    ev = EvalProc(conf["eval"], cwd=str(pkg))
     status: dict[str, str] = {}
     counts = {"pass": 0, "fail": 0, "n/a": 0}
     empty = set(want)
+    todo: list[Case] = []
     for f in files:
         doc = cast("CaseFile", json.loads(f.read_text()))
         if doc["package"] != conf.get("package", "core") or (want and doc["domain"] not in want):
             continue
         for case in doc["cases"]:
-            fn = case["fn"]
             empty.discard(doc["domain"])
             if na_tags & set(case.get("tags", [])):
-                status.setdefault(fn, "n/a")
+                status.setdefault(case["fn"], "n/a")
                 counts["n/a"] += 1
                 continue
-            if status.get(fn, "n/a") == "n/a":
-                status[fn] = "pass"
-            reason = replayed(ev, case, replay, oracle=oracle) if "fixture" in case else check(ev, case, oracle=oracle)
-            if reason is None:
-                counts["pass"] += 1
-                continue
-            counts["fail"] += 1
-            missing = "unknown function" in reason
-            status[fn] = "missing" if missing and status[fn] != "fail" else "fail"
-            args = json.dumps(case["args"], ensure_ascii=False)
-            sys.stdout.write(f"FAIL {case['id']} {args} {case.get('options', {})}: {reason}\n")
-    ev.close()
+            todo.append(case)
+    for case, reason in zip(todo, evaluate(todo, pkg, conf, replay, oracle=oracle), strict=True):
+        record(status, counts, case, reason)
     replay.shutdown()
     lang = f"{pkg.parent.name}-apis" if pkg.name == "apis" else pkg.name
     out = ROOT / "results" / f"{lang}.json"
