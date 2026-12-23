@@ -91,6 +91,29 @@ SHAPE_CASES: Final[list[tuple[Call, str]]] = [
 ]
 
 
+NOT_UTF8: list[tuple[Call, str]] = [
+    (lambda url: brasil_api.cnpj("0000000000\ud80011", base_url=url), "cnpj"),
+    (lambda url: brasil_api.ddd("1\ud800", base_url=url), "ddd"),
+    (lambda url: brasil_api.registro_br_availability("exemplo\ud800.br", base_url=url), "domain"),
+]
+
+
+@pytest.mark.parametrize(("call", "field"), NOT_UTF8)
+def test_a_key_that_is_not_valid_utf8_is_invalid_input_before_any_request(
+    serve: Serve,
+    call: Call,
+    field: str,
+) -> None:
+    """The lone surrogate is refused on entry, so the server sees no request (C-NORM-1)."""
+    url, recorder = serve([Answer(body="[]")])
+    with pytest.raises(BrasilInterfaceApiError) as caught:
+        call(url)
+    assert caught.value.kind == ApiErrorKind.INVALID_INPUT
+    assert caught.value.rule == "C-NORM-1"
+    assert caught.value.field == field
+    assert recorder.requests == []
+
+
 @pytest.mark.parametrize(("body", "value"), RATE_VALUES)
 def test_a_rate_value_is_its_short_decimal_text(serve: Serve, body: str, value: str) -> None:
     """A JSON number is written without trailing zeros, and an integer as it is (brasilApi.R18)."""

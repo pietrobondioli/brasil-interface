@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Final, Literal, cast
 from urllib.parse import quote
 
-from brasil_interface_apis._text import trim, uf_of, within_cap
+from brasil_interface_apis._text import check_utf8, trim, uf_of, within_cap
 from brasil_interface_apis.errors import bad_argument, bad_input
 from brasil_interface_apis.http import (
     client_of,
@@ -64,11 +64,7 @@ def _digits_of(fn: str, value: str) -> str:
 
 def _term_of(fn: str, field: str, value: object) -> str:
     """Return the trimmed term, or raise invalid_input if it is not text or too short (cep.R13)."""
-    if isinstance(value, str):
-        try:
-            value.encode("utf-8")
-        except UnicodeEncodeError:
-            raise bad_input(fn, field, "C-NORM-1", f"{field} is not valid text") from None
+    check_utf8(fn, field, value)
     term = trim(value)
     if len(term) < _MIN_SEARCH:
         raise bad_input(fn, field, "cep.R13", f"{field} has fewer than 3 characters")

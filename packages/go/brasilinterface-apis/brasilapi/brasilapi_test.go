@@ -114,6 +114,16 @@ func TestCnpj(t *testing.T) {
 	wantKind(t, err, apis.KindUpstream)
 }
 
+func TestTextThatIsNotValidUTF8IsInvalidInputBeforeAnyRequest(t *testing.T) {
+	t.Parallel()
+	_, err := brasilapi.Cnpj(context.Background(), "\xff00000000000191")
+	wantRefusal(t, err, apis.KindInvalidInput, "cnpj", "C-NORM-1")
+	_, err = brasilapi.Ddd(context.Background(), "\xc3")
+	wantRefusal(t, err, apis.KindInvalidInput, "ddd", "C-NORM-1")
+	_, err = brasilapi.RegistroBrAvailability(context.Background(), "exemplo\x80.br")
+	wantRefusal(t, err, apis.KindInvalidInput, "domain", "C-NORM-1")
+}
+
 func TestCnpjZipCodeOfTheWrongLengthIsUpstream(t *testing.T) {
 	t.Parallel()
 	body := `{"cnpj":"00000000000191","razao_social":"X","nome_fantasia":"",` +

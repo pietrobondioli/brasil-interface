@@ -1,7 +1,7 @@
 import { type ClientOptions, clientOf, getJson, recordOr404 } from "../http.js";
-import { badArgument } from "../errors.js";
+import { badArgument, badInput } from "../errors.js";
 import { Item, by, listOf, mismatch } from "../reply.js";
-import { trimmed, withinCap } from "../text.js";
+import { trimmed, wellFormed, withinCap } from "../text.js";
 
 /** A bank or payment institution, as BrasilAPI lists it. */
 export interface Bank {
@@ -146,6 +146,9 @@ function keyOf(arg: Arg, value: unknown, form: RegExp, strip?: RegExp): string {
   if (!withinCap(value)) {
     throw badArgument(arg.fn, arg.field, "C-NORM-8", `${arg.field} is over 256 code points`);
   }
+  if (typeof value === "string" && !wellFormed(value)) {
+    throw badInput(arg.fn, arg.field, "C-NORM-1", `${arg.field} is not valid text`);
+  }
   const plain = trimmed(value);
   const key = strip === undefined ? plain : plain.replace(strip, "");
   if (!form.test(key)) {
@@ -166,6 +169,9 @@ function intIn(arg: Arg, value: unknown, low: number, high: number): number {
 function domainOf(fn: string, value: unknown): string {
   if (!withinCap(value)) {
     throw badArgument(fn, "domain", "C-NORM-8", "domain is over 256 code points");
+  }
+  if (typeof value === "string" && !wellFormed(value)) {
+    throw badInput(fn, "domain", "C-NORM-1", "domain is not valid text");
   }
   const key = trimmed(value).replace(UPPER, (s) => s.toLowerCase());
   if (key.length > DOMAIN_LONGEST || !DOMAIN.test(key)) {

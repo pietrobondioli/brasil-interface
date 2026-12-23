@@ -86,7 +86,7 @@ public final class Cep {
 
   /** A search term once trimmed, or {@code invalid_input} under three characters (cep.R13). */
   private static String termOf(String fn, String field, @Nullable String value) {
-    if (value != null && !StandardCharsets.UTF_8.newEncoder().canEncode(value)) {
+    if (!Text.wellFormed(value)) {
       throw Http.invalidInput(fn, field, "C-NORM-1", fn + ": " + field + " is not valid text");
     }
     String term = Text.trimmed(value);

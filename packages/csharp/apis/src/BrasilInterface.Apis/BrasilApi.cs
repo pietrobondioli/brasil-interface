@@ -295,6 +295,11 @@ public static class BrasilApi
             throw BrasilInterfaceApiException.BadArgument(fn, field, "C-NORM-8", $"{field} is over 256 code points");
         }
 
+        if (!Text.WellFormed(value))
+        {
+            throw BrasilInterfaceApiException.BadInput(fn, field, "C-NORM-1", $"{field} is not valid text");
+        }
+
         string key = string.Concat(Text.Trimmed(value).Where(c => !drop.Contains(c, StringComparison.Ordinal)));
         return form.IsMatch(key) ? key : throw BrasilInterfaceApiException.BadArgument(fn, field, rule, $"{field} has the wrong form");
     }
@@ -309,6 +314,11 @@ public static class BrasilApi
         if (!Text.WithinCap(value))
         {
             throw BrasilInterfaceApiException.BadArgument(fn, "domain", "C-NORM-8", "domain is over 256 code points");
+        }
+
+        if (!Text.WellFormed(value))
+        {
+            throw BrasilInterfaceApiException.BadInput(fn, "domain", "C-NORM-1", "domain is not valid text");
         }
 
         string key = string.Concat(Text.Trimmed(value).Select(c => c is >= 'A' and <= 'Z' ? (char)(c | 0x20) : c));

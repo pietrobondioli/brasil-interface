@@ -121,6 +121,26 @@ final class BrasilApiTest extends TestCase
         }
     }
 
+    public function testTextThatIsNotValidUtf8IsInvalidInputBeforeAnyRequest(): void
+    {
+        Http::$transport = static function (): never {
+            self::fail('a request was made');
+        };
+        $cases = [
+            ['cnpj', fn() => BrasilApi::cnpj("\xFF" . str_repeat('0', 13), baseUrl: self::BASE)],
+            ['ddd', fn() => BrasilApi::ddd("\xC3", baseUrl: self::BASE)],
+            ['domain', fn() => BrasilApi::registroBrAvailability("exemplo\x80.br", baseUrl: self::BASE)],
+        ];
+        foreach ($cases as [$field, $call]) {
+            try {
+                $call();
+                self::fail("expected invalid_input for {$field}");
+            } catch (BrasilInterfaceApiException $e) {
+                self::assertSame([ApiErrorKind::InvalidInput, $field, 'C-NORM-1'], [$e->kind, $e->field, $e->rule]);
+            }
+        }
+    }
+
     public function testA400WithNoRefusalIsUpstream(): void
     {
         $this->answer('{}', 400);

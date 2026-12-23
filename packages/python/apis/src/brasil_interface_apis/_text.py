@@ -4,7 +4,7 @@
 import re
 from typing import Final
 
-from brasil_interface_apis.errors import bad_argument
+from brasil_interface_apis.errors import bad_argument, bad_input
 
 # Unicode White_Space (C-NORM-2), spelled out. Plain str.strip() also removes U+001C to U+001F.
 WHITE_SPACE: Final = "".join(
@@ -65,6 +65,15 @@ CAP: Final = 256  # C-NORM-8: code points, counted before trim
 def trim(value: object) -> str:
     """Return `value` without the C-NORM-2 spaces at its ends, or "" when it is not a string."""
     return value.strip(WHITE_SPACE) if isinstance(value, str) else ""
+
+
+def check_utf8(fn: str, field: str, value: object) -> None:
+    """Raise invalid_input for a lone surrogate, which is not valid UTF-8 (C-NORM-1)."""
+    if isinstance(value, str):
+        try:
+            value.encode("utf-8")
+        except UnicodeEncodeError:
+            raise bad_input(fn, field, "C-NORM-1", f"{field} is not valid text") from None
 
 
 def within_cap(value: object) -> bool:

@@ -1,5 +1,6 @@
 // Text arguments and the CEP checks that run before any request: a value that
 // is not text, a city or street with a lone surrogate, and a CEP over the cap.
+import 'package:brasil_interface_apis/brasil_api.dart' as brasil_api;
 import 'package:brasil_interface_apis/cep.dart' as cep;
 import 'package:brasil_interface_apis/src/errors.dart';
 import 'package:brasil_interface_apis/src/generated/registry.dart';
@@ -51,6 +52,29 @@ void main() {
           ),
         ),
       );
+    },
+  );
+
+  test(
+    'a brasilApi key that is not well-formed is invalid_input (C-NORM-1)',
+    () async {
+      final calls = <Future<Object?> Function()>[
+        () => brasil_api.cnpj('0000000000\uD80011'),
+        () => brasil_api.ddd('1\uD800'),
+        () => brasil_api.registroBrAvailability('exemplo\uD800.br'),
+      ];
+      for (final call in calls) {
+        await expectLater(
+          call(),
+          throwsA(
+            isA<BrasilInterfaceApiException>().having(
+              (e) => e.kind,
+              'kind',
+              ErrorKind.invalidInput,
+            ),
+          ),
+        );
+      }
     },
   );
 

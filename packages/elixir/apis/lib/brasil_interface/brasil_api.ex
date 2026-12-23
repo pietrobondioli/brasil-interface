@@ -8,93 +8,51 @@ defmodule BrasilInterface.BrasilApi do
   the rules refuse is `invalid_argument`, before any request. A value the service refuses with a 400
   is `invalid_input`. A `none` result is `nil`, where the rule gives one.
 
-  Each record is a map with the keys the rule names (R4 to R20).
+  Each record is a struct with the fields the rule names (R4 to R20).
   """
 
   alias BrasilInterface.Apis.Error
   alias BrasilInterface.Apis.Http
   alias BrasilInterface.Apis.Shape
   alias BrasilInterface.Apis.Text
-  alias BrasilInterface.BrasilApi.Reply
+  alias BrasilInterface.BrasilApi.Reference
+  alias BrasilInterface.BrasilApi.Registers
 
   @typedoc "A company in the CNPJ register (brasilApi.R4). `opened_on` is an ISO date or nil."
-  @type cnpj_info :: %{
-          cnpj: String.t(),
-          legal_name: String.t(),
-          trade_name: String.t(),
-          status: String.t(),
-          opened_on: String.t() | nil,
-          city: String.t(),
-          uf: String.t(),
-          zip_code: String.t()
-        }
+  @type cnpj_info :: Registers.cnpj_info()
 
   @typedoc "A bank or payment institution (brasilApi.R5). `code` is nil when it has no COMPE code."
-  @type bank :: %{
-          ispb: String.t(),
-          name: String.t(),
-          code: integer() | nil,
-          full_name: String.t()
-        }
+  @type bank :: Registers.bank()
 
   @typedoc "The state and the cities of an area code (brasilApi.R7)."
-  @type ddd_info :: %{state: String.t(), cities: [String.t()]}
+  @type ddd_info :: Reference.ddd_info()
 
   @typedoc "A national holiday (brasilApi.R9)."
-  @type holiday :: %{date: String.t(), name: String.t(), category: String.t()}
+  @type holiday :: Reference.holiday()
 
   @typedoc "A car brand of the FIPE table (brasilApi.R10)."
-  @type fipe_brand :: %{code: String.t(), name: String.t()}
+  @type fipe_brand :: Reference.fipe_brand()
 
   @typedoc "A book, by its ISBN-13 (brasilApi.R12)."
-  @type isbn_book :: %{
-          isbn: String.t(),
-          title: String.t(),
-          subtitle: String.t() | nil,
-          authors: [String.t()],
-          publisher: String.t() | nil,
-          year: integer() | nil
-        }
+  @type isbn_book :: Reference.isbn_book()
 
   @typedoc "An NCM code, with its validity (brasilApi.R14). `end_date` is 9999-12-31 when it has no end."
-  @type ncm_code :: %{
-          code: String.t(),
-          description: String.t(),
-          start_date: String.t(),
-          end_date: String.t()
-        }
+  @type ncm_code :: Reference.ncm_code()
 
   @typedoc "An institution that takes part in Pix (brasilApi.R15)."
-  @type pix_participant :: %{
-          ispb: String.t(),
-          name: String.t(),
-          short_name: String.t(),
-          modality: String.t(),
-          participation_type: String.t(),
-          started_on: String.t() | nil
-        }
+  @type pix_participant :: Registers.pix_participant()
 
   @typedoc "Whether a `.br` domain is free to register (brasilApi.R17). Not RDAP (DEC-66)."
-  @type domain_availability :: %{domain: String.t(), available: boolean()}
+  @type domain_availability :: Registers.domain_availability()
 
   @typedoc "A reference rate or index (brasilApi.R18). `value` is decimal text, e.g. `\"13.75\"`."
-  @type rate :: %{name: String.t(), value: String.t()}
+  @type rate :: Reference.rate()
 
   @typedoc "One day of a CPTEC forecast (brasilApi.R20)."
-  @type cptec_day :: %{
-          date: String.t(),
-          condition: String.t(),
-          min: integer() | nil,
-          max: integer() | nil
-        }
+  @type cptec_day :: Reference.cptec_day()
 
   @typedoc "The forecast of a CPTEC city (brasilApi.R20). `days` are in the order of the reply."
-  @type cptec_forecast :: %{
-          city: String.t(),
-          state: String.t(),
-          updated_on: String.t(),
-          days: [cptec_day()]
-        }
+  @type cptec_forecast :: Reference.cptec_forecast()
 
   @base_url "https://brasilapi.com.br"
   @max_safe 9_007_199_254_740_991
@@ -115,7 +73,7 @@ defmodule BrasilInterface.BrasilApi do
            |> String.replace(~r/[.\/ -]/, ""),
          {:ok, key} <- form(fun, "cnpj", "brasilApi.R3", digits, ~r/\A[0-9]{14}\z/),
          {:ok, body} <- Http.get_json(client, "/api/cnpj/v1/#{key}", {"cnpj", "brasilApi.R3"}) do
-      Http.shaped(fun, fn -> Reply.cnpj_info(fun, body) end)
+      Http.shaped(fun, fn -> Registers.cnpj_info(fun, body) end)
     end
   end
 
@@ -128,7 +86,7 @@ defmodule BrasilInterface.BrasilApi do
          {:ok, body} <- Http.get_json(client, "/api/banks/v1") do
       Http.shaped(fun, fn ->
         body
-        |> Shape.list(fun, &Reply.bank(fun, &1))
+        |> Shape.list(fun, &Registers.bank(fun, &1))
         |> Enum.sort_by(& &1.ispb)
       end)
     end
@@ -142,7 +100,12 @@ defmodule BrasilInterface.BrasilApi do
     with {:ok, client} <- Http.client(fun, @base_url, opts),
          {:ok, value} <- capped(fun, "ddd", value),
          {:ok, key} <- form(fun, "ddd", "brasilApi.R6", Text.trim(value), ~r/\A[0-9]{2}\z/) do
-      Http.record(client, "/api/ddd/v1/#{key}", {"ddd", "brasilApi.R6"}, &Reply.ddd_info(fun, &1))
+      Http.record(
+        client,
+        "/api/ddd/v1/#{key}",
+        {"ddd", "brasilApi.R6"},
+        &Reference.ddd_info(fun, &1)
+      )
     end
   end
 
@@ -156,7 +119,7 @@ defmodule BrasilInterface.BrasilApi do
          {:ok, body} <- Http.get_json(client, "/api/feriados/v1/#{year}") do
       Http.shaped(fun, fn ->
         body
-        |> Shape.list(fun, &Reply.holiday(fun, &1))
+        |> Shape.list(fun, &Reference.holiday(fun, &1))
         |> Enum.sort_by(&{&1.date, &1.name})
       end)
     end
@@ -171,7 +134,7 @@ defmodule BrasilInterface.BrasilApi do
          {:ok, body} <- Http.get_json(client, "/api/fipe/marcas/v1") do
       Http.shaped(fun, fn ->
         body
-        |> Shape.list(fun, &Reply.fipe_brand(fun, &1))
+        |> Shape.list(fun, &Reference.fipe_brand(fun, &1))
         |> Enum.sort_by(& &1.code)
       end)
     end
@@ -192,7 +155,7 @@ defmodule BrasilInterface.BrasilApi do
            form(fun, "isbn", "brasilApi.R11", text, ~r/\A([0-9]{9}[0-9Xx]|[0-9]{13})\z/),
          path = "/api/isbn/v1/#{String.upcase(key)}",
          {:ok, body} <- Http.get_json(client, path, {"isbn", "brasilApi.R11"}) do
-      Http.shaped(fun, fn -> Reply.isbn_book(fun, body) end)
+      Http.shaped(fun, fn -> Reference.isbn_book(fun, body) end)
     end
   end
 
@@ -208,7 +171,7 @@ defmodule BrasilInterface.BrasilApi do
            |> Text.trim()
            |> String.replace(".", ""),
          {:ok, key} <- form(fun, "code", "brasilApi.R13", digits, ~r/\A[0-9]{8}\z/) do
-      Http.record(client, "/api/ncm/v1/#{key}", nil, &Reply.ncm_code(fun, &1))
+      Http.record(client, "/api/ncm/v1/#{key}", nil, &Reference.ncm_code(fun, &1))
     end
   end
 
@@ -221,7 +184,7 @@ defmodule BrasilInterface.BrasilApi do
          {:ok, body} <- Http.get_json(client, "/api/pix/v1/participants") do
       Http.shaped(fun, fn ->
         body
-        |> Shape.list(fun, &Reply.participant(fun, &1))
+        |> Shape.list(fun, &Registers.pix_participant(fun, &1))
         |> Enum.sort_by(& &1.ispb)
       end)
     end
@@ -236,7 +199,7 @@ defmodule BrasilInterface.BrasilApi do
     with {:ok, client} <- Http.client(fun, @base_url, opts),
          {:ok, key} <- domain_of(fun, domain),
          {:ok, body} <- Http.get_json(client, "/api/registrobr/v1/#{key}") do
-      Http.shaped(fun, fn -> Reply.availability(fun, body) end)
+      Http.shaped(fun, fn -> Registers.domain_availability(fun, body) end)
     end
   end
 
@@ -249,7 +212,7 @@ defmodule BrasilInterface.BrasilApi do
          {:ok, body} <- Http.get_json(client, "/api/taxas/v1", nil, true) do
       Http.shaped(fun, fn ->
         body
-        |> Shape.list(fun, &Reply.rate(fun, &1))
+        |> Shape.list(fun, &Reference.rate(fun, &1))
         |> Enum.sort_by(& &1.name)
       end)
     end
@@ -262,7 +225,12 @@ defmodule BrasilInterface.BrasilApi do
 
     with {:ok, client} <- Http.client(fun, @base_url, opts),
          {:ok, id} <- city_id_of(fun, city_id) do
-      Http.record(client, "/api/cptec/v1/clima/previsao/#{id}", nil, &Reply.forecast(fun, &1))
+      Http.record(
+        client,
+        "/api/cptec/v1/clima/previsao/#{id}",
+        nil,
+        &Reference.cptec_forecast(fun, &1)
+      )
     end
   end
 
@@ -386,11 +354,18 @@ defmodule BrasilInterface.BrasilApi do
   end
 
   # C-NORM-8: over 256 code points, counted before trim, is invalid_argument before any other check.
+  # C-NORM-1: text that is not valid UTF-8 is invalid_input, before any request.
   defp capped(fun, field, value) do
-    if Text.over_cap?(value),
-      do:
+    cond do
+      Text.over_cap?(value) ->
         {:error,
-         Error.bad_argument(fun, field, "C-NORM-8", "#{fun}: #{field} is over 256 code points")},
-      else: {:ok, value}
+         Error.bad_argument(fun, field, "C-NORM-8", "#{fun}: #{field} is over 256 code points")}
+
+      is_binary(value) and not String.valid?(value) ->
+        {:error, Error.bad_input(fun, field, "C-NORM-1", "#{fun}: #{field} is not valid text")}
+
+      true ->
+        {:ok, value}
+    end
   end
 end

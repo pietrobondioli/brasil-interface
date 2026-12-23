@@ -18,6 +18,14 @@ class BrasilApiTest {
   }
 
   @Test
+  void textThatIsNotValidUtf8IsInvalidInputBeforeAnyRequest() {
+    assertKind(ApiErrorKind.INVALID_INPUT, () -> BrasilApi.cnpj("0000000000\uD80011"));
+    assertKind(ApiErrorKind.INVALID_INPUT, () -> BrasilApi.ddd("1\uD800"));
+    assertKind(
+        ApiErrorKind.INVALID_INPUT, () -> BrasilApi.registroBrAvailability("exemplo\uD800.br"));
+  }
+
+  @Test
   void domainLongerThan253CharactersIsInvalidArgument() {
     String longest = "a".repeat(251) + ".br";
     assertKind(ApiErrorKind.INVALID_ARGUMENT, () -> BrasilApi.registroBrAvailability(longest));

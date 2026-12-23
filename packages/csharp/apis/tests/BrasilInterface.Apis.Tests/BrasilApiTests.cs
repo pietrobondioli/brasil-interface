@@ -264,6 +264,24 @@ public class BrasilApiTests
     }
 
     [Fact]
+    public async Task ATextThatIsNotValidUtf8IsInvalidInputBeforeAnyRequest()
+    {
+        using var script = new Script();
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.CnpjAsync("0000000000" + (char)0xD800 + "11", null, script.Http));
+        Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
+        Assert.Equal("C-NORM-1", error.Rule);
+
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.DddAsync("1" + (char)0xD800, null, script.Http));
+        Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
+        Assert.Equal("ddd", error.Field);
+
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.RegistroBrAvailabilityAsync("exemplo" + (char)0xD800 + ".br", null, script.Http));
+        Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
+        Assert.Equal("domain", error.Field);
+        Assert.Empty(script.Uris);
+    }
+
+    [Fact]
     public async Task AReplyWithTheWrongDigitCountIsUpstream()
     {
         using var isbn = new Script(Script.Reply(200, """{"isbn":"8535902775","title":"T","subtitle":null,"authors":["A"],"publisher":null,"year":null}"""));

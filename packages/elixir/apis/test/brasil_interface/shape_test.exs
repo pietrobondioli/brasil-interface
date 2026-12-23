@@ -3,7 +3,7 @@ defmodule BrasilInterface.Apis.ShapeTest do
 
   alias BrasilInterface.Apis.Error
   alias BrasilInterface.Apis.Shape
-  alias BrasilInterface.BrasilApi.Reply
+  alias BrasilInterface.BrasilApi.Reference.IsbnBook
 
   test "a nullable number is nil for null, the number for a whole number, and upstream otherwise" do
     assert Shape.optional_int("f", %{"k" => nil}, "k") == nil
@@ -57,6 +57,6 @@ defmodule BrasilInterface.Apis.ShapeTest do
       "year" => nil
     }
 
-    assert_raise Error, fn -> Reply.isbn_book("f", isbn) end
+    assert_raise Error, fn -> IsbnBook.read("f", isbn) end
   end
 end

@@ -233,6 +233,9 @@ final class BrasilApi
         if (!Text::withinCap($value)) {
             throw BrasilInterfaceApiException::badArgument($fn, $field, 'C-NORM-8', "{$field} is over 256 code points");
         }
+        if (!Text::wellFormed($value)) {
+            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: {$field} is not valid text", rule: 'C-NORM-1', field: $field);
+        }
         $plain = Text::trimmed($value);
         $key = $strip === null ? $plain : (string) \preg_replace($strip, '', $plain);
         if (\preg_match($form, $key) !== 1) {
@@ -247,6 +250,9 @@ final class BrasilApi
     {
         if (!Text::withinCap($value)) {
             throw BrasilInterfaceApiException::badArgument($fn, 'domain', 'C-NORM-8', 'domain is over 256 code points');
+        }
+        if (!Text::wellFormed($value)) {
+            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: domain is not valid text", rule: 'C-NORM-1', field: 'domain');
         }
         $key = \strtolower(Text::trimmed($value));
         if (\strlen($key) > self::DOMAIN_LONGEST || \preg_match(self::DOMAIN, $key) !== 1) {

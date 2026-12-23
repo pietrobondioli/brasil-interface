@@ -1,5 +1,6 @@
 package br.com.brasilinterface.apis;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Pattern;
@@ -27,6 +28,14 @@ final class Text {
   /** C-NORM-8: at most 256 code points, counted before trim. Null is not over the cap. */
   static boolean withinCap(@Nullable String value) {
     return value == null || value.codePointCount(0, value.length()) <= 256;
+  }
+
+  /**
+   * C-NORM-1: false when the text has a lone surrogate, which is not valid UTF-8. Null is well
+   * formed.
+   */
+  static boolean wellFormed(@Nullable String value) {
+    return value == null || StandardCharsets.UTF_8.newEncoder().canEncode(value);
   }
 
   /** The value without the C-NORM-2 spaces at its ends, or empty when it is null. */

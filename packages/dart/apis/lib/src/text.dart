@@ -38,6 +38,7 @@ String trim(String s) {
 
 /// [s] itself when it has at most 256 code points, counted before [trim]
 /// (C-NORM-8). Otherwise [kind] (`invalid_argument` by default) naming [field].
+/// A string that is not well-formed is `invalid_input` (C-NORM-1).
 String underCap(
   String fn,
   String field,
@@ -50,6 +51,15 @@ String underCap(
       fn,
       '$fn: $field is over 256 code points',
       rule: 'C-NORM-8',
+      field: field,
+    );
+  }
+  if (!wellFormed(s)) {
+    throw BrasilInterfaceApiException(
+      ErrorKind.invalidInput,
+      fn,
+      '$fn: $field is not valid text',
+      rule: 'C-NORM-1',
       field: field,
     );
   }

@@ -9,6 +9,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 
 	apis "github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface-apis/internal/client"
@@ -203,6 +204,9 @@ func keyOf(function, field, rule, value, seps string, form *regexp.Regexp) (stri
 			function, apis.KindInvalidArgument, field, "C-NORM-8", field+" is over 256 code points",
 		)
 	}
+	if !utf8.ValidString(value) {
+		return "", client.Refuse(function, apis.KindInvalidInput, field, "C-NORM-1", field+" is not valid text")
+	}
 	key := client.Plain(value, seps)
 	if !form.MatchString(key) {
 		return "", client.Refuse(function, apis.KindInvalidArgument, field, rule, field+" has the wrong form")
@@ -217,6 +221,9 @@ func domainOf(function, value string) (string, error) {
 		return "", client.Refuse(
 			function, apis.KindInvalidArgument, "domain", "C-NORM-8", "domain is over 256 code points",
 		)
+	}
+	if !utf8.ValidString(value) {
+		return "", client.Refuse(function, apis.KindInvalidInput, "domain", "C-NORM-1", "domain is not valid text")
 	}
 	key := strings.Map(func(r rune) rune {
 		if r >= 'A' && r <= 'Z' {

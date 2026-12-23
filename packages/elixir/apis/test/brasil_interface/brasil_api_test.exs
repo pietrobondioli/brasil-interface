@@ -33,6 +33,17 @@ defmodule BrasilInterface.BrasilApiTest do
              BrasilApi.cptec(0)
   end
 
+  test "text that is not valid UTF-8 is invalid_input, before any request" do
+    assert {:error, %Error{kind: :invalid_input, field: "cnpj", rule: "C-NORM-1"}} =
+             BrasilApi.cnpj(<<0xFF, "0000000000000">>)
+
+    assert {:error, %Error{kind: :invalid_input, field: "ddd", rule: "C-NORM-1"}} =
+             BrasilApi.ddd(<<0xC3>>)
+
+    assert {:error, %Error{kind: :invalid_input, field: "domain", rule: "C-NORM-1"}} =
+             BrasilApi.registro_br_availability(<<"exemplo", 0x80, ".br">>)
+  end
+
   test "an option the client does not take, or a bad one, is invalid_argument" do
     assert {:error, %Error{kind: :invalid_argument, field: "nope"}} = BrasilApi.banks(nope: 1)
 
