@@ -64,9 +64,7 @@ def has_row(data: bytes) -> bool:
 
 def holds_cbo_table(files: list[tuple[str, bytes | None]]) -> bool:
     """Whether a package holds the CBO table: a file has its row's code and title, or (listing) is named for it."""
-    return any(
-        has_row(data) if data is not None else CBO_TABLE_NAME.search(PurePosixPath(p).name) for p, data in files
-    )
+    return any(has_row(data) if data is not None else CBO_TABLE_NAME.search(PurePosixPath(p).name) for p, data in files)
 
 
 def lacks_notice(files: list[tuple[str, bytes | None]]) -> bool:
