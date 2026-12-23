@@ -5,6 +5,7 @@ import shutil
 import subprocess
 from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -58,22 +59,40 @@ def catalog(tmp_path: Path) -> Callable[[], str]:
     return run
 
 
+def first_contract(tmp_path: Path) -> tuple[Path, dict[str, Any]]:
+    """Return the first contract of the copy, whatever domain it is, so no test names a real function or rule."""
+    path = min((tmp_path / "spec/domains").glob("*/contract.json"))
+    return path, json.loads(path.read_text())
+
+
 def test_a_written_function_without_a_contract_fails(catalog: Callable[[], str], tmp_path: Path) -> None:
-    status = {"cbo.get": "written", "cpf.isValid": "uncontracted"}
+    """A written doc whose contract no longer has the function fails, for any function."""
+    path, doc = first_contract(tmp_path)
+    op = next(iter(doc["functions"]))
+    del doc["functions"][op]
+    path.write_text(json.dumps(doc))
+    assert f"{doc['domain']}.{op}: written, but no contract has it" in catalog()
+
+
+def test_a_function_in_a_contract_needs_a_written_doc(catalog: Callable[[], str], tmp_path: Path) -> None:
+    """A function a contract has must be written in the catalog, for any function."""
+    _, doc = first_contract(tmp_path)
+    target = f"{doc['domain']}.{next(iter(doc['functions']))}"
     for path in (tmp_path / "spec/catalog/functions").glob("*.json"):
-        doc = json.loads(path.read_text())
-        for f in doc:
-            f["doc"] = status.get(f["id"], f["doc"])
-        path.write_text(json.dumps(doc))
-    errors = catalog()
-    assert "cbo.get: written, but no contract has it" in errors
-    assert "cpf.isValid: in a contract, so its doc status must be written" in errors
+        funcs = json.loads(path.read_text())
+        for f in funcs:
+            if f["id"] == target:
+                f["doc"] = "uncontracted"
+        path.write_text(json.dumps(funcs))
+    assert f"{target}: in a contract, so its doc status must be written" in catalog()
 
 
 def test_a_rule_without_a_case_fails(catalog: Callable[[], str], tmp_path: Path) -> None:
+    """A rule that a case cites fails once no case cites it, for any rule."""
     assert catalog() == ""
-    path = tmp_path / "spec/domains/cpf/contract.json"
-    doc = json.loads(path.read_text())
-    doc["cases"] = [c for c in doc["cases"] if "cpf.R5" not in c["rules"]]
+    path, doc = first_contract(tmp_path)
+    doc_only = {r["id"] for r in doc["rules"] if r.get("docOnly")}
+    rule = next(r for c in doc["cases"] for r in c["rules"] if r not in doc_only)
+    doc["cases"] = [c for c in doc["cases"] if rule not in c["rules"]]
     path.write_text(json.dumps(doc))
-    assert "cpf.R5: no case cites it" in catalog()
+    assert f"{rule}: no case cites it" in catalog()
