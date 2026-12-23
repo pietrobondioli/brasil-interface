@@ -191,6 +191,7 @@ fn generate_help_says_test_data_only() -> TestResult {
     Ok(())
 }
 
+/// The stdin wording is set in cli/src/main.rs, not in the spec. This pins the CLI's own help.
 #[test]
 fn a_record_says_one_json_object_and_only_the_first_argument_reads_stdin() -> TestResult {
     let text = String::from_utf8_lossy(&run(&["pix-code", "build", "--help"])?.stdout).into_owned();

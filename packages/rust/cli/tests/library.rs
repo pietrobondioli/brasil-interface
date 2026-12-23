@@ -217,9 +217,10 @@ fn a_float_inside_the_i64_range_is_refused_as_a_request() -> TestResult {
     Ok(())
 }
 
-/// Every `generate` answers with a value, and the domain's `isValid` takes it.
+/// Every `generate` answers with a value. When the domain's `isValid` takes one argument, that
+/// value passes it. Domains whose `isValid` takes a UF (ie, rg) are not checked here.
 #[test]
-fn every_generate_answers_with_a_value_its_is_valid_takes() -> TestResult {
+fn every_generate_answers_with_a_value_its_one_argument_is_valid_accepts() -> TestResult {
     let options = Map::new();
     for command in COMMANDS
         .iter()
