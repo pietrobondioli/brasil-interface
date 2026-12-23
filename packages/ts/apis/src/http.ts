@@ -37,8 +37,19 @@ const RETRY_STATUS = [502, 503, 504];
 const MAX_WAIT = 2_147_483_647;
 /** The most body bytes a 2xx reply may have (DEC-340). */
 const MAX_BODY = 10 * 1024 * 1024;
-/** `URL` alone also takes `https:host`, `https:///host`, spaces and line breaks. The path goes at the end: no `?` or `#`. No `i` flag: it folds U+017F and U+212A into ASCII (DEC-349). */
-const WEB_ROOT = /^[hH][tT][tT][pP][sS]?:\/\/(?![/?#])[!"$->@-~]+$/u;
+/**
+ * `URL` alone also takes `https:host`, `https:///host`, spaces and line breaks. The path goes at the end: no `?`, `#` or
+ * backslash (DEC-348). The characters are written out, not as ranges, and there is no `i` flag: it folds U+017F and
+ * U+212A into ASCII (DEC-349).
+ */
+const WEB_ROOT =
+  /^[hH][tT][tT][pP][sS]?:\/\/(?![/?#])[!"$%&'()*+,\-./0-9:;<=>@A-Z\[\]^_`a-z{|}~]+$/u;
+/** A path segment that names its parent or itself, with or without percent-encoding (DEC-348). */
+const DOT_SEGMENT = /^(?:\.|%2e){1,2}$/iu;
+/** A port is 1 to 5 digits with no leading zero (DEC-350). */
+const PORT = /^[1-9][0-9]{0,4}$/u;
+/** The text after the last `:` of an authority: a port, or the end of a bracketed IPv6 host. */
+const AFTER_COLON = /:(?<port>[^:\]]*)$/u;
 /** Printable ASCII and not only spaces: a line break would start another header. */
 const USER_AGENT = /^ *[!-~][ -~]*$/u;
 const FINAL_SLASH = /\/$/u;
@@ -75,7 +86,7 @@ export function clientOf(fn: string, defaultUrl: string, options: ClientOptions 
   }
   if (
     typeof baseUrl !== "string" ||
-    !(WEB_ROOT.test(baseUrl) && URL.canParse(baseUrl)) ||
+    !(WEB_ROOT.test(baseUrl) && URL.canParse(baseUrl) && namesOneHost(baseUrl)) ||
     new URL(baseUrl).port === "0"
   ) {
     throw badArgument(fn, "baseUrl", "C-NET-2", "baseUrl must be an absolute http or https URL");
@@ -89,6 +100,23 @@ export function clientOf(fn: string, defaultUrl: string, options: ClientOptions 
     );
   }
   return { fn, baseUrl: baseUrl.replace(FINAL_SLASH, ""), timeout, userAgent };
+}
+
+/**
+ * False for user info, a `%` in the host, a port that is empty, has a leading zero or is not a number, and a dot
+ * segment in the path. Each is refused before any request, and the message never shows the user info (DEC-348, DEC-350).
+ */
+function namesOneHost(baseUrl: string): boolean {
+  const rest = baseUrl.slice(baseUrl.indexOf("//") + 2);
+  const [authority = "", ...path] = rest.split("/");
+  if (authority.includes("@") || authority.includes("%")) {
+    return false;
+  }
+  const port = AFTER_COLON.exec(authority)?.groups?.["port"];
+  if (port !== undefined && (!PORT.test(port) || Number(port) > 65_535)) {
+    return false;
+  }
+  return !path.some((segment) => DOT_SEGMENT.test(segment));
 }
 
 /** A two-digit year is in this century, or in the last one when that would be over 50 years ahead (C-NET-3). */
@@ -192,7 +220,8 @@ async function bodyOf(fn: string, response: Response): Promise<string> {
     chunks.push(part.value);
   }
   try {
-    return new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks));
+    // A byte order mark stays in the text (DEC-341), so a body that starts with one does not parse.
+    return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(Buffer.concat(chunks));
   } catch (error) {
     throw new BrasilInterfaceApiError("upstream", fn, `${fn}: the reply is not UTF-8`, {
       rule: "C-ERR-2",

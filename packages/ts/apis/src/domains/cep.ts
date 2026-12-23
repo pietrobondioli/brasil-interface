@@ -1,7 +1,7 @@
 import { badArgument, badInput } from "../errors.js";
 import { type Client, type ClientOptions, clientOf, getJson, recordOr404 } from "../http.js";
 import { Item, listOf, mismatch } from "../reply.js";
-import { textOf, trimmed, ufOf, wellFormed } from "../text.js";
+import { textOf, trimmed, ufOf, withinCap, wellFormed } from "../text.js";
 
 /** A Brazilian address by CEP (ViaCEP or BrasilAPI). Only the fields both providers give (DEC-159). */
 export interface CepAddress {
@@ -49,6 +49,9 @@ function digitsOf(fn: string, value: string): string {
 
 /** A search term once trimmed, or `invalid_input` when it is shorter than three characters (cep.R13). */
 function termOf(fn: string, field: string, value: unknown): string {
+  if (!withinCap(value)) {
+    throw badInput(fn, field, "C-NORM-8", `${field} is over 256 code points`);
+  }
   if (typeof value !== "string" || !wellFormed(value)) {
     throw badInput(fn, field, "C-NORM-1", `${field} is not valid text`);
   }

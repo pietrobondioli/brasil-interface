@@ -497,7 +497,7 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_argument"
         }
       },
       "rules": [

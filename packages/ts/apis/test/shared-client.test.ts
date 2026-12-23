@@ -2,9 +2,11 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import type { AddressInfo } from "node:net";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { retryAfterOf } from "../src/http.js";
-import { brasilApi, cep, ibge } from "../src/index.js";
+import { bcbFocus, bcbPtax, brasilApi, cep, ibge } from "../src/index.js";
 
 const MIB = 1024 * 1024;
+const PORT_AT_END = /:(\d+)$/u;
+const IPV6_BASE = /^http:\/\/\[::1\]:\d+$/u;
 
 /** The error of a call that must fail. */
 async function failure(call: Promise<unknown>): Promise<unknown> {
@@ -19,6 +21,7 @@ async function failure(call: Promise<unknown>): Promise<unknown> {
 /** A loopback server that answers every request with `reply`, and keeps the requests it got. */
 async function serve(
   reply: (request: IncomingMessage, response: ServerResponse) => void,
+  host = "127.0.0.1",
 ): Promise<{ baseUrl: string; seen: IncomingMessage[]; close: () => void }> {
   const seen: IncomingMessage[] = [];
   const server = createServer((request, response) => {
@@ -26,11 +29,11 @@ async function serve(
     reply(request, response);
   });
   await new Promise<void>((resolve) => {
-    server.listen(0, "127.0.0.1", resolve);
+    server.listen(0, host, resolve);
   });
   const { port } = server.address() as AddressInfo;
   return {
-    baseUrl: `http://127.0.0.1:${port}`,
+    baseUrl: host.includes(":") ? `http://[${host}]:${port}` : `http://${host}:${port}`,
     seen,
     close: () => {
       server.close();
@@ -172,10 +175,46 @@ describe("identifiers that are not text (C-NORM-1, C-NORM-8, DEC-342, DEC-345)",
 
   it("gives the length error first, even when the text is also not valid", async () => {
     expect(await failure(ibge.getMunicipality(`${"1".repeat(256)}\uD800`))).toMatchObject({
-      kind: "invalid_input",
+      kind: "invalid_argument",
       rule: "C-NORM-8",
       field: "code",
     });
+  });
+
+  it("gives invalid_argument for a code of 257 characters (the malformed kind of code, DEC-345)", async () => {
+    expect(await failure(ibge.getMunicipality("1".repeat(257)))).toMatchObject({
+      kind: "invalid_argument",
+      rule: "C-NORM-8",
+      field: "code",
+    });
+  });
+
+  it("gives invalid_argument for a bcbPtax currency of 257 characters (DEC-345)", async () => {
+    expect(await failure(bcbPtax.getRate("A".repeat(257), "2026-12-01"))).toMatchObject({
+      kind: "invalid_argument",
+      rule: "C-NORM-8",
+      field: "currency",
+    });
+  });
+
+  it("gives invalid_argument for a bcbFocus indicator of 257 characters (DEC-345)", async () => {
+    expect(await failure(bcbFocus.getExpectations("a".repeat(257)))).toMatchObject({
+      kind: "invalid_argument",
+      rule: "C-NORM-8",
+      field: "indicator",
+    });
+  });
+
+  it("gives invalid_input for a cep city of 257 characters (its short value is invalid_input too, DEC-345)", async () => {
+    const { baseUrl, seen, close } = await serve((_request, response) => response.end("[]"));
+    try {
+      expect(
+        await failure(cep.getInfoByAddress("SP", "a".repeat(257), "Paulista", { baseUrl })),
+      ).toMatchObject({ kind: "invalid_input", rule: "C-NORM-8", field: "city" });
+      expect(seen).toHaveLength(0);
+    } finally {
+      close();
+    }
   });
 
   it("gives invalid_input for a CEP that is not text", async () => {
@@ -190,5 +229,138 @@ describe("identifiers that are not text (C-NORM-1, C-NORM-8, DEC-342, DEC-345)",
       kind: "invalid_argument",
       rule: "C-NORM-8",
     });
+  });
+});
+
+describe("base URL that names another host or carries user info (C-NET-2, DEC-348, DEC-350)", () => {
+  // Each one is refused before any request, and the message never shows the user info.
+  it.each([
+    ["user info", (base: string) => base.replace("http://", "http://someone:secret-pass@")],
+    ["an empty user info", (base: string) => base.replace("http://", "http://@")],
+    ["a backslash", (base: string) => `${base}\\@127.0.0.2:1`],
+    ["a dot segment", (base: string) => `${base}/a/../b`],
+    ["a single dot segment", (base: string) => `${base}/./b`],
+    ["an empty port", (base: string) => `${base}:`],
+    ["a port with a leading zero", (base: string) => base.replace(PORT_AT_END, ":0$1")],
+    ["an IPv6 zone id", () => "http://[fe80::1%25eth0]:8080"],
+  ])("refuses %s as invalid_argument, with no request", async (_, make) => {
+    const { baseUrl, seen, close } = await serve((_request, response) => response.end("[]"));
+    try {
+      const error = await failure(ibge.listRegions({ baseUrl: make(baseUrl) }));
+      expect(error).toMatchObject({ kind: "invalid_argument", field: "baseUrl" });
+      expect(
+        JSON.stringify({ message: (error as Error).message, cause: String(error) }),
+      ).not.toContain("secret-pass");
+      expect(seen).toHaveLength(0);
+    } finally {
+      close();
+    }
+  });
+
+  it("takes an IPv6 literal in brackets and connects to it (DEC-350)", async () => {
+    const { baseUrl, seen, close } = await serve((_request, response) => response.end("[]"), "::1");
+    try {
+      expect(baseUrl).toMatch(IPV6_BASE);
+      expect(await ibge.listRegions({ baseUrl })).toEqual([]);
+      expect(seen).toHaveLength(1);
+    } finally {
+      close();
+    }
+  });
+});
+
+describe("a cut body is network, never a value (DEC-340)", () => {
+  it("is network when the body is shorter than Content-Length, after the GET retries", async () => {
+    const { baseUrl, seen, close } = await serve((_request, response) => {
+      response.writeHead(200, { "content-length": "100" });
+      response.write("[1,2");
+      response.socket?.destroy();
+    });
+    try {
+      expect(await failure(ibge.listRegions({ baseUrl }))).toMatchObject({ kind: "network" });
+      expect(seen).toHaveLength(3);
+    } finally {
+      close();
+    }
+  }, 15_000);
+
+  it("is network when a chunked body has no last chunk", async () => {
+    const { baseUrl, close } = await serve((_request, response) => {
+      response.writeHead(200, { "transfer-encoding": "chunked" });
+      response.write("[1,2");
+      response.socket?.destroy();
+    });
+    try {
+      expect(await failure(ibge.listRegions({ baseUrl }))).toMatchObject({ kind: "network" });
+    } finally {
+      close();
+    }
+  }, 15_000);
+});
+
+describe("an error reply's status decides once its headers are in (DEC-340)", () => {
+  it("gives rate_limited for a 429 whose body stalls, after one request", async () => {
+    const { baseUrl, seen, close } = await serve((_request, response) => {
+      response.writeHead(429, { "retry-after": "7", "content-length": "100" });
+      response.write("x");
+    });
+    try {
+      const started = Date.now();
+      expect(await failure(ibge.listRegions({ baseUrl, timeout: 3000 }))).toMatchObject({
+        kind: "rate_limited",
+        retryAfter: 7,
+      });
+      expect(Date.now() - started).toBeLessThan(1500);
+      expect(seen).toHaveLength(1);
+    } finally {
+      close();
+    }
+  });
+
+  it("gives upstream for a 500 whose body stalls, after one request", async () => {
+    const { baseUrl, seen, close } = await serve((_request, response) => {
+      response.writeHead(500, { "content-length": "100" });
+      response.write("x");
+    });
+    try {
+      const started = Date.now();
+      expect(await failure(ibge.listRegions({ baseUrl, timeout: 3000 }))).toMatchObject({
+        kind: "upstream",
+      });
+      expect(Date.now() - started).toBeLessThan(1500);
+      expect(seen).toHaveLength(1);
+    } finally {
+      close();
+    }
+  });
+});
+
+describe("Retry-After given twice (C-NET-3, DEC-343)", () => {
+  it("gives no retryAfter", async () => {
+    const { baseUrl, close } = await serve((_request, response) => {
+      response.writeHead(429, ["Retry-After", "5", "Retry-After", "9"]);
+      response.end();
+    });
+    try {
+      expect(await failure(ibge.listRegions({ baseUrl }))).toMatchObject({
+        kind: "rate_limited",
+        retryAfter: null,
+      });
+    } finally {
+      close();
+    }
+  });
+});
+
+describe("a byte order mark is kept, so the body is upstream (DEC-341)", () => {
+  it("is upstream for a 2xx body that starts with a byte order mark", async () => {
+    const { baseUrl, close } = await serve((_request, response) => {
+      response.end(Buffer.from("\uFEFF[]", "utf8"));
+    });
+    try {
+      expect(await failure(ibge.listRegions({ baseUrl }))).toMatchObject({ kind: "upstream" });
+    } finally {
+      close();
+    }
   });
 });
