@@ -29,9 +29,9 @@ test: ## Native unit tests with the race detector; fails below 100% statement co
 
 mutation: ## gremlins mutation score, run once: writes mutation.json as {killed, total}; exits 0 when mutants survive
 	mkdir -p coverage
-	go tool -modfile=../brasilinterface/gremlins.mod gremlins unleash --silent --cross-package -o coverage/gremlins.json
-	jq '{killed: (.mutants_killed + .mutants_timed_out + .mutants_run_timed_out), total: (.mutants_total - .mutants_not_viable)}' coverage/gremlins.json > mutation.json
-	@cat mutation.json
+	go tool -modfile=../brasilinterface/gremlins.mod gremlins unleash --silent --cross-package -o coverage/gremlins.json $(if $(DIFF_BASE),--diff "$(DIFF_BASE)" || [ $$? = 20 ])
+	[ -n "$(DIFF_BASE)" ] || jq '{killed: (.mutants_killed + .mutants_timed_out + .mutants_run_timed_out), total: (.mutants_total - .mutants_not_viable)}' coverage/gremlins.json > mutation.json
+	@[ -n "$(DIFF_BASE)" ] || cat mutation.json
 
 conformance: ## Shared runner (every case). The fuzz is of core: the network functions have no oracle
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)
