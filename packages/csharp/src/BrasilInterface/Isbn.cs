@@ -56,7 +56,7 @@ public static class Isbn
     /// <summary>isbn.R2 when a character is neither a digit nor a separator; isbn.R1 for the length, a null or a value over the cap.</summary>
     private static string BrokenRule(string? value) =>
         Normalise.Bounded(value)?.Replace("-", string.Empty, StringComparison.Ordinal).Replace(" ", string.Empty, StringComparison.Ordinal) is { } bare
-        && bare.AsSpan().IndexOfAnyExcept(Digits.Decimal) >= 0
+        && bare.Any(c => !char.IsAsciiDigit(c))
             ? "isbn.R2"
             : "isbn.R1";
 
