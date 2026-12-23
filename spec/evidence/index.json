@@ -332,6 +332,22 @@
    ]
   },
   {
+   "id": "conv-icms-166-2026",
+   "status": "present",
+   "fetched": "2026-12-22",
+   "parts": [
+    {
+     "url": "https://www.confaz.fazenda.gov.br/legislacao/convenios/2026/CV166_26",
+     "sha256": "d7e38c4874e5eb78e609670a36a91d7012494edcfc9764db0f8a54930ffb2141",
+     "format": "html",
+     "files": [
+      "conv-icms-166-2026.txt"
+     ],
+     "original": "conv-icms-166-2026.html"
+    }
+   ]
+  },
+  {
    "id": "correios-busca-cep",
    "status": "present",
    "fetched": "2026-12-20",

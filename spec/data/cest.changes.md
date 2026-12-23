@@ -3,23 +3,98 @@
 Fonte: `conv-icms-142-2018` (texto consolidado do CONFAZ, `spec/evidence/conv-icms-142-2018.html`).
 Situação em 22/12/2026, gerada por `spec/tools/cest_data.py`. Não editar à mão.
 
-- Itens vigentes (em `spec/data/cest.json`): 1218.
-- Linhas fora de vigor: 352.
-- Linhas revogadas: 31, das quais 3 sem CEST na fonte.
+- Linhas com item: 1601 = 1259 vigentes + 311 fora de vigor + 31 revogadas.
+- Códigos com item vigente: 1043.
 - Vigentes alterados por nota (Nova redação): 182.
 - Vigentes incluídos por nota (Acrescido): 66.
-- Retificação do Anexo XXVII (Anexo XXIX, DOU de 31.12.18): as duas linhas (itens 6 e 7) repetem o texto
-  original de 2018, substituído pelas notas do Anexo XXVII (Conv. ICMS 150/20). Ficam fora de vigor.
+- Anexo XXIX (retificação, DOU 31.12.18): cinco linhas repetem o texto de 2018 dos itens 6 e 7
+  do Anexo XXVII, substituído pelas notas de 150/20. Ficam fora de vigor pela regra R5.
+- Não modelado: exceções por estado (Convênio ICMS 107/26, cláusula terceira: operações com São Paulo,
+  itens 46.0, 46.1, 47.0, 47.1 e 51.1). A tabela não tem eixo de UF.
 
-## Ajustes de digitação na fonte
+## Com efeito futuro: Convênio ICMS 166/26
 
+Publicado no DOU de 09.12.26. A cláusula primeira troca o Anexo XIV inteiro.
+A cláusula segunda dá efeitos a partir de 01.01.2027. A tabela fica na data de leitura da fonte
+e não inclui estas linhas.
+- Saem: 33 linhas, 33 códigos (Anexo XIV em vigor hoje).
+- Entram: 18 linhas, 18 códigos (fonte `conv-icms-166-2026`).
+- Códigos que só saem: 13.001.01, 13.001.02, 13.002.01, 13.002.02, 13.003.01, 13.003.02, 13.004.01, 13.004.02, 13.005.01, 13.005.03, 13.005.05, 13.007.01, 13.008.01, 13.009.01, 13.010.01.
+- Códigos que só entram: nenhum.
+
+| Situação | Item | CEST | NCM | Descrição |
+|---|---|---|---|---|
+| sai | 1.0 | 13.001.00 | 3003 3004 | Medicamentos de referência - positiva, exceto para uso veterinário |
+| sai | 1.1 | 13.001.01 | 3003 3004 | Medicamentos de referência - negativa, exceto para uso veterinário |
+| sai | 1.2 | 13.001.02 | 3003 3004 | Medicamentos de referência - neutra, exceto para uso veterinário |
+| sai | 2.0 | 13.002.00 | 3003 3004 | Medicamentos genérico - positiva, exceto para uso veterinário |
+| sai | 2.1 | 13.002.01 | 3003 3004 | Medicamentos genérico - negativa, exceto para uso veterinário |
+| sai | 2.2 | 13.002.02 | 3003 3004 | Medicamentos genérico - neutra, exceto para uso veterinário |
+| sai | 3.0 | 13.003.00 | 3003 3004 | Medicamentos similar - positiva, exceto para uso veterinário |
+| sai | 3.1 | 13.003.01 | 3003 3004 | Medicamentos similar - negativa, exceto para uso veterinário |
+| sai | 3.2 | 13.003.02 | 3003 3004 | Medicamentos similar - neutra, exceto para uso veterinário |
+| sai | 4.0 | 13.004.00 | 3003 3004 | Outros tipos de medicamentos - positiva, exceto para uso veterinário |
+| sai | 4.1 | 13.004.01 | 3003 3004 | Outros tipos de medicamentos - negativa, exceto para uso veterinário |
+| sai | 4.2 | 13.004.02 | 3003 3004 | Outros tipos de medicamentos - neutra, exceto para uso veterinário |
+| sai | 5.0 | 13.005.00 | 3006.60.00 | Preparações químicas contraceptivas de referência, à base de hormônios, de outros produtos da posição 29.37 ou de espermicidas - positiva. |
+| sai | 5.1 | 13.005.01 | 3006.60.00 | Preparações químicas contraceptivas de referência, à base de hormônios, de outros produtos da posição 29.37 ou de espermicidas - negativa. |
+| sai | 5.2 | 13.005.02 | 3006.60.00 | Preparações químicas contraceptivas genérico, à base de hormônios, de outros produtos da posição 29.37 ou de espermicidas – positiva. |
+| sai | 5.3 | 13.005.03 | 3006.60.00 | Preparações químicas contraceptivas genérico, à base de hormônios, de outros produtos da posição 29.37 ou de espermicidas – negativa. |
+| sai | 5.4 | 13.005.04 | 3006.60.00 | Preparações químicas contraceptivas similar, à base de hormônios, de outros produtos da posição 29.37 ou de espermicidas – positiva. |
+| sai | 5.5 | 13.005.05 | 3006.60.00 | Preparações químicas contraceptivas similar, à base de hormônios, de outros produtos da posição 29.37 ou de espermicidas – negativa. |
+| sai | 6.0 | 13.006.00 | 2936 | Provitaminas e vitaminas, naturais ou reproduzidas por síntese (incluídos os concentrados naturais), bem como os seus derivados utilizados principalmente como vitaminas, misturados ou não entre si, mesmo em quaisquer soluções - neutra |
+| sai | 7.0 | 13.007.00 | 3006.30 | Preparações opacificantes (contrastantes) para exames radiográficos e reagentes de diagnóstico concebidos para serem administrados ao paciente - positiva |
+| sai | 7.1 | 13.007.01 | 3006.30 | Preparações opacificantes (contrastantes) para exames radiográficos e reagentes de diagnóstico concebidos para serem administrados ao paciente - negativa |
+| sai | 8.0 | 13.008.00 | 3002 | Antissoro, outras frações do sangue, produtos imunológicos modificados, mesmo obtidos por via biotecnológica, exceto para uso veterinário - positiva |
+| sai | 8.1 | 13.008.01 | 3002 | Antissoro, outras frações do sangue, produtos imunológicos modificados, mesmo obtidos por via biotecnológica, exceto para uso veterinário - negativa |
+| sai | 9.0 | 13.009.00 | 3002 | Vacinas e produtos semelhantes, exceto para uso veterinário - positiva; |
+| sai | 9.1 | 13.009.01 | 3002 | Vacinas e produtos semelhantes, exceto para uso veterinário - negativa; |
+| sai | 10.0 | 13.010.00 | 3005.10.10 | Curativos (pensos) adesivos e outros artigos com uma camada adesiva, impregnados ou recobertos de substâncias farmacêuticas - Lista Positiva |
+| sai | 10.1 | 13.010.01 | 3005.10.10 | Curativos (pensos) adesivos e outros artigos com uma camada adesiva, impregnados ou recobertos de substâncias farmacêuticas - Lista Negativa |
+| sai | 11.0 | 13.011.00 | 3005 | Algodão, atadura, esparadrapo, gazes, pensos, sinapismos, e outros, acondicionados para venda a retalho para usos medicinais, cirúrgicos ou dentários, não impregnados ou recobertos de substâncias farmacêuticas - Lista Neutra |
+| sai | 12.0 | 13.012.00 | 4015.12.00 4015.19.00 | Luvas cirúrgicas e luvas de procedimento - neutra |
+| sai | 13.0 | 13.013.00 | 4014.10.00 | Preservativo – neutra |
+| sai | 14.0 | 13.014.00 | 9018.31 | Seringas, mesmo com agulhas - neutra |
+| sai | 15.0 | 13.015.00 | 9018.32.1 | Agulhas para seringas - neutra |
+| sai | 16.0 | 13.016.00 | 3926.90.90 9018.90.99 | Contraceptivos (dispositivos intrauterinos - DIU) - neutra |
+| entra | 1.0 | 13.001.00 | 3003 3004 | Medicamentos de referência, exceto para uso veterinário |
+| entra | 2.0 | 13.002.00 | 3003 3004 | Medicamentos genérico, exceto para uso veterinário |
+| entra | 3.0 | 13.003.00 | 3003 3004 | Medicamentos similar, exceto para uso veterinário |
+| entra | 4.0 | 13.004.00 | 3003 3004 | Outros tipos de medicamentos, exceto para uso veterinário |
+| entra | 5.0 | 13.005.00 | 3006.60.00 | Preparações químicas contraceptivas de referência, à base de hormônios, de outros produtos da posição 29.37 ou de espermicidas |
+| entra | 5.2 | 13.005.02 | 3006.60.00 | Preparações químicas contraceptivas genérico, à base de hormônios, de outros produtos da posição 29.37 ou de espermicidas |
+| entra | 5.4 | 13.005.04 | 3006.60.00 | Preparações químicas contraceptivas similar, à base de hormônios, de outros produtos da posição 29.37 ou de espermicidas |
+| entra | 6.0 | 13.006.00 | 2936 | Provitaminas e vitaminas, naturais ou reproduzidas por síntese (incluídos os concentrados naturais), bem como os seus derivados utilizados principalmente como vitaminas, misturados ou não entre si, mesmo em quaisquer soluções |
+| entra | 7.0 | 13.007.00 | 3006.30 | Preparações opacificantes (contrastantes) para exames radiográficos e reagentes de diagnóstico concebidos para serem administrados ao paciente |
+| entra | 8.0 | 13.008.00 | 3002 | Antissoro, outras frações do sangue, produtos imunológicos modificados, mesmo obtidos por via biotecnológica, exceto para uso veterinário |
+| entra | 9.0 | 13.009.00 | 3002 | Vacinas e produtos semelhantes, exceto para uso veterinário |
+| entra | 10.0 | 13.010.00 | 3005.10.10 | Curativos (pensos) adesivos e outros artigos com uma camada adesiva, impregnados ou recobertos de substâncias farmacêuticas |
+| entra | 11.0 | 13.011.00 | 3005 | Algodão, atadura, esparadrapo, gazes, pensos, sinapismos, e outros, acondicionados para venda a retalho para usos medicinais, cirúrgicos ou dentários, não impregnados ou recobertos de substâncias farmacêuticas |
+| entra | 12.0 | 13.012.00 | 4015.12.00 4015.19.00 | Luvas cirúrgicas e luvas de procedimento |
+| entra | 13.0 | 13.013.00 | 4014.10.00 | Preservativo |
+| entra | 14.0 | 13.014.00 | 9018.31 | Seringas, mesmo com agulhas |
+| entra | 15.0 | 13.015.00 | 9018.32.1 | Agulhas para seringas |
+| entra | 16.0 | 13.016.00 | 3926.90.90 9018.90.99 | Contraceptivos (dispositivos intrauterinos - DIU) |
+
+## Ajustes de leitura e digitação na fonte (todos os encontrados pelos padrões de `cest_source.TYPO_RE`)
+
+- Anexo IV: "xRedação" em "xRedação original, efeitos até 31.05.21"
 - Anexo XI: item 24.0. printed with a trailing dot; read as 24.0
 - Anexo XI: item 30.1. printed with a trailing dot; read as 30.1
+- Anexo XVII: "49.7do" em "Nova redação dada aos itens 49.2 ao 49.7do Anexo XVII pelo Conv. ICMS 72/20, efeitos a par"
+- Anexo XXIII: "2.0do" em "Redação anterior dada ao item 2.0do Anexo XXIII pelo Conv. ICMS 240/19, efeitos de 01.03.2"
+- Anexo XXV: "1.0do" em "Nova redação dada ao item 1.0do Anexo XXV pelo Conv. ICMS 004/22, efeitos a partir de 01.0"
+- Anexo XXVII: "sem feitos" em "Redação anterior acrescida do item 1.1 em “CHOCOLATES CONSTANTES DO ANEXO XVII" pelo Conv."
+- Anexo XXVII: "sem feitos" em "Redação anterior do item 2 em “CHOCOLATES CONSTANTES DO ANEXO XVII " pelo Conv. ICMS 108/2"
+- Anexo XXVII: "sem feitos" em "Redação anterior acrescida do item 2.1 em “CHOCOLATES CONSTANTES DO ANEXO XVII" pelo Conv."
+- Anexo XXVII: "sem feitos" em "Redação anterior do item 3 em “CHOCOLATES CONSTANTES DO ANEXO XVII" pelo Conv. ICMS 108/22"
 - Anexo XXVII: nota cita o item 2.3, mas fica entre duas linhas do item 3.1; aplicada a esta linha
+- Anexo XXVII: ", ," em "Detergente líquido para lavar roupa, , inclusive adicionados de propriedades desinfetantes"
 
-## NCM fora do formato de código, na fonte (texto como está, vigentes)
+## NCM que não são código, na fonte (texto como está, vigentes)
 
-A fonte tem NCM truncados (por exemplo `4010.3`), capítulos (`Capítulo 33`) e vazios.
+A fonte tem NCM truncados (por exemplo `4010.3`), capítulos (`Capítulo 33`), vazios e vírgula final impressa
+(`8704.31.30,`).
 A tabela guarda o texto como está, sem corrigir.
 
 | Anexo | Item | CEST | NCM |
@@ -106,12 +181,15 @@ A tabela guarda o texto como está, sem corrigir.
 | XX | 53.0 | 21.053.00 | 8517.13.00 8517.14.3 |
 | XX | 58.0 | 21.058.00 | 8519 8522 8527.1 |
 | XX | 65.0 | 21.065.00 | 8525.89.2 |
+| XX | 66.0 | 21.066.00 | 8527.9 |
+| XX | 69.0 | 21.069.00 | 8528.7 |
 | XX | 70.0 | 21.070.00 | 8528.7 |
 | XX | 71.0 | 21.071.00 | 8528.7 |
 | XX | 72.0 | 21.072.00 | 8528.7 |
 | XX | 73.0 | 21.073.00 | 8528.7 |
 | XX | 80.0 | 21.080.00 | 8517.62.1 |
 | XX | 83.0 | 21.083.00 | 8517.62.4 |
+| XX | 85.0 | 21.085.00 | 8517.62.9 |
 | XX | 88.0 | 21.088.00 | 8414.5 |
 | XX | 92.0 | 21.092.00 | 8415.10 8415.8 |
 | XX | 101.0 | 21.101.00 | 8516.2 |
@@ -120,6 +198,8 @@ A tabela guarda o texto como está, sem corrigir.
 | XX | 123.0 | 21.123.00 | 9405.1 9405.9 |
 | XX | 124.0 | 21.124.00 | 9405.2 9405.9 |
 | XX | 125.0 | 21.125.00 | 9405.4 9405.9 |
+| XXIV | 20.0 | 25.020.00 | 8704.31.30, |
+| XXIV | 21.0 | 25.021.00 | 8704.31.90, |
 | XXVI | 31.0 | 28.031.00 | 4202.1 |
 | XXVI | 55.0 | 28.055.00 | Capítulo 33 |
 | XXVI | 56.0 | 28.056.00 | Capítulos 33 e 34 |
@@ -153,26 +233,19 @@ A tabela guarda o texto como está, sem corrigir.
 |---|---|---|---|---|---|---|
 | II | 42.0 | 01.042.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 42.0 do Anexo II pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22. |
 | II | 42.0 | 01.042.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22. |
-| II | 43.0 | 01.043.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22. |
 | II | 56.0 | 01.056.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 56.0 do Anexo II pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22. |
 | II | 56.0 | 01.056.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22. |
-| II | 57.0 | 01.057.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22. |
 | II | 63.0 | 01.063.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 63.0 do Anexo II pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22. |
 | II | 63.0 | 01.063.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22. |
-| II | 64.0 | 01.064.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22. |
 | II | 85.0 | 01.085.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22. |
-| II | 86.0 | 01.086.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22. |
 | II | 90.0 | 01.090.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 90.0 do Anexo II pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22. |
 | II | 90.0 | 01.090.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22. |
-| II | 91.0 | 01.091.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22. |
 | II | 105.0 | 01.105.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 105.0 do Anexo II pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22. |
 | II | 105.0 | 01.105.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22. |
 | II | 106.0 | 01.106.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 106.0 do Anexo II pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22. |
 | II | 106.0 | 01.106.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22. |
-| II | 107.0 | 01.107.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22. |
 | II | 110.0 | 01.110.00 | revogado | 165/19 | 01.01.2020 | Revogado o item 110.0 do Anexo II pelo Conv. ICMS 165/19, efeitos a partir de 01.01.20. |
 | II | 110.0 | 01.110.00 | fora de vigor |  | 31.12.2019 | Redação original, efeitos até 31.12.19. |
-| II | 111.0 | 01.111.00 | fora de vigor |  | 31.12.2019 | Redação original, efeitos até 31.12.19. |
 | IV | 1.0 | 03.001.00 | revogado | 150/20 | 01.06.2021 | Revogados os itens 1.0 e 2.0 do Anexo IV pelo Conv. ICMS 150/20, efeitos a partir de 01.06.21. |
 | IV | 2.0 | 03.002.00 | revogado | 150/20 | 01.06.2021 | Revogados os itens 1.0 e 2.0 do Anexo IV pelo Conv. ICMS 150/20, efeitos a partir de 01.06.21. |
 | IV | 1.0 | 03.001.00 | fora de vigor |  | 31.05.2021 | Redação original, efeitos até 31.05.21 |
@@ -212,7 +285,6 @@ A tabela guarda o texto como está, sem corrigir.
 | IV | 11.0 | 03.011.00 | alterado | 74/21 | 01.06.2021 | Nova redação dada ao item 11 do Anexo IV pelo Conv. ICMS 74/21, efeitos a partir de 01.06.21 |
 | IV | 11.0 | 03.011.00 | fora de vigor | 150/20 |  | Redação anterior dada ao item 11 do Anexo IV pelo Conv. ICMS 150/20, sem efeitos. |
 | IV | 11.0 | 03.011.00 | fora de vigor |  | 31.05.2021 | Redação original, efeitos até 31.05.21 |
-| IV | 11.1 | 03.011.01 | fora de vigor |  | 31.05.2021 | Redação original, efeitos até 31.05.21 |
 | IV | 12.0 | 03.012.00 | alterado | 74/21 | 01.06.2021 | Nova redação dada ao item 12 do Anexo IV pelo Conv. ICMS 74/21, efeitos a partir de 01.06.21. |
 | IV | 12.0 | 03.012.00 | fora de vigor |  | 31.05.2021 | Redação original, efeitos até 31.05.21. |
 | IV | 12.1 | 03.012.01 | incluído | 74/21 | 01.06.2021 | Acrescido o item12.1 ao Anexo IV pelo Conv. ICMS 74/21, efeitos a partir de 01.06.21. |
@@ -251,14 +323,11 @@ A tabela guarda o texto como está, sem corrigir.
 | XI | 23.0 | 10.023.00 | fora de vigor |  | 31.07.2020 | Redação original, efeitos até 31.07.2020. |
 | XI | 24.0 | 10.024.00 | alterado | 165/19 | 01.08.2020 | Nova redação dada ao item 24.0 do Anexo XI pelo Conv. ICMS 165/19, efeitos a partir de 01.08.2020. |
 | XI | 24.0 | 10.024.00 | fora de vigor |  | 31.07.2020 | Redação original, efeitos até 31.07.2020. |
-| XI | 25.0 | 10.025.00 | fora de vigor |  | 31.07.2020 | Redação original, efeitos até 31.07.2020. |
 | XI | 41.1 | 10.041.01 | incluído | 240/19 | 01.03.2020 | Acrescido o item 41.1ao Anexo XI pelo Conv. ICMS 240/19, efeitos a partir de 01.03.2020. |
 | XI | 43.0 | 10.043.00 | alterado | 240/19 | 01.03.2020 | Nova redação dada ao item 43.0 do Anexo XI pelo Conv. ICMS 240/19, efeitos a partir de 01.03.2020. |
 | XI | 43.0 | 10.043.00 | fora de vigor |  | 29.02.2020 | Redação original, efeitos até 29.02.2020, |
-| XI | 44.0 | 10.044.00 | fora de vigor |  | 29.02.2020 | Redação original, efeitos até 29.02.2020, |
 | XI | 58.0 | 10.058.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 58.0 do Anexo XI pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22. |
 | XI | 58.0 | 10.058.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
-| XI | 59.0 | 10.059.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
 | XII | 1.0 | 11.001.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 1.0 do Anexo XII pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22. |
 | XII | 1.0 | 11.001.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
 | XII | 2.0 | 11.002.00 | alterado | 74/21 | 01.08.2021 | Nova redação dada ao item 2 do Anexo XII pelo Conv. ICMS 74/21, efeitos a partir de 01.08.21. |
@@ -277,7 +346,6 @@ A tabela guarda o texto como está, sem corrigir.
 | XII | 6.0 | 11.006.00 | fora de vigor | 74/21 | 01.08.2021 | Redação anterior dada ao item 6 do Anexo XII pelo Conv. ICMS 74/21, efeitos de 01.08.21. a 01.05.22 |
 | XII | 6.0 | 11.006.00 | fora de vigor | 150/20 | 01.02.2021 | Redação anterior dada ao item 6 do Anexo XII pelo Conv. ICMS 150/20, efeitos de 01.02.21. a 31.07.21 |
 | XII | 6.0 | 11.006.00 | fora de vigor |  | 31.01.2021 | Redação original, efeitos até 31.01.21. |
-| XII | 7.0 | 11.007.00 | fora de vigor |  | 31.01.2021 | Redação original, efeitos até 31.01.21. |
 | XIV | 5.0 | 13.005.00 | alterado | 38/19 | 01.07.2019 | Nova redação dada ao item 5.0 do Anexo XIV pelo Conv. ICMS 38/19, efeitos a partir de 01.07.19. |
 | XIV | 5.0 | 13.005.00 | fora de vigor |  | 30.06.2019 | Redação original, efeitos até 30.06.19. |
 | XIV | 5.1 | 13.005.01 | alterado | 38/19 | 01.07.2019 | Nova redação dada ao item 5.1 do Anexo XIV pelo Conv. ICMS 38/19, efeitos a partir de 01.07.19. |
@@ -285,7 +353,6 @@ A tabela guarda o texto como está, sem corrigir.
 | XIV | 5.2 | 13.005.02 | incluído | 38/19 | 01.07.2019 | Acrescidos os itens 5.2 a 5.5 ao Anexo XIV pelo Conv. ICMS 38/19, efeitos a partir de 01.07.19. |
 | XIV | 12.0 | 13.012.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 12.0 do Anexo XIV pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22 |
 | XIV | 12.0 | 13.012.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22. |
-| XIV | 13.0 | 13.013.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22. |
 | XVII | 1.0 | 17.001.00 | alterado | 53/23 | 01.05.2023 | Nova redação do item 1.0 ao Anexo XVII pelo Conv. ICMS 53/23, efeitos a partir de 01.05.23. |
 | XVII | 1.0 | 17.001.00 | fora de vigor | 202/22 |  | Redação anterior do item 1.0 ao Anexo XVII pelo Conv. ICMS 202/22, sem efeitos. |
 | XVII | 1.0 | 17.001.00 | fora de vigor | 201/22 |  | Redação anterior do item 1.0 ao Anexo XVII pelo Conv. ICMS 201/22, sem efeitos. |
@@ -337,7 +404,6 @@ A tabela guarda o texto como está, sem corrigir.
 | XVII | 21.0 | 17.021.00 | fora de vigor |  | 30.06.2019 | Redação original, efeitos até 30.06.19. |
 | XVII | 21.1 | 17.021.01 | alterado | 38/19 | 01.07.2019 | Nova redação dada ao item 21.1 do Anexo XVII pelo Conv. ICMS 38/19, efeitos a partir de 01.07.19. |
 | XVII | 21.1 | 17.021.01 | fora de vigor |  | 30.06.2019 | Redação original, efeitos até 30.06.19. |
-| XVII | 22.0 | 17.022.00 | fora de vigor |  | 30.06.2019 | Redação original, efeitos até 30.06.19. |
 | XVII | 24.0 | 17.024.00 | alterado | 108/22 | 01.09.2022 | Nova redação dada ao item 24.0 do Anexo XVII pelo Conv. ICMS 108/22, efeitos a partir de 01.09.22. |
 | XVII | 24.0 | 17.024.00 | fora de vigor |  | 31.08.2022 | Redação original, efeitos até 31.08.22. |
 | XVII | 24.5 | 17.024.05 | alterado | 195/22 | 01.01.2023 | Nova redação dada ao item 24.5 ao Anexo XVII pelo Conv. ICMS 195/22, efeitos a partir de 01.01.23 |
@@ -406,7 +472,6 @@ A tabela guarda o texto como está, sem corrigir.
 | XVII | 49.9 | 17.049.09 | fora de vigor | 240/19 |  | Redação anterior acrescida os itens 49.8 a 49.9 ao Anexo XVII pelo Conv. ICMS 240/19, efeitos de 01.03.20 A 30.09.20. |
 | XVII | 68.0 | 17.068.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 68.0 do Anexo XVII pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22 |
 | XVII | 68.0 | 17.068.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
-| XVII | 69.0 | 17.069.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
 | XVII | 79.0 | 17.079.00 | alterado | 206/23 | 01.02.2024 | Nova redação dada ao item 79.0 do Anexo XVII pelo Conv. ICMS 206/23, efeitos a partir de 01.02.24 |
 | XVII | 79.0 | 17.079.00 | fora de vigor |  | 31.01.2024 | Redação original, efeitos até 31.01.24. |
 | XVII | 79.1 | 17.079.01 | alterado | 206/23 | 01.02.2024 | Nova redação dada ao item 79.1 do Anexo XVII pelo Conv. ICMS 206/23, efeitos a partir de 01.02.24 |
@@ -415,38 +480,30 @@ A tabela guarda o texto como está, sem corrigir.
 | XVII | 79.2 | 17.079.02 | fora de vigor |  | 31.01.2024 | Redação original, efeitos até 31.01.24. |
 | XVII | 79.3 | 17.079.03 | alterado | 206/23 | 01.02.2024 | Nova redação dada ao item 79.3 do Anexo XVII pelo Conv. ICMS 206/23, efeitos a partir de 01.02.24 |
 | XVII | 79.3 | 17.079.03 | fora de vigor |  | 31.01.2024 | Redação original, efeitos até 31.01.24. |
-| XVII | 79.4 | 17.079.04 | fora de vigor |  | 31.01.2024 | Redação original, efeitos até 31.01.24. |
 | XVII | 79.8 | 17.079.08 | incluído | 206/23 | 01.02.2024 | Acrescido o item 79.8 ao Anexo XVII pelo Conv.ICMS 206/23, efeitos a partir de 01.02.24. |
 | XVII | 83.0 | 17.083.00 | alterado | 38/19 | 01.07.2019 | Nova redação dada ao item 83.0 do Anexo XVII pelo Conv. ICMS 38/19, efeitos a partir de 01.07.19. |
 | XVII | 83.0 | 17.083.00 | fora de vigor |  | 30.06.2019 | Redação original, efeitos até 30.06.19. |
 | XVII | 83.1 | 17.083.01 | incluído | 38/19 | 01.07.2019 | Acrescido o item 83.1 ao Anexo XVII pelo Conv.ICMS 38/19, efeitos a partir de 01.07.19. |
 | XVII | 87.2 | 17.087.02 | alterado | 206/23 | 01.02.2024 | Nova redação dada ao item 87.2 do Anexo XVII pelo Conv. ICMS 206/23, efeitos a partir de 01.02.24 |
 | XVII | 87.2 | 17.087.02 | fora de vigor |  | 31.01.2024 | Redação original, efeitos até 31.01.24. |
-| XVII | 88.0 | 17.088.00 | fora de vigor |  | 31.01.2024 | Redação original, efeitos até 31.01.24. |
 | XVII | 109.0 | 17.109.00 | alterado | 95/24 | 01.09.2024 | Nova redação dada ao item 109.0 do ANEXO XVII pelo Conv. ICMS 95/24, efeitos a partir de 01.09.24. |
 | XVII | 109.0 | 17.109.00 | fora de vigor |  | 31.08.2024 | Redação original, efeitos até 31.08.24 |
-| XVII | 110.0 | 17.110.00 | fora de vigor |  | 31.08.2024 | Redação original, efeitos até 31.08.24 |
 | XVII | 112.0 | 17.112.00 | alterado | 120/20 | 01.12.2020 | Nova redação dada ao item 112.0 do Anexo XVII pelo Conv. ICMS 120/20, efeitos a partir de 01.12.20. |
 | XVII | 112.0 | 17.112.00 | fora de vigor |  | 30.11.2020 | Redação original, efeitos até 30.11.20 |
-| XVII | 113.0 | 17.113.00 | fora de vigor |  | 30.11.2020 | Redação original, efeitos até 30.11.20 |
 | XVII | 116.0 | 17.116.00 | incluído | 240/19 | 01.03.2020 | Acrescido o item 116.0 ao Anexo XVII pelo Conv. ICMS 240/19, efeitos a partir de 01.03.20. |
 | XVII | 117.0 | 17.117.00 | incluído | 201/22 | 01.05.2023 | Redação acrescida do item 117.0 do XVII pelo Conv. ICMS 201/22, efeitos a partir de 01.05.23.. |
 | XVII | 117.0 | 17.117.00 | fora de vigor | 108/22 |  | Redação anterior acrescida do item 117.0 ao Anexo XVII pelo Conv. ICMS 108/22, sem efeitos. |
 | XVIII | 10.0 | 19.010.00 | alterado | 38/19 | 01.07.2019 | Nova redação dada ao item 10.0 do Anexo XVIII pelo Conv. ICMS 38/19, efeitos a partir de 01.07.19. |
 | XVIII | 10.0 | 19.010.00 | fora de vigor |  | 30.06.2019 | Redação original, efeitos até 30.06.19. |
-| XVIII | 11.0 | 19.011.00 | fora de vigor |  | 30.06.2019 | Redação original, efeitos até 30.06.19. |
 | XIX | 34.0 | 20.034.00 | alterado | 38/19 | 01.07.2019 | Nova redação dada ao item 34.0 do Anexo XIX pelo Conv. ICMS 38/19, efeitos a partir de 01.07.19. |
 | XIX | 34.0 | 20.034.00 | fora de vigor |  | 30.06.2019 | Redação original, efeitos até 30.06.19. |
 | XIX | 34.1 | 20.034.01 | incluído | 38/19 | 01.07.2019 | Acrescido o item 34.1 ao Anexo XIX pelo Conv. ICMS 38/19, efeitos a partir de 01.07.19. |
 | XIX | 35.1 | (sem CEST) | revogado | 38/19 | 01.07.2019 | Revogado o item 35.1 do Anexo XIX pelo Conv. ICMS 38/19, efeitos a partir de 01.07.19. |
 | XIX | 35.1 | 20.035.01 | fora de vigor |  | 30.06.2019 | Redação original, efeitos até 30.06.19. |
-| XIX | 36.0 | 20.036.00 | fora de vigor |  | 30.06.2019 | Redação original, efeitos até 30.06.19. |
 | XIX | 43.0 | 20.043.00 | alterado | 178/24 | 01.02.2025 | Nova redação dada ao item 43.0 do Anexo XIX pelo Conv. ICMS 178/24, efeitos a partir de 01.02.25. |
 | XIX | 43.0 | 20.043.00 | fora de vigor |  | 31.01.2025 | Redação original, efeitos até 31.01.25 |
-| XIX | 44.0 | 20.044.00 | fora de vigor |  | 31.01.2025 | Redação original, efeitos até 31.01.25 |
 | XIX | 63.0 | 20.063.00 | alterado | 154/22 | 01.11.2022 | Nova redação dada ao item 63.0 do Anexo XIX pelo Conv. ICMS 154/22, efeitos a partir de 01.11.22. |
 | XIX | 63.0 | 20.063.00 | fora de vigor |  | 31.10.2022 | Redação original, efeitos até 31.10.22 |
-| XIX | 64.0 | 20.064.00 | fora de vigor |  | 31.10.2022 | Redação original, efeitos até 31.10.22 |
 | XIX | 65.0 | 20.065.00 | incluído | 108/22 | 01.09.2022 | Acrescido o item 65.0 ao Anexo XIX pelo Conv. ICMS 108/22, efeitos a partir de 01.09.22. |
 | XX | 46.0 | 21.046.00 | alterado | 107/26 | 01.11.2026 | Nova redação dada ao item 46.0 do Anexo XX pelo Convênio ICMS 107/26, efeitos a partir de 01.11.26. |
 | XX | 46.0 | 21.046.00 | fora de vigor |  | 31.10.2026 | Redação original, efeitos até 31.10.26. |
@@ -475,41 +532,31 @@ A tabela guarda o texto como está, sem corrigir.
 | XX | 64.0 | 21.064.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
 | XX | 65.0 | 21.065.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 65.0 do Anexo XX pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22 |
 | XX | 65.0 | 21.065.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
-| XX | 66.0 | 21.066.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
 | XX | 67.0 | 21.067.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 67.0 do Anexo XX pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22 |
 | XX | 67.0 | 21.067.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
-| XX | 67.1 | 21.067.01 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
 | XX | 68.0 | 21.068.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 68.0 do Anexo XX pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22 |
 | XX | 68.0 | 21.068.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
-| XX | 69.0 | 21.069.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
 | XX | 81.0 | 21.081.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 81.0 do Anexo XX pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22 |
 | XX | 81.0 | 21.081.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
-| XX | 82.0 | 21.082.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
 | XX | 84.0 | 21.084.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 84.0 do Anexo XX pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22 |
 | XX | 84.0 | 21.084.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
-| XX | 85.0 | 21.085.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
 | XX | 86.0 | 21.086.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 86.0 do Anexo XX pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22 |
 | XX | 86.0 | 21.086.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
-| XX | 87.0 | 21.087.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
 | XX | 88.0 | 21.088.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 88.0 do Anexo XX pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22 |
 | XX | 88.0 | 21.088.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
 | XX | 88.1 | 21.088.01 | incluído | 66/22 | 01.08.2022 | Acrescido o item 88.1 do Anexo XX pelo Conv. ICMS 66/22, efeitos a partir de 01.08.22 |
 | XX | 107.0 | 21.107.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 107.0 do Anexo XX pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22 |
 | XX | 107.0 | 21.107.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
-| XX | 108.0 | 21.108.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
 | XX | 110.0 | 21.110.00 | alterado | 206/23 | 01.02.2024 | Nova redação dada ao item 110.0 do Anexo XX pelo Conv. ICMS 206/23, efeitos a partir de 01.02.24 |
 | XX | 110.0 | 21.110.00 | fora de vigor |  | 31.01.2024 | Redação original, efeitos até 31.01.24 |
-| XX | 111.0 | 21.111.00 | fora de vigor |  | 31.01.2024 | Redação original, efeitos até 31.01.24 |
 | XX | 117.0 | 21.117.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 117.0 do Anexo XX pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22 |
 | XX | 117.0 | 21.117.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
-| XX | 118.0 | 21.118.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
 | XX | 123.0 | 21.123.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 123.0 do Anexo XX pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22 |
 | XX | 123 | 21.123.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
 | XX | 124.0 | 21.124.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 124.0 do Anexo XX pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22 |
 | XX | 124 | 21.124.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
 | XX | 125.0 | 21.125.00 | alterado | 66/22 | 02.05.2022 | Nova redação dada ao item 125.0 do Anexo XX pelo Conv. ICMS 66/22, efeitos a partir de 02.05.22 |
 | XX | 125 | 21.125.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
-| XX | 126 | 21.126.00 | fora de vigor |  | 01.05.2022 | Redação original, efeitos até 01.05.22 |
 | XX | 127.0 | 21.127.00 | incluído | 206/23 | 01.02.2024 | Acrescido o item 127.0 do Anexo XX pelo Conv. ICMS 206/23, efeitos a partir de 01.02.24 |
 | XXII | 2.0 | 23.002.00 | alterado | 53/23 | 01.06.2023 | Nova redação dada ao item 2.0 do Anexo XXII pelo Conv. ICMS 53/23, efeitos a partir de 01.06.23. |
 | XXII | 2.0 | 23.002.00 | fora de vigor |  | 31.05.2023 | Redação original, efeitos até 31.05.23. |
@@ -537,7 +584,6 @@ A tabela guarda o texto como está, sem corrigir.
 | XXVI | 20.1 | 28.020.01 | incluído | 38/19 | 01.07.2019 | Acrescido o item 20.1 ao Anexo XXVI pelo Conv. ICMS 38/19, efeitos a partir de 01.07.19. |
 | XXVI | 33.0 | 28.033.00 | alterado | 154/22 | 01.11.2022 | Nova redação dada ao item 33.0 do Anexo XXVI pelo Conv. ICMS 154/22, efeitos a partir de 01.11.22. |
 | XXVI | 33.0 | 28.033.00 | fora de vigor |  | 31.10.2022 | Redação original, efeitos até 31.10.22 |
-| XXVI | 34.0 | 28.034.00 | fora de vigor |  | 31.10.2022 | Redação original, efeitos até 31.10.22 |
 | XXVII | 1.0 | 03.001.00 | revogado | 150/20 | 01.06.2021 | Revogados os itens 1.0 e 2.0 do Anexo XXVII pelo Conv. ICMS 150/20, efeitos a partir de 01.06.21. |
 | XXVII | 2.0 | 03.002.00 | revogado | 150/20 | 01.06.2021 | Revogados os itens 1.0 e 2.0 do Anexo XXVII pelo Conv. ICMS 150/20, efeitos a partir de 01.06.21. |
 | XXVII | 1.0 | 03.001.00 | fora de vigor |  | 31.05.2021 | Redação original, efeitos até 31.05.21. |
@@ -556,7 +602,6 @@ A tabela guarda o texto como está, sem corrigir.
 | XXVII | 7.0 | 03.007.00 | fora de vigor |  | 31.05.2021 | Redação original, efeitos até 31.05.21. |
 | XXVII | 8.0 | 03.008.00 | alterado | 150/20 | 01.06.2021 | Nova redação do item 8.0 do Anexo XXVII pelo Conv. ICMS 150/20, efeitos a partir de 01.06.21. |
 | XXVII | 8.0 | 03.008.00 | fora de vigor |  | 31.05.2021 | Redação original, efeitos até 31.05.21. |
-| XXVII | 9.0 | 03.010.00 | fora de vigor |  | 31.05.2021 | Redação original, efeitos até 31.05.21. |
 | XXVII | 10.0 | 03.010.00 | alterado | 150/20 | 01.06.2021 | Nova redação do item 10 do Anexo XXVII pelo Conv. ICMS 150/20, efeitos a partir de 01.06.21. |
 | XXVII | 10.0 | 03.011.00 | fora de vigor |  | 31.05.2021 | Redação original, efeitos até 31.05.21. |
 | XXVII | 11.0 | 03.011.00 | alterado | 74/21 | 01.06.2021 | Nova redação do item 11 do Anexo XXVII pelo Conv. ICMS 74/21, efeitos a partir de 01.06.21. |
@@ -574,10 +619,8 @@ A tabela guarda o texto como está, sem corrigir.
 | XXVII | 17 | 03.016.00 | fora de vigor |  | 30.11.2020 | Redação original, efeitos até 30.11.20 |
 | XXVII | 18 | 03.022.00 | alterado | 150/20 | 01.06.2021 | Nova redação do item 18.0 do Anexo XXVII pelo Conv. ICMS 150/20, efeitos a partir de 01.06.21. |
 | XXVII | 18 | 03.022.00 | fora de vigor |  | 31.05.2021 | Redação original, efeitos até 31.05.21 |
-| XXVII | 19 | 17.110.00 | fora de vigor |  | 31.05.2021 | Redação original, efeitos até 31.05.21 |
 | XXVII | 21.0 | 17.112.00 | alterado | 120/20 | 01.12.2020 | Nova redação do item 21.0 do Anexo XXVII pelo Conv. ICMS 120/20, efeitos a partir de 01.12.20 |
 | XXVII | 21 | 17.112.00 | fora de vigor |  | 30.11.2020 | Redação original, efeitos até 30.11.20 |
-| XXVII | 22 | 17.113.00 | fora de vigor |  | 30.11.2020 | Redação original, efeitos até 30.11.20 |
 | XXVII | 28 | 03.003.01 | alterado | 95/24 | 01.09.2024 | Nova redação do item 28 do Anexo XXVII pelo Conv. ICMS 95/24, efeitos a partir de 01.09.24. |
 | XXVII | 28 | 03.003.01 | fora de vigor | 150/20 | 01.06.2021 | Redação anterior acrescida do item 28 ao Anexo XXVII pelo Conv. ICMS 150/20, efeitos de 01.06.21. a 31.08.24 |
 | XXVII | 29 | 03.005.01 | alterado | 95/24 | 01.09.2024 | Nova redação do item 29 do Anexo XXVII pelo Conv. ICMS 95/24, efeitos a partir de 01.09.24. |
@@ -594,7 +637,6 @@ A tabela guarda o texto como está, sem corrigir.
 | XXVII | 35 | 03.010.02 | incluído | 150/20 | 01.06.2021 | Acrescidos os itens 34, 35, 36, 37, 38, 39, 40, 41 e 42 ao Anexo XXVII pelo Conv. ICMS 150/20, efeitos a partir de 01.06.21. |
 | XXVII | 36 | 03.010.03 | revogado | 74/21 | 01.06.2021 | Revogado o item 36 do Anexo XXVII pelo Conv. ICMS 74/21, efeitos a partir de 01.06.21. |
 | XXVII | 36 | 03.010.03 | fora de vigor |  | 31.05.2021 | Redação original, efeitos até 31.05.21 |
-| XXVII | 37 | 03.013.01 | fora de vigor |  | 31.05.2021 | Redação original, efeitos até 31.05.21 |
 | XXVII | 43 | 03.022.05 | incluído | 74/21 | 01.06.2021 | Acrescidos os itens 43 e 44 ao Anexo XVII pelo Conv. ICMS 74/21, efeitos a partir de 01.06.21. |
 | XXVII | 44 | 03.022.06 | incluído | 74/21 | 01.06.2021 | Acrescidos os itens 43 e 44 ao Anexo XVII pelo Conv. ICMS 74/21, efeitos a partir de 01.06.21. |
 | XXVII | 1 | 17.047.00 | fora de vigor | 240/19 | 01.03.2020 | Nova redação do item 1 do Anexo XVII pelo Conv. ICMS 240/19, efeitos de 01.03.2020 a 30.09.2020 |
@@ -629,10 +671,8 @@ A tabela guarda o texto como está, sem corrigir.
 | XXVII | 14 | 17.021.00 | fora de vigor |  | 30.06.2019 | Redação original, efeitos até 30.06.19. |
 | XXVII | 15 | 17.021.01 | alterado | 38/19 | 01.07.2019 | Nova redação do item 15 em “PRODUTOS LÁCTEOS CONSTANTES DO ANEXO XVII” do Anexo XXVII pelo Conv. ICMS 38/19, efeitos a partir de 01.07.19. |
 | XXVII | 15 | 17.021.01 | fora de vigor |  | 30.06.2019 | Redação original, efeitos até 30.06.19. |
-| XXVII | 16 | 17.022.00 | fora de vigor |  | 30.06.2019 | Redação original, efeitos até 30.06.19. |
 | XXVII | 19 | 17.024.00 | alterado | 108/22 | 01.09.2022 | Nova redação do item 19 em “PRODUTOS LÁCTEOS CONSTANTES DO ANEXO XVII” do Anexo XXVII pelo Conv. ICMS 108/22, efeitos a partir de 01.09.22. |
 | XXVII | 19 | 17.024.00 | fora de vigor |  | 31.08.2022 | Redação original, efeitos até 31.08.22 |
-| XXVII | 20 | 17.024.01 | fora de vigor |  | 31.08.2022 | Redação original, efeitos até 31.08.22 |
 | XXVII | 23.1 | 17.024.05 | alterado | 195/22 | 01.01.2023 | Nova redação do item 23.1 em “PRODUTOS LÁCTEOS CONSTANTES DO ANEXO XVII” do Anexo XXVII pelo Conv. ICMS 195/22, efeitos a partir de 01.01.23. |
 | XXVII | 23.1 | 17.024.05 | fora de vigor | 108/22 | 01.09.2022 | Redação anterior acrescida do item 23.1 em “PRODUTOS LÁCTEOS CONSTANTES DO ANEXO XVII” do Anexo XXVII pelo Conv. ICMS 108/22, efeitos de 01.09.22 a 31.12.22. |
 | XXVII | 2 | 17.077.00 | alterado | 195/22 | 01.01.2023 | Nova redação do item 2 em “CARNES E SUAS PREPARAÇÕES CONSTANTES DO ANEXO XVII “do Anexo XXVII pelo Conv. ICMS 195/22, efeitos a partir de 01.01.23. |
@@ -654,7 +694,6 @@ A tabela guarda o texto como está, sem corrigir.
 | XXVII | 15.1 | 17.083.01 | incluído | 38/19 | 01.07.2019 | Acrescido o item 15.1 em “CARNES E SUAS PREPARAÇÕES CONSTANTES DO ANEXO XVII” do Anexo XXVII pelo Conv. ICMS 38/19, efeitos a partir de 01.07.19. |
 | XXVII | 21 | 17.087.02 | alterado | 206/23 | 01.02.2024 | Nova redação do item 21 em “CARNES E SUAS PREPARAÇÕES CONSTANTES DO ANEXO XVII pelo Conv. ICMS 206/23, efeitos a partir de 01.02.24 |
 | XXVII | 21 | 17.087.02 | fora de vigor |  | 31.01.2024 | Redação original, efeitos até 31.01.24 |
-| XXVII | 1 | 17.013.00 | fora de vigor |  | 31.01.2024 | Redação original, efeitos até 31.01.24 |
 | XXVII | 4 | 17.031.00 | alterado | 240/19 | 01.03.2020 | Nova redação do item 4 em “PREPARAÇÕES A BASE DE CEREAIS CONSTANTES DO ANEXO XVII" pelo Conv. ICMS 240/19, efeitos a partir de 01.03.2020. |
 | XXVII | 4 | 17.031.00 | fora de vigor | 38/19 | 01.07.2019 | Nova redação dada ao item 4 em “PREPARAÇÕES A BASE DE CEREAIS CONSTANTES DO ANEXO XVII” do Anexo XXVII pelo Conv. ICMS 38/19, efeitos de 01.07.19 a 29.02.2020. |
 | XXVII | 4 | 17.031.00 | fora de vigor |  | 30.06.2019 | Redação original, efeitos até 30.06.19. |

@@ -2,13 +2,13 @@
 
 Usage: python3 -I spec/tools/cest_data.py [--write | --check]
 
-The archive is spec/evidence/conv-icms-142-2018.html (CONFAZ consolidated text, sha256 in
-spec/evidence/index.json). It writes spec/data/cest.json (items in force on AS_OF, rule cest.R5),
-spec/data/cest-segments.json (codes of Annex I, rule cest.R6) and spec/data/cest.changes.md
-(rows not in force or changed by a note).
+The table is the text in force on the archive's read date (spec/evidence/index.json, field "fetched").
+A later table needs the consolidated text read on that date: put it in the archive, update its index entry,
+and run --write. The reading and the status rule (R5) are in cest_source.py.
 
-A row is in force when the note before it does not mark it as prior text, it is not REVOGADO and
-it is not in the superseded colour. Each note is checked against the row it applies to.
+It writes spec/data/cest.json (items in force, rule cest.R5), spec/data/cest-segments.json (codes of Annex I,
+rule cest.R6) and spec/data/cest.changes.md (rows out or changed, typos, and the changes that Convênio ICMS
+166/26 makes on 2027-01-01, while the table is still before that date).
 """
 
 from __future__ import annotations
@@ -18,343 +18,46 @@ import html
 import json
 import re
 import sys
-from dataclasses import dataclass, field
+from collections import Counter
 from datetime import date
-from html.parser import HTMLParser
 from pathlib import Path
-from typing import Final
+from typing import Any, Final
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script dir out
+
+import cest_source as src
 
 ROOT: Final = Path(__file__).resolve().parents[2]
-HTML_PATH: Final = ROOT / "spec/evidence/conv-icms-142-2018.html"
 INDEX: Final = ROOT / "spec/evidence/index.json"
+SOURCE_ID: Final = "conv-icms-142-2018"
+COMING_ID: Final = "conv-icms-166-2026"
 OUT_ITEMS: Final = ROOT / "spec/data/cest.json"
 OUT_SEGMENTS: Final = ROOT / "spec/data/cest-segments.json"
 OUT_CHANGES: Final = ROOT / "spec/data/cest.changes.md"
-
-AS_OF: Final = date(2026, 12, 22)
-SOURCE_ID: Final = "conv-icms-142-2018"
-LICENCE: Final = "Ato oficial do CONFAZ (Convênio ICMS 142/2018); sem direito autoral (Lei 9.610/1998, art. 8, IV)."
-SUPERSEDED_CLASS: Final = "A9"
-SEGMENT_COLUMNS: Final = 3
-TWO_DIGIT_YEARS: Final = 100
-CENTURY: Final = 2000
-TWO_CELLS: Final = 2
-CEST_RE: Final = re.compile(r"^\d{2}\.\d{3}\.\d{2}$")
-CEST_CELL_RE: Final = re.compile(r"<p[^>]*>\s*\d{2}\.\d{3}\.\d{2}\s*</p>")
-ITEM_RE: Final = re.compile(r"^\d+(\.\d+)?$")
-TRAILING_DOT_RE: Final = re.compile(r"^\d+(\.\d+)?\.$")
-SEGMENT_CODE_RE: Final = re.compile(r"^\d{2}$")
-ANNEX_RE: Final = re.compile(r"^ANEXO ([IVXL]+)\b")
-NOTE_START_RE: Final = re.compile(r"^(Nova redação|Redação|Revogad|Acrescid)")
+COMING_DATE: Final = date(2027, 1, 1)
+COMING_PHRASE: Final = "produzindo efeitos a partir de 1º de janeiro de 2027"
+LICENCE: Final = (
+    "Anexos do Convênio ICMS 142/2018, ato oficial do CONFAZ: sem proteção de direito autoral "
+    "(Lei 9.610/1998, art. 8, IV). Nenhuma licença declarada no site do CONFAZ."
+)
 NCM_CODE_RE: Final = re.compile(r"^\d{4}(\.\d{2}(\.\d{2})?)?$")
-NCM_ENTRY_RE: Final = re.compile(r" (?=\d{3}|Capítulo)")  # an entry starts at 3+ digits or at a chapter
-CONVENIO_RE: Final = re.compile(r"Conv(?:ênio|\.)?\s*ICMS\s*(\d+/\d{2})")
-DATE_PATTERN: Final = r"(\d{2}\.\d{2}\.\d{2,4})"
-SPAN_RE: Final = re.compile(rf"efeitos (?:a partir de |de )?{DATE_PATTERN}\.?\s*a\s*{DATE_PATTERN}")
-FROM_RE: Final = re.compile(rf"efeitos (?:a partir de? |a partir )?{DATE_PATTERN}")
-UNTIL_RE: Final = re.compile(rf"efeitos at[ée] {DATE_PATTERN}")
-ITEM_NUMBER_RE: Final = re.compile(r"(?<![\d.])\d+(?:\.\d+)?(?!\d)")
-ITEM_RANGE_RE: Final = re.compile(r"(\d+)(?:\.\d+)? a (\d+)(?:\.\d+)?")
 
 
-@dataclass(frozen=True)
-class Para:
-    """A paragraph outside any table."""
-
-    cls: str
-    text: str
+def archive(source_id: str) -> dict[str, Any]:
+    """Return the index entry of an archived source."""
+    entries: list[dict[str, Any]] = json.loads(INDEX.read_text(encoding="utf-8"))["sources"]
+    return next(e for e in entries if e["id"] == source_id)
 
 
-@dataclass(frozen=True)
-class Cell:
-    """A table cell: its text and the joined classes of its paragraphs."""
-
-    text: str
-    cls: str
+AS_OF: Final = date.fromisoformat(archive(SOURCE_ID)["fetched"])
 
 
-@dataclass(frozen=True)
-class Note:
-    """A note row. kind: new, added, revoked, old (prior text) or never (sem efeitos)."""
-
-    text: str
-    kind: str
-    convenio: str | None
-    start: date | None
-    end: date | None
-    items: frozenset[str]
-
-
-@dataclass(frozen=True)
-class Row:
-    """An item row of an annex, with its status on AS_OF."""
-
-    annex: str
-    item: str
-    cest: str
-    ncm: list[str]
-    description: str
-    status: str
-    note: Note | None
-
-
-@dataclass
-class Reading:
-    """Everything read from the archive."""
-
-    rows: list[Row] = field(default_factory=list[Row])
-    segments: list[tuple[str, str]] = field(default_factory=list[tuple[str, str]])
-    typos: list[str] = field(default_factory=list[str])
-    problems: list[str] = field(default_factory=list[str])
-
-    def in_force(self) -> list[Row]:
-        """Return the rows in force on AS_OF."""
-        return [r for r in self.rows if r.status == "vigente"]
-
-
-@dataclass
-class State:
-    """Where the reader is in the document."""
-
-    annex: str = ""
-    erratum: str = ""
-    pending: list[Note] = field(default_factory=list[Note])
-    note_after_row: bool = False
-    last_item: str = ""
-
-
-class _Parser(HTMLParser):
-    """Collects paragraphs outside tables, and the cells of each table row, in document order."""
-
-    def __init__(self) -> None:
-        """Start with no table open."""
-        super().__init__(convert_charrefs=True)
-        self.events: list[Para | list[Cell]] = []
-        self._tables = 0
-        self._row: list[Cell] | None = None
-        self._cell: list[tuple[str, str]] | None = None
-        self._para: list[str] | None = None
-        self._para_cls = ""
-
-    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        """Open a table, row, cell or paragraph."""
-        if tag == "table":
-            self._tables += 1
-        elif tag == "tr" and self._tables:
-            self._row = []
-        elif tag == "td" and self._row is not None:
-            self._cell = []
-        elif tag == "p":
-            self._para = []
-            self._para_cls = dict(attrs).get("class") or ""
-
-    def handle_endtag(self, tag: str) -> None:
-        """Close what was opened."""
-        if tag == "p" and self._para is not None:
-            text = norm("".join(self._para))
-            if self._cell is not None:
-                self._cell.append((text, self._para_cls))
-            elif self._tables == 0:
-                self.events.append(Para(self._para_cls, text))
-            self._para = None
-        elif tag == "td" and self._cell is not None and self._row is not None:
-            text = norm(" ".join(t for t, _ in self._cell))
-            self._row.append(Cell(text, "".join(c for _, c in self._cell)))
-            self._cell = None
-        elif tag == "tr" and self._row is not None:
-            self.events.append(self._row)
-            self._row = None
-        elif tag == "table":
-            self._tables -= 1
-
-    def handle_data(self, data: str) -> None:
-        """Keep text inside a paragraph."""
-        if self._para is not None:
-            self._para.append(data)
-
-
-def norm(text: str) -> str:
-    """Collapse white space and trim."""
-    return re.sub(r"\s+", " ", text).strip()
-
-
-def parse_date(text: str) -> date:
-    """Read dd.mm.yy or dd.mm.yyyy."""
-    day, month, year = text.split(".")
-    return date(int(year) + (CENTURY if int(year) < TWO_DIGIT_YEARS else 0), int(month), int(day))
-
-
-def canon_item(item: str) -> str:
-    """Return '15.0' for '15' and '15.0', and keep '1.1' as it is."""
-    whole, _, tenth = item.partition(".")
-    return f"{whole}.{tenth or '0'}"
-
-
-def split_ncm(cell: str) -> list[str]:
-    """Split an NCM cell into its texts as printed. Joining them with a space gives the cell back."""
-    return NCM_ENTRY_RE.split(cell) if cell else []
-
-
-def note_items(text: str) -> frozenset[str]:
-    """Return the items a note names: 'itens 16.1 e 16.2' gives both, 'itens 16 a 27' gives 16.0 to 27.0."""
-    head = re.split(r", efeitos| efeitos| do Anexo | ao Anexo | em [“\"]| pelo Conv", text)[0]
-    items = {canon_item(n) for n in ITEM_NUMBER_RE.findall(head)}
-    for first, last in ITEM_RANGE_RE.findall(head):
-        items |= {f"{n}.0" for n in range(int(first), int(last) + 1)}
-    return frozenset(items)
-
-
-def classify_note(text: str) -> Note:
-    """Describe a note row by its wording, not its colour class: the source is inconsistent there."""
-    convenio = CONVENIO_RE.search(text)
-    start: date | None = None
-    end: date | None = None
-    if span := SPAN_RE.search(text):
-        start, end = parse_date(span.group(1)), parse_date(span.group(2))
-    elif from_match := FROM_RE.search(text):
-        start = parse_date(from_match.group(1))
-    elif until_match := UNTIL_RE.search(text):
-        end = parse_date(until_match.group(1))
-    if "sem efeitos" in text:
-        kind = "never"
-    elif end or text.startswith(("Redação original", "Redação anterior")):
-        kind = "old"
-    elif text.startswith("Revogad"):
-        kind = "revoked"
-    elif text.startswith(("Acrescid", "Redação acrescida")):
-        kind = "added"
-    else:
-        kind = "new"
-    return Note(text, kind, convenio.group(1) if convenio else None, start, end, note_items(text))
-
-
-def read_source() -> Reading:
-    """Read the archive into rows, segments, typos and problems."""
-    parser = _Parser()
-    parser.feed(HTML_PATH.read_text(encoding="utf-8", errors="replace"))
-    reading = Reading()
-    state = State()
-    for event in parser.events:
-        if isinstance(event, Para):
-            if heading := ANNEX_RE.match(event.text):
-                state.annex, state.erratum, state.pending = heading.group(1), "", []
-            elif event.text in ("onde se lê:", "leia-se:"):
-                state.erratum = event.text[:-1]
-        else:
-            _table_row(event, state, reading)
-    _check(reading)
-    return reading
-
-
-def _table_row(cells: list[Cell], state: State, reading: Reading) -> None:
-    """Route a table row to the segment, note or item reader."""
-    texts = [c.text for c in cells]
-    if not any(texts):
-        return
-    if state.annex == "I":
-        if len(texts) == SEGMENT_COLUMNS and SEGMENT_CODE_RE.match(texts[2]) and texts[1]:
-            reading.segments.append((texts[2], texts[1]))  # column 1 is a row counter
-        return
-    if len(texts) <= TWO_CELLS and not ITEM_RE.match(texts[0]) and not CEST_RE.match(texts[0]):
-        if NOTE_START_RE.match(texts[0]):
-            state.pending = [classify_note(texts[0])]  # a note starts a new block
-            state.note_after_row = True
-        return
-    item = texts[0]
-    if TRAILING_DOT_RE.match(item):
-        reading.typos.append(f"Anexo {state.annex}: item {item} printed with a trailing dot; read as {item[:-1]}")
-        item = item[:-1]
-    if ITEM_RE.match(item):  # other rows are header rows, titles and forms
-        _item_row(item, cells, state, reading)
-
-
-def _item_row(item: str, cells: list[Cell], state: State, reading: Reading) -> None:
-    """Read one item row: its CEST, status, NCM and description."""
-    texts = [c.text for c in cells]
-    cest = texts[1] if len(texts) > 1 and CEST_RE.match(texts[1]) else ""
-    revoked = "REVOGADO" in texts
-    if not cest and not revoked:
-        reading.problems.append(f"Anexo {state.annex}: item {item} has no CEST and is not REVOGADO")
-        return
-    superseded = cells[0].cls.startswith(SUPERSEDED_CLASS) or (
-        len(cells) > 1 and cells[1].cls.startswith(SUPERSEDED_CLASS)
-    )
-    note = _pick_note(item, superseded=superseded, state=state, reading=reading)
-    status = _status(revoked=revoked, note=note, superseded=superseded, erratum=state.erratum)
-    fields = [t for t in texts[2:] if t and t != "REVOGADO"]
-    printed = " ".join(fields[:-1])
-    ncm, description = split_ncm(printed), (fields[-1] if fields else "")
-    where = f"{cest or 'item ' + item} in Anexo {state.annex}"
-    if " ".join(ncm) != printed:
-        reading.problems.append(f"{where}: the NCM split does not give the printed cell")
-    _check_row(status=status, note=note, where=where, erratum=state.erratum, reading=reading)
-    if not revoked and not description:
-        reading.problems.append(f"{where}: no description in {texts}")
-    if state.erratum:
-        text = f'Retificação do Anexo XXVII (DOU 31.12.18), trecho "{state.erratum}"'
-        note = Note(text, "old", None, None, None, frozenset())
-    reading.rows.append(Row(state.annex, item, cest, ncm, description, status, note))
-    state.note_after_row = False
-    state.last_item = canon_item(item)
-
-
-def _pick_note(item: str, *, superseded: bool, state: State, reading: Reading) -> Note | None:
-    """Choose the note for a row and drop the notes that are used up."""
-    key = canon_item(item)
-    matched = [n for n in state.pending if key in n.items]
-    named_before = bool(state.pending) and bool(state.pending[-1].items)
-    if not matched and state.note_after_row and named_before and key == state.last_item:
-        # The note names another item but sits between two rows of this one: it is theirs.
-        matched = state.pending[-1:]
-        named = ", ".join(sorted(state.pending[-1].items))
-        reading.typos.append(
-            f"Anexo {state.annex}: nota cita o item {named}, mas fica entre duas linhas do item {item}; "
-            "aplicada a esta linha"
-        )
-    loose = [n for n in state.pending if not n.items]
-    note = (matched or loose or [None])[-1]
-    if note is not None and not note.items and not superseded:
-        state.pending = [n for n in state.pending if n is not note]  # a note with no item covers one row
-    if not matched and not (loose and superseded):
-        state.pending = [n for n in state.pending if not n.items]
-    return note
-
-
-def _status(*, revoked: bool, note: Note | None, superseded: bool, erratum: str) -> str:
-    """Return the status of a row: revogado, fora de vigor or vigente."""
-    kind = note.kind if note else None
-    if revoked:
-        return "revogado"
-    if erratum or kind in ("old", "never") or (kind is None and superseded):
-        return "fora de vigor"
-    return "vigente"
-
-
-def _check_row(*, status: str, note: Note | None, where: str, erratum: str, reading: Reading) -> None:
-    """Record a row whose note and status disagree, or whose note is outside AS_OF."""
-    kind = note.kind if note else None
-    if status == "revogado" and kind != "revoked":
-        reading.problems.append(f"{where}: REVOGADO without a revoke note")
-    if status == "fora de vigor" and kind is None and not erratum:
-        reading.problems.append(f"{where}: superseded row without a note")
-    if status == "vigente" and kind == "revoked":
-        reading.problems.append(f"{where}: revoke note but the row is not REVOGADO")
-    if note and note.start and note.start > AS_OF:
-        reading.problems.append(f"{where}: text starts after {AS_OF}")
-    if note and note.end and note.end >= AS_OF:
-        reading.problems.append(f"{where}: superseded text still in force on {AS_OF}")
-
-
-def _check(reading: Reading) -> None:
-    """Check the rows in force: codes of Annex I, and one row per annex, item and CEST."""
-    segment_codes = {code for code, _ in reading.segments}
-    in_force = reading.in_force()
-    for row in in_force:
-        if row.cest[:2] not in segment_codes:
-            reading.problems.append(f"{row.cest} in Anexo {row.annex}: segment not in Annex I")
-    seen = [(r.annex, canon_item(r.item), r.cest) for r in in_force]
-    for key in sorted({k for k in seen if seen.count(k) > 1}):
-        reading.problems.append(f"two rows in force for the same annex, item and CEST: {key}")
+def read_archive(source_id: str) -> str:
+    """Return an archived HTML source, after checking it against its sha256 in the index."""
+    data = (ROOT / "spec/evidence" / f"{source_id}.html").read_bytes()
+    if hashlib.sha256(data).hexdigest() != archive(source_id)["parts"][0]["sha256"]:
+        sys.exit(f"cest_data: {source_id}.html does not match its sha256 in evidence/index.json")
+    return data.decode("utf-8", errors="replace")
 
 
 def head(data_id: str, rule: str, columns: list[str], locator: str) -> dict[str, object]:
@@ -376,35 +79,60 @@ def render(table_head: dict[str, object], body: list[list[object]]) -> str:
     return text + ',\n  "rows": [\n    ' + ",\n    ".join(lines) + "\n  ]\n}\n"
 
 
-def changes_md(reading: Reading) -> str:
-    """Return the changes list: summary, typos, NCM values that are not codes, and every changed row."""
+def changes_md(reading: src.Reading, coming: list[src.Row]) -> str:
+    """Return the changes list: summary, coming changes, typos, NCM texts that are not codes, and changed rows."""
     rows = reading.rows
     in_force = reading.in_force()
+    counts = Counter(r.status for r in rows)
+    odd_ncm = [r for r in in_force if not r.ncm or not all(NCM_CODE_RE.match(t) for t in r.ncm)]
+    vig, fora, rev = counts["vigente"], counts["fora de vigor"], counts["revogado"]
     listed = [r for r in rows if r.status != "vigente" or (r.note and r.note.kind in ("new", "added"))]
-    odd_ncm = [r for r in in_force if not r.ncm or not all(NCM_CODE_RE.match(t.rstrip(",")) for t in r.ncm)]
-    revoked = [r for r in rows if r.status == "revogado"]
-
     lines = [
         "# CEST: itens fora de vigor, revogados e alterados",
         "",
-        f"Fonte: `{SOURCE_ID}` (texto consolidado do CONFAZ, `spec/evidence/conv-icms-142-2018.html`).",
+        f"Fonte: `{SOURCE_ID}` (texto consolidado do CONFAZ, `spec/evidence/{SOURCE_ID}.html`).",
         f"Situação em {AS_OF.strftime('%d/%m/%Y')}, gerada por `spec/tools/cest_data.py`. Não editar à mão.",
         "",
-        f"- Itens vigentes (em `spec/data/cest.json`): {len(in_force)}.",
-        f"- Linhas fora de vigor: {sum(r.status == 'fora de vigor' for r in rows)}.",
-        f"- Linhas revogadas: {len(revoked)}, das quais {sum(1 for r in revoked if not r.cest)} sem CEST na fonte.",
-        f"- Vigentes alterados por nota (Nova redação): {sum(r.note.kind == 'new' for r in in_force if r.note)}.",
-        f"- Vigentes incluídos por nota (Acrescido): {sum(r.note.kind == 'added' for r in in_force if r.note)}.",
-        "- Retificação do Anexo XXVII (Anexo XXIX, DOU de 31.12.18): as duas linhas (itens 6 e 7) repetem o texto",
-        "  original de 2018, substituído pelas notas do Anexo XXVII (Conv. ICMS 150/20). Ficam fora de vigor.",
+        f"- Linhas com item: {len(rows)} = {vig} vigentes + {fora} fora de vigor + {rev} revogadas.",
+        f"- Códigos com item vigente: {len({r.cest for r in in_force})}.",
+        f"- Vigentes alterados por nota (Nova redação): {sum(1 for r in in_force if r.note and r.note.kind == 'new')}.",
+        f"- Vigentes incluídos por nota (Acrescido): {sum(1 for r in in_force if r.note and r.note.kind == 'added')}.",
+        "- Anexo XXIX (retificação, DOU 31.12.18): cinco linhas repetem o texto de 2018 dos itens 6 e 7",
+        "  do Anexo XXVII, substituído pelas notas de 150/20. Ficam fora de vigor pela regra R5.",
+        "- Não modelado: exceções por estado (Convênio ICMS 107/26, cláusula terceira: operações com São Paulo,",
+        "  itens 46.0, 46.1, 47.0, 47.1 e 51.1). A tabela não tem eixo de UF.",
         "",
-        "## Ajustes de digitação na fonte",
+    ]
+    if coming:
+        leaving = [r for r in in_force if r.annex == "XIV"]
+        old_codes = {r.cest for r in leaving}
+        new_codes = {r.cest for r in coming}
+        lines += [
+            "## Com efeito futuro: Convênio ICMS 166/26",
+            "",
+            "Publicado no DOU de 09.12.26. A cláusula primeira troca o Anexo XIV inteiro.",
+            "A cláusula segunda dá efeitos a partir de 01.01.2027. A tabela fica na data de leitura da fonte",
+            "e não inclui estas linhas.",
+            f"- Saem: {len(leaving)} linhas, {len(old_codes)} códigos (Anexo XIV em vigor hoje).",
+            f"- Entram: {len(coming)} linhas, {len(new_codes)} códigos (fonte `{COMING_ID}`).",
+            f"- Códigos que só saem: {', '.join(sorted(old_codes - new_codes)) or 'nenhum'}.",
+            f"- Códigos que só entram: {', '.join(sorted(new_codes - old_codes)) or 'nenhum'}.",
+            "",
+            "| Situação | Item | CEST | NCM | Descrição |",
+            "|---|---|---|---|---|",
+            *[f"| sai | {r.item} | {r.cest} | {' '.join(r.ncm)} | {r.description} |" for r in leaving],
+            *[f"| entra | {r.item} | {r.cest} | {' '.join(r.ncm)} | {r.description} |" for r in coming],
+            "",
+        ]
+    lines += [
+        "## Ajustes de leitura e digitação na fonte (todos os encontrados pelos padrões de `cest_source.TYPO_RE`)",
         "",
         *[f"- {t}" for t in reading.typos],
         "",
-        "## NCM fora do formato de código, na fonte (texto como está, vigentes)",
+        "## NCM que não são código, na fonte (texto como está, vigentes)",
         "",
-        "A fonte tem NCM truncados (por exemplo `4010.3`), capítulos (`Capítulo 33`) e vazios.",
+        "A fonte tem NCM truncados (por exemplo `4010.3`), capítulos (`Capítulo 33`), vazios e vírgula final impressa",
+        "(`8704.31.30,`).",
         "A tabela guarda o texto como está, sem corrigir.",
         "",
         "| Anexo | Item | CEST | NCM |",
@@ -428,7 +156,7 @@ def changes_md(reading: Reading) -> str:
     return "\n".join(lines) + "\n"
 
 
-def outputs(reading: Reading) -> dict[Path, str]:
+def outputs(reading: src.Reading, coming: list[src.Row]) -> dict[Path, str]:
     """Return the text of every generated file, keyed by path."""
     if reading.problems:
         sys.exit("cest_data: the source does not read cleanly:\n  " + "\n  ".join(reading.problems))
@@ -438,7 +166,7 @@ def outputs(reading: Reading) -> dict[Path, str]:
         "data.cest",
         "cest.R5",
         ["CEST", "ANEXO", "ITEM", "NCM", "DESCRICAO"],
-        "Anexos II a XXIX, linhas com CEST vigentes em 2026-12-22; ANEXO é o anexo em que a linha está",
+        f"Anexos II a XXIX, linhas com CEST vigentes em {AS_OF.isoformat()}; ANEXO é o anexo em que a linha está",
     )
     segments_head = head(
         "data.cestSegments",
@@ -449,19 +177,11 @@ def outputs(reading: Reading) -> dict[Path, str]:
     return {
         OUT_ITEMS: render(items_head, items),
         OUT_SEGMENTS: render(segments_head, segments),
-        OUT_CHANGES: changes_md(reading),
+        OUT_CHANGES: changes_md(reading, coming),
     }
 
 
-def check_archive() -> None:
-    """Fail if the archived HTML does not match its sha256 in evidence/index.json."""
-    entries = json.loads(INDEX.read_text(encoding="utf-8"))["sources"]
-    entry = next(e for e in entries if e["id"] == SOURCE_ID)
-    if hashlib.sha256(HTML_PATH.read_bytes()).hexdigest() != entry["parts"][0]["sha256"]:
-        sys.exit("cest_data: archived HTML does not match its sha256 in evidence/index.json")
-
-
-def check_rows(raw: str, in_force: list[Row]) -> None:
+def check_rows(raw: str, in_force: list[src.Row]) -> None:
     """Fail unless each row in force is a table row of the archive. Spaces and markup are ignored."""
     trs = [
         re.sub(r"\s+", "", html.unescape(re.sub(r"<[^>]+>", " ", tr)))
@@ -473,16 +193,27 @@ def check_rows(raw: str, in_force: list[Row]) -> None:
             sys.exit(f"cest_data: no row of the archive matches {row.annex} {row.item} {row.cest}")
 
 
+def read_coming() -> list[src.Row]:
+    """Read the Anexo XIV rows of Convênio ICMS 166/26, after checking that it says when it takes effect."""
+    raw = read_archive(COMING_ID)
+    if COMING_PHRASE not in src.norm(raw):
+        sys.exit("cest_data: Convênio ICMS 166/26 does not say it takes effect on 1 January 2027")
+    rows = src.read_coming(raw)
+    if len(rows) != len(src.CEST_CELL_RE.findall(raw)):
+        sys.exit("cest_data: a CEST cell of Convênio ICMS 166/26 is not read as a row")
+    return rows
+
+
 def main() -> None:
     """Write the tables with --write, or check that they equal the archive."""
-    check_archive()
-    raw = HTML_PATH.read_text(encoding="utf-8", errors="replace")
-    reading = read_source()
-    cells = len(CEST_CELL_RE.findall(raw))  # every CEST cell of the archive is a row read here
+    raw = read_archive(SOURCE_ID)
+    reading = src.read_source(raw, AS_OF)
+    cells = len(src.CEST_CELL_RE.findall(raw))  # every CEST cell of the archive is a row read here
     if cells != sum(1 for r in reading.rows if r.cest):
         sys.exit(f"cest_data: {cells} CEST cells in the archive, rows read do not match")
     check_rows(raw, reading.in_force())
-    files = outputs(reading)
+    coming = read_coming() if AS_OF < COMING_DATE else []
+    files = outputs(reading, coming)
     if "--write" in sys.argv:
         for path, text in files.items():
             path.write_bytes(text.encode("utf-8"))
