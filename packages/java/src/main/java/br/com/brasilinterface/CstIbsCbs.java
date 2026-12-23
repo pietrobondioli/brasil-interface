@@ -38,14 +38,9 @@ public final class CstIbsCbs {
         .flatMap(s -> ROWS.stream().filter(r -> r.code().equals(s)).findFirst());
   }
 
-  /** A cell of the table: empty when the cell is blank. */
-  private static Optional<String> optional(String cell) {
-    return Optional.of(cell).filter(s -> !s.isEmpty());
-  }
-
   private static List<CstIbsCbsInfo> rows(List<String> blocks) {
     return Rows.of(blocks).stream()
-        .map(c -> new CstIbsCbsInfo(c[0], c[1], c[2], optional(c[3])))
+        .map(c -> new CstIbsCbsInfo(c[0], c[1], c[2], Rows.optional(c[3])))
         .toList();
   }
 }

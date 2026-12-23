@@ -18,7 +18,7 @@ public static class ClassTrib
         ClassTribClassTribData.Rows
             .Split('\n', StringSplitOptions.RemoveEmptyEntries)
             .Select(line => line.Split('|'))
-            .Select(cells => new Row(cells[0], cells[1], cells[2], cells[3], string.IsNullOrEmpty(cells[4]) ? null : cells[4]))
+            .Select(cells => new Row(cells[0], cells[1], cells[2], cells[3], Normalise.NullIfEmpty(cells[4])))
             .ToList());
 
     /// <summary>True when the value is one of the 173 codes of the table, after the shape check (classTrib.R2).</summary>

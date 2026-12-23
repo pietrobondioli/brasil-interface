@@ -18,7 +18,7 @@ public static class CstIbsCbs
         CstIbsCbsCstIbsCbsData.Rows
             .Split('\n', StringSplitOptions.RemoveEmptyEntries)
             .Select(line => line.Split('|'))
-            .Select(cells => new Row(cells[0], cells[1], cells[2], string.IsNullOrEmpty(cells[3]) ? null : cells[3]))
+            .Select(cells => new Row(cells[0], cells[1], cells[2], Normalise.NullIfEmpty(cells[3])))
             .ToList());
 
     /// <summary>True when the value is one of the 18 codes of the table, after the shape check (cstIbsCbs.R2).</summary>
