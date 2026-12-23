@@ -1,0 +1,9 @@
+module BrasilInterface
+  module Gtin
+    private def self.check_digit: (String data) -> Integer
+    private def check_digit: (String data) -> Integer
+    private def self.check_ok?: (String s) -> bool
+    private def check_ok?: (String s) -> bool
+    SHAPE: Normalise::Shape
+  end
+end
