@@ -211,8 +211,11 @@ def literal(v: object) -> str:
     if v is None:
         return "None"
     if isinstance(v, str) and '"' in v and "'" not in v:
-        return "'" + v.replace("\\", "\\\\") + "'"
-    return json.dumps(v, ensure_ascii=False)
+        text = "'" + v.replace("\\", "\\\\") + "'"
+    else:
+        text = json.dumps(v, ensure_ascii=False)
+    # Ruff RUF001 flags an en dash in source text, so the cell writes it as an escape.
+    return text.replace("\u2013", "\\u2013")
 
 
 def key_table(name: str, table: model.KeyTable) -> list[str]:
