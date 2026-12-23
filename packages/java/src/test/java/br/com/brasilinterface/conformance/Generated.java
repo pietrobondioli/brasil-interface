@@ -17,6 +17,7 @@ import br.com.brasilinterface.Cno;
 import br.com.brasilinterface.Cnpj;
 import br.com.brasilinterface.Cns;
 import br.com.brasilinterface.Cpf;
+import br.com.brasilinterface.CreditCard;
 import br.com.brasilinterface.Csosn;
 import br.com.brasilinterface.Cst;
 import br.com.brasilinterface.Email;
@@ -39,6 +40,7 @@ import br.com.brasilinterface.PlateFormat;
 import br.com.brasilinterface.Renavam;
 import br.com.brasilinterface.Rg;
 import br.com.brasilinterface.State;
+import br.com.brasilinterface.Vin;
 import br.com.brasilinterface.VoterId;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -96,6 +98,7 @@ final class Generated {
           Map.entry("cpf.getInfo", Set.of()),
           Map.entry("cpf.isValid", Set.of()),
           Map.entry("cpf.parse", Set.of()),
+          Map.entry("creditCard.isValid", Set.of()),
           Map.entry("csosn.isValid", Set.of()),
           Map.entry("cst.isValid", Set.of()),
           Map.entry("currency.convertToWords", Set.of("fourteen")),
@@ -155,12 +158,14 @@ final class Generated {
           Map.entry("rg.isValid", Set.of("checkDigit")),
           Map.entry("rg.parse", Set.of()),
           Map.entry("state.getByIbgeCode", Set.of()),
+          Map.entry("state.getCapital", Set.of()),
           Map.entry("state.getCodeByName", Set.of()),
           Map.entry("state.getNameByCode", Set.of()),
           Map.entry("state.getRegions", Set.of()),
           Map.entry("state.getTimezone", Set.of()),
           Map.entry("state.list", Set.of()),
           Map.entry("state.listByRegion", Set.of()),
+          Map.entry("vin.isValid", Set.of("mode")),
           Map.entry("voterId.generate", Set.of()),
           Map.entry("voterId.getInfo", Set.of()),
           Map.entry("voterId.isValid", Set.of("mode")),
@@ -211,6 +216,7 @@ final class Generated {
       case "cpf.parse" -> cpfParse(args);
       case "cpf.generate" -> cpfGenerate(o);
       case "cpf.getInfo" -> cpfGetInfo(args);
+      case "creditCard.isValid" -> creditCardIsValid(args);
       case "csosn.isValid" -> csosnIsValid(args);
       case "cst.isValid" -> cstIsValid(args);
       case "currency.format" -> currencyFormat(args);
@@ -276,6 +282,8 @@ final class Generated {
       case "state.list" -> stateList();
       case "state.listByRegion" -> stateListByRegion(args);
       case "state.getRegions" -> stateGetRegions();
+      case "state.getCapital" -> stateGetCapital(args);
+      case "vin.isValid" -> vinIsValid(args, o);
       case "voterId.isValid" -> voterIdIsValid(args, o);
       case "voterId.parse" -> voterIdParse(args);
       case "voterId.generate" -> voterIdGenerate();
@@ -514,6 +522,11 @@ final class Generated {
     var value = Adapter.text(args, 0);
     var result = Cpf.getInfo(value);
     return cpfInfoJson(result);
+  }
+
+  private static @Nullable Object creditCardIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return CreditCard.isValid(value);
   }
 
   private static @Nullable Object csosnIsValid(List<?> args) {
@@ -886,6 +899,19 @@ final class Generated {
   private static @Nullable Object stateGetRegions() {
     var result = State.getRegions();
     return result.stream().map(Generated::regionInfoJson).toList();
+  }
+
+  private static @Nullable Object stateGetCapital(List<?> args) {
+    var uf = Adapter.text(args, 0);
+    return State.getCapital(uf);
+  }
+
+  private static @Nullable Object vinIsValid(List<?> args, Map<?, ?> o) {
+    var value = Adapter.text(args, 0);
+    var b = Vin.IsValidOptions.builder();
+    Adapter.choice("vin.isValid", o, "mode", Mode.class).ifPresent(b::mode);
+    var options = b.build();
+    return Vin.isValid(value, options);
   }
 
   private static @Nullable Object voterIdIsValid(List<?> args, Map<?, ?> o) {

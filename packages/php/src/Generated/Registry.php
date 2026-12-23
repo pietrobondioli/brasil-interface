@@ -19,6 +19,7 @@ use BrasilInterface\Cno;
 use BrasilInterface\Cnpj;
 use BrasilInterface\Cns;
 use BrasilInterface\Cpf;
+use BrasilInterface\CreditCard;
 use BrasilInterface\Csosn;
 use BrasilInterface\Cst;
 use BrasilInterface\Currency;
@@ -40,6 +41,7 @@ use BrasilInterface\PixCode;
 use BrasilInterface\Renavam;
 use BrasilInterface\Rg;
 use BrasilInterface\State;
+use BrasilInterface\Vin;
 use BrasilInterface\VoterId;
 
 final class Registry
@@ -94,6 +96,7 @@ final class Registry
             'cpf.parse' => Cpf::parse(self::argText('cpf.parse', 'value', $args[0])),
             'cpf.generate' => Cpf::generate(formatted: self::flag('cpf.generate', $options, 'formatted', false)),
             'cpf.getInfo' => Cpf::getInfo(self::argText('cpf.getInfo', 'value', $args[0])),
+            'creditCard.isValid' => CreditCard::isValid(self::argText('creditCard.isValid', 'value', $args[0])),
             'csosn.isValid' => Csosn::isValid(self::argText('csosn.isValid', 'value', $args[0])),
             'cst.isValid' => Cst::isValid(self::argText('cst.isValid', 'value', $args[0])),
             'currency.format' => Currency::format(self::argText('currency.format', 'value', $args[0])),
@@ -159,6 +162,8 @@ final class Registry
             'state.list' => State::list(),
             'state.listByRegion' => State::listByRegion(self::argText('state.listByRegion', 'region', $args[0])),
             'state.getRegions' => State::getRegions(),
+            'state.getCapital' => State::getCapital(self::argText('state.getCapital', 'uf', $args[0])),
+            'vin.isValid' => Vin::isValid(self::argText('vin.isValid', 'value', $args[0]), mode: \BrasilInterface\Mode::tryFrom(self::text('vin.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('vin.isValid', 'mode', 'C-OPT-2', 'mode is not a known value')),
             'voterId.isValid' => VoterId::isValid(self::argText('voterId.isValid', 'value', $args[0]), mode: \BrasilInterface\Mode::tryFrom(self::text('voterId.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('voterId.isValid', 'mode', 'C-OPT-2', 'mode is not a known value')),
             'voterId.parse' => VoterId::parse(self::argText('voterId.parse', 'value', $args[0])),
             'voterId.generate' => VoterId::generate(),
@@ -212,6 +217,7 @@ final class Registry
         'cpf.getInfo' => [],
         'cpf.isValid' => [],
         'cpf.parse' => [],
+        'creditCard.isValid' => [],
         'csosn.isValid' => [],
         'cst.isValid' => [],
         'currency.convertToWords' => ['fourteen'],
@@ -271,12 +277,14 @@ final class Registry
         'rg.isValid' => ['checkDigit'],
         'rg.parse' => [],
         'state.getByIbgeCode' => [],
+        'state.getCapital' => [],
         'state.getCodeByName' => [],
         'state.getNameByCode' => [],
         'state.getRegions' => [],
         'state.getTimezone' => [],
         'state.list' => [],
         'state.listByRegion' => [],
+        'vin.isValid' => ['mode'],
         'voterId.generate' => [],
         'voterId.getInfo' => [],
         'voterId.isValid' => ['mode'],

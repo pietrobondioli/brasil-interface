@@ -25,6 +25,7 @@ pub mod cno;
 pub mod cnpj;
 pub mod cns;
 pub mod cpf;
+pub mod credit_card;
 pub mod csosn;
 pub mod cst;
 pub mod currency;
@@ -46,6 +47,7 @@ pub mod pix_code;
 pub mod renavam;
 pub mod rg;
 pub mod state;
+pub mod vin;
 pub mod voter_id;
 
 mod calendar;

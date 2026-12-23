@@ -12,6 +12,6 @@ final class PinsTest extends TestCase
     /** Every pin is a typed closure of a public method, and check() returns all of them. */
     public function testEveryPublicSignatureIsPinned(): void
     {
-        self::assertCount(112, Pins::check());
+        self::assertCount(115, Pins::check());
     }
 }

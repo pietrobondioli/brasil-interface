@@ -596,7 +596,7 @@
   },
   {
    "id": "iso-iec-7812-1",
-   "title": "ISO/IEC 7812-1:2017",
+   "title": "ISO/IEC 7812-1:2017 (paid standard, not read)",
    "issuer": "ISO",
    "tier": 2,
    "status": "unconfirmed",
@@ -1232,6 +1232,58 @@
    "status": "read",
    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/cbo2002_lista.pdf",
    "note": "Read 2026-12-22 (428 pages; report dated 22/06/2023). Prints codes as NNNN-NN (for example 6125-10). Its 2,694 codes are the same set as mte-cbo-ocupacao. Same site footer as mte-cbo (CC BY-ND 3.0)."
+  },
+  {
+   "id": "stripe-testing-cards",
+   "title": "Stripe: testing (test-mode card numbers)",
+   "issuer": "Stripe",
+   "tier": 2,
+   "status": "read",
+   "url": "https://docs.stripe.com/testing",
+   "note": "Test-mode card numbers published by the provider. Not real cards. Read 2026-12-22 (pt-BR page)."
+  },
+  {
+   "id": "wikipedia-vin",
+   "title": "Wikipedia: Vehicle identification number",
+   "issuer": "Wikipedia (public encyclopedia)",
+   "tier": 3,
+   "status": "read",
+   "url": "https://en.wikipedia.org/wiki/Vehicle_identification_number",
+   "note": "Used only for the public example VINs and the article's statement on which one is valid."
+  },
+  {
+   "id": "luhn-wikipedia",
+   "title": "Wikipedia: Luhn algorithm",
+   "issuer": "Wikipedia (public encyclopedia)",
+   "tier": 3,
+   "status": "read",
+   "url": "https://en.wikipedia.org/wiki/Luhn_algorithm",
+   "note": "Public description of the Luhn steps (creditCard.R4). Not the ISO/IEC 7812-1 text."
+  },
+  {
+   "id": "iso-3779",
+   "title": "ISO 3779:2009 (vehicle identification number, content and structure; paid standard, not read)",
+   "issuer": "ISO",
+   "tier": 2,
+   "status": "unconfirmed",
+   "note": "Not read. Paid standard. Cited through dr-a10 only."
+  },
+  {
+   "id": "abnt-nbr-6066-2022",
+   "title": "ABNT NBR 6066:2022 (gravação do VIN; paid standard, not read)",
+   "issuer": "ABNT",
+   "tier": 2,
+   "status": "unconfirmed",
+   "note": "Not read. Paid standard. Named by Resolução CONTRAN 968/2022, art. 5º, §3º."
+  },
+  {
+   "id": "ibge-cidades-e-estados",
+   "title": "IBGE Cidades e Estados (Capital field of each UF page)",
+   "issuer": "IBGE",
+   "tier": 1,
+   "status": "read",
+   "url": "https://www.ibge.gov.br/cidades-e-estados/ac.html",
+   "note": "Capital field of the 27 UF pages, read 2026-12-22 in the browser. Matches the state.R13 table."
   }
  ]
 }

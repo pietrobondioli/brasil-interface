@@ -10,10 +10,12 @@ import (
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/state"
 )
 
+const saoPaulo = "São Paulo"
+
 func TestGetByIbgeCodeFindsTheUFAndTrimsTheKey(t *testing.T) {
 	t.Parallel()
 	got, ok := state.GetByIbgeCode(" 35 ")
-	want := state.Info{IbgeCode: "35", Uf: "SP", Name: "São Paulo", Region: "SE"}
+	want := state.Info{IbgeCode: "35", Uf: "SP", Name: saoPaulo, Region: "SE"}
 	if !ok || got != want {
 		t.Errorf("GetByIbgeCode = %+v, %v; want %+v", got, ok, want)
 	}
@@ -30,7 +32,7 @@ func TestGetByIbgeCodeIsNoneForAnyOtherKey(t *testing.T) {
 
 func TestGetNameByCodeAndGetCodeByName(t *testing.T) {
 	t.Parallel()
-	if name, ok := state.GetNameByCode("35"); !ok || name != "São Paulo" {
+	if name, ok := state.GetNameByCode("35"); !ok || name != saoPaulo {
 		t.Errorf("GetNameByCode(35) = %q, %v", name, ok)
 	}
 	if _, ok := state.GetNameByCode("99"); ok {
@@ -106,6 +108,27 @@ func TestEveryRowHasAnOffsetExceptAM(t *testing.T) {
 		if err != nil {
 			t.Errorf("GetTimezone(%s) = %v", s.Uf, err)
 		}
+	}
+}
+
+func TestGetCapitalGivesTheCapitalOfEachUF(t *testing.T) {
+	t.Parallel()
+	cases := []struct{ uf, want string }{
+		{"SP", saoPaulo}, {"DF", "Brasília"}, {"AC", "Rio Branco"}, {"AM", "Manaus"},
+	}
+	for _, c := range cases {
+		if got, err := state.GetCapital(c.uf); err != nil || got != c.want {
+			t.Errorf("GetCapital(%q) = %q, %v; want %q", c.uf, got, err, c.want)
+		}
+	}
+}
+
+func TestGetCapitalRefusesAnUnknownUF(t *testing.T) {
+	t.Parallel()
+	_, err := state.GetCapital("XX")
+	var lib *brasilinterface.Error
+	if !errors.As(err, &lib) || lib.Kind != brasilinterface.KindInvalidArgument || lib.Field != "uf" {
+		t.Errorf("GetCapital(XX) = %v, want invalid_argument on uf", err)
 	}
 }
 

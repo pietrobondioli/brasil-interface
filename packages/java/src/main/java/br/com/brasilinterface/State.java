@@ -15,7 +15,7 @@ public final class State {
       new Normalise.Shape("", true, Pattern.compile("N|NE|SE|S|CO"), "state.R6");
   private static final List<Row> ROWS =
       Rows.of(StateStatesData.ROWS).stream()
-          .map(c -> new Row(new StateInfo(c[0], c[1], c[2], c[3]), c[4]))
+          .map(c -> new Row(new StateInfo(c[0], c[1], c[2], c[3]), c[4], c[5]))
           .toList();
   private static final List<StateInfo> STATES = ROWS.stream().map(Row::info).toList();
   private static final List<RegionInfo> REGIONS =
@@ -32,8 +32,8 @@ public final class State {
   /** One region: its code (N, NE, SE, S or CO) and its name (state.R3). */
   public record RegionInfo(String code, String name) {}
 
-  /** A data row: the UF and its time zone, empty for AM (state.R11). */
-  private record Row(StateInfo info, String timezone) {}
+  /** A data row: the UF, its time zone (empty for AM, state.R11) and its capital (state.R13). */
+  private record Row(StateInfo info, String timezone, String capital) {}
 
   /** The UF with this 2-digit IBGE code, or empty. Never throws for the key (C-NULL-1). */
   public static Optional<StateInfo> getByIbgeCode(@Nullable String code) {
@@ -65,9 +65,7 @@ public final class State {
    * invalid_argument} for an unknown UF and {@code unsupported} for AM (state.R11).
    */
   public static String getTimezone(@Nullable String uf) {
-    String code = Uf.of("state.getTimezone", uf, "state.R5");
-    String zone =
-        ROWS.stream().filter(r -> r.info().uf().equals(code)).findFirst().orElseThrow().timezone();
+    String zone = rowOf(Uf.of("state.getTimezone", uf, "state.R5")).timezone();
     if (zone.isEmpty()) {
       throw new BrasilInterfaceException(
           ErrorKind.UNSUPPORTED,
@@ -76,6 +74,19 @@ public final class State {
           "state.getTimezone: AM has two time zones and no municipality table (DEC-118)");
     }
     return zone;
+  }
+
+  /**
+   * The capital of the UF, as a municipality name (state.R13). Raises {@code invalid_argument} for
+   * an unknown UF (state.R5). AM has a capital, so it does not raise {@code unsupported}.
+   */
+  public static String getCapital(@Nullable String uf) {
+    return rowOf(Uf.of("state.getCapital", uf, "state.R5")).capital();
+  }
+
+  /** The data row of a canonical UF code. */
+  private static Row rowOf(String code) {
+    return ROWS.stream().filter(r -> r.info().uf().equals(code)).findFirst().orElseThrow();
   }
 
   /** All 27 UFs, in ascending IBGE code order (C-NULL-2). */

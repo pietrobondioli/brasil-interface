@@ -22,6 +22,7 @@ describe("package entry", () => {
         "cno",
         "cnpj",
         "cpf",
+        "creditCard",
         "csosn",
         "cst",
         "currency",
@@ -44,6 +45,7 @@ describe("package entry", () => {
         "rg",
         "state",
         "SPEC_VERSION",
+        "vin",
         "voterId",
       ].sort((a, b) => a.localeCompare(b)),
     );

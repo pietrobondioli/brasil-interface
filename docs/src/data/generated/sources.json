@@ -1079,6 +1079,27 @@
           "fnIds": [
             "licensePlate.convertToMercosul"
           ]
+        },
+        {
+          "domain": "vin",
+          "ruleId": "vin.R2",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        },
+        {
+          "domain": "vin",
+          "ruleId": "vin.R6",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        },
+        {
+          "domain": "vin",
+          "ruleId": "vin.R7",
+          "fnIds": [
+            "vin.isValid"
+          ]
         }
       ]
     },
@@ -1270,7 +1291,22 @@
       "status": "read",
       "url": null,
       "note": "Compiles consensus algorithms with its own citations; most test vectors have no traceable document. Checked for internal consistency, not as an authority.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "creditCard",
+          "ruleId": "creditCard.R1",
+          "fnIds": [
+            "creditCard.isValid"
+          ]
+        },
+        {
+          "domain": "creditCard",
+          "ruleId": "creditCard.R3",
+          "fnIds": [
+            "creditCard.isValid"
+          ]
+        }
+      ]
     },
     {
       "id": "dr-a18",
@@ -2409,13 +2445,28 @@
     },
     {
       "id": "iso-iec-7812-1",
-      "title": "ISO/IEC 7812-1:2017",
+      "title": "ISO/IEC 7812-1:2017 (paid standard, not read)",
       "issuer": "ISO",
       "tier": 2,
       "status": "unconfirmed",
       "url": "https://www.iso.org/standard/70484.html",
       "note": "Paid standard, unread.",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "creditCard",
+          "ruleId": "creditCard.R1",
+          "fnIds": [
+            "creditCard.isValid"
+          ]
+        },
+        {
+          "domain": "creditCard",
+          "ruleId": "creditCard.R3",
+          "fnIds": [
+            "creditCard.isValid"
+          ]
+        }
+      ]
     },
     {
       "id": "kmee-fator-2025",
@@ -3101,7 +3152,22 @@
       "status": "read",
       "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9682022.pdf/@@download/file",
       "note": "Texto lido no PDF arquivado (art. 3º, I; art. 5º, §§3º e 4º; Anexo 3.1.3). Não traz regra de dígito verificador nem tabela de códigos de ano (NBR 6066:2022, paga, não lida).",
-      "citedBy": []
+      "citedBy": [
+        {
+          "domain": "vin",
+          "ruleId": "vin.R1",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        },
+        {
+          "domain": "vin",
+          "ruleId": "vin.R3",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        }
+      ]
     },
     {
       "id": "res-contran-969-2022",
@@ -3729,6 +3795,154 @@
       "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/cbo2002_lista.pdf",
       "note": "Read 2026-12-22 (428 pages; report dated 22/06/2023). Prints codes as NNNN-NN (for example 6125-10). Its 2,694 codes are the same set as mte-cbo-ocupacao. Same site footer as mte-cbo (CC BY-ND 3.0).",
       "citedBy": []
+    },
+    {
+      "id": "stripe-testing-cards",
+      "title": "Stripe: testing (test-mode card numbers)",
+      "issuer": "Stripe",
+      "tier": 2,
+      "status": "read",
+      "url": "https://docs.stripe.com/testing",
+      "note": "Test-mode card numbers published by the provider. Not real cards. Read 2026-12-22 (pt-BR page).",
+      "citedBy": [
+        {
+          "domain": "creditCard",
+          "ruleId": "creditCard.R4",
+          "fnIds": [
+            "creditCard.isValid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wikipedia-vin",
+      "title": "Wikipedia: Vehicle identification number",
+      "issuer": "Wikipedia (public encyclopedia)",
+      "tier": 3,
+      "status": "read",
+      "url": "https://en.wikipedia.org/wiki/Vehicle_identification_number",
+      "note": "Used only for the public example VINs and the article's statement on which one is valid.",
+      "citedBy": [
+        {
+          "domain": "vin",
+          "ruleId": "vin.R2",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        },
+        {
+          "domain": "vin",
+          "ruleId": "vin.R4",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        },
+        {
+          "domain": "vin",
+          "ruleId": "vin.R6",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        },
+        {
+          "domain": "vin",
+          "ruleId": "vin.R7",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        },
+        {
+          "domain": "vin",
+          "ruleId": "vin.R8",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luhn-wikipedia",
+      "title": "Wikipedia: Luhn algorithm",
+      "issuer": "Wikipedia (public encyclopedia)",
+      "tier": 3,
+      "status": "read",
+      "url": "https://en.wikipedia.org/wiki/Luhn_algorithm",
+      "note": "Public description of the Luhn steps (creditCard.R4). Not the ISO/IEC 7812-1 text.",
+      "citedBy": [
+        {
+          "domain": "creditCard",
+          "ruleId": "creditCard.R3",
+          "fnIds": [
+            "creditCard.isValid"
+          ]
+        },
+        {
+          "domain": "creditCard",
+          "ruleId": "creditCard.R4",
+          "fnIds": [
+            "creditCard.isValid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iso-3779",
+      "title": "ISO 3779:2009 (vehicle identification number, content and structure; paid standard, not read)",
+      "issuer": "ISO",
+      "tier": 2,
+      "status": "unconfirmed",
+      "note": "Not read. Paid standard. Cited through dr-a10 only.",
+      "citedBy": [
+        {
+          "domain": "vin",
+          "ruleId": "vin.R2",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abnt-nbr-6066-2022",
+      "title": "ABNT NBR 6066:2022 (gravação do VIN; paid standard, not read)",
+      "issuer": "ABNT",
+      "tier": 2,
+      "status": "unconfirmed",
+      "note": "Not read. Paid standard. Named by Resolução CONTRAN 968/2022, art. 5º, §3º.",
+      "citedBy": [
+        {
+          "domain": "vin",
+          "ruleId": "vin.R4",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        },
+        {
+          "domain": "vin",
+          "ruleId": "vin.R8",
+          "fnIds": [
+            "vin.isValid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibge-cidades-e-estados",
+      "title": "IBGE Cidades e Estados (Capital field of each UF page)",
+      "issuer": "IBGE",
+      "tier": 1,
+      "status": "read",
+      "url": "https://www.ibge.gov.br/cidades-e-estados/ac.html",
+      "note": "Capital field of the 27 UF pages, read 2026-12-22 in the browser. Matches the state.R13 table.",
+      "citedBy": [
+        {
+          "domain": "state",
+          "ruleId": "state.R13",
+          "fnIds": [
+            "state.getCapital"
+          ]
+        }
+      ]
     }
   ]
 }

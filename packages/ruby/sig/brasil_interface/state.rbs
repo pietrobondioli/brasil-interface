@@ -20,6 +20,7 @@ module BrasilInterface
     def self?.get_name_by_code: (value code) -> String?
     def self?.get_code_by_name: (value name) -> String?
     def self?.get_timezone: (value uf) -> String
+    def self?.get_capital: (value uf) -> String
     def self?.list: () -> Array[StateInfo]
     def self?.list_by_region: (value region) -> Array[StateInfo]
     def self?.get_regions: () -> Array[RegionInfo]

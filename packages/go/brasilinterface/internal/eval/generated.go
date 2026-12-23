@@ -17,6 +17,7 @@ import (
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cnpj"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cns"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cpf"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/creditcard"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/csosn"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cst"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/currency"
@@ -38,6 +39,7 @@ import (
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/renavam"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/rg"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/state"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/vin"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/voterid"
 )
 
@@ -358,6 +360,13 @@ var registry = map[string]entry{
 			return nil, err
 		}
 		return cpf.GetInfo(v0)
+	},
+	"creditCard.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return creditcard.IsValid(v0), nil
 	},
 	"csosn.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
@@ -881,6 +890,27 @@ var registry = map[string]entry{
 	"state.getRegions": func(_ []any, _ map[string]any) (any, error) {
 		return state.GetRegions(), nil
 	},
+	"state.getCapital": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return state.GetCapital(v0)
+	},
+	"vin.isValid": func(a []any, o map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		opts, err := enumOpts(o, "mode", map[string]vin.Mode{
+			"permissive": vin.ModePermissive,
+			"strict":     vin.ModeStrict,
+		}, vin.WithMode)
+		if err != nil {
+			return nil, err
+		}
+		return vin.IsValid(v0, opts...), nil
+	},
 	"voterId.isValid": func(a []any, o map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
@@ -959,6 +989,7 @@ var optionKeys = map[string][]string{
 	"cpf.getInfo":                          {},
 	"cpf.isValid":                          {},
 	"cpf.parse":                            {},
+	"creditCard.isValid":                   {},
 	"csosn.isValid":                        {},
 	"cst.isValid":                          {},
 	"currency.convertToWords":              {"fourteen"},
@@ -1018,12 +1049,14 @@ var optionKeys = map[string][]string{
 	"rg.isValid":                           {"checkDigit"},
 	"rg.parse":                             {},
 	"state.getByIbgeCode":                  {},
+	"state.getCapital":                     {},
 	"state.getCodeByName":                  {},
 	"state.getNameByCode":                  {},
 	"state.getRegions":                     {},
 	"state.getTimezone":                    {},
 	"state.list":                           {},
 	"state.listByRegion":                   {},
+	"vin.isValid":                          {"mode"},
 	"voterId.generate":                     {},
 	"voterId.getInfo":                      {},
 	"voterId.isValid":                      {"mode"},
@@ -1075,6 +1108,7 @@ var (
 	_ func(string) (string, error)                                   = cpf.Parse
 	_ func(...cpf.GenerateOption) string                             = cpf.Generate
 	_ func(string) (cpf.Info, error)                                 = cpf.GetInfo
+	_ func(string) bool                                              = creditcard.IsValid
 	_ func(string) bool                                              = csosn.IsValid
 	_ func(string) bool                                              = cst.IsValid
 	_ func(string) (string, error)                                   = currency.Format
@@ -1140,6 +1174,8 @@ var (
 	_ func() []state.Info                                            = state.List
 	_ func(string) ([]state.Info, error)                             = state.ListByRegion
 	_ func() []state.RegionInfo                                      = state.GetRegions
+	_ func(string) (string, error)                                   = state.GetCapital
+	_ func(string, ...vin.IsValidOption) bool                        = vin.IsValid
 	_ func(string, ...voterid.IsValidOption) bool                    = voterid.IsValid
 	_ func(string) (string, error)                                   = voterid.Parse
 	_ func() string                                                  = voterid.Generate

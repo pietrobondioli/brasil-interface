@@ -1,0 +1,7 @@
+module BrasilInterface
+  module CreditCard
+    private def self.luhn?: (String digits) -> bool
+    private def luhn?: (String digits) -> bool
+    SHAPE: Normalise::Shape
+  end
+end

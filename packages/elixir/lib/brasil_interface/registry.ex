@@ -22,6 +22,7 @@ defmodule BrasilInterface.Registry do
     "cnpj" => "Cnpj",
     "cns" => "Cns",
     "cpf" => "Cpf",
+    "creditCard" => "CreditCard",
     "csosn" => "Csosn",
     "cst" => "Cst",
     "currency" => "Currency",
@@ -43,6 +44,7 @@ defmodule BrasilInterface.Registry do
     "renavam" => "Renavam",
     "rg" => "Rg",
     "state" => "State",
+    "vin" => "Vin",
     "voterId" => "VoterId"
   }
   @domains Map.new(@names, fn {id, name} -> {id, Module.concat(__MODULE__, name)} end)
@@ -384,6 +386,20 @@ defmodule BrasilInterface.Registry.Cpf do
 
   def fetch("cpf.getInfo") do
     call = fn [value], _o -> Cpf.get_info(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.CreditCard do
+  @moduledoc false
+
+  alias BrasilInterface.CreditCard
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("creditCard.isValid") do
+    call = fn [value], _o -> CreditCard.valid?(value) end
     {:ok, {call, []}}
   end
 
@@ -904,6 +920,25 @@ defmodule BrasilInterface.Registry.State do
   def fetch("state.getRegions") do
     call = fn [], _o -> State.get_regions() end
     {:ok, {call, []}}
+  end
+
+  def fetch("state.getCapital") do
+    call = fn [uf], _o -> State.get_capital(uf) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Vin do
+  @moduledoc false
+
+  alias BrasilInterface.Vin
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("vin.isValid") do
+    call = fn [value], o -> Vin.valid?(value, o) end
+    {:ok, {call, [mode: [:permissive, :strict]]}}
   end
 
   def fetch(_id), do: :error

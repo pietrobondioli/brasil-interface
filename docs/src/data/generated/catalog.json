@@ -15853,6 +15853,515 @@
       ]
     },
     {
+      "id": "creditCard",
+      "package": "core",
+      "title": {
+        "pt-BR": "Número de cartão de crédito",
+        "en": "Credit card number"
+      },
+      "summary": {
+        "pt-BR": "Número de cartão (PAN) de 12 a 19 dígitos, com o dígito verificador de Luhn. Só checa o formato e o dígito, não a bandeira nem o emissor.",
+        "en": "Card number (PAN) of 12 to 19 digits, with the Luhn check digit. Checks format and digit only, not brand or issuer."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/creditCard/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/creditCard.json",
+      "functions": [
+        {
+          "id": "creditCard.isValid",
+          "domain": "creditCard",
+          "op": "isValid",
+          "slug": "creditcard/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor é um número de cartão válido pelo dígito verificador de Luhn.",
+            "en": "Tells whether the value is a card number that passes the Luhn check digit."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [],
+          "provenanceSources": [
+            {
+              "id": "dr-a17",
+              "title": "Secondary research compilation (Dec 2026), A17 credit cards",
+              "tier": 2,
+              "status": "read"
+            },
+            {
+              "id": "iso-iec-7812-1",
+              "title": "ISO/IEC 7812-1:2017 (paid standard, not read)",
+              "tier": 2,
+              "status": "unconfirmed"
+            },
+            {
+              "id": "luhn-wikipedia",
+              "title": "Wikipedia: Luhn algorithm",
+              "tier": 3,
+              "status": "read"
+            },
+            {
+              "id": "stripe-testing-cards",
+              "title": "Stripe: testing (test-mode card numbers)",
+              "tier": 2,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "creditCard.R1",
+              "anchor": "creditcard-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o valor tem de 12 a 19 dígitos ASCII",
+                "en": "After normalisation the value has 12 to 19 ASCII digits"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a17",
+                  "locator": "A17: \"PANs de 12 a 19 dígitos\"",
+                  "status": "read",
+                  "title": "Secondary research compilation (Dec 2026), A17 credit cards",
+                  "tier": 2
+                },
+                {
+                  "id": "iso-iec-7812-1",
+                  "locator": "not read (paid standard)",
+                  "status": "unconfirmed",
+                  "title": "ISO/IEC 7812-1:2017 (paid standard, not read)",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "creditCard.R2",
+              "anchor": "creditcard-r2",
+              "text": {
+                "pt-BR": "Só o espaço ASCII é separador. Qualquer outro caractere torna o valor inválido",
+                "en": "Only the ASCII space is a separator. Any other character makes the value invalid"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "creditCard.R3",
+              "anchor": "creditcard-r3",
+              "text": {
+                "pt-BR": "O último dígito é o verificador. O valor passa quando a soma S de Luhn (R4) é divisível por 10 (S mod 10 = 0)",
+                "en": "The last digit is the check digit. The value passes when the Luhn sum S (R4) is divisible by 10 (S mod 10 = 0)"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "dr-a17",
+                  "locator": "A17: \"último dígito pelo Algoritmo de Luhn (Módulo 10)\"",
+                  "status": "read",
+                  "title": "Secondary research compilation (Dec 2026), A17 credit cards",
+                  "tier": 2
+                },
+                {
+                  "id": "luhn-wikipedia",
+                  "locator": "Description: sum divisible by 10",
+                  "status": "read",
+                  "title": "Wikipedia: Luhn algorithm",
+                  "tier": 3
+                },
+                {
+                  "id": "iso-iec-7812-1",
+                  "locator": "not read (paid standard)",
+                  "status": "unconfirmed",
+                  "title": "ISO/IEC 7812-1:2017 (paid standard, not read)",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "creditCard.R4",
+              "anchor": "creditcard-r4",
+              "text": {
+                "pt-BR": "Passos de Luhn. Começando pelo dígito mais à direita, dobra-se o segundo, o quarto, o sexto dígito, e assim por diante, sempre contando da direita. Se o dobro passa de 9, subtrai-se 9. S = soma de todos os dígitos depois dessa conta",
+                "en": "Luhn steps. Starting from the rightmost digit, double every second digit, counting from the right (the second, fourth, sixth and so on). If a doubled digit is greater than 9, subtract 9. S = sum of all digits after this step"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "luhn-wikipedia",
+                  "locator": "Description: double every second digit from the right; subtract 9 above 9; sum",
+                  "status": "read",
+                  "title": "Wikipedia: Luhn algorithm",
+                  "tier": 3
+                },
+                {
+                  "id": "stripe-testing-cards",
+                  "locator": "test numbers used as vectors",
+                  "status": "read",
+                  "title": "Stripe: testing (test-mode card numbers)",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "creditCard.R5",
+              "anchor": "creditcard-r5",
+              "text": {
+                "pt-BR": "Um valor só de zeros, com tamanho válido, passa (S = 0). Nenhuma regra o rejeita",
+                "en": "A value of only zeros, with a valid length, passes (S = 0). No rule rejects it"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "creditCard.R6",
+              "anchor": "creditcard-r6",
+              "text": {
+                "pt-BR": "Não há checagem de bandeira, BIN, IIN nem emissor (DEC-117). Um número que passa no Luhn pode não existir",
+                "en": "No check of brand, BIN, IIN or issuer (DEC-117). A number that passes Luhn may not exist"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "creditCard.R7",
+              "anchor": "creditcard-r7",
+              "text": {
+                "pt-BR": "`isValid` devolve `true` quando R1 a R4 valem, e `false` caso contrário. Um valor ruim nunca levanta erro (C-SIG-1)",
+                "en": "`isValid` returns `true` when R1 to R4 hold, and `false` otherwise. A bad value never raises an error (C-SIG-1)"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "creditCard.isValid(value)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "credit_card.is_valid(value)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "CreditCard.isValid(value)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "CreditCard::isValid($value)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "CreditCard.IsValid(value)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "creditcard.IsValid(value)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "credit_card::is_valid(value)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "CreditCard.valid?(value)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "credit_card.isValid(value)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "CreditCard.valid?(value)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili credit-card is-valid <value>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { creditCard } from \"@brasil-interface/core\";\n\ncreditCard.isValid(\"424242424242\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import credit_card\n\ncredit_card.is_valid(\"424242424242\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.CreditCard;\n\nCreditCard.isValid(\"424242424242\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\CreditCard;\n\nCreditCard::isValid(\"424242424242\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nCreditCard.IsValid(\"424242424242\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/creditcard\"\n\ncreditcard.IsValid(\"424242424242\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::credit_card;\n\ncredit_card::is_valid(\"424242424242\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::CreditCard.valid?(\"424242424242\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/credit_card.dart' as credit_card;\n\ncredit_card.isValid(\"424242424242\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.CreditCard\n\nCreditCard.valid?(\"424242424242\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili credit-card is-valid 424242424242 --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"4242424242424242\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"5555555555554444\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"378282246310005\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"6011111111111117\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"3566002020360505\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"4000056655665556\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"4000000000000002\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"4242 4242 4242 4242\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"4242-4242-4242-4242\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"4242424242424243\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"424242424242\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"42424242424\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"4242424242424242428\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"42424242424242424242\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"0000000000000000\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"4242a42424242424\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"4242424242424242                                           … (318 chars)"
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"4242\\n4242424242424242\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "csosn",
       "package": "core",
       "title": {
@@ -45182,6 +45691,861 @@
               "result": "[{\"code\": \"CO\", \"name\": \"Centro-Oeste\"}, {\"code\": \"N\", \"name\": \"Norte\"}, {\"code\": \"NE\", \"name\": \"Nordeste\"}, {\"code\": \"S\", \"name\": \"Sul\"}, {\"code\": \"SE\", \"name\": \"Sudeste\"}]",
               "isError": false,
               "sourceKind": "official",
+              "curated": true
+            }
+          ]
+        },
+        {
+          "id": "state.getCapital",
+          "domain": "state",
+          "op": "getCapital",
+          "slug": "state/getcapital",
+          "kind": "lookup",
+          "package": "core",
+          "provenance": "official",
+          "mcpTool": "lookup",
+          "canFail": true,
+          "summary": {
+            "pt-BR": "Capital da UF, como nome de município. Levanta para UF desconhecida.",
+            "en": "Capital of the UF, as a municipality name. Raises for an unknown UF."
+          },
+          "returns": "string",
+          "params": [
+            {
+              "name": "uf",
+              "type": "string"
+            }
+          ],
+          "options": [],
+          "errors": [
+            {
+              "kind": "invalid_argument",
+              "description": {
+                "pt-BR": "um parâmetro que não é o valor (opção, UF, data) está errado. É erro de programação.",
+                "en": "a parameter other than the value (option, UF, date) is wrong. It is a programming error.",
+                "es": "un parámetro distinto del valor (opción, UF, fecha) es incorrecto. Es un error de programación."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "ibge-cidades-e-estados",
+              "title": "IBGE Cidades e Estados (Capital field of each UF page)",
+              "tier": 1,
+              "status": "read"
+            }
+          ],
+          "rules": [
+            {
+              "id": "state.R5",
+              "anchor": "state-r5",
+              "text": {
+                "pt-BR": "Sigla que não é texto, ou não é uma das 27, levanta `invalid_argument` com o campo `uf`",
+                "en": "An abbreviation that is not text, or is not one of the 27, raises `invalid_argument` with field `uf`"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "state.R13",
+              "anchor": "state-r13",
+              "text": {
+                "pt-BR": "Cada UF tem a capital da coluna `capital` de `data.states`, conforme o campo Capital da página da UF no IBGE Cidades e Estados. Os nomes conferem com o DTB 2025",
+                "en": "Each UF has the capital in the `capital` column of `data.states`, as in the Capital field of the UF page on IBGE Cidades e Estados. The names match DTB 2025"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "ibge-cidades-e-estados",
+                  "locator": "campo Capital de cada página de UF",
+                  "status": "read",
+                  "title": "IBGE Cidades e Estados (Capital field of each UF page)",
+                  "tier": 1
+                }
+              ]
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "state.getCapital(uf)"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "state.get_capital(uf)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "State.getCapital(uf)"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "State::getCapital($uf)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "State.GetCapital(uf)"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "state.GetCapital(uf)"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "state::get_capital(uf)"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "State.get_capital(uf)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "state.getCapital(uf)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "State.get_capital(uf)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili state get-capital <uf>"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { state } from \"@brasil-interface/core\";\n\nstate.getCapital(\"SP\"); // \"São Paulo\""
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import state\n\nstate.get_capital(\"SP\")  # \"São Paulo\""
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.State;\n\nState.getCapital(\"SP\"); // \"São Paulo\""
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\State;\n\nState::getCapital(\"SP\"); // \"São Paulo\""
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nState.GetCapital(\"SP\"); // \"São Paulo\""
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/state\"\n\nstate.GetCapital(\"SP\")  // \"São Paulo\""
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::state;\n\nstate::get_capital(\"SP\")  // \"São Paulo\""
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::State.get_capital(\"SP\")  # => \"São Paulo\""
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/state.dart' as state;\n\nstate.getCapital(\"SP\"); // \"São Paulo\""
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.State\n\nState.get_capital(\"SP\")  # \"São Paulo\""
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili state get-capital SP --json\n# \"São Paulo\""
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"SP\""
+              ],
+              "options": null,
+              "result": "\"São Paulo\"",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"DF\""
+              ],
+              "options": null,
+              "result": "\"Brasília\"",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"AC\""
+              ],
+              "options": null,
+              "result": "\"Rio Branco\"",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"AM\""
+              ],
+              "options": null,
+              "result": "\"Manaus\"",
+              "isError": false,
+              "sourceKind": "official",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"ZZ\""
+              ],
+              "options": null,
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"SP                                                         … (304 chars)"
+              ],
+              "options": null,
+              "result": "\"São Paulo\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vin",
+      "package": "core",
+      "title": {
+        "pt-BR": "VIN (chassi)",
+        "en": "VIN (vehicle identification number)"
+      },
+      "summary": {
+        "pt-BR": "Número de 17 caracteres que identifica um veículo. Checa formato e código de ano; o modo strict confere o dígito verificador da 9.ª posição.",
+        "en": "17-character number that identifies a vehicle. Checks format and model year code; strict mode checks the 9th-position check digit."
+      },
+      "proofFile": null,
+      "proofUrl": null,
+      "behaviourUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/domains/vin/rules.pt-br.md",
+      "casesUrl": "https://github.com/pietrobondioli/brasil-interface/blob/main/spec/cases/vin.json",
+      "functions": [
+        {
+          "id": "vin.isValid",
+          "domain": "vin",
+          "op": "isValid",
+          "slug": "vin/isvalid",
+          "kind": "predicate",
+          "package": "core",
+          "provenance": "consensus",
+          "mcpTool": "validate",
+          "canFail": false,
+          "summary": {
+            "pt-BR": "Diz se o valor é um VIN válido: 17 caracteres, código de ano válido e, no modo strict, dígito verificador.",
+            "en": "Tells whether the value is a valid VIN: 17 characters, a valid model year code, and in strict mode the check digit."
+          },
+          "returns": "bool",
+          "params": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "options": [
+            {
+              "name": "mode",
+              "type": "enum<permissive,strict>",
+              "default": "permissive",
+              "rule": "vin.R5"
+            }
+          ],
+          "errors": [
+            {
+              "kind": "invalid_argument",
+              "description": {
+                "pt-BR": "um parâmetro que não é o valor (opção, UF, data) está errado. É erro de programação.",
+                "en": "a parameter other than the value (option, UF, date) is wrong. It is a programming error.",
+                "es": "un parámetro distinto del valor (opción, UF, fecha) es incorrecto. Es un error de programación."
+              }
+            }
+          ],
+          "provenanceSources": [
+            {
+              "id": "res-contran-968-2022",
+              "title": "Resolução CONTRAN 968/2022 (VIN)",
+              "tier": 1,
+              "status": "read"
+            },
+            {
+              "id": "wikipedia-vin",
+              "title": "Wikipedia: Vehicle identification number",
+              "tier": 3,
+              "status": "read"
+            },
+            {
+              "id": "dr-a10",
+              "title": "Secondary research compilation (Dec 2026), A10 plates and VIN",
+              "tier": 2,
+              "status": "read"
+            },
+            {
+              "id": "iso-3779",
+              "title": "ISO 3779:2009 (vehicle identification number, content and structure; paid standard, not read)",
+              "tier": 2,
+              "status": "unconfirmed"
+            },
+            {
+              "id": "abnt-nbr-6066-2022",
+              "title": "ABNT NBR 6066:2022 (gravação do VIN; paid standard, not read)",
+              "tier": 2,
+              "status": "unconfirmed"
+            }
+          ],
+          "rules": [
+            {
+              "id": "vin.R1",
+              "anchor": "vin-r1",
+              "text": {
+                "pt-BR": "Depois da normalização, o VIN tem 17 caracteres",
+                "en": "After normalisation the VIN has 17 characters"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "res-contran-968-2022",
+                  "locator": "art. 3º, I (17 caracteres)",
+                  "status": "read",
+                  "title": "Resolução CONTRAN 968/2022 (VIN)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "vin.R2",
+              "anchor": "vin-r2",
+              "text": {
+                "pt-BR": "Os caracteres são `A`-`H`, `J`-`N`, `P`, `R`-`Z` e `0`-`9`. As letras I, O e Q não são usadas",
+                "en": "Characters are `A`-`H`, `J`-`N`, `P`, `R`-`Z` and `0`-`9`. Letters I, O and Q are not used"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "wikipedia-vin",
+                  "locator": "\"Transliterating the numbers\": I, O and Q are not allowed in a valid VIN",
+                  "status": "read",
+                  "title": "Wikipedia: Vehicle identification number",
+                  "tier": 3
+                },
+                {
+                  "id": "dr-a10",
+                  "locator": "seção A10, citando a ISO 3779",
+                  "status": "read",
+                  "title": "Secondary research compilation (Dec 2026), A10 plates and VIN",
+                  "tier": 2
+                },
+                {
+                  "id": "iso-3779",
+                  "locator": "not read (paid standard)",
+                  "status": "unconfirmed",
+                  "title": "ISO 3779:2009 (vehicle identification number, content and structure; paid standard, not read)",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "vin.R3",
+              "anchor": "vin-r3",
+              "text": {
+                "pt-BR": "A 10.ª posição é o código do ano-modelo, e pode ser alfanumérica. A biblioteca não confere o código com o ano de fabricação, porque a entrada não traz esse ano",
+                "en": "The 10th position is the model year code and may be alphanumeric. The library does not check the code against the manufacture year, because the input does not carry it"
+              },
+              "provenance": "official",
+              "sources": [
+                {
+                  "id": "res-contran-968-2022",
+                  "locator": "art. 5º, §§3º e 4º; Anexo, 3.1.3",
+                  "status": "read",
+                  "title": "Resolução CONTRAN 968/2022 (VIN)",
+                  "tier": 1
+                }
+              ]
+            },
+            {
+              "id": "vin.R4",
+              "anchor": "vin-r4",
+              "text": {
+                "pt-BR": "Os códigos de ano aceitos na 10.ª posição são `A`-`H`, `J`-`N`, `P`, `R`-`T`, `V`-`Y` e `1`-`9` (30 códigos). U, Z e 0 não são códigos de ano",
+                "en": "Model year codes accepted in the 10th position are `A`-`H`, `J`-`N`, `P`, `R`-`T`, `V`-`Y` and `1`-`9` (30 codes). U, Z and 0 are not model year codes"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "wikipedia-vin",
+                  "locator": "\"Model year encoding\": U, Z and digit 0 are not used for the model year code",
+                  "status": "read",
+                  "title": "Wikipedia: Vehicle identification number",
+                  "tier": 3
+                },
+                {
+                  "id": "abnt-nbr-6066-2022",
+                  "locator": "not read (paid standard)",
+                  "status": "unconfirmed",
+                  "title": "ABNT NBR 6066:2022 (gravação do VIN; paid standard, not read)",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "vin.R5",
+              "anchor": "vin-r5",
+              "text": {
+                "pt-BR": "Modo `permissive` (padrão): `isValid` devolve `true` quando R1 a R4 valem, sem checar a 9.ª posição. Caso contrário devolve `false`",
+                "en": "Mode `permissive` (default): `isValid` returns `true` when R1 to R4 hold, without checking the 9th position. Otherwise it returns `false`"
+              },
+              "provenance": "convention",
+              "sources": []
+            },
+            {
+              "id": "vin.R6",
+              "anchor": "vin-r6",
+              "text": {
+                "pt-BR": "Modo `strict`: além de R1 a R4, a 9.ª posição tem de ser igual ao dígito de R7. Se não bater, devolve `false`",
+                "en": "Mode `strict`: besides R1 to R4, the 9th position must equal the digit from R7. If it does not match, it returns `false`"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "wikipedia-vin",
+                  "locator": "\"North American check digits\" and \"Check-digit calculation\"",
+                  "status": "read",
+                  "title": "Wikipedia: Vehicle identification number",
+                  "tier": 3
+                },
+                {
+                  "id": "dr-a10",
+                  "locator": "seção A10: pesos e regra do X, citando a ISO 3779",
+                  "status": "read",
+                  "title": "Secondary research compilation (Dec 2026), A10 plates and VIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "vin.R7",
+              "anchor": "vin-r7",
+              "text": {
+                "pt-BR": "Dígito de R6. Cada caractere vira um valor (R8) e é multiplicado pelo peso da sua posição. Pesos: 8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2 (posições 1 a 17). S = soma. r = S mod 11. Dígito = `X` se r = 10, senão r. A posição 9 tem peso 0",
+                "en": "Digit for R6. Each character becomes a value (R8) and is multiplied by its position weight. Weights: 8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2 (positions 1 to 17). S = sum. r = S mod 11. Digit = `X` if r = 10, else r. Position 9 has weight 0"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "wikipedia-vin",
+                  "locator": "\"Weights used in calculation\" table; worked example 1M8GDM9AXKP042788",
+                  "status": "read",
+                  "title": "Wikipedia: Vehicle identification number",
+                  "tier": 3
+                },
+                {
+                  "id": "dr-a10",
+                  "locator": "seção A10: pesos, mod 11, X",
+                  "status": "read",
+                  "title": "Secondary research compilation (Dec 2026), A10 plates and VIN",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "vin.R8",
+              "anchor": "vin-r8",
+              "text": {
+                "pt-BR": "Valor de cada caractere: dígitos valem o próprio número. Letras: A1 B2 C3 D4 E5 F6 G7 H8 J1 K2 L3 M4 N5 P7 R9 S2 T3 U4 V5 W6 X7 Y8 Z9",
+                "en": "Value of each character: digits are their own number. Letters: A1 B2 C3 D4 E5 F6 G7 H8 J1 K2 L3 M4 N5 P7 R9 S2 T3 U4 V5 W6 X7 Y8 Z9"
+              },
+              "provenance": "consensus",
+              "sources": [
+                {
+                  "id": "wikipedia-vin",
+                  "locator": "\"Transliterating the numbers\" chart; \"S is 2, and not 1\"",
+                  "status": "read",
+                  "title": "Wikipedia: Vehicle identification number",
+                  "tier": 3
+                },
+                {
+                  "id": "abnt-nbr-6066-2022",
+                  "locator": "not read (paid standard)",
+                  "status": "unconfirmed",
+                  "title": "ABNT NBR 6066:2022 (gravação do VIN; paid standard, not read)",
+                  "tier": 2
+                }
+              ]
+            },
+            {
+              "id": "vin.R9",
+              "anchor": "vin-r9",
+              "text": {
+                "pt-BR": "A 9.ª posição não é conferida no modo `permissive`. O texto lido da Resolução não exige dígito verificador",
+                "en": "The 9th position is not checked in `permissive` mode. The Resolution text read does not require a check digit"
+              },
+              "provenance": "convention",
+              "sources": []
+            }
+          ],
+          "signatures": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "signature": "vin.isValid(value, { mode: … })"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "signature": "vin.is_valid(value, mode=…)"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "signature": "Vin.isValid(value, Vin.IsValidOptions.builder().mode(…).build())"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "signature": "Vin::isValid($value, mode: …)"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "signature": "Vin.IsValid(value, new Vin.IsValidOptions { Mode = … })"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "signature": "vin.IsValid(value, vin.WithMode(…))"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "signature": "vin::is_valid_with(value, vin::IsValidOptions { mode: …, ..Default::default() })"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "signature": "Vin.valid?(value, mode: …)"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "signature": "vin.isValid(value, mode: …)"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "signature": "Vin.valid?(value, mode: …)"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "signature": "brasili vin is-valid <value> [--mode <permissive|strict>]"
+            }
+          ],
+          "snippets": [
+            {
+              "lang": "ts",
+              "label": "TypeScript",
+              "codeLang": "ts",
+              "code": "import { vin } from \"@brasil-interface/core\";\n\nvin.isValid(\"5GZCZ43D13S812715\"); // true"
+            },
+            {
+              "lang": "python",
+              "label": "Python",
+              "codeLang": "python",
+              "code": "from brasil_interface import vin\n\nvin.is_valid(\"5GZCZ43D13S812715\")  # true"
+            },
+            {
+              "lang": "java",
+              "label": "Java",
+              "codeLang": "java",
+              "code": "import br.com.brasilinterface.Vin;\n\nVin.isValid(\"5GZCZ43D13S812715\"); // true"
+            },
+            {
+              "lang": "php",
+              "label": "PHP",
+              "codeLang": "php",
+              "code": "use BrasilInterface\\Vin;\n\nVin::isValid(\"5GZCZ43D13S812715\"); // true"
+            },
+            {
+              "lang": "csharp",
+              "label": "C#",
+              "codeLang": "csharp",
+              "code": "using BrasilInterface;\n\nVin.IsValid(\"5GZCZ43D13S812715\"); // true"
+            },
+            {
+              "lang": "go",
+              "label": "Go",
+              "codeLang": "go",
+              "code": "import \"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/vin\"\n\nvin.IsValid(\"5GZCZ43D13S812715\")  // true"
+            },
+            {
+              "lang": "rust",
+              "label": "Rust",
+              "codeLang": "rust",
+              "code": "use brasil_interface::vin;\n\nvin::is_valid(\"5GZCZ43D13S812715\")  // true"
+            },
+            {
+              "lang": "ruby",
+              "label": "Ruby",
+              "codeLang": "ruby",
+              "code": "require \"brasil_interface\"\n\nBrasilInterface::Vin.valid?(\"5GZCZ43D13S812715\")  # => true"
+            },
+            {
+              "lang": "dart",
+              "label": "Dart",
+              "codeLang": "dart",
+              "code": "import 'package:brasil_interface/vin.dart' as vin;\n\nvin.isValid(\"5GZCZ43D13S812715\"); // true"
+            },
+            {
+              "lang": "elixir",
+              "label": "Elixir",
+              "codeLang": "elixir",
+              "code": "alias BrasilInterface.Vin\n\nVin.valid?(\"5GZCZ43D13S812715\")  # true"
+            },
+            {
+              "lang": "cli",
+              "label": "CLI",
+              "codeLang": "bash",
+              "code": "brasili vin is-valid 5GZCZ43D13S812715 --json\n# true"
+            }
+          ],
+          "examples": [
+            {
+              "args": [
+                "\"5GZCZ43D13S812715\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"5GZCZ43D13S812715\""
+              ],
+              "options": "{\"mode\": \"strict\"}",
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"SGZCZ43D13S812715\""
+              ],
+              "options": "{\"mode\": \"strict\"}",
+              "result": "false",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"SGZCZ43D13S812715\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1M8GDM9AXKP042788\""
+              ],
+              "options": "{\"mode\": \"strict\"}",
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"WP0ZZZ99ZTS392124\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"WP0ZZZ99ZTS392124\""
+              ],
+              "options": "{\"mode\": \"strict\"}",
+              "result": "false",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"KLATF08Y1VB363636\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"KLATF08Y1VB363636\""
+              ],
+              "options": "{\"mode\": \"strict\"}",
+              "result": "false",
+              "isError": false,
+              "sourceKind": "secondary",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"1M8GDM9A0KP042788\""
+              ],
+              "options": null,
+              "result": "true",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"1M8GDM9A0KP042788\""
+              ],
+              "options": "{\"mode\": \"strict\"}",
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1M8GDM9AXKP04278\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"1M8GDM9AIKP042788\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"1M8GDM9AXUP042788\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"1m8gdm9axkp042788\""
+              ],
+              "options": "{\"mode\": \"strict\"}",
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"1M8GDM9A XKP042788\""
+              ],
+              "options": "{\"mode\": \"strict\"}",
+              "result": "true",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"1M8GDM9AXKP042788\""
+              ],
+              "options": "{\"mode\": \"loose\"}",
+              "result": "invalid_argument",
+              "isError": true,
+              "sourceKind": "convention",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"1M8GDM9AXKP042788                                          … (319 chars)"
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"1M8GDM9A\\nXKP042788\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "convention",
               "curated": true
             }
           ]

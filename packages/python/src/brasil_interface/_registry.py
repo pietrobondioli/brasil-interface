@@ -20,6 +20,7 @@ from brasil_interface import (
     cnpj,
     cns,
     cpf,
+    credit_card,
     csosn,
     cst,
     currency,
@@ -41,6 +42,7 @@ from brasil_interface import (
     renavam,
     rg,
     state,
+    vin,
     voter_id,
 )
 from brasil_interface._json import record
@@ -225,6 +227,10 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     ),
     "cpf.getInfo": Entry(
         lambda a, _o: cpf.get_info(a[0]),
+        (),
+    ),
+    "creditCard.isValid": Entry(
+        lambda a, _o: credit_card.is_valid(a[0]),
         (),
     ),
     "csosn.isValid": Entry(
@@ -486,6 +492,14 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     "state.getRegions": Entry(
         lambda _a, _o: state.get_regions(),
         (),
+    ),
+    "state.getCapital": Entry(
+        lambda a, _o: state.get_capital(a[0]),
+        (),
+    ),
+    "vin.isValid": Entry(
+        lambda a, o: vin.is_valid(a[0], **o),
+        ("mode",),
     ),
     "voterId.isValid": Entry(
         lambda a, o: voter_id.is_valid(a[0], **o),
