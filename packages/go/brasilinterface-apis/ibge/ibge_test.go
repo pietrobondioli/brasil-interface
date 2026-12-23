@@ -6,6 +6,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	apis "github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis"
@@ -269,6 +270,22 @@ func TestNilContextIsRefused(t *testing.T) {
 }
 
 // A code that is not UTF-8 is invalid_input, and no request is sent (DEC-342).
+// TestCodeOver256IsInvalidArgumentBeforeTheTrim: 257 code points are refused, though the trim would
+// leave a code (C-NORM-8).
+func TestCodeOver256IsInvalidArgumentBeforeTheTrim(t *testing.T) {
+	t.Parallel()
+	s := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, _ *http.Request) {
+		t.Error("a request was sent for a code over 256 code points")
+	}))
+	t.Cleanup(s.Close)
+	code := strings.Repeat(" ", 250) + "3550308"
+	_, err := ibge.GetMunicipality(context.Background(), code, apis.WithBaseUrl(s.URL))
+	var e *apis.Error
+	if !errors.As(err, &e) || e.Kind != apis.KindInvalidArgument || e.Rule != "C-NORM-8" {
+		t.Errorf("GetMunicipality(257 code points) = %v; want invalid_argument on C-NORM-8", err)
+	}
+}
+
 func TestCodeThatIsNotUTF8IsInvalidInputBeforeAnyRequest(t *testing.T) {
 	t.Parallel()
 	s := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, _ *http.Request) {

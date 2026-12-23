@@ -122,12 +122,42 @@ func valueOr[T any](v *T, def T) T {
 	return *v
 }
 
-// absoluteHTTP reports whether v is an absolute http or https URL with a host and no query or fragment (C-NET-2).
+// absoluteHTTP reports whether v is an absolute http or https URL with a host and no query, fragment or
+// backslash (C-NET-2). Its authority names one host and a port, and its path has no dot segment (DEC-348, DEC-350).
 // url.Parse keeps a bare "?" as ForceQuery and drops a bare "#", so the check is on the text.
 func absoluteHTTP(v string) bool {
 	u, err := url.Parse(v)
-	return err == nil && asciiFrom('!', v) && !strings.ContainsAny(v, "?#") &&
-		(u.Scheme == "http" || u.Scheme == "https") && u.Hostname() != "" && realPort(u.Port())
+	_, rest, _ := strings.Cut(v, "://")
+	authority, path, _ := strings.Cut(rest, "/")
+	return err == nil && asciiFrom('!', v) && !strings.ContainsAny(v, "?#\\") &&
+		(u.Scheme == "http" || u.Scheme == "https") && u.Hostname() != "" &&
+		namesOneHost(authority) && !hasDotSegment(path)
+}
+
+// namesOneHost reports whether an authority is one host and an optional port: no user info, no % in the host, and a
+// port of 1 to 5 digits with no leading zero, up to 65535. An empty port is refused.
+func namesOneHost(authority string) bool {
+	if strings.ContainsAny(authority, "@%") {
+		return false
+	}
+	i := strings.LastIndexByte(authority, ':')
+	if i < 0 || strings.IndexByte(authority[i:], ']') >= 0 {
+		return true // no port, or an IPv6 literal without one
+	}
+	port := authority[i+1:]
+	n, err := strconv.ParseUint(port, 10, 16)
+	return err == nil && port[0] != '0' && n > 0
+}
+
+// hasDotSegment reports whether a path has a `.` or `..` segment, with its dots percent-encoded or not (DEC-348).
+func hasDotSegment(path string) bool {
+	dots := strings.NewReplacer("%2e", ".", "%2E", ".")
+	for _, seg := range strings.Split(path, "/") {
+		if plain := dots.Replace(seg); plain == "." || plain == ".." {
+			return true
+		}
+	}
+	return false
 }
 
 // escapeBadPercents writes each % that does not start an escape as %25, so the URL parser reads it as text
@@ -146,12 +176,6 @@ func escapeBadPercents(v string) string {
 
 func isHex(c byte) bool {
 	return strings.IndexByte("0123456789abcdefABCDEF", c) >= 0
-}
-
-// realPort reports whether port is empty, for the default one, or 1 to 65535.
-func realPort(port string) bool {
-	n, err := strconv.ParseUint(port, 10, 16)
-	return port == "" || err == nil && n > 0
 }
 
 // asciiFrom reports whether every byte of v is from first to "~". A line break could start another header.
@@ -224,7 +248,10 @@ func (c *Client) reply(resp *http.Response) (Reply, bool, error) {
 	switch {
 	case status == http.StatusTooManyRequests:
 		e := c.Error(apis.KindRateLimited, "C-ERR-2", "HTTP 429")
-		e.RetryAfter = retryAfter(resp.Header.Get("Retry-After"))
+		// Two Retry-After headers give no wait (DEC-343).
+		if values := resp.Header.Values("Retry-After"); len(values) == 1 {
+			e.RetryAfter = retryAfter(values[0])
+		}
 		return Reply{}, false, e
 	case status == http.StatusNotFound || (status >= 200 && status < 300):
 		return c.readReply(resp)
@@ -352,11 +379,11 @@ func retryAfter(header string) *time.Duration {
 // The three forms of an HTTP date (RFC 9110, section 5.6.7). Only the second has a two-digit year. The names are
 // English and the forms are exact, so no locale or time zone is read.
 var httpDates = [...]*regexp.Regexp{
-	regexp.MustCompile(`^[A-Z][a-z]{2}, (?P<day>\d{2}) (?P<month>[A-Z][a-z]{2}) (?P<year>\d{4}) ` +
-		`(?P<time>\d{2}:\d{2}:\d{2}) GMT$`),
-	regexp.MustCompile(`^[A-Z][a-z]{5,8}, (?P<day>\d{2})-(?P<month>[A-Z][a-z]{2})-(?P<year>\d{2}) ` +
-		`(?P<time>\d{2}:\d{2}:\d{2}) GMT$`),
-	regexp.MustCompile(`^[A-Z][a-z]{2} (?P<month>[A-Z][a-z]{2}) (?P<day>[ \d]\d) ` +
+	regexp.MustCompile(`^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), (?P<day>\d{2}) (?P<month>[A-Z][a-z]{2}) ` +
+		`(?P<year>\d{4}) (?P<time>\d{2}:\d{2}:\d{2}) GMT$`),
+	regexp.MustCompile(`^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), (?P<day>\d{2})-` +
+		`(?P<month>[A-Z][a-z]{2})-(?P<year>\d{2}) (?P<time>\d{2}:\d{2}:\d{2}) GMT$`),
+	regexp.MustCompile(`^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (?P<month>[A-Z][a-z]{2}) (?P<day>[ \d]\d) ` +
 		`(?P<time>\d{2}:\d{2}:\d{2}) (?P<year>\d{4})$`),
 }
 

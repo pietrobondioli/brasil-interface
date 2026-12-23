@@ -22,6 +22,9 @@ var sevenDigits = regexp.MustCompile(`^\d{7}$`)
 // codeOf is the code of a call, trimmed and of seven digits (ibge.R2). Bytes that are not UTF-8 are invalid_input
 // before any request (C-NORM-1).
 func codeOf(function, code string) (string, error) {
+	if client.OverCap(code) {
+		return "", client.Refuse(function, apis.KindInvalidArgument, "code", "C-NORM-8", "code is over 256 code points")
+	}
 	if !utf8.ValidString(code) {
 		return "", client.Refuse(function, apis.KindInvalidInput, "code", "C-NORM-1", "code is not valid text")
 	}

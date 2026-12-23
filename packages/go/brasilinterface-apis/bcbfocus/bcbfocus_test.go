@@ -130,7 +130,7 @@ func TestGetExpectationsRefusesBadIndicatorsBeforeAnyRequest(t *testing.T) {
 		kind      apis.Kind
 		field     string
 	}{
-		{"over 256", strings.Repeat("x", 257), nil, apis.KindInvalidInput, indicatorField},
+		{"over 256", strings.Repeat("x", 257), nil, apis.KindInvalidArgument, indicatorField},
 		{"not text", "I\xffPCA", nil, apis.KindInvalidInput, indicatorField},
 		{"only spaces", "  \u3000 ", nil, apis.KindInvalidArgument, indicatorField},
 		{"timeout zero", ipcaName, []apis.Option{apis.WithTimeout(0)}, apis.KindInvalidArgument, "timeout"},

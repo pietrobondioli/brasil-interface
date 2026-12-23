@@ -61,7 +61,7 @@ func TestLeapSecondIsNoWait(t *testing.T) { // DEC-344
 
 func TestBaseURLCharactersReachTheServiceAsGiven(t *testing.T) { // DEC-348
 	t.Parallel()
-	for _, path := range []string{"/a{b}|c^d`e\"f<g>h\\i", "/p%zz"} {
+	for _, path := range []string{"/a{b}|c^d`e\"f<g>hi", "/p%zz"} {
 		got := make(chan string, 1)
 		s, _ := server(t, func(w http.ResponseWriter, r *http.Request) {
 			got <- r.URL.Path
