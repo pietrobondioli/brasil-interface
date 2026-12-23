@@ -16,6 +16,9 @@ final class ServiceItem
     private const SEPARATORS = ' ';
     private const PATTERN = '/\A(?:[1-9]|[1-3][0-9]|40)\.[0-9]{2}\z/';
 
+    /** @var array<array-key, string>|null the description of each subitem, built on first use */
+    private static ?array $descriptions = null;
+
     /**
      * Whether the value is one of the 200 subitems with a wording (serviceItem.R2).
      */
@@ -31,12 +34,8 @@ final class ServiceItem
         if ($s === null) {
             return null;
         }
-        foreach (ServiceItemData::SUBITEMS as [$code, $description]) {
-            if ($code === $s) {
-                return new ServiceItemInfo($code, $description);
-            }
-        }
+        self::$descriptions ??= \array_column(ServiceItemData::SUBITEMS, 1, 0);
 
-        return null;
+        return isset(self::$descriptions[$s]) ? new ServiceItemInfo($s, self::$descriptions[$s]) : null;
     }
 }

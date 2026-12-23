@@ -14,6 +14,9 @@ final class Cid10
     private const PATTERN = '/\A[A-Z][0-9]{2}[0-9]?\z/';
     private const FULL_LENGTH = 4; // a subcategory, with its subdivision digit
 
+    /** @var array<string, Cid10Info>|null the record of each code, built on first use */
+    private static ?array $rowsByCode = null;
+
     /** Whether the value is a code of the CID-10 list (cid10.R1 to cid10.R3). Never throws for the value. */
     public static function isValid(string $value): bool
     {
@@ -75,12 +78,19 @@ final class Cid10
     /** The record of a code of the list, or null when it is not there. */
     private static function find(string $code): ?Cid10Info
     {
-        foreach (Cid10Data::CID10 as [$rowCode, $description, $classif, $restrSexo, $causaObito]) {
-            if ($rowCode === $code) {
-                return new Cid10Info($rowCode, $description, $classif, $restrSexo, $causaObito);
+        return self::rowsByCode()[$code] ?? null;
+    }
+
+    /** @return array<string, Cid10Info> */
+    private static function rowsByCode(): array
+    {
+        if (self::$rowsByCode === null) {
+            self::$rowsByCode = [];
+            foreach (Cid10Data::CID10 as [$code, $description, $classif, $restrSexo, $causaObito]) {
+                self::$rowsByCode[$code] = new Cid10Info($code, $description, $classif, $restrSexo, $causaObito);
             }
         }
 
-        return null;
+        return self::$rowsByCode;
     }
 }
