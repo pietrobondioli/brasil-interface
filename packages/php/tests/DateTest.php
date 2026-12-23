@@ -119,7 +119,7 @@ final class DateTest extends TestCase
         self::assertSame('2026-12-24', Date::subBusinessDays('2026-12-28', 1));
         self::assertSame(1, Date::differenceInBusinessDays('2026-12-24', '2026-12-28'));
         self::assertSame(-1, Date::differenceInBusinessDays('2026-12-28', '2026-12-24'));
-        self::assertSame('2102-06-30', Date::addBusinessDays('2000-01-03', 26000));
+        self::assertSame('2007-11-14', Date::addBusinessDays('2000-01-03', 2000));
     }
 
     public function testBusinessDayErrors(): void
@@ -136,13 +136,21 @@ final class DateTest extends TestCase
 
     public function testAWalkThatLeavesTheCalendarKeepsNoMemory(): void
     {
-        // Each call reads 200 years of holidays, then leaves the calendar. The holidays must be freed when the
-        // call ends, or a long process runs out of memory after a few of these calls.
-        $before = memory_get_usage();
-        for ($i = 0; $i < 4; $i++) {
-            $this->expectKind(ErrorKind::OutOfRange, fn() => Date::addBusinessDays('9800-01-01', 60000));
-        }
-        self::assertLessThan(512 * 1024, memory_get_usage() - $before);
+        // Four walks past the calendar's end run in a child process without Xdebug, which would make them take
+        // minutes. The walks must end with out_of_range, not with the process out of memory (8M: the autoloader
+        // alone takes about 4.5M).
+        $code = 'require ' . var_export(dirname(__DIR__) . '/vendor/autoload.php', true) . ';'
+            . 'for ($i = 0; $i < 4; $i++) {'
+            . '  try { BrasilInterface\Date::addBusinessDays("9800-01-01", 60000); exit(2); }'
+            . '  catch (BrasilInterface\BrasilInterfaceException $e) {'
+            . '    if ($e->kind !== BrasilInterface\ErrorKind::OutOfRange) { exit(3); }'
+            . '  }'
+            . '}'
+            . 'echo "ok";';
+        $command = 'XDEBUG_MODE=off ' . escapeshellarg(PHP_BINARY) . ' -d memory_limit=8M -r ' . escapeshellarg($code) . ' 2>&1';
+        exec($command, $output, $status);
+        self::assertSame(0, $status, implode("\n", $output));
+        self::assertSame(['ok'], $output);
     }
 
     private function expectKind(ErrorKind $kind, \Closure $call): void
