@@ -129,5 +129,20 @@ void main() {
         },
       },
     );
+    expect(
+      respond(
+        '{"fn": "vin.isValid", "args": ["1M8GDM9AXKP042788"], '
+        '"options": {"mode": "loose"}}',
+      ),
+      {
+        'error': {
+          'kind': 'invalid_argument',
+          'function': 'vin.isValid',
+          'message': isNotEmpty,
+          'rule': 'vin.R5',
+          'field': 'mode',
+        },
+      },
+    );
   });
 }
