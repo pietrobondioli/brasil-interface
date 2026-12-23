@@ -71,8 +71,7 @@ async function windowPoints(client: Client, path: string): Promise<SeriesPoint[]
 async function series(
   fn: string,
   code: number,
-  startDate: string,
-  endDate: string,
+  [startDate, endDate]: readonly [string, string],
   options: ClientOptions | undefined,
 ): Promise<readonly SeriesPoint[]> {
   const client = clientOf(fn, BASE_URL, options);
@@ -106,7 +105,7 @@ export async function getSeries(
   if (!Number.isSafeInteger(code) || code < 1) {
     throw badArgument(fn, "code", "bcbSgs.R1", "code must be 1 or more");
   }
-  return series(fn, code, startDate, endDate, options);
+  return await series(fn, code, [startDate, endDate], options);
 }
 
 /**
@@ -118,5 +117,5 @@ export async function selic(
   endDate: string,
   options?: ClientOptions,
 ): Promise<readonly SeriesPoint[]> {
-  return series("bcbSgs.selic", 11, startDate, endDate, options);
+  return await series("bcbSgs.selic", 11, [startDate, endDate], options);
 }

@@ -27,13 +27,21 @@ const ORDER = "$orderby=Data%20desc,DataReferencia%20desc&$format=json";
 
 /** A query value: every byte outside ASCII letters, digits and `-._~` as `%XX` (bcbFocus.R2). */
 function encodeValue(text: string): string {
-  return encodeURIComponent(text).replace(/[!'()*]/gu, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+  return encodeURIComponent(text).replace(
+    /[!'()*]/gu,
+    (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`,
+  );
 }
 
 /** The indicator after C-NORM-2 and C-NORM-8: a non-empty text, case kept (bcbFocus.R1). */
 function indicatorOf(fn: string, value: unknown): string {
   if (typeof value !== "string" || !withinCap(value) || !wellFormed(value)) {
-    throw badInput(fn, "indicator", "bcbFocus.R1", "indicator is not valid text of at most 256 code points");
+    throw badInput(
+      fn,
+      "indicator",
+      "bcbFocus.R1",
+      "indicator is not valid text of at most 256 code points",
+    );
   }
   const text = trimmed(value);
   if (text === "") {
@@ -51,6 +59,21 @@ function wholeOf(fn: string, item: Item, name: string): number {
   return value;
 }
 
+/** A decimal field that the reply may send as null (bcbFocus.R3). */
+function optionalDecimal(item: Item, record: Record<string, unknown>, name: string): string | null {
+  return record[name] === null ? null : item.decimal(name);
+}
+
+/** A whole-number field that the reply may send as null (bcbFocus.R3). */
+function optionalCount(
+  fn: string,
+  item: Item,
+  record: Record<string, unknown>,
+  name: string,
+): number | null {
+  return record[name] === null ? null : wholeOf(fn, item, name);
+}
+
 /** One row of the reply (bcbFocus.R3). A missing key is `upstream`; `null` is none for the optional fields. */
 function expectationOf(fn: string, row: unknown): Expectation {
   const item = new Item(fn, row);
@@ -58,8 +81,6 @@ function expectationOf(fn: string, row: unknown): Expectation {
   if (parseDay(item.text("Data")) === undefined) {
     throw mismatch(fn);
   }
-  const optional = (name: string): string | null => (record[name] === null ? null : item.decimal(name));
-  const count = (name: string): number | null => (record[name] === null ? null : wholeOf(fn, item, name));
   return {
     indicator: item.text("Indicador"),
     detail: item.optText("IndicadorDetalhe"),
@@ -68,9 +89,9 @@ function expectationOf(fn: string, row: unknown): Expectation {
     mean: item.decimal("Media"),
     median: item.decimal("Mediana"),
     standardDeviation: item.decimal("DesvioPadrao"),
-    min: optional("Minimo"),
-    max: optional("Maximo"),
-    respondents: count("numeroRespondentes"),
+    min: optionalDecimal(item, record, "Minimo"),
+    max: optionalDecimal(item, record, "Maximo"),
+    respondents: optionalCount(fn, item, record, "numeroRespondentes"),
     baseCount: wholeOf(fn, item, "baseCalculo"),
   };
 }

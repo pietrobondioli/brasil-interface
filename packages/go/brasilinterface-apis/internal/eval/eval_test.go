@@ -19,6 +19,7 @@ const (
 	bcbSgs     = "bcbSgs.getSeries"
 	badOption  = `{"retries":1}`
 	day        = "2024-01-01"
+	nextDay    = "2024-01-02"
 )
 
 // answer runs one request line through Serve and returns the one response, decoded.
@@ -154,7 +155,7 @@ func TestRequestsAnswer(t *testing.T) {
 		},
 		"UF is a number": {request(t, "ibge.listMunicipalities", []any{1}, ""), crash("argument is not a string")},
 		"fraction code": {
-			request(t, bcbSgs, []any{1.5, "2024-01-01", "2024-01-02"}, ""),
+			request(t, bcbSgs, []any{1.5, day, nextDay}, ""),
 			crash("argument is not a whole number"),
 		},
 		"code past 2^53": {
@@ -260,9 +261,9 @@ func TestSeriesCallUsesTheOptions(t *testing.T) {
 func TestEveryEntryChecksItsArguments(t *testing.T) {
 	t.Parallel()
 	entries := map[string][]any{
-		bcbSgs:                             {433, "2024-01-01", "2024-01-02"},
-		"bcbSgs.selic":                     {"2024-01-01", "2024-01-02"},
-		"bcbPtax.getRate":                  {"USD", "2024-01-01"},
+		bcbSgs:                             {433, day, nextDay},
+		"bcbSgs.selic":                     {day, nextDay},
+		"bcbPtax.getRate":                  {"USD", day},
 		"bcbFocus.getExpectations":         {"IPCA"},
 		listStates:                         {},
 		"ibge.listRegions":                 {},
