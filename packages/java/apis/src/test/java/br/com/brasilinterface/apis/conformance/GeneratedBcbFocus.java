@@ -26,8 +26,8 @@ final class GeneratedBcbFocus {
   }
 
   private static @Nullable Object bcbFocusGetExpectations(List<?> args, Map<?, ?> o) {
-    var indicator = Adapter.text(args, 0);
     var options = Adapter.clientOptions("bcbFocus.getExpectations", o);
+    var indicator = Adapter.text(args, 0);
     var result = BcbFocus.getExpectations(indicator, options);
     return result.stream().map(GeneratedBcbFocus::expectationJson).toList();
   }

@@ -2,6 +2,7 @@ package br.com.brasilinterface.apis.conformance;
 
 import br.com.brasilinterface.apis.Boundary;
 import br.com.brasilinterface.apis.ClientOptions;
+import java.math.BigInteger;
 import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
@@ -21,9 +22,24 @@ final class Adapter {
     return (String) args.get(index);
   }
 
+  /**
+   * The UF argument at {@code index}. One that is not text becomes the empty text, so the library
+   * refuses it by its own rule (DEC-333).
+   */
+  static String uf(List<?> args, int index) {
+    return args.get(index) instanceof String s ? s : "";
+  }
+
   /** The whole-number argument at {@code index}. */
   static long number(List<?> args, int index) {
-    return (Long) args.get(index);
+    Object value = args.get(index);
+    if (value instanceof BigInteger big) {
+      return big.signum() < 0 ? Long.MIN_VALUE : Long.MAX_VALUE;
+    }
+    if (value instanceof Double whole && whole.doubleValue() == Math.rint(whole.doubleValue())) {
+      return (long) whole.doubleValue();
+    }
+    return (Long) value;
   }
 
   /**

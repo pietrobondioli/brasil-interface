@@ -34,9 +34,9 @@ class Cid10Test {
   void symbolBreaksR2AndOtherBadShapesBreakR1() {
     assertEquals("cid10.R2", ruleOf(() -> Cid10.parse("A!00")));
     assertEquals("cid10.R2", ruleOf(() -> Cid10.parse("A§00"))); // a section sign is a symbol
-    assertEquals("cid10.R1", ruleOf(() -> Cid10.parse("A²00"))); // a superscript two is a number
-    assertEquals("cid10.R1", ruleOf(() -> Cid10.parse("AⅠ00"))); // a roman numeral is a number
-    assertEquals("cid10.R1", ruleOf(() -> Cid10.parse("AŠ00")));
+    assertEquals("cid10.R2", ruleOf(() -> Cid10.parse("A²00"))); // a superscript two is a symbol
+    assertEquals("cid10.R2", ruleOf(() -> Cid10.parse("AⅠ00"))); // a roman numeral is a symbol
+    assertEquals("cid10.R2", ruleOf(() -> Cid10.parse("AŠ00")));
     assertEquals("cid10.R1", ruleOf(() -> Cid10.parse("A0O0")));
     assertEquals("cid10.R1", ruleOf(() -> Cid10.parse(null)));
   }

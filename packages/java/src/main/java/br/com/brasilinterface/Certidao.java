@@ -11,8 +11,12 @@ import org.jspecify.annotations.Nullable;
  */
 public final class Certidao {
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape("", false, Pattern.compile("[0-9]{16}"), "certidao.R1");
-  private static final Pattern SYMBOL = Pattern.compile("[^\\p{L}\\p{N}]");
+      new Normalise.Shape(
+          "",
+          false,
+          Pattern.compile("[0-9]{16}"),
+          "certidao.R1",
+          new Normalise.Steps("certidao.R2", "certidao.R1", "certidao.R1", Normalise.DIGIT, 16));
   private static final String MASK = "dddddd.d.ddddddd-dd";
 
   private Certidao() {}
@@ -52,12 +56,7 @@ public final class Certidao {
   /** The 16 digits, with the book (certidao.R3) checked. Throws {@code invalid_input}. */
   private static String cnm(String fn, @Nullable String value) {
     String text = unmask(value);
-    String s =
-        Normalise.canonical(text, SHAPE)
-            .orElseThrow(
-                () ->
-                    new BrasilInterfaceException(
-                        ErrorKind.INVALID_INPUT, fn, failedRule(text), fn + ": wrong shape"));
+    String s = Normalise.require(fn, text, SHAPE);
     if (s.charAt(6) != '2' && s.charAt(6) != '3') {
       throw new BrasilInterfaceException(
           ErrorKind.INVALID_INPUT, fn, "certidao.R3", fn + ": the book is not 2 or 3");
@@ -87,12 +86,6 @@ public final class Certidao {
       }
     }
     return out.toString();
-  }
-
-  /** The rule a wrong shape breaks: R2 for a symbol that is not a letter or digit, else R1. */
-  private static String failedRule(@Nullable String text) {
-    boolean symbol = Normalise.bounded(text).filter(s -> SYMBOL.matcher(s).find()).isPresent();
-    return symbol ? "certidao.R2" : "certidao.R1";
   }
 
   /** The check digits DD of the 14-digit number N: 98 - ((N * 100) mod 97), two digits (R4). */

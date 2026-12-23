@@ -25,9 +25,9 @@ final class GeneratedBcbPtax {
   }
 
   private static @Nullable Object bcbPtaxGetRate(List<?> args, Map<?, ?> o) {
+    var options = Adapter.clientOptions("bcbPtax.getRate", o);
     var currency = Adapter.text(args, 0);
     var date = Adapter.text(args, 1);
-    var options = Adapter.clientOptions("bcbPtax.getRate", o);
     var result = BcbPtax.getRate(currency, date, options);
     return Adapter.orNull(result.map(GeneratedBcbPtax::ptaxRateJson));
   }

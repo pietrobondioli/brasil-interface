@@ -55,7 +55,7 @@ class NfseKeyTest {
     assertEquals("nfseKey.R1", ruleOf("NFS" + CNPJ));
     assertEquals("nfseKey.R2", ruleOf("3550-" + CNPJ.substring(5)));
     assertEquals("nfseKey.R4", ruleOf("A" + CNPJ.substring(1)));
-    assertEquals("nfseKey.R4", ruleOf("é" + CNPJ.substring(1)));
+    assertEquals("nfseKey.R2", ruleOf("é" + CNPJ.substring(1)));
   }
 
   @Test

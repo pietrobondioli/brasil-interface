@@ -11,6 +11,7 @@ public final class Iban {
   private static final Normalise.Shape SHAPE =
       new Normalise.Shape(" ", true, Pattern.compile("BR[0-9]{25}[0-9A-Z]{2}"), "iban.R1");
   private static final String MASK = "dddd dddd dddd dddd dddd dddd dddd d";
+  private static final int LENGTH = 29;
 
   private Iban() {}
 
@@ -28,12 +29,12 @@ public final class Iban {
 
   /** Formats in groups of four, separated by a space. Checks the shape only. */
   public static String format(@Nullable String value) {
-    return Digits.mask(MASK, Normalise.require("iban.format", value, SHAPE));
+    return Digits.mask(MASK, require("iban.format", value));
   }
 
   /** The 29-character canonical form. Checks the shape only. */
   public static String parse(@Nullable String value) {
-    return Normalise.require("iban.parse", value, SHAPE);
+    return require("iban.parse", value);
   }
 
   /**
@@ -41,7 +42,7 @@ public final class Iban {
    * the pair is out of range, iban.R4 otherwise.
    */
   public static IbanInfo getInfo(@Nullable String value) {
-    String s = Normalise.require("iban.getInfo", value, SHAPE);
+    String s = require("iban.getInfo", value);
     if (!checkOk(s)) {
       String rule = pair(s) < 2 || pair(s) > 98 ? "iban.R3" : "iban.R4";
       throw new BrasilInterfaceException(
@@ -53,6 +54,49 @@ public final class Iban {
         s.substring(17, 27),
         s.substring(27, 28),
         s.substring(28));
+  }
+
+  /**
+   * The canonical form, or {@code invalid_input} naming {@code fn} and the first rule it breaks.
+   */
+  private static String require(String fn, @Nullable String value) {
+    return Normalise.canonical(value, SHAPE)
+        .orElseThrow(
+            () ->
+                new BrasilInterfaceException(
+                    ErrorKind.INVALID_INPUT,
+                    fn,
+                    brokenRule(Normalise.folded(value, SHAPE).orElse("")),
+                    fn + ": value has the wrong shape"));
+  }
+
+  /**
+   * The rule a wrong value breaks, in order: the length (R1), then each part (R2 to R9). Checked on
+   * the folded value, so a symbol breaks the part it sits in.
+   */
+  private static String brokenRule(String s) {
+    if (s.codePointCount(0, s.length()) != LENGTH) {
+      return "iban.R1";
+    }
+    if (!s.startsWith("BR")) {
+      return "iban.R2";
+    }
+    if (!s.substring(2, 4).matches("[0-9]{2}")) {
+      return "iban.R3";
+    }
+    if (!s.substring(4, 12).matches("[0-9]{8}")) {
+      return "iban.R5";
+    }
+    if (!s.substring(12, 17).matches("[0-9]{5}")) {
+      return "iban.R6";
+    }
+    if (!s.substring(17, 27).matches("[0-9]{10}")) {
+      return "iban.R7";
+    }
+    if (!s.substring(27, 28).matches("[0-9A-Z]")) {
+      return "iban.R8";
+    }
+    return "iban.R9";
   }
 
   /** The check pair, positions 3 and 4, as a number (R3). */

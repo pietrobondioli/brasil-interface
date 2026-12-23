@@ -39,7 +39,7 @@ final class GeneratedMunicipality {
 
   private static @Nullable Object municipalityGetCodeByName(List<?> args) {
     var name = Adapter.text(args, 0);
-    var uf = Adapter.text(args, 1);
+    var uf = Adapter.uf(args, 1);
     var result = Municipality.getCodeByName(name, uf);
     return Adapter.orNull(result);
   }

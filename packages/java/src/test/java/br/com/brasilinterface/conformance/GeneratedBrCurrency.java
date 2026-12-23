@@ -35,10 +35,10 @@ final class GeneratedBrCurrency {
   }
 
   private static @Nullable Object currencyConvertToWords(List<?> args, Map<?, ?> o) {
-    var value = Adapter.text(args, 0);
     var b = BrCurrency.ConvertToWordsOptions.builder();
     Adapter.choice("currency.convertToWords", o, "fourteen", Fourteen.class).ifPresent(b::fourteen);
     var options = b.build();
+    var value = Adapter.text(args, 0);
     return BrCurrency.convertToWords(value, options);
   }
 

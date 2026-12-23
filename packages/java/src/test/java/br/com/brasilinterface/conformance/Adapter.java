@@ -2,6 +2,7 @@ package br.com.brasilinterface.conformance;
 
 import br.com.brasilinterface.Boundary;
 import java.lang.reflect.RecordComponent;
+import java.math.BigInteger;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
@@ -23,9 +24,19 @@ final class Adapter {
     return (String) args.get(index);
   }
 
-  /** The whole-number argument at {@code index}. */
+  /**
+   * The whole-number argument at {@code index}. A whole float (2.0, 1e20) or a number past the long
+   * range saturates at the ends of the range, so the library's own rule answers (DEC-336).
+   */
   static long number(List<?> args, int index) {
-    return (Long) args.get(index);
+    Object value = args.get(index);
+    if (value instanceof BigInteger big) {
+      return big.signum() < 0 ? Long.MIN_VALUE : Long.MAX_VALUE;
+    }
+    if (value instanceof Double whole && whole.doubleValue() == Math.rint(whole.doubleValue())) {
+      return (long) whole.doubleValue();
+    }
+    return (Long) value;
   }
 
   /** A JSON object argument at {@code index}. It may name only the components of {@code record}. */
@@ -62,11 +73,21 @@ final class Adapter {
     return option(fn, options, key, String.class);
   }
 
-  /** A boolean option, or empty when the request leaves it out. A Java boolean is never null. */
+  /**
+   * The UF argument at {@code index}. One that is not text becomes the empty text, so the library
+   * refuses it by its own rule (DEC-333).
+   */
+  static String uf(List<?> args, int index) {
+    return args.get(index) instanceof String s ? s : "";
+  }
+
+  /** The {@code uf} option: not text is the empty text, as for an argument (DEC-333). */
+  static Optional<String> uf(Map<?, ?> options) {
+    return Optional.ofNullable(options.get("uf")).map(v -> v instanceof String s ? s : "");
+  }
+
+  /** A boolean option, or empty when the request leaves it out or sends null (DEC-334). */
   static Optional<Boolean> flag(String fn, Map<?, ?> options, String key) {
-    if (options.containsKey(key) && options.get(key) == null) {
-      throw Boundary.invalid(fn, key, "C-OPT-2", key + " must be true or false");
-    }
     return option(fn, options, key, Boolean.class);
   }
 

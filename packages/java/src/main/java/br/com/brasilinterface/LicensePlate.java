@@ -1,6 +1,5 @@
 package br.com.brasilinterface;
 
-import java.util.Optional;
 import java.util.regex.Pattern;
 import org.jspecify.annotations.Nullable;
 
@@ -11,7 +10,13 @@ public final class LicensePlate {
   private static final Pattern PLATE =
       Pattern.compile(MERCOSUL.pattern() + "|" + "[A-Z]{3}[0-9]{4}");
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape("- ", true, PLATE, "licensePlate.R1");
+      new Normalise.Shape(
+          "- ",
+          true,
+          PLATE,
+          "licensePlate.R4",
+          new Normalise.Steps(
+              "licensePlate.R2", "licensePlate.R1", "licensePlate.R1", Normalise.UPPER_ALNUM, 7));
 
   private LicensePlate() {}
 
@@ -105,43 +110,7 @@ public final class LicensePlate {
 
   /** The canonical form, or {@code invalid_input} naming the rule the value fails. */
   private static String canonical(String fn, @Nullable String value) {
-    return Normalise.canonical(value, SHAPE)
-        .orElseThrow(
-            () ->
-                new BrasilInterfaceException(
-                    ErrorKind.INVALID_INPUT, fn, failedRule(value), fn + ": wrong shape"));
-  }
-
-  /**
-   * The first rule a value fails, in the ts brokenRule order: a symbol anywhere (R2), then a letter
-   * or digit outside ASCII (R3), then the length (R1), else the shape (R4), as ts gives for both
-   * formats.
-   */
-  private static String failedRule(@Nullable String value) {
-    Optional<String> trimmed = Normalise.bounded(value);
-    if (trimmed.isEmpty()) {
-      return "licensePlate.R1";
-    }
-    String bare = trimmed.get().replaceAll("[- ]", "");
-    if (bare.codePoints().anyMatch(c -> !isLetterOrNumber(c))) {
-      return "licensePlate.R2";
-    }
-    if (bare.chars().anyMatch(c -> c >= 128)) {
-      return "licensePlate.R3";
-    }
-    if (bare.length() != 7) {
-      return "licensePlate.R1";
-    }
-    return "licensePlate.R4";
-  }
-
-  /** A letter or a number of any script, as ts {@code \p{L}\p{N}}: superscripts count. */
-  private static boolean isLetterOrNumber(int c) {
-    int type = Character.getType(c);
-    return Character.isLetter(c)
-        || type == Character.DECIMAL_DIGIT_NUMBER
-        || type == Character.LETTER_NUMBER
-        || type == Character.OTHER_NUMBER;
+    return Normalise.require(fn, value, SHAPE);
   }
 
   /** The display mask (licensePlate.R8): old plates get a hyphen after the letters. */

@@ -104,6 +104,8 @@ def option_line(o: model.Option, fn: str) -> list[str]:
     name = names.camel(o.name)
     if o.enum_values:
         head = f'Adapter.choice("{fn}", o, "{o.name}", {names.pascal(o.name)}.class)'
+    elif o.name == "uf":
+        head = "Adapter.uf(o)"
     else:
         head = f'Adapter.{"flag" if o.type == "bool" else "string"}("{fn}", o, "{o.name}")'
     line = f"{head}.ifPresent(b::{name});"
@@ -123,12 +125,13 @@ def options_lines(d: model.Domain, f: model.Function) -> list[str]:
     return [*lines, *(x for o in own for x in option_line(o, f.id)), "var options = b.build();"]
 
 
-def argument(t: str, i: int, fn: str) -> str:
+def argument(p: model.Param, i: int, fn: str) -> str:
     """Return the expression that reads argument i, for the function fn that errors name."""
-    name = model.record_name(t)
+    name = model.record_name(p["type"])
     if name is not None:
         return f'{names.camel(name)}("{fn}", args, {i})'
-    return f"Adapter.{'number' if t == 'int' else 'text'}(args, {i})"
+    reader = "number" if p["type"] == "int" else "uf" if p["name"] == "uf" else "text"
+    return f"Adapter.{reader}(args, {i})"
 
 
 def gen_cls(d: model.Domain) -> str:
@@ -159,9 +162,10 @@ def handler(d: model.Domain, f: model.Function) -> list[str]:
     signature = [*(["List<?> args"] if f.params else []), *(["Map<?, ?> o"] if f.options else [])]
     head = f"private static @Nullable Object {handler_name(d, f)}({', '.join(signature)}) {{"
     args = [names.camel(p["name"]) for p in f.params]
-    body = [f"var {a} = {argument(p['type'], i, f.id)};" for i, (a, p) in enumerate(zip(args, f.params, strict=True))]
+    # Options come first: they are checked before the value (DEC-331).
+    body = options_lines(d, f) if f.options else []
+    body += [f"var {a} = {argument(p, i, f.id)};" for i, (a, p) in enumerate(zip(args, f.params, strict=True))]
     if f.options:
-        body += options_lines(d, f)
         args.append("options")
     call = f"{cls(d)}.{names.camel(f.op)}({', '.join(args)})"
     result = to_json(d, f.returns, "result")

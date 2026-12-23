@@ -7,7 +7,12 @@ import org.jspecify.annotations.Nullable;
 /** The Brazilian health card number (CNS): 15 digits, definitive or provisional (cns.R1 to R7). */
 public final class Cns {
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape(" ", false, Pattern.compile("[0-9]{15}"), "cns.R1");
+      new Normalise.Shape(
+          " ",
+          false,
+          Pattern.compile("[0-9]{15}"),
+          "cns.R1",
+          new Normalise.Steps("cns.R2", "cns.R2", "cns.R1", Normalise.DIGIT, 15));
   private static final int[] WEIGHTS = {15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1};
 
   private Cns() {}
@@ -31,20 +36,7 @@ public final class Cns {
   }
 
   private static String canonical(String fn, @Nullable String value) {
-    return Normalise.canonical(value, SHAPE)
-        .orElseThrow(
-            () ->
-                new BrasilInterfaceException(
-                    ErrorKind.INVALID_INPUT, fn, failedRule(value), fn + ": wrong shape"));
-  }
-
-  /**
-   * The rule a value fails: any character that is not a digit breaks cns.R2, else the length
-   * (cns.R1).
-   */
-  private static String failedRule(@Nullable String value) {
-    String bare = Normalise.bounded(value).orElse("").replace(" ", "");
-    return bare.chars().anyMatch(c -> c < '0' || c > '9') ? "cns.R2" : "cns.R1";
+    return Normalise.require(fn, value, SHAPE);
   }
 
   /** The weighted sum of the first {@code n} digits, weights 15 down to 1 (R4, R7). */

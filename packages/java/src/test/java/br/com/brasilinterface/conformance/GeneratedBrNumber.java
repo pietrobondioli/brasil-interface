@@ -26,11 +26,11 @@ final class GeneratedBrNumber {
   }
 
   private static @Nullable Object numberConvertToWords(List<?> args, Map<?, ?> o) {
-    var value = Adapter.text(args, 0);
     var b = BrNumber.ConvertToWordsOptions.builder();
     Adapter.choice("number.convertToWords", o, "gender", Gender.class).ifPresent(b::gender);
     Adapter.choice("number.convertToWords", o, "fourteen", Fourteen.class).ifPresent(b::fourteen);
     var options = b.build();
+    var value = Adapter.text(args, 0);
     return BrNumber.convertToWords(value, options);
   }
 }

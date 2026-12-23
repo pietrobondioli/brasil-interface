@@ -58,7 +58,7 @@ final class GeneratedState {
   }
 
   private static @Nullable Object stateGetTimezone(List<?> args) {
-    var uf = Adapter.text(args, 0);
+    var uf = Adapter.uf(args, 0);
     return State.getTimezone(uf);
   }
 
@@ -79,7 +79,7 @@ final class GeneratedState {
   }
 
   private static @Nullable Object stateGetCapital(List<?> args) {
-    var uf = Adapter.text(args, 0);
+    var uf = Adapter.uf(args, 0);
     return State.getCapital(uf);
   }
 

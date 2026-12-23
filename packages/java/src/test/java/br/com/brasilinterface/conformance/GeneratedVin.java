@@ -25,10 +25,10 @@ final class GeneratedVin {
   }
 
   private static @Nullable Object vinIsValid(List<?> args, Map<?, ?> o) {
-    var value = Adapter.text(args, 0);
     var b = Vin.IsValidOptions.builder();
     Adapter.choice("vin.isValid", o, "mode", Mode.class).ifPresent(b::mode);
     var options = b.build();
+    var value = Adapter.text(args, 0);
     return Vin.isValid(value, options);
   }
 }

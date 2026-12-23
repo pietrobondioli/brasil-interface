@@ -32,29 +32,29 @@ final class GeneratedIe {
   }
 
   private static @Nullable Object ieIsValid(List<?> args, Map<?, ?> o) {
-    var value = Adapter.text(args, 0);
-    var uf = Adapter.text(args, 1);
     var b = Ie.IsValidOptions.builder();
     Adapter.choice("ie.isValid", o, "mode", Mode.class).ifPresent(b::mode);
     var options = b.build();
+    var value = Adapter.text(args, 0);
+    var uf = Adapter.uf(args, 1);
     return Ie.isValid(value, uf, options);
   }
 
   private static @Nullable Object ieFormat(List<?> args) {
     var value = Adapter.text(args, 0);
-    var uf = Adapter.text(args, 1);
+    var uf = Adapter.uf(args, 1);
     return Ie.format(value, uf);
   }
 
   private static @Nullable Object ieParse(List<?> args) {
     var value = Adapter.text(args, 0);
-    var uf = Adapter.text(args, 1);
+    var uf = Adapter.uf(args, 1);
     return Ie.parse(value, uf);
   }
 
   private static @Nullable Object ieGenerate(Map<?, ?> o) {
     var b = Ie.GenerateOptions.builder();
-    Adapter.string("ie.generate", o, "uf").ifPresent(b::uf);
+    Adapter.uf(o).ifPresent(b::uf);
     Adapter.flag("ie.generate", o, "formatted").ifPresent(b::formatted);
     var options = b.build();
     return Ie.generate(options);

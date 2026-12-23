@@ -42,7 +42,7 @@ final class GeneratedAreaCode {
   }
 
   private static @Nullable Object areaCodeListByState(List<?> args) {
-    var uf = Adapter.text(args, 0);
+    var uf = Adapter.uf(args, 0);
     return AreaCode.listByState(uf);
   }
 

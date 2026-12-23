@@ -46,22 +46,22 @@ final class GeneratedIbge {
   }
 
   private static @Nullable Object ibgeListMunicipalities(List<?> args, Map<?, ?> o) {
-    var uf = Adapter.text(args, 0);
     var options = Adapter.clientOptions("ibge.listMunicipalities", o);
+    var uf = Adapter.uf(args, 0);
     var result = Ibge.listMunicipalities(uf, options);
     return result.stream().map(GeneratedIbge::municipalityJson).toList();
   }
 
   private static @Nullable Object ibgeGetMunicipality(List<?> args, Map<?, ?> o) {
-    var code = Adapter.text(args, 0);
     var options = Adapter.clientOptions("ibge.getMunicipality", o);
+    var code = Adapter.text(args, 0);
     var result = Ibge.getMunicipality(code, options);
     return Adapter.orNull(result.map(GeneratedIbge::municipalityJson));
   }
 
   private static @Nullable Object ibgeGetCnae(List<?> args, Map<?, ?> o) {
-    var code = Adapter.text(args, 0);
     var options = Adapter.clientOptions("ibge.getCnae", o);
+    var code = Adapter.text(args, 0);
     var result = Ibge.getCnae(code, options);
     return Adapter.orNull(result.map(GeneratedIbge::cnaeSubclassJson));
   }

@@ -30,18 +30,18 @@ final class GeneratedBrDate {
   }
 
   private static @Nullable Object dateIsHoliday(List<?> args, Map<?, ?> o) {
-    var date = Adapter.text(args, 0);
     var b = BrDate.IsHolidayOptions.builder();
-    Adapter.string("date.isHoliday", o, "uf").ifPresent(b::uf);
+    Adapter.uf(o).ifPresent(b::uf);
     var options = b.build();
+    var date = Adapter.text(args, 0);
     return BrDate.isHoliday(date, options);
   }
 
   private static @Nullable Object dateGetHolidays(List<?> args, Map<?, ?> o) {
-    var year = Adapter.number(args, 0);
     var b = BrDate.GetHolidaysOptions.builder();
-    Adapter.string("date.getHolidays", o, "uf").ifPresent(b::uf);
+    Adapter.uf(o).ifPresent(b::uf);
     var options = b.build();
+    var year = Adapter.number(args, 0);
     var result = BrDate.getHolidays(year, options);
     return result.stream().map(GeneratedBrDate::holidayJson).toList();
   }

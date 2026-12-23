@@ -53,7 +53,7 @@ class CepTest {
     assertEquals("cep.R1", ruleOf("01311-000" + " ".repeat(300)));
     assertEquals("cep.R2", ruleOf("01310/100"));
     assertEquals("cep.R3", ruleOf("01310-10a"));
-    assertEquals("cep.R3", ruleOf("０１３１０１００"));
+    assertEquals("cep.R2", ruleOf("０１３１０１００"));
   }
 
   private static String ruleOf(String value) {

@@ -33,10 +33,10 @@ final class GeneratedVoterId {
   }
 
   private static @Nullable Object voterIdIsValid(List<?> args, Map<?, ?> o) {
-    var value = Adapter.text(args, 0);
     var b = VoterId.IsValidOptions.builder();
     Adapter.choice("voterId.isValid", o, "mode", Mode.class).ifPresent(b::mode);
     var options = b.build();
+    var value = Adapter.text(args, 0);
     return VoterId.isValid(value, options);
   }
 

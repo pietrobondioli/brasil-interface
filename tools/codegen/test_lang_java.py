@@ -122,10 +122,18 @@ def test_options_lines_read_a_core_builder_and_an_apis_client_options() -> None:
     ]
 
 
-def test_argument_reads_a_record_an_integer_or_text() -> None:
-    assert java.argument("record<Info>", 0, "demo.run") == 'info("demo.run", args, 0)'
-    assert java.argument("int", 1, "demo.run") == "Adapter.number(args, 1)"
-    assert java.argument("string", 2, "demo.run") == "Adapter.text(args, 2)"
+def test_argument_reads_a_record_an_integer_a_uf_or_text() -> None:
+    def read(name: str, kind: str, i: int) -> str:
+        return java.argument({"name": name, "type": kind}, i, "demo.run")
+
+    assert read("info", "record<Info>", 0) == 'info("demo.run", args, 0)'
+    assert read("n", "int", 1) == "Adapter.number(args, 1)"
+    assert read("uf", "string", 1) == "Adapter.uf(args, 1)"
+    assert read("value", "string", 2) == "Adapter.text(args, 2)"
+
+
+def test_option_line_reads_a_uf_through_its_own_reader() -> None:
+    assert java.option_line(model.Option("uf", "uf", None), "demo.run") == ["Adapter.uf(o).ifPresent(b::uf);"]
 
 
 def test_option_keys_table_lists_every_function_with_its_sorted_keys() -> None:
@@ -153,10 +161,10 @@ def test_handler_passes_params_and_options_and_returns_the_call() -> None:
     fn = make_fn(options=opts)
     assert java.handler(make_domain(), fn) == [
         "  private static @Nullable Object demoCheck(List<?> args, Map<?, ?> o) {",
-        "    var value = Adapter.text(args, 0);",
         "    var b = Demo.CheckOptions.builder();",
         '    Adapter.flag("demo.check", o, "formatted").ifPresent(b::formatted);',
         "    var options = b.build();",
+        "    var value = Adapter.text(args, 0);",
         "    return Demo.check(value, options);",
         "  }",
         "",

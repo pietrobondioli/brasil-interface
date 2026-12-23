@@ -20,7 +20,6 @@ class AdapterTest {
   @Test
   void anOptionOfTheWrongTypeIsInvalidArgument() {
     assertRefused("cpf.format", "\"52998224725\"", "\"obfuscate\":1", "obfuscate");
-    assertRefused("cpf.format", "\"52998224725\"", "\"obfuscate\":null", "obfuscate");
     assertRefused("voterId.isValid", "\"102345670388\"", "\"mode\":1", "mode");
     assertRefused("date.getHolidays", "2026", "\"uf\":[]", "uf");
   }

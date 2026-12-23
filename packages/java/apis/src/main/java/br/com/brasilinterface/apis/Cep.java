@@ -16,6 +16,8 @@ public final class Cep {
   private static final String BRASIL_API = "https://brasilapi.com.br";
   private static final Pattern SEPARATORS = Pattern.compile("[.\\- ]");
   private static final Pattern EIGHT_DIGITS = Pattern.compile("[0-9]{8}");
+  private static final Pattern SYMBOL = Pattern.compile("[^A-Za-z0-9]");
+  private static final Pattern LETTER = Pattern.compile("[A-Za-z]");
   // The shortest city or street that a search takes (cep.R13).
   private static final int MIN_SEARCH = 3;
 
@@ -72,16 +74,24 @@ public final class Cep {
     return Item.listOf(fn, body, raw -> viaCepOf(fn, raw));
   }
 
-  /** The CEP once trimmed and without its separators, or {@code invalid_input} (cep.R9). */
+  /**
+   * The CEP once trimmed and without its separators, or {@code invalid_input} naming the rule it
+   * breaks: R1 over the cap (DEC-335), then R2 for a symbol, R3 for a letter, R1 for the length.
+   */
   private static String cepOf(String fn, @Nullable String value) {
     if (!Text.withinCap(value)) {
-      throw Http.invalidInput(fn, "cep", "C-NORM-8", fn + ": cep is over 256 code points");
+      throw Http.invalidInput(fn, "cep", "cep.R1", fn + ": cep is over 256 code points");
     }
     String key = SEPARATORS.matcher(Text.trimmed(value)).replaceAll("");
     if (!EIGHT_DIGITS.matcher(key).matches()) {
-      throw Http.invalidInput(fn, "cep", "cep.R9", fn + ": cep is not 8 digits");
+      String rule = SYMBOL.matcher(key).find() ? "cep.R2" : cepLetterRule(key);
+      throw Http.invalidInput(fn, "cep", rule, fn + ": cep is not 8 digits");
     }
     return key;
+  }
+
+  private static String cepLetterRule(String key) {
+    return LETTER.matcher(key).find() ? "cep.R3" : "cep.R1";
   }
 
   /** A search term once trimmed, or {@code invalid_input} under three characters (cep.R13). */

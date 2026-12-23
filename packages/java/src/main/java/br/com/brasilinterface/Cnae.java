@@ -11,8 +11,8 @@ public final class Cnae {
   private static final Normalise.Shape SHAPE =
       new Normalise.Shape(
           " ", false, Pattern.compile("[0-9]{7}|[0-9]{4}-[0-9]/[0-9]{2}"), "cnae.R1");
-  // The ASCII symbols other than the hyphen and the slash (cnae.R6, step 1).
-  private static final Pattern SYMBOL = Pattern.compile("[!-,.:-@\\[-`{-~]");
+  // A symbol: anything but an ASCII letter or digit, the hyphen or the slash (cnae.R3, DEC-330).
+  private static final Pattern SYMBOL = Pattern.compile("[^0-9A-Za-z/-]");
   private static final Pattern OTHER = Pattern.compile("[^0-9/-]");
   private static final Pattern PRINTED_MARK = Pattern.compile("[/-]");
   private static final String MASK = "dddd-d/dd";

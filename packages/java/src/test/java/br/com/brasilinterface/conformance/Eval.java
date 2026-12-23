@@ -74,11 +74,11 @@ public final class Eval {
   }
 
   /**
-   * The options of a request. Left out means none. Anything else that is not a JSON object, or a
-   * key the function does not declare, is {@code invalid_argument} (C-OPT-1).
+   * The options of a request. Left out or null means none (DEC-334). Anything else that is not a
+   * JSON object, or a key the function does not declare, is {@code invalid_argument} (C-OPT-1).
    */
   private static Map<?, ?> options(Map<?, ?> request, String fn) {
-    if (!request.containsKey("options")) {
+    if (request.get("options") == null) {
       return new LinkedHashMap<>();
     }
     if (!(request.get("options") instanceof Map<?, ?> options)) {

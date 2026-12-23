@@ -39,10 +39,10 @@ final class GeneratedCpf {
   }
 
   private static @Nullable Object cpfFormat(List<?> args, Map<?, ?> o) {
-    var value = Adapter.text(args, 0);
     var b = Cpf.FormatOptions.builder();
     Adapter.flag("cpf.format", o, "obfuscate").ifPresent(b::obfuscate);
     var options = b.build();
+    var value = Adapter.text(args, 0);
     return Cpf.format(value, options);
   }
 

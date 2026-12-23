@@ -44,10 +44,10 @@ final class GeneratedBoleto {
   }
 
   private static @Nullable Object boletoGetInfo(List<?> args, Map<?, ?> o) {
-    var value = Adapter.text(args, 0);
     var b = Boleto.GetInfoOptions.builder();
     Adapter.string("boleto.getInfo", o, "asOf").ifPresent(b::asOf);
     var options = b.build();
+    var value = Adapter.text(args, 0);
     var result = Boleto.getInfo(value, options);
     return boletoInfoJson(result);
   }
