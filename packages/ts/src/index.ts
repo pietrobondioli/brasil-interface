@@ -30,6 +30,7 @@ export * as passport from "./domains/passport.js";
 export * as phone from "./domains/phone.js";
 export * as pis from "./domains/pis.js";
 export * as pixCode from "./domains/pixCode.js";
+export * as pixKey from "./domains/pixKey.js";
 export * as renavam from "./domains/renavam.js";
 export * as rg from "./domains/rg.js";
 export * as state from "./domains/state.js";

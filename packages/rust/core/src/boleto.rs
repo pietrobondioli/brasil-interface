@@ -9,9 +9,10 @@
 
 use crate::Error;
 use crate::calendar::{day, iso_date, parse as parse_day};
-use crate::check::{digits, mod10, mod11_cyclic};
+use crate::check::{digits, mod10, mod11_cyclic, text};
 use crate::error::{bad_check_digit, invalid_argument, invalid_input, unsupported};
-use crate::norm::canonical;
+use crate::norm::{canonical, mask};
+use crate::random;
 
 const SEPARATORS: [char; 3] = ['.', '-', ' '];
 const BARCODE: usize = 44;
@@ -25,6 +26,8 @@ const BASE: i64 = day(1997, 10, 7);
 const RESTART: i64 = day(2025, 2, 22);
 /// Days until a factor repeats.
 const CYCLE: i64 = 9000;
+/// The first digit of a bancario barcode: not 8, which starts an arrecadacao (`boleto.R26`).
+const BANK_FIRST: [char; 9] = ['0', '1', '2', '3', '4', '5', '6', '7', '9'];
 
 /// Options for [`get_info_with`].
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -117,6 +120,13 @@ fn read(function: &'static str, value: &str) -> Result<(String, bool), Error> {
     let mut d = digits(&barcode);
     let dv = d.remove(dv_at);
     Ok((barcode, line_ok && check(&d) == dv))
+}
+
+/// Options for [`generate_with`].
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct GenerateOptions {
+    /// Return the digitable line (47 digits, masked) instead of the 44-digit barcode (`boleto.R25`).
+    pub formatted: bool,
 }
 
 /// Digits of centavos as an amount with two decimals (`boleto.R16`, `R22`).
@@ -247,6 +257,82 @@ fn slip_info(barcode: &str) -> BoletoInfo {
     }
 }
 
+/// The digitable line of a 44-digit barcode (`boleto.R24`, `R25`). Checks the shape only, not the
+/// check digits.
+///
+/// # Errors
+///
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) for a value of the wrong shape, and
+/// for an arrecadacao identifier outside 6 to 9 (`boleto.R8`).
+pub fn format(value: &str) -> Result<String, Error> {
+    let s = canonical(
+        "boleto.format",
+        value,
+        &SEPARATORS,
+        false,
+        &[BARCODE],
+        "boleto.R15",
+    )?;
+    if s.starts_with('8') && !matches!(s.get(2..3), Some("6" | "7" | "8" | "9")) {
+        return Err(invalid_input("boleto.format", "boleto.R8"));
+    }
+    Ok(ld_of(&s))
+}
+
+/// A random bancario barcode of 44 digits. Test data only (`boleto.R4`, `R26`).
+#[must_use]
+pub fn generate() -> String {
+    generate_with(GenerateOptions::default())
+}
+
+/// [`generate`] with options. Test data only (`boleto.R4`, `R26`).
+#[must_use]
+pub fn generate_with(options: GenerateOptions) -> String {
+    let first = BANK_FIRST
+        .get(random::below(9) as usize)
+        .copied()
+        .unwrap_or('0');
+    let body = format!(
+        "{first}{}9{}",
+        text(&random::digits(2)),
+        text(&random::digits(39))
+    );
+    let s = format!("{}{}{}", &body[..4], bank_digit(&digits(&body)), &body[4..]);
+    if options.formatted { ld_of(&s) } else { s }
+}
+
+/// The digitable line of a canonical 44-digit barcode: four blocks of an arrecadacao, each with its
+/// check digit (`boleto.R24`), or the bancario layout (`boleto.R25`).
+fn ld_of(s: &str) -> String {
+    if s.starts_with('8') {
+        let check: fn(&[u32]) -> u32 = if matches!(s.get(2..3), Some("6" | "7")) {
+            mod10
+        } else {
+            mod11_cyclic
+        };
+        return [0, 11, 22, 33]
+            .iter()
+            .map(|&at| {
+                let block = &s[at..at + 11];
+                format!("{block}-{}", check(&digits(block)))
+            })
+            .collect::<Vec<_>>()
+            .join(" ");
+    }
+    let with_dv = |field: &str| format!("{field}{}", mod10(&digits(field)));
+    format!(
+        "{} {} {} {} {}",
+        mask(
+            "ddddd.ddddd",
+            &with_dv(&format!("{}{}", &s[..4], &s[19..24]))
+        ),
+        mask("ddddd.dddddd", &with_dv(&s[24..34])),
+        mask("ddddd.dddddd", &with_dv(&s[34..44])),
+        &s[4..5],
+        &s[5..19]
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -262,5 +348,13 @@ mod tests {
         };
         assert_eq!(due("2007-12-31"), "2007-12-31");
         assert_eq!(due("2030-01-01"), get_info(line).unwrap().due_date.unwrap());
+    }
+
+    #[test]
+    fn generated_barcodes_and_lines_are_valid() {
+        assert!(is_valid(&generate()));
+        assert!(is_valid(&generate_with(GenerateOptions {
+            formatted: true
+        })));
     }
 }

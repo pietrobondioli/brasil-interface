@@ -180,6 +180,8 @@ def large_table(name: str, table: RowTable) -> str:
     nullable = [any(row[i] is None for row in table.rows) for i in range(len(table.columns))]
     types = ["Option<&'static str>" if none else "&'static str" for none in nullable]
     row = f"{names.pascal(name.lower())}Row"
+    # A one-column row is the bare value: `(x)` is not a tuple, and rustc warns about its parentheses.
+    single = len(table.columns) == 1
 
     def cell(value: str | None, *, none: bool) -> str:
         if value is None:
@@ -190,10 +192,16 @@ def large_table(name: str, table: RowTable) -> str:
     body = [
         line
         for r in table.rows
-        for line in tuple_lines([cell(v, none=n) for v, n in zip(r, nullable, strict=True)], "    ", ",")
+        for line in (
+            [f"    {cell(r[0], none=nullable[0])},"]
+            if single
+            else tuple_lines([cell(v, none=n) for v, n in zip(r, nullable, strict=True)], "    ", ",")
+        )
     ]
-    one = f"pub type {row} = ({', '.join(types)});"
-    alias = [one] if len(one) <= ALIAS_WIDTH else [f"pub type {row} = (", *(f"    {t}," for t in types), ");"]
+    one = f"pub type {row} = {types[0]};" if single else f"pub type {row} = ({', '.join(types)});"
+    # rustfmt packs short values several to a line; a one-value row keeps one value per line instead.
+    skip = ["#[rustfmt::skip]"] if single else []
+    alias = [one] if len(one) <= ALIAS_WIDTH or single else [f"pub type {row} = (", *(f"    {t}," for t in types), ");"]
     return "\n".join(
         [
             f"// {HEADER}",
@@ -202,6 +210,7 @@ def large_table(name: str, table: RowTable) -> str:
             *alias,
             "",
             f"/// {table.rule}.",
+            *skip,
             f"pub static {name}: &[{row}] = &[",
             *body,
             "];",

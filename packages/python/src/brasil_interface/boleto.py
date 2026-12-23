@@ -6,13 +6,16 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Final
 
-from brasil_interface._digits import char_value, mod11, weighted_sum
+from brasil_interface._digits import DIGITS, char_value, mask, mod11, random_chars, weighted_sum
 from brasil_interface._isodate import FIRST, LAST, day_of, iso_date, parse_day
 from brasil_interface._normalise import Shape, canonical, canonical_or_raise
+from brasil_interface._options import check_bool
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
 __all__ = [
     "BoletoInfo",
+    "format",
+    "generate",
     "get_info",
     "is_valid",
     "parse",
@@ -54,7 +57,14 @@ _BANK_LINE: Final = 47
 _SLIP_LINE: Final = 48
 # The three fields of a bank line that end in a check digit, as (start, end) (boleto.R6).
 _BANK_FIELDS: Final = ((0, 10), (10, 21), (21, 32))
-_SLIP_BLOCKS: Final = (0, 12, 24, 36)
+_SLIP_BLOCKS: Final = (
+    0,
+    12,
+    24,
+    36,
+)  # the 48-digit line: four blocks of 12 (11 digits and a check)
+_BARCODE_BLOCKS: Final = (0, 11, 22, 33)  # the 44-digit arrecadacao barcode: four blocks of 11
+_BANK_FIRST: Final = "012345679"  # boleto.R26: a bank barcode does not start with 8
 _BASE: Final = day_of("1997-10-07")  # factor 0 (boleto.R13)
 _RESTART: Final = day_of("2025-02-22")  # factor 1000 again (boleto.R19)
 _CYCLE: Final = 9000
@@ -79,6 +89,11 @@ def _cyclic_sum(s: str) -> int:
 
 def _mod11(s: str) -> int:
     return mod11(_cyclic_sum(s))
+
+
+def _bank_dac(s: str) -> int:
+    """Return the DAC of a bank barcode: 1 where mod 11 gives 0 (R4)."""
+    return _mod11(s) or 1
 
 
 def _parts_ok(parts: Sequence[str], check: Callable[[str], int]) -> bool:
@@ -107,9 +122,7 @@ def _read(value: object) -> _Reading | None:
     dv = char_value(barcode[dv_at])
     if bank:
         fields = [s[a:b] for a, b in _BANK_FIELDS] if len(s) == _BANK_LINE else []
-        # boleto.R4: where mod 11 gives 0, the bank check digit is 1
-        dac = _mod11(rest) or 1
-        return _Reading(barcode, dac == dv and _parts_ok(fields, _mod10))
+        return _Reading(barcode, _bank_dac(rest) == dv and _parts_ok(fields, _mod10))
     blocks = [s[at : at + 12] for at in _SLIP_BLOCKS] if len(s) == _SLIP_LINE else []
     check = _mod10 if s[2] in "67" else _mod11
     return _Reading(barcode, check(rest) == dv and _parts_ok(blocks, check))
@@ -217,3 +230,38 @@ def get_info(value: str, *, as_of: str | None = None) -> BoletoInfo:
         reference=None,
         company_id=None,
     )
+
+
+def _ld_of(s: str) -> str:
+    """Return the masked digitable line of a 44-digit barcode (boleto.R24, R25)."""
+    if s.startswith("8"):
+        check = _mod10 if s[2] in "67" else _mod11
+        blocks = (s[at : at + 11] for at in _BARCODE_BLOCKS)
+        return " ".join(f"{block}-{check(block)}" for block in blocks)
+    fields = (s[:4] + s[19:24], s[24:34], s[34:44])
+    a, b, c = (f + str(_mod10(f)) for f in fields)
+    return (
+        f"{mask('ddddd.ddddd', a)} {mask('ddddd.dddddd', b)} {mask('ddddd.dddddd', c)} "
+        f"{s[4]} {s[5:19]}"
+    )
+
+
+def format(value: str) -> str:
+    """Return the masked digitable line of a 44-digit barcode (boleto.R24, R25). Shape only.
+
+    Raises `invalid_input` for a line or a value of the wrong shape, and for an arrecadacao
+    identifier outside 6 to 9 (boleto.R8).
+    """
+    s = canonical_or_raise("boleto.format", value, _BARCODE)
+    if s.startswith("8") and s[2] not in "6789":
+        msg = "boleto.format: the identifier of an arrecadacao barcode is not 6 to 9"
+        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, "boleto.format", msg, rule="boleto.R8")
+    return _ld_of(s)
+
+
+def generate(*, formatted: bool = False) -> str:
+    """Return a random bank barcode of 44 digits, or its masked line. Test data only (R4, R26)."""
+    formatted = check_bool("boleto.generate", "formatted", formatted)
+    body = random_chars(1, _BANK_FIRST) + random_chars(2, DIGITS) + "9" + random_chars(39, DIGITS)
+    barcode = f"{body[:4]}{_bank_dac(body)}{body[4:]}"
+    return _ld_of(barcode) if formatted else barcode

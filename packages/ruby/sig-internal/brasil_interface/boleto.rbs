@@ -18,6 +18,12 @@ module BrasilInterface
     private def due_date: (Integer factor, Integer from) -> String?
     private def self.window_start: (value as_of) -> Integer
     private def window_start: (value as_of) -> Integer
+    private def self.bank_dac: (String s) -> Integer
+    private def bank_dac: (String s) -> Integer
+    private def self.block_check: (String s) -> ^(String) -> Integer
+    private def block_check: (String s) -> ^(String) -> Integer
+    private def self.ld_of: (String s) -> String
+    private def ld_of: (String s) -> String
     private def self.slip_info: (String barcode) -> BoletoInfo
     private def slip_info: (String barcode) -> BoletoInfo
     SHAPE: Normalise::Shape
@@ -30,5 +36,7 @@ module BrasilInterface
     BASE: Integer
     RESTART: Integer
     CYCLE: Integer
+    SLIP_BARCODE_BLOCKS: Array[Integer]
+    BANK_FIRST: String
   end
 end

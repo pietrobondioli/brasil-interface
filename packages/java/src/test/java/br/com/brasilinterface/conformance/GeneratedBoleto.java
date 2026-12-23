@@ -16,6 +16,8 @@ final class GeneratedBoleto {
   /** The option keys each function declares. The JSON boundary rejects any other (C-OPT-1). */
   static final Map<String, Set<String>> OPTION_KEYS =
       Map.ofEntries(
+          Map.entry("boleto.format", Set.of()),
+          Map.entry("boleto.generate", Set.of("formatted")),
           Map.entry("boleto.getInfo", Set.of("asOf")),
           Map.entry("boleto.isValid", Set.of()),
           Map.entry("boleto.parse", Set.of()));
@@ -25,6 +27,8 @@ final class GeneratedBoleto {
       case "boleto.isValid" -> boletoIsValid(args);
       case "boleto.parse" -> boletoParse(args);
       case "boleto.getInfo" -> boletoGetInfo(args, o);
+      case "boleto.format" -> boletoFormat(args);
+      case "boleto.generate" -> boletoGenerate(o);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
   }
@@ -46,6 +50,18 @@ final class GeneratedBoleto {
     var options = b.build();
     var result = Boleto.getInfo(value, options);
     return boletoInfoJson(result);
+  }
+
+  private static @Nullable Object boletoFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Boleto.format(value);
+  }
+
+  private static @Nullable Object boletoGenerate(Map<?, ?> o) {
+    var b = Boleto.GenerateOptions.builder();
+    Adapter.flag("boleto.generate", o, "formatted").ifPresent(b::formatted);
+    var options = b.build();
+    return Boleto.generate(options);
   }
 
   private static Object boletoInfoJson(Boleto.BoletoInfo i) {

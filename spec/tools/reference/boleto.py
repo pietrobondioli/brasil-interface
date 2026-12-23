@@ -1,8 +1,9 @@
-"""Reference evaluator for boleto.parse and boleto.getInfo (domains/boleto/rules.pt-br.md).
+"""Reference evaluator for boleto.parse, getInfo, format and generate (domains/boleto/rules.pt-br.md).
 
 Validity comes from the contract's descriptors through `status` (descriptor.py); this module adds
-what descriptors cannot say: LD to barcode, field extraction (the contract's `extract`) and the
-due-date factor (boleto.R19, R20, R23).
+what descriptors cannot say: LD to barcode, field extraction (the contract's `extract`), the LD mask
+(boleto.R24, R25) and the due-date factor (boleto.R19, R20, R23). generate answers one fixed valid
+barcode: the property check only needs a valid value, and the randomness is checked by each language.
 """
 
 import datetime as dt
@@ -18,6 +19,44 @@ CYCLE = 9000
 FACTOR_MIN, FACTOR_MAX = 1000, 9999
 LD_FULL = 48  # a digitable line of 48 digits, with its four check digits
 LD_SHORT = 47  # the same line without the one check digit of the bank code block
+BARCODE = 44  # the digits of a barcode
+NINE, TEN = 9, 10
+# boleto.R4 DAC valid, bancário (first digit 0): the value `generate` answers
+GENERATED = "00196100000000123450000001234567890123456789"
+
+
+def dv_mod10(s: str) -> int:
+    """boleto.A2 / A3: mod 10, weights 2 and 1 from the right, a product above 9 adds its digits."""
+    total = 0
+    for i, ch in enumerate(reversed(s)):
+        p = int(ch) * (2 if i % 2 == 0 else 1)
+        total += p - NINE if p > NINE else p
+    return (TEN - total % TEN) % TEN
+
+
+def dv_mod11_a(s: str) -> int:
+    """boleto.A4 (arrecadacao, M11-A): weights 2 to 9 from the right; remainder 0 or 1 gives 0, 10 gives 1."""
+    r = sum(int(ch) * (2 + i % 8) for i, ch in enumerate(reversed(s))) % 11
+    return 0 if r in (0, 1) else 1 if r == TEN else 11 - r
+
+
+def ld_of(s: str) -> str:
+    """boleto.R24, R25: the masked digitable line of a 44-digit barcode. The DVs are computed, not checked."""
+    if s[0] != "8":
+        fields = [f + str(dv_mod10(f)) for f in (s[0:4] + s[19:24], s[24:34], s[34:44])]
+        parts = [f"{f[:5]}.{f[5:]}" for f in fields]
+        return f"{parts[0]} {parts[1]} {parts[2]} {s[4]} {s[5:19]}"
+    dv = dv_mod10 if s[2] in "67" else dv_mod11_a
+    blocks = (s[0:11], s[11:22], s[22:33], s[33:44])
+    return " ".join(f"{block}-{dv(block)}" for block in blocks)
+
+
+def format_value(status: Callable[..., tuple[str, str | None]], arg: object) -> str:
+    """boleto.format: the LD of a 44-digit barcode. An arrecadacao identifier outside 6 to 9 is invalid_input."""
+    s, bad = status("format", arg, full=False)
+    if bad or len(s) != BARCODE or (s[0] == "8" and s[2] not in "6789"):
+        raise RefError(kind="invalid_input")
+    return ld_of(s)
 
 
 def days_since_base(d: dt.date) -> int:
@@ -140,6 +179,10 @@ def answer(
             return {"returns": parse_value(contract, status, case["args"][0])}
         if op == "getInfo":
             return {"returns": info_value(contract, status, case["args"][0], opts)}
+        if op == "format":
+            return {"returns": format_value(status, case["args"][0])}
+        if op == "generate":
+            return {"returns": ld_of(GENERATED) if opts.get("formatted") else GENERATED}
     except RefError as e:
         return {"error": {"kind": e.kind}}
     return None

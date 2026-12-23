@@ -36,10 +36,26 @@ func init() {
 			}
 			return boleto.GetInfo(v0, opts...)
 		},
+		"boleto.format": func(a []any, _ map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			return boleto.Format(v0)
+		},
+		"boleto.generate": func(_ []any, o map[string]any) (any, error) {
+			opts, err := boolOpts(o, "formatted", boleto.WithFormatted)
+			if err != nil {
+				return nil, err
+			}
+			return boleto.Generate(opts...), nil
+		},
 	})
 	maps.Copy(optionKeys, map[string][]string{
-		"boleto.getInfo": {"asOf"},
-		"boleto.isValid": {},
-		"boleto.parse":   {},
+		"boleto.format":   {},
+		"boleto.generate": {"formatted"},
+		"boleto.getInfo":  {"asOf"},
+		"boleto.isValid":  {},
+		"boleto.parse":    {},
 	})
 }

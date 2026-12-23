@@ -5,6 +5,7 @@ package br.com.brasilinterface.conformance;
 import br.com.brasilinterface.Boleto;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 /** Signature pins: each public overload must match its spec signature. */
 final class PinsBoleto {
@@ -15,4 +16,8 @@ final class PinsBoleto {
   static final Function<String, Boleto.BoletoInfo> BOLETO_GET_INFO = Boleto::getInfo;
   static final BiFunction<String, Boleto.GetInfoOptions, Boleto.BoletoInfo>
       BOLETO_GET_INFO_WITH_OPTIONS = Boleto::getInfo;
+  static final Function<String, String> BOLETO_FORMAT = Boleto::format;
+  static final Supplier<String> BOLETO_GENERATE = Boleto::generate;
+  static final Function<Boleto.GenerateOptions, String> BOLETO_GENERATE_WITH_OPTIONS =
+      Boleto::generate;
 }

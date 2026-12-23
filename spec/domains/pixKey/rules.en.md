@@ -1,6 +1,6 @@
 # Pix key (`pixKey`)
 
-> Catalog (generated, do not edit): family `payments` · `pixKey.getInfo` (consensus, read, no contract yet), `pixKey.isValid` (consensus, read, no contract yet)
+> Catalog (generated, do not edit): family `payments` · `pixKey.getInfo` (consensus, read), `pixKey.isValid` (consensus, read)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 

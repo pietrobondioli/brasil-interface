@@ -95,6 +95,10 @@ const int _slipLine = 48;
 /// The three fields of a bank line that end in a check digit (R6).
 const List<(int, int)> _bankFields = [(0, 10), (10, 21), (21, 32)];
 const List<int> _slipBlocks = [0, 12, 24, 36];
+// The four blocks of 11 digits of an arrecadacao barcode (R24).
+const List<int> _slipBarcodeBlocks = [0, 11, 22, 33];
+// The first digit of a bank barcode, never 8 (R26).
+const String _bankFirst = '012345679';
 final RegExp _leadingZeros = RegExp('^0+(?=[0-9])');
 
 final int _base = dayOf('1997-10-07'); // factor 0 (R13)
@@ -131,6 +135,18 @@ bool _partsOk(List<String> parts, int Function(String) check) {
 /// Mod-11 digit of the cyclic sum (R4).
 int _mod11Cyclic(String s) => mod11(_cyclicSum(s));
 
+/// The DAC of a bank barcode, from the 43 digits around it: 1 where mod 11
+/// gives 0 (R4).
+int _bankDac(String s) {
+  final dac = _mod11Cyclic(s);
+  return dac == 0 ? 1 : dac;
+}
+
+/// The check of the arrecadacao blocks: mod 10 for identifiers 6 and 7, mod 11
+/// for 8 and 9 (R8, R10).
+int Function(String) _blockCheck(String s) =>
+    '67'.contains(s[2]) ? _mod10 : _mod11Cyclic;
+
 /// The 44 digits of the barcode behind a line, or the barcode itself (R6,
 /// R10).
 String _barcodeOf(String s) {
@@ -161,15 +177,15 @@ _Reading? _read(String value) {
     final fields = s.length == _bankLine
         ? [for (final (a, b) in _bankFields) s.substring(a, b)]
         : <String>[];
-    // R4: where mod 11 gives 0 for the other digits, a bank DAC is 1.
-    var dac = mod11(_cyclicSum(rest));
-    if (dac == 0) dac = 1;
-    return (barcode: barcode, digitsOk: dac == dv && _partsOk(fields, _mod10));
+    return (
+      barcode: barcode,
+      digitsOk: _bankDac(rest) == dv && _partsOk(fields, _mod10),
+    );
   }
   final blocks = s.length == _slipLine
       ? [for (final at in _slipBlocks) s.substring(at, at + 12)]
       : <String>[];
-  final check = '67'.contains(s[2]) ? _mod10 : _mod11Cyclic;
+  final check = _blockCheck(s);
   return (
     barcode: barcode,
     digitsOk: check(rest) == dv && _partsOk(blocks, check),
@@ -305,4 +321,51 @@ BoletoInfo getInfo(String value, {String? asOf}) {
     reference: null,
     companyId: null,
   );
+}
+
+/// The masked digitable line of a barcode: the bank layout (R25), or four
+/// blocks of an arrecadacao (R24, R25).
+String _ldOf(String s) {
+  if (s.startsWith('8')) {
+    final check = _blockCheck(s);
+    return _slipBarcodeBlocks
+        .map((at) {
+          final block = s.substring(at, at + 11);
+          return '$block-${check(block)}';
+        })
+        .join(' ');
+  }
+  String withDv(String field) => field + _mod10(field).toString();
+  final a = withDv(s.substring(0, 4) + s.substring(19, 24));
+  final b = withDv(s.substring(24, 34));
+  final c = withDv(s.substring(34, 44));
+  return '${mask('ddddd.ddddd', a)} ${mask('ddddd.dddddd', b)} '
+      '${mask('ddddd.dddddd', c)} ${s[4]} ${s.substring(5, 19)}';
+}
+
+/// The masked digitable line of a 44-digit barcode. Checks the shape only, not
+/// the check digits. Throws `invalid_input` for a bad shape, and for an
+/// arrecadacao identifier outside 6 to 9 (R8).
+String format(String value) {
+  final s = canonicalOrThrow('boleto.format', value, _barcode);
+  if (s.startsWith('8') && !'6789'.contains(s[2])) {
+    throw const BrasilInterfaceException(
+      ErrorKind.invalidInput,
+      'boleto.format',
+      'boleto.format: the identifier of an arrecadacao barcode is not 6 to 9',
+      rule: 'boleto.R8',
+    );
+  }
+  return _ldOf(s);
+}
+
+/// Generates a random bank barcode of 44 digits, or its masked line with
+/// [formatted]. Test data only: it passes [isValid] (R4, R26).
+String generate({bool formatted = false}) {
+  final body =
+      '${randomChars(1, _bankFirst)}${randomChars(2, digits)}'
+      '9${randomChars(39, digits)}';
+  final barcode =
+      body.substring(0, 4) + _bankDac(body).toString() + body.substring(4);
+  return formatted ? _ldOf(barcode) : barcode;
 }

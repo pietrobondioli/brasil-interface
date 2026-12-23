@@ -19,10 +19,16 @@ final class BoletoPins
         $boletoParse = Boleto::parse(...);
         /** @var \Closure(string, ?string=): (\BrasilInterface\BoletoInfo) $boletoGetInfo */
         $boletoGetInfo = Boleto::getInfo(...);
+        /** @var \Closure(string): (string) $boletoFormat */
+        $boletoFormat = Boleto::format(...);
+        /** @var \Closure(bool=): (string) $boletoGenerate */
+        $boletoGenerate = Boleto::generate(...);
         return [
             $boletoIsValid,
             $boletoParse,
             $boletoGetInfo,
+            $boletoFormat,
+            $boletoGenerate,
         ];
     }
 }

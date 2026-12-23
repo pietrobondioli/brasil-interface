@@ -120,6 +120,38 @@ final class BoletoTest extends TestCase
         self::assertFalse(Boleto::isValid('0019A100000000012345000000123456789012345678'));
     }
 
+    public function testFormatMasksBothBarcodeKinds(): void
+    {
+        self::assertSame(self::BANK_LINE, Boleto::format(self::BANK));
+        self::assertSame(self::BANK_LINE, Boleto::format('0019 6100 0000 0012 3450 0000 0123 4567 8901 2345 6789'));
+        self::assertSame('84670000001-7 43590024020-9 02405000243-5 84221010811-9', Boleto::format(self::SLIP_AMOUNT));
+        self::assertSame('86610000001-1 23451234567-4 81234567890-6 12345678901-5', Boleto::format(self::SLIP_COMPANY_6));
+    }
+
+    public function testFormatTakesOnlyTheBarcodeAndKnowsItsIdentifiers(): void
+    {
+        $this->expectKind(ErrorKind::InvalidInput, fn() => Boleto::format(self::BANK_LINE));
+        $this->expectKind(ErrorKind::InvalidInput, fn() => Boleto::format('84030000001435900240200240500024384221010811'));
+        try {
+            Boleto::format('84030000001435900240200240500024384221010811');
+            self::fail('expected invalid_input');
+        } catch (BrasilInterfaceException $e) {
+            self::assertSame('boleto.R8', $e->rule);
+            self::assertSame('boleto.format', $e->function);
+        }
+    }
+
+    public function testGenerateIsAValidBarcodeOrLine(): void
+    {
+        $barcode = Boleto::generate();
+        self::assertMatchesRegularExpression('/\A[0-79][0-9]{43}\z/', $barcode);
+        self::assertTrue(Boleto::isValid($barcode));
+
+        $line = Boleto::generate(formatted: true);
+        self::assertMatchesRegularExpression('/\A[0-9]{5}\.[0-9]{5} [0-9]{5}\.[0-9]{6} [0-9]{5}\.[0-9]{6} [0-9] [0-9]{14}\z/', $line);
+        self::assertTrue(Boleto::isValid($line));
+    }
+
     /** The barcode with the digit at `$at` set to the one that makes it valid. */
     private static function withDv(string $barcode, int $at): string
     {

@@ -27,6 +27,13 @@ public static class Boleto
         public string? AsOf { get; init; }
     }
 
+    /// <summary>Options of <see cref="Generate(GenerateOptions?)"/>.</summary>
+    public sealed record GenerateOptions
+    {
+        /// <summary>Returns the digitable line, 47 digits masked, instead of the 44-digit barcode (R25).</summary>
+        public bool Formatted { get; init; }
+    }
+
     /// <summary>A value of the right shape, as its 44-digit barcode, and whether its check digits match.</summary>
     private sealed record Reading(string Barcode, bool DigitsOk);
 
@@ -37,9 +44,11 @@ public static class Boleto
     private const int SlipLine = 48;
     private static readonly int[][] BankFields = [[0, 10], [10, 21], [21, 32]]; // R6
     private static readonly int[] SlipBlocks = [0, 12, 24, 36];
+    private static readonly int[] BarcodeBlocks = [0, 11, 22, 33]; // the 44-digit arrecadacao barcode
     private static readonly long Base = IsoDate.DayOf(1997, 10, 7); // factor 0 (R13)
     private static readonly long Restart = IsoDate.DayOf(2025, 2, 22); // factor 1000 again (R19)
     private const long Cycle = 9000;
+    private const string BankFirst = "012345679"; // R26: a bancario barcode does not start with 8
 
     /// <summary>Mod-10 digit, weights 2 and 1 from the right, products above 9 summed by their digits (R5, R9).</summary>
     private static int Mod10(string s)
@@ -65,6 +74,17 @@ public static class Boleto
 
         return sum;
     }
+
+    /// <summary>The DAC of a bancario barcode: 1 where mod 11 gives 0 (R4).</summary>
+    private static int BankDac(string s)
+    {
+        int dac = Digits.Mod11(CyclicSum(s));
+        return dac == 0 ? 1 : dac;
+    }
+
+    /// <summary>The check of the arrecadacao blocks: mod 10 for identifiers 6 and 7, mod 11 otherwise (R8, R10).</summary>
+    private static Func<string, int> BlockCheck(string s) =>
+        "67".Contains(s[2], StringComparison.Ordinal) ? Mod10 : part => Digits.Mod11(CyclicSum(part));
 
     /// <summary>Every part ends in the digit that `check` gives for the rest of it.</summary>
     private static bool PartsOk(IEnumerable<string> parts, Func<string, int> check) =>
@@ -106,19 +126,12 @@ public static class Boleto
         int dv = Digits.Value(barcode[dvAt]);
         if (bank)
         {
-            // R4: where mod 11 gives 0 for the other digits, a bancario DAC is 1.
-            int dac = Digits.Mod11(CyclicSum(rest));
-            if (dac == 0)
-            {
-                dac = 1;
-            }
-
             string[] fields = s.Length == BankLine ? BankFields.Select(f => s[f[0]..f[1]]).ToArray() : [];
-            return new Reading(barcode, dac == dv && PartsOk(fields, Mod10));
+            return new Reading(barcode, BankDac(rest) == dv && PartsOk(fields, Mod10));
         }
 
         string[] blocks = s.Length == SlipLine ? SlipBlocks.Select(at => s.Substring(at, 12)).ToArray() : [];
-        Func<string, int> check = "67".Contains(s[2], StringComparison.Ordinal) ? Mod10 : part => Digits.Mod11(CyclicSum(part));
+        Func<string, int> check = BlockCheck(s);
         return new Reading(barcode, check(rest) == dv && PartsOk(blocks, check));
     }
 
@@ -187,6 +200,48 @@ public static class Boleto
             valueType,
             isAmount ? null : value,
             barcode[15..companyEnd]);
+    }
+
+    /// <summary>The digitable line of a 44-digit barcode (R24, R25). Checks the shape only, not the check digits.</summary>
+    public static string Format(string? value)
+    {
+        string s = Normalise.Require("boleto.format", Normalise.Canonical(value, BarcodeShape), BarcodeShape);
+        if (s[0] == '8' && !"6789".Contains(s[2], StringComparison.Ordinal))
+        {
+            throw new BrasilInterfaceException(ErrorKind.InvalidInput, "boleto.format", "boleto.R8", "boleto.format: the identifier of an arrecadacao barcode is not 6 to 9");
+        }
+
+        return LineOf(s);
+    }
+
+    /// <summary>A random bancario barcode of 44 digits. Test data only (R4, R26).</summary>
+    public static string Generate() => Generate(new GenerateOptions());
+
+    /// <summary>A random bancario barcode, or its digitable line when <c>Formatted</c> is set. Test data only (R4, R26).</summary>
+    public static string Generate(GenerateOptions? options)
+    {
+        Options.Require(options, "boleto.generate");
+        string body = Digits.RandomChars(1, BankFirst, Digits.SystemRandom)
+            + Digits.RandomChars(2, Digits.Decimal, Digits.SystemRandom)
+            + "9"
+            + Digits.RandomChars(39, Digits.Decimal, Digits.SystemRandom);
+        string s = body[..4] + BankDac(body) + body[4..];
+        return options.Formatted ? LineOf(s) : s;
+    }
+
+    /// <summary>The digitable line of a canonical 44-digit barcode: four arrecadacao blocks with their check digits (R24), or the bancario layout (R25).</summary>
+    private static string LineOf(string s)
+    {
+        if (s[0] == '8')
+        {
+            Func<string, int> check = BlockCheck(s);
+            return string.Join(" ", BarcodeBlocks.Select(at => s.Substring(at, 11)).Select(block => $"{block}-{check(block)}"));
+        }
+
+        string a = s[..4] + s[19..24];
+        string b = s[24..34];
+        string c = s[34..44];
+        return $"{Digits.Mask("ddddd.ddddd", a + Mod10(a))} {Digits.Mask("ddddd.dddddd", b + Mod10(b))} {Digits.Mask("ddddd.dddddd", c + Mod10(c))} {s[4]} {s[5..19]}";
     }
 
     /// <summary>True when the value is a valid boleto: a barcode or digitable line with its check digits right.</summary>

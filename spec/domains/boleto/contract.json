@@ -3367,6 +3367,50 @@
       "provenance": "convention",
       "sources": [],
       "docOnly": false
+    },
+    {
+      "id": "boleto.R24",
+      "text": {
+        "pt-BR": "`format` recebe o código de barras de 44 dígitos depois da R2. Uma LD de 47 ou 48 dígitos levanta `invalid_input` (R15). Confere só a forma, não os DVs (C-SIG-2). Código de barras bancário (primeiro dígito diferente de 8) dá a LD de 47 dígitos da R25; código de barras de arrecadação (primeiro dígito 8) dá a LD de 48 dígitos em quatro blocos, cada um com o DV da R10 e da R11 (módulo pelo identificador, R8)",
+        "en": "`format` takes the 44-digit barcode after R2. A 47- or 48-digit LD raises `invalid_input` (R15). It checks the shape only, not the DVs (C-SIG-2). A bancário barcode (first digit not 8) gives the 47-digit LD of R25; an arrecadação barcode (first digit 8) gives the 48-digit LD of four blocks, each with the DV of R10 and R11 (module from the identifier, R8)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "febraban-fb-0061-2021",
+          "locator": "anexo V item 2.3.4 (campos e DVs, lido)",
+          "status": "read"
+        },
+        {
+          "id": "febraban-arrecadacao-v8",
+          "locator": "páginas 5 e 14-16 (lido)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "boleto.R25",
+      "text": {
+        "pt-BR": "Máscara da LD bancária: `AAAAA.AAAAA BBBBB.BBBBBB CCCCC.CCCCCC D EEEEEEEEEEEEEE`. Os campos 1 a 3 são os campos bancários da R6 com seus DVs, e um ponto depois do 5º dígito; o campo 4 é a posição 5 do código de barras (o DAC); o campo 5 são as posições 6 a 19 (fator e valor). Máscara da LD de arrecadação: cada bloco de 11 dígitos, um hífen, o seu DV, e um espaço entre blocos (`84670000001-7 43590024020-9 02405000243-5 84221010811-9`)",
+        "en": "Mask of the bancário LD: `AAAAA.AAAAA BBBBB.BBBBBB CCCCC.CCCCCC D EEEEEEEEEEEEEE`. Fields 1 to 3 are the bancário fields of R6 with their DVs, and a dot after the 5th digit; field 4 is barcode position 5 (the DAC); field 5 is barcode positions 6 to 19 (factor and value). Mask of the arrecadação LD: each 11-digit block, a hyphen, its DV, and one space between blocks (`84670000001-7 43590024020-9 02405000243-5 84221010811-9`)"
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "dr-a14",
+          "locator": "seção A14, LDs impressas (secundária); R6; R10",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "boleto.R26",
+      "text": {
+        "pt-BR": "`generate` devolve um código de barras bancário aleatório de 44 dígitos: código do banco (3 dígitos), moeda 9, fator (4 dígitos) e valor (10 dígitos) aleatórios, campo livre (25 dígitos) aleatório. O primeiro dígito não é 8. O DAC (R4) é calculado. Com `formatted: true` devolve a LD da R25. Só dado de teste (C-SIG-5). Opção `formatted` (padrão `false`)",
+        "en": "`generate` returns a random 44-digit bancário barcode: bank code (3 digits), currency 9, factor (4 digits) and value (10 digits) random, free field (25 digits) random. The first digit is not 8. The DAC (R4) is computed. With `formatted: true` it returns the LD of R25. Test data only (C-SIG-5). Option `formatted` (default `false`)"
+      },
+      "provenance": "convention",
+      "sources": []
     }
   ],
   "functions": {
@@ -3702,6 +3746,59 @@
           }
         }
       }
+    },
+    "format": {
+      "kind": "format",
+      "summary": {
+        "pt-BR": "Devolve a linha digitável com máscara de um código de barras de 44 dígitos.",
+        "en": "Returns the masked payment line of a 44-digit barcode."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": [],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "boleto.R2",
+        "boleto.R8",
+        "boleto.R15",
+        "boleto.R24",
+        "boleto.R25"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "generate": {
+      "kind": "generate",
+      "summary": {
+        "pt-BR": "Gera um código de barras bancário de 44 dígitos. Só para dados de teste.",
+        "en": "Generates a 44-digit bancário barcode. Test data only."
+      },
+      "params": [],
+      "options": [
+        {
+          "name": "formatted",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "boleto.R4",
+        "boleto.R25",
+        "boleto.R26"
+      ],
+      "errors": [
+        "invalid_argument"
+      ]
     }
   },
   "cases": [
@@ -5850,6 +5947,588 @@
       "source": {
         "kind": "convention",
         "rule": "C-SIG-12"
+      }
+    },
+    {
+      "id": "boleto.format.0001",
+      "fn": "boleto.format",
+      "args": [
+        "00196100000000123450000001234567890123456789"
+      ],
+      "expect": {
+        "returns": "00190.00009 01234.567897 01234.567897 6 10000000012345"
+      },
+      "rules": [
+        "boleto.R24",
+        "boleto.R25"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14, código de barras bancário impresso e sua LD"
+      }
+    },
+    {
+      "id": "boleto.format.0002",
+      "fn": "boleto.format",
+      "args": [
+        "84670000001435900240200240500024384221010811"
+      ],
+      "expect": {
+        "returns": "84670000001-7 43590024020-9 02405000243-5 84221010811-9"
+      },
+      "rules": [
+        "boleto.R24",
+        "boleto.R25"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14, código de barras de arrecadação impresso (id 6)"
+      }
+    },
+    {
+      "id": "boleto.format.0003",
+      "fn": "boleto.format",
+      "args": [
+        "85880000002500000642026122000000000000123456"
+      ],
+      "expect": {
+        "returns": "85880000002-4 50000064202-0 61220000000-6 00000123456-0"
+      },
+      "rules": [
+        "boleto.R24",
+        "boleto.R25"
+      ],
+      "source": {
+        "kind": "secondary",
+        "id": "dr-a14",
+        "locator": "seção A14, código de barras de arrecadação impresso (id 8)"
+      }
+    },
+    {
+      "id": "boleto.format.0004",
+      "fn": "boleto.format",
+      "args": [
+        "90495166600000001001234567890123456789012345"
+      ],
+      "expect": {
+        "returns": "90491.23459 67890.123457 67890.123457 5 16660000000100"
+      },
+      "rules": [
+        "boleto.R24",
+        "boleto.R25"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R25"
+      }
+    },
+    {
+      "id": "boleto.format.0005",
+      "fn": "boleto.format",
+      "args": [
+        "00000000000000000000000000000000000000000000"
+      ],
+      "expect": {
+        "returns": "00000.00000 00000.000000 00000.000000 0 00000000000000"
+      },
+      "rules": [
+        "boleto.R24",
+        "boleto.R25"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R25"
+      }
+    },
+    {
+      "id": "boleto.format.0006",
+      "fn": "boleto.format",
+      "args": [
+        "0019 6100 0000 0012 3450 0000 0123 4567 8901 2345 6789"
+      ],
+      "expect": {
+        "returns": "00190.00009 01234.567897 01234.567897 6 10000000012345"
+      },
+      "rules": [
+        "boleto.R2",
+        "boleto.R24"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "boleto.format.0007",
+      "fn": "boleto.format",
+      "args": [
+        "00196100000000123450000001234567890123456789\n"
+      ],
+      "expect": {
+        "returns": "00190.00009 01234.567897 01234.567897 6 10000000012345"
+      },
+      "rules": [
+        "boleto.R2",
+        "boleto.R24"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "boleto.format.0008",
+      "fn": "boleto.format",
+      "args": [
+        "86610000001234512345678123456789012345678901"
+      ],
+      "expect": {
+        "returns": "86610000001-1 23451234567-4 81234567890-6 12345678901-5"
+      },
+      "rules": [
+        "boleto.R24",
+        "boleto.R25"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R10"
+      }
+    },
+    {
+      "id": "boleto.format.0009",
+      "fn": "boleto.format",
+      "args": [
+        "00190000090123456789701234567897610000000012345"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R15",
+        "boleto.R24"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R24"
+      }
+    },
+    {
+      "id": "boleto.format.0010",
+      "fn": "boleto.format",
+      "args": [
+        "84670000001-7 43590024020-9 02405000243-5 84221010811-9"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R15",
+        "boleto.R24"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R24"
+      }
+    },
+    {
+      "id": "boleto.format.0011",
+      "fn": "boleto.format",
+      "args": [
+        "84030000001435900240200240500024384221010811"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R8",
+        "boleto.R24"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R8"
+      }
+    },
+    {
+      "id": "boleto.format.0012",
+      "fn": "boleto.format",
+      "args": [
+        "0019A100000000012345000000123456789012345678"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R2",
+        "boleto.R15"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "boleto.format.0013",
+      "fn": "boleto.format",
+      "args": [
+        "００１９６１００００００００１２３４５０００００１２３４５６７８９０１２３４５６７８９"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R2",
+        "boleto.R15"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "boleto.format.0014",
+      "fn": "boleto.format",
+      "args": [
+        "   "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R15"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "boleto.format.0015",
+      "fn": "boleto.format",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R15"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      }
+    },
+    {
+      "id": "boleto.format.0016",
+      "fn": "boleto.format",
+      "args": [
+        null
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R15"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "boleto.format.0017",
+      "fn": "boleto.format",
+      "args": [
+        44000000000
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R15"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "boleto.format.0018",
+      "fn": "boleto.format",
+      "args": [
+        "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R15"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "boleto.format.0019",
+      "fn": "boleto.format",
+      "args": [
+        "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R15"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "boleto.format.0020",
+      "fn": "boleto.format",
+      "args": [
+        "0019610000000012345000000123456789012345678"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R15"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R15"
+      }
+    },
+    {
+      "id": "boleto.format.0021",
+      "fn": "boleto.format",
+      "args": [
+        "0019610000000012345000000123456789012345A8"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "boleto.R2",
+        "boleto.R15"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-5"
+      }
+    },
+    {
+      "id": "boleto.generate.0001",
+      "fn": "boleto.generate",
+      "args": [],
+      "expect": {
+        "property": {
+          "name": "generateIsValid"
+        }
+      },
+      "rules": [
+        "boleto.R26"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-5"
+      }
+    },
+    {
+      "id": "boleto.generate.0002",
+      "fn": "boleto.generate",
+      "args": [],
+      "expect": {
+        "matches": "^[0-79][0-9]{43}$"
+      },
+      "rules": [
+        "boleto.R26"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-5"
+      }
+    },
+    {
+      "id": "boleto.generate.0003",
+      "fn": "boleto.generate",
+      "args": [],
+      "options": {
+        "formatted": true
+      },
+      "expect": {
+        "property": {
+          "name": "generateIsValid"
+        }
+      },
+      "rules": [
+        "boleto.R26"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-5"
+      }
+    },
+    {
+      "id": "boleto.generate.0004",
+      "fn": "boleto.generate",
+      "args": [],
+      "options": {
+        "formatted": true
+      },
+      "expect": {
+        "matches": "^[0-9]{5}\\.[0-9]{5} [0-9]{5}\\.[0-9]{6} [0-9]{5}\\.[0-9]{6} [0-9] [0-9]{14}$"
+      },
+      "rules": [
+        "boleto.R25",
+        "boleto.R26"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-5"
+      }
+    },
+    {
+      "id": "boleto.generate.0005",
+      "fn": "boleto.generate",
+      "args": [],
+      "options": {
+        "foo": true
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "boleto.R26"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-1"
+      },
+      "tags": [
+        "unknown-option"
+      ]
+    },
+    {
+      "id": "boleto.generate.0006",
+      "fn": "boleto.generate",
+      "args": [],
+      "options": {
+        "formatted": "yes"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "boleto.R26"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-2"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0035",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00198999900000123450123456789012345678901234"
+      ],
+      "expect": {
+        "returns": {
+          "type": "bancario",
+          "bankCode": "001",
+          "currency": "9",
+          "dueDate": "2049-10-13",
+          "amount": "123.45",
+          "freeField": "0123456789012345678901234",
+          "segment": null,
+          "valueType": null,
+          "reference": null,
+          "companyId": null
+        }
+      },
+      "rules": [
+        "boleto.R13",
+        "boleto.R16",
+        "boleto.R19"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R19"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0036",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00198999900000123450123456789012345678901234"
+      ],
+      "options": {
+        "asOf": "2025-02-21"
+      },
+      "expect": {
+        "returns": {
+          "type": "bancario",
+          "bankCode": "001",
+          "currency": "9",
+          "dueDate": "2025-02-21",
+          "amount": "123.45",
+          "freeField": "0123456789012345678901234",
+          "segment": null,
+          "valueType": null,
+          "reference": null,
+          "companyId": null
+        }
+      },
+      "rules": [
+        "boleto.R19",
+        "boleto.R23"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R19"
       }
     }
   ]
