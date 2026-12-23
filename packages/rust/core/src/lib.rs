@@ -55,8 +55,8 @@ pub mod renavam;
 pub mod rg;
 pub mod service_item;
 pub mod state;
-pub mod text;
 pub mod suframa;
+pub mod text;
 pub mod vin;
 pub mod voter_id;
 
