@@ -138,4 +138,17 @@ describe("licensePlate.generate", () => {
       field: "obfuscate",
     });
   });
+
+  it("parse gives the canonical form of a valid plate and names R4 or R2 for an invalid one", () => {
+    expect(licensePlate.parse("abc-1d23")).toBe("ABC1D23");
+    expect(licensePlate.parse("ABC1234")).toBe("ABC1234");
+    expect(thrown(() => licensePlate.parse("ABC1DE3"))).toMatchObject({
+      kind: "invalid_input",
+      rule: "licensePlate.R4",
+    });
+    expect(thrown(() => licensePlate.parse("ABC1D2!"))).toMatchObject({
+      kind: "invalid_input",
+      rule: "licensePlate.R2",
+    });
+  });
 });

@@ -42,8 +42,9 @@ pub struct LicensePlateFormat {
     pub format: String,
 }
 
-/// Trim, drop the separators, fold ASCII case, then check the characters (`licensePlate.R2` for
-/// punctuation, `licensePlate.R3` for other letters) before the length (`licensePlate.R1`).
+/// Trim, drop the separators, fold ASCII case, then check the characters: a symbol anywhere is
+/// `licensePlate.R2`, then any other letter or digit outside `A-Z0-9` is `licensePlate.R3`. The length
+/// (`licensePlate.R1`) comes last, the ts `brokenRule` order.
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
     let trimmed = bounded(value).ok_or_else(|| invalid_input(function, "licensePlate.R1"))?;
     let plate: String = trimmed
@@ -51,16 +52,14 @@ fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
         .filter(|c| !SEPARATORS.contains(c))
         .map(|c| c.to_ascii_uppercase())
         .collect();
-    if let Some(bad) = plate
+    if plate.chars().any(|c| !c.is_alphanumeric()) {
+        return Err(invalid_input(function, "licensePlate.R2"));
+    }
+    if !plate
         .chars()
-        .find(|c| !(c.is_ascii_uppercase() || c.is_ascii_digit()))
+        .all(|c| c.is_ascii_uppercase() || c.is_ascii_digit())
     {
-        let rule = if bad.is_alphanumeric() {
-            "licensePlate.R3"
-        } else {
-            "licensePlate.R2"
-        };
-        return Err(invalid_input(function, rule));
+        return Err(invalid_input(function, "licensePlate.R3"));
     }
     if plate.len() == 7 {
         Ok(plate)
@@ -139,6 +138,18 @@ pub fn format(value: &str) -> Result<String, Error> {
     Ok(mask(mask_of(format), &plate))
 }
 
+/// The canonical 7-character form of a plate valid under `licensePlate.R6`, with no mask
+/// (`licensePlate.R14`).
+///
+/// # Errors
+///
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) for the rules of [`format()`].
+pub fn parse(value: &str) -> Result<String, Error> {
+    let plate = canonical("licensePlate.parse", value)?;
+    known("licensePlate.parse", &plate, "licensePlate.R4")?;
+    Ok(plate)
+}
+
 /// Draw a random plate of the chosen format (`licensePlate.R13`). Test data only: it may be a real plate.
 #[must_use]
 pub fn generate() -> String {
@@ -177,7 +188,7 @@ pub fn generate_with(options: GenerateOptions) -> String {
 /// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not a plate in either format.
 pub fn get_format(value: &str) -> Result<LicensePlateFormat, Error> {
     let plate = canonical("licensePlate.getFormat", value)?;
-    let format = known("licensePlate.getFormat", &plate, "licensePlate.R9")?;
+    let format = known("licensePlate.getFormat", &plate, "licensePlate.R4")?;
     Ok(LicensePlateFormat {
         format: name(format).to_owned(),
     })
@@ -191,7 +202,7 @@ pub fn get_format(value: &str) -> Result<LicensePlateFormat, Error> {
 /// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not a plate in either format.
 pub fn convert_to_mercosul(value: &str) -> Result<String, Error> {
     let plate = canonical("licensePlate.convertToMercosul", value)?;
-    match known("licensePlate.convertToMercosul", &plate, "licensePlate.R12")? {
+    match known("licensePlate.convertToMercosul", &plate, "licensePlate.R4")? {
         PlateFormat::Mercosul => Ok(plate),
         PlateFormat::Legacy => Ok(plate
             .chars()
@@ -205,6 +216,39 @@ pub fn convert_to_mercosul(value: &str) -> Result<String, Error> {
 mod tests {
     use super::*;
     use crate::error::invalid_input;
+
+    const PARSE: &str = "licensePlate.parse";
+
+    #[test]
+    fn parse_returns_the_canonical_plate_without_a_mask() {
+        assert_eq!(parse("abc-1d23").unwrap(), "ABC1D23");
+        assert_eq!(parse("ABC 1234").unwrap(), "ABC1234");
+        assert_eq!(parse(" ABC1D23 ").unwrap(), "ABC1D23");
+    }
+
+    #[test]
+    fn parse_names_the_failing_rule() {
+        assert_eq!(
+            parse("ABC/1234"),
+            Err(invalid_input(PARSE, "licensePlate.R2"))
+        );
+        assert_eq!(
+            parse("ABC1Ç23"),
+            Err(invalid_input(PARSE, "licensePlate.R3"))
+        );
+        assert_eq!(
+            parse("ABÇ!D23"),
+            Err(invalid_input(PARSE, "licensePlate.R2"))
+        );
+        assert_eq!(
+            parse("ABC123"),
+            Err(invalid_input(PARSE, "licensePlate.R1"))
+        );
+        assert_eq!(
+            parse("ABC1DE3"),
+            Err(invalid_input(PARSE, "licensePlate.R4"))
+        );
+    }
 
     #[test]
     fn checks_both_formats_and_the_shape() {
@@ -267,7 +311,7 @@ mod tests {
         );
         assert_eq!(
             get_format("ABC1DE3"),
-            Err(invalid_input("licensePlate.getFormat", "licensePlate.R9"))
+            Err(invalid_input("licensePlate.getFormat", "licensePlate.R4"))
         );
     }
 
@@ -290,7 +334,7 @@ mod tests {
             convert_to_mercosul("ABC1DE3"),
             Err(invalid_input(
                 "licensePlate.convertToMercosul",
-                "licensePlate.R12"
+                "licensePlate.R4"
             ))
         );
     }

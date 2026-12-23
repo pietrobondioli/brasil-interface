@@ -100,4 +100,31 @@ class LicensePlateTest < Minitest::Test
     assert_error(:invalid_argument, "licensePlate.generate", "C-OPT-2", field: "plateFormat") { LP.generate(plate_format: :mercosu) }
     assert_error(:invalid_argument, "licensePlate.generate", "C-OPT-2", field: "formatted") { LP.generate(formatted: "yes") }
   end
+
+  def test_parse_gives_the_canonical_form_with_no_mask
+    assert_equal "ABC1D23", LP.parse("abc-1d23")
+    assert_equal "ABC1234", LP.parse("ABC-1234")
+    assert_equal "ABC1234", LP.parse(" abc 1234 ")
+  end
+
+  def test_parse_names_r2_and_r3_for_a_bad_character
+    assert_error(:invalid_input, "licensePlate.parse", "licensePlate.R2") { LP.parse("ABC/1234") }
+    assert_error(:invalid_input, "licensePlate.parse", "licensePlate.R3") { LP.parse("ABC1\u00c723") }
+  end
+
+  def test_parse_names_r1_and_r4_for_a_bad_length_or_shape
+    assert_error(:invalid_input, "licensePlate.parse", "licensePlate.R1") { LP.parse("ABC123") }
+    assert_error(:invalid_input, "licensePlate.parse", "licensePlate.R4") { LP.parse("ABC1DE3") }
+    assert_error(:invalid_input, "licensePlate.parse", "licensePlate.R1") { LP.parse(nil) }
+  end
+
+  def test_a_symbol_is_r2_before_a_non_ascii_letter
+    assert_error(:invalid_input, "licensePlate.format", "licensePlate.R2") { LP.format("ABÇ!D23") }
+    assert_error(:invalid_input, "licensePlate.parse", "licensePlate.R2") { LP.parse("ABÇ!D23") }
+  end
+
+  def test_a_non_ascii_letter_is_r3
+    assert_error(:invalid_input, "licensePlate.format", "licensePlate.R3") { LP.format("ABÇ1D2") }
+    assert_error(:invalid_input, "licensePlate.parse", "licensePlate.R3") { LP.parse("ABÇ1D2") }
+  end
 end

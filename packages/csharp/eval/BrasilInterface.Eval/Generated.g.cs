@@ -20,6 +20,7 @@ internal static class Registry
             CaepfRegistry.DeclaredOptions,
             CeiRegistry.DeclaredOptions,
             CepRegistry.DeclaredOptions,
+            CertidaoRegistry.DeclaredOptions,
             CestRegistry.DeclaredOptions,
             CfopRegistry.DeclaredOptions,
             Cid10Registry.DeclaredOptions,
@@ -56,6 +57,7 @@ internal static class Registry
             RgRegistry.DeclaredOptions,
             ServiceItemRegistry.DeclaredOptions,
             StateRegistry.DeclaredOptions,
+            SuframaRegistry.DeclaredOptions,
             VinRegistry.DeclaredOptions,
             VoterIdRegistry.DeclaredOptions
         );
@@ -68,6 +70,7 @@ internal static class Registry
             CaepfRegistry.Calls,
             CeiRegistry.Calls,
             CepRegistry.Calls,
+            CertidaoRegistry.Calls,
             CestRegistry.Calls,
             CfopRegistry.Calls,
             Cid10Registry.Calls,
@@ -104,6 +107,7 @@ internal static class Registry
             RgRegistry.Calls,
             ServiceItemRegistry.Calls,
             StateRegistry.Calls,
+            SuframaRegistry.Calls,
             VinRegistry.Calls,
             VoterIdRegistry.Calls
         );

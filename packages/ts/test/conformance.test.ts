@@ -65,6 +65,9 @@ describe("conformance cases", () => {
     expect(respond(JSON.stringify({ fn: "cpf.generate" }))).toEqual({
       returns: expect.any(String),
     });
+    expect(respond(JSON.stringify({ fn: "suframa.generate" }))).toEqual({
+      returns: expect.any(String),
+    });
   });
 
   it("reports an unknown function and any non-library failure as a crash", () => {

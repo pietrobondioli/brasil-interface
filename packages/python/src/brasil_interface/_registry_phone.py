@@ -26,4 +26,20 @@ ENTRIES: Final[
         lambda a, _o: phone.remove_international_dialing_code(a[0]),
         (),
     ),
+    "phone.isValidLandline": (
+        lambda a, _o: phone.is_valid_landline(a[0]),
+        (),
+    ),
+    "phone.isValidMobile": (
+        lambda a, _o: phone.is_valid_mobile(a[0]),
+        (),
+    ),
+    "phone.isValidService": (
+        lambda a, _o: phone.is_valid_service(a[0]),
+        (),
+    ),
+    "phone.parse": (
+        lambda a, _o: phone.parse(a[0]),
+        (),
+    ),
 }

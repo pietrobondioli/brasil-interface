@@ -19,6 +19,7 @@ final class Generated {
       case "caepf" -> GeneratedCaepf.dispatch(fn, args, o);
       case "cei" -> GeneratedCei.dispatch(fn, args, o);
       case "cep" -> GeneratedCep.dispatch(fn, args, o);
+      case "certidao" -> GeneratedCertidao.dispatch(fn, args, o);
       case "cest" -> GeneratedCest.dispatch(fn, args, o);
       case "cfop" -> GeneratedCfop.dispatch(fn, args, o);
       case "cid10" -> GeneratedCid10.dispatch(fn, args, o);
@@ -55,6 +56,7 @@ final class Generated {
       case "rg" -> GeneratedRg.dispatch(fn, args, o);
       case "serviceItem" -> GeneratedServiceItem.dispatch(fn, args, o);
       case "state" -> GeneratedState.dispatch(fn, args, o);
+      case "suframa" -> GeneratedSuframa.dispatch(fn, args, o);
       case "vin" -> GeneratedVin.dispatch(fn, args, o);
       case "voterId" -> GeneratedVoterId.dispatch(fn, args, o);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
@@ -70,6 +72,7 @@ final class Generated {
       case "caepf" -> GeneratedCaepf.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cei" -> GeneratedCei.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cep" -> GeneratedCep.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "certidao" -> GeneratedCertidao.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cest" -> GeneratedCest.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cfop" -> GeneratedCfop.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cid10" -> GeneratedCid10.OPTION_KEYS.getOrDefault(fn, Set.of());
@@ -106,6 +109,7 @@ final class Generated {
       case "rg" -> GeneratedRg.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "serviceItem" -> GeneratedServiceItem.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "state" -> GeneratedState.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "suframa" -> GeneratedSuframa.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "vin" -> GeneratedVin.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "voterId" -> GeneratedVoterId.OPTION_KEYS.getOrDefault(fn, Set.of());
       default -> Set.of();

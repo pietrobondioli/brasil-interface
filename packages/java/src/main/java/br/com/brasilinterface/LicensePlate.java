@@ -98,6 +98,11 @@ public final class LicensePlate {
     return o.formatted ? mask(plate) : plate;
   }
 
+  /** The canonical 7-character form of a valid plate, with no mask (licensePlate.R14). */
+  public static String parse(@Nullable String value) {
+    return canonical("licensePlate.parse", value);
+  }
+
   /** The canonical form, or {@code invalid_input} naming the rule the value fails. */
   private static String canonical(String fn, @Nullable String value) {
     return Normalise.canonical(value, SHAPE)
@@ -108,9 +113,9 @@ public final class LicensePlate {
   }
 
   /**
-   * The first rule a value fails: a character outside ASCII letters and digits (R2 for ASCII
-   * punctuation, R3 otherwise), then the length (R1), then the letter or digit at position 5, which
-   * tells the Mercosul shape (R4) from the old one (R5).
+   * The first rule a value fails, in the ts brokenRule order: a symbol anywhere (R2), then a letter
+   * or digit outside ASCII (R3), then the length (R1), else the shape (R4), as ts gives for both
+   * formats.
    */
   private static String failedRule(@Nullable String value) {
     Optional<String> trimmed = Normalise.bounded(value);
@@ -118,19 +123,25 @@ public final class LicensePlate {
       return "licensePlate.R1";
     }
     String bare = trimmed.get().replaceAll("[- ]", "");
-    for (int i = 0; i < bare.length(); i++) {
-      char c = bare.charAt(i);
-      if (c >= 128) {
-        return "licensePlate.R3";
-      }
-      if (!Character.isLetterOrDigit(c)) {
-        return "licensePlate.R2";
-      }
+    if (bare.codePoints().anyMatch(c -> !isLetterOrNumber(c))) {
+      return "licensePlate.R2";
+    }
+    if (bare.chars().anyMatch(c -> c >= 128)) {
+      return "licensePlate.R3";
     }
     if (bare.length() != 7) {
       return "licensePlate.R1";
     }
-    return Character.isLetter(bare.charAt(4)) ? "licensePlate.R4" : "licensePlate.R5";
+    return "licensePlate.R4";
+  }
+
+  /** A letter or a number of any script, as ts {@code \p{L}\p{N}}: superscripts count. */
+  private static boolean isLetterOrNumber(int c) {
+    int type = Character.getType(c);
+    return Character.isLetter(c)
+        || type == Character.DECIMAL_DIGIT_NUMBER
+        || type == Character.LETTER_NUMBER
+        || type == Character.OTHER_NUMBER;
   }
 
   /** The display mask (licensePlate.R8): old plates get a hyphen after the letters. */

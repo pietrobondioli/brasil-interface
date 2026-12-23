@@ -134,4 +134,38 @@ void main() {
       matches(RegExp(r'^[A-Z]{3}[0-9][A-Z][0-9]{2}$')),
     );
   });
+
+  test('parse gives the canonical form with no mask (R14)', () {
+    expect(license_plate.parse('abc-1d23'), 'ABC1D23');
+    expect(license_plate.parse('ABC-1234'), 'ABC1234');
+    expect(license_plate.parse(' abc 1234 '), 'ABC1234');
+  });
+
+  test('parse names the rule it breaks (R1 to R4)', () {
+    const kind = license_plate.ErrorKind.invalidInput;
+    expect(
+      () => license_plate.parse('ABC/1234'),
+      _error(kind, 'licensePlate.R2'),
+    );
+    expect(
+      () => license_plate.parse('ABC1Ç23'),
+      _error(kind, 'licensePlate.R3'),
+    );
+    expect(
+      () => license_plate.parse('ABC123'),
+      _error(kind, 'licensePlate.R1'),
+    );
+    expect(
+      () => license_plate.parse('ABC1DE3'),
+      _error(kind, 'licensePlate.R4'),
+    );
+  });
+
+  test('a symbol outranks a non-ASCII letter, as in ts (R2 before R3)', () {
+    const kind = license_plate.ErrorKind.invalidInput;
+    for (final check in [license_plate.format, license_plate.parse]) {
+      expect(() => check('ABÇ!D23'), _error(kind, 'licensePlate.R2'));
+      expect(() => check('ABÇ1D2'), _error(kind, 'licensePlate.R3'));
+    }
+  });
 }

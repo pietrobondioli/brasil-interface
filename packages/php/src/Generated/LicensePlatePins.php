@@ -23,12 +23,15 @@ final class LicensePlatePins
         $licensePlateGetFormat = LicensePlate::getFormat(...);
         /** @var \Closure(string): (string) $licensePlateConvertToMercosul */
         $licensePlateConvertToMercosul = LicensePlate::convertToMercosul(...);
+        /** @var \Closure(string): (string) $licensePlateParse */
+        $licensePlateParse = LicensePlate::parse(...);
         return [
             $licensePlateIsValid,
             $licensePlateFormat,
             $licensePlateGenerate,
             $licensePlateGetFormat,
             $licensePlateConvertToMercosul,
+            $licensePlateParse,
         ];
     }
 }

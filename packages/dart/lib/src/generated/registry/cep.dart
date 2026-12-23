@@ -16,6 +16,7 @@ Map<String, Object?> _jsonCepState(cep.CepState r) => {'uf': r.uf};
 /// The entries of cep, by function id.
 final Map<String, Entry> cepEntries = {
   'cep.isValid': (a, o) {
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'cep.isValid', 'value');
     return cep.isValid(arg0);
   },

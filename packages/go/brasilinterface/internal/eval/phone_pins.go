@@ -13,4 +13,8 @@ var (
 	_ func(string) (string, error)         = phone.Format
 	_ func(...phone.GenerateOption) string = phone.Generate
 	_ func(string) (string, error)         = phone.RemoveInternationalDialingCode
+	_ func(string) bool                    = phone.IsValidLandline
+	_ func(string) bool                    = phone.IsValidMobile
+	_ func(string) bool                    = phone.IsValidService
+	_ func(string) (string, error)         = phone.Parse
 )

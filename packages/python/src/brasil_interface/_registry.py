@@ -13,6 +13,7 @@ from brasil_interface import (
     _registry_caepf,
     _registry_cei,
     _registry_cep,
+    _registry_certidao,
     _registry_cest,
     _registry_cfop,
     _registry_cid10,
@@ -49,6 +50,7 @@ from brasil_interface import (
     _registry_rg,
     _registry_service_item,
     _registry_state,
+    _registry_suframa,
     _registry_vin,
     _registry_voter_id,
 )
@@ -69,6 +71,7 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     **{k: Entry(*v) for k, v in _registry_caepf.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_cei.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_cep.ENTRIES.items()},
+    **{k: Entry(*v) for k, v in _registry_certidao.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_cest.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_cfop.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_cid10.ENTRIES.items()},
@@ -105,6 +108,7 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     **{k: Entry(*v) for k, v in _registry_rg.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_service_item.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_state.ENTRIES.items()},
+    **{k: Entry(*v) for k, v in _registry_suframa.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_vin.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_voter_id.ENTRIES.items()},
 }
