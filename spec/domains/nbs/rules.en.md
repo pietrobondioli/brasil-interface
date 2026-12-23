@@ -1,6 +1,6 @@
 # NBS services (`nbs`)
 
-> Catalog (generated, do not edit): family `tax-and-classification-tables` · `nbs.format` (official, read, no contract yet), `nbs.get` (official, read, no contract yet), `nbs.isValid` (official, read, no contract yet), `nbs.parse` (official, read, no contract yet)
+> Catalog (generated, do not edit): family `tax-and-classification-tables` · `nbs.format` (official, read), `nbs.get` (official, read), `nbs.isValid` (official, read), `nbs.parse` (official, read)
 
 > This PT-BR text is the normative one (C-DOC-1). It must carry the same rule ids as `rules.pt-br.md`. This English text is a translation.
 
@@ -18,6 +18,8 @@ The NBS (Nomenclatura Brasileira de Serviços, Intangíveis e Outras Operações
 | `portaria-me-413-2019` | Portaria ME 413/2019 (DOU 21/08/2019) | 1 | arts. 10 and 11 | read | Art. 10: until the procedure in arts. 5 and 8 is followed, version 2.0 applies, the one in Annexes I and II of 2.000/2018. Art. 11 II: revokes Portaria Conjunta RFB/SCS 1.429/2018 |
 | `mdic-nbs` | MDIC NBS page | 1 | the link list for the current version | read | Says "As versões atuais da NBS e das NEBS podem ser obtidas na página eletrônica abaixo" (lines 826-828). The link is Portaria Conjunta RFB / SCS nº 2000, de 18 de dezembro de 2018. The archived text has no "2.0" text and no code panel |
 | `lc-214-2025` | LC 214/2025 | 1 | the text citing the NBS act | read | Cites "Portaria Conjunta RFB/SECEX nº 2.000, de 18 de dezembro de 2018". Its annexes print 84 NBS codes, all present in Anexo I |
+
+Table: `data.nbs`, in `spec/data/nbs.json` (915 rows; DEC-231). Built and checked by `spec/tools/nbs_data.py`; the 7 rows out are listed in `spec/data/nbs.changes.md`.
 
 Data: the MDIC footer says all site content is CC BY-ND 3.0 (`mdic-nbs`, line 1440). The annex is an official act: Lei 9.610/1998, art. 8, IV, excludes from copyright the texts of laws, decrees and other official acts (`lei-9610-1998`; DEC-133). Version: NBS 2.0 (DEC-126). dataVersion: 2018-12-20, the DOU publication date the archived text states (DEC-132).
 
@@ -47,7 +49,7 @@ A record is `{code, title}`: the nine-digit canonical code and the title as prin
 |---|---|---|---|---|---|
 | `nbs.R1` | An NBS 2.0 code has nine digits. The first is `1`, the service digit. Then the chapter (2 digits), the position (2), the first-level subposition (1), the second-level subposition (1), the item (1) and the subitem (1). Printed `N.NNNN.NN.NN` | all | `nbs-anexo-i-2.0`, p. 5 (items a to f) | official | read |
 | `nbs.R2` | A code is valid when it is one of the 915 leaf codes that both copies of Anexo I give with the same code and title. The 7 disputed codes (open point 1) are invalid. Heading rows, such as `1.0101.2`, are not codes (DEC-126, DEC-127) | isValid, get | `nbs-anexo-i-2.0`, `rfb-scs-2000-2018-anexo-i`, code rows | official | read |
-| `nbs.R3` | `get` returns the code and the title printed on its row. A title that runs over more than one line is joined | get | `nbs-anexo-i-2.0`, code rows | convention | n/a |
+| `nbs.R3` | `get` returns the nine-digit code and the title printed on its row. A title that runs over more than one line, or over a page, is joined; a hyphen printed at the end of a line stays (DEC-232) | get | `nbs-anexo-i-2.0`, code rows | convention | n/a |
 | `nbs.R4` | `format` returns the mask of R1. `parse` returns the nine digits. A value that is not nine digits after normalisation, or whose first digit is not `1`, is invalid input | format, parse | R1, C-SIG-2 | convention | n/a |
 
 ## Edge cases

@@ -39,6 +39,7 @@ final class Generated {
       case "legalProcess" -> GeneratedLegalProcess.dispatch(fn, args, o);
       case "licensePlate" -> GeneratedLicensePlate.dispatch(fn, args, o);
       case "municipality" -> GeneratedMunicipality.dispatch(fn, args, o);
+      case "nbs" -> GeneratedNbs.dispatch(fn, args, o);
       case "nfeKey" -> GeneratedNfeKey.dispatch(fn, args, o);
       case "nfseKey" -> GeneratedNfseKey.dispatch(fn, args, o);
       case "passport" -> GeneratedPassport.dispatch(fn, args, o);
@@ -47,6 +48,7 @@ final class Generated {
       case "pixCode" -> GeneratedPixCode.dispatch(fn, args, o);
       case "renavam" -> GeneratedRenavam.dispatch(fn, args, o);
       case "rg" -> GeneratedRg.dispatch(fn, args, o);
+      case "serviceItem" -> GeneratedServiceItem.dispatch(fn, args, o);
       case "state" -> GeneratedState.dispatch(fn, args, o);
       case "vin" -> GeneratedVin.dispatch(fn, args, o);
       case "voterId" -> GeneratedVoterId.dispatch(fn, args, o);
@@ -83,6 +85,7 @@ final class Generated {
       case "legalProcess" -> GeneratedLegalProcess.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "licensePlate" -> GeneratedLicensePlate.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "municipality" -> GeneratedMunicipality.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "nbs" -> GeneratedNbs.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "nfeKey" -> GeneratedNfeKey.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "nfseKey" -> GeneratedNfseKey.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "passport" -> GeneratedPassport.OPTION_KEYS.getOrDefault(fn, Set.of());
@@ -91,6 +94,7 @@ final class Generated {
       case "pixCode" -> GeneratedPixCode.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "renavam" -> GeneratedRenavam.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "rg" -> GeneratedRg.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "serviceItem" -> GeneratedServiceItem.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "state" -> GeneratedState.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "vin" -> GeneratedVin.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "voterId" -> GeneratedVoterId.OPTION_KEYS.getOrDefault(fn, Set.of());
