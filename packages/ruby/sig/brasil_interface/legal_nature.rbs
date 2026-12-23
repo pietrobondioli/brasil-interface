@@ -11,7 +11,7 @@ module BrasilInterface
     SHAPE: Normalise::Shape
     MASK: String
 
-    private def self.info: ([String, String, String]) -> LegalNatureInfo
+    def self?.info: ([String, String, String]) -> LegalNatureInfo
 
     def self?.valid?: (value value) -> bool
     def self?.get: (value value) -> LegalNatureInfo?

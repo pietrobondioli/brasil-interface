@@ -64,7 +64,8 @@ module BrasilInterface
       Tables::LEGAL_NATURE_LEGAL_NATURE.select { |_code, _description, cat| cat == digit }.map { |row| info(row) }
     end
 
-    def info((code, description, category))
+    def info(row)
+      code, description, category = row
       LegalNatureInfo.new(code:, description:, category:)
     end
 
