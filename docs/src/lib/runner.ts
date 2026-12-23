@@ -28,7 +28,6 @@ import {
   licensePlate,
   nfeKey,
   nfseKey,
-  passport,
   rg,
   state,
 } from '@brasil-interface/core';
@@ -87,11 +86,27 @@ export const OFFLINE_DOMAINS = new Set([
   'cst',
   'csosn',
   'state',
-  'passport',
 ]);
+
+/** A playground runner per function id. Each area added after the split has its own file in ./runners. */
+export type AreaRunners = Record<string, (i: RunInput) => unknown>;
+const AREAS = import.meta.glob<{ default: AreaRunners; noInput?: readonly string[] }>('./runners/*.ts', {
+  eager: true,
+});
+const AREA_RUNNERS: AreaRunners = Object.assign({}, ...Object.values(AREAS).map((area) => area.default));
+/** The function ids that take no input, as each area file declares them. */
+export const NO_INPUT = new Set(Object.values(AREAS).flatMap((area) => area.noInput ?? []));
+for (const id of Object.keys(AREA_RUNNERS)) {
+  OFFLINE_DOMAINS.add(id.slice(0, id.indexOf('.')));
+}
+
 
 async function runCore(domain: string, op: string, i: RunInput): Promise<unknown> {
   const key = `${domain}.${op}`;
+  const area = AREA_RUNNERS[key];
+  if (area) {
+    return await area(i);
+  }
   switch (key) {
     case 'cpf.isValid':
       return cpf.isValid(i.value);
@@ -320,14 +335,6 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
       return state.listByRegion(i.value);
     case 'state.getRegions':
       return state.getRegions();
-    case 'passport.isValid':
-      return passport.isValid(i.value);
-    case 'passport.format':
-      return passport.format(i.value);
-    case 'passport.parse':
-      return passport.parse(i.value);
-    case 'passport.generate':
-      return passport.generate();
     default:
       throw new Error(`Unsupported offline operation: ${key}`);
   }

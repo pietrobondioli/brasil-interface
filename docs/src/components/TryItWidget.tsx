@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { Locale } from '../lib/catalog';
-import { executeOffline, type RunInput, type RunResult } from '../lib/runner';
+import { executeOffline, NO_INPUT, type RunInput, type RunResult } from '../lib/runner';
 import { getInitialInput, getPresets } from '../lib/runner-presets';
 import { localizedTryError, OFFLINE_RUNNER_LABELS } from '../lib/ui-strings';
 
@@ -25,7 +25,7 @@ export default function TryItWidget({ locale, domain, op, kind, embedded = true 
   const takesNoInput =
     (domain === 'bank' && op === 'list') ||
     (domain === 'state' && (op === 'list' || op === 'getRegions')) ||
-    (domain === 'passport' && op === 'generate');
+    NO_INPUT.has(`${domain}.${op}`);
   const needsUfRequired =
     domain === 'ie' || (domain === 'municipality' && op === 'getCodeByName') || (domain === 'rg' && !isGenerate);
   const acceptsUfOptional = domain === 'date' || (domain === 'rg' && isGenerate);
