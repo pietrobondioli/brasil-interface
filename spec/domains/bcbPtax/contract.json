@@ -1,0 +1,796 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "bcbPtax",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "BCB PTAX (cotação de moedas)",
+    "en": "BCB PTAX (currency rates)"
+  },
+  "summary": {
+    "pt-BR": "Cotação de fechamento PTAX de uma moeda em uma data, lida pelo serviço Olinda (OData) do Banco Central. Cliente de rede (apis): sem chave.",
+    "en": "The PTAX closing rate of a currency on a date, read through the Banco Central Olinda (OData) service. Network client (apis): no key."
+  },
+  "types": {
+    "PtaxRate": {
+      "date": "date",
+      "currency": "string",
+      "buy": "decimal",
+      "sell": "decimal"
+    }
+  },
+  "rules": [
+    {
+      "id": "bcbPtax.R1",
+      "text": {
+        "pt-BR": "`currency` é um texto (C-NORM-1; outro valor, ou texto com surrogate isolado, gera `invalid_input`). Mais de 256 pontos de código (C-NORM-8) gera `invalid_input`. Tira os espaços das pontas (C-NORM-2) e põe em maiúsculas as letras ASCII (C-NORM-5). O que sobra tem de ser exatamente três letras ASCII `A` a `Z`; senão gera `invalid_argument` (campo `currency`) antes de qualquer requisição. Qualquer código de três letras é enviado: quem decide quais códigos são publicados é o BCB (R5).",
+        "en": "`currency` is a string (C-NORM-1; any other value, or text with a lone surrogate, raises `invalid_input`). More than 256 code points (C-NORM-8) raises `invalid_input`. It is trimmed (C-NORM-2) and its ASCII letters are upper-cased (C-NORM-5). What is left must be exactly three ASCII letters `A` to `Z`, else `invalid_argument` (field `currency`) before any request. Any three letters are sent: the BCB decides which codes it publishes (R5)."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "bcbPtax.R2",
+      "text": {
+        "pt-BR": "`date` é uma data ISO (C-SIG-10). Uma data que não existe gera `invalid_input` (campo `date`) antes de qualquer requisição. Não há outro limite de intervalo: uma data antiga ou futura é enviada e volta sem cotação (R5).",
+        "en": "`date` is an ISO date (C-SIG-10). A date that does not exist raises `invalid_input` (field `date`) before any request. There is no other range check: an old or future date is sent and gets no rate (R5)."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "bcbPtax.R3",
+      "text": {
+        "pt-BR": "`getRate` faz um GET a `{baseUrl}/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)` com a query `?@moeda='{currency}'&@dataCotacao='{MM-dd-yyyy}'&$format=json`. A data vai com o mês primeiro, entre aspas simples. Só letras e dígitos ASCII entram na URL, então nada precisa de percent-encoding: os caracteres `(`, `)`, `=`, `@`, `'`, `,` e `$` vão como estão.",
+        "en": "`getRate` makes one GET to `{baseUrl}/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)` with the query `?@moeda='{currency}'&@dataCotacao='{MM-dd-yyyy}'&$format=json`. The date is written month first, inside single quotes. Only ASCII letters and digits go in the URL, so nothing needs percent-encoding: the characters `(`, `)`, `=`, `@`, `'`, `,` and `$` are sent as they are."
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "bcb-olinda-ptax-metadata",
+          "locator": "CotacaoMoedaDia, parameters moeda and dataCotacao (Edm.String)",
+          "status": "read"
+        },
+        {
+          "id": "bcb-olinda-ptax-docs",
+          "locator": "$format query option (template page)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "bcbPtax.R4",
+      "text": {
+        "pt-BR": "A resposta de sucesso é um objeto JSON com a lista `value`. Cada item tem `tipoBoletim` (texto), `cotacaoCompra` e `cotacaoVenda` (números JSON). A cotação é o item com `tipoBoletim` igual a `Fechamento PTAX`, o boletim de fechamento. Se houver mais de um, vale o de `dataHoraCotacao` mais recente (texto comparado como texto). `buy` é `cotacaoCompra` e `sell` é `cotacaoVenda`, ambos como `decimal` (o texto do número JSON, sem zeros à direita na parte decimal e sem ponto final: `13.50` vira `13.5` e `13.0` vira `13`; expoente gera `upstream`, como em brasilApi.R18). `date` é a data pedida e `currency` é o código já sem espaços e em maiúsculas.",
+        "en": "A success reply is a JSON object with a `value` list. Each item has `tipoBoletim` (text), `cotacaoCompra` and `cotacaoVenda` (JSON numbers). The rate is the item whose `tipoBoletim` is `Fechamento PTAX`, the closing bulletin. If there are several, the one with the latest `dataHoraCotacao` wins (text, compared as text). `buy` is `cotacaoCompra` and `sell` is `cotacaoVenda`, both as `decimal` (the JSON number's text, with no trailing zeros in the fraction and no final point: `13.50` becomes `13.5` and `13.0` becomes `13`; an exponent is `upstream`, as in brasilApi.R18). `date` is the requested date and `currency` is the code after trim and upper case."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "bcb-olinda-ptax-metadata",
+          "locator": "entity type TipoCotacaoMoeda: cotacaoCompra, cotacaoVenda, tipoBoletim",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "bcbPtax.R5",
+      "text": {
+        "pt-BR": "Quando a lista não tem boletim de fechamento (lista vazia, ou só boletins intradiários), `getRate` retorna none (C-NULL-1). Isso acontece em fim de semana, feriado nacional, dia sem publicação, data futura, data anterior à série e código que o BCB não publica. Checagem de 2026-12-23: 2024-03-16 (sábado), 2024-12-25 (feriado), 2030-01-02 (futura) e moeda `XXX` deram todos `{\"value\": []}` com HTTP 200.",
+        "en": "When the list has no closing bulletin (an empty list, or only intraday bulletins), `getRate` returns none (C-NULL-1). That happens on weekends, national holidays, days without publication, future dates, dates before the series and codes the BCB does not publish. Live check on 2026-12-23: 2024-03-16 (Saturday), 2024-12-25 (holiday), 2030-01-02 (future) and currency `XXX` all gave `{\"value\": []}` with HTTP 200."
+      },
+      "provenance": "consensus",
+      "sources": []
+    },
+    {
+      "id": "bcbPtax.R6",
+      "text": {
+        "pt-BR": "Erros (C-ERR-2): falha de conexão ou DNS gera `network`; tempo esgotado gera `timeout`; 429 gera `rate_limited` com `retryAfter` do cabeçalho `Retry-After`; 404 gera `not_found`; 5xx gera `upstream` (checagem de 2026-12-23: data em forma errada volta 500 com corpo que não é JSON, `Erro desconhecido`); qualquer outro status, 3xx incluído (C-NET-6), e um corpo fora da forma do R4 geram `upstream`.",
+        "en": "Errors (C-ERR-2): a connection or DNS failure raises `network`; a timeout raises `timeout`; 429 raises `rate_limited` with `retryAfter` from the `Retry-After` header; 404 raises `not_found`; 5xx raises `upstream` (live check on 2026-12-23: a date in the wrong form returns 500 with a body that is not JSON, `Erro desconhecido`); any other status, 3xx included (C-NET-6), and a body outside the R4 shape raise `upstream`."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "bcbPtax.R7",
+      "text": {
+        "pt-BR": "GET tenta de novo no máximo 2 vezes, só em `network`, `timeout`, 502, 503 e 504, esperando 1 s e depois 2 s (C-NET-3). Opções (C-NET-2, C-OPT-1): `baseUrl` (padrão `https://olinda.bcb.gov.br`), `timeout` (padrão 10 s) e `userAgent` (padrão `brasil-interface/<version>`). Opção desconhecida ou valor ruim gera `invalid_argument` (campo com o nome da opção) antes de qualquer requisição.",
+        "en": "GET retries at most 2 times, only on `network`, `timeout`, 502, 503 and 504, waiting 1 s and then 2 s (C-NET-3). Options (C-NET-2, C-OPT-1): `baseUrl` (default `https://olinda.bcb.gov.br`), `timeout` (default 10 s) and `userAgent` (default `brasil-interface/<version>`). An unknown option or a bad value raises `invalid_argument` (field: the option name) before any request."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "bcbPtax.R8",
+      "text": {
+        "pt-BR": "Ordem de checagem (C-SIG-12): primeiro as opções, depois `currency`, depois `date`. A primeira falha decide o erro. Um `currency` que não é texto gera `invalid_input`; um texto de forma errada gera `invalid_argument`.",
+        "en": "Check order (C-SIG-12): options first, then `currency`, then `date`. The first failure decides the error. A `currency` that is not a string raises `invalid_input`; a string of the wrong shape raises `invalid_argument`."
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "getRate": {
+      "kind": "network",
+      "summary": {
+        "pt-BR": "Cotação de fechamento PTAX de uma moeda em uma data, ou none quando não há.",
+        "en": "The PTAX closing rate of a currency on a date, or none when there is none."
+      },
+      "params": [
+        {
+          "name": "currency",
+          "type": "string"
+        },
+        {
+          "name": "date",
+          "type": "date"
+        }
+      ],
+      "options": [
+        {
+          "name": "baseUrl",
+          "type": "string",
+          "default": "https://olinda.bcb.gov.br",
+          "rule": "bcbPtax.R7"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 10,
+          "rule": "bcbPtax.R7"
+        },
+        {
+          "name": "userAgent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "rule": "bcbPtax.R7"
+        }
+      ],
+      "returns": {
+        "type": "optional<record<PtaxRate>>"
+      },
+      "rules": [
+        "bcbPtax.R1",
+        "bcbPtax.R2",
+        "bcbPtax.R3",
+        "bcbPtax.R4",
+        "bcbPtax.R5",
+        "bcbPtax.R6",
+        "bcbPtax.R7",
+        "bcbPtax.R8"
+      ],
+      "errors": [
+        "invalid_argument",
+        "invalid_input",
+        "network",
+        "timeout",
+        "not_found",
+        "rate_limited",
+        "upstream"
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{baseUrl}/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)",
+        "query": {
+          "@moeda": "'{currency}'",
+          "@dataCotacao": "'{date, MM-dd-yyyy}'",
+          "$format": "json"
+        }
+      },
+      "response": {
+        "noResult": "A `value` list with no item of `tipoBoletim` `Fechamento PTAX` (R5): the call gives none.",
+        "fields": {
+          "date": "the requested date",
+          "currency": "the requested currency, trimmed and upper-cased",
+          "buy": "cotacaoCompra of the closing bulletin (decimal)",
+          "sell": "cotacaoVenda of the closing bulletin (decimal)"
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "bcbPtax.getRate.0001",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "USD",
+        "2024-03-15"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "date": "2024-03-15",
+          "currency": "USD",
+          "buy": "4.9931",
+          "sell": "4.9937"
+        }
+      },
+      "rules": [
+        "bcbPtax.R3",
+        "bcbPtax.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "bcbPtax.R4"
+      },
+      "fixture": "ptax-usd-2024-03-15",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "bcbPtax.getRate.0002",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "usd",
+        "2024-03-15"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "date": "2024-03-15",
+          "currency": "USD",
+          "buy": "4.9931",
+          "sell": "4.9937"
+        }
+      },
+      "rules": [
+        "bcbPtax.R1",
+        "bcbPtax.R3",
+        "bcbPtax.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "bcbPtax.R1"
+      },
+      "fixture": "ptax-usd-2024-03-15",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "bcbPtax.getRate.0003",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "USD",
+        "2024-03-16"
+      ],
+      "options": {},
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "bcbPtax.R3",
+        "bcbPtax.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "bcbPtax.R5"
+      },
+      "fixture": "ptax-usd-2024-03-16",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "bcbPtax.getRate.0004",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "USD",
+        "2024-12-25"
+      ],
+      "options": {},
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "bcbPtax.R3",
+        "bcbPtax.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "bcbPtax.R5"
+      },
+      "fixture": "ptax-usd-2024-12-25",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "bcbPtax.getRate.0005",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "USD",
+        "2030-01-02"
+      ],
+      "options": {},
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "bcbPtax.R2",
+        "bcbPtax.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "bcbPtax.R5"
+      },
+      "fixture": "ptax-usd-2030-01-02",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "bcbPtax.getRate.0006",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "XXX",
+        "2024-03-15"
+      ],
+      "options": {},
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "bcbPtax.R1",
+        "bcbPtax.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "bcbPtax.R5"
+      },
+      "fixture": "ptax-xxx-2024-03-15",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "bcbPtax.getRate.0007",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        null,
+        "2024-03-15"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "bcbPtax.R1",
+        "bcbPtax.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbPtax.R1"
+      },
+      "fixture": "sem-requisicao",
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "bcbPtax.getRate.0008",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        840,
+        "2024-03-15"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "bcbPtax.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbPtax.R1"
+      },
+      "fixture": "sem-requisicao",
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "bcbPtax.getRate.0009",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "US",
+        "2024-03-15"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "bcbPtax.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbPtax.R1"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbPtax.getRate.0010",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "US D",
+        "2024-03-15"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "bcbPtax.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbPtax.R1"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbPtax.getRate.0011",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "U\nSD",
+        "2024-03-15"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "bcbPtax.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbPtax.R1"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbPtax.getRate.0012",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "USD\n",
+        "2024-03-15"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "date": "2024-03-15",
+          "currency": "USD",
+          "buy": "4.9931",
+          "sell": "4.9937"
+        }
+      },
+      "rules": [
+        "bcbPtax.R1",
+        "bcbPtax.R3",
+        "bcbPtax.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "bcbPtax.R1"
+      },
+      "fixture": "ptax-usd-2024-03-15",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "bcbPtax.getRate.0013",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        " USD　",
+        "2024-03-15"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "date": "2024-03-15",
+          "currency": "USD",
+          "buy": "4.9931",
+          "sell": "4.9937"
+        }
+      },
+      "rules": [
+        "bcbPtax.R1",
+        "bcbPtax.R3",
+        "bcbPtax.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "bcbPtax.R1"
+      },
+      "fixture": "ptax-usd-2024-03-15",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "bcbPtax.getRate.0014",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "﻿USD",
+        "2024-03-15"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "bcbPtax.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbPtax.R1"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbPtax.getRate.0015",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "\u001cUSD",
+        "2024-03-15"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "bcbPtax.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbPtax.R1"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbPtax.getRate.0016",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "ÚSD",
+        "2024-03-15"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "bcbPtax.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbPtax.R1"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbPtax.getRate.0017",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "USD",
+        null
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "bcbPtax.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbPtax.R2"
+      },
+      "fixture": "sem-requisicao",
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "bcbPtax.getRate.0018",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "USD",
+        "2024-02-30"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "bcbPtax.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbPtax.R2"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbPtax.getRate.0019",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "USD",
+        "２０２４-03-15"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "bcbPtax.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbPtax.R2"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbPtax.getRate.0020",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "US",
+        "2024-02-30"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "bcbPtax.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbPtax.R8"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbPtax.getRate.0021",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "USD",
+        "2024-03-15"
+      ],
+      "options": {
+        "timeout": 0
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "bcbPtax.R7",
+        "bcbPtax.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbPtax.R7"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbPtax.getRate.0022",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "USD",
+        "2024-02-30"
+      ],
+      "options": {
+        "timeout": 0
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "bcbPtax.R7",
+        "bcbPtax.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbPtax.R8"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbPtax.getRate.0023",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "USD",
+        "2024-03-15"
+      ],
+      "options": {
+        "mode": "strict"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "bcbPtax.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbPtax.R7"
+      },
+      "fixture": "sem-requisicao",
+      "tags": [
+        "unknown-option"
+      ]
+    },
+    {
+      "id": "bcbPtax.getRate.0024",
+      "fn": "bcbPtax.getRate",
+      "args": [
+        "USD",
+        "2024-03-15"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "upstream"
+        }
+      },
+      "rules": [
+        "bcbPtax.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbPtax.R6"
+      },
+      "fixture": "ptax-usd-500-sintetico",
+      "tags": [
+        "network"
+      ]
+    }
+  ]
+}

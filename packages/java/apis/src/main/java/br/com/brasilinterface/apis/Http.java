@@ -213,21 +213,32 @@ final class Http {
    * As {@link #getJson(Client, String)}, with the refusal of {@link #get(Client, String, Refusal)}.
    */
   static Object getJson(Client client, String path, @Nullable Refusal refusal) {
-    return jsonOf(client, path, refusal, false);
+    return jsonOf(client, path, refusal, false, "C-ERR-2");
   }
 
   /**
    * As {@link #getJson(Client, String)}, but each number is read as its text (Json.numbersAsText).
    */
   static Object getJsonKeepingNumbers(Client client, String path) {
-    return jsonOf(client, path, null, true);
+    return getJsonKeepingNumbers(client, path, "C-ERR-2");
+  }
+
+  /**
+   * As {@link #getJsonKeepingNumbers(Client, String)}, with a 404 named by {@code notFoundRule}.
+   */
+  static Object getJsonKeepingNumbers(Client client, String path, String notFoundRule) {
+    return jsonOf(client, path, null, true, notFoundRule);
   }
 
   private static Object jsonOf(
-      Client client, String path, @Nullable Refusal refusal, boolean keepNumbers) {
+      Client client,
+      String path,
+      @Nullable Refusal refusal,
+      boolean keepNumbers,
+      String notFoundRule) {
     Reply reply = get(client, path, refusal);
     if (reply.status() == 404) {
-      throw notFound(client.fn(), "C-ERR-2");
+      throw notFound(client.fn(), notFoundRule);
     }
     return Json.parseOrNone(keepNumbers ? Json.numbersAsText(reply.text()) : reply.text());
   }

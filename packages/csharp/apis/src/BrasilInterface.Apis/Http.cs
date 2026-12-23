@@ -207,12 +207,12 @@ internal static class Http
     }
 
     /// <summary>The JSON of a 2xx reply. A 404 raises not_found.</summary>
-    internal static async Task<JsonElement?> GetJsonAsync(HttpClient http, Client client, string path, CancellationToken cancellationToken, Refusal? refusal = null)
+    internal static async Task<JsonElement?> GetJsonAsync(HttpClient http, Client client, string path, CancellationToken cancellationToken, Refusal? refusal = null, string notFoundRule = "C-ERR-2")
     {
         Reply reply = await GetAsync(http, client, path, cancellationToken, refusal).ConfigureAwait(false);
         if (reply.Status == 404)
         {
-            throw new BrasilInterfaceApiException(ApiErrorKind.NotFound, client.Fn, "C-ERR-2", $"{client.Fn}: HTTP 404");
+            throw new BrasilInterfaceApiException(ApiErrorKind.NotFound, client.Fn, notFoundRule, $"{client.Fn}: HTTP 404");
         }
 
         return JsonOf(reply.Text);

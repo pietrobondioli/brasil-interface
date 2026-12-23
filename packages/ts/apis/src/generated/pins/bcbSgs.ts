@@ -14,3 +14,36 @@ export const optsBcbSgsGetSeries: ClientOptions = {
   timeout: 10_000,
   userAgent: "brasil-interface/<version>",
 };
+type PinBcbSgsSelic = (
+  startDate: string,
+  endDate: string,
+  options?: ClientOptions,
+) => Promise<readonly bcbSgs.SeriesPoint[]>;
+export const pinBcbSgsSelic: PinBcbSgsSelic = bcbSgs.selic;
+export const optsBcbSgsSelic: ClientOptions = {
+  baseUrl: "https://api.bcb.gov.br",
+  timeout: 10_000,
+  userAgent: "brasil-interface/<version>",
+};
+type PinBcbSgsIpca = (
+  startDate: string,
+  endDate: string,
+  options?: ClientOptions,
+) => Promise<readonly bcbSgs.SeriesPoint[]>;
+export const pinBcbSgsIpca: PinBcbSgsIpca = bcbSgs.ipca;
+export const optsBcbSgsIpca: ClientOptions = {
+  baseUrl: "https://api.bcb.gov.br",
+  timeout: 10_000,
+  userAgent: "brasil-interface/<version>",
+};
+type PinBcbSgsCdi = (
+  startDate: string,
+  endDate: string,
+  options?: ClientOptions,
+) => Promise<readonly bcbSgs.SeriesPoint[]>;
+export const pinBcbSgsCdi: PinBcbSgsCdi = bcbSgs.cdi;
+export const optsBcbSgsCdi: ClientOptions = {
+  baseUrl: "https://api.bcb.gov.br",
+  timeout: 10_000,
+  userAgent: "brasil-interface/<version>",
+};

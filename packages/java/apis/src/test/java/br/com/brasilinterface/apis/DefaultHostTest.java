@@ -267,6 +267,37 @@ class DefaultHostTest {
         "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json"
             + "&dataInicial=01/01/2024&dataFinal=02/01/2024",
         () -> BcbSgs.getSeries(433, "2024-01-01", "2024-01-02"));
+    assertDefaultHost(
+        "[]",
+        "https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados?formato=json"
+            + "&dataInicial=02/01/2024&dataFinal=02/01/2024",
+        () -> BcbSgs.selic("2024-01-02", "2024-01-02"));
+    assertDefaultHost(
+        "[]",
+        "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json"
+            + "&dataInicial=02/01/2024&dataFinal=02/01/2024",
+        () -> BcbSgs.ipca("2024-01-02", "2024-01-02"));
+    assertDefaultHost(
+        "[]",
+        "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json"
+            + "&dataInicial=02/01/2024&dataFinal=02/01/2024",
+        () -> BcbSgs.cdi("2024-01-02", "2024-01-02"));
+  }
+
+  @Test
+  void theBcbPtaxAndFocusUseTheirHosts() {
+    assertDefaultHost(
+        "{\"value\":[]}",
+        "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/"
+            + "CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)"
+            + "?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json",
+        () -> BcbPtax.getRate("USD", "2024-03-15"));
+    assertDefaultHost(
+        "{\"value\":[]}",
+        "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/"
+            + "ExpectativasMercadoAnuais?$filter=Indicador%20eq%20%27IPCA%27"
+            + "&$orderby=Data%20desc,DataReferencia%20desc&$format=json",
+        () -> BcbFocus.getExpectations("IPCA"));
   }
 
   @Test

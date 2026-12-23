@@ -2481,6 +2481,164 @@
      "original": null
     }
    ]
+  },
+  {
+   "id": "bcb-dados-abertos-selic-11",
+   "status": "present",
+   "fetched": "2026-12-23",
+   "parts": [
+    {
+     "url": "https://dadosabertos.bcb.gov.br/dataset/11-taxa-de-juros---selic",
+     "sha256": "e5fc0cd3a87ffc7e9b9d5daac705925e28af598dc03a8dc04801337f3f4f3b4f",
+     "format": "html",
+     "files": [
+      "bcb-dados-abertos-selic-11.html"
+     ],
+     "original": "bcb-dados-abertos-selic-11.html"
+    }
+   ]
+  },
+  {
+   "id": "bcb-olinda-ptax-metadata",
+   "status": "present",
+   "fetched": "2026-12-23",
+   "parts": [
+    {
+     "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/$metadata",
+     "sha256": "97c65ef30d46e3851af202c43795ab06913f4731340e9657f94b565600899967",
+     "format": "xml",
+     "files": [
+      "bcb-olinda-ptax-metadata.xml"
+     ],
+     "original": "bcb-olinda-ptax-metadata.xml"
+    }
+   ]
+  },
+  {
+   "id": "bcb-olinda-ptax-docs",
+   "status": "present",
+   "fetched": "2026-12-23",
+   "parts": [
+    {
+     "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/documentacao",
+     "sha256": "201f25e87f8d99977ad4da69a96975d3df451eec2ffe2ad00f56d90b680c5dc7",
+     "format": "html",
+     "files": [
+      "bcb-olinda-ptax-docs.html"
+     ],
+     "original": "bcb-olinda-ptax-docs.html"
+    }
+   ]
+  },
+  {
+   "id": "bcb-olinda-expectativas-metadata",
+   "status": "present",
+   "fetched": "2026-12-23",
+   "parts": [
+    {
+     "url": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/$metadata",
+     "sha256": "11d878877403dc8a99666686fc666b005fd04201e224dc65ff77faad28cccfc1",
+     "format": "xml",
+     "files": [
+      "bcb-olinda-expectativas-metadata.xml"
+     ],
+     "original": "bcb-olinda-expectativas-metadata.xml"
+    }
+   ]
+  },
+  {
+   "id": "bcb-olinda-expectativas-docs",
+   "status": "present",
+   "fetched": "2026-12-23",
+   "parts": [
+    {
+     "url": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/documentacao",
+     "sha256": "573214f649832758b44c7c6e29c451e36af035480329d1d95aced33e93a8ebc9",
+     "format": "html",
+     "files": [
+      "bcb-olinda-expectativas-docs.html"
+     ],
+     "original": "bcb-olinda-expectativas-docs.html"
+    }
+   ]
+  },
+  {
+   "id": "bcb-sgs-soap-11",
+   "status": "present",
+   "fetched": "2026-12-23",
+   "note": "SOAP call getUltimoValorXML, in0 = 11. Part 1 is the request, part 2 the reply, both as sent.",
+   "parts": [
+    {
+     "url": "https://www3.bcb.gov.br/wssgs/services/FachadaWSSGS",
+     "sha256": "a6454641349f93507c7111e93879894510fd0e5bd8d7f6e7f397fbaaba7de2df",
+     "format": "xml",
+     "files": [
+      "bcb-sgs-soap-11-request.xml"
+     ],
+     "original": "bcb-sgs-soap-11-request.xml"
+    },
+    {
+     "url": "https://www3.bcb.gov.br/wssgs/services/FachadaWSSGS",
+     "sha256": "bb22154966c9eba1a721ce44477dec87d63327a59596ef259efe2b62f316cbb8",
+     "format": "xml",
+     "files": [
+      "bcb-sgs-soap-11-response.xml"
+     ],
+     "original": "bcb-sgs-soap-11-response.xml"
+    }
+   ]
+  },
+  {
+   "id": "bcb-sgs-soap-12",
+   "status": "present",
+   "fetched": "2026-12-23",
+   "note": "SOAP call getUltimoValorXML, in0 = 12. Part 1 is the request, part 2 the reply, both as sent.",
+   "parts": [
+    {
+     "url": "https://www3.bcb.gov.br/wssgs/services/FachadaWSSGS",
+     "sha256": "44c969c8f6cc79f0ec165beb4a6e54a4c8562cdcb54f83568d7650ab27d2b335",
+     "format": "xml",
+     "files": [
+      "bcb-sgs-soap-12-request.xml"
+     ],
+     "original": "bcb-sgs-soap-12-request.xml"
+    },
+    {
+     "url": "https://www3.bcb.gov.br/wssgs/services/FachadaWSSGS",
+     "sha256": "8e5782ef0b832f40c13c84ed7ea9a38174daee63be20aba915d6d4df639d06c4",
+     "format": "xml",
+     "files": [
+      "bcb-sgs-soap-12-response.xml"
+     ],
+     "original": "bcb-sgs-soap-12-response.xml"
+    }
+   ]
+  },
+  {
+   "id": "bcb-sgs-soap-433",
+   "status": "present",
+   "fetched": "2026-12-23",
+   "note": "SOAP call getUltimoValorXML, in0 = 433. Part 1 is the request, part 2 the reply, both as sent.",
+   "parts": [
+    {
+     "url": "https://www3.bcb.gov.br/wssgs/services/FachadaWSSGS",
+     "sha256": "e57084d1b4f1347b180bc70b57f05f8f84d74c9d53dc627c2944293bbed5779e",
+     "format": "xml",
+     "files": [
+      "bcb-sgs-soap-433-request.xml"
+     ],
+     "original": "bcb-sgs-soap-433-request.xml"
+    },
+    {
+     "url": "https://www3.bcb.gov.br/wssgs/services/FachadaWSSGS",
+     "sha256": "e052adf9c558d29ce7af84af7c3d5981bff42cd792a78648f44c87d17b1237f9",
+     "format": "xml",
+     "files": [
+      "bcb-sgs-soap-433-response.xml"
+     ],
+     "original": "bcb-sgs-soap-433-response.xml"
+    }
+   ]
   }
  ]
 }

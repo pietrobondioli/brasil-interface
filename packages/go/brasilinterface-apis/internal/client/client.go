@@ -230,13 +230,14 @@ func retryable(status int) bool {
 	return false
 }
 
-// noReply is the error of a request that got no reply: timeout when the time ran out, else network.
+// noReply is the error of a request that got no reply: timeout when the time ran out, else network. The message is
+// fixed. The error of the request holds the URL, and a Focus URL holds the indicator, so no part of it is copied.
 func (c *Client) noReply(err error) *apis.Error {
 	var netErr net.Error
 	if errors.As(err, &netErr) && netErr.Timeout() {
-		return c.Error(apis.KindTimeout, "C-ERR-2", err.Error())
+		return c.Error(apis.KindTimeout, "C-ERR-2", "the request timed out with no reply")
 	}
-	return c.Error(apis.KindNetwork, "C-ERR-2", err.Error())
+	return c.Error(apis.KindNetwork, "C-ERR-2", "the request got no reply")
 }
 
 // Body is the body of a 2xx reply. A 404 is not_found.

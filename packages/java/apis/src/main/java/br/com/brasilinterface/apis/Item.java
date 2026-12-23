@@ -17,6 +17,8 @@ final class Item {
   // The key that wraps a number's text (Json.numbersAsText): a JSON escape in the body, the
   // character here.
   static final String NUMBER_KEY = "\u0001";
+  private static final Pattern COUNT = Pattern.compile("[0-9]{1,16}");
+  private static final long MAX_COUNT = 9_007_199_254_740_991L; // 2^53 - 1 (bcbFocus.R3)
   private static final Pattern SHORT_DECIMAL = Pattern.compile("-?[0-9]+(?:\\.[0-9]+)?");
   private final String fn;
   private final Map<?, ?> fields;
@@ -96,6 +98,26 @@ final class Item {
       throw Http.mismatch(fn);
     }
     return text.contains(".") ? shortDecimal(text) : text;
+  }
+
+  /** As {@link #decimal(String)}, or empty when the reply sends null (bcbPtax.R4, bcbFocus.R3). */
+  Optional<String> optDecimal(String name) {
+    return nullField(name) ? Optional.empty() : Optional.of(decimal(name));
+  }
+
+  /**
+   * The count {@code name}: a whole number from 0 to 2^53 - 1, from its decimal text (so {@code
+   * 118.0} is 118), or empty when the reply sends null (bcbFocus.R3).
+   */
+  Optional<Long> optWhole(String name) {
+    if (nullField(name)) {
+      return Optional.empty();
+    }
+    String text = decimal(name);
+    if (!COUNT.matcher(text).matches() || Long.parseLong(text) > MAX_COUNT) {
+      throw Http.mismatch(fn);
+    }
+    return Optional.of(Long.parseLong(text));
   }
 
   /**

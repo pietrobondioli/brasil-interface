@@ -13,6 +13,8 @@ final class Pins
     public static function check(): array
     {
         return [
+            ...BcbFocusPins::check(),
+            ...BcbPtaxPins::check(),
             ...BcbSgsPins::check(),
             ...BrasilApiPins::check(),
             ...CepPins::check(),

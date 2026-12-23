@@ -13,6 +13,8 @@ final class Generated {
 
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (area(fn)) {
+      case "bcbFocus" -> GeneratedBcbFocus.dispatch(fn, args, o);
+      case "bcbPtax" -> GeneratedBcbPtax.dispatch(fn, args, o);
       case "bcbSgs" -> GeneratedBcbSgs.dispatch(fn, args, o);
       case "brasilApi" -> GeneratedBrasilApi.dispatch(fn, args, o);
       case "cep" -> GeneratedCep.dispatch(fn, args, o);
@@ -24,6 +26,8 @@ final class Generated {
   /** The option keys a function declares. The JSON boundary rejects any other (C-OPT-1). */
   static Set<String> optionKeys(String fn) {
     return switch (area(fn)) {
+      case "bcbFocus" -> GeneratedBcbFocus.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "bcbPtax" -> GeneratedBcbPtax.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "bcbSgs" -> GeneratedBcbSgs.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "brasilApi" -> GeneratedBrasilApi.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cep" -> GeneratedCep.OPTION_KEYS.getOrDefault(fn, Set.of());

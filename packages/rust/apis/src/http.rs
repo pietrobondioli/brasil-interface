@@ -177,13 +177,14 @@ impl Client {
         })
     }
 
+    /// The error of a request that got no reply. The message is fixed: the error text holds the URL.
     fn transport(&self, error: &ureq::Error) -> (ApiError, bool) {
-        let kind = if matches!(error, ureq::Error::Timeout(_)) {
-            ApiErrorKind::Timeout
+        let (kind, message) = if matches!(error, ureq::Error::Timeout(_)) {
+            (ApiErrorKind::Timeout, "timeout")
         } else {
-            ApiErrorKind::Network
+            (ApiErrorKind::Network, "network")
         };
-        (self.error(kind, error), true)
+        (self.error(kind, message), true)
     }
 
     /// The JSON of a body, or `Upstream` when it does not have the expected shape.
@@ -194,11 +195,24 @@ impl Client {
         })
     }
 
-    /// GET, then the body of a 2xx reply. A 404 is `NotFound`.
+    /// GET, then the body of a 2xx reply. A 404 is `NotFound` under C-ERR-2.
     pub fn get_body(&self, path: &str, refusal: Option<Refusal>) -> Result<String, ApiError> {
+        self.get_body_or_404(path, refusal, "C-ERR-2")
+    }
+
+    /// As [`Client::get_body`], with a 404 named by `rule` (for example `bcbPtax.R6`).
+    pub fn get_body_or_404(
+        &self,
+        path: &str,
+        refusal: Option<Refusal>,
+        rule: &'static str,
+    ) -> Result<String, ApiError> {
         let reply = self.get(path, refusal)?;
         if reply.not_found {
-            return Err(self.error(ApiErrorKind::NotFound, "HTTP 404"));
+            return Err(ApiError {
+                rule,
+                ..self.error(ApiErrorKind::NotFound, "HTTP 404")
+            });
         }
         Ok(reply.body)
     }

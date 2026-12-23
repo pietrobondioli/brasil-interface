@@ -15,8 +15,17 @@ final class BcbSgsPins
     {
         /** @var \Closure(mixed, string, string, ?string=, int|float=, ?string=): (list<\BrasilInterface\Apis\SeriesPoint>) $bcbSgsGetSeries */
         $bcbSgsGetSeries = BcbSgs::getSeries(...);
+        /** @var \Closure(string, string, ?string=, int|float=, ?string=): (list<\BrasilInterface\Apis\SeriesPoint>) $bcbSgsSelic */
+        $bcbSgsSelic = BcbSgs::selic(...);
+        /** @var \Closure(string, string, ?string=, int|float=, ?string=): (list<\BrasilInterface\Apis\SeriesPoint>) $bcbSgsIpca */
+        $bcbSgsIpca = BcbSgs::ipca(...);
+        /** @var \Closure(string, string, ?string=, int|float=, ?string=): (list<\BrasilInterface\Apis\SeriesPoint>) $bcbSgsCdi */
+        $bcbSgsCdi = BcbSgs::cdi(...);
         return [
             $bcbSgsGetSeries,
+            $bcbSgsSelic,
+            $bcbSgsIpca,
+            $bcbSgsCdi,
         ];
     }
 }

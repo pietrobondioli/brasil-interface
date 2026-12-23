@@ -1,0 +1,683 @@
+{
+ "$comment": "Error replies and odd bodies that no recorded fixture shows, with the answer the cited rules give. Read by tools/conformance/run.py and by each language's tests; served by tools/replay/server.py.",
+ "domain": "bcbPtax",
+ "package": "apis",
+ "fixtures": {
+  "getRate-x001": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json"
+    },
+    "response": {
+     "status": 429,
+     "headers": {
+      "retry-after": "30"
+     },
+     "body": ""
+    }
+   }
+  ],
+  "getRate-x002": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json"
+    },
+    "response": {
+     "status": 404,
+     "headers": {
+      "content-type": "application/json;charset=UTF-8"
+     },
+     "body": {
+      "erro": "nao existe"
+     }
+    }
+   }
+  ],
+  "getRate-x003": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json"
+    },
+    "response": {
+     "status": 400,
+     "headers": {
+      "content-type": "application/json;charset=UTF-8"
+     },
+     "body": {
+      "codigo": 400
+     }
+    }
+   }
+  ],
+  "getRate-x004": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json"
+    },
+    "response": {
+     "status": 500,
+     "headers": {
+      "content-type": "application/json;charset=UTF-8"
+     },
+     "body": {
+      "codigo": 500
+     }
+    }
+   }
+  ],
+  "getRate-x005": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "text/plain"
+     },
+     "body": "fora do formato"
+    }
+   }
+  ],
+  "getRate-x006": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json;charset=UTF-8"
+     },
+     "body": {
+      "value": 5
+     }
+    }
+   }
+  ],
+  "getRate-x007": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json;charset=UTF-8"
+     },
+     "body": {
+      "value": [
+       5
+      ]
+     }
+    }
+   }
+  ],
+  "getRate-x008": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json;charset=UTF-8"
+     },
+     "body": {
+      "value": [
+       {
+        "paridadeCompra": 1.0,
+        "paridadeVenda": 1.0,
+        "cotacaoCompra": 4.9931,
+        "cotacaoVenda": 4.9937,
+        "dataHoraCotacao": "2024-03-15 15:16:04.201"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "getRate-x009": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json;charset=UTF-8"
+     },
+     "body": {
+      "value": [
+       {
+        "paridadeCompra": 1.0,
+        "paridadeVenda": 1.0,
+        "cotacaoCompra": 4.9931,
+        "cotacaoVenda": 4.9937,
+        "dataHoraCotacao": 7,
+        "tipoBoletim": "Fechamento PTAX"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "getRate-x010": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json;charset=UTF-8"
+     },
+     "body": {
+      "value": [
+       {
+        "paridadeCompra": 1.0,
+        "paridadeVenda": 1.0,
+        "cotacaoVenda": 4.9937,
+        "dataHoraCotacao": "2024-03-15 15:16:04.201",
+        "tipoBoletim": "Fechamento PTAX"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "getRate-x011": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json;charset=UTF-8"
+     },
+     "body": {
+      "value": [
+       {
+        "paridadeCompra": 1.0,
+        "paridadeVenda": 1.0,
+        "cotacaoCompra": "4.9931",
+        "cotacaoVenda": 4.9937,
+        "dataHoraCotacao": "2024-03-15 15:16:04.201",
+        "tipoBoletim": "Fechamento PTAX"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "getRate-x012": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json;charset=UTF-8"
+     },
+     "body": {
+      "value": [
+       {
+        "paridadeCompra": 1.0,
+        "paridadeVenda": 1.0,
+        "cotacaoCompra": 4.9931,
+        "cotacaoVenda": 1e-07,
+        "dataHoraCotacao": "2024-03-15 15:16:04.201",
+        "tipoBoletim": "Fechamento PTAX"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "getRate-x013": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json;charset=UTF-8"
+     },
+     "body": {
+      "value": [
+       {
+        "paridadeCompra": 1.0,
+        "paridadeVenda": 1.0,
+        "cotacaoCompra": 4.9,
+        "cotacaoVenda": 4.91,
+        "dataHoraCotacao": "2024-03-15 09:00:00.000",
+        "tipoBoletim": "Fechamento PTAX"
+       },
+       {
+        "paridadeCompra": 1.0,
+        "paridadeVenda": 1.0,
+        "cotacaoCompra": 4.9931,
+        "cotacaoVenda": 4.9937,
+        "dataHoraCotacao": "2024-03-15 15:16:04.201",
+        "tipoBoletim": "Fechamento PTAX"
+       },
+       {
+        "paridadeCompra": 1.0,
+        "paridadeVenda": 1.0,
+        "cotacaoCompra": 1.0,
+        "cotacaoVenda": 1.0,
+        "dataHoraCotacao": "2024-03-15 12:00:00.000",
+        "tipoBoletim": "Intermediário"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "getRate-x014": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json;charset=UTF-8"
+     },
+     "body": {
+      "value": [
+       {
+        "paridadeCompra": 1.0,
+        "paridadeVenda": 1.0,
+        "cotacaoCompra": 13.0,
+        "cotacaoVenda": 13.5,
+        "dataHoraCotacao": "2024-03-15 15:16:04.201",
+        "tipoBoletim": "Fechamento PTAX"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "getRate-x015": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json;charset=UTF-8"
+     },
+     "body": {
+      "value": [
+       {
+        "paridadeCompra": 1.0,
+        "paridadeVenda": 1.0,
+        "cotacaoCompra": 4.9931,
+        "cotacaoVenda": 4.9937,
+        "dataHoraCotacao": "2024-03-15 15:16:04.201",
+        "tipoBoletim": "Intermediário"
+       },
+       {
+        "paridadeCompra": 1.0,
+        "paridadeVenda": 1.0,
+        "cotacaoCompra": 4.9931,
+        "cotacaoVenda": 4.9937,
+        "dataHoraCotacao": "2024-03-15 10:06:28.162",
+        "tipoBoletim": "Abertura"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "getRate-x017": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json;charset=UTF-8"
+     },
+     "body": "{\"value\":[{\"paridadeCompra\":1.0,\"paridadeVenda\":1.0,\"cotacaoCompra\":1.5E+2,\"cotacaoVenda\":4.9937,\"dataHoraCotacao\":\"2024-03-15 15:16:04.201\",\"tipoBoletim\":\"Fechamento PTAX\"}]}"
+    }
+   }
+  ],
+  "getRate-x018": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json;charset=UTF-8"
+     },
+     "body": "{\"value\":[{\"paridadeCompra\":1.0,\"paridadeVenda\":1.0,\"cotacaoCompra\":4.99310000000000000001,\"cotacaoVenda\":4.9937,\"dataHoraCotacao\":\"2024-03-15 15:16:04.201\",\"tipoBoletim\":\"Fechamento PTAX\"}]}"
+    }
+   }
+  ]
+ },
+ "cases": [
+  {
+   "id": "bcbPtax.getRate.x001",
+   "fn": "bcbPtax.getRate",
+   "args": [
+    "USD",
+    "2024-03-15"
+   ],
+   "expect": {
+    "error": {
+     "kind": "rate_limited",
+     "retryAfter": 30
+    }
+   },
+   "rules": [
+    "bcbPtax.R6"
+   ],
+   "fixture": "getRate-x001"
+  },
+  {
+   "id": "bcbPtax.getRate.x002",
+   "fn": "bcbPtax.getRate",
+   "args": [
+    "USD",
+    "2024-03-15"
+   ],
+   "expect": {
+    "error": {
+     "kind": "not_found"
+    }
+   },
+   "rules": [
+    "bcbPtax.R6"
+   ],
+   "fixture": "getRate-x002"
+  },
+  {
+   "id": "bcbPtax.getRate.x003",
+   "fn": "bcbPtax.getRate",
+   "args": [
+    "USD",
+    "2024-03-15"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbPtax.R6"
+   ],
+   "fixture": "getRate-x003"
+  },
+  {
+   "id": "bcbPtax.getRate.x004",
+   "fn": "bcbPtax.getRate",
+   "args": [
+    "USD",
+    "2024-03-15"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbPtax.R6"
+   ],
+   "fixture": "getRate-x004"
+  },
+  {
+   "id": "bcbPtax.getRate.x005",
+   "fn": "bcbPtax.getRate",
+   "args": [
+    "USD",
+    "2024-03-15"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbPtax.R4"
+   ],
+   "fixture": "getRate-x005"
+  },
+  {
+   "id": "bcbPtax.getRate.x006",
+   "fn": "bcbPtax.getRate",
+   "args": [
+    "USD",
+    "2024-03-15"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbPtax.R4"
+   ],
+   "fixture": "getRate-x006"
+  },
+  {
+   "id": "bcbPtax.getRate.x007",
+   "fn": "bcbPtax.getRate",
+   "args": [
+    "USD",
+    "2024-03-15"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbPtax.R4"
+   ],
+   "fixture": "getRate-x007"
+  },
+  {
+   "id": "bcbPtax.getRate.x008",
+   "fn": "bcbPtax.getRate",
+   "args": [
+    "USD",
+    "2024-03-15"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbPtax.R4"
+   ],
+   "fixture": "getRate-x008"
+  },
+  {
+   "id": "bcbPtax.getRate.x009",
+   "fn": "bcbPtax.getRate",
+   "args": [
+    "USD",
+    "2024-03-15"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbPtax.R4"
+   ],
+   "fixture": "getRate-x009"
+  },
+  {
+   "id": "bcbPtax.getRate.x010",
+   "fn": "bcbPtax.getRate",
+   "args": [
+    "USD",
+    "2024-03-15"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbPtax.R4"
+   ],
+   "fixture": "getRate-x010"
+  },
+  {
+   "id": "bcbPtax.getRate.x011",
+   "fn": "bcbPtax.getRate",
+   "args": [
+    "USD",
+    "2024-03-15"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbPtax.R4"
+   ],
+   "fixture": "getRate-x011"
+  },
+  {
+   "id": "bcbPtax.getRate.x012",
+   "fn": "bcbPtax.getRate",
+   "args": [
+    "USD",
+    "2024-03-15"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbPtax.R4"
+   ],
+   "fixture": "getRate-x012"
+  },
+  {
+   "id": "bcbPtax.getRate.x013",
+   "fn": "bcbPtax.getRate",
+   "args": [
+    "USD",
+    "2024-03-15"
+   ],
+   "expect": {
+    "returns": {
+     "date": "2024-03-15",
+     "currency": "USD",
+     "buy": "4.9931",
+     "sell": "4.9937"
+    }
+   },
+   "rules": [
+    "bcbPtax.R4"
+   ],
+   "fixture": "getRate-x013"
+  },
+  {
+   "id": "bcbPtax.getRate.x014",
+   "fn": "bcbPtax.getRate",
+   "args": [
+    "USD",
+    "2024-03-15"
+   ],
+   "expect": {
+    "returns": {
+     "date": "2024-03-15",
+     "currency": "USD",
+     "buy": "13",
+     "sell": "13.5"
+    }
+   },
+   "rules": [
+    "bcbPtax.R4"
+   ],
+   "fixture": "getRate-x014"
+  },
+  {
+   "id": "bcbPtax.getRate.x015",
+   "fn": "bcbPtax.getRate",
+   "args": [
+    "USD",
+    "2024-03-15"
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "bcbPtax.R5"
+   ],
+   "fixture": "getRate-x015"
+  },
+  {
+   "id": "bcbPtax.getRate.x017",
+   "fn": "bcbPtax.getRate",
+   "args": [
+    "USD",
+    "2024-03-15"
+   ],
+   "expect": {
+    "error": {
+     "kind": "upstream"
+    }
+   },
+   "rules": [
+    "bcbPtax.R4"
+   ],
+   "fixture": "getRate-x017"
+  },
+  {
+   "id": "bcbPtax.getRate.x018",
+   "fn": "bcbPtax.getRate",
+   "args": [
+    "USD",
+    "2024-03-15"
+   ],
+   "expect": {
+    "returns": {
+     "date": "2024-03-15",
+     "currency": "USD",
+     "buy": "4.99310000000000000001",
+     "sell": "4.9937"
+    }
+   },
+   "rules": [
+    "bcbPtax.R4"
+   ],
+   "fixture": "getRate-x018"
+  }
+ ]
+}

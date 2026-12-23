@@ -22,6 +22,7 @@ const (
 	to    = "2024-03-31"
 	empty = "[]"
 	one   = `[{"data":"01/06/2025","valor":"1"}]`
+	date1 = "2025-06-01"
 )
 
 // reply is one canned answer.
@@ -84,7 +85,7 @@ func TestGetSeriesSplitsTenYearWindows(t *testing.T) {
 	t.Parallel()
 	opt := serve(t, map[string]reply{win1: ok(empty), win2: ok(one)})
 	got, err := bcbsgs.GetSeries(context.Background(), 433, "2010-01-01", "2025-06-30", opt)
-	if err != nil || len(got) != 1 || got[0].Date != "2025-06-01" {
+	if err != nil || len(got) != 1 || got[0].Date != date1 {
 		t.Fatalf("points = %v, %v", got, err)
 	}
 }
@@ -213,5 +214,53 @@ func TestNilContextIsRefused(t *testing.T) {
 	if !errors.As(err, &e) || e.Kind != apis.KindInvalidArgument || e.Field != "ctx" ||
 		e.Function != "bcbSgs.getSeries" {
 		t.Errorf("nil context = %v; want invalid_argument on ctx", err)
+	}
+}
+
+// TestSelicIsSeriesEleven reads series 11 for the 2024 quarter, and its errors name bcbSgs.selic.
+func TestSelicIsSeriesEleven(t *testing.T) {
+	t.Parallel()
+	opt := serve(t, map[string]reply{
+		"/dados/serie/bcdata.sgs.11/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024": ok(one),
+	})
+	got, err := bcbsgs.Selic(context.Background(), from, to, opt)
+	if err != nil || len(got) != 1 || got[0] != (bcbsgs.SeriesPoint{Date: date1, Value: "1"}) {
+		t.Errorf("points = %v, %v", got, err)
+	}
+	_, err = bcbsgs.Selic(context.Background(), "2024-02-30", to)
+	var e *apis.Error
+	if !errors.As(err, &e) || e.Kind != apis.KindInvalidInput || e.Function != "bcbSgs.selic" {
+		t.Errorf("bad start = %v; want invalid_input from bcbSgs.selic", err)
+	}
+}
+
+// TestIpcaIsSeries433 reads series 433 for the 2024 quarter, and its errors name bcbSgs.ipca.
+func TestIpcaIsSeries433(t *testing.T) {
+	t.Parallel()
+	got, err := get(t, map[string]reply{q: ok(one)})
+	if err != nil || len(got) != 1 || got[0] != (bcbsgs.SeriesPoint{Date: date1, Value: "1"}) {
+		t.Errorf("points = %v, %v", got, err)
+	}
+	_, err = bcbsgs.Ipca(context.Background(), "2024-02-30", to)
+	var e *apis.Error
+	if !errors.As(err, &e) || e.Kind != apis.KindInvalidInput || e.Function != "bcbSgs.ipca" {
+		t.Errorf("bad start = %v; want invalid_input from bcbSgs.ipca", err)
+	}
+}
+
+// TestCdiIsSeries12 reads series 12 for the 2024 quarter, and its errors name bcbSgs.cdi.
+func TestCdiIsSeries12(t *testing.T) {
+	t.Parallel()
+	opt := serve(t, map[string]reply{
+		"/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=01/01/2024&dataFinal=31/03/2024": ok(one),
+	})
+	got, err := bcbsgs.Cdi(context.Background(), from, to, opt)
+	if err != nil || len(got) != 1 || got[0] != (bcbsgs.SeriesPoint{Date: date1, Value: "1"}) {
+		t.Errorf("points = %v, %v", got, err)
+	}
+	_, err = bcbsgs.Cdi(context.Background(), "2024-02-30", to)
+	var e *apis.Error
+	if !errors.As(err, &e) || e.Kind != apis.KindInvalidInput || e.Function != "bcbSgs.cdi" {
+		t.Errorf("bad start = %v; want invalid_input from bcbSgs.cdi", err)
 	}
 }

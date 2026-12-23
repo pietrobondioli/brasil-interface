@@ -12,6 +12,8 @@ final class Registry
     private static function calls(): array
     {
         return [
+            ...BcbFocusRegistry::calls(),
+            ...BcbPtaxRegistry::calls(),
             ...BcbSgsRegistry::calls(),
             ...BrasilApiRegistry::calls(),
             ...CepRegistry::calls(),
@@ -23,6 +25,8 @@ final class Registry
     private static function declared(): array
     {
         return [
+            ...BcbFocusRegistry::options(),
+            ...BcbPtaxRegistry::options(),
             ...BcbSgsRegistry::options(),
             ...BrasilApiRegistry::options(),
             ...CepRegistry::options(),

@@ -14,4 +14,16 @@ ENTRIES: Final[
         lambda a, o: bcb_sgs.get_series(a[0], a[1], a[2], **o),
         ("baseUrl", "timeout", "userAgent"),
     ),
+    "bcbSgs.selic": (
+        lambda a, o: bcb_sgs.selic(a[0], a[1], **o),
+        ("baseUrl", "timeout", "userAgent"),
+    ),
+    "bcbSgs.ipca": (
+        lambda a, o: bcb_sgs.ipca(a[0], a[1], **o),
+        ("baseUrl", "timeout", "userAgent"),
+    ),
+    "bcbSgs.cdi": (
+        lambda a, o: bcb_sgs.cdi(a[0], a[1], **o),
+        ("baseUrl", "timeout", "userAgent"),
+    ),
 }

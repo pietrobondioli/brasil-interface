@@ -1,5 +1,7 @@
 """Conventions shared by the reference evaluators (spec/conventions/conventions.md §5)."""
 
+from decimal import Decimal
+
 type JSON = str | int | float | bool | list[JSON] | dict[str, JSON] | None
 
 # C-NORM-2: Unicode White_Space, exactly.
@@ -54,6 +56,22 @@ _FOLD = {
     **dict.fromkeys("úü", "u"),
 }
 FOLD = {**_FOLD, **{k.upper(): v.upper() for k, v in _FOLD.items()}}
+
+
+def decimal_text(v: object) -> str:
+    """brasilApi.R18, bcbPtax.R4, bcbFocus.R3: the JSON number's text, with no trailing zeros or final point.
+
+    Numbers with a fraction or an exponent come as Decimal (network.Replay), so the text is the reply's text. An
+    exponent, and anything that is not a number, is upstream.
+    """
+    if isinstance(v, bool) or not isinstance(v, int | Decimal):
+        raise RefError(kind="upstream")
+    text = str(v)
+    if "e" in text or "E" in text:
+        raise RefError(kind="upstream")
+    if "." in text:
+        text = text.rstrip("0").rstrip(".")
+    return text
 
 
 class RefError(Exception):

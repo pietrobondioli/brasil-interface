@@ -8,6 +8,7 @@ An empty list means the call must raise before any request.
 import json
 import re
 from collections.abc import Callable
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -27,7 +28,8 @@ class Replay:
 
     def __init__(self, path: Path) -> None:
         """Load the exchanges of the fixture at `path`."""
-        self.exchanges: list[dict[str, Any]] = json.loads(Path(path).read_text())
+        # parse_float: a number with a fraction or an exponent keeps its text (bcbPtax.R4, brasilApi.R18)
+        self.exchanges: list[dict[str, Any]] = json.loads(Path(path).read_text(), parse_float=Decimal)
         self.used = 0
         self.failure: str | None = None
 

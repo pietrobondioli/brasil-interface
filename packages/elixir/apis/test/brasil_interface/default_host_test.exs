@@ -5,6 +5,8 @@ defmodule BrasilInterface.Apis.DefaultHostTest do
   use ExUnit.Case, async: false
 
   alias BrasilInterface.Apis.Error
+  alias BrasilInterface.BcbFocus
+  alias BrasilInterface.BcbPtax
   alias BrasilInterface.BcbSgs
   alias BrasilInterface.BrasilApi
   alias BrasilInterface.Cep
@@ -75,6 +77,26 @@ defmodule BrasilInterface.Apis.DefaultHostTest do
     assert Enum.all?(results, &match?({:error, %Error{kind: :network}}, &1))
     unique = Enum.uniq(connected_hosts())
     assert Enum.sort(unique) == ["brasilapi.com.br", "viacep.com.br"]
+  end
+
+  test "without options, the PTAX, Focus and Selic calls go to their public hosts and to no other" do
+    calls = [
+      fn -> BcbPtax.get_rate("USD", "2024-03-15") end,
+      fn -> BcbFocus.get_expectations("IPCA") end,
+      fn -> BcbSgs.selic("2020-01-01", "2020-01-02") end,
+      fn -> bang(fn -> BcbPtax.get_rate!("USD", "2024-03-15") end) end,
+      fn -> bang(fn -> BcbFocus.get_expectations!("IPCA") end) end,
+      fn -> bang(fn -> BcbSgs.selic!("2020-01-01", "2020-01-02") end) end
+    ]
+
+    results =
+      calls
+      |> Task.async_stream(fn call -> call.() end, max_concurrency: 6, timeout: :infinity)
+      |> Enum.map(fn {:ok, result} -> result end)
+
+    assert Enum.all?(results, &match?({:error, %Error{kind: :network}}, &1))
+    unique = Enum.uniq(connected_hosts())
+    assert Enum.sort(unique) == ["api.bcb.gov.br", "olinda.bcb.gov.br"]
   end
 
   # A raising twin gives its error as a value, so the calls can run side by side.

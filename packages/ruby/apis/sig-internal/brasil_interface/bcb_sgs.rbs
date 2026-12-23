@@ -1,5 +1,7 @@
 module BrasilInterface
   module BcbSgs
+    private def self.series: (Apis::Http::Client client, untyped code, untyped start_date, untyped end_date) -> Array[SeriesPoint]
+    private def series: (Apis::Http::Client client, untyped code, untyped start_date, untyped end_date) -> Array[SeriesPoint]
     private def self.day_of: (String fn, untyped value) -> Integer
     private def day_of: (String fn, untyped value) -> Integer
     private def self.windows: (Integer start, Integer finish) -> Array[[Integer, Integer]]

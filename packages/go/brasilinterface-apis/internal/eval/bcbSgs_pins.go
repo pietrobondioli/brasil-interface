@@ -13,4 +13,7 @@ import (
 // Signature pins: each fails to build when a public function drifts from the spec.
 var (
 	_ func(context.Context, int64, string, string, ...apis.Option) ([]bcbsgs.SeriesPoint, error) = bcbsgs.GetSeries
+	_ func(context.Context, string, string, ...apis.Option) ([]bcbsgs.SeriesPoint, error)        = bcbsgs.Selic
+	_ func(context.Context, string, string, ...apis.Option) ([]bcbsgs.SeriesPoint, error)        = bcbsgs.Ipca
+	_ func(context.Context, string, string, ...apis.Option) ([]bcbsgs.SeriesPoint, error)        = bcbsgs.Cdi
 )

@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strconv"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -267,8 +268,8 @@ func TestTimeoutAndNetworkAreRetried(t *testing.T) {
 	closed, _ := server(t, status(200, nil, ""))
 	closed.Close()
 	_, err = newClient(t, closed.URL).Get(context.Background(), "/")
-	if kindOf(err) != apis.KindNetwork {
-		t.Errorf("closed server = %v; want network", err)
+	if kindOf(err) != apis.KindNetwork || strings.Contains(err.Error(), closed.URL) {
+		t.Errorf("closed server = %v; want network, without the URL", err)
 	}
 }
 

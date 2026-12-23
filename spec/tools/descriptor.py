@@ -32,9 +32,11 @@ import brasilapi
 import cep
 import currency
 import date
+import focus
 import ibge
 import network
 import pixcode
+import ptax
 from norm import CAP, CASE_OFFSET, WHITE, RefError, collapse, fold, trim
 from norm import uf as norm_uf
 
@@ -466,6 +468,8 @@ def generic(
 
 TYPES: dict[str, type] = {"bool": bool, "int": int, "string": str}
 NETWORK: dict[str, Callable[[dict[str, Any], dict[str, Any], network.Http], object]] = {
+    "bcbFocus": focus.answer,
+    "bcbPtax": ptax.answer,
     "bcbSgs": bcbsgs.answer,
     "brasilApi": brasilapi.answer,
     "cep": cep.answer,

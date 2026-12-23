@@ -1,6 +1,7 @@
 # brasil-interface/apis (PHP)
 
-Clients for public Brazilian APIs: the Banco Central time series (`BcbSgs::getSeries`), IBGE localities and
+Clients for public Brazilian APIs: the Banco Central time series (`BcbSgs::getSeries`, `selic`), the PTAX
+closing rate (`BcbPtax::getRate`), the Focus expectations (`BcbFocus::getExpectations`), IBGE localities and
 CNAE (`Ibge::listStates`, `listRegions`, `listMunicipalities`, `getMunicipality`, `getCnae`), BrasilAPI
 (`BrasilApi::cnpj`, `banks`, `ddd`, `holidays`, `fipe`, `isbn`, `ncm`, `pixParticipants`,
 `registroBrAvailability`, `rates`, `cptec`) and CEP lookups (`Cep::getAddressInfo`, which takes a `provider`
@@ -22,4 +23,4 @@ Errors are `BrasilInterface\Apis\BrasilInterfaceApiException` with a `kind` from
 `rate_limited` error carries `retryAfter` in seconds when the API gave one.
 
 Clients never follow a redirect and retry only network errors, timeouts and 502 to 504, twice. Requests use
-`ext-curl`. The spec is in `spec/domains/bcbSgs`, `ibge`, `brasilApi` and `cep`.
+`ext-curl`. The spec is in `spec/domains/bcbSgs`, `bcbPtax`, `bcbFocus`, `ibge`, `brasilApi` and `cep`.

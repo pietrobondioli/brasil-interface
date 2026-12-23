@@ -4,6 +4,96 @@
  "package": "apis",
  "cases": [
   {
+   "id": "bcbSgs.cdi.0001",
+   "fn": "bcbSgs.cdi",
+   "args": [
+    "2024-01-02",
+    "2024-01-05"
+   ],
+   "options": {},
+   "expect": {
+    "returns": [
+     {
+      "date": "2024-01-02",
+      "value": "0.043739"
+     },
+     {
+      "date": "2024-01-03",
+      "value": "0.043739"
+     },
+     {
+      "date": "2024-01-04",
+      "value": "0.043739"
+     },
+     {
+      "date": "2024-01-05",
+      "value": "0.043739"
+     }
+    ]
+   },
+   "rules": [
+    "bcbSgs.R4",
+    "bcbSgs.R5",
+    "bcbSgs.R13"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "bcbSgs.R13"
+   },
+   "fixture": "sgs-12-2024-01-02-05",
+   "tags": [
+    "network"
+   ]
+  },
+  {
+   "id": "bcbSgs.cdi.0002",
+   "fn": "bcbSgs.cdi",
+   "args": [
+    "2024-01-05",
+    "2024-01-02"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "bcbSgs.R2",
+    "bcbSgs.R13"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "bcbSgs.R2"
+   },
+   "fixture": "sem-requisicao",
+   "tags": []
+  },
+  {
+   "id": "bcbSgs.cdi.0003",
+   "fn": "bcbSgs.cdi",
+   "args": [
+    "2024-02-30",
+    "2024-03-31"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "bcbSgs.R2",
+    "bcbSgs.R13"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "bcbSgs.R2"
+   },
+   "fixture": "sem-requisicao",
+   "tags": []
+  },
+  {
    "id": "bcbSgs.getSeries.0001",
    "fn": "bcbSgs.getSeries",
    "args": [
@@ -997,6 +1087,182 @@
     "rule": "C-NET-2"
    },
    "fixture": "sem-requisicao"
+  },
+  {
+   "id": "bcbSgs.ipca.0001",
+   "fn": "bcbSgs.ipca",
+   "args": [
+    "2024-01-01",
+    "2024-03-31"
+   ],
+   "options": {},
+   "expect": {
+    "returns": [
+     {
+      "date": "2024-01-01",
+      "value": "0.42"
+     },
+     {
+      "date": "2024-02-01",
+      "value": "0.83"
+     },
+     {
+      "date": "2024-03-01",
+      "value": "0.16"
+     }
+    ]
+   },
+   "rules": [
+    "bcbSgs.R4",
+    "bcbSgs.R5",
+    "bcbSgs.R12"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "bcbSgs.R12"
+   },
+   "fixture": "sgs-433-2024-q1",
+   "tags": [
+    "network"
+   ]
+  },
+  {
+   "id": "bcbSgs.ipca.0002",
+   "fn": "bcbSgs.ipca",
+   "args": [
+    "2024-01-05",
+    "2024-01-02"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "bcbSgs.R2",
+    "bcbSgs.R12"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "bcbSgs.R2"
+   },
+   "fixture": "sem-requisicao",
+   "tags": []
+  },
+  {
+   "id": "bcbSgs.ipca.0003",
+   "fn": "bcbSgs.ipca",
+   "args": [
+    "2024-02-30",
+    "2024-03-31"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "bcbSgs.R2",
+    "bcbSgs.R12"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "bcbSgs.R2"
+   },
+   "fixture": "sem-requisicao",
+   "tags": []
+  },
+  {
+   "id": "bcbSgs.selic.0001",
+   "fn": "bcbSgs.selic",
+   "args": [
+    "2024-01-02",
+    "2024-01-05"
+   ],
+   "options": {},
+   "expect": {
+    "returns": [
+     {
+      "date": "2024-01-02",
+      "value": "0.043739"
+     },
+     {
+      "date": "2024-01-03",
+      "value": "0.043739"
+     },
+     {
+      "date": "2024-01-04",
+      "value": "0.043739"
+     },
+     {
+      "date": "2024-01-05",
+      "value": "0.043739"
+     }
+    ]
+   },
+   "rules": [
+    "bcbSgs.R4",
+    "bcbSgs.R5",
+    "bcbSgs.R11"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "bcbSgs.R11"
+   },
+   "fixture": "sgs-11-2024-01-02-05",
+   "tags": [
+    "network"
+   ]
+  },
+  {
+   "id": "bcbSgs.selic.0002",
+   "fn": "bcbSgs.selic",
+   "args": [
+    "2024-01-05",
+    "2024-01-02"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "bcbSgs.R2",
+    "bcbSgs.R11"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "bcbSgs.R2"
+   },
+   "fixture": "sem-requisicao",
+   "tags": []
+  },
+  {
+   "id": "bcbSgs.selic.0003",
+   "fn": "bcbSgs.selic",
+   "args": [
+    "2024-02-30",
+    "2024-03-31"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "bcbSgs.R2",
+    "bcbSgs.R11"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "bcbSgs.R2"
+   },
+   "fixture": "sem-requisicao",
+   "tags": []
   }
  ]
 }

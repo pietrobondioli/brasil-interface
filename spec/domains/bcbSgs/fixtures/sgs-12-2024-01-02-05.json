@@ -1,0 +1,32 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=02/01/2024&dataFinal=05/01/2024"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json;charset=utf-8"
+      },
+      "body": [
+        {
+          "data": "02/01/2024",
+          "valor": "0.043739"
+        },
+        {
+          "data": "03/01/2024",
+          "valor": "0.043739"
+        },
+        {
+          "data": "04/01/2024",
+          "valor": "0.043739"
+        },
+        {
+          "data": "05/01/2024",
+          "valor": "0.043739"
+        }
+      ]
+    }
+  }
+]

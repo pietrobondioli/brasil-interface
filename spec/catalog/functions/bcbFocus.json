@@ -10,10 +10,13 @@
     "status": "ship",
     "hold": null,
     "partialHolds": [],
-    "doc": "pending",
-    "provenance": "unverified",
-    "sourceStatus": null,
-    "sources": [],
-    "note": "DEC-52. Always sets $orderby. Argument lead: indicator."
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "unconfirmed",
+    "sources": [
+      "bcb-olinda-expectativas-metadata",
+      "bcb-olinda-expectativas-docs"
+    ],
+    "note": "DEC-324, DEC-325, DEC-326, DEC-328. Olinda ExpectativasMercadoAnuais; all annual rows of one indicator, no paging."
   }
 ]

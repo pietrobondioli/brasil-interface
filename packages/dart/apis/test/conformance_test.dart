@@ -36,7 +36,14 @@ List<Map<String, Object?>> _loadCases() {
   final naTags = _naTags();
   final out = <Map<String, Object?>>[];
   final stems = {
-    'spec/cases': ['bcbSgs', 'brasilApi', 'cep.apis', 'ibge'],
+    'spec/cases': [
+      'bcbFocus',
+      'bcbPtax',
+      'bcbSgs',
+      'brasilApi',
+      'cep.apis',
+      'ibge',
+    ],
     'tools/replay/cases': ['bcbSgs', 'brasilApi', 'cep', 'ibge'],
   };
   for (final dir in stems.keys) {

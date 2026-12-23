@@ -10,10 +10,13 @@
     "status": "ship",
     "hold": null,
     "partialHolds": [],
-    "doc": "pending",
-    "provenance": "unverified",
-    "sourceStatus": null,
-    "sources": [],
-    "note": "DEC-52. Olinda OData; parameter names differ by function; host not pinned. Argument lead: date, currency."
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "unconfirmed",
+    "sources": [
+      "bcb-olinda-ptax-metadata",
+      "bcb-olinda-ptax-docs"
+    ],
+    "note": "DEC-321 to DEC-323, DEC-326, DEC-327. Olinda PTAX CotacaoMoedaDia; closing bulletin Fechamento PTAX; none when there is none."
   }
 ]

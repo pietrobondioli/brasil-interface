@@ -283,17 +283,18 @@ Object? jsonOf(String text, {bool keepNumbers = false}) {
   }
 }
 
-/// The JSON of a 2xx reply. A 404 raises `not_found`. [keepNumbers] reads each
-/// number as its text.
+/// The JSON of a 2xx reply. A 404 raises `not_found` under [notFoundRule].
+/// [keepNumbers] reads each number as its text.
 Future<Object?> getJson(
   Client c,
   String path, {
   Refusal? refusal,
   bool keepNumbers = false,
+  String notFoundRule = 'C-ERR-2',
 }) async {
   final reply = await get(c, path, refusal: refusal);
   if (reply.status == 404) {
-    throw _error(ErrorKind.notFound, c.fn, 'C-ERR-2', 'HTTP 404');
+    throw _error(ErrorKind.notFound, c.fn, notFoundRule, 'HTTP 404');
   }
   return jsonOf(reply.text, keepNumbers: keepNumbers);
 }

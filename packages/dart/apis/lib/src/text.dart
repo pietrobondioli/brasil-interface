@@ -37,12 +37,14 @@ String trim(String s) {
 }
 
 /// [s] itself when it has at most 256 code points, counted before [trim]
-/// (C-NORM-8). Otherwise [kind] (`invalid_argument` by default) naming [field].
-/// A string that is not well-formed is `invalid_input` (C-NORM-1).
+/// (C-NORM-8). Otherwise [kind] (`invalid_argument` by default) naming [field]
+/// and [rule], the domain's R1. A string that is not well-formed is
+/// `invalid_input` (C-NORM-1).
 String underCap(
   String fn,
   String field,
   String s, {
+  required String rule,
   ErrorKind kind = ErrorKind.invalidArgument,
 }) {
   if (s.runes.length > 256) {
@@ -50,7 +52,7 @@ String underCap(
       kind,
       fn,
       '$fn: $field is over 256 code points',
-      rule: 'C-NORM-8',
+      rule: rule,
       field: field,
     );
   }

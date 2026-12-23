@@ -1,0 +1,21 @@
+module BrasilInterface
+  module BcbFocus
+    class Expectation < Data
+      attr_reader indicator: String
+      attr_reader detail: String?
+      attr_reader survey_date: String
+      attr_reader reference_year: String
+      attr_reader mean: String
+      attr_reader median: String
+      attr_reader standard_deviation: String
+      attr_reader min: String?
+      attr_reader max: String?
+      attr_reader respondents: Integer?
+      attr_reader base_count: Integer
+
+      def self.new: (indicator: String, detail: String?, survey_date: String, reference_year: String, mean: String, median: String, standard_deviation: String, min: String?, max: String?, respondents: Integer?, base_count: Integer) -> instance
+    end
+
+    def self?.get_expectations: (untyped indicator, ?base_url: String, ?timeout: Numeric, ?user_agent: String) -> Array[Expectation]
+  end
+end

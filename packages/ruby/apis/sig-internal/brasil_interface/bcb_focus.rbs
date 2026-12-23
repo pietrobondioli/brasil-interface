@@ -1,0 +1,17 @@
+module BrasilInterface
+  module BcbFocus
+    private def self.indicator_of: (String fn, untyped value) -> String
+    private def indicator_of: (String fn, untyped value) -> String
+    private def self.expectation_of: (String fn, untyped raw) -> Expectation
+    private def expectation_of: (String fn, untyped raw) -> Expectation
+    private def self.optional_decimal: (Apis::Item row, untyped raw, String name) -> String?
+    private def optional_decimal: (Apis::Item row, untyped raw, String name) -> String?
+    private def self.count_of: (String fn, Apis::Item row, untyped raw, String name) -> Integer?
+    private def count_of: (String fn, Apis::Item row, untyped raw, String name) -> Integer?
+    BASE_URL: String
+    PATH: String
+    ORDER: String
+    FIELDS: Array[String]
+    COUNT_MAX: Integer
+  end
+end

@@ -1,4 +1,4 @@
-"""Reference client for bcbSgs.getSeries (domains/bcbSgs/rules.pt-br.md), run against recorded fixtures."""
+"""Reference client for bcbSgs.getSeries and selic (domains/bcbSgs/rules.pt-br.md), run on recorded fixtures."""
 
 import datetime as dt
 import re
@@ -62,7 +62,7 @@ def points(body: JSON) -> list[dict[str, str]]:
 
 
 def get_series(
-    contract: dict[str, Any], http: Http, code: object, dates: tuple[object, object], opts: dict[str, Any]
+    req: dict[str, Any], http: Http, code: object, dates: tuple[object, object], opts: dict[str, Any]
 ) -> list[dict[str, str]]:
     """Return the points of series `code` between two dates, window by window."""
     base = base_url(opts, "https://api.bcb.gov.br")  # options first (C-SIG-12)
@@ -72,7 +72,6 @@ def get_series(
     a, b = iso(start), iso(end)
     if a > b:
         raise RefError(kind="invalid_argument")
-    req = contract["functions"]["getSeries"]["request"]
     out: list[dict[str, str]] = []
     for w0, w1 in windows(a, b):
         query = {"formato": "json", "dataInicial": dmy(w0), "dataFinal": dmy(w1)}
@@ -87,8 +86,19 @@ def get_series(
     return sorted(out, key=lambda p: p["date"])
 
 
+FIXED_CODE = {
+    "bcbSgs.selic": 11,
+    "bcbSgs.ipca": 433,
+    "bcbSgs.cdi": 12,
+}  # bcbSgs.R11 to R13: each is getSeries with a fixed code, and takes no code argument
+
+
 def answer(contract: dict[str, Any], case: dict[str, Any], http: Http) -> dict[str, object]:
-    """Answer one bcbSgs.getSeries case with `returns`, or raise the error kind."""
+    """Answer one bcbSgs.getSeries or bcbSgs.selic case with `returns`, or raise the error kind."""
     a = case["args"]
     opts: dict[str, Any] = case.get("options") or {}
-    return {"returns": get_series(contract, http, a[0], (a[1], a[2]), opts)}
+    fn = case["fn"]
+    req = contract["functions"][fn.split(".")[1]]["request"]
+    if fn in FIXED_CODE:
+        return {"returns": get_series(req, http, FIXED_CODE[fn], (a[0], a[1]), opts)}
+    return {"returns": get_series(req, http, a[0], (a[1], a[2]), opts)}

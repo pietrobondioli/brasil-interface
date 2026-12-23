@@ -137,6 +137,56 @@
       },
       "provenance": "convention",
       "sources": []
+    },
+    {
+      "id": "bcbSgs.R11",
+      "text": {
+        "pt-BR": "`selic` é `getSeries` com o código 11, com os mesmos argumentos, opções e checagens (R2 a R10). A série 11 é a taxa Selic: a taxa média ajustada das operações compromissadas lastreadas em títulos públicos federais. Ela é publicada em % a.d. (por dia): cada valor é a taxa de um dia, não uma taxa anual.",
+        "en": "`selic` is `getSeries` with code 11, with the same arguments, options and checks (R2 to R10). Series 11 is the Selic rate: the average adjusted rate of overnight repo operations backed by federal bonds. It is published in % a.d. (per day): each value is one day's rate, not an annual rate."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "bcb-dados-abertos-selic-11",
+          "locator": "dataset page: series 11, published in % a.d.",
+          "status": "read"
+        },
+        {
+          "id": "bcb-sgs-soap-11",
+          "locator": "getUltimoValorXML reply: NOME 'Taxa de juros - Selic', PERIODICIDADE D, UNIDADE '% a.d.'",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "bcbSgs.R12",
+      "text": {
+        "pt-BR": "`ipca` é `getSeries` com o código 433, com os mesmos argumentos, opções e checagens (R2 a R10). A série 433 é o IPCA. Cada valor é a variação do mês, em porcentagem (não é um índice nem uma taxa anual). O web service SGS do BCB dá o nome `Índice nacional de preços ao consumidor-amplo (IPCA)`, periodicidade M, unidade `Var. % mensal`. Fonte oficial: `bcb-sgs-soap-433` (pedido e resposta salvos em spec/evidence).",
+        "en": "`ipca` is `getSeries` with code 433, with the same arguments, options and checks (R2 to R10). Series 433 is the IPCA. Each value is the change for one month, in percent (not an index, not an annual rate). The BCB SGS web service gives the name `Índice nacional de preços ao consumidor-amplo (IPCA)`, periodicity M, unit `Var. % mensal`. Official source: `bcb-sgs-soap-433` (request and reply saved in spec/evidence)."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "bcb-sgs-soap-433",
+          "locator": "getUltimoValorXML reply: NOME, PERIODICIDADE M, UNIDADE 'Var. % mensal'",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "bcbSgs.R13",
+      "text": {
+        "pt-BR": "`cdi` é `getSeries` com o código 12, com os mesmos argumentos, opções e checagens (R2 a R10). A série 12 é a taxa CDI. Cada valor é a taxa de um dia, em % a.d., não uma taxa anual. O web service SGS do BCB dá o nome `Taxa de juros - CDI`, periodicidade D, unidade `% a.d.`. Fonte oficial: `bcb-sgs-soap-12` (pedido e resposta salvos em spec/evidence).",
+        "en": "`cdi` is `getSeries` with code 12, with the same arguments, options and checks (R2 to R10). Series 12 is the CDI rate. Each value is one day's rate, in % a.d., not an annual rate. The BCB SGS web service gives the name `Taxa de juros - CDI`, periodicity D, unit `% a.d.`. Official source: `bcb-sgs-soap-12` (request and reply saved in spec/evidence)."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "bcb-sgs-soap-12",
+          "locator": "getUltimoValorXML reply: NOME 'Taxa de juros - CDI', PERIODICIDADE D, UNIDADE '% a.d.'",
+          "status": "read"
+        }
+      ]
     }
   ],
   "functions": {
@@ -207,6 +257,237 @@
       "request": {
         "method": "GET",
         "url": "{baseUrl}/dados/serie/bcdata.sgs.{code}/dados",
+        "query": {
+          "formato": "json",
+          "dataInicial": "{window start, dd/MM/yyyy}",
+          "dataFinal": "{window end, dd/MM/yyyy}"
+        }
+      },
+      "response": {
+        "noResult": "HTTP 404 with a JSON body that has an `erro` object (R6): the window gives no points. The call gives [] when no window gives points.",
+        "fields": {
+          "date": "data (dd/MM/yyyy, converted to ISO)",
+          "value": "valor (unchanged)"
+        }
+      }
+    },
+    "selic": {
+      "kind": "network",
+      "summary": {
+        "pt-BR": "Taxa Selic diária (% a.d.) entre duas datas, em ordem crescente de data.",
+        "en": "The daily Selic rate (% a.d.) between two dates, in ascending date order."
+      },
+      "params": [
+        {
+          "name": "startDate",
+          "type": "date"
+        },
+        {
+          "name": "endDate",
+          "type": "date"
+        }
+      ],
+      "options": [
+        {
+          "name": "baseUrl",
+          "type": "string",
+          "default": "https://api.bcb.gov.br",
+          "rule": "bcbSgs.R10"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 10,
+          "rule": "bcbSgs.R10"
+        },
+        {
+          "name": "userAgent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "rule": "bcbSgs.R10"
+        }
+      ],
+      "returns": {
+        "type": "list<SeriesPoint>"
+      },
+      "rules": [
+        "bcbSgs.R2",
+        "bcbSgs.R3",
+        "bcbSgs.R4",
+        "bcbSgs.R5",
+        "bcbSgs.R6",
+        "bcbSgs.R7",
+        "bcbSgs.R8",
+        "bcbSgs.R9",
+        "bcbSgs.R10",
+        "bcbSgs.R11"
+      ],
+      "errors": [
+        "invalid_argument",
+        "invalid_input",
+        "network",
+        "timeout",
+        "not_found",
+        "rate_limited",
+        "upstream"
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{baseUrl}/dados/serie/bcdata.sgs.11/dados",
+        "query": {
+          "formato": "json",
+          "dataInicial": "{window start, dd/MM/yyyy}",
+          "dataFinal": "{window end, dd/MM/yyyy}"
+        }
+      },
+      "response": {
+        "noResult": "HTTP 404 with a JSON body that has an `erro` object (R6): the window gives no points. The call gives [] when no window gives points.",
+        "fields": {
+          "date": "data (dd/MM/yyyy, converted to ISO)",
+          "value": "valor (unchanged)"
+        }
+      }
+    },
+    "ipca": {
+      "kind": "network",
+      "summary": {
+        "pt-BR": "Variação mensal do IPCA (série 433, % no mês) entre duas datas, em ordem crescente de data.",
+        "en": "The monthly IPCA change (SGS 433, % in the month) between two dates, in ascending date order."
+      },
+      "params": [
+        {
+          "name": "startDate",
+          "type": "date"
+        },
+        {
+          "name": "endDate",
+          "type": "date"
+        }
+      ],
+      "options": [
+        {
+          "name": "baseUrl",
+          "type": "string",
+          "default": "https://api.bcb.gov.br",
+          "rule": "bcbSgs.R10"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 10,
+          "rule": "bcbSgs.R10"
+        },
+        {
+          "name": "userAgent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "rule": "bcbSgs.R10"
+        }
+      ],
+      "returns": {
+        "type": "list<SeriesPoint>"
+      },
+      "rules": [
+        "bcbSgs.R2",
+        "bcbSgs.R3",
+        "bcbSgs.R4",
+        "bcbSgs.R5",
+        "bcbSgs.R6",
+        "bcbSgs.R7",
+        "bcbSgs.R8",
+        "bcbSgs.R9",
+        "bcbSgs.R10",
+        "bcbSgs.R12"
+      ],
+      "errors": [
+        "invalid_argument",
+        "invalid_input",
+        "network",
+        "timeout",
+        "not_found",
+        "rate_limited",
+        "upstream"
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{baseUrl}/dados/serie/bcdata.sgs.433/dados",
+        "query": {
+          "formato": "json",
+          "dataInicial": "{window start, dd/MM/yyyy}",
+          "dataFinal": "{window end, dd/MM/yyyy}"
+        }
+      },
+      "response": {
+        "noResult": "HTTP 404 with a JSON body that has an `erro` object (R6): the window gives no points. The call gives [] when no window gives points.",
+        "fields": {
+          "date": "data (dd/MM/yyyy, converted to ISO)",
+          "value": "valor (unchanged)"
+        }
+      }
+    },
+    "cdi": {
+      "kind": "network",
+      "summary": {
+        "pt-BR": "Taxa CDI diária (série 12, % a.d.) entre duas datas, em ordem crescente de data.",
+        "en": "The daily CDI rate (SGS 12, % a.d.) between two dates, in ascending date order."
+      },
+      "params": [
+        {
+          "name": "startDate",
+          "type": "date"
+        },
+        {
+          "name": "endDate",
+          "type": "date"
+        }
+      ],
+      "options": [
+        {
+          "name": "baseUrl",
+          "type": "string",
+          "default": "https://api.bcb.gov.br",
+          "rule": "bcbSgs.R10"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 10,
+          "rule": "bcbSgs.R10"
+        },
+        {
+          "name": "userAgent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "rule": "bcbSgs.R10"
+        }
+      ],
+      "returns": {
+        "type": "list<SeriesPoint>"
+      },
+      "rules": [
+        "bcbSgs.R2",
+        "bcbSgs.R3",
+        "bcbSgs.R4",
+        "bcbSgs.R5",
+        "bcbSgs.R6",
+        "bcbSgs.R7",
+        "bcbSgs.R8",
+        "bcbSgs.R9",
+        "bcbSgs.R10",
+        "bcbSgs.R13"
+      ],
+      "errors": [
+        "invalid_argument",
+        "invalid_input",
+        "network",
+        "timeout",
+        "not_found",
+        "rate_limited",
+        "upstream"
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{baseUrl}/dados/serie/bcdata.sgs.12/dados",
         "query": {
           "formato": "json",
           "dataInicial": "{window start, dd/MM/yyyy}",
@@ -1217,6 +1498,272 @@
         "rule": "C-NET-2"
       },
       "fixture": "sem-requisicao"
+    },
+    {
+      "id": "bcbSgs.selic.0001",
+      "fn": "bcbSgs.selic",
+      "args": [
+        "2024-01-02",
+        "2024-01-05"
+      ],
+      "options": {},
+      "expect": {
+        "returns": [
+          {
+            "date": "2024-01-02",
+            "value": "0.043739"
+          },
+          {
+            "date": "2024-01-03",
+            "value": "0.043739"
+          },
+          {
+            "date": "2024-01-04",
+            "value": "0.043739"
+          },
+          {
+            "date": "2024-01-05",
+            "value": "0.043739"
+          }
+        ]
+      },
+      "rules": [
+        "bcbSgs.R4",
+        "bcbSgs.R5",
+        "bcbSgs.R11"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "bcbSgs.R11"
+      },
+      "fixture": "sgs-11-2024-01-02-05",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "bcbSgs.selic.0002",
+      "fn": "bcbSgs.selic",
+      "args": [
+        "2024-01-05",
+        "2024-01-02"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "bcbSgs.R2",
+        "bcbSgs.R11"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbSgs.R2"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbSgs.selic.0003",
+      "fn": "bcbSgs.selic",
+      "args": [
+        "2024-02-30",
+        "2024-03-31"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "bcbSgs.R2",
+        "bcbSgs.R11"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbSgs.R2"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbSgs.ipca.0001",
+      "fn": "bcbSgs.ipca",
+      "args": [
+        "2024-01-01",
+        "2024-03-31"
+      ],
+      "options": {},
+      "expect": {
+        "returns": [
+          {
+            "date": "2024-01-01",
+            "value": "0.42"
+          },
+          {
+            "date": "2024-02-01",
+            "value": "0.83"
+          },
+          {
+            "date": "2024-03-01",
+            "value": "0.16"
+          }
+        ]
+      },
+      "rules": [
+        "bcbSgs.R4",
+        "bcbSgs.R5",
+        "bcbSgs.R12"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "bcbSgs.R12"
+      },
+      "fixture": "sgs-433-2024-q1",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "bcbSgs.cdi.0001",
+      "fn": "bcbSgs.cdi",
+      "args": [
+        "2024-01-02",
+        "2024-01-05"
+      ],
+      "options": {},
+      "expect": {
+        "returns": [
+          {
+            "date": "2024-01-02",
+            "value": "0.043739"
+          },
+          {
+            "date": "2024-01-03",
+            "value": "0.043739"
+          },
+          {
+            "date": "2024-01-04",
+            "value": "0.043739"
+          },
+          {
+            "date": "2024-01-05",
+            "value": "0.043739"
+          }
+        ]
+      },
+      "rules": [
+        "bcbSgs.R4",
+        "bcbSgs.R5",
+        "bcbSgs.R13"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "bcbSgs.R13"
+      },
+      "fixture": "sgs-12-2024-01-02-05",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "bcbSgs.ipca.0002",
+      "fn": "bcbSgs.ipca",
+      "args": [
+        "2024-01-05",
+        "2024-01-02"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "bcbSgs.R2",
+        "bcbSgs.R12"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbSgs.R2"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbSgs.cdi.0002",
+      "fn": "bcbSgs.cdi",
+      "args": [
+        "2024-01-05",
+        "2024-01-02"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "bcbSgs.R2",
+        "bcbSgs.R13"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbSgs.R2"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbSgs.ipca.0003",
+      "fn": "bcbSgs.ipca",
+      "args": [
+        "2024-02-30",
+        "2024-03-31"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "bcbSgs.R2",
+        "bcbSgs.R12"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbSgs.R2"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbSgs.cdi.0003",
+      "fn": "bcbSgs.cdi",
+      "args": [
+        "2024-02-30",
+        "2024-03-31"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "bcbSgs.R2",
+        "bcbSgs.R13"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbSgs.R2"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
     }
   ]
 }

@@ -5,7 +5,10 @@
 module BrasilInterface
   module Apis
     REGISTRY.merge!({
-      "bcbSgs.getSeries" => [->(args, opts) { BcbSgs.public_send(:get_series, *args, **opts) }, %w[baseUrl timeout userAgent]]
+      "bcbSgs.getSeries" => [->(args, opts) { BcbSgs.public_send(:get_series, *args, **opts) }, %w[baseUrl timeout userAgent]],
+      "bcbSgs.selic" => [->(args, opts) { BcbSgs.public_send(:selic, *args, **opts) }, %w[baseUrl timeout userAgent]],
+      "bcbSgs.ipca" => [->(args, opts) { BcbSgs.public_send(:ipca, *args, **opts) }, %w[baseUrl timeout userAgent]],
+      "bcbSgs.cdi" => [->(args, opts) { BcbSgs.public_send(:cdi, *args, **opts) }, %w[baseUrl timeout userAgent]]
     })
   end
 end

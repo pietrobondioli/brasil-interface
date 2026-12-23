@@ -32,6 +32,70 @@ final class BcbSgsTest extends TestCase
         $this->expectKind(ApiErrorKind::InvalidInput, fn() => BcbSgs::getSeries(1, '2020-02-30', '2020-03-01', baseUrl: 'https://x.example'));
     }
 
+    public function testSelicIsSeriesElevenWithItsOwnFunctionName(): void
+    {
+        $seen = '';
+        Http::$transport = static function (string $url) use (&$seen): Reply {
+            $seen = $url;
+
+            return new Reply(200, '[{"data":"02/01/2020","valor":"0.04"},{"data":"01/01/2020","valor":"0.05"}]', null);
+        };
+        $points = BcbSgs::selic('2020-01-01', '2020-01-02', baseUrl: 'https://api.example');
+        self::assertStringContainsString('/dados/serie/bcdata.sgs.11/dados?formato=json&dataInicial=01/01/2020&dataFinal=02/01/2020', $seen);
+        self::assertSame(['2020-01-01', '2020-01-02'], array_map(static fn($p): string => $p->date, $points));
+        self::assertSame(['0.05', '0.04'], array_map(static fn($p): string => $p->value, $points));
+        $this->answer('{"erro":{"mensagem":"sem dados"}}', 404);
+        self::assertSame([], BcbSgs::selic('2020-01-01', '2020-01-01', baseUrl: 'https://api.example'));
+        try {
+            BcbSgs::selic('2020-03-01', '2020-02-01', baseUrl: 'https://api.example');
+            self::fail('expected invalid_argument');
+        } catch (BrasilInterfaceApiException $e) {
+            self::assertSame([ApiErrorKind::InvalidArgument, 'bcbSgs.selic', 'startDate'], [$e->kind, $e->function, $e->field]);
+        }
+        $this->expectKind(ApiErrorKind::InvalidInput, fn() => BcbSgs::selic('2020-02-30', '2020-03-01', baseUrl: 'https://api.example'));
+        $this->expectKind(ApiErrorKind::InvalidArgument, fn() => BcbSgs::selic('2020-01-01', '2020-01-02', timeout: 0));
+    }
+
+    public function testIpcaIsSeries433WithItsOwnFunctionName(): void
+    {
+        $seen = '';
+        Http::$transport = static function (string $url) use (&$seen): Reply {
+            $seen = $url;
+
+            return new Reply(200, '[{"data":"01/01/2020","valor":"0.25"}]', null);
+        };
+        $points = BcbSgs::ipca('2020-01-01', '2020-01-31', baseUrl: 'https://api.example');
+        self::assertStringContainsString('/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2020&dataFinal=31/01/2020', $seen);
+        self::assertSame([['2020-01-01', '0.25']], array_map(static fn($p): array => [$p->date, $p->value], $points));
+        $this->expectKind(ApiErrorKind::InvalidInput, fn() => BcbSgs::ipca('2020-02-30', '2020-03-01', baseUrl: 'https://api.example'));
+        try {
+            BcbSgs::ipca('2020-03-01', '2020-02-01', baseUrl: 'https://api.example');
+            self::fail('expected invalid_argument');
+        } catch (BrasilInterfaceApiException $e) {
+            self::assertSame([ApiErrorKind::InvalidArgument, 'bcbSgs.ipca', 'startDate'], [$e->kind, $e->function, $e->field]);
+        }
+    }
+
+    public function testCdiIsSeries12WithItsOwnFunctionName(): void
+    {
+        $seen = '';
+        Http::$transport = static function (string $url) use (&$seen): Reply {
+            $seen = $url;
+
+            return new Reply(200, '[{"data":"02/01/2020","valor":"0.034"}]', null);
+        };
+        $points = BcbSgs::cdi('2020-01-01', '2020-01-02', baseUrl: 'https://api.example');
+        self::assertStringContainsString('/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=01/01/2020&dataFinal=02/01/2020', $seen);
+        self::assertSame([['2020-01-02', '0.034']], array_map(static fn($p): array => [$p->date, $p->value], $points));
+        $this->expectKind(ApiErrorKind::InvalidInput, fn() => BcbSgs::cdi('2020-02-30', '2020-03-01', baseUrl: 'https://api.example'));
+        try {
+            BcbSgs::cdi('2020-03-01', '2020-02-01', baseUrl: 'https://api.example');
+            self::fail('expected invalid_argument');
+        } catch (BrasilInterfaceApiException $e) {
+            self::assertSame([ApiErrorKind::InvalidArgument, 'bcbSgs.cdi', 'startDate'], [$e->kind, $e->function, $e->field]);
+        }
+    }
+
     public function testOneWindowReadsItsPointsInDateOrder(): void
     {
         $this->answer('[{"data":"02/01/2020","valor":"1.5"},{"data":"01/01/2020","valor":"-2"}]');
