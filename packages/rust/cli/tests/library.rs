@@ -204,3 +204,15 @@ fn a_whole_number_past_i64_and_minus_zero_are_judged_like_the_other_languages() 
     }
     Ok(())
 }
+
+/// A float inside the i64 range is not a whole number the reader takes: it is refused as before, since
+/// what a float count means is still open.
+#[test]
+fn a_float_inside_the_i64_range_is_refused_as_a_request() -> TestResult {
+    refusal(
+        "date.addBusinessDays",
+        &[json!("2026-12-24"), json!(2.0)],
+        &json!({}),
+    )?;
+    Ok(())
+}
