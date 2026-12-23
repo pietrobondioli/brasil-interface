@@ -166,7 +166,10 @@ impl<'a> Request<'a> {
         if let Some(n) = value.and_then(Value::as_u64) {
             return Ok(i64::try_from(n).unwrap_or(i64::MAX));
         }
-        if value.and_then(Value::as_f64).is_some_and(|f| f == 0.0 && f.is_sign_negative()) {
+        if value
+            .and_then(Value::as_f64)
+            .is_some_and(|f| f == 0.0 && f.is_sign_negative())
+        {
             return Ok(0);
         }
         let int = value.and_then(Value::as_i64);

@@ -143,16 +143,46 @@ fn a_whole_number_past_i64_and_minus_zero_are_judged_like_the_other_languages() 
     let day = json!("2026-12-24");
     for n in [huge, past_i64] {
         let args = [day.clone(), n];
-        let err = call::run(&Request { id: "date.addBusinessDays", args: &args, options: &options });
-        assert!(matches!(err, Err(Failure::Library { kind: "out_of_range", .. })), "{err:?}");
+        let err = call::run(&Request {
+            id: "date.addBusinessDays",
+            args: &args,
+            options: &options,
+        });
+        assert!(
+            matches!(
+                err,
+                Err(Failure::Library {
+                    kind: "out_of_range",
+                    ..
+                })
+            ),
+            "{err:?}"
+        );
     }
     let args = [day.clone(), minus_zero.clone()];
-    let same = call::run(&Request { id: "date.addBusinessDays", args: &args, options: &options });
+    let same = call::run(&Request {
+        id: "date.addBusinessDays",
+        args: &args,
+        options: &options,
+    });
     assert_eq!(same.expect("-0 is 0"), json!("2026-12-24"));
     for year in [minus_zero, serde_json::from_str("18446744073709551615")?] {
         let args = [year];
-        let err = call::run(&Request { id: "date.getHolidays", args: &args, options: &options });
-        assert!(matches!(err, Err(Failure::Library { kind: "invalid_argument", .. })), "{err:?}");
+        let err = call::run(&Request {
+            id: "date.getHolidays",
+            args: &args,
+            options: &options,
+        });
+        assert!(
+            matches!(
+                err,
+                Err(Failure::Library {
+                    kind: "invalid_argument",
+                    ..
+                })
+            ),
+            "{err:?}"
+        );
     }
     Ok(())
 }
