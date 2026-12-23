@@ -159,7 +159,7 @@ impl<'a> Request<'a> {
     }
 
     /// An integer argument. `-0` is 0. A whole number past i64 takes the nearest bound, so the library
-    /// gives the kind it gives other languages: out_of_range for a count, invalid for a year.
+    /// gives the kind it gives other languages: `out_of_range` for a count, invalid for a year.
     pub fn int(&self, i: usize) -> Result<i64, Failure> {
         let value = self.args.get(i);
         if let Some(int) = value.and_then(Value::as_i64) {
