@@ -22,6 +22,7 @@ final class Generated {
       case "cest" -> GeneratedCest.dispatch(fn, args, o);
       case "cfop" -> GeneratedCfop.dispatch(fn, args, o);
       case "cid10" -> GeneratedCid10.dispatch(fn, args, o);
+      case "classTrib" -> GeneratedClassTrib.dispatch(fn, args, o);
       case "cnh" -> GeneratedCnh.dispatch(fn, args, o);
       case "cno" -> GeneratedCno.dispatch(fn, args, o);
       case "cnpj" -> GeneratedCnpj.dispatch(fn, args, o);
@@ -30,6 +31,7 @@ final class Generated {
       case "creditCard" -> GeneratedCreditCard.dispatch(fn, args, o);
       case "csosn" -> GeneratedCsosn.dispatch(fn, args, o);
       case "cst" -> GeneratedCst.dispatch(fn, args, o);
+      case "cstIbsCbs" -> GeneratedCstIbsCbs.dispatch(fn, args, o);
       case "currency" -> GeneratedBrCurrency.dispatch(fn, args, o);
       case "date" -> GeneratedBrDate.dispatch(fn, args, o);
       case "email" -> GeneratedEmail.dispatch(fn, args, o);
@@ -42,6 +44,7 @@ final class Generated {
       case "licensePlate" -> GeneratedLicensePlate.dispatch(fn, args, o);
       case "municipality" -> GeneratedMunicipality.dispatch(fn, args, o);
       case "nbs" -> GeneratedNbs.dispatch(fn, args, o);
+      case "ncm" -> GeneratedNcm.dispatch(fn, args, o);
       case "nfeKey" -> GeneratedNfeKey.dispatch(fn, args, o);
       case "nfseKey" -> GeneratedNfseKey.dispatch(fn, args, o);
       case "passport" -> GeneratedPassport.dispatch(fn, args, o);
@@ -71,6 +74,7 @@ final class Generated {
       case "cest" -> GeneratedCest.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cfop" -> GeneratedCfop.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cid10" -> GeneratedCid10.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "classTrib" -> GeneratedClassTrib.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cnh" -> GeneratedCnh.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cno" -> GeneratedCno.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cnpj" -> GeneratedCnpj.OPTION_KEYS.getOrDefault(fn, Set.of());
@@ -79,6 +83,7 @@ final class Generated {
       case "creditCard" -> GeneratedCreditCard.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "csosn" -> GeneratedCsosn.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cst" -> GeneratedCst.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "cstIbsCbs" -> GeneratedCstIbsCbs.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "currency" -> GeneratedBrCurrency.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "date" -> GeneratedBrDate.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "email" -> GeneratedEmail.OPTION_KEYS.getOrDefault(fn, Set.of());
@@ -91,6 +96,7 @@ final class Generated {
       case "licensePlate" -> GeneratedLicensePlate.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "municipality" -> GeneratedMunicipality.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "nbs" -> GeneratedNbs.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "ncm" -> GeneratedNcm.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "nfeKey" -> GeneratedNfeKey.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "nfseKey" -> GeneratedNfseKey.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "passport" -> GeneratedPassport.OPTION_KEYS.getOrDefault(fn, Set.of());

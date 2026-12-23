@@ -432,10 +432,15 @@ def table_lines(d: model.Domain, name: str, table: model.KeyTable | model.RowTab
         rows = [f"  {literal(k)}: {literal(v)}," for k, v in table.values.items()]
         return [doc, head, *rows, "};", ""]
     cells = ["String?" if any(r[i] is None for r in table.rows) else "String" for i in range(len(table.columns))]
-    rows = [line for r in table.rows for line in row_lines(r)]
-    head = f"const List<({', '.join(cells)})> {var} = ["
+    if len(cells) == 1:  # one column is a list of strings: Dart has no one-field record type, "(String)" is invalid
+        typ = f"List<{cells[0]}>"
+        rows = [f"  {literal(r[0])}," for r in table.rows]
+    else:
+        typ = f"List<({', '.join(cells)})>"
+        rows = [line for r in table.rows for line in row_lines(r)]
+    head = f"const {typ} {var} = ["
     if len(head) > WIDTH:  # dart format keeps the name on its own line
-        head = f"const List<({', '.join(cells)})>\n{var} = ["
+        head = f"const {typ}\n{var} = ["
     columns = textwrap.wrap(f"/// Columns: {', '.join(table.columns)}.", WIDTH, subsequent_indent="/// ")
     return [
         doc,

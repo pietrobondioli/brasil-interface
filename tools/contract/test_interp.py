@@ -123,6 +123,17 @@ def test_normalise_pads_only_listed_lengths() -> None:
     assert interp.normalise(n, "1234") == "1234"
 
 
+def test_printed_separator_counts_only_at_its_places() -> None:
+    """A complete value carries the printed separator at its places (DEC-122, DEC-244). Any other place is invalid."""
+    n: Obj = {"alphabet": "digits", "length": [4], "separators": [" "], "printed": {"separator": ".", "after": [2]}}
+    assert interp.normalise(n, "12.34") == "1234"
+    assert interp.normalise(n, "1 2.34") == "1234"
+    with pytest.raises(interp.Error):
+        interp.normalise(n, "1.234")
+    with pytest.raises(interp.Error):
+        interp.normalise(n, "1234.")
+
+
 def test_char_value_digit_and_letter() -> None:
     """A digit is its value; any other character is its code minus 48."""
     assert interp.char_value("7", "digit") == 7
