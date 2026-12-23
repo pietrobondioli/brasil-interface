@@ -31,6 +31,44 @@ OUT = "packages/rust/cli/src/generated.rs"
 ARRAY_WIDTH = 60
 STRUCT_WIDTH = 18
 
+# Intro of each grouped MCP tool. The function lines are added from the spec.
+MCP_INTRO = {
+    "validate": "Checks whether a value is valid, such as a Brazilian document number, a GTIN or an ISBN, check digits "
+    "included, or whether a date is a holiday. A bad value gives false, not an error.",
+    "format": "Formats a value the way it is displayed. Checks the shape only, not the check digits.",
+    "parse": "Gives the canonical form of a value. Checks the shape only, not the check digits.",
+    "generate": "Generates a random valid value. Test data only: never use the output as a real person's "
+    "or company's document.",
+    "inspect": "Gives details of a valid value. A value that is not valid gives an error, never partial details.",
+    "lookup": "Finds records in the tables the library ships. A key that is not in the table gives null.",
+    "convert": "Rewrites a value in another form.",
+    "build": "Assembles a payload from its fields, given as one JSON object.",
+    "api_call": "Calls a public Brazilian API over the network. "
+    "Offered only when brasili mcp runs with --allow-network.",
+}
+# (idempotent, open_world); every tool is read-only and non-destructive.
+MCP_ANNOTATIONS = {
+    "validate": (True, False),
+    "format": (True, False),
+    "parse": (True, False),
+    "generate": (False, False),
+    "inspect": (True, False),
+    "lookup": (True, False),
+    "convert": (True, False),
+    "build": (True, False),
+    "api_call": (True, True),
+}
+# The option api_call strips from MCP input schemas; mcp.rs also refuses it at runtime.
+STRIPPED_MCP_OPTION = "baseUrl"
+# Scalar JSON Schema types by contract type.
+JSON_TYPES = {
+    "string": "string",
+    "date": "string",
+    "decimal": "string",
+    "uf": "string",
+    "bool": "boolean",
+    "int": "integer",
+}
 # What a parameter or an option takes, by contract type. Every other type is text.
 KINDS = {"bool": "Flag", "int": "Int"}
 

@@ -21,8 +21,10 @@ import br.com.brasilinterface.CreditCard;
 import br.com.brasilinterface.Csosn;
 import br.com.brasilinterface.Cst;
 import br.com.brasilinterface.Email;
+import br.com.brasilinterface.Gtin;
 import br.com.brasilinterface.Iban;
 import br.com.brasilinterface.Ie;
+import br.com.brasilinterface.Isbn;
 import br.com.brasilinterface.LegalProcess;
 import br.com.brasilinterface.LicensePlate;
 import br.com.brasilinterface.Municipality;
@@ -114,6 +116,8 @@ final class Pins {
   static final BiFunction<Long, BrDate.GetHolidaysOptions, List<BrDate.Holiday>>
       DATE_GET_HOLIDAYS_WITH_OPTIONS = BrDate::getHolidays;
   static final Function<String, Boolean> EMAIL_IS_VALID = Email::isValid;
+  static final Function<String, Boolean> GTIN_IS_VALID = Gtin::isValid;
+  static final Function<String, Gtin.GtinInfo> GTIN_GET_INFO = Gtin::getInfo;
   static final Function<String, Boolean> IBAN_IS_VALID = Iban::isValid;
   static final Function<String, String> IBAN_FORMAT = Iban::format;
   static final Function<String, String> IBAN_PARSE = Iban::parse;
@@ -123,6 +127,10 @@ final class Pins {
       Ie::isValid;
   static final BiFunction<String, String, String> IE_FORMAT = Ie::format;
   static final BiFunction<String, String, String> IE_PARSE = Ie::parse;
+  static final Function<String, Boolean> ISBN_IS_VALID = Isbn::isValid;
+  static final Function<String, String> ISBN_FORMAT = Isbn::format;
+  static final Function<String, String> ISBN_PARSE = Isbn::parse;
+  static final Function<String, Isbn.IsbnInfo> ISBN_GET_INFO = Isbn::getInfo;
   static final Function<String, Boolean> LEGAL_PROCESS_IS_VALID = LegalProcess::isValid;
   static final Function<String, String> LEGAL_PROCESS_FORMAT = LegalProcess::format;
   static final Supplier<String> LEGAL_PROCESS_GENERATE = LegalProcess::generate;

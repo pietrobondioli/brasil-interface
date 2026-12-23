@@ -23,8 +23,10 @@ import (
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/currency"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/date"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/email"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/gtin"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/iban"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/ie"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/isbn"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/legalprocess"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/licenseplate"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/municipality"
@@ -430,6 +432,20 @@ var registry = map[string]entry{
 		}
 		return email.IsValid(v0), nil
 	},
+	"gtin.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return gtin.IsValid(v0), nil
+	},
+	"gtin.getInfo": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return gtin.GetInfo(v0)
+	},
 	"iban.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
 		if err != nil {
@@ -497,6 +513,34 @@ var registry = map[string]entry{
 			return nil, err
 		}
 		return ie.Parse(v0, v1)
+	},
+	"isbn.isValid": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return isbn.IsValid(v0), nil
+	},
+	"isbn.format": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return isbn.Format(v0)
+	},
+	"isbn.parse": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return isbn.Parse(v0)
+	},
+	"isbn.getInfo": func(a []any, _ map[string]any) (any, error) {
+		v0, err := argString(a, 0)
+		if err != nil {
+			return nil, err
+		}
+		return isbn.GetInfo(v0)
 	},
 	"legalProcess.isValid": func(a []any, _ map[string]any) (any, error) {
 		v0, err := argString(a, 0)
@@ -953,6 +997,8 @@ var optionKeys = map[string][]string{
 	"date.getHolidays":                     {"uf"},
 	"date.isHoliday":                       {"uf"},
 	"email.isValid":                        {},
+	"gtin.getInfo":                         {},
+	"gtin.isValid":                         {},
 	"iban.format":                          {},
 	"iban.getInfo":                         {},
 	"iban.isValid":                         {},
@@ -960,6 +1006,10 @@ var optionKeys = map[string][]string{
 	"ie.format":                            {},
 	"ie.isValid":                           {"mode"},
 	"ie.parse":                             {},
+	"isbn.format":                          {},
+	"isbn.getInfo":                         {},
+	"isbn.isValid":                         {},
+	"isbn.parse":                           {},
 	"legalProcess.format":                  {},
 	"legalProcess.generate":                {"formatted"},
 	"legalProcess.isValid":                 {},
@@ -1066,6 +1116,8 @@ var (
 	_ func(string, ...date.IsHolidayOption) (bool, error)            = date.IsHoliday
 	_ func(int64, ...date.GetHolidaysOption) ([]date.Holiday, error) = date.GetHolidays
 	_ func(string) bool                                              = email.IsValid
+	_ func(string) bool                                              = gtin.IsValid
+	_ func(string) (gtin.Info, error)                                = gtin.GetInfo
 	_ func(string) bool                                              = iban.IsValid
 	_ func(string) (string, error)                                   = iban.Format
 	_ func(string) (string, error)                                   = iban.Parse
@@ -1073,6 +1125,10 @@ var (
 	_ func(string, string, ...ie.IsValidOption) (bool, error)        = ie.IsValid
 	_ func(string, string) (string, error)                           = ie.Format
 	_ func(string, string) (string, error)                           = ie.Parse
+	_ func(string) bool                                              = isbn.IsValid
+	_ func(string) (string, error)                                   = isbn.Format
+	_ func(string) (string, error)                                   = isbn.Parse
+	_ func(string) (isbn.Info, error)                                = isbn.GetInfo
 	_ func(string) bool                                              = legalprocess.IsValid
 	_ func(string) (string, error)                                   = legalprocess.Format
 	_ func(...legalprocess.GenerateOption) string                    = legalprocess.Generate

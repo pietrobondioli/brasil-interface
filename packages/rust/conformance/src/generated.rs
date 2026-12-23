@@ -3,8 +3,9 @@
 
 use brasil_interface::{
     Error, bank, boleto, caepf, cei, cep, cest, cfop, cid10, cnh, cno, cnpj, cns, cpf, credit_card,
-    csosn, cst, currency, date, email, iban, ie, legal_process, license_plate, municipality,
-    nfe_key, nfse_key, passport, phone, pis, pix_code, renavam, rg, state, vin, voter_id,
+    csosn, cst, currency, date, email, gtin, iban, ie, isbn, legal_process, license_plate,
+    municipality, nfe_key, nfse_key, passport, phone, pis, pix_code, renavam, rg, state, vin,
+    voter_id,
 };
 use brasil_interface_apis::{ApiError, ClientOptions, bcb_sgs, brasil_api, ibge};
 
@@ -116,6 +117,8 @@ const _: fn(i64) -> Result<Vec<date::Holiday>, Error> = date::get_holidays;
 const _: fn(i64, date::GetHolidaysOptions) -> Result<Vec<date::Holiday>, Error> =
     date::get_holidays_with;
 const _: fn(&str) -> bool = email::is_valid;
+const _: fn(&str) -> bool = gtin::is_valid;
+const _: fn(&str) -> Result<gtin::GtinInfo, Error> = gtin::get_info;
 const _: fn(&str) -> bool = iban::is_valid;
 const _: fn(&str) -> Result<String, Error> = iban::format;
 const _: fn(&str) -> Result<String, Error> = iban::parse;
@@ -136,6 +139,10 @@ const _: fn(&str, &str) -> Result<bool, Error> = ie::is_valid;
 const _: fn(&str, &str, ie::IsValidOptions) -> Result<bool, Error> = ie::is_valid_with;
 const _: fn(&str, &str) -> Result<String, Error> = ie::format;
 const _: fn(&str, &str) -> Result<String, Error> = ie::parse;
+const _: fn(&str) -> bool = isbn::is_valid;
+const _: fn(&str) -> Result<String, Error> = isbn::format;
+const _: fn(&str) -> Result<String, Error> = isbn::parse;
+const _: fn(&str) -> Result<isbn::IsbnInfo, Error> = isbn::get_info;
 const _: fn(&str) -> bool = legal_process::is_valid;
 const _: fn(&str) -> Result<String, Error> = legal_process::format;
 const _: fn() -> String = legal_process::generate;

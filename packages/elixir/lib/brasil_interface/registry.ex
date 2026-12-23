@@ -28,8 +28,10 @@ defmodule BrasilInterface.Registry do
     "currency" => "Currency",
     "date" => "BrDate",
     "email" => "Email",
+    "gtin" => "Gtin",
     "iban" => "Iban",
     "ie" => "Ie",
+    "isbn" => "Isbn",
     "legalProcess" => "LegalProcess",
     "licensePlate" => "LicensePlate",
     "municipality" => "Municipality",
@@ -484,6 +486,25 @@ defmodule BrasilInterface.Registry.Email do
   def fetch(_id), do: :error
 end
 
+defmodule BrasilInterface.Registry.Gtin do
+  @moduledoc false
+
+  alias BrasilInterface.Gtin
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("gtin.isValid") do
+    call = fn [value], _o -> Gtin.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("gtin.getInfo") do
+    call = fn [value], _o -> Gtin.get_info(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
 defmodule BrasilInterface.Registry.Iban do
   @moduledoc false
 
@@ -531,6 +552,35 @@ defmodule BrasilInterface.Registry.Ie do
 
   def fetch("ie.parse") do
     call = fn [value, uf], _o -> Ie.parse(value, uf) end
+    {:ok, {call, []}}
+  end
+
+  def fetch(_id), do: :error
+end
+
+defmodule BrasilInterface.Registry.Isbn do
+  @moduledoc false
+
+  alias BrasilInterface.Isbn
+
+  @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
+  def fetch("isbn.isValid") do
+    call = fn [value], _o -> Isbn.valid?(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("isbn.format") do
+    call = fn [value], _o -> Isbn.format(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("isbn.parse") do
+    call = fn [value], _o -> Isbn.parse(value) end
+    {:ok, {call, []}}
+  end
+
+  def fetch("isbn.getInfo") do
+    call = fn [value], _o -> Isbn.get_info(value) end
     {:ok, {call, []}}
   end
 

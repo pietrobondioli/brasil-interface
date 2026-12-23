@@ -56,8 +56,9 @@ select = ["ALL"]
 # Tests check values with plain asserts (S101), the pytest way.
 "tests/**" = ["S101"]
 # `format` and `list` are spec names of these functions (spec/conventions/naming.json), so they hide a builtin (A001).
+# isbn joins this list in PR 52: approved by bob, the coordinator, same reason (`isbn.format` is a spec name).
 # passport and state join this list. Approved by bob (coordinating agent) in PR 45 round 2: `format` and `list` are fixed interface names in spec/conventions/naming.json, as for the other domains listed here.
-"src/brasil_interface/{bank,caepf,cei,cep,cest,cfop,cid10,cno,cnpj,cns,cpf,currency,iban,ie,legal_process,license_plate,nfe_key,nfse_key,passport,phone,pis,rg,state}.py" = ["A001"]
+"src/brasil_interface/{bank,caepf,cei,cep,cest,cfop,cid10,cno,cnpj,cns,cpf,currency,iban,ie,isbn,legal_process,license_plate,nfe_key,nfse_key,passport,phone,pis,rg,state}.py" = ["A001"]
 
 [tool.pyright]
 typeCheckingMode = "strict"
