@@ -1067,6 +1067,29 @@
       "options": []
     },
     {
+      "id": "creditCard.isValid",
+      "domain": "creditCard",
+      "op": "isValid",
+      "slug": "creditcard/isvalid",
+      "cliDomain": "credit-card",
+      "cliOp": "is-valid",
+      "usage": "brasili credit-card is-valid <value>",
+      "summary": {
+        "pt-BR": "Diz se o valor é um número de cartão válido pelo dígito verificador de Luhn.",
+        "en": "Tells whether the value is a card number that passes the Luhn check digit."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
       "id": "csosn.isValid",
       "domain": "csosn",
       "op": "isValid",
@@ -2752,6 +2775,64 @@
       "options": []
     },
     {
+      "id": "state.getCapital",
+      "domain": "state",
+      "op": "getCapital",
+      "slug": "state/getcapital",
+      "cliDomain": "state",
+      "cliOp": "get-capital",
+      "usage": "brasili state get-capital <uf>",
+      "summary": {
+        "pt-BR": "Capital da UF, como nome de município. Levanta para UF desconhecida.",
+        "en": "Capital of the UF, as a municipality name. Raises for an unknown UF."
+      },
+      "package": "core",
+      "kind": "lookup",
+      "mcpTool": "lookup",
+      "params": [
+        {
+          "name": "uf",
+          "type": "string"
+        }
+      ],
+      "options": []
+    },
+    {
+      "id": "vin.isValid",
+      "domain": "vin",
+      "op": "isValid",
+      "slug": "vin/isvalid",
+      "cliDomain": "vin",
+      "cliOp": "is-valid",
+      "usage": "brasili vin is-valid <value> [--mode <permissive|strict>]",
+      "summary": {
+        "pt-BR": "Diz se o valor é um VIN válido: 17 caracteres, código de ano válido e, no modo strict, dígito verificador.",
+        "en": "Tells whether the value is a valid VIN: 17 characters, a valid model year code, and in strict mode the check digit."
+      },
+      "package": "core",
+      "kind": "predicate",
+      "mcpTool": "validate",
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "options": [
+        {
+          "name": "mode",
+          "flag": "--mode",
+          "type": "enum<permissive,strict>",
+          "default": "permissive",
+          "choices": [
+            "permissive",
+            "strict"
+          ],
+          "mcpAllowed": true
+        }
+      ]
+    },
+    {
       "id": "voterId.isValid",
       "domain": "voterId",
       "op": "isValid",
@@ -2927,6 +3008,12 @@
           "slug": "cpf/isvalid"
         },
         {
+          "id": "creditCard.isValid",
+          "domain": "creditCard",
+          "op": "isValid",
+          "slug": "creditcard/isvalid"
+        },
+        {
           "id": "csosn.isValid",
           "domain": "csosn",
           "op": "isValid",
@@ -3021,6 +3108,12 @@
           "domain": "rg",
           "op": "isValid",
           "slug": "rg/isvalid"
+        },
+        {
+          "id": "vin.isValid",
+          "domain": "vin",
+          "op": "isValid",
+          "slug": "vin/isvalid"
         },
         {
           "id": "voterId.isValid",
@@ -3521,6 +3614,12 @@
           "domain": "state",
           "op": "getRegions",
           "slug": "state/getregions"
+        },
+        {
+          "id": "state.getCapital",
+          "domain": "state",
+          "op": "getCapital",
+          "slug": "state/getcapital"
         }
       ]
     },

@@ -6,6 +6,7 @@ namespace BrasilInterface\Tests;
 
 use BrasilInterface\BrasilInterfaceException;
 use BrasilInterface\ErrorKind;
+use BrasilInterface\Generated\Registry;
 use BrasilInterface\Passport;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -50,6 +51,12 @@ final class PassportTest extends TestCase
         yield 'an accented letter' => ['ÉH123456', 'passport.R2'];
         yield 'bytes that are not UTF-8' => ["\xFF", 'passport.R1'];
         yield 'over the length cap' => [str_repeat('A', 257), 'passport.R1'];
+        yield 'a space in eight characters' => ['F 1234567', 'passport.R2'];
+    }
+
+    public function testTheRegistryCallsPassportGenerate(): void
+    {
+        self::assertIsString(Registry::call('passport.generate', [], []));
     }
 
     #[DataProvider('badValues')]

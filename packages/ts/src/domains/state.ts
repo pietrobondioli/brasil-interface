@@ -72,6 +72,16 @@ export function getTimezone(uf: string): string {
   return timezone;
 }
 
+/**
+ * The capital municipality of the UF, e.g. `SP` gives `São Paulo` (state.R13). Throws
+ * {@link BrasilInterfaceError} (`invalid_argument`) for a UF that is not one of the 27 (state.R5).
+ */
+export function getCapital(uf: string): string {
+  const state = ufOf("state.getCapital", uf, "state.R5");
+  const row = rows.find((r) => r[1] === state) as Row;
+  return row[5];
+}
+
 /** The 27 states and the Federal District, in ascending IBGE code order (C-NULL-2). */
 export function list(): readonly StateInfo[] {
   return rows.map(toInfo);

@@ -2,9 +2,9 @@
 // Signature pins: the public API must match the spec signatures.
 
 use brasil_interface::{
-    Error, bank, boleto, caepf, cei, cep, cest, cfop, cid10, cnh, cno, cnpj, cns, cpf, csosn, cst,
-    currency, date, email, iban, ie, legal_process, license_plate, municipality, nfe_key, nfse_key,
-    passport, phone, pis, pix_code, renavam, rg, state, voter_id,
+    Error, bank, boleto, caepf, cei, cep, cest, cfop, cid10, cnh, cno, cnpj, cns, cpf, credit_card,
+    csosn, cst, currency, date, email, iban, ie, legal_process, license_plate, municipality,
+    nfe_key, nfse_key, passport, phone, pis, pix_code, renavam, rg, state, vin, voter_id,
 };
 use brasil_interface_apis::{ApiError, ClientOptions, bcb_sgs, ibge};
 
@@ -62,6 +62,7 @@ const _: fn(&str) -> Result<String, Error> = cpf::parse;
 const _: fn() -> String = cpf::generate;
 const _: fn(cpf::GenerateOptions) -> String = cpf::generate_with;
 const _: fn(&str) -> Result<cpf::CpfInfo, Error> = cpf::get_info;
+const _: fn(&str) -> bool = credit_card::is_valid;
 const _: fn(&str) -> bool = csosn::is_valid;
 const _: fn(&str) -> bool = cst::is_valid;
 const _: fn(&str) -> Result<String, Error> = currency::format;
@@ -145,6 +146,9 @@ const _: fn(&str) -> Result<String, Error> = state::get_timezone;
 const _: fn() -> Vec<state::StateInfo> = state::list;
 const _: fn(&str) -> Result<Vec<state::StateInfo>, Error> = state::list_by_region;
 const _: fn() -> Vec<state::RegionInfo> = state::get_regions;
+const _: fn(&str) -> Result<String, Error> = state::get_capital;
+const _: fn(&str) -> bool = vin::is_valid;
+const _: fn(&str, vin::IsValidOptions) -> bool = vin::is_valid_with;
 const _: fn(&str) -> bool = voter_id::is_valid;
 const _: fn(&str, voter_id::IsValidOptions) -> bool = voter_id::is_valid_with;
 const _: fn(&str) -> Result<String, Error> = voter_id::parse;

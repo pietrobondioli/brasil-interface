@@ -85,6 +85,27 @@ public class StateTests
         Assert.Equal("uf", e.Field);
     }
 
+    [Theory]
+    [InlineData("SP", "São Paulo")]
+    [InlineData("DF", "Brasília")]
+    [InlineData("AC", "Rio Branco")]
+    [InlineData("AM", "Manaus")]
+    public void GetCapitalGivesTheCapitalOfTheUf(string uf, string capital) => Assert.Equal(capital, State.GetCapital(uf));
+
+    [Theory]
+    [InlineData("XX")]
+    [InlineData("S")]
+    [InlineData("")]
+    [InlineData(null)]
+    public void GetCapitalRaisesInvalidArgumentNamingUfForAnUnknownUf(string? uf)
+    {
+        BrasilInterfaceException e = Assert.Throws<BrasilInterfaceException>(() => State.GetCapital(uf));
+        Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
+        Assert.Equal("state.getCapital", e.Function);
+        Assert.Equal("state.R5", e.Rule);
+        Assert.Equal("uf", e.Field);
+    }
+
     [Fact]
     public void ListGivesTheTwentySevenUfsInCodeOrder()
     {

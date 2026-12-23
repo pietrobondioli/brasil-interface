@@ -21,6 +21,7 @@ import {
   cfop,
   cno,
   cns,
+  creditCard,
   cst,
   csosn,
   email,
@@ -31,6 +32,7 @@ import {
   passport,
   rg,
   state,
+  vin,
 } from '@brasil-interface/core';
 
 export interface RunInput {
@@ -88,6 +90,8 @@ export const OFFLINE_DOMAINS = new Set([
   'csosn',
   'state',
   'passport',
+  'creditCard',
+  'vin',
 ]);
 
 async function runCore(domain: string, op: string, i: RunInput): Promise<unknown> {
@@ -328,6 +332,10 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
       return passport.parse(i.value);
     case 'passport.generate':
       return passport.generate();
+    case 'creditCard.isValid':
+      return creditCard.isValid(i.value);
+    case 'vin.isValid':
+      return vin.isValid(i.value, { mode: i.mode });
     default:
       throw new Error(`Unsupported offline operation: ${key}`);
   }

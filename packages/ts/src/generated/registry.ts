@@ -12,6 +12,7 @@ import * as cno from "../domains/cno.js";
 import * as cnpj from "../domains/cnpj.js";
 import * as cns from "../domains/cns.js";
 import * as cpf from "../domains/cpf.js";
+import * as creditCard from "../domains/creditCard.js";
 import * as csosn from "../domains/csosn.js";
 import * as cst from "../domains/cst.js";
 import * as currency from "../domains/currency.js";
@@ -31,6 +32,7 @@ import * as pixCode from "../domains/pixCode.js";
 import * as renavam from "../domains/renavam.js";
 import * as rg from "../domains/rg.js";
 import * as state from "../domains/state.js";
+import * as vin from "../domains/vin.js";
 import * as voterId from "../domains/voterId.js";
 
 /** One function: the option names it declares (any other key is invalid_argument) and its call. */
@@ -211,6 +213,10 @@ export const registry: Readonly<Record<string, Entry>> = {
   "cpf.getInfo": {
     options: [],
     call: (a) => cpf.getInfo(a[0] as string),
+  },
+  "creditCard.isValid": {
+    options: [],
+    call: (a) => creditCard.isValid(a[0] as string),
   },
   "csosn.isValid": {
     options: [],
@@ -447,6 +453,14 @@ export const registry: Readonly<Record<string, Entry>> = {
   "state.getRegions": {
     options: [],
     call: () => state.getRegions(),
+  },
+  "state.getCapital": {
+    options: [],
+    call: (a) => state.getCapital(a[0] as string),
+  },
+  "vin.isValid": {
+    options: ["mode"],
+    call: (a, o) => vin.isValid(a[0] as string, o as vin.IsValidOptions),
   },
   "voterId.isValid": {
     options: ["mode"],
