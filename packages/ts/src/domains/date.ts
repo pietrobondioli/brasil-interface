@@ -3,6 +3,7 @@ import { dateHolidays, type DateHolidaysRow } from "../generated/data.js";
 import { dayOf, isoDate, parseDay, weekday } from "../isoDate.js";
 import { rejectUndeclared } from "../options.js";
 import { ufOf } from "../uf.js";
+import { convertToWords as numberWords } from "./number.js";
 
 /** Options for {@link isHoliday}. */
 export interface IsHolidayOptions {
@@ -120,4 +121,35 @@ export function getHolidays(year: number, options?: GetHolidaysOptions): readonl
       return date === undefined ? [] : [{ date, name: row.name, scope: row.uf }];
     })
     .sort((a, b) => (orderKey(a) < orderKey(b) ? -1 : 1));
+}
+
+const MONTHS = [
+  "janeiro",
+  "fevereiro",
+  "março",
+  "abril",
+  "maio",
+  "junho",
+  "julho",
+  "agosto",
+  "setembro",
+  "outubro",
+  "novembro",
+  "dezembro",
+];
+
+/**
+ * The date written out in words, in lower case: `2024-03-02` is `dois de março de dois mil e vinte e quatro`
+ * (date.R22). Throws {@link BrasilInterfaceError} (`invalid_input`) for a value that is not an existing ISO date (date.R21).
+ */
+export function convertToWords(value: string): string {
+  const fn = "date.convertToWords";
+  if (parseDay(value) === undefined) {
+    throw new BrasilInterfaceError("invalid_input", fn, `${fn}: value is not an ISO date`, {
+      rule: "date.R21",
+    });
+  }
+  const day = Number(value.slice(8)) === 1 ? "primeiro" : numberWords(value.slice(8));
+  const month = MONTHS[Number(value.slice(5, 7)) - 1] as string;
+  return `${day} de ${month} de ${numberWords(value.slice(0, 4))}`;
 }

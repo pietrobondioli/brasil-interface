@@ -10,3 +10,5 @@ type PinDateGetHolidays = (
 ) => readonly date.Holiday[];
 export const pinDateGetHolidays: PinDateGetHolidays = date.getHolidays;
 export const optsDateGetHolidays: date.GetHolidaysOptions = {};
+type PinDateConvertToWords = (value: string) => string;
+export const pinDateConvertToWords: PinDateConvertToWords = date.convertToWords;

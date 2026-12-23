@@ -8,3 +8,4 @@ const _: fn(&str, date::IsHolidayOptions) -> Result<bool, Error> = date::is_holi
 const _: fn(i64) -> Result<Vec<date::Holiday>, Error> = date::get_holidays;
 const _: fn(i64, date::GetHolidaysOptions) -> Result<Vec<date::Holiday>, Error> =
     date::get_holidays_with;
+const _: fn(&str) -> Result<String, Error> = date::convert_to_words;

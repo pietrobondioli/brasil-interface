@@ -12,6 +12,7 @@ internal delegate bool PinBrDateIsHoliday(string? date);
 internal delegate bool PinBrDateIsHolidayWithOptions(string? date, BrDate.IsHolidayOptions? options);
 internal delegate IReadOnlyList<Holiday> PinBrDateGetHolidays(long year);
 internal delegate IReadOnlyList<Holiday> PinBrDateGetHolidaysWithOptions(long year, BrDate.GetHolidaysOptions? options);
+internal delegate string PinBrDateConvertToWords(string? value);
 
 internal static partial class Pins
 {
@@ -19,4 +20,5 @@ internal static partial class Pins
     internal static readonly PinBrDateIsHolidayWithOptions BrDateIsHolidayWithOptions = BrDate.IsHoliday;
     internal static readonly PinBrDateGetHolidays BrDateGetHolidays = BrDate.GetHolidays;
     internal static readonly PinBrDateGetHolidaysWithOptions BrDateGetHolidaysWithOptions = BrDate.GetHolidays;
+    internal static readonly PinBrDateConvertToWords BrDateConvertToWords = BrDate.ConvertToWords;
 }

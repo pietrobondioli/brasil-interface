@@ -5,6 +5,7 @@
 module BrasilInterface
   REGISTRY.merge!({
     "date.isHoliday" => [->(args, opts) { BrDate.public_send(:holiday?, *args, **opts) }, %w[uf]],
-    "date.getHolidays" => [->(args, opts) { BrDate.public_send(:get_holidays, *args, **opts) }, %w[uf]]
+    "date.getHolidays" => [->(args, opts) { BrDate.public_send(:get_holidays, *args, **opts) }, %w[uf]],
+    "date.convertToWords" => [->(args, _opts) { BrDate.public_send(:convert_to_words, *args) }, %w[]]
   })
 end

@@ -11,8 +11,9 @@
 //! ```
 
 use crate::calendar::{day, iso_date, parse, weekday, year_of};
-use crate::error::{invalid_argument, unsupported};
+use crate::error::{invalid_argument, invalid_input, unsupported};
 use crate::generated_data::{DATE_HOLIDAYS, DateHolidaysRow};
+use crate::number;
 use crate::{Error, uf};
 
 /// Options for [`is_holiday_with`]. The default is the national holidays only.
@@ -158,6 +159,52 @@ pub fn get_holidays_with(year: i64, options: GetHolidaysOptions) -> Result<Vec<H
         .collect();
     holidays.sort_by(|a, b| (&a.date, &a.scope, &a.name).cmp(&(&b.date, &b.scope, &b.name)));
     Ok(holidays)
+}
+
+const MONTHS: [&str; 12] = [
+    "janeiro",
+    "fevereiro",
+    "março",
+    "abril",
+    "maio",
+    "junho",
+    "julho",
+    "agosto",
+    "setembro",
+    "outubro",
+    "novembro",
+    "dezembro",
+];
+
+/// The date written out in words, in lower case: `2024-03-02` is `dois de março de dois mil e vinte e quatro`
+/// (date.R22).
+///
+/// # Errors
+///
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when `value` is not an existing ISO date (date.R21).
+pub fn convert_to_words(value: &str) -> Result<String, Error> {
+    const FUNCTION: &str = "date.convertToWords";
+    if parse(value).is_none() {
+        return Err(invalid_input(FUNCTION, "date.R21"));
+    }
+    let mut parts = value.split('-');
+    let year = parts.next().unwrap_or_default();
+    let month = parts
+        .next()
+        .and_then(|m| m.parse::<usize>().ok())
+        .unwrap_or_default();
+    let day = parts.next().unwrap_or_default();
+    let day_words = if day.parse::<u8>().unwrap_or_default() == 1 {
+        "primeiro".to_owned()
+    } else {
+        number::convert_to_words(day).unwrap_or_default()
+    };
+    let month_name = MONTHS
+        .get(month.wrapping_sub(1))
+        .copied()
+        .unwrap_or_default();
+    let year_words = number::convert_to_words(year).unwrap_or_default();
+    Ok(format!("{day_words} de {month_name} de {year_words}"))
 }
 
 #[cfg(test)]
