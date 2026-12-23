@@ -7,6 +7,27 @@ public class CestTests
 {
     private static BrasilInterfaceException Thrown(Action action) => Assert.Throws<BrasilInterfaceException>(action);
 
+    private static readonly string[] FirstItemNcm = ["2202.10.00", "2202.99.00"];
+
+    [Fact]
+    public void GetReadsTheItemsInForceWithTheirNcmListsAndIsNullOtherwise()
+    {
+        CestInfo info = Cest.Get("03.010.00")!;
+        Assert.Equal("0301000", info.Cest);
+        Assert.Equal(3, info.Items.Count);
+        Assert.Equal(FirstItemNcm, info.Items[0].Ncm);
+        Assert.Empty(Cest.Get("01.999.00")!.Items[0].Ncm);
+        Assert.Null(Cest.Get("01.110.00"));
+        Assert.Null(Cest.Get("99.999.99"));
+        Assert.Null(Cest.Get("1"));
+    }
+
+    [Fact]
+    public void GetReturnsANewListEachTime()
+    {
+        Assert.NotSame(Cest.Get("03.010.00")!.Items, Cest.Get("03.010.00")!.Items);
+    }
+
     [Fact]
     public void FormatWritesTheMaskWithOrWithoutSeparatorsWithoutCheckingTheSegments()
     {

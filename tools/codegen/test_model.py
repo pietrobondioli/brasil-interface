@@ -141,3 +141,11 @@ def test_cases_come_sorted_by_id(tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 def test_enum_values_split_only_for_enums() -> None:
     assert model.Option("format", "enum<a,b>", "a").enum_values == ["a", "b"]
     assert model.Option("strict", "bool", default=False).enum_values == []
+
+
+def test_cell_text_joins_a_list_with_semicolons_and_refuses_a_separator() -> None:
+    assert model.cell_text(["3815.12.10", "3815.12.90"]) == "3815.12.10;3815.12.90"
+    assert model.cell_text([]) == ""
+    assert model.cell_text(None) == ""
+    with pytest.raises(SystemExit, match="cannot join"):
+        model.cell_text(["a;b"])

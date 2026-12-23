@@ -25,9 +25,29 @@ func init() {
 			}
 			return cest.Parse(v0)
 		},
+		"cest.isValid": func(a []any, _ map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			return cest.IsValid(v0), nil
+		},
+		"cest.get": func(a []any, _ map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			v, ok := cest.Get(v0)
+			if !ok {
+				return nil, nil
+			}
+			return v, nil
+		},
 	})
 	maps.Copy(optionKeys, map[string][]string{
-		"cest.format": {},
-		"cest.parse":  {},
+		"cest.format":  {},
+		"cest.get":     {},
+		"cest.isValid": {},
+		"cest.parse":   {},
 	})
 }

@@ -65,6 +65,8 @@ mod error;
 mod generated_area_code_area_codes;
 mod generated_bank_banks;
 mod generated_cep_cep_ranges;
+mod generated_cest_cest;
+mod generated_cest_segments;
 mod generated_cfop_cfop;
 mod generated_cid10_cid10;
 mod generated_class_trib_class_trib;
