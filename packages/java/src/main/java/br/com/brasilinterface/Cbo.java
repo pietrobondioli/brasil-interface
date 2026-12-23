@@ -15,6 +15,9 @@ public final class Cbo {
 
   private static final Pattern SIX_DIGITS = Pattern.compile("[0-9]{6}");
 
+  /** Any letter (L) or number (N: Nd, Nl, No), one code point (cbo.R2). */
+  private static final Pattern LETTER_OR_NUMBER = Pattern.compile("[\\p{L}\\p{N}]");
+
   private static final List<CboInfo> ROWS =
       Rows.of(CboCboData.ROWS).stream().map(Cbo::toInfo).toList();
 
@@ -87,10 +90,6 @@ public final class Cbo {
   }
 
   private static boolean letterOrNumber(int cp) {
-    int type = Character.getType(cp);
-    return Character.isLetter(cp)
-        || type == Character.DECIMAL_DIGIT_NUMBER
-        || type == Character.LETTER_NUMBER
-        || type == Character.OTHER_NUMBER;
+    return LETTER_OR_NUMBER.matcher(new String(Character.toChars(cp))).matches();
   }
 }
