@@ -84,13 +84,35 @@ Passe `-` como primeiro argumento para ler uma entrada por linha da entrada padr
 cat cpfs.txt | brasili cpf is-valid - --json | jq -c .
 ```
 
+### Coluna de um CSV
+
+Com `--column <nome>`, a entrada padrão é um CSV cuja primeira linha é o cabeçalho, e o valor de cada linha nessa coluna é o primeiro argumento. Sai uma linha de resultado por linha do arquivo, como acima:
+
+```sh
+cat pessoas.csv | brasili cpf is-valid - --column cpf
+cat planilha.csv | brasili cpf is-valid - --column cpf --separator ';'
+```
+
+Campos entre aspas, aspas duplicadas, vírgulas e quebras de linha dentro das aspas, fins de linha CRLF e a marca de ordem de bytes UTF-8 são lidos como descreve a RFC 4180. O separador é a vírgula, a não ser que `--separator` indique outro caractere; use `;` para um arquivo de planilha brasileira. Uma coluna ausente, uma linha com número de campos diferente do cabeçalho ou uma entrada que não é UTF-8 saem com código `2` e não imprimem nada.
+
+## Tabelas de dados (`brasili data`)
+
+`brasili data list` imprime o nome de cada tabela incluída. `brasili data export <tabela> --format csv` imprime na saída padrão a linha de cabeçalho e uma linha por registro. A procedência (versão dos dados, licença, fontes e o aviso, quando a tabela tem um) vai para a saída de erro. `--format json` imprime um único objeto: a procedência em `provenance`, depois `columns` e `rows`, em que cada linha tem as chaves pelo nome da coluna.
+
+```sh
+brasili data export cbo --format csv > cbo.csv
+brasili data export banks --format json | jq .provenance
+```
+
+Uma célula de lista, como os códigos NCM de um item CEST, é um só campo CSV com os itens separados por `;`, e um array JSON no formato JSON. Um valor ausente é um campo CSV vazio e `null` no JSON. A tabela CBO (CC BY-ND 3.0) sai sem alterações, e o aviso dela vai junto nos dois formatos.
+
 ## Códigos de saída
 
 | Código | Significado |
 |---|---|
 | `0` | Sucesso (todas as linhas processadas sem erro) |
 | `1` | Erro de execução ou de validação (por exemplo `invalid_input`, `invalid_check_digit` ou falha ao ler `stdin`) |
-| `2` | Erro de uso da CLI (subcomando desconhecido ou argumento obrigatório ausente) |
+| `2` | Erro de uso da CLI (subcomando desconhecido, argumento obrigatório ausente, nome de tabela desconhecido ou entrada CSV inválida) |
 
 ## Usando como servidor MCP
 
