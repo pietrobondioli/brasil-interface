@@ -177,6 +177,11 @@ def call (fn : String) (args : Array Json) (opts : Json) : Option (Except Kind J
   | "cnpj.parse" => some do
       checkKeys opts []
       toJson <$> (Cnpj.parse (← strOr args))
+  | "cnpj.getInfo" => some do
+      checkKeys opts []
+      let i ← Cnpj.getInfo (← strOr args)
+      pure (Json.mkObj [("root", toJson i.root), ("branch", toJson i.branch),
+        ("checkDigits", toJson i.checkDigits)])
   | "cnpj.generate" => some do
       let f ← boolOpt opts ["formatted"] "formatted"
       pure (toJson (Cnpj.generate f))
