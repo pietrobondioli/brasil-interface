@@ -12,15 +12,15 @@ const Map<String, List<String>> ceiDeclared = {
 /// The entries of cei, by function id.
 final Map<String, Entry> ceiEntries = {
   'cei.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'cei.isValid', 'value');
     return cei.isValid(arg0);
   },
   'cei.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'cei.format', 'value');
     return cei.format(arg0);
   },
   'cei.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'cei.parse', 'value');
     return cei.parse(arg0);
   },
 };

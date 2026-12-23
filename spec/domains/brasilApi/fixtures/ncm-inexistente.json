@@ -1,0 +1,19 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://brasilapi.com.br/api/ncm/v1/85176231"
+    },
+    "response": {
+      "status": 404,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "message": "Código NCM não encontrado",
+        "type": "NCM_CODE_NOT_FOUND",
+        "name": "NotFoundError"
+      }
+    }
+  }
+]

@@ -109,27 +109,35 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = pis::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = pis::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = pis::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let formatted = request.flag("formatted")?;
-            let options = pis::GenerateOptions { formatted };
-            let result = pis::generate_with(options);
-            Ok(Value::from(result))
-        }
+        "isValid" => call_pis_is_valid(request),
+        "format" => call_pis_format(request),
+        "parse" => call_pis_parse(request),
+        "generate" => call_pis_generate(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_pis_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = pis::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_pis_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = pis::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_pis_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = pis::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_pis_generate(request: &Request) -> Result<Value, Failure> {
+    let formatted = request.flag("formatted")?;
+    let options = pis::GenerateOptions { formatted };
+    let result = pis::generate_with(options);
+    Ok(Value::from(result))
 }

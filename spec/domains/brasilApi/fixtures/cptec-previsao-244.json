@@ -1,0 +1,29 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://brasilapi.com.br/api/cptec/v1/clima/previsao/244"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "cidade": "São Paulo",
+        "estado": "SP",
+        "atualizado_em": "2026-12-21",
+        "clima": [
+          {
+            "data": "2026-12-21",
+            "condicao": "c",
+            "condicao_desc": "Chuva",
+            "min": 22,
+            "max": 29,
+            "indice_uv": 0
+          }
+        ]
+      }
+    }
+  }
+]

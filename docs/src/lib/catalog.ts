@@ -166,6 +166,7 @@ const DOMAIN_TITLE_ES: Record<string, string> = {
   bank: 'Bancos (código y ISPB)',
   bcbSgs: 'BCB SGS (series temporales del Banco Central)',
   boleto: 'Boleto',
+  brasilApi: 'BrasilAPI',
   caepf: 'CAEPF',
   cei: 'CEI',
   cep: 'CEP',
@@ -215,9 +216,10 @@ export function getDomain(domainId: string): DomainData {
 }
 
 export function getFunction(domainId: string, op: string): { domain: DomainData; fn: FunctionData } {
-  const domain = getDomain(domainId);
-  const fn = domain.functions.find((f) => f.op === op);
-  if (!fn) {
+  // A split domain (DEC-3) has one entry per package with the same id: take the entry that has the function.
+  const domain = catalog.find((d) => d.id === domainId && d.functions.some((f) => f.op === op));
+  const fn = domain?.functions.find((f) => f.op === op);
+  if (!domain || !fn) {
     throw new Error(`Unknown function in catalog.json: ${domainId}.${op}`);
   }
   return { domain, fn };
@@ -265,29 +267,35 @@ export function mcpRefHref(locale: Locale): string {
   return '/mcp/ferramentas/';
 }
 
+// A split domain (DEC-3) has one entry per package with the same id; `package` picks the entry a category lists.
 export const CATEGORY_GROUPS: {
   id: string;
   label: TriText;
+  package: 'core' | 'apis';
   domains: string[];
 }[] = [
   {
     id: 'documents',
     label: { 'pt-BR': 'Documentos', en: 'Documents', es: 'Documentos' },
+    package: 'core',
     domains: ['cpf', 'cnpj', 'pis', 'cnh', 'voterId', 'renavam', 'ie', 'licensePlate', 'caepf', 'cei', 'cno', 'rg', 'cns', 'nfeKey', 'nfseKey', 'cfop', 'cest', 'cst', 'csosn'],
   },
   {
     id: 'payments',
     label: { 'pt-BR': 'Pagamentos', en: 'Payments', es: 'Pagos' },
+    package: 'core',
     domains: ['pixCode', 'boleto', 'iban', 'bank'],
   },
   {
     id: 'data',
     label: { 'pt-BR': 'Dados e Formatação', en: 'Data & Formatting', es: 'Datos y Formato' },
+    package: 'core',
     domains: ['currency', 'date', 'municipality', 'cep', 'email', 'cid10', 'cnae'],
   },
   {
     id: 'apis',
     label: { 'pt-BR': 'APIs Públicas (rede)', en: 'Public APIs (network)', es: 'APIs Públicas (red)' },
-    domains: ['ibge', 'bcbSgs'],
+    package: 'apis',
+    domains: ['ibge', 'bcbSgs', 'brasilApi', 'cep'],
   },
 ];

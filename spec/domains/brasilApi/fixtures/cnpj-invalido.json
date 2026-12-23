@@ -1,0 +1,19 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://brasilapi.com.br/api/cnpj/v1/00000000000100"
+    },
+    "response": {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "message": "CNPJ 00.000.000/0001-00 inválido.",
+        "type": "bad_request",
+        "name": "BadRequestError"
+      }
+    }
+  }
+]

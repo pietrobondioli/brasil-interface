@@ -75,23 +75,29 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = pix_code::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "getInfo" => {
-            let value = request.text(0)?;
-            let result = pix_code::get_info(value)?;
-            Ok(pix_code_pix_code_info(&result))
-        }
-        "build" => {
-            let fields = &pix_code_pix_code_input(&request.record(0)?)?;
-            let result = pix_code::build(fields)?;
-            Ok(Value::from(result))
-        }
+        "isValid" => call_pix_code_is_valid(request),
+        "getInfo" => call_pix_code_get_info(request),
+        "build" => call_pix_code_build(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_pix_code_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = pix_code::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_pix_code_get_info(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = pix_code::get_info(value)?;
+    Ok(pix_code_pix_code_info(&result))
+}
+
+fn call_pix_code_build(request: &Request) -> Result<Value, Failure> {
+    let fields = &pix_code_pix_code_input(&request.record(0)?)?;
+    let result = pix_code::build(fields)?;
+    Ok(Value::from(result))
 }
 
 fn pix_code_pix_code_info(item: &pix_code::PixCodeInfo) -> Value {

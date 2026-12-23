@@ -110,7 +110,7 @@ def option(p: Package, fn: str, o: model.Option) -> str:
     if not o.enum_values:
         return f"{o.name}: {read}"
     case = f"\\{p.ns}\\{names.pascal(o.name)}::tryFrom({read})"
-    error = f"\\{p.ns}\\BrasilInterfaceException::badArgument"
+    error = f"\\{p.ns}\\{p.error}::badArgument"
     bad = f"{error}('{fn}', '{o.name}', 'C-OPT-2', '{o.name} is not a known value')"
     return f"{o.name}: {case} ?? throw {bad}"
 

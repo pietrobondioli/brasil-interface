@@ -12,15 +12,15 @@ const Map<String, List<String>> cnsDeclared = {
 /// The entries of cns, by function id.
 final Map<String, Entry> cnsEntries = {
   'cns.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'cns.isValid', 'value');
     return cns.isValid(arg0);
   },
   'cns.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'cns.format', 'value');
     return cns.format(arg0);
   },
   'cns.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'cns.parse', 'value');
     return cns.parse(arg0);
   },
 };

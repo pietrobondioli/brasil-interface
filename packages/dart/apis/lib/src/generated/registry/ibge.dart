@@ -62,7 +62,7 @@ final Map<String, Entry> ibgeEntries = {
     return [for (final r in result) _jsonRegion(r)];
   },
   'ibge.listMunicipalities': (a, o) async {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'ibge.listMunicipalities', 'uf');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
@@ -75,7 +75,7 @@ final Map<String, Entry> ibgeEntries = {
     return [for (final r in result) _jsonMunicipality(r)];
   },
   'ibge.getMunicipality': (a, o) async {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'ibge.getMunicipality', 'code');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
@@ -88,7 +88,7 @@ final Map<String, Entry> ibgeEntries = {
     return result == null ? null : _jsonMunicipality(result);
   },
   'ibge.getCnae': (a, o) async {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'ibge.getCnae', 'code');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);

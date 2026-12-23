@@ -94,28 +94,36 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cid10::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = cid10::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = cid10::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "get" => {
-            let value = request.text(0)?;
-            let result = cid10::get(value);
-            Ok(result.as_ref().map(cid10_cid10_info).into())
-        }
+        "isValid" => call_cid10_is_valid(request),
+        "format" => call_cid10_format(request),
+        "parse" => call_cid10_parse(request),
+        "get" => call_cid10_get(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cid10_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cid10::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_cid10_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cid10::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cid10_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cid10::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cid10_get(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cid10::get(value);
+    Ok(result.as_ref().map(cid10_cid10_info).into())
 }
 
 fn cid10_cid10_info(item: &cid10::Cid10Info) -> Value {

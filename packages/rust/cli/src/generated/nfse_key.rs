@@ -75,23 +75,29 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = nfse_key::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = nfse_key::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "getInfo" => {
-            let value = request.text(0)?;
-            let result = nfse_key::get_info(value)?;
-            Ok(nfse_key_nfse_key_info(&result))
-        }
+        "isValid" => call_nfse_key_is_valid(request),
+        "parse" => call_nfse_key_parse(request),
+        "getInfo" => call_nfse_key_get_info(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_nfse_key_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = nfse_key::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_nfse_key_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = nfse_key::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_nfse_key_get_info(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = nfse_key::get_info(value)?;
+    Ok(nfse_key_nfse_key_info(&result))
 }
 
 fn nfse_key_nfse_key_info(item: &nfse_key::NfseKeyInfo) -> Value {

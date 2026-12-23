@@ -55,3 +55,13 @@ export function badArgument(
 ): BrasilInterfaceApiError {
   return new BrasilInterfaceApiError("invalid_argument", fn, `${fn}: ${message}`, { rule, field });
 }
+
+/** The error for a value the service would refuse, found before any request (cep.R9, cep.R13). `rule` is the rule it breaks. */
+export function badInput(
+  fn: string,
+  field: string,
+  rule: string,
+  message: string,
+): BrasilInterfaceApiError {
+  return new BrasilInterfaceApiError("invalid_input", fn, `${fn}: ${message}`, { rule, field });
+}

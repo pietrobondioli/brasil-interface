@@ -94,28 +94,36 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = isbn::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = isbn::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = isbn::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "getInfo" => {
-            let value = request.text(0)?;
-            let result = isbn::get_info(value)?;
-            Ok(isbn_isbn_info(&result))
-        }
+        "isValid" => call_isbn_is_valid(request),
+        "format" => call_isbn_format(request),
+        "parse" => call_isbn_parse(request),
+        "getInfo" => call_isbn_get_info(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_isbn_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = isbn::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_isbn_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = isbn::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_isbn_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = isbn::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_isbn_get_info(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = isbn::get_info(value)?;
+    Ok(isbn_isbn_info(&result))
 }
 
 fn isbn_isbn_info(item: &isbn::IsbnInfo) -> Value {

@@ -1,6 +1,6 @@
 # brasil-interface-apis
 
-Clients for public Brazilian APIs. Today: Banco Central time series (`bcb_sgs`) and IBGE localities and CNAE (`ibge`). Needs Python 3.12 or newer.
+Clients for public Brazilian APIs. Today: Banco Central time series (`bcb_sgs`), IBGE localities and CNAE (`ibge`), BrasilAPI (`brasil_api`) and CEP addresses from ViaCEP or BrasilAPI (`cep`). Needs Python 3.12 or newer.
 
 ```python
 from brasil_interface_apis import ibge

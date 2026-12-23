@@ -65,7 +65,7 @@ fn is_decimal(s: &str) -> bool {
 
 /// The points of one window. A 404 with an `erro` object means there are none (`bcbSgs.R6`, `R7`).
 fn window_points(client: &Client, path: &str) -> Result<Vec<SeriesPoint>, ApiError> {
-    let reply = client.get(path)?;
+    let reply = client.get(path, None)?;
     if reply.not_found {
         let body: Value = serde_json::from_str(&reply.body).unwrap_or_default();
         return if body.get("erro").is_some_and(Value::is_object) {

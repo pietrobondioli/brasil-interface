@@ -1,5 +1,5 @@
 # Copyright 2023-2026 Pietro Bondioli
-"""Clients for public Brazilian APIs: Banco Central series (bcb_sgs) and IBGE (ibge)."""
+"""Clients for public Brazilian APIs: bcb_sgs, ibge, brasil_api and cep."""
 
 from brasil_interface_apis.errors import ApiErrorKind, BrasilInterfaceApiError
 
