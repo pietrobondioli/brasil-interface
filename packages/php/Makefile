@@ -30,7 +30,7 @@ test: ## PHPUnit with coverage; gates lines and branches at 100% (needs Xdebug)
 # DIFF_BASE=<ref> (a branch run): mutate only the lines changed since that ref, and write no score.
 mutation: install ## Infection over src/ and apis/src (infection.json5), writes mutation.json as {killed, total}, exit 0 on survivors (needs Xdebug)
 	mkdir -p build
-	XDEBUG_MODE=coverage $(BIN)/infection --threads=max --no-progress --logger-summary-json=build/infection-summary.json --logger-json=build/infection.json $(if $(DIFF_BASE),--git-diff-lines --git-diff-base="$(DIFF_BASE)")
+	XDEBUG_MODE=coverage php -d memory_limit=1G $(BIN)/infection --threads=max --no-progress --logger-summary-json=build/infection-summary.json --logger-json=build/infection.json $(if $(DIFF_BASE),--git-diff-lines --git-diff-base="$(DIFF_BASE)")
 	[ -n "$(DIFF_BASE)" ] || php -r '$$s = json_decode(file_get_contents("build/infection-summary.json"), true)["stats"]; file_put_contents("mutation.json", json_encode(["killed" => $$s["killedCount"] + $$s["timeOutCount"], "total" => $$s["totalMutantsCount"] - $$s["skippedCount"] - $$s["ignoredCount"] - $$s["syntaxErrorCount"]]) . "\n");'
 
 conformance: ## Shared runner (every case of core, then of apis), then fresh-oracle fuzz of core
