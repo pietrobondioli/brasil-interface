@@ -86,7 +86,11 @@ def get_series(
     return sorted(out, key=lambda p: p["date"])
 
 
-FIXED_CODE = {"bcbSgs.selic": 11, "bcbSgs.ipca": 433, "bcbSgs.cdi": 12}  # bcbSgs.R11 to R13: each is getSeries with a fixed code, and takes no code argument
+FIXED_CODE = {
+    "bcbSgs.selic": 11,
+    "bcbSgs.ipca": 433,
+    "bcbSgs.cdi": 12,
+}  # bcbSgs.R11 to R13: each is getSeries with a fixed code, and takes no code argument
 
 
 def answer(contract: dict[str, Any], case: dict[str, Any], http: Http) -> dict[str, object]:
