@@ -420,7 +420,8 @@ def wrap(row: str) -> list[str]:
         cut = cut if cut > 0 else room
         out.append(row[:cut] + "\\")
         row = row[cut:]
-    return [*out, row]
+    # A text block drops the spaces at the end of a line, so the last one is written as \s (DEC-213).
+    return [*out, (row[:-1] + "\\s") if row.endswith(" ") else row]
 
 
 def row_table(name: str, table: model.RowTable) -> list[str]:

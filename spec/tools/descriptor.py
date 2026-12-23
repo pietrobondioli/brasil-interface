@@ -248,6 +248,9 @@ def canonical(norm: dict[str, Any], value: object) -> str | None:
     if not isinstance(value, str) or len(value) > CAP:  # C-NORM-1, C-NORM-8
         return None
     s = strip_separators(norm, value.strip(WHITE))
+    mask = norm.get("mask")
+    if isinstance(mask, str) and len(s) == len(mask) and all(m in ("d", c) for m, c in zip(mask, s, strict=True)):
+        s = "".join(c for m, c in zip(mask, s, strict=True) if m == "d")  # DEC-122: a printed mark counts in its place
     printed = norm.get("printed")  # DEC-122, DEC-244: the printed separator counts only at its printed places
     if printed:
         places = printed["after"] if isinstance(printed["after"], list) else [printed["after"]]
@@ -325,12 +328,22 @@ def pick_mask(masks: str | dict[str, Any], name: str, s: str) -> str:
     return masks[name]
 
 
+CNAE_MASK = "dddd-d/dd"
+
+
+def cnae_key(v: str) -> str:
+    """Return the seven digits of a CNAE value: spaces removed, the printed form NNNN-N/NN read (cnae.R3)."""
+    s = trim(v).replace(" ", "")
+    return s[:4] + s[5] + s[7:] if len(s) == len(CNAE_MASK) and s[4] == "-" and s[6] == "/" else s
+
+
 FOLDS: dict[str | None, Callable[[str], str]] = {
     None: lambda v: v,
     "C-NORM-9": norm_uf,
     "C-NORM-10": fold,
     "municipality.R3": lambda v: fold(collapse(v)),
     "cfop.R2": lambda v: trim(v).replace(".", "").replace(" ", ""),
+    "cnae.R3": cnae_key,
 }
 
 
