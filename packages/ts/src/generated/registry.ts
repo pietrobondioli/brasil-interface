@@ -20,8 +20,10 @@ import { entries as cstIbsCbs } from "./registry/cstIbsCbs.js";
 import { entries as currency } from "./registry/currency.js";
 import { entries as date } from "./registry/date.js";
 import { entries as email } from "./registry/email.js";
+import { entries as gtin } from "./registry/gtin.js";
 import { entries as iban } from "./registry/iban.js";
 import { entries as ie } from "./registry/ie.js";
+import { entries as isbn } from "./registry/isbn.js";
 import { entries as legalProcess } from "./registry/legalProcess.js";
 import { entries as licensePlate } from "./registry/licensePlate.js";
 import { entries as municipality } from "./registry/municipality.js";
@@ -66,8 +68,10 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...currency,
   ...date,
   ...email,
+  ...gtin,
   ...iban,
   ...ie,
+  ...isbn,
   ...legalProcess,
   ...licensePlate,
   ...municipality,

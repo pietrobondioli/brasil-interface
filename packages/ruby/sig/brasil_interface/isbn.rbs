@@ -1,0 +1,16 @@
+module BrasilInterface
+  module Isbn
+    class IsbnInfo < Data
+      attr_reader canonical: String
+      attr_reader prefix: String
+      attr_reader check_digit: String
+
+      def self.new: (canonical: String, prefix: String, check_digit: String) -> instance
+    end
+
+    def self?.valid?: (value value) -> bool
+    def self?.format: (value value) -> String
+    def self?.parse: (value value) -> String
+    def self?.get_info: (value value) -> IsbnInfo
+  end
+end
