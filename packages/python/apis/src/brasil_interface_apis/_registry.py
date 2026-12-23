@@ -6,7 +6,12 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, Final
 
-from brasil_interface_apis import bcb_sgs, ibge
+from brasil_interface_apis import (
+    _registry_bcb_sgs,
+    _registry_brasil_api,
+    _registry_cep,
+    _registry_ibge,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -18,28 +23,8 @@ class Entry:
 
 
 REGISTRY: Final[Mapping[str, Entry]] = {
-    "bcbSgs.getSeries": Entry(
-        lambda a, o: bcb_sgs.get_series(a[0], a[1], a[2], **o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "ibge.listStates": Entry(
-        lambda _a, o: ibge.list_states(**o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "ibge.listRegions": Entry(
-        lambda _a, o: ibge.list_regions(**o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "ibge.listMunicipalities": Entry(
-        lambda a, o: ibge.list_municipalities(a[0], **o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "ibge.getMunicipality": Entry(
-        lambda a, o: ibge.get_municipality(a[0], **o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
-    "ibge.getCnae": Entry(
-        lambda a, o: ibge.get_cnae(a[0], **o),
-        ("baseUrl", "timeout", "userAgent"),
-    ),
+    **{k: Entry(*v) for k, v in _registry_bcb_sgs.ENTRIES.items()},
+    **{k: Entry(*v) for k, v in _registry_brasil_api.ENTRIES.items()},
+    **{k: Entry(*v) for k, v in _registry_cep.ENTRIES.items()},
+    **{k: Entry(*v) for k, v in _registry_ibge.ENTRIES.items()},
 }

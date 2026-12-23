@@ -1,5 +1,7 @@
 """Tests for the backend branches that the real spec never reaches."""
 
+from typing import cast
+
 import pytest
 
 from tools.codegen import model
@@ -162,3 +164,73 @@ def test_table_lines_split_a_long_cell_into_adjacent_literals() -> None:
     lines = dart.table_lines(make_domain([]), "codes", table)
     assert "    'Compra para industrialização de mercadoria recebida anteriormente em '" in lines
     assert "        'consignação industrial.'," in lines
+
+
+def test_ts_writes_one_registry_and_pins_file_per_domain() -> None:
+    """Two pull requests that add different domains touch different files, and one line each in the index."""
+    a, b = make_domain([make_fn()]), make_domain([make_fn()])
+    a.id, b.id = "beta", "alpha"
+    files = ts.render([b, a])
+    root = "packages/ts/src/generated"
+    assert {f"{root}/registry/alpha.ts", f"{root}/registry/beta.ts", f"{root}/pins/beta.ts"} <= files.keys()
+    index = files[f"{root}/registry.ts"].splitlines()
+    assert [x for x in index if x.startswith("  ...")] == ["  ...alpha,", "  ...beta,"]
+    assert f"{root}/pins.ts" not in files
+
+
+def test_rust_writes_one_pins_file_per_area_and_one_index_line_each() -> None:
+    """Two pull requests that add different areas touch different files, and one `mod` line each in the index."""
+    a, b = make_domain([make_fn()]), make_domain([make_fn()])
+    a.id, b.id = "beta", "alpha"
+    files = rust.render([b, a])
+    areas = "packages/rust/conformance/src/generated"
+    assert {f"{areas}/alpha.rs", f"{areas}/beta.rs"} <= files.keys()
+    index = files[rust.OUT].splitlines()
+    assert [x for x in index if x.startswith("mod ")] == ["mod alpha;", "mod beta;"]
+    assert "use brasil_interface::alpha;" in files[f"{areas}/alpha.rs"].splitlines()
+
+
+def test_rust_cli_writes_one_file_per_area_and_one_index_line_each() -> None:
+    """Two pull requests that add different areas touch different files, and one line each in the index."""
+    a, b = make_domain([make_fn()]), make_domain([make_fn()])
+    a.id, b.id = "beta", "alpha"
+    index = rust_cli.index_file([b, a]).splitlines()
+    assert [x for x in index if x.startswith("mod ")] == ["mod alpha;", "mod beta;"]
+    joins = [x for x in index if x.startswith("    alpha::")]
+    assert joins == ["    alpha::DOMAINS,", "    alpha::COMMANDS,", "    alpha::MCP_MEMBERS,"]
+    assert "use brasil_interface::beta;" in rust_cli.area_file([a], []).splitlines()
+
+
+def test_docs_java_snippet_nests_client_options_of_a_call_with_its_own_option() -> None:
+    params: list[model.Param] = [{"name": "value", "type": "string"}]
+    provider = model.Option("provider", "enum<viaCep,brasilApi>", "viaCep")
+    base = model.Option("baseUrl", "string", "https://example.test")
+    contract: dict[str, object] = {
+        "title": {"en": "Demo"},
+        "summary": {"en": "Demo."},
+        "rules": [],
+        "functions": {},
+        "cases": [],
+    }
+    domain = model.Domain("cep", cast("model.Contract", contract), [], {}, split="apis")
+
+    def fn(options: list[model.Option]) -> model.Function:
+        return model.Function(
+            id="cep.getAddressInfo",
+            domain="cep",
+            op="getAddressInfo",
+            kind="network",
+            params=params,
+            options=options,
+            returns="bool",
+            errors=[],
+            summary={"en": "x"},
+            rules=[],
+            provenance="official",
+            mcp_tool="lookup",
+        )
+
+    both = docs.option_args("java", domain, fn([provider, base]))
+    client = "ClientOptions.builder().baseUrl(…).build()"
+    assert both == f"GetAddressInfoOptions.builder().provider(…).clientOptions({client}).build()"
+    assert docs.option_args("java", domain, fn([provider])) == "GetAddressInfoOptions.builder().provider(…).build()"

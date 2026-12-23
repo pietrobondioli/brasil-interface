@@ -1,0 +1,82 @@
+[
+  {
+    "id": "passport.format",
+    "domain": "passport",
+    "op": "format",
+    "family": "legal-and-registries",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "pf-faq-passaporte",
+      "dr-a13"
+    ],
+    "note": "DEC-60: format only, 2 letters + 6 digits, no check digit."
+  },
+  {
+    "id": "passport.generate",
+    "domain": "passport",
+    "op": "generate",
+    "family": "legal-and-registries",
+    "kind": "generate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "pf-faq-passaporte",
+      "dr-a13"
+    ],
+    "note": "DEC-60: format only, 2 letters + 6 digits, no check digit."
+  },
+  {
+    "id": "passport.isValid",
+    "domain": "passport",
+    "op": "isValid",
+    "family": "legal-and-registries",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "pf-faq-passaporte",
+      "dr-a13"
+    ],
+    "note": "DEC-60: format only, 2 letters + 6 digits, no check digit."
+  },
+  {
+    "id": "passport.parse",
+    "domain": "passport",
+    "op": "parse",
+    "family": "legal-and-registries",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "pf-faq-passaporte",
+      "dr-a13"
+    ],
+    "note": "DEC-60: format only, 2 letters + 6 digits, no check digit."
+  }
+]

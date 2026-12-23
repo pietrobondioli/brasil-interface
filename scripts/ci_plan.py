@@ -59,7 +59,7 @@ GLOBAL = (
 # counts the evidence files into the docs site's stats, so evidence runs docs.
 RULES_TEXT = re.compile(r"spec/domains/[^/]+/rules\.(en|pt-br)\.md")
 EVIDENCE = "spec/evidence/"
-DECISIONS = "spec/DECISIONS.md"
+DECISIONS = ("spec/DECISIONS.md", "spec/decisions/")
 
 
 # Paths outside every unit that no unit, package build or tool config reads: a change to one runs only the repo checks.
@@ -74,7 +74,7 @@ def no_unit(path: str) -> bool:
 
 def text_only(path: str) -> bool:
     """Return whether a path is spec text that no unit reads."""
-    return path == DECISIONS or path.startswith(EVIDENCE) or RULES_TEXT.fullmatch(path) is not None
+    return path == DECISIONS[0] or path.startswith((DECISIONS[1], EVIDENCE)) or RULES_TEXT.fullmatch(path) is not None
 
 
 def all_units(root: Path = ROOT) -> dict[str, str]:

@@ -6,3 +6,6 @@ coverage/
 bin/
 lib/src/respond.dart
 lib/src/generated/registry.dart
+lib/src/generated/registry/
+# Tests are not part of the library.
+test/

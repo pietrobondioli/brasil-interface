@@ -1,0 +1,81 @@
+[
+  {
+    "id": "cnae.format",
+    "domain": "cnae",
+    "op": "format",
+    "family": "tax-and-classification-tables",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "ibge-cnae-v23-livro"
+    ],
+    "note": "Written: the IBGE/CONCLA book prints NNNN-N/NN, e.g. 0111-3/01 (DEC-123)."
+  },
+  {
+    "id": "cnae.get",
+    "domain": "cnae",
+    "op": "get",
+    "family": "tax-and-classification-tables",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "ibge-cnae-v23-livro",
+      "ibge-cnae-api"
+    ],
+    "note": "IBGE CNAE API, 1,332 subclass ids of seven digits, read 2026-12-20; version 2.3 per ibge-cnae-v23-livro (DEC-123, DEC-124)."
+  },
+  {
+    "id": "cnae.isValid",
+    "domain": "cnae",
+    "op": "isValid",
+    "family": "tax-and-classification-tables",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "ibge-cnae-v23-livro",
+      "ibge-cnae-api"
+    ],
+    "note": "IBGE CNAE API, 1,332 subclass ids of seven digits, read 2026-12-20; version 2.3 per ibge-cnae-v23-livro (DEC-123, DEC-124)."
+  },
+  {
+    "id": "cnae.parse",
+    "domain": "cnae",
+    "op": "parse",
+    "family": "tax-and-classification-tables",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "ibge-cnae-v23-livro",
+      "ibge-cnae-api"
+    ],
+    "note": "Accepts seven digits or the printed NNNN-N/NN; refuses other masks. Version 2.3 per ibge-cnae-v23-livro (DEC-123, DEC-124)."
+  }
+]

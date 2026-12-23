@@ -1,9 +1,12 @@
 """Python backend: eval dispatch, signature pins and data tables for packages/python (C-NAME-1, C-SIG).
 
-Writes _registry.py (function id -> call taking JSON args and options, plus the option names) and
-_pins.py (every public signature, checked by pyright strict) in both packages, brasil_interface and
-brasil_interface_apis, and the data tables in the first. Hand-written domain code, the eval adapter
-and _json.py (records from and to JSON) are not generated. The output is already in ruff's layout.
+Writes, in both packages, brasil_interface and brasil_interface_apis: _registry.py, the index that joins
+the areas (function id -> call taking JSON args and options, plus the option names), _registry_<domain>.py
+with the entries of one domain, and _pins_<domain>.py with every public signature of one domain (checked by
+pyright strict; pyright finds the files itself, so there is no index). One file per domain keeps two pull
+requests that add different domains out of each other's files. The data tables stay in the first package.
+Hand-written domain code, the eval adapter and _json.py (records from and to JSON) are not generated. The
+output is already in ruff's layout.
 """
 
 import json
@@ -25,10 +28,9 @@ def module(d: model.Domain) -> str:
     return names.snake(d.id)
 
 
-def imports(domains: list[model.Domain]) -> str:
-    """Return the import line for the modules of the given domains."""
-    package = PACKAGES[domains[0].package][1]
-    return "\n".join(fit(f"from {package} import ", sorted(module(d) for d in domains), "", parens=True))
+def imports(package: str, modules: list[str]) -> str:
+    """Return the import line for the given modules of one package."""
+    return "\n".join(fit(f"from {package} import ", sorted(modules), "", parens=True))
 
 
 def fit(head: str, items: list[str], tail: str, *, parens: bool = False) -> list[str]:
@@ -81,20 +83,51 @@ def argument(d: model.Domain, f: model.Function, p: model.Param, i: int) -> str:
 
 
 def entry(d: model.Domain, f: model.Function) -> list[str]:
-    """Return the registry entry of one function."""
+    """Return the registry entry of one function: a pair of its call and its option names, read by Entry."""
     args = [argument(d, f, p, i) for i, p in enumerate(f.params)] + (["**o"] if f.options else [])
     a = "a" if f.params else "_a"
     o = "o" if f.options else "_o"
     call = f"lambda {a}, {o}: {module(d)}.{names.snake(f.op)}({', '.join(args)})"
     opts = ", ".join(json.dumps(x.name) for x in f.options) + ("," if len(f.options) == 1 else "")
-    return [f'    "{f.id}": Entry(', f"        {call},", f"        ({opts}),", "    ),"]
+    return [f'    "{f.id}": (', f"        {call},", f"        ({opts}),", "    ),"]
 
 
-def registry(domains: list[model.Domain]) -> str:
-    """Return the text of _registry.py."""
-    entries = [line for d in domains for f in d.functions for line in entry(d, f)]
-    takes_record = any(model.record_name(p["type"]) for d in domains for f in d.functions for p in f.params)
-    package = PACKAGES[domains[0].package][1]
+# The annotation of every area's ENTRIES, wrapped the way ruff format wraps it.
+ENTRIES_TYPE = [
+    "ENTRIES: Final[",
+    "    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]",
+    "] = {",
+]
+
+
+def registry_area(d: model.Domain) -> str:
+    """Return _registry_<domain>.py: the entries of one domain, read by the index."""
+    package = PACKAGES[d.package][1]
+    takes_record = any(model.record_name(p["type"]) for f in d.functions for p in f.params)
+    entries = [line for f in d.functions for line in entry(d, f)]
+    return "\n".join(
+        [
+            COPYRIGHT,
+            f"# {model.HEADER}",
+            f'"""Eval dispatch for the {d.id} area (generated, see tools/codegen/langs/python.py)."""',
+            "",
+            "from collections.abc import Callable, Mapping, Sequence",
+            "from typing import Any, Final",
+            "",
+            imports(package, [module(d)]),
+            *([f"from {package}._json import record"] if takes_record else []),
+            "",
+            *ENTRIES_TYPE,
+            *entries,
+            "}",
+            "",
+        ]
+    )
+
+
+def registry(package: str, areas: list[model.Domain]) -> str:
+    """Return _registry.py: the Entry type, and the entries of every area, one line per area."""
+    modules = [f"_registry_{module(d)}" for d in areas]
     return "\n".join(
         [
             COPYRIGHT,
@@ -105,8 +138,7 @@ def registry(domains: list[model.Domain]) -> str:
             "from dataclasses import dataclass",
             "from typing import Any, Final",
             "",
-            imports(domains),
-            *([f"from {package}._json import record"] if takes_record else []),
+            imports(package, modules),
             "",
             "",
             "@dataclass(frozen=True, slots=True)",
@@ -118,7 +150,7 @@ def registry(domains: list[model.Domain]) -> str:
             "",
             "",
             "REGISTRY: Final[Mapping[str, Entry]] = {",
-            *entries,
+            *(f"    **{{k: Entry(*v) for k, v in {m}.ENTRIES.items()}}," for m in modules),
             "}",
             "",
         ]
@@ -154,19 +186,19 @@ def pin(d: model.Domain, f: model.Function) -> list[str]:
     ]
 
 
-def pins(domains: list[model.Domain]) -> str:
-    """Return the text of _pins.py."""
-    body = [line for d in domains for f in d.functions for line in pin(d, f)]
-    enums = any(o.enum_values for d in domains for f in d.functions for o in f.options)
+def pins(d: model.Domain) -> str:
+    """Return the text of _pins_<domain>.py, one domain's signature pins."""
+    body = [line for f in d.functions for line in pin(d, f)]
+    enums = any(o.enum_values for f in d.functions for o in f.options)
     return "\n".join(
         [
             COPYRIGHT,
             f"# {model.HEADER}",
-            '"""Signature pins (generated). Assigning each function to its pin lets pyright check it."""',
+            f'"""Signature pins of {d.id} (generated), checked by pyright."""',
             "",
             f"from typing import {'Literal, ' if enums else ''}Protocol",
             "",
-            imports(domains),
+            imports(PACKAGES[d.package][1], [module(d)]),
             "",
             "",
             *body[:-1],
@@ -272,9 +304,13 @@ def data(domains: list[model.Domain]) -> dict[str, str]:
 def render(domains: list[model.Domain]) -> dict[str, str]:
     """Return the text of every generated file, keyed by path."""
     out: dict[str, str] = {}
-    for package, (path, _) in PACKAGES.items():
+    for package, (path, import_name) in PACKAGES.items():
         own = [d for d in domains if d.package == package]
-        files = {"_registry.py": registry(own), "_pins.py": pins(own)}
+        areas = [d for d in own if d.functions]
+        files = {"_registry.py": registry(import_name, areas)}
+        for d in areas:
+            files[f"_registry_{module(d)}.py"] = registry_area(d)
+            files[f"_pins_{module(d)}.py"] = pins(d)
         if any(d.tables for d in own):
             files.update(data(own))
         out.update({f"{path}/{name}": text for name, text in files.items()})

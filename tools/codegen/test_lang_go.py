@@ -262,41 +262,30 @@ def test_adapter_of_a_network_call_passes_the_context_and_the_options() -> None:
     assert lines[-2] == "return demo.Check(context.Background(), v0, opts...), nil"
 
 
-def test_registry_has_one_entry_per_function_in_domain_order() -> None:
-    lines = go.registry([make_domain([check_fn()])])
-    assert lines[0] == "var registry = map[string]entry{"
-    assert lines[-1] == "}"
-    assert '"demo.check": func(a []any, _ map[string]any) (any, error) {' in lines
+def test_registry_file_copies_each_function_into_the_shared_map_at_init() -> None:
+    text = go.registry_file("core", make_domain([check_fn()]))
+    assert "func init() {\n" in text
+    assert "\tmaps.Copy(registry, map[string]entry{\n" in text
+    assert '"demo.check": func(a []any, _ map[string]any) (any, error) {' in text
 
 
 def test_option_keys_list_each_declared_key_sorted_and_empty_for_none() -> None:
     f = fn(options=[model.Option("obfuscate", "bool", default=False), model.Option("formatted", "bool", default=False)])
-    lines = go.option_keys([make_domain([f, fn(id="demo.other", op="other")])])
-    assert lines == [
-        "// optionKeys are the option keys each function declares (C-OPT-1).",
-        "var optionKeys = map[string][]string{",
-        '"demo.check": {"formatted", "obfuscate"},',
-        '"demo.other": {},',
-        "}",
-    ]
+    lines = go.option_keys(make_domain([f, fn(id="demo.other", op="other")]))
+    assert lines == ['"demo.check": {"formatted", "obfuscate"},', '"demo.other": {},']
 
 
 def test_option_keys_of_apis_name_the_client_options_once() -> None:
-    lines = go.option_keys([make_domain([fn(options=CLIENT, kind="network")], "apis")])
-    assert lines == [
-        'var clientOptionKeys = []string{"baseUrl", "timeout", "userAgent"}',
-        "",
-        "// optionKeys are the option keys each function declares (C-OPT-1).",
-        "var optionKeys = map[string][]string{",
-        '"demo.check": clientOptionKeys,',
-        "}",
-    ]
+    lines = go.option_keys(make_domain([fn(options=CLIENT, kind="network")], "apis"))
+    assert lines == ['"demo.check": clientOptionKeys,']
+    assert 'var clientOptionKeys = []string{"baseUrl", "timeout", "userAgent"}' in go.base_file("apis")
+    assert "clientOptionKeys" not in go.base_file("core")
 
 
 def test_option_keys_of_apis_refuse_a_call_with_other_options() -> None:
     f = fn(options=[model.Option("apiKey", "string", default="")], kind="network")
     with pytest.raises(SystemExit, match=r"demo\.check declares"):
-        go.option_keys([make_domain([f], "apis")])
+        go.option_keys(make_domain([f], "apis"))
 
 
 def test_indent_nests_by_brace_and_paren_depth() -> None:
@@ -356,35 +345,62 @@ def test_data_file_writes_each_table_of_the_domain() -> None:
 
 
 @pytest.mark.usefixtures("spec_root")
-def test_eval_file_of_core_imports_its_domains_only() -> None:
-    text = go.eval_file("core", [make_domain([check_fn()])])
-    assert "\npackage eval\n" in text
-    assert f'\t"{CORE}/demo"\n' in text
-    assert "context" not in text.split("var registry")[0]
-    assert '"demo.check": func(a []any, _ map[string]any) (any, error) {' in text
+def test_core_area_files_import_their_domain_only() -> None:
+    d = make_domain([check_fn()])
+    registry = go.registry_file("core", d)
+    assert f'\t"{CORE}/demo"\n' in registry
+    assert '\t"maps"\n' in registry
+    assert "context" not in registry
+    pins = go.pins_file("core", d)
+    assert f'\t"{CORE}/demo"\n' in pins
+    assert "context" not in pins
+    assert "apis" not in pins
+    assert "var (\n\t_ func(string) bool = demo.Check\n" in pins
 
 
 @pytest.mark.usefixtures("spec_root")
-def test_eval_file_of_apis_imports_the_module_and_the_context() -> None:
-    f = fn(options=CLIENT, kind="network", returns="bool")
-    text = go.eval_file("apis", [make_domain([f], "apis")])
-    assert f'\tapis "{APIS}"\n' in text
-    assert '\t"context"\n' in text
-    assert "demo.Check(context.Background(), v0, opts...)" in text
+def test_apis_area_files_import_the_module_and_the_context() -> None:
+    d = make_domain([fn(options=CLIENT, kind="network", returns="bool")], "apis")
+    registry = go.registry_file("apis", d)
+    assert '\t"context"\n' in registry
+    assert "demo.Check(context.Background(), v0, opts...)" in registry
+    pins = go.pins_file("apis", d)
+    assert f'\tapis "{APIS}"\n' in pins
+    assert '\t"context"\n' in pins
 
 
 @pytest.mark.usefixtures("spec_root")
-def test_render_writes_each_module_and_only_the_domains_with_data() -> None:
+def test_apis_pins_without_options_do_not_import_the_module() -> None:
+    d = make_domain([fn(kind="network")], "apis")
+    assert 'apis "' not in go.pins_file("apis", d)
+
+
+@pytest.mark.usefixtures("spec_root")
+def test_render_writes_one_registry_and_pins_file_per_domain_and_a_base_with_no_domain() -> None:
     data: dict[str, object] = {"names": {"rule": "demo.R2", "values": {"a": "x"}}}
     with_data = make_domain([check_fn()], data=data)
     plain = make_domain([check_fn()], domain_id="plain")
     net = make_domain([fn(kind="network", options=CLIENT)], "apis", domain_id="net")
     files = go.render([with_data, plain, net])
+    core = "packages/go/brasilinterface/internal/eval"
+    apis = "packages/go/brasilinterface-apis/internal/eval"
     assert set(files) == {
-        "packages/go/brasilinterface/internal/eval/generated.go",
-        "packages/go/brasilinterface-apis/internal/eval/generated.go",
+        f"{core}/generated.go",
+        f"{core}/demo_registry.go",
+        f"{core}/demo_pins.go",
+        f"{core}/plain_registry.go",
+        f"{core}/plain_pins.go",
+        f"{apis}/generated.go",
+        f"{apis}/net_registry.go",
+        f"{apis}/net_pins.go",
         "packages/go/brasilinterface/demo/data_generated.go",
     }
-    core_text = files["packages/go/brasilinterface/internal/eval/generated.go"]
-    assert f'\t"{CORE}/plain"\n' in core_text
-    assert "var (\n\t_ func(string) bool = demo.Check\n" in core_text
+    assert f'\t"{CORE}/plain"\n' in files[f"{core}/plain_registry.go"]
+    assert "var (\n\t_ func(string) bool = plain.Check\n" in files[f"{core}/plain_pins.go"]
+    base = files[f"{core}/generated.go"]
+    assert "demo" not in base
+    assert "plain" not in base
+
+
+def test_import_block_with_standard_packages_only_has_no_blank_line() -> None:
+    assert go.import_block(["maps"], []) == ["import (", '\t"maps"', ")"]

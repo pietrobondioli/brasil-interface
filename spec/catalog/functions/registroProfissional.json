@@ -1,0 +1,24 @@
+[
+  {
+    "id": "registroProfissional.isValid",
+    "domain": "registroProfissional",
+    "op": "isValid",
+    "family": "legal-and-registries",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "hold",
+    "hold": {
+      "decision": "DEC-60",
+      "reason": "No federal check digit; council formats (CRC, CRO, CRP, OAB, CRM) not read."
+    },
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [
+      "dr-a12"
+    ],
+    "note": "DEC-60: no federal check digit; council formats not read."
+  }
+]

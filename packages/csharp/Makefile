@@ -14,7 +14,7 @@ TESTS := tests/BrasilInterface.Tests
 EVAL := eval/BrasilInterface.Eval
 APIS_TESTS := apis/tests/BrasilInterface.Apis.Tests
 APIS_EVAL := apis/eval/BrasilInterface.Apis.Eval
-GENERATED_CS := eval/BrasilInterface.Eval/Generated.g.cs apis/eval/BrasilInterface.Apis.Eval/Generated.g.cs src/BrasilInterface/Data.g.cs src/BrasilInterface/MunicipalityMunicipalitiesData.g.cs
+GENERATED_CS := $(wildcard eval/BrasilInterface.Eval/*.g.cs apis/eval/BrasilInterface.Apis.Eval/*.g.cs) src/BrasilInterface/Data.g.cs src/BrasilInterface/MunicipalityMunicipalitiesData.g.cs
 
 help: ## List targets
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'

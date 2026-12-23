@@ -1,0 +1,128 @@
+[
+  {
+    "id": "licensePlate.convertToMercosul",
+    "domain": "licensePlate",
+    "op": "convertToMercosul",
+    "family": "vehicles",
+    "kind": "convert",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "res-contran-969-2022",
+      "dr-a10",
+      "res-contran-231-2007"
+    ],
+    "note": "Res. 969/2022 Anexo II not extracted; mapping 0-9 -> A-J on the 5th character is Tier 2 (`dr-a10`). Format from dr-a10 A10 (Tier 2); Anexo I not in evidence. convertToMercosul from Anexo II (unread): consensus."
+  },
+  {
+    "id": "licensePlate.format",
+    "domain": "licensePlate",
+    "op": "format",
+    "family": "vehicles",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "res-contran-969-2022",
+      "dr-a10",
+      "res-contran-231-2007"
+    ],
+    "note": "Format from dr-a10 A10 (Tier 2); Anexo I not in evidence. convertToMercosul from Anexo II (unread): consensus."
+  },
+  {
+    "id": "licensePlate.generate",
+    "domain": "licensePlate",
+    "op": "generate",
+    "family": "vehicles",
+    "kind": "generate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "res-contran-969-2022",
+      "dr-a10",
+      "res-contran-231-2007"
+    ],
+    "note": "Format from dr-a10 A10 (Tier 2); Anexo I not in evidence. convertToMercosul from Anexo II (unread): consensus."
+  },
+  {
+    "id": "licensePlate.getFormat",
+    "domain": "licensePlate",
+    "op": "getFormat",
+    "family": "vehicles",
+    "kind": "inspect",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "res-contran-969-2022",
+      "dr-a10",
+      "res-contran-231-2007"
+    ],
+    "note": "Format from dr-a10 A10 (Tier 2); Anexo I not in evidence. convertToMercosul from Anexo II (unread): consensus."
+  },
+  {
+    "id": "licensePlate.isValid",
+    "domain": "licensePlate",
+    "op": "isValid",
+    "family": "vehicles",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "res-contran-969-2022",
+      "dr-a10",
+      "res-contran-231-2007"
+    ],
+    "note": "Format from dr-a10 A10 (Tier 2); Anexo I not in evidence. convertToMercosul from Anexo II (unread): consensus."
+  },
+  {
+    "id": "licensePlate.parse",
+    "domain": "licensePlate",
+    "op": "parse",
+    "family": "vehicles",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "res-contran-969-2022",
+      "dr-a10",
+      "res-contran-231-2007"
+    ],
+    "note": "DEC-144: canonical form of a plate valid under R6."
+  }
+]

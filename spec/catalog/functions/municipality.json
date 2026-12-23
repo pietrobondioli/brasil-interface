@@ -1,0 +1,82 @@
+[
+  {
+    "id": "municipality.getByCode",
+    "domain": "municipality",
+    "op": "getByCode",
+    "family": "territory",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "ibge-dtb-2025",
+      "ibge-localidades-api"
+    ],
+    "note": "Table lookup over data.municipalities (DTB 2025, 5,571 rows). The 7th digit is not checked: 9 codes fail the formula."
+  },
+  {
+    "id": "municipality.getCodeByName",
+    "domain": "municipality",
+    "op": "getCodeByName",
+    "family": "territory",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "ibge-dtb-2025",
+      "ibge-localidades-api"
+    ],
+    "note": "DEC-45, DEC-86: table lookup over data.municipalities; names fold per municipality.R3, the UF per C-NORM-9."
+  },
+  {
+    "id": "municipality.list",
+    "domain": "municipality",
+    "op": "list",
+    "family": "territory",
+    "kind": "list",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "ibge-dtb-2025",
+      "anatel-pgcn"
+    ],
+    "note": "Lead: data.municipalities (DTB 2025)."
+  },
+  {
+    "id": "municipality.listByAreaCode",
+    "domain": "municipality",
+    "op": "listByAreaCode",
+    "family": "territory",
+    "kind": "list",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "ibge-dtb-2025",
+      "anatel-pgcn"
+    ],
+    "note": "Lead: data.municipalities joined with Anatel pgcn area codes (header verified)."
+  }
+]

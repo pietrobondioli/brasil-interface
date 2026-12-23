@@ -2,17 +2,20 @@
 SHELL := bash
 .SHELLFLAGS := -euo pipefail -c
 
-lint: ## astro check (types and content schema, strictest tsconfig)
+data: ## Site data from spec/ (src/data/generated, not committed)
+	cd .. && python3 -E -s -m tools.codegen.site_data
+
+lint: data ## astro check (types and content schema, strictest tsconfig)
 	npx astro check
 
-test:
+test: data
 	cd .. && python3 -E -s -m docs.test_pages
 
-conformance: ## Build the site; starlight-links-validator fails it on any broken internal link
+conformance: data ## Build the site; starlight-links-validator fails it on any broken internal link
 	npm run build
 
 ci:
 	npm ci
 	$(MAKE) lint test conformance
 
-.PHONY: lint test conformance ci
+.PHONY: data lint test conformance ci

@@ -208,11 +208,24 @@ class Domain:
     contract: Contract
     functions: list[Function]
     types: dict[str, dict[str, str]]
+    split: str | None = None  # the package of one half of a domain whose functions span core and apis (DEC-3)
 
     @property
     def package(self) -> str:
         """Return the package that ships the domain: `apis` for network clients, else `core` (C-NET-4)."""
+        if self.split:
+            return self.split
         return "apis" if any(f["kind"] == "network" for f in self.contract["functions"].values()) else "core"
+
+    @property
+    def case_file(self) -> str:
+        """Return the stem of the domain's case file: `cep.core` or `cep.apis` for a split domain, else the id."""
+        return f"{self.id}.{self.split}" if self.split else self.id
+
+    def own_cases(self) -> list[Case]:
+        """Return the cases of this domain's functions; a split half has only its own."""
+        mine = {f.id for f in self.functions}
+        return [c for c in cases(self.id) if not self.split or c["fn"] in mine]
 
     @property
     def tables(self) -> dict[str, KeyTable | RowTable]:
@@ -275,14 +288,20 @@ def domains() -> list[str]:
     return sorted(p.parent.name for p in (ROOT / "spec/domains").glob("*/contract.json"))
 
 
+def catalog() -> Catalog:
+    """Return the catalog functions, joined from one file per area (spec/catalog/functions/<area>.json)."""
+    files = sorted((ROOT / "spec/catalog/functions").glob("*.json"))
+    return {"functions": [f for p in files for f in cast("list[CatalogFunction]", json.loads(p.read_text()))]}
+
+
 def load() -> list[Domain]:
     """Build the model: every shipped, documented function of every domain with a contract."""
-    catalog = cast("Catalog", json.loads((ROOT / "spec/catalog/catalog.json").read_text()))
-    by_id = {f["id"]: f for f in catalog["functions"]}
+    catalog_functions = catalog()["functions"]
+    by_id = {f["id"]: f for f in catalog_functions}
     out: list[Domain] = []
     for d in domains():
         c = load_contract(d)
-        dom = Domain(d, c, functions=[], types=c.get("types", {}))
+        by_package: dict[str, list[Function]] = {}
         for op, f in c["functions"].items():
             cat = by_id[f"{d}.{op}"]
             if cat["status"] != "ship" or cat["doc"] != "written":
@@ -290,7 +309,8 @@ def load() -> list[Domain]:
             if cat["kind"] != f["kind"]:
                 msg = f"{d}.{op}: contract kind {f['kind']} != catalog kind {cat['kind']}"
                 raise SystemExit(msg)
-            dom.functions.append(
+            package = "apis" if f["kind"] == "network" else "core"
+            by_package.setdefault(package, []).append(
                 Function(
                     id=f"{d}.{op}",
                     domain=d,
@@ -306,8 +326,21 @@ def load() -> list[Domain]:
                     mcp_tool=MCP_TOOL[f["kind"]],
                 )
             )
-        out.append(dom)
-    ready = {f["id"] for f in catalog["functions"] if f["status"] == "ship" and f["doc"] == "written"}
+        if len(by_package) <= 1:
+            functions = [f for group in by_package.values() for f in group]
+            out.append(Domain(d, c, functions=functions, types=c.get("types", {})))
+            continue
+        # A domain whose shipped functions span core and apis is one `Domain` per package (DEC-3, C-NET-4).
+        if c.get("data"):
+            msg = f"{d}: a split domain cannot have data tables yet; decide which half uses them first"
+            raise SystemExit(msg)
+        for package in sorted(by_package):
+            dom = Domain(d, c, functions=by_package[package], types=c.get("types", {}), split=package)
+            # each half carries only the records its own functions reach
+            roots = [t for fn in dom.functions for t in (*(p["type"] for p in fn.params), fn.returns)]
+            dom.types = {n: t for n, t in dom.types.items() if n in records_in(dom, roots)}
+            out.append(dom)
+    ready = {f["id"] for f in catalog_functions if f["status"] == "ship" and f["doc"] == "written"}
     if missing := sorted(ready - {f.id for dom in out for f in dom.functions}):
         msg = f"written in the catalog, but in no contract: {', '.join(missing)}"
         raise SystemExit(msg)

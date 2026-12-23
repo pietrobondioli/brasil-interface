@@ -115,7 +115,11 @@ pub struct Request<'a> {
 ///
 /// The library's own error, or [`Failure::Request`].
 pub fn run(request: &Request) -> Result<Value, Failure> {
-    let command = COMMANDS.iter().find(|c| c.id == request.id);
+    let command = COMMANDS
+        .iter()
+        .copied()
+        .flatten()
+        .find(|c| c.id == request.id);
     let command = command.ok_or_else(|| request.unknown())?;
     let declared = |name: &str| command.options.iter().any(|o| o.json == name);
     if let Some(name) = request.options.keys().find(|name| !declared(name)) {
@@ -253,4 +257,10 @@ pub fn value_of(kind: Kind, text: &str) -> Value {
         Kind::Record => serde_json::from_str(text).ok(),
     };
     parsed.unwrap_or_else(|| Value::String(text.to_owned()))
+}
+
+/// The JSON array of some items. The generated dispatch calls it, so a list fits one line.
+#[must_use]
+pub fn array(items: impl Iterator<Item = Value>) -> Value {
+    items.collect()
 }

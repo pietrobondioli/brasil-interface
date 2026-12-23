@@ -6,362 +6,110 @@ declare(strict_types=1);
 
 namespace BrasilInterface\Generated;
 
-use BrasilInterface\Bank;
-use BrasilInterface\Boleto;
-use BrasilInterface\Caepf;
-use BrasilInterface\Cei;
-use BrasilInterface\Cep;
-use BrasilInterface\Cest;
-use BrasilInterface\Cfop;
-use BrasilInterface\Cid10;
-use BrasilInterface\Cnh;
-use BrasilInterface\Cno;
-use BrasilInterface\Cnpj;
-use BrasilInterface\Cns;
-use BrasilInterface\Cpf;
-use BrasilInterface\CreditCard;
-use BrasilInterface\Csosn;
-use BrasilInterface\Cst;
-use BrasilInterface\Currency;
-use BrasilInterface\Date;
-use BrasilInterface\Email;
-use BrasilInterface\Gtin;
-use BrasilInterface\Iban;
-use BrasilInterface\Ie;
-use BrasilInterface\Isbn;
-use BrasilInterface\LegalProcess;
-use BrasilInterface\LicensePlate;
-use BrasilInterface\Municipality;
-use BrasilInterface\NfeKey;
-use BrasilInterface\NfseKey;
-use BrasilInterface\Passport;
-use BrasilInterface\Phone;
-use BrasilInterface\Pis;
-use BrasilInterface\PixCode;
-use BrasilInterface\Renavam;
-use BrasilInterface\Rg;
-use BrasilInterface\State;
-use BrasilInterface\Vin;
-use BrasilInterface\VoterId;
-
 final class Registry
 {
+    /** @return array<string, \Closure(array<mixed>, array<mixed>): mixed> */
+    private static function calls(): array
+    {
+        return [
+            ...BankRegistry::calls(),
+            ...BoletoRegistry::calls(),
+            ...CaepfRegistry::calls(),
+            ...CeiRegistry::calls(),
+            ...CepRegistry::calls(),
+            ...CestRegistry::calls(),
+            ...CfopRegistry::calls(),
+            ...Cid10Registry::calls(),
+            ...CnhRegistry::calls(),
+            ...CnoRegistry::calls(),
+            ...CnpjRegistry::calls(),
+            ...CnsRegistry::calls(),
+            ...CpfRegistry::calls(),
+            ...CreditCardRegistry::calls(),
+            ...CsosnRegistry::calls(),
+            ...CstRegistry::calls(),
+            ...CurrencyRegistry::calls(),
+            ...DateRegistry::calls(),
+            ...EmailRegistry::calls(),
+            ...GtinRegistry::calls(),
+            ...IbanRegistry::calls(),
+            ...IeRegistry::calls(),
+            ...IsbnRegistry::calls(),
+            ...LegalProcessRegistry::calls(),
+            ...LicensePlateRegistry::calls(),
+            ...MunicipalityRegistry::calls(),
+            ...NfeKeyRegistry::calls(),
+            ...NfseKeyRegistry::calls(),
+            ...PassportRegistry::calls(),
+            ...PhoneRegistry::calls(),
+            ...PisRegistry::calls(),
+            ...PixCodeRegistry::calls(),
+            ...RenavamRegistry::calls(),
+            ...RgRegistry::calls(),
+            ...StateRegistry::calls(),
+            ...VinRegistry::calls(),
+            ...VoterIdRegistry::calls(),
+        ];
+    }
+
+    /** @return array<string, list<string>> */
+    private static function declared(): array
+    {
+        return [
+            ...BankRegistry::options(),
+            ...BoletoRegistry::options(),
+            ...CaepfRegistry::options(),
+            ...CeiRegistry::options(),
+            ...CepRegistry::options(),
+            ...CestRegistry::options(),
+            ...CfopRegistry::options(),
+            ...Cid10Registry::options(),
+            ...CnhRegistry::options(),
+            ...CnoRegistry::options(),
+            ...CnpjRegistry::options(),
+            ...CnsRegistry::options(),
+            ...CpfRegistry::options(),
+            ...CreditCardRegistry::options(),
+            ...CsosnRegistry::options(),
+            ...CstRegistry::options(),
+            ...CurrencyRegistry::options(),
+            ...DateRegistry::options(),
+            ...EmailRegistry::options(),
+            ...GtinRegistry::options(),
+            ...IbanRegistry::options(),
+            ...IeRegistry::options(),
+            ...IsbnRegistry::options(),
+            ...LegalProcessRegistry::options(),
+            ...LicensePlateRegistry::options(),
+            ...MunicipalityRegistry::options(),
+            ...NfeKeyRegistry::options(),
+            ...NfseKeyRegistry::options(),
+            ...PassportRegistry::options(),
+            ...PhoneRegistry::options(),
+            ...PisRegistry::options(),
+            ...PixCodeRegistry::options(),
+            ...RenavamRegistry::options(),
+            ...RgRegistry::options(),
+            ...StateRegistry::options(),
+            ...VinRegistry::options(),
+            ...VoterIdRegistry::options(),
+        ];
+    }
+
     /**
      * @param array<mixed> $args
      * @param array<mixed> $options
      */
     public static function call(string $fn, array $args, array $options): mixed
     {
-        return match ($fn) {
-            'bank.getByCode' => Bank::getByCode(self::argText('bank.getByCode', 'code', $args[0])),
-            'bank.getByIspb' => Bank::getByIspb(self::argText('bank.getByIspb', 'ispb', $args[0])),
-            'bank.list' => Bank::list(),
-            'boleto.isValid' => Boleto::isValid(self::argText('boleto.isValid', 'value', $args[0])),
-            'boleto.parse' => Boleto::parse(self::argText('boleto.parse', 'value', $args[0])),
-            'boleto.getInfo' => Boleto::getInfo(self::argText('boleto.getInfo', 'value', $args[0]), asOf: self::optionalText('boleto.getInfo', $options, 'asOf', null)),
-            'caepf.isValid' => Caepf::isValid(self::argText('caepf.isValid', 'value', $args[0])),
-            'caepf.format' => Caepf::format(self::argText('caepf.format', 'value', $args[0])),
-            'caepf.parse' => Caepf::parse(self::argText('caepf.parse', 'value', $args[0])),
-            'cei.isValid' => Cei::isValid(self::argText('cei.isValid', 'value', $args[0])),
-            'cei.format' => Cei::format(self::argText('cei.format', 'value', $args[0])),
-            'cei.parse' => Cei::parse(self::argText('cei.parse', 'value', $args[0])),
-            'cep.isValid' => Cep::isValid(self::argText('cep.isValid', 'value', $args[0])),
-            'cep.format' => Cep::format(self::argText('cep.format', 'value', $args[0])),
-            'cep.generate' => Cep::generate(formatted: self::flag('cep.generate', $options, 'formatted', false)),
-            'cest.format' => Cest::format(self::argText('cest.format', 'value', $args[0])),
-            'cest.parse' => Cest::parse(self::argText('cest.parse', 'value', $args[0])),
-            'cfop.isValid' => Cfop::isValid(self::argText('cfop.isValid', 'value', $args[0])),
-            'cfop.format' => Cfop::format(self::argText('cfop.format', 'value', $args[0])),
-            'cfop.parse' => Cfop::parse(self::argText('cfop.parse', 'value', $args[0])),
-            'cfop.get' => Cfop::get(self::argText('cfop.get', 'value', $args[0])),
-            'cid10.isValid' => Cid10::isValid(self::argText('cid10.isValid', 'value', $args[0])),
-            'cid10.format' => Cid10::format(self::argText('cid10.format', 'value', $args[0])),
-            'cid10.parse' => Cid10::parse(self::argText('cid10.parse', 'value', $args[0])),
-            'cid10.get' => Cid10::get(self::argText('cid10.get', 'value', $args[0])),
-            'cnh.isValid' => Cnh::isValid(self::argText('cnh.isValid', 'value', $args[0])),
-            'cnh.parse' => Cnh::parse(self::argText('cnh.parse', 'value', $args[0])),
-            'cnh.generate' => Cnh::generate(),
-            'cno.isValid' => Cno::isValid(self::argText('cno.isValid', 'value', $args[0])),
-            'cno.format' => Cno::format(self::argText('cno.format', 'value', $args[0])),
-            'cno.parse' => Cno::parse(self::argText('cno.parse', 'value', $args[0])),
-            'cnpj.isValid' => Cnpj::isValid(self::argText('cnpj.isValid', 'value', $args[0])),
-            'cnpj.format' => Cnpj::format(self::argText('cnpj.format', 'value', $args[0])),
-            'cnpj.parse' => Cnpj::parse(self::argText('cnpj.parse', 'value', $args[0])),
-            'cnpj.generate' => Cnpj::generate(formatted: self::flag('cnpj.generate', $options, 'formatted', false)),
-            'cns.isValid' => Cns::isValid(self::argText('cns.isValid', 'value', $args[0])),
-            'cns.format' => Cns::format(self::argText('cns.format', 'value', $args[0])),
-            'cns.parse' => Cns::parse(self::argText('cns.parse', 'value', $args[0])),
-            'cpf.isValid' => Cpf::isValid(self::argText('cpf.isValid', 'value', $args[0])),
-            'cpf.format' => Cpf::format(self::argText('cpf.format', 'value', $args[0]), obfuscate: self::flag('cpf.format', $options, 'obfuscate', false)),
-            'cpf.parse' => Cpf::parse(self::argText('cpf.parse', 'value', $args[0])),
-            'cpf.generate' => Cpf::generate(formatted: self::flag('cpf.generate', $options, 'formatted', false)),
-            'cpf.getInfo' => Cpf::getInfo(self::argText('cpf.getInfo', 'value', $args[0])),
-            'creditCard.isValid' => CreditCard::isValid(self::argText('creditCard.isValid', 'value', $args[0])),
-            'csosn.isValid' => Csosn::isValid(self::argText('csosn.isValid', 'value', $args[0])),
-            'cst.isValid' => Cst::isValid(self::argText('cst.isValid', 'value', $args[0])),
-            'currency.format' => Currency::format(self::argText('currency.format', 'value', $args[0])),
-            'currency.convertToWords' => Currency::convertToWords(self::argText('currency.convertToWords', 'value', $args[0]), fourteen: \BrasilInterface\Fourteen::tryFrom(self::text('currency.convertToWords', $options, 'fourteen', 'quatorze')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('currency.convertToWords', 'fourteen', 'C-OPT-2', 'fourteen is not a known value')),
-            'date.isHoliday' => Date::isHoliday(self::argText('date.isHoliday', 'date', $args[0]), uf: self::optionalText('date.isHoliday', $options, 'uf', null)),
-            'date.getHolidays' => Date::getHolidays($args[0], uf: self::optionalText('date.getHolidays', $options, 'uf', null)),
-            'email.isValid' => Email::isValid(self::argText('email.isValid', 'value', $args[0])),
-            'gtin.isValid' => Gtin::isValid(self::argText('gtin.isValid', 'value', $args[0])),
-            'gtin.getInfo' => Gtin::getInfo(self::argText('gtin.getInfo', 'value', $args[0])),
-            'iban.isValid' => Iban::isValid(self::argText('iban.isValid', 'value', $args[0])),
-            'iban.format' => Iban::format(self::argText('iban.format', 'value', $args[0])),
-            'iban.parse' => Iban::parse(self::argText('iban.parse', 'value', $args[0])),
-            'iban.getInfo' => Iban::getInfo(self::argText('iban.getInfo', 'value', $args[0])),
-            'ie.isValid' => Ie::isValid(self::argText('ie.isValid', 'value', $args[0]), self::argText('ie.isValid', 'uf', $args[1]), mode: \BrasilInterface\Mode::tryFrom(self::text('ie.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('ie.isValid', 'mode', 'C-OPT-2', 'mode is not a known value')),
-            'ie.format' => Ie::format(self::argText('ie.format', 'value', $args[0]), self::argText('ie.format', 'uf', $args[1])),
-            'ie.parse' => Ie::parse(self::argText('ie.parse', 'value', $args[0]), self::argText('ie.parse', 'uf', $args[1])),
-            'isbn.isValid' => Isbn::isValid(self::argText('isbn.isValid', 'value', $args[0])),
-            'isbn.format' => Isbn::format(self::argText('isbn.format', 'value', $args[0])),
-            'isbn.parse' => Isbn::parse(self::argText('isbn.parse', 'value', $args[0])),
-            'isbn.getInfo' => Isbn::getInfo(self::argText('isbn.getInfo', 'value', $args[0])),
-            'legalProcess.isValid' => LegalProcess::isValid(self::argText('legalProcess.isValid', 'value', $args[0])),
-            'legalProcess.format' => LegalProcess::format(self::argText('legalProcess.format', 'value', $args[0])),
-            'legalProcess.generate' => LegalProcess::generate(formatted: self::flag('legalProcess.generate', $options, 'formatted', false)),
-            'licensePlate.isValid' => LicensePlate::isValid(self::argText('licensePlate.isValid', 'value', $args[0])),
-            'licensePlate.format' => LicensePlate::format(self::argText('licensePlate.format', 'value', $args[0])),
-            'licensePlate.generate' => LicensePlate::generate(formatted: self::flag('licensePlate.generate', $options, 'formatted', false), plateFormat: \BrasilInterface\PlateFormat::tryFrom(self::text('licensePlate.generate', $options, 'plateFormat', 'mercosul')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('licensePlate.generate', 'plateFormat', 'C-OPT-2', 'plateFormat is not a known value')),
-            'licensePlate.getFormat' => LicensePlate::getFormat(self::argText('licensePlate.getFormat', 'value', $args[0])),
-            'licensePlate.convertToMercosul' => LicensePlate::convertToMercosul(self::argText('licensePlate.convertToMercosul', 'value', $args[0])),
-            'municipality.getByCode' => Municipality::getByCode(self::argText('municipality.getByCode', 'code', $args[0])),
-            'municipality.getCodeByName' => Municipality::getCodeByName(self::argText('municipality.getCodeByName', 'name', $args[0]), self::argText('municipality.getCodeByName', 'uf', $args[1])),
-            'nfeKey.isValid' => NfeKey::isValid(self::argText('nfeKey.isValid', 'value', $args[0])),
-            'nfeKey.format' => NfeKey::format(self::argText('nfeKey.format', 'value', $args[0])),
-            'nfeKey.parse' => NfeKey::parse(self::argText('nfeKey.parse', 'value', $args[0])),
-            'nfeKey.getInfo' => NfeKey::getInfo(self::argText('nfeKey.getInfo', 'value', $args[0])),
-            'nfseKey.isValid' => NfseKey::isValid(self::argText('nfseKey.isValid', 'value', $args[0])),
-            'nfseKey.parse' => NfseKey::parse(self::argText('nfseKey.parse', 'value', $args[0])),
-            'nfseKey.getInfo' => NfseKey::getInfo(self::argText('nfseKey.getInfo', 'value', $args[0])),
-            'passport.isValid' => Passport::isValid(self::argText('passport.isValid', 'value', $args[0])),
-            'passport.format' => Passport::format(self::argText('passport.format', 'value', $args[0])),
-            'passport.parse' => Passport::parse(self::argText('passport.parse', 'value', $args[0])),
-            'passport.generate' => Passport::generate(),
-            'phone.isValid' => Phone::isValid(self::argText('phone.isValid', 'value', $args[0])),
-            'phone.format' => Phone::format(self::argText('phone.format', 'value', $args[0])),
-            'phone.generate' => Phone::generate(formatted: self::flag('phone.generate', $options, 'formatted', false)),
-            'phone.removeInternationalDialingCode' => Phone::removeInternationalDialingCode(self::argText('phone.removeInternationalDialingCode', 'value', $args[0])),
-            'pis.isValid' => Pis::isValid(self::argText('pis.isValid', 'value', $args[0])),
-            'pis.format' => Pis::format(self::argText('pis.format', 'value', $args[0])),
-            'pis.parse' => Pis::parse(self::argText('pis.parse', 'value', $args[0])),
-            'pis.generate' => Pis::generate(formatted: self::flag('pis.generate', $options, 'formatted', false)),
-            'pixCode.isValid' => PixCode::isValid(self::argText('pixCode.isValid', 'value', $args[0])),
-            'pixCode.getInfo' => PixCode::getInfo(self::argText('pixCode.getInfo', 'value', $args[0])),
-            'pixCode.build' => PixCode::build(self::pixCodeInput('pixCode.build', 'fields', $args[0])),
-            'renavam.isValid' => Renavam::isValid(self::argText('renavam.isValid', 'value', $args[0])),
-            'renavam.generate' => Renavam::generate(),
-            'rg.isValid' => Rg::isValid(self::argText('rg.isValid', 'value', $args[0]), self::argText('rg.isValid', 'uf', $args[1]), checkDigit: self::flag('rg.isValid', $options, 'checkDigit', true)),
-            'rg.format' => Rg::format(self::argText('rg.format', 'value', $args[0]), self::argText('rg.format', 'uf', $args[1])),
-            'rg.parse' => Rg::parse(self::argText('rg.parse', 'value', $args[0]), self::argText('rg.parse', 'uf', $args[1])),
-            'rg.generate' => Rg::generate(uf: self::optionalText('rg.generate', $options, 'uf', null), formatted: self::flag('rg.generate', $options, 'formatted', false)),
-            'state.getByIbgeCode' => State::getByIbgeCode(self::argText('state.getByIbgeCode', 'code', $args[0])),
-            'state.getNameByCode' => State::getNameByCode(self::argText('state.getNameByCode', 'code', $args[0])),
-            'state.getCodeByName' => State::getCodeByName(self::argText('state.getCodeByName', 'name', $args[0])),
-            'state.getTimezone' => State::getTimezone(self::argText('state.getTimezone', 'uf', $args[0])),
-            'state.list' => State::list(),
-            'state.listByRegion' => State::listByRegion(self::argText('state.listByRegion', 'region', $args[0])),
-            'state.getRegions' => State::getRegions(),
-            'state.getCapital' => State::getCapital(self::argText('state.getCapital', 'uf', $args[0])),
-            'vin.isValid' => Vin::isValid(self::argText('vin.isValid', 'value', $args[0]), mode: \BrasilInterface\Mode::tryFrom(self::text('vin.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('vin.isValid', 'mode', 'C-OPT-2', 'mode is not a known value')),
-            'voterId.isValid' => VoterId::isValid(self::argText('voterId.isValid', 'value', $args[0]), mode: \BrasilInterface\Mode::tryFrom(self::text('voterId.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('voterId.isValid', 'mode', 'C-OPT-2', 'mode is not a known value')),
-            'voterId.parse' => VoterId::parse(self::argText('voterId.parse', 'value', $args[0])),
-            'voterId.generate' => VoterId::generate(),
-            'voterId.getInfo' => VoterId::getInfo(self::argText('voterId.getInfo', 'value', $args[0])),
-            default => throw new \LogicException("unknown function: {$fn}"),
-        };
-    }
+        $call = self::calls()[$fn] ?? throw new \LogicException("unknown function: {$fn}");
 
-    /** The option names each function declares. The JSON boundary refuses any other key (C-OPT-1). */
-    public const OPTIONS = [
-        'bank.getByCode' => [],
-        'bank.getByIspb' => [],
-        'bank.list' => [],
-        'boleto.getInfo' => ['asOf'],
-        'boleto.isValid' => [],
-        'boleto.parse' => [],
-        'caepf.format' => [],
-        'caepf.isValid' => [],
-        'caepf.parse' => [],
-        'cei.format' => [],
-        'cei.isValid' => [],
-        'cei.parse' => [],
-        'cep.format' => [],
-        'cep.generate' => ['formatted'],
-        'cep.isValid' => [],
-        'cest.format' => [],
-        'cest.parse' => [],
-        'cfop.format' => [],
-        'cfop.get' => [],
-        'cfop.isValid' => [],
-        'cfop.parse' => [],
-        'cid10.format' => [],
-        'cid10.get' => [],
-        'cid10.isValid' => [],
-        'cid10.parse' => [],
-        'cnh.generate' => [],
-        'cnh.isValid' => [],
-        'cnh.parse' => [],
-        'cno.format' => [],
-        'cno.isValid' => [],
-        'cno.parse' => [],
-        'cnpj.format' => [],
-        'cnpj.generate' => ['formatted'],
-        'cnpj.isValid' => [],
-        'cnpj.parse' => [],
-        'cns.format' => [],
-        'cns.isValid' => [],
-        'cns.parse' => [],
-        'cpf.format' => ['obfuscate'],
-        'cpf.generate' => ['formatted'],
-        'cpf.getInfo' => [],
-        'cpf.isValid' => [],
-        'cpf.parse' => [],
-        'creditCard.isValid' => [],
-        'csosn.isValid' => [],
-        'cst.isValid' => [],
-        'currency.convertToWords' => ['fourteen'],
-        'currency.format' => [],
-        'date.getHolidays' => ['uf'],
-        'date.isHoliday' => ['uf'],
-        'email.isValid' => [],
-        'gtin.getInfo' => [],
-        'gtin.isValid' => [],
-        'iban.format' => [],
-        'iban.getInfo' => [],
-        'iban.isValid' => [],
-        'iban.parse' => [],
-        'ie.format' => [],
-        'ie.isValid' => ['mode'],
-        'ie.parse' => [],
-        'isbn.format' => [],
-        'isbn.getInfo' => [],
-        'isbn.isValid' => [],
-        'isbn.parse' => [],
-        'legalProcess.format' => [],
-        'legalProcess.generate' => ['formatted'],
-        'legalProcess.isValid' => [],
-        'licensePlate.convertToMercosul' => [],
-        'licensePlate.format' => [],
-        'licensePlate.generate' => ['formatted', 'plateFormat'],
-        'licensePlate.getFormat' => [],
-        'licensePlate.isValid' => [],
-        'municipality.getByCode' => [],
-        'municipality.getCodeByName' => [],
-        'nfeKey.format' => [],
-        'nfeKey.getInfo' => [],
-        'nfeKey.isValid' => [],
-        'nfeKey.parse' => [],
-        'nfseKey.getInfo' => [],
-        'nfseKey.isValid' => [],
-        'nfseKey.parse' => [],
-        'passport.format' => [],
-        'passport.generate' => [],
-        'passport.isValid' => [],
-        'passport.parse' => [],
-        'phone.format' => [],
-        'phone.generate' => ['formatted'],
-        'phone.isValid' => [],
-        'phone.removeInternationalDialingCode' => [],
-        'pis.format' => [],
-        'pis.generate' => ['formatted'],
-        'pis.isValid' => [],
-        'pis.parse' => [],
-        'pixCode.build' => [],
-        'pixCode.getInfo' => [],
-        'pixCode.isValid' => [],
-        'renavam.generate' => [],
-        'renavam.isValid' => [],
-        'rg.format' => [],
-        'rg.generate' => ['formatted', 'uf'],
-        'rg.isValid' => ['checkDigit'],
-        'rg.parse' => [],
-        'state.getByIbgeCode' => [],
-        'state.getCapital' => [],
-        'state.getCodeByName' => [],
-        'state.getNameByCode' => [],
-        'state.getRegions' => [],
-        'state.getTimezone' => [],
-        'state.list' => [],
-        'state.listByRegion' => [],
-        'vin.isValid' => ['mode'],
-        'voterId.generate' => [],
-        'voterId.getInfo' => [],
-        'voterId.isValid' => ['mode'],
-        'voterId.parse' => [],
-    ];
+        return $call($args, $options);
+    }
 
     /** @return list<string> */
     public static function options(string $fn): array
     {
-        return self::OPTIONS[$fn] ?? throw new \LogicException("unknown function: {$fn}");
-    }
-
-    /** A text argument, which the function takes as a string (C-NORM-1). Another type is a TypeError. */
-    private static function argText(string $fn, string $name, mixed $value): string
-    {
-        if (\is_string($value)) {
-            return $value;
-        }
-
-        throw new \TypeError("{$fn}: {$name} must be a string");
-    }
-
-    private static function pixCodeInput(string $fn, string $arg, mixed $json): \BrasilInterface\PixCodeInput
-    {
-        if (!$json instanceof \stdClass) {
-            throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $arg, "C-OPT-1", "{$arg} must be an object");
-        }
-        $given = get_object_vars($json);
-        $unknown = array_diff_key($given, array_flip(['amount', 'description', 'merchantCity', 'merchantName', 'pixKey', 'txid']));
-        if ($unknown !== []) {
-            $key = (string) array_key_first($unknown);
-            throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $key, "C-OPT-1", "unknown field {$key}");
-        }
-
-        return new \BrasilInterface\PixCodeInput(
-            pixKey: self::text($fn, $given, 'pixKey', ''),
-            merchantName: self::text($fn, $given, 'merchantName', ''),
-            merchantCity: self::text($fn, $given, 'merchantCity', ''),
-            amount: self::optionalText($fn, $given, 'amount', null),
-            txid: self::optionalText($fn, $given, 'txid', null),
-            description: self::optionalText($fn, $given, 'description', null),
-        );
-    }
-
-    /** @param array<mixed> $given */
-    private static function flag(string $fn, array $given, string $name, bool $default): bool
-    {
-        $value = array_key_exists($name, $given) ? $given[$name] : $default;
-
-        if (is_bool($value)) {
-            return $value;
-        }
-
-        throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $name, "C-OPT-2", "{$name} must be true or false");
-    }
-
-    /** @param array<mixed> $given */
-    private static function text(string $fn, array $given, string $name, string $default): string
-    {
-        $value = array_key_exists($name, $given) ? $given[$name] : $default;
-
-        if (is_string($value)) {
-            return $value;
-        }
-
-        throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $name, "C-OPT-2", "{$name} must be a string");
-    }
-
-    /** @param array<mixed> $given */
-    private static function optionalText(string $fn, array $given, string $name, ?string $default): ?string
-    {
-        $value = array_key_exists($name, $given) ? $given[$name] : $default;
-
-        if ($value === null || is_string($value)) {
-            return $value;
-        }
-
-        throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $name, "C-OPT-2", "{$name} must be a string");
+        return self::declared()[$fn] ?? throw new \LogicException("unknown function: {$fn}");
     }
 }

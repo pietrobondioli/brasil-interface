@@ -1,0 +1,22 @@
+[
+  {
+    "id": "pncp.tenders",
+    "domain": "pncp",
+    "op": "tenders",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "hold",
+    "hold": {
+      "decision": "DEC-68",
+      "reason": "v1.1; host www.pncp.gov.br, pageSize <= 50, handle 204."
+    },
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [],
+    "note": ""
+  }
+]

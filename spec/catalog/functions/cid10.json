@@ -1,0 +1,78 @@
+[
+  {
+    "id": "cid10.format",
+    "domain": "cid10",
+    "op": "format",
+    "family": "tax-and-classification-tables",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "datasus-cid10"
+    ],
+    "note": "DEC-66: CID-10 only; CID-11 not bundled (CC BY-ND)."
+  },
+  {
+    "id": "cid10.get",
+    "domain": "cid10",
+    "op": "get",
+    "family": "tax-and-classification-tables",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "datasus-cid10"
+    ],
+    "note": "DEC-66: CID-10 only; CID-11 not bundled (CC BY-ND)."
+  },
+  {
+    "id": "cid10.isValid",
+    "domain": "cid10",
+    "op": "isValid",
+    "family": "tax-and-classification-tables",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "datasus-cid10"
+    ],
+    "note": "DEC-66: CID-10 only; CID-11 not bundled (CC BY-ND)."
+  },
+  {
+    "id": "cid10.parse",
+    "domain": "cid10",
+    "op": "parse",
+    "family": "tax-and-classification-tables",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "datasus-cid10"
+    ],
+    "note": "DEC-66: CID-10 only; CID-11 not bundled (CC BY-ND)."
+  }
+]

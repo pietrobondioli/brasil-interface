@@ -1,0 +1,82 @@
+[
+  {
+    "id": "suframa.format",
+    "domain": "suframa",
+    "op": "format",
+    "family": "check-digit-documents",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "nfe-nt-2026-002",
+      "dr-a12"
+    ],
+    "note": "DEC-147: rules from dr-a12 (consensus, read). NT 2026.002 not found (nfe-nt-2026-002, missing)."
+  },
+  {
+    "id": "suframa.generate",
+    "domain": "suframa",
+    "op": "generate",
+    "family": "check-digit-documents",
+    "kind": "generate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "nfe-nt-2026-002",
+      "dr-a12"
+    ],
+    "note": "DEC-147: rules from dr-a12 (consensus, read). NT 2026.002 not found (nfe-nt-2026-002, missing)."
+  },
+  {
+    "id": "suframa.isValid",
+    "domain": "suframa",
+    "op": "isValid",
+    "family": "check-digit-documents",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "nfe-nt-2026-002",
+      "dr-a12"
+    ],
+    "note": "DEC-147: rules from dr-a12 (consensus, read). NT 2026.002 not found (nfe-nt-2026-002, missing)."
+  },
+  {
+    "id": "suframa.parse",
+    "domain": "suframa",
+    "op": "parse",
+    "family": "check-digit-documents",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "nfe-nt-2026-002",
+      "dr-a12"
+    ],
+    "note": "DEC-147: rules from dr-a12 (consensus, read). NT 2026.002 not found (nfe-nt-2026-002, missing)."
+  }
+]

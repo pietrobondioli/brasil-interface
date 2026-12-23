@@ -1,0 +1,125 @@
+[
+  {
+    "id": "boleto.format",
+    "domain": "boleto",
+    "op": "format",
+    "family": "payments",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "unconfirmed",
+    "sources": [
+      "res-bcb-443-2024",
+      "febraban-fb-0061-2021",
+      "febraban-arrecadacao-v8",
+      "dr-a14"
+    ],
+    "note": "DEC-60: bancário and arrecadação are separate rules; factor restarts at 1000 on 2025-02-22."
+  },
+  {
+    "id": "boleto.generate",
+    "domain": "boleto",
+    "op": "generate",
+    "family": "payments",
+    "kind": "generate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "res-bcb-443-2024",
+      "febraban-fb-0061-2021",
+      "febraban-arrecadacao-v8",
+      "dr-a14"
+    ],
+    "note": "DEC-60: bancário and arrecadação are separate rules; factor restarts at 1000 on 2025-02-22."
+  },
+  {
+    "id": "boleto.getInfo",
+    "domain": "boleto",
+    "op": "getInfo",
+    "family": "payments",
+    "kind": "inspect",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [
+      {
+        "item": "Situação 2 (bank code 988, ISPB in field 5)",
+        "decision": "DEC-85",
+        "behaviour": "getInfo raises unsupported; isValid checks it as any bancário slip"
+      },
+      {
+        "item": "Arrecadação amount decimals",
+        "decision": "DEC-85",
+        "behaviour": "two decimals, rule unconfirmed"
+      }
+    ],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "unconfirmed",
+    "sources": [
+      "febraban-fb-0061-2021",
+      "febraban-arrecadacao-v8",
+      "bcb-cc-2926-2000",
+      "kmee-fator-2025",
+      "dr-a14"
+    ],
+    "note": "DEC-60, DEC-85: due-date factor restarts at 1000 on 2025-02-22 (cycle of 9000 days); with asOf, the date nearest asOf within 4500 days."
+  },
+  {
+    "id": "boleto.isValid",
+    "domain": "boleto",
+    "op": "isValid",
+    "family": "payments",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "unconfirmed",
+    "sources": [
+      "febraban-fb-0061-2021",
+      "febraban-arrecadacao-v8",
+      "bcb-cc-2926-2000",
+      "res-bcb-443-2024",
+      "dr-a14"
+    ],
+    "note": "DEC-47, DEC-60: bancário (mod 10 fields, mod 11 DAC) and arrecadação (mod 10 or mod 11 by identifier) are separate rules. Accepts the barcode or the LD. Segments 0 and 8 are accepted today (DEC-85)."
+  },
+  {
+    "id": "boleto.parse",
+    "domain": "boleto",
+    "op": "parse",
+    "family": "payments",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "febraban-fb-0061-2021",
+      "febraban-arrecadacao-v8",
+      "bcb-cc-2926-2000",
+      "dr-a14"
+    ],
+    "note": "DEC-47: barcode only; an LD is invalid_input."
+  }
+]

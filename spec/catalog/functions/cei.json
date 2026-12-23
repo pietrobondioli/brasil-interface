@@ -1,0 +1,62 @@
+[
+  {
+    "id": "cei.format",
+    "domain": "cei",
+    "op": "format",
+    "family": "check-digit-documents",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "in-rfb-1828-2018",
+      "dr-a8"
+    ],
+    "note": "DEC-60: check-digit rule is community consensus via dr-a8; IN RFB 1.828/2018 mentions CEI coexistence only (art. 23), with no number format or check-digit rule."
+  },
+  {
+    "id": "cei.isValid",
+    "domain": "cei",
+    "op": "isValid",
+    "family": "check-digit-documents",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "in-rfb-1828-2018",
+      "dr-a8"
+    ],
+    "note": "DEC-60: check-digit rule is community consensus via dr-a8; IN RFB 1.828/2018 mentions CEI coexistence only (art. 23), with no number format or check-digit rule."
+  },
+  {
+    "id": "cei.parse",
+    "domain": "cei",
+    "op": "parse",
+    "family": "check-digit-documents",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "in-rfb-1828-2018",
+      "dr-a8"
+    ],
+    "note": "DEC-60: check-digit rule is community consensus via dr-a8; IN RFB 1.828/2018 mentions CEI coexistence only (art. 23), with no number format or check-digit rule."
+  }
+]

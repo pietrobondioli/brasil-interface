@@ -29,6 +29,19 @@ class ApisInvalidUtf8Test < Minitest::Test
     end
   end
 
+  def test_a_brasil_api_key_or_cep_that_is_not_valid_utf8_is_invalid_input_before_any_request
+    {
+      "cnpj" => ->(v) { BrasilInterface::BrasilApi.cnpj(v, **LOCAL) },
+      "ddd" => ->(v) { BrasilInterface::BrasilApi.ddd(v, **LOCAL) },
+      "domain" => ->(v) { BrasilInterface::BrasilApi.registro_br_availability(v, **LOCAL) },
+      "cep" => ->(v) { BrasilInterface::Cep.get_address_info(v, **LOCAL) }
+    }.each do |field, call|
+      error = assert_raises(BrasilInterface::ApiError) { call.call("\xFF") }
+
+      assert_equal [:invalid_input, "C-NORM-1", field], [error.kind, error.rule, error.field]
+    end
+  end
+
   def test_a_reply_body_is_not_json
     assert_nil BrasilInterface::Apis::Http.json_of("[\"\xFF\"]".b)
     assert_equal ["é"], BrasilInterface::Apis::Http.json_of("[\"é\"]".b)

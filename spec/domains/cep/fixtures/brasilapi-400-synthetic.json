@@ -1,0 +1,19 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://brasilapi.com.br/api/cep/v2/01001000"
+    },
+    "response": {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "message": "CEP inválido.",
+        "type": "bad_request",
+        "name": "BadRequestError"
+      }
+    }
+  }
+]

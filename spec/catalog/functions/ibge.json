@@ -1,0 +1,97 @@
+[
+  {
+    "id": "ibge.listStates",
+    "domain": "ibge",
+    "op": "listStates",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "ibge-localidades-api"
+    ],
+    "note": "DEC-52, DEC-79. Fixtures recorded 2026-12-20."
+  },
+  {
+    "id": "ibge.listRegions",
+    "domain": "ibge",
+    "op": "listRegions",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "ibge-localidades-api"
+    ],
+    "note": "DEC-52, DEC-79. Fixtures recorded 2026-12-20."
+  },
+  {
+    "id": "ibge.listMunicipalities",
+    "domain": "ibge",
+    "op": "listMunicipalities",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "ibge-localidades-api"
+    ],
+    "note": "DEC-52, DEC-79. IBGE answers 200 [] for an unknown UF, so the client validates the UF first."
+  },
+  {
+    "id": "ibge.getMunicipality",
+    "domain": "ibge",
+    "op": "getMunicipality",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "ibge-localidades-api"
+    ],
+    "note": "DEC-52, DEC-79. IBGE answers 200 [] for an unknown or malformed code; the client returns none or raises before the request."
+  },
+  {
+    "id": "ibge.getCnae",
+    "domain": "ibge",
+    "op": "getCnae",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "unconfirmed",
+    "sources": [
+      "ibge-cnae-api"
+    ],
+    "note": "DEC-52, DEC-79, DEC-90. 7-digit subclass code only."
+  }
+]

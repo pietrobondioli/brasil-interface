@@ -6,75 +6,44 @@ declare(strict_types=1);
 
 namespace BrasilInterface\Apis\Generated;
 
-use BrasilInterface\Apis\BcbSgs;
-use BrasilInterface\Apis\Ibge;
-
 final class Registry
 {
+    /** @return array<string, \Closure(array<mixed>, array<mixed>): mixed> */
+    private static function calls(): array
+    {
+        return [
+            ...BcbSgsRegistry::calls(),
+            ...BrasilApiRegistry::calls(),
+            ...CepRegistry::calls(),
+            ...IbgeRegistry::calls(),
+        ];
+    }
+
+    /** @return array<string, list<string>> */
+    private static function declared(): array
+    {
+        return [
+            ...BcbSgsRegistry::options(),
+            ...BrasilApiRegistry::options(),
+            ...CepRegistry::options(),
+            ...IbgeRegistry::options(),
+        ];
+    }
+
     /**
      * @param array<mixed> $args
      * @param array<mixed> $options
      */
     public static function call(string $fn, array $args, array $options): mixed
     {
-        return match ($fn) {
-            'bcbSgs.getSeries' => BcbSgs::getSeries($args[0], self::argText('bcbSgs.getSeries', 'startDate', $args[1]), self::argText('bcbSgs.getSeries', 'endDate', $args[2]), baseUrl: self::optionalText('bcbSgs.getSeries', $options, 'baseUrl', null), timeout: self::seconds('bcbSgs.getSeries', $options, 'timeout', 10), userAgent: self::optionalText('bcbSgs.getSeries', $options, 'userAgent', null)),
-            'ibge.listStates' => Ibge::listStates(baseUrl: self::optionalText('ibge.listStates', $options, 'baseUrl', null), timeout: self::seconds('ibge.listStates', $options, 'timeout', 10), userAgent: self::optionalText('ibge.listStates', $options, 'userAgent', null)),
-            'ibge.listRegions' => Ibge::listRegions(baseUrl: self::optionalText('ibge.listRegions', $options, 'baseUrl', null), timeout: self::seconds('ibge.listRegions', $options, 'timeout', 10), userAgent: self::optionalText('ibge.listRegions', $options, 'userAgent', null)),
-            'ibge.listMunicipalities' => Ibge::listMunicipalities(self::argText('ibge.listMunicipalities', 'uf', $args[0]), baseUrl: self::optionalText('ibge.listMunicipalities', $options, 'baseUrl', null), timeout: self::seconds('ibge.listMunicipalities', $options, 'timeout', 10), userAgent: self::optionalText('ibge.listMunicipalities', $options, 'userAgent', null)),
-            'ibge.getMunicipality' => Ibge::getMunicipality(self::argText('ibge.getMunicipality', 'code', $args[0]), baseUrl: self::optionalText('ibge.getMunicipality', $options, 'baseUrl', null), timeout: self::seconds('ibge.getMunicipality', $options, 'timeout', 10), userAgent: self::optionalText('ibge.getMunicipality', $options, 'userAgent', null)),
-            'ibge.getCnae' => Ibge::getCnae(self::argText('ibge.getCnae', 'code', $args[0]), baseUrl: self::optionalText('ibge.getCnae', $options, 'baseUrl', null), timeout: self::seconds('ibge.getCnae', $options, 'timeout', 10), userAgent: self::optionalText('ibge.getCnae', $options, 'userAgent', null)),
-            default => throw new \LogicException("unknown function: {$fn}"),
-        };
-    }
+        $call = self::calls()[$fn] ?? throw new \LogicException("unknown function: {$fn}");
 
-    /** The option names each function declares. The JSON boundary refuses any other key (C-OPT-1). */
-    public const OPTIONS = [
-        'bcbSgs.getSeries' => ['baseUrl', 'timeout', 'userAgent'],
-        'ibge.getCnae' => ['baseUrl', 'timeout', 'userAgent'],
-        'ibge.getMunicipality' => ['baseUrl', 'timeout', 'userAgent'],
-        'ibge.listMunicipalities' => ['baseUrl', 'timeout', 'userAgent'],
-        'ibge.listRegions' => ['baseUrl', 'timeout', 'userAgent'],
-        'ibge.listStates' => ['baseUrl', 'timeout', 'userAgent'],
-    ];
+        return $call($args, $options);
+    }
 
     /** @return list<string> */
     public static function options(string $fn): array
     {
-        return self::OPTIONS[$fn] ?? throw new \LogicException("unknown function: {$fn}");
-    }
-
-    /** A text argument, which the function takes as a string (C-NORM-1). Another type is a TypeError. */
-    private static function argText(string $fn, string $name, mixed $value): string
-    {
-        if (\is_string($value)) {
-            return $value;
-        }
-
-        throw new \TypeError("{$fn}: {$name} must be a string");
-    }
-
-    /** @param array<mixed> $given */
-    private static function optionalText(string $fn, array $given, string $name, ?string $default): ?string
-    {
-        $value = array_key_exists($name, $given) ? $given[$name] : $default;
-
-        if ($value === null || is_string($value)) {
-            return $value;
-        }
-
-        throw \BrasilInterface\Apis\BrasilInterfaceApiException::badArgument($fn, $name, "C-OPT-2", "{$name} must be a string");
-    }
-
-    /** @param array<mixed> $given */
-    private static function seconds(string $fn, array $given, string $name, int|float $default): int|float
-    {
-        $value = array_key_exists($name, $given) ? $given[$name] : $default;
-
-        if (is_int($value) || is_float($value)) {
-            return $value;
-        }
-
-        throw \BrasilInterface\Apis\BrasilInterfaceApiException::badArgument($fn, $name, "C-OPT-2", "{$name} must be a number of seconds");
+        return self::declared()[$fn] ?? throw new \LogicException("unknown function: {$fn}");
     }
 }

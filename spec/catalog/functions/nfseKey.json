@@ -1,0 +1,65 @@
+[
+  {
+    "id": "nfseKey.getInfo",
+    "domain": "nfseKey",
+    "op": "getInfo",
+    "family": "fiscal-keys",
+    "kind": "inspect",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "nfse-nt-009-2026",
+      "nfse-nt-008-2026",
+      "dr-a16"
+    ],
+    "note": "DEC-60: positions 41-49 = DPS series (5) + 4-char code since NT 009/2026 v1.02."
+  },
+  {
+    "id": "nfseKey.isValid",
+    "domain": "nfseKey",
+    "op": "isValid",
+    "family": "fiscal-keys",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "nfse-nt-009-2026",
+      "nfse-nt-008-2026",
+      "dr-a16"
+    ],
+    "note": "DEC-60: positions 41-49 = DPS series (5) + 4-char code since NT 009/2026 v1.02."
+  },
+  {
+    "id": "nfseKey.parse",
+    "domain": "nfseKey",
+    "op": "parse",
+    "family": "fiscal-keys",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "nfse-nt-009-2026",
+      "nfse-nt-008-2026",
+      "dr-a16"
+    ],
+    "note": "DEC-60: positions 41-49 = DPS series (5) + 4-char code since NT 009/2026 v1.02."
+  }
+]

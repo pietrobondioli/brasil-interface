@@ -1,0 +1,72 @@
+[
+  {
+    "id": "currency.convertToWords",
+    "domain": "currency",
+    "op": "convertToWords",
+    "family": "words-and-text",
+    "kind": "convert",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "lei-9069-1995",
+      "lei-7357-1985",
+      "res-cmn-5071-2023",
+      "lc-214-2025",
+      "lei-15321-2025",
+      "febraban-fb-0061-2021",
+      "decreto-12002-2024",
+      "dr-a18"
+    ],
+    "note": "DEC-60, DEC-87: words grammar is consensus; printed amounts in LC 214/2025 and Lei 15.321/2025 confirm the forms. Masculine only (real, centavo)."
+  },
+  {
+    "id": "currency.format",
+    "domain": "currency",
+    "op": "format",
+    "family": "words-and-text",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "lei-9069-1995",
+      "lei-7357-1985",
+      "res-cmn-5071-2023",
+      "dr-a18"
+    ],
+    "note": "Display format R$ 1.234,56 is convention backed by Res. CMN 5.071/2023 cheque model. DEC-60: words spec is ours (consensus); Lei 9.069 defines Real and centavo."
+  },
+  {
+    "id": "currency.parse",
+    "domain": "currency",
+    "op": "parse",
+    "family": "words-and-text",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "lei-9069-1995",
+      "lei-7357-1985",
+      "res-cmn-5071-2023",
+      "dr-a18"
+    ],
+    "note": "DEC-60: words spec is ours (consensus); Lei 9.069 defines Real and centavo."
+  }
+]

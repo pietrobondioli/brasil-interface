@@ -1,0 +1,82 @@
+[
+  {
+    "id": "certidao.format",
+    "domain": "certidao",
+    "op": "format",
+    "family": "legal-and-registries",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "cnj-provimento-certidoes"
+    ],
+    "note": "DEC-149: CNM structure and book digits from CNJ art. 330 (read); check-digit formula cited (ISO 7064, not read). isValid stays on hold (DEC-2)."
+  },
+  {
+    "id": "certidao.getInfo",
+    "domain": "certidao",
+    "op": "getInfo",
+    "family": "legal-and-registries",
+    "kind": "inspect",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "cnj-provimento-certidoes",
+      "iso-7064"
+    ],
+    "note": "DEC-149: CNM structure and book digits from CNJ art. 330 (read); check-digit formula cited (ISO 7064, not read). isValid stays on hold (DEC-2)."
+  },
+  {
+    "id": "certidao.isValid",
+    "domain": "certidao",
+    "op": "isValid",
+    "family": "legal-and-registries",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "hold",
+    "hold": {
+      "decision": "DEC-60",
+      "reason": "Matrícula check-digit text not found in any source (DEC-2)."
+    },
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [
+      "cnj-provimento-certidoes"
+    ],
+    "note": "CNJ acts define the certificate models and the matrícula fields; the matrícula check-digit text has not been found in any source."
+  },
+  {
+    "id": "certidao.parse",
+    "domain": "certidao",
+    "op": "parse",
+    "family": "legal-and-registries",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "cnj-provimento-certidoes"
+    ],
+    "note": "DEC-149: CNM structure and book digits from CNJ art. 330 (read); check-digit formula cited (ISO 7064, not read). isValid stays on hold (DEC-2)."
+  }
+]

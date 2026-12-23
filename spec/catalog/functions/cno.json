@@ -1,0 +1,65 @@
+[
+  {
+    "id": "cno.format",
+    "domain": "cno",
+    "op": "format",
+    "family": "check-digit-documents",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "in-rfb-2061-2021",
+      "serpro-cno",
+      "dr-a8"
+    ],
+    "note": "DEC-60: CNO keeps the CEI number and its check digit (community consensus via dr-a8; not in IN RFB 1.845/2018 or serpro-cno). IN RFB 1.845/2018 was revoked by IN RFB 2.061/2021 (text unread)."
+  },
+  {
+    "id": "cno.isValid",
+    "domain": "cno",
+    "op": "isValid",
+    "family": "check-digit-documents",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "in-rfb-2061-2021",
+      "serpro-cno",
+      "dr-a8"
+    ],
+    "note": "DEC-60: CNO keeps the CEI number and its check digit (community consensus via dr-a8; not in IN RFB 1.845/2018 or serpro-cno). IN RFB 1.845/2018 was revoked by IN RFB 2.061/2021 (text unread)."
+  },
+  {
+    "id": "cno.parse",
+    "domain": "cno",
+    "op": "parse",
+    "family": "check-digit-documents",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "in-rfb-2061-2021",
+      "serpro-cno",
+      "dr-a8"
+    ],
+    "note": "DEC-60: CNO keeps the CEI number and its check digit (community consensus via dr-a8; not in IN RFB 1.845/2018 or serpro-cno). IN RFB 1.845/2018 was revoked by IN RFB 2.061/2021 (text unread)."
+  }
+]

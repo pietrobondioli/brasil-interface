@@ -1,9 +1,13 @@
 """Dart backend: eval dispatch, signature pins and data tables for packages/dart (conventions C-NAME-1, C-SIG).
 
-Writes, for both pub packages, lib/src/generated/registry.dart (function id -> native call with JSON
-adapters) and bin/generated/pins.dart (a typedef per public function, checked by the analyzer), and
-lib/src/generated/<domain>_data.dart for each contract with data tables. Hand-written code (domain
-libraries, src/, bin/eval.dart) is not generated. The output is already in dart format's layout.
+Writes, for both pub packages: lib/src/generated/registry.dart, the index of the eval dispatch (the Entry type, the
+Options class, and the `registry` and `declared` maps joined from one area per domain); and per domain
+lib/src/generated/registry/<domain>.dart (its entries, declared options and JSON helpers) and
+bin/generated/pins/<domain>.dart (a typedef per public function, checked by the analyzer; `dart analyze` reads every
+file of the package, so the pins need no index). Also lib/src/generated/<domain>_data.dart for each contract with
+data tables. One file per domain keeps two pull requests that add different domains out of each other's files.
+Hand-written code (domain libraries, src/, bin/eval.dart) is not generated. The output is already in dart format's
+layout.
 """
 
 import textwrap
@@ -19,11 +23,12 @@ class Package:
     path: str
     name: str
     is_async: bool
+    error: str
 
 
 PACKAGES = {
-    "core": Package("packages/dart", "brasil_interface", is_async=False),
-    "apis": Package("packages/dart/apis", "brasil_interface_apis", is_async=True),
+    "core": Package("packages/dart", "brasil_interface", is_async=False, error="BrasilInterfaceException"),
+    "apis": Package("packages/dart/apis", "brasil_interface_apis", is_async=True, error="BrasilInterfaceApiException"),
 }
 WIDTH = 80  # dart format's default page width
 ENTRY_INDENT = 4  # a registry entry's body sits in a block, four spaces in
@@ -68,13 +73,34 @@ def fit(head: str, items: list[str], tail: str, width: int = WIDTH) -> list[str]
     return [head, *(f"{indent}  {x}," for x in items), f"{indent}{tail}"]
 
 
-def option_lines(d: model.Domain, o: model.Option) -> list[str]:
-    """Return the statements that read one option, or its default when absent, into a variable."""
+def option_rule(d: model.Domain, f: model.Function, o: model.Option) -> str:
+    """Return the rule id that governs an option, such as `cep.R23`. Raise if its contract gives none."""
+    for x in d.contract["functions"][f.op].get("options", []):
+        if x["name"] == o.name and "rule" in x:
+            return x["rule"]
+    msg = f"{f.id}: option {o.name} has no rule in its contract"
+    raise ValueError(msg)
+
+
+def option_lines(d: model.Domain, f: model.Function, o: model.Option) -> list[str]:
+    """Return the statements that read one option, or its default when absent, into a variable.
+
+    An enum value that is not one of its choices is invalid_argument, raised before the call (C-OPT-2).
+    """
     name = names.camel(o.name)
     if o.enum_values:
+        typ = option_type(d, o)
         return [
             f"final {name}Name = o.read('{o.name}', '{o.default}');",
-            *fit(f"final {name} = {option_type(d, o)}.values.byName(", [f"{name}Name"], ");", WIDTH - ENTRY_INDENT),
+            *fit(f"if (!{typ}.values.any(", [f"(v) => v.name == {name}Name"], ")) {", WIDTH - ENTRY_INDENT),
+            "  throw badArgument(",
+            f"    '{f.id}',",
+            f"    '{o.name}',",
+            f"    '{option_rule(d, f, o)}',",
+            f"    '{o.name} is not {' or '.join(o.enum_values)}',",
+            "  );",
+            "}",
+            *fit(f"final {name} = {typ}.values.byName(", [f"{name}Name"], ");", WIDTH - ENTRY_INDENT),
         ]
     if o.type == "bool":
         return [f"final {name} = o.read('{o.name}', {str(o.default).lower()});"]
@@ -109,12 +135,34 @@ def options_class() -> list[str]:
     ]
 
 
-def argument_line(fn: str, p: model.Param, i: int) -> str:
+def argument_lines(fn: str, p: model.Param, i: int) -> list[str]:
     """Return the statement that reads argument i into `arg<i>`: its own name could hide an import, as `date` does."""
     record = model.record_name(p["type"])
     if record is not None:
-        return f"final arg{i} = _{names.camel(record)}(a[{i}]! as Map<String, Object?>, '{fn}');"
-    return f"final arg{i} = a[{i}]! as {SCALARS[p['type']]};"
+        return [f"final arg{i} = _{names.camel(record)}(a[{i}]! as Map<String, Object?>, '{fn}');"]
+    if SCALARS[p["type"]] == "String":
+        return fit(f"final arg{i} = readText(", ["a", str(i), f"'{fn}'", f"'{p['name']}'"], ");", WIDTH - ENTRY_INDENT)
+    return [f"final arg{i} = a[{i}]! as {SCALARS[p['type']]};"]
+
+
+def text_helper(p: Package) -> list[str]:
+    """Return the reader of a text argument: a missing one, or one that is not a string, is invalid_input (C-NORM-1)."""
+    return [
+        "/// Argument [i] of [fn] as text. A missing argument, or one that is not a",
+        "/// string, is `invalid_input` before the call (C-NORM-1).",
+        "String readText(List<Object?> a, int i, String fn, String field) {",
+        "  final value = i < a.length ? a[i] : null;",
+        "  if (value is String) return value;",
+        f"  throw {p.error}(",
+        "    ErrorKind.invalidInput,",
+        "    fn,",
+        "    '$fn: $field is not text',",
+        "    rule: 'C-NORM-1',",
+        "    field: field,",
+        "  );",
+        "}",
+        "",
+    ]
 
 
 def to_json(t: str, expr: str) -> str:
@@ -133,8 +181,8 @@ def to_json(t: str, expr: str) -> str:
 
 def registry_entry(p: Package, d: model.Domain, f: model.Function) -> list[str]:
     """Return one map entry: a statement per argument and option, then the call."""
-    lines = [argument_line(f.id, x, i) for i, x in enumerate(f.params)]
-    lines += [line for o in f.options for line in option_lines(d, o)]
+    lines = [line for i, x in enumerate(f.params) for line in argument_lines(f.id, x, i)]
+    lines += [line for o in f.options for line in option_lines(d, f, o)]
     args = [f"arg{i}" for i in range(len(f.params))] + [
         f"{names.camel(o.name)}: {names.camel(o.name)}" for o in f.options
     ]
@@ -152,18 +200,28 @@ def registry_entry(p: Package, d: model.Domain, f: model.Function) -> list[str]:
     return [f"{key} {'async ' if p.is_async else ''}{{", *(f"    {line}" for line in lines), "  },"]
 
 
-def declared(domains: list[model.Domain]) -> list[str]:
-    """Return the table of the option names each function declares (C-OPT-1), sorted by function id."""
-    functions = sorted((f for d in domains for f in d.functions), key=lambda f: f.id)
+def area_var(d: model.Domain) -> str:
+    """Return the prefix of the top-level names one domain area exports: `cidTen` for `cid10` is `cid10`."""
+    return names.camel(d.id)
+
+
+def declared_area(d: model.Domain) -> list[str]:
+    """Return the table of the option names each function of one domain declares (C-OPT-1), sorted by function id."""
+    head = f"const Map<String, List<String>> {area_var(d)}Declared = {{"
+    # dart format keeps one entry on the line of its map, unless its list of names is not empty
+    if len(d.functions) == 1 and not d.functions[0].options:
+        f = d.functions[0]
+        one = f"{head}'{f.id}': [{', '.join(literal(n) for n in sorted(o.name for o in f.options))}]}};"
+        if len(one) <= WIDTH:
+            return ["/// The option names each function declares (C-OPT-1).", one, ""]
     rows = [
         line
-        for f in functions
+        for f in sorted(d.functions, key=lambda f: f.id)
         for line in fit(f"  '{f.id}': [", [literal(n) for n in sorted(o.name for o in f.options)], "],")
     ]
     return [
-        "/// The option names each function declares (C-OPT-1). The JSON boundary",
-        "/// rejects any other key.",
-        "const Map<String, List<String>> declared = {",
+        "/// The option names each function declares (C-OPT-1).",
+        head,
         *rows,
         "};",
         "",
@@ -173,12 +231,16 @@ def declared(domains: list[model.Domain]) -> list[str]:
 def json_helper(d: model.Domain, record: str) -> list[str]:
     """Return the record -> JSON map helper, with the spec's field names (C-NAME-5).
 
-    A head too wide for one line takes its parameter on a line of its own, as dart format lays it out.
+    As dart format lays it out: a head that fits with the `{` stays on one line. Otherwise the map moves
+    to the line after `=>` when the head up to `=>` fits. Otherwise the parameter takes a line of its own.
     """
     items = [f"'{k}': {to_json(t, f'r.{names.camel(k)}')}" for k, t in d.types[record].items()]
-    head = f"Map<String, Object?> _json{record}({alias(d)}.{record} r) => {{"
-    if len(head) <= WIDTH:
-        return fit(head, items, "};")
+    arrow = f"Map<String, Object?> _json{record}({alias(d)}.{record} r) =>"
+    if len(f"{arrow} {{") <= WIDTH:
+        return fit(f"{arrow} {{", items, "};")
+    body = f"    {{{', '.join(items)}}};"
+    if len(arrow) <= WIDTH and len(body) <= WIDTH:
+        return [arrow, body]
     return [
         f"Map<String, Object?> _json{record}(",
         f"  {alias(d)}.{record} r,",
@@ -211,16 +273,17 @@ def imports(p: Package, domains: list[model.Domain]) -> list[str]:
 
 
 def registry(p: Package, domains: list[model.Domain]) -> str:
-    """Return registry.dart: the eval dispatch from function id to its call."""
-    helpers: list[str] = []
-    for d in domains:
-        for record in model.records_in(d, [f.returns for f in d.functions]):
-            helpers += [*json_helper(d, record), ""]
-        for record in model.records_in(d, [x["type"] for f in d.functions for x in f.params]):
-            helpers += record_helper(d, record)
-    head = sorted([*imports(p, domains), f"import 'package:{p.name}/src/errors.dart';"])
+    """Return registry.dart, the index: the eval dispatch joined from one area per domain, and the options class."""
+    head = sorted(
+        [
+            *(f"import 'package:{p.name}/src/generated/registry/{names.snake(d.id)}.dart';" for d in domains),
+            f"import 'package:{p.name}/src/errors.dart';",
+        ]
+    )
     result = "Future<Object?>" if p.is_async else "Object?"
     typedef = fit(f"typedef Entry = {result} Function(", ["List<Object?> a", "Options o"], ");")
+    # one text reader for every area, so its error path is one piece of code to cover
+    texts = any(SCALARS.get(x["type"]) == "String" for d in domains for f in d.functions for x in f.params)
     return "\n".join(
         [
             f"// {model.HEADER}",
@@ -230,11 +293,42 @@ def registry(p: Package, domains: list[model.Domain]) -> str:
             *typedef,
             "",
             *options_class(),
-            *declared(domains),
-            *helpers,
+            "/// The option names each function declares (C-OPT-1). The JSON boundary",
+            "/// rejects any other key.",
+            *fit("const Map<String, List<String>> declared = {", [f"...{area_var(d)}Declared" for d in domains], "};"),
+            "",
+            *(text_helper(p) if texts else []),
             "/// Every public function by id, as the eval program dispatches it.",
-            "final Map<String, Entry> registry = {",
-            *(line for d in domains for f in d.functions for line in registry_entry(p, d, f)),
+            *fit("final Map<String, Entry> registry = {", [f"...{area_var(d)}Entries" for d in domains], "};"),
+            "",
+        ]
+    )
+
+
+def registry_area(p: Package, d: model.Domain) -> str:
+    """Return registry/<domain>.dart: the declared options, the JSON helpers and the entries of one domain."""
+    results = model.records_in(d, [f.returns for f in d.functions])
+    args = model.records_in(d, [x["type"] for f in d.functions for x in f.params])
+    helpers: list[str] = []
+    for record in results:
+        helpers += [*json_helper(d, record), ""]
+    for record in args:
+        helpers += record_helper(d, record)
+    head = [f"import 'package:{p.name}/{names.snake(d.id)}.dart' as {alias(d)};"]
+    head += [f"import 'package:{p.name}/src/generated/registry.dart';"]
+    # record readers and enum option checks throw; an import nothing uses is a lint error
+    if args or any(o.enum_values for f in d.functions for o in f.options):
+        head += [f"import 'package:{p.name}/src/errors.dart';"]
+    return "\n".join(
+        [
+            f"// {model.HEADER}",
+            *sorted(head),
+            "",
+            *declared_area(d),
+            *helpers,
+            f"/// The entries of {d.id}, by function id.",
+            f"final Map<String, Entry> {area_var(d)}Entries = {{",
+            *(line for f in d.functions for line in registry_entry(p, d, f)),
             "};",
             "",
         ]
@@ -256,21 +350,26 @@ def pin(p: Package, d: model.Domain, f: model.Function) -> list[str]:
         opened = [*params[:-1], f"{params[-1]}, {{"] if params and options else params
         body = [f"  {x}{'' if x.endswith('{') else ','}" for x in [*opened, *options]]
         opening = "{" if options and not params else ""
-        typedef = [f"typedef Pin{stem} = {head}{opening}", *body, "});" if options else ");"]
+        closing = "});" if options else ");"
+        first = f"typedef Pin{stem} = {head}{opening}"
+        if len(first) <= WIDTH:
+            typedef = [first, *body, closing]
+        else:  # dart format breaks after `=` and indents the signature by four
+            typedef = [f"typedef Pin{stem} =", f"    {head}{opening}", *(f"    {x}" for x in body), f"    {closing}"]
     target = f"{alias(d)}.{names.camel(f.op)}"
-    head = f"const Pin{stem} pin{stem} ="
-    const = f"{head} {target};"
+    decl = f"const Pin{stem} pin{stem} ="
+    const = f"{decl} {target};"
     if len(const) <= WIDTH:
         return [*typedef, const]
-    if len(head) <= WIDTH:  # dart format's own break: after "=", indented four
-        return [*typedef, head, f"    {target};"]
+    if len(decl) <= WIDTH:  # dart format's own break: after "=", indented four
+        return [*typedef, decl, f"    {target};"]
     return [*typedef, f"const Pin{stem}", f"pin{stem} = {target};"]
 
 
-def pins(p: Package, domains: list[model.Domain]) -> str:
-    """Return pins.dart: one typed const per public function."""
-    body = [line for d in domains for f in d.functions for line in pin(p, d, f)]
-    return "\n".join([f"// {model.HEADER}", *imports(p, domains), "", *body, ""])
+def pins_area(p: Package, d: model.Domain) -> str:
+    """Return bin/generated/pins/<domain>.dart: one typed const per public function of one domain."""
+    body = [line for f in d.functions for line in pin(p, d, f)]
+    return "\n".join([f"// {model.HEADER}", *imports(p, [d]), "", *body, ""])
 
 
 def literal(v: str | list[str] | None) -> str:
@@ -344,8 +443,11 @@ def render(domains: list[model.Domain]) -> dict[str, str]:
     out: dict[str, str] = {}
     for package, p in PACKAGES.items():
         own = [d for d in domains if d.package == package]
-        out[f"{p.path}/lib/src/generated/registry.dart"] = registry(p, own)
-        out[f"{p.path}/bin/generated/pins.dart"] = pins(p, own)
+        areas = [d for d in own if d.functions]
+        out[f"{p.path}/lib/src/generated/registry.dart"] = registry(p, areas)
+        for d in areas:
+            out[f"{p.path}/lib/src/generated/registry/{names.snake(d.id)}.dart"] = registry_area(p, d)
+            out[f"{p.path}/bin/generated/pins/{names.snake(d.id)}.dart"] = pins_area(p, d)
         for d in own:
             if d.tables:
                 tables = [line for name, table in d.tables.items() for line in table_lines(d, name, table)]

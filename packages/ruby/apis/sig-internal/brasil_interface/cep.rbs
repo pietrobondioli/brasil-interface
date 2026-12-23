@@ -1,0 +1,23 @@
+module BrasilInterface
+  module Cep
+    private def self.term_of: (String fn, String field, untyped value) -> String
+    private def term_of: (String fn, String field, untyped value) -> String
+    private def self.encode: (String term) -> String
+    private def encode: (String term) -> String
+    private def self.not_found?: (untyped body) -> bool
+    private def not_found?: (untyped body) -> bool
+    private def self.digits_of: (String fn, String value) -> String
+    private def digits_of: (String fn, String value) -> String
+    private def self.via_cep_of: (String fn, Apis::Item raw) -> CepAddress
+    private def via_cep_of: (String fn, Apis::Item raw) -> CepAddress
+    private def self.brasil_api_of: (String fn, Apis::Item raw) -> CepAddress
+    private def brasil_api_of: (String fn, Apis::Item raw) -> CepAddress
+    VIA_CEP: String
+    BRASIL_API: String
+    PROVIDERS: Hash[Symbol, String]
+    SEPARATORS: Regexp
+    EIGHT_DIGITS: Regexp
+    MIN_SEARCH: Integer
+    ENCODED: Regexp
+  end
+end

@@ -1,0 +1,40 @@
+[
+  {
+    "id": "cstIbsCbs.get",
+    "domain": "cstIbsCbs",
+    "op": "get",
+    "family": "tax-and-classification-tables",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "svrs-cclasstrib"
+    ],
+    "note": "SVRS portal (snapshot 2026-12-20), 18 CST IBS/CBS codes. Informe Técnico v1.71 read from a third-party copy; its CST list is in the spreadsheet, not archived (DEC-128)."
+  },
+  {
+    "id": "cstIbsCbs.isValid",
+    "domain": "cstIbsCbs",
+    "op": "isValid",
+    "family": "tax-and-classification-tables",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "svrs-cclasstrib"
+    ],
+    "note": "SVRS portal (snapshot 2026-12-20), 18 CST IBS/CBS codes. Informe Técnico v1.71 read from a third-party copy; its CST list is in the spreadsheet, not archived (DEC-128)."
+  }
+]

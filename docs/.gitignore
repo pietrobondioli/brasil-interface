@@ -1,1 +1,3 @@
 .astro/
+# Site data joins every area, so it is built, not committed (tools/codegen/site_data.py).
+src/data/generated/

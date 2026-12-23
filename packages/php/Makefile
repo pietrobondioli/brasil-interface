@@ -31,7 +31,7 @@ test: ## Every test with no coverage driver, then the covered group under Xdebug
 # DIFF_BASE=<ref> (a branch run): mutate only the lines changed since that ref, and write no score.
 mutation: install ## Infection over src/ and apis/src (infection.json5), writes mutation.json as {killed, total}, exit 0 on survivors (needs Xdebug)
 	mkdir -p build
-	XDEBUG_MODE=coverage $(BIN)/infection --threads=max --no-progress --logger-summary-json=build/infection-summary.json --logger-json=build/infection.json $(if $(DIFF_BASE),--git-diff-lines --git-diff-base="$(DIFF_BASE)")
+	XDEBUG_MODE=coverage php -d memory_limit=1G $(BIN)/infection --threads=max --no-progress --logger-summary-json=build/infection-summary.json --logger-json=build/infection.json $(if $(DIFF_BASE),--git-diff-lines --git-diff-base="$(DIFF_BASE)")
 	[ -n "$(DIFF_BASE)" ] || php -r '$$s = json_decode(file_get_contents("build/infection-summary.json"), true)["stats"]; file_put_contents("mutation.json", json_encode(["killed" => $$s["killedCount"] + $$s["timeOutCount"], "total" => $$s["totalMutantsCount"] - $$s["skippedCount"] - $$s["ignoredCount"] - $$s["syntaxErrorCount"]]) . "\n");'
 
 conformance: ## Shared runner (every case of core, then of apis), then fresh-oracle fuzz of core
@@ -39,6 +39,10 @@ conformance: ## Shared runner (every case of core, then of apis), then fresh-ora
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)/apis
 	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz $(CURDIR) --n 10000
 
-ci: install validate fmt lint test conformance ## Everything CI runs for this unit
+# Packagist ships the GitHub archive of the tag: git archive of the committed tree, minus export-ignore.
+pack: ## Archive both packages as Packagist would; fail if a runner or test module would ship (scripts/pack_check.py)
+	tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; git -C $(ROOT) archive --format=tar -o "$$tmp/core.tar" HEAD:packages/php && git -C $(ROOT) archive --format=tar -o "$$tmp/apis.tar" HEAD:packages/php/apis && python3 -I $(ROOT)/scripts/pack_check.py "$$tmp"/*.tar
 
-.PHONY: help install validate fmt lint test mutation conformance ci
+ci: install validate fmt lint test conformance pack ## Everything CI runs for this unit
+
+.PHONY: help pack install validate fmt lint test mutation conformance ci

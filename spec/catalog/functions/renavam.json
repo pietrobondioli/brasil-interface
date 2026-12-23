@@ -1,0 +1,42 @@
+[
+  {
+    "id": "renavam.generate",
+    "domain": "renavam",
+    "op": "generate",
+    "family": "check-digit-documents",
+    "kind": "generate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "portaria-denatran-27-2013",
+      "dr-a9"
+    ],
+    "note": "DEC-60: Portaria says only 'peso 9'; weights from consensus."
+  },
+  {
+    "id": "renavam.isValid",
+    "domain": "renavam",
+    "op": "isValid",
+    "family": "check-digit-documents",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "portaria-denatran-27-2013",
+      "dr-a9"
+    ],
+    "note": "DEC-60: Portaria says only 'peso 9'; weights from consensus."
+  }
+]

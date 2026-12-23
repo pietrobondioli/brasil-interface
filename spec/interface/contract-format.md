@@ -21,7 +21,7 @@ spec/domains/<d>/contract.json ───────────────► 
 
 | File | Written by | Read by |
 |---|---|---|
-| `spec/catalog/catalog.json` | Hand | codegen (which stubs exist), catalog drift tool, docs |
+| `spec/catalog/catalog.json`, `spec/catalog/functions/<area>.json`, `spec/catalog/data-tables/<name>.json` | Hand | codegen (which stubs exist), catalog drift tool, docs |
 | `spec/catalog/sources.json` | Hand | contract lint (every cited id exists), docs sources page |
 | `spec/conventions/naming.json` | Hand | codegen, naming-consistency tool, docs |
 | `spec/domains/<d>/rules.{pt-br,en}.md` | Hand (behaviour docs) | humans; traceability check (rule ids) |
@@ -287,7 +287,7 @@ Named properties for `expect.property` (checked by the runner on every language;
 ## 8. How each consumer reads it
 
 **Codegen** (`tools/codegen`):
-1. Load `catalog.json`, keep `status: ship` and `doc: written`. Those functions are generated from their contract whether it is `draft` or `approved`; `approved` gates a release, not generation. Held and pending functions get nothing.
+1. Load the catalog (`catalog.json` joined with `functions/<area>.json`), keep `status: ship` and `doc: written`. Those functions are generated from their contract whether it is `draft` or `approved`; `approved` gates a release, not generation. Held and pending functions get nothing.
 2. From `functions.<op>`: build the signature from `kind` (C-SIG table), `params`, `options`, `returns`; names from `naming.json`.
 3. Emit per language, regenerated and checked by `check-generated`: signature pin, registry entry mapping `domain.op` to the native callable and its JSON adapters, error enum from C-ERR-1/2, CLI subcommand, MCP tool schema entry (tool chosen from the function's kind, C-NAME-6; `api_call` leaves out `baseUrl`, C-NET-2), docs page data.
 4. Scaffold, once: `make scaffold` writes a stub body ("not implemented", kind `unsupported`) for a function that has none and never overwrites an existing body. Bodies are hand-written; everything in step 3 is generated.

@@ -3,66 +3,32 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
-using BrasilInterface.Apis;
 
 namespace BrasilInterface.Apis.Eval;
-
-// Signature pins: each delegate matches one public method of the library, so a drift in the
-// library fails to compile here.
-internal delegate Task<IReadOnlyList<SeriesPoint>> PinBcbSgsGetSeries(long code, string? startDate, string? endDate);
-internal delegate Task<IReadOnlyList<SeriesPoint>> PinBcbSgsGetSeriesWithOptions(long code, string? startDate, string? endDate, ClientOptions? options);
-internal delegate Task<IReadOnlyList<State>> PinIbgeListStates();
-internal delegate Task<IReadOnlyList<State>> PinIbgeListStatesWithOptions(ClientOptions? options);
-internal delegate Task<IReadOnlyList<Region>> PinIbgeListRegions();
-internal delegate Task<IReadOnlyList<Region>> PinIbgeListRegionsWithOptions(ClientOptions? options);
-internal delegate Task<IReadOnlyList<Municipality>> PinIbgeListMunicipalities(string? uf);
-internal delegate Task<IReadOnlyList<Municipality>> PinIbgeListMunicipalitiesWithOptions(string? uf, ClientOptions? options);
-internal delegate Task<Municipality?> PinIbgeGetMunicipality(string? code);
-internal delegate Task<Municipality?> PinIbgeGetMunicipalityWithOptions(string? code, ClientOptions? options);
-internal delegate Task<CnaeSubclass?> PinIbgeGetCnae(string? code);
-internal delegate Task<CnaeSubclass?> PinIbgeGetCnaeWithOptions(string? code, ClientOptions? options);
-
-internal static class Pins
-{
-    internal static readonly PinBcbSgsGetSeries BcbSgsGetSeries = BcbSgs.GetSeriesAsync;
-    internal static readonly PinBcbSgsGetSeriesWithOptions BcbSgsGetSeriesWithOptions = BcbSgs.GetSeriesAsync;
-    internal static readonly PinIbgeListStates IbgeListStates = Ibge.ListStatesAsync;
-    internal static readonly PinIbgeListStatesWithOptions IbgeListStatesWithOptions = Ibge.ListStatesAsync;
-    internal static readonly PinIbgeListRegions IbgeListRegions = Ibge.ListRegionsAsync;
-    internal static readonly PinIbgeListRegionsWithOptions IbgeListRegionsWithOptions = Ibge.ListRegionsAsync;
-    internal static readonly PinIbgeListMunicipalities IbgeListMunicipalities = Ibge.ListMunicipalitiesAsync;
-    internal static readonly PinIbgeListMunicipalitiesWithOptions IbgeListMunicipalitiesWithOptions = Ibge.ListMunicipalitiesAsync;
-    internal static readonly PinIbgeGetMunicipality IbgeGetMunicipality = Ibge.GetMunicipalityAsync;
-    internal static readonly PinIbgeGetMunicipalityWithOptions IbgeGetMunicipalityWithOptions = Ibge.GetMunicipalityAsync;
-    internal static readonly PinIbgeGetCnae IbgeGetCnae = Ibge.GetCnaeAsync;
-    internal static readonly PinIbgeGetCnaeWithOptions IbgeGetCnaeWithOptions = Ibge.GetCnaeAsync;
-}
 
 // Request id -> call. Only the library error type becomes `error` (see Program.cs).
 internal static class Registry
 {
     // The option names each function declares: any other key is invalid_argument (C-OPT-1).
     internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> DeclaredOptions =
-        new Dictionary<string, IReadOnlyList<string>>
-        {
-            ["bcbSgs.getSeries"] = ["baseUrl", "timeout", "userAgent"],
-            ["ibge.getCnae"] = ["baseUrl", "timeout", "userAgent"],
-            ["ibge.getMunicipality"] = ["baseUrl", "timeout", "userAgent"],
-            ["ibge.listMunicipalities"] = ["baseUrl", "timeout", "userAgent"],
-            ["ibge.listRegions"] = ["baseUrl", "timeout", "userAgent"],
-            ["ibge.listStates"] = ["baseUrl", "timeout", "userAgent"],
-        };
+        Merge<IReadOnlyList<string>>(
+            BcbSgsRegistry.DeclaredOptions,
+            BrasilApiRegistry.DeclaredOptions,
+            CepRegistry.DeclaredOptions,
+            IbgeRegistry.DeclaredOptions
+        );
 
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, Task<object?>>> Calls =
-        new Dictionary<string, Func<JsonElement, Task<object?>>>
-        {
-            ["bcbSgs.getSeries"] = async r => await BcbSgs.GetSeriesAsync(Args.Whole(r, 0), Args.Str(r, 1), Args.Str(r, 2), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["ibge.listStates"] = async r => await Ibge.ListStatesAsync(new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["ibge.listRegions"] = async r => await Ibge.ListRegionsAsync(new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["ibge.listMunicipalities"] = async r => await Ibge.ListMunicipalitiesAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["ibge.getMunicipality"] = async r => await Ibge.GetMunicipalityAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["ibge.getCnae"] = async r => await Ibge.GetCnaeAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-        };
+        Merge<Func<JsonElement, Task<object?>>>(
+            BcbSgsRegistry.Calls,
+            BrasilApiRegistry.Calls,
+            CepRegistry.Calls,
+            IbgeRegistry.Calls
+        );
+
+    private static IReadOnlyDictionary<string, T> Merge<T>(params IReadOnlyDictionary<string, T>[] areas) =>
+        areas.SelectMany(area => area).ToDictionary(entry => entry.Key, entry => entry.Value);
 }

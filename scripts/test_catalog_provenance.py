@@ -82,3 +82,26 @@ def test_a_convention_basis_with_anything_else_is_refused(cell: str) -> None:
 def test_a_helper_whose_convention_basis_is_refused_is_none() -> None:
     rows = [("text.R1", {"capitalize"}, "convention", "-", ("`bcb-manual-dict` (e-mail row)",))]
     assert catalog.computed(rows, "capitalize") == ("none", None)
+
+
+class RenderCalledError(Exception):
+    """Raised by the stand-in render, to show main called it."""
+
+
+def test_check_mode_renders_the_catalog_but_writes_nothing(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    def broken(_: object) -> str:
+        raise RenderCalledError
+
+    def rendered(_: object) -> str:
+        return "rendered\n"
+
+    out = tmp_path / "catalog.md"
+    monkeypatch.setattr(catalog, "OUT", out)
+    monkeypatch.setattr(catalog, "render", broken)
+    monkeypatch.setattr("sys.argv", ["catalog.py", "--check"])
+    with pytest.raises(RenderCalledError):
+        catalog.main()
+    monkeypatch.setattr(catalog, "render", rendered)
+    with pytest.raises(SystemExit):
+        catalog.main()
+    assert not out.exists()

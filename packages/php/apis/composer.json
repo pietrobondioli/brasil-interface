@@ -1,6 +1,6 @@
 {
     "name": "brasil-interface/apis",
-    "description": "Clients for public Brazilian APIs: Banco Central time series (SGS) and IBGE localities and CNAE.",
+    "description": "Clients for public Brazilian APIs: Banco Central time series (SGS), IBGE localities and CNAE, BrasilAPI, and ViaCEP and BrasilAPI CEP lookups.",
     "type": "library",
     "license": "MIT",
     "keywords": ["brazil", "brasil", "bcb", "sgs", "ibge", "cnae", "municipality", "api"],

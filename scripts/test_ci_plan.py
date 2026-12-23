@@ -73,7 +73,14 @@ def test_a_spec_change_a_unit_reads_runs_everything(path: str) -> None:
 
 
 @pytest.mark.parametrize(
-    "path", ["spec/domains/cpf/rules.en.md", "spec/domains/cpf/rules.pt-br.md", "spec/DECISIONS.md"]
+    "path",
+    [
+        "spec/domains/cpf/rules.en.md",
+        "spec/domains/cpf/rules.pt-br.md",
+        "spec/DECISIONS.md",
+        "spec/decisions/DEC-1.md",
+        "spec/decisions/source-gaps/cpf.md",
+    ],
 )
 def test_spec_text_runs_no_unit_but_the_spec_checks(path: str) -> None:
     assert plan([path], {**UNITS, "docs": "docs"}) == {"units": []}

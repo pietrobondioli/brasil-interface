@@ -1,0 +1,32 @@
+{
+  "id": "data.fiscal",
+  "table": "NCM, NBS, CEST, CFOP, CST, CSOSN, cClassTrib, CST IBS/CBS, service items",
+  "sources": [
+    "confaz-cvsn-1970",
+    "conv-icms-142-2018",
+    "lc-116-2003",
+    "mdic-nbs",
+    "nbs-anexo-i-2.0",
+    "portaria-me-413-2019",
+    "rfb-scs-2000-2018-anexo-i",
+    "siscomex-ncm",
+    "svrs-cclasstrib"
+  ],
+  "licence": "Public acts (NCM Resolução Gecex 948/2026 file; NBS Anexo I of Portaria Conjunta RFB/SCS 2.000/2018, a legal act under Lei 9.610/1998 art. 8 IV; LC 116/2003; CONFAZ conventions). SVRS portal: no licence stated. MDIC site footer: CC BY-ND 3.0 for the site content",
+  "usedBy": [
+    "ncm.*",
+    "nbs.*",
+    "cest.*",
+    "cfop.*",
+    "cst.*",
+    "csosn.*",
+    "classTrib.*",
+    "cstIbsCbs.*",
+    "serviceItem.*"
+  ],
+  "partialHolds": [],
+  "status": "ship",
+  "hold": null,
+  "doc": "pending",
+  "provenance": "unverified"
+}

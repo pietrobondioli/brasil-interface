@@ -10,6 +10,7 @@
 library;
 
 import 'package:brasil_interface_apis/src/http.dart';
+import 'package:brasil_interface_apis/src/reply.dart';
 import 'package:brasil_interface_apis/src/text.dart';
 
 export 'package:brasil_interface_apis/src/errors.dart'
@@ -109,61 +110,15 @@ final class CnaeSubclass {
 }
 
 const String _baseUrl = 'https://servicodados.ibge.gov.br';
-const int _maxSafe = 9007199254740991;
-
-/// One object of a reply. A missing field or one of the wrong type is
-/// `upstream` (ibge.R12).
-final class _Item {
-  new(this._fn, Object? value) : _fields = _mapOf(_fn, value);
-
-  final String _fn;
-  final Map<String, Object?> _fields;
-
-  _Item item(String name) => _Item(_fn, _fields[name]);
-
-  String text(String name) => _textOf(_fn, _fields[name]);
-
-  List<String> texts(String name) => [
-    for (final t in _arrayOf(_fn, _fields[name])) _textOf(_fn, t),
-  ];
-
-  /// The `id`, as text. The API writes it as a number or as text.
-  String id() {
-    final v = _fields['id'];
-    if (v is num && v.abs() <= _maxSafe && v == v.truncate()) {
-      return '${v.toInt()}';
-    }
-    return _textOf(_fn, v);
-  }
-}
-
-Map<String, Object?> _mapOf(String fn, Object? value) {
-  if (value is Map<String, Object?>) return value;
-  throw mismatch(fn);
-}
-
-String _textOf(String fn, Object? value) {
-  if (value is String) return value;
-  throw mismatch(fn);
-}
-
-List<Object?> _arrayOf(String fn, Object? value) {
-  if (value is List<Object?>) return value;
-  throw mismatch(fn);
-}
-
-List<T> _listOf<T>(String fn, Object? body, T Function(_Item) read) {
-  return [for (final item in _arrayOf(fn, body)) read(_Item(fn, item))];
-}
 
 /// A record, or null for the empty list the API gives for an unknown code
 /// (ibge.R11).
-T? _oneOf<T>(String fn, Object? body, T Function(_Item) read) {
+T? _oneOf<T>(String fn, Object? body, T Function(Item) read) {
   if (body is List<Object?> && body.isEmpty) return null;
-  return read(_Item(fn, body));
+  return read(Item(fn, body));
 }
 
-Region _regionOf(_Item raw) {
+Region _regionOf(Item raw) {
   return Region(
     ibgeCode: raw.id(),
     code: raw.text('sigla'),
@@ -171,7 +126,7 @@ Region _regionOf(_Item raw) {
   );
 }
 
-State _stateOf(_Item raw) {
+State _stateOf(Item raw) {
   return State(
     ibgeCode: raw.id(),
     uf: raw.text('sigla'),
@@ -182,7 +137,7 @@ State _stateOf(_Item raw) {
 
 /// The UF is read under `regiao-imediata`: `microrregiao` is null for some
 /// municipalities (ibge.R8).
-Municipality _municipalityOf(_Item raw) {
+Municipality _municipalityOf(Item raw) {
   final uf = raw
       .item('regiao-imediata')
       .item('regiao-intermediaria')
@@ -194,7 +149,7 @@ Municipality _municipalityOf(_Item raw) {
   );
 }
 
-CnaeSubclass _cnaeOf(_Item raw) {
+CnaeSubclass _cnaeOf(Item raw) {
   return CnaeSubclass(
     code: raw.id(),
     description: raw.text('descricao'),
@@ -218,7 +173,7 @@ Future<List<State>> listStates({
     userAgent: userAgent,
   );
   final body = await getJson(client, '/api/v1/localidades/estados');
-  return _listOf(fn, body, _stateOf)..sort((a, b) => a.uf.compareTo(b.uf));
+  return listOf(fn, body, _stateOf)..sort((a, b) => a.uf.compareTo(b.uf));
 }
 
 /// The five regions, by code (ibge.R10).
@@ -236,7 +191,7 @@ Future<List<Region>> listRegions({
     userAgent: userAgent,
   );
   final body = await getJson(client, '/api/v1/localidades/regioes');
-  return _listOf(fn, body, _regionOf)..sort((a, b) => a.code.compareTo(b.code));
+  return listOf(fn, body, _regionOf)..sort((a, b) => a.code.compareTo(b.code));
 }
 
 /// The municipalities of [uf], by IBGE code (ibge.R10). Throws
@@ -259,7 +214,7 @@ Future<List<Municipality>> listMunicipalities(
     client,
     '/api/v1/localidades/estados/${ufOf(fn, uf)}/municipios',
   );
-  return _listOf(fn, body, _municipalityOf)
+  return listOf(fn, body, _municipalityOf)
     ..sort((a, b) => a.ibgeCode.compareTo(b.ibgeCode));
 }
 

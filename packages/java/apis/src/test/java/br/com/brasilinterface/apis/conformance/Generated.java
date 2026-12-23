@@ -2,120 +2,37 @@
 
 package br.com.brasilinterface.apis.conformance;
 
-import br.com.brasilinterface.apis.BcbSgs;
-import br.com.brasilinterface.apis.Ibge;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.jspecify.annotations.Nullable;
 
-/** Function id to native call with JSON adapters (PROTOCOL.md). */
+/** Function id to native call with JSON adapters (PROTOCOL.md), routed by domain. */
 final class Generated {
   private Generated() {}
 
-  /** The option keys each function declares. The JSON boundary rejects any other (C-OPT-1). */
-  static final Map<String, Set<String>> OPTION_KEYS =
-      Map.ofEntries(
-          Map.entry("bcbSgs.getSeries", Set.of("baseUrl", "timeout", "userAgent")),
-          Map.entry("ibge.getCnae", Set.of("baseUrl", "timeout", "userAgent")),
-          Map.entry("ibge.getMunicipality", Set.of("baseUrl", "timeout", "userAgent")),
-          Map.entry("ibge.listMunicipalities", Set.of("baseUrl", "timeout", "userAgent")),
-          Map.entry("ibge.listRegions", Set.of("baseUrl", "timeout", "userAgent")),
-          Map.entry("ibge.listStates", Set.of("baseUrl", "timeout", "userAgent")));
-
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
-    return switch (fn) {
-      case "bcbSgs.getSeries" -> bcbSgsGetSeries(args, o);
-      case "ibge.listStates" -> ibgeListStates(o);
-      case "ibge.listRegions" -> ibgeListRegions(o);
-      case "ibge.listMunicipalities" -> ibgeListMunicipalities(args, o);
-      case "ibge.getMunicipality" -> ibgeGetMunicipality(args, o);
-      case "ibge.getCnae" -> ibgeGetCnae(args, o);
+    return switch (area(fn)) {
+      case "bcbSgs" -> GeneratedBcbSgs.dispatch(fn, args, o);
+      case "brasilApi" -> GeneratedBrasilApi.dispatch(fn, args, o);
+      case "cep" -> GeneratedCep.dispatch(fn, args, o);
+      case "ibge" -> GeneratedIbge.dispatch(fn, args, o);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
   }
 
-  private static @Nullable Object bcbSgsGetSeries(List<?> args, Map<?, ?> o) {
-    var code = Adapter.number(args, 0);
-    var startDate = Adapter.text(args, 1);
-    var endDate = Adapter.text(args, 2);
-    var options = Adapter.clientOptions("bcbSgs.getSeries", o);
-    var result = BcbSgs.getSeries(code, startDate, endDate, options);
-    return result.stream().map(Generated::seriesPointJson).toList();
+  /** The option keys a function declares. The JSON boundary rejects any other (C-OPT-1). */
+  static Set<String> optionKeys(String fn) {
+    return switch (area(fn)) {
+      case "bcbSgs" -> GeneratedBcbSgs.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "brasilApi" -> GeneratedBrasilApi.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "cep" -> GeneratedCep.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "ibge" -> GeneratedIbge.OPTION_KEYS.getOrDefault(fn, Set.of());
+      default -> Set.of();
+    };
   }
 
-  private static @Nullable Object ibgeListStates(Map<?, ?> o) {
-    var options = Adapter.clientOptions("ibge.listStates", o);
-    var result = Ibge.listStates(options);
-    return result.stream().map(Generated::stateJson).toList();
-  }
-
-  private static @Nullable Object ibgeListRegions(Map<?, ?> o) {
-    var options = Adapter.clientOptions("ibge.listRegions", o);
-    var result = Ibge.listRegions(options);
-    return result.stream().map(Generated::regionJson).toList();
-  }
-
-  private static @Nullable Object ibgeListMunicipalities(List<?> args, Map<?, ?> o) {
-    var uf = Adapter.text(args, 0);
-    var options = Adapter.clientOptions("ibge.listMunicipalities", o);
-    var result = Ibge.listMunicipalities(uf, options);
-    return result.stream().map(Generated::municipalityJson).toList();
-  }
-
-  private static @Nullable Object ibgeGetMunicipality(List<?> args, Map<?, ?> o) {
-    var code = Adapter.text(args, 0);
-    var options = Adapter.clientOptions("ibge.getMunicipality", o);
-    var result = Ibge.getMunicipality(code, options);
-    return Adapter.orNull(result.map(Generated::municipalityJson));
-  }
-
-  private static @Nullable Object ibgeGetCnae(List<?> args, Map<?, ?> o) {
-    var code = Adapter.text(args, 0);
-    var options = Adapter.clientOptions("ibge.getCnae", o);
-    var result = Ibge.getCnae(code, options);
-    return Adapter.orNull(result.map(Generated::cnaeSubclassJson));
-  }
-
-  private static Object seriesPointJson(BcbSgs.SeriesPoint i) {
-    Map<String, @Nullable Object> json = new LinkedHashMap<>();
-    json.put("date", i.date());
-    json.put("value", i.value());
-    return json;
-  }
-
-  private static Object regionJson(Ibge.Region i) {
-    Map<String, @Nullable Object> json = new LinkedHashMap<>();
-    json.put("ibgeCode", i.ibgeCode());
-    json.put("code", i.code());
-    json.put("name", i.name());
-    return json;
-  }
-
-  private static Object stateJson(Ibge.State i) {
-    Map<String, @Nullable Object> json = new LinkedHashMap<>();
-    json.put("ibgeCode", i.ibgeCode());
-    json.put("uf", i.uf());
-    json.put("name", i.name());
-    json.put("region", regionJson(i.region()));
-    return json;
-  }
-
-  private static Object municipalityJson(Ibge.Municipality i) {
-    Map<String, @Nullable Object> json = new LinkedHashMap<>();
-    json.put("ibgeCode", i.ibgeCode());
-    json.put("name", i.name());
-    json.put("uf", i.uf());
-    return json;
-  }
-
-  private static Object cnaeSubclassJson(Ibge.CnaeSubclass i) {
-    Map<String, @Nullable Object> json = new LinkedHashMap<>();
-    json.put("code", i.code());
-    json.put("description", i.description());
-    json.put("classCode", i.classCode());
-    json.put("observations", i.observations());
-    return json;
+  private static String area(String fn) {
+    return fn.split("\\.", 2)[0];
   }
 }

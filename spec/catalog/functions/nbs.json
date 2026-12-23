@@ -1,0 +1,82 @@
+[
+  {
+    "id": "nbs.format",
+    "domain": "nbs",
+    "op": "format",
+    "family": "tax-and-classification-tables",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "nbs-anexo-i-2.0",
+      "rfb-scs-2000-2018-anexo-i"
+    ],
+    "note": "NBS 2.0 Anexo I: 915 leaf codes that both copies (MDIC and Receita) agree on; 7 disputed codes left out (DEC-126, DEC-127)."
+  },
+  {
+    "id": "nbs.get",
+    "domain": "nbs",
+    "op": "get",
+    "family": "tax-and-classification-tables",
+    "kind": "lookup",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "nbs-anexo-i-2.0",
+      "rfb-scs-2000-2018-anexo-i"
+    ],
+    "note": "NBS 2.0 Anexo I: 915 leaf codes that both copies (MDIC and Receita) agree on; 7 disputed codes left out (DEC-126, DEC-127)."
+  },
+  {
+    "id": "nbs.isValid",
+    "domain": "nbs",
+    "op": "isValid",
+    "family": "tax-and-classification-tables",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "nbs-anexo-i-2.0",
+      "rfb-scs-2000-2018-anexo-i"
+    ],
+    "note": "NBS 2.0 Anexo I: 915 leaf codes that both copies (MDIC and Receita) agree on; 7 disputed codes left out (DEC-126, DEC-127)."
+  },
+  {
+    "id": "nbs.parse",
+    "domain": "nbs",
+    "op": "parse",
+    "family": "tax-and-classification-tables",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "uncontracted",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "nbs-anexo-i-2.0",
+      "rfb-scs-2000-2018-anexo-i"
+    ],
+    "note": "NBS 2.0 Anexo I: 915 leaf codes that both copies (MDIC and Receita) agree on; 7 disputed codes left out (DEC-126, DEC-127)."
+  }
+]

@@ -1,8 +1,12 @@
 """PHP backend: eval dispatch, signature pins and contract data for packages/php (conventions C-NAME-1, C-SIG).
 
-Writes, for both Composer packages, src/Generated/Registry.php (function id -> named-argument call with
-JSON adapters) and Pins.php (every public signature, checked by PHPStan at level max), and <Domain>Data.php
-for the tables of every contract. Hand-written domain code is not generated.
+Writes, for both Composer packages, one <Domain>Registry.php per domain with functions (a closure per function
+id that makes the named-argument call with JSON adapters, the declared options, and the record readers of that
+domain) and one <Domain>Pins.php (every public signature of that domain, checked by PHPStan at level max). Registry.php
+is the index: it merges the areas and does the one unknown-id lookup. Pins.php joins the pins of the areas.
+Readers.php holds the shared readers the package uses. One file per domain keeps two pull requests that add
+different domains out of each other's files. Also <Domain>Data.php for the tables of every contract.
+Hand-written domain code is not generated.
 """
 
 from dataclasses import dataclass
@@ -38,6 +42,21 @@ HELPERS = {
 def cls(d: model.Domain) -> str:
     """Return the PHP class name of a domain."""
     return names.module("php", d.id)
+
+
+def registry_class(d: model.Domain) -> str:
+    """Return the class name of a domain's registry area."""
+    return f"{cls(d)}Registry"
+
+
+def pins_class(d: model.Domain) -> str:
+    """Return the class name of a domain's pins area."""
+    return f"{cls(d)}Pins"
+
+
+def shared(p: Package) -> str:
+    """Return the Readers class of the package, which holds the readers every area calls."""
+    return f"\\{p.ns}\\Generated\\Readers"
 
 
 def helper(o: model.Option) -> str:
@@ -87,11 +106,11 @@ def php_type(p: Package, t: str) -> str:
 
 def option(p: Package, fn: str, o: model.Option) -> str:
     """Return one option by name. The text of an enum option becomes its case; no case is invalid_argument (C-OPT-2)."""
-    read = f"self::{helper(o)}('{fn}', $options, '{o.name}', {lit(default(o))})"
+    read = f"{shared(p)}::{helper(o)}('{fn}', $options, '{o.name}', {lit(default(o))})"
     if not o.enum_values:
         return f"{o.name}: {read}"
     case = f"\\{p.ns}\\{names.pascal(o.name)}::tryFrom({read})"
-    error = f"\\{p.ns}\\BrasilInterfaceException::badArgument"
+    error = f"\\{p.ns}\\{p.error}::badArgument"
     bad = f"{error}('{fn}', '{o.name}', 'C-OPT-2', '{o.name} is not a known value')"
     return f"{o.name}: {case} ?? throw {bad}"
 
@@ -104,7 +123,7 @@ def call(p: Package, d: model.Domain, f: model.Function) -> str:
         if record is not None:
             args.append(f"self::{names.camel(record)}('{f.id}', '{param['name']}', $args[{i}])")
         elif param["type"] in TEXT_TYPES:
-            args.append(f"self::argText('{f.id}', '{param['name']}', $args[{i}])")
+            args.append(f"{shared(p)}::argText('{f.id}', '{param['name']}', $args[{i}])")
         else:
             args.append(f"$args[{i}]")
     args += [option(p, f.id, o) for o in f.options]
@@ -116,7 +135,7 @@ def helper_lines(p: Package, name: str) -> list[str]:
     typ, test, want = HELPERS[name]
     return [
         "    /** @param array<mixed> $given */",
-        f"    private static function {name}(string $fn, array $given, string $name, {typ} $default): {typ}",
+        f"    public static function {name}(string $fn, array $given, string $name, {typ} $default): {typ}",
         "    {",
         "        $value = array_key_exists($name, $given) ? $given[$name] : $default;",
         "",
@@ -141,7 +160,7 @@ def record_lines(p: Package, d: model.Domain, record: str) -> list[str]:
     for name, t in d.types[record].items():
         kind = field_helper(t)
         rows.append(
-            f"            {name}: self::{kind}($fn, $given, '{name}', {'null' if kind != 'text' else lit('')}),"
+            f"            {name}: {shared(p)}::{kind}($fn, $given, '{name}', {'null' if kind != 'text' else lit('')}),"
         )
     return [
         f"    private static function {names.camel(record)}(string $fn, string $arg, mixed $json): \\{p.ns}\\{record}",
@@ -167,7 +186,7 @@ def record_lines(p: Package, d: model.Domain, record: str) -> list[str]:
 # The Registry helper that types a text argument as a string (C-NORM-1): another type is a TypeError.
 ARG_TEXT = [
     "    /** A text argument, which the function takes as a string (C-NORM-1). Another type is a TypeError. */",
-    "    private static function argText(string $fn, string $name, mixed $value): string",
+    "    public static function argText(string $fn, string $name, mixed $value): string",
     "    {",
     "        if (\\is_string($value)) {",
     "            return $value;",
@@ -179,17 +198,21 @@ ARG_TEXT = [
 ]
 
 
-def helpers(p: Package, domains: list[model.Domain]) -> list[str]:
-    """Return the Registry functions that the arguments and options of these domains use."""
+def readers(p: Package, domains: list[model.Domain]) -> str:
+    """Return Readers.php: the readers the package's domains use, so a new domain touches it only for a new kind."""
     used = {helper(o) for d in domains for f in d.functions for o in f.options}
-    out: list[str] = []
-    if any(x["type"] in TEXT_TYPES for d in domains for f in d.functions for x in f.params):
-        out += ARG_TEXT
+    text = any(x["type"] in TEXT_TYPES for d in domains for f in d.functions for x in f.params)
     for d in domains:
         for record in model.records_in(d, [x["type"] for f in d.functions for x in f.params]):
             used |= {field_helper(t) for t in d.types[record].values()}
-            out += record_lines(p, d, record)
-    return out + [line for name in HELPERS if name in used for line in helper_lines(p, name)]
+    body = [*(ARG_TEXT if text else []), *(line for name in HELPERS if name in used for line in helper_lines(p, name))]
+    return file(p, ["final class Readers", "{", *body])
+
+
+def record_functions(p: Package, d: model.Domain) -> list[str]:
+    """Return the record readers that the arguments of one domain use."""
+    types = [x["type"] for f in d.functions for x in f.params]
+    return [line for record in model.records_in(d, types) for line in record_lines(p, d, record)]
 
 
 def file(p: Package, body: list[str]) -> str:
@@ -200,47 +223,83 @@ def file(p: Package, body: list[str]) -> str:
     return "\n".join([*head, *body, "}", ""])
 
 
-def options_lines(domains: list[model.Domain]) -> list[str]:
-    """Return the table of the option names each function declares, sorted by function id (C-OPT-1)."""
-    funcs = sorted((f for d in domains for f in d.functions), key=lambda f: f.id)
-    return [
-        "    /** The option names each function declares. The JSON boundary refuses any other key (C-OPT-1). */",
-        "    public const OPTIONS = [",
-        *(f"        {lit(f.id)} => {lit(sorted(o.name for o in f.options))}," for f in funcs),
-        "    ];",
-        "",
-        "    /** @return list<string> */",
-        "    public static function options(string $fn): array",
-        "    {",
-        '        return self::OPTIONS[$fn] ?? throw new \\LogicException("unknown function: {$fn}");',
-        "    }",
-        "",
-    ]
-
-
 def registry(p: Package, domains: list[model.Domain]) -> str:
-    """Return Registry.php: the conformance dispatch, one match arm per function, and the declared options."""
+    """Return Registry.php, the index: it merges the areas' closures and declared options, and looks a function up."""
     return file(
         p,
         [
-            *(f"use {p.ns}\\{cls(d)};" for d in domains),
-            "",
             "final class Registry",
             "{",
+            "    /** @return array<string, \\Closure(array<mixed>, array<mixed>): mixed> */",
+            "    private static function calls(): array",
+            "    {",
+            "        return [",
+            *(f"            ...{registry_class(d)}::calls()," for d in domains),
+            "        ];",
+            "    }",
+            "",
+            "    /** @return array<string, list<string>> */",
+            "    private static function declared(): array",
+            "    {",
+            "        return [",
+            *(f"            ...{registry_class(d)}::options()," for d in domains),
+            "        ];",
+            "    }",
+            "",
             "    /**",
             "     * @param array<mixed> $args",
             "     * @param array<mixed> $options",
             "     */",
             "    public static function call(string $fn, array $args, array $options): mixed",
             "    {",
-            "        return match ($fn) {",
-            *(f"            '{f.id}' => {call(p, d, f)}," for d in domains for f in d.functions),
-            '            default => throw new \\LogicException("unknown function: {$fn}"),',
-            "        };",
+            '        $call = self::calls()[$fn] ?? throw new \\LogicException("unknown function: {$fn}");',
+            "",
+            "        return $call($args, $options);",
             "    }",
             "",
-            *options_lines(domains),
-            *helpers(p, domains),
+            "    /** @return list<string> */",
+            "    public static function options(string $fn): array",
+            "    {",
+            '        return self::declared()[$fn] ?? throw new \\LogicException("unknown function: {$fn}");',
+            "    }",
+        ],
+    )
+
+
+def call_entry(p: Package, d: model.Domain, f: model.Function) -> str:
+    """Return one entry of an area's calls: a closure over the arguments and options of one function."""
+    return f"            '{f.id}' => static fn(array $args, array $options): mixed => {call(p, d, f)},"
+
+
+def registry_area(p: Package, d: model.Domain) -> str:
+    """Return <Domain>Registry.php: the closure of each function and its declared options, and the records it reads."""
+    return file(
+        p,
+        [
+            f"use {p.ns}\\{cls(d)};",
+            "",
+            f"final class {registry_class(d)}",
+            "{",
+            "    /** @return array<string, \\Closure(array<mixed>, array<mixed>): mixed> */",
+            "    public static function calls(): array",
+            "    {",
+            "        return [",
+            *(call_entry(p, d, f) for f in d.functions),
+            "        ];",
+            "    }",
+            "",
+            "    /** @return array<string, list<string>> The option names each function declares (C-OPT-1). */",
+            "    public static function options(): array",
+            "    {",
+            "        return [",
+            *(
+                f"            {lit(f.id)} => {lit(sorted(o.name for o in f.options))},"
+                for f in sorted(d.functions, key=lambda f: f.id)
+            ),
+            "        ];",
+            "    }",
+            "",
+            *record_functions(p, d),
         ],
     )
 
@@ -274,21 +333,39 @@ def pin(p: Package, d: model.Domain, f: model.Function) -> list[str]:
 
 
 def pins(p: Package, domains: list[model.Domain]) -> str:
-    """Return Pins.php: one typed closure per public signature, all returned by check()."""
+    """Return Pins.php: the index whose check() returns the closures of every domain area."""
     return file(
         p,
         [
-            *(f"use {p.ns}\\{cls(d)};" for d in domains),
-            "",
             "/** Signature pins: PHPStan (level max) checks each closure against its method. Tests call check(). */",
             "final class Pins",
             "{",
             "    /** @return list<\\Closure> */",
             "    public static function check(): array",
             "    {",
-            *(line for d in domains for f in d.functions for line in pin(p, d, f)),
             "        return [",
-            *(f"            ${pin_var(d, f)}," for d in domains for f in d.functions),
+            *(f"            ...{pins_class(d)}::check()," for d in domains),
+            "        ];",
+            "    }",
+        ],
+    )
+
+
+def pins_area(p: Package, d: model.Domain) -> str:
+    """Return <Domain>Pins.php: one typed closure per public signature of one domain, all returned by check()."""
+    return file(
+        p,
+        [
+            f"use {p.ns}\\{cls(d)};",
+            "",
+            f"final class {pins_class(d)}",
+            "{",
+            "    /** @return list<\\Closure> */",
+            "    public static function check(): array",
+            "    {",
+            *(line for f in d.functions for line in pin(p, d, f)),
+            "        return [",
+            *(f"            ${pin_var(d, f)}," for f in d.functions),
             "        ];",
             "    }",
         ],
@@ -320,7 +397,12 @@ def render(domains: list[model.Domain]) -> dict[str, str]:
     out: dict[str, str] = {}
     for package, p in PACKAGES.items():
         own = [d for d in domains if d.package == package]
-        out[f"{p.out}/Registry.php"] = registry(p, own)
-        out[f"{p.out}/Pins.php"] = pins(p, own)
+        areas = [d for d in own if d.functions]
+        out[f"{p.out}/Registry.php"] = registry(p, areas)
+        out[f"{p.out}/Readers.php"] = readers(p, areas)
+        out[f"{p.out}/Pins.php"] = pins(p, areas)
+        for d in areas:
+            out[f"{p.out}/{registry_class(d)}.php"] = registry_area(p, d)
+            out[f"{p.out}/{pins_class(d)}.php"] = pins_area(p, d)
         out.update({f"{p.out}/{cls(d)}Data.php": data_file(p, d) for d in own if d.tables})
     return out

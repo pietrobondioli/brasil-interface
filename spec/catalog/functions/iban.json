@@ -1,0 +1,78 @@
+[
+  {
+    "id": "iban.format",
+    "domain": "iban",
+    "op": "format",
+    "family": "payments",
+    "kind": "format",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "bcb-iban-guideline"
+    ],
+    "note": "BCB Circular 3.625 read (archived PDF). Check digits: ISO 13616 / ISO 7064 mod 97-10; ISO 13616 text not read (SWIFT registry returned 403)."
+  },
+  {
+    "id": "iban.getInfo",
+    "domain": "iban",
+    "op": "getInfo",
+    "family": "payments",
+    "kind": "inspect",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "bcb-iban-guideline"
+    ],
+    "note": "BCB Circular 3.625 read (archived PDF). Check digits: ISO 13616 / ISO 7064 mod 97-10; ISO 13616 text not read (SWIFT registry returned 403)."
+  },
+  {
+    "id": "iban.isValid",
+    "domain": "iban",
+    "op": "isValid",
+    "family": "payments",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "cited",
+    "sources": [
+      "bcb-iban-guideline"
+    ],
+    "note": "BCB Circular 3.625 read (archived PDF). Check digits: ISO 13616 / ISO 7064 mod 97-10; ISO 13616 text not read (SWIFT registry returned 403)."
+  },
+  {
+    "id": "iban.parse",
+    "domain": "iban",
+    "op": "parse",
+    "family": "payments",
+    "kind": "parse",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "official",
+    "sourceStatus": "read",
+    "sources": [
+      "bcb-iban-guideline"
+    ],
+    "note": "BCB Circular 3.625 read (archived PDF). Check digits: ISO 13616 / ISO 7064 mod 97-10; ISO 13616 text not read (SWIFT registry returned 403)."
+  }
+]

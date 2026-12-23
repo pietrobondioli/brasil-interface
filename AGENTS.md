@@ -14,7 +14,8 @@ What an agent cannot learn from the code. Keep it a map: rules that grow move in
 | Regenerate stubs, registries, cases, docs data | `make generate` | Editing generated files |
 | See what a change touches | `make plan` | Guessing |
 | Quick type check while editing (not the gate) | `nix develop .#python -c make ty UNIT=python` | Waiting for `make lint` (pyright is the gate) |
-| Rules for a function | `spec/domains/<d>/rules.pt-br.md` (normative), `spec/conventions/conventions.md`, `spec/DECISIONS.md` | Other libraries, v1 code |
+| Rules for a function | `spec/domains/<d>/rules.pt-br.md` (normative), `spec/conventions/conventions.md`, `spec/decisions/` | Other libraries, v1 code |
+| Add an area (domain) | `docs/adding-an-area.md`: files to create, the 4 one-line lists, DEC numbers | Editing a shared or generated list |
 
 ## Order of checks
 

@@ -1,6 +1,7 @@
 """Rust backend: signature pins, and the contract data tables of the core crate.
 
-Writes packages/rust/conformance/src/generated.rs (pins), packages/rust/core/src/generated_data.rs and one
+Writes packages/rust/conformance/src/generated.rs (the index: one `mod` line per area), one pins file per area
+in packages/rust/conformance/src/generated/<area>.rs, packages/rust/core/src/generated_data.rs and one
 generated_<table>.rs per large table. The dispatch is in rust_cli.py: the eval program, the CLI and the MCP
 server call the library through the same one. The rest of packages/rust is hand-written. The output must
 already be rustfmt-clean, because `make fmt` checks it and nothing reformats it here.
@@ -12,6 +13,7 @@ from tools.codegen import names
 from tools.codegen.model import HEADER, Domain, Function, KeyTable, RowTable, inner, record_name
 
 OUT = "packages/rust/conformance/src/generated.rs"
+AREAS = "packages/rust/conformance/src/generated"
 CORE = "packages/rust/core/src"
 WIDTH = 100
 # rustfmt lays out the values of a tuple on one line up to 60 columns (fn_call_width), measured with rustfmt 1.9.
@@ -27,6 +29,19 @@ CRATES = {"core": "brasil_interface", "apis": "brasil_interface_apis"}
 def module_of(d: Domain) -> str:
     """Return the Rust module name of a domain."""
     return names.snake(d.id)
+
+
+def area_of(d: Domain) -> str:
+    """Return the file and module name of a domain's pins: the apis half of a split domain (DEC-3) gets `_apis`."""
+    return f"{module_of(d)}_apis" if d.split == "apis" else module_of(d)
+
+
+def path_of(d: Domain) -> str:
+    """Return a domain's module path where both crates are in view.
+
+    The apis half of a split domain (DEC-3) is written in full, because its module has the core half's name.
+    """
+    return f"brasil_interface_apis::{module_of(d)}" if d.split == "apis" else module_of(d)
 
 
 def owned_type(t: str, m: str) -> str:
@@ -46,7 +61,7 @@ def param_type(t: str, m: str) -> str:
 
 def ret_type(f: Function, d: Domain) -> str:
     """Return the Rust return type of a function's public signature."""
-    plain = owned_type(f.returns, module_of(d))
+    plain = owned_type(f.returns, path_of(d))
     if not f.can_fail:
         return plain
     return f"Called<{plain}>" if d.package == "apis" else f"Result<{plain}, Error>"
@@ -60,17 +75,30 @@ def pin(params: list[str], returns: str, target: str) -> list[str]:
         return [one]
     if len(head) <= WIDTH:
         return [head, f"    {target};"]
-    return ["const _: fn(", *(f"    {p}," for p in params), f") -> {returns} = {target};"]
+    last = f") -> {returns} = {target};"
+    if len(last) <= WIDTH:
+        return ["const _: fn(", *(f"    {p}," for p in params), last]
+    return ["const _: fn(", *(f"    {p}," for p in params), f") -> {returns} =", f"    {target};"]
 
 
-def options_type(d: Domain, f: Function) -> str:
-    """Return the options type of a function. All clients share one (C-NET-5)."""
-    return "ClientOptions" if d.package == "apis" else f"{module_of(d)}::{names.pascal(f.op)}Options"
+CLIENT_KEYS = {"baseUrl", "timeout", "userAgent"}
+
+
+def options_type(d: Domain, f: Function, module: str | None = None) -> str:
+    """Return the options type of a function.
+
+    The clients share ClientOptions. A call with an option of its own has its own type, which holds the client options
+    too (C-NET-5).
+    """
+    own = {o.name for o in f.options} - CLIENT_KEYS
+    if d.package == "apis" and not own:
+        return "ClientOptions"
+    return f"{module or path_of(d)}::{names.pascal(f.op)}Options"
 
 
 def pins(d: Domain) -> list[str]:
     """Return the signature pins of a domain: one per function, and one per options form."""
-    m = module_of(d)
+    m = path_of(d)
     out: list[str] = []
     for f in d.functions:
         params = [param_type(p["type"], m) for p in f.params]
@@ -90,17 +118,6 @@ def fit(head: str, items: list[str], tail: str, width: int, pad: str = "") -> li
     """Return `head items tail` on one line, or one item per line when the items are wider than `width`."""
     one = ", ".join(items)
     return [f"{head}{pad}{one}{pad}{tail}"] if len(one) <= width else [head, *(f"    {x}," for x in items), tail]
-
-
-def imports(domains: list[Domain], *, errors: bool = True) -> list[str]:
-    """Return the use lines of both crates, in rustfmt's order (types, then modules)."""
-    out: list[str] = []
-    for package, crate in CRATES.items():
-        modules = sorted(module_of(d) for d in domains if d.package == package)
-        error = ["ApiError" if package == "apis" else "Error"] if errors else []
-        shared = ["ClientOptions"] if package == "apis" else []
-        out += use(crate, [*error, *shared, *modules])
-    return out
 
 
 def use(crate: str, items: list[str]) -> list[str]:
@@ -217,15 +234,53 @@ def data_files(domains: list[Domain]) -> dict[str, str]:
     return {**files, f"{CORE}/generated_data.rs": "\n".join(out)}
 
 
+def use_lines(crate: str, items: list[str]) -> list[str]:
+    """Return the use lines of one crate; a single item is not wrapped in braces (rustfmt style)."""
+    return [f"use {crate}::{items[0]};"] if len(items) == 1 else use(crate, items)
+
+
+def pin_file(d: Domain) -> str:
+    """Return the pins of one area. It imports only what its own signatures name, so no import is unused."""
+    m = module_of(d)
+    fallible = any(f.can_fail for f in d.functions)
+    if d.package == "apis":
+        items = [
+            *(["ApiError"] if fallible else []),
+            *(["ClientOptions"] if any(f.options for f in d.functions) else []),
+            *([] if d.split == "apis" else [m]),  # the apis half of a split domain names its full path (DEC-3)
+        ]
+    else:
+        items = [*(["Error"] if fallible else []), m]
+    alias = ["type Called<T> = Result<T, ApiError>;", ""] if d.package == "apis" and fallible else []
+    return "\n".join(
+        [
+            f"// {HEADER}",
+            "// Signature pins: the public API must match the spec signatures.",
+            "",
+            *use_lines(CRATES[d.package], items),
+            "",
+            *alias,
+            *pins(d),
+            "",
+        ]
+    )
+
+
+def index_file(areas: list[Domain]) -> str:
+    """Return the index of the pins: one module per area, so an area added touches one line here."""
+    return "\n".join(
+        [
+            f"// {HEADER}",
+            "// Signature pins: one module per area, in the files beside this one.",
+            "",
+            *(f"mod {name};" for name in sorted(area_of(d) for d in areas)),
+            "",
+        ]
+    )
+
+
 def render(domains: list[Domain]) -> dict[str, str]:
-    """Render the pins and the core data tables."""
-    lines = [f"// {HEADER}", "// Signature pins: the public API must match the spec signatures.", ""]
-    lines += [
-        *imports(domains),
-        "",
-        "type Called<T> = Result<T, ApiError>;",
-        "",
-        *(p for d in domains for p in pins(d)),
-        "",
-    ]
-    return {OUT: "\n".join(lines), **data_files(domains)}
+    """Render the pins of each area and their index, and the core data tables."""
+    areas = [d for d in domains if d.functions]
+    files = {f"{AREAS}/{area_of(d)}.rs": pin_file(d) for d in areas}
+    return {OUT: index_file(areas), **files, **data_files(domains)}

@@ -1,9 +1,10 @@
 """C# backend: eval dispatch, signature pins and data tables for packages/csharp (conventions C-NAME-1, C-SIG).
 
-Writes, for both NuGet packages, Generated.g.cs of the eval project: one delegate per public signature
-(the compiler checks each library method against the contract), and the request -> call registry. For the
-core one it writes Data.g.cs, and one file per large table, in the library. The library in src/ and the
-JSON readers of the eval (Args.cs) are hand-written.
+Writes, for both NuGet packages, the eval project's files: Generated.g.cs, the index of the request -> call
+registry, joined from Generated.<Area>.g.cs, one file per domain. Pins.<Area>.g.cs holds one delegate per
+public signature of the domain (the compiler checks each library method against the contract), as partial
+fields of Pins. For the core one it writes Data.g.cs, and one file per large table, in the library. The
+library in src/ and the JSON readers of the eval (Args.cs) are hand-written.
 """
 
 import json
@@ -38,6 +39,7 @@ PACKAGES = {
 }
 SCALARS = {"string": "string", "bool": "bool", "decimal": "string", "date": "string", "uf": "string", "int": "long"}
 CLIENT_OPTIONS = "ClientOptions"
+CLIENT_KEYS = {"baseUrl", "timeout", "userAgent"}
 
 
 def owner(d: model.Domain) -> str:
@@ -73,8 +75,15 @@ def method(p: Package, f: model.Function) -> str:
 
 
 def options_type(p: Package, d: model.Domain, f: model.Function) -> str:
-    """Return the options record: nested in its domain class, or the one all clients share (C-NET-5)."""
-    return CLIENT_OPTIONS if p.is_async else f"{owner(d)}.{names.pascal(f.op)}Options"
+    """Return the options record for a function.
+
+    A client call whose options are only the client options takes ClientOptions. One with an option of its own has a
+    record nested in its domain class, which extends ClientOptions (C-NET-5, DEC-95).
+    """
+    own = {o.name for o in f.options} - CLIENT_KEYS
+    if p.is_async and not own:
+        return CLIENT_OPTIONS
+    return f"{owner(d)}.{names.pascal(f.op)}Options"
 
 
 def option_init(o: model.Option) -> str:
@@ -145,10 +154,14 @@ def declared_options(functions: list[tuple[model.Domain, model.Function]]) -> li
     ]
 
 
-def render_file(p: Package, domains: list[model.Domain]) -> str:
-    """Return Generated.g.cs: the signature pins, then the request registry."""
-    functions = [(d, f) for d in domains for f in d.functions]
-    pinned = [pin for d, f in functions for pin in pins(p, d, f)]
+def args_lines(items: list[str]) -> list[str]:
+    """Return one argument per line, with a comma after each but the last."""
+    return [f"            {x}{',' if i < len(items) - 1 else ''}" for i, x in enumerate(items)]
+
+
+def area_registry(p: Package, d: model.Domain) -> str:
+    """Return Generated.<Area>.g.cs: the request registry of one domain, by request id."""
+    functions = [(d, f) for f in d.functions]
     result = "Task<object?>" if p.is_async else "object?"
     lines = [
         f"// {model.HEADER}",
@@ -162,24 +175,78 @@ def render_file(p: Package, domains: list[model.Domain]) -> str:
         "",
         f"namespace {p.ns}.Eval;",
         "",
-        "// Signature pins: each delegate matches one public method of the library, so a drift in the",
-        "// library fails to compile here.",
-        *(delegate for delegate, _ in pinned),
-        "",
-        "internal static class Pins",
-        "{",
-        *(field for _, field in pinned),
-        "}",
-        "",
-        "// Request id -> call. Only the library error type becomes `error` (see Program.cs).",
-        "internal static class Registry",
+        f"// Request id -> call for the {d.id} functions. Joined by Registry (Generated.g.cs).",
+        f"internal static class {owner(d)}Registry",
         "{",
         *declared_options(functions),
         f"    internal static readonly IReadOnlyDictionary<string, Func<JsonElement, {result}>> Calls =",
         f"        new Dictionary<string, Func<JsonElement, {result}>>",
         "        {",
-        *(entry(p, d, f) for d, f in functions),
+        *(entry(p, d, f) for _, f in functions),
         "        };",
+        "}",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def area_pins(p: Package, d: model.Domain) -> str:
+    """Return Pins.<Area>.g.cs: the delegates and the pin fields of one domain."""
+    pinned = [pin for f in d.functions for pin in pins(p, d, f)]
+    lines = [
+        f"// {model.HEADER}",
+        "#nullable enable",
+        "",
+        "using System.Collections.Generic;",
+        *(["using System.Threading.Tasks;"] if p.is_async else []),
+        f"using {p.ns};",
+        "",
+        f"namespace {p.ns}.Eval;",
+        "",
+        "// Signature pins: each delegate matches one public method of the library, so a drift in the",
+        "// library fails to compile here.",
+        *(delegate for delegate, _ in pinned),
+        "",
+        "internal static partial class Pins",
+        "{",
+        *(field for _, field in pinned),
+        "}",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def index_file(p: Package, areas: list[model.Domain]) -> str:
+    """Return Generated.g.cs: the request registry, joined from one registry per domain."""
+    result = "Task<object?>" if p.is_async else "object?"
+    lines = [
+        f"// {model.HEADER}",
+        "#nullable enable",
+        "",
+        "using System;",
+        "using System.Collections.Generic;",
+        "using System.Linq;",
+        "using System.Text.Json;",
+        *(["using System.Threading.Tasks;"] if p.is_async else []),
+        "",
+        f"namespace {p.ns}.Eval;",
+        "",
+        "// Request id -> call. Only the library error type becomes `error` (see Program.cs).",
+        "internal static class Registry",
+        "{",
+        "    // The option names each function declares: any other key is invalid_argument (C-OPT-1).",
+        "    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> DeclaredOptions =",
+        "        Merge<IReadOnlyList<string>>(",
+        *args_lines([f"{owner(d)}Registry.DeclaredOptions" for d in areas]),
+        "        );",
+        "",
+        f"    internal static readonly IReadOnlyDictionary<string, Func<JsonElement, {result}>> Calls =",
+        f"        Merge<Func<JsonElement, {result}>>(",
+        *args_lines([f"{owner(d)}Registry.Calls" for d in areas]),
+        "        );",
+        "",
+        "    private static IReadOnlyDictionary<string, T> Merge<T>(params IReadOnlyDictionary<string, T>[] areas) =>",
+        "        areas.SelectMany(area => area).ToDictionary(entry => entry.Key, entry => entry.Value);",
         "}",
         "",
     ]
@@ -284,7 +351,11 @@ def render(domains: list[model.Domain]) -> dict[str, str]:
     out: dict[str, str] = {}
     for package, p in PACKAGES.items():
         own = [d for d in domains if d.package == package]
-        out[f"{p.eval}/Generated.g.cs"] = render_file(p, own)
+        areas = [d for d in own if d.functions]
+        out[f"{p.eval}/Generated.g.cs"] = index_file(p, areas)
+        for d in areas:
+            out[f"{p.eval}/Generated.{owner(d)}.g.cs"] = area_registry(p, d)
+            out[f"{p.eval}/Pins.{owner(d)}.g.cs"] = area_pins(p, d)
         if any(d.tables for d in own):
             out.update({f"{p.lib}/{name}": text for name, text in data(p, own).items()})
     return out

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "email.isValid",
+    "domain": "email",
+    "op": "isValid",
+    "family": "contact",
+    "kind": "predicate",
+    "package": "core",
+    "inBrazilianUtils": true,
+    "status": "ship",
+    "hold": null,
+    "partialHolds": [],
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "whatwg-html-email"
+    ],
+    "note": "DEC-46: WHATWG valid e-mail address, ASCII only, no length limit beyond the 256 cap. DEC-60: no government rule."
+  }
+]

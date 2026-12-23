@@ -10,6 +10,8 @@ defmodule BrasilInterface.Apis.Registry do
   # Domain id to the module below that holds its calls.
   @names %{
     "bcbSgs" => "BcbSgs",
+    "brasilApi" => "BrasilApi",
+    "cep" => "Cep",
     "ibge" => "Ibge"
   }
   @domains Map.new(@names, fn {id, name} -> {id, Module.concat(__MODULE__, name)} end)
@@ -23,55 +25,7 @@ defmodule BrasilInterface.Apis.Registry do
       _other -> :error
     end
   end
-end
 
-defmodule BrasilInterface.Apis.Registry.BcbSgs do
-  @moduledoc false
-
-  alias BrasilInterface.BcbSgs
-
-  @spec fetch(String.t()) :: BrasilInterface.Apis.Registry.entry()
-  def fetch("bcbSgs.getSeries") do
-    call = fn [code, start_date, end_date], o ->
-      BcbSgs.get_series(code, start_date, end_date, o)
-    end
-
-    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
-  end
-
-  def fetch(_id), do: :error
-end
-
-defmodule BrasilInterface.Apis.Registry.Ibge do
-  @moduledoc false
-
-  alias BrasilInterface.Ibge
-
-  @spec fetch(String.t()) :: BrasilInterface.Apis.Registry.entry()
-  def fetch("ibge.listStates") do
-    call = fn [], o -> Ibge.list_states(o) end
-    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
-  end
-
-  def fetch("ibge.listRegions") do
-    call = fn [], o -> Ibge.list_regions(o) end
-    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
-  end
-
-  def fetch("ibge.listMunicipalities") do
-    call = fn [uf], o -> Ibge.list_municipalities(uf, o) end
-    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
-  end
-
-  def fetch("ibge.getMunicipality") do
-    call = fn [code], o -> Ibge.get_municipality(code, o) end
-    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
-  end
-
-  def fetch("ibge.getCnae") do
-    call = fn [code], o -> Ibge.get_cnae(code, o) end
-    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
-  end
-
-  def fetch(_id), do: :error
+  @spec domains() :: [String.t()]
+  def domains, do: Map.keys(@names)
 end

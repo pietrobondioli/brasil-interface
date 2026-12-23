@@ -1,0 +1,22 @@
+[
+  {
+    "id": "dataJud.searchProcess",
+    "domain": "dataJud",
+    "op": "searchProcess",
+    "family": "apis",
+    "kind": "network",
+    "package": "apis",
+    "inBrazilianUtils": false,
+    "status": "hold",
+    "hold": {
+      "decision": "DEC-55",
+      "reason": "Out: Termo v1.2 bars commercial use and redistribution."
+    },
+    "partialHolds": [],
+    "doc": "pending",
+    "provenance": "unverified",
+    "sourceStatus": null,
+    "sources": [],
+    "note": ""
+  }
+]

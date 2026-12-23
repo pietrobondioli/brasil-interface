@@ -32,6 +32,9 @@ conformance: ## Shared runner (core and apis cases), then fresh-oracle fuzz
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)/apis
 	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz $(CURDIR) --n 10000
 
-ci: install fmt lint test conformance ## Everything CI runs for this unit
+pack: ## Build both gems; fail if a runner or test module would ship (scripts/pack_check.py)
+	tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; gem build brasil_interface.gemspec --output "$$tmp/core.gem" && (cd apis && gem build brasil_interface-apis.gemspec --output "$$tmp/apis.gem") && python3 -I $(ROOT)/scripts/pack_check.py "$$tmp"/*.gem
 
-.PHONY: help install fmt lint test conformance ci
+ci: install fmt lint test conformance pack ## Everything CI runs for this unit
+
+.PHONY: help pack install fmt lint test conformance ci

@@ -3,7 +3,7 @@
 from typing import Any
 
 from tools.codegen import model, names
-from tools.codegen.langs import rust_cli
+from tools.codegen.langs import _rust_cli_mcp
 
 
 def build_cli_mcp(domains: list[model.Domain], cli_cmd_tpl: str) -> dict[str, Any]:
@@ -29,7 +29,7 @@ def build_cli_mcp(domains: list[model.Domain], cli_cmd_tpl: str) -> dict[str, An
                         "type": o.type,
                         "default": o.default,
                         "choices": o.enum_values,
-                        "mcpAllowed": not (fn.mcp_tool == "api_call" and o.name == rust_cli.STRIPPED_MCP_OPTION),
+                        "mcpAllowed": not (fn.mcp_tool == "api_call" and o.name == _rust_cli_mcp.STRIPPED_MCP_OPTION),
                     }
                 )
             commands.append(
@@ -54,15 +54,15 @@ def build_cli_mcp(domains: list[model.Domain], cli_cmd_tpl: str) -> dict[str, An
             )
 
     tools: list[dict[str, Any]] = []
-    for tool_name, (idempotent, open_world) in rust_cli.MCP_ANNOTATIONS.items():
+    for tool_name, (idempotent, open_world) in _rust_cli_mcp.MCP_ANNOTATIONS.items():
         tools.append(
             {
                 "name": tool_name,
-                "description": rust_cli.MCP_INTRO[tool_name],
+                "description": _rust_cli_mcp.MCP_INTRO[tool_name],
                 "idempotent": idempotent,
                 "openWorld": open_world,
                 "requiresNetwork": tool_name == "api_call",
-                "strippedOptions": [rust_cli.STRIPPED_MCP_OPTION] if tool_name == "api_call" else [],
+                "strippedOptions": [_rust_cli_mcp.STRIPPED_MCP_OPTION] if tool_name == "api_call" else [],
                 "functions": by_tool.get(tool_name, []),
             }
         )
