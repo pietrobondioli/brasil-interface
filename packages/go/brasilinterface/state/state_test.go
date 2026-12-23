@@ -57,9 +57,14 @@ func TestGetCodeByNameFoldsAccentsCaseAndSpaces(t *testing.T) {
 
 func TestGetTimezoneGivesTheOffsetOfEachUF(t *testing.T) {
 	t.Parallel()
+	const brasilia = "-03:00"
 	cases := []struct{ uf, want string }{
-		{"AC", "-05:00"}, {"DF", "-03:00"}, {" ms ", "-04:00"}, {"sp", "-03:00"}, {"RR", "-04:00"},
-		{"SP" + strings.Repeat(" ", 300), "-03:00"},
+		{"AC", "-05:00"},
+		{"DF", brasilia},
+		{" ms ", "-04:00"},
+		{"sp", brasilia},
+		{"RR", "-04:00"},
+		{"SP" + strings.Repeat(" ", 300), brasilia},
 	}
 	for _, c := range cases {
 		if got, err := state.GetTimezone(c.uf); err != nil || got != c.want {

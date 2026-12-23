@@ -60,8 +60,9 @@ class PassportTest {
     BrasilInterfaceException newline =
         assertThrows(BrasilInterfaceException.class, () -> Passport.parse("F\n123456"));
     assertEquals("passport.R2", newline.getRule());
+    String emoji = new String(Character.toChars(0x1F600));
     BrasilInterfaceException astral =
-        assertThrows(BrasilInterfaceException.class, () -> Passport.parse("\uD83D\uDE001234567"));
+        assertThrows(BrasilInterfaceException.class, () -> Passport.parse(emoji + "1234567"));
     assertEquals("passport.R2", astral.getRule());
   }
 
