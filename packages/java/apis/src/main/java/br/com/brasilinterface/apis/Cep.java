@@ -38,14 +38,12 @@ public final class Cep {
   /** As {@link #getAddressInfo(String)}, with the provider and the client options. */
   public static Optional<CepAddress> getAddressInfo(
       @Nullable String value, @Nullable GetAddressInfoOptions options) {
-    if (options == null) {
-      return getAddressInfo(value);
-    }
     String fn = "cep.getAddressInfo";
-    Provider provider = options.provider();
+    Provider provider = options == null ? Provider.VIA_CEP : options.provider();
     boolean brasilApi = provider == Provider.BRASIL_API;
     Http.Client client =
-        Http.clientOf(fn, brasilApi ? BRASIL_API : VIA_CEP, options.clientOptions());
+        Http.clientOf(
+            fn, brasilApi ? BRASIL_API : VIA_CEP, options == null ? null : options.clientOptions());
     String key = cepOf(fn, value);
     if (brasilApi) {
       return Http.getJsonOr404(client, "/api/cep/v2/" + key, null)

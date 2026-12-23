@@ -277,5 +277,9 @@ public class BrasilApiTests
         using var cnpj = new Script(Script.Reply(200, CnpjJson.Replace("\"70073901\"", "\"1234567\"", StringComparison.Ordinal)));
         error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.CnpjAsync("00000000000191", null, cnpj.Http));
         Assert.Equal(ApiErrorKind.Upstream, error.Kind);
+
+        using var letter = new Script(Script.Reply(200, CnpjJson.Replace("\"70073901\"", "\"7007390x\"", StringComparison.Ordinal)));
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.CnpjAsync("00000000000191", null, letter.Http));
+        Assert.Equal(ApiErrorKind.Upstream, error.Kind);
     }
 }

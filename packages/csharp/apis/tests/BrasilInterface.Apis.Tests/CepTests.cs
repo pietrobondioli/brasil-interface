@@ -202,6 +202,21 @@ public class CepTests
         error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetInfoByAddressAsync("SP", "Sao", (char)0xDC00 + "Paulista", null, script.Http));
         Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
         Assert.Equal("street", error.Field);
+
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetInfoByAddressAsync("SP", "Sao" + (char)0xD800, "Paulista", null, script.Http));
+        Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
+        Assert.Equal("city", error.Field);
+        Assert.Empty(script.Uris);
+    }
+
+    [Fact]
+    public async Task AMissingCityIsInvalidInputBeforeAnyRequest()
+    {
+        using var script = new Script();
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetInfoByAddressAsync("SP", null, "Paulista", null, script.Http));
+        Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
+        Assert.Equal("city", error.Field);
+        Assert.Equal("cep.R13", error.Rule);
         Assert.Empty(script.Uris);
     }
 
