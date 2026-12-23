@@ -14,5 +14,10 @@ defmodule BrasilInterface.Apis.Registry.BcbSgs do
     {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
   end
 
+  def fetch("bcbSgs.selic") do
+    call = fn [start_date, end_date], o -> BcbSgs.selic(start_date, end_date, o) end
+    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+  end
+
   def fetch(_id), do: :error
 end

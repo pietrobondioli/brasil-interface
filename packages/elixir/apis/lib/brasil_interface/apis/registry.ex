@@ -9,6 +9,8 @@ defmodule BrasilInterface.Apis.Registry do
 
   # Domain id to the module below that holds its calls.
   @names %{
+    "bcbFocus" => "BcbFocus",
+    "bcbPtax" => "BcbPtax",
     "bcbSgs" => "BcbSgs",
     "brasilApi" => "BrasilApi",
     "cep" => "Cep",
