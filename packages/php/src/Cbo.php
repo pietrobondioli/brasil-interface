@@ -12,9 +12,6 @@ final class Cbo
 {
     private const HYPHEN_AT = 4; // the printed form NNNN-NN has its hyphen here (cbo.R2, DEC-122)
 
-    /** @var array<array-key, string>|null the title of each code, built on first use */
-    private static ?array $titles = null;
-
     /** Whether the value is one of the 2,694 codes of the CBO 2002 list (cbo.R1 to cbo.R3). Never throws for the value. */
     public static function isValid(string $value): bool
     {
@@ -93,8 +90,8 @@ final class Cbo
     /** The record of a code of the list, or null when it is not there. */
     private static function find(string $code): ?CboInfo
     {
-        self::$titles ??= \array_column(CboData::CBO, 1, 0);
+        $row = CboData::CBO[$code] ?? null;
 
-        return isset(self::$titles[$code]) ? new CboInfo($code, self::$titles[$code]) : null;
+        return $row === null ? null : new CboInfo($row[0], $row[1]);
     }
 }

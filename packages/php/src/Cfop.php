@@ -19,9 +19,6 @@ final class Cfop
     private const PATTERN = '/\A[0-9]{4}\z/';
     private const MASK = 'd.ddd';
 
-    /** @var array<string, CfopInfo>|null the record of each code without its dot, built on first use */
-    private static ?array $rowsByCode = null;
-
     /**
      * Whether the value is one of the 619 codes of the table (cfop.R3).
      */
@@ -57,20 +54,9 @@ final class Cfop
         if ($s === null) {
             return null;
         }
-        return self::rowsByCode()[$s] ?? null;
-    }
+        $row = CfopData::CFOP[\substr_replace($s, '.', 1, 0)] ?? null;
 
-    /** @return array<string, CfopInfo> */
-    private static function rowsByCode(): array
-    {
-        if (self::$rowsByCode === null) {
-            self::$rowsByCode = [];
-            foreach (CfopData::CFOP as [$code, $description, $direction, $destination]) {
-                self::$rowsByCode[\str_replace('.', '', $code)] = new CfopInfo($code, $description, $direction, $destination);
-            }
-        }
-
-        return self::$rowsByCode;
+        return $row === null ? null : new CfopInfo($row[0], $row[1], $row[2], $row[3]);
     }
 
     /** The canonical code, or invalid_input naming the rule of the first check the value fails. */

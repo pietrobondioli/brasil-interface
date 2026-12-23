@@ -305,6 +305,61 @@ def test_table_lines_types_a_row_cell_as_string_when_no_row_is_absent() -> None:
     assert php.table_lines("cities", table)[0] == "    /** the rule: code. @var list<array{string}> */"
 
 
+def test_table_lines_keys_a_row_table_by_each_key_column_and_skips_a_null_key() -> None:
+    table = model.RowTable("the rule", ["ispb", "code"], [["1", "001"], ["2", None]], large=False)
+    assert php.table_lines("banks", table, ("ispb", "code")) == [
+        "    /** the rule: keyed by ispb. @var array<array-key, array{string, string|null}> */",
+        "    public const BANKS = [",
+        "        '1' => ['1', '001'],",
+        "        '2' => ['2', null],",
+        "    ];",
+        "",
+        "    /** the rule: keyed by code. @var array<array-key, array{string, string|null}> */",
+        "    public const BANKS_BY_CODE = [",
+        "        '001' => ['1', '001'],",
+        "    ];",
+        "",
+    ]
+
+
+def test_table_lines_refuses_a_repeated_key() -> None:
+    table = model.RowTable("the rule", ["code"], [["DF"], ["DF"]], large=False)
+    with pytest.raises(SystemExit, match="repeats"):
+        php.table_lines("cities", table, ("code",))
+
+
+def test_table_lines_refuses_a_key_that_is_not_text() -> None:
+    table = model.RowTable("the rule", ["code"], [[["DF"]]], large=False)
+    with pytest.raises(SystemExit, match="must be text"):
+        php.table_lines("cities", table, ("code",))
+
+
+def test_municipality_groups_refuses_an_area_code_with_no_municipality() -> None:
+    muni = model.RowTable("the rule", ["code", "name", "uf"], [["1100015", "A", "RO"]], large=False)
+    areas = model.RowTable(
+        "the rule", ["code", "ddd", "uf"], [["1100015", "69", "RO"], ["9999999", "69", "RO"]], large=False
+    )
+    with pytest.raises(SystemExit, match=r"9999999'.*does not have"):
+        php.municipality_groups(muni, areas)
+
+
+def test_municipality_groups_gives_the_codes_of_each_uf_and_ddd_in_table_order() -> None:
+    muni_rows: list[list[str | list[str] | None]] = [["1100015", "A", "RO"], ["1100023", "B", "RO"]]
+    muni = model.RowTable("the rule", ["code", "name", "uf"], muni_rows, large=False)
+    codes = ("1100015", "1100023")
+    areas = model.RowTable("the rule", ["code", "ddd", "uf"], [[c, "69", "RO"] for c in codes], large=False)
+    assert php.municipality_groups(muni, areas) == [
+        ("CODES_BY_UF", {"RO": ["1100015", "1100023"]}),
+        ("CODES_BY_DDD", {"69": ["1100015", "1100023"]}),
+    ]
+
+
+def test_grouped_refuses_an_area_table_that_is_a_key_map() -> None:
+    d = make_domain(domain_id="areaCode", data={"areaCodes": {"rule": "the rule", "values": {"DF": "x"}}})
+    with pytest.raises(SystemExit, match=r"must have rows"):
+        php.grouped(d)
+
+
 def test_data_file_holds_one_constant_per_table_in_its_own_class() -> None:
     d = make_domain(data={"uf_names": {"rule": "the rule", "values": {"DF": "x"}}})
     assert php.data_file(CORE, d).endswith(
