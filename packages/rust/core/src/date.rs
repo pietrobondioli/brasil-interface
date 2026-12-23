@@ -212,6 +212,15 @@ mod tests {
     use super::*;
 
     #[test]
+    fn convert_to_words_writes_an_existing_date_and_rejects_the_rest() {
+        assert_eq!(
+            convert_to_words("2024-03-02").unwrap(),
+            "dois de março de dois mil e vinte e quatro"
+        );
+        assert!(convert_to_words("2024-04-31").is_err());
+    }
+
+    #[test]
     fn easter_matches_known_dates() {
         for (year, date) in [
             (1583, "1583-04-10"),
