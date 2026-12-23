@@ -160,11 +160,11 @@ void main() {
     expect(respond('not json'), {'crash': contains('FormatException')});
   });
 
-  test('a predicate answers false for a text argument that is not a string, not a crash', () {
+  test('a predicate is false for a non-string, not a crash', () {
     expect(respond('{"fn": "cpf.isValid", "args": [1]}'), {'returns': false});
   });
 
-  test('format raises invalid_input for a text argument that is not a string, not a crash', () {
+  test('format raises invalid_input for a non-string, not a crash', () {
     expect(respond('{"fn": "cpf.format", "args": [1]}'), {
       'error': {
         'kind': 'invalid_input',

@@ -12,7 +12,7 @@ const Map<String, List<String>> cnoDeclared = {
 /// The entries of cno, by function id.
 final Map<String, Entry> cnoEntries = {
   'cno.isValid': (a, o) {
-    if (a.length > 0 && a[0] is! String) return false;
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'cno.isValid', 'value');
     return cno.isValid(arg0);
   },

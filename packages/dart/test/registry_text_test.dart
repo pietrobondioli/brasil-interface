@@ -21,13 +21,16 @@ void main() {
     }
   });
 
-  test('a predicate answers false for a text argument that is not a string (C-SIG-1)', () {
+  test('a predicate is false for a non-string value (C-SIG-1)', () {
     for (final v in <Object?>[1, null]) {
-      expect(registry['cpf.isValid']!([v], const Options('cpf.isValid', {})), isFalse);
+      expect(
+        registry['cpf.isValid']!([v], const Options('cpf.isValid', {})),
+        isFalse,
+      );
     }
   });
 
-  test('format and parse raise invalid_input for a text argument that is not a string (C-NORM-1)', () {
+  test('format and parse refuse a non-string (C-NORM-1)', () {
     for (final fn in ['cpf.format', 'cpf.parse']) {
       for (final v in <Object?>[1, null]) {
         expect(

@@ -31,12 +31,12 @@ func IsValid(v string) bool {
 	return !strings.HasPrefix(n, "00") && n[8:] == checkDigit(n[:8])
 }
 
-// Format returns the 9-digit canonical form (suframa.R3). It checks the shape and the 00 prefix (suframa.R4, suframa.R7).
+// Format returns the 9-digit canonical form (suframa.R3). It checks the shape and the 00 prefix (R4, R7).
 func Format(v string) (string, error) {
 	return canonical("suframa.format", v)
 }
 
-// Parse returns the 9-digit canonical form (suframa.R3). It checks the shape and the 00 prefix (suframa.R4, suframa.R7).
+// Parse returns the 9-digit canonical form (suframa.R3). It checks the shape and the 00 prefix (R4, R7).
 func Parse(v string) (string, error) {
 	return canonical("suframa.parse", v)
 }

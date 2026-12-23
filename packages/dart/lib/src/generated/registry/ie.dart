@@ -23,7 +23,7 @@ final Map<String, Entry> ieEntries = {
       );
     }
     final mode = ie.Mode.values.byName(modeName);
-    if (a.length > 0 && a[0] is! String) return false;
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'ie.isValid', 'value');
     final arg1 = readText(a, 1, 'ie.isValid', 'uf');
     return ie.isValid(arg0, arg1, mode: mode);

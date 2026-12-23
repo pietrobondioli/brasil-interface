@@ -58,7 +58,10 @@ fn suframa_format_and_parse_pad_eight_digits_to_nine() -> TestResult {
         stdout_of(&["suframa", "parse", "12345678"], 0)?,
         "012345678\n"
     );
-    assert_eq!(error_kind(&["suframa", "parse", "1234.5678"])?, "invalid_input");
+    assert_eq!(
+        error_kind(&["suframa", "parse", "1234.5678"])?,
+        "invalid_input"
+    );
     Ok(())
 }
 

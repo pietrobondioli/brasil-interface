@@ -13,7 +13,7 @@ const Map<String, List<String>> suframaDeclared = {
 /// The entries of suframa, by function id.
 final Map<String, Entry> suframaEntries = {
   'suframa.isValid': (a, o) {
-    if (a.length > 0 && a[0] is! String) return false;
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'suframa.isValid', 'value');
     return suframa.isValid(arg0);
   },

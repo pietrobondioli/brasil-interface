@@ -47,7 +47,7 @@ pix_code.PixCodeInput _pixCodeInput(Map<String, Object?> r, String fn) {
 /// The entries of pixCode, by function id.
 final Map<String, Entry> pixCodeEntries = {
   'pixCode.isValid': (a, o) {
-    if (a.length > 0 && a[0] is! String) return false;
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'pixCode.isValid', 'value');
     return pix_code.isValid(arg0);
   },

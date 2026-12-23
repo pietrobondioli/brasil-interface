@@ -12,7 +12,7 @@ const Map<String, List<String>> legalProcessDeclared = {
 /// The entries of legalProcess, by function id.
 final Map<String, Entry> legalProcessEntries = {
   'legalProcess.isValid': (a, o) {
-    if (a.length > 0 && a[0] is! String) return false;
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'legalProcess.isValid', 'value');
     return legal_process.isValid(arg0);
   },

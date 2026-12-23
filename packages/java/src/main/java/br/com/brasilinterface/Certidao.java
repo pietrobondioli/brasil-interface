@@ -45,7 +45,8 @@ public final class Certidao {
           "certidao.R4",
           "certidao.getInfo: wrong check digits");
     }
-    return new CertidaoInfo(s.substring(0, 6), s.substring(6, 7), s.substring(7, 14), s.substring(14));
+    return new CertidaoInfo(
+        s.substring(0, 6), s.substring(6, 7), s.substring(7, 14), s.substring(14));
   }
 
   /** The 16 digits, with the book (certidao.R3) checked. Throws {@code invalid_input}. */

@@ -23,8 +23,10 @@ final class _Scripted implements Random {
 }
 
 void main() {
-  test('isValid answers false, not an error, for a value that is not a string (C-SIG-1)', () {
-    expect(respond('{"fn":"cpf.isValid","args":[52998224725]}'), {'returns': false});
+  test('isValid is false for a value that is not a string (C-SIG-1)', () {
+    expect(respond('{"fn":"cpf.isValid","args":[52998224725]}'), {
+      'returns': false,
+    });
   });
 
   test('draws again when the first base is one repeated digit', () {

@@ -1,5 +1,7 @@
 module BrasilInterface
   module Suframa
+    private def self.shaped: (String fn, value value) -> String
+    private def shaped: (String fn, value value) -> String
     private def self.nine: (String digits) -> String
     private def nine: (String digits) -> String
     private def self.check_digit: (String body) -> String

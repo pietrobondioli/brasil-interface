@@ -47,7 +47,9 @@ export function isValid(value: string): boolean {
 function shaped(fn: string, value: string): string {
   const s = nine(canonicalOrThrow(fn, value, SHAPE));
   if (s.startsWith("00")) {
-    throw new BrasilInterfaceError("invalid_input", fn, `${fn}: value starts with 00`, { rule: "suframa.R4" });
+    throw new BrasilInterfaceError("invalid_input", fn, `${fn}: value starts with 00`, {
+      rule: "suframa.R4",
+    });
   }
   return s;
 }

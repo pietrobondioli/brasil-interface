@@ -12,7 +12,7 @@ const Map<String, List<String>> cnsDeclared = {
 /// The entries of cns, by function id.
 final Map<String, Entry> cnsEntries = {
   'cns.isValid': (a, o) {
-    if (a.length > 0 && a[0] is! String) return false;
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'cns.isValid', 'value');
     return cns.isValid(arg0);
   },

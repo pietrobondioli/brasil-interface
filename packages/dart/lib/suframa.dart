@@ -38,7 +38,7 @@ String _ruleOf(String value) {
   return t != null && _symbol.hasMatch(t) ? 'suframa.R2' : 'suframa.R1';
 }
 
-/// The 9 digits of [fn]'s [value], or `invalid_input` naming R4 for a `00` prefix (C-SIG-2).
+/// The 9 digits of [fn]'s [value]; a `00` prefix is invalid_input (R4).
 String _shaped(String fn, String value) {
   final n = _nine(_canonical(fn, value));
   if (n.startsWith('00')) {

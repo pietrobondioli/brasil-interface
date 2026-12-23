@@ -26,7 +26,7 @@ final Map<String, Entry> voterIdEntries = {
       );
     }
     final mode = voter_id.Mode.values.byName(modeName);
-    if (a.length > 0 && a[0] is! String) return false;
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'voterId.isValid', 'value');
     return voter_id.isValid(arg0, mode: mode);
   },

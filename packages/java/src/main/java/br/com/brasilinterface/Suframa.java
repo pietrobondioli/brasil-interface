@@ -46,7 +46,8 @@ public final class Suframa {
   private static String shaped(String fn, @Nullable String value) {
     String n = nine(canonical(fn, value));
     if (n.startsWith("00")) {
-      throw new BrasilInterfaceException(ErrorKind.INVALID_INPUT, fn, "suframa.R4", fn + ": starts with 00");
+      throw new BrasilInterfaceException(
+          ErrorKind.INVALID_INPUT, fn, "suframa.R4", fn + ": starts with 00");
     }
     return n;
   }

@@ -14,7 +14,7 @@ const Map<String, List<String>> rgDeclared = {
 final Map<String, Entry> rgEntries = {
   'rg.isValid': (a, o) {
     final checkDigit = o.read('checkDigit', true);
-    if (a.length > 0 && a[0] is! String) return false;
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'rg.isValid', 'value');
     final arg1 = readText(a, 1, 'rg.isValid', 'uf');
     return rg.isValid(arg0, arg1, checkDigit: checkDigit);

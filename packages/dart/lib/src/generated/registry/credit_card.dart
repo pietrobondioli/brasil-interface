@@ -8,7 +8,7 @@ const Map<String, List<String>> creditCardDeclared = {'creditCard.isValid': []};
 /// The entries of creditCard, by function id.
 final Map<String, Entry> creditCardEntries = {
   'creditCard.isValid': (a, o) {
-    if (a.length > 0 && a[0] is! String) return false;
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'creditCard.isValid', 'value');
     return credit_card.isValid(arg0);
   },

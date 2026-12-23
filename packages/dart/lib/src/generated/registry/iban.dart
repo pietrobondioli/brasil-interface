@@ -21,7 +21,7 @@ Map<String, Object?> _jsonIbanInfo(iban.IbanInfo r) => {
 /// The entries of iban, by function id.
 final Map<String, Entry> ibanEntries = {
   'iban.isValid': (a, o) {
-    if (a.length > 0 && a[0] is! String) return false;
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'iban.isValid', 'value');
     return iban.isValid(arg0);
   },

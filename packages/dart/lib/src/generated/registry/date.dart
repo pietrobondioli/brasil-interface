@@ -18,7 +18,7 @@ Map<String, Object?> _jsonHoliday(date.Holiday r) => {
 final Map<String, Entry> dateEntries = {
   'date.isHoliday': (a, o) {
     final uf = o.read<String?>('uf', null);
-    if (a.length > 0 && a[0] is! String) return false;
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'date.isHoliday', 'date');
     return date.isHoliday(arg0, uf: uf);
   },

@@ -186,7 +186,7 @@ def registry_entry(p: Package, d: model.Domain, f: model.Function) -> list[str]:
     read_opts = [line for o in f.options for line in option_lines(d, f, o)]
     if f.kind == "predicate" and f.params and SCALARS.get(f.params[0]["type"]) == "String":
         # C-SIG-1: a predicate answers false for a value that is not a string, after its option checks (C-SIG-12)
-        lines = [*read_opts, "if (a.length > 0 && a[0] is! String) return false;", *read_args]
+        lines = [*read_opts, "if (a.isNotEmpty && a[0] is! String) return false;", *read_args]
     else:
         lines = [*read_args, *read_opts]
     args = [f"arg{i}" for i in range(len(f.params))] + [

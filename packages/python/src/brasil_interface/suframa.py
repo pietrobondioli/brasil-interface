@@ -51,10 +51,15 @@ def is_valid(value: str) -> bool:
 
 
 def _shaped(fn: str, value: str) -> str:
-    """Return the 9-digit form, or raise invalid_input naming suframa.R4 for a `00` prefix (C-SIG-2)."""
+    """Return the 9-digit form; a `00` prefix raises invalid_input naming suframa.R4 (C-SIG-2)."""
     v = _nine(canonical_or_raise(fn, value, _SHAPE))
     if v.startswith("00"):
-        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, f"{fn}: value starts with 00", rule="suframa.R4")
+        raise BrasilInterfaceError(
+            ErrorKind.INVALID_INPUT,
+            fn,
+            f"{fn}: value starts with 00",
+            rule="suframa.R4",
+        )
     return v
 
 
