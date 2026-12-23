@@ -25,7 +25,8 @@ public static class Text
             return s;
         }
 
-        int width = char.IsHighSurrogate(s[0]) && s.Length > 1 && char.IsLowSurrogate(s[1]) ? 2 : 1;
+        // TextOf has rejected lone surrogates, so a high surrogate here starts a pair.
+        int width = char.IsHighSurrogate(s[0]) ? 2 : 1;
         int at = Lower.IndexOf(s[..width], StringComparison.Ordinal);
         return at < 0 ? s : Upper[at] + s[width..];
     }
