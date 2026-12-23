@@ -71,8 +71,8 @@ class NfseKeyTest < Minitest::Test
     assert_error(:invalid_input, "nfseKey.parse", "nfseKey.R2") { KEY.parse("@#{CNPJ[1..]}") }
   end
 
-  def test_a_letter_that_is_not_ascii_or_a_letter_in_a_digit_position_is_r4
-    assert_error(:invalid_input, "nfseKey.parse", "nfseKey.R4") { KEY.parse("é#{CNPJ[1..]}") }
+  def test_a_non_ascii_letter_is_r2_and_a_letter_in_a_digit_position_is_r4
+    assert_error(:invalid_input, "nfseKey.parse", "nfseKey.R2") { KEY.parse("é#{CNPJ[1..]}") }
     assert_error(:invalid_input, "nfseKey.parse", "nfseKey.R4") { KEY.parse("A#{CNPJ[1..]}") }
   end
 end

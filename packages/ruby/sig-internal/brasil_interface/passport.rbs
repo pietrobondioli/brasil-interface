@@ -1,5 +1,7 @@
 module BrasilInterface
   module Passport
+    private def self.canonical!: (String fn, value value) -> String
+    private def canonical!: (String fn, value value) -> String
     private def self.broken_rule: (value value) -> String
     private def broken_rule: (value value) -> String
     SHAPE: Normalise::Shape

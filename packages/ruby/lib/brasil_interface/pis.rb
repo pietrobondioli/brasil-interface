@@ -3,7 +3,8 @@
 module BrasilInterface
   # PIS: social integration number of a worker (pis.R1 to pis.R9).
   module Pis
-    SHAPE = Normalise::Shape.new(rule: "pis.R1", separators: " .-", pattern: /\A[0-9]{11}\z/, upper: false)
+    SHAPE = Normalise::Shape.new(rule: "pis.R1", separators: " .-", pattern: /\A[0-9]{11}\z/, upper: false,
+      steps: Normalise::Steps.new(symbol: "pis.R2", alphabet: "pis.R1", length: "pis.R1", chars: /[0-9]/))
     MASK = "ddd.ddddd.dd-d"
     W = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2].freeze
 

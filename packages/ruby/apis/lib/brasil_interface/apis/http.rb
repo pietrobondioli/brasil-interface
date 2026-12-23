@@ -36,13 +36,26 @@ module BrasilInterface
 
       module_function
 
-      # The client of a call. A bad option value is invalid_argument naming it, before any request (C-NET-2).
-      def client(fn, default_url, base_url: default_url, timeout: DEFAULT_TIMEOUT, user_agent: USER_AGENT)
-        raise ApiError.bad_argument(fn, "baseUrl", "C-NET-2", "baseUrl must be an absolute http or https URL") unless absolute_http?(base_url)
-        raise ApiError.bad_argument(fn, "timeout", "C-NET-2", "timeout must be above 0") unless timeout.is_a?(Numeric) && timeout.positive?
-        raise ApiError.bad_argument(fn, "userAgent", "C-NET-2", "userAgent must be printable ASCII") unless AGENT.match?(text(user_agent).to_s)
+      # The client of a call. A null option is not given (DEC-334). A wrong type is invalid_argument (C-OPT-2) and a bad
+      # value is C-NET-2, both before any request.
+      def client(fn, default_url, base_url: nil, timeout: nil, user_agent: nil)
+        url = option(fn, "baseUrl", base_url, default_url)
+        agent = option(fn, "userAgent", user_agent, USER_AGENT)
+        seconds = timeout.nil? ? DEFAULT_TIMEOUT : timeout
+        raise ApiError.bad_argument(fn, "timeout", "C-OPT-2", "timeout must be a number of seconds") unless [Integer, Float].include?(seconds.class)
+        raise ApiError.bad_argument(fn, "timeout", "C-NET-2", "timeout must be above 0") unless seconds.positive? && seconds.finite?
+        raise ApiError.bad_argument(fn, "baseUrl", "C-NET-2", "baseUrl must be an absolute http or https URL") unless absolute_http?(url)
+        raise ApiError.bad_argument(fn, "userAgent", "C-NET-2", "userAgent must be printable ASCII") unless AGENT.match?(text(agent).to_s)
 
-        Client.new(fn:, base_url: base_url.delete_suffix("/"), timeout: [timeout, LONGEST_TIMEOUT].min, user_agent:)
+        Client.new(fn:, base_url: url.delete_suffix("/"), timeout: [seconds, LONGEST_TIMEOUT].min, user_agent: agent)
+      end
+
+      # The text of an option, or `default` when it is not given. Any other type is invalid_argument (C-OPT-2).
+      def option(fn, name, value, default)
+        return default if value.nil?
+        raise ApiError.bad_argument(fn, name, "C-OPT-2", "#{name} must be a string") unless value.is_a?(String)
+
+        value
       end
 
       # `value` as valid UTF-8 text, or nil when it is not a string of valid UTF-8 (C-NORM-1).

@@ -1,12 +1,25 @@
 module BrasilInterface
   module Normalise
+    class Steps < Data
+      attr_reader symbol: String
+      attr_reader alphabet: String
+      attr_reader length: String
+      attr_reader chars: Regexp
+      attr_reader size: Integer?
+
+      def initialize: (symbol: String, alphabet: String, length: String, chars: Regexp, ?size: Integer?) -> void
+      def self.new: (symbol: String, alphabet: String, length: String, chars: Regexp, ?size: Integer?) -> instance
+    end
+
     class Shape < Data
       attr_reader separators: String
       attr_reader pattern: Regexp
       attr_reader upper: bool
       attr_reader rule: String
+      attr_reader steps: Steps?
 
-      def self.new: (separators: String, pattern: Regexp, upper: bool, rule: String) -> instance
+      def initialize: (separators: String, pattern: Regexp, rule: String, ?upper: bool, ?steps: Steps?) -> void
+      def self.new: (separators: String, pattern: Regexp, rule: String, ?upper: bool, ?steps: Steps?) -> instance
     end
 
     MAX_CODE_POINTS: Integer
@@ -21,8 +34,10 @@ module BrasilInterface
     def self?.bounded: (value value) -> String?
     def self?.collapse: (value value) -> String?
     def self?.fold: (value value) -> String?
+    def self?.folded: (value value, Shape shape) -> String?
     def self?.canonical: (value value, Shape shape) -> String?
-    def self?.canonical!: (String fn, value value, Shape shape, ?String rule) -> String
+    def self?.broken_rule: (value value, Shape shape) -> String
+    def self?.canonical!: (String fn, value value, Shape shape) -> String
     def self?.uf: (String fn, value value, ?String rule) -> String
   end
 end

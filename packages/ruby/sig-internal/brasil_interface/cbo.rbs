@@ -1,7 +1,7 @@
 module BrasilInterface
   module Cbo
     HYPHEN_AT: Integer
-    LETTER_OR_NUMBER: Regexp
+    ASCII_ALNUM: Regexp
     SIX_DIGITS: Regexp
 
     private def self.find_row: (String? key) -> [String, String]?

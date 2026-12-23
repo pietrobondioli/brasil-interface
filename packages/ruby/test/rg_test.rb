@@ -69,13 +69,13 @@ class RgTest < Minitest::Test
   end
 
   def test_an_unknown_uf_is_invalid_argument
-    assert_error(:invalid_argument, "rg.isValid", "rg.R1", field: "uf") { RG.valid?("12.030.001-1", "XX") }
-    assert_error(:invalid_argument, "rg.isValid", "rg.R1", field: "uf") { RG.valid?("12.030.001-1", nil) }
-    assert_error(:invalid_argument, "rg.isValid", "rg.R1", field: "uf") { RG.valid?("12.030.001-1", 5) }
+    assert_error(:invalid_argument, "rg.isValid", "C-NORM-9", field: "uf") { RG.valid?("12.030.001-1", "XX") }
+    assert_error(:invalid_argument, "rg.isValid", "C-NORM-9", field: "uf") { RG.valid?("12.030.001-1", nil) }
+    assert_error(:invalid_argument, "rg.isValid", "C-NORM-9", field: "uf") { RG.valid?("12.030.001-1", 5) }
   end
 
   def test_a_check_digit_option_that_is_not_a_bool_is_invalid_argument
-    assert_error(:invalid_argument, "rg.isValid", "rg.R9", field: "checkDigit") do
+    assert_error(:invalid_argument, "rg.isValid", "C-OPT-2", field: "checkDigit") do
       RG.valid?("12.030.001-1", "SP", check_digit: "yes")
     end
   end
@@ -111,11 +111,11 @@ class RgTest < Minitest::Test
   end
 
   def test_format_checks_the_uf_first
-    assert_error(:invalid_argument, "rg.format", "rg.R1", field: "uf") { RG.format("", "XX") }
+    assert_error(:invalid_argument, "rg.format", "C-NORM-9", field: "uf") { RG.format("", "XX") }
   end
 
   def test_parse_checks_the_uf_first
-    assert_error(:invalid_argument, "rg.parse", "rg.R1", field: "uf") { RG.parse("", nil) }
+    assert_error(:invalid_argument, "rg.parse", "C-NORM-9", field: "uf") { RG.parse("", nil) }
   end
 
   def test_parse_returns_the_canonical_form
@@ -171,10 +171,10 @@ class RgTest < Minitest::Test
   end
 
   def test_generate_names_a_uf_that_is_not_one_of_the_27
-    assert_error(:invalid_argument, "rg.generate", "rg.R1", field: "uf") { RG.generate(uf: "XX") }
+    assert_error(:invalid_argument, "rg.generate", "C-NORM-9", field: "uf") { RG.generate(uf: "XX") }
   end
 
   def test_generate_rejects_a_bad_formatted_option
-    assert_error(:invalid_argument, "rg.generate", "rg.R10", field: "formatted") { RG.generate(formatted: "yes") }
+    assert_error(:invalid_argument, "rg.generate", "C-OPT-2", field: "formatted") { RG.generate(formatted: "yes") }
   end
 end

@@ -23,11 +23,17 @@ class ApisEvalTest < Minitest::Test
   end
 
   def test_options_that_are_not_an_object_are_invalid_argument_naming_options
-    %w[[] null "x"].each do |options|
+    %w[[] "x"].each do |options|
       response = run_line(%({"fn":"ibge.listRegions","args":[],"options":#{options}}))
 
       assert_equal "options", response.dig("error", "field"), options
     end
+  end
+
+  def test_a_null_options_object_is_not_given
+    response = with_reply(ok("[]")) { run_line('{"fn":"ibge.listRegions","args":[],"options":null}') }
+
+    assert_equal({"returns" => []}, response)
   end
 
   def test_a_base_url_that_is_not_absolute_http_is_invalid_argument_before_any_request

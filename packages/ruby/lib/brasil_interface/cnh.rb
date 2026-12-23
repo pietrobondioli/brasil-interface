@@ -3,7 +3,8 @@
 module BrasilInterface
   # CNH: national driving licence number (cnh.R1 to cnh.R11).
   module Cnh
-    SHAPE = Normalise::Shape.new(rule: "cnh.R1", separators: " ", pattern: /\A[0-9]{11}\z/, upper: false)
+    SHAPE = Normalise::Shape.new(rule: "cnh.R1", separators: " ", pattern: /\A[0-9]{11}\z/, upper: false,
+      steps: Normalise::Steps.new(symbol: "cnh.R3", alphabet: "cnh.R2", length: "cnh.R1", chars: /[0-9]/))
     W_DV1 = [9, 8, 7, 6, 5, 4, 3, 2, 1].freeze
     W_DV2 = [1, 2, 3, 4, 5, 6, 7, 8, 9].freeze
 

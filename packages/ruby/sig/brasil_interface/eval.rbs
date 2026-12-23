@@ -2,6 +2,7 @@ module BrasilInterface
   module Eval
     NO_ARGS: Array[value]
     NO_OPTIONS: Hash[String, value]
+    INT64: Range[Integer]
     ENUM_OPTIONS: Array[String]
 
     def self?.run: (IO | StringIO input, IO | StringIO output) -> void
@@ -9,5 +10,6 @@ module BrasilInterface
     def self?.error_body: (Error error) -> Hash[Symbol, value]
     def self?.options: (String fn, value given, Array[String] names) -> Hash[Symbol, value]
     def self?.to_wire: (value | Data value) -> value
+    def self?.args: (Array[value] list) -> Array[value]
   end
 end

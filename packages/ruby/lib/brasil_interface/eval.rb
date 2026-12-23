@@ -35,7 +35,7 @@ module BrasilInterface
 
       callable, names = entry
       opts = options(fn, req.fetch("options", NO_OPTIONS), names)
-      {returns: to_wire(callable.call(req.fetch("args", NO_ARGS), opts))}
+      {returns: to_wire(callable.call(args(req.fetch("args", NO_ARGS)), opts))}
     rescue Error => e
       {error: error_body(e)}
     rescue => e
@@ -47,15 +47,24 @@ module BrasilInterface
       {kind: error.kind.to_s, function: error.function, message: error.message, rule: error.rule, field: error.field}
     end
 
-    # Options must be an object, and unknown keys are invalid_argument naming the key (C-OPT-1).
-    # Option names become snake_case keywords.
+    # Options must be an object, and unknown keys are invalid_argument naming the key (C-OPT-1). A null object or a
+    # null value is not given (DEC-334). Option names become snake_case keywords.
     def options(fn, given, names)
+      given = NO_OPTIONS if given.nil?
       raise Error.bad_argument(fn, "options", "C-OPT-1", "options must be an object") unless given.is_a?(Hash)
 
       unknown = given.keys - names
       raise Error.bad_argument(fn, unknown.first, "C-OPT-1", "unknown option #{unknown.first}") unless unknown.empty?
 
       given.to_h { |k, v| [Wire.snake(k), (ENUM_OPTIONS.include?(k) && v.is_a?(String)) ? v.to_sym : v] }
+    end
+
+    # The int64 range that a whole number is saturated to (DEC-336).
+    INT64 = (-(2**63))..(2**63 - 1) #: Range[Integer]
+
+    # The arguments, with each whole Float (2.0, 1e20) read as an Integer, so the library's own range rule answers.
+    def args(list)
+      list.map { |v| (v.is_a?(Float) && v.finite? && v.truncate == v) ? v.clamp(INT64.begin, INT64.end).to_i : v }
     end
 
     # Records become lowerCamel objects (C-NAME-5), also inside lists and other records.

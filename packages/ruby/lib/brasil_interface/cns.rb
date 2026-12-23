@@ -4,7 +4,8 @@ module BrasilInterface
   # Cns: the Brazilian health card number, 15 digits, definitive (first digit 1 or 2) or provisional (7, 8 or 9)
   # (cns.R1 to cns.R7).
   module Cns
-    SHAPE = Normalise::Shape.new(rule: "cns.R1", separators: " ", pattern: /\A[0-9]{15}\z/, upper: false)
+    SHAPE = Normalise::Shape.new(rule: "cns.R1", separators: " ", pattern: /\A[0-9]{15}\z/, upper: false,
+      steps: Normalise::Steps.new(symbol: "cns.R2", alphabet: "cns.R2", length: "cns.R1", chars: /[0-9]/, size: 15))
     WEIGHTS = [15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1].freeze
 
     module_function
@@ -16,16 +17,10 @@ module BrasilInterface
     end
 
     # Return the 15 canonical digits, with no mask (DEC-105). Checks the shape only.
-    def format(value) = Normalise.canonical!("cns.format", value, SHAPE, broken_rule(value))
+    def format(value) = Normalise.canonical!("cns.format", value, SHAPE)
 
     # Return the 15-digit canonical form. Checks the shape only.
-    def parse(value) = Normalise.canonical!("cns.parse", value, SHAPE, broken_rule(value))
-
-    # cns.R2 for a character that is not a digit, else cns.R1 (the length).
-    def broken_rule(value)
-      rest = Normalise.bounded(value).to_s.delete(" ")
-      rest.match?(/[^0-9]/) ? "cns.R2" : "cns.R1"
-    end
+    def parse(value) = Normalise.canonical!("cns.parse", value, SHAPE)
 
     # The first digit names the type (DEC-104): 1 or 2 is definitive, 7, 8 or 9 provisional.
     def checks_ok?(s)
@@ -46,7 +41,7 @@ module BrasilInterface
       end
     end
 
-    private_class_method :broken_rule, :checks_ok?, :definitive_ok?
+    private_class_method :checks_ok?, :definitive_ok?
     private_constant :SHAPE, :WEIGHTS
   end
 end
