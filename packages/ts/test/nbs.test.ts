@@ -24,7 +24,7 @@ describe("nbs", () => {
 
   it("gives false, not a throw, for a value that is not a string or is over 256 characters", () => {
     expect(nbs.isValid(null as unknown as string)).toBe(false);
-    expect(nbs.isValid("1".repeat(257))).toBe(false);
+    expect(nbs.isValid(`1.0101.11.00${" ".repeat(245)}`)).toBe(false);
   });
 
   it("returns the code and the title of a code", () => {
@@ -50,14 +50,17 @@ describe("nbs", () => {
     expect(nbs.format(" 1.0101.11.00 ")).toBe("1.0101.11.00");
     expect(nbs.format("1.0402.11.10")).toBe("1.0402.11.10");
     expect(thrown(() => nbs.format("1.0101.11"))).toMatchObject({
+      function: "nbs.format",
       kind: "invalid_input",
       rule: "nbs.R4",
     });
     expect(thrown(() => nbs.format("2.0101.11.00"))).toMatchObject({
+      function: "nbs.format",
       kind: "invalid_input",
       rule: "nbs.R4",
     });
     expect(thrown(() => nbs.format(null as unknown as string))).toMatchObject({
+      function: "nbs.format",
       kind: "invalid_input",
       rule: "nbs.R4",
     });
@@ -67,6 +70,7 @@ describe("nbs", () => {
     expect(nbs.parse("1.0101.11.00")).toBe("101011100");
     expect(nbs.parse("1.0402.11.10")).toBe("104021110");
     expect(thrown(() => nbs.parse("2.0101.11.00"))).toMatchObject({
+      function: "nbs.parse",
       kind: "invalid_input",
       rule: "nbs.R4",
     });

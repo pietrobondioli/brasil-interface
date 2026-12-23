@@ -1042,7 +1042,7 @@ const List<(String, String)> nbsCodes = [
   (
     '106090000',
     'Serviços de apoio aos transportes não classificados em posições '
-        'anteriores serviços de remessas expressas',
+        'anteriores',
   ),
   ('107010000', 'Serviços postais e de telegrama'),
   (
@@ -1050,7 +1050,7 @@ const List<(String, String)> nbsCodes = [
     'Serviços de coleta, transporte, remessa ou entrega de documentos ou '
         'encomendas, exceto remessas expressas',
   ),
-  ('107030000', 'Serviços de remessas expressas água'),
+  ('107030000', 'Serviços de remessas expressas'),
   ('108011000', 'Serviços de transmissão de eletricidade'),
   ('108012000', 'Serviços de distribuição de eletricidade'),
   (
@@ -1308,7 +1308,7 @@ const List<(String, String)> nbsCodes = [
     'Serviços imobiliários não classificados em subposições anteriores',
   ),
   ('110021000', 'Locação de imóveis residenciais'),
-  ('110022000', 'Locação de imóveis não residenciais direitos'),
+  ('110022000', 'Locação de imóveis não residenciais'),
   (
     '111011100',
     'Arrendamento mercantil operacional ou locação de veículos '
@@ -1706,11 +1706,7 @@ const List<(String, String)> nbsCodes = [
   ('113022300', 'Serviços de folha de pagamento'),
   ('113031000', 'Serviços de consultoria tributária para pessoas jurídicas'),
   ('113032000', 'Serviços de consultoria tributária para pessoas físicas'),
-  (
-    '113040000',
-    'Serviços notariais e de registro tecnologia da informação e serviços '
-        'jurídicos e contábeis)',
-  ),
+  ('113040000', 'Serviços notariais e de registro'),
   ('114011100', 'Serviços de consultoria em gestão estratégica'),
   ('114011200', 'Serviços de consultoria em gestão financeira'),
   ('114011300', 'Serviços de consultoria em gestão de recursos humanos'),
@@ -2316,8 +2312,7 @@ const List<(String, String)> nbsCodes = [
   ('118068300', 'Serviços de agenciamento de atletas'),
   (
     '118069000',
-    'Serviços de apoio não classificados em subposições anteriores '
-        'mineral e à transmissão e distribuição de eletricidade, gás e água',
+    'Serviços de apoio não classificados em subposições anteriores',
   ),
   ('119011000', 'Serviços de apoio à agricultura'),
   ('119012000', 'Serviços de apoio à pecuária'),
@@ -2573,7 +2568,7 @@ const List<(String, String)> nbsCodes = [
   (
     '123049000',
     'Serviços de assistência social sem acomodação não classificados em '
-        'subposições anteriores proteção ambiental.',
+        'subposições anteriores',
   ),
   ('124010000', 'Serviços de tratamento de água'),
   ('124021000', 'Serviços de esgoto e tratamento de esgotos'),

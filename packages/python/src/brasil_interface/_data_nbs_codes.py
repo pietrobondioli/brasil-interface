@@ -1080,10 +1080,7 @@ NBS_CODES: Final[tuple[NbsCodesRow, ...]] = (
     ),
     NbsCodesRow(
         "106090000",
-        (
-            "Serviços de apoio aos transportes não classificados em posições anteriores serviços "
-            "de remessas expressas"
-        ),
+        "Serviços de apoio aos transportes não classificados em posições anteriores",
     ),
     NbsCodesRow("107010000", "Serviços postais e de telegrama"),
     NbsCodesRow(
@@ -1093,7 +1090,7 @@ NBS_CODES: Final[tuple[NbsCodesRow, ...]] = (
             "exceto remessas expressas"
         ),
     ),
-    NbsCodesRow("107030000", "Serviços de remessas expressas água"),
+    NbsCodesRow("107030000", "Serviços de remessas expressas"),
     NbsCodesRow("108011000", "Serviços de transmissão de eletricidade"),
     NbsCodesRow("108012000", "Serviços de distribuição de eletricidade"),
     NbsCodesRow(
@@ -1354,7 +1351,7 @@ NBS_CODES: Final[tuple[NbsCodesRow, ...]] = (
     NbsCodesRow("110015000", "Serviços de assessoria de gestão condominial"),
     NbsCodesRow("110019000", "Serviços imobiliários não classificados em subposições anteriores"),
     NbsCodesRow("110021000", "Locação de imóveis residenciais"),
-    NbsCodesRow("110022000", "Locação de imóveis não residenciais direitos"),
+    NbsCodesRow("110022000", "Locação de imóveis não residenciais"),
     NbsCodesRow(
         "111011100",
         (
@@ -1763,13 +1760,7 @@ NBS_CODES: Final[tuple[NbsCodesRow, ...]] = (
     NbsCodesRow("113022300", "Serviços de folha de pagamento"),
     NbsCodesRow("113031000", "Serviços de consultoria tributária para pessoas jurídicas"),
     NbsCodesRow("113032000", "Serviços de consultoria tributária para pessoas físicas"),
-    NbsCodesRow(
-        "113040000",
-        (
-            "Serviços notariais e de registro tecnologia da informação e serviços jurídicos e "
-            "contábeis)"
-        ),
-    ),
+    NbsCodesRow("113040000", "Serviços notariais e de registro"),
     NbsCodesRow("114011100", "Serviços de consultoria em gestão estratégica"),
     NbsCodesRow("114011200", "Serviços de consultoria em gestão financeira"),
     NbsCodesRow("114011300", "Serviços de consultoria em gestão de recursos humanos"),
@@ -2304,13 +2295,7 @@ NBS_CODES: Final[tuple[NbsCodesRow, ...]] = (
     NbsCodesRow("118068100", "Serviços de agenciamento de modelos"),
     NbsCodesRow("118068200", "Serviços de agenciamento de artistas"),
     NbsCodesRow("118068300", "Serviços de agenciamento de atletas"),
-    NbsCodesRow(
-        "118069000",
-        (
-            "Serviços de apoio não classificados em subposições anteriores mineral e à "
-            "transmissão e distribuição de eletricidade, gás e água"
-        ),
-    ),
+    NbsCodesRow("118069000", "Serviços de apoio não classificados em subposições anteriores"),
     NbsCodesRow("119011000", "Serviços de apoio à agricultura"),
     NbsCodesRow("119012000", "Serviços de apoio à pecuária"),
     NbsCodesRow("119013000", "Serviços de apoio à produção florestal (silvicultura)"),
@@ -2576,10 +2561,7 @@ NBS_CODES: Final[tuple[NbsCodesRow, ...]] = (
     ),
     NbsCodesRow(
         "123049000",
-        (
-            "Serviços de assistência social sem acomodação não classificados em subposições "
-            "anteriores proteção ambiental."
-        ),
+        "Serviços de assistência social sem acomodação não classificados em subposições anteriores",
     ),
     NbsCodesRow("124010000", "Serviços de tratamento de água"),
     NbsCodesRow("124021000", "Serviços de esgoto e tratamento de esgotos"),

@@ -155,12 +155,28 @@ def build() -> tuple[str, str, list[Row]]:
 
 
 def check_second_reading(rows: list[Row]) -> None:
-    """Fail unless each used row's code and wording appear in the archived text, ignoring spaces and line breaks."""
-    flat = re.sub(r"\s+", "", archive_text())
+    """Fail unless each used wording is the whole text of its code's last printed paragraph.
+
+    The paragraph is the lines from the code to the next blank line. The archive is read by blank lines here, not by
+    read_list's joins, so a wording that runs into a heading or into the next row fails.
+    """
+    lines = archive_text().splitlines()
+    begin = next(i for i, line in enumerate(lines) if line.startswith("Lista de serviços anexa"))
+    last: dict[str, tuple[int, str]] = {}
+    for index in range(begin, len(lines)):
+        match = HEADER.match(lines[index])
+        if match:
+            last[f"{int(match.group(1))}.{match.group(2)}"] = (index, match.group(3))
     for code, description in rows:
-        needle = re.sub(r"\s+", "", description)
-        if re.sub(r"\s+", "", code) not in flat or needle not in flat:
-            sys.exit(f'service_item_data: {code} "{description[:40]}" is not in the archived text')
+        index, first_line = last[code]
+        paragraph = [first_line]
+        for line in lines[index + 1 :]:
+            if not line.strip():
+                break
+            paragraph.append(line.strip())
+        wording = re.sub(r"\s+", "", ANNOTATION.sub("", " ".join(paragraph)))
+        if wording != re.sub(r"\s+", "", description):
+            sys.exit(f'service_item_data: {code} "{description[:40]}" is not the text of its paragraph in the archive')
 
 
 def main() -> None:

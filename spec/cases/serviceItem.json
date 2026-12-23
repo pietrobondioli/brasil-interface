@@ -236,6 +236,98 @@
    }
   },
   {
+   "id": "serviceItem.get.0013",
+   "fn": "serviceItem.get",
+   "args": [
+    "7.14"
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "serviceItem.R2"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "lc-116-2003",
+    "locator": "lista anexa, 7.14 (VETADO), DEC-230"
+   }
+  },
+  {
+   "id": "serviceItem.get.0014",
+   "fn": "serviceItem.get",
+   "args": [
+    "7.15"
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "serviceItem.R2"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "lc-116-2003",
+    "locator": "lista anexa, 7.15 (VETADO), DEC-230"
+   }
+  },
+  {
+   "id": "serviceItem.get.0015",
+   "fn": "serviceItem.get",
+   "args": [
+    "13.01"
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "serviceItem.R2"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "lc-116-2003",
+    "locator": "lista anexa, 13.01 (VETADO), DEC-230"
+   }
+  },
+  {
+   "id": "serviceItem.get.0016",
+   "fn": "serviceItem.get",
+   "args": [
+    "17.07"
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "serviceItem.R2"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "lc-116-2003",
+    "locator": "lista anexa, 17.07 (VETADO), DEC-230"
+   }
+  },
+  {
+   "id": "serviceItem.get.0017",
+   "fn": "serviceItem.get",
+   "args": [
+    " 1.01　"
+   ],
+   "expect": {
+    "returns": {
+     "code": "1.01",
+     "description": "Análise e desenvolvimento de sistemas."
+    }
+   },
+   "rules": [
+    "serviceItem.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
    "id": "serviceItem.isValid.0001",
    "fn": "serviceItem.isValid",
    "args": [
@@ -601,6 +693,129 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "serviceItem.isValid.0022",
+   "fn": "serviceItem.isValid",
+   "args": [
+    "7.14"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "serviceItem.R2"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "lc-116-2003",
+    "locator": "lista anexa, 7.14 (VETADO), DEC-230"
+   }
+  },
+  {
+   "id": "serviceItem.isValid.0023",
+   "fn": "serviceItem.isValid",
+   "args": [
+    "7.15"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "serviceItem.R2"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "lc-116-2003",
+    "locator": "lista anexa, 7.15 (VETADO), DEC-230"
+   }
+  },
+  {
+   "id": "serviceItem.isValid.0024",
+   "fn": "serviceItem.isValid",
+   "args": [
+    "13.01"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "serviceItem.R2"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "lc-116-2003",
+    "locator": "lista anexa, 13.01 (VETADO), DEC-230"
+   }
+  },
+  {
+   "id": "serviceItem.isValid.0025",
+   "fn": "serviceItem.isValid",
+   "args": [
+    "17.07"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "serviceItem.R2"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "lc-116-2003",
+    "locator": "lista anexa, 17.07 (VETADO), DEC-230"
+   }
+  },
+  {
+   "id": "serviceItem.isValid.0026",
+   "fn": "serviceItem.isValid",
+   "args": [
+    " 1.01　"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "serviceItem.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "serviceItem.isValid.0027",
+   "fn": "serviceItem.isValid",
+   "args": [
+    "﻿1.01"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "serviceItem.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   }
+  },
+  {
+   "id": "serviceItem.isValid.0028",
+   "fn": "serviceItem.isValid",
+   "args": [
+    "\u001c1.01"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "serviceItem.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
    }
   }
  ]

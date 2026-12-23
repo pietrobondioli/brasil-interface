@@ -6,7 +6,8 @@ The two copies are spec/evidence/nbs-anexo-i-2.0.txt (MDIC) and spec/evidence/rf
 (Receita), both by pdftotext -layout. Each has 920 code rows. A code is used when both copies print it with the
 same title (rule nbs.R2, DEC-126). The rest are out, with a reason, and are listed in spec/data/nbs.changes.md.
 The check reads the copies a second time, without the code-row parser: each table title must appear in both
-texts, and the counts must add up to 920 per copy.
+texts, and the counts must add up to 920 per copy. Each table title must follow its code in both texts, with no
+chapter head between them, so a title that runs into a chapter head is caught even when both copies print it.
 """
 
 from __future__ import annotations
@@ -36,7 +37,16 @@ PAGE_HEAD: Final = re.compile(r"^\s*(Capítulo \d+ - |SEÇÃO )")
 CONTINUATION_INDENT: Final = 15
 EXPECTED_ROWS: Final = 920
 EXPECTED_USED: Final = 915
-EXPECTED_OUT: Final = 7
+# The codes out of the table, each with its reason (DEC-126). build() fails on any other code that is out.
+EXPLAINED: Final = {
+    "1.0402.11.10": "só na cópia da Receita; o MDIC não imprime o código",
+    "1.0402.11.90": "só na cópia da Receita; o MDIC não imprime o código",
+    "1.0402.11.11": "só na cópia do MDIC; a Receita não imprime o código",
+    "1.0402.11.19": "só na cópia do MDIC; a Receita não imprime o código",
+    "1.0501.24.22": "o modo muda entre as cópias (rodoviário no MDIC, ferroviário na Receita)",
+    "1.0505.10.00": "a redação muda entre as cópias (motorista no MDIC, operador na Receita)",
+    "1.1404.49.00": "a redação muda entre as cópias (a Receita tem 'de' a mais)",
+}
 
 Rows = dict[str, str]
 
@@ -72,7 +82,10 @@ def parse(text: str) -> list[tuple[str, str]]:
     rows: list[tuple[str, str]] = []
     open_row = False
     for line in text.splitlines():
-        if not line.strip() or FOOTER.match(line) or PAGE_HEAD.match(line):
+        if PAGE_HEAD.match(line):
+            open_row = False
+            continue
+        if not line.strip() or FOOTER.match(line):
             continue
         match = CODE_ROW.match(line)
         if match:
@@ -111,16 +124,14 @@ def build() -> tuple[str, str, list[tuple[str, str]]]:
     used = [(code, title) for code, title in mdic if receita_map.get(code) == title]
     used_codes = {code for code, _ in used}
     out = sorted((set(mdic_map) | set(receita_map)) - used_codes)
+    unexplained = sorted(set(out) ^ set(EXPLAINED))
+    if unexplained or len(used) != EXPECTED_USED:
+        sys.exit(f"nbs_data: codes out or used without a matching reason in EXPLAINED: {unexplained}; used {len(used)}")
     reasons: dict[str, str] = {}
     for code in out:
-        if code not in receita_map:
-            reasons[code] = "só na cópia do MDIC"
-        elif code not in mdic_map:
-            reasons[code] = "só na cópia da Receita"
-        else:
-            reasons[code] = f'título diferente nas duas cópias: MDIC "{mdic_map[code]}", Receita "{receita_map[code]}"'
-    if len(used) != EXPECTED_USED or len(out) != EXPECTED_OUT:
-        sys.exit(f"nbs_data: expected {EXPECTED_USED} used and {EXPECTED_OUT} out, got {len(used)} and {len(out)}")
+        reasons[code] = EXPLAINED[code]
+        if code in mdic_map and code in receita_map:
+            reasons[code] += f'. MDIC: "{mdic_map[code]}"; Receita: "{receita_map[code]}"'
 
     head = {
         "id": "data.nbs",
@@ -164,13 +175,24 @@ def build() -> tuple[str, str, list[tuple[str, str]]]:
     return table_text, "\n".join(changes), used
 
 
+def hyphen_join(text: str) -> str:
+    """Join a hyphen to the word after a line break, as parse does, so both sides of a comparison read alike."""
+    return re.sub(r"-\s+", "-", text)
+
+
+def flat(text: str) -> str:
+    """Return the text on one line. A page footer is dropped, since a title may run over it; a page head is a barrier."""
+    lines = ["\x00" if PAGE_HEAD.match(line) else line for line in text.splitlines() if not FOOTER.match(line)]
+    return hyphen_join(norm("\n".join(lines)))
+
+
 def check_second_reading(rows: list[tuple[str, str]]) -> None:
-    """Fail unless every title of the table is in both archived texts, with its code on the same line."""
+    """Fail unless every table row is in both archived texts as its code followed by its whole title."""
     for source_id in (MDIC_ID, RECEITA_ID):
-        lines = [norm(line) for line in read_copy(source_id).splitlines()]
+        text = flat(read_copy(source_id))
         for code, title in rows:
-            if not any(code in line and title[:30] in line for line in lines):
-                sys.exit(f'nbs_data: {code} "{title[:40]}" is not on one line of {source_id}')
+            if hyphen_join(f"{code} {title}") not in text:
+                sys.exit(f'nbs_data: {code} "{title[:40]}" is not in {source_id} as one run of text')
 
 
 def main() -> None:
@@ -184,7 +206,7 @@ def main() -> None:
         return
     if OUT_TABLE.read_bytes() != table_text.encode("utf-8") or OUT_CHANGES.read_bytes() != changes_text.encode("utf-8"):
         sys.exit("nbs_data: spec/data/nbs.json or nbs.changes.md does not equal the archived copies; run with --write")
-    sys.stdout.write("nbs_data: spec/data/nbs.json equals the archived copies (915 used, 7 out)\n")
+    sys.stdout.write(f"nbs_data: spec/data/nbs.json equals the archived copies ({EXPECTED_USED} used, {len(EXPLAINED)} out)\n")
 
 
 if __name__ == "__main__":

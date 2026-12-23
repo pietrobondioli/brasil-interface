@@ -1126,6 +1126,274 @@
         "kind": "convention",
         "rule": "C-NORM-8"
       }
+    },
+    {
+      "id": "nbs.isValid.0024",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.0402.11.90"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "rfb-scs-2000-2018-anexo-i",
+        "locator": "código 1.0402.11.90, só na cópia da Receita"
+      }
+    },
+    {
+      "id": "nbs.get.0010",
+      "fn": "nbs.get",
+      "args": [
+        "1.0402.11.90"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "rfb-scs-2000-2018-anexo-i",
+        "locator": "código 1.0402.11.90, só na cópia da Receita"
+      }
+    },
+    {
+      "id": "nbs.get.0011",
+      "fn": "nbs.get",
+      "args": [
+        "1.0402.11.11"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "nbs-anexo-i-2.0",
+        "locator": "código 1.0402.11.11, só na cópia do MDIC"
+      }
+    },
+    {
+      "id": "nbs.isValid.0025",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.0402.11.19"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "nbs-anexo-i-2.0",
+        "locator": "código 1.0402.11.19, só na cópia do MDIC"
+      }
+    },
+    {
+      "id": "nbs.get.0012",
+      "fn": "nbs.get",
+      "args": [
+        "1.0402.11.19"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "nbs-anexo-i-2.0",
+        "locator": "código 1.0402.11.19, só na cópia do MDIC"
+      }
+    },
+    {
+      "id": "nbs.get.0013",
+      "fn": "nbs.get",
+      "args": [
+        "1.0501.24.22"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "nbs-anexo-i-2.0",
+        "locator": "código 1.0501.24.22, título diferente nas duas cópias (ponto em aberto 1)"
+      }
+    },
+    {
+      "id": "nbs.isValid.0026",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.0505.10.00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "nbs-anexo-i-2.0",
+        "locator": "código 1.0505.10.00, título diferente nas duas cópias (ponto em aberto 1)"
+      }
+    },
+    {
+      "id": "nbs.get.0014",
+      "fn": "nbs.get",
+      "args": [
+        "1.0505.10.00"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "nbs-anexo-i-2.0",
+        "locator": "código 1.0505.10.00, título diferente nas duas cópias (ponto em aberto 1)"
+      }
+    },
+    {
+      "id": "nbs.isValid.0027",
+      "fn": "nbs.isValid",
+      "args": [
+        "1.1404.49.00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "nbs-anexo-i-2.0",
+        "locator": "código 1.1404.49.00, título diferente nas duas cópias (ponto em aberto 1)"
+      }
+    },
+    {
+      "id": "nbs.get.0015",
+      "fn": "nbs.get",
+      "args": [
+        "1.1404.49.00"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "nbs-anexo-i-2.0",
+        "locator": "código 1.1404.49.00, título diferente nas duas cópias (ponto em aberto 1)"
+      }
+    },
+    {
+      "id": "nbs.isValid.0028",
+      "fn": "nbs.isValid",
+      "args": [
+        "\u00851.0101.11.00\u2029"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "nbs.isValid.0029",
+      "fn": "nbs.isValid",
+      "args": [
+        "\u30001.0101.11.00\u00a0"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "nbs.isValid.0030",
+      "fn": "nbs.isValid",
+      "args": [
+        "\ufeff1.0101.11.00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "nbs.isValid.0031",
+      "fn": "nbs.isValid",
+      "args": [
+        "\u001c1.0101.11.00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nbs.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "nbs.get.0016",
+      "fn": "nbs.get",
+      "args": [
+        "\u00a01.0101.11.00\u3000"
+      ],
+      "expect": {
+        "returns": {
+          "code": "101011100",
+          "title": "Serviços de construção de edificações residenciais de um e dois pavimentos"
+        }
+      },
+      "rules": [
+        "nbs.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
     }
   ]
 }

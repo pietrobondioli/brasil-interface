@@ -19,7 +19,7 @@ var shape = &norm.Shape{
 }
 
 // subitemPattern is the form of R1 once the space is gone: item 1 to 40 with no leading zero, a dot, two digits.
-var subitemPattern = regexp.MustCompile(`^(?:[1-9]|[123]\d|40)\.\d{2}$`)
+var subitemPattern = regexp.MustCompile(`^(?:[1-9]|[123][0-9]|40)\.[0-9]{2}$`)
 
 // Info is the record of a subitem (serviceItem.R3): the code in the N.NN form and the wording in force.
 type Info struct {
