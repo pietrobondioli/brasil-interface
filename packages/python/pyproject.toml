@@ -89,7 +89,7 @@ select = ["ALL"]
 "src/brasil_interface/pis.py" = ["A001"]
 "src/brasil_interface/rg.py" = ["A001"]
 "src/brasil_interface/state.py" = ["A001"]
-# boleto.format: the name is fixed by spec/conventions/naming.json. Approval by bob (coordinating agent) pending.
+# boleto.format: the name is fixed by spec/conventions/naming.json. Approved by bob, the coordinator.
 "src/brasil_interface/suframa.py" = ["A001"]
 # legal_nature: `format` and `list` are fixed interface names (DEC-227); bob, the coordinator, approved this entry.
 

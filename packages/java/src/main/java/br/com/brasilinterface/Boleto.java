@@ -28,8 +28,8 @@ public final class Boleto {
   private static final long RESTART =
       LocalDate.of(2025, 2, 22).toEpochDay(); // factor 1000 again (R19)
   private static final int CYCLE = 9000;
-  // R26: a bancario barcode does not start with 8.
-  private static final String BANK_FIRST = "012345679";
+  // R26: a bancario barcode does not start with 8. No 9, so the bank is never 988 (R17).
+  private static final String BANK_FIRST = "01234567";
 
   private Boleto() {}
 
@@ -157,7 +157,8 @@ public final class Boleto {
         Digits.random(1, BANK_FIRST)
             + Digits.random(2, Digits.DIGITS)
             + "9"
-            + Digits.random(39, Digits.DIGITS);
+            + Digits.random(1, "123456789")
+            + Digits.random(38, Digits.DIGITS);
     String barcode = body.substring(0, 4) + bankDac(body) + body.substring(4);
     return formatted ? ldOf(barcode) : barcode;
   }

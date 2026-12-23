@@ -48,7 +48,7 @@ public static class Boleto
     private static readonly long Base = IsoDate.DayOf(1997, 10, 7); // factor 0 (R13)
     private static readonly long Restart = IsoDate.DayOf(2025, 2, 22); // factor 1000 again (R19)
     private const long Cycle = 9000;
-    private const string BankFirst = "012345679"; // R26: a bancario barcode does not start with 8
+    private const string BankFirst = "01234567"; // R26: a bancario barcode does not start with 8; no 9, so never bank 988 (R17)
 
     /// <summary>Mod-10 digit, weights 2 and 1 from the right, products above 9 summed by their digits (R5, R9).</summary>
     private static int Mod10(string s)
@@ -224,7 +224,8 @@ public static class Boleto
         string body = Digits.RandomChars(1, BankFirst, Digits.SystemRandom)
             + Digits.RandomChars(2, Digits.Decimal, Digits.SystemRandom)
             + "9"
-            + Digits.RandomChars(39, Digits.Decimal, Digits.SystemRandom);
+            + Digits.RandomChars(1, "123456789", Digits.SystemRandom)
+            + Digits.RandomChars(38, Digits.Decimal, Digits.SystemRandom);
         string s = body[..4] + BankDac(body) + body[4..];
         return options.Formatted ? LineOf(s) : s;
     }

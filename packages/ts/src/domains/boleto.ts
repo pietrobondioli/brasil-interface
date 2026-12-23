@@ -60,7 +60,7 @@ const BANK_FIELDS = [
 const LEADING_ZEROS = /^0+(?=[0-9])/u;
 const SLIP_BLOCKS = [0, 12, 24, 36]; // the 48-digit line: four blocks of 12 (11 digits and a check)
 const SLIP_BARCODE_BLOCKS = [0, 11, 22, 33]; // the 44-digit barcode: four blocks of 11
-const BANK_FIRST = "012345679"; // R26: a bancario barcode does not start with 8
+const BANK_FIRST = "01234567"; // R26: a bancario barcode does not start with 8; no 9, so the bank is never 988 (R17)
 
 const FN = "boleto.getInfo";
 const BASE = dayOf("1997-10-07"); // factor 0 (R13)
@@ -287,7 +287,12 @@ export function format(value: string): string {
 export function generate(options?: GenerateOptions): string {
   rejectUndeclared("boleto.generate", ["formatted"], options);
   const formatted = flagOf("boleto.generate", "formatted", options?.formatted);
-  const body = randomChars(1, BANK_FIRST) + randomChars(2, DIGITS) + "9" + randomChars(39, DIGITS);
+  const body =
+    randomChars(1, BANK_FIRST) +
+    randomChars(2, DIGITS) +
+    "9" +
+    randomChars(1, "123456789") +
+    randomChars(38, DIGITS);
   const barcode = `${body.slice(0, 4)}${bankDac(body)}${body.slice(4)}`;
   return formatted ? ldOf(barcode) : barcode;
 }

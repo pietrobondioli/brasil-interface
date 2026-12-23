@@ -64,7 +64,7 @@ _SLIP_BLOCKS: Final = (
     36,
 )  # the 48-digit line: four blocks of 12 (11 digits and a check)
 _BARCODE_BLOCKS: Final = (0, 11, 22, 33)  # the 44-digit arrecadacao barcode: four blocks of 11
-_BANK_FIRST: Final = "012345679"  # boleto.R26: a bank barcode does not start with 8
+_BANK_FIRST: Final = "01234567"  # boleto.R26: not 8; no 9, so the bank is never 988 (boleto.R17)
 _BASE: Final = day_of("1997-10-07")  # factor 0 (boleto.R13)
 _RESTART: Final = day_of("2025-02-22")  # factor 1000 again (boleto.R19)
 _CYCLE: Final = 9000
@@ -262,6 +262,12 @@ def format(value: str) -> str:
 def generate(*, formatted: bool = False) -> str:
     """Return a random bank barcode of 44 digits, or its masked line. Test data only (R4, R26)."""
     formatted = check_bool("boleto.generate", "formatted", formatted)
-    body = random_chars(1, _BANK_FIRST) + random_chars(2, DIGITS) + "9" + random_chars(39, DIGITS)
+    body = (
+        random_chars(1, _BANK_FIRST)
+        + random_chars(2, DIGITS)
+        + "9"
+        + random_chars(1, "123456789")
+        + random_chars(38, DIGITS)
+    )
     barcode = f"{body[:4]}{_bank_dac(body)}{body[4:]}"
     return _ld_of(barcode) if formatted else barcode

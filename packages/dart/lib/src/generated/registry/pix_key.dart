@@ -13,6 +13,7 @@ Map<String, Object?> _jsonPixKeyInfo(pix_key.PixKeyInfo r) => {'type': r.type};
 /// The entries of pixKey, by function id.
 final Map<String, Entry> pixKeyEntries = {
   'pixKey.isValid': (a, o) {
+    if (a.isNotEmpty && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'pixKey.isValid', 'value');
     return pix_key.isValid(arg0);
   },

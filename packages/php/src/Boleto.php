@@ -26,8 +26,8 @@ final class Boleto
     private const SLIP_BLOCKS = [0, 12, 24, 36];
     /** The four blocks of 11 digits of an arrecadacao barcode (boleto.R24). */
     private const SLIP_BARCODE_BLOCKS = [0, 11, 22, 33];
-    /** The first digit of a bancario barcode, never 8 (boleto.R26, DEC-301). */
-    private const BANK_FIRST = '012345679';
+    /** The first digit of a bancario barcode, never 8 or 9 (boleto.R26, DEC-301). */
+    private const BANK_FIRST = '01234567';
     private const CYCLE = 9000;
 
     /**
@@ -68,7 +68,7 @@ final class Boleto
      */
     public static function generate(bool $formatted = false): string
     {
-        $body = Digits::random(1, self::BANK_FIRST) . Digits::random(2, Digits::DIGITS) . '9' . Digits::random(39, Digits::DIGITS);
+        $body = Digits::random(1, self::BANK_FIRST) . Digits::random(2, Digits::DIGITS) . '9' . Digits::random(1, '123456789') . Digits::random(38, Digits::DIGITS);
         $barcode = \substr($body, 0, 4) . self::bankDac($body) . \substr($body, 4);
 
         return $formatted ? self::ldOf($barcode) : $barcode;

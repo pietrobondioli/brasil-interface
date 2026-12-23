@@ -26,4 +26,16 @@ final class BoletoTest {
     assertTrue(Boleto.isValid(line));
     assertEquals(54, line.length());
   }
+
+  @Test
+  void generatedValuesPassIsValidAndGetInfo() {
+    for (int i = 0; i < 200; i++) {
+      String barcode = Boleto.generate();
+      assertTrue(Boleto.isValid(barcode));
+      Boleto.getInfo(barcode);
+      String line = Boleto.generate(Boleto.GenerateOptions.builder().formatted(true).build());
+      assertTrue(Boleto.isValid(line));
+      Boleto.getInfo(line);
+    }
+  }
 }

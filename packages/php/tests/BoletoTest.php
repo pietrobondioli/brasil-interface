@@ -141,6 +141,13 @@ final class BoletoTest extends TestCase
         }
     }
 
+    /** boleto.R9, R10, M11-A: an arrecadacao block (identifier 8) whose mod 11 remainder is 1 has check digit 0. */
+    public function testArrecadacaoBlockWithRemainderOneHasCheckDigitZero(): void
+    {
+        $line = Boleto::format('81800000008' . str_repeat('0', 33));
+        self::assertSame('81800000008-0', explode(' ', $line)[0]);
+    }
+
     public function testGenerateIsAValidBarcodeOrLine(): void
     {
         $barcode = Boleto::generate();
@@ -150,6 +157,20 @@ final class BoletoTest extends TestCase
         $line = Boleto::generate(formatted: true);
         self::assertMatchesRegularExpression('/\A[0-9]{5}\.[0-9]{5} [0-9]{5}\.[0-9]{6} [0-9]{5}\.[0-9]{6} [0-9] [0-9]{14}\z/', $line);
         self::assertTrue(Boleto::isValid($line));
+    }
+
+    /** DEC-301: 200 draws each, plain and formatted. Every value passes isValid, and getInfo accepts it (it throws otherwise). */
+    public function testGenerateDrawsValuesThatGetInfoAccepts(): void
+    {
+        for ($i = 0; $i < 200; $i++) {
+            $barcode = Boleto::generate();
+            self::assertTrue(Boleto::isValid($barcode));
+            Boleto::getInfo($barcode);
+
+            $line = Boleto::generate(formatted: true);
+            self::assertTrue(Boleto::isValid($line));
+            Boleto::getInfo($line);
+        }
     }
 
     /** The barcode with the digit at `$at` set to the one that makes it valid. */

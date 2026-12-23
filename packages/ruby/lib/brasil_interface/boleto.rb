@@ -20,8 +20,8 @@ module BrasilInterface
     SLIP_BLOCKS = [0, 12, 24, 36].freeze
     # The four blocks of 11 digits of an arrecadacao barcode (R24).
     SLIP_BARCODE_BLOCKS = [0, 11, 22, 33].freeze
-    # The first digit of a bancario barcode, never 8 (R26, DEC-301).
-    BANK_FIRST = "012345679"
+    # The first digit of a bancario barcode, never 8 or 9 (R26, DEC-301).
+    BANK_FIRST = "01234567"
     BASE = Date.new(1997, 10, 7, Date::GREGORIAN).jd # factor 0 (R13)
     RESTART = Date.new(2025, 2, 22, Date::GREGORIAN).jd # factor 1000 again (R19)
     CYCLE = 9000
@@ -52,7 +52,7 @@ module BrasilInterface
     # A random bancario barcode of 44 digits, or its masked line with `formatted`. Test data only: it passes valid? (R4, R26).
     def generate(formatted: false)
       Options.check_bool("boleto.generate", "formatted", formatted)
-      body = Digits.random_chars(1, BANK_FIRST) + Digits.random_chars(2, Digits::DIGITS) + "9" + Digits.random_chars(39, Digits::DIGITS)
+      body = Digits.random_chars(1, BANK_FIRST) + Digits.random_chars(2, Digits::DIGITS) + "9" + Digits.random_chars(1, "123456789") + Digits.random_chars(38, Digits::DIGITS)
       barcode = body[0, 4].to_s + bank_dac(body).to_s + body[4..].to_s
       formatted ? ld_of(barcode) : barcode
     end

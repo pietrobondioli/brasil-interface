@@ -20,6 +20,21 @@ class BoletoTest < Minitest::Test
     assert_raises(BrasilInterface::Error) { BOLETO.generate(formatted: "yes") }
   end
 
+  # DEC-301: 200 draws each, plain and formatted. Every value passes valid? and get_info accepts it (raises otherwise).
+  def test_generate_draws_values_that_get_info_accepts
+    200.times do
+      barcode = BOLETO.generate
+
+      assert BOLETO.valid?(barcode)
+      BOLETO.get_info(barcode)
+
+      line = BOLETO.generate(formatted: true)
+
+      assert BOLETO.valid?(line)
+      BOLETO.get_info(line)
+    end
+  end
+
   def test_format_of_an_arrecadacao_barcode_has_four_blocks
     line = BOLETO.format("82600000000" + "1" + "0" * 32)
 

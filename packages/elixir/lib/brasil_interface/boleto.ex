@@ -53,8 +53,10 @@ defmodule BrasilInterface.Boleto do
   @slip_blocks [0, 12, 24, 36]
   # The four blocks of 11 digits of an arrecadacao barcode (R24).
   @slip_barcode_blocks [0, 11, 22, 33]
-  # The first digit of a bancario barcode, never 8 (R26, DEC-301).
-  @bank_first "012345679"
+  # The first digit of a bancario barcode, never 8 or 9 (R26, DEC-301).
+  @bank_first "01234567"
+  # The first digit of the factor in generate: 1 to 9 (R20, DEC-301).
+  @factor_first "123456789"
   # Factor 0 (R13) is 1997-10-07, and the factors start again on 2025-02-22 (R19).
   @base IsoDate.day_in(1997, 10, 7)
   @restart IsoDate.day_in(2025, 2, 22)
@@ -99,7 +101,10 @@ defmodule BrasilInterface.Boleto do
 
     body =
       Digits.random(1, @bank_first) <>
-        Digits.random(2, Digits.digits()) <> "9" <> Digits.random(39, Digits.digits())
+        Digits.random(2, Digits.digits()) <>
+        "9" <>
+        Digits.random(1, @factor_first) <>
+        Digits.random(38, Digits.digits())
 
     dac = to_string(bank_dac(body))
     barcode = binary_part(body, 0, 4) <> dac <> binary_part(body, 4, 39)

@@ -97,8 +97,10 @@ const List<(int, int)> _bankFields = [(0, 10), (10, 21), (21, 32)];
 const List<int> _slipBlocks = [0, 12, 24, 36];
 // The four blocks of 11 digits of an arrecadacao barcode (R24).
 const List<int> _slipBarcodeBlocks = [0, 11, 22, 33];
-// The first digit of a bank barcode, never 8 (R26).
-const String _bankFirst = '012345679';
+// The first digit of a bank barcode, never 8 or 9 (R26, DEC-301).
+const String _bankFirst = '01234567';
+// The first digit of the factor in generate: 1 to 9 (R20, DEC-301).
+const String _factorFirst = '123456789';
 final RegExp _leadingZeros = RegExp('^0+(?=[0-9])');
 
 final int _base = dayOf('1997-10-07'); // factor 0 (R13)
@@ -364,7 +366,7 @@ String format(String value) {
 String generate({bool formatted = false}) {
   final body =
       '${randomChars(1, _bankFirst)}${randomChars(2, digits)}'
-      '9${randomChars(39, digits)}';
+      '9${randomChars(1, _factorFirst)}${randomChars(38, digits)}';
   final barcode =
       body.substring(0, 4) + _bankDac(body).toString() + body.substring(4);
   return formatted ? _ldOf(barcode) : barcode;

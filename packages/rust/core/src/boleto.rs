@@ -26,8 +26,9 @@ const BASE: i64 = day(1997, 10, 7);
 const RESTART: i64 = day(2025, 2, 22);
 /// Days until a factor repeats.
 const CYCLE: i64 = 9000;
-/// The first digit of a bancario barcode: not 8, which starts an arrecadacao (`boleto.R26`).
-const BANK_FIRST: [char; 9] = ['0', '1', '2', '3', '4', '5', '6', '7', '9'];
+/// The first digit of a bancario barcode: not 8, which starts an arrecadacao (`boleto.R26`), and not 9,
+/// so the bank is never 988, which `get_info` refuses (`boleto.R17`).
+const BANK_FIRST: [char; 8] = ['0', '1', '2', '3', '4', '5', '6', '7'];
 
 /// Options for [`get_info_with`].
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -289,13 +290,14 @@ pub fn generate() -> String {
 #[must_use]
 pub fn generate_with(options: GenerateOptions) -> String {
     let first = BANK_FIRST
-        .get(random::below(9) as usize)
+        .get(random::below(8) as usize)
         .copied()
         .unwrap_or('0');
+    let factor = char::from_digit(1 + random::below(9), 10).unwrap_or('1');
     let body = format!(
-        "{first}{}9{}",
+        "{first}{}9{factor}{}",
         text(&random::digits(2)),
-        text(&random::digits(39))
+        text(&random::digits(38))
     );
     let s = format!("{}{}{}", &body[..4], bank_digit(&digits(&body)), &body[4..]);
     if options.formatted { ld_of(&s) } else { s }
@@ -356,5 +358,17 @@ mod tests {
         assert!(is_valid(&generate_with(GenerateOptions {
             formatted: true
         })));
+    }
+
+    #[test]
+    fn generated_values_pass_get_info() {
+        for _ in 0..200 {
+            let barcode = generate();
+            assert!(is_valid(&barcode));
+            get_info(&barcode).unwrap();
+            let line = generate_with(GenerateOptions { formatted: true });
+            assert!(is_valid(&line));
+            get_info(&line).unwrap();
+        }
     }
 }

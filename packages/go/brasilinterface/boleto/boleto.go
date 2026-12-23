@@ -19,8 +19,9 @@ const (
 	slipLineLen = 48
 	// cycle is the days until a due-date factor repeats (boleto.R13).
 	cycle = 9000
-	// bankFirst is the first digit of a bancario barcode: not 8, which starts an arrecadacao (boleto.R26).
-	bankFirst = "012345679"
+	// bankFirst is the first digit of a bancario barcode: not 8, which starts an arrecadacao (boleto.R26), and
+	// not 9, so the bank is never 988, which GetInfo refuses (boleto.R17).
+	bankFirst = "01234567"
 )
 
 var (
@@ -346,7 +347,7 @@ func Format(value string) (string, error) {
 func Generate(opts ...GenerateOption) string {
 	o := norm.Options(opts)
 	body := check.Chars(rand.Reader, 1, bankFirst) + check.Chars(rand.Reader, 2, check.Decimal) + "9" +
-		check.Chars(rand.Reader, 39, check.Decimal)
+		check.Chars(rand.Reader, 1, "123456789") + check.Chars(rand.Reader, 38, check.Decimal)
 	barcode := body[:4] + strconv.Itoa(bankDigit(body)) + body[4:]
 	if o.formatted {
 		return ldOf(barcode)

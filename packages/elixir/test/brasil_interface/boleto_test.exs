@@ -25,4 +25,17 @@ defmodule BrasilInterface.BoletoTest do
     assert String.length(line) == 54
     assert Boleto.valid?(line)
   end
+
+  # DEC-301: 200 draws each, plain and formatted. Every value passes valid?, and get_info! accepts it.
+  test "generate draws 200 values each that get_info! accepts, plain and formatted" do
+    for _attempt <- 1..200 do
+      barcode = Boleto.generate()
+      assert Boleto.valid?(barcode)
+      Boleto.get_info!(barcode)
+
+      line = Boleto.generate(formatted: true)
+      assert Boleto.valid?(line)
+      Boleto.get_info!(line)
+    end
+  end
 end

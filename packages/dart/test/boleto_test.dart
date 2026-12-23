@@ -53,4 +53,18 @@ void main() {
     );
     expect(boleto.isValid(line), isTrue);
   });
+
+  // DEC-301: 200 draws each, plain and formatted. Every value passes isValid,
+  // and getInfo accepts it (it throws otherwise).
+  test('generates 200 values each that getInfo accepts', () {
+    for (var i = 0; i < 200; i++) {
+      final barcode = boleto.generate();
+      expect(boleto.isValid(barcode), isTrue);
+      boleto.getInfo(barcode);
+
+      final line = boleto.generate(formatted: true);
+      expect(boleto.isValid(line), isTrue);
+      boleto.getInfo(line);
+    }
+  });
 }
