@@ -1,8 +1,13 @@
 defmodule BrasilInterface.NcmTest do
   use ExUnit.Case, async: true
 
+  alias BrasilInterface.Data.NcmNcm
   alias BrasilInterface.Error
   alias BrasilInterface.Ncm
+
+  test "the table holds the 10,516 items of the Siscomex file" do
+    assert length(NcmNcm.rows()) == 10_516
+  end
 
   test "valid? accepts an item with its dots, without them, and with dots or spaces anywhere" do
     assert Ncm.valid?("0101.21.00")
