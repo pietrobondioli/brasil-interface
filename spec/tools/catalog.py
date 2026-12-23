@@ -129,7 +129,11 @@ def rule_ids(domain: str) -> frozenset[str]:
 
 
 def cite_errors(f: Row) -> list[str]:
-    """Check the DEC ids and R ids in a function note: each DEC must be in DECISIONS.md, each R of the domain."""
+    """Check the DEC and R ids in a function note.
+
+    Existence only: a DEC must be a row of DECISIONS.md, and an R must be a rule of the function's domain.
+    Whether the DEC or R fits the function is not checked.
+    """
     note = f.get("note") or ""
     errs = [
         f"{f['id']}: cites {d}, which is not in DECISIONS.md"

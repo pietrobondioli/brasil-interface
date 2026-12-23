@@ -4214,7 +4214,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-157, DEC-162. Returns the record; 404 is not_found (not confirmed)."
+   "note": "DEC-53, DEC-157, R4. Returns the record; 404 is not_found (not confirmed)."
   },
   {
    "id": "brasilApi.banks",
@@ -4252,7 +4252,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-157, DEC-162. 404 gives none."
+   "note": "DEC-53, DEC-157, R7. 404 gives none."
   },
   {
    "id": "brasilApi.holidays",
@@ -4404,7 +4404,7 @@
    "sources": [
     "brasilapi"
    ],
-   "note": "DEC-53, DEC-157, DEC-164. Forecast by city id (not a city search). 404 gives none."
+   "note": "DEC-53, DEC-157, DEC-164, R20. Forecast by city id (not a city search). 404 gives none."
   },
   {
    "id": "transparencia.sanctions",

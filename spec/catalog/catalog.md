@@ -25,9 +25,9 @@ Provenance: consensus 135, convention 3, official 63, unverified 21.
 | `bcbSgs.cdi` | network | apis | pending | unverified |  |  | ship | new | DEC-52, DEC-67. |
 | `bcbPtax.getRate` | network | apis | pending | unverified |  |  | ship | new | DEC-52. Olinda OData; parameter names differ by function; host not pinned. Argument lead: date, currency. |
 | `bcbFocus.getExpectations` | network | apis | pending | unverified |  |  | ship | new | DEC-52. Always sets $orderby. Argument lead: indicator. |
-| `brasilApi.cnpj` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157, DEC-162. Returns the record; 404 is not_found (not confirmed). |
+| `brasilApi.cnpj` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157, R4. Returns the record; 404 is not_found (not confirmed). |
 | `brasilApi.banks` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157. Sorted by ispb. |
-| `brasilApi.ddd` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157, DEC-162. 404 gives none. |
+| `brasilApi.ddd` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157, R7. 404 gives none. |
 | `brasilApi.holidays` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157. Years 1900 to 2199 (the service range). |
 | `brasilApi.fipe` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157, DEC-161. Lists the FIPE brands; the price lookup is not specified. |
 | `brasilApi.isbn` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157, DEC-162. ISBN-10 or ISBN-13 with hyphens and spaces removed. |
@@ -35,7 +35,7 @@ Provenance: consensus 135, convention 3, official 63, unverified 21.
 | `brasilApi.pixParticipants` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157. Sorted by ispb. |
 | `brasilApi.registroBrAvailability` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-66, DEC-157, DEC-163. Availability lookup, not RDAP. |
 | `brasilApi.rates` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157, DEC-165. Values are decimal. |
-| `brasilApi.cptec` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157, DEC-164. Forecast by city id (not a city search). 404 gives none. |
+| `brasilApi.cptec` | network | apis | written | consensus | read | brasilapi | ship | new | DEC-53, DEC-157, DEC-164, R20. Forecast by city id (not a city search). 404 gives none. |
 | `transparencia.sanctions` | network | apis | pending | unverified |  |  | **hold (DEC-54)** | new | v1.1 only, behind a user key; no CPF/NIS lookup until a legal read. |
 | `transparencia.spending` | network | apis | pending | unverified |  |  | **hold (DEC-54)** | new | v1.1 only. |
 | `camara.deputies` | network | apis | pending | unverified |  |  | **hold (DEC-68)** | new | v1.1. |
