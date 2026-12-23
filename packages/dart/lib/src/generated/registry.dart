@@ -27,6 +27,7 @@ import 'package:brasil_interface/src/generated/registry/isbn.dart';
 import 'package:brasil_interface/src/generated/registry/legal_process.dart';
 import 'package:brasil_interface/src/generated/registry/license_plate.dart';
 import 'package:brasil_interface/src/generated/registry/municipality.dart';
+import 'package:brasil_interface/src/generated/registry/nbs.dart';
 import 'package:brasil_interface/src/generated/registry/nfe_key.dart';
 import 'package:brasil_interface/src/generated/registry/nfse_key.dart';
 import 'package:brasil_interface/src/generated/registry/passport.dart';
@@ -35,6 +36,7 @@ import 'package:brasil_interface/src/generated/registry/pis.dart';
 import 'package:brasil_interface/src/generated/registry/pix_code.dart';
 import 'package:brasil_interface/src/generated/registry/renavam.dart';
 import 'package:brasil_interface/src/generated/registry/rg.dart';
+import 'package:brasil_interface/src/generated/registry/service_item.dart';
 import 'package:brasil_interface/src/generated/registry/state.dart';
 import 'package:brasil_interface/src/generated/registry/suframa.dart';
 import 'package:brasil_interface/src/generated/registry/vin.dart';
@@ -93,6 +95,7 @@ const Map<String, List<String>> declared = {
   ...legalProcessDeclared,
   ...licensePlateDeclared,
   ...municipalityDeclared,
+  ...nbsDeclared,
   ...nfeKeyDeclared,
   ...nfseKeyDeclared,
   ...passportDeclared,
@@ -101,6 +104,7 @@ const Map<String, List<String>> declared = {
   ...pixCodeDeclared,
   ...renavamDeclared,
   ...rgDeclared,
+  ...serviceItemDeclared,
   ...stateDeclared,
   ...suframaDeclared,
   ...vinDeclared,
@@ -150,6 +154,7 @@ final Map<String, Entry> registry = {
   ...legalProcessEntries,
   ...licensePlateEntries,
   ...municipalityEntries,
+  ...nbsEntries,
   ...nfeKeyEntries,
   ...nfseKeyEntries,
   ...passportEntries,
@@ -158,6 +163,7 @@ final Map<String, Entry> registry = {
   ...pixCodeEntries,
   ...renavamEntries,
   ...rgEntries,
+  ...serviceItemEntries,
   ...stateEntries,
   ...suframaEntries,
   ...vinEntries,
