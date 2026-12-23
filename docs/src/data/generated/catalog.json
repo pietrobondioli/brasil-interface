@@ -32235,8 +32235,8 @@
               "id": "passport.R1",
               "anchor": "passport-r1",
               "text": {
-                "pt-BR": "Depois da normalização, o número tem 8 caracteres: duas letras e seis dígitos",
-                "en": "After normalisation the number has 8 characters: two letters, then six digits"
+                "pt-BR": "Depois da normalização, o número tem 8 caracteres, com seis dígitos nas posições 3 a 8",
+                "en": "After normalisation the number has 8 characters, with six digits in places 3 to 8"
               },
               "provenance": "official",
               "sources": [
@@ -32253,8 +32253,8 @@
               "id": "passport.R2",
               "anchor": "passport-r2",
               "text": {
-                "pt-BR": "As duas letras são A a Z em ASCII. Qualquer outro caractere nessas posições torna o valor inválido",
-                "en": "The two letters are ASCII A to Z. Any other character in those positions makes the value invalid"
+                "pt-BR": "Só se R1 vale: as letras nas posições 1 e 2 são A a Z em ASCII. Qualquer outro caractere nessas posições (símbolo, quebra de linha, dígito, letra acentuada) dá R2",
+                "en": "Only if R1 holds: the letters in places 1 and 2 are ASCII A to Z. Any other character in those places (a symbol, a newline, a digit, an accented letter) gives R2"
               },
               "provenance": "consensus",
               "sources": [
@@ -32561,6 +32561,36 @@
               "isError": false,
               "sourceKind": "derived",
               "curated": false
+            },
+            {
+              "args": [
+                "\"AB-123456\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"A-123456\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
+            },
+            {
+              "args": [
+                "\"F\\n123456\""
+              ],
+              "options": null,
+              "result": "false",
+              "isError": false,
+              "sourceKind": "derived",
+              "curated": false
             }
           ]
         },
@@ -32615,8 +32645,8 @@
               "id": "passport.R1",
               "anchor": "passport-r1",
               "text": {
-                "pt-BR": "Depois da normalização, o número tem 8 caracteres: duas letras e seis dígitos",
-                "en": "After normalisation the number has 8 characters: two letters, then six digits"
+                "pt-BR": "Depois da normalização, o número tem 8 caracteres, com seis dígitos nas posições 3 a 8",
+                "en": "After normalisation the number has 8 characters, with six digits in places 3 to 8"
               },
               "provenance": "official",
               "sources": [
@@ -32633,8 +32663,8 @@
               "id": "passport.R2",
               "anchor": "passport-r2",
               "text": {
-                "pt-BR": "As duas letras são A a Z em ASCII. Qualquer outro caractere nessas posições torna o valor inválido",
-                "en": "The two letters are ASCII A to Z. Any other character in those positions makes the value invalid"
+                "pt-BR": "Só se R1 vale: as letras nas posições 1 e 2 são A a Z em ASCII. Qualquer outro caractere nessas posições (símbolo, quebra de linha, dígito, letra acentuada) dá R2",
+                "en": "Only if R1 holds: the letters in places 1 and 2 are ASCII A to Z. Any other character in those places (a symbol, a newline, a digit, an accented letter) gives R2"
               },
               "provenance": "consensus",
               "sources": [
@@ -32877,8 +32907,8 @@
               "id": "passport.R1",
               "anchor": "passport-r1",
               "text": {
-                "pt-BR": "Depois da normalização, o número tem 8 caracteres: duas letras e seis dígitos",
-                "en": "After normalisation the number has 8 characters: two letters, then six digits"
+                "pt-BR": "Depois da normalização, o número tem 8 caracteres, com seis dígitos nas posições 3 a 8",
+                "en": "After normalisation the number has 8 characters, with six digits in places 3 to 8"
               },
               "provenance": "official",
               "sources": [
@@ -32895,8 +32925,8 @@
               "id": "passport.R2",
               "anchor": "passport-r2",
               "text": {
-                "pt-BR": "As duas letras são A a Z em ASCII. Qualquer outro caractere nessas posições torna o valor inválido",
-                "en": "The two letters are ASCII A to Z. Any other character in those positions makes the value invalid"
+                "pt-BR": "Só se R1 vale: as letras nas posições 1 e 2 são A a Z em ASCII. Qualquer outro caractere nessas posições (símbolo, quebra de linha, dígito, letra acentuada) dá R2",
+                "en": "Only if R1 holds: the letters in places 1 and 2 are ASCII A to Z. Any other character in those places (a symbol, a newline, a digit, an accented letter) gives R2"
               },
               "provenance": "consensus",
               "sources": [
@@ -41525,6 +41555,16 @@
               "isError": false,
               "sourceKind": "convention",
               "curated": true
+            },
+            {
+              "args": [
+                "\"35                                                         … (304 chars)"
+              ],
+              "options": null,
+              "result": "null",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
             }
           ]
         },
@@ -42323,6 +42363,16 @@
               "isError": true,
               "sourceKind": "derived",
               "curated": true
+            },
+            {
+              "args": [
+                "\"SP                                                         … (304 chars)"
+              ],
+              "options": null,
+              "result": "\"-03:00\"",
+              "isError": false,
+              "sourceKind": "convention",
+              "curated": true
             }
           ]
         },
@@ -42778,6 +42828,16 @@
               "result": "invalid_argument",
               "isError": true,
               "sourceKind": "derived",
+              "curated": true
+            },
+            {
+              "args": [
+                "\"N                                                          … (303 chars)"
+              ],
+              "options": null,
+              "result": "[{\"ibgeCode\": \"11\", \"uf\": \"RO\", \"name\": \"Rondônia\", \"region\": \"N\"}, {\"ibgeCode\": \"12\", \"uf\": \"AC\", \"name\": \"Acre\", \"region\": \"N\"}, {\"ibgeCode\": \"13\", \"uf\": \"AM\", \"name\": \"Amazonas\", \"region\": \"N\"}, {\"ibgeCode\": \"14\", \"uf\": \"RR\", \"name\": \"Roraima\", \"region\": \"N\"}, {\"ibgeCode\": \"15\", \"uf\": \"PA\", \"name\": \"Pará\", \"region\": \"N\"}, {\"ibgeCode\": \"16\", \"uf\": \"AP\", \"name\": \"Amapá\", \"region\": \"N\"}, {\"ibgeCode\": \"17\", \"uf\": \"TO\", \"name\": \"Tocantins\", \"region\": \"N\"}]",
+              "isError": false,
+              "sourceKind": "convention",
               "curated": true
             }
           ]

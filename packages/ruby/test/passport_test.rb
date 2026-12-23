@@ -31,6 +31,18 @@ class PassportTest < Minitest::Test
     assert_error(:invalid_input, "passport.parse", "passport.R1") { PASSPORT.parse(nil) }
   end
 
+  def test_parse_names_r1_when_the_number_is_not_8_characters
+    assert_error(:invalid_input, "passport.parse", "passport.R1") { PASSPORT.parse("AB-123456") }
+  end
+
+  def test_parse_names_r2_when_a_hyphen_takes_a_letter_place
+    assert_error(:invalid_input, "passport.parse", "passport.R2") { PASSPORT.parse("A-123456") }
+  end
+
+  def test_parse_names_r2_when_a_newline_takes_a_letter_place
+    assert_error(:invalid_input, "passport.parse", "passport.R2") { PASSPORT.parse("F\n123456") }
+  end
+
   def test_generate_draws_two_letters_then_six_digits_and_passes_valid
     12.times do
       value = PASSPORT.generate

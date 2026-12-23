@@ -92,8 +92,9 @@ final class State
     public static function listByRegion(string $region): array
     {
         // The region codes are the keys of the generated StateData::REGIONS (state.R3), so none is typed here.
-        $code = Normalise::canonical($region, '', '/\A[A-Z]{1,2}\z/', upper: true);
-        if ($code === null || !\array_key_exists($code, StateData::REGIONS)) {
+        // A region has no length cap (C-NORM-8 covers identifiers only): trim and fold, then look it up.
+        $code = \strtoupper(Normalise::trimmed($region));
+        if (!\array_key_exists($code, StateData::REGIONS)) {
             throw BrasilInterfaceException::badArgument('state.listByRegion', 'region', 'state.R6', 'region is not N, NE, SE, S or CO');
         }
 

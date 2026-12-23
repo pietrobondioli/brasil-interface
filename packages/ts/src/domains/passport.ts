@@ -11,23 +11,16 @@ const SHAPE: Shape = {
 };
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const SPACES = / /gu;
-const SYMBOL = /[^\p{L}\p{N}]/u;
 const DIGIT = /^[0-9]$/u;
 
 /**
- * The rule a wrong value breaks. A symbol gives R2. Otherwise R1 is checked first: the length (8) and
- * the digits at positions 3 to 8. Then R2: the letters at positions 1 and 2.
+ * The rule a wrong value breaks. R1 is checked first: the length (8 code points, spaces removed) and
+ * the digits at positions 3 to 8. Only a value that fails the shape reaches here, so when R1 holds the
+ * letters at positions 1 and 2 are the fault (R2), symbols and newlines included.
  */
 function brokenRule(value: unknown): string {
   const s = bounded(value);
-  if (s === undefined) {
-    return "passport.R1";
-  }
-  const bare = s.replace(SPACES, "");
-  if (SYMBOL.test(bare)) {
-    return "passport.R2";
-  }
-  const chars = [...bare];
+  const chars = s === undefined ? [] : [...s.replace(SPACES, "")];
   return chars.length !== 8 || !chars.slice(2).every((c) => DIGIT.test(c))
     ? "passport.R1"
     : "passport.R2";

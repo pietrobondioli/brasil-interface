@@ -8,7 +8,6 @@ import (
 	"slices"
 
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
-	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/check"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
 
@@ -26,18 +25,17 @@ type RegionInfo struct {
 	Name string `json:"name"`
 }
 
-// regionShape reads a region code: trimmed, ASCII letters upper-cased, any length (state.R6). Text that is not
-// letters comes back as "", which is no region.
-var regionShape = &norm.Shape{Upper: true, Alphabet: check.Upper, AnyLength: true}
-
 func info(r *statesRow) Info {
 	return Info{IbgeCode: r.ibgeCode, Uf: r.uf, Name: r.name, Region: r.region}
 }
 
 // GetByIbgeCode returns the UF with this 2-digit IBGE code, false when no row has it (state.R4). The key is trimmed.
-// Any other text is not found, and it never raises (C-NULL-1).
+// Any other text is not found, and it never raises (C-NULL-1). A key over 256 code points is none (C-NORM-8).
 func GetByIbgeCode(code string) (Info, bool) {
-	key := norm.Trim(code)
+	key, ok := norm.Bounded(code)
+	if !ok {
+		return Info{}, false
+	}
 	i := slices.IndexFunc(states, func(r statesRow) bool { return r.ibgeCode == key })
 	if i < 0 {
 		return Info{}, false
@@ -96,8 +94,8 @@ func List() []Info {
 // ListByRegion returns the UFs of one region in IBGE code order. The region is trimmed and its letters are
 // upper-cased. Any other value is invalid_argument with field region (state.R6).
 func ListByRegion(region string) ([]Info, error) {
-	// A value that is not letters gives "", which no region has, so the error below covers it.
-	code, _ := norm.Canonical(region, regionShape)
+	// A value that is not letters is no region, so the error below covers it.
+	code := norm.Upper(region)
 	if _, ok := regions[code]; !ok {
 		return nil, norm.Fail(
 			brasilinterface.KindInvalidArgument, "state.listByRegion", "region", "state.R6",

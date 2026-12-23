@@ -8,7 +8,7 @@ from typing import Final
 
 from brasil_interface._data import STATE_REGIONS
 from brasil_interface._data_state_states import STATE_STATES, StateStatesRow
-from brasil_interface._normalise import Shape, bounded, canonical, fold_name
+from brasil_interface._normalise import Shape, bounded, canonical, fold_name, trim
 from brasil_interface._uf import uf_of
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind, bad_argument
 
@@ -94,9 +94,9 @@ def list() -> builtins.list[StateInfo]:
     return [_info(row) for row in STATE_STATES]
 
 
-def list_by_region(region: str) -> builtins.list[StateInfo]:
+def list_by_region(region: object) -> builtins.list[StateInfo]:
     """Return the UFs of one region, N, NE, SE, S or CO, in IBGE code order. Other values raise."""
-    code = bounded(region) or ""
+    code = trim(region) if isinstance(region, str) else ""
     key = code.upper() if code.isascii() else code
     if key not in STATE_REGIONS:
         fn = "state.listByRegion"

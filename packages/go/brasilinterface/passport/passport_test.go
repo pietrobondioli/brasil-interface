@@ -42,6 +42,9 @@ func TestWrongShapeIsInvalidInputNamingTheRule(t *testing.T) {
 	cases := map[string]string{
 		"FH12345":   shapeRule,
 		"AB-123456": shapeRule,
+		"A-123456":  lettersRule,
+		"F\n123456": lettersRule,
+		"-H123456":  lettersRule,
 		"1H123456":  lettersRule,
 		"F1234567":  lettersRule,
 		"ÉH123456":  lettersRule,

@@ -126,6 +126,14 @@ mod tests {
     }
 
     #[test]
+    fn the_first_failing_rule_is_reported() {
+        let rule = |value: &str| parse(value).err().map(|error| error.rule);
+        assert_eq!(rule("AB-123456"), Some("passport.R1"));
+        assert_eq!(rule("A-123456"), Some("passport.R2"));
+        assert_eq!(rule("F\n123456"), Some("passport.R2"));
+    }
+
+    #[test]
     fn generated_numbers_are_valid() {
         for _ in 0..200 {
             let number = generate();

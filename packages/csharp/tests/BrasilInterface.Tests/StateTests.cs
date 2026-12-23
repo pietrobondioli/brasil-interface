@@ -28,6 +28,9 @@ public class StateTests
     public void GetByIbgeCodeGivesNoneForAKeyOverTheCap() => Assert.Null(State.GetByIbgeCode(new string('1', 257)));
 
     [Fact]
+    public void GetByIbgeCodeGivesNoneForACodeOverTheCapWithSpaces() => Assert.Null(State.GetByIbgeCode("35" + new string(' ', 300)));
+
+    [Fact]
     public void GetNameByCodeGivesTheNameOrNone()
     {
         Assert.Equal("São Paulo", State.GetNameByCode("35"));
@@ -55,6 +58,9 @@ public class StateTests
     [InlineData("MS", "-04:00")]
     [InlineData("sp", "-03:00")]
     public void GetTimezoneGivesTheOffsetOfTheUf(string uf, string offset) => Assert.Equal(offset, State.GetTimezone(uf));
+
+    [Fact]
+    public void GetTimezoneTrimsAUfOverTheCapWithSpaces() => Assert.Equal("-03:00", State.GetTimezone("SP" + new string(' ', 300)));
 
     [Fact]
     public void GetTimezoneRaisesUnsupportedForAm()
@@ -95,6 +101,9 @@ public class StateTests
         Assert.Equal(7, State.ListByRegion(" n ").Count);
         Assert.DoesNotContain(State.ListByRegion("S"), s => s.Region != "S");
     }
+
+    [Fact]
+    public void ListByRegionTrimsARegionOverTheCapWithSpaces() => Assert.Equal(7, State.ListByRegion("N" + new string(' ', 300)).Count);
 
     [Theory]
     [InlineData("XX")]

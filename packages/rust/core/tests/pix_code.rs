@@ -23,3 +23,19 @@ fn a_payload_without_a_field_it_needs_has_the_wrong_shape() {
     }
     assert!(!pix_code::is_valid(""));
 }
+
+#[test]
+fn a_merchant_category_code_is_exactly_four_digits() {
+    // Tag 52 with a two-digit value, then with four letters. The CRC is wrong on purpose.
+    let rest = "53039865802BR5901A6001B62050501X63040000";
+    for mcc in ["12", "ABCD"] {
+        let payload = format!(
+            "00020126270014br.gov.bcb.pix0105a@b.c52{:02}{mcc}{rest}",
+            mcc.len()
+        );
+        let kind = pix_code::get_info(&payload)
+            .err()
+            .map(|error| error.kind.as_str());
+        assert_eq!(kind, Some("invalid_input"), "{mcc}");
+    }
+}

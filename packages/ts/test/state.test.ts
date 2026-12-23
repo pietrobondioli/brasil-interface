@@ -58,6 +58,7 @@ describe("state", () => {
     expect(state.getTimezone("MS")).toBe("-04:00");
     expect(state.getTimezone("sp")).toBe("-03:00");
     expect(state.getTimezone(" rr ")).toBe("-04:00");
+    expect(state.getTimezone(`SP${" ".repeat(300)}`)).toBe("-03:00");
   });
 
   it("raises unsupported for AM, whose offset depends on a municipality table (state.R11)", () => {
@@ -95,6 +96,7 @@ describe("state lists", () => {
     expect(state.listByRegion("CO").map((row) => row.uf)).toEqual(["MS", "MT", "GO", "DF"]);
     expect(state.listByRegion(" n ")).toHaveLength(7);
     expect(state.listByRegion("ne")).toHaveLength(9);
+    expect(state.listByRegion(`N${" ".repeat(300)}`)).toHaveLength(7);
   });
 
   it("raises invalid_argument for a region that is not N, NE, SE, S or CO (state.R6)", () => {

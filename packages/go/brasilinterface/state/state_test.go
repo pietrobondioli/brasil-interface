@@ -3,6 +3,7 @@ package state_test
 import (
 	"errors"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
@@ -20,7 +21,7 @@ func TestGetByIbgeCodeFindsTheUFAndTrimsTheKey(t *testing.T) {
 
 func TestGetByIbgeCodeIsNoneForAnyOtherKey(t *testing.T) {
 	t.Parallel()
-	for _, code := range []string{"", "3", "003", "SP", "99", "35x"} {
+	for _, code := range []string{"", "3", "003", "SP", "99", "35x", "35" + strings.Repeat(" ", 300)} {
 		if _, ok := state.GetByIbgeCode(code); ok {
 			t.Errorf("GetByIbgeCode(%q) found a UF", code)
 		}
@@ -58,6 +59,7 @@ func TestGetTimezoneGivesTheOffsetOfEachUF(t *testing.T) {
 	t.Parallel()
 	cases := []struct{ uf, want string }{
 		{"AC", "-05:00"}, {"DF", "-03:00"}, {" ms ", "-04:00"}, {"sp", "-03:00"}, {"RR", "-04:00"},
+		{"SP" + strings.Repeat(" ", 300), "-03:00"},
 	}
 	for _, c := range cases {
 		if got, err := state.GetTimezone(c.uf); err != nil || got != c.want {
@@ -123,7 +125,7 @@ func TestListByRegionFoldsTheRegion(t *testing.T) {
 	cases := []struct {
 		region string
 		want   int
-	}{{"SE", 4}, {" n ", 7}, {"CO", 4}, {"NE", 9}, {"S", 3}}
+	}{{"SE", 4}, {" n ", 7}, {"CO", 4}, {"NE", 9}, {"S", 3}, {"N" + strings.Repeat(" ", 300), 7}}
 	for _, c := range cases {
 		got, err := state.ListByRegion(c.region)
 		if err != nil || len(got) != c.want {

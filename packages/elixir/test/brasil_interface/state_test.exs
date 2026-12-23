@@ -58,6 +58,15 @@ defmodule BrasilInterface.StateTest do
     assert_raise Error, fn -> State.list_by_region!(nil) end
   end
 
+  test "the 256 code point cap does not apply to a region or uf, and an over-cap key is none" do
+    padding = String.duplicate(" ", 300)
+
+    assert {:ok, states} = State.list_by_region("N" <> padding)
+    assert length(states) == 7
+    assert State.get_timezone("SP" <> padding) == {:ok, "-03:00"}
+    assert State.get_by_ibge_code("35" <> padding) == nil
+  end
+
   test "list gives the 27 UFs in IBGE code order" do
     states = State.list()
 

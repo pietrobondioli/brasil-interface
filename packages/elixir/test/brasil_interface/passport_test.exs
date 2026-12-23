@@ -14,6 +14,17 @@ defmodule BrasilInterface.PassportTest do
     refute Passport.valid?(long)
   end
 
+  test "a wrong character in the two letter places is passport.R2, and any other wrong shape is passport.R1" do
+    assert {:error, %Error{kind: :invalid_input, rule: "passport.R1"}} =
+             Passport.parse("AB-123456")
+
+    assert {:error, %Error{kind: :invalid_input, rule: "passport.R2"}} =
+             Passport.parse("A-123456")
+
+    assert {:error, %Error{kind: :invalid_input, rule: "passport.R2"}} =
+             Passport.parse("F\n123456")
+  end
+
   test "format and parse give the 8-character form, and a bad value is invalid_input" do
     assert Passport.format("fh 123456") == {:ok, "FH123456"}
     assert Passport.format!("AB 123456") == "AB123456"

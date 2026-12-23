@@ -64,6 +64,11 @@ defmodule BrasilInterface.Normalise do
 
   def bounded(_value), do: nil
 
+  @doc "The trimmed text with no cap, or nil when it is not text. For region and UF, which are not identifiers (C-NORM-8)."
+  @spec trimmed(term()) :: String.t() | nil
+  def trimmed(value) when is_binary(value), do: trim(value)
+  def trimmed(_value), do: nil
+
   @doc """
   Return `{:ok, canonical}` or `{:error, %Error{kind: :invalid_input}}` for `value`.
 

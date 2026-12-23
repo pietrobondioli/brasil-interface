@@ -362,6 +362,57 @@
    }
   },
   {
+   "id": "passport.isValid.0015",
+   "fn": "passport.isValid",
+   "args": [
+    "AB-123456"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "passport.R1"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "passport.R1"
+   }
+  },
+  {
+   "id": "passport.isValid.0016",
+   "fn": "passport.isValid",
+   "args": [
+    "A-123456"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "passport.R2"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "passport.R2"
+   }
+  },
+  {
+   "id": "passport.isValid.0017",
+   "fn": "passport.isValid",
+   "args": [
+    "F\n123456"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "passport.R2"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "passport.R2"
+   }
+  },
+  {
    "id": "passport.parse.0001",
    "fn": "passport.parse",
    "args": [

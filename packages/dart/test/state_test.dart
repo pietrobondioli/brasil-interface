@@ -21,6 +21,7 @@ void main() {
     expect(state.getByIbgeCode('003'), isNull);
     expect(state.getByIbgeCode('SP'), isNull);
     expect(state.getByIbgeCode(''), isNull);
+    expect(state.getByIbgeCode('35${' ' * 300}'), isNull);
   });
 
   test('getNameByCode gives the name, none for a code with no row', () {
@@ -43,6 +44,7 @@ void main() {
     expect(state.getTimezone('DF'), '-03:00');
     expect(state.getTimezone('MS'), '-04:00');
     expect(state.getTimezone(' sp '), '-03:00');
+    expect(state.getTimezone('SP${' ' * 300}'), '-03:00');
   });
 
   test(

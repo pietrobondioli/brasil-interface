@@ -1,7 +1,7 @@
 import { stateRegions } from "../generated/data.js";
 import { stateStates as rows } from "../generated/stateStates.js";
 import { badArgument, BrasilInterfaceError } from "../errors.js";
-import { canonical, foldedName, type Shape } from "../normalise.js";
+import { canonical, foldedName, trimmed, type Shape } from "../normalise.js";
 import { ufOf } from "../uf.js";
 
 /** A federative unit, as the lookups and {@link list} return it (state.R1 to state.R3). */
@@ -27,7 +27,6 @@ export interface RegionInfo {
 type Row = (typeof rows)[number];
 
 const CODE: Shape = { separators: "", upper: false, pattern: /^[0-9]{2}$/u, rule: "state.R4" };
-const REGION: Shape = { separators: "", upper: true, pattern: /^[A-Z]{1,2}$/u, rule: "state.R6" };
 
 function toInfo([ibgeCode, uf, name, region]: Row): StateInfo {
   return { ibgeCode, uf, name, region };
@@ -83,7 +82,7 @@ export function list(): readonly StateInfo[] {
  * Throws {@link BrasilInterfaceError} (`invalid_argument`) for a region that is not N, NE, SE, S or CO.
  */
 export function listByRegion(region: string): readonly StateInfo[] {
-  const code = canonical(region, REGION);
+  const code = trimmed(region)?.replace(/[a-z]/gu, (c) => c.toUpperCase());
   if (code === undefined || !Object.hasOwn(stateRegions, code)) {
     throw badArgument(
       "state.listByRegion",

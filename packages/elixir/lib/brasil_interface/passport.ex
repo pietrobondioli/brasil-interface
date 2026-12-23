@@ -53,6 +53,6 @@ defmodule BrasilInterface.Passport do
 
   # C-ERR-3: a wrong character in the two letter places is passport.R2. Any other wrong shape is passport.R1.
   defp rule(shape) do
-    if is_binary(shape) and shape =~ ~r/\A..[0-9]{6}\z/u, do: "passport.R2", else: "passport.R1"
+    if is_binary(shape) and shape =~ ~r/\A..[0-9]{6}\z/us, do: "passport.R2", else: "passport.R1"
   end
 end

@@ -154,6 +154,23 @@
    }
   },
   {
+   "id": "state.getByIbgeCode.0008",
+   "fn": "state.getByIbgeCode",
+   "args": [
+    "35                                                                                                                                                                                                                                                                                                            "
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "state.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
    "id": "state.getCodeByName.0001",
    "fn": "state.getCodeByName",
    "args": [
@@ -460,6 +477,23 @@
    "source": {
     "kind": "derived",
     "rule": "state.R5"
+   }
+  },
+  {
+   "id": "state.getTimezone.0007",
+   "fn": "state.getTimezone",
+   "args": [
+    "SP                                                                                                                                                                                                                                                                                                            "
+   ],
+   "expect": {
+    "returns": "-03:00"
+   },
+   "rules": [
+    "state.R5"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
    }
   },
   {
@@ -812,6 +846,67 @@
    "source": {
     "kind": "derived",
     "rule": "state.R6"
+   }
+  },
+  {
+   "id": "state.listByRegion.0005",
+   "fn": "state.listByRegion",
+   "args": [
+    "N                                                                                                                                                                                                                                                                                                            "
+   ],
+   "expect": {
+    "returns": [
+     {
+      "ibgeCode": "11",
+      "uf": "RO",
+      "name": "Rondônia",
+      "region": "N"
+     },
+     {
+      "ibgeCode": "12",
+      "uf": "AC",
+      "name": "Acre",
+      "region": "N"
+     },
+     {
+      "ibgeCode": "13",
+      "uf": "AM",
+      "name": "Amazonas",
+      "region": "N"
+     },
+     {
+      "ibgeCode": "14",
+      "uf": "RR",
+      "name": "Roraima",
+      "region": "N"
+     },
+     {
+      "ibgeCode": "15",
+      "uf": "PA",
+      "name": "Pará",
+      "region": "N"
+     },
+     {
+      "ibgeCode": "16",
+      "uf": "AP",
+      "name": "Amapá",
+      "region": "N"
+     },
+     {
+      "ibgeCode": "17",
+      "uf": "TO",
+      "name": "Tocantins",
+      "region": "N"
+     }
+    ]
+   },
+   "rules": [
+    "state.R3",
+    "state.R6"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
    }
   }
  ]
