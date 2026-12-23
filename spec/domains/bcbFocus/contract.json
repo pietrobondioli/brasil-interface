@@ -1,0 +1,609 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "domain": "bcbFocus",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "BCB Focus (expectativas de mercado anuais)",
+    "en": "BCB Focus (annual market expectations)"
+  },
+  "summary": {
+    "pt-BR": "Expectativas anuais do Boletim Focus por indicador, lidas pelo serviço Olinda (OData) do Banco Central. Cliente de rede (apis): sem chave.",
+    "en": "Annual expectations of the Focus bulletin for one indicator, read through the Banco Central Olinda (OData) service. Network client (apis): no key."
+  },
+  "types": {
+    "Expectation": {
+      "indicator": "string",
+      "detail": "optional<string>",
+      "surveyDate": "date",
+      "referenceYear": "string",
+      "mean": "decimal",
+      "median": "decimal",
+      "standardDeviation": "decimal",
+      "min": "optional<decimal>",
+      "max": "optional<decimal>",
+      "respondents": "optional<int>",
+      "baseCount": "int"
+    }
+  },
+  "rules": [
+    {
+      "id": "bcbFocus.R1",
+      "text": {
+        "pt-BR": "`indicator` é um texto (C-NORM-1; outro valor, ou texto com surrogate isolado, gera `invalid_input`, campo `indicator`). Tira os espaços das pontas (C-NORM-2). Vazio depois disso gera `invalid_argument` (campo `indicator`). Mais de 256 pontos de código (C-NORM-8) gera `invalid_input`. Fora isso, o texto vai como está: sem troca de maiúsculas (C-NORM-5 não se aplica), e a comparação é exata. `IPCA` acha linhas; `ipca` não acha (checagem de 2026-12-23).",
+        "en": "`indicator` is a string (C-NORM-1; any other value, or text with a lone surrogate, raises `invalid_input`, field `indicator`). It is trimmed (C-NORM-2). Empty after that raises `invalid_argument` (field `indicator`). More than 256 code points (C-NORM-8) raises `invalid_input`. Otherwise the text is sent as it is: no case folding (C-NORM-5 does not apply), and the match is exact. `IPCA` finds rows; `ipca` finds none (live check on 2026-12-23)."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "bcbFocus.R2",
+      "text": {
+        "pt-BR": "`getExpectations` faz um GET a `{baseUrl}/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais` com a query `$filter=Indicador eq '<valor>'&$orderby=Data desc,DataReferencia desc&$format=json`. `<valor>` é o indicador com cada aspa simples dobrada (literal de texto OData), e depois codificado como valor de query (RFC 3986): letras e dígitos ASCII e `-._~` ficam; qualquer outro byte vira `%XX` dos bytes UTF-8, então o espaço vira `%20` e a aspa `%27`. Checagem de 2026-12-23: `IPCA''X` (aspa dobrada) volta lista vazia, sem erro.",
+        "en": "`getExpectations` makes one GET to `{baseUrl}/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais` with the query `$filter=Indicador eq '<value>'&$orderby=Data desc,DataReferencia desc&$format=json`. `<value>` is the indicator with every single quote doubled (an OData string literal), then percent-encoded as a query value (RFC 3986): ASCII letters, ASCII digits and `-._~` stay; any other byte becomes `%XX` of its UTF-8 bytes, so a space is `%20` and a quote is `%27`. Live check on 2026-12-23: `IPCA''X` (quote doubled) gives an empty list, with no error."
+      },
+      "provenance": "convention",
+      "sources": [
+        {
+          "id": "bcb-olinda-expectativas-metadata",
+          "locator": "entity set ExpectativasMercadoAnuais",
+          "status": "read"
+        },
+        {
+          "id": "bcb-olinda-expectativas-docs",
+          "locator": "$filter, $orderby, $format (template page)",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "bcbFocus.R3",
+      "text": {
+        "pt-BR": "A resposta de sucesso é um objeto JSON com a lista `value`. Cada item vira `Expectation`: `indicator` (`Indicador`, texto), `detail` (`IndicadorDetalhe`, texto ou none), `surveyDate` (`Data`, data ISO), `referenceYear` (`DataReferencia`, texto, o ano), `mean` (`Media`), `median` (`Mediana`), `standardDeviation` (`DesvioPadrao`), `min` (`Minimo`), `max` (`Maximo`) como `decimal` (o texto do número JSON, sem zeros à direita na parte decimal e sem ponto final: `13.50` vira `13.5` e `13.0` vira `13`; expoente gera `upstream`, como em brasilApi.R18); `respondents` (`numeroRespondentes`, inteiro ou none) e `baseCount` (`baseCalculo`, inteiro). Campo ausente ou de tipo errado gera `upstream`. `min`, `max`, `detail` e `respondents` podem vir `null`, e aí o campo é none; ausente não é `null`. Checagem de 2026-12-23 no IPCA (49.112 linhas): `Minimo` e `Maximo` nulos em 1.322 linhas, `numeroRespondentes` nulo em 16.572, `IndicadorDetalhe` nulo em todas.",
+        "en": "A success reply is a JSON object with a `value` list. Each item becomes an `Expectation`: `indicator` (`Indicador`, text), `detail` (`IndicadorDetalhe`, text or none), `surveyDate` (`Data`, ISO date), `referenceYear` (`DataReferencia`, text, the year), `mean` (`Media`), `median` (`Mediana`), `standardDeviation` (`DesvioPadrao`), `min` (`Minimo`) and `max` (`Maximo`) as `decimal` (the JSON number's text, with no trailing zeros in the fraction and no final point: `13.50` becomes `13.5` and `13.0` becomes `13`; an exponent is `upstream`, as in brasilApi.R18); `respondents` (`numeroRespondentes`, integer or none) and `baseCount` (`baseCalculo`, integer). A field that is missing or of the wrong type raises `upstream`. `min`, `max`, `detail` and `respondents` may be `null`, and then the field is none; a missing key is not `null`. Live check on 2026-12-23 for IPCA (49,112 rows): `Minimo` and `Maximo` are null in 1,322 rows, `numeroRespondentes` is null in 16,572, and `IndicadorDetalhe` is null in every row."
+      },
+      "provenance": "consensus",
+      "sources": [
+        {
+          "id": "bcb-olinda-expectativas-metadata",
+          "locator": "entity type ExpectativaMercadoAnual",
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "id": "bcbFocus.R4",
+      "text": {
+        "pt-BR": "A lista sai na ordem do serviço (`Data` decrescente, depois `DataReferencia` decrescente). A função faz uma única requisição e lê todas as linhas: não manda `$top` nem `$skip`, e o serviço não devolve link para a próxima página. O IPCA de 2026-12-23 veio com 49.112 linhas, cerca de 10,6 MB. Quem quer um ano só filtra a lista depois.",
+        "en": "The list keeps the service order (`Data` descending, then `DataReferencia` descending). The function makes one request and reads every row: it sends no `$top` or `$skip`, and the service gives no link to a next page. IPCA on 2026-12-23 came back with 49,112 rows, about 10.6 MB. A caller that wants one year filters the list afterwards."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "bcbFocus.R5",
+      "text": {
+        "pt-BR": "Um indicador sem linhas anuais, ou que o serviço não conhece, dá lista vazia (C-NULL-2). Checagem de 2026-12-23: `XYZ` deu `{\"value\": []}` com HTTP 200; `IPCA Administrados` deu 36.737 linhas.",
+        "en": "An indicator with no annual rows, or one the service does not know, gives an empty list (C-NULL-2). Live check on 2026-12-23: `XYZ` gave `{\"value\": []}` with HTTP 200; `IPCA Administrados` gave 36,737 rows."
+      },
+      "provenance": "consensus",
+      "sources": []
+    },
+    {
+      "id": "bcbFocus.R6",
+      "text": {
+        "pt-BR": "Erros (C-ERR-2): falha de conexão ou DNS gera `network`; tempo esgotado gera `timeout`; 429 gera `rate_limited` com `retryAfter` do cabeçalho `Retry-After`; 404 gera `not_found`; 5xx e 400 geram `upstream` (checagem de 2026-12-23: um `$filter` mal formado volta 400 com `mensagem` em texto, e o cliente nunca manda um); qualquer outro status, 3xx incluído (C-NET-6), e um corpo fora da forma do R3 geram `upstream`.",
+        "en": "Errors (C-ERR-2): a connection or DNS failure raises `network`; a timeout raises `timeout`; 429 raises `rate_limited` with `retryAfter` from the `Retry-After` header; 404 raises `not_found`; 5xx and 400 raise `upstream` (live check on 2026-12-23: a malformed `$filter` returns 400 with a text `mensagem`, and the client never sends one); any other status, 3xx included (C-NET-6), and a body outside the R3 shape raise `upstream`."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "bcbFocus.R7",
+      "text": {
+        "pt-BR": "GET tenta de novo no máximo 2 vezes, só em `network`, `timeout`, 502, 503 e 504, esperando 1 s e depois 2 s (C-NET-3). Opções (C-NET-2, C-OPT-1): `baseUrl` (padrão `https://olinda.bcb.gov.br`), `timeout` (padrão 10 s) e `userAgent` (padrão `brasil-interface/<version>`). Opção desconhecida ou valor ruim gera `invalid_argument` (campo com o nome da opção) antes de qualquer requisição.",
+        "en": "GET retries at most 2 times, only on `network`, `timeout`, 502, 503 and 504, waiting 1 s and then 2 s (C-NET-3). Options (C-NET-2, C-OPT-1): `baseUrl` (default `https://olinda.bcb.gov.br`), `timeout` (default 10 s) and `userAgent` (default `brasil-interface/<version>`). An unknown option or a bad value raises `invalid_argument` (field: the option name) before any request."
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "bcbFocus.R8",
+      "text": {
+        "pt-BR": "Ordem de checagem (C-SIG-12): primeiro as opções, depois `indicator`. A primeira falha decide o erro.",
+        "en": "Check order (C-SIG-12): options first, then `indicator`. The first failure decides the error."
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "getExpectations": {
+      "kind": "network",
+      "summary": {
+        "pt-BR": "Todas as linhas anuais de um indicador do Focus, da data mais nova para a mais velha.",
+        "en": "Every annual row of one Focus indicator, newest survey first."
+      },
+      "params": [
+        {
+          "name": "indicator",
+          "type": "string"
+        }
+      ],
+      "options": [
+        {
+          "name": "baseUrl",
+          "type": "string",
+          "default": "https://olinda.bcb.gov.br",
+          "rule": "bcbFocus.R7"
+        },
+        {
+          "name": "timeout",
+          "type": "int",
+          "default": 10,
+          "rule": "bcbFocus.R7"
+        },
+        {
+          "name": "userAgent",
+          "type": "string",
+          "default": "brasil-interface/<version>",
+          "rule": "bcbFocus.R7"
+        }
+      ],
+      "returns": {
+        "type": "list<Expectation>"
+      },
+      "rules": [
+        "bcbFocus.R1",
+        "bcbFocus.R2",
+        "bcbFocus.R3",
+        "bcbFocus.R4",
+        "bcbFocus.R5",
+        "bcbFocus.R6",
+        "bcbFocus.R7",
+        "bcbFocus.R8"
+      ],
+      "errors": [
+        "invalid_argument",
+        "invalid_input",
+        "network",
+        "timeout",
+        "not_found",
+        "rate_limited",
+        "upstream"
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{baseUrl}/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais",
+        "query": {
+          "$filter": "Indicador eq '{indicator, quotes doubled, percent-encoded}'",
+          "$orderby": "Data desc,DataReferencia desc",
+          "$format": "json"
+        }
+      },
+      "response": {
+        "noResult": "An empty `value` list (R5): the call gives []. No `$top` and no `$skip` are sent (R4).",
+        "fields": {
+          "indicator": "Indicador",
+          "detail": "IndicadorDetalhe",
+          "surveyDate": "Data (ISO date)",
+          "referenceYear": "DataReferencia",
+          "mean": "Media (decimal)",
+          "median": "Mediana (decimal)",
+          "standardDeviation": "DesvioPadrao (decimal)",
+          "min": "Minimo (decimal or none)",
+          "max": "Maximo (decimal or none)",
+          "respondents": "numeroRespondentes (int or none)",
+          "baseCount": "baseCalculo (int)"
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "bcbFocus.getExpectations.0001",
+      "fn": "bcbFocus.getExpectations",
+      "args": [
+        "IPCA"
+      ],
+      "options": {},
+      "expect": {
+        "returns": [
+          {
+            "indicator": "IPCA",
+            "detail": null,
+            "surveyDate": "2026-12-18",
+            "referenceYear": "2030",
+            "mean": "3.8708",
+            "median": "3.95",
+            "standardDeviation": "0.5804",
+            "min": "3",
+            "max": "6.78",
+            "respondents": 118,
+            "baseCount": 0
+          },
+          {
+            "indicator": "IPCA",
+            "detail": null,
+            "surveyDate": "2026-12-18",
+            "referenceYear": "2030",
+            "mean": "3.8392",
+            "median": "3.9",
+            "standardDeviation": "0.4966",
+            "min": "3",
+            "max": "5",
+            "respondents": 78,
+            "baseCount": 1
+          },
+          {
+            "indicator": "IPCA",
+            "detail": null,
+            "surveyDate": "2026-12-18",
+            "referenceYear": "2029",
+            "mean": "3.9322",
+            "median": "4",
+            "standardDeviation": "0.5178",
+            "min": "3",
+            "max": "6.05",
+            "respondents": 123,
+            "baseCount": 0
+          }
+        ]
+      },
+      "rules": [
+        "bcbFocus.R2",
+        "bcbFocus.R3",
+        "bcbFocus.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "bcbFocus.R3"
+      },
+      "fixture": "focus-ipca-recorte",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "bcbFocus.getExpectations.0002",
+      "fn": "bcbFocus.getExpectations",
+      "args": [
+        "  IPCA "
+      ],
+      "options": {},
+      "expect": {
+        "returns": [
+          {
+            "indicator": "IPCA",
+            "detail": null,
+            "surveyDate": "2026-12-18",
+            "referenceYear": "2030",
+            "mean": "3.8708",
+            "median": "3.95",
+            "standardDeviation": "0.5804",
+            "min": "3",
+            "max": "6.78",
+            "respondents": 118,
+            "baseCount": 0
+          },
+          {
+            "indicator": "IPCA",
+            "detail": null,
+            "surveyDate": "2026-12-18",
+            "referenceYear": "2030",
+            "mean": "3.8392",
+            "median": "3.9",
+            "standardDeviation": "0.4966",
+            "min": "3",
+            "max": "5",
+            "respondents": 78,
+            "baseCount": 1
+          },
+          {
+            "indicator": "IPCA",
+            "detail": null,
+            "surveyDate": "2026-12-18",
+            "referenceYear": "2029",
+            "mean": "3.9322",
+            "median": "4",
+            "standardDeviation": "0.5178",
+            "min": "3",
+            "max": "6.05",
+            "respondents": 123,
+            "baseCount": 0
+          }
+        ]
+      },
+      "rules": [
+        "bcbFocus.R1",
+        "bcbFocus.R2",
+        "bcbFocus.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "bcbFocus.R1"
+      },
+      "fixture": "focus-ipca-recorte",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "bcbFocus.getExpectations.0003",
+      "fn": "bcbFocus.getExpectations",
+      "args": [
+        "ipca"
+      ],
+      "options": {},
+      "expect": {
+        "returns": []
+      },
+      "rules": [
+        "bcbFocus.R1",
+        "bcbFocus.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "bcbFocus.R5"
+      },
+      "fixture": "focus-ipca-minusculo",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "bcbFocus.getExpectations.0004",
+      "fn": "bcbFocus.getExpectations",
+      "args": [
+        "IPCA'X"
+      ],
+      "options": {},
+      "expect": {
+        "returns": []
+      },
+      "rules": [
+        "bcbFocus.R2",
+        "bcbFocus.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "bcbFocus.R2"
+      },
+      "fixture": "focus-ipca-aspas",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "bcbFocus.getExpectations.0005",
+      "fn": "bcbFocus.getExpectations",
+      "args": [
+        "XYZ"
+      ],
+      "options": {},
+      "expect": {
+        "returns": []
+      },
+      "rules": [
+        "bcbFocus.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "bcbFocus.R5"
+      },
+      "fixture": "focus-xyz",
+      "tags": [
+        "network"
+      ]
+    },
+    {
+      "id": "bcbFocus.getExpectations.0006",
+      "fn": "bcbFocus.getExpectations",
+      "args": [
+        null
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "bcbFocus.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbFocus.R1"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbFocus.getExpectations.0007",
+      "fn": "bcbFocus.getExpectations",
+      "args": [
+        42
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "bcbFocus.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbFocus.R1"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbFocus.getExpectations.0008",
+      "fn": "bcbFocus.getExpectations",
+      "args": [
+        ""
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "bcbFocus.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbFocus.R1"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbFocus.getExpectations.0009",
+      "fn": "bcbFocus.getExpectations",
+      "args": [
+        "  　  "
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "bcbFocus.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbFocus.R1"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbFocus.getExpectations.0011",
+      "fn": "bcbFocus.getExpectations",
+      "args": [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "bcbFocus.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbFocus.R1"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbFocus.getExpectations.0012",
+      "fn": "bcbFocus.getExpectations",
+      "args": [
+        "IPCA"
+      ],
+      "options": {
+        "timeout": 0
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "bcbFocus.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbFocus.R7"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbFocus.getExpectations.0013",
+      "fn": "bcbFocus.getExpectations",
+      "args": [
+        null
+      ],
+      "options": {
+        "timeout": 0
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "bcbFocus.R7",
+        "bcbFocus.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbFocus.R8"
+      },
+      "fixture": "sem-requisicao",
+      "tags": []
+    },
+    {
+      "id": "bcbFocus.getExpectations.0014",
+      "fn": "bcbFocus.getExpectations",
+      "args": [
+        "IPCA"
+      ],
+      "options": {
+        "mode": "strict"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "bcbFocus.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbFocus.R7"
+      },
+      "fixture": "sem-requisicao",
+      "tags": [
+        "unknown-option"
+      ]
+    },
+    {
+      "id": "bcbFocus.getExpectations.0015",
+      "fn": "bcbFocus.getExpectations",
+      "args": [
+        "IPCA"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "upstream"
+        }
+      },
+      "rules": [
+        "bcbFocus.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbFocus.R6"
+      },
+      "fixture": "focus-ipca-400-sintetico",
+      "tags": [
+        "network"
+      ]
+    }
+  ]
+}

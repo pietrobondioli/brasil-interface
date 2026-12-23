@@ -30,11 +30,13 @@
     "status": "ship",
     "hold": null,
     "partialHolds": [],
-    "doc": "pending",
-    "provenance": "unverified",
-    "sourceStatus": null,
-    "sources": [],
-    "note": "DEC-52, DEC-67. Lead: series 11."
+    "doc": "written",
+    "provenance": "consensus",
+    "sourceStatus": "read",
+    "sources": [
+      "bcb-dados-abertos-selic-11"
+    ],
+    "note": "DEC-320. Series 11, daily rate, % a.d. (rule bcbSgs.R11). Same REST call as getSeries."
   },
   {
     "id": "bcbSgs.ipca",

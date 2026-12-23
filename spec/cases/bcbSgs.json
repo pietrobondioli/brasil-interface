@@ -997,6 +997,96 @@
     "rule": "C-NET-2"
    },
    "fixture": "sem-requisicao"
+  },
+  {
+   "id": "bcbSgs.selic.0001",
+   "fn": "bcbSgs.selic",
+   "args": [
+    "2024-01-02",
+    "2024-01-05"
+   ],
+   "options": {},
+   "expect": {
+    "returns": [
+     {
+      "date": "2024-01-02",
+      "value": "0.043739"
+     },
+     {
+      "date": "2024-01-03",
+      "value": "0.043739"
+     },
+     {
+      "date": "2024-01-04",
+      "value": "0.043739"
+     },
+     {
+      "date": "2024-01-05",
+      "value": "0.043739"
+     }
+    ]
+   },
+   "rules": [
+    "bcbSgs.R4",
+    "bcbSgs.R5",
+    "bcbSgs.R11"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "bcbSgs.R11"
+   },
+   "fixture": "sgs-11-2024-01-02-05",
+   "tags": [
+    "network"
+   ]
+  },
+  {
+   "id": "bcbSgs.selic.0002",
+   "fn": "bcbSgs.selic",
+   "args": [
+    "2024-01-05",
+    "2024-01-02"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "bcbSgs.R2",
+    "bcbSgs.R11"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "bcbSgs.R2"
+   },
+   "fixture": "sem-requisicao",
+   "tags": []
+  },
+  {
+   "id": "bcbSgs.selic.0003",
+   "fn": "bcbSgs.selic",
+   "args": [
+    "2024-02-30",
+    "2024-03-31"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "bcbSgs.R2",
+    "bcbSgs.R11"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "bcbSgs.R2"
+   },
+   "fixture": "sem-requisicao",
+   "tags": []
   }
  ]
 }

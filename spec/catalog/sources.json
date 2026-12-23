@@ -1284,6 +1284,51 @@
    "status": "read",
    "url": "https://www.ibge.gov.br/cidades-e-estados/ac.html",
    "note": "Capital field of the 27 UF pages, read 2026-12-22 in the browser. Matches the state.R13 table."
+  },
+  {
+   "id": "bcb-dados-abertos-selic-11",
+   "title": "Taxa de juros - Selic, dataset 11 (Portal de Dados Abertos)",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "read",
+   "url": "https://dadosabertos.bcb.gov.br/dataset/11-taxa-de-juros---selic",
+   "note": "Says the SGS series 11 is the Selic rate, published in % a.d. (per day). Fetched 2026-12-23."
+  },
+  {
+   "id": "bcb-olinda-ptax-metadata",
+   "title": "Olinda PTAX service metadata (OData $metadata)",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "read",
+   "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/$metadata",
+   "note": "Gives the function CotacaoMoedaDia with parameters moeda and dataCotacao, both Edm.String, and the Fechamento entity types (cotacaoCompra, cotacaoVenda, tipoBoletim). Fetched 2026-12-23."
+  },
+  {
+   "id": "bcb-olinda-ptax-docs",
+   "title": "Olinda PTAX service documentation (template page)",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "read",
+   "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/documentacao",
+   "note": "The page is a client-side template with no values. It names the OData query options ($format, $select, $filter, $orderby, $skip, $top). It does not give the date form of the parameters, which is checked live (bcbPtax.R3). Fetched 2026-12-23."
+  },
+  {
+   "id": "bcb-olinda-expectativas-metadata",
+   "title": "Olinda Expectativas (Focus) service metadata (OData $metadata)",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "read",
+   "url": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/$metadata",
+   "note": "Gives the entity set ExpectativasMercadoAnuais with type ExpectativaMercadoAnual (Indicador, IndicadorDetalhe, Data, DataReferencia, Media, Mediana, DesvioPadrao, Minimo, Maximo, numeroRespondentes, baseCalculo). Fetched 2026-12-23."
+  },
+  {
+   "id": "bcb-olinda-expectativas-docs",
+   "title": "Olinda Expectativas (Focus) service documentation (template page)",
+   "issuer": "BCB",
+   "tier": 1,
+   "status": "read",
+   "url": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/documentacao",
+   "note": "The page is a client-side template with no values, the same as the PTAX page. Fetched 2026-12-23."
   }
  ]
 }

@@ -1,0 +1,59 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json;charset=UTF-8;odata.metadata=minimal"
+      },
+      "body": {
+        "@odata.context": "https://was-p.bcnet.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata$metadata#_CotacaoMoedaDia",
+        "value": [
+          {
+            "paridadeCompra": 1.0,
+            "paridadeVenda": 1.0,
+            "cotacaoCompra": 4.9976,
+            "cotacaoVenda": 4.9982,
+            "dataHoraCotacao": "2024-03-15 10:06:28.162",
+            "tipoBoletim": "Abertura"
+          },
+          {
+            "paridadeCompra": 1.0,
+            "paridadeVenda": 1.0,
+            "cotacaoCompra": 4.993,
+            "cotacaoVenda": 4.9936,
+            "dataHoraCotacao": "2024-03-15 11:02:26.851",
+            "tipoBoletim": "Intermediário"
+          },
+          {
+            "paridadeCompra": 1.0,
+            "paridadeVenda": 1.0,
+            "cotacaoCompra": 4.9862,
+            "cotacaoVenda": 4.9868,
+            "dataHoraCotacao": "2024-03-15 12:08:26.483",
+            "tipoBoletim": "Intermediário"
+          },
+          {
+            "paridadeCompra": 1.0,
+            "paridadeVenda": 1.0,
+            "cotacaoCompra": 4.9955,
+            "cotacaoVenda": 4.9961,
+            "dataHoraCotacao": "2024-03-15 15:16:04.193",
+            "tipoBoletim": "Intermediário"
+          },
+          {
+            "paridadeCompra": 1.0,
+            "paridadeVenda": 1.0,
+            "cotacaoCompra": 4.9931,
+            "cotacaoVenda": 4.9937,
+            "dataHoraCotacao": "2024-03-15 15:16:04.201",
+            "tipoBoletim": "Fechamento PTAX"
+          }
+        ]
+      }
+    }
+  }
+]

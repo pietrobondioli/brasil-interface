@@ -1,0 +1,58 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?$filter=Indicador%20eq%20%27IPCA%27&$orderby=Data%20desc,DataReferencia%20desc&$format=json"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json;charset=UTF-8;odata.metadata=minimal"
+      },
+      "body": {
+        "@odata.context": "https://was-p.bcnet.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata$metadata#ExpectativasMercadoAnuais",
+        "value": [
+          {
+            "Indicador": "IPCA",
+            "IndicadorDetalhe": null,
+            "Data": "2026-12-18",
+            "DataReferencia": "2030",
+            "Media": 3.8708,
+            "Mediana": 3.95,
+            "DesvioPadrao": 0.5804,
+            "Minimo": 3.0,
+            "Maximo": 6.78,
+            "numeroRespondentes": 118,
+            "baseCalculo": 0
+          },
+          {
+            "Indicador": "IPCA",
+            "IndicadorDetalhe": null,
+            "Data": "2026-12-18",
+            "DataReferencia": "2030",
+            "Media": 3.8392,
+            "Mediana": 3.9,
+            "DesvioPadrao": 0.4966,
+            "Minimo": 3.0,
+            "Maximo": 5.0,
+            "numeroRespondentes": 78,
+            "baseCalculo": 1
+          },
+          {
+            "Indicador": "IPCA",
+            "IndicadorDetalhe": null,
+            "Data": "2026-12-18",
+            "DataReferencia": "2029",
+            "Media": 3.9322,
+            "Mediana": 4.0,
+            "DesvioPadrao": 0.5178,
+            "Minimo": 3.0,
+            "Maximo": 6.05,
+            "numeroRespondentes": 123,
+            "baseCalculo": 0
+          }
+        ]
+      }
+    }
+  }
+]

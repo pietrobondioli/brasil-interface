@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+
+<html lang="pt" ng-cloak ng-app="olinda" ng-controller="controlador">
+	<head>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+  		<meta charset="UTF-8">
+  
+		<link rel="stylesheet" href="/olinda/webjars/bc-bootstrap3/v3.3.2-3/css/bootstrap.min.css">
+		<link rel="stylesheet" href="/olinda/webjars/bc-bootstrap3/v3.3.2-3/css/bootstrap-theme.min.css">
+		
+		<script src="/olinda/webjars/angular/1.6.6/angular.min.js"></script>
+		<script src="/olinda/webjars/angular-messages/1.6.6/angular-messages.min.js"></script>					
+	
+	    <script>
+	        angular.module("olinda", ["ngMessages"]).controller("controlador", function ($http, $scope) {
+				$scope.lingua = "pt"
+
+				$scope.especificacao = {
+  "servico" : {
+    "acesso" : "ANONIMO",
+    "localizacao" : {
+      "nome" : "PTAX",
+      "titulo" : "Dólar comercial (venda e compra) - cotações diárias e Taxas de Câmbio - todos os boletins diários",
+      "descricao" : "Dólar comercial (venda e compra) - cotações diárias e Taxas de Câmbio - todos os boletins diários"
+    }
+  },
+  "versao" : {
+    "nome" : "v1"
+  },
+  "recursos" : [ {
+    "localizacao" : {
+      "nome" : "Moedas",
+      "titulo" : "Moedas",
+      "descricao" : "Retorna a lista de moedas que podem ser usadas como parâmetros para este conjunto de dados."
+    },
+    "tipo" : {
+      "localizacao" : {
+        "nome" : "TipoMoeda",
+        "titulo" : "Tipo Moeda",
+        "descricao" : "Tipo usado no conjunto de moedas."
+      },
+      "propriedades" : [ {
+        "localizacao" : {
+          "nome" : "simbolo",
+          "titulo" : "Símbolo",
+          "descricao" : "Símbolo de três letras da moeda."
+        },
+        "tipo" : "texto"
+      }, {
+        "localizacao" : {
+          "nome" : "nomeFormatado",
+          "titulo" : "Nome da moeda",
+          "descricao" : "Nome da moeda."
+        },
+        "tipo" : "texto"
+      }, {
+        "localizacao" : {
+          "nome" : "tipoMoeda",
+          "titulo" : "Tipo da moeda",
+          "descricao" : "Tipo da moeda. As moedas podem ser do tipo A ou B."
+        },
+        "tipo" : "texto"
+      } ]
+    },
+    "restricoes" : {
+      "naoPaginavel" : false,
+      "naoLimitavel" : false,
+      "naoFiltravel" : false,
+      "naoOrdenavel" : false,
+      "naoProjetavel" : false
+    }
+  }, {
+    "localizacao" : {
+      "nome" : "CotacaoDolarDia",
+      "titulo" : "Cotação do Dólar em uma determinada data",
+      "descricao" : "Retorna a Cotação de Compra e a Cotação de Venda da moeda Dólar contra a unidade monetária corrente para a data informada."
+    },
+    "parametros" : [ {
+      "localizacao" : {
+        "nome" : "dataCotacao",
+        "titulo" : "Data da cotação",
+        "descricao" : "Data da cotação - informar no padrão 'MM-DD-AAAA'"
+      },
+      "tipo" : "texto",
+      "opcional" : false,
+      "formato" : "data",
+      "padrao" : "MM-DD-YYYY",
+      "exemplo" : "11-27-2017"
+    } ],
+    "tipo" : {
+      "localizacao" : {
+        "nome" : "TipoCotacaoDolar",
+        "titulo" : "Tipo Cotação Dólar.",
+        "descricao" : "Tipo usado nas funções de cotação do dólar por período ou por dia"
+      },
+      "propriedades" : [ {
+        "localizacao" : {
+          "nome" : "cotacaoCompra",
+          "titulo" : "Cotação de compra",
+          "descricao" : "Cotação de compra do dólar contra a unidade monetária corrente: unidade monetária corrente/dólar americano."
+        },
+        "tipo" : "decimal"
+      }, {
+        "localizacao" : {
+          "nome" : "cotacaoVenda",
+          "titulo" : "Cotação de venda",
+          "descricao" : "Cotação de venda do dólar contra a unidade monetária corrente: unidade monetária corrente/dólar americano."
+        },
+        "tipo" : "decimal"
+      }, {
+        "localizacao" : {
+          "nome" : "dataHoraCotacao",
+          "titulo" : "Data e hora da cotação",
+          "descricao" : "Data, hora e minuto das cotações de compra e venda."
+        },
+        "tipo" : "texto"
+      } ]
+    },
+    "restricoes" : {
+      "naoPaginavel" : false,
+      "naoLimitavel" : false,
+      "naoFiltravel" : false,
+      "naoOrdenavel" : false,
+      "naoProjetavel" : false
+    }
+  }, {
+    "localizacao" : {
+      "nome" : "CotacaoDolarPeriodo",
+      "titulo" : "Cotação do Dólar por período",
+      "descricao" : "Retorna a Cotação de Compra e a Cotação de Venda da moeda Dólar contra a unidade monetária corrente para o período informado."
+    },
+    "parametros" : [ {
+      "localizacao" : {
+        "nome" : "dataInicial",
+        "titulo" : "Data inicial",
+        "descricao" : "Data de início do período de cotação - informar no padrão 'MM-DD-AAAA'"
+      },
+      "tipo" : "texto",
+      "opcional" : false,
+      "formato" : "data",
+      "padrao" : "MM-DD-YYYY",
+      "exemplo" : "11-27-2017"
+    }, {
+      "localizacao" : {
+        "nome" : "dataFinalCotacao",
+        "titulo" : "Data final",
+        "descricao" : "Data de fim do período de cotação - informar no padrão 'MM-DD-AAAA'"
+      },
+      "tipo" : "texto",
+      "opcional" : false,
+      "formato" : "data",
+      "padrao" : "MM-DD-YYYY",
+      "exemplo" : "11-28-2017"
+    } ],
+    "tipo" : {
+      "localizacao" : {
+        "nome" : "TipoCotacaoDolar",
+        "titulo" : "Tipo Cotação Dólar.",
+        "descricao" : "Tipo usado nas funções de cotação do dólar por período ou por dia"
+      },
+      "propriedades" : [ {
+        "localizacao" : {
+          "nome" : "cotacaoCompra",
+          "titulo" : "Cotação de compra",
+          "descricao" : "Cotação de compra do dólar contra a unidade monetária corrente: unidade monetária corrente/dólar americano."
+        },
+        "tipo" : "decimal"
+      }, {
+        "localizacao" : {
+          "nome" : "cotacaoVenda",
+          "titulo" : "Cotação de venda",
+          "descricao" : "Cotação de venda do dólar contra a unidade monetária corrente: unidade monetária corrente/dólar americano."
+        },
+        "tipo" : "decimal"
+      }, {
+        "localizacao" : {
+          "nome" : "dataHoraCotacao",
+          "titulo" : "Data e hora da cotação",
+          "descricao" : "Data, hora e minuto das cotações de compra e venda."
+        },
+        "tipo" : "texto"
+      } ]
+    },
+    "restricoes" : {
+      "naoPaginavel" : false,
+      "naoLimitavel" : false,
+      "naoFiltravel" : false,
+      "naoOrdenavel" : false,
+      "naoProjetavel" : false
+    }
+  }, {
+    "localizacao" : {
+      "nome" : "CotacaoMoedaDia",
+      "titulo" : "Boletim - Paridade e Cotação de moeda por data",
+      "descricao" : "Retorna os boletins diários com a Paridade de Compra e a Paridade de Venda, a Cotação de Compra e a Cotação de Venda para a data da moeda consultada. São cinco boletins para cada data, um de abertura, três intermediários e um de fechamento."
+    },
+    "parametros" : [ {
+      "localizacao" : {
+        "nome" : "moeda",
+        "titulo" : "Moeda",
+        "descricao" : "Código texto da moeda cujas cotações e paridades serão consultadas. Formato - MMM: Três letras. Exemplo: EUR. As moedas que estão disponíveis podem ser consultadas no recurso 'Moedas' deste mesmo conjunto de dados."
+      },
+      "tipo" : "texto",
+      "opcional" : false,
+      "exemplo" : "EUR"
+    }, {
+      "localizacao" : {
+        "nome" : "dataCotacao",
+        "titulo" : "Data da cotação",
+        "descricao" : "Data da cotação - informar no padrão 'MM-DD-AAAA'"
+      },
+      "tipo" : "texto",
+      "opcional" : false,
+      "formato" : "data",
+      "padrao" : "MM-DD-YYYY",
+      "exemplo" : "11-27-2017"
+    } ],
+    "tipo" : {
+      "localizacao" : {
+        "nome" : "TipoCotacaoMoeda",
+        "titulo" : "Tipo Cotação Moeda.",
+        "descricao" : "Tipo usado nas funções de cotação de moeda por período ou por dia"
+      },
+      "propriedades" : [ {
+        "localizacao" : {
+          "nome" : "paridadeCompra",
+          "titulo" : "Paridade de compra",
+          "descricao" : "Paridade de compra da moeda consultada contra o dólar: Moedas tipo A: USD/[moeda]. Moedas tipo B: [moeda]/USD."
+        },
+        "tipo" : "decimal"
+      }, {
+        "localizacao" : {
+          "nome" : "paridadeVenda",
+          "titulo" : "Paridade de venda",
+          "descricao" : "Paridade de venda da moeda consultada contra o dólar: Moedas tipo A: USD/[moeda]. Moedas tipo B: [moeda]/USD."
+        },
+        "tipo" : "decimal"
+      }, {
+        "localizacao" : {
+          "nome" : "cotacaoCompra",
+          "titulo" : "Cotação de compra",
+          "descricao" : "Cotação de compra da moeda consultada contra a unidade monetária corrente: unidade monetária corrente/[moeda]."
+        },
+        "tipo" : "decimal"
+      }, {
+        "localizacao" : {
+          "nome" : "cotacaoVenda",
+          "titulo" : "Cotação de venda",
+          "descricao" : "Cotação de venda da moeda consultada contra a unidade monetária corrente: unidade monetária corrente/[moeda]."
+        },
+        "tipo" : "decimal"
+      }, {
+        "localizacao" : {
+          "nome" : "dataHoraCotacao",
+          "titulo" : "Data e hora da cotação",
+          "descricao" : "Data, hora e minuto das paridades e cotações."
+        },
+        "tipo" : "texto"
+      }, {
+        "localizacao" : {
+          "nome" : "tipoBoletim",
+          "titulo" : "Tipo do boletim",
+          "descricao" : "Tipo das paridades e cotações para aquela data e hora. Podem ser dos tipos: Abertura, Intermediário, Fechamento Interbancário ou Fechamento."
+        },
+        "tipo" : "texto"
+      } ]
+    },
+    "restricoes" : {
+      "naoPaginavel" : false,
+      "naoLimitavel" : false,
+      "naoFiltravel" : false,
+      "naoOrdenavel" : false,
+      "naoProjetavel" : false
+    }
+  }, {
+    "localizacao" : {
+      "nome" : "CotacaoMoedaPeriodo",
+      "titulo" : "Boletim - Paridade e Cotação de moeda por período",
+      "descricao" : "Retorna os boletins diários com a Paridade de Compra e a Paridade de Venda, a Cotação de Compra e a Cotação de Venda para um período da moeda consultada. São cinco boletins para cada data, um de abertura, três intermediários e um de fechamento."
+    },
+    "parametros" : [ {
+      "localizacao" : {
+        "nome" : "moeda",
+        "titulo" : "Moeda",
+        "descricao" : "Código texto da moeda cujas cotações e paridades serão consultadas. Formato - MMM: Três letras. Exemplo: EUR. As moedas que estão disponíveis podem ser consultadas no recurso 'Moedas' deste mesmo conjunto de dados."
+      },
+      "tipo" : "texto",
+      "opcional" : false,
+      "exemplo" : "EUR"
+    }, {
+      "localizacao" : {
+        "nome" : "dataInicial",
+        "titulo" : "Data inicial",
+        "descricao" : "Data de início do período de cotação - informar no padrão 'MM-DD-AAAA'"
+      },
+      "tipo" : "texto",
+      "opcional" : false,
+      "formato" : "data",
+      "padrao" : "MM-DD-YYYY",
+      "exemplo" : "11-27-2017"
+    }, {
+      "localizacao" : {
+        "nome" : "dataFinalCotacao",
+        "titulo" : "Data final",
+        "descricao" : "Data de fim do período de cotação - informar no padrão 'MM-DD-AAAA'"
+      },
+      "tipo" : "texto",
+      "opcional" : false,
+      "formato" : "data",
+      "padrao" : "MM-DD-YYYY",
+      "exemplo" : "11-30-2017"
+    } ],
+    "tipo" : {
+      "localizacao" : {
+        "nome" : "TipoCotacaoMoeda",
+        "titulo" : "Tipo Cotação Moeda.",
+        "descricao" : "Tipo usado nas funções de cotação de moeda por período ou por dia"
+      },
+      "propriedades" : [ {
+        "localizacao" : {
+          "nome" : "paridadeCompra",
+          "titulo" : "Paridade de compra",
+          "descricao" : "Paridade de compra da moeda consultada contra o dólar: Moedas tipo A: USD/[moeda]. Moedas tipo B: [moeda]/USD."
+        },
+        "tipo" : "decimal"
+      }, {
+        "localizacao" : {
+          "nome" : "paridadeVenda",
+          "titulo" : "Paridade de venda",
+          "descricao" : "Paridade de venda da moeda consultada contra o dólar: Moedas tipo A: USD/[moeda]. Moedas tipo B: [moeda]/USD."
+        },
+        "tipo" : "decimal"
+      }, {
+        "localizacao" : {
+          "nome" : "cotacaoCompra",
+          "titulo" : "Cotação de compra",
+          "descricao" : "Cotação de compra da moeda consultada contra a unidade monetária corrente: unidade monetária corrente/[moeda]."
+        },
+        "tipo" : "decimal"
+      }, {
+        "localizacao" : {
+          "nome" : "cotacaoVenda",
+          "titulo" : "Cotação de venda",
+          "descricao" : "Cotação de venda da moeda consultada contra a unidade monetária corrente: unidade monetária corrente/[moeda]."
+        },
+        "tipo" : "decimal"
+      }, {
+        "localizacao" : {
+          "nome" : "dataHoraCotacao",
+          "titulo" : "Data e hora da cotação",
+          "descricao" : "Data, hora e minuto das paridades e cotações."
+        },
+        "tipo" : "texto"
+      }, {
+        "localizacao" : {
+          "nome" : "tipoBoletim",
+          "titulo" : "Tipo do boletim",
+          "descricao" : "Tipo das paridades e cotações para aquela data e hora. Podem ser dos tipos: Abertura, Intermediário, Fechamento Interbancário ou Fechamento."
+        },
+        "tipo" : "texto"
+      } ]
+    },
+    "restricoes" : {
+      "naoPaginavel" : false,
+      "naoLimitavel" : false,
+      "naoFiltravel" : false,
+      "naoOrdenavel" : false,
+      "naoProjetavel" : false
+    }
+  }, {
+    "localizacao" : {
+      "nome" : "CotacaoMoedaAberturaOuIntermediario"
+    },
+    "parametros" : [ {
+      "localizacao" : {
+        "nome" : "codigoMoeda"
+      },
+      "tipo" : "texto",
+      "opcional" : false,
+      "exemplo" : "EUR"
+    }, {
+      "localizacao" : {
+        "nome" : "dataCotacao"
+      },
+      "tipo" : "texto",
+      "opcional" : false,
+      "formato" : "data",
+      "padrao" : "MM-DD-YYYY",
+      "exemplo" : "11-27-2017"
+    } ],
+    "tipo" : {
+      "localizacao" : {
+        "nome" : "TipoCotacaoDolarAberturaOuIntermediario",
+        "titulo" : "Tipo Cotação Moeda.",
+        "descricao" : "Tipo usado nas funções de cotação de moeda por período ou por dia"
+      },
+      "propriedades" : [ {
+        "localizacao" : {
+          "nome" : "cotacaoCompra",
+          "titulo" : "Cotação de compra",
+          "descricao" : "Cotação de compra da moeda consultada contra a unidade monetária corrente: unidade monetária corrente/[moeda]."
+        },
+        "tipo" : "decimal"
+      }, {
+        "localizacao" : {
+          "nome" : "cotacaoVenda",
+          "titulo" : "Cotação de venda",
+          "descricao" : "Cotação de venda da moeda consultada contra a unidade monetária corrente: unidade monetária corrente/[moeda]."
+        },
+        "tipo" : "decimal"
+      }, {
+        "localizacao" : {
+          "nome" : "dataHoraCotacao",
+          "titulo" : "Data e hora da cotação",
+          "descricao" : "Data, hora e minuto das paridades e cotações."
+        },
+        "tipo" : "texto"
+      }, {
+        "localizacao" : {
+          "nome" : "tipoBoletim",
+          "titulo" : "Tipo do boletim",
+          "descricao" : "Tipo das paridades e cotações para aquela data e hora. Podem ser dos tipos: Abertura, Intermediário, Fechamento Interbancário ou Fechamento."
+        },
+        "tipo" : "texto"
+      } ]
+    },
+    "restricoes" : {
+      "naoPaginavel" : false,
+      "naoLimitavel" : true,
+      "naoFiltravel" : false,
+      "naoOrdenavel" : false,
+      "naoProjetavel" : false
+    }
+  }, {
+    "localizacao" : {
+      "nome" : "CotacaoMoedaPeriodoFechamento"
+    },
+    "parametros" : [ {
+      "localizacao" : {
+        "nome" : "codigoMoeda"
+      },
+      "tipo" : "texto",
+      "opcional" : false,
+      "exemplo" : "EUR"
+    }, {
+      "localizacao" : {
+        "nome" : "dataInicialCotacao"
+      },
+      "tipo" : "texto",
+      "opcional" : false,
+      "formato" : "data",
+      "padrao" : "MM-DD-YYYY",
+      "exemplo" : "11-27-2017"
+    }, {
+      "localizacao" : {
+        "nome" : "dataFinalCotacao"
+      },
+      "tipo" : "texto",
+      "opcional" : false,
+      "formato" : "data",
+      "padrao" : "MM-DD-YYYY",
+      "exemplo" : "11-30-2017"
+    } ],
+    "tipo" : {
+      "localizacao" : {
+        "nome" : "TipoCotacaoDolarAberturaOuIntermediario",
+        "titulo" : "Tipo Cotação Moeda.",
+        "descricao" : "Tipo usado nas funções de cotação de moeda por período ou por dia"
+      },
+      "propriedades" : [ {
+        "localizacao" : {
+          "nome" : "cotacaoCompra",
+          "titulo" : "Cotação de compra",
+          "descricao" : "Cotação de compra da moeda consultada contra a unidade monetária corrente: unidade monetária corrente/[moeda]."
+        },
+        "tipo" : "decimal"
+      }, {
+        "localizacao" : {
+          "nome" : "cotacaoVenda",
+          "titulo" : "Cotação de venda",
+          "descricao" : "Cotação de venda da moeda consultada contra a unidade monetária corrente: unidade monetária corrente/[moeda]."
+        },
+        "tipo" : "decimal"
+      }, {
+        "localizacao" : {
+          "nome" : "dataHoraCotacao",
+          "titulo" : "Data e hora da cotação",
+          "descricao" : "Data, hora e minuto das paridades e cotações."
+        },
+        "tipo" : "texto"
+      }, {
+        "localizacao" : {
+          "nome" : "tipoBoletim",
+          "titulo" : "Tipo do boletim",
+          "descricao" : "Tipo das paridades e cotações para aquela data e hora. Podem ser dos tipos: Abertura, Intermediário, Fechamento Interbancário ou Fechamento."
+        },
+        "tipo" : "texto"
+      } ]
+    },
+    "restricoes" : {
+      "naoPaginavel" : false,
+      "naoLimitavel" : true,
+      "naoFiltravel" : false,
+      "naoOrdenavel" : false,
+      "naoProjetavel" : false
+    }
+  } ]
+}
+				
+				$scope.tipo = function (tipo) {
+					if ($scope.lingua === "pt") {
+						return tipo
+					} else {
+						if (tipo === "decimal") {
+							return "decimal"
+						} else if (tipo === "inteiro") {
+							return "integer"
+						} else if (tipo === "texto") {
+							return "string"
+						} else {
+							return tipo
+						}
+					}
+				}
+	        })
+	    </script>
+
+	    <style>
+			[ng\:cloak], [ng-cloak], [data-ng-cloak], [x-ng-cloak], .ng-cloak, .x-ng-cloak {
+				display: none !important;
+			}
+	    </style>
+
+		<title>{{especificacao.servico.localizacao.titulo}} - {{especificacao.versao.nome}}</title>
+	</head>
+
+	<body>
+	    <div class="container">
+	        <section>
+	            <h1 class="page-header">
+	            	{{especificacao.servico.localizacao.titulo}} - {{especificacao.versao.nome}}
+	            </h1>
+	            <p>
+	            	<span ng-show="lingua === 'en'">
+	            		This document describes the <strong>{{especificacao.versao.nome}}</strong> version of the <strong>{{especificacao.servico.localizacao.titulo}}</strong> data service.
+	            		This version implements the <a href="http://www.odata.org/">OData</a> protocol and has the following subresources:
+	            	</span>
+	            	<span ng-show="lingua === 'pt'">
+		                Este documento descreve a versão <strong>{{especificacao.versao.nome}}</strong> do serviço de dados <strong>{{especificacao.servico.localizacao.titulo}}</strong>.
+		                Esta versão implementa o protocolo <a href="http://www.odata.org/">OData</a> e disponibiliza os seguintes
+		                subrecursos:
+	            	</span>
+	                <ul>
+	                	<li ng-repeat="recurso in especificacao.recursos">
+                        	<a href="#{{recurso.localizacao.nome}}">{{recurso.localizacao.titulo}}</a>
+	                    </li>
+	                </ul>
+	            </p>
+	        </section>
+
+	        <section id="{{recurso.localizacao.nome}}" ng-repeat="recurso in especificacao.recursos">	        	
+	            <h1 class="page-header">
+	            	{{recurso.localizacao.titulo}}
+	            </h1>
+	            <p>
+	            	{{recurso.localizacao.descricao}}
+	            </p>
+	
+	            <section>
+		            <h2>{{lingua === 'en' ? 'Parameters' : 'Parâmetros'}}</h2>
+	           		<table class="table table-bordered table-condensed table-hover table-striped">
+	           			<thead>
+	           				<tr>
+	           					<th class="col-sm-2">{{lingua === 'en' ? 'Name' : 'Nome'}}</th>
+	           					<th class="col-sm-1">{{lingua === 'en' ? 'Type' : 'Tipo'}}</th>
+	           					<th class="col-sm-2">{{lingua === 'en' ? 'Title' : 'Título'}}</th>
+	           					<th class="col-sm-9">{{lingua === 'en' ? 'Description' : 'Descrição'}}</th>
+	           				</tr>
+	           			</thead>
+	           			<tbody>
+	           				<tr ng-repeat="parametro in recurso.parametros">
+	           					<td>
+	           						{{parametro.localizacao.nome}}
+	           					</td>
+	           					<td>
+	           						{{tipo(parametro.tipo)}}
+	           					</td>	           					
+	           					<td>
+	           						{{parametro.localizacao.titulo}}
+	           					</td>
+	           					<td>
+	           						{{parametro.localizacao.descricao}}
+	           					</td>
+	            			</tr>
+	           				<tr>
+	           					<td>
+	           						$format
+	           					</td>
+	           					<td>
+	           						{{tipo("texto")}}
+	           					</td>
+	           					<td>
+	           						$format
+	           					</td>	           					
+	           					<td>           	
+	           						{{lingua === 'en' ? 'Content type that will be returned' : 'Tipo de conteúdo que será retornado'}}
+	           					</td>
+	            			</tr>	     	            			
+	           				<tr>
+	           					<td>
+	           						$select
+	           					</td>
+	           					<td>
+	           						{{tipo("texto")}}
+	           					</td>
+	           					<td>
+	           						$select
+	           					</td>	           					
+	           					<td>
+	           						{{lingua === 'en' ? 'Properties that will be returned' : 'Propriedades que serão retornadas'}}
+	           					</td>
+	            			</tr>	            			
+							<tr>
+	           					<td>
+	           						$filter
+	           					</td>
+	           					<td>
+	           						{{tipo("texto")}}
+	           					</td>
+	           					<td>
+	           						$filter
+	           					</td>	           					
+	           					<td>
+	           						{{lingua === "en" ? "Entities filter selection. e.g. Name eq 'John'." : "Filtro de seleção de entidades. e.g. Nome eq 'João'."}}
+	           						<a target="_blank" href="https://olinda.bcb.gov.br/olinda/servico/ajuda">
+	           							{{lingua === "en" ? "Click here" : "Clique aqui"}}
+           							</a>
+	           						{{lingua === "en" ? " for options of operators and functions." : " para as opções de operadores e funções." }}
+	           					</td>
+	            			</tr>		     	            			
+	            			<tr>
+	           					<td>
+	           						$orderby
+	           					</td>
+	           					<td>
+	           						{{tipo("texto")}}
+	           					</td>
+	           					<td>
+	           						$orderby
+	           					</td>	           					
+	           					<td>
+	           						{{lingua === "en" ? "Entity properties order selection. e.g. Name asc, Age desc" : "Propriedades para ordenação das entidades. e.g. Nome asc, Idade desc"}}
+	           					</td>
+	            			</tr>	           				
+							<tr>
+	           					<td>
+	           						$skip
+	           					</td>
+	           					<td>
+	           						{{tipo("inteiro")}}
+	           					</td>
+	           					<td>
+	           						$skip
+	           					</td>	           					
+	           					<td>
+	           						{{lingua === "en" ? "Index (greater than or equal to zero) of the first entity that will be returned" : "Índice (maior ou igual a zero) da primeira entidade que será retornada"}}
+	           					</td>
+	            			</tr>
+	           				<tr>
+	           					<td>
+	           						$top
+	           					</td>
+	           					<td>
+	           						{{tipo("inteiro")}}
+	           					</td>
+	           					<td>
+	           						$top
+	           					</td>	           					
+	           					<td>
+	           						{{lingua === "en" ? "Maximum number (greater than zero) of entities that will be returned" : "Número máximo (maior que zero) de entidades que serão retornadas"}}
+	           					</td>
+	            			</tr>	            			
+	           			</tbody>
+	           		</table>
+	            </section>
+
+	            <section>
+	            	<h2>{{lingua === 'en' ? 'Result' : 'Resultado'}}</h2>
+	           		<table class="table table-bordered table-condensed table-hover table-striped">
+	           			<thead>
+	           				<tr>
+	           					<th class="col-sm-2">{{lingua === 'en' ? 'Name' : 'Nome'}}</th>
+	           					<th class="col-sm-1">{{lingua === 'en' ? 'Type' : 'Tipo'}}</th>	           					
+	           					<th class="col-sm-2">{{lingua === 'en' ? 'Title' : 'Título'}}</th>
+	           					<th class="col-sm-7">{{lingua === 'en' ? 'Description' : 'Descrição'}}</th>
+	           				</tr>
+	           			</thead>
+	           			<tbody>
+	           				<tr ng-repeat="propriedade in recurso.tipo.propriedades">
+	           					<td>
+	           						{{propriedade.localizacao.nome}}
+	           					</td>
+	           					<td>
+	           						{{tipo(propriedade.tipo)}}
+	           					</td>
+	           					<td>
+	           						{{propriedade.localizacao.titulo}}
+	           					</td>	           					
+	           					<td>
+	           						{{propriedade.localizacao.descricao}}
+	           					</td>
+	            			</tr>            				            			
+	           			</tbody>
+	           		</table>
+	            </section>
+	        </section>
+	    </div>
+	</body>
+</html>

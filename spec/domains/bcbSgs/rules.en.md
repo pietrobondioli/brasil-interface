@@ -1,6 +1,6 @@
 # BCB SGS (`bcbSgs`)
 
-> Catalog (generated, do not edit): family `apis` · `bcbSgs.getSeries` (consensus, unconfirmed), `bcbSgs.selic` (pending), `bcbSgs.ipca` (pending), `bcbSgs.cdi` (pending)
+> Catalog (generated, do not edit): family `apis` · `bcbSgs.getSeries` (consensus, unconfirmed), `bcbSgs.selic` (consensus, read), `bcbSgs.ipca` (pending), `bcbSgs.cdi` (pending)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -25,11 +25,11 @@ What the sources do **not** settle: no source text we hold gives the JSON shape 
 | Spec id | Kind | Signature (canonical) | Options | Errors |
 |---|---|---|---|---|
 | `bcbSgs.getSeries` | network (`apis`) | `(code: int, startDate: date, endDate: date, options?) -> list<SeriesPoint>`, where `SeriesPoint = { date: date, value: decimal }` | `baseUrl`, `timeout`, `userAgent` (C-NET-2) | `invalid_argument`, `invalid_input`, `network`, `timeout`, `not_found`, `rate_limited`, `upstream` |
-| `bcbSgs.selic` | network (`apis`) · **pending** | not specified yet | not specified yet | not specified yet |
+| `bcbSgs.selic` | network (`apis`) | `(startDate: date, endDate: date, options?) -> list<SeriesPoint>` | `baseUrl`, `timeout`, `userAgent` (C-NET-2) | `invalid_argument`, `invalid_input`, `network`, `timeout`, `not_found`, `rate_limited`, `upstream` |
 | `bcbSgs.ipca` | network (`apis`) · **pending** | not specified yet | not specified yet | not specified yet |
 | `bcbSgs.cdi` | network (`apis`) · **pending** | not specified yet | not specified yet | not specified yet |
 
-`getSeries` returns the points of one series, in ascending date order. An empty list means no value in the range (R6). `value` is the decimal string from the API, unchanged (R5). `selic`, `ipca` and `cdi` are pending (Open points, 6).
+`getSeries` returns the points of one series, in ascending date order. An empty list means no value in the range (R6). `value` is the decimal string from the API, unchanged (R5). `selic` is R11 (series 11, the dataset page gives the unit). `ipca` and `cdi` are pending (Open points, 6).
 
 ## Normalisation
 
@@ -54,6 +54,7 @@ No identifier normalisation applies. The inputs are checked as follows, before a
 | `bcbSgs.R8` | Errors (C-ERR-2): a connection or DNS failure raises `network`; a timeout raises `timeout`; 429 raises `rate_limited` with `retryAfter` from the `Retry-After` header (seconds or HTTP date, given in seconds); 5xx raises `upstream`; any other status, 3xx included (the client never follows a redirect, C-NET-6), and a body outside the R5 shape (a `valor` that is not a decimal included), raises `upstream`. `auth` does not apply: the API uses no key | getSeries | C-ERR-2; C-NET-3 | convention | n/a |
 | `bcbSgs.R9` | GET retries at most 2 times, only on `network`, `timeout`, 502, 503 and 504, waiting 1 s before the first retry and 2 s before the second. After that the error is the one from R8 | getSeries | C-NET-3 | convention | n/a |
 | `bcbSgs.R10` | Client options (C-NET-2): `baseUrl` (default `https://api.bcb.gov.br`), `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`). No key. An unknown option, a `timeout` of 0 or less, a `baseUrl` that is not an absolute `http` or `https` URL or holds a character outside U+0021 to U+007E, a `?`, a `#` or a port outside 1 to 65535, or a `userAgent` that is empty, only spaces or not printable ASCII, raises `invalid_argument` (C-OPT-1, C-NET-2). One final `/` on `baseUrl` is dropped (C-NET-2) | getSeries | C-NET-2; C-OPT-1 | convention | n/a |
+| `bcbSgs.R11` | `selic` is `getSeries` with code 11, with the same arguments, options and checks (R2 to R10). Series 11 is the Selic rate: the average adjusted rate of overnight repo operations backed by federal bonds. It is published in % a.d. (per day): each value is one day's rate, not an annual rate. | selic | `bcb-dados-abertos-selic-11` (dataset page of series 11, Portal de Dados Abertos) | consensus | read |
 
 Worked example for R3. For `startDate` 2012-02-29 and `endDate` 2030-01-01 the windows are 2012-02-29 to 2022-02-28, then 2022-03-01 to 2030-01-01. The first window ends the day before 1 March 2022 (the same day ten years after 29 February 2012 does not exist). Derived from R3 (convention), not from a source.
 
@@ -107,6 +108,6 @@ The 144-point example is a fixture case: its expected list is the two replies jo
 3. **Window limit depends on the series.** On 2026-12-20 the monthly series 433 answered one call for 1900-01-01 to 2030-12-31 (no error), so the 10-year limit did not apply to it. The daily series 11 answered 406 with `"O sistema aceita uma janela de consulta de, no máximo, 10 anos em séries de periodicidade diária"` for 2010-01-01 to 2020-12-31. R3 still splits every series, as the brief asks. Splitting only daily series would save calls, but the client would need the series periodicity, which the API does not return in the reply. **Recommendation: keep splitting every series.**
 4. **Source gap.** No source in `sources.json` describes the SGS REST API itself (reply shape, 404 cases, retries). Proposed id: bcb-sgs-rest (not in sources.json, so not backticked), issuer BCB, Tier 1, URL `https://api.bcb.gov.br/dados/serie/`. With an evidence entry that holds the recorded replies, R5 to R7 can move to `read`.
 5. **404 signals.** The two 404 shapes (JSON `erro` for no values, text for an unknown series) come from two samples each. R6 keys on the JSON `erro` object and not on its text. If the API changes these bodies, R6 and R7 must be checked again.
-6. **Other series codes.** `selic`, `ipca` and `cdi` stay pending. Leads: Selic is series `11` (daily), named only in the secondary research `dr/references.txt`, item 15 (a link to the BCB open data portal). IPCA is `433` (monthly variation) in the live check; no source in the evidence names that code. No source names a CDI code. Each needs its own doc with a rule for its value and its period.
+6. **Other series codes.** `ipca` and `cdi` stay pending. `selic` is series `11`, daily, `% a.d.` (R11), from the dataset page `bcb-dados-abertos-selic-11`. IPCA is `433` (monthly variation, `% a.m.`) in the live check; the SGS page for 433 is not readable here (it is not yet a source). No official page names a CDI code here: the dataset for series 12 is not on the open data portal (404), and the live values of 11 and 12 are equal on 2024-01-02 to 05. Each of `ipca` and `cdi` needs an official page with its unit before it ships.
 7. **Not reproduced.** 5xx and 429 replies were not seen live. The 503 fixture is synthetic, and 429 has no fixture.
 8. **Not seen live.** A `valor` of `null` or `""` was not seen. R8 maps any non-decimal value to `upstream`, as our own reading.
