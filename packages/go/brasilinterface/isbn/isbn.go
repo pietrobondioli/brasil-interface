@@ -19,7 +19,12 @@ type Info struct {
 
 // The hyphen and the space are separators (C-NORM-3). Thirteen digits remain (R1, R2).
 var shape = &norm.Shape{
-	Separators: "- ", Alphabet: check.Decimal, Lengths: []int{13}, Rule: "isbn.R1", OtherRule: "isbn.R2", LetterRule: "isbn.R2",
+	Separators: "- ",
+	Alphabet:   check.Decimal,
+	Lengths:    []int{13},
+	Rule:       "isbn.R1",
+	OtherRule:  "isbn.R2",
+	LetterRule: "isbn.R2",
 }
 
 // weights are 1 and 3 alternating from the left, over the first 12 digits (R4).
@@ -46,7 +51,8 @@ func IsValid(v string) bool {
 func require(fn, v string) (string, error) {
 	c, ok := norm.Canonical(v, shape)
 	if !ok {
-		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", norm.Reason(v, shape), "value has the wrong shape")
+		reason := norm.Reason(v, shape)
+		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", reason, "value has the wrong shape")
 	}
 	return c, nil
 }

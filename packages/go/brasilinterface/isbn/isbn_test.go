@@ -12,6 +12,8 @@ import (
 // isbnHyphenated is a valid ISBN-13 with hyphens.
 const isbnHyphenated = "978-92-95055-12-4"
 
+const ruleR1 = "isbn.R1"
+
 func TestIsValidAcceptsPrefix978And979WithTheCheckDigitRight(t *testing.T) {
 	t.Parallel()
 	valid := []string{
@@ -91,8 +93,8 @@ func TestFormatAndParseGiveTheThirteenDigitsAndCheckThePrefixNotTheDigit(t *test
 func TestFormatAndParseRejectTheWrongShapeByRule(t *testing.T) {
 	t.Parallel()
 	cases := map[string]string{
-		"0306406152":    "isbn.R1",
-		"":              "isbn.R1",
+		"0306406152":    ruleR1,
+		"":              ruleR1,
 		"030640615X":    "isbn.R2",
 		"97803064061X7": "isbn.R2",
 		"9770306406157": "isbn.R3",
@@ -133,7 +135,7 @@ func TestGetInfoNamesTheRuleForEachError(t *testing.T) {
 	}{
 		"wrong prefix": {"9770306406157", brasilinterface.KindInvalidInput, "isbn.R3"},
 		"bad digit":    {"9780306406158", brasilinterface.KindInvalidCheckDigit, "isbn.R4"},
-		"empty":        {"", brasilinterface.KindInvalidInput, "isbn.R1"},
+		"empty":        {"", brasilinterface.KindInvalidInput, ruleR1},
 	}
 	for name, c := range cases {
 		_, err := isbn.GetInfo(c.value)

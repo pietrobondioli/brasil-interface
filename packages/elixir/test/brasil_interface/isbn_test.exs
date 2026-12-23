@@ -51,6 +51,7 @@ defmodule BrasilInterface.IsbnTest do
 
     assert Isbn.parse("978 92 95055 12 4") == {:ok, "9789295055124"}
     assert Isbn.parse!("978-92-95055-12-4") == "9789295055124"
+
     assert {:error, %Error{kind: :invalid_input, function: "isbn.parse", rule: "isbn.R3"}} =
              Isbn.parse("9770306406157")
 
