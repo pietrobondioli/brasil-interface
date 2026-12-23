@@ -145,7 +145,13 @@ def test_gremlins_marks_an_errored_mutant(tmp_path: Path) -> None:
     report = tmp_path / "packages/go/brasilinterface/coverage/gremlins.json"
     report.parent.mkdir(parents=True)
     report.write_text(
-        json.dumps({"files": [{"file_name": "x.go", "mutations": [{"status": "ERRORED", "line": 3, "type": "INVERT_LOGICAL"}]}]})
+        json.dumps(
+            {
+                "files": [
+                    {"file_name": "x.go", "mutations": [{"status": "ERRORED", "line": 3, "type": "INVERT_LOGICAL"}]}
+                ]
+            }
+        )
     )
     found = survivors("packages/go/brasilinterface", ["packages/go/brasilinterface/x.go"], tmp_path)
     assert found == [("packages/go/brasilinterface/x.go", 3, "INVERT_LOGICAL (errored: not killed)")]
