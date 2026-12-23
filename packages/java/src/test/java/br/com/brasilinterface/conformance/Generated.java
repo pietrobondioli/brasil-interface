@@ -38,11 +38,13 @@ final class Generated {
       case "municipality" -> GeneratedMunicipality.dispatch(fn, args, o);
       case "nfeKey" -> GeneratedNfeKey.dispatch(fn, args, o);
       case "nfseKey" -> GeneratedNfseKey.dispatch(fn, args, o);
+      case "passport" -> GeneratedPassport.dispatch(fn, args, o);
       case "phone" -> GeneratedPhone.dispatch(fn, args, o);
       case "pis" -> GeneratedPis.dispatch(fn, args, o);
       case "pixCode" -> GeneratedPixCode.dispatch(fn, args, o);
       case "renavam" -> GeneratedRenavam.dispatch(fn, args, o);
       case "rg" -> GeneratedRg.dispatch(fn, args, o);
+      case "state" -> GeneratedState.dispatch(fn, args, o);
       case "voterId" -> GeneratedVoterId.dispatch(fn, args, o);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
@@ -76,11 +78,13 @@ final class Generated {
       case "municipality" -> GeneratedMunicipality.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "nfeKey" -> GeneratedNfeKey.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "nfseKey" -> GeneratedNfseKey.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "passport" -> GeneratedPassport.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "phone" -> GeneratedPhone.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "pis" -> GeneratedPis.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "pixCode" -> GeneratedPixCode.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "renavam" -> GeneratedRenavam.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "rg" -> GeneratedRg.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "state" -> GeneratedState.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "voterId" -> GeneratedVoterId.OPTION_KEYS.getOrDefault(fn, Set.of());
       default -> Set.of();
     };

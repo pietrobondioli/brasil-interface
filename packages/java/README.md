@@ -13,7 +13,7 @@ Cpf.format("12345678909"); // "123.456.789-09"
 BrCurrency.format("1234.56"); // "R$ 1.234,56"
 ```
 
-The classes are named after the domain: `Cpf`, `Cnpj`, `Pis`, `Cnh`, `VoterId`, `Renavam`, `Ie`, `Municipality`, `BrCurrency`, `BrDate`, `PixCode`, `Boleto`. The package is `br.com.brasilinterface`. Its JAR has the automatic module name `br.com.brasilinterface`.
+The classes are named after the domain: `Cpf`, `Cnpj`, `Pis`, `Cnh`, `VoterId`, `Renavam`, `Ie`, `Municipality`, `BrCurrency`, `BrDate`, `PixCode`, `Boleto`, `State`, `Passport`. The package is `br.com.brasilinterface`. Its JAR has the automatic module name `br.com.brasilinterface`.
 
 ## Functions
 
@@ -33,7 +33,7 @@ The kinds are `INVALID_INPUT`, `INVALID_CHECK_DIGIT`, `INVALID_ARGUMENT`, `UNSUP
 
 ## Test data only
 
-The `generate` methods (`Cpf.generate`, `Cnpj.generate`, `Pis.generate`, `Cnh.generate`, `Renavam.generate`, `VoterId.generate`) return values that pass `isValid`. They are **test data only**: a generated number can belong to a real person or vehicle. Do not use them to fill real records.
+The `generate` methods (`Cpf.generate`, `Cnpj.generate`, `Pis.generate`, `Cnh.generate`, `Renavam.generate`, `VoterId.generate`, `Passport.generate`) return values that pass `isValid`. They are **test data only**: a generated number can belong to a real person or vehicle. Do not use them to fill real records.
 
 ## Spec version
 

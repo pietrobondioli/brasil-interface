@@ -31,11 +31,13 @@ require_relative "registry/license_plate"
 require_relative "registry/municipality"
 require_relative "registry/nfe_key"
 require_relative "registry/nfse_key"
+require_relative "registry/passport"
 require_relative "registry/phone"
 require_relative "registry/pis"
 require_relative "registry/pix_code"
 require_relative "registry/renavam"
 require_relative "registry/rg"
+require_relative "registry/state"
 require_relative "registry/voter_id"
 
 module BrasilInterface

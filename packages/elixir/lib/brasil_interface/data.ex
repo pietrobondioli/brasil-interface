@@ -168,6 +168,18 @@ defmodule BrasilInterface.Data do
   end
 
   @doc false
+  @spec state_regions() :: %{String.t() => String.t()}
+  def state_regions do
+    %{
+      "CO" => "Centro-Oeste",
+      "N" => "Norte",
+      "NE" => "Nordeste",
+      "S" => "Sul",
+      "SE" => "Sudeste"
+    }
+  end
+
+  @doc false
   @spec voter_id_uf_codes() :: %{String.t() => String.t()}
   def voter_id_uf_codes do
     %{

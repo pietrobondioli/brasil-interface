@@ -25,11 +25,13 @@ import 'package:brasil_interface/src/generated/registry/license_plate.dart';
 import 'package:brasil_interface/src/generated/registry/municipality.dart';
 import 'package:brasil_interface/src/generated/registry/nfe_key.dart';
 import 'package:brasil_interface/src/generated/registry/nfse_key.dart';
+import 'package:brasil_interface/src/generated/registry/passport.dart';
 import 'package:brasil_interface/src/generated/registry/phone.dart';
 import 'package:brasil_interface/src/generated/registry/pis.dart';
 import 'package:brasil_interface/src/generated/registry/pix_code.dart';
 import 'package:brasil_interface/src/generated/registry/renavam.dart';
 import 'package:brasil_interface/src/generated/registry/rg.dart';
+import 'package:brasil_interface/src/generated/registry/state.dart';
 import 'package:brasil_interface/src/generated/registry/voter_id.dart';
 
 /// One eval call: the JSON arguments and options in, the result out.
@@ -83,11 +85,13 @@ const Map<String, List<String>> declared = {
   ...municipalityDeclared,
   ...nfeKeyDeclared,
   ...nfseKeyDeclared,
+  ...passportDeclared,
   ...phoneDeclared,
   ...pisDeclared,
   ...pixCodeDeclared,
   ...renavamDeclared,
   ...rgDeclared,
+  ...stateDeclared,
   ...voterIdDeclared,
 };
 
@@ -118,10 +122,12 @@ final Map<String, Entry> registry = {
   ...municipalityEntries,
   ...nfeKeyEntries,
   ...nfseKeyEntries,
+  ...passportEntries,
   ...phoneEntries,
   ...pisEntries,
   ...pixCodeEntries,
   ...renavamEntries,
   ...rgEntries,
+  ...stateEntries,
   ...voterIdEntries,
 };

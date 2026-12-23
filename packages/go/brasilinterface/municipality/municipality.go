@@ -3,7 +3,6 @@ package municipality
 
 import (
 	"slices"
-	"strings"
 
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
@@ -43,38 +42,13 @@ func GetCodeByName(name, uf string) (*string, error) {
 	if !ok {
 		return none, nil
 	}
-	want = fold(want)
+	want = norm.FoldName(want)
 	i := slices.IndexFunc(municipalities, func(r municipalitiesRow) bool {
-		return r.uf == u && fold(r.name) == want
+		return r.uf == u && norm.FoldName(r.name) == want
 	})
 	if i < 0 {
 		return none, nil
 	}
 	code := municipalities[i].code
 	return &code, nil
-}
-
-// fold is the form two names are compared in: one space between words, no accents, ASCII lower case
-// (municipality.R3, C-NORM-10).
-func fold(name string) string {
-	return strings.Map(func(r rune) rune {
-		switch r {
-		case 'á', 'à', 'â', 'ã', 'ä', 'Á', 'À', 'Â', 'Ã', 'Ä':
-			return 'a'
-		case 'ç', 'Ç':
-			return 'c'
-		case 'é', 'ê', 'É', 'Ê':
-			return 'e'
-		case 'í', 'Í':
-			return 'i'
-		case 'ó', 'ô', 'õ', 'Ó', 'Ô', 'Õ':
-			return 'o'
-		case 'ú', 'ü', 'Ú', 'Ü':
-			return 'u'
-		}
-		if r >= 'A' && r <= 'Z' {
-			return r + ('a' - 'A')
-		}
-		return r
-	}, norm.Collapse(name))
 }

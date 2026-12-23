@@ -34,11 +34,13 @@ defmodule BrasilInterface.Registry do
     "municipality" => "Municipality",
     "nfeKey" => "NfeKey",
     "nfseKey" => "NfseKey",
+    "passport" => "Passport",
     "phone" => "Phone",
     "pis" => "Pis",
     "pixCode" => "PixCode",
     "renavam" => "Renavam",
     "rg" => "Rg",
+    "state" => "State",
     "voterId" => "VoterId"
   }
   @domains Map.new(@names, fn {id, name} -> {id, Module.concat(__MODULE__, name)} end)

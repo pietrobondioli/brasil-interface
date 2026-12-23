@@ -199,18 +199,30 @@ def split_presets(root: Path) -> bool:
 TS_EXPORT = re.compile(r'^export \* as (\w+) from "\./domains/\w+\.js";$')
 
 
+def gather(lines: list[str], keep: Callable[[str], bool], key: Callable[[str], str]) -> list[str]:
+    """Put the KEEP lines, sorted by KEY and without repeats, where the first one was, and drop the rest.
+
+    A union merge (.gitattributes) can leave a line twice or out of order; this puts the list right again.
+    """
+    idx = [i for i, x in enumerate(lines) if keep(x)]
+    if not idx:
+        return lines
+    block = sorted(set(lines[i] for i in idx), key=key)
+    rest = [x for i, x in enumerate(lines) if i not in set(idx)]
+    return [*rest[: idx[0]], *block, *rest[idx[0] :]]
+
+
 def sort_ts_index(root: Path) -> bool:
     """Sort the domain exports of the TypeScript entry, so a new domain lands at its own line."""
     path = root / "packages/ts/src/index.ts"
-    lines = path.read_text().splitlines()
-    idx = [i for i, x in enumerate(lines) if TS_EXPORT.match(x)]
-    block = sorted((lines[i] for i in idx), key=lambda x: x.split()[3])
-    for i, line in zip(idx, block, strict=True):
-        lines[i] = line
+    lines = gather(path.read_text().splitlines(), lambda x: bool(TS_EXPORT.match(x)), lambda x: x.split()[3])
     return write(path, "\n".join(lines) + "\n")
 
 
 PY_IGNORE = re.compile(r'^"src/brasil_interface/\{([a-z0-9_,]+)\}\.py" = (\[.*\])$')
+
+
+PY_ONE = re.compile(r'^"src/brasil_interface/[a-z0-9_]+\.py" = ')
 
 
 def split_python_ignores(root: Path) -> bool:
@@ -220,6 +232,7 @@ def split_python_ignores(root: Path) -> bool:
     for line in path.read_text().splitlines():
         m = PY_IGNORE.match(line)
         out += [f'"src/brasil_interface/{d}.py" = {m[2]}' for d in sorted(m[1].split(","))] if m else [line]
+    out = gather(out, lambda x: bool(PY_ONE.match(x)), lambda x: x)
     return write(path, "\n".join(out) + "\n")
 
 
@@ -235,7 +248,7 @@ def sort_ruby_requires(root: Path) -> bool:
     start = end = lines.index(RB_DOMAINS_AFTER) + 1
     while end < len(lines) and lines[end].startswith("require_relative "):
         end += 1
-    lines[start:end] = sorted(lines[start:end])
+    lines[start:end] = sorted(set(lines[start:end]))
     return write(path, "\n".join(lines) + "\n")
 
 

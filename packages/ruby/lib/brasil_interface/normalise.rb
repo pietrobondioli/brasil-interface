@@ -17,6 +17,9 @@ module BrasilInterface
 
     UFS = %w[AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO].freeze # C-NORM-9
     TWO_LETTERS = /\A[A-Za-z]{2}\z/
+    # The accented letters that fold, by base letter (C-NORM-10).
+    ACCENTS = {"a" => "áàâãäÁÀÂÃÄ", "c" => "çÇ", "e" => "éêÉÊ", "i" => "íÍ", "o" => "óôõÓÔÕ", "u" => "úüÚÜ"}.freeze
+    BASE = ACCENTS.flat_map { |base, letters| letters.each_char.map { |c| [c, base] } }.to_h.freeze
 
     module_function
 
@@ -45,6 +48,13 @@ module BrasilInterface
       trim(value)&.gsub(SPACES, " ")
     end
 
+    # Two names in the form they are compared in: one space between words, no accents, ASCII lower case (C-NORM-10).
+    # nil when `value` is not text.
+    def fold(value)
+      text = collapse(value)
+      text && text.tr("A-Z", "a-z").each_char.map { |c| BASE.fetch(c, c) }.join
+    end
+
     # Return the canonical form of `value`, or nil when it is not a string of that shape.
     def canonical(value, shape)
       trimmed = bounded(value)
@@ -60,12 +70,14 @@ module BrasilInterface
       canonical(value, shape) || raise(Error.new(:invalid_input, fn, rule, "#{fn}: value has the wrong shape"))
     end
 
-    # The canonical UF of a UF argument or option, or invalid_argument (C-NORM-9).
-    def uf(fn, value)
+    # The canonical UF of a UF argument or option, or invalid_argument naming `rule` (C-NORM-9 by default).
+    def uf(fn, value, rule = "C-NORM-9")
       code = trim(value) || ""
       return code.upcase if TWO_LETTERS.match?(code) && UFS.include?(code.upcase)
 
-      raise Error.bad_argument(fn, "uf", "C-NORM-9", "uf is not one of the 27 codes")
+      raise Error.bad_argument(fn, "uf", rule, "uf is not one of the 27 codes")
     end
+
+    private_constant :ACCENTS, :BASE
   end
 end

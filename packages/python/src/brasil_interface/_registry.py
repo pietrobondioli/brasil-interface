@@ -32,11 +32,13 @@ from brasil_interface import (
     _registry_municipality,
     _registry_nfe_key,
     _registry_nfse_key,
+    _registry_passport,
     _registry_phone,
     _registry_pis,
     _registry_pix_code,
     _registry_renavam,
     _registry_rg,
+    _registry_state,
     _registry_voter_id,
 )
 
@@ -75,10 +77,12 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     **{k: Entry(*v) for k, v in _registry_municipality.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_nfe_key.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_nfse_key.ENTRIES.items()},
+    **{k: Entry(*v) for k, v in _registry_passport.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_phone.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_pis.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_pix_code.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_renavam.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_rg.ENTRIES.items()},
+    **{k: Entry(*v) for k, v in _registry_state.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_voter_id.ENTRIES.items()},
 }

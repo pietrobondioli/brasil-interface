@@ -563,6 +563,16 @@ export const phoneAreaCodes = {
 } as const satisfies Readonly<Record<string, string>>;
 export type PhoneAreaCodesKey = keyof typeof phoneAreaCodes;
 
+// state.R3
+export const stateRegions = {
+  CO: "Centro-Oeste",
+  N: "Norte",
+  NE: "Nordeste",
+  S: "Sul",
+  SE: "Sudeste",
+} as const satisfies Readonly<Record<string, string>>;
+export type StateRegionsKey = keyof typeof stateRegions;
+
 // voterId.R3
 export const voterIdUfCodes = {
   "01": "SP",

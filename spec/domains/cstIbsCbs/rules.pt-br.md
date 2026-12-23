@@ -31,8 +31,8 @@ Um registro é `{code, description}`: o código de três dígitos e a descriçã
 
 ## Normalização
 
-- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-4 e C-NORM-7.
-- Separadores (C-NORM-3): nenhum. Espaços no início e no fim são retirados.
+- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4 e C-NORM-7.
+- Separadores (C-NORM-3): o espaço ASCII em qualquer posição (DEC-11). A fonte não imprime separador.
 - Forma canônica: três dígitos ASCII, por exemplo `000`.
 - Máscara de exibição: nenhuma. Não há `format`.
 
@@ -51,6 +51,7 @@ Um registro é `{code, description}`: o código de três dígitos e a descriçã
 - `"001"` e `"0000"`: `isValid` é `false`.
 - `"00"`: `isValid` é `false`. `get` não devolve nada.
 - `" 410 "`: válido depois de retirar os espaços.
+- `"4 10"`: válido, como `"410"` (C-NORM-3).
 - `"41O"` (letra O no lugar do zero): `isValid` é `false`.
 
 ## Exemplos

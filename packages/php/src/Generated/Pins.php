@@ -38,11 +38,13 @@ final class Pins
             ...MunicipalityPins::check(),
             ...NfeKeyPins::check(),
             ...NfseKeyPins::check(),
+            ...PassportPins::check(),
             ...PhonePins::check(),
             ...PisPins::check(),
             ...PixCodePins::check(),
             ...RenavamPins::check(),
             ...RgPins::check(),
+            ...StatePins::check(),
             ...VoterIdPins::check(),
         ];
     }

@@ -31,11 +31,13 @@ mod license_plate;
 mod municipality;
 mod nfe_key;
 mod nfse_key;
+mod passport;
 mod phone;
 mod pis;
 mod pix_code;
 mod renavam;
 mod rg;
+mod state;
 mod voter_id;
 
 /// What an argument or an option takes.
@@ -133,11 +135,13 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     municipality::DOMAINS,
     nfe_key::DOMAINS,
     nfse_key::DOMAINS,
+    passport::DOMAINS,
     phone::DOMAINS,
     pis::DOMAINS,
     pix_code::DOMAINS,
     renavam::DOMAINS,
     rg::DOMAINS,
+    state::DOMAINS,
     voter_id::DOMAINS,
 ];
 
@@ -169,11 +173,13 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     municipality::COMMANDS,
     nfe_key::COMMANDS,
     nfse_key::COMMANDS,
+    passport::COMMANDS,
     phone::COMMANDS,
     pis::COMMANDS,
     pix_code::COMMANDS,
     renavam::COMMANDS,
     rg::COMMANDS,
+    state::COMMANDS,
     voter_id::COMMANDS,
 ];
 
@@ -205,11 +211,13 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     municipality::MCP_MEMBERS,
     nfe_key::MCP_MEMBERS,
     nfse_key::MCP_MEMBERS,
+    passport::MCP_MEMBERS,
     phone::MCP_MEMBERS,
     pis::MCP_MEMBERS,
     pix_code::MCP_MEMBERS,
     renavam::MCP_MEMBERS,
     rg::MCP_MEMBERS,
+    state::MCP_MEMBERS,
     voter_id::MCP_MEMBERS,
 ];
 
@@ -344,11 +352,13 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "municipality" => municipality::call(op, request),
         "nfeKey" => nfe_key::call(op, request),
         "nfseKey" => nfse_key::call(op, request),
+        "passport" => passport::call(op, request),
         "phone" => phone::call(op, request),
         "pis" => pis::call(op, request),
         "pixCode" => pix_code::call(op, request),
         "renavam" => renavam::call(op, request),
         "rg" => rg::call(op, request),
+        "state" => state::call(op, request),
         "voterId" => voter_id::call(op, request),
         _ => Err(request.unknown()),
     }

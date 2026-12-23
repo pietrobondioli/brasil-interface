@@ -1,5 +1,3 @@
-using System.Text;
-
 namespace BrasilInterface;
 
 /// <summary>Result of <see cref="Municipality.GetByCode"/>.</summary>
@@ -19,36 +17,6 @@ public static class Municipality
             .Select(line => line.Split('|'))
             .Select(cells => new Row(cells[0], cells[1], cells[2]))
             .ToList());
-
-    /// <summary>The accented letters that fold, and the base letter of each group (C-NORM-10).</summary>
-    private static readonly string[] Accents = ["áàâãäÁÀÂÃÄ", "çÇ", "éêÉÊ", "íÍ", "óôõÓÔÕ", "úüÚÜ"];
-    private const string Bases = "aceiou";
-
-    /// <summary>The form two names are compared in: one space between words, no accents, ASCII lower case (R3).</summary>
-    private static string Fold(string name)
-    {
-        var sb = new StringBuilder();
-        foreach (char c in Normalise.Collapse(name))
-        {
-            char lower = c is >= 'A' and <= 'Z' ? (char)(c + 32) : c;
-            sb.Append(BaseOf(lower));
-        }
-
-        return sb.ToString();
-    }
-
-    private static char BaseOf(char c)
-    {
-        for (int i = 0; i < Accents.Length; i++)
-        {
-            if (Accents[i].Contains(c, StringComparison.Ordinal))
-            {
-                return Bases[i];
-            }
-        }
-
-        return c;
-    }
 
     /// <summary>The municipality with this seven-digit IBGE code, or null when there is none.</summary>
     public static MunicipalityInfo? GetByCode(string? code)
@@ -70,7 +38,7 @@ public static class Municipality
             return null;
         }
 
-        string key = Fold(wanted);
-        return Rows.Value.FirstOrDefault(row => row.Uf == state && Fold(row.Name) == key)?.Code;
+        string key = Normalise.Fold(wanted);
+        return Rows.Value.FirstOrDefault(row => row.Uf == state && Normalise.Fold(row.Name) == key)?.Code;
     }
 }

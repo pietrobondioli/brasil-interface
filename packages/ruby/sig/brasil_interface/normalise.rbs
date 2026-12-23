@@ -20,8 +20,9 @@ module BrasilInterface
     def self?.trim: (value value) -> String?
     def self?.bounded: (value value) -> String?
     def self?.collapse: (value value) -> String?
+    def self?.fold: (value value) -> String?
     def self?.canonical: (value value, Shape shape) -> String?
     def self?.canonical!: (String fn, value value, Shape shape, ?String rule) -> String
-    def self?.uf: (String fn, value value) -> String
+    def self?.uf: (String fn, value value, ?String rule) -> String
   end
 end

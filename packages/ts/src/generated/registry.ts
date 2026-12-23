@@ -24,11 +24,13 @@ import { entries as licensePlate } from "./registry/licensePlate.js";
 import { entries as municipality } from "./registry/municipality.js";
 import { entries as nfeKey } from "./registry/nfeKey.js";
 import { entries as nfseKey } from "./registry/nfseKey.js";
+import { entries as passport } from "./registry/passport.js";
 import { entries as phone } from "./registry/phone.js";
 import { entries as pis } from "./registry/pis.js";
 import { entries as pixCode } from "./registry/pixCode.js";
 import { entries as renavam } from "./registry/renavam.js";
 import { entries as rg } from "./registry/rg.js";
+import { entries as state } from "./registry/state.js";
 import { entries as voterId } from "./registry/voterId.js";
 
 /** One function: the option names it declares (any other key is invalid_argument) and its call. */
@@ -63,10 +65,12 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...municipality,
   ...nfeKey,
   ...nfseKey,
+  ...passport,
   ...phone,
   ...pis,
   ...pixCode,
   ...renavam,
   ...rg,
+  ...state,
   ...voterId,
 };

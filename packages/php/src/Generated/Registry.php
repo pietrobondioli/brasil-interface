@@ -37,11 +37,13 @@ final class Registry
             ...MunicipalityRegistry::calls(),
             ...NfeKeyRegistry::calls(),
             ...NfseKeyRegistry::calls(),
+            ...PassportRegistry::calls(),
             ...PhoneRegistry::calls(),
             ...PisRegistry::calls(),
             ...PixCodeRegistry::calls(),
             ...RenavamRegistry::calls(),
             ...RgRegistry::calls(),
+            ...StateRegistry::calls(),
             ...VoterIdRegistry::calls(),
         ];
     }
@@ -75,11 +77,13 @@ final class Registry
             ...MunicipalityRegistry::options(),
             ...NfeKeyRegistry::options(),
             ...NfseKeyRegistry::options(),
+            ...PassportRegistry::options(),
             ...PhoneRegistry::options(),
             ...PisRegistry::options(),
             ...PixCodeRegistry::options(),
             ...RenavamRegistry::options(),
             ...RgRegistry::options(),
+            ...StateRegistry::options(),
             ...VoterIdRegistry::options(),
         ];
     }

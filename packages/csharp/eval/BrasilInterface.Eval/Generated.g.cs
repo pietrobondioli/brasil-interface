@@ -39,11 +39,13 @@ internal static class Registry
             MunicipalityRegistry.DeclaredOptions,
             NfeKeyRegistry.DeclaredOptions,
             NfseKeyRegistry.DeclaredOptions,
+            PassportRegistry.DeclaredOptions,
             PhoneRegistry.DeclaredOptions,
             PisRegistry.DeclaredOptions,
             PixCodeRegistry.DeclaredOptions,
             RenavamRegistry.DeclaredOptions,
             RgRegistry.DeclaredOptions,
+            StateRegistry.DeclaredOptions,
             VoterIdRegistry.DeclaredOptions
         );
 
@@ -74,11 +76,13 @@ internal static class Registry
             MunicipalityRegistry.Calls,
             NfeKeyRegistry.Calls,
             NfseKeyRegistry.Calls,
+            PassportRegistry.Calls,
             PhoneRegistry.Calls,
             PisRegistry.Calls,
             PixCodeRegistry.Calls,
             RenavamRegistry.Calls,
             RgRegistry.Calls,
+            StateRegistry.Calls,
             VoterIdRegistry.Calls
         );
 
