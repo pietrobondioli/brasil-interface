@@ -9,7 +9,7 @@ const Map<String, List<String>> certidaoDeclared = {
   'certidao.parse': [],
 };
 
-Map<String, Object?> _jsonCnmInfo(certidao.CnmInfo r) => {
+Map<String, Object?> _jsonCertidaoInfo(certidao.CertidaoInfo r) => {
   'cns': r.cns,
   'book': r.book,
   'number': r.number,
@@ -29,6 +29,6 @@ final Map<String, Entry> certidaoEntries = {
   'certidao.getInfo': (a, o) {
     final arg0 = readText(a, 0, 'certidao.getInfo', 'value');
     final result = certidao.getInfo(arg0);
-    return _jsonCnmInfo(result);
+    return _jsonCertidaoInfo(result);
   },
 };

@@ -12,6 +12,7 @@ const Map<String, List<String>> cepDeclared = {
 /// The entries of cep, by function id.
 final Map<String, Entry> cepEntries = {
   'cep.isValid': (a, o) {
+    if (a.length > 0 && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'cep.isValid', 'value');
     return cep.isValid(arg0);
   },

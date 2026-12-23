@@ -24,6 +24,7 @@ Map<String, Object?> _jsonNfseKeyInfo(nfse_key.NfseKeyInfo r) => {
 /// The entries of nfseKey, by function id.
 final Map<String, Entry> nfseKeyEntries = {
   'nfseKey.isValid': (a, o) {
+    if (a.length > 0 && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'nfseKey.isValid', 'value');
     return nfse_key.isValid(arg0);
   },

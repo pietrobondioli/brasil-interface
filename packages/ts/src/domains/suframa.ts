@@ -1,4 +1,5 @@
 import { DIGITS, mod11, randomChars, randomIndex, weightedSum } from "../digits.js";
+import { BrasilInterfaceError } from "../errors.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
 
 // 8 or 9 digits (R1). The 8-digit form is padded to 9 (R3). No separator is accepted (DEC-155).
@@ -41,16 +42,24 @@ export function isValid(value: string): boolean {
 }
 
 /**
- * Returns the 9-digit canonical form. Throws {@link BrasilInterfaceError} (`invalid_input`) for a value of the wrong
- * shape. Does not check the prefix or the check digit.
+ * The 9-digit form, or `invalid_input` naming suframa.R4 for a `00` prefix (C-SIG-2). Does not check the check digit.
  */
+function shaped(fn: string, value: string): string {
+  const s = nine(canonicalOrThrow(fn, value, SHAPE));
+  if (s.startsWith("00")) {
+    throw new BrasilInterfaceError("invalid_input", fn, `${fn}: value starts with 00`, { rule: "suframa.R4" });
+  }
+  return s;
+}
+
+/** Returns the 9-digit canonical form. Throws {@link BrasilInterfaceError} (`invalid_input`) for a value of the wrong shape or a `00` prefix. */
 export function format(value: string): string {
-  return nine(canonicalOrThrow("suframa.format", value, SHAPE));
+  return shaped("suframa.format", value);
 }
 
 /** Same result as {@link format}: the sources give no mask. */
 export function parse(value: string): string {
-  return nine(canonicalOrThrow("suframa.parse", value, SHAPE));
+  return shaped("suframa.parse", value);
 }
 
 /** A value that passes {@link isValid}. Test data only. */

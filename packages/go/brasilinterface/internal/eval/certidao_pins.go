@@ -9,7 +9,7 @@ import (
 
 // Signature pins: each fails to build when a public function drifts from the spec.
 var (
-	_ func(string) (string, error)           = certidao.Format
-	_ func(string) (string, error)           = certidao.Parse
-	_ func(string) (certidao.CnmInfo, error) = certidao.GetInfo
+	_ func(string) (string, error)        = certidao.Format
+	_ func(string) (string, error)        = certidao.Parse
+	_ func(string) (certidao.Info, error) = certidao.GetInfo
 )

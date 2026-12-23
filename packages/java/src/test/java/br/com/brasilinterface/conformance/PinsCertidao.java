@@ -11,5 +11,5 @@ final class PinsCertidao {
 
   static final Function<String, String> CERTIDAO_FORMAT = Certidao::format;
   static final Function<String, String> CERTIDAO_PARSE = Certidao::parse;
-  static final Function<String, Certidao.CnmInfo> CERTIDAO_GET_INFO = Certidao::getInfo;
+  static final Function<String, Certidao.CertidaoInfo> CERTIDAO_GET_INFO = Certidao::getInfo;
 }

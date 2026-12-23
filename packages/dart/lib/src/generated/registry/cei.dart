@@ -12,6 +12,7 @@ const Map<String, List<String>> ceiDeclared = {
 /// The entries of cei, by function id.
 final Map<String, Entry> ceiEntries = {
   'cei.isValid': (a, o) {
+    if (a.length > 0 && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'cei.isValid', 'value');
     return cei.isValid(arg0);
   },

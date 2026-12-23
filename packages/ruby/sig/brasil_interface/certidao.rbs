@@ -1,6 +1,6 @@
 module BrasilInterface
   module Certidao
-    class CnmInfo < Data
+    class CertidaoInfo < Data
       attr_reader cns: String
       attr_reader book: String
       attr_reader number: String
@@ -12,6 +12,6 @@ module BrasilInterface
 
     def self?.format: (value) -> String
     def self?.parse: (value) -> String
-    def self?.get_info: (value) -> CnmInfo
+    def self?.get_info: (value) -> CertidaoInfo
   end
 end

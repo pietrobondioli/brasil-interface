@@ -17,7 +17,7 @@ final class CertidaoPins
         $certidaoFormat = Certidao::format(...);
         /** @var \Closure(string): (string) $certidaoParse */
         $certidaoParse = Certidao::parse(...);
-        /** @var \Closure(string): (\BrasilInterface\CnmInfo) $certidaoGetInfo */
+        /** @var \Closure(string): (\BrasilInterface\CertidaoInfo) $certidaoGetInfo */
         $certidaoGetInfo = Certidao::getInfo(...);
         return [
             $certidaoFormat,

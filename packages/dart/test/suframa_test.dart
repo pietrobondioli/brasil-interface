@@ -1,3 +1,4 @@
+import 'package:brasil_interface/src/respond.dart';
 import 'package:brasil_interface/suframa.dart' as suframa;
 import 'package:test/test.dart';
 
@@ -9,6 +10,10 @@ Matcher _error(suframa.ErrorKind kind, String rule) => throwsA(
 );
 
 void main() {
+  test('isValid answers false, not an error, for a value that is not a string (C-SIG-1)', () {
+    expect(respond('{"fn":"suframa.isValid","args":[12345678]}'), {'returns': false});
+  });
+
   test('accepts the worked examples of the check digit (R5)', () {
     expect(suframa.isValid('200123459'), isTrue);
     expect(suframa.isValid('010234560'), isTrue);
@@ -34,11 +39,18 @@ void main() {
     expect(suframa.isValid('200 123 459'), isFalse);
   });
 
-  test('format and parse give the 9-digit form, no R4 or R5 check', () {
+  test('format and parse give the 9-digit form, no R5 check', () {
     expect(suframa.format('12345678'), '012345678');
     expect(suframa.parse('12345678'), '012345678');
     expect(suframa.format('200123450'), '200123450');
-    expect(suframa.parse('001234560'), '001234560');
+    expect(
+      () => suframa.format('001234560'),
+      _error(suframa.ErrorKind.invalidInput, 'suframa.R4'),
+    );
+    expect(
+      () => suframa.parse('001234560'),
+      _error(suframa.ErrorKind.invalidInput, 'suframa.R4'),
+    );
   });
 
   test('a symbol breaks R2; a letter, digit or length breaks R1', () {
@@ -83,5 +95,10 @@ void main() {
       expect(v.startsWith('00'), isFalse);
       expect(suframa.isValid(v), isTrue);
     }
+  });
+
+  test('the eval adapter answers suframa.generate with a valid value', () {
+    final reply = respond('{"fn":"suframa.generate","args":[]}');
+    expect(suframa.isValid(reply['returns']! as String), isTrue);
   });
 }

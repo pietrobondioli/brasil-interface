@@ -18,8 +18,8 @@ var shape = &norm.Shape{
 	Alphabet: check.Decimal, Lengths: []int{16},
 }
 
-// CnmInfo is the result of GetInfo: the four text fields of a CNM (certidao.R8).
-type CnmInfo struct {
+// Info is the result of GetInfo: the four text fields of a CNM (certidao.R8).
+type Info struct {
 	CNS         string `json:"cns"`
 	Book        string `json:"book"`
 	Number      string `json:"number"`
@@ -41,17 +41,17 @@ func Parse(v string) (string, error) {
 }
 
 // GetInfo returns the four fields of a valid CNM (certidao.R8). A DD that R4 does not give is invalid_check_digit.
-func GetInfo(v string) (CnmInfo, error) {
+func GetInfo(v string) (Info, error) {
 	c, err := canonical("certidao.getInfo", v)
 	if err != nil {
-		return CnmInfo{}, err
+		return Info{}, err
 	}
 	if checkDigits(c[:14]) != c[14:] {
-		return CnmInfo{}, norm.Fail(
+		return Info{}, norm.Fail(
 			brasilinterface.KindInvalidCheckDigit, "certidao.getInfo", "", "certidao.R4", "check digits do not match",
 		)
 	}
-	return CnmInfo{CNS: c[:6], Book: c[6:7], Number: c[7:14], CheckDigits: c[14:]}, nil
+	return Info{CNS: c[:6], Book: c[6:7], Number: c[7:14], CheckDigits: c[14:]}, nil
 }
 
 // canonical is the 16 digits of v, with the book checked (certidao.R3). The mask is taken off first (DEC-292).

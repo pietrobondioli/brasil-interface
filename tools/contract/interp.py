@@ -255,9 +255,24 @@ def generate(c: Obj, opts: Obj) -> str:
     return apply_mask(pick_mask(n, out), out) if opts.get("formatted") else out
 
 
+def check_prefixes(c: Obj, s: str) -> None:
+    """C-SIG-2: format and parse check the constraints marked parseAndFormat (fixed prefixes), not the check digits."""
+    for k in c.get("constraints", []):
+        if k.get("parseAndFormat") and "".join(s[p - 1] for p in k["positions"]) not in k["in"]:
+            raise Error(kind="invalid_input")
+
+
+def parse_value(c: Obj, value: object) -> str:
+    """Return the canonical form of a value that parse accepts (the shape and the prefixes, C-SIG-2)."""
+    s = normalise(c["normalisation"], value)
+    check_prefixes(c, s)
+    return s
+
+
 def format_value(c: Obj, fn: Obj, opts: Obj, value: object) -> str:
     """Format a value with the mask named by the option that is set, else the default mask."""
     s = normalise(c["normalisation"], value)
+    check_prefixes(c, s)
     mask = c["normalisation"].get("mask")
     if isinstance(mask, dict) and "position" in mask and any(o.get("mask") for o in fn.get("options", [])):
         msg = "a position-class mask cannot combine with named option masks (DEC-114)"
@@ -294,7 +309,7 @@ def call(fn_id: str, args: Sequence[object], options: Obj | None = None) -> obje
     if "unsupported" in fn["errors"] and kind == "format":
         raise Error(kind="unsupported")
     if kind == "parse":
-        return normalise(c["normalisation"], args[0])
+        return parse_value(c, args[0])
     if kind == "format":
         return format_value(c, fn, opts, args[0])
     if kind == "generate":

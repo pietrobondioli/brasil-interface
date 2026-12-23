@@ -32,7 +32,7 @@ pin_certidao_parse: PinCertidaoParse = certidao.parse
 class PinCertidaoGetInfo(Protocol):
     """Signature of certidao.getInfo. pyright checks the library against it."""
 
-    def __call__(self, value: str, /) -> certidao.CnmInfo:
+    def __call__(self, value: str, /) -> certidao.CertidaoInfo:
         """Call the function."""
         ...
 

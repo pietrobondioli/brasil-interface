@@ -19,6 +19,7 @@ Map<String, Object?> _jsonLicensePlateFormat(
 /// The entries of licensePlate, by function id.
 final Map<String, Entry> licensePlateEntries = {
   'licensePlate.isValid': (a, o) {
+    if (a.length > 0 && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'licensePlate.isValid', 'value');
     return license_plate.isValid(arg0);
   },

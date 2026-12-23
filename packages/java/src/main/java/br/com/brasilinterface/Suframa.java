@@ -26,12 +26,12 @@ public final class Suframa {
 
   /** The 9-digit canonical form (suframa.R3). Checks the shape only. */
   public static String format(@Nullable String value) {
-    return nine(canonical("suframa.format", value));
+    return shaped("suframa.format", value);
   }
 
   /** The same result as {@link #format(String)}: the sources give no mask. */
   public static String parse(@Nullable String value) {
-    return nine(canonical("suframa.parse", value));
+    return shaped("suframa.parse", value);
   }
 
   /** A random valid SUFRAMA registration. Test data only. */
@@ -40,6 +40,15 @@ public final class Suframa {
         String.format(Locale.ROOT, "%02d", Digits.randomIndex(99) + 1)
             + Digits.random(6, Digits.DIGITS);
     return body + checkDigit(body);
+  }
+
+  /** The 9-digit form; a {@code 00} prefix is {@code invalid_input} naming suframa.R4 (C-SIG-2). */
+  private static String shaped(String fn, @Nullable String value) {
+    String n = nine(canonical(fn, value));
+    if (n.startsWith("00")) {
+      throw new BrasilInterfaceException(ErrorKind.INVALID_INPUT, fn, "suframa.R4", fn + ": starts with 00");
+    }
+    return n;
   }
 
   /** The canonical form, or {@code invalid_input} naming the rule the value breaks. */

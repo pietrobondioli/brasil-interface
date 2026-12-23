@@ -38,6 +38,20 @@ String _ruleOf(String value) {
   return t != null && _symbol.hasMatch(t) ? 'suframa.R2' : 'suframa.R1';
 }
 
+/// The 9 digits of [fn]'s [value], or `invalid_input` naming R4 for a `00` prefix (C-SIG-2).
+String _shaped(String fn, String value) {
+  final n = _nine(_canonical(fn, value));
+  if (n.startsWith('00')) {
+    throw BrasilInterfaceException(
+      ErrorKind.invalidInput,
+      fn,
+      '$fn: value starts with 00',
+      rule: 'suframa.R4',
+    );
+  }
+  return n;
+}
+
 /// The canonical 8 or 9 digits of [value], or `invalid_input` raised by [fn].
 String _canonical(String fn, String value) {
   final s = canonical(value, _shape);
@@ -57,12 +71,12 @@ bool isValid(String value) {
   return s != null && _valid(_nine(s));
 }
 
-/// The 9-digit canonical form of [value] (R3). Checks the shape only, not the
-/// prefix or the check digit (C-SIG-2).
-String format(String value) => _nine(_canonical('suframa.format', value));
+/// The 9-digit canonical form of [value] (R3). Checks the shape and the `00`
+/// prefix (R4), not the check digit (C-SIG-2).
+String format(String value) => _shaped('suframa.format', value);
 
 /// The same result as [format]: the sources give no mask.
-String parse(String value) => _nine(_canonical('suframa.parse', value));
+String parse(String value) => _shaped('suframa.parse', value);
 
 /// A random value that passes [isValid]. Test data only.
 String generate() {

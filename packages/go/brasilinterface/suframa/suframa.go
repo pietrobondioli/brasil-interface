@@ -31,12 +31,12 @@ func IsValid(v string) bool {
 	return !strings.HasPrefix(n, "00") && n[8:] == checkDigit(n[:8])
 }
 
-// Format returns the 9-digit canonical form (suframa.R3). It checks the shape only (suframa.R7).
+// Format returns the 9-digit canonical form (suframa.R3). It checks the shape and the 00 prefix (suframa.R4, suframa.R7).
 func Format(v string) (string, error) {
 	return canonical("suframa.format", v)
 }
 
-// Parse returns the 9-digit canonical form (suframa.R3). It checks the shape only (suframa.R7).
+// Parse returns the 9-digit canonical form (suframa.R3). It checks the shape and the 00 prefix (suframa.R4, suframa.R7).
 func Parse(v string) (string, error) {
 	return canonical("suframa.parse", v)
 }
@@ -55,7 +55,8 @@ func generateWith(r io.Reader) string {
 	return body + checkDigit(body)
 }
 
-// canonical is the 9-digit form of v. A value of the wrong shape is invalid_input, with the rule it breaks.
+// canonical is the 9-digit form of v. A value of the wrong shape is invalid_input, with the rule it breaks; so is a
+// value that starts with 00 (suframa.R4).
 func canonical(fn, v string) (string, error) {
 	c, ok := norm.Canonical(v, shape)
 	if !ok {
@@ -63,7 +64,11 @@ func canonical(fn, v string) (string, error) {
 			brasilinterface.KindInvalidInput, fn, "", norm.Reason(v, shape), "value has the wrong shape",
 		)
 	}
-	return nine(c), nil
+	n := nine(c)
+	if strings.HasPrefix(n, "00") {
+		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", "suframa.R4", "value starts with 00")
+	}
+	return n, nil
 }
 
 // nine is the 9-digit form: an 8-digit value gets one 0 on the left (suframa.R3).

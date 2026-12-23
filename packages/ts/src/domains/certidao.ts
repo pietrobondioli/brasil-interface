@@ -56,7 +56,7 @@ function checkDigits(n14: string): string {
 }
 
 /** The four fields of a CNM (R8). */
-export interface CnmInfo {
+export interface CertidaoInfo {
   cns: string;
   book: string;
   number: string;
@@ -83,7 +83,7 @@ export function parse(value: string): string {
  * The four fields of a valid CNM. Throws `invalid_input` for a wrong shape (R1-R3) and `invalid_check_digit` when DD
  * is not the value R4 gives (C-SIG-6).
  */
-export function getInfo(value: string): CnmInfo {
+export function getInfo(value: string): CertidaoInfo {
   const s = cnm("certidao.getInfo", value);
   if (checkDigits(s.slice(0, 14)) !== s.slice(14)) {
     throw new BrasilInterfaceError(

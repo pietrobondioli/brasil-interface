@@ -18,7 +18,7 @@ public final class Certidao {
   private Certidao() {}
 
   /** The four fields of a CNM (certidao.R8). */
-  public record CnmInfo(String cns, String book, String number, String checkDigits) {}
+  public record CertidaoInfo(String cns, String book, String number, String checkDigits) {}
 
   /**
    * Formats as {@code CCCCCC.L.NNNNNNN-DD} (certidao.R1, R2, R3). Does not check the check digits.
@@ -36,7 +36,7 @@ public final class Certidao {
    * The four fields of a valid CNM. Throws {@code invalid_input} for a wrong shape or book, and
    * {@code invalid_check_digit} when DD is not the value certidao.R4 gives.
    */
-  public static CnmInfo getInfo(@Nullable String value) {
+  public static CertidaoInfo getInfo(@Nullable String value) {
     String s = cnm("certidao.getInfo", value);
     if (!checkDigits(s.substring(0, 14)).equals(s.substring(14))) {
       throw new BrasilInterfaceException(
@@ -45,7 +45,7 @@ public final class Certidao {
           "certidao.R4",
           "certidao.getInfo: wrong check digits");
     }
-    return new CnmInfo(s.substring(0, 6), s.substring(6, 7), s.substring(7, 14), s.substring(14));
+    return new CertidaoInfo(s.substring(0, 6), s.substring(6, 7), s.substring(7, 14), s.substring(14));
   }
 
   /** The 16 digits, with the book (certidao.R3) checked. Throws {@code invalid_input}. */

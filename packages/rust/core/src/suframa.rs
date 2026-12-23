@@ -48,23 +48,32 @@ pub fn is_valid(value: &str) -> bool {
     canonical("suframa.isValid", value).is_ok_and(|s| valid(&nine(&s)))
 }
 
-/// The 9-digit canonical form (`suframa.R3`). Checks the shape only (`suframa.R7`).
+/// The 9-digit form, or `invalid_input` naming `suframa.R4` for a `00` prefix (C-SIG-2).
+fn shaped(function: &'static str, value: &str) -> Result<String, Error> {
+    let n = nine(&canonical(function, value)?);
+    if n.starts_with("00") {
+        return Err(invalid_input(function, "suframa.R4"));
+    }
+    Ok(n)
+}
+
+/// The 9-digit canonical form (`suframa.R3`). Checks the shape and the `00` prefix (`suframa.R4`, `suframa.R7`).
 ///
 /// # Errors
 ///
 /// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not 8 or 9 ASCII digits after
-/// normalisation.
+/// normalisation, or starts with `00`.
 pub fn format(value: &str) -> Result<String, Error> {
-    canonical("suframa.format", value).map(|s| nine(&s))
+    shaped("suframa.format", value)
 }
 
-/// The 9-digit canonical form (`suframa.R3`). Checks the shape only (`suframa.R7`).
+/// The 9-digit canonical form (`suframa.R3`). Checks the shape and the `00` prefix (`suframa.R4`, `suframa.R7`).
 ///
 /// # Errors
 ///
 /// As [`format()`].
 pub fn parse(value: &str) -> Result<String, Error> {
-    canonical("suframa.parse", value).map(|s| nine(&s))
+    shaped("suframa.parse", value)
 }
 
 /// A random value that passes [`is_valid`] (`suframa.R8`). Test data only.
@@ -114,11 +123,12 @@ mod tests {
     }
 
     #[test]
-    fn format_and_parse_give_the_nine_digit_form() {
+    fn format_and_parse_give_the_nine_digit_form_and_refuse_a_zero_prefix() {
         assert_eq!(format("12345678").unwrap(), "012345678");
         assert_eq!(parse("12345678").unwrap(), "012345678");
         assert_eq!(format("200123450").unwrap(), "200123450");
-        assert_eq!(parse("001234560").unwrap(), "001234560");
+        assert_eq!(format("001234560").unwrap_err().rule, "suframa.R4");
+        assert_eq!(parse("001234560").unwrap_err().rule, "suframa.R4");
     }
 
     #[test]

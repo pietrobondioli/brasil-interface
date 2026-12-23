@@ -13,6 +13,7 @@ const Map<String, List<String>> phoneDeclared = {
 /// The entries of phone, by function id.
 final Map<String, Entry> phoneEntries = {
   'phone.isValid': (a, o) {
+    if (a.length > 0 && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'phone.isValid', 'value');
     return phone.isValid(arg0);
   },

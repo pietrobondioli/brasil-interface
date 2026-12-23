@@ -13,6 +13,7 @@ const Map<String, List<String>> cnpjDeclared = {
 /// The entries of cnpj, by function id.
 final Map<String, Entry> cnpjEntries = {
   'cnpj.isValid': (a, o) {
+    if (a.length > 0 && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'cnpj.isValid', 'value');
     return cnpj.isValid(arg0);
   },

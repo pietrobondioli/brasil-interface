@@ -26,7 +26,7 @@ Wrong citations, do not re-add: none. The catalog note said no check-digit text 
 |---|---|---|---|---|
 | `certidao.format` | format | `(value: string) -> string` | none | `invalid_input` |
 | `certidao.parse` | parse | `(value: string) -> string` | none | `invalid_input` |
-| `certidao.getInfo` | inspect | `(value: string) -> record<CnmInfo>`, where `CnmInfo = { cns: string, book: string, number: string, checkDigits: string }` (field names are ours) | none | `invalid_input` (shape); `invalid_check_digit` (R4) |
+| `certidao.getInfo` | inspect | `(value: string) -> record<CertidaoInfo>`, where `CertidaoInfo = { cns: string, book: string, number: string, checkDigits: string }` (field names are ours) | none | `invalid_input` (shape); `invalid_check_digit` (R4) |
 | `certidao.isValid` | predicate · **hold** | not written (DEC-2) | - | - |
 
 ## Normalisation

@@ -10,7 +10,7 @@ namespace BrasilInterface.Eval;
 // library fails to compile here.
 internal delegate string PinCertidaoFormat(string? value);
 internal delegate string PinCertidaoParse(string? value);
-internal delegate CnmInfo PinCertidaoGetInfo(string? value);
+internal delegate CertidaoInfo PinCertidaoGetInfo(string? value);
 
 internal static partial class Pins
 {

@@ -22,10 +22,15 @@ defmodule BrasilInterface.SuframaTest do
     refute Suframa.valid?(@over_cap)
   end
 
-  test "format and parse give the 9-digit form, with no check on the prefix or the digit" do
+  test "format and parse give the 9-digit form, with no check on the check digit" do
     assert Suframa.format("12345678") == {:ok, "012345678"}
     assert Suframa.format!("200123450") == "200123450"
-    assert Suframa.parse("001234560") == {:ok, "001234560"}
+    assert {:error, %Error{kind: :invalid_input, function: "suframa.format", rule: "suframa.R4"}} =
+             Suframa.format("001234560")
+
+    assert {:error, %Error{kind: :invalid_input, function: "suframa.parse", rule: "suframa.R4"}} =
+             Suframa.parse("001234560")
+
     assert Suframa.parse!(" 10234560 ") == "010234560"
   end
 

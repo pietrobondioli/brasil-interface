@@ -42,10 +42,10 @@ final class GeneratedCertidao {
   private static @Nullable Object certidaoGetInfo(List<?> args) {
     var value = Adapter.text(args, 0);
     var result = Certidao.getInfo(value);
-    return cnmInfoJson(result);
+    return certidaoInfoJson(result);
   }
 
-  private static Object cnmInfoJson(Certidao.CnmInfo i) {
+  private static Object certidaoInfoJson(Certidao.CertidaoInfo i) {
     Map<String, @Nullable Object> json = new LinkedHashMap<>();
     json.put("cns", i.cns());
     json.put("book", i.book());

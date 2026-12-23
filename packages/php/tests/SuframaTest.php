@@ -32,12 +32,13 @@ final class SuframaTest extends TestCase
         self::assertFalse(Suframa::isValid('200 123 459'), 'an inner space is not allowed');
     }
 
-    public function testFormatAndParseGiveTheNineDigitsWithoutCheckingThePrefixOrTheCheckDigit(): void
+    public function testFormatAndParseGiveTheNineDigitsWithoutCheckingTheCheckDigit(): void
     {
         self::assertSame('012345678', Suframa::format('12345678'));
         self::assertSame('012345678', Suframa::parse('12345678'));
         self::assertSame('200123450', Suframa::format('200123450'));
-        self::assertSame('001234560', Suframa::parse('001234560'));
+        $this->expectInvalidInput('suframa.format', 'suframa.R4', static fn() => Suframa::format('001234560'));
+        $this->expectInvalidInput('suframa.parse', 'suframa.R4', static fn() => Suframa::parse('001234560'));
     }
 
     /** @return iterable<string, array{string, string}> */

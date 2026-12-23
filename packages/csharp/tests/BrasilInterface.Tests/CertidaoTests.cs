@@ -66,7 +66,7 @@ public class CertidaoTests
     [Fact]
     public void GetInfoGivesTheFourFields()
     {
-        CnmInfo info = Certidao.GetInfo("123456.2.0000001-88");
+        CertidaoInfo info = Certidao.GetInfo("123456.2.0000001-88");
         Assert.Equal("123456", info.Cns);
         Assert.Equal("2", info.Book);
         Assert.Equal("0000001", info.Number);

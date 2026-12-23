@@ -5,7 +5,7 @@ module BrasilInterface
   # (certidao.R1 to certidao.R9).
   module Certidao
     # The four fields of a valid CNM (certidao.R8).
-    CnmInfo = Data.define(:cns, :book, :number, :check_digits)
+    CertidaoInfo = Data.define(:cns, :book, :number, :check_digits)
 
     SHAPE = Normalise::Shape.new(rule: "certidao.R1", separators: "", pattern: /\A[0-9]{16}\z/, upper: false)
     MASK = "dddddd.d.ddddddd-dd"
@@ -29,7 +29,7 @@ module BrasilInterface
         raise Error.new(:invalid_check_digit, "certidao.getInfo", "certidao.R4", "certidao.getInfo: wrong check digits")
       end
 
-      CnmInfo.new(cns: s[0, 6].to_s, book: s[6].to_s, number: s[7, 7].to_s, check_digits: s[14, 2].to_s)
+      CertidaoInfo.new(cns: s[0, 6].to_s, book: s[6].to_s, number: s[7, 7].to_s, check_digits: s[14, 2].to_s)
     end
 
     # The 16 digits, with the book checked (certidao.R3). The mask is taken off first (DEC-292).

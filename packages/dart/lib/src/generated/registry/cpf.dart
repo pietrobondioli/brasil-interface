@@ -19,6 +19,7 @@ Map<String, Object?> _jsonCpfInfo(cpf.CpfInfo r) => {
 /// The entries of cpf, by function id.
 final Map<String, Entry> cpfEntries = {
   'cpf.isValid': (a, o) {
+    if (a.length > 0 && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'cpf.isValid', 'value');
     return cpf.isValid(arg0);
   },

@@ -48,7 +48,7 @@ Citações erradas, não readicionar: `NT 2026.002` como fonte do campo SUFRAMA.
 | `suframa.R4` | A forma canônica não começa com `00`. Esse valor é inválido, mesmo que R5 valha | isValid, format, parse, generate | `dr-a12` (A12: "vedado o prefixo 00") | consensus | read |
 | `suframa.R5` | Dígito verificador DV (posição 9): pesos 9, 8, 7, 6, 5, 4, 3, 2 nos 8 primeiros dígitos; s = soma de dígito × peso; r = s mod 11; DV = 0 se r < 2, senão 11 − r. Mapa completo: r = 0 → 0, 1 → 0, 2 → 9, 3 → 8, 4 → 7, 5 → 6, 6 → 5, 7 → 4, 8 → 3, 9 → 2, 10 → 1 | isValid, generate | `dr-a12` (A12: pesos, `dv = 0 se r < 2, ou 11 - r`); três exemplos trabalhados lá | consensus | read |
 | `suframa.R6` | `isValid` é `true` se, e só se, valem R1, R3, R4 e R5. Nunca levanta erro por causa do valor (C-SIG-1) | isValid | C-SIG-1; R1-R5 | convention | - |
-| `suframa.R7` | `format` e `parse` devolvem a forma canônica (R3) de um valor que cumpre R1 e R2. Não conferem R4 nem R5 (C-SIG-2). Qualquer outro valor levanta `invalid_input` | format, parse | C-SIG-2; C-SIG-4 | convention | - |
+| `suframa.R7` | `format` e `parse` devolvem a forma canônica (R3) de um valor que cumpre R1, R2 e R4. Não conferem R5 (C-SIG-2). Qualquer outro valor levanta `invalid_input` | format, parse | C-SIG-2; C-SIG-4 | convention | - |
 | `suframa.R8` | `generate` sorteia uniformemente os 8 primeiros dígitos, com os dois primeiros não ambos `0`, e depois calcula o DV (R5). O resultado está na forma canônica e `isValid` dá `true` para ele. É só dado de teste (C-SIG-5) | generate | `dr-a12` (R4, R5); C-SIG-5 | convention | - |
 
 Exemplo trabalhado (R5), `200123459`: dígitos 2 0 0 1 2 3 4 5, pesos 9 8 7 6 5 4 3 2. s = 18 + 0 + 0 + 6 + 10 + 12 + 12 + 10 = 68. r = 68 mod 11 = 2. DV = 11 − 2 = 9. A posição 9 é `9`: confere.
@@ -58,7 +58,7 @@ Exemplo trabalhado (R5), `200123459`: dígitos 2 0 0 1 2 3 4 5, pesos 9 8 7 6 5 
 - `""` e `"   "`: `isValid` dá `false`; `format` e `parse` levantam `invalid_input` (R1, C-SIG-1). Convenção.
 - `"12345678"` (8 dígitos): forma válida. Canônica `012345678`. O DV dela é 8, mas R5 dá 9: `isValid` é `false`. A forma de entrada de 8 dígitos é decidida em DEC-291.
 - `"200123459"`: válido (R5). `"200123450"`: DV 0 não é 9: inválido (R5).
-- `"001234560"` (prefixo `00`): inválido (R4), mesmo com o DV certo.
+- `"001234560"` (prefixo `00`): inválido em isValid, format e parse (R4), mesmo com o DV certo.
 - `"1234567890"` (10 dígitos) e `"12345678A"`: inválidos (R1). Sem preenchimento além de 9 (C-NORM-7).
 - `"20.012.345-9"`: inválido (R2). Nenhum separador é removido.
 - Valor com mais de 256 caracteres: `isValid` dá `false` (C-NORM-8).
@@ -75,6 +75,8 @@ Exemplo trabalhado (R5), `200123459`: dígitos 2 0 0 1 2 3 4 5, pesos 9 8 7 6 5 
 | `12345678` | format | `012345678` | R3, R7 | derived | preenchimento à esquerda |
 | `12345678` | isValid | false | R3, R5 | derived | DV esperado 9, valor tem 8 |
 | `001234560` | isValid | false | R4 | derived | prefixo `00` |
+| `001234560` | format | erro `invalid_input` | R4, R7 | convention | prefixo `00` |
+| `001234560` | parse | erro `invalid_input` | R4, R7 | convention | prefixo `00` |
 | `1234567890` | format | erro `invalid_input` | R1, R7 | convention | tamanho 10 |
 | `generate()` | generate | 9 dígitos, `isValid` true, sem prefixo `00` | R3, R4, R5, R8 | model | propriedade (oráculo) |
 

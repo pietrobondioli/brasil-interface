@@ -14,11 +14,11 @@ public static class Suframa
     public static bool IsValid(string? value) =>
         Normalise.Canonical(value, ShapeOf) is { } s && Valid(Nine(s));
 
-    /// <summary>The 9-digit canonical form (suframa.R3). Checks the shape only, not the prefix or the check digit.</summary>
-    public static string Format(string? value) => Nine(Require("suframa.format", value));
+    /// <summary>The 9-digit canonical form (suframa.R3). Checks the shape and the 00 prefix (suframa.R4), not the check digit.</summary>
+    public static string Format(string? value) => Shaped("suframa.format", value);
 
     /// <summary>The same result as Format: the sources give no mask.</summary>
-    public static string Parse(string? value) => Nine(Require("suframa.parse", value));
+    public static string Parse(string? value) => Shaped("suframa.parse", value);
 
     /// <summary>A random registration that passes IsValid. Test data only.</summary>
     public static string Generate()
@@ -34,6 +34,18 @@ public static class Suframa
             function,
             RuleOf(value),
             $"{function}: value has the wrong shape");
+
+    /// <summary>The 9-digit form; a 00 prefix is InvalidInput naming suframa.R4 (C-SIG-2).</summary>
+    private static string Shaped(string function, string? value)
+    {
+        string n = Nine(Require(function, value));
+        if (n.StartsWith("00", StringComparison.Ordinal))
+        {
+            throw new BrasilInterfaceException(ErrorKind.InvalidInput, function, "suframa.R4", $"{function}: value starts with 00");
+        }
+
+        return n;
+    }
 
     /// <summary>R2 when a character is neither a letter nor a digit, else R1 (letters, non-ASCII digits, length, a null value).</summary>
     private static string RuleOf(string? value) =>

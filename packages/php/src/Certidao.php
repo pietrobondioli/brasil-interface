@@ -44,7 +44,7 @@ final class Certidao
      *
      * @throws BrasilInterfaceException invalid_input for a wrong shape or book, invalid_check_digit when DD is wrong (certidao.R4)
      */
-    public static function getInfo(string $value): CnmInfo
+    public static function getInfo(string $value): CertidaoInfo
     {
         $s = self::canonical('certidao.getInfo', $value);
         if (self::checkDigits(\substr($s, 0, 14)) !== \substr($s, 14)) {
@@ -56,7 +56,7 @@ final class Certidao
             );
         }
 
-        return new CnmInfo(\substr($s, 0, 6), $s[6], \substr($s, 7, 7), \substr($s, 14));
+        return new CertidaoInfo(\substr($s, 0, 6), $s[6], \substr($s, 7, 7), \substr($s, 14));
     }
 
     /** The 16 digits, with the book (certidao.R3) checked. */

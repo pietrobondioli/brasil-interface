@@ -15,7 +15,7 @@ const MASK: &str = "dddddd.d.ddddddd-dd";
 
 /// Result of [`get_info`] (`certidao.R8`): the four text fields of a CNM.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct CnmInfo {
+pub struct CertidaoInfo {
     /// The first six digits, the CNS.
     pub cns: String,
     /// The seventh digit, the book: `2` or `3`.
@@ -103,7 +103,7 @@ pub fn parse(value: &str) -> Result<String, Error> {
 ///
 /// As [`format()`], and [`ErrorKind::InvalidCheckDigit`](crate::ErrorKind::InvalidCheckDigit) when DD is
 /// not the value `certidao.R4` gives.
-pub fn get_info(value: &str) -> Result<CnmInfo, Error> {
+pub fn get_info(value: &str) -> Result<CertidaoInfo, Error> {
     let s = canonical("certidao.getInfo", value)?;
     let (head, check) = s.split_at(14);
     if check_digits(head) != check {
@@ -112,7 +112,7 @@ pub fn get_info(value: &str) -> Result<CnmInfo, Error> {
     let (cns, rest) = s.split_at(6);
     let (book, rest) = rest.split_at(1);
     let (number, check) = rest.split_at(7);
-    Ok(CnmInfo {
+    Ok(CertidaoInfo {
         cns: cns.to_string(),
         book: book.to_string(),
         number: number.to_string(),
@@ -137,7 +137,7 @@ mod tests {
 
     #[test]
     fn get_info_gives_the_four_fields() {
-        let want = CnmInfo {
+        let want = CertidaoInfo {
             cns: "123456".into(),
             book: "2".into(),
             number: "0000001".into(),

@@ -21,6 +21,7 @@ Map<String, Object?> _jsonCid10Info(cid10.Cid10Info r) => {
 /// The entries of cid10, by function id.
 final Map<String, Entry> cid10Entries = {
   'cid10.isValid': (a, o) {
+    if (a.length > 0 && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'cid10.isValid', 'value');
     return cid10.isValid(arg0);
   },

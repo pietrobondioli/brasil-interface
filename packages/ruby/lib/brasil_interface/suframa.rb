@@ -17,14 +17,14 @@ module BrasilInterface
       !v.start_with?("00") && v[8] == check_digit(v[0, 8].to_s)
     end
 
-    # Return the 9-digit canonical form (suframa.R3, suframa.R7). Checks the shape, not the check digit.
+    # Return the 9-digit canonical form (suframa.R3, R4, R7). Checks the shape and the 00 prefix, not the check digit.
     def format(value)
-      nine(Normalise.canonical!("suframa.format", value, SHAPE, broken_rule(value)))
+      shaped("suframa.format", value)
     end
 
-    # Return the 9-digit canonical form (suframa.R3, suframa.R7). Checks the shape, not the check digit.
+    # Return the 9-digit canonical form (suframa.R3, R4, R7). Checks the shape and the 00 prefix, not the check digit.
     def parse(value)
-      nine(Normalise.canonical!("suframa.parse", value, SHAPE, broken_rule(value)))
+      shaped("suframa.parse", value)
     end
 
     # Return a random value that passes valid? (suframa.R8). Test data only.
@@ -43,13 +43,20 @@ module BrasilInterface
       Digits.mod11(Digits.weighted_sum(body, W)).to_s
     end
 
+    # The 9-digit form. A `00` prefix is invalid_input naming suframa.R4 (C-SIG-2).
+    def shaped(fn, value)
+      n = nine(Normalise.canonical!(fn, value, SHAPE, broken_rule(value)))
+      raise Error.new(:invalid_input, fn, "suframa.R4", "#{fn}: value starts with 00") if n.start_with?("00")
+      n
+    end
+
     # The rule a value that is not a registration breaks first: suframa.R2 for a character that is neither a letter
     # nor a digit, else suframa.R1 (length, a letter, or not text).
     def broken_rule(value)
       Normalise.bounded(value)&.match?(/[^\p{Alnum}]/) ? "suframa.R2" : "suframa.R1"
     end
 
-    private_class_method :nine, :check_digit, :broken_rule
+    private_class_method :shaped, :nine, :check_digit, :broken_rule
     private_constant :SHAPE, :W
   end
 end

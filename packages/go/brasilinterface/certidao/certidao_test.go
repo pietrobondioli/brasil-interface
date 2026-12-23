@@ -58,7 +58,7 @@ func TestParseReturnsTheSixteenDigits(t *testing.T) {
 
 func TestGetInfoGivesTheFourFields(t *testing.T) {
 	t.Parallel()
-	want := certidao.CnmInfo{CNS: "123456", Book: "2", Number: "0000001", CheckDigits: "88"}
+	want := certidao.Info{CNS: "123456", Book: "2", Number: "0000001", CheckDigits: "88"}
 	for _, v := range []string{masked, cnm} {
 		got, err := certidao.GetInfo(v)
 		if err != nil || got != want {

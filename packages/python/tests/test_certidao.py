@@ -21,7 +21,7 @@ def test_format_and_parse_give_the_mask_and_the_digits() -> None:
 
 def test_get_info_gives_the_four_fields_from_the_bare_or_the_masked_form() -> None:
     """The four text fields (R8) from either form."""
-    info = certidao.CnmInfo(cns="123456", book="2", number="0000001", check_digits="88")
+    info = certidao.CertidaoInfo(cns="123456", book="2", number="0000001", check_digits="88")
     assert certidao.get_info(MASKED) == info
     assert certidao.get_info(CNM) == info
 

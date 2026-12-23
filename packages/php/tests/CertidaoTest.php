@@ -6,7 +6,7 @@ namespace BrasilInterface\Tests;
 
 use BrasilInterface\BrasilInterfaceException;
 use BrasilInterface\Certidao;
-use BrasilInterface\CnmInfo;
+use BrasilInterface\CertidaoInfo;
 use BrasilInterface\ErrorKind;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -93,7 +93,7 @@ final class CertidaoTest extends TestCase
     public function testGetInfoGivesTheFourFields(): void
     {
         $info = Certidao::getInfo('123456.2.0000001-88');
-        self::assertInstanceOf(CnmInfo::class, $info);
+        self::assertInstanceOf(CertidaoInfo::class, $info);
         self::assertSame('123456', $info->cns);
         self::assertSame('2', $info->book);
         self::assertSame('0000001', $info->number);

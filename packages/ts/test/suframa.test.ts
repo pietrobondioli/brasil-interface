@@ -34,11 +34,12 @@ describe("suframa", () => {
     expect(suframa.isValid(undefined as unknown as string)).toBe(false);
   });
 
-  it("format and parse return the 9-digit canonical form without checking the prefix or the check digit", () => {
+  it("format and parse return the 9-digit canonical form without checking the check digit, and refuse a 00 prefix", () => {
     expect(suframa.format("12345678")).toBe("012345678");
     expect(suframa.parse("12345678")).toBe("012345678");
     expect(suframa.format("200123450")).toBe("200123450");
-    expect(suframa.parse("001234560")).toBe("001234560");
+    expect(thrown(() => suframa.format("001234560"))).toMatchObject({ kind: "invalid_input", rule: "suframa.R4" });
+    expect(thrown(() => suframa.parse("001234560"))).toMatchObject({ kind: "invalid_input", rule: "suframa.R4" });
   });
 
   it("names the rule each wrong shape breaks: a separator R2, a letter or a length R1", () => {

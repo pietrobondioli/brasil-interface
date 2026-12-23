@@ -44,11 +44,12 @@ class SuframaTest < Minitest::Test
   def test_format_returns_the_nine_digit_form
     assert_equal "012345678", SUFRAMA.format("12345678")
     assert_equal "200123450", SUFRAMA.format("200123450")
+    assert_error(:invalid_input, "suframa.format", "suframa.R4") { SUFRAMA.format("001234560") }
   end
 
   def test_parse_returns_the_nine_digit_form
     assert_equal "012345678", SUFRAMA.parse("12345678")
-    assert_equal "001234560", SUFRAMA.parse("001234560")
+    assert_error(:invalid_input, "suframa.parse", "suframa.R4") { SUFRAMA.parse("001234560") }
   end
 
   def test_a_separator_is_r2

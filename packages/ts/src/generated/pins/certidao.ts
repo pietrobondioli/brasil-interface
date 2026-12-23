@@ -5,5 +5,5 @@ type PinCertidaoFormat = (value: string) => string;
 export const pinCertidaoFormat: PinCertidaoFormat = certidao.format;
 type PinCertidaoParse = (value: string) => string;
 export const pinCertidaoParse: PinCertidaoParse = certidao.parse;
-type PinCertidaoGetInfo = (value: string) => certidao.CnmInfo;
+type PinCertidaoGetInfo = (value: string) => certidao.CertidaoInfo;
 export const pinCertidaoGetInfo: PinCertidaoGetInfo = certidao.getInfo;

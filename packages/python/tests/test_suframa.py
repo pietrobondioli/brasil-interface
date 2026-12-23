@@ -49,11 +49,10 @@ def test_is_valid_is_false_over_the_length_cap() -> None:
 
 
 def test_format_and_parse_return_the_nine_digit_form() -> None:
-    """Both return the 9-digit canonical form, with no check of R4 or R5 (R3, R7)."""
+    """Both return the 9-digit canonical form, with no check of R5 (R3, R4, R7)."""
     assert suframa.format("12345678") == "012345678"
     assert suframa.parse("12345678") == "012345678"
     assert suframa.format("200123450") == "200123450"
-    assert suframa.parse("001234560") == "001234560"
     assert suframa.format(" 200123459\n") == "200123459"
 
 
@@ -66,6 +65,7 @@ def test_format_and_parse_return_the_nine_digit_form() -> None:
         ("20.012.345-9", "suframa.R2"),
         ("200 123 459", "suframa.R2"),
         ("2001234\n59", "suframa.R2"),
+        ("001234560", "suframa.R4"),
         ("0" * 300, "suframa.R1"),
         (cast("str", None), "suframa.R1"),
         (cast("str", 12_345_678), "suframa.R1"),

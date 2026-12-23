@@ -26,7 +26,7 @@ Citações erradas, não readicionar: nenhuma. A nota do catálogo dizia que nã
 |---|---|---|---|---|
 | `certidao.format` | format | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `certidao.parse` | parse | `(value: string) -> string` | nenhuma | `invalid_input` |
-| `certidao.getInfo` | inspect | `(value: string) -> record<CnmInfo>`, onde `CnmInfo = { cns: string, book: string, number: string, checkDigits: string }` (nomes dos campos são nossos) | nenhuma | `invalid_input` (forma); `invalid_check_digit` (R4) |
+| `certidao.getInfo` | inspect | `(value: string) -> record<CertidaoInfo>`, onde `CertidaoInfo = { cns: string, book: string, number: string, checkDigits: string }` (nomes dos campos são nossos) | nenhuma | `invalid_input` (forma); `invalid_check_digit` (R4) |
 | `certidao.isValid` | predicado · **em espera** | não escrita (DEC-2) | - | - |
 
 ## Normalização

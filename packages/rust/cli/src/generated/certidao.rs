@@ -97,10 +97,10 @@ fn call_certidao_parse(request: &Request) -> Result<Value, Failure> {
 fn call_certidao_get_info(request: &Request) -> Result<Value, Failure> {
     let value = request.text(0)?;
     let result = certidao::get_info(value)?;
-    Ok(certidao_cnm_info(&result))
+    Ok(certidao_certidao_info(&result))
 }
 
-fn certidao_cnm_info(item: &certidao::CnmInfo) -> Value {
+fn certidao_certidao_info(item: &certidao::CertidaoInfo) -> Value {
     json!({
         "cns": item.cns,
         "book": item.book,

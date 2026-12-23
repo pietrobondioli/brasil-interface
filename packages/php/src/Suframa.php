@@ -31,13 +31,13 @@ final class Suframa
     }
 
     /**
-     * The 9-digit canonical form (suframa.R3). Checks the shape only, not the prefix or the check digit.
+     * The 9-digit canonical form (suframa.R3). Checks the shape and the 00 prefix (suframa.R4), not the check digit.
      *
      * @throws BrasilInterfaceException invalid_input when the value is not 8 or 9 digits (suframa.R1, suframa.R2)
      */
     public static function format(string $value): string
     {
-        return self::nine(self::canonical('suframa.format', $value));
+        return self::shaped('suframa.format', $value);
     }
 
     /**
@@ -47,7 +47,7 @@ final class Suframa
      */
     public static function parse(string $value): string
     {
-        return self::nine(self::canonical('suframa.parse', $value));
+        return self::shaped('suframa.parse', $value);
     }
 
     /** A value that passes `isValid()`. Test data only. */
@@ -56,6 +56,17 @@ final class Suframa
         $body = \sprintf('%02d', Random::int(1, 99)) . Digits::random(6, Digits::DIGITS);
 
         return $body . self::checkDigit($body);
+    }
+
+    /** The 9-digit form; a 00 prefix is invalid_input naming suframa.R4 (C-SIG-2). */
+    private static function shaped(string $fn, string $value): string
+    {
+        $n = self::nine(self::canonical($fn, $value));
+        if (\str_starts_with($n, '00')) {
+            throw new BrasilInterfaceException(ErrorKind::InvalidInput, $fn, "{$fn}: value starts with 00", rule: 'suframa.R4');
+        }
+
+        return $n;
     }
 
     /** The canonical 8 or 9 digits, or invalid_input naming the rule of the first check the value fails. */

@@ -44,13 +44,12 @@ func TestIsValidChecksTheCheckDigit(t *testing.T) {
 	}
 }
 
-func TestFormatAndParsePadAndDoNotCheck(t *testing.T) {
+func TestFormatAndParsePad(t *testing.T) {
 	t.Parallel()
 	for _, c := range []struct{ in, want string }{
 		{"12345678", "012345678"},
 		{" 200123459\n", "200123459"},
 		{"200123450", "200123450"},
-		{"001234560", "001234560"},
 	} {
 		got, err := suframa.Format(c.in)
 		if err != nil || got != c.want {
@@ -73,6 +72,7 @@ func TestFormatAndParseNameTheRuleEachWrongShapeBreaks(t *testing.T) {
 		{"20.012.345-9", ruleOther},
 		{"200 123 459", ruleOther},
 		{"2001234\n59", ruleOther},
+		{"001234560", "suframa.R4"},
 	} {
 		_, err := suframa.Format(c.in)
 		wantError(t, err, brasilinterface.KindInvalidInput, "suframa.format", c.rule)

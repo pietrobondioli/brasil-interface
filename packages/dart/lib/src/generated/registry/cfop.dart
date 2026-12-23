@@ -20,6 +20,7 @@ Map<String, Object?> _jsonCfopInfo(cfop.CfopInfo r) => {
 /// The entries of cfop, by function id.
 final Map<String, Entry> cfopEntries = {
   'cfop.isValid': (a, o) {
+    if (a.length > 0 && a[0] is! String) return false;
     final arg0 = readText(a, 0, 'cfop.isValid', 'value');
     return cfop.isValid(arg0);
   },

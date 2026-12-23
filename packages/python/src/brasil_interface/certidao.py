@@ -10,7 +10,7 @@ from brasil_interface._normalise import Shape, Steps, bounded, canonical_or_rais
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
 __all__ = [
-    "CnmInfo",
+    "CertidaoInfo",
     "format",
     "get_info",
     "parse",
@@ -18,7 +18,7 @@ __all__ = [
 
 
 @dataclass(frozen=True, slots=True)
-class CnmInfo:
+class CertidaoInfo:
     """The four fields of a valid CNM (certidao.R8)."""
 
     cns: str
@@ -79,7 +79,7 @@ def parse(value: str) -> str:
     return _cnm("certidao.parse", value)
 
 
-def get_info(value: str) -> CnmInfo:
+def get_info(value: str) -> CertidaoInfo:
     """Return the four fields of a valid CNM (certidao.R8). A wrong DD is invalid_check_digit."""
     s = _cnm("certidao.getInfo", value)
     if _check_digits(s[:14]) != s[14:]:
@@ -90,4 +90,4 @@ def get_info(value: str) -> CnmInfo:
             msg,
             rule="certidao.R4",
         )
-    return CnmInfo(cns=s[:6], book=s[6], number=s[7:14], check_digits=s[14:])
+    return CertidaoInfo(cns=s[:6], book=s[6], number=s[7:14], check_digits=s[14:])

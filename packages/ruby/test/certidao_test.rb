@@ -18,7 +18,7 @@ class CertidaoTest < Minitest::Test
   end
 
   def test_get_info_gives_the_four_fields_from_either_form
-    info = BrasilInterface::Certidao::CnmInfo.new(cns: "123456", book: "2", number: "0000001", check_digits: "88")
+    info = BrasilInterface::Certidao::CertidaoInfo.new(cns: "123456", book: "2", number: "0000001", check_digits: "88")
 
     assert_equal info, CERTIDAO.get_info(MASKED)
 

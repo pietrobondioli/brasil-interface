@@ -21,7 +21,7 @@ const String _mask = 'dddddd.d.ddddddd-dd';
 final RegExp _symbol = RegExp(r'[^\p{L}\p{N}]', unicode: true);
 
 /// What [getInfo] returns for a valid CNM (certidao.R8).
-final class CnmInfo {
+final class CertidaoInfo {
   /// Creates the four fields of one CNM.
   const new({
     required this.cns,
@@ -44,7 +44,7 @@ final class CnmInfo {
 
   @override
   String toString() =>
-      'CnmInfo(cns: $cns, book: $book, number: $number, '
+      'CertidaoInfo(cns: $cns, book: $book, number: $number, '
       'checkDigits: $checkDigits)';
 }
 
@@ -118,7 +118,7 @@ String parse(String value) => _cnm('certidao.parse', value);
 
 /// The four fields of a valid CNM. Raises `invalid_input` for a wrong shape or
 /// book, and `invalid_check_digit` when DD is not the value R4 gives.
-CnmInfo getInfo(String value) {
+CertidaoInfo getInfo(String value) {
   final s = _cnm('certidao.getInfo', value);
   if (_checkDigits(s.substring(0, 14)) != s.substring(14)) {
     throw const BrasilInterfaceException(
@@ -128,7 +128,7 @@ CnmInfo getInfo(String value) {
       rule: 'certidao.R4',
     );
   }
-  return CnmInfo(
+  return CertidaoInfo(
     cns: s.substring(0, 6),
     book: s[6],
     number: s.substring(7, 14),

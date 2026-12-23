@@ -58,7 +58,7 @@ class CertidaoTest {
 
   @Test
   void getInfoGivesTheFourFields() {
-    Certidao.CnmInfo info = Certidao.getInfo("123456.2.0000001-88");
+    Certidao.CertidaoInfo info = Certidao.getInfo("123456.2.0000001-88");
     assertEquals("123456", info.cns());
     assertEquals("2", info.book());
     assertEquals("0000001", info.number());

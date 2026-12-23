@@ -5,4 +5,4 @@ use brasil_interface::{Error, certidao};
 
 const _: fn(&str) -> Result<String, Error> = certidao::format;
 const _: fn(&str) -> Result<String, Error> = certidao::parse;
-const _: fn(&str) -> Result<certidao::CnmInfo, Error> = certidao::get_info;
+const _: fn(&str) -> Result<certidao::CertidaoInfo, Error> = certidao::get_info;

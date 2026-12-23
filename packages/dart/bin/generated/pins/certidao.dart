@@ -5,5 +5,5 @@ typedef PinCertidaoFormat = String Function(String value);
 const PinCertidaoFormat pinCertidaoFormat = certidao.format;
 typedef PinCertidaoParse = String Function(String value);
 const PinCertidaoParse pinCertidaoParse = certidao.parse;
-typedef PinCertidaoGetInfo = certidao.CnmInfo Function(String value);
+typedef PinCertidaoGetInfo = certidao.CertidaoInfo Function(String value);
 const PinCertidaoGetInfo pinCertidaoGetInfo = certidao.getInfo;

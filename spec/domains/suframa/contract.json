@@ -135,7 +135,8 @@
         "98",
         "99"
       ],
-      "rule": "suframa.R4"
+      "rule": "suframa.R4",
+      "parseAndFormat": true
     }
   ],
   "rules": [
@@ -252,8 +253,8 @@
     {
       "id": "suframa.R7",
       "text": {
-        "pt-BR": "`format` e `parse` devolvem a forma canônica (R3) de um valor que cumpre R1 e R2. Não conferem R4 nem R5 (C-SIG-2). Qualquer outro valor levanta `invalid_input`",
-        "en": "`format` and `parse` return the canonical form (R3) of a value that meets R1 and R2. They do not check R4 or R5 (C-SIG-2). Any other value raises `invalid_input`"
+        "pt-BR": "`format` e `parse` devolvem a forma canônica (R3) de um valor que cumpre R1, R2 e R4. Não conferem R5 (C-SIG-2). Qualquer outro valor levanta `invalid_input`",
+        "en": "`format` and `parse` return the canonical form (R3) of a value that meets R1, R2 and R4. They do not check R5 (C-SIG-2). Any other value raises `invalid_input`"
       },
       "provenance": "convention",
       "sources": []
@@ -829,7 +830,29 @@
         "001234560"
       ],
       "expect": {
-        "returns": "001234560"
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "suframa.R4",
+        "suframa.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-SIG-2"
+      }
+    },
+    {
+      "id": "suframa.parse.0039",
+      "fn": "suframa.parse",
+      "args": [
+        "001234560"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
       },
       "rules": [
         "suframa.R4",
@@ -1072,6 +1095,95 @@
       "source": {
         "kind": "convention",
         "rule": "C-SIG-5"
+      }
+    },
+    {
+      "id": "suframa.isValid.0024",
+      "fn": "suframa.isValid",
+      "args": [
+        "                                                                                                                                                                                                                                                       010234560"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "suframa.R1",
+        "suframa.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "suframa.isValid.0025",
+      "fn": "suframa.isValid",
+      "args": [
+        "                                                                                                                                                                                                                                                        010234560"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "suframa.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "suframa.format.0032",
+      "fn": "suframa.format",
+      "args": [
+        "                                                                                                                                                                                                                                                       010234560"
+      ],
+      "expect": {
+        "returns": "010234560"
+      },
+      "rules": [
+        "suframa.R1",
+        "suframa.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "suframa.format.0033",
+      "fn": "suframa.format",
+      "args": [
+        "                                                                                                                                                                                                                                                        010234560"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "suframa.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "suframa.isValid.0026",
+      "fn": "suframa.isValid",
+      "args": [
+        "🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "suframa.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
       }
     }
   ]

@@ -4,7 +4,7 @@ defmodule BrasilInterface.Suframa do
   SUFRAMA registration: 8 or 9 digits, the 9th a check digit (suframa.R1 to R5).
 
   `valid?/1` checks the `00` prefix and the check digit. `format/1` and `parse/1` check the shape
-  only. `generate/0` returns test data only.
+  and the `00` prefix, not the check digit. `generate/0` returns test data only.
   """
 
   alias BrasilInterface.Digits
@@ -26,7 +26,7 @@ defmodule BrasilInterface.Suframa do
   @doc "Return the 9-digit form (suframa.R3). The prefix and the check digit are not checked."
   @spec format(String.t()) :: {:ok, String.t()} | {:error, Error.t()}
   def format(value) do
-    with {:ok, s} <- canonical("suframa.format", value), do: {:ok, nine(s)}
+    shaped("suframa.format", value)
   end
 
   @doc "Like `format/1`, raising on error."
@@ -40,7 +40,7 @@ defmodule BrasilInterface.Suframa do
   @doc "The same result as `format/1`: the sources give no mask."
   @spec parse(String.t()) :: {:ok, String.t()} | {:error, Error.t()}
   def parse(value) do
-    with {:ok, s} <- canonical("suframa.parse", value), do: {:ok, nine(s)}
+    shaped("suframa.parse", value)
   end
 
   @doc "Like `parse/1`, raising on error."
@@ -63,6 +63,19 @@ defmodule BrasilInterface.Suframa do
     body = head <> Digits.random(6, Digits.digits())
     check = check_digit(body)
     body <> Integer.to_string(check)
+  end
+
+  # The 9-digit form; a 00 prefix is invalid_input naming suframa.R4 (C-SIG-2).
+  defp shaped(function, value) do
+    with {:ok, s} <- canonical(function, value) do
+      n = nine(s)
+
+      if String.starts_with?(n, "00"),
+        do:
+          {:error,
+           Error.new(:invalid_input, function, "#{function}: value starts with 00", "suframa.R4")},
+        else: {:ok, n}
+    end
   end
 
   defp canonical(function, value),

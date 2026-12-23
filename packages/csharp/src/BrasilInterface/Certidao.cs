@@ -5,7 +5,7 @@ using System.Text;
 namespace BrasilInterface;
 
 /// <summary>The four fields of a CNM (certidao.R8).</summary>
-public sealed record CnmInfo(string Cns, string Book, string Number, string CheckDigits);
+public sealed record CertidaoInfo(string Cns, string Book, string Number, string CheckDigits);
 
 /// <summary>
 /// Codigo Nacional de Matricula (CNM): 16 digits shown CCCCCC.L.NNNNNNN-DD (certidao.R1 to R4). There is no IsValid: it is on
@@ -23,7 +23,7 @@ public static class Certidao
     public static string Parse(string? value) => Require("certidao.parse", value);
 
     /// <summary>The four fields of a valid CNM. Throws invalid_input for a wrong shape or book, and invalid_check_digit when DD is wrong (R4).</summary>
-    public static CnmInfo GetInfo(string? value)
+    public static CertidaoInfo GetInfo(string? value)
     {
         string s = Require("certidao.getInfo", value);
         if (CheckDigits(s[..14]) != s[14..])
@@ -35,7 +35,7 @@ public static class Certidao
                 "certidao.getInfo: wrong check digits");
         }
 
-        return new CnmInfo(s[..6], s[6..7], s[7..14], s[14..]);
+        return new CertidaoInfo(s[..6], s[6..7], s[7..14], s[14..]);
     }
 
     /// <summary>The 16 digits, with the book (certidao.R3) checked.</summary>

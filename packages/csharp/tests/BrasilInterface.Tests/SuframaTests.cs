@@ -30,12 +30,11 @@ public class SuframaTests
     public void IsValidIsFalseForANonStringValueWithoutThrowing() => Assert.False(Suframa.IsValid(null));
 
     [Fact]
-    public void FormatAndParseGiveTheNineDigitsWithoutCheckingThePrefixOrTheCheckDigit()
+    public void FormatAndParseGiveTheNineDigitsWithoutCheckingTheCheckDigit()
     {
         Assert.Equal("012345678", Suframa.Format("12345678"));
         Assert.Equal("012345678", Suframa.Parse("12345678"));
         Assert.Equal("200123450", Suframa.Format("200123450"));
-        Assert.Equal("001234560", Suframa.Parse("001234560"));
     }
 
     [Theory]
@@ -44,6 +43,7 @@ public class SuframaTests
     [InlineData("12345678A", "suframa.R1")] // a letter
     [InlineData("12345678\u00B2", "suframa.R1")] // a number that is not a decimal digit
     [InlineData("\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668", "suframa.R1")] // non-ASCII digits
+    [InlineData("001234560", "suframa.R4")] // a 00 prefix, with a right check digit
     [InlineData("1234567890", "suframa.R1")] // the length
     [InlineData("", "suframa.R1")]
     public void FormatAndParseNameTheRuleTheValueBreaks(string value, string rule)

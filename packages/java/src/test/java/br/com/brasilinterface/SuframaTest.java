@@ -50,7 +50,8 @@ class SuframaTest {
     assertEquals("012345678", Suframa.format("12345678"));
     assertEquals("012345678", Suframa.parse("12345678"));
     assertEquals("200123450", Suframa.format("200123450"));
-    assertEquals("001234560", Suframa.parse("001234560"));
+    assertEquals("suframa.R4", assertThrows(BrasilInterfaceException.class, () -> Suframa.format("001234560")).getRule());
+    assertEquals("suframa.R4", assertThrows(BrasilInterfaceException.class, () -> Suframa.parse("001234560")).getRule());
   }
 
   @Test

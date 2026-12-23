@@ -7,6 +7,7 @@ from typing import Final
 
 from brasil_interface._digits import DIGITS, mod11, random_chars, weighted_sum
 from brasil_interface._normalise import Shape, Steps, canonical, canonical_or_raise
+from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
 __all__ = [
     "format",
@@ -49,14 +50,22 @@ def is_valid(value: str) -> bool:
     return not v.startswith("00") and v[8] == _check_digit(v[:8])
 
 
+def _shaped(fn: str, value: str) -> str:
+    """Return the 9-digit form, or raise invalid_input naming suframa.R4 for a `00` prefix (C-SIG-2)."""
+    v = _nine(canonical_or_raise(fn, value, _SHAPE))
+    if v.startswith("00"):
+        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, f"{fn}: value starts with 00", rule="suframa.R4")
+    return v
+
+
 def format(value: str) -> str:
-    """Return the 9-digit canonical form (suframa.R3, suframa.R7)."""
-    return _nine(canonical_or_raise("suframa.format", value, _SHAPE))
+    """Return the 9-digit canonical form (suframa.R3, suframa.R4, suframa.R7)."""
+    return _shaped("suframa.format", value)
 
 
 def parse(value: str) -> str:
-    """Return the 9-digit canonical form (suframa.R3, suframa.R7)."""
-    return _nine(canonical_or_raise("suframa.parse", value, _SHAPE))
+    """Return the 9-digit canonical form (suframa.R3, suframa.R4, suframa.R7)."""
+    return _shaped("suframa.parse", value)
 
 
 def generate() -> str:
