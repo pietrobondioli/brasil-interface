@@ -26,7 +26,7 @@ describe("currency.parse, the rule each shape breaks", () => {
       });
     }
     expect(thrown(() => currency.parse(123 as unknown as string))).toMatchObject({
-      rule: "currency.R20",
+      kind: "invalid_input",
     });
   });
 
