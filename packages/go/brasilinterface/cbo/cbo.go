@@ -4,7 +4,6 @@ package cbo
 
 import (
 	"strings"
-	"unicode"
 
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
@@ -47,7 +46,7 @@ func stripSymbols(s string) (string, bool) {
 	for i, r := range []rune(strings.ReplaceAll(s, " ", "")) {
 		switch {
 		case r == '-' && i == hyphenAt:
-		case r == '-' || !unicode.IsLetter(r) && !unicode.IsNumber(r):
+		case r == '-' || !norm.ASCIIAlnum(r):
 			return "", false
 		default:
 			out = append(out, r)

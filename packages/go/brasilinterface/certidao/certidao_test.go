@@ -99,6 +99,12 @@ func TestASeparatorInAnotherPlaceIsR2(t *testing.T) {
 	}
 }
 
+func TestNonASCIIDigitIsR2(t *testing.T) {
+	t.Parallel()
+	_, err := certidao.Parse("12345620000001\u0661\u0661")
+	wantError(t, err, brasilinterface.KindInvalidInput, "certidao.parse", "certidao.R2")
+}
+
 func TestABookOtherThanTwoOrThreeIsR3(t *testing.T) {
 	t.Parallel()
 	_, err := certidao.Format("123456.4.0000001-88")
@@ -110,7 +116,7 @@ func TestABookOtherThanTwoOrThreeIsR3(t *testing.T) {
 func TestAWrongLengthOrALetterIsR1(t *testing.T) {
 	t.Parallel()
 	for _, v := range []string{
-		"", "1234562", "12345620000001AB", "12345620000001\u0661\u0661", strings.Repeat("1", 300),
+		"", "1234562", "12345620000001AB", strings.Repeat("1", 300),
 	} {
 		_, err := certidao.Parse(v)
 		wantError(t, err, brasilinterface.KindInvalidInput, "certidao.parse", "certidao.R1")

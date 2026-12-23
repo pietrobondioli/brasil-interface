@@ -26,7 +26,7 @@ func init() {
 			return pixcode.GetInfo(v0)
 		},
 		"pixCode.build": func(a []any, _ map[string]any) (any, error) {
-			v0, err := argRecord[pixcode.Input](a, 0)
+			v0, err := argPixInput(a, 0)
 			if err != nil {
 				return nil, err
 			}

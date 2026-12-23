@@ -25,22 +25,42 @@ func argString(a []any, i int) (string, error) {
 	return s, nil
 }
 
-// argInt is argument i, which must be a whole number. JSON numbers arrive as float64.
+// argInt is argument i, which must be a whole number. JSON numbers arrive as float64. A whole number beyond the
+// int64 range is saturated to its end, so the library's own range rule answers (DEC-336).
 func argInt(a []any, i int) (int64, error) {
 	if i >= len(a) {
 		return 0, errors.New("missing argument")
 	}
 	f, ok := a[i].(float64)
-	if !ok || f != math.Trunc(f) || math.Abs(f) > 1<<53 {
+	if !ok || f != math.Trunc(f) {
 		return 0, errors.New("argument is not a whole number")
+	}
+	switch {
+	case f >= math.MaxInt64:
+		return math.MaxInt64, nil
+	case f <= math.MinInt64:
+		return math.MinInt64, nil
 	}
 	return int64(f), nil
 }
 
-// clientOpts are the client options of a call. The keys were checked against optionKeys before the call.
+// argUF is argument i, the UF code. A value that is not text breaks rule (C-NORM-9).
+func argUF(a []any, i int, rule string) (string, error) {
+	s, err := argString(a, i)
+	if err != nil && i < len(a) {
+		return "", invalidArgError{field: "uf", rule: rule, message: "uf is not a string"}
+	}
+	return s, err
+}
+
+// clientOpts are the client options of a call. The keys were checked against optionKeys before the call. A null
+// value is not given (DEC-334).
 func clientOpts(o map[string]any) ([]apis.Option, error) {
 	var opts []apis.Option
 	for key, v := range o {
+		if v == nil {
+			continue
+		}
 		opt, err := clientOpt(key, v)
 		if err != nil {
 			return nil, err
@@ -54,6 +74,9 @@ func clientOpts(o map[string]any) ([]apis.Option, error) {
 func cepOpts(o map[string]any) ([]cep.GetAddressInfoOption, error) {
 	var opts []cep.GetAddressInfoOption
 	for key, v := range o {
+		if v == nil {
+			continue
+		}
 		opt, err := cepOpt(key, v)
 		if err != nil {
 			return nil, err

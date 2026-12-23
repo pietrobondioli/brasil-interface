@@ -71,7 +71,7 @@ func TestFormat(t *testing.T) {
 		{short, ruleLength},
 		{"ABC/1234", ruleSymbol},
 		{"ABC#1234", ruleSymbol},
-		{"ABC1D2é", "licensePlate.R3"},
+		{"ABC1D2é", ruleSymbol},
 		{badLayout, ruleLayout},
 		{"AB1C234", ruleLayout},
 	} {
@@ -205,7 +205,7 @@ func TestParseNamesTheRule(t *testing.T) {
 		{"ABÇ!D23", ruleSymbol},
 		{"abc 12", ruleLength},
 		{strings.Repeat("A", 257), ruleLength},
-		{"ABC123é", "licensePlate.R3"},
+		{"ABC123é", ruleSymbol},
 		{badLayout, ruleLayout},
 		{"1BC1D23", ruleLayout},
 	} {

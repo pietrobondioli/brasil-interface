@@ -11,7 +11,7 @@ import (
 
 // shape is the normalisation of R1 to R3. A letter or digit in the wrong place is R4 (layoutOK).
 var shape = &norm.Shape{
-	Rule: "nfseKey.R1", OtherRule: "nfseKey.R2", LetterRule: "nfseKey.R4",
+	Rule: "nfseKey.R4", SymbolRule: "nfseKey.R2", AlphabetRule: "nfseKey.R1", LengthRule: "nfseKey.R1",
 	Separators: " ", Upper: true, Alphabet: check.AlnumUpper, Lengths: []int{50},
 }
 

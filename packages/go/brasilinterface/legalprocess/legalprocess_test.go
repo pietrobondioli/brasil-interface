@@ -73,9 +73,14 @@ func TestFormat(t *testing.T) {
 
 func TestFormatRaisesR1(t *testing.T) {
 	t.Parallel()
-	for _, v := range []string{"", "0122386-69.2025.1.00.000", "0122386/69.2025.1.00.0000", strings.Repeat("1", 257)} {
+	for _, v := range []string{"", "0122386-69.2025.1.00.000", strings.Repeat("1", 257)} {
 		_, err := legalprocess.Format(v)
 		wantInvalidInput(t, err)
+	}
+	_, err := legalprocess.Format("0122386/69.2025.1.00.0000")
+	var lib *brasilinterface.Error
+	if !errors.As(err, &lib) || lib.Rule != "legalProcess.R2" {
+		t.Errorf("Format(slash) = %v, want invalid_input legalProcess.R2", err)
 	}
 }
 

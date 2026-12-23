@@ -14,7 +14,7 @@ import (
 )
 
 var shape = &norm.Shape{
-	Rule: "suframa.R1", OtherRule: "suframa.R2", LetterRule: "suframa.R1",
+	Rule: "suframa.R1", SymbolRule: "suframa.R2", AlphabetRule: "suframa.R1",
 	Alphabet: check.Decimal, Lengths: []int{8, 9},
 }
 

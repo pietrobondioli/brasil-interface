@@ -14,15 +14,16 @@ const maxRunes = 256
 
 // Shape is what normalisation keeps of one identifier.
 type Shape struct {
-	Separators string // removed anywhere in the value (C-NORM-3)
-	Upper      bool   // fold ASCII a-z to A-Z before the checks (C-NORM-5)
-	Alphabet   string // every canonical byte is one of these ASCII characters
-	DigitTail  int    // the last DigitTail bytes must be ASCII digits (CNPJ positions 13-14)
-	Lengths    []int  // accepted canonical lengths in bytes (the canonical form is ASCII)
-	AnyLength  bool   // any non-empty canonical length instead of Lengths (rg.R8)
-	Rule       string // the rule a value of the wrong shape breaks, e.g. cpf.R1
-	OtherRule  string // the rule an ASCII character that is no separator, letter or alphabet character breaks (Reason)
-	LetterRule string // the rule a letter or a non-ASCII character outside the alphabet breaks (Reason)
+	Separators   string // removed anywhere in the value (C-NORM-3)
+	Upper        bool   // fold ASCII a-z to A-Z before the checks (C-NORM-5)
+	Alphabet     string // every canonical byte is one of these ASCII characters
+	DigitTail    int    // the last DigitTail bytes must be ASCII digits (CNPJ positions 13-14)
+	Lengths      []int  // accepted canonical lengths in bytes (the canonical form is ASCII)
+	AnyLength    bool   // any non-empty canonical length instead of Lengths (rg.R8)
+	Rule         string // the rule a value of the right shape but a wrong pattern breaks, e.g. cpf.R1
+	SymbolRule   string // the rule a symbol breaks (C-NORM-3); "" is Rule
+	AlphabetRule string // the rule an ASCII letter or digit outside Alphabet breaks (C-NORM-4); "" is Rule
+	LengthRule   string // the rule a length, type or cap breaks (C-NORM-1, C-NORM-7, C-NORM-8); "" is Rule
 }
 
 // Canonical returns the canonical form of v, or false when v does not have the shape.
@@ -30,7 +31,7 @@ func Canonical(v string, s *Shape) (string, bool) {
 	if utf8.RuneCountInString(v) > maxRunes {
 		return "", false
 	}
-	c := fold(v, s)
+	c := Fold(v, s)
 	if !lengthOK(c, s) || !inAlphabet(c, s.Alphabet) || !digitsAtEnd(c, s.DigitTail) {
 		return "", false
 	}
@@ -45,32 +46,52 @@ func lengthOK(c string, s *Shape) bool {
 	return slices.Contains(s.Lengths, len(c))
 }
 
-// Reason is the rule that breaks a value Canonical refuses. The first character, read left to right, that is no
-// separator and not in the alphabet decides: an ASCII character that is not a letter breaks OtherRule, a letter or a
-// non-ASCII character breaks LetterRule. A value with no such character breaks Rule, for its cap or its length.
+// Reason is the rule that breaks a value Canonical refuses, checked in this order: the cap and the length of the
+// value as given (LengthRule), then the first symbol anywhere in it (SymbolRule), then the first ASCII letter or digit
+// outside Alphabet (AlphabetRule), then the canonical length (LengthRule). A value that passes all of them breaks Rule.
+// A symbol is every character that is not an ASCII letter or digit and not a separator, so a non-ASCII byte is one.
 func Reason(v string, s *Shape) string {
 	if utf8.RuneCountInString(v) > maxRunes {
+		return s.rule(s.LengthRule)
+	}
+	c := Fold(v, s)
+	switch {
+	case !allASCIIAlnum(c):
+		return s.rule(s.SymbolRule)
+	case !inAlphabet(c, s.Alphabet):
+		return s.rule(s.AlphabetRule)
+	case lengthOK(c, s):
 		return s.Rule
 	}
-	c := fold(v, s)
-	for i := range len(c) {
-		if strings.IndexByte(s.Alphabet, c[i]) >= 0 {
-			continue
-		}
-		if c[i] < utf8.RuneSelf && !isLetter(c[i]) {
-			return s.OtherRule
-		}
-		return s.LetterRule
+	return s.rule(s.LengthRule)
+}
+
+// rule is r, or the shape rule when r is "" (a step the domain does not name breaks Rule).
+func (s *Shape) rule(r string) string {
+	if r == "" {
+		return s.Rule
 	}
-	return s.Rule
+	return r
 }
 
-func isLetter(b byte) bool {
-	return (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z')
+// ASCIIAlnum reports whether r is an ASCII letter or digit. Any other character is a symbol (C-NORM-3), a non-ASCII
+// letter or digit included.
+func ASCIIAlnum(r rune) bool {
+	return ('0' <= r && r <= '9') || ('a' <= r && r <= 'z') || ('A' <= r && r <= 'Z')
 }
 
-// fold trims white space, drops the separators and folds ASCII lower case to upper case.
-func fold(v string, s *Shape) string {
+// allASCIIAlnum reports whether every character of c is an ASCIIAlnum.
+func allASCIIAlnum(c string) bool {
+	for _, r := range c {
+		if !ASCIIAlnum(r) {
+			return false
+		}
+	}
+	return true
+}
+
+// Fold trims white space, drops the separators and folds ASCII lower case to upper case.
+func Fold(v string, s *Shape) string {
 	var b []byte
 	for _, r := range strings.TrimFunc(v, isWhiteSpace) {
 		if strings.ContainsRune(s.Separators, r) {
@@ -106,7 +127,7 @@ func digitsAtEnd(c string, n int) bool {
 func Require(fn, v string, s *Shape) (string, error) {
 	c, ok := Canonical(v, s)
 	if !ok {
-		return "", Fail(brasilinterface.KindInvalidInput, fn, "", s.Rule, "value has the wrong shape")
+		return "", Fail(brasilinterface.KindInvalidInput, fn, "", Reason(v, s), "value has the wrong shape")
 	}
 	return c, nil
 }

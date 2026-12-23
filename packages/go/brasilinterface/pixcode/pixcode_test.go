@@ -70,12 +70,14 @@ func TestBuildRefusesAFieldOutsideItsRule(t *testing.T) {
 	t.Parallel()
 	valid := pixcode.Input{PixKey: pixKeyTest, MerchantName: "Fulano", MerchantCity: "Brasilia"}
 	cases := map[string]func(*pixcode.Input){
-		"key with a space": func(i *pixcode.Input) { i.PixKey = "a b" },
-		"empty name":       func(i *pixcode.Input) { i.MerchantName = "" },
-		"long city":        func(i *pixcode.Input) { i.MerchantCity = strings.Repeat("A", 16) },
-		"bad amount":       func(i *pixcode.Input) { i.Amount = ptr("01") },
-		"bad txid":         func(i *pixcode.Input) { i.Txid = ptr("a-b") },
-		"long description": func(i *pixcode.Input) { i.Description = ptr(strings.Repeat("d", 73)) },
+		"key with a space":       func(i *pixcode.Input) { i.PixKey = "a b" },
+		"empty name":             func(i *pixcode.Input) { i.MerchantName = "" },
+		"long city":              func(i *pixcode.Input) { i.MerchantCity = strings.Repeat("A", 16) },
+		"bad amount":             func(i *pixcode.Input) { i.Amount = ptr("01") },
+		"bad txid":               func(i *pixcode.Input) { i.Txid = ptr("a-b") },
+		"long description":       func(i *pixcode.Input) { i.Description = ptr(strings.Repeat("d", 73)) },
+		"control in city":        func(i *pixcode.Input) { i.MerchantCity = "Bra\x01silia" },
+		"control in description": func(i *pixcode.Input) { i.Description = ptr("a\x01b") },
 		"template too long": func(i *pixcode.Input) {
 			i.PixKey, i.Description = strings.Repeat("k", 60), ptr(strings.Repeat("d", 30))
 		},

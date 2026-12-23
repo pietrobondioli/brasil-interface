@@ -10,7 +10,7 @@ import (
 
 var shape = &norm.Shape{
 	Separators: " ", Alphabet: check.Decimal, Lengths: []int{15},
-	Rule: "cns.R1", OtherRule: "cns.R2", LetterRule: "cns.R2",
+	Rule: "cns.R1", SymbolRule: "cns.R2", AlphabetRule: "cns.R2",
 }
 
 // weights are 15 down to 1: the weight of digit p (1-based) is 16 - p (R4, R7).

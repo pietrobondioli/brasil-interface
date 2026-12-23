@@ -15,7 +15,7 @@ import (
 const mask = "ddddd-ddd"
 
 var shape = &norm.Shape{
-	Rule: "cep.R1", OtherRule: "cep.R2", LetterRule: "cep.R3",
+	Rule: "cep.R1", SymbolRule: "cep.R2", AlphabetRule: "cep.R3",
 	Separators: ".- ", Alphabet: check.Decimal, Lengths: []int{8},
 }
 

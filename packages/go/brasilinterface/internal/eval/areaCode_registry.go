@@ -30,7 +30,7 @@ func init() {
 			return areacode.GetInfo(v0)
 		},
 		"areaCode.listByState": func(a []any, _ map[string]any) (any, error) {
-			v0, err := argString(a, 0)
+			v0, err := argUF(a, 0, "C-NORM-9")
 			if err != nil {
 				return nil, err
 			}

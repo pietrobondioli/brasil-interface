@@ -11,7 +11,7 @@ import (
 const mask = "ddd.ddd.ddd/ddd-dd"
 
 var shape = &norm.Shape{
-	Rule: "caepf.R1", OtherRule: "caepf.R2", LetterRule: "caepf.R2",
+	Rule: "caepf.R1", SymbolRule: "caepf.R2", AlphabetRule: "caepf.R2",
 	Separators: ". /-", Alphabet: check.Decimal, Lengths: []int{14},
 }
 

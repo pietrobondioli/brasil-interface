@@ -13,12 +13,12 @@ import (
 
 const (
 	mask = "d.dddd.dd.dd"
-	rule = "nbs.R4"
+	rule = "nbs.R1"
 )
 
-// shape is the normalisation of R1 and R4: nine digits. Every shape error is nbs.R4.
+// shape is the normalisation of nbs.R1: nine digits. Every shape error is nbs.R1.
 var shape = &norm.Shape{
-	Rule: rule, OtherRule: rule, LetterRule: rule,
+	Rule: rule, SymbolRule: rule, AlphabetRule: rule,
 	Separators: ". ", Alphabet: check.Decimal, Lengths: []int{9},
 }
 
@@ -69,7 +69,7 @@ func key(v string) (string, bool) {
 	return c, ok && strings.HasPrefix(c, "1")
 }
 
-// canonical is the nine-digit form of v. A value of the wrong shape is invalid_input for fn, with nbs.R4.
+// canonical is the nine-digit form of v. A value of the wrong shape is invalid_input for fn, with nbs.R1.
 func canonical(fn, v string) (string, error) {
 	c, ok := key(v)
 	if !ok {

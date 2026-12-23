@@ -13,7 +13,7 @@ const mask = "dddd dddd dddd dddd dddd dddd dddd dddd dddd dddd dddd"
 
 // shape is the normalisation of R1 to R3. A letter or digit in the wrong place is R4 (layoutOK).
 var shape = &norm.Shape{
-	Rule: "nfeKey.R1", OtherRule: "nfeKey.R2", LetterRule: "nfeKey.R4",
+	Rule: "nfeKey.R4", SymbolRule: "nfeKey.R2", AlphabetRule: "nfeKey.R1", LengthRule: "nfeKey.R1",
 	Separators: " ", Upper: true, Alphabet: check.AlnumUpper, Lengths: []int{44},
 }
 

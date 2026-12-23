@@ -12,22 +12,22 @@ import (
 func init() {
 	maps.Copy(registry, map[string]entry{
 		"date.isHoliday": func(a []any, o map[string]any) (any, error) {
-			v0, err := argString(a, 0)
+			opts, err := ufOpts(o, date.IsHolidayWithUf)
 			if err != nil {
 				return nil, err
 			}
-			opts, err := stringOpts(o, "uf", date.IsHolidayWithUf)
+			v0, err := argString(a, 0)
 			if err != nil {
 				return nil, err
 			}
 			return date.IsHoliday(v0, opts...)
 		},
 		"date.getHolidays": func(a []any, o map[string]any) (any, error) {
-			v0, err := argInt(a, 0)
+			opts, err := ufOpts(o, date.GetHolidaysWithUf)
 			if err != nil {
 				return nil, err
 			}
-			opts, err := stringOpts(o, "uf", date.GetHolidaysWithUf)
+			v0, err := argInt(a, 0)
 			if err != nil {
 				return nil, err
 			}

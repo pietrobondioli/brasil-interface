@@ -24,6 +24,12 @@ const (
 	formattedKey    = "formatted"
 	invalidArgument = "invalid_argument"
 	cpfParse        = "cpf.parse"
+	pixBuild        = "pixCode.build"
+	pixR34          = "pixCode.R34"
+	brasilia        = "BRASILIA"
+	cityKey         = "merchantCity"
+	nameKey         = "merchantName"
+	pixKeyField     = "pixKey"
 )
 
 // specCase is one case of spec/cases.
@@ -157,6 +163,14 @@ func serve(t *testing.T, req map[string]any) map[string]any {
 }
 
 // crashed reports whether resp is a crash, the shape a non-library failure takes.
+// errorOf is the error object of a response, or nil when it has none.
+func errorOf(resp map[string]any) map[string]any {
+	if e, ok := resp["error"].(map[string]any); ok {
+		return e
+	}
+	return nil
+}
+
 func crashed(resp map[string]any) bool {
 	_, ok := resp["crash"]
 	return ok && len(resp) == 1
@@ -297,9 +311,13 @@ func hasKey(m map[string]any, key any) bool {
 // TestEnumOptionIsReadExactly sends an enum value in another case, which no typed constant has.
 func TestEnumOptionIsReadExactly(t *testing.T) {
 	t.Parallel()
-	requireCrash(t, map[string]any{
+	got := serve(t, map[string]any{
 		"fn": "voterId.isValid", argsKey: []any{"102345670388"}, optionsKey: map[string]any{modeKey: "STRICT"},
 	})
+	e := errorOf(got)
+	if e["kind"] != invalidArgument || e["rule"] != "C-OPT-2" || e["field"] != modeKey {
+		t.Fatalf("gave %v, want invalid_argument C-OPT-2 on %s", got, modeKey)
+	}
 }
 
 // numbers is opts with every value replaced by 1.
@@ -368,7 +386,6 @@ func TestWrongArgumentShapeIsACrash(t *testing.T) {
 	t.Parallel()
 	for _, req := range []map[string]any{
 		{"fn": "date.getHolidays", argsKey: []any{2026.5}},
-		{"fn": "pixCode.build", argsKey: []any{map[string]any{"pixKey": 1}}},
 	} {
 		if got := serve(t, req); !crashed(got) {
 			t.Fatalf("%v gave %v, want a crash", req, got)
@@ -380,7 +397,7 @@ func TestWrongArgumentShapeIsACrash(t *testing.T) {
 // and a record with a key it does not declare. Each is invalid_argument naming the field (C-OPT-1).
 func TestUndeclaredKeysAreRefused(t *testing.T) {
 	t.Parallel()
-	pix := map[string]any{"pixKey": "123456789", "merchantName": "Fulano", "merchantCity": "BRASILIA", "bogus": "1"}
+	pix := map[string]any{pixKeyField: "123456789", nameKey: "Fulano", cityKey: brasilia, "bogus": "1"}
 	cpf := []any{"52998224725"}
 	for _, c := range []struct {
 		req   map[string]any
@@ -389,8 +406,7 @@ func TestUndeclaredKeysAreRefused(t *testing.T) {
 		{map[string]any{"fn": cpfParse, argsKey: cpf, optionsKey: map[string]any{modeKey: "strict"}}, modeKey},
 		{map[string]any{"fn": cpfParse, argsKey: cpf, optionsKey: "strict"}, optionsKey},
 		{map[string]any{"fn": cpfParse, argsKey: cpf, optionsKey: []any{1}}, optionsKey},
-		{map[string]any{"fn": cpfParse, argsKey: cpf, optionsKey: nil}, optionsKey},
-		{map[string]any{"fn": "pixCode.build", argsKey: []any{pix}}, "bogus"},
+		{map[string]any{"fn": pixBuild, argsKey: []any{pix}}, "bogus"},
 	} {
 		got := serve(t, c.req)
 		e, ok := got["error"].(map[string]any)

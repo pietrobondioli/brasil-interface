@@ -12,15 +12,15 @@ import (
 func init() {
 	maps.Copy(registry, map[string]entry{
 		"rg.isValid": func(a []any, o map[string]any) (any, error) {
+			opts, err := boolOpts(o, "checkDigit", rg.WithCheckDigit)
+			if err != nil {
+				return nil, err
+			}
 			v0, err := argString(a, 0)
 			if err != nil {
 				return nil, err
 			}
-			v1, err := argString(a, 1)
-			if err != nil {
-				return nil, err
-			}
-			opts, err := boolOpts(o, "checkDigit", rg.WithCheckDigit)
+			v1, err := argUF(a, 1, "C-NORM-9")
 			if err != nil {
 				return nil, err
 			}
@@ -31,7 +31,7 @@ func init() {
 			if err != nil {
 				return nil, err
 			}
-			v1, err := argString(a, 1)
+			v1, err := argUF(a, 1, "C-NORM-9")
 			if err != nil {
 				return nil, err
 			}
@@ -42,14 +42,14 @@ func init() {
 			if err != nil {
 				return nil, err
 			}
-			v1, err := argString(a, 1)
+			v1, err := argUF(a, 1, "C-NORM-9")
 			if err != nil {
 				return nil, err
 			}
 			return rg.Parse(v0, v1)
 		},
 		"rg.generate": func(_ []any, o map[string]any) (any, error) {
-			opts, err := stringOpts(o, "uf", rg.WithUf)
+			opts, err := ufOpts(o, rg.WithUf)
 			if err != nil {
 				return nil, err
 			}

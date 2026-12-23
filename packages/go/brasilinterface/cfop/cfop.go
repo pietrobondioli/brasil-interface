@@ -15,7 +15,7 @@ const mask = "d.ddd"
 
 // shape is the normalisation of R1 and R2. A letter or digit in the wrong place is R1; another symbol is R2.
 var shape = &norm.Shape{
-	Rule: "cfop.R1", OtherRule: "cfop.R2", LetterRule: "cfop.R1",
+	Rule: "cfop.R1", SymbolRule: "cfop.R2", AlphabetRule: "cfop.R1",
 	Separators: ". ", Alphabet: check.Decimal, Lengths: []int{4},
 }
 

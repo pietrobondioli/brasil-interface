@@ -12,14 +12,14 @@ import (
 func init() {
 	maps.Copy(registry, map[string]entry{
 		"vin.isValid": func(a []any, o map[string]any) (any, error) {
-			v0, err := argString(a, 0)
-			if err != nil {
-				return nil, err
-			}
 			opts, err := enumOpts(o, "mode", map[string]vin.Mode{
 				"permissive": vin.ModePermissive,
 				"strict":     vin.ModeStrict,
 			}, vin.WithMode)
+			if err != nil {
+				return nil, err
+			}
+			v0, err := argString(a, 0)
 			if err != nil {
 				return nil, err
 			}

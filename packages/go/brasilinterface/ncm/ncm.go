@@ -17,7 +17,7 @@ const rule1 = "ncm.R1"
 // shape is the normalisation of R1. Every value of the wrong shape breaks R1, a symbol included (C-NORM-3); a dot
 // outside its printed places breaks R3 first (DEC-244).
 var shape = &norm.Shape{
-	Rule: rule1, OtherRule: rule1, LetterRule: rule1,
+	Rule: rule1, SymbolRule: rule1, AlphabetRule: rule1,
 	Separators: ". ", Alphabet: check.Decimal, Lengths: []int{8},
 }
 

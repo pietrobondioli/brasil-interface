@@ -22,7 +22,10 @@ const (
 )
 
 // Separators are ( ) - and space (C-NORM-3). A + is never one: it is accepted only as the +55 of phone.R9.
-var shape = &norm.Shape{Rule: "phone.R1", Separators: "()- ", Alphabet: check.Decimal, Lengths: []int{10, 11}}
+var shape = &norm.Shape{
+	Rule: "phone.R1", SymbolRule: "phone.R2",
+	Separators: "()- ", Alphabet: check.Decimal, Lengths: []int{10, 11},
+}
 
 // ddds are the 67 DDD codes in ascending order, so a draw by index is uniform.
 var ddds = slices.Sorted(maps.Keys(areaCodes))
@@ -127,24 +130,10 @@ func pickDDD(r io.Reader) string {
 	}
 }
 
-// canonical is the canonical form of v, or invalid_input naming phone.R2 for a + and phone.R1 for any other
-// shape error.
-func canonical(fn, v string) (string, error) {
-	s, ok := norm.Canonical(v, shape)
-	if ok {
-		return s, nil
-	}
-	rule := "phone.R1"
-	if b, ok := norm.Bounded(v); ok && strings.Contains(b, "+") {
-		rule = "phone.R2"
-	}
-	return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", rule, "value has the wrong shape")
-}
-
 // shapeOK is the canonical form of v when it passes the shape and the subscriber rule, or invalid_input for fn
 // otherwise. It does not check the DDD (phone.R10).
 func shapeOK(fn, v string) (string, error) {
-	s, err := canonical(fn, v)
+	s, err := norm.Require(fn, v, shape)
 	if err != nil {
 		return "", err
 	}

@@ -19,11 +19,11 @@ func init() {
 			return cpf.IsValid(v0), nil
 		},
 		"cpf.format": func(a []any, o map[string]any) (any, error) {
-			v0, err := argString(a, 0)
+			opts, err := boolOpts(o, "obfuscate", cpf.WithObfuscate)
 			if err != nil {
 				return nil, err
 			}
-			opts, err := boolOpts(o, "obfuscate", cpf.WithObfuscate)
+			v0, err := argString(a, 0)
 			if err != nil {
 				return nil, err
 			}

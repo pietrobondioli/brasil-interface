@@ -15,7 +15,10 @@ import (
 
 const mask = "ddd.ddd.ddd-dd"
 
-var shape = &norm.Shape{Rule: "cpf.R1", Separators: " .-", Alphabet: check.Decimal, Lengths: []int{11}}
+var shape = &norm.Shape{
+	Rule: "cpf.R1", SymbolRule: "cpf.R2",
+	Separators: " .-", Alphabet: check.Decimal, Lengths: []int{11},
+}
 
 var (
 	w1 = []int{10, 9, 8, 7, 6, 5, 4, 3, 2}

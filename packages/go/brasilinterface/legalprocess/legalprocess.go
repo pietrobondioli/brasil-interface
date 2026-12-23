@@ -15,7 +15,10 @@ import (
 const mask = "ddddddd-dd.dddd.d.dd.dddd"
 
 // Separators are - . and space (C-NORM-3). A / is not one (legalProcess.R2).
-var shape = &norm.Shape{Rule: "legalProcess.R1", Separators: "-. ", Alphabet: check.Decimal, Lengths: []int{20}}
+var shape = &norm.Shape{
+	Rule: "legalProcess.R1", SymbolRule: "legalProcess.R2",
+	Separators: "-. ", Alphabet: check.Decimal, Lengths: []int{20},
+}
 
 // GenerateOption configures Generate.
 type GenerateOption func(*generateOptions)

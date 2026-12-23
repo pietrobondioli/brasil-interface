@@ -13,18 +13,22 @@ import (
 func init() {
 	maps.Copy(registry, map[string]entry{
 		"cep.getAddressInfo": func(a []any, o map[string]any) (any, error) {
-			v0, err := argString(a, 0)
+			opts, err := cepOpts(o)
 			if err != nil {
 				return nil, err
 			}
-			opts, err := cepOpts(o)
+			v0, err := argString(a, 0)
 			if err != nil {
 				return nil, err
 			}
 			return cep.GetAddressInfo(context.Background(), v0, opts...)
 		},
 		"cep.getInfoByAddress": func(a []any, o map[string]any) (any, error) {
-			v0, err := argString(a, 0)
+			opts, err := clientOpts(o)
+			if err != nil {
+				return nil, err
+			}
+			v0, err := argUF(a, 0, "C-NORM-9")
 			if err != nil {
 				return nil, err
 			}
@@ -33,10 +37,6 @@ func init() {
 				return nil, err
 			}
 			v2, err := argString(a, 2)
-			if err != nil {
-				return nil, err
-			}
-			opts, err := clientOpts(o)
 			if err != nil {
 				return nil, err
 			}

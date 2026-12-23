@@ -45,7 +45,7 @@ func init() {
 			return v, nil
 		},
 		"state.getTimezone": func(a []any, _ map[string]any) (any, error) {
-			v0, err := argString(a, 0)
+			v0, err := argUF(a, 0, "state.R5")
 			if err != nil {
 				return nil, err
 			}
@@ -65,7 +65,7 @@ func init() {
 			return state.GetRegions(), nil
 		},
 		"state.getCapital": func(a []any, _ map[string]any) (any, error) {
-			v0, err := argString(a, 0)
+			v0, err := argUF(a, 0, "state.R5")
 			if err != nil {
 				return nil, err
 			}

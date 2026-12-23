@@ -124,9 +124,9 @@ func TestIsValidOverLongIsFalse(t *testing.T) {
 func TestIsValidErrors(t *testing.T) {
 	t.Parallel()
 	_, err := rg.IsValid(spValid, "XX")
-	wantError(t, err, brasilinterface.KindInvalidArgument, "rg.isValid", "rg.R1")
+	wantError(t, err, brasilinterface.KindInvalidArgument, "rg.isValid", "C-NORM-9")
 	_, err = rg.IsValid(spValid, "XX", rg.WithCheckDigit(false))
-	wantError(t, err, brasilinterface.KindInvalidArgument, "rg.isValid", "rg.R1")
+	wantError(t, err, brasilinterface.KindInvalidArgument, "rg.isValid", "C-NORM-9")
 	// The UF is checked before the value, and the check digit rule before the value (C-SIG-12).
 	// The check digit is on by default (DEC-101) and when asked for, so RS is unsupported either way.
 	_, err = rg.IsValid("", "RS")
@@ -134,7 +134,7 @@ func TestIsValidErrors(t *testing.T) {
 	_, err = rg.IsValid("1234567890", "RS", rg.WithCheckDigit(true))
 	wantError(t, err, brasilinterface.KindUnsupported, "rg.isValid", "rg.R9")
 	_, err = rg.IsValid("", "XX")
-	wantError(t, err, brasilinterface.KindInvalidArgument, "rg.isValid", "rg.R1")
+	wantError(t, err, brasilinterface.KindInvalidArgument, "rg.isValid", "C-NORM-9")
 }
 
 func TestFormat(t *testing.T) {
@@ -168,7 +168,7 @@ func TestFormat(t *testing.T) {
 		wantError(t, err, brasilinterface.KindInvalidInput, "rg.format", c.rule)
 	}
 	_, err := rg.Format("", "XX")
-	wantError(t, err, brasilinterface.KindInvalidArgument, "rg.format", "rg.R1")
+	wantError(t, err, brasilinterface.KindInvalidArgument, "rg.format", "C-NORM-9")
 }
 
 func TestParse(t *testing.T) {
@@ -195,7 +195,7 @@ func TestParse(t *testing.T) {
 		wantError(t, err, brasilinterface.KindInvalidInput, "rg.parse", c.rule)
 	}
 	_, err := rg.Parse(spValid, "XX")
-	wantError(t, err, brasilinterface.KindInvalidArgument, "rg.parse", "rg.R1")
+	wantError(t, err, brasilinterface.KindInvalidArgument, "rg.parse", "C-NORM-9")
 }
 
 func TestGenerate(t *testing.T) {
@@ -286,7 +286,7 @@ func TestGenerateScripted(t *testing.T) {
 func TestGenerateErrors(t *testing.T) {
 	t.Parallel()
 	_, err := rg.Generate(rg.WithUf("XX"))
-	wantError(t, err, brasilinterface.KindInvalidArgument, "rg.generate", "rg.R1")
+	wantError(t, err, brasilinterface.KindInvalidArgument, "rg.generate", "C-NORM-9")
 	_, err = rg.Generate(rg.WithUf("RS"))
 	wantError(t, err, brasilinterface.KindUnsupported, "rg.generate", "rg.R10")
 	_, err = rg.GenerateFrom(bytes.NewReader(nil), rg.WithUf("AM"))

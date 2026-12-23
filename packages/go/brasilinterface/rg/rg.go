@@ -76,7 +76,7 @@ func WithFormatted(on bool) GenerateOption {
 func IsValid(value, uf string, opts ...IsValidOption) (bool, error) {
 	const fn = "rg.isValid"
 	o := norm.Options(opts)
-	code, err := ufCode(fn, uf)
+	code, err := norm.UF(fn, uf)
 	if err != nil {
 		return false, err
 	}
@@ -130,7 +130,7 @@ func generateUF(r io.Reader, uf *string) (string, error) {
 	if uf == nil {
 		return checkedUFs[check.Chars(r, 1, "012")[0]-'0'], nil
 	}
-	code, err := ufCode("rg.generate", *uf)
+	code, err := norm.UF("rg.generate", *uf)
 	if err != nil {
 		return "", err
 	}
@@ -155,18 +155,9 @@ func draw(r io.Reader, code string) string {
 	}
 }
 
-// ufCode is the code of uf. A UF that is not one of the 27 codes is invalid_argument with rule rg.R1.
-func ufCode(fn, uf string) (string, error) {
-	code, err := norm.UF(fn, uf)
-	if err != nil {
-		return "", norm.Fail(brasilinterface.KindInvalidArgument, fn, "uf", "rg.R1", "uf is not one of the 27 codes")
-	}
-	return code, nil
-}
-
 // normalise is the code of uf and the canonical value of value. The UF comes first (C-SIG-12).
 func normalise(fn, value, uf string) (code, c string, err error) {
-	code, err = ufCode(fn, uf)
+	code, err = norm.UF(fn, uf)
 	if err != nil {
 		return "", "", err
 	}

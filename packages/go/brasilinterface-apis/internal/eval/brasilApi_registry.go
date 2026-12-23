@@ -13,11 +13,11 @@ import (
 func init() {
 	maps.Copy(registry, map[string]entry{
 		"brasilApi.cnpj": func(a []any, o map[string]any) (any, error) {
-			v0, err := argString(a, 0)
+			opts, err := clientOpts(o)
 			if err != nil {
 				return nil, err
 			}
-			opts, err := clientOpts(o)
+			v0, err := argString(a, 0)
 			if err != nil {
 				return nil, err
 			}
@@ -31,22 +31,22 @@ func init() {
 			return brasilapi.Banks(context.Background(), opts...)
 		},
 		"brasilApi.ddd": func(a []any, o map[string]any) (any, error) {
-			v0, err := argString(a, 0)
+			opts, err := clientOpts(o)
 			if err != nil {
 				return nil, err
 			}
-			opts, err := clientOpts(o)
+			v0, err := argString(a, 0)
 			if err != nil {
 				return nil, err
 			}
 			return brasilapi.Ddd(context.Background(), v0, opts...)
 		},
 		"brasilApi.holidays": func(a []any, o map[string]any) (any, error) {
-			v0, err := argInt(a, 0)
+			opts, err := clientOpts(o)
 			if err != nil {
 				return nil, err
 			}
-			opts, err := clientOpts(o)
+			v0, err := argInt(a, 0)
 			if err != nil {
 				return nil, err
 			}
@@ -60,22 +60,22 @@ func init() {
 			return brasilapi.Fipe(context.Background(), opts...)
 		},
 		"brasilApi.isbn": func(a []any, o map[string]any) (any, error) {
-			v0, err := argString(a, 0)
+			opts, err := clientOpts(o)
 			if err != nil {
 				return nil, err
 			}
-			opts, err := clientOpts(o)
+			v0, err := argString(a, 0)
 			if err != nil {
 				return nil, err
 			}
 			return brasilapi.Isbn(context.Background(), v0, opts...)
 		},
 		"brasilApi.ncm": func(a []any, o map[string]any) (any, error) {
-			v0, err := argString(a, 0)
+			opts, err := clientOpts(o)
 			if err != nil {
 				return nil, err
 			}
-			opts, err := clientOpts(o)
+			v0, err := argString(a, 0)
 			if err != nil {
 				return nil, err
 			}
@@ -89,11 +89,11 @@ func init() {
 			return brasilapi.PixParticipants(context.Background(), opts...)
 		},
 		"brasilApi.registroBrAvailability": func(a []any, o map[string]any) (any, error) {
-			v0, err := argString(a, 0)
+			opts, err := clientOpts(o)
 			if err != nil {
 				return nil, err
 			}
-			opts, err := clientOpts(o)
+			v0, err := argString(a, 0)
 			if err != nil {
 				return nil, err
 			}
@@ -107,11 +107,11 @@ func init() {
 			return brasilapi.Rates(context.Background(), opts...)
 		},
 		"brasilApi.cptec": func(a []any, o map[string]any) (any, error) {
-			v0, err := argInt(a, 0)
+			opts, err := clientOpts(o)
 			if err != nil {
 				return nil, err
 			}
-			opts, err := clientOpts(o)
+			v0, err := argInt(a, 0)
 			if err != nil {
 				return nil, err
 			}

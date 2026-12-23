@@ -55,9 +55,22 @@ func TestSymbolsNameCboR2(t *testing.T) {
 	}
 }
 
+func TestNonASCIIIsASymbolR2(t *testing.T) {
+	t.Parallel()
+	for _, v := range []string{"６12510", "6125é0"} {
+		_, err := cbo.Parse(v)
+		if got := ruleOf(t, err); got != "cbo.R2" {
+			t.Errorf("Parse(%q) rule = %s, want cbo.R2", v, got)
+		}
+		if cbo.IsValid(v) {
+			t.Errorf("IsValid(%q) = true", v)
+		}
+	}
+}
+
 func TestWrongShapeNamesCboR1(t *testing.T) {
 	t.Parallel()
-	for _, v := range []string{"", "61251", "6125100", "61251A", "６12510", "6125é0", "6125-1"} {
+	for _, v := range []string{"", "61251", "6125100", "61251A", "6125-1"} {
 		_, err := cbo.Parse(v)
 		if got := ruleOf(t, err); got != "cbo.R1" {
 			t.Errorf("Parse(%q) rule = %s, want cbo.R1", v, got)

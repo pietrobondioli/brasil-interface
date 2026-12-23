@@ -27,33 +27,33 @@ func init() {
 			return ibge.ListRegions(context.Background(), opts...)
 		},
 		"ibge.listMunicipalities": func(a []any, o map[string]any) (any, error) {
-			v0, err := argString(a, 0)
+			opts, err := clientOpts(o)
 			if err != nil {
 				return nil, err
 			}
-			opts, err := clientOpts(o)
+			v0, err := argUF(a, 0, "C-NORM-9")
 			if err != nil {
 				return nil, err
 			}
 			return ibge.ListMunicipalities(context.Background(), v0, opts...)
 		},
 		"ibge.getMunicipality": func(a []any, o map[string]any) (any, error) {
-			v0, err := argString(a, 0)
+			opts, err := clientOpts(o)
 			if err != nil {
 				return nil, err
 			}
-			opts, err := clientOpts(o)
+			v0, err := argString(a, 0)
 			if err != nil {
 				return nil, err
 			}
 			return ibge.GetMunicipality(context.Background(), v0, opts...)
 		},
 		"ibge.getCnae": func(a []any, o map[string]any) (any, error) {
-			v0, err := argString(a, 0)
+			opts, err := clientOpts(o)
 			if err != nil {
 				return nil, err
 			}
-			opts, err := clientOpts(o)
+			v0, err := argString(a, 0)
 			if err != nil {
 				return nil, err
 			}

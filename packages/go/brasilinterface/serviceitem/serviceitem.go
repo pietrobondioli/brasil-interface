@@ -14,7 +14,7 @@ import (
 const rule = "serviceItem.R1"
 
 var shape = &norm.Shape{
-	Rule: rule, OtherRule: rule, LetterRule: rule,
+	Rule: rule, SymbolRule: rule, AlphabetRule: rule,
 	Separators: " ", Alphabet: check.Decimal + ".", AnyLength: true,
 }
 

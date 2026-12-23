@@ -24,10 +24,12 @@ type request struct {
 	Options json.RawMessage `json:"options"`
 }
 
-// The rule ids of the JSON boundary's refusals: an undeclared key (C-OPT-1) and a wrong option value (C-OPT-2).
+// The rule ids of the JSON boundary's refusals: an undeclared key (C-OPT-1), a wrong option value (C-OPT-2) and a
+// UF that is not text (C-NORM-9).
 const (
 	ruleUnknownOption = "C-OPT-1"
 	ruleOptionValue   = "C-OPT-2"
+	ruleUF            = "C-NORM-9"
 )
 
 // invalidArgError is a value the JSON boundary refuses: invalid_argument, naming field (C-OPT-1).
@@ -41,14 +43,14 @@ func (e invalidArgError) Error() string {
 	return e.message
 }
 
-// checkOptions reads the options of a request before the call. A missing value is {}. A value that is not a JSON
-// object, or a key that fn does not declare, is refused: nothing is dropped.
+// checkOptions reads the options of a request before the call. A missing or null value is no options (DEC-334). A
+// value that is not a JSON object, or a key that fn does not declare, is refused: nothing is dropped.
 func checkOptions(fn string, raw json.RawMessage) (map[string]any, error) {
-	if len(raw) == 0 {
-		return map[string]any{}, nil
-	}
 	var o map[string]any
-	if err := json.Unmarshal(raw, &o); err != nil || o == nil {
+	if len(raw) == 0 {
+		return o, nil
+	}
+	if err := json.Unmarshal(raw, &o); err != nil {
 		return nil, invalidArgError{field: "options", rule: ruleUnknownOption, message: "options is not a JSON object"}
 	}
 	for _, key := range slices.Sorted(maps.Keys(o)) {

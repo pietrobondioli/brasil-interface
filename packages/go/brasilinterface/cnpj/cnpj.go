@@ -15,6 +15,7 @@ const mask = "dd.ddd.ddd/dddd-dd"
 
 var shape = &norm.Shape{
 	Rule:       "cnpj.R1",
+	SymbolRule: "cnpj.R2",
 	Separators: " ./-",
 	Upper:      true,
 	Alphabet:   check.AlnumUpper,
