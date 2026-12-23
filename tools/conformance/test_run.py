@@ -11,7 +11,7 @@ import pytest
 
 from tools.conformance import run
 from tools.conformance.conftest import ROOT
-from tools.conformance.evalproc import JSON
+from tools.conformance.evalproc import JSON, EvalProc
 
 CPF: dict[str, object] = {
     "domain": "cpf",
@@ -207,6 +207,53 @@ def test_run_names_the_case_when_an_eval_process_dies(
     with pytest.raises(RuntimeError, match=r"^eval process died on case cpf\.") as exc:
         run.main()
     assert "exited, or gave no answer" in str(exc.value.__cause__)
+
+
+@pytest.mark.usefixtures("root")
+def test_run_names_the_case_when_a_request_hits_a_broken_pipe(
+    program: Callable[[str, str], list[str]],
+    package: Callable[[str, list[str], list[str]], Path],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Writing to a dead process raises a broken pipe, an OSError, not a RuntimeError: it names its case too."""
+    pkg = package("pkg", program("ok.py", "from tools.contract.eval import main\nmain()\n"), [])
+
+    def broken(*_args: object, **_kwargs: object) -> None:
+        msg = "request"
+        raise BrokenPipeError(msg)
+
+    monkeypatch.setattr(run, "check", broken)
+    monkeypatch.setattr(sys, "argv", ["run", str(pkg), "--domains", "cpf"])
+    with pytest.raises(RuntimeError, match=r"^eval process died on case cpf\.") as exc:
+        run.main()
+    assert isinstance(exc.value.__cause__, BrokenPipeError)
+
+
+@pytest.mark.usefixtures("root")
+def test_run_shows_the_case_error_when_closing_a_process_also_fails(
+    program: Callable[[str, str], list[str]],
+    package: Callable[[str, list[str], list[str]], Path],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A close that fails too must not replace the case error on its way out."""
+    pkg = package("pkg", program("ok.py", "from tools.contract.eval import main\nmain()\n"), [])
+    close = EvalProc.close
+
+    def broken(*_args: object, **_kwargs: object) -> None:
+        msg = "request"
+        raise BrokenPipeError(msg)
+
+    def close_then_fail(self: EvalProc) -> None:
+        close(self)
+        msg = "close"
+        raise BrokenPipeError(msg)
+
+    monkeypatch.setattr(run, "check", broken)
+    monkeypatch.setattr(EvalProc, "close", close_then_fail)
+    monkeypatch.setattr(sys, "argv", ["run", str(pkg), "--domains", "cpf"])
+    with pytest.raises(RuntimeError, match=r"^eval process died on case cpf\.") as exc:
+        run.main()
+    assert str(exc.value.__cause__) == "request"
 
 
 @pytest.mark.usefixtures("root")

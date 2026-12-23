@@ -155,7 +155,7 @@ def evaluate(
         ev = idle.get()
         try:
             return replayed(ev, case, replay, oracle=oracle) if "fixture" in case else check(ev, case, oracle=oracle)
-        except RuntimeError as exc:  # an eval process that died: name the case it was running
+        except (RuntimeError, OSError) as exc:  # an eval process that died (a broken pipe too): name the case
             msg = f"eval process died on case {case['id']}: {exc}"
             raise RuntimeError(msg) from exc
         finally:
@@ -170,7 +170,7 @@ def evaluate(
         for proc in procs:
             try:
                 proc.close()
-            except RuntimeError:
+            except (RuntimeError, OSError):
                 if completed:  # otherwise a case error is on its way out, and it is the one to show
                     raise
 
