@@ -659,7 +659,7 @@ def main() -> None:
     total: Counter[str] = Counter()
     answered: Counter[str] = Counter()
     files = sorted(SPEC.glob("interface/examples/*.json")) + sorted(SPEC.glob("domains/*/contract.json"))
-    catalog = json.loads((SPEC / "catalog/catalog.json").read_text())["functions"]
+    catalog = [f for p in sorted(SPEC.glob("catalog/functions/*.json")) for f in json.loads(p.read_text())]
     for f in files:
         c = json.loads(f.read_text())
         name = f.relative_to(SPEC).as_posix()

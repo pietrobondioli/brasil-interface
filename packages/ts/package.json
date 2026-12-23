@@ -109,7 +109,8 @@
     "dist",
     "!dist/eval.*",
     "!dist/respond.*",
-    "!dist/generated/registry.*"
+    "!dist/generated/registry.*",
+    "!dist/generated/registry/"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json && tsc -p apis/tsconfig.build.json"

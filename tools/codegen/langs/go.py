@@ -1,9 +1,11 @@
 """Go backend: eval dispatch, signature pins and data tables for both Go modules (conventions C-NAME-1, C-SIG).
 
-Writes internal/eval/generated.go in packages/go/brasilinterface and packages/go/brasilinterface-apis: the
-function id -> native call registry with JSON adapters, and one compile-time pin per public function, so a
-signature that drifts from the spec does not build. Each contract table is <domain>/data_generated.go.
-Hand-written code (domain packages, internal/, except that file, and cmd/eval) is not generated.
+Writes internal/eval of packages/go/brasilinterface and packages/go/brasilinterface-apis: generated.go declares the
+shared registry and option-key maps; <domain>_registry.go copies one domain's function id -> native call registry
+(JSON adapters) and option keys into them at init; <domain>_pins.go holds one compile-time pin per public function,
+so a signature that drifts from the spec does not build. One file per domain keeps two pull requests that add
+different domains out of each other's files. Each contract table is <domain>/data_generated.go.
+Hand-written code (domain packages, internal/, except those files, and cmd/eval) is not generated.
 """
 
 import json
@@ -146,37 +148,22 @@ def adapter(d: model.Domain, f: model.Function) -> list[str]:
     return [*out, "},"]
 
 
-def registry(domains: list[model.Domain]) -> list[str]:
-    """Return the registry var: one adapter per function, in domain order."""
-    body = [line for d in domains for f in d.functions for line in adapter(d, f)]
-    return ["var registry = map[string]entry{", *body, "}"]
+def option_keys(d: model.Domain) -> list[str]:
+    """Return the optionKeys rows of one domain: the option keys each function declares, by function id.
 
-
-def option_keys(domains: list[model.Domain]) -> list[str]:
-    """Return optionKeys: the option keys each function declares, by function id. The adapter refuses any other.
-
-    Every apis call declares the client options (C-NET-5), so they are named once, in clientOptionKeys.
+    The adapter refuses any other key. Every apis call declares the client options (C-NET-5), so they are named once,
+    in clientOptionKeys.
     """
-    shared = any(d.package == "apis" for d in domains)
     rows: list[tuple[str, str]] = []
-    for d in domains:
-        for f in d.functions:
-            keys = sorted(o.name for o in f.options)
-            if d.package == "apis" and keys != CLIENT_OPTIONS:
-                msg = f"go backend: {f.id} declares {keys}, not the client options (C-NET-5)"
-                raise SystemExit(msg)
-            rows.append((f.id, "clientOptionKeys" if d.package == "apis" else go_value(keys)))
+    for f in d.functions:
+        keys = sorted(o.name for o in f.options)
+        if d.package == "apis" and keys != CLIENT_OPTIONS:
+            msg = f"go backend: {f.id} declares {keys}, not the client options (C-NET-5)"
+            raise SystemExit(msg)
+        rows.append((f.id, "clientOptionKeys" if d.package == "apis" else go_value(keys)))
     rows.sort()
     width = max((len(json.dumps(fid)) for fid, _ in rows), default=0) + 1
-    body = [f"{(json.dumps(fid) + ':').ljust(width)} {value}," for fid, value in rows]
-    head = [f"var clientOptionKeys = []string{go_value(CLIENT_OPTIONS)}", ""] if shared else []
-    return [
-        *head,
-        "// optionKeys are the option keys each function declares (C-OPT-1).",
-        "var optionKeys = map[string][]string{",
-        *body,
-        "}",
-    ]
+    return [f"{(json.dumps(fid) + ':').ljust(width)} {value}," for fid, value in rows]
 
 
 def indent(lines: list[str]) -> list[str]:
@@ -229,32 +216,73 @@ def data_file(d: model.Domain) -> str:
     return "\n".join(lines[:-1]) + "\n"
 
 
-def eval_file(package: str, domains: list[model.Domain]) -> str:
-    """Return generated.go: the registry and the pins of one module."""
-    path = module_path(package)
-    own = [f'"{path}/{pkg(d)}"' for d in domains]
-    std: list[str] = []
+def import_block(std: list[str], own: list[str]) -> list[str]:
+    """Return an import block: the standard packages, a blank line, then the module's own, sorted by path."""
+    body = [f'"{x}"' for x in sorted(std)]
+    if own:
+        body += [""] * bool(body)
+        body += sorted(own, key=lambda line: line[line.index('"') :])
+    return ["import (", *(f"\t{line}" if line else "" for line in body), ")"]
+
+
+def base_file(package: str) -> str:
+    """Return generated.go of a module: the shared registry and optionKeys maps, and the apis client option keys."""
+    lines = [GENERATED, f"// {model.HEADER}", "", "package eval", ""]
     if package == "apis":
-        own.append(f'apis "{path}"')
-        std = ['\t"context"', ""]
-    imports = sorted(own, key=lambda line: line[line.index('"') :])
+        lines += [f"var clientOptionKeys = []string{go_value(CLIENT_OPTIONS)}", ""]
+    lines += [
+        "// registry is every function by id. Each <domain>_registry.go fills it at init.",
+        "var registry = map[string]entry{}",
+        "",
+        "// optionKeys are the option keys each function declares (C-OPT-1). Each <domain>_registry.go fills it.",
+        "var optionKeys = map[string][]string{}",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def registry_file(package: str, d: model.Domain) -> str:
+    """Return <domain>_registry.go: one domain's adapters and option keys, copied into the shared maps at init."""
+    body = [line for f in d.functions for line in adapter(d, f)]
+    std = ["maps", *(["context"] if package == "apis" else [])]
     lines = [
         GENERATED,
         f"// {model.HEADER}",
         "",
         "package eval",
         "",
-        "import (",
-        *std,
-        *(f"\t{line}" for line in imports),
-        ")",
+        *import_block(std, [f'"{module_path(package)}/{pkg(d)}"']),
         "",
-        *registry(domains),
+        "func init() {",
+        "maps.Copy(registry, map[string]entry{",
+        *body,
+        "})",
+        "maps.Copy(optionKeys, map[string][]string{",
+        *option_keys(d),
+        "})",
+        "}",
         "",
-        *option_keys(domains),
+    ]
+    return "\n".join(indent(lines))
+
+
+def pins_file(package: str, d: model.Domain) -> str:
+    """Return <domain>_pins.go: the signature pins of one domain. The compiler finds every file of the package."""
+    path = module_path(package)
+    std = ["context"] if package == "apis" else []
+    own = [f'"{path}/{pkg(d)}"']
+    if package == "apis" and any(f.options for f in d.functions):
+        own.append(f'apis "{path}"')
+    lines = [
+        GENERATED,
+        f"// {model.HEADER}",
+        "",
+        "package eval",
+        "",
+        *import_block(std, own),
         "",
         "// Signature pins: each fails to build when a public function drifts from the spec.",
-        *pin_block(domains),
+        *pin_block([d]),
         "",
     ]
     return "\n".join(indent(lines))
@@ -265,6 +293,10 @@ def render(domains: list[model.Domain]) -> dict[str, str]:
     out: dict[str, str] = {}
     for package in ("core", "apis"):
         own = [d for d in domains if d.package == package]
-        out[f"{folder(package)}/internal/eval/generated.go"] = eval_file(package, own)
+        root = f"{folder(package)}/internal/eval"
+        out[f"{root}/generated.go"] = base_file(package)
+        for d in (x for x in own if x.functions):
+            out[f"{root}/{d.id}_registry.go"] = registry_file(package, d)
+            out[f"{root}/{d.id}_pins.go"] = pins_file(package, d)
         out.update({f"{folder(package)}/{pkg(d)}/data_generated.go": data_file(d) for d in own if d.tables})
     return out

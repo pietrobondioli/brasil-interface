@@ -20,6 +20,7 @@ test: ## pytest, codegen and the contract check, under branch coverage
 	rm -f $(COVERAGE_FILE) $(COVERAGE_FILE).*
 	cd $(ROOT) && $(COV_RUN) -m pytest -q -p no:cacheprovider tools
 	cd $(ROOT) && $(COV_RUN) -m tools.codegen.main
+	cd $(ROOT) && $(COV_RUN) -m tools.codegen.site_data
 	cd $(ROOT) && $(COV_RUN) -m tools.contract.check >/dev/null
 	$(COV) combine -q
 	$(COV) report --show-missing --skip-covered --fail-under=$(COVER_MIN)

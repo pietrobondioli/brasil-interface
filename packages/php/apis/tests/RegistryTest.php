@@ -14,4 +14,10 @@ final class RegistryTest extends TestCase
         $this->expectException(\TypeError::class);
         Registry::call('ibge.listMunicipalities', [42], []);
     }
+
+    public function testAnUnknownFunctionIsALogicExceptionForItsOptions(): void
+    {
+        $this->expectException(\LogicException::class);
+        Registry::options('no.such');
+    }
 }

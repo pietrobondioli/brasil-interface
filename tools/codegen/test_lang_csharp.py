@@ -1,6 +1,7 @@
 """Tests for the C# backend: signature pins, the request registry and the data tables."""
 
 import json
+from dataclasses import replace
 from pathlib import Path
 from typing import cast
 
@@ -200,20 +201,37 @@ def test_pins_of_a_function_without_options_are_one_pair() -> None:
     ]
 
 
-def test_render_file_of_core_has_no_tasks_and_registers_by_request_id() -> None:
-    out = csharp.render_file(CORE, [make_domain([make_fn()])])
+def test_area_registry_of_core_has_no_tasks_and_registers_by_request_id() -> None:
+    out = csharp.area_registry(CORE, make_domain([make_fn()]))
     assert out.startswith(f"// {model.HEADER}\n")
     assert "using System.Threading.Tasks;" not in out
+    assert "internal static class DemoRegistry" in out
     assert "Func<JsonElement, object?>" in out
-    assert "internal delegate bool PinDemoCheck(string? value);" in out
     assert '            ["demo.check"] = r => Demo.Check(Args.Str(r, 0)),' in out
 
 
-def test_render_file_of_a_client_package_uses_tasks() -> None:
-    out = csharp.render_file(APIS, [make_domain([make_fn()], network=True)])
+def test_area_registry_of_a_client_package_uses_tasks() -> None:
+    out = csharp.area_registry(APIS, make_domain([make_fn()], network=True))
     assert "using System.Threading.Tasks;" in out
     assert "Func<JsonElement, Task<object?>>" in out
     assert '["demo.check"] = async r => await Demo.CheckAsync(Args.Str(r, 0)).ConfigureAwait(false),' in out
+
+
+def test_area_pins_declare_the_delegates_and_the_partial_fields_of_one_domain() -> None:
+    out = csharp.area_pins(CORE, make_domain([make_fn()]))
+    assert "internal delegate bool PinDemoCheck(string? value);" in out
+    assert "internal static partial class Pins" in out
+    assert "    internal static readonly PinDemoCheck DemoCheck = Demo.Check;" in out
+
+
+def test_index_joins_one_registry_per_domain_with_a_comma_between_them() -> None:
+    bank = model.Domain("bank", make_domain().contract, [replace(make_fn(), id="bank.check", domain="bank")], {})
+    cpf = model.Domain("cpf", make_domain().contract, [replace(make_fn(), id="cpf.check", domain="cpf")], {})
+    out = csharp.index_file(CORE, [bank, cpf])
+    assert "internal static class Registry" in out
+    assert "            BankRegistry.Calls," in out.splitlines()
+    assert "            CpfRegistry.Calls" in out.splitlines()
+    assert "            CpfRegistry.DeclaredOptions" in out.splitlines()
 
 
 def test_cs_value_writes_text_lists_and_null_as_csharp_literals() -> None:
@@ -307,8 +325,12 @@ def test_render_writes_each_package_and_its_tables_only_where_it_has_some() -> N
     core = make_domain([make_fn()], data={"uf": {"rule": "demo.R1", "values": {"01": "SP"}}})
     apis = make_domain([make_fn()], network=True)
     assert sorted(csharp.render([core, apis])) == [
+        "packages/csharp/apis/eval/BrasilInterface.Apis.Eval/Generated.Demo.g.cs",
         "packages/csharp/apis/eval/BrasilInterface.Apis.Eval/Generated.g.cs",
+        "packages/csharp/apis/eval/BrasilInterface.Apis.Eval/Pins.Demo.g.cs",
+        "packages/csharp/eval/BrasilInterface.Eval/Generated.Demo.g.cs",
         "packages/csharp/eval/BrasilInterface.Eval/Generated.g.cs",
+        "packages/csharp/eval/BrasilInterface.Eval/Pins.Demo.g.cs",
         "packages/csharp/src/BrasilInterface/Data.g.cs",
     ]
 

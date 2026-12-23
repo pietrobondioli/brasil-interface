@@ -18,7 +18,7 @@ defmodule BrasilInterface.MixProject do
           "GitHub" =>
             "https://github.com/pietrobondioli/brasil-interface/tree/main/packages/elixir"
         },
-        exclude_patterns: [~r"/brasil_interface/(eval|registry)\.ex$", ~r"/mix/"]
+        exclude_patterns: [~r"/brasil_interface/(eval\.ex|registry\.ex|registry/)", ~r"/mix/"]
       ],
       test_coverage: [summary: [threshold: 100]],
       docs: [main: "readme", extras: ["README.md"], source_ref: "main"],

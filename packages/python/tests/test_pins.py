@@ -1,82 +1,37 @@
 # Copyright 2023-2026 Pietro Bondioli
 """The generated signature pins: one per function, each the library function it is named for."""
 
-from brasil_interface import (
-    _pins,
-    _registry,
-    bank,
-    boleto,
-    caepf,
-    cei,
-    cep,
-    cest,
-    cfop,
-    cid10,
-    cnh,
-    cno,
-    cnpj,
-    cns,
-    cpf,
-    csosn,
-    cst,
-    currency,
-    date,
-    email,
-    iban,
-    ie,
-    legal_process,
-    license_plate,
-    municipality,
-    nfe_key,
-    nfse_key,
-    phone,
-    pis,
-    pix_code,
-    renavam,
-    rg,
-    voter_id,
-)
+import importlib
+import json
+import pkgutil
+from pathlib import Path
 
-MODULES = (
-    bank,
-    boleto,
-    caepf,
-    cei,
-    cep,
-    cid10,
-    cest,
-    cfop,
-    cnh,
-    cno,
-    cnpj,
-    cns,
-    cpf,
-    csosn,
-    cst,
-    currency,
-    date,
-    email,
-    iban,
-    ie,
-    license_plate,
-    legal_process,
-    municipality,
-    nfe_key,
-    nfse_key,
-    phone,
-    pis,
-    pix_code,
-    renavam,
-    rg,
-    voter_id,
-)
+import brasil_interface
+
+PIN_PREFIX = "brasil_interface._pins_"
+
+
+def shipped() -> int:
+    """Count the catalog functions of this package with status ship and doc written."""
+    root = next(
+        p for p in Path(__file__).resolve().parents if (p / "spec/catalog/functions").is_dir()
+    )
+    return sum(
+        f["status"] == "ship" and f["doc"] == "written" and f["package"] == "core"
+        for path in (root / "spec/catalog/functions").glob("*.json")
+        for f in json.loads(path.read_text(encoding="utf-8"))
+    )
 
 
 def test_every_pin_is_the_library_function_it_names() -> None:
-    """Pyright checks the signatures; this checks each pin is the function it names."""
-    pins = {name: value for name, value in vars(_pins).items() if name.startswith("pin_")}
-    assert len(pins) == len(_registry.REGISTRY)
-    for name, value in pins.items():
-        module = next(m for m in MODULES if name.startswith(f"pin_{m.__name__.split('.')[-1]}_"))
-        prefix = f"pin_{module.__name__.split('.')[-1]}_"
-        assert getattr(module, name.removeprefix(prefix)) is value
+    """Each pin is the library function it names, and each function the catalog ships has one."""
+    pins: dict[str, object] = {}
+    for info in pkgutil.iter_modules(brasil_interface.__path__, "brasil_interface."):
+        if info.name.startswith(PIN_PREFIX):
+            domain = info.name.removeprefix(PIN_PREFIX)
+            library = importlib.import_module(f"brasil_interface.{domain}")
+            for name, value in vars(importlib.import_module(info.name)).items():
+                if name.startswith("pin_"):
+                    assert getattr(library, name.removeprefix(f"pin_{domain}_")) is value
+                    pins[name] = value
+    assert len(pins) == shipped()

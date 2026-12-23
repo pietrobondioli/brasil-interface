@@ -40,12 +40,14 @@ fn cli() -> Command {
                 .action(ArgAction::SetTrue)
                 .help("Print the result as JSON"),
         );
-    for domain in DOMAINS {
+    for domain in DOMAINS.iter().copied().flatten() {
         let mut group = Command::new(domain.cli_domain)
             .about(domain.summary)
             .subcommand_required(true);
         for command in COMMANDS
             .iter()
+            .copied()
+            .flatten()
             .filter(|c| c.cli_domain == domain.cli_domain)
         {
             group = group.subcommand(operation(command));
@@ -113,6 +115,8 @@ fn run_command(domain: &str, sub: &ArgMatches, json: bool) -> ExitCode {
         let usage = ExitCode::from(USAGE);
         COMMANDS
             .iter()
+            .copied()
+            .flatten()
             .find(|c| c.cli_domain == domain && c.cli_op == op)
             .map_or(usage, |command| run_operation(command, args, json))
     })

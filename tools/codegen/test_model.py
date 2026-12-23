@@ -24,8 +24,8 @@ CASES = [
 
 def fake_spec(root: Path, catalog_fns: list[dict[str, object]], contract_fns: dict[str, object]) -> None:
     """Write a one-domain spec tree under root."""
-    (root / "spec/catalog").mkdir(parents=True)
-    (root / "spec/catalog/catalog.json").write_text(json.dumps({"functions": catalog_fns}))
+    (root / "spec/catalog/functions").mkdir(parents=True)
+    (root / "spec/catalog/functions/demo.json").write_text(json.dumps(catalog_fns))
     domain = root / "spec/domains/demo"
     domain.mkdir(parents=True)
     contract = {

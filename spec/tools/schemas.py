@@ -12,9 +12,12 @@ from typing import Any
 import jsonschema
 from referencing import Registry, Resource
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script dir out
+import catalog
+
 SPEC = Path(__file__).resolve().parents[2] / "spec"
 TARGETS: list[tuple[str, list[Path]]] = [
-    ("catalog.schema.json", [SPEC / "catalog/catalog.json"]),
+    ("catalog.schema.json", [SPEC / "catalog/catalog.json"]),  # joined with its area and table files (catalog.py)
     (
         "contract.schema.json",
         sorted(SPEC.glob("interface/examples/*.json")) + sorted(SPEC.glob("domains/*/contract.json")),
@@ -35,7 +38,7 @@ def main() -> None:
         validator: Any = jsonschema.Draft202012Validator(schemas[name], registry=registry)
         for f in files:
             n += 1
-            for e in validator.iter_errors(json.loads(f.read_text())):
+            for e in validator.iter_errors(catalog.load() if f == catalog.CATALOG else json.loads(f.read_text())):
                 errs += 1
                 sys.stderr.write(f"error: {f.relative_to(SPEC.parent)} {e.json_path}: {e.message[:200]}\n")
     sys.stdout.write(f"{n} files, {errs} errors\n")

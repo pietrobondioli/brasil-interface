@@ -53,7 +53,8 @@
     "dist",
     "!dist/eval.*",
     "!dist/respond.*",
-    "!dist/generated/registry.*"
+    "!dist/generated/registry.*",
+    "!dist/generated/registry/"
   ],
   "devDependencies": {
     "vitest": "5.1.2"

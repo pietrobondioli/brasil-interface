@@ -1,4 +1,4 @@
-"""Starlight docs backend: JSON data layer + thin MDX pages for PT-BR, EN and ES.
+"""Starlight docs backend: thin MDX pages for PT-BR, EN and ES, and the JSON data layer (site_data).
 
 PT-BR is the root locale and normative (C-DOC-1); EN lives under en/ and ES under es/.
 Signatures and naming come from naming.json through names.py. Run through tools.codegen.main.
@@ -410,15 +410,20 @@ PAGES = {
 }
 
 
-def render(domains: list[model.Domain]) -> dict[str, str]:
-    """Render generated JSON data files and thin MDX pages for PT-BR, EN and ES."""
-    files: dict[str, str] = {
+def site_data(domains: list[model.Domain]) -> dict[str, str]:
+    """Return the JSON data the site reads. Not committed: tools/codegen/site_data.py writes it before each build."""
+    return {
         f"{DATA_DIR}/catalog.json": json.dumps(_build_catalog(domains), ensure_ascii=False, indent=2) + "\n",
         f"{DATA_DIR}/stats.json": json.dumps(_build_stats(domains), ensure_ascii=False, indent=2) + "\n",
         f"{DATA_DIR}/sources.json": json.dumps(_build_sources(domains), ensure_ascii=False, indent=2) + "\n",
         f"{DATA_DIR}/cli-mcp.json": json.dumps(build_cli_mcp(domains, CLI_COMMAND), ensure_ascii=False, indent=2)
         + "\n",
     }
+
+
+def render(domains: list[model.Domain]) -> dict[str, str]:
+    """Render thin MDX pages for PT-BR, EN and ES. One page per function, so areas never share a page."""
+    files: dict[str, str] = {}
     for locale, (sub, folder, fn_imp, idx_imp, cli_rel, mcp_rel) in PAGES.items():
         base = f"{SITE}/{sub}"
         summary_key = "en" if locale == "en" else "pt-BR"

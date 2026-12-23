@@ -10,3 +10,32 @@ package-lock.json linguist-generated=true -diff
 packages.lock.json linguist-generated=true -diff
 go.sum linguist-generated=true -diff
 lake-manifest.json linguist-generated=true
+
+# Lists with one line per area: a local merge of two pull requests that each add an area keeps both lines
+# instead of stopping on a conflict. A union can keep a line one side removed or put lines out of order;
+# `make generate` writes the generated ones again in order, and check-generated, the compilers, the Ruby
+# load and the Python per-file ignore test fail on anything left wrong. GitHub's own merge ignores this.
+packages/csharp/apis/eval/BrasilInterface.Apis.Eval/Generated.g.cs merge=union
+packages/csharp/eval/BrasilInterface.Eval/Generated.g.cs merge=union
+packages/dart/apis/lib/src/generated/registry.dart merge=union
+packages/dart/lib/src/generated/registry.dart merge=union
+packages/elixir/apis/lib/brasil_interface/apis/registry.ex merge=union
+packages/elixir/lib/brasil_interface/registry.ex merge=union
+packages/java/apis/src/test/java/br/com/brasilinterface/apis/conformance/Generated.java merge=union
+packages/java/src/test/java/br/com/brasilinterface/conformance/Generated.java merge=union
+packages/php/apis/src/Generated/Pins.php merge=union
+packages/php/apis/src/Generated/Registry.php merge=union
+packages/php/src/Generated/Pins.php merge=union
+packages/php/src/Generated/Registry.php merge=union
+packages/python/apis/src/brasil_interface_apis/_registry.py merge=union
+packages/python/pyproject.toml merge=union
+packages/python/src/brasil_interface/_registry.py merge=union
+packages/ruby/apis/lib/brasil_interface/apis/registry.rb merge=union
+packages/ruby/lib/brasil_interface.rb merge=union
+packages/ruby/lib/brasil_interface/registry.rb merge=union
+packages/rust/cli/src/generated.rs merge=union
+packages/rust/conformance/src/generated.rs merge=union
+packages/rust/core/src/lib.rs merge=union
+packages/ts/apis/src/generated/registry.ts merge=union
+packages/ts/src/generated/registry.ts merge=union
+packages/ts/src/index.ts merge=union

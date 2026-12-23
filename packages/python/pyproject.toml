@@ -32,9 +32,10 @@ dev = [
     "pytest==9.2.0",
 ]
 
-# The eval program of the conformance runner is not part of the library.
+# The eval program of the conformance runner is not part of the library. `_registry*.py` matches only the
+# generated function lists (_registry.py and _registry_<area>.py); no hand-written module starts with it.
 [tool.hatch.build]
-exclude = ["_eval.py", "_registry.py"]
+exclude = ["_eval.py", "_registry*.py"]
 
 [tool.hatch.build.targets.sdist]
 only-include = ["src", "README.md"]

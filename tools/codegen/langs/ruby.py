@@ -1,9 +1,11 @@
 """Ruby backend: eval registry and data tables for packages/ruby (conventions C-NAME-1, C-NAME-3, C-OPT-1).
 
-Writes, for both gems, registry.rb (function id to [call taking JSON args and options, option
-names]), and for the core gem tables.rb with the data blocks of the contracts, plus one file per
-large table. The domain modules, the eval program, wire.rb (records from JSON) and the RBS signatures
-are hand-written; Steep checks them against the generated files.
+Writes, for both gems, registry.rb, the index that requires one file per domain, and
+registry/<domain>.rb, which adds that domain's entries (function id to [call taking JSON args and
+options, option names]) to REGISTRY. One file per domain keeps two pull requests that add different
+domains out of each other's files. For the core gem it also writes tables.rb with the data blocks of
+the contracts, plus one file per large table. The domain modules, the eval program, wire.rb (records
+from JSON) and the RBS signatures are hand-written; Steep checks them against the generated files.
 """
 
 import json
@@ -40,29 +42,31 @@ def entry(d: model.Domain, f: model.Function) -> str:
     return f'"{f.id}" => [->({lam}) {{ {call} }}, %w[{opts}]]'
 
 
-def nested(modules: list[str], body: list[str]) -> str:
-    """Return a file with the body inside the given modules."""
-    lines = [MAGIC, "", f"# {model.HEADER}", ""]
-    lines += [f"{'  ' * i}module {m}" for i, m in enumerate(modules)]
+def block(modules: list[str], body: list[str]) -> list[str]:
+    """Return the body inside the given modules, as lines."""
+    lines = [f"{'  ' * i}module {m}" for i, m in enumerate(modules)]
     lines += [f"{'  ' * len(modules)}{line}" if line else "" for line in body]
     lines += [f"{'  ' * i}end" for i in reversed(range(len(modules)))]
-    return "\n".join([*lines, ""])
+    return lines
 
 
-def registry(modules: list[str], domains: list[model.Domain]) -> str:
-    """Return registry.rb: every function of every domain, in spec order."""
-    entries = [f"  {entry(d, f)}," for d in domains for f in d.functions]
+def nested(modules: list[str], body: list[str]) -> str:
+    """Return a file with the body inside the given modules."""
+    return "\n".join([MAGIC, "", f"# {model.HEADER}", "", *block(modules, body), ""])
+
+
+def registry(modules: list[str], areas: list[model.Domain]) -> str:
+    """Return registry.rb: the empty REGISTRY, one require per area, then frozen. Areas add their own entries."""
+    lines = [MAGIC, "", f"# {model.HEADER}", "", *block(modules, ["REGISTRY = {}"]), ""]
+    lines += [f'require_relative "registry/{names.snake(d.id)}"' for d in areas]
+    return "\n".join([*lines, "", *block(modules, ["REGISTRY.freeze"]), ""])
+
+
+def registry_area(modules: list[str], d: model.Domain) -> str:
+    """Return registry/<domain>.rb: the entries of one domain, merged into REGISTRY."""
+    entries = [f"  {entry(d, f)}," for f in d.functions]
     entries[-1] = entries[-1][:-1]
-    return nested(
-        modules,
-        [
-            "# Eval dispatch: function id to [call, option names] (generated, see tools/codegen/langs/ruby.py).",
-            "REGISTRY = {",
-            *entries,
-            "}",
-            "REGISTRY.freeze",
-        ],
-    )
+    return nested(modules, ["REGISTRY.merge!({", *entries, "})"])
 
 
 def literal(v: str | list[str] | None) -> str:
@@ -115,7 +119,10 @@ def render(domains: list[model.Domain]) -> dict[str, str]:
     out: dict[str, str] = {}
     for package, (path, modules) in PACKAGES.items():
         own = [d for d in domains if d.package == package]
-        files = {"registry.rb": registry(modules, own)}
+        areas = [d for d in own if d.functions]
+        files = {"registry.rb": registry(modules, areas)}
+        for d in areas:
+            files[f"registry/{names.snake(d.id)}.rb"] = registry_area(modules, d)
         if any(d.tables for d in own):
             files.update(tables(modules, own))
         out.update({f"{path}/{name}": text for name, text in files.items()})

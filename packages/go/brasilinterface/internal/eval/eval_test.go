@@ -56,9 +56,6 @@ func loadCases(t *testing.T) []*specCase {
 	must(t, err)
 	out := make([]*specCase, 0, len(files))
 	for _, f := range files {
-		if apiFiles[f] {
-			continue
-		}
 		out = append(out, runnable(t, cases, f, na)...)
 	}
 	if len(out) == 0 {
@@ -71,9 +68,13 @@ func loadCases(t *testing.T) []*specCase {
 func runnable(t *testing.T, fsys fs.FS, name string, na map[string]bool) []*specCase {
 	t.Helper()
 	var doc struct {
-		Cases []*specCase `json:"cases"`
+		Package string      `json:"package"`
+		Cases   []*specCase `json:"cases"`
 	}
 	readJSON(t, fsys, name, &doc)
+	if doc.Package == "apis" {
+		return nil // the apis module runs these, not this one (C-NET-4)
+	}
 	var out []*specCase
 	for _, c := range doc.Cases {
 		if c.Expect.Property == nil && !hasAny(c.Tags, na) {
@@ -96,9 +97,6 @@ func naTags(t *testing.T) map[string]bool {
 	}
 	return na
 }
-
-// apiFiles are the spec case files of the apis module, which this module does not run (C-NET-4).
-var apiFiles = map[string]bool{"bcbSgs.json": true, "ibge.json": true}
 
 // specDir is spec/cases in the nearest ancestor of the working directory that has it.
 func specDir(t *testing.T) string {

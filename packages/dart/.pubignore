@@ -6,5 +6,6 @@ coverage/
 bin/
 lib/src/respond.dart
 lib/src/generated/registry.dart
+lib/src/generated/registry/
 # The network clients are a package of their own.
 apis/

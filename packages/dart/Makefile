@@ -43,6 +43,10 @@ conformance: build ## Shared runner (every case of both packages), then fresh-or
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)/apis
 	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz $(CURDIR) --n 10000
 
-ci: install fmt lint doc test conformance ## Everything CI runs for this unit
+# pub exits 65 on any validation warning, a dirty tree too, so only the file list it prints decides.
+pack: ## List what pub would publish of both packages; fail if a runner or test module would ship (scripts/pack_check.py)
+	for p in . apis; do { dart pub publish --dry-run -C $$p || true; } | python3 -I $(ROOT)/scripts/pack_check.py - || exit 1; done
 
-.PHONY: help install fmt lint doc test build conformance ci
+ci: install fmt lint doc test conformance pack ## Everything CI runs for this unit
+
+.PHONY: help pack install fmt lint doc test build conformance ci

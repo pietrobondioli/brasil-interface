@@ -37,6 +37,9 @@ conformance: ## Shared runner (every case of core, then of apis), then fresh-ora
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)/apis
 	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz $(CURDIR) --n 10000
 
-ci: install validate fmt lint test conformance ## Everything CI runs for this unit
+pack: ## Composer archive of both packages; fail if a runner or test module would ship (scripts/pack_check.py)
+	tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; composer archive --format=tar --dir="$$tmp" --file=core && (cd apis && composer archive --format=tar --dir="$$tmp" --file=apis) && python3 -I $(ROOT)/scripts/pack_check.py "$$tmp"/*.tar
 
-.PHONY: help install validate fmt lint test mutation conformance ci
+ci: install validate fmt lint test conformance pack ## Everything CI runs for this unit
+
+.PHONY: help pack install validate fmt lint test mutation conformance ci

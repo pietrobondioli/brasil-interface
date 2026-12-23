@@ -86,7 +86,7 @@ public final class Eval {
     if (!(request.get("options") instanceof Map<?, ?> options)) {
       throw Boundary.invalid(fn, "options", "C-OPT-1", "options must be a JSON object");
     }
-    Set<String> declared = Generated.OPTION_KEYS.getOrDefault(fn, Set.of());
+    Set<String> declared = Generated.optionKeys(fn);
     for (Object key : options.keySet()) {
       if (!declared.contains(key)) {
         throw Boundary.invalid(fn, (String) key, "C-OPT-1", "unknown option " + key);

@@ -1,9 +1,13 @@
 """Dart backend: eval dispatch, signature pins and data tables for packages/dart (conventions C-NAME-1, C-SIG).
 
-Writes, for both pub packages, lib/src/generated/registry.dart (function id -> native call with JSON
-adapters) and bin/generated/pins.dart (a typedef per public function, checked by the analyzer), and
-lib/src/generated/<domain>_data.dart for each contract with data tables. Hand-written code (domain
-libraries, src/, bin/eval.dart) is not generated. The output is already in dart format's layout.
+Writes, for both pub packages: lib/src/generated/registry.dart, the index of the eval dispatch (the Entry type, the
+Options class, and the `registry` and `declared` maps joined from one area per domain); and per domain
+lib/src/generated/registry/<domain>.dart (its entries, declared options and JSON helpers) and
+bin/generated/pins/<domain>.dart (a typedef per public function, checked by the analyzer; `dart analyze` reads every
+file of the package, so the pins need no index). Also lib/src/generated/<domain>_data.dart for each contract with
+data tables. One file per domain keeps two pull requests that add different domains out of each other's files.
+Hand-written code (domain libraries, src/, bin/eval.dart) is not generated. The output is already in dart format's
+layout.
 """
 
 import textwrap
@@ -152,18 +156,27 @@ def registry_entry(p: Package, d: model.Domain, f: model.Function) -> list[str]:
     return [f"{key} {'async ' if p.is_async else ''}{{", *(f"    {line}" for line in lines), "  },"]
 
 
-def declared(domains: list[model.Domain]) -> list[str]:
-    """Return the table of the option names each function declares (C-OPT-1), sorted by function id."""
-    functions = sorted((f for d in domains for f in d.functions), key=lambda f: f.id)
+def area_var(d: model.Domain) -> str:
+    """Return the prefix of the top-level names one domain area exports: `cidTen` for `cid10` is `cid10`."""
+    return names.camel(d.id)
+
+
+def declared_area(d: model.Domain) -> list[str]:
+    """Return the table of the option names each function of one domain declares (C-OPT-1), sorted by function id."""
+    head = f"const Map<String, List<String>> {area_var(d)}Declared = {{"
+    if len(d.functions) == 1:  # dart format keeps one entry on the line of its map
+        f = d.functions[0]
+        one = f"{head}'{f.id}': [{', '.join(literal(n) for n in sorted(o.name for o in f.options))}]}};"
+        if len(one) <= WIDTH:
+            return ["/// The option names each function declares (C-OPT-1).", one, ""]
     rows = [
         line
-        for f in functions
+        for f in sorted(d.functions, key=lambda f: f.id)
         for line in fit(f"  '{f.id}': [", [literal(n) for n in sorted(o.name for o in f.options)], "],")
     ]
     return [
-        "/// The option names each function declares (C-OPT-1). The JSON boundary",
-        "/// rejects any other key.",
-        "const Map<String, List<String>> declared = {",
+        "/// The option names each function declares (C-OPT-1).",
+        head,
         *rows,
         "};",
         "",
@@ -211,14 +224,13 @@ def imports(p: Package, domains: list[model.Domain]) -> list[str]:
 
 
 def registry(p: Package, domains: list[model.Domain]) -> str:
-    """Return registry.dart: the eval dispatch from function id to its call."""
-    helpers: list[str] = []
-    for d in domains:
-        for record in model.records_in(d, [f.returns for f in d.functions]):
-            helpers += [*json_helper(d, record), ""]
-        for record in model.records_in(d, [x["type"] for f in d.functions for x in f.params]):
-            helpers += record_helper(d, record)
-    head = sorted([*imports(p, domains), f"import 'package:{p.name}/src/errors.dart';"])
+    """Return registry.dart, the index: the eval dispatch joined from one area per domain, and the options class."""
+    head = sorted(
+        [
+            *(f"import 'package:{p.name}/src/generated/registry/{names.snake(d.id)}.dart';" for d in domains),
+            f"import 'package:{p.name}/src/errors.dart';",
+        ]
+    )
     result = "Future<Object?>" if p.is_async else "Object?"
     typedef = fit(f"typedef Entry = {result} Function(", ["List<Object?> a", "Options o"], ");")
     return "\n".join(
@@ -230,11 +242,40 @@ def registry(p: Package, domains: list[model.Domain]) -> str:
             *typedef,
             "",
             *options_class(),
-            *declared(domains),
-            *helpers,
+            "/// The option names each function declares (C-OPT-1). The JSON boundary",
+            "/// rejects any other key.",
+            *fit("const Map<String, List<String>> declared = {", [f"...{area_var(d)}Declared" for d in domains], "};"),
+            "",
             "/// Every public function by id, as the eval program dispatches it.",
-            "final Map<String, Entry> registry = {",
-            *(line for d in domains for f in d.functions for line in registry_entry(p, d, f)),
+            *fit("final Map<String, Entry> registry = {", [f"...{area_var(d)}Entries" for d in domains], "};"),
+            "",
+        ]
+    )
+
+
+def registry_area(p: Package, d: model.Domain) -> str:
+    """Return registry/<domain>.dart: the declared options, the JSON helpers and the entries of one domain."""
+    results = model.records_in(d, [f.returns for f in d.functions])
+    args = model.records_in(d, [x["type"] for f in d.functions for x in f.params])
+    helpers: list[str] = []
+    for record in results:
+        helpers += [*json_helper(d, record), ""]
+    for record in args:
+        helpers += record_helper(d, record)
+    head = [f"import 'package:{p.name}/{names.snake(d.id)}.dart' as {alias(d)};"]
+    head += [f"import 'package:{p.name}/src/generated/registry.dart';"]
+    if args:  # only the argument readers throw invalid_argument; an import nothing uses is a lint error
+        head += [f"import 'package:{p.name}/src/errors.dart';"]
+    return "\n".join(
+        [
+            f"// {model.HEADER}",
+            *sorted(head),
+            "",
+            *declared_area(d),
+            *helpers,
+            f"/// The entries of {d.id}, by function id.",
+            f"final Map<String, Entry> {area_var(d)}Entries = {{",
+            *(line for f in d.functions for line in registry_entry(p, d, f)),
             "};",
             "",
         ]
@@ -267,10 +308,10 @@ def pin(p: Package, d: model.Domain, f: model.Function) -> list[str]:
     return [*typedef, f"const Pin{stem}", f"pin{stem} = {target};"]
 
 
-def pins(p: Package, domains: list[model.Domain]) -> str:
-    """Return pins.dart: one typed const per public function."""
-    body = [line for d in domains for f in d.functions for line in pin(p, d, f)]
-    return "\n".join([f"// {model.HEADER}", *imports(p, domains), "", *body, ""])
+def pins_area(p: Package, d: model.Domain) -> str:
+    """Return bin/generated/pins/<domain>.dart: one typed const per public function of one domain."""
+    body = [line for f in d.functions for line in pin(p, d, f)]
+    return "\n".join([f"// {model.HEADER}", *imports(p, [d]), "", *body, ""])
 
 
 def literal(v: str | list[str] | None) -> str:
@@ -344,8 +385,11 @@ def render(domains: list[model.Domain]) -> dict[str, str]:
     out: dict[str, str] = {}
     for package, p in PACKAGES.items():
         own = [d for d in domains if d.package == package]
-        out[f"{p.path}/lib/src/generated/registry.dart"] = registry(p, own)
-        out[f"{p.path}/bin/generated/pins.dart"] = pins(p, own)
+        areas = [d for d in own if d.functions]
+        out[f"{p.path}/lib/src/generated/registry.dart"] = registry(p, areas)
+        for d in areas:
+            out[f"{p.path}/lib/src/generated/registry/{names.snake(d.id)}.dart"] = registry_area(p, d)
+            out[f"{p.path}/bin/generated/pins/{names.snake(d.id)}.dart"] = pins_area(p, d)
         for d in own:
             if d.tables:
                 tables = [line for name, table in d.tables.items() for line in table_lines(d, name, table)]

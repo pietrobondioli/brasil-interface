@@ -305,98 +305,50 @@ def test_imports_lists_each_domain_library_sorted() -> None:
     ]
 
 
-def test_registry_lists_the_record_helpers_and_every_entry() -> None:
+def test_registry_area_lists_the_record_helpers_and_every_entry() -> None:
     domain = make_domain([make_fn(returns="record<Info>")], {"Info": {"uf": "string"}})
-    text = dart.registry(CORE, [domain])
+    text = dart.registry_area(CORE, domain)
     assert text.startswith(f"// {model.HEADER}\n")
     assert "import 'package:brasil_interface/demo.dart' as demo;" in text
-    assert "import 'package:brasil_interface/src/errors.dart';" in text
-    assert "  T read<T>(String key, T fallback) {" in text
+    assert "import 'package:brasil_interface/src/errors.dart';" not in text
+    assert "import 'package:brasil_interface/src/generated/registry.dart';" in text
     assert "Map<String, Object?> _jsonInfo(demo.Info r) => {'uf': r.uf};" in text
-    assert "typedef Entry = Object? Function(" in text
+    assert "const Map<String, List<String>> demoDeclared = {" in text
+    assert "final Map<String, Entry> demoEntries = {" in text
     assert "  'demo.check': (a, o) {" in text
 
 
-def test_registry_adds_an_argument_record_helper_when_one_is_read() -> None:
+def test_registry_area_adds_an_argument_record_helper_when_one_is_read() -> None:
     fn = make_fn(params=[{"name": "fields", "type": "record<Info>"}])
-    text = dart.registry(CORE, [make_domain([fn], {"Info": {"uf": "string"}})])
+    text = dart.registry_area(CORE, make_domain([fn], {"Info": {"uf": "string"}}))
     assert "final arg0 = _info(a[0]! as Map<String, Object?>, 'demo.check');" in text
 
 
-def test_registry_async_typedef_returns_a_future() -> None:
+def test_registry_area_imports_the_errors_only_when_a_record_helper_throws() -> None:
+    assert "src/errors.dart" not in dart.registry_area(CORE, make_domain([make_fn()]))
+
+
+def test_registry_index_joins_the_declared_options_and_entries_of_each_area() -> None:
+    text = dart.registry(CORE, [make_domain([make_fn()]), make_domain([make_fn("alpha")], name="other")])
+    assert "= {...demoDeclared, ...otherDeclared};" in text
+    assert "= {...demoEntries, ...otherEntries};" in text
+    assert "import 'package:brasil_interface/src/generated/registry/demo.dart';" in text
+    assert "T read<T>(String key, T fallback) {" in text
+
+
+def test_two_domains_give_two_area_files_and_one_index_line_each() -> None:
+    files = dart.render([make_domain([make_fn()]), make_domain([make_fn("alpha")], name="other")])
+    index = files["packages/dart/lib/src/generated/registry.dart"]
+    assert "packages/dart/lib/src/generated/registry/demo.dart" in files
+    assert "packages/dart/lib/src/generated/registry/other.dart" in files
+    assert "packages/dart/bin/generated/pins/other.dart" in files
+    assert index.count("...demoEntries") == 1
+    assert index.count("...otherEntries") == 1
+
+
+def test_registry_index_async_typedef_returns_a_future() -> None:
     text = dart.registry(APIS, [make_domain([make_fn()])])
     assert "typedef Entry = Future<Object?> Function(" in text
-
-
-def test_pin_declares_a_typedef_and_a_const_tear_off() -> None:
-    assert dart.pin(CORE, make_domain([]), make_fn()) == [
-        "typedef PinDemoCheck = bool Function(String value);",
-        "const PinDemoCheck pinDemoCheck = demo.check;",
-    ]
-
-
-def test_pin_of_an_apis_function_returns_a_future() -> None:
-    lines = dart.pin(APIS, make_domain([]), make_fn(returns="string"))
-    assert lines[0] == "typedef PinDemoCheck = Future<String> Function(String value);"
-
-
-def test_pin_adds_the_named_options_to_the_signature() -> None:
-    fn = make_fn(options=[model.Option("obfuscate", "bool", default=False)])
-    assert dart.pin(CORE, make_domain([]), fn)[0] == (
-        "typedef PinDemoCheck = bool Function(String value, {bool obfuscate});"
-    )
-
-
-def test_pin_wraps_a_long_signature_with_parameters_and_options() -> None:
-    params: list[model.Param] = [{"name": f"parameterNumber{i}", "type": "string"} for i in range(3)]
-    options = [model.Option(f"optionNumber{i}", "bool", default=False) for i in range(3)]
-    lines = dart.pin(CORE, make_domain([]), make_fn(params=params, options=options))
-    assert lines[0] == "typedef PinDemoCheck = bool Function("
-    assert lines[1] == "  String parameterNumber0,"
-    assert lines[3] == "  String parameterNumber2, {"
-    assert lines[4] == "  bool optionNumber0,"
-    assert lines[-2] == "});"
-
-
-def test_pin_wraps_a_long_signature_with_options_only() -> None:
-    options = [model.Option(f"optionNumber{i}", "bool", default=False) for i in range(8)]
-    lines = dart.pin(CORE, make_domain([]), make_fn(params=[], options=options))
-    assert lines[0] == "typedef PinDemoCheck = bool Function({"
-    assert lines[1] == "  bool optionNumber0,"
-    assert lines[-2] == "});"
-
-
-def test_pin_wraps_a_long_signature_with_parameters_only() -> None:
-    lines = dart.pin(CORE, make_domain([]), make_fn(params=strings(8)))
-    assert lines[0] == "typedef PinDemoCheck = bool Function("
-    assert lines[1] == "  String p0,"
-    assert lines[-3] == "  String p7,"
-    assert lines[-2] == ");"
-    assert lines[-1] == "const PinDemoCheck pinDemoCheck = demo.check;"
-
-
-def test_pin_breaks_a_long_const_after_the_equals_sign() -> None:
-    fn = make_fn(op="checkSomethingLongerName")
-    lines = dart.pin(CORE, make_domain([]), fn)
-    assert lines[-2:] == [
-        "const PinDemoCheckSomethingLongerName pinDemoCheckSomethingLongerName =",
-        "    demo.checkSomethingLongerName;",
-    ]
-
-
-def test_pin_breaks_a_const_after_the_type_when_the_head_is_too_long() -> None:
-    fn = make_fn(op="checkSomethingVeryLongForLine")
-    lines = dart.pin(CORE, make_domain([]), fn)
-    assert lines[-2:] == [
-        "const PinDemoCheckSomethingVeryLongForLine",
-        "pinDemoCheckSomethingVeryLongForLine = demo.checkSomethingVeryLongForLine;",
-    ]
-
-
-def test_pins_writes_one_const_per_function_under_the_header() -> None:
-    text = dart.pins(CORE, [make_domain([make_fn()])])
-    assert text.startswith(f"// {model.HEADER}\n")
-    assert "const PinDemoCheck pinDemoCheck = demo.check;" in text
 
 
 def test_literal_quotes_a_string_and_lists_a_list() -> None:
@@ -460,9 +412,9 @@ def test_render_writes_both_packages_and_a_data_file_for_a_core_domain_with_tabl
     files = dart.render([make_domain([make_fn()], data={"codes": table})])
     assert set(files) == {
         "packages/dart/lib/src/generated/registry.dart",
-        "packages/dart/bin/generated/pins.dart",
+        "packages/dart/lib/src/generated/registry/demo.dart",
+        "packages/dart/bin/generated/pins/demo.dart",
         "packages/dart/apis/lib/src/generated/registry.dart",
-        "packages/dart/apis/bin/generated/pins.dart",
         "packages/dart/lib/src/generated/demo_data.dart",
     }
     assert "const Map<String, String> demoCodes = {" in files["packages/dart/lib/src/generated/demo_data.dart"]
@@ -470,7 +422,7 @@ def test_render_writes_both_packages_and_a_data_file_for_a_core_domain_with_tabl
 
 def test_render_writes_the_apis_registry_for_a_network_domain() -> None:
     files = dart.render([make_domain([make_fn()], network=True)])
-    assert "'demo.check': (a, o) async {" in files["packages/dart/apis/lib/src/generated/registry.dart"]
+    assert "'demo.check': (a, o) async {" in files["packages/dart/apis/lib/src/generated/registry/demo.dart"]
     assert not any(path.endswith("demo_data.dart") for path in files)
 
 
@@ -488,13 +440,13 @@ def test_declared_lists_the_option_names_sorted_on_one_row() -> None:
             model.Option(name="amount", type="bool", default=False),
         ],
     )
-    text = "\n".join(dart.declared([make_domain([fn])]))
+    text = "\n".join(dart.declared_area(make_domain([fn])))
     assert "  'demo.build': ['amount', 'mode']," in text
 
 
 def test_declared_breaks_a_long_row_one_name_per_line() -> None:
     options = [model.Option(name=f"option{i}WithALongName", type="bool", default=False) for i in range(5)]
     fn = make_fn(op="build", options=options)
-    text = "\n".join(dart.declared([make_domain([fn])]))
+    text = "\n".join(dart.declared_area(make_domain([fn])))
     assert "  'demo.build': [\n    'option0WithALongName',\n" in text
     assert "    'option4WithALongName',\n  ],\n" in text

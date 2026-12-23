@@ -81,12 +81,38 @@ def test_method_drops_is_from_predicates_only() -> None:
     assert ruby.method(make_fn(op="isValidMobile", kind="parse")) == "is_valid_mobile"
 
 
-def test_registry_is_a_frozen_hash_inside_its_modules_with_the_header() -> None:
-    out = ruby.registry(["BrasilInterface"], [make_domain([make_fn(), make_fn(op="format", kind="format", params=[])])])
+def test_registry_area_merges_its_entries_inside_its_modules_with_the_header() -> None:
+    out = ruby.registry_area(
+        ["BrasilInterface"], make_domain([make_fn(), make_fn(op="format", kind="format", params=[])])
+    )
     assert out.startswith(f"{ruby.MAGIC}\n\n# {model.HEADER}\n\nmodule BrasilInterface\n")
     assert '    "demo.check" => [->(args, _opts)' in out
     assert '    "demo.format" => [->(_args, _opts)' in out
-    assert out.endswith("  }\n  REGISTRY.freeze\nend\n")
+    assert "  REGISTRY.merge!({\n" in out
+    assert out.endswith("  })\nend\n")
+
+
+def test_registry_index_requires_one_area_per_line_and_freezes_the_registry() -> None:
+    out = ruby.registry(["BrasilInterface"], [make_domain([make_fn()])])
+    assert "REGISTRY = {}" in out
+    assert 'require_relative "registry/demo"\n' in out
+    assert '"demo.check"' not in out
+    assert out.endswith("module BrasilInterface\n  REGISTRY.freeze\nend\n")
+
+
+def test_two_domains_give_two_area_files_and_one_index_line_each() -> None:
+    alpha = make_domain([make_fn()])
+    beta = make_domain([make_fn()])
+    alpha.id, beta.id = "alpha", "beta"
+    files = ruby.render([alpha, beta])
+    core = "packages/ruby/lib/brasil_interface/"
+    assert f"{core}registry/alpha.rb" in files
+    assert f"{core}registry/beta.rb" in files
+    index = files[f"{core}registry.rb"].splitlines()
+    assert [line for line in index if line.startswith("require_relative")] == [
+        'require_relative "registry/alpha"',
+        'require_relative "registry/beta"',
+    ]
 
 
 def test_key_table_types_an_empty_list_and_puts_the_comma_before_the_comment() -> None:
@@ -149,8 +175,10 @@ def test_render_writes_the_core_registry_and_tables() -> None:
     files = ruby.render([make_domain([make_fn()], data), make_domain([make_fn()], kind="network")])
     assert set(files) == {
         "packages/ruby/lib/brasil_interface/registry.rb",
+        "packages/ruby/lib/brasil_interface/registry/demo.rb",
         "packages/ruby/lib/brasil_interface/tables.rb",
         "packages/ruby/apis/lib/brasil_interface/apis/registry.rb",
+        "packages/ruby/apis/lib/brasil_interface/apis/registry/demo.rb",
     }
 
 
@@ -158,7 +186,9 @@ def test_render_writes_an_apis_domain_to_the_apis_gem_without_tables() -> None:
     files = ruby.render([make_domain([make_fn()]), make_domain([make_fn()], kind="network")])
     assert set(files) == {
         "packages/ruby/lib/brasil_interface/registry.rb",
+        "packages/ruby/lib/brasil_interface/registry/demo.rb",
         "packages/ruby/apis/lib/brasil_interface/apis/registry.rb",
+        "packages/ruby/apis/lib/brasil_interface/apis/registry/demo.rb",
     }
     assert (
         "module BrasilInterface\n  module Apis\n" in files["packages/ruby/apis/lib/brasil_interface/apis/registry.rb"]

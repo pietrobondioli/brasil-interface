@@ -39,8 +39,9 @@ def make_domain(
     types: dict[str, dict[str, str]] | None = None,
     *,
     network: bool = False,
+    domain_id: str = "demo",
 ) -> model.Domain:
-    """Return domain demo with the given functions, data and record types. `network` makes it an apis domain."""
+    """Return domain `domain_id` (demo by default) with the given functions, data and types. `network` makes it apis."""
     contract: model.Contract = {
         "title": {"en": "Demo"},
         "summary": {"en": "Demo."},
@@ -59,7 +60,7 @@ def make_domain(
     }
     if data is not None:
         contract["data"] = data
-    return model.Domain("demo", contract, functions or [], types or {})
+    return model.Domain(domain_id, contract, functions or [], types or {})
 
 
 def test_lit_writes_null_bools_numbers_and_strings() -> None:
@@ -117,16 +118,18 @@ def test_call_passes_the_arguments_then_the_options_by_name() -> None:
         options=options,
     )
     assert php.call(CORE, make_domain(), fn) == (
-        "Demo::check(self::info('demo.check', 'info', $args[0]), self::argText('demo.check', 'value', $args[1]), "
-        "formatted: self::flag('demo.check', $options, 'formatted', false), "
-        "base_url: self::optionalText('demo.check', $options, 'base_url', null))"
+        r"Demo::check(self::info('demo.check', 'info', $args[0]), \BrasilInterface\Generated\Readers::argText("
+        r"'demo.check', 'value', $args[1]), "
+        r"formatted: \BrasilInterface\Generated\Readers::flag('demo.check', $options, 'formatted', false), "
+        r"base_url: \BrasilInterface\Generated\Readers::optionalText('demo.check', $options, 'base_url', null))"
     )
 
 
 def test_an_enum_option_becomes_a_case_of_its_enum() -> None:
     mode = model.Option("mode", "enum<strict,loose>", default="strict")
     want = (
-        r"mode: \BrasilInterface\Mode::tryFrom(self::text('demo.check', $options, 'mode', 'strict'))"
+        r"mode: \BrasilInterface\Mode::tryFrom("
+        r"\BrasilInterface\Generated\Readers::text('demo.check', $options, 'mode', 'strict'))"
         r" ?? throw \BrasilInterface\BrasilInterfaceException::badArgument("
         r"'demo.check', 'mode', 'C-OPT-2', 'mode is not a known value')"
     )
@@ -136,7 +139,7 @@ def test_an_enum_option_becomes_a_case_of_its_enum() -> None:
 def test_helper_lines_checks_the_type_and_throws_invalid_argument() -> None:
     for name, (typ, test, want) in php.HELPERS.items():
         text = "\n".join(php.helper_lines(CORE, name))
-        signature = f"    private static function {name}(string $fn, array $given, string $name, {typ} $default): {typ}"
+        signature = f"    public static function {name}(string $fn, array $given, string $name, {typ} $default): {typ}"
         assert signature in text
         assert f"        if ({test}) {{" in text
         assert f'{want}");' in text
@@ -174,43 +177,59 @@ def test_record_lines_reads_each_field_and_defaults_an_absent_optional_to_null()
         "        }",
         "",
         r"        return new \BrasilInterface\Info(",
-        "            code: self::text($fn, $given, 'code', ''),",
-        "            note: self::optionalText($fn, $given, 'note', null),",
+        r"            code: \BrasilInterface\Generated\Readers::text($fn, $given, 'code', ''),",
+        r"            note: \BrasilInterface\Generated\Readers::optionalText($fn, $given, 'note', null),",
         "        );",
         "    }",
         "",
     ]
 
 
-def test_helpers_writes_only_the_readers_and_records_in_use() -> None:
+def test_readers_holds_only_the_readers_the_package_uses() -> None:
+    text = php.readers(CORE, [make_domain([make_fn()])])
+    assert "final class Readers" in text
+    assert "public static function argText(" in text
+    assert "public static function flag(" not in text
+    assert "public static function seconds(" not in text
+
+
+def test_readers_adds_each_option_and_field_kind_in_use() -> None:
     fn = make_fn(
         params=[{"name": "info", "type": "record<Info>"}],
-        options=[model.Option("formatted", "bool", default=False)],
+        options=[model.Option("formatted", "bool", default=False), model.Option("timeout", "int", default=10)],
     )
-    text = "\n".join(php.helpers(CORE, [make_domain([fn], types={"Info": INFO})]))
+    text = php.readers(CORE, [make_domain([fn], types={"Info": INFO})])
+    for name in ("flag", "seconds", "text", "optionalText"):
+        assert f"    public static function {name}(" in text
+    assert "public static function argText(" not in text
+
+
+def test_record_functions_are_the_records_a_domain_uses_only() -> None:
+    fn = make_fn(params=[{"name": "info", "type": "record<Info>"}])
+    text = "\n".join(php.record_functions(CORE, make_domain([fn], types={"Info": INFO, "Unused": INFO})))
     assert "private static function info(" in text
-    assert "private static function flag(" in text
-    assert "private static function text(" in text
-    assert "private static function optionalText(" in text
-    assert "private static function seconds(" not in text
+    assert "unused(" not in text
 
 
-def test_helpers_for_a_function_with_no_record_or_option_is_the_text_helper_only() -> None:
-    assert php.helpers(CORE, [make_domain([make_fn()])]) == php.ARG_TEXT
-
-
-def test_registry_has_one_arm_per_function_and_a_default_that_throws() -> None:
+def test_registry_area_gives_a_closure_per_function_and_its_declared_options() -> None:
     fn = make_fn(options=[model.Option("formatted", "bool", default=False)])
-    text = php.registry(CORE, [make_domain([fn])])
+    text = php.registry_area(CORE, make_domain([fn]))
     assert f"// {model.HEADER}" in text
     assert "namespace BrasilInterface\\Generated;" in text
     assert "use BrasilInterface\\Demo;" in text
-    arm = (
-        "'demo.check' => Demo::check(self::argText('demo.check', 'value', $args[0]), "
-        "formatted: self::flag('demo.check', $options, 'formatted', false)),"
-    )
-    assert f"            {arm}" in text
-    assert r'            default => throw new \LogicException("unknown function: {$fn}"),' in text
+    assert "final class DemoRegistry" in text
+    entry = php.call_entry(CORE, make_domain([fn]), fn)
+    assert f"\n{entry}\n" in text
+    assert entry.startswith("            'demo.check' => static fn(array $args, array $options): mixed => Demo::check(")
+    assert "default" not in text
+
+
+def test_registry_index_merges_each_area_and_does_the_one_unknown_id_lookup() -> None:
+    text = php.registry(CORE, [make_domain([make_fn()]), make_domain([make_fn("alpha")], domain_id="other")])
+    assert "            ...DemoRegistry::calls(),\n            ...OtherRegistry::calls(),\n" in text
+    assert "            ...DemoRegistry::options(),\n            ...OtherRegistry::options(),\n" in text
+    assert "self::calls()[$fn] ?? throw new \\LogicException" in text
+    assert "public static function call(string $fn, array $args, array $options): mixed" in text
 
 
 def test_pin_gives_a_typed_closure_for_each_argument_option_and_return() -> None:
@@ -231,11 +250,17 @@ def test_pin_gives_a_typed_closure_for_each_argument_option_and_return() -> None
     ]
 
 
-def test_pins_lists_every_closure_in_one_check_method() -> None:
-    text = php.pins(CORE, [make_domain([make_fn()])])
-    assert "final class Pins" in text
+def test_pins_area_gives_every_closure_to_one_check_method() -> None:
+    text = php.pins_area(CORE, make_domain([make_fn()]))
+    assert "final class DemoPins" in text
     assert "use BrasilInterface\\Demo;" in text
     assert "        return [\n            $demoCheck,\n        ];\n    }\n}\n" in text
+
+
+def test_pins_index_joins_the_check_of_every_area() -> None:
+    text = php.pins(CORE, [make_domain([make_fn()]), make_domain([make_fn("alpha")], domain_id="other")])
+    assert "final class Pins" in text
+    assert "            ...DemoPins::check(),\n            ...OtherPins::check(),\n" in text
 
 
 def test_table_lines_writes_a_key_table_as_a_map() -> None:
@@ -280,12 +305,30 @@ def test_render_writes_each_package_and_its_data_only_when_it_has_tables() -> No
     files = php.render([core, apis])
     assert set(files) == {
         "packages/php/src/Generated/Registry.php",
+        "packages/php/src/Generated/Readers.php",
         "packages/php/src/Generated/Pins.php",
+        "packages/php/src/Generated/DemoRegistry.php",
+        "packages/php/src/Generated/DemoPins.php",
         "packages/php/src/Generated/DemoData.php",
         "packages/php/apis/src/Generated/Registry.php",
+        "packages/php/apis/src/Generated/Readers.php",
         "packages/php/apis/src/Generated/Pins.php",
+        "packages/php/apis/src/Generated/DemoRegistry.php",
+        "packages/php/apis/src/Generated/DemoPins.php",
     }
     assert all(text.startswith("<?php") for text in files.values())
+
+
+def test_two_domains_give_two_area_files_and_one_index_line_each() -> None:
+    files = php.render([make_domain([make_fn()]), make_domain([make_fn("alpha")], domain_id="other")])
+    registry = files["packages/php/src/Generated/Registry.php"]
+    pins = files["packages/php/src/Generated/Pins.php"]
+    assert "packages/php/src/Generated/DemoRegistry.php" in files
+    assert "packages/php/src/Generated/OtherRegistry.php" in files
+    assert registry.count("...DemoRegistry::calls(),") == 1
+    assert registry.count("...OtherRegistry::calls(),") == 1
+    assert pins.count("...DemoPins::check(),") == 1
+    assert pins.count("...OtherPins::check(),") == 1
 
 
 def test_render_writes_the_real_spec_for_both_packages() -> None:
@@ -295,21 +338,14 @@ def test_render_writes_the_real_spec_for_both_packages() -> None:
     assert all(f"// {model.HEADER}" in text for text in files.values())
 
 
-def test_options_lines_lists_each_function_with_its_declared_options_sorted_by_id() -> None:
+def test_registry_area_lists_each_function_with_its_declared_options_sorted_by_id() -> None:
     fn = make_fn(
         options=[model.Option("obfuscate", "bool", default=False), model.Option("formatted", "bool", default=False)]
     )
-    assert php.options_lines([make_domain([fn, make_fn("alpha")])]) == [
-        "    /** The option names each function declares. The JSON boundary refuses any other key (C-OPT-1). */",
-        "    public const OPTIONS = [",
-        "        'demo.alpha' => [],",
-        "        'demo.check' => ['formatted', 'obfuscate'],",
-        "    ];",
-        "",
-        "    /** @return list<string> */",
-        "    public static function options(string $fn): array",
-        "    {",
-        r'        return self::OPTIONS[$fn] ?? throw new \LogicException("unknown function: {$fn}");',
-        "    }",
-        "",
-    ]
+    text = php.registry_area(CORE, make_domain([fn, make_fn("alpha")]))
+    assert (
+        "    public static function options(): array\n    {\n        return [\n"
+        "            'demo.alpha' => [],\n"
+        "            'demo.check' => ['formatted', 'obfuscate'],\n"
+        "        ];"
+    ) in text

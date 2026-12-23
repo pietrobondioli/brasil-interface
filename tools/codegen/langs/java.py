@@ -1,10 +1,12 @@
 """Java backend: the conformance dispatch, the signature pins and the data tables of both Maven modules.
 
 Writes, for core (packages/java) and apis (packages/java/apis):
-- Generated.java, in the test sources: function id -> native call with JSON adapters (PROTOCOL.md). The
-  readers (Adapter.java) are hand-written.
-- Pins.java, in the test sources: one field per public overload, typed by its spec signature. A method
-  reference to the wrong overload or return type fails to compile.
+- Generated.java, in the test sources: the index. It routes a function id by its domain prefix to
+  Generated<Area>.java, one class per domain: function id -> native call with JSON adapters (PROTOCOL.md).
+  The readers (Adapter.java) are hand-written.
+- Pins<Area>.java, one per domain, has one field per public overload, typed by its spec signature. A
+  method reference to the wrong overload or return type fails to compile. javac finds the area files
+  itself, so the pins have no index. FunctionN.java holds an interface java.util.function lacks (N = 3..5).
 - Data.java, in the library, and one <Table>Data.java per large table.
 
 Java names come from naming.json. The output follows google-java-format (100 columns, 2-space indent,
@@ -110,14 +112,25 @@ def argument(t: str, i: int, fn: str) -> str:
     return f"Adapter.{'number' if t == 'int' else 'text'}(args, {i})"
 
 
-def to_json(t: str, value: str) -> str:
+def gen_cls(d: model.Domain) -> str:
+    """Return the class of one area's dispatch: Generated<Area>."""
+    return f"Generated{cls(d)}"
+
+
+def pins_cls(d: model.Domain) -> str:
+    """Return the class of one area's pins: Pins<Area>."""
+    return f"Pins{cls(d)}"
+
+
+def to_json(d: model.Domain, t: str, value: str) -> str:
     """Return the expression that turns a result into JSON values."""
+    owner = gen_cls(d)
     if (item := model.inner(t, "optional")) is not None:
         name = model.record_name(item)
-        mapped = value if name is None else f"{value}.map(Generated::{names.camel(name)}Json)"
+        mapped = value if name is None else f"{value}.map({owner}::{names.camel(name)}Json)"
         return f"Adapter.orNull({mapped})"
     if (item := model.inner(t, "list")) is not None and (name := model.record_name(item)) is not None:
-        return f"{value}.stream().map(Generated::{names.camel(name)}Json).toList()"
+        return f"{value}.stream().map({owner}::{names.camel(name)}Json).toList()"
     name = model.record_name(t)
     return value if name is None else f"{names.camel(name)}Json({value})"
 
@@ -132,7 +145,7 @@ def handler(d: model.Domain, f: model.Function) -> list[str]:
         body += options_lines(d, f)
         args.append("options")
     call = f"{cls(d)}.{names.camel(f.op)}({', '.join(args)})"
-    result = to_json(f.returns, "result")
+    result = to_json(d, f.returns, "result")
     body += [f"return {call};"] if result == "result" else [f"var result = {call};", f"return {result};"]
     return [f"{IND}{head}", *(f"{IND * 2}{line}" for line in body), f"{IND}}}", ""]
 
@@ -150,7 +163,7 @@ def arm(d: model.Domain, f: model.Function) -> str:
 
 def record_json(d: model.Domain, name: str) -> list[str]:
     """Return the method that turns one record into the JSON object the protocol expects."""
-    puts = [f'json.put("{k}", {to_json(t, f"i.{names.camel(k)}()")});' for k, t in d.types[name].items()]
+    puts = [f'json.put("{k}", {to_json(d, t, f"i.{names.camel(k)}()")});' for k, t in d.types[name].items()]
     return [
         f"{IND}private static Object {names.camel(name)}Json({cls(d)}.{name} i) {{",
         f"{IND * 2}Map<String, @Nullable Object> json = new LinkedHashMap<>();",
@@ -181,56 +194,91 @@ def record_input(d: model.Domain, name: str) -> list[str]:
 def option_keys(funcs: list[tuple[model.Domain, model.Function]]) -> list[str]:
     """Return the table of the option keys each function declares, sorted by function id (C-OPT-1)."""
     entries = sorted(((f.id, sorted(o.name for o in f.options)) for _, f in funcs), key=lambda e: e[0])
-    lines = [
-        f"{IND}/** The option keys each function declares. The JSON boundary rejects any other (C-OPT-1). */",
-        f"{IND}static final Map<String, Set<String>> OPTION_KEYS =",
-        f"{IND * 3}Map.ofEntries(",
-    ]
-    for fn, keys in entries:
-        lines.append(f"{IND * 5}Map.entry({json.dumps(fn)}, Set.of({', '.join(json.dumps(k) for k in keys)})),")
-    lines[-1] = lines[-1][:-1] + ");"
-    return [*lines, ""]
+    items = [f"Map.entry({json.dumps(fn)}, Set.of({', '.join(json.dumps(k) for k in keys)}))" for fn, keys in entries]
+    joined = ", ".join(items)
+    head = f"{IND}static final Map<String, Set<String>> OPTION_KEYS ="
+    # google-java-format: the whole field, then the call after the `=`, then the entries on one line, then one each.
+    if len(f"{head} Map.ofEntries({joined});") <= WIDTH:
+        body = [f"{head} Map.ofEntries({joined});"]
+    elif len(f"{IND * 3}Map.ofEntries({joined});") <= WIDTH:
+        body = [head, f"{IND * 3}Map.ofEntries({joined});"]
+    elif len(f"{IND * 5}{joined});") <= WIDTH:
+        body = [head, f"{IND * 3}Map.ofEntries(", f"{IND * 5}{joined});"]
+    else:
+        body = [head, f"{IND * 3}Map.ofEntries(", *(f"{IND * 5}{x}," for x in items[:-1]), f"{IND * 5}{items[-1]});"]
+    doc = f"{IND}/** The option keys each function declares. The JSON boundary rejects any other (C-OPT-1). */"
+    return [doc, *body, ""]
 
 
-def dispatch_file(p: Package, domains: list[model.Domain]) -> str:
-    """Return Generated.java: the switch over every function, with its helpers."""
-    funcs = [(d, f) for d in domains for f in d.functions]
-    enums = {names.pascal(o.name) for _, f in funcs for o in f.options if o.enum_values}
-    body = [line for d, f in funcs for line in handler(d, f)]
-    for d in domains:
-        for name in model.records_in(d, [x["type"] for f in d.functions for x in f.params]):
-            body += record_input(d, name)
-        for name in model.records_in(d, [f.returns for f in d.functions]):
-            body += record_json(d, name)
-    # The clients' own types are named only by Adapter.
-    types = {cls(d) for d in domains} | enums
-    extra = [
-        "java.util.LinkedHashMap",
-        "java.util.List",
-        "java.util.Map",
-        "java.util.Set",
-        "org.jspecify.annotations.Nullable",
-    ]
+def area_file(p: Package, d: model.Domain) -> str:
+    """Return Generated<Area>.java: the switch over the functions of one domain, with its helpers."""
+    funcs = [(d, f) for f in d.functions]
+    enums = {names.pascal(o.name) for f in d.functions for o in f.options if o.enum_values}
+    body = [line for _, f in funcs for line in handler(d, f)]
+    for name in model.records_in(d, [x["type"] for f in d.functions for x in f.params]):
+        body += record_input(d, name)
+    for name in model.records_in(d, [f.returns for f in d.functions]):
+        body += record_json(d, name)
+    extra = ["java.util.List", "java.util.Map", "java.util.Set", "org.jspecify.annotations.Nullable"]
+    if "LinkedHashMap" in "\n".join(body):
+        extra.append("java.util.LinkedHashMap")
     lines = [
         f"// {model.HEADER}",
         "",
         f"package {p.name}.conformance;",
         "",
-        *imports(p, types, extra),
+        *imports(p, {cls(d), *enums}, extra),
         "",
-        "/** Function id to native call with JSON adapters (PROTOCOL.md). */",
-        "final class Generated {",
-        f"{IND}private Generated() {{}}",
+        f"/** The {d.id} functions: function id to native call with JSON adapters (PROTOCOL.md). */",
+        f"final class {gen_cls(d)} {{",
+        f"{IND}private {gen_cls(d)}() {{}}",
         "",
         *option_keys(funcs),
         f"{IND}static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {{",
         f"{IND * 2}return switch (fn) {{",
-        *(arm(d, f) for d, f in funcs),
+        *(arm(d, f) for _, f in funcs),
         f'{IND * 3}default -> throw new IllegalArgumentException("unknown function: " + fn);',
         f"{IND * 2}}};",
         f"{IND}}}",
         "",
         *body[:-1],
+        "}",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def index_file(p: Package, areas: list[model.Domain]) -> str:
+    """Return Generated.java: the index that sends a function id to its area by the domain prefix (C-NAME-1)."""
+    lines = [
+        f"// {model.HEADER}",
+        "",
+        f"package {p.name}.conformance;",
+        "",
+        *imports(p, set(), ["java.util.List", "java.util.Map", "java.util.Set", "org.jspecify.annotations.Nullable"]),
+        "",
+        "/** Function id to native call with JSON adapters (PROTOCOL.md), routed by domain. */",
+        "final class Generated {",
+        f"{IND}private Generated() {{}}",
+        "",
+        f"{IND}static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {{",
+        f"{IND * 2}return switch (area(fn)) {{",
+        *(f'{IND * 3}case "{d.id}" -> {gen_cls(d)}.dispatch(fn, args, o);' for d in areas),
+        f'{IND * 3}default -> throw new IllegalArgumentException("unknown function: " + fn);',
+        f"{IND * 2}}};",
+        f"{IND}}}",
+        "",
+        f"{IND}/** The option keys a function declares. The JSON boundary rejects any other (C-OPT-1). */",
+        f"{IND}static Set<String> optionKeys(String fn) {{",
+        f"{IND * 2}return switch (area(fn)) {{",
+        *(f'{IND * 3}case "{d.id}" -> {gen_cls(d)}.OPTION_KEYS.getOrDefault(fn, Set.of());' for d in areas),
+        f"{IND * 3}default -> Set.of();",
+        f"{IND * 2}}};",
+        f"{IND}}}",
+        "",
+        f"{IND}private static String area(String fn) {{",
+        f'{IND * 2}return fn.split("\\\\.", 2)[0];',
+        f"{IND}}}",
         "}",
         "",
     ]
@@ -264,21 +312,27 @@ def pins(d: model.Domain, f: model.Function) -> list[tuple[list[str], str]]:
     return out
 
 
-def wider(arity: int) -> list[str]:
-    """Return a functional interface for more arguments than java.util.function has."""
+def wider_file(p: Package, arity: int) -> str:
+    """Return FunctionN.java: a functional interface for more arguments than java.util.function has."""
     letters = [chr(ord("A") + i) for i in range(arity)]
     params = ", ".join(f"{x} {x.lower()}" for x in letters)
-    return [
-        f"{IND}interface Function{arity}<{', '.join(letters)}, R> {{",
-        f"{IND * 2}R apply({params});",
-        f"{IND}}}",
+    lines = [
+        f"// {model.HEADER}",
+        "",
+        f"package {p.name}.conformance;",
+        "",
+        f"/** A functional interface of {arity} arguments, which java.util.function does not have. */",
+        f"interface Function{arity}<{', '.join(letters)}, R> {{",
+        f"{IND}R apply({params});",
+        "}",
         "",
     ]
+    return "\n".join(lines)
 
 
-def pin_file(p: Package, domains: list[model.Domain]) -> str:
-    """Return Pins.java: one typed field per public overload."""
-    found = [x for d in domains for f in d.functions for x in pins(d, f)]
+def area_pins(p: Package, d: model.Domain) -> str:
+    """Return Pins<Area>.java: one typed field per public overload of one domain."""
+    found = [x for f in d.functions for x in pins(d, f)]
     body = [line for lines, _ in found for line in lines]
     kinds = {kind for _, kind in found}
     extra = [f"java.util.function.{k}" for k in JAVA_FUNCTIONS.values() if k in kinds]
@@ -288,13 +342,12 @@ def pin_file(p: Package, domains: list[model.Domain]) -> str:
         "",
         f"package {p.name}.conformance;",
         "",
-        *imports(p, shared_types(domains), extra),
+        *imports(p, shared_types([d]), extra),
         "",
         "/** Signature pins: each public overload must match its spec signature. */",
-        "final class Pins {",
-        f"{IND}private Pins() {{}}",
+        f"final class {pins_cls(d)} {{",
+        f"{IND}private {pins_cls(d)}() {{}}",
         "",
-        *(line for n in range(3, 6) if f"Function{n}" in kinds for line in wider(n)),
         *body,
         "}",
         "",
@@ -409,8 +462,16 @@ def render(domains: list[model.Domain]) -> dict[str, str]:
     out: dict[str, str] = {}
     for package, p in PACKAGES.items():
         own = [d for d in domains if d.package == package]
-        out[f"{p.path('test')}/conformance/Generated.java"] = dispatch_file(p, own)
-        out[f"{p.path('test')}/conformance/Pins.java"] = pin_file(p, own)
+        areas = [d for d in own if d.functions]
+        test = p.path("test")
+        out[f"{test}/conformance/Generated.java"] = index_file(p, areas)
+        kinds = {kind for d in areas for f in d.functions for _, kind in pins(d, f)}
+        for n in range(3, 6):
+            if f"Function{n}" in kinds:
+                out[f"{test}/conformance/Function{n}.java"] = wider_file(p, n)
+        for d in areas:
+            out[f"{test}/conformance/{gen_cls(d)}.java"] = area_file(p, d)
+            out[f"{test}/conformance/{pins_cls(d)}.java"] = area_pins(p, d)
         if any(d.tables for d in own):
             out.update({f"{p.path('main')}/{name}": text for name, text in data(p, own).items()})
     return out
