@@ -1,6 +1,5 @@
 package br.com.brasilinterface.apis;
 
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
@@ -35,7 +34,7 @@ public final class Ibge {
   public static List<State> listStates(ClientOptions options) {
     String fn = "ibge.listStates";
     Object body = Http.getJson(Http.clientOf(fn, BASE, options), "/api/v1/localidades/estados");
-    return sorted(listOf(fn, body, Ibge::stateOf), State::uf);
+    return sorted(Item.listOf(fn, body, Ibge::stateOf), State::uf);
   }
 
   /** The five regions, by code. */
@@ -47,7 +46,7 @@ public final class Ibge {
   public static List<Region> listRegions(ClientOptions options) {
     String fn = "ibge.listRegions";
     Object body = Http.getJson(Http.clientOf(fn, BASE, options), "/api/v1/localidades/regioes");
-    return sorted(listOf(fn, body, Ibge::regionOf), Region::code);
+    return sorted(Item.listOf(fn, body, Ibge::regionOf), Region::code);
   }
 
   /** The municipalities of a UF, by IBGE code. */
@@ -61,7 +60,7 @@ public final class Ibge {
     Http.Client client = Http.clientOf(fn, BASE, options);
     Object body =
         Http.getJson(client, "/api/v1/localidades/estados/" + Text.ufOf(fn, uf) + "/municipios");
-    return sorted(listOf(fn, body, Ibge::municipalityOf), Municipality::ibgeCode);
+    return sorted(Item.listOf(fn, body, Ibge::municipalityOf), Municipality::ibgeCode);
   }
 
   /** The municipality with a 7-digit IBGE code, or empty when IBGE has none with that code. */
@@ -111,18 +110,6 @@ public final class Ibge {
   private static CnaeSubclass cnaeOf(Item raw) {
     return new CnaeSubclass(
         raw.id(), raw.text("descricao"), raw.item("classe").id(), raw.texts("observacoes"));
-  }
-
-  /** The records of a list reply. Anything but a JSON array is {@code upstream} (R12). */
-  private static <T> List<T> listOf(String fn, Object body, Function<Item, T> read) {
-    if (!(body instanceof List<?> items)) {
-      throw Http.mismatch(fn);
-    }
-    List<T> out = new ArrayList<>();
-    for (Object raw : items) {
-      out.add(read.apply(new Item(fn, raw)));
-    }
-    return out;
   }
 
   /**

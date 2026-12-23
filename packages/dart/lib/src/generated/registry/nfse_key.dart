@@ -24,15 +24,15 @@ Map<String, Object?> _jsonNfseKeyInfo(nfse_key.NfseKeyInfo r) => {
 /// The entries of nfseKey, by function id.
 final Map<String, Entry> nfseKeyEntries = {
   'nfseKey.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'nfseKey.isValid', 'value');
     return nfse_key.isValid(arg0);
   },
   'nfseKey.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'nfseKey.parse', 'value');
     return nfse_key.parse(arg0);
   },
   'nfseKey.getInfo': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'nfseKey.getInfo', 'value');
     final result = nfse_key.getInfo(arg0);
     return _jsonNfseKeyInfo(result);
   },

@@ -94,28 +94,36 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cfop::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = cfop::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = cfop::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "get" => {
-            let value = request.text(0)?;
-            let result = cfop::get(value);
-            Ok(result.as_ref().map(cfop_cfop_info).into())
-        }
+        "isValid" => call_cfop_is_valid(request),
+        "format" => call_cfop_format(request),
+        "parse" => call_cfop_parse(request),
+        "get" => call_cfop_get(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cfop_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cfop::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_cfop_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cfop::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cfop_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cfop::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cfop_get(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cfop::get(value);
+    Ok(result.as_ref().map(cfop_cfop_info).into())
 }
 
 fn cfop_cfop_info(item: &cfop::CfopInfo) -> Value {

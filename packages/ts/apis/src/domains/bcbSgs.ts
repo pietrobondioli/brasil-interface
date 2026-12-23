@@ -1,5 +1,6 @@
 import { BrasilInterfaceApiError, badArgument } from "../errors.js";
-import { type Client, type ClientOptions, clientOf, get, jsonOf, mismatch } from "../http.js";
+import { type Client, type ClientOptions, clientOf, get, jsonOf } from "../http.js";
+import { mismatch } from "../reply.js";
 import { DAY, isoDate, parseDay, tenYearsLater } from "../isoDate.js";
 
 /** One value of an SGS series. `value` is a decimal string, kept exact. */

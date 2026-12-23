@@ -7,6 +7,7 @@ use std::sync::LazyLock;
 mod bank;
 mod bcb_sgs;
 mod boleto;
+mod brasil_api;
 mod caepf;
 mod cei;
 mod cep;
@@ -115,6 +116,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     bank::DOMAINS,
     bcb_sgs::DOMAINS,
     boleto::DOMAINS,
+    brasil_api::DOMAINS,
     caepf::DOMAINS,
     cei::DOMAINS,
     cep::DOMAINS,
@@ -157,6 +159,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     bank::COMMANDS,
     bcb_sgs::COMMANDS,
     boleto::COMMANDS,
+    brasil_api::COMMANDS,
     caepf::COMMANDS,
     cei::COMMANDS,
     cep::COMMANDS,
@@ -199,6 +202,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     bank::MCP_MEMBERS,
     bcb_sgs::MCP_MEMBERS,
     boleto::MCP_MEMBERS,
+    brasil_api::MCP_MEMBERS,
     caepf::MCP_MEMBERS,
     cei::MCP_MEMBERS,
     cep::MCP_MEMBERS,
@@ -344,6 +348,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "bank" => bank::call(op, request),
         "bcbSgs" => bcb_sgs::call(op, request),
         "boleto" => boleto::call(op, request),
+        "brasilApi" => brasil_api::call(op, request),
         "caepf" => caepf::call(op, request),
         "cei" => cei::call(op, request),
         "cep" => cep::call(op, request),

@@ -33,11 +33,13 @@ pub const MCP_MEMBERS: &[McpMember] = &[McpMember {
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = csosn::is_valid(value);
-            Ok(Value::from(result))
-        }
+        "isValid" => call_csosn_is_valid(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_csosn_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = csosn::is_valid(value);
+    Ok(Value::from(result))
 }

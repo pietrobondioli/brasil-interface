@@ -9,9 +9,6 @@ use std::process::{Child, Command, Stdio};
 
 use serde_json::Value;
 
-/// The domains with recorded requests.
-pub const NETWORK: [&str; 2] = ["bcbSgs", "ibge"];
-
 /// The repo root. Mutation tests run in a copy of the workspace, so they name it.
 pub fn repo_root() -> PathBuf {
     std::env::var_os("BRASIL_REPO_ROOT").map_or_else(
@@ -27,12 +24,19 @@ pub fn cases(dir: &str) -> Result<Vec<Value>, Box<dyn Error>> {
     let mut all = Vec::new();
     for entry in fs::read_dir(repo_root().join(dir))? {
         let doc: Value = serde_json::from_str(&fs::read_to_string(entry?.path())?)?;
+        let package = get(&doc, "package").clone();
         all.extend(
             get(&doc, "cases")
                 .as_array()
                 .ok_or("cases")?
                 .iter()
-                .cloned(),
+                .map(|case| {
+                    let mut case = case.clone();
+                    if let Some(map) = case.as_object_mut() {
+                        map.insert("package".to_string(), package.clone()); // core or apis: a split domain has both (DEC-3)
+                    }
+                    case
+                }),
         );
     }
     all.retain(|case| {

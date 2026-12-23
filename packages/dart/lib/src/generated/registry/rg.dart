@@ -13,19 +13,19 @@ const Map<String, List<String>> rgDeclared = {
 /// The entries of rg, by function id.
 final Map<String, Entry> rgEntries = {
   'rg.isValid': (a, o) {
-    final arg0 = a[0]! as String;
-    final arg1 = a[1]! as String;
+    final arg0 = readText(a, 0, 'rg.isValid', 'value');
+    final arg1 = readText(a, 1, 'rg.isValid', 'uf');
     final checkDigit = o.read('checkDigit', true);
     return rg.isValid(arg0, arg1, checkDigit: checkDigit);
   },
   'rg.format': (a, o) {
-    final arg0 = a[0]! as String;
-    final arg1 = a[1]! as String;
+    final arg0 = readText(a, 0, 'rg.format', 'value');
+    final arg1 = readText(a, 1, 'rg.format', 'uf');
     return rg.format(arg0, arg1);
   },
   'rg.parse': (a, o) {
-    final arg0 = a[0]! as String;
-    final arg1 = a[1]! as String;
+    final arg0 = readText(a, 0, 'rg.parse', 'value');
+    final arg1 = readText(a, 1, 'rg.parse', 'uf');
     return rg.parse(arg0, arg1);
   },
   'rg.generate': (a, o) {

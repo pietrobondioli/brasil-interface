@@ -12,15 +12,15 @@ const Map<String, List<String>> cnoDeclared = {
 /// The entries of cno, by function id.
 final Map<String, Entry> cnoEntries = {
   'cno.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'cno.isValid', 'value');
     return cno.isValid(arg0);
   },
   'cno.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'cno.format', 'value');
     return cno.format(arg0);
   },
   'cno.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'cno.parse', 'value');
     return cno.parse(arg0);
   },
 };

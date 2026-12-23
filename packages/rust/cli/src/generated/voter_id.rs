@@ -100,33 +100,41 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let mode = match request.choice("mode", "permissive")? {
-                "permissive" => voter_id::Mode::Permissive,
-                "strict" => voter_id::Mode::Strict,
-                other => return Err(request.bad_choice("mode", other)),
-            };
-            let options = voter_id::IsValidOptions { mode };
-            let result = voter_id::is_valid_with(value, options);
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = voter_id::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let result = voter_id::generate();
-            Ok(Value::from(result))
-        }
-        "getInfo" => {
-            let value = request.text(0)?;
-            let result = voter_id::get_info(value)?;
-            Ok(voter_id_voter_id_info(&result))
-        }
+        "isValid" => call_voter_id_is_valid(request),
+        "parse" => call_voter_id_parse(request),
+        "generate" => Ok(call_voter_id_generate()),
+        "getInfo" => call_voter_id_get_info(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_voter_id_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let mode = match request.choice("mode", "permissive")? {
+        "permissive" => voter_id::Mode::Permissive,
+        "strict" => voter_id::Mode::Strict,
+        other => return Err(request.bad_choice("mode", other)),
+    };
+    let options = voter_id::IsValidOptions { mode };
+    let result = voter_id::is_valid_with(value, options);
+    Ok(Value::from(result))
+}
+
+fn call_voter_id_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = voter_id::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_voter_id_generate() -> Value {
+    let result = voter_id::generate();
+    Value::from(result)
+}
+
+fn call_voter_id_get_info(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = voter_id::get_info(value)?;
+    Ok(voter_id_voter_id_info(&result))
 }
 
 fn voter_id_voter_id_info(item: &voter_id::VoterIdInfo) -> Value {

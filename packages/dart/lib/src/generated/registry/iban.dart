@@ -21,19 +21,19 @@ Map<String, Object?> _jsonIbanInfo(iban.IbanInfo r) => {
 /// The entries of iban, by function id.
 final Map<String, Entry> ibanEntries = {
   'iban.isValid': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'iban.isValid', 'value');
     return iban.isValid(arg0);
   },
   'iban.format': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'iban.format', 'value');
     return iban.format(arg0);
   },
   'iban.parse': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'iban.parse', 'value');
     return iban.parse(arg0);
   },
   'iban.getInfo': (a, o) {
-    final arg0 = a[0]! as String;
+    final arg0 = readText(a, 0, 'iban.getInfo', 'value');
     final result = iban.getInfo(arg0);
     return _jsonIbanInfo(result);
   },

@@ -62,22 +62,26 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "format" => {
-            let value = request.text(0)?;
-            let result = currency::format(value)?;
-            Ok(Value::from(result))
-        }
-        "convertToWords" => {
-            let value = request.text(0)?;
-            let fourteen = match request.choice("fourteen", "quatorze")? {
-                "quatorze" => currency::Fourteen::Quatorze,
-                "catorze" => currency::Fourteen::Catorze,
-                other => return Err(request.bad_choice("fourteen", other)),
-            };
-            let options = currency::ConvertToWordsOptions { fourteen };
-            let result = currency::convert_to_words_with(value, options)?;
-            Ok(Value::from(result))
-        }
+        "format" => call_currency_format(request),
+        "convertToWords" => call_currency_convert_to_words(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_currency_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = currency::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_currency_convert_to_words(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let fourteen = match request.choice("fourteen", "quatorze")? {
+        "quatorze" => currency::Fourteen::Quatorze,
+        "catorze" => currency::Fourteen::Catorze,
+        other => return Err(request.bad_choice("fourteen", other)),
+    };
+    let options = currency::ConvertToWordsOptions { fourteen };
+    let result = currency::convert_to_words_with(value, options)?;
+    Ok(Value::from(result))
 }

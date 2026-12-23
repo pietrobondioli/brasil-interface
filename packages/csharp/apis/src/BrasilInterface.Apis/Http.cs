@@ -157,7 +157,7 @@ internal static class Http
     }
 
     /// <summary>GET with the retries. Gives a 2xx or 404 reply, and raises for anything else.</summary>
-    internal static async Task<Reply> GetAsync(HttpClient http, Client client, string path, CancellationToken cancellationToken)
+    internal static async Task<Reply> GetAsync(HttpClient http, Client client, string path, CancellationToken cancellationToken, Refusal? refusal = null)
     {
         for (int attempt = 0; ; attempt++)
         {
@@ -170,7 +170,9 @@ internal static class Http
                     return reply;
                 }
 
-                failure = new BrasilInterfaceApiException(ApiErrorKind.Upstream, client.Fn, "C-ERR-2", $"{client.Fn}: HTTP {reply.Status}");
+                failure = reply.Status == 400 && refusal is not null
+                    ? new BrasilInterfaceApiException(ApiErrorKind.InvalidInput, client.Fn, refusal.Rule, $"{client.Fn}: refused by the service", field: refusal.Field)
+                    : new BrasilInterfaceApiException(ApiErrorKind.Upstream, client.Fn, "C-ERR-2", $"{client.Fn}: HTTP {reply.Status}");
                 if (!RetryStatus.Contains(reply.Status))
                 {
                     throw failure;
@@ -205,9 +207,9 @@ internal static class Http
     }
 
     /// <summary>The JSON of a 2xx reply. A 404 raises not_found.</summary>
-    internal static async Task<JsonElement?> GetJsonAsync(HttpClient http, Client client, string path, CancellationToken cancellationToken)
+    internal static async Task<JsonElement?> GetJsonAsync(HttpClient http, Client client, string path, CancellationToken cancellationToken, Refusal? refusal = null)
     {
-        Reply reply = await GetAsync(http, client, path, cancellationToken).ConfigureAwait(false);
+        Reply reply = await GetAsync(http, client, path, cancellationToken, refusal).ConfigureAwait(false);
         if (reply.Status == 404)
         {
             throw new BrasilInterfaceApiException(ApiErrorKind.NotFound, client.Fn, "C-ERR-2", $"{client.Fn}: HTTP 404");
@@ -215,4 +217,15 @@ internal static class Http
 
         return JsonOf(reply.Text);
     }
+
+    /// <summary>The record of a 2xx reply, or null for a 404 reply (C-NULL-1). Any other status raises.</summary>
+    internal static async Task<T?> RecordOr404Async<T>(HttpClient http, Client client, string path, Func<Item, T> read, CancellationToken cancellationToken, Refusal? refusal = null)
+        where T : class
+    {
+        Reply reply = await GetAsync(http, client, path, cancellationToken, refusal).ConfigureAwait(false);
+        return reply.Status == 404 ? null : read(new Item(client.Fn, JsonOf(reply.Text)));
+    }
 }
+
+/// <summary>A 400 the service sends for the value the caller gave: invalid_input naming the field and the rule (brasilApi.R2).</summary>
+internal sealed record Refusal(string Field, string Rule);

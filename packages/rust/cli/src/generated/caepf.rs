@@ -75,21 +75,27 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = caepf::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let result = caepf::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = caepf::parse(value)?;
-            Ok(Value::from(result))
-        }
+        "isValid" => call_caepf_is_valid(request),
+        "format" => call_caepf_format(request),
+        "parse" => call_caepf_parse(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_caepf_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = caepf::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_caepf_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = caepf::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_caepf_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = caepf::parse(value)?;
+    Ok(Value::from(result))
 }

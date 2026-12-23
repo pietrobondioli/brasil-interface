@@ -143,36 +143,46 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cpf::is_valid(value);
-            Ok(Value::from(result))
-        }
-        "format" => {
-            let value = request.text(0)?;
-            let obfuscate = request.flag("obfuscate")?;
-            let options = cpf::FormatOptions { obfuscate };
-            let result = cpf::format_with(value, options)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = cpf::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "generate" => {
-            let formatted = request.flag("formatted")?;
-            let options = cpf::GenerateOptions { formatted };
-            let result = cpf::generate_with(options);
-            Ok(Value::from(result))
-        }
-        "getInfo" => {
-            let value = request.text(0)?;
-            let result = cpf::get_info(value)?;
-            Ok(cpf_cpf_info(&result))
-        }
+        "isValid" => call_cpf_is_valid(request),
+        "format" => call_cpf_format(request),
+        "parse" => call_cpf_parse(request),
+        "generate" => call_cpf_generate(request),
+        "getInfo" => call_cpf_get_info(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cpf_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cpf::is_valid(value);
+    Ok(Value::from(result))
+}
+
+fn call_cpf_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let obfuscate = request.flag("obfuscate")?;
+    let options = cpf::FormatOptions { obfuscate };
+    let result = cpf::format_with(value, options)?;
+    Ok(Value::from(result))
+}
+
+fn call_cpf_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cpf::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cpf_generate(request: &Request) -> Result<Value, Failure> {
+    let formatted = request.flag("formatted")?;
+    let options = cpf::GenerateOptions { formatted };
+    let result = cpf::generate_with(options);
+    Ok(Value::from(result))
+}
+
+fn call_cpf_get_info(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cpf::get_info(value)?;
+    Ok(cpf_cpf_info(&result))
 }
 
 fn cpf_cpf_info(item: &cpf::CpfInfo) -> Value {

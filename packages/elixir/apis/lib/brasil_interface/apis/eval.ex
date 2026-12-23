@@ -87,8 +87,13 @@ defmodule BrasilInterface.Apis.Eval do
       {atom, :string} -> {atom, value}
       {atom, :seconds} when is_number(value) -> {atom, round(value * 1000)}
       {atom, :seconds} -> {atom, value}
+      {atom, values} -> {atom, enum(values, value)}
     end
   end
+
+  # An enum value becomes the atom of the same text. Any other value stays as it is, and the library
+  # refuses it as invalid_argument (C-OPT-2).
+  defp enum(values, value), do: Enum.find(values, value, &(Atom.to_string(&1) == value))
 
   defp to_json(%_struct{} = struct) do
     struct

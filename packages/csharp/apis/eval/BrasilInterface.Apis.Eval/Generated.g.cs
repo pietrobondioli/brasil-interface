@@ -16,12 +16,16 @@ internal static class Registry
     internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> DeclaredOptions =
         Merge<IReadOnlyList<string>>(
             BcbSgsRegistry.DeclaredOptions,
+            BrasilApiRegistry.DeclaredOptions,
+            CepRegistry.DeclaredOptions,
             IbgeRegistry.DeclaredOptions
         );
 
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, Task<object?>>> Calls =
         Merge<Func<JsonElement, Task<object?>>>(
             BcbSgsRegistry.Calls,
+            BrasilApiRegistry.Calls,
+            CepRegistry.Calls,
             IbgeRegistry.Calls
         );
 

@@ -19,6 +19,18 @@ final class Readers
     }
 
     /** @param array<mixed> $given */
+    public static function text(string $fn, array $given, string $name, string $default): string
+    {
+        $value = array_key_exists($name, $given) ? $given[$name] : $default;
+
+        if (is_string($value)) {
+            return $value;
+        }
+
+        throw \BrasilInterface\Apis\BrasilInterfaceApiException::badArgument($fn, $name, "C-OPT-2", "{$name} must be a string");
+    }
+
+    /** @param array<mixed> $given */
     public static function optionalText(string $fn, array $given, string $name, ?string $default): ?string
     {
         $value = array_key_exists($name, $given) ? $given[$name] : $default;

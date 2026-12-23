@@ -56,6 +56,18 @@ defmodule BrasilInterface.Apis.Error do
     }
 
   @doc false
+  # The error for a value the rules or the service refuse: `field` is its spec name (C-ERR-3).
+  @spec bad_input(String.t(), String.t(), String.t(), String.t()) :: t()
+  def bad_input(function, field, rule, message),
+    do: %__MODULE__{
+      kind: :invalid_input,
+      function: function,
+      message: message,
+      rule: rule,
+      field: field
+    }
+
+  @doc false
   # The error clause raises, so the spec names only the success tuple (dialyzer, underspecs).
   @spec unwrap!({:ok, value}) :: value when value: term()
   def unwrap!({:ok, value}), do: value

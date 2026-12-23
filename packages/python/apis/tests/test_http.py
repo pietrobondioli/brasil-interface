@@ -304,7 +304,9 @@ def test_a_body_that_trickles_in_is_cut_off_at_the_timeout(
 
     port = raw_server(trickle)
     started = time.monotonic()
-    err = failure(lambda: get(client(f"http://127.0.0.1:{port}", 0.5), "/x", len(http.WAITS)))
+    err = failure(
+        lambda: get(client(f"http://127.0.0.1:{port}", 0.5), "/x", attempt=len(http.WAITS)),
+    )
     assert err.kind is ApiErrorKind.TIMEOUT
     assert time.monotonic() - started < TRICKLE_LIMIT
 
@@ -315,7 +317,7 @@ def test_a_closed_port_is_a_network_error() -> None:
     probe.bind(("127.0.0.1", 0))
     port = probe.getsockname()[1]
     probe.close()
-    err = failure(lambda: get(client(f"http://127.0.0.1:{port}"), "/x", len(http.WAITS)))
+    err = failure(lambda: get(client(f"http://127.0.0.1:{port}"), "/x", attempt=len(http.WAITS)))
     assert (err.kind, err.rule) == (ApiErrorKind.NETWORK, "C-ERR-2")
 
 

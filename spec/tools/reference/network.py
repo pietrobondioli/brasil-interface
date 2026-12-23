@@ -76,17 +76,17 @@ def base_url(opts: dict[str, Any], default: str) -> str:
     return url.removesuffix("/")
 
 
-def get(http: Http, url: str) -> tuple[int, JSON]:
-    """GET with C-NET-3 retries. Returns (status, body) for 2xx and 404; raises the C-ERR-2 kind otherwise.
+def get(http: Http, url: str, also: tuple[int, ...] = ()) -> tuple[int, JSON]:
+    """GET with C-NET-3 retries. Returns (status, body) for 2xx, 404 and the statuses in `also`.
 
-    `upstream` for a 3xx, which is never followed (C-NET-6).
+    Any other status raises its C-ERR-2 kind: `upstream` for a 3xx, which is never followed (C-NET-6).
     """
     status, _, body = http("GET", url)
     for _ in range(MAX_RETRIES):
         if status not in RETRY:
             break
         status, _, body = http("GET", url)
-    if OK_FIRST <= status < OK_END or status == NOT_FOUND:
+    if OK_FIRST <= status < OK_END or status == NOT_FOUND or status in also:
         return status, body
     if status == RATE_LIMITED:
         raise RefError(kind="rate_limited")
