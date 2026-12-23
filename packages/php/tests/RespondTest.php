@@ -204,6 +204,15 @@ final class RespondTest extends TestCase
         );
     }
 
+    /** A numeric field name is an integer key in PHP, and it still goes to the error as the string it was. */
+    public function testANumericUnknownRecordFieldIsNamedAsAString(): void
+    {
+        $line = Respond::line('{"fn":"pixCode.build","args":[{"pixKey":"k","merchantName":"A","merchantCity":"B","7":"1"}]}');
+        self::assertIsArray($line['error'] ?? null);
+        self::assertSame('invalid_argument', $line['error']['kind'] ?? null);
+        self::assertSame('7', $line['error']['field'] ?? null);
+    }
+
     public function testAnUnknownFunctionWithOptionsIsACrash(): void
     {
         self::assertSame(
