@@ -9,8 +9,8 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
- * The business days of one scope (date.R17). Each year's holidays are read once per call, when
- * the walk first reaches that year (DEC-261).
+ * The business days of one scope (date.R17). Each year's holidays are read once per call, when the
+ * walk first reaches that year (DEC-261).
  */
 final class BusinessDays {
   private final List<BrDate.HolidayRow> rows;
