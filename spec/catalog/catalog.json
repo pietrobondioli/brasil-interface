@@ -22,7 +22,7 @@
   },
   {
    "id": "cli.explain",
-   "command": "brasili explain <domain> <value>",
+   "command": "brasili explain <domain> <value> [uf]",
    "covers": "step-by-step check-digit calculation with rule ids",
    "status": "ship",
    "hold": null,
@@ -83,7 +83,7 @@
   },
   {
    "id": "mcp.inspect",
-   "covers": "every function of kind inspect",
+   "covers": "every function of kind inspect, and cli.explain as the op explain",
    "status": "ship",
    "hold": null,
    "doc": "pending",

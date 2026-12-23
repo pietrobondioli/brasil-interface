@@ -70,6 +70,20 @@ fn a_closed_pipe_ends_a_single_result_quietly() -> TestResult {
     Ok(())
 }
 
+#[test]
+fn a_closed_pipe_ends_explain_quietly() -> TestResult {
+    let calls: [&[&str]; 4] = [
+        &["explain", "cpf", "529.982.247-25"],
+        &["explain", "cpf", "529.982.247-25", "--json"],
+        &["explain", "cpf", "529.982.247-26"],
+        &["explain", "cpf", "12", "--json"],
+    ];
+    for args in calls {
+        assert_quiet(&into_closed_pipe(args, b"")?);
+    }
+    Ok(())
+}
+
 #[cfg(unix)]
 #[test]
 fn a_write_error_that_is_not_a_closed_pipe_exits_1() -> TestResult {

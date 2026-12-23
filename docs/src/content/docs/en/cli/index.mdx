@@ -108,6 +108,43 @@ brasili data export banks --format json | jq .provenance
 
 A list cell, such as the NCM codes of a CEST entry, is one CSV field with its entries joined by `;`, and a JSON array in JSON. A missing value is an empty CSV field and `null` in JSON. The CBO table (CC BY-ND 3.0) is exported unchanged, and its notice comes with it in both formats.
 
+## Check digits step by step (`explain`)
+
+`brasili explain <domain> <value>` shows how each check digit is calculated: the characters, their values, the weights, the products, the sum, the remainder, any exception, the digit expected and the digit found. Each step has the id of its rule in the spec.
+
+```sh
+brasili explain cnpj 12.ABC.345/01DE-35
+```
+
+```text
+cnpj 12ABC34501DE35
+
+Check digit at position 13
+  cnpj.R4          a letter counts as its ASCII code minus 48 (A = 17, Z = 42)
+  cnpj.R5          each value times its weight
+    position     1    2    3    4    5    6    7    8    9   10   11   12
+    character    1    2    A    B    C    3    4    5    0    1    D    E
+    value        1    2   17   18   19    3    4    5    0    1   20   21
+    weight       5    4    3    2    9    8    7    6    5    4    3    2
+    product      5    8   51   36  171   24   28   30    0    4   60   42
+
+  cnpj.R5          sum = 459
+  cnpj.R5          459 mod 11 = 8
+  cnpj.R5          11 - 8 = 3
+  cnpj.R5          expected 3, found 3: ok
+...
+valid
+```
+
+- Domains: `boleto`, `caepf`, `cei`, `certidao`, `cnh`, `cno`, `cnpj`, `cns`, `cpf`, `credit-card`, `gtin`, `iban`, `ie`, `isbn`, `legal-process`, `nfe-key`, `nfse-key`, `pis`, `pix-code`, `pix-key`, `renavam`, `rg`, `suframa`, `vin`, `voter-id`.
+- `ie` and `rg` depend on the state, which comes after the value: `brasili explain ie 110.042.490.114 SP`.
+- `iban`, `legal-process` and `certidao` use mod 97, and `pix-code` a CRC. They have no weights: the table shows the remainder or the CRC after each character.
+- `vin` is explained in `strict` mode, the only one that checks the digit. `isValid` is permissive by default, so it can accept a VIN that `explain` calls not valid. The text and the JSON field `mode` say so.
+- When an earlier check digit is wrong, the next one is still calculated from the digit written, and the text says so.
+- `--json` gives the same facts, in `returns`.
+
+It exits `0` for a valid value. A wrong check digit prints every step and exits `1`. A value of the wrong form prints the library's error and exits `1`. A domain with no check digit exits `2` with the list of domains.
+
 ## Exit codes
 
 | Code | Meaning |

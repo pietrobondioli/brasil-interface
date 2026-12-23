@@ -7,8 +7,12 @@
 //! assert_eq!(certidao::get_info("123456.2.0000001-88").unwrap().book, "2");
 //! ```
 
+use std::iter::once;
+
 use crate::Error;
+use crate::check::mod97_pair;
 use crate::error::{bad_check_digit, invalid_input};
+use crate::explain::{Outcome, Recorder, Trace};
 use crate::norm::{bounded, mask};
 
 const MASK: &str = "dddddd.d.ddddddd-dd";
@@ -66,14 +70,15 @@ fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
     Ok(trimmed.to_string())
 }
 
-/// The check digits DD of the 14-digit number `n` (`certidao.R4`): 98 - ((n x 100) mod 97), as two
-/// digits.
-fn check_digits(n: &str) -> String {
-    let r = n
-        .bytes()
-        .fold(0, |r, b| (r * 10 + u32::from(b - b'0')) % 97);
-    let dd = 98 - (3 * r) % 97;
-    format!("{dd:02}")
+/// Whether the last two digits of `s` are the check digits of the first 14: `98 - (N * 100) mod 97`,
+/// two digits (`certidao.R4`).
+fn holds(s: &str, t: &mut impl Trace) -> bool {
+    let (head, check) = s.split_at(14);
+    let digits = head.chars().filter_map(|c| c.to_digit(10));
+    let expected = mod97_pair(t, "certidao.R4", (1..).zip(digits));
+    let ok = check.parse() == Ok(expected);
+    let accepted = once(expected).map(|dd| format!("{dd:02}"));
+    t.digit("certidao.R4", 15..=16, accepted, ok)
 }
 
 /// Mask a CNM as `CCCCCC.L.NNNNNNN-DD` (`certidao.R6`). Checks the shape and the book, not the check
@@ -97,6 +102,13 @@ pub fn parse(value: &str) -> Result<String, Error> {
     canonical("certidao.parse", value)
 }
 
+/// The steps of the check, for `brasili explain`.
+pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
+    let s = canonical("certidao.explain", value)?;
+    let ok = holds(&s, t);
+    Ok((s, ok))
+}
+
 /// The four fields of a valid CNM (`certidao.R8`).
 ///
 /// # Errors
@@ -105,8 +117,7 @@ pub fn parse(value: &str) -> Result<String, Error> {
 /// not the value `certidao.R4` gives.
 pub fn get_info(value: &str) -> Result<CertidaoInfo, Error> {
     let s = canonical("certidao.getInfo", value)?;
-    let (head, check) = s.split_at(14);
-    if check_digits(head) != check {
+    if !holds(&s, &mut ()) {
         return Err(bad_check_digit("certidao.getInfo", "certidao.R4"));
     }
     let (cns, rest) = s.split_at(6);
