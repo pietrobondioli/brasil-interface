@@ -113,6 +113,13 @@ jobs:
         with:
           name: mutation-${{ matrix.unit }}${{ matrix.part && format('-{0}', matrix.part) || '' }}
           path: results/
+      - name: List the surviving mutants of the unit (a full run on a branch)
+        if: github.ref != 'refs/heads/main' && inputs.full
+        env:
+          DIR: ${{ matrix.dir }}
+        run: |
+          mapfile -t files < <(git ls-files "$DIR")
+          python3 -I scripts/mutation_survivors.py "$DIR" "${files[@]}" >> "$GITHUB_STEP_SUMMARY"
       - name: make mutation on the changed code, and list its survivors
         if: github.ref != 'refs/heads/main' && !inputs.full
         env:
