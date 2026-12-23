@@ -1,0 +1,6 @@
+module BrasilInterface
+  module Nbs
+    SHAPE: Normalise::Shape
+    MASK: String
+  end
+end

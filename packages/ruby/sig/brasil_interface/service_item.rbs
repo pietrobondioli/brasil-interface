@@ -1,0 +1,13 @@
+module BrasilInterface
+  module ServiceItem
+    class ServiceItemInfo < Data
+      attr_reader code: String
+      attr_reader description: String
+
+      def self.new: (code: String, description: String) -> instance
+    end
+
+    def self?.valid?: (value) -> bool
+    def self?.get: (value) -> ServiceItemInfo?
+  end
+end
