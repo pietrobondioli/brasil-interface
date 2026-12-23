@@ -25,8 +25,6 @@ public class TextTests
     public void LeavesAFirstCharacterThatIsNotALetterOfTheTable()
     {
         Assert.Equal(Astral + "a", Text.Capitalize(Astral + "a"));
-        Assert.Equal("\ud800a", Text.Capitalize("\ud800a"));
-        Assert.Equal("\ud800", Text.Capitalize("\ud800"));
     }
 
     [Theory]
@@ -59,13 +57,15 @@ public class TextTests
         Assert.Equal("text.R5", remove.Rule);
     }
 
-    [Theory]
-    [InlineData("\uD800a")]
-    [InlineData("a\uDC00")]
-    public void ALoneSurrogateIsNotText(string value)
+    // A Fact, not a Theory: xUnit serializes InlineData during discovery and turns a lone surrogate into U+FFFD.
+    [Fact]
+    public void ALoneSurrogateIsNotText()
     {
-        Assert.Equal(ErrorKind.InvalidInput, Assert.Throws<BrasilInterfaceException>(() => Text.Capitalize(value)).Kind);
-        Assert.Equal(ErrorKind.InvalidInput, Assert.Throws<BrasilInterfaceException>(() => Text.RemoveAccents(value)).Kind);
+        foreach (string value in new[] { "\uD800a", "a\uDC00" })
+        {
+            Assert.Equal(ErrorKind.InvalidInput, Assert.Throws<BrasilInterfaceException>(() => Text.Capitalize(value)).Kind);
+            Assert.Equal(ErrorKind.InvalidInput, Assert.Throws<BrasilInterfaceException>(() => Text.RemoveAccents(value)).Kind);
+        }
     }
 
     [Fact]
