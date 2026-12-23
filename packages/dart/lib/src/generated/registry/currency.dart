@@ -31,7 +31,13 @@ final Map<String, Entry> currencyEntries = {
     return currency.convertToWords(arg0, fourteen: fourteen);
   },
   'currency.parse': (a, o) {
-    final arg0 = readText(a, 0, 'currency.parse', 'value');
+    final arg0 = readText(
+      a,
+      0,
+      'currency.parse',
+      'value',
+      rule: 'currency.R20',
+    );
     return currency.parse(arg0);
   },
 };

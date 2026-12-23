@@ -39,14 +39,20 @@ const Map<String, List<String>> declared = {
 
 /// Argument [i] of [fn] as text. A missing argument, or one that is not a
 /// string, is `invalid_input` before the call (C-NORM-1).
-String readText(List<Object?> a, int i, String fn, String field) {
+String readText(
+  List<Object?> a,
+  int i,
+  String fn,
+  String field, {
+  String rule = 'C-NORM-1',
+}) {
   final value = i < a.length ? a[i] : null;
   if (value is String) return value;
   throw BrasilInterfaceApiException(
     ErrorKind.invalidInput,
     fn,
     '$fn: $field is not text',
-    rule: 'C-NORM-1',
+    rule: rule,
     field: field,
   );
 }

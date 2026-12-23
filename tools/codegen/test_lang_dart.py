@@ -355,7 +355,7 @@ def test_registry_area_imports_the_errors_only_when_a_record_reader_or_option_ch
 
 
 def test_registry_index_holds_the_one_text_reader_when_an_area_reads_text() -> None:
-    reader = "String readText(List<Object?> a, int i, String fn, String field) {"
+    reader = "String readText(\n  List<Object?> a,\n  int i,\n  String fn,\n  String field, {\n  String rule = 'C-NORM-1',\n}) {"
     assert reader in dart.registry(CORE, [make_domain([make_fn()])])
     assert reader not in dart.registry(CORE, [make_domain([make_fn(params=[{"name": "n", "type": "int"}])])])
 

@@ -33,6 +33,14 @@ PACKAGES = {
 WIDTH = 80  # dart format's default page width
 ENTRY_INDENT = 4  # a registry entry's body sits in a block, four spaces in
 SCALARS = {"string": "String", "bool": "bool", "decimal": "String", "date": "String", "uf": "String", "int": "int"}
+# The rule for a text argument that is not text: the domain's id where its library has one, else C-NORM-1 (readText).
+NOT_TEXT_RULE = {
+    "number.convertToWords": "number.R1",
+    "text.capitalize": "text.R5",
+    "text.removeAccents": "text.R5",
+    "currency.parse": "currency.R20",
+    "date.convertToWords": "date.R21",
+}
 
 
 def alias(d: model.Domain) -> str:
@@ -141,7 +149,8 @@ def argument_lines(fn: str, p: model.Param, i: int) -> list[str]:
     if record is not None:
         return [f"final arg{i} = _{names.camel(record)}(a[{i}]! as Map<String, Object?>, '{fn}');"]
     if SCALARS[p["type"]] == "String":
-        return fit(f"final arg{i} = readText(", ["a", str(i), f"'{fn}'", f"'{p['name']}'"], ");", WIDTH - ENTRY_INDENT)
+        rule = [f"rule: '{NOT_TEXT_RULE[fn]}'"] if fn in NOT_TEXT_RULE else []
+        return fit(f"final arg{i} = readText(", ["a", str(i), f"'{fn}'", f"'{p['name']}'", *rule], ");", WIDTH - ENTRY_INDENT)
     return [f"final arg{i} = a[{i}]! as {SCALARS[p['type']]};"]
 
 
@@ -150,14 +159,20 @@ def text_helper(p: Package) -> list[str]:
     return [
         "/// Argument [i] of [fn] as text. A missing argument, or one that is not a",
         "/// string, is `invalid_input` before the call (C-NORM-1).",
-        "String readText(List<Object?> a, int i, String fn, String field) {",
+        "String readText(",
+        "  List<Object?> a,",
+        "  int i,",
+        "  String fn,",
+        "  String field, {",
+        "  String rule = 'C-NORM-1',",
+        "}) {",
         "  final value = i < a.length ? a[i] : null;",
         "  if (value is String) return value;",
         f"  throw {p.error}(",
         "    ErrorKind.invalidInput,",
         "    fn,",
         "    '$fn: $field is not text',",
-        "    rule: 'C-NORM-1',",
+        "    rule: rule,",
         "    field: field,",
         "  );",
         "}",

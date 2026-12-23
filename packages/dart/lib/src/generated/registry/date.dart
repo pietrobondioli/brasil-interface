@@ -29,7 +29,13 @@ final Map<String, Entry> dateEntries = {
     return [for (final r in result) _jsonHoliday(r)];
   },
   'date.convertToWords': (a, o) {
-    final arg0 = readText(a, 0, 'date.convertToWords', 'value');
+    final arg0 = readText(
+      a,
+      0,
+      'date.convertToWords',
+      'value',
+      rule: 'date.R21',
+    );
     return date.convertToWords(arg0);
   },
 };
