@@ -11,6 +11,7 @@ mod brasil_api;
 mod caepf;
 mod cei;
 mod cep;
+mod certidao;
 mod cest;
 mod cfop;
 mod cid10;
@@ -48,6 +49,7 @@ mod renavam;
 mod rg;
 mod service_item;
 mod state;
+mod suframa;
 mod vin;
 mod voter_id;
 
@@ -126,6 +128,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     caepf::DOMAINS,
     cei::DOMAINS,
     cep::DOMAINS,
+    certidao::DOMAINS,
     cest::DOMAINS,
     cfop::DOMAINS,
     cid10::DOMAINS,
@@ -163,6 +166,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     rg::DOMAINS,
     service_item::DOMAINS,
     state::DOMAINS,
+    suframa::DOMAINS,
     vin::DOMAINS,
     voter_id::DOMAINS,
 ];
@@ -175,6 +179,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     caepf::COMMANDS,
     cei::COMMANDS,
     cep::COMMANDS,
+    certidao::COMMANDS,
     cest::COMMANDS,
     cfop::COMMANDS,
     cid10::COMMANDS,
@@ -212,6 +217,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     rg::COMMANDS,
     service_item::COMMANDS,
     state::COMMANDS,
+    suframa::COMMANDS,
     vin::COMMANDS,
     voter_id::COMMANDS,
 ];
@@ -224,6 +230,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     caepf::MCP_MEMBERS,
     cei::MCP_MEMBERS,
     cep::MCP_MEMBERS,
+    certidao::MCP_MEMBERS,
     cest::MCP_MEMBERS,
     cfop::MCP_MEMBERS,
     cid10::MCP_MEMBERS,
@@ -261,6 +268,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     rg::MCP_MEMBERS,
     service_item::MCP_MEMBERS,
     state::MCP_MEMBERS,
+    suframa::MCP_MEMBERS,
     vin::MCP_MEMBERS,
     voter_id::MCP_MEMBERS,
 ];
@@ -376,6 +384,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "caepf" => caepf::call(op, request),
         "cei" => cei::call(op, request),
         "cep" => cep::call(op, request),
+        "certidao" => certidao::call(op, request),
         "cest" => cest::call(op, request),
         "cfop" => cfop::call(op, request),
         "cid10" => cid10::call(op, request),
@@ -413,6 +422,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "rg" => rg::call(op, request),
         "serviceItem" => service_item::call(op, request),
         "state" => state::call(op, request),
+        "suframa" => suframa::call(op, request),
         "vin" => vin::call(op, request),
         "voterId" => voter_id::call(op, request),
         _ => Err(request.unknown()),

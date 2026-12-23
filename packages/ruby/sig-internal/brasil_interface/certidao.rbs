@@ -1,0 +1,14 @@
+module BrasilInterface
+  module Certidao
+    private def self.unmask: (value value) -> value
+    private def unmask: (value value) -> value
+    private def self.cnm: (String fn, value value) -> String
+    private def cnm: (String fn, value value) -> String
+    private def self.broken_rule: (value value) -> String
+    private def broken_rule: (value value) -> String
+    private def self.check_digits: (String n14) -> String
+    private def check_digits: (String n14) -> String
+    SHAPE: Normalise::Shape
+    MASK: String
+  end
+end

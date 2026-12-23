@@ -422,3 +422,13 @@ func TestPassportGenerateReturnsAValue(t *testing.T) {
 		t.Fatalf("passport.generate gave %v, want an 8-character string", got)
 	}
 }
+
+// TestSuframaGenerateReturnsAValue covers the suframa.generate entry: its only conformance case is a property the
+// runner does not call, so the entry runs only here.
+func TestSuframaGenerateReturnsAValue(t *testing.T) {
+	t.Parallel()
+	got := serve(t, map[string]any{"fn": "suframa.generate", argsKey: []any{}})
+	if v, ok := got["returns"].(string); !ok || len(v) != 9 || v[:2] == "00" {
+		t.Fatalf("suframa.generate gave %v, want a 9-digit string with no 00 prefix", got)
+	}
+}
