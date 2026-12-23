@@ -9,6 +9,8 @@ import (
 
 // Signature pins: each fails to build when a public function drifts from the spec.
 var (
-	_ func(string) (string, error) = cest.Format
-	_ func(string) (string, error) = cest.Parse
+	_ func(string) (string, error)   = cest.Format
+	_ func(string) (string, error)   = cest.Parse
+	_ func(string) bool              = cest.IsValid
+	_ func(string) (cest.Info, bool) = cest.Get
 )

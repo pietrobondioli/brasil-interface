@@ -5,3 +5,7 @@ typedef PinCestFormat = String Function(String value);
 const PinCestFormat pinCestFormat = cest.format;
 typedef PinCestParse = String Function(String value);
 const PinCestParse pinCestParse = cest.parse;
+typedef PinCestIsValid = bool Function(String value);
+const PinCestIsValid pinCestIsValid = cest.isValid;
+typedef PinCestGet = cest.CestInfo? Function(String value);
+const PinCestGet pinCestGet = cest.get;

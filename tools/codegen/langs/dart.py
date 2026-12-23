@@ -10,10 +10,11 @@ Hand-written code (domain libraries, src/, bin/eval.dart) is not generated. The 
 layout.
 """
 
-import textwrap
 from dataclasses import dataclass
 
 from tools.codegen import model, names
+from tools.codegen.langs._dart_layout import WIDTH, fit, literal
+from tools.codegen.langs._dart_tables import table_lines
 
 
 @dataclass(frozen=True)
@@ -30,7 +31,6 @@ PACKAGES = {
     "core": Package("packages/dart", "brasil_interface", is_async=False, error="BrasilInterfaceException"),
     "apis": Package("packages/dart/apis", "brasil_interface_apis", is_async=True, error="BrasilInterfaceApiException"),
 }
-WIDTH = 80  # dart format's default page width
 ENTRY_INDENT = 4  # a registry entry's body sits in a block, four spaces in
 SCALARS = {"string": "String", "bool": "bool", "decimal": "String", "date": "String", "uf": "String", "int": "int"}
 # The rule for a text argument that is not text: the domain's id where its library has one, else C-NORM-1 (readText).
@@ -70,15 +70,6 @@ def option_type(d: model.Domain, o: model.Option) -> str:
     if o.enum_values:
         return f"{alias(d)}.{names.pascal(o.name)}"
     return {"bool": "bool", "int": "Duration"}.get(o.type, "String?")
-
-
-def fit(head: str, items: list[str], tail: str, width: int = WIDTH) -> list[str]:
-    """Return `head items tail` on one line, or one item per line with trailing commas when it is too wide."""
-    one = f"{head}{', '.join(items)}{tail}"
-    if len(one) <= width:
-        return [one]
-    indent = " " * (len(head) - len(head.lstrip()))
-    return [head, *(f"{indent}  {x}," for x in items), f"{indent}{tail}"]
 
 
 def option_rule(d: model.Domain, f: model.Function, o: model.Option) -> str:
@@ -396,77 +387,6 @@ def pins_area(p: Package, d: model.Domain) -> str:
     """Return bin/generated/pins/<domain>.dart: one typed const per public function of one domain."""
     body = [line for f in d.functions for line in pin(p, d, f)]
     return "\n".join([f"// {model.HEADER}", *imports(p, [d]), "", *body, ""])
-
-
-def literal(v: str | list[str] | None) -> str:
-    """Return a table value as a Dart const: a string, a list of strings, or null."""
-    if isinstance(v, list):
-        return "[" + ", ".join(literal(x) for x in v) + "]"
-    if v is None:
-        return "null"
-    return f'"{v}"' if "'" in str(v) else f"'{v}'"
-
-
-def cell_lines(cell: str | None) -> list[str]:
-    """Return one cell as Dart literals. A value too long for a line splits into adjacent literals."""
-    text = literal(cell)
-    room = WIDTH - 6  # four spaces of indent, a comma, and a closing bracket's margin
-    if cell is None or len(text) <= room:
-        return [text]
-    size = WIDTH - 11  # a continuation line: 8 spaces of indent, the quotes and the comma
-    chunks: list[str] = []
-    rest = cell
-    while len(rest) > size:  # cut after a space, so adjacent literals keep a space between them (lint)
-        cut = rest.rfind(" ", 0, size) + 1
-        if cut == 0:
-            msg = f"dart table cell has no space to split at: {cell!r}"
-            raise ValueError(msg)
-        chunks.append(rest[:cut])
-        rest = rest[cut:]
-    return [literal(c) for c in [*chunks, rest]]
-
-
-def row_lines(row: list[str | None]) -> list[str]:
-    """Return one row of a record table; a row that does not fit a line gets one cell per line."""
-    flat = fit("  (", [literal(c) for c in row], "),")
-    if all(len(line) <= WIDTH for line in flat):
-        return flat
-    lines = ["  ("]
-    for c in row:
-        parts = cell_lines(c)
-        lines += [f"    {p}" if i == 0 else f"        {p}" for i, p in enumerate(parts)]  # dart format's indent
-        lines[-1] += ","
-    return [*lines, "  ),"]
-
-
-def table_lines(d: model.Domain, name: str, table: model.KeyTable | model.RowTable) -> list[str]:
-    """Return one table: a const map by key, or a const list of Dart records. An absent cell is null."""
-    var = names.camel(d.id) + names.pascal(name)
-    doc = f"/// {d.id} data `{name}` (rule {table.rule})."
-    if isinstance(table, model.KeyTable):
-        lists = any(isinstance(v, list) for v in table.values.values())
-        head = f"const Map<String, {'List<String>' if lists else 'String'}> {var} = {{"
-        rows = [f"  {literal(k)}: {literal(v)}," for k, v in table.values.items()]
-        return [doc, head, *rows, "};", ""]
-    cells = ["String?" if any(r[i] is None for r in table.rows) else "String" for i in range(len(table.columns))]
-    if len(cells) == 1:  # one column is a list of strings: Dart has no one-field record type, "(String)" is invalid
-        typ = f"List<{cells[0]}>"
-        rows = [f"  {literal(r[0])}," for r in table.rows]
-    else:
-        typ = f"List<({', '.join(cells)})>"
-        rows = [line for r in table.rows for line in row_lines(r)]
-    head = f"const {typ} {var} = ["
-    if len(head) > WIDTH:  # dart format keeps the name on its own line
-        head = f"const {typ}\n{var} = ["
-    columns = textwrap.wrap(f"/// Columns: {', '.join(table.columns)}.", WIDTH, subsequent_indent="/// ")
-    return [
-        doc,
-        *columns,
-        *head.split("\n"),
-        *rows,
-        "];",
-        "",
-    ]
 
 
 def render(domains: list[model.Domain]) -> dict[str, str]:

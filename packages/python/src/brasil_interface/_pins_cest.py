@@ -27,3 +27,25 @@ class PinCestParse(Protocol):
 
 
 pin_cest_parse: PinCestParse = cest.parse
+
+
+class PinCestIsValid(Protocol):
+    """Signature of cest.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_cest_is_valid: PinCestIsValid = cest.is_valid
+
+
+class PinCestGet(Protocol):
+    """Signature of cest.get. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> cest.CestInfo | None:
+        """Call the function."""
+        ...
+
+
+pin_cest_get: PinCestGet = cest.get
