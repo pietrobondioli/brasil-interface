@@ -126,13 +126,15 @@ class ClientTest {
   }
 
   @Test
-  void hostsWithUnderscoreAndIpv6LiteralsAreAccepted() {
-    assertEquals(
-        "http://my_host.example:8080",
-        clientWith("http://my_host.example:8080", Duration.ofSeconds(1)).baseUrl());
+  void ipv6LiteralsAreAcceptedAndAnUnderscoreHostIsRefused() {
     assertEquals(
         "http://[::1]:8080", clientWith("http://[::1]:8080", Duration.ofSeconds(1)).baseUrl());
     assertEquals("http://[::1]:8080/a", Http.wire("http://[::1]:8080/a"));
+    BrasilInterfaceApiException error =
+        assertThrows(
+            BrasilInterfaceApiException.class,
+            () -> clientWith("http://my_host.example:8080", Duration.ofSeconds(1)));
+    assertEquals(ApiErrorKind.INVALID_ARGUMENT, error.getKind());
   }
 
   @Test

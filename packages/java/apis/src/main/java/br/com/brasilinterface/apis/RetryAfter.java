@@ -21,17 +21,23 @@ final class RetryAfter {
   private static final Pattern SECONDS = Pattern.compile("[0-9]+");
   // The lookbehind keeps a long run inside the text linear.
   private static final Pattern SPACES_AROUND = Pattern.compile("^[ \\t]+|(?<![ \\t])[ \\t]+$");
-  // The three forms of RFC 9110, section 5.6.7. The weekday is not checked.
+  // The three forms of RFC 9110, section 5.6.7. The weekday is one of the seven names (DEC-344).
+  private static final String SHORT_DAY = "(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)";
+  private static final String LONG_DAY =
+      "(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)";
   private static final List<Pattern> HTTP_DATES =
       List.of(
           Pattern.compile(
-              "[A-Z][a-z]{2}, (?<day>[0-9]{2}) (?<month>[A-Z][a-z]{2}) (?<year>[0-9]{4})"
+              SHORT_DAY
+                  + ", (?<day>[0-9]{2}) (?<month>[A-Z][a-z]{2}) (?<year>[0-9]{4})"
                   + " (?<time>[0-9:]{8}) GMT"),
           Pattern.compile(
-              "[A-Z][a-z]{5,8}, (?<day>[0-9]{2})-(?<month>[A-Z][a-z]{2})-(?<year>[0-9]{2})"
+              LONG_DAY
+                  + ", (?<day>[0-9]{2})-(?<month>[A-Z][a-z]{2})-(?<year>[0-9]{2})"
                   + " (?<time>[0-9:]{8}) GMT"),
           Pattern.compile(
-              "[A-Z][a-z]{2} (?<month>[A-Z][a-z]{2}) (?<day>[ 0-9][0-9]) (?<time>[0-9:]{8})"
+              SHORT_DAY
+                  + " (?<month>[A-Z][a-z]{2}) (?<day>[ 0-9][0-9]) (?<time>[0-9:]{8})"
                   + " (?<year>[0-9]{4})"));
   // Fixed names: a locale never changes which month a name is.
   private static final List<String> MONTHS =

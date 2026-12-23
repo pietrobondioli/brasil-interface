@@ -60,16 +60,16 @@ public final class BcbPtax {
   }
 
   /**
-   * The currency code (bcbPtax.R1): text of at most 256 code points, trimmed, and three ASCII
-   * letters, upper-cased.
+   * The currency code (bcbPtax.R1): text of at most 256 code points (C-NORM-8), trimmed, and three
+   * ASCII letters, upper-cased.
    */
   private static String currencyOf(@Nullable String value) {
+    if (!Text.withinCap(value)) {
+      throw Http.invalidArgument(
+          FN, "currency", "C-NORM-8", FN + ": currency is over 256 code points");
+    }
     if (value == null || !Text.wellFormed(value)) {
       throw Http.invalidInput(FN, "currency", "bcbPtax.R1", FN + ": currency is not valid text");
-    }
-    if (!Text.withinCap(value)) {
-      throw Http.invalidInput(
-          FN, "currency", "bcbPtax.R1", FN + ": currency is over 256 code points");
     }
     String code = Text.trimmed(value);
     if (!THREE_LETTERS.matcher(code).matches()) {

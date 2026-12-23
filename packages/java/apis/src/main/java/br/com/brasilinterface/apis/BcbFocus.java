@@ -56,12 +56,12 @@ public final class BcbFocus {
 
   /** The indicator after trim (bcbFocus.R1): text of at most 256 code points, not empty. */
   private static String indicatorOf(@Nullable String value) {
+    if (!Text.withinCap(value)) {
+      throw Http.invalidArgument(
+          FN, "indicator", "C-NORM-8", FN + ": indicator is over 256 code points");
+    }
     if (value == null || !Text.wellFormed(value)) {
       throw Http.invalidInput(FN, "indicator", "bcbFocus.R1", FN + ": indicator is not valid text");
-    }
-    if (!Text.withinCap(value)) {
-      throw Http.invalidInput(
-          FN, "indicator", "bcbFocus.R1", FN + ": indicator is over 256 code points");
     }
     String text = Text.trimmed(value);
     if (text.isEmpty()) {

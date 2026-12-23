@@ -19,13 +19,11 @@ final class ReplyBody {
   private ReplyBody() {}
 
   /**
-   * The body handler: a 2xx or 404 body is kept up to the limit; any other body is dropped
-   * (DEC-340).
+   * The body handler: a 2xx or 404 body is kept up to the limit; any other body is dropped before
+   * it is read, so a body that never ends cannot hold the reply (DEC-340).
    */
   static HttpResponse.BodySubscriber<byte[]> handlerFor(HttpResponse.ResponseInfo info) {
-    return readsBody(info.statusCode())
-        ? new CappedBody()
-        : HttpResponse.BodySubscribers.replacing(new byte[0]);
+    return new CappedBody(readsBody(info.statusCode()) ? MAX : 0);
   }
 
   /**
@@ -38,19 +36,33 @@ final class ReplyBody {
 
   /** The bytes as a buffer, or null when they are over the limit (DEC-340). */
   static @Nullable ByteBuffer wrapped(byte @Nullable [] bytes) {
-    return bytes == null || bytes.length > MAX ? null : ByteBuffer.wrap(bytes);
+    return bytes == null ? null : ByteBuffer.wrap(bytes);
   }
 
-  /** Collects a 2xx body up to the limit. It completes with null when the body is over it. */
+  /**
+   * Collects a body up to {@code limit} bytes. It completes with null when the body is over it. A
+   * limit of 0 drops the body unread: it is cancelled before any byte is taken, and completes
+   * empty.
+   */
   private static final class CappedBody implements HttpResponse.BodySubscriber<byte[]> {
+    private final int limit;
     private final CompletableFuture<byte[]> body = new CompletableFuture<>();
     private final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
     private final CompletableFuture<Flow.Subscription> subscription = new CompletableFuture<>();
 
+    CappedBody(int limit) {
+      this.limit = limit;
+    }
+
     @Override
     public void onSubscribe(Flow.Subscription value) {
       subscription.complete(value);
-      value.request(Long.MAX_VALUE);
+      if (limit == 0) {
+        value.cancel();
+        body.complete(new byte[0]);
+      } else {
+        value.request(Long.MAX_VALUE);
+      }
     }
 
     @Override
@@ -60,7 +72,7 @@ final class ReplyBody {
         buffer.get(chunk);
         bytes.write(chunk, 0, chunk.length);
       }
-      if (bytes.size() > MAX) {
+      if (bytes.size() > limit) {
         subscription.join().cancel();
         body.complete(null);
       }

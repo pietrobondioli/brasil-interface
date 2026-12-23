@@ -1,8 +1,5 @@
 package br.com.brasilinterface.apis;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -11,11 +8,11 @@ import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
-import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.regex.Matcher;
@@ -38,14 +35,14 @@ final class Http {
   // A longer timeout is capped here: it is still far beyond any real request.
   private static final Duration LONGEST = Duration.ofSeconds(Integer.MAX_VALUE);
   private static final int MAX_PORT = 65_535;
-  // A socket timeout on the URL path comes this long after the deadline, so the caller's deadline
-  // is the one that answers.
-  private static final long SOCKET_GRACE_MILLIS = 1_000;
-  // The scheme in ASCII letters (DEC-349). The host is a name or an IPv6 literal, checked by its
-  // characters, not by a parser's grammar, so an underscore is allowed (DEC-350).
+  // The scheme in ASCII letters (DEC-349). The host is a name or an IPv6 literal, with no user info
+  // and no `%` (DEC-348). A port is 1 to 5 digits with no leading zero (DEC-350). The host is
+  // checked by its characters, so an underscore passes here and is refused by clientOf.
   private static final Pattern BASE_URL =
       Pattern.compile(
-          "(?i)(https?)://(\\[[0-9a-f:.]+]|[^/?#:\\[\\]]+)(?::([0-9]{1,5}))?(/[^?#]*)?");
+          "(?i)(https?)://(\\[[0-9a-f:.]+]|[^/?#:@%\\[\\]]+)(?::([1-9][0-9]{0,4}))?(/[^?#]*)?");
+  // A dot segment, written with a `.` or with `%2e` for each dot (DEC-348).
+  private static final Pattern DOT_SEGMENT = Pattern.compile("(?:\\.|%2[eE]){1,2}");
   // The characters java.net.URI refuses, and a % not followed by two hex digits (DEC-348).
   private static final Pattern REFUSED =
       Pattern.compile("[\"<>\\\\^`{|}\\[\\]]|%(?![0-9A-Fa-f]{2})");
@@ -96,6 +93,14 @@ final class Http {
           "C-NET-2",
           fn + ": baseUrl is not an absolute http or https URL with a host and no ? or #");
     }
+    // java.net.http cannot send a host that java.net.URI does not parse, an underscore (DEC-350).
+    if (URI.create(wire(root)).getHost() == null) {
+      throw invalidArgument(
+          fn,
+          "baseUrl",
+          "C-NET-2",
+          fn + ": baseUrl host has an underscore, which Java cannot send (DEC-350)");
+    }
     String agent = options.userAgent();
     if (!within(agent, ' ', '~') || agent.isBlank()) {
       throw invalidArgument(
@@ -113,19 +118,23 @@ final class Http {
   }
 
   /**
-   * Whether the text is an absolute http or https URL with a host and no query or fragment
-   * (C-NET-2), and a port of 1 to 65535 when it has one.
+   * Whether the text is an absolute http or https URL with a host and no query, fragment or
+   * backslash (C-NET-2), a port of 1 to 65535 when it has one, and no dot segment in its path
+   * (DEC-348).
    */
   private static boolean absolute(String text) {
     Matcher m = BASE_URL.matcher(text);
-    if (!m.matches()) {
+    if (!m.matches() || text.indexOf('\\') >= 0) {
       return false;
     }
-    if (m.group(3) == null) {
-      return true;
+    if (m.group(4) != null
+        && Arrays.stream(m.group(4).split("/"))
+            .anyMatch(segment -> DOT_SEGMENT.matcher(segment).matches())) {
+      return false;
     }
-    int port = Integer.parseInt(m.group(3));
-    return port >= 1 && port <= MAX_PORT;
+    // The digits are 1 to 5 and start above zero (DEC-350), so only the top of the range is
+    // checked.
+    return m.group(3) == null || Integer.parseInt(m.group(3)) <= MAX_PORT;
   }
 
   /**
@@ -266,15 +275,8 @@ final class Http {
   private static Reply request(Client client, String path) {
     String fn = client.fn();
     Duration limit = client.timeout().compareTo(LONGEST) > 0 ? LONGEST : client.timeout();
-    URI uri = URI.create(wire(client.baseUrl()) + path);
-    // java.net.http refuses a host that java.net.URI does not parse (an underscore):
-    // HttpURLConnection
-    // sends those. It resends a GET on a silent close too, as java.net.http does (DEC-99).
-    if (uri.getHost() == null) {
-      return viaUrlConnection(fn, uri, client.userAgent(), limit);
-    }
     HttpRequest request =
-        HttpRequest.newBuilder(uri)
+        HttpRequest.newBuilder(URI.create(wire(client.baseUrl()) + path))
             .header("accept", "application/json")
             .header("user-agent", client.userAgent())
             .GET()
@@ -284,11 +286,13 @@ final class Http {
         transport.sendAsync(request, ReplyBody::handlerFor);
     try {
       HttpResponse<byte[]> response = pending.get(limit.toNanos(), TimeUnit.NANOSECONDS);
+      // One Retry-After header is read. Two or more give no wait (DEC-343).
+      List<String> retryAfter = response.headers().allValues("retry-after");
       return reply(
           fn,
           new Raw(
               response.statusCode(),
-              response.headers().firstValue("retry-after").orElse(null),
+              retryAfter.size() == 1 ? retryAfter.get(0) : null,
               ReplyBody.wrapped(response.body())));
     } catch (TimeoutException e) {
       pending.cancel(true);
@@ -298,50 +302,6 @@ final class Http {
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
       throw error(ApiErrorKind.NETWORK, fn, "C-ERR-2", "interrupted", e);
-    }
-  }
-
-  /**
-   * The same GET through HttpURLConnection, which has no total deadline: it runs on its own thread
-   * and the caller stops waiting at the limit. The socket timeouts sit just past the limit, so the
-   * thread ends by itself soon after.
-   */
-  private static Reply viaUrlConnection(String fn, URI uri, String agent, Duration limit) {
-    FutureTask<Raw> exchange = new FutureTask<>(() -> urlExchange(uri, agent, limit));
-    Thread.ofVirtual().start(exchange);
-    try {
-      return reply(fn, exchange.get(limit.toNanos(), TimeUnit.NANOSECONDS));
-    } catch (TimeoutException e) {
-      exchange.cancel(true);
-      throw error(ApiErrorKind.TIMEOUT, fn, "C-ERR-2", "timeout", e);
-    } catch (ExecutionException e) {
-      throw error(ApiErrorKind.NETWORK, fn, "C-ERR-2", "network", e);
-    } catch (InterruptedException e) {
-      Thread.currentThread().interrupt();
-      throw error(ApiErrorKind.NETWORK, fn, "C-ERR-2", "interrupted", e);
-    }
-  }
-
-  private static Raw urlExchange(URI uri, String agent, Duration limit) throws IOException {
-    HttpURLConnection connection = (HttpURLConnection) uri.toURL().openConnection();
-    int millis = (int) Math.min(limit.toMillis() + SOCKET_GRACE_MILLIS, Integer.MAX_VALUE);
-    connection.setInstanceFollowRedirects(false);
-    connection.setConnectTimeout(millis);
-    connection.setReadTimeout(millis);
-    connection.setRequestProperty("accept", "application/json");
-    connection.setRequestProperty("user-agent", agent);
-    try {
-      int status = connection.getResponseCode();
-      String retryAfter = connection.getHeaderField("retry-after");
-      @Nullable ByteBuffer body = ByteBuffer.allocate(0);
-      if (ReplyBody.readsBody(status)) {
-        try (InputStream in = connection.getInputStream()) {
-          body = ReplyBody.wrapped(in.readNBytes(ReplyBody.MAX + 1));
-        }
-      }
-      return new Raw(status, retryAfter, body);
-    } finally {
-      connection.disconnect();
     }
   }
 
