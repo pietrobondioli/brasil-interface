@@ -5,7 +5,7 @@ Autor: Ministério do Trabalho e Emprego (MTE)
 Fonte: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/cbo2002-ocupacao.csv
 Licença: Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (CC BY-ND 3.0), https://creativecommons.org/licenses/by-nd/3.0/legalcode
 
-Alterações: nenhuma no conteúdo. As 2.694 linhas (código e título) estão na mesma ordem do arquivo do MTE. Mudou só o formato: codificação latin-1 para UTF-8, fim de linha CRLF para LF, e uma linha JSON por registro.
+Alterações: nenhuma no conteúdo. As 2.694 linhas (código e título) estão na mesma ordem do arquivo do MTE. Mudou só o formato: codificação latin-1 para UTF-8, fim de linha CRLF para LF, uma linha JSON por registro.
 
 Este projeto não tem apoio nem vínculo com o MTE, e o MTE não endossa este projeto.
 

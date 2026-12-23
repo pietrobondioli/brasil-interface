@@ -19,6 +19,16 @@ fn bin() -> Command {
 }
 
 /// `voterId` -> `voter-id`, `isValid` -> `is-valid`.
+#[test]
+fn notice_prints_the_cbo_notice() -> TestResult {
+    let out = bin().arg("notice").output()?;
+    assert!(out.status.success());
+    assert!(
+        String::from_utf8(out.stdout)?.contains("Creative Commons Atribuição-SemDerivações 3.0")
+    );
+    Ok(())
+}
+
 fn kebab(ident: &str) -> String {
     let mut out = String::new();
     for (i, c) in ident.chars().enumerate() {

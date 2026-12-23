@@ -523,6 +523,14 @@
        "table": {
         "type": "string",
         "pattern": "^data\\.[a-z][A-Za-z0-9]*$"
+       },
+       "fields": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "minItems": 1,
+        "description": "record field names, one per column of the table file, when they differ from its header"
        }
       }
      }

@@ -385,10 +385,22 @@ def test_run_replays_the_network_cases_of_an_apis_package(
         ({"kind": "rate_limited", "retryAfter": 30}, {"kind": "rate_limited", "function": "f", "retryAfter": 5}, False),
         ({"kind": "rate_limited", "retryAfter": 30}, {"kind": "rate_limited", "function": "f"}, False),
         ({"kind": "rate_limited", "retryAfter": None}, {"kind": "rate_limited", "function": "f"}, True),
+        (
+            {"kind": "invalid_input", "rule": "cbo.R2"},
+            {"kind": "invalid_input", "function": "f", "rule": "cbo.R2"},
+            True,
+        ),
+        (
+            {"kind": "invalid_input", "rule": "cbo.R2"},
+            {"kind": "invalid_input", "function": "f", "rule": "cbo.R1"},
+            False,
+        ),
+        ({"kind": "invalid_input", "rule": "cbo.R2"}, {"kind": "invalid_input", "function": "f"}, False),
+        ({"kind": "invalid_input"}, {"kind": "invalid_input", "function": "f", "rule": "cbo.R1"}, True),
     ],
 )
 def test_same_error_compares_kind_function_and_retry_after(want: dict[str, JSON], got: JSON, *, same: bool) -> None:
-    """A Retry-After may be off by the time the reply took. It counts only when the case names it."""
+    """A Retry-After may be off by the time the reply took. A rule id counts only when the case names it (DEC-202)."""
     assert run.same_error(want, got, "f") is same
 
 

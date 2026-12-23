@@ -17,6 +17,7 @@ final class Generated {
       case "bank" -> GeneratedBank.dispatch(fn, args, o);
       case "boleto" -> GeneratedBoleto.dispatch(fn, args, o);
       case "caepf" -> GeneratedCaepf.dispatch(fn, args, o);
+      case "cbo" -> GeneratedCbo.dispatch(fn, args, o);
       case "cei" -> GeneratedCei.dispatch(fn, args, o);
       case "cep" -> GeneratedCep.dispatch(fn, args, o);
       case "certidao" -> GeneratedCertidao.dispatch(fn, args, o);
@@ -24,6 +25,7 @@ final class Generated {
       case "cfop" -> GeneratedCfop.dispatch(fn, args, o);
       case "cid10" -> GeneratedCid10.dispatch(fn, args, o);
       case "classTrib" -> GeneratedClassTrib.dispatch(fn, args, o);
+      case "cnae" -> GeneratedCnae.dispatch(fn, args, o);
       case "cnh" -> GeneratedCnh.dispatch(fn, args, o);
       case "cno" -> GeneratedCno.dispatch(fn, args, o);
       case "cnpj" -> GeneratedCnpj.dispatch(fn, args, o);
@@ -70,6 +72,7 @@ final class Generated {
       case "bank" -> GeneratedBank.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "boleto" -> GeneratedBoleto.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "caepf" -> GeneratedCaepf.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "cbo" -> GeneratedCbo.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cei" -> GeneratedCei.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cep" -> GeneratedCep.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "certidao" -> GeneratedCertidao.OPTION_KEYS.getOrDefault(fn, Set.of());
@@ -77,6 +80,7 @@ final class Generated {
       case "cfop" -> GeneratedCfop.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cid10" -> GeneratedCid10.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "classTrib" -> GeneratedClassTrib.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "cnae" -> GeneratedCnae.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cnh" -> GeneratedCnh.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cno" -> GeneratedCno.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cnpj" -> GeneratedCnpj.OPTION_KEYS.getOrDefault(fn, Set.of());

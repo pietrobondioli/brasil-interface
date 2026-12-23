@@ -4,6 +4,7 @@ import 'package:brasil_interface/src/generated/registry/area_code.dart';
 import 'package:brasil_interface/src/generated/registry/bank.dart';
 import 'package:brasil_interface/src/generated/registry/boleto.dart';
 import 'package:brasil_interface/src/generated/registry/caepf.dart';
+import 'package:brasil_interface/src/generated/registry/cbo.dart';
 import 'package:brasil_interface/src/generated/registry/cei.dart';
 import 'package:brasil_interface/src/generated/registry/cep.dart';
 import 'package:brasil_interface/src/generated/registry/certidao.dart';
@@ -11,6 +12,7 @@ import 'package:brasil_interface/src/generated/registry/cest.dart';
 import 'package:brasil_interface/src/generated/registry/cfop.dart';
 import 'package:brasil_interface/src/generated/registry/cid10.dart';
 import 'package:brasil_interface/src/generated/registry/class_trib.dart';
+import 'package:brasil_interface/src/generated/registry/cnae.dart';
 import 'package:brasil_interface/src/generated/registry/cnh.dart';
 import 'package:brasil_interface/src/generated/registry/cno.dart';
 import 'package:brasil_interface/src/generated/registry/cnpj.dart';
@@ -77,6 +79,7 @@ const Map<String, List<String>> declared = {
   ...bankDeclared,
   ...boletoDeclared,
   ...caepfDeclared,
+  ...cboDeclared,
   ...ceiDeclared,
   ...cepDeclared,
   ...certidaoDeclared,
@@ -84,6 +87,7 @@ const Map<String, List<String>> declared = {
   ...cfopDeclared,
   ...cid10Declared,
   ...classTribDeclared,
+  ...cnaeDeclared,
   ...cnhDeclared,
   ...cnoDeclared,
   ...cnpjDeclared,
@@ -142,6 +146,7 @@ final Map<String, Entry> registry = {
   ...bankEntries,
   ...boletoEntries,
   ...caepfEntries,
+  ...cboEntries,
   ...ceiEntries,
   ...cepEntries,
   ...certidaoEntries,
@@ -149,6 +154,7 @@ final Map<String, Entry> registry = {
   ...cfopEntries,
   ...cid10Entries,
   ...classTribEntries,
+  ...cnaeEntries,
   ...cnhEntries,
   ...cnoEntries,
   ...cnpjEntries,

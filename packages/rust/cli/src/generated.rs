@@ -10,6 +10,7 @@ mod bcb_sgs;
 mod boleto;
 mod brasil_api;
 mod caepf;
+mod cbo;
 mod cei;
 mod cep;
 mod certidao;
@@ -17,6 +18,7 @@ mod cest;
 mod cfop;
 mod cid10;
 mod class_trib;
+mod cnae;
 mod cnh;
 mod cno;
 mod cnpj;
@@ -128,6 +130,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     boleto::DOMAINS,
     brasil_api::DOMAINS,
     caepf::DOMAINS,
+    cbo::DOMAINS,
     cei::DOMAINS,
     cep::DOMAINS,
     certidao::DOMAINS,
@@ -135,6 +138,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     cfop::DOMAINS,
     cid10::DOMAINS,
     class_trib::DOMAINS,
+    cnae::DOMAINS,
     cnh::DOMAINS,
     cno::DOMAINS,
     cnpj::DOMAINS,
@@ -180,6 +184,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     boleto::COMMANDS,
     brasil_api::COMMANDS,
     caepf::COMMANDS,
+    cbo::COMMANDS,
     cei::COMMANDS,
     cep::COMMANDS,
     certidao::COMMANDS,
@@ -187,6 +192,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     cfop::COMMANDS,
     cid10::COMMANDS,
     class_trib::COMMANDS,
+    cnae::COMMANDS,
     cnh::COMMANDS,
     cno::COMMANDS,
     cnpj::COMMANDS,
@@ -232,6 +238,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     boleto::MCP_MEMBERS,
     brasil_api::MCP_MEMBERS,
     caepf::MCP_MEMBERS,
+    cbo::MCP_MEMBERS,
     cei::MCP_MEMBERS,
     cep::MCP_MEMBERS,
     certidao::MCP_MEMBERS,
@@ -239,6 +246,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     cfop::MCP_MEMBERS,
     cid10::MCP_MEMBERS,
     class_trib::MCP_MEMBERS,
+    cnae::MCP_MEMBERS,
     cnh::MCP_MEMBERS,
     cno::MCP_MEMBERS,
     cnpj::MCP_MEMBERS,
@@ -387,6 +395,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "boleto" => boleto::call(op, request),
         "brasilApi" => brasil_api::call(op, request),
         "caepf" => caepf::call(op, request),
+        "cbo" => cbo::call(op, request),
         "cei" => cei::call(op, request),
         "cep" => cep::call(op, request),
         "certidao" => certidao::call(op, request),
@@ -394,6 +403,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "cfop" => cfop::call(op, request),
         "cid10" => cid10::call(op, request),
         "classTrib" => class_trib::call(op, request),
+        "cnae" => cnae::call(op, request),
         "cnh" => cnh::call(op, request),
         "cno" => cno::call(op, request),
         "cnpj" => cnpj::call(op, request),
