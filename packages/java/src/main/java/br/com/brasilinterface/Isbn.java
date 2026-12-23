@@ -95,7 +95,7 @@ public final class Isbn {
    */
   private static String brokenRule(@Nullable String value) {
     String bare = Normalise.bounded(value).orElse("").replace("-", "").replace(" ", "");
-    return bare.chars().allMatch(c -> c >= '0' && c <= '9') ? "isbn.R1" : "isbn.R2";
+    return bare.matches("[0-9]*") ? "isbn.R1" : "isbn.R2";
   }
 
   private static boolean prefixOk(String s) {
