@@ -55,9 +55,11 @@ class TextTest {
   }
 
   @Test
-  void aLoneSurrogateIsNotTextButAPairIs() {
-    assertThrows(BrasilInterfaceException.class, () -> Text.capitalize("\uD800a"));
-    assertThrows(BrasilInterfaceException.class, () -> Text.removeAccents("a\uDC00"));
+  void loneSurrogateIsNotTextButPairIs() {
+    String high = String.valueOf((char) 0xD800);
+    String low = String.valueOf((char) 0xDC00);
+    assertThrows(BrasilInterfaceException.class, () -> Text.capitalize(high + "a"));
+    assertThrows(BrasilInterfaceException.class, () -> Text.removeAccents("a" + low));
     assertEquals(ASTRAL, Text.capitalize(ASTRAL));
   }
 }

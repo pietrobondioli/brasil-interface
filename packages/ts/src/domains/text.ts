@@ -1,6 +1,7 @@
 import { BrasilInterfaceError } from "../errors.js";
 
 const MAX_CODE_POINTS = 256; // C-NORM-8, counted as given (DEC-271)
+const LONE_SURROGATE = /\p{Cs}/u; // C-NORM-1: a valid pair is one code point, not Cs
 
 // C-NORM-10: the letters of the table, with their upper-case pairs. Nothing else changes case (no `ı`, no `ß`).
 const UPPER = new Map(
@@ -27,8 +28,8 @@ function textOf(fn: string, value: unknown): string {
       rule: "text.R5",
     });
   }
-  if (/\p{Cs}/u.test(value)) {
-    // A lone surrogate is not text (C-NORM-1). A valid pair is one code point, not Cs.
+  if (LONE_SURROGATE.test(value)) {
+    // A lone surrogate is not text (C-NORM-1).
     throw new BrasilInterfaceError("invalid_input", fn, `${fn}: value has a lone surrogate`, {
       rule: "text.R5",
     });
