@@ -34,6 +34,43 @@ import { entries as rg } from "./registry/rg.js";
 import { entries as state } from "./registry/state.js";
 import { entries as vin } from "./registry/vin.js";
 import { entries as voterId } from "./registry/voterId.js";
+import * as bank from "../domains/bank.js";
+import * as boleto from "../domains/boleto.js";
+import * as caepf from "../domains/caepf.js";
+import * as cei from "../domains/cei.js";
+import * as cep from "../domains/cep.js";
+import * as cest from "../domains/cest.js";
+import * as cfop from "../domains/cfop.js";
+import * as cid10 from "../domains/cid10.js";
+import * as cnh from "../domains/cnh.js";
+import * as cno from "../domains/cno.js";
+import * as cnpj from "../domains/cnpj.js";
+import * as cns from "../domains/cns.js";
+import * as cpf from "../domains/cpf.js";
+import * as creditCard from "../domains/creditCard.js";
+import * as csosn from "../domains/csosn.js";
+import * as cst from "../domains/cst.js";
+import * as currency from "../domains/currency.js";
+import * as date from "../domains/date.js";
+import * as email from "../domains/email.js";
+import * as gtin from "../domains/gtin.js";
+import * as iban from "../domains/iban.js";
+import * as ie from "../domains/ie.js";
+import * as isbn from "../domains/isbn.js";
+import * as legalProcess from "../domains/legalProcess.js";
+import * as licensePlate from "../domains/licensePlate.js";
+import * as municipality from "../domains/municipality.js";
+import * as nfeKey from "../domains/nfeKey.js";
+import * as nfseKey from "../domains/nfseKey.js";
+import * as passport from "../domains/passport.js";
+import * as phone from "../domains/phone.js";
+import * as pis from "../domains/pis.js";
+import * as pixCode from "../domains/pixCode.js";
+import * as renavam from "../domains/renavam.js";
+import * as rg from "../domains/rg.js";
+import * as state from "../domains/state.js";
+import * as vin from "../domains/vin.js";
+import * as voterId from "../domains/voterId.js";
 
 /** One function: the option names it declares (any other key is invalid_argument) and its call. */
 export interface Entry {
@@ -77,4 +114,464 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...state,
   ...vin,
   ...voterId,
+  "bank.getByCode": {
+    options: [],
+    call: (a) => bank.getByCode(a[0] as string),
+  },
+  "bank.getByIspb": {
+    options: [],
+    call: (a) => bank.getByIspb(a[0] as string),
+  },
+  "bank.list": {
+    options: [],
+    call: () => bank.list(),
+  },
+  "boleto.isValid": {
+    options: [],
+    call: (a) => boleto.isValid(a[0] as string),
+  },
+  "boleto.parse": {
+    options: [],
+    call: (a) => boleto.parse(a[0] as string),
+  },
+  "boleto.getInfo": {
+    options: ["asOf"],
+    call: (a, o) => boleto.getInfo(a[0] as string, o as boleto.GetInfoOptions),
+  },
+  "caepf.isValid": {
+    options: [],
+    call: (a) => caepf.isValid(a[0] as string),
+  },
+  "caepf.format": {
+    options: [],
+    call: (a) => caepf.format(a[0] as string),
+  },
+  "caepf.parse": {
+    options: [],
+    call: (a) => caepf.parse(a[0] as string),
+  },
+  "cei.isValid": {
+    options: [],
+    call: (a) => cei.isValid(a[0] as string),
+  },
+  "cei.format": {
+    options: [],
+    call: (a) => cei.format(a[0] as string),
+  },
+  "cei.parse": {
+    options: [],
+    call: (a) => cei.parse(a[0] as string),
+  },
+  "cep.isValid": {
+    options: [],
+    call: (a) => cep.isValid(a[0] as string),
+  },
+  "cep.format": {
+    options: [],
+    call: (a) => cep.format(a[0] as string),
+  },
+  "cep.generate": {
+    options: ["formatted"],
+    call: (_a, o) => cep.generate(o as cep.GenerateOptions),
+  },
+  "cest.format": {
+    options: [],
+    call: (a) => cest.format(a[0] as string),
+  },
+  "cest.parse": {
+    options: [],
+    call: (a) => cest.parse(a[0] as string),
+  },
+  "cfop.isValid": {
+    options: [],
+    call: (a) => cfop.isValid(a[0] as string),
+  },
+  "cfop.format": {
+    options: [],
+    call: (a) => cfop.format(a[0] as string),
+  },
+  "cfop.parse": {
+    options: [],
+    call: (a) => cfop.parse(a[0] as string),
+  },
+  "cfop.get": {
+    options: [],
+    call: (a) => cfop.get(a[0] as string),
+  },
+  "cid10.isValid": {
+    options: [],
+    call: (a) => cid10.isValid(a[0] as string),
+  },
+  "cid10.format": {
+    options: [],
+    call: (a) => cid10.format(a[0] as string),
+  },
+  "cid10.parse": {
+    options: [],
+    call: (a) => cid10.parse(a[0] as string),
+  },
+  "cid10.get": {
+    options: [],
+    call: (a) => cid10.get(a[0] as string),
+  },
+  "cnh.isValid": {
+    options: [],
+    call: (a) => cnh.isValid(a[0] as string),
+  },
+  "cnh.parse": {
+    options: [],
+    call: (a) => cnh.parse(a[0] as string),
+  },
+  "cnh.generate": {
+    options: [],
+    call: () => cnh.generate(),
+  },
+  "cno.isValid": {
+    options: [],
+    call: (a) => cno.isValid(a[0] as string),
+  },
+  "cno.format": {
+    options: [],
+    call: (a) => cno.format(a[0] as string),
+  },
+  "cno.parse": {
+    options: [],
+    call: (a) => cno.parse(a[0] as string),
+  },
+  "cnpj.isValid": {
+    options: [],
+    call: (a) => cnpj.isValid(a[0] as string),
+  },
+  "cnpj.format": {
+    options: [],
+    call: (a) => cnpj.format(a[0] as string),
+  },
+  "cnpj.parse": {
+    options: [],
+    call: (a) => cnpj.parse(a[0] as string),
+  },
+  "cnpj.generate": {
+    options: ["formatted"],
+    call: (_a, o) => cnpj.generate(o as cnpj.GenerateOptions),
+  },
+  "cns.isValid": {
+    options: [],
+    call: (a) => cns.isValid(a[0] as string),
+  },
+  "cns.format": {
+    options: [],
+    call: (a) => cns.format(a[0] as string),
+  },
+  "cns.parse": {
+    options: [],
+    call: (a) => cns.parse(a[0] as string),
+  },
+  "cpf.isValid": {
+    options: [],
+    call: (a) => cpf.isValid(a[0] as string),
+  },
+  "cpf.format": {
+    options: ["obfuscate"],
+    call: (a, o) => cpf.format(a[0] as string, o as cpf.FormatOptions),
+  },
+  "cpf.parse": {
+    options: [],
+    call: (a) => cpf.parse(a[0] as string),
+  },
+  "cpf.generate": {
+    options: ["formatted"],
+    call: (_a, o) => cpf.generate(o as cpf.GenerateOptions),
+  },
+  "cpf.getInfo": {
+    options: [],
+    call: (a) => cpf.getInfo(a[0] as string),
+  },
+  "creditCard.isValid": {
+    options: [],
+    call: (a) => creditCard.isValid(a[0] as string),
+  },
+  "csosn.isValid": {
+    options: [],
+    call: (a) => csosn.isValid(a[0] as string),
+  },
+  "cst.isValid": {
+    options: [],
+    call: (a) => cst.isValid(a[0] as string),
+  },
+  "currency.format": {
+    options: [],
+    call: (a) => currency.format(a[0] as string),
+  },
+  "currency.convertToWords": {
+    options: ["fourteen"],
+    call: (a, o) => currency.convertToWords(a[0] as string, o as currency.ConvertToWordsOptions),
+  },
+  "date.isHoliday": {
+    options: ["uf"],
+    call: (a, o) => date.isHoliday(a[0] as string, o as date.IsHolidayOptions),
+  },
+  "date.getHolidays": {
+    options: ["uf"],
+    call: (a, o) => date.getHolidays(a[0] as number, o as date.GetHolidaysOptions),
+  },
+  "email.isValid": {
+    options: [],
+    call: (a) => email.isValid(a[0] as string),
+  },
+  "gtin.isValid": {
+    options: [],
+    call: (a) => gtin.isValid(a[0] as string),
+  },
+  "gtin.getInfo": {
+    options: [],
+    call: (a) => gtin.getInfo(a[0] as string),
+  },
+  "iban.isValid": {
+    options: [],
+    call: (a) => iban.isValid(a[0] as string),
+  },
+  "iban.format": {
+    options: [],
+    call: (a) => iban.format(a[0] as string),
+  },
+  "iban.parse": {
+    options: [],
+    call: (a) => iban.parse(a[0] as string),
+  },
+  "iban.getInfo": {
+    options: [],
+    call: (a) => iban.getInfo(a[0] as string),
+  },
+  "ie.isValid": {
+    options: ["mode"],
+    call: (a, o) => ie.isValid(a[0] as string, a[1] as string, o as ie.IsValidOptions),
+  },
+  "ie.format": {
+    options: [],
+    call: (a) => ie.format(a[0] as string, a[1] as string),
+  },
+  "ie.parse": {
+    options: [],
+    call: (a) => ie.parse(a[0] as string, a[1] as string),
+  },
+  "isbn.isValid": {
+    options: [],
+    call: (a) => isbn.isValid(a[0] as string),
+  },
+  "isbn.format": {
+    options: [],
+    call: (a) => isbn.format(a[0] as string),
+  },
+  "isbn.parse": {
+    options: [],
+    call: (a) => isbn.parse(a[0] as string),
+  },
+  "isbn.getInfo": {
+    options: [],
+    call: (a) => isbn.getInfo(a[0] as string),
+  },
+  "legalProcess.isValid": {
+    options: [],
+    call: (a) => legalProcess.isValid(a[0] as string),
+  },
+  "legalProcess.format": {
+    options: [],
+    call: (a) => legalProcess.format(a[0] as string),
+  },
+  "legalProcess.generate": {
+    options: ["formatted"],
+    call: (_a, o) => legalProcess.generate(o as legalProcess.GenerateOptions),
+  },
+  "licensePlate.isValid": {
+    options: [],
+    call: (a) => licensePlate.isValid(a[0] as string),
+  },
+  "licensePlate.format": {
+    options: [],
+    call: (a) => licensePlate.format(a[0] as string),
+  },
+  "licensePlate.generate": {
+    options: ["formatted", "plateFormat"],
+    call: (_a, o) => licensePlate.generate(o as licensePlate.GenerateOptions),
+  },
+  "licensePlate.getFormat": {
+    options: [],
+    call: (a) => licensePlate.getFormat(a[0] as string),
+  },
+  "licensePlate.convertToMercosul": {
+    options: [],
+    call: (a) => licensePlate.convertToMercosul(a[0] as string),
+  },
+  "municipality.getByCode": {
+    options: [],
+    call: (a) => municipality.getByCode(a[0] as string),
+  },
+  "municipality.getCodeByName": {
+    options: [],
+    call: (a) => municipality.getCodeByName(a[0] as string, a[1] as string),
+  },
+  "nfeKey.isValid": {
+    options: [],
+    call: (a) => nfeKey.isValid(a[0] as string),
+  },
+  "nfeKey.format": {
+    options: [],
+    call: (a) => nfeKey.format(a[0] as string),
+  },
+  "nfeKey.parse": {
+    options: [],
+    call: (a) => nfeKey.parse(a[0] as string),
+  },
+  "nfeKey.getInfo": {
+    options: [],
+    call: (a) => nfeKey.getInfo(a[0] as string),
+  },
+  "nfseKey.isValid": {
+    options: [],
+    call: (a) => nfseKey.isValid(a[0] as string),
+  },
+  "nfseKey.parse": {
+    options: [],
+    call: (a) => nfseKey.parse(a[0] as string),
+  },
+  "nfseKey.getInfo": {
+    options: [],
+    call: (a) => nfseKey.getInfo(a[0] as string),
+  },
+  "passport.isValid": {
+    options: [],
+    call: (a) => passport.isValid(a[0] as string),
+  },
+  "passport.format": {
+    options: [],
+    call: (a) => passport.format(a[0] as string),
+  },
+  "passport.parse": {
+    options: [],
+    call: (a) => passport.parse(a[0] as string),
+  },
+  "passport.generate": {
+    options: [],
+    call: () => passport.generate(),
+  },
+  "phone.isValid": {
+    options: [],
+    call: (a) => phone.isValid(a[0] as string),
+  },
+  "phone.format": {
+    options: [],
+    call: (a) => phone.format(a[0] as string),
+  },
+  "phone.generate": {
+    options: ["formatted"],
+    call: (_a, o) => phone.generate(o as phone.GenerateOptions),
+  },
+  "phone.removeInternationalDialingCode": {
+    options: [],
+    call: (a) => phone.removeInternationalDialingCode(a[0] as string),
+  },
+  "pis.isValid": {
+    options: [],
+    call: (a) => pis.isValid(a[0] as string),
+  },
+  "pis.format": {
+    options: [],
+    call: (a) => pis.format(a[0] as string),
+  },
+  "pis.parse": {
+    options: [],
+    call: (a) => pis.parse(a[0] as string),
+  },
+  "pis.generate": {
+    options: ["formatted"],
+    call: (_a, o) => pis.generate(o as pis.GenerateOptions),
+  },
+  "pixCode.isValid": {
+    options: [],
+    call: (a) => pixCode.isValid(a[0] as string),
+  },
+  "pixCode.getInfo": {
+    options: [],
+    call: (a) => pixCode.getInfo(a[0] as string),
+  },
+  "pixCode.build": {
+    options: [],
+    call: (a) => pixCode.build(a[0] as pixCode.PixCodeInput),
+  },
+  "renavam.isValid": {
+    options: [],
+    call: (a) => renavam.isValid(a[0] as string),
+  },
+  "renavam.generate": {
+    options: [],
+    call: () => renavam.generate(),
+  },
+  "rg.isValid": {
+    options: ["checkDigit"],
+    call: (a, o) => rg.isValid(a[0] as string, a[1] as string, o as rg.IsValidOptions),
+  },
+  "rg.format": {
+    options: [],
+    call: (a) => rg.format(a[0] as string, a[1] as string),
+  },
+  "rg.parse": {
+    options: [],
+    call: (a) => rg.parse(a[0] as string, a[1] as string),
+  },
+  "rg.generate": {
+    options: ["uf", "formatted"],
+    call: (_a, o) => rg.generate(o as rg.GenerateOptions),
+  },
+  "state.getByIbgeCode": {
+    options: [],
+    call: (a) => state.getByIbgeCode(a[0] as string),
+  },
+  "state.getNameByCode": {
+    options: [],
+    call: (a) => state.getNameByCode(a[0] as string),
+  },
+  "state.getCodeByName": {
+    options: [],
+    call: (a) => state.getCodeByName(a[0] as string),
+  },
+  "state.getTimezone": {
+    options: [],
+    call: (a) => state.getTimezone(a[0] as string),
+  },
+  "state.list": {
+    options: [],
+    call: () => state.list(),
+  },
+  "state.listByRegion": {
+    options: [],
+    call: (a) => state.listByRegion(a[0] as string),
+  },
+  "state.getRegions": {
+    options: [],
+    call: () => state.getRegions(),
+  },
+  "state.getCapital": {
+    options: [],
+    call: (a) => state.getCapital(a[0] as string),
+  },
+  "vin.isValid": {
+    options: ["mode"],
+    call: (a, o) => vin.isValid(a[0] as string, o as vin.IsValidOptions),
+  },
+  "voterId.isValid": {
+    options: ["mode"],
+    call: (a, o) => voterId.isValid(a[0] as string, o as voterId.IsValidOptions),
+  },
+  "voterId.parse": {
+    options: [],
+    call: (a) => voterId.parse(a[0] as string),
+  },
+  "voterId.generate": {
+    options: [],
+    call: () => voterId.generate(),
+  },
+  "voterId.getInfo": {
+    options: [],
+    call: (a) => voterId.getInfo(a[0] as string),
+  },
 };

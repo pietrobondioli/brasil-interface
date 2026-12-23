@@ -1,6 +1,6 @@
 # Número Global de Item Comercial (`gtin`)
 
-> Catálogo (gerado, não editar): família `products` · `gtin.getInfo` (consensus, read, ainda sem contrato), `gtin.isValid` (consensus, read, ainda sem contrato)
+> Catálogo (gerado, não editar): família `products` · `gtin.getInfo` (consensus, read), `gtin.isValid` (consensus, read)
 
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 

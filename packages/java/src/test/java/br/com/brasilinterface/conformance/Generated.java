@@ -2,6 +2,47 @@
 
 package br.com.brasilinterface.conformance;
 
+import br.com.brasilinterface.Bank;
+import br.com.brasilinterface.Boleto;
+import br.com.brasilinterface.BrCurrency;
+import br.com.brasilinterface.BrDate;
+import br.com.brasilinterface.Caepf;
+import br.com.brasilinterface.Cei;
+import br.com.brasilinterface.Cep;
+import br.com.brasilinterface.Cest;
+import br.com.brasilinterface.Cfop;
+import br.com.brasilinterface.Cid10;
+import br.com.brasilinterface.Cnh;
+import br.com.brasilinterface.Cno;
+import br.com.brasilinterface.Cnpj;
+import br.com.brasilinterface.Cns;
+import br.com.brasilinterface.Cpf;
+import br.com.brasilinterface.CreditCard;
+import br.com.brasilinterface.Csosn;
+import br.com.brasilinterface.Cst;
+import br.com.brasilinterface.Email;
+import br.com.brasilinterface.Fourteen;
+import br.com.brasilinterface.Gtin;
+import br.com.brasilinterface.Iban;
+import br.com.brasilinterface.Ie;
+import br.com.brasilinterface.Isbn;
+import br.com.brasilinterface.LegalProcess;
+import br.com.brasilinterface.LicensePlate;
+import br.com.brasilinterface.Mode;
+import br.com.brasilinterface.Municipality;
+import br.com.brasilinterface.NfeKey;
+import br.com.brasilinterface.NfseKey;
+import br.com.brasilinterface.Passport;
+import br.com.brasilinterface.Phone;
+import br.com.brasilinterface.Pis;
+import br.com.brasilinterface.PixCode;
+import br.com.brasilinterface.PlateFormat;
+import br.com.brasilinterface.Renavam;
+import br.com.brasilinterface.Rg;
+import br.com.brasilinterface.State;
+import br.com.brasilinterface.Vin;
+import br.com.brasilinterface.VoterId;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -10,6 +51,125 @@ import org.jspecify.annotations.Nullable;
 /** Function id to native call with JSON adapters (PROTOCOL.md), routed by domain. */
 final class Generated {
   private Generated() {}
+
+  /** The option keys each function declares. The JSON boundary rejects any other (C-OPT-1). */
+  static final Map<String, Set<String>> OPTION_KEYS =
+      Map.ofEntries(
+          Map.entry("bank.getByCode", Set.of()),
+          Map.entry("bank.getByIspb", Set.of()),
+          Map.entry("bank.list", Set.of()),
+          Map.entry("boleto.getInfo", Set.of("asOf")),
+          Map.entry("boleto.isValid", Set.of()),
+          Map.entry("boleto.parse", Set.of()),
+          Map.entry("caepf.format", Set.of()),
+          Map.entry("caepf.isValid", Set.of()),
+          Map.entry("caepf.parse", Set.of()),
+          Map.entry("cei.format", Set.of()),
+          Map.entry("cei.isValid", Set.of()),
+          Map.entry("cei.parse", Set.of()),
+          Map.entry("cep.format", Set.of()),
+          Map.entry("cep.generate", Set.of("formatted")),
+          Map.entry("cep.isValid", Set.of()),
+          Map.entry("cest.format", Set.of()),
+          Map.entry("cest.parse", Set.of()),
+          Map.entry("cfop.format", Set.of()),
+          Map.entry("cfop.get", Set.of()),
+          Map.entry("cfop.isValid", Set.of()),
+          Map.entry("cfop.parse", Set.of()),
+          Map.entry("cid10.format", Set.of()),
+          Map.entry("cid10.get", Set.of()),
+          Map.entry("cid10.isValid", Set.of()),
+          Map.entry("cid10.parse", Set.of()),
+          Map.entry("cnh.generate", Set.of()),
+          Map.entry("cnh.isValid", Set.of()),
+          Map.entry("cnh.parse", Set.of()),
+          Map.entry("cno.format", Set.of()),
+          Map.entry("cno.isValid", Set.of()),
+          Map.entry("cno.parse", Set.of()),
+          Map.entry("cnpj.format", Set.of()),
+          Map.entry("cnpj.generate", Set.of("formatted")),
+          Map.entry("cnpj.isValid", Set.of()),
+          Map.entry("cnpj.parse", Set.of()),
+          Map.entry("cns.format", Set.of()),
+          Map.entry("cns.isValid", Set.of()),
+          Map.entry("cns.parse", Set.of()),
+          Map.entry("cpf.format", Set.of("obfuscate")),
+          Map.entry("cpf.generate", Set.of("formatted")),
+          Map.entry("cpf.getInfo", Set.of()),
+          Map.entry("cpf.isValid", Set.of()),
+          Map.entry("cpf.parse", Set.of()),
+          Map.entry("creditCard.isValid", Set.of()),
+          Map.entry("csosn.isValid", Set.of()),
+          Map.entry("cst.isValid", Set.of()),
+          Map.entry("currency.convertToWords", Set.of("fourteen")),
+          Map.entry("currency.format", Set.of()),
+          Map.entry("date.getHolidays", Set.of("uf")),
+          Map.entry("date.isHoliday", Set.of("uf")),
+          Map.entry("email.isValid", Set.of()),
+          Map.entry("gtin.getInfo", Set.of()),
+          Map.entry("gtin.isValid", Set.of()),
+          Map.entry("iban.format", Set.of()),
+          Map.entry("iban.getInfo", Set.of()),
+          Map.entry("iban.isValid", Set.of()),
+          Map.entry("iban.parse", Set.of()),
+          Map.entry("ie.format", Set.of()),
+          Map.entry("ie.isValid", Set.of("mode")),
+          Map.entry("ie.parse", Set.of()),
+          Map.entry("isbn.format", Set.of()),
+          Map.entry("isbn.getInfo", Set.of()),
+          Map.entry("isbn.isValid", Set.of()),
+          Map.entry("isbn.parse", Set.of()),
+          Map.entry("legalProcess.format", Set.of()),
+          Map.entry("legalProcess.generate", Set.of("formatted")),
+          Map.entry("legalProcess.isValid", Set.of()),
+          Map.entry("licensePlate.convertToMercosul", Set.of()),
+          Map.entry("licensePlate.format", Set.of()),
+          Map.entry("licensePlate.generate", Set.of("formatted", "plateFormat")),
+          Map.entry("licensePlate.getFormat", Set.of()),
+          Map.entry("licensePlate.isValid", Set.of()),
+          Map.entry("municipality.getByCode", Set.of()),
+          Map.entry("municipality.getCodeByName", Set.of()),
+          Map.entry("nfeKey.format", Set.of()),
+          Map.entry("nfeKey.getInfo", Set.of()),
+          Map.entry("nfeKey.isValid", Set.of()),
+          Map.entry("nfeKey.parse", Set.of()),
+          Map.entry("nfseKey.getInfo", Set.of()),
+          Map.entry("nfseKey.isValid", Set.of()),
+          Map.entry("nfseKey.parse", Set.of()),
+          Map.entry("passport.format", Set.of()),
+          Map.entry("passport.generate", Set.of()),
+          Map.entry("passport.isValid", Set.of()),
+          Map.entry("passport.parse", Set.of()),
+          Map.entry("phone.format", Set.of()),
+          Map.entry("phone.generate", Set.of("formatted")),
+          Map.entry("phone.isValid", Set.of()),
+          Map.entry("phone.removeInternationalDialingCode", Set.of()),
+          Map.entry("pis.format", Set.of()),
+          Map.entry("pis.generate", Set.of("formatted")),
+          Map.entry("pis.isValid", Set.of()),
+          Map.entry("pis.parse", Set.of()),
+          Map.entry("pixCode.build", Set.of()),
+          Map.entry("pixCode.getInfo", Set.of()),
+          Map.entry("pixCode.isValid", Set.of()),
+          Map.entry("renavam.generate", Set.of()),
+          Map.entry("renavam.isValid", Set.of()),
+          Map.entry("rg.format", Set.of()),
+          Map.entry("rg.generate", Set.of("formatted", "uf")),
+          Map.entry("rg.isValid", Set.of("checkDigit")),
+          Map.entry("rg.parse", Set.of()),
+          Map.entry("state.getByIbgeCode", Set.of()),
+          Map.entry("state.getCapital", Set.of()),
+          Map.entry("state.getCodeByName", Set.of()),
+          Map.entry("state.getNameByCode", Set.of()),
+          Map.entry("state.getRegions", Set.of()),
+          Map.entry("state.getTimezone", Set.of()),
+          Map.entry("state.list", Set.of()),
+          Map.entry("state.listByRegion", Set.of()),
+          Map.entry("vin.isValid", Set.of("mode")),
+          Map.entry("voterId.generate", Set.of()),
+          Map.entry("voterId.getInfo", Set.of()),
+          Map.entry("voterId.isValid", Set.of("mode")),
+          Map.entry("voterId.parse", Set.of()));
 
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (area(fn)) {
@@ -48,6 +208,122 @@ final class Generated {
       case "state" -> GeneratedState.dispatch(fn, args, o);
       case "vin" -> GeneratedVin.dispatch(fn, args, o);
       case "voterId" -> GeneratedVoterId.dispatch(fn, args, o);
+    return switch (fn) {
+      case "bank.getByCode" -> bankGetByCode(args);
+      case "bank.getByIspb" -> bankGetByIspb(args);
+      case "bank.list" -> bankList();
+      case "boleto.isValid" -> boletoIsValid(args);
+      case "boleto.parse" -> boletoParse(args);
+      case "boleto.getInfo" -> boletoGetInfo(args, o);
+      case "caepf.isValid" -> caepfIsValid(args);
+      case "caepf.format" -> caepfFormat(args);
+      case "caepf.parse" -> caepfParse(args);
+      case "cei.isValid" -> ceiIsValid(args);
+      case "cei.format" -> ceiFormat(args);
+      case "cei.parse" -> ceiParse(args);
+      case "cep.isValid" -> cepIsValid(args);
+      case "cep.format" -> cepFormat(args);
+      case "cep.generate" -> cepGenerate(o);
+      case "cest.format" -> cestFormat(args);
+      case "cest.parse" -> cestParse(args);
+      case "cfop.isValid" -> cfopIsValid(args);
+      case "cfop.format" -> cfopFormat(args);
+      case "cfop.parse" -> cfopParse(args);
+      case "cfop.get" -> cfopGet(args);
+      case "cid10.isValid" -> cid10IsValid(args);
+      case "cid10.format" -> cid10Format(args);
+      case "cid10.parse" -> cid10Parse(args);
+      case "cid10.get" -> cid10Get(args);
+      case "cnh.isValid" -> cnhIsValid(args);
+      case "cnh.parse" -> cnhParse(args);
+      case "cnh.generate" -> cnhGenerate();
+      case "cno.isValid" -> cnoIsValid(args);
+      case "cno.format" -> cnoFormat(args);
+      case "cno.parse" -> cnoParse(args);
+      case "cnpj.isValid" -> cnpjIsValid(args);
+      case "cnpj.format" -> cnpjFormat(args);
+      case "cnpj.parse" -> cnpjParse(args);
+      case "cnpj.generate" -> cnpjGenerate(o);
+      case "cns.isValid" -> cnsIsValid(args);
+      case "cns.format" -> cnsFormat(args);
+      case "cns.parse" -> cnsParse(args);
+      case "cpf.isValid" -> cpfIsValid(args);
+      case "cpf.format" -> cpfFormat(args, o);
+      case "cpf.parse" -> cpfParse(args);
+      case "cpf.generate" -> cpfGenerate(o);
+      case "cpf.getInfo" -> cpfGetInfo(args);
+      case "creditCard.isValid" -> creditCardIsValid(args);
+      case "csosn.isValid" -> csosnIsValid(args);
+      case "cst.isValid" -> cstIsValid(args);
+      case "currency.format" -> currencyFormat(args);
+      case "currency.convertToWords" -> currencyConvertToWords(args, o);
+      case "date.isHoliday" -> dateIsHoliday(args, o);
+      case "date.getHolidays" -> dateGetHolidays(args, o);
+      case "email.isValid" -> emailIsValid(args);
+      case "gtin.isValid" -> gtinIsValid(args);
+      case "gtin.getInfo" -> gtinGetInfo(args);
+      case "iban.isValid" -> ibanIsValid(args);
+      case "iban.format" -> ibanFormat(args);
+      case "iban.parse" -> ibanParse(args);
+      case "iban.getInfo" -> ibanGetInfo(args);
+      case "ie.isValid" -> ieIsValid(args, o);
+      case "ie.format" -> ieFormat(args);
+      case "ie.parse" -> ieParse(args);
+      case "isbn.isValid" -> isbnIsValid(args);
+      case "isbn.format" -> isbnFormat(args);
+      case "isbn.parse" -> isbnParse(args);
+      case "isbn.getInfo" -> isbnGetInfo(args);
+      case "legalProcess.isValid" -> legalProcessIsValid(args);
+      case "legalProcess.format" -> legalProcessFormat(args);
+      case "legalProcess.generate" -> legalProcessGenerate(o);
+      case "licensePlate.isValid" -> licensePlateIsValid(args);
+      case "licensePlate.format" -> licensePlateFormat(args);
+      case "licensePlate.generate" -> licensePlateGenerate(o);
+      case "licensePlate.getFormat" -> licensePlateGetFormat(args);
+      case "licensePlate.convertToMercosul" -> licensePlateConvertToMercosul(args);
+      case "municipality.getByCode" -> municipalityGetByCode(args);
+      case "municipality.getCodeByName" -> municipalityGetCodeByName(args);
+      case "nfeKey.isValid" -> nfeKeyIsValid(args);
+      case "nfeKey.format" -> nfeKeyFormat(args);
+      case "nfeKey.parse" -> nfeKeyParse(args);
+      case "nfeKey.getInfo" -> nfeKeyGetInfo(args);
+      case "nfseKey.isValid" -> nfseKeyIsValid(args);
+      case "nfseKey.parse" -> nfseKeyParse(args);
+      case "nfseKey.getInfo" -> nfseKeyGetInfo(args);
+      case "passport.isValid" -> passportIsValid(args);
+      case "passport.format" -> passportFormat(args);
+      case "passport.parse" -> passportParse(args);
+      case "passport.generate" -> passportGenerate();
+      case "phone.isValid" -> phoneIsValid(args);
+      case "phone.format" -> phoneFormat(args);
+      case "phone.generate" -> phoneGenerate(o);
+      case "phone.removeInternationalDialingCode" -> phoneRemoveInternationalDialingCode(args);
+      case "pis.isValid" -> pisIsValid(args);
+      case "pis.format" -> pisFormat(args);
+      case "pis.parse" -> pisParse(args);
+      case "pis.generate" -> pisGenerate(o);
+      case "pixCode.isValid" -> pixCodeIsValid(args);
+      case "pixCode.getInfo" -> pixCodeGetInfo(args);
+      case "pixCode.build" -> pixCodeBuild(args);
+      case "renavam.isValid" -> renavamIsValid(args);
+      case "renavam.generate" -> renavamGenerate();
+      case "rg.isValid" -> rgIsValid(args, o);
+      case "rg.format" -> rgFormat(args);
+      case "rg.parse" -> rgParse(args);
+      case "rg.generate" -> rgGenerate(o);
+      case "state.getByIbgeCode" -> stateGetByIbgeCode(args);
+      case "state.getNameByCode" -> stateGetNameByCode(args);
+      case "state.getCodeByName" -> stateGetCodeByName(args);
+      case "state.getTimezone" -> stateGetTimezone(args);
+      case "state.list" -> stateList();
+      case "state.listByRegion" -> stateListByRegion(args);
+      case "state.getRegions" -> stateGetRegions();
+      case "state.getCapital" -> stateGetCapital(args);
+      case "vin.isValid" -> vinIsValid(args, o);
+      case "voterId.isValid" -> voterIdIsValid(args, o);
+      case "voterId.parse" -> voterIdParse(args);
+      case "voterId.generate" -> voterIdGenerate();
+      case "voterId.getInfo" -> voterIdGetInfo(args);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
   }
@@ -96,5 +372,822 @@ final class Generated {
 
   private static String area(String fn) {
     return fn.split("\\.", 2)[0];
+  private static @Nullable Object bankGetByCode(List<?> args) {
+    var code = Adapter.text(args, 0);
+    var result = Bank.getByCode(code);
+    return Adapter.orNull(result.map(Generated::bankInfoJson));
+  }
+
+  private static @Nullable Object bankGetByIspb(List<?> args) {
+    var ispb = Adapter.text(args, 0);
+    var result = Bank.getByIspb(ispb);
+    return Adapter.orNull(result.map(Generated::bankInfoJson));
+  }
+
+  private static @Nullable Object bankList() {
+    var result = Bank.list();
+    return result.stream().map(Generated::bankInfoJson).toList();
+  }
+
+  private static @Nullable Object boletoIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Boleto.isValid(value);
+  }
+
+  private static @Nullable Object boletoParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Boleto.parse(value);
+  }
+
+  private static @Nullable Object boletoGetInfo(List<?> args, Map<?, ?> o) {
+    var value = Adapter.text(args, 0);
+    var b = Boleto.GetInfoOptions.builder();
+    Adapter.string("boleto.getInfo", o, "asOf").ifPresent(b::asOf);
+    var options = b.build();
+    var result = Boleto.getInfo(value, options);
+    return boletoInfoJson(result);
+  }
+
+  private static @Nullable Object caepfIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Caepf.isValid(value);
+  }
+
+  private static @Nullable Object caepfFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Caepf.format(value);
+  }
+
+  private static @Nullable Object caepfParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Caepf.parse(value);
+  }
+
+  private static @Nullable Object ceiIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cei.isValid(value);
+  }
+
+  private static @Nullable Object ceiFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cei.format(value);
+  }
+
+  private static @Nullable Object ceiParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cei.parse(value);
+  }
+
+  private static @Nullable Object cepIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cep.isValid(value);
+  }
+
+  private static @Nullable Object cepFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cep.format(value);
+  }
+
+  private static @Nullable Object cepGenerate(Map<?, ?> o) {
+    var b = Cep.GenerateOptions.builder();
+    Adapter.flag("cep.generate", o, "formatted").ifPresent(b::formatted);
+    var options = b.build();
+    return Cep.generate(options);
+  }
+
+  private static @Nullable Object cestFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cest.format(value);
+  }
+
+  private static @Nullable Object cestParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cest.parse(value);
+  }
+
+  private static @Nullable Object cfopIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cfop.isValid(value);
+  }
+
+  private static @Nullable Object cfopFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cfop.format(value);
+  }
+
+  private static @Nullable Object cfopParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cfop.parse(value);
+  }
+
+  private static @Nullable Object cfopGet(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = Cfop.get(value);
+    return Adapter.orNull(result.map(Generated::cfopInfoJson));
+  }
+
+  private static @Nullable Object cid10IsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cid10.isValid(value);
+  }
+
+  private static @Nullable Object cid10Format(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cid10.format(value);
+  }
+
+  private static @Nullable Object cid10Parse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cid10.parse(value);
+  }
+
+  private static @Nullable Object cid10Get(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = Cid10.get(value);
+    return Adapter.orNull(result.map(Generated::cid10InfoJson));
+  }
+
+  private static @Nullable Object cnhIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cnh.isValid(value);
+  }
+
+  private static @Nullable Object cnhParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cnh.parse(value);
+  }
+
+  private static @Nullable Object cnhGenerate() {
+    return Cnh.generate();
+  }
+
+  private static @Nullable Object cnoIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cno.isValid(value);
+  }
+
+  private static @Nullable Object cnoFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cno.format(value);
+  }
+
+  private static @Nullable Object cnoParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cno.parse(value);
+  }
+
+  private static @Nullable Object cnpjIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cnpj.isValid(value);
+  }
+
+  private static @Nullable Object cnpjFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cnpj.format(value);
+  }
+
+  private static @Nullable Object cnpjParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cnpj.parse(value);
+  }
+
+  private static @Nullable Object cnpjGenerate(Map<?, ?> o) {
+    var b = Cnpj.GenerateOptions.builder();
+    Adapter.flag("cnpj.generate", o, "formatted").ifPresent(b::formatted);
+    var options = b.build();
+    return Cnpj.generate(options);
+  }
+
+  private static @Nullable Object cnsIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cns.isValid(value);
+  }
+
+  private static @Nullable Object cnsFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cns.format(value);
+  }
+
+  private static @Nullable Object cnsParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cns.parse(value);
+  }
+
+  private static @Nullable Object cpfIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cpf.isValid(value);
+  }
+
+  private static @Nullable Object cpfFormat(List<?> args, Map<?, ?> o) {
+    var value = Adapter.text(args, 0);
+    var b = Cpf.FormatOptions.builder();
+    Adapter.flag("cpf.format", o, "obfuscate").ifPresent(b::obfuscate);
+    var options = b.build();
+    return Cpf.format(value, options);
+  }
+
+  private static @Nullable Object cpfParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cpf.parse(value);
+  }
+
+  private static @Nullable Object cpfGenerate(Map<?, ?> o) {
+    var b = Cpf.GenerateOptions.builder();
+    Adapter.flag("cpf.generate", o, "formatted").ifPresent(b::formatted);
+    var options = b.build();
+    return Cpf.generate(options);
+  }
+
+  private static @Nullable Object cpfGetInfo(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = Cpf.getInfo(value);
+    return cpfInfoJson(result);
+  }
+
+  private static @Nullable Object creditCardIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return CreditCard.isValid(value);
+  }
+
+  private static @Nullable Object csosnIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Csosn.isValid(value);
+  }
+
+  private static @Nullable Object cstIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Cst.isValid(value);
+  }
+
+  private static @Nullable Object currencyFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return BrCurrency.format(value);
+  }
+
+  private static @Nullable Object currencyConvertToWords(List<?> args, Map<?, ?> o) {
+    var value = Adapter.text(args, 0);
+    var b = BrCurrency.ConvertToWordsOptions.builder();
+    Adapter.choice("currency.convertToWords", o, "fourteen", Fourteen.class).ifPresent(b::fourteen);
+    var options = b.build();
+    return BrCurrency.convertToWords(value, options);
+  }
+
+  private static @Nullable Object dateIsHoliday(List<?> args, Map<?, ?> o) {
+    var date = Adapter.text(args, 0);
+    var b = BrDate.IsHolidayOptions.builder();
+    Adapter.string("date.isHoliday", o, "uf").ifPresent(b::uf);
+    var options = b.build();
+    return BrDate.isHoliday(date, options);
+  }
+
+  private static @Nullable Object dateGetHolidays(List<?> args, Map<?, ?> o) {
+    var year = Adapter.number(args, 0);
+    var b = BrDate.GetHolidaysOptions.builder();
+    Adapter.string("date.getHolidays", o, "uf").ifPresent(b::uf);
+    var options = b.build();
+    var result = BrDate.getHolidays(year, options);
+    return result.stream().map(Generated::holidayJson).toList();
+  }
+
+  private static @Nullable Object emailIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Email.isValid(value);
+  }
+
+  private static @Nullable Object gtinIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Gtin.isValid(value);
+  }
+
+  private static @Nullable Object gtinGetInfo(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = Gtin.getInfo(value);
+    return gtinInfoJson(result);
+  }
+
+  private static @Nullable Object ibanIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Iban.isValid(value);
+  }
+
+  private static @Nullable Object ibanFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Iban.format(value);
+  }
+
+  private static @Nullable Object ibanParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Iban.parse(value);
+  }
+
+  private static @Nullable Object ibanGetInfo(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = Iban.getInfo(value);
+    return ibanInfoJson(result);
+  }
+
+  private static @Nullable Object ieIsValid(List<?> args, Map<?, ?> o) {
+    var value = Adapter.text(args, 0);
+    var uf = Adapter.text(args, 1);
+    var b = Ie.IsValidOptions.builder();
+    Adapter.choice("ie.isValid", o, "mode", Mode.class).ifPresent(b::mode);
+    var options = b.build();
+    return Ie.isValid(value, uf, options);
+  }
+
+  private static @Nullable Object ieFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var uf = Adapter.text(args, 1);
+    return Ie.format(value, uf);
+  }
+
+  private static @Nullable Object ieParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var uf = Adapter.text(args, 1);
+    return Ie.parse(value, uf);
+  }
+
+  private static @Nullable Object isbnIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Isbn.isValid(value);
+  }
+
+  private static @Nullable Object isbnFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Isbn.format(value);
+  }
+
+  private static @Nullable Object isbnParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Isbn.parse(value);
+  }
+
+  private static @Nullable Object isbnGetInfo(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = Isbn.getInfo(value);
+    return isbnInfoJson(result);
+  }
+
+  private static @Nullable Object legalProcessIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return LegalProcess.isValid(value);
+  }
+
+  private static @Nullable Object legalProcessFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return LegalProcess.format(value);
+  }
+
+  private static @Nullable Object legalProcessGenerate(Map<?, ?> o) {
+    var b = LegalProcess.GenerateOptions.builder();
+    Adapter.flag("legalProcess.generate", o, "formatted").ifPresent(b::formatted);
+    var options = b.build();
+    return LegalProcess.generate(options);
+  }
+
+  private static @Nullable Object licensePlateIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return LicensePlate.isValid(value);
+  }
+
+  private static @Nullable Object licensePlateFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return LicensePlate.format(value);
+  }
+
+  private static @Nullable Object licensePlateGenerate(Map<?, ?> o) {
+    var b = LicensePlate.GenerateOptions.builder();
+    Adapter.flag("licensePlate.generate", o, "formatted").ifPresent(b::formatted);
+    Adapter.choice("licensePlate.generate", o, "plateFormat", PlateFormat.class)
+        .ifPresent(b::plateFormat);
+    var options = b.build();
+    return LicensePlate.generate(options);
+  }
+
+  private static @Nullable Object licensePlateGetFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = LicensePlate.getFormat(value);
+    return licensePlateFormatJson(result);
+  }
+
+  private static @Nullable Object licensePlateConvertToMercosul(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return LicensePlate.convertToMercosul(value);
+  }
+
+  private static @Nullable Object municipalityGetByCode(List<?> args) {
+    var code = Adapter.text(args, 0);
+    var result = Municipality.getByCode(code);
+    return Adapter.orNull(result.map(Generated::municipalityInfoJson));
+  }
+
+  private static @Nullable Object municipalityGetCodeByName(List<?> args) {
+    var name = Adapter.text(args, 0);
+    var uf = Adapter.text(args, 1);
+    var result = Municipality.getCodeByName(name, uf);
+    return Adapter.orNull(result);
+  }
+
+  private static @Nullable Object nfeKeyIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return NfeKey.isValid(value);
+  }
+
+  private static @Nullable Object nfeKeyFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return NfeKey.format(value);
+  }
+
+  private static @Nullable Object nfeKeyParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return NfeKey.parse(value);
+  }
+
+  private static @Nullable Object nfeKeyGetInfo(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = NfeKey.getInfo(value);
+    return nfeKeyInfoJson(result);
+  }
+
+  private static @Nullable Object nfseKeyIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return NfseKey.isValid(value);
+  }
+
+  private static @Nullable Object nfseKeyParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return NfseKey.parse(value);
+  }
+
+  private static @Nullable Object nfseKeyGetInfo(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = NfseKey.getInfo(value);
+    return nfseKeyInfoJson(result);
+  }
+
+  private static @Nullable Object passportIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Passport.isValid(value);
+  }
+
+  private static @Nullable Object passportFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Passport.format(value);
+  }
+
+  private static @Nullable Object passportParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Passport.parse(value);
+  }
+
+  private static @Nullable Object passportGenerate() {
+    return Passport.generate();
+  }
+
+  private static @Nullable Object phoneIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Phone.isValid(value);
+  }
+
+  private static @Nullable Object phoneFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Phone.format(value);
+  }
+
+  private static @Nullable Object phoneGenerate(Map<?, ?> o) {
+    var b = Phone.GenerateOptions.builder();
+    Adapter.flag("phone.generate", o, "formatted").ifPresent(b::formatted);
+    var options = b.build();
+    return Phone.generate(options);
+  }
+
+  private static @Nullable Object phoneRemoveInternationalDialingCode(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Phone.removeInternationalDialingCode(value);
+  }
+
+  private static @Nullable Object pisIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Pis.isValid(value);
+  }
+
+  private static @Nullable Object pisFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Pis.format(value);
+  }
+
+  private static @Nullable Object pisParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Pis.parse(value);
+  }
+
+  private static @Nullable Object pisGenerate(Map<?, ?> o) {
+    var b = Pis.GenerateOptions.builder();
+    Adapter.flag("pis.generate", o, "formatted").ifPresent(b::formatted);
+    var options = b.build();
+    return Pis.generate(options);
+  }
+
+  private static @Nullable Object pixCodeIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return PixCode.isValid(value);
+  }
+
+  private static @Nullable Object pixCodeGetInfo(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = PixCode.getInfo(value);
+    return pixCodeInfoJson(result);
+  }
+
+  private static @Nullable Object pixCodeBuild(List<?> args) {
+    var fields = pixCodeInput("pixCode.build", args, 0);
+    return PixCode.build(fields);
+  }
+
+  private static @Nullable Object renavamIsValid(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return Renavam.isValid(value);
+  }
+
+  private static @Nullable Object renavamGenerate() {
+    return Renavam.generate();
+  }
+
+  private static @Nullable Object rgIsValid(List<?> args, Map<?, ?> o) {
+    var value = Adapter.text(args, 0);
+    var uf = Adapter.text(args, 1);
+    var b = Rg.IsValidOptions.builder();
+    Adapter.flag("rg.isValid", o, "checkDigit").ifPresent(b::checkDigit);
+    var options = b.build();
+    return Rg.isValid(value, uf, options);
+  }
+
+  private static @Nullable Object rgFormat(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var uf = Adapter.text(args, 1);
+    return Rg.format(value, uf);
+  }
+
+  private static @Nullable Object rgParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var uf = Adapter.text(args, 1);
+    return Rg.parse(value, uf);
+  }
+
+  private static @Nullable Object rgGenerate(Map<?, ?> o) {
+    var b = Rg.GenerateOptions.builder();
+    Adapter.string("rg.generate", o, "uf").ifPresent(b::uf);
+    Adapter.flag("rg.generate", o, "formatted").ifPresent(b::formatted);
+    var options = b.build();
+    return Rg.generate(options);
+  }
+
+  private static @Nullable Object stateGetByIbgeCode(List<?> args) {
+    var code = Adapter.text(args, 0);
+    var result = State.getByIbgeCode(code);
+    return Adapter.orNull(result.map(Generated::stateInfoJson));
+  }
+
+  private static @Nullable Object stateGetNameByCode(List<?> args) {
+    var code = Adapter.text(args, 0);
+    var result = State.getNameByCode(code);
+    return Adapter.orNull(result);
+  }
+
+  private static @Nullable Object stateGetCodeByName(List<?> args) {
+    var name = Adapter.text(args, 0);
+    var result = State.getCodeByName(name);
+    return Adapter.orNull(result);
+  }
+
+  private static @Nullable Object stateGetTimezone(List<?> args) {
+    var uf = Adapter.text(args, 0);
+    return State.getTimezone(uf);
+  }
+
+  private static @Nullable Object stateList() {
+    var result = State.list();
+    return result.stream().map(Generated::stateInfoJson).toList();
+  }
+
+  private static @Nullable Object stateListByRegion(List<?> args) {
+    var region = Adapter.text(args, 0);
+    var result = State.listByRegion(region);
+    return result.stream().map(Generated::stateInfoJson).toList();
+  }
+
+  private static @Nullable Object stateGetRegions() {
+    var result = State.getRegions();
+    return result.stream().map(Generated::regionInfoJson).toList();
+  }
+
+  private static @Nullable Object stateGetCapital(List<?> args) {
+    var uf = Adapter.text(args, 0);
+    return State.getCapital(uf);
+  }
+
+  private static @Nullable Object vinIsValid(List<?> args, Map<?, ?> o) {
+    var value = Adapter.text(args, 0);
+    var b = Vin.IsValidOptions.builder();
+    Adapter.choice("vin.isValid", o, "mode", Mode.class).ifPresent(b::mode);
+    var options = b.build();
+    return Vin.isValid(value, options);
+  }
+
+  private static @Nullable Object voterIdIsValid(List<?> args, Map<?, ?> o) {
+    var value = Adapter.text(args, 0);
+    var b = VoterId.IsValidOptions.builder();
+    Adapter.choice("voterId.isValid", o, "mode", Mode.class).ifPresent(b::mode);
+    var options = b.build();
+    return VoterId.isValid(value, options);
+  }
+
+  private static @Nullable Object voterIdParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return VoterId.parse(value);
+  }
+
+  private static @Nullable Object voterIdGenerate() {
+    return VoterId.generate();
+  }
+
+  private static @Nullable Object voterIdGetInfo(List<?> args) {
+    var value = Adapter.text(args, 0);
+    var result = VoterId.getInfo(value);
+    return voterIdInfoJson(result);
+  }
+
+  private static Object bankInfoJson(Bank.BankInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("ispb", i.ispb());
+    json.put("shortName", i.shortName());
+    json.put("code", Adapter.orNull(i.code()));
+    json.put("participatesInCompe", i.participatesInCompe());
+    json.put("mainAccess", i.mainAccess());
+    json.put("fullName", i.fullName());
+    json.put("startDate", i.startDate());
+    return json;
+  }
+
+  private static Object boletoInfoJson(Boleto.BoletoInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("type", i.type());
+    json.put("bankCode", Adapter.orNull(i.bankCode()));
+    json.put("currency", Adapter.orNull(i.currency()));
+    json.put("dueDate", Adapter.orNull(i.dueDate()));
+    json.put("amount", Adapter.orNull(i.amount()));
+    json.put("freeField", i.freeField());
+    json.put("segment", Adapter.orNull(i.segment()));
+    json.put("valueType", Adapter.orNull(i.valueType()));
+    json.put("reference", Adapter.orNull(i.reference()));
+    json.put("companyId", Adapter.orNull(i.companyId()));
+    return json;
+  }
+
+  private static Object cfopInfoJson(Cfop.CfopInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("code", i.code());
+    json.put("description", i.description());
+    json.put("direction", i.direction());
+    json.put("destination", i.destination());
+    return json;
+  }
+
+  private static Object cid10InfoJson(Cid10.Cid10Info i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("code", i.code());
+    json.put("description", i.description());
+    json.put("classif", Adapter.orNull(i.classif()));
+    json.put("restrSexo", Adapter.orNull(i.restrSexo()));
+    json.put("causaObito", Adapter.orNull(i.causaObito()));
+    return json;
+  }
+
+  private static Object cpfInfoJson(Cpf.CpfInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("fiscalRegion", i.fiscalRegion());
+    json.put("states", i.states());
+    return json;
+  }
+
+  private static Object holidayJson(BrDate.Holiday i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("date", i.date());
+    json.put("name", i.name());
+    json.put("scope", i.scope());
+    return json;
+  }
+
+  private static Object gtinInfoJson(Gtin.GtinInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("type", i.type());
+    json.put("value", i.value());
+    json.put("checkDigit", i.checkDigit());
+    return json;
+  }
+
+  private static Object ibanInfoJson(Iban.IbanInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("ispb", i.ispb());
+    json.put("branch", i.branch());
+    json.put("account", i.account());
+    json.put("accountType", i.accountType());
+    json.put("holder", i.holder());
+    return json;
+  }
+
+  private static Object isbnInfoJson(Isbn.IsbnInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("canonical", i.canonical());
+    json.put("prefix", i.prefix());
+    json.put("checkDigit", i.checkDigit());
+    return json;
+  }
+
+  private static Object licensePlateFormatJson(LicensePlate.LicensePlateFormat i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("format", i.format());
+    return json;
+  }
+
+  private static Object municipalityInfoJson(Municipality.MunicipalityInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("code", i.code());
+    json.put("name", i.name());
+    json.put("uf", i.uf());
+    return json;
+  }
+
+  private static Object nfeKeyInfoJson(NfeKey.NfeKeyInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("uf", i.uf());
+    json.put("yearMonth", i.yearMonth());
+    json.put("issuer", i.issuer());
+    json.put("model", i.model());
+    json.put("series", i.series());
+    json.put("number", i.number());
+    json.put("emissionType", i.emissionType());
+    json.put("numericCode", i.numericCode());
+    json.put("checkDigit", i.checkDigit());
+    return json;
+  }
+
+  private static Object nfseKeyInfoJson(NfseKey.NfseKeyInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("municipalityCode", i.municipalityCode());
+    json.put("environment", i.environment());
+    json.put("federalIdKind", i.federalIdKind());
+    json.put("federalId", i.federalId());
+    json.put("number", i.number());
+    json.put("yearMonth", i.yearMonth());
+    json.put("series", i.series());
+    json.put("randomCode", i.randomCode());
+    json.put("checkDigit", i.checkDigit());
+    return json;
+  }
+
+  private static PixCode.PixCodeInput pixCodeInput(String fn, List<?> args, int index) {
+    var json = Adapter.object(fn, args, index, PixCode.PixCodeInput.class);
+    return new PixCode.PixCodeInput(
+        Adapter.field(json, "pixKey"),
+        Adapter.field(json, "merchantName"),
+        Adapter.field(json, "merchantCity"),
+        Adapter.string(json, "amount"),
+        Adapter.string(json, "txid"),
+        Adapter.string(json, "description"));
+  }
+
+  private static Object pixCodeInfoJson(PixCode.PixCodeInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("pixKey", Adapter.orNull(i.pixKey()));
+    json.put("url", Adapter.orNull(i.url()));
+    json.put("description", Adapter.orNull(i.description()));
+    json.put("amount", Adapter.orNull(i.amount()));
+    json.put("txid", i.txid());
+    json.put("merchantName", i.merchantName());
+    json.put("merchantCity", i.merchantCity());
+    return json;
+  }
+
+  private static Object stateInfoJson(State.StateInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("ibgeCode", i.ibgeCode());
+    json.put("uf", i.uf());
+    json.put("name", i.name());
+    json.put("region", i.region());
+    return json;
+  }
+
+  private static Object regionInfoJson(State.RegionInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("code", i.code());
+    json.put("name", i.name());
+    return json;
+  }
+
+  private static Object voterIdInfoJson(VoterId.VoterIdInfo i) {
+    Map<String, @Nullable Object> json = new LinkedHashMap<>();
+    json.put("uf", i.uf());
+    return json;
   }
 }

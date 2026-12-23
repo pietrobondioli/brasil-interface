@@ -42,6 +42,43 @@ from brasil_interface import (
     _registry_state,
     _registry_vin,
     _registry_voter_id,
+    bank,
+    boleto,
+    caepf,
+    cei,
+    cep,
+    cest,
+    cfop,
+    cid10,
+    cnh,
+    cno,
+    cnpj,
+    cns,
+    cpf,
+    credit_card,
+    csosn,
+    cst,
+    currency,
+    date,
+    email,
+    gtin,
+    iban,
+    ie,
+    isbn,
+    legal_process,
+    license_plate,
+    municipality,
+    nfe_key,
+    nfse_key,
+    passport,
+    phone,
+    pis,
+    pix_code,
+    renavam,
+    rg,
+    state,
+    vin,
+    voter_id,
 )
 
 
@@ -89,4 +126,464 @@ REGISTRY: Final[Mapping[str, Entry]] = {
     **{k: Entry(*v) for k, v in _registry_state.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_vin.ENTRIES.items()},
     **{k: Entry(*v) for k, v in _registry_voter_id.ENTRIES.items()},
+    "bank.getByCode": Entry(
+        lambda a, _o: bank.get_by_code(a[0]),
+        (),
+    ),
+    "bank.getByIspb": Entry(
+        lambda a, _o: bank.get_by_ispb(a[0]),
+        (),
+    ),
+    "bank.list": Entry(
+        lambda _a, _o: bank.list(),
+        (),
+    ),
+    "boleto.isValid": Entry(
+        lambda a, _o: boleto.is_valid(a[0]),
+        (),
+    ),
+    "boleto.parse": Entry(
+        lambda a, _o: boleto.parse(a[0]),
+        (),
+    ),
+    "boleto.getInfo": Entry(
+        lambda a, o: boleto.get_info(a[0], **o),
+        ("asOf",),
+    ),
+    "caepf.isValid": Entry(
+        lambda a, _o: caepf.is_valid(a[0]),
+        (),
+    ),
+    "caepf.format": Entry(
+        lambda a, _o: caepf.format(a[0]),
+        (),
+    ),
+    "caepf.parse": Entry(
+        lambda a, _o: caepf.parse(a[0]),
+        (),
+    ),
+    "cei.isValid": Entry(
+        lambda a, _o: cei.is_valid(a[0]),
+        (),
+    ),
+    "cei.format": Entry(
+        lambda a, _o: cei.format(a[0]),
+        (),
+    ),
+    "cei.parse": Entry(
+        lambda a, _o: cei.parse(a[0]),
+        (),
+    ),
+    "cep.isValid": Entry(
+        lambda a, _o: cep.is_valid(a[0]),
+        (),
+    ),
+    "cep.format": Entry(
+        lambda a, _o: cep.format(a[0]),
+        (),
+    ),
+    "cep.generate": Entry(
+        lambda _a, o: cep.generate(**o),
+        ("formatted",),
+    ),
+    "cest.format": Entry(
+        lambda a, _o: cest.format(a[0]),
+        (),
+    ),
+    "cest.parse": Entry(
+        lambda a, _o: cest.parse(a[0]),
+        (),
+    ),
+    "cfop.isValid": Entry(
+        lambda a, _o: cfop.is_valid(a[0]),
+        (),
+    ),
+    "cfop.format": Entry(
+        lambda a, _o: cfop.format(a[0]),
+        (),
+    ),
+    "cfop.parse": Entry(
+        lambda a, _o: cfop.parse(a[0]),
+        (),
+    ),
+    "cfop.get": Entry(
+        lambda a, _o: cfop.get(a[0]),
+        (),
+    ),
+    "cid10.isValid": Entry(
+        lambda a, _o: cid10.is_valid(a[0]),
+        (),
+    ),
+    "cid10.format": Entry(
+        lambda a, _o: cid10.format(a[0]),
+        (),
+    ),
+    "cid10.parse": Entry(
+        lambda a, _o: cid10.parse(a[0]),
+        (),
+    ),
+    "cid10.get": Entry(
+        lambda a, _o: cid10.get(a[0]),
+        (),
+    ),
+    "cnh.isValid": Entry(
+        lambda a, _o: cnh.is_valid(a[0]),
+        (),
+    ),
+    "cnh.parse": Entry(
+        lambda a, _o: cnh.parse(a[0]),
+        (),
+    ),
+    "cnh.generate": Entry(
+        lambda _a, _o: cnh.generate(),
+        (),
+    ),
+    "cno.isValid": Entry(
+        lambda a, _o: cno.is_valid(a[0]),
+        (),
+    ),
+    "cno.format": Entry(
+        lambda a, _o: cno.format(a[0]),
+        (),
+    ),
+    "cno.parse": Entry(
+        lambda a, _o: cno.parse(a[0]),
+        (),
+    ),
+    "cnpj.isValid": Entry(
+        lambda a, _o: cnpj.is_valid(a[0]),
+        (),
+    ),
+    "cnpj.format": Entry(
+        lambda a, _o: cnpj.format(a[0]),
+        (),
+    ),
+    "cnpj.parse": Entry(
+        lambda a, _o: cnpj.parse(a[0]),
+        (),
+    ),
+    "cnpj.generate": Entry(
+        lambda _a, o: cnpj.generate(**o),
+        ("formatted",),
+    ),
+    "cns.isValid": Entry(
+        lambda a, _o: cns.is_valid(a[0]),
+        (),
+    ),
+    "cns.format": Entry(
+        lambda a, _o: cns.format(a[0]),
+        (),
+    ),
+    "cns.parse": Entry(
+        lambda a, _o: cns.parse(a[0]),
+        (),
+    ),
+    "cpf.isValid": Entry(
+        lambda a, _o: cpf.is_valid(a[0]),
+        (),
+    ),
+    "cpf.format": Entry(
+        lambda a, o: cpf.format(a[0], **o),
+        ("obfuscate",),
+    ),
+    "cpf.parse": Entry(
+        lambda a, _o: cpf.parse(a[0]),
+        (),
+    ),
+    "cpf.generate": Entry(
+        lambda _a, o: cpf.generate(**o),
+        ("formatted",),
+    ),
+    "cpf.getInfo": Entry(
+        lambda a, _o: cpf.get_info(a[0]),
+        (),
+    ),
+    "creditCard.isValid": Entry(
+        lambda a, _o: credit_card.is_valid(a[0]),
+        (),
+    ),
+    "csosn.isValid": Entry(
+        lambda a, _o: csosn.is_valid(a[0]),
+        (),
+    ),
+    "cst.isValid": Entry(
+        lambda a, _o: cst.is_valid(a[0]),
+        (),
+    ),
+    "currency.format": Entry(
+        lambda a, _o: currency.format(a[0]),
+        (),
+    ),
+    "currency.convertToWords": Entry(
+        lambda a, o: currency.convert_to_words(a[0], **o),
+        ("fourteen",),
+    ),
+    "date.isHoliday": Entry(
+        lambda a, o: date.is_holiday(a[0], **o),
+        ("uf",),
+    ),
+    "date.getHolidays": Entry(
+        lambda a, o: date.get_holidays(a[0], **o),
+        ("uf",),
+    ),
+    "email.isValid": Entry(
+        lambda a, _o: email.is_valid(a[0]),
+        (),
+    ),
+    "gtin.isValid": Entry(
+        lambda a, _o: gtin.is_valid(a[0]),
+        (),
+    ),
+    "gtin.getInfo": Entry(
+        lambda a, _o: gtin.get_info(a[0]),
+        (),
+    ),
+    "iban.isValid": Entry(
+        lambda a, _o: iban.is_valid(a[0]),
+        (),
+    ),
+    "iban.format": Entry(
+        lambda a, _o: iban.format(a[0]),
+        (),
+    ),
+    "iban.parse": Entry(
+        lambda a, _o: iban.parse(a[0]),
+        (),
+    ),
+    "iban.getInfo": Entry(
+        lambda a, _o: iban.get_info(a[0]),
+        (),
+    ),
+    "ie.isValid": Entry(
+        lambda a, o: ie.is_valid(a[0], a[1], **o),
+        ("mode",),
+    ),
+    "ie.format": Entry(
+        lambda a, _o: ie.format(a[0], a[1]),
+        (),
+    ),
+    "ie.parse": Entry(
+        lambda a, _o: ie.parse(a[0], a[1]),
+        (),
+    ),
+    "isbn.isValid": Entry(
+        lambda a, _o: isbn.is_valid(a[0]),
+        (),
+    ),
+    "isbn.format": Entry(
+        lambda a, _o: isbn.format(a[0]),
+        (),
+    ),
+    "isbn.parse": Entry(
+        lambda a, _o: isbn.parse(a[0]),
+        (),
+    ),
+    "isbn.getInfo": Entry(
+        lambda a, _o: isbn.get_info(a[0]),
+        (),
+    ),
+    "legalProcess.isValid": Entry(
+        lambda a, _o: legal_process.is_valid(a[0]),
+        (),
+    ),
+    "legalProcess.format": Entry(
+        lambda a, _o: legal_process.format(a[0]),
+        (),
+    ),
+    "legalProcess.generate": Entry(
+        lambda _a, o: legal_process.generate(**o),
+        ("formatted",),
+    ),
+    "licensePlate.isValid": Entry(
+        lambda a, _o: license_plate.is_valid(a[0]),
+        (),
+    ),
+    "licensePlate.format": Entry(
+        lambda a, _o: license_plate.format(a[0]),
+        (),
+    ),
+    "licensePlate.generate": Entry(
+        lambda _a, o: license_plate.generate(**o),
+        ("formatted", "plateFormat"),
+    ),
+    "licensePlate.getFormat": Entry(
+        lambda a, _o: license_plate.get_format(a[0]),
+        (),
+    ),
+    "licensePlate.convertToMercosul": Entry(
+        lambda a, _o: license_plate.convert_to_mercosul(a[0]),
+        (),
+    ),
+    "municipality.getByCode": Entry(
+        lambda a, _o: municipality.get_by_code(a[0]),
+        (),
+    ),
+    "municipality.getCodeByName": Entry(
+        lambda a, _o: municipality.get_code_by_name(a[0], a[1]),
+        (),
+    ),
+    "nfeKey.isValid": Entry(
+        lambda a, _o: nfe_key.is_valid(a[0]),
+        (),
+    ),
+    "nfeKey.format": Entry(
+        lambda a, _o: nfe_key.format(a[0]),
+        (),
+    ),
+    "nfeKey.parse": Entry(
+        lambda a, _o: nfe_key.parse(a[0]),
+        (),
+    ),
+    "nfeKey.getInfo": Entry(
+        lambda a, _o: nfe_key.get_info(a[0]),
+        (),
+    ),
+    "nfseKey.isValid": Entry(
+        lambda a, _o: nfse_key.is_valid(a[0]),
+        (),
+    ),
+    "nfseKey.parse": Entry(
+        lambda a, _o: nfse_key.parse(a[0]),
+        (),
+    ),
+    "nfseKey.getInfo": Entry(
+        lambda a, _o: nfse_key.get_info(a[0]),
+        (),
+    ),
+    "passport.isValid": Entry(
+        lambda a, _o: passport.is_valid(a[0]),
+        (),
+    ),
+    "passport.format": Entry(
+        lambda a, _o: passport.format(a[0]),
+        (),
+    ),
+    "passport.parse": Entry(
+        lambda a, _o: passport.parse(a[0]),
+        (),
+    ),
+    "passport.generate": Entry(
+        lambda _a, _o: passport.generate(),
+        (),
+    ),
+    "phone.isValid": Entry(
+        lambda a, _o: phone.is_valid(a[0]),
+        (),
+    ),
+    "phone.format": Entry(
+        lambda a, _o: phone.format(a[0]),
+        (),
+    ),
+    "phone.generate": Entry(
+        lambda _a, o: phone.generate(**o),
+        ("formatted",),
+    ),
+    "phone.removeInternationalDialingCode": Entry(
+        lambda a, _o: phone.remove_international_dialing_code(a[0]),
+        (),
+    ),
+    "pis.isValid": Entry(
+        lambda a, _o: pis.is_valid(a[0]),
+        (),
+    ),
+    "pis.format": Entry(
+        lambda a, _o: pis.format(a[0]),
+        (),
+    ),
+    "pis.parse": Entry(
+        lambda a, _o: pis.parse(a[0]),
+        (),
+    ),
+    "pis.generate": Entry(
+        lambda _a, o: pis.generate(**o),
+        ("formatted",),
+    ),
+    "pixCode.isValid": Entry(
+        lambda a, _o: pix_code.is_valid(a[0]),
+        (),
+    ),
+    "pixCode.getInfo": Entry(
+        lambda a, _o: pix_code.get_info(a[0]),
+        (),
+    ),
+    "pixCode.build": Entry(
+        lambda a, _o: pix_code.build(record("pixCode.build", pix_code.PixCodeInput, a[0])),
+        (),
+    ),
+    "renavam.isValid": Entry(
+        lambda a, _o: renavam.is_valid(a[0]),
+        (),
+    ),
+    "renavam.generate": Entry(
+        lambda _a, _o: renavam.generate(),
+        (),
+    ),
+    "rg.isValid": Entry(
+        lambda a, o: rg.is_valid(a[0], a[1], **o),
+        ("checkDigit",),
+    ),
+    "rg.format": Entry(
+        lambda a, _o: rg.format(a[0], a[1]),
+        (),
+    ),
+    "rg.parse": Entry(
+        lambda a, _o: rg.parse(a[0], a[1]),
+        (),
+    ),
+    "rg.generate": Entry(
+        lambda _a, o: rg.generate(**o),
+        ("uf", "formatted"),
+    ),
+    "state.getByIbgeCode": Entry(
+        lambda a, _o: state.get_by_ibge_code(a[0]),
+        (),
+    ),
+    "state.getNameByCode": Entry(
+        lambda a, _o: state.get_name_by_code(a[0]),
+        (),
+    ),
+    "state.getCodeByName": Entry(
+        lambda a, _o: state.get_code_by_name(a[0]),
+        (),
+    ),
+    "state.getTimezone": Entry(
+        lambda a, _o: state.get_timezone(a[0]),
+        (),
+    ),
+    "state.list": Entry(
+        lambda _a, _o: state.list(),
+        (),
+    ),
+    "state.listByRegion": Entry(
+        lambda a, _o: state.list_by_region(a[0]),
+        (),
+    ),
+    "state.getRegions": Entry(
+        lambda _a, _o: state.get_regions(),
+        (),
+    ),
+    "state.getCapital": Entry(
+        lambda a, _o: state.get_capital(a[0]),
+        (),
+    ),
+    "vin.isValid": Entry(
+        lambda a, o: vin.is_valid(a[0], **o),
+        ("mode",),
+    ),
+    "voterId.isValid": Entry(
+        lambda a, o: voter_id.is_valid(a[0], **o),
+        ("mode",),
+    ),
+    "voterId.parse": Entry(
+        lambda a, _o: voter_id.parse(a[0]),
+        (),
+    ),
+    "voterId.generate": Entry(
+        lambda _a, _o: voter_id.generate(),
+        (),
+    ),
+    "voterId.getInfo": Entry(
+        lambda a, _o: voter_id.get_info(a[0]),
+        (),
+    ),
 }
