@@ -334,6 +334,23 @@
    }
   },
   {
+   "id": "nfseKey.isValid.0014",
+   "fn": "nfseKey.isValid",
+   "args": [
+    "35503082212ABC34501DEA50000000000001260700001A1B20"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "nfseKey.R5"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "nfseKey.R5"
+   }
+  },
+  {
    "id": "nfseKey.parse.0001",
    "fn": "nfseKey.parse",
    "args": [

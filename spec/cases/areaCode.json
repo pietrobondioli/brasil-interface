@@ -881,6 +881,46 @@
    }
   },
   {
+   "id": "areaCode.getInfo.0024",
+   "fn": "areaCode.getInfo",
+   "args": [
+    "29"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "areaCode.R1",
+    "areaCode.R4"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "areaCode.R1"
+   }
+  },
+  {
+   "id": "areaCode.getInfo.0025",
+   "fn": "areaCode.getInfo",
+   "args": [
+    "90"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "areaCode.R1",
+    "areaCode.R4"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "areaCode.R1"
+   }
+  },
+  {
    "id": "areaCode.listByState.0001",
    "fn": "areaCode.listByState",
    "args": [

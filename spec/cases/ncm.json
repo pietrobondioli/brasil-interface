@@ -955,6 +955,23 @@
    }
   },
   {
+   "id": "ncm.isValid.0029",
+   "fn": "ncm.isValid",
+   "args": [
+    "0101.2.100"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "ncm.R3"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "ncm.R3"
+   }
+  },
+  {
    "id": "ncm.parse.0001",
    "fn": "ncm.parse",
    "args": [

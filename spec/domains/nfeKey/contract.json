@@ -866,6 +866,23 @@
         "kind": "convention",
         "rule": "nfeKey.R1"
       }
+    },
+    {
+      "id": "nfeKey.isValid.0014",
+      "fn": "nfeKey.isValid",
+      "args": [
+        "352607112223330001A1550010000000011000000017"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nfeKey.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nfeKey.R4"
+      }
     }
   ]
 }

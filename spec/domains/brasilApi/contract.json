@@ -3029,6 +3029,237 @@
         "rule": "C-NORM-8"
       },
       "fixture": "ncm-84713012"
+    },
+    {
+      "id": "brasilApi.cnpj.0005",
+      "fn": "brasilApi.cnpj",
+      "args": [
+        "A11222333000181"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "brasilApi.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "brasilApi.R3"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "brasilApi.cnpj.0006",
+      "fn": "brasilApi.cnpj",
+      "args": [
+        "112223330001811"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "brasilApi.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "brasilApi.R3"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "brasilApi.ddd.0006",
+      "fn": "brasilApi.ddd",
+      "args": [
+        "a11"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "brasilApi.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "brasilApi.R6"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "brasilApi.ddd.0007",
+      "fn": "brasilApi.ddd",
+      "args": [
+        "113"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "brasilApi.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "brasilApi.R6"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "brasilApi.ncm.0006",
+      "fn": "brasilApi.ncm",
+      "args": [
+        "a12345678"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "brasilApi.R13"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "brasilApi.R13"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "brasilApi.ncm.0007",
+      "fn": "brasilApi.ncm",
+      "args": [
+        "123456789"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "brasilApi.R13"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "brasilApi.R13"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "brasilApi.isbn.0006",
+      "fn": "brasilApi.isbn",
+      "args": [
+        "a9788535902778"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "brasilApi.R11"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "brasilApi.R11"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "brasilApi.isbn.0007",
+      "fn": "brasilApi.isbn",
+      "args": [
+        "97885359027781"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "brasilApi.R11"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "brasilApi.R11"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "brasilApi.registroBrAvailability.0006",
+      "fn": "brasilApi.registroBrAvailability",
+      "args": [
+        "-exemplo.com.br"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "brasilApi.R16"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "brasilApi.R16"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "brasilApi.registroBrAvailability.0007",
+      "fn": "brasilApi.registroBrAvailability",
+      "args": [
+        "exemplo.com.brx"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "brasilApi.R16"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "brasilApi.R16"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "brasilApi.registroBrAvailability.0008",
+      "fn": "brasilApi.registroBrAvailability",
+      "args": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.br"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument"
+        }
+      },
+      "rules": [
+        "brasilApi.R16"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "brasilApi.R16"
+      },
+      "fixture": "sem-requisicao"
     }
   ]
 }

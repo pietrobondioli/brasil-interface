@@ -548,6 +548,24 @@
    }
   },
   {
+   "id": "cns.isValid.0023",
+   "fn": "cns.isValid",
+   "args": [
+    "600000000000009"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cns.R3",
+    "cns.R7"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "DEC-104"
+   }
+  },
+  {
    "id": "cns.parse.0001",
    "fn": "cns.parse",
    "args": [

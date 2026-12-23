@@ -604,6 +604,31 @@
    "tags": [
     "network"
    ]
+  },
+  {
+   "id": "bcbPtax.getRate.0025",
+   "fn": "bcbPtax.getRate",
+   "args": [
+    "USDX",
+    "2024-03-15"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "bcbPtax.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "bcbPtax.R1"
+   },
+   "fixture": "sem-requisicao",
+   "tags": [
+    "dynamic-only"
+   ]
   }
  ]
 }

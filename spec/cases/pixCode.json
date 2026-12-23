@@ -827,6 +827,31 @@
    ]
   },
   {
+   "id": "pixCode.build.0033",
+   "fn": "pixCode.build",
+   "args": [
+    {
+     "pixKey": "123e4567-e12b-12d1-a456-426655440000",
+     "merchantName": "LPH",
+     "merchantCity": "BRASILIA",
+     "amount": null,
+     "txid": null,
+     "description": null
+    }
+   ],
+   "expect": {
+    "returns": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5903LPH6008BRASILIA62070503***63044818"
+   },
+   "rules": [
+    "pixCode.R9",
+    "pixCode.R31"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "pixCode.R9"
+   }
+  },
+  {
    "id": "pixCode.getInfo.0001",
    "fn": "pixCode.getInfo",
    "args": [
@@ -2042,6 +2067,41 @@
    "source": {
     "kind": "derived",
     "rule": "pixCode.R17"
+   }
+  },
+  {
+   "id": "pixCode.isValid.0039",
+   "fn": "pixCode.isValid",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000051580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400015204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63048256"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "pixCode.R12"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "pixCode.R12"
+   }
+  },
+  {
+   "id": "pixCode.isValid.0040",
+   "fn": "pixCode.isValid",
+   "args": [
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BRX002ab5913Fulano de Tal6008BRASILIA62070503***6304B344"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "pixCode.R3"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "bcb-manual-brcode",
+    "locator": "p. 8-9 (TLV form, ID de dois dígitos)"
    }
   }
  ]

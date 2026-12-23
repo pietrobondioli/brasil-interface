@@ -1045,6 +1045,23 @@
     "kind": "convention",
     "rule": "C-NORM-8"
    }
+  },
+  {
+   "id": "pixKey.isValid.0042",
+   "fn": "pixKey.isValid",
+   "args": [
+    "12abc34501de05"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "pixKey.R5"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "pixKey.R5"
+   }
   }
  ]
 }

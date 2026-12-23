@@ -635,6 +635,84 @@
         "kind": "convention",
         "rule": "vin.R2"
       }
+    },
+    {
+      "id": "vin.isValid.0020",
+      "fn": "vin.isValid",
+      "args": [
+        "ENVNVE9J514D70N93"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "vin.R6",
+        "vin.R7",
+        "vin.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "vin.R7"
+      },
+      "options": {
+        "mode": "strict"
+      }
+    },
+    {
+      "id": "vin.isValid.0021",
+      "fn": "vin.isValid",
+      "args": [
+        "FWFWA19J314D70N93"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "vin.R6",
+        "vin.R7",
+        "vin.R8"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "vin.R7"
+      },
+      "options": {
+        "mode": "strict"
+      }
+    },
+    {
+      "id": "vin.isValid.0022",
+      "fn": "vin.isValid",
+      "args": [
+        "5GZCZ43D13S812715X"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "vin.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "vin.R1"
+      }
+    },
+    {
+      "id": "vin.isValid.0023",
+      "fn": "vin.isValid",
+      "args": [
+        "X5GZCZ43D13S812715"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "vin.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "vin.R1"
+      }
     }
   ]
 }

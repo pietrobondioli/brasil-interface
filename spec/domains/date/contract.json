@@ -5945,6 +5945,49 @@
         "dynamic-only"
       ],
       "id": "date.convertToWords.0024"
+    },
+    {
+      "id": "date.isHoliday.0064",
+      "fn": "date.isHoliday",
+      "args": [
+        "2014-04-18"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "date.R4",
+        "date.R11"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R11"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "date.isBusinessDay.0032",
+      "fn": "date.isBusinessDay",
+      "args": [
+        "2014-04-18"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "date.R4",
+        "date.R11",
+        "date.R17"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "date.R4"
+      },
+      "tags": [
+        "pending-decision"
+      ]
     }
   ]
 }

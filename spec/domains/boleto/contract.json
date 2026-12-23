@@ -6530,6 +6530,68 @@
         "kind": "derived",
         "rule": "boleto.R19"
       }
+    },
+    {
+      "id": "boleto.getInfo.0037",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00196100000000123450000001234567890123456789"
+      ],
+      "options": {
+        "asOf": "2012-10-28"
+      },
+      "expect": {
+        "returns": {
+          "type": "bancario",
+          "bankCode": "001",
+          "currency": "9",
+          "dueDate": "2025-02-22",
+          "amount": "123.45",
+          "freeField": "0000001234567890123456789",
+          "segment": null,
+          "valueType": null,
+          "reference": null,
+          "companyId": null
+        }
+      },
+      "rules": [
+        "boleto.R19"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R19"
+      }
+    },
+    {
+      "id": "boleto.getInfo.0038",
+      "fn": "boleto.getInfo",
+      "args": [
+        "00196100000000123450000001234567890123456789"
+      ],
+      "options": {
+        "asOf": "2037-06-19"
+      },
+      "expect": {
+        "returns": {
+          "type": "bancario",
+          "bankCode": "001",
+          "currency": "9",
+          "dueDate": "2049-10-14",
+          "amount": "123.45",
+          "freeField": "0000001234567890123456789",
+          "segment": null,
+          "valueType": null,
+          "reference": null,
+          "companyId": null
+        }
+      },
+      "rules": [
+        "boleto.R19"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "boleto.R19"
+      }
     }
   ]
 }

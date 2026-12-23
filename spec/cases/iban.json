@@ -670,6 +670,64 @@
    ]
   },
   {
+   "id": "iban.isValid.0018",
+   "fn": "iban.isValid",
+   "args": [
+    "BR9800360305000010009795493CQ"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "iban.R1",
+    "iban.R2",
+    "iban.R3",
+    "iban.R4",
+    "iban.R9"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "iban.R3"
+   }
+  },
+  {
+   "id": "iban.isValid.0019",
+   "fn": "iban.isValid",
+   "args": [
+    "BR0200320305000010009795493C1"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "iban.R3",
+    "iban.R4",
+    "iban.R5"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "iban.R3"
+   }
+  },
+  {
+   "id": "iban.isValid.0020",
+   "fn": "iban.isValid",
+   "args": [
+    "BR4500360305000010009795493CA"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "iban.R4",
+    "iban.R9"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "iban.R4"
+   }
+  },
+  {
    "id": "iban.parse.0001",
    "fn": "iban.parse",
    "args": [
