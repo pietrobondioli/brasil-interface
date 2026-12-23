@@ -416,7 +416,9 @@
         "rule": "bcbFocus.R1"
       },
       "fixture": "sem-requisicao",
-      "tags": []
+      "tags": [
+        "dynamic-only"
+      ]
     },
     {
       "id": "bcbFocus.getExpectations.0007",
@@ -438,7 +440,9 @@
         "rule": "bcbFocus.R1"
       },
       "fixture": "sem-requisicao",
-      "tags": []
+      "tags": [
+        "dynamic-only"
+      ]
     },
     {
       "id": "bcbFocus.getExpectations.0008",
@@ -553,7 +557,9 @@
         "rule": "bcbFocus.R8"
       },
       "fixture": "sem-requisicao",
-      "tags": []
+      "tags": [
+        "dynamic-only"
+      ]
     },
     {
       "id": "bcbFocus.getExpectations.0014",

@@ -180,7 +180,9 @@
     "rule": "bcbPtax.R1"
    },
    "fixture": "sem-requisicao",
-   "tags": []
+   "tags": [
+    "dynamic-only"
+   ]
   },
   {
    "id": "bcbPtax.getRate.0008",
@@ -203,7 +205,9 @@
     "rule": "bcbPtax.R1"
    },
    "fixture": "sem-requisicao",
-   "tags": []
+   "tags": [
+    "dynamic-only"
+   ]
   },
   {
    "id": "bcbPtax.getRate.0009",
@@ -424,7 +428,9 @@
     "rule": "bcbPtax.R2"
    },
    "fixture": "sem-requisicao",
-   "tags": []
+   "tags": [
+    "dynamic-only"
+   ]
   },
   {
    "id": "bcbPtax.getRate.0018",
