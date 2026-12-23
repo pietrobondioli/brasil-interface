@@ -1,0 +1,16 @@
+{
+  "id": "data.legalNature",
+  "table": "legal nature codes (TNJ 2021: 92 rows, canonical four digits and wording as printed)",
+  "sources": [
+    "concla-natureza-juridica"
+  ],
+  "licence": "CONCLA TNJ 2021: no licence stated in the archived copy (DEC-133)",
+  "usedBy": [
+    "legalNature.*"
+  ],
+  "partialHolds": [],
+  "status": "ship",
+  "hold": null,
+  "doc": "written",
+  "provenance": "official"
+}

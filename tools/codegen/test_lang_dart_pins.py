@@ -52,6 +52,12 @@ def test_pin_wraps_a_long_signature_with_parameters_only() -> None:
     assert lines[-1] == "const PinDemoCheck pinDemoCheck = demo.check;"
 
 
+def test_pin_breaks_the_typedef_after_the_equals_sign_when_the_head_is_too_wide() -> None:
+    fn = make_fn(op="check" + "Long" * 12, params=[{"name": "value", "type": "string"}])
+    lines = dart.pin(CORE, make_domain([]), fn)
+    assert lines[:2] == [f"typedef PinDemoCheck{'Long' * 12} =", "    bool Function(String value);"]
+
+
 def test_pin_breaks_a_long_const_after_the_equals_sign() -> None:
     fn = make_fn(op="checkSomethingLongerName")
     lines = dart.pin(CORE, make_domain([]), fn)

@@ -72,6 +72,7 @@ select = ["ALL"]
 "src/brasil_interface/currency.py" = ["A001"]
 "src/brasil_interface/iban.py" = ["A001"]
 "src/brasil_interface/ie.py" = ["A001"]
+"src/brasil_interface/legal_nature.py" = ["A001"]
 "src/brasil_interface/legal_process.py" = ["A001"]
 "src/brasil_interface/license_plate.py" = ["A001"]
 "src/brasil_interface/nfe_key.py" = ["A001"]
@@ -81,6 +82,7 @@ select = ["ALL"]
 "src/brasil_interface/pis.py" = ["A001"]
 "src/brasil_interface/rg.py" = ["A001"]
 "src/brasil_interface/state.py" = ["A001"]
+# legal_nature: `format` and `list` are fixed interface names (DEC-227); bob's approval for this entry is pending in the PR.
 
 [tool.pyright]
 typeCheckingMode = "strict"

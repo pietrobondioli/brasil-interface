@@ -30,6 +30,7 @@ defmodule BrasilInterface.Registry do
     "email" => "Email",
     "iban" => "Iban",
     "ie" => "Ie",
+    "legalNature" => "LegalNature",
     "legalProcess" => "LegalProcess",
     "licensePlate" => "LicensePlate",
     "municipality" => "Municipality",

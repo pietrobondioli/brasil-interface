@@ -21,6 +21,7 @@ import 'package:brasil_interface/src/generated/registry/date.dart';
 import 'package:brasil_interface/src/generated/registry/email.dart';
 import 'package:brasil_interface/src/generated/registry/iban.dart';
 import 'package:brasil_interface/src/generated/registry/ie.dart';
+import 'package:brasil_interface/src/generated/registry/legal_nature.dart';
 import 'package:brasil_interface/src/generated/registry/legal_process.dart';
 import 'package:brasil_interface/src/generated/registry/license_plate.dart';
 import 'package:brasil_interface/src/generated/registry/municipality.dart';
@@ -83,6 +84,7 @@ const Map<String, List<String>> declared = {
   ...emailDeclared,
   ...ibanDeclared,
   ...ieDeclared,
+  ...legalNatureDeclared,
   ...legalProcessDeclared,
   ...licensePlateDeclared,
   ...municipalityDeclared,
@@ -122,6 +124,7 @@ final Map<String, Entry> registry = {
   ...emailEntries,
   ...ibanEntries,
   ...ieEntries,
+  ...legalNatureEntries,
   ...legalProcessEntries,
   ...licensePlateEntries,
   ...municipalityEntries,

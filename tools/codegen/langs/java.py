@@ -358,8 +358,8 @@ def area_pins(p: Package, d: model.Domain) -> str:
 def java_value(v: str | list[str]) -> str:
     """Return a data table value as a Java literal: a string, or a List.of of strings."""
     if isinstance(v, list):
-        return f"List.of({', '.join(json.dumps(x) for x in v)})"
-    return json.dumps(v)
+        return f"List.of({', '.join(json.dumps(x, ensure_ascii=False) for x in v)})"
+    return json.dumps(v, ensure_ascii=False)  # the text is UTF-8 in the source, as the text blocks are
 
 
 def key_table(name: str, table: model.KeyTable) -> list[str]:

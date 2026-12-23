@@ -27,6 +27,7 @@ mod email;
 mod iban;
 mod ibge;
 mod ie;
+mod legal_nature;
 mod legal_process;
 mod license_plate;
 mod municipality;
@@ -133,6 +134,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     iban::DOMAINS,
     ibge::DOMAINS,
     ie::DOMAINS,
+    legal_nature::DOMAINS,
     legal_process::DOMAINS,
     license_plate::DOMAINS,
     municipality::DOMAINS,
@@ -173,6 +175,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     iban::COMMANDS,
     ibge::COMMANDS,
     ie::COMMANDS,
+    legal_nature::COMMANDS,
     legal_process::COMMANDS,
     license_plate::COMMANDS,
     municipality::COMMANDS,
@@ -213,6 +216,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     iban::MCP_MEMBERS,
     ibge::MCP_MEMBERS,
     ie::MCP_MEMBERS,
+    legal_nature::MCP_MEMBERS,
     legal_process::MCP_MEMBERS,
     license_plate::MCP_MEMBERS,
     municipality::MCP_MEMBERS,
@@ -356,6 +360,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "iban" => iban::call(op, request),
         "ibge" => ibge::call(op, request),
         "ie" => ie::call(op, request),
+        "legalNature" => legal_nature::call(op, request),
         "legalProcess" => legal_process::call(op, request),
         "licensePlate" => license_plate::call(op, request),
         "municipality" => municipality::call(op, request),
