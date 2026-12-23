@@ -11,4 +11,8 @@ export const entries: Readonly<Record<string, Entry>> = {
     options: ["uf"],
     call: (a, o) => date.getHolidays(a[0] as number, o as date.GetHolidaysOptions),
   },
+  "date.convertToWords": {
+    options: [],
+    call: (a) => date.convertToWords(a[0] as string),
+  },
 };

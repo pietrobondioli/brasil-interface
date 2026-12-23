@@ -1,0 +1,14 @@
+module BrasilInterface
+  module Cbo
+    HYPHEN_AT: Integer
+    LETTER_OR_NUMBER: Regexp
+    SIX_DIGITS: Regexp
+
+    private def self.find_row: (String? key) -> [String, String]?
+    private def find_row: (String? key) -> [String, String]?
+    private def self.canonical!: (String fn, value value) -> String
+    private def canonical!: (String fn, value value) -> String
+    private def self.check: (value value) -> [String?, String?]
+    private def check: (value value) -> [String?, String?]
+  end
+end

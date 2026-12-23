@@ -16,5 +16,10 @@ defmodule BrasilInterface.Registry.Currency do
     {:ok, {call, [fourteen: [:quatorze, :catorze]]}}
   end
 
+  def fetch("currency.parse") do
+    call = fn [value], _o -> Currency.parse(value) end
+    {:ok, {call, []}}
+  end
+
   def fetch(_id), do: :error
 end

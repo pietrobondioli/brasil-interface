@@ -2,6 +2,7 @@
 import { entries as bank } from "./registry/bank.js";
 import { entries as boleto } from "./registry/boleto.js";
 import { entries as caepf } from "./registry/caepf.js";
+import { entries as cbo } from "./registry/cbo.js";
 import { entries as cei } from "./registry/cei.js";
 import { entries as cep } from "./registry/cep.js";
 import { entries as certidao } from "./registry/certidao.js";
@@ -9,6 +10,7 @@ import { entries as cest } from "./registry/cest.js";
 import { entries as cfop } from "./registry/cfop.js";
 import { entries as cid10 } from "./registry/cid10.js";
 import { entries as classTrib } from "./registry/classTrib.js";
+import { entries as cnae } from "./registry/cnae.js";
 import { entries as cnh } from "./registry/cnh.js";
 import { entries as cno } from "./registry/cno.js";
 import { entries as cnpj } from "./registry/cnpj.js";
@@ -33,6 +35,7 @@ import { entries as nbs } from "./registry/nbs.js";
 import { entries as ncm } from "./registry/ncm.js";
 import { entries as nfeKey } from "./registry/nfeKey.js";
 import { entries as nfseKey } from "./registry/nfseKey.js";
+import { entries as number } from "./registry/number.js";
 import { entries as passport } from "./registry/passport.js";
 import { entries as phone } from "./registry/phone.js";
 import { entries as pis } from "./registry/pis.js";
@@ -42,6 +45,7 @@ import { entries as rg } from "./registry/rg.js";
 import { entries as serviceItem } from "./registry/serviceItem.js";
 import { entries as state } from "./registry/state.js";
 import { entries as suframa } from "./registry/suframa.js";
+import { entries as text } from "./registry/text.js";
 import { entries as vin } from "./registry/vin.js";
 import { entries as voterId } from "./registry/voterId.js";
 
@@ -55,6 +59,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...bank,
   ...boleto,
   ...caepf,
+  ...cbo,
   ...cei,
   ...cep,
   ...certidao,
@@ -62,6 +67,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...cfop,
   ...cid10,
   ...classTrib,
+  ...cnae,
   ...cnh,
   ...cno,
   ...cnpj,
@@ -86,6 +92,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...ncm,
   ...nfeKey,
   ...nfseKey,
+  ...number,
   ...passport,
   ...phone,
   ...pis,
@@ -95,6 +102,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...serviceItem,
   ...state,
   ...suframa,
+  ...text,
   ...vin,
   ...voterId,
 };

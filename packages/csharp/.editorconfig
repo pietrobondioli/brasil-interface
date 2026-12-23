@@ -25,3 +25,8 @@ dotnet_diagnostic.CA1056.severity = none
 
 # Roslyn skips *.g.cs for analyzers and default `dotnet format` runs (generated code convention).
 # Whitespace on repo *.g.cs files is still enforced by `make fmt` via `--include-generated --include`.
+
+# CA1724 says the type name Text conflicts with the namespace System.Drawing.Text. The interface fixes the name Text
+# (the generated eval calls Text.Capitalize), so this one file is exempt. Approved by bob, the coordinator.
+[src/BrasilInterface/Text.cs]
+dotnet_diagnostic.CA1724.severity = none

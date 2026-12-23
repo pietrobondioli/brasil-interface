@@ -3,6 +3,7 @@ import 'package:brasil_interface/src/errors.dart';
 import 'package:brasil_interface/src/generated/registry/bank.dart';
 import 'package:brasil_interface/src/generated/registry/boleto.dart';
 import 'package:brasil_interface/src/generated/registry/caepf.dart';
+import 'package:brasil_interface/src/generated/registry/cbo.dart';
 import 'package:brasil_interface/src/generated/registry/cei.dart';
 import 'package:brasil_interface/src/generated/registry/cep.dart';
 import 'package:brasil_interface/src/generated/registry/certidao.dart';
@@ -10,6 +11,7 @@ import 'package:brasil_interface/src/generated/registry/cest.dart';
 import 'package:brasil_interface/src/generated/registry/cfop.dart';
 import 'package:brasil_interface/src/generated/registry/cid10.dart';
 import 'package:brasil_interface/src/generated/registry/class_trib.dart';
+import 'package:brasil_interface/src/generated/registry/cnae.dart';
 import 'package:brasil_interface/src/generated/registry/cnh.dart';
 import 'package:brasil_interface/src/generated/registry/cno.dart';
 import 'package:brasil_interface/src/generated/registry/cnpj.dart';
@@ -34,6 +36,7 @@ import 'package:brasil_interface/src/generated/registry/nbs.dart';
 import 'package:brasil_interface/src/generated/registry/ncm.dart';
 import 'package:brasil_interface/src/generated/registry/nfe_key.dart';
 import 'package:brasil_interface/src/generated/registry/nfse_key.dart';
+import 'package:brasil_interface/src/generated/registry/number.dart';
 import 'package:brasil_interface/src/generated/registry/passport.dart';
 import 'package:brasil_interface/src/generated/registry/phone.dart';
 import 'package:brasil_interface/src/generated/registry/pis.dart';
@@ -43,6 +46,7 @@ import 'package:brasil_interface/src/generated/registry/rg.dart';
 import 'package:brasil_interface/src/generated/registry/service_item.dart';
 import 'package:brasil_interface/src/generated/registry/state.dart';
 import 'package:brasil_interface/src/generated/registry/suframa.dart';
+import 'package:brasil_interface/src/generated/registry/text.dart';
 import 'package:brasil_interface/src/generated/registry/vin.dart';
 import 'package:brasil_interface/src/generated/registry/voter_id.dart';
 
@@ -75,6 +79,7 @@ const Map<String, List<String>> declared = {
   ...bankDeclared,
   ...boletoDeclared,
   ...caepfDeclared,
+  ...cboDeclared,
   ...ceiDeclared,
   ...cepDeclared,
   ...certidaoDeclared,
@@ -82,6 +87,7 @@ const Map<String, List<String>> declared = {
   ...cfopDeclared,
   ...cid10Declared,
   ...classTribDeclared,
+  ...cnaeDeclared,
   ...cnhDeclared,
   ...cnoDeclared,
   ...cnpjDeclared,
@@ -106,6 +112,7 @@ const Map<String, List<String>> declared = {
   ...ncmDeclared,
   ...nfeKeyDeclared,
   ...nfseKeyDeclared,
+  ...numberDeclared,
   ...passportDeclared,
   ...phoneDeclared,
   ...pisDeclared,
@@ -115,6 +122,7 @@ const Map<String, List<String>> declared = {
   ...serviceItemDeclared,
   ...stateDeclared,
   ...suframaDeclared,
+  ...textDeclared,
   ...vinDeclared,
   ...voterIdDeclared,
 };
@@ -122,14 +130,20 @@ const Map<String, List<String>> declared = {
 /// Argument [i] of [fn] as text. A missing argument, or one that is not a
 /// string, is `invalid_input` before the call (C-NORM-1). A predicate checks
 /// its value's type first and answers `false` (C-SIG-1).
-String readText(List<Object?> a, int i, String fn, String field) {
+String readText(
+  List<Object?> a,
+  int i,
+  String fn,
+  String field, {
+  String rule = 'C-NORM-1',
+}) {
   final value = i < a.length ? a[i] : null;
   if (value is String) return value;
   throw BrasilInterfaceException(
     ErrorKind.invalidInput,
     fn,
     '$fn: $field is not text',
-    rule: 'C-NORM-1',
+    rule: rule,
     field: field,
   );
 }
@@ -139,6 +153,7 @@ final Map<String, Entry> registry = {
   ...bankEntries,
   ...boletoEntries,
   ...caepfEntries,
+  ...cboEntries,
   ...ceiEntries,
   ...cepEntries,
   ...certidaoEntries,
@@ -146,6 +161,7 @@ final Map<String, Entry> registry = {
   ...cfopEntries,
   ...cid10Entries,
   ...classTribEntries,
+  ...cnaeEntries,
   ...cnhEntries,
   ...cnoEntries,
   ...cnpjEntries,
@@ -170,6 +186,7 @@ final Map<String, Entry> registry = {
   ...ncmEntries,
   ...nfeKeyEntries,
   ...nfseKeyEntries,
+  ...numberEntries,
   ...passportEntries,
   ...phoneEntries,
   ...pisEntries,
@@ -179,6 +196,7 @@ final Map<String, Entry> registry = {
   ...serviceItemEntries,
   ...stateEntries,
   ...suframaEntries,
+  ...textEntries,
   ...vinEntries,
   ...voterIdEntries,
 };

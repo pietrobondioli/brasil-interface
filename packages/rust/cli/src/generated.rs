@@ -9,6 +9,7 @@ mod bcb_sgs;
 mod boleto;
 mod brasil_api;
 mod caepf;
+mod cbo;
 mod cei;
 mod cep;
 mod certidao;
@@ -16,6 +17,7 @@ mod cest;
 mod cfop;
 mod cid10;
 mod class_trib;
+mod cnae;
 mod cnh;
 mod cno;
 mod cnpj;
@@ -41,6 +43,7 @@ mod nbs;
 mod ncm;
 mod nfe_key;
 mod nfse_key;
+mod number;
 mod passport;
 mod phone;
 mod pis;
@@ -50,6 +53,7 @@ mod rg;
 mod service_item;
 mod state;
 mod suframa;
+mod text;
 mod vin;
 mod voter_id;
 
@@ -126,6 +130,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     boleto::DOMAINS,
     brasil_api::DOMAINS,
     caepf::DOMAINS,
+    cbo::DOMAINS,
     cei::DOMAINS,
     cep::DOMAINS,
     certidao::DOMAINS,
@@ -133,6 +138,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     cfop::DOMAINS,
     cid10::DOMAINS,
     class_trib::DOMAINS,
+    cnae::DOMAINS,
     cnh::DOMAINS,
     cno::DOMAINS,
     cnpj::DOMAINS,
@@ -158,6 +164,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     ncm::DOMAINS,
     nfe_key::DOMAINS,
     nfse_key::DOMAINS,
+    number::DOMAINS,
     passport::DOMAINS,
     phone::DOMAINS,
     pis::DOMAINS,
@@ -167,6 +174,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     service_item::DOMAINS,
     state::DOMAINS,
     suframa::DOMAINS,
+    text::DOMAINS,
     vin::DOMAINS,
     voter_id::DOMAINS,
 ];
@@ -177,6 +185,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     boleto::COMMANDS,
     brasil_api::COMMANDS,
     caepf::COMMANDS,
+    cbo::COMMANDS,
     cei::COMMANDS,
     cep::COMMANDS,
     certidao::COMMANDS,
@@ -184,6 +193,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     cfop::COMMANDS,
     cid10::COMMANDS,
     class_trib::COMMANDS,
+    cnae::COMMANDS,
     cnh::COMMANDS,
     cno::COMMANDS,
     cnpj::COMMANDS,
@@ -209,6 +219,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     ncm::COMMANDS,
     nfe_key::COMMANDS,
     nfse_key::COMMANDS,
+    number::COMMANDS,
     passport::COMMANDS,
     phone::COMMANDS,
     pis::COMMANDS,
@@ -218,6 +229,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     service_item::COMMANDS,
     state::COMMANDS,
     suframa::COMMANDS,
+    text::COMMANDS,
     vin::COMMANDS,
     voter_id::COMMANDS,
 ];
@@ -228,6 +240,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     boleto::MCP_MEMBERS,
     brasil_api::MCP_MEMBERS,
     caepf::MCP_MEMBERS,
+    cbo::MCP_MEMBERS,
     cei::MCP_MEMBERS,
     cep::MCP_MEMBERS,
     certidao::MCP_MEMBERS,
@@ -235,6 +248,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     cfop::MCP_MEMBERS,
     cid10::MCP_MEMBERS,
     class_trib::MCP_MEMBERS,
+    cnae::MCP_MEMBERS,
     cnh::MCP_MEMBERS,
     cno::MCP_MEMBERS,
     cnpj::MCP_MEMBERS,
@@ -260,6 +274,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     ncm::MCP_MEMBERS,
     nfe_key::MCP_MEMBERS,
     nfse_key::MCP_MEMBERS,
+    number::MCP_MEMBERS,
     passport::MCP_MEMBERS,
     phone::MCP_MEMBERS,
     pis::MCP_MEMBERS,
@@ -269,6 +284,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     service_item::MCP_MEMBERS,
     state::MCP_MEMBERS,
     suframa::MCP_MEMBERS,
+    text::MCP_MEMBERS,
     vin::MCP_MEMBERS,
     voter_id::MCP_MEMBERS,
 ];
@@ -382,6 +398,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "boleto" => boleto::call(op, request),
         "brasilApi" => brasil_api::call(op, request),
         "caepf" => caepf::call(op, request),
+        "cbo" => cbo::call(op, request),
         "cei" => cei::call(op, request),
         "cep" => cep::call(op, request),
         "certidao" => certidao::call(op, request),
@@ -389,6 +406,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "cfop" => cfop::call(op, request),
         "cid10" => cid10::call(op, request),
         "classTrib" => class_trib::call(op, request),
+        "cnae" => cnae::call(op, request),
         "cnh" => cnh::call(op, request),
         "cno" => cno::call(op, request),
         "cnpj" => cnpj::call(op, request),
@@ -414,6 +432,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "ncm" => ncm::call(op, request),
         "nfeKey" => nfe_key::call(op, request),
         "nfseKey" => nfse_key::call(op, request),
+        "number" => number::call(op, request),
         "passport" => passport::call(op, request),
         "phone" => phone::call(op, request),
         "pis" => pis::call(op, request),
@@ -423,6 +442,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "serviceItem" => service_item::call(op, request),
         "state" => state::call(op, request),
         "suframa" => suframa::call(op, request),
+        "text" => text::call(op, request),
         "vin" => vin::call(op, request),
         "voterId" => voter_id::call(op, request),
         _ => Err(request.unknown()),

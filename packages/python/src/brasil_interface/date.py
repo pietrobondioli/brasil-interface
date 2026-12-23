@@ -9,9 +9,11 @@ from brasil_interface._data import DATE_HOLIDAYS, DateHolidaysRow
 from brasil_interface._isodate import iso_date, parse_day, weekday
 from brasil_interface._uf import uf_of
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind, bad_argument
+from brasil_interface.number import convert_to_words as number_words
 
 __all__ = [
     "Holiday",
+    "convert_to_words",
     "get_holidays",
     "is_holiday",
 ]
@@ -102,3 +104,33 @@ def get_holidays(year: int, *, uf: str | None = None) -> list[Holiday]:
         (h for h in found if h is not None),
         key=lambda h: (h.date, h.scope, h.name),
     )
+
+
+_MONTHS: Final = (
+    "janeiro",
+    "fevereiro",
+    "março",
+    "abril",
+    "maio",
+    "junho",
+    "julho",
+    "agosto",
+    "setembro",
+    "outubro",
+    "novembro",
+    "dezembro",
+)
+
+
+def convert_to_words(value: str) -> str:
+    """Write an ISO date out in words, as 2024-03-02 is in date.R22.
+
+    Raises invalid_input for a value that is not an existing ISO date (date.R21).
+    """
+    fn = "date.convertToWords"
+    if parse_day(value) is None:
+        msg = f"{fn}: value is not an ISO date"
+        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg, rule="date.R21")
+    day = "primeiro" if int(value[8:]) == 1 else number_words(value[8:])
+    month = _MONTHS[int(value[5:7]) - 1]
+    return f"{day} de {month} de {number_words(value[:4])}"

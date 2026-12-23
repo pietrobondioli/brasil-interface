@@ -1,0 +1,23 @@
+module BrasilInterface
+  module Number
+    private def self.digits_of: (value value) -> String
+    private def digits_of: (value value) -> String
+    private def self.words_of: (Integer n, Symbol gender, Symbol fourteen) -> String
+    private def words_of: (Integer n, Symbol gender, Symbol fourteen) -> String
+    private def self.class_words: (Integer value, Symbol gender, Symbol fourteen) -> String
+    private def class_words: (Integer value, Symbol gender, Symbol fourteen) -> String
+    private def self.unit_word: (Integer n, Symbol gender, Symbol fourteen) -> String
+    private def unit_word: (Integer n, Symbol gender, Symbol fourteen) -> String
+
+    UNITS: Array[String]
+    TENS: Array[String]
+    HUNDREDS: Array[String]
+    HUNDREDS_FEMININE: Array[String]
+    CLASSES: Array[[Integer, String, String]]
+    MAX_DIGITS: Integer
+    DIGITS: Regexp
+    LEADING_ZEROS: Regexp
+
+    def self?.convert_to_words: (value value, ?gender: Symbol, ?fourteen: Symbol) -> String
+  end
+end

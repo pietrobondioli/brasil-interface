@@ -17,9 +17,12 @@ final class DatePins
         $dateIsHoliday = Date::isHoliday(...);
         /** @var \Closure(mixed, ?string=): (list<\BrasilInterface\Holiday>) $dateGetHolidays */
         $dateGetHolidays = Date::getHolidays(...);
+        /** @var \Closure(string): (string) $dateConvertToWords */
+        $dateConvertToWords = Date::convertToWords(...);
         return [
             $dateIsHoliday,
             $dateGetHolidays,
+            $dateConvertToWords,
         ];
     }
 }

@@ -1,4 +1,4 @@
-"""Reference evaluator for currency.format and currency.convertToWords (domains/currency/rules.pt-br.md)."""
+"""Reference evaluator for currency.format, convertToWords and parse (domains/currency/rules.pt-br.md)."""
 
 import re
 from typing import Any
@@ -133,6 +133,20 @@ def format_value(value: object) -> str:
     return f"R$ {i:,}".replace(",", ".") + f",{c:02d}"
 
 
+DISPLAY = re.compile(r"(?:R\$ )?(?:[0-9]{1,3}(?:\.[0-9]{3})+|[0-9]+),[0-9]{2}")
+
+
+def parse_value(value: object) -> str:
+    """currency.parse: the decimal string of a display amount, or RefError(invalid_input) (R20 to R23)."""
+    if not isinstance(value, str) or len(value) > CAP:
+        raise RefError(kind="invalid_input")
+    v = trim(value)
+    if DISPLAY.fullmatch(v) is None:
+        raise RefError(kind="invalid_input")
+    whole, _, cents = v.removeprefix("R$ ").rpartition(",")
+    return f"{whole.replace('.', '').lstrip('0') or '0'}.{cents}"
+
+
 def answer(case: dict[str, Any]) -> dict[str, object] | None:
     """Answer one currency case with `returns`, or with the error kind it raises."""
     op = case["fn"].split(".")[1]
@@ -143,6 +157,8 @@ def answer(case: dict[str, Any]) -> dict[str, object] | None:
             return {"returns": convert_to_words(args[0], opts.get("fourteen", "quatorze"))}
         if op == "format":
             return {"returns": format_value(args[0])}
+        if op == "parse":
+            return {"returns": parse_value(args[0])}
     except RefError as e:
         return {"error": {"kind": e.kind}}
     return None

@@ -58,7 +58,7 @@
     "status": "ship",
     "hold": null,
     "partialHolds": [],
-    "doc": "uncontracted",
+    "doc": "written",
     "provenance": "consensus",
     "sourceStatus": "cited",
     "sources": [
@@ -67,6 +67,6 @@
       "res-cmn-5071-2023",
       "dr-a18"
     ],
-    "note": "DEC-60: words spec is ours (consensus); Lei 9.069 defines Real and centavo."
+    "note": "DEC-138: parse takes the display form. Trims first (DEC-272)."
   }
 ]

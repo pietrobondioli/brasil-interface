@@ -128,4 +128,21 @@ public static class BrDate
             .ThenBy(h => h.Name, StringComparer.Ordinal)
             .ToList();
     }
+
+    private static readonly string[] Months = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+
+    /// <summary>The date in words, in lower case: 2024-03-02 is "dois de março de dois mil e vinte e quatro" (date.R22).</summary>
+    public static string ConvertToWords(string? value)
+    {
+        const string fn = "date.convertToWords";
+        if (value is null || IsoDate.ParseDay(value) is null)
+        {
+            throw new BrasilInterfaceException(ErrorKind.InvalidInput, fn, "date.R21", $"{fn}: value is not an ISO date");
+        }
+        var day = int.Parse(value[8..], CultureInfo.InvariantCulture) == 1
+            ? "primeiro"
+            : Number.ConvertToWords(value[8..]);
+        var month = Months[int.Parse(value[5..7], CultureInfo.InvariantCulture) - 1];
+        return $"{day} de {month} de {Number.ConvertToWords(value[..4])}";
+    }
 }

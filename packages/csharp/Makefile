@@ -46,6 +46,9 @@ conformance: ## Shared runner (every case) for core and apis, then fresh-oracle 
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)/apis
 	cd $(ROOT) && python3 -E -s -m tools.conformance.fuzz $(CURDIR) --n 10000
 
-ci: restore fmt lint test conformance ## Everything CI runs for this unit
+pack: ## Pack the library as a nupkg; fail if it holds the CBO table without its notice (scripts/pack_check.py)
+	tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; dotnet pack src/BrasilInterface/BrasilInterface.csproj -c Release -p:IsPackable=true -o "$$tmp" && python3 -I $(ROOT)/scripts/pack_check.py "$$tmp"/*.nupkg
 
-.PHONY: help restore fmt lint test mutation conformance ci
+ci: restore fmt lint test conformance pack ## Everything CI runs for this unit
+
+.PHONY: help restore fmt lint test mutation conformance pack ci

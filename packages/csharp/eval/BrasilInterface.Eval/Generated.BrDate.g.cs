@@ -15,6 +15,7 @@ internal static class BrDateRegistry
     internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> DeclaredOptions =
         new Dictionary<string, IReadOnlyList<string>>
         {
+            ["date.convertToWords"] = [],
             ["date.getHolidays"] = ["uf"],
             ["date.isHoliday"] = ["uf"],
         };
@@ -24,5 +25,6 @@ internal static class BrDateRegistry
         {
             ["date.isHoliday"] = r => BrDate.IsHoliday(Args.Str(r, 0), new BrDate.IsHolidayOptions { Uf = Args.Text(r, "uf") }),
             ["date.getHolidays"] = r => BrDate.GetHolidays(Args.Whole(r, 0), new BrDate.GetHolidaysOptions { Uf = Args.Text(r, "uf") }),
+            ["date.convertToWords"] = r => BrDate.ConvertToWords(Args.Str(r, 0)),
         };
 }

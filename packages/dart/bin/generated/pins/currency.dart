@@ -9,3 +9,5 @@ typedef PinCurrencyConvertToWords = String Function(
 });
 const PinCurrencyConvertToWords pinCurrencyConvertToWords =
     currency.convertToWords;
+typedef PinCurrencyParse = String Function(String value);
+const PinCurrencyParse pinCurrencyParse = currency.parse;

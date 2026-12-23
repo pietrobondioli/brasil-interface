@@ -75,6 +75,10 @@
       "types": "./dist/domains/municipality.d.ts",
       "default": "./dist/domains/municipality.js"
     },
+    "./cbo": {
+      "types": "./dist/domains/cbo.d.ts",
+      "default": "./dist/domains/cbo.js"
+    },
     "./cid10": {
       "types": "./dist/domains/cid10.d.ts",
       "default": "./dist/domains/cid10.js"
@@ -118,6 +122,7 @@
     }
   },
   "files": [
+    "cbo.NOTICE.md",
     "dist",
     "!dist/eval.*",
     "!dist/respond.*",

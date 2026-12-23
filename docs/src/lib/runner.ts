@@ -192,6 +192,10 @@ async function runCore(domain: string, op: string, i: RunInput): Promise<unknown
       return currency.format(i.value);
     case 'currency.convertToWords':
       return currency.convertToWords(i.value, { fourteen: i.fourteen });
+    case 'currency.parse':
+      return currency.parse(i.value);
+    case 'date.convertToWords':
+      return date.convertToWords(i.value);
     case 'date.isHoliday':
       return date.isHoliday(i.value, i.uf.trim() ? { uf: i.uf.trim().toUpperCase() } : undefined);
     case 'date.getHolidays': {

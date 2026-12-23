@@ -12,6 +12,7 @@ defmodule BrasilInterface.Registry do
     "bank" => "Bank",
     "boleto" => "Boleto",
     "caepf" => "Caepf",
+    "cbo" => "Cbo",
     "cei" => "Cei",
     "cep" => "Cep",
     "certidao" => "Certidao",
@@ -19,6 +20,7 @@ defmodule BrasilInterface.Registry do
     "cfop" => "Cfop",
     "cid10" => "Cid10",
     "classTrib" => "ClassTrib",
+    "cnae" => "Cnae",
     "cnh" => "Cnh",
     "cno" => "Cno",
     "cnpj" => "Cnpj",
@@ -43,6 +45,7 @@ defmodule BrasilInterface.Registry do
     "ncm" => "Ncm",
     "nfeKey" => "NfeKey",
     "nfseKey" => "NfseKey",
+    "number" => "Number",
     "passport" => "Passport",
     "phone" => "Phone",
     "pis" => "Pis",
@@ -52,6 +55,7 @@ defmodule BrasilInterface.Registry do
     "serviceItem" => "ServiceItem",
     "state" => "State",
     "suframa" => "Suframa",
+    "text" => "Text",
     "vin" => "Vin",
     "voterId" => "VoterId"
   }

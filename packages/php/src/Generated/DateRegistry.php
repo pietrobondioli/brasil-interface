@@ -16,6 +16,7 @@ final class DateRegistry
         return [
             'date.isHoliday' => static fn(array $args, array $options): mixed => Date::isHoliday(\BrasilInterface\Generated\Readers::argText('date.isHoliday', 'date', $args[0]), uf: \BrasilInterface\Generated\Readers::optionalText('date.isHoliday', $options, 'uf', null)),
             'date.getHolidays' => static fn(array $args, array $options): mixed => Date::getHolidays($args[0], uf: \BrasilInterface\Generated\Readers::optionalText('date.getHolidays', $options, 'uf', null)),
+            'date.convertToWords' => static fn(array $args, array $options): mixed => Date::convertToWords(\BrasilInterface\Generated\Readers::argText('date.convertToWords', 'value', $args[0])),
         ];
     }
 
@@ -23,6 +24,7 @@ final class DateRegistry
     public static function options(): array
     {
         return [
+            'date.convertToWords' => [],
             'date.getHolidays' => ['uf'],
             'date.isHoliday' => ['uf'],
         ];

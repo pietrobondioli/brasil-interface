@@ -62,8 +62,10 @@ class CaseFile(TypedDict):
 
 
 def same_error(want: dict[str, JSON], got: JSON, fn: str) -> bool:
-    """Return whether an error reply is the wanted one. `retryAfter` counts only when the case names it."""
+    """Return whether an error reply is the wanted one. `rule` and `retryAfter` count only when the case names them."""
     if not isinstance(got, dict) or (got.get("kind"), got.get("function")) != (want["kind"], fn):
+        return False
+    if "rule" in want and got.get("rule") != want["rule"]:
         return False
     after, seen = want.get("retryAfter"), got.get("retryAfter")
     if isinstance(after, int) and isinstance(seen, int):

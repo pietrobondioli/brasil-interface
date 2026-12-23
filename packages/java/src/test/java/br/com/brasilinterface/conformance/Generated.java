@@ -16,6 +16,7 @@ final class Generated {
       case "bank" -> GeneratedBank.dispatch(fn, args, o);
       case "boleto" -> GeneratedBoleto.dispatch(fn, args, o);
       case "caepf" -> GeneratedCaepf.dispatch(fn, args, o);
+      case "cbo" -> GeneratedCbo.dispatch(fn, args, o);
       case "cei" -> GeneratedCei.dispatch(fn, args, o);
       case "cep" -> GeneratedCep.dispatch(fn, args, o);
       case "certidao" -> GeneratedCertidao.dispatch(fn, args, o);
@@ -23,6 +24,7 @@ final class Generated {
       case "cfop" -> GeneratedCfop.dispatch(fn, args, o);
       case "cid10" -> GeneratedCid10.dispatch(fn, args, o);
       case "classTrib" -> GeneratedClassTrib.dispatch(fn, args, o);
+      case "cnae" -> GeneratedCnae.dispatch(fn, args, o);
       case "cnh" -> GeneratedCnh.dispatch(fn, args, o);
       case "cno" -> GeneratedCno.dispatch(fn, args, o);
       case "cnpj" -> GeneratedCnpj.dispatch(fn, args, o);
@@ -47,6 +49,7 @@ final class Generated {
       case "ncm" -> GeneratedNcm.dispatch(fn, args, o);
       case "nfeKey" -> GeneratedNfeKey.dispatch(fn, args, o);
       case "nfseKey" -> GeneratedNfseKey.dispatch(fn, args, o);
+      case "number" -> GeneratedBrNumber.dispatch(fn, args, o);
       case "passport" -> GeneratedPassport.dispatch(fn, args, o);
       case "phone" -> GeneratedPhone.dispatch(fn, args, o);
       case "pis" -> GeneratedPis.dispatch(fn, args, o);
@@ -56,6 +59,7 @@ final class Generated {
       case "serviceItem" -> GeneratedServiceItem.dispatch(fn, args, o);
       case "state" -> GeneratedState.dispatch(fn, args, o);
       case "suframa" -> GeneratedSuframa.dispatch(fn, args, o);
+      case "text" -> GeneratedText.dispatch(fn, args, o);
       case "vin" -> GeneratedVin.dispatch(fn, args, o);
       case "voterId" -> GeneratedVoterId.dispatch(fn, args, o);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
@@ -68,6 +72,7 @@ final class Generated {
       case "bank" -> GeneratedBank.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "boleto" -> GeneratedBoleto.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "caepf" -> GeneratedCaepf.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "cbo" -> GeneratedCbo.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cei" -> GeneratedCei.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cep" -> GeneratedCep.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "certidao" -> GeneratedCertidao.OPTION_KEYS.getOrDefault(fn, Set.of());
@@ -75,6 +80,7 @@ final class Generated {
       case "cfop" -> GeneratedCfop.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cid10" -> GeneratedCid10.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "classTrib" -> GeneratedClassTrib.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "cnae" -> GeneratedCnae.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cnh" -> GeneratedCnh.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cno" -> GeneratedCno.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cnpj" -> GeneratedCnpj.OPTION_KEYS.getOrDefault(fn, Set.of());
@@ -99,6 +105,7 @@ final class Generated {
       case "ncm" -> GeneratedNcm.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "nfeKey" -> GeneratedNfeKey.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "nfseKey" -> GeneratedNfseKey.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "number" -> GeneratedBrNumber.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "passport" -> GeneratedPassport.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "phone" -> GeneratedPhone.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "pis" -> GeneratedPis.OPTION_KEYS.getOrDefault(fn, Set.of());
@@ -108,6 +115,7 @@ final class Generated {
       case "serviceItem" -> GeneratedServiceItem.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "state" -> GeneratedState.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "suframa" -> GeneratedSuframa.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "text" -> GeneratedText.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "vin" -> GeneratedVin.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "voterId" -> GeneratedVoterId.OPTION_KEYS.getOrDefault(fn, Set.of());
       default -> Set.of();

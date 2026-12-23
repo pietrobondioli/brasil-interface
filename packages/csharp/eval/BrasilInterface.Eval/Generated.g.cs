@@ -17,6 +17,7 @@ internal static class Registry
             BankRegistry.DeclaredOptions,
             BoletoRegistry.DeclaredOptions,
             CaepfRegistry.DeclaredOptions,
+            CboRegistry.DeclaredOptions,
             CeiRegistry.DeclaredOptions,
             CepRegistry.DeclaredOptions,
             CertidaoRegistry.DeclaredOptions,
@@ -24,6 +25,7 @@ internal static class Registry
             CfopRegistry.DeclaredOptions,
             Cid10Registry.DeclaredOptions,
             ClassTribRegistry.DeclaredOptions,
+            CnaeRegistry.DeclaredOptions,
             CnhRegistry.DeclaredOptions,
             CnoRegistry.DeclaredOptions,
             CnpjRegistry.DeclaredOptions,
@@ -48,6 +50,7 @@ internal static class Registry
             NcmRegistry.DeclaredOptions,
             NfeKeyRegistry.DeclaredOptions,
             NfseKeyRegistry.DeclaredOptions,
+            NumberRegistry.DeclaredOptions,
             PassportRegistry.DeclaredOptions,
             PhoneRegistry.DeclaredOptions,
             PisRegistry.DeclaredOptions,
@@ -57,6 +60,7 @@ internal static class Registry
             ServiceItemRegistry.DeclaredOptions,
             StateRegistry.DeclaredOptions,
             SuframaRegistry.DeclaredOptions,
+            TextRegistry.DeclaredOptions,
             VinRegistry.DeclaredOptions,
             VoterIdRegistry.DeclaredOptions
         );
@@ -66,6 +70,7 @@ internal static class Registry
             BankRegistry.Calls,
             BoletoRegistry.Calls,
             CaepfRegistry.Calls,
+            CboRegistry.Calls,
             CeiRegistry.Calls,
             CepRegistry.Calls,
             CertidaoRegistry.Calls,
@@ -73,6 +78,7 @@ internal static class Registry
             CfopRegistry.Calls,
             Cid10Registry.Calls,
             ClassTribRegistry.Calls,
+            CnaeRegistry.Calls,
             CnhRegistry.Calls,
             CnoRegistry.Calls,
             CnpjRegistry.Calls,
@@ -97,6 +103,7 @@ internal static class Registry
             NcmRegistry.Calls,
             NfeKeyRegistry.Calls,
             NfseKeyRegistry.Calls,
+            NumberRegistry.Calls,
             PassportRegistry.Calls,
             PhoneRegistry.Calls,
             PisRegistry.Calls,
@@ -106,6 +113,7 @@ internal static class Registry
             ServiceItemRegistry.Calls,
             StateRegistry.Calls,
             SuframaRegistry.Calls,
+            TextRegistry.Calls,
             VinRegistry.Calls,
             VoterIdRegistry.Calls
         );
