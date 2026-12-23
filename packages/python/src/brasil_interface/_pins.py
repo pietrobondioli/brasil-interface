@@ -18,6 +18,7 @@ from brasil_interface import (
     cnpj,
     cns,
     cpf,
+    credit_card,
     csosn,
     cst,
     currency,
@@ -37,6 +38,7 @@ from brasil_interface import (
     renavam,
     rg,
     state,
+    vin,
     voter_id,
 )
 
@@ -512,6 +514,17 @@ class PinCpfGetInfo(Protocol):
 
 
 pin_cpf_get_info: PinCpfGetInfo = cpf.get_info
+
+
+class PinCreditCardIsValid(Protocol):
+    """Signature of creditCard.isValid. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_credit_card_is_valid: PinCreditCardIsValid = credit_card.is_valid
 
 
 class PinCsosnIsValid(Protocol):
@@ -1183,6 +1196,34 @@ class PinStateGetRegions(Protocol):
 
 
 pin_state_get_regions: PinStateGetRegions = state.get_regions
+
+
+class PinStateGetCapital(Protocol):
+    """Signature of state.getCapital. pyright checks the library against it."""
+
+    def __call__(self, uf: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_state_get_capital: PinStateGetCapital = state.get_capital
+
+
+class PinVinIsValid(Protocol):
+    """Signature of vin.isValid. pyright checks the library against it."""
+
+    def __call__(
+        self,
+        value: str,
+        /,
+        *,
+        mode: Literal["permissive", "strict"] = "permissive",
+    ) -> bool:
+        """Call the function."""
+        ...
+
+
+pin_vin_is_valid: PinVinIsValid = vin.is_valid
 
 
 class PinVoterIdIsValid(Protocol):

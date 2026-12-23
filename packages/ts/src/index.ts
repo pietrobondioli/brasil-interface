@@ -31,6 +31,8 @@ export * as cst from "./domains/cst.js";
 export * as csosn from "./domains/csosn.js";
 export * as state from "./domains/state.js";
 export * as passport from "./domains/passport.js";
+export * as creditCard from "./domains/creditCard.js";
+export * as vin from "./domains/vin.js";
 export { BrasilInterfaceError, type ErrorKind } from "./errors.js";
 export type { Mode } from "./options.js";
 

@@ -6,7 +6,7 @@ public sealed record StateInfo(string IbgeCode, string Uf, string Name, string R
 /// <summary>One region: its code and its name (state.R3).</summary>
 public sealed record RegionInfo(string Code, string Name);
 
-/// <summary>The 26 states and the Federal District: lookups by IBGE code and name, time zones, and lists (state.R1 to R12).</summary>
+/// <summary>The 26 states and the Federal District: lookups by IBGE code and name, time zones, capitals, and lists (state.R1 to R13).</summary>
 public static class State
 {
     private const string Letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -14,13 +14,13 @@ public static class State
     private static readonly Shape RegionShape = new("", true, Letters, [], "state.R6");
 
     /// <summary>One row of the table. <see cref="Timezone"/> is null for AM.</summary>
-    private sealed record Row(StateInfo Info, string? Timezone);
+    private sealed record Row(StateInfo Info, string? Timezone, string Capital);
 
     private static readonly Lazy<IReadOnlyList<Row>> Rows = new(() =>
         StateStatesData.Rows
             .Split('\n', StringSplitOptions.RemoveEmptyEntries)
             .Select(line => line.Split('|'))
-            .Select(c => new Row(new StateInfo(c[0], c[1], c[2], c[3]), c[4].Length == 0 ? null : c[4]))
+            .Select(c => new Row(new StateInfo(c[0], c[1], c[2], c[3]), c[4].Length == 0 ? null : c[4], c[5]))
             .ToList());
 
     /// <summary>The UF with this 2-digit IBGE code, or null when there is none (C-NULL-1).</summary>
@@ -48,6 +48,13 @@ public static class State
         string code = Uf.Of("state.getTimezone", uf, "state.R5");
         return Rows.Value.First(r => r.Info.Uf == code).Timezone
             ?? throw new BrasilInterfaceException(ErrorKind.Unsupported, "state.getTimezone", "state.R11", "state.getTimezone: AM has two time zones and no municipality table (DEC-118)");
+    }
+
+    /// <summary>The capital of the UF as a municipality name (state.R13). Raises invalid_argument for a bad UF (state.R5); AM has a capital, so it never raises unsupported.</summary>
+    public static string GetCapital(string? uf)
+    {
+        string code = Uf.Of("state.getCapital", uf, "state.R5");
+        return Rows.Value.First(r => r.Info.Uf == code).Capital;
     }
 
     /// <summary>The 27 UFs in ascending IBGE code order (state.R1, R2, R3).</summary>

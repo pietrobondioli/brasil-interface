@@ -67,7 +67,7 @@ def test_entry_turns_a_wire_enum_option_into_a_symbol() -> None:
     fn = make_fn(options=[model.Option("provider", "enum<viaCep,brasilApi>", default="viaCep")])
     assert ruby.entry(make_domain([], kind="network"), fn) == (
         '"demo.check" => [->(args, opts) { Demo.public_send(:check?, *args, '
-        '**opts.to_h { |k, v| [k, (v.is_a?(String) && %i[provider].include?(k)) ? v.to_sym : v] }) }, %w[provider]]'
+        "**opts.to_h { |k, v| [k, (v.is_a?(String) && %i[provider].include?(k)) ? v.to_sym : v] }) }, %w[provider]]"
     )
 
 

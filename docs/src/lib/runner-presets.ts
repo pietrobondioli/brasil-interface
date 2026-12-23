@@ -319,6 +319,14 @@ export function getPresets(domain: string, op: string, locale: Locale = 'pt-BR')
       { label: 'AB 123456', patch: { value: 'AB 123456' } },
       { label: '1H123456', patch: { value: '1H123456' } },
     ],
+    'creditCard.isValid': [
+      { label: '4242424242424242', patch: { value: '4242424242424242' } },
+      { label: '4242 4242 4242 4243', patch: { value: '4242 4242 4242 4243' } },
+    ],
+    'vin.isValid': [
+      { label: '1M8GDM9AXKP042788', patch: { value: '1M8GDM9AXKP042788', mode: 'strict' } },
+      { label: '1M8GDM9A0KP042788', patch: { value: '1M8GDM9A0KP042788', mode: 'permissive' } },
+    ],
   };
   return table[`${domain}.${op}`] ?? [];
 }

@@ -25,9 +25,11 @@ def method(f: model.Function) -> str:
     return names.snake(f.op)
 
 
-def kwargs(f: model.Function, symbols: bool) -> str:
-    """The keyword options. In the apis gem a wire enum arrives as a string and the API takes a symbol (naming.json).
-    The core gem keeps its string enums until naming.json is applied there."""
+def kwargs(f: model.Function, *, symbols: bool) -> str:
+    """Keyword options. With symbols, a wire enum string becomes a symbol (naming.json, apis gem only).
+
+    The core gem keeps its string enums until naming.json is applied there.
+    """
     enums = [names.snake(o.name) for o in f.options if o.enum_values] if symbols else []
     if not enums:
         return "**opts"
@@ -43,7 +45,7 @@ def entry(d: model.Domain, f: model.Function) -> str:
     if record is not None:
         args = [f'Wire.record("{f.id}", {mod}::{record}, args[0])']
     if f.options:
-        args.append(kwargs(f, d.package == "apis"))
+        args.append(kwargs(f, symbols=d.package == "apis"))
     lam = ", ".join(["args" if f.params else "_args", "opts" if f.options else "_opts"])
     call = f"{mod}.public_send({', '.join([f':{method(f)}', *args])})"
     opts = " ".join(o.name for o in f.options)

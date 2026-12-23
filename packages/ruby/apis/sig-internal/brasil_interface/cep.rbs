@@ -14,7 +14,7 @@ module BrasilInterface
     private def brasil_api_of: (String fn, Apis::Item raw) -> CepAddress
     VIA_CEP: String
     BRASIL_API: String
-    PROVIDERS: Hash[String, String]
+    PROVIDERS: Hash[Symbol, String]
     SEPARATORS: Regexp
     EIGHT_DIGITS: Regexp
     MIN_SEARCH: Integer

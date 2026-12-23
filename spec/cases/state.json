@@ -171,6 +171,114 @@
    }
   },
   {
+   "id": "state.getCapital.0001",
+   "fn": "state.getCapital",
+   "args": [
+    "SP"
+   ],
+   "expect": {
+    "returns": "São Paulo"
+   },
+   "rules": [
+    "state.R13"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "ibge-cidades-e-estados",
+    "locator": "campo Capital, SP"
+   }
+  },
+  {
+   "id": "state.getCapital.0002",
+   "fn": "state.getCapital",
+   "args": [
+    "DF"
+   ],
+   "expect": {
+    "returns": "Brasília"
+   },
+   "rules": [
+    "state.R13"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "ibge-cidades-e-estados",
+    "locator": "campo Capital, DF"
+   }
+  },
+  {
+   "id": "state.getCapital.0003",
+   "fn": "state.getCapital",
+   "args": [
+    "AC"
+   ],
+   "expect": {
+    "returns": "Rio Branco"
+   },
+   "rules": [
+    "state.R13"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "ibge-cidades-e-estados",
+    "locator": "campo Capital, AC"
+   }
+  },
+  {
+   "id": "state.getCapital.0004",
+   "fn": "state.getCapital",
+   "args": [
+    "AM"
+   ],
+   "expect": {
+    "returns": "Manaus"
+   },
+   "rules": [
+    "state.R13"
+   ],
+   "source": {
+    "kind": "official",
+    "id": "ibge-cidades-e-estados",
+    "locator": "campo Capital, AM"
+   }
+  },
+  {
+   "id": "state.getCapital.0005",
+   "fn": "state.getCapital",
+   "args": [
+    "ZZ"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "state.R5"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "state.R5"
+   }
+  },
+  {
+   "id": "state.getCapital.0006",
+   "fn": "state.getCapital",
+   "args": [
+    "SP                                                                                                                                                                                                                                                                                                            "
+   ],
+   "expect": {
+    "returns": "São Paulo"
+   },
+   "rules": [
+    "state.R13"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   }
+  },
+  {
    "id": "state.getCodeByName.0001",
    "fn": "state.getCodeByName",
    "args": [

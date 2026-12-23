@@ -1,6 +1,5 @@
 // Package state looks up the 27 Brazilian federative units (UFs): the 2-digit IBGE code, the abbreviation, the name,
-// the region and the UTC offset (state.R1 to R12). The table is fixed and nothing is fetched. getCapital is not built:
-// the capital flag has no source (state.R13).
+// the region, the UTC offset and the capital (state.R1 to R13). The table is fixed and nothing is fetched.
 package state
 
 import (
@@ -64,22 +63,42 @@ func GetCodeByName(name string) (string, bool) {
 	return states[i].ibgeCode, true
 }
 
+// findUF returns the row of the UF. An abbreviation outside the 27 is invalid_argument with field uf (state.R5).
+func findUF(fn, uf string) (*statesRow, error) {
+	code, err := norm.UF(fn, uf)
+	if err != nil {
+		return nil, norm.Fail(
+			brasilinterface.KindInvalidArgument, fn, "uf", "state.R5", "uf is not one of the 27 codes",
+		)
+	}
+	return &states[slices.IndexFunc(states, func(r statesRow) bool { return r.uf == code })], nil
+}
+
 // GetTimezone returns the UTC offset of the UF as -HH:MM (state.R12). An abbreviation outside the 27 is
 // invalid_argument with field uf (state.R5). AM has two offsets and no table tells them apart, so it is unsupported
 // (state.R11, DEC-118).
 func GetTimezone(uf string) (string, error) {
 	const fn = "state.getTimezone"
-	code, err := norm.UF(fn, uf)
+	r, err := findUF(fn, uf)
 	if err != nil {
-		return "", norm.Fail(brasilinterface.KindInvalidArgument, fn, "uf", "state.R5", "uf is not one of the 27 codes")
+		return "", err
 	}
-	r := &states[slices.IndexFunc(states, func(r statesRow) bool { return r.uf == code })]
 	if r.timezone == "" {
 		return "", norm.Fail(
 			brasilinterface.KindUnsupported, fn, "", "state.R11", "the offset of AM needs a municipality table",
 		)
 	}
 	return r.timezone, nil
+}
+
+// GetCapital returns the capital of the UF as a municipality name (state.R13). An abbreviation outside the 27 is
+// invalid_argument with field uf (state.R5). AM has a capital, so it is never unsupported.
+func GetCapital(uf string) (string, error) {
+	r, err := findUF("state.getCapital", uf)
+	if err != nil {
+		return "", err
+	}
+	return r.capital, nil
 }
 
 // List returns the 27 UFs in IBGE code order (state.R1, R3).

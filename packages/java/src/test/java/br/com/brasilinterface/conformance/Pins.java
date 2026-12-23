@@ -17,6 +17,7 @@ import br.com.brasilinterface.Cno;
 import br.com.brasilinterface.Cnpj;
 import br.com.brasilinterface.Cns;
 import br.com.brasilinterface.Cpf;
+import br.com.brasilinterface.CreditCard;
 import br.com.brasilinterface.Csosn;
 import br.com.brasilinterface.Cst;
 import br.com.brasilinterface.Email;
@@ -34,6 +35,7 @@ import br.com.brasilinterface.PixCode;
 import br.com.brasilinterface.Renavam;
 import br.com.brasilinterface.Rg;
 import br.com.brasilinterface.State;
+import br.com.brasilinterface.Vin;
 import br.com.brasilinterface.VoterId;
 import java.util.List;
 import java.util.Optional;
@@ -98,6 +100,7 @@ final class Pins {
   static final Supplier<String> CPF_GENERATE = Cpf::generate;
   static final Function<Cpf.GenerateOptions, String> CPF_GENERATE_WITH_OPTIONS = Cpf::generate;
   static final Function<String, Cpf.CpfInfo> CPF_GET_INFO = Cpf::getInfo;
+  static final Function<String, Boolean> CREDIT_CARD_IS_VALID = CreditCard::isValid;
   static final Function<String, Boolean> CSOSN_IS_VALID = Csosn::isValid;
   static final Function<String, Boolean> CST_IS_VALID = Cst::isValid;
   static final Function<String, String> CURRENCY_FORMAT = BrCurrency::format;
@@ -181,6 +184,10 @@ final class Pins {
   static final Supplier<List<State.StateInfo>> STATE_LIST = State::list;
   static final Function<String, List<State.StateInfo>> STATE_LIST_BY_REGION = State::listByRegion;
   static final Supplier<List<State.RegionInfo>> STATE_GET_REGIONS = State::getRegions;
+  static final Function<String, String> STATE_GET_CAPITAL = State::getCapital;
+  static final Function<String, Boolean> VIN_IS_VALID = Vin::isValid;
+  static final BiFunction<String, Vin.IsValidOptions, Boolean> VIN_IS_VALID_WITH_OPTIONS =
+      Vin::isValid;
   static final Function<String, Boolean> VOTER_ID_IS_VALID = VoterId::isValid;
   static final BiFunction<String, VoterId.IsValidOptions, Boolean> VOTER_ID_IS_VALID_WITH_OPTIONS =
       VoterId::isValid;

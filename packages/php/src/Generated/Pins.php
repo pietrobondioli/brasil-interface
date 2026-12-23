@@ -19,6 +19,7 @@ use BrasilInterface\Cno;
 use BrasilInterface\Cnpj;
 use BrasilInterface\Cns;
 use BrasilInterface\Cpf;
+use BrasilInterface\CreditCard;
 use BrasilInterface\Csosn;
 use BrasilInterface\Cst;
 use BrasilInterface\Currency;
@@ -38,6 +39,7 @@ use BrasilInterface\PixCode;
 use BrasilInterface\Renavam;
 use BrasilInterface\Rg;
 use BrasilInterface\State;
+use BrasilInterface\Vin;
 use BrasilInterface\VoterId;
 
 /** Signature pins: PHPStan (level max) checks each closure against its method. Tests call check(). */
@@ -132,6 +134,8 @@ final class Pins
         $cpfGenerate = Cpf::generate(...);
         /** @var \Closure(string): (\BrasilInterface\CpfInfo) $cpfGetInfo */
         $cpfGetInfo = Cpf::getInfo(...);
+        /** @var \Closure(string): (bool) $creditCardIsValid */
+        $creditCardIsValid = CreditCard::isValid(...);
         /** @var \Closure(string): (bool) $csosnIsValid */
         $csosnIsValid = Csosn::isValid(...);
         /** @var \Closure(string): (bool) $cstIsValid */
@@ -250,6 +254,10 @@ final class Pins
         $stateListByRegion = State::listByRegion(...);
         /** @var \Closure(): (list<\BrasilInterface\RegionInfo>) $stateGetRegions */
         $stateGetRegions = State::getRegions(...);
+        /** @var \Closure(string): (string) $stateGetCapital */
+        $stateGetCapital = State::getCapital(...);
+        /** @var \Closure(string, \BrasilInterface\Mode=): (bool) $vinIsValid */
+        $vinIsValid = Vin::isValid(...);
         /** @var \Closure(string, \BrasilInterface\Mode=): (bool) $voterIdIsValid */
         $voterIdIsValid = VoterId::isValid(...);
         /** @var \Closure(string): (string) $voterIdParse */
@@ -302,6 +310,7 @@ final class Pins
             $cpfParse,
             $cpfGenerate,
             $cpfGetInfo,
+            $creditCardIsValid,
             $csosnIsValid,
             $cstIsValid,
             $currencyFormat,
@@ -361,6 +370,8 @@ final class Pins
             $stateList,
             $stateListByRegion,
             $stateGetRegions,
+            $stateGetCapital,
+            $vinIsValid,
             $voterIdIsValid,
             $voterIdParse,
             $voterIdGenerate,

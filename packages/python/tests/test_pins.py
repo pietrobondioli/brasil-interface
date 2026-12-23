@@ -17,6 +17,7 @@ from brasil_interface import (
     cnpj,
     cns,
     cpf,
+    credit_card,
     csosn,
     cst,
     currency,
@@ -36,6 +37,7 @@ from brasil_interface import (
     renavam,
     rg,
     state,
+    vin,
     voter_id,
 )
 
@@ -53,6 +55,7 @@ MODULES = (
     cnpj,
     cns,
     cpf,
+    credit_card,
     csosn,
     cst,
     currency,
@@ -72,6 +75,7 @@ MODULES = (
     renavam,
     rg,
     state,
+    vin,
     voter_id,
 )
 
