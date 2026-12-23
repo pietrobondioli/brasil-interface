@@ -892,7 +892,10 @@
       "source": {
         "kind": "convention",
         "rule": "DEC-104"
-      }
+      },
+      "tags": [
+        "pending-decision"
+      ]
     }
   ]
 }

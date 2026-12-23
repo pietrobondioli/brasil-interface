@@ -1566,7 +1566,10 @@
    "source": {
     "kind": "derived",
     "rule": "boleto.R19"
-   }
+   },
+   "tags": [
+    "pending-decision"
+   ]
   },
   {
    "id": "boleto.getInfo.0038",
@@ -1597,7 +1600,10 @@
    "source": {
     "kind": "derived",
     "rule": "boleto.R19"
-   }
+   },
+   "tags": [
+    "pending-decision"
+   ]
   },
   {
    "id": "boleto.isValid.0001",
