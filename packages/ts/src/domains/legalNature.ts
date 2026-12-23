@@ -17,6 +17,8 @@ type Row = (typeof rows)[number];
 
 // C-NORM-3: the hyphen and the space are removed. Four ASCII digits remain (R8). Every failure of the shape,
 // a value over the cap or not text included, reports R8 (DEC-223, DEC-225).
+const CATEGORY = /^[1-5]$/u;
+
 const SHAPE: Shape = {
   separators: "- ",
   upper: false,
@@ -72,7 +74,7 @@ export function list(): readonly LegalNatureInfo[] {
  */
 export function listByCategory(category: string): readonly LegalNatureInfo[] {
   const digit = trimmed(category);
-  if (digit === undefined || !/^[1-5]$/u.test(digit)) {
+  if (digit === undefined || !CATEGORY.test(digit)) {
     throw badArgument(
       "legalNature.listByCategory",
       "category",

@@ -6,8 +6,8 @@ import java.util.regex.Pattern;
 import org.jspecify.annotations.Nullable;
 
 /**
- * LegalNature, the natureza jurídica code: NNN-D, with the 92 codes of the table
- * (legalNature.R1 to R14).
+ * LegalNature, the natureza jurídica code: NNN-D, with the 92 codes of the table (legalNature.R1 to
+ * R14).
  */
 public final class LegalNature {
   // Every shape failure, a value over the cap or not text included, breaks R8 (DEC-223, DEC-225).
@@ -20,8 +20,7 @@ public final class LegalNature {
 
   /**
    * A legal nature code, as {@link #get} and {@link #list} give it: the 4-digit code, the name as
-   * the
-   * TNJ 2021 prints it, and the category, the first digit (legalNature.R9, R10).
+   * the TNJ 2021 prints it, and the category, the first digit (legalNature.R9, R10).
    */
   public record LegalNatureInfo(String code, String description, String category) {}
 

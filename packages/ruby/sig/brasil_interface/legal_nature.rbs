@@ -8,6 +8,11 @@ module BrasilInterface
       def self.new: (code: String, description: String, category: String) -> instance
     end
 
+    SHAPE: Normalise::Shape
+    MASK: String
+
+    private def self.info: ([String, String, String]) -> LegalNatureInfo
+
     def self?.valid?: (value value) -> bool
     def self?.get: (value value) -> LegalNatureInfo?
     def self?.get_description: (value value) -> String?

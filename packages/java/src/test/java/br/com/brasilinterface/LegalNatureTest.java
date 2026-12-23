@@ -17,7 +17,9 @@ class LegalNatureTest {
     assertTrue(LegalNature.isValid("206-2"));
     assertTrue(LegalNature.isValid("2062"));
     assertTrue(LegalNature.isValid(" 2 06-2 "));
-    assertTrue(LegalNature.isValid("\u00A02062\u3000"));
+    assertTrue(
+        LegalNature.isValid(
+            new String(Character.toChars(0xA0)) + "2062" + new String(Character.toChars(0x3000))));
   }
 
   @Test
@@ -30,8 +32,17 @@ class LegalNatureTest {
   void rejectsOtherCodesAndWrongShapes() {
     for (String v :
         List.of(
-            "1000", "0000", "2062x", "206.2", "206-", "20622", "206", "\uFF12\uFF10\uFF16\uFF12",
-            "2\n062", "", "2_062")) {
+            "1000",
+            "0000",
+            "2062x",
+            "206.2",
+            "206-",
+            "20622",
+            "206",
+            new String(new int[] {0xFF12, 0xFF10, 0xFF16, 0xFF12}, 0, 4),
+            "2\n062",
+            "",
+            "2_062")) {
       assertFalse(LegalNature.isValid(v), v);
     }
   }
@@ -43,7 +54,7 @@ class LegalNatureTest {
   }
 
   @Test
-  void getReturnsTheRecordAndTheCategoryOfACode() {
+  void looksUpTheRecordAndItsCategory() {
     assertEquals(
         Optional.of(new LegalNature.LegalNatureInfo("2062", "Sociedade Empresária Limitada", "2")),
         LegalNature.get("2062"));
@@ -51,7 +62,7 @@ class LegalNatureTest {
   }
 
   @Test
-  void getAndGetDescriptionAreEmptyForAValueOutsideTheTable() {
+  void givesNoRecordOutsideTheTable() {
     assertEquals(Optional.empty(), LegalNature.get("1000"));
     assertEquals(Optional.empty(), LegalNature.get(null));
     assertEquals(Optional.empty(), LegalNature.getDescription("206"));
@@ -72,7 +83,7 @@ class LegalNatureTest {
   }
 
   @Test
-  void parseGivesTheFourDigitsAndNamesR8ForAWrongShape() {
+  void parseGivesTheFourDigitsOrNamesTheShapeRule() {
     assertEquals("2062", LegalNature.parse("206-2"));
     BrasilInterfaceException e =
         assertThrows(BrasilInterfaceException.class, () -> LegalNature.parse("20622"));
@@ -110,7 +121,8 @@ class LegalNatureTest {
 
   @Test
   void listByCategoryRejectsAnythingThatIsNotOneToFiveAsInvalidArgument() {
-    for (@Nullable String v : Arrays.asList(null, "0", "6", "", "15", "1.0", "\u0661")) {
+    for (@Nullable String v :
+        Arrays.asList(null, "0", "6", "", "15", "1.0", new String(Character.toChars(0x661)))) {
       BrasilInterfaceException e =
           assertThrows(BrasilInterfaceException.class, () -> LegalNature.listByCategory(v));
       assertEquals(ErrorKind.INVALID_ARGUMENT, e.getKind(), String.valueOf(v));
