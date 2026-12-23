@@ -12,20 +12,6 @@ const Map<String, List<String>> licensePlateDeclared = {
   'licensePlate.isValid': [],
 };
 
-/// Argument [i] of [fn] as text. A missing argument, or one that is not a
-/// string, is `invalid_input` before the call (C-NORM-1).
-String _text(List<Object?> a, int i, String fn, String field) {
-  final value = i < a.length ? a[i] : null;
-  if (value is String) return value;
-  throw BrasilInterfaceException(
-    ErrorKind.invalidInput,
-    fn,
-    '$fn: $field is not text',
-    rule: 'C-NORM-1',
-    field: field,
-  );
-}
-
 Map<String, Object?> _jsonLicensePlateFormat(
   license_plate.LicensePlateFormat r,
 ) => {'format': r.format};
@@ -33,11 +19,11 @@ Map<String, Object?> _jsonLicensePlateFormat(
 /// The entries of licensePlate, by function id.
 final Map<String, Entry> licensePlateEntries = {
   'licensePlate.isValid': (a, o) {
-    final arg0 = _text(a, 0, 'licensePlate.isValid', 'value');
+    final arg0 = readText(a, 0, 'licensePlate.isValid', 'value');
     return license_plate.isValid(arg0);
   },
   'licensePlate.format': (a, o) {
-    final arg0 = _text(a, 0, 'licensePlate.format', 'value');
+    final arg0 = readText(a, 0, 'licensePlate.format', 'value');
     return license_plate.format(arg0);
   },
   'licensePlate.generate': (a, o) {
@@ -62,12 +48,12 @@ final Map<String, Entry> licensePlateEntries = {
     );
   },
   'licensePlate.getFormat': (a, o) {
-    final arg0 = _text(a, 0, 'licensePlate.getFormat', 'value');
+    final arg0 = readText(a, 0, 'licensePlate.getFormat', 'value');
     final result = license_plate.getFormat(arg0);
     return _jsonLicensePlateFormat(result);
   },
   'licensePlate.convertToMercosul': (a, o) {
-    final arg0 = _text(a, 0, 'licensePlate.convertToMercosul', 'value');
+    final arg0 = readText(a, 0, 'licensePlate.convertToMercosul', 'value');
     return license_plate.convertToMercosul(arg0);
   },
 };

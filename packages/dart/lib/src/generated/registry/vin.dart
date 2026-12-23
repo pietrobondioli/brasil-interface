@@ -8,24 +8,10 @@ const Map<String, List<String>> vinDeclared = {
   'vin.isValid': ['mode'],
 };
 
-/// Argument [i] of [fn] as text. A missing argument, or one that is not a
-/// string, is `invalid_input` before the call (C-NORM-1).
-String _text(List<Object?> a, int i, String fn, String field) {
-  final value = i < a.length ? a[i] : null;
-  if (value is String) return value;
-  throw BrasilInterfaceException(
-    ErrorKind.invalidInput,
-    fn,
-    '$fn: $field is not text',
-    rule: 'C-NORM-1',
-    field: field,
-  );
-}
-
 /// The entries of vin, by function id.
 final Map<String, Entry> vinEntries = {
   'vin.isValid': (a, o) {
-    final arg0 = _text(a, 0, 'vin.isValid', 'value');
+    final arg0 = readText(a, 0, 'vin.isValid', 'value');
     final modeName = o.read('mode', 'permissive');
     if (!vin.Mode.values.any((v) => v.name == modeName)) {
       throw badArgument(
