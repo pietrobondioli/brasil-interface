@@ -67,6 +67,7 @@ The machine form of C-NORM-1..9 for the domain. One block per domain; a function
   "case": "none",                          // none | upper (ASCII a-z upper-cased first) | lower (C-NORM-5)
   "length": [11],                          // allowed canonical lengths
   "padding": null,                         // or { "from": [9], "to": 11, "rule": "renavam.R3" } (C-NORM-7)
+  "printed": null,                         // or { "separator": ".", "after": [4, 7] }: a complete value must carry it at those places (DEC-122, DEC-244)
   "mask": "ddd.ddd.ddd-dd",                // d = next canonical char; * = hide the next one; other chars literal; null = no mask
                                            // or named masks: { "default": "ddd.ddd.ddd-dd", "obfuscated": "***.ddd.ddd-**" }
   "rejectAllSame": { "rule": "cpf.R5" }    // optional; must cite a rule id

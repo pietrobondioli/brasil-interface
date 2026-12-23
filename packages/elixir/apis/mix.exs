@@ -24,7 +24,9 @@ defmodule BrasilInterface.Apis.MixProject do
       docs: [main: "readme", extras: ["README.md"], source_ref: "main"],
       dialyzer: [
         flags: [:unmatched_returns, :error_handling, :extra_return, :missing_return, :underspecs],
-        plt_core_path: "_build/plts",
+        # The core base (Erlang and Elixir apps) is the one core builds: both projects read it from there.
+        plt_core_path: "../_build/plts",
+        plt_local_path: "_build/plts",
         plt_add_apps: [:mix, :inets, :ssl]
       ]
     ]
