@@ -10,5 +10,11 @@ module BrasilInterface
     private def easter: (Integer year) -> Integer
     private def self.day_in: (Integer year, Integer month, Integer day) -> Integer
     private def day_in: (Integer year, Integer month, Integer day) -> Integer
+    private def self.business_days: (Array[Array[String?]] rows) -> ^(Integer day) -> bool
+    private def business_days: (Array[Array[String?]] rows) -> ^(Integer day) -> bool
+    private def self.walk: (String fn, untyped date, untyped n, untyped uf, Integer step) -> String
+    private def walk: (String fn, untyped date, untyped n, untyped uf, Integer step) -> String
+    private def self.out_of_range: (String fn, String rule) -> Error
+    private def out_of_range: (String fn, String rule) -> Error
   end
 end

@@ -1,6 +1,6 @@
 import { BrasilInterfaceError, badArgument } from "../errors.js";
 import { dateHolidays, type DateHolidaysRow } from "../generated/data.js";
-import { dayOf, isoDate, parseDay, weekday } from "../isoDate.js";
+import { dayOf, inRange, isoDate, parseDay, weekday } from "../isoDate.js";
 import { rejectUndeclared } from "../options.js";
 import { ufOf } from "../uf.js";
 import { convertToWords as numberWords } from "./number.js";
@@ -10,6 +10,17 @@ export interface IsHolidayOptions {
   /** A UF code, e.g. `"SP"`. Adds that UF's holidays to the national ones. Omit for national holidays only. */
   uf?: string;
 }
+
+/** Options of the business-day functions: the same as {@link IsHolidayOptions}. */
+export type BusinessDayOptions = IsHolidayOptions;
+
+export type IsBusinessDayOptions = BusinessDayOptions;
+export type AddBusinessDaysOptions = BusinessDayOptions;
+export type SubBusinessDaysOptions = BusinessDayOptions;
+export type DifferenceInBusinessDaysOptions = BusinessDayOptions;
+
+const FIRST_DAY = dayOf("0001-01-01");
+const LAST_DAY = dayOf("9999-12-31");
 
 /** Options for {@link getHolidays}. */
 export interface GetHolidaysOptions {
@@ -121,6 +132,144 @@ export function getHolidays(year: number, options?: GetHolidaysOptions): readonl
       return date === undefined ? [] : [{ date, name: row.name, scope: row.uf }];
     })
     .sort((a, b) => (orderKey(a) < orderKey(b) ? -1 : 1));
+}
+
+/**
+ * The business days of one scope (date.R17). Each year's holidays are read once per call, not once per day (DEC-261).
+ */
+class Calendar {
+  private readonly rows: readonly HolidayRow[];
+  private readonly years = new Map<number, Set<number>>();
+
+  constructor(rows: readonly HolidayRow[]) {
+    this.rows = rows;
+  }
+
+  /** Monday to Friday, and not a holiday of the scope. */
+  business(day: number): boolean {
+    const w = weekday(day);
+    if (w === 0 || w === 6) {
+      return false;
+    }
+    const year = Number(isoDate(day).slice(0, 4));
+    let holidays = this.years.get(year);
+    if (holidays === undefined) {
+      holidays = new Set();
+      for (const row of this.rows) {
+        const date = dateOf(row, year);
+        if (date !== undefined) {
+          holidays.add(dayOf(date));
+        }
+      }
+      this.years.set(year, holidays);
+    }
+    return !holidays.has(day);
+  }
+}
+
+/**
+ * Tells whether the day (`YYYY-MM-DD`) is a business day for the scope: Monday to Friday and not a holiday (date.R17).
+ * A value that is not a date gives `false` (C-SIG-1, DEC-260). Throws for a bad option, as {@link isHoliday}.
+ */
+export function isBusinessDay(date: string, options?: IsBusinessDayOptions): boolean {
+  const calendar = new Calendar(rowsFor("date.isBusinessDay", options));
+  const day = parseDay(date);
+  return day !== undefined && calendar.business(day);
+}
+
+/**
+ * Walks `n` business days from a date, forward (`step` 1) or back (`step` -1). Options, then `n`, then the date are checked (C-SIG-12).
+ */
+function walk(
+  { fn, rule, step }: { fn: string; rule: string; step: 1 | -1 },
+  date: string,
+  n: number,
+  options: BusinessDayOptions | undefined,
+): string {
+  const calendar = new Calendar(rowsFor(fn, options));
+  if (!Number.isInteger(n) || n < 0) {
+    throw badArgument(fn, "n", rule, "n must be a whole number, 0 or more");
+  }
+  const day = parseDay(date);
+  if (day === undefined) {
+    throw new BrasilInterfaceError("invalid_input", fn, `${fn}: the date is not a real day`, {
+      rule: "date.R2",
+    });
+  }
+  // Each business day is at least one day away: more than the days left is past the range (DEC-261).
+  const room = step > 0 ? LAST_DAY - day : day - FIRST_DAY;
+  if (n > room) {
+    throw outOfRange(fn, rule);
+  }
+  let cur = day;
+  let left = n;
+  while (left > 0) {
+    cur += step;
+    if (!inRange(cur)) {
+      throw outOfRange(fn, rule);
+    }
+    if (calendar.business(cur)) {
+      left -= 1;
+    }
+  }
+  return isoDate(cur);
+}
+
+function outOfRange(fn: string, rule: string): BrasilInterfaceError {
+  return new BrasilInterfaceError(
+    "out_of_range",
+    fn,
+    `${fn}: the result is outside 0001-01-01 to 9999-12-31`,
+    {
+      rule,
+    },
+  );
+}
+
+/**
+ * Returns the n-th business day after the date. `n` 0 returns the date unchanged (date.R18).
+ * Throws {@link BrasilInterfaceError}: `invalid_argument` for a negative or non-integer `n`, `invalid_input` for a bad date,
+ * `out_of_range` past 9999-12-31, and the option errors of {@link isHoliday}.
+ */
+export function addBusinessDays(date: string, n: number, options?: AddBusinessDaysOptions): string {
+  return walk({ fn: "date.addBusinessDays", rule: "date.R18", step: 1 }, date, n, options);
+}
+
+/**
+ * Returns the n-th business day before the date. `n` 0 returns the date unchanged (date.R19).
+ * Throws as {@link addBusinessDays}, with `out_of_range` before 0001-01-01.
+ */
+export function subBusinessDays(date: string, n: number, options?: SubBusinessDaysOptions): string {
+  return walk({ fn: "date.subBusinessDays", rule: "date.R19", step: -1 }, date, n, options);
+}
+
+/**
+ * Counts the business days after `startDate` up to and including `endDate` (date.R20). When `endDate` is before
+ * `startDate`, the count is negative. Throws {@link BrasilInterfaceError} for a bad date (`invalid_input`) or option.
+ */
+export function differenceInBusinessDays(
+  startDate: string,
+  endDate: string,
+  options?: DifferenceInBusinessDaysOptions,
+): number {
+  const fn = "date.differenceInBusinessDays";
+  const calendar = new Calendar(rowsFor(fn, options));
+  const start = parseDay(startDate);
+  const end = parseDay(endDate);
+  if (start === undefined || end === undefined) {
+    throw new BrasilInterfaceError("invalid_input", fn, `${fn}: a date is not a real day`, {
+      rule: "date.R2",
+    });
+  }
+  const [lo, hi] = start <= end ? [start, end] : [end, start];
+  let count = 0;
+  for (let day = lo + 1; day <= hi; day += 1) {
+    if (calendar.business(day)) {
+      count += 1;
+    }
+  }
+  // A zero count stays +0: -0 would not match 0 in a deep comparison.
+  return start <= end || count === 0 ? count : -count;
 }
 
 const MONTHS = [
