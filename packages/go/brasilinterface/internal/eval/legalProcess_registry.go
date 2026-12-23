@@ -32,10 +32,26 @@ func init() {
 			}
 			return legalprocess.Generate(opts...), nil
 		},
+		"legalProcess.parse": func(a []any, _ map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			return legalprocess.Parse(v0)
+		},
+		"legalProcess.getInfo": func(a []any, _ map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			return legalprocess.GetInfo(v0)
+		},
 	})
 	maps.Copy(optionKeys, map[string][]string{
 		"legalProcess.format":   {},
 		"legalProcess.generate": {"formatted"},
+		"legalProcess.getInfo":  {},
 		"legalProcess.isValid":  {},
+		"legalProcess.parse":    {},
 	})
 }

@@ -1,6 +1,6 @@
 # CNPJ (`cnpj`)
 
-> Catálogo (gerado, não editar): família `check-digit-documents` · `cnpj.format` (consensus, read), `cnpj.generate` (consensus, cited), `cnpj.getInfo` (consensus, cited, ainda sem contrato), `cnpj.isValid` (consensus, cited), `cnpj.parse` (consensus, read)
+> Catálogo (gerado, não editar): família `check-digit-documents` · `cnpj.format` (consensus, read), `cnpj.generate` (consensus, cited), `cnpj.getInfo` (consensus, cited), `cnpj.isValid` (consensus, cited), `cnpj.parse` (consensus, read)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -28,7 +28,7 @@ Citações erradas, não readicionar: `manual-dv-cnpj.pdf` (não encontrado nas 
 | `cnpj.format` | format | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `cnpj.parse` | parse | `(value: string) -> string` | nenhuma | `invalid_input` |
 | `cnpj.generate` | generate | `(options?) -> string` | `formatted: bool = false` | `invalid_argument` (só opção ruim) |
-| `cnpj.getInfo` | inspect | `(value: string) -> record<CnpjInfo>`, onde `CnpjInfo = { root: string, branch: string, checkDigits: string }` (nomes dos campos são proposta, ver Pontos em aberto 6) | nenhuma | `invalid_input`, `invalid_check_digit` |
+| `cnpj.getInfo` | inspect | `(value: string) -> record<CnpjInfo>`, onde `CnpjInfo = { root: string, branch: string, checkDigits: string }` (nomes dos campos: DEC-310) | nenhuma | `invalid_input`, `invalid_check_digit` |
 
 ## Normalização
 
@@ -119,7 +119,7 @@ Exemplo no ramo r = 1 (`12.345.678/000A-08`, FAQ Q23/Q24):
 | `12ABC34501DE3` | isValid | false | R1 | convention | C-NORM-7 |
 | `12ABC34501DEA5` | isValid | false | R1 | convention | letra em posição de dígito verificador |
 | `12.ABC.345/01DE-36` | isValid | false | R6 | derived | DV2 tem de ser 5 |
-| `12ABC34501DE35` | getInfo | `{ root: "12ABC345", branch: "01DE", checkDigits: "35" }` | R12 | derived | só separação; o formato é proposta (Pontos em aberto 6) |
+| `12ABC34501DE35` | getInfo | `{ root: "12ABC345", branch: "01DE", checkDigits: "35" }` | R12 | derived | só separação; nomes dos campos: DEC-310 |
 | `12ABC34501DE36` | getInfo | erro `invalid_check_digit` | C-SIG-6 | convention | n/a |
 | `61.222.333/0001-50` e `A1.222.333/0001-50` | isValid | true / true | R13 | derived | calculado de R5, R6 (ambos DV1 = 5, DV2 = 0, r2 = 1 → 0) |
 | `40.000.000/0001-06` | isValid | true | R5 (r1 = 0) | derived | calculado de R5, R6 com a linha de `dr-a1` r < 2 → 0 |
@@ -137,7 +137,7 @@ Propriedades de ida e volta (C-SIG-3): para todo `x` em que `parse(x)` dá certo
 3. **Rótulo de proveniência.** A FAQ é Tier 1, mas é perguntas e respostas, não ato normativo. O ato normativo é a IN RFB 2.229/2024, que temos só como fonte citada. O catálogo mantém `consensus`. Em aberto: a FAQ conta como `official` para R1-R4, ou a IN deve ser lida antes?
 4. **Dígitos todos iguais.** Nenhuma fonte traz regra para CNPJ. A regra R5 do CPF vem de `dr-a1` e não se aplica ao CNPJ. A aritmética aceita `00000000000000` e `11111111111180`. Em aberto: aceitar dígitos todos iguais (sem regra), ou rejeitá-los como faz o CPF R5? Não entra como regra até decidir.
 5. **Filial `0001` é a matriz.** Nenhuma fonte que temos diz isso. Não confirmado. `getInfo` não devolve sinal de matriz até uma fonte dizer.
-6. **Formato de retorno de `getInfo`.** Só as posições são citadas (Q23/Q24). `{ root, branch, checkDigits }` é proposta, não formato citado. Em aberto: os nomes `root`, `branch` e `checkDigits` estão certos? O significado dos dígitos de raiz e de filial além da FAQ não é afirmado aqui.
+6. **Formato de retorno de `getInfo`.** Só as posições são citadas (Q23/Q24). Os nomes dos campos `root`, `branch` e `checkDigits` são decididos pelo DEC-310. O significado dos dígitos de raiz e de filial além da FAQ não é afirmado aqui.
 7. **Distribuição de `generate`.** Opção (a): sortear as posições 1-12 entre os 36 caracteres `0`-`9` e `A`-`Z`. Opção (b): só dígitos. As duas passam em `isValid`. Recomendamos (a), porque é a regra atual e um gerador só com dígitos nunca testaria letras. Nenhuma opção entra na v1 (C-SIG-5, DEC-6). Em aberto: qual opção `generate` deve usar?
 8. **Data de início.** A FAQ Q4 diz "a partir de Julho de 2026". A entrada em produção em 27/07/2026 e a primeira emissão em 31/07/2026 vêm só da compilação secundária (`dr-a1`). `isValid` não confere data (R7). Em aberto: letras valem em qualquer data, ou é preciso uma trava de data, e qual?
 9. **NT Conjunta 2025.001 (`nfe-ntcj-2025-001`)** consta no catálogo para `nfeKey`. O corpo não foi lido (`sources.json`), então nada aqui depende dela.

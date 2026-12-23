@@ -23,6 +23,9 @@ defmodule BrasilInterface.Ie do
   @typedoc "An option of valid?: `mode` is `:permissive` (default) or `:strict`."
   @type option :: {:mode, :permissive | :strict}
 
+  @typedoc "An option of generate: `formatted: true` returns the masked form."
+  @type generate_option :: {:formatted, boolean()}
+
   @doc """
   Whether `value` is a valid SP registration (ie.R3 to ie.R5). `mode` is checked but changes
   nothing: both SP forms are current (ie.R8). A bad option or a UF without rules raises.
@@ -77,6 +80,20 @@ defmodule BrasilInterface.Ie do
     |> Error.unwrap!()
   end
 
+  @doc "Return a valid SP registration, commercial form (ie.R10). Test data only. A bad option or UF raises."
+  @spec generate(String.t(), [generate_option()]) :: String.t()
+  def generate(uf, opts \\ []) do
+    %{formatted: formatted} = Options.take!("ie.generate", opts, formatted: {:boolean, false})
+
+    _uf =
+      "ie.generate"
+      |> supported(uf)
+      |> Error.unwrap!()
+
+    s = build()
+    if formatted, do: Digits.mask(@commercial_mask, s), else: s
+  end
+
   # The UF is one whose rules are written: SP (ie.R1). Runs before the value is read (C-SIG-12).
   defp supported(function, uf) do
     case Uf.of(function, uf) do
@@ -99,4 +116,17 @@ defmodule BrasilInterface.Ie do
   end
 
   defp check_digits?(s), do: digit(binary_part(s, 1, 12), @w1) == Digits.value_at(s, 9)
+
+  # Eight random digits, DV1 at position 9, two more random digits, then DV2 at position 12 (ie.R10).
+  defp build do
+    head = Digits.random(8, Digits.digits())
+    s = head <> digit_text(head, @w1) <> Digits.random(2, Digits.digits())
+    s <> digit_text(s, @w2)
+  end
+
+  defp digit_text(chars, weights) do
+    chars
+    |> digit(weights)
+    |> Integer.to_string()
+  end
 end

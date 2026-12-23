@@ -24,7 +24,7 @@ def check(call: Call, name: str, fn_id: str, args: list[JSON], opts: dict[str, J
         return f"{domain}.{op}"
 
     if name == "generateIsValid":
-        return generate_is_valid(call, fn, fn_id, opts)
+        return generate_is_valid(call, fn, fn_id, args, opts)
     inputs = list(args) + [call(fn("generate"), [], {}).get("returns") for _ in range(DRAWS)]
     if name == "allSameRejected":
         return all_same_rejected(call, fn)
@@ -41,13 +41,13 @@ def check(call: Call, name: str, fn_id: str, args: list[JSON], opts: dict[str, J
     return None if checked else f"{name}: {NOTHING} in {len(inputs)} inputs"
 
 
-def generate_is_valid(call: Call, fn: Fn, gen_id: str, opts: dict[str, JSON]) -> str | None:
-    """Every generated value is valid."""
+def generate_is_valid(call: Call, fn: Fn, gen_id: str, args: list[JSON], opts: dict[str, JSON]) -> str | None:
+    """Every generated value is valid. The case args go to generate, and to isValid after the value (ie.generate uf)."""
     for _ in range(DRAWS):
-        r = call(gen_id, [], opts)
+        r = call(gen_id, args, opts)
         if "returns" not in r:
             return f"generate gave {r}"
-        v = call(fn("isValid"), [r["returns"]], {})
+        v = call(fn("isValid"), [r["returns"], *args], {})
         if v != {"returns": True}:
             return f"isValid({r['returns']!r}) gave {v}"
     return None

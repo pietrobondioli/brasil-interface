@@ -6,8 +6,15 @@ import 'package:brasil_interface/src/generated/registry.dart';
 const Map<String, List<String>> cnpjDeclared = {
   'cnpj.format': [],
   'cnpj.generate': ['formatted'],
+  'cnpj.getInfo': [],
   'cnpj.isValid': [],
   'cnpj.parse': [],
+};
+
+Map<String, Object?> _jsonCnpjInfo(cnpj.CnpjInfo r) => {
+  'root': r.root,
+  'branch': r.branch,
+  'checkDigits': r.checkDigits,
 };
 
 /// The entries of cnpj, by function id.
@@ -27,5 +34,10 @@ final Map<String, Entry> cnpjEntries = {
   'cnpj.generate': (a, o) {
     final formatted = o.read('formatted', false);
     return cnpj.generate(formatted: formatted);
+  },
+  'cnpj.getInfo': (a, o) {
+    final arg0 = readText(a, 0, 'cnpj.getInfo', 'value');
+    final result = cnpj.getInfo(arg0);
+    return _jsonCnpjInfo(result);
   },
 };

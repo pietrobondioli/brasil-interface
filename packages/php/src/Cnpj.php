@@ -28,7 +28,24 @@ final class Cnpj
     {
         $s = Normalise::canonical($value, self::SEPARATORS, self::PATTERN, upper: true);
 
-        return $s !== null && self::checkDigitsOk($s);
+        return $s !== null && self::wrongDigitRule($s) === null;
+    }
+
+    /**
+     * Root (positions 1-8), branch (9-12) and check digits (13-14) of a valid CNPJ (cnpj.R12).
+     *
+     * @throws BrasilInterfaceException invalid_input when the value has the wrong shape (cnpj.R1)
+     * @throws BrasilInterfaceException invalid_check_digit when the first (cnpj.R5) or second (cnpj.R6) check digit is wrong
+     */
+    public static function getInfo(string $value): CnpjInfo
+    {
+        $s = Normalise::canonicalOrThrow('cnpj.getInfo', $value, self::SEPARATORS, self::PATTERN, 'cnpj.R1', upper: true);
+        $wrong = self::wrongDigitRule($s);
+        if ($wrong !== null) {
+            throw new BrasilInterfaceException(ErrorKind::InvalidCheckDigit, 'cnpj.getInfo', 'cnpj.getInfo: check digits do not match', rule: $wrong);
+        }
+
+        return new CnpjInfo(\substr($s, 0, 8), \substr($s, 8, 4), \substr($s, 12, 2));
     }
 
     /**
@@ -63,13 +80,17 @@ final class Cnpj
         return $formatted ? Digits::mask(self::MASK, $s) : $s;
     }
 
-    /** Both check digits match (R5, R6). CNPJ has no all-same rule. */
-    private static function checkDigitsOk(string $s): bool
+    /** The rule of the first check digit that is wrong (R5, then R6), or null when both match. CNPJ has no all-same rule. */
+    private static function wrongDigitRule(string $s): ?string
     {
-        $dv1 = Digits::mod11(Digits::weightedSum($s, self::W1));
-        $dv2 = Digits::mod11(Digits::weightedSum($s, self::W2));
+        if (Digits::mod11(Digits::weightedSum($s, self::W1)) !== Digits::value($s, 12)) {
+            return 'cnpj.R5';
+        }
+        if (Digits::mod11(Digits::weightedSum($s, self::W2)) !== Digits::value($s, 13)) {
+            return 'cnpj.R6';
+        }
 
-        return $dv1 === Digits::value($s, 12) && $dv2 === Digits::value($s, 13);
+        return null;
     }
 
     private static function build(): string

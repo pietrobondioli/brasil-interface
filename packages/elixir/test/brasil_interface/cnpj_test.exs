@@ -30,4 +30,27 @@ defmodule BrasilInterface.CnpjTest do
       assert Cnpj.valid?(masked)
     end
   end
+
+  test "get_info splits the root, branch and check digits" do
+    assert {:ok, %Cnpj.Info{root: "11222333", branch: "0001", check_digits: "81"}} =
+             Cnpj.get_info("11.222.333/0001-81")
+
+    assert %Cnpj.Info{root: "12ABC345", branch: "01DE", check_digits: "35"} =
+             Cnpj.get_info!("12abc34501de35")
+  end
+
+  test "get_info names R5 for a wrong first check digit and R6 for a wrong second" do
+    assert {:error, %Error{kind: :invalid_check_digit, function: "cnpj.getInfo", rule: "cnpj.R5"}} =
+             Cnpj.get_info("11222333000191")
+
+    assert {:error, %Error{kind: :invalid_check_digit, rule: "cnpj.R6"}} =
+             Cnpj.get_info("11222333000182")
+
+    assert_raise Error, fn -> Cnpj.get_info!("11222333000182") end
+  end
+
+  test "get_info checks the shape first, with rule R1" do
+    assert {:error, %Error{kind: :invalid_input, rule: "cnpj.R1"}} =
+             Cnpj.get_info("1122233300018")
+  end
 end

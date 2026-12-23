@@ -232,7 +232,8 @@ def json_helper(d: model.Domain, record: str) -> list[str]:
     """Return the record -> JSON map helper, with the spec's field names (C-NAME-5).
 
     As dart format lays it out: a head that fits with the `{` stays on one line. Otherwise the map moves
-    to the line after `=>` when the head up to `=>` fits. Otherwise the parameter takes a line of its own.
+    to the line after `=>` when the head up to `=>` fits, one item per line when the map is still too wide.
+    Otherwise the parameter takes a line of its own.
     """
     items = [f"'{k}': {to_json(t, f'r.{names.camel(k)}')}" for k, t in d.types[record].items()]
     arrow = f"Map<String, Object?> _json{record}({alias(d)}.{record} r) =>"
@@ -241,6 +242,8 @@ def json_helper(d: model.Domain, record: str) -> list[str]:
     body = f"    {{{', '.join(items)}}};"
     if len(arrow) <= WIDTH and len(body) <= WIDTH:
         return [arrow, body]
+    if len(arrow) <= WIDTH:
+        return [arrow, "    {", *(f"      {x}," for x in items), "    };"]
     return [
         f"Map<String, Object?> _json{record}(",
         f"  {alias(d)}.{record} r,",

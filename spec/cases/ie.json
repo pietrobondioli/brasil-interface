@@ -324,6 +324,382 @@
    ]
   },
   {
+   "id": "ie.generate.0001",
+   "fn": "ie.generate",
+   "args": [
+    "SP"
+   ],
+   "expect": {
+    "property": {
+     "name": "generateIsValid"
+    }
+   },
+   "rules": [
+    "ie.R10"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-5"
+   },
+   "tags": [
+    "property"
+   ]
+  },
+  {
+   "id": "ie.generate.0002",
+   "fn": "ie.generate",
+   "args": [
+    "SP"
+   ],
+   "expect": {
+    "matches": "^[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}$"
+   },
+   "rules": [
+    "ie.R10",
+    "ie.R7"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-5"
+   },
+   "options": {
+    "formatted": true
+   },
+   "tags": [
+    "masked"
+   ]
+  },
+  {
+   "id": "ie.generate.0003",
+   "fn": "ie.generate",
+   "args": [
+    "SP"
+   ],
+   "expect": {
+    "matches": "^[0-9]{12}$"
+   },
+   "rules": [
+    "ie.R10"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-6"
+   },
+   "options": {
+    "formatted": false
+   }
+  },
+  {
+   "id": "ie.generate.0004",
+   "fn": "ie.generate",
+   "args": [
+    "sp"
+   ],
+   "expect": {
+    "matches": "^[0-9]{12}$"
+   },
+   "rules": [
+    "ie.R1",
+    "ie.R10"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-9"
+   },
+   "tags": [
+    "uf-lower"
+   ]
+  },
+  {
+   "id": "ie.generate.0005",
+   "fn": "ie.generate",
+   "args": [
+    " SP "
+   ],
+   "expect": {
+    "matches": "^[0-9]{12}$"
+   },
+   "rules": [
+    "ie.R1",
+    "ie.R10"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-9"
+   }
+  },
+  {
+   "id": "ie.generate.0006",
+   "fn": "ie.generate",
+   "args": [
+    "MG"
+   ],
+   "expect": {
+    "error": {
+     "kind": "unsupported"
+    }
+   },
+   "rules": [
+    "ie.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "DEC-70"
+   },
+   "tags": [
+    "uf-on-hold"
+   ]
+  },
+  {
+   "id": "ie.generate.0007",
+   "fn": "ie.generate",
+   "args": [
+    "RJ"
+   ],
+   "expect": {
+    "error": {
+     "kind": "unsupported"
+    }
+   },
+   "rules": [
+    "ie.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "DEC-70"
+   },
+   "options": {
+    "formatted": true
+   },
+   "tags": [
+    "uf-on-hold"
+   ]
+  },
+  {
+   "id": "ie.generate.0008",
+   "fn": "ie.generate",
+   "args": [
+    "XX"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ie.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-9"
+   },
+   "tags": [
+    "uf-unknown"
+   ]
+  },
+  {
+   "id": "ie.generate.0009",
+   "fn": "ie.generate",
+   "args": [
+    "SPX"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ie.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-9"
+   },
+   "tags": [
+    "uf-unknown"
+   ]
+  },
+  {
+   "id": "ie.generate.0010",
+   "fn": "ie.generate",
+   "args": [
+    null
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ie.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-12"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "ie.generate.0011",
+   "fn": "ie.generate",
+   "args": [
+    "MG"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ie.R10"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-12"
+   },
+   "options": {
+    "formatted": "yes"
+   },
+   "tags": [
+    "bad-option-value"
+   ]
+  },
+  {
+   "id": "ie.generate.0012",
+   "fn": "ie.generate",
+   "args": [
+    "XX"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ie.R10"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-1"
+   },
+   "options": {
+    "modo": "strict"
+   },
+   "tags": [
+    "unknown-option"
+   ]
+  },
+  {
+   "id": "ie.generate.0013",
+   "fn": "ie.generate",
+   "args": [
+    "SP"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ie.R10"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-1"
+   },
+   "options": {
+    "mode": "strict"
+   },
+   "tags": [
+    "unknown-option"
+   ]
+  },
+  {
+   "id": "ie.generate.0014",
+   "fn": "ie.generate",
+   "args": [
+    "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ie.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [
+    "length-cap"
+   ]
+  },
+  {
+   "id": "ie.generate.0015",
+   "fn": "ie.generate",
+   "args": [
+    " SP　"
+   ],
+   "expect": {
+    "matches": "^[0-9]{12}$"
+   },
+   "rules": [
+    "ie.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "ie.generate.0016",
+   "fn": "ie.generate",
+   "args": [
+    "﻿SP"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ie.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "ie.generate.0017",
+   "fn": "ie.generate",
+   "args": [
+    "S P"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "ie.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-9"
+   }
+  },
+  {
    "id": "ie.isValid.0001",
    "fn": "ie.isValid",
    "args": [

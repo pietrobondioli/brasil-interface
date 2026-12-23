@@ -206,6 +206,454 @@
    ]
   },
   {
+   "id": "legalProcess.getInfo.0001",
+   "fn": "legalProcess.getInfo",
+   "args": [
+    "0122386-69.2025.1.00.0000"
+   ],
+   "expect": {
+    "returns": {
+     "sequence": "0122386",
+     "checkDigits": "69",
+     "year": "2025",
+     "branch": "1",
+     "court": "00",
+     "unit": "0000"
+    }
+   },
+   "rules": [
+    "legalProcess.R11",
+    "legalProcess.R4"
+   ],
+   "source": {
+    "kind": "secondary",
+    "id": "dr-a19",
+    "locator": "section A19 (STF number, ADI 7898)"
+   },
+   "tags": [
+    "masked"
+   ]
+  },
+  {
+   "id": "legalProcess.getInfo.0002",
+   "fn": "legalProcess.getInfo",
+   "args": [
+    "1000046-01.2025.8.26.0000"
+   ],
+   "expect": {
+    "returns": {
+     "sequence": "1000046",
+     "checkDigits": "01",
+     "year": "2025",
+     "branch": "8",
+     "court": "26",
+     "unit": "0000"
+    }
+   },
+   "rules": [
+    "legalProcess.R11",
+    "legalProcess.R4"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "DEC-40"
+   }
+  },
+  {
+   "id": "legalProcess.getInfo.0003",
+   "fn": "legalProcess.getInfo",
+   "args": [
+    "1000046-98.2025.8.26.0000"
+   ],
+   "expect": {
+    "returns": {
+     "sequence": "1000046",
+     "checkDigits": "98",
+     "year": "2025",
+     "branch": "8",
+     "court": "26",
+     "unit": "0000"
+    }
+   },
+   "rules": [
+    "legalProcess.R11",
+    "legalProcess.R4"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "legalProcess.R3"
+   }
+  },
+  {
+   "id": "legalProcess.getInfo.0004",
+   "fn": "legalProcess.getInfo",
+   "args": [
+    "0000100-34.2008.9.21.0000"
+   ],
+   "expect": {
+    "returns": {
+     "sequence": "0000100",
+     "checkDigits": "34",
+     "year": "2008",
+     "branch": "9",
+     "court": "21",
+     "unit": "0000"
+    }
+   },
+   "rules": [
+    "legalProcess.R11",
+    "legalProcess.R4"
+   ],
+   "source": {
+    "kind": "secondary",
+    "id": "dr-a19",
+    "locator": "section A19 (STF number, ADI 7898)"
+   },
+   "tags": [
+    "leading-zeros"
+   ]
+  },
+  {
+   "id": "legalProcess.getInfo.0005",
+   "fn": "legalProcess.getInfo",
+   "args": [
+    "0122386-00.2025.1.00.0000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_check_digit"
+    }
+   },
+   "rules": [
+    "legalProcess.R4",
+    "legalProcess.R12"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-6"
+   }
+  },
+  {
+   "id": "legalProcess.getInfo.0006",
+   "fn": "legalProcess.getInfo",
+   "args": [
+    "00000000000000000000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_check_digit"
+    }
+   },
+   "rules": [
+    "legalProcess.R12"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "legalProcess.R12"
+   }
+  },
+  {
+   "id": "legalProcess.getInfo.0007",
+   "fn": "legalProcess.getInfo",
+   "args": [
+    "0000100-15.2008.4.03.0000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_check_digit"
+    }
+   },
+   "rules": [
+    "legalProcess.R4",
+    "legalProcess.R12"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "legalProcess.R4"
+   },
+   "tags": [
+    "canary"
+   ]
+  },
+  {
+   "id": "legalProcess.getInfo.0008",
+   "fn": "legalProcess.getInfo",
+   "args": [
+    "0122386-69.2025.1.00.000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R1",
+    "legalProcess.R12"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-7"
+   }
+  },
+  {
+   "id": "legalProcess.getInfo.0009",
+   "fn": "legalProcess.getInfo",
+   "args": [
+    "0122386/69.2025.1.00.0000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R2",
+    "legalProcess.R12"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "legalProcess.getInfo.0010",
+   "fn": "legalProcess.getInfo",
+   "args": [
+    "0122386-69.2025.1.00.000A"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R1",
+    "legalProcess.R12"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  },
+  {
+   "id": "legalProcess.getInfo.0011",
+   "fn": "legalProcess.getInfo",
+   "args": [
+    "0122386-00.2025.1.00.000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R1",
+    "legalProcess.R12"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-12"
+   }
+  },
+  {
+   "id": "legalProcess.getInfo.0012",
+   "fn": "legalProcess.getInfo",
+   "args": [
+    " 1000046-01.2025.8.26.0000　"
+   ],
+   "expect": {
+    "returns": {
+     "sequence": "1000046",
+     "checkDigits": "01",
+     "year": "2025",
+     "branch": "8",
+     "court": "26",
+     "unit": "0000"
+    }
+   },
+   "rules": [
+    "legalProcess.R2",
+    "legalProcess.R11"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "legalProcess.getInfo.0013",
+   "fn": "legalProcess.getInfo",
+   "args": [
+    "﻿1000046-01.2025.8.26.0000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R1",
+    "legalProcess.R12"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "legalProcess.getInfo.0014",
+   "fn": "legalProcess.getInfo",
+   "args": [
+    "\u001c1000046-01.2025.8.26.0000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R1",
+    "legalProcess.R12"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "legalProcess.getInfo.0015",
+   "fn": "legalProcess.getInfo",
+   "args": [
+    "1000046-01.2025.8.26.0000                                                                                                                                                                                                                                       "
+   ],
+   "expect": {
+    "returns": {
+     "sequence": "1000046",
+     "checkDigits": "01",
+     "year": "2025",
+     "branch": "8",
+     "court": "26",
+     "unit": "0000"
+    }
+   },
+   "rules": [
+    "legalProcess.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [
+    "length-cap"
+   ]
+  },
+  {
+   "id": "legalProcess.getInfo.0016",
+   "fn": "legalProcess.getInfo",
+   "args": [
+    "1000046-01.2025.8.26.0000                                                                                                                                                                                                                                        "
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R1",
+    "legalProcess.R12"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [
+    "length-cap"
+   ]
+  },
+  {
+   "id": "legalProcess.getInfo.0017",
+   "fn": "legalProcess.getInfo",
+   "args": [
+    null
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R1",
+    "legalProcess.R12"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "legalProcess.getInfo.0018",
+   "fn": "legalProcess.getInfo",
+   "args": [
+    10000460120258260001
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R1",
+    "legalProcess.R12"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "legalProcess.getInfo.0019",
+   "fn": "legalProcess.getInfo",
+   "args": [
+    "0122386-96.2025.0.99.0000"
+   ],
+   "expect": {
+    "returns": {
+     "sequence": "0122386",
+     "checkDigits": "96",
+     "year": "2025",
+     "branch": "0",
+     "court": "99",
+     "unit": "0000"
+    }
+   },
+   "rules": [
+    "legalProcess.R13",
+    "legalProcess.R11"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-2"
+   },
+   "tags": [
+    "segment-not-in-table"
+   ]
+  },
+  {
    "id": "legalProcess.isValid.0001",
    "fn": "legalProcess.isValid",
    "args": [
@@ -563,6 +1011,453 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "legalProcess.parse.0001",
+   "fn": "legalProcess.parse",
+   "args": [
+    "0122386-69.2025.1.00.0000"
+   ],
+   "expect": {
+    "returns": "01223866920251000000"
+   },
+   "rules": [
+    "legalProcess.R1",
+    "legalProcess.R2",
+    "legalProcess.R10"
+   ],
+   "source": {
+    "kind": "secondary",
+    "id": "dr-a19",
+    "locator": "section A19 (STF number, ADI 7898)"
+   },
+   "tags": [
+    "masked"
+   ]
+  },
+  {
+   "id": "legalProcess.parse.0002",
+   "fn": "legalProcess.parse",
+   "args": [
+    " 0122386-69.2025.1.00.0000 "
+   ],
+   "expect": {
+    "returns": "01223866920251000000"
+   },
+   "rules": [
+    "legalProcess.R2",
+    "legalProcess.R10"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "legalProcess.parse.0003",
+   "fn": "legalProcess.parse",
+   "args": [
+    "0122386 69 2025 1 00 0000"
+   ],
+   "expect": {
+    "returns": "01223866920251000000"
+   },
+   "rules": [
+    "legalProcess.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   },
+   "tags": [
+    "masked"
+   ]
+  },
+  {
+   "id": "legalProcess.parse.0004",
+   "fn": "legalProcess.parse",
+   "args": [
+    "01223866920251000000"
+   ],
+   "expect": {
+    "returns": "01223866920251000000"
+   },
+   "rules": [
+    "legalProcess.R10"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-6"
+   }
+  },
+  {
+   "id": "legalProcess.parse.0005",
+   "fn": "legalProcess.parse",
+   "args": [
+    "0122386-00.2025.1.00.0000"
+   ],
+   "expect": {
+    "returns": "01223860020251000000"
+   },
+   "rules": [
+    "legalProcess.R10"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-2"
+   }
+  },
+  {
+   "id": "legalProcess.parse.0006",
+   "fn": "legalProcess.parse",
+   "args": [
+    "0000100-34.2008.9.21.0000"
+   ],
+   "expect": {
+    "returns": "00001003420089210000"
+   },
+   "rules": [
+    "legalProcess.R1",
+    "legalProcess.R10"
+   ],
+   "source": {
+    "kind": "secondary",
+    "id": "dr-a19",
+    "locator": "section A19 (STF number, ADI 7898)"
+   },
+   "tags": [
+    "leading-zeros"
+   ]
+  },
+  {
+   "id": "legalProcess.parse.0007",
+   "fn": "legalProcess.parse",
+   "args": [
+    "0122386/69.2025.1.00.0000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "legalProcess.parse.0008",
+   "fn": "legalProcess.parse",
+   "args": [
+    "0122386-69.2025.1.00.000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-7"
+   }
+  },
+  {
+   "id": "legalProcess.parse.0009",
+   "fn": "legalProcess.parse",
+   "args": [
+    "0122386-69.2025.1.00.00000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-7"
+   }
+  },
+  {
+   "id": "legalProcess.parse.0010",
+   "fn": "legalProcess.parse",
+   "args": [
+    "0122386-69.2025.1.00.000A"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  },
+  {
+   "id": "legalProcess.parse.0011",
+   "fn": "legalProcess.parse",
+   "args": [
+    "０122386-69.2025.1.00.0000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   },
+   "tags": [
+    "unicode-digits"
+   ]
+  },
+  {
+   "id": "legalProcess.parse.0012",
+   "fn": "legalProcess.parse",
+   "args": [
+    "0122386-69.2025.1.00.0000　"
+   ],
+   "expect": {
+    "returns": "01223866920251000000"
+   },
+   "rules": [
+    "legalProcess.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "legalProcess.parse.0013",
+   "fn": "legalProcess.parse",
+   "args": [
+    " 0122386-69.2025.1.00.0000"
+   ],
+   "expect": {
+    "returns": "01223866920251000000"
+   },
+   "rules": [
+    "legalProcess.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "legalProcess.parse.0014",
+   "fn": "legalProcess.parse",
+   "args": [
+    "﻿0122386-69.2025.1.00.0000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "legalProcess.parse.0015",
+   "fn": "legalProcess.parse",
+   "args": [
+    "\u001c0122386-69.2025.1.00.0000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "legalProcess.parse.0016",
+   "fn": "legalProcess.parse",
+   "args": [
+    "0122386-69.2025.1.00.0000\n"
+   ],
+   "expect": {
+    "returns": "01223866920251000000"
+   },
+   "rules": [
+    "legalProcess.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "whitespace"
+   ]
+  },
+  {
+   "id": "legalProcess.parse.0017",
+   "fn": "legalProcess.parse",
+   "args": [
+    "0122386-69.2025.1.00.0000                                                                                                                                                                                                                                       "
+   ],
+   "expect": {
+    "returns": "01223866920251000000"
+   },
+   "rules": [
+    "legalProcess.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [
+    "length-cap"
+   ]
+  },
+  {
+   "id": "legalProcess.parse.0018",
+   "fn": "legalProcess.parse",
+   "args": [
+    "0122386-69.2025.1.00.0000                                                                                                                                                                                                                                        "
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [
+    "length-cap"
+   ]
+  },
+  {
+   "id": "legalProcess.parse.0019",
+   "fn": "legalProcess.parse",
+   "args": [
+    null
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "legalProcess.parse.0020",
+   "fn": "legalProcess.parse",
+   "args": [
+    1223866920251000000
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "legalProcess.parse.0021",
+   "fn": "legalProcess.parse",
+   "args": [
+    "0122386/69.2025.1.00.000"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R1",
+    "legalProcess.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-12"
+   }
+  },
+  {
+   "id": "legalProcess.parse.0022",
+   "fn": "legalProcess.parse",
+   "args": [
+    ""
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "legalProcess.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-1"
    }
   }
  ]

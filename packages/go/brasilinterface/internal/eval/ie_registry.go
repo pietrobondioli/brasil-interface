@@ -51,10 +51,22 @@ func init() {
 			}
 			return ie.Parse(v0, v1)
 		},
+		"ie.generate": func(a []any, o map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			opts, err := boolOpts(o, "formatted", ie.WithFormatted)
+			if err != nil {
+				return nil, err
+			}
+			return ie.Generate(v0, opts...)
+		},
 	})
 	maps.Copy(optionKeys, map[string][]string{
-		"ie.format":  {},
-		"ie.isValid": {"mode"},
-		"ie.parse":   {},
+		"ie.format":   {},
+		"ie.generate": {"formatted"},
+		"ie.isValid":  {"mode"},
+		"ie.parse":    {},
 	})
 }

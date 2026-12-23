@@ -71,4 +71,41 @@ final class IeTest extends TestCase
             self::assertSame($kind, $e->kind);
         }
     }
+
+    public function testGenerateDrawsDigitsInTheCommercialLayout(): void
+    {
+        // Head 11004249 gives DV1 0; then 11, and DV2 4: the value of testCommercialAndRuralValues.
+        RandomScript::use([1, 1, 0, 0, 4, 2, 4, 9, 1, 1]);
+        self::assertSame('110042490114', Ie::generate('SP'));
+        RandomScript::use([1, 1, 0, 0, 4, 2, 4, 9, 1, 1]);
+        self::assertSame('110.042.490.114', Ie::generate('sp', formatted: true));
+    }
+
+    public function testGenerateIsValidForTwoThousandDraws(): void
+    {
+        for ($i = 0; $i < 2000; $i++) {
+            $value = Ie::generate('SP');
+            self::assertMatchesRegularExpression('/\A[0-9]{12}\z/', $value);
+            self::assertTrue(Ie::isValid($value, 'SP'));
+            self::assertTrue(Ie::isValid(Ie::generate('SP', formatted: true), 'SP'));
+        }
+    }
+
+    public function testGenerateIsUnsupportedForEachOtherUf(): void
+    {
+        foreach (['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SE', 'TO'] as $uf) {
+            $this->expectKind(ErrorKind::Unsupported, fn() => Ie::generate($uf));
+        }
+    }
+
+    public function testGenerateRaisesInvalidArgumentForAUfThatIsNotOneOfTheTwentySeven(): void
+    {
+        $this->expectKind(ErrorKind::InvalidArgument, fn() => Ie::generate('XX'));
+        $this->expectKind(ErrorKind::InvalidArgument, fn() => Ie::generate('S'));
+    }
+
+    protected function tearDown(): void
+    {
+        RandomScript::reset();
+    }
 }

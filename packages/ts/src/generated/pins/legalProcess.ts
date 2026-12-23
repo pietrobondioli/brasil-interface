@@ -8,3 +8,7 @@ export const pinLegalProcessFormat: PinLegalProcessFormat = legalProcess.format;
 type PinLegalProcessGenerate = (options?: legalProcess.GenerateOptions) => string;
 export const pinLegalProcessGenerate: PinLegalProcessGenerate = legalProcess.generate;
 export const optsLegalProcessGenerate: legalProcess.GenerateOptions = { formatted: false };
+type PinLegalProcessParse = (value: string) => string;
+export const pinLegalProcessParse: PinLegalProcessParse = legalProcess.parse;
+type PinLegalProcessGetInfo = (value: string) => legalProcess.LegalProcessInfo;
+export const pinLegalProcessGetInfo: PinLegalProcessGetInfo = legalProcess.getInfo;

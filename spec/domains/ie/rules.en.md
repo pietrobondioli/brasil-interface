@@ -1,6 +1,6 @@
 # State registration (`ie`)
 
-> Catalog (generated, do not edit): family `ie` · `ie.format` (consensus, read), `ie.generate` (consensus, read, no contract yet), `ie.isValid` (consensus, read), `ie.parse` (consensus, read)
+> Catalog (generated, do not edit): family `ie` · `ie.format` (consensus, read), `ie.generate` (consensus, read), `ie.isValid` (consensus, read), `ie.parse` (consensus, read)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 >

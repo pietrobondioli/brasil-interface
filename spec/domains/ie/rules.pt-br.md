@@ -1,6 +1,6 @@
 # Inscrição estadual (`ie`)
 
-> Catálogo (gerado, não editar): família `ie` · `ie.format` (consensus, read), `ie.generate` (consensus, read, ainda sem contrato), `ie.isValid` (consensus, read), `ie.parse` (consensus, read)
+> Catálogo (gerado, não editar): família `ie` · `ie.format` (consensus, read), `ie.generate` (consensus, read), `ie.isValid` (consensus, read), `ie.parse` (consensus, read)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 >

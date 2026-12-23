@@ -5,6 +5,7 @@
 library;
 
 import 'package:brasil_interface/src/digits.dart';
+import 'package:brasil_interface/src/errors.dart';
 import 'package:brasil_interface/src/normalise.dart';
 
 export 'package:brasil_interface/src/errors.dart'
@@ -28,11 +29,71 @@ int _mod97(String digits) =>
 bool _valid(String s) =>
     _mod97('${s.substring(0, 7)}${s.substring(9)}${s.substring(7, 9)}') == 1;
 
+/// What [getInfo] returns for a valid number. Every field is text, leading
+/// zeros kept.
+final class LegalProcessInfo {
+  /// Creates the info of one number.
+  const new({
+    required this.sequence,
+    required this.checkDigits,
+    required this.year,
+    required this.branch,
+    required this.court,
+    required this.unit,
+  });
+
+  /// Positions 1-7.
+  final String sequence;
+
+  /// Positions 8-9.
+  final String checkDigits;
+
+  /// Positions 10-13.
+  final String year;
+
+  /// Position 14.
+  final String branch;
+
+  /// Positions 15-16.
+  final String court;
+
+  /// Positions 17-20.
+  final String unit;
+}
+
 /// Whether [value] is a CNJ process number with correct check digits (R1-R6).
 /// Never throws for a bad value.
 bool isValid(String value) {
   final s = canonical(value, _shape);
   return s != null && _valid(s);
+}
+
+/// The 20 digits of [value], no separators. Checks the shape only, not the
+/// check digits. Throws `invalid_input` for a value of the wrong shape.
+String parse(String value) =>
+    canonicalOrThrow('legalProcess.parse', value, _shape);
+
+/// Splits a valid number into its parts. Throws `invalid_input` for a bad shape
+/// (legalProcess.R1) and `invalid_check_digit` when the mod 97 check fails
+/// (legalProcess.R4).
+LegalProcessInfo getInfo(String value) {
+  final s = canonicalOrThrow('legalProcess.getInfo', value, _shape);
+  if (!_valid(s)) {
+    throw const BrasilInterfaceException(
+      ErrorKind.invalidCheckDigit,
+      'legalProcess.getInfo',
+      'legalProcess.getInfo: check digits do not match',
+      rule: 'legalProcess.R4',
+    );
+  }
+  return LegalProcessInfo(
+    sequence: s.substring(0, 7),
+    checkDigits: s.substring(7, 9),
+    year: s.substring(9, 13),
+    branch: s.substring(13, 14),
+    court: s.substring(14, 16),
+    unit: s.substring(16, 20),
+  );
 }
 
 /// Formats as `NNNNNNN-DD.AAAA.J.TR.OOOO`. Checks the shape only, not the check

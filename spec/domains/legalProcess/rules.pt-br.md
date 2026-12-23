@@ -1,6 +1,6 @@
 # Número Único de Processo CNJ (`legalProcess`)
 
-> Catálogo (gerado, não editar): família `legal-and-registries` · `legalProcess.format` (consensus, cited), `legalProcess.generate` (consensus, cited), `legalProcess.getInfo` (consensus, cited, ainda sem contrato), `legalProcess.isValid` (consensus, cited), `legalProcess.parse` (consensus, cited, ainda sem contrato)
+> Catálogo (gerado, não editar): família `legal-and-registries` · `legalProcess.format` (consensus, cited), `legalProcess.generate` (consensus, cited), `legalProcess.getInfo` (consensus, cited), `legalProcess.isValid` (consensus, cited), `legalProcess.parse` (consensus, cited)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -28,7 +28,7 @@ Errado, não usar: a validação "== 117" de `dr-a19` (parágrafo do §2). Um re
 | `legalProcess.format` | format | `(value: string) -> string` | nenhuma informada | `invalid_input` |
 | `legalProcess.generate` | generate | `(options?) -> string` | `formatted: bool = false` | `invalid_argument` (só opção ruim) |
 | `legalProcess.parse` | parse | `(value: string) -> string` | nenhuma informada | `invalid_input` (R10) |
-| `legalProcess.getInfo` | inspect | `(value: string) -> Record` | nenhuma informada | `invalid_input` (R12), `invalid_check_digit` (R12). Registro `{sequence, checkDigits, year, branch, court, unit}` (R11, DEC-140) |
+| `legalProcess.getInfo` | inspect | `(value: string) -> Record` | nenhuma informada | `invalid_input` (R12), `invalid_check_digit` (R12). Registro `{sequence, checkDigits, year, branch, court, unit}` (R11, DEC-312) |
 
 ## Normalização
 
@@ -53,7 +53,7 @@ Errado, não usar: a validação "== 117" de `dr-a19` (parágrafo do §2). Um re
 | `legalProcess.R8` | `format` devolve a máscara `NNNNNNN-DD.AAAA.J.TR.OOOO` para um valor que cumpre R1 e R2. Não roda R4 (C-SIG-2). | format | C-SIG-2; `dr-a19` (máscara) | consensus | cited |
 | `legalProcess.R9` | `generate` devolve um valor de 20 dígitos que cumpre R1, R3 e R4. Vem na forma canônica salvo `formatted: true`, quando usa a máscara (R8). Os campos NNNNNNN, AAAA, J, TR, OOOO são escolhidos por uma regra ainda não decidida (ponto em aberto 3). Só para teste: um número gerado pode coincidir com um processo real. | generate | C-SIG-5 | convention | - |
 | `legalProcess.R10` | `parse` devolve a forma canônica (C-NORM-6): os 20 dígitos de NNNNNNN, DD, AAAA, J, TR, OOOO, sem separadores, quando R1 e R2 valem. Não roda R4 (C-SIG-2). Caso contrário, `invalid_input` | parse | C-SIG-2, C-NORM-6; R1, R2 | convention | - |
-| `legalProcess.R11` | `getInfo` devolve `{sequence, checkDigits, year, branch, court, unit}`, tudo como texto: as partes da forma canônica na ordem da R1 (7, 2, 4, 1, 2, 4 dígitos), com zeros à esquerda. Os nomes dos campos são nossos (DEC-140). Lê só o layout: não procura segmento nem tribunal (R13) | getInfo | `res-cnj-65-2008` art. 1 §2 (layout, lido); DEC-140 | convention | - |
+| `legalProcess.R11` | `getInfo` devolve `{sequence, checkDigits, year, branch, court, unit}`, tudo como texto: as partes da forma canônica na ordem da R1 (7, 2, 4, 1, 2, 4 dígitos), com zeros à esquerda. Os nomes dos campos são nossos (DEC-312). Lê só o layout: não procura segmento nem tribunal (R13) | getInfo | `res-cnj-65-2008` art. 1 §2 (layout, lido); DEC-312 | convention | - |
 | `legalProcess.R12` | `getInfo` levanta `invalid_input` quando R1 ou R2 falha. Quando R1 e R2 valem e R4 falha, levanta `invalid_check_digit` (C-SIG-6: funções inspect precisam de valor válido) | getInfo | C-SIG-6, C-ERR-1; R4 | convention | - |
 | `legalProcess.R13` | `parse` e `getInfo` não decidem se J, TR ou OOOO existem (ponto em aberto 1). Um valor cujo segmento não está na tabela da R7 continua passando R10 e R11 quando R4 vale | parse, getInfo | ponto em aberto 1; R6 | convention | - |
 

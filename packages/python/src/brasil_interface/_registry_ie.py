@@ -22,4 +22,8 @@ ENTRIES: Final[
         lambda a, _o: ie.parse(a[0], a[1]),
         (),
     ),
+    "ie.generate": (
+        lambda a, o: ie.generate(a[0], **o),
+        ("formatted",),
+    ),
 }

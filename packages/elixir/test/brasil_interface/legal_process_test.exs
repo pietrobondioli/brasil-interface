@@ -51,4 +51,38 @@ defmodule BrasilInterface.LegalProcessTest do
     assert_raise Error, fn -> LegalProcess.generate(formatted: "yes") end
     assert_raise Error, fn -> LegalProcess.generate(mode: :strict) end
   end
+
+  test "parse gives the 20 digits and checks the shape only" do
+    assert LegalProcess.parse("0122386-70.2025.1.00.0000") == {:ok, "01223867020251000000"}
+    assert LegalProcess.parse!(" 01223866920251000000 ") == "01223866920251000000"
+
+    assert {:error, %Error{kind: :invalid_input, rule: "legalProcess.R1"}} =
+             LegalProcess.parse("0122386-69.2025.1.00.000")
+  end
+
+  test "get_info splits the parts and keeps leading zeros" do
+    assert {:ok,
+            %LegalProcess.Info{
+              sequence: "0122386",
+              check_digits: "69",
+              year: "2025",
+              branch: "1",
+              court: "00",
+              unit: "0000"
+            }} = LegalProcess.get_info("0122386-69.2025.1.00.0000")
+  end
+
+  test "get_info names R4 when the mod 97 check is not 1, and R1 for a bad shape" do
+    assert {:error,
+            %Error{
+              kind: :invalid_check_digit,
+              function: "legalProcess.getInfo",
+              rule: "legalProcess.R4"
+            }} = LegalProcess.get_info("01223866820251000000")
+
+    assert_raise Error, fn -> LegalProcess.get_info!("01223866820251000000") end
+
+    assert {:error, %Error{kind: :invalid_input, rule: "legalProcess.R1"}} =
+             LegalProcess.get_info("0122386")
+  end
 end

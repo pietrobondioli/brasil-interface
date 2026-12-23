@@ -17,6 +17,7 @@ final class IeRegistry
             'ie.isValid' => static fn(array $args, array $options): mixed => Ie::isValid(\BrasilInterface\Generated\Readers::argText('ie.isValid', 'value', $args[0]), \BrasilInterface\Generated\Readers::argText('ie.isValid', 'uf', $args[1]), mode: \BrasilInterface\Mode::tryFrom(\BrasilInterface\Generated\Readers::text('ie.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('ie.isValid', 'mode', 'C-OPT-2', 'mode is not a known value')),
             'ie.format' => static fn(array $args, array $options): mixed => Ie::format(\BrasilInterface\Generated\Readers::argText('ie.format', 'value', $args[0]), \BrasilInterface\Generated\Readers::argText('ie.format', 'uf', $args[1])),
             'ie.parse' => static fn(array $args, array $options): mixed => Ie::parse(\BrasilInterface\Generated\Readers::argText('ie.parse', 'value', $args[0]), \BrasilInterface\Generated\Readers::argText('ie.parse', 'uf', $args[1])),
+            'ie.generate' => static fn(array $args, array $options): mixed => Ie::generate(\BrasilInterface\Generated\Readers::argText('ie.generate', 'uf', $args[0]), formatted: \BrasilInterface\Generated\Readers::flag('ie.generate', $options, 'formatted', false)),
         ];
     }
 
@@ -25,6 +26,7 @@ final class IeRegistry
     {
         return [
             'ie.format' => [],
+            'ie.generate' => ['formatted'],
             'ie.isValid' => ['mode'],
             'ie.parse' => [],
         ];

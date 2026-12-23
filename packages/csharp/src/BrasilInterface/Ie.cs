@@ -16,6 +16,13 @@ public static class Ie
         public Mode Mode { get; init; }
     }
 
+    /// <summary>Options of <see cref="Generate(string?, GenerateOptions?)"/>.</summary>
+    public sealed record GenerateOptions
+    {
+        /// <summary>Mask the generated number as ddd.ddd.ddd.ddd.</summary>
+        public bool Formatted { get; init; }
+    }
+
     /// <summary>The canonical form; P is allowed only first, and only on the 13-character rural form.</summary>
     private static string? Canonical(string? value)
     {
@@ -65,5 +72,22 @@ public static class Ie
     {
         RequireSupported("ie.parse", uf);
         return Normalise.Require("ie.parse", Canonical(value), ShapeOf);
+    }
+
+    /// <summary>Test data only: a generated SP registration can belong to a real company.</summary>
+    public static string Generate(string? uf) => Generate(uf, new GenerateOptions());
+
+    /// <summary>
+    /// A random valid SP registration, commercial form (R10). Test data only. Checks the options first, then the UF:
+    /// invalid_argument for a UF that is not one of the 27, unsupported for one other than SP.
+    /// </summary>
+    public static string Generate(string? uf, GenerateOptions? options)
+    {
+        Options.Require(options, "ie.generate");
+        RequireSupported("ie.generate", uf);
+        string head = Digits.RandomChars(8, Digits.Decimal, Digits.SystemRandom);
+        string s = head + Digits.Digit(Digit(head, W1)) + Digits.RandomChars(2, Digits.Decimal, Digits.SystemRandom);
+        string full = s + Digits.Digit(Digit(s, W2));
+        return options.Formatted ? Digits.Mask(CommercialMask, full) : full;
     }
 }

@@ -43,6 +43,38 @@ public final class Ie {
     }
   }
 
+  /** Options for {@link #generate(String, GenerateOptions)}. */
+  public static final class GenerateOptions {
+    private final boolean formatted;
+
+    private GenerateOptions(boolean formatted) {
+      this.formatted = formatted;
+    }
+
+    /** A builder with every option at its default. */
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    /** Builds a {@link GenerateOptions}. Every option defaults as documented on its setter. */
+    public static final class Builder {
+      private boolean formatted;
+
+      private Builder() {}
+
+      /** Returns the masked form {@code ddd.ddd.ddd.ddd}. Default false. */
+      public Builder formatted(boolean value) {
+        this.formatted = value;
+        return this;
+      }
+
+      /** Builds the options. */
+      public GenerateOptions build() {
+        return new GenerateOptions(formatted);
+      }
+    }
+  }
+
   /**
    * Whether the value is a valid SP state tax number (ie.R3 to ie.R5). Never throws for a bad
    * value.
@@ -69,6 +101,25 @@ public final class Ie {
   public static String parse(@Nullable String value, @Nullable String uf) {
     requireSupported("ie.parse", uf);
     return Normalise.require("ie.parse", value, SHAPE);
+  }
+
+  /** A random valid SP state tax number, unmasked. Test data only (ie.R10). */
+  public static String generate(@Nullable String uf) {
+    return generate(uf, null);
+  }
+
+  /**
+   * A random valid SP state tax number, commercial form (ie.R10). Test data only: it can belong to
+   * a real company. Checks the UF first: {@code INVALID_ARGUMENT} for a code that is not one of the
+   * 27, {@code UNSUPPORTED} for a UF other than SP.
+   */
+  public static String generate(@Nullable String uf, @Nullable GenerateOptions options) {
+    boolean formatted = options != null && options.formatted;
+    requireSupported("ie.generate", uf);
+    String head = Digits.random(8, Digits.DIGITS);
+    String s = head + digit(head, 0, W1) + Digits.random(2, Digits.DIGITS);
+    String full = s + digit(s, 0, W2);
+    return formatted ? Digits.mask(COMMERCIAL_MASK, full) : full;
   }
 
   /**

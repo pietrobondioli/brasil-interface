@@ -4,14 +4,15 @@
 import re
 from typing import Final
 
-from brasil_interface._digits import char_value, mask, weighted_sum
+from brasil_interface._digits import DIGITS, char_value, mask, random_chars, weighted_sum
 from brasil_interface._normalise import Shape, canonical, canonical_or_raise
-from brasil_interface._options import Mode, check_mode
+from brasil_interface._options import Mode, check_bool, check_mode
 from brasil_interface._uf import uf_of
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
 __all__ = [
     "format",
+    "generate",
     "is_valid",
     "parse",
 ]
@@ -71,3 +72,16 @@ def parse(value: str, uf: str) -> str:
     """Return the canonical form: 12 digits, or P and 12 digits (ie.R6)."""
     _require_sp("ie.parse", uf)
     return canonical_or_raise("ie.parse", value, _SHAPE)
+
+
+def generate(uf: str, *, formatted: bool = False) -> str:
+    """Return a random SP registration, commercial form (ie.R10). Test data only.
+
+    The option is checked before the UF, as the spec orders them.
+    """
+    formatted = check_bool("ie.generate", "formatted", formatted)
+    _require_sp("ie.generate", uf)
+    head = random_chars(8, DIGITS)
+    s = f"{head}{_digit(head, _W1)}{random_chars(2, DIGITS)}"
+    full = f"{s}{_digit(s, _W2)}"
+    return mask(_COMMERCIAL_MASK, full) if formatted else full

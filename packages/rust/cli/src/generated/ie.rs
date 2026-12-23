@@ -53,6 +53,33 @@ pub const COMMANDS: &[CommandSpec] = &[
         mcp_tool: "parse",
         options: &[],
     },
+    CommandSpec {
+        id: "ie.generate",
+        domain: "ie",
+        op: "generate",
+        cli_domain: "ie",
+        cli_op: "generate",
+        params: &[("uf", Kind::Text)],
+        summary: "Generates a valid SP state registration, commercial form. Test data only.",
+        help: "Generates a valid SP state registration, commercial form. Test data only.\n\nProvenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.",
+        mcp_tool: "generate",
+        options: &[
+            OptionSpec {
+                cli: "formatted",
+                json: "formatted",
+                kind: Kind::Flag,
+                choices: &[],
+                default: "false",
+            },
+            OptionSpec {
+                cli: "no-formatted",
+                json: "formatted",
+                kind: Kind::Unset,
+                choices: &[],
+                default: "false",
+            },
+        ],
+    },
 ];
 
 pub const MCP_MEMBERS: &[McpMember] = &[
@@ -77,6 +104,13 @@ pub const MCP_MEMBERS: &[McpMember] = &[
         output: "{\"type\":\"string\"}",
         object: false,
     },
+    McpMember {
+        tool: "generate",
+        line: "- ie.generate(uf): Generates a valid SP state registration, commercial form. Test data only. Provenance: consensus, sources: SINTEGRA state roteiros (browser printouts dated 2023-09-13); Secondary research compilation (Dec 2026), Part B (IE, 27 UFs); IE rule comparison: SINTEGRA printouts vs the secondary compilation.",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"ie\"},\"op\":{\"type\":\"string\",\"const\":\"generate\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{\"formatted\":{\"type\":\"boolean\"}},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"string\"}",
+        object: false,
+    },
 ];
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
@@ -84,6 +118,7 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
         "isValid" => call_ie_is_valid(request),
         "format" => call_ie_format(request),
         "parse" => call_ie_parse(request),
+        "generate" => call_ie_generate(request),
         _ => Err(request.unknown()),
     }
 }
@@ -112,5 +147,13 @@ fn call_ie_parse(request: &Request) -> Result<Value, Failure> {
     let value = request.text(0)?;
     let uf = request.text(1)?;
     let result = ie::parse(value, uf)?;
+    Ok(Value::from(result))
+}
+
+fn call_ie_generate(request: &Request) -> Result<Value, Failure> {
+    let uf = request.text(0)?;
+    let formatted = request.flag("formatted")?;
+    let options = ie::GenerateOptions { formatted };
+    let result = ie::generate_with(uf, options)?;
     Ok(Value::from(result))
 }

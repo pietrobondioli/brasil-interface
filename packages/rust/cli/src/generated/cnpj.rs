@@ -3,7 +3,7 @@
 use crate::call::{Failure, Request};
 use crate::generated::{CommandSpec, DomainSpec, Kind, McpMember, OptionSpec};
 use brasil_interface::cnpj;
-use serde_json::Value;
+use serde_json::{Value, json};
 
 pub const DOMAINS: &[DomainSpec] = &[DomainSpec {
     cli_domain: "cnpj",
@@ -74,6 +74,18 @@ pub const COMMANDS: &[CommandSpec] = &[
             },
         ],
     },
+    CommandSpec {
+        id: "cnpj.getInfo",
+        domain: "cnpj",
+        op: "getInfo",
+        cli_domain: "cnpj",
+        cli_op: "get-info",
+        params: &[("value", Kind::Text)],
+        summary: "Root, branch and check digits of a valid CNPJ.",
+        help: "Root, branch and check digits of a valid CNPJ.\n\nProvenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.",
+        mcp_tool: "inspect",
+        options: &[],
+    },
 ];
 
 pub const MCP_MEMBERS: &[McpMember] = &[
@@ -105,6 +117,13 @@ pub const MCP_MEMBERS: &[McpMember] = &[
         output: "{\"type\":\"string\"}",
         object: false,
     },
+    McpMember {
+        tool: "inspect",
+        line: "- cnpj.getInfo(value): Root, branch and check digits of a valid CNPJ. Provenance: consensus, sources: CNPJ Alfanumérico, Dúvidas e Respostas; IN RFB 2.229/2024 (alphanumeric CNPJ); Secondary research compilation (Dec 2026), A1 CPF/CNPJ.",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"cnpj\"},\"op\":{\"type\":\"string\",\"const\":\"getInfo\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"object\",\"properties\":{\"root\":{\"type\":\"string\"},\"branch\":{\"type\":\"string\"},\"checkDigits\":{\"type\":\"string\"}},\"required\":[\"root\",\"branch\",\"checkDigits\"],\"additionalProperties\":false}",
+        object: true,
+    },
 ];
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
@@ -113,6 +132,7 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
         "format" => call_cnpj_format(request),
         "parse" => call_cnpj_parse(request),
         "generate" => call_cnpj_generate(request),
+        "getInfo" => call_cnpj_get_info(request),
         _ => Err(request.unknown()),
     }
 }
@@ -140,4 +160,18 @@ fn call_cnpj_generate(request: &Request) -> Result<Value, Failure> {
     let options = cnpj::GenerateOptions { formatted };
     let result = cnpj::generate_with(options);
     Ok(Value::from(result))
+}
+
+fn call_cnpj_get_info(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cnpj::get_info(value)?;
+    Ok(cnpj_cnpj_info(&result))
+}
+
+fn cnpj_cnpj_info(item: &cnpj::CnpjInfo) -> Value {
+    json!({
+        "root": item.root,
+        "branch": item.branch,
+        "checkDigits": item.check_digits,
+    })
 }

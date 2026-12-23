@@ -345,3 +345,9 @@ def test_format_value_refuses_a_position_class_mask_with_option_masks() -> None:
     fn: Obj = {"options": [{"name": "obf", "type": "bool", "default": False, "mask": "obf"}]}
     with pytest.raises(ValueError, match="cannot combine"):
         interp.format_value(contract(normalisation=n), fn, {"obf": True}, "ABC1D23")
+
+
+def test_reference_domain_op_without_a_row_is_a_gap() -> None:
+    """ie.generate is answered by the reference evaluator, which has no row for it: a gap, not a crash."""
+    with pytest.raises(interp.NotInContractError, match="has no row"):
+        interp.call("ie.generate", ["SP"], {"formatted": True})

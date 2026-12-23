@@ -1,6 +1,17 @@
 import { DIGITS, mask, randomChars } from "../digits.js";
+import { BrasilInterfaceError } from "../errors.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
 import { flagOf, rejectUndeclared } from "../options.js";
+
+/** What {@link getInfo} returns for a valid number. Every field is text, leading zeros kept (R11). */
+export interface LegalProcessInfo {
+  sequence: string;
+  checkDigits: string;
+  year: string;
+  branch: string;
+  court: string;
+  unit: string;
+}
 
 /** Options for {@link generate}. */
 export interface GenerateOptions {
@@ -46,6 +57,39 @@ export function isValid(value: string): boolean {
  */
 export function format(value: string): string {
   return mask(MASK, canonicalOrThrow("legalProcess.format", value, SHAPE));
+}
+
+/**
+ * Returns the canonical form: 20 digits, no separators (R10). Checks the shape only, not the check digits.
+ * Throws {@link BrasilInterfaceError} (`invalid_input`) for a value of the wrong shape.
+ */
+export function parse(value: string): string {
+  return canonicalOrThrow("legalProcess.parse", value, SHAPE);
+}
+
+/**
+ * Splits a valid number into its parts (R11). Throws for an invalid value and never returns partial info:
+ * `invalid_input` for the wrong shape, `invalid_check_digit` when the mod 97 check fails (R12). It does not look up
+ * the segment or the court (R13).
+ */
+export function getInfo(value: string): LegalProcessInfo {
+  const s = canonicalOrThrow("legalProcess.getInfo", value, SHAPE);
+  if (!valid(s)) {
+    throw new BrasilInterfaceError(
+      "invalid_check_digit",
+      "legalProcess.getInfo",
+      "legalProcess.getInfo: check digits do not match",
+      { rule: "legalProcess.R4" },
+    );
+  }
+  return {
+    sequence: s.slice(0, 7),
+    checkDigits: s.slice(7, 9),
+    year: s.slice(9, 13),
+    branch: s.slice(13, 14),
+    court: s.slice(14, 16),
+    unit: s.slice(16, 20),
+  };
 }
 
 /**

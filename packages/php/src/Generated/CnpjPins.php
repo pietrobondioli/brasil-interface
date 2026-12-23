@@ -21,11 +21,14 @@ final class CnpjPins
         $cnpjParse = Cnpj::parse(...);
         /** @var \Closure(bool=): (string) $cnpjGenerate */
         $cnpjGenerate = Cnpj::generate(...);
+        /** @var \Closure(string): (\BrasilInterface\CnpjInfo) $cnpjGetInfo */
+        $cnpjGetInfo = Cnpj::getInfo(...);
         return [
             $cnpjIsValid,
             $cnpjFormat,
             $cnpjParse,
             $cnpjGenerate,
+            $cnpjGetInfo,
         ];
     }
 }

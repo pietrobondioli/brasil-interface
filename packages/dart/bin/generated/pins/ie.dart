@@ -7,3 +7,5 @@ typedef PinIeFormat = String Function(String value, String uf);
 const PinIeFormat pinIeFormat = ie.format;
 typedef PinIeParse = String Function(String value, String uf);
 const PinIeParse pinIeParse = ie.parse;
+typedef PinIeGenerate = String Function(String uf, {bool formatted});
+const PinIeGenerate pinIeGenerate = ie.generate;

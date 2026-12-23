@@ -6,8 +6,20 @@ import 'package:brasil_interface/src/generated/registry.dart';
 const Map<String, List<String>> legalProcessDeclared = {
   'legalProcess.format': [],
   'legalProcess.generate': ['formatted'],
+  'legalProcess.getInfo': [],
   'legalProcess.isValid': [],
+  'legalProcess.parse': [],
 };
+
+Map<String, Object?> _jsonLegalProcessInfo(legal_process.LegalProcessInfo r) =>
+    {
+      'sequence': r.sequence,
+      'checkDigits': r.checkDigits,
+      'year': r.year,
+      'branch': r.branch,
+      'court': r.court,
+      'unit': r.unit,
+    };
 
 /// The entries of legalProcess, by function id.
 final Map<String, Entry> legalProcessEntries = {
@@ -22,5 +34,14 @@ final Map<String, Entry> legalProcessEntries = {
   'legalProcess.generate': (a, o) {
     final formatted = o.read('formatted', false);
     return legal_process.generate(formatted: formatted);
+  },
+  'legalProcess.parse': (a, o) {
+    final arg0 = readText(a, 0, 'legalProcess.parse', 'value');
+    return legal_process.parse(arg0);
+  },
+  'legalProcess.getInfo': (a, o) {
+    final arg0 = readText(a, 0, 'legalProcess.getInfo', 'value');
+    final result = legal_process.getInfo(arg0);
+    return _jsonLegalProcessInfo(result);
   },
 };

@@ -8,3 +8,4 @@ const _: fn(&str) -> Result<String, Error> = cnpj::format;
 const _: fn(&str) -> Result<String, Error> = cnpj::parse;
 const _: fn() -> String = cnpj::generate;
 const _: fn(cnpj::GenerateOptions) -> String = cnpj::generate_with;
+const _: fn(&str) -> Result<cnpj::CnpjInfo, Error> = cnpj::get_info;

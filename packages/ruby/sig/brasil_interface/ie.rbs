@@ -6,5 +6,6 @@ module BrasilInterface
     def self?.valid?: (value value, value uf, ?mode: value) -> bool
     def self?.format: (value value, value uf) -> String
     def self?.parse: (value value, value uf) -> String
+    def self?.generate: (value uf, ?formatted: value) -> String
   end
 end

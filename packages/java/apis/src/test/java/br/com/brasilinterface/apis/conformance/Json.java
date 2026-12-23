@@ -1,5 +1,6 @@
 package br.com.brasilinterface.apis.conformance;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
@@ -169,7 +170,15 @@ final class Json {
       throw new IllegalArgumentException("unexpected character at " + pos);
     }
     boolean fractional = text.indexOf('.') >= 0 || text.indexOf('e') >= 0 || text.indexOf('E') >= 0;
-    return fractional ? (Object) Double.parseDouble(text) : (Object) Long.parseLong(text);
+    if (fractional) {
+      return Double.parseDouble(text);
+    }
+    // A whole number past the long range (a 20-digit case argument) stays exact as a BigInteger.
+    try {
+      return Long.parseLong(text);
+    } catch (NumberFormatException e) {
+      return new BigInteger(text);
+    }
   }
 
   private @Nullable Object literal(String word, @Nullable Object value) {

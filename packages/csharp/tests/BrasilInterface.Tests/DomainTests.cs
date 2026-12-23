@@ -134,6 +134,97 @@ public class CnpjTests
         Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
         Assert.Equal("cnpj.generate", e.Function);
     }
+
+    [Fact]
+    public void GetInfoSplitsRootBranchAndCheckDigits()
+    {
+        Assert.Equal(new CnpjInfo("12ABC345", "01DE", "35"), Cnpj.GetInfo("12.ABC.345/01DE-35"));
+        Assert.Equal(new CnpjInfo("11222333", "0001", "81"), Cnpj.GetInfo("11222333000181"));
+    }
+
+    [Fact]
+    public void GetInfoNamesTheRuleOfTheWrongCheckDigit()
+    {
+        var r6 = Assert.Throws<BrasilInterfaceException>(() => Cnpj.GetInfo("12ABC34501DE36"));
+        Assert.Equal(ErrorKind.InvalidCheckDigit, r6.Kind);
+        Assert.Equal("cnpj.getInfo", r6.Function);
+        Assert.Equal("cnpj.R6", r6.Rule);
+        var r5 = Assert.Throws<BrasilInterfaceException>(() => Cnpj.GetInfo("11222333000191"));
+        Assert.Equal(ErrorKind.InvalidCheckDigit, r5.Kind);
+        Assert.Equal("cnpj.R5", r5.Rule);
+    }
+
+    [Fact]
+    public void GetInfoChecksTheShapeBeforeTheCheckDigits()
+    {
+        var e = Assert.Throws<BrasilInterfaceException>(() => Cnpj.GetInfo("12ABC34501DE3"));
+        Assert.Equal(ErrorKind.InvalidInput, e.Kind);
+        Assert.Equal("cnpj.R1", e.Rule);
+    }
+}
+
+public class IeTests
+{
+    private static readonly string[] UfsOnHold =
+    [
+        "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB",
+        "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SE", "TO",
+    ];
+
+    [Fact]
+    public void GenerateIsValidForEveryDrawInBothForms()
+    {
+        for (int i = 0; i < 2000; i++)
+        {
+            string plain = Ie.Generate("SP", new Ie.GenerateOptions());
+            Assert.Matches(@"\A\d{12}\z", plain);
+            Assert.True(Ie.IsValid(plain, "SP"));
+            string masked = Ie.Generate("SP", new Ie.GenerateOptions { Formatted = true });
+            Assert.Matches(@"\A\d{3}\.\d{3}\.\d{3}\.\d{3}\z", masked);
+            Assert.True(Ie.IsValid(masked, "SP"));
+        }
+    }
+
+    [Fact]
+    public void GenerateWithOneArgumentIsUnmasked() =>
+        Assert.Matches(@"\A\d{12}\z", Ie.Generate("SP"));
+
+    [Theory]
+    [MemberData(nameof(UfsOnHoldData))]
+    public void GenerateRaisesUnsupportedForEveryUfOnHold(string uf)
+    {
+        var e = Assert.Throws<BrasilInterfaceException>(() => Ie.Generate(uf));
+        Assert.Equal(ErrorKind.Unsupported, e.Kind);
+        Assert.Equal("ie.R1", e.Rule);
+    }
+
+    public static TheoryData<string> UfsOnHoldData()
+    {
+        var data = new TheoryData<string>();
+        foreach (string uf in UfsOnHold)
+        {
+            data.Add(uf);
+        }
+
+        return data;
+    }
+
+    [Fact]
+    public void GenerateRaisesInvalidArgumentNamingTheUfForACodeOutsideTheTwentySeven()
+    {
+        var e = Assert.Throws<BrasilInterfaceException>(() => Ie.Generate("XX"));
+        Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
+        Assert.Equal("ie.generate", e.Function);
+        Assert.Equal("uf", e.Field);
+    }
+
+    [Fact]
+    public void GenerateRaisesInvalidArgumentForNullOptions()
+    {
+        var e = Assert.Throws<BrasilInterfaceException>(() => Ie.Generate("MG", null));
+        Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
+        Assert.Equal("options", e.Field);
+    }
 }
 
 public class PisTests
