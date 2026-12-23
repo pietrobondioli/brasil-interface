@@ -37,7 +37,7 @@ concurrency:
 
 env:
   # Shards per unit, each in its own job (120 minutes each, the limit of a job). Units not listed run in one job.
-  SHARDS: '{"rust": 4}'
+  SHARDS: '{"go": 2, "rust": 4}'
 
 jobs:
   units:
@@ -66,7 +66,7 @@ jobs:
             fi
           fi
           units=$(jq -c --argjson shards "$SHARDS" '[.[] as $u | ($shards[$u.unit] // 1) as $n | range(1; $n + 1) as $k
-            | $u + {shard: (if $n > 1 then "\($k)/\($n)" else "" end), part: (if $n > 1 then "\($k)of\($n)" else "" end)}]' <<<"$picked")
+            | $u + {shard: (if $n > 1 then "\($k - 1)/\($n)" else "" end), part: (if $n > 1 then "\($k)of\($n)" else "" end)}]' <<<"$picked")
           echo "units=$units" >> "$GITHUB_OUTPUT"
 
   mutation:
