@@ -64,7 +64,12 @@ def _digits_of(fn: str, value: str) -> str:
 
 
 def _term_of(fn: str, field: str, value: object) -> str:
-    """Return the trimmed term, or raise invalid_input if it is not text or too short (cep.R13)."""
+    """Return the trimmed term, or raise invalid_input (cep.R13).
+
+    Not text, longer than 256 code points, or too short: refused.
+    """
+    if not within_cap(value):
+        raise bad_input(fn, field, "C-NORM-8", f"{field} is longer than 256 code points")
     check_text(fn, field, value)
     term = trim(value)
     if len(term) < _MIN_SEARCH:

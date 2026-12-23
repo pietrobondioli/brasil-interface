@@ -31,7 +31,13 @@ NOT_FOUND_STATUS: Final = 404
 RATE_LIMIT_STATUS: Final = 429
 # Printable ASCII and not only spaces: a line break would start another header (C-NET-2).
 USER_AGENT: Final = re.compile(r" *[!-~][ -~]*")
-URL_CHARACTERS: Final = re.compile(r"[!-~]+")
+# U+0021 to U+007E without the backslash, which names another host in some languages (DEC-348).
+URL_CHARACTERS: Final = re.compile(r"[!-\[\]-~]+")
+PORT_TEXT: Final = re.compile(r":(?P<port>[^:\]]*)\Z")  # what follows the last `:` of an authority
+PORT: Final = re.compile(r"[1-9][0-9]{0,4}")  # 1 to 5 digits, no leading zero (DEC-350)
+MAX_PORT: Final = 65_535
+# `.` or `..`, with or without percent-encoding
+DOT_SEGMENT: Final = re.compile(r"(?:\.|%2[eE]){1,2}")
 DIGITS: Final = re.compile(r"[0-9]+")
 MAX_WAIT: Final = 2_147_483_647  # the largest Retry-After wait, in seconds (DEC-343)
 DEADLINE_PASSED: Final = "the deadline has passed"
@@ -87,6 +93,20 @@ def _option(fn: str, name: str, value: object, default: str) -> str:
     return value
 
 
+def _names_one_host(url: str) -> bool:
+    """Return False for user info, a `%` host, a bad port or a dot segment (DEC-348, DEC-350).
+
+    Each is refused before any request, and the error never shows the user info.
+    """
+    authority, *path = url.split("//", 1)[1].split("/")
+    if "@" in authority or "%" in authority:
+        return False
+    port = PORT_TEXT.search(authority)
+    if port is not None and (PORT.fullmatch(port["port"]) is None or int(port["port"]) > MAX_PORT):
+        return False
+    return not any(DOT_SEGMENT.fullmatch(segment) for segment in path)
+
+
 def _absolute_http(url: str) -> bool:
     """Return whether a URL is absolute http or https, with a host and a valid port (C-NET-2).
 
@@ -99,7 +119,12 @@ def _absolute_http(url: str) -> bool:
         port = parts.port  # ValueError for a port that is no number, or is above 65535
     except ValueError:
         return False
-    return parts.scheme in ("http", "https") and bool(parts.hostname) and port != 0
+    return (
+        parts.scheme in ("http", "https")
+        and bool(parts.hostname)
+        and port != 0
+        and _names_one_host(url)
+    )
 
 
 def client_of(
@@ -172,12 +197,21 @@ def retry_after(header: str | None) -> int | None:
     return _wait(max(0, round(when.timestamp() - time.time())))
 
 
+def tls_context() -> ssl.SSLContext:
+    """Return the default TLS context, with TLS 1.2 as the lowest version (C-NET-2, DEC-340).
+
+    The default context allows TLS 1.0 and 1.1 on some Python versions, so the floor is set here.
+    """
+    context = ssl.create_default_context()
+    context.minimum_version = ssl.TLSVersion.TLSv1_2
+    return context
+
+
 def connection_for(url: urllib.parse.SplitResult, timeout: float) -> http.client.HTTPConnection:
     """Return a connection object for the URL, with no socket yet. client_of checked the URL."""
     host = url.hostname or ""
     if url.scheme == "https":
-        context = ssl.create_default_context()
-        return http.client.HTTPSConnection(host, url.port, timeout=timeout, context=context)
+        return http.client.HTTPSConnection(host, url.port, timeout=timeout, context=tls_context())
     return http.client.HTTPConnection(host, url.port, timeout=timeout)
 
 
@@ -280,7 +314,7 @@ def _send(client: Client, path: str) -> Reply:
         timer.daemon = True
         timer.start()
         if secure:
-            connection.sock = ssl.create_default_context().wrap_socket(raw, server_hostname=host)
+            connection.sock = tls_context().wrap_socket(raw, server_hostname=host)
             opened.append(connection.sock)
         else:
             connection.sock = raw
@@ -295,6 +329,9 @@ def _send(client: Client, path: str) -> Reply:
             body = response.read(MAX_BODY + 1)  # read(n) ends quietly when the timer cuts it short
             if time.monotonic() >= deadline:
                 raise TimeoutError(DEADLINE_PASSED)
+            # fewer bytes than Content-Length: cut short
+            if len(body) <= MAX_BODY and response.length:
+                raise http.client.IncompleteRead(body)
             return Reply(response.status, _text(client.fn, body), seconds)
     except BrasilInterfaceApiError:
         raise

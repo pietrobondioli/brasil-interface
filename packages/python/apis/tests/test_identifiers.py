@@ -53,3 +53,57 @@ def test_a_long_identifier_with_a_lone_surrogate_gives_the_length_error() -> Non
     with pytest.raises(BrasilInterfaceApiError) as caught:
         cep.get_address_info(LONE + "1" * 256)
     assert (caught.value.kind, caught.value.rule) == (ApiErrorKind.INVALID_INPUT, "C-NORM-8")
+
+
+@pytest.mark.parametrize(
+    ("call", "args", "field"),
+    [
+        pytest.param(ibge.get_municipality, ("1" * 257,), "code", id="ibge-code"),
+        pytest.param(bcb_ptax.get_rate, ("A" * 257, "2024-01-02"), "currency", id="ptax-currency"),
+        pytest.param(bcb_focus.get_expectations, ("a" * 257,), "indicator", id="focus-indicator"),
+        pytest.param(ibge.get_municipality, (LONE + "1" * 256,), "code", id="ibge-code-lone"),
+    ],
+)
+def test_a_value_over_256_code_points_is_invalid_argument_before_any_request(
+    monkeypatch: pytest.MonkeyPatch,
+    call: Callable[..., object],
+    args: tuple[Any, ...],
+    field: str,
+) -> None:
+    """DEC-345: a too long value has the malformed kind of its parameter, and no request is sent."""
+
+    def no_request(client: object, path: str) -> None:
+        """Fail if a request is sent."""
+        msg = f"a request was sent to {client!r}{path}"
+        raise AssertionError(msg)
+
+    monkeypatch.setattr("brasil_interface_apis.http._send", no_request)
+    with pytest.raises(BrasilInterfaceApiError) as caught:
+        call(*args)
+    assert (caught.value.kind, caught.value.field, caught.value.rule) == (
+        ApiErrorKind.INVALID_ARGUMENT,
+        field,
+        "C-NORM-8",
+    )
+
+
+@pytest.mark.parametrize(
+    "args",
+    [("SP", "a" * 257, "Paulista"), ("SP", "Paulista", "a" * 257)],
+    ids=["city", "street"],
+)
+def test_a_cep_city_or_street_over_256_code_points_is_invalid_input(
+    monkeypatch: pytest.MonkeyPatch,
+    args: tuple[str, str, str],
+) -> None:
+    """DEC-345: the cep city and street are invalid_input when short, so they are when too long."""
+
+    def no_request(client: object, path: str) -> None:
+        """Fail if a request is sent."""
+        msg = f"a request was sent to {client!r}{path}"
+        raise AssertionError(msg)
+
+    monkeypatch.setattr("brasil_interface_apis.http._send", no_request)
+    with pytest.raises(BrasilInterfaceApiError) as caught:
+        cep.get_info_by_address(*args)
+    assert (caught.value.kind, caught.value.rule) == (ApiErrorKind.INVALID_INPUT, "C-NORM-8")

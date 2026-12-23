@@ -53,7 +53,7 @@ def _currency_of(fn: str, value: object) -> str:
     if not isinstance(value, str):
         raise bad_input(fn, "currency", "bcbPtax.R1", "currency must be a string")
     if not within_cap(value):
-        raise bad_input(fn, "currency", "bcbPtax.R1", "currency is longer than 256 code points")
+        raise bad_argument(fn, "currency", "C-NORM-8", "currency is longer than 256 code points")
     check_text(fn, "currency", value)
     code = trim(value).translate(_UPPER)
     if _CURRENCY.fullmatch(code) is None:
