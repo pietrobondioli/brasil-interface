@@ -54,7 +54,8 @@ def gremlins(report: Path, base: Path, root: Path) -> Iterator[Survivor]:
     for f in json.loads(report.read_text(encoding="utf-8"))["files"]:
         for m in f["mutations"]:
             if m["status"] in ("LIVED", "NOT COVERED", "ERRORED"):
-                yield from_root(f["file_name"], base, root), m["line"], m["type"]
+                what = m["type"] if m["status"] != "ERRORED" else f"{m['type']} (errored: not killed)"
+                yield from_root(f["file_name"], base, root), m["line"], what
 
 
 def cargo_mutants(report: Path, base: Path, root: Path) -> Iterator[Survivor]:

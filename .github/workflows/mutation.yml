@@ -120,7 +120,7 @@ jobs:
           UNIT: ${{ matrix.unit }}
           PART: ${{ matrix.part }}
         run: |
-          mapfile -t files < <(git ls-files "$DIR")
+          mapfile -t files < <(git ls-files "$DIR" "$DIR-apis")
           mkdir -p survivors
           python3 -I scripts/mutation_survivors.py "$DIR" "${files[@]}" > "survivors/$UNIT${PART:+-$PART}.md"
           tee -a "$GITHUB_STEP_SUMMARY" < "survivors/$UNIT${PART:+-$PART}.md"

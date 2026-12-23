@@ -139,3 +139,13 @@ def test_no_report_and_no_change_list_nothing(tmp_path: Path) -> None:
 def test_main_prints_a_markdown_list(capsys: pytest.CaptureFixture[str]) -> None:
     main(["packages/none"])
     assert capsys.readouterr().out == "## Surviving mutants in the changed files: packages/none\n\nNone.\n"
+
+
+def test_gremlins_marks_an_errored_mutant(tmp_path: Path) -> None:
+    report = tmp_path / "packages/go/brasilinterface/coverage/gremlins.json"
+    report.parent.mkdir(parents=True)
+    report.write_text(
+        json.dumps({"files": [{"file_name": "x.go", "mutations": [{"status": "ERRORED", "line": 3, "type": "INVERT_LOGICAL"}]}]})
+    )
+    found = survivors("packages/go/brasilinterface", ["packages/go/brasilinterface/x.go"], tmp_path)
+    assert found == [("packages/go/brasilinterface/x.go", 3, "INVERT_LOGICAL (errored: not killed)")]
