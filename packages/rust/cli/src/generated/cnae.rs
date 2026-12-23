@@ -94,28 +94,36 @@ pub const MCP_MEMBERS: &[McpMember] = &[
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
     match op {
-        "format" => {
-            let value = request.text(0)?;
-            let result = cnae::format(value)?;
-            Ok(Value::from(result))
-        }
-        "parse" => {
-            let value = request.text(0)?;
-            let result = cnae::parse(value)?;
-            Ok(Value::from(result))
-        }
-        "get" => {
-            let value = request.text(0)?;
-            let result = cnae::get(value);
-            Ok(result.as_ref().map(cnae_cnae_info).into())
-        }
-        "isValid" => {
-            let value = request.text(0)?;
-            let result = cnae::is_valid(value);
-            Ok(Value::from(result))
-        }
+        "format" => call_cnae_format(request),
+        "parse" => call_cnae_parse(request),
+        "get" => call_cnae_get(request),
+        "isValid" => call_cnae_is_valid(request),
         _ => Err(request.unknown()),
     }
+}
+
+fn call_cnae_format(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cnae::format(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cnae_parse(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cnae::parse(value)?;
+    Ok(Value::from(result))
+}
+
+fn call_cnae_get(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cnae::get(value);
+    Ok(result.as_ref().map(cnae_cnae_info).into())
+}
+
+fn call_cnae_is_valid(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = cnae::is_valid(value);
+    Ok(Value::from(result))
 }
 
 fn cnae_cnae_info(item: &cnae::CnaeInfo) -> Value {
