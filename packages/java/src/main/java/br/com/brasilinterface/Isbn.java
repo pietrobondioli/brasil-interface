@@ -21,7 +21,10 @@ public final class Isbn {
    * R5). Never throws for a bad value.
    */
   public static boolean isValid(@Nullable String value) {
-    return Normalise.canonical(value, SHAPE).filter(Isbn::prefixOk).filter(Isbn::checksOk).isPresent();
+    return Normalise.canonical(value, SHAPE)
+        .filter(Isbn::prefixOk)
+        .filter(Isbn::checksOk)
+        .isPresent();
   }
 
   /** The 13 digits with no hyphens. Checks the prefix (R3), not the check digit (C-SIG-2). */
