@@ -205,10 +205,8 @@ def go_value(v: str | Sequence[str | None] | None) -> str:
 
 
 def go_row(row: Sequence[str | list[str] | None], table: model.RowTable) -> str:
-    """Return one row as a Go struct literal. A list cell needs its type written out, as a struct field has no elided type."""
-    cells = [
-        f"[]string{go_value(c)}" if model.is_list_column(table, i) else go_value(c) for i, c in enumerate(row)
-    ]
+    """Return one row as a Go struct literal. A list cell writes its type out: a struct field has no elided type."""
+    cells = [f"[]string{go_value(c)}" if model.is_list_column(table, i) else go_value(c) for i, c in enumerate(row)]
     return "{" + ", ".join(cells) + "}"
 
 

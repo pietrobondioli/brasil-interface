@@ -399,7 +399,7 @@ def parts_of(text: str, size: int) -> list[str]:
 
 def adjacent(text: str | None, indent: int) -> list[str]:
     """Return a text as Dart lines at `indent`, no comma: adjacent literals when too long, four more each."""
-    if len(literal(text)) + indent + 1 <= WIDTH:
+    if text is None or len(literal(text)) + indent + 1 <= WIDTH:
         return [" " * indent + literal(text)]
     parts = parts_of(text, WIDTH - indent - 7)
     return [" " * indent + parts[0], *(" " * (indent + 4) + p for p in parts[1:])]

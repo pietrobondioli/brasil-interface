@@ -50,9 +50,12 @@ final class CestTest extends TestCase
         self::assertSame('0301000', $info->cest);
         self::assertCount(3, $info->items);
         self::assertSame(['2202.10.00', '2202.99.00'], $info->items[0]->ncm);
-        self::assertSame([], Cest::get('01.999.00')?->items[0]->ncm);
+        $noNcm = Cest::get('01.999.00');
+        self::assertNotNull($noNcm);
+        self::assertSame([], $noNcm->items[0]->ncm);
         self::assertNull(Cest::get(''));
         self::assertNull(Cest::get('99.999.99'));
+        self::assertNull(Cest::get('15.000.00'));
         self::assertNull(Cest::get('01.110.00'));
         self::assertTrue(Cest::isValid('03.010.00'));
         self::assertFalse(Cest::isValid('01.110.00'));

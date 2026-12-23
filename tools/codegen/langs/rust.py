@@ -152,7 +152,7 @@ def row_table(name: str, stem: str, table: RowTable) -> list[str]:
     fields = [names.snake(c) for c in table.columns]
     out = [f"/// One row of [`{name}`] ({table.rule}).", f"pub struct {stem}Row {{"]
     for i, (field, none) in enumerate(zip(fields, nullable, strict=True)):
-        out.append(f"    pub {field}: {rust_type(table, i, none)},")
+        out.append(f"    pub {field}: {rust_type(table, i, none=none)},")
     out += ["}", "", f"/// {table.rule}.", f"pub const {name}: &[{stem}Row] = &["]
     for row in table.rows:
         out.append(f"    {stem}Row {{")
@@ -168,7 +168,7 @@ ARRAY_WIDTH = 60  # rustfmt's array_width: an array literal wider than this goes
 ALIAS_WIDTH = 100  # rustfmt's max_width for a row type alias
 
 
-def rust_type(table: RowTable, i: int, none: bool) -> str:
+def rust_type(table: RowTable, i: int, *, none: bool) -> str:
     """Return the Rust type of a column: a text, a list of texts (a slice), each optional when a cell is absent."""
     base = "&'static [&'static str]" if is_list_column(table, i) else "&'static str"
     return f"Option<{base}>" if none else base
@@ -199,7 +199,7 @@ def cell_lines(value: str | list[str] | None, *, none: bool) -> list[str]:
 def large_table(name: str, table: RowTable) -> str:
     """Return the module of a large table: a row type and a static slice of its tuples, read by one domain."""
     nullable = [any(row[i] is None for row in table.rows) for i in range(len(table.columns))]
-    types = [rust_type(table, i, none) for i, none in enumerate(nullable)]
+    types = [rust_type(table, i, none=none) for i, none in enumerate(nullable)]
     row = f"{names.pascal(name.lower())}Row"
 
     body: list[str] = []

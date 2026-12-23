@@ -39,8 +39,9 @@ final class Cest
         if ($s === null) {
             return null;
         }
-        $segment = array_column(CestData::SEGMENTS, 1, 0)[substr($s, 0, 2)] ?? null;
-        if ($segment === null) {
+        $segments = \array_column(CestData::SEGMENTS, 1, 0);
+        $prefix = \substr($s, 0, 2);
+        if (!\array_key_exists($prefix, $segments)) {
             return null;
         }
         $rows = self::rowsByCode()[$s] ?? [];
@@ -52,7 +53,7 @@ final class Cest
             $rows,
         );
 
-        return new CestInfo($s, $segment, $items);
+        return new CestInfo($s, $segments[$prefix], $items);
     }
 
     /**
@@ -63,10 +64,15 @@ final class Cest
     private static function rowsByCode(): array
     {
         if (self::$rowsByCode === null) {
-            self::$rowsByCode = [];
-            foreach (CestData::CEST as [$cest, $annex, $item, $ncm, $description]) {
-                self::$rowsByCode[\str_replace('.', '', $cest)][] = [$annex, $item, $ncm, $description];
-            }
+            self::$rowsByCode = \array_reduce(
+                CestData::CEST,
+                static function (array $index, array $row): array {
+                    $index[\str_replace('.', '', $row[0])][] = [$row[1], $row[2], $row[3], $row[4]];
+
+                    return $index;
+                },
+                [],
+            );
         }
 
         return self::$rowsByCode;

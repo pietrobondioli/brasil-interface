@@ -217,7 +217,8 @@ def literal(v: object) -> str:
         text = json.dumps(v, ensure_ascii=False)
     # RUF001 reads a dash and the right single quote as ASCII look-alikes, so they are written as escapes.
     return "".join(
-        f"\\u{ord(c):04x}" if ord(c) > 127 and (c == "\u2019" or unicodedata.category(c) == "Pd") else c for c in text
+        f"\\u{ord(c):04x}" if not c.isascii() and (c == "\u2019" or unicodedata.category(c) == "Pd") else c
+        for c in text
     )
 
 
@@ -244,7 +245,7 @@ def split_cell(text: str) -> list[str]:
     return [*pieces, literal(rest)]
 
 
-def row_lines(row: str, cells: list[str | None]) -> list[str]:
+def row_lines(row: str, cells: list[str | list[str] | None]) -> list[str]:
     """Return one row: on one line if it fits, else one cell per line (long cells split by split_cell)."""
     items = [literal(c) for c in cells]
     one = f"    {row}({', '.join(items)}),"

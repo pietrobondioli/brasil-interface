@@ -2,6 +2,7 @@ defmodule BrasilInterface.CestTest do
   use ExUnit.Case, async: true
 
   alias BrasilInterface.Cest
+  alias BrasilInterface.Data.CestCest
   alias BrasilInterface.Error
 
   test "format gives SS.III.SS, with or without separators, without checking the segment list" do
@@ -36,5 +37,10 @@ defmodule BrasilInterface.CestTest do
              Cest.parse("01.001.0")
 
     assert_raise Error, fn -> Cest.parse!("01.001.0") end
+  end
+
+  test "the table holds one row per item of the approved table" do
+    # The index is built at compile time, so the rows are read here to count them.
+    assert length(CestCest.rows()) == 1259
   end
 end
