@@ -132,6 +132,17 @@ final class DateTest extends TestCase
         $this->expectKind(ErrorKind::Unsupported, fn() => Date::isBusinessDay('2026-12-24', 'AM'));
     }
 
+    public function testAWalkThatLeavesTheCalendarKeepsNoMemory(): void
+    {
+        // Each call reads 200 years of holidays, then leaves the calendar. The holidays must be freed when the
+        // call ends, or a long process runs out of memory after a few of these calls.
+        $before = memory_get_usage();
+        for ($i = 0; $i < 4; $i++) {
+            $this->expectKind(ErrorKind::OutOfRange, fn() => Date::addBusinessDays('9800-01-01', 60000));
+        }
+        self::assertLessThan(512 * 1024, memory_get_usage() - $before);
+    }
+
     private function expectKind(ErrorKind $kind, \Closure $call): void
     {
         try {

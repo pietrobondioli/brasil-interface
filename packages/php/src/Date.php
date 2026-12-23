@@ -88,7 +88,7 @@ final class Date
      */
     public static function addBusinessDays(string $date, mixed $n, ?string $uf = null): string
     {
-        return self::walk('date.addBusinessDays', $date, $n, $uf, 1);
+        return self::walk('date.addBusinessDays', $date, $n, $uf, 1) ?? throw self::outOfRange('date.addBusinessDays', 'date.R18');
     }
 
     /**
@@ -100,7 +100,7 @@ final class Date
      */
     public static function subBusinessDays(string $date, mixed $n, ?string $uf = null): string
     {
-        return self::walk('date.subBusinessDays', $date, $n, $uf, -1);
+        return self::walk('date.subBusinessDays', $date, $n, $uf, -1) ?? throw self::outOfRange('date.subBusinessDays', 'date.R19');
     }
 
     /**
@@ -196,9 +196,10 @@ final class Date
 
     /**
      * Walk n business days from a date: forward for step 1, back for step -1 (date.R18, date.R19).
-     * Options are read first, then n, then the date (C-SIG-12).
+     * Options are read first, then n, then the date (C-SIG-12). Returns null when the walk leaves the calendar: the
+     * caller throws, so no exception is raised while the year holidays are still alive (a leak, see the tests).
      */
-    private static function walk(string $fn, string $date, mixed $n, ?string $uf, int $step): string
+    private static function walk(string $fn, string $date, mixed $n, ?string $uf, int $step): ?string
     {
         $rule = $step > 0 ? 'date.R18' : 'date.R19';
         $business = self::businessDays(self::rowsFor($fn, $uf));
@@ -219,7 +220,7 @@ final class Date
         while ($found < $n) {
             $cur += $step;
             if (!Isodate::inRange($cur)) {
-                throw self::outOfRange($fn, $rule);
+                return null;
             }
             if ($business($cur)) {
                 $found++;
