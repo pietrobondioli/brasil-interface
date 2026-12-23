@@ -1,22 +1,20 @@
 // Eval program for conformance (tools/conformance/PROTOCOL.md): one JSON request per stdin line,
 // one JSON response per stdout line. The logic is in respond.ts, covered by test/conformance.test.ts.
-// Lines end at "\n" only: readline also ends them at U+2028 and U+2029, which a value may contain.
+// Lines end at LF only: readline also ends a line at U+2028, which a request may carry (C-NORM-2 cases).
 import process from "node:process";
 import { respond } from "./respond.js";
 
-function answer(line: string): void {
-  if (line.trim() !== "") {
-    process.stdout.write(`${JSON.stringify(respond(line))}\n`);
-  }
-}
-
 process.stdin.setEncoding("utf8");
-let pending = "";
+let rest = "";
 for await (const chunk of process.stdin) {
-  const lines = (pending + chunk).split("\n");
-  pending = lines.pop() ?? "";
+  const lines = `${rest}${chunk}`.split("\n");
+  rest = lines.pop() ?? "";
   for (const line of lines) {
-    answer(line);
+    if (line.trim() !== "") {
+      process.stdout.write(`${JSON.stringify(respond(line))}\n`);
+    }
   }
 }
-answer(pending);
+if (rest.trim() !== "") {
+  process.stdout.write(`${JSON.stringify(respond(rest))}\n`);
+}

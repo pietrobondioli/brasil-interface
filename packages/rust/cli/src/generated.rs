@@ -35,6 +35,7 @@ mod isbn;
 mod legal_process;
 mod license_plate;
 mod municipality;
+mod nbs;
 mod ncm;
 mod nfe_key;
 mod nfse_key;
@@ -44,6 +45,7 @@ mod pis;
 mod pix_code;
 mod renavam;
 mod rg;
+mod service_item;
 mod state;
 mod vin;
 mod voter_id;
@@ -147,6 +149,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     legal_process::DOMAINS,
     license_plate::DOMAINS,
     municipality::DOMAINS,
+    nbs::DOMAINS,
     ncm::DOMAINS,
     nfe_key::DOMAINS,
     nfse_key::DOMAINS,
@@ -156,6 +159,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     pix_code::DOMAINS,
     renavam::DOMAINS,
     rg::DOMAINS,
+    service_item::DOMAINS,
     state::DOMAINS,
     vin::DOMAINS,
     voter_id::DOMAINS,
@@ -193,6 +197,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     legal_process::COMMANDS,
     license_plate::COMMANDS,
     municipality::COMMANDS,
+    nbs::COMMANDS,
     ncm::COMMANDS,
     nfe_key::COMMANDS,
     nfse_key::COMMANDS,
@@ -202,6 +207,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     pix_code::COMMANDS,
     renavam::COMMANDS,
     rg::COMMANDS,
+    service_item::COMMANDS,
     state::COMMANDS,
     vin::COMMANDS,
     voter_id::COMMANDS,
@@ -239,6 +245,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     legal_process::MCP_MEMBERS,
     license_plate::MCP_MEMBERS,
     municipality::MCP_MEMBERS,
+    nbs::MCP_MEMBERS,
     ncm::MCP_MEMBERS,
     nfe_key::MCP_MEMBERS,
     nfse_key::MCP_MEMBERS,
@@ -248,6 +255,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     pix_code::MCP_MEMBERS,
     renavam::MCP_MEMBERS,
     rg::MCP_MEMBERS,
+    service_item::MCP_MEMBERS,
     state::MCP_MEMBERS,
     vin::MCP_MEMBERS,
     voter_id::MCP_MEMBERS,
@@ -388,6 +396,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "legalProcess" => legal_process::call(op, request),
         "licensePlate" => license_plate::call(op, request),
         "municipality" => municipality::call(op, request),
+        "nbs" => nbs::call(op, request),
         "ncm" => ncm::call(op, request),
         "nfeKey" => nfe_key::call(op, request),
         "nfseKey" => nfse_key::call(op, request),
@@ -397,6 +406,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "pixCode" => pix_code::call(op, request),
         "renavam" => renavam::call(op, request),
         "rg" => rg::call(op, request),
+        "serviceItem" => service_item::call(op, request),
         "state" => state::call(op, request),
         "vin" => vin::call(op, request),
         "voterId" => voter_id::call(op, request),

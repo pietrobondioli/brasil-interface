@@ -77,6 +77,7 @@ select = ["ALL"]
 "src/brasil_interface/legal_process.py" = ["A001"]
 "src/brasil_interface/license_plate.py" = ["A001"]
 "src/brasil_interface/ncm.py" = ["A001"]  # DEC-243: approved by bob, the coordinator
+"src/brasil_interface/nbs.py" = ["A001"]  # format: the public name is fixed by the interface; bob (coordinator) approves it
 "src/brasil_interface/nfe_key.py" = ["A001"]
 "src/brasil_interface/nfse_key.py" = ["A001"]
 "src/brasil_interface/passport.py" = ["A001"]
