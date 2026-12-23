@@ -19,6 +19,9 @@ public static class Currency
 {
     private const int MaxDigits = 12; // R16: below one trillion
     private static readonly Regex Amount = new(@"\A0*(?<whole>[0-9]+)(?:\.(?<cents>[0-9]{1,2}))?\z", RegexOptions.CultureInvariant);
+    private static readonly Regex Display = new(@"\A(?:R\$ )?(?<whole>[0-9]{1,3}(?:\.[0-9]{3})+|[0-9]+),(?<cents>[0-9]{2})\z", RegexOptions.CultureInvariant);
+    private static readonly Regex Grouped = new(@"\A(?:R\$ )?[0-9.]+,[0-9]{2}\z", RegexOptions.CultureInvariant);
+    private static readonly Regex LeadingZeros = new(@"\A0+(?=[0-9])", RegexOptions.CultureInvariant);
 
     private static readonly string[] Units =
         ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze",
@@ -49,6 +52,37 @@ public static class Currency
         }
 
         return new Parts(match.Groups["whole"].Value, match.Groups["cents"].Value.PadRight(2, '0'));
+    }
+
+    /// <summary>The canonical amount of the display form (R20 to R23): R$ 1.234,56 is 1234.56.</summary>
+    public static string Parse(string? value)
+    {
+        const string fn = "currency.parse";
+        if (Normalise.Bounded(value) is not { } s)
+        {
+            string rule = value is null ? "currency.R20" : "currency.R23";
+            throw new BrasilInterfaceException(ErrorKind.InvalidInput, fn, rule, $"{fn}: value is null or over 256 code points");
+        }
+
+        Match match = Display.Match(s);
+        if (!match.Success)
+        {
+            string rule = "currency.R20";
+            if (Grouped.IsMatch(s))
+            {
+                rule = "currency.R21";
+            }
+
+            if (s.Contains('-', StringComparison.Ordinal))
+            {
+                rule = "currency.R23";
+            }
+
+            throw new BrasilInterfaceException(ErrorKind.InvalidInput, fn, rule, $"{fn}: value is not an amount like R$ 1.234,56");
+        }
+
+        string whole = LeadingZeros.Replace(match.Groups["whole"].Value.Replace(".", "", StringComparison.Ordinal), "");
+        return $"{whole}.{match.Groups["cents"].Value}";
     }
 
     /// <summary>1 to 999 in words, `fourteen` being the word for 14.</summary>

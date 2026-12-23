@@ -11,6 +11,10 @@ module BrasilInterface
     CLASSES = [["um bilhão", " bilhões"], ["um milhão", " milhões"], ["mil", " mil"], ["um", ""]].freeze
     MAX_DIGITS = 12 # R16: below one trillion
     AMOUNT = /\A0*(?<whole>[0-9]+)(?:\.(?<cents>[0-9]{1,2}))?\z/
+    # The display form (R20): optional "R$ ", whole reais with optional dots, a comma, two digits.
+    DISPLAY = /\A(?:R\$ )?(?<whole>[0-9]{1,3}(?:\.[0-9]{3})+|[0-9]+),(?<cents>[0-9]{2})\z/
+    GROUPED = /\A(?:R\$ )?[0-9.]+,[0-9]{2}\z/
+    LEADING_ZEROS = /\A0+(?=[0-9])/
     THOUSANDS = /\B(?=(?:[0-9]{3})+\z)/
 
     module_function
@@ -32,6 +36,24 @@ module BrasilInterface
       parts << "#{whole_words(whole, fourteen)} #{(whole == "1") ? "real" : "reais"}" unless whole == "0"
       parts << "#{small_words(cents.to_i, fourteen)} #{(cents == "01") ? "centavo" : "centavos"}" unless cents == "00"
       parts.empty? ? "zero reais" : parts.join(" e ")
+    end
+
+    # The canonical amount of a display amount: "R$ 1.234,56" is "1234.56" (R20 to R23).
+    def parse(value)
+      fn = "currency.parse"
+      raise Error.new(:invalid_input, fn, "currency.R20", "#{fn}: value is not text") if Normalise.text(value).nil?
+
+      s = Normalise.bounded(value)
+      raise Error.new(:invalid_input, fn, "currency.R23", "#{fn}: value is over 256 code points") if s.nil?
+
+      match = DISPLAY.match(s)
+      if match.nil?
+        rule = "currency.R20"
+        rule = "currency.R21" if GROUPED.match?(s)
+        rule = "currency.R23" if s.include?("-")
+        raise Error.new(:invalid_input, fn, rule, "#{fn}: value is not an amount like R$ 1.234,56")
+      end
+      "#{match[:whole].delete(".").sub(LEADING_ZEROS, "")}.#{match[:cents]}"
     end
 
     # The whole and the centavos of an amount, the centavos always two digits.

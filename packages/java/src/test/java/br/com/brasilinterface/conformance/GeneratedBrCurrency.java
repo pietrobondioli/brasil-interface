@@ -17,12 +17,14 @@ final class GeneratedBrCurrency {
   static final Map<String, Set<String>> OPTION_KEYS =
       Map.ofEntries(
           Map.entry("currency.convertToWords", Set.of("fourteen")),
-          Map.entry("currency.format", Set.of()));
+          Map.entry("currency.format", Set.of()),
+          Map.entry("currency.parse", Set.of()));
 
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "currency.format" -> currencyFormat(args);
       case "currency.convertToWords" -> currencyConvertToWords(args, o);
+      case "currency.parse" -> currencyParse(args);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
   }
@@ -38,5 +40,10 @@ final class GeneratedBrCurrency {
     Adapter.choice("currency.convertToWords", o, "fourteen", Fourteen.class).ifPresent(b::fourteen);
     var options = b.build();
     return BrCurrency.convertToWords(value, options);
+  }
+
+  private static @Nullable Object currencyParse(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return BrCurrency.parse(value);
   }
 }

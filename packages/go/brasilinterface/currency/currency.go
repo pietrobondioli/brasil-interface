@@ -5,6 +5,7 @@
 package currency
 
 import (
+	"regexp"
 	"strconv"
 	"strings"
 
@@ -89,6 +90,39 @@ func ConvertToWords(value string, opts ...ConvertToWordsOption) (string, error) 
 		return "zero reais", nil
 	}
 	return words, nil
+}
+
+// displayRe is the display form, R$ 1.234,56 (currency.R20, R21). groupedRe is the same shape with any dots, to
+// tell a misplaced thousands dot (R21) from any other shape (R20).
+var (
+	displayRe = regexp.MustCompile(`\A(?:R\$ )?(\d{1,3}(?:\.\d{3})+|\d+),(\d{2})\z`)
+	groupedRe = regexp.MustCompile(`\A(?:R\$ )?[0-9.]+,\d{2}\z`)
+)
+
+// Parse returns the canonical form of a display amount: "R$ 1.234,56" is "1234.56", with no grouping and one zero
+// before the point at most (currency.R19 to R23). The value is trimmed first. Any other shape is invalid_input.
+func Parse(value string) (string, error) {
+	const fn = "currency.parse"
+	s, ok := norm.Bounded(value)
+	if !ok {
+		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", "currency.R23", "value is over 256 code points")
+	}
+	m := displayRe.FindStringSubmatch(s)
+	if m == nil {
+		rule := "currency.R20"
+		if groupedRe.MatchString(s) {
+			rule = "currency.R21"
+		}
+		if strings.Contains(s, "-") {
+			rule = "currency.R23"
+		}
+		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", rule, "value is not an amount like R$ 1.234,56")
+	}
+	whole := strings.TrimLeft(strings.ReplaceAll(m[1], ".", ""), "0")
+	if whole == "" {
+		whole = "0"
+	}
+	return whole + "." + m[2], nil
 }
 
 // reais is the integer part in words, with its currency word. Zero has none (currency.R8, R15).

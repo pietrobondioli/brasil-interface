@@ -32,9 +32,17 @@ func init() {
 			}
 			return currency.ConvertToWords(v0, opts...)
 		},
+		"currency.parse": func(a []any, _ map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			return currency.Parse(v0)
+		},
 	})
 	maps.Copy(optionKeys, map[string][]string{
 		"currency.convertToWords": {"fourteen"},
 		"currency.format":         {},
+		"currency.parse":          {},
 	})
 }

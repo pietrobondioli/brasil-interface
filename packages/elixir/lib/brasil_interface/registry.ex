@@ -37,6 +37,7 @@ defmodule BrasilInterface.Registry do
     "municipality" => "Municipality",
     "nfeKey" => "NfeKey",
     "nfseKey" => "NfseKey",
+    "number" => "Number",
     "passport" => "Passport",
     "phone" => "Phone",
     "pis" => "Pis",
@@ -44,6 +45,7 @@ defmodule BrasilInterface.Registry do
     "renavam" => "Renavam",
     "rg" => "Rg",
     "state" => "State",
+    "text" => "Text",
     "vin" => "Vin",
     "voterId" => "VoterId"
   }

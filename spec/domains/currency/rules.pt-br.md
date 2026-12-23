@@ -1,6 +1,6 @@
 # Moeda (`currency`)
 
-> Catálogo (gerado, não editar): família `words-and-text` · `currency.convertToWords` (consensus, cited), `currency.format` (consensus, cited), `currency.parse` (consensus, cited, ainda sem contrato)
+> Catálogo (gerado, não editar): família `words-and-text` · `currency.convertToWords` (consensus, cited), `currency.format` (consensus, cited), `currency.parse` (consensus, cited)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Os dois textos têm os mesmos ids de regra.
 

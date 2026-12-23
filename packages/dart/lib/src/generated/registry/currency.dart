@@ -7,6 +7,7 @@ import 'package:brasil_interface/src/generated/registry.dart';
 const Map<String, List<String>> currencyDeclared = {
   'currency.convertToWords': ['fourteen'],
   'currency.format': [],
+  'currency.parse': [],
 };
 
 /// The entries of currency, by function id.
@@ -28,5 +29,9 @@ final Map<String, Entry> currencyEntries = {
     }
     final fourteen = currency.Fourteen.values.byName(fourteenName);
     return currency.convertToWords(arg0, fourteen: fourteen);
+  },
+  'currency.parse': (a, o) {
+    final arg0 = readText(a, 0, 'currency.parse', 'value');
+    return currency.parse(arg0);
   },
 };

@@ -27,6 +27,7 @@ import { entries as licensePlate } from "./registry/licensePlate.js";
 import { entries as municipality } from "./registry/municipality.js";
 import { entries as nfeKey } from "./registry/nfeKey.js";
 import { entries as nfseKey } from "./registry/nfseKey.js";
+import { entries as number } from "./registry/number.js";
 import { entries as passport } from "./registry/passport.js";
 import { entries as phone } from "./registry/phone.js";
 import { entries as pis } from "./registry/pis.js";
@@ -34,6 +35,7 @@ import { entries as pixCode } from "./registry/pixCode.js";
 import { entries as renavam } from "./registry/renavam.js";
 import { entries as rg } from "./registry/rg.js";
 import { entries as state } from "./registry/state.js";
+import { entries as text } from "./registry/text.js";
 import { entries as vin } from "./registry/vin.js";
 import { entries as voterId } from "./registry/voterId.js";
 
@@ -72,6 +74,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...municipality,
   ...nfeKey,
   ...nfseKey,
+  ...number,
   ...passport,
   ...phone,
   ...pis,
@@ -79,6 +82,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...renavam,
   ...rg,
   ...state,
+  ...text,
   ...vin,
   ...voterId,
 };

@@ -3,5 +3,10 @@ module BrasilInterface
 
     def self?.format: (value value) -> String
     def self?.convert_to_words: (value value, ?fourteen: Symbol) -> String
+    def self?.parse: (value value) -> String
+
+    DISPLAY: Regexp
+    GROUPED: Regexp
+    LEADING_ZEROS: Regexp
   end
 end

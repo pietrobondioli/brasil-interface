@@ -41,6 +41,7 @@ final class Pins
             ...MunicipalityPins::check(),
             ...NfeKeyPins::check(),
             ...NfseKeyPins::check(),
+            ...NumberPins::check(),
             ...PassportPins::check(),
             ...PhonePins::check(),
             ...PisPins::check(),
@@ -48,6 +49,7 @@ final class Pins
             ...RenavamPins::check(),
             ...RgPins::check(),
             ...StatePins::check(),
+            ...TextPins::check(),
             ...VinPins::check(),
             ...VoterIdPins::check(),
         ];

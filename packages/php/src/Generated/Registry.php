@@ -40,6 +40,7 @@ final class Registry
             ...MunicipalityRegistry::calls(),
             ...NfeKeyRegistry::calls(),
             ...NfseKeyRegistry::calls(),
+            ...NumberRegistry::calls(),
             ...PassportRegistry::calls(),
             ...PhoneRegistry::calls(),
             ...PisRegistry::calls(),
@@ -47,6 +48,7 @@ final class Registry
             ...RenavamRegistry::calls(),
             ...RgRegistry::calls(),
             ...StateRegistry::calls(),
+            ...TextRegistry::calls(),
             ...VinRegistry::calls(),
             ...VoterIdRegistry::calls(),
         ];
@@ -84,6 +86,7 @@ final class Registry
             ...MunicipalityRegistry::options(),
             ...NfeKeyRegistry::options(),
             ...NfseKeyRegistry::options(),
+            ...NumberRegistry::options(),
             ...PassportRegistry::options(),
             ...PhoneRegistry::options(),
             ...PisRegistry::options(),
@@ -91,6 +94,7 @@ final class Registry
             ...RenavamRegistry::options(),
             ...RgRegistry::options(),
             ...StateRegistry::options(),
+            ...TextRegistry::options(),
             ...VinRegistry::options(),
             ...VoterIdRegistry::options(),
         ];

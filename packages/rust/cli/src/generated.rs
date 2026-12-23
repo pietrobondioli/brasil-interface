@@ -35,6 +35,7 @@ mod license_plate;
 mod municipality;
 mod nfe_key;
 mod nfse_key;
+mod number;
 mod passport;
 mod phone;
 mod pis;
@@ -42,6 +43,7 @@ mod pix_code;
 mod renavam;
 mod rg;
 mod state;
+mod text;
 mod vin;
 mod voter_id;
 
@@ -144,6 +146,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     municipality::DOMAINS,
     nfe_key::DOMAINS,
     nfse_key::DOMAINS,
+    number::DOMAINS,
     passport::DOMAINS,
     phone::DOMAINS,
     pis::DOMAINS,
@@ -151,6 +154,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     renavam::DOMAINS,
     rg::DOMAINS,
     state::DOMAINS,
+    text::DOMAINS,
     vin::DOMAINS,
     voter_id::DOMAINS,
 ];
@@ -187,6 +191,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     municipality::COMMANDS,
     nfe_key::COMMANDS,
     nfse_key::COMMANDS,
+    number::COMMANDS,
     passport::COMMANDS,
     phone::COMMANDS,
     pis::COMMANDS,
@@ -194,6 +199,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     renavam::COMMANDS,
     rg::COMMANDS,
     state::COMMANDS,
+    text::COMMANDS,
     vin::COMMANDS,
     voter_id::COMMANDS,
 ];
@@ -230,6 +236,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     municipality::MCP_MEMBERS,
     nfe_key::MCP_MEMBERS,
     nfse_key::MCP_MEMBERS,
+    number::MCP_MEMBERS,
     passport::MCP_MEMBERS,
     phone::MCP_MEMBERS,
     pis::MCP_MEMBERS,
@@ -237,6 +244,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     renavam::MCP_MEMBERS,
     rg::MCP_MEMBERS,
     state::MCP_MEMBERS,
+    text::MCP_MEMBERS,
     vin::MCP_MEMBERS,
     voter_id::MCP_MEMBERS,
 ];
@@ -376,6 +384,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "municipality" => municipality::call(op, request),
         "nfeKey" => nfe_key::call(op, request),
         "nfseKey" => nfse_key::call(op, request),
+        "number" => number::call(op, request),
         "passport" => passport::call(op, request),
         "phone" => phone::call(op, request),
         "pis" => pis::call(op, request),
@@ -383,6 +392,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "renavam" => renavam::call(op, request),
         "rg" => rg::call(op, request),
         "state" => state::call(op, request),
+        "text" => text::call(op, request),
         "vin" => vin::call(op, request),
         "voterId" => voter_id::call(op, request),
         _ => Err(request.unknown()),

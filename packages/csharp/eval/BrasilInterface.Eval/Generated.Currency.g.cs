@@ -17,6 +17,7 @@ internal static class CurrencyRegistry
         {
             ["currency.convertToWords"] = ["fourteen"],
             ["currency.format"] = [],
+            ["currency.parse"] = [],
         };
 
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
@@ -24,5 +25,6 @@ internal static class CurrencyRegistry
         {
             ["currency.format"] = r => Currency.Format(Args.Str(r, 0)),
             ["currency.convertToWords"] = r => Currency.ConvertToWords(Args.Str(r, 0), new Currency.ConvertToWordsOptions { Fourteen = Args.Choice<Fourteen>(r, "fourteen", "quatorze") }),
+            ["currency.parse"] = r => Currency.Parse(Args.Str(r, 0)),
         };
 }

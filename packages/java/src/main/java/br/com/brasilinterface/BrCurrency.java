@@ -52,6 +52,10 @@ public final class BrCurrency {
   private static final String[] MANY = {" bilhões", " milhões", " mil", ""};
   private static final int MAX_DIGITS = 12; // R16: below one trillion
   private static final Pattern AMOUNT = Pattern.compile("0*([0-9]+)(?:\\.([0-9]{1,2}))?");
+  private static final Pattern DISPLAY =
+      Pattern.compile("(?:R\\$ )?([0-9]{1,3}(?:\\.[0-9]{3})+|[0-9]+),([0-9]{2})");
+  private static final Pattern GROUPED = Pattern.compile("(?:R\\$ )?[0-9.]+,[0-9]{2}");
+  private static final Pattern LEADING_ZEROS = Pattern.compile("^0+(?=[0-9])");
 
   private BrCurrency() {}
 
@@ -121,6 +125,34 @@ public final class BrCurrency {
               + ("01".equals(a.cents()) ? " centavo" : " centavos"));
     }
     return parts.isEmpty() ? "zero reais" : String.join(" e ", parts);
+  }
+
+  /**
+   * The canonical form of a display amount (R20 to R23): {@code R$ 1.234,56} is {@code 1234.56}.
+   */
+  public static String parse(@Nullable String value) {
+    String fn = "currency.parse";
+    if (value == null) {
+      throw new BrasilInterfaceException(
+          ErrorKind.INVALID_INPUT, fn, "currency.R20", fn + ": value is not text");
+    }
+    Optional<String> bounded = Normalise.bounded(value);
+    if (bounded.isEmpty()) {
+      throw new BrasilInterfaceException(
+          ErrorKind.INVALID_INPUT, fn, "currency.R23", fn + ": value is over 256 code points");
+    }
+    String s = bounded.get();
+    Matcher m = DISPLAY.matcher(s);
+    if (!m.matches()) {
+      String rule = GROUPED.matcher(s).matches() ? "currency.R21" : "currency.R20";
+      if (s.contains("-")) {
+        rule = "currency.R23";
+      }
+      throw new BrasilInterfaceException(
+          ErrorKind.INVALID_INPUT, fn, rule, fn + ": value is not an amount like R$ 1.234,56");
+    }
+    String whole = LEADING_ZEROS.matcher(m.group(1).replace(".", "")).replaceFirst("");
+    return whole + "." + m.group(2);
   }
 
   /** The amount of a decimal string (R1, R2, R14, R19), or {@code INVALID_INPUT}. */

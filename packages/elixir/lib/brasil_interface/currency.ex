@@ -63,6 +63,51 @@ defmodule BrasilInterface.Currency do
     |> Error.unwrap!()
   end
 
+  @display ~r/\A(?:R\$ )?(?<whole>[0-9]{1,3}(?:\.[0-9]{3})+|[0-9]+),(?<cents>[0-9]{2})\z/
+  @grouped ~r/\A(?:R\$ )?[0-9.]+,[0-9]{2}\z/
+
+  @doc "The canonical form of a display amount: `R$ 1.234,56` is `1234.56` (currency.R20 to R23)."
+  @spec parse(String.t()) :: {:ok, String.t()} | {:error, Error.t()}
+  def parse(value) do
+    value
+    |> Normalise.bounded()
+    |> display("currency.parse", value)
+  end
+
+  defp display(nil, function, value) do
+    rule = if is_binary(value), do: "currency.R23", else: "currency.R20"
+    {:error, Error.new(:invalid_input, function, "#{function}: value is not text", rule)}
+  end
+
+  defp display(text, function, _value) do
+    case Regex.named_captures(@display, text) do
+      %{"whole" => whole, "cents" => cents} ->
+        digits =
+          whole
+          |> String.replace(".", "")
+          |> String.replace(~r/\A0+(?=[0-9])/, "")
+
+        {:ok, "#{digits}.#{cents}"}
+
+      nil ->
+        {:error,
+         Error.new(
+           :invalid_input,
+           function,
+           "#{function}: not an amount like R$ 1.234,56",
+           mismatch(text)
+         )}
+    end
+  end
+
+  defp mismatch(text) do
+    cond do
+      String.contains?(text, "-") -> "currency.R23"
+      Regex.match?(@grouped, text) -> "currency.R21"
+      true -> "currency.R20"
+    end
+  end
+
   defp amount(function, value) do
     case Regex.named_captures(@amount, Normalise.bounded(value) || "") do
       %{"whole" => whole, "cents" => cents} ->

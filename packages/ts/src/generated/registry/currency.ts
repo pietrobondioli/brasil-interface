@@ -11,4 +11,8 @@ export const entries: Readonly<Record<string, Entry>> = {
     options: ["fourteen"],
     call: (a, o) => currency.convertToWords(a[0] as string, o as currency.ConvertToWordsOptions),
   },
+  "currency.parse": {
+    options: [],
+    call: (a) => currency.parse(a[0] as string),
+  },
 };
