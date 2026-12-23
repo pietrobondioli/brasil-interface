@@ -22,6 +22,7 @@ import { entries as gtin } from "./registry/gtin.js";
 import { entries as iban } from "./registry/iban.js";
 import { entries as ie } from "./registry/ie.js";
 import { entries as isbn } from "./registry/isbn.js";
+import { entries as legalNature } from "./registry/legalNature.js";
 import { entries as legalProcess } from "./registry/legalProcess.js";
 import { entries as licensePlate } from "./registry/licensePlate.js";
 import { entries as municipality } from "./registry/municipality.js";
@@ -69,6 +70,7 @@ export const registry: Readonly<Record<string, Entry>> = {
   ...iban,
   ...ie,
   ...isbn,
+  ...legalNature,
   ...legalProcess,
   ...licensePlate,
   ...municipality,

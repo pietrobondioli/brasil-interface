@@ -137,10 +137,12 @@ def key_table(name: str, table: KeyTable) -> list[str]:
     """Return a table read by key, as a slice of pairs."""
     is_list = any(isinstance(v, list) for v in table.values.values())
     ty = "&[(&str, &[&str])]" if is_list else "&[(&str, &str)]"
+    pairs = [[json.dumps(k), rs_value(v)] for k, v in table.values.items()]
+    entries = [line for cells in pairs for line in tuple_lines(cells, "    ", ",")]
     return [
         f"/// {table.rule}.",
         f"pub const {name}: {ty} = &[",
-        *(f"    ({json.dumps(k)}, {rs_value(v)})," for k, v in table.values.items()),
+        *entries,
         "];",
         "",
     ]

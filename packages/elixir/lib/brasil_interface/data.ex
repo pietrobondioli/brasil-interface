@@ -94,6 +94,18 @@ defmodule BrasilInterface.Data do
   end
 
   @doc false
+  @spec legal_nature_categories() :: %{String.t() => String.t()}
+  def legal_nature_categories do
+    %{
+      "1" => "Administração Pública",
+      "2" => "Entidades Empresariais",
+      "3" => "Entidades sem Fins Lucrativos",
+      "4" => "Pessoas Físicas",
+      "5" => "Organizações Internacionais e Outras Instituições Extraterritoriais"
+    }
+  end
+
+  @doc false
   @spec phone_area_codes() :: %{String.t() => String.t()}
   def phone_area_codes do
     %{
