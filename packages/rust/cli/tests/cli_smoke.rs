@@ -23,7 +23,9 @@ fn bin() -> Command {
 fn notice_prints_the_cbo_notice() -> TestResult {
     let out = bin().arg("notice").output()?;
     assert!(out.status.success());
-    assert!(String::from_utf8(out.stdout)?.contains("Creative Commons Atribuição-SemDerivações 3.0"));
+    assert!(
+        String::from_utf8(out.stdout)?.contains("Creative Commons Atribuição-SemDerivações 3.0")
+    );
     Ok(())
 }
 
