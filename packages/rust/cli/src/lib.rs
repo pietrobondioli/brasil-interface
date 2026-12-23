@@ -13,3 +13,5 @@ pub mod generated;
 pub mod generated_tables;
 #[doc(hidden)]
 pub mod mcp;
+#[doc(hidden)]
+pub mod output;

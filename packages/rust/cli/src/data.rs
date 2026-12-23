@@ -9,6 +9,7 @@
 
 use crate::csv;
 use crate::generated_tables::DATA_TABLES;
+use crate::output;
 
 use clap::builder::PossibleValuesParser;
 use clap::{Arg, ArgMatches, Command};
@@ -87,7 +88,9 @@ pub fn run(matches: &ArgMatches) -> ExitCode {
     matches.subcommand().map_or(usage, |(name, sub)| {
         if name == "list" {
             for table in DATA_TABLES {
-                println!("{}", table.name);
+                if let Some(code) = output::line(table.name) {
+                    return code;
+                }
             }
             ExitCode::SUCCESS
         } else {
@@ -109,10 +112,16 @@ fn export(matches: &ArgMatches) -> ExitCode {
         return ExitCode::from(USAGE);
     };
     let rows = (table.rows)();
-    if matches.get_one::<String>("format").map(String::as_str) == Some("json") {
-        println!("{}", json_object(table, &rows));
+    let json = matches.get_one::<String>("format").map(String::as_str) == Some("json");
+    let text = if json {
+        format!("{}\n", json_object(table, &rows))
     } else {
-        print!("{}", csv_text(table, &rows));
+        csv_text(table, &rows)
+    };
+    if let Some(code) = output::write(&text) {
+        return code;
+    }
+    if !json {
         eprint!("{}", provenance_text(table));
     }
     ExitCode::SUCCESS

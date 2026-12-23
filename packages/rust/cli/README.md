@@ -13,6 +13,6 @@ brasili mcp
 
 `-` as the first argument reads one value per line from stdin. With `--column <name>`, it reads a CSV with a header line instead and uses that column; `--separator ';'` sets another separator (default `,`).
 
-`brasili data list` names the bundled data tables. `brasili data export <table> --format csv|json` prints one table with its provenance: CSV on stdout and the provenance on stderr, or one JSON object.
+`brasili data list` names the bundled data tables. `brasili data export <table> --format csv|json` prints one table with its provenance: CSV on stdout and the provenance on stderr, or one JSON object. `data export` covers the 18 tables that have a file in `spec/data` (the names `data list` prints). A closed pipe, as in `| head`, ends the command quietly with exit 0.
 
 `brasili mcp` serves the tools over stdio. The `api_call` tool, which makes network requests, is offered only with `--allow-network`.

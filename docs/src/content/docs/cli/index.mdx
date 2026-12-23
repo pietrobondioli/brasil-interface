@@ -97,7 +97,9 @@ Campos entre aspas, aspas duplicadas, vírgulas e quebras de linha dentro das as
 
 ## Tabelas de dados (`brasili data`)
 
-`brasili data list` imprime o nome de cada tabela incluída. `brasili data export <tabela> --format csv` imprime na saída padrão a linha de cabeçalho e uma linha por registro. A procedência (versão dos dados, licença, fontes e o aviso, quando a tabela tem um) vai para a saída de erro. `--format json` imprime um único objeto: a procedência em `provenance`, depois `columns` e `rows`, em que cada linha tem as chaves pelo nome da coluna.
+`brasili data list` imprime o nome de cada tabela incluída. `brasili data export <tabela> --format csv` imprime na saída padrão a linha de cabeçalho e uma linha por registro. A procedência (versão dos dados, licença, fontes e o aviso, quando a tabela tem um) vai para a saída de erro. `--format json` imprime um único objeto: a procedência em `provenance`, depois `columns` e `rows`, em que cada linha tem as chaves pelo nome da coluna. Se quem lê fecha o canal antes do fim, como faz `| head`, o comando para em silêncio e sai com código `0`.
+
+`data export` cobre as 18 tabelas que têm um arquivo em `spec/data`: `area-codes`, `banks`, `cbo`, `cep-ranges`, `cest`, `cest-segments`, `cfop`, `cid10`, `class-trib`, `cnae`, `cst-ibs-cbs`, `legal-nature`, `municipalities`, `nbs`, `ncm`, `pix-key-area-codes`, `service-item` e `states`. As tabelas `classifications`, `fiscal`, `holidays` e `isbnRanges` do catálogo ainda não têm esse arquivo, por isso não são exportadas.
 
 ```sh
 brasili data export cbo --format csv > cbo.csv

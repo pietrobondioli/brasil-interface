@@ -1,7 +1,7 @@
 //! `brasili`: the brasil-interface command line and its MCP server. The commands are built from
 //! the table in `generated.rs`, so the names and help text come from the spec.
 
-use brasili::{call, csv, data, generated, mcp};
+use brasili::{call, csv, data, generated, mcp, output};
 
 use std::error::Error as StdError;
 use std::io::{self, BufRead, Read};
@@ -27,10 +27,7 @@ fn main() -> ExitCode {
         .map_or(usage, |(name, sub)| match name {
             "mcp" => run_mcp(sub),
             "data" => data::run(sub),
-            "notice" => {
-                print!("{CBO_NOTICE}");
-                ExitCode::SUCCESS
-            }
+            "notice" => output::write(CBO_NOTICE).unwrap_or(ExitCode::SUCCESS),
             domain => run_command(domain, sub, json),
         })
 }
@@ -204,7 +201,9 @@ fn run_operation(command: &CommandSpec, matches: &ArgMatches, json: bool) -> Exi
     let outcome = invoke(command, &args, &options);
     let text = result_line(&outcome, json);
     if outcome.is_ok() || json {
-        println!("{text}");
+        if let Some(code) = output::line(&text) {
+            return code;
+        }
     } else {
         eprintln!("{text}");
     }
@@ -243,7 +242,9 @@ fn batch(
         args.extend_from_slice(rest);
         let outcome = invoke(command, &args, options);
         failed |= outcome.is_err();
-        println!("{}", result_line(&outcome, json));
+        if let Some(code) = output::line(&result_line(&outcome, json)) {
+            return code;
+        }
     }
     exit_code(failed)
 }

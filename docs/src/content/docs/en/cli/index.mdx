@@ -97,7 +97,9 @@ Quoted fields, doubled quotes, commas and line breaks inside quotes, CRLF line e
 
 ## Data tables (`brasili data`)
 
-`brasili data list` prints the name of each bundled table. `brasili data export <table> --format csv` prints the header line and one line per row on stdout. The provenance (data version, licence, sources, and the notice when the table has one) goes to stderr. `--format json` prints one object: the provenance under `provenance`, then `columns`, and `rows`, where each row is keyed by column name.
+`brasili data list` prints the name of each bundled table. `brasili data export <table> --format csv` prints the header line and one line per row on stdout. The provenance (data version, licence, sources, and the notice when the table has one) goes to stderr. `--format json` prints one object: the provenance under `provenance`, then `columns`, and `rows`, where each row is keyed by column name. If the reader closes the pipe early, as `| head` does, the command stops quietly and exits `0`.
+
+`data export` covers the 18 tables that have a file in `spec/data`: `area-codes`, `banks`, `cbo`, `cep-ranges`, `cest`, `cest-segments`, `cfop`, `cid10`, `class-trib`, `cnae`, `cst-ibs-cbs`, `legal-nature`, `municipalities`, `nbs`, `ncm`, `pix-key-area-codes`, `service-item` and `states`. The catalog's `classifications`, `fiscal`, `holidays` and `isbnRanges` tables have no such file yet, so they are not exported.
 
 ```sh
 brasili data export cbo --format csv > cbo.csv
