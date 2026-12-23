@@ -25,6 +25,8 @@ final class DatePins
         $dateSubBusinessDays = Date::subBusinessDays(...);
         /** @var \Closure(string, string, ?string=): (int) $dateDifferenceInBusinessDays */
         $dateDifferenceInBusinessDays = Date::differenceInBusinessDays(...);
+        /** @var \Closure(string): (string) $dateConvertToWords */
+        $dateConvertToWords = Date::convertToWords(...);
         return [
             $dateIsHoliday,
             $dateGetHolidays,
@@ -32,6 +34,7 @@ final class DatePins
             $dateAddBusinessDays,
             $dateSubBusinessDays,
             $dateDifferenceInBusinessDays,
+            $dateConvertToWords,
         ];
     }
 }

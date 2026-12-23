@@ -1637,6 +1637,1137 @@
     "kind": "convention",
     "rule": "currency.R19"
    }
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "R$ 1.234,56"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "1234.56"
+   },
+   "rules": [
+    "currency.R20",
+    "currency.R21",
+    "currency.R22"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0001"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "1.234,56"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "1234.56"
+   },
+   "rules": [
+    "currency.R21",
+    "currency.R22"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "currency.R21"
+   },
+   "tags": [],
+   "id": "currency.parse.0002"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "1234,56"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "1234.56"
+   },
+   "rules": [
+    "currency.R20",
+    "currency.R22"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0003"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "0,50"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "0.50"
+   },
+   "rules": [
+    "currency.R22"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "currency.R22"
+   },
+   "tags": [],
+   "id": "currency.parse.0004"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "R$ 0,50"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "0.50"
+   },
+   "rules": [
+    "currency.R3",
+    "currency.R22"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "currency.R3"
+   },
+   "tags": [],
+   "id": "currency.parse.0005"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "R$ 100,00"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "100.00"
+   },
+   "rules": [
+    "currency.R3",
+    "currency.R22"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "currency.R3"
+   },
+   "tags": [],
+   "id": "currency.parse.0006"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "R$ 3,41"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "3.41"
+   },
+   "rules": [
+    "currency.R3"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "currency.R3"
+   },
+   "tags": [],
+   "id": "currency.parse.0007"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "0,00"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "0.00"
+   },
+   "rules": [
+    "currency.R22"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "currency.R22"
+   },
+   "tags": [],
+   "id": "currency.parse.0008"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "0,01"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "0.01"
+   },
+   "rules": [
+    "currency.R22"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "currency.R22"
+   },
+   "tags": [],
+   "id": "currency.parse.0009"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "999,99"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "999.99"
+   },
+   "rules": [
+    "currency.R22"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "currency.R22"
+   },
+   "tags": [],
+   "id": "currency.parse.0010"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "12.345.678,90"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "12345678.90"
+   },
+   "rules": [
+    "currency.R21",
+    "currency.R22"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "currency.R21"
+   },
+   "tags": [],
+   "id": "currency.parse.0011"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "1.000.000,00"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "1000000.00"
+   },
+   "rules": [
+    "currency.R21"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "currency.R21"
+   },
+   "tags": [],
+   "id": "currency.parse.0012"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "0.100,00"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "100.00"
+   },
+   "rules": [
+    "currency.R21"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "currency.R21"
+   },
+   "tags": [],
+   "id": "currency.parse.0013"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "000,01"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "0.01"
+   },
+   "rules": [
+    "currency.R21"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "currency.R21"
+   },
+   "tags": [],
+   "id": "currency.parse.0014"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "01,00"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "1.00"
+   },
+   "rules": [
+    "currency.R20",
+    "currency.R22"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0015"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "1.234,00"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "1234.00"
+   },
+   "rules": [
+    "currency.R21"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "currency.R21"
+   },
+   "tags": [],
+   "id": "currency.parse.0016"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "R$ 1.234.567.890.123,45"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "1234567890123.45"
+   },
+   "rules": [
+    "currency.R23"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "currency.R23"
+   },
+   "tags": [],
+   "id": "currency.parse.0017"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    " R$ 1,00 "
+   ],
+   "options": {},
+   "expect": {
+    "returns": "1.00"
+   },
+   "rules": [
+    "currency.R19"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [],
+   "id": "currency.parse.0018"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,00"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "0.00"
+   },
+   "rules": [
+    "currency.R23"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [],
+   "id": "currency.parse.0019"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,00   "
+   ],
+   "options": {},
+   "expect": {
+    "returns": "0.00"
+   },
+   "rules": [
+    "currency.R23"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [],
+   "id": "currency.parse.0020"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    ""
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0021"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "   "
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0022"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "R$1,00"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0023"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "R$  1,00"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0024"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "r$ 1,00"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0025"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "1234.56"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0026"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "1,234.56"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0027"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "1.234"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0028"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "1.234,5"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0029"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "1.234,567"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0030"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    ",50"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0031"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "+1,00"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0032"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "R$ 1,00"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0033"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "1 234,56"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0034"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "R$ 1,00a"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0035"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "１.２３４,５６"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0036"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "٣,٠٠"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0037"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "R$ R$ 1,00"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0038"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "R$ 1,0"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R20"
+   },
+   "tags": [],
+   "id": "currency.parse.0039"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "1.23,45"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R21"
+   },
+   "tags": [],
+   "id": "currency.parse.0040"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "1234.5,00"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R21"
+   },
+   "tags": [],
+   "id": "currency.parse.0041"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "1.2345,00"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R21"
+   },
+   "tags": [],
+   "id": "currency.parse.0042"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "12.34,56"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R21"
+   },
+   "tags": [],
+   "id": "currency.parse.0043"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "1..234,56"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R21"
+   },
+   "tags": [],
+   "id": "currency.parse.0044"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "1.234.,56"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R21"
+   },
+   "tags": [],
+   "id": "currency.parse.0045"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "1.234.56,00"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R21"
+   },
+   "tags": [],
+   "id": "currency.parse.0046"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "R$ -1,00"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R23"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R23"
+   },
+   "tags": [],
+   "id": "currency.parse.0047"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "-1,00"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R23"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R23"
+   },
+   "tags": [],
+   "id": "currency.parse.0048"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "-R$ 1,00"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R23"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "currency.R23"
+   },
+   "tags": [],
+   "id": "currency.parse.0049"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R23"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [],
+   "id": "currency.parse.0050"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,00    "
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R23"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [],
+   "id": "currency.parse.0051"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "-1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111,00"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R23"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [],
+   "id": "currency.parse.0052"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    null
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ],
+   "id": "currency.parse.0053"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    100
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ],
+   "id": "currency.parse.0054"
+  },
+  {
+   "fn": "currency.parse",
+   "args": [
+    "1,00"
+   ],
+   "options": {
+    "foo": "x"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument"
+    }
+   },
+   "rules": [
+    "currency.R20"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-1"
+   },
+   "tags": [
+    "unknown-option"
+   ],
+   "id": "currency.parse.0055"
   }
  ]
 }

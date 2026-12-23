@@ -19,3 +19,4 @@ const _: fn(&str, i64, date::SubBusinessDaysOptions) -> Result<String, Error> =
 const _: fn(&str, &str) -> Result<i64, Error> = date::difference_in_business_days;
 const _: fn(&str, &str, date::DifferenceInBusinessDaysOptions) -> Result<i64, Error> =
     date::difference_in_business_days_with;
+const _: fn(&str) -> Result<String, Error> = date::convert_to_words;

@@ -6,6 +6,7 @@
 /// `import 'package:brasil_interface/date.dart' as date;`
 library;
 
+import 'package:brasil_interface/number.dart' as number;
 import 'package:brasil_interface/src/errors.dart';
 import 'package:brasil_interface/src/generated/date_data.dart';
 import 'package:brasil_interface/src/iso_date.dart';
@@ -233,4 +234,41 @@ int differenceInBusinessDays(String startDate, String endDate, {String? uf}) {
     if (business(day)) count++;
   }
   return forward ? count : -count;
+}
+
+const _months = [
+  'janeiro',
+  'fevereiro',
+  'março',
+  'abril',
+  'maio',
+  'junho',
+  'julho',
+  'agosto',
+  'setembro',
+  'outubro',
+  'novembro',
+  'dezembro',
+];
+
+/// The date in words, in lower case: 2024-03-02 is
+/// "dois de março de dois mil e vinte e quatro" (date.R22).
+///
+/// Throws `invalid_input` for a value that is not an existing ISO date
+/// (date.R21).
+String convertToWords(String value) {
+  const fn = 'date.convertToWords';
+  if (parseDay(value) == null) {
+    throw const BrasilInterfaceException(
+      ErrorKind.invalidInput,
+      fn,
+      '$fn: value is not an ISO date',
+      rule: 'date.R21',
+    );
+  }
+  final day = int.parse(value.substring(8)) == 1
+      ? 'primeiro'
+      : number.convertToWords(value.substring(8));
+  final month = _months[int.parse(value.substring(5, 7)) - 1];
+  return '$day de $month de ${number.convertToWords(value.substring(0, 4))}';
 }

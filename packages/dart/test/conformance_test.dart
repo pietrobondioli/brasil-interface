@@ -129,6 +129,24 @@ void main() {
         },
       },
     );
+    for (final option in ['gender', 'fourteen']) {
+      final rule = option == 'gender' ? 'number.R8' : 'number.R9';
+      expect(
+        respond(
+          '{"fn": "number.convertToWords", "args": ["1"], '
+          '"options": {"$option": "x"}}',
+        ),
+        {
+          'error': {
+            'kind': 'invalid_argument',
+            'function': 'number.convertToWords',
+            'message': isNotEmpty,
+            'rule': rule,
+            'field': option,
+          },
+        },
+      );
+    }
     expect(
       respond(
         '{"fn": "vin.isValid", "args": ["1M8GDM9AXKP042788"], '
@@ -144,5 +162,21 @@ void main() {
         },
       },
     );
+    for (final (fn, arg, rule) in [
+      ('number.convertToWords', '5', 'number.R1'),
+      ('text.capitalize', '5', 'text.R5'),
+      ('currency.parse', '100', 'currency.R20'),
+      ('date.convertToWords', '20240101', 'date.R21'),
+    ]) {
+      expect(respond('{"fn": "$fn", "args": [$arg]}'), {
+        'error': {
+          'kind': 'invalid_input',
+          'function': fn,
+          'message': isNotEmpty,
+          'rule': rule,
+          'field': 'value',
+        },
+      });
+    }
   });
 }

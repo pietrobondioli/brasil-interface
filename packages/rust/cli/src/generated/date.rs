@@ -119,6 +119,18 @@ pub const COMMANDS: &[CommandSpec] = &[
             default: "",
         }],
     },
+    CommandSpec {
+        id: "date.convertToWords",
+        domain: "date",
+        op: "convertToWords",
+        cli_domain: "date",
+        cli_op: "convert-to-words",
+        params: &[("value", Kind::Text)],
+        summary: "Writes an ISO date out in words, as \"primeiro de janeiro de dois mil e vinte e quatro\".",
+        help: "Writes an ISO date out in words, as \"primeiro de janeiro de dois mil e vinte e quatro\".\n\nProvenance: convention.",
+        mcp_tool: "convert",
+        options: &[],
+    },
 ];
 
 pub const MCP_MEMBERS: &[McpMember] = &[
@@ -164,6 +176,13 @@ pub const MCP_MEMBERS: &[McpMember] = &[
         output: "{\"type\":\"integer\"}",
         object: false,
     },
+    McpMember {
+        tool: "convert",
+        line: "- date.convertToWords(value): Writes an ISO date out in words, as \"primeiro de janeiro de dois mil e vinte e quatro\". Provenance: convention.",
+        input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"date\"},\"op\":{\"type\":\"string\",\"const\":\"convertToWords\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
+        output: "{\"type\":\"string\"}",
+        object: false,
+    },
 ];
 
 pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
@@ -174,6 +193,7 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
         "addBusinessDays" => call_date_add_business_days(request),
         "subBusinessDays" => call_date_sub_business_days(request),
         "differenceInBusinessDays" => call_date_difference_in_business_days(request),
+        "convertToWords" => call_date_convert_to_words(request),
         _ => Err(request.unknown()),
     }
 }
@@ -226,6 +246,12 @@ fn call_date_difference_in_business_days(request: &Request) -> Result<Value, Fai
     let uf = request.option_text("uf")?;
     let options = date::DifferenceInBusinessDaysOptions { uf };
     let result = date::difference_in_business_days_with(start_date, end_date, options)?;
+    Ok(Value::from(result))
+}
+
+fn call_date_convert_to_words(request: &Request) -> Result<Value, Failure> {
+    let value = request.text(0)?;
+    let result = date::convert_to_words(value)?;
     Ok(Value::from(result))
 }
 

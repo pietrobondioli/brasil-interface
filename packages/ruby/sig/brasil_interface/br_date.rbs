@@ -14,5 +14,8 @@ module BrasilInterface
     def self?.add_business_days: (untyped date, untyped n, ?uf: untyped) -> String
     def self?.sub_business_days: (untyped date, untyped n, ?uf: untyped) -> String
     def self?.difference_in_business_days: (untyped start_date, untyped end_date, ?uf: untyped) -> Integer
+
+    MONTHS: Array[String]
+    def self?.convert_to_words: (untyped value) -> String
   end
 end

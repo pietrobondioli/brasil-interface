@@ -34,4 +34,8 @@ ENTRIES: Final[
         lambda a, o: date.difference_in_business_days(a[0], a[1], **o),
         ("uf",),
     ),
+    "date.convertToWords": (
+        lambda a, _o: date.convert_to_words(a[0]),
+        (),
+    ),
 }

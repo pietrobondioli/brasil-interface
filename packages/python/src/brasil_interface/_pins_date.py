@@ -73,3 +73,14 @@ class PinDateDifferenceInBusinessDays(Protocol):
 pin_date_difference_in_business_days: PinDateDifferenceInBusinessDays = (
     date.difference_in_business_days
 )
+
+
+class PinDateConvertToWords(Protocol):
+    """Signature of date.convertToWords. pyright checks the library against it."""
+
+    def __call__(self, value: str, /) -> str:
+        """Call the function."""
+        ...
+
+
+pin_date_convert_to_words: PinDateConvertToWords = date.convert_to_words

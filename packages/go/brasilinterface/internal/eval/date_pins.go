@@ -15,4 +15,5 @@ var (
 	_ func(string, int64, ...date.AddBusinessDaysOption) (string, error)          = date.AddBusinessDays
 	_ func(string, int64, ...date.SubBusinessDaysOption) (string, error)          = date.SubBusinessDays
 	_ func(string, string, ...date.DifferenceInBusinessDaysOption) (int64, error) = date.DifferenceInBusinessDays
+	_ func(string) (string, error)                                                = date.ConvertToWords
 )

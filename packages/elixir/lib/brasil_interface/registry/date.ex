@@ -39,5 +39,10 @@ defmodule BrasilInterface.Registry.BrDate do
     {:ok, {call, [uf: :string]}}
   end
 
+  def fetch("date.convertToWords") do
+    call = fn [value], _o -> BrDate.convert_to_words(value) end
+    {:ok, {call, []}}
+  end
+
   def fetch(_id), do: :error
 end

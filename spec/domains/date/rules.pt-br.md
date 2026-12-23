@@ -1,6 +1,6 @@
 # Datas e feriados (`date`)
 
-> Catálogo (gerado, não editar): família `calendar` · `date.addBusinessDays` (consensus, cited), `date.convertToWords` (convention, ainda sem contrato), `date.differenceInBusinessDays` (consensus, cited), `date.getHolidays` (consensus, cited), `date.isBusinessDay` (consensus, cited), `date.isHoliday` (consensus, cited), `date.subBusinessDays` (consensus, cited)
+> Catálogo (gerado, não editar): família `calendar` · `date.addBusinessDays` (consensus, cited), `date.convertToWords` (convention), `date.differenceInBusinessDays` (consensus, cited), `date.getHolidays` (consensus, cited), `date.isBusinessDay` (consensus, cited), `date.isHoliday` (consensus, cited), `date.subBusinessDays` (consensus, cited)
 >
 > Este texto em PT-BR é o normativo (C-DOC-1). Deve ter os mesmos ids de regra que `rules.en.md`.
 
@@ -94,7 +94,7 @@ Com `uf`, `getHolidays` devolve os nacionais (`scope` `BR`) e os da UF (`scope` 
 | `date.R21` | `convertToWords(value)` recebe uma data ISO `YYYY-MM-DD` que existe (C-SIG-10). Qualquer outro valor lança `invalid_input`, inclusive uma data impossível como `2024-04-31`, um valor sem zeros à esquerda como `2024-2-3`, e um ano fora de 1 a 9999 (R16) | convertToWords | C-SIG-10 | convention | - |
 | `date.R22` | O resultado é `<dia> de <mês> de <ano>`, em minúsculas. O dia é "primeiro" para 1 e, nos outros casos, `number.convertToWords` do dia (number R4 a R9, masculino). O mês é o nome em minúsculas, de janeiro a dezembro. O ano é `number.convertToWords` do ano, então 2024 é "dois mil e vinte e quatro". A forma é convenção nossa (DEC-154): o primeiro dia leva o ordinal e todos os outros números são cardinais. Nenhuma fonte externa é citada para ela | convertToWords | `number.convertToWords`, DEC-154 | convention | - |
 
-R1 (`docOnly`, não há entrada que a exercite) não tem caso em `contract.json`, e R21 e R22 também não (`date.convertToWords`; os casos vêm com a implementação dele).
+Cada regra acima tem caso de teste em `contract.json`, exceto R1 (`docOnly`, não há entrada que a exercite).
 
 ## Tabela de feriados (DEC-73, DEC-74, R14)
 

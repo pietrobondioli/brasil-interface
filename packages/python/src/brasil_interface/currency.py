@@ -1,5 +1,5 @@
 # Copyright 2023-2026 Pietro Bondioli
-"""Amounts of money as text: the R$ mask and the amount in words (currency.R1 to R19)."""
+"""Amounts of money as text: the R$ mask and the amount in words (currency.R1 to R23)."""
 
 import re
 from typing import Final, Literal
@@ -10,6 +10,7 @@ from brasil_interface.errors import BrasilInterfaceError, ErrorKind, bad_argumen
 __all__ = [
     "convert_to_words",
     "format",
+    "parse",
 ]
 
 type Fourteen = Literal["quatorze", "catorze"]
@@ -20,6 +21,11 @@ _TWENTY: Final = 20
 _FOURTEEN: Final = 14
 # A decimal amount: whole reais, then at most two digits of centavos (currency.R1, R2, R14).
 _AMOUNT: Final = re.compile(r"0*(?P<whole>[0-9]+)(?:\.(?P<cents>[0-9]{1,2}))?")
+# The display form (R20): optional `R$ `, whole reais with optional dots, a comma, two digits.
+_DISPLAY: Final = re.compile(
+    r"(?:R\$ )?(?P<whole>[0-9]{1,3}(?:\.[0-9]{3})+|[0-9]+),(?P<cents>[0-9]{2})",
+)
+_GROUPED: Final = re.compile(r"(?:R\$ )?[0-9.]+,[0-9]{2}")
 
 _UNITS: Final = (
     "",
@@ -137,3 +143,24 @@ def convert_to_words(value: str, *, fourteen: Fourteen = "quatorze") -> str:
     if cents != "00":
         parts.append(f"{_small(int(cents), fourteen)} {'centavo' if cents == '01' else 'centavos'}")
     return " e ".join(parts) or "zero reais"
+
+
+def parse(value: object) -> str:
+    """Return the canonical amount: `R$ 1.234,56` is `1234.56` (currency.R20 to R23)."""
+    fn = "currency.parse"
+    if not isinstance(value, str):
+        msg = f"{fn}: value is not text"
+        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg, rule="currency.R20")
+    s = bounded(value)
+    if s is None:
+        msg = f"{fn}: value is over 256 code points"
+        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg, rule="currency.R23")
+    match = _DISPLAY.fullmatch(s)
+    if match is None:
+        rule = "currency.R21" if _GROUPED.fullmatch(s) else "currency.R20"
+        if "-" in s:
+            rule = "currency.R23"
+        msg = f"{fn}: value is not an amount like R$ 1.234,56"
+        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg, rule=rule)
+    whole = match["whole"].replace(".", "").lstrip("0") or "0"
+    return f"{whole}.{match['cents']}"

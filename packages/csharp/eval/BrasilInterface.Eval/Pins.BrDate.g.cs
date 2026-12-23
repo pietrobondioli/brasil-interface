@@ -20,6 +20,7 @@ internal delegate string PinBrDateSubBusinessDays(string? date, long n);
 internal delegate string PinBrDateSubBusinessDaysWithOptions(string? date, long n, BrDate.SubBusinessDaysOptions? options);
 internal delegate long PinBrDateDifferenceInBusinessDays(string? startDate, string? endDate);
 internal delegate long PinBrDateDifferenceInBusinessDaysWithOptions(string? startDate, string? endDate, BrDate.DifferenceInBusinessDaysOptions? options);
+internal delegate string PinBrDateConvertToWords(string? value);
 
 internal static partial class Pins
 {
@@ -35,4 +36,5 @@ internal static partial class Pins
     internal static readonly PinBrDateSubBusinessDaysWithOptions BrDateSubBusinessDaysWithOptions = BrDate.SubBusinessDays;
     internal static readonly PinBrDateDifferenceInBusinessDays BrDateDifferenceInBusinessDays = BrDate.DifferenceInBusinessDays;
     internal static readonly PinBrDateDifferenceInBusinessDaysWithOptions BrDateDifferenceInBusinessDaysWithOptions = BrDate.DifferenceInBusinessDays;
+    internal static readonly PinBrDateConvertToWords BrDateConvertToWords = BrDate.ConvertToWords;
 }

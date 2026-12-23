@@ -9,10 +9,12 @@ from brasil_interface._data import DATE_HOLIDAYS, DateHolidaysRow
 from brasil_interface._isodate import FIRST, LAST, day_of, iso_date, parse_day, weekday
 from brasil_interface._uf import uf_of
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind, bad_argument
+from brasil_interface.number import convert_to_words as number_words
 
 __all__ = [
     "Holiday",
     "add_business_days",
+    "convert_to_words",
     "difference_in_business_days",
     "get_holidays",
     "is_business_day",
@@ -191,3 +193,33 @@ def difference_in_business_days(start_date: str, end_date: str, *, uf: str | Non
     lo, hi = (start, end) if start <= end else (end, start)
     count = sum(1 for day in range(lo + 1, hi + 1) if calendar.business(day))
     return count if start <= end else -count
+
+
+_MONTHS: Final = (
+    "janeiro",
+    "fevereiro",
+    "março",
+    "abril",
+    "maio",
+    "junho",
+    "julho",
+    "agosto",
+    "setembro",
+    "outubro",
+    "novembro",
+    "dezembro",
+)
+
+
+def convert_to_words(value: str) -> str:
+    """Write an ISO date out in words, as 2024-03-02 is in date.R22.
+
+    Raises invalid_input for a value that is not an existing ISO date (date.R21).
+    """
+    fn = "date.convertToWords"
+    if parse_day(value) is None:
+        msg = f"{fn}: value is not an ISO date"
+        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg, rule="date.R21")
+    day = "primeiro" if int(value[8:]) == 1 else number_words(value[8:])
+    month = _MONTHS[int(value[5:7]) - 1]
+    return f"{day} de {month} de {number_words(value[:4])}"

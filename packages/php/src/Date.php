@@ -266,4 +266,19 @@ final class Date
 
         return Isodate::fromCivil($year, \intdiv($n, 31), $n % 31 + 1);
     }
+
+    private const MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+    /** The date in words, in lower case: 2024-03-02 is "dois de março de dois mil e vinte e quatro" (date.R22). */
+    public static function convertToWords(string $value): string
+    {
+        $fn = 'date.convertToWords';
+        if (Isodate::parseDay($value) === null) {
+            throw new BrasilInterfaceException(ErrorKind::InvalidInput, $fn, $fn . ': value is not an ISO date', rule: 'date.R21');
+        }
+        $day = (int) \substr($value, 8) === 1 ? 'primeiro' : Number::convertToWords(\substr($value, 8));
+        $month = self::MONTHS[(int) \substr($value, 5, 2) - 1];
+
+        return $day . ' de ' . $month . ' de ' . Number::convertToWords(\substr($value, 0, 4));
+    }
 }

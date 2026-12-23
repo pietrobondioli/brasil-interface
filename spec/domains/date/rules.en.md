@@ -1,6 +1,6 @@
 # Dates and holidays (`date`)
 
-> Catalog (generated, do not edit): family `calendar` · `date.addBusinessDays` (consensus, cited), `date.convertToWords` (convention, no contract yet), `date.differenceInBusinessDays` (consensus, cited), `date.getHolidays` (consensus, cited), `date.isBusinessDay` (consensus, cited), `date.isHoliday` (consensus, cited), `date.subBusinessDays` (consensus, cited)
+> Catalog (generated, do not edit): family `calendar` · `date.addBusinessDays` (consensus, cited), `date.convertToWords` (convention), `date.differenceInBusinessDays` (consensus, cited), `date.getHolidays` (consensus, cited), `date.isBusinessDay` (consensus, cited), `date.isHoliday` (consensus, cited), `date.subBusinessDays` (consensus, cited)
 >
 > PT-BR is normative (C-DOC-1). This file must carry the same rule ids as `rules.pt-br.md`.
 
@@ -94,7 +94,7 @@ With `uf`, `getHolidays` returns the national ones (`scope` `BR`) and the UF's o
 | `date.R21` | `convertToWords(value)` takes an ISO date `YYYY-MM-DD` that exists (C-SIG-10). Any other value raises `invalid_input`, including an impossible date such as `2024-04-31`, a value not zero-padded such as `2024-2-3`, and a year outside 1 to 9999 (R16) | convertToWords | C-SIG-10 | convention | - |
 | `date.R22` | The result is `<day> de <month> de <year>`, in lower case. The day is "primeiro" for 1 and otherwise `number.convertToWords` of the day (number R4 to R9, masculine). The month is its lower-case name, janeiro to dezembro. The year is `number.convertToWords` of the year, so 2024 is "dois mil e vinte e quatro". The form is our own convention (DEC-154): the first day takes the ordinal and every other number is a cardinal. No outside source is cited for it | convertToWords | `number.convertToWords`, DEC-154 | convention | - |
 
-R1 (`docOnly`: no input exercises it) has no case in `contract.json`, and neither do R21 and R22 (`date.convertToWords`; its cases come with its implementation).
+Each rule above has a case in `contract.json`, except R1 (`docOnly`: no input exercises it).
 
 ## Holiday data table (DEC-73, DEC-74, R14)
 

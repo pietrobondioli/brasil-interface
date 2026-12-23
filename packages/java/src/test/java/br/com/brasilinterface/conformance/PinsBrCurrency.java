@@ -14,4 +14,5 @@ final class PinsBrCurrency {
   static final Function<String, String> CURRENCY_CONVERT_TO_WORDS = BrCurrency::convertToWords;
   static final BiFunction<String, BrCurrency.ConvertToWordsOptions, String>
       CURRENCY_CONVERT_TO_WORDS_WITH_OPTIONS = BrCurrency::convertToWords;
+  static final Function<String, String> CURRENCY_PARSE = BrCurrency::parse;
 }

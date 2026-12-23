@@ -89,9 +89,17 @@ func init() {
 			}
 			return date.DifferenceInBusinessDays(v0, v1, opts...)
 		},
+		"date.convertToWords": func(a []any, _ map[string]any) (any, error) {
+			v0, err := argString(a, 0)
+			if err != nil {
+				return nil, err
+			}
+			return date.ConvertToWords(v0)
+		},
 	})
 	maps.Copy(optionKeys, map[string][]string{
 		"date.addBusinessDays":          {"uf"},
+		"date.convertToWords":           {},
 		"date.differenceInBusinessDays": {"uf"},
 		"date.getHolidays":              {"uf"},
 		"date.isBusinessDay":            {"uf"},

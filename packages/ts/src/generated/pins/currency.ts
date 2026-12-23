@@ -9,3 +9,5 @@ type PinCurrencyConvertToWords = (
 ) => string;
 export const pinCurrencyConvertToWords: PinCurrencyConvertToWords = currency.convertToWords;
 export const optsCurrencyConvertToWords: currency.ConvertToWordsOptions = { fourteen: "quatorze" };
+type PinCurrencyParse = (value: string) => string;
+export const pinCurrencyParse: PinCurrencyParse = currency.parse;

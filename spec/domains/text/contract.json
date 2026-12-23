@@ -1,0 +1,1058 @@
+{
+  "$schema": "../../../spec/schema/contract.schema.json",
+  "$comment": "Free text helpers: no trim, no alphabet check. The 256-code-point cap of C-NORM-8 applies to the value (DEC-271). Accents and case follow C-NORM-10 (DEC-77).",
+  "domain": "text",
+  "status": "draft",
+  "specVersion": "0.1.0",
+  "title": {
+    "pt-BR": "Texto",
+    "en": "Text"
+  },
+  "summary": {
+    "pt-BR": "Auxiliares de texto: primeira letra em maiúscula (capitalize) e tirar acentos (removeAccents).",
+    "en": "Text helpers: first letter in upper case (capitalize) and accent removal (removeAccents)."
+  },
+  "normalisation": {
+    "separators": [],
+    "case": "none",
+    "mask": null
+  },
+  "rules": [
+    {
+      "id": "text.R1",
+      "text": {
+        "pt-BR": "`capitalize` põe o primeiro ponto de código em maiúscula, pelos pares de caixa do C-NORM-10 (`a`-`z` ASCII e os pares de letras da tabela). Todo outro ponto de código volta sem mudança, inclusive o resto do valor",
+        "en": "`capitalize` maps the first code point to upper case, using the C-NORM-10 case pairs (ASCII `a`-`z` and the letter pairs of the table). Every other code point is returned unchanged, including the rest of the value"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "text.R2",
+      "text": {
+        "pt-BR": "`capitalize` usa o mapeamento simples e sem locale do C-NORM-10. Não há regra turca: `i` vira `I` e o `ı` sem ponto não está nos pares",
+        "en": "`capitalize` uses the simple, locale-free mapping of C-NORM-10. No Turkish rule: `i` becomes `I` and dotless `ı` is not in the pairs"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "text.R3",
+      "text": {
+        "pt-BR": "`removeAccents` dobra as letras da tabela do C-NORM-10 para a letra base: `á à â ã ä` para `a`, `ç` para `c`, `é ê` para `e`, `í` para `i`, `ó ô õ` para `o`, `ú ü` para `u`, e o mesmo em maiúscula. Nada mais dobra",
+        "en": "`removeAccents` folds the letters of the C-NORM-10 table to their base letter: `á à â ã ä` to `a`, `ç` to `c`, `é ê` to `e`, `í` to `i`, `ó ô õ` to `o`, `ú ü` to `u`, and the same in upper case. Nothing else folds"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "text.R4",
+      "text": {
+        "pt-BR": "Não há normalização Unicode. Uma letra base seguida de marca combinante (por exemplo `a` e U+0301) não dobra, e a marca fica. Letra fora da tabela fica, por exemplo `ß`, `ø`, `đ`, `æ`, `ñ`, `è`",
+        "en": "No Unicode normalisation is done. A base letter followed by a combining mark (for example `a` and U+0301) does not fold, and the mark stays. A letter outside the table stays, for example `ß`, `ø`, `đ`, `æ`, `ñ`, `è`"
+      },
+      "provenance": "convention",
+      "sources": []
+    },
+    {
+      "id": "text.R5",
+      "text": {
+        "pt-BR": "Um valor de até 256 pontos de código é tratado, qualquer que seja o conteúdo. Valor com mais de 256 pontos de código, contados como chegou e antes de qualquer trabalho, levanta `invalid_input` (C-NORM-8, DEC-271). Valor que não é string levanta `invalid_input` (C-NORM-1). Valor vazio devolve string vazia",
+        "en": "A value of up to 256 code points is handled, whatever it contains. A value of more than 256 code points, counted as given and before any work, raises `invalid_input` (C-NORM-8, DEC-271). A value that is not a string raises `invalid_input` (C-NORM-1). An empty value returns an empty string"
+      },
+      "provenance": "convention",
+      "sources": []
+    }
+  ],
+  "functions": {
+    "capitalize": {
+      "kind": "convert",
+      "summary": {
+        "pt-BR": "Primeira letra em maiúscula; o resto não muda.",
+        "en": "First letter in upper case; the rest is unchanged."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "text.R1",
+        "text.R2",
+        "text.R4",
+        "text.R5"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    },
+    "removeAccents": {
+      "kind": "convert",
+      "summary": {
+        "pt-BR": "Tira os acentos das letras do português.",
+        "en": "Removes the accents from Portuguese letters."
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returns": {
+        "type": "string"
+      },
+      "rules": [
+        "text.R3",
+        "text.R4",
+        "text.R5"
+      ],
+      "errors": [
+        "invalid_input"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "text.capitalize.0001",
+      "fn": "text.capitalize",
+      "args": [
+        ""
+      ],
+      "options": {},
+      "expect": {
+        "returns": ""
+      },
+      "rules": [
+        "text.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R5"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.capitalize.0002",
+      "fn": "text.capitalize",
+      "args": [
+        "ação"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "Ação"
+      },
+      "rules": [
+        "text.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "text.R1"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.capitalize.0003",
+      "fn": "text.capitalize",
+      "args": [
+        "josé da silva"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "José da silva"
+      },
+      "rules": [
+        "text.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "text.R1"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.capitalize.0004",
+      "fn": "text.capitalize",
+      "args": [
+        "é"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "É"
+      },
+      "rules": [
+        "text.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R1"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.capitalize.0005",
+      "fn": "text.capitalize",
+      "args": [
+        "ç"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "Ç"
+      },
+      "rules": [
+        "text.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R1"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.capitalize.0006",
+      "fn": "text.capitalize",
+      "args": [
+        "ÇA"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "ÇA"
+      },
+      "rules": [
+        "text.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R1"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.capitalize.0007",
+      "fn": "text.capitalize",
+      "args": [
+        "mcDonald"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "McDonald"
+      },
+      "rules": [
+        "text.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-136"
+      },
+      "tags": [
+        "pending-decision"
+      ]
+    },
+    {
+      "id": "text.capitalize.0008",
+      "fn": "text.capitalize",
+      "args": [
+        "i"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "I"
+      },
+      "rules": [
+        "text.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R2"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.capitalize.0009",
+      "fn": "text.capitalize",
+      "args": [
+        "ı"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "ı"
+      },
+      "rules": [
+        "text.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R2"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.capitalize.0010",
+      "fn": "text.capitalize",
+      "args": [
+        "ßa"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "ßa"
+      },
+      "rules": [
+        "text.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R1"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.capitalize.0011",
+      "fn": "text.capitalize",
+      "args": [
+        "ñ"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "ñ"
+      },
+      "rules": [
+        "text.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R4"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.capitalize.0012",
+      "fn": "text.capitalize",
+      "args": [
+        "è"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "è"
+      },
+      "rules": [
+        "text.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R4"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.capitalize.0013",
+      "fn": "text.capitalize",
+      "args": [
+        "ácao"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "Ácao"
+      },
+      "rules": [
+        "text.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R4"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.capitalize.0014",
+      "fn": "text.capitalize",
+      "args": [
+        "  ação"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "  ação"
+      },
+      "rules": [
+        "text.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R1"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.capitalize.0015",
+      "fn": "text.capitalize",
+      "args": [
+        "\nação"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "\nação"
+      },
+      "rules": [
+        "text.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R1"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.capitalize.0016",
+      "fn": "text.capitalize",
+      "args": [
+        "1ação"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "1ação"
+      },
+      "rules": [
+        "text.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R1"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.capitalize.0017",
+      "fn": "text.capitalize",
+      "args": [
+        "😀ação"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "😀ação"
+      },
+      "rules": [
+        "text.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R1"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.capitalize.0018",
+      "fn": "text.capitalize",
+      "args": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "rules": [
+        "text.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R5"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.capitalize.0019",
+      "fn": "text.capitalize",
+      "args": [
+        "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+      },
+      "rules": [
+        "text.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R5"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.capitalize.0020",
+      "fn": "text.capitalize",
+      "args": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "text.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R5"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.capitalize.0021",
+      "fn": "text.capitalize",
+      "args": [
+        "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "text.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R5"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.capitalize.0022",
+      "fn": "text.capitalize",
+      "args": [
+        null
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "text.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "text.capitalize.0023",
+      "fn": "text.capitalize",
+      "args": [
+        5
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "text.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "text.removeAccents.0001",
+      "fn": "text.removeAccents",
+      "args": [
+        ""
+      ],
+      "options": {},
+      "expect": {
+        "returns": ""
+      },
+      "rules": [
+        "text.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R5"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0002",
+      "fn": "text.removeAccents",
+      "args": [
+        "ação"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "acao"
+      },
+      "rules": [
+        "text.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "text.R3"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0003",
+      "fn": "text.removeAccents",
+      "args": [
+        "São Paulo"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "Sao Paulo"
+      },
+      "rules": [
+        "text.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "text.R3"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0004",
+      "fn": "text.removeAccents",
+      "args": [
+        "Ç"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "C"
+      },
+      "rules": [
+        "text.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R3"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0005",
+      "fn": "text.removeAccents",
+      "args": [
+        "ÇÃO"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "CAO"
+      },
+      "rules": [
+        "text.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R3"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0006",
+      "fn": "text.removeAccents",
+      "args": [
+        "á à â ã ä"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "a a a a a"
+      },
+      "rules": [
+        "text.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R3"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0007",
+      "fn": "text.removeAccents",
+      "args": [
+        "ÁÀÂÃÄ"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "AAAAA"
+      },
+      "rules": [
+        "text.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R3"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0008",
+      "fn": "text.removeAccents",
+      "args": [
+        "éêÉÊ"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "eeEE"
+      },
+      "rules": [
+        "text.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R3"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0009",
+      "fn": "text.removeAccents",
+      "args": [
+        "íÍ"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "iI"
+      },
+      "rules": [
+        "text.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R3"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0010",
+      "fn": "text.removeAccents",
+      "args": [
+        "óôõÓÔÕ"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "oooOOO"
+      },
+      "rules": [
+        "text.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R3"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0011",
+      "fn": "text.removeAccents",
+      "args": [
+        "úüÚÜ"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "uuUU"
+      },
+      "rules": [
+        "text.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R3"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0012",
+      "fn": "text.removeAccents",
+      "args": [
+        "Ação, Ótimo: Ângela"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "Acao, Otimo: Angela"
+      },
+      "rules": [
+        "text.R3"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "text.R3"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0013",
+      "fn": "text.removeAccents",
+      "args": [
+        "ø"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "ø"
+      },
+      "rules": [
+        "text.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R4"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0014",
+      "fn": "text.removeAccents",
+      "args": [
+        "ß"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "ß"
+      },
+      "rules": [
+        "text.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R4"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0015",
+      "fn": "text.removeAccents",
+      "args": [
+        "ñ"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "ñ"
+      },
+      "rules": [
+        "text.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R4"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0016",
+      "fn": "text.removeAccents",
+      "args": [
+        "è"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "è"
+      },
+      "rules": [
+        "text.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R4"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0017",
+      "fn": "text.removeAccents",
+      "args": [
+        "ı"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "ı"
+      },
+      "rules": [
+        "text.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R4"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0018",
+      "fn": "text.removeAccents",
+      "args": [
+        "ácao"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "ácao"
+      },
+      "rules": [
+        "text.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R4"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0019",
+      "fn": "text.removeAccents",
+      "args": [
+        "  ação  "
+      ],
+      "options": {},
+      "expect": {
+        "returns": "  acao  "
+      },
+      "rules": [
+        "text.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "DEC-271"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0020",
+      "fn": "text.removeAccents",
+      "args": [
+        "áááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááá"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "rules": [
+        "text.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R5"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0021",
+      "fn": "text.removeAccents",
+      "args": [
+        "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+      ],
+      "options": {},
+      "expect": {
+        "returns": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+      },
+      "rules": [
+        "text.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R5"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0022",
+      "fn": "text.removeAccents",
+      "args": [
+        "ááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááá"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "text.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R5"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0023",
+      "fn": "text.removeAccents",
+      "args": [
+        "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "text.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "text.R5"
+      },
+      "tags": []
+    },
+    {
+      "id": "text.removeAccents.0024",
+      "fn": "text.removeAccents",
+      "args": [
+        null
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "text.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "text.removeAccents.0025",
+      "fn": "text.removeAccents",
+      "args": [
+        5
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_input"
+        }
+      },
+      "rules": [
+        "text.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-1"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    }
+  ]
+}

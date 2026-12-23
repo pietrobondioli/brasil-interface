@@ -744,6 +744,482 @@
    ]
   },
   {
+   "fn": "date.convertToWords",
+   "args": [
+    "2024-01-01"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "primeiro de janeiro de dois mil e vinte e quatro"
+   },
+   "rules": [
+    "date.R21",
+    "date.R22"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "date.R22"
+   },
+   "id": "date.convertToWords.0001"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    "2024-03-02"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "dois de março de dois mil e vinte e quatro"
+   },
+   "rules": [
+    "date.R21",
+    "date.R22"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "date.R22"
+   },
+   "id": "date.convertToWords.0002"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    "2024-10-10"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "dez de outubro de dois mil e vinte e quatro"
+   },
+   "rules": [
+    "date.R21",
+    "date.R22"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "date.R22"
+   },
+   "id": "date.convertToWords.0003"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    "2024-05-21"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "vinte e um de maio de dois mil e vinte e quatro"
+   },
+   "rules": [
+    "date.R21",
+    "date.R22"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "date.R22"
+   },
+   "id": "date.convertToWords.0004"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    "2026-12-22"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "vinte e dois de dezembro de dois mil e vinte e seis"
+   },
+   "rules": [
+    "date.R21",
+    "date.R22"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "date.R22"
+   },
+   "id": "date.convertToWords.0005"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    "2024-02-29"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "vinte e nove de fevereiro de dois mil e vinte e quatro"
+   },
+   "rules": [
+    "date.R21",
+    "date.R22"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "date.R21"
+   },
+   "id": "date.convertToWords.0006"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    "2000-02-29"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "vinte e nove de fevereiro de dois mil"
+   },
+   "rules": [
+    "date.R21",
+    "date.R22"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "date.R21"
+   },
+   "id": "date.convertToWords.0007"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    "2100-07-04"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "quatro de julho de dois mil e cem"
+   },
+   "rules": [
+    "date.R21",
+    "date.R22"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "date.R22"
+   },
+   "id": "date.convertToWords.0008"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    "0001-01-01"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "primeiro de janeiro de um"
+   },
+   "rules": [
+    "date.R21",
+    "date.R22"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "date.R22"
+   },
+   "id": "date.convertToWords.0009"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    "9999-12-31"
+   ],
+   "options": {},
+   "expect": {
+    "returns": "trinta e um de dezembro de nove mil novecentos e noventa e nove"
+   },
+   "rules": [
+    "date.R21",
+    "date.R22"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "date.R22"
+   },
+   "id": "date.convertToWords.0010"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    "2024-04-31"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "date.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-10"
+   },
+   "id": "date.convertToWords.0011"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    "2023-02-29"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "date.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-10"
+   },
+   "id": "date.convertToWords.0012"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    "1900-02-29"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "date.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-10"
+   },
+   "id": "date.convertToWords.0013"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    "2024-13-01"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "date.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-10"
+   },
+   "id": "date.convertToWords.0014"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    "2024-00-10"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "date.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-10"
+   },
+   "id": "date.convertToWords.0015"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    "2024-2-3"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "date.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-10"
+   },
+   "id": "date.convertToWords.0016"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    "2024/01/01"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "date.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-10"
+   },
+   "id": "date.convertToWords.0017"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    "24-01-01"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "date.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-10"
+   },
+   "id": "date.convertToWords.0018"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    "0000-01-01"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "date.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-10"
+   },
+   "id": "date.convertToWords.0019"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    "10000-01-01"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "date.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-10"
+   },
+   "id": "date.convertToWords.0020"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    "２０２４-01-01"
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "date.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   },
+   "id": "date.convertToWords.0021"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    ""
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "date.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-10"
+   },
+   "id": "date.convertToWords.0022"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    null
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "date.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ],
+   "id": "date.convertToWords.0023"
+  },
+  {
+   "fn": "date.convertToWords",
+   "args": [
+    20240101
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_input"
+    }
+   },
+   "rules": [
+    "date.R21"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-1"
+   },
+   "tags": [
+    "dynamic-only"
+   ],
+   "id": "date.convertToWords.0024"
+  },
+  {
    "id": "date.differenceInBusinessDays.0001",
    "fn": "date.differenceInBusinessDays",
    "args": [

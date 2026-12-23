@@ -16,6 +16,7 @@ internal static class BrDateRegistry
         new Dictionary<string, IReadOnlyList<string>>
         {
             ["date.addBusinessDays"] = ["uf"],
+            ["date.convertToWords"] = [],
             ["date.differenceInBusinessDays"] = ["uf"],
             ["date.getHolidays"] = ["uf"],
             ["date.isBusinessDay"] = ["uf"],
@@ -32,5 +33,6 @@ internal static class BrDateRegistry
             ["date.addBusinessDays"] = r => BrDate.AddBusinessDays(Args.Str(r, 0), Args.Whole(r, 1), new BrDate.AddBusinessDaysOptions { Uf = Args.Text(r, "uf") }),
             ["date.subBusinessDays"] = r => BrDate.SubBusinessDays(Args.Str(r, 0), Args.Whole(r, 1), new BrDate.SubBusinessDaysOptions { Uf = Args.Text(r, "uf") }),
             ["date.differenceInBusinessDays"] = r => BrDate.DifferenceInBusinessDays(Args.Str(r, 0), Args.Str(r, 1), new BrDate.DifferenceInBusinessDaysOptions { Uf = Args.Text(r, "uf") }),
+            ["date.convertToWords"] = r => BrDate.ConvertToWords(Args.Str(r, 0)),
         };
 }

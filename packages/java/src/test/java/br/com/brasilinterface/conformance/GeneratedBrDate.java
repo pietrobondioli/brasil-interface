@@ -17,6 +17,7 @@ final class GeneratedBrDate {
   static final Map<String, Set<String>> OPTION_KEYS =
       Map.ofEntries(
           Map.entry("date.addBusinessDays", Set.of("uf")),
+          Map.entry("date.convertToWords", Set.of()),
           Map.entry("date.differenceInBusinessDays", Set.of("uf")),
           Map.entry("date.getHolidays", Set.of("uf")),
           Map.entry("date.isBusinessDay", Set.of("uf")),
@@ -31,6 +32,7 @@ final class GeneratedBrDate {
       case "date.addBusinessDays" -> dateAddBusinessDays(args, o);
       case "date.subBusinessDays" -> dateSubBusinessDays(args, o);
       case "date.differenceInBusinessDays" -> dateDifferenceInBusinessDays(args, o);
+      case "date.convertToWords" -> dateConvertToWords(args);
       default -> throw new IllegalArgumentException("unknown function: " + fn);
     };
   }
@@ -85,6 +87,11 @@ final class GeneratedBrDate {
     Adapter.string("date.differenceInBusinessDays", o, "uf").ifPresent(b::uf);
     var options = b.build();
     return BrDate.differenceInBusinessDays(startDate, endDate, options);
+  }
+
+  private static @Nullable Object dateConvertToWords(List<?> args) {
+    var value = Adapter.text(args, 0);
+    return BrDate.convertToWords(value);
   }
 
   private static Object holidayJson(BrDate.Holiday i) {

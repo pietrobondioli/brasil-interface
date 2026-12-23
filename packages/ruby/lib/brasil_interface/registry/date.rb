@@ -9,6 +9,7 @@ module BrasilInterface
     "date.isBusinessDay" => [->(args, opts) { BrDate.public_send(:business_day?, *args, **opts) }, %w[uf]],
     "date.addBusinessDays" => [->(args, opts) { BrDate.public_send(:add_business_days, *args, **opts) }, %w[uf]],
     "date.subBusinessDays" => [->(args, opts) { BrDate.public_send(:sub_business_days, *args, **opts) }, %w[uf]],
-    "date.differenceInBusinessDays" => [->(args, opts) { BrDate.public_send(:difference_in_business_days, *args, **opts) }, %w[uf]]
+    "date.differenceInBusinessDays" => [->(args, opts) { BrDate.public_send(:difference_in_business_days, *args, **opts) }, %w[uf]],
+    "date.convertToWords" => [->(args, _opts) { BrDate.public_send(:convert_to_words, *args) }, %w[]]
   })
 end

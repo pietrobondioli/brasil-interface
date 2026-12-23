@@ -154,6 +154,18 @@ module BrasilInterface
       Error.new(:out_of_range, fn, rule, "#{fn}: the result is outside 0001-01-01 to 9999-12-31")
     end
 
+    MONTHS = %w[janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro].freeze
+
+    # The date in words, in lower case: 2024-03-02 is "dois de março de dois mil e vinte e quatro" (date.R22).
+    # Raises invalid_input for a value that is not an existing ISO date (date.R21).
+    def convert_to_words(value)
+      fn = "date.convertToWords"
+      raise Error.new(:invalid_input, fn, "date.R21", "#{fn}: value is not an ISO date") unless IsoDate.parse_day(value)
+
+      day = (value[8, 2].to_i == 1) ? "primeiro" : Number.convert_to_words(value[8, 2])
+      "#{day} de #{MONTHS[value[5, 2].to_i - 1]} de #{Number.convert_to_words(value[0, 4])}"
+    end
+
     private_class_method :rows_for, :date_of, :day_of_rule, :easter, :day_in, :business_days, :walk, :out_of_range
   end
 end

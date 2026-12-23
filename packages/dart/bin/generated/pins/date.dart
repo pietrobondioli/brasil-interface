@@ -29,3 +29,5 @@ typedef PinDateDifferenceInBusinessDays = int Function(
 });
 const PinDateDifferenceInBusinessDays pinDateDifferenceInBusinessDays =
     date.differenceInBusinessDays;
+typedef PinDateConvertToWords = String Function(String value);
+const PinDateConvertToWords pinDateConvertToWords = date.convertToWords;

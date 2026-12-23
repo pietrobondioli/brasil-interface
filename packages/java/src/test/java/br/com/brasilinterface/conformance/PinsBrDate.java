@@ -30,4 +30,5 @@ final class PinsBrDate {
       BrDate::differenceInBusinessDays;
   static final Function3<String, String, BrDate.DifferenceInBusinessDaysOptions, Long>
       DATE_DIFFERENCE_IN_BUSINESS_DAYS_WITH_OPTIONS = BrDate::differenceInBusinessDays;
+  static final Function<String, String> DATE_CONVERT_TO_WORDS = BrDate::convertToWords;
 }

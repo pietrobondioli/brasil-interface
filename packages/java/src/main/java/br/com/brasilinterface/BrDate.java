@@ -1,15 +1,10 @@
 package br.com.brasilinterface;
 
-import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalLong;
-import java.util.Set;
-import java.util.stream.Collectors;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -305,7 +300,7 @@ public final class BrDate {
   }
 
   /** The day a row gives in a year, or empty when its law is not in force on that day (date.R5). */
-  private static OptionalLong dayOf(HolidayRow row, int year) {
+  static OptionalLong dayOf(HolidayRow row, int year) {
     long day = dayOfRule(row.rule(), year);
     String date = IsoDate.isoDate(day);
     String from = row.validFrom().isEmpty() ? date : row.validFrom();
@@ -465,33 +460,36 @@ public final class BrDate {
         ErrorKind.INVALID_INPUT, fn, "date.R2", fn + ": the date is not a real day");
   }
 
+  private static final List<String> MONTHS =
+      List.of(
+          "janeiro",
+          "fevereiro",
+          "março",
+          "abril",
+          "maio",
+          "junho",
+          "julho",
+          "agosto",
+          "setembro",
+          "outubro",
+          "novembro",
+          "dezembro");
+
   /**
-   * The business days of one scope (date.R17). Each year's holidays are read once per call, when
-   * the walk first reaches that year (DEC-261).
+   * The date in words, in lower case: 2024-03-02 is "dois de março de dois mil e vinte e quatro"
+   * (date.R22).
    */
-  private static final class BusinessDays {
-    private final List<HolidayRow> rows;
-    private final Map<Integer, Set<Long>> holidays = new HashMap<>();
-
-    BusinessDays(List<HolidayRow> rows) {
-      this.rows = rows;
+  public static String convertToWords(@Nullable String value) {
+    String fn = "date.convertToWords";
+    if (value == null || IsoDate.parseDay(value).isEmpty()) {
+      throw new BrasilInterfaceException(
+          ErrorKind.INVALID_INPUT, fn, "date.R21", fn + ": value is not an ISO date");
     }
-
-    /** Monday to Friday, and not a holiday of the scope. */
-    boolean isBusiness(long day) {
-      LocalDate date = LocalDate.ofEpochDay(day);
-      DayOfWeek weekday = date.getDayOfWeek();
-      if (weekday == DayOfWeek.SATURDAY || weekday == DayOfWeek.SUNDAY) {
-        return false;
-      }
-      return !holidays.computeIfAbsent(date.getYear(), this::holidaysOf).contains(day);
-    }
-
-    private Set<Long> holidaysOf(int year) {
-      return rows.stream()
-          .flatMapToLong(row -> dayOf(row, year).stream())
-          .boxed()
-          .collect(Collectors.toSet());
-    }
+    String day =
+        Integer.parseInt(value.substring(8)) == 1
+            ? "primeiro"
+            : BrNumber.convertToWords(value.substring(8));
+    String month = MONTHS.get(Integer.parseInt(value.substring(5, 7)) - 1);
+    return day + " de " + month + " de " + BrNumber.convertToWords(value.substring(0, 4));
   }
 }

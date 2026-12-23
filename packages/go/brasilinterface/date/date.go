@@ -11,6 +11,7 @@ import (
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/calendar"
 	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/internal/norm"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/number"
 )
 
 // Holiday is one holiday of a year: its ISO date, its name in Portuguese, and its scope, BR for a national
@@ -362,4 +363,27 @@ func DifferenceInBusinessDays(startDate, endDate string, opts ...BusinessDayOpti
 		}
 	}
 	return sign * count, nil
+}
+
+var months = [12]string{
+	"janeiro", "fevereiro", "março", "abril", "maio", "junho",
+	"julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
+}
+
+// ConvertToWords writes an ISO date out in words, in lower case: 2024-03-02 is "dois de março de dois mil e vinte e
+// quatro" (date.R22). A value that is not an existing ISO date is invalid_input (date.R21).
+func ConvertToWords(value string) (string, error) {
+	const fn = "date.convertToWords"
+	if _, ok := calendar.Parse(value); !ok {
+		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", "date.R21", "value is not an ISO date")
+	}
+	// The parts are digits of a checked date, so number.ConvertToWords cannot fail on them.
+	dayNumber, _ := strconv.Atoi(value[8:])
+	day := "primeiro"
+	if dayNumber != 1 {
+		day, _ = number.ConvertToWords(value[8:])
+	}
+	monthNumber, _ := strconv.Atoi(value[5:7])
+	year, _ := number.ConvertToWords(value[:4])
+	return day + " de " + months[monthNumber-1] + " de " + year, nil
 }

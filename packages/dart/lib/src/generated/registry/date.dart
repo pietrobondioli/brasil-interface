@@ -5,6 +5,7 @@ import 'package:brasil_interface/src/generated/registry.dart';
 /// The option names each function declares (C-OPT-1).
 const Map<String, List<String>> dateDeclared = {
   'date.addBusinessDays': ['uf'],
+  'date.convertToWords': [],
   'date.differenceInBusinessDays': ['uf'],
   'date.getHolidays': ['uf'],
   'date.isBusinessDay': ['uf'],
@@ -55,5 +56,15 @@ final Map<String, Entry> dateEntries = {
     final arg1 = readText(a, 1, 'date.differenceInBusinessDays', 'endDate');
     final uf = o.read<String?>('uf', null);
     return date.differenceInBusinessDays(arg0, arg1, uf: uf);
+  },
+  'date.convertToWords': (a, o) {
+    final arg0 = readText(
+      a,
+      0,
+      'date.convertToWords',
+      'value',
+      rule: 'date.R21',
+    );
+    return date.convertToWords(arg0);
   },
 };

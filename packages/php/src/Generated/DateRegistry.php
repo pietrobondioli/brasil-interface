@@ -20,6 +20,7 @@ final class DateRegistry
             'date.addBusinessDays' => static fn(array $args, array $options): mixed => Date::addBusinessDays(\BrasilInterface\Generated\Readers::argText('date.addBusinessDays', 'date', $args[0]), $args[1], uf: \BrasilInterface\Generated\Readers::optionalText('date.addBusinessDays', $options, 'uf', null)),
             'date.subBusinessDays' => static fn(array $args, array $options): mixed => Date::subBusinessDays(\BrasilInterface\Generated\Readers::argText('date.subBusinessDays', 'date', $args[0]), $args[1], uf: \BrasilInterface\Generated\Readers::optionalText('date.subBusinessDays', $options, 'uf', null)),
             'date.differenceInBusinessDays' => static fn(array $args, array $options): mixed => Date::differenceInBusinessDays(\BrasilInterface\Generated\Readers::argText('date.differenceInBusinessDays', 'startDate', $args[0]), \BrasilInterface\Generated\Readers::argText('date.differenceInBusinessDays', 'endDate', $args[1]), uf: \BrasilInterface\Generated\Readers::optionalText('date.differenceInBusinessDays', $options, 'uf', null)),
+            'date.convertToWords' => static fn(array $args, array $options): mixed => Date::convertToWords(\BrasilInterface\Generated\Readers::argText('date.convertToWords', 'value', $args[0])),
         ];
     }
 
@@ -28,6 +29,7 @@ final class DateRegistry
     {
         return [
             'date.addBusinessDays' => ['uf'],
+            'date.convertToWords' => [],
             'date.differenceInBusinessDays' => ['uf'],
             'date.getHolidays' => ['uf'],
             'date.isBusinessDay' => ['uf'],

@@ -35,3 +35,5 @@ type PinDateDifferenceInBusinessDays = (
 export const pinDateDifferenceInBusinessDays: PinDateDifferenceInBusinessDays =
   date.differenceInBusinessDays;
 export const optsDateDifferenceInBusinessDays: date.DifferenceInBusinessDaysOptions = {};
+type PinDateConvertToWords = (value: string) => string;
+export const pinDateConvertToWords: PinDateConvertToWords = date.convertToWords;

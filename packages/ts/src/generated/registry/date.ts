@@ -34,4 +34,8 @@ export const entries: Readonly<Record<string, Entry>> = {
         o as date.DifferenceInBusinessDaysOptions,
       ),
   },
+  "date.convertToWords": {
+    options: [],
+    call: (a) => date.convertToWords(a[0] as string),
+  },
 };

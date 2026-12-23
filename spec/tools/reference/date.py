@@ -4,6 +4,7 @@ import datetime as dt
 import re
 from typing import Any
 
+from currency import int_words
 from norm import JSON, RefError
 from norm import uf as norm_uf
 
@@ -189,6 +190,36 @@ def business(op: str, contract: dict[str, Any], args: list[object], opts: dict[s
     return None
 
 
+MONTHS = (
+    "janeiro",
+    "fevereiro",
+    "março",
+    "abril",
+    "maio",
+    "junho",
+    "julho",
+    "agosto",
+    "setembro",
+    "outubro",
+    "novembro",
+    "dezembro",
+)
+ISO = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+
+def convert_to_words(value: object) -> str:
+    """date.convertToWords: the date in words (R22), or invalid_input for a value that is not an ISO date (R21)."""
+    if not isinstance(value, str) or ISO.fullmatch(value) is None:
+        raise RefError(kind="invalid_input")
+    year, month, day = (int(part) for part in value.split("-"))
+    try:
+        dt.date(year, month, day)
+    except ValueError as e:
+        raise RefError(kind="invalid_input") from e
+    first = "primeiro" if day == 1 else int_words(day, "quatorze")
+    return f"{first} de {MONTHS[month - 1]} de {int_words(year, 'quatorze')}"
+
+
 def answer(contract: dict[str, Any], case: dict[str, Any]) -> dict[str, object] | None:
     """Answer one date case with `returns`, or with the error kind it raises."""
     op = case["fn"].split(".")[1]
@@ -199,6 +230,8 @@ def answer(contract: dict[str, Any], case: dict[str, Any]) -> dict[str, object] 
             return {"returns": is_holiday(contract, args[0], opts)}
         if op == "getHolidays":
             return {"returns": get_holidays(contract, args[0], opts)}
+        if op == "convertToWords":
+            return {"returns": convert_to_words(case["args"][0])}
         return business(op, contract, args, opts)
     except RefError as e:
         return {"error": {"kind": e.kind}}
