@@ -351,6 +351,11 @@ def test_wrap_breaks_a_long_row_after_a_space_with_a_backslash_and_keeps_its_tex
     assert "".join(line.removesuffix("\\") for line in lines) == row
 
 
+def test_wrap_writes_a_trailing_space_as_an_escape_so_the_text_block_keeps_it() -> None:
+    assert java.wrap("1.101|a ") == ["1.101|a\\s"]
+    assert java.wrap("1.101|a  ") == ["1.101|a \\s"]
+
+
 def test_row_table_writes_rows_as_text_blocks_with_absent_cells_empty() -> None:
     table = model.RowTable("demo.R1", ["code", "name"], [["1", "a"], ["2", None]], large=False)
     assert java.row_table("ROWS", table) == [
