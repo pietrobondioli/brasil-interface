@@ -559,7 +559,7 @@ SERVICE_ITEM_SUBITEMS: Final[tuple[ServiceItemSubitemsRow, ...]] = (
         "15.05",
         (
             "Cadastro, elaboração de ficha cadastral, renovação cadastral e congêneres, inclusão "
-            "ou exclusão no Cadastro de Emitentes de Cheques sem Fundos – CCF ou em quaisquer "
+            "ou exclusão no Cadastro de Emitentes de Cheques sem Fundos \u2013 CCF ou em quaisquer "
             "outros bancos cadastrais."
         ),
     ),
