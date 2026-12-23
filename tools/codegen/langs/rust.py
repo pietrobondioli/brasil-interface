@@ -165,6 +165,7 @@ def row_table(name: str, stem: str, table: RowTable) -> list[str]:
 
 TUPLE_ARGS_WIDTH = 60  # rustfmt's fn_call_width for a tuple of table cells
 ALIAS_WIDTH = 100  # rustfmt's max_width for a row type alias
+TUPLE_WIDTH = 60  # rustfmt's fn_call_width: a tuple type wider than this breaks one item per line
 
 
 def tuple_lines(cells: list[str], head: str, tail: str) -> list[str]:
@@ -196,8 +197,10 @@ def large_table(name: str, table: RowTable) -> str:
             for r in table.rows
             for line in tuple_lines([cell(v, none=n) for v, n in zip(r, nullable, strict=True)], "    ", ",")
         ]
-        one = f"pub type {row} = ({', '.join(types)});"
-        alias = [one] if len(one) <= ALIAS_WIDTH else [f"pub type {row} = (", *(f"    {t}," for t in types), ");"]
+        inner = ", ".join(types)
+        one = f"pub type {row} = ({inner});"
+        wide = len(one) > ALIAS_WIDTH or len(inner) > TUPLE_WIDTH
+        alias = [f"pub type {row} = (", *(f"    {t}," for t in types), ");"] if wide else [one]
     return "\n".join(
         [
             f"// {HEADER}",
