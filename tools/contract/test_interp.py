@@ -355,3 +355,11 @@ def test_format_value_refuses_a_position_class_mask_with_option_masks() -> None:
     fn: Obj = {"options": [{"name": "obf", "type": "bool", "default": False, "mask": "obf"}]}
     with pytest.raises(ValueError, match="cannot combine"):
         interp.format_value(contract(normalisation=n), fn, {"obf": True}, "ABC1D23")
+
+
+def test_parse_refuses_a_fixed_prefix_its_constraint_names() -> None:
+    """C-SIG-2: parse checks the constraints marked parseAndFormat (suframa.R4), not the check digits."""
+    c = interp.load("suframa")
+    assert interp.parse_value(c, "200123459") == "200123459"
+    with pytest.raises(interp.Error, match="invalid_input"):
+        interp.parse_value(c, "001234560")
