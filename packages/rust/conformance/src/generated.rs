@@ -5,6 +5,7 @@ mod bank;
 mod bcb_sgs;
 mod boleto;
 mod caepf;
+mod cbo;
 mod cei;
 mod cep;
 mod cest;

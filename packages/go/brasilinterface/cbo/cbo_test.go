@@ -1,0 +1,91 @@
+package cbo_test
+
+import (
+	"errors"
+	"strings"
+	"testing"
+
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface"
+	"github.com/pietrobondioli/brasil-interface/packages/go/brasilinterface/cbo"
+)
+
+func ruleOf(t *testing.T, err error) string {
+	t.Helper()
+	var lib *brasilinterface.Error
+	if !errors.As(err, &lib) || lib.Kind != brasilinterface.KindInvalidInput {
+		t.Fatalf("error = %v, want invalid_input", err)
+	}
+	return lib.Rule
+}
+
+func TestIsValidAcceptsSixDigitsAndTheHyphenatedForm(t *testing.T) {
+	t.Parallel()
+	for _, v := range []string{"612510", "6125-10", " 6 1 2 5 1 0 ", "6125 - 10", " 6125-10\t"} {
+		if !cbo.IsValid(v) {
+			t.Errorf("IsValid(%q) = false", v)
+		}
+	}
+}
+
+func TestFormatAndParse(t *testing.T) {
+	t.Parallel()
+	if got, err := cbo.Format("612510"); err != nil || got != "6125-10" {
+		t.Errorf("Format(612510) = %q, %v", got, err)
+	}
+	if got, err := cbo.Format(" 6125-10 "); err != nil || got != "6125-10" {
+		t.Errorf("Format(6125-10) = %q, %v", got, err)
+	}
+	if got, err := cbo.Parse(" 6125-10 "); err != nil || got != "612510" {
+		t.Errorf("Parse = %q, %v", got, err)
+	}
+}
+
+func TestSymbolsNameCboR2(t *testing.T) {
+	t.Parallel()
+	for _, v := range []string{"6125.10", "612-510", "6125-1-0", "6125_10", "6125#10", "-612510"} {
+		_, err := cbo.Format(v)
+		if got := ruleOf(t, err); got != "cbo.R2" {
+			t.Errorf("Format(%q) rule = %s, want cbo.R2", v, got)
+		}
+		if cbo.IsValid(v) {
+			t.Errorf("IsValid(%q) = true", v)
+		}
+	}
+}
+
+func TestWrongShapeNamesCboR1(t *testing.T) {
+	t.Parallel()
+	for _, v := range []string{"", "61251", "6125100", "61251A", "６12510", "6125é0", "6125-1"} {
+		_, err := cbo.Parse(v)
+		if got := ruleOf(t, err); got != "cbo.R1" {
+			t.Errorf("Parse(%q) rule = %s, want cbo.R1", v, got)
+		}
+		if cbo.IsValid(v) {
+			t.Errorf("IsValid(%q) = true", v)
+		}
+	}
+}
+
+func TestTheCapCountsBeforeTheTrim(t *testing.T) {
+	t.Parallel()
+	if !cbo.IsValid(strings.Repeat(" ", 250) + "010105") {
+		t.Error("256 code points with spaces: IsValid = false")
+	}
+	_, err := cbo.Parse(strings.Repeat(" ", 251) + "010105")
+	if got := ruleOf(t, err); got != "cbo.R1" {
+		t.Errorf("257 code points: rule = %s, want cbo.R1", got)
+	}
+}
+
+func TestGetReturnsTheRecord(t *testing.T) {
+	t.Parallel()
+	got, ok := cbo.Get("6125-10")
+	if !ok || got.Code != "612510" || got.Title == "" {
+		t.Fatalf("Get(6125-10) = %+v, %v", got, ok)
+	}
+	for _, v := range []string{"999999", "61251", "6125.10", ""} {
+		if _, ok := cbo.Get(v); ok {
+			t.Errorf("Get(%q) found a record", v)
+		}
+	}
+}

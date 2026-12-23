@@ -14,6 +14,7 @@ defmodule BrasilInterface.MixProject do
         description:
           "Brazilian documents, municipalities, holidays, amounts in words, Pix codes and boletos, from one cited spec. Test data only for generate().",
         licenses: ["MIT"],
+        files: ~w(lib .formatter.exs mix.exs README* LICENSE* cbo.NOTICE.md),
         links: %{
           "GitHub" =>
             "https://github.com/pietrobondioli/brasil-interface/tree/main/packages/elixir"

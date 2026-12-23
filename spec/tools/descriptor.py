@@ -236,6 +236,11 @@ def canonical(norm: dict[str, Any], value: object) -> str | None:
     s = value.strip(WHITE)
     for sep in norm["separators"]:
         s = s.replace(sep, "")
+    printed = norm.get("printed")  # DEC-122: the printed mask's separator counts only after `after` characters
+    if printed:
+        if any(ch == printed["separator"] and i != printed["after"] for i, ch in enumerate(s)):
+            return None
+        s = s.replace(printed["separator"], "")
     if norm.get("case") == "upper":  # C-NORM-5: ASCII a-z only
         s = "".join(chr(ord(c) - CASE_OFFSET) if "a" <= c <= "z" else c for c in s)
     pad = norm.get("padding")
@@ -651,6 +656,13 @@ def type_name_errors(files: list[Path], catalog: list[dict[str, Any]]) -> list[s
     return errs
 
 
+def kind_only(expect: dict[str, Any]) -> dict[str, Any]:
+    """Drop an error's `rule`: this answerer names none, and the conformance harness checks it (DEC-202)."""
+    if "error" not in expect:
+        return expect
+    return {**expect, "error": {"kind": expect["error"]["kind"]}}
+
+
 def main() -> None:
     """Check every contract and replay case, print the errors and counts, and exit 1 on any error."""
     errs: list[str] = []
@@ -686,7 +698,7 @@ def main() -> None:
                 continue
             ran += 1
             answered[c["domain"]] += 1
-            if got != case["expect"]:
+            if got != kind_only(case["expect"]):
                 errs.append(f"{name}: {case['id']} {repr(case['args'])[:80]} expected {case['expect']} got {got}")
     errs += replay_errors()
     errs += type_name_errors(files, catalog)

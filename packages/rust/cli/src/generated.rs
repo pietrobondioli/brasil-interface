@@ -8,6 +8,7 @@ mod bank;
 mod bcb_sgs;
 mod boleto;
 mod caepf;
+mod cbo;
 mod cei;
 mod cep;
 mod cest;
@@ -114,6 +115,7 @@ pub const DOMAINS: &[&[DomainSpec]] = &[
     bcb_sgs::DOMAINS,
     boleto::DOMAINS,
     caepf::DOMAINS,
+    cbo::DOMAINS,
     cei::DOMAINS,
     cep::DOMAINS,
     cest::DOMAINS,
@@ -154,6 +156,7 @@ pub const COMMANDS: &[&[CommandSpec]] = &[
     bcb_sgs::COMMANDS,
     boleto::COMMANDS,
     caepf::COMMANDS,
+    cbo::COMMANDS,
     cei::COMMANDS,
     cep::COMMANDS,
     cest::COMMANDS,
@@ -194,6 +197,7 @@ pub const MCP_MEMBERS: &[&[McpMember]] = &[
     bcb_sgs::MCP_MEMBERS,
     boleto::MCP_MEMBERS,
     caepf::MCP_MEMBERS,
+    cbo::MCP_MEMBERS,
     cei::MCP_MEMBERS,
     cep::MCP_MEMBERS,
     cest::MCP_MEMBERS,
@@ -337,6 +341,7 @@ pub fn call(request: &Request) -> Result<Value, Failure> {
         "bcbSgs" => bcb_sgs::call(op, request),
         "boleto" => boleto::call(op, request),
         "caepf" => caepf::call(op, request),
+        "cbo" => cbo::call(op, request),
         "cei" => cei::call(op, request),
         "cep" => cep::call(op, request),
         "cest" => cest::call(op, request),

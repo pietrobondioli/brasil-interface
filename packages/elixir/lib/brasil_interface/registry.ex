@@ -12,6 +12,7 @@ defmodule BrasilInterface.Registry do
     "bank" => "Bank",
     "boleto" => "Boleto",
     "caepf" => "Caepf",
+    "cbo" => "Cbo",
     "cei" => "Cei",
     "cep" => "Cep",
     "cest" => "Cest",

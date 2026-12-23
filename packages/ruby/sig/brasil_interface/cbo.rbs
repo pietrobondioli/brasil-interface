@@ -1,0 +1,15 @@
+module BrasilInterface
+  module Cbo
+    class CboInfo < Data
+      attr_reader code: String
+      attr_reader title: String
+
+      def self.new: (code: String, title: String) -> instance
+    end
+
+    def self?.valid?: (value value) -> bool
+    def self?.format: (value value) -> String
+    def self?.parse: (value value) -> String
+    def self?.get: (value value) -> CboInfo?
+  end
+end

@@ -16,6 +16,7 @@ final class Generated {
       case "bank" -> GeneratedBank.dispatch(fn, args, o);
       case "boleto" -> GeneratedBoleto.dispatch(fn, args, o);
       case "caepf" -> GeneratedCaepf.dispatch(fn, args, o);
+      case "cbo" -> GeneratedCbo.dispatch(fn, args, o);
       case "cei" -> GeneratedCei.dispatch(fn, args, o);
       case "cep" -> GeneratedCep.dispatch(fn, args, o);
       case "cest" -> GeneratedCest.dispatch(fn, args, o);
@@ -58,6 +59,7 @@ final class Generated {
       case "bank" -> GeneratedBank.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "boleto" -> GeneratedBoleto.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "caepf" -> GeneratedCaepf.OPTION_KEYS.getOrDefault(fn, Set.of());
+      case "cbo" -> GeneratedCbo.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cei" -> GeneratedCei.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cep" -> GeneratedCep.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "cest" -> GeneratedCest.OPTION_KEYS.getOrDefault(fn, Set.of());

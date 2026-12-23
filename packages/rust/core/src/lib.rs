@@ -15,6 +15,7 @@
 pub mod bank;
 pub mod boleto;
 pub mod caepf;
+pub mod cbo;
 pub mod cei;
 pub mod cep;
 pub mod cest;
@@ -52,6 +53,7 @@ mod calendar;
 mod check;
 mod error;
 mod generated_bank_banks;
+mod generated_cbo_cbo;
 mod generated_cfop_cfop;
 mod generated_cid10_cid10;
 mod generated_data;

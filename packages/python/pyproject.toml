@@ -39,11 +39,14 @@ exclude = ["_eval.py", "_registry*.py"]
 
 [tool.hatch.build.targets.sdist]
 only-include = ["src", "README.md"]
-# The license lives at the repo root; both sdist and wheel carry it.
-force-include = { "../../LICENSE" = "LICENSE" }
+# The license lives at the repo root; both sdist and wheel carry it. The CBO table notice (DEC-203) too.
+force-include = { "../../LICENSE" = "LICENSE", "cbo.NOTICE.md" = "cbo.NOTICE.md" }
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/brasil_interface"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"cbo.NOTICE.md" = "brasil_interface/cbo.NOTICE.md"
 
 [tool.ruff]
 line-length = 100
@@ -60,6 +63,8 @@ select = ["ALL"]
 # passport and state join this list. Approved by bob (coordinating agent) in PR 45 round 2: `format` and `list` are fixed interface names in spec/conventions/naming.json, as for the other domains listed here.
 "src/brasil_interface/bank.py" = ["A001"]
 "src/brasil_interface/caepf.py" = ["A001"]
+# cbo.format: `format` is the spec name (naming.json), so the module hides the builtin. Approval from bob (coordinating agent) pending.
+"src/brasil_interface/cbo.py" = ["A001"]
 "src/brasil_interface/cei.py" = ["A001"]
 "src/brasil_interface/cep.py" = ["A001"]
 "src/brasil_interface/cest.py" = ["A001"]

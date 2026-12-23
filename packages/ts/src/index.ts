@@ -3,6 +3,7 @@ export * as boleto from "./domains/boleto.js";
 export * as caepf from "./domains/caepf.js";
 export * as cei from "./domains/cei.js";
 export * as cep from "./domains/cep.js";
+export * as cbo from "./domains/cbo.js";
 export * as cest from "./domains/cest.js";
 export * as cfop from "./domains/cfop.js";
 export * as cid10 from "./domains/cid10.js";
