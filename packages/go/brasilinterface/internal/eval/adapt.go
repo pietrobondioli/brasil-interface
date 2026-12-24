@@ -3,8 +3,6 @@ package eval
 import (
 	"errors"
 	"math"
-	"strconv"
-	"strings"
 )
 
 // The argument readers return a plain error when an argument is missing, which is a crash, and notTextError when it is
@@ -50,13 +48,6 @@ func argUF(a []any, i int, rule string) (string, error) {
 		return "", invalidArgError{field: "uf", rule: rule, message: "uf is not a string"}
 	}
 	return s, err
-}
-
-// unknownField is the key that encoding/json refused as undeclared. The package has no typed error for it, so its
-// message is read: the key is quoted there.
-func unknownField(err error) string {
-	key, _ := strconv.Unquote(strings.TrimPrefix(err.Error(), "json: unknown field "))
-	return key
 }
 
 // optionText is the text of the option at key. An absent or null option is not given (DEC-334): ok is false.
