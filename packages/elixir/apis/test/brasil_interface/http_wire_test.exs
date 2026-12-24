@@ -159,4 +159,20 @@ defmodule BrasilInterface.Apis.HttpWireTest do
         :ok
     end
   end
+
+  test "an https IPv6 literal is reached over IPv6, so a refused connection is network (DEC-350)" do
+    {:ok, client} = Http.client("ibge.listStates", "https://[::1]:1", timeout: 1_000)
+
+    assert {:error, %Error{kind: :network}} = Transport.request(client, "/x")
+  end
+
+  test "a request target that Mint refuses is a network error (C-ERR-2)" do
+    parent = self()
+    server = spawn(fn -> stalling_server(parent) end)
+    assert_receive {:port, port}, 5_000
+    {:ok, client} = Http.client("ibge.listStates", "http://127.0.0.1:#{port}", timeout: 5_000)
+
+    assert {:error, %Error{kind: :network}} = Transport.request(client, "/a b")
+    Process.exit(server, :kill)
+  end
 end

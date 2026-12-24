@@ -211,4 +211,27 @@ defmodule BrasilInterface.Apis.HttpReplyTest do
 
     assert {:error, %Error{kind: :network}} = Transport.request(client, "/x")
   end
+
+  test "a reply still coming when the deadline passes ends there, even with its bytes already in (C-NET-2)" do
+    parent = self()
+    server = spawn(fn -> interim_flood(parent, 50_000) end)
+    assert_receive {:port, port}, 5_000
+    {:ok, client} = Http.client("ibge.listStates", "http://127.0.0.1:#{port}", timeout: 5)
+
+    assert {:error, %Error{kind: :timeout}} = Transport.request(client, "/x")
+    Process.exit(server, :kill)
+  end
+
+  # Sends `count` interim 103 replies in one packet and no final reply, then waits until the client closes.
+  defp interim_flood(parent, count) do
+    {:ok, socket} =
+      :gen_tcp.listen(0, [:binary, active: false, reuseaddr: true, ip: {127, 0, 0, 1}])
+
+    {:ok, port} = :inet.port(socket)
+    send(parent, {:port, port})
+    {:ok, conn} = :gen_tcp.accept(socket)
+    {:ok, _request} = :gen_tcp.recv(conn, 0)
+    :ok = :gen_tcp.send(conn, String.duplicate("HTTP/1.1 103 Early Hints\r\n\r\n", count))
+    _closed = :gen_tcp.recv(conn, 0)
+  end
 end
