@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace BrasilInterface\Tests;
 
 use BrasilInterface\Internal\Isodate;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 final class IsodateTest extends TestCase
@@ -32,15 +33,42 @@ final class IsodateTest extends TestCase
         self::assertSame([0, 2, 29], Isodate::civil(-719469));
     }
 
+    /** Every day of 1600 to 2400. Skip-coverage: it runs without the driver; testMonthEdgesAndNeighbours is its covered form. */
+    #[Group('skip-coverage')]
     public function testEveryDayFromYear1600To2400IsTheProlepticCalendarDay(): void
     {
         $date = new \DateTimeImmutable('1600-01-01', new \DateTimeZone('UTC'));
+        $end = Isodate::fromCivil(2400, 12, 31);
         $wrong = 0;
-        for ($day = Isodate::fromCivil(1600, 1, 1); $day <= Isodate::fromCivil(2400, 12, 31); $day++) {
+        for ($day = Isodate::fromCivil(1600, 1, 1); $day <= $end; $day++) {
             $wrong += Isodate::toIso($day) === $date->format('Y-m-d') ? 0 : 1;
             $date = $date->modify('+1 day');
         }
         self::assertSame(0, $wrong);
+    }
+
+    /**
+     * The sweep's rule on the days that decide it: the first and last day of every month, and the days either side,
+     * in the years at each century and the leap years beside them (the 400-year cycle starts at 1600 and 2000).
+     */
+    public function testMonthEdgesAndNeighbours(): void
+    {
+        $utc = new \DateTimeZone('UTC');
+        foreach ([1600, 1700, 1800, 1900, 1904, 2000, 2100, 2400] as $year) {
+            for ($month = 1; $month <= 12; $month++) {
+                $first = new \DateTimeImmutable(sprintf('%04d-%02d-01', $year, $month), $utc);
+                foreach ([0, (int) $first->format('t') - 1] as $offset) {
+                    $date = $first->modify("+{$offset} days");
+                    $day = Isodate::fromCivil($year, $month, $offset + 1);
+                    foreach ([-1, 0, 1] as $step) {
+                        self::assertSame(
+                            $date->modify(sprintf('%+d days', $step))->format('Y-m-d'),
+                            Isodate::toIso($day + $step),
+                        );
+                    }
+                }
+            }
+        }
     }
 
     public function testWeekdayOfKnownDays(): void

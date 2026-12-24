@@ -26,8 +26,10 @@ fmt: ## PHP-CS-Fixer (PER-CS) check, writes nothing
 lint: ## PHPStan level max
 	$(BIN)/phpstan analyse --no-progress --memory-limit=1G
 
-test: ## Every test with no coverage driver, then the covered group under Xdebug path coverage; gates lines and branches at 100%. Tests tagged skip-coverage add no line or branch that the covered group misses; every other test is covered by default
-	XDEBUG_MODE=off $(BIN)/phpunit --no-coverage
+test: ## Every test with no coverage driver, then the covered group under Xdebug path coverage; gates lines and branches at 100%. Tests tagged skip-coverage (the exhaustive sweeps) run only in the first step: the covered group and Infection leave them out, and their covered form is a smaller test
+	mkdir -p build
+	XDEBUG_MODE=off $(BIN)/phpunit --no-coverage --log-junit build/all.junit.xml
+	ran=$$(grep -o '<testcase ' build/all.junit.xml | wc -l); listed=$$(XDEBUG_MODE=off $(BIN)/phpunit --list-tests | grep -c '^ - '); [ "$$ran" = "$$listed" ] || { echo "test: $$ran tests ran, $$listed are listed" >&2; exit 1; }
 	php -d memory_limit=-1 bin/covered.php
 	php bin/check-coverage.php lines,conditionals
 
