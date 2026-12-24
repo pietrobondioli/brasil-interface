@@ -42,9 +42,9 @@ O que as fontes **não** resolvem: nenhuma lei ou instrução estadual de SP, RJ
 
 | Id | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `rg.R1` | Normalização como acima. A UF tem trim e caixa normalizada, e uma UF errada dá a regra C-NORM-9; o valor tem separadores e caixa normalizados | all | C-NORM-2, C-NORM-3, C-NORM-5, C-NORM-9 | convention | n/a |
+| `rg.R1` | A UF tem trim e caixa normalizada, e uma UF errada dá a regra C-NORM-9; o valor tem separadores e caixa normalizados | all | C-NORM-2, C-NORM-3, C-NORM-5, C-NORM-9 | convention | n/a |
 | `rg.R2` | Forma de SP: oito dígitos e um caractere verificador, dígito 0-9 ou `X`. Nove caracteres. Só o último caractere pode ser `X`. Máscara `dd.ddd.ddd-d` | format, parse, isValid (uf SP) | `dr-a5` (A5, SP) | consensus | cited |
-| `rg.R3` | Verificação de SP: pesos 2,3,4,5,6,7,8,9 nos oito dígitos; s = Σ; r = s mod 11; verificador = 11 − r, com 11 dando `0` e 10 dando `X` (tabela de restos abaixo). O caractere verificador tem de ser igual a esse valor | isValid, generate (uf SP) | `dr-a5` (A5, SP) | consensus | cited |
+| `rg.R3` | Verificação de SP: pesos 2,3,4,5,6,7,8,9 nos oito dígitos; s = Σ; r = s mod 11; verificador = 11 − r, com 11 dando `0` e 10 dando `X`. O caractere verificador tem de ser igual a esse valor | isValid, generate (uf SP) | `dr-a5` (A5, SP) | consensus | cited |
 | `rg.R4` | Forma de RJ: sete dígitos e um dígito verificador 0-9. Oito dígitos. Máscara `d.ddd.ddd-d` | format, parse, isValid (uf RJ) | `dr-a5` (A5, RJ) | consensus | cited |
 | `rg.R5` | Verificação de RJ: pesos 2,1,2,1,2,1,2 pela direita nos sete dígitos. Cada produto p é p se p < 10, senão a soma dos seus dois dígitos; s = Σ; dv = (10 − (s mod 10)) mod 10 | isValid, generate (uf RJ) | `dr-a5` (A5, RJ) | consensus | cited |
 | `rg.R6` | Forma de MG: um `M` opcional, depois oito dígitos (sete dígitos e um dígito verificador). Forma canônica `M` e oito dígitos, sem separadores | format, parse, isValid (uf MG) | `dr-a5` (A5, MG) | consensus | cited |

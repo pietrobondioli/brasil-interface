@@ -54,8 +54,8 @@
     {
       "id": "state.R1",
       "text": {
-        "pt-BR": "As 27 UFs (26 estados e o DF) têm código IBGE, sigla e nome como na tabela de UFs abaixo",
-        "en": "The 27 UFs (26 states and the DF) have an IBGE code, an abbreviation and a name as in the UF table below"
+        "pt-BR": "As 27 UFs (26 estados e o DF) têm código IBGE, sigla e nome como em `data.states`",
+        "en": "The 27 UFs (26 states and the DF) have an IBGE code, an abbreviation and a name as in `data.states`"
       },
       "provenance": "official",
       "sources": [

@@ -70,8 +70,8 @@
     {
       "id": "cnh.R4",
       "text": {
-        "pt-BR": "DV1 (posição 10): s1 = Σ d[i] × (9 − i) para i = 0..8 (pesos 9, 8, …, 1 nas posições 1-9). r1 = s1 mod 11. Se r1 = 10, então dv1 = 0 e dsc = 2. Senão dv1 = r1 e dsc = 0. Mapa completo na tabela abaixo",
-        "en": "DV1 (position 10): s1 = Σ d[i] × (9 − i) for i = 0..8 (weights 9, 8, …, 1 on positions 1-9). r1 = s1 mod 11. If r1 = 10, then dv1 = 0 and dsc = 2. Otherwise dv1 = r1 and dsc = 0. Full map in the table below"
+        "pt-BR": "DV1 (posição 10): s1 = Σ d[i] × (9 − i) para i = 0..8 (pesos 9, 8, …, 1 nas posições 1-9). r1 = s1 mod 11. Se r1 = 10, então dv1 = 0 e dsc = 2. Senão dv1 = r1 e dsc = 0",
+        "en": "DV1 (position 10): s1 = Σ d[i] × (9 − i) for i = 0..8 (weights 9, 8, …, 1 on positions 1-9). r1 = s1 mod 11. If r1 = 10, then dv1 = 0 and dsc = 2. Otherwise dv1 = r1 and dsc = 0"
       },
       "provenance": "consensus",
       "sources": [
@@ -86,10 +86,10 @@
         "lean": "Brasil.Cnh.checkDigits",
         "steps": {
           "pt-BR": [
-            "DV1 (posição 10): s1 = Σ d[i] × (9 − i) para i = 0..8 (pesos 9, 8, …, 1 nas posições 1-9). r1 = s1 mod 11. Se r1 = 10, então dv1 = 0 e dsc = 2. Senão dv1 = r1 e dsc = 0. Mapa completo na tabela abaixo"
+            "DV1 (posição 10): s1 = Σ d[i] × (9 − i) para i = 0..8 (pesos 9, 8, …, 1 nas posições 1-9). r1 = s1 mod 11. Se r1 = 10, então dv1 = 0 e dsc = 2. Senão dv1 = r1 e dsc = 0"
           ],
           "en": [
-            "DV1 (position 10): s1 = Σ d[i] × (9 − i) for i = 0..8 (weights 9, 8, …, 1 on positions 1-9). r1 = s1 mod 11. If r1 = 10, then dv1 = 0 and dsc = 2. Otherwise dv1 = r1 and dsc = 0. Full map in the table below"
+            "DV1 (position 10): s1 = Σ d[i] × (9 − i) for i = 0..8 (weights 9, 8, …, 1 on positions 1-9). r1 = s1 mod 11. If r1 = 10, then dv1 = 0 and dsc = 2. Otherwise dv1 = r1 and dsc = 0"
           ]
         }
       }
@@ -97,8 +97,8 @@
     {
       "id": "cnh.R5",
       "text": {
-        "pt-BR": "DV2 (posição 11): s2 = Σ d[i] × (i + 1) para i = 0..8 (pesos 1, …, 9 nas posições 1-9; o DV1 não entra na soma). r2 = s2 mod 11. x2 = r2 − dsc. Se x2 < 0, x2 = x2 + 11. dv2 = 0 se x2 ≥ 10, senão dv2 = x2. Mapa completo na tabela abaixo",
-        "en": "DV2 (position 11): s2 = Σ d[i] × (i + 1) for i = 0..8 (weights 1, …, 9 on positions 1-9; DV1 is not in the sum). r2 = s2 mod 11. x2 = r2 − dsc. If x2 < 0, x2 = x2 + 11. dv2 = 0 if x2 ≥ 10, else dv2 = x2. Full map in the table below"
+        "pt-BR": "DV2 (posição 11): s2 = Σ d[i] × (i + 1) para i = 0..8 (pesos 1, …, 9 nas posições 1-9; o DV1 não entra na soma). r2 = s2 mod 11. x2 = r2 − dsc. Se x2 < 0, x2 = x2 + 11. dv2 = 0 se x2 ≥ 10, senão dv2 = x2",
+        "en": "DV2 (position 11): s2 = Σ d[i] × (i + 1) for i = 0..8 (weights 1, …, 9 on positions 1-9; DV1 is not in the sum). r2 = s2 mod 11. x2 = r2 − dsc. If x2 < 0, x2 = x2 + 11. dv2 = 0 if x2 ≥ 10, else dv2 = x2"
       },
       "provenance": "consensus",
       "sources": [
@@ -113,10 +113,10 @@
         "lean": "Brasil.Cnh.checkDigits",
         "steps": {
           "pt-BR": [
-            "DV2 (posição 11): s2 = Σ d[i] × (i + 1) para i = 0..8 (pesos 1, …, 9 nas posições 1-9; o DV1 não entra na soma). r2 = s2 mod 11. x2 = r2 − dsc. Se x2 < 0, x2 = x2 + 11. dv2 = 0 se x2 ≥ 10, senão dv2 = x2. Mapa completo na tabela abaixo"
+            "DV2 (posição 11): s2 = Σ d[i] × (i + 1) para i = 0..8 (pesos 1, …, 9 nas posições 1-9; o DV1 não entra na soma). r2 = s2 mod 11. x2 = r2 − dsc. Se x2 < 0, x2 = x2 + 11. dv2 = 0 se x2 ≥ 10, senão dv2 = x2"
           ],
           "en": [
-            "DV2 (position 11): s2 = Σ d[i] × (i + 1) for i = 0..8 (weights 1, …, 9 on positions 1-9; DV1 is not in the sum). r2 = s2 mod 11. x2 = r2 − dsc. If x2 < 0, x2 = x2 + 11. dv2 = 0 if x2 ≥ 10, else dv2 = x2. Full map in the table below"
+            "DV2 (position 11): s2 = Σ d[i] × (i + 1) for i = 0..8 (weights 1, …, 9 on positions 1-9; DV1 is not in the sum). r2 = s2 mod 11. x2 = r2 − dsc. If x2 < 0, x2 = x2 + 11. dv2 = 0 if x2 ≥ 10, else dv2 = x2"
           ]
         }
       }
