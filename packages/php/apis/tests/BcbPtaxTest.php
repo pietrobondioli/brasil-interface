@@ -36,6 +36,15 @@ final class BcbPtaxTest extends TestCase
         $this->expectKind(ApiErrorKind::InvalidArgument, fn() => BcbPtax::getRate('USD', '2024-03-15', timeout: 0));
     }
 
+    public function testTheCapCountsBeforeTheTrim(): void
+    {
+        Http::$transport = static function (): never {
+            self::fail('a request was made');
+        };
+        // 254 spaces and USD: 257 code points before the trim (C-NORM-8), so over the cap whatever the trimmed text is.
+        $this->expectKind(ApiErrorKind::InvalidArgument, fn() => BcbPtax::getRate(\str_repeat(' ', 254) . 'USD', '2024-03-15', baseUrl: 'https://x.example'));
+    }
+
     public function testTheCurrencyIsTrimmedAndUpperCased(): void
     {
         $this->answer('{"value":[' . self::BULLETIN . ']}');

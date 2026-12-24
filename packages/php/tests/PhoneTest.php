@@ -6,6 +6,8 @@ namespace BrasilInterface\Tests;
 
 use BrasilInterface\BrasilInterfaceException;
 use BrasilInterface\ErrorKind;
+use BrasilInterface\Generated\PhoneData;
+use BrasilInterface\Internal\Random;
 use BrasilInterface\Phone;
 use PHPUnit\Framework\TestCase;
 
@@ -68,6 +70,12 @@ final class PhoneTest extends TestCase
         // Index 0 is the first DDD of the table, 11; then the subscriber digits 0 to 7 after the fixed 9.
         RandomScript::use([0, 0, 1, 2, 3, 4, 5, 6, 7]);
         self::assertSame('11901234567', Phone::generate());
+    }
+
+    public function testTheLastDddOfTheTableCanBeDrawn(): void
+    {
+        Random::$source = static fn(int $min, int $max): int => $max;
+        self::assertStringStartsWith((string) array_key_last(PhoneData::AREA_CODES) . '9', Phone::generate());
     }
 
     public function testGenerateFormatsTheMobileMask(): void

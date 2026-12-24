@@ -6,6 +6,7 @@ namespace BrasilInterface\Tests;
 
 use BrasilInterface\BrasilInterfaceException;
 use BrasilInterface\ErrorKind;
+use BrasilInterface\Internal\Random;
 use BrasilInterface\Rg;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -185,6 +186,22 @@ final class RgTest extends TestCase
 
         RandomScript::use([2, 2, 7, 9, 9, 8, 1, 1]);
         self::assertSame('M27998111', Rg::generate(formatted: true));
+    }
+
+    public function testGenerateTakesItsUfFromTheEndsOfTheCheckedList(): void
+    {
+        // The lowest draw is SP and the highest is MG: the list is SP, RJ, MG.
+        Random::$source = static fn(int $min, int $max): int => $min;
+        self::assertSame('000000000', Rg::generate());
+        Random::$source = static fn(int $min, int $max): int => $max;
+        self::assertStringStartsWith('M', Rg::generate());
+    }
+
+    public function testTheCheckDigitIsZeroWhenTheWeightedSumIsAMultipleOfTen(): void
+    {
+        // The weighted sum of the digits 1000004 is 10, so the check digit is 0 (rg.R5).
+        self::assertTrue(Rg::isValid('10000040', 'RJ'));
+        self::assertFalse(Rg::isValid('10000041', 'RJ'));
     }
 
     public function testGenerateRaisesForAnotherUfOrABadUf(): void

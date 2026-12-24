@@ -30,11 +30,26 @@ final class RespondTest extends TestCase
     {
         $add = static fn(string $n): array => Respond::line('{"fn":"date.addBusinessDays","args":["2026-12-21",' . $n . ']}');
         self::assertSame(['returns' => '2026-12-23'], $add('2.0'));
-        foreach (['1e20' => 'out_of_range', '-1e20' => 'invalid_argument', '1.5' => 'invalid_argument'] as $n => $kind) {
+        // 2^63 is held at PHP_INT_MAX and -1.4e19 at PHP_INT_MIN; a cast would wrap them to a negative and a positive n.
+        foreach (['1e20' => 'out_of_range', '-1e20' => 'invalid_argument', '1.5' => 'invalid_argument', '9223372036854775808' => 'out_of_range', '-14000000000000000000' => 'invalid_argument'] as $n => $kind) {
             $error = $add($n)['error'] ?? null;
             self::assertIsArray($error);
             self::assertSame($kind, $error['kind']);
         }
+    }
+
+    public function testAMissingArgumentIsRefusedNotReadPastTheEnd(): void
+    {
+        // The second argument is missing: it is not text, so the request is refused, not retried until the stack runs out.
+        self::assertArrayHasKey('refused', Respond::line('{"fn":"date.differenceInBusinessDays","args":[1]}'));
+    }
+
+    public function testTheRequestDepthLimitIs512(): void
+    {
+        // 509 arrays inside the options object decode; one more is past the limit of json_decode.
+        $deep = static fn(int $arrays): string => '{"fn":"date.isBusinessDay","args":["2026-12-21"],"options":{"x":' . str_repeat('[', $arrays) . str_repeat(']', $arrays) . '}}';
+        self::assertSame('C-OPT-1', Respond::line($deep(509))['error']['rule'] ?? null);
+        self::assertArrayHasKey('crash', Respond::line($deep(510)));
     }
 
     public function testRejectsAMalformedRequest(): void

@@ -15,6 +15,14 @@ final class PinsTest extends TestCase
         self::assertCount(self::shipped('core'), Pins::check());
     }
 
+    /** A pin that is not spread into the list would sit there as an array, not a closure. */
+    public function testEveryPinIsAClosure(): void
+    {
+        foreach (Pins::check() as $pin) {
+            self::assertInstanceOf(\Closure::class, $pin);
+        }
+    }
+
     /** The catalog functions of a package with status ship and doc written (spec/catalog/functions), as codegen picks them. */
     private static function shipped(string $package): int
     {
