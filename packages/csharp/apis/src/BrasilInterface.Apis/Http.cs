@@ -21,7 +21,7 @@ internal static class Http
     private const long MaxWait = int.MaxValue;
 
     /// <summary>The body of a 2xx or 404 reply is read up to this many bytes (DEC-340).</summary>
-    internal const int MaxBody = 10 * 1024 * 1024;
+    internal const int MaxBody = 32 * 1024 * 1024;
 
     // Strict: a byte that is not UTF-8 throws, so it is upstream and not a replacement character (DEC-341).
     private static readonly UTF8Encoding StrictUtf8 = new(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true);
@@ -139,12 +139,12 @@ internal static class Http
     /// <summary>Whether the body of a reply with this status is read: a 2xx, and a 404 that can carry the reason (DEC-340).</summary>
     internal static bool ReadsBody(int status) => status is (>= 200 and < 300) or 404;
 
-    /// <summary>The text of a read body: at most 10 MiB and valid UTF-8, else upstream (DEC-340, DEC-341). A byte order mark is kept: it is not JSON.</summary>
+    /// <summary>The text of a read body: at most 32 MiB and valid UTF-8, else upstream (DEC-340, DEC-341). A byte order mark is kept: it is not JSON.</summary>
     private static string TextOf(string fn, byte[] body)
     {
         if (body.Length > MaxBody)
         {
-            throw new BrasilInterfaceApiException(ApiErrorKind.Upstream, fn, "C-ERR-2", $"{fn}: reply body is over 10 MiB");
+            throw new BrasilInterfaceApiException(ApiErrorKind.Upstream, fn, "C-ERR-2", $"{fn}: reply body is over 32 MiB");
         }
 
         try

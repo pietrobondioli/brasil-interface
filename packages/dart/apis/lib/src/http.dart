@@ -29,7 +29,7 @@ const List<int> _retryStatus = [502, 503, 504];
 // Digits only. A count above the cap gives no wait (DEC-343).
 final RegExp _seconds = RegExp(r'^[0-9]+$');
 const int _maxWait = 2147483647; // seconds: the cap of DEC-343
-const int _maxBody = 10485760; // bytes, before decoding: DEC-340
+const int _maxBody = 33554432; // bytes, before decoding: DEC-340
 const List<String> _months = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', //
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', //
@@ -285,7 +285,7 @@ Future<Reply> _exchange(HttpClient http, Client c, String path) async {
         ErrorKind.upstream,
         c.fn,
         'C-ERR-2',
-        'the body is over 10 MiB',
+        'the body is over 32 MiB',
       );
     }
   }

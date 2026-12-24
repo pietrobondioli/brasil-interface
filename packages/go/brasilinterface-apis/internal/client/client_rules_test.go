@@ -11,19 +11,30 @@ import (
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/internal/client"
 )
 
-// maxBody is the 10 MiB limit of DEC-340, before decoding.
-const maxBody = 10 << 20
+// maxBody is the 32 MiB limit of DEC-340, before decoding.
+const maxBody = 32 << 20
 
-func TestBodyOverTenMiBIsUpstreamWithoutRetry(t *testing.T) { // DEC-340
+func TestBodyOverTheLimitIsUpstreamWithoutRetry(t *testing.T) { // DEC-340
 	t.Parallel()
-	big := "[" + strings.Repeat(" ", maxBody) + "]"
+	big := "[" + strings.Repeat(" ", maxBody-1) + "]" // one byte over the limit
 	for _, code := range []int{http.StatusOK, http.StatusNotFound} {
 		s, hits := server(t, status(code, nil, big))
 		_, err := newClient(t, s.URL).Body(t.Context(), "/")
 		if kindOf(err) != apis.KindUpstream || hits.Load() != 1 {
-			t.Errorf("status %d: body over 10 MiB = %v after %d requests; want upstream after 1",
-				code, err, hits.Load())
+			t.Errorf("status %d: body of %d bytes = %v after %d requests; want upstream after 1",
+				code, len(big), err, hits.Load())
 		}
+	}
+}
+
+func TestValidJSONBodyOf11MiBIsReadInFull(t *testing.T) { // DEC-340
+	t.Parallel()
+	big := "[" + strings.Repeat(" ", 11<<20) + "]"
+	s, hits := server(t, status(http.StatusOK, nil, big))
+	body, err := newClient(t, s.URL).Body(t.Context(), "/")
+	if err != nil || len(body) != len(big) || hits.Load() != 1 {
+		t.Errorf("valid JSON of %d bytes: got %d bytes, %v, after %d requests; want all of it, once",
+			len(big), len(body), err, hits.Load())
 	}
 }
 

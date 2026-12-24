@@ -58,12 +58,38 @@ fn a_truncated_body_is_a_network_error_after_two_retries() -> TestResult {
     Ok(())
 }
 
+/// The most body bytes a 2xx or 404 reply may have (DEC-340).
+const CAP: usize = 32 * 1024 * 1024;
+
 #[test]
-fn a_body_over_10_mib_is_upstream_and_is_not_asked_again() -> TestResult {
-    const MIB10: usize = 10 * 1024 * 1024;
-    let mut reply =
-        format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n", MIB10 + 1).into_bytes();
-    reply.extend(std::iter::repeat_n(b' ', MIB10 + 1));
+fn a_body_of_11_mib_is_read_in_full() -> TestResult {
+    // The state is at the very end, so it is read only if the whole body is.
+    let state = r#"{"id":33,"sigla":"RJ","nome":"Rio de Janeiro","regiao":{"id":3,"sigla":"SE","nome":"Sudeste"}}"#;
+    let body = format!("[{}{state}]", " ".repeat(11 * 1024 * 1024));
+    let reply = format!(
+        "HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n{body}",
+        body.len()
+    );
+    let (address, _) = fake(reply)?;
+    let states = ibge::list_states_with(at(address))?;
+    assert_eq!(states.len(), 1);
+    assert_eq!(states[0].uf, "RJ");
+    Ok(())
+}
+
+#[test]
+fn a_body_of_exactly_32_mib_is_read() -> TestResult {
+    let body = format!("[{}]", " ".repeat(CAP - 2));
+    let reply = format!("HTTP/1.1 200 OK\r\nContent-Length: {CAP}\r\n\r\n{body}");
+    let (address, _) = fake(reply)?;
+    assert_eq!(ibge::list_states_with(at(address))?.len(), 0);
+    Ok(())
+}
+
+#[test]
+fn a_body_over_32_mib_is_upstream_and_is_not_asked_again() -> TestResult {
+    let mut reply = format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n", CAP + 1).into_bytes();
+    reply.extend(std::iter::repeat_n(b' ', CAP + 1));
     let (address, lines) = fake(reply)?;
     let error = ibge::list_states_with(at(address)).err().ok_or("states")?;
     assert_eq!(error.kind, ApiErrorKind::Upstream);

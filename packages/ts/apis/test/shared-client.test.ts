@@ -113,9 +113,9 @@ describe("impossible HTTP dates (C-NET-3, DEC-344)", () => {
 });
 
 describe("reply body (C-ERR-2, DEC-340, DEC-341)", () => {
-  it("is taken at exactly 10 MiB", async () => {
+  it("is taken at exactly 32 MiB", async () => {
     const { baseUrl, close } = await serve((_, response) => {
-      response.end(`[${" ".repeat(10 * MIB - 2)}]`);
+      response.end(`[${" ".repeat(32 * MIB - 2)}]`);
     });
     try {
       expect(await ibge.listRegions({ baseUrl })).toEqual([]);
@@ -124,9 +124,20 @@ describe("reply body (C-ERR-2, DEC-340, DEC-341)", () => {
     }
   });
 
-  it("is refused above 10 MiB as upstream, with no retry", async () => {
+  it("returns a valid 11 MiB reply in full", async () => {
+    const { baseUrl, close } = await serve((_, response) => {
+      response.end(`[${" ".repeat(11 * MIB)}]`);
+    });
+    try {
+      expect(await ibge.listRegions({ baseUrl })).toEqual([]);
+    } finally {
+      close();
+    }
+  });
+
+  it("is refused one byte over 32 MiB as upstream, with no retry", async () => {
     const { baseUrl, seen, close } = await serve((_, response) => {
-      response.end(`[${" ".repeat(10 * MIB - 1)}]`);
+      response.end(`[${" ".repeat(32 * MIB - 1)}]`);
     });
     try {
       expect(await failure(ibge.listRegions({ baseUrl }))).toMatchObject({ kind: "upstream" });

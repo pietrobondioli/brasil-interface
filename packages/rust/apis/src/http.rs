@@ -17,7 +17,7 @@ const WAITS: [Duration; 2] = [Duration::from_secs(1), Duration::from_secs(2)];
 const NOT_FOUND: u16 = 404;
 const BAD_REQUEST: u16 = 400;
 /// The most body bytes a 2xx or 404 reply may have (DEC-340).
-const MAX_BODY: u64 = 10 * 1024 * 1024;
+const MAX_BODY: u64 = 32 * 1024 * 1024;
 /// The longest wait a `Retry-After` gives, in seconds (DEC-343).
 const MAX_WAIT: u64 = 2_147_483_647;
 /// Characters that C-NET-2 allows and `http::Uri` refuses: each goes out percent-encoded (DEC-348).
@@ -255,7 +255,7 @@ impl Client {
     fn body(&self, error: &ureq::Error) -> (ApiError, bool) {
         if matches!(error, ureq::Error::BodyExceedsLimit(_)) {
             return (
-                self.error(ApiErrorKind::Upstream, "the reply is over 10 MiB"),
+                self.error(ApiErrorKind::Upstream, "the reply is over 32 MiB"),
                 false,
             );
         }

@@ -37,7 +37,9 @@ URL_CHARACTERS: Final = re.compile(r"[!-\[\]-~]+")
 DIGITS: Final = re.compile(r"[0-9]+")
 MAX_WAIT: Final = 2_147_483_647  # the largest Retry-After wait, in seconds (DEC-343)
 DEADLINE_PASSED: Final = "the deadline has passed"
-MAX_BODY: Final = 10_485_760  # a 2xx or 404 body over this, before decoding, is upstream (DEC-340)
+# A 2xx or 404 body over 32 MiB, before decoding, is upstream (DEC-340).
+MAX_BODY: Final = 33_554_432
+MAX_SAFE_INTEGER: Final = 2**53 - 1  # the largest integer a reply may carry as a count (C-ERR-2)
 NOT_FOUND_OR_OK: Final = (*SUCCESS, NOT_FOUND_STATUS)
 MONTHS: Final = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 FULL_YEAR_DIGITS: Final = 4
@@ -268,9 +270,9 @@ def _interrupt(sock: socket.socket) -> None:
 
 
 def _text(fn: str, body: bytes) -> str:
-    """Return a reply body as UTF-8, or raise upstream when it is over 10 MiB or not UTF-8."""
+    """Return a reply body as UTF-8, or raise upstream when it is over 32 MiB or not UTF-8."""
     if len(body) > MAX_BODY:
-        msg = f"{fn}: the body is over 10 MiB"
+        msg = f"{fn}: the body is over 32 MiB"
         raise BrasilInterfaceApiError(ApiErrorKind.UPSTREAM, fn, msg, rule="C-ERR-2")
     try:
         return body.decode("utf-8")

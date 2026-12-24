@@ -28,7 +28,15 @@ final class HttpServerTest extends TestCase
     public function testABodyOfExactlyTheLimitIsRead(): void
     {
         $client = Http::client('x.y', 'https://d', self::$base, 10, null);
-        self::assertSame(10485760, strlen(Http::get($client, '/exact200')->body));
+        self::assertSame(33554432, strlen(Http::get($client, '/exact200')->body));
+    }
+
+    /** A valid JSON reply above the old 10 MiB limit, under the new one, is returned in full (DEC-340). */
+    public function testAValidJsonReplyOf11MibIsReturnedInFull(): void
+    {
+        $client = Http::client('x.y', 'https://d', self::$base, 10, null);
+        // The body is `["` + 11 MiB + `"]`.
+        self::assertSame(11 * 1048576 + 4, strlen(Http::get($client, '/json11')->body));
     }
 
     public function testA404BodyIsReadWithTheSameLimit(): void
@@ -186,7 +194,7 @@ final class HttpServerTest extends TestCase
         <?php
         file_put_contents((string) getenv('BI_LOG'), $_SERVER['REQUEST_URI'] . "\n", FILE_APPEND);
         $path = (string) parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-        $big = str_repeat('a', 10485761);
+        $big = str_repeat('a', 33554433);
         if (\in_array($path, ['/stall429', '/stall500'], true)) {
             http_response_code($path === '/stall429' ? 429 : 500);
             header('Retry-After: 7');
@@ -209,7 +217,8 @@ final class HttpServerTest extends TestCase
             return true;
         }
         $reply = match ($path) {
-            '/exact200' => [200, str_repeat('a', 10485760)],
+            '/exact200' => [200, str_repeat('a', 33554432)],
+            '/json11' => [200, '["' . str_repeat('a', 11 * 1048576) . '"]'],
             '/big200' => [200, $big],
             '/big404' => [404, $big],
             '/big500' => [500, $big],

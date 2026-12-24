@@ -352,7 +352,7 @@ class HttpTest {
 
   @Test
   void bodyOverTheLimitOn2xxIsUpstreamWithoutRetry() throws Exception {
-    int size = 10 * 1024 * 1024 + 1;
+    int size = 32 * 1024 * 1024 + 1;
     LocalServer.Script big =
         out -> {
           out.write(
@@ -367,8 +367,26 @@ class HttpTest {
   }
 
   @Test
+  void validJsonBodyOverTenMegabytesIsReadInFull() throws Exception {
+    String json = "\"" + "a".repeat(11 * 1024 * 1024) + "\"";
+    byte[] body = json.getBytes(StandardCharsets.US_ASCII);
+    LocalServer.Script big =
+        out -> {
+          out.write(
+              ("HTTP/1.1 200 OK\r\nContent-Length: " + body.length + "\r\n\r\n")
+                  .getBytes(StandardCharsets.US_ASCII));
+          out.write(body);
+        };
+    try (LocalServer server = new LocalServer(big)) {
+      // The parsed string has no quotes; its length shows it came in full.
+      Object value = Http.getJson(client(server.url(), TWO_SECONDS), "/x");
+      assertEquals(11 * 1024 * 1024, ((String) value).length());
+      assertEquals(1, server.connections());
+    }
+  }
+
   void bodyOfTheLimitExactlyIsRead() throws Exception {
-    int size = 10 * 1024 * 1024;
+    int size = 32 * 1024 * 1024;
     LocalServer.Script exact =
         out -> {
           out.write(
@@ -384,7 +402,7 @@ class HttpTest {
   @Test
   void bigOr404BodyOverTheLimitIsUpstreamAndNonUtf8IsUpstream() throws Exception {
     // A 404 body is read too (DEC-340), so over the limit it is upstream, not not_found.
-    int size = 10 * 1024 * 1024 + 1;
+    int size = 32 * 1024 * 1024 + 1;
     LocalServer.Script big404 =
         out -> {
           out.write(

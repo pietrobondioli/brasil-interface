@@ -10,7 +10,7 @@ namespace BrasilInterface.Apis.Tests;
 /// <summary>The shared network rules (DEC-340 to DEC-350) and the identifier rules (DEC-342, DEC-345).</summary>
 public class NetworkTests
 {
-    private const int Limit = 10 * 1024 * 1024;
+    private const int Limit = 32 * 1024 * 1024;
 
     private static Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> Bytes(int status, byte[] body) =>
         (_, _) => Task.FromResult(new HttpResponseMessage((HttpStatusCode)status) { Content = new ByteArrayContent(body) });
@@ -35,6 +35,14 @@ public class NetworkTests
     public async Task A2xxBodyOfExactlyTheLimitIsRead()
     {
         using var script = new Script(Bytes(200, JsonList(Limit)));
+        Assert.Empty(await Ibge.ListRegionsAsync(null, script.Http));
+    }
+
+    [Fact]
+    public async Task AValidJsonBodyOf11MiBIsReadInFull()
+    {
+        // A cut-short read would not parse, so an empty list here means the whole body came.
+        using var script = new Script(Bytes(200, JsonList(11 * 1024 * 1024)));
         Assert.Empty(await Ibge.ListRegionsAsync(null, script.Http));
     }
 

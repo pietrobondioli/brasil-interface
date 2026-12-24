@@ -335,7 +335,7 @@ final class Http {
     }
     ByteBuffer body = raw.body();
     if (body == null) {
-      throw error(ApiErrorKind.UPSTREAM, fn, "C-ERR-2", "reply body is over 10 MiB");
+      throw error(ApiErrorKind.UPSTREAM, fn, "C-ERR-2", "reply body is over 32 MiB");
     }
     try {
       String text = StandardCharsets.UTF_8.newDecoder().decode(body).toString();

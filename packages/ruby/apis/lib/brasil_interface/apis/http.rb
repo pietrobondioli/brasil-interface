@@ -15,7 +15,7 @@ module BrasilInterface
       DEFAULT_TIMEOUT = 10 # seconds
       LONGEST_TIMEOUT = 1_000_000_000 # seconds; a longer timeout is clamped (C-NET-2)
       MAX_WAIT = 2_147_483_647 # the largest Retry-After wait, in seconds (DEC-343)
-      MAX_BODY = 10_485_760 # a 2xx or 404 body over this, before decoding, is upstream (DEC-340)
+      MAX_BODY = 33_554_432 # a 2xx or 404 body over this, before decoding, is upstream (DEC-340)
       WAITS = [1, 2].freeze # seconds before the first and the second retry (C-NET-3)
       RETRY_STATUS = [502, 503, 504].freeze
       # Printable ASCII and not only spaces: a line break would start another header (C-NET-2).
@@ -221,7 +221,7 @@ module BrasilInterface
         catch(:reply) { http.request(request) { |response| throw :reply, reply_of(fn, response) } }
       end
 
-      # The reply of a response. Only a 2xx or 404 body is read, up to 10 MiB, and it must be UTF-8 (DEC-340, DEC-341).
+      # The reply of a response. Only a 2xx or 404 body is read, up to 32 MiB, and it must be UTF-8 (DEC-340, DEC-341).
       def reply_of(fn, response)
         status = response.code.to_i
         retry_after = response["retry-after"]
@@ -230,7 +230,7 @@ module BrasilInterface
         body = "".b
         response.read_body do |chunk|
           body << chunk
-          raise ApiError.new(:upstream, fn, "C-ERR-2", "#{fn}: the body is over 10 MiB") if body.bytesize > MAX_BODY
+          raise ApiError.new(:upstream, fn, "C-ERR-2", "#{fn}: the body is over 32 MiB") if body.bytesize > MAX_BODY
         end
         text = text(body) || raise(ApiError.new(:upstream, fn, "C-ERR-2", "#{fn}: the body is not UTF-8"))
         Reply.new(status:, retry_after:, text:)

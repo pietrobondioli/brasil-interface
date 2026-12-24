@@ -9,9 +9,9 @@ defmodule BrasilInterface.Apis.HttpReplyTest do
   alias BrasilInterface.Apis.Http
   alias BrasilInterface.Apis.Transport
 
-  @limit 10 * 1024 * 1024
+  @limit 32 * 1024 * 1024
 
-  test "a 2xx body over 10 MiB is upstream, with no retry (DEC-340)" do
+  test "a 2xx body over 32 MiB is upstream, with no retry (DEC-340)" do
     body = String.duplicate("a", @limit + 1)
     {result, targets} = get_from(fn _target -> response("200 OK", body) end)
 
@@ -19,14 +19,22 @@ defmodule BrasilInterface.Apis.HttpReplyTest do
     assert length(targets) == 1
   end
 
-  test "a 2xx body of exactly 10 MiB is read (DEC-340)" do
+  test "a valid 11 MiB reply is read in full (DEC-340)" do
+    body = "[\"" <> String.duplicate("a", 11 * 1024 * 1024 - 4) <> "\"]"
+    {result, targets} = get_from(fn _target -> response("200 OK", body) end)
+
+    assert size_of(result) == byte_size(body)
+    assert length(targets) == 1
+  end
+
+  test "a 2xx body of exactly 32 MiB is read (DEC-340)" do
     body = String.duplicate("a", @limit)
     {result, _targets} = get_from(fn _target -> response("200 OK", body) end)
 
     assert size_of(result) == @limit
   end
 
-  test "a 404 body over 10 MiB is upstream, not not_found, and is not retried (DEC-340)" do
+  test "a 404 body over 32 MiB is upstream, not not_found, and is not retried (DEC-340)" do
     body = String.duplicate("a", @limit + 1)
     {result, targets} = get_from(fn _target -> response("404 Not Found", body) end)
 
@@ -70,7 +78,7 @@ defmodule BrasilInterface.Apis.HttpReplyTest do
     assert length(targets) == 1
   end
 
-  test "a 2xx body that never ends is cut off at 10 MiB, and its connection is closed (DEC-340)" do
+  test "a 2xx body that never ends is cut off at 32 MiB, and its connection is closed (DEC-340)" do
     parent = self()
     head = "HTTP/1.1 200 OK\r\nContent-Length: 1000000000000\r\nConnection: close\r\n\r\n"
     server = spawn(fn -> endless_server(parent, head, 0) end)

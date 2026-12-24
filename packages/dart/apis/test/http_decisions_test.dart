@@ -1,7 +1,9 @@
 // The shared client's decisions 340 to 350, on a local socket: the body limit,
 // the Retry-After forms, the base URL and the length caps.
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:brasil_interface_apis/bcb_focus.dart' as bcb_focus;
 import 'package:brasil_interface_apis/bcb_ptax.dart' as bcb_ptax;
@@ -16,7 +18,7 @@ import 'http_support.dart';
 
 void main() {
   group('shared client, decisions 340 to 350', () {
-    const tenMib = 10 * 1024 * 1024; // DEC-340: 10 MiB, before decoding
+    const cap = 32 * 1024 * 1024; // DEC-340: 32 MiB, before decoding
 
     test(
       'a 2xx body that is not UTF-8 is upstream, sent once (DEC-341)',
@@ -34,18 +36,34 @@ void main() {
       },
     );
 
-    test('a 2xx body over 10 MiB is upstream, sent once (DEC-340)', () async {
-      final bytes = [0x5b, ...List.filled(tenMib, 0x20), 0x5d];
-      final server = await serve(bytes: bytes);
-      final e = await failure(ibge.listRegions(baseUrl: '${server.url}'));
-      expect(e.kind, ErrorKind.upstream);
-      expect(server.requests(), 1);
+    test('a valid JSON reply of 11 MiB is read in full (DEC-340)', () async {
+      final list = ['a' * (11 * 1024 * 1024)];
+      final server = await serve(bytes: utf8.encode(jsonEncode(list)));
+      final c = clientOf(
+        'x.y',
+        'https://h',
+        baseUrl: '${server.url}',
+        timeout: const Duration(seconds: 30),
+      );
+      expect(await getJson(c, '/x'), list);
     });
 
     test(
-      'a 404 body over 10 MiB is upstream, not not_found (DEC-340)',
+      'a 2xx body one byte over 32 MiB is upstream, sent once (DEC-340)',
       () async {
-        final bytes = [0x5b, ...List.filled(tenMib, 0x20), 0x5d];
+        // The body is cap + 1 bytes: one over the limit.
+        final bytes = Uint8List(cap + 1)..fillRange(0, cap + 1, 0x20);
+        final server = await serve(bytes: bytes);
+        final e = await failure(ibge.listRegions(baseUrl: '${server.url}'));
+        expect(e.kind, ErrorKind.upstream);
+        expect(server.requests(), 1);
+      },
+    );
+
+    test(
+      'a 404 body one byte over 32 MiB is upstream, not not_found (DEC-340)',
+      () async {
+        final bytes = Uint8List(cap + 1)..fillRange(0, cap + 1, 0x20);
         final server = await serve(status: 404, bytes: bytes);
         final e = await failure(ibge.listStates(baseUrl: '${server.url}'));
         expect(e.kind, ErrorKind.upstream);

@@ -36,7 +36,7 @@ const RETRY_STATUS = [502, 503, 504];
 /** The longest wait a `Retry-After` gives, in seconds (DEC-343). */
 const MAX_WAIT = 2_147_483_647;
 /** The most body bytes a 2xx reply may have (DEC-340). */
-const MAX_BODY = 10 * 1024 * 1024;
+const MAX_BODY = 32 * 1024 * 1024;
 /**
  * `URL` alone also takes `https:host`, `https:///host`, spaces and line breaks. The path goes at the end: no `?`, `#` or
  * backslash (DEC-348). The characters are written out, not as ranges, and there is no `i` flag: it folds U+017F and
@@ -222,7 +222,7 @@ async function bodyOf(fn: string, response: Response): Promise<string> {
     size += part.value.byteLength;
     if (size > MAX_BODY) {
       await reader?.cancel();
-      throw new BrasilInterfaceApiError("upstream", fn, `${fn}: the reply is over 10 MiB`, {
+      throw new BrasilInterfaceApiError("upstream", fn, `${fn}: the reply is over 32 MiB`, {
         rule: "C-ERR-2",
       });
     }

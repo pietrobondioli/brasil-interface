@@ -20,7 +20,8 @@ from brasil_interface_apis.http import Client, client_of, get, get_json
 from tests.support import MAX_SECONDS, Answer, Serve, client, failure
 
 SKEW: Final = 2  # seconds of clock drift the date test allows
-BODY_LIMIT: Final = 10_485_760  # 10 MiB: a 2xx body over this is upstream (DEC-340)
+MIB: Final = 1024 * 1024
+BODY_LIMIT: Final = 32 * MIB  # a 2xx body over this is upstream (DEC-340)
 WAIT: Final = 30  # the Retry-After seconds the 429 test sends
 TRICKLE_BYTES: Final = 30  # the body of the trickle test, one byte at a time
 TRICKLE_GAP: Final = 0.1  # seconds between bytes: under the socket timeout, so the deadline cuts
@@ -181,9 +182,23 @@ def test_a_body_that_is_not_utf8_raises_upstream_without_retry(serve: Serve) -> 
 
 
 @pytest.mark.usefixtures("no_waits")
-def test_a_body_over_10_mib_raises_upstream_without_retry(serve: Serve) -> None:
-    """DEC-340: a 2xx or 404 body over 10 MiB is upstream, sent once."""
-    big = b"[" + b" " * BODY_LIMIT + b"]"
+def test_a_valid_reply_of_11_mib_is_read_in_full(serve: Serve) -> None:
+    """DEC-340: 11 MiB is under the 32 MiB cap, so the whole reply is read and parsed."""
+    base, _ = serve([Answer(200, b"[" + b" " * (11 * MIB) + b"]")])
+    assert get_json(client(base), "/x") == []
+
+
+@pytest.mark.usefixtures("no_waits")
+def test_a_body_of_exactly_32_mib_is_read(serve: Serve) -> None:
+    """DEC-340: the cap itself is taken."""
+    base, _ = serve([Answer(200, b"[" + b" " * (BODY_LIMIT - 2) + b"]")])
+    assert get_json(client(base), "/x") == []
+
+
+@pytest.mark.usefixtures("no_waits")
+def test_a_body_one_byte_over_32_mib_raises_upstream_without_retry(serve: Serve) -> None:
+    """DEC-340: a 2xx or 404 body one byte over 32 MiB is upstream, sent once."""
+    big = b"[" + b" " * (BODY_LIMIT - 1) + b"]"
     base, recorder = serve([Answer(200, big)])
     assert failure(lambda: get(client(base), "/x")).kind is ApiErrorKind.UPSTREAM
     assert len(recorder.requests) == 1

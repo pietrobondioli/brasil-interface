@@ -19,7 +19,7 @@ final class Http
     private const USER_AGENT = '/\A *[!-~][ -~]*\z/';
     private const SECONDS = '/\A[0-9]+\z/';
     /** The body limit of a 2xx or 404 reply, before decoding (DEC-340). */
-    private const MAX_BODY = 10485760;
+    private const MAX_BODY = 33554432;
     /** The longest wait a Retry-After gives, in whole seconds (DEC-343). */
     private const MAX_WAIT = 2147483647;
     /**
@@ -305,7 +305,7 @@ final class Http
             return new Reply($status, '', $retryAfterHeader);
         }
         if ($tooBig) {
-            throw self::upstream($client->fn, 'reply body is over 10 MiB');
+            throw self::upstream($client->fn, 'reply body is over 32 MiB');
         }
         if ($done !== true) {
             $kind = \curl_errno($curl) === CURLE_OPERATION_TIMEDOUT ? ApiErrorKind::Timeout : ApiErrorKind::Network;
