@@ -62,7 +62,7 @@ Registros (mesmo nome dos campos em todas as linguagens, depois da geração do 
 | `state.R10` | Fuso `-05:00`: AC. A parte do AM a oeste da linha de R11 também é `-05:00` | getTimezone | `lei-12876-2013` (art. 1º, alínea e, itens 1 e 2) | official | read |
 | `state.R11` | O AM tem dois fusos, divididos pela linha que parte de Tabatinga e vai a Porto Acre. Como não há tabela de municípios desse trecho, `getTimezone("AM")` levanta `unsupported` (DEC-118) | getTimezone | `lei-12876-2013` (art. 1º, alíneas c e e); DEC-118 | official | read |
 | `state.R12` | `getTimezone` devolve o deslocamento de Greenwich como texto `-HH:MM`: `-03:00`, `-04:00` ou `-05:00`. Não é nome de fuso IANA | getTimezone | C-SIG-2; DEC-118 | convention | n/a |
-| `state.R13` | Cada UF tem a capital da tabela de capitais abaixo, conforme o campo Capital da página da UF no IBGE Cidades e Estados. Os nomes conferem com o DTB 2025 | getCapital | `ibge-cidades-e-estados` (campo Capital das 27 páginas) | official | read |
+| `state.R13` | Cada UF tem a capital da coluna `capital` de `data.states`, conforme o campo Capital da página da UF no IBGE Cidades e Estados. Os nomes conferem com o DTB 2025 | getCapital | `ibge-cidades-e-estados` (campo Capital das 27 páginas) | official | read |
 
 Tabela de UFs (R1, R2, R3, R8 a R11). O fuso é o deslocamento de Greenwich:
 

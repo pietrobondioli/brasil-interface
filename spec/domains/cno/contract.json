@@ -46,7 +46,7 @@
       "id": "cno.R2",
       "text": {
         "pt-BR": "Os separadores são `.`, `/`, `-` e espaço, em qualquer posição. Qualquer outro caractere torna o valor inválido",
-        "en": "The separators are `.`, `/`, `-` and space, at any position. Any other character makes the value invalid"
+        "en": "Separators are `.`, `/`, `-` and space, at any position. Any other character makes the value invalid"
       },
       "provenance": "convention",
       "sources": []

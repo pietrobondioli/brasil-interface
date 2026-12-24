@@ -36,7 +36,7 @@
       "id": "creditCard.R1",
       "text": {
         "pt-BR": "Depois da normalização, o valor tem de 12 a 19 dígitos ASCII",
-        "en": "After normalisation the value has 12 to 19 ASCII digits"
+        "en": "After normalisation, the value has 12 to 19 ASCII digits"
       },
       "provenance": "consensus",
       "sources": [
