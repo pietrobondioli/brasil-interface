@@ -8,8 +8,8 @@ public class PixKeyTests
     [Theory]
     [InlineData("+5511987654321", "phone")]
     [InlineData("pix@bcb.gov.br", "email")]
-    [InlineData("52998224725", "cpf")]
-    [InlineData("11222333000181", "cnpj")]
+    [InlineData("72424561770", "cpf")]
+    [InlineData("18256702000104", "cnpj")]
     [InlineData("123e4567-e89b-12d3-a456-426614174000", "random")]
     public void GetInfoGivesTheTypeOfAValidKey(string value, string type) =>
         Assert.Equal(type, PixKey.GetInfo(value).Type);
@@ -17,7 +17,7 @@ public class PixKeyTests
     [Theory]
     [InlineData("+5523987654321")]
     [InlineData("52998225725")]
-    [InlineData("11222333000191")]
+    [InlineData("18256702000114")]
     [InlineData("1234567890123a")]
     [InlineData("11111111111")]
     [InlineData("a@@b")]

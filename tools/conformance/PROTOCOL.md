@@ -5,7 +5,7 @@ Every language package ships one eval program. The shared runner (`run.py`) and 
 Request:
 
 ```json
-{"fn": "cpf.format", "args": ["52998224725"], "options": {"obfuscate": true}}
+{"fn": "cpf.format", "args": ["72424561770"], "options": {"obfuscate": true}}
 ```
 
 Response, exactly one key besides nothing else:

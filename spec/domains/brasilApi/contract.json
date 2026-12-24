@@ -1002,12 +1002,12 @@
       "id": "brasilApi.cnpj.0001",
       "fn": "brasilApi.cnpj",
       "args": [
-        "00.000.000/0001-91"
+        "50.926.201/0001-92"
       ],
       "options": {},
       "expect": {
         "returns": {
-          "cnpj": "00000000000191",
+          "cnpj": "50926201000192",
           "legalName": "BANCO DO BRASIL SA",
           "tradeName": "DIRECAO GERAL",
           "status": "ATIVA",
@@ -2893,7 +2893,7 @@
       "id": "brasilApi.cnpj.0004",
       "fn": "brasilApi.cnpj",
       "args": [
-        "00.000.000/0001-91                                                                                                                                                                                                                                                "
+        "50.926.201/0001-92                                                                                                                                                                                                                                                "
       ],
       "options": {},
       "expect": {

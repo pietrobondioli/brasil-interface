@@ -7,8 +7,8 @@ public class NormaliseTests
     [Fact]
     public void TrimsUnicodeWhiteSpaceButNotByteOrderMark()
     {
-        Assert.True(Cpf.IsValid(" 52998224725　"));
-        Assert.False(Cpf.IsValid("﻿52998224725"));
+        Assert.True(Cpf.IsValid(" 72424561770　"));
+        Assert.False(Cpf.IsValid("﻿72424561770"));
     }
 
     [Fact]
@@ -18,12 +18,12 @@ public class NormaliseTests
         const string notWhiteSpace = "\u0008\u000E\u0084\u0086\u00A1\u167F\u1FFF\u200B\u202A\u2030\u205E\u2FFF\u3001\uFEFF";
         foreach (char c in whiteSpace)
         {
-            Assert.True(Cpf.IsValid(c + "52998224725" + c), $"U+{(int)c:X4} should be trimmed");
+            Assert.True(Cpf.IsValid(c + "72424561770" + c), $"U+{(int)c:X4} should be trimmed");
         }
 
         foreach (char c in notWhiteSpace)
         {
-            Assert.False(Cpf.IsValid(c + "52998224725"), $"U+{(int)c:X4} should not be trimmed");
+            Assert.False(Cpf.IsValid(c + "72424561770"), $"U+{(int)c:X4} should not be trimmed");
         }
     }
 
@@ -36,7 +36,7 @@ public class NormaliseTests
     [Fact]
     public void LengthCapCountsCodePointsBeforeTrim()
     {
-        string padded = new string(' ', 300) + "52998224725";
+        string padded = new string(' ', 300) + "72424561770";
         Assert.False(Cpf.IsValid(padded));
         Assert.Throws<BrasilInterfaceException>(() => Cpf.Parse(padded));
     }

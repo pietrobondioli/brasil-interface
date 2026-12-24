@@ -14,7 +14,7 @@ func TestMainAnswersStdinAndExitsOnAReadError(t *testing.T) {
 	oldIn, oldOut, oldErr, oldExit := os.Stdin, os.Stdout, os.Stderr, exit
 	t.Cleanup(func() { os.Stdin, os.Stdout, os.Stderr, exit = oldIn, oldOut, oldErr, oldExit })
 
-	got, code := runMain(t, `{"fn":"cpf.isValid","args":["52998224725"]}`+"\n")
+	got, code := runMain(t, `{"fn":"cpf.isValid","args":["72424561770"]}`+"\n")
 	if got != `{"returns":true}`+"\n" || code != -1 {
 		t.Fatalf("main = %q, exit %d; want the response and no exit", got, code)
 	}

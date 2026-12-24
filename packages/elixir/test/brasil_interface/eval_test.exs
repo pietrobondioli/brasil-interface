@@ -10,7 +10,7 @@ defmodule BrasilInterface.EvalTest do
   end
 
   test "returns, errors and crashes follow the protocol" do
-    assert respond(%{fn: "cpf.isValid", args: ["52998224725"]}) == %{"returns" => true}
+    assert respond(%{fn: "cpf.isValid", args: ["72424561770"]}) == %{"returns" => true}
 
     assert %{
              "error" => %{"kind" => "invalid_input", "function" => "cpf.format"}
@@ -29,7 +29,7 @@ defmodule BrasilInterface.EvalTest do
   end
 
   test "an option the function does not take is invalid_argument" do
-    assert respond(%{fn: "cpf.isValid", args: ["52998224725"], options: %{mode: "strict"}}) == %{
+    assert respond(%{fn: "cpf.isValid", args: ["72424561770"], options: %{mode: "strict"}}) == %{
              "error" => %{
                "kind" => "invalid_argument",
                "function" => "cpf.isValid",
@@ -46,10 +46,10 @@ defmodule BrasilInterface.EvalTest do
     assert error["message"] =~ "cpf.format"
 
     assert %{"error" => %{"field" => "obfuscate"}} =
-             respond(%{fn: "cpf.format", args: ["52998224725"], options: %{obfuscate: "yes"}})
+             respond(%{fn: "cpf.format", args: ["72424561770"], options: %{obfuscate: "yes"}})
 
     assert %{"error" => %{"field" => "options"}} =
-             respond(%{fn: "cpf.format", args: ["52998224725"], options: "obfuscate"})
+             respond(%{fn: "cpf.format", args: ["72424561770"], options: "obfuscate"})
   end
 
   test "a record argument that is not an object names its parameter" do
@@ -63,7 +63,7 @@ defmodule BrasilInterface.EvalTest do
   test "a non-option key on a function with options is invalid_argument" do
     assert %{
              "error" => %{"kind" => "invalid_argument", "function" => "cpf.format"}
-           } = respond(%{fn: "cpf.format", args: ["52998224725"], options: %{nope: 1}})
+           } = respond(%{fn: "cpf.format", args: ["72424561770"], options: %{nope: 1}})
   end
 
   test "numbers are not values: predicates are false" do
@@ -82,7 +82,7 @@ defmodule BrasilInterface.EvalTest do
   end
 
   test "a null options object is no options, and a whole float is its integer (DEC-334, DEC-336)" do
-    assert respond(%{fn: "cpf.isValid", args: ["52998224725"], options: nil}) == %{
+    assert respond(%{fn: "cpf.isValid", args: ["72424561770"], options: nil}) == %{
              "returns" => true
            }
 
@@ -97,7 +97,7 @@ defmodule BrasilInterface.EvalTest do
   end
 
   test "more arguments than the function takes are refused" do
-    assert respond(%{fn: "cpf.isValid", args: ["52998224725", "x"]}) == %{
+    assert respond(%{fn: "cpf.isValid", args: ["72424561770", "x"]}) == %{
              "refused" => "cpf.isValid takes 1 arguments, got 2"
            }
   end

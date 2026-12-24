@@ -6,14 +6,14 @@ describe("pixKey.isValid", () => {
   it("accepts a key of each type", () => {
     expect(pixKey.isValid("+5511987654321")).toBe(true);
     expect(pixKey.isValid("pix@example.com")).toBe(true);
-    expect(pixKey.isValid("52998224725")).toBe(true);
-    expect(pixKey.isValid("11222333000181")).toBe(true);
+    expect(pixKey.isValid("72424561770")).toBe(true);
+    expect(pixKey.isValid("18256702000104")).toBe(true);
     expect(pixKey.isValid("123e4567-e89b-12d3-a456-426614174000")).toBe(true);
   });
 
   it("refuses a value that matches no type", () => {
     expect(pixKey.isValid("abc")).toBe(false);
-    expect(pixKey.isValid("52998224726")).toBe(false);
+    expect(pixKey.isValid("72424561771")).toBe(false);
     expect(pixKey.isValid("+5501987654321")).toBe(false);
   });
 

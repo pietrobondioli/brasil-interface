@@ -81,9 +81,9 @@ SHAPE_CASES: Final[list[tuple[Call, str]]] = [
         ),  # the code has 7 digits, not 8
     ),
     (
-        lambda url: brasil_api.cnpj("00000000000191", base_url=url),
+        lambda url: brasil_api.cnpj("50926201000192", base_url=url),
         (
-            '{"cnpj": "00000000000191", "razao_social": "X", "nome_fantasia": "",'
+            '{"cnpj": "50926201000192", "razao_social": "X", "nome_fantasia": "",'
             ' "descricao_situacao_cadastral": "ATIVA", "data_inicio_atividade": null,'
             ' "municipio": "B", "uf": "DF", "cep": "1234567"}'
         ),  # the zip code has 7 digits, not 8

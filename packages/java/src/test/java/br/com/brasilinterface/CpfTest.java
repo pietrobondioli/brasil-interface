@@ -15,22 +15,22 @@ import org.junit.jupiter.api.Test;
 class CpfTest {
   @Test
   void acceptsMaskedAndCanonicalForms() {
-    assertTrue(Cpf.isValid("529.982.247-25"));
-    assertTrue(Cpf.isValid("52998224725"));
-    assertFalse(Cpf.isValid("52998224726"));
+    assertTrue(Cpf.isValid("724.245.617-70"));
+    assertTrue(Cpf.isValid("72424561770"));
+    assertFalse(Cpf.isValid("72424561771"));
     assertFalse(Cpf.isValid("11111111111"));
   }
 
   @Test
   void formatsWithMaskAndObfuscates() {
-    assertEquals("529.982.247-25", Cpf.format("52998224725"));
-    assertEquals("***.982.247-**", Cpf.format("52998224725", Cpf.FormatOptions.obfuscate()));
+    assertEquals("724.245.617-70", Cpf.format("72424561770"));
+    assertEquals("***.245.617-**", Cpf.format("72424561770", Cpf.FormatOptions.obfuscate()));
   }
 
   @Test
   void badShapeIsInvalidInputNamingTheFunction() {
     BrasilInterfaceException e =
-        assertThrows(BrasilInterfaceException.class, () -> Cpf.format("529.982.247"));
+        assertThrows(BrasilInterfaceException.class, () -> Cpf.format("724.245.617"));
     assertEquals(ErrorKind.INVALID_INPUT, e.getKind());
     assertEquals("cpf.format", e.getFunction());
   }
@@ -57,7 +57,7 @@ class CpfTest {
   @Test
   void getInfoRejectsWrongCheckDigits() {
     BrasilInterfaceException e =
-        assertThrows(BrasilInterfaceException.class, () -> Cpf.getInfo("52998224726"));
+        assertThrows(BrasilInterfaceException.class, () -> Cpf.getInfo("72424561771"));
     assertEquals(ErrorKind.INVALID_CHECK_DIGIT, e.getKind());
     assertEquals("cpf.getInfo", e.getFunction());
     assertEquals("cpf.R4", e.getRule());
@@ -66,7 +66,7 @@ class CpfTest {
   @Test
   void getInfoNamesTheFirstCheckDigitThatIsWrong() {
     BrasilInterfaceException e =
-        assertThrows(BrasilInterfaceException.class, () -> Cpf.getInfo("52998224735"));
+        assertThrows(BrasilInterfaceException.class, () -> Cpf.getInfo("72424561735"));
     assertEquals("cpf.R3", e.getRule());
   }
 
@@ -74,13 +74,13 @@ class CpfTest {
   void nullOptionsMeanTheDefaults() {
     BiFunction<String, Cpf.FormatOptions, String> format = Cpf::format;
     Function<Cpf.GenerateOptions, String> generate = Cpf::generate;
-    assertEquals("529.982.247-25", format.apply("52998224725", null));
+    assertEquals("724.245.617-70", format.apply("72424561770", null));
     assertTrue(Cpf.isValid(generate.apply(null)));
   }
 
   @Test
   void rejectsWrongFirstCheckDigit() {
-    assertFalse(Cpf.isValid("52998224735"));
+    assertFalse(Cpf.isValid("72424561735"));
   }
 
   @Test

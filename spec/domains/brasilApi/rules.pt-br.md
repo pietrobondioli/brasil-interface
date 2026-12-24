@@ -79,7 +79,7 @@ Os identificadores passam pela normalização do C-NORM-1 ao C-NORM-8 antes de q
 
 | Entrada | Função | Resultado | Regras | Tipo da fonte do caso | Fonte |
 |---|---|---|---|---|---|
-| `00.000.000/0001-91` | cnpj | `CnpjInfo` com `legalName` `BANCO DO BRASIL SA` | R3, R4 | secondary | fixture `cnpj-banco-do-brasil` (live) |
+| `50.926.201/0001-92` | cnpj | `CnpjInfo` com `legalName` `BANCO DO BRASIL SA` | R3, R4 | secondary | fixture `cnpj-banco-do-brasil` (live) |
 | `85-359-0277-5` | isbn | `IsbnBook` com `isbn` `9788535902778` | R11, R12 | secondary | fixture `isbn-8535902775` (live) |
 | `11` | ddd | `DddInfo` com `state` `SP` | R6, R7 | secondary | fixture `ddd-11` (live) |
 | `2026` | holidays | 9 feriados nacionais, por data | R8, R9 | secondary | fixture `feriados-2026` (live) |

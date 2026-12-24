@@ -59,7 +59,7 @@ final class BrasilApiTest extends TestCase
      */
     public static function calls(): iterable
     {
-        yield 'cnpj' => [fn() => BrasilApi::cnpj('00000000000191', baseUrl: self::BASE, timeout: 5, userAgent: 'x/1'), fn() => BrasilApi::cnpj('00000000000191')];
+        yield 'cnpj' => [fn() => BrasilApi::cnpj('50926201000192', baseUrl: self::BASE, timeout: 5, userAgent: 'x/1'), fn() => BrasilApi::cnpj('50926201000192')];
         yield 'banks' => [fn() => BrasilApi::banks(baseUrl: self::BASE, timeout: 5, userAgent: 'x/1'), fn() => BrasilApi::banks()];
         yield 'ddd' => [fn() => BrasilApi::ddd('11', baseUrl: self::BASE, timeout: 5, userAgent: 'x/1'), fn() => BrasilApi::ddd('11')];
         yield 'holidays' => [fn() => BrasilApi::holidays(2026, baseUrl: self::BASE, timeout: 5, userAgent: 'x/1'), fn() => BrasilApi::holidays(2026)];
@@ -102,10 +102,10 @@ final class BrasilApiTest extends TestCase
         Http::$transport = static function (string $url) use (&$seen): Reply {
             $seen = $url;
 
-            return new Reply(200, '{"cnpj":"00000000000191","razao_social":"BANCO","nome_fantasia":"","descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":null,"municipio":"BRASILIA","uf":"DF","cep":"70073901"}', null);
+            return new Reply(200, '{"cnpj":"50926201000192","razao_social":"BANCO","nome_fantasia":"","descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":null,"municipio":"BRASILIA","uf":"DF","cep":"70073901"}', null);
         };
-        $info = BrasilApi::cnpj('00.000.000/0001-91');
-        self::assertSame('https://brasilapi.com.br/api/cnpj/v1/00000000000191', $seen);
+        $info = BrasilApi::cnpj('50.926.201/0001-92');
+        self::assertSame('https://brasilapi.com.br/api/cnpj/v1/50926201000192', $seen);
         self::assertNull($info->openedOn);
         self::assertSame('', $info->tradeName);
     }
@@ -288,11 +288,11 @@ final class BrasilApiTest extends TestCase
         yield 'a rate is an object whose number key is a number' => [fn() => BrasilApi::rates(baseUrl: self::BASE), '[{"nome":"Selic","valor":{"\\u0001":1}}]'];
         yield 'the forecast days are an object' => [fn() => BrasilApi::cptec(244, baseUrl: self::BASE), '{"cidade":"SP","estado":"SP","atualizado_em":"2026-12-22","clima":{}}'];
         yield 'a forecast min is text' => [fn() => BrasilApi::cptec(244, baseUrl: self::BASE), '{"cidade":"SP","estado":"SP","atualizado_em":"2026-12-22","clima":[{"data":"2026-12-22","condicao_desc":"Sol","min":"1","max":2}]}'];
-        yield 'a cnpj trade name is a number' => [fn() => BrasilApi::cnpj('00000000000191', baseUrl: self::BASE), '{"cnpj":"x","razao_social":"x","nome_fantasia":5}'];
+        yield 'a cnpj trade name is a number' => [fn() => BrasilApi::cnpj('50926201000192', baseUrl: self::BASE), '{"cnpj":"x","razao_social":"x","nome_fantasia":5}'];
         yield 'a registro status is unknown' => [fn() => BrasilApi::registroBrAvailability('a.com.br', baseUrl: self::BASE), '{"fqdn":"a.com.br","status":"OTHER"}'];
         yield 'an isbn of 10 digits' => [fn() => BrasilApi::isbn('9788535902778', baseUrl: self::BASE), '{"isbn":"8535902775","title":"T","subtitle":null,"authors":["A"],"publisher":null,"year":null}'];
         yield 'an ncm code of 7 digits' => [fn() => BrasilApi::ncm('84713012', baseUrl: self::BASE), '{"codigo":"8471301","descricao":"D","data_inicio":"2000-01-01","data_fim":"9999-12-31"}'];
-        yield 'a cnpj zip code of 7 digits' => [fn() => BrasilApi::cnpj('00000000000191', baseUrl: self::BASE), '{"cnpj":"00000000000191","razao_social":"x","nome_fantasia":"","descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":null,"municipio":"B","uf":"DF","cep":"1234567"}'];
+        yield 'a cnpj zip code of 7 digits' => [fn() => BrasilApi::cnpj('50926201000192', baseUrl: self::BASE), '{"cnpj":"50926201000192","razao_social":"x","nome_fantasia":"","descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":null,"municipio":"B","uf":"DF","cep":"1234567"}'];
         yield 'a holiday is not an object' => [fn() => BrasilApi::holidays(2026, baseUrl: self::BASE), '[1]'];
         yield 'the reply is not JSON' => [fn() => BrasilApi::fipe(baseUrl: self::BASE), 'not json'];
     }

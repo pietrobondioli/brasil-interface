@@ -53,7 +53,7 @@ class NfseKeyTest < Minitest::Test
   end
 
   def test_get_info_reads_the_fields
-    assert_equal({municipality_code: "3550308", environment: "2", federal_id_kind: "2", federal_id: "99999999000191",
+    assert_equal({municipality_code: "3550308", environment: "2", federal_id_kind: "2", federal_id: "80449521000160",
                   number: "0000000000123", year_month: "2026-10", series: "00000", random_code: "4567", check_digit: "4"},
       KEY.get_info(CNPJ).to_h)
   end

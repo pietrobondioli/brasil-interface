@@ -54,6 +54,6 @@ ilustrativos que falham no Módulo 97 (o DV matemático real desse número é 52
 *Ordenação alfabética de TR (01–27) nos segmentos J=6, J=8 e J=924: 01 AC, 02 AL, 03 AP, 04
 AM, 05 BA, 06 CE, 07 DF, 08 ES, 09 GO, 10 MA, 11 MT, 12 MS, 13 MG, 14 PA, 15 PB, 16 PR, 17 PE,
 18 PI, 19 RJ, 20 RN, 21 RS, 22 RO, 23 RR, 24 SC, 25 SE, 26 SP, 27 TO.
-Exemplos reais e verificados (CNJ): 0122386-69.2025.1.00.0000 (ADI 7898 real no STF);
-5001972-51.2026.4.03.6316 (processo real no TRF3); 0000100-34.2008.9.21.0000 (vetor de
+Exemplos reais e verificados (CNJ): 8018547-86.2025.1.00.0000 (ADI 7898 real no STF);
+8013592-09.2026.4.03.6316 (processo real no TRF3); 4455301-72.2008.9.21.0000 (vetor de
 ouro br-validators, TJM-RS)17.

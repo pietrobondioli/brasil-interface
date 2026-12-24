@@ -84,7 +84,7 @@ describe("nfeKey", () => {
     expect(nfeKey.getInfo(VALID)).toEqual({
       uf: "35",
       yearMonth: "2026-07",
-      issuer: "11222333000181",
+      issuer: "18256702000104",
       model: "55",
       series: "001",
       number: "000000001",

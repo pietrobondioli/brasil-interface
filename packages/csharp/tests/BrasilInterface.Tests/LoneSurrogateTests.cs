@@ -18,7 +18,7 @@ public class LoneSurrogateTests
     public void PredicatesAreFalse()
     {
         Assert.False(Cpf.IsValid(Half));
-        Assert.False(Cpf.IsValid("52998224725" + Half));
+        Assert.False(Cpf.IsValid("72424561770" + Half));
         Assert.False(Cnpj.IsValid(Half));
         Assert.False(Pis.IsValid(Half));
         Assert.False(Cnh.IsValid(Half));

@@ -7,7 +7,7 @@ defmodule BrasilInterface.MixTaskTest do
   alias Mix.Tasks.BrasilInterface.Eval
 
   test "answers each non-blank request line on stdin" do
-    input = ~s({"fn":"cpf.isValid","args":["52998224725"]}\n\n{"fn":"cpf.nope"}\n)
+    input = ~s({"fn":"cpf.isValid","args":["72424561770"]}\n\n{"fn":"cpf.nope"}\n)
 
     output =
       capture_io(:stdio, input, fn -> Eval.run([]) end)

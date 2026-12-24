@@ -113,7 +113,7 @@ def formula(version: str, base: str, sums: dict[str, str]) -> str:
             "  end",
             "",
             "  test do",
-            '    assert_equal "true", shell_output("#{bin}/brasili cpf is-valid 529.982.247-25").strip',
+            '    assert_equal "true", shell_output("#{bin}/brasili cpf is-valid 724.245.617-70").strip',
             "  end",
             "end",
             "",

@@ -39,8 +39,8 @@ func TestGetInfoSplitsRootBranchAndCheckDigits(t *testing.T) {
 	if err != nil || info != (cnpj.Info{Root: "12ABC345", Branch: "01DE", CheckDigits: "35"}) {
 		t.Fatalf("GetInfo = %+v, %v", info, err)
 	}
-	info, err = cnpj.GetInfo("11222333000181")
-	if err != nil || info != (cnpj.Info{Root: "11222333", Branch: "0001", CheckDigits: "81"}) {
+	info, err = cnpj.GetInfo("18256702000104")
+	if err != nil || info != (cnpj.Info{Root: "18256702", Branch: "0001", CheckDigits: "04"}) {
 		t.Fatalf("GetInfo(numeric) = %+v, %v", info, err)
 	}
 }

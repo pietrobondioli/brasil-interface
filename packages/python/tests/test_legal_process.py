@@ -21,9 +21,9 @@ def test_a_value_that_is_not_a_string_is_not_valid() -> None:
 @pytest.mark.parametrize(
     "value",
     [
-        "0000073-01.2025.8.26.0000",
-        "0000086-00.2025.8.26.0000",
-        "0000060-99.2025.8.26.0000",
+        "1418845-30.2025.8.26.0000",
+        "1688795-45.2025.8.26.0000",
+        "8405798-58.2025.8.26.0000",
     ],
 )
 def test_the_alternative_check_digits_of_r5_are_valid(value: str) -> None:
@@ -33,13 +33,13 @@ def test_the_alternative_check_digits_of_r5_are_valid(value: str) -> None:
 
 def test_a_wrong_check_digit_is_not_valid() -> None:
     """R4: the literal mod 97 test fails for DD 00 when the remainder is not 1."""
-    assert legal_process.is_valid("0122386-00.2025.1.00.0000") is False
+    assert legal_process.is_valid("8018547-17.2025.1.00.0000") is False
 
 
 def test_format_names_r1_for_a_wrong_length() -> None:
     """R1: 19 digits are invalid_input with rule legalProcess.R1."""
     with pytest.raises(BrasilInterfaceError) as caught:
-        legal_process.format("0122386-69.2025.1.00.000")
+        legal_process.format("8018547-69.2025.1.00.000")
     assert caught.value.kind is ErrorKind.INVALID_INPUT
     assert caught.value.function == "legalProcess.format"
     assert caught.value.rule == "legalProcess.R1"
@@ -55,7 +55,7 @@ def test_format_of_a_non_string_is_r1() -> None:
 
 def test_format_masks_without_checking_the_check_digits() -> None:
     """R8: format gives the mask of any value of the right shape, even one with a wrong DD."""
-    assert legal_process.format("01223866920251000000") == "0122386-69.2025.1.00.0000"
+    assert legal_process.format("80185478620251000000") == "8018547-86.2025.1.00.0000"
     assert legal_process.format("00001001520084030000") == "0000100-15.2008.4.03.0000"
 
 
@@ -80,14 +80,14 @@ def test_generate_rejects_a_non_bool_option() -> None:
 
 def test_parse_gives_the_twenty_digits_and_checks_the_shape_only() -> None:
     """The canonical form has no separators; the check digits are not read (R10)."""
-    assert legal_process.parse("0122386-69.2025.1.00.0000") == "01223866920251000000"
-    assert legal_process.parse("0122386-00.2025.1.00.0000") == "01223860020251000000"
+    assert legal_process.parse("8018547-86.2025.1.00.0000") == "80185478620251000000"
+    assert legal_process.parse("8018547-17.2025.1.00.0000") == "80185471720251000000"
 
 
 def test_parse_shape_error_is_invalid_input() -> None:
     """A `/` is not a separator: invalid_input with legalProcess.R2."""
     with pytest.raises(BrasilInterfaceError) as caught:
-        legal_process.parse("0122386/69.2025.1.00.0000")
+        legal_process.parse("8018547/86.2025.1.00.0000")
     assert caught.value.kind is ErrorKind.INVALID_INPUT
     assert caught.value.function == "legalProcess.parse"
     assert caught.value.rule == "legalProcess.R2"
@@ -95,7 +95,7 @@ def test_parse_shape_error_is_invalid_input() -> None:
 
 def test_get_info_splits_the_number_and_keeps_leading_zeros() -> None:
     """Sequence, check digits, year, segment, court and unit, all text (R11)."""
-    assert legal_process.get_info("0000100-34.2008.9.21.0000") == legal_process.LegalProcessInfo(
+    assert legal_process.get_info("4455301-72.2008.9.21.0000") == legal_process.LegalProcessInfo(
         sequence="0000100",
         check_digits="34",
         year="2008",
@@ -108,7 +108,7 @@ def test_get_info_splits_the_number_and_keeps_leading_zeros() -> None:
 def test_get_info_names_r4_for_a_wrong_check_digit() -> None:
     """A mod 97 that is not 1 is invalid_check_digit with legalProcess.R4 (R12)."""
     with pytest.raises(BrasilInterfaceError) as caught:
-        legal_process.get_info("0122386-00.2025.1.00.0000")
+        legal_process.get_info("8018547-17.2025.1.00.0000")
     assert caught.value.kind is ErrorKind.INVALID_CHECK_DIGIT
     assert caught.value.function == "legalProcess.getInfo"
     assert caught.value.rule == "legalProcess.R4"
@@ -117,6 +117,6 @@ def test_get_info_names_r4_for_a_wrong_check_digit() -> None:
 def test_get_info_shape_error_is_invalid_input() -> None:
     """A wrong length is invalid_input with legalProcess.R1, before any check (R12)."""
     with pytest.raises(BrasilInterfaceError) as caught:
-        legal_process.get_info("0122386-69.2025.1.00.000")
+        legal_process.get_info("8018547-69.2025.1.00.000")
     assert caught.value.kind is ErrorKind.INVALID_INPUT
     assert caught.value.rule == "legalProcess.R1"

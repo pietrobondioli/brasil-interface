@@ -22,7 +22,7 @@ Today only Nix and `cargo install --git` work. The other channels start working 
 | Fedora, RHEL | `sudo dnf install ./brasili-1.0.0-1.x86_64.rpm` | after 1.0.0 |
 | with Rust | `cargo install brasili` | after 1.0.0 |
 | with Rust | `cargo install --git https://github.com/brasil-interface/brasil-interface brasili` | today |
-| with Nix | `nix run github:brasil-interface/brasil-interface#brasili -- cpf is-valid 529.982.247-25` | today |
+| with Nix | `nix run github:brasil-interface/brasil-interface#brasili -- cpf is-valid 724.245.617-70` | today |
 
 The scripts install without `sudo`, to `~/.local/bin` (Linux and macOS) or `%LOCALAPPDATA%\Programs\brasili` (Windows), and only if the file matches the version's `SHA256SUMS`. Set `BRASILI_INSTALL_DIR` for another folder. To pin a version:
 
@@ -45,7 +45,7 @@ gh attestation verify brasili-x86_64-unknown-linux-musl.tar.gz --repo brasil-int
 Commands follow `brasili <domain> <op> [arguments] [options]`:
 
 ```sh
-brasili cpf is-valid 529.982.247-25
+brasili cpf is-valid 724.245.617-70
 # true
 
 brasili cnpj is-valid 12.ABC.345/01DE-35
@@ -69,7 +69,7 @@ brasili pix-code build '{"pixKey":"123e4567-e12b-12d1-a456-426655440000","mercha
 The global `--json` flag prints structured JSON to stdout:
 
 ```sh
-brasili cpf get-info 529.982.247-25 --json
+brasili cpf get-info 724.245.617-70 --json
 # {"returns":{"fiscalRegion":"7","states":[]}}
 
 brasili cpf parse 123 --json

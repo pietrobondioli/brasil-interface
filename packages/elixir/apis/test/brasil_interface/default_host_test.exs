@@ -62,7 +62,7 @@ defmodule BrasilInterface.Apis.DefaultHostTest do
       fn -> bang(&BrasilApi.fipe!/0) end,
       fn -> bang(&BrasilApi.pix_participants!/0) end,
       fn -> bang(&BrasilApi.rates!/0) end,
-      fn -> BrasilApi.cnpj("00000000000191") end,
+      fn -> BrasilApi.cnpj("50926201000192") end,
       fn -> BrasilApi.ddd("11") end,
       fn -> Cep.get_address_info("01001000") end,
       fn -> Cep.get_address_info("01001000", provider: :brasilApi) end,

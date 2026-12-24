@@ -26,7 +26,7 @@ BARCODE = "00196100000000123450000001234567890123456789"
     ("call", "kind", "function", "field"),
     [
         (
-            lambda: cpf.format("52998224725", obfuscate=NOT_A_BOOL),
+            lambda: cpf.format("72424561770", obfuscate=NOT_A_BOOL),
             "invalid_argument",
             "cpf.format",
             "obfuscate",
@@ -56,7 +56,7 @@ BARCODE = "00196100000000123450000001234567890123456789"
             "boleto.getInfo",
             "asOf",
         ),
-        (lambda: cpf.get_info("52998224726"), "invalid_check_digit", "cpf.getInfo", None),
+        (lambda: cpf.get_info("72424561771"), "invalid_check_digit", "cpf.getInfo", None),
         (lambda: voter_id.get_info("102345670389"), "invalid_check_digit", "voterId.getInfo", None),
         (lambda: boleto.get_info("x"), "invalid_input", "boleto.getInfo", None),
         (lambda: currency.format("x"), "invalid_input", "currency.format", None),

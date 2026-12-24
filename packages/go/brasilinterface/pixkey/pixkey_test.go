@@ -11,7 +11,7 @@ import (
 func TestIsValidAcceptsAKeyOfEachType(t *testing.T) {
 	t.Parallel()
 	valid := []string{
-		"+5511987654321", "pix@example.com", "52998224725", "11222333000181", "123e4567-e89b-12d3-a456-426614174000",
+		"+5511987654321", "pix@example.com", "72424561770", "18256702000104", "123e4567-e89b-12d3-a456-426614174000",
 	}
 	for _, v := range valid {
 		if !pixkey.IsValid(v) {
@@ -32,7 +32,7 @@ func TestGetInfoNamesTheRuleOfAWrongValue(t *testing.T) {
 	t.Parallel()
 	cases := map[string]string{
 		"a@b@c":          "pixKey.R9",
-		"52998224726":    "pixKey.R4",
+		"72424561771":    "pixKey.R4",
 		"+5501987654321": "pixKey.R2",
 		"1122233300018a": "pixKey.R5",
 		"abc":            "pixKey.R1",

@@ -198,7 +198,7 @@
       "id": "cpf.isValid.ex1",
       "fn": "cpf.isValid",
       "args": [
-        "111.444.777-35"
+        "590.238.147-97"
       ],
       "expect": {
         "returns": true
@@ -236,7 +236,7 @@
       "id": "cpf.isValid.ex3",
       "fn": "cpf.isValid",
       "args": [
-        "145.382.206-20"
+        "801.453.166-37"
       ],
       "expect": {
         "returns": true
@@ -255,7 +255,7 @@
       "id": "cpf.isValid.ex4",
       "fn": "cpf.isValid",
       "args": [
-        "52998224726"
+        "72424561771"
       ],
       "expect": {
         "returns": false

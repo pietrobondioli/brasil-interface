@@ -41,7 +41,7 @@ class LoneSurrogateTest {
     for (Function<String, Boolean> isValid : predicates) {
       assertFalse(isValid.apply(HALF));
     }
-    assertFalse(Cpf.isValid("52998224725" + HALF));
+    assertFalse(Cpf.isValid("72424561770" + HALF));
   }
 
   @Test

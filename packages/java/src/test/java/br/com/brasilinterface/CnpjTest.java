@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 class CnpjTest {
   @Test
   void acceptsNumericAndAlphanumericForms() {
-    assertTrue(Cnpj.isValid("11.222.333/0001-81"));
+    assertTrue(Cnpj.isValid("18.256.702/0001-04"));
     assertTrue(Cnpj.isValid("12.ABC.345/01DE-35"));
     assertFalse(Cnpj.isValid("12.ABC.345/01DE-36"));
   }
@@ -40,13 +40,13 @@ class CnpjTest {
 
   @Test
   void rejectsWrongFirstCheckDigit() {
-    assertFalse(Cnpj.isValid("11.222.333/0001-91"));
+    assertFalse(Cnpj.isValid("18.256.702/0001-14"));
   }
 
   @Test
   void getInfoSplitsRootBranchAndCheckDigits() {
     assertEquals(new Cnpj.CnpjInfo("12ABC345", "01DE", "35"), Cnpj.getInfo("12.ABC.345/01DE-35"));
-    assertEquals(new Cnpj.CnpjInfo("11222333", "0001", "81"), Cnpj.getInfo("11222333000181"));
+    assertEquals(new Cnpj.CnpjInfo("18256702", "0001", "04"), Cnpj.getInfo("18256702000104"));
   }
 
   @Test
@@ -57,7 +57,7 @@ class CnpjTest {
     assertEquals("cnpj.getInfo", r6.getFunction());
     assertEquals("cnpj.R6", r6.getRule());
     BrasilInterfaceException r5 =
-        assertThrows(BrasilInterfaceException.class, () -> Cnpj.getInfo("11222333000191"));
+        assertThrows(BrasilInterfaceException.class, () -> Cnpj.getInfo("18256702000114"));
     assertEquals(ErrorKind.INVALID_CHECK_DIGIT, r5.getKind());
     assertEquals("cnpj.R5", r5.getRule());
   }

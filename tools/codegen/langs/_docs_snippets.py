@@ -66,7 +66,7 @@ def pick_sample_case(fn: model.Function, all_cases: list[model.Case]) -> model.C
     if not matching:
         return None
     if fn.id.startswith("cpf."):
-        preferred = [c for c in matching if "529.982.247-25" in json.dumps(c["args"])]
+        preferred = [c for c in matching if "724.245.617-70" in json.dumps(c["args"])]
         if preferred:
             return preferred[0]
     plain = [c for c in matching if not c.get("options")]

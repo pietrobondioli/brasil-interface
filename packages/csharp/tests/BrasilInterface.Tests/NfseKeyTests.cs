@@ -18,7 +18,7 @@ public class NfseKeyTests
     [InlineData(Valid)]
     [InlineData(CnpjAlnum)]
     [InlineData(Cpf)]
-    [InlineData("  3550308 2 2 99999999000191 000000000012326100000045674  ")] // spaces are removed
+    [InlineData("  3550308 2 2 80449521000160 000000000012326100000045674  ")] // spaces are removed
     [InlineData("35503082212abc34501de350000000000001260700001a1b23")] // lower case is folded
     public void IsValidAcceptsSpacesCaseLettersAndACpfOrCnpjIssuer(string value) => Assert.True(NfseKey.IsValid(value));
 
@@ -35,7 +35,7 @@ public class NfseKeyTests
     [Fact]
     public void ParseReturnsTheCanonicalFormWithoutCheckingTheCheckDigit()
     {
-        Assert.Equal(Valid, NfseKey.Parse("  3550308 2 2 99999999000191 000000000012326100000045674  "));
+        Assert.Equal(Valid, NfseKey.Parse("  3550308 2 2 80449521000160 000000000012326100000045674  "));
         Assert.Equal(CnpjAlnum, NfseKey.Parse("35503082212abc34501de350000000000001260700001a1b23"));
         Assert.Equal(With(49, "3"), NfseKey.Parse(With(49, "3")));
     }
@@ -44,7 +44,7 @@ public class NfseKeyTests
     public void GetInfoReturnsTheFieldsOfTheKey()
     {
         Assert.Equal(
-            new NfseKeyInfo("3550308", "2", "2", "99999999000191", "0000000000123", "2026-10", "00000", "4567", "4"),
+            new NfseKeyInfo("3550308", "2", "2", "80449521000160", "0000000000123", "2026-10", "00000", "4567", "4"),
             NfseKey.GetInfo(Valid));
         Assert.Equal(
             new NfseKeyInfo("3550308", "2", "2", "12ABC34501DE35", "0000000000001", "2026-07", "00001", "A1B2", "3"),

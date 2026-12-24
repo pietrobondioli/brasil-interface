@@ -24,7 +24,7 @@ class EvalTest < Minitest::Test
   end
 
   def test_unknown_option_key_is_invalid_argument_naming_the_key
-    response = run_line('{"fn":"cpf.format","args":["52998224725"],"options":{"mask":true}}')
+    response = run_line('{"fn":"cpf.format","args":["72424561770"],"options":{"mask":true}}')
 
     assert_equal "invalid_argument", response.dig("error", "kind")
     assert_equal "mask", response.dig("error", "field")
@@ -32,15 +32,15 @@ class EvalTest < Minitest::Test
 
   def test_options_that_are_not_an_object_are_invalid_argument_naming_options
     %w[[] "x"].each do |options|
-      response = run_line(%({"fn":"cpf.format","args":["52998224725"],"options":#{options}}))
+      response = run_line(%({"fn":"cpf.format","args":["72424561770"],"options":#{options}}))
 
       assert_equal "options", response.dig("error", "field"), options
     end
   end
 
   def test_a_null_options_object_or_value_is_not_given
-    assert_equal({"returns" => "529.982.247-25"}, run_line('{"fn":"cpf.format","args":["52998224725"],"options":null}'))
-    assert_equal({"returns" => "529.982.247-25"}, run_line('{"fn":"cpf.format","args":["52998224725"],"options":{"obfuscate":null}}'))
+    assert_equal({"returns" => "724.245.617-70"}, run_line('{"fn":"cpf.format","args":["72424561770"],"options":null}'))
+    assert_equal({"returns" => "724.245.617-70"}, run_line('{"fn":"cpf.format","args":["72424561770"],"options":{"obfuscate":null}}'))
   end
 
   def test_a_whole_number_argument_written_as_a_float_is_read_as_an_integer
@@ -78,11 +78,11 @@ class EvalTest < Minitest::Test
 
   def test_unknown_function_and_non_string_are_not_crashes_for_predicates
     assert_equal({"crash" => "unknown function: cpf.nope"}, run_line('{"fn":"cpf.nope","args":[]}'))
-    assert_equal({"returns" => false}, run_line('{"fn":"cpf.isValid","args":[52998224725]}'))
+    assert_equal({"returns" => false}, run_line('{"fn":"cpf.isValid","args":[72424561770]}'))
   end
 
   def test_more_arguments_than_the_function_takes_are_refused
     assert_equal({"refused" => "cpf.isValid takes 1 arguments, got 2"},
-      run_line('{"fn":"cpf.isValid","args":["52998224725","x"]}'))
+      run_line('{"fn":"cpf.isValid","args":["72424561770","x"]}'))
   end
 end

@@ -11,14 +11,14 @@ import org.junit.jupiter.api.Test;
 class NormaliseTest {
   @Test
   void trimsUnicodeWhiteSpaceOnly() {
-    assertTrue(Cpf.isValid("\u00A052998224725\u3000"));
+    assertTrue(Cpf.isValid("\u00A072424561770\u3000"));
     // U+FEFF is not White_Space, so it is not trimmed and makes the value invalid.
-    assertFalse(Cpf.isValid("﻿52998224725"));
+    assertFalse(Cpf.isValid("﻿72424561770"));
   }
 
   @Test
   void rejectsInputLongerThan256CodePoints() {
-    assertFalse(Cpf.isValid(" ".repeat(300) + "52998224725"));
+    assertFalse(Cpf.isValid(" ".repeat(300) + "72424561770"));
   }
 
   @Test
@@ -36,7 +36,7 @@ class NormaliseTest {
   void trimsEveryWhiteSpaceCodePoint() {
     for (int cp : WHITE_SPACE) {
       String ws = String.valueOf((char) cp);
-      assertEquals("52998224725", Cpf.parse(ws + "52998224725" + ws));
+      assertEquals("72424561770", Cpf.parse(ws + "72424561770" + ws));
     }
   }
 
@@ -46,7 +46,7 @@ class NormaliseTest {
       BrasilInterfaceException e =
           assertThrows(
               BrasilInterfaceException.class,
-              () -> Cpf.parse(String.valueOf((char) cp) + "52998224725"));
+              () -> Cpf.parse(String.valueOf((char) cp) + "72424561770"));
       assertEquals(ErrorKind.INVALID_INPUT, e.getKind());
     }
   }

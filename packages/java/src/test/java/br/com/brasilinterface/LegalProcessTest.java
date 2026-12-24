@@ -23,26 +23,26 @@ class LegalProcessTest {
 
   @Test
   void acceptsTheAlternativeCheckDigitsOfRemainderZeroAndOne() {
-    assertTrue(LegalProcess.isValid("0000073-01.2025.8.26.0000"));
-    assertTrue(LegalProcess.isValid("0000086-00.2025.8.26.0000"));
-    assertTrue(LegalProcess.isValid("0000060-99.2025.8.26.0000"));
+    assertTrue(LegalProcess.isValid("1418845-30.2025.8.26.0000"));
+    assertTrue(LegalProcess.isValid("1688795-45.2025.8.26.0000"));
+    assertTrue(LegalProcess.isValid("8405798-58.2025.8.26.0000"));
   }
 
   @Test
   void acceptsSeparatorsAndRejectsSlash() {
-    assertTrue(LegalProcess.isValid(" 0122386-69.2025.1.00.0000 "));
-    assertTrue(LegalProcess.isValid("01223866920251000000"));
-    assertFalse(LegalProcess.isValid("0122386/69.2025.1.00.0000"));
+    assertTrue(LegalProcess.isValid(" 8018547-86.2025.1.00.0000 "));
+    assertTrue(LegalProcess.isValid("80185478620251000000"));
+    assertFalse(LegalProcess.isValid("8018547/86.2025.1.00.0000"));
   }
 
   @Test
   void rejectsWrongCheckDigit() {
-    assertFalse(LegalProcess.isValid("0122386-70.2025.1.00.0000"));
+    assertFalse(LegalProcess.isValid("8018547-87.2025.1.00.0000"));
   }
 
   @Test
   void formatUsesTheMaskAndChecksOnlyTheShape() {
-    assertEquals("0122386-69.2025.1.00.0000", LegalProcess.format("01223866920251000000"));
+    assertEquals("8018547-86.2025.1.00.0000", LegalProcess.format("80185478620251000000"));
     assertEquals("0000100-15.2008.4.03.0000", LegalProcess.format("00001001520084030000"));
   }
 
@@ -50,7 +50,7 @@ class LegalProcessTest {
   void formatNamesR1ForAnyShapeError() {
     BrasilInterfaceException e =
         assertThrows(
-            BrasilInterfaceException.class, () -> LegalProcess.format("0122386-69.2025.1.00.000"));
+            BrasilInterfaceException.class, () -> LegalProcess.format("8018547-69.2025.1.00.000"));
     assertEquals(ErrorKind.INVALID_INPUT, e.getKind());
     assertEquals("legalProcess.format", e.getFunction());
     assertEquals("legalProcess.R1", e.getRule());
@@ -79,16 +79,16 @@ class LegalProcessTest {
 
   @Test
   void parseReturnsTheCanonicalDigitsWithoutCheckingThem() {
-    assertEquals("01223866920251000000", LegalProcess.parse("0122386-69.2025.1.00.0000"));
-    assertEquals("01223860020251000000", LegalProcess.parse("0122386-00.2025.1.00.0000"));
-    assertEquals("00001003420089210000", LegalProcess.parse("0000100-34.2008.9.21.0000"));
+    assertEquals("80185478620251000000", LegalProcess.parse("8018547-86.2025.1.00.0000"));
+    assertEquals("80185471720251000000", LegalProcess.parse("8018547-17.2025.1.00.0000"));
+    assertEquals("44553017220089210000", LegalProcess.parse("4455301-72.2008.9.21.0000"));
   }
 
   @Test
   void parseChecksTheShapeNamingR1() {
     BrasilInterfaceException e =
         assertThrows(
-            BrasilInterfaceException.class, () -> LegalProcess.parse("0122386-69.2025.1.00.000"));
+            BrasilInterfaceException.class, () -> LegalProcess.parse("8018547-69.2025.1.00.000"));
     assertEquals(ErrorKind.INVALID_INPUT, e.getKind());
     assertEquals("legalProcess.parse", e.getFunction());
     assertEquals("legalProcess.R1", e.getRule());
@@ -97,9 +97,9 @@ class LegalProcessTest {
   @Test
   void getInfoSplitsTheNumberKeepingLeadingZeros() {
     assertEquals(
-        new LegalProcess.LegalProcessInfo("0122386", "69", "2025", "1", "00", "0000"),
-        LegalProcess.getInfo("0122386-69.2025.1.00.0000"));
-    assertEquals("0000100", LegalProcess.getInfo("0000100-34.2008.9.21.0000").sequence());
+        new LegalProcess.LegalProcessInfo("8018547", "69", "2025", "1", "00", "0000"),
+        LegalProcess.getInfo("8018547-86.2025.1.00.0000"));
+    assertEquals("0000100", LegalProcess.getInfo("4455301-72.2008.9.21.0000").sequence());
   }
 
   @Test
@@ -107,7 +107,7 @@ class LegalProcessTest {
     BrasilInterfaceException e =
         assertThrows(
             BrasilInterfaceException.class,
-            () -> LegalProcess.getInfo("0122386-00.2025.1.00.0000"));
+            () -> LegalProcess.getInfo("8018547-17.2025.1.00.0000"));
     assertEquals(ErrorKind.INVALID_CHECK_DIGIT, e.getKind());
     assertEquals("legalProcess.getInfo", e.getFunction());
     assertEquals("legalProcess.R4", e.getRule());
@@ -117,7 +117,7 @@ class LegalProcessTest {
   void getInfoChecksTheShapeBeforeTheCheckDigits() {
     BrasilInterfaceException e =
         assertThrows(
-            BrasilInterfaceException.class, () -> LegalProcess.getInfo("0122386-00.2025.1.00.000"));
+            BrasilInterfaceException.class, () -> LegalProcess.getInfo("8018547-00.2025.1.00.000"));
     assertEquals(ErrorKind.INVALID_INPUT, e.getKind());
     assertEquals("legalProcess.R1", e.getRule());
   }

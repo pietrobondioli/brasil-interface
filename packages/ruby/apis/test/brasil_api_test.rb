@@ -34,9 +34,9 @@ class ApisBrasilApiTest < Minitest::Test
   end
 
   def test_a_cnpj_reply_of_the_wrong_zip_code_length_is_upstream
-    cnpj = ok('{"cnpj": "00000000000191", "razao_social": "x", "nome_fantasia": "", ' \
+    cnpj = ok('{"cnpj": "50926201000192", "razao_social": "x", "nome_fantasia": "", ' \
       '"descricao_situacao_cadastral": "ATIVA", "data_inicio_atividade": null, "municipio": "B", "uf": "DF", "cep": "1234567"}')
-    error = with_reply(cnpj) { assert_raises(ApiError) { BrasilApi.cnpj("00000000000191") } }
+    error = with_reply(cnpj) { assert_raises(ApiError) { BrasilApi.cnpj("50926201000192") } }
 
     assert_equal :upstream, error.kind
   end
@@ -50,7 +50,7 @@ class ApisBrasilApiTest < Minitest::Test
 
   def test_a_400_that_names_its_field_is_invalid_input
     reply = BrasilInterface::Apis::Http::Reply.new(status: 400, retry_after: nil, text: "")
-    error = with_reply(reply) { assert_raises(ApiError) { BrasilApi.cnpj("00000000000191") } }
+    error = with_reply(reply) { assert_raises(ApiError) { BrasilApi.cnpj("50926201000192") } }
 
     assert_equal [:invalid_input, "cnpj", "brasilApi.R3"], [error.kind, error.field, error.rule]
   end

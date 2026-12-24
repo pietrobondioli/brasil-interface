@@ -59,7 +59,7 @@ describe("conformance cases", () => {
   });
 
   it("defaults missing args and options", () => {
-    expect(respond(JSON.stringify({ fn: "cpf.isValid", args: ["52998224725"] }))).toEqual({
+    expect(respond(JSON.stringify({ fn: "cpf.isValid", args: ["72424561770"] }))).toEqual({
       returns: true,
     });
     expect(respond(JSON.stringify({ fn: "cpf.generate" }))).toEqual({
@@ -71,7 +71,7 @@ describe("conformance cases", () => {
   });
 
   it("refuses more arguments than the function takes", () => {
-    expect(respond(JSON.stringify({ fn: "cpf.isValid", args: ["52998224725", "x"] }))).toEqual({
+    expect(respond(JSON.stringify({ fn: "cpf.isValid", args: ["72424561770", "x"] }))).toEqual({
       refused: "cpf.isValid takes 1 arguments, got 2",
     });
   });

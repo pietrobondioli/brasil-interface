@@ -4,7 +4,7 @@ Command line and MCP server for Brazilian documents, municipalities, holidays, a
 
 ```sh
 npm install -g @brasil-interface/brasili
-brasili cpf is-valid 529.982.247-25
+brasili cpf is-valid 724.245.617-70
 npx @brasil-interface/brasili mcp
 ```
 

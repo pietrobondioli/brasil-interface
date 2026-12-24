@@ -24,8 +24,8 @@ final class CnpjTest extends TestCase
 
     public function testGetInfoSplitsRootBranchAndCheckDigits(): void
     {
-        $info = Cnpj::getInfo('11.222.333/0001-81');
-        self::assertSame('11222333', $info->root);
+        $info = Cnpj::getInfo('18.256.702/0001-04');
+        self::assertSame('18256702', $info->root);
         self::assertSame('0001', $info->branch);
         self::assertSame('81', $info->checkDigits);
         $alphanumeric = Cnpj::getInfo('12abc34501de35');
@@ -35,12 +35,12 @@ final class CnpjTest extends TestCase
 
     public function testGetInfoRaisesTheWrongFirstCheckDigitWithRuleR5(): void
     {
-        $this->expectWrong('11222333000191', 'cnpj.R5');
+        $this->expectWrong('18256702000114', 'cnpj.R5');
     }
 
     public function testGetInfoRaisesTheWrongSecondCheckDigitWithRuleR6(): void
     {
-        $this->expectWrong('11222333000182', 'cnpj.R6');
+        $this->expectWrong('18256702000105', 'cnpj.R6');
     }
 
     public function testGetInfoRaisesInvalidInputWithRuleR1BeforeTheCheckDigits(): void

@@ -13,8 +13,8 @@ import (
 )
 
 const (
-	cnpjPath = "/api/cnpj/v1/00000000000191"
-	cnpjBody = `{"cnpj":"00000000000191","razao_social":"BANCO DO BRASIL SA","nome_fantasia":"",` +
+	cnpjPath = "/api/cnpj/v1/50926201000192"
+	cnpjBody = `{"cnpj":"50926201000192","razao_social":"BANCO DO BRASIL SA","nome_fantasia":"",` +
 		`"descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":"1966-08-01",` +
 		`"municipio":"BRASILIA","uf":"DF","cep":"70040912"}`
 	dddPath   = "/api/ddd/v1/11"
@@ -81,17 +81,17 @@ func wantRefusal(t *testing.T, err error, k apis.Kind, field, rule string) {
 
 func TestCnpj(t *testing.T) {
 	t.Parallel()
-	got, err := brasilapi.Cnpj(context.Background(), " 00.000.000/0001-91 ",
+	got, err := brasilapi.Cnpj(context.Background(), " 50.926.201/0001-92 ",
 		serve(t, one(cnpjPath, cnpjBody)))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got.Cnpj != "00000000000191" || got.LegalName != "BANCO DO BRASIL SA" || got.TradeName != "" ||
+	if got.Cnpj != "50926201000192" || got.LegalName != "BANCO DO BRASIL SA" || got.TradeName != "" ||
 		got.OpenedOn == nil || *got.OpenedOn != "1966-08-01" || got.ZipCode != "70040912" {
 		t.Errorf("Cnpj = %+v", got)
 	}
-	_, err = brasilapi.Cnpj(context.Background(), "00000000000191",
-		serve(t, one(cnpjPath, `{"cnpj":"00000000000191","razao_social":"X","nome_fantasia":"",`+
+	_, err = brasilapi.Cnpj(context.Background(), "50926201000192",
+		serve(t, one(cnpjPath, `{"cnpj":"50926201000192","razao_social":"X","nome_fantasia":"",`+
 			`"descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":null,"municipio":"","uf":"",`+
 			`"cep":"70040912"}`)))
 	if err != nil {
@@ -99,16 +99,16 @@ func TestCnpj(t *testing.T) {
 	}
 	_, err = brasilapi.Cnpj(context.Background(), "0000000000A100")
 	wantRefusal(t, err, apis.KindInvalidArgument, "cnpj", "brasilApi.R3")
-	_, err = brasilapi.Cnpj(context.Background(), "00000000000191",
+	_, err = brasilapi.Cnpj(context.Background(), "50926201000192",
 		serve(t, map[string]reply{cnpjPath: {status: 400}}))
 	wantRefusal(t, err, apis.KindInvalidInput, "cnpj", "brasilApi.R3")
-	_, err = brasilapi.Cnpj(context.Background(), "00000000000191",
+	_, err = brasilapi.Cnpj(context.Background(), "50926201000192",
 		serve(t, map[string]reply{cnpjPath: {status: 404}}))
 	wantKind(t, err, apis.KindNotFound)
-	_, err = brasilapi.Cnpj(context.Background(), "00000000000191", serve(t, one(cnpjPath, "{}")))
+	_, err = brasilapi.Cnpj(context.Background(), "50926201000192", serve(t, one(cnpjPath, "{}")))
 	wantKind(t, err, apis.KindUpstream)
-	_, err = brasilapi.Cnpj(context.Background(), "00000000000191",
-		serve(t, one(cnpjPath, `{"cnpj":"00000000000191","razao_social":"X","nome_fantasia":"",`+
+	_, err = brasilapi.Cnpj(context.Background(), "50926201000192",
+		serve(t, one(cnpjPath, `{"cnpj":"50926201000192","razao_social":"X","nome_fantasia":"",`+
 			`"descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":1,`+
 			`"municipio":"","uf":"","cep":"70040912"}`)))
 	wantKind(t, err, apis.KindUpstream)
@@ -116,7 +116,7 @@ func TestCnpj(t *testing.T) {
 
 func TestTextThatIsNotValidUTF8IsInvalidInputBeforeAnyRequest(t *testing.T) {
 	t.Parallel()
-	_, err := brasilapi.Cnpj(context.Background(), "\xff00000000000191")
+	_, err := brasilapi.Cnpj(context.Background(), "\xff50926201000192")
 	wantRefusal(t, err, apis.KindInvalidInput, "cnpj", "C-NORM-1")
 	_, err = brasilapi.Ddd(context.Background(), "\xc3")
 	wantRefusal(t, err, apis.KindInvalidInput, "ddd", "C-NORM-1")
@@ -126,9 +126,9 @@ func TestTextThatIsNotValidUTF8IsInvalidInputBeforeAnyRequest(t *testing.T) {
 
 func TestCnpjZipCodeOfTheWrongLengthIsUpstream(t *testing.T) {
 	t.Parallel()
-	body := `{"cnpj":"00000000000191","razao_social":"X","nome_fantasia":"",` +
+	body := `{"cnpj":"50926201000192","razao_social":"X","nome_fantasia":"",` +
 		`"descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":null,"municipio":"B","uf":"DF","cep":"1234567"}`
-	_, err := brasilapi.Cnpj(context.Background(), "00000000000191", serve(t, one(cnpjPath, body)))
+	_, err := brasilapi.Cnpj(context.Background(), "50926201000192", serve(t, one(cnpjPath, body)))
 	wantKind(t, err, apis.KindUpstream)
 }
 

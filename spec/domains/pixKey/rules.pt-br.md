@@ -52,7 +52,7 @@ Regras de outros domínios usadas: as regras de CPF de `cpf` (R1-R5) e os dígit
 - `"+5511987654321"` (celular, DDD 11, `9` e 8 dígitos): válido (R2). `"+5511 98765-4321"` (com separadores): inválido (R2). Nenhum separador é removido.
 - `"+5510998765432"` (DDD 10): inválido (R2, DDD fora dos 67 códigos). É o vetor de teste do `dr-a15`, que usa um DDD que não existe.
 - `"pix@bcb.gov.br"`: válido (R3). `"Pix@bcb.gov.br"`: passa em R3 como está escrito; se maiúscula é aceita, é o ponto em aberto 1.
-- `"52998224725"` (CPF com DV válido): válido (R4). `"529.982.247-25"`: inválido (R4, sem separadores).
+- `"72424561770"` (CPF com DV válido): válido (R4). `"724.245.617-70"`: inválido (R4, sem separadores).
 - `"11111111111"` (11 dígitos iguais): inválido (R4, regra de CPF R5).
 - `"12ABC34501DE35"` (CNPJ com letras, DV válido): válido (R5). `"12abc34501de35"` (minúsculas): inválido (R5). `"12.ABC.345/01DE-35"`: inválido (R5).
 - `"123e4567-e89b-12d3-a456-426655440000"` (UUID minúsculo): válido (R6). `"123E4567-E89B-12D3-A456-426655440000"` (maiúsculas): inválido (R6). Ponto em aberto 2.
@@ -67,11 +67,11 @@ Regras de outros domínios usadas: as regras de CPF de `cpf` (R1-R5) e os dígit
 | `+5510998765432` | isValid | false | R2, R7 | secondary | vetor de `dr-a15`; o DDD 10 não existe |
 | `pix@bcb.gov.br` | isValid | true | R1, R3, R7 | secondary | exemplo de `dr-a15` |
 | `123e4567-e89b-12d3-a456-426655440000` | isValid | true | R1, R6, R7 | secondary | exemplo de `dr-a15` |
-| `52998224725` | isValid | true | R1, R4, R7 | derived | exemplo de `cpf`, DV válido |
+| `72424561770` | isValid | true | R1, R4, R7 | derived | exemplo de `cpf`, DV válido |
 | `11111111111` | isValid | false | R4 | derived | dígitos todos iguais (`cpf` R5) |
 | `12ABC34501DE35` | isValid | true | R1, R5, R7 | secondary | exemplo de `cnpj` com DV alfanumérico válido |
 | `12ABC34501DE36` | isValid | false | R5 | derived | DV errado |
-| `52998224725` | getInfo | `{ type: "cpf" }` | R1, R4, R8 | derived | tipo pela forma |
+| `72424561770` | getInfo | `{ type: "cpf" }` | R1, R4, R8 | derived | tipo pela forma |
 | `pix@` | getInfo | erro `invalid_input` | R3, R8 | derived | sem domínio depois do `@` |
 
 ## Pontos em aberto

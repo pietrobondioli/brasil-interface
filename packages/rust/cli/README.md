@@ -5,7 +5,7 @@ Command line and MCP server for Brazilian documents, municipalities, holidays, a
 Install: https://brasil-interface.com.br/en/cli/ (install scripts, Homebrew, npm, WinGet, .deb, .rpm, Cargo, Nix). Until the first release (`rust-cli-v1.0.0`), only `cargo install --git https://github.com/brasil-interface/brasil-interface brasili` and `nix run github:brasil-interface/brasil-interface#brasili` work.
 
 ```sh
-brasili cpf is-valid 529.982.247-25
+brasili cpf is-valid 724.245.617-70
 brasili municipality get-code-by-name "São Paulo" SP
 brasili ibge list-states --json
 brasili explain cnpj 12.ABC.345/01DE-35

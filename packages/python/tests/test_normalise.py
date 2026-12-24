@@ -8,8 +8,8 @@ from brasil_interface import BrasilInterfaceError, ErrorKind, cpf
 
 def test_trims_unicode_white_space_but_not_feff() -> None:
     """U+3000 and U+00A0 are trimmed; U+FEFF is not."""
-    assert cpf.parse("\u3000529.982.247-25\u00a0") == "52998224725"
-    assert not cpf.is_valid("\ufeff52998224725")
+    assert cpf.parse("\u3000724.245.617-70\u00a0") == "72424561770"
+    assert not cpf.is_valid("\ufeff72424561770")
 
 
 def test_caps_length_at_256_code_points() -> None:

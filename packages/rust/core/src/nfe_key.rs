@@ -235,7 +235,7 @@ mod tests {
         let info = get_info(KEY).unwrap();
         assert_eq!(info.uf, "35");
         assert_eq!(info.year_month, "2026-07");
-        assert_eq!(info.issuer, "11222333000181");
+        assert_eq!(info.issuer, "18256702000104");
         assert_eq!(info.model, "55");
         assert_eq!(info.series, "001");
         assert_eq!(info.number, "000000001");

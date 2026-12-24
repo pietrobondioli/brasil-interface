@@ -12,8 +12,8 @@ from brasil_interface.errors import BrasilInterfaceError, ErrorKind
     [
         "+5511987654321",
         "pix@example.com",
-        "52998224725",
-        "11222333000181",
+        "72424561770",
+        "18256702000104",
         "123e4567-e89b-12d3-a456-426614174000",
     ],
 )
@@ -36,7 +36,7 @@ def test_get_info_names_the_type() -> None:
     ("value", "rule"),
     [
         ("a@b@c", "pixKey.R9"),
-        ("52998224726", "pixKey.R4"),
+        ("72424561771", "pixKey.R4"),
         ("+5501987654321", "pixKey.R2"),
         ("abc", "pixKey.R1"),
     ],

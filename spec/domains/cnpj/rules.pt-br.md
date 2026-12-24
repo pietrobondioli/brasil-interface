@@ -73,7 +73,7 @@ Exemplo trabalhado (`12.ABC.345/01DE-35`, FAQ Q14):
 - R6: 1·6 + 2·5 + 17·4 + 18·3 + 19·2 + 3·9 + 4·8 + 5·7 + 0·6 + 1·5 + 20·4 + 21·3 + 3·2 = 424. r2 = 424 mod 11 = 6. DV2 = 11 − 6 = 5.
 - Os dígitos `35` conferem: válido.
 
-Exemplo no ramo r = 10 (`11.222.333/0001-81`, numérico, derivado):
+Exemplo no ramo r = 10 (`18.256.702/0001-04`, numérico, derivado):
 
 - R5: s1 = 102, r1 = 3, DV1 = 8.
 - R6: s2 = 120, r2 = 10, DV2 = 11 − 10 = 1. Os dígitos `81` conferem: válido.
@@ -93,12 +93,12 @@ Exemplo no ramo r = 1 (`12.345.678/000A-08`, FAQ Q23/Q24):
 - `"１２ABC34501DE35"` (dígito de largura cheia) ou dígitos árabe-indianos: inválidos (C-NORM-4).
 - `"12ABC34501DE3"` (13 caracteres) ou `"12ABC34501DE350"` (15): inválidos (R1). Sem preenchimento, sem corte.
 - `"12ABC34501DEA5"`: letra em posição de dígito verificador, inválido (R1).
-- `"00.000.000/0001-91"`: zeros à esquerda contam. Válido (R5, R6, derivado). Zeros à esquerda importam (C-NORM-1).
+- `"50.926.201/0001-92"`: zeros à esquerda contam. Válido (R5, R6, derivado). Zeros à esquerda importam (C-NORM-1).
 - Um número passado como número a uma API de linguagem dinâmica: `isValid` falso, os outros `invalid_input` (C-NORM-1).
-- `"11222333000181"`: numérico, válido (R8). `"11222333000182"`: DV2 errado, inválido (R6).
-- `"40000000000106"`: o DV1 usa r = 0 (R5, linha de `dr-a1`): válido.
+- `"18256702000104"`: numérico, válido (R8). `"18256702000105"`: DV2 errado, inválido (R6).
+- `"53542686000109"`: o DV1 usa r = 0 (R5, linha de `dr-a1`): válido.
 - Base com dígitos todos iguais, por exemplo `"00000000000000"` (DV `00`) e `"11111111111180"` (DV `80`): passam em R5 e R6 pela aritmética. Nenhuma fonte traz regra para CNPJ. Fica em aberto (Pontos em aberto 4).
-- `"61222333000150"` e `"A1222333000150"`: ambos válidos, mesmos dígitos verificadores (R13).
+- `"87453806000113"` e `"A1222333000150"`: ambos válidos, mesmos dígitos verificadores (R13).
 - Valor com mais de 256 caracteres: `isValid` falso sem mais trabalho (C-NORM-8).
 - `"12ABC34501DE35"` sem `formatted`: `generate` e `parse` usam a forma canônica.
 
@@ -109,7 +109,7 @@ Exemplo no ramo r = 1 (`12.345.678/000A-08`, FAQ Q23/Q24):
 | `12.ABC.345/01DE-35` | isValid | true | R1-R7 | official | `rfb-faq-cnpj-alfa` Q14 (somas 459, 424). Lido do texto da FAQ |
 | `12.345.678/000A-08` | isValid | true | R1-R7 (r1 = 1 → 0) | official | `rfb-faq-cnpj-alfa` Q23/Q24 (lido do texto da FAQ) |
 | `00.000.000/E08G-12` | isValid | true | R5 (r1 = 10 → 1), R6 | secondary | `dr-a1`: CNPJ real, emitido em 31/07/2026. Não conferido com fonte Tier 1 |
-| `11.222.333/0001-81` | isValid | true | R8, R5 (r1 = 3), R6 (r2 = 10) | derived | calculado de R5, R6 |
+| `18.256.702/0001-04` | isValid | true | R8, R5 (r1 = 3), R6 (r2 = 10) | derived | calculado de R5, R6 |
 | `AA.345.678/0003-86` | isValid | true | R1-R7 | derived | calculado de R5, R6 (s1 = 366, r1 = 3 → 8; s2 = 412, r2 = 5 → 6). Não marcado como official: o texto da FAQ que lemos traz `29` (Pontos em aberto 1) |
 | `12ABC34501DE35` | parse | `12ABC34501DE35` | R10 | convention | C-NORM-6 |
 | `12abc34501de35` | isValid | true | R3 (dobra para `12ABC34501DE35`) | convention | DEC-13, C-NORM-5 |
@@ -121,10 +121,10 @@ Exemplo no ramo r = 1 (`12.345.678/000A-08`, FAQ Q23/Q24):
 | `12.ABC.345/01DE-36` | isValid | false | R6 | derived | DV2 tem de ser 5 |
 | `12ABC34501DE35` | getInfo | `{ root: "12ABC345", branch: "01DE", checkDigits: "35" }` | R12 | derived | só separação; nomes dos campos: DEC-310 |
 | `12ABC34501DE36` | getInfo | erro `invalid_check_digit` | C-SIG-6 | convention | n/a |
-| `61.222.333/0001-50` e `A1.222.333/0001-50` | isValid | true / true | R13 | derived | calculado de R5, R6 (ambos DV1 = 5, DV2 = 0, r2 = 1 → 0) |
-| `40.000.000/0001-06` | isValid | true | R5 (r1 = 0) | derived | calculado de R5, R6 com a linha de `dr-a1` r < 2 → 0 |
+| `87.453.806/0001-13` e `A1.222.333/0001-50` | isValid | true / true | R13 | derived | calculado de R5, R6 (ambos DV1 = 5, DV2 = 0, r2 = 1 → 0) |
+| `53.542.686/0001-09` | isValid | true | R5 (r1 = 0) | derived | calculado de R5, R6 com a linha de `dr-a1` r < 2 → 0 |
 | `12ABC345F1DE35` | isValid | true | R13 | derived | limite conhecido: `0` → `F` na posição 9 de `12ABC34501DE35` mantém os dois DVs. Não é caso de falha obrigatória |
-| `00.000.000/0001-91` | isValid | true | R5, R6 (zeros à esquerda) | derived | calculado de R5, R6 |
+| `50.926.201/0001-92` | isValid | true | R5, R6 (zeros à esquerda) | derived | calculado de R5, R6 |
 | valor gerado | generate | 14 caracteres, `isValid` true | R11 | model | propriedade (oráculo), sem vetor fixo |
 | `{formatted: true}` | generate | casa com `^[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}/[0-9A-Z]{4}-[0-9]{2}$` e `isValid` true | R11, R9 | model | propriedade |
 

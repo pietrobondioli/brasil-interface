@@ -2,8 +2,8 @@
 //!
 //! ```
 //! use brasil_interface::cpf;
-//! assert!(cpf::is_valid("529.982.247-25"));
-//! assert_eq!(cpf::format("52998224725").unwrap(), "529.982.247-25");
+//! assert!(cpf::is_valid("724.245.617-70"));
+//! assert_eq!(cpf::format("72424561770").unwrap(), "724.245.617-70");
 //! ```
 
 use crate::check::{NOT_ALL_SAME, all_same, digit_is, digits, mod11_complement, text, weighted};
@@ -184,8 +184,8 @@ mod tests {
     #[test]
     fn accepts_known_values_with_any_separators() {
         for v in [
-            "529.982.247-25",
-            "52998224725",
+            "724.245.617-70",
+            "72424561770",
             " 529 982 247 25 ",
             "123.456.789-09",
         ] {
@@ -196,10 +196,10 @@ mod tests {
     #[test]
     fn rejects_bad_check_digits_all_same_and_bad_shape() {
         for v in [
-            "52998224726",
+            "72424561771",
             "11111111111",
             "00000000000",
-            "5299822472",
+            "7242456172",
             "529/982/247-25",
             "",
         ] {
@@ -209,18 +209,18 @@ mod tests {
 
     #[test]
     fn formats_and_obfuscates() {
-        assert_eq!(format("52998224725").unwrap(), "529.982.247-25");
+        assert_eq!(format("72424561770").unwrap(), "724.245.617-70");
         let hidden = FormatOptions { obfuscate: true };
         assert_eq!(
-            format_with("52998224725", hidden).unwrap(),
-            "***.982.247-**"
+            format_with("72424561770", hidden).unwrap(),
+            "***.245.617-**"
         );
-        assert!(format("5299822472").is_err());
+        assert!(format("7242456172").is_err());
     }
 
     #[test]
     fn parse_is_canonical() {
-        assert_eq!(parse(" 529.982.247-25 ").unwrap(), "52998224725");
+        assert_eq!(parse(" 724.245.617-70 ").unwrap(), "72424561770");
     }
 
     #[test]
@@ -235,7 +235,7 @@ mod tests {
 
     #[test]
     fn info_reports_region_and_states() {
-        let info = get_info("529.982.247-25").unwrap();
+        let info = get_info("724.245.617-70").unwrap();
         assert_eq!(info.fiscal_region, "7");
         assert_eq!(info.states, Vec::<&str>::new());
         assert_eq!(get_info("123.456.789-09").unwrap().states, ["PR", "SC"]);
@@ -244,15 +244,15 @@ mod tests {
             Err(invalid_input("cpf.getInfo", "cpf.R5"))
         );
         assert_eq!(
-            get_info("52998224726"),
+            get_info("72424561771"),
             Err(bad_check_digit("cpf.getInfo", "cpf.R4"))
         );
         assert_eq!(
-            get_info("52998224735"),
+            get_info("72424561735"),
             Err(bad_check_digit("cpf.getInfo", "cpf.R3"))
         );
         assert_eq!(
-            get_info("5299822472"),
+            get_info("7242456172"),
             Err(invalid_input("cpf.getInfo", "cpf.R1"))
         );
     }

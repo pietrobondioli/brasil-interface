@@ -532,7 +532,7 @@
       "id": "pixKey.isValid.0018",
       "fn": "pixKey.isValid",
       "args": [
-        "52998224725"
+        "72424561770"
       ],
       "expect": {
         "returns": true
@@ -549,7 +549,7 @@
       "id": "pixKey.isValid.0019",
       "fn": "pixKey.isValid",
       "args": [
-        "529.982.247-25"
+        "724.245.617-70"
       ],
       "expect": {
         "returns": false
@@ -583,7 +583,7 @@
       "id": "pixKey.isValid.0021",
       "fn": "pixKey.isValid",
       "args": [
-        "52998224726"
+        "72424561771"
       ],
       "expect": {
         "returns": false
@@ -685,7 +685,7 @@
       "id": "pixKey.isValid.0027",
       "fn": "pixKey.isValid",
       "args": [
-        "11222333000181"
+        "18256702000104"
       ],
       "expect": {
         "returns": true
@@ -702,7 +702,7 @@
       "id": "pixKey.isValid.0028",
       "fn": "pixKey.isValid",
       "args": [
-        "11222333000182"
+        "18256702000105"
       ],
       "expect": {
         "returns": false
@@ -840,7 +840,7 @@
       "id": "pixKey.isValid.0036",
       "fn": "pixKey.isValid",
       "args": [
-        52998224725
+        72424561770
       ],
       "expect": {
         "returns": false
@@ -858,7 +858,7 @@
       "id": "pixKey.isValid.0037",
       "fn": "pixKey.isValid",
       "args": [
-        "52998224725                                                                                                                                                                                                                                                     "
+        "72424561770                                                                                                                                                                                                                                                     "
       ],
       "expect": {
         "returns": true
@@ -873,7 +873,7 @@
       "id": "pixKey.isValid.0038",
       "fn": "pixKey.isValid",
       "args": [
-        "52998224725                                                                                                                                                                                                                                                      "
+        "72424561770                                                                                                                                                                                                                                                      "
       ],
       "expect": {
         "returns": false
@@ -888,7 +888,7 @@
       "id": "pixKey.isValid.0039",
       "fn": "pixKey.isValid",
       "args": [
-        "52998224725　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+        "72424561770　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
       ],
       "expect": {
         "returns": true
@@ -974,7 +974,7 @@
       "id": "pixKey.getInfo.0103",
       "fn": "pixKey.getInfo",
       "args": [
-        "52998224725"
+        "72424561770"
       ],
       "expect": {
         "returns": {
@@ -1035,7 +1035,7 @@
       "id": "pixKey.getInfo.0106",
       "fn": "pixKey.getInfo",
       "args": [
-        "   52998224725   "
+        "   72424561770   "
       ],
       "expect": {
         "returns": {
@@ -1140,7 +1140,7 @@
       "id": "pixKey.getInfo.0115",
       "fn": "pixKey.getInfo",
       "args": [
-        "529.982.247-25"
+        "724.245.617-70"
       ],
       "expect": {
         "error": {
@@ -1249,7 +1249,7 @@
       "id": "pixKey.getInfo.0120",
       "fn": "pixKey.getInfo",
       "args": [
-        52998224725
+        72424561770
       ],
       "expect": {
         "error": {
@@ -1273,7 +1273,7 @@
       "id": "pixKey.getInfo.0121",
       "fn": "pixKey.getInfo",
       "args": [
-        "52998224726"
+        "72424561771"
       ],
       "expect": {
         "error": {

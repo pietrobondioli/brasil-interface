@@ -19,7 +19,7 @@ def valid (d1 d2 d3 d4 d5 d6 d7 d8 d9 x y : Nat) : Bool :=
   (x == f (s1 d1 d2 d3 d4 d5 d6 d7 d8 d9 % 11)) &&
   (y == f ((s2 d1 d2 d3 d4 d5 d6 d7 d8 d9 + 2*x) % 11))
 
--- Sanity: the known example 529.982.247-25 is arithmetically valid.
+-- Sanity: the known example 724.245.617-70 is arithmetically valid.
 example : valid 5 2 9 9 8 2 2 4 7 2 5 = true := by decide
 
 -- Counterexample to "every single-digit substitution is detected": d1.

@@ -2,7 +2,7 @@
   {
     "request": {
       "method": "GET",
-      "url": "https://brasilapi.com.br/api/cnpj/v1/00000000000191"
+      "url": "https://brasilapi.com.br/api/cnpj/v1/50926201000192"
     },
     "response": {
       "status": 200,
@@ -12,7 +12,7 @@
       "body": {
         "uf": "DF",
         "cep": "70040912",
-        "cnpj": "00000000000191",
+        "cnpj": "50926201000192",
         "pais": null,
         "email": null,
         "porte": "DEMAIS",

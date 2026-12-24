@@ -13,9 +13,9 @@ final class CpfTest extends TestCase
 {
     public function testAcceptsMaskedAndPlainValues(): void
     {
-        self::assertTrue(Cpf::isValid('529.982.247-25'));
-        self::assertTrue(Cpf::isValid(" 52998224725\u{3000}"));
-        self::assertFalse(Cpf::isValid('52998224726'));
+        self::assertTrue(Cpf::isValid('724.245.617-70'));
+        self::assertTrue(Cpf::isValid(" 72424561770\u{3000}"));
+        self::assertFalse(Cpf::isValid('72424561771'));
     }
 
     public function testRejectsAllSameDigitsAndNonStrings(): void
@@ -25,8 +25,8 @@ final class CpfTest extends TestCase
 
     public function testFormatObfuscates(): void
     {
-        self::assertSame('529.982.247-25', Cpf::format('52998224725'));
-        self::assertSame('***.982.247-**', Cpf::format('52998224725', obfuscate: true));
+        self::assertSame('724.245.617-70', Cpf::format('72424561770'));
+        self::assertSame('***.245.617-**', Cpf::format('72424561770', obfuscate: true));
     }
 
     public function testFormatRejectsWrongShapeWithItsOwnId(): void
@@ -48,7 +48,7 @@ final class CpfTest extends TestCase
 
     public function testGetInfoReturnsRegionAndStates(): void
     {
-        $info = Cpf::getInfo('529.982.247-25');
+        $info = Cpf::getInfo('724.245.617-70');
         self::assertSame('7', $info->fiscalRegion);
         self::assertSame([], $info->states);
     }
@@ -56,7 +56,7 @@ final class CpfTest extends TestCase
     public function testGetInfoRejectsBadCheckDigit(): void
     {
         try {
-            Cpf::getInfo('52998224726');
+            Cpf::getInfo('72424561771');
             self::fail('expected invalid_check_digit');
         } catch (BrasilInterfaceException $e) {
             self::assertSame(ErrorKind::InvalidCheckDigit, $e->kind);
@@ -66,7 +66,7 @@ final class CpfTest extends TestCase
     public function testGetInfoNamesTheFirstCheckDigitThatIsWrong(): void
     {
         try {
-            Cpf::getInfo('52998224735');
+            Cpf::getInfo('72424561735');
             self::fail('expected invalid_check_digit');
         } catch (BrasilInterfaceException $e) {
             self::assertSame('cpf.R3', $e->rule);

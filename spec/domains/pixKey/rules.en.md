@@ -52,7 +52,7 @@ Cross-domain rules used: the CPF rules of `cpf` (R1-R5) and the CNPJ check digit
 - `"+5511987654321"` (phone, DDD 11, `9` then 8 digits): valid (R2). `"+5511 98765-4321"` (with separators): invalid (R2). No separator is removed.
 - `"+5510998765432"` (DDD 10): invalid (R2, DDD not in the 67 codes). This is the test vector of `dr-a15`, which uses a DDD that does not exist.
 - `"pix@bcb.gov.br"`: valid (R3). `"Pix@bcb.gov.br"`: passes R3 as written; whether upper case is allowed is open point 1.
-- `"52998224725"` (CPF with a valid DV): valid (R4). `"529.982.247-25"`: invalid (R4, no separators).
+- `"72424561770"` (CPF with a valid DV): valid (R4). `"724.245.617-70"`: invalid (R4, no separators).
 - `"11111111111"` (11 equal digits): invalid (R4, the CPF rule R5).
 - `"12ABC34501DE35"` (CNPJ with letters, valid DV): valid (R5). `"12abc34501de35"` (lower case): invalid (R5). `"12.ABC.345/01DE-35"`: invalid (R5).
 - `"123e4567-e89b-12d3-a456-426655440000"` (lower-case UUID): valid (R6). `"123E4567-E89B-12D3-A456-426655440000"` (upper case): invalid (R6). Open point 2.
@@ -67,11 +67,11 @@ Cross-domain rules used: the CPF rules of `cpf` (R1-R5) and the CNPJ check digit
 | `+5510998765432` | isValid | false | R2, R7 | secondary | `dr-a15` vector; DDD 10 does not exist |
 | `pix@bcb.gov.br` | isValid | true | R1, R3, R7 | secondary | `dr-a15` example |
 | `123e4567-e89b-12d3-a456-426655440000` | isValid | true | R1, R6, R7 | secondary | `dr-a15` example |
-| `52998224725` | isValid | true | R1, R4, R7 | derived | `cpf` example, valid DV |
+| `72424561770` | isValid | true | R1, R4, R7 | derived | `cpf` example, valid DV |
 | `11111111111` | isValid | false | R4 | derived | all-same digits (`cpf` R5) |
 | `12ABC34501DE35` | isValid | true | R1, R5, R7 | secondary | `cnpj` example with a valid alphanumeric DV |
 | `12ABC34501DE36` | isValid | false | R5 | derived | DV wrong |
-| `52998224725` | getInfo | `{ type: "cpf" }` | R1, R4, R8 | derived | type from shape |
+| `72424561770` | getInfo | `{ type: "cpf" }` | R1, R4, R8 | derived | type from shape |
 | `pix@` | getInfo | error `invalid_input` | R3, R8 | derived | no domain after `@` |
 
 ## Open points

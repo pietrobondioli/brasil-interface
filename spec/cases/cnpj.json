@@ -279,11 +279,11 @@
    "id": "cnpj.getInfo.0003",
    "fn": "cnpj.getInfo",
    "args": [
-    "11.222.333/0001-81"
+    "18.256.702/0001-04"
    ],
    "expect": {
     "returns": {
-     "root": "11222333",
+     "root": "18256702",
      "branch": "0001",
      "checkDigits": "81"
     }
@@ -411,7 +411,7 @@
    "id": "cnpj.getInfo.0009",
    "fn": "cnpj.getInfo",
    "args": [
-    11222333000181
+    18256702000104
    ],
    "expect": {
     "error": {
@@ -864,7 +864,7 @@
    "id": "cnpj.isValid.0004",
    "fn": "cnpj.isValid",
    "args": [
-    "11.222.333/0001-81"
+    "18.256.702/0001-04"
    ],
    "expect": {
     "returns": true
@@ -990,7 +990,7 @@
    "id": "cnpj.isValid.0011",
    "fn": "cnpj.isValid",
    "args": [
-    "11222333000182"
+    "18256702000105"
    ],
    "expect": {
     "returns": false
@@ -1007,7 +1007,7 @@
    "id": "cnpj.isValid.0012",
    "fn": "cnpj.isValid",
    "args": [
-    "61.222.333/0001-50"
+    "87.453.806/0001-13"
    ],
    "expect": {
     "returns": true
@@ -1041,7 +1041,7 @@
    "id": "cnpj.isValid.0014",
    "fn": "cnpj.isValid",
    "args": [
-    "00.000.000/0001-91"
+    "50.926.201/0001-92"
    ],
    "expect": {
     "returns": true
@@ -1358,7 +1358,7 @@
    "id": "cnpj.isValid.0031",
    "fn": "cnpj.isValid",
    "args": [
-    52998224725
+    72424561770
    ],
    "expect": {
     "returns": false
@@ -1398,7 +1398,7 @@
    "id": "cnpj.parse.0002",
    "fn": "cnpj.parse",
    "args": [
-    52998224725
+    72424561770
    ],
    "expect": {
     "error": {

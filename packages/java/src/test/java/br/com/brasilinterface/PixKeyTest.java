@@ -24,16 +24,16 @@ final class PixKeyTest {
 
   @Test
   void cpfNeedsBothCheckDigits() {
-    assertEquals("cpf", PixKey.getInfo("52998224725").type());
-    assertFalse(PixKey.isValid("52998224726"));
+    assertEquals("cpf", PixKey.getInfo("72424561770").type());
+    assertFalse(PixKey.isValid("72424561771"));
     assertFalse(PixKey.isValid("52998225725"));
   }
 
   @Test
   void cnpjNeedsBothCheckDigits() {
-    assertEquals("cnpj", PixKey.getInfo("11222333000181").type());
-    assertFalse(PixKey.isValid("11222333000191"));
-    assertFalse(PixKey.isValid("11222333000182"));
+    assertEquals("cnpj", PixKey.getInfo("18256702000104").type());
+    assertFalse(PixKey.isValid("18256702000114"));
+    assertFalse(PixKey.isValid("18256702000105"));
   }
 
   @Test
