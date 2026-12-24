@@ -118,3 +118,18 @@ func TestTableHasEveryRowAndEachIsFound(t *testing.T) {
 		}
 	}
 }
+
+func TestInvalidUTF8IsCboR1(t *testing.T) {
+	t.Parallel()
+	for _, v := range []string{"\xff", "6125\xc3", "612510\xff"} {
+		if _, err := cbo.Format(v); ruleOf(t, err) != "cbo.R1" {
+			t.Errorf("Format(%q) rule = %s, want cbo.R1", v, ruleOf(t, err))
+		}
+		if cbo.IsValid(v) {
+			t.Errorf("IsValid(%q) = true", v)
+		}
+		if _, ok := cbo.Get(v); ok {
+			t.Errorf("Get(%q) found a record", v)
+		}
+	}
+}

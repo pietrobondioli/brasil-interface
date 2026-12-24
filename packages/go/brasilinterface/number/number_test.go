@@ -93,6 +93,7 @@ func TestRejectsWhatIsNotWholeDigitsWithItsRule(t *testing.T) {
 		"sign":         {"-1", brasilinterface.KindInvalidInput, ruleR1},
 		"too long":     {strings.Repeat("1", 257), brasilinterface.KindInvalidInput, "number.R2"},
 		"trillion":     {"1000000000000", brasilinterface.KindOutOfRange, "number.R10"},
+		"not UTF-8":    {"1\xff", brasilinterface.KindInvalidInput, ruleR1},
 	}
 	for name, c := range cases {
 		_, err := number.ConvertToWords(c.value)

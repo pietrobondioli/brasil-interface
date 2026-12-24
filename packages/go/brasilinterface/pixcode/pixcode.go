@@ -162,10 +162,10 @@ func read(value string) (info Info, rule string) {
 	}, ""
 }
 
-// textRule is the rule of a payload over the cap (R1) or with a character that is not printable (R2).
+// textRule is the rule of a payload over the cap or not valid UTF-8 (R1), or with a character that is not printable (R2).
 func textRule(payload string) string {
 	switch {
-	case utf8.RuneCountInString(payload) > maxChars:
+	case !utf8.ValidString(payload) || utf8.RuneCountInString(payload) > maxChars:
 		return "pixCode.R1"
 	case !printable(payload):
 		return ruleR2

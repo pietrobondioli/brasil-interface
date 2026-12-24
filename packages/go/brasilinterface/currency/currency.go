@@ -8,6 +8,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
@@ -105,6 +106,9 @@ func Parse(value string) (string, error) {
 	const fn = "currency.parse"
 	s, ok := norm.Bounded(value)
 	if !ok {
+		if !utf8.ValidString(value) {
+			return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", "currency.R20", "value is not valid UTF-8")
+		}
 		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", "currency.R23", "value is over 256 code points")
 	}
 	m := displayRe.FindStringSubmatch(s)
