@@ -1,8 +1,10 @@
 package br.com.brasilinterface.apis;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.net.Authenticator;
 import java.net.CookieHandler;
@@ -19,6 +21,7 @@ import java.net.http.WebSocket;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -73,6 +76,25 @@ class DefaultHostTest {
           + "\"bairro\":\"Se\",\"logradouro\":\"Praca da Se\"}";
   private static final String BANK =
       "[{\"ispb\":\"1\",\"name\":\"n\",\"code\":1,\"fullName\":\"f\"}]";
+  private static final String ADDRESSES = "[" + ADDRESS + "]";
+  private static final String HOLIDAY =
+      "[{\"date\":\"2026-01-01\",\"name\":\"Confraternizacao\",\"type\":\"national\"}]";
+  private static final String BRAND = "[{\"valor\":\"001\",\"nome\":\"Acura\"}]";
+  private static final String PARTICIPANT =
+      "[{\"ispb\":\"1\",\"nome\":\"n\",\"nome_reduzido\":\"r\","
+          + "\"modalidade_participacao\":\"DIRETA\",\"tipo_participacao\":\"PSTI\","
+          + "\"inicio_operacao\":null}]";
+  private static final String RATE = "[{\"nome\":\"Selic\",\"valor\":14.75}]";
+  private static final String READING = "[{\"data\":\"02/01/2024\",\"valor\":\"1.5\"}]";
+  private static final String PTAX =
+      "{\"value\":[{\"cotacaoCompra\":4.9931,\"cotacaoVenda\":4.9937,"
+          + "\"dataHoraCotacao\":\"2024-03-15 15:16:04.201\","
+          + "\"tipoBoletim\":\"Fechamento PTAX\"}]}";
+  private static final String FOCUS =
+      "{\"value\":[{\"Indicador\":\"IPCA\",\"IndicadorDetalhe\":null,\"Data\":\"2026-12-18\","
+          + "\"DataReferencia\":\"2030\",\"Media\":13.50,\"Mediana\":13.0,"
+          + "\"DesvioPadrao\":0.5804,\"Minimo\":3.0,\"Maximo\":6.78,"
+          + "\"numeroRespondentes\":118,\"baseCalculo\":0}]}";
 
   /**
    * Answers every request with status 200 and the given body, and records each request URI. It is
@@ -235,10 +257,19 @@ class DefaultHostTest {
     }
   }
 
-  /** Runs {@code call} with {@code body} as the only reply, and checks the one URI it asked for. */
+  /**
+   * Runs {@code call} with {@code body} as the only reply, checks the result has content (a present
+   * value or a non-empty list), and checks the one URI it asked for.
+   */
   private static void assertDefaultHost(String body, String uri, Supplier<?> call) {
     try (Canned canned = new Canned(body).install()) {
-      assertNotNull(call.get());
+      Object result = call.get();
+      assertNotNull(result);
+      if (result instanceof Optional<?> found) {
+        assertTrue(found.isPresent());
+      } else if (result instanceof Collection<?> items) {
+        assertFalse(items.isEmpty());
+      }
       assertEquals(List.of(URI.create(uri)), canned.uris);
     }
   }
@@ -263,22 +294,22 @@ class DefaultHostTest {
   @Test
   void theBcbSeriesUsesTheBcbHost() {
     assertDefaultHost(
-        "[]",
+        READING,
         "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json"
             + "&dataInicial=01/01/2024&dataFinal=02/01/2024",
         () -> BcbSgs.getSeries(433, "2024-01-01", "2024-01-02"));
     assertDefaultHost(
-        "[]",
+        READING,
         "https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados?formato=json"
             + "&dataInicial=02/01/2024&dataFinal=02/01/2024",
         () -> BcbSgs.selic("2024-01-02", "2024-01-02"));
     assertDefaultHost(
-        "[]",
+        READING,
         "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json"
             + "&dataInicial=02/01/2024&dataFinal=02/01/2024",
         () -> BcbSgs.ipca("2024-01-02", "2024-01-02"));
     assertDefaultHost(
-        "[]",
+        READING,
         "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json"
             + "&dataInicial=02/01/2024&dataFinal=02/01/2024",
         () -> BcbSgs.cdi("2024-01-02", "2024-01-02"));
@@ -287,13 +318,13 @@ class DefaultHostTest {
   @Test
   void theBcbPtaxAndFocusUseTheirHosts() {
     assertDefaultHost(
-        "{\"value\":[]}",
+        PTAX,
         "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/"
             + "CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)"
             + "?@moeda='USD'&@dataCotacao='03-15-2024'&$format=json",
         () -> BcbPtax.getRate("USD", "2024-03-15"));
     assertDefaultHost(
-        "{\"value\":[]}",
+        FOCUS,
         "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/"
             + "ExpectativasMercadoAnuais?$filter=Indicador%20eq%20%27IPCA%27"
             + "&$orderby=Data%20desc,DataReferencia%20desc&$format=json",
@@ -305,19 +336,19 @@ class DefaultHostTest {
     String host = "https://brasilapi.com.br";
     assertDefaultHost(
         CNPJ, host + "/api/cnpj/v1/00344163000191", () -> BrasilApi.cnpj("00344163000191"));
-    assertDefaultHost("[]", host + "/api/banks/v1", BrasilApi::banks);
+    assertDefaultHost(BANK, host + "/api/banks/v1", BrasilApi::banks);
     assertDefaultHost(DDD, host + "/api/ddd/v1/11", () -> BrasilApi.ddd("11"));
-    assertDefaultHost("[]", host + "/api/feriados/v1/2026", () -> BrasilApi.holidays(2026));
-    assertDefaultHost("[]", host + "/api/fipe/marcas/v1", BrasilApi::fipe);
+    assertDefaultHost(HOLIDAY, host + "/api/feriados/v1/2026", () -> BrasilApi.holidays(2026));
+    assertDefaultHost(BRAND, host + "/api/fipe/marcas/v1", BrasilApi::fipe);
     assertDefaultHost(
         ISBN, host + "/api/isbn/v1/9788535902778", () -> BrasilApi.isbn("9788535902778"));
     assertDefaultHost(NCM, host + "/api/ncm/v1/84713012", () -> BrasilApi.ncm("84713012"));
-    assertDefaultHost("[]", host + "/api/pix/v1/participants", BrasilApi::pixParticipants);
+    assertDefaultHost(PARTICIPANT, host + "/api/pix/v1/participants", BrasilApi::pixParticipants);
     assertDefaultHost(
         DOMAIN,
         host + "/api/registrobr/v1/exemplo.com.br",
         () -> BrasilApi.registroBrAvailability("exemplo.com.br"));
-    assertDefaultHost("[]", host + "/api/taxas/v1", BrasilApi::rates);
+    assertDefaultHost(RATE, host + "/api/taxas/v1", BrasilApi::rates);
     assertDefaultHost(
         FORECAST, host + "/api/cptec/v1/clima/previsao/244", () -> BrasilApi.cptec(244));
   }
@@ -327,7 +358,7 @@ class DefaultHostTest {
     assertDefaultHost(
         ADDRESS, "https://viacep.com.br/ws/01001000/json/", () -> Cep.getAddressInfo("01001000"));
     assertDefaultHost(
-        "[]",
+        ADDRESSES,
         "https://viacep.com.br/ws/SP/Sao%20Paulo/Paulista/json/",
         () -> Cep.getInfoByAddress("SP", "Sao Paulo", "Paulista"));
     assertDefaultHost(

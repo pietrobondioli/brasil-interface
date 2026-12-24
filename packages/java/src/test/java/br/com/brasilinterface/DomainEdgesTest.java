@@ -340,6 +340,35 @@ class DomainEdgesTest {
     assertEquals("pixCode.R22", buildRule("12.345"));
     assertEquals("pixCode.R21", buildRule("1234567890123.45"));
     assertEquals("pixCode.R21", buildRule("1,00"));
+    assertEquals("pixCode.R22", buildRule("1000000000000"));
+  }
+
+  @Test
+  void pixFieldsNameTheirOwnRules() {
+    String base =
+        "00020126330014br.gov.bcb.pix0111123456789015204000053039865802BR5910YZLUGMXMGA"
+            + "6009SAO PAULO";
+    // The currency (53) must be 986.
+    assertEquals(
+        "pixCode.R23",
+        assertThrows(
+                BrasilInterfaceException.class,
+                () -> PixCode.getInfo(base.replace("5303986", "5303840") + "62070503***6304CE5D"))
+            .getRule());
+    // A printed field (59) holds only printable ASCII.
+    assertEquals(
+        "pixCode.R2",
+        assertThrows(
+                BrasilInterfaceException.class,
+                () ->
+                    PixCode.getInfo(
+                        "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000"
+                            + "5204000053039865802BR5915Fulano de Tálio6008BRASILIA"
+                            + "62070503***630426D2"))
+            .getRule());
+    // Template 62 of 29 characters is the longest that passes.
+    String longest = base + "6229" + "0503***" + "5018" + "x".repeat(18) + "63041275";
+    assertNotNull(PixCode.getInfo(longest));
   }
 
   @Test

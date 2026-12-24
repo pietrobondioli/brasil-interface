@@ -31,7 +31,7 @@ public final class Cid10 {
       Optional<String> causaObito) {}
 
   private static Cid10Info toInfo(String[] c) {
-    return new Cid10Info(c[0], c[1], Bank.nonEmpty(c[2]), Bank.nonEmpty(c[3]), Bank.nonEmpty(c[4]));
+    return new Cid10Info(c[0], c[1], Rows.optional(c[2]), Rows.optional(c[3]), Rows.optional(c[4]));
   }
 
   /**

@@ -59,4 +59,24 @@ class IbanTest {
             BrasilInterfaceException.class, () -> Iban.getInfo("BR0200000000036030500428627C1"));
     assertEquals("iban.R4", wrongPair.getRule());
   }
+
+  @Test
+  void wrongValueNamesTheFirstPartThatBreaks() {
+    String[][] cases = {
+      {"iban.R1", "BR180036030500001000979549"},
+      {"iban.R2", "PT1800360305000010009795493C1"},
+      {"iban.R3", "BR1X00360305000010009795493C1"},
+      {"iban.R5", "BR18003X0305000010009795493C1"},
+      {"iban.R6", "BR1800360305X00010009795493C1"},
+      {"iban.R7", "BR180036030500001000X795493C1"},
+      {"iban.R8", "BR1800360305000010009795493#1"},
+      {"iban.R9", "BR1800360305000010009795493C#"},
+    };
+    for (String[] c : cases) {
+      BrasilInterfaceException e =
+          assertThrows(BrasilInterfaceException.class, () -> Iban.parse(c[1]));
+      assertEquals(ErrorKind.INVALID_INPUT, e.getKind(), c[1]);
+      assertEquals(c[0], e.getRule(), c[1]);
+    }
+  }
 }

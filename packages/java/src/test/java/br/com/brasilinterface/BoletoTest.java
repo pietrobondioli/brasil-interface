@@ -2,6 +2,7 @@ package br.com.brasilinterface;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -25,6 +26,21 @@ final class BoletoTest {
     String line = Boleto.generate(Boleto.GenerateOptions.builder().formatted(true).build());
     assertTrue(Boleto.isValid(line));
     assertEquals(54, line.length());
+  }
+
+  @Test
+  void wrongValueNamesItsKindAndRule() {
+    String[][] cases = {
+      {"INVALID_INPUT", "boleto.R3", "111111111111111111111111111111111111111111111111"},
+      {"INVALID_CHECK_DIGIT", "boleto.R4", "00197100000000123450000001234567890123456789"},
+      {"INVALID_CHECK_DIGIT", "boleto.R9", "84680000001435900240200240500024384221010811"},
+    };
+    for (String[] c : cases) {
+      BrasilInterfaceException e =
+          assertThrows(BrasilInterfaceException.class, () -> Boleto.getInfo(c[2]));
+      assertEquals(ErrorKind.valueOf(c[0]), e.getKind(), c[2]);
+      assertEquals(c[1], e.getRule(), c[2]);
+    }
   }
 
   @Test
