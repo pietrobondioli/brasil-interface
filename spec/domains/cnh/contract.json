@@ -148,8 +148,8 @@
     {
       "id": "cnh.R8",
       "text": {
-        "pt-BR": "A variante do site toolsgratis.com.br não é usada. Ela inverte os pesos (1..9 no DV1, 9..1 no DV2) e soma o dsc em vez de subtrair. Falha no vetor de ouro da compilação `62472927637` (o DV1 dela dá 7, o DV1 real é 3) e em registros reais de DETRAN",
-        "en": "The toolsgratis.com.br variant is not used. It reverses the weights (1..9 on DV1, 9..1 on DV2) and adds dsc instead of subtracting it. It fails the compilation's gold vector `62472927637` (its DV1 is 7, the real DV1 is 3) and real DETRAN records"
+        "pt-BR": "A variante do site toolsgratis.com.br não é usada. Ela inverte os pesos (1..9 no DV1, 9..1 no DV2) e soma o dsc em vez de subtrair. Falha no vetor inventado `52361898337`, com os mesmos restos do vetor de ouro da compilação (o DV1 dela dá 7, o DV1 real é 3) e em registros reais de DETRAN",
+        "en": "The toolsgratis.com.br variant is not used. It reverses the weights (1..9 on DV1, 9..1 on DV2) and adds dsc instead of subtracting it. It fails a made-up vector, `52361898337`, with the same residues as the compilation's gold vector (its DV1 is 7, the real DV1 is 3) and real DETRAN records"
       },
       "provenance": "convention",
       "sources": [
@@ -280,7 +280,7 @@
       "id": "cnh.isValid.0001",
       "fn": "cnh.isValid",
       "args": [
-        "62472927637"
+        "52361898337"
       ],
       "expect": {
         "returns": true
@@ -291,16 +291,15 @@
         "cnh.R7"
       ],
       "source": {
-        "kind": "secondary",
-        "id": "dr-a3",
-        "locator": "section A3 item 2 (s1 = 212, s2 = 238)"
+        "kind": "derived",
+        "rule": "cnh.R5"
       }
     },
     {
       "id": "cnh.isValid.0002",
       "fn": "cnh.isValid",
       "args": [
-        "54321987682"
+        "51000004282"
       ],
       "expect": {
         "returns": true
@@ -310,17 +309,13 @@
         "cnh.R5",
         "cnh.R7"
       ],
-      "source": {
-        "kind": "secondary",
-        "id": "dr-a3",
-        "locator": "section A3 item 2 (s1 = 195, s2 = 255)"
-      }
+      "source": {"kind": "derived", "rule": "cnh.R5"}
     },
     {
       "id": "cnh.isValid.0003",
       "fn": "cnh.isValid",
       "args": [
-        "98765432109"
+        "51000006009"
       ],
       "expect": {
         "returns": true
@@ -330,17 +325,13 @@
         "cnh.R5",
         "cnh.R7"
       ],
-      "source": {
-        "kind": "secondary",
-        "id": "dr-a3",
-        "locator": "section A3 item 2 (s1 = 285, s2 = 165)"
-      }
+      "source": {"kind": "derived", "rule": "cnh.R5"}
     },
     {
       "id": "cnh.isValid.0004",
       "fn": "cnh.isValid",
       "args": [
-        "01234567807"
+        "51000004407"
       ],
       "expect": {
         "returns": true
@@ -350,17 +341,13 @@
         "cnh.R5",
         "cnh.R7"
       ],
-      "source": {
-        "kind": "secondary",
-        "id": "dr-a3",
-        "locator": "section A3 item 2 (s1 = 120, s2 = 240)"
-      }
+      "source": {"kind": "derived", "rule": "cnh.R5"}
     },
     {
       "id": "cnh.isValid.0005",
       "fn": "cnh.isValid",
       "args": [
-        "32771318490"
+        "51000003590"
       ],
       "expect": {
         "returns": true
@@ -370,11 +357,7 @@
         "cnh.R5",
         "cnh.R7"
       ],
-      "source": {
-        "kind": "secondary",
-        "id": "dr-a3",
-        "locator": "section A3 item 2 (s1 = 174, s2 = 186)"
-      }
+      "source": {"kind": "derived", "rule": "cnh.R5"}
     },
     {
       "id": "cnh.isValid.0006",
@@ -398,7 +381,7 @@
       "id": "cnh.isValid.0007",
       "fn": "cnh.isValid",
       "args": [
-        "62472927630"
+        "52361898330"
       ],
       "expect": {
         "returns": false
@@ -466,7 +449,7 @@
       "id": "cnh.isValid.0011",
       "fn": "cnh.isValid",
       "args": [
-        "6247292763"
+        "5236189833"
       ],
       "expect": {
         "returns": false
@@ -483,7 +466,7 @@
       "id": "cnh.isValid.0012",
       "fn": "cnh.isValid",
       "args": [
-        "624729276370"
+        "523618983370"
       ],
       "expect": {
         "returns": false
@@ -500,7 +483,7 @@
       "id": "cnh.isValid.0013",
       "fn": "cnh.isValid",
       "args": [
-        "6247292763A"
+        "5236189833A"
       ],
       "expect": {
         "returns": false
@@ -517,7 +500,7 @@
       "id": "cnh.isValid.0014",
       "fn": "cnh.isValid",
       "args": [
-        "62472927637"
+        "52361898337"
       ],
       "expect": {
         "returns": true
@@ -568,7 +551,7 @@
       "id": "cnh.isValid.0017",
       "fn": "cnh.isValid",
       "args": [
-        "62472 927637"
+        "52361 898337"
       ],
       "expect": {
         "returns": true
@@ -588,7 +571,7 @@
       "id": "cnh.isValid.0018",
       "fn": "cnh.isValid",
       "args": [
-        " 62472927637 "
+        " 52361898337 "
       ],
       "expect": {
         "returns": true
@@ -608,7 +591,7 @@
       "id": "cnh.isValid.0019",
       "fn": "cnh.isValid",
       "args": [
-        "624.729.276-37"
+        "523.618.983-37"
       ],
       "expect": {
         "returns": false
@@ -625,7 +608,7 @@
       "id": "cnh.isValid.0020",
       "fn": "cnh.isValid",
       "args": [
-        " 62472927637 "
+        " 52361898337 "
       ],
       "expect": {
         "returns": true
@@ -645,7 +628,7 @@
       "id": "cnh.isValid.0021",
       "fn": "cnh.isValid",
       "args": [
-        "　62472927637"
+        "　52361898337"
       ],
       "expect": {
         "returns": true
@@ -665,7 +648,7 @@
       "id": "cnh.isValid.0022",
       "fn": "cnh.isValid",
       "args": [
-        "624 72927637"
+        "523 61898337"
       ],
       "expect": {
         "returns": false
@@ -685,7 +668,7 @@
       "id": "cnh.isValid.0023",
       "fn": "cnh.isValid",
       "args": [
-        "６２４７２９２７６３７"
+        "５２３６１８９８３３７"
       ],
       "expect": {
         "returns": false
@@ -705,7 +688,7 @@
       "id": "cnh.isValid.0024",
       "fn": "cnh.isValid",
       "args": [
-        "٦٢٤٧٢٩٢٧٦٣٧"
+        "٥٢٣٦١٨٩٨٣٣٧"
       ],
       "expect": {
         "returns": false
@@ -725,7 +708,7 @@
       "id": "cnh.isValid.0025",
       "fn": "cnh.isValid",
       "args": [
-        "62472927637                                                                                                                                                                                                                                                          "
+        "52361898337                                                                                                                                                                                                                                                          "
       ],
       "expect": {
         "returns": false
@@ -808,7 +791,7 @@
       "id": "cnh.parse.0003",
       "fn": "cnh.parse",
       "args": [
-        "62472927637                                                                                                                                                                                                                                                          "
+        "52361898337                                                                                                                                                                                                                                                          "
       ],
       "expect": {
         "error": {
@@ -831,10 +814,10 @@
       "id": "cnh.parse.0004",
       "fn": "cnh.parse",
       "args": [
-        "62472 927637"
+        "52361 898337"
       ],
       "expect": {
-        "returns": "62472927637"
+        "returns": "52361898337"
       },
       "rules": [
         "cnh.R10"
@@ -848,7 +831,7 @@
       "id": "cnh.parse.0005",
       "fn": "cnh.parse",
       "args": [
-        "6247292763"
+        "5236189833"
       ],
       "expect": {
         "error": {
@@ -868,7 +851,7 @@
       "id": "cnh.parse.0006",
       "fn": "cnh.parse",
       "args": [
-        "624.729.276-37"
+        "523.618.983-37"
       ],
       "expect": {
         "error": {
@@ -1000,7 +983,7 @@
       "id": "cnh.parse.0011",
       "fn": "cnh.parse",
       "args": [
-        "62472 927637                                                                                                                                                                                                                                                                 "
+        "52361 898337                                                                                                                                                                                                                                                                 "
       ],
       "expect": {
         "error": {

@@ -151,3 +151,103 @@ def test_get_regions_gives_the_five_regions_in_code_order() -> None:
         state.RegionInfo("S", "Sul"),
         state.RegionInfo("SE", "Sudeste"),
     ]
+
+
+# The UF table of the spec (state.R1 to R3, R8 to R11) and its capitals (state.R13).
+UF_ROWS = [
+    ("11", "RO", "Rondônia", "N", "-04:00", "Porto Velho"),
+    ("12", "AC", "Acre", "N", "-05:00", "Rio Branco"),
+    ("13", "AM", "Amazonas", "N", None, "Manaus"),
+    ("14", "RR", "Roraima", "N", "-04:00", "Boa Vista"),
+    ("15", "PA", "Pará", "N", "-03:00", "Belém"),
+    ("16", "AP", "Amapá", "N", "-03:00", "Macapá"),
+    ("17", "TO", "Tocantins", "N", "-03:00", "Palmas"),
+    ("21", "MA", "Maranhão", "NE", "-03:00", "São Luís"),
+    ("22", "PI", "Piauí", "NE", "-03:00", "Teresina"),
+    ("23", "CE", "Ceará", "NE", "-03:00", "Fortaleza"),
+    ("24", "RN", "Rio Grande do Norte", "NE", "-03:00", "Natal"),
+    ("25", "PB", "Paraíba", "NE", "-03:00", "João Pessoa"),
+    ("26", "PE", "Pernambuco", "NE", "-03:00", "Recife"),
+    ("27", "AL", "Alagoas", "NE", "-03:00", "Maceió"),
+    ("28", "SE", "Sergipe", "NE", "-03:00", "Aracaju"),
+    ("29", "BA", "Bahia", "NE", "-03:00", "Salvador"),
+    ("31", "MG", "Minas Gerais", "SE", "-03:00", "Belo Horizonte"),
+    ("32", "ES", "Espírito Santo", "SE", "-03:00", "Vitória"),
+    ("33", "RJ", "Rio de Janeiro", "SE", "-03:00", "Rio de Janeiro"),
+    ("35", "SP", "São Paulo", "SE", "-03:00", "São Paulo"),
+    ("41", "PR", "Paraná", "S", "-03:00", "Curitiba"),
+    ("42", "SC", "Santa Catarina", "S", "-03:00", "Florianópolis"),
+    ("43", "RS", "Rio Grande do Sul", "S", "-03:00", "Porto Alegre"),
+    ("50", "MS", "Mato Grosso do Sul", "CO", "-04:00", "Campo Grande"),
+    ("51", "MT", "Mato Grosso", "CO", "-04:00", "Cuiabá"),
+    ("52", "GO", "Goiás", "CO", "-03:00", "Goiânia"),
+    ("53", "DF", "Distrito Federal", "CO", "-03:00", "Brasília"),
+]
+
+
+@pytest.mark.parametrize("row", UF_ROWS)
+def test_every_uf_row_is_found_by_code_name_and_its_capital(row: tuple[str, ...]) -> None:
+    """Each of the 27 rows is found by code and by name, with its capital (state.R1 to R3, R13)."""
+    code, uf, name, region, _zone, capital = row
+    assert state.get_by_ibge_code(code) == state.StateInfo(code, uf, name, region)
+    assert state.get_name_by_code(code) == name
+    assert state.get_code_by_name(name) == code
+    assert state.get_capital(uf) == capital
+
+
+@pytest.mark.parametrize("row", [row for row in UF_ROWS if row[4] is not None])
+def test_every_uf_but_amazonas_has_its_utc_offset(row: tuple[str, ...]) -> None:
+    """Each UF has one zone, -03:00, -04:00 or -05:00 (state.R8 to R10, R12)."""
+    _code, uf, _name, _region, zone, _capital = row
+    assert state.get_timezone(uf) == zone
+
+
+@pytest.mark.parametrize(
+    ("region", "ufs"),
+    [
+        ("N", ["RO", "AC", "AM", "RR", "PA", "AP", "TO"]),
+        ("NE", ["MA", "PI", "CE", "RN", "PB", "PE", "AL", "SE", "BA"]),
+        ("SE", ["MG", "ES", "RJ", "SP"]),
+        ("S", ["PR", "SC", "RS"]),
+        ("CO", ["MS", "MT", "GO", "DF"]),
+    ],
+)
+def test_list_by_region_gives_every_uf_of_the_region_in_code_order(
+    region: str,
+    ufs: list[str],
+) -> None:
+    """Each region's UFs, in code order (state.R3)."""
+    assert [s.uf for s in state.list_by_region(region)] == ufs
+
+
+@pytest.mark.parametrize(
+    ("name", "code"),
+    [
+        ("rondonia", "11"),
+        ("PARA", "15"),
+        ("  Goias ", "52"),
+        ("sao   paulo", "35"),
+        ("Amapa", "16"),
+    ],
+)
+def test_name_search_ignores_accent_case_and_repeated_spaces(name: str, code: str) -> None:
+    """Accents, case and runs of spaces do not change the match (state.R7)."""
+    assert state.get_code_by_name(name) == code
+
+
+@pytest.mark.parametrize("uf", [" am ", "am", "Am"])
+def test_capital_and_timezone_read_the_uf_trimmed_and_in_any_case(uf: str) -> None:
+    """The UF is trimmed and case-folded before the lookup (state.R5, C-NORM-9)."""
+    assert state.get_capital(uf) == "Manaus"
+    with pytest.raises(BrasilInterfaceError) as caught:
+        state.get_timezone(uf)
+    assert caught.value.kind == ErrorKind.UNSUPPORTED
+
+
+@pytest.mark.parametrize("uf", [None, 13])
+def test_capital_raises_invalid_argument_for_a_uf_that_is_not_text(uf: object) -> None:
+    """A UF that is not text is invalid_argument on the uf field (state.R5)."""
+    with pytest.raises(BrasilInterfaceError) as caught:
+        state.get_capital(cast("str", uf))
+    assert caught.value.kind == ErrorKind.INVALID_ARGUMENT
+    assert caught.value.field == "uf"

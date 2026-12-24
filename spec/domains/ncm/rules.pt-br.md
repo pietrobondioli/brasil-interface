@@ -40,7 +40,7 @@ O que as fontes não resolvem: as extensões tarifárias `Ex`, que o arquivo nã
 | Id da regra | Enunciado | Aplica-se a | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
 | `ncm.R1` | Um item NCM tem oito dígitos. O arquivo do Siscomex o imprime como NNNN.NN.NN, dez caracteres com dois pontos | format, parse, isValid | `siscomex-ncm`, `Codigo` | official | read |
-| `ncm.R2` | Um código é válido quando é um dos 10.516 itens do arquivo. Capítulos, posições e subposições não são itens. O arquivo tem o cabeçalho `0101.2`, e não tem a linha `0101.21` | isValid | `siscomex-ncm`, `Codigo` | official | read |
+| `ncm.R2` | Um código é válido quando é um dos 10.516 itens do arquivo. Capítulos, posições e subposições não são itens. O arquivo tem o cabeçalho `0101.2`, e não tem a linha `0101.21` (DEC-240) | isValid | `siscomex-ncm`, `Codigo` | official | read |
 | `ncm.R3` | Um ponto vale só no lugar impresso, NNNN.NN.NN, e só se o código estiver completo; em outro lugar ele torna o valor inválido (`format` e `parse` levantam `invalid_input`; `isValid` é `false`). Espaços são separadores em qualquer posição. `format` devolve a máscara de R1; `parse` devolve os oito dígitos (DEC-244, DEC-125) | format, parse, isValid | DEC-244, C-NORM-3 | convention | n/a |
 
 ## Casos de borda

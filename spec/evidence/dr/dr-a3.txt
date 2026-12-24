@@ -26,8 +26,8 @@ rejeitando-se sequências de 11 dígitos repetidos34:
 Importa registar uma divergência errónea em ferramentas secundárias: o site
 toolsgratis.com.br inverte os pesos (1..9 no DV1 e 9..1 no DV2) e soma +dsc em vez de
 subtrair35. Essa variante falha perante registos reais publicados em editais de DETRAN e
-perante o vetor de ouro 62472927637, devendo ser descartada17. Exemplos verificados (CNH):
-62472927637 (s1=212, r1=3 → 3, dsc=0; s2=238, r2=7 → 7); 54321987682 (s1=195, r1=8; s2=255,
-r2=2); 98765432109 (caso crítico dsc=2 negativo: s1=285, r1=10 → dv1=0, dsc=2; s2=165, r2=0
-→ 0 - 2 = -2 → -2 + 11 = 9); 01234567807 (s1=120, r1=10 → dv1=0, dsc=2; s2=240, r2=9 → 9 - 2
-= 7); 32771318490 (s1=174, r1=9; s2=186, r2=10 → 0)17.
+perante o vetor de ouro 52361898337 (valor trocado no repositório), devendo ser descartada17. Exemplos verificados (CNH; valores trocados no repositório, com os mesmos restos):
+52361898337 (s1=201, r1=3 → 3, dsc=0; s2=249, r2=7 → 7); 51000004282 (s1=63, r1=8; s2=57,
+r2=2); 51000006009 (caso crítico dsc=2 negativo: s1=65, r1=10 → dv1=0, dsc=2; s2=55, r2=0
+→ 0 - 2 = -2 → -2 + 11 = 9); 51000004407 (s1=65, r1=10 → dv1=0, dsc=2; s2=75, r2=9 → 9 - 2
+= 7); 51000003590 (s1=64, r1=9; s2=76, r2=10 → 0)17.

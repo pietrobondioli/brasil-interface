@@ -11,8 +11,8 @@ final class CnhTest extends TestCase
 {
     public function testKnownValues(): void
     {
-        self::assertTrue(Cnh::isValid('62472927637'));
-        self::assertTrue(Cnh::isValid('54321987682'));
+        self::assertTrue(Cnh::isValid('52361898337'));
+        self::assertTrue(Cnh::isValid('51000004282'));
         self::assertFalse(Cnh::isValid('11111111111'));
     }
 
@@ -38,7 +38,7 @@ final class CnhTest extends TestCase
 
     public function testGenerateDrawsAgainWhenTheDigitsAreAllZero(): void
     {
-        RandomScript::use([0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 4, 3, 2, 1, 9, 8, 7, 6]);
-        self::assertSame('54321987682', Cnh::generate());
+        RandomScript::use([0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 1, 0, 0, 0, 0, 0, 4, 2]);
+        self::assertSame('51000004282', Cnh::generate());
     }
 }

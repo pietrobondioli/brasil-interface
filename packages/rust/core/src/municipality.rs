@@ -9,7 +9,7 @@
 use crate::error::invalid_input;
 use crate::generated_area_code_area_codes::AREA_CODE_AREA_CODES as AREA_ROWS;
 use crate::generated_municipality_municipalities::MUNICIPALITY_MUNICIPALITIES as ROWS;
-use crate::norm::{all_digits, bounded, fold};
+use crate::norm::{bounded, fold};
 use crate::{Error, uf};
 
 /// One municipality.
@@ -73,7 +73,6 @@ pub fn list() -> Vec<MunicipalityInfo> {
 pub fn list_by_area_code(ddd: &str) -> Result<Vec<MunicipalityInfo>, Error> {
     let wanted = bounded(ddd)
         .map(|d| d.replace(' ', ""))
-        .filter(|d| d.len() == 2 && all_digits(d))
         .ok_or_else(|| invalid_input("municipality.listByAreaCode", "municipality.R11"))?;
     let codes: Vec<&str> = AREA_ROWS
         .iter()

@@ -65,6 +65,7 @@ public class BrasilApiTests
         using var found = new Script(Script.Reply(200, """{"state":"SP","cities":["SAO PAULO","OSASCO"]}"""));
         DddInfo? area = await BrasilApi.DddAsync("11", null, found.Http);
         Assert.Equal("SP", area?.State);
+        Assert.Equal("https://brasilapi.com.br/api/ddd/v1/11", found.Uris[0]);
         string[] cities = ["SAO PAULO", "OSASCO"];
         Assert.Equal(cities, area?.Cities);
 
@@ -72,6 +73,7 @@ public class BrasilApiTests
         BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.DddAsync("00", null, refused.Http));
         Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
         Assert.Equal("ddd", error.Field);
+        Assert.Equal("brasilApi.R6", error.Rule);
 
         using var nothing = new Script();
         error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.DddAsync("1", null, nothing.Http));
@@ -94,7 +96,14 @@ public class BrasilApiTests
             BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.HolidaysAsync(year, null, nothing.Http));
             Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
             Assert.Equal("year", error.Field);
+            Assert.Equal("brasilApi.R8", error.Rule);
         }
+
+        using var edges = new Script(Script.Reply(200, "[]"), Script.Reply(200, "[]"));
+        await BrasilApi.HolidaysAsync(1900, null, edges.Http);
+        await BrasilApi.HolidaysAsync(2199, null, edges.Http);
+        string[] yearUrls = ["https://brasilapi.com.br/api/feriados/v1/1900", "https://brasilapi.com.br/api/feriados/v1/2199"];
+        Assert.Equal(yearUrls, edges.Uris);
 
         using var missing = new Script(Script.Reply(404, ""));
         BrasilInterfaceApiException notFound = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.HolidaysAsync(2199, null, missing.Http));
@@ -135,6 +144,7 @@ public class BrasilApiTests
         using var refused = new Script(Script.Reply(400, ""));
         error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.IsbnAsync("9780306406157", null, refused.Http));
         Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
+        Assert.Equal("isbn", error.Field);
         Assert.Equal("brasilApi.R11", error.Rule);
     }
 
@@ -278,6 +288,7 @@ public class BrasilApiTests
         error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.RegistroBrAvailabilityAsync("exemplo" + (char)0xD800 + ".br", null, script.Http));
         Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
         Assert.Equal("domain", error.Field);
+        Assert.Equal("C-NORM-1", error.Rule);
         Assert.Empty(script.Uris);
     }
 
@@ -299,5 +310,77 @@ public class BrasilApiTests
         using var letter = new Script(Script.Reply(200, CnpjJson.Replace("\"70000000\"", "\"7007390x\"", StringComparison.Ordinal)));
         error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.CnpjAsync("00344163000191", null, letter.Http));
         Assert.Equal(ApiErrorKind.Upstream, error.Kind);
+    }
+
+    [Fact]
+    public async Task AnNcmCodeThatIsNotEightDigitsIsInvalidArgumentBeforeAnyRequest()
+    {
+        using var script = new Script();
+        foreach (string code in new[] { "84713O12", "1234567", "8471.30.1" })
+        {
+            BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.NcmAsync(code, null, script.Http));
+            Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
+            Assert.Equal("code", error.Field);
+            Assert.Equal("brasilApi.R13", error.Rule);
+        }
+
+        Assert.Empty(script.Uris);
+    }
+
+    [Fact]
+    public async Task AnIsbnWithHyphensIsSentWithoutThem()
+    {
+        using var script = new Script(Script.Reply(200, """{"isbn":"9788535902778","title":"T","subtitle":null,"authors":["A"],"publisher":null,"year":null}"""));
+        IsbnBook book = await BrasilApi.IsbnAsync("85-359-0277-5", null, script.Http);
+        Assert.Equal("https://brasilapi.com.br/api/isbn/v1/8535902775", script.Uris[0]);
+        Assert.Equal("9788535902778", book.Isbn);
+    }
+
+    [Fact]
+    public async Task ATextOver256CodePointsIsInvalidArgumentBeforeAnyRequest()
+    {
+        using var script = new Script();
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.CnpjAsync(new string('0', 257), null, script.Http));
+        Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
+        Assert.Equal("cnpj", error.Field);
+        Assert.Equal("brasilApi.R3", error.Rule);
+
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.RegistroBrAvailabilityAsync(new string('a', 300) + ".br", null, script.Http));
+        Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
+        Assert.Equal("domain", error.Field);
+        Assert.Equal("brasilApi.R16", error.Rule);
+        Assert.Empty(script.Uris);
+    }
+
+    [Fact]
+    public async Task ADomainOf253CharactersIsAcceptedAnd254IsNot()
+    {
+        string label = new string('a', 63);
+        string longest = $"{label}.{label}.{label}.{new string('a', 58)}.br";
+        string tooLong = $"{label}.{label}.{label}.{new string('a', 59)}.br";
+        using var script = new Script(Script.Reply(200, """{"fqdn":"x.com.br","status":"AVAILABLE"}"""));
+        await BrasilApi.RegistroBrAvailabilityAsync(longest, null, script.Http);
+        Assert.Equal("https://brasilapi.com.br/api/registrobr/v1/" + longest, script.Uris[0]);
+
+        using var nothing = new Script();
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.RegistroBrAvailabilityAsync(tooLong, null, nothing.Http));
+        Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
+        Assert.Equal("brasilApi.R16", error.Rule);
+    }
+
+    [Fact]
+    public async Task EveryUpperCaseLetterOfADomainIsLowerCased()
+    {
+        using var script = new Script(Script.Reply(200, """{"fqdn":"az.com.br","status":"AVAILABLE"}"""));
+        await BrasilApi.RegistroBrAvailabilityAsync("AZ.Com.br", null, script.Http);
+        Assert.Equal("https://brasilapi.com.br/api/registrobr/v1/az.com.br", script.Uris[0]);
+    }
+
+    [Fact]
+    public async Task TheSafeIntegerLimitsAreKeptAsTemperatures()
+    {
+        using var script = new Script(Script.Reply(200, """{"cidade":"X","estado":"SP","atualizado_em":"2026-12-22","clima":[{"data":"2026-12-22","condicao":"pn","condicao_desc":"Sol","min":-9007199254740991,"max":9007199254740991}]}"""));
+        CptecForecast? forecast = await BrasilApi.CptecAsync(244, null, script.Http);
+        Assert.Equal(new CptecDay("2026-12-22", "Sol", -9007199254740991, 9007199254740991), forecast?.Days[0]);
     }
 }

@@ -8,6 +8,8 @@ describe("normalise helpers", () => {
     // 200 emoji are 400 UTF-16 units but 200 code points: under the cap.
     expect(bounded("😀".repeat(200))).toBe("😀".repeat(200));
     expect(bounded("😀".repeat(257))).toBeUndefined();
+    // Exactly 256 code points, over 256 UTF-16 units: still under the cap (C-NORM-8 says "more than 256").
+    expect(bounded("😀".repeat(256))).toBe("😀".repeat(256));
   });
 
   it("trims a region or UF with no cap, and rejects a non-string", () => {

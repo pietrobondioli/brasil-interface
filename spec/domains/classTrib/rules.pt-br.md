@@ -42,9 +42,9 @@ Um registro é `{code, description, cst}`: o código de seis dígitos, a descri�
 
 | Id da regra | Enunciado | Aplica-se a | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `classTrib.R1` | Um código cClassTrib tem seis dígitos. Os três primeiros são um código CST, então todo código começa por um dos 18 códigos CST (DEC-129) | get, isValid | `svrs-cclasstrib`, lista de cClassTrib e lista de CST | consensus | read |
-| `classTrib.R2` | Um código é válido quando é um dos 173 códigos da página da SVRS (DEC-128) | isValid | `svrs-cclasstrib`, lista de cClassTrib | consensus | read |
-| `classTrib.R3` | `get` devolve o código, a descrição, o CST e a vigência: `validFrom` (a data de início da página) e `validUntil` (a data de fim, nula enquanto o registro está em vigor). Um registro que terminou continua válido (C-SIG-11, DEC-245) | get | `svrs-cclasstrib`, lista de cClassTrib | convention | n/a |
+| `classTrib.R1` | Um código cClassTrib tem seis dígitos. Os três primeiros são um código CST da tabela `cstIbsCbs`, então todo código começa por um dos 18 códigos CST (DEC-129) | get, isValid | `svrs-cclasstrib`, lista de cClassTrib e lista de CST | consensus | read |
+| `classTrib.R2` | Um valor é válido quando, depois de R1, é um dos 173 códigos da lista do portal SVRS (DEC-128) | isValid | `svrs-cclasstrib`, lista de cClassTrib | consensus | read |
+| `classTrib.R3` | `get` devolve `code` (seis dígitos), `description` (como impressa no portal), `cst` (os três primeiros dígitos) e a vigência: `validFrom` (a data de início da página) e `validUntil` (a data de fim, nula enquanto o registro está em vigor). Um registro que terminou continua válido (C-SIG-11, DEC-245). Devolve `none` quando R1 ou R2 não valem (C-NULL-1) | get | `svrs-cclasstrib`, lista de cClassTrib | convention | n/a |
 
 ## Casos de borda
 

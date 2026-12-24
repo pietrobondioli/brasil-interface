@@ -50,7 +50,7 @@ A record is `{code, title}`: the nine-digit canonical code and the title as prin
 | `nbs.R1` | An NBS 2.0 code has nine digits. The first is `1`, the service digit. Then the chapter (2 digits), the position (2), the first-level subposition (1), the second-level subposition (1), the item (1) and the subitem (1). Printed `N.NNNN.NN.NN` | all | `nbs-anexo-i-2.0`, p. 5 (items a to f) | official | read |
 | `nbs.R2` | A code is valid when it is one of the 915 leaf codes that both copies of Anexo I give with the same code and title. The 7 disputed codes (open point 1) are invalid. Heading rows, such as `1.0101.2`, are not codes (DEC-126, DEC-127) | isValid, get | `nbs-anexo-i-2.0`, `rfb-scs-2000-2018-anexo-i`, code rows | official | read |
 | `nbs.R3` | `get` returns the nine-digit code and the title printed on its row. A title that runs over more than one line, or over a page, is joined; a hyphen printed at the end of a line stays (DEC-232) | get | `nbs-anexo-i-2.0`, code rows | convention | n/a |
-| `nbs.R4` | `format` returns the mask of R1. `parse` returns the nine digits. A value that is not nine digits after normalisation, or whose first digit is not `1`, is invalid input by R1 | format, parse | R1, C-SIG-2 | convention | n/a |
+| `nbs.R4` | `format` returns the mask of R1. `parse` returns the nine digits. A value that is not nine digits after normalisation, or whose first digit is not `1`, is invalid input by R1 (C-SIG-2) | format, parse | R1, C-SIG-2 | convention | n/a |
 
 ## Edge cases
 

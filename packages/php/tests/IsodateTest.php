@@ -23,6 +23,26 @@ final class IsodateTest extends TestCase
         }
     }
 
+    public function testYearZeroAndTheDayBeforeFourHundredYearsBackAreCivilDays(): void
+    {
+        self::assertSame('0000-03-01', Isodate::toIso(Isodate::fromCivil(0, 3, 1)));
+        // The first day of the 400-year cycle that starts at year -400: the era boundary for negative days.
+        self::assertSame([-400, 3, 1], Isodate::civil(Isodate::fromCivil(-400, 3, 1)));
+        // The day just before year 0's March: 29 February of the leap year 0, one day below the era boundary.
+        self::assertSame([0, 2, 29], Isodate::civil(-719469));
+    }
+
+    public function testEveryDayFromYear1600To2400IsTheProlepticCalendarDay(): void
+    {
+        $date = new \DateTimeImmutable('1600-01-01', new \DateTimeZone('UTC'));
+        $wrong = 0;
+        for ($day = Isodate::fromCivil(1600, 1, 1); $day <= Isodate::fromCivil(2400, 12, 31); $day++) {
+            $wrong += Isodate::toIso($day) === $date->format('Y-m-d') ? 0 : 1;
+            $date = $date->modify('+1 day');
+        }
+        self::assertSame(0, $wrong);
+    }
+
     public function testWeekdayOfKnownDays(): void
     {
         self::assertSame(4, Isodate::weekday(0));

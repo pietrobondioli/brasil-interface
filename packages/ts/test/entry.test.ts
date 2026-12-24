@@ -15,8 +15,8 @@ describe("package entry", () => {
   });
 
   it("returns false, not a throw, for non-string values in isValid", () => {
-    expect(cpf.isValid(52_998_224_725 as unknown as string)).toBe(false);
-    expect(thrown(() => cpf.parse(52_998_224_725 as unknown as string))).toBeInstanceOf(
+    expect(cpf.isValid(61_200_000_030 as unknown as string)).toBe(false);
+    expect(thrown(() => cpf.parse(61_200_000_030 as unknown as string))).toBeInstanceOf(
       BrasilInterfaceError,
     );
   });

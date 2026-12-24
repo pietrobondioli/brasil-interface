@@ -5,6 +5,21 @@ namespace BrasilInterface.Tests;
 /// <summary>passport: the two letters and six digits, the canonical form, the invalid_input rules, and generate.</summary>
 public class PassportTests
 {
+    [Fact]
+    public void ASpaceInsideTheNumberAndDigitsZeroOrNineKeepTheRuleR2()
+    {
+        // The letters are wrong, so the rule is R2 when the digits after them are 6 digits of 0 to 9.
+        foreach (string value in new[] { "1H 123456", "1H000000", "1H999999" })
+        {
+            Assert.Equal("passport.R2", Assert.Throws<BrasilInterfaceException>(() => Passport.Format(value)).Rule);
+        }
+    }
+
+    [Theory]
+    [InlineData("AB000000")]
+    [InlineData("AB999999")]
+    public void TheDigitsZeroAndNineAreValid(string value) => Assert.True(Passport.IsValid(value));
+
     [Theory]
     [InlineData("FH123456")]
     [InlineData("fh123456")]

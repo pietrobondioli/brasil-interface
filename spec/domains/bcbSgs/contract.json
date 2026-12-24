@@ -21,8 +21,8 @@
     {
       "id": "bcbSgs.R1",
       "text": {
-        "pt-BR": "O código da série é um inteiro de 1 a 2^53 - 1. Fora disso, gera `invalid_argument` antes de qualquer requisição.",
-        "en": "The series code is an integer from 1 to 2^53 - 1. Anything else raises `invalid_argument` before any request."
+        "pt-BR": "O código da série é um inteiro de 1 a 2^53 - 1. Fora disso, gera `invalid_argument` antes de qualquer requisição",
+        "en": "The series code is an integer from 1 to 2^53 - 1. Anything else raises `invalid_argument` before any request"
       },
       "provenance": "convention",
       "sources": []
@@ -30,8 +30,8 @@
     {
       "id": "bcbSgs.R2",
       "text": {
-        "pt-BR": "`startDate` e `endDate` são datas ISO (C-SIG-10). Uma data que não existe gera `invalid_input`. `startDate` depois de `endDate` gera `invalid_argument`. Os dois casos são checados antes de qualquer requisição. `startDate` igual a `endDate` é válido (uma janela de um dia).",
-        "en": "`startDate` and `endDate` are ISO dates (C-SIG-10). A date that does not exist raises `invalid_input`. `startDate` after `endDate` raises `invalid_argument`. Both are checked before any request. `startDate` equal to `endDate` is valid (a one-day window)."
+        "pt-BR": "`startDate` e `endDate` são datas ISO (C-SIG-10). Uma data que não existe gera `invalid_input`. `startDate` depois de `endDate` gera `invalid_argument`. As duas checagens são feitas antes de qualquer requisição. `startDate` igual a `endDate` é válido (uma janela de um dia)",
+        "en": "`startDate` and `endDate` are ISO dates (C-SIG-10). A date that does not exist raises `invalid_input`. `startDate` after `endDate` raises `invalid_argument`. Both are checked before any request. `startDate` equal to `endDate` is valid (a one-day window)"
       },
       "provenance": "convention",
       "sources": []
@@ -39,8 +39,8 @@
     {
       "id": "bcbSgs.R3",
       "text": {
-        "pt-BR": "O intervalo é cortado em janelas consecutivas de no máximo 10 anos. A primeira janela começa em `startDate`; cada uma começa no dia seguinte ao fim da anterior. Uma janela termina no dia anterior ao mesmo dia dez anos depois (em 29 de fevereiro, o dia anterior a 1 de março), ou em `endDate`, o que vier antes. As janelas são pedidas em ordem de data, uma chamada cada.",
-        "en": "The range is cut into consecutive windows of at most 10 years. The first window starts at `startDate`; each one starts the day after the previous one ends. A window ends on the day before the same day ten years later (on 29 February, the day before 1 March), or on `endDate`, whichever comes first. Windows are requested in date order, one call each."
+        "pt-BR": "O intervalo é cortado em janelas consecutivas de no máximo 10 anos. A primeira janela começa em `startDate`. Cada janela seguinte começa no dia depois do fim da anterior. Uma janela termina no dia anterior ao mesmo dia dez anos depois (em 29 de fevereiro, o dia anterior a 1 de março), ou em `endDate`, o que vier primeiro. As janelas são pedidas em ordem de data, uma chamada para cada",
+        "en": "The range is cut into consecutive windows of at most 10 years. The first window starts at `startDate`. Each next window starts the day after the previous one ends. A window ends on the day before the same day ten years later (on 29 February, the day before 1 March), or on `endDate`, whichever comes first. Windows are requested in date order, one call each"
       },
       "provenance": "convention",
       "sources": [
@@ -54,8 +54,8 @@
     {
       "id": "bcbSgs.R4",
       "text": {
-        "pt-BR": "Cada janela é uma requisição GET a `{baseUrl}/dados/serie/bcdata.sgs.{code}/dados` com `formato=json`, `dataInicial=dd/MM/aaaa` e `dataFinal=dd/MM/aaaa`. As duas datas são enviadas e são inclusivas (obrigatórias desde 26/03/2025).",
-        "en": "Each window is one GET request to `{baseUrl}/dados/serie/bcdata.sgs.{code}/dados` with `formato=json`, `dataInicial=dd/MM/yyyy` and `dataFinal=dd/MM/yyyy`. Both dates are sent and both are inclusive (required since 26/03/2025)."
+        "pt-BR": "Cada janela é uma requisição GET a `{baseUrl}/dados/serie/bcdata.sgs.{code}/dados` com `formato=json`, `dataInicial=dd/MM/aaaa` e `dataFinal=dd/MM/aaaa`. As duas datas são enviadas e são inclusivas. As duas são obrigatórias desde 26/03/2025",
+        "en": "Each window is one GET to `{baseUrl}/dados/serie/bcdata.sgs.{code}/dados` with `formato=json`, `dataInicial=dd/MM/yyyy` and `dataFinal=dd/MM/yyyy`. Both dates are sent and both are inclusive. Both are required since 26/03/2025"
       },
       "provenance": "consensus",
       "sources": [
@@ -69,8 +69,8 @@
     {
       "id": "bcbSgs.R5",
       "text": {
-        "pt-BR": "A resposta de sucesso é uma lista JSON de objetos `{\"data\": \"dd/MM/aaaa\", \"valor\": \"<decimal>\"}`. Cada objeto vira `{date: <ISO>, value: <valor sem alteração>}`. O valor fica como texto decimal, sem conversão para float e sem arredondamento. A lista final fica em ordem crescente de data (C-NULL-2).",
-        "en": "A success reply is a JSON list of objects `{\"data\": \"dd/MM/yyyy\", \"valor\": \"<decimal>\"}`. Each object becomes `{date: <ISO>, value: <valor unchanged>}`. The value stays a decimal string: no float conversion and no rounding. The final list is in ascending date order (C-NULL-2)."
+        "pt-BR": "A resposta de sucesso é uma lista JSON de objetos `{\"data\": \"dd/MM/aaaa\", \"valor\": \"<decimal>\"}`. Cada um vira `{date: <data ISO>, value: <valor sem alteração>}`. O valor continua texto decimal: sem conversão para float, sem arredondamento. Os pontos ficam em ordem de data (C-NULL-2)",
+        "en": "A success reply is a JSON list of objects `{\"data\": \"dd/MM/yyyy\", \"valor\": \"<decimal>\"}`. Each becomes `{date: <ISO date>, value: <valor unchanged>}`. The value stays a decimal string: no float conversion, no rounding. The points are sorted by date (C-NULL-2)"
       },
       "provenance": "consensus",
       "sources": [
@@ -84,8 +84,8 @@
     {
       "id": "bcbSgs.R6",
       "text": {
-        "pt-BR": "Uma janela sem valores volta 404 com corpo JSON `{\"erro\": {...}}` (detalhe: \"Value(s) not found\"). Essa janela não dá pontos. Se nenhuma janela der pontos, o resultado é a lista vazia (C-NULL-2).",
-        "en": "A window with no values answers 404 with a JSON body `{\"erro\": {...}}` (detail: \"Value(s) not found\"). That window gives no points. If no window gives points, the result is the empty list (C-NULL-2)."
+        "pt-BR": "Uma janela sem valores responde 404 com corpo JSON `{\"erro\": {...}}` (detalhe `Value(s) not found`). Essa janela não dá pontos. Se nenhuma janela der pontos, o resultado é a lista vazia (C-NULL-2)",
+        "en": "A window with no values answers 404 with a JSON body `{\"erro\": {...}}` (detail `Value(s) not found`). That window gives no points. If no window gives points, the result is the empty list (C-NULL-2)"
       },
       "provenance": "convention",
       "sources": [
@@ -99,8 +99,8 @@
     {
       "id": "bcbSgs.R7",
       "text": {
-        "pt-BR": "Uma série que não existe volta 404 com corpo de texto `A serie nao existe!`. Esse 404 gera `not_found`. Qualquer outro 404 também gera `not_found`.",
-        "en": "A series that does not exist answers 404 with the text body `A serie nao existe!`. That 404 raises `not_found`. Any other 404 also raises `not_found`."
+        "pt-BR": "Uma série que não existe responde 404 com corpo de texto `A serie nao existe!`. Esse 404 gera `not_found`. Qualquer outro 404 também gera `not_found`",
+        "en": "A series that does not exist answers 404 with the text body `A serie nao existe!`. That 404 raises `not_found`. Any other 404 also raises `not_found`"
       },
       "provenance": "convention",
       "sources": [
@@ -114,8 +114,8 @@
     {
       "id": "bcbSgs.R8",
       "text": {
-        "pt-BR": "Erros: falha de conexão ou DNS gera `network`; tempo esgotado gera `timeout`; 429 gera `rate_limited`, com `retryAfter` do cabeçalho `Retry-After` (segundos ou data HTTP, em segundos); 5xx gera `upstream`; qualquer outro status, 3xx incluído (o cliente nunca segue redirecionamento, C-NET-6), e um corpo fora da forma de R5 (inclusive um `valor` que não é decimal), gera `upstream`. `auth` não se aplica, porque a API não usa chave.",
-        "en": "Errors: a connection or DNS failure raises `network`; a timeout raises `timeout`; 429 raises `rate_limited`, with `retryAfter` from the `Retry-After` header (seconds or HTTP date, in seconds); 5xx raises `upstream`; any other status, 3xx included (the client never follows a redirect, C-NET-6), and a body outside the R5 shape (including a `valor` that is not a decimal), raises `upstream`. `auth` does not apply, because the API uses no key."
+        "pt-BR": "Erros (C-ERR-2): falha de conexão ou DNS gera `network`; tempo esgotado gera `timeout`; 429 gera `rate_limited`, com `retryAfter` do cabeçalho `Retry-After` (segundos ou data HTTP, dado em segundos); 5xx gera `upstream`; qualquer outro status, 3xx incluído (o cliente nunca segue redirecionamento, C-NET-6), e um corpo fora da forma de R5 (inclusive um `valor` que não é decimal), gera `upstream`. `auth` não se aplica: a API não usa chave",
+        "en": "Errors (C-ERR-2): a connection or DNS failure raises `network`; a timeout raises `timeout`; 429 raises `rate_limited` with `retryAfter` from the `Retry-After` header (seconds or HTTP date, given in seconds); 5xx raises `upstream`; any other status, 3xx included (the client never follows a redirect, C-NET-6), and a body outside the R5 shape (a `valor` that is not a decimal included), raises `upstream`. `auth` does not apply: the API uses no key"
       },
       "provenance": "convention",
       "sources": []
@@ -132,8 +132,8 @@
     {
       "id": "bcbSgs.R10",
       "text": {
-        "pt-BR": "Opções do cliente (C-NET-2): `baseUrl` (padrão `https://api.bcb.gov.br`), `timeout` (padrão 10 s), `userAgent` (padrão `brasil-interface/<versão>`). Não há chave. Opção desconhecida, `timeout` de 0 ou menos, `baseUrl` que não é uma URL `http` ou `https` absoluta ou tem um caractere fora de U+0021 a U+007E, um `?`, um `#` ou uma porta fora de 1 a 65535, ou `userAgent` vazio, só com espaços ou fora do ASCII imprimível, gera `invalid_argument` (C-OPT-1, C-NET-2). Uma `/` no fim de `baseUrl` é retirada (C-NET-2).",
-        "en": "Client options (C-NET-2): `baseUrl` (default `https://api.bcb.gov.br`), `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`). No key. An unknown option, a `timeout` of 0 or less, a `baseUrl` that is not an absolute `http` or `https` URL or holds a character outside U+0021 to U+007E, a `?`, a `#` or a port outside 1 to 65535, or a `userAgent` that is empty, only spaces or not printable ASCII, raises `invalid_argument` (C-OPT-1, C-NET-2). One final `/` on `baseUrl` is dropped (C-NET-2)."
+        "pt-BR": "Opções do cliente (C-NET-2): `baseUrl` (padrão `https://api.bcb.gov.br`), `timeout` (padrão 10 s), `userAgent` (padrão `brasil-interface/<versão>`). Não há chave. Opção desconhecida, `timeout` de 0 ou menos, `baseUrl` que não é uma URL `http` ou `https` absoluta ou tem um caractere fora de U+0021 a U+007E, um `?`, um `#` ou uma porta fora de 1 a 65535, ou `userAgent` vazio, só com espaços ou fora do ASCII imprimível, gera `invalid_argument` (C-OPT-1, C-NET-2). Uma `/` no fim de `baseUrl` é retirada (C-NET-2)",
+        "en": "Client options (C-NET-2): `baseUrl` (default `https://api.bcb.gov.br`), `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`). No key. An unknown option, a `timeout` of 0 or less, a `baseUrl` that is not an absolute `http` or `https` URL or holds a character outside U+0021 to U+007E, a `?`, a `#` or a port outside 1 to 65535, or a `userAgent` that is empty, only spaces or not printable ASCII, raises `invalid_argument` (C-OPT-1, C-NET-2). One final `/` on `baseUrl` is dropped (C-NET-2)"
       },
       "provenance": "convention",
       "sources": []
