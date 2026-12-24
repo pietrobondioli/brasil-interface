@@ -90,6 +90,7 @@ mod tests {
     fn a_bad_ddd_is_invalid_input_and_a_bad_uf_is_invalid_argument() {
         assert_eq!(get_info("10").unwrap_err().rule, "areaCode.R1");
         assert_eq!(get_info("1").unwrap_err().kind, ErrorKind::InvalidInput);
+        assert_eq!(get_info("1").unwrap_err().rule, "areaCode.R4");
         assert_eq!(
             list_by_state("XX").unwrap_err().kind,
             ErrorKind::InvalidArgument

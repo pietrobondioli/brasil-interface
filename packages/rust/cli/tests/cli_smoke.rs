@@ -244,6 +244,30 @@ fn generate_help_says_test_data_only() -> TestResult {
     Ok(())
 }
 
+/// The stdin wording is set in cli/src/main.rs, not in the spec. This pins the CLI's own help.
+#[test]
+fn a_record_says_one_json_object_and_only_the_first_argument_reads_stdin() -> TestResult {
+    let text = String::from_utf8_lossy(&run(&["pix-code", "build", "--help"])?.stdout).into_owned();
+    assert!(
+        text.contains("One JSON object, or - to read one per line from stdin"),
+        "{text}"
+    );
+    let text =
+        String::from_utf8_lossy(&run(&["bcb-ptax", "get-rate", "--help"])?.stdout).into_owned();
+    // clap puts each argument's help on the line under its name.
+    let help = |name: &str| {
+        let lines: Vec<&str> = text.lines().collect();
+        let at = lines.iter().position(|l| l.trim() == name).unwrap_or(0);
+        lines.get(at + 1).copied().unwrap_or("").trim().to_owned()
+    };
+    assert!(
+        help("<currency>").contains("to read one per line"),
+        "{text}"
+    );
+    assert!(!help("<date>").contains("to read one per line"), "{text}");
+    Ok(())
+}
+
 #[test]
 fn a_failed_call_prints_its_error_on_stderr() -> TestResult {
     let output = run(&["cpf", "parse", "12"])?;
@@ -304,6 +328,26 @@ fn each_network_domain_runs_as_a_command() -> TestResult {
         ("sgs-433-2024-q1", "bcb-sgs get-series"),
         ("isbn-9788535902778", "brasil-api isbn"),
         ("viacep-01001000", "cep get-address-info"),
+        ("bancos-trecho-synthetic", "brasil-api banks"),
+        ("cnpj-banco-do-brasil", "brasil-api cnpj"),
+        ("cptec-previsao-244", "brasil-api cptec"),
+        ("ddd-11", "brasil-api ddd"),
+        ("fipe-marcas", "brasil-api fipe"),
+        ("feriados-2026", "brasil-api holidays"),
+        ("ncm-84713012", "brasil-api ncm"),
+        (
+            "participantes-trecho-synthetic",
+            "brasil-api pix-participants",
+        ),
+        (
+            "registrobr-disponivel",
+            "brasil-api registro-br-availability",
+        ),
+        ("taxas", "brasil-api rates"),
+        ("focus-ipca-recorte", "bcb-focus get-expectations"),
+        ("ptax-usd-2024-03-15", "bcb-ptax get-rate"),
+        ("municipio-boa-vista", "ibge get-municipality"),
+        ("cnae-4929902", "ibge get-cnae"),
     ] {
         let case = case(fixture)?;
         let base_url = replay.base_url(&case);

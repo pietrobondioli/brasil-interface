@@ -1407,6 +1407,95 @@
         "kind": "convention",
         "rule": "C-NORM-8"
       }
+    },
+    {
+      "id": "state.listByRegion.0006",
+      "fn": "state.listByRegion",
+      "args": [
+        null
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "state.R6"
+        }
+      },
+      "rules": [
+        "state.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "state.R6"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "state.listByRegion.0007",
+      "fn": "state.listByRegion",
+      "args": [
+        "ſe"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "state.R6"
+        }
+      },
+      "rules": [
+        "state.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-5"
+      }
+    },
+    {
+      "id": "state.getTimezone.0008",
+      "fn": "state.getTimezone",
+      "args": [
+        null
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "state.R5"
+        }
+      },
+      "rules": [
+        "state.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "state.R5"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
+    },
+    {
+      "id": "state.getCapital.0007",
+      "fn": "state.getCapital",
+      "args": [
+        null
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "state.R5"
+        }
+      },
+      "rules": [
+        "state.R5"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "state.R5"
+      },
+      "tags": [
+        "dynamic-only"
+      ]
     }
   ]
 }

@@ -460,4 +460,30 @@ mod tests {
             get_info(&line).unwrap();
         }
     }
+
+    #[test]
+    fn explain_reads_each_digit_at_its_own_position() {
+        use crate::explain::Recorder;
+        let line = "00190500954014481606906809350314337370000000100";
+        let mut recorder = Recorder::default();
+        assert!(explain(line, &mut recorder).unwrap().1);
+        let steps = |rule: &str| {
+            let check = recorder.checks.iter().find(|c| c.rule == rule).unwrap();
+            (check.positions.clone(), format!("{:?}", check.steps))
+        };
+        // The first payment line check digit sums the nine digits before it, at positions 1 to 9.
+        let (_, first) = steps("boleto.R5");
+        for at in 1..=9 {
+            assert!(
+                first.contains(&format!("position: Some({at}),")),
+                "{at}: {first}"
+            );
+        }
+        assert_eq!(first.matches("position: Some(").count(), 9, "{first}");
+        // The barcode check digit is the fifth digit of the barcode, at position 33 of the line,
+        // and the sum takes the other 43 digits.
+        let (at, barcode) = steps("boleto.R4");
+        assert_eq!(at, vec![33]);
+        assert_eq!(barcode.matches("Term {").count(), 43);
+    }
 }

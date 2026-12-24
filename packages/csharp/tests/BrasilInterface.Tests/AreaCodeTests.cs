@@ -5,6 +5,13 @@ namespace BrasilInterface.Tests;
 /// <summary>areaCode: the lookups never raise, the shape and UF raises, and the sorted results.</summary>
 public class AreaCodeTests
 {
+    [Fact]
+    public void ASpaceInsideTheMunicipalityCodeIsIgnored()
+    {
+        Assert.Equal("11", AreaCode.GetByMunicipalityCode("3550 308"));
+        Assert.Equal("11", AreaCode.GetByMunicipalityCode("3550308"));
+    }
+
     private static readonly string[] DfAndGo = ["DF", "GO"];
     private static readonly string[] Sp = ["SP"];
     private static readonly string[] PrDdds = ["41", "42", "43", "44", "45", "46", "47", "49"];

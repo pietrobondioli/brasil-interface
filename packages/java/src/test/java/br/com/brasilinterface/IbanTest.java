@@ -48,4 +48,15 @@ class IbanTest {
             BrasilInterfaceException.class, () -> Iban.getInfo("BR9800360305000010009795493C1"));
     assertEquals("iban.R4", wrongPair.getRule());
   }
+
+  @Test
+  void pairsTwoAndNinetyEightAreInRangeAndLettersArePartOfTheCheck() {
+    assertTrue(Iban.isValid("BR0200000000036030500428626C1"));
+    assertTrue(Iban.isValid("BR9800000000036030500753305C1"));
+    assertTrue(Iban.isValid("BR0200000000036030500618682A1"));
+    BrasilInterfaceException wrongPair =
+        assertThrows(
+            BrasilInterfaceException.class, () -> Iban.getInfo("BR0200000000036030500428627C1"));
+    assertEquals("iban.R4", wrongPair.getRule());
+  }
 }
