@@ -290,7 +290,7 @@
       "id": "cpf.isValid.ex6",
       "fn": "cpf.isValid",
       "args": [
-        "529/982/247-25"
+        "172/868/097-25"
       ],
       "expect": {
         "returns": false
