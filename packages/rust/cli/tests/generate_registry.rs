@@ -3,7 +3,7 @@
 
 use brasili::call::{self, Request};
 use brasili::generated::COMMANDS;
-use serde_json::{Map, Value};
+use serde_json::Map;
 
 #[test]
 fn every_generate_function_answers_with_a_value() {
