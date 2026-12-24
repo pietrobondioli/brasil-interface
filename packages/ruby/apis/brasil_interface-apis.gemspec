@@ -14,7 +14,7 @@ Gem::Specification.new do |spec|
   # reads it, before any request. A real host here would be contacted.
   spec.metadata = {
     "homepage_uri" => spec.homepage,
-    "source_code_uri" => "https://github.com/brasil-interface/brasil-interface/tree/main/packages/ruby",
+    "source_code_uri" => "https://github.com/brasil-interface/brasil-interface/tree/main/packages/ruby/apis",
     "bug_tracker_uri" => "https://github.com/brasil-interface/brasil-interface/issues",
     "rubygems_mfa_required" => "true",
     "allowed_push_host" => "not published"
