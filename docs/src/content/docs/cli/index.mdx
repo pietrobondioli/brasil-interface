@@ -76,6 +76,8 @@ brasili cpf parse 123 --json
 # {"error":{"kind":"invalid_input","function":"cpf.parse","message":"...","rule":"cpf.R1"}}
 ```
 
+Sem `--json`, o texto que vem da entrada sai com os caracteres de controle (tabulação e quebra de linha incluídas), os de direção do texto e os separadores de linha U+2028 e U+2029 escritos como `\u{1b}`, `\u{9}` ou `\u{202e}`. Para scripts, use `--json`: a saída em JSON segue as regras do próprio JSON e traz o valor exato.
+
 ## Processamento em lote via stdin (`-`)
 
 Passe `-` como primeiro argumento para ler uma entrada por linha da entrada padrão (`stdin`). O comando imprime uma linha de resultado para cada linha lida e sai com código `1` se alguma falhar:
@@ -93,7 +95,7 @@ cat pessoas.csv | brasili cpf is-valid - --column cpf
 cat planilha.csv | brasili cpf is-valid - --column cpf --separator ';'
 ```
 
-Campos entre aspas, aspas duplicadas, vírgulas e quebras de linha dentro das aspas, fins de linha CRLF ou LF (um CR isolado também encerra a linha) e a marca de ordem de bytes UTF-8 são lidos como descreve a RFC 4180. Uma linha em branco é uma linha com valor vazio, então cada linha gera um resultado; a quebra de linha que termina o arquivo não conta como linha. O separador é a vírgula, a não ser que `--separator` indique outro caractere; use `;` para um arquivo de planilha brasileira. Uma coluna ausente, uma linha com número de campos diferente do cabeçalho ou uma entrada que não é UTF-8 saem com código `2` e não imprimem nada.
+Campos entre aspas, aspas duplicadas, vírgulas e quebras de linha dentro das aspas, fins de linha CRLF ou LF (um CR isolado também encerra a linha) e a marca de ordem de bytes UTF-8 são lidos como descreve a RFC 4180. Uma linha em branco é uma linha com valor vazio, então cada linha gera um resultado; a quebra de linha que termina o arquivo não conta como linha. O separador é a vírgula, a não ser que `--separator` indique outro caractere; use `;` para um arquivo de planilha brasileira. Uma coluna ausente, uma linha com número de campos diferente do cabeçalho ou uma entrada que não é UTF-8 saem com código `2` e não imprimem nada na saída padrão. Um cabeçalho que nomeia a coluna mais de uma vez também é recusado, com o mesmo código.
 
 ## Tabelas de dados (`brasili data`)
 
@@ -106,7 +108,7 @@ brasili data export cbo --format csv > cbo.csv 2> cbo.NOTICE.md
 brasili data export banks --format json | jq .provenance
 ```
 
-Uma célula de lista, como os códigos NCM de um item CEST, é um só campo CSV com os itens separados por `;`, e um array JSON no formato JSON. Um valor ausente é um campo CSV vazio e `null` no JSON. A tabela CBO (CC BY-ND 3.0) sai sem alterações, e o aviso dela vai junto nos dois formatos.
+Uma célula de lista, como os códigos NCM de um item CEST, é um só campo CSV com os itens separados por `;`, e um array JSON no formato JSON. Um valor ausente é um campo CSV vazio e `null` no JSON. A tabela CBO (CC BY-ND 3.0) sai sem alterações. As tabelas que têm aviso, a CBO e `banks` (ODbL 1.0), levam o aviso junto nos dois formatos.
 
 ## Dígitos verificadores passo a passo (`explain`)
 
