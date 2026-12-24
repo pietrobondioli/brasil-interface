@@ -22,7 +22,15 @@ defmodule BrasilInterface.NormaliseTest do
   test "caps at 256 code points, counting astral characters once" do
     assert {:error, _error} = canonical(String.duplicate("1", 256) <> "1")
     assert {:error, _error} = canonical(String.duplicate("\u{1F600}", 257))
-    assert {:ok, _} = Normalise.canonical("test.fn", String.duplicate("1", 256), " .-", ~r/\A[0-9]{256}\z/, "test.R1")
+
+    assert {:ok, _} =
+             Normalise.canonical(
+               "test.fn",
+               String.duplicate("1", 256),
+               " .-",
+               ~r/\A[0-9]{256}\z/,
+               "test.R1"
+             )
   end
 
   test "rejects non-strings and non-UTF-8 bytes" do
