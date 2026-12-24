@@ -149,7 +149,7 @@ fn run_tool(
 }
 
 fn parse_schema(raw: &str) -> Result<Arc<Map<String, Value>>, ErrorData> {
-    serde_json::from_str(raw)
-        .map(Arc::new)
-        .map_err(|error| ErrorData::internal_error(format!("tool schema is not JSON: {error}"), None))
+    serde_json::from_str(raw).map(Arc::new).map_err(|error| {
+        ErrorData::internal_error(format!("tool schema is not JSON: {error}"), None)
+    })
 }
