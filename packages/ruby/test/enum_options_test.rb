@@ -18,7 +18,7 @@ class EnumOptionsTest < Minitest::Test
     end
   end
 
-  def test_a_string_is_refused_for_gender_fourteen_and_plate_format
+  def test_a_string_is_refused_for_gender_and_fourteen
     assert_error(:invalid_argument, "number.convertToWords", "C-OPT-2", field: "gender") do
       BrasilInterface::Number.convert_to_words("1", gender: "feminine")
     end
@@ -28,6 +28,9 @@ class EnumOptionsTest < Minitest::Test
     assert_error(:invalid_argument, "currency.convertToWords", "C-OPT-2", field: "fourteen") do
       BrasilInterface::Currency.convert_to_words("14,00", fourteen: "catorze")
     end
+  end
+
+  def test_a_string_is_refused_for_plate_format
     assert_error(:invalid_argument, "licensePlate.generate", "C-OPT-2", field: "plateFormat") do
       BrasilInterface::LicensePlate.generate(plate_format: "legacy")
     end
