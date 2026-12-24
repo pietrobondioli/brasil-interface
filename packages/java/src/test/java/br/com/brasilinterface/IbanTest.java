@@ -61,7 +61,7 @@ class IbanTest {
   }
 
   @Test
-  void aWrongValueNamesTheFirstPartThatBreaks() {
+  void wrongValueNamesTheFirstPartThatBreaks() {
     String[][] cases = {
       {"iban.R1", "BR180036030500001000979549"},
       {"iban.R2", "PT1800360305000010009795493C1"},

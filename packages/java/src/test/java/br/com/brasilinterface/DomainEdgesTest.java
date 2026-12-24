@@ -353,9 +353,7 @@ class DomainEdgesTest {
         "pixCode.R23",
         assertThrows(
                 BrasilInterfaceException.class,
-                () ->
-                    PixCode.getInfo(
-                        base.replace("5303986", "5303840") + "62070503***6304CE5D"))
+                () -> PixCode.getInfo(base.replace("5303986", "5303840") + "62070503***6304CE5D"))
             .getRule());
     // A printed field (59) holds only printable ASCII.
     assertEquals(
@@ -365,7 +363,7 @@ class DomainEdgesTest {
                 () ->
                     PixCode.getInfo(
                         "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000"
-                            + "5204000053039865802BR5915Fulano de T\u00e1lio6008BRASILIA"
+                            + "5204000053039865802BR5915Fulano de Tálio6008BRASILIA"
                             + "62070503***630426D2"))
             .getRule());
     // Template 62 of 29 characters is the longest that passes.

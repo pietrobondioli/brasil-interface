@@ -38,15 +38,15 @@ class VoterIdTest {
   }
 
   @Test
-  void aWrongCheckDigitNamesItsRule() {
-    assertEquals(
-        "voterId.R5",
-        assertThrows(BrasilInterfaceException.class, () -> VoterId.getInfo("102345670398"))
-            .getRule());
-    assertEquals(
-        "voterId.R6",
-        assertThrows(BrasilInterfaceException.class, () -> VoterId.getInfo("102345670389"))
-            .getRule());
+  void wrongCheckDigitNamesItsKindAndRule() {
+    BrasilInterfaceException first =
+        assertThrows(BrasilInterfaceException.class, () -> VoterId.getInfo("102345670398"));
+    assertEquals(ErrorKind.INVALID_CHECK_DIGIT, first.getKind());
+    assertEquals("voterId.R5", first.getRule());
+    BrasilInterfaceException second =
+        assertThrows(BrasilInterfaceException.class, () -> VoterId.getInfo("102345670389"));
+    assertEquals(ErrorKind.INVALID_CHECK_DIGIT, second.getKind());
+    assertEquals("voterId.R6", second.getRule());
   }
 
   @Test

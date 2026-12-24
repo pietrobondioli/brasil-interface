@@ -29,16 +29,17 @@ final class BoletoTest {
   }
 
   @Test
-  void aWrongValueNamesItsRule() {
+  void wrongValueNamesItsKindAndRule() {
     String[][] cases = {
-      {"boleto.R3", "111111111111111111111111111111111111111111111111"},
-      {"boleto.R4", "00197100000000123450000001234567890123456789"},
-      {"boleto.R9", "84680000001435900240200240500024384221010811"},
+      {"INVALID_INPUT", "boleto.R3", "111111111111111111111111111111111111111111111111"},
+      {"INVALID_CHECK_DIGIT", "boleto.R4", "00197100000000123450000001234567890123456789"},
+      {"INVALID_CHECK_DIGIT", "boleto.R9", "84680000001435900240200240500024384221010811"},
     };
     for (String[] c : cases) {
       BrasilInterfaceException e =
-          assertThrows(BrasilInterfaceException.class, () -> Boleto.getInfo(c[1]));
-      assertEquals(c[0], e.getRule(), c[1]);
+          assertThrows(BrasilInterfaceException.class, () -> Boleto.getInfo(c[2]));
+      assertEquals(ErrorKind.valueOf(c[0]), e.getKind(), c[2]);
+      assertEquals(c[1], e.getRule(), c[2]);
     }
   }
 

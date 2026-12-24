@@ -258,8 +258,8 @@ class DefaultHostTest {
   }
 
   /**
-   * Runs {@code call} with {@code body} as the only reply, checks the result has content (a
-   * present value or a non-empty list), and checks the one URI it asked for.
+   * Runs {@code call} with {@code body} as the only reply, checks the result has content (a present
+   * value or a non-empty list), and checks the one URI it asked for.
    */
   private static void assertDefaultHost(String body, String uri, Supplier<?> call) {
     try (Canned canned = new Canned(body).install()) {
