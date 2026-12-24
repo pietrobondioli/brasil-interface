@@ -59,7 +59,7 @@ module BrasilInterface
 
     # A code of seven ASCII digits, or invalid_argument (R2).
     def code_of(fn, value)
-      code = Apis::Text.trimmed(value)
+      code = Apis::Text.trimmed(value).delete(" ")
       return code if SEVEN_DIGITS.match?(code)
 
       raise ApiError.bad_argument(fn, "code", "ibge.R2", "code is not 7 digits")

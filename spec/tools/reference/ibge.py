@@ -11,8 +11,8 @@ CODE_LENGTH = 7  # ibge.R2
 
 
 def code7(raw: object) -> str:
-    """ibge.R2: trimmed, exactly 7 ASCII digits, else invalid_argument before any request."""
-    s = trim(raw) if isinstance(raw, str) else ""
+    """ibge.R2: trimmed, spaces removed (C-NORM-3), exactly 7 ASCII digits, else invalid_argument before any request."""
+    s = trim(raw).replace(" ", "") if isinstance(raw, str) else ""
     if len(s) != CODE_LENGTH or not is_digits(s):
         raise RefError(kind="invalid_argument")
     return s

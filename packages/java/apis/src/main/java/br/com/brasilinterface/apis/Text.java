@@ -55,7 +55,7 @@ final class Text {
 
   /** A code of seven ASCII digits, or {@code invalid_argument} naming {@code fn} (ibge.R2). */
   static String codeOf(String fn, @Nullable String value) {
-    String code = trimmed(value);
+    String code = trimmed(value).replace(" ", "");
     if (!SEVEN_DIGITS.matcher(code).matches()) {
       throw Http.invalidArgument(fn, "code", "ibge.R2", fn + ": code is not 7 digits");
     }

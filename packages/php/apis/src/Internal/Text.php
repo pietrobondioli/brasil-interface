@@ -49,7 +49,7 @@ final class Text
     /** A code of seven ASCII digits, or invalid_argument (ibge.R2). */
     public static function codeOf(string $fn, mixed $value): string
     {
-        $code = self::trimmed($value);
+        $code = \str_replace(' ', '', self::trimmed($value));
         if (\preg_match('/\A[0-9]{7}\z/', $code) !== 1) {
             throw BrasilInterfaceApiException::badArgument($fn, 'code', 'ibge.R2', 'code is not 7 digits');
         }

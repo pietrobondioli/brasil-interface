@@ -221,7 +221,7 @@ defmodule BrasilInterface.Ibge do
 
   # A code of seven ASCII digits, or invalid_argument (ibge.R2).
   defp code_arg(function, value) do
-    code = Text.trim(value)
+    code = value |> Text.trim() |> String.replace(" ", "")
 
     if String.match?(code, ~r/\A[0-9]{7}\z/),
       do: {:ok, code},

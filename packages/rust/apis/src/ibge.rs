@@ -140,9 +140,9 @@ impl From<RawCnae> for CnaeSubclass {
     }
 }
 
-/// A code of 7 ASCII digits (`ibge.R2`).
-fn code_of<'a>(function: &'static str, value: &'a str) -> Result<&'a str, ApiError> {
-    let code = value.trim();
+/// A code of 7 ASCII digits once its spaces are removed (`ibge.R2`, C-NORM-3).
+fn code_of(function: &'static str, value: &str) -> Result<String, ApiError> {
+    let code = value.trim().replace(' ', "");
     if code.len() == 7 && code.bytes().all(|b| b.is_ascii_digit()) {
         return Ok(code);
     }

@@ -45,8 +45,8 @@ fn info(
 
 /// A key of exactly `len` ASCII digits after trimming, or `None` (C-NULL-1).
 fn key(value: &str, len: usize) -> Option<String> {
-    let s = bounded(value)?;
-    (s.len() == len && all_digits(s)).then(|| s.to_owned())
+    let s = bounded(value)?.replace(' ', "");
+    (s.len() == len && all_digits(&s)).then_some(s)
 }
 
 /// The participant with this 3-digit clearing code, or `None`. A key that is not 3 digits gives `None`.

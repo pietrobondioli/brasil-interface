@@ -33,7 +33,7 @@ O que as fontes **não** resolvem: a resposta do caminho de uma subclasse, a res
 ## Normalização
 
 - `uf` (`listMunicipalities`): C-NORM-9. Aparado, duas letras ASCII, sem diferença de maiúsculas, uma das 27 siglas. A forma canônica é maiúscula, e é ela que vai para a URL (R1).
-- `code` (`getMunicipality`, `getCnae`): aparado (C-NORM-2), depois exatamente 7 dígitos ASCII (C-NORM-4). Sem separadores: uma CNAE formatada, como `49.29-9-02`, gera `invalid_argument` (Pontos em aberto, 1) (R2).
+- `code` (`getMunicipality`, `getCnae`): aparado e com os espaços tirados (C-NORM-2, C-NORM-3, DEC-155), depois exatamente 7 dígitos ASCII (C-NORM-4). Outros separadores não saem: uma CNAE formatada, como `49.29-9-02`, gera `invalid_argument` (Pontos em aberto, 1) (R2).
 - Ids de registro (`ibgeCode`, `code` de subclasse): a API manda números ou textos. O registro guarda tudo como texto, porque são identificadores (C-NORM-1). `State.uf`, `Municipality.uf` e `Region.code` são as siglas de letras.
 - Nada mais é normalizado. Os nomes voltam como a API manda.
 
@@ -42,7 +42,7 @@ O que as fontes **não** resolvem: a resposta do caminho de uma subclasse, a res
 | Id | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
 | `ibge.R1` | O argumento `uf` é aparado, tem duas letras ASCII (sem diferença de maiúsculas) e é uma das 27 siglas. Qualquer outro valor gera `invalid_argument` (campo `uf`) antes de qualquer requisição (C-NORM-9) | listMunicipalities | C-NORM-9; C-ERR-2 | convention | n/a |
-| `ibge.R2` | O argumento `code` de `getMunicipality` e de `getCnae` é aparado e tem exatamente 7 dígitos ASCII (C-NORM-4). Qualquer outro valor gera `invalid_argument` (campo `code`) antes de qualquer requisição. A checagem é necessária: a API respondeu 200 com `[]` para o código malformado `abc` (ao vivo, 2026-12-20). Ela checa só a forma, não um dígito verificador (Pontos em aberto, 2) | getMunicipality, getCnae | C-NORM-2, C-NORM-4; C-ERR-2 | convention | n/a |
+| `ibge.R2` | O argumento `code` de `getMunicipality` e de `getCnae` é aparado, tem os espaços tirados (C-NORM-2, C-NORM-3, DEC-155) e depois tem exatamente 7 dígitos ASCII (C-NORM-4). Qualquer outro valor gera `invalid_argument` (campo `code`) antes de qualquer requisição. A checagem é necessária: a API respondeu 200 com `[]` para o código malformado `abc` (ao vivo, 2026-12-20). Ela checa só a forma, não um dígito verificador (Pontos em aberto, 2) | getMunicipality, getCnae | C-NORM-2, C-NORM-4; C-ERR-2 | convention | n/a |
 | `ibge.R3` | `listStates` faz GET em `{baseUrl}/api/v1/localidades/estados`. A resposta é uma lista de 27 objetos `{id, sigla, nome, regiao}` | listStates | `ibge-localidades-api`, URL `/estados` e seu corpo com 27 itens (`spec/evidence/ibge-localidades-api.json`) | official | read |
 | `ibge.R4` | `listRegions` faz GET em `{baseUrl}/api/v1/localidades/regioes`. A resposta é uma lista de 5 objetos `{id, sigla, nome}` | listRegions | `ibge-localidades-api`, URL `/regioes` (fora de evidence; ao vivo, fixture `regioes`, 2026-12-20) | consensus | cited |
 | `ibge.R5` | `listMunicipalities` faz GET em `{baseUrl}/api/v1/localidades/estados/{UF}/municipios`, com a UF em maiúsculas. `getMunicipality` faz GET em `{baseUrl}/api/v1/localidades/municipios/{código}` | listMunicipalities, getMunicipality | `ibge-localidades-api`, caminhos de municípios (fora de evidence; ao vivo, fixtures `municipios-rr` e `municipio-boa-vista`) | consensus | cited |

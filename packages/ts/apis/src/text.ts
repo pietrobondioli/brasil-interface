@@ -38,9 +38,9 @@ export function ufOf(fn: string, value: unknown): string {
   return uf;
 }
 
-/** A code of seven ASCII digits, or `invalid_argument` (ibge.R2). */
+/** A code of seven ASCII digits once its spaces are removed, or `invalid_argument` (ibge.R2, C-NORM-3). */
 export function codeOf(fn: string, value: unknown): string {
-  const code = trimmed(value);
+  const code = trimmed(value).replaceAll(" ", "");
   if (!SEVEN_DIGITS.test(code)) {
     throw badArgument(fn, "code", "ibge.R2", "code is not 7 digits");
   }

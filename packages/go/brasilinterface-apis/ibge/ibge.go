@@ -176,7 +176,7 @@ func GetMunicipality(ctx context.Context, code string, opts ...apis.Option) (*Mu
 	if err != nil {
 		return nil, err
 	}
-	id := client.Trim(code)
+	id := strings.ReplaceAll(client.Trim(code), " ", "")
 	if !sevenDigits.MatchString(id) {
 		return nil, client.Refuse(function, apis.KindInvalidArgument, "code", "ibge.R2", "code is not 7 digits")
 	}
@@ -200,7 +200,7 @@ func GetCnae(ctx context.Context, code string, opts ...apis.Option) (*CnaeSubcla
 	if err != nil {
 		return nil, err
 	}
-	id := client.Trim(code)
+	id := strings.ReplaceAll(client.Trim(code), " ", "")
 	if !sevenDigits.MatchString(id) {
 		return nil, client.Refuse(function, apis.KindInvalidArgument, "code", "ibge.R2", "code is not 7 digits")
 	}

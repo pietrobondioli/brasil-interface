@@ -13,7 +13,9 @@
     "en": "ICMS CST: 3 digits in the form ABB (origin, from Table A, and taxation, from Table B). Checks the shape and the two tables in force."
   },
   "normalisation": {
-    "separators": [],
+    "separators": [
+      " "
+    ],
     "alphabet": "digits",
     "case": "none",
     "length": [
@@ -41,8 +43,8 @@
     {
       "id": "cst.R2",
       "text": {
-        "pt-BR": "Só o espaço ASCII nas pontas é aparado (C-NORM-2). Qualquer outro caractere, inclusive espaço no meio, torna o valor inválido",
-        "en": "Only the ASCII space at the ends is trimmed (C-NORM-2). Any other character, including a space inside the value, makes the value invalid"
+        "pt-BR": "Os espaços saem em qualquer posição: os das pontas por C-NORM-2, os do meio do valor por C-NORM-3 (DEC-155). Qualquer outro caractere torna o valor inválido",
+        "en": "Spaces are removed at any position: those at the ends by C-NORM-2, those inside the value by C-NORM-3 (DEC-155). Any other character makes the value invalid"
       },
       "provenance": "convention",
       "sources": []
@@ -365,10 +367,12 @@
         "0 00"
       ],
       "expect": {
-        "returns": false
+        "returns": true
       },
       "rules": [
-        "cst.R2"
+        "cst.R2",
+        "cst.R3",
+        "cst.R4"
       ],
       "source": {
         "kind": "convention",
@@ -397,6 +401,78 @@
       "fn": "cst.isValid",
       "args": [
         ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cst.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "cst.isValid.0018",
+      "fn": "cst.isValid",
+      "args": [
+        "5 90"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cst.R2",
+        "cst.R3",
+        "cst.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cst.isValid.0019",
+      "fn": "cst.isValid",
+      "args": [
+        " 5 9 0 "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "cst.R2",
+        "cst.R3",
+        "cst.R4"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cst.isValid.0020",
+      "fn": "cst.isValid",
+      "args": [
+        "0-00"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "cst.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cst.isValid.0021",
+      "fn": "cst.isValid",
+      "args": [
+        "   "
       ],
       "expect": {
         "returns": false
