@@ -242,6 +242,17 @@ fn a_failed_call_prints_its_error_on_stderr() -> TestResult {
 }
 
 #[test]
+fn a_json_error_names_its_rule_in_a_command_and_in_explain() -> TestResult {
+    let output = run(&["cpf", "parse", "12", "--json"])?;
+    let got: Value = serde_json::from_slice(&output.stdout)?;
+    assert_eq!(got["error"]["rule"], "cpf.R1");
+    let output = run(&["explain", "cpf", "1234", "--json"])?;
+    let got: Value = serde_json::from_slice(&output.stdout)?;
+    assert_eq!(got["error"]["rule"], "cpf.R1");
+    Ok(())
+}
+
+#[test]
 fn batch_stops_on_unreadable_input() -> TestResult {
     let output = batch(&["cpf", "is-valid", "-"], "")?;
     assert_eq!(output.status.code(), Some(0));
@@ -332,7 +343,7 @@ fn text_that_is_not_a_number_is_refused() -> TestResult {
     let message = "option timeout is not a number of seconds";
     assert_eq!(
         got,
-        json!({ "error": { "kind": "invalid_argument", "function": "ibge.listStates", "message": message } })
+        json!({ "error": { "kind": "invalid_argument", "function": "ibge.listStates", "message": message, "rule": "C-OPT-2" } })
     );
     Ok(())
 }

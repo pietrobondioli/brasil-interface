@@ -3,7 +3,7 @@ namespace BrasilInterface;
 /// <summary>Simples Nacional CSOSN: the 10 codes of Annex III-A (csosn.R1 to R3).</summary>
 public static class Csosn
 {
-    private static readonly Shape ShapeOf = new("", false, Digits.Decimal, [3], "csosn.R3");
+    private static readonly Shape ShapeOf = new(" ", false, Digits.Decimal, [3], "csosn.R3");
 
     private static readonly string[] Codes = ["101", "102", "103", "201", "202", "203", "300", "400", "500", "900"];
 

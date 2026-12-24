@@ -9,8 +9,8 @@ module BrasilInterface
     # A municipality, as getByCode gives it (C-NULL-1).
     MunicipalityInfo = Data.define(:code, :name, :uf)
 
-    CODE = Normalise::Shape.new(rule: "municipality.R1", separators: "", pattern: /\A[0-9]{7}\z/, upper: false)
-    DDD = Normalise::Shape.new(rule: "municipality.R11", separators: "", pattern: /\A[0-9]{2}\z/, upper: false)
+    CODE = Normalise::Shape.new(rule: "municipality.R1", separators: " ", pattern: /\A[0-9]{7}\z/, upper: false)
+    DDD = Normalise::Shape.new(rule: "municipality.R11", separators: " ", pattern: /\A[0-9]{2}\z/, upper: false)
 
     module_function
 

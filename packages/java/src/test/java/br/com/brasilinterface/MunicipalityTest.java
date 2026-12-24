@@ -28,7 +28,7 @@ class MunicipalityTest {
 
   @Test
   void listByAreaCodeRaisesInvalidInputForBadShapeOrUnknownDdd() {
-    for (String value : List.of("1", "6 1", "10")) {
+    for (String value : List.of("1", "6.1", "10")) {
       BrasilInterfaceException error =
           assertThrows(BrasilInterfaceException.class, () -> Municipality.listByAreaCode(value));
       assertEquals(ErrorKind.INVALID_INPUT, error.getKind());

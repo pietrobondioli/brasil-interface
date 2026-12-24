@@ -932,6 +932,211 @@
    "fn": "pixCode.build",
    "args": [
     {
+     "txid": "a b",
+     "amount": "1.234",
+     "merchantCity": "BRASILIA",
+     "merchantName": "Fulano de Tal",
+     "pixKey": "123456789",
+     "description": null
+    }
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "pixCode.R22"
+    }
+   },
+   "rules": [
+    "pixCode.R22",
+    "pixCode.R34"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "pixCode.R34"
+   }
+  },
+  {
+   "id": "pixCode.build.0038",
+   "fn": "pixCode.build",
+   "args": [
+    {
+     "merchantCity": "BRASILIA-BRASILIA",
+     "pixKey": "",
+     "merchantName": "Fulano de Tal",
+     "amount": null,
+     "txid": null,
+     "description": null
+    }
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "pixCode.R33"
+    }
+   },
+   "rules": [
+    "pixCode.R33",
+    "pixCode.R34"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "pixCode.R34"
+   }
+  },
+  {
+   "id": "pixCode.build.0039",
+   "fn": "pixCode.build",
+   "args": [
+    {
+     "pixKey": "",
+     "merchantName": null,
+     "merchantCity": "BRASILIA",
+     "amount": null,
+     "txid": null,
+     "description": null
+    }
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "pixCode.R33"
+    }
+   },
+   "rules": [
+    "pixCode.R33",
+    "pixCode.R34"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "pixCode.R34"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "pixCode.build.0040",
+   "fn": "pixCode.build",
+   "args": [
+    {
+     "pixKey": null,
+     "merchantName": "xxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "merchantCity": "BRASILIA",
+     "amount": null,
+     "txid": null,
+     "description": null
+    }
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "pixCode.R34"
+    }
+   },
+   "rules": [
+    "pixCode.R34"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "pixCode.R34"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "pixCode.build.0041",
+   "fn": "pixCode.build",
+   "args": [
+    {
+     "pixKey": "",
+     "merchantName": "Fulano de Tal",
+     "merchantCity": "BRASILIA",
+     "amount": 10,
+     "txid": null,
+     "description": null
+    }
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "pixCode.R33"
+    }
+   },
+   "rules": [
+    "pixCode.R33",
+    "pixCode.R34"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "pixCode.R34"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "pixCode.build.0042",
+   "fn": "pixCode.build",
+   "args": [
+    {
+     "pixKey": "123456789",
+     "merchantName": "xxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "merchantCity": "BRASILIA",
+     "amount": null,
+     "txid": null,
+     "description": 5
+    }
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "pixCode.R24"
+    }
+   },
+   "rules": [
+    "pixCode.R24",
+    "pixCode.R34"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "pixCode.R34"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "pixCode.build.0043",
+   "fn": "pixCode.build",
+   "args": [
+    {
+     "pixKey": "a b"
+    }
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "pixCode.R33"
+    }
+   },
+   "rules": [
+    "pixCode.R33",
+    "pixCode.R34"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "pixCode.R34"
+   },
+   "tags": [
+    "dynamic-only"
+   ]
+  },
+  {
+   "id": "pixCode.build.0044",
+   "fn": "pixCode.build",
+   "args": [
+    {
      "pixKey": "123e4567-e12b-12d1-a456-426655440000",
      "merchantName": "LPH",
      "merchantCity": "BRASILIA",
@@ -953,7 +1158,7 @@
    }
   },
   {
-   "id": "pixCode.build.0038",
+   "id": "pixCode.build.0045",
    "fn": "pixCode.build",
    "args": [
     {
@@ -977,7 +1182,7 @@
    }
   },
   {
-   "id": "pixCode.build.0039",
+   "id": "pixCode.build.0046",
    "fn": "pixCode.build",
    "args": [
     {

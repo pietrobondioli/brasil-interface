@@ -17,13 +17,13 @@ export 'package:brasil_interface/src/errors.dart'
 
 final Shape _code = Shape(
   rule: 'municipality.R1',
-  separators: '',
+  separators: ' ',
   upper: false,
   pattern: RegExp(r'^[0-9]{7}$'),
 );
 final Shape _ddd = Shape(
   rule: 'municipality.R11',
-  separators: '',
+  separators: ' ',
   upper: false,
   pattern: RegExp(r'^[0-9]{2}$'),
 );

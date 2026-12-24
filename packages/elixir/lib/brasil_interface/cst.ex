@@ -3,7 +3,7 @@ defmodule BrasilInterface.Cst do
   @moduledoc """
   ICMS CST: an origin digit from Table A (0 to 8) followed by a Table B code in force (cst.R1 to cst.R5).
 
-  Only the ends are trimmed (cst.R2). The codes revoked by the law are not in Table B.
+  Spaces are removed anywhere (cst.R2, C-NORM-3). The codes revoked by the law are not in Table B.
   """
 
   alias BrasilInterface.Normalise
@@ -13,7 +13,7 @@ defmodule BrasilInterface.Cst do
   @doc "Whether `value` is an ICMS CST in force (cst.R5). A bad value gives `false`, never a raise."
   @spec valid?(String.t()) :: boolean()
   def valid?(value) do
-    case Normalise.canonical("cst.isValid", value, "", @shape, "cst.R5") do
+    case Normalise.canonical("cst.isValid", value, " ", @shape, "cst.R5") do
       {:ok, _s} -> true
       {:error, _error} -> false
     end

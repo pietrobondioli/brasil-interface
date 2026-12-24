@@ -12,13 +12,13 @@ export 'package:brasil_interface/src/errors.dart'
 
 final Shape _code = Shape(
   rule: 'bank.R2',
-  separators: '',
+  separators: ' ',
   upper: false,
   pattern: RegExp(r'^[0-9]{3}$'),
 );
 final Shape _ispb = Shape(
   rule: 'bank.R2',
-  separators: '',
+  separators: ' ',
   upper: false,
   pattern: RegExp(r'^[0-9]{8}$'),
 );

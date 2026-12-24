@@ -3,6 +3,7 @@ package municipality
 
 import (
 	"slices"
+	"strings"
 
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/check"
@@ -17,8 +18,8 @@ type Info struct {
 	Uf   string `json:"uf"`
 }
 
-// dddShape is the 2-digit DDD of ListByAreaCode: trimmed, but no space is removed (municipality.R11).
-var dddShape = &norm.Shape{Alphabet: check.Decimal, Lengths: []int{2}, Rule: "municipality.R11"}
+// dddShape is the 2-digit DDD of ListByAreaCode: trimmed, and its spaces are removed (municipality.R11, C-NORM-3).
+var dddShape = &norm.Shape{Separators: " ", Alphabet: check.Decimal, Lengths: []int{2}, Rule: "municipality.R11"}
 
 func info(r municipalitiesRow) Info {
 	return Info{Code: r.code, Name: r.name, Uf: r.uf}
@@ -31,6 +32,7 @@ func GetByCode(code string) (Info, bool) {
 	if !ok {
 		return Info{}, false
 	}
+	want = strings.ReplaceAll(want, " ", "")
 	i := slices.IndexFunc(municipalities, func(r municipalitiesRow) bool { return r.code == want })
 	if i < 0 {
 		return Info{}, false

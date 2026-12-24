@@ -10,21 +10,23 @@ from brasil_interface import csosn
 
 @pytest.mark.parametrize(
     "value",
-    ["101", "102", "103", "201", "202", "203", "300", "400", "500", "900", " 101 "],
+    ["101", "102", "103", "201", "202", "203", "300", "400", "500", "900", " 101 ", "1 0 1"],
 )
-def test_is_valid_accepts_the_ten_codes_of_annex_iii_a_with_spaces_at_the_ends(value: str) -> None:
-    """The 10 codes of Annex III-A; only the ends are trimmed (R2, R3)."""
+def test_is_valid_accepts_the_ten_codes_of_annex_iii_a_with_spaces_at_the_ends_or_inside(
+    value: str,
+) -> None:
+    """The 10 codes of Annex III-A; spaces at the ends or inside are removed (R2, R3)."""
     assert csosn.is_valid(value)
 
 
 @pytest.mark.parametrize(
     "value",
-    ["104", "000", "012", "1001", "10", "A01", "1 01", "", "   ", "1" * 257],
+    ["104", "000", "012", "1001", "10", "A01", "1.01", "", "   ", "1" * 257],
 )
-def test_is_valid_rejects_another_code_a_wrong_length_a_letter_and_a_space_inside(
+def test_is_valid_rejects_another_code_a_wrong_length_a_letter_and_another_separator(
     value: str,
 ) -> None:
-    """Another code, a wrong length, a letter and a space inside are not CSOSN codes (R1, R3)."""
+    """Another code, a wrong length, a letter or another separator: refused (R1, R2, R3)."""
     assert not csosn.is_valid(value)
 
 

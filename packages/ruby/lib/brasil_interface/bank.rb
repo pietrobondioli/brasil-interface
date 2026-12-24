@@ -8,8 +8,8 @@ module BrasilInterface
     # A participant, as get_by_code, get_by_ispb and list give it (bank.R8). `code` is nil when it has none.
     BankInfo = Data.define(:ispb, :short_name, :code, :participates_in_compe, :main_access, :full_name, :start_date)
 
-    CODE = Normalise::Shape.new(rule: "bank.R2", separators: "", pattern: /\A[0-9]{3}\z/, upper: false)
-    ISPB = Normalise::Shape.new(rule: "bank.R2", separators: "", pattern: /\A[0-9]{8}\z/, upper: false)
+    CODE = Normalise::Shape.new(rule: "bank.R2", separators: " ", pattern: /\A[0-9]{3}\z/, upper: false)
+    ISPB = Normalise::Shape.new(rule: "bank.R2", separators: " ", pattern: /\A[0-9]{8}\z/, upper: false)
 
     module_function
 

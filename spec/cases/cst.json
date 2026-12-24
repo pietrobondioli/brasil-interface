@@ -254,10 +254,12 @@
     "0 00"
    ],
    "expect": {
-    "returns": false
+    "returns": true
    },
    "rules": [
-    "cst.R2"
+    "cst.R2",
+    "cst.R3",
+    "cst.R4"
    ],
    "source": {
     "kind": "convention",
@@ -286,6 +288,78 @@
    "fn": "cst.isValid",
    "args": [
     ""
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cst.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-7"
+   }
+  },
+  {
+   "id": "cst.isValid.0018",
+   "fn": "cst.isValid",
+   "args": [
+    "5 90"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cst.R2",
+    "cst.R3",
+    "cst.R4"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cst.isValid.0019",
+   "fn": "cst.isValid",
+   "args": [
+    " 5 9 0 "
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "cst.R2",
+    "cst.R3",
+    "cst.R4"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cst.isValid.0020",
+   "fn": "cst.isValid",
+   "args": [
+    "0-00"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "cst.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cst.isValid.0021",
+   "fn": "cst.isValid",
+   "args": [
+    "   "
    ],
    "expect": {
     "returns": false

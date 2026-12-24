@@ -12,7 +12,7 @@ defmodule BrasilInterface.CsosnTest do
   end
 
   test "valid? rejects another code, a wrong length, a letter, a space inside and an empty string" do
-    for value <- ~w(104 000 012 1001 10 A01) ++ ["1 01", ""] do
+    for value <- ~w(104 000 012 1001 10 A01) ++ ["1.01", ""] do
       refute Csosn.valid?(value)
     end
   end

@@ -27,7 +27,7 @@ O que a fonte **não** resolve: a data ou a versão do arquivo, e se um código 
 ## Normalização
 
 - Valem C-NORM-1, C-NORM-2, C-NORM-4 e C-NORM-7. C-NORM-5 não se aplica (só dígitos).
-- Separadores (C-NORM-3): só o espaço ASCII, nas pontas (C-NORM-2). Nenhum separador no meio do valor.
+- Separadores (C-NORM-3): o espaço ASCII, em qualquer posição: as pontas por C-NORM-2, o meio por C-NORM-3 (DEC-155). Nenhum outro separador.
 - Alfabeto: ISPB, 8 dígitos ASCII. Código, 3 dígitos ASCII.
 - Sem preenchimento (C-NORM-7): `1` não é `001`, e `0000000` (7 dígitos) não é um ISPB.
 - Forma canônica: ISPB `00000000`; código `001`.
@@ -37,7 +37,7 @@ O que a fonte **não** resolve: a data ou a versão do arquivo, e se um código 
 | Id | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
 | `bank.R1` | Todo ISPB do arquivo tem 8 dígitos ASCII. Só um valor de 8 dígitos pode dar uma linha | getByIspb | `bcb-participantes-str` (coluna `ISPB`: 474 valores de 8 dígitos) | official | read |
-| `bank.R2` | Um valor sem linha dá `none`, por qualquer motivo (vazio, tamanho errado, letras, espaço no meio, não string). Nunca dá erro | getByCode, getByIspb | C-NULL-1 | convention | n/a |
+| `bank.R2` | Um valor sem linha dá `none`, por qualquer motivo (vazio, tamanho errado depois que saem os espaços, letras, outro símbolo, não string). Os espaços saem antes (C-NORM-3, DEC-155). Nunca dá erro | getByCode, getByIspb | C-NULL-1 | convention | n/a |
 | `bank.R3` | `getByIspb` devolve a linha cujo ISPB é igual à chave. O ISPB não se repete no arquivo | getByIspb | `bcb-participantes-str` (coluna `ISPB`, sem repetição) | official | read |
 | `bank.R4` | Um código de compensação tem 3 dígitos. Têm código 464 linhas. As 7 linhas com `n/a` e as 3 linhas com `0` (Balcão B3, Câmara B3 e Câmbio B3) não têm código (DEC-110) | getByCode | `bcb-participantes-str` (coluna `Número_Código`); DEC-110 | official | read |
 | `bank.R5` | `getByCode` devolve a linha cujo código de 3 dígitos é igual à chave. Os 464 códigos são únicos | getByCode | `bcb-participantes-str` (coluna `Número_Código`) | official | read |

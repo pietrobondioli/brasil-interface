@@ -48,8 +48,8 @@
     {
       "id": "ibge.R2",
       "text": {
-        "pt-BR": "O código de município ou de subclasse CNAE é aparado e tem exatamente 7 dígitos ASCII (C-NORM-4). Outro valor gera `invalid_argument` (campo `code`) antes de qualquer requisição. A API respondeu 200 com `[]` para o código malformado `abc`, então a checagem é necessária.",
-        "en": "A municipality or CNAE subclass code is trimmed and has exactly 7 ASCII digits (C-NORM-4). Any other value raises `invalid_argument` (field `code`) before any request. The API answered 200 with `[]` for the malformed code `abc`, so the check is needed."
+        "en": "A municipality or CNAE subclass code is trimmed, its spaces are removed (C-NORM-2, C-NORM-3, DEC-155), and it then has exactly 7 ASCII digits (C-NORM-4). A value of more than 256 code points is refused the same way, before the trim, the removal of spaces or any request (C-NORM-8). Any other value raises `invalid_argument` (field `code`) before any request. The API answered 200 with `[]` for the malformed code `abc`, so the check is needed.",
+        "pt-BR": "O código de município ou de subclasse CNAE é aparado, tem os espaços tirados (C-NORM-2, C-NORM-3, DEC-155) e depois tem exatamente 7 dígitos ASCII (C-NORM-4). Valor com mais de 256 pontos de código é recusado do mesmo jeito, antes do corte, da remoção dos espaços ou de qualquer requisição (C-NORM-8). Outro valor gera `invalid_argument` (campo `code`) antes de qualquer requisição. A API respondeu 200 com `[]` para o código malformado `abc`, então a checagem é necessária."
       },
       "provenance": "convention",
       "sources": []
@@ -1556,6 +1556,173 @@
       "source": {
         "kind": "convention",
         "rule": "ibge.R2"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "ibge.getMunicipality.0007",
+      "fn": "ibge.getMunicipality",
+      "args": [
+        "1400 100"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "ibgeCode": "1400100",
+          "name": "Boa Vista",
+          "uf": "RR"
+        }
+      },
+      "rules": [
+        "ibge.R2",
+        "ibge.R5",
+        "ibge.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "fixture": "municipio-boa-vista"
+    },
+    {
+      "id": "ibge.getMunicipality.0008",
+      "fn": "ibge.getMunicipality",
+      "args": [
+        "  1 4 0 0 1 0 0 "
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "ibgeCode": "1400100",
+          "name": "Boa Vista",
+          "uf": "RR"
+        }
+      },
+      "rules": [
+        "ibge.R2",
+        "ibge.R5",
+        "ibge.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "fixture": "municipio-boa-vista"
+    },
+    {
+      "id": "ibge.getMunicipality.0009",
+      "fn": "ibge.getMunicipality",
+      "args": [
+        "1400.100"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "ibge.R2"
+        }
+      },
+      "rules": [
+        "ibge.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "ibge.getMunicipality.0010",
+      "fn": "ibge.getMunicipality",
+      "args": [
+        "       "
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "ibge.R2"
+        }
+      },
+      "rules": [
+        "ibge.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "ibge.getMunicipality.0011",
+      "fn": "ibge.getMunicipality",
+      "args": [
+        "1400100                                                                                                                                                                                                                                                          "
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "ibge.R2"
+        }
+      },
+      "rules": [
+        "ibge.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "ibge.getCnae.0004",
+      "fn": "ibge.getCnae",
+      "args": [
+        "4929 902"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "code": "4929902",
+          "description": "TRANSPORTE RODOVIÁRIO COLETIVO DE PASSAGEIROS, SOB REGIME DE FRETAMENTO, INTERMUNICIPAL, INTERESTADUAL E INTERNACIONAL",
+          "classCode": "49299",
+          "observations": [
+            "Esta subclasse compreende - o transporte rodoviário coletivo de passageiros, sob regime de fretamento no âmbito intermunicipal, fora da região metropolitana, interestadual e internacional",
+            "Esta subclasse NÃO compreende - a locação de automóveis com motorista ou condutor (4923-0/02)\r\n- o transporte especializado na locomoção de estudantes da rede pública ou privada (4924-8/00)\r\n- a locação de automóveis sem motorista ou condutor (7711-0/00)"
+          ]
+        }
+      },
+      "rules": [
+        "ibge.R2",
+        "ibge.R6",
+        "ibge.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "fixture": "cnae-4929902"
+    },
+    {
+      "id": "ibge.getCnae.0005",
+      "fn": "ibge.getCnae",
+      "args": [
+        "4929-902"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "ibge.R2"
+        }
+      },
+      "rules": [
+        "ibge.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
       },
       "fixture": "sem-requisicao"
     }
