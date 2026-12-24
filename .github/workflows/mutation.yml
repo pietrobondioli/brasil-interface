@@ -38,7 +38,7 @@ concurrency:
 
 env:
   # Shards per unit, each in its own job (120 minutes each, the limit of a job). Units not listed run in one job.
-  SHARDS: '{"go": 2, "rust": 6}'
+  SHARDS: '{"go": 2, "rust": 9}'
 
 jobs:
   units:
