@@ -237,7 +237,10 @@ defmodule BrasilInterface.Ibge do
          Error.bad_input(function, "code", "C-NORM-1", "#{function}: code is not valid text")}
 
       true ->
-        code = value |> Text.trim() |> String.replace(" ", "")
+        code =
+          value
+          |> Text.trim()
+          |> String.replace(" ", "")
 
         if String.match?(code, ~r/\A[0-9]{7}\z/),
           do: {:ok, code},

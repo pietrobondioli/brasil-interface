@@ -84,7 +84,8 @@ String ufOf(String fn, String value) {
 
 /// The seven-digit code of [value] (ibge.R2), or `invalid_argument`.
 String codeOf(String fn, String value) {
-  final code = trim(underCap(fn, 'code', value, rule: 'ibge.R2')).replaceAll(' ', '');
+  final code = trim(underCap(fn, 'code', value, rule: 'ibge.R2'))
+      .replaceAll(' ', '');
   if (!_sevenDigits.hasMatch(code)) {
     throw badArgument(fn, 'code', 'ibge.R2', 'code is not 7 digits');
   }
