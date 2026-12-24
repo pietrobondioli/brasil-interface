@@ -20,7 +20,7 @@ const W = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
 
 /** The check digit matches (R3-R5), and the value is not 00000000000 (R6). */
 function valid(s: string): boolean {
-  return s !== "00000000000" && mod11(weightedSum(s.slice(0, 10), W)) === valueAt(s, 10);
+  return s !== "00000000000" && mod11(weightedSum(s, W)) === valueAt(s, 10);
 }
 
 /**
@@ -54,7 +54,7 @@ export function parse(value: string): string {
 export function generate(options?: GenerateOptions): string {
   rejectUndeclared("pis.generate", ["formatted"], options);
   const formatted = flagOf("pis.generate", "formatted", options?.formatted);
-  let s = "";
+  let s: string;
   do {
     const base = randomChars(10, DIGITS);
     s = `${base}${mod11(weightedSum(base, W))}`;

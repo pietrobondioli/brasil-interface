@@ -77,6 +77,11 @@ describe("rg, MG", () => {
     expect(rg.isValid("M27998112", "MG")).toBe(false);
   });
 
+  it("refuses a 9-digit value, even with the check digit off (R6)", () => {
+    expect(rg.isValid("279981112", "MG", { checkDigit: false })).toBe(false);
+    expect(thrown(() => rg.parse("279981112", "MG"))).toMatchObject({ rule: "rg.R6" });
+  });
+
   it("canonicalises to M and 8 digits, unmasked", () => {
     expect(rg.parse("27998111", "MG")).toBe("M27998111");
     expect(rg.format("M27998111", "MG")).toBe("M27998111");
@@ -180,7 +185,12 @@ describe("rg.isValid options", () => {
   it("raises invalid_argument for an unknown key, or options that are not an object", () => {
     expect(
       thrown(() => rg.isValid("12.030.001-1", "SP", { mode: "strict" } as never)),
-    ).toMatchObject({ kind: "invalid_argument", field: "mode", rule: "C-OPT-1" });
+    ).toMatchObject({
+      kind: "invalid_argument",
+      function: "rg.isValid",
+      field: "mode",
+      rule: "C-OPT-1",
+    });
     expect(thrown(() => rg.isValid("12.030.001-1", "SP", "yes" as never))).toMatchObject({
       kind: "invalid_argument",
       field: "options",
@@ -195,6 +205,16 @@ describe("rg.generate", () => {
       const value = rg.generate();
       expect(["SP", "RJ", "MG"].some((uf) => rg.isValid(value, uf))).toBe(true);
     }
+  });
+
+  it("picks SP, RJ and MG at random when no UF is given", () => {
+    const shapes = new Set(
+      Array.from({ length: 60 }, () => {
+        const value = rg.generate();
+        return value.startsWith("M") ? "MG" : value.length === 9 ? "SP" : "RJ";
+      }),
+    );
+    expect(shapes).toEqual(new Set(["SP", "RJ", "MG"]));
   });
 
   it("generates the UF it is asked for, unmasked unless formatted", () => {
@@ -243,6 +263,7 @@ describe("rg.generate", () => {
     });
     expect(thrown(() => rg.generate({ obfusc: true } as never))).toMatchObject({
       kind: "invalid_argument",
+      function: "rg.generate",
       field: "obfusc",
     });
   });

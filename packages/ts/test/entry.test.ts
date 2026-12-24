@@ -21,3 +21,12 @@ describe("package entry", () => {
     );
   });
 });
+
+describe("package entry, names and version", () => {
+  it("names the error class and gives the spec version (C-VER-1)", () => {
+    expect(new BrasilInterfaceError("invalid_input", "x.y", "msg").name).toBe(
+      "BrasilInterfaceError",
+    );
+    expect(core.SPEC_VERSION).toBe("0.1.0");
+  });
+});

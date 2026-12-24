@@ -21,7 +21,7 @@ function checkDigits(base: string): [number, number] {
 }
 
 function checkDigitsOk(s: string): boolean {
-  const [dv1, dv2] = checkDigits(s.slice(0, 9));
+  const [dv1, dv2] = checkDigits(s);
   return dv1 === valueAt(s, 9) && dv2 === valueAt(s, 10);
 }
 

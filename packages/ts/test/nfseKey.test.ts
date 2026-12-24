@@ -117,4 +117,11 @@ describe("nfseKey", () => {
       rule: "nfseKey.R5",
     });
   });
+
+  it("names the function and the reason in the message of a bad federal identifier (R5)", () => {
+    expect(thrown(() => nfseKey.parse(`${VALID.slice(0, 8)}3${VALID.slice(9)}`))).toMatchObject({
+      function: "nfseKey.parse",
+      message: "nfseKey.parse: the federal identifier has the wrong shape",
+    });
+  });
 });

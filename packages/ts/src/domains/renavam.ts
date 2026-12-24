@@ -27,7 +27,7 @@ function padded(value: unknown): string | undefined {
  */
 export function isValid(value: string): boolean {
   const s = padded(value);
-  return s !== undefined && checkDigit(s.slice(0, 10)) === valueAt(s, 10);
+  return s !== undefined && checkDigit(s) === valueAt(s, 10);
 }
 
 /**

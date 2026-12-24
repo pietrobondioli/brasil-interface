@@ -59,6 +59,7 @@ describe("passport", () => {
     expect(thrown(() => passport.parse("AB-123456"))).toMatchObject({ rule: "passport.R1" });
     expect(thrown(() => passport.parse("A-123456"))).toMatchObject({ rule: "passport.R2" });
     expect(thrown(() => passport.parse("F\n123456"))).toMatchObject({ rule: "passport.R2" });
+    expect(thrown(() => passport.parse("1H 123456"))).toMatchObject({ rule: "passport.R2" });
     expect(thrown(() => passport.format(""))).toMatchObject({ kind: "invalid_input" });
   });
 

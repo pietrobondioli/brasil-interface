@@ -151,6 +151,6 @@ export function parse(value: string): string {
       { rule },
     );
   }
-  const { whole = "", cents = "" } = match.groups as { whole?: string; cents?: string };
+  const { whole, cents } = match.groups as { whole: string; cents: string };
   return `${whole.replace(DOTS, "").replace(LEADING_ZEROS, "")}.${cents}`;
 }

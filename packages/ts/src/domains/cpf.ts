@@ -37,10 +37,10 @@ const W2 = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2];
 
 /** The rule of the first check digit that is wrong (R3, R4), or undefined when both match. */
 function wrongDigitRule(s: string): string | undefined {
-  if (mod11(weightedSum(s.slice(0, 9), W1)) !== valueAt(s, 9)) {
+  if (mod11(weightedSum(s, W1)) !== valueAt(s, 9)) {
     return "cpf.R3";
   }
-  if (mod11(weightedSum(s.slice(0, 10), W2)) !== valueAt(s, 10)) {
+  if (mod11(weightedSum(s, W2)) !== valueAt(s, 10)) {
     return "cpf.R4";
   }
   return undefined;

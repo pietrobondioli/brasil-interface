@@ -72,6 +72,7 @@ describe("cep", () => {
     });
     expect(thrown(() => cep.generate({ obfusc: true } as never))).toMatchObject({
       kind: "invalid_argument",
+      function: "cep.generate",
       field: "obfusc",
     });
   });

@@ -22,10 +22,10 @@ const W2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
 
 /** The rule of the first wrong check digit (R5, then R6), or undefined when both match. CNPJ has no all-same rule. */
 function wrongDigitRule(s: string): string | undefined {
-  if (mod11(weightedSum(s.slice(0, 12), W1)) !== valueAt(s, 12)) {
+  if (mod11(weightedSum(s, W1)) !== valueAt(s, 12)) {
     return "cnpj.R5";
   }
-  if (mod11(weightedSum(s.slice(0, 13), W2)) !== valueAt(s, 13)) {
+  if (mod11(weightedSum(s, W2)) !== valueAt(s, 13)) {
     return "cnpj.R6";
   }
   return undefined;

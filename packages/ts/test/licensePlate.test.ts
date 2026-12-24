@@ -21,6 +21,7 @@ describe("licensePlate.isValid", () => {
     expect(licensePlate.isValid("ABC123")).toBe(false);
     expect(licensePlate.isValid("ABC/1234")).toBe(false);
     expect(licensePlate.isValid("")).toBe(false);
+    expect(licensePlate.isValid("XABC1234")).toBe(false);
   });
 
   it("gives false, not a throw, for a value that is not a string", () => {
@@ -135,6 +136,7 @@ describe("licensePlate.generate", () => {
     });
     expect(thrown(() => licensePlate.generate({ obfuscate: true } as never))).toMatchObject({
       kind: "invalid_argument",
+      function: "licensePlate.generate",
       field: "obfuscate",
     });
   });

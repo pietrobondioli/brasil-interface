@@ -50,6 +50,26 @@ describe("certidao", () => {
     }
   });
 
+  it("refuses a space inside, a truncated mask, and a letter at either end of the 16 digits", () => {
+    expect(thrown(() => certidao.parse("12345620 00000188"))).toMatchObject({
+      rule: "certidao.R2",
+    });
+    expect(thrown(() => certidao.format("123456.2.0000001-"))).toMatchObject({
+      rule: "certidao.R2",
+    });
+    expect(thrown(() => certidao.parse("A1234562000000188"))).toMatchObject({
+      rule: "certidao.R1",
+    });
+    expect(thrown(() => certidao.parse("1234562000000188A"))).toMatchObject({
+      rule: "certidao.R1",
+    });
+  });
+
+  it("writes DD with a leading zero when the check digits are below 10", () => {
+    expect(certidao.getInfo("1234562000002807").checkDigits).toBe("07");
+    expect(certidao.format("1234562000002807")).toBe("123456.2.0000028-07");
+  });
+
   it("refuses a book other than 2 or 3 (R3), and a wrong length or letters (R1)", () => {
     expect(thrown(() => certidao.parse("123456.4.0000001-88"))).toMatchObject({
       kind: "invalid_input",

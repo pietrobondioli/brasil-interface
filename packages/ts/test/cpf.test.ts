@@ -46,3 +46,25 @@ describe("cpf getInfo rules", () => {
     expect(thrown(() => cpf.getInfo("11111111111"))).toMatchObject({ rule: "cpf.R5" });
   });
 });
+
+describe("cpf, a letter next to 11 digits and the option errors", () => {
+  it("refuses a letter before or after 11 digits, even when those digits are a CPF (R1)", () => {
+    expect(cpf.isValid("A00000000600")).toBe(false);
+    expect(cpf.isValid("17286809725A")).toBe(false);
+    expect(thrown(() => cpf.parse("17286809725A"))).toMatchObject({ rule: "cpf.R1" });
+  });
+
+  it("names the function in an unknown option error, for format and generate", () => {
+    expect(thrown(() => cpf.format("17286809725", { obfusc: true } as never))).toMatchObject({
+      kind: "invalid_argument",
+      function: "cpf.format",
+    });
+    expect(thrown(() => cpf.generate({ formatted: "yes" } as never))).toMatchObject({
+      kind: "invalid_argument",
+      function: "cpf.generate",
+    });
+    expect(thrown(() => cpf.generate({ obfusc: true } as never))).toMatchObject({
+      function: "cpf.generate",
+    });
+  });
+});

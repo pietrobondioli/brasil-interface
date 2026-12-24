@@ -23,7 +23,7 @@ function textOf(fn: string, value: unknown): string {
       rule: "text.R5",
     });
   }
-  if (value.length > MAX_CODE_POINTS && [...value].length > MAX_CODE_POINTS) {
+  if ([...value].length > MAX_CODE_POINTS) {
     throw new BrasilInterfaceError("invalid_input", fn, `${fn}: value is over 256 code points`, {
       rule: "text.R5",
     });

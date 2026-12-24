@@ -50,6 +50,12 @@ describe("cnae", () => {
     }
   });
 
+  it("refuses the printed form with extra text before or after it, and names R1 for a letter beside a space", () => {
+    expect(cnae.isValid("x4929-9/02")).toBe(false);
+    expect(cnae.isValid("4929-9/02x")).toBe(false);
+    expect(thrown(() => cnae.parse("4929 9x2"))).toMatchObject({ rule: "cnae.R1" });
+  });
+
   it("gives false, not a throw, for a value that is not a string", () => {
     expect(cnae.isValid(null as unknown as string)).toBe(false);
     expect(cnae.isValid(4929902 as unknown as string)).toBe(false);

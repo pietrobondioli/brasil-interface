@@ -35,6 +35,15 @@ describe("phone", () => {
     );
   });
 
+  it("draws the DDD at random from the table, and names generate in an option error", () => {
+    const ddds = new Set(Array.from({ length: 100 }, () => phone.generate().slice(0, 2)));
+    expect(ddds.size).toBeGreaterThan(10);
+    expect(thrown(() => phone.generate({ obfusc: true } as never))).toMatchObject({
+      kind: "invalid_argument",
+      function: "phone.generate",
+    });
+  });
+
   it("generates only numbers that pass isValid, in both forms", () => {
     for (let i = 0; i < 100; i += 1) {
       expect(phone.isValid(phone.generate())).toBe(true);

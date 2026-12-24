@@ -71,6 +71,19 @@ describe("pixKey, the rule each shape breaks", () => {
     });
   });
 
+  it("names R4 for an 11-digit key with a wrong first check digit, even when the second fits it", () => {
+    expect(thrown(() => pixKey.getInfo("17286809733"))).toMatchObject({ rule: "pixKey.R4" });
+  });
+
+  it("names R4 for an 11-character key that is not all digits, even when its check digits fit", () => {
+    // "<" is ASCII 60, 12 in character value: 11 more than the "1" it replaces, so the weighted sum agrees mod 11.
+    expect(thrown(() => pixKey.getInfo("<7286809725"))).toMatchObject({ rule: "pixKey.R4" });
+  });
+
+  it("names R4 for an 11-digit key with every digit the same, even when its check digits fit", () => {
+    expect(thrown(() => pixKey.getInfo("11111111111"))).toMatchObject({ rule: "pixKey.R4" });
+  });
+
   it("names R1 for a value of any other length that matches no type", () => {
     expect(thrown(() => pixKey.getInfo("abc"))).toMatchObject({ rule: "pixKey.R1" });
   });

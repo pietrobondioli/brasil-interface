@@ -27,10 +27,29 @@ describe("currency.parse, the rule each shape breaks", () => {
     }
     expect(thrown(() => currency.parse(123 as unknown as string))).toMatchObject({
       kind: "invalid_input",
+      rule: "currency.R20",
     });
   });
 
   it("names R23 for a value with a minus sign (currency.R23)", () => {
     expect(thrown(() => currency.parse("-1,00"))).toMatchObject({ rule: "currency.R23" });
+  });
+});
+
+describe("currency, an amount without centavos", () => {
+  it("formats it with 00 centavos, and writes it in words without any centavos", () => {
+    expect(currency.format("12")).toBe("R$ 12,00");
+    expect(currency.convertToWords("12")).toBe("doze reais");
+    expect(currency.convertToWords("14", { fourteen: "catorze" })).toBe("catorze reais");
+  });
+});
+
+describe("currency, the choice of 14 and its rule", () => {
+  it("refuses a fourteen that is neither spelling as invalid_argument under C-OPT-2", () => {
+    expect(thrown(() => currency.convertToWords("1", { fourteen: "x" } as never))).toMatchObject({
+      kind: "invalid_argument",
+      field: "fourteen",
+      rule: "C-OPT-2",
+    });
   });
 });

@@ -31,8 +31,8 @@ function cpfOk(s: string): boolean {
   return (
     CPF.test(s) &&
     !allSame(s) &&
-    mod11(weightedSum(s.slice(0, 9), CPF_DV1)) === valueAt(s, 9) &&
-    mod11(weightedSum(s.slice(0, 10), CPF_DV2)) === valueAt(s, 10)
+    mod11(weightedSum(s, CPF_DV1)) === valueAt(s, 9) &&
+    mod11(weightedSum(s, CPF_DV2)) === valueAt(s, 10)
   );
 }
 
@@ -40,8 +40,8 @@ function cpfOk(s: string): boolean {
 function cnpjOk(s: string): boolean {
   return (
     CNPJ.test(s) &&
-    mod11(weightedSum(s.slice(0, 12), CNPJ_DV1)) === valueAt(s, 12) &&
-    mod11(weightedSum(s.slice(0, 13), CNPJ_DV2)) === valueAt(s, 13)
+    mod11(weightedSum(s, CNPJ_DV1)) === valueAt(s, 12) &&
+    mod11(weightedSum(s, CNPJ_DV2)) === valueAt(s, 13)
   );
 }
 
@@ -68,7 +68,7 @@ function reading(value: unknown): Reading {
   if (length === 14) {
     return cnpjOk(s) ? { type: "cnpj" } : { rule: "pixKey.R5" };
   }
-  if (length === 36 && RANDOM.test(s)) {
+  if (RANDOM.test(s)) {
     return { type: "random" };
   }
   return { rule: length === 36 ? "pixKey.R6" : "pixKey.R1" };
