@@ -181,9 +181,11 @@ final class Http
     public static function numbersAsText(string $body, string $key): ?string
     {
         // The unrolled pattern keeps the JIT stack flat on long strings. Escape-heavy bodies need more backtracking:
-        // the limit is raised here only, and restored after.
-        $limit = \ini_get('pcre.backtrack_limit');
-        \ini_set('pcre.backtrack_limit', '100000000');
+        // the limit is raised here only, and restored after. A host limit of -1 (none) or above that is kept.
+        $limit = (int) \ini_get('pcre.backtrack_limit');
+        if ($limit >= 0 && $limit < 100000000) {
+            \ini_set('pcre.backtrack_limit', '100000000');
+        }
         try {
             return \preg_replace_callback(
                 '/"[^"\\\\]*+(?:\\\\.[^"\\\\]*+)*+"?|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/',
@@ -342,7 +344,7 @@ final class Http
     }
 
     /** Seconds a Retry-After header asks for, as seconds or as a date (C-NET-3); null for text in neither. A date in the past gives 0. */
-    private static function retryAfterOf(?string $header): ?int
+    public static function retryAfterOf(?string $header, ?int $now = null): ?int
     {
         if ($header === null) {
             return null;
@@ -358,7 +360,7 @@ final class Http
         if ($at === null) {
             return null;
         }
-        $wait = \max(0.0, $at - \time());
+        $wait = \max(0.0, $at - ($now ?? \time()));
 
         return $wait > self::MAX_WAIT ? null : (int) $wait;
     }

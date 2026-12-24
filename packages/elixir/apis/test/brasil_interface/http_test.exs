@@ -5,6 +5,8 @@ defmodule BrasilInterface.Apis.HttpTest do
   alias BrasilInterface.Apis.Http
 
   @default "https://api.example.test/"
+  # 0.8 s into the second: 29.2 s to a date 30 s ahead, which the wait rounds up.
+  @now :calendar.datetime_to_gregorian_seconds({{2030, 1, 1}, {12, 0, 0}})
 
   test "a number is kept as its text, and a reply object with the old marker key is only an object (brasilApi.R18)" do
     assert Http.json(~s({"v": 0.0000001, "w": "1e-3"}), true) == %{
@@ -17,9 +19,9 @@ defmodule BrasilInterface.Apis.HttpTest do
   end
 
   test "Retry-After gives the wait rounded up to a whole second, and no wait for year 0000 (C-NET-3)" do
-    date = future_date(30)
-    assert Http.retry_after(date) == 30
-    assert Http.retry_after("Sun, 01 Jan 0000 00:00:00 GMT") == nil
+    date = date_at(@now + 30)
+    assert Http.retry_after(date, @now) == 30
+    assert Http.retry_after("Sun, 01 Jan 0000 00:00:00 GMT", @now) == nil
   end
 
   test "Retry-After as seconds" do
@@ -28,8 +30,8 @@ defmodule BrasilInterface.Apis.HttpTest do
   end
 
   test "Retry-After as an HTTP date in the future counts the seconds left" do
-    date = future_date(60)
-    assert Http.retry_after(date) in 58..60
+    date = date_at(@now + 60)
+    assert Http.retry_after(date, @now) == 60
   end
 
   test "Retry-After as an HTTP date in the past is 0" do
@@ -124,11 +126,13 @@ defmodule BrasilInterface.Apis.HttpTest do
     assert Http.json("not json") == nil
   end
 
-  defp future_date(seconds) do
-    {{y, m, d}, {hh, mm, ss}} =
-      :calendar.gregorian_seconds_to_datetime(
-        :calendar.datetime_to_gregorian_seconds(:calendar.universal_time()) + seconds
-      )
+  test "json reads a body with trailing whitespace" do
+    assert Http.json("{\"a\":1}\n") == %{"a" => 1}
+    assert Http.json("[1]\r\n\t ") == [1]
+  end
+
+  defp date_at(gregorian_seconds) do
+    {{y, m, d}, {hh, mm, ss}} = :calendar.gregorian_seconds_to_datetime(gregorian_seconds)
 
     weekday = :calendar.day_of_the_week(y, m, d)
     day = Enum.at(~w(Mon Tue Wed Thu Fri Sat Sun), weekday - 1)

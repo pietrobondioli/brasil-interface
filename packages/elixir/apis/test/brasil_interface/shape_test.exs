@@ -9,6 +9,11 @@ defmodule BrasilInterface.Apis.ShapeTest do
     assert Shape.optional_int("f", %{"k" => nil}, "k") == nil
     assert Shape.optional_int("f", %{"k" => 7}, "k") == 7
     assert_raise Error, fn -> Shape.optional_int("f", %{"k" => "7"}, "k") end
+
+    assert Shape.optional_int("f", %{"k" => -9_007_199_254_740_991}, "k") ==
+             -9_007_199_254_740_991
+
+    assert_raise Error, fn -> Shape.optional_int("f", %{"k" => 9_007_199_254_740_992}, "k") end
   end
 
   test "a nullable text is nil for null, and upstream for a number" do

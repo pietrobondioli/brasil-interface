@@ -15,6 +15,23 @@ where
     Option::deserialize(deserializer)
 }
 
+/// The largest whole number JSON readers agree on, 2^53 - 1.
+const MAX_SAFE: i64 = (1 << 53) - 1;
+
+/// A whole number from -(2^53 - 1) to 2^53 - 1, or null. A bigger one is a body outside the shape
+/// (`upstream`), as in the other clients.
+fn nullable_safe<'de, D>(deserializer: D) -> Result<Option<i64>, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    match nullable::<i64, D>(deserializer)? {
+        Some(n) if !(-MAX_SAFE..=MAX_SAFE).contains(&n) => {
+            Err(serde::de::Error::custom("the number is outside 2^53 - 1"))
+        }
+        value => Ok(value),
+    }
+}
+
 /// A JSON number in its short decimal form, with no exponent (`brasilApi.R18`): `13.75` gives
 /// `"13.75"`, and `10.0` gives `"10"`. The raw text is read, so an object or a string is not a number
 /// and is a body outside the shape (`upstream`), an exponent is too.
@@ -65,7 +82,7 @@ pub struct Bank {
     /// The name.
     pub name: String,
     /// The COMPE code, or `None` for an institution that has none.
-    #[serde(deserialize_with = "nullable")]
+    #[serde(deserialize_with = "nullable_safe")]
     pub code: Option<i64>,
     /// The full name.
     pub full_name: String,
@@ -147,7 +164,7 @@ pub struct IsbnBook {
     #[serde(deserialize_with = "nullable")]
     pub publisher: Option<String>,
     /// The year, or `None`.
-    #[serde(deserialize_with = "nullable")]
+    #[serde(deserialize_with = "nullable_safe")]
     pub year: Option<i64>,
 }
 
@@ -220,10 +237,10 @@ pub struct CptecDay {
     #[serde(rename = "condicao_desc")]
     pub condition: String,
     /// The lowest temperature, or `None`.
-    #[serde(deserialize_with = "nullable")]
+    #[serde(deserialize_with = "nullable_safe")]
     pub min: Option<i64>,
     /// The highest temperature, or `None`.
-    #[serde(deserialize_with = "nullable")]
+    #[serde(deserialize_with = "nullable_safe")]
     pub max: Option<i64>,
 }
 
@@ -325,5 +342,38 @@ mod tests {
                 r#"{"codigo":84713012,"descricao":"d","data_inicio":"2000-01-01","data_fim":"9999-12-31"}"#
             )
             .is_err());
+    }
+
+    #[test]
+    fn a_whole_number_past_2_to_the_53_is_a_body_outside_the_shape() {
+        let bank = |code: &str| {
+            serde_json::from_str::<Bank>(&format!(
+                r#"{{"ispb":"1","name":"n","code":{code},"fullName":"f"}}"#
+            ))
+        };
+        assert_eq!(
+            bank("9007199254740991").unwrap().code,
+            Some(9_007_199_254_740_991)
+        );
+        assert!(bank("9007199254740992").is_err());
+        assert!(bank("-9007199254740992").is_err());
+
+        let isbn = |year: &str| {
+            serde_json::from_str::<IsbnBook>(&format!(
+                r#"{{"isbn":"9780306406157","title":"t","subtitle":null,"authors":[],"publisher":null,"year":{year}}}"#
+            ))
+        };
+        assert!(isbn("9007199254740992").is_err());
+
+        let day = |min: &str| {
+            serde_json::from_str::<CptecDay>(&format!(
+                r#"{{"data":"2026-01-01","condicao_desc":"c","min":{min},"max":1}}"#
+            ))
+        };
+        assert_eq!(
+            day("-9007199254740991").unwrap().min,
+            Some(-9_007_199_254_740_991)
+        );
+        assert!(day("9007199254740992").is_err());
     }
 }

@@ -240,10 +240,11 @@ defmodule BrasilInterface.Apis.Http do
   Spaces and tabs around it are not part of it. Text in neither form, or no header, gives nil
   (C-NET-3).
   """
-  @spec retry_after(String.t() | nil) :: non_neg_integer() | nil
-  def retry_after(nil), do: nil
+  @spec retry_after(String.t() | nil, integer()) :: non_neg_integer() | nil
+  def retry_after(header, now \\ RetryAfter.now())
+  def retry_after(nil, _now), do: nil
 
-  def retry_after(header) do
+  def retry_after(header, now) do
     text = Regex.replace(~r/\A[ \t]+|(?<![ \t])[ \t]+\z/, header, "")
 
     if Regex.match?(~r/\A[0-9]+\z/, text) do
@@ -251,7 +252,7 @@ defmodule BrasilInterface.Apis.Http do
       |> String.to_integer()
       |> RetryAfter.within()
     else
-      RetryAfter.seconds(text)
+      RetryAfter.seconds(text, now)
     end
   end
 

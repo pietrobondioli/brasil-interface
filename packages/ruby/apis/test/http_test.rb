@@ -85,11 +85,12 @@ class ApisHttpTest < Minitest::Test
   end
 
   def test_retry_after_counts_a_future_date_from_now_in_each_form
-    later = Time.now.utc + 120
+    now = Time.utc(2030, 1, 1, 12, 0, 0)
+    later = now + 120
 
-    assert_operator Http.retry_after(later.strftime("%a, %d %b %Y %H:%M:%S GMT")), :>=, 118
-    assert_operator Http.retry_after(later.strftime("%A, %d-%b-%y %H:%M:%S GMT")), :>=, 118
-    assert_operator Http.retry_after(later.strftime("%a %b %e %H:%M:%S %Y")), :>=, 118
+    assert_equal 120, Http.retry_after(later.strftime("%a, %d %b %Y %H:%M:%S GMT"), now)
+    assert_equal 120, Http.retry_after(later.strftime("%A, %d-%b-%y %H:%M:%S GMT"), now)
+    assert_equal 120, Http.retry_after(later.strftime("%a %b %e %H:%M:%S %Y"), now)
   end
 
   def test_a_two_digit_year_is_this_century_or_the_one_before_when_50_years_ahead
@@ -117,10 +118,12 @@ class ApisHttpTest < Minitest::Test
   end
 
   # A date 30 s ahead is 30 whole seconds: the wait is rounded up, so a fraction never lowers it (C-NET-3).
+  # The clock sits 0.8 s into the second: 29.2 s to the date, which rounds up to 30 and down to 29.
   def test_retry_after_rounds_a_wait_up_to_a_whole_second
-    later = Time.now.utc + 30
+    now = Time.utc(2030, 1, 1, 12, 0, 0) + 0.8
+    later = now + 30
 
-    assert_equal 30, Http.retry_after(later.strftime("%a, %d %b %Y %H:%M:%S GMT"))
+    assert_equal 30, Http.retry_after(later.strftime("%a, %d %b %Y %H:%M:%S GMT"), now)
   end
 
   def test_numbers_as_text_wraps_each_number_and_takes_an_unclosed_string_whole

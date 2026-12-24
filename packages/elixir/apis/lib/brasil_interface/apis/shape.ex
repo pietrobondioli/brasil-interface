@@ -75,7 +75,7 @@ defmodule BrasilInterface.Apis.Shape do
   def optional_int(function, map, key) do
     case present(function, map, key) do
       nil -> nil
-      value when is_integer(value) -> value
+      value when is_integer(value) and abs(value) <= @max_safe -> value
       _other -> raise mismatch(function)
     end
   end

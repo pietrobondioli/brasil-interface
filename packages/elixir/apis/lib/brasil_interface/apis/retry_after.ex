@@ -14,8 +14,8 @@ defmodule BrasilInterface.Apis.RetryAfter do
   Seconds from now until an HTTP date, 0 when it is past. Nil for text in none of the forms, for
   a date that does not exist, or for a wait over 2147483647 seconds.
   """
-  @spec seconds(String.t()) :: non_neg_integer() | nil
-  def seconds(text) do
+  @spec seconds(String.t(), integer()) :: non_neg_integer() | nil
+  def seconds(text, now \\ now()) do
     forms = [
       ~r/\A(?:#{@short_days}), (?<day>[0-9]{2}) (?<month>[A-Z][a-z]{2}) (?<year>[0-9]{4}) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) GMT\z/,
       ~r/\A(?:#{@long_days}), (?<day>[0-9]{2})-(?<month>[A-Z][a-z]{2})-(?<year>[0-9]{2}) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) GMT\z/,
@@ -24,7 +24,7 @@ defmodule BrasilInterface.Apis.RetryAfter do
 
     case Enum.find_value(forms, &Regex.named_captures(&1, text)) do
       nil -> nil
-      parts -> until(parts)
+      parts -> until(parts, now)
     end
   end
 
@@ -34,10 +34,10 @@ defmodule BrasilInterface.Apis.RetryAfter do
   def within(_seconds), do: nil
 
   # `now/0` counts whole seconds, so the difference is the wait rounded up to a whole second (C-NET-3).
-  defp until(parts) do
+  defp until(parts, now) do
     case moment(parts) do
       nil -> nil
-      moment -> within(max(0, :calendar.datetime_to_gregorian_seconds(moment) - now()))
+      moment -> within(max(0, :calendar.datetime_to_gregorian_seconds(moment) - now))
     end
   end
 
@@ -85,5 +85,7 @@ defmodule BrasilInterface.Apis.RetryAfter do
     if near > now_year + 50, do: near - 100, else: near
   end
 
-  defp now, do: :calendar.datetime_to_gregorian_seconds(:calendar.universal_time())
+  @doc false
+  @spec now() :: non_neg_integer()
+  def now, do: :calendar.datetime_to_gregorian_seconds(:calendar.universal_time())
 end

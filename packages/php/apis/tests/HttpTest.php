@@ -353,6 +353,27 @@ final class HttpTest extends TestCase
         }
     }
 
+    /** A date is counted from the clock it is given: 30 s ahead is 30, a date in the past is 0 (C-NET-3). */
+    public function testARetryAfterDateIsCountedFromTheGivenClock(): void
+    {
+        $now = 1_800_000_000;
+        self::assertSame(30, Http::retryAfterOf(gmdate('D, d M Y H:i:s \G\M\T', $now + 30), $now));
+        self::assertSame(0, Http::retryAfterOf(gmdate('D, d M Y H:i:s \G\M\T', $now - 30), $now));
+    }
+
+    /** A host limit of -1 (no limit) is kept as it is, and the number pass still reads its numbers. */
+    public function testTheNumberPassKeepsAHostLimitOfMinusOne(): void
+    {
+        $limit = \ini_get('pcre.backtrack_limit');
+        \ini_set('pcre.backtrack_limit', '-1');
+        try {
+            self::assertSame('{"n":"1"}', Http::numbersAsText('1', 'n'));
+            self::assertSame('-1', \ini_get('pcre.backtrack_limit'));
+        } finally {
+            \ini_set('pcre.backtrack_limit', $limit);
+        }
+    }
+
     /** The retryAfter of a 429 whose Retry-After header is `$header`. */
     private function rateLimitedWith(string $header): ?int
     {

@@ -170,7 +170,7 @@ bool _refusedAuthority(String url) {
 /// The wait a `Retry-After` header asks for (C-NET-3): seconds, or an HTTP date
 /// that gives zero when it is in the past. Null for text in neither form, or
 /// for a date that does not exist.
-Duration? retryAfterOf(String header) {
+Duration? retryAfterOf(String header, {DateTime? now}) {
   final text = header.replaceAll(RegExp(r'^[ \t]+|[ \t]+$'), '');
   if (_seconds.hasMatch(text)) {
     final count = BigInt.parse(text); // BigInt: a long count does not overflow
@@ -178,14 +178,14 @@ Duration? retryAfterOf(String header) {
         ? null
         : Duration(seconds: count.toInt());
   }
-  final now = DateTime.now();
+  final current = now ?? DateTime.now();
   for (final form in _httpDates) {
     final match = form.firstMatch(text);
     if (match == null) continue;
-    final at = _instantOf(match, now.toUtc().year);
+    final at = _instantOf(match, current.toUtc().year);
     if (at == null) return null;
     // Whole seconds, rounded up (C-NET-3).
-    final seconds = (at.difference(now).inMilliseconds / 1000).ceil();
+    final seconds = (at.difference(current).inMilliseconds / 1000).ceil();
     if (seconds > _maxWait) return null;
     return Duration(seconds: seconds < 0 ? 0 : seconds);
   }

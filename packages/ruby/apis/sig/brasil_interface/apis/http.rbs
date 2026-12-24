@@ -61,7 +61,7 @@ module BrasilInterface
       def self?.send_request: (Client client, String path) -> Reply
       def self?.reply_of: (String fn, untyped response) -> Reply
       def self?.fetch_reply: (untyped http, untyped request, String fn) -> Reply
-      def self?.retry_after: (untyped header) -> Integer?
+      def self?.retry_after: (untyped header, ?Time now) -> Integer?
       def self?.wait_of: (Integer seconds) -> Integer?
       def self?.http_date: (String text) -> Time?
       def self?.full_year: (Integer year) -> Integer
