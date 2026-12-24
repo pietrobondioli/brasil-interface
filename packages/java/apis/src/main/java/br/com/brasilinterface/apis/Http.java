@@ -74,6 +74,15 @@ final class Http {
   /** The field and rule of a 400 the service sends for the caller's value (brasilApi.R2). */
   record Refusal(String field, String rule) {}
 
+  /** Whether java.net.URI parses the root and finds a host, so java.net.http can send to it. */
+  private static boolean sendable(String root) {
+    try {
+      return URI.create(wire(root)).getHost() != null;
+    } catch (IllegalArgumentException e) {
+      return false;
+    }
+  }
+
   /**
    * The client for a call, or {@code invalid_argument} for a timeout of 0 or less, a base URL that
    * is not an absolute http or https URL with a host, or a user agent that is not printable ASCII
@@ -93,13 +102,14 @@ final class Http {
           "C-NET-2",
           fn + ": baseUrl is not an absolute http or https URL with a host and no ? or #");
     }
-    // java.net.http cannot send a host that java.net.URI does not parse, an underscore (DEC-350).
-    if (URI.create(wire(root)).getHost() == null) {
+    // java.net.http cannot send a host that java.net.URI does not parse, such as an underscore or a
+    // bracketed host that is not IPv6 (DEC-350).
+    if (!sendable(root)) {
       throw invalidArgument(
           fn,
           "baseUrl",
           "C-NET-2",
-          fn + ": baseUrl host has an underscore, which Java cannot send (DEC-350)");
+          fn + ": baseUrl host is one java.net.http cannot send, such as an underscore (DEC-350)");
     }
     String agent = options.userAgent();
     if (!within(agent, ' ', '~') || agent.isBlank()) {

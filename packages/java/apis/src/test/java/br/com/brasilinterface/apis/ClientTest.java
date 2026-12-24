@@ -94,7 +94,9 @@ class ClientTest {
       "https://host?",
       "https://host#",
       "https://host/?a=1",
-      "https://host/#x"
+      "https://host/#x",
+      "http://[abc]:80",
+      "http://[::1]x:80"
     };
     for (String baseUrl : bad) {
       assertInvalid(() -> clientWith(baseUrl, Duration.ofSeconds(1)));
@@ -171,6 +173,13 @@ class ClientTest {
     assertEquals(
         ApiErrorKind.INVALID_INPUT,
         assertThrows(BrasilInterfaceApiException.class, () -> Cep.getAddressInfo(null)).getKind());
+    assertEquals(
+        "C-NORM-1",
+        assertThrows(BrasilInterfaceApiException.class, () -> Cep.getAddressInfo(null)).getRule());
+    assertEquals(
+        "C-NORM-1",
+        assertThrows(BrasilInterfaceApiException.class, () -> Cep.getAddressInfo("\uD800"))
+            .getRule());
   }
 
   @Test
@@ -334,12 +343,11 @@ class ClientTest {
 
   @Test
   void missingCityIsInvalidInputBeforeAnyRequest() {
-    assertEquals(
-        ApiErrorKind.INVALID_INPUT,
+    BrasilInterfaceApiException error =
         assertThrows(
-                BrasilInterfaceApiException.class,
-                () -> Cep.getInfoByAddress("SP", null, "Paulista"))
-            .getKind());
+            BrasilInterfaceApiException.class, () -> Cep.getInfoByAddress("SP", null, "Paulista"));
+    assertEquals(ApiErrorKind.INVALID_INPUT, error.getKind());
+    assertEquals("C-NORM-1", error.getRule());
   }
 
   @Test

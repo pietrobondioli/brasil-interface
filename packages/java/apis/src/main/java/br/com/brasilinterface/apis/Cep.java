@@ -82,6 +82,9 @@ public final class Cep {
     if (!Text.withinCap(value)) {
       throw Http.invalidInput(fn, "cep", "cep.R1", fn + ": cep is over 256 code points");
     }
+    if (value == null || !Text.wellFormed(value)) {
+      throw Http.invalidInput(fn, "cep", "C-NORM-1", fn + ": cep is not valid text");
+    }
     String key = SEPARATORS.matcher(Text.trimmed(value)).replaceAll("");
     if (!EIGHT_DIGITS.matcher(key).matches()) {
       String rule = SYMBOL.matcher(key).find() ? "cep.R2" : cepLetterRule(key);
@@ -99,7 +102,7 @@ public final class Cep {
     if (!Text.withinCap(value)) {
       throw Http.invalidInput(fn, field, "cep.R13", fn + ": " + field + " is over 256 code points");
     }
-    if (!Text.wellFormed(value)) {
+    if (value == null || !Text.wellFormed(value)) {
       throw Http.invalidInput(fn, field, "C-NORM-1", fn + ": " + field + " is not valid text");
     }
     String term = Text.trimmed(value);
