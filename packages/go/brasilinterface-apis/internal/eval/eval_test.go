@@ -187,7 +187,7 @@ func TestARequestGoCannotSendIsRefused(t *testing.T) {
 	}{
 		"date is a number": {
 			request(t, bcbSgs, []any{433, 5, nextDay}, ""),
-			map[string]any{"refused": "not representable: argument 1 is a string in Go"},
+			map[string]any{"refused": "not representable: argument 1 is not a string in Go"},
 		},
 		"date is a number and the code is wrong": {
 			request(t, bcbSgs, []any{0, 5, nextDay}, ""),

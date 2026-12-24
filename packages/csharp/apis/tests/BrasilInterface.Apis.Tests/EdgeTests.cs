@@ -194,7 +194,7 @@ public class EdgeTests
     }
 
     [Theory]
-    [InlineData("bcbSgs.getSeries", "433,5,\"2024-01-02\"", "not representable: argument 1 is a string in C#")]
+    [InlineData("bcbSgs.getSeries", "433,5,\"2024-01-02\"", "not representable: argument 1 is not a string in C#")]
     [InlineData("ibge.listStates", "\"x\"", "ibge.listStates takes 0 arguments, got 1")]
     public async Task ARequestCSharpCannotSendIsRefused(string fn, string args, string message)
     {

@@ -240,8 +240,8 @@ final class RespondTest extends TestCase
     public function testARequestPhpCannotSendIsRefused(): void
     {
         $refused = [
-            'not representable: value is a string in PHP' => '{"fn":"cpf.isValid","args":[52998224725]}',
-            'not representable: endDate is a string in PHP' => '{"fn":"date.differenceInBusinessDays","args":[1,null]}',
+            'not representable: value is not a string in PHP' => '{"fn":"cpf.isValid","args":[52998224725]}',
+            'not representable: endDate is not a string in PHP' => '{"fn":"date.differenceInBusinessDays","args":[1,null]}',
             'cpf.isValid takes 1 arguments, got 2' => '{"fn":"cpf.isValid","args":["52998224725","x"]}',
         ];
         foreach ($refused as $message => $line) {

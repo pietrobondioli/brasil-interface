@@ -32,7 +32,7 @@ const (
 	pixKeyField     = "pixKey"
 	isBusinessDay   = "date.isBusinessDay"
 	ruleUF          = "C-NORM-9"
-	notText         = "not representable: argument 0 is a string in Go"
+	notText         = "not representable: argument 0 is not a string in Go"
 )
 
 // specCase is one case of spec/cases.

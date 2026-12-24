@@ -34,7 +34,7 @@ public class EvalOptionTests
     }
 
     [Theory]
-    [InlineData("cpf.isValid", "52998224725", "not representable: argument 0 is a string in C#")]
+    [InlineData("cpf.isValid", "52998224725", "not representable: argument 0 is not a string in C#")]
     [InlineData("cpf.isValid", "\"52998224725\",\"x\"", "cpf.isValid takes 1 arguments, got 2")]
     public void ARequestCSharpCannotSendIsRefused(string fn, string args, string message) =>
         Assert.Equal(message, Respond(fn, args, "")["refused"]?.GetValue<string>());
