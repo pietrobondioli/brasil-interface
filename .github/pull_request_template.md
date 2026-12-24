@@ -42,4 +42,3 @@ Write for a visitor who never saw the code: short, plain words, no internal code
 | Step | Agent | Result |
 | --- | --- | --- |
 |  |  |  |
-</content>
