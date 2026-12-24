@@ -56,7 +56,11 @@ fn currency_of(value: &str) -> Result<String, ApiError> {
         |kind, rule, message| ApiError::refused(kind, FUNCTION, "currency", rule, message);
     if !text::within_cap(value) {
         let message = "currency has more than 256 code points";
-        return Err(refused(ApiErrorKind::InvalidInput, "bcbPtax.R1", message));
+        return Err(refused(
+            ApiErrorKind::InvalidArgument,
+            "bcbPtax.R1",
+            message,
+        ));
     }
     let code = value.trim();
     if code.len() != 3 || !code.bytes().all(|b| b.is_ascii_alphabetic()) {
@@ -163,7 +167,7 @@ mod tests {
         let long = format!("{}AB", " ".repeat(255));
         assert_eq!(
             currency_of(&long).unwrap_err().kind,
-            ApiErrorKind::InvalidInput
+            ApiErrorKind::InvalidArgument
         );
     }
 

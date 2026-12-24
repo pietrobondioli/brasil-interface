@@ -30,7 +30,7 @@ final class BcbPtaxTest extends TestCase
         $this->expectKind(ApiErrorKind::InvalidArgument, fn() => BcbPtax::getRate('US', '2024-03-15', baseUrl: 'https://x.example'));
         $this->expectKind(ApiErrorKind::InvalidArgument, fn() => BcbPtax::getRate('US1', '2024-03-15', baseUrl: 'https://x.example'));
         $this->expectKind(ApiErrorKind::InvalidArgument, fn() => BcbPtax::getRate("\u{FEFF}USD", '2024-03-15', baseUrl: 'https://x.example'));
-        $this->expectKind(ApiErrorKind::InvalidInput, fn() => BcbPtax::getRate(str_repeat('A', 257), '2024-03-15', baseUrl: 'https://x.example'));
+        $this->expectKind(ApiErrorKind::InvalidArgument, fn() => BcbPtax::getRate(str_repeat('A', 257), '2024-03-15', baseUrl: 'https://x.example'));
         $this->expectKind(ApiErrorKind::InvalidInput, fn() => BcbPtax::getRate("\xED\xA0\x80USD", '2024-03-15', baseUrl: 'https://x.example'));
         $this->expectKind(ApiErrorKind::InvalidInput, fn() => BcbPtax::getRate('USD', '2024-02-30', baseUrl: 'https://x.example'));
         $this->expectKind(ApiErrorKind::InvalidArgument, fn() => BcbPtax::getRate('USD', '2024-03-15', timeout: 0));

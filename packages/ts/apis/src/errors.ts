@@ -17,7 +17,7 @@ export class BrasilInterfaceApiError extends Error {
   readonly rule: string | null;
   /** On `invalid_argument` and `invalid_input`, the argument or option that is wrong. */
   readonly field: string | null;
-  /** On `rate_limited`, how many milliseconds the API asked to wait, when it said so. */
+  /** On `rate_limited`, how many whole seconds the API asked to wait, when it said so (C-NET-3). */
   readonly retryAfter: number | null;
 
   constructor(

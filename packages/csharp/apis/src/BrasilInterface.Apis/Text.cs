@@ -20,10 +20,10 @@ internal static class Text
     /// <summary>C-NORM-8: at most 256 code points, counted before trim. Not a string is left to the caller.</summary>
     internal static bool WithinCap(string? value) => value is null || value.EnumerateRunes().Count() <= 256;
 
-    /// <summary>False when a surrogate has no pair, which is not Unicode text (C-NORM-1). Not a string is well formed.</summary>
-    internal static bool WellFormed(string? value)
+    /// <summary>False when a surrogate has no pair, which is not Unicode text (C-NORM-1). Callers check null first.</summary>
+    internal static bool WellFormed(string value)
     {
-        for (int i = 0; value is not null && i < value.Length; i++)
+        for (int i = 0; i < value.Length; i++)
         {
             if (!char.IsSurrogate(value[i]))
             {
@@ -54,9 +54,19 @@ internal static class Text
         return uf;
     }
 
-    /// <summary>A code of seven ASCII digits, or invalid_argument (ibge.R2).</summary>
+    /// <summary>A code of seven ASCII digits, or invalid_argument (ibge.R2). Over 256 code points is invalid_argument; null or not text is invalid_input (DEC-342, DEC-345).</summary>
     internal static string CodeOf(string fn, string? value)
     {
+        if (!WithinCap(value))
+        {
+            throw BrasilInterfaceApiException.BadArgument(fn, "code", "ibge.R2", "code is over 256 code points");
+        }
+
+        if (value is null || !WellFormed(value))
+        {
+            throw BrasilInterfaceApiException.BadInput(fn, "code", "C-NORM-1", "code is not valid text");
+        }
+
         string code = Trimmed(value);
         if (code.Length != 7 || code.AsSpan().IndexOfAnyExceptInRange('0', '9') >= 0)
         {

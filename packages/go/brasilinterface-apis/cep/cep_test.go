@@ -6,6 +6,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	apis "github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis"
@@ -186,6 +187,12 @@ func TestNilOptionsAreSkippedAndTheZeroProviderIsViaCep(t *testing.T) {
 	if err != nil || got == nil || got.Cep != "01001000" {
 		t.Errorf("zero provider = %+v, %v; want the ViaCEP address", got, err)
 	}
+}
+
+func TestCityOver256IsInvalidInputBeforeAnyRequest(t *testing.T) {
+	t.Parallel()
+	_, err := cep.GetInfoByAddress(context.Background(), "SP", strings.Repeat("x", 257), "Paulista", serve(t, nil))
+	wantRefusal(t, err, apis.KindInvalidInput, "city", "cep.R13")
 }
 
 func TestTextThatIsNotUnicodeIsInvalidInputBeforeAnyRequest(t *testing.T) {

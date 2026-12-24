@@ -7,7 +7,7 @@ from typing import Final
 
 from brasil_interface_apis._decimal import count_of, decimal_of
 from brasil_interface_apis._isodate import parse_day
-from brasil_interface_apis._text import check_utf8, trim, within_cap
+from brasil_interface_apis._text import check_text, trim, within_cap
 from brasil_interface_apis.errors import (
     ApiErrorKind,
     BrasilInterfaceApiError,
@@ -59,8 +59,13 @@ def _indicator_of(fn: str, value: object) -> str:
     if not isinstance(value, str):
         raise bad_input(fn, "indicator", "bcbFocus.R1", "indicator must be a string")
     if not within_cap(value):
-        raise bad_input(fn, "indicator", "bcbFocus.R1", "indicator is longer than 256 code points")
-    check_utf8(fn, "indicator", value)
+        raise bad_argument(
+            fn,
+            "indicator",
+            "bcbFocus.R1",
+            "indicator is longer than 256 code points",
+        )
+    check_text(fn, "indicator", value)
     text = trim(value)
     if not text:
         raise bad_argument(fn, "indicator", "bcbFocus.R1", "indicator is empty")

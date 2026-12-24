@@ -6,6 +6,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	apis "github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis"
@@ -265,5 +266,35 @@ func TestNilContextIsRefused(t *testing.T) {
 		if !errors.As(err, &e) || e.Kind != apis.KindInvalidArgument || e.Field != "ctx" || e.Function != fn {
 			t.Errorf("%s with a nil context = %v; want invalid_argument on ctx", fn, err)
 		}
+	}
+}
+
+// A code that is not UTF-8 is invalid_input, and no request is sent (DEC-342).
+// TestCodeOver256IsInvalidArgumentBeforeTheTrim: 257 code points are refused, though the trim would
+// leave a code (ibge.R2).
+func TestCodeOver256IsInvalidArgumentBeforeTheTrim(t *testing.T) {
+	t.Parallel()
+	s := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, _ *http.Request) {
+		t.Error("a request was sent for a code over 256 code points")
+	}))
+	t.Cleanup(s.Close)
+	code := strings.Repeat(" ", 250) + "3550308"
+	_, err := ibge.GetMunicipality(context.Background(), code, apis.WithBaseUrl(s.URL))
+	var e *apis.Error
+	if !errors.As(err, &e) || e.Kind != apis.KindInvalidArgument || e.Rule != "ibge.R2" {
+		t.Errorf("GetMunicipality(257 code points) = %v; want invalid_argument on ibge.R2", err)
+	}
+}
+
+func TestCodeThatIsNotUTF8IsInvalidInputBeforeAnyRequest(t *testing.T) {
+	t.Parallel()
+	s := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, _ *http.Request) {
+		t.Error("a request was sent for an invalid code")
+	}))
+	t.Cleanup(s.Close)
+	_, err := ibge.GetMunicipality(context.Background(), "\xff550308", apis.WithBaseUrl(s.URL))
+	var e *apis.Error
+	if !errors.As(err, &e) || e.Kind != apis.KindInvalidInput {
+		t.Errorf("GetMunicipality(invalid UTF-8) = %v; want invalid_input", err)
 	}
 }
