@@ -35,8 +35,8 @@ a regra iniciada na Lei 12.309/2010) exige ocultar os 3 primeiros dígitos e os 
 (***.XXX.XXX-**)28. Embora o registo comunitário open-data-brazil/br-validators mencione um
 eventual "CPF alfanumérico planeado para 2026", não existe qualquer norma da RFB nesse
 sentido24; a transição alfanumérica vigente em 2026 diz respeito exclusivamente ao CNPJ.
-Exemplos verificados (CPF): 111.444.777-35 (s1=162, r1=8 → 3; s2=204, r2=6 → 5);
-280.012.389-38 (s1=162 → 3; s2=201, r2=3 → 8); 145.382.206-20 (s1=185, r1=9 → 2; s2=220,
+Exemplos verificados (CPF): 886.771.867-35 (s1=360, r1=8 → 3; s2=424, r2=6 → 5);
+186.515.909-38 (s1=250, r1=8 → 3; s2=300, r2=3 → 8); 579.387.356-20 (s1=328, r1=9 → 2; s2=385,
 r2=0 → 0); 123.456.789-09 (s1=210, r1=1 → 0; s2=255, r2=2 → 9)16.
 Como ponto de acoplamento direto para o Pix e os documentos fiscais eletrónicos, o CNPJ
 alfanumérico (A2 — Tier 1) foi instituído pela IN RFB nº 2.229, de 15/10/2024 (DOU

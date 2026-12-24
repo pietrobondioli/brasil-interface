@@ -17,7 +17,7 @@ CPF: dict[str, object] = {
     "domain": "cpf",
     "package": "core",
     "cases": [
-        {"id": "cpf.isValid.0001", "fn": "cpf.isValid", "args": ["52998224725"], "expect": {"returns": True}},
+        {"id": "cpf.isValid.0001", "fn": "cpf.isValid", "args": ["17286809725"], "expect": {"returns": True}},
         {
             "id": "cpf.parse.0001",
             "fn": "cpf.parse",
@@ -27,7 +27,7 @@ CPF: dict[str, object] = {
         {
             "id": "cpf.format.0001",
             "fn": "cpf.format",
-            "args": ["52998224725"],
+            "args": ["17286809725"],
             "expect": {"matches": r"^\d{3}\.\d{3}\.\d{3}-\d{2}$"},
         },
         {

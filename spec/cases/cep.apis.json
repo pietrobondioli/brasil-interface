@@ -134,6 +134,7 @@
     }
    },
    "rules": [
+    "cep.R1",
     "cep.R9"
    ],
    "source": {
@@ -320,6 +321,7 @@
     }
    },
    "rules": [
+    "cep.R1",
     "cep.R9"
    ],
    "source": {
@@ -393,6 +395,7 @@
     "rule": "C-NORM-8"
    },
    "rules": [
+    "cep.R1",
     "cep.R9"
    ],
    "args": [
@@ -415,6 +418,7 @@
     "rule": "C-NORM-8"
    },
    "rules": [
+    "cep.R1",
     "cep.R9"
    ],
    "args": [

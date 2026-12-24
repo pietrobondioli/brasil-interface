@@ -202,7 +202,8 @@
     }
    },
    "rules": [
-    "legalNature.R6"
+    "legalNature.R6",
+    "legalNature.R8"
    ],
    "source": {
     "kind": "convention",
@@ -225,7 +226,8 @@
     }
    },
    "rules": [
-    "legalNature.R6"
+    "legalNature.R6",
+    "legalNature.R8"
    ],
    "source": {
     "kind": "convention",
@@ -306,7 +308,8 @@
     }
    },
    "rules": [
-    "legalNature.R6"
+    "legalNature.R6",
+    "legalNature.R8"
    ],
    "source": {
     "kind": "convention",
@@ -326,7 +329,8 @@
     }
    },
    "rules": [
-    "legalNature.R6"
+    "legalNature.R6",
+    "legalNature.R8"
    ],
    "source": {
     "kind": "convention",
@@ -2872,7 +2876,8 @@
     }
    },
    "rules": [
-    "legalNature.R6"
+    "legalNature.R6",
+    "legalNature.R8"
    ],
    "source": {
     "kind": "convention",
@@ -2973,7 +2978,8 @@
     }
    },
    "rules": [
-    "legalNature.R6"
+    "legalNature.R6",
+    "legalNature.R8"
    ],
    "source": {
     "kind": "convention",

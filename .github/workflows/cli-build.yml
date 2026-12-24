@@ -75,7 +75,7 @@ jobs:
           cp "packages/rust/target/$TARGET/release/$EXE" packages/rust/cli/LICENSE packages/rust/cli/README.md packages/rust/core/cbo.NOTICE.md stage/
       # x86_64-apple-darwin runs through Rosetta on the arm64 runner.
       - name: Run it
-        run: test "$(stage/"$EXE" cpf is-valid 529.982.247-25)" = true
+        run: test "$(stage/"$EXE" cpf is-valid 172.868.097-25)" = true
       - name: Archive
         run: |
           if [ "$RUNNER_OS" = Windows ]; then
@@ -189,9 +189,9 @@ jobs:
         if: runner.os != 'Windows'
         run: |
           curl -fsSL "$BRASILI_DOWNLOAD_URL/download/rust-cli-v$VERSION/install.sh" | BRASILI_INSTALL_DIR="$RUNNER_TEMP/latest" sh
-          test "$("$RUNNER_TEMP/latest/brasili" cpf is-valid 529.982.247-25)" = true
+          test "$("$RUNNER_TEMP/latest/brasili" cpf is-valid 172.868.097-25)" = true
           BRASILI_INSTALL_DIR="$RUNNER_TEMP/pinned" sh dist/release/install.sh "$VERSION"
-          test "$("$RUNNER_TEMP/pinned/brasili" cpf is-valid 529.982.247-25)" = true
+          test "$("$RUNNER_TEMP/pinned/brasili" cpf is-valid 172.868.097-25)" = true
       - name: install.ps1, latest (PowerShell 7) and pinned (Windows PowerShell 5.1)
         if: runner.os == 'Windows'
         shell: pwsh
@@ -200,12 +200,12 @@ jobs:
           $before = "$ProgressPreference"
           irm "$env:BRASILI_DOWNLOAD_URL/download/rust-cli-v$env:VERSION/install.ps1" | iex
           if ("$ProgressPreference" -ne $before) { throw 'install.ps1 changed the caller preferences' }
-          if ((& "$env:RUNNER_TEMP\latest\brasili.exe" cpf is-valid 529.982.247-25) -ne 'true') { exit 1 }
+          if ((& "$env:RUNNER_TEMP\latest\brasili.exe" cpf is-valid 172.868.097-25) -ne 'true') { exit 1 }
           $env:BRASILI_INSTALL_DIR = "$env:RUNNER_TEMP\pinned"
           $env:BRASILI_VERSION = $env:VERSION
           powershell -NoProfile -ExecutionPolicy Bypass -File dist/release/install.ps1
           if ($LASTEXITCODE -ne 0) { exit 1 }
-          if ((& "$env:RUNNER_TEMP\pinned\brasili.exe" cpf is-valid 529.982.247-25) -ne 'true') { exit 1 }
+          if ((& "$env:RUNNER_TEMP\pinned\brasili.exe" cpf is-valid 172.868.097-25) -ne 'true') { exit 1 }
       - name: .deb on Debian and .rpm on Fedora
         if: runner.os == 'Linux'
         run: |
@@ -215,9 +215,9 @@ jobs:
           rpm=$(cd dist/release && ls brasili-*."$rpm_arch".rpm)
           run() { docker run --rm -v "$PWD/dist/release:/d:ro" "$1" sh -euc "$2"; }
           run debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 \
-            "dpkg -i /d/$deb && test \"\$(brasili cpf is-valid 529.982.247-25)\" = true"
+            "dpkg -i /d/$deb && test \"\$(brasili cpf is-valid 172.868.097-25)\" = true"
           run fedora@sha256:f01112b9a1f1d0504ad962d9adfa401425033f8ab067e0a821904ebdde5b8ca5 \
-            "rpm -i /d/$rpm && test \"\$(brasili cpf is-valid 529.982.247-25)\" = true"
+            "rpm -i /d/$rpm && test \"\$(brasili cpf is-valid 172.868.097-25)\" = true"
       # The wrapper and this platform's package, from the tarballs; npm must skip the other platforms.
       - name: npm wrapper
         run: |
@@ -226,7 +226,7 @@ jobs:
           npm pkg set "dependencies.@brasil-interface/brasili=file:../dist/npm/brasil-interface-brasili-$VERSION.tgz" \
             "dependencies.@brasil-interface/brasili-$platform=file:../dist/npm/brasil-interface-brasili-$platform-$VERSION.tgz"
           npm install --no-audit --no-fund
-          test "$(npx --no-install brasili cpf is-valid 529.982.247-25)" = true
+          test "$(npx --no-install brasili cpf is-valid 172.868.097-25)" = true
       - name: Homebrew formula from a local tap
         if: runner.os == 'macOS'
         env:
@@ -255,4 +255,4 @@ jobs:
       - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
       - run: |
           nix build .#brasili --print-build-logs
-          test "$(./result/bin/brasili cpf is-valid 529.982.247-25)" = true
+          test "$(./result/bin/brasili cpf is-valid 172.868.097-25)" = true

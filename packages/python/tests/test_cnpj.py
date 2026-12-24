@@ -32,8 +32,8 @@ def test_get_info_splits_root_branch_and_check_digits() -> None:
         branch="01DE",
         check_digits="35",
     )
-    assert cnpj.get_info("11222333000181") == cnpj.CnpjInfo(
-        root="11222333",
+    assert cnpj.get_info("82694276000181") == cnpj.CnpjInfo(
+        root="82694276",
         branch="0001",
         check_digits="81",
     )

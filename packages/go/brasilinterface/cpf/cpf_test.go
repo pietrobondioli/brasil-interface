@@ -11,12 +11,12 @@ import (
 
 func TestIsValid(t *testing.T) {
 	t.Parallel()
-	for _, v := range []string{"529.982.247-25", " 52998224725 ", "111.444.777-35"} {
+	for _, v := range []string{"172.868.097-25", " 17286809725 ", "886.771.867-35"} {
 		if !cpf.IsValid(v) {
 			t.Errorf("IsValid(%q) = false, want true", v)
 		}
 	}
-	for _, v := range []string{"", "52998224726", "00000000000", "5299822472X", "５２９９８２２４７２５"} {
+	for _, v := range []string{"", "17286809726", "00000000000", "1728680972X", "１７２８６８０９７２５"} {
 		if cpf.IsValid(v) {
 			t.Errorf("IsValid(%q) = true, want false", v)
 		}
@@ -25,12 +25,12 @@ func TestIsValid(t *testing.T) {
 
 func TestFormat(t *testing.T) {
 	t.Parallel()
-	got, err := cpf.Format("52998224725")
-	if err != nil || got != "529.982.247-25" {
+	got, err := cpf.Format("17286809725")
+	if err != nil || got != "172.868.097-25" {
 		t.Fatalf("Format = %q, %v", got, err)
 	}
-	got, err = cpf.Format("52998224725", cpf.WithObfuscate(true))
-	if err != nil || got != "***.982.247-**" {
+	got, err = cpf.Format("17286809725", cpf.WithObfuscate(true))
+	if err != nil || got != "***.868.097-**" {
 		t.Fatalf("Format obfuscated = %q, %v", got, err)
 	}
 	if _, err := cpf.Format("123"); !errors.Is(err, brasilinterface.ErrInvalidInput) {
@@ -44,11 +44,11 @@ func TestGetInfo(t *testing.T) {
 	if err != nil || info.FiscalRegion != "1" || len(info.States) != 5 {
 		t.Fatalf("GetInfo(region 1) = %+v, %v", info, err)
 	}
-	info, err = cpf.GetInfo("529.982.247-25")
+	info, err = cpf.GetInfo("172.868.097-25")
 	if err != nil || info.FiscalRegion != "7" || len(info.States) != 0 {
 		t.Fatalf("GetInfo(region 7) = %+v, %v; want no states (DEC-76)", info, err)
 	}
-	if _, err := cpf.GetInfo("52998224726"); !errors.Is(err, brasilinterface.ErrInvalidCheckDigit) {
+	if _, err := cpf.GetInfo("17286809726"); !errors.Is(err, brasilinterface.ErrInvalidCheckDigit) {
 		t.Fatalf("GetInfo(bad check digit) error = %v, want invalid_check_digit", err)
 	}
 	if _, err := cpf.GetInfo("00000000000"); !errors.Is(err, brasilinterface.ErrInvalidInput) {
@@ -69,18 +69,18 @@ func TestGenerateIsValid(t *testing.T) {
 }
 
 // TestGenerateRedrawsAnAllSameNumber scripts the draws: nine zero digits give 00000000000, which is all one
-// digit and is redrawn; the next nine digits give 52998224725.
+// digit and is redrawn; the next nine digits give 17286809725.
 func TestGenerateRedrawsAnAllSameNumber(t *testing.T) {
 	t.Parallel()
-	script := append(make([]byte, 9), 5, 2, 9, 9, 8, 2, 2, 4, 7)
-	if got := cpf.GenerateFrom(bytes.NewReader(script)); got != "52998224725" {
-		t.Fatalf("GenerateFrom = %q, want 52998224725", got)
+	script := append(make([]byte, 9), 1, 7, 2, 8, 6, 8, 0, 9, 7)
+	if got := cpf.GenerateFrom(bytes.NewReader(script)); got != "17286809725" {
+		t.Fatalf("GenerateFrom = %q, want 17286809725", got)
 	}
 }
 
 func TestGetInfoNamesTheFirstWrongCheckDigit(t *testing.T) {
 	t.Parallel()
-	_, err := cpf.GetInfo("52998224735")
+	_, err := cpf.GetInfo("91642478735")
 	if !errors.Is(err, brasilinterface.ErrInvalidCheckDigit) || rule(err) != "cpf.R3" {
 		t.Fatalf("GetInfo(wrong DV1) error = %v, want invalid_check_digit with cpf.R3", err)
 	}

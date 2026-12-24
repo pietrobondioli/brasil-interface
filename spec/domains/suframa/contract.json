@@ -1020,6 +1020,7 @@
       },
       "rules": [
         "suframa.R1",
+        "suframa.R2",
         "suframa.R7"
       ],
       "source": {
@@ -1295,6 +1296,116 @@
       "source": {
         "kind": "convention",
         "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "suframa.isValid.u0085-trimmed",
+      "fn": "suframa.isValid",
+      "args": [
+        "200123459\u0085"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "suframa.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "suframa.isValid.ufeff-refused",
+      "fn": "suframa.isValid",
+      "args": [
+        "\ufeff200123459"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "suframa.R1",
+        "suframa.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "suframa.isValid.u001c-refused",
+      "fn": "suframa.isValid",
+      "args": [
+        "\u001c200123459"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "suframa.R1",
+        "suframa.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "suframa.parse.u0085-trimmed",
+      "fn": "suframa.parse",
+      "args": [
+        "200123459\u0085"
+      ],
+      "expect": {
+        "returns": "200123459"
+      },
+      "rules": [
+        "suframa.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "suframa.parse.ufeff-error",
+      "fn": "suframa.parse",
+      "args": [
+        "\ufeff200123459"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "suframa.R2"
+        }
+      },
+      "rules": [
+        "suframa.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "suframa.parse.u001c-error",
+      "fn": "suframa.parse",
+      "args": [
+        "\u001c200123459"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "suframa.R2"
+        }
+      },
+      "rules": [
+        "suframa.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
       }
     }
   ]

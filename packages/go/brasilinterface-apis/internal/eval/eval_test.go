@@ -100,7 +100,7 @@ func TestEveryFunctionRefusesABadOption(t *testing.T) {
 		"ibge.getMunicipality":             {"3550308"},
 		"ibge.getCnae":                     {"6201501"},
 		"brasilApi.banks":                  nil,
-		"brasilApi.cnpj":                   {"00000000000191"},
+		"brasilApi.cnpj":                   {"00344163000191"},
 		"brasilApi.ddd":                    {"11"},
 		"brasilApi.holidays":               {2026},
 		"brasilApi.fipe":                   nil,
@@ -187,7 +187,7 @@ func TestARequestGoCannotSendIsRefused(t *testing.T) {
 	}{
 		"date is a number": {
 			request(t, bcbSgs, []any{433, 5, nextDay}, ""),
-			map[string]any{"refused": "not representable: argument 1 is a string in Go"},
+			map[string]any{"refused": "not representable: argument 1 is not a string in Go"},
 		},
 		"date is a number and the code is wrong": {
 			request(t, bcbSgs, []any{0, 5, nextDay}, ""),
@@ -339,7 +339,7 @@ func TestEveryEntryChecksItsArguments(t *testing.T) {
 		"ibge.getMunicipality":             {"1302603"},
 		"ibge.getCnae":                     {"4929902"},
 		"brasilApi.banks":                  {},
-		"brasilApi.cnpj":                   {"00000000000191"},
+		"brasilApi.cnpj":                   {"00344163000191"},
 		"brasilApi.ddd":                    {"11"},
 		"brasilApi.holidays":               {2026},
 		"brasilApi.fipe":                   {},

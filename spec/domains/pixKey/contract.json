@@ -532,7 +532,7 @@
       "id": "pixKey.isValid.0018",
       "fn": "pixKey.isValid",
       "args": [
-        "52998224725"
+        "17286809725"
       ],
       "expect": {
         "returns": true
@@ -549,7 +549,7 @@
       "id": "pixKey.isValid.0019",
       "fn": "pixKey.isValid",
       "args": [
-        "529.982.247-25"
+        "172.868.097-25"
       ],
       "expect": {
         "returns": false
@@ -583,7 +583,7 @@
       "id": "pixKey.isValid.0021",
       "fn": "pixKey.isValid",
       "args": [
-        "52998224726"
+        "17286809726"
       ],
       "expect": {
         "returns": false
@@ -600,7 +600,7 @@
       "id": "pixKey.isValid.0022",
       "fn": "pixKey.isValid",
       "args": [
-        "５２９９８２２４７２５"
+        "１７２８６８０９７２５"
       ],
       "expect": {
         "returns": false
@@ -685,7 +685,7 @@
       "id": "pixKey.isValid.0027",
       "fn": "pixKey.isValid",
       "args": [
-        "11222333000181"
+        "82694276000181"
       ],
       "expect": {
         "returns": true
@@ -702,7 +702,7 @@
       "id": "pixKey.isValid.0028",
       "fn": "pixKey.isValid",
       "args": [
-        "11222333000182"
+        "82694276000182"
       ],
       "expect": {
         "returns": false
@@ -840,7 +840,7 @@
       "id": "pixKey.isValid.0036",
       "fn": "pixKey.isValid",
       "args": [
-        52998224725
+        17286809725
       ],
       "expect": {
         "returns": false
@@ -858,7 +858,7 @@
       "id": "pixKey.isValid.0037",
       "fn": "pixKey.isValid",
       "args": [
-        "52998224725                                                                                                                                                                                                                                                     "
+        "17286809725                                                                                                                                                                                                                                                     "
       ],
       "expect": {
         "returns": true
@@ -873,7 +873,7 @@
       "id": "pixKey.isValid.0038",
       "fn": "pixKey.isValid",
       "args": [
-        "52998224725                                                                                                                                                                                                                                                      "
+        "17286809725                                                                                                                                                                                                                                                      "
       ],
       "expect": {
         "returns": false
@@ -888,7 +888,7 @@
       "id": "pixKey.isValid.0039",
       "fn": "pixKey.isValid",
       "args": [
-        "52998224725　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+        "17286809725　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
       ],
       "expect": {
         "returns": true
@@ -974,7 +974,7 @@
       "id": "pixKey.getInfo.0103",
       "fn": "pixKey.getInfo",
       "args": [
-        "52998224725"
+        "17286809725"
       ],
       "expect": {
         "returns": {
@@ -1035,7 +1035,7 @@
       "id": "pixKey.getInfo.0106",
       "fn": "pixKey.getInfo",
       "args": [
-        "   52998224725   "
+        "   17286809725   "
       ],
       "expect": {
         "returns": {
@@ -1065,7 +1065,8 @@
       },
       "rules": [
         "pixKey.R3",
-        "pixKey.R8"
+        "pixKey.R8",
+        "pixKey.R9"
       ],
       "source": {
         "kind": "derived",
@@ -1139,7 +1140,7 @@
       "id": "pixKey.getInfo.0115",
       "fn": "pixKey.getInfo",
       "args": [
-        "529.982.247-25"
+        "172.868.097-25"
       ],
       "expect": {
         "error": {
@@ -1149,6 +1150,7 @@
       },
       "rules": [
         "pixKey.R4",
+        "pixKey.R5",
         "pixKey.R8"
       ],
       "source": {
@@ -1232,6 +1234,7 @@
         }
       },
       "rules": [
+        "pixKey.R1",
         "pixKey.R8"
       ],
       "source": {
@@ -1246,7 +1249,7 @@
       "id": "pixKey.getInfo.0120",
       "fn": "pixKey.getInfo",
       "args": [
-        52998224725
+        17286809725
       ],
       "expect": {
         "error": {
@@ -1255,6 +1258,7 @@
         }
       },
       "rules": [
+        "pixKey.R1",
         "pixKey.R8"
       ],
       "source": {
@@ -1269,7 +1273,7 @@
       "id": "pixKey.getInfo.0121",
       "fn": "pixKey.getInfo",
       "args": [
-        "52998224726"
+        "17286809726"
       ],
       "expect": {
         "error": {

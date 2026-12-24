@@ -48,7 +48,7 @@ fn a_closed_pipe_ends_data_export_quietly() -> TestResult {
 
 #[test]
 fn a_closed_pipe_ends_a_batch_quietly() -> TestResult {
-    let out = into_closed_pipe(&["cpf", "is-valid", "-"], b"529.982.247-25\n")?;
+    let out = into_closed_pipe(&["cpf", "is-valid", "-"], b"172.868.097-25\n")?;
     assert_quiet(&out);
     Ok(())
 }
@@ -64,7 +64,7 @@ fn a_failed_line_before_a_closed_pipe_still_exits_1() -> TestResult {
 #[test]
 fn a_closed_pipe_ends_a_single_result_quietly() -> TestResult {
     assert_quiet(&into_closed_pipe(
-        &["cpf", "is-valid", "529.982.247-25"],
+        &["cpf", "is-valid", "172.868.097-25"],
         b"",
     )?);
     Ok(())
@@ -73,9 +73,9 @@ fn a_closed_pipe_ends_a_single_result_quietly() -> TestResult {
 #[test]
 fn a_closed_pipe_ends_explain_quietly() -> TestResult {
     let calls: [&[&str]; 4] = [
-        &["explain", "cpf", "529.982.247-25"],
-        &["explain", "cpf", "529.982.247-25", "--json"],
-        &["explain", "cpf", "529.982.247-26"],
+        &["explain", "cpf", "172.868.097-25"],
+        &["explain", "cpf", "172.868.097-25", "--json"],
+        &["explain", "cpf", "172.868.097-26"],
         &["explain", "cpf", "12", "--json"],
     ];
     for args in calls {

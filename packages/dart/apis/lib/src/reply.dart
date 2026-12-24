@@ -7,7 +7,6 @@ import 'package:brasil_interface_apis/src/http.dart';
 
 const int _maxSafe = 9007199254740991;
 final RegExp _digits = RegExp(r'^[0-9]+$');
-const int _maxCount = 9007199254740991; // 2^53 - 1 (bcbFocus.R3)
 final RegExp _decimal = RegExp(r'^-?[0-9]+(?:\.[0-9]+)?$');
 
 /// One object of a reply. Its fields are read for the function that owns it.
@@ -84,7 +83,7 @@ final class Item {
     final text = decimal(name);
     if (!_digits.hasMatch(text) ||
         text.length > 16 ||
-        int.parse(text) > _maxCount) {
+        int.parse(text) > _maxSafe) {
       throw mismatch(_fn);
     }
     return int.parse(text);
