@@ -28,6 +28,12 @@ final class Isodate
         return self::dayOf($date);
     }
 
+    /** The day number of a real date from 0001-01-01 to 9999-12-31, already checked by the caller. */
+    public static function ofDate(int $year, int $month, int $day): int
+    {
+        return self::dayOf(new DateTimeImmutable(\sprintf('%04d-%02d-%02d', $year, $month, $day), new DateTimeZone('UTC')));
+    }
+
     /** The ISO date of a day. */
     public static function isoDate(int $day): string
     {

@@ -368,9 +368,7 @@ final class Http
             [$hour, $minute, $second] = \array_map('intval', \explode(':', $m['time']));
 
             // A float: seconds since 1970 do not fit a 32-bit int after 2038 or before 1901.
-            $days = Isodate::parseDay(\sprintf('%04d-%02d-%02d', $year, $month, $day));
-
-            return $days === null ? null : $days * 86400.0 + $hour * 3600 + $minute * 60 + $second;
+            return Isodate::ofDate($year, $month, $day) * 86400.0 + $hour * 3600 + $minute * 60 + $second;
         }
 
         return null;
