@@ -72,6 +72,13 @@ fn names_one_host(authority: &ureq::http::uri::Authority) -> bool {
     if text.contains(['@', '%']) {
         return false;
     }
+    // A bracketed IPv6 host ends at its `]`, and only a port may follow it.
+    if text
+        .split_once(']')
+        .is_some_and(|(_, after)| !after.is_empty() && !after.starts_with(':'))
+    {
+        return false;
+    }
     // The last `:` starts the port, unless a `]` comes after it (an IPv6 literal with no port).
     text.rfind(':')
         .filter(|&at| !text[at..].contains(']'))

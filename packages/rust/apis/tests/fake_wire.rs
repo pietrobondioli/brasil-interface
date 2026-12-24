@@ -137,6 +137,7 @@ fn a_base_url_the_spec_refuses_is_invalid_argument_before_any_request() -> TestR
         "http://127.0.0.1:123456".to_owned(),
         format!("http://a%41.example:{port}"),
         format!("http://[fe80::1%25eth0]:{port}"),
+        format!("http://[::1]x:{port}"),
     ] {
         let options = ClientOptions {
             base_url: Some(url.clone()),
