@@ -1173,11 +1173,11 @@
       "expect": {
         "error": {
           "kind": "invalid_input",
-          "rule": "certidao.R1"
+          "rule": "certidao.R2"
         }
       },
       "rules": [
-        "certidao.R1"
+        "certidao.R2"
       ],
       "source": {
         "kind": "convention",
@@ -1193,11 +1193,11 @@
       "expect": {
         "error": {
           "kind": "invalid_input",
-          "rule": "certidao.R1"
+          "rule": "certidao.R2"
         }
       },
       "rules": [
-        "certidao.R1"
+        "certidao.R2"
       ],
       "source": {
         "kind": "convention",
