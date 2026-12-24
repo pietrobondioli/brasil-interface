@@ -19,4 +19,4 @@ abaixo são Tier 2 (Consenso eSocial/RFB)24:
       (base12 + dv1), r2 = s2 % 11, dv2 = 0 se r2 == 10, senão r2. Por fim, aplica-se o
       deslocamento obrigatório: DV_final = (dv1 × 10 + dv2 + 12) % 100, formatado com dois
       dígitos17. Exemplos verificados: 12345678900100 (dv1=8, dv2=8 → 88 + 12 = 100 → 00);
-      11144477700154 (42 + 12 = 54); 28001238900236 (24 + 12 = 36)17.
+      52617493800158 (46 + 12 = 58); 30961857200239 (27 + 12 = 39), valores trocados no repositório, não são do documento original17.

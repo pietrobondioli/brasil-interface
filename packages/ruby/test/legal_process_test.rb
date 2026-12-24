@@ -6,7 +6,7 @@ class LegalProcessTest < Minitest::Test
   LegalProcess = BrasilInterface::LegalProcess
 
   def test_valid_checks_the_mod_97_digits
-    assert LegalProcess.valid?("0122386-69.2025.1.00.0000")
+    assert LegalProcess.valid?("7244320-69.2025.1.00.0000")
   end
 
   def test_valid_refuses_a_wrong_check_digit
@@ -25,13 +25,13 @@ class LegalProcessTest < Minitest::Test
   end
 
   def test_format_masks_the_canonical_form
-    assert_equal "0122386-69.2025.1.00.0000", LegalProcess.format("01223866920251000000")
-    assert_equal "0122386-69.2025.1.00.0000", LegalProcess.format(" 0122386-69.2025.1.00.0000 ")
+    assert_equal "7244320-69.2025.1.00.0000", LegalProcess.format("72443206920251000000")
+    assert_equal "7244320-69.2025.1.00.0000", LegalProcess.format(" 7244320-69.2025.1.00.0000 ")
   end
 
   def test_format_names_r1_for_a_length_and_r2_for_a_symbol
-    assert_error(:invalid_input, "legalProcess.format", "legalProcess.R1") { LegalProcess.format("0122386-69.2025.1.00.000") }
-    assert_error(:invalid_input, "legalProcess.format", "legalProcess.R2") { LegalProcess.format("0122386/69.2025.1.00.0000") }
+    assert_error(:invalid_input, "legalProcess.format", "legalProcess.R1") { LegalProcess.format("7244320-69.2025.1.00.000") }
+    assert_error(:invalid_input, "legalProcess.format", "legalProcess.R2") { LegalProcess.format("7244320/69.2025.1.00.0000") }
   end
 
   def test_format_names_r1_for_a_value_that_is_not_text
@@ -66,24 +66,24 @@ class LegalProcessTest < Minitest::Test
   end
 
   def test_parse_returns_the_canonical_digits_without_checking_them
-    assert_equal "01223866920251000000", LegalProcess.parse("0122386-69.2025.1.00.0000")
-    assert_equal "01223860020251000000", LegalProcess.parse("0122386-00.2025.1.00.0000")
+    assert_equal "72443206920251000000", LegalProcess.parse("7244320-69.2025.1.00.0000")
+    assert_equal "72443200020251000000", LegalProcess.parse("7244320-00.2025.1.00.0000")
   end
 
   def test_parse_names_r1_for_a_shape_error
-    assert_error(:invalid_input, "legalProcess.parse", "legalProcess.R1") { LegalProcess.parse("0122386-69.2025.1.00.000") }
+    assert_error(:invalid_input, "legalProcess.parse", "legalProcess.R1") { LegalProcess.parse("7244320-69.2025.1.00.000") }
   end
 
   def test_get_info_splits_the_number_keeping_leading_zeros
-    assert_equal LegalProcess::LegalProcessInfo.new(sequence: "0000100", check_digits: "34", year: "2008", branch: "9",
-      court: "21", unit: "0000"), LegalProcess.get_info("0000100-34.2008.9.21.0000")
+    assert_equal LegalProcess::LegalProcessInfo.new(sequence: "8676168", check_digits: "34", year: "2008", branch: "9",
+      court: "21", unit: "0000"), LegalProcess.get_info("8676168-34.2008.9.21.0000")
   end
 
   def test_get_info_names_r4_when_mod_97_fails
-    assert_error(:invalid_check_digit, "legalProcess.getInfo", "legalProcess.R4") { LegalProcess.get_info("0122386-00.2025.1.00.0000") }
+    assert_error(:invalid_check_digit, "legalProcess.getInfo", "legalProcess.R4") { LegalProcess.get_info("7244320-00.2025.1.00.0000") }
   end
 
   def test_get_info_checks_the_shape_before_the_check_digits
-    assert_error(:invalid_input, "legalProcess.getInfo", "legalProcess.R1") { LegalProcess.get_info("0122386-00.2025.1.00.000") }
+    assert_error(:invalid_input, "legalProcess.getInfo", "legalProcess.R1") { LegalProcess.get_info("7244320-00.2025.1.00.000") }
   end
 end

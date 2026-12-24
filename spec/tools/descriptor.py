@@ -35,6 +35,7 @@ import date
 import focus
 import ibge
 import network
+import phone
 import pixcode
 import ptax
 from norm import CAP, CASE_OFFSET, WHITE, RefError, collapse, fold, trim
@@ -504,6 +505,8 @@ def domain_answer(c: dict[str, Any], case: dict[str, Any]) -> object:
         return pixcode.answer(case)
     if c["domain"] == "date":
         return date.answer(c, case)
+    if c["domain"] == "phone" and case["fn"] == "phone.format":
+        return phone.answer(case)
     return None
 
 
