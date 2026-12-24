@@ -219,9 +219,9 @@ mod tests {
 
     #[test]
     fn wrong_first_digit_alone_fails_the_first_check_digit() {
-        assert!(!is_valid("41.526.776/0001-35"));
+        assert!(!is_valid("41.526.776/0001-37"));
         assert_eq!(
-            get_info("41526776000135"),
+            get_info("41526776000137"),
             Err(bad_check_digit("cnpj.getInfo", "cnpj.R5"))
         );
     }

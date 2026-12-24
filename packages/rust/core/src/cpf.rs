@@ -235,9 +235,9 @@ mod tests {
 
     #[test]
     fn wrong_first_digit_alone_fails_the_first_check_digit() {
-        assert!(!is_valid("515.455.609-86"));
+        assert!(!is_valid("515.455.609-88"));
         assert_eq!(
-            get_info("51545560986"),
+            get_info("51545560988"),
             Err(bad_check_digit("cpf.getInfo", "cpf.R3"))
         );
     }
