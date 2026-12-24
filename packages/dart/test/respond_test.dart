@@ -55,8 +55,8 @@ void main() {
         'field': 'mode',
       },
     });
-    const missing =
-        '{"fn": "pixCode.build", "args": [{"merchantName": "n", "merchantCity": "c"}]}';
+    const missing = '{"fn": "pixCode.build", '
+        '"args": [{"merchantName": "n", "merchantCity": "c"}]}';
     expect(respond(missing), {
       'error': {
         'kind': 'invalid_argument',
