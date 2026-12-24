@@ -20,10 +20,10 @@ internal static class Text
     /// <summary>C-NORM-8: at most 256 code points, counted before trim. Not a string is left to the caller.</summary>
     internal static bool WithinCap(string? value) => value is null || value.EnumerateRunes().Count() <= 256;
 
-    /// <summary>False when a surrogate has no pair, which is not Unicode text (C-NORM-1). Not a string is well formed.</summary>
-    internal static bool WellFormed(string? value)
+    /// <summary>False when a surrogate has no pair, which is not Unicode text (C-NORM-1). Callers check null first.</summary>
+    internal static bool WellFormed(string value)
     {
-        for (int i = 0; value is not null && i < value.Length; i++)
+        for (int i = 0; i < value.Length; i++)
         {
             if (!char.IsSurrogate(value[i]))
             {
