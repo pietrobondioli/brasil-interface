@@ -40,6 +40,7 @@ final class CnaeTest extends TestCase
             ['4929_902', 'cnae.R3'], ['4929x02', 'cnae.R1'], ['4929É02', 'cnae.R3'],
             ["\u{FF14}\u{FF19}\u{FF12}\u{FF19}\u{FF19}\u{FF10}\u{FF12}", 'cnae.R3'], ["4929\n902", 'cnae.R3'],
             ['492990', 'cnae.R1'], ['', 'cnae.R1'], [\str_repeat('4', 257), 'cnae.R1'], ["\xff4929902", 'cnae.R1'],
+            ['1 2', 'cnae.R1'], ['A-1', 'cnae.R1'],
         ];
     }
 

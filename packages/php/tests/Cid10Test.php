@@ -102,6 +102,11 @@ final class Cid10Test extends TestCase
         self::assertNotNull(Cid10::get('Z99.9'));
     }
 
+    public function testGetFoldsTheLetterToUpperCase(): void
+    {
+        self::assertEquals(Cid10::get('A00.0'), Cid10::get('a00.0'));
+    }
+
     public function testGetReturnsTheFlagsTheSourceGives(): void
     {
         self::assertEquals(['*', null, null], self::flags(Cid10::get('D630')));

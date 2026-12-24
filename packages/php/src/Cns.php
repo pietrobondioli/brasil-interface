@@ -50,7 +50,7 @@ final class Cns
     /** The canonical CNS, or invalid_input naming the rule of the first check the value fails. */
     private static function canonical(string $fn, string $value): string
     {
-        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, 'cns.R1', steps: new Steps('cns.R2', 'cns.R2', 'cns.R1', size: 15));
+        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, 'cns.R1', steps: new Steps('cns.R2', 'cns.R2', 'cns.R1'));
     }
 
     /** cns.R2 for any character that is not a digit, else cns.R1 (the length). */

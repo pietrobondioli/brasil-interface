@@ -6,6 +6,7 @@ namespace BrasilInterface\Tests;
 
 use BrasilInterface\BrasilInterfaceException;
 use BrasilInterface\ErrorKind;
+use BrasilInterface\Internal\Random;
 use BrasilInterface\Mode;
 use BrasilInterface\VoterId;
 use PHPUnit\Framework\Attributes\Group;
@@ -87,7 +88,7 @@ final class VoterIdTest extends TestCase
                         $ok1 = in_array($dv1, self::accepted($r1, $uf, $mode), true);
                         // An accepted set is one or two digits and never both 8 and 9, so one of them is rejected.
                         $rejected = in_array(9, $accepted2, true) ? 8 : 9;
-                        foreach ([min($accepted2), $rejected] as $dv2) {
+                        foreach ([...$accepted2, $rejected] as $dv2) {
                             $number = $sequence . $ufDigits . $dv1 . $dv2;
                             self::assertSame(
                                 $ok1 && in_array($dv2, $accepted2, true),
@@ -98,6 +99,33 @@ final class VoterIdTest extends TestCase
                     }
                 }
             }
+        }
+    }
+
+    public function testGenerateDrawsTheUfFromOneToTwentyEight(): void
+    {
+        $bounds = [];
+        Random::$source = static function (int $min, int $max) use (&$bounds): int {
+            $bounds[] = [$min, $max];
+
+            return $min;
+        };
+        try {
+            self::assertTrue(VoterId::isValid(VoterId::generate()));
+        } finally {
+            Random::$source = null;
+        }
+        self::assertContains([1, 28], $bounds);
+    }
+
+    public function testARemainderOfTenForDv1GivesZeroAndDv2FollowsIt(): void
+    {
+        // UF 01 is drawn first, then digits 5 0 0 0 0 0 0 0, which weigh 10 (mod 11) with weights 2 to 9: DV1 is 0, DV2 is 8.
+        RandomScript::use([1, 5, 0, 0, 0, 0, 0, 0, 0]);
+        try {
+            self::assertSame('500000000108', VoterId::generate());
+        } finally {
+            RandomScript::reset();
         }
     }
 

@@ -142,6 +142,92 @@ final class PixCodeTest extends TestCase
         self::assertSame(self::KEY, PixCode::getInfo(self::withCrc(self::payloadOf($fields)))->pixKey);
     }
 
+    public function testTheGuiTemplateMayFollowAnotherTemplate(): void
+    {
+        $body = self::payloadOf([
+            '00' => '01',
+            '26' => self::tlv('00', 'BR.COM.OUTRO') . self::tlv('01', 'x'),
+            '27' => self::tlv('00', 'br.gov.bcb.pix') . self::tlv('01', self::KEY),
+            '52' => '0000', '53' => '986', '58' => 'BR', '59' => 'Fulano', '60' => 'BRASILIA',
+            '62' => self::tlv('05', '***'),
+        ]);
+        self::assertSame(self::KEY, PixCode::getInfo(self::withCrc($body))->pixKey);
+    }
+
+    public function testTheLengthCapCountsCharacters(): void
+    {
+        // 300 accented letters: 300 characters (under the cap) but 600 bytes, so the printable rule decides.
+        self::assertSame('pixCode.R2', self::ruleOf(fn() => PixCode::getInfo(str_repeat('é', 300))));
+    }
+
+    public function testAFieldLongerThanTheTextIsABadLayout(): void
+    {
+        // Field 00 claims 5 characters and only 2 follow: a bad layout (R3), not a field cut short.
+        self::assertSame('pixCode.R3', self::ruleOf(fn() => PixCode::getInfo('0005ab')));
+    }
+
+    public function testAmountsInTheFormOrWrittenOutOfIt(): void
+    {
+        $cases = [
+            'abc' => 'pixCode.R21',
+            '12345678901.1' => 'pixCode.R22', // 13 characters, a number with 11 whole digits
+            '1.234' => 'pixCode.R22', // a number with three decimals
+            '12345678901234.5' => 'pixCode.R21', // a number, but over 13 characters
+            'abcdefghijklmnop' => 'pixCode.R21',
+        ];
+        foreach ($cases as $amount => $rule) {
+            $input = new PixCodeInput(pixKey: self::KEY, merchantName: 'Fulano', merchantCity: 'BRASILIA', amount: $amount);
+            self::assertSame($rule, self::ruleOf(fn() => PixCode::build($input)), $amount);
+        }
+    }
+
+    public function testAPixKeyThatIsNotPrintableGetsItsOwnRule(): void
+    {
+        $input = new PixCodeInput(pixKey: 'é', merchantName: 'Fulano', merchantCity: 'BRASILIA');
+        self::assertSame('pixCode.R33', self::ruleOf(fn() => PixCode::build($input)));
+    }
+
+    public function testATxidOf25AndItsFieldOf29CharactersIsAccepted(): void
+    {
+        // Field 62 is 4 + 25 = 29 characters, the most R18 allows.
+        $code = PixCode::build(new PixCodeInput(pixKey: self::KEY, merchantName: 'Fulano', merchantCity: 'BRASILIA', txid: str_repeat('A', 25)));
+        self::assertTrue(PixCode::isValid($code));
+    }
+
+    /** Two rules break at once: the one read() checks first is named. */
+    public function testTheFirstOfTwoBrokenRulesIsNamed(): void
+    {
+        $root = [
+            '52' => '0000', '53' => '986', '58' => 'BR', '59' => 'Fulano', '60' => 'BRASILIA',
+            '62' => self::tlv('05', '***'),
+        ];
+        $pix = self::tlv('00', 'br.gov.bcb.pix') . self::tlv('01', self::KEY);
+        // A repeated root ID (R5) and no Pix template (R11): R5.
+        $repeated = self::withCrc(self::tlv('00', '01') . self::tlv('00', '01') . self::payloadOf($root));
+        self::assertSame('pixCode.R5', self::ruleOf(fn() => PixCode::getInfo($repeated)));
+        // No Pix template (R11) and a point of initiation of 3 characters (R27): R11.
+        $noTemplate = self::withCrc(self::tlv('00', '01') . self::tlv('01', 'xyz') . self::payloadOf($root));
+        self::assertSame('pixCode.R11', self::ruleOf(fn() => PixCode::getInfo($noTemplate)));
+        // A repeated key in the Pix template (R35) and a point of initiation of 3 characters (R27): R27.
+        $twice = self::withCrc(self::tlv('00', '01') . self::tlv('01', 'xyz') . self::tlv('26', $pix . self::tlv('01', self::KEY)) . self::payloadOf($root));
+        self::assertSame('pixCode.R27', self::ruleOf(fn() => PixCode::getInfo($twice)));
+        // An amount written out (R22) and a merchant name of 26 characters (R24): R22.
+        $amount = self::withCrc(self::tlv('00', '01') . self::tlv('26', $pix) . self::payloadOf(array_replace($root, ['54' => '1.234', '59' => str_repeat('N', 26)])));
+        self::assertSame('pixCode.R22', self::ruleOf(fn() => PixCode::getInfo($amount)));
+    }
+
+    /** The rule a call breaks, or null when it returns. */
+    private static function ruleOf(\Closure $call): ?string
+    {
+        try {
+            $call();
+        } catch (BrasilInterfaceException $e) {
+            return $e->rule;
+        }
+
+        return null;
+    }
+
     /** The payload with its CRC field computed the way the library does (pixCode.R9). */
     private static function withCrc(string $body): string
     {

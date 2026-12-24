@@ -62,7 +62,7 @@ final class Certidao
     private static function canonical(string $fn, string $value): string
     {
         $text = self::unmask($value);
-        $s = Normalise::canonicalOrThrow($fn, $text, self::SEPARATORS, self::PATTERN, 'certidao.R1', steps: new Steps('certidao.R2', 'certidao.R1', 'certidao.R1', size: 16));
+        $s = Normalise::canonicalOrThrow($fn, $text, self::SEPARATORS, self::PATTERN, 'certidao.R1', steps: new Steps('certidao.R2', 'certidao.R1', 'certidao.R1'));
         if ($s[6] !== '2' && $s[6] !== '3') {
             throw new BrasilInterfaceException(ErrorKind::InvalidInput, $fn, "{$fn}: the book is not 2 or 3", rule: 'certidao.R3');
         }

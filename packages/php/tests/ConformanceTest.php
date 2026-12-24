@@ -6,6 +6,7 @@ namespace BrasilInterface\Tests;
 
 use BrasilInterface\Internal\Respond;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -15,8 +16,23 @@ use PHPUnit\Framework\TestCase;
  */
 final class ConformanceTest extends TestCase
 {
+    /** Two cases that walk years of days: about two minutes each under coverage, so testSlowCase runs them without a driver. */
+    private const SLOW = ['date.addBusinessDays.0018', 'date.differenceInBusinessDays.0010'];
+
     /** @return iterable<string, array{array<mixed>}> */
     public static function cases(): iterable
+    {
+        return self::specCases(false);
+    }
+
+    /** @return iterable<string, array{array<mixed>}> */
+    public static function slowCases(): iterable
+    {
+        return self::specCases(true);
+    }
+
+    /** @return iterable<string, array{array<mixed>}> the spec cases in SLOW when $slow, else the others */
+    private static function specCases(bool $slow): iterable
     {
         $naTags = self::strings(self::decodeFile(dirname(__DIR__) . '/conformance.json')['na_tags'] ?? []);
         foreach (self::files() as $file) {
@@ -29,6 +45,9 @@ final class ConformanceTest extends TestCase
                 $expect = self::asArray($case['expect'] ?? []);
                 $tags = self::strings($case['tags'] ?? []);
                 if (array_key_exists('property', $expect) || array_intersect($tags, $naTags) !== []) {
+                    continue;
+                }
+                if (in_array(self::str($case['id'] ?? ''), self::SLOW, true) !== $slow) {
                     continue;
                 }
                 yield basename($file) . ' ' . self::str($case['id'] ?? '') => [$case];
@@ -68,6 +87,18 @@ final class ConformanceTest extends TestCase
         } else {
             self::assertSame(self::canon(['returns' => $expect['returns'] ?? null]), self::canon($got));
         }
+    }
+
+    /**
+     * Skip-coverage: the slow cases run here, without the driver. DateEdgeTest keeps a small case of each rule they cover.
+     *
+     * @param array<mixed> $case
+     */
+    #[Group('skip-coverage')]
+    #[DataProvider('slowCases')]
+    public function testSlowCase(array $case): void
+    {
+        $this->testCase($case);
     }
 
     /** @return list<string> the spec case files: spec/cases in the repository root */

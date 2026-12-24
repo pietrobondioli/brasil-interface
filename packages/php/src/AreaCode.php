@@ -47,7 +47,7 @@ final class AreaCode
                 rule: 'areaCode.R1',
             );
         }
-        $states = \array_values(\array_unique($states));
+        $states = \array_unique($states);
         \sort($states, \SORT_STRING);
 
         return new AreaCodeInfo($s, $states);
@@ -62,7 +62,7 @@ final class AreaCode
     public static function listByState(string $uf): array
     {
         $state = Uf::of('areaCode.listByState', $uf);
-        $ddds = \array_values(\array_unique(AreaCodeData::DDDS_BY_UF[$state] ?? []));
+        $ddds = \array_unique(AreaCodeData::DDDS_BY_UF[$state] ?? []);
         \sort($ddds, \SORT_STRING);
 
         return $ddds;

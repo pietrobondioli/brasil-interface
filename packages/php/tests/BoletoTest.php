@@ -173,6 +173,28 @@ final class BoletoTest extends TestCase
         }
     }
 
+    /** The amount is the 10 digits at positions 10 to 19, and a leading digit other than 0 is part of it. */
+    public function testTheAmountKeepsItsLeadingDigit(): void
+    {
+        $barcode = self::withDv('0019' . '0' . '0000' . '1234567890' . str_repeat('0', 25), 4);
+        self::assertSame('12345678.90', Boleto::getInfo($barcode)->amount);
+    }
+
+    /** The currency is position 4 of a bancario barcode, and 9 is real. */
+    public function testGenerateKeepsTheRealCurrencyAtPositionFour(): void
+    {
+        for ($i = 0; $i < 50; $i++) {
+            self::assertSame('9', Boleto::generate()[3]);
+        }
+    }
+
+    /** The window of a due date opens 4499 days before asOf: its first day keeps the factor's day, the next one moves on. */
+    public function testTheDueDateWindowOpensFourThousandFourHundredNinetyNineDaysBeforeAsOf(): void
+    {
+        self::assertSame('2025-02-22', Boleto::getInfo(self::BANK, '2037-06-18')->dueDate);
+        self::assertSame('2049-10-14', Boleto::getInfo(self::BANK, '2037-06-19')->dueDate);
+    }
+
     /** The barcode with the digit at `$at` set to the one that makes it valid. */
     private static function withDv(string $barcode, int $at): string
     {

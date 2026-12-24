@@ -29,7 +29,8 @@ final class Respond
 
                 return ['refused' => "{$fn} takes {$counts}"];
             }
-            $args = \array_values(\array_map(static fn(mixed $arg): mixed => self::whole($arg), $args));
+            // A missing argument is null: it is not text, so the request is refused for it, not read past the end.
+            $args = \array_pad(\array_values(\array_map(static fn(mixed $arg): mixed => self::whole($arg), $args)), \count($params), null);
 
             return ['returns' => self::send($fn, $args, self::optionsOf($fn, $req), [])];
         } catch (NotText $e) {
@@ -79,7 +80,7 @@ final class Respond
         try {
             $value = Registry::call($fn, $args, $options);
         } catch (NotText $e) {
-            $names = \array_slice(Registry::params($fn), 0, \count($args));
+            $names = Registry::params($fn);
             $empty = static fn(mixed $arg, string $name): mixed => $name === $e->name ? '' : $arg;
             $args = \array_map($empty, $args, $names);
 

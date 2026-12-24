@@ -119,15 +119,15 @@ final class PixKey
     {
         return \preg_match(self::CPF, $s) === 1
             && !Digits::allSame($s)
-            && Digits::mod11(Digits::weightedSum(\substr($s, 0, 9), self::CPF_DV1)) === Digits::value($s, 9)
-            && Digits::mod11(Digits::weightedSum(\substr($s, 0, 10), self::CPF_DV2)) === Digits::value($s, 10);
+            && Digits::mod11(Digits::weightedSum($s, self::CPF_DV1)) === Digits::value($s, 9)
+            && Digits::mod11(Digits::weightedSum($s, self::CPF_DV2)) === Digits::value($s, 10);
     }
 
     /** R5: 14 characters `0-9` and `A-Z`, with the two check digits of a CNPJ (pixKey.R5, R6). DEC-303. */
     private static function cnpjOk(string $s): bool
     {
         return \preg_match(self::CNPJ, $s) === 1
-            && Digits::mod11(Digits::weightedSum(\substr($s, 0, 12), self::CNPJ_DV1)) === Digits::value($s, 12)
-            && Digits::mod11(Digits::weightedSum(\substr($s, 0, 13), self::CNPJ_DV2)) === Digits::value($s, 13);
+            && Digits::mod11(Digits::weightedSum($s, self::CNPJ_DV1)) === Digits::value($s, 12)
+            && Digits::mod11(Digits::weightedSum($s, self::CNPJ_DV2)) === Digits::value($s, 13);
     }
 }

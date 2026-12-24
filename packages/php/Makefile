@@ -36,7 +36,7 @@ test: ## Every test with no coverage driver, then the covered group under Xdebug
 # DIFF_BASE=<ref> (a branch run): mutate only the lines changed since that ref, and write no score.
 # SHARD=k/n (k counts from 0; the workflow runs one job per part): mutate only the files of part k of n, see scripts/php_mutation_parts.py.
 # Infection refuses a file list together with --git-diff-lines, so a DIFF_BASE run ignores SHARD (the workflow runs it as one job).
-# The coverage is infection-coverage: every test in four shards, not Infection's initial run (the whole suite in one process).
+# The coverage is infection-coverage: every covered test (all but skip-coverage) in four shards, not Infection's initial run (the covered tests in one process).
 # The mutant runs have no Xdebug (XDEBUG_MODE=off) and the memory limit above; Infection itself runs with
 # auto_prepend_file cleared (it refuses that setting), and its test processes load bin/mutant-limit.php from build/mutant-ini. A mutant Infection skips for time is not killed: it stays in the total.
 # A run with no mutant fails, so an empty part cannot pass.
@@ -47,8 +47,8 @@ mutation: install infection-coverage ## Infection over src/ and apis/src (infect
 	XDEBUG_MODE=off PHP_INI_SCAN_DIR="$$(php --ini | sed -n 's/^Scan for additional .ini files in: //p'):$(CURDIR)/build/mutant-ini" php -d auto_prepend_file= -d memory_limit=1G $(BIN)/infection --threads=max --no-progress --only-covering-test-cases --show-mutations=max --skip-initial-tests --coverage=build/infection-coverage --logger-summary-json=build/infection-summary.json --logger-json=build/infection.json $(if $(DIFF_BASE),--git-diff-lines --git-diff-base="$(DIFF_BASE)") -- $$paths
 	[ -n "$(DIFF_BASE)" ] || php -r '$$s = json_decode(file_get_contents("build/infection-summary.json"), true)["stats"]; $$total = $$s["totalMutantsCount"] - $$s["ignoredCount"] - $$s["syntaxErrorCount"]; if ($$total === 0) { fwrite(STDERR, "mutation: no mutant in this run\n"); exit(1); } file_put_contents("mutation.json", json_encode(["killed" => $$s["killedCount"] + $$s["timeOutCount"], "total" => $$total]) . "\n");'
 
-# The coverage Infection reads, build/infection-coverage/{coverage-xml,junit.xml}: every test, in four shards (bin/covered.php).
-infection-coverage: install ## Coverage for Infection: every test in four shards, as coverage-xml and junit.xml (needs Xdebug)
+# The coverage Infection reads, build/infection-coverage/{coverage-xml,junit.xml}: every covered test, in four shards (bin/covered.php).
+infection-coverage: install ## Coverage for Infection: every covered test in four shards, as coverage-xml and junit.xml (needs Xdebug)
 	mkdir -p build
 	ulimit -v $(MEMORY_KIB); php -d memory_limit=-1 bin/covered.php build/infection-coverage
 	python3 -c 'import xml.etree.ElementTree as E; t = sorted(((float(c.get("time", 0)), c.get("class") + "::" + c.get("name")) for c in E.parse("build/infection-coverage/junit.xml").iter("testcase")), reverse=True); print("slowest tests:"); [print(f"  {s:8.2f} s {n}") for s, n in t[:10]]'

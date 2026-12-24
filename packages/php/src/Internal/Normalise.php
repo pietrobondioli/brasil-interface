@@ -86,7 +86,7 @@ final class Normalise
      * alphabet rule for an ASCII letter or digit outside `$steps->chars`; the length rule for the wrong count; else `$rule`.
      * Only call it when `canonical` returned null.
      */
-    public static function brokenRule(string $value, string $separators, Steps $steps, string $rule, bool $upper = false): string
+    private static function brokenRule(string $value, string $separators, Steps $steps, string $rule, bool $upper): string
     {
         $trimmed = self::bounded($value);
         if ($trimmed === null) {

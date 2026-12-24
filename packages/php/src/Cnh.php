@@ -60,7 +60,7 @@ final class Cnh
         if (Digits::allSame($s)) {
             return false;
         }
-        return self::checkDigits(\substr($s, 0, 9)) === [Digits::value($s, 9), Digits::value($s, 10)];
+        return self::checkDigits($s) === [Digits::value($s, 9), Digits::value($s, 10)];
     }
 
     /**

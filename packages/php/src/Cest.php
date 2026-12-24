@@ -40,9 +40,6 @@ final class Cest
         }
         $segments = \array_column(CestData::SEGMENTS, 1, 0);
         $prefix = \substr($s, 0, 2);
-        if (!\array_key_exists($prefix, $segments)) {
-            return null;
-        }
         $rows = self::rowsByCode()[$s] ?? [];
         if ($rows === []) {
             return null;

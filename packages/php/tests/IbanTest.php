@@ -74,6 +74,15 @@ final class IbanTest extends TestCase
         yield 'empty' => ['', 'iban.R1'];
         yield 'over the cap' => ['BR' . str_repeat('1', 255), 'iban.R1'];
         yield 'a symbol in the last place' => ['BR1800360305000010009795493C!', 'iban.R9'];
+        yield 'another country, grouped' => ['PT18 0036 0305 0000 1000 9795 493C 1', 'iban.R2'];
+        yield 'lower case, a symbol in the last place' => ['br1800360305000010009795493c!', 'iban.R9'];
+        yield 'a letter where a digit of the account goes' => ["BR1800360305000010009795493\u{C9}1", 'iban.R8'];
+    }
+
+    public function testThePairIsTheTwoDigitsAfterTheCountryAndTheRotationUsesEveryOtherCharacter(): void
+    {
+        // Check pair 19 is in range; the digits 99 that a shifted pair would read are not, and the BBAN starts with 9.
+        self::assertTrue(Iban::isValid('BR199000000000000000000000029'));
     }
 
     #[DataProvider('wrongShapes')]

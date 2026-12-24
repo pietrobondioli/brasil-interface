@@ -118,7 +118,7 @@ final class Phone
     public static function generate(bool $formatted = false): string
     {
         $ddds = \array_keys(PhoneData::AREA_CODES);
-        $s = (string) $ddds[Random::int(0, \count($ddds) - 1)] . '9' . Digits::random(8, Digits::DIGITS);
+        $s = $ddds[Random::int(0, \count($ddds) - 1)] . '9' . Digits::random(8, Digits::DIGITS);
 
         return $formatted ? self::mask($s) : $s;
     }

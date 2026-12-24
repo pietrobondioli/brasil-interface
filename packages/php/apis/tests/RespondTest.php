@@ -124,6 +124,22 @@ final class RespondTest extends TestCase
         }
     }
 
+    public function testANumberBelowTheIntRangeIsHeldAtTheEndAndNeverWraps(): void
+    {
+        // -2^64 + 2048 is whole and past the int range: held at PHP_INT_MIN (DEC-336), not cast to a wrapped code 2048.
+        $seconds = \BrasilInterface\Apis\Internal\Http::$transport;
+        \BrasilInterface\Apis\Internal\Http::$transport = static function (): never {
+            self::fail('a request was made');
+        };
+        try {
+            $error = Respond::line('{"fn":"bcbSgs.getSeries","args":[-18446744073709549568,"2024-01-02","2024-01-03"]}')['error'] ?? null;
+            self::assertIsArray($error);
+            self::assertSame('bcbSgs.R1', $error['rule']);
+        } finally {
+            \BrasilInterface\Apis\Internal\Http::$transport = $seconds;
+        }
+    }
+
     public function testANumberThatIsNotWholeOrIsPastTheIntRangeIsRefusedByItsRule(): void
     {
         foreach (['1.5', '0.0', '1e20', '-1e20', '"433"'] as $code) {

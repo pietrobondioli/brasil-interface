@@ -124,10 +124,10 @@ final class Rg
     {
         $digits = \ltrim($s, 'M');
         if ($uf === 'SP') {
-            return self::spCheckChar(\substr($digits, 0, 8)) === $s[8];
+            return self::spCheckChar($digits) === $s[8];
         }
 
-        return self::rjDigit(\substr($digits, 0, 7)) === Digits::value($digits, 7);
+        return self::rjDigit($digits) === Digits::value($digits, 7);
     }
 
     /** 11 minus the remainder of the weighted sum; 11 gives `0` and 10 gives `X` (rg.R3). */

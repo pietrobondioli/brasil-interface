@@ -9,7 +9,6 @@ use BrasilInterface\Internal\Normalise;
 /** Whole numbers in words: `1205` is `mil duzentos e cinco` (number.R1 to R11). */
 final class Number
 {
-    private const MAX_CODE_POINTS = 256; // C-NORM-8
     private const MAX_DIGITS = 12; // number.R10: below 10^12
     private const UNITS = [
         '', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze',
@@ -59,7 +58,7 @@ final class Number
         $fn = 'number.convertToWords';
         $digits = Normalise::bounded($value);
         if ($digits === null) {
-            $rule = \preg_match('//u', $value) === 1 && \mb_strlen($value, 'UTF-8') > self::MAX_CODE_POINTS ? 'number.R2' : 'number.R1';
+            $rule = \preg_match('//u', $value) === 1 ? 'number.R2' : 'number.R1';
             throw new BrasilInterfaceException(ErrorKind::InvalidInput, $fn, "{$fn}: value is not digits", rule: $rule);
         }
         if (\preg_match('/\A[0-9]+\z/', $digits) !== 1) {
