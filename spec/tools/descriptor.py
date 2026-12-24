@@ -663,6 +663,16 @@ def cite_errors(name: str, cases: list[dict[str, Any]], ids: set[str]) -> list[s
     ]
 
 
+def expected_rule_errors(name: str, domain: str, cases: list[dict[str, Any]]) -> list[str]:
+    """Return the errors of a case that expects an error of its domain's rule and does not cite that rule."""
+    errs: list[str] = []
+    for case in cases:
+        rule = (case.get("expect", {}).get("error") or {}).get("rule", "")
+        if rule.startswith(f"{domain}.R") and rule not in case.get("rules", []):
+            errs.append(f"{name}: {case['id']} expects {rule} but its rules do not cite it")
+    return errs
+
+
 def replay_errors() -> list[str]:
     """Return the errors of replay cases that cite no rule, or a rule their domain's contract lacks."""
     errs: list[str] = []
@@ -738,6 +748,8 @@ def main() -> None:
         errs += constraint_errors(name, c)
         descriptor_errors(name, c, errs)
         errs += cite_errors(name, c["cases"], ids)
+        if f.name == "contract.json":
+            errs += expected_rule_errors(name, c["domain"], c["cases"])
         for case in c["cases"]:
             total[c["domain"]] += 1
             got = answer_of(c, case, f)

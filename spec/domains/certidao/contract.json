@@ -348,6 +348,7 @@
       },
       "rules": [
         "certidao.R1",
+        "certidao.R2",
         "certidao.R5"
       ],
       "source": {
@@ -526,7 +527,8 @@
         }
       },
       "rules": [
-        "certidao.R1"
+        "certidao.R1",
+        "certidao.R2"
       ],
       "source": {
         "kind": "convention",
@@ -956,6 +958,7 @@
         }
       },
       "rules": [
+        "certidao.R2",
         "certidao.R5",
         "certidao.R8"
       ],
@@ -1035,7 +1038,8 @@
         }
       },
       "rules": [
-        "certidao.R1"
+        "certidao.R1",
+        "certidao.R2"
       ],
       "source": {
         "kind": "convention",

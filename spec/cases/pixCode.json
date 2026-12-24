@@ -496,7 +496,8 @@
     }
    },
    "rules": [
-    "pixCode.R21"
+    "pixCode.R21",
+    "pixCode.R22"
    ],
    "source": {
     "kind": "convention",
@@ -577,7 +578,8 @@
     }
    },
    "rules": [
-    "pixCode.R21"
+    "pixCode.R21",
+    "pixCode.R22"
    ],
    "source": {
     "kind": "convention",
@@ -1186,6 +1188,7 @@
     }
    },
    "rules": [
+    "pixCode.R3",
     "pixCode.R30"
    ],
    "source": {

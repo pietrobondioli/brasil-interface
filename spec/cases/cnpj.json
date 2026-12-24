@@ -563,7 +563,8 @@
     }
    },
    "rules": [
-    "cnpj.R1"
+    "cnpj.R1",
+    "cnpj.R2"
    ],
    "source": {
     "kind": "convention",
@@ -586,7 +587,8 @@
     }
    },
    "rules": [
-    "cnpj.R1"
+    "cnpj.R1",
+    "cnpj.R2"
    ],
    "source": {
     "kind": "convention",
@@ -697,7 +699,8 @@
     }
    },
    "rules": [
-    "cnpj.R1"
+    "cnpj.R1",
+    "cnpj.R2"
    ],
    "source": {
     "kind": "convention",
@@ -720,6 +723,7 @@
     }
    },
    "rules": [
+    "cnpj.R2",
     "cnpj.R3"
    ],
    "source": {
@@ -743,6 +747,7 @@
     }
    },
    "rules": [
+    "cnpj.R2",
     "cnpj.R3",
     "cnpj.R6"
    ],

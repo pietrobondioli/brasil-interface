@@ -105,6 +105,7 @@
     }
    },
    "rules": [
+    "voterId.R6",
     "voterId.R11"
    ],
    "source": {
@@ -125,6 +126,7 @@
     }
    },
    "rules": [
+    "voterId.R1",
     "voterId.R11"
    ],
    "source": {
@@ -145,6 +147,7 @@
     }
    },
    "rules": [
+    "voterId.R4",
     "voterId.R11"
    ],
    "source": {

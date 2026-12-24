@@ -740,6 +740,7 @@
       },
       "rules": [
         "isbn.R1",
+        "isbn.R2",
         "isbn.R7"
       ],
       "source": {
@@ -950,6 +951,7 @@
         }
       },
       "rules": [
+        "isbn.R1",
         "isbn.R6"
       ],
       "source": {

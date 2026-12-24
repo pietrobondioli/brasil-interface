@@ -139,7 +139,8 @@
    },
    "rules": [
     "pixKey.R3",
-    "pixKey.R8"
+    "pixKey.R8",
+    "pixKey.R9"
    ],
    "source": {
     "kind": "derived",
@@ -223,6 +224,7 @@
    },
    "rules": [
     "pixKey.R4",
+    "pixKey.R5",
     "pixKey.R8"
    ],
    "source": {
@@ -306,6 +308,7 @@
     }
    },
    "rules": [
+    "pixKey.R1",
     "pixKey.R8"
    ],
    "source": {
@@ -329,6 +332,7 @@
     }
    },
    "rules": [
+    "pixKey.R1",
     "pixKey.R8"
    ],
    "source": {

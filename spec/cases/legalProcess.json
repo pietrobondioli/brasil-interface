@@ -352,6 +352,7 @@
     }
    },
    "rules": [
+    "legalProcess.R4",
     "legalProcess.R12"
    ],
    "source": {
@@ -509,6 +510,7 @@
    },
    "rules": [
     "legalProcess.R1",
+    "legalProcess.R2",
     "legalProcess.R12"
    ],
    "source": {
@@ -533,6 +535,7 @@
    },
    "rules": [
     "legalProcess.R1",
+    "legalProcess.R2",
     "legalProcess.R12"
    ],
    "source": {
@@ -1242,7 +1245,8 @@
     }
    },
    "rules": [
-    "legalProcess.R1"
+    "legalProcess.R1",
+    "legalProcess.R2"
    ],
    "source": {
     "kind": "convention",
@@ -1305,7 +1309,8 @@
     }
    },
    "rules": [
-    "legalProcess.R1"
+    "legalProcess.R1",
+    "legalProcess.R2"
    ],
    "source": {
     "kind": "convention",
@@ -1328,7 +1333,8 @@
     }
    },
    "rules": [
-    "legalProcess.R1"
+    "legalProcess.R1",
+    "legalProcess.R2"
    ],
    "source": {
     "kind": "convention",

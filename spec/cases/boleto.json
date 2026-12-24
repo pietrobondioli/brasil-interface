@@ -268,6 +268,7 @@
     }
    },
    "rules": [
+    "boleto.R1",
     "boleto.R15"
    ],
    "source": {
@@ -288,6 +289,7 @@
     }
    },
    "rules": [
+    "boleto.R1",
     "boleto.R15"
    ],
    "source": {
@@ -308,6 +310,7 @@
     }
    },
    "rules": [
+    "boleto.R1",
     "boleto.R15"
    ],
    "source": {
@@ -331,6 +334,7 @@
     }
    },
    "rules": [
+    "boleto.R1",
     "boleto.R15"
    ],
    "source": {
@@ -354,6 +358,7 @@
     }
    },
    "rules": [
+    "boleto.R1",
     "boleto.R15"
    ],
    "source": {
@@ -374,6 +379,7 @@
     }
    },
    "rules": [
+    "boleto.R1",
     "boleto.R15"
    ],
    "source": {
@@ -394,6 +400,7 @@
     }
    },
    "rules": [
+    "boleto.R1",
     "boleto.R15"
    ],
    "source": {
@@ -987,6 +994,7 @@
     }
    },
    "rules": [
+    "boleto.R4",
     "boleto.R14"
    ],
    "source": {
@@ -1008,6 +1016,7 @@
     }
    },
    "rules": [
+    "boleto.R1",
     "boleto.R14"
    ],
    "source": {
@@ -1099,6 +1108,7 @@
     }
    },
    "rules": [
+    "boleto.R4",
     "boleto.R14"
    ],
    "source": {
@@ -1383,6 +1393,7 @@
     }
    },
    "rules": [
+    "boleto.R9",
     "boleto.R14"
    ],
    "source": {
@@ -1404,6 +1415,7 @@
     }
    },
    "rules": [
+    "boleto.R10",
     "boleto.R14"
    ],
    "source": {
@@ -1425,6 +1437,7 @@
     }
    },
    "rules": [
+    "boleto.R1",
     "boleto.R14"
    ],
    "source": {
@@ -2781,6 +2794,7 @@
     }
    },
    "rules": [
+    "boleto.R1",
     "boleto.R15"
    ],
    "source": {

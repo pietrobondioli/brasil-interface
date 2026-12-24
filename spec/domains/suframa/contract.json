@@ -1020,6 +1020,7 @@
       },
       "rules": [
         "suframa.R1",
+        "suframa.R2",
         "suframa.R7"
       ],
       "source": {
