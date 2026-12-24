@@ -87,4 +87,28 @@ public class BoletoTests
         Assert.Equal(
             "00190.00009 01234.567897 01234.567897 6 10000000012345",
             Boleto.Format("00196100000000123450000001234567890123456789"));
+
+    [Theory]
+    [InlineData("80190123465678901234356789012343616660000012345", "boleto.R3")]
+    [InlineData("00190000080123456789701234567897610000000012345", "boleto.R5")]
+    [InlineData("88888888888888888888888888888888888888888888", "boleto.R9")]
+    [InlineData("85880000002-4 50000064202-0 61220000000-6 00000123456-1", "boleto.R10")]
+    public void GetInfoNamesTheRuleOfTheLayoutOrCheckDigitThatFails(string value, string rule) =>
+        Assert.Equal(rule, Assert.Throws<BrasilInterfaceException>(() => Boleto.GetInfo(value)).Rule);
+
+    [Fact]
+    public void GetInfoNamesTheRuleOfTheUnsupportedSituation() =>
+        Assert.Equal("boleto.R17", Assert.Throws<BrasilInterfaceException>(() => Boleto.GetInfo("98802000000123456781234567890123456789012345")).Rule);
+
+    [Fact]
+    public void GetInfoNamesTheRuleOfAFactorBelowOneThousand() =>
+        Assert.Equal("boleto.R20", Assert.Throws<BrasilInterfaceException>(() => Boleto.GetInfo("00199050000000123450123456789012345678901234")).Rule);
+
+    [Fact]
+    public void GetInfoNamesTheRuleOfAnAsOfOutsideTheYears() =>
+        Assert.Equal("boleto.R19", Assert.Throws<BrasilInterfaceException>(() => Boleto.GetInfo("00197600000000123450123456789012345678901234", new Boleto.GetInfoOptions { AsOf = "0001-01-01" })).Rule);
+
+    [Fact]
+    public void GetInfoGivesADueDateOnTheFirstDayOfTheYears() =>
+        Assert.Equal("0001-01-01", Boleto.GetInfo("00198869700000000000000000000000000000000000", new Boleto.GetInfoOptions { AsOf = "0013-04-27" }).DueDate);
 }

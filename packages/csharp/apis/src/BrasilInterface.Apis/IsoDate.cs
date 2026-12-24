@@ -1,17 +1,13 @@
 using System.Globalization;
-using System.Text.RegularExpressions;
 
 namespace BrasilInterface.Apis;
 
 /// <summary>Calendar days as day numbers (DateOnly.DayNumber), with no time or time zone.</summary>
 internal static class IsoDate
 {
-    private static readonly Regex Shape = new(@"\A[0-9]{4}-[0-9]{2}-[0-9]{2}\z", RegexOptions.CultureInvariant);
-
     /// <summary>The day of an ISO date known to exist, or null (C-SIG-10).</summary>
     internal static int? ParseDay(string? value) =>
         value is not null
-            && Shape.IsMatch(value)
             && DateOnly.TryParseExact(value, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateOnly day)
                 ? day.DayNumber
                 : null;

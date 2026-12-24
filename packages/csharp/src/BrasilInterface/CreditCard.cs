@@ -6,7 +6,7 @@ namespace BrasilInterface;
 /// </summary>
 public static class CreditCard
 {
-    private static readonly Shape ShapeOf = new(" ", false, Digits.Decimal, [12, 13, 14, 15, 16, 17, 18, 19], "creditCard.R1");
+    private static readonly Shape ShapeOf = new(" ", false, Digits.Decimal, [12, 13, 14, 15, 16, 17, 18, 19]);
 
     /// <summary>True when the value has 12 to 19 digits after normalisation and passes the Luhn check (creditCard.R1 to R4). Never throws.</summary>
     public static bool IsValid(string? value) =>

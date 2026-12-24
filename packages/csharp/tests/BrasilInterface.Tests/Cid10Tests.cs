@@ -104,4 +104,15 @@ public class Cid10Tests
     [InlineData("1A00")]
     [InlineData(null)]
     public void GetReturnsNullForAnAbsentOrMalformedKey(string? value) => Assert.Null(Cid10.Get(value));
+
+    [Fact]
+    public void ParseRefusesALetterAfterTheFirstCharacter() =>
+        Assert.Equal("cid10.R1", Assert.Throws<BrasilInterfaceException>(() => Cid10.Parse("AB1")).Rule);
+
+    [Fact]
+    public void GetGivesNullForAnEmptyColumnAndTheTextOfAFilledOne()
+    {
+        Assert.Null(Cid10.Get("A000")!.Classif);
+        Assert.Equal("+", Cid10.Get("A065")!.Classif);
+    }
 }

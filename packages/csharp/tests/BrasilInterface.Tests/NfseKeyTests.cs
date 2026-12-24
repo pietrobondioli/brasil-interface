@@ -114,4 +114,11 @@ public class NfseKeyTests
         Assert.Equal(rule, e.Rule);
         Assert.Equal(rule, Thrown(() => NfseKey.GetInfo(value)).Rule);
     }
+
+    [Fact]
+    public void ALetterInTheFederalIdentifierBreaksRuleR5()
+    {
+        string key = new string('0', 8) + "1" + "000" + "A" + new string('0', 37);
+        Assert.Equal("nfseKey.R5", Assert.Throws<BrasilInterfaceException>(() => NfseKey.Parse(key)).Rule);
+    }
 }

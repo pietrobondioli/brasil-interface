@@ -10,7 +10,7 @@ public sealed record RegionInfo(string Code, string Name);
 public static class State
 {
     private const string Letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    private static readonly Shape CodeShape = new("", false, Digits.Decimal, [2], "state.R4");
+    private static readonly Shape CodeShape = new("", false, Digits.Decimal, [2]);
     private static readonly Shape RegionShape = new("", true, Letters, [], "state.R6");
 
     /// <summary>One row of the table. <see cref="Timezone"/> is null for AM.</summary>

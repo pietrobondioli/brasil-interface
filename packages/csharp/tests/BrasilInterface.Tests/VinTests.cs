@@ -60,4 +60,14 @@ public class VinTests
 
     [Fact]
     public void IsValidTakesNullOptionsAsNotGiven() => Assert.True(Vin.IsValid("1M8GDM9AXKP042788", null));
+
+    [Fact]
+    public void AnUnknownModeIsInvalidArgumentNamingTheMode()
+    {
+        BrasilInterfaceException e = Assert.Throws<BrasilInterfaceException>(() => Vin.IsValid("9BWZZZ377VT004251", new Vin.IsValidOptions { Mode = (Mode)99 }));
+        Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
+        Assert.Equal("vin.isValid", e.Function);
+        Assert.Equal("mode", e.Field);
+        Assert.Equal("C-OPT-2", e.Rule);
+    }
 }

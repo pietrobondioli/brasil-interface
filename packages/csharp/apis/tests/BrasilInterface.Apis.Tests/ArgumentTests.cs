@@ -36,6 +36,16 @@ public class ArgumentTests
     }
 
     [Fact]
+    public async Task AnIbgeCodeOver256CodePointsNamesItsFieldAndRule()
+    {
+        using var script = new Script();
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.GetMunicipalityAsync(new string('1', 257), null, script.Http));
+        Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
+        Assert.Equal(("code", "ibge.R2"), (error.Field, error.Rule));
+        Assert.Empty(script.Uris);
+    }
+
+    [Fact]
     public async Task TheSeriesCodeIsFromOneToTheLargestSafeInteger()
     {
         using var script = new Script(Script.Reply(200, "[]"), Script.Reply(200, "[]"));

@@ -55,6 +55,14 @@ public class BcbPtaxTests
     }
 
     [Fact]
+    public async Task ABulletinAtTheSameTimeAsTheLatestDoesNotReplaceIt()
+    {
+        const string sameTime = "{\"cotacaoCompra\":6.1,\"cotacaoVenda\":6.2,\"dataHoraCotacao\":\"2024-03-15 15:16:04.201\",\"tipoBoletim\":\"Fechamento PTAX\"}";
+        using var script = new Script(Script.Reply(200, "{\"value\":[" + Closing + "," + sameTime + "]}"));
+        Assert.Equal(new PtaxRate("2024-03-15", "USD", "4.9931", "4.9937"), await BcbPtax.GetRateAsync("USD", "2024-03-15", null, script.Http));
+    }
+
+    [Fact]
     public async Task AReplyWithoutAClosingBulletinIsNull()
     {
         using var script = new Script(Script.Reply(200, "{\"value\":[{\"tipoBoletim\":\"Intermediario\",\"dataHoraCotacao\":\"x\"}]}"));
@@ -96,12 +104,19 @@ public class BcbPtaxTests
         using var script = new Script();
         BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BcbPtax.GetRateAsync(new string('A', 257), "2024-03-15", null, script.Http));
         Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
+        Assert.Equal(("currency", "bcbPtax.R1"), (error.Field, error.Rule));
     }
 
     [Theory]
     [InlineData(null)]
     [InlineData("2024-02-30")]
     [InlineData("2024-3-15")]
+    [InlineData("2024-03-15 ")]
+    [InlineData(" 2024-03-15")]
+    [InlineData("+024-03-15")]
+    [InlineData("12024-03-15")]
+    [InlineData("2024-03-1")]
+    [InlineData("\u0662\u0660\u0662\u0664-03-15")]
     public async Task ADateThatIsNoRealDayIsInvalidInputNamingTheDate(string? date)
     {
         using var script = new Script();

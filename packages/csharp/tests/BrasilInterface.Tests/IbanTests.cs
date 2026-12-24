@@ -56,6 +56,13 @@ public class IbanTests
     [InlineData("PT1800360305000010009795493C1", "iban.R2")]
     [InlineData("BR1800360305000010009795493", "iban.R1")]
     [InlineData("", "iban.R1")]
+    [InlineData("BRA800360305000010009795493C1", "iban.R3")]
+    [InlineData("BR18X0360305000010009795493C1", "iban.R5")]
+    [InlineData("BR18003603X5000010009795493C1", "iban.R5")]
+    [InlineData("BR18003603050000X0009795493C1", "iban.R6")]
+    [InlineData("BR180036030500001000979549XC1", "iban.R7")]
+    [InlineData("BR1800360305000010009795493-1", "iban.R8")]
+    [InlineData("BR1800360305000010009795493C-", "iban.R9")]
     public void FormatParseAndGetInfoNameTheRuleTheValueBreaks(string value, string rule)
     {
         foreach (Func<string, object> call in new Func<string, object>[] { Iban.Format, Iban.Parse, Iban.GetInfo })
@@ -78,6 +85,7 @@ public class IbanTests
     [Theory]
     [InlineData("BR0000360305000010009795493C1", "iban.R3")]
     [InlineData("BR9800360305000010009795493C1", "iban.R4")]
+    [InlineData("BR9900360305000010009795493C1", "iban.R3")]
     public void GetInfoNamesTheCheckThatFailed(string value, string rule)
     {
         BrasilInterfaceException e = Thrown(() => Iban.GetInfo(value));

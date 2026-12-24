@@ -6,7 +6,7 @@ public sealed record IbanInfo(string Ispb, string Branch, string Account, string
 /// <summary>The Brazilian IBAN: BR, 25 digits, the account type and the holder, 29 characters (iban.R1 to iban.R7).</summary>
 public static class Iban
 {
-    private static readonly Shape ShapeOf = new(" ", true, Digits.AlnumUpper, [29], "iban.R1");
+    private static readonly Shape ShapeOf = new(" ", true, Digits.AlnumUpper, [29]);
     private const string MaskPattern = "dddd dddd dddd dddd dddd dddd dddd d";
 
     /// <summary>True when the value is a Brazilian IBAN with the right check pair and mod-97 check (iban.R1, R3, R4).</summary>

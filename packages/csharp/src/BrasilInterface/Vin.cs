@@ -10,7 +10,7 @@ public static class Vin
     private const string Years = "ABCDEFGHJKLMNPRSTVWXY123456789";
     private const string Letters = "ABCDEFGHJKLMNPRSTUVWXYZ";
     private const string LetterValues = "12345678123457923456789"; // vin.R8, one value per letter in Letters
-    private static readonly Shape ShapeOf = new(" ", true, Alphabet, [17], "vin.R1");
+    private static readonly Shape ShapeOf = new(" ", true, Alphabet, [17]);
     private static readonly int[] Weights = [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2];
 
     /// <summary>Options of <see cref="IsValid(string?, IsValidOptions?)"/>.</summary>

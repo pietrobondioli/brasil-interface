@@ -121,4 +121,10 @@ public class IsbnTests
         Assert.Equal(ErrorKind.InvalidInput, e.Kind);
         Assert.Equal("isbn.R1", e.Rule);
     }
+
+    [Theory]
+    [InlineData("978-0-8044-29")]
+    [InlineData("978 0 8044 29")]
+    public void ParseNamesTheLengthRuleWhenTheSeparatorsAreFine(string value) =>
+        Assert.Equal("isbn.R1", Assert.Throws<BrasilInterfaceException>(() => Isbn.Parse(value)).Rule);
 }

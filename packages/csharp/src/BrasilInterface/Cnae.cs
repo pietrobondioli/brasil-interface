@@ -8,7 +8,7 @@ public sealed record CnaeInfo(string Code, string Description);
 /// <summary>CNAE subclass codes: the 1,332 codes of the table, the NNNN-N/NN mask (cnae.R1 to R6).</summary>
 public static class Cnae
 {
-    private static readonly Shape ShapeOf = new(" ", false, "0123456789-/", [7, 9], "cnae.R1");
+    private static readonly Shape ShapeOf = new(" ", false, "0123456789-/", [7, 9]);
 
     private static readonly CnaeInfo[] Rows = CnaeCnaeData.Rows
         .Split('\n', StringSplitOptions.RemoveEmptyEntries)

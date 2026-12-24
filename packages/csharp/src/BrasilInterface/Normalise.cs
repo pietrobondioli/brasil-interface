@@ -9,8 +9,9 @@ internal sealed record Steps(string Symbol, string Alphabet, string Length);
 /// <summary>
 /// What normalisation keeps of one identifier, and the alphabet it must match (C-NORM-2..6). An empty <c>Lengths</c>
 /// allows any length. <c>Steps</c> names the rule of each step a wrong value breaks; without it every wrong value is <c>Rule</c>.
+/// A shape that only ever asks <c>Canonical</c> never reads <c>Rule</c>, so it has none.
 /// </summary>
-internal sealed record Shape(string Separators, bool Upper, string Alphabet, int[] Lengths, string Rule, Steps? Steps = null);
+internal sealed record Shape(string Separators, bool Upper, string Alphabet, int[] Lengths, string Rule = "", Steps? Steps = null);
 
 internal static class Normalise
 {

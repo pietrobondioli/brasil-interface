@@ -9,7 +9,7 @@ public sealed record ClassTribInfo(string Code, string Description, string Cst, 
 /// <summary>cClassTrib codes: the 173 codes of the table and the CST each one belongs to (classTrib.R1 to R3).</summary>
 public static class ClassTrib
 {
-    private static readonly Shape ShapeOf = new(" ", false, Digits.Decimal, [6], "classTrib.R1");
+    private static readonly Shape ShapeOf = new(" ", false, Digits.Decimal, [6]);
 
     /// <summary>One row of the table; the cells are split from the raw text on first use.</summary>
     private sealed record Row(string Code, string Description, string Cst, string ValidFrom, string? ValidUntil);

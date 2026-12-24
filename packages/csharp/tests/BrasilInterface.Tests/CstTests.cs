@@ -44,4 +44,22 @@ public class CstTests
         Assert.False(Cst.IsValid(null));
         Assert.False(Cst.IsValid(new string('0', 257)));
     }
+
+    [Theory]
+    [InlineData("00")]
+    [InlineData("02")]
+    [InlineData("10")]
+    [InlineData("15")]
+    [InlineData("20")]
+    [InlineData("30")]
+    [InlineData("40")]
+    [InlineData("41")]
+    [InlineData("50")]
+    [InlineData("51")]
+    [InlineData("53")]
+    [InlineData("60")]
+    [InlineData("61")]
+    [InlineData("70")]
+    [InlineData("90")]
+    public void EveryCodeOfTableBIsValidWithOriginZero(string code) => Assert.True(Cst.IsValid("0" + code));
 }

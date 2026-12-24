@@ -259,6 +259,85 @@ public class RuleTests
         Assert.Equal(field, error.Field);
     }
 
+    [Theory]
+    [MemberData(nameof(BrokenPixCodes))]
+    public void PixCodeReadingNamesTheRuleEachBrokenCodeBreaks(string code, string rule)
+    {
+        Assert.Equal(rule, Thrown(() => PixCode.GetInfo(code)).Rule);
+    }
+
+    public static TheoryData<string, string> BrokenPixCodes()
+    {
+        string pix = Tlv("00", "br.gov.bcb.pix") + Tlv("01", "chave@exemplo.com");
+        string good = Tlv("00", "01") + Tlv("26", pix) + "52040000" + "5303986" + "5802BR" + "5913Fulano de Tal" + "6008BRASILIA" + "62070503***";
+        string WithTemplate(string template) => good.Replace(Tlv("26", pix), Tlv("26", template), StringComparison.Ordinal);
+        string Code(string body) => Sign(body + "6304");
+        return new TheoryData<string, string>
+        {
+            { "0000", "pixCode.R6" },
+            { Code(good.Replace("Fulano", "Fulanó", StringComparison.Ordinal)), "pixCode.R2" },
+            { Code(good.Replace(Tlv("26", pix), Tlv("26", "abc"), StringComparison.Ordinal)), "pixCode.R4" },
+            { Code(good + "5802BR"), "pixCode.R5" },
+            { Code(good.Replace("000201", "000202", StringComparison.Ordinal)), "pixCode.R6" },
+            { Code(good.Replace("5303986", string.Empty, StringComparison.Ordinal)), "pixCode.R7" },
+            { good + "6304ABCD9900", "pixCode.R8" },
+            { good + "6304ZZZZ", "pixCode.R9" },
+            { good + "6304abcd", "pixCode.R10" },
+            { Code(WithTemplate(Tlv("01", "chave@exemplo.com"))), "pixCode.R11" },
+            { Code(good + Tlv("27", pix)), "pixCode.R12" },
+            { Code(WithTemplate(Tlv("00", "br.gov.bcb.pix"))), "pixCode.R13" },
+            { Code(WithTemplate(Tlv("00", "br.gov.bcb.pix") + Tlv("01", string.Empty))), "pixCode.R14" },
+            { Code(WithTemplate(Tlv("00", "br.gov.bcb.pix") + Tlv("01", "chave@exemplo.com") + Tlv("02", string.Empty))), "pixCode.R15" },
+            { Code(WithTemplate(Tlv("00", "br.gov.bcb.pix") + Tlv("25", "https://exemplo.com"))), "pixCode.R17" },
+            { Code(good.Replace("62070503***", Tlv("62", Tlv("05", new string('A', 30))), StringComparison.Ordinal)), "pixCode.R18" },
+            { Code(good.Replace("62070503***", Tlv("62", Tlv("05", string.Empty)), StringComparison.Ordinal)), "pixCode.R18" },
+            { Code(good + Tlv("54", "1234567890.123")), "pixCode.R21" },
+            { Code(good + Tlv("54", "+1.5")), "pixCode.R22" },
+            { Code(good.Replace("5303986", "5303840", StringComparison.Ordinal)), "pixCode.R23" },
+            { Code(good.Replace("5913Fulano de Tal", "5926" + new string('F', 26), StringComparison.Ordinal)), "pixCode.R24" },
+            { Code(good.Replace("6008BRASILIA", "6016BRASILIAXXXXXXXX", StringComparison.Ordinal)), "pixCode.R25" },
+            { Code(good + "6100"), "pixCode.R26" },
+            { Code(good + "0103123"), "pixCode.R27" },
+            { Code(WithTemplate(pix + Tlv("01", "outro@exemplo.com"))), "pixCode.R35" },
+            { Code(good.Replace("5303986", "5303840", StringComparison.Ordinal) + Tlv("54", "abc")), "pixCode.R21" },
+            { Code(WithTemplate(Tlv("00", "br.gov.bcb.pix")) + Tlv("54", "abc")), "pixCode.R13" },
+            { Code(good.Replace("000201", string.Empty, StringComparison.Ordinal)), "pixCode.R7" },
+            { Code(good.Replace("5303986", string.Empty, StringComparison.Ordinal) + Tlv("54", "abc")), "pixCode.R7" },
+        };
+    }
+
+    [Fact]
+    public void PixCodeReadingNamesTheRuleForNullAndLongText()
+    {
+        Assert.Equal("pixCode.R1", Thrown(() => PixCode.GetInfo(null)).Rule);
+        Assert.Equal("pixCode.R1", Thrown(() => PixCode.GetInfo(new string('a', 513))).Rule);
+    }
+
+    [Fact]
+    public void PixCodeBuildNamesTheRuleOfEachBadField()
+    {
+        PixCodeInput good = PixFields() with { Amount = "10.00", Txid = "ABC", Description = "Pedido 1" };
+        Assert.Equal("pixCode.R2", Thrown(() => PixCode.Build(good with { MerchantName = "Ação" })).Rule);
+        Assert.Equal("pixCode.R2", Thrown(() => PixCode.Build(good with { MerchantCity = "São Paulo" })).Rule);
+        Assert.Equal("pixCode.R2", Thrown(() => PixCode.Build(good with { Description = "Pedido ç" })).Rule);
+        Assert.Equal("pixCode.R24", Thrown(() => PixCode.Build(good with { MerchantName = new string('A', 26) })).Rule);
+        Assert.Equal("pixCode.R25", Thrown(() => PixCode.Build(good with { MerchantCity = new string('A', 16) })).Rule);
+        Assert.Equal("pixCode.R15", Thrown(() => PixCode.Build(good with { Description = new string('d', 73) })).Rule);
+        Assert.Equal("pixCode.R20", Thrown(() => PixCode.Build(good with { Txid = "a-b" })).Rule);
+        Assert.Equal("pixCode.R21", Thrown(() => PixCode.Build(good with { Amount = "abc" })).Rule);
+        Assert.Equal("pixCode.R22", Thrown(() => PixCode.Build(good with { Amount = "+123456789012" })).Rule);
+        Assert.Equal("pixCode.R16", Thrown(() => PixCode.Build(good with { PixKey = new string('k', 77), Description = new string('d', 72) })).Rule);
+    }
+
+    [Fact]
+    public void PixCodeTxidOf25CharactersIsTheLimitAndStaysInTheCode()
+    {
+        string code = PixCode.Build(PixFields() with { Txid = new string('A', 25) });
+        Assert.Equal(new string('A', 25), PixCode.GetInfo(code).Txid);
+    }
+
+    private static string Tlv(string id, string value) => id + value.Length.ToString("00", CultureInfo.InvariantCulture) + value;
+
     /// <summary>The CRC-16/CCITT-FALSE of a payload, written out here so the tests do not reuse the library's own.</summary>
     private static string Sign(string body)
     {

@@ -95,4 +95,16 @@ public class CertidaoTests
         Assert.Equal(ErrorKind.InvalidInput, e.Kind);
         Assert.Equal("certidao.R1", e.Rule);
     }
+
+    [Fact]
+    public void GetInfoKeepsACheckDigitBelowTenWithItsZero() =>
+        Assert.Equal("07", Certidao.GetInfo("1234562000002807").CheckDigits);
+
+    [Fact]
+    public void ALetterIsNotSkippedAsASeparator()
+    {
+        BrasilInterfaceException e = Assert.Throws<BrasilInterfaceException>(() => Certidao.Parse("123456e2000002807"));
+        Assert.Equal(ErrorKind.InvalidInput, e.Kind);
+        Assert.Equal("certidao.R1", e.Rule);
+    }
 }
