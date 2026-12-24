@@ -67,6 +67,21 @@ void main() {
     });
   });
 
+  test('a field that is not text is pixCode.R34 naming it', () {
+    const req =
+        '{"fn": "pixCode.build", "args": [{"pixKey": "k", "merchantName": "n", '
+        '"merchantCity": "c", "amount": 1}]}';
+    expect(respond(req), {
+      'error': {
+        'kind': 'invalid_argument',
+        'function': 'pixCode.build',
+        'message': isNotEmpty,
+        'rule': 'pixCode.R34',
+        'field': 'amount',
+      },
+    });
+  });
+
   test('options that are not a JSON object are invalid_argument', () {
     for (final options in ['"x"', '1', '[1]']) {
       expect(
