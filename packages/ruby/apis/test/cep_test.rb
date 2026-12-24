@@ -20,6 +20,16 @@ class ApisCepTest < Minitest::Test
     assert_equal ["https://viacep.com.br/ws/01001000/json/"], requests
   end
 
+  def test_a_city_over_256_code_points_is_invalid_input_before_any_request
+    requests = with_reply(ok("[]")) do |seen|
+      error = assert_raises(ApiError) { Cep.get_info_by_address("SP", "x" * 257, "Paulista") }
+      assert_equal [:invalid_input, "cep.R13", "city"], [error.kind, error.rule, error.field]
+      seen
+    end
+
+    assert_empty requests
+  end
+
   def test_an_unknown_provider_is_invalid_argument_before_any_request
     error = with_reply(ok("{}")) { assert_raises(ApiError) { Cep.get_address_info("01001000", provider: :cepAberto) } }
 

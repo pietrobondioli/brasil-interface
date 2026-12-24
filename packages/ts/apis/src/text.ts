@@ -1,4 +1,4 @@
-import { badArgument } from "./errors.js";
+import { badArgument, badInput } from "./errors.js";
 
 // Unicode White_Space (C-NORM-2), listed on purpose: String.prototype.trim also strips U+FEFF.
 const WS = "\\t-\\r \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000";
@@ -28,6 +28,17 @@ export function wellFormed(value: string): boolean {
   return !LONE_SURROGATE.test(value);
 }
 
+/**
+ * The text of an identifier, or `invalid_input` under `rule` for a value that is not a string or has a lone surrogate.
+ * The caller checks `withinCap` first: an over-length value names the domain rule of its parameter (DEC-345).
+ */
+export function textOf(fn: string, field: string, rule: string, value: unknown): string {
+  if (typeof value !== "string" || !wellFormed(value)) {
+    throw badInput(fn, field, rule, `${field} is not valid text`);
+  }
+  return value;
+}
+
 /** The canonical UF, or `invalid_argument` (C-NORM-9). */
 export function ufOf(fn: string, value: unknown): string {
   const code = trimmed(value);
@@ -38,12 +49,12 @@ export function ufOf(fn: string, value: unknown): string {
   return uf;
 }
 
-/** A code of seven ASCII digits once its spaces are removed, or `invalid_argument` (ibge.R2, C-NORM-3). */
+/** A code of seven ASCII digits, or `invalid_argument` (ibge.R2); `invalid_input` for a value that is not text. */
 export function codeOf(fn: string, value: unknown): string {
   if (!withinCap(value)) {
     throw badArgument(fn, "code", "ibge.R2", "code is over 256 code points");
   }
-  const code = trimmed(value).replaceAll(" ", "");
+  const code = trimmed(textOf(fn, "code", "C-NORM-1", value)).replaceAll(" ", "");
   if (!SEVEN_DIGITS.test(code)) {
     throw badArgument(fn, "code", "ibge.R2", "code is not 7 digits");
   }

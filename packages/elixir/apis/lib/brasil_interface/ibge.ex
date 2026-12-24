@@ -219,27 +219,31 @@ defmodule BrasilInterface.Ibge do
     }
   end
 
-  # A code of seven ASCII digits, or invalid_argument (ibge.R2).
+  # A code of seven ASCII digits, or invalid_argument (ibge.R2). Over 256 code points is invalid_argument
+  # (ibge.R2), and not text or not UTF-8 is invalid_input, both before any other check (DEC-342, DEC-345).
   defp code_arg(function, value) do
-    if Text.over_cap?(value) do
-      {:error,
-       Error.bad_argument(
-         function,
-         "code",
-         "ibge.R2",
-         "#{function}: code is over 256 code points"
-       )}
-    else
-      code =
-        value
-        |> Text.trim()
-        |> String.replace(" ", "")
+    cond do
+      Text.over_cap?(value) ->
+        {:error,
+         Error.bad_argument(
+           function,
+           "code",
+           "ibge.R2",
+           "#{function}: code is over 256 code points"
+         )}
 
-      if String.match?(code, ~r/\A[0-9]{7}\z/),
-        do: {:ok, code},
-        else:
-          {:error,
-           Error.bad_argument(function, "code", "ibge.R2", "#{function}: code is not 7 digits")}
+      not is_binary(value) or not String.valid?(value) ->
+        {:error,
+         Error.bad_input(function, "code", "C-NORM-1", "#{function}: code is not valid text")}
+
+      true ->
+        code = value |> Text.trim() |> String.replace(" ", "")
+
+        if String.match?(code, ~r/\A[0-9]{7}\z/),
+          do: {:ok, code},
+          else:
+            {:error,
+             Error.bad_argument(function, "code", "ibge.R2", "#{function}: code is not 7 digits")}
     end
   end
 end

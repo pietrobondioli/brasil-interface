@@ -195,6 +195,9 @@ func wrongCepRule(key string) string {
 
 // termOf is a city or a street, trimmed, when it is valid text with at least three characters (cep.R13, C-NORM-1).
 func termOf(function, field, value string) (string, error) {
+	if client.OverCap(value) {
+		return "", client.Refuse(function, apis.KindInvalidInput, field, "cep.R13", field+" is over 256 code points")
+	}
 	if !utf8.ValidString(value) {
 		return "", client.Refuse(function, apis.KindInvalidInput, field, "C-NORM-1", field+" is not valid text")
 	}

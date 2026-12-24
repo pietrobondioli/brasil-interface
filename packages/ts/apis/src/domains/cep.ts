@@ -1,7 +1,7 @@
 import { badArgument, badInput } from "../errors.js";
 import { type Client, type ClientOptions, clientOf, getJson, recordOr404 } from "../http.js";
 import { Item, listOf, mismatch } from "../reply.js";
-import { trimmed, ufOf, wellFormed, withinCap } from "../text.js";
+import { textOf, trimmed, ufOf, withinCap, wellFormed } from "../text.js";
 
 /** A Brazilian address by CEP (ViaCEP or BrasilAPI). Only the fields both providers give (DEC-159). */
 export interface CepAddress {
@@ -37,7 +37,7 @@ function cepOf(fn: string, value: unknown): string {
   if (!withinCap(value)) {
     throw badInput(fn, "cep", "cep.R1", "cep is over 256 code points");
   }
-  const key = trimmed(value).replace(SEPARATORS, "");
+  const key = trimmed(textOf(fn, "cep", "C-NORM-1", value)).replace(SEPARATORS, "");
   if (!EIGHT_DIGITS.test(key)) {
     const rule = SYMBOL.test(key) ? "cep.R2" : LETTER.test(key) ? "cep.R3" : "cep.R1";
     throw badInput(fn, "cep", rule, "cep is not 8 digits");
@@ -55,7 +55,10 @@ function digitsOf(fn: string, value: string): string {
 
 /** A search term once trimmed, or `invalid_input` when it is shorter than three characters (cep.R13). */
 function termOf(fn: string, field: string, value: unknown): string {
-  if (typeof value === "string" && !wellFormed(value)) {
+  if (!withinCap(value)) {
+    throw badInput(fn, field, "cep.R13", `${field} is over 256 code points`);
+  }
+  if (typeof value !== "string" || !wellFormed(value)) {
     throw badInput(fn, field, "C-NORM-1", `${field} is not valid text`);
   }
   const term = trimmed(value);

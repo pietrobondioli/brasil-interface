@@ -10,6 +10,8 @@ made, in order and nothing else, or with what went wrong (contract-format, netwo
 Fixtures are spec/domains/<domain>/fixtures/<name>.json, and the `fixtures` of tools/replay/cases/<domain>.json:
 error replies no recording shows. Those also use two forms the spec fixtures do not have:
 - response {"close": true} drops the connection with no reply; {"delay": 2, ...} replies after 2 seconds;
+- response {"raw": {"head": hex, "fill": hex, "count": n, "tail": hex}} sends bytes no text body can carry
+  (invalid UTF-8) or a body over 10 MiB: the head, n copies of the fill byte, then the tail;
 - the header value "http-date+30" becomes the HTTP date 30 seconds from now, "rfc850-date+30" and "asctime-date+30"
   the same date in the two old formats of RFC 9110.
 
@@ -33,14 +35,32 @@ DATE_FORMATS = {
 }
 
 
+class RawBody(TypedDict):
+    """Bytes a text body cannot carry: hex `head`, then `count` copies of hex `fill`, then hex `tail`."""
+
+    head: NotRequired[str]
+    fill: NotRequired[str]
+    count: NotRequired[int]
+    tail: NotRequired[str]
+
+
 class Response(TypedDict):
     """One reply."""
 
     status: NotRequired[int]
     headers: NotRequired[dict[str, str]]
     body: NotRequired[object]
+    raw: NotRequired[RawBody]
     close: NotRequired[bool]
     delay: NotRequired[float]
+
+
+def raw_bytes(raw: RawBody) -> bytes:
+    """Return a raw body: the head, `count` copies of the fill, then the tail."""
+    head = bytes.fromhex(raw.get("head", ""))
+    fill = bytes.fromhex(raw.get("fill", ""))
+    tail = bytes.fromhex(raw.get("tail", ""))
+    return head + fill * raw.get("count", 0) + tail
 
 
 class Exchange(TypedDict):
@@ -121,9 +141,12 @@ class Handler(BaseHTTPRequestHandler):
             self.close_connection = True
             return
         time.sleep(response.get("delay", 0))
-        body = response.get("body", "")
-        text = body if isinstance(body, str) else json.dumps(body, ensure_ascii=False)
-        payload = text.encode("utf-8")
+        if "raw" in response:
+            payload = raw_bytes(response["raw"])
+        else:
+            body = response.get("body", "")
+            text = body if isinstance(body, str) else json.dumps(body, ensure_ascii=False)
+            payload = text.encode("utf-8")
         self.send_response(response.get("status", 200))
         for name, value in response.get("headers", {}).items():
             self.send_header(name, header_value(value))

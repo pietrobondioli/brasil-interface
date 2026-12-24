@@ -18,11 +18,26 @@ final class Http
     /** Printable ASCII and not only spaces: curl sends a line break as it is, which starts another header (C-NET-2). */
     private const USER_AGENT = '/\A *[!-~][ -~]*\z/';
     private const SECONDS = '/\A[0-9]+\z/';
+    /** The body limit of a 2xx or 404 reply, before decoding (DEC-340). */
+    private const MAX_BODY = 10485760;
+    /** The longest wait a Retry-After gives, in whole seconds (DEC-343). */
+    private const MAX_WAIT = 2147483647;
+    /**
+     * An absolute http or https URL: the scheme in ASCII letters of any case (DEC-349), a host that is a name (an underscore
+     * allowed, DEC-350) or an IPv6 literal, a port, and a path with no query or fragment (C-NET-2).
+     */
+    private const BASE_URL = '/\A((?i:https?)):\/\/(\[[0-9A-Fa-f:.]+\]|[^\/?#:@%\[\]\\\\]+)(?::([1-9][0-9]{0,4}))?(\/[^?#]*)?\z/';
+    /** A path segment that is a dot segment, `.`, `..` or their encoded forms (DEC-348). */
+    private const DOT_SEGMENT = '/\A(?:\.|%2[eE]){1,2}\z/';
+    /** The characters an HTTP library refuses, and a % not followed by two hex digits (DEC-348). */
+    private const REFUSED = '/["<>\\\\^`{|}\[\]]|%(?![0-9A-Fa-f]{2})/';
+    // A host has no brackets but an IPv6 literal, which keeps them. A host has no % (DEC-350).
+    private const REFUSED_HOST = '/["<>\\\\^`{|}]/';
     private const DAY = 'Mon|Tue|Wed|Thu|Fri|Sat|Sun';
     private const DAY_LONG = 'Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday';
     private const MONTH = 'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec';
-    /** hh:mm:ss, with a leap second (RFC 9110, section 5.6.7). */
-    private const TIME = '(?<time>(?:[01][0-9]|2[0-3]):[0-5][0-9]:(?:[0-5][0-9]|60))';
+    /** hh:mm:ss. A leap second (60) is refused: it names no instant (DEC-344). */
+    private const TIME = '(?<time>(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9])';
     /** The three forms of an HTTP date: `Sun, 06 Nov 1994`, `Sunday, 06-Nov-94` and `Sun Nov  6 1994`, each with GMT or without. */
     private const HTTP_DATES = [
         '/\A(?:' . self::DAY . '), (?<day>[0-9]{2}) (?<month>' . self::MONTH . ') (?<year>[0-9]{4}) ' . self::TIME . ' GMT\z/',
@@ -72,22 +87,40 @@ final class Http
     }
 
     /**
-     * An absolute http or https URL with a host, well formed (C-NET-2). FILTER_VALIDATE_URL refuses a URL with no host
-     * (`https:host`, `https:///host`, `https://`) and a space in a host, but takes `http://h?` and `http://h#`, whose
-     * query or fragment would swallow the path. So the characters are checked here too, with the scheme and the port.
+     * An absolute http or https URL with a host, printable ASCII, no backslash, user info, query or fragment, no dot segment in its
+     * path, and a port of 1 to 65535 (C-NET-2, DEC-348, DEC-350).
      */
     private static function isAbsoluteHttp(string $url): bool
     {
-        if (
-            \preg_match('/\A[!-~]+\z/', $url) !== 1
-            || \strpbrk($url, '?#') !== false
-            || \filter_var($url, FILTER_VALIDATE_URL) === false
-        ) {
+        if (\preg_match('/\A[!-~]+\z/', $url) !== 1 || \str_contains($url, '\\') || \preg_match(self::BASE_URL, $url, $m) !== 1) {
             return false;
         }
+        foreach (\explode('/', $m[4] ?? '') as $segment) {
+            if (\preg_match(self::DOT_SEGMENT, $segment) === 1) {
+                return false;
+            }
+        }
 
-        return \in_array(\strtolower((string) \parse_url($url, PHP_URL_SCHEME)), ['http', 'https'], true)
-            && \parse_url($url, PHP_URL_PORT) !== 0;
+        return ($m[3] ?? '') === '' || (int) $m[3] <= 65535;
+    }
+
+    /**
+     * The base URL as the request sends it: the characters an HTTP library refuses are percent-encoded, so the service gets
+     * the same target in every language (DEC-348). An IPv6 literal keeps its brackets. The URL is checked by client().
+     */
+    private static function wire(string $root): string
+    {
+        // client() has checked the URL, so the match holds; the defaults only keep the list complete.
+        \preg_match(self::BASE_URL, $root, $m);
+        [, $scheme, $host, $port, $path] = $m + ['', '', '', '', ''];
+        $portPart = $port === '' ? '' : ':' . $port;
+
+        return $scheme . '://' . self::encode($host, self::REFUSED_HOST) . $portPart . self::encode($path, self::REFUSED);
+    }
+
+    private static function encode(string $text, string $pattern): string
+    {
+        return (string) \preg_replace_callback($pattern, static fn(array $c): string => \sprintf('%%%02X', \ord($c[0][0])), $text);
     }
 
     /**
@@ -172,7 +205,11 @@ final class Http
         try {
             $reply = self::send($client, $path);
         } catch (BrasilInterfaceApiException $e) {
-            return $e;
+            if ($e->kind === ApiErrorKind::Network || $e->kind === ApiErrorKind::Timeout) {
+                return $e;
+            }
+
+            throw $e;
         }
         if ($reply->status === 429) {
             throw new BrasilInterfaceApiException(
@@ -206,7 +243,7 @@ final class Http
     /** The request itself. Only a network error or a timeout is raised here; every status comes back. */
     private static function send(Client $client, string $path): Reply
     {
-        $url = $client->baseUrl . $path;
+        $url = self::wire($client->baseUrl) . $path;
         if (self::$transport !== null) {
             return (self::$transport)($url, $client);
         }
@@ -214,32 +251,73 @@ final class Http
         return self::curl($client, $url);
     }
 
-    /** One request with curl. The timeout covers the whole transfer, body included (C-NET-2); redirects are not followed (C-NET-6). */
+    /**
+     * One request with curl. The timeout covers the whole transfer, body included (C-NET-2); redirects are not followed (C-NET-6).
+     * Only a 2xx or 404 body is kept, up to the limit; any other body is read and dropped (DEC-340). A 2xx or 404 body that is
+     * not UTF-8 is upstream (DEC-341).
+     */
     private static function curl(Client $client, string $url): Reply
     {
-        $retryAfter = null;
+        /** @var list<string> $retryAfter */
+        $retryAfter = [];
+        $headersDone = false;
+        $body = '';
+        $tooBig = false;
         $curl = \curl_init($url);
         \curl_setopt_array($curl, [
-            CURLOPT_RETURNTRANSFER => true,
             CURLOPT_FOLLOWLOCATION => false,
             CURLOPT_HTTPHEADER => ['accept: application/json'],
             CURLOPT_USERAGENT => $client->userAgent,
             CURLOPT_TIMEOUT_MS => $client->timeoutMs,
-            CURLOPT_HEADERFUNCTION => static function (\CurlHandle $handle, string $line) use (&$retryAfter): int {
+            CURLOPT_HEADERFUNCTION => static function (\CurlHandle $handle, string $line) use (&$retryAfter, &$headersDone): int {
                 if (\stripos($line, 'retry-after:') === 0) {
-                    $retryAfter = \rtrim(\substr($line, 12), "\r\n");
+                    $retryAfter[] = \rtrim(\substr($line, 12), "\r\n");
                 }
+                if (\trim($line) !== '') {
+                    return \strlen($line);
+                }
+                // The headers are in. A reply that is not read ends the transfer here, so its body costs nothing (DEC-340).
+                $headersDone = true;
+                $status = \curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
 
-                return \strlen($line);
+                return $status >= 200 && !self::readsBody($status) ? 0 : \strlen($line);
+            },
+            CURLOPT_WRITEFUNCTION => static function (\CurlHandle $handle, string $chunk) use (&$body, &$tooBig): int {
+                if (\strlen($body) + \strlen($chunk) > self::MAX_BODY) {
+                    $tooBig = true;
+
+                    return 0;
+                }
+                $body .= $chunk;
+
+                return \strlen($chunk);
             },
         ]);
-        $body = \curl_exec($curl);
-        if (!\is_string($body)) {
+        $done = \curl_exec($curl);
+        $status = \curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+        // One Retry-After header is read; two or more give no wait (DEC-343).
+        $retryAfterHeader = \count($retryAfter) === 1 ? $retryAfter[0] : null;
+        if ($headersDone && $status >= 200 && !self::readsBody($status)) {
+            return new Reply($status, '', $retryAfterHeader);
+        }
+        if ($tooBig) {
+            throw self::upstream($client->fn, 'reply body is over 10 MiB');
+        }
+        if ($done !== true) {
             $kind = \curl_errno($curl) === CURLE_OPERATION_TIMEDOUT ? ApiErrorKind::Timeout : ApiErrorKind::Network;
             throw new BrasilInterfaceApiException($kind, $client->fn, "{$client->fn}: {$kind->value}", rule: 'C-ERR-2');
         }
+        if (self::readsBody($status) && \preg_match('//u', $body) !== 1) {
+            throw self::upstream($client->fn, 'reply body is not UTF-8');
+        }
 
-        return new Reply(\curl_getinfo($curl, CURLINFO_RESPONSE_CODE), $body, $retryAfter);
+        return new Reply($status, $body, $retryAfterHeader);
+    }
+
+    /** Whether the body of a reply with this status is read: a 2xx, and a 404 that can carry the reason (DEC-340). */
+    private static function readsBody(int $status): bool
+    {
+        return ($status >= 200 && $status < 300) || $status === 404;
     }
 
     /** Seconds a Retry-After header asks for, as seconds or as a date (C-NET-3); null for text in neither. A date in the past gives 0. */
@@ -250,11 +328,18 @@ final class Http
         }
         $text = \trim($header, " \t");
         if (\preg_match(self::SECONDS, $text) === 1) {
-            return (int) $text;
+            // Leading zeros do not count. More digits than the cap holds, or a count above it, gives no value (DEC-343).
+            $digits = \ltrim($text, '0');
+
+            return \strlen($digits) <= 10 && (int) $digits <= self::MAX_WAIT ? (int) $digits : null;
         }
         $at = self::httpDate($text);
+        if ($at === null) {
+            return null;
+        }
+        $wait = \max(0, $at - \time());
 
-        return $at === null ? null : \max(0, $at - \time());
+        return $wait > self::MAX_WAIT ? null : $wait;
     }
 
     /**

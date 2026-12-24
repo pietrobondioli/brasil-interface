@@ -33,9 +33,8 @@ module BrasilInterface
 
     # The indicator without its C-NORM-2 spaces: text of 256 code points at most, and not empty (R1).
     def indicator_of(fn, value)
-      unless value.is_a?(String) && Apis::Text.within_cap?(value) && !Apis::Http.text(value).nil?
-        raise ApiError.new(:invalid_input, fn, "bcbFocus.R1", "#{fn}: indicator is not valid text", field: "indicator")
-      end
+      raise ApiError.bad_argument(fn, "indicator", "bcbFocus.R1", "indicator is over 256 code points") unless Apis::Text.within_cap?(value)
+      raise ApiError.new(:invalid_input, fn, "bcbFocus.R1", "#{fn}: indicator is not valid text", field: "indicator") if Apis::Http.text(value).nil?
 
       text = Apis::Text.trimmed(value)
       raise ApiError.bad_argument(fn, "indicator", "bcbFocus.R1", "indicator is empty") if text.empty?

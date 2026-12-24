@@ -31,11 +31,11 @@ final class Text {
   }
 
   /**
-   * C-NORM-1: false when the text has a lone surrogate, which is not valid UTF-8. Null is well
-   * formed.
+   * C-NORM-1: false when the text has a lone surrogate, which is not valid UTF-8. Callers check
+   * null first.
    */
-  static boolean wellFormed(@Nullable String value) {
-    return value == null || StandardCharsets.UTF_8.newEncoder().canEncode(value);
+  static boolean wellFormed(String value) {
+    return StandardCharsets.UTF_8.newEncoder().canEncode(value);
   }
 
   /** The value without the C-NORM-2 spaces at its ends, or empty when it is null. */
@@ -53,10 +53,16 @@ final class Text {
     return uf;
   }
 
-  /** A code of seven ASCII digits, or {@code invalid_argument} naming {@code fn} (ibge.R2). */
+  /**
+   * A code of seven ASCII digits, or {@code invalid_argument} naming {@code fn} (ibge.R2). A value
+   * that is not text, or not valid UTF-8, is {@code invalid_input} first (C-NORM-1, DEC-342).
+   */
   static String codeOf(String fn, @Nullable String value) {
     if (!withinCap(value)) {
       throw Http.invalidArgument(fn, "code", "ibge.R2", fn + ": code is over 256 code points");
+    }
+    if (value == null || !wellFormed(value)) {
+      throw Http.invalidInput(fn, "code", "C-NORM-1", fn + ": code is not valid text");
     }
     String code = trimmed(value).replace(" ", "");
     if (!SEVEN_DIGITS.matcher(code).matches()) {

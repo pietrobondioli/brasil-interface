@@ -101,15 +101,35 @@ void main() {
       },
     );
 
-    test('a currency over 256 code points, or with a lone surrogate', () async {
-      final server = await serve();
-      for (final bad in ['A' * 257, 'U\uD800D']) {
+    test(
+      'a currency over 256 code points is invalid_argument (bcbPtax.R1)',
+      () async {
+        final server = await serve();
         final e = await failure(
-          bcb_ptax.getRate(bad, '2024-03-15', baseUrl: server.url.toString()),
+          bcb_ptax.getRate(
+            'A' * 257,
+            '2024-03-15',
+            baseUrl: server.url.toString(),
+          ),
         );
-        expect(e.kind, ErrorKind.invalidInput);
+        expect(e.kind, ErrorKind.invalidArgument);
+        expect(e.rule, 'bcbPtax.R1');
         expect(e.field, 'currency');
-      }
+        expect(server.targets, isEmpty);
+      },
+    );
+
+    test('a currency with a lone surrogate is invalid_input', () async {
+      final server = await serve();
+      final e = await failure(
+        bcb_ptax.getRate(
+          'U\uD800D',
+          '2024-03-15',
+          baseUrl: server.url.toString(),
+        ),
+      );
+      expect(e.kind, ErrorKind.invalidInput);
+      expect(e.field, 'currency');
       expect(server.targets, isEmpty);
     });
 
@@ -272,19 +292,28 @@ void main() {
     });
 
     test(
-      'an indicator over 256 code points, or with a lone surrogate',
+      'an indicator over 256 code points is invalid_argument (bcbFocus.R1)',
       () async {
         final server = await serve();
-        for (final bad in ['x' * 257, 'IPCA\uD800']) {
-          final e = await failure(
-            bcb_focus.getExpectations(bad, baseUrl: server.url.toString()),
-          );
-          expect(e.kind, ErrorKind.invalidInput);
-          expect(e.field, 'indicator');
-        }
+        final e = await failure(
+          bcb_focus.getExpectations('x' * 257, baseUrl: server.url.toString()),
+        );
+        expect(e.kind, ErrorKind.invalidArgument);
+        expect(e.rule, 'bcbFocus.R1');
+        expect(e.field, 'indicator');
         expect(server.targets, isEmpty);
       },
     );
+
+    test('an indicator with a lone surrogate is invalid_input', () async {
+      final server = await serve();
+      final e = await failure(
+        bcb_focus.getExpectations('IPCA\uD800', baseUrl: server.url.toString()),
+      );
+      expect(e.kind, ErrorKind.invalidInput);
+      expect(e.field, 'indicator');
+      expect(server.targets, isEmpty);
+    });
 
     test('a row of another shape is upstream', () async {
       final cases = <String>[

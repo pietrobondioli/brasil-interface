@@ -140,7 +140,8 @@ impl From<RawCnae> for CnaeSubclass {
     }
 }
 
-/// A code of 7 ASCII digits once its spaces are removed (`ibge.R2`, C-NORM-3).
+/// A code of 7 ASCII digits (`ibge.R2`). Over 256 code points, counted before the trim, is refused
+/// under the same rule.
 fn code_of(function: &'static str, value: &str) -> Result<String, ApiError> {
     if !within_cap(value) {
         let message = "code is over 256 code points";

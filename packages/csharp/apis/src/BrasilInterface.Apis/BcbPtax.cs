@@ -57,14 +57,14 @@ public static class BcbPtax
     /// <summary>The currency code (bcbPtax.R1): text of at most 256 code points, trimmed, and three ASCII letters, in upper case.</summary>
     private static string CurrencyOf(string? value)
     {
+        if (!Text.WithinCap(value))
+        {
+            throw BrasilInterfaceApiException.BadArgument(Fn, "currency", "bcbPtax.R1", "currency is over 256 code points");
+        }
+
         if (value is null || !Text.WellFormed(value))
         {
             throw BrasilInterfaceApiException.BadInput(Fn, "currency", "bcbPtax.R1", "currency is not valid text");
-        }
-
-        if (!Text.WithinCap(value))
-        {
-            throw BrasilInterfaceApiException.BadInput(Fn, "currency", "bcbPtax.R1", "currency is over 256 code points");
         }
 
         string code = Text.Trimmed(value);

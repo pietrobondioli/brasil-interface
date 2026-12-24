@@ -55,7 +55,7 @@ void main() {
     },
   );
 
-  test('a cep over 256 code points is invalid_input (C-NORM-8)', () async {
+  test('a cep over 256 code points is invalid_input (cep.R1)', () async {
     await expectLater(
       cep.getAddressInfo('1' * 257),
       throwsA(

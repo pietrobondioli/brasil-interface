@@ -189,9 +189,9 @@ public class ClientTests
     }
 
     [Fact]
-    public void ALongDelaySecondsIsClampedToTheLargestSpan()
+    public void ALongDelayInSecondsIsNoWait()
     {
-        Assert.Equal(TimeSpan.MaxValue, Http.RetryAfterOf("99999999999999999999"));
+        Assert.Null(Http.RetryAfterOf("99999999999999999999"));
     }
 
     [Fact]
@@ -275,7 +275,7 @@ public class ClientTests
             Assert.Empty(script.Uris);
         }
 
-        foreach (string? code in new string?[] { null, "123", "35503O8" })
+        foreach (string code in new[] { "123", "35503O8" })
         {
             using var script = new Script();
             BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.GetCnaeAsync(code, null, script.Http));

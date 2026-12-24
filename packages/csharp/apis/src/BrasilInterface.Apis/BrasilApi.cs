@@ -295,7 +295,7 @@ public static class BrasilApi
             throw BrasilInterfaceApiException.BadArgument(fn, field, rule, $"{field} is over 256 code points");
         }
 
-        if (!Text.WellFormed(value))
+        if (value is null || !Text.WellFormed(value))
         {
             throw BrasilInterfaceApiException.BadInput(fn, field, "C-NORM-1", $"{field} is not valid text");
         }
@@ -316,7 +316,7 @@ public static class BrasilApi
             throw BrasilInterfaceApiException.BadArgument(fn, "domain", "brasilApi.R16", "domain is over 256 code points");
         }
 
-        if (!Text.WellFormed(value))
+        if (value is null || !Text.WellFormed(value))
         {
             throw BrasilInterfaceApiException.BadInput(fn, "domain", "C-NORM-1", "domain is not valid text");
         }

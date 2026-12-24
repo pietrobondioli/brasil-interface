@@ -75,7 +75,7 @@ class ApisEvalTest < Minitest::Test
       run_line('{"fn":"ibge.listStates","args":["x"]}'))
   end
 
-  def test_a_city_that_is_not_text_is_refused_by_the_rule_of_the_city
-    assert_equal "cep.R13", run_line('{"fn":"cep.getInfoByAddress","args":["SP",5,"Paulista"]}').dig("error", "rule")
+  def test_a_city_that_is_not_text_is_refused_by_the_text_rule
+    assert_equal "C-NORM-1", run_line('{"fn":"cep.getInfoByAddress","args":["SP",5,"Paulista"]}').dig("error", "rule")
   end
 end

@@ -16,8 +16,10 @@ ORDER = "$orderby=Data%20desc,DataReferencia%20desc&$format=json"
 
 def indicator_of(raw: object) -> str:
     """bcbFocus.R1: a string of at most 256 code points, valid text, trimmed, not empty; case is kept."""
-    if not isinstance(raw, str) or len(raw) > CAP:
+    if not isinstance(raw, str):
         raise RefError(kind="invalid_input")
+    if len(raw) > CAP:  # C-NORM-8: over the cap is the malformed kind of the parameter (DEC-345)
+        raise RefError(kind="invalid_argument")
     try:
         raw.encode("utf-8")
     except UnicodeEncodeError:  # a lone surrogate is not text (C-NORM-1)

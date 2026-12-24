@@ -61,14 +61,14 @@ public static class BcbFocus
     /// <summary>The indicator after trim (bcbFocus.R1): text of at most 256 code points, and not empty.</summary>
     private static string IndicatorOf(string? value)
     {
+        if (!Text.WithinCap(value))
+        {
+            throw BrasilInterfaceApiException.BadArgument(Fn, "indicator", "bcbFocus.R1", "indicator is over 256 code points");
+        }
+
         if (value is null || !Text.WellFormed(value))
         {
             throw BrasilInterfaceApiException.BadInput(Fn, "indicator", "bcbFocus.R1", "indicator is not valid text");
-        }
-
-        if (!Text.WithinCap(value))
-        {
-            throw BrasilInterfaceApiException.BadInput(Fn, "indicator", "bcbFocus.R1", "indicator is over 256 code points");
         }
 
         string text = Text.Trimmed(value);

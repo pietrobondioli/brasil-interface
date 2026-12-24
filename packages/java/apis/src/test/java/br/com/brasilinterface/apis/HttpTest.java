@@ -133,17 +133,19 @@ class HttpTest {
 
   @Test
   void retryAfterTakesTheDeltaSecondsAndTheHttpDateForms() {
-    assertEquals(Duration.ofSeconds(30), Http.retryAfterOf("30").orElseThrow());
-    assertEquals(Duration.ofSeconds(30), Http.retryAfterOf(" \t30\t ").orElseThrow());
-    assertEquals(Duration.ZERO, Http.retryAfterOf("Wed, 21 Oct 2015 07:28:00 GMT").orElseThrow());
+    assertEquals(Duration.ofSeconds(30), RetryAfter.retryAfterOf("30").orElseThrow());
+    assertEquals(Duration.ofSeconds(30), RetryAfter.retryAfterOf(" \t30\t ").orElseThrow());
     assertEquals(
-        Duration.ZERO, Http.retryAfterOf("Wednesday, 21-Oct-15 07:28:00 GMT").orElseThrow());
-    assertEquals(Duration.ZERO, Http.retryAfterOf("Wed Oct  7 07:28:00 2015").orElseThrow());
-    assertTrue(Http.retryAfterOf("Monday, 06-Nov-45 08:49:37 GMT").orElseThrow().isPositive());
+        Duration.ZERO, RetryAfter.retryAfterOf("Wed, 21 Oct 2015 07:28:00 GMT").orElseThrow());
+    assertEquals(
+        Duration.ZERO, RetryAfter.retryAfterOf("Wednesday, 21-Oct-15 07:28:00 GMT").orElseThrow());
+    assertEquals(Duration.ZERO, RetryAfter.retryAfterOf("Wed Oct  7 07:28:00 2015").orElseThrow());
+    assertTrue(
+        RetryAfter.retryAfterOf("Monday, 06-Nov-45 08:49:37 GMT").orElseThrow().isPositive());
     String later =
         DateTimeFormatter.ofPattern("EEE, dd MMM yyyy HH:mm:ss 'GMT'", Locale.US)
             .format(ZonedDateTime.now(ZoneOffset.UTC).plusSeconds(120));
-    long seconds = Http.retryAfterOf(later).orElseThrow().toSeconds();
+    long seconds = RetryAfter.retryAfterOf(later).orElseThrow().toSeconds();
     assertTrue(seconds > 100 && seconds <= 120, () -> "retry after " + seconds);
   }
 
@@ -153,25 +155,25 @@ class HttpTest {
     // Quadratic time would take minutes here.
     String value = "x" + " ".repeat(200_000) + "x";
     assertThrows(BrasilInterfaceApiException.class, () -> Ibge.getCnae(value));
-    assertFalse(Http.retryAfterOf(value).isPresent());
+    assertFalse(RetryAfter.retryAfterOf(value).isPresent());
   }
 
   @Test
   void retryAfterInNeitherFormIsNoRetryAfter() {
-    assertFalse(Http.retryAfterOf("").isPresent());
-    assertFalse(Http.retryAfterOf("soon").isPresent());
+    assertFalse(RetryAfter.retryAfterOf("").isPresent());
+    assertFalse(RetryAfter.retryAfterOf("soon").isPresent());
     // Digits too big for a long.
-    assertFalse(Http.retryAfterOf("99999999999999999999").isPresent());
+    assertFalse(RetryAfter.retryAfterOf("99999999999999999999").isPresent());
     // The right shape with a day that does not exist, or a month, time or zone that is not one.
-    assertFalse(Http.retryAfterOf("Wed, 31 Feb 2015 07:28:00 GMT").isPresent());
-    assertFalse(Http.retryAfterOf("Sunday, 31-Feb-94 08:49:37 GMT").isPresent());
-    assertFalse(Http.retryAfterOf("Wed Feb 31 07:28:00 2015").isPresent());
-    assertFalse(Http.retryAfterOf("Wed, 21 Foo 2015 07:28:00 GMT").isPresent());
-    assertFalse(Http.retryAfterOf("Wed, 21 Oct 2015 25:28:00 GMT").isPresent());
-    assertFalse(Http.retryAfterOf("Wed, 21 Oct 2015 07:28:00 PST").isPresent());
+    assertFalse(RetryAfter.retryAfterOf("Wed, 31 Feb 2015 07:28:00 GMT").isPresent());
+    assertFalse(RetryAfter.retryAfterOf("Sunday, 31-Feb-94 08:49:37 GMT").isPresent());
+    assertFalse(RetryAfter.retryAfterOf("Wed Feb 31 07:28:00 2015").isPresent());
+    assertFalse(RetryAfter.retryAfterOf("Wed, 21 Foo 2015 07:28:00 GMT").isPresent());
+    assertFalse(RetryAfter.retryAfterOf("Wed, 21 Oct 2015 25:28:00 GMT").isPresent());
+    assertFalse(RetryAfter.retryAfterOf("Wed, 21 Oct 2015 07:28:00 PST").isPresent());
     // RFC_1123_DATE_TIME would take these; the header forms do not.
-    assertFalse(Http.retryAfterOf("Wed, 7 Oct 2015 07:28:00 GMT").isPresent());
-    assertFalse(Http.retryAfterOf("Wed, 07 Oct 2015 07:28:00 +0000").isPresent());
+    assertFalse(RetryAfter.retryAfterOf("Wed, 7 Oct 2015 07:28:00 GMT").isPresent());
+    assertFalse(RetryAfter.retryAfterOf("Wed, 07 Oct 2015 07:28:00 +0000").isPresent());
   }
 
   @Test
@@ -346,5 +348,107 @@ class HttpTest {
       assertKind(ApiErrorKind.UPSTREAM, () -> Http.get(client(server.url(), TWO_SECONDS), "/x"));
       assertEquals(1, server.connections());
     }
+  }
+
+  @Test
+  void bodyOverTheLimitOn2xxIsUpstreamWithoutRetry() throws Exception {
+    int size = 10 * 1024 * 1024 + 1;
+    LocalServer.Script big =
+        out -> {
+          out.write(
+              ("HTTP/1.1 200 OK\r\nContent-Length: " + size + "\r\n\r\n")
+                  .getBytes(StandardCharsets.US_ASCII));
+          out.write(new byte[size]);
+        };
+    try (LocalServer server = new LocalServer(big, big, big)) {
+      assertKind(ApiErrorKind.UPSTREAM, () -> Http.get(client(server.url(), TWO_SECONDS), "/x"));
+      assertEquals(1, server.connections());
+    }
+  }
+
+  @Test
+  void bodyOfTheLimitExactlyIsRead() throws Exception {
+    int size = 10 * 1024 * 1024;
+    LocalServer.Script exact =
+        out -> {
+          out.write(
+              ("HTTP/1.1 200 OK\r\nContent-Length: " + size + "\r\n\r\n")
+                  .getBytes(StandardCharsets.US_ASCII));
+          out.write(new byte[size]);
+        };
+    try (LocalServer server = new LocalServer(exact)) {
+      assertEquals(size, Http.get(client(server.url(), TWO_SECONDS), "/x").text().length());
+    }
+  }
+
+  @Test
+  void bigOr404BodyOverTheLimitIsUpstreamAndNonUtf8IsUpstream() throws Exception {
+    // A 404 body is read too (DEC-340), so over the limit it is upstream, not not_found.
+    int size = 10 * 1024 * 1024 + 1;
+    LocalServer.Script big404 =
+        out -> {
+          out.write(
+              ("HTTP/1.1 404 Not Found\r\nContent-Length: " + size + "\r\n\r\n")
+                  .getBytes(StandardCharsets.US_ASCII));
+          out.write(new byte[size]);
+        };
+    try (LocalServer server = new LocalServer(big404)) {
+      assertKind(
+          ApiErrorKind.UPSTREAM, () -> Http.getJson(client(server.url(), TWO_SECONDS), "/x"));
+      assertEquals(1, server.connections());
+    }
+    LocalServer.Script bad404 =
+        out -> {
+          out.write(
+              "HTTP/1.1 404 Not Found\r\nContent-Length: 1\r\n\r\n"
+                  .getBytes(StandardCharsets.US_ASCII));
+          out.write(0xff);
+        };
+    try (LocalServer server = new LocalServer(bad404)) {
+      assertKind(
+          ApiErrorKind.UPSTREAM, () -> Http.getJson(client(server.url(), TWO_SECONDS), "/x"));
+    }
+  }
+
+  @Test
+  void bodyOf2xxThatIsNotUtf8IsUpstreamWithoutRetry() throws Exception {
+    // 0xff can never start a UTF-8 sequence. A replacement character would hide it.
+    LocalServer.Script bad =
+        out -> {
+          out.write(
+              "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n".getBytes(StandardCharsets.US_ASCII));
+          out.write(new byte[] {'o', (byte) 0xff});
+        };
+    try (LocalServer server = new LocalServer(bad, bad, bad)) {
+      assertKind(ApiErrorKind.UPSTREAM, () -> Http.get(client(server.url(), TWO_SECONDS), "/x"));
+      assertEquals(1, server.connections());
+    }
+  }
+
+  @Test
+  void retryAfterIsWholeSecondsAndCappedAt2147483647() {
+    assertEquals(
+        Duration.ofSeconds(2_147_483_647L), RetryAfter.retryAfterOf("2147483647").orElseThrow());
+    assertFalse(RetryAfter.retryAfterOf("2147483648").isPresent());
+    assertFalse(RetryAfter.retryAfterOf("9999999999").isPresent());
+    // A wait from a date counts the same cap: year 9999 is far beyond 68 years.
+    assertFalse(RetryAfter.retryAfterOf("Fri, 31 Dec 9999 23:59:59 GMT").isPresent());
+    String later =
+        DateTimeFormatter.ofPattern("EEE, dd MMM yyyy HH:mm:ss 'GMT'", Locale.US)
+            .format(ZonedDateTime.now(ZoneOffset.UTC).plusSeconds(120));
+    Duration wait = RetryAfter.retryAfterOf(later).orElseThrow();
+    assertEquals(Duration.ofSeconds(wait.toSeconds()), wait);
+  }
+
+  @Test
+  void impossibleHttpDatesGiveNoRetryAfter() {
+    assertFalse(RetryAfter.retryAfterOf("Wed, 29 Feb 2015 07:28:00 GMT").isPresent());
+    assertFalse(RetryAfter.retryAfterOf("Wed, 30 Feb 2016 07:28:00 GMT").isPresent());
+    assertFalse(RetryAfter.retryAfterOf("Wed, 21 Oct 2015 23:59:60 GMT").isPresent());
+    assertFalse(RetryAfter.retryAfterOf("Wed, 21 Oct 2015 07:60:00 GMT").isPresent());
+    assertFalse(RetryAfter.retryAfterOf("Wed Oct  7 25:00:00 2015").isPresent());
+    // A leap day that exists is a date, and it is in the past here.
+    assertEquals(
+        Duration.ZERO, RetryAfter.retryAfterOf("Tue, 29 Feb 2016 07:28:00 GMT").orElseThrow());
   }
 }

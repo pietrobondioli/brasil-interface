@@ -30,8 +30,8 @@
     {
       "id": "bcbFocus.R1",
       "text": {
-        "pt-BR": "`indicator` é um texto (C-NORM-1; outro valor, ou texto com surrogate isolado, gera `invalid_input`, campo `indicator`). Mais de 256 pontos de código no texto como veio, antes de tirar os espaços (C-NORM-8), gera `invalid_input`. Tira os espaços das pontas (C-NORM-2). Vazio depois disso gera `invalid_argument` (campo `indicator`). Fora isso, o texto vai como está: sem troca de maiúsculas (C-NORM-5 não se aplica), e a comparação é exata. `IPCA` acha linhas; `ipca` não acha (checagem de 2026-12-23).",
-        "en": "`indicator` is a string (C-NORM-1; any other value, or text with a lone surrogate, raises `invalid_input`, field `indicator`). More than 256 code points, counted on the text as given before its ends are trimmed (C-NORM-8), raises `invalid_input`. It is trimmed (C-NORM-2). Empty after that raises `invalid_argument` (field `indicator`). Otherwise the text is sent as it is: no case folding (C-NORM-5 does not apply), and the match is exact. `IPCA` finds rows; `ipca` finds none (live check on 2026-12-23)."
+        "pt-BR": "`indicator` é um texto (C-NORM-1; outro valor, ou texto com surrogate isolado, gera `invalid_input`, campo `indicator`). Mais de 256 pontos de código no texto como veio, antes de tirar os espaços (C-NORM-8), gera `invalid_argument` (campo `indicator`). Tira os espaços das pontas (C-NORM-2). Vazio depois disso gera `invalid_argument` (campo `indicator`). Fora isso, o texto vai como está: sem troca de maiúsculas (C-NORM-5 não se aplica), e a comparação é exata. `IPCA` acha linhas; `ipca` não acha (checagem de 2026-12-23).",
+        "en": "`indicator` is a string (C-NORM-1; any other value, or text with a lone surrogate, raises `invalid_input`, field `indicator`). More than 256 code points, counted on the text as given before its ends are trimmed (C-NORM-8), raises `invalid_argument` (field `indicator`). It is trimmed (C-NORM-2). Empty after that raises `invalid_argument` (field `indicator`). Otherwise the text is sent as it is: no case folding (C-NORM-5 does not apply), and the match is exact. `IPCA` finds rows; `ipca` finds none (live check on 2026-12-23)."
       },
       "provenance": "convention",
       "sources": []
@@ -501,7 +501,7 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input",
+          "kind": "invalid_argument",
           "rule": "bcbFocus.R1"
         }
       },
