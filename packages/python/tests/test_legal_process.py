@@ -33,13 +33,13 @@ def test_the_alternative_check_digits_of_r5_are_valid(value: str) -> None:
 
 def test_a_wrong_check_digit_is_not_valid() -> None:
     """R4: the literal mod 97 test fails for DD 00 when the remainder is not 1."""
-    assert legal_process.is_valid("0122386-00.2025.1.00.0000") is False
+    assert legal_process.is_valid("7244320-00.2025.1.00.0000") is False
 
 
 def test_format_names_r1_for_a_wrong_length() -> None:
     """R1: 19 digits are invalid_input with rule legalProcess.R1."""
     with pytest.raises(BrasilInterfaceError) as caught:
-        legal_process.format("0122386-69.2025.1.00.000")
+        legal_process.format("7244320-69.2025.1.00.000")
     assert caught.value.kind is ErrorKind.INVALID_INPUT
     assert caught.value.function == "legalProcess.format"
     assert caught.value.rule == "legalProcess.R1"
@@ -55,8 +55,8 @@ def test_format_of_a_non_string_is_r1() -> None:
 
 def test_format_masks_without_checking_the_check_digits() -> None:
     """R8: format gives the mask of any value of the right shape, even one with a wrong DD."""
-    assert legal_process.format("01223866920251000000") == "0122386-69.2025.1.00.0000"
-    assert legal_process.format("00001001520084030000") == "0000100-15.2008.4.03.0000"
+    assert legal_process.format("72443206920251000000") == "7244320-69.2025.1.00.0000"
+    assert legal_process.format("86761681520084030000") == "8676168-15.2008.4.03.0000"
 
 
 def test_generate_passes_is_valid_in_both_forms() -> None:
@@ -80,14 +80,14 @@ def test_generate_rejects_a_non_bool_option() -> None:
 
 def test_parse_gives_the_twenty_digits_and_checks_the_shape_only() -> None:
     """The canonical form has no separators; the check digits are not read (R10)."""
-    assert legal_process.parse("0122386-69.2025.1.00.0000") == "01223866920251000000"
-    assert legal_process.parse("0122386-00.2025.1.00.0000") == "01223860020251000000"
+    assert legal_process.parse("7244320-69.2025.1.00.0000") == "72443206920251000000"
+    assert legal_process.parse("7244320-00.2025.1.00.0000") == "72443200020251000000"
 
 
 def test_parse_shape_error_is_invalid_input() -> None:
     """A `/` is not a separator: invalid_input with legalProcess.R2."""
     with pytest.raises(BrasilInterfaceError) as caught:
-        legal_process.parse("0122386/69.2025.1.00.0000")
+        legal_process.parse("7244320/69.2025.1.00.0000")
     assert caught.value.kind is ErrorKind.INVALID_INPUT
     assert caught.value.function == "legalProcess.parse"
     assert caught.value.rule == "legalProcess.R2"
@@ -95,8 +95,8 @@ def test_parse_shape_error_is_invalid_input() -> None:
 
 def test_get_info_splits_the_number_and_keeps_leading_zeros() -> None:
     """Sequence, check digits, year, segment, court and unit, all text (R11)."""
-    assert legal_process.get_info("0000100-34.2008.9.21.0000") == legal_process.LegalProcessInfo(
-        sequence="0000100",
+    assert legal_process.get_info("8676168-34.2008.9.21.0000") == legal_process.LegalProcessInfo(
+        sequence="8676168",
         check_digits="34",
         year="2008",
         branch="9",
@@ -108,7 +108,7 @@ def test_get_info_splits_the_number_and_keeps_leading_zeros() -> None:
 def test_get_info_names_r4_for_a_wrong_check_digit() -> None:
     """A mod 97 that is not 1 is invalid_check_digit with legalProcess.R4 (R12)."""
     with pytest.raises(BrasilInterfaceError) as caught:
-        legal_process.get_info("0122386-00.2025.1.00.0000")
+        legal_process.get_info("7244320-00.2025.1.00.0000")
     assert caught.value.kind is ErrorKind.INVALID_CHECK_DIGIT
     assert caught.value.function == "legalProcess.getInfo"
     assert caught.value.rule == "legalProcess.R4"
@@ -117,6 +117,6 @@ def test_get_info_names_r4_for_a_wrong_check_digit() -> None:
 def test_get_info_shape_error_is_invalid_input() -> None:
     """A wrong length is invalid_input with legalProcess.R1, before any check (R12)."""
     with pytest.raises(BrasilInterfaceError) as caught:
-        legal_process.get_info("0122386-69.2025.1.00.000")
+        legal_process.get_info("7244320-69.2025.1.00.000")
     assert caught.value.kind is ErrorKind.INVALID_INPUT
     assert caught.value.rule == "legalProcess.R1"

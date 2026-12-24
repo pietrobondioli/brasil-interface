@@ -3,8 +3,8 @@ import { cnh } from "../src/index.js";
 
 describe("cnh", () => {
   it("checks both digits with the DETRAN rule, including the dsc step", () => {
-    expect(cnh.isValid("62472927637")).toBe(true);
-    expect(cnh.isValid("62472927638")).toBe(false);
+    expect(cnh.isValid("52361898337")).toBe(true);
+    expect(cnh.isValid("52361898338")).toBe(false);
     expect(cnh.isValid("00000000000")).toBe(false);
   });
 

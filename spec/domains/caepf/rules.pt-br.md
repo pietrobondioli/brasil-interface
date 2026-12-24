@@ -78,8 +78,8 @@ Exemplo trabalhado (`123.456.789/001-00`, de `dr-a8`):
 | Entrada | Função | Resultado | Regras | Tipo de fonte do caso | Fonte |
 |---|---|---|---|---|---|
 | `123.456.789/001-00` | isValid | true | R1, R2, R4 a R6 | secondary | `dr-a8` (A8, `12345678900100`: dv1 = 8, dv2 = 8, 88 + 12 = 100 → 00) |
-| `111.444.777/001-54` | isValid | true | R4 a R6 | secondary | `dr-a8` (A8, `11144477700154`: 42 + 12 = 54) |
-| `280.012.389/002-36` | isValid | true | R4 a R6 | secondary | `dr-a8` (A8, `28001238900236`: 24 + 12 = 36) |
+| `526.174.938/001-58` | isValid | true | R4 a R6 | derived | calculado de R4 a R6 (base trocada em relação ao dr-a8 A8): 46 + 12 = 58 |
+| `309.618.572/002-39` | isValid | true | R4 a R6 | derived | calculado de R4 a R6 (base trocada em relação ao dr-a8 A8): 27 + 12 = 39 |
 | `000.000.000/006-16` | isValid | true | R4 (r1 = 10, dv1 = 0) | derived | calculado de R4 a R6 |
 | `000.000.000/018-42` | isValid | true | R5 (r2 = 10, dv2 = 0) | derived | calculado de R4 a R6 |
 | `123.456.789/001-01` | isValid | false | R6 | derived | os dois últimos dígitos têm de ser `00` |

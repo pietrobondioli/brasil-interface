@@ -4,10 +4,10 @@
 //!
 //! ```
 //! use brasil_interface::legal_process;
-//! assert!(legal_process::is_valid("0122386-69.2025.1.00.0000"));
+//! assert!(legal_process::is_valid("7244320-69.2025.1.00.0000"));
 //! assert_eq!(
-//!     legal_process::format("01223866920251000000").unwrap(),
-//!     "0122386-69.2025.1.00.0000"
+//!     legal_process::format("72443206920251000000").unwrap(),
+//!     "7244320-69.2025.1.00.0000"
 //! );
 //! ```
 
@@ -173,17 +173,17 @@ mod tests {
     #[test]
     fn accepts_numbers_with_valid_check_digits() {
         for v in [
-            "0122386-69.2025.1.00.0000",
+            "7244320-69.2025.1.00.0000",
             "7654321-75.2026.4.03.0001",
-            "0000100-34.2008.9.21.0000",
-            "0000100-52.2008.4.03.0000",
+            "8676168-34.2008.9.21.0000",
+            "8676168-52.2008.4.03.0000",
             "1000046-98.2025.8.26.0000",
             "1000046-01.2025.8.26.0000",
             "0000073-01.2025.8.26.0000",
             "0000086-00.2025.8.26.0000",
             "0000060-99.2025.8.26.0000",
-            "01223866920251000000",
-            " 0122386-69.2025.1.00.0000 ",
+            "72443206920251000000",
+            " 7244320-69.2025.1.00.0000 ",
         ] {
             assert!(is_valid(v), "{v}");
         }
@@ -193,12 +193,12 @@ mod tests {
     fn rejects_wrong_check_digits_separators_and_shape() {
         let too_long = "0".repeat(257);
         for v in [
-            "0000100-15.2008.4.03.0000",
-            "0122386-00.2025.1.00.0000",
-            "0122386/69.2025.1.00.0000",
-            "0122386-69.2025.1.00.000",
-            "0122386-69.2025.1.0A.0000",
-            "０１２２３８６-６９.2025.1.00.0000",
+            "8676168-15.2008.4.03.0000",
+            "7244320-00.2025.1.00.0000",
+            "7244320/69.2025.1.00.0000",
+            "7244320-69.2025.1.00.000",
+            "7244320-69.2025.1.0A.0000",
+            "８２５２８３１-３９.2025.1.00.0000",
             "",
             too_long.as_str(),
         ] {
@@ -209,17 +209,17 @@ mod tests {
     #[test]
     fn format_masks_and_names_the_shape_rule() {
         assert_eq!(
-            format("01223866920251000000").unwrap(),
-            "0122386-69.2025.1.00.0000"
+            format("72443206920251000000").unwrap(),
+            "7244320-69.2025.1.00.0000"
         );
         assert_eq!(
-            format("00001001520084030000").unwrap(),
-            "0000100-15.2008.4.03.0000"
+            format("86761681520084030000").unwrap(),
+            "8676168-15.2008.4.03.0000"
         );
         let r1 = Err(invalid_input(FORMAT, "legalProcess.R1"));
-        assert_eq!(format("0122386-69.2025.1.00.000"), r1);
+        assert_eq!(format("7244320-69.2025.1.00.000"), r1);
         assert_eq!(
-            format("0122386/69.2025.1.00.0000"),
+            format("7244320/69.2025.1.00.0000"),
             Err(invalid_input(FORMAT, "legalProcess.R2"))
         );
         assert_eq!(format(""), r1);
@@ -228,15 +228,15 @@ mod tests {
     #[test]
     fn parse_gives_the_twenty_digits_and_checks_the_shape_only() {
         assert_eq!(
-            parse("0122386-69.2025.1.00.0000").unwrap(),
-            "01223866920251000000"
+            parse("7244320-69.2025.1.00.0000").unwrap(),
+            "72443206920251000000"
         );
         assert_eq!(
-            parse("0122386-00.2025.1.00.0000").unwrap(),
-            "01223860020251000000"
+            parse("7244320-00.2025.1.00.0000").unwrap(),
+            "72443200020251000000"
         );
         assert_eq!(
-            parse("0122386/69.2025.1.00.0000"),
+            parse("7244320/69.2025.1.00.0000"),
             Err(invalid_input("legalProcess.parse", "legalProcess.R2"))
         );
     }
@@ -244,9 +244,9 @@ mod tests {
     #[test]
     fn get_info_splits_the_number_keeping_leading_zeros() {
         assert_eq!(
-            get_info("0000100-34.2008.9.21.0000"),
+            get_info("8676168-34.2008.9.21.0000"),
             Ok(LegalProcessInfo {
-                sequence: "0000100".into(),
+                sequence: "8676168".into(),
                 check_digits: "34".into(),
                 year: "2008".into(),
                 branch: "9".into(),
@@ -259,11 +259,11 @@ mod tests {
     #[test]
     fn get_info_names_r4_and_checks_the_shape_first() {
         assert_eq!(
-            get_info("0122386-00.2025.1.00.0000"),
+            get_info("7244320-00.2025.1.00.0000"),
             Err(bad_check_digit("legalProcess.getInfo", "legalProcess.R4"))
         );
         assert_eq!(
-            get_info("0122386-69.2025.1.00.000"),
+            get_info("7244320-69.2025.1.00.000"),
             Err(invalid_input("legalProcess.getInfo", "legalProcess.R1"))
         );
     }

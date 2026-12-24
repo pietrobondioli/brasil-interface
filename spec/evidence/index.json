@@ -658,7 +658,7 @@
    "id": "dr-a16",
    "status": "present",
    "fetched": "2026-12-19",
-   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt. Example numbers in this copy were replaced; the text says where. The sha256 is of the compilation as fetched.",
    "parts": [
     {
      "url": null,
@@ -709,7 +709,7 @@
    "id": "dr-a19",
    "status": "present",
    "fetched": "2026-12-19",
-   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt. Example numbers in this copy were replaced; the text says where. The sha256 is of the compilation as fetched.",
    "parts": [
     {
      "url": null,
@@ -726,7 +726,7 @@
    "id": "dr-a3",
    "status": "present",
    "fetched": "2026-12-19",
-   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt. Example numbers in this copy were replaced; the text says where. The sha256 is of the compilation as fetched.",
    "parts": [
     {
      "url": null,
@@ -811,7 +811,7 @@
    "id": "dr-a8",
    "status": "present",
    "fetched": "2026-12-19",
-   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt.",
+   "note": "Section of the secondary research compilation (PDF report, text extraction). Not published at a URL; the sha256 is of the whole compilation text. Its numbered citations are in dr/references.txt. Example numbers in this copy were replaced; the text says where. The sha256 is of the compilation as fetched.",
    "parts": [
     {
      "url": null,
@@ -1475,14 +1475,15 @@
    "parts": [
     {
      "url": "https://clubes.obmep.org.br/blog/a-matematica-nos-documentos-a-matematica-dos-cpfs/",
-     "sha256": "a0acace38fdc7a0cdf014c810e2c8f546d45581430fae389338a26ba2dde6d50",
+     "sha256": "4e5648725bea3898737e429a8cefe1020e4d082a55533f3647143685b461fc5e",
      "format": "html",
      "files": [
       "obmep-cpf.txt"
      ],
      "original": "obmep-cpf.html"
     }
-   ]
+   ],
+   "note": "Copy edited in this repo: the worked example with a real CPF is replaced by a note, so the sha256 is of this copy. The page as fetched had sha256 a0acace38fdc7a0cdf014c810e2c8f546d45581430fae389338a26ba2dde6d50."
   },
   {
    "id": "pf-faq-passaporte",

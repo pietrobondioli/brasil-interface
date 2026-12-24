@@ -41,7 +41,7 @@ No `mode` option: no source gives a strict and a permissive reading (C-MODE-1).
 - Alphabet: ASCII digits `0`-`9` (provisional, see R2). Letters: open point 1.
 - Length: exactly 11 after normalisation. No padding (C-NORM-7).
 - Case: no letters are accepted yet, so C-NORM-5 has no effect. It applies if letters are confirmed.
-- Canonical form: 11 digits, for example `62472927637`.
+- Canonical form: 11 digits, for example `52361898337`.
 - Display mask: none in any source we read. Open point 2.
 
 ## Rules
@@ -55,7 +55,7 @@ No `mode` option: no source gives a strict and a permissive reading (C-MODE-1).
 | `cnh.R5` | DV2 (position 11): s2 = Σ d[i] × (i + 1) for i = 0..8 (weights 1, …, 9 on positions 1-9; DV1 is not in the sum). r2 = s2 mod 11. x2 = r2 − dsc. If x2 < 0, x2 = x2 + 11. dv2 = 0 if x2 ≥ 10, else dv2 = x2. Full map in the table below | isValid, generate | `dr-a3` item 2 | consensus | cited |
 | `cnh.R6` | A number whose 11 digits are all the same is invalid, even if DV1 and DV2 match. Example: `00000000000` | isValid, generate | `dr-a3` item 2 ("rejeitando-se sequências de 11 dígitos repetidos") | consensus | cited |
 | `cnh.R7` | `isValid` returns `true` only if R1 to R5 hold (DV1 and DV2 equal the computed values) and R6 does not apply | isValid | R1-R6 | consensus | cited |
-| `cnh.R8` | The toolsgratis.com.br variant is not used. It reverses the weights (1..9 on DV1, 9..1 on DV2) and adds dsc instead of subtracting it. It fails the compilation's gold vector `62472927637` (its DV1 is 7, the real DV1 is 3) and real DETRAN records | n/a | `dr-a3` (names the variant) | convention | cited |
+| `cnh.R8` | The toolsgratis.com.br variant is not used. It reverses the weights (1..9 on DV1, 9..1 on DV2) and adds dsc instead of subtracting it. It fails a made-up vector, `52361898337`, with the same residues as the compilation's gold vector (its DV1 is 7, the real DV1 is 3) and real DETRAN records | n/a | `dr-a3` (names the variant) | convention | cited |
 | `cnh.R9` | `format` returns the display mask. No source gives one, so `format` is not specified until open point 2 is decided | format | none | n/a | unconfirmed |
 | `cnh.R10` | `parse` returns the 11-digit canonical form of a value that passes R1-R3. It does not check R4-R7 (C-SIG-2) | parse | C-SIG-2, C-NORM-6 | convention | n/a |
 | `cnh.R11` | `generate` returns a value that passes R1-R3, R4-R7. The 9 base digits are uniform random. The output is test data only: a generated CNH can belong to a real person | generate | C-SIG-5 | convention | n/a |
@@ -76,19 +76,19 @@ No `mode` option: no source gives a strict and a permissive reading (C-MODE-1).
 
 With dsc = 2 the intermediate x2 is r2 − 2, plus 11 when negative. For r2 = 0, x2 = 9. For r2 = 1, x2 = 10, so dv2 = 0.
 
-**Worked example (A3, dsc = 2 branch, `98765432109`):** s1 = 9·9 + 8·8 + 7·7 + 6·6 + 5·5 + 4·4 + 3·3 + 2·2 + 1·1 = 285. r1 = 285 mod 11 = 10, so dv1 = 0 and dsc = 2. s2 = 9·1 + 8·2 + 7·3 + 6·4 + 5·5 + 4·6 + 3·7 + 2·8 + 1·9 = 165. r2 = 0, x2 = 0 − 2 + 11 = 9, dv2 = 9. The DVs `09` match: valid.
+**Worked example (A3, dsc = 2 branch, `51000006009`):** s1 = 9·9 + 8·8 + 7·7 + 6·6 + 5·5 + 4·4 + 3·3 + 2·2 + 1·1 = 285. r1 = 285 mod 11 = 10, so dv1 = 0 and dsc = 2. s2 = 9·1 + 8·2 + 7·3 + 6·4 + 5·5 + 4·6 + 3·7 + 2·8 + 1·9 = 165. r2 = 0, x2 = 0 − 2 + 11 = 9, dv2 = 9. The DVs `09` match: valid.
 
-**Worked example (dsc = 0 branch, `62472927637`):** s1 = 212, r1 = 3, dv1 = 3, dsc = 0. s2 = 238, r2 = 7, dv2 = 7. The DVs `37` match: valid.
+**Worked example (dsc = 0 branch, `52361898337`):** s1 = 201, r1 = 3, dv1 = 3, dsc = 0. s2 = 249, r2 = 7, dv2 = 7. The DVs `37` match: valid.
 
 ## Edge cases
 
 - `""` and `"   "`: `isValid` false. `format` and `parse` raise `invalid_input` (R1). Convention.
-- `"62472 927637"` and `" 62472927637 "`: normalise to `62472927637`, valid (R3, C-NORM-2). Convention.
-- `"624.729.276-37"`: `.` and `-` are not separators in this domain, so invalid (R3). Convention. Open point 2 decides whether a mask adds them.
-- `"6247292763"` (10 digits) and `"624729276370"` (12 digits): invalid (R1). No padding, no truncation.
-- `"6247292763A"`, or any letter: invalid until open point 1 is decided (R2).
-- Fullwidth digits (`"６２４７２９２７６３７"`) or Arabic-Indic digits: invalid (C-NORM-4).
-- Leading zero: `"01234567807"` is valid (R4, R5, the dsc = 2 branch). Leading zeros are significant (C-NORM-1).
+- `"52361 898337"` and `" 52361898337 "`: normalise to `52361898337`, valid (R3, C-NORM-2). Convention.
+- `"523.618.983-37"`: `.` and `-` are not separators in this domain, so invalid (R3). Convention. Open point 2 decides whether a mask adds them.
+- `"5236189833"` (10 digits) and `"523618983370"` (12 digits): invalid (R1). No padding, no truncation.
+- `"5236189833A"`, or any letter: invalid until open point 1 is decided (R2).
+- Fullwidth digits (`"５２３６１８９８３３７"`) or Arabic-Indic digits: invalid (C-NORM-4).
+- Leading zero: `"51000004407"` is valid (R4, R5, the dsc = 2 branch). Leading zeros are significant (C-NORM-1).
 - All-same digits: `"11111111111"` and `"00000000000"` pass R4 and R5 (both check digits match), and are invalid by R6 only.
 - `"98765432100"`: DV2 must be 9, so invalid (R5). brazilian-utils returns valid. Open point 3.
 - A 10-character espelho number, or an 11-character RENACH form number, passed as a CNH value: the espelho is invalid (R1). RENACH numbers are not in scope.
@@ -99,21 +99,21 @@ With dsc = 2 the intermediate x2 is r2 − 2, plus 11 when negative. For r2 = 0,
 
 | Input | Function | Result | Rules | Case source kind | Source |
 |---|---|---|---|---|---|
-| `62472927637` | isValid | true | R4 (r1 = 3), R5 (r2 = 7) | secondary | `dr-a3` item 2 (s1 = 212, s2 = 238). Gold vector of the compilation |
-| `54321987682` | isValid | true | R4 (r1 = 8), R5 (r2 = 2) | secondary | `dr-a3` item 2 (s1 = 195, s2 = 255) |
-| `98765432109` | isValid | true | R4 (r1 = 10, dsc = 2), R5 (r2 = 0, dv2 = 9) | secondary | `dr-a3` item 2 (s1 = 285, s2 = 165) |
-| `01234567807` | isValid | true | R4 (r1 = 10, dsc = 2), R5 (r2 = 9, dv2 = 7) | secondary | `dr-a3` item 2 (s1 = 120, s2 = 240) |
-| `32771318490` | isValid | true | R4 (r1 = 9), R5 (r2 = 10, dv2 = 0) | secondary | `dr-a3` item 2 (s1 = 174, s2 = 186) |
+| `52361898337` | isValid | true | R4 (r1 = 3), R5 (r2 = 7) | derived | calculated from R4 and R5; made-up, with the same residues as the dr-a3 gold vector (s1 = 201, s2 = 249) |
+| `51000004282` | isValid | true | R4 (r1 = 8), R5 (r2 = 2) | derived | made-up, with the residues of the `dr-a3` item 2 example (s1 = 63, s2 = 57) |
+| `51000006009` | isValid | true | R4 (r1 = 10, dsc = 2), R5 (r2 = 0, dv2 = 9) | derived | made-up, with the residues of the `dr-a3` item 2 example (s1 = 65, s2 = 55) |
+| `51000004407` | isValid | true | R4 (r1 = 10, dsc = 2), R5 (r2 = 9, dv2 = 7) | derived | made-up, with the residues of the `dr-a3` item 2 example (s1 = 65, s2 = 75) |
+| `51000003590` | isValid | true | R4 (r1 = 9), R5 (r2 = 10, dv2 = 0) | derived | made-up, with the residues of the `dr-a3` item 2 example (s1 = 64, s2 = 76) |
 | `00000018200` | isValid | true | R4 (r1 = 10, dsc = 2), R5 (r2 = 1, x2 = 10, dv2 = 0) | derived | computed here (s1 = 21, s2 = 89) |
-| `62472927630` | isValid | false | R5 | derived | DV2 must be 7 |
+| `52361898330` | isValid | false | R5 | derived | DV2 must be 7 |
 | `98765432100` | isValid | false | R5 | derived | DV2 must be 9 (dsc = 2, r2 = 0). brazilian-utils says valid |
 | `00000000000` | isValid | false | R6 | derived | DVs `00` match; only R6 fails |
 | `11111111111` | isValid | false | R6 | derived | DVs `11` match; only R6 fails |
-| `6247292763` | isValid | false | R1 | convention | C-NORM-7 |
-| `624.729.276-37` | isValid | false | R3 | convention | C-NORM-3 |
-| `62472 927637` | parse | `62472927637` | R10 | convention | C-NORM-6 |
-| `6247292763` | parse | error `invalid_input` | R1 | convention | C-NORM-7 |
-| `62472927637` | format | open point 2 | R9 | n/a | no mask |
+| `5236189833` | isValid | false | R1 | convention | C-NORM-7 |
+| `523.618.983-37` | isValid | false | R3 | convention | C-NORM-3 |
+| `52361 898337` | parse | `52361898337` | R10 | convention | C-NORM-6 |
+| `5236189833` | parse | error `invalid_input` | R1 | convention | C-NORM-7 |
+| `52361898337` | format | open point 2 | R9 | n/a | no mask |
 | n/a | generate | 11 digits, `isValid` true, not all-same | R11 | model | property (oracle) |
 
 Round-trip (C-SIG-3, pending open point 2): for every `x` where `parse(x)` succeeds, `isValid(x) == isValid(parse(x))`.

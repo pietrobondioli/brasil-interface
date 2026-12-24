@@ -5,17 +5,17 @@ defmodule BrasilInterface.CnhTest do
   alias BrasilInterface.Error
 
   test "valid? uses the dsc step for the second check digit" do
-    assert Cnh.valid?("62472927637")
+    assert Cnh.valid?("52361898337")
     assert Cnh.valid?("00000018200")
-    refute Cnh.valid?("62472927638")
+    refute Cnh.valid?("52361898338")
     refute Cnh.valid?("11111111111")
   end
 
   test "parse checks shape only" do
-    assert Cnh.parse("624 729 276 37") == {:ok, "62472927637"}
-    assert Cnh.parse!("62472927637") == "62472927637"
-    assert {:error, %Error{kind: :invalid_input}} = Cnh.parse("6247292763")
-    assert_raise Error, fn -> Cnh.parse!("6247292763") end
+    assert Cnh.parse("523 618 983 37") == {:ok, "52361898337"}
+    assert Cnh.parse!("52361898337") == "52361898337"
+    assert {:error, %Error{kind: :invalid_input}} = Cnh.parse("5236189833")
+    assert_raise Error, fn -> Cnh.parse!("5236189833") end
   end
 
   test "generate returns valid numbers" do

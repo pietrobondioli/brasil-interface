@@ -4,7 +4,7 @@ import { thrown } from "./helpers.js";
 
 const VALID = "35503082299999999000191000000000012326100000045674";
 const ALNUM = "35503082212ABC34501DE350000000000001260700001A1B23";
-const CPF = "355030821000529982247250000000000001260700001A1B22";
+const CPF = "355030821000600000000600000000000001260700001A1B22";
 const SERIES = "3550308229999999900019100000000001232610A000145678";
 const GUIDE = "31062001251235800000112230000000173023019580208160";
 
@@ -25,7 +25,7 @@ describe("nfseKey", () => {
     expect(nfseKey.isValid("")).toBe(false);
     expect(nfseKey.isValid(`${VALID.slice(0, 8)}3${VALID.slice(9)}`)).toBe(false);
     expect(nfseKey.isValid(`${CPF.slice(0, 12)}A${CPF.slice(13)}`)).toBe(false);
-    expect(nfseKey.isValid("355030821123529982247250000000000001260700001A1B20")).toBe(false);
+    expect(nfseKey.isValid("355030821123600000000600000000000001260700001A1B20")).toBe(false);
   });
 
   it("gives false, not a throw, for a value that is not a string or is over 256 characters", () => {
@@ -66,7 +66,7 @@ describe("nfseKey", () => {
       rule: "nfseKey.R5",
     });
     expect(
-      thrown(() => nfseKey.parse("355030821123529982247250000000000001260700001A1B20")),
+      thrown(() => nfseKey.parse("355030821123600000000600000000000001260700001A1B20")),
     ).toMatchObject({
       kind: "invalid_input",
       rule: "nfseKey.R5",
@@ -111,7 +111,7 @@ describe("nfseKey", () => {
       rule: "nfseKey.R8",
     });
     expect(
-      thrown(() => nfseKey.getInfo("355030821123529982247250000000000001260700001A1B20")),
+      thrown(() => nfseKey.getInfo("355030821123600000000600000000000001260700001A1B20")),
     ).toMatchObject({
       kind: "invalid_input",
       rule: "nfseKey.R5",

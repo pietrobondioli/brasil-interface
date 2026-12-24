@@ -5,7 +5,7 @@ namespace BrasilInterface.Tests;
 /// <summary>nfeKey: the layout, the check digit, the fields, and the kind, function and rule of each raise.</summary>
 public class NfeKeyTests
 {
-    private const string Valid = "35260711222333000181550010000000011000000013";
+    private const string Valid = "35260747300005000101550010000000011000000013";
     private const string Alnum = "35260712ABC34501DE35550010000000011100000008";
 
     private static BrasilInterfaceException Thrown(Action action) => Assert.Throws<BrasilInterfaceException>(action);
@@ -15,9 +15,9 @@ public class NfeKeyTests
 
     [Theory]
     [InlineData(Valid)]
-    [InlineData("3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013")]
+    [InlineData("3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013")]
     [InlineData("  35260712abc34501de35550010000000011100000008  ")]
-    [InlineData("35260700052998224725550010000000011100000009")] // a CPF in the issuer positions
+    [InlineData("35260700060000000060550010000000011100000007")] // a CPF in the issuer positions
     public void IsValidAcceptsSpacesCaseLettersAndACpfIssuer(string value) => Assert.True(NfeKey.IsValid(value));
 
     [Fact]
@@ -31,9 +31,9 @@ public class NfeKeyTests
     [Fact]
     public void FormatGroupsFourAndParseReturnsTheCanonicalForm()
     {
-        Assert.Equal("3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013", NfeKey.Format(Valid));
+        Assert.Equal("3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013", NfeKey.Format(Valid));
         Assert.Equal("3526 0712 ABC3 4501 DE35 5500 1000 0000 0111 0000 0008", NfeKey.Format(Alnum));
-        Assert.Equal(Valid, NfeKey.Parse("  3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013  "));
+        Assert.Equal(Valid, NfeKey.Parse("  3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013  "));
         Assert.Equal(Alnum, NfeKey.Parse("35260712abc34501de35550010000000011100000008"));
         Assert.Equal(With(43, "4"), NfeKey.Parse(With(43, "4"))); // parse does not check the check digit
     }
@@ -42,7 +42,7 @@ public class NfeKeyTests
     public void GetInfoReturnsTheFieldsOfTheKey()
     {
         Assert.Equal(
-            new NfeKeyInfo("35", "2026-07", "11222333000181", "55", "001", "000000001", "1", "00000001", "3"),
+            new NfeKeyInfo("35", "2026-07", "47300005000101", "55", "001", "000000001", "1", "00000001", "3"),
             NfeKey.GetInfo(Valid));
         Assert.Equal(
             new NfeKeyInfo("35", "2026-07", "12ABC34501DE35", "55", "001", "000000001", "1", "10000000", "8"),
@@ -63,9 +63,9 @@ public class NfeKeyTests
     [InlineData("", "nfeKey.R1")]
     [InlineData("   ", "nfeKey.R1")]
     [InlineData("A", "nfeKey.R1")] // one letter: the length is wrong
-    [InlineData("3526071122233300018155001000000001100000001", "nfeKey.R1")] // 43 characters
+    [InlineData("3526074730000500010155001000000001100000001", "nfeKey.R1")] // 43 characters
     [InlineData("3-", "nfeKey.R2")] // a symbol outranks the length
-    [InlineData("3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013 3", "nfeKey.R1")] // 45 after the spaces go
+    [InlineData("3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013 3", "nfeKey.R1")] // 45 after the spaces go
     public void RawValuesNameTheRuleTheValueBreaks(string value, string rule) => AssertBreaks(value, rule);
 
     [Theory]

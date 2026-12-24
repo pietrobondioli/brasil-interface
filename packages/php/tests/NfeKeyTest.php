@@ -12,30 +12,30 @@ use PHPUnit\Framework\TestCase;
 
 final class NfeKeyTest extends TestCase
 {
-    private const VALID = '35260711222333000181550010000000011000000013';
+    private const VALID = '35260747300005000101550010000000011000000013';
     private const ALNUM = '35260712ABC34501DE35550010000000011100000008';
 
     public function testIsValidChecksTheLayoutAndTheCheckDigit(): void
     {
         self::assertTrue(NfeKey::isValid(self::VALID));
-        self::assertTrue(NfeKey::isValid('3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013'));
+        self::assertTrue(NfeKey::isValid('3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013'));
         self::assertTrue(NfeKey::isValid(self::ALNUM), 'letters in the CNPJ root of positions 7 to 18');
         self::assertTrue(NfeKey::isValid('35260712abc34501de35550010000000011100000008'), 'ASCII letters fold to upper case');
-        self::assertTrue(NfeKey::isValid('35260700052998224725550010000000011100000009'), 'a CPF issuer');
-        self::assertFalse(NfeKey::isValid('35260711222333000181550010000000011000000014'), 'check digit 4, not 3');
-        self::assertFalse(NfeKey::isValid('3526071122233300018155001000000001100000001'), '43 characters');
-        self::assertFalse(NfeKey::isValid('A5260711222333000181550010000000011000000013'), 'a letter at position 1');
+        self::assertTrue(NfeKey::isValid('35260700060000000060550010000000011100000007'), 'a CPF issuer');
+        self::assertFalse(NfeKey::isValid('35260747300005000101550010000000011000000014'), 'check digit 4, not 3');
+        self::assertFalse(NfeKey::isValid('3526074730000500010155001000000001100000001'), '43 characters');
+        self::assertFalse(NfeKey::isValid('A5260747300005000101550010000000011000000013'), 'a letter at position 1');
     }
 
     /** @return iterable<string, array{string, string}> */
     public static function badValues(): iterable
     {
         yield 'empty' => ['', 'nfeKey.R1'];
-        yield 'forty-three characters' => ['3526071122233300018155001000000001100000001', 'nfeKey.R1'];
+        yield 'forty-three characters' => ['3526074730000500010155001000000001100000001', 'nfeKey.R1'];
         yield 'forty-five characters' => [self::VALID . '0', 'nfeKey.R1'];
         yield 'too long' => [str_repeat('1', 257), 'nfeKey.R1'];
-        yield 'a slash' => ['3526/0711222333000181550010000000011000000013', 'nfeKey.R2'];
-        yield 'a tab inside' => ["3526\t0711222333000181550010000000011000000013", 'nfeKey.R2'];
+        yield 'a slash' => ['3526/0747300005000101550010000000011000000013', 'nfeKey.R2'];
+        yield 'a tab inside' => ["3526\t0747300005000101550010000000011000000013", 'nfeKey.R2'];
         yield 'a symbol after a letter' => ['é' . substr(self::VALID, 1, 42) . '/', 'nfeKey.R2'];
         yield 'a letter at digit position 1' => ['A' . substr(self::VALID, 1), 'nfeKey.R4'];
         yield 'a fullwidth digit' => ['３' . substr(self::VALID, 1), 'nfeKey.R2'];
@@ -68,24 +68,24 @@ final class NfeKeyTest extends TestCase
     public function testFormatGroupsTheKeyInFours(): void
     {
         self::assertSame(
-            '3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013',
-            NfeKey::format(' 35260711222333000181550010000000011000000013 '),
+            '3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013',
+            NfeKey::format(' 35260747300005000101550010000000011000000013 '),
         );
         self::assertSame('3526 0712 ABC3 4501 DE35 5500 1000 0000 0111 0000 0008', NfeKey::format(self::ALNUM));
         self::assertSame(
-            '3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0014',
-            NfeKey::format('35260711222333000181550010000000011000000014'),
+            '3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0014',
+            NfeKey::format('35260747300005000101550010000000011000000014'),
             'format does not check the digit',
         );
     }
 
     public function testParseReturnsTheCanonicalKey(): void
     {
-        self::assertSame(self::VALID, NfeKey::parse('3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013'));
+        self::assertSame(self::VALID, NfeKey::parse('3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013'));
         self::assertSame(self::ALNUM, NfeKey::parse('35260712abc34501de35550010000000011100000008'));
         self::assertSame(
-            '35260711222333000181550010000000011000000014',
-            NfeKey::parse('35260711222333000181550010000000011000000014'),
+            '35260747300005000101550010000000011000000014',
+            NfeKey::parse('35260747300005000101550010000000011000000014'),
             'parse does not check the digit',
         );
     }
@@ -96,7 +96,7 @@ final class NfeKeyTest extends TestCase
             [
                 'uf' => '35',
                 'yearMonth' => '2026-07',
-                'issuer' => '11222333000181',
+                'issuer' => '47300005000101',
                 'model' => '55',
                 'series' => '001',
                 'number' => '000000001',
@@ -114,7 +114,7 @@ final class NfeKeyTest extends TestCase
     public function testGetInfoRaisesInvalidCheckDigitWithTheRule(): void
     {
         try {
-            NfeKey::getInfo('35260711222333000181550010000000011000000014');
+            NfeKey::getInfo('35260747300005000101550010000000011000000014');
             self::fail('getInfo must raise');
         } catch (BrasilInterfaceException $e) {
             self::assertSame(ErrorKind::InvalidCheckDigit, $e->kind);

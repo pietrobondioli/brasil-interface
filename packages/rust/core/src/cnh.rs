@@ -4,7 +4,7 @@
 //!
 //! ```
 //! use brasil_interface::cnh;
-//! assert!(cnh::is_valid("62472927637"));
+//! assert!(cnh::is_valid("52361898337"));
 //! ```
 
 use crate::check::{NOT_ALL_SAME, all_same, digits, remainder, ten_is_zero, text, weighted};
@@ -101,11 +101,11 @@ mod tests {
     #[test]
     fn accepts_worked_examples_from_the_contract() {
         for v in [
-            "62472927637",
-            "54321987682",
-            "98765432109",
-            "01234567807",
-            "32771318490",
+            "52361898337",
+            "51000004282",
+            "51000006009",
+            "51000004407",
+            "51000003590",
         ] {
             assert!(is_valid(v), "{v}");
         }
@@ -113,16 +113,16 @@ mod tests {
 
     #[test]
     fn rejects_bad_digits_all_same_and_shape() {
-        for v in ["62472927638", "00000000000", "6247292763", "62472927637x"] {
+        for v in ["52361898338", "00000000000", "5236189833", "52361898337x"] {
             assert!(!is_valid(v), "{v}");
         }
     }
 
     #[test]
     fn parse_is_canonical() {
-        assert_eq!(parse("624 729 276 37").unwrap(), "62472927637");
+        assert_eq!(parse("523 618 983 37").unwrap(), "52361898337");
         assert_eq!(
-            parse("6247292763"),
+            parse("5236189833"),
             Err(invalid_input("cnh.parse", "cnh.R1"))
         );
     }

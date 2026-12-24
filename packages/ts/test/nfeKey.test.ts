@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { nfeKey } from "../src/index.js";
 import { thrown } from "./helpers.js";
 
-const VALID = "35260711222333000181550010000000011000000013";
+const VALID = "35260747300005000101550010000000011000000013";
 const ALNUM = "35260712ABC34501DE35550010000000011100000008";
-const CPF = "35260700052998224725550010000000011100000009";
-const SPACED = "3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013";
+const CPF = "35260700060000000060550010000000011100000007";
+const SPACED = "3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013";
 
 describe("nfeKey", () => {
   it("accepts numeric, alphanumeric-CNPJ, CPF-issuer, spaced and lower-case keys with the check digit right", () => {
@@ -17,7 +17,7 @@ describe("nfeKey", () => {
   });
 
   it("rejects a wrong check digit, a wrong length, another character, a letter in a digit position or an empty string", () => {
-    expect(nfeKey.isValid("35260711222333000181550010000000011000000014")).toBe(false);
+    expect(nfeKey.isValid("35260747300005000101550010000000011000000014")).toBe(false);
     expect(nfeKey.isValid(VALID.slice(0, 43))).toBe(false);
     expect(nfeKey.isValid(`${VALID}0`)).toBe(false);
     expect(nfeKey.isValid(`${VALID.slice(0, 4)}-${VALID.slice(4)}`)).toBe(false);
@@ -26,7 +26,7 @@ describe("nfeKey", () => {
   });
 
   it("gives false, not a throw, for a value that is not a string or is over 256 characters", () => {
-    expect(nfeKey.isValid(35_260_711_222_333 as unknown as string)).toBe(false);
+    expect(nfeKey.isValid(35_260_747_300_005 as unknown as string)).toBe(false);
     expect(nfeKey.isValid("1".repeat(257))).toBe(false);
   });
 
@@ -62,7 +62,7 @@ describe("nfeKey", () => {
   });
 
   it("gives invalid_input with rule nfeKey.R1 for a value that is not a string", () => {
-    expect(thrown(() => nfeKey.format(35_260_711_222_333 as unknown as string))).toMatchObject({
+    expect(thrown(() => nfeKey.format(35_260_747_300_005 as unknown as string))).toMatchObject({
       kind: "invalid_input",
       rule: "nfeKey.R1",
     });
@@ -75,8 +75,8 @@ describe("nfeKey", () => {
   it("parses to the 44-character canonical form without checking the check digit", () => {
     expect(nfeKey.parse(SPACED)).toBe(VALID);
     expect(nfeKey.parse(ALNUM.toLowerCase())).toBe(ALNUM);
-    expect(nfeKey.parse("35260711222333000181550010000000011000000014")).toBe(
-      "35260711222333000181550010000000011000000014",
+    expect(nfeKey.parse("35260747300005000101550010000000011000000014")).toBe(
+      "35260747300005000101550010000000011000000014",
     );
   });
 
@@ -84,7 +84,7 @@ describe("nfeKey", () => {
     expect(nfeKey.getInfo(VALID)).toEqual({
       uf: "35",
       yearMonth: "2026-07",
-      issuer: "11222333000181",
+      issuer: "47300005000101",
       model: "55",
       series: "001",
       number: "000000001",
@@ -98,7 +98,7 @@ describe("nfeKey", () => {
 
   it("throws invalid_check_digit with rule nfeKey.R5 for a wrong check digit, and never returns partial info", () => {
     expect(
-      thrown(() => nfeKey.getInfo("35260711222333000181550010000000011000000014")),
+      thrown(() => nfeKey.getInfo("35260747300005000101550010000000011000000014")),
     ).toMatchObject({
       kind: "invalid_check_digit",
       rule: "nfeKey.R5",

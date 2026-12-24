@@ -10,8 +10,8 @@ class CnhTest {
   @Test
   void usesTheDscAdjustedSecondCheckDigit() {
     // The compilation's gold vector: its first check digit is 3, and the dsc step applies.
-    assertTrue(Cnh.isValid("62472927637"));
-    assertFalse(Cnh.isValid("62472927630"));
+    assertTrue(Cnh.isValid("52361898337"));
+    assertFalse(Cnh.isValid("52361898330"));
   }
 
   @Test

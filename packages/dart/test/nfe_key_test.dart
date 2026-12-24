@@ -1,11 +1,11 @@
 import 'package:brasil_interface/nfe_key.dart' as nfe_key;
 import 'package:test/test.dart';
 
-const _valid = '35260711222333000181550010000000011000000013';
+const _valid = '35260747300005000101550010000000011000000013';
 const _alnum = '35260712ABC34501DE35550010000000011100000008';
-const _cpf = '35260700052998224725550010000000011100000009';
-const _spaced = '3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013';
-const _wrongDv = '35260711222333000181550010000000011000000014';
+const _cpf = '35260700060000000060550010000000011100000007';
+const _spaced = '3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013';
+const _wrongDv = '35260747300005000101550010000000011000000014';
 
 Matcher _error(nfe_key.ErrorKind kind, String fn, String rule) => throwsA(
   isA<nfe_key.BrasilInterfaceException>()
@@ -96,7 +96,7 @@ void main() {
       final info = nfe_key.getInfo(_valid);
       expect(info.uf, '35');
       expect(info.yearMonth, '2026-07');
-      expect(info.issuer, '11222333000181');
+      expect(info.issuer, '47300005000101');
       expect(info.model, '55');
       expect(info.series, '001');
       expect(info.number, '000000001');

@@ -30,27 +30,27 @@ class LegalProcessTest {
 
   @Test
   void acceptsSeparatorsAndRejectsSlash() {
-    assertTrue(LegalProcess.isValid(" 0122386-69.2025.1.00.0000 "));
-    assertTrue(LegalProcess.isValid("01223866920251000000"));
-    assertFalse(LegalProcess.isValid("0122386/69.2025.1.00.0000"));
+    assertTrue(LegalProcess.isValid(" 7244320-69.2025.1.00.0000 "));
+    assertTrue(LegalProcess.isValid("72443206920251000000"));
+    assertFalse(LegalProcess.isValid("7244320/69.2025.1.00.0000"));
   }
 
   @Test
   void rejectsWrongCheckDigit() {
-    assertFalse(LegalProcess.isValid("0122386-70.2025.1.00.0000"));
+    assertFalse(LegalProcess.isValid("7244320-70.2025.1.00.0000"));
   }
 
   @Test
   void formatUsesTheMaskAndChecksOnlyTheShape() {
-    assertEquals("0122386-69.2025.1.00.0000", LegalProcess.format("01223866920251000000"));
-    assertEquals("0000100-15.2008.4.03.0000", LegalProcess.format("00001001520084030000"));
+    assertEquals("7244320-69.2025.1.00.0000", LegalProcess.format("72443206920251000000"));
+    assertEquals("8676168-15.2008.4.03.0000", LegalProcess.format("86761681520084030000"));
   }
 
   @Test
   void formatNamesR1ForAnyShapeError() {
     BrasilInterfaceException e =
         assertThrows(
-            BrasilInterfaceException.class, () -> LegalProcess.format("0122386-69.2025.1.00.000"));
+            BrasilInterfaceException.class, () -> LegalProcess.format("7244320-69.2025.1.00.000"));
     assertEquals(ErrorKind.INVALID_INPUT, e.getKind());
     assertEquals("legalProcess.format", e.getFunction());
     assertEquals("legalProcess.R1", e.getRule());
@@ -79,16 +79,16 @@ class LegalProcessTest {
 
   @Test
   void parseReturnsTheCanonicalDigitsWithoutCheckingThem() {
-    assertEquals("01223866920251000000", LegalProcess.parse("0122386-69.2025.1.00.0000"));
-    assertEquals("01223860020251000000", LegalProcess.parse("0122386-00.2025.1.00.0000"));
-    assertEquals("00001003420089210000", LegalProcess.parse("0000100-34.2008.9.21.0000"));
+    assertEquals("72443206920251000000", LegalProcess.parse("7244320-69.2025.1.00.0000"));
+    assertEquals("72443200020251000000", LegalProcess.parse("7244320-00.2025.1.00.0000"));
+    assertEquals("86761683420089210000", LegalProcess.parse("8676168-34.2008.9.21.0000"));
   }
 
   @Test
   void parseChecksTheShapeNamingR1() {
     BrasilInterfaceException e =
         assertThrows(
-            BrasilInterfaceException.class, () -> LegalProcess.parse("0122386-69.2025.1.00.000"));
+            BrasilInterfaceException.class, () -> LegalProcess.parse("7244320-69.2025.1.00.000"));
     assertEquals(ErrorKind.INVALID_INPUT, e.getKind());
     assertEquals("legalProcess.parse", e.getFunction());
     assertEquals("legalProcess.R1", e.getRule());
@@ -97,9 +97,9 @@ class LegalProcessTest {
   @Test
   void getInfoSplitsTheNumberKeepingLeadingZeros() {
     assertEquals(
-        new LegalProcess.LegalProcessInfo("0122386", "69", "2025", "1", "00", "0000"),
-        LegalProcess.getInfo("0122386-69.2025.1.00.0000"));
-    assertEquals("0000100", LegalProcess.getInfo("0000100-34.2008.9.21.0000").sequence());
+        new LegalProcess.LegalProcessInfo("7244320", "69", "2025", "1", "00", "0000"),
+        LegalProcess.getInfo("7244320-69.2025.1.00.0000"));
+    assertEquals("8676168", LegalProcess.getInfo("8676168-34.2008.9.21.0000").sequence());
   }
 
   @Test
@@ -107,7 +107,7 @@ class LegalProcessTest {
     BrasilInterfaceException e =
         assertThrows(
             BrasilInterfaceException.class,
-            () -> LegalProcess.getInfo("0122386-00.2025.1.00.0000"));
+            () -> LegalProcess.getInfo("7244320-00.2025.1.00.0000"));
     assertEquals(ErrorKind.INVALID_CHECK_DIGIT, e.getKind());
     assertEquals("legalProcess.getInfo", e.getFunction());
     assertEquals("legalProcess.R4", e.getRule());
@@ -117,7 +117,7 @@ class LegalProcessTest {
   void getInfoChecksTheShapeBeforeTheCheckDigits() {
     BrasilInterfaceException e =
         assertThrows(
-            BrasilInterfaceException.class, () -> LegalProcess.getInfo("0122386-00.2025.1.00.000"));
+            BrasilInterfaceException.class, () -> LegalProcess.getInfo("7244320-00.2025.1.00.000"));
     assertEquals(ErrorKind.INVALID_INPUT, e.getKind());
     assertEquals("legalProcess.R1", e.getRule());
   }
