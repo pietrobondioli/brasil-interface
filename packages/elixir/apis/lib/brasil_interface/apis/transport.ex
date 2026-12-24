@@ -1,8 +1,9 @@
 # Copyright 2023-2026 Pietro Bondioli
 defmodule BrasilInterface.Apis.Transport do
   @moduledoc false
-  # One try of a GET over :httpc (C-NET-2, C-NET-6): the deadline covers connect, TLS, send and body.
-  # The retries are in BrasilInterface.Apis.Http. Nothing here calls a live service.
+  # One try of a GET over Mint (C-NET-2, C-NET-6): HTTP/1.1, passive mode, one connection per request,
+  # closed after the reply in every path. One deadline covers DNS, connect, TLS, send and the reading of
+  # the reply. The retries are in BrasilInterface.Apis.Http. Nothing here calls a live service.
 
   alias BrasilInterface.Apis.Error
   alias BrasilInterface.Apis.Http
@@ -14,173 +15,234 @@ defmodule BrasilInterface.Apis.Transport do
 
   @doc "One try: the reply with a 2xx, 404 or other status, or the error it ends in (C-ERR-2)."
   @spec request(map(), String.t()) :: {:ok, map()} | {:error, Error.t()}
-  # One request, with no retry. `timeout` is the deadline of the whole request, connect and body
-  # included (C-NET-2). A 200 or 206 body is streamed, so the 10 MiB limit holds while it is read
-  # (DEC-340). httpc holds the body of any other status until it is whole, so for those the deadline
-  # is the only bound (the measured memory is in DEC-340).
   def request(client, path) do
-    url = String.to_charlist(wire(client.base_url) <> path)
-
-    # httpc resends a GET that a kept-alive connection lost without a reply (DEC-347). A connection
-    # per request stops that, so each try is one request and the client's retries are the only ones.
-    headers = [
-      {~c"accept", ~c"application/json"},
-      {~c"connection", ~c"close"},
-      {~c"user-agent", String.to_charlist(client.user_agent)}
-    ]
-
-    # httpc resends a 503 that has Retry-After by itself (autoretry defaults to infinity). C-NET-3
-    # allows only the client's own retries, so the option is off.
-    options = [
-      autoredirect: false,
-      autoretry: 0,
-      ssl: [
-        verify: :verify_peer,
-        cacerts: :public_key.cacerts_get(),
-        customize_hostname_check: [match_fun: :public_key.pkix_verify_hostname_match_fun(:https)]
-      ]
-    ]
-
     deadline = System.monotonic_time(:millisecond) + client.timeout
+    base = wire(client.base_url)
+    uri = URI.parse(base)
 
-    case httpc_request(url, headers, options, client.base_url) do
-      {:ok, ref} -> await(ref, client, deadline)
-      {:error, _reason} -> network(client)
+    case open(uri, deadline) do
+      {:ok, conn} ->
+        # The connection is closed on every path: the reply, an error, a timeout or a raise.
+        try do
+          exchange(conn, client, (uri.path || "") <> path, deadline)
+        after
+          Mint.HTTP.close(conn)
+        end
+
+      {:error, reason} ->
+        fail(client, reason)
     end
   end
 
-  # httpc sends the reply to this process, in messages (`sync: false`). An IPv6 literal needs its own
-  # profile: the default one connects over IPv4 only (DEC-350).
-  defp httpc_request(url, headers, options, base_url) do
-    profile = if ipv6_literal?(base_url), do: ensure_ipv6_profile(), else: :default
-
-    :httpc.request(
-      :get,
-      {url, headers},
-      options,
-      [body_format: :binary, sync: false, stream: {:self, :once}],
-      profile
+  # The connection for `uri`. For https, the TCP connect (DNS included) gets the time left, and the TLS
+  # handshake then gets the time left after it: Mint.HTTP.connect/4 would give the handshake the whole
+  # timeout again, so one request could take twice its limit.
+  defp open(%URI{scheme: "http"} = uri, deadline) do
+    Mint.HTTP.connect(:http, uri.host, uri.port,
+      mode: :passive,
+      protocols: [:http1],
+      transport_opts: [
+        timeout: left(deadline),
+        send_timeout: left(deadline),
+        send_timeout_close: true
+      ]
     )
   end
 
-  @ipv6_profile :brasil_interface_ipv6
-
-  defp ipv6_literal?(base_url), do: Regex.match?(~r{\A[^:/]+://\[}, base_url)
-
-  defp ensure_ipv6_profile do
-    case :inets.start(:httpc, profile: @ipv6_profile) do
-      {:ok, _pid} -> :ok
-      {:error, {:already_started, _pid}} -> :ok
-    end
-
-    :ok = :httpc.set_options([ipfamily: :inet6], @ipv6_profile)
-    @ipv6_profile
-  end
-
-  # The reply to the request `ref`. A 200 or 206 body arrives in pieces (`stream_start`), one at a time
-  # when asked for (`stream: {:self, :once}`), so the limit is checked while it is read.
-  defp await(ref, client, deadline) do
-    receive do
-      {:http, {^ref, :stream_start, _headers, pid}} ->
-        :ok = :httpc.stream_next(pid)
-        read(ref, pid, client, deadline, [], 0)
-
-      {:http, {^ref, {{_version, 429, _reason}, headers, _body}}} ->
-        {:error, rate_limited(client, retry_after_header(headers))}
-
-      {:http, {^ref, {{_version, status, _reason}, _headers, body}}} ->
-        whole(client, status, body)
-
-      {:http, {^ref, {:error, _reason}}} ->
-        network(client)
-    after
-      remaining(deadline) -> expire(ref, client)
+  defp open(%URI{scheme: "https"} = uri, deadline) do
+    with {:ok, socket} <- tcp(uri.host, uri.port, deadline) do
+      tls(socket, uri.host, uri.port, deadline)
     end
   end
 
-  # A body in pieces, up to 10 MiB (DEC-340). The next piece is asked for only after this one is kept,
-  # so memory is the limit plus one piece. httpc streams only 200 and 206, both 2xx: the reply says 200.
-  defp read(ref, pid, client, deadline, pieces, size) do
-    receive do
-      {:http, {^ref, :stream, piece}} ->
-        size = size + byte_size(piece)
+  # The socket of a TCP connect. The timeout covers a name lookup too: :gen_tcp gives the resolver the time left.
+  defp tcp(host, port, deadline) do
+    {address, family} = address(host)
 
-        if size > @max_body do
-          cancel(ref)
-          {:error, broken(client, "reply body is over 10 MiB")}
-        else
-          :ok = :httpc.stream_next(pid)
-          read(ref, pid, client, deadline, [pieces, piece], size)
-        end
+    :gen_tcp.connect(
+      address,
+      port,
+      [
+        family,
+        :binary,
+        active: false,
+        packet: :raw,
+        send_timeout: left(deadline),
+        send_timeout_close: true
+      ],
+      left(deadline)
+    )
+  end
 
-      {:http, {^ref, :stream_end, _headers}} ->
-        checked(client, 200, IO.iodata_to_binary(pieces))
+  # The IP of an IPv4 or IPv6 literal, else the host name for the resolver (DEC-350: an IPv6 literal
+  # connects over IPv6, a name over IPv4 as before).
+  defp address(host) do
+    charlist = String.to_charlist(host)
 
-      {:http, {^ref, {:error, _reason}}} ->
-        network(client)
-    after
-      remaining(deadline) -> expire(ref, client)
+    case :inet.parse_address(charlist) do
+      {:ok, {_a, _b, _c, _d} = ip} -> {ip, :inet}
+      {:ok, {_a, _b, _c, _d, _e, _f, _g, _h} = ip} -> {ip, :inet6}
+      {:error, _reason} -> {String.to_charlist(host), :inet}
     end
   end
 
-  # A reply httpc has whole: a 2xx or 404 body is read (DEC-340, DEC-341), another status is not.
-  defp whole(client, status, body) when status in 200..299 or status == 404,
-    do: checked(client, status, body)
+  # TLS 1.2 or newer, certificates and host name checked against the operating system's trusted
+  # certificates (C-NET-2). Mint.HTTP.upgrade/6 is @doc false in Mint 1.12.1; it starts TLS on the open
+  # socket with the time left.
+  defp tls(socket, host, port, deadline) do
+    opts = [
+      mode: :passive,
+      protocols: [:http1],
+      transport_opts: [
+        timeout: left(deadline),
+        verify: :verify_peer,
+        cacerts: :public_key.cacerts_get(),
+        versions: [:"tlsv1.2", :"tlsv1.3"],
+        customize_hostname_check: [
+          match_fun: :public_key.pkix_verify_hostname_match_fun(:https)
+        ]
+      ]
+    ]
 
-  defp whole(_client, status, _body), do: {:ok, %{status: status, text: ""}}
+    case Mint.HTTP.upgrade(:http, socket, :https, host, port, opts) do
+      {:ok, conn} ->
+        {:ok, conn}
 
-  defp checked(client, status, body) do
-    cond do
-      byte_size(body) > @max_body -> {:error, broken(client, "reply body is over 10 MiB")}
-      not String.valid?(body) -> {:error, broken(client, "reply body is not UTF-8")}
-      true -> {:ok, %{status: status, text: body}}
+      {:error, reason} ->
+        :gen_tcp.close(socket)
+        {:error, reason}
     end
   end
 
-  defp remaining(deadline), do: max(deadline - System.monotonic_time(:millisecond), 0)
+  # Sends the GET and reads the reply: the status decides once its headers are in, and only a 2xx or
+  # 404 body is read (DEC-340). Returns the reply, or the error it ends in.
+  defp exchange(conn, client, target, deadline) do
+    headers = [
+      {"accept", "application/json"},
+      {"connection", "close"},
+      {"user-agent", client.user_agent}
+    ]
 
-  # The deadline passed: the request is cancelled, which closes its connection, and its messages go.
-  defp expire(ref, client) do
-    cancel(ref)
-    {:error, Error.new(:timeout, client.function, "#{client.function}: timeout", "C-ERR-2")}
-  end
-
-  defp cancel(ref) do
-    :ok = :httpc.cancel_request(ref)
-    drain(ref)
-  end
-
-  defp drain(ref) do
-    receive do
-      {:http, msg} when elem(msg, 0) == ref -> drain(ref)
-    after
-      0 -> :ok
+    case Mint.HTTP.request(conn, "GET", target, headers, nil) do
+      {:ok, conn, _ref} -> read(conn, client, deadline, :waiting)
+      {:error, _conn, reason} -> fail(client, reason)
     end
   end
+
+  # Reads until the reply is decided. A timeout is checked before each read, so a reply that drips in
+  # ends at the deadline, not one read after it.
+  defp read(conn, client, deadline, state) do
+    case left(deadline) do
+      0 ->
+        fail(client, :timeout)
+
+      ms ->
+        result = Mint.HTTP.recv(conn, 0, ms)
+        received(result, client, deadline, state)
+    end
+  end
+
+  # What a read gave. An error ends the reply only if the responses it came with do not finish it.
+  defp received({:ok, conn, responses}, client, deadline, state) do
+    case take(responses, client, state) do
+      {:more, state} -> read(conn, client, deadline, state)
+      {:done, reply} -> reply
+    end
+  end
+
+  defp received({:error, _conn, reason, responses}, client, _deadline, state) do
+    case take(responses, client, state) do
+      {:more, _state} -> fail(client, reason)
+      {:done, reply} -> reply
+    end
+  end
+
+  defp take([], _client, state), do: {:more, state}
+
+  defp take([response | rest], client, state) do
+    case response(response, client, state) do
+      {:more, state} -> take(rest, client, state)
+      {:done, reply} -> {:done, reply}
+    end
+  end
+
+  # The states: :waiting for a status line, :interim after a 1xx (its headers follow and are ignored),
+  # {:headers, code} after a final status, {:body, code, pieces, size} for a 2xx or 404 being read.
+  # A 1xx is not the answer: the 200 after it is (RFC 9110 15.2).
+  defp response({:status, _ref, code}, _client, _state) when code in 100..199,
+    do: {:more, :interim}
+
+  defp response({:status, _ref, code}, _client, _state), do: {:more, {:headers, code}}
+
+  defp response({:headers, _ref, _headers}, _client, :interim), do: {:more, :waiting}
+
+  defp response({:headers, _ref, headers}, client, {:headers, 429}),
+    do: {:done, {:error, rate_limited(client, headers)}}
+
+  defp response({:headers, _ref, _headers}, _client, {:headers, code})
+       when code in 200..299 or code == 404,
+       do: {:more, {:body, code, [], 0}}
+
+  defp response({:headers, _ref, _headers}, _client, {:headers, code}),
+    do: {:done, {:ok, %{status: code, text: ""}}}
+
+  # Trailers of a chunked body are not read.
+  defp response({:headers, _ref, _trailers}, _client, {:body, _code, _pieces, _size} = state),
+    do: {:more, state}
+
+  defp response({:data, _ref, piece}, client, {:body, code, pieces, size}) do
+    size = size + byte_size(piece)
+
+    if size > @max_body,
+      do: {:done, {:error, broken(client, "reply body is over 10 MiB")}},
+      else: {:more, {:body, code, [pieces, piece], size}}
+  end
+
+  defp response({:done, _ref}, client, {:body, code, pieces, _size}) do
+    text = IO.iodata_to_binary(pieces)
+
+    if String.valid?(text),
+      do: {:done, {:ok, %{status: code, text: text}}},
+      else: {:done, {:error, broken(client, "reply body is not UTF-8")}}
+  end
+
+  # The request failed inside the reply (a 1xx that HTTP/1.0 frames with Transfer-Encoding, RFC 9112 6.1).
+  defp response({:error, _ref, reason}, client, _state), do: {:done, fail(client, reason)}
+
+  defp left(deadline), do: max(deadline - System.monotonic_time(:millisecond), 0)
+
+  defp fail(client, reason) do
+    if timed_out?(reason), do: {:error, timeout(client)}, else: {:error, network(client)}
+  end
+
+  defp timed_out?(:timeout), do: true
+  defp timed_out?(%{reason: :timeout}), do: true
+  defp timed_out?(_reason), do: false
+
+  # A 429 gives its wait in the Retry-After header when there is exactly one (DEC-343).
+  defp rate_limited(client, headers) do
+    retry_after =
+      case for({name, value} <- headers, String.downcase(name) == "retry-after", do: value) do
+        [value] -> Http.retry_after(value)
+        _several_or_none -> nil
+      end
+
+    Error.new(:rate_limited, client.function, "#{client.function}: HTTP 429", "C-ERR-2",
+      retry_after: retry_after
+    )
+  end
+
+  defp timeout(client),
+    do: Error.new(:timeout, client.function, "#{client.function}: timeout", "C-ERR-2")
 
   defp network(client),
-    do: {:error, Error.new(:network, client.function, "#{client.function}: network", "C-ERR-2")}
+    do: Error.new(:network, client.function, "#{client.function}: network", "C-ERR-2")
 
-  defp rate_limited(client, retry_after),
-    do:
-      Error.new(:rate_limited, client.function, "#{client.function}: HTTP 429", "C-ERR-2",
-        retry_after: retry_after
-      )
-
-  defp retry_after_header(headers) do
-    case Enum.find(headers, fn {name, _value} -> name == ~c"retry-after" end) do
-      {_name, value} ->
-        value
-        |> to_string()
-        |> Http.retry_after()
-
-      nil ->
-        nil
-    end
-  end
+  defp broken(client, message),
+    do: Error.new(:upstream, client.function, "#{client.function}: #{message}", "C-ERR-2")
 
   # DEC-348: a char the transport refuses is percent-encoded, in the base URL as it is sent. The brackets of an
-  # IPv6 literal in the host stay (DEC-350); httpc refuses brackets anywhere else.
+  # IPv6 literal in the host stay (DEC-350); the path is sent as it is, with its own encoding.
   @doc false
   @spec wire(String.t()) :: String.t()
   def wire(url) do
@@ -192,7 +254,4 @@ defmodule BrasilInterface.Apis.Transport do
   defp host_text(host), do: encode(host)
 
   defp encode(text), do: Regex.replace(@refused, text, &:uri_string.quote/1)
-
-  defp broken(client, message),
-    do: Error.new(:upstream, client.function, "#{client.function}: #{message}", "C-ERR-2")
 end

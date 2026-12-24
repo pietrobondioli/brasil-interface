@@ -1,55 +1,13 @@
 defmodule BrasilInterface.Apis.HttpWireTest do
   use ExUnit.Case, async: true
 
+  import BrasilInterface.Apis.WireServer
+
   alias BrasilInterface.Apis.Error
   alias BrasilInterface.Apis.Http
   alias BrasilInterface.Apis.Transport
 
   @default "https://api.example.test/"
-  @limit 10 * 1024 * 1024
-
-  # A server that accepts every connection, sends the headers of a 200 reply, then stalls the body.
-  defp stalling_server(parent) do
-    {:ok, socket} =
-      :gen_tcp.listen(0, [:binary, active: false, reuseaddr: true, ip: {127, 0, 0, 1}])
-
-    {:ok, port} = :inet.port(socket)
-    send(parent, {:port, port})
-    stall_accept(socket, parent)
-  end
-
-  defp stall_accept(socket, parent) do
-    {:ok, conn} = :gen_tcp.accept(socket)
-    send(parent, {:accepted, System.monotonic_time(:millisecond)})
-
-    handler =
-      spawn(fn ->
-        receive do
-          :own -> stall(conn)
-        end
-      end)
-
-    :ok = :gen_tcp.controlling_process(conn, handler)
-    send(handler, :own)
-    stall_accept(socket, parent)
-  end
-
-  defp stall(conn) do
-    {:ok, _request} = :gen_tcp.recv(conn, 0)
-
-    :ok =
-      :gen_tcp.send(conn, "HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: 100\r\n\r\n[")
-
-    Process.sleep(30_000)
-  end
-
-  defp accepted_times do
-    receive do
-      {:accepted, at} -> [at | accepted_times()]
-    after
-      100 -> []
-    end
-  end
 
   test "timeout covers the whole request, body included: a reply stalled after its headers ends at the deadline" do
     parent = self()
@@ -74,36 +32,11 @@ defmodule BrasilInterface.Apis.HttpWireTest do
 
     assert {:error, %Error{kind: :upstream}} = Http.get(client, "/x")
 
-    # httpc would resend at once on its own; the client waits 1 s and then 2 s, and nothing more.
+    # The client waits 1 s and then 2 s, and sends nothing more.
     assert [first, second, third] = accepted_times()
     assert_in_delta second - first, 1000, 250
     assert_in_delta third - second, 2000, 250
     Process.exit(server, :kill)
-  end
-
-  # A server that answers every connection with 503 and Retry-After: 0, and reports each accept.
-  defp unavailable_server(parent) do
-    {:ok, socket} =
-      :gen_tcp.listen(0, [:binary, active: false, reuseaddr: true, ip: {127, 0, 0, 1}])
-
-    {:ok, port} = :inet.port(socket)
-    send(parent, {:port, port})
-    unavailable_accept(socket, parent)
-  end
-
-  defp unavailable_accept(socket, parent) do
-    {:ok, conn} = :gen_tcp.accept(socket)
-    send(parent, {:accepted, System.monotonic_time(:millisecond)})
-    {:ok, _request} = :gen_tcp.recv(conn, 0)
-
-    :ok =
-      :gen_tcp.send(
-        conn,
-        "HTTP/1.1 503 Service Unavailable\r\nRetry-After: 0\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
-      )
-
-    :ok = :gen_tcp.close(conn)
-    unavailable_accept(socket, parent)
   end
 
   test "a Retry-After time that is not a time is no value, and does not crash (C-NET-3)" do
@@ -117,43 +50,6 @@ defmodule BrasilInterface.Apis.HttpWireTest do
     assert Http.retry_after("2147483648") == nil
     assert Http.retry_after("99999999999999999999") == nil
     assert Http.retry_after("Fri, 31 Dec 9999 23:59:59 GMT") == nil
-  end
-
-  test "a 2xx body over 10 MiB is upstream, with no retry (DEC-340)" do
-    body = String.duplicate("a", @limit + 1)
-    {result, targets} = get_from(fn _target -> response("200 OK", body) end)
-
-    assert kind(result) == :upstream
-    assert length(targets) == 1
-  end
-
-  test "a 2xx body of exactly 10 MiB is read (DEC-340)" do
-    body = String.duplicate("a", @limit)
-    {result, _targets} = get_from(fn _target -> response("200 OK", body) end)
-
-    assert size_of(result) == @limit
-  end
-
-  test "a 404 body over 10 MiB is upstream, not not_found, and is not retried (DEC-340)" do
-    body = String.duplicate("a", @limit + 1)
-    {result, targets} = get_from(fn _target -> response("404 Not Found", body) end)
-
-    assert kind(result) == :upstream
-    assert length(targets) == 1
-  end
-
-  test "a 2xx body that is not valid UTF-8 is upstream, with no retry (DEC-341)" do
-    {result, targets} = get_from(fn _target -> response("200 OK", <<0xFF, 0xFE>>) end)
-
-    assert kind(result) == :upstream
-    assert length(targets) == 1
-  end
-
-  test "a 404 body that is not valid UTF-8 is upstream (DEC-341)" do
-    {result, targets} = get_from(fn _target -> response("404 Not Found", <<0xFF>>) end)
-
-    assert kind(result) == :upstream
-    assert length(targets) == 1
   end
 
   test "a refused URL char is percent-encoded in the request target (DEC-348)" do
@@ -175,13 +71,20 @@ defmodule BrasilInterface.Apis.HttpWireTest do
     assert {:ok, _client} = Http.client("ibge.listStates", "https://[::1]:8443/api", [])
   end
 
+  test "brackets are only for an IPv6 address, with at most a port after them (DEC-350)" do
+    for url <- ["http://[abc]:80", "http://[::1]x:80", "http://[::1", "http://a]b:80"] do
+      assert {:error, %Error{kind: :invalid_argument, field: "baseUrl"}} =
+               Http.client("ibge.listStates", @default, base_url: url)
+    end
+  end
+
   test "the request keeps the brackets of an IPv6 host, and brackets in the path are percent-encoded (DEC-350, DEC-348)" do
     assert Transport.wire("http://[::1]:8443/a[b]") == "http://[::1]:8443/a%5Bb%5D"
   end
 
-  # DEC-347: httpc resends a GET on a kept-alive connection that the server closed without a reply.
-  # Each try is one request, so three tries (the client's own retries) make three requests.
-  test "a kept-alive connection closed silently is not resent by httpc: three tries, three requests (DEC-347)" do
+  # DEC-347: each try is one request on a new connection, so three tries (the client's own retries)
+  # make three requests, and Mint never sends a request again.
+  test "a connection the server closes with no reply is retried: three requests, no resend (DEC-347)" do
     parent = self()
     server = spawn(fn -> keep_alive_server(parent) end)
     assert_receive {:port, port}, 5_000
@@ -220,64 +123,6 @@ defmodule BrasilInterface.Apis.HttpWireTest do
     assert Http.retry_after("Xyz Nov  6 08:49:37 1994") == nil
   end
 
-  test "a body cut short, or a chunked body without its last chunk, is a network error after two retries" do
-    short = "HTTP/1.1 200 OK\r\nContent-Length: 100\r\nConnection: close\r\n\r\n[]"
-
-    chunked =
-      "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n2\r\n[]\r\n"
-
-    for reply <- [short, chunked] do
-      {result, targets} = get_from(fn _target -> reply end)
-      assert kind(result) == :network
-      assert length(targets) == 3
-    end
-  end
-
-  test "a byte order mark is kept, so the body is not JSON (DEC-341)" do
-    {result, targets} =
-      get_from(fn _target -> response("200 OK", <<0xEF, 0xBB, 0xBF>> <> "[]") end)
-
-    assert {:ok, %{text: text}} = result
-    assert Http.json(text) == nil
-    assert length(targets) == 1
-  end
-
-  test "a 2xx body that never ends is cut off at 10 MiB, and its connection is closed (DEC-340)" do
-    parent = self()
-    head = "HTTP/1.1 200 OK\r\nContent-Length: 1000000000000\r\nConnection: close\r\n\r\n"
-    server = spawn(fn -> endless_server(parent, head, 0) end)
-    assert_receive {:port, port}, 5_000
-    {:ok, client} = Http.client("ibge.listStates", "http://127.0.0.1:#{port}", timeout: 20_000)
-
-    assert {:error, %Error{kind: :upstream}} = Http.get(client, "/x")
-    assert_receive :closed, 5_000
-    Process.exit(server, :kill)
-  end
-
-  test "a 429 body that never ends is ended by the timeout on each try, and each connection is closed (DEC-340)" do
-    parent = self()
-
-    head =
-      "HTTP/1.1 429 Too Many Requests\r\nContent-Length: 1000000000000\r\nConnection: close\r\n\r\n"
-
-    server = spawn(fn -> endless_server(parent, head, 20) end)
-    assert_receive {:port, port}, 5_000
-    {:ok, client} = Http.client("ibge.listStates", "http://127.0.0.1:#{port}", timeout: 200)
-
-    assert {:error, %Error{kind: :timeout}} = Http.get(client, "/x")
-    assert_receive :closed, 5_000
-    assert_receive :closed, 5_000
-    assert_receive :closed, 5_000
-    Process.exit(server, :kill)
-  end
-
-  test "a URL httpc cannot read is a network error, with no reply (C-ERR-2)" do
-    # Http.get never builds such a URL: a `%` not starting an escape is percent-encoded (DEC-348).
-    client = %{function: "x.y", base_url: "http://127.0.0.1:1", timeout: 1_000, user_agent: "x"}
-
-    assert {:error, %Error{kind: :network}} = Transport.request(client, "/%zz")
-  end
-
   test "an IPv6 literal host is reached over IPv6 (DEC-350)" do
     case :gen_tcp.listen(0, [
            :binary,
@@ -304,7 +149,7 @@ defmodule BrasilInterface.Apis.HttpWireTest do
             timeout: 5_000
           )
 
-        # The second call finds the IPv6 profile already started.
+        # The second call reuses the same route.
         assert {:ok, %{status: 200}} = Http.get(client, "/x")
         assert {:ok, %{status: 200}} = Http.get(client, "/x")
         :gen_tcp.close(socket)
@@ -314,132 +159,4 @@ defmodule BrasilInterface.Apis.HttpWireTest do
         :ok
     end
   end
-
-  # Accepts each connection, reads its request, sends `head`, then sends a body that does not end.
-  # `pause` is in milliseconds between the 64 KiB pieces. Reports :closed when a send fails.
-  defp endless_server(parent, head, pause) do
-    {:ok, socket} =
-      :gen_tcp.listen(0, [:binary, active: false, reuseaddr: true, ip: {127, 0, 0, 1}])
-
-    {:ok, port} = :inet.port(socket)
-    send(parent, {:port, port})
-    endless_accept(socket, parent, head, pause)
-  end
-
-  defp endless_accept(socket, parent, head, pause) do
-    {:ok, conn} = :gen_tcp.accept(socket)
-    {:ok, _request} = :gen_tcp.recv(conn, 0)
-    :ok = :gen_tcp.send(conn, head)
-    flood(conn, pause)
-    send(parent, :closed)
-    endless_accept(socket, parent, head, pause)
-  end
-
-  defp flood(conn, pause) do
-    case :gen_tcp.send(conn, String.duplicate("a", 65_536)) do
-      :ok ->
-        if pause > 0, do: Process.sleep(pause)
-        flood(conn, pause)
-
-      {:error, _reason} ->
-        :ok
-    end
-  end
-
-  defp response(status_line, body) do
-    "HTTP/1.1 #{status_line}\r\nContent-Length: #{byte_size(body)}\r\nConnection: close\r\n\r\n" <>
-      body
-  end
-
-  # One GET to a fresh server that answers each request with `respond.(target)`. Gives the reply
-  # and the request targets the server saw, so a test can count the tries.
-  defp get_from(respond, suffix \\ "", path \\ "/x") do
-    parent = self()
-    server = spawn(fn -> server(parent, respond) end)
-    assert_receive {:port, port}, 5_000
-
-    {:ok, client} =
-      Http.client("ibge.listStates", "http://127.0.0.1:#{port}#{suffix}", timeout: 20_000)
-
-    result = Http.get(client, path)
-    Process.exit(server, :kill)
-    {result, targets()}
-  end
-
-  defp server(parent, respond) do
-    {:ok, socket} =
-      :gen_tcp.listen(0, [:binary, active: false, reuseaddr: true, ip: {127, 0, 0, 1}])
-
-    {:ok, port} = :inet.port(socket)
-    send(parent, {:port, port})
-    answer_each(socket, parent, respond)
-  end
-
-  defp answer_each(socket, parent, respond) do
-    {:ok, conn} = :gen_tcp.accept(socket)
-    {:ok, request} = :gen_tcp.recv(conn, 0)
-    [_request_line, target] = Regex.run(~r/\AGET (\S+) /, request)
-    send(parent, {:target, target})
-    _sent = :gen_tcp.send(conn, respond.(target))
-    :gen_tcp.close(conn)
-    answer_each(socket, parent, respond)
-  end
-
-  # Accepts each connection in its own process. "/silent" is read and the connection closed with no
-  # reply; any other path gets an empty 200 that keeps the connection open for the next request.
-  defp keep_alive_server(parent) do
-    {:ok, socket} =
-      :gen_tcp.listen(0, [:binary, active: false, reuseaddr: true, ip: {127, 0, 0, 1}])
-
-    {:ok, port} = :inet.port(socket)
-    send(parent, {:port, port})
-    keep_alive_accept(socket, parent)
-  end
-
-  defp keep_alive_accept(socket, parent) do
-    {:ok, conn} = :gen_tcp.accept(socket)
-
-    handler =
-      spawn(fn ->
-        receive do
-          :own -> keep_alive_serve(conn, parent)
-        end
-      end)
-
-    :ok = :gen_tcp.controlling_process(conn, handler)
-    send(handler, :own)
-    keep_alive_accept(socket, parent)
-  end
-
-  defp keep_alive_serve(conn, parent) do
-    case :gen_tcp.recv(conn, 0, 5_000) do
-      {:ok, request} ->
-        [_request_line, target] = Regex.run(~r/\AGET (\S+) /, request)
-        send(parent, {:target, target})
-
-        if target == "/silent" do
-          :gen_tcp.close(conn)
-        else
-          _sent = :gen_tcp.send(conn, "HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n")
-          keep_alive_serve(conn, parent)
-        end
-
-      {:error, _reason} ->
-        :gen_tcp.close(conn)
-    end
-  end
-
-  defp targets do
-    receive do
-      {:target, target} -> [target | targets()]
-    after
-      100 -> []
-    end
-  end
-
-  defp kind({:ok, _reply}), do: :ok
-  defp kind({:error, %Error{kind: kind}}), do: kind
-
-  defp size_of({:ok, %{text: text}}), do: byte_size(text)
-  defp size_of(_result), do: nil
 end

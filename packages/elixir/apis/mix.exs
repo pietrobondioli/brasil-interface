@@ -27,17 +27,18 @@ defmodule BrasilInterface.Apis.MixProject do
         # The core base (Erlang and Elixir apps) is the one core builds: both projects read it from there.
         plt_core_path: "../_build/plts",
         plt_local_path: "_build/plts",
-        plt_add_apps: [:mix, :inets, :ssl]
+        plt_add_apps: [:mix, :ssl]
       ]
     ]
   end
 
   def application do
-    [extra_applications: [:inets, :ssl]]
+    [extra_applications: [:ssl]]
   end
 
   defp deps do
     [
+      {:mint, "1.12.1"},
       {:credo, "1.7.19", only: [:dev, :test], runtime: false},
       {:ex_doc, "~> 0.40.5", only: :dev, runtime: false},
       {:dialyxir, "1.4.9", only: [:dev, :test], runtime: false}

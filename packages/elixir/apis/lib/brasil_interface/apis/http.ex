@@ -11,7 +11,7 @@ defmodule BrasilInterface.Apis.Http do
 
   @version "0.1.0"
   @default_timeout 10_000
-  # Longer timers are clamped: the timer of :httpc is a 32-bit count on some releases.
+  # Longer timeouts are clamped: a timer takes a 32-bit count of milliseconds.
   @longest 2_147_483_647
   @waits [1000, 2000]
   @retry_status [502, 503, 504]
@@ -108,7 +108,27 @@ defmodule BrasilInterface.Apis.Http do
     [authority | segments] = String.split(rest, "/")
 
     not String.contains?(authority, ["@", "%"]) and not Enum.any?(segments, &dot_segment?/1) and
-      port_ok?(authority)
+      literal_ok?(authority) and port_ok?(authority)
+  end
+
+  # Brackets are only for an IPv6 literal: its address parses, and only a port may follow the `]`.
+  defp literal_ok?(authority) do
+    case Regex.run(~r/\A\[([^\]]*)\](.*)\z/, authority, capture: :all_but_first) do
+      nil ->
+        not String.contains?(authority, ["[", "]"])
+
+      [address, rest] ->
+        ipv6?(address) and (rest == "" or String.starts_with?(rest, ":"))
+    end
+  end
+
+  defp ipv6?(address) do
+    charlist = String.to_charlist(address)
+
+    case :inet.parse_ipv6strict_address(charlist) do
+      {:ok, _ip} -> true
+      {:error, _reason} -> false
+    end
   end
 
   # The text after the last colon, unless that colon is inside the brackets of an IPv6 literal.
