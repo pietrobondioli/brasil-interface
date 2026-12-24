@@ -126,7 +126,7 @@ def test_call_reads_the_options_then_the_other_arguments_then_the_value() -> Non
         r"base_url: \BrasilInterface\Generated\Readers::optionalText('demo.check', $options, 'base_url', null), "
         r"text: \BrasilInterface\Generated\Readers::argText('text', $args[1]), "
         r"uf: \BrasilInterface\Generated\Readers::argUf('demo.check', $args[2], 'C-NORM-9'), "
-        r"info: self::info('demo.check', 'info', $args[0]))"
+        "info: self::info('demo.check', 'info', $args[0]))"
     )
 
 
@@ -136,7 +136,7 @@ def test_an_enum_option_becomes_a_case_of_its_enum() -> None:
         r"mode: \BrasilInterface\Mode::tryFrom("
         r"\BrasilInterface\Generated\Readers::text('demo.check', $options, 'mode', 'strict'))"
         r" ?? throw \BrasilInterface\BrasilInterfaceException::badArgument("
-        r"'demo.check', 'mode', 'C-OPT-2', 'mode is not a known value')"
+        "'demo.check', 'mode', 'C-OPT-2', 'mode is not a known value')"
     )
     assert php.option(CORE, "demo.check", mode) == want
 
@@ -339,7 +339,7 @@ def test_municipality_groups_refuses_an_area_code_with_no_municipality() -> None
     areas = model.RowTable(
         "the rule", ["code", "ddd", "uf"], [["1100015", "69", "RO"], ["9999999", "69", "RO"]], large=False
     )
-    with pytest.raises(SystemExit, match=r"9999999'.*does not have"):
+    with pytest.raises(SystemExit, match="9999999'.*does not have"):
         _php_tables.municipality_groups(muni, areas)
 
 
@@ -356,7 +356,7 @@ def test_municipality_groups_gives_the_codes_of_each_uf_and_ddd_in_table_order()
 
 def test_grouped_refuses_an_area_table_that_is_a_key_map() -> None:
     d = make_domain(domain_id="areaCode", data={"areaCodes": {"rule": "the rule", "values": {"DF": "x"}}})
-    with pytest.raises(SystemExit, match=r"must have rows"):
+    with pytest.raises(SystemExit, match="must have rows"):
         _php_tables.grouped(d)
 
 
