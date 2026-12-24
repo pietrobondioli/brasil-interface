@@ -32,7 +32,7 @@ A record is `{code, description}`: the subitem code and its wording in force.
 
 ## Normalisation
 
-- C-NORM-1, C-NORM-2 and C-NORM-3 apply.
+- C-NORM-1, C-NORM-2, C-NORM-3 and C-NORM-8 apply.
 - Separators (C-NORM-3): the ASCII space at any position (DEC-11). The dot is part of the code.
 - Canonical form: the printed form `N.NN`. The item has no leading zero (1 to 40), then a dot, then a two-digit subitem (DEC-130).
 - Display mask: none. There is no `format`.

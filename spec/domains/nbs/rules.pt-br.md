@@ -38,7 +38,7 @@ Um registro é `{code, title}`: o código canônico de nove dígitos e o título
 
 ## Normalização
 
-- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-4 e C-NORM-7.
+- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4, C-NORM-7 e C-NORM-8.
 - Separadores (C-NORM-3): o ponto, em qualquer posição, e o espaço ASCII (DEC-11, DEC-127).
 - Forma canônica (C-NORM-6): nove dígitos ASCII, o primeiro deles `1`, por exemplo `101011100`.
 - Máscara de exibição (`format`): `N.NNNN.NN.NN`, como o Anexo I a imprime.

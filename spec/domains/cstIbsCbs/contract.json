@@ -83,8 +83,8 @@
     "get": {
       "kind": "lookup",
       "summary": {
-        "pt-BR": "Registro do código CST IBS/CBS: código e descrição como impressa. `none` se o valor não é um dos 18 códigos.",
-        "en": "CST IBS/CBS record: code and description as printed. `none` if the value is not one of the 18 codes."
+        "pt-BR": "Registro do código CST IBS/CBS: código, descrição como impressa e vigência (`validFrom`, `validUntil`). `none` se o valor não é um dos 18 códigos.",
+        "en": "CST IBS/CBS record: code, description as printed, and validity (`validFrom`, `validUntil`). `none` if the value is not one of the 18 codes."
       },
       "params": [
         {

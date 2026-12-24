@@ -27,7 +27,7 @@ O que a fonte não resolve: a versão exata (v1.70 ou v1.71) e a lista de códig
 | `classTrib.get` | lookup | `(value: string) -> record or none` | nenhuma | nenhum (C-NULL-1) |
 | `classTrib.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) |
 
-Um registro é `{code, description, cst}`: o código de seis dígitos, a descrição como impressa e o código CST (os três primeiros dígitos).
+Um registro é `{code, description, cst, validFrom, validUntil}`: o código de seis dígitos, a descrição como impressa, o código CST (os três primeiros dígitos) e a vigência (`validFrom`, `validUntil`; `validUntil` é nulo enquanto o registro está em vigor).
 
 ## Normalização
 

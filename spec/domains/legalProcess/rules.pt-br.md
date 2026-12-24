@@ -87,7 +87,7 @@ Tabela de segmentos (R7). A coluna TR é o código de cada J. É dado de referê
 | 2 | CNJ | 00 | 0000 |
 | 3 | STJ | 00 | 0000 |
 | 4 | Justiça Federal | 90 (CJF), 01-06 (TRF1 a TRF6) | subseções judiciárias; 0000 no TRF |
-| 5 | Justiça do Trabalho | 90 (TST/CSJT), 01-24 (TRT1 a TRT24) | varas do trabalho; 0000 no TRT/TST |
+| 5 | Justiça do Trabalho | 00 (TST), 90 (CSJT), 01-24 (TRT1 a TRT24) | varas do trabalho; 0000 no TRT/TST |
 | 6 | Justiça Eleitoral | 00 (TSE), 01-27 (TREs, um por UF) | zonas eleitorais; 0000 no TRE/TSE |
 | 7 | Justiça Militar da União | 00 (STM) e códigos das circunscrições militares (Anexo V não extraído por completo) | auditorias militares; 0000 no STM. Códigos não confirmados |
 | 8 | Justiça Estadual, do DF e Territórios | 01-27 (TJs, um por UF) | foros de tramitação; 0000 no TJ |

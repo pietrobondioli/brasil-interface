@@ -38,7 +38,7 @@ A record is `{code, title}`: the nine-digit canonical code and the title as prin
 
 ## Normalisation
 
-- C-NORM-1, C-NORM-2, C-NORM-4 and C-NORM-7 apply.
+- C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4, C-NORM-7 and C-NORM-8 apply.
 - Separators (C-NORM-3): the dot, at any position, and the ASCII space (DEC-11, DEC-127).
 - Canonical form (C-NORM-6): nine ASCII digits, the first of them `1`, for example `101011100`.
 - Display mask (`format`): `N.NNNN.NN.NN`, as Anexo I prints it.

@@ -32,7 +32,7 @@ A record is `{code, description}`: the seven-digit code and the `descricao` text
 
 ## Normalisation
 
-- C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4 and C-NORM-7 apply.
+- C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4, C-NORM-7 and C-NORM-8 apply.
 - Separators (C-NORM-3): the ASCII space at any position (DEC-11). The hyphen and the slash only in the printed form `NNNN-N/NN` (DEC-123).
 - Canonical form: seven ASCII digits, for example `4929902`.
 - Display mask (`format`): `NNNN-N/NN`, as the book prints it, for example `4929-9/02`.

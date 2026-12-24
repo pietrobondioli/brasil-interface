@@ -18,8 +18,8 @@ pub const COMMANDS: &[CommandSpec] = &[
         cli_domain: "class-trib",
         cli_op: "get",
         params: &[("value", Kind::Text)],
-        summary: "cClassTrib record: code, description as printed and CST. `none` if the value is not one of the 173 codes.",
-        help: "cClassTrib record: code, description as printed and CST. `none` if the value is not one of the 173 codes.\n\nProvenance: consensus, sources: SVRS cClassTrib / CST IBS-CBS tables (Informe Técnico 2025.002).",
+        summary: "cClassTrib record: code, description as printed, CST, and validity (`validFrom`, `validUntil`). `none` if the value is not one of the 173 codes.",
+        help: "cClassTrib record: code, description as printed, CST, and validity (`validFrom`, `validUntil`). `none` if the value is not one of the 173 codes.\n\nProvenance: consensus, sources: SVRS cClassTrib / CST IBS-CBS tables (Informe Técnico 2025.002).",
         mcp_tool: "lookup",
         options: &[],
     },
@@ -40,7 +40,7 @@ pub const COMMANDS: &[CommandSpec] = &[
 pub const MCP_MEMBERS: &[McpMember] = &[
     McpMember {
         tool: "lookup",
-        line: "- classTrib.get(value): cClassTrib record: code, description as printed and CST. `none` if the value is not one of the 173 codes. Provenance: consensus, sources: SVRS cClassTrib / CST IBS-CBS tables (Informe Técnico 2025.002).",
+        line: "- classTrib.get(value): cClassTrib record: code, description as printed, CST, and validity (`validFrom`, `validUntil`). `none` if the value is not one of the 173 codes. Provenance: consensus, sources: SVRS cClassTrib / CST IBS-CBS tables (Informe Técnico 2025.002).",
         input: "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\",\"const\":\"classTrib\"},\"op\":{\"type\":\"string\",\"const\":\"get\"},\"args\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"string\"}],\"items\":false,\"minItems\":1,\"maxItems\":1},\"options\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"required\":[\"domain\",\"op\",\"args\"],\"additionalProperties\":false}",
         output: "{\"type\":[\"object\",\"null\"],\"properties\":{\"code\":{\"type\":\"string\"},\"description\":{\"type\":\"string\"},\"cst\":{\"type\":\"string\"},\"validFrom\":{\"type\":\"string\"},\"validUntil\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"code\",\"description\",\"cst\",\"validFrom\",\"validUntil\"],\"additionalProperties\":false}",
         object: false,

@@ -414,8 +414,8 @@
     "getInfo": {
       "kind": "inspect",
       "summary": {
-        "pt-BR": "Raiz, filial e dígitos verificadores de um CNPJ válido. `branch` é a filial: 0001 é a matriz.",
-        "en": "Root, branch and check digits of a valid CNPJ. `branch` is the branch number: 0001 is the head office."
+        "pt-BR": "Raiz, filial e dígitos verificadores de um CNPJ válido. `branch` é a filial. Na geração, o sufixo 0001 indica a matriz; uma filial pode virar a matriz depois.",
+        "en": "Root, branch and check digits of a valid CNPJ. `branch` is the branch number. At issue, 0001 marks the head office; a branch can later become the head office."
       },
       "params": [
         {

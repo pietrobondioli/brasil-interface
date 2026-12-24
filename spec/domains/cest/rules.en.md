@@ -34,7 +34,7 @@ Which items are in force after the amendment notes is settled by the table `spec
 
 - `cest`: the canonical code (`0100100`).
 - `segment`: the segment name in Annex I (`spec/data/cestSegments.json`).
-- `items`: the items in force for the code, in numeric annex order (V before IX, IX before X) and within each annex, in numeric item order (1.0 before 10.0). Each item has `annex` (Roman numerals, `II`), `item` (as printed in the annex, `1.0`), `ncm` (list of texts, rule R9) and `description`.
+- `items`: the items in force for the code, in numeric annex order (V before IX, IX before X) and within each annex, in numeric item order (1.0 before 10.0). Each item has `annex` (Roman numerals, `II`), `item` (as printed in the annex, `1.0`; items `24.0` and `30.1` drop the trailing dot the annex prints, see `spec/data/cest.changes.md`), `ncm` (list of texts, rule R9) and `description`.
 
 A code in two annexes returns both items, even when they are the same. A code with no row in force returns `none`.
 

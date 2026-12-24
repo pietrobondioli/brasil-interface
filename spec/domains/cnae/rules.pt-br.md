@@ -32,7 +32,7 @@ Um registro é `{code, description}`: o código de sete dígitos e o texto `desc
 
 ## Normalização
 
-- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4 e C-NORM-7.
+- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-3, C-NORM-4, C-NORM-7 e C-NORM-8.
 - Separadores (C-NORM-3): o espaço ASCII em qualquer posição (DEC-11). O traço e a barra só na forma impressa `NNNN-N/NN` (DEC-123).
 - Forma canônica: sete dígitos ASCII, por exemplo `4929902`.
 - Máscara de exibição (`format`): `NNNN-N/NN`, como o livro a imprime, por exemplo `4929-9/02`.

@@ -87,7 +87,7 @@ Segment table (R7). The TR column is the code for each J. Reference data only un
 | 2 | CNJ | 00 | 0000 |
 | 3 | STJ | 00 | 0000 |
 | 4 | Justiça Federal | 90 (CJF), 01-06 (TRF1 to TRF6) | judicial subsections; 0000 at the TRF |
-| 5 | Justiça do Trabalho | 90 (TST/CSJT), 01-24 (TRT1 to TRT24) | labour courts; 0000 at the TRT/TST |
+| 5 | Justiça do Trabalho | 00 (TST), 90 (CSJT), 01-24 (TRT1 to TRT24) | labour courts; 0000 at the TRT/TST |
 | 6 | Justiça Eleitoral | 00 (TSE), 01-27 (TREs, one per UF) | electoral zones; 0000 at the TRE/TSE |
 | 7 | Justiça Militar da União | 00 (STM) and military circuit codes (Anexo V not fully extracted) | military audit offices; 0000 at the STM. Codes unconfirmed |
 | 8 | Justiça Estadual, do DF e Territórios | 01-27 (TJs, one per UF) | forums; 0000 at the TJ |
