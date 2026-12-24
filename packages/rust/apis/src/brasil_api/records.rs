@@ -357,6 +357,7 @@ mod tests {
         );
         assert!(bank("9007199254740992").is_err());
         assert!(bank("-9007199254740992").is_err());
+        assert!(bank("\"x\"").is_err());
 
         let isbn = |year: &str| {
             serde_json::from_str::<IsbnBook>(&format!(
