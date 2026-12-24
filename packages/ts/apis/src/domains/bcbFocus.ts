@@ -98,8 +98,8 @@ function expectationOf(fn: string, row: unknown): Expectation {
 /**
  * The annual expectations of one Focus indicator (Banco Central do Brasil), newest survey first, in the order the
  * service gives. An unknown indicator gives an empty list. Throws {@link BrasilInterfaceApiError}:
- * `invalid_argument` for an empty indicator or a bad option, `invalid_input` for a text too long or not valid,
- * and a network or upstream kind when the call fails.
+ * `invalid_argument` for an empty indicator, one over 256 code points (C-NORM-8) or a bad option, `invalid_input`
+ * for a value that is not text or not valid text, and a network or upstream kind when the call fails.
  */
 export async function getExpectations(
   indicator: string,

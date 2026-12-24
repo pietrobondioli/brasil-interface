@@ -57,8 +57,8 @@ type rawRow struct {
 // GetExpectations returns every annual row of one indicator, newest survey first, from one request (bcbFocus.R4).
 // An indicator with no rows gives an empty list (bcbFocus.R5).
 //
-// Errors: invalid_input for text that is too long or not valid text; invalid_argument for an indicator that is
-// empty once trimmed; not_found and the kinds of C-ERR-2 otherwise.
+// Errors: invalid_argument for text of over 256 code points, and for an indicator that is empty once trimmed;
+// invalid_input for text that is not valid text; not_found and the kinds of C-ERR-2 otherwise.
 func GetExpectations(ctx context.Context, indicator string, opts ...apis.Option) ([]Expectation, error) {
 	c, err := client.New(ctx, function, baseURL, opts)
 	if err != nil {

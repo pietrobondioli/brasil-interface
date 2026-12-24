@@ -11,6 +11,7 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -469,5 +470,25 @@ class HttpTest {
     // A leap day that exists is a date, and it is in the past here.
     assertEquals(
         Duration.ZERO, RetryAfter.retryAfterOf("Tue, 29 Feb 2016 07:28:00 GMT").orElseThrow());
+  }
+
+  @Test
+  void waitIsRoundedUpToWholeSecond() {
+    // 29.3 s away gives 30, and a date 30 s away gives 30 (C-NET-3).
+    Instant now = Instant.parse("2015-10-21T07:27:59.700Z");
+    assertEquals(
+        Duration.ofSeconds(30),
+        RetryAfter.retryAfterOf("Wed, 21 Oct 2015 07:28:29 GMT", now).orElseThrow());
+    assertEquals(
+        Duration.ofSeconds(30),
+        RetryAfter.retryAfterOf(
+                "Wed, 21 Oct 2015 07:28:30 GMT", Instant.parse("2015-10-21T07:28:00Z"))
+            .orElseThrow());
+  }
+
+  @Test
+  void yearZeroIsNoValidDate() {
+    assertFalse(RetryAfter.retryAfterOf("Sat, 01 Jan 0000 00:00:00 GMT").isPresent());
+    assertFalse(RetryAfter.retryAfterOf("Sat Jan  1 00:00:00 0000").isPresent());
   }
 }

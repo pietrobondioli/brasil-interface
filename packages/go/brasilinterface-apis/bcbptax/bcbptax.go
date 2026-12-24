@@ -44,8 +44,8 @@ type rawRate struct {
 // GetRate returns the closing PTAX rate of currency on date (an ISO date), or nil when the BCB has none that day:
 // a weekend, a holiday, a future date, or a code it does not publish (bcbPtax.R5).
 //
-// Errors: invalid_input for text that is too long or not valid text, and for a date that does not exist;
-// invalid_argument for a currency that is not three ASCII letters; not_found and the kinds of C-ERR-2 otherwise.
+// Errors: invalid_argument for a currency of over 256 code points or not three ASCII letters; invalid_input for
+// text that is not valid text, and for a date that does not exist; not_found and the kinds of C-ERR-2 otherwise.
 func GetRate(ctx context.Context, currency, date string, opts ...apis.Option) (*PtaxRate, error) {
 	c, err := client.New(ctx, function, baseURL, opts)
 	if err != nil {

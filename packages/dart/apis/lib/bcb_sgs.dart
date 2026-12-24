@@ -86,7 +86,7 @@ Future<List<SeriesPoint>> _windowPoints(Client client, String path) async {
   final body = jsonOf(reply.text);
   if (reply.status == 404) {
     final erro = body is Map<String, Object?> ? body['erro'] : null;
-    if (erro is Map<String, Object?> || erro is List<Object?>) return [];
+    if (erro is Map<String, Object?>) return [];
     throw BrasilInterfaceApiException(
       ErrorKind.notFound,
       fn,

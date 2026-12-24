@@ -65,11 +65,11 @@ String _currencyOf(String fn, String value) {
 /// The latest closing bulletin of a reply (bcbPtax.R4), or null when it has
 /// none (R5). Every row's bulletin and time are read, so a row without them is
 /// `upstream`.
-Item? _closingOf(String fn, Object? body) {
+Item? _closingOf(String fn, Object? body, String numberKey) {
   Item? best;
   var bestTime = '';
-  for (final raw in Item(fn, body).array('value')) {
-    final row = Item(fn, raw);
+  for (final raw in Item(fn, body, numberKey).array('value')) {
+    final row = Item(fn, raw, numberKey);
     final bulletin = row.text('tipoBoletim');
     final time = row.text('dataHoraCotacao');
     if (bulletin == _closing &&
@@ -117,7 +117,7 @@ Future<PtaxRate?> getRate(
     keepNumbers: true,
     notFoundRule: 'bcbPtax.R6',
   );
-  final row = _closingOf(fn, body);
+  final row = _closingOf(fn, body, client.numberKey);
   if (row == null) return null;
   return PtaxRate(
     date: iso,

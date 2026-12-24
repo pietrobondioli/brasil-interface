@@ -74,8 +74,8 @@
     {
       "id": "bcbFocus.R4",
       "text": {
-        "pt-BR": "A lista sai na ordem do serviço (`Data` decrescente, depois `DataReferencia` decrescente). A função faz uma única requisição e lê todas as linhas: não manda `$top` nem `$skip`, e o serviço não devolve link para a próxima página. O IPCA de 2026-12-23 veio com 49.112 linhas, cerca de 10,6 MB. Quem quer um ano só filtra a lista depois.",
-        "en": "The list keeps the service order (`Data` descending, then `DataReferencia` descending). The function makes one request and reads every row: it sends no `$top` or `$skip`, and the service gives no link to a next page. IPCA on 2026-12-23 came back with 49,112 rows, about 10.6 MB. A caller that wants one year filters the list afterwards."
+        "pt-BR": "A lista sai na ordem do serviço (`Data` decrescente, depois `DataReferencia` decrescente). A função faz uma única requisição e lê todas as linhas: não manda `$top` nem `$skip`, e o serviço não devolve link para a próxima página. O IPCA de 2026-12-23 veio com 49.112 linhas, cerca de 10,6 MB, abaixo do limite de 32 MiB (C-NET-3). Quem quer um ano só filtra a lista depois.",
+        "en": "The list keeps the service order (`Data` descending, then `DataReferencia` descending). The function makes one request and reads every row: it sends no `$top` or `$skip`, and the service gives no link to a next page. IPCA on 2026-12-23 came back with 49,112 rows, about 10.6 MB, under the 32 MiB cap (C-NET-3). A caller that wants one year filters the list afterwards."
       },
       "provenance": "convention",
       "sources": []

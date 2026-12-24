@@ -39,7 +39,7 @@ final class BcbPtax
         $path = '/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)'
             . "?@moeda='{$code}'&@dataCotacao='{$month}-{$day}-{$year}'"
             . '&$format=json';
-        $closing = self::closingOf($fn, Http::getJson($client, $path, null, true, 'bcbPtax.R6'));
+        $closing = self::closingOf($fn, Http::getJson($client, $path, null, true, 'bcbPtax.R6'), $client->numberKey);
         if ($closing === null) {
             return null;
         }
@@ -70,11 +70,11 @@ final class BcbPtax
      * The closing bulletin with the latest `dataHoraCotacao` (bcbPtax.R4), or null when there is none (R5). Every row
      * must have its text fields; a missing one is upstream.
      */
-    private static function closingOf(string $fn, mixed $body): ?Item
+    private static function closingOf(string $fn, mixed $body, string $numberKey): ?Item
     {
         $closing = null;
         $latest = '';
-        $rows = (new Item($fn, $body))->item('value')->map(static fn(Item $row): Item => $row);
+        $rows = (new Item($fn, $body, $numberKey))->item('value')->map(static fn(Item $row): Item => $row);
         foreach ($rows as $row) {
             $bulletin = $row->text('tipoBoletim');
             $when = $row->text('dataHoraCotacao');

@@ -14,9 +14,6 @@ import org.jspecify.annotations.Nullable;
  */
 final class Item {
   private static final double MAX_SAFE = 9_007_199_254_740_991.0;
-  // The key that wraps a number's text (Json.numbersAsText): a JSON escape in the body, the
-  // character here.
-  static final String NUMBER_KEY = "\u0001";
   private static final Pattern COUNT = Pattern.compile("[0-9]{1,16}");
   private static final long MAX_COUNT = 9_007_199_254_740_991L; // 2^53 - 1 (bcbFocus.R3)
   private static final Pattern SHORT_DECIMAL = Pattern.compile("-?[0-9]+(?:\\.[0-9]+)?");
@@ -133,12 +130,9 @@ final class Item {
     return trimmed.endsWith(".") ? trimmed.substring(0, trimmed.length() - 1) : trimmed;
   }
 
-  /** The text of a number that keeps its text (Json.numbersAsText), or null for any other value. */
+  /** The text of a number read by Json.parseKeepingNumbers, or null for any other value. */
   private static @Nullable String numberText(Object value) {
-    if (!(value instanceof Map<?, ?> map) || map.size() != 1) {
-      return null;
-    }
-    return map.get(NUMBER_KEY) instanceof String text ? text : null;
+    return value instanceof Json.NumberText number ? number.text() : null;
   }
 
   /** The list of text field {@code name}. */

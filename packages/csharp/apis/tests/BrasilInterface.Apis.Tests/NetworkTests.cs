@@ -145,6 +145,22 @@ public class NetworkTests
         Assert.Null(Http.RetryAfterOf("Fri, 31 Dec 9999 23:59:59 GMT"));
     }
 
+    [Fact]
+    public void AWaitIsRoundedUpToAWholeSecond()
+    {
+        // 29.3 s away gives 30, and a date exactly 30 s away gives 30 (C-NET-3).
+        DateTimeOffset now = new(2015, 10, 21, 7, 27, 59, 700, TimeSpan.Zero);
+        Assert.Equal(TimeSpan.FromSeconds(30), Http.RetryAfterOf("Wed, 21 Oct 2015 07:28:29 GMT", now));
+        Assert.Equal(TimeSpan.FromSeconds(30), Http.RetryAfterOf("Wed, 21 Oct 2015 07:28:30 GMT", new DateTimeOffset(2015, 10, 21, 7, 28, 0, TimeSpan.Zero)));
+    }
+
+    [Fact]
+    public void AYearZeroDateIsNoWait()
+    {
+        Assert.Null(Http.RetryAfterOf("Sat, 01 Jan 0000 00:00:00 GMT"));
+        Assert.Null(Http.RetryAfterOf("Sat Jan  1 00:00:00 0000"));
+    }
+
     [Theory]
     [InlineData("Wed, 29 Feb 2015 07:28:00 GMT")]
     [InlineData("Sun, 06 Nov 1994 08:49:60 GMT")]

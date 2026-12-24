@@ -205,7 +205,23 @@ final class BrasilApiTest extends TestCase
     public function testAnUnclosedStringIsCopiedWholeInLinearTime(): void
     {
         $unclosed = '"' . \str_repeat('\\"', 100000);
-        self::assertSame($unclosed, \BrasilInterface\Apis\Internal\Http::numbersAsText($unclosed));
+        self::assertSame($unclosed, \BrasilInterface\Apis\Internal\Http::numbersAsText($unclosed, 'key'));
+    }
+
+    /** A number after a 100 KB string is still read as its text (PCRE error 6 on the old pattern, brasilApi.R18). */
+    public function testANumberAfterA100KbStringIsReadAsItsText(): void
+    {
+        $text = \BrasilInterface\Apis\Internal\Http::numbersAsText('["' . \str_repeat('a', 102400) . '",1.5]', 'key');
+        self::assertNotNull($text);
+        self::assertStringEndsWith(',{"key":"1.5"}]', $text);
+    }
+
+    /** A number after 1 MiB of `\n` escapes is still read as its text (PCRE error 2 on the default backtrack limit). */
+    public function testANumberAfterAMibOfEscapesIsReadAsItsText(): void
+    {
+        $text = \BrasilInterface\Apis\Internal\Http::numbersAsText('["' . \str_repeat('\\n', 524288) . '",2]', 'key');
+        self::assertNotNull($text);
+        self::assertStringEndsWith(',{"key":"2"}]', $text);
     }
 
     public function testTheIsbnCheckCharacterIsUpperCased(): void
@@ -286,6 +302,9 @@ final class BrasilApiTest extends TestCase
         yield 'a rate is an object with two keys' => [fn() => BrasilApi::rates(baseUrl: self::BASE), '[{"nome":"Selic","valor":{"a":1,"b":2}}]'];
         yield 'a rate is an object without its number key' => [fn() => BrasilApi::rates(baseUrl: self::BASE), '[{"nome":"Selic","valor":{"a":1}}]'];
         yield 'a rate is an object whose number key is a number' => [fn() => BrasilApi::rates(baseUrl: self::BASE), '[{"nome":"Selic","valor":{"\\u0001":1}}]'];
+        yield 'a rate is text under a fixed number key' => [fn() => BrasilApi::rates(baseUrl: self::BASE), '[{"nome":"Selic","valor":{"\\u0001":"13.75"}}]'];
+        yield 'a bank has no code key' => [fn() => BrasilApi::banks(baseUrl: self::BASE), '[{"ispb":"1","name":"A","fullName":"A"}]'];
+        yield 'a bank code is past 2^53 - 1' => [fn() => BrasilApi::banks(baseUrl: self::BASE), '[{"ispb":"1","name":"A","code":9007199254740992,"fullName":"A"}]'];
         yield 'the forecast days are an object' => [fn() => BrasilApi::cptec(244, baseUrl: self::BASE), '{"cidade":"SP","estado":"SP","atualizado_em":"2026-12-22","clima":{}}'];
         yield 'a forecast min is text' => [fn() => BrasilApi::cptec(244, baseUrl: self::BASE), '{"cidade":"SP","estado":"SP","atualizado_em":"2026-12-22","clima":[{"data":"2026-12-22","condicao_desc":"Sol","min":"1","max":2}]}'];
         yield 'a cnpj trade name is a number' => [fn() => BrasilApi::cnpj('00344163000191', baseUrl: self::BASE), '{"cnpj":"x","razao_social":"x","nome_fantasia":5}'];

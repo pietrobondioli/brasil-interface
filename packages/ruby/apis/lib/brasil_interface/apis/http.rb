@@ -32,7 +32,8 @@ module BrasilInterface
       # A reply: its status, its Retry-After header as sent (nil when absent) and its body.
       Reply = Data.define(:status, :retry_after, :text)
       # Where and how one call sends its requests. `fn` is the spec id its errors carry.
-      Client = Data.define(:fn, :base_url, :timeout, :user_agent)
+      # The key that marks a number read as its text in this call. A reply cannot know it (brasilApi.R18).
+      Client = Data.define(:fn, :base_url, :timeout, :user_agent, :number_key)
       # The field a 400 from the service refuses, and the rule that says so (brasilApi.R2).
       Refusal = Data.define(:field, :rule)
 
@@ -49,7 +50,8 @@ module BrasilInterface
         raise ApiError.bad_argument(fn, "baseUrl", "C-NET-2", "baseUrl must be an absolute http or https URL") unless absolute_http?(url)
         raise ApiError.bad_argument(fn, "userAgent", "C-NET-2", "userAgent must be printable ASCII") unless AGENT.match?(text(agent).to_s)
 
-        Client.new(fn:, base_url: url.delete_suffix("/"), timeout: [seconds, LONGEST_TIMEOUT].min, user_agent: agent)
+        Client.new(fn:, base_url: url.delete_suffix("/"), timeout: [seconds, LONGEST_TIMEOUT].min, user_agent: agent,
+          number_key: Random.urandom(16).bytes.map { format("%02x", it) }.join)
       end
 
       # The text of an option, or `default` when it is not given. Any other type is invalid_argument (C-OPT-2).
@@ -151,7 +153,7 @@ module BrasilInterface
         reply = get(client, path, refusal:)
         raise ApiError.new(:not_found, client.fn, "C-ERR-2", "#{client.fn}: HTTP 404") if reply.status == 404
 
-        json_of(reply.text, keep_numbers:)
+        json_of(reply.text, number_key: keep_numbers ? client.number_key : nil)
       end
 
       # The record of a 2xx reply, read by the block, or nil for a 404 reply (C-NULL-1).
@@ -166,16 +168,16 @@ module BrasilInterface
       # quote is optional: an unclosed string then takes the rest of the body, so matching never restarts inside it.
       JSON_TOKEN = /"(?:[^"\\]|\\.)*"?|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/
 
-      # The body with each JSON number written as {"\u0001": "<its text>"}, so JSON.parse keeps the digits of
-      # 0.0000001 and of 1e-3 (brasilApi.R18). Only an object with that key is a number; a string never is.
-      def numbers_as_text(body)
-        body.b.gsub(JSON_TOKEN) { |token| token.start_with?('"') ? token : %({"\\u0001":"#{token}"}) }
+      # The body with each JSON number written as {"<key>": "<its text>"}, so JSON.parse keeps the digits of
+      # 0.0000001 and of 1e-3 (brasilApi.R18). The key is random per call, so a reply cannot send a number.
+      def numbers_as_text(body, key)
+        body.b.gsub(JSON_TOKEN) { |token| token.start_with?('"') ? token : %({"#{key}":"#{token}"}) }
       end
 
       # The JSON of a reply body, or nil when it is not JSON. The parser lets invalid UTF-8 through.
-      def json_of(body, keep_numbers: false)
+      def json_of(body, number_key: nil)
         source = text(body).to_s
-        JSON.parse(keep_numbers ? numbers_as_text(source) : source)
+        JSON.parse(number_key ? numbers_as_text(source, number_key) : source)
       rescue JSON::ParserError
         nil
       end
@@ -238,12 +240,12 @@ module BrasilInterface
 
       # Seconds a Retry-After header asks for: delta-seconds, or an HTTP date (0 once past). Spaces and tabs around
       # the value are not part of it. Other text gives nil.
-      def retry_after(header)
+      def retry_after(header, now = Time.now)
         text = header.to_s[/[^ \t](?:.*[^ \t])?/m].to_s
         return wait_of(text.to_i) if text.match?(/\A[0-9]+\z/)
 
         instant = http_date(text)
-        wait_of([(instant - Time.now).round, 0].max) unless instant.nil?
+        wait_of([(instant - now).ceil, 0].max) unless instant.nil?
       end
 
       # The wait in seconds, or nil above the cap: a larger count is no wait (DEC-343).
@@ -252,6 +254,7 @@ module BrasilInterface
       end
 
       # The instant an HTTP date names, in UTC, or nil for text in none of the three forms or a date that is not real.
+      # Year 0000 is no date here, though Date.valid_civil? takes it (C-NET-3).
       def http_date(text)
         found = HTTP_DATES.filter_map { |form| form.match(text) }.first
         return nil if found.nil?
@@ -260,7 +263,7 @@ module BrasilInterface
         year = found[:year].to_i
         year = full_year(year) if found[:year].length == 2
         day = found[:day].to_i
-        return nil if month.nil? || !Date.valid_civil?(year, month, day)
+        return nil if month.nil? || year.zero? || !Date.valid_civil?(year, month, day)
 
         hour, minute, second = found[:time].split(":").map(&:to_i)
         Time.utc(year, month, day, hour, minute, second)

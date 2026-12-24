@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import * as cep from "../src/domains/cep.js";
 import type { BrasilInterfaceApiError } from "../src/errors.js";
 import { numbersAsText } from "../src/http.js";
-import { Item } from "../src/reply.js";
+import { by, Item, NUMBER_KEY } from "../src/reply.js";
 
 /** A reply with one field `v`, whose number is `json` as the reply writes it. */
 function numberItem(json: string): Item {
@@ -44,10 +44,26 @@ describe("reply shapes", () => {
   });
 
   it("refuses a value that is an object but not a number marker", () => {
-    expect(kindOf(() => new Item("x.y", { v: { "\u0001": "1", extra: 2 } }).decimal("v"))).toBe(
+    expect(kindOf(() => new Item("x.y", { v: { [NUMBER_KEY]: "1", extra: 2 } }).decimal("v"))).toBe(
       "upstream",
     );
-    expect(kindOf(() => new Item("x.y", { v: { "\u0001": 1 } }).decimal("v"))).toBe("upstream");
+    expect(kindOf(() => new Item("x.y", { v: { [NUMBER_KEY]: 1 } }).decimal("v"))).toBe("upstream");
+  });
+
+  it("refuses a reply that writes the number marker of its own, as a forged number", () => {
+    // A reply cannot learn the key drawn for this process, so an object that copies the old fixed key is text.
+    const forged = '{"v": {"\\u0001": "13.75"}}';
+    expect(kindOf(() => new Item("x.y", JSON.parse(forged)).decimal("v"))).toBe("upstream");
+    expect(kindOf(() => new Item("x.y", JSON.parse(numbersAsText(forged))).decimal("v"))).toBe(
+      "upstream",
+    );
+  });
+
+  it("sorts equal keys as equal", () => {
+    const same = by((s: string) => s);
+    expect(same("a", "a")).toBe(0);
+    expect(same("a", "b")).toBe(-1);
+    expect(same("b", "a")).toBe(1);
   });
 });
 

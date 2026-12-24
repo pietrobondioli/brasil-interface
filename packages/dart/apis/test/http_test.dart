@@ -170,6 +170,23 @@ void main() {
       }
     });
 
+    test('a date 30 s ahead is 30 whole seconds, rounded up (C-NET-3)', () {
+      String two(int n) => n.toString().padLeft(2, '0');
+      // 0.8 s into the second: 29.2 s to the date.
+      // Rounded up that is 30, rounded down 29.
+      final now = DateTime.utc(2030, 1, 1, 12, 0, 0, 800);
+      final at = now.add(const Duration(seconds: 30));
+      final clock = '${two(at.hour)}:${two(at.minute)}:${two(at.second)}';
+      final header =
+          '${_days[at.weekday - 1]}, ${two(at.day)} ${_months[at.month - 1]} '
+          '${at.year} $clock GMT';
+      expect(retryAfterOf(header, now: now), const Duration(seconds: 30));
+    });
+
+    test('a year 0000 date is no date (C-NET-3)', () {
+      expect(retryAfterOf('Sun, 06 Nov 0000 08:49:37 GMT'), isNull);
+    });
+
     test('a date that does not exist gives none', () {
       expect(retryAfterOf('Sun, 31 Feb 2027 08:49:37 GMT'), isNull);
       expect(retryAfterOf('Sun, 06 Nov 1994 25:00:00 GMT'), isNull);

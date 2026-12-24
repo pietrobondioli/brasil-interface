@@ -131,8 +131,8 @@ fn expectation(client: &Client, row: RawRow) -> Result<Expectation, ApiError> {
 ///
 /// # Errors
 ///
-/// `InvalidInput` for an indicator over 256 code points and `InvalidArgument` for an empty one,
-/// both before any request. Else the kinds of C-ERR-2.
+/// `InvalidArgument` for an indicator that is empty or over 256 code points, both before any
+/// request. Else the kinds of C-ERR-2.
 pub fn get_expectations(indicator: &str) -> Result<Vec<Expectation>, ApiError> {
     get_expectations_with(indicator, ClientOptions::default())
 }

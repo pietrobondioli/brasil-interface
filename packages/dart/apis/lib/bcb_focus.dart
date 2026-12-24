@@ -109,8 +109,8 @@ String _literalOf(String text) {
 
 /// One row of the reply (bcbFocus.R3). A missing field, or one of the wrong
 /// type, is `upstream`.
-Expectation _expectationOf(String fn, Object? raw) {
-  final row = Item(fn, raw);
+Expectation _expectationOf(String fn, Object? raw, String numberKey) {
+  final row = Item(fn, raw, numberKey);
   final surveyDate = row.text('Data');
   if (parseDay(surveyDate) == null) throw mismatch(fn);
   return Expectation(
@@ -157,6 +157,7 @@ Future<List<Expectation>> getExpectations(
     notFoundRule: 'bcbFocus.R6',
   );
   return [
-    for (final raw in Item(fn, body).array('value')) _expectationOf(fn, raw),
+    for (final raw in Item(fn, body, client.numberKey).array('value'))
+      _expectationOf(fn, raw, client.numberKey),
   ];
 }

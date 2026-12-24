@@ -1,0 +1,20 @@
+[
+ {
+  "request": {
+   "method": "GET",
+   "url": "https://brasilapi.com.br/api/taxas/v1"
+  },
+  "response": {
+   "status": 200,
+   "headers": {},
+   "body": [
+    {
+     "nome": "Selic",
+     "valor": {
+      "\u0001": "13.75"
+     }
+    }
+   ]
+  }
+ }
+]

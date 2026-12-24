@@ -121,6 +121,7 @@ def test_each_http_date_form_in_the_past_gives_zero(form: int) -> None:
         ("Sun, 29 Feb 2000 08:49:37 GMT", 0),  # 2000 is a leap year: a past date
         ("Sun, 06 Nov 1994 08:49:60 GMT", None),  # a leap second is refused (DEC-344)
         ("Sun, 06 Nov 1994 08:60:00 GMT", None),
+        ("Sun, 01 Jan 0000 00:00:00 GMT", None),  # year 0000 is no date (C-NET-3)
     ],
 )
 def test_retry_after_forms_and_their_limits(header: str, expected: int | None) -> None:
@@ -204,6 +205,18 @@ def test_a_body_one_byte_over_32_mib_raises_upstream_without_retry(serve: Serve)
     assert len(recorder.requests) == 1
     base, _ = serve([Answer(404, big)])
     assert failure(lambda: get_json(client(base), "/x")).kind is ApiErrorKind.UPSTREAM
+
+
+@pytest.mark.parametrize("value", [2**53, -(2**53)])
+def test_an_optional_integer_past_the_safe_bound_is_upstream(value: int) -> None:
+    """Optional integers are safe integers, ±(2^53 - 1); one past that is upstream (C-ERR-2)."""
+    assert failure(lambda: http.int_or_null("x.y", {"n": value}, "n")).kind is ApiErrorKind.UPSTREAM
+
+
+def test_retry_after_rounds_a_wait_up_to_the_whole_second(monkeypatch: pytest.MonkeyPatch) -> None:
+    """C-NET-3: a date 29.3 s away gives 30, not 29."""
+    monkeypatch.setattr(http.time, "time", lambda: 1_700_000_000.7)
+    assert http.retry_after(email.utils.formatdate(1_700_000_030, usegmt=True)) == WAIT
 
 
 @pytest.mark.usefixtures("no_waits")

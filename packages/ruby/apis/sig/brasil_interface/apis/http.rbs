@@ -29,8 +29,9 @@ module BrasilInterface
         attr_reader base_url: String
         attr_reader timeout: Numeric
         attr_reader user_agent: String
+        attr_reader number_key: String
 
-        def self.new: (fn: String, base_url: String, timeout: Numeric, user_agent: String) -> instance
+        def self.new: (fn: String, base_url: String, timeout: Numeric, user_agent: String, number_key: String) -> instance
       end
 
       class Refusal < Data
@@ -53,14 +54,14 @@ module BrasilInterface
       def self?.status_error: (String fn, Integer status, Refusal? refusal) -> ApiError
       def self?.get_json: (Client client, String path, ?refusal: Refusal?, ?keep_numbers: bool) -> untyped
       def self?.record_or_404: [T] (Client client, String path, ?refusal: Refusal?) { (Apis::Item) -> T } -> T?
-      def self?.numbers_as_text: (String body) -> String
-      def self?.json_of: (String body, ?keep_numbers: bool) -> untyped
+      def self?.numbers_as_text: (String body, String key) -> String
+      def self?.json_of: (String body, ?number_key: String?) -> untyped
       def self?.mismatch: (String fn) -> ApiError
       def self?.fetch: (Client client, String path) -> Reply
       def self?.send_request: (Client client, String path) -> Reply
       def self?.reply_of: (String fn, untyped response) -> Reply
       def self?.fetch_reply: (untyped http, untyped request, String fn) -> Reply
-      def self?.retry_after: (untyped header) -> Integer?
+      def self?.retry_after: (untyped header, ?Time now) -> Integer?
       def self?.wait_of: (Integer seconds) -> Integer?
       def self?.http_date: (String text) -> Time?
       def self?.full_year: (Integer year) -> Integer

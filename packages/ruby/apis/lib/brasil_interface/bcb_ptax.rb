@@ -23,7 +23,7 @@ module BrasilInterface
         "?@moeda='#{code}'&@dataCotacao='#{month}-#{dom}-#{year}'&$format=json")
       raise ApiError.new(:not_found, fn, "bcbPtax.R6", "#{fn}: HTTP 404") if reply.status == 404
 
-      closing = closing_of(fn, Apis::Http.json_of(reply.text, keep_numbers: true))
+      closing = closing_of(fn, Apis::Http.json_of(reply.text, number_key: client.number_key), client.number_key)
       return nil if closing.nil?
 
       PtaxRate.new(date: Apis::IsoDate.iso_date(day), currency: code, buy: closing.decimal("cotacaoCompra"), sell: closing.decimal("cotacaoVenda"))
@@ -46,10 +46,10 @@ module BrasilInterface
     end
 
     # The latest closing bulletin of a reply (R4), or nil when it has none (R5).
-    def closing_of(fn, body)
+    def closing_of(fn, body, number_key)
       best = nil #: Apis::Item?
       best_time = ""
-      Apis::Item.new(fn, body).list("value").each do |row|
+      Apis::Item.new(fn, body, number_key).list("value").each do |row|
         time = row.text("dataHoraCotacao")
         next unless row.text("tipoBoletim") == CLOSING
         next unless best.nil? || time > best_time

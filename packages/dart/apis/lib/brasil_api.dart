@@ -374,7 +374,8 @@ Future<List<Rate>> rates({
     userAgent: userAgent,
   );
   final body = await getJson(client, '/api/taxas/v1', keepNumbers: true);
-  return listOf(fn, body, _rateOf)..sort((a, b) => a.name.compareTo(b.name));
+  return listOf(fn, body, _rateOf, numberKey: client.numberKey)
+    ..sort((a, b) => a.name.compareTo(b.name));
 }
 
 /// The forecast of a CPTEC city by its city code, or null when there is no

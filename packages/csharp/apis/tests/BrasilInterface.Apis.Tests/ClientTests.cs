@@ -335,9 +335,17 @@ public class ClientTests
     [Fact]
     public async Task AnEmptySeriesAnswerOf404IsNoPoints()
     {
-        using var script = new Script(Script.Reply(404, """{"erro":{"status":404}}"""), Script.Reply(404, """{"erro":[]}"""));
+        using var script = new Script(Script.Reply(404, """{"erro":{"status":404}}"""), Script.Reply(404, """{"erro":{"status":404}}"""));
         Assert.Empty(await BcbSgs.GetSeriesAsync(433, "2024-01-01", "2024-01-01", null, script.Http));
         Assert.Empty(await BcbSgs.GetSeriesAsync(433, "2024-01-01", "2024-01-01", null, script.Http));
+    }
+
+    [Fact]
+    public async Task A404WhoseErroIsAListIsNotFound()
+    {
+        using var script = new Script(Script.Reply(404, """{"erro":[]}"""));
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BcbSgs.GetSeriesAsync(433, "2024-01-01", "2024-01-01", null, script.Http));
+        Assert.Equal((ApiErrorKind.NotFound, "bcbSgs.R7"), (error.Kind, error.Rule));
     }
 
     [Fact]

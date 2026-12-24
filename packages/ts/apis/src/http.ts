@@ -1,5 +1,5 @@
 import { BrasilInterfaceApiError, badArgument } from "./errors.js";
-import { Item } from "./reply.js";
+import { Item, NUMBER_KEY } from "./reply.js";
 
 /** Options of every client (C-NET-2). */
 export interface ClientOptions {
@@ -155,7 +155,8 @@ function httpDate(text: string): number {
     when.getUTCFullYear() === full &&
     when.getUTCMonth() === monthIndex &&
     when.getUTCDate() === Number(day);
-  return real ? when.getTime() : Number.NaN;
+  // Year 0000 is no date a reply can name (C-NET-3).
+  return real && full >= 1 ? when.getTime() : Number.NaN;
 }
 
 /** Seconds a `Retry-After` header asks for: null for neither form, or a wait over MAX_WAIT (C-NET-3, DEC-343). */
@@ -169,7 +170,8 @@ export function retryAfterOf(header: string): number | null {
   if (Number.isNaN(when)) {
     return null;
   }
-  const seconds = Math.max(0, Math.round((when - Date.now()) / 1000));
+  // The wait is rounded up to a whole second (C-NET-3): a date 29.3 s away gives 30.
+  const seconds = Math.max(0, Math.ceil((when - Date.now()) / 1000));
   return seconds <= MAX_WAIT ? seconds : null;
 }
 
@@ -184,6 +186,8 @@ async function request(client: Client, path: string): Promise<Reply> {
       signal,
     });
     if (response.status === 429) {
+      // The body of a 429 is not read (DEC-340), so it is cancelled here, as for the other statuses below.
+      await response.body?.cancel();
       const retryAfter = retryAfterOf(response.headers.get("retry-after") ?? "");
       throw new BrasilInterfaceApiError("rate_limited", fn, `${fn}: HTTP 429`, {
         rule: "C-ERR-2",
@@ -296,12 +300,12 @@ export async function get(
 const JSON_TOKEN = /"(?:[^"\\]|\\.)*"?|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/gu;
 
 /**
- * The body with each JSON number written as `{"\u0001": "<its text>"}`, so JSON.parse keeps the digits of
+ * The body with each JSON number written as `{"<NUMBER_KEY>": "<its text>"}`, so JSON.parse keeps the digits of
  * `0.0000001` and of `1e-3` (brasilApi.R18). Only an object with that key is a number; a string never is.
  */
 export function numbersAsText(text: string): string {
   return text.replace(JSON_TOKEN, (token) =>
-    token.startsWith('"') ? token : `{"\\u0001":"${token}"}`,
+    token.startsWith('"') ? token : `{"${NUMBER_KEY}":"${token}"}`,
   );
 }
 

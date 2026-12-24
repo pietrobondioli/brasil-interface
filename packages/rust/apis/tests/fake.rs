@@ -145,8 +145,15 @@ fn a_refused_connection_is_a_network_error() -> TestResult {
 }
 
 #[test]
-fn a_base_url_with_no_host_is_refused() {
-    for url in ["https://", "https:host", "https:///host", "http://:80"] {
+fn a_bad_base_url_is_refused() {
+    for url in [
+        "https://",
+        "https:host",
+        "https:///host",
+        "http://:80",
+        "http://[::1]:80:90",
+        "http://example.com:80:90",
+    ] {
         let options = ClientOptions {
             base_url: Some(url.to_owned()),
             ..ClientOptions::default()

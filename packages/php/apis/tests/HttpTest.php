@@ -159,6 +159,7 @@ final class HttpTest extends TestCase
         yield 'date without padding' => ['Mon, 1 Jan 2020 00:00:00 GMT', null];
         yield 'past date' => ['-3600', 0];
         yield 'future date' => ['+3600', 3600];
+        yield 'a date 30 s ahead' => ['+30', 30];
         yield 'rfc 850 form, past' => ['Sunday, 06-Nov-94 08:49:37 GMT', 0];
         yield 'asctime form, past' => ['Sun Nov  6 08:49:37 1994', 0];
         yield 'asctime form with a zero-padded day' => ['Sun Nov 06 08:49:37 1994', 0];
@@ -184,7 +185,7 @@ final class HttpTest extends TestCase
     public function testRetryAfterInEachForm(?string $header, ?int $seconds): void
     {
         // A date is built now, not when the data provider runs, so the seconds left stay right.
-        if (in_array($header, ['-3600', '+3600'], true)) {
+        if (in_array($header, ['-3600', '+3600', '+30'], true)) {
             $header = gmdate('D, d M Y H:i:s \G\M\T', time() + (int) $header);
         }
         Http::$transport = static fn(): Reply => new Reply(429, '', $header);
@@ -329,6 +330,48 @@ final class HttpTest extends TestCase
     {
         Http::$transport = static fn(): Reply => new Reply(200, "\xEF\xBB\xBF[]", null);
         $this->expectRejectionOf(ApiErrorKind::Upstream, fn() => Ibge::listStates(baseUrl: 'https://api.example'));
+    }
+
+    /**
+     * A PCRE failure on the number pass is upstream, not a null value. PCRE keeps a JIT-compiled pattern for the rest of the
+     * process, and its depth limit does not apply to JIT, so this runs in a fresh process with JIT off and a depth limit of 1.
+     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    public function testAPcreFailureOnTheNumberPassIsUpstream(): void
+    {
+        $jit = ini_get('pcre.jit');
+        $depth = ini_get('pcre.recursion_limit');
+        Http::$transport = static fn(): Reply => new Reply(200, '[{"data":"01/01/2024","valor":"0.42"}]', null);
+        $client = Http::client('x.y', 'https://d', 'https://api.example', 10, null);
+        ini_set('pcre.jit', '0');
+        ini_set('pcre.recursion_limit', '1');
+        try {
+            $this->expectRejectionOf(ApiErrorKind::Upstream, fn() => Http::getJson($client, '/series', null, true));
+        } finally {
+            ini_set('pcre.jit', $jit);
+            ini_set('pcre.recursion_limit', $depth);
+        }
+    }
+
+    /** A date is counted from the clock it is given: 30 s ahead is 30, a date in the past is 0 (C-NET-3). */
+    public function testARetryAfterDateIsCountedFromTheGivenClock(): void
+    {
+        $now = 1_800_000_000;
+        self::assertSame(30, Http::retryAfterOf(gmdate('D, d M Y H:i:s \G\M\T', $now + 30), $now));
+        self::assertSame(0, Http::retryAfterOf(gmdate('D, d M Y H:i:s \G\M\T', $now - 30), $now));
+    }
+
+    /** A host limit of -1 (no limit) is kept as it is, and the number pass still reads its numbers. */
+    public function testTheNumberPassKeepsAHostLimitOfMinusOne(): void
+    {
+        $limit = \ini_get('pcre.backtrack_limit');
+        \ini_set('pcre.backtrack_limit', '-1');
+        try {
+            self::assertSame('{"n":"1"}', Http::numbersAsText('1', 'n'));
+            self::assertSame('-1', \ini_get('pcre.backtrack_limit'));
+        } finally {
+            \ini_set('pcre.backtrack_limit', $limit);
+        }
     }
 
     /** The retryAfter of a 429 whose Retry-After header is `$header`. */

@@ -72,7 +72,14 @@ defmodule BrasilInterface.Apis.HttpWireTest do
   end
 
   test "brackets are only for an IPv6 address, with at most a port after them (DEC-350)" do
-    for url <- ["http://[abc]:80", "http://[::1]x:80", "http://[::1", "http://a]b:80"] do
+    for url <- [
+          "http://[abc]:80",
+          "http://[::1]x:80",
+          "http://[::1",
+          "http://a]b:80",
+          "http://[::1]:80:90",
+          "http://example.com:80:90"
+        ] do
       assert {:error, %Error{kind: :invalid_argument, field: "baseUrl"}} =
                Http.client("ibge.listStates", @default, base_url: url)
     end

@@ -70,6 +70,30 @@
    ]
   },
   {
+   "id": "brasilApi.banks.0003",
+   "fn": "brasilApi.banks",
+   "args": [],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "upstream",
+     "rule": "C-ERR-2"
+    }
+   },
+   "rules": [
+    "brasilApi.R5"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-ERR-2"
+   },
+   "fixture": "bancos-sem-code",
+   "tags": [
+    "network",
+    "synthetic"
+   ]
+  },
+  {
    "id": "brasilApi.cnpj.0001",
    "fn": "brasilApi.cnpj",
    "args": [
@@ -2102,6 +2126,30 @@
    "fixture": "taxas",
    "tags": [
     "network"
+   ]
+  },
+  {
+   "id": "brasilApi.rates.0002",
+   "fn": "brasilApi.rates",
+   "args": [],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "upstream",
+     "rule": "C-ERR-2"
+    }
+   },
+   "rules": [
+    "brasilApi.R18"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "brasilApi.R18"
+   },
+   "fixture": "taxas-valor-objeto",
+   "tags": [
+    "network",
+    "synthetic"
    ]
   },
   {

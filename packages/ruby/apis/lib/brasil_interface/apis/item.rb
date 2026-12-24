@@ -11,8 +11,8 @@ module BrasilInterface
       DECIMAL = /\A-?[0-9]+(?:\.[0-9]+)?\z/
 
       # Each item of a list reply. A body that is not a list is upstream.
-      def self.list(fn, body)
-        array_of(fn, body).map { |value| new(fn, value) }
+      def self.list(fn, body, number_key = nil)
+        array_of(fn, body).map { |value| new(fn, value, number_key) }
       end
 
       def self.array_of(fn, value)
@@ -21,28 +21,30 @@ module BrasilInterface
         value
       end
 
-      def initialize(fn, value)
+      # `number_key` is the key that marks a number as text in this reply (Http.numbers_as_text), or nil for none.
+      def initialize(fn, value, number_key = nil)
         raise Http.mismatch(fn) unless value.is_a?(Hash)
 
         @fn = fn
         @fields = value
+        @number_key = number_key
       end
 
       def item(name)
-        Item.new(@fn, @fields[name])
+        Item.new(@fn, @fields[name], @number_key)
       end
 
       def list(name)
-        Item.list(@fn, @fields[name])
+        Item.list(@fn, field(name), @number_key)
       end
 
       def text(name)
         text_of(@fields[name])
       end
 
-      # A text, or nil when the reply sends null.
+      # A text, or nil when the reply sends null. A key the reply does not have is upstream.
       def opt_text(name)
-        value = @fields[name]
+        value = field(name)
         value.nil? ? nil : text_of(value)
       end
 
@@ -50,9 +52,9 @@ module BrasilInterface
         Item.array_of(@fn, @fields[name]).map { |value| text_of(value) }
       end
 
-      # A whole number, or nil when the reply sends null.
+      # A whole number, or nil when the reply sends null. A key the reply does not have is upstream.
       def opt_int(name)
-        value = @fields[name]
+        value = field(name)
         value.nil? ? nil : int_of(value)
       end
 
@@ -78,9 +80,9 @@ module BrasilInterface
 
       # The text of a number that keeps its text (Http.numbers_as_text), or nil for any other value.
       def number_text(value)
-        return nil unless value.is_a?(Hash) && value.size == 1
+        return nil unless @number_key && value.is_a?(Hash) && value.size == 1
 
-        text = value["\u0001"]
+        text = value[@number_key]
         text if text.is_a?(String)
       end
 
@@ -91,6 +93,13 @@ module BrasilInterface
       end
 
       private
+
+      # The value of a field the reply must have: a missing key is upstream (C-ERR-2).
+      def field(name)
+        raise Http.mismatch(@fn) unless @fields.key?(name)
+
+        @fields[name]
+      end
 
       def text_of(value)
         raise Http.mismatch(@fn) unless value.is_a?(String)

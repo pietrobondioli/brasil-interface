@@ -7,12 +7,15 @@ import 'package:brasil_interface_apis/src/http.dart';
 import 'package:brasil_interface_apis/src/reply.dart';
 import 'package:test/test.dart';
 
+// The number key of one call. A reply cannot know it.
+const _key = '5f0c2a9e';
+
 void main() {
   test(
     'a decimal keeps the digits the reply sends, in short form (brasilApi.R18)',
     () {
       Item body(String json) =>
-          Item('x.y', jsonDecode(numbersAsText('{"v": $json}')));
+          Item('x.y', jsonDecode(numbersAsText('{"v": $json}', _key)), _key);
       expect(body('13.0').decimal('v'), '13');
       expect(body('13.75').decimal('v'), '13.75');
       expect(body('13.50').decimal('v'), '13.5');
@@ -41,18 +44,43 @@ void main() {
   });
 
   test('numbersAsText leaves a number inside a string alone', () {
-    expect(numbersAsText('{"v": "1e-3 and 2"}'), '{"v": "1e-3 and 2"}');
+    expect(numbersAsText('{"v": "1e-3 and 2"}', _key), '{"v": "1e-3 and 2"}');
+  });
+
+  test('an optional key the reply does not have is upstream', () {
+    final item = Item('x.y', <String, Object?>{});
+    expect(
+      () => item.optText('t'),
+      throwsA(isA<BrasilInterfaceApiException>()),
+    );
+    expect(() => item.optInt('n'), throwsA(isA<BrasilInterfaceApiException>()));
+  });
+
+  test('a number after a 100 KB string or 1 MiB of escapes is text', () {
+    final long = 'a' * 102400;
+    final escapes = r'\n' * 524288;
+    final body = Item(
+      'x.y',
+      jsonDecode(
+        numbersAsText('{"s": "$long", "t": "$escapes", "v": 1.5}', _key),
+      ),
+      _key,
+    );
+    expect(body.decimal('v'), '1.5');
   });
 
   test('a decimal that is not a number marker is upstream', () {
     final items = [
-      Item('x.y', {'v': 13.0}),
+      Item('x.y', {'v': 13.0}, _key),
       Item('x.y', {
-        'v': {'\u0001': '1', 'x': 2},
-      }),
+        'v': {_key: '1', 'x': 2},
+      }, _key),
       Item('x.y', {
-        'v': {'\u0001': 1},
-      }),
+        'v': {_key: 1},
+      }, _key),
+      Item('x.y', {
+        'v': {'\u0001': '1'},
+      }, _key),
     ];
     for (final item in items) {
       expect(
@@ -91,10 +119,10 @@ void main() {
   test('a long input is handled in linear time', () {
     final zeros = '0' * 100000;
     Item body(String json) =>
-        Item('x.y', jsonDecode(numbersAsText('{"v": $json}')));
+        Item('x.y', jsonDecode(numbersAsText('{"v": $json}', _key)), _key);
     expect(body('2.$zeros').decimal('v'), '2');
     expect(body('2.${zeros}1').decimal('v'), '2.${zeros}1');
     final unclosed = '"${r'\"' * 100000}';
-    expect(numbersAsText(unclosed), unclosed);
+    expect(numbersAsText(unclosed, _key), unclosed);
   });
 }

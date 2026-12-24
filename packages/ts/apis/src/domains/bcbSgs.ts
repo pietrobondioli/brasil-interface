@@ -41,7 +41,8 @@ function brazilian(day: number): string {
 /** One object of a reply (R5). */
 function pointOf(fn: string, item: unknown): SeriesPoint {
   const { data, valor } = new Object(item) as Record<string, unknown>;
-  const { day, month, year } = REPLY_DATE.exec(String(data))?.groups ?? {};
+  const groups = typeof data === "string" ? REPLY_DATE.exec(data)?.groups : undefined;
+  const { day, month, year } = groups ?? {};
   const date = `${year}-${month}-${day}`;
   if (parseDay(date) === undefined || typeof valor !== "string" || !DECIMAL.test(valor)) {
     throw mismatch(fn);
@@ -49,14 +50,14 @@ function pointOf(fn: string, item: unknown): SeriesPoint {
   return { date, value: valor };
 }
 
-/** The points of one window. A 404 with an `erro` object means there are none (R6, R7). */
+/** The points of one window. A 404 with an `erro` object means there are none; a list there is not one (R6, R7). */
 async function windowPoints(client: Client, path: string): Promise<SeriesPoint[]> {
   const { fn } = client;
   const reply = await get(client, path);
   const body = jsonOf(reply.text);
   if (reply.status === 404) {
     const { erro } = new Object(body) as Record<string, unknown>;
-    if (typeof erro === "object" && erro !== null) {
+    if (typeof erro === "object" && erro !== null && !Array.isArray(erro)) {
       return [];
     }
     throw new BrasilInterfaceApiError("not_found", fn, `${fn}: HTTP 404`, { rule: "bcbSgs.R7" });

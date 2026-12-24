@@ -19,13 +19,14 @@ func digitsOf(text string, count int) bool {
 }
 
 // The raw records of the replies, by the wire names of the reference. A pointer tells a missing or null key from
-// an empty one; a nil list is a missing or null list.
+// an empty one; a nil list is a missing or null list. A field the reply may send as null is a json.RawMessage read
+// by optInt or optString, which tell a missing key (upstream, C-ERR-2) from null.
 type (
 	rawBank struct {
-		Ispb     *string `json:"ispb"`
-		Name     *string `json:"name"`
-		Code     *int    `json:"code"`
-		FullName *string `json:"fullName"`
+		Ispb     *string         `json:"ispb"`
+		Name     *string         `json:"name"`
+		Code     json.RawMessage `json:"code"`
+		FullName *string         `json:"fullName"`
 	}
 	rawDdd struct {
 		State  *string   `json:"state"`
@@ -41,22 +42,22 @@ type (
 		Nome  *string `json:"nome"`
 	}
 	rawCnpj struct {
-		Cnpj      *string `json:"cnpj"`
-		Razao     *string `json:"razao_social"`
-		Fantasia  *string `json:"nome_fantasia"`
-		Situacao  *string `json:"descricao_situacao_cadastral"`
-		Inicio    *string `json:"data_inicio_atividade"`
-		Municipio *string `json:"municipio"`
-		Uf        *string `json:"uf"`
-		Cep       *string `json:"cep"`
+		Cnpj      *string         `json:"cnpj"`
+		Razao     *string         `json:"razao_social"`
+		Fantasia  *string         `json:"nome_fantasia"`
+		Situacao  *string         `json:"descricao_situacao_cadastral"`
+		Inicio    json.RawMessage `json:"data_inicio_atividade"`
+		Municipio *string         `json:"municipio"`
+		Uf        *string         `json:"uf"`
+		Cep       *string         `json:"cep"`
 	}
 	rawIsbn struct {
-		Isbn      *string   `json:"isbn"`
-		Title     *string   `json:"title"`
-		Subtitle  *string   `json:"subtitle"`
-		Authors   []*string `json:"authors"`
-		Publisher *string   `json:"publisher"`
-		Year      *int      `json:"year"`
+		Isbn      *string         `json:"isbn"`
+		Title     *string         `json:"title"`
+		Subtitle  json.RawMessage `json:"subtitle"`
+		Authors   []*string       `json:"authors"`
+		Publisher json.RawMessage `json:"publisher"`
+		Year      json.RawMessage `json:"year"`
 	}
 	rawNcm struct {
 		Codigo     *string `json:"codigo"`
@@ -65,12 +66,12 @@ type (
 		DataFim    *string `json:"data_fim"`
 	}
 	rawParticipant struct {
-		Ispb       *string `json:"ispb"`
-		Nome       *string `json:"nome"`
-		Reduzido   *string `json:"nome_reduzido"`
-		Modalidade *string `json:"modalidade_participacao"`
-		Tipo       *string `json:"tipo_participacao"`
-		Inicio     *string `json:"inicio_operacao"`
+		Ispb       *string         `json:"ispb"`
+		Nome       *string         `json:"nome"`
+		Reduzido   *string         `json:"nome_reduzido"`
+		Modalidade *string         `json:"modalidade_participacao"`
+		Tipo       *string         `json:"tipo_participacao"`
+		Inicio     json.RawMessage `json:"inicio_operacao"`
 	}
 	rawAvailability struct {
 		Fqdn   *string `json:"fqdn"`
@@ -81,10 +82,10 @@ type (
 		Valor json.RawMessage `json:"valor"`
 	}
 	rawDay struct {
-		Data     *string `json:"data"`
-		Condicao *string `json:"condicao_desc"`
-		Min      *int    `json:"min"`
-		Max      *int    `json:"max"`
+		Data     *string         `json:"data"`
+		Condicao *string         `json:"condicao_desc"`
+		Min      json.RawMessage `json:"min"`
+		Max      json.RawMessage `json:"max"`
 	}
 	rawForecast struct {
 		Cidade     *string  `json:"cidade"`
@@ -94,11 +95,44 @@ type (
 	}
 )
 
+// optInt is a whole number the reply may send as null, or nil for null. A missing key (empty raw) is not null, and a
+// number outside the safe integers is not a number here (C-ERR-2, brasilApi.R19). ok is false for either.
+func optInt(raw json.RawMessage) (*int, bool) {
+	if len(raw) == 0 {
+		return nil, false
+	}
+	if string(raw) == "null" {
+		return nil, true
+	}
+	var n int64
+	if json.Unmarshal(raw, &n) != nil || n > maxSafeInteger || n < -maxSafeInteger {
+		return nil, false
+	}
+	v := int(n)
+	return &v, true
+}
+
+// optString is a text the reply may send as null, or nil for null. A missing key is not null (C-ERR-2).
+func optString(raw json.RawMessage) (*string, bool) {
+	if len(raw) == 0 {
+		return nil, false
+	}
+	if string(raw) == "null" {
+		return nil, true
+	}
+	var s string
+	if json.Unmarshal(raw, &s) != nil {
+		return nil, false
+	}
+	return &s, true
+}
+
 func bankOf(r rawBank) (Bank, bool) {
-	if r.Ispb == nil || r.Name == nil || r.FullName == nil {
+	code, ok := optInt(r.Code)
+	if r.Ispb == nil || r.Name == nil || r.FullName == nil || !ok {
 		return Bank{}, false
 	}
-	return Bank{Ispb: *r.Ispb, Name: *r.Name, Code: r.Code, FullName: *r.FullName}, true
+	return Bank{Ispb: *r.Ispb, Name: *r.Name, Code: code, FullName: *r.FullName}, true
 }
 
 // dddOf is a DddInfo (brasilApi.R7).
@@ -137,25 +171,42 @@ func brandOf(r rawBrand) (FipeBrand, bool) {
 	return FipeBrand{Code: *r.Valor, Name: *r.Nome}, true
 }
 
-func cnpjOf(r rawCnpj) (CnpjInfo, bool) {
+// cnpjOf is a CnpjInfo. A body of null is a nil record, which is refused.
+func cnpjOf(r *rawCnpj) (CnpjInfo, bool) {
+	if r == nil {
+		return CnpjInfo{}, false
+	}
+	return cnpjInfoOf(r)
+}
+
+func cnpjInfoOf(r *rawCnpj) (CnpjInfo, bool) {
+	opened, ok := optString(r.Inicio)
 	if r.Cnpj == nil || r.Razao == nil || r.Fantasia == nil || r.Situacao == nil ||
-		r.Municipio == nil || r.Uf == nil || r.Cep == nil || !digitsOf(*r.Cep, 8) {
+		r.Municipio == nil || r.Uf == nil || r.Cep == nil || !digitsOf(*r.Cep, 8) || !ok {
 		return CnpjInfo{}, false
 	}
 	return CnpjInfo{
 		Cnpj: *r.Cnpj, LegalName: *r.Razao, TradeName: *r.Fantasia, Status: *r.Situacao,
-		OpenedOn: r.Inicio, City: *r.Municipio, Uf: *r.Uf, ZipCode: *r.Cep,
+		OpenedOn: opened, City: *r.Municipio, Uf: *r.Uf, ZipCode: *r.Cep,
 	}, true
 }
 
-func isbnOf(r rawIsbn) (IsbnBook, bool) {
+// isbnOf is an IsbnBook. A body of null is a nil record, which is refused.
+func isbnOf(r *rawIsbn) (IsbnBook, bool) {
+	if r == nil {
+		return IsbnBook{}, false
+	}
 	authors, ok := textsOf(r.Authors)
-	if r.Isbn == nil || !digitsOf(*r.Isbn, 13) || r.Title == nil || r.Authors == nil || !ok {
+	subtitle, okSubtitle := optString(r.Subtitle)
+	publisher, okPublisher := optString(r.Publisher)
+	year, okYear := optInt(r.Year)
+	if r.Isbn == nil || !digitsOf(*r.Isbn, 13) || r.Title == nil || r.Authors == nil || !ok ||
+		!okSubtitle || !okPublisher || !okYear {
 		return IsbnBook{}, false
 	}
 	return IsbnBook{
-		Isbn: *r.Isbn, Title: *r.Title, Subtitle: r.Subtitle, Authors: authors,
-		Publisher: r.Publisher, Year: r.Year,
+		Isbn: *r.Isbn, Title: *r.Title, Subtitle: subtitle, Authors: authors,
+		Publisher: publisher, Year: year,
 	}, true
 }
 
@@ -172,12 +223,13 @@ func ncmOf(r rawNcm) (NcmCode, bool) {
 }
 
 func participantOf(r rawParticipant) (PixParticipant, bool) {
-	if r.Ispb == nil || r.Nome == nil || r.Reduzido == nil || r.Modalidade == nil || r.Tipo == nil {
+	started, ok := optString(r.Inicio)
+	if r.Ispb == nil || r.Nome == nil || r.Reduzido == nil || r.Modalidade == nil || r.Tipo == nil || !ok {
 		return PixParticipant{}, false
 	}
 	return PixParticipant{
 		Ispb: *r.Ispb, Name: *r.Nome, ShortName: *r.Reduzido, Modality: *r.Modalidade,
-		ParticipationType: *r.Tipo, StartedOn: r.Inicio,
+		ParticipationType: *r.Tipo, StartedOn: started,
 	}, true
 }
 
@@ -214,10 +266,12 @@ func shortDecimal(text string) string {
 }
 
 func dayOf(r rawDay) (CptecDay, bool) {
-	if r.Data == nil || r.Condicao == nil {
+	low, okLow := optInt(r.Min)
+	high, okHigh := optInt(r.Max)
+	if r.Data == nil || r.Condicao == nil || !okLow || !okHigh {
 		return CptecDay{}, false
 	}
-	return CptecDay{Date: *r.Data, Condition: *r.Condicao, Min: r.Min, Max: r.Max}, true
+	return CptecDay{Date: *r.Data, Condition: *r.Condicao, Min: low, Max: high}, true
 }
 
 // forecastOf is a CptecForecast; its days are read by dayOf, in order (brasilApi.R20).

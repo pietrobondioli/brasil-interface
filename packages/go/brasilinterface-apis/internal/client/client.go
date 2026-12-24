@@ -378,6 +378,11 @@ func One[R, T any](c *Client, body []byte, conv func(R) (T, bool)) (*T, error) {
 // it. Spaces and tabs around the value are not part of it. A date in the past gives 0, and text in neither form
 // gives nil (C-NET-3).
 func retryAfter(header string) *time.Duration {
+	return retryAfterAt(header, time.Now())
+}
+
+// retryAfterAt is retryAfter for an HTTP date counted from now, so a test can fix the clock.
+func retryAfterAt(header string, now time.Time) *time.Duration {
 	v := strings.Trim(header, " \t")
 	if secs, err := strconv.ParseUint(v, 10, 31); err == nil {
 		d := time.Duration(secs) * time.Second
@@ -387,7 +392,7 @@ func retryAfter(header string) *time.Duration {
 	if !ok {
 		return nil
 	}
-	secs := math.Round(time.Until(when).Seconds()) // whole seconds, as the other clients give them
+	secs := math.Ceil(when.Sub(now).Seconds()) // rounded up to a whole second (C-NET-3): 29.3 s gives 30
 	if secs > maxWait {
 		return nil
 	}
@@ -420,7 +425,8 @@ func httpDate(v string) (time.Time, bool) {
 			year = strconv.Itoa(fullYear(year))
 		}
 		when, err := time.Parse("_2 Jan 2006 15:04:05", part("day")+" "+part("month")+" "+year+" "+part("time"))
-		return when, err == nil
+		// Year 0000 is no valid date (C-NET-3); time.Parse takes it.
+		return when, err == nil && when.Year() >= 1
 	}
 	return time.Time{}, false
 }

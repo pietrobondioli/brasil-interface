@@ -97,9 +97,8 @@ fn closing_of<'a>(
 ///
 /// # Errors
 ///
-/// `InvalidArgument` for a currency that is not three letters, and `InvalidInput` for a currency
-/// over 256 code points or a date that does not exist; both before any request. Else the kinds of
-/// C-ERR-2.
+/// `InvalidArgument` for a currency over 256 code points or not three letters, and `InvalidInput`
+/// for a date that does not exist; both before any request. Else the kinds of C-ERR-2.
 pub fn get_rate(currency: &str, date: &str) -> Result<Option<PtaxRate>, ApiError> {
     get_rate_with(currency, date, ClientOptions::default())
 }

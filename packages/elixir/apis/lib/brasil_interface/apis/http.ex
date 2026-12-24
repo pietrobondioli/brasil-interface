@@ -108,19 +108,25 @@ defmodule BrasilInterface.Apis.Http do
     [authority | segments] = String.split(rest, "/")
 
     not String.contains?(authority, ["@", "%"]) and not Enum.any?(segments, &dot_segment?/1) and
-      literal_ok?(authority) and port_ok?(authority)
+      case host_and_port(authority) do
+        {host, port} -> literal_ok?(host) and port_ok?(port)
+        nil -> false
+      end
   end
 
-  # Brackets are only for an IPv6 literal: its address parses, and only a port may follow the `]`.
-  defp literal_ok?(authority) do
-    case Regex.run(~r/\A\[([^\]]*)\](.*)\z/, authority, capture: :all_but_first) do
-      nil ->
-        not String.contains?(authority, ["[", "]"])
-
-      [address, rest] ->
-        ipv6?(address) and (rest == "" or String.starts_with?(rest, ":"))
+  # The host, then at most one `:port`: a bracketed IPv6 literal, or a name with no colon or bracket. Nil for
+  # any other text, such as `example.com:80:90` (the port would be `80:90`).
+  defp host_and_port(authority) do
+    case Regex.run(~r/\A(\[[^\]]*\]|[^:\[\]]*)(?::(.*))?\z/s, authority, capture: :all_but_first) do
+      [host] -> {host, nil}
+      [host, port] -> {host, port}
+      nil -> nil
     end
   end
+
+  # Brackets are only for an IPv6 literal, and its address must parse.
+  defp literal_ok?("[" <> rest), do: ipv6?(String.trim_trailing(rest, "]"))
+  defp literal_ok?(host), do: not String.contains?(host, ["[", "]"])
 
   defp ipv6?(address) do
     charlist = String.to_charlist(address)
@@ -131,13 +137,10 @@ defmodule BrasilInterface.Apis.Http do
     end
   end
 
-  # The text after the last colon, unless that colon is inside the brackets of an IPv6 literal.
-  defp port_ok?(authority) do
-    case Regex.run(~r/:([^:\]]*)\z/, authority, capture: :all_but_first) do
-      nil -> true
-      [port] -> Regex.match?(~r/\A[1-9][0-9]{0,4}\z/, port) and String.to_integer(port) <= 65_535
-    end
-  end
+  defp port_ok?(nil), do: true
+
+  defp port_ok?(port),
+    do: Regex.match?(~r/\A[1-9][0-9]{0,4}\z/, port) and String.to_integer(port) <= 65_535
 
   defp dot_segment?(segment), do: Regex.match?(~r/\A(?:\.|%2[eE]){1,2}\z/, segment)
 
@@ -149,32 +152,21 @@ defmodule BrasilInterface.Apis.Http do
     error in Error -> {:error, error}
   end
 
-  @doc "The JSON of a reply body, or nil when it is not JSON: no reply shape accepts nil. `keep_numbers` reads each number as its text."
+  @doc "The JSON of a reply body, or nil when it is not JSON: no reply shape accepts nil. `keep_numbers` reads each number as its text (brasilApi.R18)."
   @spec json(String.t(), boolean()) :: term()
   def json(text, keep_numbers \\ false) do
-    text = if keep_numbers, do: numbers_as_text(text), else: text
+    decoders = if keep_numbers, do: [integer: &number_text/1, float: &number_text/1], else: []
 
-    case JSON.decode(text) do
-      {:ok, value} -> value
-      {:error, _reason} -> nil
+    case JSON.decode(text, nil, decoders) do
+      {value, _acc, ""} -> value
+      _not_json -> nil
     end
   end
 
-  # A string, or a JSON number. A string is matched first, so a number inside one is not a token. The closing
-  # quote is optional: an unclosed string then takes the rest of the body, so matching never restarts inside it.
-  defp json_token, do: ~r/"(?:[^"\\]|\\.)*"?|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/
-
-  @doc ~S"""
-  The body with each JSON number written as {"\u0001": "<its text>"}, so the decoder keeps the digits of 0.0000001
-  and of 1e-3 (brasilApi.R18). Only an object with that key is a number; a string never is.
-  """
-  @spec numbers_as_text(String.t()) :: String.t()
-  def numbers_as_text(text) do
-    Regex.replace(json_token(), text, fn
-      "\"" <> _rest = token -> token
-      token -> ~s({"\\u0001":"#{token}"})
-    end)
-  end
+  # The text of a number, in a tuple. No JSON string is a tuple, so a reply cannot forge a number (brasilApi.R18).
+  # The decoder gives the digits as they are, except that an exponent is written out (1e3 is 1.0e3), and such a
+  # value is refused by the decimal check.
+  defp number_text(text), do: {:number, text}
 
   @typedoc "The field and rule of a 400 the service sends for the caller's value (brasilApi.R2)."
   @type refusal :: {String.t(), String.t()} | nil
@@ -213,7 +205,7 @@ defmodule BrasilInterface.Apis.Http do
 
   defp outcome({:error, error}, _client, _path, _refusal, _attempt), do: {:error, error}
 
-  @doc "The JSON of a 2xx reply. A 404 is not_found under `not_found_rule`. `keep_numbers` reads each number as its text (see numbers_as_text)."
+  @doc "The JSON of a 2xx reply. A 404 is not_found under `not_found_rule`. `keep_numbers` reads each number as its text (see json/2)."
   @spec get_json(map(), String.t(), refusal(), boolean(), String.t()) ::
           {:ok, term()} | {:error, Error.t()}
   def get_json(client, path, refusal \\ nil, keep_numbers \\ false, not_found_rule \\ "C-ERR-2") do
@@ -248,10 +240,11 @@ defmodule BrasilInterface.Apis.Http do
   Spaces and tabs around it are not part of it. Text in neither form, or no header, gives nil
   (C-NET-3).
   """
-  @spec retry_after(String.t() | nil) :: non_neg_integer() | nil
-  def retry_after(nil), do: nil
+  @spec retry_after(String.t() | nil, integer()) :: non_neg_integer() | nil
+  def retry_after(header, now \\ RetryAfter.now())
+  def retry_after(nil, _now), do: nil
 
-  def retry_after(header) do
+  def retry_after(header, now) do
     text = Regex.replace(~r/\A[ \t]+|(?<![ \t])[ \t]+\z/, header, "")
 
     if Regex.match?(~r/\A[0-9]+\z/, text) do
@@ -259,7 +252,7 @@ defmodule BrasilInterface.Apis.Http do
       |> String.to_integer()
       |> RetryAfter.within()
     else
-      RetryAfter.seconds(text)
+      RetryAfter.seconds(text, now)
     end
   end
 

@@ -176,7 +176,7 @@ public static class BcbSgs
         }
     }
 
-    /// <summary>The points of one window. A 404 with an erro object or array means there are none (R6, R7).</summary>
+    /// <summary>The points of one window. A 404 whose erro is an object means there are none; an erro list is not that reply (R6, R7).</summary>
     private static async Task<IReadOnlyList<SeriesPoint>> WindowPointsAsync(HttpClient http, Client client, string path, CancellationToken cancellationToken)
     {
         Reply reply = await Http.GetAsync(http, client, path, cancellationToken).ConfigureAwait(false);
@@ -185,7 +185,7 @@ public static class BcbSgs
         {
             if (body is { ValueKind: JsonValueKind.Object } found
                 && found.TryGetProperty("erro", out JsonElement erro)
-                && erro.ValueKind is JsonValueKind.Object or JsonValueKind.Array)
+                && erro.ValueKind == JsonValueKind.Object)
             {
                 return [];
             }

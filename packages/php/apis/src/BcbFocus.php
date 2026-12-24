@@ -39,7 +39,7 @@ final class BcbFocus
             throw Http::upstream($fn, 'the reply has an unknown shape');
         }
 
-        return \array_values(\array_map(static fn(mixed $row): Expectation => self::expectationOf($fn, $row), $value));
+        return \array_values(\array_map(static fn(mixed $row): Expectation => self::expectationOf($fn, $row, $client->numberKey), $value));
     }
 
     /** The indicator after C-NORM-2: valid text of at most 256 code points, not empty (bcbFocus.R1). */
@@ -60,12 +60,12 @@ final class BcbFocus
     }
 
     /** One row of the reply as an Expectation (bcbFocus.R3), or upstream. */
-    private static function expectationOf(string $fn, mixed $value): Expectation
+    private static function expectationOf(string $fn, mixed $value, string $numberKey): Expectation
     {
         if (!$value instanceof \stdClass) {
             throw Http::upstream($fn, 'the reply has an unknown shape');
         }
-        $row = new Item($fn, $value);
+        $row = new Item($fn, $value, $numberKey);
         $surveyDate = $row->text('Data');
         if (Isodate::parseDay($surveyDate) === null) {
             throw Http::upstream($fn, 'the reply has an unknown shape');

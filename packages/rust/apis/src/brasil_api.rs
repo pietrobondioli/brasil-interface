@@ -406,7 +406,7 @@ pub fn rates() -> Result<Vec<Rate>, ApiError> {
 pub fn rates_with(options: ClientOptions) -> Result<Vec<Rate>, ApiError> {
     let client = Client::new("brasilApi.rates", BASE_URL, options)?;
     let body = client.get_body("/api/taxas/v1", None)?;
-    let mut rates: Vec<Rate> = client.read(&records::numbers_as_text(&body))?;
+    let mut rates: Vec<Rate> = client.read(&body)?;
     rates.sort_by(|a, b| a.name.cmp(&b.name));
     Ok(rates)
 }
