@@ -8,6 +8,10 @@
     }
   ],
   "licence": "ODbL 1.0 (BCB ParticipantesSTR.csv; the notice travels with the data, DEC-66)",
+  "copyDuty": {
+    "needs": "notice",
+    "reason": "ODbL 1.0 asks for the notice to travel with the data (DEC-66). The notice is spec/data/banks.NOTICE.md."
+  },
   "rule": "bank.R8",
   "columns": [
     "ispb",

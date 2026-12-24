@@ -8,6 +8,10 @@
     }
   ],
   "licence": "CONCLA TNJ 2021: no licence stated in the archived copy (DEC-133)",
+  "copyDuty": {
+    "needs": "none",
+    "reason": "CONCLA TNJ 2021 text. No licence is stated in the archived copy (DEC-133), and no credit is decided. Open for the owner."
+  },
   "rule": "legalNature.R9",
   "columns": [
     "code",

@@ -16,6 +16,10 @@
     }
   ],
   "licence": "IBGE public data, licence not stated in the file",
+  "copyDuty": {
+    "needs": "none",
+    "reason": "IBGE public data. No licence is stated in the file, and the root NOTICE does not name this table. Open for the owner."
+  },
   "rule": "state.R1",
   "columns": [
     "ibgeCode",

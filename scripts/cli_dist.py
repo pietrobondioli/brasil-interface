@@ -26,6 +26,8 @@ REPOSITORY = {
 DESCRIPTION = "Command line and MCP server for Brazilian documents, municipalities, holidays, Pix codes and boletos"
 WINGET_ID = "BrasilInterface.Brasili"
 WINGET_SCHEMA = "1.10.0"
+# The notices the packages carry: the root NOTICE, and one for each bundled table with a notice duty (DEC-203).
+NOTICES = ("NOTICE", "cbo.NOTICE.md", "banks.NOTICE.md")
 
 
 @dataclass(frozen=True)
@@ -109,7 +111,7 @@ def formula(version: str, base: str, sums: dict[str, str]) -> str:
             "",
             "  def install",
             '    bin.install "brasili"',
-            '    doc.install "cbo.NOTICE.md"',
+            "    doc.install " + ", ".join(f'"{notice}"' for notice in NOTICES),
             "  end",
             "",
             "  test do",
@@ -200,14 +202,15 @@ def npm_packages(version: str, dist: Path, out: Path, root: Path) -> None:
     for target in TARGETS:
         folder = out / target.npm.split("/")[1]
         extract(dist / target.archive, target.exe, folder / "bin" / target.exe)
-        shutil.copy(root / "packages/rust/core/cbo.NOTICE.md", folder / "cbo.NOTICE.md")
+        for notice in NOTICES:
+            shutil.copy(root / "packages/rust/core" / notice, folder / notice)
         manifest = {
             "name": target.npm,
             "description": f"The brasili binary for {target.os}-{target.cpu}. Install @brasil-interface/brasili.",
             **common,
             "os": [target.os],
             "cpu": [target.cpu],
-            "files": ["bin", "cbo.NOTICE.md"],
+            "files": ["bin", *NOTICES],
         }
         write_package(folder, manifest, root)
     wrapper = out / "brasili"

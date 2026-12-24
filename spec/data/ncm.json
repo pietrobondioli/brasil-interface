@@ -8,6 +8,10 @@
     }
   ],
   "licence": "No licence stated in the file (DEC-133). Legal act: Resolução Gecex 948/2026.",
+  "copyDuty": {
+    "needs": "none",
+    "reason": "Legal act, Resolução Gecex 948/2026. Lei 9.610/1998, art. 8 IV, excludes it from copyright (DEC-133). The file states no licence."
+  },
   "rule": "ncm.R2",
   "columns": [
     "code"

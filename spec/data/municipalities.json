@@ -6,6 +6,10 @@
     {"id": "ibge-localidades-api", "locator": "/estados: sigla for each UF id (the uf column)"}
   ],
   "licence": "IBGE public data, licence not stated in the file",
+  "copyDuty": {
+    "needs": "credit",
+    "reason": "IBGE public data. Attribution to IBGE on the basis of Decreto 8.777/2016 and LAI is in the root NOTICE (DEC-66)."
+  },
   "rule": "municipality.R8",
   "columns": ["code", "name", "uf"],
   "rows": [

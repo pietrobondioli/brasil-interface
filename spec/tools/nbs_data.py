@@ -148,6 +148,13 @@ def build() -> tuple[str, str, list[tuple[str, str]]]:
             },
         ],
         "licence": LICENCE,
+        "copyDuty": {
+            "needs": "none",
+            "reason": (
+                "Annex of an official act, Portaria Conjunta RFB/SCS 2.000/2018. Lei 9.610/1998, art. 8 IV, "
+                "excludes it from copyright (DEC-133)."
+            ),
+        },
         "rule": "nbs.R2",
         "columns": ["code", "title"],
     }

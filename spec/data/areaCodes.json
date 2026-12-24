@@ -3,6 +3,7 @@
   "dataVersion": "2026-12-20",
   "sources": [{"id": "anatel-pgcn", "locator": "pgcn.zip, file Codigos_Nacionais.csv (archived as spec/evidence/anatel-pgcn.zip): CO_MUNICIPIO, CN, SG_UF; rows with VIGENTE = Sim only (5,571 of 5,585)"}],
   "licence": "Anatel open data (pgcn.zip); no licence is stated in the file",
+  "copyDuty": {"needs": "credit", "reason": "Anatel open data, with no licence in the file. The root NOTICE credits Anatel and names this table (DEC-250)."},
   "rule": "areaCode.R2",
   "columns": ["code", "ddd", "uf"],
   "rows": [

@@ -29,6 +29,8 @@
   <ItemGroup>
     <None Include="../../README.md" Pack="true" PackagePath="\" />
     <None Include="../../cbo.NOTICE.md" Pack="true" PackagePath="\" />
+    <None Include="../../banks.NOTICE.md" Pack="true" PackagePath="\" />
+    <None Include="NOTICE" Pack="true" PackagePath="\" />
     <InternalsVisibleTo Include="BrasilInterface.Tests" />
   </ItemGroup>
 

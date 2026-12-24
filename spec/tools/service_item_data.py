@@ -127,6 +127,13 @@ def build() -> tuple[str, str, list[Row]]:
             }
         ],
         "licence": LICENCE,
+        "copyDuty": {
+            "needs": "none",
+            "reason": (
+                "Lei Complementar 116/2003, an official act. Lei 9.610/1998, art. 8 IV, excludes it from "
+                "copyright (DEC-133)."
+            ),
+        },
         "rule": "serviceItem.R2",
         "columns": ["code", "description"],
     }

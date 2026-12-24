@@ -8,6 +8,10 @@
     }
   ],
   "licence": "Anexos do Convênio ICMS 142/2018, ato oficial do CONFAZ: sem proteção de direito autoral (Lei 9.610/1998, art. 8, IV). Nenhuma licença declarada no site do CONFAZ.",
+  "copyDuty": {
+    "needs": "none",
+    "reason": "Annex of an official act, Convênio ICMS 142/2018. Lei 9.610/1998, art. 8 IV, excludes it from copyright (DEC-156). The licence field itself credits CONFAZ."
+  },
   "rule": "cest.R6",
   "columns": [
     "CODIGO",

@@ -8,6 +8,10 @@
     }
   ],
   "licence": "DATASUS public data (licence not stated in the file); CID-11 is not bundled (DEC-66)",
+  "copyDuty": {
+    "needs": "none",
+    "reason": "DATASUS public data. No licence is stated in the file and no credit is decided (DEC-66 uses CID-10). Open for the owner."
+  },
   "rule": "cid10.R6",
   "columns": [
     "code",

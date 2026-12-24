@@ -8,6 +8,10 @@
     }
   ],
   "licence": "Lei Complementar 116/2003, ato oficial: sem proteção de direito autoral (Lei 9.610/1998, art. 8, IV; DEC-133). Nenhuma licença declarada no texto arquivado, que diz não substituir o publicado no DOU.",
+  "copyDuty": {
+    "needs": "none",
+    "reason": "Lei Complementar 116/2003, an official act. Lei 9.610/1998, art. 8 IV, excludes it from copyright (DEC-133)."
+  },
   "rule": "serviceItem.R2",
   "columns": [
     "code",
