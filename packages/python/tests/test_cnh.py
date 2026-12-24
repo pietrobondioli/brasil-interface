@@ -9,8 +9,8 @@ from brasil_interface import BrasilInterfaceError, ErrorKind, cnh
 
 
 def test_known_vector_is_valid() -> None:
-    """The compilation's gold vector passes (cnh.R4, R5)."""
-    assert cnh.is_valid("62472927637")
+    """A made-up vector with the residues of the compilation's gold vector passes (cnh.R4, R5)."""
+    assert cnh.is_valid("52361898337")
 
 
 def test_all_same_is_invalid() -> None:
@@ -32,6 +32,6 @@ def test_no_format_function() -> None:
 
 
 def test_generate_retries_an_all_same_draw(draws: Callable[[str], None]) -> None:
-    """Nine zeros give 00000000000, which R6 rejects; the next draw gives 62472927637."""
-    draws("0" * 9 + "624729276")
-    assert cnh.generate() == "62472927637"
+    """Nine zeros give 00000000000, which R6 rejects; the next draw gives 52361898337."""
+    draws("0" * 9 + "523618983")
+    assert cnh.generate() == "52361898337"

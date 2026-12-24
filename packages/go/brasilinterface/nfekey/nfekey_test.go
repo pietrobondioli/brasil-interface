@@ -10,12 +10,12 @@ import (
 )
 
 const (
-	valid       = "35260711222333000181550010000000011000000013"
-	validSpaced = "3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013"
+	valid       = "35260747300005000101550010000000011000000013"
+	validSpaced = "3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013"
 	validAlnum  = "35260712ABC34501DE35550010000000011100000008"
-	validCPF    = "35260700052998224725550010000000011100000009"
-	badDigit    = "35260711222333000181550010000000011000000014"
-	short       = "3526071122233300018155001000000001100000001"
+	validCPF    = "35260700060000000060550010000000011100000309"
+	badDigit    = "35260747300005000101550010000000011000000014"
+	short       = "3526074730000500010155001000000001100000001"
 
 	ruleLength = "nfeKey.R1"
 	ruleSymbol = "nfeKey.R2"
@@ -68,7 +68,7 @@ func TestFormat(t *testing.T) {
 		{valid, validSpaced},
 		{validSpaced, validSpaced},
 		{validAlnum, "3526 0712 ABC3 4501 DE35 5500 1000 0000 0111 0000 0008"},
-		{badDigit, "3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0014"},
+		{badDigit, "3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0014"},
 	} {
 		got, err := nfekey.Format(c.in)
 		if err != nil || got != c.want {
@@ -115,7 +115,7 @@ func TestGetInfo(t *testing.T) {
 	t.Parallel()
 	got, err := nfekey.GetInfo(valid)
 	want := nfekey.Info{
-		Uf: "35", YearMonth: "2026-07", Issuer: "11222333000181", Model: "55", Series: "001", Number: "000000001",
+		Uf: "35", YearMonth: "2026-07", Issuer: "47300005000101", Model: "55", Series: "001", Number: "000000001",
 		EmissionType: "1", NumericCode: "00000001", CheckDigit: "3",
 	}
 	if err != nil || got != want {

@@ -18,7 +18,7 @@ public class LegalProcessTests
         Assert.True(LegalProcess.IsValid(value));
 
     [Fact]
-    public void IsValidRejectsAWrongCheckDigit() => Assert.False(LegalProcess.IsValid("0122386-70.2025.1.00.0000"));
+    public void IsValidRejectsAWrongCheckDigit() => Assert.False(LegalProcess.IsValid("7244320-70.2025.1.00.0000"));
 
     [Fact]
     public void FormatRejectsNullAsRuleR1()
@@ -31,8 +31,8 @@ public class LegalProcessTests
     }
 
     [Theory]
-    [InlineData("0122386-69.2025.1.00.000", "legalProcess.R1")]
-    [InlineData("0122386/69.2025.1.00.0000", "legalProcess.R2")]
+    [InlineData("7244320-69.2025.1.00.000", "legalProcess.R1")]
+    [InlineData("7244320/69.2025.1.00.0000", "legalProcess.R2")]
     public void FormatNamesTheRuleOfAShapeError(string value, string rule)
     {
         BrasilInterfaceException error = Thrown(() => LegalProcess.Format(value));
@@ -41,7 +41,7 @@ public class LegalProcessTests
 
     [Fact]
     public void FormatMasksTwentyDigits() =>
-        Assert.Equal("0122386-69.2025.1.00.0000", LegalProcess.Format("01223866920251000000"));
+        Assert.Equal("7244320-69.2025.1.00.0000", LegalProcess.Format("72443206920251000000"));
 
     [Fact]
     public void GenerateTakesNullOptionsAsNotGiven() => Assert.True(LegalProcess.IsValid(LegalProcess.Generate(null)));
@@ -63,15 +63,15 @@ public class LegalProcessTests
     [Fact]
     public void ParseReturnsTheCanonicalDigitsWithoutCheckingThem()
     {
-        Assert.Equal("01223866920251000000", LegalProcess.Parse("0122386-69.2025.1.00.0000"));
-        Assert.Equal("01223860020251000000", LegalProcess.Parse("0122386-00.2025.1.00.0000"));
-        Assert.Equal("00001003420089210000", LegalProcess.Parse("0000100-34.2008.9.21.0000"));
+        Assert.Equal("72443206920251000000", LegalProcess.Parse("7244320-69.2025.1.00.0000"));
+        Assert.Equal("72443200020251000000", LegalProcess.Parse("7244320-00.2025.1.00.0000"));
+        Assert.Equal("86761683420089210000", LegalProcess.Parse("8676168-34.2008.9.21.0000"));
     }
 
     [Fact]
     public void ParseNamesRuleR1ForAShapeError()
     {
-        BrasilInterfaceException error = Thrown(() => LegalProcess.Parse("0122386-69.2025.1.00.000"));
+        BrasilInterfaceException error = Thrown(() => LegalProcess.Parse("7244320-69.2025.1.00.000"));
         Assert.Equal(ErrorKind.InvalidInput, error.Kind);
         Assert.Equal("legalProcess.parse", error.Function);
         Assert.Equal("legalProcess.R1", error.Rule);
@@ -81,15 +81,15 @@ public class LegalProcessTests
     public void GetInfoSplitsTheNumberKeepingLeadingZeros()
     {
         Assert.Equal(
-            new LegalProcessInfo("0122386", "69", "2025", "1", "00", "0000"),
-            LegalProcess.GetInfo("0122386-69.2025.1.00.0000"));
-        Assert.Equal("0000100", LegalProcess.GetInfo("0000100-34.2008.9.21.0000").Sequence);
+            new LegalProcessInfo("7244320", "69", "2025", "1", "00", "0000"),
+            LegalProcess.GetInfo("7244320-69.2025.1.00.0000"));
+        Assert.Equal("8676168", LegalProcess.GetInfo("8676168-34.2008.9.21.0000").Sequence);
     }
 
     [Fact]
     public void GetInfoNamesR4WhenModNinetySevenFails()
     {
-        BrasilInterfaceException error = Thrown(() => LegalProcess.GetInfo("0122386-00.2025.1.00.0000"));
+        BrasilInterfaceException error = Thrown(() => LegalProcess.GetInfo("7244320-00.2025.1.00.0000"));
         Assert.Equal(ErrorKind.InvalidCheckDigit, error.Kind);
         Assert.Equal("legalProcess.getInfo", error.Function);
         Assert.Equal("legalProcess.R4", error.Rule);
@@ -98,7 +98,7 @@ public class LegalProcessTests
     [Fact]
     public void GetInfoChecksTheShapeBeforeTheCheckDigits()
     {
-        BrasilInterfaceException error = Thrown(() => LegalProcess.GetInfo("0122386-00.2025.1.00.000"));
+        BrasilInterfaceException error = Thrown(() => LegalProcess.GetInfo("7244320-00.2025.1.00.000"));
         Assert.Equal(ErrorKind.InvalidInput, error.Kind);
         Assert.Equal("legalProcess.R1", error.Rule);
     }

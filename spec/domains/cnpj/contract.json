@@ -650,7 +650,7 @@
       "id": "cnpj.isValid.0012",
       "fn": "cnpj.isValid",
       "args": [
-        "77.104.757/0001-50"
+        "61.679.840/5820-60"
       ],
       "expect": {
         "returns": true
@@ -667,7 +667,7 @@
       "id": "cnpj.isValid.0013",
       "fn": "cnpj.isValid",
       "args": [
-        "A1.222.333/0001-50"
+        "A1.679.840/5820-60"
       ],
       "expect": {
         "returns": true

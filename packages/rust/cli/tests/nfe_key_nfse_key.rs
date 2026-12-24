@@ -10,9 +10,9 @@ use serde_json::{Value, json};
 
 type TestResult = Result<(), Box<dyn Error>>;
 
-const NFE_KEY: &str = "35260711222333000181550010000000011000000013";
-const NFE_KEY_SPACED: &str = "3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013";
-const NFE_KEY_BAD_DIGIT: &str = "35260711222333000181550010000000011000000014";
+const NFE_KEY: &str = "35260747300005000101550010000000011000000013";
+const NFE_KEY_SPACED: &str = "3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013";
+const NFE_KEY_BAD_DIGIT: &str = "35260747300005000101550010000000011000000014";
 const NFSE_KEY: &str = "35503082299999999000191000000000012326100000045674";
 const NFSE_KEY_BAD_DIGIT: &str = "31062001251235800000112230000000173023019580208160";
 const NFSE_KEY_BAD_FEDERAL_KIND: &str = "35503082399999999000191000000000012326100000045674";
@@ -112,7 +112,7 @@ fn get_info_prints_the_fields() -> TestResult {
         json!({
             "uf": "35",
             "yearMonth": "2026-07",
-            "issuer": "11222333000181",
+            "issuer": "47300005000101",
             "model": "55",
             "series": "001",
             "number": "000000001",
@@ -325,7 +325,7 @@ fn the_nfe_and_nfse_tools_reach_the_library() -> TestResult {
             json!({
                 "uf": "35",
                 "yearMonth": "2026-07",
-                "issuer": "11222333000181",
+                "issuer": "47300005000101",
                 "model": "55",
                 "series": "001",
                 "number": "000000001",

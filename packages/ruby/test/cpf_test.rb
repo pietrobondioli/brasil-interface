@@ -10,7 +10,7 @@ class CpfTest < Minitest::Test
   def test_invalid
     refute BrasilInterface::Cpf.valid?("172.868.097-26")
     refute BrasilInterface::Cpf.valid?("11111111111")
-    refute BrasilInterface::Cpf.valid?(52_998_224_725)
+    refute BrasilInterface::Cpf.valid?(61_200_000_030)
   end
 
   def test_format_and_obfuscate
