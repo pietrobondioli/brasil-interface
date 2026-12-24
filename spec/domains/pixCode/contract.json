@@ -354,11 +354,17 @@
     {
       "id": "pixCode.R22",
       "text": {
-        "pt-BR": "O valor tem no máximo 2 casas decimais, não tem sinal e não tem zero à esquerda, exceto `0`. Os exemplos do manual têm até 2 casas. Vale para ler e para gerar.",
-        "en": "The amount has at most 2 decimal places, no sign, and no leading zero except `0`. The manual examples have up to 2 places. It applies to reading and building."
+        "pt-BR": "O valor tem no máximo 2 casas decimais, não tem sinal e não tem zero à esquerda, exceto `0`. Os exemplos do manual têm até 2 casas. Vale para ler e para gerar. A parte inteira tem no máximo 10 dígitos.",
+        "en": "The amount has at most 2 decimal places, no sign, and no leading zero except `0`. The manual examples have up to 2 places. It applies to reading and building. The whole part has at most 10 digits."
       },
       "provenance": "convention",
-      "sources": []
+      "sources": [
+        {
+          "id": "bcb-manual-iniciacao-pix",
+          "locator": "p. 20 (pattern `\\d{1,10}\\.\\d{2}`)",
+          "status": "read"
+        }
+      ]
     },
     {
       "id": "pixCode.R23",
@@ -3376,6 +3382,33 @@
       }
     },
     {
+      "id": "pixCode.build.0039",
+      "fn": "pixCode.build",
+      "args": [
+        {
+          "pixKey": "123e4567-e12b-12d1-a456-426655440000",
+          "merchantName": "Fulano de Tal",
+          "merchantCity": "BRASILIA",
+          "txid": null,
+          "description": null,
+          "amount": "12345678901"
+        }
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "pixCode.R22"
+        }
+      },
+      "rules": [
+        "pixCode.R22"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "pixCode.R22"
+      }
+    },
+    {
       "id": "pixCode.isValid.0041",
       "fn": "pixCode.isValid",
       "args": [
@@ -3432,6 +3465,26 @@
       "source": {
         "kind": "derived",
         "rule": "pixCode.R21"
+      }
+    },
+    {
+      "id": "pixCode.getInfo.0048",
+      "fn": "pixCode.getInfo",
+      "args": [
+        "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865411123456789015802BR5913Fulano de Tal6008BRASILIA62070503***6304853D"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "pixCode.R22"
+        }
+      },
+      "rules": [
+        "pixCode.R22"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixCode.R22"
       }
     }
   ]
