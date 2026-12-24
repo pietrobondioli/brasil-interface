@@ -11,6 +11,7 @@ import (
 	"math"
 	"net"
 	"net/http"
+	"net/netip"
 	"net/url"
 	"regexp"
 	"strconv"
@@ -126,12 +127,30 @@ func valueOr[T any](v *T, def T) T {
 // backslash (C-NET-2). Its authority names one host and a port, and its path has no dot segment (DEC-348, DEC-350).
 // url.Parse keeps a bare "?" as ForceQuery and drops a bare "#", so the check is on the text.
 func absoluteHTTP(v string) bool {
-	u, err := url.Parse(v)
 	_, rest, _ := strings.Cut(v, "://")
 	authority, path, _ := strings.Cut(rest, "/")
+	if !bracketedHostOK(authority) { // ours goes first: net/url's bracket checks differ between Go releases
+		return false
+	}
+	u, err := url.Parse(v)
 	return err == nil && asciiFrom('!', v) && !strings.ContainsAny(v, "?#\\") &&
 		(u.Scheme == "http" || u.Scheme == "https") && u.Hostname() != "" &&
 		namesOneHost(authority) && !hasDotSegment(path)
+}
+
+// bracketedHostOK reports whether the brackets of an authority hold an IPv6 address, with only a port after the `]`
+// (DEC-350).
+func bracketedHostOK(authority string) bool {
+	open, closing := strings.IndexByte(authority, '['), strings.IndexByte(authority, ']')
+	if open < 0 && closing < 0 {
+		return true
+	}
+	if open != 0 || closing < 0 {
+		return false
+	}
+	addr, err := netip.ParseAddr(authority[1:closing])
+	after := authority[closing+1:]
+	return err == nil && addr.Is6() && (after == "" || strings.HasPrefix(after, ":"))
 }
 
 // namesOneHost reports whether an authority is one host and an optional port: no user info, no % in the host, and a

@@ -16,7 +16,8 @@
     },
     "require": {
         "php": "^8.4",
-        "ext-curl": "*"
+        "ext-curl": "*",
+        "ext-filter": "*"
     },
     "autoload": {
         "psr-4": {

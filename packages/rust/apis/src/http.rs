@@ -1,6 +1,7 @@
 //! One call's client: its options, the GET with retries, and the reading of replies.
 
 use std::fmt::{self, Write as _};
+use std::net::Ipv6Addr;
 use std::thread;
 use std::time::{Duration, SystemTime};
 
@@ -72,7 +73,14 @@ fn names_one_host(authority: &ureq::http::uri::Authority) -> bool {
     if text.contains(['@', '%']) {
         return false;
     }
-    // A bracketed IPv6 host ends at its `]`, and only a port may follow it.
+    // A bracketed host is an IPv6 address (DEC-350), and only a port may follow its `]`.
+    let literal_ok = text.strip_prefix('[').is_none_or(|rest| {
+        rest.split_once(']')
+            .is_some_and(|(literal, _)| literal.parse::<Ipv6Addr>().is_ok())
+    });
+    if !literal_ok {
+        return false;
+    }
     if text
         .split_once(']')
         .is_some_and(|(_, after)| !after.is_empty() && !after.starts_with(':'))
@@ -446,6 +454,9 @@ mod tests {
     fn a_host_with_an_underscore_or_an_ipv6_literal_is_a_web_root() {
         assert!(is_web_root("http://my_host.example:8080"));
         assert!(is_web_root("http://[::1]:8080"));
+        assert!(is_web_root("http://[::1]"));
+        assert!(!is_web_root("http://[abc]:80"));
+        assert!(!is_web_root("http://[::1]x:80"));
     }
 
     #[test]
