@@ -48,8 +48,8 @@
     {
       "id": "ibge.R2",
       "text": {
-        "en": "A municipality or CNAE subclass code is trimmed, its spaces are removed (C-NORM-2, C-NORM-3, DEC-155), and it then has exactly 7 ASCII digits (C-NORM-4). Any other value raises `invalid_argument` (field `code`) before any request. The API answered 200 with `[]` for the malformed code `abc`, so the check is needed.",
-        "pt-BR": "O código de município ou de subclasse CNAE é aparado, tem os espaços tirados (C-NORM-2, C-NORM-3, DEC-155) e depois tem exatamente 7 dígitos ASCII (C-NORM-4). Outro valor gera `invalid_argument` (campo `code`) antes de qualquer requisição. A API respondeu 200 com `[]` para o código malformado `abc`, então a checagem é necessária."
+        "en": "A municipality or CNAE subclass code is trimmed, its spaces are removed (C-NORM-2, C-NORM-3, DEC-155), and it then has exactly 7 ASCII digits (C-NORM-4). A value of more than 256 code points is refused the same way, before the trim, the removal of spaces or any request (C-NORM-8). Any other value raises `invalid_argument` (field `code`) before any request. The API answered 200 with `[]` for the malformed code `abc`, so the check is needed.",
+        "pt-BR": "O código de município ou de subclasse CNAE é aparado, tem os espaços tirados (C-NORM-2, C-NORM-3, DEC-155) e depois tem exatamente 7 dígitos ASCII (C-NORM-4). Valor com mais de 256 pontos de código é recusado do mesmo jeito, antes do corte, da remoção dos espaços ou de qualquer requisição (C-NORM-8). Outro valor gera `invalid_argument` (campo `code`) antes de qualquer requisição. A API respondeu 200 com `[]` para o código malformado `abc`, então a checagem é necessária."
       },
       "provenance": "convention",
       "sources": []
@@ -1606,6 +1606,28 @@
       "source": {
         "kind": "convention",
         "rule": "C-NORM-7"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "ibge.getMunicipality.0011",
+      "fn": "ibge.getMunicipality",
+      "args": [
+        "1400100                                                                                                                                                                                                                                                          "
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "ibge.R2"
+        }
+      },
+      "rules": [
+        "ibge.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
       },
       "fixture": "sem-requisicao"
     },

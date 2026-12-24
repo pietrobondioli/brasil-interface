@@ -57,6 +57,11 @@ internal static class Text
     /// <summary>A code of seven ASCII digits, or invalid_argument (ibge.R2).</summary>
     internal static string CodeOf(string fn, string? value)
     {
+        if (!WithinCap(value))
+        {
+            throw BrasilInterfaceApiException.BadArgument(fn, "code", "ibge.R2", "code is over 256 code points");
+        }
+
         string code = Trimmed(value).Replace(" ", "", StringComparison.Ordinal);
         if (code.Length != 7 || code.AsSpan().IndexOfAnyExceptInRange('0', '9') >= 0)
         {

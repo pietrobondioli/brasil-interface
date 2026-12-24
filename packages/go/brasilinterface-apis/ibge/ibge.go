@@ -167,6 +167,18 @@ func ListMunicipalities(ctx context.Context, uf string, opts ...apis.Option) ([]
 	return municipalities, nil
 }
 
+// codeOf is the code of seven digits, after the cap of C-NORM-8 and the spaces of C-NORM-3 (ibge.R2).
+func codeOf(function, code string) (string, error) {
+	if client.OverCap(code) {
+		return "", client.Refuse(function, apis.KindInvalidArgument, "code", "ibge.R2", "code is over 256 code points")
+	}
+	id := strings.ReplaceAll(client.Trim(code), " ", "")
+	if !sevenDigits.MatchString(id) {
+		return "", client.Refuse(function, apis.KindInvalidArgument, "code", "ibge.R2", "code is not 7 digits")
+	}
+	return id, nil
+}
+
 // GetMunicipality returns the municipality with a 7-digit IBGE code, or a nil pointer when IBGE has none.
 //
 // Errors: invalid_argument for a code that is not 7 digits; the kinds of C-ERR-2 otherwise.
@@ -176,9 +188,9 @@ func GetMunicipality(ctx context.Context, code string, opts ...apis.Option) (*Mu
 	if err != nil {
 		return nil, err
 	}
-	id := strings.ReplaceAll(client.Trim(code), " ", "")
-	if !sevenDigits.MatchString(id) {
-		return nil, client.Refuse(function, apis.KindInvalidArgument, "code", "ibge.R2", "code is not 7 digits")
+	id, err := codeOf(function, code)
+	if err != nil {
+		return nil, err
 	}
 	body, err := c.Body(ctx, "/api/v1/localidades/municipios/"+id)
 	if err != nil {
@@ -200,9 +212,9 @@ func GetCnae(ctx context.Context, code string, opts ...apis.Option) (*CnaeSubcla
 	if err != nil {
 		return nil, err
 	}
-	id := strings.ReplaceAll(client.Trim(code), " ", "")
-	if !sevenDigits.MatchString(id) {
-		return nil, client.Refuse(function, apis.KindInvalidArgument, "code", "ibge.R2", "code is not 7 digits")
+	id, err := codeOf(function, code)
+	if err != nil {
+		return nil, err
 	}
 	body, err := c.Body(ctx, "/api/v2/cnae/subclasses/"+id)
 	if err != nil {

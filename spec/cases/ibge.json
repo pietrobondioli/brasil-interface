@@ -353,6 +353,28 @@
    "fixture": "sem-requisicao"
   },
   {
+   "id": "ibge.getMunicipality.0011",
+   "fn": "ibge.getMunicipality",
+   "args": [
+    "1400100                                                                                                                                                                                                                                                          "
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "ibge.R2"
+    }
+   },
+   "rules": [
+    "ibge.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "fixture": "sem-requisicao"
+  },
+  {
    "id": "ibge.listMunicipalities.0001",
    "fn": "ibge.listMunicipalities",
    "args": [

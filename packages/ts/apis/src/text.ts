@@ -40,6 +40,9 @@ export function ufOf(fn: string, value: unknown): string {
 
 /** A code of seven ASCII digits once its spaces are removed, or `invalid_argument` (ibge.R2, C-NORM-3). */
 export function codeOf(fn: string, value: unknown): string {
+  if (!withinCap(value)) {
+    throw badArgument(fn, "code", "ibge.R2", "code is over 256 code points");
+  }
   const code = trimmed(value).replaceAll(" ", "");
   if (!SEVEN_DIGITS.test(code)) {
     throw badArgument(fn, "code", "ibge.R2", "code is not 7 digits");
