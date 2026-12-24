@@ -123,8 +123,8 @@
     {
       "id": "bcbSgs.R9",
       "text": {
-        "pt-BR": "GET tenta de novo no máximo 2 vezes, só em `network`, `timeout`, 502, 503 e 504, esperando 1 s antes da primeira nova tentativa e 2 s antes da segunda. Depois disso o erro é o de R8",
-        "en": "GET retries at most 2 times, only on `network`, `timeout`, 502, 503 and 504, waiting 1 s before the first retry and 2 s before the second. After that the error is the one from R8"
+        "pt-BR": "GET tenta de novo no máximo 2 vezes, só em `network`, `timeout`, 502, 503 e 504, esperando 1 s antes da primeira nova tentativa e 2 s antes da segunda (C-NET-3). Depois disso o erro é o de R8.",
+        "en": "GET retries at most 2 times, only on `network`, `timeout`, 502, 503 and 504, waiting 1 s before the first retry and 2 s before the second (C-NET-3). After that the error is the one from R8."
       },
       "provenance": "convention",
       "sources": []

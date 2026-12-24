@@ -39,19 +39,29 @@ def run_case(case: dict[str, Any]) -> str | None:
 
 
 RULE_ROW = re.compile(r"^\| `([A-Za-z0-9]+\.R[0-9]+)` \| (.*?) \| ")
+RULES_FILES = (("pt-BR", "rules.pt-br.md"), ("en", "rules.en.md"))
 
 
 def rule_text_problems() -> list[str]:
-    """Each contract rule's pt-BR and en text is copied from its rules file; list every rule that differs.
+    """Each domain has both rules files, each row appears once, and each contract rule's text is its row.
 
-    A rule row with no contract rule yet is not a text drift; the traceability check covers it.
+    The text is checked in pt-BR and en. A rule row with no contract rule yet is not a text drift; the
+    traceability check covers it.
     """
     problems: list[str] = []
-    for lang, name in (("pt-BR", "rules.pt-br.md"), ("en", "rules.en.md")):
-        for md in sorted((interp.ROOT / "spec/domains").glob(f"*/{name}")):
-            rows = {
-                m.group(1): m.group(2) for m in map(RULE_ROW.match, md.read_text(encoding="utf-8").splitlines()) if m
-            }
+    domains = interp.ROOT / "spec/domains"
+    for contract in sorted(domains.glob("*/contract.json")):
+        for _, name in RULES_FILES:
+            if not (contract.parent / name).is_file():
+                problems.append(f"{contract.parent.name}: {name} is missing")
+    for lang, name in RULES_FILES:
+        for md in sorted(domains.glob(f"*/{name}")):
+            matches = [m for m in map(RULE_ROW.match, md.read_text(encoding="utf-8").splitlines()) if m]
+            ids = [m.group(1) for m in matches]
+            problems += [
+                f"{rid}: row appears more than once in {name}" for rid in sorted({i for i in ids if ids.count(i) > 1})
+            ]
+            rows = {m.group(1): m.group(2) for m in matches}
             rules = {r["id"]: r.get("text", {}).get(lang) for r in interp.load(md.parent.name).get("rules", [])}
             for rid in sorted(rules):
                 if rid not in rows:

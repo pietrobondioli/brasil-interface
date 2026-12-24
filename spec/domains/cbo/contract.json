@@ -68,8 +68,8 @@
     {
       "id": "cbo.R2",
       "text": {
-        "pt-BR": "`parse` aceita os seis dígitos ou a forma impressa `NNNN-NN`, e devolve os seis dígitos. Hífen fora da posição impressa, ou ponto, ou outro símbolo, é inválido (DEC-122). Espaços são separadores em qualquer posição (C-NORM-3)",
-        "en": "`parse` accepts the six digits or the printed form `NNNN-NN`, and returns the six digits. A hyphen outside the printed place, a dot, or any other symbol, is invalid (DEC-122). Spaces are separators at any position (C-NORM-3)"
+        "pt-BR": "`parse` aceita os seis dígitos ou a forma impressa `NNNN-NN`, e devolve os seis dígitos. Hífen fora da posição 5 da forma impressa, ponto ou outro símbolo é inválido (DEC-122). Espaços são separadores em qualquer posição (C-NORM-3)",
+        "en": "`parse` accepts the six digits or the printed form `NNNN-NN`, and returns the six digits. A hyphen outside position 5 of the printed form, a dot, or any other symbol, is invalid (DEC-122). Spaces are separators at any position (C-NORM-3)"
       },
       "provenance": "official",
       "sources": [

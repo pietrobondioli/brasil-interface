@@ -140,8 +140,8 @@
     {
       "id": "municipality.R7",
       "text": {
-        "en": "`getByCode`: `trim` (C-NORM-2) is applied to the key. If the result is not exactly 7 ASCII digits (C-NORM-4), the key is malformed and the result is `none`. Its spaces are removed (C-NORM-3, DEC-155); other separators are not: `3550.308` is `none`. A 7-digit code that is not in the table is also `none`. It never raises an error (C-NULL-1)",
-        "pt-BR": "`getByCode`: o `trim` (C-NORM-2) é aplicado à chave. Se o resultado não são exatamente 7 dígitos ASCII (C-NORM-4), a chave é malformada e o resultado é `none`. Os espaços são tirados (C-NORM-3, DEC-155); outros separadores não: `3550.308` é `none`. Código de 7 dígitos que não está na tabela também dá `none`. Nunca dá erro (C-NULL-1)"
+        "en": "`getByCode`: `trim` (C-NORM-2) and then the removal of spaces (C-NORM-3, DEC-155) come first; other separators are not removed: `3550.308` is `none`. Then, if the result is not exactly 7 ASCII digits (C-NORM-4), the key is malformed and the result is `none`. A 7-digit code that is not in the table is also `none`. It never raises an error (C-NULL-1)",
+        "pt-BR": "`getByCode`: o `trim` (C-NORM-2) e a retirada dos espaços (C-NORM-3, DEC-155) vêm primeiro; outros separadores não são tirados: `3550.308` é `none`. Depois, se o resultado não são exatamente 7 dígitos ASCII (C-NORM-4), a chave é malformada e o resultado é `none`. Código de 7 dígitos que não está na tabela também dá `none`. Nunca dá erro (C-NULL-1)"
       },
       "provenance": "convention",
       "sources": [

@@ -50,7 +50,7 @@ Um registro é `{code, title}`: o código canônico de nove dígitos e o título
 | `nbs.R1` | Um código NBS 2.0 tem nove dígitos. O primeiro é `1`, o dígito de serviço. Depois vêm o capítulo (2 dígitos), a posição (2), a subposição de primeiro nível (1), a subposição de segundo nível (1), o item (1) e o subitem (1). Impresso `N.NNNN.NN.NN` | todas | `nbs-anexo-i-2.0`, p. 5 (itens a a f) | official | read |
 | `nbs.R2` | Um código é válido quando é um dos 915 códigos finais que as duas cópias do Anexo I dão com o mesmo código e o mesmo título. Os 7 códigos em disputa (ponto em aberto 1) são inválidos. Linhas de cabeçalho, como `1.0101.2`, não são códigos (DEC-126, DEC-127) | isValid, get | `nbs-anexo-i-2.0`, `rfb-scs-2000-2018-anexo-i`, linhas de código | official | read |
 | `nbs.R3` | `get` devolve o código de nove dígitos e o título impresso na sua linha. Título que passa de uma linha, ou de uma página, é unido; hífen impresso no fim da linha fica (DEC-232) | get | `nbs-anexo-i-2.0`, linhas de código | convention | n/a |
-| `nbs.R4` | `format` devolve a máscara de R1. `parse` devolve os nove dígitos. Valor que não tem nove dígitos depois da normalização, ou cujo primeiro dígito não é `1`, é entrada inválida pela R1 | format, parse | R1, C-SIG-2 | convention | n/a |
+| `nbs.R4` | `format` devolve a máscara de R1. `parse` devolve os nove dígitos. Valor que não tem nove dígitos depois da normalização, ou cujo primeiro dígito não é `1`, é entrada inválida pela R1 (C-SIG-2) | format, parse | R1, C-SIG-2 | convention | n/a |
 
 ## Casos de borda
 

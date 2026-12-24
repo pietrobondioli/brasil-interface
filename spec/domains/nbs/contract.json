@@ -89,8 +89,8 @@
     {
       "id": "nbs.R4",
       "text": {
-        "pt-BR": "`format` devolve a máscara de R1. `parse` devolve os nove dígitos. Valor que não tem nove dígitos depois da normalização, ou cujo primeiro dígito não é `1`, é entrada inválida pela R1",
-        "en": "`format` returns the mask of R1. `parse` returns the nine digits. A value that is not nine digits after normalisation, or whose first digit is not `1`, is invalid input by R1"
+        "pt-BR": "`format` devolve a máscara de R1. `parse` devolve os nove dígitos. Valor que não tem nove dígitos depois da normalização, ou cujo primeiro dígito não é `1`, é entrada inválida pela R1 (C-SIG-2)",
+        "en": "`format` returns the mask of R1. `parse` returns the nine digits. A value that is not nine digits after normalisation, or whose first digit is not `1`, is invalid input by R1 (C-SIG-2)"
       },
       "provenance": "convention",
       "sources": []

@@ -99,8 +99,8 @@
     {
       "id": "cep.R5",
       "text": {
-        "pt-BR": "`isValid` devolve `true` se e só se o valor cumpre R1-R3. Nunca lança erro por causa do valor. Não checa as faixas por UF: quem faz isso é `cep.getState` (R19)",
-        "en": "`isValid` returns `true` if and only if the value meets R1-R3. It never raises an error because of the value. It does not check the UF ranges: `cep.getState` does (R19)"
+        "pt-BR": "`isValid` devolve `true` se e só se o valor cumpre R1-R3. Nunca lança erro por causa do valor. Não checa as faixas de `data.cepRanges` por UF: quem faz isso é `cep.getState` (R19)",
+        "en": "`isValid` returns `true` if and only if the value meets R1-R3. It never raises an error because of the value. It does not check the UF ranges of `data.cepRanges`: `cep.getState` does (R19)"
       },
       "provenance": "convention",
       "sources": []
@@ -251,8 +251,8 @@
         }
       ],
       "text": {
-        "en": "Owner decision, DEC-135 (2026-12-22): `cep.getState` ships in 1.0.0. Pietro accepted the licence risk on 2026-12-22 to ship the CEP ranges as public facts. The ranges come from open data of the Receita Federal (CNPJ) and DATASUS (CNES) (DEC-151). **No licence is confirmed.** The Receita page footer reads: \"Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada\" (CC BY-ND 3.0, for the site). The dataset page did not render, so the licence of the CNPJ files was not read. No licence text was found for CNES. Both are credited in `NOTICE`. This is not settled law (DEC-135)",
-        "pt-BR": "Decisão do dono, DEC-135 (2026-12-22): `cep.getState` vai na 1.0.0. O Pietro aceitou o risco de licença em 2026-12-22 para publicar as faixas como fatos públicos. As faixas vêm de dados abertos da Receita Federal (CNPJ) e do DATASUS (CNES) (DEC-151). **Nenhuma licença está confirmada.** O rodapé da página da Receita diz: \"Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada\" (CC BY-ND 3.0, do site). A página dos dados não apareceu, então a licença dos arquivos CNPJ não foi lida. Não foi encontrado texto de licença para o CNES. Os dois são creditados em `NOTICE`. Não é direito consolidado (DEC-135)"
+        "en": "Owner decision, DEC-135 (2026-12-22): `cep.getState` ships in 1.0.0. Pietro accepted the licence risk on 2026-12-22 to ship the CEP ranges as public facts. The ranges come from open data of the Receita Federal (CNPJ) and DATASUS (CNES) (DEC-151). No licence is confirmed. The Receita page footer reads: \"Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada\" (CC BY-ND 3.0, for the site). The dataset page did not render, so the licence of the CNPJ files was not read. No licence text was found for CNES. Both are credited in `NOTICE`. This is not settled law (DEC-135)",
+        "pt-BR": "Decisão do dono, DEC-135 (2026-12-22): `cep.getState` vai na 1.0.0. O Pietro aceitou o risco de licença em 2026-12-22 para publicar as faixas como fatos públicos. As faixas vêm de dados abertos da Receita Federal (CNPJ) e do DATASUS (CNES) (DEC-151). Nenhuma licença está confirmada. O rodapé da página da Receita diz: \"Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada\" (CC BY-ND 3.0, do site). A página dos dados não apareceu, então a licença dos arquivos CNPJ não foi lida. Não foi encontrado texto de licença para o CNES. Os dois são creditados em `NOTICE`. Não é direito consolidado (DEC-135)"
       }
     },
     {

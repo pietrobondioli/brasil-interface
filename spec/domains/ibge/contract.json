@@ -117,8 +117,8 @@
     {
       "id": "ibge.R7",
       "text": {
-        "pt-BR": "Região: `{ibgeCode: id como texto, code: sigla, name: nome}`. Estado: `{ibgeCode: id como texto, uf: sigla, name: nome, region: a Região de regiao}`",
-        "en": "Region: `{ibgeCode: id as text, code: sigla, name: nome}`. State: `{ibgeCode: id as text, uf: sigla, name: nome, region: the Region from regiao}`"
+        "pt-BR": "Região: `{ibgeCode: id como texto, code: sigla, name: nome}`. Estado: `{ibgeCode: id como texto, uf: sigla, name: nome, region: Região de regiao}`.",
+        "en": "Region: `{ibgeCode: id as text, code: sigla, name: nome}`. State: `{ibgeCode: id as text, uf: sigla, name: nome, region: the Region from regiao}`."
       },
       "provenance": "official",
       "sources": [
@@ -147,8 +147,8 @@
     {
       "id": "ibge.R9",
       "text": {
-        "pt-BR": "Subclasse CNAE: `{code: id, description: descricao, classCode: id da classe (classe), observations: observacoes}`",
-        "en": "CNAE subclass: `{code: id, description: descricao, classCode: id of the class (classe), observations: observacoes}`"
+        "pt-BR": "Subclasse CNAE: `{code: id, description: descricao, classCode: id da classe, observations: observacoes}`.",
+        "en": "CNAE subclass: `{code: id, description: descricao, classCode: id of the class, observations: observacoes}`."
       },
       "provenance": "official",
       "sources": [

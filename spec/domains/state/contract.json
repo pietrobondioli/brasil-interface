@@ -127,7 +127,7 @@
       "id": "state.R7",
       "text": {
         "pt-BR": "Busca por nome: igualdade exata depois de trim, dobra de acentos e caixa, e com sequências de espaço (C-NORM-2) reduzidas a um. Sem busca parcial. Sem resultado devolve none",
-        "en": "Name search: exact equality after trim, accent and case folding, and with repeated spaces reduced to one. No partial match. No match returns none"
+        "en": "Name search: exact equality after trim, accent and case folding, runs of C-NORM-2 spaces reduced to one (C-NORM-2). No partial match. No match returns `none`"
       },
       "provenance": "convention",
       "sources": []
@@ -204,8 +204,8 @@
     {
       "id": "state.R13",
       "text": {
-        "pt-BR": "Cada UF tem a capital da tabela de capitais abaixo, conforme o campo Capital da página da UF no IBGE Cidades e Estados. Os nomes conferem com o DTB 2025",
-        "en": "Each UF has the capital in the capital table below, as in the Capital field of the UF page on IBGE Cidades e Estados. The names match DTB 2025"
+        "pt-BR": "Cada UF tem a capital da coluna `capital` de `data.states`, conforme o campo Capital da página da UF no IBGE Cidades e Estados. Os nomes conferem com o DTB 2025",
+        "en": "Each UF has the capital in the `capital` column of `data.states`, as in the Capital field of the UF page on IBGE Cidades e Estados. The names match DTB 2025"
       },
       "provenance": "official",
       "sources": [

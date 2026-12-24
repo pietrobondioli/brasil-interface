@@ -135,3 +135,20 @@ def test_main_fails_on_a_rule_text_problem(monkeypatch: pytest.MonkeyPatch, caps
         check.main([])
     assert exit_info.value.code == 1
     assert "FAIL rule text: demo.R1" in capsys.readouterr().out
+
+
+def test_rule_text_problems_reports_a_missing_file_and_a_doubled_row(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A domain without its en rules file is reported, and a row listed twice is reported once."""
+    domain = tmp_path / "spec/domains/demo"
+    domain.mkdir(parents=True)
+    (domain / "rules.pt-br.md").write_text("| `demo.R1` | texto | x |\n| `demo.R1` | texto | x |\n", encoding="utf-8")
+    (domain / "contract.json").write_text(
+        json.dumps({"rules": [{"id": "demo.R1", "text": {"pt-BR": "texto", "en": "text"}}]}), encoding="utf-8"
+    )
+    monkeypatch.setattr(interp, "ROOT", tmp_path)
+    assert check.rule_text_problems() == [
+        "demo: rules.en.md is missing",
+        "demo.R1: row appears more than once in rules.pt-br.md",
+    ]

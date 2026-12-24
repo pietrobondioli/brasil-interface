@@ -192,8 +192,8 @@
     {
       "id": "licensePlate.R10",
       "text": {
-        "pt-BR": "`convertToMercosul` de placa antiga (R5 depois de R1 a R3) devolve a forma Mercosul: a posição 5 (o 2.º dígito) vira letra pelo mapa abaixo; as outras posições ficam",
-        "en": "`convertToMercosul` of an old-format plate (R5 after R1 to R3) returns the Mercosul form: position 5 (the 2nd digit) becomes a letter by the map below; the other positions stay"
+        "pt-BR": "`convertToMercosul` de placa antiga (R5 depois de R1 a R3) devolve a forma Mercosul: a posição 5 (o 2.º dígito) vira letra pelo mapa 0→A, 1→B, 2→C, 3→D, 4→E, 5→F, 6→G, 7→H, 8→I, 9→J; as outras posições ficam",
+        "en": "`convertToMercosul` of an old-format plate (R5 after R1 to R3) returns the Mercosul form: position 5 (the 2nd digit) becomes a letter by the map 0→A, 1→B, 2→C, 3→D, 4→E, 5→F, 6→G, 7→H, 8→I, 9→J; the other positions stay"
       },
       "provenance": "consensus",
       "sources": [

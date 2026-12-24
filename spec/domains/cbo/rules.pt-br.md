@@ -57,7 +57,7 @@ Um registro é `{code, title}`: o código de seis dígitos e o título como impr
 | Id da regra | Enunciado | Aplica-se a | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
 | `cbo.R1` | Um código CBO 2002 tem seis dígitos. Todas as 2.694 linhas da tabela têm seis dígitos, e nenhuma se repete | parse, format | `mte-cbo-ocupacao`, coluna CODIGO; `mte-cbo-lista` | official | read |
-| `cbo.R2` | `parse` aceita os seis dígitos ou a forma impressa `NNNN-NN`, e devolve os seis dígitos. Hífen fora da posição impressa, ou ponto, ou outro símbolo, é inválido (DEC-122). Espaços são separadores em qualquer posição (C-NORM-3) | parse | `mte-cbo-lista`, coluna `CBO 2002` | official | read |
+| `cbo.R2` | `parse` aceita os seis dígitos ou a forma impressa `NNNN-NN`, e devolve os seis dígitos. Hífen fora da posição 5 da forma impressa, ponto ou outro símbolo é inválido (DEC-122). Espaços são separadores em qualquer posição (C-NORM-3) | parse | `mte-cbo-lista`, coluna `CBO 2002` | official | read |
 | `cbo.R3` | Um código é válido quando é um dos 2.694 códigos da tabela (pertinência). `get` devolve o registro desse código; sem ele, devolve `none` | get, isValid | `mte-cbo-ocupacao`, coluna CODIGO | official | read |
 | `cbo.R4` | `format` devolve `NNNN-NN` para seis dígitos. Não confere a tabela (C-SIG-2) | format | `mte-cbo-lista`, coluna `CBO 2002` (exemplo `6125-10`) | official | read |
 | `cbo.R5` | `get` e `isValid` leem o valor como `parse` (R1 e R2). Um valor que `parse` recusa dá `none` em `get` e `false` em `isValid`, sem erro (C-NULL-1, C-SIG-1) | get, isValid | C-NULL-1, C-SIG-1 | convention | n/a |

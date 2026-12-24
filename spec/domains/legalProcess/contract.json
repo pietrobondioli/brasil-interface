@@ -83,8 +83,8 @@
     {
       "id": "legalProcess.R4",
       "text": {
-        "pt-BR": "Conferência. Passos: (1) normalize (R1, R2). (2) Escreva NNNNNNN, AAAA, J, TR, OOOO e DD nessa ordem (DD por último, 20 dígitos). (3) Calcule o inteiro mod 97. (4) O valor passa se o resto for **1** (ISO 7064 MOD 97-10).",
-        "en": "Check. Steps: (1) normalise (R1, R2). (2) Write NNNNNNN, AAAA, J, TR, OOOO and DD in that order (DD last, 20 digits). (3) Compute the integer mod 97. (4) The value passes if the remainder is **1** (ISO 7064 MOD 97-10)."
+        "pt-BR": "Conferência. Passos: (1) normalize (R1, R2). (2) Escreva NNNNNNN, AAAA, J, TR, OOOO e DD nessa ordem (DD por último, 20 dígitos). (3) Calcule o inteiro mod 97. (4) O valor passa se o resto for 1 (ISO 7064 MOD 97-10).",
+        "en": "Check. Steps: (1) normalise (R1, R2). (2) Write NNNNNNN, AAAA, J, TR, OOOO and DD in that order (DD last, 20 digits). (3) Compute the integer mod 97. (4) The value passes if the remainder is 1 (ISO 7064 MOD 97-10)."
       },
       "provenance": "consensus",
       "sources": [

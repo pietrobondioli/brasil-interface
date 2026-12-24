@@ -98,7 +98,7 @@
       "id": "legalNature.R4",
       "text": {
         "pt-BR": "`getDescription(key)` devolve a denominação de um código da tabela. Código bem formado que não está na tabela dá `none`. Chave vazia, que não é texto ou malformada também dá `none`",
-        "en": "`getDescription(key)` returns the name of a code in the table. A well-formed code that is not in the table gives `none`. An empty, non-text or malformed key also gives `none`"
+        "en": "`getDescription(key)` returns the name of a code in the table. A well-formed code that is not in the table gives `none`. An empty, non-text or malformed key also gives `none` (C-NULL-1)"
       },
       "provenance": "convention",
       "sources": []

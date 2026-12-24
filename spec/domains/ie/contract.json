@@ -388,8 +388,8 @@
     {
       "id": "ie.R6",
       "text": {
-        "pt-BR": "Forma canônica (`parse`, `format`): sem separadores e em maiúsculas, 12 dígitos ou `P` + 12 dígitos. `p` minúsculo vira `P`.",
-        "en": "Canonical form (`parse`, `format`): no separators, upper case, 12 digits or `P` + 12 digits. A lower-case `p` becomes `P`."
+        "pt-BR": "Forma canônica (`parse`, `format`): sem separadores e em maiúsculas, 12 dígitos ou `P` + 12 dígitos. `p` minúsculo vira `P` (C-NORM-5).",
+        "en": "Canonical form (`parse`, `format`): no separators, upper case, 12 digits or `P` + 12 digits. A lower-case `p` becomes `P` (C-NORM-5)."
       },
       "provenance": "convention",
       "sources": []
@@ -397,8 +397,8 @@
     {
       "id": "ie.R7",
       "text": {
-        "pt-BR": "Máscara (`format`): comercial `ddd.ddd.ddd.ddd`; rural `P-dddddddd.d/ddd`, com os exemplos impressos `110.042.490.114` e `P-01100424.3/002`.",
-        "en": "Mask (`format`): commercial `ddd.ddd.ddd.ddd`; rural `P-dddddddd.d/ddd`, with the printed examples `110.042.490.114` and `P-01100424.3/002`."
+        "pt-BR": "Máscara (`format`): comercial `ddd.ddd.ddd.ddd` (`110.042.490.114`); rural `P-dddddddd.d/ddd` (`P-01100424.3/002`). No contrato o `P` é escrito como `d` (`d-dddddddd.d/ddd`), porque cada `d` imprime o próximo caractere e o `P` precisa consumir um.",
+        "en": "Mask (`format`): commercial `ddd.ddd.ddd.ddd` (`110.042.490.114`); rural `P-dddddddd.d/ddd` (`P-01100424.3/002`). In the contract the `P` is written as `d` (`d-dddddddd.d/ddd`), because each `d` prints the next character and the `P` has to consume one."
       },
       "provenance": "consensus",
       "sources": [

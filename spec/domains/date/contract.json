@@ -736,8 +736,8 @@
     {
       "id": "date.R9",
       "text": {
-        "pt-BR": "Linha que só a compilação secundária sustenta (`dr-partc`) sai como `consensus` e responde `true` (DEC-57). Linha que um texto lido **contradiz** (PE 06/03, CE 25/03, AM 08/12 como feriado estadual) responde `unsupported` até o conflito ser resolvido (DEC-48), e a UF inteira fica em espera (R7). GO e MT não têm linha de feriado estadual: respondem só os nacionais. `false` quer dizer \"não é feriado nas linhas publicadas\"",
-        "en": "A row only the secondary compilation supports (`dr-partc`) ships as `consensus` and answers `true` (DEC-57). A row that a text we read **contradicts** (PE 06/03, CE 25/03, AM 08/12 as a state holiday) answers `unsupported` until the conflict is resolved (DEC-48), and its UF is held as a whole (R7). GO and MT have no state holiday row: they answer national holidays only. `false` means \"not a holiday in the published rows\""
+        "pt-BR": "Linha que só a compilação secundária sustenta (`dr-partc`) sai como `consensus` e responde `true` (DEC-57). Linha que um texto lido contradiz (PE 06/03, CE 25/03, AM 08/12 como feriado estadual) responde `unsupported` até o conflito ser resolvido (DEC-48), e a UF inteira fica em espera (R7). GO e MT não têm linha de feriado estadual: respondem só os nacionais. `false` quer dizer \"não é feriado nas linhas publicadas\"",
+        "en": "A row only the secondary compilation supports (`dr-partc`) ships as `consensus` and answers `true` (DEC-57). A row that a text we read contradicts (PE 06/03, CE 25/03, AM 08/12 as a state holiday) answers `unsupported` until the conflict is resolved (DEC-48), and its UF is held as a whole (R7). GO and MT have no state holiday row: they answer national holidays only. `false` means \"not a holiday in the published rows\""
       },
       "provenance": "convention",
       "sources": []

@@ -57,7 +57,7 @@ A record is `{code, title}`: the six-digit code and the title as printed.
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
 | `cbo.R1` | A CBO 2002 code has six digits. All 2,694 rows of the table have six digits, and none repeats | parse, format | `mte-cbo-ocupacao`, column CODIGO; `mte-cbo-lista` | official | read |
-| `cbo.R2` | `parse` accepts the six digits or the printed form `NNNN-NN`, and returns the six digits. A hyphen outside the printed place, a dot, or any other symbol, is invalid (DEC-122). Spaces are separators at any position (C-NORM-3) | parse | `mte-cbo-lista`, column `CBO 2002` | official | read |
+| `cbo.R2` | `parse` accepts the six digits or the printed form `NNNN-NN`, and returns the six digits. A hyphen outside position 5 of the printed form, a dot, or any other symbol, is invalid (DEC-122). Spaces are separators at any position (C-NORM-3) | parse | `mte-cbo-lista`, column `CBO 2002` | official | read |
 | `cbo.R3` | A code is valid when it is one of the 2,694 codes of the table (membership). `get` returns the record of that code; otherwise `none` | get, isValid | `mte-cbo-ocupacao`, column CODIGO | official | read |
 | `cbo.R4` | `format` returns `NNNN-NN` for six digits. It does not check the table (C-SIG-2) | format | `mte-cbo-lista`, column `CBO 2002` (example `6125-10`) | official | read |
 | `cbo.R5` | `get` and `isValid` read the value as `parse` does (R1 and R2). A value that `parse` refuses gives `none` from `get` and `false` from `isValid`, with no error (C-NULL-1, C-SIG-1) | get, isValid | C-NULL-1, C-SIG-1 | convention | n/a |

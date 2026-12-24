@@ -129,8 +129,8 @@
     {
       "id": "phone.R3",
       "text": {
-        "pt-BR": "O DDD (os 2 primeiros dígitos da forma canônica) tem de ser um dos 67 códigos da tabela abaixo",
-        "en": "The DDD (first 2 digits of the canonical form) must be one of the 67 codes in the table below"
+        "pt-BR": "O DDD (os 2 primeiros dígitos da forma canônica) tem de ser um dos 67 códigos da tabela `areaCodes`, com a UF de cada código",
+        "en": "The DDD (the first 2 digits of the canonical form) must be one of the 67 codes in the table `areaCodes`, with the UF of each code"
       },
       "provenance": "consensus",
       "sources": [
