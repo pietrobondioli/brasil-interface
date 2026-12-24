@@ -1,5 +1,5 @@
 # Copyright 2023-2026 Pietro Bondioli
-"""The host and port of a base URL: a name or a bracketed IPv6 address, then a port (C-NET-2, DEC-350)."""
+"""The host and port of a base URL, as C-NET-2 and DEC-350 state them."""
 
 import ipaddress
 import re
