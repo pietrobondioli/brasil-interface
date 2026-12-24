@@ -261,7 +261,7 @@ mod tests {
             accepted: vec![],
             ok: true,
         });
-        assert!(notes(&recorder.checks[1]).is_empty());
+        assert_eq!(notes(&recorder.checks[1]), Vec::<&str>::new());
     }
 
     #[test]

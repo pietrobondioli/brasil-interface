@@ -177,7 +177,7 @@ mod tests {
         let mut recorder = Recorder::default();
         let (_, ok) = explain("52998224726", &mut recorder).unwrap();
         assert!(!ok);
-        assert!(!recorder.checks.is_empty());
+        assert_ne!(recorder.checks.len(), 0);
     }
 
     #[test]
