@@ -42,7 +42,7 @@ public class NfeKeyTests
     public void GetInfoReturnsTheFieldsOfTheKey()
     {
         Assert.Equal(
-            new NfeKeyInfo("35", "2026-07", "18256702000104", "55", "001", "000000001", "1", "00000001", "3"),
+            new NfeKeyInfo("35", "2026-07", "11222333000181", "55", "001", "000000001", "1", "00000001", "3"),
             NfeKey.GetInfo(Valid));
         Assert.Equal(
             new NfeKeyInfo("35", "2026-07", "12ABC34501DE35", "55", "001", "000000001", "1", "10000000", "8"),

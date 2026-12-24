@@ -115,7 +115,7 @@ func TestGetInfo(t *testing.T) {
 	t.Parallel()
 	got, err := nfekey.GetInfo(valid)
 	want := nfekey.Info{
-		Uf: "35", YearMonth: "2026-07", Issuer: "18256702000104", Model: "55", Series: "001", Number: "000000001",
+		Uf: "35", YearMonth: "2026-07", Issuer: "11222333000181", Model: "55", Series: "001", Number: "000000001",
 		EmissionType: "1", NumericCode: "00000001", CheckDigit: "3",
 	}
 	if err != nil || got != want {

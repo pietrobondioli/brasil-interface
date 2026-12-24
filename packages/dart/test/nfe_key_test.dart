@@ -96,7 +96,7 @@ void main() {
       final info = nfe_key.getInfo(_valid);
       expect(info.uf, '35');
       expect(info.yearMonth, '2026-07');
-      expect(info.issuer, '18256702000104');
+      expect(info.issuer, '11222333000181');
       expect(info.model, '55');
       expect(info.series, '001');
       expect(info.number, '000000001');

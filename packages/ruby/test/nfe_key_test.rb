@@ -36,7 +36,7 @@ class NfeKeyTest < Minitest::Test
   end
 
   def test_get_info_reads_the_fields
-    assert_equal({uf: "35", year_month: "2026-07", issuer: "18256702000104", model: "55", series: "001", number: "000000001",
+    assert_equal({uf: "35", year_month: "2026-07", issuer: "11222333000181", model: "55", series: "001", number: "000000001",
                   emission_type: "1", numeric_code: "00000001", check_digit: "3"}, KEY.get_info(VALID).to_h)
   end
 

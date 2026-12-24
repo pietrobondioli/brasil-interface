@@ -80,7 +80,7 @@ Worked example with an alphanumeric CNPJ (`35260712ABC34501DE3555001000000001110
 | Input | Function | Result | Rules | Case source kind | Source |
 |---|---|---|---|---|---|
 | `35260711222333000181550010000000011000000013` | isValid | true | R1, R4, R5 | derived | `nfe-ntcj-2025-001` Anexo II (s = 349, r = 8, dv = 3); same key in `dr-a16` |
-| `35260711222333000181550010000000011000000013` | getInfo | `{uf: "35", yearMonth: "2026-07", issuer: "18256702000104", model: "55", series: "001", number: "000000001", emissionType: "1", numericCode: "00000001", checkDigit: "3"}` | R6, R7 | derived | layout of `nfe-ntcj-2025-001` §5 |
+| `35260711222333000181550010000000011000000013` | getInfo | `{uf: "35", yearMonth: "2026-07", issuer: "11222333000181", model: "55", series: "001", number: "000000001", emissionType: "1", numericCode: "00000001", checkDigit: "3"}` | R6, R7 | derived | layout of `nfe-ntcj-2025-001` §5 |
 | `35260711222333000181550010000000011000000014` | isValid | false | R5 | derived | expected check digit 3 |
 | `35260712ABC34501DE35550010000000011100000008` | isValid | true | R4, R5 | derived | alphanumeric CNPJ root, computed with Anexo I and Anexo II |
 | `35260712ABC34501DE35550010000000011100000008` | getInfo | `{uf: "35", yearMonth: "2026-07", issuer: "12ABC34501DE35", model: "55", series: "001", number: "000000001", emissionType: "1", numericCode: "10000000", checkDigit: "8"}` | R4, R6 | derived | layout of `nfe-ntcj-2025-001` §5 |

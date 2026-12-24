@@ -83,7 +83,7 @@ final class NfseKeyTest extends TestCase
                 'municipalityCode' => '3550308',
                 'environment' => '2',
                 'federalIdKind' => '2',
-                'federalId' => '80449521000160',
+                'federalId' => '99999999000191',
                 'number' => '0000000000123',
                 'yearMonth' => '2026-10',
                 'series' => '00000',

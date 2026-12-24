@@ -92,7 +92,7 @@ class NfeKeyTest {
   void getInfoReturnsFieldsOfValidKey() {
     assertEquals(
         new NfeKey.NfeKeyInfo(
-            "35", "2026-07", "18256702000104", "55", "001", "000000001", "1", "00000001", "3"),
+            "35", "2026-07", "11222333000181", "55", "001", "000000001", "1", "00000001", "3"),
         NfeKey.getInfo(SPACED));
     assertEquals(
         new NfeKey.NfeKeyInfo(

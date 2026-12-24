@@ -101,7 +101,7 @@ func TestGetInfo(t *testing.T) {
 	t.Parallel()
 	got, err := nfsekey.GetInfo(valid)
 	want := nfsekey.Info{
-		MunicipalityCode: "3550308", Environment: "2", FederalIdKind: "2", FederalId: "80449521000160",
+		MunicipalityCode: "3550308", Environment: "2", FederalIdKind: "2", FederalId: "99999999000191",
 		Number: "0000000000123", YearMonth: "2026-10", Series: "00000", RandomCode: "4567", CheckDigit: "4",
 	}
 	if err != nil || got != want {

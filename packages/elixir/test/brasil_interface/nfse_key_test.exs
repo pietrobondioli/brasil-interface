@@ -71,7 +71,7 @@ defmodule BrasilInterface.NfseKeyTest do
              municipality_code: "3550308",
              environment: "2",
              federal_id_kind: "2",
-             federal_id: "80449521000160",
+             federal_id: "99999999000191",
              number: "0000000000123",
              year_month: "2026-10",
              series: "00000",

@@ -97,7 +97,7 @@ Worked example (`35503082299999999000191000000000012326100000045674`, from `dr-a
 | Input | Function | Result | Rules | Case source kind | Source |
 |---|---|---|---|---|---|
 | `35503082299999999000191000000000012326100000045674` | isValid | true | R1, R5, R6, R8 | secondary | `dr-a16` (A16, s = 766, dv = 4), checked by us |
-| `35503082299999999000191000000000012326100000045674` | getInfo | `{municipalityCode: "3550308", environment: "2", federalIdKind: "2", federalId: "80449521000160", number: "0000000000123", yearMonth: "2026-10", series: "00000", randomCode: "4567", checkDigit: "4"}` | R9, R10 | secondary | layout of `nfse-nt-009-2026` §2.17 |
+| `35503082299999999000191000000000012326100000045674` | getInfo | `{municipalityCode: "3550308", environment: "2", federalIdKind: "2", federalId: "99999999000191", number: "0000000000123", yearMonth: "2026-10", series: "00000", randomCode: "4567", checkDigit: "4"}` | R9, R10 | secondary | layout of `nfse-nt-009-2026` §2.17 |
 | `35503082212ABC34501DE350000000000001260700001A1B23` | isValid | true | R5, R6, R8 | derived | CNPJ issuer with letters, computed with R8 |
 | `35503082212ABC34501DE350000000000001260700001A1B23` | getInfo | `{municipalityCode: "3550308", environment: "2", federalIdKind: "2", federalId: "12ABC34501DE35", number: "0000000000001", yearMonth: "2026-07", series: "00001", randomCode: "A1B2", checkDigit: "3"}` | R9, R10 | derived | layout of `nfse-nt-009-2026` §2.17 |
 | `355030821000529982247250000000000001260700001A1B22` | isValid | true | R5, R8 | derived | CPF issuer, computed with R8 |
