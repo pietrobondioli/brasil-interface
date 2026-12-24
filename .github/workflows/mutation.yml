@@ -56,6 +56,8 @@ jobs:
       - id: units
         env:
           WANT: ${{ inputs.units }}
+          REF: ${{ github.ref }}
+          FULL: ${{ inputs.full }}
         run: |
           all=$(python3 -I scripts/ci_plan.py --with-target mutation)
           picked="$all"
@@ -66,7 +68,10 @@ jobs:
               echo "units: each must be one of $(jq -r 'map(.unit) | join(",")' <<<"$all")"; exit 1
             fi
           fi
-          units=$(jq -c --argjson shards "$SHARDS" '[.[] as $u | ($shards[$u.unit] // 1) as $n | range(1; $n + 1) as $k
+          shards="$SHARDS"
+          # A branch run without `full` runs php in one job: Infection cannot split a diff by file, so parts would repeat it.
+          if [ "$REF" != refs/heads/main ] && [ "$FULL" != true ]; then shards=$(jq -c 'del(.php)' <<<"$shards"); fi
+          units=$(jq -c --argjson shards "$shards" '[.[] as $u | ($shards[$u.unit] // 1) as $n | range(1; $n + 1) as $k
             | $u + {shard: (if $n > 1 then "\($k - 1)/\($n)" else "" end), part: (if $n > 1 then "\($k)of\($n)" else "" end)}]' <<<"$picked")
           echo "units=$units" >> "$GITHUB_OUTPUT"
 

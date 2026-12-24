@@ -46,3 +46,39 @@ def test_an_unreadable_shard_gives_no_result_and_a_reason(tmp_path: Path) -> Non
 def test_a_missing_shard_gives_a_reason(tmp_path: Path) -> None:
     write(tmp_path, "rust-1of2", 8, 10)
     assert join(tmp_path) == ["rust: shards [1] of 2, a shard is missing; no result"]
+
+
+def test_five_php_parts_are_summed(tmp_path: Path) -> None:
+    for k in range(1, 6):
+        write(tmp_path, f"php-{k}of5", k, 10)
+    assert join(tmp_path) == []
+    assert json.loads((tmp_path / "php.json").read_text()) == {"killed": 15, "total": 50}
+    assert [p.name for p in tmp_path.glob("*.json")] == ["php.json"]
+
+
+def test_twelve_rust_parts_are_summed(tmp_path: Path) -> None:
+    for k in range(1, 13):
+        write(tmp_path, f"rust-{k}of12", 1, 2)
+    assert join(tmp_path) == []
+    assert json.loads((tmp_path / "rust.json").read_text()) == {"killed": 12, "total": 24}
+    assert [p.name for p in tmp_path.glob("*.json")] == ["rust.json"]
+
+
+def test_a_missing_php_part_gives_no_result(tmp_path: Path) -> None:
+    for k in (1, 2, 4, 5):
+        write(tmp_path, f"php-{k}of5", k, 10)
+    assert join(tmp_path) == ["php: shards [1, 2, 4, 5] of 5, a shard is missing; no result"]
+    assert not (tmp_path / "php.json").exists()
+    assert list(tmp_path.glob("*.json")) == []
+
+
+def test_a_missing_rust_part_gives_no_result_and_keeps_go(tmp_path: Path) -> None:
+    for k in range(1, 13):
+        if k != 7:
+            write(tmp_path, f"rust-{k}of12", 1, 2)
+    write(tmp_path, "go-1of2", 1, 2)
+    write(tmp_path, "go-2of2", 1, 2)
+    problems = join(tmp_path)
+    assert problems == ["rust: shards [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12] of 12, a shard is missing; no result"]
+    assert not (tmp_path / "rust.json").exists()
+    assert json.loads((tmp_path / "go.json").read_text()) == {"killed": 2, "total": 4}
