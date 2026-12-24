@@ -13,7 +13,7 @@ defmodule BrasilInterface.Apis.Transport do
   @max_body 10 * 1024 * 1024
   # DEC-370: the kernel receive buffer of a connection. Without a limit one read can hand Mint a few MB of a
   # chunked body, and each of its chunks becomes a response term (100 bytes or more): 243 MiB for 1 MB in
-  # 1-byte chunks. With this limit a read holds about 128 KiB, and the same body peaks at 7 to 14 MiB.
+  # 1-byte chunks. With this limit a read holds about 128 KiB, and the same body peaks at 7 to 15 MiB.
   @recbuf 65_536
   # DEC-348: chars the transport refuses in a base URL, and a % not starting an escape.
   @refused ~r/["<>\\^`{|}\[\]]|%(?![0-9A-Fa-f]{2})/
@@ -26,91 +26,75 @@ defmodule BrasilInterface.Apis.Transport do
     ref = make_ref()
 
     # The caller traps exits during the call. The try is linked to it, so it dies with the caller, and a
-    # crash in the try reaches the caller as a message, never as the caller's own exit.
+    # crash in the try reaches the caller as an exit message, never as the caller's own exit.
     trapping = Process.flag(:trap_exit, true)
-    pid = spawn_link(fn -> send(caller, {ref, attempt(client, path, deadline)}) end)
-    reply = await(pid, ref, client, deadline)
+    pid = spawn_link(fn -> send(caller, {ref, attempt(client, path)}) end)
+    outcome = await(pid, deadline)
+    reply = collect(ref, client, outcome)
     Process.flag(:trap_exit, trapping)
     reply
   end
 
-  # The reply of the try, or the end of it without one: at the deadline the try is killed, and a crash
-  # leaves no reply, which is network. Either way the try has exited when this returns.
-  defp await(pid, ref, client, deadline) do
+  # Waits for the try to exit. At the deadline the try is killed, and its exit is awaited, so the socket is
+  # closed when this returns. A kill is no crash: the log stays quiet.
+  defp await(pid, deadline) do
     receive do
-      {^ref, reply} ->
-        stop(pid, ref)
-        reply
-
       {:EXIT, ^pid, _reason} ->
-        {:error, network(client)}
+        :exited
     after
       left(deadline) ->
-        stop(pid, ref)
-        {:error, timeout(client)}
+        Process.exit(pid, :kill)
+
+        receive do
+          {:EXIT, ^pid, _reason} -> :timed_out
+        end
     end
   end
 
-  # A kill is no crash, so the log stays quiet. The exit is awaited, so the socket is closed by then, and a
-  # reply the try sent before it died is in the mailbox, where it is taken out.
-  defp stop(pid, ref) do
-    Process.exit(pid, :kill)
-
+  # A try sends its reply before it exits, and signals from one process keep their order, so the reply is in
+  # the mailbox when the exit is seen. A reply that came just before the kill is taken, not dropped.
+  defp collect(ref, client, outcome) do
     receive do
-      {:EXIT, ^pid, _reason} -> :ok
-    end
-
-    receive do
-      {^ref, _reply} -> :ok
+      {^ref, reply} -> reply
     after
-      0 -> :ok
+      0 -> no_reply(client, outcome)
     end
   end
 
-  # The try: the connection, the request and the reply. The connection is closed on every path (C-NET-2).
-  # A crash is not rescued, so a bug shows in the log, and the caller gets network (see request/2).
-  defp attempt(client, path, deadline) do
+  defp no_reply(client, :timed_out), do: {:error, timeout(client)}
+  defp no_reply(client, :exited), do: {:error, network(client)}
+
+  # The try: the connection, the request and the reply. It has no timeout of its own: the caller's kill at the
+  # deadline ends every step, the name lookup included (request/2). The connection is closed on every path
+  # (C-NET-2). A crash is not rescued, so a bug shows in the log, and the caller gets network.
+  defp attempt(client, path) do
     uri =
       client.base_url
       |> wire()
       |> URI.parse()
 
-    case connect(uri, deadline) do
+    case connect(uri) do
       {:ok, conn} ->
         try do
-          exchange(conn, client, (uri.path || "") <> path, deadline)
+          exchange(conn, client, (uri.path || "") <> path)
         after
           Mint.HTTP.close(conn)
         end
 
-      {:error, reason} ->
-        fail(client, reason)
+      {:error, _reason} ->
+        {:error, network(client)}
     end
   end
 
-  # The connection to `uri`. The time left is the timeout of the connect and of the TLS handshake; the name
-  # lookup has no timeout of its own, and the caller's kill ends it (request/2). The trusted certificates
-  # are the operating system's (C-NET-2): when that store cannot be loaded, no socket is opened.
-  defp connect(%URI{scheme: "http"} = uri, deadline) do
-    Mint.HTTP.connect(
-      :http,
-      uri.host,
-      uri.port,
-      options(timeout: left(deadline), recbuf: @recbuf)
-    )
-  end
+  # The connection to `uri`. The trusted certificates are the operating system's (C-NET-2): when that store
+  # cannot be loaded, no socket is opened.
+  defp connect(%URI{scheme: "http"} = uri),
+    do: Mint.HTTP.connect(:http, uri.host, uri.port, options([]))
 
-  defp connect(%URI{scheme: "https"} = uri, deadline) do
+  defp connect(%URI{scheme: "https"} = uri) do
     case trusted_certificates() do
       {:ok, cacerts} ->
-        tls = [
-          timeout: left(deadline),
-          recbuf: @recbuf,
-          verify: :verify_peer,
-          cacerts: cacerts,
-          versions: [:"tlsv1.2", :"tlsv1.3"]
-        ]
-
+        tls = [verify: :verify_peer, cacerts: cacerts, versions: [:"tlsv1.2", :"tlsv1.3"]]
         Mint.HTTP.connect(:https, uri.host, uri.port, options(tls))
 
       :error ->
@@ -118,8 +102,16 @@ defmodule BrasilInterface.Apis.Transport do
     end
   end
 
-  defp options(transport_opts),
-    do: [mode: :passive, protocols: [:http1], transport_opts: transport_opts]
+  # Mint's own timeouts are 30 s by default, so they are off: the caller's kill at the deadline is the only
+  # one. The receive buffer is limited (DEC-370).
+  defp options(transport_opts) do
+    [
+      mode: :passive,
+      protocols: [:http1],
+      transport_opts:
+        [timeout: :infinity, send_timeout: :infinity, recbuf: @recbuf] ++ transport_opts
+    ]
+  end
 
   # The operating system's trusted certificates. OTP raises {failed_load_cacerts, reason} when it has none.
   defp trusted_certificates do
@@ -130,7 +122,7 @@ defmodule BrasilInterface.Apis.Transport do
 
   # Sends the GET and reads the reply: the status decides once its headers are in, and only a 2xx or
   # 404 body is read (DEC-340). Returns the reply, or the error it ends in.
-  defp exchange(conn, client, target, deadline) do
+  defp exchange(conn, client, target) do
     headers = [
       {"accept", "application/json"},
       {"connection", "close"},
@@ -138,35 +130,29 @@ defmodule BrasilInterface.Apis.Transport do
     ]
 
     case Mint.HTTP.request(conn, "GET", target, headers, nil) do
-      {:ok, conn, _ref} -> read(conn, client, deadline, :waiting)
-      {:error, _conn, reason} -> fail(client, reason)
+      {:ok, conn, _ref} -> read(conn, client, :waiting)
+      {:error, _conn, _reason} -> {:error, network(client)}
     end
   end
 
-  # Reads until the reply is decided. A timeout is checked before each read, so a reply that drips in
-  # ends at the deadline, not one read after it.
-  defp read(conn, client, deadline, state) do
-    case left(deadline) do
-      0 ->
-        fail(client, :timeout)
-
-      ms ->
-        result = Mint.HTTP.recv(conn, 0, ms)
-        received(result, client, deadline, state)
-    end
+  # Reads until the reply is decided. A read has no timeout of its own: the caller's kill ends it.
+  defp read(conn, client, state) do
+    conn
+    |> Mint.HTTP.recv(0, :infinity)
+    |> received(client, state)
   end
 
-  # What a read gave. An error ends the reply only if the responses it came with do not finish it.
-  defp received({:ok, conn, responses}, client, deadline, state) do
+  defp received({:ok, conn, responses}, client, state) do
     case take(responses, client, state) do
-      {:more, state} -> read(conn, client, deadline, state)
+      {:more, state} -> read(conn, client, state)
       {:done, reply} -> reply
     end
   end
 
-  defp received({:error, _conn, reason, responses}, client, _deadline, state) do
+  # An error ends the reply only if the responses it came with do not finish it.
+  defp received({:error, _conn, _reason, responses}, client, state) do
     case take(responses, client, state) do
-      {:more, _state} -> fail(client, reason)
+      {:more, _state} -> {:error, network(client)}
       {:done, reply} -> reply
     end
   end
@@ -219,17 +205,10 @@ defmodule BrasilInterface.Apis.Transport do
   end
 
   # The request failed inside the reply (a 1xx that HTTP/1.0 frames with Transfer-Encoding, RFC 9112 6.1).
-  defp response({:error, _ref, reason}, client, _state), do: {:done, fail(client, reason)}
+  defp response({:error, _ref, _reason}, client, _state),
+    do: {:done, {:error, network(client)}}
 
   defp left(deadline), do: max(deadline - System.monotonic_time(:millisecond), 0)
-
-  defp fail(client, reason) do
-    if timed_out?(reason), do: {:error, timeout(client)}, else: {:error, network(client)}
-  end
-
-  defp timed_out?(:timeout), do: true
-  defp timed_out?(%{reason: :timeout}), do: true
-  defp timed_out?(_reason), do: false
 
   # A 429 gives its wait in the Retry-After header when there is exactly one (DEC-343).
   defp rate_limited(client, headers) do
