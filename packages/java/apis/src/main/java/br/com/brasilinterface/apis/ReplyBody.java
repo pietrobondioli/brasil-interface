@@ -13,7 +13,7 @@ import org.jspecify.annotations.Nullable;
  * The body of a reply: a 2xx or 404 body is read up to 32 MiB, any other body is dropped (DEC-340).
  */
 final class ReplyBody {
-  // The body of a 2xx or 404 reply is read up to this size, before decoding (DEC-340).
+  // Up to this size of a 2xx or 404 body, after any gzip the HTTP library undoes (DEC-340).
   static final int MAX = 32 * 1024 * 1024;
 
   private ReplyBody() {}

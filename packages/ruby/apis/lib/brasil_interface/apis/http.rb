@@ -15,7 +15,7 @@ module BrasilInterface
       DEFAULT_TIMEOUT = 10 # seconds
       LONGEST_TIMEOUT = 1_000_000_000 # seconds; a longer timeout is clamped (C-NET-2)
       MAX_WAIT = 2_147_483_647 # the largest Retry-After wait, in seconds (DEC-343)
-      MAX_BODY = 33_554_432 # a 2xx or 404 body over this, before decoding, is upstream (DEC-340)
+      MAX_BODY = 33_554_432 # a 2xx or 404 body over this, after any gzip the HTTP library undoes, is upstream (DEC-340)
       WAITS = [1, 2].freeze # seconds before the first and the second retry (C-NET-3)
       RETRY_STATUS = [502, 503, 504].freeze
       # Printable ASCII and not only spaces: a line break would start another header (C-NET-2).

@@ -18,7 +18,7 @@ final class Http
     /** Printable ASCII and not only spaces: curl sends a line break as it is, which starts another header (C-NET-2). */
     private const USER_AGENT = '/\A *[!-~][ -~]*\z/';
     private const SECONDS = '/\A[0-9]+\z/';
-    /** The body limit of a 2xx or 404 reply, before decoding (DEC-340). */
+    /** The body limit of a 2xx or 404 reply, after any gzip the HTTP library undoes (DEC-340). */
     private const MAX_BODY = 33554432;
     /** The longest wait a Retry-After gives, in whole seconds (DEC-343). */
     private const MAX_WAIT = 2147483647;

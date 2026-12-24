@@ -182,7 +182,7 @@ class ApisHttpTest < Minitest::Test
     server&.close
   end
 
-  BODY_LIMIT = 33_554_432 # DEC-340: a 2xx or 404 body over 32 MiB, before decoding, is upstream
+  BODY_LIMIT = 33_554_432 # DEC-340: a 2xx or 404 body over 32 MiB, after any gzip the HTTP library undoes, is upstream
 
   def raw(status, body)
     "HTTP/1.1 #{status}\r\nContent-Length: #{body.bytesize}\r\nConnection: close\r\n\r\n#{body}".b

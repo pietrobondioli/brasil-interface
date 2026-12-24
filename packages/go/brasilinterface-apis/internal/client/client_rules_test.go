@@ -11,7 +11,7 @@ import (
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface-apis/internal/client"
 )
 
-// maxBody is the 32 MiB limit of DEC-340, before decoding.
+// maxBody is the 32 MiB limit of DEC-340, after any gzip the HTTP library undoes.
 const maxBody = 32 << 20
 
 func TestBodyOverTheLimitIsUpstreamWithoutRetry(t *testing.T) { // DEC-340

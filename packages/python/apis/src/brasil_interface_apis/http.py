@@ -37,7 +37,7 @@ URL_CHARACTERS: Final = re.compile(r"[!-\[\]-~]+")
 DIGITS: Final = re.compile(r"[0-9]+")
 MAX_WAIT: Final = 2_147_483_647  # the largest Retry-After wait, in seconds (DEC-343)
 DEADLINE_PASSED: Final = "the deadline has passed"
-# A 2xx or 404 body over 32 MiB, before decoding, is upstream (DEC-340).
+# A 2xx or 404 body over 32 MiB is upstream (DEC-340), counted after any gzip the library undoes.
 MAX_BODY: Final = 33_554_432
 NOT_FOUND_OR_OK: Final = (*SUCCESS, NOT_FOUND_STATUS)
 MONTHS: Final = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")

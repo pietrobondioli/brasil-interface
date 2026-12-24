@@ -18,7 +18,8 @@ import 'http_support.dart';
 
 void main() {
   group('shared client, decisions 340 to 350', () {
-    const cap = 32 * 1024 * 1024; // DEC-340: 32 MiB, before decoding
+    // DEC-340: 32 MiB, after any gzip the HTTP library undoes itself.
+    const cap = 32 * 1024 * 1024;
 
     test(
       'a 2xx body that is not UTF-8 is upstream, sent once (DEC-341)',
