@@ -26,7 +26,7 @@ pub struct MunicipalityInfo {
 /// The municipality with an IBGE code, or `None` when no row has it (`municipality.R1`).
 #[must_use]
 pub fn get_by_code(code: &str) -> Option<MunicipalityInfo> {
-    let wanted = bounded(code).filter(|c| all_digits(c))?;
+    let wanted = bounded(code)?.replace(' ', "");
     ROWS.iter()
         .find(|(code, _, _)| *code == wanted)
         .map(|&(code, name, uf)| MunicipalityInfo {
@@ -72,6 +72,7 @@ pub fn list() -> Vec<MunicipalityInfo> {
 /// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not one of the 67 DDDs.
 pub fn list_by_area_code(ddd: &str) -> Result<Vec<MunicipalityInfo>, Error> {
     let wanted = bounded(ddd)
+        .map(|d| d.replace(' ', ""))
         .filter(|d| d.len() == 2 && all_digits(d))
         .ok_or_else(|| invalid_input("municipality.listByAreaCode", "municipality.R11"))?;
     let codes: Vec<&str> = AREA_ROWS
@@ -103,6 +104,11 @@ mod tests {
             let found = get_code_by_name(&name.to_uppercase(), uf).unwrap();
             assert_eq!(found.as_deref(), Some(*code));
         }
+    }
+
+    #[test]
+    fn a_code_of_more_than_256_characters_is_not_found_before_its_spaces_go() {
+        assert_eq!(get_by_code(&format!("3550308{}", " ".repeat(250))), None);
     }
 
     #[test]

@@ -72,4 +72,4 @@ Por defecto, `brasili mcp` ofrece solo las **8 herramientas sin conexión** (`va
 
 - **Red opcional (`--allow-network`):** `api_call` (IBGE y BCB SGS) solo se activa al iniciar con `brasili mcp --allow-network`.
 - **Bloqueo de `baseUrl`:** incluso con `--allow-network`, el servidor elimina `baseUrl` de los esquemas y rechaza cualquier llamada que intente definirla, evitando redirecciones a hosts internos.
-- **Formato de error claro:** los fallos devuelven `isError: true` con `{"error": {"kind", "function", "message"}}`.
+- **Formato de error claro:** los fallos devuelven `isError: true` con `{"error": {"kind", "function", "message", "rule"}}`.

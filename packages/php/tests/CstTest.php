@@ -19,7 +19,7 @@ final class CstTest extends TestCase
 
     public function testIsValidRejectsRevokedCodesAnOriginOfNineAndWrongShapes(): void
     {
-        foreach (['012', '013', '052', '072', '074', '101', '900', '930', '00', '0000', 'A00', '0A0', '0 00', ''] as $v) {
+        foreach (['012', '013', '052', '072', '074', '101', '900', '930', '00', '0000', 'A00', '0A0', '0.00', ''] as $v) {
             self::assertFalse(Cst::isValid($v), $v);
         }
     }

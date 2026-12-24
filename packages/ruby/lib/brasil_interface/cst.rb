@@ -3,7 +3,7 @@
 module BrasilInterface
   # CST: the ICMS tax situation code, an origin digit (0 to 8) and a code of Table B in force (cst.R1 to R5).
   module Cst
-    SHAPE = Normalise::Shape.new(rule: "cst.R5", separators: "", pattern: /\A[0-8](?:00|02|10|15|20|30|40|41|50|51|53|60|61|70|90)\z/, upper: false)
+    SHAPE = Normalise::Shape.new(rule: "cst.R5", separators: " ", pattern: /\A[0-8](?:00|02|10|15|20|30|40|41|50|51|53|60|61|70|90)\z/, upper: false)
 
     module_function
 

@@ -142,7 +142,7 @@ impl From<RawCnae> for CnaeSubclass {
 
 /// A code of 7 ASCII digits (`ibge.R2`). Over 256 code points, counted before the trim, is refused
 /// under the same rule.
-fn code_of<'a>(function: &'static str, value: &'a str) -> Result<&'a str, ApiError> {
+fn code_of(function: &'static str, value: &str) -> Result<String, ApiError> {
     if !within_cap(value) {
         let message = "code is over 256 code points";
         return Err(ApiError::refused(
@@ -153,7 +153,7 @@ fn code_of<'a>(function: &'static str, value: &'a str) -> Result<&'a str, ApiErr
             message,
         ));
     }
-    let code = value.trim();
+    let code = value.trim().replace(' ', "");
     if code.len() == 7 && code.bytes().all(|b| b.is_ascii_digit()) {
         return Ok(code);
     }

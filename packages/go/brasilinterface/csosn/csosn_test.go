@@ -15,7 +15,7 @@ func TestIsValid(t *testing.T) {
 		}
 	}
 	for _, v := range []string{
-		"104", "000", "012", "1001", "10", "A01", "1 01", "", strings.Repeat(" ", 257) + "101",
+		"104", "000", "012", "1001", "10", "A01", "1.01", "", strings.Repeat(" ", 257) + "101",
 	} {
 		if csosn.IsValid(v) {
 			t.Errorf("IsValid(%q) = true, want false", v)

@@ -21,7 +21,7 @@ defmodule BrasilInterface.MunicipalityTest do
   end
 
   test "list_by_area_code is invalid_input for a bad shape or an unknown DDD" do
-    for value <- ["1", "6 1", "10"] do
+    for value <- ["1", "6.1", "10"] do
       assert {:error, %Error{kind: :invalid_input, rule: "municipality.R11"}} =
                Municipality.list_by_area_code(value)
     end
