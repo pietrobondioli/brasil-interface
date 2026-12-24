@@ -3,7 +3,7 @@ namespace BrasilInterface;
 /// <summary>RENAVAM: vehicle registration number (11 digits; 9-digit historical codes are padded).</summary>
 public static class Renavam
 {
-    private static readonly Shape ShapeOf = new(" ", false, Digits.Decimal, [9, 11], "renavam.R1");
+    private static readonly Shape ShapeOf = new(" ", false, Digits.Decimal, [9, 11]);
     private static readonly int[] W = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
 
     /// <summary>Canonical 11 digits. A 9-digit historical code gets 00 on the left (renavam.R3).</summary>

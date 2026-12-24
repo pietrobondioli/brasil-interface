@@ -9,7 +9,7 @@ public sealed record ServiceItemInfo(string Code, string Description);
 public static class ServiceItem
 {
     // C-NORM-3: the space is removed; the dot is part of the code.
-    private static readonly Shape ShapeOf = new(" ", false, Digits.Decimal + ".", [], "serviceItem.R1");
+    private static readonly Shape ShapeOf = new(" ", false, Digits.Decimal + ".", []);
 
     // R1: item 1 to 40 with no leading zero, a dot, then two digits.
     private static readonly Regex SubitemForm = new(@"\A(?:[1-9]|[1-3][0-9]|40)\.[0-9]{2}\z", RegexOptions.CultureInvariant);

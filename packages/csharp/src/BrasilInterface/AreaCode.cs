@@ -6,7 +6,7 @@ public sealed record AreaCodeInfo(string Ddd, IReadOnlyList<string> States);
 /// <summary>DDD: the area code of each municipality, and the UFs and DDDs of the table (areaCode.R1 to R6).</summary>
 public static class AreaCode
 {
-    private static readonly Shape CodeShape = new(" ", false, Digits.Decimal, [7], "areaCode.R3");
+    private static readonly Shape CodeShape = new(" ", false, Digits.Decimal, [7]);
     private static readonly Shape DddShape = new(" ", false, Digits.Decimal, [2], "areaCode.R4");
 
     /// <summary>One row of the table: the 7-digit code, its DDD and its UF. The cells are split from the raw text on first use.</summary>

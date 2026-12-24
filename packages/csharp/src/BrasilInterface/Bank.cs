@@ -6,8 +6,8 @@ public sealed record BankInfo(string Ispb, string ShortName, string? Code, bool 
 /// <summary>The STR participants (bank.R1 to bank.R8): lookups by clearing code or ISPB, and the list in ISPB order.</summary>
 public static class Bank
 {
-    private static readonly Shape CodeShape = new(" ", false, Digits.Decimal, [3], "bank.R2");
-    private static readonly Shape IspbShape = new(" ", false, Digits.Decimal, [8], "bank.R2");
+    private static readonly Shape CodeShape = new(" ", false, Digits.Decimal, [3]);
+    private static readonly Shape IspbShape = new(" ", false, Digits.Decimal, [8]);
 
     private static readonly Lazy<IReadOnlyList<BankInfo>> Rows = new(() =>
         BankBanksData.Rows

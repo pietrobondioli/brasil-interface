@@ -9,7 +9,7 @@ public sealed record CstIbsCbsInfo(string Code, string Description, string Valid
 /// <summary>CST IBS/CBS codes: the 18 codes of the table and their wording (cstIbsCbs.R1 to R3).</summary>
 public static class CstIbsCbs
 {
-    private static readonly Shape ShapeOf = new(" ", false, Digits.Decimal, [3], "cstIbsCbs.R1");
+    private static readonly Shape ShapeOf = new(" ", false, Digits.Decimal, [3]);
 
     /// <summary>One row of the table; the cells are split from the raw text on first use.</summary>
     private sealed record Row(string Code, string Description, string ValidFrom, string? ValidUntil);
