@@ -68,7 +68,8 @@ function load(string $file): CodeCoverage
 }
 
 /**
- * One JUnit report: the test suites of every shard, under one testsuites root.
+ * One JUnit report in the shape of a single PHPUnit run: one testsuite per class, with its test cases from every
+ * shard and its time the sum of them. Infection looks a class up by its testsuite name, so a class must appear once.
  *
  * @param list<string> $shards
  * @param non-empty-string $target
@@ -77,14 +78,24 @@ function junit(array $shards, string $target): void
 {
     $out = new DOMDocument('1.0', 'UTF-8');
     $root = $out->appendChild($out->createElement('testsuites'));
+    $suites = [];
     foreach ($shards as $shard) {
         $doc = new DOMDocument();
-        if ($shard === '' || $doc->load($shard) === false || $doc->documentElement === null) {
+        if ($shard === '' || $doc->load($shard) === false) {
             fwrite(STDERR, "covered: cannot read {$shard}\n");
             exit(1);
         }
-        foreach ($doc->documentElement->childNodes as $node) {
-            $root->appendChild($out->importNode($node, true));
+        foreach ($doc->getElementsByTagName('testcase') as $case) {
+            $class = $case->getAttribute('class');
+            if (!isset($suites[$class])) {
+                $suite = $out->createElement('testsuite');
+                $suite->setAttribute('name', $class);
+                $suite->setAttribute('file', $case->getAttribute('file'));
+                $suites[$class] = $root->appendChild($suite);
+            }
+            $suites[$class]->appendChild($out->importNode($case, true));
+            $time = (float) $suites[$class]->getAttribute('time') + (float) $case->getAttribute('time');
+            $suites[$class]->setAttribute('time', (string) $time);
         }
     }
     $out->save($target);
