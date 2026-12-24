@@ -122,14 +122,9 @@ mod tests {
     fn explains_the_sum_as_tens_and_units() {
         let mut recorder = Recorder::default();
         explain("212345678916", &mut recorder).unwrap();
-        let notes: Vec<String> = recorder.checks[0]
-            .steps
-            .iter()
-            .filter_map(|step| match step {
-                crate::explain::Step::Note { text, .. } => Some(text.clone()),
-                _ => None,
-            })
-            .collect();
-        assert!(notes.contains(&"tens and units of 213: 1 + 3 = 4".to_owned()));
+        assert!(recorder.checks[0].steps.iter().any(|step| matches!(
+            step,
+            crate::explain::Step::Note { text, .. } if text == "tens and units of 213: 1 + 3 = 4"
+        )));
     }
 }

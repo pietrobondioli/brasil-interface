@@ -287,7 +287,7 @@ mod tests {
 
     #[test]
     fn the_longest_timeout_is_a_year() {
-        assert_eq!(LONGEST, Duration::from_secs(365 * 24 * 3600));
+        assert_eq!(LONGEST, Duration::from_hours(365 * 24));
     }
 
     #[test]
