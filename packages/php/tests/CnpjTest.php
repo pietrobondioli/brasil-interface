@@ -20,6 +20,7 @@ final class CnpjTest extends TestCase
     public function testGenerateIsValid(): void
     {
         self::assertTrue(Cnpj::isValid(Cnpj::generate()));
+        self::assertMatchesRegularExpression('/\A[0-9A-Z]{14}\z/', Cnpj::generate());
     }
 
     public function testGetInfoSplitsRootBranchAndCheckDigits(): void

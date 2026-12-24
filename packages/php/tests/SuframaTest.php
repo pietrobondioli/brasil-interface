@@ -78,7 +78,7 @@ final class SuframaTest extends TestCase
 
     public function testGenerateGivesNineDigitsWithNoZeroZeroPrefixThatPassIsValid(): void
     {
-        for ($i = 0; $i < 200; $i++) {
+        for ($i = 0; $i < 2000; $i++) {
             $v = Suframa::generate();
             self::assertMatchesRegularExpression('/\A[0-9]{9}\z/', $v);
             self::assertStringStartsNotWith('00', $v);

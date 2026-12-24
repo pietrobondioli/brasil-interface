@@ -118,3 +118,16 @@ pub fn get_info(value: &str) -> Result<IsbnInfo, Error> {
         canonical: s,
     })
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_wrong_length_is_r1_and_a_letter_is_r2() {
+        assert_eq!(parse("978-1").unwrap_err().rule, "isbn.R1");
+        assert_eq!(parse("9781").unwrap_err().rule, "isbn.R1");
+        assert_eq!(parse("978X").unwrap_err().rule, "isbn.R2");
+        assert_eq!(parse("978-1X").unwrap_err().rule, "isbn.R2");
+    }
+}

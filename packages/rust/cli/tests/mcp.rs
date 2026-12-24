@@ -236,7 +236,9 @@ fn latest_protocol_exposes_output_schemas_and_structured_content() -> TestResult
     );
     assert_eq!(tools["format"]["outputSchema"], json!({ "type": "string" }));
     assert_eq!(tools["inspect"]["outputSchema"]["type"], "object");
+    // Lookups answer with strings, lists and records alike, so the schema is a oneOf with no type.
     assert!(tools["lookup"]["outputSchema"]["oneOf"].is_array());
+    assert!(tools["lookup"]["outputSchema"].get("type").is_none());
     assert!(tools["api_call"]["outputSchema"]["oneOf"].is_array());
 
     let result = session.call(
@@ -308,6 +310,11 @@ fn bad_calls_are_invalid_argument() -> TestResult {
         (
             "validate",
             json!({ "domain": "nope", "op": "x", "args": [] }),
+        ),
+        // The explain op is only reachable through inspect.
+        (
+            "validate",
+            json!({ "domain": "cpf", "op": "explain", "args": ["x"] }),
         ),
         // An op of another kind is not in this tool.
         (

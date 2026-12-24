@@ -25,6 +25,17 @@ describe("vin", () => {
   it("throws invalid_argument for an unknown mode", () => {
     expect(
       thrown(() => vin.isValid("1M8GDM9AXKP042788", { mode: "loose" as never })),
-    ).toMatchObject({ kind: "invalid_argument" });
+    ).toMatchObject({ kind: "invalid_argument", function: "vin.isValid" });
+  });
+
+  it("reads each letter's value in the strict check digit (vin.R8, R7)", () => {
+    // Each of these letters takes its value from the transliteration table (R8): B E F H J L N R T U V W Y.
+    expect(vin.isValid("BEFHJLNR8TUVWY123", { mode: "strict" })).toBe(true);
+    expect(vin.isValid("BEFHJLNR8TUVWY123")).toBe(true);
+  });
+
+  it("keeps the 17 characters whole: no extra character before or after (vin.R1)", () => {
+    expect(vin.isValid("9BEFHJLNR8TUVWY123")).toBe(false);
+    expect(vin.isValid("BEFHJLNR8TUVWY1239")).toBe(false);
   });
 });

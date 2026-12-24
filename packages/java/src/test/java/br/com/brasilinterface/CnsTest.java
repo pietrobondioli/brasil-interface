@@ -49,4 +49,14 @@ class CnsTest {
     assertFalse(Cns.isValid("100001234560019"));
     assertFalse(Cns.isValid("100001234560008"));
   }
+
+  @Test
+  void digitOnlyValuesOfTheWrongLengthBreakTheLengthRule() {
+    assertEquals("cns.R1", ruleOf("00000000000000"));
+    assertEquals("cns.R1", ruleOf("99999999999999"));
+  }
+
+  private static String ruleOf(String value) {
+    return assertThrows(BrasilInterfaceException.class, () -> Cns.format(value)).getRule();
+  }
 }

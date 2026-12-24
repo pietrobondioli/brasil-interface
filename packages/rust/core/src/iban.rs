@@ -175,3 +175,34 @@ pub fn get_info(value: &str) -> Result<IbanInfo, Error> {
         holder: part(&s, 28, LENGTH),
     })
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_valid_iban_passes_its_check_pair_and_is_split() {
+        assert!(is_valid("BR1800360305000010009795493C1"));
+        let info = get_info("BR1800360305000010009795493C1").unwrap();
+        assert_eq!(info.ispb, "00360305");
+        assert_eq!(info.holder, "1");
+    }
+
+    #[test]
+    fn the_shape_needs_29_characters_and_br_at_the_start() {
+        assert_eq!(parse("BR1").unwrap_err().rule, "iban.R1");
+        assert_eq!(
+            parse(&format!("AB{}", "1".repeat(27))).unwrap_err().rule,
+            "iban.R2"
+        );
+    }
+
+    #[test]
+    fn a_letter_is_only_allowed_in_the_last_two_places() {
+        assert_eq!(
+            parse("BRA800360305000010009795493C1").unwrap_err().rule,
+            "iban.R3"
+        );
+        assert!(parse("BR1800360305000010009795493C1").is_ok());
+    }
+}

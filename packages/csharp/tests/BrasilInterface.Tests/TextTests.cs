@@ -5,6 +5,16 @@ namespace BrasilInterface.Tests;
 /// <summary>text.capitalize and text.removeAccents: the letter table, the length cap and the raise of each rule.</summary>
 public class TextTests
 {
+    [Fact]
+    public void TheCapIs256CodePointsAndEveryRefusalNamesTextR5()
+    {
+        Assert.Equal(256, Text.Capitalize(new string('a', 256)).Length);
+        foreach (string? value in new string?[] { null, new string('a', 257), "a" + (char)0xD800 })
+        {
+            Assert.Equal("text.R5", Assert.Throws<BrasilInterfaceException>(() => Text.Capitalize(value)).Rule);
+        }
+    }
+
     private const string Astral = "\U00010428";
 
     private static BrasilInterfaceException Thrown(Action action) => Assert.Throws<BrasilInterfaceException>(action);

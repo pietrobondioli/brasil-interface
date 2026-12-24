@@ -96,6 +96,21 @@ public class PilotDomainTests
     }
 
     [Fact]
+    public void PixCodeErrorsNameTheirRules()
+    {
+        string code = PixCode.Build(Fields());
+        Assert.Equal("pixCode.R3", Thrown(() => PixCode.GetInfo("0")).Rule);
+        string wrongCrc = code[..^4] + (code[^4..] == "0000" ? "FFFF" : "0000");
+        BrasilInterfaceException crc = Thrown(() => PixCode.GetInfo(wrongCrc));
+        Assert.Equal(ErrorKind.InvalidCheckDigit, crc.Kind);
+        Assert.Equal("pixCode.R9", crc.Rule);
+        BrasilInterfaceException nullFields = Thrown(() => PixCode.Build(null));
+        Assert.Equal("pixCode.R34", nullFields.Rule);
+        Assert.Equal("fields", nullFields.Field);
+        Assert.Equal("pixCode.R34", Thrown(() => PixCode.Build(Fields() with { PixKey = null! })).Rule);
+    }
+
+    [Fact]
     public void PixCodeBuildRejectsNullAndBadFields()
     {
         Assert.Equal(ErrorKind.InvalidArgument, Thrown(() => PixCode.Build(null)).Kind);

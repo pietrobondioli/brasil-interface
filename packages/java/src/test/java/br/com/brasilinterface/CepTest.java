@@ -56,6 +56,12 @@ class CepTest {
     assertEquals("cep.R2", ruleOf("０１３１０１００"));
   }
 
+  @Test
+  void digitOnlyValuesOfTheWrongLengthBreakTheLengthRule() {
+    assertEquals("cep.R1", ruleOf("0131000"));
+    assertEquals("cep.R1", ruleOf("9131000"));
+  }
+
   private static String ruleOf(String value) {
     return assertThrows(BrasilInterfaceException.class, () -> Cep.format(value)).getRule();
   }
