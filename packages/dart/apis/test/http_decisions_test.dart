@@ -36,6 +36,20 @@ void main() {
       },
     );
 
+    test('a 2xx body of exactly 32 MiB is read (DEC-340)', () async {
+      final bytes = Uint8List(cap)..fillRange(0, cap, 0x20);
+      bytes[0] = 0x5b;
+      bytes[cap - 1] = 0x5d;
+      final server = await serve(bytes: bytes);
+      final c = clientOf(
+        'x.y',
+        'https://h',
+        baseUrl: '${server.url}',
+        timeout: const Duration(seconds: 30),
+      );
+      expect(await getJson(c, '/x'), isEmpty);
+    });
+
     test('a valid JSON reply of 11 MiB is read in full (DEC-340)', () async {
       final list = ['a' * (11 * 1024 * 1024)];
       final server = await serve(bytes: utf8.encode(jsonEncode(list)));

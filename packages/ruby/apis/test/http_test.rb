@@ -207,6 +207,12 @@ class ApisHttpTest < Minitest::Test
     end
   end
 
+  def test_a_2xx_body_of_exactly_32_mib_is_read # DEC-340
+    with_server(raw("200 OK", "[" + (" " * (BODY_LIMIT - 2)) + "]")) do |base|
+      assert_equal [], Http.get_json(Http.client("f", base), "/x")
+    end
+  end
+
   def test_a_2xx_or_404_body_one_byte_over_32_mib_is_upstream_without_retry # DEC-340
     big = "[" + ("0" * (BODY_LIMIT - 1)) + "]"
 

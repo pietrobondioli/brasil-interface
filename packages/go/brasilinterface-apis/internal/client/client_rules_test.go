@@ -27,6 +27,17 @@ func TestBodyOverTheLimitIsUpstreamWithoutRetry(t *testing.T) { // DEC-340
 	}
 }
 
+func TestBodyOfExactlyTheLimitIsRead(t *testing.T) { // DEC-340
+	t.Parallel()
+	big := "[" + strings.Repeat(" ", maxBody-2) + "]"
+	s, hits := server(t, status(http.StatusOK, nil, big))
+	body, err := newClient(t, s.URL).Body(t.Context(), "/")
+	if err != nil || len(body) != len(big) || hits.Load() != 1 {
+		t.Errorf("body of exactly %d bytes: got %d bytes, %v, after %d requests; want all of it, once",
+			len(big), len(body), err, hits.Load())
+	}
+}
+
 func TestValidJSONBodyOf11MiBIsReadInFull(t *testing.T) { // DEC-340
 	t.Parallel()
 	big := "[" + strings.Repeat(" ", 11<<20) + "]"
