@@ -111,8 +111,20 @@ defmodule BrasilInterface.BrasilApiTest do
     assert {:error, %Error{kind: :invalid_input, field: "street", rule: "cep.R13"}} =
              Cep.get_info_by_address("SP", "São Paulo", "Pa")
 
-    assert {:error, %Error{kind: :invalid_input}} =
+    assert {:error, %Error{kind: :invalid_input, field: "street", rule: "C-NORM-1"}} =
              Cep.get_info_by_address("SP", "São Paulo", <<0xFF, 0xFE, 0xFD>>)
+
+    assert {:error, %Error{kind: :invalid_input, field: "city", rule: "C-NORM-1"}} =
+             Cep.get_info_by_address("SP", nil, "Paulista")
+
+    assert {:error, %Error{kind: :invalid_input, field: "street", rule: "C-NORM-1"}} =
+             Cep.get_info_by_address("SP", "São Paulo", 42)
+
+    assert {:error, %Error{kind: :invalid_input, field: "cep", rule: "C-NORM-1"}} =
+             Cep.get_address_info(nil)
+
+    assert {:error, %Error{kind: :invalid_input, field: "cep", rule: "C-NORM-1"}} =
+             Cep.get_address_info(42)
 
     assert_raise Error, fn -> Cep.get_info_by_address!("XX", "São Paulo", "Paulista") end
   end

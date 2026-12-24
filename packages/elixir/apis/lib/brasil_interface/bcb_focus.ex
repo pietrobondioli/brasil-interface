@@ -41,10 +41,6 @@ defmodule BrasilInterface.BcbFocus do
   # Then the trimmed text, not empty (R1).
   defp indicator_of(fun, value) do
     cond do
-      not is_binary(value) or not String.valid?(value) ->
-        {:error,
-         Error.bad_input(fun, "indicator", "bcbFocus.R1", "#{fun}: indicator is not valid text")}
-
       Text.over_cap?(value) ->
         {:error,
          Error.bad_argument(
@@ -53,6 +49,10 @@ defmodule BrasilInterface.BcbFocus do
            "bcbFocus.R1",
            "#{fun}: indicator is over 256 code points"
          )}
+
+      not is_binary(value) or not String.valid?(value) ->
+        {:error,
+         Error.bad_input(fun, "indicator", "bcbFocus.R1", "#{fun}: indicator is not valid text")}
 
       true ->
         non_empty(fun, Text.trim(value))

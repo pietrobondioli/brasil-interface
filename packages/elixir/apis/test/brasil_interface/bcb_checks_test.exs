@@ -30,6 +30,11 @@ defmodule BrasilInterface.BcbChecksTest do
 
     assert {:error, %Error{kind: :invalid_argument, field: "currency", rule: "bcbPtax.R1"}} =
              BcbPtax.get_rate(long, "2024-03-15")
+
+    invalid_bytes = String.duplicate(<<0xFF>>, 257)
+
+    assert {:error, %Error{kind: :invalid_argument, field: "currency", rule: "bcbPtax.R1"}} =
+             BcbPtax.get_rate(invalid_bytes, "2024-03-15")
   end
 
   test "a PTAX date that does not exist is invalid_input, naming the date" do
@@ -64,6 +69,11 @@ defmodule BrasilInterface.BcbChecksTest do
 
     assert {:error, %Error{kind: :invalid_argument, field: "indicator", rule: "bcbFocus.R1"}} =
              BcbFocus.get_expectations(long)
+
+    invalid_bytes = String.duplicate(<<0xFF>>, 257)
+
+    assert {:error, %Error{kind: :invalid_argument, field: "indicator", rule: "bcbFocus.R1"}} =
+             BcbFocus.get_expectations(invalid_bytes)
   end
 
   test "a Focus timeout of 0 is invalid_argument, before the indicator is read" do

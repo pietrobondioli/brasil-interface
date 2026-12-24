@@ -41,10 +41,6 @@ defmodule BrasilInterface.BcbPtax do
   # Then three ASCII letters (R1).
   defp currency_of(fun, value) do
     cond do
-      not is_binary(value) or not String.valid?(value) ->
-        {:error,
-         Error.bad_input(fun, "currency", "bcbPtax.R1", "#{fun}: currency is not valid text")}
-
       Text.over_cap?(value) ->
         {:error,
          Error.bad_argument(
@@ -53,6 +49,10 @@ defmodule BrasilInterface.BcbPtax do
            "bcbPtax.R1",
            "#{fun}: currency is over 256 code points"
          )}
+
+      not is_binary(value) or not String.valid?(value) ->
+        {:error,
+         Error.bad_input(fun, "currency", "bcbPtax.R1", "#{fun}: currency is not valid text")}
 
       true ->
         code_of(fun, Text.trim(value))
