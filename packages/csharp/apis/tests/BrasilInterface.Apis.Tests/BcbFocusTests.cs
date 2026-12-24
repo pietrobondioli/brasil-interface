@@ -100,6 +100,7 @@ public class BcbFocusTests
         using var script = new Script();
         BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BcbFocus.GetExpectationsAsync(new string('x', 257), null, script.Http));
         Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
+        Assert.Equal(("indicator", "bcbFocus.R1"), (error.Field, error.Rule));
     }
 
     [Theory]

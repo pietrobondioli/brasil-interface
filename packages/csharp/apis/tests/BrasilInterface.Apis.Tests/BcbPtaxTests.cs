@@ -104,6 +104,7 @@ public class BcbPtaxTests
         using var script = new Script();
         BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BcbPtax.GetRateAsync(new string('A', 257), "2024-03-15", null, script.Http));
         Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
+        Assert.Equal(("currency", "bcbPtax.R1"), (error.Field, error.Rule));
     }
 
     [Theory]

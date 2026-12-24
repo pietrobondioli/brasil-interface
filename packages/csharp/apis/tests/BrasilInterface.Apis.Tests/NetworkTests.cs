@@ -63,6 +63,7 @@ public class NetworkTests
         using var script = new Script(Bytes(status, StateNotUtf8()));
         BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.ListStatesAsync(null, script.Http));
         Assert.Equal(ApiErrorKind.Upstream, error.Kind);
+        Assert.Equal("C-ERR-2", error.Rule);
         Assert.Single(script.Uris);
     }
 
