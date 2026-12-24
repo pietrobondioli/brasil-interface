@@ -26,8 +26,8 @@ REPOSITORY = {
 DESCRIPTION = "Command line and MCP server for Brazilian documents, municipalities, holidays, Pix codes and boletos"
 WINGET_ID = "BrasilInterface.Brasili"
 WINGET_SCHEMA = "1.10.0"
-# The notices the packages carry: one for each bundled table with a notice duty (DEC-203).
-NOTICES = ("cbo.NOTICE.md", "banks.NOTICE.md")
+# The notices the packages carry: the root NOTICE, and one for each bundled table with a notice duty (DEC-203).
+NOTICES = ("NOTICE", "cbo.NOTICE.md", "banks.NOTICE.md")
 
 
 @dataclass(frozen=True)

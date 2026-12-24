@@ -68,6 +68,13 @@ def head(data_id: str, rule: str, columns: list[str], locator: str) -> dict[str,
         "dataVersion": AS_OF.isoformat(),
         "sources": [{"id": SOURCE_ID, "locator": locator}],
         "licence": LICENCE,
+        "copyDuty": {
+            "needs": "none",
+            "reason": (
+                "Annex of an official act, Convênio ICMS 142/2018. Lei 9.610/1998, art. 8 IV, excludes it "
+                "from copyright (DEC-156). The licence field itself credits CONFAZ."
+            ),
+        },
         "rule": rule,
         "columns": columns,
     }

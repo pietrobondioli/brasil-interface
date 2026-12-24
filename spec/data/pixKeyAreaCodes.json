@@ -8,6 +8,10 @@
     }
   ],
   "licence": "Anatel open data",
+  "copyDuty": {
+    "needs": "none",
+    "reason": "Anatel open data, from the same archive as areaCodes. The root NOTICE does not name this table, and no credit is decided. Open for the owner."
+  },
   "rule": "pixKey.R2",
   "columns": [
     "ddd"

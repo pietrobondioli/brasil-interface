@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Brazilian documents, municipalities, holidays, amounts in words, Pix codes and boletos, from one cited spec"
 readme = "README.md"
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "Pietro Bondioli" }]
 keywords = ["brazil", "brazilian", "cpf", "cnpj", "validation", "pix", "boleto"]
 classifiers = [

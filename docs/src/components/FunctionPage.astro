@@ -3,8 +3,9 @@ import { Aside, Code, TabItem, Tabs } from '@astrojs/starlight/components';
 import { fnHref, getFunction, specText, type Locale } from '../lib/catalog';
 import { OFFLINE_RUNNER_LABELS } from '../lib/ui-strings';
 import TryItWidget from './TryItWidget';
-// The CBO notice (DEC-203), inlined at build time; shown on every cbo page with the table's credit.
+// The CBO and bank notices (DEC-203), inlined at build time; shown on every cbo and bank page with the table's credit.
 import cboNotice from '../lib/cbo.NOTICE.md?raw';
+import banksNotice from '../lib/banks.NOTICE.md?raw';
 
 interface Props {
   locale: Locale;
@@ -35,6 +36,7 @@ const labels =
         noErrors: 'None. Returns false on invalid input.',
         noErrorsLookup: 'None. Returns none on invalid input, with no error.',
         creditLine: 'Credit: the CBO 2002 table is from the Brazilian Labour Ministry (MTE), used unchanged under CC BY-ND 3.0. Notice:',
+        bankCreditLine: 'Credit: the bank list is the STR participant list of the Central Bank of Brazil (BCB), reformatted under ODbL 1.0. Notice:',
         rules: 'How it works',
         ruleHead: ['Rule', 'Description'],
         examples: 'Examples',
@@ -71,6 +73,7 @@ const labels =
           noErrors: 'Ninguno. Devuelve false ante una entrada inválida.',
           noErrorsLookup: 'Ninguno. Devuelve none ante una entrada inválida, sin error.',
           creditLine: 'Crédito: la tabla CBO 2002 es del Ministerio de Trabajo de Brasil (MTE), usada sin cambios bajo CC BY-ND 3.0. Aviso:',
+          bankCreditLine: 'Crédito: la lista de bancos es la lista de participantes del STR del Banco Central de Brasil (BCB), con el formato cambiado, bajo ODbL 1.0. Aviso:',
           rules: 'Cómo funciona',
           ruleHead: ['Regla', 'Descripción'],
           examples: 'Ejemplos',
@@ -106,6 +109,7 @@ const labels =
           noErrors: 'Nenhum. Retorna false para entrada inválida.',
           noErrorsLookup: 'Nenhum. Retorna none para entrada inválida, sem erro.',
           creditLine: 'Crédito: a tabela CBO 2002 é do Ministério do Trabalho e Emprego (MTE), usada sem alterações sob CC BY-ND 3.0. Aviso:',
+          bankCreditLine: 'Crédito: a lista de bancos é a lista de participantes do STR do Banco Central do Brasil (BCB), com o formato alterado, sob a ODbL 1.0. Aviso:',
           rules: 'Como funciona',
           ruleHead: ['Regra', 'Descrição'],
           examples: 'Exemplos',
@@ -370,6 +374,12 @@ function splitCodeSpans(text: string): { text: string; code: boolean }[] {
     <section class="bi-credit not-content">
       <p>{labels.creditLine}</p>
       <pre>{cboNotice}</pre>
+    </section>
+  )}
+  {fn.domain === 'bank' && (
+    <section class="bi-credit not-content">
+      <p>{labels.bankCreditLine}</p>
+      <pre>{banksNotice}</pre>
     </section>
   )}
   <section class="bi-legal not-content" id="verification">

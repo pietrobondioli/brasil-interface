@@ -122,6 +122,7 @@
     }
   },
   "files": [
+    "NOTICE",
     "cbo.NOTICE.md",
     "banks.NOTICE.md",
     "dist",

@@ -21,38 +21,72 @@ INDEX = ROOT / "spec/evidence/index.json"
 OUT = ROOT / "spec/data/cbo.json"
 NOTICE = ROOT / "spec/data/cbo.NOTICE.md"
 BANKS_NOTICE = ROOT / "spec/data/banks.NOTICE.md"
+ROOT_NOTICE = ROOT / "NOTICE"
 # Every package that bundles a table ships a copy of its notice (DEC-203): the CBO table's notice (DEC-121)
-# and the bank table's (DEC-66). Each entry is (copy, notice it must equal).
-NOTICE_COPIES = [
-    (ROOT / p, NOTICE)
-    for p in (
-        "packages/ts/cbo.NOTICE.md",
-        "packages/python/cbo.NOTICE.md",
-        "packages/ruby/cbo.NOTICE.md",
-        "packages/go/brasilinterface/cbo/cbo.NOTICE.md",
-        "packages/java/src/main/resources/cbo.NOTICE.md",
-        "packages/csharp/cbo.NOTICE.md",
-        "packages/php/cbo.NOTICE.md",
-        "packages/dart/cbo.NOTICE.md",
-        "packages/elixir/cbo.NOTICE.md",
-        "packages/rust/core/cbo.NOTICE.md",
-        "docs/src/lib/cbo.NOTICE.md",
-    )
-] + [
-    (ROOT / p, BANKS_NOTICE)
-    for p in (
-        "packages/ts/banks.NOTICE.md",
-        "packages/python/banks.NOTICE.md",
-        "packages/ruby/banks.NOTICE.md",
-        "packages/go/brasilinterface/bank/banks.NOTICE.md",
-        "packages/java/src/main/resources/banks.NOTICE.md",
-        "packages/csharp/banks.NOTICE.md",
-        "packages/php/banks.NOTICE.md",
-        "packages/dart/banks.NOTICE.md",
-        "packages/elixir/banks.NOTICE.md",
-        "packages/rust/core/banks.NOTICE.md",
-    )
-]
+# and the bank table's (DEC-66). Every package also ships a copy of the root NOTICE, next to its LICENSE.
+# Each entry is (copy, notice it must equal).
+NOTICE_COPIES = (
+    [
+        (ROOT / p, NOTICE)
+        for p in (
+            "packages/ts/cbo.NOTICE.md",
+            "packages/python/cbo.NOTICE.md",
+            "packages/ruby/cbo.NOTICE.md",
+            "packages/go/brasilinterface/cbo/cbo.NOTICE.md",
+            "packages/java/src/main/resources/cbo.NOTICE.md",
+            "packages/csharp/cbo.NOTICE.md",
+            "packages/php/cbo.NOTICE.md",
+            "packages/dart/cbo.NOTICE.md",
+            "packages/elixir/cbo.NOTICE.md",
+            "packages/rust/core/cbo.NOTICE.md",
+            "docs/src/lib/cbo.NOTICE.md",
+        )
+    ]
+    + [
+        (ROOT / p, BANKS_NOTICE)
+        for p in (
+            "packages/ts/banks.NOTICE.md",
+            "packages/python/banks.NOTICE.md",
+            "packages/ruby/banks.NOTICE.md",
+            "packages/go/brasilinterface/bank/banks.NOTICE.md",
+            "packages/java/src/main/resources/banks.NOTICE.md",
+            "packages/csharp/banks.NOTICE.md",
+            "packages/php/banks.NOTICE.md",
+            "packages/dart/banks.NOTICE.md",
+            "packages/elixir/banks.NOTICE.md",
+            "packages/rust/core/banks.NOTICE.md",
+            "docs/src/lib/banks.NOTICE.md",
+        )
+    ]
+    + [
+        (ROOT / p, ROOT_NOTICE)
+        for p in (
+            "packages/csharp/src/BrasilInterface/NOTICE",
+            "packages/csharp/apis/src/BrasilInterface.Apis/NOTICE",
+            "packages/dart/NOTICE",
+            "packages/dart/apis/NOTICE",
+            "packages/elixir/NOTICE",
+            "packages/elixir/apis/NOTICE",
+            "packages/go/brasilinterface/NOTICE",
+            "packages/go/brasilinterface-apis/NOTICE",
+            "packages/java/NOTICE",
+            "packages/java/apis/NOTICE",
+            "packages/java/apis/src/main/resources/NOTICE",
+            "packages/java/src/main/resources/NOTICE",
+            "packages/php/NOTICE",
+            "packages/php/apis/NOTICE",
+            "packages/python/NOTICE",
+            "packages/python/apis/NOTICE",
+            "packages/ruby/NOTICE",
+            "packages/ruby/apis/NOTICE",
+            "packages/rust/apis/NOTICE",
+            "packages/rust/cli/NOTICE",
+            "packages/rust/core/NOTICE",
+            "packages/ts/NOTICE",
+            "packages/ts/apis/NOTICE",
+        )
+    ]
+)
 CSV_HEADER = ["CODIGO", "TITULO"]
 ROWS = 2694  # the MTE list (cbo.R1, cbo.R3)
 
@@ -73,6 +107,13 @@ HEAD = {
     "licence": "CC BY-ND 3.0 (MTE site footer); bundled with the rows unchanged under the owner decision "
     "in DEC-121. Credit and licence notice in NOTICE and "
     "spec/data/cbo.NOTICE.md. Every package that bundles this file must ship spec/data/cbo.NOTICE.md with it.",
+    "copyDuty": {
+        "needs": "notice",
+        "reason": (
+            "CC BY-ND 3.0 asks for the credit and the licence notice with an unchanged copy (DEC-121). "
+            "The notice is spec/data/cbo.NOTICE.md."
+        ),
+    },
     "rule": "cbo.R3",
     "columns": ["CODIGO", "TITULO"],
 }

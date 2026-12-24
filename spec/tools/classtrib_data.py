@@ -131,6 +131,10 @@ def head(data_id: str, rule: str, columns: list[str], locator: str) -> dict[str,
         "dataVersion": AS_OF,
         "sources": [{"id": SOURCE_ID, "locator": locator}],
         "licence": LICENCE,
+        "copyDuty": {
+            "needs": "none",
+            "reason": ("No licence stated on the page (DEC-133), and no credit is decided. Open for the owner."),
+        },
         "rule": rule,
         "columns": columns,
     }

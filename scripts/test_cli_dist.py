@@ -7,7 +7,7 @@ import zipfile
 from pathlib import Path
 
 import pytest
-from cli_dist import TARGETS, MissingChecksumError, formula, main, read_sums, winget
+from cli_dist import NOTICES, TARGETS, MissingChecksumError, formula, main, read_sums, winget
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://example.test/rust-cli-v1.2.3"
@@ -51,6 +51,7 @@ def test_formula_has_every_unix_archive_with_its_checksum() -> None:
         else:
             assert f'url "{BASE}/{target.archive}"\n      sha256 "{sums[target.archive]}"' in text
     assert 'version "1.2.3"' in text
+    assert "doc.install " + ", ".join(f'"{notice}"' for notice in NOTICES) in text
 
 
 def test_winget_points_at_the_windows_zip_with_an_uppercase_checksum() -> None:
@@ -84,6 +85,10 @@ def test_main_writes_npm_packages_with_executable_binaries(dist: Path, tmp_path:
         binary = folder / "bin" / target.exe
         assert binary.read_bytes() == f"binary for {target.triple}".encode()
         assert binary.stat().st_mode & 0o111
+        assert manifest["files"] == ["bin", *NOTICES]
+        for notice in NOTICES:
+            assert (folder / notice).read_bytes() == (ROOT / "packages/rust/core" / notice).read_bytes()
+        assert (folder / "NOTICE").read_bytes() == (ROOT / "NOTICE").read_bytes()
     assert (out / "brew/brasili.rb").is_file()
 
 

@@ -11,11 +11,12 @@ respond, readers, registry, registry_<area> or <Area>Registry. These are the gen
 the eval programs: the packaging excludes of every package must leave them out.
 Java, C#, Go and Rust are checked by their own pack targets, each as its registry receives the package.
 
-A package that holds a table whose licence in spec/data asks for a notice must also hold that table's
-notice, <table>.NOTICE.md (DEC-203): cbo.NOTICE.md for the CBO table, banks.NOTICE.md for the bank table.
-The licence says which tables these are; ROWS says how to find each one in a package. The archive is read
-for one row of the table, its two values in one member. With -, only the paths are known, so the file
-name of the generated table is used instead.
+Copies and notices (DEC-203). Every archive holds NOTICE, a copy of the root NOTICE, equal to it. Each table in
+spec/data has a copyDuty.needs: "notice" (the table's own notice, <table>.NOTICE.md, ships with every package
+that holds the table), "credit" (the root NOTICE credits the table), or "none". The root NOTICE must name every
+table that is "notice" or "credit". A "notice" table needs a row here (ROWS), so the check finds it in a package.
+The archive is read for one row of the table, its two values in one member. With -, only the paths are known,
+so the file name of the generated table is used instead.
 """
 
 import io
@@ -28,10 +29,12 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "spec/data"
+ROOT_NOTICE = ROOT / "NOTICE"
+NEEDS = ("notice", "credit", "none")
 TEST_ONLY = re.compile(r"(eval|respond|readers|registry(_\w+)?|\w+registry)", re.IGNORECASE)
 NESTED = ("data.tar.gz", "contents.tar.gz")
 TREE = re.compile(r"^[│ ]*[├└]── (.+?)(?: \([^)]*\))?$")
-# One row of each table with a notice duty: its code and its title, ASCII only, since a package may escape accents.
+# One row of each table that needs its own notice: its code and title, ASCII only (a package may escape accents).
 ROWS = {
     "cbo": ("251205", "Economista"),
     "banks": ("00000208", "BRB - BCO DE BRASILIA S.A."),
@@ -63,15 +66,31 @@ def members(name: str, data: bytes) -> list[tuple[str, bytes | None]]:
     return files
 
 
-def notice_tables() -> dict[str, tuple[str, str]]:
-    """Return the tables whose licence in spec/data asks for a notice, each with its row (DEC-203)."""
-    tables: dict[str, tuple[str, str]] = {}
+def copy_duties() -> dict[str, str]:
+    """Return each spec/data table's copyDuty.needs. A table without one, or with another value, stops the check."""
+    duties: dict[str, str] = {}
     for path in sorted(DATA.glob("*.json")):
-        licence = str(json.loads(path.read_text(encoding="utf-8")).get("licence", ""))
-        if "notice" in licence.lower():
-            if path.stem not in ROWS:
-                sys.exit(f"pack_check: spec/data/{path.name} asks for a notice, and pack_check has no row for it")
-            tables[path.stem] = ROWS[path.stem]
+        duty = json.loads(path.read_text(encoding="utf-8")).get("copyDuty")
+        if not isinstance(duty, dict) or duty.get("needs") not in NEEDS:
+            sys.exit(f"pack_check: spec/data/{path.name} has no copyDuty.needs (notice, credit or none)")
+        duties[path.stem] = duty["needs"]
+    return duties
+
+
+def notice_tables() -> dict[str, tuple[str, str]]:
+    """Return the tables that need their own notice, each with its row, after checking the spec agrees (DEC-203)."""
+    names = ROOT_NOTICE.read_text(encoding="utf-8")
+    tables: dict[str, tuple[str, str]] = {}
+    for stem, needs in copy_duties().items():
+        if needs in ("notice", "credit") and f"spec/data/{stem}.json" not in names:
+            sys.exit(f"pack_check: the root NOTICE does not name spec/data/{stem}.json, which asks for {needs}")
+        if needs != "notice":
+            continue
+        if stem not in ROWS:
+            sys.exit(f"pack_check: spec/data/{stem}.json asks for its notice, and pack_check has no row for it")
+        if not (DATA / f"{stem}.NOTICE.md").is_file():
+            sys.exit(f"pack_check: spec/data/{stem}.json asks for its notice, and {stem}.NOTICE.md is missing")
+        tables[stem] = ROWS[stem]
     return tables
 
 
@@ -92,7 +111,7 @@ def holds_table(files: list[tuple[str, bytes | None]], row: tuple[str, str], nam
 
 
 def lacks_notices(files: list[tuple[str, bytes | None]], tables: dict[str, tuple[str, str]]) -> list[str]:
-    """Return the tables a package holds without their notice (DEC-203)."""
+    """Return the tables a package holds without their own notice (DEC-203)."""
     names = {PurePosixPath(p).name for p, _ in files}
     return [
         stem
@@ -101,8 +120,18 @@ def lacks_notices(files: list[tuple[str, bytes | None]], tables: dict[str, tuple
     ]
 
 
+def root_notice_problem(files: list[tuple[str, bytes | None]]) -> str | None:
+    """Return why the package's NOTICE is wrong: missing, or not equal to the root NOTICE (DEC-203)."""
+    copies = [data for p, data in files if PurePosixPath(p).name == ROOT_NOTICE.name]
+    if not copies:
+        return "holds no NOTICE"
+    if any(data is not None and data != ROOT_NOTICE.read_bytes() for data in copies):
+        return "its NOTICE is not equal to the root NOTICE"
+    return None
+
+
 def main(argv: list[str]) -> int:
-    """Print each test-only path of each archive; exit 1 if there is one, an archive is empty or a notice is missing."""
+    """Print each test-only path of each archive; exit 1 if there is one, an archive is empty or a notice is wrong."""
     if not argv:
         sys.stderr.write(__doc__ or "")
         return 2
@@ -122,7 +151,10 @@ def main(argv: list[str]) -> int:
         missing = lacks_notices(files, tables)
         for stem in missing:
             sys.stderr.write(f"{arg}: holds the {stem} table and no {stem}.NOTICE.md\n")
-        failed = failed or bool(bad) or not files or bool(missing)
+        notice = root_notice_problem(files)
+        if notice:
+            sys.stderr.write(f"{arg}: {notice}\n")
+        failed = failed or bool(bad) or not files or bool(missing) or notice is not None
     return 1 if failed else 0
 
 

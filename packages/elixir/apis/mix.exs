@@ -14,6 +14,8 @@ defmodule BrasilInterface.Apis.MixProject do
         description:
           "Network clients for Brazilian public data: the BCB SGS series and the IBGE localities and CNAE. Separate from the BrasilInterface validators.",
         licenses: ["MIT"],
+        # Hex's defaults would leave out NOTICE, so the files are named here, as in the core package.
+        files: ~w(lib .formatter.exs mix.exs README* LICENSE* NOTICE),
         links: %{
           "GitHub" =>
             "https://github.com/brasil-interface/brasil-interface/tree/main/packages/elixir/apis"

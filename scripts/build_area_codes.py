@@ -97,6 +97,13 @@ def render(used: list[list[str]]) -> str:
             }
         ],
         "licence": "Anatel open data (pgcn.zip); no licence is stated in the file",
+        "copyDuty": {
+            "needs": "credit",
+            "reason": (
+                "Anatel open data, with no licence in the file. The root NOTICE credits Anatel and names this "
+                "table (DEC-250)."
+            ),
+        },
         "rule": "areaCode.R2",
         "columns": ["code", "ddd", "uf"],
     }

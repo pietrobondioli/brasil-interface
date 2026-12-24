@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Clients for public Brazilian APIs: Banco Central time series (SGS) and IBGE localities and CNAE"
 readme = "README.md"
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "Pietro Bondioli" }]
 keywords = ["brazil", "brazilian", "bcb", "sgs", "ibge", "cnae", "api"]
 classifiers = [
