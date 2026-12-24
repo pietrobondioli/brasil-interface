@@ -7,7 +7,7 @@ use std::process::{Command, Output, Stdio};
 
 type TestResult = Result<(), Box<dyn Error>>;
 
-const CPF: &str = "529.982.247-25";
+const CPF: &str = "172.868.097-25";
 
 fn bin() -> Command {
     Command::new(env!("CARGO_BIN_EXE_brasili"))

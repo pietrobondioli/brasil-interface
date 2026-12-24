@@ -29,9 +29,9 @@ class PixKeyTest < Minitest::Test
   end
 
   def test_cpf_needs_both_check_digits
-    assert PIX.valid?("52998224725")
-    assert_rule "pixKey.R4", "52998224726"
-    assert_rule "pixKey.R4", "52998224735"
+    assert PIX.valid?("17286809725")
+    assert_rule "pixKey.R4", "17286809726"
+    assert_rule "pixKey.R4", "91642478735"
   end
 
   def test_cpf_of_one_digit_repeated_is_not_valid
@@ -39,9 +39,9 @@ class PixKeyTest < Minitest::Test
   end
 
   def test_cnpj_needs_both_check_digits
-    assert PIX.valid?("11222333000181")
-    assert_rule "pixKey.R5", "11222333000182"
-    assert_rule "pixKey.R5", "11222333000191"
+    assert PIX.valid?("82694276000181")
+    assert_rule "pixKey.R5", "82694276000182"
+    assert_rule "pixKey.R5", "82694276000191"
   end
 
   def test_random_key_is_a_lower_case_uuid
@@ -69,8 +69,8 @@ class PixKeyTest < Minitest::Test
   end
 
   def test_get_info_returns_the_document_and_random_types
-    assert_equal "cpf", PIX.get_info("52998224725").type
-    assert_equal "cnpj", PIX.get_info("11222333000181").type
+    assert_equal "cpf", PIX.get_info("17286809725").type
+    assert_equal "cnpj", PIX.get_info("82694276000181").type
     assert_equal "random", PIX.get_info("123e4567-e89b-12d3-a456-426614174000").type
   end
 

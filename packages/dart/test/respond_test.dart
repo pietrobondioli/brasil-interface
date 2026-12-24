@@ -3,7 +3,7 @@ import 'package:test/test.dart';
 
 void main() {
   test('defaults missing args and options', () {
-    expect(respond('{"fn": "cpf.isValid", "args": ["52998224725"]}'), {
+    expect(respond('{"fn": "cpf.isValid", "args": ["17286809725"]}'), {
       'returns': true,
     });
     expect(respond('{"fn": "cpf.generate"}'), {'returns': isA<String>()});
@@ -44,7 +44,7 @@ void main() {
 
   test('rejects a key the function does not declare, at the boundary', () {
     const req =
-        '{"fn": "cpf.parse", "args": ["52998224725"], '
+        '{"fn": "cpf.parse", "args": ["17286809725"], '
         '"options": {"mode": "strict"}}';
     expect(respond(req), {
       'error': {
@@ -71,7 +71,7 @@ void main() {
     for (final options in ['"x"', '1', '[1]']) {
       expect(
         respond(
-          '{"fn": "cpf.format", "args": ["52998224725"], "options": $options}',
+          '{"fn": "cpf.format", "args": ["17286809725"], "options": $options}',
         ),
         {
           'error': {
@@ -88,7 +88,7 @@ void main() {
 
   test('an option of the wrong type is invalid_argument naming it', () {
     for (final (fn, arg, key, value) in [
-      ('cpf.format', '"52998224725"', 'obfuscate', '1'),
+      ('cpf.format', '"17286809725"', 'obfuscate', '1'),
       ('voterId.isValid', '"102345670388"', 'mode', '1'),
       ('date.getHolidays', '2026', 'uf', '1'),
     ]) {
@@ -135,9 +135,9 @@ void main() {
     for (final options in ['null', '{"obfuscate": null}']) {
       expect(
         respond(
-          '{"fn": "cpf.format", "args": ["52998224725"], "options": $options}',
+          '{"fn": "cpf.format", "args": ["17286809725"], "options": $options}',
         ),
-        {'returns': '529.982.247-25'},
+        {'returns': '172.868.097-25'},
       );
     }
   });
@@ -181,7 +181,7 @@ void main() {
       ),
       (
         'cpf.isValid',
-        '["52998224725", "x"]',
+        '["17286809725", "x"]',
         'cpf.isValid takes 1 arguments, got 2',
       ),
     ]) {

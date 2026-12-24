@@ -350,9 +350,9 @@ def test_predicate_without_check_descriptor_is_a_gap(monkeypatch: pytest.MonkeyP
 
 def test_real_contracts_answer_through_call() -> None:
     """The real CPF contract answers a valid value, rejects a wrong check digit, and formats."""
-    assert interp.call("cpf.isValid", ["52998224725"]) is True
-    assert interp.call("cpf.isValid", ["52998224726"]) is False
-    assert interp.call("cpf.format", ["52998224725"]) == "529.982.247-25"
+    assert interp.call("cpf.isValid", ["17286809725"]) is True
+    assert interp.call("cpf.isValid", ["17286809726"]) is False
+    assert interp.call("cpf.format", ["17286809725"]) == "172.868.097-25"
 
 
 def test_format_value_refuses_a_position_class_mask_with_option_masks() -> None:

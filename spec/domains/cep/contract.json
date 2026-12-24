@@ -1122,6 +1122,7 @@
         }
       },
       "rules": [
+        "cep.R2",
         "cep.R3"
       ],
       "source": {
@@ -1434,6 +1435,7 @@
         }
       },
       "rules": [
+        "cep.R1",
         "cep.R9"
       ],
       "source": {
@@ -2125,6 +2127,7 @@
         }
       },
       "rules": [
+        "cep.R1",
         "cep.R9"
       ],
       "source": {
@@ -2198,6 +2201,7 @@
         "rule": "C-NORM-8"
       },
       "rules": [
+        "cep.R1",
         "cep.R9"
       ],
       "args": [
@@ -2220,6 +2224,7 @@
         "rule": "C-NORM-8"
       },
       "rules": [
+        "cep.R1",
         "cep.R9"
       ],
       "args": [
@@ -2547,6 +2552,7 @@
         }
       },
       "rules": [
+        "cep.R1",
         "cep.R18",
         "cep.R21"
       ],
@@ -2610,6 +2616,7 @@
         }
       },
       "rules": [
+        "cep.R2",
         "cep.R18",
         "cep.R3"
       ],
@@ -2631,6 +2638,7 @@
         }
       },
       "rules": [
+        "cep.R1",
         "cep.R18"
       ],
       "source": {
@@ -2651,6 +2659,7 @@
         }
       },
       "rules": [
+        "cep.R1",
         "cep.R18"
       ],
       "source": {
@@ -2674,6 +2683,7 @@
         }
       },
       "rules": [
+        "cep.R2",
         "cep.R18"
       ],
       "source": {
@@ -2714,6 +2724,7 @@
         }
       },
       "rules": [
+        "cep.R1",
         "cep.R18"
       ],
       "source": {
@@ -2734,6 +2745,7 @@
         }
       },
       "rules": [
+        "cep.R1",
         "cep.R18"
       ],
       "source": {
@@ -2774,6 +2786,7 @@
         }
       },
       "rules": [
+        "cep.R1",
         "cep.R18"
       ],
       "source": {
@@ -2967,6 +2980,7 @@
         }
       },
       "rules": [
+        "cep.R2",
         "cep.R3",
         "cep.R16"
       ],
@@ -2988,6 +3002,7 @@
         }
       },
       "rules": [
+        "cep.R1",
         "cep.R16"
       ],
       "source": {
@@ -3008,6 +3023,7 @@
         }
       },
       "rules": [
+        "cep.R1",
         "cep.R16"
       ],
       "source": {
@@ -3065,6 +3081,7 @@
         }
       },
       "rules": [
+        "cep.R2",
         "cep.R16"
       ],
       "source": {
@@ -3085,6 +3102,7 @@
         }
       },
       "rules": [
+        "cep.R2",
         "cep.R16"
       ],
       "source": {
@@ -3139,6 +3157,7 @@
         }
       },
       "rules": [
+        "cep.R1",
         "cep.R16"
       ],
       "source": {

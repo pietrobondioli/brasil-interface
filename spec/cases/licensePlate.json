@@ -1283,6 +1283,7 @@
     }
    },
    "rules": [
+    "licensePlate.R2",
     "licensePlate.R3"
    ],
    "source": {
@@ -1303,6 +1304,7 @@
     }
    },
    "rules": [
+    "licensePlate.R2",
     "licensePlate.R3"
    ],
    "source": {
@@ -1323,6 +1325,7 @@
     }
    },
    "rules": [
+    "licensePlate.R2",
     "licensePlate.R3"
    ],
    "source": {
@@ -1714,6 +1717,7 @@
     }
    },
    "rules": [
+    "licensePlate.R2",
     "licensePlate.R3",
     "licensePlate.R1"
    ],

@@ -7,7 +7,7 @@
    {
     "request": {
      "method": "GET",
-     "url": "https://brasilapi.com.br/api/cnpj/v1/11222333000181"
+     "url": "https://brasilapi.com.br/api/cnpj/v1/82694276000181"
     },
     "response": {
      "status": 429,
@@ -22,7 +22,7 @@
    {
     "request": {
      "method": "GET",
-     "url": "https://brasilapi.com.br/api/cnpj/v1/11222333000181"
+     "url": "https://brasilapi.com.br/api/cnpj/v1/82694276000181"
     },
     "response": {
      "status": 500,
@@ -34,7 +34,7 @@
    {
     "request": {
      "method": "GET",
-     "url": "https://brasilapi.com.br/api/cnpj/v1/11222333000181"
+     "url": "https://brasilapi.com.br/api/cnpj/v1/82694276000181"
     },
     "response": {
      "status": 301,
@@ -214,7 +214,7 @@
    "id": "brasilApi.cnpj.x001",
    "fn": "brasilApi.cnpj",
    "args": [
-    "11.222.333/0001-81"
+    "82.694.276/0001-81"
    ],
    "expect": {
     "error": {
@@ -232,7 +232,7 @@
    "id": "brasilApi.cnpj.x002",
    "fn": "brasilApi.cnpj",
    "args": [
-    "11222333000181"
+    "82694276000181"
    ],
    "expect": {
     "error": {
@@ -249,7 +249,7 @@
    "id": "brasilApi.cnpj.x003",
    "fn": "brasilApi.cnpj",
    "args": [
-    "11222333000181"
+    "82694276000181"
    ],
    "expect": {
     "error": {

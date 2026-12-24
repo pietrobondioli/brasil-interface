@@ -89,6 +89,7 @@
     }
    },
    "rules": [
+    "cfop.R1",
     "cfop.R2"
    ],
    "source": {

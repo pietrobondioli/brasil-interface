@@ -116,7 +116,7 @@ final class RespondTest extends TestCase
     public function testARequestPhpCannotSendIsRefused(): void
     {
         $refused = [
-            'not representable: startDate is a string in PHP' => '{"fn":"bcbSgs.getSeries","args":[433,5,"2024-01-02"]}',
+            'not representable: startDate is not a string in PHP' => '{"fn":"bcbSgs.getSeries","args":[433,5,"2024-01-02"]}',
             'ibge.listStates takes 0 arguments, got 1' => '{"fn":"ibge.listStates","args":["x"]}',
         ];
         foreach ($refused as $message => $line) {

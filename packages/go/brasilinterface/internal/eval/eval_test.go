@@ -32,7 +32,7 @@ const (
 	pixKeyField     = "pixKey"
 	isBusinessDay   = "date.isBusinessDay"
 	ruleUF          = "C-NORM-9"
-	notText         = "not representable: argument 0 is a string in Go"
+	notText         = "not representable: argument 0 is not a string in Go"
 )
 
 // specCase is one case of spec/cases.
@@ -277,10 +277,10 @@ func TestARequestGoCannotSendIsRefused(t *testing.T) {
 		args []any
 		want string
 	}{
-		{"cpf.isValid", []any{52998224725}, notText},
+		{"cpf.isValid", []any{17286809725}, notText},
 		{"date.addBusinessDays", []any{nil, 1}, notText},
 		{"date.differenceInBusinessDays", []any{1, 2}, notText},
-		{"cpf.isValid", []any{"52998224725", "x"}, "cpf.isValid takes 1 arguments, got 2"},
+		{"cpf.isValid", []any{"17286809725", "x"}, "cpf.isValid takes 1 arguments, got 2"},
 	} {
 		got := serve(t, map[string]any{"fn": c.fn, argsKey: c.args})
 		if got["refused"] != c.want || len(got) != 1 {
@@ -368,7 +368,7 @@ func numbers(opts map[string]any) map[string]any {
 
 func TestServeSkipsBlankLinesAndCrashesOnBadInput(t *testing.T) {
 	t.Parallel()
-	in := "\n" + "not json\n" + `{"fn":"nope.fn"}` + "\n\n" + `{"fn":"cpf.isValid","args":["52998224725"]}` + "\n"
+	in := "\n" + "not json\n" + `{"fn":"nope.fn"}` + "\n\n" + `{"fn":"cpf.isValid","args":["17286809725"]}` + "\n"
 	var out bytes.Buffer
 	must(t, eval.Serve(strings.NewReader(in), &out))
 	lines := strings.Split(strings.TrimSpace(out.String()), "\n")
@@ -434,7 +434,7 @@ func TestAnArgumentThatIsNotAWholeNumberIsRefusedByItsRule(t *testing.T) {
 func TestUndeclaredKeysAreRefused(t *testing.T) {
 	t.Parallel()
 	pix := map[string]any{pixKeyField: "123456789", nameKey: "Fulano", cityKey: brasilia, "bogus": "1"}
-	cpf := []any{"52998224725"}
+	cpf := []any{"17286809725"}
 	for _, c := range []struct {
 		req   map[string]any
 		field string

@@ -148,8 +148,8 @@ mod tests {
         for value in [
             "+5511987654321",
             "pix@example.com",
-            "52998224725",
-            "11222333000181",
+            "17286809725",
+            "82694276000181",
             "123e4567-e89b-12d3-a456-426614174000",
         ] {
             assert!(is_valid(value), "{value}");
@@ -160,9 +160,9 @@ mod tests {
     fn names_the_rule_of_a_wrong_value() {
         for (value, rule) in [
             ("a@b@c", "pixKey.R9"),
-            ("52998224726", "pixKey.R4"),
+            ("17286809726", "pixKey.R4"),
             ("+5501987654321", "pixKey.R2"),
-            ("1122233300018a", "pixKey.R5"),
+            ("8269427600018a", "pixKey.R5"),
             ("abc", "pixKey.R1"),
         ] {
             let err = get_info(value).expect_err(value);
@@ -174,7 +174,7 @@ mod tests {
     #[test]
     fn a_cap_of_256_code_points_counts_characters_not_bytes() {
         // 256 code points, 746 bytes: the value is valid once its U+3000 spaces are trimmed (pixKey.isValid.0039).
-        let value = format!("52998224725{}", "\u{3000}".repeat(245));
+        let value = format!("17286809725{}", "\u{3000}".repeat(245));
         assert!(is_valid(&value));
     }
 }

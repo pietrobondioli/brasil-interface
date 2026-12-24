@@ -53,7 +53,7 @@ class DefaultHostTest {
       "{\"id\":4929902,\"descricao\":\"Transporte\","
           + "\"classe\":{\"id\":49299},\"observacoes\":[\"nota\"]}";
   private static final String CNPJ =
-      "{\"cnpj\":\"00000000000191\",\"razao_social\":\"BANCO\",\"nome_fantasia\":\"\","
+      "{\"cnpj\":\"00344163000191\",\"razao_social\":\"BANCO\",\"nome_fantasia\":\"\","
           + "\"descricao_situacao_cadastral\":\"ATIVA\",\"data_inicio_atividade\":null,"
           + "\"municipio\":\"BRASILIA\",\"uf\":\"DF\",\"cep\":\"70000000\"}";
   private static final String DDD = "{\"state\":\"SP\",\"cities\":[\"SAO PAULO\"]}";
@@ -304,7 +304,7 @@ class DefaultHostTest {
   void theBrasilApiRoutesUseTheBrasilApiHost() {
     String host = "https://brasilapi.com.br";
     assertDefaultHost(
-        CNPJ, host + "/api/cnpj/v1/00000000000191", () -> BrasilApi.cnpj("00000000000191"));
+        CNPJ, host + "/api/cnpj/v1/00344163000191", () -> BrasilApi.cnpj("00344163000191"));
     assertDefaultHost("[]", host + "/api/banks/v1", BrasilApi::banks);
     assertDefaultHost(DDD, host + "/api/ddd/v1/11", () -> BrasilApi.ddd("11"));
     assertDefaultHost("[]", host + "/api/feriados/v1/2026", () -> BrasilApi.holidays(2026));
@@ -354,7 +354,7 @@ class DefaultHostTest {
     assertUpstream(BANK.replace("\"code\":1", "\"code\":1e16"), BrasilApi::banks);
     assertUpstream(
         CNPJ.replace("\"data_inicio_atividade\":null,", ""),
-        () -> BrasilApi.cnpj("00000000000191"));
+        () -> BrasilApi.cnpj("00344163000191"));
   }
 
   /** Answers with the body, and checks the call gives {@code upstream}. */
