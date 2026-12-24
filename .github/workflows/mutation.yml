@@ -112,6 +112,15 @@ jobs:
           PART: ${{ matrix.part }}
         run: |
           grep -E 'MemTotal|MemAvailable' /proc/meminfo
+          # Free memory and the largest processes every 15 s, so the log shows what ran out even if the runner is killed.
+          sample() {
+            while sleep 15; do
+              echo "mem $(date +%T) $(free -m | awk '/^Mem:/ {print "used", $3, "MiB, available", $7, "MiB"}')"
+              ps -eo rss=,comm= --sort=-rss | head -4 | awk '{printf "  %s %d MiB\n", $2, $1 / 1024}'
+            done
+          }
+          sample &
+          trap 'kill $!' EXIT
           nix develop ".#$UNIT" -c make -C "$DIR" mutation SHARD="$SHARD"
           mkdir -p results && cp "$DIR/mutation.json" "results/$UNIT${PART:+-$PART}.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

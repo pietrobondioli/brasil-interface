@@ -5,6 +5,9 @@ SHELL := bash
 
 ROOT := ../..
 BIN := ./vendor/bin
+# Address-space limit (KiB, ulimit -v) of each PHP process of the coverage and the mutant runs: 3 GiB. Set by the
+# recipes below, so a test that sets its own memory_limit still stops. A mutant that hits it fails its test (bin/mutant-limit.php).
+MEMORY_KIB := 3145728
 
 help: ## List targets
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -32,18 +35,19 @@ test: ## Every test with no coverage driver, then the covered group under Xdebug
 # SHARD=k/n (k counts from 0; the workflow runs one job per part): mutate only the files of part k of n, see scripts/php_mutation_parts.py.
 # Infection refuses a file list together with --git-diff-lines, so a DIFF_BASE run ignores SHARD (the workflow runs it as one job).
 # The coverage is infection-coverage: every test in four shards, not Infection's initial run (the whole suite in one process).
-# The mutant runs have no Xdebug (XDEBUG_MODE=off). A mutant Infection skips for time is not killed: it stays in the total.
+# The mutant runs have no Xdebug (XDEBUG_MODE=off) and the memory limit above. A mutant Infection skips for time is not killed: it stays in the total.
 # A run with no mutant fails, so an empty part cannot pass.
 mutation: install infection-coverage ## Infection over src/ and apis/src (infection.json5), writes mutation.json as {killed, total}, exit 0 on survivors
-	mkdir -p build
+	mkdir -p build build/mutant-ini && printf 'auto_prepend_file=%s\n' "$(CURDIR)/bin/mutant-limit.php" > build/mutant-ini/limit.ini
 	paths=""; if [ -n "$(SHARD)" ] && [ -z "$(DIFF_BASE)" ]; then paths="$$(python3 -I $(ROOT)/scripts/php_mutation_parts.py $(SHARD))"; fi; \
-	XDEBUG_MODE=off php -d memory_limit=1G $(BIN)/infection --threads=max --no-progress --only-covering-test-cases --skip-initial-tests --coverage=build/infection-coverage --logger-summary-json=build/infection-summary.json --logger-json=build/infection.json $(if $(DIFF_BASE),--git-diff-lines --git-diff-base="$(DIFF_BASE)") -- $$paths
+	ulimit -v $(MEMORY_KIB); \
+	XDEBUG_MODE=off PHP_INI_SCAN_DIR="$$(php --ini | sed -n 's/^Scan for additional .ini files in: //p'):$(CURDIR)/build/mutant-ini" php -d memory_limit=1G $(BIN)/infection --threads=max --no-progress --only-covering-test-cases --skip-initial-tests --coverage=build/infection-coverage --logger-summary-json=build/infection-summary.json --logger-json=build/infection.json $(if $(DIFF_BASE),--git-diff-lines --git-diff-base="$(DIFF_BASE)") -- $$paths
 	[ -n "$(DIFF_BASE)" ] || php -r '$$s = json_decode(file_get_contents("build/infection-summary.json"), true)["stats"]; $$total = $$s["totalMutantsCount"] - $$s["ignoredCount"] - $$s["syntaxErrorCount"]; if ($$total === 0) { fwrite(STDERR, "mutation: no mutant in this run\n"); exit(1); } file_put_contents("mutation.json", json_encode(["killed" => $$s["killedCount"] + $$s["timeOutCount"], "total" => $$total]) . "\n");'
 
 # The coverage Infection reads, build/infection-coverage/{coverage-xml,junit.xml}: every test, in four shards (bin/covered.php).
 infection-coverage: install ## Coverage for Infection: every test in four shards, as coverage-xml and junit.xml (needs Xdebug)
 	mkdir -p build
-	php -d memory_limit=-1 bin/covered.php build/infection-coverage
+	ulimit -v $(MEMORY_KIB); php -d memory_limit=-1 bin/covered.php build/infection-coverage
 
 conformance: ## Shared runner (every case of core, then of apis), then fresh-oracle fuzz of core
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)
