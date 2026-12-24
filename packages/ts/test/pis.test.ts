@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { pis } from "../src/index.js";
+import { thrown } from "./helpers.js";
 
 const MASKED = /^\d{3}\.\d{5}\.\d{2}-\d$/u;
 
@@ -19,5 +20,37 @@ describe("pis", () => {
       expect(pis.isValid(pis.generate())).toBe(true);
     }
     expect(pis.generate({ formatted: true })).toMatch(MASKED);
+  });
+});
+
+describe("pis.generate", () => {
+  it("never returns 00000000000, even when its first random draw is all zeros (R6)", () => {
+    const real = crypto.getRandomValues.bind(crypto);
+    let draws = 0;
+    const spy = vi.spyOn(crypto, "getRandomValues").mockImplementation((array) => {
+      draws += 1;
+      if (draws <= 10) {
+        (array as Uint32Array).fill(0);
+        return array;
+      }
+      return real(array);
+    });
+    try {
+      const value = pis.generate();
+      expect(value).not.toBe("00000000000");
+      expect(pis.isValid(value)).toBe(true);
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  it("names pis.generate in an option error", () => {
+    expect(thrown(() => pis.generate({ formatted: "yes" } as never))).toMatchObject({
+      kind: "invalid_argument",
+      function: "pis.generate",
+    });
+    expect(thrown(() => pis.generate({ obfusc: true } as never))).toMatchObject({
+      function: "pis.generate",
+    });
   });
 });

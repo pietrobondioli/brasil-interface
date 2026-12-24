@@ -53,3 +53,28 @@ describe("voterId.getInfo check digits", () => {
     });
   });
 });
+
+describe("voterId, the UF code and the remainder 0 rule", () => {
+  it("refuses UF codes 00 and 29 even when their check digits fit (R4)", () => {
+    expect(voterId.isValid("123456780094")).toBe(false);
+    expect(voterId.isValid("123456782992")).toBe(false);
+  });
+
+  it("takes remainder 0 as 0 or 1 in permissive mode only, for UF 01 and 02 (R7)", () => {
+    // 10000001 has weighted sum 11 (remainder 0); UF 01, first check digit 0, second 8.
+    expect(voterId.isValid("100000010108")).toBe(true);
+    expect(voterId.isValid("100000010108", { mode: "strict" })).toBe(false);
+    expect(voterId.getInfo("100000010108")).toEqual({ uf: "SP" });
+  });
+
+  it("names R2 for 12 characters with a letter, not R1 (the alphabet is digits)", () => {
+    expect(thrown(() => voterId.parse("abcdefghijkl"))).toMatchObject({ rule: "voterId.R2" });
+  });
+
+  it("names R6 when DV1 is right in permissive mode and DV2 is wrong (remainder 0 case)", () => {
+    expect(thrown(() => voterId.getInfo("100000010109"))).toMatchObject({
+      kind: "invalid_check_digit",
+      rule: "voterId.R6",
+    });
+  });
+});

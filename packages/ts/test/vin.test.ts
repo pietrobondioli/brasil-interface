@@ -39,3 +39,12 @@ describe("vin", () => {
     expect(vin.isValid("BEFHJLNR8TUVWY1239")).toBe(false);
   });
 });
+
+describe("vin.isValid, options", () => {
+  it("names the function in an option error", () => {
+    expect(thrown(() => vin.isValid("1HGCM82633A004352", { x: 1 } as never))).toMatchObject({
+      kind: "invalid_argument",
+      function: "vin.isValid",
+    });
+  });
+});

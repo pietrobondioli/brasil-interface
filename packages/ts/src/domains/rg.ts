@@ -76,7 +76,7 @@ function withM(uf: string, s: string): string {
 
 /** The check character a canonical value must end with, for a UF that has one. */
 function expectedCheck(uf: string, c: string): string {
-  return uf === "SP" ? spCheck(c.slice(0, 8)) : rjCheck(c.slice(-8, -1));
+  return uf === "SP" ? spCheck(c) : rjCheck(c.slice(-8, -1));
 }
 
 /** The value's canonical form, or `invalid_input` with the UF's shape rule. */

@@ -64,7 +64,7 @@ function strictDigit(sum: number, uf: number): number {
 function checkDigitsOk(s: string, mode: Mode): boolean {
   const uf = ufCode(s);
   const dv1 = valueAt(s, 10);
-  const sum1 = weightedSum(s.slice(0, 8), W1);
+  const sum1 = weightedSum(s, W1);
   const sum2 = weightedSum(s.slice(8, 11), W2);
   return (
     acceptedDigits(sum1, uf, mode).includes(dv1) &&
@@ -74,9 +74,7 @@ function checkDigitsOk(s: string, mode: Mode): boolean {
 
 /** The first check digit that is wrong in permissive mode: DV1 (R5), else DV2 (R6). */
 function digitRule(s: string): string {
-  const dv1 = acceptedDigits(weightedSum(s.slice(0, 8), W1), ufCode(s), "permissive").includes(
-    valueAt(s, 10),
-  );
+  const dv1 = acceptedDigits(weightedSum(s, W1), ufCode(s), "permissive").includes(valueAt(s, 10));
   return dv1 ? "voterId.R6" : "voterId.R5";
 }
 
@@ -84,7 +82,7 @@ function digitRule(s: string): string {
 function build(): string {
   const uf = 1 + randomIndex(UF_COUNT);
   const head = `${randomChars(8, DIGITS)}${String(uf).padStart(2, "0")}`;
-  const dv1 = strictDigit(weightedSum(head.slice(0, 8), W1), uf);
+  const dv1 = strictDigit(weightedSum(head, W1), uf);
   const dv2 = strictDigit(weightedSum(`${head.slice(8)}${dv1}`, W2), uf);
   return `${head}${dv1}${dv2}`;
 }

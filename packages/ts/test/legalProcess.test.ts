@@ -53,4 +53,11 @@ describe("legalProcess", () => {
       rule: "legalProcess.R1",
     });
   });
+
+  it("names legalProcess.generate in an option error", () => {
+    expect(thrown(() => legalProcess.generate({ obfusc: true } as never))).toMatchObject({
+      kind: "invalid_argument",
+      function: "legalProcess.generate",
+    });
+  });
 });

@@ -33,7 +33,28 @@ const UFS_ON_HOLD = [
   "TO",
 ];
 
+describe("ie.isValid", () => {
+  it("refuses a registration whose first check digit is wrong even when the second is right", () => {
+    // 110042491003: the 9th digit should be 0 (R3); the 12th is right for the first 11 (R4).
+    expect(ie.isValid("110042491003", "SP")).toBe(false);
+  });
+
+  it("names the function in an option error", () => {
+    expect(thrown(() => ie.isValid("110042490000", "SP", { x: 1 } as never))).toMatchObject({
+      kind: "invalid_argument",
+      function: "ie.isValid",
+    });
+  });
+});
+
 describe("ie.generate", () => {
+  it("names the function in an option error", () => {
+    expect(thrown(() => ie.generate({ x: 1 } as never))).toMatchObject({
+      kind: "invalid_argument",
+      function: "ie.generate",
+    });
+  });
+
   it("gives a valid SP registration for every draw", () => {
     for (let i = 0; i < 2000; i += 1) {
       const plain = ie.generate({ uf: "SP" });

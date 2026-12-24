@@ -80,3 +80,15 @@ describe("cns", () => {
     });
   });
 });
+
+describe("cns, the 001 and 000 blocks (R5, R6)", () => {
+  it("refuses the 000 block when the remainder is 1, which needs 001 and 8 (R5)", () => {
+    // pis11 10000000006 gives s = 45, r = 1: positions 12 to 14 must be 001.
+    expect(cns.isValid("100000000060008")).toBe(false);
+  });
+
+  it("refuses the 001 block when the remainder is not 1, which needs 000 (R6)", () => {
+    // pis11 10000000000 gives s = 15, r = 4, dv = 7: positions 12 to 14 must be 000.
+    expect(cns.isValid("100000000000017")).toBe(false);
+  });
+});

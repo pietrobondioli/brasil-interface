@@ -83,3 +83,10 @@ describe("caepf, format and parse", () => {
     });
   });
 });
+
+describe("caepf.parse, the whole value", () => {
+  it("refuses 15 digits and a leading letter, as R1 and R2", () => {
+    expect(thrown(() => caepf.parse("123456789001000"))).toMatchObject({ rule: "caepf.R1" });
+    expect(thrown(() => caepf.parse("x12345678900100"))).toMatchObject({ rule: "caepf.R2" });
+  });
+});

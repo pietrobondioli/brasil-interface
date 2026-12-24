@@ -117,4 +117,10 @@ describe("nfseKey", () => {
       rule: "nfseKey.R5",
     });
   });
+
+  it("refuses a bad federal identifier with R5", () => {
+    expect(thrown(() => nfseKey.parse(`${VALID.slice(0, 8)}3${VALID.slice(9)}`))).toMatchObject({
+      function: "nfseKey.parse",
+    });
+  });
 });

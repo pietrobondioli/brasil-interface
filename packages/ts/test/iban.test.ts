@@ -143,3 +143,33 @@ describe("iban, the check pair and the shape at its edges", () => {
     });
   });
 });
+
+describe("iban, the shape rules for a value of 29 characters (iban.R2 to R9)", () => {
+  it.each([
+    ["AABR" + "0".repeat(25), "iban.R2"],
+    ["BRAB" + "0".repeat(25), "iban.R3"],
+    ["BR0A" + "0".repeat(25), "iban.R3"],
+    ["BR00A" + "0".repeat(24), "iban.R5"],
+    ["BR" + "0".repeat(10) + "A" + "0".repeat(16), "iban.R6"],
+    ["BR" + "0".repeat(15) + "A" + "0".repeat(11), "iban.R7"],
+    ["BR" + "0".repeat(25) + "!A", "iban.R8"],
+    ["BR" + "0".repeat(25) + "A!", "iban.R9"],
+  ])("names %s as %s", (value, rule) => {
+    expect(thrown(() => iban.parse(value))).toMatchObject({ kind: "invalid_input", rule });
+  });
+
+  it("names a value of the wrong length as iban.R1 for parse", () => {
+    expect(thrown(() => iban.parse("BR1"))).toMatchObject({
+      kind: "invalid_input",
+      rule: "iban.R1",
+    });
+  });
+
+  it("refuses the pair 99 even when the mod-97 check holds (iban.R3)", () => {
+    expect(iban.isValid("BR990000000000000000000000040")).toBe(false);
+    expect(thrown(() => iban.getInfo("BR990000000000000000000000040"))).toMatchObject({
+      kind: "invalid_check_digit",
+      rule: "iban.R3",
+    });
+  });
+});

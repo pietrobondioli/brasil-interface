@@ -49,4 +49,16 @@ describe("cnpj", () => {
       rule: "cnpj.R1",
     });
   });
+
+  it("names R2 for a symbol, a non-ASCII letter included, and names generate in an option error", () => {
+    expect(thrown(() => cnpj.parse("12ABC34501DE3+"))).toMatchObject({ rule: "cnpj.R2" });
+    expect(thrown(() => cnpj.parse("12ABC34501DE3é"))).toMatchObject({ rule: "cnpj.R2" });
+    expect(thrown(() => cnpj.generate({ formatted: "yes" } as never))).toMatchObject({
+      kind: "invalid_argument",
+      function: "cnpj.generate",
+    });
+    expect(thrown(() => cnpj.generate({ obfusc: true } as never))).toMatchObject({
+      function: "cnpj.generate",
+    });
+  });
 });

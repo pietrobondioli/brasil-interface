@@ -75,4 +75,9 @@ describe("nbs", () => {
       rule: "nbs.R1",
     });
   });
+
+  it("refuses a letter before nine digits, or a tenth digit, as R1 (the whole value is the code)", () => {
+    expect(thrown(() => nbs.parse("x123456789"))).toMatchObject({ rule: "nbs.R1" });
+    expect(thrown(() => nbs.format("1234567890"))).toMatchObject({ rule: "nbs.R1" });
+  });
 });

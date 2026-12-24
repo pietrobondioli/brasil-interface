@@ -99,10 +99,7 @@ export function clientOf(fn: string, defaultUrl: string, options?: ClientOptions
       "timeout must be a whole number of milliseconds above 0",
     );
   }
-  if (
-    !(WEB_ROOT.test(baseUrl) && URL.canParse(baseUrl) && namesOneHost(baseUrl)) ||
-    new URL(baseUrl).port === "0"
-  ) {
+  if (!(WEB_ROOT.test(baseUrl) && URL.canParse(baseUrl) && namesOneHost(baseUrl))) {
     throw badArgument(fn, "baseUrl", "C-NET-2", "baseUrl must be an absolute http or https URL");
   }
   if (!USER_AGENT.test(userAgent)) {
@@ -150,11 +147,9 @@ function httpDate(text: string): number {
   const when = new Date(0);
   when.setUTCFullYear(full, monthIndex, Number(day));
   when.setUTCHours(hour, minute, second, 0);
-  // A day the month does not have rolls over, so the date must read back as it was written.
-  const real =
-    when.getUTCFullYear() === full &&
-    when.getUTCMonth() === monthIndex &&
-    when.getUTCDate() === Number(day);
+  // A day the month does not have rolls into the next month or year, and a rolled date never has the day written,
+  // so the day alone says whether the date is real.
+  const real = when.getUTCDate() === Number(day);
   // Year 0000 is no date a reply can name (C-NET-3).
   return real && full >= 1 ? when.getTime() : Number.NaN;
 }
@@ -166,12 +161,9 @@ export function retryAfterOf(header: string): number | null {
     const seconds = Number(text);
     return seconds <= MAX_WAIT ? seconds : null;
   }
-  const when = httpDate(text);
-  if (Number.isNaN(when)) {
-    return null;
-  }
-  // The wait is rounded up to a whole second (C-NET-3): a date 29.3 s away gives 30.
-  const seconds = Math.max(0, Math.ceil((when - Date.now()) / 1000));
+  // The wait is rounded up to a whole second (C-NET-3): a date 29.3 s away gives 30. NaN (no date) fails the test
+  // below, so it gives null.
+  const seconds = Math.max(0, Math.ceil((httpDate(text) - Date.now()) / 1000));
   return seconds <= MAX_WAIT ? seconds : null;
 }
 

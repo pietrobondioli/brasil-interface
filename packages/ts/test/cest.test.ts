@@ -29,6 +29,12 @@ describe("cest", () => {
     });
   });
 
+  it("refuses 8 digits, or 7 digits with a letter after them (R1), so the length is the whole value", () => {
+    expect(thrown(() => cest.format("01001000"))).toMatchObject({ rule: "cest.R1" });
+    expect(thrown(() => cest.format("0100100A"))).toMatchObject({ rule: "cest.R1" });
+    expect(thrown(() => cest.parse("01001000"))).toMatchObject({ rule: "cest.R1" });
+  });
+
   it("returns the 7-digit canonical form", () => {
     expect(cest.parse("01.001.00")).toBe("0100100");
     expect(cest.parse("0100100")).toBe("0100100");

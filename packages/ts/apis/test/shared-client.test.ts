@@ -409,3 +409,74 @@ describe("a byte order mark is kept, so the body is upstream (DEC-341)", () => {
     }
   });
 });
+
+describe("the request and the status it reads (C-ERR-2, C-NET-3, DEC-340)", () => {
+  it("asks for JSON in the Accept header", async () => {
+    const { baseUrl, seen, close } = await serve((_request, response) => response.end("[]"));
+    try {
+      await ibge.listRegions({ baseUrl });
+      expect(seen[0]?.headers.accept).toBe("application/json");
+    } finally {
+      close();
+    }
+  });
+
+  it.each([300, 304, 500])("gives upstream for HTTP %i, with one request", async (status) => {
+    const { baseUrl, seen, close } = await serve((_request, response) => {
+      response.writeHead(status);
+      response.end();
+    });
+    try {
+      expect(await failure(ibge.listRegions({ baseUrl }))).toMatchObject({
+        kind: "upstream",
+      });
+      expect(seen).toHaveLength(1);
+    } finally {
+      close();
+    }
+  });
+
+  it("does not read the body of a 300 that stalls, so it is upstream at once", async () => {
+    const { baseUrl, seen, close } = await serve((_request, response) => {
+      response.writeHead(300, { "content-length": "100" });
+      response.write("x");
+    });
+    try {
+      const started = Date.now();
+      expect(await failure(ibge.listRegions({ baseUrl, timeout: 3000 }))).toMatchObject({
+        kind: "upstream",
+      });
+      expect(Date.now() - started).toBeLessThan(1500);
+      expect(seen).toHaveLength(1);
+    } finally {
+      close();
+    }
+  });
+
+  it("gives upstream, not network, for a 2xx with no body at all", async () => {
+    const { baseUrl, seen, close } = await serve((_request, response) => {
+      response.writeHead(204);
+      response.end();
+    });
+    try {
+      expect(await failure(ibge.listRegions({ baseUrl }))).toMatchObject({ kind: "upstream" });
+      expect(seen).toHaveLength(1);
+    } finally {
+      close();
+    }
+  });
+
+  it("refuses a reply that is not UTF-8 as upstream", async () => {
+    const body = Buffer.from('[{"id":11,"sigla":"RO","nome":"Ro\xffn"}]', "latin1");
+    const { baseUrl, close } = await serve((_request, response) => {
+      response.end(body);
+    });
+    try {
+      expect(await failure(ibge.listStates({ baseUrl }))).toMatchObject({
+        kind: "upstream",
+      });
+    } finally {
+      close();
+    }
+  });
+});

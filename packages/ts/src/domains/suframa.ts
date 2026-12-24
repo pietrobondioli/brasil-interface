@@ -38,7 +38,7 @@ export function isValid(value: string): boolean {
     return false;
   }
   const v = nine(s);
-  return !v.startsWith("00") && v.charAt(8) === checkDigit(v.slice(0, 8));
+  return !v.startsWith("00") && v.charAt(8) === checkDigit(v);
 }
 
 /**
