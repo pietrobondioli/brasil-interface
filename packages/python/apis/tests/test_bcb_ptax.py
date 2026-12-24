@@ -10,14 +10,14 @@ from brasil_interface_apis.errors import ApiErrorKind, BrasilInterfaceApiError
 from tests.support import Request
 
 
-def test_a_currency_longer_than_256_code_points_is_invalid_input_before_any_request(
+def test_a_currency_longer_than_256_code_points_is_invalid_argument_before_any_request(
     offline: Callable[[str], list[Request]],
 ) -> None:
     """The cap counts code points before the trim (C-NORM-8), and no request is sent."""
     requests = offline('{"value": []}')
     with pytest.raises(BrasilInterfaceApiError) as caught:
         bcb_ptax.get_rate("U" * 257, "2024-03-15")
-    assert (caught.value.kind, caught.value.field) == (ApiErrorKind.INVALID_INPUT, "currency")
+    assert (caught.value.kind, caught.value.field) == (ApiErrorKind.INVALID_ARGUMENT, "currency")
     assert requests == []
 
 

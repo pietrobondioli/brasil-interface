@@ -11,7 +11,7 @@ final class RespondTest extends TestCase
 {
     public function testDefaultsMissingArgsAndOptions(): void
     {
-        self::assertSame(['returns' => true], Respond::line('{"fn":"cpf.isValid","args":["52998224725"]}'));
+        self::assertSame(['returns' => true], Respond::line('{"fn":"cpf.isValid","args":["17286809725"]}'));
         $generated = Respond::line('{"fn":"cpf.generate"}');
         self::assertArrayHasKey('returns', $generated);
         self::assertIsString($generated['returns']);
@@ -42,7 +42,7 @@ final class RespondTest extends TestCase
         $malformed = ['crash' => 'LogicException: malformed request'];
         self::assertSame($malformed, Respond::line('"cpf.isValid"'));
         self::assertSame($malformed, Respond::line('[]'));
-        self::assertSame($malformed, Respond::line('{"fn":"cpf.isValid","args":"52998224725"}'));
+        self::assertSame($malformed, Respond::line('{"fn":"cpf.isValid","args":"17286809725"}'));
     }
 
     public function testOptionsThatAreNotAnObjectAreInvalidArgumentNamingOptions(): void
@@ -69,7 +69,7 @@ final class RespondTest extends TestCase
                 'rule' => 'C-OPT-2',
                 'field' => 'obfuscate',
             ]],
-            Respond::line('{"fn":"cpf.format","args":["52998224725"],"options":{"obfuscate":"yes"}}'),
+            Respond::line('{"fn":"cpf.format","args":["17286809725"],"options":{"obfuscate":"yes"}}'),
         );
         self::assertSame(
             ['error' => [
@@ -103,7 +103,7 @@ final class RespondTest extends TestCase
                 'rule' => 'cpf.R4',
                 'field' => null,
             ]],
-            Respond::line('{"fn":"cpf.getInfo","args":["52998224726"]}'),
+            Respond::line('{"fn":"cpf.getInfo","args":["17286809726"]}'),
         );
     }
 
@@ -163,7 +163,7 @@ final class RespondTest extends TestCase
                 'rule' => 'C-OPT-1',
                 'field' => 'mode',
             ]],
-            Respond::line('{"fn":"cpf.parse","args":["52998224725"],"options":{"mode":"strict"}}'),
+            Respond::line('{"fn":"cpf.parse","args":["17286809725"],"options":{"mode":"strict"}}'),
         );
         self::assertSame(
             ['error' => [
@@ -173,7 +173,7 @@ final class RespondTest extends TestCase
                 'rule' => 'C-OPT-1',
                 'field' => 'nope',
             ]],
-            Respond::line('{"fn":"cpf.format","args":["52998224725"],"options":{"obfuscate":true,"nope":1}}'),
+            Respond::line('{"fn":"cpf.format","args":["17286809725"],"options":{"obfuscate":true,"nope":1}}'),
         );
     }
 
@@ -188,7 +188,7 @@ final class RespondTest extends TestCase
                     'rule' => 'C-OPT-1',
                     'field' => 'options',
                 ]],
-                Respond::line('{"fn":"cpf.format","args":["52998224725"],"options":' . $options . '}'),
+                Respond::line('{"fn":"cpf.format","args":["17286809725"],"options":' . $options . '}'),
             );
         }
     }
@@ -196,8 +196,8 @@ final class RespondTest extends TestCase
     public function testAMissingOptionsIsTheSameAsAnEmptyObject(): void
     {
         self::assertSame(
-            Respond::line('{"fn":"cpf.format","args":["52998224725"]}'),
-            Respond::line('{"fn":"cpf.format","args":["52998224725"],"options":{}}'),
+            Respond::line('{"fn":"cpf.format","args":["17286809725"]}'),
+            Respond::line('{"fn":"cpf.format","args":["17286809725"],"options":{}}'),
         );
     }
 
@@ -240,9 +240,9 @@ final class RespondTest extends TestCase
     public function testARequestPhpCannotSendIsRefused(): void
     {
         $refused = [
-            'not representable: value is a string in PHP' => '{"fn":"cpf.isValid","args":[52998224725]}',
-            'not representable: endDate is a string in PHP' => '{"fn":"date.differenceInBusinessDays","args":[1,null]}',
-            'cpf.isValid takes 1 arguments, got 2' => '{"fn":"cpf.isValid","args":["52998224725","x"]}',
+            'not representable: value is not a string in PHP' => '{"fn":"cpf.isValid","args":[17286809725]}',
+            'not representable: endDate is not a string in PHP' => '{"fn":"date.differenceInBusinessDays","args":[1,null]}',
+            'cpf.isValid takes 1 arguments, got 2' => '{"fn":"cpf.isValid","args":["17286809725","x"]}',
         ];
         foreach ($refused as $message => $line) {
             self::assertSame(['refused' => $message], Respond::line($line));

@@ -181,4 +181,175 @@ class ApisHttpTest < Minitest::Test
   ensure
     server&.close
   end
+
+  BODY_LIMIT = 10_485_760 # DEC-340: a 2xx or 404 body over 10 MiB, before decoding, is upstream
+
+  def raw(status, body)
+    "HTTP/1.1 #{status}\r\nContent-Length: #{body.bytesize}\r\nConnection: close\r\n\r\n#{body}".b
+  end
+
+  def test_a_2xx_body_that_is_not_utf8_is_upstream_without_retry # DEC-341
+    started = Time.now
+    with_server(raw("200 OK", "[\"\xFF\"]".b)) do |base|
+      error = failure_of { BrasilInterface::Ibge.list_regions(base_url: base) }
+
+      assert_equal [:upstream, "ibge.listRegions"], [error.kind, error.function]
+    end
+    assert_operator Time.now - started, :<, 1
+  end
+
+  def test_a_2xx_or_404_body_over_10_mib_is_upstream_without_retry # DEC-340
+    big = "[" + ("0" * BODY_LIMIT) + "]"
+    [raw("200 OK", big), raw("404 Not Found", big)].each do |reply|
+      started = Time.now
+      with_server(reply) do |base|
+        error = failure_of { BrasilInterface::Ibge.list_regions(base_url: base) }
+
+        assert_equal :upstream, error.kind
+      end
+      assert_operator Time.now - started, :<, 1
+    end
+  end
+
+  def test_retry_after_above_the_cap_gives_no_wait # DEC-343
+    assert_equal 2_147_483_647, Http.retry_after("2147483647")
+    assert_nil Http.retry_after("2147483648")
+  end
+
+  def test_retry_after_counts_and_dates_above_the_cap_give_no_wait # DEC-343
+    assert_nil Http.retry_after("9" * 40)
+    assert_nil Http.retry_after("Sun, 06 Nov 9999 08:49:37 GMT")
+  end
+
+  def test_a_leap_second_in_an_http_date_gives_no_wait # DEC-344
+    assert_nil Http.retry_after("Sun, 06 Nov 1994 08:49:60 GMT")
+    assert_nil Http.retry_after("Sunday, 06-Nov-94 08:49:60 GMT")
+    assert_nil Http.retry_after("Sun Nov  6 08:49:60 1994")
+  end
+
+  # Replaces Net::HTTP.start with `fake` while the block runs. IPv6 loopback is not always there to connect to.
+  def fake_start(fake)
+    original = Net::HTTP.method(:start)
+    Net::HTTP.define_singleton_method(:start) { |*args, **opts, &blk| fake.call(*args, **opts, &blk) }
+    yield
+  ensure
+    Net::HTTP.define_singleton_method(:start, original)
+  end
+
+  def test_an_ipv6_base_url_connects_to_the_host_without_brackets # DEC-350
+    hosts = []
+    fake = ->(host, *_rest, **_opts) { hosts << host and raise IOError, "stop" }
+    client = Http.client("f", "https://d", base_url: "http://[::1]:8080")
+
+    fake_start(fake) { assert_raises(IOError) { Http.send_request(client, "/x") } }
+
+    assert_equal ["::1"], hosts
+  end
+
+  def test_a_base_url_char_the_parser_refuses_is_percent_encoded_before_sending # DEC-348
+    server = TCPServer.new("127.0.0.1", 0)
+    target = nil
+    thread = Thread.new do
+      socket = server.accept
+      target = read_head(socket).first.split(" ")[1]
+      socket.write(ok("[]"))
+      socket.close
+    end
+    base = "http://127.0.0.1:#{server.addr[1]}/a{b}|c^d`e\"f<g>hi"
+    reply = Http.send_request(Http.client("f", "https://d", base_url: base), "/x")
+    thread.join
+
+    assert_equal "/a%7Bb%7D%7Cc%5Ed%60e%22f%3Cg%3Ehi/x", target
+    assert_equal "[]", reply.text
+  ensure
+    server&.close
+  end
+
+  def test_the_scheme_in_any_ascii_case_and_a_host_with_underscore_or_ipv6_are_accepted # DEC-349, DEC-350
+    ["HTTPS://h.example", "http://my_host.example:8080", "http://[::1]:8080"].each do |base|
+      assert_equal base, Http.client("f", "https://d", base_url: base).base_url
+    end
+    error = failure_of { Http.client("f", "https://d", base_url: "https://\u017f.example") }
+
+    assert_equal [:invalid_argument, "baseUrl"], [error.kind, error.field]
+  end
+
+  def test_a_2xx_body_that_is_not_utf8_is_upstream_in_the_transport # DEC-341
+    with_server(raw("200 OK", "\xFF".b)) do |base|
+      error = failure_of { Http.send_request(Http.client("f", "https://d", base_url: base), "/x") }
+
+      assert_equal :upstream, error.kind
+    end
+  end
+
+  # Answers every connection with `head`, then holds it open for a second and a half, as a server does that stalls.
+  def with_stalled_server(head)
+    server = TCPServer.new("127.0.0.1", 0)
+    thread = Thread.new do
+      loop do
+        socket = server.accept
+        read_head(socket)
+        socket.write(head)
+        sleep 1.5
+        socket.close
+      end
+    end
+    yield "http://127.0.0.1:#{server.addr[1]}"
+  ensure
+    thread&.kill
+    server&.close
+  end
+
+  def test_a_base_url_the_spec_refuses_is_invalid_argument_before_any_request # DEC-348, DEC-350
+    bases = [
+      "http://user:secret@127.0.0.1:1", "http://@127.0.0.1:1", "http://127.0.0.1:1\\@127.0.0.2:1", "http://h/a\\b",
+      "http://h/a/../b", "http://h/./b", "http://h/%2e%2E/b", "http://h:", "http://h:080", "http://h:65536",
+      "http://a%41.example:80", "http://[fe80::1%25eth0]:80", "http://[abc]:80", "http://[::1]x:80"
+    ]
+    bases.each do |base|
+      error = failure_of { Http.client("f", "https://d", base_url: base) }
+
+      assert_equal [:invalid_argument, "baseUrl"], [error.kind, error.field], base
+      refute_includes error.message, "secret"
+    end
+  end
+
+  def test_a_stalled_error_body_is_decided_by_its_status_at_once # DEC-340
+    [["429 Too Many Requests", :rate_limited], ["500 Internal Server Error", :upstream]].each do |status, kind|
+      started = Time.now
+      head = "HTTP/1.1 #{status}\r\nContent-Length: 100\r\nConnection: close\r\n\r\nx"
+      with_stalled_server(head) do |base|
+        error = failure_of { BrasilInterface::Ibge.list_regions(base_url: base, timeout: 1) }
+
+        assert_equal kind, error.kind, status
+      end
+      assert_operator Time.now - started, :<, 1.2, status
+    end
+  end
+
+  def test_a_body_shorter_than_content_length_is_network_after_three_tries # DEC-340
+    with_server("HTTP/1.1 200 OK\r\nContent-Length: 100\r\nConnection: close\r\n\r\n[1,2") do |base|
+      error = failure_of { BrasilInterface::Ibge.list_regions(base_url: base) }
+
+      assert_equal :network, error.kind
+    end
+  end
+
+  def test_an_ipv6_base_url_gets_a_reply_from_a_real_socket # DEC-350
+    server = TCPServer.new("::1", 0)
+    thread = Thread.new do
+      socket = server.accept
+      read_head(socket)
+      socket.write(ok("[]"))
+      socket.close
+    end
+    reply = Http.send_request(Http.client("f", "https://d", base_url: "http://[::1]:#{server.addr[1]}"), "/x")
+
+    assert_equal "[]", reply.text
+  rescue Errno::EADDRNOTAVAIL, Errno::EAFNOSUPPORT
+    skip "no IPv6 loopback on this host"
+  ensure
+    thread&.join(2)
+    server&.close
+  end
 end

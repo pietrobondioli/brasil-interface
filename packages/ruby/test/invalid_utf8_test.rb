@@ -7,7 +7,7 @@ require "test_helper"
 class InvalidUtf8Test < Minitest::Test
   include BrasilInterface
 
-  BAD = ["2026-01-01\xFF", "\xED\xA0\x80", "\xC3", "52998224725".encode(Encoding::UTF_16LE)].freeze
+  BAD = ["2026-01-01\xFF", "\xED\xA0\x80", "\xC3", "17286809725".encode(Encoding::UTF_16LE)].freeze
   PIX = {pix_key: "a@b.co", merchant_name: "Loja", merchant_city: "Recife", amount: "1.00", txid: "ABC", description: "x"}.freeze
 
   PREDICATES = {

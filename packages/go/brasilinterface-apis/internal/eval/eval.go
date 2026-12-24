@@ -44,7 +44,7 @@ type notTextError struct {
 }
 
 func (e notTextError) Error() string {
-	return fmt.Sprintf("not representable: argument %d is a string in Go", e.index)
+	return fmt.Sprintf("not representable: argument %d is not a string in Go", e.index)
 }
 
 // refusedError is a request the adapter cannot send, with the reason (PROTOCOL.md).

@@ -52,7 +52,7 @@
     {
       "id": "legalNature.R1",
       "text": {
-        "pt-BR": "A tabela é a Tabela de Natureza Jurídica 2021 do CONCLA. É a única fonte de códigos e denominações, para todas as funções",
+        "pt-BR": "A tabela é a Tabela de Natureza Jurídica 2021 do CONCLA. É a única fonte de códigos e descrições, para todas as funções",
         "en": "The table is CONCLA's Tabela de Natureza Jurídica 2021. It is the only source of codes and names, for every function"
       },
       "provenance": "official",
@@ -67,7 +67,7 @@
     {
       "id": "legalNature.R2",
       "text": {
-        "pt-BR": "Os dados saem do PDF de 2021, na tabela `data.legalNature` (spec/data/legalNature.json), um registro por código impresso. Nenhum código ou denominação é digitado à mão. A versão dos dados é a data de criação do PDF, 2022-05-24 (C-VER-3, DEC-221)",
+        "pt-BR": "Os dados saem do PDF de 2021, na tabela `data.legalNature` (`spec/data/legalNature.json`), um registro por código impresso. Nenhum código ou denominação é digitado à mão. A versão dos dados é a data de criação do PDF, 2022-05-24 (C-VER-3, DEC-221)",
         "en": "The data comes from the 2021 PDF, in the table `data.legalNature` (spec/data/legalNature.json), one record per printed code. No code or name is typed by hand. The data version is the PDF's creation date, 2022-05-24 (C-VER-3, DEC-221)"
       },
       "provenance": "consensus",
@@ -97,7 +97,7 @@
     {
       "id": "legalNature.R4",
       "text": {
-        "pt-BR": "`getDescription(key)` devolve a denominação de um código da tabela. Código bem formado que não está na tabela dá `none`. Chave vazia, que não é texto ou malformada também dá `none` (C-NULL-1)",
+        "pt-BR": "`getDescription(key)` devolve a denominação de um código da tabela. Código bem formado que não está na tabela dá `none`. Chave vazia, que não é texto ou malformada também dá `none`",
         "en": "`getDescription(key)` returns the name of a code in the table. A well-formed code that is not in the table gives `none`. An empty, non-text or malformed key also gives `none` (C-NULL-1)"
       },
       "provenance": "convention",
@@ -115,7 +115,7 @@
     {
       "id": "legalNature.R6",
       "text": {
-        "pt-BR": "Normalização. Antes de tudo, um valor que não é texto não é valor (C-NORM-1). Um texto com mais de 256 pontos de código, contados antes do trim, é recusado antes de qualquer outro trabalho (C-NORM-8). Depois saem os espaços do começo e do fim (C-NORM-2). Nada mais sai até R8 ser aplicada",
+        "pt-BR": "Normalização. Antes de tudo, um valor que não é texto não é valor (C-NORM-1) e cai em R8. Um texto com mais de 256 pontos de código, contados antes do trim, é recusado pela R8 antes de qualquer outro trabalho (C-NORM-8, DEC-223). Depois saem os espaços do começo e do fim (C-NORM-2). Nada mais sai até R8 ser aplicada",
         "en": "Normalisation. First, a value that is not text is not a value (C-NORM-1). Text of more than 256 code points, counted before trim, is refused before any other work (C-NORM-8). Then the leading and trailing whitespace is removed (C-NORM-2). Nothing else is removed until R8 applies"
       },
       "provenance": "convention",
@@ -124,7 +124,7 @@
     {
       "id": "legalNature.R8",
       "text": {
-        "pt-BR": "Depois da normalização o código tem quatro dígitos ASCII. Os separadores são o hífen e o espaço ASCII, em qualquer posição, e saem (C-NORM-3, DEC-119). A TNJ imprime cada código como três dígitos, um hífen e um último dígito. Qualquer outro caractere torna o valor inválido",
+        "pt-BR": "Depois da normalização o código tem quatro dígitos ASCII. Os separadores são o hífen e o espaço ASCII, em qualquer posição, e saem (C-NORM-3, DEC-119). A TNJ imprime cada código como três dígitos, um hífen e um último dígito. Qualquer outro caractere torna o valor inválido (DEC-225)",
         "en": "After normalisation the code has four ASCII digits. The separators are the hyphen and the ASCII space, at any position, and are removed (C-NORM-3, DEC-119). The TNJ prints each code as three digits, a hyphen and one last digit. Any other character makes the value invalid"
       },
       "provenance": "official",
@@ -154,7 +154,7 @@
     {
       "id": "legalNature.R10",
       "text": {
-        "pt-BR": "O primeiro dígito é a categoria: 1 Administração Pública; 2 Entidades Empresariais; 3 Entidades sem Fins Lucrativos; 4 Pessoas Físicas; 5 Organizações Internacionais e Outras Instituições Extraterritoriais. Categoria que não é um destes cinco dígitos, ou que não é texto, levanta `invalid_argument` com o campo `category`",
+        "pt-BR": "O primeiro dígito é a categoria: 1 Administração Pública; 2 Entidades Empresariais; 3 Entidades sem Fins Lucrativos; 4 Pessoas Físicas; 5 Organizações Internacionais e Outras Instituições Extraterritoriais. A categoria sai dos espaços do começo e do fim (trim, C-NORM-2, R6), sem o limite de 256 pontos de código, e então `\" 1\"` é válida. Categoria que não é um destes cinco dígitos, ou que não é texto, levanta `invalid_argument` com o campo `category` (DEC-224, DEC-226)",
         "en": "The first digit is the category: 1 Administração Pública; 2 Entidades Empresariais; 3 Entidades sem Fins Lucrativos; 4 Pessoas Físicas; 5 Organizações Internacionais e Outras Instituições Extraterritoriais. A category that is not one of these five digits, or is not text, raises `invalid_argument` with field `category`"
       },
       "provenance": "official",
@@ -187,7 +187,7 @@
     {
       "id": "legalNature.R13",
       "text": {
-        "pt-BR": "`generate` devolve um dos 92 códigos da tabela, na forma canônica de 4 dígitos. Por isso `isValid` da saída é verdadeiro (R9)",
+        "pt-BR": "`generate` devolve um dos 92 códigos da tabela, na forma canônica de 4 dígitos. Por isso `isValid` da saída é verdadeiro (R9, DEC-228)",
         "en": "`generate` returns one of the 92 codes of the table, in the 4-digit canonical form. So `isValid` of its output is true (R9)"
       },
       "provenance": "convention",
@@ -196,7 +196,7 @@
     {
       "id": "legalNature.R14",
       "text": {
-        "pt-BR": "As listas saem em ordem crescente de código (C-NULL-2)",
+        "pt-BR": "As listas saem ordenadas por código, em ordem crescente (C-NULL-2)",
         "en": "Lists come out in ascending code order (C-NULL-2)"
       },
       "provenance": "convention",
@@ -1223,7 +1223,8 @@
         }
       },
       "rules": [
-        "legalNature.R6"
+        "legalNature.R6",
+        "legalNature.R8"
       ],
       "source": {
         "kind": "convention",
@@ -1246,7 +1247,8 @@
         }
       },
       "rules": [
-        "legalNature.R6"
+        "legalNature.R6",
+        "legalNature.R8"
       ],
       "source": {
         "kind": "convention",
@@ -1327,7 +1329,8 @@
         }
       },
       "rules": [
-        "legalNature.R6"
+        "legalNature.R6",
+        "legalNature.R8"
       ],
       "source": {
         "kind": "convention",
@@ -1347,7 +1350,8 @@
         }
       },
       "rules": [
-        "legalNature.R6"
+        "legalNature.R6",
+        "legalNature.R8"
       ],
       "source": {
         "kind": "convention",
@@ -1496,7 +1500,8 @@
         }
       },
       "rules": [
-        "legalNature.R6"
+        "legalNature.R6",
+        "legalNature.R8"
       ],
       "source": {
         "kind": "convention",
@@ -1597,7 +1602,8 @@
         }
       },
       "rules": [
-        "legalNature.R6"
+        "legalNature.R6",
+        "legalNature.R8"
       ],
       "source": {
         "kind": "convention",

@@ -197,7 +197,7 @@ final class Date
     /**
      * Walk n business days from a date: forward for step 1, back for step -1 (date.R18, date.R19).
      * Options are read first, then n, then the date (C-SIG-12). Returns null when the walk leaves the calendar: the
-     * caller throws, so no exception is raised while the year holidays are still alive (a leak, see the tests).
+     * caller throws, so no exception is raised while the year holidays are still alive.
      */
     private static function walk(string $fn, string $date, mixed $n, ?string $uf, int $step): ?string
     {

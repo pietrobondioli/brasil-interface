@@ -5,16 +5,19 @@ import contextlib
 import http.client
 import json
 import math
+import os
 import re
 import socket
+import ssl
 import threading
 import time
 import urllib.parse
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Final, cast
 
+from brasil_interface_apis._host import bracketed_host_ok, names_one_host
 from brasil_interface_apis.errors import ApiErrorKind, BrasilInterfaceApiError, bad_argument
 
 VERSION: Final = "0.1.0"
@@ -29,8 +32,13 @@ NOT_FOUND_STATUS: Final = 404
 RATE_LIMIT_STATUS: Final = 429
 # Printable ASCII and not only spaces: a line break would start another header (C-NET-2).
 USER_AGENT: Final = re.compile(r" *[!-~][ -~]*")
-URL_CHARACTERS: Final = re.compile(r"[!-~]+")
-SECONDS: Final = re.compile(r"[0-9]{1,18}")  # longer counts are no wait at all
+# U+0021 to U+007E without the backslash, which names another host in some languages (DEC-348).
+URL_CHARACTERS: Final = re.compile(r"[!-\[\]-~]+")
+DIGITS: Final = re.compile(r"[0-9]+")
+MAX_WAIT: Final = 2_147_483_647  # the largest Retry-After wait, in seconds (DEC-343)
+DEADLINE_PASSED: Final = "the deadline has passed"
+MAX_BODY: Final = 10_485_760  # a 2xx or 404 body over this, before decoding, is upstream (DEC-340)
+NOT_FOUND_OR_OK: Final = (*SUCCESS, NOT_FOUND_STATUS)
 MONTHS: Final = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 FULL_YEAR_DIGITS: Final = 4
 # The three HTTP date forms of RFC 9110 section 5.6.7, with English names only (never the locale's).
@@ -88,12 +96,20 @@ def _absolute_http(url: str) -> bool:
     """
     if URL_CHARACTERS.fullmatch(url) is None or "?" in url or "#" in url:
         return False
+    # Ours goes first: urllib raises for some bad brackets and not for others, by patch release.
+    if not bracketed_host_ok(url.partition("//")[2].partition("/")[0]):
+        return False
     try:
         parts = urllib.parse.urlsplit(url)
         port = parts.port  # ValueError for a port that is no number, or is above 65535
     except ValueError:
         return False
-    return parts.scheme in ("http", "https") and bool(parts.hostname) and port != 0
+    return (
+        parts.scheme in ("http", "https")
+        and bool(parts.hostname)
+        and port != 0
+        and names_one_host(url)
+    )
 
 
 def client_of(
@@ -155,20 +171,94 @@ def _http_date(value: str) -> datetime | None:
 def retry_after(header: str | None) -> int | None:
     """Return the seconds a Retry-After header asks for, or None in neither form (C-NET-3)."""
     value = (header or "").strip(" \t")
-    if SECONDS.fullmatch(value) is not None:
-        return int(value)
-    when = _http_date(value)
-    if when is None:
-        return None
-    return max(0, round(when.timestamp() - time.time()))
+    if DIGITS.fullmatch(value) is not None:
+        count = value.lstrip("0") or "0"  # int() refuses over 4300 digits: above the cap
+        seconds = int(count) if len(count) <= len(str(MAX_WAIT)) else MAX_WAIT + 1
+    else:
+        when = _http_date(value)
+        if when is None:
+            return None
+        seconds = max(0, round(when.timestamp() - time.time()))
+    return seconds if seconds <= MAX_WAIT else None  # above the cap, no wait (DEC-343)
+
+
+def tls_context() -> ssl.SSLContext:
+    """Return the default TLS context, with TLS 1.2 as the lowest version (C-NET-2, DEC-340).
+
+    The default context allows TLS 1.0 and 1.1 on some Python versions, so the floor is set here.
+    """
+    context = ssl.create_default_context()
+    context.minimum_version = ssl.TLSVersion.TLSv1_2
+    return context
 
 
 def connection_for(url: urllib.parse.SplitResult, timeout: float) -> http.client.HTTPConnection:
-    """Return a connection to the URL's host, over https or else http. client_of checked the URL."""
+    """Return a connection object for the URL, with no socket yet. client_of checked the URL."""
     host = url.hostname or ""
     if url.scheme == "https":
-        return http.client.HTTPSConnection(host, url.port, timeout=timeout)
+        return http.client.HTTPSConnection(host, url.port, timeout=timeout, context=tls_context())
     return http.client.HTTPConnection(host, url.port, timeout=timeout)
+
+
+def _left(deadline: float) -> float:
+    """Return the seconds to the deadline. Raise TimeoutError once it has passed (DEC-346)."""
+    left = deadline - time.monotonic()
+    if left <= 0:
+        raise TimeoutError(DEADLINE_PASSED)
+    return left
+
+
+type Address = tuple[
+    socket.AddressFamily,
+    socket.SocketKind,
+    int,
+    str,
+    tuple[str, int] | tuple[str, int, int, int] | tuple[int, bytes],
+]
+
+
+def _lookup(host: str, port: int, wait: float) -> Sequence[Address]:
+    """Return the addresses of a host, waiting at most `wait` seconds (DEC-346).
+
+    The lookup runs in a daemon thread: getaddrinfo cannot be cancelled, so one still running at
+    the deadline is left to finish on its own, and the caller gets a TimeoutError.
+    """
+    found: list[Sequence[Address] | Exception] = []
+
+    def resolve() -> None:
+        """Store the addresses, or the error, for the caller."""
+        try:
+            found.append(socket.getaddrinfo(host, port, type=socket.SOCK_STREAM))
+        # ValueError: a name the resolver refuses, such as a label over 63 bytes
+        except (OSError, ValueError) as error:
+            found.append(error)
+
+    thread = threading.Thread(target=resolve, daemon=True)
+    thread.start()
+    thread.join(wait)
+    if not found:
+        msg = f"the lookup of {host} is still running"
+        raise TimeoutError(msg)
+    result = found[0]
+    if isinstance(result, Exception):
+        raise result
+    return result
+
+
+def _connect(addresses: Sequence[Address], deadline: float) -> socket.socket:
+    """Connect to the first address that answers, each attempt within the time left (DEC-346)."""
+    error = OSError("no address for the host")
+    for family, kind, proto, _, address in addresses:
+        sock = socket.socket(family, kind, proto)
+        try:
+            sock.settimeout(_left(deadline))
+            sock.connect(address)
+        except OSError as failed:
+            sock.close()
+            error = failed
+        else:
+            return sock
+    raise error
 
 
 def _interrupt(sock: socket.socket) -> None:
@@ -177,26 +267,59 @@ def _interrupt(sock: socket.socket) -> None:
         sock.shutdown(socket.SHUT_RDWR)
 
 
+def _text(fn: str, body: bytes) -> str:
+    """Return a reply body as UTF-8, or raise upstream when it is over 10 MiB or not UTF-8."""
+    if len(body) > MAX_BODY:
+        msg = f"{fn}: the body is over 10 MiB"
+        raise BrasilInterfaceApiError(ApiErrorKind.UPSTREAM, fn, msg, rule="C-ERR-2")
+    try:
+        return body.decode("utf-8")
+    except UnicodeDecodeError:
+        msg = f"{fn}: the body is not UTF-8"
+        raise BrasilInterfaceApiError(ApiErrorKind.UPSTREAM, fn, msg, rule="C-ERR-2") from None
+
+
 def _send(client: Client, path: str) -> Reply:
-    """One request, with no retry. Any status comes back as a Reply."""
+    """One request, no retry. Any status is a Reply; only a 2xx or 404 body is read (DEC-340)."""
     deadline = time.monotonic() + client.timeout
-    connection: http.client.HTTPConnection | None = None
+    url = urllib.parse.urlsplit(client.base_url + path)
+    host, secure = url.hostname or "", url.scheme == "https"
+    port = url.port or (443 if secure else 80)
+    connection = connection_for(url, client.timeout)
+    opened: list[socket.socket] = []  # every socket to close at the end
     timer: threading.Timer | None = None
     try:
-        url = urllib.parse.urlsplit(client.base_url + path)
-        connection = connection_for(url, client.timeout)
-        connection.connect()
-        sock = cast("socket.socket", connection.sock)
-        timer = threading.Timer(max(0.0, deadline - time.monotonic()), _interrupt, (sock,))
+        raw = _connect(_lookup(host, port, _left(deadline)), deadline)
+        opened.append(raw)
+        # The timer shuts the connection down at the deadline, TLS handshake included (DEC-346).
+        # It uses a duplicate: wrap_socket takes the raw socket over before the handshake.
+        cut = socket.socket(fileno=os.dup(raw.fileno()))
+        opened.append(cut)
+        timer = threading.Timer(_left(deadline), _interrupt, (cut,))
         timer.daemon = True
         timer.start()
+        if secure:
+            connection.sock = tls_context().wrap_socket(raw, server_hostname=host)
+            opened.append(connection.sock)
+        else:
+            connection.sock = raw
         target = url.path + (f"?{url.query}" if url.query else "")
         headers = {"accept": "application/json", "user-agent": client.user_agent}
         connection.request("GET", target, headers=headers)
-        response = connection.getresponse()
-        seconds = retry_after(response.getheader("retry-after"))
-        body = response.read()
-        return Reply(response.status, body.decode("utf-8", errors="replace"), seconds)
+        # The `with` closes the response: closing only the connection leaves the socket open.
+        with connection.getresponse() as response:
+            seconds = retry_after(response.getheader("retry-after"))
+            if response.status not in NOT_FOUND_OR_OK:
+                return Reply(response.status, "", seconds)
+            body = response.read(MAX_BODY + 1)  # read(n) ends quietly when the timer cuts it short
+            if time.monotonic() >= deadline:
+                raise TimeoutError(DEADLINE_PASSED)
+            # fewer bytes than Content-Length: cut short
+            if len(body) <= MAX_BODY and response.length:
+                raise http.client.IncompleteRead(body)
+            return Reply(response.status, _text(client.fn, body), seconds)
+    except BrasilInterfaceApiError:
+        raise
     except (OSError, http.client.HTTPException, ValueError) as error:
         kind = ApiErrorKind.TIMEOUT if time.monotonic() >= deadline else ApiErrorKind.NETWORK
         raise BrasilInterfaceApiError(
@@ -208,8 +331,9 @@ def _send(client: Client, path: str) -> Reply:
     finally:
         if timer is not None:
             timer.cancel()
-        if connection is not None:
-            connection.close()
+        connection.close()
+        for sock in opened:
+            sock.close()
 
 
 def get(client: Client, path: str, refusal: Refusal | None = None, attempt: int = 0) -> Reply:
@@ -219,7 +343,9 @@ def get(client: Client, path: str, refusal: Refusal | None = None, attempt: int 
     """
     try:
         reply = _send(client, path)
-    except BrasilInterfaceApiError as error:  # network or timeout, always retried
+    except BrasilInterfaceApiError as error:  # network or timeout, retried; upstream is not
+        if error.kind is ApiErrorKind.UPSTREAM:
+            raise
         failure = error
     else:
         if reply.status in SUCCESS or reply.status == NOT_FOUND_STATUS:

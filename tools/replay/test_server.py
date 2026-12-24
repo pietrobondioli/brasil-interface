@@ -39,6 +39,7 @@ def running(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[server.
             exchange("/a", {"status": 429, "headers": {"retry-after": f"{form}+30"}}) for form in server.DATE_FORMATS
         ],
         "plus": [exchange("/a", {"status": 429, "headers": {"retry-after": "+30"}})],
+        "raw": [exchange("/a", {"status": 200, "raw": {"head": "5b22ff22", "fill": "20", "count": 3, "tail": "5d"}})],
     }
     (extra / "demo.json").write_text(json.dumps({"fixtures": fixtures}), encoding="utf-8")
     monkeypatch.setattr(server, "ROOT", tmp_path)
@@ -92,6 +93,17 @@ def test_an_extra_fixture_can_drop_the_connection_or_send_a_date_from_now(runnin
         sent = datetime.strptime(headers["retry-after"], form).replace(tzinfo=UTC)
         assert (status, 27 < sent.timestamp() - time.time() <= 30) == (429, True)
     assert get(running, "/s1/demo/plus/a")[1]["retry-after"] == "+30"
+
+
+def test_a_raw_reply_sends_its_bytes_as_they_are(running: server.Server) -> None:
+    """Bytes a text body cannot carry, such as invalid UTF-8, go out unchanged with their own length."""
+    conn = http.client.HTTPConnection("127.0.0.1", running.server_port, timeout=5)
+    try:
+        conn.request("GET", "/s1/demo/raw/a")
+        reply = conn.getresponse()
+        assert (reply.getheader("content-length"), reply.read()) == ("8", b'["\xff"   ]')
+    finally:
+        conn.close()
 
 
 def test_a_request_the_handler_cannot_route_prints_no_traceback(

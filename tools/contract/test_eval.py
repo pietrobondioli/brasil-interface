@@ -10,7 +10,7 @@ import pytest
 from tools.contract import eval as contract_eval
 
 REQUESTS = (
-    '{"fn": "cpf.isValid", "args": ["52998224725"]}\n'
+    '{"fn": "cpf.isValid", "args": ["17286809725"]}\n'
     '{"fn": "cpf.parse", "args": ["x"], "options": {}}\n'
     '{"fn": "cnh.generate", "args": []}\n'
 )

@@ -290,7 +290,7 @@ public final class BrasilApi {
     if (!Text.withinCap(value)) {
       throw Http.invalidArgument(fn, field, rule, fn + ": " + field + " is over 256 code points");
     }
-    if (!Text.wellFormed(value)) {
+    if (value == null || !Text.wellFormed(value)) {
       throw Http.invalidInput(fn, field, "C-NORM-1", fn + ": " + field + " is not valid text");
     }
     return Text.trimmed(value);

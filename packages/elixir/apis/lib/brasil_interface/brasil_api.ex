@@ -353,14 +353,14 @@ defmodule BrasilInterface.BrasilApi do
     end
   end
 
-  # Over 256 code points, counted before trim, is the rule of the argument (C-NORM-8), before any
-  # other check. C-NORM-1: text that is not valid UTF-8 is invalid_input, before any request.
+  # Over 256 code points, counted before trim, is invalid_argument under the parameter's rule (DEC-345),
+  # before any other check. C-NORM-1: a value that is not text, or not valid UTF-8, is invalid_input.
   defp capped(fun, field, rule, value) do
     cond do
       Text.over_cap?(value) ->
         {:error, Error.bad_argument(fun, field, rule, "#{fun}: #{field} is over 256 code points")}
 
-      is_binary(value) and not String.valid?(value) ->
+      not is_binary(value) or not String.valid?(value) ->
         {:error, Error.bad_input(fun, field, "C-NORM-1", "#{fun}: #{field} is not valid text")}
 
       true ->

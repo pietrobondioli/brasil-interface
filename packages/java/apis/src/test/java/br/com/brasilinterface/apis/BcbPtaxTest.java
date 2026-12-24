@@ -84,10 +84,10 @@ class BcbPtaxTest {
   }
 
   @Test
-  void currencyNotTextOrNotWellFormedIsInvalidInput() {
+  void currencyNotTextOrNotWellFormedIsInvalidInputAndOverTheCapIsInvalidArgument() {
     assertKind(ApiErrorKind.INVALID_INPUT, () -> BcbPtax.getRate(null, "2024-03-15"));
     assertKind(ApiErrorKind.INVALID_INPUT, () -> BcbPtax.getRate("U\uD800D", "2024-03-15"));
-    assertKind(ApiErrorKind.INVALID_INPUT, () -> BcbPtax.getRate("A".repeat(257), "2024-03-15"));
+    assertKind(ApiErrorKind.INVALID_ARGUMENT, () -> BcbPtax.getRate("A".repeat(257), "2024-03-15"));
   }
 
   @Test

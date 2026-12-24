@@ -27,7 +27,7 @@ final class BcbFocusTest extends TestCase
             self::fail('a request was made');
         };
         $this->expectKind(ApiErrorKind::InvalidArgument, fn() => BcbFocus::getExpectations('  ', baseUrl: 'https://x.example'));
-        $this->expectKind(ApiErrorKind::InvalidInput, fn() => BcbFocus::getExpectations(str_repeat('A', 257), baseUrl: 'https://x.example'));
+        $this->expectKind(ApiErrorKind::InvalidArgument, fn() => BcbFocus::getExpectations(str_repeat('A', 257), baseUrl: 'https://x.example'));
         $this->expectKind(ApiErrorKind::InvalidInput, fn() => BcbFocus::getExpectations("\xED\xA0\x80IPCA", baseUrl: 'https://x.example'));
         $this->expectKind(ApiErrorKind::InvalidArgument, fn() => BcbFocus::getExpectations('IPCA', timeout: 0));
     }

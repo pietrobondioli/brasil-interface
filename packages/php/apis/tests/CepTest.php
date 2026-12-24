@@ -130,6 +130,21 @@ final class CepTest extends TestCase
         }
     }
 
+    public function testATermOverTheCapIsInvalidInputNamingCep13BeforeAnyRequest(): void
+    {
+        Http::$transport = static function (): never {
+            self::fail('a request was made');
+        };
+        foreach ([[str_repeat('a', 257), 'Paulista', 'city'], ['Sao', str_repeat('a', 257), 'street']] as [$city, $street, $field]) {
+            try {
+                Cep::getInfoByAddress('SP', $city, $street, baseUrl: self::BASE);
+                self::fail('expected invalid_input');
+            } catch (BrasilInterfaceApiException $e) {
+                self::assertSame([ApiErrorKind::InvalidInput, $field, 'cep.R13'], [$e->kind, $e->field, $e->rule]);
+            }
+        }
+    }
+
     public function testACepThatIsNotValidUtf8IsInvalidInputBeforeAnyRequest(): void
     {
         Http::$transport = static function (): never {

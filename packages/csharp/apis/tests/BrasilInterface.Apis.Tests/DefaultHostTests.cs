@@ -157,7 +157,7 @@ public class DefaultHostTests
     public async Task EachBrasilApiAndCepFunctionWithoutOptionsCallsItsDefaultHost()
     {
         using var script = new Script(
-            Script.Reply(200, """{"cnpj":"00000000000191","razao_social":"","nome_fantasia":"","descricao_situacao_cadastral":"","data_inicio_atividade":null,"municipio":"","uf":"","cep":"70040912"}"""),
+            Script.Reply(200, """{"cnpj":"00344163000191","razao_social":"","nome_fantasia":"","descricao_situacao_cadastral":"","data_inicio_atividade":null,"municipio":"","uf":"","cep":"70000000"}"""),
             Script.Reply(200, "[]"),
             Script.Reply(200, """{"state":"SP","cities":[]}"""),
             Script.Reply(200, "[]"),
@@ -174,7 +174,7 @@ public class DefaultHostTests
         Http.Shared = script.Http;
         try
         {
-            await BrasilApi.CnpjAsync("00000000000191").ConfigureAwait(true);
+            await BrasilApi.CnpjAsync("00344163000191").ConfigureAwait(true);
             await BrasilApi.BanksAsync().ConfigureAwait(true);
             await BrasilApi.DddAsync("11").ConfigureAwait(true);
             await BrasilApi.HolidaysAsync(2026).ConfigureAwait(true);
@@ -195,7 +195,7 @@ public class DefaultHostTests
 
         string[] expected =
         [
-            "https://brasilapi.com.br/api/cnpj/v1/00000000000191",
+            "https://brasilapi.com.br/api/cnpj/v1/00344163000191",
             "https://brasilapi.com.br/api/banks/v1",
             "https://brasilapi.com.br/api/ddd/v1/11",
             "https://brasilapi.com.br/api/feriados/v1/2026",
@@ -225,8 +225,8 @@ public class DefaultHostTests
         {
             Func<Task>[] calls =
             [
-                () => BrasilApi.CnpjAsync("00000000000191", token),
-                () => BrasilApi.CnpjAsync("00000000000191", null, token),
+                () => BrasilApi.CnpjAsync("00344163000191", token),
+                () => BrasilApi.CnpjAsync("00344163000191", null, token),
                 () => BrasilApi.BanksAsync(token),
                 () => BrasilApi.BanksAsync(null, token),
                 () => BrasilApi.DddAsync("11", token),

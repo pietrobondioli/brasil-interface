@@ -13,8 +13,8 @@ final class PixKeyTest extends TestCase
 {
     private const PHONE = '+5511987654321';
     private const EMAIL = 'pietro@example.com';
-    private const CPF = '52998224725';
-    private const CNPJ = '11222333000181';
+    private const CPF = '17286809725';
+    private const CNPJ = '82694276000181';
     private const RANDOM = '123e4567-e89b-12d3-a456-426614174000';
 
     public function testEachTypeIsValidAndNamed(): void
@@ -27,7 +27,7 @@ final class PixKeyTest extends TestCase
 
     public function testTrimsTheValueFirst(): void
     {
-        self::assertTrue(PixKey::isValid(" 52998224725\u{3000}"));
+        self::assertTrue(PixKey::isValid(" 17286809725\u{3000}"));
         self::assertSame('cpf', PixKey::getInfo("\n" . self::CPF)->type);
     }
 
@@ -61,7 +61,7 @@ final class PixKeyTest extends TestCase
 
     public function testCpfNeedsItsCheckDigitsAndElevenCharacters(): void
     {
-        $this->expectRule('pixKey.R4', fn() => PixKey::getInfo('52998224726'));
+        $this->expectRule('pixKey.R4', fn() => PixKey::getInfo('17286809726'));
         $this->expectRule('pixKey.R4', fn() => PixKey::getInfo('11111111111'));
         $this->expectRule('pixKey.R4', fn() => PixKey::getInfo('abcdefghijk'));
         // Eleven characters, twenty-two bytes: the length is counted in characters, so this is a CPF shape.
@@ -70,8 +70,8 @@ final class PixKeyTest extends TestCase
 
     public function testCnpjIsUpperCaseAlphanumericWithItsCheckDigits(): void
     {
-        $this->expectRule('pixKey.R5', fn() => PixKey::getInfo('11222333000182'));
-        $this->expectRule('pixKey.R5', fn() => PixKey::getInfo('1122233300018a'));
+        $this->expectRule('pixKey.R5', fn() => PixKey::getInfo('82694276000182'));
+        $this->expectRule('pixKey.R5', fn() => PixKey::getInfo('8269427600018a'));
         self::assertTrue(PixKey::isValid('12ABC34501DE35'));
     }
 

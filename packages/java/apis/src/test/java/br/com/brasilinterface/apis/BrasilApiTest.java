@@ -69,12 +69,12 @@ class BrasilApiTest {
         "{\"codigo\":\"8471301\",\"descricao\":\"D\","
             + "\"data_inicio\":\"2000-01-01\",\"data_fim\":\"9999-12-31\"}";
     String cnpj =
-        "{\"cnpj\":\"00000000000191\",\"razao_social\":\"X\",\"nome_fantasia\":\"\","
+        "{\"cnpj\":\"00344163000191\",\"razao_social\":\"X\",\"nome_fantasia\":\"\","
             + "\"descricao_situacao_cadastral\":\"ATIVA\",\"data_inicio_atividade\":null,"
             + "\"municipio\":\"B\",\"uf\":\"DF\",\"cep\":\"1234567\"}";
     assertReplyIsUpstream(isbn, options -> BrasilApi.isbn("9788535902778", options));
     assertReplyIsUpstream(ncm, options -> BrasilApi.ncm("84713012", options));
-    assertReplyIsUpstream(cnpj, options -> BrasilApi.cnpj("00000000000191", options));
+    assertReplyIsUpstream(cnpj, options -> BrasilApi.cnpj("00344163000191", options));
   }
 
   private static void assertReplyIsUpstream(String json, Function<ClientOptions, Object> call)

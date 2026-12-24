@@ -3,11 +3,11 @@
 Brazilian documents, dates, money and payment codes for Elixir: CPF, CNPJ, PIS, CNH, voter ID, Renavam, state registration (IE), currency, dates and holidays, boleto and Pix codes. The rules come from the spec in this repository. The package makes no network calls and has no runtime dependencies.
 
 ```elixir
-BrasilInterface.Cpf.valid?("529.982.247-25")
+BrasilInterface.Cpf.valid?("172.868.097-25")
 #=> true
 
-BrasilInterface.Cpf.format!("52998224725")
-#=> "529.982.247-25"
+BrasilInterface.Cpf.format!("17286809725")
+#=> "172.868.097-25"
 
 BrasilInterface.Currency.convert_to_words!("1234.50")
 #=> "mil duzentos e trinta e quatro reais e cinquenta centavos"

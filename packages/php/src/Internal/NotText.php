@@ -9,6 +9,6 @@ final class NotText extends \TypeError
 {
     public function __construct(public readonly string $name)
     {
-        parent::__construct("not representable: {$name} is a string in PHP");
+        parent::__construct("not representable: {$name} is not a string in PHP");
     }
 }

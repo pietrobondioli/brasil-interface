@@ -47,6 +47,16 @@ final class HttpTest extends TestCase
         yield 'a query' => ['https://api.example/a?b=1'];
         yield 'an empty fragment' => ['http://h#'];
         yield 'a fragment' => ['https://api.example/a#x'];
+        yield 'user info' => ['https://user@api.example'];
+        yield 'user info with a password' => ['https://user:secret@api.example'];
+        yield 'a backslash in the path' => ['http://127.0.0.1:1/a\\b'];
+        yield 'a percent in the host' => ['https://api%41.example'];
+        yield 'a dot segment' => ['https://api.example/a/../b'];
+        yield 'an encoded dot segment' => ['https://api.example/%2e/b'];
+        yield 'a port with a leading zero' => ['https://api.example:08'];
+        yield 'a port above 65535' => ['https://api.example:65536'];
+        yield 'a bracketed host that is no IPv6 address' => ['http://[abc]:80'];
+        yield 'text after an IPv6 literal' => ['http://[::1]x:80'];
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('badBaseUrls')]
@@ -152,7 +162,14 @@ final class HttpTest extends TestCase
         yield 'rfc 850 form, past' => ['Sunday, 06-Nov-94 08:49:37 GMT', 0];
         yield 'asctime form, past' => ['Sun Nov  6 08:49:37 1994', 0];
         yield 'asctime form with a zero-padded day' => ['Sun Nov 06 08:49:37 1994', 0];
-        yield 'a leap second' => ['Sun, 06 Nov 1994 08:49:60 GMT', 0];
+        yield 'a leap second is refused' => ['Sun, 06 Nov 1994 08:49:60 GMT', null];
+        yield 'a 29 February in a common year' => ['Sun, 29 Feb 2027 08:49:37 GMT', null];
+        yield 'hour 25' => ['Sun, 06 Nov 1994 25:00:00 GMT', null];
+        yield 'minute 60' => ['Sun, 06 Nov 1994 08:60:00 GMT', null];
+        yield 'the cap, 2147483647' => ['2147483647', 2147483647];
+        yield 'one above the cap' => ['2147483648', null];
+        yield 'more digits than a long' => ['99999999999999999999', null];
+        yield 'a date beyond the cap' => ['Fri, 31 Dec 9999 23:59:59 GMT', null];
         yield 'spaces and tabs around the value' => ["\t Sun, 06 Nov 1994 08:49:37 GMT \t", 0];
         yield 'lower-case month' => ['Sun, 06 nov 1994 08:49:37 GMT', null];
         yield 'no GMT' => ['Sun, 06 Nov 1994 08:49:37', null];
@@ -261,6 +278,57 @@ final class HttpTest extends TestCase
     {
         self::assertArrayHasKey('crash', Respond::line('{"fn":"nope.nope"}'));
         self::assertArrayHasKey('crash', Respond::line('{"fn":5}'));
+    }
+
+    /** An identifier that is not valid UTF-8 is invalid_input before any request, and the cap runs first (DEC-342, DEC-345). */
+    public function testAnIdentifierThatIsNotUtf8IsInvalidInputBeforeAnyRequest(): void
+    {
+        $this->expectRejectionOf(ApiErrorKind::InvalidInput, fn() => Ibge::getMunicipality("\xED\xA0\x80"));
+        $this->expectRejectionOf(ApiErrorKind::InvalidInput, fn() => Ibge::getCnae("\xff"));
+        $this->expectRejectionOf(ApiErrorKind::InvalidInput, fn() => Ibge::getCnae(str_repeat("\xff", 256)));
+        try {
+            Ibge::getCnae(str_repeat("\xff", 257));
+            self::fail('expected invalid_argument');
+        } catch (BrasilInterfaceApiException $e) {
+            self::assertSame(ApiErrorKind::InvalidArgument, $e->kind);
+            self::assertSame('ibge.R2', $e->rule);
+        }
+    }
+
+    /** The scheme and the host are ASCII; no Unicode case folding (DEC-349). */
+    public function testTheSchemeIsAsciiLettersInAnyCaseAndNotFolded(): void
+    {
+        self::assertSame('Http://api.example', Http::client('x.y', 'https://d', 'Http://api.example', 10, null)->baseUrl);
+        foreach (["htt\u{17F}s://api.example", "https://\u{212A}.example", "https://api.example/\u{17F}"] as $url) {
+            $this->expectRejectionOf(ApiErrorKind::InvalidArgument, fn() => Ibge::listStates(baseUrl: $url));
+        }
+    }
+
+    /** A host may hold an underscore, and an IPv6 literal in brackets is accepted (DEC-350). */
+    public function testAnUnderscoreHostAndAnIpv6LiteralAreAccepted(): void
+    {
+        self::assertSame('http://my_host.example:8080', Http::client('x.y', 'https://d', 'http://my_host.example:8080', 10, null)->baseUrl);
+        self::assertSame('http://[::1]:8080', Http::client('x.y', 'https://d', 'http://[::1]:8080', 10, null)->baseUrl);
+    }
+
+    /** The user info is refused, and the message does not show it (DEC-348). */
+    public function testUserInfoIsRefusedAndNeverShown(): void
+    {
+        try {
+            Ibge::listStates(baseUrl: 'https://user:secret@api.example');
+            self::fail('expected invalid_argument');
+        } catch (BrasilInterfaceApiException $e) {
+            self::assertSame(ApiErrorKind::InvalidArgument, $e->kind);
+            self::assertStringNotContainsString('secret', $e->getMessage());
+            self::assertStringNotContainsString('user', $e->getMessage());
+        }
+    }
+
+    /** A byte order mark is kept, so the body is not JSON and is upstream (DEC-341). */
+    public function testAByteOrderMarkIsUpstream(): void
+    {
+        Http::$transport = static fn(): Reply => new Reply(200, "\xEF\xBB\xBF[]", null);
+        $this->expectRejectionOf(ApiErrorKind::Upstream, fn() => Ibge::listStates(baseUrl: 'https://api.example'));
     }
 
     /** The retryAfter of a 429 whose Retry-After header is `$header`. */
