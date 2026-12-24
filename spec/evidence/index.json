@@ -481,6 +481,22 @@
    "note": "Part 1 is the index page of the CID-10 site (fetched 2026-12-20; the root URL is a frameset). Parts 2 and 3 come from CID10CSV.zip, which the CSV description page links (fetched 2026-12-22). CID-10-SUBCATEGORIAS.CSV is the code list: 12,451 codes, 263 of them three characters long."
   },
   {
+   "id": "datasus-cid10-copyright",
+   "status": "present",
+   "fetched": "2026-12-24",
+   "parts": [
+    {
+     "url": "http://www2.datasus.gov.br/cid10/V2008/copyright.htm",
+     "sha256": "943bdf0b48dfdee9fbcd0ef68b3bb9d85ff9764f228c7bde401d985593db6ccb",
+     "format": "html",
+     "files": [
+      "datasus-cid10-copyright.txt"
+     ],
+     "original": "datasus-cid10-copyright.html"
+    }
+   ]
+  },
+  {
    "id": "decreto-10977-2022",
    "status": "present",
    "fetched": "2026-12-20",
