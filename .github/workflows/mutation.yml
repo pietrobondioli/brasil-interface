@@ -111,6 +111,7 @@ jobs:
           SHARD: ${{ matrix.shard }}
           PART: ${{ matrix.part }}
         run: |
+          grep -E 'MemTotal|MemAvailable' /proc/meminfo
           nix develop ".#$UNIT" -c make -C "$DIR" mutation SHARD="$SHARD"
           mkdir -p results && cp "$DIR/mutation.json" "results/$UNIT${PART:+-$PART}.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

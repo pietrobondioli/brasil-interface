@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
-from php_mutation_parts import PHP, lines_of_code, main, parts, sources
+from php_mutation_parts import PHP, main, parts, sources, statements
 
 
 def php_tree(tmp_path: Path, directories: list[str], files: dict[str, str]) -> Path:
@@ -39,10 +39,12 @@ def test_the_sources_are_only_php_under_the_configured_directories(tmp_path: Pat
     assert sources(php) == ["apis/src/C.php", "src/A.php", "src/Sub/B.php"]
 
 
-def test_lines_of_code_skips_blank_and_comment_lines(tmp_path: Path) -> None:
+def test_statements_skip_blank_comment_and_data_lines(tmp_path: Path) -> None:
     file = tmp_path / "F.php"
-    file.write_text("<?php\n\n// note\n# note\n/* open\n * star\n */\n$x = 1;\n", encoding="utf-8")
-    assert lines_of_code(file) == 2  # "<?php" and "$x = 1;"
+    file.write_text(
+        "<?php\n\n// note;\n# note;\n/* open\n * star;\n */\n$x = 1;\n    'A' => [1, 2],\n];\n", encoding="utf-8"
+    )
+    assert statements(file) == 2  # "$x = 1;" and the closing "];"; "<?php" ends no statement
 
 
 def test_the_split_is_stable_and_balanced(tmp_path: Path) -> None:
@@ -57,6 +59,12 @@ def test_the_split_is_stable_and_balanced(tmp_path: Path) -> None:
     assert first == parts(php, 2), "the same files must give the same split"
     # Largest first: Big alone; Mid, then Small, to the empty part; Ten, then Tiny, to the lighter one (70, then 80).
     assert first == [["src/Big.php"], ["apis/src/Ten.php", "src/Mid.php", "src/Small.php", "src/Tiny.php"]]
+
+
+def test_every_part_of_the_real_split_has_statements() -> None:
+    for count in (5, 12):
+        for part in parts(PHP, count):
+            assert sum(statements(PHP / name) for name in part) > 0, f"a part of {count} has no statement"
 
 
 def test_a_part_with_no_file_is_an_error_not_an_empty_list(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

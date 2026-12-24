@@ -31,12 +31,14 @@ test: ## Every test with no coverage driver, then the covered group under Xdebug
 # DIFF_BASE=<ref> (a branch run): mutate only the lines changed since that ref, and write no score.
 # SHARD=k/n (k counts from 0; the workflow runs one job per part): mutate only the files of part k of n, see scripts/php_mutation_parts.py.
 # Infection refuses a file list together with --git-diff-lines, so a DIFF_BASE run ignores SHARD (the workflow runs it as one job).
-# XDEBUG_MODE=coverage as on main: with XDEBUG_MODE=off the initial run got no coverage, so Infection generated no mutants.
+# Coverage is pcov (lines), loaded in the dev shell. Infection then sets no XDEBUG_MODE of its own, so XDEBUG_MODE=off here
+# leaves Xdebug inactive for the initial run and the mutant runs. A mutant that Infection skips for time is not killed: it
+# stays in the total. A run with no mutant fails, so an empty part cannot pass.
 mutation: install ## Infection over src/ and apis/src (infection.json5), writes mutation.json as {killed, total}, exit 0 on survivors (needs Xdebug for the coverage run)
 	mkdir -p build
 	paths=""; if [ -n "$(SHARD)" ] && [ -z "$(DIFF_BASE)" ]; then paths="$$(python3 -I $(ROOT)/scripts/php_mutation_parts.py $(SHARD))"; fi; \
-	XDEBUG_MODE=coverage php -d memory_limit=1G $(BIN)/infection --threads=max --no-progress --only-covering-test-cases --logger-summary-json=build/infection-summary.json --logger-json=build/infection.json $(if $(DIFF_BASE),--git-diff-lines --git-diff-base="$(DIFF_BASE)") -- $$paths
-	[ -n "$(DIFF_BASE)" ] || php -r '$$s = json_decode(file_get_contents("build/infection-summary.json"), true)["stats"]; file_put_contents("mutation.json", json_encode(["killed" => $$s["killedCount"] + $$s["timeOutCount"], "total" => $$s["totalMutantsCount"] - $$s["skippedCount"] - $$s["ignoredCount"] - $$s["syntaxErrorCount"]]) . "\n");'
+	XDEBUG_MODE=off php -d memory_limit=1G $(BIN)/infection --threads=max --no-progress --only-covering-test-cases --logger-summary-json=build/infection-summary.json --logger-json=build/infection.json $(if $(DIFF_BASE),--git-diff-lines --git-diff-base="$(DIFF_BASE)") -- $$paths
+	[ -n "$(DIFF_BASE)" ] || php -r '$$s = json_decode(file_get_contents("build/infection-summary.json"), true)["stats"]; $$total = $$s["totalMutantsCount"] - $$s["ignoredCount"] - $$s["syntaxErrorCount"]; if ($$total === 0) { fwrite(STDERR, "mutation: no mutant in this run\n"); exit(1); } file_put_contents("mutation.json", json_encode(["killed" => $$s["killedCount"] + $$s["timeOutCount"], "total" => $$total]) . "\n");'
 
 conformance: ## Shared runner (every case of core, then of apis), then fresh-oracle fuzz of core
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)

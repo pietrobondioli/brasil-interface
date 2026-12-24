@@ -48,7 +48,7 @@
             python = [ uv ruff pyright ty ];
             java = [ jdk21 maven ];
             # Xdebug gives line and branch coverage (pcov is lines only); also drives Infection.
-            php = [ (php84.withExtensions ({ all, enabled }: enabled ++ [ all.xdebug ])) php84Packages.composer ];
+            php = [ (php84.withExtensions ({ all, enabled }: enabled ++ [ all.xdebug all.pcov ])) php84Packages.composer ];
             csharp = [ dotnet-sdk_10 ];
             go = [ go golangci-lint gofumpt ];
             ruby = [ ruby_3_4 ];

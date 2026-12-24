@@ -6,7 +6,7 @@
             "apis/src"
         ]
     },
-    "timeout": 10,
+    "timeout": 60,
     "mutators": {
         "@default": true
     }
