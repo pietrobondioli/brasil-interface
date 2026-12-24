@@ -1,6 +1,7 @@
 # Release: a tag `<id>-v<version>` publishes one package (docs/ci-security.md, "Releases").
 #
-# - guard: refuses the tag unless the id is in release/allowed.json and the manifest publish guard is gone.
+# - guard: refuses the tag unless the id is in release/allowed.json, the manifest publish guard is gone, and every
+#   version in its manifests and pins is the tag's version.
 # - build: builds the package with the flake-locked toolchain. No secret, no environment, no OIDC token.
 #   It hands the files over as an artifact; download-artifact fails a job whose copy does not match its digest.
 # - attest: writes a build provenance attestation for the files.
@@ -370,15 +371,18 @@ jobs:
           MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
         run: |
           set -euo pipefail
-          auth="Authorization: Bearer $(printf '%s:%s' "$MAVEN_CENTRAL_USERNAME" "$MAVEN_CENTRAL_PASSWORD" | base64 -w0)"
+          # The token reaches curl as a config line on stdin, so it is never in a process's argv.
+          token=$(printf '%s:%s' "$MAVEN_CENTRAL_USERNAME" "$MAVEN_CENTRAL_PASSWORD" | base64 -w0)
+          auth() { printf 'header = "Authorization: Bearer %s"\n' "$token"; }
           api=https://central.sonatype.com/api/v1/publisher
-          id=$(curl -fsS --max-time 600 -H "$auth" -F "bundle=@$RUNNER_TEMP/bundle.zip" \
+          id=$(auth | curl -fsS --max-time 600 -K - -F "bundle=@$RUNNER_TEMP/bundle.zip" \
             "$api/upload?publishingType=AUTOMATIC&name=$NAME")
           echo "deployment $id"
+          case "$id" in '' | *[!0-9a-zA-Z-]*) echo "::error::Central answered no deployment id."; exit 1 ;; esac
           state=UNKNOWN
           for _ in $(seq 90); do
             sleep 10
-            status=$(curl -fsS --max-time 30 -X POST -H "$auth" "$api/status?id=$id") || status='{}'
+            status=$(auth | curl -fsS --max-time 30 -K - -X POST "$api/status?id=$id") || status='{}'
             state=$(jq -r '.deploymentState // "UNKNOWN"' <<<"$status" 2>/dev/null) || state=UNKNOWN
             echo "$state"
             case "$state" in
@@ -492,6 +496,17 @@ jobs:
           tree=$(git rev-parse "HEAD:$DIR")
           if [ "$ID" = php ]; then tree=$(git ls-tree "$tree" | grep -v $'\tapis$' | git mktree); fi
           git cat-file -e "$tree:composer.json"
+          # A rerun after the first push finds the tag. It is the same release only if the tag holds this tree.
+          tagged=$(git ls-remote "$mirror" "refs/tags/v$VERSION" | cut -f1)
+          if [ -n "$tagged" ]; then
+            git fetch -q --depth=1 "$mirror" "$tagged"
+            if [ "$(git rev-parse "$tagged^{tree}")" = "$tree" ]; then
+              echo "::notice::$ID $VERSION is already on the mirror with the same files."
+              exit 0
+            fi
+            echo "::error::The mirror's v$VERSION holds other files. Packagist versions are final: release a new version."
+            exit 1
+          fi
           parent=$(git ls-remote "$mirror" refs/heads/main | cut -f1)
           if [ -n "$parent" ]; then git fetch -q --depth=1 "$mirror" "$parent"; fi
           commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "$ID $VERSION from $GITHUB_SHA")
@@ -528,7 +543,8 @@ jobs:
         uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3.0.0
         with:
           subject-path: dist/**
-      # The bundle goes on the release, for `gh attestation verify --bundle` without network.
+      # The bundle goes on the release, so `gh attestation verify <file> --bundle brasili.sigstore.json` can check a file.
+      # gh still needs Sigstore's trusted root: it fetches and caches it, or it is passed with --custom-trusted-root.
       - env:
           BUNDLE: ${{ steps.attest.outputs.bundle-path }}
         run: mkdir bundle && cp "$BUNDLE" bundle/brasili.sigstore.json
@@ -562,27 +578,42 @@ jobs:
         with:
           name: cli-attestation
           path: dist/release
-      # Never overwrites. A release that exists must hold exactly these files: then the job ends green (a rerun of
-      # this job alone), and anything else fails (a rerun of all jobs rebuilt different bytes).
-      - name: Create the release, or check the one that exists
+      # The release is made as a draft, so no one sees it half uploaded. Its files are checked by digest, and only then
+      # is it published. A rerun replaces its own draft. A published release is never changed: the job ends green only
+      # if it holds exactly this run's files, and fails otherwise.
+      - name: Make the draft release, check its files, publish it
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if ! remote=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq '.assets[] | "\(.digest) \(.name)"' 2>/dev/null); then
-            gh release create "$TAG" dist/release/* --repo "$GITHUB_REPOSITORY" --verify-tag \
-              --title "brasili $VERSION" \
-              --notes "Install: https://brasil-interface.com.br/en/cli/ . Check a file: \`gh attestation verify <file> --repo $GITHUB_REPOSITORY\`."
-            exit 0
+          repo="repos/$GITHUB_REPOSITORY"
+          expected=$(cd dist/release && for f in *; do echo "sha256:$(sha256sum "$f" | cut -d' ' -f1) $f"; done | sort)
+          if remote=$(gh api "$repo/releases/tags/$TAG" --jq '.assets[] | "\(.digest) \(.name)"' 2> "$RUNNER_TEMP/gh.err"); then
+            if [ "$(sort <<<"$remote")" = "$expected" ]; then
+              echo "::notice::Release $TAG is already published with these files."
+              exit 0
+            fi
+            diff <(sort <<<"$remote") <(echo "$expected") || true
+            echo "::error::Release $TAG is published with other files (< on GitHub, > this run). Nothing was changed."
+            exit 1
           fi
-          local=$(cd dist/release && for f in *; do echo "sha256:$(sha256sum "$f" | cut -d' ' -f1) $f"; done)
-          if [ "$(sort <<<"$remote")" = "$(sort <<<"$local")" ]; then
-            echo "::notice::Release $TAG already holds these exact files."
-            exit 0
+          # Only a 404 means there is no published release. Any other error stops the job here.
+          grep -q 'HTTP 404' "$RUNNER_TEMP/gh.err" || { cat "$RUNNER_TEMP/gh.err" >&2; exit 1; }
+          # Drafts with this tag come from an earlier run of this job. Nobody sees a draft, so they are replaced.
+          drafts=$(gh api --paginate "$repo/releases" --jq ".[] | select(.draft and .tag_name == \"$TAG\") | .id")
+          for id in $drafts; do gh api -X DELETE "$repo/releases/$id" > /dev/null; done
+          gh release create "$TAG" dist/release/* --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
+            --title "brasili $VERSION" \
+            --notes "Install: https://brasil-interface.com.br/en/cli/ . Check a file: \`gh attestation verify <file> --repo $GITHUB_REPOSITORY\`."
+          id=$(gh api --paginate "$repo/releases" --jq ".[] | select(.draft and .tag_name == \"$TAG\") | .id")
+          case "$id" in '' | *[!0-9]*) echo "::error::Expected one draft for $TAG, found: ${id:-none}"; exit 1 ;; esac
+          remote=$(gh api "$repo/releases/$id" --jq '.assets[] | "\(.digest) \(.name)"' | sort)
+          if [ "$remote" != "$expected" ]; then
+            diff <(echo "$remote") <(echo "$expected") || true
+            echo "::error::The draft for $TAG does not hold this run's files. It stays a draft; a rerun replaces it."
+            exit 1
           fi
-          diff <(sort <<<"$remote") <(sort <<<"$local") || true
-          echo "::error::Release $TAG exists with other files (< on GitHub, > this run). Nothing was changed. If this run rebuilt them, the published files stand; to replace them, delete the release first."
-          exit 1
+          gh api -X PATCH "$repo/releases/$id" -F draft=false > /dev/null
 
   # Platform packages first, so the wrapper never names a version npm does not have.
   publish-npm-cli:
@@ -612,8 +643,13 @@ jobs:
           wrapper="dist/npm/brasil-interface-brasili-$VERSION.tgz"
           for tgz in $(find dist/npm -name '*.tgz' ! -name "${wrapper##*/}" | sort) "$wrapper"; do
             name=$(tar -xOzf "$tgz" package/package.json | jq -r .name)
-            ours="sha512-$(openssl dgst -sha512 -binary "$tgz" | base64 -w0)"
-            theirs=$(npm view "$name@$VERSION" dist.integrity 2> /dev/null || true)
+            # node hashes the tarball: openssl is not in the ts shell. npm's dist.integrity is sha512 in base64.
+            ours="sha512-$(node -p "require('node:crypto').createHash('sha512').update(require('node:fs').readFileSync(process.argv[1])).digest('base64')" "$tgz")"
+            # npm answers E404 for a version it does not have yet. Any other error stops the job.
+            if ! theirs=$(npm view "$name@$VERSION" dist.integrity 2> "$RUNNER_TEMP/npm.err"); then
+              grep -q E404 "$RUNNER_TEMP/npm.err" || { cat "$RUNNER_TEMP/npm.err" >&2; exit 1; }
+              theirs=
+            fi
             if [ -z "$theirs" ]; then
               npm publish "$tgz" --provenance --access public --ignore-scripts
             elif [ "$theirs" = "$ours" ]; then
@@ -658,6 +694,12 @@ jobs:
           git clone -q --depth 1 git@github.com:brasil-interface/homebrew-tap.git "$RUNNER_TEMP/tap"
           cd "$RUNNER_TEMP/tap"
           mkdir -p Formula
+          # The formula only moves forward: a rerun of an older tag leaves the newer formula in place.
+          current=$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/brasili.rb 2> /dev/null | head -1) || true
+          if [ -n "$current" ] && [ "$(printf '%s\n%s\n' "$current" "$VERSION" | sort -V | tail -1)" != "$VERSION" ]; then
+            echo "::warning::The tap has brasili $current, newer than $VERSION. Its formula stays."
+            exit 0
+          fi
           cp "$GITHUB_WORKSPACE/dist/brew/brasili.rb" Formula/
           git add Formula/brasili.rb
           if git diff --cached --quiet; then

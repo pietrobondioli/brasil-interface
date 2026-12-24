@@ -3,10 +3,12 @@
 #   irm https://raw.githubusercontent.com/brasil-interface/brasil-interface/main/release/cli/install.ps1 | iex
 #   $env:BRASILI_VERSION = '1.0.0'; irm .../install.ps1 | iex      # a pinned version
 #
-# Without a version it installs the newest rust-cli-v<x.y.z> release, whatever else the repository releases.
+# Without a version it installs the newest rust-cli-v<X.Y.Z> release, whatever else the repository releases. It reads
+# the release list 100 releases a page until it finds one, and skips drafts and pre-releases.
 # BRASILI_INSTALL_DIR sets the folder (default %LOCALAPPDATA%\Programs\brasili). BRASILI_DOWNLOAD_URL and
-# BRASILI_RELEASES_API replace the GitHub URLs, for a mirror or a local test. The archive must match its line in the
-# release's SHA256SUMS. It runs in its own scope, so the caller's session keeps its preferences and variables.
+# BRASILI_RELEASES_API replace the GitHub URLs, for a mirror or a local test; BRASILI_RELEASES_API is the list URL
+# without its query. The archive must match its line in the release's SHA256SUMS. It runs in its own scope, so the
+# caller's session keeps its preferences and variables.
 & {
   $ErrorActionPreference = 'Stop'
   $ProgressPreference = 'SilentlyContinue'
@@ -15,24 +17,31 @@
   $version = $env:BRASILI_VERSION
   $dir = if ($env:BRASILI_INSTALL_DIR) { $env:BRASILI_INSTALL_DIR } else { Join-Path $env:LOCALAPPDATA 'Programs\brasili' }
   $releases = if ($env:BRASILI_DOWNLOAD_URL) { $env:BRASILI_DOWNLOAD_URL } else { 'https://github.com/brasil-interface/brasil-interface/releases' }
-  $api = if ($env:BRASILI_RELEASES_API) { $env:BRASILI_RELEASES_API } else { 'https://api.github.com/repos/brasil-interface/brasil-interface/releases?per_page=100' }
+  $api = if ($env:BRASILI_RELEASES_API) { $env:BRASILI_RELEASES_API } else { 'https://api.github.com/repos/brasil-interface/brasil-interface/releases' }
+  $semver = '(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)'
 
-  # The API lists releases newest first. Pre-releases (a version with -) are skipped.
   if (-not $version) {
     $pin = "Set BRASILI_VERSION (for example '1.0.0') to skip this lookup."
-    try {
-      $list = Invoke-RestMethod $api -UseBasicParsing
-    } catch {
-      $code = if ($_.Exception.Response) { [int]$_.Exception.Response.StatusCode } else { 0 }
-      if ($code -eq 403 -or $code -eq 429) { throw "brasili: GitHub API rate limit reached (60 requests an hour per IP without a token). $pin" }
-      if ($code -eq 0) { throw "brasili: could not reach $api. $pin" }
-      throw "brasili: GitHub API answered HTTP $code. $pin"
-    }
-    $tag = $list | Where-Object { $_.tag_name -match '^rust-cli-v\d+\.\d+\.\d+$' } | Select-Object -First 1
+    $page = 1
+    do {
+      try {
+        $list = Invoke-RestMethod "$api?per_page=100&page=$page" -UseBasicParsing
+      } catch {
+        $code = if ($_.Exception.Response) { [int]$_.Exception.Response.StatusCode } else { 0 }
+        if ($code -eq 403 -or $code -eq 429) { throw "brasili: GitHub API rate limit reached (60 requests an hour per IP without a token). $pin" }
+        if ($code -eq 0) { throw "brasili: could not reach $api. $pin" }
+        throw "brasili: GitHub API answered HTTP $code. $pin"
+      }
+      $tag = $list | Where-Object { $_.tag_name -cmatch "^rust-cli-v$semver\z" -and -not $_.draft -and -not $_.prerelease } | Select-Object -First 1
+      # GitHub gives 100 releases a page, so a shorter page is the last one.
+      $count = ($list | Measure-Object).Count
+      $page++
+    } until ($tag -or $count -lt 100)
     if (-not $tag) { throw "brasili: found no brasili release. $pin" }
     $version = $tag.tag_name.Substring('rust-cli-v'.Length)
   }
   $version = $version.TrimStart('v')
+  if ($version -cnotmatch "^$semver\z") { throw "brasili: $version is not X.Y.Z, for example 1.0.0" }
   $url = "$releases/download/rust-cli-v$version"
   $archive = 'brasili-x86_64-pc-windows-msvc.zip'
   $tmp = Join-Path ([IO.Path]::GetTempPath()) ([IO.Path]::GetRandomFileName())

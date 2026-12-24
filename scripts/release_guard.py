@@ -1,11 +1,12 @@
-"""Stop a release unless the package is allowed and its publish guard is gone.
+"""Stop a release unless the package is allowed, its publish guard is gone and its versions match the tag.
 
 Usage: release_guard.py <tag> [--root DIR]
 
-A tag is <id>-v<version>, for example ts-apis-v0.1.0. When the release may go ahead, the script
-prints id, registry, dir and version as key=value lines for $GITHUB_OUTPUT. A release needs both:
-the id is listed in release/allowed.json, and the manifest guard named in PACKAGES is gone.
-Elixir and PHP have no manifest guard, so for them the allowlist is the only gate.
+A tag is <id>-v<X.Y.Z>, for example ts-v0.1.0: plain X.Y.Z, no leading zeros, no pre-release and no build part.
+When the release may go ahead, the script prints id, registry, dir and version as key=value lines for $GITHUB_OUTPUT.
+A release needs three things. The id is listed in release/allowed.json. The manifest guard named in PACKAGES is gone.
+Every version that MANIFEST_VERSIONS names for the package is the tag's version: the manifest's own version and the pins
+to sibling packages. Elixir and PHP have no manifest guard, so for them the allowlist is the only gate.
 """
 
 import argparse
@@ -16,7 +17,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ALLOWED = "release/allowed.json"
-TAG = re.compile(r"(?P<id>[a-z0-9-]+)-v(?P<version>\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.+-]+)?)")
+SEMVER = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
+TAG = re.compile(rf"(?P<id>[a-z0-9-]+)-v(?P<version>{SEMVER})")
 
 
 @dataclass(frozen=True)
@@ -78,13 +80,52 @@ PACKAGES: dict[str, Package] = {
     "php-apis": Package("packagist", "packages/php/apis"),
 }
 
+RUST_WORKSPACE = "packages/rust/Cargo.toml"
+JAVA_PARENT = "packages/java/parent/pom.xml"
+JAVA_PARENT_PIN = r"<artifactId>parent</artifactId>\s*<version>([^<]+)</version>"
+
+# Each entry is (file, pattern). The pattern has one group, the version, and must match exactly once in its file.
+# The rust crates take their version from the workspace; the rust cli also pins core and apis by version.
+MANIFEST_VERSIONS: dict[str, tuple[tuple[str, str], ...]] = {
+    "ts": (("packages/ts/package.json", r'^  "version": "([^"]+)"'),),
+    "ts-apis": (("packages/ts/apis/package.json", r'^  "version": "([^"]+)"'),),
+    "python": (("packages/python/pyproject.toml", r'^version = "([^"]+)"'),),
+    "python-apis": (("packages/python/apis/pyproject.toml", r'^version = "([^"]+)"'),),
+    "rust-core": ((RUST_WORKSPACE, r'^version = "([^"]+)"'),),
+    "rust-apis": ((RUST_WORKSPACE, r'^version = "([^"]+)"'),),
+    "rust-cli": (
+        (RUST_WORKSPACE, r'^version = "([^"]+)"'),
+        ("packages/rust/cli/Cargo.toml", r'^brasil_interface = \{ path = "\.\./core", version = "([^"]+)" \}'),
+        ("packages/rust/cli/Cargo.toml", r'^brasil_interface_apis = \{ path = "\.\./apis", version = "([^"]+)" \}'),
+    ),
+    "csharp": (("packages/csharp/src/BrasilInterface/BrasilInterface.csproj", r"<Version>([^<]+)</Version>"),),
+    "csharp-apis": (
+        ("packages/csharp/apis/src/BrasilInterface.Apis/BrasilInterface.Apis.csproj", r"<Version>([^<]+)</Version>"),
+    ),
+    "java": ((JAVA_PARENT, r"^  <version>([^<]+)</version>"), ("packages/java/pom.xml", JAVA_PARENT_PIN)),
+    "java-apis": ((JAVA_PARENT, r"^  <version>([^<]+)</version>"), ("packages/java/apis/pom.xml", JAVA_PARENT_PIN)),
+    "ruby": (("packages/ruby/brasil_interface.gemspec", r'^\s*spec\.version = "([^"]+)"'),),
+    "ruby-apis": (("packages/ruby/apis/brasil_interface-apis.gemspec", r'^\s*spec\.version = "([^"]+)"'),),
+    "dart": (("packages/dart/pubspec.yaml", r"^version: (\S+)$"),),
+    "dart-apis": (("packages/dart/apis/pubspec.yaml", r"^version: (\S+)$"),),
+    "elixir": (("packages/elixir/mix.exs", r'^\s*version: "([^"]+)"'),),
+    "elixir-apis": (("packages/elixir/apis/mix.exs", r'^\s*version: "([^"]+)"'),),
+}
+
+# Packages whose version comes only from the tag, with the reason. Every package in PACKAGES is in exactly one of
+# MANIFEST_VERSIONS and TAG_ONLY; a test fails otherwise. Go modules have no release job, so they are not listed here.
+TAG_ONLY: dict[str, str] = {
+    "php": "composer.json has no version field; Packagist takes the version from the mirror's git tag",
+    "php-apis": "composer.json has no version field; Packagist takes the version from the mirror's git tag",
+}
+
 
 class ReleaseError(Exception):
     """The release is refused; the message says why. Each refusal has its own subclass."""
 
 
 class BadTagError(ReleaseError):
-    """The tag is not <id>-v<version>."""
+    """The tag is not <id>-v<X.Y.Z>."""
 
 
 class UnknownPackageError(ReleaseError):
@@ -99,11 +140,27 @@ class GuardOnError(ReleaseError):
     """The manifest still holds its publish guard."""
 
 
+class VersionError(ReleaseError):
+    """A manifest or pin names another version than the tag, or does not name exactly one version."""
+
+
+def read_versions(pkg_id: str, root: Path) -> list[tuple[str, str]]:
+    """Return (file, version) for every version that MANIFEST_VERSIONS names for the package."""
+    found: list[tuple[str, str]] = []
+    for path, pattern in MANIFEST_VERSIONS.get(pkg_id, ()):
+        matches = re.findall(pattern, (root / path).read_text(encoding="utf-8"), re.MULTILINE)
+        if len(matches) != 1:
+            msg = f"{path} must name exactly one version with {pattern!r}, found {len(matches)}"
+            raise VersionError(msg)
+        found.append((path, str(matches[0])))
+    return found
+
+
 def check(tag: str, root: Path) -> dict[str, str]:
     """Return the release outputs for a tag, or raise ReleaseError when the guards say no."""
     match = TAG.fullmatch(tag)
     if match is None:
-        msg = f"tag {tag!r} is not <id>-v<version>"
+        msg = f"tag {tag!r} is not <id>-v<X.Y.Z>"
         raise BadTagError(msg)
     pkg_id = match["id"]
     pkg = PACKAGES.get(pkg_id)
@@ -117,6 +174,10 @@ def check(tag: str, root: Path) -> dict[str, str]:
     if pkg.guard_file is not None and pkg.guard_text in (root / pkg.guard_file).read_text(encoding="utf-8"):
         msg = f"{pkg.guard_file} still holds the publish guard {pkg.guard_text!r}"
         raise GuardOnError(msg)
+    for path, version in read_versions(pkg_id, root):
+        if version != match["version"]:
+            msg = f"{path} says {version}, the tag says {match['version']}"
+            raise VersionError(msg)
     return {"id": pkg_id, "registry": pkg.registry, "dir": pkg.dir, "version": match["version"]}
 
 

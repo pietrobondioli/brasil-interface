@@ -4,17 +4,21 @@
 #   curl -fsSL https://raw.githubusercontent.com/brasil-interface/brasil-interface/main/release/cli/install.sh | sh
 #   curl -fsSL .../install.sh | sh -s -- 1.0.0      # a pinned version (or BRASILI_VERSION=1.0.0)
 #
-# Without a version it installs the newest rust-cli-v<x.y.z> release, whatever else the repository releases.
+# Without a version it installs the newest rust-cli-v<X.Y.Z> release, whatever else the repository releases. It reads
+# the release list 100 releases a page until it finds one, and skips drafts and pre-releases.
 # BRASILI_INSTALL_DIR sets the folder (default ~/.local/bin). BRASILI_DOWNLOAD_URL and BRASILI_RELEASES_API replace
-# the GitHub URLs, for a mirror or a local test. The archive must match its line in the release's SHA256SUMS.
-# Everything runs from main on the last line, so a download cut short runs nothing.
+# the GitHub URLs, for a mirror or a local test; BRASILI_RELEASES_API is the list URL without its query. The archive
+# must match its line in the release's SHA256SUMS. Everything runs from main on the last line, so a download cut short
+# runs nothing.
 set -eu
+
+semver='(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)'
 
 main() {
   version=${1:-${BRASILI_VERSION:-}}
   dir=${BRASILI_INSTALL_DIR:-$HOME/.local/bin}
   releases=${BRASILI_DOWNLOAD_URL:-https://github.com/brasil-interface/brasil-interface/releases}
-  api=${BRASILI_RELEASES_API:-https://api.github.com/repos/brasil-interface/brasil-interface/releases?per_page=100}
+  api=${BRASILI_RELEASES_API:-https://api.github.com/repos/brasil-interface/brasil-interface/releases}
 
   case "$(uname -s)-$(uname -m)" in
     Linux-x86_64 | Linux-amd64) target=x86_64-unknown-linux-musl ;;
@@ -27,20 +31,28 @@ main() {
   tmp=$(mktemp -d)
   trap 'rm -rf "$tmp"' EXIT
 
-  # The API lists releases newest first. Pre-releases (a version with -) are skipped.
   if [ -z "$version" ]; then
     pin="Pin a version to skip this lookup: sh -s -- 1.0.0"
-    code=$(curl -sSL -o "$tmp/releases.json" -w '%{http_code}' "$api") || code=000
-    case "$code" in
-      200) ;;
-      403 | 429) fail "GitHub API rate limit reached (60 requests an hour per IP without a token). $pin" ;;
-      000) fail "could not reach $api. $pin" ;;
-      *) fail "GitHub API answered HTTP $code. $pin" ;;
-    esac
-    version=$(grep -o '"tag_name": *"rust-cli-v[0-9.]*"' "$tmp/releases.json" | head -1 | sed 's/.*rust-cli-v//; s/"$//')
+    page=1
+    while :; do
+      code=$(curl -sSL -o "$tmp/releases.json" -w '%{http_code}' "$api?per_page=100&page=$page") || code=000
+      case "$code" in
+        200) ;;
+        403 | 429) fail "GitHub API rate limit reached (60 requests an hour per IP without a token). $pin" ;;
+        000) fail "could not reach $api. $pin" ;;
+        *) fail "GitHub API answered HTTP $code. $pin" ;;
+      esac
+      version=$(newest_cli "$tmp/releases.json")
+      [ -z "$version" ] || break
+      # GitHub gives 100 releases a page, so a shorter page is the last one.
+      [ "$(grep -o '"tag_name"' "$tmp/releases.json" | wc -l | tr -d ' ')" -eq 100 ] || break
+      page=$((page + 1))
+    done
     [ -n "$version" ] || fail "found no brasili release. $pin"
   fi
-  url=$releases/download/rust-cli-v${version#v}
+  version=${version#v}
+  printf '%s\n' "$version" | grep -Eq "^$semver\$" || fail "$version is not X.Y.Z, for example 1.0.0"
+  url=$releases/download/rust-cli-v$version
   archive=brasili-$target.tar.gz
 
   echo "Downloading $url/$archive"
@@ -48,7 +60,8 @@ main() {
   curl -fsSL -o "$tmp/SHA256SUMS" "$url/SHA256SUMS"
 
   cd "$tmp"
-  grep "  $archive\$" SHA256SUMS > sum || fail "$archive is not in SHA256SUMS"
+  awk -v name="$archive" '$2 == name' SHA256SUMS > sum
+  [ -s sum ] || fail "$archive is not in SHA256SUMS"
   if command -v sha256sum > /dev/null 2>&1; then check="sha256sum -c"; else check="shasum -a 256 -c"; fi
   $check sum > /dev/null || fail "$archive does not match SHA256SUMS"
   tar -xzf "$archive" brasili
@@ -56,11 +69,27 @@ main() {
   mkdir -p "$dir"
   mv brasili "$dir/brasili"
   chmod 755 "$dir/brasili"
-  echo "Installed brasili ${version#v} to $dir/brasili"
+  echo "Installed brasili $version to $dir/brasili"
   case ":$PATH:" in
     *":$dir:"*) ;;
     *) echo "Add $dir to your PATH, for example: export PATH=\"$dir:\$PATH\"" ;;
   esac
+}
+
+# Prints the version of the newest rust-cli-v<X.Y.Z> release in one page of the release list, or nothing. Each release
+# object holds tag_name, then draft, then prerelease; the grep keeps only those three, so the awk sees one per line.
+newest_cli() {
+  grep -oE '"(tag_name|draft|prerelease)": *("[^"]*"|true|false)' "$1" | awk '
+    /^"tag_name"/ { tag = $0; sub(/^"tag_name": */, "", tag); gsub(/"/, "", tag); draft = 1; pre = 1 }
+    /^"draft"/ { draft = ($0 ~ /true/) }
+    /^"prerelease"/ {
+      pre = ($0 ~ /true/)
+      if (!draft && !pre && tag ~ /^rust-cli-v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/) {
+        sub(/^rust-cli-v/, "", tag)
+        print tag
+        exit
+      }
+    }'
 }
 
 fail() {
