@@ -57,6 +57,35 @@ fn a_line_break_in_what_was_typed_does_not_start_a_line() -> TestResult {
 }
 
 #[test]
+fn a_flag_with_a_line_break_in_the_tip_does_not_start_a_line() -> TestResult {
+    // The unknown flag comes after the arguments, so clap's tip quotes it too.
+    let out = bin()
+        .args([
+            "cpf",
+            "is-valid",
+            "172.868.097-25",
+            "--x\nerror: fake\u{202e}\u{1b}",
+        ])
+        .output()?;
+    assert_eq!(out.status.code(), Some(2));
+    let stderr = String::from_utf8(out.stderr)?;
+    assert!(stderr.contains("tip: "), "{stderr}");
+    assert!(
+        !stderr.lines().any(|line| line.starts_with("error: fake")),
+        "{stderr}"
+    );
+    assert!(
+        !stderr.contains('\u{202e}') && !stderr.contains('\u{1b}'),
+        "{stderr}"
+    );
+    assert!(
+        stderr.contains("--x\\u{a}error: fake\\u{202e}\\u{1b}"),
+        "{stderr}"
+    );
+    Ok(())
+}
+
+#[test]
 fn notice_prints_the_notice_of_every_table_that_has_one() -> TestResult {
     let out = bin().arg("notice").output()?;
     assert!(out.status.success());
