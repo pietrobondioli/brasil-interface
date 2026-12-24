@@ -134,7 +134,7 @@ final class DateTest extends TestCase
         $this->expectKind(ErrorKind::Unsupported, fn() => Date::isBusinessDay('2026-12-24', 'AM'));
     }
 
-    public function testAWalkThatLeavesTheCalendarKeepsNoMemory(): void
+    public function testAWalkThatLeavesTheCalendarStaysUnderAMemoryCeiling(): void
     {
         // Four walks past the calendar's end run in a child process without Xdebug, which would make them take
         // minutes. The walks must end with out_of_range, not with the process out of memory (8M: the autoloader

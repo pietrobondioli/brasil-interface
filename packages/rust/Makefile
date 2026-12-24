@@ -14,6 +14,7 @@ lint:
 
 test: ## Tests under coverage: 100% lines, regions and functions (conformance cases run in process)
 	LLVM_COV=$$(command -v llvm-cov) LLVM_PROFDATA=$$(command -v llvm-profdata) cargo llvm-cov --workspace --all-targets --fail-under-lines 100 --fail-under-regions 100 --fail-under-functions 100
+	cargo test --doc --workspace
 
 # The spec cases are in conformance/, so its tests run on every mutant. Those of the network cases take seconds (real
 # retry waits), so only the mutants of apis/ run them.

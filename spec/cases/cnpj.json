@@ -279,11 +279,11 @@
    "id": "cnpj.getInfo.0003",
    "fn": "cnpj.getInfo",
    "args": [
-    "11.222.333/0001-81"
+    "82.694.276/0001-81"
    ],
    "expect": {
     "returns": {
-     "root": "11222333",
+     "root": "82694276",
      "branch": "0001",
      "checkDigits": "81"
     }
@@ -411,7 +411,7 @@
    "id": "cnpj.getInfo.0009",
    "fn": "cnpj.getInfo",
    "args": [
-    11222333000181
+    82694276000181
    ],
    "expect": {
     "error": {
@@ -563,7 +563,8 @@
     }
    },
    "rules": [
-    "cnpj.R1"
+    "cnpj.R1",
+    "cnpj.R2"
    ],
    "source": {
     "kind": "convention",
@@ -586,7 +587,8 @@
     }
    },
    "rules": [
-    "cnpj.R1"
+    "cnpj.R1",
+    "cnpj.R2"
    ],
    "source": {
     "kind": "convention",
@@ -697,7 +699,8 @@
     }
    },
    "rules": [
-    "cnpj.R1"
+    "cnpj.R1",
+    "cnpj.R2"
    ],
    "source": {
     "kind": "convention",
@@ -720,6 +723,7 @@
     }
    },
    "rules": [
+    "cnpj.R2",
     "cnpj.R3"
    ],
    "source": {
@@ -743,6 +747,7 @@
     }
    },
    "rules": [
+    "cnpj.R2",
     "cnpj.R3",
     "cnpj.R6"
    ],
@@ -859,7 +864,7 @@
    "id": "cnpj.isValid.0004",
    "fn": "cnpj.isValid",
    "args": [
-    "11.222.333/0001-81"
+    "82.694.276/0001-81"
    ],
    "expect": {
     "returns": true
@@ -985,7 +990,7 @@
    "id": "cnpj.isValid.0011",
    "fn": "cnpj.isValid",
    "args": [
-    "11222333000182"
+    "82694276000182"
    ],
    "expect": {
     "returns": false
@@ -1002,7 +1007,7 @@
    "id": "cnpj.isValid.0012",
    "fn": "cnpj.isValid",
    "args": [
-    "61.222.333/0001-50"
+    "77.104.757/0001-50"
    ],
    "expect": {
     "returns": true
@@ -1036,7 +1041,7 @@
    "id": "cnpj.isValid.0014",
    "fn": "cnpj.isValid",
    "args": [
-    "00.000.000/0001-91"
+    "00.344.163/0001-91"
    ],
    "expect": {
     "returns": true
@@ -1353,7 +1358,7 @@
    "id": "cnpj.isValid.0031",
    "fn": "cnpj.isValid",
    "args": [
-    52998224725
+    17286809725
    ],
    "expect": {
     "returns": false
@@ -1393,7 +1398,7 @@
    "id": "cnpj.parse.0002",
    "fn": "cnpj.parse",
    "args": [
-    52998224725
+    17286809725
    ],
    "expect": {
     "error": {

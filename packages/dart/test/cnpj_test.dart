@@ -3,7 +3,7 @@ import 'package:test/test.dart';
 
 void main() {
   test('accepts numeric and alphanumeric forms, lower case included', () {
-    expect(cnpj.isValid('11.222.333/0001-81'), isTrue);
+    expect(cnpj.isValid('82.694.276/0001-81'), isTrue);
     expect(cnpj.isValid('12.ABC.345/01DE-35'), isTrue);
     expect(cnpj.isValid('12.abc.345/01de-35'), isTrue);
     expect(cnpj.isValid('12.ABC.345/01DE-36'), isFalse);
@@ -20,8 +20,8 @@ void main() {
   });
 
   test('getInfo splits root, branch and check digits', () {
-    final info = cnpj.getInfo('11.222.333/0001-81');
-    expect(info.root, '11222333');
+    final info = cnpj.getInfo('82.694.276/0001-81');
+    expect(info.root, '82694276');
     expect(info.branch, '0001');
     expect(info.checkDigits, '81');
 
@@ -32,7 +32,7 @@ void main() {
 
   test('getInfo names R5 for a wrong first check digit', () {
     expect(
-      () => cnpj.getInfo('11222333000191'),
+      () => cnpj.getInfo('82694276000191'),
       throwsA(
         isA<cnpj.BrasilInterfaceException>()
             .having((e) => e.kind, 'kind', cnpj.ErrorKind.invalidCheckDigit)
@@ -44,7 +44,7 @@ void main() {
 
   test('getInfo names R6 for a wrong second check digit', () {
     expect(
-      () => cnpj.getInfo('11222333000182'),
+      () => cnpj.getInfo('82694276000182'),
       throwsA(
         isA<cnpj.BrasilInterfaceException>()
             .having((e) => e.kind, 'kind', cnpj.ErrorKind.invalidCheckDigit)
@@ -55,7 +55,7 @@ void main() {
 
   test('getInfo checks the shape first, with rule R1', () {
     expect(
-      () => cnpj.getInfo('1122233300018'),
+      () => cnpj.getInfo('8269427600018'),
       throwsA(
         isA<cnpj.BrasilInterfaceException>()
             .having((e) => e.kind, 'kind', cnpj.ErrorKind.invalidInput)

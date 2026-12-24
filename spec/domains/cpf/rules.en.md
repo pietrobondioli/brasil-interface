@@ -38,7 +38,7 @@ Wrong citations, do not re-add: Lei 12.309/2010 (LDO 2011), Lei 14.194/2021 (bud
 - Separators (C-NORM-3): `.`, `-`, ASCII space.
 - Alphabet: ASCII digits `0`-`9` at every position. No letters.
 - Length: exactly 11 after normalisation. No padding: `"191"` is not `00000000191`.
-- Canonical form: 11 digits, `52998224725`.
+- Canonical form: 11 digits, `17286809725`.
 - Display mask: `000.000.000-00`.
 
 ## Rules
@@ -80,10 +80,10 @@ R6 region table (position 9):
 
 Receita warns against refusing a registration from the 9th digit alone (`dr-a1`), so R6 never feeds `isValid`.
 
-Worked example (`529.982.247-25`):
+Worked example (`172.868.097-25`):
 
-- R3: 5·10 + 2·9 + 9·8 + 9·7 + 8·6 + 2·5 + 2·4 + 4·3 + 7·2 = 295. r1 = 295 mod 11 = 9. DV1 = 11 − 9 = 2.
-- R4: 5·11 + 2·10 + 9·9 + 9·8 + 8·7 + 2·6 + 2·5 + 4·4 + 7·3 + 2·2 = 347. r2 = 347 mod 11 = 6. DV2 = 11 − 6 = 5.
+- R3: 1·10 + 7·9 + 2·8 + 8·7 + 6·6 + 8·5 + 0·4 + 9·3 + 7·2 = 262. r1 = 262 mod 11 = 9. DV1 = 11 − 9 = 2.
+- R4: 1·11 + 7·10 + 2·9 + 8·8 + 6·7 + 8·6 + 0·5 + 9·4 + 7·3 + 2·2 = 314. r2 = 314 mod 11 = 6. DV2 = 11 − 6 = 5.
 - Check digits `25` match: valid. Position 9 is `7`: region 7, whose UFs no source confirms, so `getInfo` returns `{ fiscalRegion: "7", states: [] }`.
 
 Worked example on the r < 2 branch (`123.456.789-09`, from `dr-a1`): s1 = 210, r1 = 1, DV1 = 0; s2 = 255, r2 = 2, DV2 = 9.
@@ -91,50 +91,50 @@ Worked example on the r < 2 branch (`123.456.789-09`, from `dr-a1`): s1 = 210, r
 ## Edge cases
 
 - `""` and `"   "`: `isValid` false; `format`, `parse` raise `invalid_input` (R1). Convention.
-- `"529.982.247-25"`, `"52998224725"`, `" 529.982.247-25 "`, `"529 982 247 25"`, `"529.982247-25"`: all normalise to `52998224725`, valid (R2). Convention.
-- `"529/982/247-25"`: `/` is not a CPF separator, so invalid (R2). Convention (DEC-11).
-- `"529.982.247-2a"` or any letter: invalid (R1). Lower-case or upper-case makes no difference.
-- `"５２９９８２２４７２５"` (fullwidth digits) or Arabic-Indic digits: invalid (C-NORM-4).
-- `"5299822472"` (10 digits) or `"529982247250"` (12 digits): invalid (R1). No padding, no truncation.
+- `"172.868.097-25"`, `"17286809725"`, `" 172.868.097-25 "`, `"172 868 097 25"`, `"172.868097-25"`: all normalise to `17286809725`, valid (R2). Convention.
+- `"172/868/097-25"`: `/` is not a CPF separator, so invalid (R2). Convention (DEC-11).
+- `"172.868.097-2a"` or any letter: invalid (R1). Lower-case or upper-case makes no difference.
+- `"１７２８６８０９７２５"` (fullwidth digits) or Arabic-Indic digits: invalid (C-NORM-4).
+- `"1728680972"` (10 digits) or `"172868097250"` (12 digits): invalid (R1). No padding, no truncation.
 - `"191"`: invalid. `"00000000191"`: valid (R3, R4). Leading zeros matter (C-NORM-1).
-- A number `52998224725` passed to a dynamic-language API: `isValid` false, others `invalid_input` (C-NORM-1, DEC-10).
+- A number `17286809725` passed to a dynamic-language API: `isValid` false, others `invalid_input` (C-NORM-1, DEC-10).
 - `"11111111111"`: passes R3 and R4 (r1 = r2 = 10, so both DVs are 1) and is invalid only by R5. `"00000000000"`: passes R3 and R4 (sums 0), invalid only by R5. Every all-same value passes R3 and R4, which is why R5 exists.
-- `"52998224726"`: wrong DV2, invalid (R4). `getInfo` raises `invalid_check_digit`.
+- `"17286809726"`: wrong DV2, invalid (R4). `getInfo` raises `invalid_check_digit`.
 - `"12345678900"`: wrong DVs (expected `09`). `format` still returns `123.456.789-00` (R7, shape only); `isValid` false.
 - A value longer than 256 characters: `isValid` false without further work (C-NORM-8).
-- `format("52998224725", { obfuscate: true })` = `***.982.247-**` (R8).
+- `format("17286809725", { obfuscate: true })` = `***.868.097-**` (R8).
 - `"00000000604"` and `"10000000604"` are both valid (R11, position 1). `"95917961700"` and `"95917061700"` are both valid (R11, position 6).
 
 ## Examples
 
 | Input | Function | Result | Rules | Case source kind | Source |
 |---|---|---|---|---|---|
-| `111.444.777-35` | isValid | true | R1-R5 | secondary | `dr-a1` worked example (s1 = 162, s2 = 204) |
-| `280.012.389-38` | isValid | true | R1-R5 | secondary | `dr-a1` (s1 = 162, s2 = 201) |
-| `145.382.206-20` | isValid | true | R4 (r2 = 0) | secondary | `dr-a1` (s1 = 185, s2 = 220) |
+| `886.771.867-35` | isValid | true | R1-R5 | secondary | `dr-a1` worked example (s1 = 360, s2 = 424) |
+| `186.515.909-38` | isValid | true | R1-R5 | secondary | `dr-a1` (s1 = 250, s2 = 300) |
+| `579.387.356-20` | isValid | true | R4 (r2 = 0) | secondary | `dr-a1` (s1 = 328, s2 = 385) |
 | `123.456.789-09` | isValid | true | R3 (r1 = 1) | secondary | `dr-a1` (s1 = 210, s2 = 255) |
-| `529.982.247-25` | isValid | true | R1-R5 | derived | computed above |
+| `172.868.097-25` | isValid | true | R1-R5 | derived | computed above |
 | `00000000191` | isValid | true | R1, R3 (r1 = 2), R4 (r2 = 10) | derived | s1 = 2, s2 = 21 |
-| `52998224726` | isValid | false | R4 | derived | DV2 must be 5 |
+| `17286809726` | isValid | false | R4 | derived | DV2 must be 5 |
 | `12345678900` | isValid | false | R3 | derived | DVs must be 09 |
 | `11111111111` | isValid | false | R5 | secondary | `dr-a1` (all-same rule) |
 | `00000000000` | isValid | false | R5 | secondary | `dr-a1` |
-| `5299822472` | isValid | false | R1 | convention | C-NORM-7 |
-| `529/982/247-25` | isValid | false | R2 | convention | C-NORM-3 |
-| `52998224725` | format | `529.982.247-25` | R7 | derived | mask |
+| `1728680972` | isValid | false | R1 | convention | C-NORM-7 |
+| `172/868/097-25` | isValid | false | R2 | convention | C-NORM-3 |
+| `17286809725` | format | `172.868.097-25` | R7 | derived | mask |
 | `12345678900` | format | `123.456.789-00` | R7 | convention | C-SIG-2 |
-| `52998224725` + `obfuscate` | format | `***.982.247-**` | R8 | official | `lei-15321-2025` art. 163 |
-| `529.982.247-25` | parse | `52998224725` | R9 | convention | C-NORM-6 |
-| `529982247` | parse | error `invalid_input` | R1 | convention | C-NORM-7 |
+| `17286809725` + `obfuscate` | format | `***.868.097-**` | R8 | official | `lei-15321-2025` art. 163 |
+| `172.868.097-25` | parse | `17286809725` | R9 | convention | C-NORM-6 |
+| `172868097` | parse | error `invalid_input` | R1 | convention | C-NORM-7 |
 | n/a | generate | 11 digits, `isValid` true, not all-same | R10 | model | property (oracle) |
 | `{formatted: true}` | generate | matches `^\d{3}\.\d{3}\.\d{3}-\d{2}$` and `isValid` true | R10 | model | property |
-| `529.982.247-25` | getInfo | `{ fiscalRegion: "7", states: [] }` | R6 | convention | DEC-76 |
+| `172.868.097-25` | getInfo | `{ fiscalRegion: "7", states: [] }` | R6 | convention | DEC-76 |
 | `12345678577` | getInfo | `{ fiscalRegion: "5", states: [] }` | R6 | convention | DEC-76 |
 | `12345678909` | getInfo | `{ fiscalRegion: "9", states: ["PR", "SC"] }` | R6 | derived | `dr-a1` |
 | `12345678062` | getInfo | `{ fiscalRegion: "0", states: ["RS"] }` | R6 | derived | `dr-a1` |
 | `11111111111` | getInfo | error `invalid_input` (all-same is a shape error) | R5 | convention | C-SIG-6 |
 | `00000000191` | getInfo | `{ fiscalRegion: "1", states: ["DF", "GO", "MS", "MT", "TO"] }` | R6 | derived | `dr-a1` |
-| `52998224726` | getInfo | error `invalid_check_digit` | C-SIG-6 | convention | n/a |
+| `17286809726` | getInfo | error `invalid_check_digit` | C-SIG-6 | convention | n/a |
 | `00000000604` / `10000000604` | isValid | true / true | R11 | model | `lean-cpf-model` witness |
 
 Round-trip properties (conformance and Lean, C-SIG-3): for every `x` with `parse(x)` ok, `parse(format(x)) == parse(x)` and `isValid(format(x)) == isValid(x)`; `isValid(generate()) == true` for every draw.

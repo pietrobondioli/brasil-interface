@@ -68,6 +68,7 @@
     }
    },
    "rules": [
+    "phone.R5",
     "phone.R10"
    ],
    "source": {
@@ -88,6 +89,7 @@
     }
    },
    "rules": [
+    "phone.R4",
     "phone.R10"
    ],
    "source": {
@@ -2480,7 +2482,8 @@
     }
    },
    "rules": [
-    "phone.R1"
+    "phone.R1",
+    "phone.R2"
    ],
    "source": {
     "kind": "convention",
@@ -2634,7 +2637,8 @@
     }
    },
    "rules": [
-    "phone.R1"
+    "phone.R1",
+    "phone.R2"
    ],
    "source": {
     "kind": "convention",
@@ -2742,7 +2746,8 @@
     }
    },
    "rules": [
-    "phone.R1"
+    "phone.R1",
+    "phone.R2"
    ],
    "source": {
     "kind": "derived",

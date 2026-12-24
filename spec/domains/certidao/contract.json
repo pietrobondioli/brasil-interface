@@ -348,6 +348,7 @@
       },
       "rules": [
         "certidao.R1",
+        "certidao.R2",
         "certidao.R5"
       ],
       "source": {
@@ -526,7 +527,8 @@
         }
       },
       "rules": [
-        "certidao.R1"
+        "certidao.R1",
+        "certidao.R2"
       ],
       "source": {
         "kind": "convention",
@@ -956,6 +958,7 @@
         }
       },
       "rules": [
+        "certidao.R2",
         "certidao.R5",
         "certidao.R8"
       ],
@@ -1035,7 +1038,8 @@
         }
       },
       "rules": [
-        "certidao.R1"
+        "certidao.R1",
+        "certidao.R2"
       ],
       "source": {
         "kind": "convention",
@@ -1140,6 +1144,64 @@
       "source": {
         "kind": "convention",
         "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "certidao.format.u0085-trimmed",
+      "fn": "certidao.format",
+      "args": [
+        "1234562000000188\u0085"
+      ],
+      "expect": {
+        "returns": "123456.2.0000001-88"
+      },
+      "rules": [
+        "certidao.R1",
+        "certidao.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "certidao.format.ufeff-error",
+      "fn": "certidao.format",
+      "args": [
+        "\ufeff1234562000000188"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "certidao.R2"
+        }
+      },
+      "rules": [
+        "certidao.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "certidao.format.u001c-error",
+      "fn": "certidao.format",
+      "args": [
+        "\u001c1234562000000188"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "certidao.R2"
+        }
+      },
+      "rules": [
+        "certidao.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
       }
     }
   ]

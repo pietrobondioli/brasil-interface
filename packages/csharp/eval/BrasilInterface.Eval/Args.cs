@@ -24,7 +24,7 @@ internal static class Args
     /// <summary>The argument at an index is not text, which a C# string cannot hold (C-NORM-1). Data has the index.</summary>
     private static InvalidCastException NotText(int index)
     {
-        var refusal = new InvalidCastException($"not representable: argument {index} is a string in C#");
+        var refusal = new InvalidCastException($"not representable: argument {index} is not a string in C#");
         refusal.Data["index"] = index;
         return refusal;
     }

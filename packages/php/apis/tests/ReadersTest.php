@@ -17,7 +17,7 @@ final class ReadersTest extends TestCase
     {
         self::assertSame('x', Readers::argText('value', 'x'));
         $this->expectException(NotText::class);
-        $this->expectExceptionMessage('not representable: value is a string in PHP');
+        $this->expectExceptionMessage('not representable: value is not a string in PHP');
         Readers::argText('value', 42);
     }
 

@@ -1088,6 +1088,7 @@
       },
       "rules": [
         "cnae.R1",
+        "cnae.R3",
         "cnae.R6"
       ],
       "source": {
@@ -1108,7 +1109,8 @@
         }
       },
       "rules": [
-        "cnae.R1"
+        "cnae.R1",
+        "cnae.R3"
       ],
       "source": {
         "kind": "convention",
@@ -1150,6 +1152,7 @@
       },
       "rules": [
         "cnae.R1",
+        "cnae.R3",
         "cnae.R6"
       ],
       "source": {
@@ -1465,6 +1468,7 @@
       },
       "rules": [
         "cnae.R1",
+        "cnae.R3",
         "cnae.R6"
       ],
       "source": {
@@ -1485,7 +1489,8 @@
         }
       },
       "rules": [
-        "cnae.R1"
+        "cnae.R1",
+        "cnae.R3"
       ],
       "source": {
         "kind": "convention",
@@ -1972,6 +1977,7 @@
       },
       "rules": [
         "cnae.R1",
+        "cnae.R3",
         "cnae.R6"
       ],
       "source": {
@@ -2016,6 +2022,7 @@
       },
       "rules": [
         "cnae.R1",
+        "cnae.R3",
         "cnae.R6"
       ],
       "source": {

@@ -142,7 +142,7 @@ fn batch(args: &[&str], input: &str) -> std::io::Result<Output> {
 fn batch_prints_one_line_per_value() -> TestResult {
     let output = batch(
         &["cpf", "is-valid", "-"],
-        "529.982.247-25\n111.444.777-35\n000\n",
+        "172.868.097-25\n886.771.867-35\n000\n",
     )?;
     assert_eq!(output.status.code(), Some(0));
     assert_eq!(
@@ -154,11 +154,11 @@ fn batch_prints_one_line_per_value() -> TestResult {
 
 #[test]
 fn batch_reports_each_error_on_its_line_and_exits_1() -> TestResult {
-    let output = batch(&["cpf", "parse", "-"], "529.982.247-25\n12\n")?;
+    let output = batch(&["cpf", "parse", "-"], "172.868.097-25\n12\n")?;
     assert_eq!(output.status.code(), Some(1));
     assert_eq!(
         String::from_utf8_lossy(&output.stdout),
-        "52998224725\ncpf.parse: invalid_input: wrong length or characters\n"
+        "17286809725\ncpf.parse: invalid_input: wrong length or characters\n"
     );
     Ok(())
 }

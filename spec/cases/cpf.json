@@ -27,10 +27,10 @@
    "id": "cpf.format.0002",
    "fn": "cpf.format",
    "args": [
-    "52998224725"
+    "17286809725"
    ],
    "expect": {
-    "returns": "529.982.247-25"
+    "returns": "172.868.097-25"
    },
    "rules": [
     "cpf.R7"
@@ -61,10 +61,10 @@
    "id": "cpf.format.0004",
    "fn": "cpf.format",
    "args": [
-    "529.982.247-25"
+    "172.868.097-25"
    ],
    "expect": {
-    "returns": "529.982.247-25"
+    "returns": "172.868.097-25"
    },
    "rules": [
     "cpf.R7"
@@ -78,13 +78,13 @@
    "id": "cpf.format.0005",
    "fn": "cpf.format",
    "args": [
-    "52998224725"
+    "17286809725"
    ],
    "options": {
     "obfuscate": true
    },
    "expect": {
-    "returns": "***.982.247-**"
+    "returns": "***.868.097-**"
    },
    "rules": [
     "cpf.R8"
@@ -99,7 +99,7 @@
    "id": "cpf.format.0006",
    "fn": "cpf.format",
    "args": [
-    "5299822472"
+    "1728680972"
    ],
    "expect": {
     "error": {
@@ -119,7 +119,7 @@
    "id": "cpf.format.0007",
    "fn": "cpf.format",
    "args": [
-    "529/982/247-25"
+    "172/868/097-25"
    ],
    "expect": {
     "error": {
@@ -139,7 +139,7 @@
    "id": "cpf.format.0008",
    "fn": "cpf.format",
    "args": [
-    "52998224725"
+    "17286809725"
    ],
    "expect": {
     "property": {
@@ -159,7 +159,7 @@
    "id": "cpf.format.0101",
    "fn": "cpf.format",
    "args": [
-    "52998224725"
+    "17286809725"
    ],
    "options": {
     "obfusc": true
@@ -185,11 +185,11 @@
    "id": "cpf.format.0102",
    "fn": "cpf.format",
    "args": [
-    "52998224725"
+    "17286809725"
    ],
    "options": null,
    "expect": {
-    "returns": "529.982.247-25"
+    "returns": "172.868.097-25"
    },
    "rules": [
     "cpf.R7"
@@ -203,13 +203,13 @@
    "id": "cpf.format.0103",
    "fn": "cpf.format",
    "args": [
-    "52998224725"
+    "17286809725"
    ],
    "options": {
     "obfuscate": null
    },
    "expect": {
-    "returns": "529.982.247-25"
+    "returns": "172.868.097-25"
    },
    "rules": [
     "cpf.R8"
@@ -223,7 +223,7 @@
    "id": "cpf.format.0104",
    "fn": "cpf.format",
    "args": [
-    "52998224725"
+    "17286809725"
    ],
    "options": {
     "obfusc": null
@@ -397,7 +397,7 @@
    "id": "cpf.getInfo.0005",
    "fn": "cpf.getInfo",
    "args": [
-    "52998224726"
+    "17286809726"
    ],
    "expect": {
     "error": {
@@ -437,7 +437,7 @@
    "id": "cpf.getInfo.0007",
    "fn": "cpf.getInfo",
    "args": [
-    "5299822472"
+    "1728680972"
    ],
    "expect": {
     "error": {
@@ -457,7 +457,7 @@
    "id": "cpf.getInfo.0008",
    "fn": "cpf.getInfo",
    "args": [
-    "529.982.247-25"
+    "172.868.097-25"
    ],
    "expect": {
     "returns": {
@@ -562,7 +562,7 @@
    "id": "cpf.isValid.0001",
    "fn": "cpf.isValid",
    "args": [
-    "111.444.777-35"
+    "886.771.867-35"
    ],
    "expect": {
     "returns": true
@@ -584,7 +584,7 @@
    "id": "cpf.isValid.0002",
    "fn": "cpf.isValid",
    "args": [
-    "280.012.389-38"
+    "186.515.909-38"
    ],
    "expect": {
     "returns": true
@@ -606,7 +606,7 @@
    "id": "cpf.isValid.0003",
    "fn": "cpf.isValid",
    "args": [
-    "145.382.206-20"
+    "579.387.356-20"
    ],
    "expect": {
     "returns": true
@@ -650,7 +650,7 @@
    "id": "cpf.isValid.0005",
    "fn": "cpf.isValid",
    "args": [
-    "529.982.247-25"
+    "172.868.097-25"
    ],
    "expect": {
     "returns": true
@@ -687,7 +687,7 @@
    "id": "cpf.isValid.0007",
    "fn": "cpf.isValid",
    "args": [
-    "52998224726"
+    "17286809726"
    ],
    "expect": {
     "returns": false
@@ -757,7 +757,7 @@
    "id": "cpf.isValid.0011",
    "fn": "cpf.isValid",
    "args": [
-    "5299822472"
+    "1728680972"
    ],
    "expect": {
     "returns": false
@@ -774,7 +774,7 @@
    "id": "cpf.isValid.0012",
    "fn": "cpf.isValid",
    "args": [
-    "529982247250"
+    "172868097700"
    ],
    "expect": {
     "returns": false
@@ -808,7 +808,7 @@
    "id": "cpf.isValid.0014",
    "fn": "cpf.isValid",
    "args": [
-    "529.982.247-2a"
+    "172.868.097-2a"
    ],
    "expect": {
     "returns": false
@@ -825,7 +825,7 @@
    "id": "cpf.isValid.0015",
    "fn": "cpf.isValid",
    "args": [
-    "529.982.247-2A"
+    "172.868.097-2A"
    ],
    "expect": {
     "returns": false
@@ -944,7 +944,7 @@
    "id": "cpf.isValid.0022",
    "fn": "cpf.isValid",
    "args": [
-    "52998224725"
+    "17286809725"
    ],
    "expect": {
     "returns": true
@@ -964,7 +964,7 @@
    "id": "cpf.isValid.0023",
    "fn": "cpf.isValid",
    "args": [
-    " 529.982.247-25 "
+    " 172.868.097-25 "
    ],
    "expect": {
     "returns": true
@@ -984,7 +984,7 @@
    "id": "cpf.isValid.0024",
    "fn": "cpf.isValid",
    "args": [
-    "529 982 247 25"
+    "172 868 097 25"
    ],
    "expect": {
     "returns": true
@@ -1004,7 +1004,7 @@
    "id": "cpf.isValid.0025",
    "fn": "cpf.isValid",
    "args": [
-    "529.982247-25"
+    "172.868097-25"
    ],
    "expect": {
     "returns": true
@@ -1024,7 +1024,7 @@
    "id": "cpf.isValid.0026",
    "fn": "cpf.isValid",
    "args": [
-    "529.982.247-25"
+    "172.868.097-25"
    ],
    "expect": {
     "returns": true
@@ -1044,7 +1044,7 @@
    "id": "cpf.isValid.0027",
    "fn": "cpf.isValid",
    "args": [
-    "529/982/247-25"
+    "172/868/097-25"
    ],
    "expect": {
     "returns": false
@@ -1061,7 +1061,7 @@
    "id": "cpf.isValid.0028",
    "fn": "cpf.isValid",
    "args": [
-    " 52998224725 "
+    " 17286809725 "
    ],
    "expect": {
     "returns": true
@@ -1081,7 +1081,7 @@
    "id": "cpf.isValid.0029",
    "fn": "cpf.isValid",
    "args": [
-    "　52998224725"
+    "　17286809725"
    ],
    "expect": {
     "returns": true
@@ -1101,7 +1101,7 @@
    "id": "cpf.isValid.0030",
    "fn": "cpf.isValid",
    "args": [
-    "529 98224725"
+    "172 86809725"
    ],
    "expect": {
     "returns": false
@@ -1121,7 +1121,7 @@
    "id": "cpf.isValid.0031",
    "fn": "cpf.isValid",
    "args": [
-    "５２９９８２２４７２５"
+    "１７２８６８０９７２５"
    ],
    "expect": {
     "returns": false
@@ -1161,7 +1161,7 @@
    "id": "cpf.isValid.0033",
    "fn": "cpf.isValid",
    "args": [
-    "52998224725                                                                                                                                                                                                                                                          "
+    "17286809725                                                                                                                                                                                                                                                          "
    ],
    "expect": {
     "returns": false
@@ -1181,7 +1181,7 @@
    "id": "cpf.isValid.0034",
    "fn": "cpf.isValid",
    "args": [
-    52998224725
+    17286809725
    ],
    "expect": {
     "returns": false
@@ -1201,7 +1201,7 @@
    "id": "cpf.isValid.0035",
    "fn": "cpf.isValid",
    "args": [
-    " 52998224725"
+    " 17286809725"
    ],
    "expect": {
     "returns": true
@@ -1221,7 +1221,7 @@
    "id": "cpf.isValid.0036",
    "fn": "cpf.isValid",
    "args": [
-    "52998224725"
+    "17286809725"
    ],
    "expect": {
     "returns": true
@@ -1241,7 +1241,7 @@
    "id": "cpf.isValid.0037",
    "fn": "cpf.isValid",
    "args": [
-    "﻿52998224725"
+    "﻿17286809725"
    ],
    "expect": {
     "returns": false
@@ -1261,7 +1261,7 @@
    "id": "cpf.isValid.0038",
    "fn": "cpf.isValid",
    "args": [
-    "\u001c52998224725"
+    "\u001c17286809725"
    ],
    "expect": {
     "returns": false
@@ -1281,7 +1281,7 @@
    "id": "cpf.isValid.0039",
    "fn": "cpf.isValid",
    "args": [
-    "52998224725                                                                                                                                                                                                                                                     "
+    "17286809725                                                                                                                                                                                                                                                     "
    ],
    "expect": {
     "returns": true
@@ -1301,7 +1301,7 @@
    "id": "cpf.isValid.0040",
    "fn": "cpf.isValid",
    "args": [
-    "52998224725                                                                                                                                                                                                                                                      "
+    "17286809725                                                                                                                                                                                                                                                      "
    ],
    "expect": {
     "returns": false
@@ -1341,7 +1341,7 @@
    "id": "cpf.parse.0002",
    "fn": "cpf.parse",
    "args": [
-    52998224725
+    17286809725
    ],
    "expect": {
     "error": {
@@ -1364,7 +1364,7 @@
    "id": "cpf.parse.0003",
    "fn": "cpf.parse",
    "args": [
-    "52998224725                                                                                                                                                                                                                                                          "
+    "17286809725                                                                                                                                                                                                                                                          "
    ],
    "expect": {
     "error": {
@@ -1387,10 +1387,10 @@
    "id": "cpf.parse.0004",
    "fn": "cpf.parse",
    "args": [
-    "529.982.247-25"
+    "172.868.097-25"
    ],
    "expect": {
-    "returns": "52998224725"
+    "returns": "17286809725"
    },
    "rules": [
     "cpf.R9"
@@ -1421,7 +1421,7 @@
    "id": "cpf.parse.0006",
    "fn": "cpf.parse",
    "args": [
-    "529982247"
+    "172868097"
    ],
    "expect": {
     "error": {
@@ -1441,7 +1441,7 @@
    "id": "cpf.parse.0007",
    "fn": "cpf.parse",
    "args": [
-    "529.982.247-2a"
+    "172.868.097-2a"
    ],
    "expect": {
     "error": {
@@ -1461,7 +1461,7 @@
    "id": "cpf.parse.0101",
    "fn": "cpf.parse",
    "args": [
-    "52998224725"
+    "17286809725"
    ],
    "options": {
     "mode": "strict"
@@ -1487,7 +1487,7 @@
    "id": "cpf.parse.0102",
    "fn": "cpf.parse",
    "args": [
-    "529.982é247-25"
+    "172.868é097-25"
    ],
    "expect": {
     "error": {
@@ -1507,7 +1507,7 @@
    "id": "cpf.parse.0103",
    "fn": "cpf.parse",
    "args": [
-    "529.982ा247-25"
+    "172.868ा097-25"
    ],
    "expect": {
     "error": {
@@ -1527,7 +1527,7 @@
    "id": "cpf.parse.0104",
    "fn": "cpf.parse",
    "args": [
-    "529.982²247-25"
+    "172.868²097-25"
    ],
    "expect": {
     "error": {
@@ -1547,7 +1547,7 @@
    "id": "cpf.parse.0105",
    "fn": "cpf.parse",
    "args": [
-    "529.982½247-25"
+    "172.868½097-25"
    ],
    "expect": {
     "error": {
@@ -1567,7 +1567,7 @@
    "id": "cpf.parse.0106",
    "fn": "cpf.parse",
    "args": [
-    "529.982Ⅻ247-25"
+    "172.868Ⅻ097-25"
    ],
    "expect": {
     "error": {
@@ -1587,7 +1587,7 @@
    "id": "cpf.parse.0107",
    "fn": "cpf.parse",
    "args": [
-    "529.982🙂247-25"
+    "172.868🙂097-25"
    ],
    "expect": {
     "error": {
@@ -1607,7 +1607,7 @@
    "id": "cpf.parse.0108",
    "fn": "cpf.parse",
    "args": [
-    "529.982﻿247-25"
+    "172.868﻿097-25"
    ],
    "expect": {
     "error": {
@@ -1627,7 +1627,7 @@
    "id": "cpf.parse.0109",
    "fn": "cpf.parse",
    "args": [
-    "529.982A247-25"
+    "172.868A097-25"
    ],
    "expect": {
     "error": {
@@ -1647,7 +1647,7 @@
    "id": "cpf.parse.0110",
    "fn": "cpf.parse",
    "args": [
-    "529.982.247-25                                                                                                                                                                                                                                                                 "
+    "172.868.097-25                                                                                                                                                                                                                                                                 "
    ],
    "expect": {
     "error": {

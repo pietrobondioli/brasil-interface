@@ -10,8 +10,8 @@ void main() {
     expect(pix_key.isValid('+5511987654321'), isTrue);
     expect(pix_key.getInfo('+5511987654321').type, 'phone');
     expect(pix_key.getInfo('pix@bcb.gov.br').type, 'email');
-    expect(pix_key.getInfo('52998224725').type, 'cpf');
-    expect(pix_key.getInfo('11222333000181').type, 'cnpj');
+    expect(pix_key.getInfo('17286809725').type, 'cpf');
+    expect(pix_key.getInfo('82694276000181').type, 'cnpj');
     expect(
       pix_key.getInfo('123e4567-e89b-42d3-a456-426614174000').type,
       'random',
