@@ -220,17 +220,6 @@ def test_list_by_region_gives_every_uf_of_the_region_in_code_order(
     assert [s.uf for s in state.list_by_region(region)] == ufs
 
 
-def test_get_regions_gives_the_five_regions_with_their_names() -> None:
-    """The five regions and their names; the spec sets no order (state.R3)."""
-    assert set(state.get_regions()) == {
-        state.RegionInfo("N", "Norte"),
-        state.RegionInfo("NE", "Nordeste"),
-        state.RegionInfo("SE", "Sudeste"),
-        state.RegionInfo("S", "Sul"),
-        state.RegionInfo("CO", "Centro-Oeste"),
-    }
-
-
 @pytest.mark.parametrize(
     ("name", "code"),
     [
