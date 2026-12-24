@@ -55,6 +55,8 @@ final class HttpTest extends TestCase
         yield 'an encoded dot segment' => ['https://api.example/%2e/b'];
         yield 'a port with a leading zero' => ['https://api.example:08'];
         yield 'a port above 65535' => ['https://api.example:65536'];
+        yield 'a bracketed host that is no IPv6 address' => ['http://[abc]:80'];
+        yield 'text after an IPv6 literal' => ['http://[::1]x:80'];
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('badBaseUrls')]

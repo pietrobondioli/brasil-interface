@@ -217,6 +217,7 @@ public class NetworkTests
     [InlineData("https://h.test/a/../b")]
     [InlineData("https://h.test/%2e/b")]
     [InlineData("https://h.test:08/")]
+    [InlineData("http://[::1]x:80")]
     public async Task AUserInfoBackslashDotSegmentOrHostPercentIsInvalidArgumentBeforeAnyRequest(string root)
     {
         using var script = new Script();
@@ -224,6 +225,13 @@ public class NetworkTests
         Assert.Equal((ApiErrorKind.InvalidArgument, "baseUrl"), (error.Kind, error.Field));
         Assert.DoesNotContain("secret", error.Message, StringComparison.Ordinal);
         Assert.Empty(script.Uris);
+    }
+
+    /// <summary>C# keeps System.Uri (C-NET-2): a bracketed host that is no IPv6 address fails in the caller's new Uri, before the client runs (DEC-350). The shared case reaches the client as a relative Uri, which is invalid_argument (Args.Url in the eval).</summary>
+    [Fact]
+    public void ABracketedHostThatIsNoIpv6AddressIsRefusedByUri()
+    {
+        Assert.Throws<UriFormatException>(() => new Uri("http://[abc]:80"));
     }
 
     /// <summary>A 429 or a 500 whose body stalls is decided by its status once the headers are in (DEC-340).</summary>

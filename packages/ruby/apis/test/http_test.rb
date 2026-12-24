@@ -304,7 +304,7 @@ class ApisHttpTest < Minitest::Test
     bases = [
       "http://user:secret@127.0.0.1:1", "http://@127.0.0.1:1", "http://127.0.0.1:1\\@127.0.0.2:1", "http://h/a\\b",
       "http://h/a/../b", "http://h/./b", "http://h/%2e%2E/b", "http://h:", "http://h:080", "http://h:65536",
-      "http://a%41.example:80", "http://[fe80::1%25eth0]:80"
+      "http://a%41.example:80", "http://[fe80::1%25eth0]:80", "http://[abc]:80", "http://[::1]x:80"
     ]
     bases.each do |base|
       error = failure_of { Http.client("f", "https://d", base_url: base) }
