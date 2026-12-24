@@ -25,7 +25,7 @@
     $page = 1
     do {
       try {
-        $list = Invoke-RestMethod "$api?per_page=100&page=$page" -UseBasicParsing
+        $list = Invoke-RestMethod "${api}?per_page=100&page=$page" -UseBasicParsing
       } catch {
         $code = if ($_.Exception.Response) { [int]$_.Exception.Response.StatusCode } else { 0 }
         if ($code -eq 403 -or $code -eq 429) { throw "brasili: GitHub API rate limit reached (60 requests an hour per IP without a token). $pin" }

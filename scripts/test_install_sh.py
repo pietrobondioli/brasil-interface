@@ -62,7 +62,7 @@ def install(tmp_path: Path, pages: list[bytes], *args: str) -> subprocess.Comple
             "HOME": str(tmp_path),
             "BRASILI_INSTALL_DIR": str(tmp_path / "bin"),
             "BRASILI_RELEASES_API": f"{base}/releases",
-            "BRASILI_DOWNLOAD_URL": f"{base}/download",
+            "BRASILI_DOWNLOAD_URL": base,
         }
         return subprocess.run(
             ["sh", str(INSTALL), *args], env=env, capture_output=True, text=True, timeout=60, check=False
