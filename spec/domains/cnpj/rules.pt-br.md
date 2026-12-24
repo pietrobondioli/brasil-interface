@@ -18,7 +18,7 @@ O CNPJ (Cadastro Nacional da Pessoa Jurídica) é o número da Receita Federal p
 
 O que as fontes **não** resolvem: o mapa de restos 0 e 1 como regra explícita (R5, R6), o significado dos dígitos nas posições 1-8 e 9-12 além do que dizem Q18, Q23 e Q24, se uma filial é a matriz hoje (a FAQ diz só que `0001` é a matriz na geração), e qualquer regra para dígitos todos iguais. Cada um está nos pontos em aberto abaixo.
 
-Citações erradas, não readicionar: `manual-dv-cnpj.pdf` (não encontrado nas páginas de publicação da Receita que alcançamos). O PDF do Serpro (`calculodvcnpjalfanaumerico.pdf`) não tem camada de texto e é uma impressão em PDF, de 2022, de uma planilha de cálculo, então nada nele é citado. As referências 1 a 4 da compilação secundária sobre CNPJ se apoiam em blogs e não são Tier 1.
+Citações erradas, não readicionar: `manual-dv-cnpj.pdf` (não encontrado nas páginas de publicação da Receita que alcançamos). O PDF do Serpro (`calculodvcnpjalfanaumerico.pdf`) é uma impressão em PDF, de 2022, de uma planilha de cálculo. A camada de texto lê com `pdftotext` (conferido em 2026-12-24), mas o arquivo não está salvo em `spec/evidence`, e nada nele é citado. As referências 1 a 4 da compilação secundária sobre CNPJ se apoiam em blogs e não são Tier 1.
 
 ## Funções
 
@@ -110,7 +110,7 @@ Exemplo no ramo r = 1 (`12.345.678/000A-08`, FAQ Q23/Q24):
 | `12.345.678/000A-08` | isValid | true | R1-R7 (r1 = 1 → 0) | official | `rfb-faq-cnpj-alfa` Q23/Q24 (lido do texto da FAQ) |
 | `00.000.000/E08G-12` | isValid | true | R5 (r1 = 10 → 1), R6 | secondary | `dr-a1`: CNPJ real, emitido em 31/07/2026. Não conferido com fonte Tier 1 |
 | `82.694.276/0001-81` | isValid | true | R8, R5 (r1 = 3), R6 (r2 = 10) | derived | calculado de R5, R6 |
-| `AA.345.678/0003-86` | isValid | true | R1-R7 | derived | calculado de R5, R6 (s1 = 366, r1 = 3 → 8; s2 = 412, r2 = 5 → 6). Não marcado como official: o texto da FAQ que lemos traz `29` (Pontos em aberto 1) |
+| `AA.345.678/0003-86` | isValid | true | R1-R7 | derived | calculado de R5, R6 (s1 = 366, r1 = 3 → 8; s2 = 412, r2 = 5 → 6). Não marcado como official: a FAQ impressa traz `29` para este número (Pontos em aberto 1) |
 | `12ABC34501DE35` | parse | `12ABC34501DE35` | R10 | convention | C-NORM-6 |
 | `12abc34501de35` | isValid | true | R3 (dobra para `12ABC34501DE35`) | convention | DEC-13, C-NORM-5 |
 | `12abc34501de35` | parse | `12ABC34501DE35` | R3, R10 | convention | DEC-13, C-NORM-5 |
@@ -132,7 +132,7 @@ Propriedades de ida e volta (C-SIG-3): para todo `x` em que `parse(x)` dá certo
 
 ## Pontos em aberto
 
-1. **Exemplo da FAQ `AA345678/0003-29` (Q23/Q24).** O texto da FAQ que lemos traz `29`. A regra dá `86` (s1 = 366, r1 = 3 → 8; s2 = 412, r2 = 5 → 6). A compilação secundária diz o contrário: a FAQ traz `86`, e uma leitura anterior de `-29` "estava errada". As duas leituras divergem sobre o texto impresso. A cópia salva da FAQ em PDF (baixada em 2026-12-20) tem camada de texto, mas as fontes usam IDs de glifo, e não há ferramenta de PDF instalada aqui, então o número impresso não pôde ser lido dela. Até a página impressa ser lida: não usar `AA.345.678/0003-86` como vetor `official`, e não usar o `-29` da FAQ como teste. Em aberto: a FAQ impressa mostra `29` ou `86`? Quem tiver OCR, ou a página impressa, resolve.
+1. **Exemplo da FAQ `AA345678/0003-29` (Q23/Q24).** A FAQ impressa traz `29`, e a regra dá `86` (s1 = 366, r1 = 3 → 8; s2 = 412, r2 = 5 → 6). A cópia salva da FAQ em PDF (baixada em 2026-12-20) tem camada de texto: o `pdftotext` lê `Ex1: AA345678/0003-29` na página 8 (conferido em 2026-12-24), e uma imagem renderizada dessa página mostra o mesmo. A compilação secundária diz que a FAQ traz `86`, e que uma leitura anterior de `-29` "estava errada". A página impressa não confirma isso. Os outros dois exemplos batem com a regra: `AA345678/000A-29` (Ex2) e `12.345.678/000A-08` (Ex3). Em aberto, e mais estreito: o Ex1 contradiz a fórmula da própria resposta da FAQ à Q14, enquanto Ex2 e Ex3 batem com ela. Só a Receita pode dizer se o Ex1 é erro de impressão. Até lá: não usar `AA.345.678/0003-86` como vetor `official`, pois a FAQ não o imprime, e não usar o `-29` da FAQ como teste.
 2. **Mapa dos restos 0 e 1 (R5, R6).** `dr-a1` dá r < 2 → 0, a regra numérica, e o exemplo da FAQ `12.345.678/000A-08` mostra r = 1 → 0. Nenhum texto Tier 1 que lemos mostra r = 0, o que impede o selo `official`. Em aberto: o texto da IN RFB 2.229/2024, ou o manual da Receita, traz o mapa?
 3. **Rótulo de proveniência.** A FAQ é Tier 1, mas é perguntas e respostas, não ato normativo. O ato normativo é a IN RFB 2.229/2024, que temos só como fonte citada. O catálogo mantém `consensus`. Em aberto: a FAQ conta como `official` para R1-R4, ou a IN deve ser lida antes?
 4. **Dígitos todos iguais.** Nenhuma fonte traz regra para CNPJ. A regra R5 do CPF vem de `dr-a1` e não se aplica ao CNPJ. A aritmética aceita `00000000000000` e `11111111111180`. Em aberto: aceitar dígitos todos iguais (sem regra), ou rejeitá-los como faz o CPF R5? Não entra como regra até decidir.

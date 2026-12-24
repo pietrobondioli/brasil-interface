@@ -18,7 +18,7 @@ The CNPJ (Cadastro Nacional da Pessoa Jurídica) is the Receita Federal number f
 
 What the sources do **not** settle: the remainder map for r = 0 and r = 1 as an explicit rule (R5, R6), the meaning of the digits in positions 1-8 and 9-12 beyond what Q18, Q23 and Q24 say, whether a branch is the head office today (the FAQ says only that `0001` is the head office when issued), and any rule for all-same digits. Each is an open point below.
 
-Wrong citations, do not re-add: `manual-dv-cnpj.pdf` (not found on the Receita publication pages we reached). The Serpro DV PDF (`calculodvcnpjalfanaumerico.pdf`) has no text layer and is a 2022 print-to-PDF of a calculation sheet, so nothing in it is cited. The secondary compilation's CNPJ references 1 to 4 rest on blogs and are not Tier 1.
+Wrong citations, do not re-add: `manual-dv-cnpj.pdf` (not found on the Receita publication pages we reached). The Serpro DV PDF (`calculodvcnpjalfanaumerico.pdf`) is a 2022 print-to-PDF of a calculation sheet. Its text layer reads with `pdftotext` (checked 2026-12-24), but the file is not saved in `spec/evidence`, and nothing in it is cited. The secondary compilation's CNPJ references 1 to 4 rest on blogs and are not Tier 1.
 
 ## Functions
 
@@ -110,7 +110,7 @@ Worked example on the r = 1 branch (`12.345.678/000A-08`, FAQ Q23/Q24):
 | `12.345.678/000A-08` | isValid | true | R1-R7 (r1 = 1 → 0) | official | `rfb-faq-cnpj-alfa` Q23/Q24 (read from the FAQ text) |
 | `00.000.000/E08G-12` | isValid | true | R5 (r1 = 10 → 1), R6 | secondary | `dr-a1`: real CNPJ, issued 31/07/2026. Not checked against a Tier 1 source |
 | `82.694.276/0001-81` | isValid | true | R8, R5 (r1 = 3), R6 (r2 = 10) | derived | computed from R5, R6 |
-| `AA.345.678/0003-86` | isValid | true | R1-R7 | derived | computed from R5, R6 (s1 = 366, r1 = 3 → 8; s2 = 412, r2 = 5 → 6). Not labelled official: the FAQ text we read prints `29` (Open points 1) |
+| `AA.345.678/0003-86` | isValid | true | R1-R7 | derived | computed from R5, R6 (s1 = 366, r1 = 3 → 8; s2 = 412, r2 = 5 → 6). Not labelled official: the printed FAQ shows `29` for this number (Open points 1) |
 | `12ABC34501DE35` | parse | `12ABC34501DE35` | R10 | convention | C-NORM-6 |
 | `12abc34501de35` | isValid | true | R3 (folds to `12ABC34501DE35`) | convention | DEC-13, C-NORM-5 |
 | `12abc34501de35` | parse | `12ABC34501DE35` | R3, R10 | convention | DEC-13, C-NORM-5 |
@@ -132,7 +132,7 @@ Round-trip properties (C-SIG-3): for every `x` with `parse(x)` ok, `parse(format
 
 ## Open points
 
-1. **FAQ example `AA345678/0003-29` (Q23/Q24).** The FAQ text we read prints `29`. The rule gives `86` (s1 = 366, r1 = 3 → 8; s2 = 412, r2 = 5 → 6). The secondary compilation says the opposite: the FAQ prints `86`, and an earlier `-29` reading "was wrong". The two readings disagree about the printed text. The saved FAQ PDF (fetched 2026-12-20) has a text layer, but its fonts use glyph IDs, and no PDF text tool is installed here, so the printed number could not be read from it. Until the printed page is read: do not use `AA.345.678/0003-86` as an `official` vector, and do not use the FAQ `-29` as a test either. Open: does the printed FAQ show `29` or `86`? A reader with OCR, or the printed page, can settle it.
+1. **FAQ example `AA345678/0003-29` (Q23/Q24).** The printed FAQ shows `29`, and the rule gives `86` (s1 = 366, r1 = 3 → 8; s2 = 412, r2 = 5 → 6). The saved FAQ PDF (fetched 2026-12-20) has a text layer: `pdftotext` reads `Ex1: AA345678/0003-29` on page 8 (checked 2026-12-24), and a rendered image of that page shows the same. The secondary compilation says the FAQ prints `86`, and that an earlier `-29` reading "was wrong". The printed page does not support that. Two other examples agree with the rule: `AA345678/000A-29` (Ex2) and `12.345.678/000A-08` (Ex3). Open, and narrower: Ex1 contradicts the formula in the FAQ's own answer to Q14, while Ex2 and Ex3 agree with it. Only Receita can say whether Ex1 is a printing error. Until then: do not use `AA.345.678/0003-86` as an `official` vector, since the FAQ does not print it, and do not use the FAQ `-29` as a test either.
 2. **Remainder 0 and 1 map (R5, R6).** `dr-a1` gives r < 2 → 0, the numeric rule, and the FAQ example `12.345.678/000A-08` shows r = 1 → 0. No Tier 1 text we read shows r = 0, which blocks the `official` label. Open: does the IN RFB 2.229/2024 text, or the Receita manual, state the map?
 3. **Provenance label.** The FAQ is Tier 1, but it is a Q&A, not a normative act. The normative act is IN RFB 2.229/2024, which we have only as a cited source. Catalog keeps `consensus`. Open: does the FAQ count as `official` for R1-R4, or should the IN be read first?
 4. **All-same digits.** No source states a rule for CNPJ. The CPF rule R5 comes from `dr-a1` and does not carry over to CNPJ. Arithmetic accepts `00000000000000` and `11111111111180`. Open: accept all-same digits (no rule), or reject them as CPF R5 does? Not added as a rule until decided.
