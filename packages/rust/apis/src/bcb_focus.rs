@@ -79,8 +79,10 @@ fn indicator_of(value: &str) -> Result<&str, ApiError> {
     let refused =
         |kind, message| ApiError::refused(kind, FUNCTION, "indicator", "bcbFocus.R1", message);
     if !text::within_cap(value) {
-        let message = "indicator has more than 256 code points";
-        return Err(refused(ApiErrorKind::InvalidInput, message));
+        return Err(refused(
+            ApiErrorKind::InvalidArgument,
+            "indicator has more than 256 code points",
+        ));
     }
     let trimmed = value.trim();
     if trimmed.is_empty() {
@@ -177,7 +179,7 @@ mod tests {
         let long = format!("{}x", " ".repeat(256));
         assert_eq!(
             indicator_of(&long).unwrap_err().kind,
-            ApiErrorKind::InvalidInput
+            ApiErrorKind::InvalidArgument
         );
     }
 

@@ -160,7 +160,7 @@ public class CepTests
         Assert.Equal("cep.R1", over.Rule);
 
         BrasilInterfaceApiException missing = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetAddressInfoAsync((string?)null, (Cep.GetAddressInfoOptions?)null, fake.Http));
-        Assert.Equal("cep.R1", missing.Rule);
+        Assert.Equal("C-NORM-1", missing.Rule);
     }
 
     [Fact]
@@ -190,7 +190,7 @@ public class CepTests
     public async Task ABadCepOrProviderIsCheckedBeforeAnyRequest()
     {
         using var script = new Script();
-        foreach ((string? cep, string rule) in new (string?, string)[] { (null, "cep.R1"), ("1310100", "cep.R1"), ("0131a100", "cep.R3"), ("01001\t000", "cep.R2") })
+        foreach ((string? cep, string rule) in new (string?, string)[] { (null, "C-NORM-1"), ("1310100", "cep.R1"), ("0131a100", "cep.R3"), ("01001\t000", "cep.R2") })
         {
             BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetAddressInfoAsync(cep, null, script.Http));
             Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
@@ -230,7 +230,18 @@ public class CepTests
         BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetInfoByAddressAsync("SP", null, "Paulista", null, script.Http));
         Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
         Assert.Equal("city", error.Field);
-        Assert.Equal("cep.R13", error.Rule);
+        Assert.Equal("C-NORM-1", error.Rule);
+        Assert.Empty(script.Uris);
+    }
+
+    [Fact]
+    public async Task ANullCepIsInvalidInputBeforeAnyRequest()
+    {
+        using var script = new Script();
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetAddressInfoAsync(null, null, script.Http));
+        Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
+        Assert.Equal("cep", error.Field);
+        Assert.Equal("C-NORM-1", error.Rule);
         Assert.Empty(script.Uris);
     }
 

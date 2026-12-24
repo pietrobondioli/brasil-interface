@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:brasil_interface_apis/src/errors.dart';
 
@@ -13,31 +14,43 @@ const Duration _longest = Duration(milliseconds: 2147483647);
 
 /// Waits before the first and the second retry (C-NET-3).
 const List<Duration> _waits = [Duration(seconds: 1), Duration(seconds: 2)];
-// Printable ASCII without `?` and `#`: the path is added at the end (C-NET-2).
-final RegExp _urlText = RegExp(r'^[!"$->@-~]+$');
+// Printable ASCII without `?`, `#` and `\`: the path is added at the end
+// (C-NET-2).
+final RegExp _urlText = RegExp(r'^[!"$->@-\[\]-~]+$');
+// A port: 1 to 5 digits with no leading zero (DEC-350). Its value is checked
+// against 65535 where it is read.
+final RegExp _portText = RegExp(r'^[1-9][0-9]{0,4}$');
+// A dot segment, written with `.` or with `%2e` for each dot (DEC-348).
+final RegExp _dotSegment = RegExp(r'^(?:\.|%2[eE]){1,2}$');
 // Not only spaces, and no line break, which would start another header.
 final RegExp _agentText = RegExp(r'^ *[!-~][ -~]*$');
 const List<String> _schemes = ['http', 'https'];
 const List<int> _retryStatus = [502, 503, 504];
-// A longer number does not fit a Duration, and no server means it.
-final RegExp _seconds = RegExp(r'^[0-9]{1,12}$');
+// Digits only. A count above the cap gives no wait (DEC-343).
+final RegExp _seconds = RegExp(r'^[0-9]+$');
+const int _maxWait = 2147483647; // seconds: the cap of DEC-343
+const int _maxBody = 10485760; // bytes, before decoding: DEC-340
 const List<String> _months = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', //
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', //
 ];
 
-/// The three forms of an HTTP date (RFC 9110, section 5.6.7).
+const _shortDay = 'Mon|Tue|Wed|Thu|Fri|Sat|Sun';
+const _longDay = 'Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday';
+
+/// The three forms of an HTTP date (RFC 9110, section 5.6.7). The weekday is
+/// one of the seven names (DEC-344).
 final List<RegExp> _httpDates = [
   RegExp(
-    '^[A-Z][a-z]{2}, (?<day>[0-9]{2}) (?<month>[A-Z][a-z]{2}) '
+    '^(?:$_shortDay), (?<day>[0-9]{2}) (?<month>[A-Z][a-z]{2}) '
     r'(?<year>[0-9]{4}) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) GMT$',
   ),
   RegExp(
-    '^[A-Z][a-z]{5,8}, (?<day>[0-9]{2})-(?<month>[A-Z][a-z]{2})'
+    '^(?:$_longDay), (?<day>[0-9]{2})-(?<month>[A-Z][a-z]{2})'
     r'-(?<year>[0-9]{2}) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) GMT$',
   ),
   RegExp(
-    '^[A-Z][a-z]{2} (?<month>[A-Z][a-z]{2}) (?<day>[ 0-9][0-9]) '
+    '^(?:$_shortDay) (?<month>[A-Z][a-z]{2}) (?<day>[ 0-9][0-9]) '
     r'(?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) (?<year>[0-9]{4})$',
   ),
 ];
@@ -97,8 +110,7 @@ Client clientOf(
       !_urlText.hasMatch(url) ||
       !_schemes.contains(root.scheme) ||
       root.host.isEmpty ||
-      root.port < 1 ||
-      root.port > 65535) {
+      _refusedAuthority(url)) {
     throw badArgument(
       fn,
       'baseUrl',
@@ -123,20 +135,42 @@ Client clientOf(
   );
 }
 
+/// Whether [url] has user info, a `%` in its authority, a port the spec does
+/// not allow, or a dot segment in its path (C-NET-2, DEC-348, DEC-350). Called
+/// once the scheme and host are known, so the URL has its `//`.
+bool _refusedAuthority(String url) {
+  final parts = url.substring(url.indexOf('//') + 2).split('/');
+  final authority = parts.first;
+  if (authority.contains('@') || authority.contains('%')) return true;
+  if (parts.skip(1).any(_dotSegment.hasMatch)) return true;
+  // The port follows the last colon, unless that colon is inside `[...]`.
+  final colon = authority.lastIndexOf(':');
+  if (colon < 0 || colon < authority.lastIndexOf(']')) return false;
+  final port = authority.substring(colon + 1);
+  return !_portText.hasMatch(port) || int.parse(port) > 65535;
+}
+
 /// The wait a `Retry-After` header asks for (C-NET-3): seconds, or an HTTP date
 /// that gives zero when it is in the past. Null for text in neither form, or
 /// for a date that does not exist.
 Duration? retryAfterOf(String header) {
   final text = header.replaceAll(RegExp(r'^[ \t]+|[ \t]+$'), '');
-  if (_seconds.hasMatch(text)) return Duration(seconds: int.parse(text));
+  if (_seconds.hasMatch(text)) {
+    final count = BigInt.parse(text); // BigInt: a long count does not overflow
+    return count > BigInt.from(_maxWait)
+        ? null
+        : Duration(seconds: count.toInt());
+  }
   final now = DateTime.now();
   for (final form in _httpDates) {
     final match = form.firstMatch(text);
     if (match == null) continue;
     final at = _instantOf(match, now.toUtc().year);
     if (at == null) return null;
-    final wait = at.difference(now);
-    return wait.isNegative ? Duration.zero : wait;
+    // Whole seconds, rounded as the other clients round (DEC-343).
+    final seconds = (at.difference(now).inMilliseconds / 1000).round();
+    if (seconds > _maxWait) return null;
+    return Duration(seconds: seconds < 0 ? 0 : seconds);
   }
   return null;
 }
@@ -188,19 +222,36 @@ BrasilInterfaceApiException mismatch(String fn) {
 typedef Refusal = ({String field, String rule});
 
 /// One request, with no retry. A 429 raises here; any other status comes back.
-Future<Reply> _request(Client c, String path) async {
+/// The exchange runs in a guarded zone: bytes the server sends after a reply
+/// make the HTTP client fail outside this call, and that error must not end
+/// the process (DEC-340). The zone error waits one event turn, so a reply that
+/// came in the same packet is delivered first. The first outcome wins.
+Future<Reply> _request(Client c, String path) {
   final http = HttpClient();
-  try {
-    return await _exchange(http, c, path).timeout(c.timeout);
-  } on BrasilInterfaceApiException {
-    rethrow;
-  } on TimeoutException {
-    throw _error(ErrorKind.timeout, c.fn, 'C-ERR-2', 'timeout');
-  } on Object {
-    throw _error(ErrorKind.network, c.fn, 'C-ERR-2', 'network');
-  } finally {
-    http.close(force: true);
+  final done = Completer<Reply>();
+  void abort(Object error) {
+    if (!done.isCompleted) done.completeError(_failureOf(c, error));
   }
+
+  unawaited(
+    runZonedGuarded(
+      () => _exchange(
+        http,
+        c,
+        path,
+      ).timeout(c.timeout).then<void>(done.complete, onError: abort),
+      (error, _) => Timer.run(() => abort(error)),
+    ),
+  );
+  return done.future.whenComplete(() => http.close(force: true));
+}
+
+BrasilInterfaceApiException _failureOf(Client c, Object error) {
+  if (error is BrasilInterfaceApiException) return error;
+  if (error is TimeoutException) {
+    return _error(ErrorKind.timeout, c.fn, 'C-ERR-2', 'timeout');
+  }
+  return _error(ErrorKind.network, c.fn, 'C-ERR-2', 'network');
 }
 
 Future<Reply> _exchange(HttpClient http, Client c, String path) async {
@@ -221,10 +272,35 @@ Future<Reply> _exchange(HttpClient http, Client c, String path) async {
       retryAfter: retryAfterOf(header),
     );
   }
-  final text = await response
-      .transform(const Utf8Decoder(allowMalformed: true))
-      .join();
-  return Reply(status: response.statusCode, text: text);
+  final status = response.statusCode;
+  // Only a 2xx or 404 body is read (DEC-340), and it must be UTF-8 (DEC-341).
+  if (!((status >= 200 && status < 300) || status == 404)) {
+    return Reply(status: status, text: '');
+  }
+  final bytes = BytesBuilder(copy: false);
+  await for (final chunk in response) {
+    bytes.add(chunk);
+    if (bytes.length > _maxBody) {
+      throw _error(
+        ErrorKind.upstream,
+        c.fn,
+        'C-ERR-2',
+        'the body is over 10 MiB',
+      );
+    }
+  }
+  final raw = bytes.takeBytes();
+  // utf8.decode drops a leading byte order mark. DEC-341 keeps it as U+FEFF,
+  // so the body is not JSON and is upstream.
+  final bom =
+      raw.length >= 3 && raw[0] == 0xef && raw[1] == 0xbb && raw[2] == 0xbf;
+  final String text;
+  try {
+    text = (bom ? '\uFEFF' : '') + utf8.decode(raw);
+  } on FormatException {
+    throw _error(ErrorKind.upstream, c.fn, 'C-ERR-2', 'the body is not UTF-8');
+  }
+  return Reply(status: status, text: text);
 }
 
 /// GET with the C-NET-3 retries. Gives a 2xx or 404 reply, and raises for

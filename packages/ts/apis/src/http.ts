@@ -33,19 +33,39 @@ const LONGEST_TIMER = 2_147_483_647;
 /** Waits before the first and the second retry (C-NET-3). */
 const WAITS = [1000, 2000];
 const RETRY_STATUS = [502, 503, 504];
-/** `URL` alone also takes `https:host`, `https:///host`, spaces and line breaks. The path goes at the end: no `?` or `#`. */
-const WEB_ROOT = /^https?:\/\/(?![/?#])[!"$->@-~]+$/iu;
+/** The longest wait a `Retry-After` gives, in seconds (DEC-343). */
+const MAX_WAIT = 2_147_483_647;
+/** The most body bytes a 2xx reply may have (DEC-340). */
+const MAX_BODY = 10 * 1024 * 1024;
+/**
+ * `URL` alone also takes `https:host`, `https:///host`, spaces and line breaks. The path goes at the end: no `?`, `#` or
+ * backslash (DEC-348). The characters are written out, not as ranges, and there is no `i` flag: it folds U+017F and
+ * U+212A into ASCII (DEC-349).
+ */
+const WEB_ROOT =
+  /^[hH][tT][tT][pP][sS]?:\/\/(?![/?#])[!"$%&'()*+,\-./0-9:;<=>@A-Z\[\]^_`a-z{|}~]+$/u;
+/** A path segment that names its parent or itself, with or without percent-encoding (DEC-348). */
+const DOT_SEGMENT = /^(?:\.|%2e){1,2}$/iu;
+/** A port is 1 to 5 digits with no leading zero (DEC-350). */
+const PORT = /^[1-9][0-9]{0,4}$/u;
+/** The text after the last `:` of an authority: a port, or the end of a bracketed IPv6 host. */
+const AFTER_COLON = /:(?<port>[^:\]]*)$/u;
 /** Printable ASCII and not only spaces: a line break would start another header. */
 const USER_AGENT = /^ *[!-~][ -~]*$/u;
 const FINAL_SLASH = /\/$/u;
 const SECONDS = /^[0-9]+$/u;
 const SPACES_AROUND = /^[ \t]+|(?<![ \t])[ \t]+$/gu; // the lookbehind keeps a long run inside linear
 /** The three formats of RFC 9110, section 5.6.7: `Sun, 06 Nov 1994`, `Sunday, 06-Nov-94` and `Sun Nov  6 ... 1994`. */
+const DAY = "(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)";
+const LONG_DAY = "(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)";
+const MONTH = "(?<month>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)";
+const CLOCK = "(?<time>(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9])";
 const HTTP_DATES = [
-  /^[A-Z][a-z]{2}, (?<day>[0-9]{2}) (?<month>[A-Z][a-z]{2}) (?<year>[0-9]{4}) (?<time>[0-9:]{8}) GMT$/u,
-  /^[A-Z][a-z]{5,8}, (?<day>[0-9]{2})-(?<month>[A-Z][a-z]{2})-(?<year>[0-9]{2}) (?<time>[0-9:]{8}) GMT$/u,
-  /^[A-Z][a-z]{2} (?<month>[A-Z][a-z]{2}) (?<day>[ 0-9][0-9]) (?<time>[0-9:]{8}) (?<year>[0-9]{4})$/u,
+  new RegExp(`^${DAY}, (?<day>[0-9]{2}) ${MONTH} (?<year>[0-9]{4}) ${CLOCK} GMT$`, "u"),
+  new RegExp(`^${LONG_DAY}, (?<day>[0-9]{2})-${MONTH}-(?<year>[0-9]{2}) ${CLOCK} GMT$`, "u"),
+  new RegExp(`^${DAY} ${MONTH} (?<day>[ 0-9][0-9]) ${CLOCK} (?<year>[0-9]{4})$`, "u"),
 ];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** The client for a call, or `invalid_argument` for an option it does not have or a bad value (C-OPT-1). */
 export function clientOf(fn: string, defaultUrl: string, options?: ClientOptions | null): Client {
@@ -79,13 +99,33 @@ export function clientOf(fn: string, defaultUrl: string, options?: ClientOptions
       "timeout must be a whole number of milliseconds above 0",
     );
   }
-  if (!(WEB_ROOT.test(baseUrl) && URL.canParse(baseUrl)) || new URL(baseUrl).port === "0") {
+  if (
+    !(WEB_ROOT.test(baseUrl) && URL.canParse(baseUrl) && namesOneHost(baseUrl)) ||
+    new URL(baseUrl).port === "0"
+  ) {
     throw badArgument(fn, "baseUrl", "C-NET-2", "baseUrl must be an absolute http or https URL");
   }
   if (!USER_AGENT.test(userAgent)) {
     throw badArgument(fn, "userAgent", "C-NET-2", "userAgent must be printable ASCII");
   }
   return { fn, baseUrl: baseUrl.replace(FINAL_SLASH, ""), timeout, userAgent };
+}
+
+/**
+ * False for user info, a `%` in the host, a port that is empty, has a leading zero or is not a number, and a dot
+ * segment in the path. Each is refused before any request, and the message never shows the user info (DEC-348, DEC-350).
+ */
+function namesOneHost(baseUrl: string): boolean {
+  const rest = baseUrl.slice(baseUrl.indexOf("//") + 2);
+  const [authority = "", ...path] = rest.split("/");
+  if (authority.includes("@") || authority.includes("%")) {
+    return false;
+  }
+  const port = AFTER_COLON.exec(authority)?.groups?.["port"];
+  if (port !== undefined && (!PORT.test(port) || Number(port) > 65_535)) {
+    return false;
+  }
+  return !path.some((segment) => DOT_SEGMENT.test(segment));
 }
 
 /** A two-digit year is in this century, or in the last one when that would be over 50 years ahead (C-NET-3). */
@@ -95,21 +135,42 @@ function fullYear(year: string): number {
   return near > now + 50 ? near - 100 : near;
 }
 
-/** The instant of an HTTP date, or NaN for any other text. */
+/** The instant of an HTTP date that names a real day, or NaN for any other text (C-NET-3, DEC-344). */
 function httpDate(text: string): number {
-  const { day, month, year, time } =
-    HTTP_DATES.map((form) => form.exec(text)?.groups).find((found) => found !== undefined) ?? {};
-  return Date.parse(`${day} ${month} ${year?.length === 2 ? fullYear(year) : year} ${time} GMT`);
+  const found = HTTP_DATES.map((form) => form.exec(text)?.groups).find((g) => g !== undefined);
+  if (found === undefined) {
+    return Number.NaN;
+  }
+  // The regexes above name every group, so these are all set.
+  const { day, month, year, time } = found as Record<"day" | "month" | "year" | "time", string>;
+  const [hour, minute, second] = time.split(":").map(Number) as [number, number, number];
+  const full = year.length === 2 ? fullYear(year) : Number(year);
+  const monthIndex = MONTHS.indexOf(month);
+  // setUTCFullYear keeps years 0 to 99 as they are; Date.UTC would read them as 1900 to 1999.
+  const when = new Date(0);
+  when.setUTCFullYear(full, monthIndex, Number(day));
+  when.setUTCHours(hour, minute, second, 0);
+  // A day the month does not have rolls over, so the date must read back as it was written.
+  const real =
+    when.getUTCFullYear() === full &&
+    when.getUTCMonth() === monthIndex &&
+    when.getUTCDate() === Number(day);
+  return real ? when.getTime() : Number.NaN;
 }
 
-/** Milliseconds a `Retry-After` header asks for, or null for one in neither of its two forms (C-NET-3). */
+/** Seconds a `Retry-After` header asks for: null for neither form, or a wait over MAX_WAIT (C-NET-3, DEC-343). */
 export function retryAfterOf(header: string): number | null {
   const text = header.replace(SPACES_AROUND, "");
   if (SECONDS.test(text)) {
-    return Number(text) * 1000;
+    const seconds = Number(text);
+    return seconds <= MAX_WAIT ? seconds : null;
   }
-  const wait = httpDate(text) - Date.now();
-  return Number.isNaN(wait) ? null : Math.max(0, wait);
+  const when = httpDate(text);
+  if (Number.isNaN(when)) {
+    return null;
+  }
+  const seconds = Math.max(0, Math.round((when - Date.now()) / 1000));
+  return seconds <= MAX_WAIT ? seconds : null;
 }
 
 /** One request, with no retry. A 429 raises here; any other status comes back. */
@@ -129,13 +190,49 @@ async function request(client: Client, path: string): Promise<Reply> {
         retryAfter,
       });
     }
-    return { status: response.status, text: await response.text() };
+    const { status } = response;
+    if (status !== 404 && !(status >= 200 && status < 300)) {
+      // Only a 2xx or 404 body is read (DEC-340): a 404 can carry the reason (bcbSgs R6, R7). Another status is decided by its status alone.
+      await response.body?.cancel();
+      return { status, text: "" };
+    }
+    return { status, text: await bodyOf(fn, response) };
   } catch (error) {
     if (error instanceof BrasilInterfaceApiError) {
       throw error;
     }
     const kind = signal.aborted ? "timeout" : "network";
     throw new BrasilInterfaceApiError(kind, fn, `${fn}: ${kind}`, {
+      rule: "C-ERR-2",
+      cause: error,
+    });
+  }
+}
+
+/** The text of a 2xx reply: at most MAX_BODY bytes (DEC-340), and valid UTF-8 only (DEC-341), else upstream. */
+async function bodyOf(fn: string, response: Response): Promise<string> {
+  const reader = response.body?.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (
+    let part = await reader?.read();
+    part !== undefined && !part.done;
+    part = await reader?.read()
+  ) {
+    size += part.value.byteLength;
+    if (size > MAX_BODY) {
+      await reader?.cancel();
+      throw new BrasilInterfaceApiError("upstream", fn, `${fn}: the reply is over 10 MiB`, {
+        rule: "C-ERR-2",
+      });
+    }
+    chunks.push(part.value);
+  }
+  try {
+    // A byte order mark stays in the text (DEC-341), so a body that starts with one does not parse.
+    return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(Buffer.concat(chunks));
+  } catch (error) {
+    throw new BrasilInterfaceApiError("upstream", fn, `${fn}: the reply is not UTF-8`, {
       rule: "C-ERR-2",
       cause: error,
     });

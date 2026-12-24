@@ -91,11 +91,11 @@ public class BcbPtaxTests
     }
 
     [Fact]
-    public async Task ACurrencyOver256CodePointsIsInvalidInput()
+    public async Task ACurrencyOver256CodePointsIsInvalidArgument()
     {
         using var script = new Script();
         BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BcbPtax.GetRateAsync(new string('A', 257), "2024-03-15", null, script.Http));
-        Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
+        Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
     }
 
     [Theory]

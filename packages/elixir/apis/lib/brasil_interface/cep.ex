@@ -121,27 +121,32 @@ defmodule BrasilInterface.Cep do
   # The CEP without its separators, 8 ASCII digits, or invalid_input before any request. Over 256
   # code points is R1; a symbol is R2, a letter R3, and any other wrong shape R1 (cep.R1 to R3).
   defp cep_key(fun, value) do
-    if Text.over_cap?(value) do
-      {:error, Error.bad_input(fun, "cep", "cep.R1", "#{fun}: cep is over 256 code points")}
-    else
-      key =
-        value
-        |> Text.trim()
-        |> String.replace(~r/[.\- ]/, "")
+    cond do
+      Text.over_cap?(value) ->
+        {:error, Error.bad_input(fun, "cep", "cep.R1", "#{fun}: cep is over 256 code points")}
 
-      cond do
-        Regex.match?(~r/\A[0-9]{8}\z/, key) ->
-          {:ok, key}
+      not is_binary(value) or not String.valid?(value) ->
+        {:error, Error.bad_input(fun, "cep", "C-NORM-1", "#{fun}: cep is not valid text")}
 
-        Regex.match?(~r/[^A-Za-z0-9]/, key) ->
-          {:error, Error.bad_input(fun, "cep", "cep.R2", "#{fun}: cep has a symbol")}
+      true ->
+        key =
+          value
+          |> Text.trim()
+          |> String.replace(~r/[.\- ]/, "")
 
-        Regex.match?(~r/[A-Za-z]/, key) ->
-          {:error, Error.bad_input(fun, "cep", "cep.R3", "#{fun}: cep has a letter")}
+        cond do
+          Regex.match?(~r/\A[0-9]{8}\z/, key) ->
+            {:ok, key}
 
-        true ->
-          {:error, Error.bad_input(fun, "cep", "cep.R1", "#{fun}: cep is not 8 digits")}
-      end
+          Regex.match?(~r/[^A-Za-z0-9]/, key) ->
+            {:error, Error.bad_input(fun, "cep", "cep.R2", "#{fun}: cep has a symbol")}
+
+          Regex.match?(~r/[A-Za-z]/, key) ->
+            {:error, Error.bad_input(fun, "cep", "cep.R3", "#{fun}: cep has a letter")}
+
+          true ->
+            {:error, Error.bad_input(fun, "cep", "cep.R1", "#{fun}: cep is not 8 digits")}
+        end
     end
   end
 
@@ -190,14 +195,26 @@ defmodule BrasilInterface.Cep do
   end
 
   # A city or street once trimmed: at least 3 characters, valid UTF-8 (cep.R13). Else invalid_input.
+  # Over 256 code points is invalid_input too, under cep.R13, before the trim (DEC-345).
   defp term_of(fun, field, value) do
-    term = Text.trim(value)
-
-    if String.valid?(term) and length(String.codepoints(term)) >= 3,
-      do: {:ok, term},
-      else:
+    cond do
+      Text.over_cap?(value) ->
         {:error,
-         Error.bad_input(fun, field, "cep.R13", "#{fun}: #{field} has fewer than 3 characters")}
+         Error.bad_input(fun, field, "cep.R13", "#{fun}: #{field} is over 256 code points")}
+
+      not is_binary(value) or not String.valid?(value) ->
+        {:error, Error.bad_input(fun, field, "C-NORM-1", "#{fun}: #{field} is not valid text")}
+
+      true ->
+        trimmed = Text.trim(value)
+
+        if length(String.codepoints(trimmed)) < 3 do
+          {:error,
+           Error.bad_input(fun, field, "cep.R13", "#{fun}: #{field} has fewer than 3 characters")}
+        else
+          {:ok, trimmed}
+        end
+    end
   end
 
   defp encode(term), do: URI.encode(term, &URI.char_unreserved?/1)

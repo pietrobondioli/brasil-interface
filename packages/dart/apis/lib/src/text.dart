@@ -36,10 +36,10 @@ String trim(String s) {
   return String.fromCharCodes(runes.sublist(start, end));
 }
 
-/// [s] itself when it has at most 256 code points, counted before [trim]
-/// (C-NORM-8). Otherwise [kind] (`invalid_argument` by default) naming [field]
-/// and [rule], the domain's R1. A string that is not well-formed is
-/// `invalid_input` (C-NORM-1).
+/// [s] itself when it has at most 256 code points, counted before [trim]. A
+/// longer value is [kind] (`invalid_argument` by default) naming [rule], the
+/// domain's rule for the parameter (DEC-345). A string that is not well-formed
+/// is `invalid_input` (C-NORM-1).
 String underCap(
   String fn,
   String field,
@@ -84,7 +84,7 @@ String ufOf(String fn, String value) {
 
 /// The seven-digit code of [value] (ibge.R2), or `invalid_argument`.
 String codeOf(String fn, String value) {
-  final code = trim(value);
+  final code = trim(underCap(fn, 'code', value, rule: 'ibge.R2'));
   if (!_sevenDigits.hasMatch(code)) {
     throw badArgument(fn, 'code', 'ibge.R2', 'code is not 7 digits');
   }

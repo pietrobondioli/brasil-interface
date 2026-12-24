@@ -95,11 +95,11 @@ public class BcbFocusTests
     }
 
     [Fact]
-    public async Task AnIndicatorOver256CodePointsIsInvalidInput()
+    public async Task AnIndicatorOver256CodePointsIsInvalidArgument()
     {
         using var script = new Script();
         BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BcbFocus.GetExpectationsAsync(new string('x', 257), null, script.Http));
-        Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
+        Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
     }
 
     [Theory]

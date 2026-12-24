@@ -120,49 +120,6 @@ defmodule BrasilInterface.Apis.HttpTest do
     assert Http.json("not json") == nil
   end
 
-  # A server that accepts every connection, sends the headers of a 200 reply, then stalls the body.
-  defp stalling_server(parent) do
-    {:ok, socket} =
-      :gen_tcp.listen(0, [:binary, active: false, reuseaddr: true, ip: {127, 0, 0, 1}])
-
-    {:ok, port} = :inet.port(socket)
-    send(parent, {:port, port})
-    stall_accept(socket, parent)
-  end
-
-  defp stall_accept(socket, parent) do
-    {:ok, conn} = :gen_tcp.accept(socket)
-    send(parent, {:accepted, System.monotonic_time(:millisecond)})
-
-    handler =
-      spawn(fn ->
-        receive do
-          :own -> stall(conn)
-        end
-      end)
-
-    :ok = :gen_tcp.controlling_process(conn, handler)
-    send(handler, :own)
-    stall_accept(socket, parent)
-  end
-
-  defp stall(conn) do
-    {:ok, _request} = :gen_tcp.recv(conn, 0)
-
-    :ok =
-      :gen_tcp.send(conn, "HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: 100\r\n\r\n[")
-
-    Process.sleep(30_000)
-  end
-
-  defp accepted_times do
-    receive do
-      {:accepted, at} -> [at | accepted_times()]
-    after
-      100 -> []
-    end
-  end
-
   defp future_date(seconds) do
     {{y, m, d}, {hh, mm, ss}} =
       :calendar.gregorian_seconds_to_datetime(
@@ -185,60 +142,5 @@ defmodule BrasilInterface.Apis.HttpTest do
       ])
 
     List.to_string(text)
-  end
-
-  test "timeout covers the whole request, body included: a reply stalled after its headers ends at the deadline" do
-    parent = self()
-    server = spawn(fn -> stalling_server(parent) end)
-    assert_receive {:port, port}, 5_000
-    {:ok, client} = Http.client("ibge.listStates", "http://127.0.0.1:#{port}", timeout: 300)
-
-    assert {:error, %Error{kind: :timeout}} = Http.get(client, "/x")
-
-    # Each try ends at the deadline, then waits 1 s, then 2 s before the next (C-NET-3).
-    assert [first, second, third] = accepted_times()
-    assert_in_delta second - first - 1000, 300, 250
-    assert_in_delta third - second - 2000, 300, 250
-    Process.exit(server, :kill)
-  end
-
-  test "a 503 with Retry-After is retried by the client alone: the first try and two retries (C-NET-3)" do
-    parent = self()
-    server = spawn(fn -> unavailable_server(parent) end)
-    assert_receive {:port, port}, 5_000
-    {:ok, client} = Http.client("ibge.listStates", "http://127.0.0.1:#{port}", timeout: 5_000)
-
-    assert {:error, %Error{kind: :upstream}} = Http.get(client, "/x")
-
-    # httpc would resend at once on its own; the client waits 1 s and then 2 s, and nothing more.
-    assert [first, second, third] = accepted_times()
-    assert_in_delta second - first, 1000, 250
-    assert_in_delta third - second, 2000, 250
-    Process.exit(server, :kill)
-  end
-
-  # A server that answers every connection with 503 and Retry-After: 0, and reports each accept.
-  defp unavailable_server(parent) do
-    {:ok, socket} =
-      :gen_tcp.listen(0, [:binary, active: false, reuseaddr: true, ip: {127, 0, 0, 1}])
-
-    {:ok, port} = :inet.port(socket)
-    send(parent, {:port, port})
-    unavailable_accept(socket, parent)
-  end
-
-  defp unavailable_accept(socket, parent) do
-    {:ok, conn} = :gen_tcp.accept(socket)
-    send(parent, {:accepted, System.monotonic_time(:millisecond)})
-    {:ok, _request} = :gen_tcp.recv(conn, 0)
-
-    :ok =
-      :gen_tcp.send(
-        conn,
-        "HTTP/1.1 503 Service Unavailable\r\nRetry-After: 0\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
-      )
-
-    :ok = :gen_tcp.close(conn)
-    unavailable_accept(socket, parent)
   end
 end

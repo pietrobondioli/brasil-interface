@@ -14,8 +14,10 @@ ALPHA = {chr(c) for c in range(ord("A"), ord("Z") + 1)}
 
 def currency_of(raw: object) -> str:
     """bcbPtax.R1: a string, trimmed, ASCII letters upper-cased, exactly three of them."""
-    if not isinstance(raw, str) or len(raw) > CAP:
-        raise RefError(kind="invalid_input")  # C-NORM-8: more than 256 code points
+    if not isinstance(raw, str):
+        raise RefError(kind="invalid_input")
+    if len(raw) > CAP:  # C-NORM-8: over the cap is the malformed kind of the parameter (DEC-345)
+        raise RefError(kind="invalid_argument")
     try:
         raw.encode("utf-8")
     except UnicodeEncodeError:  # a lone surrogate is not text (C-NORM-1)

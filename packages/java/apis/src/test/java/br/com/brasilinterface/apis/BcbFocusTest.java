@@ -103,7 +103,7 @@ class BcbFocusTest {
   void anIndicatorThatIsNotTextOrIsEmptyOrTooLongIsRejected() {
     assertKind(ApiErrorKind.INVALID_INPUT, () -> BcbFocus.getExpectations(null));
     assertKind(ApiErrorKind.INVALID_INPUT, () -> BcbFocus.getExpectations("IPCA\uD800"));
-    assertKind(ApiErrorKind.INVALID_INPUT, () -> BcbFocus.getExpectations("x".repeat(257)));
+    assertKind(ApiErrorKind.INVALID_ARGUMENT, () -> BcbFocus.getExpectations("x".repeat(257)));
     assertKind(ApiErrorKind.INVALID_ARGUMENT, () -> BcbFocus.getExpectations(" \u0085\u3000 "));
     assertKind(
         ApiErrorKind.INVALID_ARGUMENT,

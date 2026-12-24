@@ -37,21 +37,22 @@ defmodule BrasilInterface.BcbPtax do
     |> Error.unwrap!()
   end
 
-  # C-NORM-1 and C-NORM-8 are invalid_input, before any trim. Then three ASCII letters (R1).
+  # Over 256 code points: invalid_argument, bcbPtax.R1 (DEC-345), before any trim. Not text: invalid_input (C-NORM-1).
+  # Then three ASCII letters (R1).
   defp currency_of(fun, value) do
     cond do
-      not is_binary(value) or not String.valid?(value) ->
-        {:error,
-         Error.bad_input(fun, "currency", "bcbPtax.R1", "#{fun}: currency is not valid text")}
-
       Text.over_cap?(value) ->
         {:error,
-         Error.bad_input(
+         Error.bad_argument(
            fun,
            "currency",
            "bcbPtax.R1",
            "#{fun}: currency is over 256 code points"
          )}
+
+      not is_binary(value) or not String.valid?(value) ->
+        {:error,
+         Error.bad_input(fun, "currency", "bcbPtax.R1", "#{fun}: currency is not valid text")}
 
       true ->
         code_of(fun, Text.trim(value))

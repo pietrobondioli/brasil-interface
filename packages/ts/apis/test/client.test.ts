@@ -134,7 +134,7 @@ describe("Retry-After", () => {
       "Friday, 06-Nov-26 08:49:37 GMT",
       "Fri Nov  6 08:49:37 2026",
     ]) {
-      expect(retryAfterOf(header), header).toBe(30_000);
+      expect(retryAfterOf(header), header).toBe(30);
     }
     expect(retryAfterOf("Friday, 06-Nov-76 08:49:37 GMT")).toBeGreaterThan(0);
     expect(retryAfterOf("Sunday, 06-Nov-77 08:49:37 GMT")).toBe(0);

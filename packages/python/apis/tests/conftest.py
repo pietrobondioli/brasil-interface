@@ -67,3 +67,13 @@ def offline(
         return requests
 
     return start
+
+
+@pytest.fixture
+def no_waits(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Skip the retry waits, which the conformance cases keep real."""
+
+    def skip(_seconds: float) -> None:
+        """Return at once, instead of waiting."""
+
+    monkeypatch.setattr(http.time, "sleep", skip)
