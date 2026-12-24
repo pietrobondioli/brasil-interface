@@ -23,7 +23,7 @@ fn every_generate_function_answers_with_a_value() {
         let value = call::run(&request).expect(command.id);
         assert!(
             value.as_str().is_some_and(|text| !text.is_empty()),
-            "{} gave {value}",
+            "{} does not answer with text",
             command.id
         );
     }

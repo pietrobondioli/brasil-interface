@@ -473,8 +473,13 @@ mod tests {
         };
         // The first payment line check digit sums the nine digits before it, at positions 1 to 9.
         let (_, first) = steps("boleto.R5");
-        assert!(first.contains("position: Some(1),"), "{first}");
-        assert!(!first.contains("position: Some(0)"), "{first}");
+        for at in 1..=9 {
+            assert!(
+                first.contains(&format!("position: Some({at}),")),
+                "{at}: {first}"
+            );
+        }
+        assert_eq!(first.matches("position: Some(").count(), 9, "{first}");
         // The barcode check digit is the fifth digit of the barcode, at position 33 of the line,
         // and the sum takes the other 43 digits.
         let (at, barcode) = steps("boleto.R4");

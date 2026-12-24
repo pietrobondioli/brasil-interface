@@ -253,6 +253,11 @@ mod tests {
             add_business_days("9999-12-31", 1).map_err(|e| e.kind),
             Err(ErrorKind::OutOfRange)
         );
+        // From the first day the walk goes to the next business day, inside the calendar.
+        assert_eq!(
+            add_business_days("0001-01-01", 1).as_deref(),
+            Ok("0001-01-02")
+        );
         // 0001-01-01 is a holiday, so the walk back from 0001-01-02 leaves the calendar.
         assert_eq!(
             sub_business_days("0001-01-02", 1).map_err(|e| e.kind),
