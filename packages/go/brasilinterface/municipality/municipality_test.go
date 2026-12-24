@@ -42,11 +42,11 @@ func TestListByAreaCode(t *testing.T) {
 	}
 }
 
-// TestListByAreaCodeRejects covers a value that is not 2 digits (a space is not removed here), and a 2-digit value
+// TestListByAreaCodeRejects covers a value that is not 2 digits (a dot is not removed here), and a 2-digit value
 // that is no DDD: both are invalid_input for municipality.R11.
 func TestListByAreaCodeRejects(t *testing.T) {
 	t.Parallel()
-	for _, in := range []string{"1", "6 1", "10"} {
+	for _, in := range []string{"1", "6.1", "10"} {
 		_, err := municipality.ListByAreaCode(in)
 		var e *brasilinterface.Error
 		if !errors.As(err, &e) || e.Kind != brasilinterface.KindInvalidInput || e.Rule != "municipality.R11" {

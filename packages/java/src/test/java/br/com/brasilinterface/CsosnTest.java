@@ -17,7 +17,7 @@ class CsosnTest {
 
   @Test
   void rejectsAnotherCodeWrongLengthLetterSpaceInsideAndEmptyString() {
-    for (String v : new String[] {"104", "000", "012", "1001", "10", "A01", "1 01", ""}) {
+    for (String v : new String[] {"104", "000", "012", "1001", "10", "A01", "1.01", ""}) {
       assertFalse(Csosn.isValid(v), v);
     }
   }

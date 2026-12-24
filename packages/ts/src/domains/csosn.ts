@@ -1,8 +1,8 @@
 import { canonical, type Shape } from "../normalise.js";
 
-// The 10 codes of Annex III-A (R3). Only the ends are trimmed (R2). The CRT is not checked (R4, a use rule).
+// The 10 codes of Annex III-A (R3). Spaces are removed anywhere (R2, C-NORM-3). The CRT is not checked (R4, a use rule).
 const SHAPE: Shape = {
-  separators: "",
+  separators: " ",
   upper: false,
   pattern: /^(?:101|102|103|201|202|203|300|400|500|900)$/u,
   rule: "csosn.R3",

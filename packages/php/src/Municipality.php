@@ -26,7 +26,7 @@ final class Municipality
      */
     public static function getByCode(string $code): ?MunicipalityInfo
     {
-        $s = Normalise::canonical($code, '', self::CODE);
+        $s = Normalise::canonical($code, ' ', self::CODE);
         if ($s === null) {
             return null;
         }
@@ -93,7 +93,7 @@ final class Municipality
      */
     public static function listByAreaCode(string $ddd): array
     {
-        $s = Normalise::canonicalOrThrow('municipality.listByAreaCode', $ddd, '', self::DDD, 'municipality.R11');
+        $s = Normalise::canonicalOrThrow('municipality.listByAreaCode', $ddd, ' ', self::DDD, 'municipality.R11');
         $codes = MunicipalityData::CODES_BY_DDD[$s] ?? null;
         if ($codes === null) {
             throw new BrasilInterfaceException(

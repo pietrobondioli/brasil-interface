@@ -36,7 +36,7 @@ describe("cst", () => {
       "0000",
       "A00",
       "0A0",
-      "0 00",
+      "0.00",
       "",
     ]) {
       expect(cst.isValid(v)).toBe(false);

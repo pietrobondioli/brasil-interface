@@ -13,7 +13,9 @@
     "en": "STR participants (BCB): 8-digit ISPB and 3-digit clearing code."
   },
   "normalisation": {
-    "separators": [],
+    "separators": [
+      " "
+    ],
     "alphabet": "digits",
     "case": "none",
     "length": [
@@ -59,8 +61,8 @@
     {
       "id": "bank.R2",
       "text": {
-        "pt-BR": "Um valor sem linha dá `none`, por qualquer motivo (vazio, tamanho errado, letras, espaço no meio, não string). Nunca dá erro",
-        "en": "A value with no row gives `none`, for any reason (empty, wrong length, letters, a space inside, not a string). It never raises"
+        "en": "A value with no row gives `none`, for any reason (empty, wrong length after the spaces go, letters, another symbol, not a string). Spaces are removed first (C-NORM-3, DEC-155). It never raises",
+        "pt-BR": "Um valor sem linha dá `none`, por qualquer motivo (vazio, tamanho errado depois que saem os espaços, letras, outro símbolo, não string). Os espaços saem antes (C-NORM-3, DEC-155). Nunca dá erro"
       },
       "provenance": "convention",
       "sources": []
@@ -5007,6 +5009,167 @@
         "kind": "official",
         "id": "bcb-participantes-str",
         "locator": "474 linhas de dados, ordenadas por ISPB"
+      }
+    },
+    {
+      "id": "bank.getByCode.0015",
+      "fn": "bank.getByCode",
+      "args": [
+        "0 01"
+      ],
+      "expect": {
+        "returns": {
+          "ispb": "00000000",
+          "shortName": "BCO DO BRASIL S.A.",
+          "code": "001",
+          "participatesInCompe": true,
+          "mainAccess": "RSFN",
+          "fullName": "Banco do Brasil S.A.",
+          "startDate": "2002-04-22"
+        }
+      },
+      "rules": [
+        "bank.R2",
+        "bank.R5",
+        "bank.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "bank.getByCode.0016",
+      "fn": "bank.getByCode",
+      "args": [
+        " 0 0 1 "
+      ],
+      "expect": {
+        "returns": {
+          "ispb": "00000000",
+          "shortName": "BCO DO BRASIL S.A.",
+          "code": "001",
+          "participatesInCompe": true,
+          "mainAccess": "RSFN",
+          "fullName": "Banco do Brasil S.A.",
+          "startDate": "2002-04-22"
+        }
+      },
+      "rules": [
+        "bank.R2",
+        "bank.R5",
+        "bank.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "bank.getByCode.0017",
+      "fn": "bank.getByCode",
+      "args": [
+        "0.01"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "bank.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "bank.getByCode.0018",
+      "fn": "bank.getByCode",
+      "args": [
+        "   "
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "bank.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NULL-1"
+      }
+    },
+    {
+      "id": "bank.getByIspb.0012",
+      "fn": "bank.getByIspb",
+      "args": [
+        "0003 8166"
+      ],
+      "expect": {
+        "returns": {
+          "ispb": "00038166",
+          "shortName": "Bacen",
+          "code": null,
+          "participatesInCompe": false,
+          "mainAccess": "RSFN",
+          "fullName": "Banco Central do Brasil",
+          "startDate": "2002-04-22"
+        }
+      },
+      "rules": [
+        "bank.R2",
+        "bank.R3",
+        "bank.R4",
+        "bank.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "bank.getByIspb.0013",
+      "fn": "bank.getByIspb",
+      "args": [
+        " 0 0 0 3 8 1 6 6 "
+      ],
+      "expect": {
+        "returns": {
+          "ispb": "00038166",
+          "shortName": "Bacen",
+          "code": null,
+          "participatesInCompe": false,
+          "mainAccess": "RSFN",
+          "fullName": "Banco Central do Brasil",
+          "startDate": "2002-04-22"
+        }
+      },
+      "rules": [
+        "bank.R2",
+        "bank.R3",
+        "bank.R4",
+        "bank.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "bank.getByIspb.0014",
+      "fn": "bank.getByIspb",
+      "args": [
+        "0003.8166"
+      ],
+      "expect": {
+        "returns": null
+      },
+      "rules": [
+        "bank.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
       }
     }
   ]

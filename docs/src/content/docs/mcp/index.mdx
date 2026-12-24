@@ -76,4 +76,4 @@ Por padrão, `brasili mcp` expõe somente as **8 ferramentas offline** (`validat
 
 - **Rede opt-in (`--allow-network`):** a ferramenta `api_call` (IBGE e BCB SGS) só é registrada quando o servidor é iniciado com `brasili mcp --allow-network`.
 - **Bloqueio de `baseUrl`:** mesmo com `--allow-network`, o servidor remove `baseUrl` do schema e rejeita qualquer chamada que tente informá-la. Isso impede que um agente redirecione requisições para endereços internos.
-- **Erros seguros:** quando uma chamada falha, o servidor retorna `isError: true` com `{"error": {"kind", "function", "message"}}`.
+- **Erros seguros:** quando uma chamada falha, o servidor retorna `isError: true` com `{"error": {"kind", "function", "message", "rule"}}`.

@@ -184,10 +184,11 @@
     "1 01"
    ],
    "expect": {
-    "returns": false
+    "returns": true
    },
    "rules": [
-    "csosn.R2"
+    "csosn.R2",
+    "csosn.R3"
    ],
    "source": {
     "kind": "convention",
@@ -217,6 +218,76 @@
    "fn": "csosn.isValid",
    "args": [
     ""
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "csosn.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-7"
+   }
+  },
+  {
+   "id": "csosn.isValid.0014",
+   "fn": "csosn.isValid",
+   "args": [
+    "1 0 2"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "csosn.R2",
+    "csosn.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "csosn.isValid.0015",
+   "fn": "csosn.isValid",
+   "args": [
+    " 9 0 0 "
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "csosn.R2",
+    "csosn.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "csosn.isValid.0016",
+   "fn": "csosn.isValid",
+   "args": [
+    "1.01"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "csosn.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "csosn.isValid.0017",
+   "fn": "csosn.isValid",
+   "args": [
+    "   "
    ],
    "expect": {
     "returns": false

@@ -13,13 +13,13 @@ export interface MunicipalityInfo {
 }
 
 const CODE: Shape = {
-  separators: "",
+  separators: " ",
   upper: false,
   pattern: /^[0-9]{7}$/u,
   rule: "municipality.R1",
 };
 const DDD: Shape = {
-  separators: "",
+  separators: " ",
   upper: false,
   pattern: /^[0-9]{2}$/u,
   rule: "municipality.R11",

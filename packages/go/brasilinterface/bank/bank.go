@@ -19,8 +19,8 @@ type Info struct {
 }
 
 var (
-	codeShape = &norm.Shape{Alphabet: check.Decimal, Lengths: []int{3}, Rule: "bank.R2"}
-	ispbShape = &norm.Shape{Alphabet: check.Decimal, Lengths: []int{8}, Rule: "bank.R2"}
+	codeShape = &norm.Shape{Separators: " ", Alphabet: check.Decimal, Lengths: []int{3}, Rule: "bank.R2"}
+	ispbShape = &norm.Shape{Separators: " ", Alphabet: check.Decimal, Lengths: []int{8}, Rule: "bank.R2"}
 )
 
 // optional is s, or nil when s is empty (an absent cell).

@@ -19,7 +19,7 @@ final class CsosnTest extends TestCase
 
     public function testIsValidRejectsAnotherCodeAWrongLengthALetterASpaceInsideAndAnEmptyString(): void
     {
-        foreach (['104', '000', '012', '1001', '10', 'A01', '1 01', ''] as $v) {
+        foreach (['104', '000', '012', '1001', '10', 'A01', '1.01', ''] as $v) {
             self::assertFalse(Csosn::isValid($v), $v);
         }
     }

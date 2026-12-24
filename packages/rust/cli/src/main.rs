@@ -285,7 +285,7 @@ fn batch_column(
 }
 
 /// The result of one call as text. Plain: the value, or `function: kind: message`.
-/// JSON: `{"returns": ...}` or `{"error": {"kind", "function", "message"}}`.
+/// JSON: `{"returns": ...}` or `{"error": {"kind", "function", "message", "rule"}}`.
 fn result_line(outcome: &Result<Value, Failure>, json: bool) -> String {
     match (outcome, json) {
         (Ok(Value::String(text)), false) => text.clone(),

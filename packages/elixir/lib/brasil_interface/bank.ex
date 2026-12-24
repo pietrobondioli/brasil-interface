@@ -39,7 +39,7 @@ defmodule BrasilInterface.Bank do
   @doc "The participant with this 3-digit clearing code, or nil (bank.R2)."
   @spec get_by_code(term()) :: Info.t() | nil
   def get_by_code(code) do
-    case Normalise.canonical("bank.getByCode", code, "", @code, "bank.R2") do
+    case Normalise.canonical("bank.getByCode", code, " ", @code, "bank.R2") do
       {:ok, key} -> find(&(Enum.at(&1, 2) == key))
       {:error, _error} -> nil
     end
@@ -48,7 +48,7 @@ defmodule BrasilInterface.Bank do
   @doc "The participant with this 8-digit ISPB, or nil (bank.R2)."
   @spec get_by_ispb(term()) :: Info.t() | nil
   def get_by_ispb(ispb) do
-    case Normalise.canonical("bank.getByIspb", ispb, "", @ispb, "bank.R2") do
+    case Normalise.canonical("bank.getByIspb", ispb, " ", @ispb, "bank.R2") do
       {:ok, key} -> find(&(hd(&1) == key))
       {:error, _error} -> nil
     end

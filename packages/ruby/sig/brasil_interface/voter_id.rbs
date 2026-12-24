@@ -7,7 +7,7 @@ module BrasilInterface
     end
 
 
-    def self?.valid?: (value, ?mode: value) -> bool
+    def self?.valid?: (value, ?mode: Symbol) -> bool
     def self?.parse: (value) -> String
     def self?.generate: () -> String
     def self?.get_info: (value) -> VoterIdInfo

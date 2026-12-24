@@ -3,7 +3,7 @@ module BrasilInterface
     W1: Array[Integer]
     W2: Array[Integer]
 
-    def self?.valid?: (value value, value uf, ?mode: value) -> bool
+    def self?.valid?: (value value, value uf, ?mode: Symbol) -> bool
     def self?.format: (value value, value uf) -> String
     def self?.parse: (value value, value uf) -> String
     def self?.generate: (?uf: value?, ?formatted: bool) -> String

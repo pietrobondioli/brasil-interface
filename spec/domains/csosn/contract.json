@@ -13,7 +13,9 @@
     "en": "CSOSN: operation code for Simples Nacional, 3 digits. Checks whether the code is one of the 10 of Annex III-A."
   },
   "normalisation": {
-    "separators": [],
+    "separators": [
+      " "
+    ],
     "alphabet": "digits",
     "case": "none",
     "length": [
@@ -41,8 +43,8 @@
     {
       "id": "csosn.R2",
       "text": {
-        "pt-BR": "Só o espaço ASCII nas pontas é aparado (C-NORM-2). Qualquer outro caractere, inclusive espaço no meio, torna o valor inválido",
-        "en": "Only the ASCII space at the ends is trimmed (C-NORM-2). Any other character, including a space inside the value, makes the value invalid"
+        "pt-BR": "Os espaços saem em qualquer posição: os das pontas por C-NORM-2, os do meio do valor por C-NORM-3 (DEC-155). Qualquer outro caractere torna o valor inválido",
+        "en": "Spaces are removed at any position: those at the ends by C-NORM-2, those inside the value by C-NORM-3 (DEC-155). Any other character makes the value invalid"
       },
       "provenance": "convention",
       "sources": []
@@ -294,10 +296,11 @@
         "1 01"
       ],
       "expect": {
-        "returns": false
+        "returns": true
       },
       "rules": [
-        "csosn.R2"
+        "csosn.R2",
+        "csosn.R3"
       ],
       "source": {
         "kind": "convention",
@@ -327,6 +330,76 @@
       "fn": "csosn.isValid",
       "args": [
         ""
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "csosn.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-7"
+      }
+    },
+    {
+      "id": "csosn.isValid.0014",
+      "fn": "csosn.isValid",
+      "args": [
+        "1 0 2"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "csosn.R2",
+        "csosn.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "csosn.isValid.0015",
+      "fn": "csosn.isValid",
+      "args": [
+        " 9 0 0 "
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "csosn.R2",
+        "csosn.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "csosn.isValid.0016",
+      "fn": "csosn.isValid",
+      "args": [
+        "1.01"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "csosn.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "csosn.isValid.0017",
+      "fn": "csosn.isValid",
+      "args": [
+        "   "
       ],
       "expect": {
         "returns": false

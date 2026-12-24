@@ -25,7 +25,7 @@ Gap to record: art. 5º-B takes effect on 01.12.23, but Annex III-A takes effect
 ## Normalisation
 
 - C-NORM-1, C-NORM-2, C-NORM-4 and C-NORM-7 apply.
-- Separators (C-NORM-3): only the ASCII space, at the ends (C-NORM-2). No separator inside the value.
+- Separators (C-NORM-3): the ASCII space, at any position: the ends by C-NORM-2, the inside by C-NORM-3 (DEC-155). No other separator.
 - Alphabet: 3 ASCII digits.
 - Canonical form: `ABC`, for example `101`.
 
@@ -34,7 +34,7 @@ Gap to record: art. 5º-B takes effect on 01.12.23, but Annex III-A takes effect
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
 | `csosn.R1` | After normalisation, the value has 3 ASCII digits | isValid | `confaz-cvsn-1970` (Annex III-A, 3-digit code); C-NORM-7 | official | read |
-| `csosn.R2` | Only the ASCII space at the ends is trimmed (C-NORM-2). Any other character, including a space inside the value, makes the value invalid | isValid | C-NORM-3, C-NORM-4 | convention | n/a |
+| `csosn.R2` | Spaces are removed at any position: those at the ends by C-NORM-2, those inside the value by C-NORM-3 (DEC-155). Any other character makes the value invalid | isValid | C-NORM-3, C-NORM-4 | convention | n/a |
 | `csosn.R3` | The value is one of the 10 codes of Annex III-A: 101, 102, 103, 201, 202, 203, 300, 400, 500, 900 | isValid | `confaz-cvsn-1970` (Annex III-A, table of codes) | official | read |
 | `csosn.R4` | The CSOSN is only used on the document when the CRT is 1 or 4. `isValid` does not take the CRT and does not check this | none (use rule) | `confaz-cvsn-1970` (Annex III-A, explanatory note: "exclusivamente quando o CRT for igual a '1' ou '4'") | official | read |
 | `csosn.R5` | `isValid` is true when R1 to R3 hold. R4 is a use rule, outside `isValid` | isValid | conjunction of R1 to R3 | convention | n/a |
@@ -66,7 +66,7 @@ Table of codes in force (short descriptions; the full text is in Annex III-A):
 - `"012"`: invalid (R3). It is a revoked CST value, not a CSOSN.
 - `"1001"` (4 digits): invalid (R1).
 - `"10"` (2 digits): invalid (R1).
-- `"A01"` and `"1 01"` (space inside): invalid (R2).
+- `"A01"` (a letter) and `"1.01"` (another separator): invalid (R2). `"1 01"` (space inside): valid, as `101` (R2, C-NORM-3).
 - A value of more than 256 characters: `isValid` false without further work (C-NORM-8).
 
 ## Examples
