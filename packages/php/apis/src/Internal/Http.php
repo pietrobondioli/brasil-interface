@@ -166,7 +166,10 @@ final class Http
         if (!$keepNumbers) {
             return \json_decode($reply->body);
         }
-        $text = self::numbersAsText($reply->body, $client->numberKey) ?? throw self::upstream($client->fn, 'reply body could not be read');
+        $text = self::numbersAsText($reply->body, $client->numberKey);
+        if ($text === null) {
+            throw self::upstream($client->fn, 'reply body could not be read');
+        }
 
         return \json_decode($text);
     }

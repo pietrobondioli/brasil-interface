@@ -332,6 +332,27 @@ final class HttpTest extends TestCase
         $this->expectRejectionOf(ApiErrorKind::Upstream, fn() => Ibge::listStates(baseUrl: 'https://api.example'));
     }
 
+    /**
+     * A PCRE failure on the number pass is upstream, not a null value. PCRE keeps a JIT-compiled pattern for the rest of the
+     * process, and its depth limit does not apply to JIT, so this runs in a fresh process with JIT off and a depth limit of 1.
+     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    public function testAPcreFailureOnTheNumberPassIsUpstream(): void
+    {
+        $jit = ini_get('pcre.jit');
+        $depth = ini_get('pcre.recursion_limit');
+        Http::$transport = static fn(): Reply => new Reply(200, '[{"data":"01/01/2024","valor":"0.42"}]', null);
+        $client = Http::client('x.y', 'https://d', 'https://api.example', 10, null);
+        ini_set('pcre.jit', '0');
+        ini_set('pcre.recursion_limit', '1');
+        try {
+            $this->expectRejectionOf(ApiErrorKind::Upstream, fn() => Http::getJson($client, '/series', null, true));
+        } finally {
+            ini_set('pcre.jit', $jit);
+            ini_set('pcre.recursion_limit', $depth);
+        }
+    }
+
     /** The retryAfter of a 429 whose Retry-After header is `$header`. */
     private function rateLimitedWith(string $header): ?int
     {
