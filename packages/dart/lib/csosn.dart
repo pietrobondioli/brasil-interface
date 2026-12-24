@@ -6,11 +6,11 @@ library;
 
 import 'package:brasil_interface/src/normalise.dart';
 
-// The 10 codes of Annex III-A (R3). Only the ends are trimmed (R2). The CRT is
-// not checked (R4, a use rule).
+// The 10 codes of Annex III-A (R3). Spaces are removed anywhere (R2, C-NORM-3).
+// The CRT is not checked (R4, a use rule).
 final Shape _shape = Shape(
   rule: 'csosn.R3',
-  separators: '',
+  separators: ' ',
   upper: false,
   pattern: RegExp(r'^(?:101|102|103|201|202|203|300|400|500|900)$'),
 );

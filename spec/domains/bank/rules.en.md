@@ -27,7 +27,7 @@ What the source **does not** settle: the date or version of the file, and whethe
 ## Normalisation
 
 - C-NORM-1, C-NORM-2, C-NORM-4 and C-NORM-7 apply. C-NORM-5 does not (digits only).
-- Separators (C-NORM-3): only the ASCII space, at the ends (C-NORM-2). No separator inside the value.
+- Separators (C-NORM-3): the ASCII space, at any position: the ends by C-NORM-2, the inside by C-NORM-3 (DEC-155). No other separator.
 - Alphabet: ISPB, 8 ASCII digits. Code, 3 ASCII digits.
 - No padding (C-NORM-7): `1` is not `001`, and `0000000` (7 digits) is not an ISPB.
 - Canonical form: ISPB `00000000`; code `001`.
@@ -37,7 +37,7 @@ What the source **does not** settle: the date or version of the file, and whethe
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
 | `bank.R1` | Every ISPB in the file has 8 ASCII digits. Only an 8-digit value can match a row | getByIspb | `bcb-participantes-str` (column `ISPB`: 474 values of 8 digits) | official | read |
-| `bank.R2` | A value with no row gives `none`, for any reason (empty, wrong length, letters, a space inside, not a string). It never raises | getByCode, getByIspb | C-NULL-1 | convention | n/a |
+| `bank.R2` | A value with no row gives `none`, for any reason (empty, wrong length after the spaces go, letters, another symbol, not a string). Spaces are removed first (C-NORM-3, DEC-155). It never raises | getByCode, getByIspb | C-NULL-1 | convention | n/a |
 | `bank.R3` | `getByIspb` returns the row whose ISPB equals the key. The ISPB does not repeat in the file | getByIspb | `bcb-participantes-str` (column `ISPB`, no repeats) | official | read |
 | `bank.R4` | A clearing code has 3 digits. 464 rows have a code. The 7 rows with `n/a` and the 3 rows with `0` (Balcão B3, Câmara B3 and Câmbio B3) have no code (DEC-110) | getByCode | `bcb-participantes-str` (column `Número_Código`); DEC-110 | official | read |
 | `bank.R5` | `getByCode` returns the row whose 3-digit code equals the key. The 464 codes are unique | getByCode | `bcb-participantes-str` (column `Número_Código`) | official | read |

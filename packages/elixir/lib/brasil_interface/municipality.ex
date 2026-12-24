@@ -26,7 +26,7 @@ defmodule BrasilInterface.Municipality do
     case Normalise.canonical(
            "municipality.getByCode",
            code,
-           "",
+           " ",
            ~r/\A[0-9]{7}\z/,
            "municipality.R1"
          ) do
@@ -77,7 +77,7 @@ defmodule BrasilInterface.Municipality do
            Normalise.canonical(
              "municipality.listByAreaCode",
              ddd,
-             "",
+             " ",
              ~r/\A[0-9]{2}\z/,
              "municipality.R11"
            ) do

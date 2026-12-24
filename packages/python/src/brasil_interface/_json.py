@@ -36,10 +36,12 @@ def record[T](fn: str, cls: type[T], value: object) -> T:
     for key in given:
         if key not in declared:
             raise bad_argument(fn, key, "C-OPT-1", f"unknown field {key}")
+    fields = {snake(k): v for k, v in given.items()}
     for name, param in params.items():
-        if param.default is inspect.Parameter.empty and camel(name) not in given:
-            raise bad_argument(fn, camel(name), "pixCode.R34", f"{camel(name)} is required")
-    return cls(**{snake(k): v for k, v in given.items()})
+        if param.default is inspect.Parameter.empty:
+            # The library refuses a missing required field in its own order.
+            fields.setdefault(name, None)
+    return cls(**fields)
 
 
 def to_json(value: object) -> object:

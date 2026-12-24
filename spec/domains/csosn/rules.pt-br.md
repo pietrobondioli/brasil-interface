@@ -25,7 +25,7 @@ Divergência a registrar: o art. 5º-B tem efeito a partir de 01.12.23, mas o An
 ## Normalização
 
 - Valem C-NORM-1, C-NORM-2, C-NORM-4 e C-NORM-7.
-- Separadores (C-NORM-3): só o espaço ASCII, nas pontas (C-NORM-2). Nenhum separador no meio do valor.
+- Separadores (C-NORM-3): o espaço ASCII, em qualquer posição: as pontas por C-NORM-2, o meio por C-NORM-3 (DEC-155). Nenhum outro separador.
 - Alfabeto: 3 dígitos ASCII.
 - Forma canônica: `ABC`, por exemplo `101`.
 
@@ -34,7 +34,7 @@ Divergência a registrar: o art. 5º-B tem efeito a partir de 01.12.23, mas o An
 | Id | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
 | `csosn.R1` | Depois da normalização, o valor tem 3 dígitos ASCII | isValid | `confaz-cvsn-1970` (Anexo III-A, código de 3 dígitos); C-NORM-7 | official | read |
-| `csosn.R2` | Só o espaço ASCII nas pontas é aparado (C-NORM-2). Qualquer outro caractere, inclusive espaço no meio, torna o valor inválido | isValid | C-NORM-3, C-NORM-4 | convention | n/a |
+| `csosn.R2` | Os espaços saem em qualquer posição: os das pontas por C-NORM-2, os do meio do valor por C-NORM-3 (DEC-155). Qualquer outro caractere torna o valor inválido | isValid | C-NORM-3, C-NORM-4 | convention | n/a |
 | `csosn.R3` | O valor é um dos 10 códigos do Anexo III-A: 101, 102, 103, 201, 202, 203, 300, 400, 500, 900 | isValid | `confaz-cvsn-1970` (Anexo III-A, tabela de códigos) | official | read |
 | `csosn.R4` | O CSOSN só vale no documento quando o CRT é 1 ou 4. `isValid` não recebe o CRT e não faz essa checagem | none (use rule) | `confaz-cvsn-1970` (Anexo III-A, nota explicativa: "exclusivamente quando o CRT for igual a '1' ou '4'") | official | read |
 | `csosn.R5` | `isValid` é verdadeiro quando R1 a R3 valem. R4 é regra de uso, fora de `isValid` | isValid | conjunção de R1 a R3 | convention | n/a |
@@ -66,7 +66,7 @@ Tabela de códigos em vigor (descrições resumidas, o texto completo está no A
 - `"012"`: inválido (R3). É um valor de CST revogado, não de CSOSN.
 - `"1001"` (4 dígitos): inválido (R1).
 - `"10"` (2 dígitos): inválido (R1).
-- `"A01"` e `"1 01"` (espaço no meio): inválidos (R2).
+- `"A01"` (uma letra) e `"1.01"` (outro separador): inválidos (R2). `"1 01"` (espaço no meio): válido, como `101` (R2, C-NORM-3).
 - Valor com mais de 256 caracteres: `isValid` false sem mais trabalho (C-NORM-8).
 
 ## Exemplos

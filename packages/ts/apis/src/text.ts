@@ -54,7 +54,7 @@ export function codeOf(fn: string, value: unknown): string {
   if (!withinCap(value)) {
     throw badArgument(fn, "code", "ibge.R2", "code is over 256 code points");
   }
-  const code = trimmed(textOf(fn, "code", "C-NORM-1", value));
+  const code = trimmed(textOf(fn, "code", "C-NORM-1", value)).replaceAll(" ", "");
   if (!SEVEN_DIGITS.test(code)) {
     throw badArgument(fn, "code", "ibge.R2", "code is not 7 digits");
   }

@@ -1,5 +1,5 @@
 module BrasilInterface
   module Vin
-    def self?.valid?: (value value, ?mode: value) -> bool
+    def self?.valid?: (value value, ?mode: Symbol) -> bool
   end
 end

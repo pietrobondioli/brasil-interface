@@ -29,8 +29,8 @@ type pixInput struct {
 }
 
 // argPixInput is argument i, the record of pixCode.build. The checks run in the spec's order: a key the record does
-// not declare is C-OPT-1, a required field missing is R34, then the first field that is null (when required) or not
-// text is R34. A library rule on an earlier field still wins over that R34, so the answer is the first failing field.
+// not declare is C-OPT-1, then the first field that is missing or null (when required) or not text is R34. A library
+// rule on an earlier field still wins over that R34, so the answer is the first failing field.
 func argPixInput(a []any, i int) (pixcode.Input, error) {
 	if i >= len(a) {
 		return pixcode.Input{}, errors.New("missing argument")
@@ -43,9 +43,6 @@ func argPixInput(a []any, i int) (pixcode.Input, error) {
 		return pixcode.Input{}, err
 	}
 	values := []json.RawMessage{raw.PixKey, raw.MerchantName, raw.MerchantCity, raw.Amount, raw.Txid, raw.Description}
-	if err := requiredPixFields(values); err != nil {
-		return pixcode.Input{}, err
-	}
 	text, first := pixTexts(values)
 	in := pixcode.Input{
 		PixKey: orEmpty(text[0]), MerchantName: orEmpty(text[1]), MerchantCity: orEmpty(text[2]),
@@ -72,19 +69,9 @@ func pixRecord(v any) (pixInput, error) {
 	return raw, nil
 }
 
-// requiredPixFields is R34 on the first required field that is absent.
-func requiredPixFields(values []json.RawMessage) error {
-	for k := range 3 {
-		if len(values[k]) == 0 {
-			return invalidArgError{field: pixFields[k], rule: rulePixField, message: pixFields[k] + " is required"}
-		}
-	}
-	return nil
-}
-
 // pixTexts is the text of each field, nil when the field is absent, not given (an optional field that is null) or not
-// text, and the index of the first field that breaks rulePixField: a required field that is null or not text, or an
-// optional field that is not text. It is -1 when none does.
+// text, and the index of the first field that breaks rulePixField: a required field that is absent, null or not text,
+// or an optional field that is not text. It is -1 when none does.
 func pixTexts(values []json.RawMessage) (text []*string, first int) {
 	text = make([]*string, len(values))
 	first = -1
@@ -99,9 +86,12 @@ func pixTexts(values []json.RawMessage) (text []*string, first int) {
 }
 
 // pixText is the text of field k, nil when the field is absent, not given or not text, and whether the field breaks
-// rulePixField.
+// rulePixField: a required field that is absent, null or not text, or an optional field that is not text.
 func pixText(k int, v json.RawMessage) (*string, bool) {
-	if len(v) == 0 || (string(v) == "null" && k >= 3) {
+	if len(v) == 0 {
+		return nil, k < 3
+	}
+	if string(v) == "null" && k >= 3 {
 		return nil, false
 	}
 	var s string

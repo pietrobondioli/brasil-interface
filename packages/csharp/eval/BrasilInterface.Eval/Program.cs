@@ -99,9 +99,19 @@ internal static class Program
         }
         catch (InvalidCastException refusal) when (refusal.Data["index"] is int index)
         {
-            string[] names = [.. unsent, Registry.Params[fn][index]];
+            // A record field that is not text is blanked, and the fields from it on count as its own: an error of one
+            // of them is not one that comes before it.
+            string[] names = [.. unsent, .. refusal.Data["fields"] as string[] ?? [Registry.Params[fn][index]]];
             JsonObject empty = JsonObject.Create(request)!;
-            empty["args"]![index] = "";
+            if (refusal.Data["field"] is string field)
+            {
+                empty["args"]![index]!.AsObject()[field] = "";
+            }
+            else
+            {
+                empty["args"]![index] = "";
+            }
+
             JsonElement sent = JsonSerializer.SerializeToElement(empty);
             try
             {
@@ -110,6 +120,15 @@ internal static class Program
             catch (BrasilInterfaceException e) when (e.Field is null || names.Contains(e.Field))
             {
                 // The empty text itself was refused: nothing comes before it.
+            }
+            catch (InvalidCastException)
+            {
+                // A later argument or field that is not text: this one comes first.
+            }
+
+            if (refusal.Data["error"] is BrasilInterfaceException error)
+            {
+                throw error;
             }
 
             throw;
