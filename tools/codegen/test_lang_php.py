@@ -339,7 +339,7 @@ def test_municipality_groups_refuses_an_area_code_with_no_municipality() -> None
     areas = model.RowTable(
         "the rule", ["code", "ddd", "uf"], [["1100015", "69", "RO"], ["9999999", "69", "RO"]], large=False
     )
-    with pytest.raises(SystemExit, match="9999999'.*does not have"):
+    with pytest.raises(SystemExit, match=r"9999999'.*does not have"):
         _php_tables.municipality_groups(muni, areas)
 
 
