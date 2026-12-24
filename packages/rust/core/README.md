@@ -4,7 +4,7 @@ Brazilian documents (CPF, CNPJ, PIS, CNH, voter ID, RENAVAM, state registration)
 
 ```rust
 use brasil_interface::cpf;
-assert!(cpf::is_valid("724.245.617-70"));
+assert!(cpf::is_valid("172.868.097-25"));
 ```
 
 Rules come from the shared spec in `spec/`. Errors carry the spec kind (`Error::kind`).

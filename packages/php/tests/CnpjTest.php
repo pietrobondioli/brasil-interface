@@ -24,8 +24,8 @@ final class CnpjTest extends TestCase
 
     public function testGetInfoSplitsRootBranchAndCheckDigits(): void
     {
-        $info = Cnpj::getInfo('18.256.702/0001-04');
-        self::assertSame('18256702', $info->root);
+        $info = Cnpj::getInfo('82.694.276/0001-81');
+        self::assertSame('82694276', $info->root);
         self::assertSame('0001', $info->branch);
         self::assertSame('04', $info->checkDigits);
         $alphanumeric = Cnpj::getInfo('12abc34501de35');
@@ -35,18 +35,18 @@ final class CnpjTest extends TestCase
 
     public function testGetInfoRaisesTheWrongFirstCheckDigitWithRuleR5(): void
     {
-        $this->expectWrong('18256702000114', 'cnpj.R5');
+        $this->expectWrong('82694276000191', 'cnpj.R5');
     }
 
     public function testGetInfoRaisesTheWrongSecondCheckDigitWithRuleR6(): void
     {
-        $this->expectWrong('18256702000105', 'cnpj.R6');
+        $this->expectWrong('82694276000182', 'cnpj.R6');
     }
 
     public function testGetInfoRaisesInvalidInputWithRuleR1BeforeTheCheckDigits(): void
     {
         try {
-            Cnpj::getInfo('1122233300018');
+            Cnpj::getInfo('8269427600018');
             self::fail('getInfo must raise');
         } catch (BrasilInterfaceException $e) {
             self::assertSame(ErrorKind::InvalidInput, $e->kind);

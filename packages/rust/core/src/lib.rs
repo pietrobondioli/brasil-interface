@@ -6,8 +6,8 @@
 //!
 //! ```
 //! use brasil_interface::{cpf, Error};
-//! assert!(cpf::is_valid("724.245.617-70"));
-//! assert_eq!(cpf::parse("529 982 247 25").unwrap(), "72424561770");
+//! assert!(cpf::is_valid("172.868.097-25"));
+//! assert_eq!(cpf::parse("172 868 097 25").unwrap(), "17286809725");
 //! let err: Error = cpf::parse("123").unwrap_err();
 //! assert_eq!(err.kind.as_str(), "invalid_input");
 //! ```

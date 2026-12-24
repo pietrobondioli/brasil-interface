@@ -198,7 +198,7 @@
       "id": "cpf.isValid.ex1",
       "fn": "cpf.isValid",
       "args": [
-        "590.238.147-97"
+        "886.771.867-35"
       ],
       "expect": {
         "returns": true
@@ -236,7 +236,7 @@
       "id": "cpf.isValid.ex3",
       "fn": "cpf.isValid",
       "args": [
-        "801.453.166-37"
+        "579.387.356-20"
       ],
       "expect": {
         "returns": true
@@ -255,7 +255,7 @@
       "id": "cpf.isValid.ex4",
       "fn": "cpf.isValid",
       "args": [
-        "72424561771"
+        "17286809726"
       ],
       "expect": {
         "returns": false
@@ -307,7 +307,7 @@
       "id": "cpf.isValid.ex7",
       "fn": "cpf.isValid",
       "args": [
-        "５２９９８２２４７２５"
+        "１７２８６８０９７２５"
       ],
       "expect": {
         "returns": false

@@ -354,7 +354,7 @@ mod tests {
     fn a_cnpj_zip_code_is_eight_digits() {
         let company = |cep: &str| {
             let json = format!(
-                r#"{{"cnpj":"50926201000192","razao_social":"r","nome_fantasia":"","descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":null,"municipio":"m","uf":"DF","cep":{cep}}}"#
+                r#"{{"cnpj":"00344163000191","razao_social":"r","nome_fantasia":"","descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":null,"municipio":"m","uf":"DF","cep":{cep}}}"#
             );
             serde_json::from_str::<CnpjInfo>(&json).map(|c| c.zip_code)
         };

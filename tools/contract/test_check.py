@@ -15,7 +15,7 @@ def cases_of(cases: list[Obj]) -> Callable[[str], Obj]:
 
 def case(expect: Obj, fn: str = "cpf.isValid", args: list[object] | None = None) -> Obj:
     """Return a case with the given expectation."""
-    return {"id": "t", "fn": fn, "args": args or ["72424561770"], "options": {}, "expect": expect}
+    return {"id": "t", "fn": fn, "args": args or ["17286809725"], "options": {}, "expect": expect}
 
 
 def test_run_case_passes_a_returns_match() -> None:
@@ -30,8 +30,8 @@ def test_run_case_reports_a_returns_mismatch() -> None:
 
 def test_run_case_matches_a_pattern() -> None:
     """A matches expectation passes on a full match and fails otherwise."""
-    assert check.run_case(case({"matches": r"\d{11}"}, fn="cpf.parse", args=["724.245.617-70"])) is None
-    assert check.run_case(case({"matches": r"x+"}, fn="cpf.parse", args=["724.245.617-70"])) == ("'72424561770' !~ x+")
+    assert check.run_case(case({"matches": r"\d{11}"}, fn="cpf.parse", args=["172.868.097-25"])) is None
+    assert check.run_case(case({"matches": r"x+"}, fn="cpf.parse", args=["172.868.097-25"])) == ("'17286809725' !~ x+")
 
 
 def test_run_case_error_kind_match_and_mismatch() -> None:
@@ -66,7 +66,7 @@ def test_run_case_property_sees_library_errors() -> None:
 
 def test_answer_follows_the_eval_protocol() -> None:
     """The reply is `returns`, or `error` with the function that failed."""
-    assert check.answer("cpf.isValid", ["72424561770"], {}) == {"returns": True}
+    assert check.answer("cpf.isValid", ["17286809725"], {}) == {"returns": True}
     assert check.answer("cpf.parse", ["x"], {}) == {"error": {"kind": "invalid_input", "function": "cpf.parse"}}
 
 

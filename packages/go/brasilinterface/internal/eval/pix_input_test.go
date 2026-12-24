@@ -57,7 +57,7 @@ func TestWholeNumbersSaturateAndUFMustBeText(t *testing.T) {
 	if got := serve(t, map[string]any{"fn": "date.getHolidays", argsKey: []any{-1e20}}); crashed(got) {
 		t.Fatalf("a whole number past the int range crashed: %v", got)
 	}
-	got := serve(t, map[string]any{"fn": "rg.format", argsKey: []any{"72424561770", 5}})
+	got := serve(t, map[string]any{"fn": "rg.format", argsKey: []any{"17286809725", 5}})
 	e := errorOf(got)
 	if e["kind"] != invalidArgument || e["field"] != "uf" || e["rule"] != ruleUF {
 		t.Fatalf("gave %v, want invalid_argument C-NORM-9 on uf", got)

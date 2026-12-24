@@ -8,27 +8,27 @@ public class CpfTests
     private static readonly string[] DfGoMsMtTo = ["DF", "GO", "MS", "MT", "TO"];
 
     [Theory]
-    [InlineData("590.238.147-97")]
-    [InlineData("72424561770")]
-    [InlineData("  724.245.617-70  ")]
+    [InlineData("886.771.867-35")]
+    [InlineData("17286809725")]
+    [InlineData("  172.868.097-25  ")]
     public void IsValidAcceptsSeparatorsAndSpaces(string value) => Assert.True(Cpf.IsValid(value));
 
     [Theory]
-    [InlineData("72424561771")] // check digit
+    [InlineData("17286809726")] // check digit
     [InlineData("11111111111")] // all the same digit
-    [InlineData("724.245.617-2a")]
+    [InlineData("172.868.097-2a")]
     [InlineData(null)]
     public void IsValidIsFalseForBadValues(string? value) => Assert.False(Cpf.IsValid(value));
 
     [Fact]
     public void IsValidNeedsTheFirstCheckDigitToo()
     {
-        Assert.False(Cpf.IsValid("72424561735")); // first check digit wrong
+        Assert.False(Cpf.IsValid("91642478735")); // first check digit wrong
     }
 
     [Fact]
     public void FormatObfuscatesPositions1to3And10to11() =>
-        Assert.Equal("***.245.617-**", Cpf.Format("72424561770", new Cpf.FormatOptions { Obfuscate = true }));
+        Assert.Equal("***.868.097-**", Cpf.Format("17286809725", new Cpf.FormatOptions { Obfuscate = true }));
 
     [Fact]
     public void FormatRejectsBadShapeWithInvalidInput()
@@ -40,7 +40,7 @@ public class CpfTests
 
     [Fact]
     public void FormatTakesNullOptionsAsNotGiven() =>
-        Assert.Equal(Cpf.Format("72424561770", new Cpf.FormatOptions()), Cpf.Format("72424561770", null));
+        Assert.Equal(Cpf.Format("17286809725", new Cpf.FormatOptions()), Cpf.Format("17286809725", null));
 
     [Fact]
     public void GenerateIsAlwaysValid()
@@ -72,7 +72,7 @@ public class CpfTests
     [Fact]
     public void GetInfoRejectsBadCheckDigitWithInvalidCheckDigit()
     {
-        var e = Assert.Throws<BrasilInterfaceException>(() => Cpf.GetInfo("72424561771"));
+        var e = Assert.Throws<BrasilInterfaceException>(() => Cpf.GetInfo("17286809726"));
         Assert.Equal(ErrorKind.InvalidCheckDigit, e.Kind);
         Assert.Equal("cpf.R4", e.Rule);
     }
@@ -80,7 +80,7 @@ public class CpfTests
     [Fact]
     public void GetInfoNamesTheFirstCheckDigitThatIsWrong()
     {
-        var e = Assert.Throws<BrasilInterfaceException>(() => Cpf.GetInfo("72424561735"));
+        var e = Assert.Throws<BrasilInterfaceException>(() => Cpf.GetInfo("91642478735"));
         Assert.Equal("cpf.R3", e.Rule);
     }
 }
@@ -131,7 +131,7 @@ public class CnpjTests
     public void GetInfoSplitsRootBranchAndCheckDigits()
     {
         Assert.Equal(new CnpjInfo("12ABC345", "01DE", "35"), Cnpj.GetInfo("12.ABC.345/01DE-35"));
-        Assert.Equal(new CnpjInfo("18256702", "0001", "04"), Cnpj.GetInfo("18256702000104"));
+        Assert.Equal(new CnpjInfo("82694276", "0001", "81"), Cnpj.GetInfo("82694276000181"));
     }
 
     [Fact]
@@ -141,7 +141,7 @@ public class CnpjTests
         Assert.Equal(ErrorKind.InvalidCheckDigit, r6.Kind);
         Assert.Equal("cnpj.getInfo", r6.Function);
         Assert.Equal("cnpj.R6", r6.Rule);
-        var r5 = Assert.Throws<BrasilInterfaceException>(() => Cnpj.GetInfo("18256702000114"));
+        var r5 = Assert.Throws<BrasilInterfaceException>(() => Cnpj.GetInfo("82694276000191"));
         Assert.Equal(ErrorKind.InvalidCheckDigit, r5.Kind);
         Assert.Equal("cnpj.R5", r5.Rule);
     }

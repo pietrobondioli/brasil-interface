@@ -11,7 +11,7 @@ from tools.conformance.evalproc import EvalProc, core_of
 def test_call_returns_each_parsed_response(contract: list[str]) -> None:
     """Each request gets the program's answer, in order, and close waits for exit."""
     ev = EvalProc(contract)
-    assert ev.call("cpf.isValid", ["72424561770"]) == {"returns": True}
+    assert ev.call("cpf.isValid", ["17286809725"]) == {"returns": True}
     assert ev.call("cpf.parse", [""]) == {"error": {"kind": "invalid_input", "function": "cpf.parse"}}
     ev.close()
     assert ev.p.returncode == 0

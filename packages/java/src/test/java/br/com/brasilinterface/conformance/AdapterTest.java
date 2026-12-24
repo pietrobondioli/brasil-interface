@@ -23,7 +23,7 @@ class AdapterTest {
 
   @Test
   void anOptionOfTheWrongTypeIsInvalidArgument() {
-    assertRefused("cpf.format", "\"72424561770\"", "\"obfuscate\":1", "obfuscate");
+    assertRefused("cpf.format", "\"17286809725\"", "\"obfuscate\":1", "obfuscate");
     assertRefused("voterId.isValid", "\"102345670388\"", "\"mode\":1", "mode");
     assertRefused("date.getHolidays", "2026", "\"uf\":[]", "uf");
   }
@@ -46,10 +46,10 @@ class AdapterTest {
   void requestJavaCannotSendIsRefused() {
     assertEquals(
         "{\"refused\":\"not representable: argument 0 is a String in Java\"}",
-        Eval.respond("{\"fn\":\"cpf.isValid\",\"args\":[72424561770]}"));
+        Eval.respond("{\"fn\":\"cpf.isValid\",\"args\":[17286809725]}"));
     assertEquals(
         "{\"refused\":\"cpf.isValid takes 1 arguments, got 2\"}",
-        Eval.respond("{\"fn\":\"cpf.isValid\",\"args\":[\"72424561770\",\"x\"]}"));
+        Eval.respond("{\"fn\":\"cpf.isValid\",\"args\":[\"17286809725\",\"x\"]}"));
   }
 
   @Test

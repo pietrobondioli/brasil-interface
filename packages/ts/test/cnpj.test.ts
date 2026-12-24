@@ -4,7 +4,7 @@ import { thrown } from "./helpers.js";
 
 describe("cnpj", () => {
   it("accepts numeric and alphanumeric forms", () => {
-    expect(cnpj.isValid("18.256.702/0001-04")).toBe(true);
+    expect(cnpj.isValid("82.694.276/0001-81")).toBe(true);
     expect(cnpj.isValid("12.abc.345/01de-35")).toBe(true);
     expect(cnpj.isValid("12ABC34501DE36")).toBe(false);
   });
@@ -25,10 +25,10 @@ describe("cnpj", () => {
       branch: "01DE",
       checkDigits: "35",
     });
-    expect(cnpj.getInfo("18256702000104")).toEqual({
-      root: "18256702",
+    expect(cnpj.getInfo("82694276000181")).toEqual({
+      root: "82694276",
       branch: "0001",
-      checkDigits: "04",
+      checkDigits: "81",
     });
   });
 
@@ -37,7 +37,7 @@ describe("cnpj", () => {
       kind: "invalid_check_digit",
       rule: "cnpj.R6",
     });
-    expect(thrown(() => cnpj.getInfo("18256702000114"))).toMatchObject({
+    expect(thrown(() => cnpj.getInfo("82694276000191"))).toMatchObject({
       kind: "invalid_check_digit",
       rule: "cnpj.R5",
     });

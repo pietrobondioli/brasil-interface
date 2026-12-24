@@ -134,7 +134,7 @@ func TestEveryCallRefusesABadOption(t *testing.T) {
 	ctx := context.Background()
 	_, err := brasilapi.Banks(ctx, bad)
 	wantKind(t, err, apis.KindInvalidArgument)
-	_, err = brasilapi.Cnpj(ctx, "50926201000192", bad)
+	_, err = brasilapi.Cnpj(ctx, "00344163000191", bad)
 	wantKind(t, err, apis.KindInvalidArgument)
 	_, err = brasilapi.Ddd(ctx, "11", bad)
 	wantKind(t, err, apis.KindInvalidArgument)

@@ -5,35 +5,35 @@ defmodule BrasilInterface.CpfTest do
   alias BrasilInterface.Error
 
   test "valid? checks both digits and rejects all-same digits" do
-    assert Cpf.valid?("590.238.147-97")
-    assert Cpf.valid?(" 280 012 389 38 ")
-    refute Cpf.valid?("724.245.617-71")
+    assert Cpf.valid?("886.771.867-35")
+    assert Cpf.valid?(" 186 515 909 38 ")
+    refute Cpf.valid?("172.868.097-26")
     refute Cpf.valid?("11111111111")
     refute Cpf.valid?(52_998_224_725)
   end
 
   test "format masks the value and obfuscates on request" do
-    assert Cpf.format("72424561770") == {:ok, "724.245.617-70"}
-    assert Cpf.format("72424561770", obfuscate: true) == {:ok, "***.245.617-**"}
-    assert Cpf.format!("72424561770") == "724.245.617-70"
+    assert Cpf.format("17286809725") == {:ok, "172.868.097-25"}
+    assert Cpf.format("17286809725", obfuscate: true) == {:ok, "***.868.097-**"}
+    assert Cpf.format!("17286809725") == "172.868.097-25"
     assert_raise Error, fn -> Cpf.format!("1") end
   end
 
   test "format and parse check shape only" do
-    assert Cpf.parse("724.245.617-71") == {:ok, "72424561771"}
-    assert Cpf.parse!("724.245.617-71") == "72424561771"
-    assert {:error, %Error{kind: :invalid_input, function: "cpf.parse"}} = Cpf.parse("7242456172")
-    assert_raise Error, fn -> Cpf.parse!("7242456172") end
+    assert Cpf.parse("172.868.097-26") == {:ok, "17286809726"}
+    assert Cpf.parse!("172.868.097-26") == "17286809726"
+    assert {:error, %Error{kind: :invalid_input, function: "cpf.parse"}} = Cpf.parse("1728680972")
+    assert_raise Error, fn -> Cpf.parse!("1728680972") end
   end
 
   test "a bad option is invalid_argument" do
     assert {:error, %Error{kind: :invalid_argument, function: "cpf.format"}} =
-             Cpf.format("72424561770", obfuscate: "yes")
+             Cpf.format("17286809725", obfuscate: "yes")
 
-    assert {:error, %Error{kind: :invalid_argument}} = Cpf.format("72424561770", mode: :strict)
+    assert {:error, %Error{kind: :invalid_argument}} = Cpf.format("17286809725", mode: :strict)
 
     assert {:error, %Error{kind: :invalid_argument}} =
-             Cpf.format("72424561770", %{obfuscate: true})
+             Cpf.format("17286809725", %{obfuscate: true})
 
     assert_raise Error, fn -> Cpf.generate(formatted: 1) end
   end
@@ -45,13 +45,13 @@ defmodule BrasilInterface.CpfTest do
     assert %Cpf.Info{fiscal_region: "1"} = Cpf.get_info!("00000000191")
 
     assert {:error, %Error{kind: :invalid_check_digit, rule: "cpf.R4"}} =
-             Cpf.get_info("72424561771")
+             Cpf.get_info("17286809726")
 
     assert {:error, %Error{kind: :invalid_check_digit, rule: "cpf.R3"}} =
-             Cpf.get_info("72424561735")
+             Cpf.get_info("91642478735")
 
     assert {:error, %Error{kind: :invalid_input}} = Cpf.get_info("11111111111")
-    assert_raise Error, fn -> Cpf.get_info!("72424561771") end
+    assert_raise Error, fn -> Cpf.get_info!("17286809726") end
   end
 
   test "generate returns valid values, masked with formatted: true" do

@@ -79,7 +79,7 @@ Identifiers go through C-NORM-1 to C-NORM-8 before any request. A value of more 
 
 | Input | Function | Result | Rules | Case source kind | Source |
 |---|---|---|---|---|---|
-| `50.926.201/0001-92` | cnpj | `CnpjInfo` with `legalName` `BANCO DO BRASIL SA` | R3, R4 | secondary | fixture `cnpj-banco-do-brasil` (live) |
+| `00.344.163/0001-91` | cnpj | `CnpjInfo` with `legalName` `EMPRESA EXEMPLO SA` | R3, R4 | secondary | fixture `cnpj-banco-do-brasil` (recorded, then edited) |
 | `85-359-0277-5` | isbn | `IsbnBook` with `isbn` `9788535902778` | R11, R12 | secondary | fixture `isbn-8535902775` (live) |
 | `11` | ddd | `DddInfo` with `state` `SP` | R6, R7 | secondary | fixture `ddd-11` (live) |
 | `2026` | holidays | 9 national holidays, by date | R8, R9 | secondary | fixture `feriados-2026` (live) |

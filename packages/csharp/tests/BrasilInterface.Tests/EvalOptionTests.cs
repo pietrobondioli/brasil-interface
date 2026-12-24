@@ -11,7 +11,7 @@ public class EvalOptionTests
         Program.Respond("{\"fn\":\"" + fn + "\",\"args\":[" + arg + "],\"options\":{" + option + "}}");
 
     [Theory]
-    [InlineData("cpf.format", "\"72424561770\"", "obfuscate", "1")]
+    [InlineData("cpf.format", "\"17286809725\"", "obfuscate", "1")]
     [InlineData("date.getHolidays", "2026", "uf", "[]")]
     public void AWrongTypeIsInvalidArgumentNamingTheOption(string fn, string arg, string key, string value)
     {
@@ -34,8 +34,8 @@ public class EvalOptionTests
     }
 
     [Theory]
-    [InlineData("cpf.isValid", "72424561770", "not representable: argument 0 is not a string in C#")]
-    [InlineData("cpf.isValid", "\"72424561770\",\"x\"", "cpf.isValid takes 1 arguments, got 2")]
+    [InlineData("cpf.isValid", "17286809725", "not representable: argument 0 is not a string in C#")]
+    [InlineData("cpf.isValid", "\"17286809725\",\"x\"", "cpf.isValid takes 1 arguments, got 2")]
     public void ARequestCSharpCannotSendIsRefused(string fn, string args, string message) =>
         Assert.Equal(message, Respond(fn, args, "")["refused"]?.GetValue<string>());
 

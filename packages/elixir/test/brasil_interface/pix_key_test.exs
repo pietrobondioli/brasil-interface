@@ -25,16 +25,16 @@ defmodule BrasilInterface.PixKeyTest do
   end
 
   test "a CPF needs both check digits and no repeated digit" do
-    assert PixKey.valid?("72424561770")
-    assert_rule("pixKey.R4", "72424561771")
-    assert_rule("pixKey.R4", "72424561735")
+    assert PixKey.valid?("17286809725")
+    assert_rule("pixKey.R4", "17286809726")
+    assert_rule("pixKey.R4", "91642478735")
     assert_rule("pixKey.R4", "11111111111")
   end
 
   test "a CNPJ needs both check digits" do
-    assert PixKey.valid?("18256702000104")
-    assert_rule("pixKey.R5", "18256702000105")
-    assert_rule("pixKey.R5", "18256702000114")
+    assert PixKey.valid?("82694276000181")
+    assert_rule("pixKey.R5", "82694276000182")
+    assert_rule("pixKey.R5", "82694276000191")
   end
 
   test "a random key is a lower case UUID" do
@@ -54,8 +54,8 @@ defmodule BrasilInterface.PixKeyTest do
   test "get_info returns the type of a valid key" do
     assert {:ok, %PixKey.Info{type: "phone"}} = PixKey.get_info("+5511987654321")
     assert {:ok, %PixKey.Info{type: "email"}} = PixKey.get_info("pix@example.com")
-    assert {:ok, %PixKey.Info{type: "cpf"}} = PixKey.get_info("72424561770")
-    assert {:ok, %PixKey.Info{type: "cnpj"}} = PixKey.get_info("18256702000104")
+    assert {:ok, %PixKey.Info{type: "cpf"}} = PixKey.get_info("17286809725")
+    assert {:ok, %PixKey.Info{type: "cnpj"}} = PixKey.get_info("82694276000181")
 
     assert {:ok, %PixKey.Info{type: "random"}} =
              PixKey.get_info("123e4567-e89b-12d3-a456-426614174000")

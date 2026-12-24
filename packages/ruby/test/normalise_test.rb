@@ -6,8 +6,8 @@ class NormaliseTest < Minitest::Test
   SHAPE = BrasilInterface::Normalise::Shape.new(separators: " .-", pattern: /\A[0-9]{11}\z/, upper: false, rule: "test.R1")
 
   def test_trims_unicode_white_space_but_not_bom
-    assert_equal "72424561770", BrasilInterface::Normalise.canonical("　 724.245.617-70 ", SHAPE)
-    assert_nil BrasilInterface::Normalise.canonical("﻿72424561770", SHAPE)
+    assert_equal "17286809725", BrasilInterface::Normalise.canonical("　 172.868.097-25 ", SHAPE)
+    assert_nil BrasilInterface::Normalise.canonical("﻿17286809725", SHAPE)
   end
 
   def test_length_is_counted_in_code_points

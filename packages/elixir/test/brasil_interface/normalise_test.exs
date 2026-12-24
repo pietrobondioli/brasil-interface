@@ -8,8 +8,8 @@ defmodule BrasilInterface.NormaliseTest do
   defp canonical(value), do: Normalise.canonical("test.fn", value, " .-", @digits, "test.R1")
 
   test "trims the White_Space set but not U+FEFF" do
-    assert canonical("　  72424561770\u0085") == {:ok, "72424561770"}
-    assert {:error, _error} = canonical("﻿72424561770")
+    assert canonical("　  17286809725\u0085") == {:ok, "17286809725"}
+    assert {:error, _error} = canonical("﻿17286809725")
   end
 
   # Quadratic time would take minutes here.

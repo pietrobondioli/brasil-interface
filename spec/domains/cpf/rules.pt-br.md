@@ -38,7 +38,7 @@ Citações erradas, não readicionar: Lei 12.309/2010 (LDO 2011), Lei 14.194/202
 - Separadores (C-NORM-3): `.`, `-`, espaço ASCII.
 - Alfabeto: dígitos ASCII `0`-`9` em todas as posições. Sem letras.
 - Tamanho: exatamente 11 depois da normalização. Sem preenchimento: `"191"` não é `00000000191`.
-- Forma canônica: 11 dígitos, `72424561770`.
+- Forma canônica: 11 dígitos, `17286809725`.
 - Máscara de exibição: `000.000.000-00`.
 
 ## Regras
@@ -80,10 +80,10 @@ Tabela de regiões de R6 (posição 9):
 
 A Receita alerta contra recusar um cadastro só pelo 9º dígito (`dr-a1`), por isso R6 nunca entra no `isValid`.
 
-Exemplo calculado (`724.245.617-70`):
+Exemplo calculado (`172.868.097-25`):
 
-- R3: 5·10 + 2·9 + 9·8 + 9·7 + 8·6 + 2·5 + 2·4 + 4·3 + 7·2 = 295. r1 = 295 mod 11 = 9. DV1 = 11 − 9 = 2.
-- R4: 5·11 + 2·10 + 9·9 + 9·8 + 8·7 + 2·6 + 2·5 + 4·4 + 7·3 + 2·2 = 347. r2 = 347 mod 11 = 6. DV2 = 11 − 6 = 5.
+- R3: 1·10 + 7·9 + 2·8 + 8·7 + 6·6 + 8·5 + 0·4 + 9·3 + 7·2 = 262. r1 = 262 mod 11 = 9. DV1 = 11 − 9 = 2.
+- R4: 1·11 + 7·10 + 2·9 + 8·8 + 6·7 + 8·6 + 0·5 + 9·4 + 7·3 + 2·2 = 314. r2 = 314 mod 11 = 6. DV2 = 11 − 6 = 5.
 - Os DVs `25` conferem: válido. A posição 9 é `7`: região 7, cujas UFs nenhuma fonte confirma, então `getInfo` devolve `{ fiscalRegion: "7", states: [] }`.
 
 Exemplo no ramo r < 2 (`123.456.789-09`, de `dr-a1`): s1 = 210, r1 = 1, DV1 = 0; s2 = 255, r2 = 2, DV2 = 9.
@@ -91,50 +91,50 @@ Exemplo no ramo r < 2 (`123.456.789-09`, de `dr-a1`): s1 = 210, r1 = 1, DV1 = 0;
 ## Casos de borda
 
 - `""` e `"   "`: `isValid` false; `format` e `parse` lançam `invalid_input` (R1). Convenção.
-- `"724.245.617-70"`, `"72424561770"`, `" 724.245.617-70 "`, `"529 982 247 25"`, `"724.245617-70"`: todos normalizam para `72424561770`, válido (R2). Convenção.
-- `"529/982/617-70"`: `/` não é separador de CPF, então inválido (R2). Convenção (DEC-11).
-- `"724.245.617-2a"` ou qualquer letra: inválido (R1). Maiúscula ou minúscula, tanto faz.
-- `"５２９９８２２４７２５"` (dígitos de largura total) ou dígitos árabe-índicos: inválido (C-NORM-4).
-- `"7242456177"` (10 dígitos) ou `"724245617700"` (12 dígitos): inválido (R1). Sem preenchimento, sem corte.
+- `"172.868.097-25"`, `"17286809725"`, `" 172.868.097-25 "`, `"172 868 097 25"`, `"172.868097-25"`: todos normalizam para `17286809725`, válido (R2). Convenção.
+- `"172/868/097-25"`: `/` não é separador de CPF, então inválido (R2). Convenção (DEC-11).
+- `"172.868.097-2a"` ou qualquer letra: inválido (R1). Maiúscula ou minúscula, tanto faz.
+- `"１７２８６８０９７２５"` (dígitos de largura total) ou dígitos árabe-índicos: inválido (C-NORM-4).
+- `"1728680972"` (10 dígitos) ou `"172868097250"` (12 dígitos): inválido (R1). Sem preenchimento, sem corte.
 - `"191"`: inválido. `"00000000191"`: válido (R3, R4). Zeros à esquerda contam (C-NORM-1).
-- O número `72424561770` passado numa linguagem dinâmica: `isValid` false, as outras funções `invalid_input` (C-NORM-1, DEC-10).
+- O número `17286809725` passado numa linguagem dinâmica: `isValid` false, as outras funções `invalid_input` (C-NORM-1, DEC-10).
 - `"11111111111"`: passa em R3 e R4 (r1 = r2 = 10, os dois DVs dão 1) e só é inválido por R5. `"00000000000"`: passa em R3 e R4 (somas 0), só é inválido por R5. Todo valor de dígitos iguais passa em R3 e R4; por isso existe R5.
-- `"72424561771"`: DV2 errado, inválido (R4). `getInfo` lança `invalid_check_digit`.
+- `"17286809726"`: DV2 errado, inválido (R4). `getInfo` lança `invalid_check_digit`.
 - `"12345678900"`: DVs errados (esperado `09`). `format` ainda devolve `123.456.789-00` (R7, só forma); `isValid` false.
 - Valor com mais de 256 caracteres: `isValid` false sem mais trabalho (C-NORM-8).
-- `format("72424561770", { obfuscate: true })` = `***.245.617-**` (R8).
+- `format("17286809725", { obfuscate: true })` = `***.868.097-**` (R8).
 - `"00000000604"` e `"10000000604"` são ambos válidos (R11, posição 1). `"95917961700"` e `"95917061700"` são ambos válidos (R11, posição 6).
 
 ## Exemplos
 
 | Entrada | Função | Resultado | Regras | Tipo de caso | Fonte |
 |---|---|---|---|---|---|
-| `590.238.147-97` | isValid | true | R1-R5 | secondary | exemplo de `dr-a1` (s1 = 162, s2 = 204) |
-| `177.837.309-73` | isValid | true | R1-R5 | secondary | `dr-a1` (s1 = 162, s2 = 201) |
-| `801.453.166-37` | isValid | true | R4 (r2 = 0) | secondary | `dr-a1` (s1 = 185, s2 = 220) |
+| `886.771.867-35` | isValid | true | R1-R5 | secondary | exemplo de `dr-a1` (s1 = 360, s2 = 424) |
+| `186.515.909-38` | isValid | true | R1-R5 | secondary | `dr-a1` (s1 = 250, s2 = 300) |
+| `579.387.356-20` | isValid | true | R4 (r2 = 0) | secondary | `dr-a1` (s1 = 328, s2 = 385) |
 | `123.456.789-09` | isValid | true | R3 (r1 = 1) | secondary | `dr-a1` (s1 = 210, s2 = 255) |
-| `724.245.617-70` | isValid | true | R1-R5 | derived | calculado acima |
+| `172.868.097-25` | isValid | true | R1-R5 | derived | calculado acima |
 | `00000000191` | isValid | true | R1, R3 (r1 = 2), R4 (r2 = 10) | derived | s1 = 2, s2 = 21 |
-| `72424561771` | isValid | false | R4 | derived | DV2 deve ser 5 |
+| `17286809726` | isValid | false | R4 | derived | DV2 deve ser 5 |
 | `12345678900` | isValid | false | R3 | derived | DVs devem ser 09 |
 | `11111111111` | isValid | false | R5 | secondary | `dr-a1` (regra dos dígitos iguais) |
 | `00000000000` | isValid | false | R5 | secondary | `dr-a1` |
-| `7242456172` | isValid | false | R1 | convention | C-NORM-7 |
-| `529/982/247-25` | isValid | false | R2 | convention | C-NORM-3 |
-| `72424561770` | format | `724.245.617-70` | R7 | derived | máscara |
+| `1728680972` | isValid | false | R1 | convention | C-NORM-7 |
+| `172/868/097-25` | isValid | false | R2 | convention | C-NORM-3 |
+| `17286809725` | format | `172.868.097-25` | R7 | derived | máscara |
 | `12345678900` | format | `123.456.789-00` | R7 | convention | C-SIG-2 |
-| `72424561770` + `obfuscate` | format | `***.245.617-**` | R8 | official | `lei-15321-2025` art. 163 |
-| `724.245.617-70` | parse | `72424561770` | R9 | convention | C-NORM-6 |
-| `724245617` | parse | erro `invalid_input` | R1 | convention | C-NORM-7 |
+| `17286809725` + `obfuscate` | format | `***.868.097-**` | R8 | official | `lei-15321-2025` art. 163 |
+| `172.868.097-25` | parse | `17286809725` | R9 | convention | C-NORM-6 |
+| `172868097` | parse | erro `invalid_input` | R1 | convention | C-NORM-7 |
 | n/a | generate | 11 dígitos, `isValid` true, não todos iguais | R10 | model | propriedade (oráculo) |
 | `{formatted: true}` | generate | casa com `^\d{3}\.\d{3}\.\d{3}-\d{2}$` e `isValid` true | R10 | model | propriedade |
-| `724.245.617-70` | getInfo | `{ fiscalRegion: "7", states: [] }` | R6 | convention | DEC-76 |
+| `172.868.097-25` | getInfo | `{ fiscalRegion: "7", states: [] }` | R6 | convention | DEC-76 |
 | `12345678577` | getInfo | `{ fiscalRegion: "5", states: [] }` | R6 | convention | DEC-76 |
 | `12345678909` | getInfo | `{ fiscalRegion: "9", states: ["PR", "SC"] }` | R6 | derived | `dr-a1` |
 | `12345678062` | getInfo | `{ fiscalRegion: "0", states: ["RS"] }` | R6 | derived | `dr-a1` |
 | `11111111111` | getInfo | erro `invalid_input` (todos iguais é erro de forma) | R5 | convention | C-SIG-6 |
 | `00000000191` | getInfo | `{ fiscalRegion: "1", states: ["DF", "GO", "MS", "MT", "TO"] }` | R6 | derived | `dr-a1` |
-| `72424561771` | getInfo | erro `invalid_check_digit` | C-SIG-6 | convention | n/a |
+| `17286809726` | getInfo | erro `invalid_check_digit` | C-SIG-6 | convention | n/a |
 | `00000000604` / `10000000604` | isValid | true / true | R11 | model | testemunha de `lean-cpf-model` |
 
 Propriedades de ida e volta (conformidade e Lean, C-SIG-3): para todo `x` com `parse(x)` ok, `parse(format(x)) == parse(x)` e `isValid(format(x)) == isValid(x)`; `isValid(generate()) == true` em toda geração.

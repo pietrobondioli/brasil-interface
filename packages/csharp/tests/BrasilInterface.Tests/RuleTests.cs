@@ -73,8 +73,8 @@ public class RuleTests
     [Fact]
     public void CpfFormatCountsCodePointsAndTakesSpacesAroundTheValue()
     {
-        Assert.Equal("724.245.617-70", Cpf.Format(new string(' ', 245) + "72424561770"));
-        Assert.Equal(ErrorKind.InvalidInput, Thrown(() => Cpf.Format(new string(' ', 246) + "72424561770")).Kind);
+        Assert.Equal("172.868.097-25", Cpf.Format(new string(' ', 245) + "17286809725"));
+        Assert.Equal(ErrorKind.InvalidInput, Thrown(() => Cpf.Format(new string(' ', 246) + "17286809725")).Kind);
     }
 
     [Fact]

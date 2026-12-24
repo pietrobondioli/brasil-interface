@@ -65,7 +65,7 @@ def test_a_whole_number_written_as_a_float_is_an_integer() -> None:
 
 def test_more_arguments_than_the_function_takes_are_refused() -> None:
     """The adapter refuses the request: the library never sees it (PROTOCOL.md)."""
-    got = respond(b'{"fn": "cpf.isValid", "args": ["72424561770", "x"]}')
+    got = respond(b'{"fn": "cpf.isValid", "args": ["17286809725", "x"]}')
     assert got == {"refused": "cpf.isValid takes 1 arguments, got 2"}
 
 
@@ -79,23 +79,23 @@ def test_program_answers_each_line_and_skips_blank_ones(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     """Each stdin line gets one reply on stdout; blank lines are skipped."""
-    lines = b'{"fn": "cpf.parse", "args": ["72424561770"]}\n\n{"fn": "nope", "args": []}\n'
+    lines = b'{"fn": "cpf.parse", "args": ["17286809725"]}\n\n{"fn": "nope", "args": []}\n'
     monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(lines)))
     runpy.run_path(_eval.__file__, run_name="__main__")
     replies = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
-    assert replies == [{"returns": "72424561770"}, {"crash": "unknown function: nope"}]
+    assert replies == [{"returns": "17286809725"}, {"crash": "unknown function: nope"}]
 
 
 def test_args_and_options_default_to_empty() -> None:
     """A request may omit `args` and `options`."""
-    assert respond(b'{"fn": "cpf.isValid", "args": ["72424561770"]}') == {"returns": True}
+    assert respond(b'{"fn": "cpf.isValid", "args": ["17286809725"]}') == {"returns": True}
     assert "returns" in respond(b'{"fn": "cnh.generate"}')
     assert "returns" in respond(b'{"fn": "cpf.generate"}')
 
 
 def test_unknown_option_key_is_invalid_argument() -> None:
     """An option the function does not take is invalid_argument, naming the key (C-OPT-1)."""
-    got = ask({"fn": "cpf.format", "args": ["72424561770"], "options": {"mode": "strict"}})
+    got = ask({"fn": "cpf.format", "args": ["17286809725"], "options": {"mode": "strict"}})
     error = cast("dict[str, object]", got["error"])
     assert (error["kind"], error["function"], error["field"]) == (
         "invalid_argument",
@@ -106,14 +106,14 @@ def test_unknown_option_key_is_invalid_argument() -> None:
 
 def test_wrong_option_type_is_invalid_argument() -> None:
     """A bool option given as a string is invalid_argument, naming the option."""
-    got = ask({"fn": "cpf.format", "args": ["72424561770"], "options": {"obfuscate": "yes"}})
+    got = ask({"fn": "cpf.format", "args": ["17286809725"], "options": {"obfuscate": "yes"}})
     error = cast("dict[str, object]", got["error"])
     assert (error["kind"], error["field"]) == ("invalid_argument", "obfuscate")
 
 
 def test_options_that_are_not_an_object_are_invalid_argument() -> None:
     """An options value that is not a JSON object names `options` (C-OPT-1)."""
-    got = ask({"fn": "cpf.format", "args": ["72424561770"], "options": ["obfuscate"]})
+    got = ask({"fn": "cpf.format", "args": ["17286809725"], "options": ["obfuscate"]})
     error = cast("dict[str, object]", got["error"])
     assert (error["kind"], error["field"]) == ("invalid_argument", "options")
 

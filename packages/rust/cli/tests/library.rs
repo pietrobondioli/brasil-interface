@@ -173,7 +173,7 @@ fn an_argument_that_is_not_text_is_judged_after_the_rest_of_the_request() {
     for (id, args) in [
         ("cpf.isValid", vec![json!(5)]),
         ("date.differenceInBusinessDays", vec![json!(5), json!(null)]),
-        ("cpf.isValid", vec![json!("72424561770"), json!("x")]),
+        ("cpf.isValid", vec![json!("17286809725"), json!("x")]),
     ] {
         let error = error_of(id, &args, &none);
         assert!(matches!(error, Some(Failure::Unsent { .. })), "{error:?}");

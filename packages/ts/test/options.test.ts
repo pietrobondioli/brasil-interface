@@ -19,8 +19,8 @@ describe("an options value", () => {
 
   it("names the unknown key and the bad option", () => {
     const format = cpf.format as (value: string, options: unknown) => string;
-    expect(thrown(() => format("72424561770", { mask: true }))).toMatchObject({ field: "mask" });
-    expect(thrown(() => format("72424561770", { obfuscate: "yes" }))).toMatchObject({
+    expect(thrown(() => format("17286809725", { mask: true }))).toMatchObject({ field: "mask" });
+    expect(thrown(() => format("17286809725", { obfuscate: "yes" }))).toMatchObject({
       field: "obfuscate",
     });
   });

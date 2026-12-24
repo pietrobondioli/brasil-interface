@@ -127,7 +127,7 @@ fn bad_requests_are_crashes() {
 fn a_request_rust_cannot_send_is_refused() {
     for (args, want) in [
         ("[1]", "not representable: argument 0 is not a string"),
-        (r#"["72424561770","x"]"#, "args must be [value]"),
+        (r#"["17286809725","x"]"#, "args must be [value]"),
     ] {
         let request = format!(r#"{{"fn":"cpf.isValid","args":{args}}}"#);
         assert_eq!(respond(&request), json!({ "refused": want }), "{request}");
@@ -177,7 +177,7 @@ fn a_panic_in_dispatch_is_a_crash_not_an_exit() {
 
 #[test]
 fn serve_writes_one_reply_per_line() -> io::Result<()> {
-    let input = "{\"fn\":\"cpf.isValid\",\"args\":[\"724.245.617-70\"]}\n\n";
+    let input = "{\"fn\":\"cpf.isValid\",\"args\":[\"172.868.097-25\"]}\n\n";
     let mut output = Vec::new();
     serve(&mut input.as_bytes(), &mut output)?;
     assert_eq!(

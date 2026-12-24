@@ -2,33 +2,34 @@
   {
     "request": {
       "method": "GET",
-      "url": "https://brasilapi.com.br/api/cnpj/v1/50926201000192"
+      "url": "https://brasilapi.com.br/api/cnpj/v1/00344163000191"
     },
     "response": {
       "status": 200,
       "headers": {
-        "content-type": "application/json; charset=utf-8"
+        "content-type": "application/json; charset=utf-8",
+        "x-fixture-note": "Recorded from the live BrasilAPI reply of 2026-12-22, then edited by hand: cnpj, razao_social, nome_fantasia, cep, logradouro, numero, complemento, bairro, descricao_tipo_de_logradouro, ddd_telefone_1 and ddd_fax are made up and consistent with each other. The reply has no partner list. Codes, dates, CNAE and tax data are as recorded."
       },
       "body": {
         "uf": "DF",
-        "cep": "70040912",
-        "cnpj": "50926201000192",
+        "cep": "70000000",
+        "cnpj": "00344163000191",
         "pais": null,
         "email": null,
         "porte": "DEMAIS",
-        "bairro": "ASA NORTE",
-        "numero": "SN",
-        "ddd_fax": "6134931040",
+        "bairro": "BAIRRO EXEMPLO",
+        "numero": "1",
+        "ddd_fax": "6100000001",
         "municipio": "BRASILIA",
-        "logradouro": "SAUN QUADRA 5 BLOCO B TORRE I, II, III",
+        "logradouro": "RUA EXEMPLO",
         "cnae_fiscal": 6422100,
         "codigo_pais": null,
-        "complemento": "ANDAR T I SL S101 A S1602 T II SL C101 A C1602 TIII SL N101 A N1602",
+        "complemento": "",
         "codigo_porte": 5,
-        "razao_social": "BANCO DO BRASIL SA",
-        "nome_fantasia": "DIRECAO GERAL",
+        "razao_social": "EMPRESA EXEMPLO SA",
+        "nome_fantasia": "EXEMPLO",
         "capital_social": 120000000000,
-        "ddd_telefone_1": "6134939002",
+        "ddd_telefone_1": "6100000000",
         "ddd_telefone_2": "",
         "opcao_pelo_mei": false,
         "codigo_municipio": 9701,
@@ -114,7 +115,7 @@
         "identificador_matriz_filial": 1,
         "qualificacao_do_responsavel": 10,
         "descricao_situacao_cadastral": "ATIVA",
-        "descricao_tipo_de_logradouro": "QUADRA",
+        "descricao_tipo_de_logradouro": "RUA",
         "descricao_motivo_situacao_cadastral": "SEM MOTIVO",
         "descricao_identificador_matriz_filial": "MATRIZ"
       }

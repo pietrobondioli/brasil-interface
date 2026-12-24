@@ -73,19 +73,19 @@
    "id": "brasilApi.cnpj.0001",
    "fn": "brasilApi.cnpj",
    "args": [
-    "50.926.201/0001-92"
+    "00.344.163/0001-91"
    ],
    "options": {},
    "expect": {
     "returns": {
-     "cnpj": "50926201000192",
-     "legalName": "BANCO DO BRASIL SA",
-     "tradeName": "DIRECAO GERAL",
+     "cnpj": "00344163000191",
+     "legalName": "EMPRESA EXEMPLO SA",
+     "tradeName": "EXEMPLO",
      "status": "ATIVA",
      "openedOn": "1966-08-01",
      "city": "BRASILIA",
      "uf": "DF",
-     "zipCode": "70040912"
+     "zipCode": "70000000"
     }
    },
    "rules": [
@@ -95,7 +95,7 @@
    "source": {
     "kind": "secondary",
     "id": "brasilapi",
-    "locator": "fixture cnpj-banco-do-brasil (live reply, 2026-12-22)"
+    "locator": "fixture cnpj-banco-do-brasil (live reply 2026-12-22, then edited: made-up data)"
    },
    "fixture": "cnpj-banco-do-brasil",
    "tags": [
@@ -154,7 +154,7 @@
    "id": "brasilApi.cnpj.0004",
    "fn": "brasilApi.cnpj",
    "args": [
-    "50.926.201/0001-92                                                                                                                                                                                                                                                "
+    "00.344.163/0001-91                                                                                                                                                                                                                                                "
    ],
    "options": {},
    "expect": {

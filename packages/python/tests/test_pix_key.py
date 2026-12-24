@@ -12,8 +12,8 @@ from brasil_interface.errors import BrasilInterfaceError, ErrorKind
     [
         "+5511987654321",
         "pix@example.com",
-        "72424561770",
-        "18256702000104",
+        "17286809725",
+        "82694276000181",
         "123e4567-e89b-12d3-a456-426614174000",
     ],
 )
@@ -24,7 +24,7 @@ def test_a_key_of_each_type_is_valid(value: str) -> None:
 
 def test_a_lower_case_cnpj_shaped_key_is_refused() -> None:
     """A lower-case letter in a CNPJ-shaped key is refused (DEC-305)."""
-    assert not pix_key.is_valid("1122233300018a")
+    assert not pix_key.is_valid("8269427600018a")
 
 
 def test_get_info_names_the_type() -> None:
@@ -36,7 +36,7 @@ def test_get_info_names_the_type() -> None:
     ("value", "rule"),
     [
         ("a@b@c", "pixKey.R9"),
-        ("72424561771", "pixKey.R4"),
+        ("17286809726", "pixKey.R4"),
         ("+5501987654321", "pixKey.R2"),
         ("abc", "pixKey.R1"),
     ],

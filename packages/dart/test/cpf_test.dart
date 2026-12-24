@@ -30,15 +30,15 @@ void main() {
   });
 
   test('accepts masked and bare forms and rejects a wrong check digit', () {
-    expect(cpf.isValid('724.245.617-70'), isTrue);
-    expect(cpf.isValid(' 72424561770 '), isTrue);
-    expect(cpf.isValid('72424561771'), isFalse);
+    expect(cpf.isValid('172.868.097-25'), isTrue);
+    expect(cpf.isValid(' 17286809725 '), isTrue);
+    expect(cpf.isValid('17286809726'), isFalse);
     expect(cpf.isValid('11111111111'), isFalse);
   });
 
   test('obfuscates positions 1-3 and 10-11 on request', () {
-    expect(cpf.format('72424561770', obfuscate: true), '***.245.617-**');
-    expect(cpf.format('72424561770'), '724.245.617-70');
+    expect(cpf.format('17286809725', obfuscate: true), '***.868.097-**');
+    expect(cpf.format('17286809725'), '172.868.097-25');
   });
 
   test('generates values that pass isValid, masked or not', () {
@@ -52,11 +52,11 @@ void main() {
   test(
     'reports the fiscal region and rejects a bad check digit in getInfo',
     () {
-      final info = cpf.getInfo('724.245.617-70');
+      final info = cpf.getInfo('172.868.097-25');
       expect(info.fiscalRegion, '7');
       expect(info.states, isEmpty);
       expect(
-        () => cpf.getInfo('72424561771'),
+        () => cpf.getInfo('17286809726'),
         throwsA(
           isA<cpf.BrasilInterfaceException>()
               .having((e) => e.kind, 'kind', cpf.ErrorKind.invalidCheckDigit)
@@ -68,7 +68,7 @@ void main() {
 
   test('throws invalid_input for a wrong shape', () {
     expect(
-      () => cpf.parse('7242456172'),
+      () => cpf.parse('1728680972'),
       throwsA(
         isA<cpf.BrasilInterfaceException>().having(
           (e) => e.kind,

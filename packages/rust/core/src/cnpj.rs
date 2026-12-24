@@ -166,7 +166,7 @@ mod tests {
     #[test]
     fn accepts_numeric_and_alphanumeric_values() {
         for v in [
-            "18.256.702/0001-04",
+            "82.694.276/0001-81",
             "12.ABC.345/01DE-35",
             "12abc34501de35",
             "AA.345.678/0003-86",
@@ -178,7 +178,7 @@ mod tests {
     #[test]
     fn rejects_bad_check_digits_and_bad_shape() {
         for v in [
-            "18256702000105",
+            "82694276000182",
             "12.ABC.345/01DE-36",
             "12.ABC.345/01DE-3A",
             "1222333000181",
@@ -214,7 +214,16 @@ mod tests {
                 check_digits: "35".into(),
             })
         );
-        assert_eq!(get_info("18256702000104").unwrap().branch, "0001");
+        assert_eq!(get_info("82694276000181").unwrap().branch, "0001");
+    }
+
+    #[test]
+    fn wrong_first_digit_alone_fails_the_first_check_digit() {
+        assert!(!is_valid("41.526.776/0001-35"));
+        assert_eq!(
+            get_info("41526776000135"),
+            Err(bad_check_digit("cnpj.getInfo", "cnpj.R5"))
+        );
     }
 
     #[test]

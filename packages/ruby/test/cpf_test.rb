@@ -4,22 +4,22 @@ require "test_helper"
 
 class CpfTest < Minitest::Test
   def test_valid
-    assert BrasilInterface::Cpf.valid?("724.245.617-70")
+    assert BrasilInterface::Cpf.valid?("172.868.097-25")
   end
 
   def test_invalid
-    refute BrasilInterface::Cpf.valid?("724.245.617-71")
+    refute BrasilInterface::Cpf.valid?("172.868.097-26")
     refute BrasilInterface::Cpf.valid?("11111111111")
     refute BrasilInterface::Cpf.valid?(52_998_224_725)
   end
 
   def test_format_and_obfuscate
-    assert_equal "724.245.617-70", BrasilInterface::Cpf.format("72424561770")
-    assert_equal "***.245.617-**", BrasilInterface::Cpf.format("72424561770", obfuscate: true)
+    assert_equal "172.868.097-25", BrasilInterface::Cpf.format("17286809725")
+    assert_equal "***.868.097-**", BrasilInterface::Cpf.format("17286809725", obfuscate: true)
   end
 
   def test_format_rejects_non_boolean_option
-    assert_raises(BrasilInterface::Error) { BrasilInterface::Cpf.format("72424561770", obfuscate: "yes") }
+    assert_raises(BrasilInterface::Error) { BrasilInterface::Cpf.format("17286809725", obfuscate: "yes") }
   end
 
   def test_get_info
@@ -30,18 +30,18 @@ class CpfTest < Minitest::Test
   end
 
   def test_get_info_rejects_a_bad_check_digit
-    error = assert_raises(BrasilInterface::Error) { BrasilInterface::Cpf.get_info("72424561771") }
+    error = assert_raises(BrasilInterface::Error) { BrasilInterface::Cpf.get_info("17286809726") }
     assert_equal :invalid_check_digit, error.kind
     assert_equal "cpf.getInfo", error.function
   end
 
   def test_get_info_names_the_second_check_digit_when_only_it_is_wrong
-    error = assert_raises(BrasilInterface::Error) { BrasilInterface::Cpf.get_info("72424561771") }
+    error = assert_raises(BrasilInterface::Error) { BrasilInterface::Cpf.get_info("17286809726") }
     assert_equal "cpf.R4", error.rule
   end
 
   def test_get_info_names_the_first_check_digit_that_is_wrong
-    error = assert_raises(BrasilInterface::Error) { BrasilInterface::Cpf.get_info("72424561735") }
+    error = assert_raises(BrasilInterface::Error) { BrasilInterface::Cpf.get_info("91642478735") }
     assert_equal "cpf.R3", error.rule
   end
 

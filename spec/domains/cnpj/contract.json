@@ -507,7 +507,7 @@
       "id": "cnpj.isValid.0004",
       "fn": "cnpj.isValid",
       "args": [
-        "18.256.702/0001-04"
+        "82.694.276/0001-81"
       ],
       "expect": {
         "returns": true
@@ -633,7 +633,7 @@
       "id": "cnpj.isValid.0011",
       "fn": "cnpj.isValid",
       "args": [
-        "18256702000105"
+        "82694276000182"
       ],
       "expect": {
         "returns": false
@@ -650,7 +650,7 @@
       "id": "cnpj.isValid.0012",
       "fn": "cnpj.isValid",
       "args": [
-        "87.453.806/0001-13"
+        "77.104.757/0001-50"
       ],
       "expect": {
         "returns": true
@@ -684,7 +684,7 @@
       "id": "cnpj.isValid.0014",
       "fn": "cnpj.isValid",
       "args": [
-        "50.926.201/0001-92"
+        "00.344.163/0001-91"
       ],
       "expect": {
         "returns": true
@@ -1001,7 +1001,7 @@
       "id": "cnpj.isValid.0031",
       "fn": "cnpj.isValid",
       "args": [
-        72424561770
+        17286809725
       ],
       "expect": {
         "returns": false
@@ -1041,7 +1041,7 @@
       "id": "cnpj.parse.0002",
       "fn": "cnpj.parse",
       "args": [
-        72424561770
+        17286809725
       ],
       "expect": {
         "error": {
@@ -1431,13 +1431,13 @@
       "id": "cnpj.getInfo.0003",
       "fn": "cnpj.getInfo",
       "args": [
-        "18.256.702/0001-04"
+        "82.694.276/0001-81"
       ],
       "expect": {
         "returns": {
-          "root": "18256702",
+          "root": "82694276",
           "branch": "0001",
-          "checkDigits": "04"
+          "checkDigits": "81"
         }
       },
       "rules": [
@@ -1563,7 +1563,7 @@
       "id": "cnpj.getInfo.0009",
       "fn": "cnpj.getInfo",
       "args": [
-        18256702000104
+        82694276000181
       ],
       "expect": {
         "error": {

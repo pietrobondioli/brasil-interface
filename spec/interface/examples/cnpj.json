@@ -301,7 +301,7 @@
       "id": "cnpj.isValid.ex5",
       "fn": "cnpj.isValid",
       "args": [
-        "18.256.702/0001-04"
+        "82.694.276/0001-81"
       ],
       "expect": {
         "returns": true

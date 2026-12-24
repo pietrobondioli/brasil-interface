@@ -11,7 +11,7 @@ fn one_request_line_gives_one_reply_line() -> Result<(), Box<dyn Error>> {
         .stdout(Stdio::piped())
         .spawn()?;
     let mut stdin = child.stdin.take().ok_or("stdin")?;
-    stdin.write_all(b"{\"fn\":\"cpf.isValid\",\"args\":[\"724.245.617-70\"]}\n")?;
+    stdin.write_all(b"{\"fn\":\"cpf.isValid\",\"args\":[\"172.868.097-25\"]}\n")?;
     drop(stdin);
     let output = child.wait_with_output()?;
     assert_eq!(
