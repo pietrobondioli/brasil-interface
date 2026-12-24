@@ -67,7 +67,7 @@ defmodule BrasilInterface.EvalTest do
   end
 
   test "numbers are not values: predicates are false" do
-    assert respond(%{fn: "cpf.isValid", args: [52_998_224_725]}) == %{"returns" => false}
+    assert respond(%{fn: "cpf.isValid", args: [61_200_000_030]}) == %{"returns" => false}
   end
 
   test "a missing args or options key defaults to empty" do

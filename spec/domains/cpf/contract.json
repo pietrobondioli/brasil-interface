@@ -999,7 +999,7 @@
       "id": "cpf.isValid.0032",
       "fn": "cpf.isValid",
       "args": [
-        "٥٢٩٩٨٢٢٤٧٢٥"
+        "٦١٢٠٠٠٠٠٠٣٠"
       ],
       "expect": {
         "returns": false

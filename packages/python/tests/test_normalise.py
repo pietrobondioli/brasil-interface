@@ -22,7 +22,7 @@ def test_caps_length_at_256_code_points() -> None:
 
 def test_rejects_unicode_digits() -> None:
     """Fullwidth digits are not digits (C-NORM-4)."""
-    assert not cpf.is_valid("\uff15\uff12\uff19\uff19\uff18\uff12\uff12\uff14\uff17\uff12\uff15")
+    assert not cpf.is_valid("\uff13\uff10\uff15\uff17\uff11\uff16\uff18\uff14\uff12\uff16\uff12")
 
 
 def test_error_carries_spec_function_id() -> None:

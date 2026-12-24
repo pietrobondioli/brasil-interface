@@ -16,7 +16,7 @@ class NormaliseTest < Minitest::Test
   end
 
   def test_non_strings_are_not_values
-    assert_nil BrasilInterface::Normalise.canonical(52_998_224_725, SHAPE)
+    assert_nil BrasilInterface::Normalise.canonical(61_200_000_030, SHAPE)
     assert_nil BrasilInterface::Normalise.canonical("\xFF".b, SHAPE)
   end
 

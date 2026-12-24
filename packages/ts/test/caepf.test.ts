@@ -7,7 +7,7 @@ describe("caepf", () => {
     expect(caepf.isValid("123.456.789/001-00")).toBe(true);
     expect(caepf.isValid(" 123 456 789 001 00 ")).toBe(true);
     expect(caepf.isValid("12345678900100")).toBe(true);
-    expect(caepf.isValid("111.444.777/001-54")).toBe(true);
+    expect(caepf.isValid("526.174.938/001-58")).toBe(true);
     expect(caepf.isValid("000.000.000/018-42")).toBe(true);
   });
 

@@ -11,8 +11,8 @@ import org.junit.jupiter.api.Test;
 class NfseKeyTest {
   private static final String CNPJ = "35503082299999999000191000000000012326100000045674";
   private static final String CNPJ_ALNUM = "35503082212ABC34501DE350000000000001260700001A1B23";
-  private static final String CPF = "355030821000529982247250000000000001260700001A1B22";
-  private static final String CPF_LOWER = "355030821000529982247250000000000001260700001a1b22";
+  private static final String CPF = "355030821000600000000600000000000001260700001A1B22";
+  private static final String CPF_LOWER = "355030821000600000000600000000000001260700001a1b22";
 
   @Test
   void acceptsValidCnpjAndCpfKeysWithSpacesAndLowerCaseRandomCode() {
@@ -96,7 +96,7 @@ class NfseKeyTest {
             "3550308",
             "2",
             "1",
-            "00052998224725",
+            "00060000000060",
             "0000000000001",
             "2026-07",
             "00001",

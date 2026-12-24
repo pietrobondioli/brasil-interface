@@ -8,10 +8,10 @@ import pytest
 from brasil_interface import BrasilInterfaceError, ErrorKind, nfe_key
 from brasil_interface.nfe_key import NfeKeyInfo
 
-NUMERIC = "35260711222333000181550010000000011000000013"
+NUMERIC = "35260747300005000101550010000000011000000013"
 ALNUM_CNPJ = "35260712ABC34501DE35550010000000011100000008"
-CPF_ISSUER = "35260700052998224725550010000000011100000009"
-WRONG_DIGIT = "35260711222333000181550010000000011000000014"
+CPF_ISSUER = "35260700060000000060550010000000011100000309"
+WRONG_DIGIT = "35260747300005000101550010000000011000000014"
 
 
 def test_is_valid_checks_the_shape_and_the_check_digit() -> None:
@@ -20,17 +20,17 @@ def test_is_valid_checks_the_shape_and_the_check_digit() -> None:
     assert nfe_key.is_valid(ALNUM_CNPJ)
     assert nfe_key.is_valid(CPF_ISSUER)
     assert nfe_key.is_valid(ALNUM_CNPJ.lower())
-    assert nfe_key.is_valid(" 3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013 ")
+    assert nfe_key.is_valid(" 3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013 ")
     assert not nfe_key.is_valid(WRONG_DIGIT)
-    assert not nfe_key.is_valid("3526071122233300018155001000000001100000001")
-    assert not nfe_key.is_valid("3526-0711222333000181550010000000011000000013")
-    assert not nfe_key.is_valid("A5260711222333000181550010000000011000000013")
+    assert not nfe_key.is_valid("3526074730000500010155001000000001100000001")
+    assert not nfe_key.is_valid("3526-0747300005000101550010000000011000000013")
+    assert not nfe_key.is_valid("A5260747300005000101550010000000011000000013")
 
 
 def test_is_valid_never_raises_for_a_value_that_is_not_text() -> None:
     """A non-string is not a value: the predicate answers false (C-NORM-1)."""
     assert not nfe_key.is_valid(cast("str", None))
-    assert not nfe_key.is_valid(cast("str", 35260711222333000181550010000000011000000013))
+    assert not nfe_key.is_valid(cast("str", 35260747300005000101550010000000011000000013))
 
 
 def test_is_valid_is_false_over_the_length_cap() -> None:
@@ -40,14 +40,14 @@ def test_is_valid_is_false_over_the_length_cap() -> None:
 
 def test_format_groups_by_four_without_checking_the_check_digit() -> None:
     """Format gives groups of four separated by spaces (R8), and shows a wrong digit as it is."""
-    assert nfe_key.format(NUMERIC) == "3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013"
+    assert nfe_key.format(NUMERIC) == "3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013"
     assert nfe_key.format(ALNUM_CNPJ) == "3526 0712 ABC3 4501 DE35 5500 1000 0000 0111 0000 0008"
-    assert nfe_key.format(WRONG_DIGIT) == "3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0014"
+    assert nfe_key.format(WRONG_DIGIT) == "3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0014"
 
 
 def test_parse_returns_the_canonical_form_without_checking_the_check_digit() -> None:
     """Parse gives the 44 upper-case characters (R9), even for a wrong check digit."""
-    assert nfe_key.parse("3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013") == NUMERIC
+    assert nfe_key.parse("3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013") == NUMERIC
     assert nfe_key.parse(ALNUM_CNPJ.lower()) == ALNUM_CNPJ
     assert nfe_key.parse(WRONG_DIGIT) == WRONG_DIGIT
 
@@ -57,7 +57,7 @@ def test_get_info_reads_the_fields_with_the_year_read_as_20aa() -> None:
     assert nfe_key.get_info(NUMERIC) == NfeKeyInfo(
         uf="35",
         year_month="2026-07",
-        issuer="11222333000181",
+        issuer="47300005000101",
         model="55",
         series="001",
         number="000000001",
@@ -90,11 +90,11 @@ def test_get_info_raises_invalid_check_digit_and_never_returns_partial_info() ->
         ("0" * 300, "nfeKey.R1"),
         (cast("str", None), "nfeKey.R1"),
         (cast("str", 1), "nfeKey.R1"),
-        ("3526-0711222333000181550010000000011000000013", "nfeKey.R2"),
-        ("3526\u00a00711222333000181550010000000011000000013", "nfeKey.R2"),
-        ("A5260711222333000181550010000000011000000013", "nfeKey.R4"),
-        ("3526071122233300018155001000000001100000001\u00e9", "nfeKey.R2"),
-        ("\uff135260711222333000181550010000000011000000013", "nfeKey.R2"),
+        ("3526-0747300005000101550010000000011000000013", "nfeKey.R2"),
+        ("3526\u00a00747300005000101550010000000011000000013", "nfeKey.R2"),
+        ("A5260747300005000101550010000000011000000013", "nfeKey.R4"),
+        ("3526074730000500010155001000000001100000001\u00e9", "nfeKey.R2"),
+        ("\uff135260747300005000101550010000000011000000013", "nfeKey.R2"),
     ],
 )
 def test_bad_values_raise_invalid_input_naming_the_rule_broken(value: str, rule: str) -> None:

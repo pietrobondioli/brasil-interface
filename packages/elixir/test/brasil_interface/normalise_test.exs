@@ -34,7 +34,7 @@ defmodule BrasilInterface.NormaliseTest do
   end
 
   test "rejects non-strings and non-UTF-8 bytes" do
-    assert {:error, _error} = canonical(52_998_224_725)
+    assert {:error, _error} = canonical(61_200_000_030)
     assert {:error, _error} = canonical(<<0xFF, 0xFE>>)
   end
 end

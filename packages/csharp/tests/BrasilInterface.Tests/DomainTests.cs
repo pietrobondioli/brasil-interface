@@ -278,12 +278,12 @@ public class PisTests
 public class CnhTests
 {
     [Theory]
-    [InlineData("62472927637")]
-    [InlineData("54321987682")]
+    [InlineData("52361898337")]
+    [InlineData("51000004282")]
     public void IsValidUsesTheCustomCheckDigits(string value) => Assert.True(Cnh.IsValid(value));
 
     [Theory]
-    [InlineData("62472927630")]
+    [InlineData("52361898330")]
     [InlineData("00000000000")]
     public void IsValidRejectsBadDigitsAndAllSame(string value) => Assert.False(Cnh.IsValid(value));
 
