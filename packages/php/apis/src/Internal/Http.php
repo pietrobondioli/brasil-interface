@@ -335,22 +335,22 @@ final class Http
             // Leading zeros do not count. More digits than the cap holds, or a count above it, gives no value (DEC-343).
             $digits = \ltrim($text, '0');
 
-            return \strlen($digits) <= 10 && (int) $digits <= self::MAX_WAIT ? (int) $digits : null;
+            return \strlen($digits) <= 10 && (float) $digits <= self::MAX_WAIT ? (int) $digits : null;
         }
         $at = self::httpDate($text);
         if ($at === null) {
             return null;
         }
-        $wait = \max(0, $at - \time());
+        $wait = \max(0.0, $at - \time());
 
-        return $wait > self::MAX_WAIT ? null : $wait;
+        return $wait > self::MAX_WAIT ? null : (int) $wait;
     }
 
     /**
      * The instant of an HTTP date in one of its three forms, read in UTC from its fields: no locale, no default time zone.
      * An impossible date (`Sun, 31 Feb 2027`) is null, not a rolled-over day.
      */
-    private static function httpDate(string $text): ?int
+    private static function httpDate(string $text): ?float
     {
         foreach (self::HTTP_DATES as $form) {
             if (\preg_match($form, $text, $m) !== 1) {
@@ -367,7 +367,10 @@ final class Http
             }
             [$hour, $minute, $second] = \array_map('intval', \explode(':', $m['time']));
 
-            return (int) \gmmktime($hour, $minute, $second, $month, $day, $year);
+            // A float: seconds since 1970 do not fit a 32-bit int after 2038 or before 1901.
+            $days = Isodate::parseDay(\sprintf('%04d-%02d-%02d', $year, $month, $day));
+
+            return $days === null ? null : $days * 86400.0 + $hour * 3600 + $minute * 60 + $second;
         }
 
         return null;
