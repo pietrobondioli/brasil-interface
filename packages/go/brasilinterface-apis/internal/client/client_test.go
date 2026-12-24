@@ -253,17 +253,18 @@ func retryAfterGot(t *testing.T, header string) string {
 
 func TestTimeoutAndNetworkAreRetried(t *testing.T) {
 	t.Parallel()
-	s, hits := server(t, func(_ http.ResponseWriter, r *http.Request) {
+	s, _ := server(t, func(_ http.ResponseWriter, r *http.Request) {
 		select {
 		case <-r.Context().Done():
 		case <-time.After(300 * time.Millisecond):
 		}
 	})
 	short := 50 * time.Millisecond
-	c := newClient(t, s.URL, func(cfg *apis.Config) { cfg.Timeout = &short })
+	var attempts atomic.Int32
+	c := client.Counted(newClient(t, s.URL, func(cfg *apis.Config) { cfg.Timeout = &short }), &attempts)
 	_, err := c.Get(context.Background(), "/")
-	if kindOf(err) != apis.KindTimeout || !errors.Is(err, apis.ErrTimeout) || hits.Load() != 3 {
-		t.Errorf("slow reply = %v after %d requests; want timeout after 3", err, hits.Load())
+	if kindOf(err) != apis.KindTimeout || !errors.Is(err, apis.ErrTimeout) || attempts.Load() != 3 {
+		t.Errorf("slow reply = %v after %d attempts; want timeout after 3", err, attempts.Load())
 	}
 	closed, _ := server(t, status(200, nil, ""))
 	closed.Close()

@@ -2,6 +2,7 @@ package client
 
 import (
 	"net/http"
+	"sync/atomic"
 	"time"
 )
 
@@ -16,4 +17,24 @@ func TimeoutOf(c *Client) time.Duration {
 // TransportOf is the transport of the HTTP client under c.
 func TransportOf(c *Client) http.RoundTripper {
 	return c.http.Transport
+}
+
+// Counted is c with each request it sends counted in n as it is sent, so the attempts Get makes are known when Get
+// returns. A server counts what reaches it, which a client that gave up may never have let it.
+func Counted(c *Client, n *atomic.Int32) *Client {
+	d := *c
+	h := *c.http
+	h.Transport = counting{base: c.http.Transport, n: n}
+	d.http = &h
+	return &d
+}
+
+type counting struct {
+	base http.RoundTripper
+	n    *atomic.Int32
+}
+
+func (c counting) RoundTrip(r *http.Request) (*http.Response, error) {
+	c.n.Add(1)
+	return c.base.RoundTrip(r)
 }

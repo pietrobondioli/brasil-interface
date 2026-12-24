@@ -15,7 +15,9 @@ lint:
 # The coverage run writes its data once; the gate reads that data (report, no second test run). When the gate fails, the
 # regions the run missed are listed by file and line from the same data, so the log names them, not only the count.
 COV_ENV = LLVM_COV=$$(command -v llvm-cov) LLVM_PROFDATA=$$(command -v llvm-profdata)
-MISSED_REGIONS = cargo llvm-cov report --json --output-path target/llvm-cov-missed.json && jq -r '.data[].functions[] as $$f | $$f.regions[] | select(.[4] == 0) | "\($$f.filenames[.[5]]):\(.[0])"' target/llvm-cov-missed.json | sort -u | sed 's/^/missed region: /'
+# A region is [line, column, end line, end column, count, file, expanded file, kind]; kind 0 is a code region, the others
+# (expansions, gaps, skipped code) are not missed code.
+MISSED_REGIONS = $(COV_ENV) cargo llvm-cov report --json --output-path target/llvm-cov-missed.json && jq -r '.data[].functions[] as $$f | $$f.regions[] | select(.[4] == 0 and .[7] == 0) | "\($$f.filenames[.[5]]):\(.[0])"' target/llvm-cov-missed.json | sort -u | sed 's/^/missed region: /'
 
 test: ## Tests under coverage: 100% lines, regions and functions (conformance cases run in process)
 	$(COV_ENV) cargo llvm-cov --workspace --all-targets --no-report
