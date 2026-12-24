@@ -1,5 +1,6 @@
 // The shared client's decisions 340 to 350, on a local socket: the body limit,
 // the Retry-After forms, the base URL and the length caps.
+import 'dart:async';
 import 'dart:io';
 
 import 'package:brasil_interface_apis/bcb_focus.dart' as bcb_focus;
@@ -211,5 +212,42 @@ void main() {
         expect(accepted, 3);
       },
     );
+
+    // Bytes the server sends after a reply ends are not a second answer. They
+    // must not end the process (DEC-340).
+    Future<String> servedBy(String wire) async {
+      final socket = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(socket.close);
+      socket.listen((conn) {
+        conn
+          ..listen((_) {})
+          ..write(wire);
+        unawaited(conn.close());
+      });
+      return 'http://127.0.0.1:${socket.port}';
+    }
+
+    test(
+      'a 103 followed by a 200 is upstream and does not end the process',
+      () async {
+        final url = await servedBy(
+          'HTTP/1.1 103 Early Hints\r\nLink: </x>\r\n\r\n'
+          'HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\n[]',
+        );
+        final e = await failure(ibge.listRegions(baseUrl: url));
+        expect(e.kind, ErrorKind.upstream);
+      },
+    );
+
+    test('two replies in one packet do not end the process', () async {
+      final url = await servedBy(
+        [
+          'HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n[]',
+          'HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\n[]',
+        ].join(),
+      );
+      final regions = await ibge.listRegions(baseUrl: url);
+      expect(regions, isEmpty);
+    });
   });
 }

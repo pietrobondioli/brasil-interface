@@ -222,19 +222,36 @@ BrasilInterfaceApiException mismatch(String fn) {
 typedef Refusal = ({String field, String rule});
 
 /// One request, with no retry. A 429 raises here; any other status comes back.
-Future<Reply> _request(Client c, String path) async {
+/// The exchange runs in a guarded zone: bytes the server sends after a reply
+/// make the HTTP client fail outside this call, and that error must not end
+/// the process (DEC-340). The zone error waits one event turn, so a reply that
+/// came in the same packet is delivered first. The first outcome wins.
+Future<Reply> _request(Client c, String path) {
   final http = HttpClient();
-  try {
-    return await _exchange(http, c, path).timeout(c.timeout);
-  } on BrasilInterfaceApiException {
-    rethrow;
-  } on TimeoutException {
-    throw _error(ErrorKind.timeout, c.fn, 'C-ERR-2', 'timeout');
-  } on Object {
-    throw _error(ErrorKind.network, c.fn, 'C-ERR-2', 'network');
-  } finally {
-    http.close(force: true);
+  final done = Completer<Reply>();
+  void abort(Object error) {
+    if (!done.isCompleted) done.completeError(_failureOf(c, error));
   }
+
+  unawaited(
+    runZonedGuarded(
+      () => _exchange(
+        http,
+        c,
+        path,
+      ).timeout(c.timeout).then<void>(done.complete, onError: abort),
+      (error, _) => Timer.run(() => abort(error)),
+    ),
+  );
+  return done.future.whenComplete(() => http.close(force: true));
+}
+
+BrasilInterfaceApiException _failureOf(Client c, Object error) {
+  if (error is BrasilInterfaceApiException) return error;
+  if (error is TimeoutException) {
+    return _error(ErrorKind.timeout, c.fn, 'C-ERR-2', 'timeout');
+  }
+  return _error(ErrorKind.network, c.fn, 'C-ERR-2', 'network');
 }
 
 Future<Reply> _exchange(HttpClient http, Client c, String path) async {
