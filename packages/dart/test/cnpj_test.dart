@@ -23,7 +23,7 @@ void main() {
     final info = cnpj.getInfo('18.256.702/0001-04');
     expect(info.root, '18256702');
     expect(info.branch, '0001');
-    expect(info.checkDigits, '81');
+    expect(info.checkDigits, '04');
 
     final alphanumeric = cnpj.getInfo('12abc34501de35');
     expect(alphanumeric.root, '12ABC345');

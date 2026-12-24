@@ -72,7 +72,7 @@ func TestGenerateIsValid(t *testing.T) {
 // digit and is redrawn; the next nine digits give 72424561770.
 func TestGenerateRedrawsAnAllSameNumber(t *testing.T) {
 	t.Parallel()
-	script := append(make([]byte, 9), 5, 2, 9, 9, 8, 2, 2, 4, 7)
+	script := append(make([]byte, 9), 7, 2, 4, 2, 4, 5, 6, 1, 7)
 	if got := cpf.GenerateFrom(bytes.NewReader(script)); got != "72424561770" {
 		t.Fatalf("GenerateFrom = %q, want 72424561770", got)
 	}

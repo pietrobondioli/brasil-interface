@@ -28,7 +28,7 @@ describe("cnpj", () => {
     expect(cnpj.getInfo("18256702000104")).toEqual({
       root: "18256702",
       branch: "0001",
-      checkDigits: "81",
+      checkDigits: "04",
     });
   });
 
