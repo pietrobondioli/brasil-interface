@@ -226,13 +226,11 @@ mod tests {
             accepted: vec![],
             ok: true,
         });
-        let Step::Sum { terms, .. } = &recorder.checks[0].steps[0] else {
-            panic!("the first step is a sum");
-        };
-        let term = &terms[0];
-        assert_eq!(
-            (term.value, term.weight, term.product, term.added),
-            (9, 2, 18, 9)
+        // The 9 with weight 2 makes 18, and the digit sum of 18 is 9.
+        let shown = format!("{:?}", recorder.checks[0].steps);
+        assert!(
+            shown.contains("value: 9, weight: 2, product: 18, added: 9"),
+            "{shown}"
         );
     }
 

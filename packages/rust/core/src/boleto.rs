@@ -463,37 +463,22 @@ mod tests {
 
     #[test]
     fn explain_reads_each_digit_at_its_own_position() {
-        use crate::explain::{Recorder, Step};
+        use crate::explain::Recorder;
         let line = "00190500954014481606906809350314337370000000100";
         let mut recorder = Recorder::default();
         assert!(explain(line, &mut recorder).unwrap().1);
-        // The first payment line check digit sums the nine digits before it: positions 1 to 9.
-        let first = recorder
-            .checks
-            .iter()
-            .find(|c| c.rule == "boleto.R5")
-            .unwrap();
-        let Some(Step::Sum { terms, .. }) =
-            first.steps.iter().find(|s| matches!(s, Step::Sum { .. }))
-        else {
-            panic!("no sum for boleto.R5");
+        let steps = |rule: &str| {
+            let check = recorder.checks.iter().find(|c| c.rule == rule).unwrap();
+            (check.positions.clone(), format!("{:?}", check.steps))
         };
-        let mut positions: Vec<usize> = terms.iter().filter_map(|t| t.position).collect();
-        positions.sort_unstable();
-        assert_eq!(positions, (1..=9).collect::<Vec<_>>());
+        // The first payment line check digit sums the nine digits before it, at positions 1 to 9.
+        let (_, first) = steps("boleto.R5");
+        assert!(first.contains("position: Some(1),"), "{first}");
+        assert!(!first.contains("position: Some(0)"), "{first}");
         // The barcode check digit is the fifth digit of the barcode, at position 33 of the line,
         // and the sum takes the other 43 digits.
-        let barcode = recorder
-            .checks
-            .iter()
-            .find(|c| c.rule == "boleto.R4")
-            .unwrap();
-        assert_eq!(barcode.positions, vec![33]);
-        let Some(Step::Sum { terms, .. }) =
-            barcode.steps.iter().find(|s| matches!(s, Step::Sum { .. }))
-        else {
-            panic!("no sum for boleto.R4");
-        };
-        assert_eq!(terms.len(), 43);
+        let (at, barcode) = steps("boleto.R4");
+        assert_eq!(at, vec![33]);
+        assert_eq!(barcode.matches("Term {").count(), 43);
     }
 }

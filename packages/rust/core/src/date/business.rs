@@ -113,11 +113,12 @@ fn walk(
     let mut left = n;
     while left > 0 {
         cur += step;
-        if !(FIRST_DAY..=LAST_DAY).contains(&cur) {
-            return Err(out_of_range(function, rule, RANGE));
-        }
         if calendar.business(cur) {
             left -= 1;
+        }
+        // Once the walk leaves the calendar it never comes back: `iso_date` refuses that date.
+        if !(FIRST_DAY..=LAST_DAY).contains(&cur) {
+            break;
         }
     }
     iso_date(cur).ok_or_else(|| out_of_range(function, rule, RANGE))

@@ -204,11 +204,8 @@ fn explain_says_what_a_remainder_of_0_or_1_writes() {
     ] {
         let mut recorder = Recorder::default();
         assert!(explain(value, "SP", &mut recorder).unwrap().1, "{value}");
-        let said = recorder.checks[0]
-            .steps
-            .iter()
-            .any(|step| matches!(step, crate::explain::Step::Note { text, .. } if text == note));
-        assert!(said, "{value}");
+        let shown = format!("{:?}", recorder.checks[0].steps);
+        assert!(shown.contains(note), "{value}: {shown}");
     }
 }
 

@@ -20,10 +20,12 @@ fn every_generate_function_answers_with_a_value() {
             args: &[],
             options: &options,
         };
-        match call::run(&request) {
-            Ok(Value::String(text)) => assert!(!text.is_empty(), "{} is empty", command.id),
-            other => panic!("{} gave {other:?}", command.id),
-        }
+        let value = call::run(&request).expect(command.id);
+        assert!(
+            value.as_str().is_some_and(|text| !text.is_empty()),
+            "{} gave {value}",
+            command.id
+        );
     }
     assert!(seen >= 4, "only {seen} generate functions in the table");
 }
