@@ -331,3 +331,18 @@ fn the_mcp_schemas_list_the_domains() -> TestResult {
     assert!(description.contains(&format!("Domains: {}.", names(false).join(", "))));
     Ok(())
 }
+
+/// A mod 97 step prints the remainder after each digit, one row per line of values.
+#[test]
+fn an_iban_shows_the_remainder_after_each_digit() -> TestResult {
+    let (code, stdout, _) = text(&["iban", "BR1800360305000010009795493C1"])?;
+    for row in [
+        "    remainder    0    0    3   36   69   14   43   47   82   44   52   35   60   18",
+        "    remainder   83   54   64   65   77   96   91   46   75   43   43   43   59    8",
+        "    remainder   80",
+    ] {
+        assert!(stdout.lines().any(|line| line == row), "{row}\n{stdout}");
+    }
+    assert_eq!(code, Some(0));
+    Ok(())
+}
