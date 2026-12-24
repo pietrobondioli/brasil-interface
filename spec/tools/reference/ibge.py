@@ -14,7 +14,9 @@ def code7(raw: object) -> str:
     """ibge.R2: over 256 code points first (C-NORM-8); then trimmed, spaces removed (C-NORM-3), 7 digits."""
     if isinstance(raw, str) and len(raw) > CAP:
         raise RefError(kind="invalid_argument")
-    s = trim(raw).replace(" ", "") if isinstance(raw, str) else ""
+    if not isinstance(raw, str):
+        raise RefError(kind="invalid_input")  # C-NORM-1, DEC-342: a code that is not text, before any request
+    s = trim(raw).replace(" ", "")
     if len(s) != CODE_LENGTH or not is_digits(s):
         raise RefError(kind="invalid_argument")
     return s
