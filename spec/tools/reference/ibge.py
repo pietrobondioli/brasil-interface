@@ -4,14 +4,16 @@ from collections.abc import Callable
 from typing import Any
 
 from network import NOT_FOUND, Http, base_url, get
-from norm import JSON, RefError, is_digits, trim
+from norm import CAP, JSON, RefError, is_digits, trim
 from norm import uf as norm_uf
 
 CODE_LENGTH = 7  # ibge.R2
 
 
 def code7(raw: object) -> str:
-    """ibge.R2: trimmed, spaces removed (C-NORM-3), exactly 7 ASCII digits, else invalid_argument before any request."""
+    """ibge.R2: over 256 code points first (C-NORM-8); then trimmed, spaces removed (C-NORM-3), 7 digits."""
+    if isinstance(raw, str) and len(raw) > CAP:
+        raise RefError(kind="invalid_argument")
     s = trim(raw).replace(" ", "") if isinstance(raw, str) else ""
     if len(s) != CODE_LENGTH or not is_digits(s):
         raise RefError(kind="invalid_argument")
