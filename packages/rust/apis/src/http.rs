@@ -1,6 +1,7 @@
 //! One call's client: its options, the GET with retries, and the reading of replies.
 
 use std::fmt::{self, Write as _};
+use std::net::Ipv6Addr;
 use std::thread;
 use std::time::{Duration, SystemTime};
 
@@ -73,10 +74,11 @@ fn names_one_host(authority: &ureq::http::uri::Authority) -> bool {
         return false;
     }
     // A bracketed host is an IPv6 address (DEC-350), and only a port may follow its `]`.
-    if let Some(rest) = text.strip_prefix('[') {
-        if !rest.split_once(']').is_some_and(|(literal, _)| literal.parse::<std::net::Ipv6Addr>().is_ok()) {
-            return false;
-        }
+    let literal_ok = text.strip_prefix('[').is_none_or(|rest| {
+        rest.split_once(']').is_some_and(|(literal, _)| literal.parse::<Ipv6Addr>().is_ok())
+    });
+    if !literal_ok {
+        return false;
     }
     if text
         .split_once(']')
