@@ -116,7 +116,7 @@ jobs:
           sample() {
             while sleep 15; do
               echo "mem $(date +%T) $(free -m | awk '/^Mem:/ {print "used", $3, "MiB, available", $7, "MiB"}')"
-              ps -eo rss=,comm= --sort=-rss | head -4 | awk '{printf "  %s %d MiB\n", $2, $1 / 1024}'
+              ps -eo rss=,vsz=,comm= --sort=-rss | head -4 | awk '{printf "  %s rss %d MiB vsz %d MiB\n", $3, $1 / 1024, $2 / 1024}'
             done
           }
           sample &
