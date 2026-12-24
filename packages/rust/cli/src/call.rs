@@ -81,9 +81,9 @@ impl Failure {
     /// The rule that failed. A request the CLI refuses itself is `C-OPT-1`, except a value that is
     /// not text (`C-NORM-1`), which is the one the library gives for it.
     #[must_use]
-    pub fn rule(&self) -> &'static str {
+    pub const fn rule(&self) -> &'static str {
         match self {
-            Self::Library { rule, .. } | Self::Request { rule, .. } => *rule,
+            Self::Library { rule, .. } | Self::Request { rule, .. } => rule,
             Self::Unsent { argument, .. } => {
                 if argument.is_some() {
                     "C-NORM-1"
