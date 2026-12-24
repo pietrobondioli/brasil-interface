@@ -21,7 +21,8 @@ MUTANTS := cargo mutants --no-shuffle -j 4 --test-package brasil_interface_confo
 # DIFF_BASE=<ref> (a branch run): mutate only the lines changed since that ref, and write no score.
 IN_DIFF := $(if $(DIFF_BASE),--in-diff target/mutants.diff)
 # SHARD=k/n (k counts from 0; the workflow runs one job per shard): mutate only shard k of n of every invocation below.
-SHARD_ARG := $(if $(SHARD),--shard $(SHARD))
+# cargo-mutants lists the mutants file by file; round-robin deals them out one by one, so one file's mutants spread over all shards (the default slice keeps them together).
+SHARD_ARG := $(if $(SHARD),--shard $(SHARD) --sharding round-robin)
 
 mutation: ## cargo-mutants over core, apis and cli (nightly); writes mutation.json {"killed", "total"} summed over all three (of SHARD) for the ratchet
 	export BRASIL_REPO_ROOT=$(abspath $(ROOT)); \

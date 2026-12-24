@@ -29,9 +29,13 @@ test: ## Every test with no coverage driver, then the covered group under Xdebug
 	php bin/check-coverage.php lines,conditionals
 
 # DIFF_BASE=<ref> (a branch run): mutate only the lines changed since that ref, and write no score.
-mutation: install ## Infection over src/ and apis/src (infection.json5), writes mutation.json as {killed, total}, exit 0 on survivors (needs Xdebug)
+# SHARD=k/n (k counts from 0; the workflow runs one job per part): mutate only the files of part k of n, see scripts/php_mutation_parts.py.
+# Infection refuses a file list together with --git-diff-lines, so a DIFF_BASE run ignores SHARD: each part mutates the whole diff.
+# Xdebug is for the initial coverage run only, which Infection turns on itself; the mutant runs inherit XDEBUG_MODE=off.
+mutation: install ## Infection over src/ and apis/src (infection.json5), writes mutation.json as {killed, total}, exit 0 on survivors (needs Xdebug for the coverage run)
 	mkdir -p build
-	XDEBUG_MODE=coverage php -d memory_limit=1G $(BIN)/infection --threads=max --no-progress --logger-summary-json=build/infection-summary.json --logger-json=build/infection.json $(if $(DIFF_BASE),--git-diff-lines --git-diff-base="$(DIFF_BASE)")
+	paths=""; if [ -n "$(SHARD)" ] && [ -z "$(DIFF_BASE)" ]; then paths="$$(python3 -I $(ROOT)/scripts/php_mutation_parts.py $(SHARD))"; fi; \
+	XDEBUG_MODE=off php -d memory_limit=1G $(BIN)/infection --threads=max --no-progress --only-covering-test-cases --logger-summary-json=build/infection-summary.json --logger-json=build/infection.json $(if $(DIFF_BASE),--git-diff-lines --git-diff-base="$(DIFF_BASE)") -- $$paths
 	[ -n "$(DIFF_BASE)" ] || php -r '$$s = json_decode(file_get_contents("build/infection-summary.json"), true)["stats"]; file_put_contents("mutation.json", json_encode(["killed" => $$s["killedCount"] + $$s["timeOutCount"], "total" => $$s["totalMutantsCount"] - $$s["skippedCount"] - $$s["ignoredCount"] - $$s["syntaxErrorCount"]]) . "\n");'
 
 conformance: ## Shared runner (every case of core, then of apis), then fresh-oracle fuzz of core
