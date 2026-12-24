@@ -56,7 +56,7 @@ def test_format_of_a_non_string_is_r1() -> None:
 def test_format_masks_without_checking_the_check_digits() -> None:
     """R8: format gives the mask of any value of the right shape, even one with a wrong DD."""
     assert legal_process.format("72443206920251000000") == "7244320-69.2025.1.00.0000"
-    assert legal_process.format("86761681520084030000") == "8676168-15.2008.4.03.0000"
+    assert legal_process.format("00001001520084030000") == "0000100-15.2008.4.03.0000"
 
 
 def test_generate_passes_is_valid_in_both_forms() -> None:

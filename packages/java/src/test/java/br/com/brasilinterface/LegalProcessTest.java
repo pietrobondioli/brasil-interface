@@ -43,7 +43,7 @@ class LegalProcessTest {
   @Test
   void formatUsesTheMaskAndChecksOnlyTheShape() {
     assertEquals("7244320-69.2025.1.00.0000", LegalProcess.format("72443206920251000000"));
-    assertEquals("8676168-15.2008.4.03.0000", LegalProcess.format("86761681520084030000"));
+    assertEquals("0000100-15.2008.4.03.0000", LegalProcess.format("00001001520084030000"));
   }
 
   @Test

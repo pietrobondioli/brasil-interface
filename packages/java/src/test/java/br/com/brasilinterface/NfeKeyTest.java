@@ -13,7 +13,7 @@ class NfeKeyTest {
   private static final String SPACED = "3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013";
   private static final String ALNUM = "35260712ABC34501DE35550010000000011100000008";
   private static final String ALNUM_LOWER = "35260712abc34501de35550010000000011100000008";
-  private static final String CPF_ISSUER = "35260700060000000060550010000000011100000007";
+  private static final String CPF_ISSUER = "35260700060000000060550010000000011100000309";
 
   @Test
   void acceptsValidKeysWithSpacesLowerCaseLettersAndCpfIssuer() {

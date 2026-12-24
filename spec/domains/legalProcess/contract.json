@@ -373,7 +373,7 @@
       "id": "legalProcess.isValid.0004",
       "fn": "legalProcess.isValid",
       "args": [
-        "8676168-52.2008.4.03.0000"
+        "0000100-52.2008.4.03.0000"
       ],
       "expect": {
         "returns": true
@@ -391,7 +391,7 @@
       "id": "legalProcess.isValid.0005",
       "fn": "legalProcess.isValid",
       "args": [
-        "8676168-15.2008.4.03.0000"
+        "0000100-15.2008.4.03.0000"
       ],
       "expect": {
         "returns": false
@@ -690,10 +690,10 @@
       "id": "legalProcess.format.0002",
       "fn": "legalProcess.format",
       "args": [
-        "86761681520084030000"
+        "00001001520084030000"
       ],
       "expect": {
-        "returns": "8676168-15.2008.4.03.0000"
+        "returns": "0000100-15.2008.4.03.0000"
       },
       "rules": [
         "legalProcess.R8"
@@ -1488,7 +1488,7 @@
       "id": "legalProcess.getInfo.0007",
       "fn": "legalProcess.getInfo",
       "args": [
-        "8676168-15.2008.4.03.0000"
+        "0000100-15.2008.4.03.0000"
       ],
       "expect": {
         "error": {

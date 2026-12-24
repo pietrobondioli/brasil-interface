@@ -21,7 +21,7 @@ final class NfeKeyTest extends TestCase
         self::assertTrue(NfeKey::isValid('3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013'));
         self::assertTrue(NfeKey::isValid(self::ALNUM), 'letters in the CNPJ root of positions 7 to 18');
         self::assertTrue(NfeKey::isValid('35260712abc34501de35550010000000011100000008'), 'ASCII letters fold to upper case');
-        self::assertTrue(NfeKey::isValid('35260700060000000060550010000000011100000007'), 'a CPF issuer');
+        self::assertTrue(NfeKey::isValid('35260700060000000060550010000000011100000309'), 'a CPF issuer');
         self::assertFalse(NfeKey::isValid('35260747300005000101550010000000011000000014'), 'check digit 4, not 3');
         self::assertFalse(NfeKey::isValid('3526074730000500010155001000000001100000001'), '43 characters');
         self::assertFalse(NfeKey::isValid('A5260747300005000101550010000000011000000013'), 'a letter at position 1');

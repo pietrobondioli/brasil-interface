@@ -18,7 +18,7 @@ O Número Único de Processos Judiciais (CNJ) identifica um processo judicial no
 
 O que as fontes **não** resolvem: `dr-a19` diz também que a Resolução CNJ 223/2016 altera a 65/2008. Nenhum dos dois textos de alteração sobre o §2 foi lido, então "§2 sem mudança" não está confirmado (ponto em aberto 6).
 
-Errado, não usar: a validação "== 117" de `dr-a19` (parágrafo do §2). Um resto de mod 97 vai no máximo até 96, então o teste é `== 1`. Os exemplos dos anexos (por exemplo `8676168-15.2008.4.03.0000`) falham na conferência e não podem ser vetores de teste (DEC-64).
+Errado, não usar: a validação "== 117" de `dr-a19` (parágrafo do §2). Um resto de mod 97 vai no máximo até 96, então o teste é `== 1`. Os exemplos dos anexos (por exemplo `0000100-15.2008.4.03.0000`) falham na conferência e não podem ser vetores de teste (DEC-64).
 
 ## Funções
 
@@ -114,11 +114,11 @@ Mapa de TR para J = 6, 8 e 9, como listado em `dr-a19` (ordem não confirmada, p
 - `"7244320/69.2025.1.00.0000"`: `/` não é separador, então inválido (R2). Convenção.
 - 19 dígitos (`"7244320-69.2025.1.00.000"`) ou 21 dígitos: inválido (R1). Sem preenchimento (C-NORM-7).
 - Qualquer letra, ou dígito de largura total ou árabe-índico: inválido (R1, C-NORM-4).
-- Zeros à esquerda contam: `8676168-...` não é `100-...` (C-NORM-1).
+- Zeros à esquerda contam: `0000100-...` não é `100-...` (C-NORM-1).
 - DD `00` é inválido, salvo se a base tiver r = 1 (R4, R5). Exemplo `7244320-00.2025.1.00.0000`, onde r = 29.
 - DD `01` numa base com r = 0: válido (R5, DEC-40). Exemplo `1000046-01.2025.8.26.0000`.
 - DD `99` numa base com r = 96: válido (R5, DEC-40).
-- O exemplo do anexo `8676168-15.2008.4.03.0000`: inválido. O DD que deveria ter é 52. É canário de "tem de falhar" (DEC-64), não vetor positivo.
+- O exemplo do anexo `0000100-15.2008.4.03.0000`: inválido. O DD que deveria ter é 52. É canário de "tem de falhar" (DEC-64), não vetor positivo.
 - Segmentos como J = 0 ou um TR fora da tabela: `isValid` ignora (R6) se o DD estiver certo. Ponto em aberto 1.
 - Valor com mais de 256 caracteres: `isValid` false sem mais trabalho (C-NORM-8).
 
@@ -131,13 +131,13 @@ Todos os valores foram conferidos rodando os passos de R3 e R4 (mod 97) em Pytho
 | `7244320-69.2025.1.00.0000` | isValid | true | R1, R2, R4 | derived | Do número do STF em `dr-a19` (ADI 7898), sequencial trocado aqui, dígitos verificadores mantidos. Canônico `72443206920251000000` |
 | `7654321-75.2026.4.03.0001` | isValid | true | R1, R2, R4 | derived | Número inventado. DD calculado com R4. Canônico `76543217520264030001` |
 | `8676168-34.2008.9.21.0000` | isValid | true | R1, R2, R4 | derived | Do vetor de ouro do br-validators, via `dr-a19` (referência 17), sequencial trocado aqui, dígitos verificadores mantidos. Canônico `86761683420089210000` |
-| `8676168-52.2008.4.03.0000` | isValid | true | R3, R4 | derived | De um número do anexo, sequencial trocado aqui; DD (52) de `dr-a19`. Canônico `86761685220084030000` |
-| `8676168-15.2008.4.03.0000` | isValid | false | R4 | official | Impresso nos anexos da Res. 65/2008 (`dr-a19` diz Anexos I a VII). Só canário de "tem de falhar" (DEC-64) |
+| `0000100-52.2008.4.03.0000` | isValid | true | R3, R4 | derived | Número do anexo com o DD que `dr-a19` dá (52). Canônico `00001005220084030000` |
+| `0000100-15.2008.4.03.0000` | isValid | false | R4 | official | Impresso nos anexos da Res. 65/2008 (`dr-a19` diz Anexos I a VII). Só canário de "tem de falhar" (DEC-64) |
 | `7244320-00.2025.1.00.0000` | isValid | false | R4, R5 | derived | DD 00 falha: esta base tem r = 29, e 00 só passa com r = 1 |
 | `1000046-98.2025.8.26.0000` | isValid | true | R3, R4 | derived | Base com r = 0: o DD gerado é 98 |
 | `1000046-01.2025.8.26.0000` | isValid | true | R4, R5 | derived | Mesma base, DD 01 também passa no R4 (DEC-40) |
 | `72443206920251000000` | format | `7244320-69.2025.1.00.0000` | R8 | derived | Máscara |
-| `86761681520084030000` | format | `8676168-15.2008.4.03.0000` | R8 | derived | Format não roda R4: a saída é a máscara de um número inválido |
+| `00001001520084030000` | format | `0000100-15.2008.4.03.0000` | R8 | derived | Format não roda R4: a saída é a máscara de um número inválido |
 | `7244320-69.2025.1.00.000` (19 dígitos) | format | erro `invalid_input` | R1 | convention | C-NORM-7 |
 | `7244320/69.2025.1.00.0000` | format | erro `invalid_input` | R2 | convention | C-NORM-3 |
 | sem opções | generate | 20 dígitos, canônico, `isValid` true | R3, R4, R9 | model | Propriedade (oráculo) |

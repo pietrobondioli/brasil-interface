@@ -98,7 +98,7 @@ Worked example on the r = 1 branch (`12.345.678/000A-08`, FAQ Q23/Q24):
 - `"82694276000181"`: numeric, valid (R8). `"82694276000182"`: wrong DV2, invalid (R6).
 - `"58421167000106"`: DV1 uses r = 0 (R5, `dr-a1` row): valid.
 - All-same base, for example `"00000000000000"` (DV `00`) and `"11111111111180"` (DV `80`): both pass R5 and R6 arithmetically. No source states a rule for CNPJ. Left open (Open points 4).
-- `"65073912640030"` and `"A5073912640030"`: both valid, same check digits (R13). They differ only by swapping `6` ↔ `A` at position 1.
+- `"61679840582060"` and `"A1679840582060"`: both valid, same check digits (R13). They differ only by swapping `6` ↔ `A` at position 1.
 - A value longer than 256 characters: `isValid` false without further work (C-NORM-8).
 - `"12ABC34501DE35"` with `formatted` not set: `generate` and `parse` use canonical form.
 
@@ -121,7 +121,7 @@ Worked example on the r = 1 branch (`12.345.678/000A-08`, FAQ Q23/Q24):
 | `12.ABC.345/01DE-36` | isValid | false | R6 | derived | DV2 must be 5 |
 | `12ABC34501DE35` | getInfo | `{ root: "12ABC345", branch: "01DE", checkDigits: "35" }` | R12 | derived | split only; field names: DEC-310 |
 | `12ABC34501DE36` | getInfo | error `invalid_check_digit` | C-SIG-6 | convention | n/a |
-| `65.073.912/6400-30` and `A5.073.912/6400-30` | isValid | true / true | R13 | derived | computed from R5, R6 (both DV1 = 3, DV2 = 0, r2 = 0 → 0) |
+| `61.679.840/5820-60` and `A1.679.840/5820-60` | isValid | true / true | R13 | derived | computed from R5, R6 (both DV1 = 6, DV2 = 0, r2 = 1 → 0) |
 | `58.421.167/0001-06` | isValid | true | R5 (r1 = 0) | derived | computed from R5, R6 with the `dr-a1` row r < 2 → 0 |
 | `12ABC345F1DE35` | isValid | true | R13 | derived | known limit: `0` → `F` at position 9 of `12ABC34501DE35` keeps both DVs. Not a must-fail case |
 | `00.344.163/0001-91` | isValid | true | R5, R6 (leading zeros) | derived | computed from R5, R6 |

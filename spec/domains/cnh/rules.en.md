@@ -76,7 +76,7 @@ No `mode` option: no source gives a strict and a permissive reading (C-MODE-1).
 
 With dsc = 2 the intermediate x2 is r2 − 2, plus 11 when negative. For r2 = 0, x2 = 9. For r2 = 1, x2 = 10, so dv2 = 0.
 
-**Worked example (A3, dsc = 2 branch, `51000006009`):** s1 = 9·9 + 8·8 + 7·7 + 6·6 + 5·5 + 4·4 + 3·3 + 2·2 + 1·1 = 285. r1 = 285 mod 11 = 10, so dv1 = 0 and dsc = 2. s2 = 9·1 + 8·2 + 7·3 + 6·4 + 5·5 + 4·6 + 3·7 + 2·8 + 1·9 = 165. r2 = 0, x2 = 0 − 2 + 11 = 9, dv2 = 9. The DVs `09` match: valid.
+**Worked example (A3, dsc = 2 branch, `51000006009`):** s1 = 5·9 + 1·8 + 6·2 = 65 (the other digits are 0). r1 = 65 mod 11 = 10, so dv1 = 0 and dsc = 2. s2 = 5·1 + 1·2 + 6·8 = 55. r2 = 0, x2 = 0 − 2 + 11 = 9, dv2 = 9. The DVs `09` match: valid.
 
 **Worked example (dsc = 0 branch, `52361898337`):** s1 = 201, r1 = 3, dv1 = 3, dsc = 0. s2 = 249, r2 = 7, dv2 = 7. The DVs `37` match: valid.
 
@@ -88,7 +88,7 @@ With dsc = 2 the intermediate x2 is r2 − 2, plus 11 when negative. For r2 = 0,
 - `"5236189833"` (10 digits) and `"523618983370"` (12 digits): invalid (R1). No padding, no truncation.
 - `"5236189833A"`, or any letter: invalid until open point 1 is decided (R2).
 - Fullwidth digits (`"５２３６１８９８３３７"`) or Arabic-Indic digits: invalid (C-NORM-4).
-- Leading zero: `"51000004407"` is valid (R4, R5, the dsc = 2 branch). Leading zeros are significant (C-NORM-1).
+- Leading zero: `"00000018200"` is valid (R4, R5, the dsc = 2 branch). Leading zeros are significant (C-NORM-1).
 - All-same digits: `"11111111111"` and `"00000000000"` pass R4 and R5 (both check digits match), and are invalid by R6 only.
 - `"98765432100"`: DV2 must be 9, so invalid (R5). brazilian-utils returns valid. Open point 3.
 - A 10-character espelho number, or an 11-character RENACH form number, passed as a CNH value: the espelho is invalid (R1). RENACH numbers are not in scope.

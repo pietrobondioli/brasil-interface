@@ -98,7 +98,7 @@ Exemplo no ramo r = 1 (`12.345.678/000A-08`, FAQ Q23/Q24):
 - `"82694276000181"`: numérico, válido (R8). `"82694276000182"`: DV2 errado, inválido (R6).
 - `"58421167000106"`: o DV1 usa r = 0 (R5, linha de `dr-a1`): válido.
 - Base com dígitos todos iguais, por exemplo `"00000000000000"` (DV `00`) e `"11111111111180"` (DV `80`): passam em R5 e R6 pela aritmética. Nenhuma fonte traz regra para CNPJ. Fica em aberto (Pontos em aberto 4).
-- `"65073912640030"` e `"A5073912640030"`: ambos válidos, mesmos dígitos verificadores (R13). Trocam só `6` ↔ `A` na posição 1.
+- `"61679840582060"` e `"A1679840582060"`: ambos válidos, mesmos dígitos verificadores (R13). Trocam só `6` ↔ `A` na posição 1.
 - Valor com mais de 256 caracteres: `isValid` falso sem mais trabalho (C-NORM-8).
 - `"12ABC34501DE35"` sem `formatted`: `generate` e `parse` usam a forma canônica.
 
@@ -121,7 +121,7 @@ Exemplo no ramo r = 1 (`12.345.678/000A-08`, FAQ Q23/Q24):
 | `12.ABC.345/01DE-36` | isValid | false | R6 | derived | DV2 tem de ser 5 |
 | `12ABC34501DE35` | getInfo | `{ root: "12ABC345", branch: "01DE", checkDigits: "35" }` | R12 | derived | só separação; nomes dos campos: DEC-310 |
 | `12ABC34501DE36` | getInfo | erro `invalid_check_digit` | C-SIG-6 | convention | n/a |
-| `65.073.912/6400-30` e `A5.073.912/6400-30` | isValid | true / true | R13 | derived | calculado de R5, R6 (ambos DV1 = 3, DV2 = 0, r2 = 0 → 0) |
+| `61.679.840/5820-60` e `A1.679.840/5820-60` | isValid | true / true | R13 | derived | calculado de R5, R6 (ambos DV1 = 6, DV2 = 0, r2 = 1 → 0) |
 | `58.421.167/0001-06` | isValid | true | R5 (r1 = 0) | derived | calculado de R5, R6 com a linha de `dr-a1` r < 2 → 0 |
 | `12ABC345F1DE35` | isValid | true | R13 | derived | limite conhecido: `0` → `F` na posição 9 de `12ABC34501DE35` mantém os dois DVs. Não é caso de falha obrigatória |
 | `00.344.163/0001-91` | isValid | true | R5, R6 (zeros à esquerda) | derived | calculado de R5, R6 |

@@ -18,7 +18,7 @@ The CNJ unified process number (Número Único de Processos Judiciais) identifie
 
 What the sources do **not** settle: `dr-a19` also says Res. CNJ 223/2016 amends 65/2008. Neither amendment's text on §2 has been read, so "§2 unchanged" is unconfirmed (open point 6).
 
-Wrong, do not use: the validation "== 117" in `dr-a19` (its paragraph on §2). A mod 97 result is at most 96, so the test is `== 1`. The annex examples (for example `8676168-15.2008.4.03.0000`) fail the check and must not be test vectors (DEC-64).
+Wrong, do not use: the validation "== 117" in `dr-a19` (its paragraph on §2). A mod 97 result is at most 96, so the test is `== 1`. The annex examples (for example `0000100-15.2008.4.03.0000`) fail the check and must not be test vectors (DEC-64).
 
 ## Functions
 
@@ -114,11 +114,11 @@ TR map for J = 6, 8 and 9, as listed in `dr-a19` (order not confirmed, open poin
 - `"7244320/69.2025.1.00.0000"`: `/` is not a separator, so invalid (R2). Convention.
 - 19 digits (`"7244320-69.2025.1.00.000"`) or 21 digits: invalid (R1). No padding (C-NORM-7).
 - Any letter, or a fullwidth or Arabic-Indic digit: invalid (R1, C-NORM-4).
-- Leading zeros count: `8676168-...` is not `100-...` (C-NORM-1).
+- Leading zeros count: `0000100-...` is not `100-...` (C-NORM-1).
 - DD `00` is invalid unless the base has r = 1 (R4, R5). Example `7244320-00.2025.1.00.0000`, where r = 29.
 - DD `01` on a base with r = 0: valid (R5, DEC-40). Example `1000046-01.2025.8.26.0000`.
 - DD `99` on a base with r = 96: valid (R5, DEC-40).
-- The annex example `8676168-15.2008.4.03.0000`: invalid. The DD it should have is 52. It is a must-fail canary (DEC-64), not a positive vector.
+- The annex example `0000100-15.2008.4.03.0000`: invalid. The DD it should have is 52. It is a must-fail canary (DEC-64), not a positive vector.
 - Segment values such as J = 0 or a TR outside the table: `isValid` ignores them (R6) if the DD is right. Open point 1.
 - A value longer than 256 characters: `isValid` false without further work (C-NORM-8).
 
@@ -131,13 +131,13 @@ All values were checked by running the R3 and R4 steps (mod 97) in Python.
 | `7244320-69.2025.1.00.0000` | isValid | true | R1, R2, R4 | derived | From the STF number of `dr-a19` (ADI 7898), sequence changed here, check digits kept. Canonical `72443206920251000000` |
 | `7654321-75.2026.4.03.0001` | isValid | true | R1, R2, R4 | derived | Invented number. DD computed with R4. Canonical `76543217520264030001` |
 | `8676168-34.2008.9.21.0000` | isValid | true | R1, R2, R4 | derived | From the br-validators golden vector, via `dr-a19` (its reference 17), sequence changed here, check digits kept. Canonical `86761683420089210000` |
-| `8676168-52.2008.4.03.0000` | isValid | true | R3, R4 | derived | From an annex number, sequence changed here; DD (52) from `dr-a19`. Canonical `86761685220084030000` |
-| `8676168-15.2008.4.03.0000` | isValid | false | R4 | official | Printed in the Res. 65/2008 annexes (`dr-a19` says Anexos I to VII). Must-fail canary only (DEC-64) |
+| `0000100-52.2008.4.03.0000` | isValid | true | R3, R4 | derived | Annex number with the DD `dr-a19` gives (52). Canonical `00001005220084030000` |
+| `0000100-15.2008.4.03.0000` | isValid | false | R4 | official | Printed in the Res. 65/2008 annexes (`dr-a19` says Anexos I to VII). Must-fail canary only (DEC-64) |
 | `7244320-00.2025.1.00.0000` | isValid | false | R4, R5 | derived | DD 00 fails: this base has r = 29, and 00 passes only for r = 1 |
 | `1000046-98.2025.8.26.0000` | isValid | true | R3, R4 | derived | Base with r = 0: generated DD is 98 |
 | `1000046-01.2025.8.26.0000` | isValid | true | R4, R5 | derived | Same base, DD 01 also passes R4 (DEC-40) |
 | `72443206920251000000` | format | `7244320-69.2025.1.00.0000` | R8 | derived | Mask |
-| `86761681520084030000` | format | `8676168-15.2008.4.03.0000` | R8 | derived | Format does not run R4: the output is the mask of an invalid number |
+| `00001001520084030000` | format | `0000100-15.2008.4.03.0000` | R8 | derived | Format does not run R4: the output is the mask of an invalid number |
 | `7244320-69.2025.1.00.000` (19 digits) | format | error `invalid_input` | R1 | convention | C-NORM-7 |
 | `7244320/69.2025.1.00.0000` | format | error `invalid_input` | R2 | convention | C-NORM-3 |
 | no options | generate | 20 digits, canonical, `isValid` true | R3, R4, R9 | model | Property (oracle) |

@@ -69,8 +69,8 @@ Worked example with an alphanumeric CNPJ (`35260712ABC34501DE3555001000000001110
 - `"3526074730000500010155001000000001100000001"` (43 characters): invalid (R1).
 - `"35260747300005000101550010000000011000000014"`: check digit 4, not 3. `isValid` false (R5). `getInfo` raises `invalid_check_digit`.
 - `"35260712abc34501de35550010000000011100000008"` (lower-case issuer letters): valid after R3 folds them (R4).
-- A letter in a digit position, for example position 1 (`"A3526074730000..."`): invalid (R4). Convention.
-- A CPF issuer, `35260700060000000060550010000000011100000007`: valid (R4, R5). The CPF occupies 14 positions with zeros on the left.
+- A letter in a digit position, for example position 1 (`"A5260747300005..."`): invalid (R4). Convention.
+- A CPF issuer, `35260700060000000060550010000000011100000309`: valid (R4, R5). The CPF occupies 14 positions with zeros on the left.
 - Letters I, O, U, Q and F in positions 7 to 18: accepted by R4, which follows the NT regex. The NT asks for their exclusion, not yet confirmed (open point 1).
 - Full-width or Arabic-Indic digits: invalid (C-NORM-4).
 - A value longer than 256 characters: `isValid` false without further work (C-NORM-8).
@@ -84,7 +84,7 @@ Worked example with an alphanumeric CNPJ (`35260712ABC34501DE3555001000000001110
 | `35260747300005000101550010000000011000000014` | isValid | false | R5 | derived | expected check digit 3 |
 | `35260712ABC34501DE35550010000000011100000008` | isValid | true | R4, R5 | derived | alphanumeric CNPJ root, computed with Anexo I and Anexo II |
 | `35260712ABC34501DE35550010000000011100000008` | getInfo | `{uf: "35", yearMonth: "2026-07", issuer: "12ABC34501DE35", model: "55", series: "001", number: "000000001", emissionType: "1", numericCode: "10000000", checkDigit: "8"}` | R4, R6 | derived | layout of `nfe-ntcj-2025-001` §5 |
-| `35260700060000000060550010000000011100000007` | isValid | true | R4, R5 | derived | CPF in the issuer positions |
+| `35260700060000000060550010000000011100000309` | isValid | true | R4, R5 | derived | CPF in the issuer positions |
 | `3526074730000500010155001000000001100000001` | isValid | false | R1 | convention | 43 characters |
 | `35260747300005000101550010000000011000000013` | format | `3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013` | R8 | convention | display |
 | `3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013` | parse | `35260747300005000101550010000000011000000013` | R9 | convention | C-NORM-6 |

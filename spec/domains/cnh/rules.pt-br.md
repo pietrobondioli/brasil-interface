@@ -76,7 +76,7 @@ Sem opção `mode`: nenhuma fonte dá uma leitura estrita e outra permissiva (C-
 
 Com dsc = 2, o x2 intermediário é r2 − 2, somado a 11 quando dá negativo. Para r2 = 0, x2 = 9. Para r2 = 1, x2 = 10, então dv2 = 0.
 
-**Exemplo calculado (A3, ramo dsc = 2, `51000006009`):** s1 = 9·9 + 8·8 + 7·7 + 6·6 + 5·5 + 4·4 + 3·3 + 2·2 + 1·1 = 285. r1 = 285 mod 11 = 10, então dv1 = 0 e dsc = 2. s2 = 9·1 + 8·2 + 7·3 + 6·4 + 5·5 + 4·6 + 3·7 + 2·8 + 1·9 = 165. r2 = 0, x2 = 0 − 2 + 11 = 9, dv2 = 9. Os DVs `09` batem: válido.
+**Exemplo calculado (A3, ramo dsc = 2, `51000006009`):** s1 = 5·9 + 1·8 + 6·2 = 65 (os outros dígitos são 0). r1 = 65 mod 11 = 10, então dv1 = 0 e dsc = 2. s2 = 5·1 + 1·2 + 6·8 = 55. r2 = 0, x2 = 0 − 2 + 11 = 9, dv2 = 9. Os DVs `09` batem: válido.
 
 **Exemplo calculado (ramo dsc = 0, `52361898337`):** s1 = 201, r1 = 3, dv1 = 3, dsc = 0. s2 = 249, r2 = 7, dv2 = 7. Os DVs `37` batem: válido.
 
@@ -88,7 +88,7 @@ Com dsc = 2, o x2 intermediário é r2 − 2, somado a 11 quando dá negativo. P
 - `"5236189833"` (10 dígitos) e `"523618983370"` (12 dígitos): inválidos (R1). Sem preenchimento, sem corte.
 - `"5236189833A"`, ou qualquer letra: inválido até o ponto em aberto 1 ser decidido (R2).
 - Dígitos de largura total (`"５２３６１８９８３３７"`) ou dígitos árabe-índicos: inválidos (C-NORM-4).
-- Zero à esquerda: `"51000004407"` é válido (R4, R5, ramo dsc = 2). Zeros à esquerda contam (C-NORM-1).
+- Zero à esquerda: `"00000018200"` é válido (R4, R5, ramo dsc = 2). Zeros à esquerda contam (C-NORM-1).
 - Dígitos iguais: `"11111111111"` e `"00000000000"` passam em R4 e R5 (os dois DVs batem) e são inválidos só por R6.
 - `"98765432100"`: o DV2 deve ser 9, então inválido (R5). O brazilian-utils retorna válido. Ponto em aberto 3.
 - Um espelho de 10 caracteres, ou um número de formulário RENACH de 11 caracteres, passado como valor de CNH: o espelho é inválido (R1). Número RENACH fica fora do escopo.

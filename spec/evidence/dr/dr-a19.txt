@@ -7,7 +7,7 @@ verificadores (DD) são calculados pelo algoritmo Módulo 97 Base 10 (ISO 7064:2
 concatena-se NNNNNNN + AAAA + J + TR + OOOO + "00" e obtém-se DD = 98 - (N mod 97)
 (com zero à esquerda se < 10); na validação, exige-se int(NNNNNNN + AAAA + J + TR + OOOO
 + DD) % 97 == 117. Armadilha documentada: os exemplos impressos nos Anexos I–VII da
-própria Resolução 65/2008 (como 8676168-15.2008.4.03.0000) utilizam DVs fictícios
+própria Resolução 65/2008 (como 0000100-15.2008.4.03.0000) utilizam DVs fictícios
 ilustrativos que falham no Módulo 97 (o DV matemático real desse número é 52)17.
  Segmento (J)            Órgão / Ramo do         Códigos TR              Unidade de
                          Poder Judiciário        Válidos                 Origem (OOOO)

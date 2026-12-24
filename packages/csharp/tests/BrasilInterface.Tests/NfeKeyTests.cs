@@ -17,7 +17,7 @@ public class NfeKeyTests
     [InlineData(Valid)]
     [InlineData("3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013")]
     [InlineData("  35260712abc34501de35550010000000011100000008  ")]
-    [InlineData("35260700060000000060550010000000011100000007")] // a CPF in the issuer positions
+    [InlineData("35260700060000000060550010000000011100000309")] // a CPF in the issuer positions
     public void IsValidAcceptsSpacesCaseLettersAndACpfIssuer(string value) => Assert.True(NfeKey.IsValid(value));
 
     [Fact]

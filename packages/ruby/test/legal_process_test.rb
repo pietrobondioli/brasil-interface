@@ -10,7 +10,7 @@ class LegalProcessTest < Minitest::Test
   end
 
   def test_valid_refuses_a_wrong_check_digit
-    refute LegalProcess.valid?("8676168-15.2008.4.03.0000")
+    refute LegalProcess.valid?("0000100-15.2008.4.03.0000")
   end
 
   # DD 01, 99 and 00 pass the literal test for remainders 0, 96 and 1 (legalProcess.R5).
