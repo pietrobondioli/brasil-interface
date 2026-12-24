@@ -83,4 +83,5 @@ filterwarnings = ["error"]
 [tool.mutmut]
 source_paths = ["src/brasil_interface_apis"]
 pytest_add_cli_args_test_selection = ["tests"]
-also_copy = ["conformance.json"] # tests/test_conformance.py reads its n/a tags
+# build/tls is the certificate of `make tls-cert`: test_tls.py reads it, and build/ is git-ignored, so mutmut needs it listed.
+also_copy = ["conformance.json", "build/tls"] # tests/test_conformance.py reads its n/a tags
