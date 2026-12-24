@@ -182,8 +182,9 @@ final class Http
     {
         // The unrolled pattern keeps the JIT stack flat on long strings. Escape-heavy bodies need more backtracking:
         // the limit is raised here only, and restored after. A host limit of -1 (none) or above that is kept.
-        $limit = (int) \ini_get('pcre.backtrack_limit');
-        if ($limit >= 0 && $limit < 100000000) {
+        $limit = \ini_get('pcre.backtrack_limit');
+        $raise = $limit !== false && (int) $limit >= 0 && (int) $limit < 100000000;
+        if ($raise) {
             \ini_set('pcre.backtrack_limit', '100000000');
         }
         try {
@@ -193,7 +194,9 @@ final class Http
                 $body,
             );
         } finally {
-            \ini_set('pcre.backtrack_limit', (string) $limit);
+            if ($raise) {
+                \ini_set('pcre.backtrack_limit', $limit);
+            }
         }
     }
 
