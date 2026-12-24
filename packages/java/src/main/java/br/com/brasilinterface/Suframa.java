@@ -28,7 +28,10 @@ public final class Suframa {
     return Normalise.canonical(value, SHAPE).map(Suframa::nine).filter(Suframa::valid).isPresent();
   }
 
-  /** The 9-digit canonical form (suframa.R3). Checks the shape and refuses a prefix of 00 (suframa.R4). */
+  /**
+   * The 9-digit canonical form (suframa.R3). Checks the shape and refuses a prefix of 00
+   * (suframa.R4).
+   */
   public static String format(@Nullable String value) {
     return shaped("suframa.format", value);
   }
