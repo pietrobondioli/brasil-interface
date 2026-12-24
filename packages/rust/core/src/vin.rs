@@ -100,7 +100,7 @@ fn holds(s: &str, mode: Mode, t: &mut impl Trace) -> bool {
     t.digit("vin.R6", [9], [expected], ok) && model_year_ok
 }
 
-/// The steps of `isValid` in strict mode, the only one that checks the digit (`vin.R9`), for
+/// The steps of `isValid` in strict mode, the only one that checks the digit (`vin.R6`), for
 /// `brasili explain`.
 pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
     let s = canonical("vin.explain", value)?;

@@ -10,7 +10,7 @@ use BrasilInterface\Internal\Normalise;
  * Pix static payload codes, the BR Code text (pixCode.R1 to pixCode.R35). Field IDs are text: "26" is a
  * key of an array only through the array's own key rules, so IDs are compared as strings.
  *
- * Text arguments are `mixed` on purpose: a value that is not a string is not valid, never a `\TypeError` (C-NORM-1).
+ * Text arguments are `string`: under `strict_types`, a value that is not a string raises `\TypeError` before the function runs (C-NORM-1).
  */
 final class PixCode
 {

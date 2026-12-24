@@ -1,5 +1,5 @@
 # Copyright 2023-2026 Pietro Bondioli
-"""CNPJ: company number, numeric or alphanumeric (cnpj.R1 to cnpj.R14)."""
+"""CNPJ: company number, numeric or alphanumeric (cnpj.R1 to cnpj.R13)."""
 
 import re
 from dataclasses import dataclass

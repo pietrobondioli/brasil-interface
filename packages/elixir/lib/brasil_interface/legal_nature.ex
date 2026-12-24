@@ -62,7 +62,7 @@ defmodule BrasilInterface.LegalNature do
     |> Error.unwrap!()
   end
 
-  @doc "Return the 4-digit canonical form (legalNature.R13). Checks the shape only, not the table."
+  @doc "Return the 4-digit canonical form (legalNature.R12). Checks the shape only, not the table."
   @spec parse(String.t()) :: {:ok, String.t()} | {:error, Error.t()}
   def parse(value), do: canonical("legalNature.parse", value)
 

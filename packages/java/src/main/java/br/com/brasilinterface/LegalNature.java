@@ -55,7 +55,7 @@ public final class LegalNature {
   }
 
   /**
-   * The 4-digit canonical form (legalNature.R13). Checks the shape only, not the table (C-SIG-2).
+   * The 4-digit canonical form (legalNature.R12). Checks the shape only, not the table (C-SIG-2).
    */
   public static String parse(@Nullable String value) {
     return Normalise.require("legalNature.parse", value, SHAPE);

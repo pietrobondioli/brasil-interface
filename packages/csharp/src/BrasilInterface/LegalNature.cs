@@ -31,7 +31,7 @@ public static class LegalNature
     /// <summary>The code as NNN-D (legalNature.R12). Checks the shape only, not the table (C-SIG-2).</summary>
     public static string Format(string? value) => Digits.Mask("ddd-d", Require("legalNature.format", value));
 
-    /// <summary>The 4-digit canonical form (legalNature.R13). Checks the shape only, not the table (C-SIG-2).</summary>
+    /// <summary>The 4-digit canonical form (legalNature.R12). Checks the shape only, not the table (C-SIG-2).</summary>
     public static string Parse(string? value) => Require("legalNature.parse", value);
 
     /// <summary>A code of the table, for test data only (C-SIG-5): never use it as a real code.</summary>

@@ -12,7 +12,7 @@ use BrasilInterface\Internal\Steps;
 /**
  * CPF, the individual taxpayer number (cpf.R1 to cpf.R11). `generate()` returns test data only.
  *
- * Text arguments are `mixed` on purpose: a value that is not a string is not valid, never a `\TypeError` (C-NORM-1).
+ * Text arguments are `string`: under `strict_types`, a value that is not a string raises `\TypeError` before the function runs (C-NORM-1).
  */
 final class Cpf
 {
