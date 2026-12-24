@@ -25,30 +25,49 @@ defmodule BrasilInterface.Apis.Transport do
     caller = self()
     ref = make_ref()
 
-    # The caller traps exits during the call. The try is linked to it, so it dies with the caller, and a
-    # crash in the try reaches the caller as an exit message, never as the caller's own exit.
-    trapping = Process.flag(:trap_exit, true)
-    pid = spawn_link(fn -> send(caller, {ref, attempt(client, path)}) end)
-    outcome = await(pid, deadline)
-    reply = collect(ref, client, outcome)
-    Process.flag(:trap_exit, trapping)
-    reply
+    # The try is not linked to the caller, and the caller traps no exits. The try starts its watcher first
+    # (watch/1), which ends the try when the caller ends.
+    {pid, mref} =
+      spawn_monitor(fn ->
+        watch(caller)
+        send(caller, {ref, attempt(client, path)})
+      end)
+
+    outcome = await(pid, mref, deadline)
+    collect(ref, client, outcome)
   end
 
   # Waits for the try to exit. At the deadline the try is killed, and its exit is awaited, so the socket is
   # closed when this returns. A kill is no crash: the log stays quiet.
-  defp await(pid, deadline) do
+  defp await(pid, mref, deadline) do
     receive do
-      {:EXIT, ^pid, _reason} ->
+      {:DOWN, ^mref, :process, ^pid, _reason} ->
         :exited
     after
       left(deadline) ->
         Process.exit(pid, :kill)
 
         receive do
-          {:EXIT, ^pid, _reason} -> :timed_out
+          {:DOWN, ^mref, :process, ^pid, _reason} -> :timed_out
         end
     end
+  end
+
+  # The watcher ends the try when the caller ends, for any reason: a kill, a :shutdown, or a crash of a process
+  # the caller is linked to. It also ends with the try, so no watcher outlives a call. A monitor on a process
+  # that is already dead fires at once, so a caller that died before the watcher started is caught too.
+  defp watch(caller) do
+    try_pid = self()
+
+    spawn(fn ->
+      caller_ref = Process.monitor(caller)
+      try_ref = Process.monitor(try_pid)
+
+      receive do
+        {:DOWN, ^caller_ref, :process, _caller, _reason} -> Process.exit(try_pid, :kill)
+        {:DOWN, ^try_ref, :process, _try, _reason} -> :ok
+      end
+    end)
   end
 
   # A try sends its reply before it exits, and signals from one process keep their order, so the reply is in
