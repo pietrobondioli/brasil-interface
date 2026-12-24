@@ -79,8 +79,8 @@ public class NormaliseTests
     [Fact]
     public void TheCapAllowsTwoHundredAndFiftySixCodePointsAndCountsAPairOnce()
     {
-        Assert.Equal(Cpf.Format("52998224725"), Cpf.Format(new string(' ', 245) + "52998224725"));
-        Assert.Throws<BrasilInterfaceException>(() => Cpf.Format(new string(' ', 246) + "52998224725"));
+        Assert.Equal(Cpf.Format("17286809725"), Cpf.Format(new string(' ', 245) + "17286809725"));
+        Assert.Throws<BrasilInterfaceException>(() => Cpf.Format(new string(' ', 246) + "17286809725"));
 
         var emoji = new System.Text.StringBuilder();
         for (int i = 0; i < 200; i++)

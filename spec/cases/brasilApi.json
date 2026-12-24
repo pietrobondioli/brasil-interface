@@ -176,7 +176,7 @@
    "id": "brasilApi.cnpj.0005",
    "fn": "brasilApi.cnpj",
    "args": [
-    "A11222333000181"
+    "A82694276000181"
    ],
    "options": {},
    "expect": {
@@ -198,7 +198,7 @@
    "id": "brasilApi.cnpj.0006",
    "fn": "brasilApi.cnpj",
    "args": [
-    "112223330001811"
+    "826942760001811"
    ],
    "options": {},
    "expect": {

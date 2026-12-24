@@ -175,7 +175,7 @@ mod tests {
     fn explain_refuses_a_bad_shape_but_reports_a_bad_check_digit() {
         assert!(explain("abc", &mut Recorder::default()).is_err());
         let mut recorder = Recorder::default();
-        let (_, ok) = explain("52998224726", &mut recorder).unwrap();
+        let (_, ok) = explain("17286809726", &mut recorder).unwrap();
         assert!(!ok);
         assert_ne!(recorder.checks.len(), 0);
     }

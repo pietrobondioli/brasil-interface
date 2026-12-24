@@ -29,7 +29,7 @@ CALLS: list[tuple[str, Call]] = [
     ("bcbSgs.cdi", partial(bcb_sgs.cdi, "2024-03-01", "2024-03-02")),
     ("cep.getAddressInfo", partial(cep.get_address_info, "01001000")),
     ("cep.getInfoByAddress", partial(cep.get_info_by_address, "SP", "Sao Paulo", "Praca")),
-    ("brasilApi.cnpj", partial(brasil_api.cnpj, "11222333000181")),
+    ("brasilApi.cnpj", partial(brasil_api.cnpj, "82694276000181")),
     ("brasilApi.banks", brasil_api.banks),
     ("brasilApi.ddd", partial(brasil_api.ddd, "11")),
     ("brasilApi.holidays", partial(brasil_api.holidays, 2024)),
@@ -82,7 +82,7 @@ def test_a_given_url_timeout_and_user_agent_are_the_ones_sent(
 
 
 CNPJ: dict[str, Any] = {
-    "cnpj": "11222333000181",
+    "cnpj": "82694276000181",
     "razao_social": "EMPRESA",
     "nome_fantasia": "",
     "descricao_situacao_cadastral": "ATIVA",
@@ -116,7 +116,7 @@ VIA_CEP: dict[str, Any] = {
 }
 # A reply that each public call parses, with a record for every key it reads (nested ones too).
 RECORDS: list[tuple[str, Call, Json]] = [
-    ("brasilApi.cnpj", lambda: brasil_api.cnpj("11222333000181"), CNPJ),
+    ("brasilApi.cnpj", lambda: brasil_api.cnpj("82694276000181"), CNPJ),
     (
         "brasilApi.banks",
         brasil_api.banks,
@@ -209,7 +209,7 @@ def test_an_optional_field_that_is_set_is_kept(offline: Offline) -> None:
     book = brasil_api.isbn("9788535902778")
     assert (book.subtitle, book.publisher, book.year, book.authors) == ("S", "P", 2020, ("A",))
     offline(json.dumps(CNPJ))
-    company = brasil_api.cnpj("11222333000181")
+    company = brasil_api.cnpj("82694276000181")
     assert (company.opened_on, company.zip_code) == ("2000-01-01", "70000000")
     offline(json.dumps([PIX_PARTICIPANT]))
     [institution] = brasil_api.pix_participants()
@@ -257,7 +257,7 @@ def test_a_value_out_of_its_rule_names_the_field_and_the_rule_before_any_request
 
 
 REFUSALS: list[tuple[Callable[[str], object], str, str]] = [
-    (lambda url: brasil_api.cnpj("11222333000181", base_url=url), "cnpj", "brasilApi.R3"),
+    (lambda url: brasil_api.cnpj("82694276000181", base_url=url), "cnpj", "brasilApi.R3"),
     (lambda url: brasil_api.ddd("11", base_url=url), "ddd", "brasilApi.R6"),
     (lambda url: brasil_api.isbn("9788535902778", base_url=url), "isbn", "brasilApi.R11"),
 ]

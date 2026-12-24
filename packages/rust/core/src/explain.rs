@@ -224,7 +224,7 @@ mod tests {
     #[test]
     fn a_later_sum_says_when_it_reads_a_wrong_check_digit() {
         let mut recorder = Recorder::default();
-        cnpj::explain("11222333000191", &mut recorder).unwrap();
+        cnpj::explain("82694276000191", &mut recorder).unwrap();
         assert_eq!(recorder.checks.len(), 2);
         let said = "position 13 is read as written, and it is wrong";
         assert!(!notes(&recorder.checks[0]).contains(&said));
@@ -267,7 +267,7 @@ mod tests {
     #[test]
     fn a_rule_that_holds_or_fails_is_reported_as_it_is() {
         let mut valid = Recorder::default();
-        assert!(cpf::explain("52998224725", &mut valid).unwrap().1);
+        assert!(cpf::explain("17286809725", &mut valid).unwrap().1);
         let mut all_same = Recorder::default();
         assert!(!cpf::explain("00000000000", &mut all_same).unwrap().1);
         assert!(
