@@ -515,6 +515,26 @@
     "cep.R23"
    ],
    "fixture": "sem-requisicao"
+  },
+  {
+   "id": "cep.getAddressInfo.x012",
+   "fn": "cep.getAddressInfo",
+   "args": [
+    null
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "C-NORM-1"
+    }
+   },
+   "rules": [
+    "cep.R1"
+   ],
+   "fixture": "sem-requisicao",
+   "tags": [
+    "dynamic-only"
+   ]
   }
  ]
 }

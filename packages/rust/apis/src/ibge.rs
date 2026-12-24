@@ -3,7 +3,7 @@
 use serde::{Deserialize, Deserializer};
 
 use crate::http::Client;
-use crate::text::uf_of;
+use crate::text::{uf_of, within_cap};
 use crate::{ApiError, ApiErrorKind, ClientOptions};
 
 const BASE_URL: &str = "https://servicodados.ibge.gov.br";
@@ -140,8 +140,19 @@ impl From<RawCnae> for CnaeSubclass {
     }
 }
 
-/// A code of 7 ASCII digits (`ibge.R2`).
+/// A code of 7 ASCII digits (`ibge.R2`). Over 256 code points, counted before the trim, is refused
+/// under the same rule.
 fn code_of<'a>(function: &'static str, value: &'a str) -> Result<&'a str, ApiError> {
+    if !within_cap(value) {
+        let message = "code is over 256 code points";
+        return Err(ApiError::refused(
+            ApiErrorKind::InvalidArgument,
+            function,
+            "code",
+            "ibge.R2",
+            message,
+        ));
+    }
     let code = value.trim();
     if code.len() == 7 && code.bytes().all(|b| b.is_ascii_digit()) {
         return Ok(code);

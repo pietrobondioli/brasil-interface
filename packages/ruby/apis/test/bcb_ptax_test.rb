@@ -26,11 +26,11 @@ class ApisBcbPtaxTest < Minitest::Test
     assert_equal ["4.9", "5"], [rate.buy, rate.sell]
   end
 
-  def test_a_currency_over_256_code_points_or_with_a_lone_surrogate_is_invalid_input_before_any_request
-    ["A" * 257, "U\xED\xA0\x80SD"].each do |currency|
+  def test_a_currency_over_256_code_points_is_invalid_argument_and_a_lone_surrogate_invalid_input_before_any_request
+    [["A" * 257, :invalid_argument, "bcbPtax.R1"], ["U\xED\xA0\x80SD", :invalid_input, "bcbPtax.R1"]].each do |currency, kind, rule|
       requests = with_reply(ok("{}")) do |seen|
         error = assert_raises(BrasilInterface::ApiError) { BrasilInterface::BcbPtax.get_rate(currency, "2024-03-15") }
-        assert_equal [:invalid_input, "bcbPtax.getRate", "bcbPtax.R1", "currency"], [error.kind, error.function, error.rule, error.field]
+        assert_equal [kind, "bcbPtax.getRate", rule, "currency"], [error.kind, error.function, error.rule, error.field]
         seen
       end
 

@@ -109,13 +109,18 @@ public static class Cep
 
     /// <summary>
     /// The eight digits of a CEP, or invalid_input before any request. The rule is the first the value breaks, as in core (cep.R1 to R3):
-    /// over the cap or the wrong length is R1, a symbol R2, an ASCII letter R3.
+    /// over the cap or the wrong length is R1, a symbol R2, an ASCII letter R3. Not text, null included, is C-NORM-1.
     /// </summary>
     private static string CepOf(string fn, string? value)
     {
         if (!Text.WithinCap(value))
         {
             throw BrasilInterfaceApiException.BadInput(fn, "cep", "cep.R1", "cep is over 256 code points");
+        }
+
+        if (value is null || !Text.WellFormed(value))
+        {
+            throw BrasilInterfaceApiException.BadInput(fn, "cep", "C-NORM-1", "cep is not valid text");
         }
 
         string digits = Separators.Replace(Text.Trimmed(value), "");
@@ -134,10 +139,15 @@ public static class Cep
         && reply.TryGetProperty("erro", out JsonElement erro)
         && (erro.ValueKind == JsonValueKind.True || (erro.ValueKind == JsonValueKind.String && erro.GetString() == "true"));
 
-    /// <summary>A search term once trimmed, or invalid_input when it is not text or has fewer than 3 characters (cep.R13, C-NORM-1).</summary>
+    /// <summary>A search term once trimmed, or invalid_input when it is over 256 code points (C-NORM-8), not text, or has fewer than 3 characters (cep.R13, C-NORM-1).</summary>
     private static string TermOf(string fn, string field, string? value)
     {
-        if (!Text.WellFormed(value))
+        if (!Text.WithinCap(value))
+        {
+            throw BrasilInterfaceApiException.BadInput(fn, field, "cep.R13", $"{field} is over 256 code points");
+        }
+
+        if (value is null || !Text.WellFormed(value))
         {
             throw BrasilInterfaceApiException.BadInput(fn, field, "C-NORM-1", $"{field} is not valid text");
         }

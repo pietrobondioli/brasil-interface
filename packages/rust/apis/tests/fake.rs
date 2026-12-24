@@ -18,7 +18,9 @@ use brasil_interface_apis::{
 type TestResult = Result<(), Box<dyn Error>>;
 
 /// Answers every connection with `reply`, then closes it. The receiver gets each request line.
-fn fake(reply: &'static str) -> std::io::Result<(SocketAddr, mpsc::Receiver<String>)> {
+fn fake(
+    reply: impl AsRef<[u8]> + Send + 'static,
+) -> std::io::Result<(SocketAddr, mpsc::Receiver<String>)> {
     let listener = TcpListener::bind("127.0.0.1:0")?;
     let address = listener.local_addr()?;
     let (sender, lines) = mpsc::channel();
@@ -32,8 +34,8 @@ fn fake(reply: &'static str) -> std::io::Result<(SocketAddr, mpsc::Receiver<Stri
             while reader.read_line(&mut rest).is_ok_and(|n| n > 2) {
                 rest.clear();
             }
-            let _ = stream.write_all(reply.as_bytes());
             let _ = sender.send(line);
+            let _ = stream.write_all(reply.as_ref());
         }
     });
     Ok((address, lines))
@@ -53,6 +55,56 @@ fn a_truncated_body_is_a_network_error_after_two_retries() -> TestResult {
     let error = ibge::list_states_with(at(address)).err().ok_or("states")?;
     assert_eq!(error.kind, ApiErrorKind::Network);
     assert_eq!(lines.try_iter().count(), 3);
+    Ok(())
+}
+
+#[test]
+fn a_body_over_10_mib_is_upstream_and_is_not_asked_again() -> TestResult {
+    const MIB10: usize = 10 * 1024 * 1024;
+    let mut reply =
+        format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n", MIB10 + 1).into_bytes();
+    reply.extend(std::iter::repeat_n(b' ', MIB10 + 1));
+    let (address, lines) = fake(reply)?;
+    let error = ibge::list_states_with(at(address)).err().ok_or("states")?;
+    assert_eq!(error.kind, ApiErrorKind::Upstream);
+    assert_eq!(lines.try_iter().count(), 1);
+    Ok(())
+}
+
+#[test]
+fn a_body_that_is_not_utf_8_is_upstream_and_is_not_asked_again() -> TestResult {
+    let (address, lines) = fake(&b"HTTP/1.1 200 OK\r\nContent-Length: 5\r\n\r\n[\"\xff\"]"[..])?;
+    let error = ibge::list_states_with(at(address)).err().ok_or("states")?;
+    assert_eq!(error.kind, ApiErrorKind::Upstream);
+    assert_eq!(lines.try_iter().count(), 1);
+    Ok(())
+}
+
+#[test]
+fn a_connection_closed_with_no_reply_gets_our_two_retries_and_no_more() -> TestResult {
+    // The HTTP library must not resend the GET on its own (DEC-347): one request per attempt.
+    let (address, lines) = fake(b"")?;
+    let error = ibge::list_states_with(at(address)).err().ok_or("states")?;
+    assert_eq!(error.kind, ApiErrorKind::Network);
+    assert_eq!(lines.try_iter().count(), 3);
+    Ok(())
+}
+
+#[test]
+fn a_base_url_character_the_uri_parser_refuses_is_sent_percent_encoded() -> TestResult {
+    let (address, lines) = fake("HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n[]")?;
+    let options = ClientOptions {
+        base_url: Some(format!("http://{address}/a{{b}}")),
+        ..ClientOptions::default()
+    };
+    assert!(ibge::list_states_with(options).is_ok());
+    let line = lines
+        .recv_timeout(Duration::from_secs(5))
+        .map_err(|_| "no request")?;
+    assert!(
+        line.starts_with("GET /a%7Bb%7D/api/v1/localidades/estados "),
+        "{line}"
+    );
     Ok(())
 }
 

@@ -97,6 +97,9 @@ final class Cep
     /** A search term once trimmed, or invalid_input when it is not valid text or has fewer than three characters (cep.R13, C-NORM-1). */
     private static function termOf(string $fn, string $field, string $value): string
     {
+        if (!Text::withinCap($value)) {
+            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: {$field} is over 256 code points", rule: 'cep.R13', field: $field);
+        }
         if (!Text::wellFormed($value)) {
             throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: {$field} is not valid text", rule: 'C-NORM-1', field: $field);
         }

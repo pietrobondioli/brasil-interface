@@ -81,10 +81,9 @@ String _digitsOf(String fn, String value) {
 /// A search term once trimmed, or `invalid_input` when it has fewer than three
 /// characters (cep.R13).
 String _termOf(String fn, String field, String value) {
-  if (!wellFormed(value)) {
-    throw badInput(fn, field, 'C-NORM-1', '$field is not valid text');
-  }
-  final term = trim(value);
+  final term = trim(
+    underCap(fn, field, value, rule: 'cep.R13', kind: ErrorKind.invalidInput),
+  );
   if (term.runes.length < 3) {
     throw badInput(fn, field, 'cep.R13', '$field has fewer than 3 characters');
   }

@@ -9,7 +9,7 @@ from typing import Final
 
 from brasil_interface_apis._decimal import decimal_of
 from brasil_interface_apis._isodate import parse_day
-from brasil_interface_apis._text import check_utf8, trim, within_cap
+from brasil_interface_apis._text import check_text, trim, within_cap
 from brasil_interface_apis.errors import (
     ApiErrorKind,
     BrasilInterfaceApiError,
@@ -53,8 +53,8 @@ def _currency_of(fn: str, value: object) -> str:
     if not isinstance(value, str):
         raise bad_input(fn, "currency", "bcbPtax.R1", "currency must be a string")
     if not within_cap(value):
-        raise bad_input(fn, "currency", "bcbPtax.R1", "currency is longer than 256 code points")
-    check_utf8(fn, "currency", value)
+        raise bad_argument(fn, "currency", "bcbPtax.R1", "currency is longer than 256 code points")
+    check_text(fn, "currency", value)
     code = trim(value).translate(_UPPER)
     if _CURRENCY.fullmatch(code) is None:
         raise bad_argument(fn, "currency", "bcbPtax.R1", "currency must be three letters")

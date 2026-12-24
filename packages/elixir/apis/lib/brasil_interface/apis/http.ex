@@ -1,12 +1,13 @@
 # Copyright 2023-2026 Pietro Bondioli
 defmodule BrasilInterface.Apis.Http do
   @moduledoc false
-  # The GET client of every network function (C-NET-2 to C-NET-6): :httpc with redirects off,
-  # at most two retries on network, timeout, 502, 503 and 504 (1 s, then 2 s), and Retry-After
-  # read on 429. Nothing here calls a live service: the tests point `base_url` at a replay.
+  # The GET client of every network function (C-NET-2 to C-NET-6): the URL and the options are checked
+  # here, the retries are here, and each try is `BrasilInterface.Apis.Transport.request/2`. Nothing here
+  # calls a live service: the tests point `base_url` at a replay.
 
   alias BrasilInterface.Apis.Error
   alias BrasilInterface.Apis.RetryAfter
+  alias BrasilInterface.Apis.Transport
 
   @version "0.1.0"
   @default_timeout 10_000
@@ -91,14 +92,34 @@ defmodule BrasilInterface.Apis.Http do
     end
   end
 
-  # C-NET-2 (DEC-97): an absolute http or https URL with a host and no query or fragment, read by
-  # the platform's URI parser. The path goes at the end, so a `?` or `#` would swallow it.
+  # C-NET-2 (DEC-97): an absolute http or https URL with a host and no query, fragment or backslash,
+  # read by the platform's URI parser. The path goes at the end, so a `?` or `#` would swallow it.
   defp absolute_url?(url) do
-    %URI{scheme: scheme, host: host, port: port} = URI.parse(url)
+    %URI{scheme: scheme, host: host} = URI.parse(url)
 
-    Regex.match?(~r/\A[!-~]+\z/, url) and not String.contains?(url, ["?", "#"]) and
-      scheme in ["http", "https"] and is_binary(host) and host != "" and port in 1..65_535
+    Regex.match?(~r/\A[!-~]+\z/, url) and not String.contains?(url, ["?", "#", "\\"]) and
+      scheme in ["http", "https"] and is_binary(host) and host != "" and one_host?(url)
   end
+
+  # DEC-348, DEC-350: the authority names one host, with no user info and no `%`, and its port is 1 to
+  # 65535 written with no leading zero. A dot segment in the path is refused too.
+  defp one_host?(url) do
+    [_scheme, rest] = String.split(url, "//", parts: 2)
+    [authority | segments] = String.split(rest, "/")
+
+    not String.contains?(authority, ["@", "%"]) and not Enum.any?(segments, &dot_segment?/1) and
+      port_ok?(authority)
+  end
+
+  # The text after the last colon, unless that colon is inside the brackets of an IPv6 literal.
+  defp port_ok?(authority) do
+    case Regex.run(~r/:([^:\]]*)\z/, authority, capture: :all_but_first) do
+      nil -> true
+      [port] -> Regex.match?(~r/\A[1-9][0-9]{0,4}\z/, port) and String.to_integer(port) <= 65_535
+    end
+  end
+
+  defp dot_segment?(segment), do: Regex.match?(~r/\A(?:\.|%2[eE]){1,2}\z/, segment)
 
   @doc "Runs `parse`, whose shape errors are raised, and gives its value or the error."
   @spec shaped(String.t(), (-> term())) :: {:ok, term()} | {:error, Error.t()}
@@ -146,7 +167,7 @@ defmodule BrasilInterface.Apis.Http do
   def get(client, path, refusal \\ nil), do: send_get(client, path, refusal, 0)
 
   defp send_get(client, path, refusal, attempt) do
-    result = request(client, path)
+    result = Transport.request(client, path)
     outcome(result, client, path, refusal, attempt)
   end
 
@@ -213,67 +234,12 @@ defmodule BrasilInterface.Apis.Http do
   def retry_after(header) do
     text = Regex.replace(~r/\A[ \t]+|(?<![ \t])[ \t]+\z/, header, "")
 
-    if Regex.match?(~r/\A[0-9]+\z/, text),
-      do: String.to_integer(text),
-      else: RetryAfter.seconds(text)
-  end
-
-  # One request, with no retry. `timeout` is the deadline of the whole request, connect and body
-  # included (C-NET-2). A 429 is rate_limited, with the Retry-After it carried.
-  defp request(client, path) do
-    url = String.to_charlist(client.base_url <> path)
-
-    headers = [
-      {~c"accept", ~c"application/json"},
-      {~c"user-agent", String.to_charlist(client.user_agent)}
-    ]
-
-    # httpc resends a 503 that has Retry-After by itself (autoretry defaults to infinity). C-NET-3
-    # allows only the client's own retries, so the option is off.
-    options = [
-      autoredirect: false,
-      autoretry: 0,
-      ssl: [
-        verify: :verify_peer,
-        cacerts: :public_key.cacerts_get(),
-        customize_hostname_check: [match_fun: :public_key.pkix_verify_hostname_match_fun(:https)]
-      ]
-    ]
-
-    task =
-      Task.async(fn -> :httpc.request(:get, {url, headers}, options, body_format: :binary) end)
-
-    case Task.yield(task, client.timeout) || Task.shutdown(task, :brutal_kill) do
-      nil ->
-        {:error, Error.new(:timeout, client.function, "#{client.function}: timeout", "C-ERR-2")}
-
-      {:ok, result} ->
-        reply(result, client)
-    end
-  end
-
-  defp reply({:ok, {{_version, 429, _reason}, reply_headers, _body}}, client) do
-    {:error,
-     Error.new(:rate_limited, client.function, "#{client.function}: HTTP 429", "C-ERR-2",
-       retry_after: retry_after_header(reply_headers)
-     )}
-  end
-
-  defp reply({:ok, {{_version, status, _reason}, _headers, body}}, _client),
-    do: {:ok, %{status: status, text: body}}
-
-  defp reply({:error, _reason}, client),
-    do: {:error, Error.new(:network, client.function, "#{client.function}: network", "C-ERR-2")}
-
-  defp retry_after_header(headers) do
-    case Enum.find(headers, fn {name, _value} -> name == ~c"retry-after" end) do
-      {_name, value} ->
-        value
-        |> to_string()
-        |> retry_after()
-
-      nil ->
-        nil
+    if Regex.match?(~r/\A[0-9]+\z/, text) do
+      text
+      |> String.to_integer()
+      |> RetryAfter.within()
+    else
+      RetryAfter.seconds(text)
     end
   end
 
