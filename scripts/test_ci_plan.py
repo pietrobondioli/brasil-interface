@@ -1,5 +1,6 @@
 """Tests for ci_plan."""
 
+import json
 import os
 import shutil
 import subprocess
@@ -12,6 +13,7 @@ from ci_plan import (
     ROOT,
     all_units,
     changed,
+    main,
     no_unit,
     own_folders,
     plan,
@@ -249,3 +251,11 @@ def test_every_tracked_file_matches_a_rule() -> None:
         if not f.startswith(GLOBAL) and not no_unit(f) and not any(f.startswith(own_folders(d)) for d in units.values())
     ]
     assert loose == []
+
+
+def test_all_plans_every_unit(capsys: pytest.CaptureFixture[str]) -> None:
+    """A push with no commit to compare with runs every unit: --all lists them all, in the plan's shape."""
+    main(["--all"])
+    units = json.loads(capsys.readouterr().out)["units"]
+    assert [u["unit"] for u in units] == sorted(all_units())
+    assert all(u["dir"] == all_units()[u["unit"]] for u in units)

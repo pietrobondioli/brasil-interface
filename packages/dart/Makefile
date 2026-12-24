@@ -47,7 +47,7 @@ conformance: build ## Shared runner (every case of both packages), then fresh-or
 # core package and pub applies it to apis/ too, and a copy has no git tree to warn about. Any pub
 # warning fails, as it would fail the release.
 pack: ## List what pub would publish of both packages; fail if a runner or test module would ship (scripts/pack_check.py)
-	for p in . apis; do d=$$(mktemp -d) && cp -R $$p/. $$d && dart pub publish --dry-run -C $$d > $$d.out && python3 -I $(ROOT)/scripts/pack_check.py - < $$d.out || exit 1; done
+	tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; for p in . apis; do d=$$(mktemp -d -p "$$tmp") && cp -R $$p/. $$d && dart pub publish --dry-run -C $$d > $$d.out && python3 -I $(ROOT)/scripts/pack_check.py - < $$d.out || exit 1; done
 
 ci: install fmt lint doc test conformance pack ## Everything CI runs for this unit
 

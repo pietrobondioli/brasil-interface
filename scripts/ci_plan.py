@@ -7,6 +7,7 @@ packages/go/brasilinterface (go: the directory is the Go module path).
 Usage:
   python3 -I scripts/ci_plan.py [BASE]     JSON plan for the change since BASE (default origin/main):
                                            {"units": [{"unit": "ts", "dir": "packages/ts"}, ...]}
+  python3 -I scripts/ci_plan.py --all      the same JSON with every unit, for a push that has no commit to compare with
   python3 -I scripts/ci_plan.py --touched [BASE]
                                            the units whose own files changed, one name per line (the pre-push gate);
                                            BASE defaults to the last push of this branch, see pushed_base
@@ -167,6 +168,9 @@ def main(argv: list[str]) -> None:
     if argv[:1] == ["--touched"]:
         base = argv[1] if argv[1:] else pushed_base()
         sys.stdout.write("".join(f"{u}\n" for u in touched(changed(base), all_units())))
+        return
+    if argv[:1] == ["--all"]:
+        sys.stdout.write(json.dumps({"units": [{"unit": u, "dir": d} for u, d in sorted(all_units().items())]}) + "\n")
         return
     if argv[:1] == ["--with-target"]:
         sys.stdout.write(json.dumps(with_target(argv[1])) + "\n")

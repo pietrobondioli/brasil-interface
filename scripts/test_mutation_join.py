@@ -82,3 +82,21 @@ def test_a_missing_rust_part_gives_no_result_and_keeps_go(tmp_path: Path) -> Non
     assert problems == ["rust: shards [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12] of 12, a shard is missing; no result"]
     assert not (tmp_path / "rust.json").exists()
     assert json.loads((tmp_path / "go.json").read_text()) == {"killed": 2, "total": 4}
+
+
+def test_shards_that_disagree_on_the_part_count_give_no_result(tmp_path: Path) -> None:
+    # A unit cut in 2 and in 3 parts at once: the sum of either is wrong, so it has no result.
+    write(tmp_path, "rust-1of2", 1, 2)
+    write(tmp_path, "rust-2of2", 1, 2)
+    for k in (1, 2, 3):
+        write(tmp_path, f"rust-{k}of3", 1, 2)
+    assert join(tmp_path) == ["rust: shards of [2, 3] parts disagree; no result"]
+    assert not (tmp_path / "rust.json").exists()
+    assert list(tmp_path.glob("*.json")) == []
+
+
+def test_a_boolean_count_is_not_a_count(tmp_path: Path) -> None:
+    (tmp_path / "rust-1of2.json").write_text('{"killed": true, "total": 10}')
+    write(tmp_path, "rust-2of2", 5, 10)
+    assert join(tmp_path) == ["rust: a shard is unreadable (TypeError); no result"]
+    assert not (tmp_path / "rust.json").exists()
