@@ -43,7 +43,7 @@
       "id": "cstIbsCbs.R1",
       "text": {
         "pt-BR": "Um código CST IBS/CBS tem três dígitos",
-        "en": "After normalisation the value has 3 ASCII digits"
+        "en": "A CST IBS/CBS code has three digits"
       },
       "provenance": "consensus",
       "sources": [
@@ -58,7 +58,7 @@
       "id": "cstIbsCbs.R2",
       "text": {
         "pt-BR": "Um código é válido quando é um dos 18 códigos da página: 000, 010, 011, 200, 220, 221, 222, 400, 410, 510, 515, 550, 620, 800, 810, 811, 820, 830",
-        "en": "A value is valid when, after R1, it is one of the 18 codes on the SVRS list: 000, 010, 011, 200, 220, 221, 222, 400, 410, 510, 515, 550, 620, 800, 810, 811, 820, 830 (DEC-128)"
+        "en": "A code is valid when it is one of the 18 codes on the page: 000, 010, 011, 200, 220, 221, 222, 400, 410, 510, 515, 550, 620, 800, 810, 811, 820, 830"
       },
       "provenance": "consensus",
       "sources": [
@@ -73,7 +73,7 @@
       "id": "cstIbsCbs.R3",
       "text": {
         "pt-BR": "`get` devolve o código, a descrição como impressa na página e a vigência: `validFrom` (a data de início da página) e `validUntil` (a data de fim, nula enquanto em vigor; nenhum dos 18 tem) (DEC-245)",
-        "en": "`get` returns `code` and `description`, as printed on the portal: for example `410` with `Imunidade e não incidência`. It returns `none` when R1 or R2 does not hold (C-NULL-1)"
+        "en": "`get` returns the code, the description as printed on the page, and its validity: `validFrom` (the page's start date) and `validUntil` (the end date, null while in force; none of the 18 has one) (DEC-245)"
       },
       "provenance": "convention",
       "sources": []

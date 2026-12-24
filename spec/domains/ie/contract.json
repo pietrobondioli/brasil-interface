@@ -251,7 +251,7 @@
       "id": "ie.R4",
       "text": {
         "pt-BR": "DV2 comercial, posição 12 (só 12 caracteres). Pesos 3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2 nas posições 1 a 11, com o DV1 na posição 9; s2 = soma; r2 = s2 mod 11; DV2 = r2 mod 10 (r2 = 10 dá 0).",
-        "en": "Commercial DV2, position 12 (12 characters only). Weights 3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2 on positions 1 to 11, DV1 at position 9 included; s2 = sum; r2 = s2 mod 11; DV2 = r2 mod 10 (r2 = 10 gives 0)."
+        "en": "Commercial DV2, position 12 (12 characters only). Weights 3, 2, 10, 9, 8, 7, 6, 5, 4, 3, 2 on positions 1 to 11, with DV1 at position 9; s2 = sum; r2 = s2 mod 11; DV2 = r2 mod 10 (r2 = 10 gives 0)."
       },
       "provenance": "consensus",
       "sources": [
@@ -389,7 +389,7 @@
       "id": "ie.R6",
       "text": {
         "pt-BR": "Forma canônica (`parse`, `format`): sem separadores e em maiúsculas, 12 dígitos ou `P` + 12 dígitos. `p` minúsculo vira `P`.",
-        "en": "Canonical form (`parse`, `format`): no separators, upper case, 12 digits or `P` + 12 digits. A lower-case `p` becomes `P` (C-NORM-5)."
+        "en": "Canonical form (`parse`, `format`): no separators, upper case, 12 digits or `P` + 12 digits. A lower-case `p` becomes `P`."
       },
       "provenance": "convention",
       "sources": []
@@ -398,7 +398,7 @@
       "id": "ie.R7",
       "text": {
         "pt-BR": "Máscara (`format`): comercial `ddd.ddd.ddd.ddd`; rural `P-dddddddd.d/ddd`, com os exemplos impressos `110.042.490.114` e `P-01100424.3/002`.",
-        "en": "Mask (`format`): commercial `ddd.ddd.ddd.ddd` (`110.042.490.114`); rural `P-dddddddd.d/ddd` (`P-01100424.3/002`). In the contract the `P` is written as `d` (`d-dddddddd.d/ddd`), because each `d` prints the next character and the `P` has to consume one."
+        "en": "Mask (`format`): commercial `ddd.ddd.ddd.ddd`; rural `P-dddddddd.d/ddd`, with the printed examples `110.042.490.114` and `P-01100424.3/002`."
       },
       "provenance": "consensus",
       "sources": [
@@ -431,7 +431,7 @@
       "id": "ie.R10",
       "text": {
         "pt-BR": "`generate` recebe as opções `uf` (padrão `null`: sem UF, sorteia uma UF com suporte, C-SIG-9, DEC-26; hoje só SP) e `formatted` (padrão `false`). Para `SP` devolve um valor comercial: 8 dígitos-base (posições 1 a 8) sorteados de forma uniforme, depois DV1 na posição 9 (R3), depois as posições 10 e 11 sorteadas de forma uniforme, depois DV2 na posição 12 (R4). O roteiro não diz o que são as posições 10 e 11; elas fazem parte do número e da soma do DV2, então sorteá-las de forma uniforme é escolha nossa. O valor passa em `isValid` nos dois modos. Forma canônica (12 dígitos), salvo `formatted: true`, que dá a máscara de R7. Só a forma comercial é gerada. Outras UFs dão `unsupported` (R1)",
-        "en": "`generate` takes the options `uf` (default `null`) and `formatted` (default `false`). Without `uf`, it draws a supported UF (C-SIG-9, DEC-26); today only SP. For `SP` it returns a commercial value: positions 1 to 8 drawn uniformly, DV1 at position 9 (R3), positions 10 and 11 drawn uniformly, DV2 at position 12 (R4). Canonical form of 12 digits, unless `formatted: true` (the mask of R7). Only the commercial form is generated. Other UFs: `unsupported` (R1)"
+        "en": "`generate` takes the options `uf` (default `null`: without a UF it draws a supported UF, C-SIG-9, DEC-26; today only SP) and `formatted` (default `false`). For `SP` it returns a commercial value: 8 base digits (positions 1 to 8) drawn uniformly, then DV1 at position 9 (R3), then positions 10 and 11 drawn uniformly, then DV2 at position 12 (R4). The roteiro does not say what positions 10 and 11 are; they are part of the number and of the DV2 sum, so drawing them uniformly is our choice. The value passes `isValid` in both modes. Canonical form (12 digits) unless `formatted: true`, which gives the R7 mask. Only the commercial form is generated. Other UFs give `unsupported` (R1)"
       },
       "provenance": "convention",
       "sources": []

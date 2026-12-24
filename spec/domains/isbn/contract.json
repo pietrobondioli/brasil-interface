@@ -133,7 +133,7 @@
       "id": "isbn.R8",
       "text": {
         "pt-BR": "`getInfo` devolve `{canonical, prefix, checkDigit}`: `prefix` é \"978\" ou \"979\", `checkDigit` é um dígito em texto. Se R1 ou R2 ou R3 falham, levanta `invalid_input`. Se R1 a R3 valem e R4 falha, levanta `invalid_check_digit`",
-        "en": "`getInfo` returns `{canonical, prefix, checkDigit}`: `prefix` is \"978\" or \"979\", `checkDigit` is one digit as text. If R1, R2 or R3 fails it raises `invalid_input`. If R1 to R3 hold and R4 fails it raises `invalid_check_digit`"
+        "en": "`getInfo` returns `{canonical, prefix, checkDigit}`: `prefix` is \"978\" or \"979\", `checkDigit` is one digit as text. If R1, R2 or R3 fails, it raises `invalid_input`. If R1 to R3 hold and R4 fails, it raises `invalid_check_digit`"
       },
       "provenance": "convention",
       "sources": []

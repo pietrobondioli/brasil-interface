@@ -664,7 +664,7 @@
       "id": "date.R4",
       "text": {
         "pt-BR": "Sexta-feira Santa é feriado nacional: Páscoa menos 2 dias. Base: prática federal (calendário de 2026 da Portaria MGI 11.460/2025 art. 1 V e contagem de dias úteis no CPC), segundo `dr-partc` C1 e C2. A portaria é ato administrativo, não lei: `lei-9093-1995` art. 2 a trata como feriado religioso municipal. Pendente de decisão (ponto em aberto 1)",
-        "en": "Good Friday is a national holiday: Easter minus 2 days. Basis: federal practice (the 2026 calendar of Portaria MGI 11.460/2025 and day counting in the CPC), per `dr-partc` C1 and C2. No law read makes it a national holiday: `lei-9093-1995` art. 2 treats it as a municipal religious holiday. Pending decision (open point 1)"
+        "en": "Good Friday is a national holiday: Easter minus 2 days. Basis: federal practice (the 2026 calendar of Portaria MGI 11.460/2025 art. 1 V and day counting in the CPC), per `dr-partc` C1 and C2. The portaria is an administrative act, not a law: `lei-9093-1995` art. 2 treats it as a municipal religious holiday. Pending decision (open point 1)"
       },
       "provenance": "consensus",
       "sources": [
@@ -684,7 +684,7 @@
       "id": "date.R5",
       "text": {
         "pt-BR": "Não são feriados no escopo nacional: Carnaval (16/02 e 17/02 em 2026), Quarta-feira de Cinzas (18/02, até as 14h), Véspera de Tiradentes (20/04), Corpus Christi (04/06), pós-Corpus Christi (05/06 em 2026), Dia do Servidor Público federal (28/10 em 2026), 24/12 e 31/12 (após as 13h) e demais pontos facultativos federais. `isHoliday` sem `uf` devolve `false` para eles",
-        "en": "Not holidays at the national scope: Carnival (Monday and Tuesday), Ash Wednesday, Corpus Christi, the eve of Tiradentes, 24/12 and 31/12 afternoons, Dia do Servidor and other federal optional points. `isHoliday` without `uf` returns `false` for them"
+        "en": "Not holidays at the national scope: Carnival (16/02 and 17/02 in 2026), Ash Wednesday (18/02, until 14h), the eve of Tiradentes (20/04), Corpus Christi (04/06), post-Corpus Christi (05/06 in 2026), federal Public Servants Day (28/10 in 2026), 24/12 and 31/12 (after 13h) and other federal optional points. `isHoliday` without `uf` returns `false` for them"
       },
       "provenance": "consensus",
       "sources": [
@@ -802,7 +802,7 @@
       "id": "date.R12",
       "text": {
         "pt-BR": "Móveis a partir da Páscoa: Carnaval (terça) = Páscoa - 47 dias; Quarta de Cinzas = Páscoa - 46; Corpus Christi = Páscoa + 60. Usados só nas linhas do RJ (Carnaval, Corpus Christi) e do MA (Corpus Christi). Atenção (RJ): a Lei 11.002/2025 citada na ADI 7898 diz \"primeira quinta-feira após decorridos sessenta dias do Domingo de Páscoa\" — ler como Páscoa + 60 (04/06/2026) ou Páscoa + 67 (11/06/2026) precisa de decisão (ponto em aberto 8)",
-        "en": "Movable from Easter: Carnival (Tuesday) = Easter - 47 days; Ash Wednesday = Easter - 46; Corpus Christi = Easter + 60. Used only for the RJ rows (Carnival, Corpus Christi) and the MA row (Corpus Christi)"
+        "en": "Movable from Easter: Carnival (Tuesday) = Easter - 47 days; Ash Wednesday = Easter - 46; Corpus Christi = Easter + 60. Used only for the RJ rows (Carnival, Corpus Christi) and the MA row (Corpus Christi). Note (RJ): Lei 11.002/2025 as quoted in ADI 7898 says \"primeira quinta-feira após decorridos sessenta dias do Domingo de Páscoa\" — reading this as Easter + 60 (4 June 2026) or Easter + 67 (11 June 2026) needs a decision (open point 8)"
       },
       "provenance": "convention",
       "sources": [

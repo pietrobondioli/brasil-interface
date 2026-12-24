@@ -57,7 +57,7 @@
       "id": "ncm.R2",
       "text": {
         "pt-BR": "Um código é válido quando é um dos 10.516 itens do arquivo. Capítulos, posições e subposições não são itens. O arquivo tem o cabeçalho `0101.2`, e não tem a linha `0101.21`",
-        "en": "A code is valid when it is one of the 10,516 items of the file. Chapters, headings and subheadings are not items. The file has the heading `0101.2`, and has no row `0101.21` (DEC-240)"
+        "en": "A code is valid when it is one of the 10,516 items of the file. Chapters, headings and subheadings are not items. The file has the heading `0101.2`, and has no row `0101.21`"
       },
       "provenance": "official",
       "sources": [
@@ -72,7 +72,7 @@
       "id": "ncm.R3",
       "text": {
         "pt-BR": "Um ponto vale só no lugar impresso, NNNN.NN.NN, e só se o código estiver completo; em outro lugar ele torna o valor inválido (`format` e `parse` levantam `invalid_input`; `isValid` é `false`). Espaços são separadores em qualquer posição. `format` devolve a máscara de R1; `parse` devolve os oito dígitos (DEC-244, DEC-125)",
-        "en": "A dot counts only in the printed place, NNNN.NN.NN, and only when the code is complete; a dot anywhere else makes the value invalid. Spaces are separators at any position. `format` returns the mask of R1. `parse` returns the eight digits (DEC-244, DEC-125)"
+        "en": "A dot counts only in the printed place, NNNN.NN.NN, and only when the code is complete; a dot anywhere else makes the value invalid (`format` and `parse` raise `invalid_input`; `isValid` is `false`). Spaces are separators at any position. `format` returns the mask of R1; `parse` returns the eight digits (DEC-244, DEC-125)"
       },
       "provenance": "convention",
       "sources": []

@@ -68,7 +68,7 @@
       "id": "serviceItem.R2",
       "text": {
         "pt-BR": "Um código é válido quando é um dos 200 subitens com redação impressos na lista anexa. Os 5 vetados não são códigos (DEC-230, DEC-131)",
-        "en": "A code is valid when it is one of the 200 subitems with a wording printed in the lista anexa. The 5 vetoed subitems are not codes (DEC-230, DEC-131)"
+        "en": "A code is valid when it is one of the 200 subitems with a wording printed in the lista anexa. The 5 vetoed ones are not codes (DEC-230, DEC-131)"
       },
       "provenance": "official",
       "sources": [
@@ -88,7 +88,7 @@
       "id": "serviceItem.R3",
       "text": {
         "pt-BR": "`get` devolve o subitem com a redação vigente: a redação da LC 157/2016 onde o texto imprime as duas (DEC-130, DEC-232)",
-        "en": "`get` returns the subitem with the wording in force: the LC 157/2016 wording where the text prints both (DEC-130, DEC-232)"
+        "en": "`get` returns the subitem with its wording in force: the LC 157/2016 wording where the text prints both (DEC-130, DEC-232)"
       },
       "provenance": "official",
       "sources": [

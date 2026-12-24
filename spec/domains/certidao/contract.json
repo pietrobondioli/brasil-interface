@@ -48,7 +48,7 @@
       "id": "certidao.R2",
       "text": {
         "pt-BR": "A forma com máscara tem `.` após o 6º dígito, `.` após o 7º e `-` antes dos dois últimos. Esses são os únicos separadores aceitos, e só nessas posições. Qualquer outro separador, ou um separador em outro lugar, torna o valor inválido",
-        "en": "The masked form has `.` after the 6th digit, `.` after the 7th, and `-` before the last two digits. Those separators are the only ones accepted, and only in those places. Any other separator, or a separator elsewhere, makes the value invalid (DEC-292)"
+        "en": "The masked form has `.` after the 6th digit, `.` after the 7th, and `-` before the last two digits. Those separators are the only ones accepted, and only in those positions. Any other separator, or a separator elsewhere, makes the value invalid"
       },
       "provenance": "official",
       "sources": [
@@ -78,7 +78,7 @@
       "id": "certidao.R4",
       "text": {
         "pt-BR": "Dígitos verificadores DD = 98 − ((N × 100) mod 97), em que N é o número de 14 dígitos CCCCCC L NNNNNNN como inteiro. O resultado vai de 02 a 98, com dois dígitos. DD é exatamente esse valor: 01 é inválido, mesmo quando o número de 16 dígitos dá resto 1 na divisão por 97 (DEC-293)",
-        "en": "Check digits DD = 98 − ((N × 100) mod 97), where N is the 14-digit number CCCCCC L NNNNNNN as an integer. The result runs from 02 to 98, two digits. DD is exactly that value: 01 is invalid, even when the 16-digit number leaves remainder 1 mod 97 (DEC-293)"
+        "en": "Check digits DD = 98 − ((N × 100) mod 97), where N is the 14-digit number CCCCCC L NNNNNNN as an integer. The result is 02 to 98, two digits. DD is exactly that value: 01 is invalid, even when the 16-digit number leaves remainder 1 mod 97 (DEC-293)"
       },
       "provenance": "consensus",
       "sources": [
@@ -128,7 +128,7 @@
       "id": "certidao.R7",
       "text": {
         "pt-BR": "`parse` devolve os 16 dígitos sem máscara para um valor que cumpre R1, R2 e R3. Não confere R4 (C-SIG-2). Qualquer outro valor levanta `invalid_input`",
-        "en": "`parse` returns the 16 digits without the mask for a value that meets R1, R2 and R3. It does not check R4 (C-SIG-2). Any other value raises `invalid_input`"
+        "en": "`parse` returns the 16 digits without mask for a value that meets R1, R2 and R3. It does not check R4 (C-SIG-2). Any other value raises `invalid_input`"
       },
       "provenance": "convention",
       "sources": []

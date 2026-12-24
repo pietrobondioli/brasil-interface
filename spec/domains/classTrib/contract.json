@@ -44,7 +44,7 @@
       "id": "classTrib.R1",
       "text": {
         "pt-BR": "Um código cClassTrib tem seis dígitos. Os três primeiros são um código CST, então todo código começa por um dos 18 códigos CST (DEC-129)",
-        "en": "After normalisation the value has 6 ASCII digits. Its first three are a CST code of the `cstIbsCbs` table (DEC-129)"
+        "en": "A cClassTrib code has six digits. Its first three digits are a CST code, so every code begins with one of the 18 CST codes (DEC-129)"
       },
       "provenance": "consensus",
       "sources": [
@@ -59,7 +59,7 @@
       "id": "classTrib.R2",
       "text": {
         "pt-BR": "Um código é válido quando é um dos 173 códigos da página da SVRS (DEC-128)",
-        "en": "A value is valid when, after R1, it is one of the 173 codes on the SVRS list (DEC-128)"
+        "en": "A code is valid when it is one of the 173 codes on the SVRS page (DEC-128)"
       },
       "provenance": "consensus",
       "sources": [
@@ -74,7 +74,7 @@
       "id": "classTrib.R3",
       "text": {
         "pt-BR": "`get` devolve o código, a descrição, o CST e a vigência: `validFrom` (a data de início da página) e `validUntil` (a data de fim, nula enquanto o registro está em vigor). Um registro que terminou continua válido (C-SIG-11, DEC-245)",
-        "en": "`get` returns `code` (six digits), `description` (as printed on the portal) and `cst` (the first three digits). It returns `none` when R1 or R2 does not hold (C-NULL-1)"
+        "en": "`get` returns the code, its description, its CST and its validity: `validFrom` (the page's start date) and `validUntil` (the end date, null while the row is in force). A row that ended is still valid (C-SIG-11, DEC-245)"
       },
       "provenance": "convention",
       "sources": []

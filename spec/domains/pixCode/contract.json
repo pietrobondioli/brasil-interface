@@ -517,7 +517,7 @@
    "id": "pixCode.R34",
    "text": {
     "pt-BR": "Build recusa com `invalid_argument` qualquer campo de tipo errado, qualquer campo obrigatório (chave, nome, cidade) ausente ou com `null`, qualquer campo fora da regra, e qualquer campo que `PixCodeInput` não tem (`ammount`). Se mais de um campo está errado, nomeia o primeiro na ordem em que `PixCodeInput` os declara, qualquer que seja a ordem das chaves (DEC-366). Não corta, não tira espaços e não troca o valor.",
-    "en": "Build refuses with `invalid_argument` any field of the wrong type, any required field (key, name, city) that is missing or `null`, any field outside its rule, and any field `PixCodeInput` does not have (`ammount`). When more than one field is bad, the error names the first in the order `PixCodeInput` declares them (`pixKey`, `merchantName`, `merchantCity`, `amount`, `txid`, `description`) and its rule, whatever order the keys come in (DEC-366). It does not truncate, trim or change a value."
+    "en": "Build refuses with `invalid_argument` any field of the wrong type, any required field (key, name, city) that is missing or `null`, any field outside its rule, and any field `PixCodeInput` does not have (`ammount`). When more than one field is bad, it names the first in the order `PixCodeInput` declares them, whatever order the keys come in (DEC-366). It does not truncate, trim or change a value."
    },
    "provenance": "convention",
    "sources": []

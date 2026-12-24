@@ -55,7 +55,7 @@
       "id": "state.R1",
       "text": {
         "pt-BR": "As 27 UFs (26 estados e o DF) têm código IBGE, sigla e nome como na tabela de UFs abaixo",
-        "en": "The 27 UFs (26 states and the DF) have an IBGE code, an abbreviation and a name"
+        "en": "The 27 UFs (26 states and the DF) have an IBGE code, an abbreviation and a name as in the UF table below"
       },
       "provenance": "official",
       "sources": [
@@ -85,7 +85,7 @@
       "id": "state.R3",
       "text": {
         "pt-BR": "Há cinco regiões: `N` (Norte), `NE` (Nordeste), `SE` (Sudeste), `S` (Sul) e `CO` (Centro-Oeste). Cada UF pertence a uma região",
-        "en": "There are five regions: N, NE, SE, S and CO. Each UF belongs to one region"
+        "en": "There are five regions: `N` (Norte), `NE` (Nordeste), `SE` (Sudeste), `S` (Sul) and `CO` (Centro-Oeste). Each UF belongs to one region"
       },
       "provenance": "official",
       "sources": [
@@ -100,7 +100,7 @@
       "id": "state.R4",
       "text": {
         "pt-BR": "Código que não é 2 dígitos, ou que não tem linha na tabela (por exemplo `3`, `SP`, `99`), devolve none. Nunca levanta erro pela chave (C-NULL-1)",
-        "en": "A code that is not 2 digits, or that has no row in the table, returns none. It never raises an error because of the key (C-NULL-1)"
+        "en": "A code that is not 2 digits, or that has no row in the table (for example `3`, `SP`, `99`), returns none. It never raises an error because of the key (C-NULL-1)"
       },
       "provenance": "convention",
       "sources": []
@@ -109,7 +109,7 @@
       "id": "state.R5",
       "text": {
         "pt-BR": "Sigla que não é texto, ou não é uma das 27 (depois de trim e caixa, C-NORM-9), levanta `invalid_argument` com `field` = `uf`",
-        "en": "An abbreviation that is not text, or is not one of the 27, raises `invalid_argument` with field `uf`"
+        "en": "An abbreviation that is not text, or is not one of the 27 (after trim and case, C-NORM-9), raises `invalid_argument` with `field` = `uf`"
       },
       "provenance": "convention",
       "sources": []
@@ -118,7 +118,7 @@
       "id": "state.R6",
       "text": {
         "pt-BR": "Região que não é texto, ou não é `N`, `NE`, `SE`, `S` ou `CO` (depois de trim e caixa), levanta `invalid_argument` com `field` = `region`",
-        "en": "A region that is not text, or is not N, NE, SE, S or CO, raises `invalid_argument` with field `region`"
+        "en": "A region that is not text, or is not `N`, `NE`, `SE`, `S` or `CO` (after trim and case), raises `invalid_argument` with `field` = `region`"
       },
       "provenance": "convention",
       "sources": []
@@ -127,7 +127,7 @@
       "id": "state.R7",
       "text": {
         "pt-BR": "Busca por nome: igualdade exata depois de trim, dobra de acentos e caixa, e com sequências de espaço (C-NORM-2) reduzidas a um. Sem busca parcial. Sem resultado devolve none",
-        "en": "Name search: exact equality after trim, accent and case folding, runs of C-NORM-2 spaces reduced to one. No partial match"
+        "en": "Name search: exact equality after trim, accent and case folding, and with repeated spaces reduced to one. No partial match. No match returns none"
       },
       "provenance": "convention",
       "sources": []
@@ -136,7 +136,7 @@
       "id": "state.R8",
       "text": {
         "pt-BR": "Fuso `-03:00`: DF, RS, SC, PR, SP, RJ, MG, ES, GO, TO, BA, SE, AL, PE, PB, RN, CE, PI, MA, PA e AP",
-        "en": "Zone -03:00: DF, RS, SC, PR, SP, RJ, MG, ES, GO, TO, BA, SE, AL, PE, PB, RN, CE, PI, MA, PA and AP"
+        "en": "Zone `-03:00`: DF, RS, SC, PR, SP, RJ, MG, ES, GO, TO, BA, SE, AL, PE, PB, RN, CE, PI, MA, PA and AP"
       },
       "provenance": "official",
       "sources": [
@@ -151,7 +151,7 @@
       "id": "state.R9",
       "text": {
         "pt-BR": "Fuso `-04:00`: MT, MS, RO e RR. A parte do AM a leste da linha de R11 também é `-04:00`",
-        "en": "Zone -04:00: MT, MS, RO and RR. The part of AM east of the line in R11 is also -04:00"
+        "en": "Zone `-04:00`: MT, MS, RO and RR. The part of AM east of the line in R11 is also `-04:00`"
       },
       "provenance": "official",
       "sources": [
@@ -166,7 +166,7 @@
       "id": "state.R10",
       "text": {
         "pt-BR": "Fuso `-05:00`: AC. A parte do AM a oeste da linha de R11 também é `-05:00`",
-        "en": "Zone -05:00: AC. The part of AM west of the line in R11 is also -05:00"
+        "en": "Zone `-05:00`: AC. The part of AM west of the line in R11 is also `-05:00`"
       },
       "provenance": "official",
       "sources": [
@@ -181,7 +181,7 @@
       "id": "state.R11",
       "text": {
         "pt-BR": "O AM tem dois fusos, divididos pela linha que parte de Tabatinga e vai a Porto Acre. Como não há tabela de municípios desse trecho, `getTimezone(\"AM\")` levanta `unsupported` (DEC-118)",
-        "en": "AM has two zones, split by the line from Tabatinga to Porto Acre. Without a municipality table for that stretch, `getTimezone(\"AM\")` raises `unsupported` (DEC-118)"
+        "en": "AM has two zones, split by the line from Tabatinga to Porto Acre. With no municipality table for that stretch, `getTimezone(\"AM\")` raises `unsupported` (DEC-118)"
       },
       "provenance": "official",
       "sources": [
@@ -196,7 +196,7 @@
       "id": "state.R12",
       "text": {
         "pt-BR": "`getTimezone` devolve o deslocamento de Greenwich como texto `-HH:MM`: `-03:00`, `-04:00` ou `-05:00`. Não é nome de fuso IANA",
-        "en": "`getTimezone` returns the Greenwich offset as text `-HH:MM`, not an IANA zone name"
+        "en": "`getTimezone` returns the Greenwich offset as text `-HH:MM`: `-03:00`, `-04:00` or `-05:00`. It is not an IANA zone name"
       },
       "provenance": "convention",
       "sources": []
@@ -205,7 +205,7 @@
       "id": "state.R13",
       "text": {
         "pt-BR": "Cada UF tem a capital da tabela de capitais abaixo, conforme o campo Capital da página da UF no IBGE Cidades e Estados. Os nomes conferem com o DTB 2025",
-        "en": "Each UF has the capital in the `capital` column of `data.states`, as in the Capital field of the UF page on IBGE Cidades e Estados. The names match DTB 2025"
+        "en": "Each UF has the capital in the capital table below, as in the Capital field of the UF page on IBGE Cidades e Estados. The names match DTB 2025"
       },
       "provenance": "official",
       "sources": [

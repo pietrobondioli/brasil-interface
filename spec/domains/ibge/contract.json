@@ -40,7 +40,7 @@
       "id": "ibge.R1",
       "text": {
         "pt-BR": "O argumento `uf` é aparado, tem duas letras ASCII (sem diferença de maiúsculas) e é uma das 27 siglas. Qualquer outro valor gera `invalid_argument` (campo `uf`) antes de qualquer requisição (C-NORM-9)",
-        "en": "The `uf` argument is trimmed, has two ASCII letters (case-insensitive) and is one of the 27 codes. Any other value raises `invalid_argument` (field `uf`) before any request (C-NORM-9)."
+        "en": "The `uf` argument is trimmed, has two ASCII letters (case-insensitive) and is one of the 27 codes. Any other value raises `invalid_argument` (field `uf`) before any request (C-NORM-9)"
       },
       "provenance": "convention",
       "sources": []
@@ -48,7 +48,7 @@
     {
       "id": "ibge.R2",
       "text": {
-        "en": "A municipality or CNAE subclass code is trimmed, its spaces are removed (C-NORM-2, C-NORM-3, DEC-155), and it then has exactly 7 ASCII digits (C-NORM-4). A value of more than 256 code points is refused the same way, before the trim, the removal of spaces or any request (C-NORM-8). Any other value raises `invalid_argument` (field `code`) before any request. The API answered 200 with `[]` for the malformed code `abc`, so the check is needed.",
+        "en": "The `code` argument of `getMunicipality` and `getCnae` is trimmed, has its spaces removed (C-NORM-2, C-NORM-3, DEC-155), and then has exactly 7 ASCII digits (C-NORM-4). A value of more than 256 code points is refused the same way, before the trim, the removal of spaces or any request (C-NORM-8). Any other value raises `invalid_argument` (field `code`) before any request. The check is needed: the API answered 200 with `[]` for the malformed code `abc` (live, 2026-12-20). This checks the shape only, not a check digit (Open points, 2)",
         "pt-BR": "O argumento `code` de `getMunicipality` e de `getCnae` é aparado, tem os espaços tirados (C-NORM-2, C-NORM-3, DEC-155) e depois tem exatamente 7 dígitos ASCII (C-NORM-4). Valor com mais de 256 pontos de código é recusado do mesmo jeito, antes do corte, da remoção dos espaços ou de qualquer requisição (C-NORM-8). Qualquer outro valor gera `invalid_argument` (campo `code`) antes de qualquer requisição. A checagem é necessária: a API respondeu 200 com `[]` para o código malformado `abc` (ao vivo, 2026-12-20). Ela checa só a forma, não um dígito verificador (Pontos em aberto, 2)"
       },
       "provenance": "convention",
@@ -58,7 +58,7 @@
       "id": "ibge.R3",
       "text": {
         "pt-BR": "`listStates` faz GET em `{baseUrl}/api/v1/localidades/estados`. A resposta é uma lista de 27 objetos `{id, sigla, nome, regiao}`",
-        "en": "`listStates` makes a GET to `{baseUrl}/api/v1/localidades/estados`. The reply is a list of 27 objects `{id, sigla, nome, regiao}`."
+        "en": "`listStates` makes a GET to `{baseUrl}/api/v1/localidades/estados`. The reply is a list of 27 objects `{id, sigla, nome, regiao}`"
       },
       "provenance": "official",
       "sources": [
@@ -73,7 +73,7 @@
       "id": "ibge.R4",
       "text": {
         "pt-BR": "`listRegions` faz GET em `{baseUrl}/api/v1/localidades/regioes`. A resposta é uma lista de 5 objetos `{id, sigla, nome}`",
-        "en": "`listRegions` makes a GET to `{baseUrl}/api/v1/localidades/regioes`. The reply is a list of 5 objects `{id, sigla, nome}`."
+        "en": "`listRegions` makes a GET to `{baseUrl}/api/v1/localidades/regioes`. The reply is a list of 5 objects `{id, sigla, nome}`"
       },
       "provenance": "consensus",
       "sources": [
@@ -88,7 +88,7 @@
       "id": "ibge.R5",
       "text": {
         "pt-BR": "`listMunicipalities` faz GET em `{baseUrl}/api/v1/localidades/estados/{UF}/municipios`, com a UF em maiúsculas. `getMunicipality` faz GET em `{baseUrl}/api/v1/localidades/municipios/{código}`",
-        "en": "`listMunicipalities` makes a GET to `{baseUrl}/api/v1/localidades/estados/{UF}/municipios`, with the UF in upper case. `getMunicipality` makes a GET to `{baseUrl}/api/v1/localidades/municipios/{code}`."
+        "en": "`listMunicipalities` makes a GET to `{baseUrl}/api/v1/localidades/estados/{UF}/municipios`, with the UF in upper case. `getMunicipality` makes a GET to `{baseUrl}/api/v1/localidades/municipios/{code}`"
       },
       "provenance": "consensus",
       "sources": [
@@ -103,7 +103,7 @@
       "id": "ibge.R6",
       "text": {
         "pt-BR": "`getCnae` faz GET em `{baseUrl}/api/v2/cnae/subclasses/{código}`. A lista de subclasses em evidence tem a mesma forma, mas o caminho com código só foi visto ao vivo (fixture `cnae-4929902`)",
-        "en": "`getCnae` makes a GET to `{baseUrl}/api/v2/cnae/subclasses/{code}`. The subclass list in evidence has the same shape, but the path with a code was only seen live (fixture cnae-4929902)."
+        "en": "`getCnae` makes a GET to `{baseUrl}/api/v2/cnae/subclasses/{code}`. The subclass list in evidence has the same shape, but the path with a code was only seen live (fixture `cnae-4929902`)"
       },
       "provenance": "consensus",
       "sources": [
@@ -118,7 +118,7 @@
       "id": "ibge.R7",
       "text": {
         "pt-BR": "Região: `{ibgeCode: id como texto, code: sigla, name: nome}`. Estado: `{ibgeCode: id como texto, uf: sigla, name: nome, region: a Região de regiao}`",
-        "en": "Region: `{ibgeCode: id as text, code: sigla, name: nome}`. State: `{ibgeCode: id as text, uf: sigla, name: nome, region: the Region from regiao}`."
+        "en": "Region: `{ibgeCode: id as text, code: sigla, name: nome}`. State: `{ibgeCode: id as text, uf: sigla, name: nome, region: the Region from regiao}`"
       },
       "provenance": "official",
       "sources": [
@@ -133,7 +133,7 @@
       "id": "ibge.R8",
       "text": {
         "pt-BR": "Município: `{ibgeCode: id como texto, name: nome, uf: sigla da UF em regiao-imediata.regiao-intermediaria.UF}`. A mesma forma vem da lista e do código. Não use `microrregiao`: em 2026-12-20 ela vinha `null` em 1 dos 5.571 municípios (5101837, Boa Esperança do Norte, MT)",
-        "en": "Municipality: `{ibgeCode: id as text, name: nome, uf: sigla of the UF in regiao-imediata.regiao-intermediaria.UF}`. Do not use `microrregiao`: it is `null` for municipality 5101837. The same shape comes from the list and from the code."
+        "en": "Municipality: `{ibgeCode: id as text, name: nome, uf: sigla of the UF in regiao-imediata.regiao-intermediaria.UF}`. The same shape comes from the list and from the code. Do not use `microrregiao`: on 2026-12-20 it was `null` for 1 of the 5,571 municipalities (5101837, Boa Esperança do Norte, MT)"
       },
       "provenance": "consensus",
       "sources": [
@@ -148,7 +148,7 @@
       "id": "ibge.R9",
       "text": {
         "pt-BR": "Subclasse CNAE: `{code: id, description: descricao, classCode: id da classe (classe), observations: observacoes}`",
-        "en": "CNAE subclass: `{code: id, description: descricao, classCode: id of the class, observations: observacoes}`."
+        "en": "CNAE subclass: `{code: id, description: descricao, classCode: id of the class (classe), observations: observacoes}`"
       },
       "provenance": "official",
       "sources": [
@@ -163,7 +163,7 @@
       "id": "ibge.R10",
       "text": {
         "pt-BR": "Ordem das listas (C-NULL-2): `listStates` por `uf`, `listRegions` por `code`, `listMunicipalities` por `ibgeCode`, em ordem de texto. Isso muda a ordem da API, que para os estados é por código do IBGE",
-        "en": "List order (C-NULL-2): `listStates` by `uf`, `listRegions` by `code`, `listMunicipalities` by `ibgeCode`, in text order."
+        "en": "List order (C-NULL-2): `listStates` by `uf`, `listRegions` by `code`, `listMunicipalities` by `ibgeCode`, in text order. This changes the order of the API, which for states is by IBGE code"
       },
       "provenance": "convention",
       "sources": []
@@ -172,7 +172,7 @@
       "id": "ibge.R11",
       "text": {
         "pt-BR": "Sem resultado: para um código bem formado e desconhecido, `getMunicipality` e `getCnae` recebem 200 com `[]` e devolvem none (C-NULL-1). Para uma UF válida, nenhum teste viu lista vazia; se a API devolver uma, o resultado é a lista vazia (C-NULL-2)",
-        "en": "No result: for a well-formed unknown code, `getMunicipality` and `getCnae` get 200 with `[]` and return none (C-NULL-1). For a valid UF no test saw an empty list; if the API returns one, the result is the empty list (C-NULL-2)."
+        "en": "No result: for a well-formed unknown code, `getMunicipality` and `getCnae` get 200 with `[]` and return none (C-NULL-1). For a valid UF no test saw an empty list; if the API returns one, the result is the empty list (C-NULL-2)"
       },
       "provenance": "convention",
       "sources": [
@@ -187,7 +187,7 @@
       "id": "ibge.R12",
       "text": {
         "pt-BR": "Erros (C-ERR-2): falha de conexão gera `network`; tempo esgotado gera `timeout`; 404 gera `not_found`; 429 gera `rate_limited` com `retryAfter` do `Retry-After` (segundos ou data HTTP, em segundos); 5xx gera `upstream`; qualquer outro status, 3xx incluído, gera `upstream` (o cliente nunca segue redirecionamento, C-NET-6); um corpo fora da forma de R3 a R9 gera `upstream`. `auth` não se aplica: as APIs não usam chave",
-        "en": "Errors (C-ERR-2): a connection failure raises `network`; a timeout raises `timeout`; 404 raises `not_found`; 429 raises `rate_limited` with `retryAfter`; 5xx raises `upstream`; any other status, 3xx included, raises `upstream` (the client never follows a redirect, C-NET-6); a body outside the shape of R3 to R9 raises `upstream`. `auth` does not apply: the APIs use no key."
+        "en": "Errors (C-ERR-2): a connection failure raises `network`; a timeout raises `timeout`; 404 raises `not_found`; 429 raises `rate_limited` with `retryAfter` from `Retry-After` (seconds or HTTP date, in seconds); 5xx raises `upstream`; any other status, 3xx included, raises `upstream` (the client never follows a redirect, C-NET-6); a body outside the shape of R3 to R9 raises `upstream`. `auth` does not apply: the APIs use no key"
       },
       "provenance": "convention",
       "sources": []
@@ -196,7 +196,7 @@
       "id": "ibge.R13",
       "text": {
         "pt-BR": "GET tenta de novo no máximo 2 vezes, só em `network`, `timeout`, 502, 503 e 504, esperando 1 s e depois 2 s (C-NET-3)",
-        "en": "GET retries at most 2 times, only on `network`, `timeout`, 502, 503 and 504, waiting 1 s and then 2 s (C-NET-3)."
+        "en": "GET tries again at most 2 times, only on `network`, `timeout`, 502, 503 and 504, waiting 1 s and then 2 s (C-NET-3)"
       },
       "provenance": "convention",
       "sources": []
@@ -205,7 +205,7 @@
       "id": "ibge.R14",
       "text": {
         "pt-BR": "Opções do cliente (C-NET-2): `baseUrl` (padrão `https://servicodados.ibge.gov.br`), `timeout` (padrão 10 s), `userAgent` (padrão `brasil-interface/<versão>`). Não há chave. Opção desconhecida, `timeout` de 0 ou menos, `baseUrl` que não é uma URL `http` ou `https` absoluta ou tem um caractere fora de U+0021 a U+007E, um `?`, um `#` ou uma porta fora de 1 a 65535, ou `userAgent` vazio, só com espaços ou fora do ASCII imprimível, gera `invalid_argument` (C-OPT-1, C-NET-2). Uma `/` no fim de `baseUrl` é retirada (C-NET-2)",
-        "en": "Client options (C-NET-2): `baseUrl` (default `https://servicodados.ibge.gov.br`), `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`). No key. An unknown option, a `timeout` of 0 or less, a `baseUrl` that is not an absolute `http` or `https` URL or holds a character outside U+0021 to U+007E, a `?`, a `#` or a port outside 1 to 65535, or a `userAgent` that is empty, only spaces or not printable ASCII, raises `invalid_argument` (C-OPT-1, C-NET-2). One final `/` on `baseUrl` is dropped (C-NET-2)."
+        "en": "Client options (C-NET-2): `baseUrl` (default `https://servicodados.ibge.gov.br`), `timeout` (default 10 s), `userAgent` (default `brasil-interface/<version>`). No key. An unknown option, a `timeout` of 0 or less, a `baseUrl` that is not an absolute `http` or `https` URL or holds a character outside U+0021 to U+007E, a `?`, a `#` or a port outside 1 to 65535, or a `userAgent` that is empty, only spaces or not printable ASCII, raises `invalid_argument` (C-OPT-1, C-NET-2). One final `/` on `baseUrl` is dropped (C-NET-2)"
       },
       "provenance": "convention",
       "sources": []

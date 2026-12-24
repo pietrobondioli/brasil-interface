@@ -42,19 +42,22 @@ RULE_ROW = re.compile(r"^\| `([A-Za-z0-9]+\.R[0-9]+)` \| (.*?) \| ")
 
 
 def rule_text_problems() -> list[str]:
-    """Each contract rule's pt-BR text is copied from its rules.pt-br.md (normative); list every rule that differs.
+    """Each contract rule's pt-BR and en text is copied from its rules file; list every rule that differs.
 
     A rule row with no contract rule yet is not a text drift; the traceability check covers it.
     """
     problems: list[str] = []
-    for md in sorted((interp.ROOT / "spec/domains").glob("*/rules.pt-br.md")):
-        rows = {m.group(1): m.group(2) for m in map(RULE_ROW.match, md.read_text(encoding="utf-8").splitlines()) if m}
-        rules = {r["id"]: r.get("text", {}).get("pt-BR") for r in interp.load(md.parent.name).get("rules", [])}
-        for rid in sorted(rules):
-            if rid not in rows:
-                problems.append(f"{rid}: in contract.json, not in rules.pt-br.md")
-            elif rules[rid] != rows[rid]:
-                problems.append(f"{rid}: pt-BR text in contract.json differs from rules.pt-br.md")
+    for lang, name in (("pt-BR", "rules.pt-br.md"), ("en", "rules.en.md")):
+        for md in sorted((interp.ROOT / "spec/domains").glob(f"*/{name}")):
+            rows = {
+                m.group(1): m.group(2) for m in map(RULE_ROW.match, md.read_text(encoding="utf-8").splitlines()) if m
+            }
+            rules = {r["id"]: r.get("text", {}).get(lang) for r in interp.load(md.parent.name).get("rules", [])}
+            for rid in sorted(rules):
+                if rid not in rows:
+                    problems.append(f"{rid}: in contract.json, not in {name}")
+                elif rules[rid] != rows[rid]:
+                    problems.append(f"{rid}: {lang} text in contract.json differs from {name}")
     return problems
 
 

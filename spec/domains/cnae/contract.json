@@ -41,7 +41,7 @@
       "id": "cnae.R1",
       "text": {
         "pt-BR": "Um código de subclasse tem sete dígitos. Todos os 1.332 registros têm id de sete dígitos, e nenhum id se repete",
-        "en": "A subclass code has seven ASCII digits. All 1,332 records have a seven-digit id, and no id repeats"
+        "en": "A subclass code has seven digits. All 1,332 records have a seven-digit id, and no id repeats"
       },
       "provenance": "official",
       "sources": [
@@ -76,7 +76,7 @@
       "id": "cnae.R3",
       "text": {
         "pt-BR": "`parse` devolve os sete dígitos. Tira os espaços em qualquer posição (C-NORM-3) e aceita os sete dígitos ou a forma impressa `NNNN-N/NN`, devolvendo os sete dígitos dela. Outra máscara, como `NN.NN-N-NN`, é recusada (DEC-123, DEC-155)",
-        "en": "`parse` returns the seven digits. It removes the spaces at any position (C-NORM-3), then accepts the seven digits or the printed form `NNNN-N/NN`, returning its seven digits. Another mask, such as `NN.NN-N-NN`, is refused (DEC-123, DEC-155)"
+        "en": "`parse` returns the seven digits. It removes the spaces at any position (C-NORM-3), then accepts seven digits or the printed form `NNNN-N/NN`, returning its seven digits. Another mask, such as `NN.NN-N-NN`, is refused (DEC-123, DEC-155)"
       },
       "provenance": "official",
       "sources": [

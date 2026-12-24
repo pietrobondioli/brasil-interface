@@ -59,7 +59,7 @@
       "id": "passport.R1",
       "text": {
         "pt-BR": "Depois da normalização, o número tem 8 caracteres, com seis dígitos nas posições 3 a 8. Outros tamanhos e outras posições de dígito são inválidos",
-        "en": "After normalisation the number has 8 characters, with six digits in places 3 to 8"
+        "en": "After normalisation the number has 8 characters, with six digits in places 3 to 8. Other lengths and other digit places are invalid"
       },
       "provenance": "official",
       "sources": [
@@ -74,7 +74,7 @@
       "id": "passport.R2",
       "text": {
         "pt-BR": "Só se R1 vale: as letras nas posições 1 e 2 são ASCII `A` a `Z`. Qualquer outro caractere nessas posições (símbolo, quebra de linha, dígito, letra acentuada) dá R2",
-        "en": "Only if R1 holds: the letters in places 1 and 2 are ASCII A to Z. Any other character in those places (a symbol, a newline, a digit, an accented letter) gives R2"
+        "en": "Only if R1 holds: the letters in places 1 and 2 are ASCII `A` to `Z`. Any other character in those places (a symbol, a newline, a digit, an accented letter) gives R2"
       },
       "provenance": "consensus",
       "sources": [
@@ -131,7 +131,7 @@
       "id": "passport.R7",
       "text": {
         "pt-BR": "`generate` sorteia duas letras de `A` a `Z` e seis dígitos. O valor gerado sempre passa em `isValid`",
-        "en": "`generate` draws two letters from A to Z and six digits. The generated value always passes `isValid`"
+        "en": "`generate` draws two letters from `A` to `Z` and six digits. The generated value always passes `isValid`"
       },
       "provenance": "convention",
       "sources": []

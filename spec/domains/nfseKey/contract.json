@@ -146,7 +146,7 @@
       "id": "nfseKey.R7",
       "text": {
         "pt-BR": "As posições 41-45 (série da DPS) são `A`-`Z` ou `0`-`9` ASCII. Aceitam-se letras porque o tipo não está no texto lido (ponto em aberto 2). Por isso uma chave de antes da NT 009 v1.02 (código aleatório de 9 dígitos em 41-49) é aceita",
-        "en": "Positions 41-45 (DPS series) are ASCII `A`-`Z` or `0`-`9`. Letters are accepted because the type is not in the text read (open point 2). A key from before NT 009 v1.02 (a 9-digit random code in 41-49) is therefore accepted"
+        "en": "Positions 41-45 (series of the DPS) are ASCII `A`-`Z` or `0`-`9`. Letters are accepted because the type is not in the text read (open point 2). A key from before NT 009 v1.02 (a 9-digit random code in 41-49) is therefore accepted"
       },
       "provenance": "convention",
       "sources": []

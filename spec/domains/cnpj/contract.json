@@ -264,7 +264,7 @@
       "id": "cnpj.R12",
       "text": {
         "pt-BR": "`getInfo` separa um valor válido em `root` (posições 1-8), `branch` (posições 9-12) e `checkDigits` (posições 13-14). Raiz e ordem podem ter letras. O resultado não tem campo de UF nem de natureza jurídica. Valor que falha R1-R3 dá `invalid_input`; DV errado dá `invalid_check_digit` (C-SIG-6)",
-        "en": "`getInfo` splits a valid value into `root` (positions 1-8), `branch` (positions 9-12) and `checkDigits` (positions 13-14). Root and branch may contain letters. The result has no UF or legal-nature field"
+        "en": "`getInfo` splits a valid value into `root` (positions 1-8), `branch` (positions 9-12) and `checkDigits` (positions 13-14). Root and branch may contain letters. The result has no UF or legal-nature field. A value that fails R1-R3 gives `invalid_input`; a wrong check digit gives `invalid_check_digit` (C-SIG-6)"
       },
       "provenance": "consensus",
       "sources": [

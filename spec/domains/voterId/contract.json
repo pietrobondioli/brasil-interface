@@ -107,7 +107,7 @@
       "id": "voterId.R1",
       "text": {
         "pt-BR": "A forma canônica tem 12 dígitos: posições 1-8 são a sequência, 9-10 são o código da UF, 11-12 são os dígitos verificadores DV1 e DV2. Os textos do TSE definem \"até 12 algarismos\" (desprezando zeros à esquerda da sequência na emissão); exigir exatamente 12 dígitos é escolha desta spec. Qualquer outro tamanho é inválido (exceto a espera de R9)",
-        "en": "The canonical form is 12 digits: positions 1-8 are the sequence, 9-10 are the UF code, 11-12 are the check digits DV1 and DV2. Any other length is invalid (except the hold in R9)"
+        "en": "The canonical form is 12 digits: positions 1-8 are the sequence, 9-10 are the UF code, 11-12 are the check digits DV1 and DV2. TSE texts define \"up to 12 digits\" (dropping leading zeros of the sequence at issue); requiring exactly 12 digits is a choice of this spec. Any other length is invalid (except the hold in R9)"
       },
       "provenance": "consensus",
       "sources": [
@@ -136,7 +136,7 @@
       "id": "voterId.R3",
       "text": {
         "pt-BR": "O código da UF (posições 9-10) indica a UF de emissão. Códigos válidos: 01 SP, 02 MG, 03 RJ, 04 RS, 05 BA, 06 PR, 07 CE, 08 PE, 09 SC, 10 GO, 11 MA, 12 PB, 13 PA, 14 ES, 15 PI, 16 RN, 17 AL, 18 MT, 19 MS, 20 DF, 21 SE, 22 AM, 23 RO, 24 AC, 25 AP, 26 RR, 27 TO, 28 Exterior (siglas nossas; os textos do TSE listam os nomes e \"Exterior (ZZ)\")",
-        "en": "The UF code (positions 9-10) names the UF of issue. Valid codes: 01 SP, 02 MG, 03 RJ, 04 RS, 05 BA, 06 PR, 07 CE, 08 PE, 09 SC, 10 GO, 11 MA, 12 PB, 13 PA, 14 ES, 15 PI, 16 RN, 17 AL, 18 MT, 19 MS, 20 DF, 21 SE, 22 AM, 23 RO, 24 AC, 25 AP, 26 RR, 27 TO, 28 Exterior"
+        "en": "The UF code (positions 9-10) names the UF of issue. Valid codes: 01 SP, 02 MG, 03 RJ, 04 RS, 05 BA, 06 PR, 07 CE, 08 PE, 09 SC, 10 GO, 11 MA, 12 PB, 13 PA, 14 ES, 15 PI, 16 RN, 17 AL, 18 MT, 19 MS, 20 DF, 21 SE, 22 AM, 23 RO, 24 AC, 25 AP, 26 RR, 27 TO, 28 Exterior (our abbreviations; TSE texts list the names and \"Exterior (ZZ)\")"
       },
       "provenance": "consensus",
       "sources": [
@@ -166,7 +166,7 @@
       "id": "voterId.R5",
       "text": {
         "pt-BR": "DV1 (posição 11): s1 = Σ d[i] × (i + 1) para i = 1..8 (pesos 2, 3, …, 9 nas posições sequenciais 1-8). r1 = s1 mod 11. dv1 = mapa(r1, UF) da R7. Os textos do TSE confirmam só \"Módulo 11\" sobre o número sequencial; os pesos 2..9 são consenso da comunidade (`dr-a4`)",
-        "en": "DV1 (position 11): s1 = Σ d[i] × (i + 1) for i = 1..8 (weights 2, 3, …, 9 on sequence positions 1-8). r1 = s1 mod 11. dv1 = map(r1, UF) from R7"
+        "en": "DV1 (position 11): s1 = Σ d[i] × (i + 1) for i = 1..8 (weights 2, 3, …, 9 on sequence positions 1-8). r1 = s1 mod 11. dv1 = map(r1, UF) from R7. TSE texts confirm only \"Módulo 11\" over the sequence; weights 2..9 are community consensus (`dr-a4`)"
       },
       "provenance": "consensus",
       "sources": [
@@ -240,7 +240,7 @@
       "id": "voterId.R6",
       "text": {
         "pt-BR": "DV2 (posição 12): s2 = 7 × d9 + 8 × d10 + 9 × dv1, em que d9 e d10 são os dígitos da UF e dv1 é o dígito DV1 como está escrito. r2 = s2 mod 11. dv2 = mapa(r2, UF) da R7. Os textos do TSE confirmam só \"Módulo 11\" sobre UF + DV1; os pesos 7, 8, 9 são consenso da comunidade (`dr-a4`). Este documento lê o dv1 como escrito, também no modo permissivo (ponto em aberto 5)",
-        "en": "DV2 (position 12): s2 = 7 × d9 + 8 × d10 + 9 × dv1, where d9 and d10 are the UF digits and dv1 is the DV1 digit as written. r2 = s2 mod 11. dv2 = map(r2, UF) from R7. This doc reads dv1 as written, also in permissive mode (open point 5)"
+        "en": "DV2 (position 12): s2 = 7 × d9 + 8 × d10 + 9 × dv1, where d9 and d10 are the UF digits and dv1 is the DV1 digit as written. r2 = s2 mod 11. dv2 = map(r2, UF) from R7. TSE texts confirm only \"Módulo 11\" over UF + DV1; weights 7, 8, 9 are community consensus (`dr-a4`). This doc reads dv1 as written, also in permissive mode (open point 5)"
       },
       "provenance": "consensus",
       "sources": [
@@ -299,7 +299,7 @@
       "id": "voterId.R7",
       "text": {
         "pt-BR": "Mapa de restos, usado para DV1 e DV2 (tabela abaixo). O resto 10 dá 0. O resto 0 dá 0, exceto para UF 01 e 02 (SP e MG): o estrito aceita só 1, o permissivo aceita 0 ou 1. Os outros restos dão o próprio resto. Nenhum texto do TSE traz este mapa nem a regra SP/MG (dizem só \"Módulo 11\"); é consenso da comunidade (`dr-a4`)",
-        "en": "Remainder map, used for DV1 and DV2 (table below). Remainder 10 gives 0. Remainder 0 gives 0, except for UF 01 and 02 (SP and MG): strict gives 1 only, permissive accepts 0 or 1. Other remainders give the remainder itself"
+        "en": "Remainder map, used for DV1 and DV2 (table below). Remainder 10 gives 0. Remainder 0 gives 0, except for UF 01 and 02 (SP and MG): strict gives 1 only, permissive accepts 0 or 1. Other remainders give the remainder itself. Neither TSE text contains this map or the SP/MG rule (they say only \"Módulo 11\"); it is community consensus (`dr-a4`)"
       },
       "provenance": "consensus",
       "sources": [

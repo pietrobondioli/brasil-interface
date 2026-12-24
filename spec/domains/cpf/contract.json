@@ -181,7 +181,7 @@
       "id": "cpf.R6",
       "text": {
         "pt-BR": "A posição 9 é a região fiscal que emitiu o CPF. É só informação e nunca torna um CPF inválido. `fiscalRegion` é o próprio dígito (`0` é a 10ª região). `states` lista as UFs da região só quando uma fonte as confirma; os dígitos 5 a 8 dão `states: []` (DEC-76)",
-        "en": "Position 9 is the fiscal region that issued the CPF. It is information only and never makes a CPF invalid"
+        "en": "Position 9 is the fiscal region that issued the CPF. It is information only and never makes a CPF invalid. `fiscalRegion` is the digit itself (`0` is the 10th region). `states` lists the UFs of the region only where a source confirms them; digits 5 to 8 give `states: []` (DEC-76)"
       },
       "provenance": "consensus",
       "sources": [

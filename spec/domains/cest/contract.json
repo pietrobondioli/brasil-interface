@@ -53,7 +53,7 @@
       "id": "cest.R1",
       "text": {
         "pt-BR": "Depois da normalização, o valor tem 7 dígitos ASCII",
-        "en": "After normalisation the value has 7 ASCII digits"
+        "en": "After normalisation, the value has 7 ASCII digits"
       },
       "provenance": "official",
       "sources": [
@@ -107,7 +107,7 @@
       "id": "cest.R5",
       "text": {
         "pt-BR": "`isValid` é verdadeiro quando o código passa em R1, R2 e R4 e é um item vigente em `spec/data/cest.json` (CEST, ANEXO, ITEM, NCM, DESCRICAO) na data da tabela, que é a data de leitura da fonte (22/12/2026). Para outra data, a fonte precisa ser lida nessa data. Uma linha está vigente quando não é REVOGADO, não é texto anterior e, se tem nota, o período da nota inclui a data (início até a data; fim depois da data, se houver). Texto anterior são as notas \"Redação original\", \"Redação anterior\" e \"sem efeitos\", e as linhas em cor de texto superado sem nota. \"Nova redação\", \"Redação dada\", \"Acrescido\" e \"Redação acrescida\" valem quando o período inclui a data; a nota vence a cor. Revogado: uma linha com REVOGADO e nota que começa com \"Revogado\" está revogada. Não está em vigor, qualquer que seja a data ou outra nota. Retificação: as cinco linhas do Anexo XXIX com \"onde se lê\" e \"leia-se\" (2018) repetem os itens 6 e 7 do Anexo XXVII, substituídos pelas notas de 150/20, e ficam fora de vigor. Um leitor literal contaria quatro delas e somaria itens extras a `get` de 03.006.00 e 03.007.00",
-        "en": "`isValid` is true when the code passes R1, R2 and R4 and is an item in force in `spec/data/cest.json` (CEST, ANEXO, ITEM, NCM, DESCRICAO) on the table's date, which is the read date of the source (22/12/2026). For another date, the source must be read on that date. A row is in force when it is not REVOGADO, is not prior text and, if it has a note, the note's period includes the date (from its start to the date, and from the date to its end, when there is one). Prior text is the notes \"Redação original\", \"Redação anterior\" and \"sem efeitos\", and the rows in the superseded colour with no note. \"Nova redação\", \"Redação dada\", \"Acrescido\" and \"Redação acrescida\" count when their period includes the date; the note beats the colour. Revoked: a row with REVOGADO and a note that starts with \"Revogado\" is revoked. It is not in force, whatever the date or other note. Errata: the five rows of Annex XXIX with \"onde se lê\" and \"leia-se\" (2018) repeat items 6 and 7 of Annex XXVII, replaced by the notes of 150/20, and are not in force. A literal reader of R5 would count four of them and add extra items to `get` for 03.006.00 and 03.007.00"
+        "en": "`isValid` is true when the code passes R1, R2 and R4 and is an item in force in `spec/data/cest.json` (CEST, ANEXO, ITEM, NCM, DESCRICAO) on the table's date, which is the read date of the source (22/12/2026). For another date, the source must be read on that date. A row is in force when it is not REVOGADO, is not prior text and, if it has a note, the note's period includes the date (from its start to the date, and from the date to its end, when there is one). Prior text is the notes \"Redação original\", \"Redação anterior\" and \"sem efeitos\", and the rows in the superseded colour with no note. \"Nova redação\", \"Redação dada\", \"Acrescido\" and \"Redação acrescida\" count when their period includes the date; the note beats the colour. Revoked: a row marked REVOGADO with a note that starts with \"Revogado\" is revoked. It is not in force, whatever the date or other note. Errata: the five rows of Annex XXIX with \"onde se lê\" and \"leia-se\" (2018) repeat items 6 and 7 of Annex XXVII, replaced by the notes of 150/20, and are not in force. A literal reader of R5 would count four of them and add extra items to `get` for 03.006.00 and 03.007.00"
       },
       "provenance": "official",
       "sources": [
@@ -137,7 +137,7 @@
       "id": "cest.R7",
       "text": {
         "pt-BR": "`format` devolve `SS.III.SS` a partir de um valor que satisfaz R1 e R3. Não confere R4 e R5 (C-SIG-2)",
-        "en": "`format` returns `SS.III.SS` from a value that satisfies R1 and R3. It does not check the list of segments or the items in force (C-SIG-2)"
+        "en": "`format` returns `SS.III.SS` from a value that satisfies R1 and R3. It does not check R4 and R5 (C-SIG-2)"
       },
       "provenance": "official",
       "sources": [
@@ -152,7 +152,7 @@
       "id": "cest.R8",
       "text": {
         "pt-BR": "`parse` devolve a forma canônica (7 dígitos) de um valor que satisfaz R1 e R3. Não confere R4 e R5 (C-SIG-2)",
-        "en": "`parse` returns the canonical form (7 digits) of a value that satisfies R1 and R3. It does not check the list of segments or the items in force (C-SIG-2)"
+        "en": "`parse` returns the canonical form (7 digits) of a value that satisfies R1 and R3. It does not check R4 and R5 (C-SIG-2)"
       },
       "provenance": "convention",
       "sources": []
