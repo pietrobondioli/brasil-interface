@@ -77,15 +77,11 @@ final class Readers
     }
 
     /** @param array<mixed> $given */
-    public static function requiredField(string $fn, array $given, string $name, string $rule): string
+    public static function requiredField(array $given, string $name): ?string
     {
         $value = $given[$name] ?? null;
 
-        if (is_string($value)) {
-            return $value;
-        }
-
-        throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $name, $rule, "bad {$name}");
+        return is_string($value) ? $value : null;
     }
 
     /** @param array<mixed> $given */

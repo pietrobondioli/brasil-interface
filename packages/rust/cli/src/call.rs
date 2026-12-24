@@ -338,10 +338,12 @@ impl Fields<'_> {
         })
     }
 
-    /// A string field.
-    pub fn required(&self, name: &str) -> Result<String, Failure> {
-        let text = self.optional(name)?;
-        text.ok_or_else(|| self.refuse(name, "pixCode.R34", format!("missing field {name}")))
+    /// A string field, `None` when it is absent or not text. The library refuses it in its order.
+    pub fn required(&self, name: &str) -> Option<String> {
+        self.fields
+            .get(name)
+            .and_then(Value::as_str)
+            .map(str::to_owned)
     }
 
     /// A string field, `None` when it is absent or null.

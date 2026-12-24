@@ -281,7 +281,7 @@ def test_record_helper_wraps_a_long_helper_one_field_per_line() -> None:
     assert lines[2] == "  const keys = ["
     assert lines[3] == "    'field0',"
     assert "  return demo.Info(" in lines
-    assert lines[lines.index("  return demo.Info(") + 1] == "    field0: readField(r, 'field0', fn),"
+    assert lines[lines.index("  return demo.Info(") + 1] == "    field0: readRequired(r, 'field0'),"
     assert lines[-3:] == ["  );", "}", ""]
 
 

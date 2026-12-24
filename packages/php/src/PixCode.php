@@ -91,7 +91,11 @@ final class PixCode
     public static function build(PixCodeInput $fields): string
     {
         self::checkFields($fields);
-        $pix = self::tlv('00', self::GUI) . self::tlv('01', $fields->pixKey)
+        // checkFields refused a null required field, so these are text.
+        $pixKey = (string) $fields->pixKey;
+        $merchantName = (string) $fields->merchantName;
+        $merchantCity = (string) $fields->merchantCity;
+        $pix = self::tlv('00', self::GUI) . self::tlv('01', $pixKey)
             . ($fields->description === null ? '' : self::tlv('02', $fields->description));
         if (\strlen($pix) > self::MAX_TEMPLATE) {
             throw BrasilInterfaceException::badArgument('pixCode.build', 'description', 'pixCode.R16', 'bad description');
@@ -103,8 +107,8 @@ final class PixCode
             self::tlv('53', '986'),
             $fields->amount === null ? '' : self::tlv('54', $fields->amount),
             self::tlv('58', 'BR'),
-            self::tlv('59', $fields->merchantName),
-            self::tlv('60', $fields->merchantCity),
+            self::tlv('59', $merchantName),
+            self::tlv('60', $merchantCity),
             self::tlv('62', self::tlv('05', $fields->txid ?? self::NO_TXID)),
             '6304',
         ]);
@@ -324,7 +328,7 @@ final class PixCode
         return $written ? 'pixCode.R22' : 'pixCode.R21';
     }
 
-    /** Every field of build() keeps its rule, in the order of the fields, and a null field is absent (R2, R15, R20 to R25, R33, R34). */
+    /** Every field of build() keeps its rule, in the order of the fields. A null required field is R34; a null optional field is absent (R2, R15, R20 to R25, R33, R34). */
     private static function checkFields(PixCodeInput $fields): void
     {
         $values = [
@@ -337,6 +341,9 @@ final class PixCode
         ];
         foreach ($values as $name => $value) {
             if ($value === null) {
+                if (\in_array($name, ['pixKey', 'merchantName', 'merchantCity'], true)) {
+                    throw BrasilInterfaceException::badArgument('pixCode.build', $name, 'pixCode.R34', "bad {$name}");
+                }
                 continue;
             }
             $rule = self::fieldRule($name, $value);

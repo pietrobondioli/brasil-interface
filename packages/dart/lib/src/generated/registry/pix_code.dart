@@ -43,9 +43,9 @@ pix_code.PixCodeInput _pixCodeInput(Object? value, String fn) {
     }
   }
   return pix_code.PixCodeInput(
-    pixKey: readField(r, 'pixKey', fn),
-    merchantName: readField(r, 'merchantName', fn),
-    merchantCity: readField(r, 'merchantCity', fn),
+    pixKey: readRequired(r, 'pixKey'),
+    merchantName: readRequired(r, 'merchantName'),
+    merchantCity: readRequired(r, 'merchantCity'),
     amount: readField(r, 'amount', fn),
     txid: readField(r, 'txid', fn),
     description: readField(r, 'description', fn),

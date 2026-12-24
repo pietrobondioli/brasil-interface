@@ -53,9 +53,9 @@ final class PixCodeRegistry
         }
 
         return new \BrasilInterface\PixCodeInput(
-            pixKey: \BrasilInterface\Generated\Readers::requiredField($fn, $given, 'pixKey', 'pixCode.R34'),
-            merchantName: \BrasilInterface\Generated\Readers::requiredField($fn, $given, 'merchantName', 'pixCode.R34'),
-            merchantCity: \BrasilInterface\Generated\Readers::requiredField($fn, $given, 'merchantCity', 'pixCode.R34'),
+            pixKey: \BrasilInterface\Generated\Readers::requiredField($given, 'pixKey'),
+            merchantName: \BrasilInterface\Generated\Readers::requiredField($given, 'merchantName'),
+            merchantCity: \BrasilInterface\Generated\Readers::requiredField($given, 'merchantCity'),
             amount: \BrasilInterface\Generated\Readers::optionalField($fn, $given, 'amount', 'pixCode.R34'),
             txid: \BrasilInterface\Generated\Readers::optionalField($fn, $given, 'txid', 'pixCode.R34'),
             description: \BrasilInterface\Generated\Readers::optionalField($fn, $given, 'description', 'pixCode.R34'),

@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.regex.Pattern;
 import org.jspecify.annotations.Nullable;
@@ -52,9 +53,9 @@ public final class PixCode {
 
   /** The fields of a static payload, as {@link #build(PixCodeInput)} takes them. */
   public record PixCodeInput(
-      String pixKey,
-      String merchantName,
-      String merchantCity,
+      @Nullable String pixKey,
+      @Nullable String merchantName,
+      @Nullable String merchantCity,
       Optional<String> amount,
       Optional<String> txid,
       Optional<String> description) {}
@@ -103,10 +104,11 @@ public final class PixCode {
    */
   public static String build(PixCodeInput fields) {
     checkFields(fields);
+    String pixKey = Objects.requireNonNull(fields.pixKey());
+    String merchantName = Objects.requireNonNull(fields.merchantName());
+    String merchantCity = Objects.requireNonNull(fields.merchantCity());
     String pix =
-        tlv("00", GUI)
-            + tlv("01", fields.pixKey())
-            + fields.description().map(d -> tlv("02", d)).orElse("");
+        tlv("00", GUI) + tlv("01", pixKey) + fields.description().map(d -> tlv("02", d)).orElse("");
     if (pix.length() > MAX_TEMPLATE) {
       throw badField("description", "pixCode.R16");
     }
@@ -117,8 +119,8 @@ public final class PixCode {
             + tlv("53", "986")
             + fields.amount().map(a -> tlv("54", a)).orElse("")
             + tlv("58", "BR")
-            + tlv("59", fields.merchantName())
-            + tlv("60", fields.merchantCity())
+            + tlv("59", merchantName)
+            + tlv("60", merchantCity)
             + tlv("62", tlv("05", fields.txid().orElse(NO_TXID)))
             + "6304";
     return body + crc16(body);

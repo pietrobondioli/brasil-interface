@@ -161,19 +161,15 @@ def record_rules(record: str) -> tuple[str, str]:
 
 
 def record_field_readers(p: Package) -> list[str]:
-    """Return the readers of a record's text fields: a field that is not text, or null when required, is refused."""
+    """Return the readers of a record's text fields. A missing or non-text required field is null."""
     error = f"\\{p.ns}\\{p.error}::badArgument"
     return [
         "    /** @param array<mixed> $given */",
-        "    public static function requiredField(string $fn, array $given, string $name, string $rule): string",
+        "    public static function requiredField(array $given, string $name): ?string",
         "    {",
         "        $value = $given[$name] ?? null;",
         "",
-        "        if (is_string($value)) {",
-        "            return $value;",
-        "        }",
-        "",
-        f'        throw {error}($fn, $name, $rule, "bad {{$name}}");',
+        "        return is_string($value) ? $value : null;",
         "    }",
         "",
         "    /** @param array<mixed> $given */",
@@ -196,8 +192,11 @@ def record_lines(p: Package, d: model.Domain, record: str) -> list[str]:
     whole, field = record_rules(record)
     rows: list[str] = []
     for name, t in d.types[record].items():
-        reader = "optionalField" if model.inner(t, "optional") is not None else "requiredField"
-        rows.append(f"            {name}: {shared(p)}::{reader}($fn, $given, '{name}', '{field}'),")
+        if model.inner(t, "optional") is not None:
+            call = f"{shared(p)}::optionalField($fn, $given, '{name}', '{field}')"
+        else:
+            call = f"{shared(p)}::requiredField($given, '{name}')"
+        rows.append(f"            {name}: {call},")
     return [
         f"    private static function {names.camel(record)}(string $fn, string $arg, mixed $json): \\{p.ns}\\{record}",
         "    {",

@@ -78,10 +78,12 @@ final class Adapter {
     return json;
   }
 
-  /** A required text field of a JSON object. One that is missing, null or not text is refused. */
-  static String field(Map<?, ?> json, String fn, String key) {
-    return string(json, fn, key)
-        .orElseThrow(() -> Boundary.invalid(fn, key, RULE_FIELD, key + " is required"));
+  /**
+   * A required text field of a JSON object. One that is missing or not text is null, and the
+   * library refuses it in its field order (C-SIG-12).
+   */
+  static @Nullable String field(Map<?, ?> json, String key) {
+    return json.get(key) instanceof String s ? s : null;
   }
 
   /** An optional text field, or empty when the request leaves it out or sends null. */

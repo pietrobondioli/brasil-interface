@@ -3466,6 +3466,29 @@
       "tags": [
         "dynamic-only"
       ]
+    },
+    {
+      "id": "pixCode.build.0043",
+      "fn": "pixCode.build",
+      "args": [
+        {
+          "pixKey": "a b"
+        }
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "pixCode.R33"
+        }
+      },
+      "rules": [
+        "pixCode.R33",
+        "pixCode.R34"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "pixCode.R34"
+      }
     }
   ]
 }

@@ -8,9 +8,9 @@ namespace BrasilInterface;
 final readonly class PixCodeInput
 {
     public function __construct(
-        public string $pixKey,
-        public string $merchantName,
-        public string $merchantCity,
+        public ?string $pixKey,
+        public ?string $merchantName,
+        public ?string $merchantCity,
         public ?string $amount = null,
         public ?string $txid = null,
         public ?string $description = null,
