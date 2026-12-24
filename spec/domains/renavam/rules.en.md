@@ -46,7 +46,7 @@ The catalog has no `renavam.format` or `renavam.parse`.
 | `renavam.R3` | A 9-digit value is a historical code. Pad it with two zeros on the left to 11 digits (`00` + the 9 digits). Apply R5 to R7 to the padded value. No other padding exists | isValid | `portaria-denatran-27-2013` via `dr-a9` ("preenchidos com dois zeros à esquerda"); C-NORM-7 | consensus | cited |
 | `renavam.R4` | Any other length (10 digits, or more than 11) makes the value invalid | isValid | C-NORM-7 | convention | n/a |
 | `renavam.R5` | s = Σ dᵢ × wᵢ over digits 1 to 10, with weights w = 3, 2, 9, 8, 7, 6, 5, 4, 3, 2. Digit 11 is not in the sum | isValid, generate | `dr-a9`; `portaria-denatran-27-2013` says only "peso 9" | consensus | cited |
-| `renavam.R6` | r = (s × 10) mod 11. DV = 0 if r = 10. Otherwise DV = r. The full map is in the table below | isValid, generate | `dr-a9` | consensus | cited |
+| `renavam.R6` | r = (s × 10) mod 11. DV = 0 if r = 10. Otherwise DV = r | isValid, generate | `dr-a9` | consensus | cited |
 | `renavam.R7` | Digit 11 must equal DV from R6. Otherwise the value is invalid | isValid | `dr-a9` | consensus | cited |
 | `renavam.R8` | generate returns a value that passes R1 and R5 to R7. The 10 base digits are uniform random. Test data only (C-SIG-5) | generate | C-SIG-5 | convention | n/a |
 

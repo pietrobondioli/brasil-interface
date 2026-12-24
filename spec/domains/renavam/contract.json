@@ -113,8 +113,8 @@
     {
       "id": "renavam.R6",
       "text": {
-        "pt-BR": "r = (s × 10) mod 11. DV = 0 se r = 10. Senão DV = r. O mapa completo está na tabela abaixo",
-        "en": "r = (s × 10) mod 11. DV = 0 if r = 10. Otherwise DV = r. The full map is in the table below"
+        "pt-BR": "r = (s × 10) mod 11. DV = 0 se r = 10. Senão DV = r",
+        "en": "r = (s × 10) mod 11. DV = 0 if r = 10. Otherwise DV = r"
       },
       "provenance": "consensus",
       "sources": [

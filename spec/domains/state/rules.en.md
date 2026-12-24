@@ -50,7 +50,7 @@ Records (the same field names in every language, after the contract is generated
 
 | Id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `state.R1` | The 27 UFs (26 states and the DF) have an IBGE code, an abbreviation and a name as in the UF table below | list, getByIbgeCode, getNameByCode, getCodeByName, listByRegion | `ibge-localidades-api` (fields `id` and `sigla`) | official | read |
+| `state.R1` | The 27 UFs (26 states and the DF) have an IBGE code, an abbreviation and a name as in `data.states` | list, getByIbgeCode, getNameByCode, getCodeByName, listByRegion | `ibge-localidades-api` (fields `id` and `sigla`) | official | read |
 | `state.R2` | The name of each UF is the `nome` field of the IBGE API, with accents and title case | getNameByCode, getCodeByName, list, listByRegion | `ibge-localidades-api` (field `nome`) | official | read |
 | `state.R3` | There are five regions: `N` (Norte), `NE` (Nordeste), `SE` (Sudeste), `S` (Sul) and `CO` (Centro-Oeste). Each UF belongs to one region | getRegions, listByRegion, list, getByIbgeCode | `ibge-localidades-api` (field `regiao`) | official | read |
 | `state.R4` | A code that is not 2 digits, or that has no row in the table (for example `3`, `SP`, `99`), returns none. It never raises an error because of the key (C-NULL-1) | getByIbgeCode, getNameByCode | C-NULL-1 | convention | n/a |
