@@ -901,7 +901,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "areaCode.R1"
     }
    },
    "rules": [
@@ -921,7 +922,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "areaCode.R1"
     }
    },
    "rules": [

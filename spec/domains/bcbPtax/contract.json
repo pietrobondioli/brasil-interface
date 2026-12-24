@@ -818,7 +818,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "bcbPtax.R1"
         }
       },
       "rules": [

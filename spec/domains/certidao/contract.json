@@ -1151,7 +1151,7 @@
       "expect": {
         "error": {
           "kind": "invalid_input",
-          "rule": "certidao.R1"
+          "rule": "certidao.R2"
         }
       },
       "rules": [

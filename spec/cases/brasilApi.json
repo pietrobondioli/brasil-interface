@@ -181,7 +181,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "brasilApi.R3"
     }
    },
    "rules": [
@@ -202,7 +203,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "brasilApi.R3"
     }
    },
    "rules": [
@@ -511,7 +513,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "brasilApi.R6"
     }
    },
    "rules": [
@@ -532,7 +535,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "brasilApi.R6"
     }
    },
    "rules": [
@@ -1818,7 +1822,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "brasilApi.R11"
     }
    },
    "rules": [
@@ -1839,7 +1844,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "brasilApi.R11"
     }
    },
    "rules": [
@@ -1982,7 +1988,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "brasilApi.R13"
     }
    },
    "rules": [
@@ -2003,7 +2010,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "brasilApi.R13"
     }
    },
    "rules": [
@@ -2229,7 +2237,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "brasilApi.R16"
     }
    },
    "rules": [
@@ -2250,7 +2259,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "brasilApi.R16"
     }
    },
    "rules": [
@@ -2271,7 +2281,8 @@
    "options": {},
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "brasilApi.R16"
     }
    },
    "rules": [
