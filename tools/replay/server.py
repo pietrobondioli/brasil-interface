@@ -11,7 +11,7 @@ Fixtures are spec/domains/<domain>/fixtures/<name>.json, and the `fixtures` of t
 error replies no recording shows. Those also use two forms the spec fixtures do not have:
 - response {"close": true} drops the connection with no reply; {"delay": 2, ...} replies after 2 seconds;
 - response {"raw": {"head": hex, "fill": hex, "count": n, "tail": hex}} sends bytes no text body can carry
-  (invalid UTF-8) or a body over 10 MiB: the head, n copies of the fill byte, then the tail;
+  (invalid UTF-8) or a body over 32 MiB: the head, n copies of the fill byte, then the tail;
 - the header value "http-date+30" becomes the HTTP date 30 seconds from now, "rfc850-date+30" and "asctime-date+30"
   the same date in the two old formats of RFC 9110.
 

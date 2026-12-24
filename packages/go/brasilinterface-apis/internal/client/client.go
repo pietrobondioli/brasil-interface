@@ -26,7 +26,7 @@ const (
 	defaultTimeout = 10 * time.Second
 	longestTimeout = 365 * 24 * time.Hour // the HTTP client adds the timeout to a clock; a longer one overflows
 	userAgent      = "brasil-interface/0.1.0"
-	maxBody        = 10 << 20  // bytes of a 2xx or 404 body, before decoding (DEC-340)
+	maxBody        = 32 << 20  // bytes of a 2xx or 404 body, after any gzip the HTTP library undoes (DEC-340)
 	maxWait        = 1<<31 - 1 // seconds: the largest Retry-After wait (DEC-343)
 )
 
@@ -284,14 +284,14 @@ func (c *Client) reply(resp *http.Response) (Reply, bool, error) {
 	}
 }
 
-// readReply reads the body of a 2xx or 404 reply. It is at most 10 MiB and must be UTF-8 (DEC-340, DEC-341).
+// readReply reads the body of a 2xx or 404 reply. It is at most 32 MiB and must be UTF-8 (DEC-340, DEC-341).
 func (c *Client) readReply(resp *http.Response) (Reply, bool, error) {
 	body, err := io.ReadAll(io.LimitReader(resp.Body, maxBody+1))
 	switch {
 	case err != nil:
 		return Reply{}, true, c.noReply(err)
 	case len(body) > maxBody:
-		return Reply{}, false, c.Error(apis.KindUpstream, "C-ERR-2", "the body is over 10 MiB")
+		return Reply{}, false, c.Error(apis.KindUpstream, "C-ERR-2", "the body is over 32 MiB")
 	case !utf8.Valid(body):
 		return Reply{}, false, c.Error(apis.KindUpstream, "C-ERR-2", "the body is not UTF-8")
 	}

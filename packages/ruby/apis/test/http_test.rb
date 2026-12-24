@@ -182,7 +182,7 @@ class ApisHttpTest < Minitest::Test
     server&.close
   end
 
-  BODY_LIMIT = 10_485_760 # DEC-340: a 2xx or 404 body over 10 MiB, before decoding, is upstream
+  BODY_LIMIT = 33_554_432 # DEC-340: a 2xx or 404 body over 32 MiB, after any gzip the HTTP library undoes, is upstream
 
   def raw(status, body)
     "HTTP/1.1 #{status}\r\nContent-Length: #{body.bytesize}\r\nConnection: close\r\n\r\n#{body}".b
@@ -198,8 +198,25 @@ class ApisHttpTest < Minitest::Test
     assert_operator Time.now - started, :<, 1
   end
 
-  def test_a_2xx_or_404_body_over_10_mib_is_upstream_without_retry # DEC-340
-    big = "[" + ("0" * BODY_LIMIT) + "]"
+  def test_a_valid_json_reply_of_11_mib_is_returned_in_full # DEC-340
+    list = ["a" * (11 * 1024 * 1024)]
+    with_server(raw("200 OK", JSON.generate(list))) do |base|
+      body = Http.get_json(Http.client("f", base), "/x")
+
+      assert_equal list, body
+    end
+  end
+
+  def test_a_2xx_body_of_exactly_32_mib_is_read # DEC-340
+    with_server(raw("200 OK", "[" + (" " * (BODY_LIMIT - 2)) + "]")) do |base|
+      assert_equal [], Http.get_json(Http.client("f", base), "/x")
+    end
+  end
+
+  def test_a_2xx_or_404_body_one_byte_over_32_mib_is_upstream_without_retry # DEC-340
+    big = "[" + ("0" * (BODY_LIMIT - 1)) + "]"
+
+    assert_equal BODY_LIMIT + 1, big.bytesize
     [raw("200 OK", big), raw("404 Not Found", big)].each do |reply|
       started = Time.now
       with_server(reply) do |base|

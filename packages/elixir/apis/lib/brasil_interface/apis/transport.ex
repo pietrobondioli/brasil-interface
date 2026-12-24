@@ -10,11 +10,11 @@ defmodule BrasilInterface.Apis.Transport do
   alias BrasilInterface.Apis.Http
 
   # DEC-340: a 2xx or 404 body is read up to this many bytes, and must be UTF-8 (DEC-341).
-  @max_body 10 * 1024 * 1024
-  # DEC-370: the kernel receive buffer of a connection. Without a limit one read can hand Mint a few MB of a
-  # chunked body, and each of its chunks becomes a response term (100 bytes or more): 243 MiB for 1 MB in
-  # 1-byte chunks. With this limit a read holds about 128 KiB, and the same body peaks at 7 to 15 MiB.
-  @recbuf 65_536
+  @max_body 32 * 1024 * 1024
+  # DEC-370: the kernel receive buffer of a connection (Linux doubles it). It sets the TCP window, so an 11 MiB
+  # body on a 100 ms link takes 5 s with 160 KiB and 13 s with 64 KiB. It also caps the response terms one read
+  # makes: without a limit 1 MB in 1-byte chunks peaks at 147 MiB, and at 160 KiB about 26 MiB.
+  @recbuf 163_840
   # DEC-348: chars the transport refuses in a base URL, and a % not starting an escape.
   @refused ~r/["<>\\^`{|}\[\]]|%(?![0-9A-Fa-f]{2})/
 
@@ -213,7 +213,7 @@ defmodule BrasilInterface.Apis.Transport do
 
   defp response({:data, _ref, piece}, client, {:body, code, text}) do
     if byte_size(text) + byte_size(piece) > @max_body,
-      do: {:done, {:error, broken(client, "reply body is over 10 MiB")}},
+      do: {:done, {:error, broken(client, "reply body is over 32 MiB")}},
       else: {:more, {:body, code, text <> piece}}
   end
 
