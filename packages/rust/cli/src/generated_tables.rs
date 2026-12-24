@@ -19,7 +19,7 @@ pub static DATA_TABLES: &[DataTable] = &[
         data_version: "2026-12-20",
         licence: "ODbL 1.0 (BCB ParticipantesSTR.csv; the notice travels with the data, DEC-66)",
         sources: &[("bcb-participantes-str", "ParticipantesSTR.csv, 474 data rows (UTF-8 with BOM), sorted by ISPB; Número_Código n/a and 0 become null (DEC-110)")],
-        notice: None,
+        notice: Some(include_str!("../../core/banks.NOTICE.md")),
         columns: &["ispb", "shortName", "code", "participatesInCompe", "mainAccess", "fullName", "startDate"],
         rows: banks_rows,
     },

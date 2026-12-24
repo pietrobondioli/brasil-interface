@@ -120,6 +120,58 @@ fn a_broken_file_exits_2_and_prints_nothing() -> TestResult {
 }
 
 #[test]
+fn a_column_named_twice_in_the_header_exits_2_and_prints_nothing() -> TestResult {
+    let csv = format!("cpf,x,cpf\n{CPF},1,{CPF}\n");
+    let out = batch(&["-", "--column", "cpf"], csv.as_bytes())?;
+    assert_eq!(out.status.code(), Some(2));
+    assert_eq!(out.stdout, Vec::<u8>::new());
+    assert!(String::from_utf8(out.stderr)?.contains("the header has `cpf` more than once"));
+    Ok(())
+}
+
+#[test]
+fn control_characters_in_a_header_are_escaped_in_the_error() -> TestResult {
+    let out = batch(&["-", "--column", "zzz"], b"\x1b]0;t\x07cpf\n123\n")?;
+    assert_eq!(out.status.code(), Some(2));
+    let stderr = String::from_utf8(out.stderr)?;
+    assert!(
+        !stderr.contains('\u{1b}') && !stderr.contains('\u{7}'),
+        "{stderr}"
+    );
+    assert!(stderr.contains("\\u{1b}]0;t\\u{7}cpf"), "{stderr}");
+    Ok(())
+}
+
+/// `pix-code build` over the records of a CSV column.
+fn build_rows(csv: &str) -> std::io::Result<Output> {
+    let mut child = bin()
+        .args(["pix-code", "build", "-", "--column", "payload"])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()?;
+    child
+        .stdin
+        .take()
+        .ok_or_else(|| std::io::Error::other("no stdin"))?
+        .write_all(csv.as_bytes())?;
+    child.wait_with_output()
+}
+
+#[test]
+fn a_key_with_a_line_break_or_control_characters_keeps_one_line_per_row() -> TestResult {
+    // The JSON escapes are written out in the CSV, so the keys themselves hold the characters.
+    let csv = "payload\n{\"a\\nb\":1}\n{\"\\u001b]0;t\\u0007\":1}\n{}\n";
+    let out = build_rows(csv)?;
+    let stdout = String::from_utf8(out.stdout)?;
+    assert_eq!(stdout.lines().count(), 3, "{stdout}");
+    assert!(stdout.contains("unknown field a\\u{a}b"), "{stdout}");
+    assert!(!stdout.contains('\u{1b}'), "{stdout}");
+    assert_eq!(out.status.code(), Some(1));
+    Ok(())
+}
+
+#[test]
 fn column_without_a_dash_exits_2() -> TestResult {
     let out = bin()
         .args(["cpf", "is-valid", CPF, "--column", "cpf"])

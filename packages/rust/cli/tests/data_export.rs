@@ -200,6 +200,30 @@ fn an_unknown_table_exits_2_and_names_the_tables() -> TestResult {
 }
 
 #[test]
+fn an_unknown_table_name_is_escaped_on_stderr() -> TestResult {
+    let out = run(&["data", "export", "\u{1b}[31mnope", "--format", "csv"])?;
+    assert_eq!(out.status.code(), Some(2));
+    let stderr = String::from_utf8(out.stderr)?;
+    assert!(!stderr.contains('\u{1b}'), "{stderr}");
+    assert!(
+        stderr.contains("no data table named `\\u{1b}[31mnope`"),
+        "{stderr}"
+    );
+    Ok(())
+}
+
+#[test]
+fn the_banks_notice_goes_with_the_table_in_both_formats() -> TestResult {
+    let json = export_json("banks")?;
+    let notice = json["provenance"]["notice"].as_str().ok_or("no notice")?;
+    assert!(notice.contains("ODbL 1.0"));
+    let out = run(&["data", "export", "banks", "--format", "csv"])?;
+    let stderr = String::from_utf8(out.stderr)?;
+    assert!(stderr.contains("Open Database License 1.0"), "{stderr}");
+    Ok(())
+}
+
+#[test]
 fn export_needs_a_format_and_data_needs_a_subcommand() -> TestResult {
     assert_eq!(run(&["data", "export", "cbo"])?.status.code(), Some(2));
     assert_eq!(
