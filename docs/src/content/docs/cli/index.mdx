@@ -76,6 +76,8 @@ brasili cpf parse 123 --json
 # {"error":{"kind":"invalid_input","function":"cpf.parse","message":"...","rule":"cpf.R1"}}
 ```
 
+Sem `--json`, o texto que vem da entrada sai com os caracteres de controle escritos como `\u{1b}`. A saída em JSON segue as regras do próprio JSON.
+
 ## Processamento em lote via stdin (`-`)
 
 Passe `-` como primeiro argumento para ler uma entrada por linha da entrada padrão (`stdin`). O comando imprime uma linha de resultado para cada linha lida e sai com código `1` se alguma falhar:
