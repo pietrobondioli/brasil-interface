@@ -45,7 +45,7 @@ main() {
       version=$(newest_cli "$tmp/releases.json")
       [ -z "$version" ] || break
       # GitHub gives 100 releases a page, so a shorter page is the last one.
-      [ "$(grep -o '"tag_name"' "$tmp/releases.json" | wc -l | tr -d ' ')" -eq 100 ] || break
+      [ "$(grep -o '"tag_name":' "$tmp/releases.json" | wc -l | tr -d ' ')" -eq 100 ] || break
       page=$((page + 1))
     done
     [ -n "$version" ] || fail "found no brasili release. $pin"
@@ -76,19 +76,31 @@ main() {
   esac
 }
 
-# Prints the version of the newest rust-cli-v<X.Y.Z> release in one page of the release list, or nothing. Each release
-# object holds tag_name, then draft, then prerelease; the grep keeps only those three, so the awk sees one per line.
+# Prints the version of the newest rust-cli-v<X.Y.Z> release in one page of the release list, or nothing. The grep keeps
+# the three keys of each release, one per line, in any order: a key that repeats starts the next release.
 newest_cli() {
   grep -oE '"(tag_name|draft|prerelease)": *("[^"]*"|true|false)' "$1" | awk '
-    /^"tag_name"/ { tag = $0; sub(/^"tag_name": */, "", tag); gsub(/"/, "", tag); draft = 1; pre = 1 }
-    /^"draft"/ { draft = ($0 ~ /true/) }
-    /^"prerelease"/ {
-      pre = ($0 ~ /true/)
-      if (!draft && !pre && tag ~ /^rust-cli-v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/) {
-        sub(/^rust-cli-v/, "", tag)
-        print tag
-        exit
+    function close_release() {
+      if (n == 3 && !draft && !pre && !best && tag ~ /^rust-cli-v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/) {
+        best = tag
       }
+      split("", seen)
+      n = 0
+    }
+    {
+      key = $0; sub(/":.*/, "", key); sub(/^"/, "", key)
+      val = $0; sub(/^[^:]*: */, "", val); gsub(/"/, "", val)
+      if (key in seen) close_release()
+      seen[key] = 1
+      n++
+      if (key == "tag_name") tag = val
+      else if (key == "draft") draft = (val == "true")
+      else pre = (val == "true")
+    }
+    END {
+      close_release()
+      sub(/^rust-cli-v/, "", best)
+      if (best != "") print best
     }'
 }
 

@@ -40,7 +40,7 @@
     if (-not $tag) { throw "brasili: found no brasili release. $pin" }
     $version = $tag.tag_name.Substring('rust-cli-v'.Length)
   }
-  $version = $version.TrimStart('v')
+  $version = $version -replace '^v', ''
   if ($version -cnotmatch "^$semver\z") { throw "brasili: $version is not X.Y.Z, for example 1.0.0" }
   $url = "$releases/download/rust-cli-v$version"
   $archive = 'brasili-x86_64-pc-windows-msvc.zip'

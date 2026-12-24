@@ -25,8 +25,13 @@ from release_guard import (
 
 ROOT = Path(__file__).resolve().parent.parent
 GUARDED = [pkg_id for pkg_id, pkg in PACKAGES.items() if pkg.guard_file is not None]
-VERSION = "0.1.0"  # what every manifest and pin holds today
 SOURCES = [(pkg_id, path, pattern) for pkg_id, sources in MANIFEST_VERSIONS.items() for path, pattern in sources]
+
+
+def version_of(pkg_id: str) -> str:
+    """Return the version the package's own manifests hold. A tag-only package has none, so any version will do."""
+    versions = read_versions(pkg_id, ROOT)
+    return versions[0][1] if versions else "0.1.0"
 
 
 @pytest.fixture
@@ -88,33 +93,33 @@ def test_the_repo_allows_nothing() -> None:
 
 
 @pytest.mark.parametrize("pkg_id", MANIFEST_VERSIONS)
-def test_the_repo_versions_of_a_package_are_one_and_match_the_constant(pkg_id: str) -> None:
-    assert {version for _, version in read_versions(pkg_id, ROOT)} == {VERSION}
+def test_the_repo_versions_of_a_package_agree(pkg_id: str) -> None:
+    assert len({version for _, version in read_versions(pkg_id, ROOT)}) == 1
 
 
 @pytest.mark.parametrize("pkg_id", GUARDED)
 def test_an_allowed_package_with_its_guard_on_is_refused(tree: Path, pkg_id: str) -> None:
     allow(tree, pkg_id)
     with pytest.raises(GuardOnError):
-        check(f"{pkg_id}-v{VERSION}", tree)
+        check(f"{pkg_id}-v{version_of(pkg_id)}", tree)
 
 
 @pytest.mark.parametrize("pkg_id", GUARDED)
 def test_a_guard_off_but_not_allowed_is_refused(tree: Path, pkg_id: str) -> None:
     strip_guard(tree, pkg_id)
     with pytest.raises(NotAllowedError):
-        check(f"{pkg_id}-v{VERSION}", tree)
+        check(f"{pkg_id}-v{version_of(pkg_id)}", tree)
 
 
 @pytest.mark.parametrize("pkg_id", PACKAGES)
 def test_an_allowed_package_with_its_guard_off_and_matching_versions_is_released(tree: Path, pkg_id: str) -> None:
     open_release(tree, pkg_id)
     pkg = PACKAGES[pkg_id]
-    assert check(f"{pkg_id}-v{VERSION}", tree) == {
+    assert check(f"{pkg_id}-v{version_of(pkg_id)}", tree) == {
         "id": pkg_id,
         "registry": pkg.registry,
         "dir": pkg.dir,
-        "version": VERSION,
+        "version": version_of(pkg_id),
     }
 
 
@@ -122,7 +127,7 @@ def test_allowing_java_does_not_release_java_apis(tree: Path) -> None:
     allow(tree, "java")
     strip_guard(tree, "java")
     with pytest.raises(NotAllowedError):
-        check(f"java-apis-v{VERSION}", tree)
+        check(f"java-apis-v{version_of('java-apis')}", tree)
 
 
 @pytest.mark.parametrize(
@@ -152,7 +157,7 @@ def test_a_tag_that_is_not_plain_x_y_z_is_refused(tree: Path, tag: str) -> None:
 def test_an_unknown_id_is_refused(tree: Path) -> None:
     allow(tree, "unknown")
     with pytest.raises(UnknownPackageError):
-        check(f"unknown-v{VERSION}", tree)
+        check("unknown-v1.0.0", tree)
 
 
 @pytest.mark.parametrize(("pkg_id", "path", "pattern"), SOURCES)
@@ -160,7 +165,7 @@ def test_a_manifest_or_pin_with_another_version_is_refused(tree: Path, pkg_id: s
     open_release(tree, pkg_id)
     set_version(tree, path, pattern, "9.9.9")
     with pytest.raises(VersionError):
-        check(f"{pkg_id}-v{VERSION}", tree)
+        check(f"{pkg_id}-v{version_of(pkg_id)}", tree)
 
 
 def test_a_version_line_that_is_not_found_is_refused(tree: Path) -> None:
@@ -168,7 +173,7 @@ def test_a_version_line_that_is_not_found_is_refused(tree: Path) -> None:
     package_json = tree / "packages/ts/package.json"
     package_json.write_text(package_json.read_text(encoding="utf-8").replace('"version"', '"ver"'), encoding="utf-8")
     with pytest.raises(VersionError):
-        check(f"ts-v{VERSION}", tree)
+        check(f"ts-v{version_of('ts')}", tree)
 
 
 def test_a_tag_only_package_takes_any_version(tree: Path) -> None:

@@ -600,12 +600,12 @@ jobs:
           # Only a 404 means there is no published release. Any other error stops the job here.
           grep -q 'HTTP 404' "$RUNNER_TEMP/gh.err" || { cat "$RUNNER_TEMP/gh.err" >&2; exit 1; }
           # Drafts with this tag come from an earlier run of this job. Nobody sees a draft, so they are replaced.
-          drafts=$(gh api --paginate "$repo/releases" --jq ".[] | select(.draft and .tag_name == \"$TAG\") | .id")
+          drafts=$(gh api --paginate "$repo/releases?per_page=100" --jq ".[] | select(.draft and .tag_name == \"$TAG\") | .id")
           for id in $drafts; do gh api -X DELETE "$repo/releases/$id" > /dev/null; done
           gh release create "$TAG" dist/release/* --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
             --title "brasili $VERSION" \
             --notes "Install: https://brasil-interface.com.br/en/cli/ . Check a file: \`gh attestation verify <file> --repo $GITHUB_REPOSITORY\`."
-          id=$(gh api --paginate "$repo/releases" --jq ".[] | select(.draft and .tag_name == \"$TAG\") | .id")
+          id=$(gh api --paginate "$repo/releases?per_page=100" --jq ".[] | select(.draft and .tag_name == \"$TAG\") | .id")
           case "$id" in '' | *[!0-9]*) echo "::error::Expected one draft for $TAG, found: ${id:-none}"; exit 1 ;; esac
           remote=$(gh api "$repo/releases/$id" --jq '.assets[] | "\(.digest) \(.name)"' | sort)
           if [ "$remote" != "$expected" ]; then
