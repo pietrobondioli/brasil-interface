@@ -667,7 +667,9 @@ def expected_rule_errors(name: str, domain: str, cases: list[dict[str, Any]]) ->
     """Return the errors of a case that expects an error of its domain's rule and does not cite that rule."""
     errs: list[str] = []
     for case in cases:
-        rule = (case.get("expect", {}).get("error") or {}).get("rule", "")
+        expect: dict[str, Any] = case.get("expect", {})
+        error: dict[str, Any] = expect.get("error") or {}
+        rule: str = error.get("rule", "")
         if rule.startswith(f"{domain}.R") and rule not in case.get("rules", []):
             errs.append(f"{name}: {case['id']} expects {rule} but its rules do not cite it")
     return errs
