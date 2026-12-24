@@ -44,7 +44,10 @@ final class VoterIdTest extends TestCase
         }
     }
 
-    /** Every pair of check digits for several heads and both modes, against voterId.R5 to R7 written out here. */
+    /**
+     * Every pair of check digits for several heads and both modes, against voterId.R5 to R7 written out here.
+     * Skip-coverage: it runs without the driver; testOneValuePerRemainderAndCheckDigitCase is its covered form.
+     */
     #[Group('skip-coverage')]
     public function testEveryCheckDigitPairFollowsTheRemainderRules(): void
     {
@@ -67,6 +70,48 @@ final class VoterIdTest extends TestCase
         }
     }
 
+    /**
+     * The sweep's rule with one value per UF group, remainder and check digit case: for each remainder of the first
+     * check digit, every digit 0 to 9 of it; for each second-digit remainder, an accepted and a rejected digit.
+     */
+    public function testOneValuePerRemainderAndCheckDigitCase(): void
+    {
+        foreach ([1, 2, 28] as $uf) {
+            $ufDigits = sprintf('%02d', $uf);
+            for ($r1 = 0; $r1 <= 10; $r1++) {
+                $sequence = self::sequence($r1);
+                for ($dv1 = 0; $dv1 < 10; $dv1++) {
+                    $r2 = self::weighted($ufDigits . $dv1, [7, 8, 9]) % 11;
+                    foreach ([Mode::Permissive, Mode::Strict] as $mode) {
+                        $accepted2 = self::accepted($r2, $uf, $mode);
+                        $ok1 = in_array($dv1, self::accepted($r1, $uf, $mode), true);
+                        // An accepted set is one or two digits and never both 8 and 9, so one of them is rejected.
+                        $rejected = in_array(9, $accepted2, true) ? 8 : 9;
+                        foreach ([min($accepted2), $rejected] as $dv2) {
+                            $number = $sequence . $ufDigits . $dv1 . $dv2;
+                            self::assertSame(
+                                $ok1 && in_array($dv2, $accepted2, true),
+                                VoterId::isValid($number, mode: $mode),
+                                $number,
+                            );
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /** The first eight digits, counting up from zero, whose remainder for voterId.R5 is $remainder. */
+    private static function sequence(int $remainder): string
+    {
+        for ($n = 0; ; $n++) {
+            $digits = sprintf('%08d', $n);
+            if (self::weighted($digits, [2, 3, 4, 5, 6, 7, 8, 9]) % 11 === $remainder) {
+                return $digits;
+            }
+        }
+    }
+
     /** @param list<int> $weights */
     private static function weighted(string $digits, array $weights): int
     {
@@ -81,7 +126,7 @@ final class VoterIdTest extends TestCase
     /**
      * voterId.R7: the digits accepted for a remainder.
      *
-     * @return list<int>
+     * @return non-empty-list<int>
      */
     private static function accepted(int $remainder, int $uf, Mode $mode): array
     {

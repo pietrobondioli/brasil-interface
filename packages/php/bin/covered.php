@@ -4,10 +4,10 @@
 // path coverage into build/clover.xml, the file bin/check-coverage.php reads. A shard owns whole units:
 // a test class, or a spec family of a conformance class. The units are dealt out by size.
 //
-// With a directory argument (relative to packages/php), every test runs, skip-coverage ones too, and the
-// merged coverage and JUnit times go where Infection reads them: DIR/coverage-xml/index.xml and DIR/junit.xml
-// (infection --coverage=DIR --skip-initial-tests). Infection's initial run is the whole suite in one process;
-// this is the same run in four.
+// With a directory argument (relative to packages/php), the same covered tests run, and the merged coverage and
+// JUnit times go where Infection reads them: DIR/coverage-xml/index.xml and DIR/junit.xml
+// (infection --coverage=DIR --skip-initial-tests). Infection's initial run is the covered tests in one process;
+// this is the same run in four. Skip-coverage tests are left out of both, so their mutants are judged by the covered tests.
 
 declare(strict_types=1);
 
@@ -122,7 +122,7 @@ $cov = $root . '/build/cov';
 $phpunit = PHP_BINARY . ' -d auto_prepend_file=' . escapeshellarg($root . '/bin/load-src.php')
     . ' ' . escapeshellarg($root . '/vendor/bin/phpunit');
 $run = 'cd ' . escapeshellarg($root) . ' && XDEBUG_MODE=coverage ' . $phpunit;
-$select = $infection === null ? ' --exclude-group skip-coverage' : '';
+$select = ' --exclude-group skip-coverage';
 
 exec($run . ' --list-tests' . $select . ' 2>&1', $listed, $code);
 if ($code !== 0) {

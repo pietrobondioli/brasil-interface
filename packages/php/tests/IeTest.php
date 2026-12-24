@@ -8,6 +8,7 @@ use BrasilInterface\BrasilInterfaceException;
 use BrasilInterface\ErrorKind;
 use BrasilInterface\Ie;
 use BrasilInterface\Mode;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 final class IeTest extends TestCase
@@ -81,6 +82,8 @@ final class IeTest extends TestCase
         self::assertSame('110.042.490.114', Ie::generate(uf: 'sp', formatted: true));
     }
 
+    /** Skip-coverage: it runs without the driver; testGenerateIsValidForOneHundredDraws is its covered form. */
+    #[Group('skip-coverage')]
     public function testGenerateIsValidForTwoThousandDraws(): void
     {
         for ($i = 0; $i < 2000; $i++) {
@@ -89,6 +92,20 @@ final class IeTest extends TestCase
             self::assertTrue(Ie::isValid($value, 'SP'));
             self::assertTrue(Ie::isValid(Ie::generate(uf: 'SP', formatted: true), 'SP'));
         }
+    }
+
+    /** The sweep above with 100 draws, then the second check digit at remainder 10, which reads as 0 (ie.R4). */
+    public function testGenerateIsValidForOneHundredDraws(): void
+    {
+        for ($i = 0; $i < 100; $i++) {
+            $value = Ie::generate(uf: 'SP');
+            self::assertMatchesRegularExpression('/\A[0-9]{12}\z/', $value);
+            self::assertTrue(Ie::isValid($value, 'SP'));
+            self::assertTrue(Ie::isValid(Ie::generate(uf: 'SP', formatted: true), 'SP'));
+        }
+        // Head 00000002 gives DV1 9; then 04, and the second remainder is 10, so DV2 is 0.
+        RandomScript::use([0, 0, 0, 0, 0, 0, 0, 2, 0, 4]);
+        self::assertSame('000000029040', Ie::generate(uf: 'SP'));
     }
 
     public function testGenerateWithoutUfDrawsASupportedUf(): void

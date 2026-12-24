@@ -6,7 +6,7 @@ data: ## Site data from spec/ (src/data/generated, not committed)
 	cd .. && python3 -E -s -m tools.codegen.site_data
 
 lint: data ## astro check (types and content schema, strictest tsconfig)
-	@test -d node_modules || { echo "docs lint: docs/node_modules is missing. Install it from the repo root: nix develop .#docs -c npm --prefix docs ci"; exit 1; }
+	@test -x node_modules/.bin/astro || { echo "docs lint: docs/node_modules/.bin/astro is missing. Install it from the repo root: nix develop .#docs -c npm --prefix docs ci"; exit 1; }
 	./node_modules/.bin/astro check
 
 test: data

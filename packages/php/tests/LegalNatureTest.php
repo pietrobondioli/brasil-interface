@@ -9,6 +9,7 @@ use BrasilInterface\ErrorKind;
 use BrasilInterface\LegalNature;
 use BrasilInterface\LegalNatureInfo;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 final class LegalNatureTest extends TestCase
@@ -87,6 +88,8 @@ final class LegalNatureTest extends TestCase
         self::assertSame('legalNature.R8', $e->rule);
     }
 
+    /** Skip-coverage: 3000 draws run without the driver; testGenerateDrawsEachRowAndNoIndexPastTheLast is its covered form. */
+    #[Group('skip-coverage')]
     public function testGenerateGivesOneCodeOfTheTableAndEveryCodeCanComeUp(): void
     {
         $drawn = [];
@@ -99,6 +102,24 @@ final class LegalNatureTest extends TestCase
         foreach (LegalNature::list() as $row) {
             self::assertArrayHasKey($row->code, $drawn);
         }
+    }
+
+    /** Each index of the table, scripted, gives that row's code; the index past the last row is refused by the draw. */
+    public function testGenerateDrawsEachRowAndNoIndexPastTheLast(): void
+    {
+        $codes = array_map(static fn(LegalNatureInfo $row): string => $row->code, LegalNature::list());
+        foreach (array_keys($codes) as $i) {
+            RandomScript::use([$i]);
+            self::assertSame($codes[$i], LegalNature::generate());
+        }
+        RandomScript::use([count($codes)]);
+        $this->expectException(\LogicException::class);
+        LegalNature::generate();
+    }
+
+    protected function tearDown(): void
+    {
+        RandomScript::reset();
     }
 
     public function testListGivesTheNinetyTwoRecordsInCodeOrder(): void

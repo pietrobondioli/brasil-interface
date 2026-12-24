@@ -199,9 +199,10 @@ jobs:
           # Empty when the units job failed: the filter below then gets [] and the run is a drop, not a crash.
           UNITS: ${{ needs.units.outputs.units || '[]' }}
         run: |
-          # A manual run of some units is judged on those units only.
+          # A manual run of some units is judged on those units only. Without a units job result there is no unit list,
+          # so the whole baseline stays and every unit reads as no result.
           baseline=.github/mutation-baseline.json
-          if [ -n "$WANT" ]; then
+          if [ -n "$WANT" ] && [ "$UNITS_JOB" = success ]; then
             jq --argjson units "$UNITS" 'with_entries(select(.key as $k | $units | map(.unit) | index($k)))' "$baseline" > "$RUNNER_TEMP/baseline.json"
             baseline=$RUNNER_TEMP/baseline.json
           fi

@@ -100,3 +100,10 @@ def test_a_boolean_count_is_not_a_count(tmp_path: Path) -> None:
     write(tmp_path, "rust-2of2", 5, 10)
     assert join(tmp_path) == ["rust: a shard is unreadable (TypeError); no result"]
     assert not (tmp_path / "rust.json").exists()
+
+
+def test_a_shard_with_no_mutant_gives_no_result(tmp_path: Path) -> None:
+    write(tmp_path, "rust-1of2", 0, 0)
+    write(tmp_path, "rust-2of2", 9, 10)
+    assert join(tmp_path) == ["rust: a shard has no mutant; no result"]
+    assert not (tmp_path / "rust.json").exists()

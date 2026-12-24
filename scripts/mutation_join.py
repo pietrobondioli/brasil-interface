@@ -17,16 +17,13 @@ from pathlib import Path
 SHARD = re.compile(r"(?P<unit>.+)-(?P<k>\d+)of(?P<n>\d+)")
 
 
-def read_total(files: dict[int, Path]) -> dict[str, int]:
-    """Return the sum of the shards' counts. A count that is not an integer (a JSON boolean is one) is an error."""
-    total = {"killed": 0, "total": 0}
-    for path in files.values():
-        data = json.loads(path.read_text(encoding="utf-8"))
-        if not all(type(data[key]) is int for key in total):
-            msg = "a count is not an integer"
-            raise TypeError(msg)
-        total = {key: total[key] + data[key] for key in total}
-    return total
+def read_counts(path: Path) -> dict[str, int]:
+    """Return one shard's counts. A count that is not an integer (a JSON boolean is one) is an error."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not all(type(data[key]) is int for key in ("killed", "total")):
+        msg = "a count is not an integer"
+        raise TypeError(msg)
+    return {"killed": data["killed"], "total": data["total"]}
 
 
 def judge(unit: str, groups: dict[int, dict[int, Path]]) -> tuple[dict[str, int] | None, str | None]:
@@ -37,9 +34,12 @@ def judge(unit: str, groups: dict[int, dict[int, Path]]) -> tuple[dict[str, int]
     if set(files) != set(range(1, n + 1)):
         return None, f"{unit}: shards {sorted(files)} of {n}, a shard is missing; no result"
     try:
-        return read_total(files), None
+        counts = [read_counts(path) for path in files.values()]
     except (OSError, ValueError, KeyError, TypeError) as error:
         return None, f"{unit}: a shard is unreadable ({error.__class__.__name__}); no result"
+    if any(c["total"] == 0 for c in counts):
+        return None, f"{unit}: a shard has no mutant; no result"
+    return {key: sum(c[key] for c in counts) for key in ("killed", "total")}, None
 
 
 def join(results: Path) -> list[str]:
