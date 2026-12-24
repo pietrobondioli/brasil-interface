@@ -31,11 +31,11 @@ final class Text {
   }
 
   /**
-   * C-NORM-1: false when the text has a lone surrogate, which is not valid UTF-8. Null is well
-   * formed.
+   * C-NORM-1: false when the text has a lone surrogate, which is not valid UTF-8. Callers check
+   * null first.
    */
-  static boolean wellFormed(@Nullable String value) {
-    return value == null || StandardCharsets.UTF_8.newEncoder().canEncode(value);
+  static boolean wellFormed(String value) {
+    return StandardCharsets.UTF_8.newEncoder().canEncode(value);
   }
 
   /** The value without the C-NORM-2 spaces at its ends, or empty when it is null. */
