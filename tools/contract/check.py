@@ -46,7 +46,7 @@ def rule_text_problems() -> list[str]:
 
     A rule row with no contract rule yet is not a text drift; the traceability check covers it.
     """
-    problems = []
+    problems: list[str] = []
     for md in sorted((interp.ROOT / "spec/domains").glob("*/rules.pt-br.md")):
         rows = {m.group(1): m.group(2) for m in map(RULE_ROW.match, md.read_text(encoding="utf-8").splitlines()) if m}
         rules = {r["id"]: r.get("text", {}).get("pt-BR") for r in interp.load(md.parent.name).get("rules", [])}
