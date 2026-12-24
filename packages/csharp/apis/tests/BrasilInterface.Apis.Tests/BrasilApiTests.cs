@@ -140,12 +140,21 @@ public class BrasilApiTests
         BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.IsbnAsync("12345", null, nothing.Http));
         Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
         Assert.Equal("isbn", error.Field);
+        Assert.Equal("brasilApi.R11", error.Rule);
 
         using var refused = new Script(Script.Reply(400, ""));
         error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.IsbnAsync("9780306406157", null, refused.Http));
         Assert.Equal(ApiErrorKind.InvalidInput, error.Kind);
         Assert.Equal("isbn", error.Field);
         Assert.Equal("brasilApi.R11", error.Rule);
+    }
+
+    [Fact]
+    public async Task AnIsbnWithSpacesOrHyphensIsSentWithoutThem()
+    {
+        using var script = new Script(Script.Reply(200, """{"isbn":"9780804429573","title":"T","subtitle":"S","authors":["A"],"publisher":null,"year":2008,"extra":1}"""));
+        await BrasilApi.IsbnAsync("978-0 8044-2957 3", null, script.Http);
+        Assert.Equal("https://brasilapi.com.br/api/isbn/v1/9780804429573", script.Uris[0]);
     }
 
     [Fact]
@@ -191,7 +200,7 @@ public class BrasilApiTests
     public async Task ADomainThatIsNotABrNameOrIsTooLongIsInvalidArgument()
     {
         using var nothing = new Script();
-        foreach (string domain in new[] { "exemplo.com", new string('a', 251) + ".br" })
+        foreach (string domain in new[] { "exemplo.com", new string('a', 251) + ".br", "ex\rmplo.com.br" })
         {
             BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.RegistroBrAvailabilityAsync(domain, null, nothing.Http));
             Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);

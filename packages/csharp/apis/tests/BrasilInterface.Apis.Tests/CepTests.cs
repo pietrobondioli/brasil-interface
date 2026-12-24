@@ -164,6 +164,24 @@ public class CepTests
     }
 
     [Fact]
+    public async Task AClientOptionsBaseUrlIsTheHostOfTheCall()
+    {
+        using var script = new Script(Script.Reply(200, ViaCepJson));
+        HttpClient original = Http.Shared;
+        Http.Shared = script.Http;
+        try
+        {
+            await Cep.GetAddressInfoAsync("01001000", new ClientOptions { BaseUrl = new Uri("https://proxy.example/") }).ConfigureAwait(true);
+        }
+        finally
+        {
+            Http.Shared = original;
+        }
+
+        Assert.Equal("https://proxy.example/ws/01001000/json/", script.Uris[0]);
+    }
+
+    [Fact]
     public async Task ClientOptionsAloneCompileAndReachTheSameChecks()
     {
         BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetAddressInfoAsync("abc", (ClientOptions?)null));

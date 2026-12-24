@@ -84,6 +84,41 @@ public class NetworkTests
         Assert.Single(script.Uris);
     }
 
+    [Fact]
+    public async Task AReplyOfExactlyTheLimitWithMoreAfterItIsUpstreamOnARealSocket()
+    {
+        // The read stops only after more than the limit, so one byte after a full limit is over it, not the end.
+        byte[] body = JsonList(Limit);
+        using var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        int connections = 0;
+        Task server = Task.Run(async () =>
+        {
+            try
+            {
+                using TcpClient peer = await listener.AcceptTcpClientAsync().ConfigureAwait(false);
+                Interlocked.Increment(ref connections);
+                NetworkStream stream = peer.GetStream();
+                _ = await stream.ReadAsync(new byte[4096]).ConfigureAwait(false);
+                await stream.WriteAsync(Encoding.ASCII.GetBytes($"HTTP/1.1 200 X\r\nContent-Length: {Limit + 1}\r\nConnection: close\r\n\r\n")).ConfigureAwait(false);
+                await stream.WriteAsync(body).ConfigureAwait(false);
+                await Task.Delay(TimeSpan.FromMilliseconds(300)).ConfigureAwait(false);
+                await stream.WriteAsync(Encoding.ASCII.GetBytes(" ")).ConfigureAwait(false);
+            }
+            catch (IOException)
+            {
+                // The client stopped reading at the limit and closed the socket.
+            }
+        });
+
+        var options = new ClientOptions { BaseUrl = new Uri($"http://127.0.0.1:{Port(listener)}/") };
+        BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.ListRegionsAsync(options));
+        Assert.Equal(ApiErrorKind.Upstream, error.Kind);
+        Assert.Equal(1, Volatile.Read(ref connections));
+        listener.Stop();
+        await server.ConfigureAwait(true);
+    }
+
     [Theory]
     [InlineData(200)]
     [InlineData(500)]
@@ -144,6 +179,17 @@ public class NetworkTests
     {
         Assert.Null(Http.RetryAfterOf("Fri, 31 Dec 9999 23:59:59 GMT"));
     }
+
+    [Fact]
+    public void AWaitOfExactlyTheCapIsKeptAndOneSecondMoreIsNoWait()
+    {
+        // The cap is 2147483647 seconds (C-NET-3): a date exactly that far is still a wait, one second further is none.
+        DateTimeOffset now = new(2015, 10, 21, 7, 27, 59, TimeSpan.Zero);
+        Assert.Equal(TimeSpan.FromSeconds(int.MaxValue), Http.RetryAfterOf(HttpDate(now.AddSeconds(int.MaxValue)), now));
+        Assert.Null(Http.RetryAfterOf(HttpDate(now.AddSeconds(int.MaxValue + 1.0)), now));
+    }
+
+    private static string HttpDate(DateTimeOffset when) => when.ToString("ddd, dd MMM yyyy HH:mm:ss 'GMT'", CultureInfo.InvariantCulture);
 
     [Fact]
     public void AWaitIsRoundedUpToAWholeSecond()
@@ -262,6 +308,7 @@ public class NetworkTests
     [Theory]
     [InlineData(429, ApiErrorKind.RateLimited)]
     [InlineData(500, ApiErrorKind.Upstream)]
+    [InlineData(300, ApiErrorKind.Upstream)]
     public async Task AStalledBodyOfAnErrorStatusIsDecidedByItsStatusAtOnce(int status, ApiErrorKind kind)
     {
         using var listener = new TcpListener(IPAddress.Loopback, 0);
