@@ -206,4 +206,10 @@ public class RgTests
     [Fact]
     public void GenerateTrimsTheUf() =>
         Assert.StartsWith("M", Rg.Generate(new Rg.GenerateOptions { Uf = " mg " }), StringComparison.Ordinal);
+
+    [Theory]
+    [InlineData("X12345678", "SP", "rg.R2")]
+    [InlineData("MM1234567", "MG", "rg.R6")]
+    public void ParseNamesTheRuleOfAValueTheUfForbids(string value, string uf, string rule) =>
+        Assert.Equal(rule, Assert.Throws<BrasilInterfaceException>(() => Rg.Parse(value, uf)).Rule);
 }

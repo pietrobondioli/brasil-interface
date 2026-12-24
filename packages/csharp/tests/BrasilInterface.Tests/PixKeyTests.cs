@@ -27,6 +27,7 @@ public class PixKeyTests
             (longEmail, "pixKey.R3"),
             ("17286809726", "pixKey.R4"),
             ("1234567890a", "pixKey.R4"),
+            ("a1234567830", "pixKey.R4"),
             ("82694276000182", "pixKey.R5"),
             ("8269427600018a", "pixKey.R5"),
             (new string('x', 36), "pixKey.R6"),

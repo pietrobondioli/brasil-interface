@@ -162,6 +162,9 @@ public class CnpjTests
         Assert.Equal(ErrorKind.InvalidInput, e.Kind);
         Assert.Equal("cnpj.R1", e.Rule);
     }
+    [Fact]
+    public void ALetterInTheCheckDigitsIsRuleR1() =>
+        Assert.Equal("cnpj.R1", Assert.Throws<BrasilInterfaceException>(() => Cnpj.Parse("12ABC3450001A9")).Rule);
 }
 
 public class IeTests
@@ -385,6 +388,19 @@ public class VoterIdTests
         {
             Assert.True(VoterId.IsValid(VoterId.Generate(), new VoterId.IsValidOptions { Mode = Mode.Strict }));
         }
+    }
+    [Fact]
+    public void GetInfoNamesTheRuleOfAWrongFirstCheckDigit() =>
+        Assert.Equal("voterId.R5", Assert.Throws<BrasilInterfaceException>(() => VoterId.GetInfo("102345670399")).Rule);
+
+    [Fact]
+    public void AnUnknownModeIsInvalidArgumentNamingTheMode()
+    {
+        BrasilInterfaceException e = Assert.Throws<BrasilInterfaceException>(() => VoterId.IsValid("102345670389", new VoterId.IsValidOptions { Mode = (Mode)99 }));
+        Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
+        Assert.Equal("voterId.isValid", e.Function);
+        Assert.Equal("mode", e.Field);
+        Assert.Equal("C-OPT-2", e.Rule);
     }
 }
 
