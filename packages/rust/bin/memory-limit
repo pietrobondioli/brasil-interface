@@ -1,0 +1,6 @@
+#!/bin/sh
+# cargo's runner for test binaries in the mutation job (see packages/rust/Makefile). ulimit -v caps each test process at
+# 2 GiB of address space, and so do the brasili processes its tests start. A test or mutant that allocates past it aborts,
+# and cargo test exits 101, which cargo-mutants counts as caught. rustc and the build are not run through this.
+ulimit -v 2097152
+exec "$@"
