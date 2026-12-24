@@ -62,7 +62,7 @@ module BrasilInterface
       raise ApiError.bad_argument(fn, "code", "ibge.R2", "code is over 256 code points") unless Apis::Text.within_cap?(value)
       raise ApiError.new(:invalid_input, fn, "C-NORM-1", "#{fn}: code is not valid text", field: "code") if Apis::Http.text(value).nil?
 
-      code = Apis::Text.trimmed(value)
+      code = Apis::Text.trimmed(value).delete(" ")
       return code if SEVEN_DIGITS.match?(code)
 
       raise ApiError.bad_argument(fn, "code", "ibge.R2", "code is not 7 digits")

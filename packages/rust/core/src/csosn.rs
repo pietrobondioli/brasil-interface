@@ -14,12 +14,12 @@ const CODES: [&str; 10] = [
 ];
 
 /// Whether the value is one of the 10 CSOSN codes of Annex III-A (`csosn.R5`). Only the ends are
-/// trimmed (`csosn.R2`). The CRT is not checked (`csosn.R4`, a use rule).
+/// trimmed, and its spaces are removed (`csosn.R2`, C-NORM-3). The CRT is not checked (`csosn.R4`, a use rule).
 ///
 /// Never fails: any bad value gives `false`.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    bounded(value).is_some_and(|s| CODES.contains(&s))
+    bounded(value).is_some_and(|s| CODES.contains(&s.replace(' ', "").as_str()))
 }
 
 #[cfg(test)]
@@ -31,7 +31,7 @@ mod tests {
         for v in ["101", "203", "300", "900", " 500 ", "\u{3000}400\u{3000}"] {
             assert!(is_valid(v), "{v}");
         }
-        for v in ["104", "100", "1010", "10", "", "10a", "９00", "1 02", "0"] {
+        for v in ["104", "100", "1010", "10", "", "10a", "９00", "1.02", "0"] {
             assert!(!is_valid(v), "{v}");
         }
         assert!(!is_valid(&"1".repeat(257)));

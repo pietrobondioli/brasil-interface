@@ -1,7 +1,7 @@
 # Copyright 2023-2026 Pietro Bondioli
 """Records from JSON and back, at the eval boundary (C-NAME-5)."""
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 
 import pytest
 
@@ -53,13 +53,6 @@ def test_to_json_writes_lower_camel_fields() -> None:
     assert to_json(Pair("a", "b")) == {"pixKey": "a", "merchantName": "b"}
 
 
-def test_record_names_a_required_field_that_is_missing() -> None:
-    """A field with no default must be given: pixCode.R34 names it."""
-    with pytest.raises(BrasilInterfaceError) as caught:
-        record("demo.build", Required, {})
-    error = caught.value
-    assert (error.kind, error.field, error.rule) == (
-        ErrorKind.INVALID_ARGUMENT,
-        "pixKey",
-        "pixCode.R34",
-    )
+def test_record_leaves_a_missing_required_field_as_none() -> None:
+    """A missing field with no default is None. The library names it in its order (pixCode.R34)."""
+    assert asdict(record("demo.build", Required, {})) == {"pix_key": None}

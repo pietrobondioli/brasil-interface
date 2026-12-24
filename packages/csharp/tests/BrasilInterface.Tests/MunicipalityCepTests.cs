@@ -28,7 +28,7 @@ public class MunicipalityCepTests
 
     [Theory]
     [InlineData("1")]
-    [InlineData("6 1")]
+    [InlineData("6.1")]
     [InlineData("10")]
     public void ListByAreaCodeRaisesInvalidInputForAShapeOrAnUnknownDdd(string ddd)
     {

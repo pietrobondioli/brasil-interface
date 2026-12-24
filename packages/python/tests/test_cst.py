@@ -32,7 +32,7 @@ def test_is_valid_accepts_an_origin_from_0_to_8_with_a_table_b_code_in_force(val
         "0000",
         "A00",
         "0A0",
-        "0 00",
+        "0.00",
         "",
         "   ",
         "0" * 257,

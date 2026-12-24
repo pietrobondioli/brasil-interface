@@ -11,7 +11,7 @@ class CstTest < Minitest::Test
   end
 
   def test_rejects_the_revoked_codes_a_code_outside_table_b_an_origin_of_9_and_a_wrong_shape
-    ["012", "013", "052", "072", "074", "101", "900", "930", "00", "0000", "A00", "0A0", "0 00", ""].each { |v| refute CST.valid?(v) }
+    ["012", "013", "052", "072", "074", "101", "900", "930", "00", "0000", "A00", "0A0", "0.00", ""].each { |v| refute CST.valid?(v) }
   end
 
   def test_a_value_that_is_not_a_string_is_false
