@@ -15,7 +15,7 @@ defmodule BrasilInterface.Apis.RetryAfter do
   a date that does not exist, or for a wait over 2147483647 seconds.
   """
   @spec seconds(String.t(), integer()) :: non_neg_integer() | nil
-  def seconds(text, now \\ now()) do
+  def seconds(text, now) do
     forms = [
       ~r/\A(?:#{@short_days}), (?<day>[0-9]{2}) (?<month>[A-Z][a-z]{2}) (?<year>[0-9]{4}) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) GMT\z/,
       ~r/\A(?:#{@long_days}), (?<day>[0-9]{2})-(?<month>[A-Z][a-z]{2})-(?<year>[0-9]{2}) (?<time>[0-9]{2}:[0-9]{2}:[0-9]{2}) GMT\z/,
