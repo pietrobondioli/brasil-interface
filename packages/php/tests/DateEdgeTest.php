@@ -103,6 +103,14 @@ final class DateEdgeTest extends TestCase
         self::fail("expected {$kind->value}");
     }
 
+    /** The walk over a new year skips its holiday, and a difference counts backwards with a minus sign. */
+    public function testTheWalkCrossesNewYearAndTheDifferenceIsSigned(): void
+    {
+        self::assertSame('2001-01-02', Date::addBusinessDays('2000-12-29', 1));
+        self::assertSame(2, Date::differenceInBusinessDays('2025-12-30', '2026-01-02'));
+        self::assertSame(-2, Date::differenceInBusinessDays('2026-01-02', '2025-12-30'));
+    }
+
     /**
      * @param list<Holiday> $holidays
      * @return list<string>
