@@ -35,7 +35,17 @@ def test_render_gives_the_cbo_notice_with_the_table() -> None:
 
 
 def test_notice_path_is_none_without_a_notice() -> None:
-    assert rust_cli_data.notice_path("banks") is None
+    assert rust_cli_data.notice_path("states") is None
+
+
+def test_notice_path_gives_the_banks_notice_copy_in_core() -> None:
+    assert rust_cli_data.notice_path("banks") == "../../core/banks.NOTICE.md"
+
+
+def test_render_refuses_a_licence_that_asks_for_a_notice_without_one(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(rust_cli_data, "notice_path", lambda stem: None)
+    with pytest.raises(SystemExit, match="asks for a notice"):
+        rust_cli_data.render(model.load())
 
 
 def test_notice_path_refuses_a_notice_with_no_copy_in_core(monkeypatch: pytest.MonkeyPatch) -> None:

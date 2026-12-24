@@ -49,6 +49,13 @@ def notice_path(stem: str) -> str | None:
     return os.path.relpath(copy, (ROOT / OUT).parent).replace(os.sep, "/")
 
 
+def check_notice(stem: str, raw: dict[str, object], notice: str | None) -> None:
+    """Refuse a table whose licence asks for a notice (DEC-66) when it has none. The licence names one in its words."""
+    if notice is None and "notice" in str(raw["licence"]).lower():
+        msg = f"{stem}: its licence asks for a notice, and spec/data/{stem}.NOTICE.md is missing"
+        raise SystemExit(msg)
+
+
 def entry(stem: str, raw: dict[str, object], notice: str | None) -> list[str]:
     """Return one DataTable literal, with the provenance of the file."""
     sources = cast("list[dict[str, str]]", raw["sources"])
@@ -131,7 +138,9 @@ def render(domains: list[Domain]) -> dict[str, str]:
         check_columns(stem, raw)
         table = cast("model.RowTable", model.read_table(d.contract.get("data", {})[key]))
         check_lists(stem, table)
-        entries += entry(stem, raw, notice_path(stem))
+        notice = notice_path(stem)
+        check_notice(stem, raw, notice)
+        entries += entry(stem, raw, notice)
         if len(table.columns) == len(raw["columns"]):
             fns += core_rows(stem, d, key, len(table.columns))
         else:

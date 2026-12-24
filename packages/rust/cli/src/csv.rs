@@ -105,6 +105,9 @@ pub fn column(bytes: &[u8], name: &str, separator: char) -> Result<Vec<String>, 
     if header.is_empty() {
         return Err("the header line is blank".to_owned());
     }
+    if header.iter().filter(|h| *h == name).count() > 1 {
+        return Err(format!("the header has `{name}` more than once"));
+    }
     let Some(index) = header.iter().position(|h| h == name) else {
         return Err(format!(
             "no column `{name}` in the header ({})",
@@ -123,8 +126,13 @@ pub fn column(bytes: &[u8], name: &str, separator: char) -> Result<Vec<String>, 
     }
     // A blank record has no fields: its value in every column is empty.
     Ok(records
-        .iter()
-        .map(|record| record.get(index).cloned().unwrap_or_default())
+        .into_iter()
+        .map(|mut record| {
+            record
+                .get_mut(index)
+                .map(std::mem::take)
+                .unwrap_or_default()
+        })
         .collect())
 }
 

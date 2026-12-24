@@ -19,7 +19,17 @@ const CBO_NOTICE: &str = include_str!("../../core/cbo.NOTICE.md");
 const FAILED: u8 = 1;
 
 fn main() -> ExitCode {
-    let matches = cli().get_matches();
+    let matches = match cli().try_get_matches() {
+        Ok(matches) => matches,
+        // Clap's message quotes what was typed. Each of its lines is escaped, so its own line breaks stay.
+        Err(error) if error.use_stderr() => {
+            for line in error.render().to_string().lines() {
+                eprintln!("{}", output::escape(line));
+            }
+            return ExitCode::from(USAGE);
+        }
+        Err(error) => error.exit(),
+    };
     let json = matches.get_flag("json");
     let usage = ExitCode::from(USAGE);
     matches
@@ -278,22 +288,23 @@ fn batch_column(
             json,
         ),
         Err(message) => {
-            eprintln!("brasili: {message}");
+            eprintln!("brasili: {}", output::escape(&message));
             ExitCode::from(USAGE)
         }
     }
 }
 
-/// The result of one call as text. Plain: the value, or `function: kind: message`.
-/// JSON: `{"returns": ...}` or `{"error": {"kind", "function", "message"}}`.
+/// The result of one call as text. Plain: the value, or `function: kind: message`, escaped, since
+/// a key or a value of the input can be in either (`output::escape`). JSON: `{"returns": ...}` or
+/// `{"error": {"kind", "function", "message"}}`, which JSON escapes by its own rules.
 fn result_line(outcome: &Result<Value, Failure>, json: bool) -> String {
     match (outcome, json) {
-        (Ok(Value::String(text)), false) => text.clone(),
-        (Ok(value), false) => value.to_string(),
+        (Ok(Value::String(text)), false) => output::escape(text),
+        (Ok(value), false) => output::escape(&value.to_string()),
         (Ok(value), true) => json!({ "returns": value }).to_string(),
         (Err(failure), false) => {
             let (kind, function, message) = failure.parts();
-            format!("{function}: {kind}: {message}")
+            output::escape(&format!("{function}: {kind}: {message}"))
         }
         (Err(failure), true) => failure.to_json().to_string(),
     }

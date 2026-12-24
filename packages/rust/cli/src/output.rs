@@ -2,10 +2,37 @@
 //! not an error: the command stops writing and exits 0 with nothing on stderr. Any other write
 //! error (a full disk, say) is reported and exits 1.
 
+use std::fmt::Write as _;
 use std::io::{self, Write};
 use std::process::ExitCode;
 
 const FAILED: u8 = 1;
+
+/// Text from the input as a terminal may show it, with each control character written as `\u{..}`.
+///
+/// The control characters are C0, DEL and C1, and the bidirectional controls. Every other character
+/// stays. Only human-readable text goes through it: CSV and JSON on stdout are written as they are.
+#[must_use]
+pub fn escape(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    for c in text.chars() {
+        if c.is_control() || is_bidi_control(c) {
+            // Writing to a String cannot fail.
+            let _ = write!(out, "\\u{{{:x}}}", u32::from(c));
+        } else {
+            out.push(c);
+        }
+    }
+    out
+}
+
+/// The bidirectional controls of Unicode (the `Bidi_Control` property).
+const fn is_bidi_control(c: char) -> bool {
+    matches!(
+        c,
+        '\u{61c}' | '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}'
+    )
+}
 
 /// Writes `text` as it is. `None` when it was written; otherwise the exit code the command returns
 /// now, without writing anything more.
@@ -31,4 +58,18 @@ fn send(text: &str) -> io::Result<()> {
     let mut out = io::stdout().lock();
     out.write_all(text.as_bytes())?;
     out.flush()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::escape;
+
+    #[test]
+    fn controls_and_bidirectional_controls_are_written_out_and_the_rest_stays() {
+        let text = "ação\u{1b}[0m\n\u{7f}\u{9b}\u{202e}\u{2067}x";
+        assert_eq!(
+            escape(text),
+            "ação\\u{1b}[0m\\u{a}\\u{7f}\\u{9b}\\u{202e}\\u{2067}x"
+        );
+    }
 }

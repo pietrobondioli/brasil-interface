@@ -106,10 +106,11 @@ fn export(matches: &ArgMatches) -> ExitCode {
         .map_or("", String::as_str);
     let Some(table) = DATA_TABLES.iter().find(|t| t.name == name) else {
         let names: Vec<&str> = DATA_TABLES.iter().map(|t| t.name).collect();
-        eprintln!(
+        let message = format!(
             "brasili: no data table named `{name}`. The tables are: {}",
             names.join(", ")
         );
+        eprintln!("{}", output::escape(&message));
         return ExitCode::from(USAGE);
     };
     let rows = (table.rows)();

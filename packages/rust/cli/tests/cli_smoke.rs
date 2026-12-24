@@ -21,6 +21,19 @@ fn bin() -> Command {
 
 /// `voterId` -> `voter-id`, `isValid` -> `is-valid`.
 #[test]
+fn a_usage_error_escapes_what_was_typed() -> TestResult {
+    // Clap strips the complete escape sequences itself, so the probe is a bidirectional control.
+    let out = bin().arg("a\u{202e}b").output()?;
+    assert_eq!(out.status.code(), Some(2));
+    let stderr = String::from_utf8(out.stderr)?;
+    assert!(!stderr.contains('\u{202e}'), "{stderr}");
+    assert!(stderr.contains("'a\\u{202e}b'"), "{stderr}");
+    // The line breaks of clap's own message stay.
+    assert!(stderr.contains("\n\nUsage: "), "{stderr}");
+    Ok(())
+}
+
+#[test]
 fn notice_prints_the_cbo_notice() -> TestResult {
     let out = bin().arg("notice").output()?;
     assert!(out.status.success());
