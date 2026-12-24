@@ -56,14 +56,14 @@ class Cid10Test < Minitest::Test
     end
   end
 
-  def test_a_symbol_is_r2_and_a_number_that_is_not_a_digit_is_r1
+  def test_a_symbol_is_r2_including_a_superscript_digit
     assert_error :invalid_input, "cid10.format", "cid10.R2" do
       CID10.format("A!00")
     end
     assert_error :invalid_input, "cid10.parse", "cid10.R2" do
       CID10.parse("A\u00A700")
     end
-    assert_error :invalid_input, "cid10.parse", "cid10.R1" do
+    assert_error :invalid_input, "cid10.parse", "cid10.R2" do
       CID10.parse("A\u00B200")
     end
   end

@@ -9,7 +9,12 @@ import org.jspecify.annotations.Nullable;
  */
 public final class Isbn {
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape("- ", false, Pattern.compile("[0-9]{13}"), "isbn.R1");
+      new Normalise.Shape(
+          "- ",
+          false,
+          Pattern.compile("[0-9]{13}"),
+          "isbn.R1",
+          new Normalise.Steps("isbn.R2", "isbn.R2", "isbn.R1", Normalise.DIGIT, 13));
 
   private Isbn() {}
 

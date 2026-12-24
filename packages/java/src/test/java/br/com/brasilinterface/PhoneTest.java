@@ -58,10 +58,10 @@ class PhoneTest {
   }
 
   @Test
-  void formatNamesR1ForAnyOtherShapeError() {
+  void formatNamesTheRuleOfEachError() {
     assertRule(() -> Phone.format("1133333"), "phone.format", "phone.R1");
     assertRule(() -> Phone.format(null), "phone.format", "phone.R1");
-    assertRule(() -> Phone.format("1133333333" + (char) 0x0660), "phone.format", "phone.R1");
+    assertRule(() -> Phone.format("1133333333" + (char) 0x0660), "phone.format", "phone.R2");
   }
 
   @Test

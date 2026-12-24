@@ -59,7 +59,7 @@ final class Text {
    */
   static String codeOf(String fn, @Nullable String value) {
     if (!withinCap(value)) {
-      throw Http.invalidArgument(fn, "code", "C-NORM-8", fn + ": code is over 256 code points");
+      throw Http.invalidArgument(fn, "code", "ibge.R2", fn + ": code is over 256 code points");
     }
     if (value == null || !wellFormed(value)) {
       throw Http.invalidInput(fn, "code", "C-NORM-1", fn + ": code is not valid text");

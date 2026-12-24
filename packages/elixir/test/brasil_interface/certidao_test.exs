@@ -85,13 +85,13 @@ defmodule BrasilInterface.CertidaoTest do
   end
 
   test "registry: the certidao ids call their domain, unknown ids are not found" do
-    assert {:ok, {format, []}} = Registry.fetch("certidao.format")
+    assert {:ok, {format, _params, []}} = Registry.fetch("certidao.format")
     assert format.(["1234562000000188"], []) == {:ok, "123456.2.0000001-88"}
 
-    assert {:ok, {parse, []}} = Registry.fetch("certidao.parse")
+    assert {:ok, {parse, _params, []}} = Registry.fetch("certidao.parse")
     assert parse.(["123456.2.0000001-88"], []) == {:ok, "1234562000000188"}
 
-    assert {:ok, {get_info, []}} = Registry.fetch("certidao.getInfo")
+    assert {:ok, {get_info, _params, []}} = Registry.fetch("certidao.getInfo")
 
     assert {:ok, %Certidao.Info{cns: "123456"}} = get_info.(["123456.2.0000001-88"], [])
 

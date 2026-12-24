@@ -42,7 +42,7 @@ What the sources do **not** settle: no state law or instruction for SP, RJ or MG
 
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `rg.R1` | Normalisation as above. The UF is trimmed and folded; the value folds separators and case | all | C-NORM-2, C-NORM-3, C-NORM-5, C-NORM-9 | convention | n/a |
+| `rg.R1` | Normalisation as above. The UF is trimmed and folded, and a bad UF names C-NORM-9; the value folds separators and case | all | C-NORM-2, C-NORM-3, C-NORM-5, C-NORM-9 | convention | n/a |
 | `rg.R2` | SP shape: eight digits and one check character, a digit 0-9 or `X`. Nine characters. Only the last character may be `X`. Mask `dd.ddd.ddd-d` | format, parse, isValid (uf SP) | `dr-a5` (A5, SP) | consensus | cited |
 | `rg.R3` | SP check: weights 2,3,4,5,6,7,8,9 on the eight digits; s = Σ; r = s mod 11; check = 11 − r, with 11 giving `0` and 10 giving `X` (remainder map below). The check character must equal it | isValid, generate (uf SP) | `dr-a5` (A5, SP) | consensus | cited |
 | `rg.R4` | RJ shape: seven digits and one check digit 0-9. Eight digits. Mask `d.ddd.ddd-d` | format, parse, isValid (uf RJ) | `dr-a5` (A5, RJ) | consensus | cited |

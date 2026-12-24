@@ -59,10 +59,5 @@ public class VinTests
     }
 
     [Fact]
-    public void IsValidRaisesInvalidArgumentForNullOptions()
-    {
-        BrasilInterfaceException e = Assert.Throws<BrasilInterfaceException>(() => Vin.IsValid("1M8GDM9AXKP042788", null));
-        Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
-        Assert.Equal("vin.isValid", e.Function);
-    }
+    public void IsValidTakesNullOptionsAsNotGiven() => Assert.True(Vin.IsValid("1M8GDM9AXKP042788", null));
 }

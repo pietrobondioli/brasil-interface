@@ -25,6 +25,18 @@ final class GeneratedLegalNature {
           Map.entry("legalNature.listByCategory", Set.of()),
           Map.entry("legalNature.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("legalNature.format", List.of("value")),
+          Map.entry("legalNature.generate", List.of()),
+          Map.entry("legalNature.get", List.of("value")),
+          Map.entry("legalNature.getDescription", List.of("value")),
+          Map.entry("legalNature.isValid", List.of("value")),
+          Map.entry("legalNature.list", List.of()),
+          Map.entry("legalNature.listByCategory", List.of("category")),
+          Map.entry("legalNature.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "legalNature.isValid" -> legalNatureIsValid(args);

@@ -19,12 +19,12 @@ type Info struct {
 
 // The hyphen and the space are separators (C-NORM-3). Thirteen digits remain (R1, R2).
 var shape = &norm.Shape{
-	Separators: "- ",
-	Alphabet:   check.Decimal,
-	Lengths:    []int{13},
-	Rule:       "isbn.R1",
-	OtherRule:  "isbn.R2",
-	LetterRule: "isbn.R2",
+	Separators:   "- ",
+	Alphabet:     check.Decimal,
+	Lengths:      []int{13},
+	Rule:         "isbn.R1",
+	SymbolRule:   "isbn.R2",
+	AlphabetRule: "isbn.R2",
 }
 
 // weights are 1 and 3 alternating from the left, over the first 12 digits (R4).

@@ -13,17 +13,12 @@ describe("a long run of spaces inside a value", () => {
 });
 
 describe("options", () => {
-  it("refuses a null uf or asOf, and takes undefined as absent", () => {
+  it("takes a null uf or asOf as not given, like undefined", () => {
     const line = "00190500954014481606906809350314337370000000100";
-    const calls = {
-      uf: () => date.isHoliday("2026-12-25", { uf: null as never }),
-      asOf: () => boleto.getInfo(line, { asOf: null as never }),
-    };
-    for (const [field, call] of Object.entries(calls)) {
-      expect(thrown(call)).toMatchObject({ kind: "invalid_argument", field });
-    }
-    expect(date.isHoliday("2026-12-25", {})).toBe(true);
-    expect(boleto.getInfo(line, {})).toEqual(boleto.getInfo(line));
+    expect(date.isHoliday("2026-12-25", { uf: null as never })).toBe(
+      date.isHoliday("2026-12-25", {}),
+    );
+    expect(boleto.getInfo(line, { asOf: null as never })).toEqual(boleto.getInfo(line));
   });
 
   it("checks the UF before the value", () => {

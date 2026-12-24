@@ -8,7 +8,12 @@ import org.jspecify.annotations.Nullable;
 /** CPF, the Receita Federal number of a natural person (cpf.R1 to cpf.R11). Test data only. */
 public final class Cpf {
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape(" .-", false, Pattern.compile("[0-9]{11}"), "cpf.R1");
+      new Normalise.Shape(
+          " .-",
+          false,
+          Pattern.compile("[0-9]{11}"),
+          "cpf.R1",
+          new Normalise.Steps("cpf.R2", "cpf.R1", "cpf.R1", Normalise.DIGIT));
   private static final String MASK = "ddd.ddd.ddd-dd";
   private static final int[] W1 = {10, 9, 8, 7, 6, 5, 4, 3, 2};
   private static final int[] W2 = {11, 10, 9, 8, 7, 6, 5, 4, 3, 2};

@@ -8,10 +8,9 @@
 //! ```
 
 use crate::error::invalid_input;
-use crate::norm::{bounded, mask};
+use crate::norm::{self, Shape, Steps, mask};
 use crate::{Error, random};
 
-const SEPARATORS: [char; 2] = ['-', ' '];
 /// `L` is a letter, `N` a digit (`licensePlate.R4`, `licensePlate.R5`).
 const MERCOSUL: &str = "LLLNLNN";
 const LEGACY: &str = "LLLNNNN";
@@ -45,27 +44,20 @@ pub struct LicensePlateFormat {
 /// Trim, drop the separators, fold ASCII case, then check the characters: a symbol anywhere is
 /// `licensePlate.R2`, then any other letter or digit outside `A-Z0-9` is `licensePlate.R3`. The length
 /// (`licensePlate.R1`) comes last, the ts `brokenRule` order.
+const SHAPE: Shape = Shape {
+    separators: &['-', ' '],
+    alnum: true,
+    lengths: &[7],
+    rule: "licensePlate.R4",
+    steps: Some(Steps {
+        symbol: "licensePlate.R2",
+        alphabet: "licensePlate.R1",
+        length: "licensePlate.R1",
+    }),
+};
+
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    let trimmed = bounded(value).ok_or_else(|| invalid_input(function, "licensePlate.R1"))?;
-    let plate: String = trimmed
-        .chars()
-        .filter(|c| !SEPARATORS.contains(c))
-        .map(|c| c.to_ascii_uppercase())
-        .collect();
-    if plate.chars().any(|c| !c.is_alphanumeric()) {
-        return Err(invalid_input(function, "licensePlate.R2"));
-    }
-    if !plate
-        .chars()
-        .all(|c| c.is_ascii_uppercase() || c.is_ascii_digit())
-    {
-        return Err(invalid_input(function, "licensePlate.R3"));
-    }
-    if plate.len() == 7 {
-        Ok(plate)
-    } else {
-        Err(invalid_input(function, "licensePlate.R1"))
-    }
+    norm::canonical(function, value, &SHAPE)
 }
 
 fn matches_pattern(plate: &str, pattern: &str) -> bool {
@@ -234,7 +226,7 @@ mod tests {
         );
         assert_eq!(
             parse("ABC1Ç23"),
-            Err(invalid_input(PARSE, "licensePlate.R3"))
+            Err(invalid_input(PARSE, "licensePlate.R2"))
         );
         assert_eq!(
             parse("ABÇ!D23"),
@@ -284,7 +276,7 @@ mod tests {
         );
         assert_eq!(
             format("ABC1Ç23"),
-            Err(invalid_input("licensePlate.format", "licensePlate.R3"))
+            Err(invalid_input("licensePlate.format", "licensePlate.R2"))
         );
         assert_eq!(
             format("ABC123"),

@@ -8,12 +8,12 @@ defmodule BrasilInterface.Registry.ClassTrib do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("classTrib.get") do
     call = fn [value], _o -> ClassTrib.get(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("classTrib.isValid") do
     call = fn [value], _o -> ClassTrib.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

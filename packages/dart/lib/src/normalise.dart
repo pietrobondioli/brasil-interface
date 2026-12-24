@@ -1,5 +1,33 @@
 import 'package:brasil_interface/src/errors.dart';
 
+/// The rules of the three normalisation steps a wrong shape can break, checked
+/// in this order (DEC-338).
+final class Steps {
+  /// Creates the steps of one identifier.
+  const new({
+    required this.symbol,
+    required this.alphabet,
+    required this.length,
+    required this.chars,
+    this.size,
+  });
+
+  /// C-NORM-3: a character that is neither an ASCII letter nor an ASCII digit.
+  final String symbol;
+
+  /// C-NORM-4: an ASCII letter outside [chars].
+  final String alphabet;
+
+  /// C-NORM-7, C-NORM-8: the length, or over the cap.
+  final String length;
+
+  /// The allowed characters.
+  final String chars;
+
+  /// The canonical length, when a value that has it breaks [Shape.rule].
+  final int? size;
+}
+
 /// What normalisation keeps of one identifier, and the canonical form it must
 /// match (C-NORM-2..6).
 final class Shape {
@@ -9,6 +37,7 @@ final class Shape {
     required this.upper,
     required this.pattern,
     required this.rule,
+    this.steps,
   });
 
   /// Characters removed anywhere in the value (C-NORM-3).
@@ -23,6 +52,9 @@ final class Shape {
 
   /// The spec rule a wrong shape fails (C-ERR-3).
   final String rule;
+
+  /// The rule of each step; without it every wrong shape fails [rule].
+  final Steps? steps;
 }
 
 const int _maxCodePoints = 256; // C-NORM-8
@@ -79,9 +111,9 @@ String? bounded(String value) {
   return value.runes.length > _maxCodePoints ? null : trim(value);
 }
 
-/// The canonical form of [value], or null when it is longer than 256 code
-/// points, or does not match [shape]. Never throws.
-String? canonical(String value, Shape shape) {
+/// [value] trimmed, with no separator and a-z folded when [shape] says so.
+/// Null when it is longer than 256 code points.
+String? folded(String value, Shape shape) {
   final trimmed = bounded(value);
   if (trimmed == null) return null;
   final out = StringBuffer();
@@ -90,86 +122,37 @@ String? canonical(String value, Shape shape) {
     final fold = shape.upper && r >= 0x61 && r <= 0x7A;
     out.writeCharCode(fold ? r - 0x20 : r);
   }
-  final s = out.toString();
-  return shape.pattern.hasMatch(s) ? s : null;
+  return out.toString();
 }
 
-/// [canonical], or `invalid_input` raised by [fn].
+/// The canonical form of [value], or null when it is longer than 256 code
+/// points, or does not match [shape]. Never throws.
+String? canonical(String value, Shape shape) {
+  final s = folded(value, shape);
+  return s != null && shape.pattern.hasMatch(s) ? s : null;
+}
+
+final RegExp _notAlnum = RegExp('[^0-9A-Za-z]');
+
+/// The first step of [shape] that the [folded] value [s] breaks, else the rule
+/// of the shape.
+String _brokenRule(String? s, Shape shape) {
+  final steps = shape.steps;
+  if (steps == null) return shape.rule;
+  if (s == null) return steps.length;
+  if (s.contains(_notAlnum)) return steps.symbol;
+  if (s.split('').any((c) => !steps.chars.contains(c))) return steps.alphabet;
+  return s.length == steps.size ? shape.rule : steps.length;
+}
+
+/// [canonical], or `invalid_input` raised by [fn] with the rule [value] breaks.
 String canonicalOrThrow(String fn, String value, Shape shape) {
   final s = canonical(value, shape);
-  if (s == null) {
-    throw BrasilInterfaceException(
-      ErrorKind.invalidInput,
-      fn,
-      '$fn: value has the wrong shape',
-      rule: shape.rule,
-    );
-  }
-  return s;
-}
-
-/// [canonical], or `invalid_input` raised by [fn] (a spec id `domain.op`). The
-/// rule names what the characters break: `R2` for an ASCII character that is
-/// neither a separator nor in [alphabet], `R3` for any other character outside
-/// [alphabet] (letters are folded first when [Shape.upper] is set), and
-/// [lengthRule] when every character is allowed (C-ERR-3).
-String canonicalOrRefuse(
-  String fn,
-  String value,
-  Shape shape,
-  String alphabet,
-  String lengthRule,
-) {
-  final s = canonical(value, shape);
   if (s != null) return s;
   throw BrasilInterfaceException(
     ErrorKind.invalidInput,
     fn,
     '$fn: value has the wrong shape',
-    rule: _badCharRule(fn, value, shape, alphabet) ?? lengthRule,
+    rule: _brokenRule(folded(value, shape), shape),
   );
-}
-
-/// [canonical], or `invalid_input` raised by [fn]. The rule is [charRule] when
-/// a character is neither a separator nor in [alphabet] (letters included),
-/// and the shape's own rule otherwise (C-ERR-3).
-String canonicalOrRefuseChar(
-  String fn,
-  String value,
-  Shape shape,
-  String alphabet,
-  String charRule,
-) {
-  final s = canonical(value, shape);
-  if (s != null) return s;
-  throw BrasilInterfaceException(
-    ErrorKind.invalidInput,
-    fn,
-    '$fn: value has the wrong shape',
-    rule: _badCharRule(fn, value, shape, alphabet) == null
-        ? shape.rule
-        : charRule,
-  );
-}
-
-/// The rule of the characters of [value] that are neither a separator nor in
-/// [alphabet], or null when every character is allowed or the value is over the
-/// length cap. An ASCII symbol gives R2 wherever it is, before a letter gives
-/// R3, as the steps of the shape run in the TS package.
-String? _badCharRule(String fn, String value, Shape shape, String alphabet) {
-  final trimmed = bounded(value);
-  if (trimmed == null) return null;
-  final domain = fn.substring(0, fn.indexOf('.'));
-  var outside = false;
-  for (final r in trimmed.runes) {
-    if (shape.separators.runes.contains(r)) continue;
-    final c = shape.upper && r >= 0x61 && r <= 0x7A ? r - 0x20 : r;
-    if (alphabet.runes.contains(c)) continue;
-    final ascii = c < 0x80;
-    final alnum =
-        ascii && RegExp('[A-Za-z0-9]').hasMatch(String.fromCharCode(c));
-    if (ascii && !alnum) return '$domain.R2';
-    outside = true;
-  }
-  return outside ? '$domain.R3' : null;
 }

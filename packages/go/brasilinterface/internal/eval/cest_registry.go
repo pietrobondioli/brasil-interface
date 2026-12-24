@@ -50,4 +50,10 @@ func init() {
 		"cest.isValid": {},
 		"cest.parse":   {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"cest.format":  {"value"},
+		"cest.get":     {"value"},
+		"cest.isValid": {"value"},
+		"cest.parse":   {"value"},
+	})
 }

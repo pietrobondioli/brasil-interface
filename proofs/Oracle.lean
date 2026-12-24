@@ -84,13 +84,13 @@ def checkKeys (opts : Json) (allowed : List String) : Except Kind Unit := do
   for k in keysOf opts do
     unless allowed.contains k do throw .invalidArgument
 
-/-- A boolean option; absent means its default `false`, a non-boolean is invalid_argument. -/
+/-- A boolean option; absent or null (C-OPT-2) means its default `false`, a non-boolean is invalid_argument. -/
 def boolOpt (opts : Json) (allowed : List String) (name : String) : Except Kind Bool := do
   checkKeys opts allowed
   match opts.getObjVal? name with
   | .ok (.bool b) => pure b
+  | .ok .null | .error _ => pure false
   | .ok _ => throw .invalidArgument
-  | .error _ => pure false
 
 /-- C-NORM-1: identifiers are strings only; anything else is invalid_input. -/
 def strArg (args : Array Json) : Option String :=
@@ -104,12 +104,12 @@ def strOr (args : Array Json) : Except Kind String :=
   | some s => pure s
   | none => throw .invalidInput
 
-/-- The `mode` option (C-MODE-1): `permissive` by default; any other value is invalid_argument. -/
+/-- The `mode` option (C-MODE-1): `permissive` when absent or null (C-OPT-2); any other value is invalid_argument. -/
 def modeOpt (opts : Json) : Except Kind Mode := do
   checkKeys opts ["mode"]
   match opts.getObjVal? "mode" with
   | .ok (.str "strict") => pure .strict
-  | .ok (.str "permissive") | .error _ => pure .permissive
+  | .ok (.str "permissive") | .ok .null | .error _ => pure .permissive
   | .ok _ => throw .invalidArgument
 
 /-- One call. `none`: the function is not modelled here. -/

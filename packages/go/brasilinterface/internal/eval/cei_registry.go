@@ -38,4 +38,9 @@ func init() {
 		"cei.isValid": {},
 		"cei.parse":   {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"cei.format":  {"value"},
+		"cei.isValid": {"value"},
+		"cei.parse":   {"value"},
+	})
 }

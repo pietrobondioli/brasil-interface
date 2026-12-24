@@ -25,6 +25,18 @@ final class GeneratedState {
           Map.entry("state.list", Set.of()),
           Map.entry("state.listByRegion", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("state.getByIbgeCode", List.of("code")),
+          Map.entry("state.getCapital", List.of("uf")),
+          Map.entry("state.getCodeByName", List.of("name")),
+          Map.entry("state.getNameByCode", List.of("code")),
+          Map.entry("state.getRegions", List.of()),
+          Map.entry("state.getTimezone", List.of("uf")),
+          Map.entry("state.list", List.of()),
+          Map.entry("state.listByRegion", List.of("region")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "state.getByIbgeCode" -> stateGetByIbgeCode(args);
@@ -58,7 +70,7 @@ final class GeneratedState {
   }
 
   private static @Nullable Object stateGetTimezone(List<?> args) {
-    var uf = Adapter.text(args, 0);
+    var uf = Adapter.uf(args, 0);
     return State.getTimezone(uf);
   }
 
@@ -79,7 +91,7 @@ final class GeneratedState {
   }
 
   private static @Nullable Object stateGetCapital(List<?> args) {
-    var uf = Adapter.text(args, 0);
+    var uf = Adapter.uf(args, 0);
     return State.getCapital(uf);
   }
 

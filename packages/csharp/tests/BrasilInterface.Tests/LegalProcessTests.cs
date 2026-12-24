@@ -31,12 +31,12 @@ public class LegalProcessTests
     }
 
     [Theory]
-    [InlineData("0122386-69.2025.1.00.000")]
-    [InlineData("0122386/69.2025.1.00.0000")]
-    public void FormatNamesRuleR1ForAShapeError(string value)
+    [InlineData("0122386-69.2025.1.00.000", "legalProcess.R1")]
+    [InlineData("0122386/69.2025.1.00.0000", "legalProcess.R2")]
+    public void FormatNamesTheRuleOfAShapeError(string value, string rule)
     {
         BrasilInterfaceException error = Thrown(() => LegalProcess.Format(value));
-        Assert.Equal("legalProcess.R1", error.Rule);
+        Assert.Equal(rule, error.Rule);
     }
 
     [Fact]
@@ -44,13 +44,7 @@ public class LegalProcessTests
         Assert.Equal("0122386-69.2025.1.00.0000", LegalProcess.Format("01223866920251000000"));
 
     [Fact]
-    public void GenerateRejectsNullOptionsAsInvalidArgument()
-    {
-        BrasilInterfaceException error = Thrown(() => LegalProcess.Generate(null));
-        Assert.Equal(ErrorKind.InvalidArgument, error.Kind);
-        Assert.Equal("options", error.Field);
-        Assert.Equal("legalProcess.generate", error.Function);
-    }
+    public void GenerateTakesNullOptionsAsNotGiven() => Assert.True(LegalProcess.IsValid(LegalProcess.Generate(null)));
 
     [Fact]
     public void GenerateOnlyMakesNumbersThatPassIsValid()

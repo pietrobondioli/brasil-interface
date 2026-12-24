@@ -693,7 +693,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "nfseKey.R1"
         }
       },
       "rules": [
@@ -712,7 +713,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "nfseKey.R1"
         }
       },
       "rules": [
@@ -793,7 +795,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_check_digit"
+          "kind": "invalid_check_digit",
+          "rule": "nfseKey.R8"
         }
       },
       "rules": [
@@ -812,7 +815,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "nfseKey.R1"
         }
       },
       "rules": [
@@ -821,6 +825,86 @@
       "source": {
         "kind": "convention",
         "rule": "nfseKey.R1"
+      }
+    },
+    {
+      "id": "nfseKey.parse.0006",
+      "fn": "nfseKey.parse",
+      "args": [
+        "3550308229999999900019100ा000000012326100000045674"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "nfseKey.R2"
+        }
+      },
+      "rules": [
+        "nfseKey.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "nfseKey.parse.0007",
+      "fn": "nfseKey.parse",
+      "args": [
+        "3550308229999999900019100²000000012326100000045674"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "nfseKey.R2"
+        }
+      },
+      "rules": [
+        "nfseKey.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "nfseKey.parse.0008",
+      "fn": "nfseKey.parse",
+      "args": [
+        "3550308229999999900019100🙂000000012326100000045674"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "nfseKey.R2"
+        }
+      },
+      "rules": [
+        "nfseKey.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "nfseKey.parse.0009",
+      "fn": "nfseKey.parse",
+      "args": [
+        "35503082299999999000191000000000012326100000045674                                                                                                                                                                                                                                                                 "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "nfseKey.R1"
+        }
+      },
+      "rules": [
+        "nfseKey.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
       }
     }
   ]

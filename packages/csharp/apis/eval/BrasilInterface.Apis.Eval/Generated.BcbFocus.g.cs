@@ -19,9 +19,20 @@ internal static class BcbFocusRegistry
             ["bcbFocus.getExpectations"] = ["baseUrl", "timeout", "userAgent"],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["bcbFocus.getExpectations"] = ["indicator"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, Task<object?>>> Calls =
         new Dictionary<string, Func<JsonElement, Task<object?>>>
         {
-            ["bcbFocus.getExpectations"] = async r => await BcbFocus.GetExpectationsAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
+            ["bcbFocus.getExpectations"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await BcbFocus.GetExpectationsAsync(Args.Str(r, 0), options).ConfigureAwait(false);
+            },
         };
 }

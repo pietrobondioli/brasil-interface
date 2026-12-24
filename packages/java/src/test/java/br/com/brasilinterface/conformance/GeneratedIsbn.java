@@ -21,6 +21,14 @@ final class GeneratedIsbn {
           Map.entry("isbn.isValid", Set.of()),
           Map.entry("isbn.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("isbn.format", List.of("value")),
+          Map.entry("isbn.getInfo", List.of("value")),
+          Map.entry("isbn.isValid", List.of("value")),
+          Map.entry("isbn.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "isbn.isValid" -> isbnIsValid(args);

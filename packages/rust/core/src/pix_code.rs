@@ -109,7 +109,7 @@ fn printable(s: &str) -> bool {
     s.bytes().all(|b| (b' '..=b'~').contains(&b))
 }
 
-/// `min` to `max` printable ASCII characters.
+/// `1` to `max` printable ASCII characters (`pixCode.R14`, `R15`, `R24`, `R25`).
 fn text(s: &str, max: usize) -> bool {
     (1..=max).contains(&s.len()) && printable(s)
 }
@@ -119,6 +119,24 @@ fn is_amount(s: &str) -> bool {
     let (whole, cents) = s.split_once('.').unwrap_or((s, "00"));
     let whole_ok = whole == "0" || (matches!(whole.len(), 1..=10) && !whole.starts_with('0'));
     whole_ok && all_digits(whole) && matches!(cents.len(), 1 | 2) && all_digits(cents)
+}
+
+/// An amount as written, with an optional sign and any digits, for `pixCode.R22`.
+fn written(s: &str) -> bool {
+    let body = s.strip_prefix(['+', '-']).unwrap_or(s);
+    let (whole, frac) = body.split_once('.').unwrap_or((body, "0"));
+    !whole.is_empty() && all_digits(whole) && !frac.is_empty() && all_digits(frac)
+}
+
+/// The rule a `build` amount breaks: the number (`pixCode.R22`) or the form (`pixCode.R21`).
+fn amount_rule(amount: &str) -> Option<&'static str> {
+    if is_amount(amount) {
+        None
+    } else if amount.len() <= 13 && written(amount) {
+        Some("pixCode.R22")
+    } else {
+        Some("pixCode.R21")
+    }
 }
 
 /// A `scheme://` prefix, whatever the scheme (`pixCode.R17`).
@@ -136,112 +154,193 @@ fn tlv(id: &str, value: &str) -> String {
     format!("{id}{:02}{value}", value.len())
 }
 
-/// The fields of a payload or a template, in order.
-struct Fields<'a>(Vec<(&'a str, &'a str)>);
+/// The fields of a payload or a template, in order; `None` on a bad layout (`pixCode.R3`). The text
+/// is printable ASCII, checked first (`pixCode.R2`).
+type Fields<'a> = Vec<(&'a str, &'a str)>;
 
-impl<'a> Fields<'a> {
-    /// `None` on a bad layout or a repeated ID (`pixCode.R3`, `R5`, `R35`). `text` is ASCII.
-    fn read(mut text: &'a str) -> Option<Self> {
-        let mut fields = Self(Vec::new());
-        while !text.is_empty() {
-            let (head, rest) = text.split_at_checked(4).filter(|(h, _)| all_digits(h))?;
-            let (id, length) = head.split_at(2);
-            let (value, rest) = rest.split_at_checked(length.parse().unwrap_or_default())?;
-            if fields.get(id).is_some() {
-                return None;
-            }
-            fields.0.push((id, value));
-            text = rest;
-        }
-        Some(fields)
+fn fields_of(mut text: &str) -> Option<Fields<'_>> {
+    let mut fields = Vec::new();
+    while !text.is_empty() {
+        let (head, rest) = text.split_at_checked(4).filter(|(h, _)| all_digits(h))?;
+        // `all_digits` checked the four characters, so the length parses.
+        let (id, length) = head.split_at(2);
+        let (value, rest) = rest.split_at_checked(length.parse().unwrap_or(0))?;
+        fields.push((id, value));
+        text = rest;
     }
+    Some(fields)
+}
 
-    fn get(&self, id: &str) -> Option<&'a str> {
-        self.0.iter().find(|(i, _)| *i == id).map(|(_, v)| *v)
-    }
+/// The value of `id` as a map built from the fields keeps it: the last one.
+fn value_of<'a>(fields: &[(&str, &'a str)], id: &str) -> Option<&'a str> {
+    fields.iter().rev().find(|(i, _)| *i == id).map(|(_, v)| *v)
+}
 
-    /// Whether a field is there and `rule` holds.
-    fn has(&self, id: &str, rule: impl Fn(&str) -> bool) -> bool {
-        self.get(id).is_some_and(rule)
-    }
+/// Whether an ID is in the fields more than once (`pixCode.R5`, `R35`).
+fn repeats(fields: &[(&str, &str)]) -> bool {
+    fields
+        .iter()
+        .enumerate()
+        .any(|(n, (id, _))| fields.iter().take(n).any(|(i, _)| i == id))
+}
 
-    /// Whether a field is absent, or `rule` holds.
-    fn may(&self, id: &str, rule: impl Fn(&str) -> bool) -> bool {
-        self.get(id).is_none_or(rule)
+fn is_crc_hex(c: &str) -> bool {
+    c.len() == 4 && c.bytes().all(|b| b.is_ascii_hexdigit())
+}
+
+/// The root fields, the CRC last and in capitals (`pixCode.R5` to `R10`).
+fn root_rule(root: &[(&str, &str)], sub: &[(&str, &str)]) -> Option<&'static str> {
+    const REQUIRED: [&str; 8] = ["00", "52", "53", "58", "59", "60", "62", "63"];
+    let crc = value_of(root, "63").unwrap_or_default();
+    if repeats(root) {
+        Some("pixCode.R5")
+    } else if value_of(root, "00").unwrap_or("01") != "01" {
+        Some("pixCode.R6")
+    } else if REQUIRED.iter().any(|id| value_of(root, id).is_none())
+        || value_of(sub, "05").is_none()
+    {
+        Some("pixCode.R7")
+    } else if root.last().is_none_or(|(id, _)| *id != "63") {
+        Some("pixCode.R8")
+    } else if !is_crc_hex(crc) {
+        Some("pixCode.R9")
+    } else if crc != crc.to_ascii_uppercase() {
+        Some("pixCode.R10")
+    } else {
+        None
     }
 }
 
-/// The one Pix template among fields 26 to 51, each of which needs a GUI (`pixCode.R11`, `R12`).
-fn pix_template<'a>(root: &Fields<'a>) -> Option<Fields<'a>> {
-    let mut pix = None;
-    for (_, value) in root.0.iter().filter(|(id, _)| ("26"..="51").contains(id)) {
-        let template = Fields::read(value)?;
-        if template.get("00")?.eq_ignore_ascii_case(GUI) && pix.replace(template).is_some() {
-            return None;
-        }
+/// The one Pix template: a GUI, no more and no fewer, with a key or a URL (`pixCode.R11`-`R13`).
+fn pix_of<'a>(templates: &[Fields<'a>]) -> Result<Fields<'a>, &'static str> {
+    let pix: Vec<&Fields<'a>> = templates
+        .iter()
+        .filter(|t| {
+            value_of(t, "00")
+                .unwrap_or_default()
+                .eq_ignore_ascii_case(GUI)
+        })
+        .collect();
+    let Some(&first) = pix.first() else {
+        return Err("pixCode.R11");
+    };
+    if templates.iter().any(|t| value_of(t, "00").is_none()) {
+        Err("pixCode.R11")
+    } else if pix.len() > 1 {
+        Err("pixCode.R12")
+    } else if value_of(first, "01").is_none() && value_of(first, "25").is_none() {
+        Err("pixCode.R13")
+    } else {
+        Ok(first.clone())
     }
-    pix
 }
 
-/// Reads a payload: its fields, and whether the CRC matches. `None` when any shape rule fails,
-/// which is every rule but the CRC (`pixCode.R30`).
-fn read(value: &str, t: &mut impl Trace) -> Option<(PixCodeInfo, bool)> {
-    let payload = Some(trim(value)).filter(|s| s.len() <= MAX_CHARS && printable(s))?;
-    let root = Fields::read(payload)?;
-    let (body, crc) = payload.split_at(payload.len().saturating_sub(4));
-    let is_hex = |c: &str| {
-        c.len() == 4
-            && c.bytes()
-                .all(|b| b.is_ascii_digit() || (b'A'..=b'F').contains(&b))
-    };
-    let shape_ok = root.0.last().is_some_and(|(id, _)| *id == "63")
-        && root.has("63", is_hex)
-        && root.has("00", |v| v == "01")
-        && root.may("01", |v| v.len() == 2)
-        && root.has("52", |v| v.len() == 4 && all_digits(v))
-        && root.has("53", |v| v == "986")
-        && root.may("54", is_amount)
-        && root.has("58", |v| v == "BR")
-        && root.may("61", |v| !v.is_empty())
-        && root.has("62", |v| v.len() <= 29);
-    let name = root.get("59").filter(|v| text(v, 25))?;
-    let city = root.get("60").filter(|v| text(v, 15))?;
-    let txid = Fields::read(root.get("62")?)?
-        .get("05")
-        .filter(|v| !v.is_empty())?;
-    let pix = pix_template(&root)?;
-    let (key, url) = (pix.get("01"), pix.get("25"));
-    let pix_ok = key.or(url).is_some()
-        && pix.may("01", |v| text(v, 77))
-        && pix.may("02", |v| text(v, 72))
-        && pix.may("25", |v| text(v, 77) && !has_scheme(v));
-    let info = PixCodeInfo {
-        pix_key: key.map(str::to_owned),
-        url: url.map(str::to_owned),
-        description: pix.get("02").map(str::to_owned),
-        amount: root.get("54").map(str::to_owned),
-        txid: txid.to_owned(),
-        merchant_name: name.to_owned(),
-        merchant_city: city.to_owned(),
-    };
-    (shape_ok && pix_ok).then(|| {
-        let expected = crc16(body, t);
-        let ok = expected == crc;
-        let at = body.len() + 1..=payload.len();
-        (info, t.digit("pixCode.R9", at, [expected], ok))
+/// The key, the description and the URL of the Pix template (`pixCode.R14`, `R15`, `R17`).
+fn pix_values_rule(pix: &[(&str, &str)]) -> Result<(), &'static str> {
+    if !value_of(pix, "01").is_none_or(|v| text(v, 77)) {
+        Err("pixCode.R14")
+    } else if !value_of(pix, "02").is_none_or(|v| text(v, 72)) {
+        Err("pixCode.R15")
+    } else if !value_of(pix, "25").is_none_or(|v| text(v, 77) && !has_scheme(v)) {
+        Err("pixCode.R17")
+    } else {
+        Ok(())
+    }
+}
+
+/// The amount, the txid, the merchant and the reference of the root (`pixCode.R18`, `R21` to `R27`).
+fn root_values_rule(root: &[(&str, &str)], sub: &[(&str, &str)]) -> Result<(), &'static str> {
+    let txid = value_of(sub, "05").unwrap_or_default();
+    if txid.is_empty() || value_of(root, "62").unwrap_or_default().len() > 29 {
+        return Err("pixCode.R18");
+    }
+    if let Some(rule) = value_of(root, "54").and_then(amount_rule) {
+        return Err(rule);
+    }
+    let wrong = |id: &str, ok: fn(&str) -> bool| value_of(root, id).is_some_and(|v| !ok(v));
+    let broken = [
+        (
+            wrong("52", |v| v.len() == 4 && all_digits(v)),
+            "pixCode.R23",
+        ),
+        (wrong("53", |v| v == "986"), "pixCode.R23"),
+        (wrong("58", |v| v == "BR"), "pixCode.R23"),
+        (wrong("59", |v| text(v, 25)), "pixCode.R24"),
+        (wrong("60", |v| text(v, 15)), "pixCode.R25"),
+        (wrong("61", |v| !v.is_empty()), "pixCode.R26"),
+        (wrong("01", |v| v.len() == 2), "pixCode.R27"),
+    ];
+    let first = broken.into_iter().find(|(is_wrong, _)| *is_wrong);
+    first.map_or(Ok(()), |(_, rule)| Err(rule))
+}
+
+/// What a payload says, or the first rule of its shape that it breaks (`pixCode.R1` to `R35`).
+/// The CRC is not checked here.
+fn read(value: &str) -> Result<PixCodeInfo, &'static str> {
+    let payload = trim(value);
+    if payload.chars().count() > MAX_CHARS {
+        return Err("pixCode.R1");
+    }
+    if !printable(payload) {
+        return Err("pixCode.R2");
+    }
+    let root = fields_of(payload).ok_or("pixCode.R3")?;
+    let mut nested: Vec<(&str, Fields)> = Vec::new();
+    for (id, value) in &root {
+        if ("26"..="51").contains(id) || *id == "62" {
+            nested.push((id, fields_of(value).ok_or("pixCode.R4")?));
+        }
+    }
+    let sub = nested
+        .iter()
+        .rev()
+        .find(|(id, _)| *id == "62")
+        .map_or(Vec::new(), |(_, t)| t.clone());
+    let templates: Vec<Fields> = nested
+        .iter()
+        .filter(|(id, _)| *id != "62")
+        .map(|(_, t)| t.clone())
+        .collect();
+    if let Some(rule) = root_rule(&root, &sub) {
+        return Err(rule);
+    }
+    let pix = pix_of(&templates)?;
+    pix_values_rule(&pix)?;
+    root_values_rule(&root, &sub)?;
+    if repeats(&sub) || templates.iter().any(|t| repeats(t)) {
+        return Err("pixCode.R35");
+    }
+    let root_value = |id: &str| value_of(&root, id).unwrap_or_default().to_owned();
+    Ok(PixCodeInfo {
+        pix_key: value_of(&pix, "01").map(str::to_owned),
+        url: value_of(&pix, "25").map(str::to_owned),
+        description: value_of(&pix, "02").map(str::to_owned),
+        amount: value_of(&root, "54").map(str::to_owned),
+        txid: value_of(&sub, "05").unwrap_or_default().to_owned(),
+        merchant_name: root_value("59"),
+        merchant_city: root_value("60"),
     })
+}
+
+/// Whether the last four characters are the CRC of the rest (`pixCode.R9`). Call after [`read`].
+fn crc_ok(value: &str, t: &mut impl Trace) -> bool {
+    let payload = trim(value);
+    let (body, crc) = payload.split_at(payload.len().saturating_sub(4));
+    let expected = crc16(body, t);
+    let ok = expected == crc;
+    t.digit("pixCode.R9", body.len() + 1..=payload.len(), [expected], ok)
 }
 
 /// The steps of `isValid`, for `brasili explain`.
 pub(crate) fn explain(value: &str, t: &mut Recorder) -> Outcome {
-    let (_, ok) = read(value, t).ok_or_else(|| invalid_input("pixCode.explain", "pixCode.R3"))?;
-    Ok((trim(value).to_owned(), ok))
+    read(value).map_err(|rule| invalid_input("pixCode.explain", rule))?;
+    Ok((trim(value).to_owned(), crc_ok(value, t)))
 }
 
 /// Whether `value` is a Pix code with the right CRC (`pixCode.R1`-`R29`). Never fails.
 #[must_use]
 pub fn is_valid(value: &str) -> bool {
-    read(value, &mut ()).is_some_and(|(_, crc_ok)| crc_ok)
+    read(value).is_ok() && crc_ok(value, &mut ())
 }
 
 /// The fields of a Pix code.
@@ -249,15 +348,26 @@ pub fn is_valid(value: &str) -> bool {
 /// # Errors
 ///
 /// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not a Pix code; [`ErrorKind::InvalidCheckDigit`](crate::ErrorKind::InvalidCheckDigit) when only
-/// the CRC is wrong.
+/// the CRC is wrong (`pixCode.R9`).
 pub fn get_info(value: &str) -> Result<PixCodeInfo, Error> {
     const FUNCTION: &str = "pixCode.getInfo";
-    let (info, crc_ok) =
-        read(value, &mut ()).ok_or_else(|| invalid_input(FUNCTION, "pixCode.R3"))?;
-    if crc_ok {
+    let info = read(value).map_err(|rule| invalid_input(FUNCTION, rule))?;
+    if crc_ok(value, &mut ()) {
         Ok(info)
     } else {
-        Err(bad_check_digit(FUNCTION, "pixCode.R30"))
+        Err(bad_check_digit(FUNCTION, "pixCode.R9"))
+    }
+}
+
+/// The rule a printed field of `build` breaks: a character that is not printable (`pixCode.R2`),
+/// or a length outside `1` to `max`.
+fn printed(value: &str, max: usize, rule: &'static str) -> Option<&'static str> {
+    if !printable(value) {
+        Some("pixCode.R2")
+    } else if text(value, max) {
+        None
+    } else {
+        Some(rule)
     }
 }
 
@@ -265,45 +375,58 @@ pub fn get_info(value: &str) -> Result<PixCodeInfo, Error> {
 ///
 /// # Errors
 ///
-/// [`ErrorKind::InvalidArgument`](crate::ErrorKind::InvalidArgument) when a field is outside its rule (`pixCode.R34`).
+/// [`ErrorKind::InvalidArgument`](crate::ErrorKind::InvalidArgument) when a field is outside its rule
+/// (`pixCode.R2`, `R15`, `R16`, `R20` to `R22`, `R24`, `R25`, `R33`).
 pub fn build(fields: &PixCodeInput) -> Result<String, Error> {
     const FUNCTION: &str = "pixCode.build";
-    let (key, name, city) = (
-        &fields.pix_key,
-        &fields.merchant_name,
-        &fields.merchant_city,
-    );
     let txid = fields.txid.as_deref().unwrap_or(NO_TXID);
     let is_txid = |t: &str| {
         t == NO_TXID || (matches!(t.len(), 1..=25) && t.bytes().all(|b| b.is_ascii_alphanumeric()))
     };
-    let mut pix = tlv("00", GUI) + &tlv("01", key);
+    let key_ok = matches!(fields.pix_key.len(), 1..=77)
+        && fields.pix_key.bytes().all(|b| (b'!'..=b'~').contains(&b));
+    let rules = [
+        ("pixKey", (!key_ok).then_some("pixCode.R33")),
+        (
+            "merchantName",
+            printed(&fields.merchant_name, 25, "pixCode.R24"),
+        ),
+        (
+            "merchantCity",
+            printed(&fields.merchant_city, 15, "pixCode.R25"),
+        ),
+        ("amount", fields.amount.as_deref().and_then(amount_rule)),
+        ("txid", (!is_txid(txid)).then_some("pixCode.R20")),
+        (
+            "description",
+            fields
+                .description
+                .as_deref()
+                .and_then(|d| printed(d, 72, "pixCode.R15")),
+        ),
+    ];
+    if let Some((field, rule)) = rules
+        .into_iter()
+        .find_map(|(field, rule)| rule.map(|rule| (field, rule)))
+    {
+        return Err(invalid_argument(
+            FUNCTION,
+            field,
+            rule,
+            "a field is outside its rule",
+        ));
+    }
+    let mut pix = tlv("00", GUI) + &tlv("01", &fields.pix_key);
     if let Some(description) = &fields.description {
         pix += &tlv("02", description);
     }
-    let checks = [
-        (text(key, 77) && !key.contains(' '), "pixKey", "bad pixKey"),
-        (text(name, 25), "merchantName", "bad merchantName"),
-        (text(city, 15), "merchantCity", "bad merchantCity"),
-        (
-            fields.amount.as_deref().is_none_or(is_amount),
-            "amount",
-            "bad amount",
-        ),
-        (is_txid(txid), "txid", "bad txid"),
-        (
-            fields.description.as_deref().is_none_or(|d| text(d, 72)),
+    if pix.len() > MAX_TEMPLATE {
+        return Err(invalid_argument(
+            FUNCTION,
             "description",
-            "bad description",
-        ),
-        (
-            pix.len() <= MAX_TEMPLATE,
-            "description",
-            "pixKey and description are too long together",
-        ),
-    ];
-    if let Some((_, field, message)) = checks.into_iter().find(|(ok, ..)| !ok) {
-        return Err(invalid_argument(FUNCTION, field, "pixCode.R34", message));
+            "pixCode.R16",
+            "the key and the description are too long together",
+        ));
     }
     let amount = fields.amount.as_deref().map(|a| tlv("54", a));
     let body = [
@@ -313,8 +436,8 @@ pub fn build(fields: &PixCodeInput) -> Result<String, Error> {
         tlv("53", "986"),
         amount.unwrap_or_default(),
         tlv("58", "BR"),
-        tlv("59", name),
-        tlv("60", city),
+        tlv("59", &fields.merchant_name),
+        tlv("60", &fields.merchant_city),
         tlv("62", &tlv("05", txid)),
         "6304".to_owned(),
     ]
@@ -349,7 +472,7 @@ mod tests {
         let wrong_crc = format!("{}0000", code.get(..code.len() - 4).unwrap());
         assert_eq!(
             get_info(&wrong_crc),
-            Err(bad_check_digit("pixCode.getInfo", "pixCode.R30"))
+            Err(bad_check_digit("pixCode.getInfo", "pixCode.R9"))
         );
     }
 

@@ -23,16 +23,28 @@ module BrasilInterface
     def get_address_info(value, provider: :viaCep, base_url: PROVIDERS[provider], timeout: Apis::Http::DEFAULT_TIMEOUT,
       user_agent: Apis::Http::USER_AGENT)
       fn = "cep.getAddressInfo"
-      raise ApiError.bad_argument(fn, "provider", "cep.R23", "provider is not viaCep or brasilApi") unless PROVIDERS.key?(provider)
+      provider = :viaCep if provider.nil? # a null provider is not given (DEC-334)
+      raise ApiError.bad_argument(fn, "provider", "C-OPT-2", "provider is not viaCep or brasilApi") unless PROVIDERS.key?(provider)
 
       client = Apis::Http.client(fn, PROVIDERS.fetch(provider), base_url:, timeout:, user_agent:)
-      key = Apis::Text.key_of(fn, "cep", "cep.R9", value, EIGHT_DIGITS, SEPARATORS, kind: :invalid_input)
+      key = Apis::Text.key_of(fn, "cep", cep_rule(value), value, EIGHT_DIGITS, SEPARATORS, kind: :invalid_input)
       if provider == :brasilApi
         Apis::Http.record_or_404(client, "/api/cep/v2/#{key}") { |raw| brasil_api_of(fn, raw) }
       else
         body = Apis::Http.get_json(client, "/ws/#{key}/json/")
         not_found?(body) ? nil : via_cep_of(fn, Apis::Item.new(fn, body))
       end
+    end
+
+    # The rule a CEP that is not eight digits breaks, in the order of the steps: cep.R1 over the cap or for the length,
+    # cep.R2 for a symbol, cep.R3 for a letter (DEC-338, DEC-335).
+    def cep_rule(value)
+      return "cep.R1" unless Apis::Text.within_cap?(value)
+
+      key = Apis::Text.trimmed(value).gsub(SEPARATORS, "")
+      return "cep.R2" if key.match?(/[^A-Za-z0-9]/)
+
+      key.match?(/[A-Za-z]/) ? "cep.R3" : "cep.R1"
     end
 
     # The addresses of a UF, city and street on ViaCEP, in the order of the reply, at most 50 (R14, R28).
@@ -47,10 +59,10 @@ module BrasilInterface
       Apis::Item.list(fn, body).map { |raw| via_cep_of(fn, raw) }
     end
 
-    # A search term once trimmed, or invalid_input when it is not valid text or is shorter than three characters
-    # (R13, C-NORM-1).
+    # A search term once trimmed, or invalid_input when it is not valid UTF-8 (C-NORM-1), or is not text or is shorter
+    # than three characters (R13).
     def term_of(fn, field, value)
-      raise ApiError.new(:invalid_input, fn, "C-NORM-8", "#{fn}: #{field} is over 256 code points", field:) unless Apis::Text.within_cap?(value)
+      raise ApiError.new(:invalid_input, fn, "cep.R13", "#{fn}: #{field} is over 256 code points", field:) unless Apis::Text.within_cap?(value)
       raise ApiError.new(:invalid_input, fn, "C-NORM-1", "#{fn}: #{field} is not valid text", field:) unless Apis::Http.text(value)
 
       term = Apis::Text.trimmed(value)
@@ -88,7 +100,7 @@ module BrasilInterface
         neighborhood: raw.text("neighborhood"), street: raw.text("street"))
     end
 
-    private_class_method :term_of, :encode, :not_found?, :digits_of, :via_cep_of, :brasil_api_of
+    private_class_method :cep_rule, :term_of, :encode, :not_found?, :digits_of, :via_cep_of, :brasil_api_of
     private_constant :VIA_CEP, :BRASIL_API, :PROVIDERS, :SEPARATORS, :EIGHT_DIGITS, :MIN_SEARCH, :ENCODED
   end
 end

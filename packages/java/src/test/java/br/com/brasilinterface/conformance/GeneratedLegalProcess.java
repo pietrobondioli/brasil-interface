@@ -22,6 +22,15 @@ final class GeneratedLegalProcess {
           Map.entry("legalProcess.isValid", Set.of()),
           Map.entry("legalProcess.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("legalProcess.format", List.of("value")),
+          Map.entry("legalProcess.generate", List.of()),
+          Map.entry("legalProcess.getInfo", List.of("value")),
+          Map.entry("legalProcess.isValid", List.of("value")),
+          Map.entry("legalProcess.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "legalProcess.isValid" -> legalProcessIsValid(args);

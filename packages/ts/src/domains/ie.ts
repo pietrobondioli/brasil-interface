@@ -1,7 +1,7 @@
 import { DIGITS, mask, randomChars, valueAt, weightedSum } from "../digits.js";
 import { BrasilInterfaceError } from "../errors.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
-import { type Mode, flagOf, modeOf, rejectUndeclared } from "../options.js";
+import { type Mode, flagOf, isAbsent, modeOf, rejectUndeclared } from "../options.js";
 import { ufOf } from "../uf.js";
 
 /** Options for {@link generate}. */
@@ -76,8 +76,8 @@ export function format(value: string, uf: string): string {
 export function generate(options?: GenerateOptions): string {
   rejectUndeclared("ie.generate", ["uf", "formatted"], options);
   const formatted = flagOf("ie.generate", "formatted", options?.formatted);
-  if (options?.uf !== undefined) {
-    requireSupported("ie.generate", options.uf);
+  if (!isAbsent(options?.uf)) {
+    requireSupported("ie.generate", options?.uf);
   }
   const head = randomChars(8, DIGITS);
   const s = `${head}${digit(head, W1)}${randomChars(2, DIGITS)}`;

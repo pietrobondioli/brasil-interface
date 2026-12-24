@@ -42,8 +42,8 @@ Citações erradas, não readicionar: `NT 2026.002` como fonte do campo SUFRAMA.
 
 | Id da regra | Enunciado | Aplica-se a | Fonte (id + localizador) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `suframa.R1` | Depois do trim, o valor tem 8 ou 9 dígitos ASCII. Qualquer outro tamanho ou caractere torna o valor inválido | todas | `dr-a12` (A12: "8 ou 9 posições") | consensus | read |
-| `suframa.R2` | Não há separadores. Ponto, hífen ou espaço dentro do valor tornam o valor inválido | todas | C-NORM-3; `dr-a12` (o campo não tem separador) | convention | - |
+| `suframa.R1` | Depois do trim, o valor tem 8 ou 9 dígitos ASCII. Outro tamanho, ou uma letra ASCII, torna o valor inválido; qualquer outro caractere é um símbolo (R2) | todas | `dr-a12` (A12: "8 ou 9 posições") | consensus | read |
+| `suframa.R2` | Não há separadores. Ponto, hífen, espaço ou qualquer outro símbolo dentro do valor tornam o valor inválido | todas | C-NORM-3; `dr-a12` (o campo não tem separador) | convention | - |
 | `suframa.R3` | Forma canônica: 9 dígitos. Valor de 8 dígitos recebe um `0` à esquerda (`12345678` vira `012345678`) | format, parse, isValid, generate | `dr-a12` (A12: "preenchidos com 0 à esquerda") | consensus | read |
 | `suframa.R4` | A forma canônica não começa com `00`. Esse valor é inválido, mesmo que R5 valha | isValid, format, parse, generate | `dr-a12` (A12: "vedado o prefixo 00") | consensus | read |
 | `suframa.R5` | Dígito verificador DV (posição 9): pesos 9, 8, 7, 6, 5, 4, 3, 2 nos 8 primeiros dígitos; s = soma de dígito × peso; r = s mod 11; DV = 0 se r < 2, senão 11 − r. Mapa completo: r = 0 → 0, 1 → 0, 2 → 9, 3 → 8, 4 → 7, 5 → 6, 6 → 5, 7 → 4, 8 → 3, 9 → 2, 10 → 1 | isValid, generate | `dr-a12` (A12: pesos, `dv = 0 se r < 2, ou 11 - r`); três exemplos trabalhados lá | consensus | read |

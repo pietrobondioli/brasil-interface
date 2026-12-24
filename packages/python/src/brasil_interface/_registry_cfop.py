@@ -8,22 +8,26 @@ from typing import Any, Final
 from brasil_interface import cfop
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "cfop.isValid": (
         lambda a, _o: cfop.is_valid(a[0]),
+        1,
         (),
     ),
     "cfop.format": (
         lambda a, _o: cfop.format(a[0]),
+        1,
         (),
     ),
     "cfop.parse": (
         lambda a, _o: cfop.parse(a[0]),
+        1,
         (),
     ),
     "cfop.get": (
         lambda a, _o: cfop.get(a[0]),
+        1,
         (),
     ),
 }

@@ -7,9 +7,15 @@
 //! ```
 
 use crate::generated_cst_ibs_cbs_cst_ibs_cbs::CST_IBS_CBS_CST_IBS_CBS;
-use crate::norm;
+use crate::norm::{self, Shape};
 
-const SEPARATORS: [char; 1] = [' '];
+const SHAPE: Shape = Shape {
+    separators: &[' '],
+    alnum: false,
+    lengths: &[3],
+    rule: "cstIbsCbs.R1",
+    steps: None,
+};
 
 /// Result of [`get`] (`cstIbsCbs.R2`, `cstIbsCbs.R3`).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -26,15 +32,7 @@ pub struct CstIbsCbsInfo {
 
 /// Trim, drop the spaces, then check that three ASCII digits remain (`cstIbsCbs.R1`).
 fn canonical(value: &str) -> Option<String> {
-    norm::canonical(
-        "cstIbsCbs.get",
-        value,
-        &SEPARATORS,
-        false,
-        &[3],
-        "cstIbsCbs.R1",
-    )
-    .ok()
+    norm::canonical("cstIbsCbs.get", value, &SHAPE).ok()
 }
 
 /// Whether `value` is one of the 18 codes of the table, after the shape check (`cstIbsCbs.R2`).

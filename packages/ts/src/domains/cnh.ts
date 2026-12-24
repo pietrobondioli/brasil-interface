@@ -1,7 +1,13 @@
 import { allSame, DIGITS, randomChars, valueAt, weightedSum } from "../digits.js";
 import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
 
-const SHAPE: Shape = { separators: " ", upper: false, pattern: /^[0-9]{11}$/u, rule: "cnh.R1" };
+const SHAPE: Shape = {
+  separators: " ",
+  upper: false,
+  pattern: /^[0-9]{11}$/u,
+  rule: "cnh.R1",
+  steps: { symbol: "cnh.R3", alphabet: "cnh.R2", length: "cnh.R1", chars: /[0-9]/u },
+};
 const W_DV1 = [9, 8, 7, 6, 5, 4, 3, 2, 1];
 const W_DV2 = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 

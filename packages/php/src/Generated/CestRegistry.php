@@ -14,10 +14,10 @@ final class CestRegistry
     public static function calls(): array
     {
         return [
-            'cest.format' => static fn(array $args, array $options): mixed => Cest::format(\BrasilInterface\Generated\Readers::argText('cest.format', 'value', $args[0])),
-            'cest.parse' => static fn(array $args, array $options): mixed => Cest::parse(\BrasilInterface\Generated\Readers::argText('cest.parse', 'value', $args[0])),
-            'cest.isValid' => static fn(array $args, array $options): mixed => Cest::isValid(\BrasilInterface\Generated\Readers::argText('cest.isValid', 'value', $args[0])),
-            'cest.get' => static fn(array $args, array $options): mixed => Cest::get(\BrasilInterface\Generated\Readers::argText('cest.get', 'value', $args[0])),
+            'cest.format' => static fn(array $args, array $options): mixed => Cest::format(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cest.parse' => static fn(array $args, array $options): mixed => Cest::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cest.isValid' => static fn(array $args, array $options): mixed => Cest::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cest.get' => static fn(array $args, array $options): mixed => Cest::get(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -29,6 +29,17 @@ final class CestRegistry
             'cest.get' => [],
             'cest.isValid' => [],
             'cest.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'cest.format' => ['value'],
+            'cest.get' => ['value'],
+            'cest.isValid' => ['value'],
+            'cest.parse' => ['value'],
         ];
     }
 }

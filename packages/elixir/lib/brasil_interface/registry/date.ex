@@ -8,27 +8,27 @@ defmodule BrasilInterface.Registry.BrDate do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("date.isHoliday") do
     call = fn [date], o -> BrDate.holiday?(date, o) end
-    {:ok, {call, [uf: :string]}}
+    {:ok, {call, 1, [uf: :string]}}
   end
 
   def fetch("date.getHolidays") do
     call = fn [year], o -> BrDate.get_holidays(year, o) end
-    {:ok, {call, [uf: :string]}}
+    {:ok, {call, 1, [uf: :string]}}
   end
 
   def fetch("date.isBusinessDay") do
     call = fn [date], o -> BrDate.business_day?(date, o) end
-    {:ok, {call, [uf: :string]}}
+    {:ok, {call, 1, [uf: :string]}}
   end
 
   def fetch("date.addBusinessDays") do
     call = fn [date, n], o -> BrDate.add_business_days(date, n, o) end
-    {:ok, {call, [uf: :string]}}
+    {:ok, {call, 2, [uf: :string]}}
   end
 
   def fetch("date.subBusinessDays") do
     call = fn [date, n], o -> BrDate.sub_business_days(date, n, o) end
-    {:ok, {call, [uf: :string]}}
+    {:ok, {call, 2, [uf: :string]}}
   end
 
   def fetch("date.differenceInBusinessDays") do
@@ -36,12 +36,12 @@ defmodule BrasilInterface.Registry.BrDate do
       BrDate.difference_in_business_days(start_date, end_date, o)
     end
 
-    {:ok, {call, [uf: :string]}}
+    {:ok, {call, 2, [uf: :string]}}
   end
 
   def fetch("date.convertToWords") do
     call = fn [value], _o -> BrDate.convert_to_words(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

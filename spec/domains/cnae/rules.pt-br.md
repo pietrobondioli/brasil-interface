@@ -46,7 +46,7 @@ Um registro é `{code, description}`: o código de sete dígitos e o texto `desc
 | `cnae.R3` | `parse` devolve os sete dígitos. Tira os espaços em qualquer posição (C-NORM-3) e aceita os sete dígitos ou a forma impressa `NNNN-N/NN`, devolvendo os sete dígitos dela. Outra máscara, como `NN.NN-N-NN`, é recusada (DEC-123, DEC-155) | parse | `ibge-cnae-v23-livro`, seção 2.2 (forma impressa) | official | read |
 | `cnae.R4` | `get` devolve o id e o texto `descricao` como servido, sem mudar caixa, acentos ou espaços | get | `ibge-cnae-api`, campo `descricao` | convention | n/a |
 | `cnae.R5` | `format` devolve `NNNN-N/NN` para sete dígitos. Não confere a tabela (C-SIG-2) | format | `ibge-cnae-v23-livro`, seção 1.6 e 2.2 (exemplo `0111-3/01`) | official | read |
-| `cnae.R6` | Um valor errado quebra a primeira regra desta ordem que falha. Mais de 256 caracteres (C-NORM-8), ou um valor que não é texto: R1. Senão: (1) símbolo ASCII que não seja `-` nem `/`: R3; (2) letra, letra acentuada, dígito fora do ASCII ou outro caractere: R1; (3) `-` ou `/` fora da forma impressa `NNNN-N/NN`: R3; (4) outro número de dígitos: R1 (DEC-211) | format, parse | DEC-211 | convention | n/a |
+| `cnae.R6` | Um valor errado quebra a primeira regra desta ordem que falha. Mais de 256 caracteres (C-NORM-8), ou um valor que não é texto: R1. Senão: (1) caractere que não seja letra ASCII, dígito ASCII, `-` nem `/`: R3; (2) letra ASCII: R1; (3) `-` ou `/` fora da forma impressa `NNNN-N/NN`: R3; (4) outro número de dígitos: R1 (DEC-211, DEC-330) | format, parse | DEC-211 | convention | n/a |
 
 ## Casos de borda
 

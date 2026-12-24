@@ -34,10 +34,10 @@ function encodeValue(text: string): string {
   );
 }
 
-/** The indicator after C-NORM-2 and C-NORM-8: a non-empty text, case kept (bcbFocus.R1). */
+/** The indicator after C-NORM-2 and the length cap: a non-empty text, case kept (bcbFocus.R1). */
 function indicatorOf(fn: string, value: unknown): string {
   if (!withinCap(value)) {
-    throw badArgument(fn, "indicator", "C-NORM-8", "indicator is over 256 code points");
+    throw badArgument(fn, "indicator", "bcbFocus.R1", "indicator is over 256 code points");
   }
   if (typeof value !== "string" || !wellFormed(value)) {
     throw badInput(fn, "indicator", "bcbFocus.R1", "indicator is not valid text");

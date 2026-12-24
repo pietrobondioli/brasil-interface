@@ -25,16 +25,30 @@ internal static class StateRegistry
             ["state.listByRegion"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["state.getByIbgeCode"] = ["code"],
+            ["state.getCapital"] = ["uf"],
+            ["state.getCodeByName"] = ["name"],
+            ["state.getNameByCode"] = ["code"],
+            ["state.getRegions"] = [],
+            ["state.getTimezone"] = ["uf"],
+            ["state.list"] = [],
+            ["state.listByRegion"] = ["region"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {
             ["state.getByIbgeCode"] = r => State.GetByIbgeCode(Args.Str(r, 0)),
             ["state.getNameByCode"] = r => State.GetNameByCode(Args.Str(r, 0)),
             ["state.getCodeByName"] = r => State.GetCodeByName(Args.Str(r, 0)),
-            ["state.getTimezone"] = r => State.GetTimezone(Args.Str(r, 0)),
+            ["state.getTimezone"] = r => State.GetTimezone(Args.UfArg(r, 0, "state.R5")),
             ["state.list"] = r => State.List(),
             ["state.listByRegion"] = r => State.ListByRegion(Args.Str(r, 0)),
             ["state.getRegions"] = r => State.GetRegions(),
-            ["state.getCapital"] = r => State.GetCapital(Args.Str(r, 0)),
+            ["state.getCapital"] = r => State.GetCapital(Args.UfArg(r, 0, "state.R5")),
         };
 }

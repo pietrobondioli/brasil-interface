@@ -29,14 +29,10 @@ export function wellFormed(value: string): boolean {
 }
 
 /**
- * The text of an identifier, or an error: over 256 code points (C-NORM-8, checked first, DEC-345), or not a string, or a
- * lone surrogate (C-NORM-1, `invalid_input`). The kind of the length error is `invalid_input`; a caller whose malformed
- * value is `invalid_argument` checks `withinCap` first (DEC-345).
+ * The text of an identifier, or `invalid_input` under `rule` for a value that is not a string or has a lone surrogate.
+ * The caller checks `withinCap` first: an over-length value names the domain rule of its parameter (DEC-345).
  */
 export function textOf(fn: string, field: string, rule: string, value: unknown): string {
-  if (!withinCap(value)) {
-    throw badInput(fn, field, "C-NORM-8", `${field} is over 256 code points`);
-  }
   if (typeof value !== "string" || !wellFormed(value)) {
     throw badInput(fn, field, rule, `${field} is not valid text`);
   }
@@ -56,7 +52,7 @@ export function ufOf(fn: string, value: unknown): string {
 /** A code of seven ASCII digits, or `invalid_argument` (ibge.R2); `invalid_input` for a value that is not text. */
 export function codeOf(fn: string, value: unknown): string {
   if (!withinCap(value)) {
-    throw badArgument(fn, "code", "C-NORM-8", "code is over 256 code points");
+    throw badArgument(fn, "code", "ibge.R2", "code is over 256 code points");
   }
   const code = trimmed(textOf(fn, "code", "C-NORM-1", value));
   if (!SEVEN_DIGITS.test(code)) {

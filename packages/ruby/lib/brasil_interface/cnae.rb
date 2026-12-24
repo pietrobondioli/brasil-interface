@@ -12,8 +12,6 @@ module BrasilInterface
     SHAPE = Normalise::Shape.new(rule: "cnae.R1", separators: " ",
       pattern: %r{\A(?:[0-9]{7}|[0-9]{4}-[0-9]/[0-9]{2})\z}, upper: false)
     MASK = "dddd-d/dd"
-    # ASCII symbols other than the hyphen and the slash (cnae.R6, step 1).
-    SYMBOLS = /[\x21-\x2C\x2E\x3A-\x40\x5B-\x60\x7B-\x7E]/
 
     module_function
 
@@ -44,24 +42,24 @@ module BrasilInterface
       canonical = Normalise.canonical(value, SHAPE)
       return canonical.delete("-/") if canonical
 
-      Normalise.canonical!(fn, value, SHAPE, broken_rule(value))
+      raise Error.new(:invalid_input, fn, broken_rule(value), "#{fn}: value has the wrong shape")
     end
 
-    # The rule a value of the wrong shape breaks, in the order of cnae.R6 (DEC-211): an ASCII symbol (cnae.R3),
-    # then any other character but a digit, hyphen or slash (cnae.R1), then a hyphen or slash outside the printed form
-    # (cnae.R3), then the count (cnae.R1). Over 256 code points or not text is cnae.R1 (C-NORM-8).
+    # The rule a value of the wrong shape breaks, in the order of cnae.R6 (DEC-211): any character that is not an ASCII
+    # letter or digit, hyphen or slash (cnae.R3, non-ASCII too), then an ASCII letter (cnae.R1), then a hyphen or slash
+    # outside the printed form (cnae.R3), then the count (cnae.R1). Over 256 code points or not text is cnae.R1 (C-NORM-8).
     def broken_rule(value)
       s = Normalise.bounded(value)
       return "cnae.R1" if s.nil?
 
       s = s.delete(" ")
-      return "cnae.R3" if s.match?(SYMBOLS)
-      return "cnae.R1" unless s.match?(%r{\A[0-9/-]*\z})
+      return "cnae.R3" if s.match?(%r{[^A-Za-z0-9/-]})
+      return "cnae.R1" if s.match?(/[A-Za-z]/)
 
       s.match?(%r{[/-]}) ? "cnae.R3" : "cnae.R1"
     end
 
     private_class_method :digits, :broken_rule
-    private_constant :SHAPE, :MASK, :SYMBOLS
+    private_constant :SHAPE, :MASK
   end
 end

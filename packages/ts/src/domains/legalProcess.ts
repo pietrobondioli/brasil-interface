@@ -25,6 +25,12 @@ const SHAPE: Shape = {
   upper: false,
   pattern: /^[0-9]{20}$/u,
   rule: "legalProcess.R1",
+  steps: {
+    symbol: "legalProcess.R2",
+    alphabet: "legalProcess.R1",
+    length: "legalProcess.R1",
+    chars: /[0-9]/u,
+  },
 };
 const MASK = "ddddddd-dd.dddd.d.dd.dddd";
 

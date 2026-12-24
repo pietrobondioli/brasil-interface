@@ -4,6 +4,6 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "csosn.isValid" => [->(args, _opts) { Csosn.public_send(:valid?, *args) }, %w[]]
+    "csosn.isValid" => [->(args, _opts) { Csosn.public_send(:valid?, *args) }, 1, %w[]]
   })
 end

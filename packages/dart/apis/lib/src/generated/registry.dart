@@ -21,12 +21,12 @@ final class Options {
   /// The JSON object of the request.
   final Map<String, Object?> values;
 
-  /// The option [key], or [fallback] when the request leaves it out. A value
-  /// of another type is `invalid_argument`.
-  T read<T>(String key, T fallback) {
-    final value = values.containsKey(key) ? values[key] : fallback;
+  /// The option [key], or [fallback] when it is left out or null. A value of
+  /// another type is `invalid_argument` with [rule].
+  T read<T>(String key, T fallback, [String rule = 'C-OPT-2']) {
+    final value = values[key] ?? fallback;
     if (value is T) return value;
-    throw badArgument(fn, key, 'C-OPT-2', 'option $key has the wrong type');
+    throw badArgument(fn, key, rule, 'option $key has the wrong type');
   }
 }
 
@@ -41,26 +41,49 @@ const Map<String, List<String>> declared = {
   ...ibgeDeclared,
 };
 
-/// Argument [i] of [fn] as text. A missing argument, or one that is not a
-/// string, is `invalid_input` before the call (C-NORM-1). A predicate checks
-/// its value's type first and answers `false` (C-SIG-1).
-String readText(
-  List<Object?> a,
-  int i,
-  String fn,
-  String field, {
-  String rule = 'C-NORM-1',
-}) {
-  final value = i < a.length ? a[i] : null;
-  if (value is String) return value;
-  throw BrasilInterfaceApiException(
-    ErrorKind.invalidInput,
-    fn,
-    '$fn: $field is not text',
-    rule: rule,
-    field: field,
-  );
+/// The arguments of each function, in order.
+const Map<String, List<String>> params = {
+  ...bcbFocusParams,
+  ...bcbPtaxParams,
+  ...bcbSgsParams,
+  ...brasilApiParams,
+  ...cepParams,
+  ...ibgeParams,
+};
+
+/// Argument [index] is not text, which a Dart `String` cannot hold (C-NORM-1).
+final class NotText implements Exception {
+  /// Creates the refusal of argument [index].
+  const new(this.index);
+
+  /// The position of the argument.
+  final int index;
+
+  @override
+  String toString() => 'not representable: argument $index is a String in Dart';
 }
+
+/// Argument [i] as text, or [NotText].
+String readText(List<Object?> a, int i) {
+  final value = a[i];
+  return value is String ? value : throw NotText(i);
+}
+
+/// Argument [i], a UF. One that is not text is the empty text, so the library
+/// refuses it by its own rule (DEC-333).
+String readUf(List<Object?> a, int i) {
+  final value = a[i];
+  return value is String ? value : '';
+}
+
+/// A JSON number as an int. A whole number written `2.0` or `1e20` is one
+/// too, held at the ends of the int range. Any other value is -1, which no
+/// function takes, so the library's own rule answers (DEC-336).
+int readInt(Object? value) => switch (value) {
+  final int whole => whole,
+  final double real when real == real.truncateToDouble() => real.toInt(),
+  _ => -1,
+};
 
 /// Every public function by id, as the eval program dispatches it.
 final Map<String, Entry> registry = {

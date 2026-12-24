@@ -4,9 +4,9 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "cbo.format" => [->(args, _opts) { Cbo.public_send(:format, *args) }, %w[]],
-    "cbo.parse" => [->(args, _opts) { Cbo.public_send(:parse, *args) }, %w[]],
-    "cbo.get" => [->(args, _opts) { Cbo.public_send(:get, *args) }, %w[]],
-    "cbo.isValid" => [->(args, _opts) { Cbo.public_send(:valid?, *args) }, %w[]]
+    "cbo.format" => [->(args, _opts) { Cbo.public_send(:format, *args) }, 1, %w[]],
+    "cbo.parse" => [->(args, _opts) { Cbo.public_send(:parse, *args) }, 1, %w[]],
+    "cbo.get" => [->(args, _opts) { Cbo.public_send(:get, *args) }, 1, %w[]],
+    "cbo.isValid" => [->(args, _opts) { Cbo.public_send(:valid?, *args) }, 1, %w[]]
   })
 end

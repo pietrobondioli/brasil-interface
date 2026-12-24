@@ -15,8 +15,8 @@
     {
       "id": "rg.R1",
       "text": {
-        "pt-BR": "Normalização como acima. A UF tem trim e caixa normalizada; o valor tem separadores e caixa normalizados",
-        "en": "Normalisation as above. The UF is trimmed and folded; the value folds separators and case"
+        "pt-BR": "Normalização como acima. A UF tem trim e caixa normalizada, e uma UF errada dá a regra C-NORM-9; o valor tem separadores e caixa normalizados",
+        "en": "Normalisation as above. The UF is trimmed and folded, and a bad UF names C-NORM-9; the value folds separators and case"
       },
       "provenance": "convention",
       "sources": []
@@ -614,7 +614,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "unsupported"
+          "kind": "unsupported",
+          "rule": "rg.R9"
         }
       },
       "rules": [
@@ -718,7 +719,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -741,7 +743,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-2"
         }
       },
       "rules": [
@@ -767,7 +770,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-1"
         }
       },
       "rules": [
@@ -846,7 +850,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "rg.R2"
         }
       },
       "rules": [
@@ -902,7 +907,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "rg.R6"
         }
       },
       "rules": [
@@ -940,7 +946,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "rg.R2"
         }
       },
       "rules": [
@@ -960,7 +967,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -1053,7 +1061,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "rg.R2"
         }
       },
       "rules": [
@@ -1073,7 +1082,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "rg.R4"
         }
       },
       "rules": [
@@ -1093,7 +1103,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "rg.R6"
         }
       },
       "rules": [
@@ -1113,7 +1124,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -1248,7 +1260,8 @@
       },
       "expect": {
         "error": {
-          "kind": "unsupported"
+          "kind": "unsupported",
+          "rule": "rg.R10"
         }
       },
       "rules": [
@@ -1268,7 +1281,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
         }
       },
       "rules": [
@@ -1289,7 +1303,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-2"
         }
       },
       "rules": [
@@ -1312,7 +1327,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-1"
         }
       },
       "rules": [
@@ -1325,6 +1341,69 @@
       "tags": [
         "unknown-option"
       ]
+    },
+    {
+      "id": "rg.isValid.0027",
+      "fn": "rg.isValid",
+      "args": [
+        "12.030.001-1",
+        null
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
+        }
+      },
+      "rules": [
+        "rg.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      }
+    },
+    {
+      "id": "rg.isValid.0028",
+      "fn": "rg.isValid",
+      "args": [
+        "12.030.001-1",
+        "SP"
+      ],
+      "options": {
+        "checkDigit": null
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "rg.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-2"
+      }
+    },
+    {
+      "id": "rg.generate.0011",
+      "fn": "rg.generate",
+      "args": [],
+      "options": {
+        "uf": 5
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "C-NORM-9"
+        }
+      },
+      "rules": [
+        "rg.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-9"
+      }
     }
   ]
 }

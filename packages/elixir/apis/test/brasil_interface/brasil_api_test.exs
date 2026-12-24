@@ -73,13 +73,13 @@ defmodule BrasilInterface.BrasilApiTest do
              BrasilApi.registro_br_availability(nil)
   end
 
-  test "a city over 256 code points is invalid_input (C-NORM-8)" do
-    assert {:error, %Error{kind: :invalid_input, field: "city", rule: "C-NORM-8"}} =
+  test "a city over 256 code points is invalid_input (cep.R13)" do
+    assert {:error, %Error{kind: :invalid_input, field: "city", rule: "cep.R13"}} =
              Cep.get_info_by_address("SP", String.duplicate("a", 257), "Rua")
   end
 
   test "a CEP that is not 8 digits is invalid_input before any request, in every provider" do
-    assert {:error, %Error{kind: :invalid_input, field: "cep", rule: "cep.R9"}} =
+    assert {:error, %Error{kind: :invalid_input, field: "cep", rule: "cep.R1"}} =
              Cep.get_address_info("1310100")
 
     assert {:error, %Error{kind: :invalid_input}} =
@@ -89,7 +89,7 @@ defmodule BrasilInterface.BrasilApiTest do
   end
 
   test "a provider that is not viaCep or brasilApi is invalid_argument, naming the provider" do
-    assert {:error, %Error{kind: :invalid_argument, field: "provider", rule: "cep.R23"}} =
+    assert {:error, %Error{kind: :invalid_argument, field: "provider", rule: "C-OPT-2"}} =
              Cep.get_address_info("01001000", provider: :cepAberto)
 
     assert {:error, %Error{kind: :invalid_argument, field: "provider"}} =

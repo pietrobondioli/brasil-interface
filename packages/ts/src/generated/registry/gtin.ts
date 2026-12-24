@@ -4,10 +4,12 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "gtin.isValid": {
+    params: 1,
     options: [],
     call: (a) => gtin.isValid(a[0] as string),
   },
   "gtin.getInfo": {
+    params: 1,
     options: [],
     call: (a) => gtin.getInfo(a[0] as string),
   },

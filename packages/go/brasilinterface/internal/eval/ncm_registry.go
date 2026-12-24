@@ -38,4 +38,9 @@ func init() {
 		"ncm.isValid": {},
 		"ncm.parse":   {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"ncm.format":  {"value"},
+		"ncm.isValid": {"value"},
+		"ncm.parse":   {"value"},
+	})
 }

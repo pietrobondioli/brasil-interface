@@ -6,7 +6,8 @@ module BrasilInterface
     # Fiscal region of a valid CPF (cpf.R6).
     CpfInfo = Data.define(:fiscal_region, :states)
 
-    SHAPE = Normalise::Shape.new(rule: "cpf.R1", separators: " .-", pattern: /\A[0-9]{11}\z/, upper: false)
+    SHAPE = Normalise::Shape.new(rule: "cpf.R1", separators: " .-", pattern: /\A[0-9]{11}\z/, upper: false,
+      steps: Normalise::Steps.new(symbol: "cpf.R2", alphabet: "cpf.R1", length: "cpf.R1", chars: /[0-9]/))
     MASK = "ddd.ddd.ddd-dd"
     W1 = [10, 9, 8, 7, 6, 5, 4, 3, 2].freeze
     W2 = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2].freeze

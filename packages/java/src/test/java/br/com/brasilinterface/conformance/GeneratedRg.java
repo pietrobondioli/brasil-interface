@@ -20,6 +20,14 @@ final class GeneratedRg {
           Map.entry("rg.isValid", Set.of("checkDigit")),
           Map.entry("rg.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("rg.format", List.of("value", "uf")),
+          Map.entry("rg.generate", List.of()),
+          Map.entry("rg.isValid", List.of("value", "uf")),
+          Map.entry("rg.parse", List.of("value", "uf")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "rg.isValid" -> rgIsValid(args, o);
@@ -31,29 +39,29 @@ final class GeneratedRg {
   }
 
   private static @Nullable Object rgIsValid(List<?> args, Map<?, ?> o) {
-    var value = Adapter.text(args, 0);
-    var uf = Adapter.text(args, 1);
     var b = Rg.IsValidOptions.builder();
     Adapter.flag("rg.isValid", o, "checkDigit").ifPresent(b::checkDigit);
     var options = b.build();
+    var value = Adapter.text(args, 0);
+    var uf = Adapter.uf(args, 1);
     return Rg.isValid(value, uf, options);
   }
 
   private static @Nullable Object rgFormat(List<?> args) {
     var value = Adapter.text(args, 0);
-    var uf = Adapter.text(args, 1);
+    var uf = Adapter.uf(args, 1);
     return Rg.format(value, uf);
   }
 
   private static @Nullable Object rgParse(List<?> args) {
     var value = Adapter.text(args, 0);
-    var uf = Adapter.text(args, 1);
+    var uf = Adapter.uf(args, 1);
     return Rg.parse(value, uf);
   }
 
   private static @Nullable Object rgGenerate(Map<?, ?> o) {
     var b = Rg.GenerateOptions.builder();
-    Adapter.string("rg.generate", o, "uf").ifPresent(b::uf);
+    Adapter.uf(o).ifPresent(b::uf);
     Adapter.flag("rg.generate", o, "formatted").ifPresent(b::formatted);
     var options = b.build();
     return Rg.generate(options);

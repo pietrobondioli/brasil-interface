@@ -3,9 +3,22 @@
 module BrasilInterface
   # Input normalisation shared by every domain (C-NORM-2 to C-NORM-9).
   module Normalise
-    # One identifier's shape: the separators to drop, the pattern the result must match,
-    # whether ASCII letters fold to upper case first, and the rule a value of the wrong shape breaks.
-    Shape = Data.define(:separators, :pattern, :upper, :rule)
+    # The rules of the normalisation steps a wrong shape can break, checked in this order (DEC-338): a symbol
+    # (anything but an ASCII letter or digit), a letter or digit outside `chars`, then the length. `size` is the
+    # canonical length, when a value of that length that breaks the shape's pattern gives the shape's rule.
+    class Steps < Data.define(:symbol, :alphabet, :length, :chars, :size)
+      def initialize(symbol:, alphabet:, length:, chars:, size: nil)
+        super
+      end
+    end
+
+    # One identifier's shape: the separators to drop, the pattern the result must match, whether ASCII letters fold
+    # to upper case first, the rule a value of the wrong shape breaks, and the steps that name a rule for each part.
+    class Shape < Data.define(:separators, :pattern, :upper, :rule, :steps)
+      def initialize(separators:, pattern:, rule:, upper: false, steps: nil)
+        super
+      end
+    end
 
     MAX_CODE_POINTS = 256 # C-NORM-8
 
@@ -55,19 +68,38 @@ module BrasilInterface
       text && text.tr("A-Z", "a-z").each_char.map { |c| BASE.fetch(c, c) }.join
     end
 
-    # Return the canonical form of `value`, or nil when it is not a string of that shape.
-    def canonical(value, shape)
+    # `trimmed` with the shape's separators gone, and ASCII letters folded when the shape says so; nil when `value`
+    # is not text or is over the cap.
+    def folded(value, shape)
       trimmed = bounded(value)
       return nil if trimmed.nil?
 
       bare = trimmed.delete(shape.separators)
-      folded = shape.upper ? bare.tr("a-z", "A-Z") : bare
-      folded.match?(shape.pattern) ? folded : nil
+      shape.upper ? bare.tr("a-z", "A-Z") : bare
     end
 
-    # Like canonical, but raise invalid_input naming `fn` and the rule the value breaks (the shape's by default).
-    def canonical!(fn, value, shape, rule = shape.rule)
-      canonical(value, shape) || raise(Error.new(:invalid_input, fn, rule, "#{fn}: value has the wrong shape"))
+    # Return the canonical form of `value`, or nil when it is not a string of that shape.
+    def canonical(value, shape)
+      s = folded(value, shape)
+      s if s&.match?(shape.pattern)
+    end
+
+    # The rule the value breaks: the first step of the shape's steps that fails, else the shape's rule (DEC-338).
+    def broken_rule(value, shape)
+      steps = shape.steps
+      return shape.rule if steps.nil?
+
+      s = folded(value, shape)
+      return steps.length if s.nil?
+      return steps.symbol if s.match?(/[^0-9A-Za-z]/)
+      return steps.alphabet if s.each_char.any? { |c| !c.match?(steps.chars) }
+
+      (s.length == steps.size) ? shape.rule : steps.length
+    end
+
+    # Like canonical, but raise invalid_input naming `fn` and the rule the value breaks.
+    def canonical!(fn, value, shape)
+      canonical(value, shape) || raise(Error.new(:invalid_input, fn, broken_rule(value, shape), "#{fn}: value has the wrong shape"))
     end
 
     # The canonical UF of a UF argument or option, or invalid_argument naming `rule` (C-NORM-9 by default).

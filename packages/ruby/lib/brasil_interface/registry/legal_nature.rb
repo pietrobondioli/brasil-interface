@@ -4,13 +4,13 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "legalNature.isValid" => [->(args, _opts) { LegalNature.public_send(:valid?, *args) }, %w[]],
-    "legalNature.format" => [->(args, _opts) { LegalNature.public_send(:format, *args) }, %w[]],
-    "legalNature.parse" => [->(args, _opts) { LegalNature.public_send(:parse, *args) }, %w[]],
-    "legalNature.generate" => [->(_args, _opts) { LegalNature.public_send(:generate) }, %w[]],
-    "legalNature.get" => [->(args, _opts) { LegalNature.public_send(:get, *args) }, %w[]],
-    "legalNature.getDescription" => [->(args, _opts) { LegalNature.public_send(:get_description, *args) }, %w[]],
-    "legalNature.list" => [->(_args, _opts) { LegalNature.public_send(:list) }, %w[]],
-    "legalNature.listByCategory" => [->(args, _opts) { LegalNature.public_send(:list_by_category, *args) }, %w[]]
+    "legalNature.isValid" => [->(args, _opts) { LegalNature.public_send(:valid?, *args) }, 1, %w[]],
+    "legalNature.format" => [->(args, _opts) { LegalNature.public_send(:format, *args) }, 1, %w[]],
+    "legalNature.parse" => [->(args, _opts) { LegalNature.public_send(:parse, *args) }, 1, %w[]],
+    "legalNature.generate" => [->(_args, _opts) { LegalNature.public_send(:generate) }, 0, %w[]],
+    "legalNature.get" => [->(args, _opts) { LegalNature.public_send(:get, *args) }, 1, %w[]],
+    "legalNature.getDescription" => [->(args, _opts) { LegalNature.public_send(:get_description, *args) }, 1, %w[]],
+    "legalNature.list" => [->(_args, _opts) { LegalNature.public_send(:list) }, 0, %w[]],
+    "legalNature.listByCategory" => [->(args, _opts) { LegalNature.public_send(:list_by_category, *args) }, 1, %w[]]
   })
 end

@@ -7,7 +7,7 @@ public sealed record NbsInfo(string Code, string Title);
 public static class Nbs
 {
     // C-NORM-3: the dot and the space are removed. Nine digits, the first of them 1 (R1, R4).
-    private static readonly Shape ShapeOf = new(". ", false, Digits.Decimal, [9], "nbs.R4");
+    private static readonly Shape ShapeOf = new(". ", false, Digits.Decimal, [9], "nbs.R1");
 
     /// <summary>One row of the table; the cells are split from the raw text on first use.</summary>
     private sealed record Row(string Code, string Title);

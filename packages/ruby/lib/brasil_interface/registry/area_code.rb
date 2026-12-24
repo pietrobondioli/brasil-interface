@@ -4,8 +4,8 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "areaCode.getByMunicipalityCode" => [->(args, _opts) { AreaCode.public_send(:get_by_municipality_code, *args) }, %w[]],
-    "areaCode.getInfo" => [->(args, _opts) { AreaCode.public_send(:get_info, *args) }, %w[]],
-    "areaCode.listByState" => [->(args, _opts) { AreaCode.public_send(:list_by_state, *args) }, %w[]]
+    "areaCode.getByMunicipalityCode" => [->(args, _opts) { AreaCode.public_send(:get_by_municipality_code, *args) }, 1, %w[]],
+    "areaCode.getInfo" => [->(args, _opts) { AreaCode.public_send(:get_info, *args) }, 1, %w[]],
+    "areaCode.listByState" => [->(args, _opts) { AreaCode.public_send(:list_by_state, *args) }, 1, %w[]]
   })
 end

@@ -156,8 +156,8 @@ fn call_boleto_parse(request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_boleto_get_info(request: &Request) -> Result<Value, Failure> {
-    let value = request.text(0)?;
     let as_of = request.option_text("asOf")?;
+    let value = request.text(0)?;
     let options = boleto::GetInfoOptions { as_of };
     let result = boleto::get_info_with(value, options)?;
     Ok(boleto_boleto_info(&result))

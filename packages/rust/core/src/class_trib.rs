@@ -7,9 +7,15 @@
 //! ```
 
 use crate::generated_class_trib_class_trib::CLASS_TRIB_CLASS_TRIB;
-use crate::norm;
+use crate::norm::{self, Shape};
 
-const SEPARATORS: [char; 1] = [' '];
+const SHAPE: Shape = Shape {
+    separators: &[' '],
+    alnum: false,
+    lengths: &[6],
+    rule: "classTrib.R1",
+    steps: None,
+};
 
 /// Result of [`get`] (`classTrib.R2`, `classTrib.R3`).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -28,15 +34,7 @@ pub struct ClassTribInfo {
 
 /// Trim, drop the spaces, then check that six ASCII digits remain (`classTrib.R1`).
 fn canonical(value: &str) -> Option<String> {
-    norm::canonical(
-        "classTrib.get",
-        value,
-        &SEPARATORS,
-        false,
-        &[6],
-        "classTrib.R1",
-    )
-    .ok()
+    norm::canonical("classTrib.get", value, &SHAPE).ok()
 }
 
 /// Whether `value` is one of the 173 codes of the table, after the shape check (`classTrib.R2`).

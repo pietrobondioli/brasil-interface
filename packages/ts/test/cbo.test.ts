@@ -29,19 +29,13 @@ describe("cbo", () => {
     }
   });
 
-  it("refuses a wrong length, a letter, a non-ASCII digit and an accent with cbo.R1", () => {
-    for (const value of [
-      "01010",
-      "0101050",
-      "0101-5",
-      "0101O5",
-      "０１０１０５",
-      "010105é",
-      "",
-      "   ",
-    ]) {
+  it("refuses a wrong length or a letter with cbo.R1, and a symbol with cbo.R2", () => {
+    for (const value of ["01010", "0101050", "0101-5", "0101O5", "", "   "]) {
       const e = thrown(() => cbo.format(value));
       expect((e as BrasilInterfaceError).rule).toBe("cbo.R1");
+    }
+    for (const value of ["０１０１０５", "010105é"]) {
+      expect(thrown(() => cbo.format(value))).toMatchObject({ rule: "cbo.R2" });
     }
   });
 

@@ -27,7 +27,7 @@ defmodule BrasilInterface.Eval do
 
     case Registry.fetch(id) do
       :error -> %{"crash" => "unknown function: #{id}"}
-      {:ok, {call, spec}} -> run(id, call, request, spec)
+      {:ok, {call, params, spec}} -> run(id, call, params, request, spec)
     end
   rescue
     e in Error -> error_reply(e)
@@ -36,21 +36,53 @@ defmodule BrasilInterface.Eval do
 
   # C-OPT-1: a key the function does not take is invalid_argument, named by its key, even when the
   # function has no options. Options come as a JSON object; anything else is `options`.
-  defp run(id, call, request, spec) do
-    with {:ok, given} <- object(id, request),
+  defp run(id, call, params, request, spec) do
+    args = Map.get(request, "args", [])
+
+    with :ok <- count(id, args, params),
+         {:ok, given} <- object(id, request),
          opts = for({key, value} <- given, do: option(key, value, spec)),
          :ok <- known(id, opts) do
-      args = Map.get(request, "args", [])
-      reply(call.(args, opts))
+      values = whole(args)
+      reply(call.(values, opts))
     else
       {:error, error} -> error_reply(error)
+      {:refused, text} -> %{"refused" => text}
     end
   end
 
+  # More arguments than the function takes: the request cannot be sent (PROTOCOL.md).
+  defp count(id, args, params) when length(args) > params,
+    do: {:refused, "#{id} takes #{params} arguments, got #{length(args)}"}
+
+  defp count(_id, _args, _params), do: :ok
+
+  # DEC-336: a whole number written as a float (2.0, 1e20) becomes the integer, saturated to the int64
+  # range, so the library's own rule answers. Other values are left as they are.
+  defp whole(value) when is_float(value) do
+    if value == trunc(value),
+      do:
+        value
+        |> trunc()
+        |> min(9_223_372_036_854_775_807)
+        |> max(-9_223_372_036_854_775_808),
+      else: value
+  end
+
+  defp whole(value) when is_list(value), do: Enum.map(value, &whole/1)
+
+  defp whole(value) when is_map(value),
+    do: Map.new(value, fn {key, item} -> {key, whole(item)} end)
+
+  defp whole(value), do: value
+
   defp object(id, request) do
-    case Map.get(request, "options", %{}) do
+    case Map.get(request, "options") do
+      nil ->
+        {:ok, %{}}
+
       given when is_map(given) ->
-        {:ok, given}
+        {:ok, whole(given)}
 
       _other ->
         {:error, Error.bad_argument(id, "options", "C-OPT-1", "#{id}: options must be an object")}

@@ -16,6 +16,12 @@ final Shape _shape = Shape(
   separators: ' .-',
   upper: false,
   pattern: RegExp(r'^[0-9]{8}$'),
+  steps: const Steps(
+    symbol: 'cep.R2',
+    alphabet: 'cep.R3',
+    length: 'cep.R1',
+    chars: digits,
+  ),
 );
 const String _mask = 'ddddd-ddd';
 
@@ -33,7 +39,7 @@ final class CepState {
 }
 
 String _canonical(String fn, String value) =>
-    canonicalOrRefuse(fn, value, _shape, digits, 'cep.R1');
+    canonicalOrThrow(fn, value, _shape);
 
 /// Formats [value] as `00000-000` (R6). Checks the shape only. The rule is R2
 /// for a symbol, R3 for a letter or other digit, and R1 for a wrong length.

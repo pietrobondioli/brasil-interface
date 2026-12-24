@@ -140,4 +140,64 @@ final class Registry
     {
         return self::declared()[$fn] ?? throw new \LogicException("unknown function: {$fn}");
     }
+
+    /** @return list<string> The names of the arguments of a function, in order. */
+    public static function params(string $fn): array
+    {
+        $areas = [
+            ...AreaCodeRegistry::params(),
+            ...BankRegistry::params(),
+            ...BoletoRegistry::params(),
+            ...CaepfRegistry::params(),
+            ...CboRegistry::params(),
+            ...CeiRegistry::params(),
+            ...CepRegistry::params(),
+            ...CertidaoRegistry::params(),
+            ...CestRegistry::params(),
+            ...CfopRegistry::params(),
+            ...Cid10Registry::params(),
+            ...ClassTribRegistry::params(),
+            ...CnaeRegistry::params(),
+            ...CnhRegistry::params(),
+            ...CnoRegistry::params(),
+            ...CnpjRegistry::params(),
+            ...CnsRegistry::params(),
+            ...CpfRegistry::params(),
+            ...CreditCardRegistry::params(),
+            ...CsosnRegistry::params(),
+            ...CstRegistry::params(),
+            ...CstIbsCbsRegistry::params(),
+            ...CurrencyRegistry::params(),
+            ...DateRegistry::params(),
+            ...EmailRegistry::params(),
+            ...GtinRegistry::params(),
+            ...IbanRegistry::params(),
+            ...IeRegistry::params(),
+            ...IsbnRegistry::params(),
+            ...LegalNatureRegistry::params(),
+            ...LegalProcessRegistry::params(),
+            ...LicensePlateRegistry::params(),
+            ...MunicipalityRegistry::params(),
+            ...NbsRegistry::params(),
+            ...NcmRegistry::params(),
+            ...NfeKeyRegistry::params(),
+            ...NfseKeyRegistry::params(),
+            ...NumberRegistry::params(),
+            ...PassportRegistry::params(),
+            ...PhoneRegistry::params(),
+            ...PisRegistry::params(),
+            ...PixCodeRegistry::params(),
+            ...PixKeyRegistry::params(),
+            ...RenavamRegistry::params(),
+            ...RgRegistry::params(),
+            ...ServiceItemRegistry::params(),
+            ...StateRegistry::params(),
+            ...SuframaRegistry::params(),
+            ...TextRegistry::params(),
+            ...VinRegistry::params(),
+            ...VoterIdRegistry::params(),
+        ];
+
+        return $areas[$fn] ?? throw new \LogicException("unknown function: {$fn}");
+    }
 }

@@ -11,7 +11,7 @@ use std::panic::{self, AssertUnwindSafe};
 
 use brasili::call::{self, Failure, Request as Call};
 use serde::Deserialize;
-use serde_json::{Value, json};
+use serde_json::{Map, Value, json};
 
 #[derive(Deserialize)]
 struct Request {
@@ -45,13 +45,18 @@ pub fn respond_with(line: &str, dispatch: Dispatch) -> Value {
     let Ok(request) = serde_json::from_str::<Request>(line) else {
         return json!({ "crash": format!("bad request: {line}") });
     };
-    let Value::Object(options) = &request.options else {
-        return refused(
-            &request.fn_id,
-            "options",
-            "C-OPT-1",
-            "options is not an object",
-        );
+    let empty = Map::new();
+    let options = match &request.options {
+        Value::Object(options) => options,
+        Value::Null => &empty,
+        _ => {
+            return refused(
+                &request.fn_id,
+                "options",
+                "C-OPT-1",
+                "options is not an object",
+            );
+        }
     };
     let call = Call {
         id: &request.fn_id,
@@ -67,6 +72,7 @@ pub fn respond_with(line: &str, dispatch: Dispatch) -> Value {
             rule,
         })) => refused(&function, &field, rule, &message),
         Ok(Err(Failure::Request { message, .. })) => json!({ "crash": message }),
+        Ok(Err(Failure::Unsent { message, .. })) => json!({ "refused": message }),
         Ok(Err(Failure::Library {
             kind,
             function,

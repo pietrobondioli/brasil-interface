@@ -59,7 +59,12 @@ def _indicator_of(fn: str, value: object) -> str:
     if not isinstance(value, str):
         raise bad_input(fn, "indicator", "bcbFocus.R1", "indicator must be a string")
     if not within_cap(value):
-        raise bad_argument(fn, "indicator", "C-NORM-8", "indicator is longer than 256 code points")
+        raise bad_argument(
+            fn,
+            "indicator",
+            "bcbFocus.R1",
+            "indicator is longer than 256 code points",
+        )
     check_text(fn, "indicator", value)
     text = trim(value)
     if not text:

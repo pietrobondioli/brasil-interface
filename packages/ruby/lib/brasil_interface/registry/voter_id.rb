@@ -4,9 +4,9 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "voterId.isValid" => [->(args, opts) { VoterId.public_send(:valid?, *args, **opts) }, %w[mode]],
-    "voterId.parse" => [->(args, _opts) { VoterId.public_send(:parse, *args) }, %w[]],
-    "voterId.generate" => [->(_args, _opts) { VoterId.public_send(:generate) }, %w[]],
-    "voterId.getInfo" => [->(args, _opts) { VoterId.public_send(:get_info, *args) }, %w[]]
+    "voterId.isValid" => [->(args, opts) { VoterId.public_send(:valid?, *args, **opts) }, 1, %w[mode]],
+    "voterId.parse" => [->(args, _opts) { VoterId.public_send(:parse, *args) }, 1, %w[]],
+    "voterId.generate" => [->(_args, _opts) { VoterId.public_send(:generate) }, 0, %w[]],
+    "voterId.getInfo" => [->(args, _opts) { VoterId.public_send(:get_info, *args) }, 1, %w[]]
   })
 end

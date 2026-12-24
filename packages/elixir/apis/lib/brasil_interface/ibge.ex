@@ -220,7 +220,7 @@ defmodule BrasilInterface.Ibge do
   end
 
   # A code of seven ASCII digits, or invalid_argument (ibge.R2). Over 256 code points is invalid_argument
-  # (C-NORM-8), and not text or not UTF-8 is invalid_input, both before any other check (DEC-342, DEC-345).
+  # (ibge.R2), and not text or not UTF-8 is invalid_input, both before any other check (DEC-342, DEC-345).
   defp code_arg(function, value) do
     cond do
       Text.over_cap?(value) ->
@@ -228,7 +228,7 @@ defmodule BrasilInterface.Ibge do
          Error.bad_argument(
            function,
            "code",
-           "C-NORM-8",
+           "ibge.R2",
            "#{function}: code is over 256 code points"
          )}
 

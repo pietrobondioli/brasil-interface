@@ -122,20 +122,15 @@ def test_options_lines_read_a_core_builder_and_an_apis_client_options() -> None:
     ]
 
 
-def test_argument_reads_a_record_an_integer_or_text() -> None:
-    assert java.argument("record<Info>", 0, "demo.run") == 'info("demo.run", args, 0)'
-    assert java.argument("int", 1, "demo.run") == "Adapter.number(args, 1)"
-    assert java.argument("string", 2, "demo.run") == "Adapter.text(args, 2)"
+def test_argument_reads_a_record_an_integer_a_uf_or_text() -> None:
+    assert java.argument({"name": "info", "type": "record<Info>"}, 0, "demo.run") == 'info("demo.run", args, 0)'
+    assert java.argument({"name": "n", "type": "int"}, 1, "demo.run") == "Adapter.number(args, 1)"
+    assert java.argument({"name": "uf", "type": "string"}, 1, "demo.run") == "Adapter.uf(args, 1)"
+    assert java.argument({"name": "value", "type": "string"}, 2, "demo.run") == "Adapter.text(args, 2)"
 
 
-def test_option_keys_table_lists_every_function_with_its_sorted_keys() -> None:
-    opts = [model.Option("uf", "uf", None), model.Option("mode", "enum<permissive,strict>", None)]
-    funcs = [(make_domain(), make_fn(options=opts)), (make_domain(), make_fn(op="other"))]
-    assert java.option_keys(funcs)[:3] == [
-        "  /** The option keys each function declares. The JSON boundary rejects any other (C-OPT-1). */",
-        "  static final Map<String, Set<String>> OPTION_KEYS =",
-        "      Map.ofEntries(",
-    ]
+def test_option_line_reads_a_uf_through_its_own_reader() -> None:
+    assert java.option_line(model.Option("uf", "uf", None), "demo.run") == ["Adapter.uf(o).ifPresent(b::uf);"]
 
 
 def test_to_json_maps_each_shape_of_result() -> None:
@@ -153,10 +148,10 @@ def test_handler_passes_params_and_options_and_returns_the_call() -> None:
     fn = make_fn(options=opts)
     assert java.handler(make_domain(), fn) == [
         "  private static @Nullable Object demoCheck(List<?> args, Map<?, ?> o) {",
-        "    var value = Adapter.text(args, 0);",
         "    var b = Demo.CheckOptions.builder();",
         '    Adapter.flag("demo.check", o, "formatted").ifPresent(b::formatted);',
         "    var options = b.build();",
+        "    var value = Adapter.text(args, 0);",
         "    return Demo.check(value, options);",
         "  }",
         "",
@@ -200,9 +195,9 @@ def test_record_input_reads_an_optional_field_as_text_and_the_rest_as_fields() -
         "  private static Demo.Info info(String fn, List<?> args, int index) {",
         "    var json = Adapter.object(fn, args, index, Demo.Info.class);",
         "    return new Demo.Info(",
-        '        Adapter.field(json, "uf"),',
-        '        Adapter.field(json, "codes"),',
-        '        Adapter.string(json, "note"));',
+        '        Adapter.field(json, fn, "uf"),',
+        '        Adapter.field(json, fn, "codes"),',
+        '        Adapter.string(json, fn, "note"));',
         "  }",
         "",
     ]
@@ -333,72 +328,6 @@ def test_wider_file_is_a_top_level_interface_for_its_arity() -> None:
     assert "class" not in out
 
 
-def test_java_value_writes_a_string_or_a_list_of_strings() -> None:
-    assert java.java_value("SP") == '"SP"'
-    assert java.java_value(["SP", 'a"b']) == 'List.of("SP", "a\\"b")'
-
-
-def test_key_table_is_a_map_of_strings_or_of_lists() -> None:
-    assert java.key_table("UF", model.KeyTable("demo.R1", {"01": "SP", "02": "RJ"})) == [
-        "  // demo.R1",
-        "  static final Map<String, String> UF =",
-        "      Map.ofEntries(",
-        '          Map.entry("01", "SP"),',
-        '          Map.entry("02", "RJ"));',
-        "",
-    ]
-    lists = java.key_table("CODES", model.KeyTable("demo.R2", {"01": ["SP", "RJ"]}))
-    assert lists[1] == "  static final Map<String, List<String>> CODES ="
-    assert lists[3] == '          Map.entry("01", List.of("SP", "RJ")));'
-
-
-def test_chunks_start_a_new_group_when_a_row_would_pass_the_limit(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    monkeypatch.setattr(java, "CHUNK", 5)
-    assert java.chunks(["aaaa", "bbbb", "cc"]) == [["aaaa"], ["bbbb"], ["cc"]]
-    assert java.chunks(["a"]) == [["a"]]
-
-
-def test_wrap_breaks_a_long_row_after_a_space_with_a_backslash_and_keeps_its_text() -> None:
-    assert java.wrap("1.101|short") == ["1.101|short"]
-    assert java.wrap("x" * 89) == ["x" * 89]
-    assert java.wrap("x" * 95) == ["x" * 89 + "\\", "x" * 6]
-    row = "1.101|" + "palavra " * 20 + "fim"
-    lines = java.wrap(row)
-    assert len(lines) > 1
-    assert all(line.endswith("\\") for line in lines[:-1])
-    assert not lines[-1].endswith("\\")
-    assert all(len(java.IND * 5) + len(line) <= java.WIDTH for line in lines)
-    assert "".join(line.removesuffix("\\") for line in lines) == row
-
-
-def test_wrap_writes_a_trailing_space_as_an_escape_so_the_text_block_keeps_it() -> None:
-    assert java.wrap("1.101|a ") == ["1.101|a\\s"]
-    assert java.wrap("1.101|a  ") == ["1.101|a \\s"]
-
-
-def test_row_table_writes_rows_as_text_blocks_with_absent_cells_empty() -> None:
-    table = model.RowTable("demo.R1", ["code", "name"], [["1", "a"], ["2", None]], large=False)
-    assert java.row_table("ROWS", table) == [
-        "  // demo.R1: code, name",
-        "  static final List<String> ROWS =",
-        "      List.of(",
-        '          """',
-        "          1|a",
-        "          2|",
-        '          """);',
-        "",
-    ]
-
-
-def test_row_table_splits_rows_into_several_text_blocks(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(java, "CHUNK", 3)
-    table = model.RowTable("demo.R1", ["code"], [["1"], ["2"]], large=False)
-    lines = java.row_table("ROWS", table)
-    assert sum('"""' in line for line in lines) == 4
-
-
 def test_data_file_imports_list_and_map_only_when_the_body_uses_them() -> None:
     plain = java.data_file(java.PACKAGES["core"], "Data", ["  static final String X =", ""])
     assert "import java.util" not in plain
@@ -478,16 +407,3 @@ def test_render_writes_the_real_spec_for_both_packages() -> None:
     assert "packages/java/apis/src/test/java/br/com/brasilinterface/apis/conformance/PinsIbge.java" in files
     assert "packages/java/src/main/java/br/com/brasilinterface/Data.java" in files
     assert "packages/java/src/main/java/br/com/brasilinterface/MunicipalityMunicipalitiesData.java" in files
-
-
-def test_option_keys_table_of_one_function_breaks_only_after_the_equals_sign() -> None:
-    assert java.option_keys([(make_domain(), make_fn())])[1:3] == [
-        "  static final Map<String, Set<String>> OPTION_KEYS =",
-        '      Map.ofEntries(Map.entry("demo.check", Set.of()));',
-    ]
-
-
-def test_option_keys_table_that_fits_stays_on_the_field_line() -> None:
-    assert java.option_keys([(make_domain(), make_fn(op="x"))])[1] == (
-        '  static final Map<String, Set<String>> OPTION_KEYS = Map.ofEntries(Map.entry("demo.x", Set.of()));'
-    )

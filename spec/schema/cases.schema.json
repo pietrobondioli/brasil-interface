@@ -43,7 +43,11 @@
      "type": "array"
     },
     "options": {
-     "type": "object"
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "null means no option is given (C-OPT-2)"
     },
     "expect": {
      "type": "object",
@@ -54,7 +58,8 @@
       "error": {
        "type": "object",
        "required": [
-        "kind"
+        "kind",
+        "rule"
        ],
        "properties": {
         "kind": {
@@ -74,7 +79,8 @@
         },
         "rule": {
          "type": "string",
-         "description": "the rule the error names (C-ERR-3); compared by the conformance harness when a case gives it (DEC-202)"
+         "description": "the rule the error names (C-ERR-3); the first that fails; the conformance harness compares it in every language (DEC-338)",
+         "pattern": "^([a-z][A-Za-z0-9]*\\.R[0-9]+|C-[A-Z]+-[0-9]+)$"
         }
        },
        "additionalProperties": false

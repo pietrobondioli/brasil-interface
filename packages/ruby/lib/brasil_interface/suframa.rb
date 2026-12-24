@@ -3,7 +3,8 @@
 module BrasilInterface
   # SUFRAMA registration: 9 digits, the last one a check digit (suframa.R1 to suframa.R8).
   module Suframa
-    SHAPE = Normalise::Shape.new(rule: "suframa.R1", separators: "", pattern: /\A[0-9]{8,9}\z/, upper: false)
+    SHAPE = Normalise::Shape.new(rule: "suframa.R1", separators: "", pattern: /\A[0-9]{8,9}\z/, upper: false,
+      steps: Normalise::Steps.new(symbol: "suframa.R2", alphabet: "suframa.R1", length: "suframa.R1", chars: /[0-9]/, size: 9))
     W = [9, 8, 7, 6, 5, 4, 3, 2].freeze
 
     module_function
@@ -45,18 +46,12 @@ module BrasilInterface
 
     # The 9-digit form. A `00` prefix is invalid_input naming suframa.R4 (C-SIG-2).
     def shaped(fn, value)
-      n = nine(Normalise.canonical!(fn, value, SHAPE, broken_rule(value)))
+      n = nine(Normalise.canonical!(fn, value, SHAPE))
       raise Error.new(:invalid_input, fn, "suframa.R4", "#{fn}: value starts with 00") if n.start_with?("00")
       n
     end
 
-    # The rule a value that is not a registration breaks first: suframa.R2 for a character that is neither a letter
-    # nor a digit, else suframa.R1 (length, a letter, or not text).
-    def broken_rule(value)
-      Normalise.bounded(value)&.match?(/[^\p{Alnum}]/) ? "suframa.R2" : "suframa.R1"
-    end
-
-    private_class_method :shaped, :nine, :check_digit, :broken_rule
+    private_class_method :shaped, :nine, :check_digit
     private_constant :SHAPE, :W
   end
 end

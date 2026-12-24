@@ -15,11 +15,13 @@ import (
 )
 
 const (
-	listStates = "ibge.listStates"
-	bcbSgs     = "bcbSgs.getSeries"
-	badOption  = `{"retries":1}`
-	day        = "2024-01-01"
-	nextDay    = "2024-01-02"
+	listStates         = "ibge.listStates"
+	listMunicipalities = "ibge.listMunicipalities"
+	getInfoByAddress   = "cep.getInfoByAddress"
+	bcbSgs             = "bcbSgs.getSeries"
+	badOption          = `{"retries":1}`
+	day                = "2024-01-01"
+	nextDay            = "2024-01-02"
 )
 
 // answer runs one request line through Serve and returns the one response, decoded.
@@ -94,7 +96,7 @@ func TestEveryFunctionRefusesABadOption(t *testing.T) {
 		"bcbFocus.getExpectations":         {"IPCA"},
 		listStates:                         nil,
 		"ibge.listRegions":                 nil,
-		"ibge.listMunicipalities":          {"SP"},
+		listMunicipalities:                 {"SP"},
 		"ibge.getMunicipality":             {"3550308"},
 		"ibge.getCnae":                     {"6201501"},
 		"brasilApi.banks":                  nil,
@@ -109,7 +111,7 @@ func TestEveryFunctionRefusesABadOption(t *testing.T) {
 		"brasilApi.rates":                  nil,
 		"brasilApi.cptec":                  {244},
 		"cep.getAddressInfo":               {"01001000"},
-		"cep.getInfoByAddress":             {"SP", "São Paulo", "Paulista"},
+		getInfoByAddress:                   {"SP", "São Paulo", "Paulista"},
 	}
 	coverEveryFunction(t, cases)
 	for fn, args := range cases {
@@ -139,10 +141,6 @@ func TestRequestsAnswer(t *testing.T) {
 			request(t, listStates, nil, `[1]`),
 			apiError(listStates, "options", "C-OPT-1", "options is not a JSON object"),
 		},
-		"options null": {
-			request(t, listStates, nil, `null`),
-			apiError(listStates, "options", "C-OPT-1", "options is not a JSON object"),
-		},
 		"relative baseUrl": {
 			request(t, listStates, nil, `{"baseUrl":"/x"}`),
 			apiError(listStates, "baseUrl", "C-NET-2", "baseUrl must be an absolute http or https URL"),
@@ -152,22 +150,69 @@ func TestRequestsAnswer(t *testing.T) {
 			apiError("ibge.getMunicipality", "code", "ibge.R2", "code is not 7 digits"),
 		},
 		"bad UF": {
-			request(t, "ibge.listMunicipalities", []any{"XX"}, ""),
-			apiError("ibge.listMunicipalities", "uf", "C-NORM-9", "uf is not one of the 27 codes"),
+			request(t, listMunicipalities, []any{"XX"}, ""),
+			apiError(listMunicipalities, "uf", "C-NORM-9", "uf is not one of the 27 codes"),
 		},
-		"UF is a number": {request(t, "ibge.listMunicipalities", []any{1}, ""), crash("argument is not a string")},
+		"UF is a number": {
+			request(t, listMunicipalities, []any{1}, ""),
+			apiError(listMunicipalities, "uf", "C-NORM-9", "uf is not a string"),
+		},
 		"fraction code": {
 			request(t, bcbSgs, []any{1.5, day, nextDay}, ""),
-			crash("argument is not a whole number"),
+			apiError(bcbSgs, "code", "bcbSgs.R1", "code must be 1 to 2^53 - 1"),
 		},
 		"code past 2^53": {
 			request(t, bcbSgs, []any{9007199254740994.0, "a", "b"}, ""),
-			crash("argument is not a whole number"),
+			apiError(bcbSgs, "code", "bcbSgs.R1", "code must be 1 to 2^53 - 1"),
+		},
+		"code below the int range": {
+			request(t, bcbSgs, []any{-1e20, "a", "b"}, ""),
+			apiError(bcbSgs, "code", "bcbSgs.R1", "code must be 1 to 2^53 - 1"),
 		},
 	}
 	for name, c := range cases {
 		if got := answer(t, c.line); fmt.Sprint(got) != fmt.Sprint(c.want) {
 			t.Errorf("%s: %v; want %v", name, got, c.want)
+		}
+	}
+}
+
+// TestARequestGoCannotSendIsRefused sends a date that is not text and one argument too many (DEC-336). The error of
+// another argument comes first (C-SIG-12).
+func TestARequestGoCannotSendIsRefused(t *testing.T) {
+	t.Parallel()
+	cases := map[string]struct {
+		line string
+		want map[string]any
+	}{
+		"date is a number": {
+			request(t, bcbSgs, []any{433, 5, nextDay}, ""),
+			map[string]any{"refused": "not representable: argument 1 is a string in Go"},
+		},
+		"date is a number and the code is wrong": {
+			request(t, bcbSgs, []any{0, 5, nextDay}, ""),
+			apiError(bcbSgs, "code", "bcbSgs.R1", "code must be 1 to 2^53 - 1"),
+		},
+		"one argument too many": {
+			request(t, listMunicipalities, []any{"SP", "x"}, ""),
+			map[string]any{"refused": listMunicipalities + " takes 1 arguments, got 2"},
+		},
+	}
+	for name, c := range cases {
+		if got := answer(t, c.line); fmt.Sprint(got) != fmt.Sprint(c.want) {
+			t.Errorf("%s: %v; want %v", name, got, c.want)
+		}
+	}
+}
+
+// TestNullOptionsAreNotGiven checks that null options, and a null option, are the same as not giving them (DEC-334).
+// Options are read first, so the error of the bad UF shows they were taken. None reaches the network.
+func TestNullOptionsAreNotGiven(t *testing.T) {
+	t.Parallel()
+	want := fmt.Sprint(apiError(listMunicipalities, "uf", "C-NORM-9", "uf is not one of the 27 codes"))
+	for _, options := range []string{`null`, `{"baseUrl":null}`} {
+		if got := answer(t, request(t, listMunicipalities, []any{"XX"}, options)); fmt.Sprint(got) != want {
+			t.Errorf("options %s: %v; want %s", options, got, want)
 		}
 	}
 }
@@ -180,10 +225,6 @@ func TestBadOptionValuesAnswer(t *testing.T) {
 		line string
 		want map[string]any
 	}{
-		"baseUrl null": {
-			request(t, listStates, nil, `{"baseUrl":null}`),
-			apiError(listStates, "baseUrl", "C-OPT-2", "option is not a string"),
-		},
 		"userAgent not a string": {
 			request(t, listStates, nil, `{"userAgent":1}`),
 			apiError(listStates, "userAgent", "C-OPT-2", "option is not a string"),
@@ -258,8 +299,31 @@ func TestSeriesCallUsesTheOptions(t *testing.T) {
 	}
 }
 
-// TestEveryEntryChecksItsArguments breaks or drops each argument of each entry. The entry answers with a crash,
-// and makes no request.
+// ufFirst are the functions whose first argument is a UF: a null UF is C-NORM-9, not a crash.
+var ufFirst = map[string]bool{listMunicipalities: true, getInfoByAddress: true}
+
+// checkBrokenArg sets argument i of fn to null, which the library or the adapter refuses, and drops it with the ones
+// after it, which is a crash.
+func checkBrokenArg(t *testing.T, fn string, args []any, i int) {
+	t.Helper()
+	broken := append([]any{}, args...)
+	broken[i] = nil
+	if line := request(t, fn, broken, ""); i == 0 && ufFirst[fn] {
+		want := apiError(fn, "uf", "C-NORM-9", "uf is not a string")
+		if got := answer(t, line); fmt.Sprint(got) != fmt.Sprint(want) {
+			t.Errorf("%s with a null uf: %v; want %v", fn, got, want)
+		}
+	} else {
+		_, isText := args[i].(string)
+		if got := answer(t, line); isText != (got["refused"] != nil) || isText != (got["error"] == nil) {
+			t.Errorf("%s with argument %d null: %v", fn, i, got)
+		}
+	}
+	checkCrash(t, request(t, fn, args[:i], ""), fn)
+}
+
+// TestEveryEntryChecksItsArguments breaks or drops each argument of each entry. The entry answers with a
+// refusal or a crash, and makes no request.
 func TestEveryEntryChecksItsArguments(t *testing.T) {
 	t.Parallel()
 	entries := map[string][]any{
@@ -271,7 +335,7 @@ func TestEveryEntryChecksItsArguments(t *testing.T) {
 		"bcbFocus.getExpectations":         {"IPCA"},
 		listStates:                         {},
 		"ibge.listRegions":                 {},
-		"ibge.listMunicipalities":          {"SP"},
+		listMunicipalities:                 {"SP"},
 		"ibge.getMunicipality":             {"1302603"},
 		"ibge.getCnae":                     {"4929902"},
 		"brasilApi.banks":                  {},
@@ -286,15 +350,12 @@ func TestEveryEntryChecksItsArguments(t *testing.T) {
 		"brasilApi.rates":                  {},
 		"brasilApi.cptec":                  {244},
 		"cep.getAddressInfo":               {"01001000"},
-		"cep.getInfoByAddress":             {"SP", "São Paulo", "Paulista"},
+		getInfoByAddress:                   {"SP", "São Paulo", "Paulista"},
 	}
 	coverEveryFunction(t, entries)
 	for fn, args := range entries {
 		for i := range args {
-			broken := append([]any{}, args...)
-			broken[i] = nil
-			checkCrash(t, request(t, fn, broken, ""), fn)
-			checkCrash(t, request(t, fn, args[:i], ""), fn)
+			checkBrokenArg(t, fn, args, i)
 		}
 		if got := answer(t, request(t, fn, args, badOption)); got["error"] == nil {
 			t.Errorf("%s with an unknown option: %v; want invalid_argument", fn, got)

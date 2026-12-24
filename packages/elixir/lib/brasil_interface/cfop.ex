@@ -26,6 +26,7 @@ defmodule BrasilInterface.Cfop do
 
   @separators ". "
   @shape ~r/\A[0-9]{4}\z/
+  @steps symbol: "cfop.R2", alphabet: "cfop.R1", length: "cfop.R1", chars: "0-9"
   @mask "d.ddd"
 
   @doc "Whether `value` is one of the 619 codes of the table (cfop.R1 to cfop.R3). A bad value gives `false`."
@@ -78,12 +79,5 @@ defmodule BrasilInterface.Cfop do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, @shape, &rule/1)
-
-  # cfop.R2 for a character that is neither a letter nor a digit; cfop.R1 for every other wrong shape.
-  defp rule(nil), do: "cfop.R1"
-
-  defp rule(shape) do
-    if shape =~ ~r/[^\p{L}\p{N}]/u, do: "cfop.R2", else: "cfop.R1"
-  end
+    do: Normalise.canonical(function, value, @separators, @shape, "cfop.R1", @steps)
 end

@@ -160,22 +160,43 @@ func baseOf(provider Provider) string {
 	return viaCepURL
 }
 
-// cepOf is the value trimmed and without its separators, when it is eight digits (cep.R9, R1 to R3).
+// Symbols and ASCII letters, which decide the rule of a CEP that is not eight digits (cep.R2, R3).
+var (
+	symbolRe = regexp.MustCompile(`[^A-Za-z0-9]`)
+	letterRe = regexp.MustCompile(`[A-Za-z]`)
+)
+
+// cepOf is the value trimmed and without its separators, when it is eight digits. Otherwise it is invalid_input
+// for the first rule the value breaks: the cap (cep.R1), a symbol (cep.R2), an ASCII letter (cep.R3), then the
+// length (cep.R1).
 func cepOf(function, value string) (string, error) {
 	if client.OverCap(value) {
-		return "", client.Refuse(function, apis.KindInvalidInput, "cep", "C-NORM-8", "cep is over 256 code points")
+		return "", client.Refuse(function, apis.KindInvalidInput, "cep", "cep.R1", "cep is over 256 code points")
 	}
 	key := client.Plain(value, ".- ")
 	if !eightDigits.MatchString(key) {
-		return "", client.Refuse(function, apis.KindInvalidInput, "cep", "cep.R9", "cep is not 8 digits")
+		return "", client.Refuse(function, apis.KindInvalidInput, "cep", wrongCepRule(key), "cep is not 8 digits")
 	}
 	return key, nil
+}
+
+// wrongCepRule is the rule of a value that is not eight digits: a symbol (cep.R2), an ASCII letter (cep.R3), else
+// the length (cep.R1).
+func wrongCepRule(key string) string {
+	switch {
+	case symbolRe.MatchString(key):
+		return "cep.R2"
+	case letterRe.MatchString(key):
+		return "cep.R3"
+	default:
+		return "cep.R1"
+	}
 }
 
 // termOf is a city or a street, trimmed, when it is valid text with at least three characters (cep.R13, C-NORM-1).
 func termOf(function, field, value string) (string, error) {
 	if client.OverCap(value) {
-		return "", client.Refuse(function, apis.KindInvalidInput, field, "C-NORM-8", field+" is over 256 code points")
+		return "", client.Refuse(function, apis.KindInvalidInput, field, "cep.R13", field+" is over 256 code points")
 	}
 	if !utf8.ValidString(value) {
 		return "", client.Refuse(function, apis.KindInvalidInput, field, "C-NORM-1", field+" is not valid text")

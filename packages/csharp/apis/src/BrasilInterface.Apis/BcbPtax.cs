@@ -59,7 +59,7 @@ public static class BcbPtax
     {
         if (!Text.WithinCap(value))
         {
-            throw BrasilInterfaceApiException.BadArgument(Fn, "currency", "C-NORM-8", "currency is over 256 code points");
+            throw BrasilInterfaceApiException.BadArgument(Fn, "currency", "bcbPtax.R1", "currency is over 256 code points");
         }
 
         if (value is null || !Text.WellFormed(value))

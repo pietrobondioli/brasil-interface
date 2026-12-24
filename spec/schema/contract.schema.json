@@ -850,7 +850,7 @@
        },
        "default": {},
        "rule": {
-        "$ref": "#/$defs/ruleId"
+        "$ref": "#/$defs/optionRuleId"
        },
        "mask": {
         "type": "string"
@@ -1077,6 +1077,11 @@
      }
     }
    ]
+  },
+  "optionRuleId": {
+   "type": "string",
+   "description": "the rule of the option: C-OPT-2 for an enum, whose wrong value names it (DEC-332)",
+   "pattern": "^([a-z][A-Za-z0-9]*\\.R[0-9]+|C-OPT-[0-9]+)$"
   },
   "ruleId": {
    "type": "string",

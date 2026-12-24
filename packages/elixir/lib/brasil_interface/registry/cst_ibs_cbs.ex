@@ -8,12 +8,12 @@ defmodule BrasilInterface.Registry.CstIbsCbs do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("cstIbsCbs.get") do
     call = fn [value], _o -> CstIbsCbs.get(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cstIbsCbs.isValid") do
     call = fn [value], _o -> CstIbsCbs.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

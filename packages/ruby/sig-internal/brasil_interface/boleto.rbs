@@ -1,7 +1,11 @@
 module BrasilInterface
   module Boleto
-    private def self.read: (value value) -> Reading?
-    private def read: (value value) -> Reading?
+    private def self.barcode!: (String fn, value value) -> String
+    private def barcode!: (String fn, value value) -> String
+    private def self.kind_rule: (String s) -> String?
+    private def kind_rule: (String s) -> String?
+    private def self.wrong_digit_rule: (String s) -> String?
+    private def wrong_digit_rule: (String s) -> String?
     private def self.barcode_of: (String s) -> String
     private def barcode_of: (String s) -> String
     private def self.mod10: (String s) -> Integer
@@ -27,7 +31,7 @@ module BrasilInterface
     private def self.slip_info: (String barcode) -> BoletoInfo
     private def slip_info: (String barcode) -> BoletoInfo
     SHAPE: Normalise::Shape
-    BARCODE: Normalise::Shape
+    BARCODE_LENGTH: Integer
     BANK_LINE: Integer
     SLIP_LINE: Integer
     BANK_FIELDS: Array[Range[Integer]]

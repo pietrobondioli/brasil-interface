@@ -102,7 +102,7 @@ void main() {
     );
 
     test(
-      'a currency over 256 code points is invalid_argument (C-NORM-8)',
+      'a currency over 256 code points is invalid_argument (bcbPtax.R1)',
       () async {
         final server = await serve();
         final e = await failure(
@@ -113,7 +113,7 @@ void main() {
           ),
         );
         expect(e.kind, ErrorKind.invalidArgument);
-        expect(e.rule, 'C-NORM-8');
+        expect(e.rule, 'bcbPtax.R1');
         expect(e.field, 'currency');
         expect(server.targets, isEmpty);
       },
@@ -292,14 +292,14 @@ void main() {
     });
 
     test(
-      'an indicator over 256 code points is invalid_argument (C-NORM-8)',
+      'an indicator over 256 code points is invalid_argument (bcbFocus.R1)',
       () async {
         final server = await serve();
         final e = await failure(
           bcb_focus.getExpectations('x' * 257, baseUrl: server.url.toString()),
         );
         expect(e.kind, ErrorKind.invalidArgument);
-        expect(e.rule, 'C-NORM-8');
+        expect(e.rule, 'bcbFocus.R1');
         expect(e.field, 'indicator');
         expect(server.targets, isEmpty);
       },

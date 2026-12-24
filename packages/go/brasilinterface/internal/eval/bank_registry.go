@@ -42,4 +42,9 @@ func init() {
 		"bank.getByIspb": {},
 		"bank.list":      {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"bank.getByCode": {"code"},
+		"bank.getByIspb": {"ispb"},
+		"bank.list":      {},
+	})
 }

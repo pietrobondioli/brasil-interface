@@ -11,7 +11,12 @@ import org.jspecify.annotations.Nullable;
  */
 public final class Cid10 {
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape(". ", true, Pattern.compile("[A-Z][0-9]{2}[0-9]?"), "cid10.R1");
+      new Normalise.Shape(
+          ". ",
+          true,
+          Pattern.compile("[A-Z][0-9]{2}[0-9]?"),
+          "cid10.R1",
+          new Normalise.Steps("cid10.R2", "cid10.R1", "cid10.R1", Normalise.UPPER_ALNUM, 4));
   private static final List<Cid10Info> ROWS =
       Rows.of(Cid10Cid10Data.ROWS).stream().map(Cid10::toInfo).toList();
 
@@ -54,25 +59,6 @@ public final class Cid10 {
   }
 
   private static String canonical(String fn, @Nullable String value) {
-    return Normalise.canonical(value, SHAPE)
-        .orElseThrow(
-            () ->
-                new BrasilInterfaceException(
-                    ErrorKind.INVALID_INPUT, fn, failedRule(value), fn + ": wrong shape"));
-  }
-
-  /** The rule a value fails: R2 for a symbol (neither a letter nor a number), else R1. */
-  private static String failedRule(@Nullable String value) {
-    String bare = Normalise.bounded(value).orElse("").replaceAll("[ .]", "");
-    return bare.codePoints().anyMatch(Cid10::symbol) ? "cid10.R2" : "cid10.R1";
-  }
-
-  private static boolean symbol(int cp) {
-    int type = Character.getType(cp);
-    boolean number =
-        type == Character.DECIMAL_DIGIT_NUMBER
-            || type == Character.LETTER_NUMBER
-            || type == Character.OTHER_NUMBER;
-    return !Character.isLetter(cp) && !number;
+    return Normalise.require(fn, value, SHAPE);
   }
 }

@@ -8,10 +8,11 @@ from typing import Any, Final
 from brasil_interface_apis import bcb_focus
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "bcbFocus.getExpectations": (
         lambda a, o: bcb_focus.get_expectations(a[0], **o),
+        1,
         ("baseUrl", "timeout", "userAgent"),
     ),
 }

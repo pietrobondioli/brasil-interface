@@ -42,8 +42,8 @@ Wrong citations, do not re-add: `NT 2026.002` as the source for the SUFRAMA fiel
 
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `suframa.R1` | After trim, the value has 8 or 9 ASCII digits. Any other length or character makes it invalid | all | `dr-a12` (A12: "8 ou 9 posições") | consensus | read |
-| `suframa.R2` | There are no separators. A dot, a hyphen or a space inside the value makes it invalid | all | C-NORM-3; `dr-a12` (no separator in the field) | convention | - |
+| `suframa.R1` | After trim, the value has 8 or 9 ASCII digits. Another length, or an ASCII letter, makes it invalid; any other character is a symbol (R2) | all | `dr-a12` (A12: "8 ou 9 posições") | consensus | read |
+| `suframa.R2` | There are no separators. A dot, a hyphen, a space or any other symbol inside the value makes it invalid | all | C-NORM-3; `dr-a12` (no separator in the field) | convention | - |
 | `suframa.R3` | Canonical form: 9 digits. An 8-digit value is left-padded with one `0` (`12345678` becomes `012345678`) | format, parse, isValid, generate | `dr-a12` (A12: "preenchidos com 0 à esquerda") | consensus | read |
 | `suframa.R4` | The canonical form does not start with `00`. Such a value is invalid, even when R5 holds | isValid, format, parse, generate | `dr-a12` (A12: "vedado o prefixo 00") | consensus | read |
 | `suframa.R5` | Check digit DV (position 9): weights 9, 8, 7, 6, 5, 4, 3, 2 on the first 8 digits; s = sum of digit × weight; r = s mod 11; DV = 0 if r < 2, else 11 − r. Full map: r = 0 → 0, 1 → 0, 2 → 9, 3 → 8, 4 → 7, 5 → 6, 6 → 5, 7 → 4, 8 → 3, 9 → 2, 10 → 1 | isValid, generate | `dr-a12` (A12: weights, `dv = 0 se r < 2, ou 11 - r`); three worked examples there | consensus | read |

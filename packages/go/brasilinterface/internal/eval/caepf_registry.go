@@ -38,4 +38,9 @@ func init() {
 		"caepf.isValid": {},
 		"caepf.parse":   {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"caepf.format":  {"value"},
+		"caepf.isValid": {"value"},
+		"caepf.parse":   {"value"},
+	})
 }

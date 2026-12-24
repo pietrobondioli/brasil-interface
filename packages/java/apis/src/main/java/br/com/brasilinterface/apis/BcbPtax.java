@@ -66,7 +66,7 @@ public final class BcbPtax {
   private static String currencyOf(@Nullable String value) {
     if (!Text.withinCap(value)) {
       throw Http.invalidArgument(
-          FN, "currency", "C-NORM-8", FN + ": currency is over 256 code points");
+          FN, "currency", "bcbPtax.R1", FN + ": currency is over 256 code points");
     }
     if (value == null || !Text.wellFormed(value)) {
       throw Http.invalidInput(FN, "currency", "bcbPtax.R1", FN + ": currency is not valid text");

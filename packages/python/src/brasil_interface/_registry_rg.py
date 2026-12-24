@@ -8,22 +8,26 @@ from typing import Any, Final
 from brasil_interface import rg
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "rg.isValid": (
         lambda a, o: rg.is_valid(a[0], a[1], **o),
+        2,
         ("checkDigit",),
     ),
     "rg.format": (
         lambda a, _o: rg.format(a[0], a[1]),
+        2,
         (),
     ),
     "rg.parse": (
         lambda a, _o: rg.parse(a[0], a[1]),
+        2,
         (),
     ),
     "rg.generate": (
         lambda _a, o: rg.generate(**o),
+        0,
         ("uf", "formatted"),
     ),
 }

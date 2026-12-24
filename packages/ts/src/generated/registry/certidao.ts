@@ -4,14 +4,17 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "certidao.format": {
+    params: 1,
     options: [],
     call: (a) => certidao.format(a[0] as string),
   },
   "certidao.parse": {
+    params: 1,
     options: [],
     call: (a) => certidao.parse(a[0] as string),
   },
   "certidao.getInfo": {
+    params: 1,
     options: [],
     call: (a) => certidao.getInfo(a[0] as string),
   },

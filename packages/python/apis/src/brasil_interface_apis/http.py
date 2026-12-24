@@ -131,13 +131,16 @@ def client_of(
     fn: str,
     default_url: str,
     base_url: str | None,
-    timeout: float,
+    timeout: float | None,
     user_agent: str | None,
 ) -> Client:
     """Return the client for a call, or raise invalid_argument for a bad option (C-NET-2)."""
     url = _option(fn, "baseUrl", base_url, default_url)
     agent = _option(fn, "userAgent", user_agent, f"brasil-interface/{VERSION}")
-    if type(timeout) not in (int, float) or not 0 < timeout < math.inf:
+    seconds = DEFAULT_TIMEOUT if timeout is None else timeout
+    if type(seconds) not in (int, float):
+        raise bad_argument(fn, "timeout", "C-OPT-2", "timeout must be a number of seconds")
+    if not 0 < seconds < math.inf:
         raise bad_argument(fn, "timeout", "C-NET-2", "timeout must be a number of seconds above 0")
     if not _absolute_http(url):
         raise bad_argument(
@@ -148,7 +151,7 @@ def client_of(
         )
     if USER_AGENT.fullmatch(agent) is None:
         raise bad_argument(fn, "userAgent", "C-NET-2", "userAgent must be printable ASCII")
-    return Client(fn, url.removesuffix("/"), min(float(timeout), MAX_TIMEOUT), agent)
+    return Client(fn, url.removesuffix("/"), min(float(seconds), MAX_TIMEOUT), agent)
 
 
 def _full_year(two_digits: int) -> int:

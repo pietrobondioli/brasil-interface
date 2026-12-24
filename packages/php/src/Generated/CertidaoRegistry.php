@@ -14,9 +14,9 @@ final class CertidaoRegistry
     public static function calls(): array
     {
         return [
-            'certidao.format' => static fn(array $args, array $options): mixed => Certidao::format(\BrasilInterface\Generated\Readers::argText('certidao.format', 'value', $args[0])),
-            'certidao.parse' => static fn(array $args, array $options): mixed => Certidao::parse(\BrasilInterface\Generated\Readers::argText('certidao.parse', 'value', $args[0])),
-            'certidao.getInfo' => static fn(array $args, array $options): mixed => Certidao::getInfo(\BrasilInterface\Generated\Readers::argText('certidao.getInfo', 'value', $args[0])),
+            'certidao.format' => static fn(array $args, array $options): mixed => Certidao::format(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'certidao.parse' => static fn(array $args, array $options): mixed => Certidao::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'certidao.getInfo' => static fn(array $args, array $options): mixed => Certidao::getInfo(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -27,6 +27,16 @@ final class CertidaoRegistry
             'certidao.format' => [],
             'certidao.getInfo' => [],
             'certidao.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'certidao.format' => ['value'],
+            'certidao.getInfo' => ['value'],
+            'certidao.parse' => ['value'],
         ];
     }
 }

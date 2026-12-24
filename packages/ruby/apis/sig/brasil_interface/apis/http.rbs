@@ -47,6 +47,7 @@ module BrasilInterface
       def self?.authority_and_path: (String url) -> Array[String]
       def self?.one_host?: (String authority) -> bool
       def self?.dot_segment?: (String path) -> bool
+      def self?.option: (String fn, String name, untyped value, String default) -> String
       def self?.client: (String fn, String default_url, ?base_url: untyped, ?timeout: untyped, ?user_agent: untyped) -> Client
       def self?.get: (Client client, String path, ?attempt: Integer, ?refusal: Refusal?) -> Reply
       def self?.status_error: (String fn, Integer status, Refusal? refusal) -> ApiError

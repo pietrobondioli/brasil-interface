@@ -4,13 +4,13 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "state.getByIbgeCode" => [->(args, _opts) { State.public_send(:get_by_ibge_code, *args) }, %w[]],
-    "state.getNameByCode" => [->(args, _opts) { State.public_send(:get_name_by_code, *args) }, %w[]],
-    "state.getCodeByName" => [->(args, _opts) { State.public_send(:get_code_by_name, *args) }, %w[]],
-    "state.getTimezone" => [->(args, _opts) { State.public_send(:get_timezone, *args) }, %w[]],
-    "state.list" => [->(_args, _opts) { State.public_send(:list) }, %w[]],
-    "state.listByRegion" => [->(args, _opts) { State.public_send(:list_by_region, *args) }, %w[]],
-    "state.getRegions" => [->(_args, _opts) { State.public_send(:get_regions) }, %w[]],
-    "state.getCapital" => [->(args, _opts) { State.public_send(:get_capital, *args) }, %w[]]
+    "state.getByIbgeCode" => [->(args, _opts) { State.public_send(:get_by_ibge_code, *args) }, 1, %w[]],
+    "state.getNameByCode" => [->(args, _opts) { State.public_send(:get_name_by_code, *args) }, 1, %w[]],
+    "state.getCodeByName" => [->(args, _opts) { State.public_send(:get_code_by_name, *args) }, 1, %w[]],
+    "state.getTimezone" => [->(args, _opts) { State.public_send(:get_timezone, *args) }, 1, %w[]],
+    "state.list" => [->(_args, _opts) { State.public_send(:list) }, 0, %w[]],
+    "state.listByRegion" => [->(args, _opts) { State.public_send(:list_by_region, *args) }, 1, %w[]],
+    "state.getRegions" => [->(_args, _opts) { State.public_send(:get_regions) }, 0, %w[]],
+    "state.getCapital" => [->(args, _opts) { State.public_send(:get_capital, *args) }, 1, %w[]]
   })
 end

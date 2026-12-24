@@ -8,12 +8,12 @@ defmodule BrasilInterface.Registry.Text do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("text.capitalize") do
     call = fn [value], _o -> Text.capitalize(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("text.removeAccents") do
     call = fn [value], _o -> Text.remove_accents(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

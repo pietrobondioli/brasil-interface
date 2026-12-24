@@ -5,10 +5,12 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "cep.getAddressInfo": {
+    params: 1,
     options: ["provider", "baseUrl", "timeout", "userAgent"],
     call: (a, o) => cep.getAddressInfo(a[0] as string, o as cep.GetAddressInfoOptions),
   },
   "cep.getInfoByAddress": {
+    params: 3,
     options: ["baseUrl", "timeout", "userAgent"],
     call: (a, o) =>
       cep.getInfoByAddress(a[0] as string, a[1] as string, a[2] as string, o as ClientOptions),

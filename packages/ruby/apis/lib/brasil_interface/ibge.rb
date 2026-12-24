@@ -59,7 +59,7 @@ module BrasilInterface
 
     # A code of seven ASCII digits, or invalid_argument (R2).
     def code_of(fn, value)
-      raise ApiError.bad_argument(fn, "code", "C-NORM-8", "code is over 256 code points") unless Apis::Text.within_cap?(value)
+      raise ApiError.bad_argument(fn, "code", "ibge.R2", "code is over 256 code points") unless Apis::Text.within_cap?(value)
       raise ApiError.new(:invalid_input, fn, "C-NORM-1", "#{fn}: code is not valid text", field: "code") if Apis::Http.text(value).nil?
 
       code = Apis::Text.trimmed(value)

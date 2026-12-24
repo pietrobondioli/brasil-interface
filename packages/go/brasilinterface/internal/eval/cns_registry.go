@@ -38,4 +38,9 @@ func init() {
 		"cns.isValid": {},
 		"cns.parse":   {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"cns.format":  {"value"},
+		"cns.isValid": {"value"},
+		"cns.parse":   {"value"},
+	})
 }

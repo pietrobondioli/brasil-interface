@@ -202,7 +202,7 @@ public class NetworkTests
     {
         using var script = new Script();
         BrasilInterfaceApiException overCap = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.GetCnaeAsync(new string('1', 256) + "\ud800", null, script.Http));
-        Assert.Equal((ApiErrorKind.InvalidArgument, "C-NORM-8"), (overCap.Kind, overCap.Rule));
+        Assert.Equal((ApiErrorKind.InvalidArgument, "ibge.R2"), (overCap.Kind, overCap.Rule));
 
         BrasilInterfaceApiException notText = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Ibge.GetCnaeAsync(new string('1', 255) + "\ud800", null, script.Http));
         Assert.Equal((ApiErrorKind.InvalidInput, "C-NORM-1"), (notText.Kind, notText.Rule));
@@ -314,15 +314,15 @@ public class NetworkTests
         Assert.Empty(script.Uris);
     }
 
-    /// <summary>A city or a street over 256 code points is invalid_input before any request (C-NORM-8).</summary>
+    /// <summary>A city or a street over 256 code points is invalid_input before any request (cep.R13).</summary>
     [Fact]
     public async Task ACityOrStreetOver256CodePointsIsInvalidInputBeforeAnyRequest()
     {
         using var script = new Script();
         BrasilInterfaceApiException city = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetInfoByAddressAsync("SP", new string('a', 257), "Rua", null, script.Http));
-        Assert.Equal((ApiErrorKind.InvalidInput, "C-NORM-8"), (city.Kind, city.Rule));
+        Assert.Equal((ApiErrorKind.InvalidInput, "cep.R13"), (city.Kind, city.Rule));
         BrasilInterfaceApiException street = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => Cep.GetInfoByAddressAsync("SP", "Sao Paulo", new string('a', 257), null, script.Http));
-        Assert.Equal((ApiErrorKind.InvalidInput, "C-NORM-8"), (street.Kind, street.Rule));
+        Assert.Equal((ApiErrorKind.InvalidInput, "cep.R13"), (street.Kind, street.Rule));
         Assert.Empty(script.Uris);
     }
 

@@ -8,6 +8,11 @@ const Map<String, List<String>> vinDeclared = {
   'vin.isValid': ['mode'],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> vinParams = {
+  'vin.isValid': ['value'],
+};
+
 /// The entries of vin, by function id.
 final Map<String, Entry> vinEntries = {
   'vin.isValid': (a, o) {
@@ -16,13 +21,12 @@ final Map<String, Entry> vinEntries = {
       throw badArgument(
         'vin.isValid',
         'mode',
-        'vin.R5',
+        'C-OPT-2',
         'mode is not permissive or strict',
       );
     }
     final mode = vin.Mode.values.byName(modeName);
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'vin.isValid', 'value');
+    final arg0 = readText(a, 0);
     return vin.isValid(arg0, mode: mode);
   },
 };

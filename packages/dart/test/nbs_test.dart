@@ -59,21 +59,21 @@ void main() {
     expect(nbs.get('1' * 257), isNull);
   });
 
-  test('formats as N.NNNN.NN.NN; nbs.R4 for a value of the wrong shape', () {
+  test('formats as N.NNNN.NN.NN; nbs.R1 for a value of the wrong shape', () {
     expect(nbs.format('101011100'), '1.0101.11.00');
     expect(nbs.format(' 1.0101.11.00 '), '1.0101.11.00');
     expect(nbs.format('1.0402.11.10'), '1.0402.11.10');
     expect(
       () => nbs.format('1.0101.11'),
-      _error(nbs.ErrorKind.invalidInput, 'nbs.format', 'nbs.R4'),
+      _error(nbs.ErrorKind.invalidInput, 'nbs.format', 'nbs.R1'),
     );
     expect(
       () => nbs.format('2.0101.11.00'),
-      _error(nbs.ErrorKind.invalidInput, 'nbs.format', 'nbs.R4'),
+      _error(nbs.ErrorKind.invalidInput, 'nbs.format', 'nbs.R1'),
     );
     expect(
       () => nbs.format('1' * 257),
-      _error(nbs.ErrorKind.invalidInput, 'nbs.format', 'nbs.R4'),
+      _error(nbs.ErrorKind.invalidInput, 'nbs.format', 'nbs.R1'),
     );
   });
 
@@ -84,7 +84,7 @@ void main() {
       expect(nbs.parse('1.0402.11.10'), '104021110');
       expect(
         () => nbs.parse('2.0101.11.00'),
-        _error(nbs.ErrorKind.invalidInput, 'nbs.parse', 'nbs.R4'),
+        _error(nbs.ErrorKind.invalidInput, 'nbs.parse', 'nbs.R1'),
       );
     },
   );

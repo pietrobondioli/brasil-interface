@@ -37,8 +37,8 @@ defmodule BrasilInterface.BcbFocus do
     |> Error.unwrap!()
   end
 
-  # C-NORM-1 is invalid_input and C-NORM-8 is invalid_argument (DEC-345), both before any trim. Then the
-  # trimmed text, not empty (R1).
+  # Over 256 code points: invalid_argument, bcbFocus.R1 (DEC-345), before any trim. Not text: invalid_input (C-NORM-1).
+  # Then the trimmed text, not empty (R1).
   defp indicator_of(fun, value) do
     cond do
       not is_binary(value) or not String.valid?(value) ->
@@ -50,7 +50,7 @@ defmodule BrasilInterface.BcbFocus do
          Error.bad_argument(
            fun,
            "indicator",
-           "C-NORM-8",
+           "bcbFocus.R1",
            "#{fun}: indicator is over 256 code points"
          )}
 

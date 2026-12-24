@@ -70,6 +70,12 @@ describe("conformance cases", () => {
     });
   });
 
+  it("refuses more arguments than the function takes", () => {
+    expect(respond(JSON.stringify({ fn: "cpf.isValid", args: ["52998224725", "x"] }))).toEqual({
+      refused: "cpf.isValid takes 1 arguments, got 2",
+    });
+  });
+
   it("reports an unknown function and any non-library failure as a crash", () => {
     expect(respond(JSON.stringify({ fn: "nope.fn" }))).toEqual({
       crash: "unknown function: nope.fn",

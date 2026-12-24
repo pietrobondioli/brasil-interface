@@ -108,7 +108,13 @@ defmodule BrasilInterface.LegalProcess do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, @shape, "legalProcess.R1")
+    do:
+      Normalise.canonical(function, value, @separators, @shape, "legalProcess.R1",
+        symbol: "legalProcess.R2",
+        alphabet: "legalProcess.R1",
+        length: "legalProcess.R1",
+        chars: "0-9"
+      )
 
   defp check_digits(function, s) do
     if check_digits?(s),

@@ -5,7 +5,6 @@
 library;
 
 import 'package:brasil_interface/src/digits.dart';
-import 'package:brasil_interface/src/errors.dart';
 import 'package:brasil_interface/src/generated/cest_data.dart';
 import 'package:brasil_interface/src/normalise.dart';
 
@@ -57,35 +56,21 @@ final Shape _shape = Shape(
   separators: '. ',
   upper: false,
   pattern: RegExp(r'^[0-9]{7}$'),
+  steps: const Steps(
+    symbol: 'cest.R3',
+    alphabet: 'cest.R1',
+    length: 'cest.R1',
+    chars: digits,
+  ),
 );
-final RegExp _symbol = RegExp(r'[^\p{L}\p{N}]', unicode: true);
-
-/// The rule a value of the wrong shape breaks: a symbol (R3), else a letter or
-/// a length other than 7 or a value over 256 code points (R1).
-String _brokenRule(String value) {
-  final bare = (bounded(value) ?? '').replaceAll(RegExp('[. ]'), '');
-  return bare.contains(_symbol) ? 'cest.R3' : 'cest.R1';
-}
-
-/// The canonical form of [value] (R1 to R3), or `invalid_input` raised by [fn].
-String _canonicalOrThrow(String fn, String value) {
-  final s = canonical(value, _shape);
-  if (s != null) return s;
-  throw BrasilInterfaceException(
-    ErrorKind.invalidInput,
-    fn,
-    '$fn: value has the wrong shape',
-    rule: _brokenRule(value),
-  );
-}
 
 /// Formats the 7 digits as `SS.III.SS` (R7). Checks the shape only, not the
 /// segment list or the items in force (C-SIG-2).
 String format(String value) =>
-    mask('dd.ddd.dd', _canonicalOrThrow('cest.format', value));
+    mask('dd.ddd.dd', canonicalOrThrow('cest.format', value, _shape));
 
 /// The 7-digit canonical form of [value] (R8). Checks the shape only (C-SIG-2).
-String parse(String value) => _canonicalOrThrow('cest.parse', value);
+String parse(String value) => canonicalOrThrow('cest.parse', value, _shape);
 
 /// Whether [value] is an item in force in the table of 22/12/2026 (R1 to R5).
 bool isValid(String value) => get(value) != null;

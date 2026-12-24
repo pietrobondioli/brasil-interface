@@ -14,10 +14,10 @@ final class VoterIdRegistry
     public static function calls(): array
     {
         return [
-            'voterId.isValid' => static fn(array $args, array $options): mixed => VoterId::isValid(\BrasilInterface\Generated\Readers::argText('voterId.isValid', 'value', $args[0]), mode: \BrasilInterface\Mode::tryFrom(\BrasilInterface\Generated\Readers::text('voterId.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('voterId.isValid', 'mode', 'C-OPT-2', 'mode is not a known value')),
-            'voterId.parse' => static fn(array $args, array $options): mixed => VoterId::parse(\BrasilInterface\Generated\Readers::argText('voterId.parse', 'value', $args[0])),
+            'voterId.isValid' => static fn(array $args, array $options): mixed => VoterId::isValid(mode: \BrasilInterface\Mode::tryFrom(\BrasilInterface\Generated\Readers::text('voterId.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('voterId.isValid', 'mode', 'C-OPT-2', 'mode is not a known value'), value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'voterId.parse' => static fn(array $args, array $options): mixed => VoterId::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
             'voterId.generate' => static fn(array $args, array $options): mixed => VoterId::generate(),
-            'voterId.getInfo' => static fn(array $args, array $options): mixed => VoterId::getInfo(\BrasilInterface\Generated\Readers::argText('voterId.getInfo', 'value', $args[0])),
+            'voterId.getInfo' => static fn(array $args, array $options): mixed => VoterId::getInfo(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -29,6 +29,17 @@ final class VoterIdRegistry
             'voterId.getInfo' => [],
             'voterId.isValid' => ['mode'],
             'voterId.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'voterId.generate' => [],
+            'voterId.getInfo' => ['value'],
+            'voterId.isValid' => ['value'],
+            'voterId.parse' => ['value'],
         ];
     }
 }

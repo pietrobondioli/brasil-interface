@@ -6,7 +6,7 @@ public sealed record Cid10Info(string Code, string Description, string? Classif,
 /// <summary>A CID-10 code of the list, 3 or 4 characters (cid10.R1 to cid10.R6).</summary>
 public static class Cid10
 {
-    private static readonly Shape ShapeOf = new(". ", true, Digits.AlnumUpper, [3, 4], "cid10.R1");
+    private static readonly Shape ShapeOf = new(". ", true, Digits.AlnumUpper, [3, 4], "cid10.R1", new Steps("cid10.R2", "cid10.R1", "cid10.R1"));
 
     private static readonly Lazy<IReadOnlyList<Cid10Info>> Rows = new(() =>
         Cid10Cid10Data.Rows
@@ -38,13 +38,7 @@ public static class Cid10
             : null;
 
     private static string Require(string function, string? value) =>
-        Canonical(value) ?? throw new BrasilInterfaceException(ErrorKind.InvalidInput, function, RuleOf(value), $"{function}: value has the wrong shape");
-
-    /// <summary>R2 when a character is neither a letter nor a number (a separator aside), else R1 (the alphabet or the length).</summary>
-    private static string RuleOf(string? value) =>
-        Normalise.Bounded(value) is { } t && t.Any(c => c is not (' ' or '.') && !char.IsLetter(c) && !char.IsNumber(c))
-            ? "cid10.R2"
-            : "cid10.R1";
+        Canonical(value) ?? throw Normalise.Invalid(function, value, ShapeOf);
 
     private static Cid10Info? Find(string code) => Rows.Value.FirstOrDefault(r => r.Code == code);
 

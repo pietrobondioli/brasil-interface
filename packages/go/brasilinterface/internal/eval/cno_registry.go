@@ -38,4 +38,9 @@ func init() {
 		"cno.isValid": {},
 		"cno.parse":   {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"cno.format":  {"value"},
+		"cno.isValid": {"value"},
+		"cno.parse":   {"value"},
+	})
 }

@@ -13,16 +13,21 @@ use std::collections::HashSet;
 use std::sync::OnceLock;
 
 use crate::generated_ncm_ncm::NCM_NCM;
-use crate::norm::{self, bounded, mask};
+use crate::norm::{self, Shape, bounded, mask};
 
-const SEPARATORS: [char; 2] = ['.', ' '];
+const SHAPE: Shape = Shape {
+    separators: &['.', ' '],
+    alnum: false,
+    lengths: &[8],
+    rule: "ncm.R1",
+    steps: None,
+};
 const MASK: &str = "dddd.dd.dd";
 /// The printed places of the dots of NNNN.NN.NN, in characters (DEC-244).
 const PRINTED_DOTS: [usize; 2] = [4, 7];
-const CODE_LENGTH: usize = 8;
 
 /// Whether a dot of a complete code is outside its printed places (`ncm.R3`, DEC-244). A complete code has eight
-/// characters once the spaces and dots are removed; another length is judged by its length (`ncm.R1`).
+/// digits once the spaces and dots are removed; any other value is judged by `ncm.R1`, which comes first.
 fn dot_out_of_place(value: &str) -> bool {
     let Some(text) = bounded(value) else {
         return false;
@@ -34,13 +39,12 @@ fn dot_out_of_place(value: &str) -> bool {
         .filter(|&(_, &c)| c == '.')
         .map(|(i, _)| i)
         .collect();
-    let complete = chars.len() - dots.len() == CODE_LENGTH;
-    complete && !dots.is_empty() && dots != PRINTED_DOTS
+    norm::canonical("ncm", value, &SHAPE).is_ok() && !dots.is_empty() && dots != PRINTED_DOTS
 }
 
 /// Trim, drop the dots and spaces, then check that eight ASCII digits remain (`ncm.R1`).
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    norm::canonical(function, value, &SEPARATORS, false, &[8], "ncm.R1")
+    norm::canonical(function, value, &SHAPE)
 }
 
 /// Whether `value` is one of the 10,516 items of the table, after the shape and dot checks (`ncm.R2`).

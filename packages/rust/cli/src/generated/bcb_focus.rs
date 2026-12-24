@@ -61,10 +61,10 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_bcb_focus_get_expectations(request: &Request) -> Result<Value, Failure> {
-    let indicator = request.text(0)?;
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
+    let indicator = request.text(0)?;
     let options = ClientOptions {
         base_url,
         timeout,

@@ -34,4 +34,8 @@ func init() {
 		"cstIbsCbs.get":     {},
 		"cstIbsCbs.isValid": {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"cstIbsCbs.get":     {"value"},
+		"cstIbsCbs.isValid": {"value"},
+	})
 }

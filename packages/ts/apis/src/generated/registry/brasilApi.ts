@@ -5,46 +5,57 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "brasilApi.cnpj": {
+    params: 1,
     options: ["baseUrl", "timeout", "userAgent"],
     call: (a, o) => brasilApi.cnpj(a[0] as string, o as ClientOptions),
   },
   "brasilApi.banks": {
+    params: 0,
     options: ["baseUrl", "timeout", "userAgent"],
     call: (_a, o) => brasilApi.banks(o as ClientOptions),
   },
   "brasilApi.ddd": {
+    params: 1,
     options: ["baseUrl", "timeout", "userAgent"],
     call: (a, o) => brasilApi.ddd(a[0] as string, o as ClientOptions),
   },
   "brasilApi.holidays": {
+    params: 1,
     options: ["baseUrl", "timeout", "userAgent"],
     call: (a, o) => brasilApi.holidays(a[0] as number, o as ClientOptions),
   },
   "brasilApi.fipe": {
+    params: 0,
     options: ["baseUrl", "timeout", "userAgent"],
     call: (_a, o) => brasilApi.fipe(o as ClientOptions),
   },
   "brasilApi.isbn": {
+    params: 1,
     options: ["baseUrl", "timeout", "userAgent"],
     call: (a, o) => brasilApi.isbn(a[0] as string, o as ClientOptions),
   },
   "brasilApi.ncm": {
+    params: 1,
     options: ["baseUrl", "timeout", "userAgent"],
     call: (a, o) => brasilApi.ncm(a[0] as string, o as ClientOptions),
   },
   "brasilApi.pixParticipants": {
+    params: 0,
     options: ["baseUrl", "timeout", "userAgent"],
     call: (_a, o) => brasilApi.pixParticipants(o as ClientOptions),
   },
   "brasilApi.registroBrAvailability": {
+    params: 1,
     options: ["baseUrl", "timeout", "userAgent"],
     call: (a, o) => brasilApi.registroBrAvailability(a[0] as string, o as ClientOptions),
   },
   "brasilApi.rates": {
+    params: 0,
     options: ["baseUrl", "timeout", "userAgent"],
     call: (_a, o) => brasilApi.rates(o as ClientOptions),
   },
   "brasilApi.cptec": {
+    params: 1,
     options: ["baseUrl", "timeout", "userAgent"],
     call: (a, o) => brasilApi.cptec(a[0] as number, o as ClientOptions),
   },

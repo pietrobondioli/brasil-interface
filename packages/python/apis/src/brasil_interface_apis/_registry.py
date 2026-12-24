@@ -18,9 +18,10 @@ from brasil_interface_apis import (
 
 @dataclass(frozen=True, slots=True)
 class Entry:
-    """One function: how to call it, and the spec names of the options it takes."""
+    """One function: how to call it, how many arguments and which options (spec names) it takes."""
 
     call: Callable[[Sequence[Any], Mapping[str, Any]], object]
+    params: int
     options: Sequence[str]
 
 

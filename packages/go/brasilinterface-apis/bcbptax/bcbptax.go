@@ -97,7 +97,7 @@ func bulletin(ctx context.Context, c *client.Client, code string, day int64) (*r
 // currencyOf is the currency after C-NORM-2 and C-NORM-5: three ASCII letters (bcbPtax.R1).
 func currencyOf(value string) (string, error) {
 	if client.OverCap(value) {
-		return "", client.Refuse(function, apis.KindInvalidArgument, "currency", "C-NORM-8",
+		return "", client.Refuse(function, apis.KindInvalidArgument, "currency", "bcbPtax.R1",
 			"currency is over 256 code points")
 	}
 	if !utf8.ValidString(value) {

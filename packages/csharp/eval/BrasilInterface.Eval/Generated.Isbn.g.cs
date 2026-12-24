@@ -21,6 +21,16 @@ internal static class IsbnRegistry
             ["isbn.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["isbn.format"] = ["value"],
+            ["isbn.getInfo"] = ["value"],
+            ["isbn.isValid"] = ["value"],
+            ["isbn.parse"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {

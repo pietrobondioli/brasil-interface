@@ -47,6 +47,14 @@ def test_unknown_option_is_invalid_argument() -> None:
     assert (error["kind"], error["field"], error["rule"]) == ("invalid_argument", "nope", "C-OPT-1")
 
 
+def test_null_options_are_no_options() -> None:
+    """A null options value means that no option is given (C-OPT-2): the bad argument answers."""
+    got = respond(b'{"fn": "ibge.listMunicipalities", "args": ["XX"], "options": null}')
+    error = got["error"]
+    assert isinstance(error, dict)
+    assert (error["rule"], error["field"]) == ("C-NORM-9", "uf")
+
+
 def test_options_that_are_not_an_object_are_invalid_argument() -> None:
     """An options value that is not a JSON object names `options` and its function (C-OPT-1)."""
     got = respond(b'{"fn": "ibge.listStates", "options": "baseUrl"}')
@@ -77,6 +85,25 @@ def test_a_missing_args_list_reads_as_empty_not_as_none() -> None:
 def test_a_crash_inside_the_call_is_crash() -> None:
     """A missing argument raises TypeError, which is a crash, not an error."""
     assert "crash" in respond(b'{"fn": "bcbSgs.getSeries"}')
+
+
+def test_more_arguments_than_the_function_takes_are_refused() -> None:
+    """The adapter refuses the request: the library never sees it (PROTOCOL.md)."""
+    assert respond(b'{"fn": "ibge.listStates", "args": ["x"]}') == {
+        "refused": "ibge.listStates takes 0 arguments, got 1",
+    }
+
+
+@pytest.mark.parametrize(
+    ("code", "rule"),
+    [("433.0", "bcbSgs.R2"), ("433.5", "bcbSgs.R1"), ("1e20", "bcbSgs.R1")],
+)
+def test_a_whole_number_written_as_a_float_is_an_integer(code: str, rule: str) -> None:
+    """433.0 is the code 433, so the bad date is what the reply names (DEC-336)."""
+    got = respond(f'{{"fn": "bcbSgs.getSeries", "args": [{code}, "x", "2024-01-02"]}}'.encode())
+    error = got["error"]
+    assert isinstance(error, dict)
+    assert error["rule"] == rule
 
 
 def test_line_that_is_not_json_is_crash() -> None:

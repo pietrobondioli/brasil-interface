@@ -107,16 +107,25 @@ public static class Cep
         return Item.ArrayOf(fn, body).Select(e => ViaCepOf(fn, new Item(fn, e))).ToList();
     }
 
-    /// <summary>The eight digits of a CEP, or invalid_input before any request (cep.R9): at most 256 code points, trimmed, separators removed.</summary>
+    /// <summary>
+    /// The eight digits of a CEP, or invalid_input before any request. The rule is the first the value breaks, as in core (cep.R1 to R3):
+    /// over the cap or the wrong length is R1, a symbol R2, an ASCII letter R3.
+    /// </summary>
     private static string CepOf(string fn, string? value)
     {
         if (!Text.WithinCap(value))
         {
-            throw BrasilInterfaceApiException.BadInput(fn, "cep", "C-NORM-8", "cep is over 256 code points");
+            throw BrasilInterfaceApiException.BadInput(fn, "cep", "cep.R1", "cep is over 256 code points");
         }
 
         string digits = Separators.Replace(Text.Trimmed(value), "");
-        return EightDigits.IsMatch(digits) ? digits : throw BrasilInterfaceApiException.BadInput(fn, "cep", "cep.R9", "cep is not 8 digits");
+        if (EightDigits.IsMatch(digits))
+        {
+            return digits;
+        }
+
+        string rule = digits.Any(c => !char.IsAsciiLetterOrDigit(c)) ? "cep.R2" : digits.Any(char.IsAsciiLetter) ? "cep.R3" : "cep.R1";
+        throw BrasilInterfaceApiException.BadInput(fn, "cep", rule, "cep is not 8 digits");
     }
 
     /// <summary>cep.R26: ViaCEP answers 200 with erro "true" for a CEP it does not have. The text and the boolean both count.</summary>
@@ -130,7 +139,7 @@ public static class Cep
     {
         if (!Text.WithinCap(value))
         {
-            throw BrasilInterfaceApiException.BadInput(fn, field, "C-NORM-8", $"{field} is over 256 code points");
+            throw BrasilInterfaceApiException.BadInput(fn, field, "cep.R13", $"{field} is over 256 code points");
         }
 
         if (!Text.WellFormed(value))

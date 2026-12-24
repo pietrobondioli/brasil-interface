@@ -4,18 +4,22 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "nbs.isValid": {
+    params: 1,
     options: [],
     call: (a) => nbs.isValid(a[0] as string),
   },
   "nbs.format": {
+    params: 1,
     options: [],
     call: (a) => nbs.format(a[0] as string),
   },
   "nbs.parse": {
+    params: 1,
     options: [],
     call: (a) => nbs.parse(a[0] as string),
   },
   "nbs.get": {
+    params: 1,
     options: [],
     call: (a) => nbs.get(a[0] as string),
   },

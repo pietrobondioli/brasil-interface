@@ -63,7 +63,7 @@ public static class BcbFocus
     {
         if (!Text.WithinCap(value))
         {
-            throw BrasilInterfaceApiException.BadArgument(Fn, "indicator", "C-NORM-8", "indicator is over 256 code points");
+            throw BrasilInterfaceApiException.BadArgument(Fn, "indicator", "bcbFocus.R1", "indicator is over 256 code points");
         }
 
         if (value is null || !Text.WellFormed(value))

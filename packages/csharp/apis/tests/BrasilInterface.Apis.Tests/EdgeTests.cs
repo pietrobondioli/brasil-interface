@@ -184,7 +184,6 @@ public class EdgeTests
 
     [Theory]
     [InlineData("baseUrl", "1")]
-    [InlineData("timeout", "null")]
     [InlineData("timeout", "\"1\"")]
     [InlineData("userAgent", "[]")]
     public async Task AnEvalOptionOfAWrongTypeIsInvalidArgument(string key, string value)
@@ -192,6 +191,29 @@ public class EdgeTests
         JsonObject reply = await Program.RespondAsync("{\"fn\":\"ibge.listStates\",\"options\":{\"" + key + "\":" + value + "}}").ConfigureAwait(true);
         Assert.Equal("invalid_argument", reply["error"]?["kind"]?.GetValue<string>());
         Assert.Equal(key, reply["error"]?["field"]?.GetValue<string>());
+    }
+
+    [Theory]
+    [InlineData("bcbSgs.getSeries", "433,5,\"2024-01-02\"", "not representable: argument 1 is a string in C#")]
+    [InlineData("ibge.listStates", "\"x\"", "ibge.listStates takes 0 arguments, got 1")]
+    public async Task ARequestCSharpCannotSendIsRefused(string fn, string args, string message)
+    {
+        JsonObject reply = await Program.RespondAsync("{\"fn\":\"" + fn + "\",\"args\":[" + args + "]}").ConfigureAwait(true);
+        Assert.Equal(message, reply["refused"]?.GetValue<string>());
+    }
+
+    [Fact]
+    public async Task ACodeThatIsNotWholeIsJudgedBeforeADateThatIsNotText()
+    {
+        JsonObject reply = await Program.RespondAsync("{\"fn\":\"bcbSgs.getSeries\",\"args\":[1.5,5,\"2024-01-02\"]}").ConfigureAwait(true);
+        Assert.Equal("bcbSgs.R1", reply["error"]?["rule"]?.GetValue<string>());
+    }
+
+    [Fact]
+    public void ARequestLineEndsAtTheNewlineOnly()
+    {
+        using var input = new StringReader("a\rb\r\n\nc");
+        Assert.Equal(["a\rb\r", "", "c"], Program.Lines(input));
     }
 
     [Fact]

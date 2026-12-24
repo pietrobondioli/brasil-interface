@@ -8,22 +8,22 @@ defmodule BrasilInterface.Registry.Suframa do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("suframa.isValid") do
     call = fn [value], _o -> Suframa.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("suframa.format") do
     call = fn [value], _o -> Suframa.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("suframa.parse") do
     call = fn [value], _o -> Suframa.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("suframa.generate") do
     call = fn [], _o -> Suframa.generate() end
-    {:ok, {call, []}}
+    {:ok, {call, 0, []}}
   end
 
   def fetch(_id), do: :error

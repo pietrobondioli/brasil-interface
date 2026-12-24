@@ -61,11 +61,11 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_bcb_ptax_get_rate(request: &Request) -> Result<Value, Failure> {
-    let currency = request.text(0)?;
-    let date = request.text(1)?;
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
+    let date = request.text(1)?;
+    let currency = request.text(0)?;
     let options = ClientOptions {
         base_url,
         timeout,

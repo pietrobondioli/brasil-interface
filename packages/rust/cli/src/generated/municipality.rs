@@ -109,8 +109,8 @@ fn call_municipality_get_by_code(request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_municipality_get_code_by_name(request: &Request) -> Result<Value, Failure> {
+    let uf = request.uf(1, "C-NORM-9")?;
     let name = request.text(0)?;
-    let uf = request.text(1)?;
     let result = municipality::get_code_by_name(name, uf)?;
     Ok(Value::from(result))
 }

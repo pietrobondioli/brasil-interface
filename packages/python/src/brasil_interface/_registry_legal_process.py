@@ -8,26 +8,31 @@ from typing import Any, Final
 from brasil_interface import legal_process
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "legalProcess.isValid": (
         lambda a, _o: legal_process.is_valid(a[0]),
+        1,
         (),
     ),
     "legalProcess.format": (
         lambda a, _o: legal_process.format(a[0]),
+        1,
         (),
     ),
     "legalProcess.generate": (
         lambda _a, o: legal_process.generate(**o),
+        0,
         ("formatted",),
     ),
     "legalProcess.parse": (
         lambda a, _o: legal_process.parse(a[0]),
+        1,
         (),
     ),
     "legalProcess.getInfo": (
         lambda a, _o: legal_process.get_info(a[0]),
+        1,
         (),
     ),
 }

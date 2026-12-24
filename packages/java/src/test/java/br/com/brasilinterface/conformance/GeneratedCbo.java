@@ -21,6 +21,14 @@ final class GeneratedCbo {
           Map.entry("cbo.isValid", Set.of()),
           Map.entry("cbo.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("cbo.format", List.of("value")),
+          Map.entry("cbo.get", List.of("value")),
+          Map.entry("cbo.isValid", List.of("value")),
+          Map.entry("cbo.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "cbo.format" -> cboFormat(args);

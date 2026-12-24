@@ -14,10 +14,10 @@ final class NbsRegistry
     public static function calls(): array
     {
         return [
-            'nbs.isValid' => static fn(array $args, array $options): mixed => Nbs::isValid(\BrasilInterface\Generated\Readers::argText('nbs.isValid', 'value', $args[0])),
-            'nbs.format' => static fn(array $args, array $options): mixed => Nbs::format(\BrasilInterface\Generated\Readers::argText('nbs.format', 'value', $args[0])),
-            'nbs.parse' => static fn(array $args, array $options): mixed => Nbs::parse(\BrasilInterface\Generated\Readers::argText('nbs.parse', 'value', $args[0])),
-            'nbs.get' => static fn(array $args, array $options): mixed => Nbs::get(\BrasilInterface\Generated\Readers::argText('nbs.get', 'value', $args[0])),
+            'nbs.isValid' => static fn(array $args, array $options): mixed => Nbs::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'nbs.format' => static fn(array $args, array $options): mixed => Nbs::format(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'nbs.parse' => static fn(array $args, array $options): mixed => Nbs::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'nbs.get' => static fn(array $args, array $options): mixed => Nbs::get(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -29,6 +29,17 @@ final class NbsRegistry
             'nbs.get' => [],
             'nbs.isValid' => [],
             'nbs.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'nbs.format' => ['value'],
+            'nbs.get' => ['value'],
+            'nbs.isValid' => ['value'],
+            'nbs.parse' => ['value'],
         ];
     }
 }

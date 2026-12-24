@@ -78,4 +78,14 @@ func init() {
 		"phone.parse":                          {},
 		"phone.removeInternationalDialingCode": {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"phone.format":                         {"value"},
+		"phone.generate":                       {},
+		"phone.isValid":                        {"value"},
+		"phone.isValidLandline":                {"value"},
+		"phone.isValidMobile":                  {"value"},
+		"phone.isValidService":                 {"value"},
+		"phone.parse":                          {"value"},
+		"phone.removeInternationalDialingCode": {"value"},
+	})
 }

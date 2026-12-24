@@ -110,14 +110,24 @@ fn email(s: &str) -> Result<&'static str, &'static str> {
 
 /// Eleven digits that are a valid CPF (`pixKey.R4`).
 fn cpf_ok(s: &str, t: &mut impl Trace) -> bool {
-    s.bytes().all(|b| b.is_ascii_digit()) && cpf::holds(&digits(s), t)
+    s.bytes().all(|b| b.is_ascii_digit()) && {
+        let ok = cpf::holds(&digits(s), t);
+        t.rule("pixKey.R4", "a key of 11 digits is a valid CPF", ok)
+    }
 }
 
 /// Fourteen characters `0-9` and `A-Z`, with the two check digits of a CNPJ (`pixKey.R5`). DEC-303.
 fn cnpj_ok(s: &str, t: &mut impl Trace) -> bool {
     s.bytes()
         .all(|b| b.is_ascii_digit() || b.is_ascii_uppercase())
-        && cnpj::wrong_digit_rule(s, t).is_none()
+        && {
+            let ok = cnpj::wrong_digit_rule(s, t).is_none();
+            t.rule(
+                "pixKey.R5",
+                "a key of 14 digits or capital letters is a valid CNPJ",
+                ok,
+            )
+        }
 }
 
 /// The 8-4-4-4-12 form of a random key, lower-case hex (`pixKey.R6`).

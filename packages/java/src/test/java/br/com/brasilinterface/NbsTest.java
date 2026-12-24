@@ -65,9 +65,9 @@ class NbsTest {
     assertEquals("1.0101.11.00", Nbs.format("101011100"));
     assertEquals("1.0101.11.00", Nbs.format(" 1.0101.11.00 "));
     assertEquals("1.0402.11.10", Nbs.format("1.0402.11.10"));
-    assertEquals("nbs.R4", ruleOf("1.0101.11"));
-    assertEquals("nbs.R4", ruleOf("2.0101.11.00"));
-    assertEquals("nbs.R4", ruleOf(null));
+    assertEquals("nbs.R1", ruleOf("1.0101.11"));
+    assertEquals("nbs.R1", ruleOf("2.0101.11.00"));
+    assertEquals("nbs.R1", ruleOf(null));
   }
 
   @Test
@@ -83,7 +83,7 @@ class NbsTest {
     assertEquals("101011100", Nbs.parse("1.0101.11.00"));
     assertEquals("104021110", Nbs.parse("1.0402.11.10"));
     assertEquals(
-        "nbs.R4",
+        "nbs.R1",
         assertThrows(BrasilInterfaceException.class, () -> Nbs.parse("2.0101.11.00")).getRule());
   }
 

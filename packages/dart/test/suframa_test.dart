@@ -10,12 +10,6 @@ Matcher _error(suframa.ErrorKind kind, String rule) => throwsA(
 );
 
 void main() {
-  test('isValid is false for a value that is not a string (C-SIG-1)', () {
-    expect(respond('{"fn":"suframa.isValid","args":[12345678]}'), {
-      'returns': false,
-    });
-  });
-
   test('accepts the worked examples of the check digit (R5)', () {
     expect(suframa.isValid('200123459'), isTrue);
     expect(suframa.isValid('010234560'), isTrue);
@@ -55,7 +49,7 @@ void main() {
     );
   });
 
-  test('a symbol breaks R2; a letter, digit or length breaks R1', () {
+  test('a symbol breaks R2; a letter or length breaks R1', () {
     expect(
       () => suframa.format('20.012.345-9'),
       _error(suframa.ErrorKind.invalidInput, 'suframa.R2'),
@@ -70,11 +64,11 @@ void main() {
     );
     expect(
       () => suframa.parse('12345678\u00B2'),
-      _error(suframa.ErrorKind.invalidInput, 'suframa.R1'),
+      _error(suframa.ErrorKind.invalidInput, 'suframa.R2'),
     );
     expect(
       () => suframa.parse('\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668'),
-      _error(suframa.ErrorKind.invalidInput, 'suframa.R1'),
+      _error(suframa.ErrorKind.invalidInput, 'suframa.R2'),
     );
     expect(
       () => suframa.format('1234567890'),

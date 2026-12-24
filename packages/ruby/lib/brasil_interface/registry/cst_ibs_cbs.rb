@@ -4,7 +4,7 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "cstIbsCbs.get" => [->(args, _opts) { CstIbsCbs.public_send(:get, *args) }, %w[]],
-    "cstIbsCbs.isValid" => [->(args, _opts) { CstIbsCbs.public_send(:valid?, *args) }, %w[]]
+    "cstIbsCbs.get" => [->(args, _opts) { CstIbsCbs.public_send(:get, *args) }, 1, %w[]],
+    "cstIbsCbs.isValid" => [->(args, _opts) { CstIbsCbs.public_send(:valid?, *args) }, 1, %w[]]
   })
 end

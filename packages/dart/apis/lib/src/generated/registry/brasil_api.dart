@@ -17,6 +17,21 @@ const Map<String, List<String>> brasilApiDeclared = {
   'brasilApi.registroBrAvailability': ['baseUrl', 'timeout', 'userAgent'],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> brasilApiParams = {
+  'brasilApi.banks': [],
+  'brasilApi.cnpj': ['cnpj'],
+  'brasilApi.cptec': ['cityId'],
+  'brasilApi.ddd': ['ddd'],
+  'brasilApi.fipe': [],
+  'brasilApi.holidays': ['year'],
+  'brasilApi.isbn': ['isbn'],
+  'brasilApi.ncm': ['code'],
+  'brasilApi.pixParticipants': [],
+  'brasilApi.rates': [],
+  'brasilApi.registroBrAvailability': ['domain'],
+};
+
 Map<String, Object?> _jsonBank(brasil_api.Bank r) => {
   'ispb': r.ispb,
   'name': r.name,
@@ -101,10 +116,10 @@ Map<String, Object?> _jsonCptecForecast(brasil_api.CptecForecast r) => {
 /// The entries of brasilApi, by function id.
 final Map<String, Entry> brasilApiEntries = {
   'brasilApi.cnpj': (a, o) async {
-    final arg0 = readText(a, 0, 'brasilApi.cnpj', 'cnpj');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
+    final arg0 = readText(a, 0);
     final result = await brasil_api.cnpj(
       arg0,
       baseUrl: baseUrl,
@@ -125,10 +140,10 @@ final Map<String, Entry> brasilApiEntries = {
     return [for (final r in result) _jsonBank(r)];
   },
   'brasilApi.ddd': (a, o) async {
-    final arg0 = readText(a, 0, 'brasilApi.ddd', 'ddd');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
+    final arg0 = readText(a, 0);
     final result = await brasil_api.ddd(
       arg0,
       baseUrl: baseUrl,
@@ -138,10 +153,10 @@ final Map<String, Entry> brasilApiEntries = {
     return result == null ? null : _jsonDddInfo(result);
   },
   'brasilApi.holidays': (a, o) async {
-    final arg0 = a[0]! as int;
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
+    final arg0 = readInt(a[0]);
     final result = await brasil_api.holidays(
       arg0,
       baseUrl: baseUrl,
@@ -162,10 +177,10 @@ final Map<String, Entry> brasilApiEntries = {
     return [for (final r in result) _jsonFipeBrand(r)];
   },
   'brasilApi.isbn': (a, o) async {
-    final arg0 = readText(a, 0, 'brasilApi.isbn', 'isbn');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
+    final arg0 = readText(a, 0);
     final result = await brasil_api.isbn(
       arg0,
       baseUrl: baseUrl,
@@ -175,10 +190,10 @@ final Map<String, Entry> brasilApiEntries = {
     return _jsonIsbnBook(result);
   },
   'brasilApi.ncm': (a, o) async {
-    final arg0 = readText(a, 0, 'brasilApi.ncm', 'code');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
+    final arg0 = readText(a, 0);
     final result = await brasil_api.ncm(
       arg0,
       baseUrl: baseUrl,
@@ -199,10 +214,10 @@ final Map<String, Entry> brasilApiEntries = {
     return [for (final r in result) _jsonPixParticipant(r)];
   },
   'brasilApi.registroBrAvailability': (a, o) async {
-    final arg0 = readText(a, 0, 'brasilApi.registroBrAvailability', 'domain');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
+    final arg0 = readText(a, 0);
     final result = await brasil_api.registroBrAvailability(
       arg0,
       baseUrl: baseUrl,
@@ -223,10 +238,10 @@ final Map<String, Entry> brasilApiEntries = {
     return [for (final r in result) _jsonRate(r)];
   },
   'brasilApi.cptec': (a, o) async {
-    final arg0 = a[0]! as int;
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
+    final arg0 = readInt(a[0]);
     final result = await brasil_api.cptec(
       arg0,
       baseUrl: baseUrl,

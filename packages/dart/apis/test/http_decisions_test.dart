@@ -120,12 +120,14 @@ void main() {
             baseUrl: 'http://127.0.0.1:9',
           ),
         );
-        for (final e in [ptax, focus, code]) {
-          expect(e.kind, ErrorKind.invalidArgument);
-          expect(e.rule, 'C-NORM-8');
-        }
+        expect(ptax.kind, ErrorKind.invalidArgument);
+        expect(ptax.rule, 'bcbPtax.R1');
+        expect(focus.kind, ErrorKind.invalidArgument);
+        expect(focus.rule, 'bcbFocus.R1');
+        expect(code.kind, ErrorKind.invalidArgument);
+        expect(code.rule, 'ibge.R2');
         expect(city.kind, ErrorKind.invalidInput);
-        expect(city.rule, 'C-NORM-8');
+        expect(city.rule, 'cep.R13');
       },
     );
 

@@ -46,4 +46,10 @@ func init() {
 		"iban.isValid": {},
 		"iban.parse":   {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"iban.format":  {"value"},
+		"iban.getInfo": {"value"},
+		"iban.isValid": {"value"},
+		"iban.parse":   {"value"},
+	})
 }

@@ -21,6 +21,14 @@ final class GeneratedCnae {
           Map.entry("cnae.isValid", Set.of()),
           Map.entry("cnae.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("cnae.format", List.of("value")),
+          Map.entry("cnae.get", List.of("value")),
+          Map.entry("cnae.isValid", List.of("value")),
+          Map.entry("cnae.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "cnae.format" -> cnaeFormat(args);

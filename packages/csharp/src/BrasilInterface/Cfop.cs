@@ -8,7 +8,7 @@ public sealed record CfopInfo(string Code, string Description, string Direction,
 /// <summary>CFOP codes: the 619 codes of the table, the X.XXX mask and the wording in force (cfop.R1 to R7).</summary>
 public static class Cfop
 {
-    private static readonly Shape ShapeOf = new(". ", false, Digits.Decimal, [4], "cfop.R1");
+    private static readonly Shape ShapeOf = new(". ", false, Digits.Decimal, [4], "cfop.R1", new Steps("cfop.R2", "cfop.R1", "cfop.R1"));
 
     /// <summary>One row of the table; the cells are split from the raw text on first use.</summary>
     private sealed record Row(string Code, string Description, string Direction, string Destination);
@@ -38,18 +38,8 @@ public static class Cfop
     }
 
     /// <summary>The code as X.XXX (cfop.R6). Raises invalid_input for a value of the wrong shape.</summary>
-    public static string Format(string? value) => Digits.Mask("d.ddd", Require("cfop.format", value));
+    public static string Format(string? value) => Digits.Mask("d.ddd", Normalise.Require("cfop.format", value, ShapeOf));
 
     /// <summary>The 4-digit canonical form (cfop.R7). Does not check the table. Raises invalid_input for a value of the wrong shape.</summary>
-    public static string Parse(string? value) => Require("cfop.parse", value);
-
-    private static string Require(string function, string? value) =>
-        Normalise.Canonical(value, ShapeOf) ?? throw new BrasilInterfaceException(ErrorKind.InvalidInput, function, RuleOf(value), $"{function}: value has the wrong shape");
-
-    /// <summary>The rule a wrong value breaks: a symbol gives R2, a letter, a wrong length or a missing value gives R1.</summary>
-    private static string RuleOf(string? value) =>
-        Normalise.Bounded(value) is { } t
-        && t.EnumerateRunes().Any(r => r.Value is not ('.' or ' ') && !Rune.IsLetter(r) && !Rune.IsNumber(r))
-            ? "cfop.R2"
-            : "cfop.R1";
+    public static string Parse(string? value) => Normalise.Require("cfop.parse", value, ShapeOf);
 }

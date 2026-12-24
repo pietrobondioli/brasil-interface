@@ -89,8 +89,8 @@
     {
       "id": "nbs.R4",
       "text": {
-        "pt-BR": "`format` devolve a máscara de R1. `parse` devolve os nove dígitos. Valor que não tem nove dígitos depois da normalização, ou cujo primeiro dígito não é `1`, é entrada inválida (C-SIG-2)",
-        "en": "`format` returns the mask of R1. `parse` returns the nine digits. A value that is not nine digits after normalisation, or whose first digit is not `1`, is invalid input (C-SIG-2)"
+        "pt-BR": "`format` devolve a máscara de R1. `parse` devolve os nove dígitos. Valor que não tem nove dígitos depois da normalização, ou cujo primeiro dígito não é `1`, é entrada inválida pela R1 (C-SIG-2)",
+        "en": "`format` returns the mask of R1. `parse` returns the nine digits. A value that is not nine digits after normalisation, or whose first digit is not `1`, is invalid input by R1 (C-SIG-2)"
       },
       "provenance": "convention",
       "sources": []
@@ -679,7 +679,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "nbs.R1"
         }
       },
       "rules": [
@@ -698,7 +699,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "nbs.R1"
         }
       },
       "rules": [
@@ -717,7 +719,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "nbs.R1"
         }
       },
       "rules": [
@@ -736,7 +739,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "nbs.R1"
         }
       },
       "rules": [
@@ -756,7 +760,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "nbs.R1"
         }
       },
       "rules": [
@@ -775,7 +780,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "nbs.R1"
         }
       },
       "rules": [
@@ -794,7 +800,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "nbs.R1"
         }
       },
       "rules": [
@@ -813,7 +820,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "nbs.R1"
         }
       },
       "rules": [
@@ -835,7 +843,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "nbs.R1"
         }
       },
       "rules": [
@@ -906,7 +915,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "nbs.R1"
         }
       },
       "rules": [
@@ -925,7 +935,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "nbs.R1"
         }
       },
       "rules": [
@@ -944,7 +955,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "nbs.R1"
         }
       },
       "rules": [
@@ -1393,6 +1405,106 @@
       "source": {
         "kind": "convention",
         "rule": "C-NORM-2"
+      }
+    },
+    {
+      "id": "nbs.parse.0007",
+      "fn": "nbs.parse",
+      "args": [
+        "1.0101ा11.00"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "nbs.R1"
+        }
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "nbs.parse.0008",
+      "fn": "nbs.parse",
+      "args": [
+        "1.0101²11.00"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "nbs.R1"
+        }
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "nbs.parse.0009",
+      "fn": "nbs.parse",
+      "args": [
+        "1.0101🙂11.00"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "nbs.R1"
+        }
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "nbs.parse.0010",
+      "fn": "nbs.parse",
+      "args": [
+        "1.0101A11.00"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "nbs.R1"
+        }
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "nbs.parse.0011",
+      "fn": "nbs.parse",
+      "args": [
+        "1.0101.11.00                                                                                                                                                                                                                                                                 "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "nbs.R1"
+        }
+      },
+      "rules": [
+        "nbs.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
       }
     }
   ]

@@ -96,11 +96,11 @@ defmodule BrasilInterface.Cep do
   # left for the client, which refuses it as invalid_argument (C-OPT-1).
   defp provider_of(fun, opts) do
     if Keyword.keyword?(opts) do
-      {provider, rest} = Keyword.pop(opts, :provider, :viaCep)
-
-      if provider in [:viaCep, :brasilApi],
-        do: {:ok, provider, rest},
-        else: {:error, provider_error(fun)}
+      case Keyword.pop(opts, :provider) do
+        {nil, rest} -> {:ok, :viaCep, rest}
+        {provider, rest} when provider in [:viaCep, :brasilApi] -> {:ok, provider, rest}
+        _other -> {:error, provider_error(fun)}
+      end
     else
       {:ok, :viaCep, opts}
     end
@@ -111,26 +111,37 @@ defmodule BrasilInterface.Cep do
       Error.bad_argument(
         fun,
         "provider",
-        "cep.R23",
+        "C-OPT-2",
         "#{fun}: provider is not viaCep or brasilApi"
       )
 
   defp base_url(:viaCep), do: @via_cep
   defp base_url(:brasilApi), do: @brasil_api
 
-  # The CEP without its separators, 8 ASCII digits, or invalid_input before any request (cep.R9).
+  # The CEP without its separators, 8 ASCII digits, or invalid_input before any request. Over 256
+  # code points is R1; a symbol is R2, a letter R3, and any other wrong shape R1 (cep.R1 to R3).
   defp cep_key(fun, value) do
     if Text.over_cap?(value) do
-      {:error, Error.bad_input(fun, "cep", "C-NORM-8", "#{fun}: cep is over 256 code points")}
+      {:error, Error.bad_input(fun, "cep", "cep.R1", "#{fun}: cep is over 256 code points")}
     else
       key =
         value
         |> Text.trim()
         |> String.replace(~r/[.\- ]/, "")
 
-      if Regex.match?(~r/\A[0-9]{8}\z/, key),
-        do: {:ok, key},
-        else: {:error, Error.bad_input(fun, "cep", "cep.R9", "#{fun}: cep is not 8 digits")}
+      cond do
+        Regex.match?(~r/\A[0-9]{8}\z/, key) ->
+          {:ok, key}
+
+        Regex.match?(~r/[^A-Za-z0-9]/, key) ->
+          {:error, Error.bad_input(fun, "cep", "cep.R2", "#{fun}: cep has a symbol")}
+
+        Regex.match?(~r/[A-Za-z]/, key) ->
+          {:error, Error.bad_input(fun, "cep", "cep.R3", "#{fun}: cep has a letter")}
+
+        true ->
+          {:error, Error.bad_input(fun, "cep", "cep.R1", "#{fun}: cep is not 8 digits")}
+      end
     end
   end
 
@@ -179,11 +190,10 @@ defmodule BrasilInterface.Cep do
   end
 
   # A city or street once trimmed: at least 3 characters, valid UTF-8 (cep.R13). Else invalid_input.
-  # Over 256 code points is invalid_input too, under C-NORM-8, before the trim (DEC-345).
+  # Over 256 code points is invalid_input too, under cep.R13, before the trim (DEC-345).
   defp term_of(fun, field, value) do
     if Text.over_cap?(value) do
-      {:error,
-       Error.bad_input(fun, field, "C-NORM-8", "#{fun}: #{field} is over 256 code points")}
+      {:error, Error.bad_input(fun, field, "cep.R13", "#{fun}: #{field} is over 256 code points")}
     else
       term = Text.trim(value)
 

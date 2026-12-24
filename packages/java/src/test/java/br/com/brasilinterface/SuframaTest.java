@@ -63,7 +63,7 @@ class SuframaTest {
     assertEquals("suframa.R2", ruleOf("20.012.345-9"));
     assertEquals("suframa.R2", ruleOf("2001234 59"));
     assertEquals("suframa.R1", ruleOf("12345678A"));
-    assertEquals("suframa.R1", ruleOf("١٢٣٤٥٦٧٨"));
+    assertEquals("suframa.R2", ruleOf("١٢٣٤٥٦٧٨"));
     assertEquals("suframa.R1", ruleOf("1234567890"));
     assertEquals("suframa.R1", ruleOf(""));
     assertEquals("suframa.R1", ruleOf("1".repeat(257)));

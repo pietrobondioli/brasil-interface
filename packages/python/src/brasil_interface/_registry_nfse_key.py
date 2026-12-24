@@ -8,18 +8,21 @@ from typing import Any, Final
 from brasil_interface import nfse_key
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "nfseKey.isValid": (
         lambda a, _o: nfse_key.is_valid(a[0]),
+        1,
         (),
     ),
     "nfseKey.parse": (
         lambda a, _o: nfse_key.parse(a[0]),
+        1,
         (),
     ),
     "nfseKey.getInfo": (
         lambda a, _o: nfse_key.get_info(a[0]),
+        1,
         (),
     ),
 }

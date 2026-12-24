@@ -161,7 +161,7 @@ fn a_value_over_256_code_points_is_refused_before_the_trim_and_any_request() -> 
         .ok_or("code")?;
     assert_eq!(
         (error.kind, error.rule),
-        (ApiErrorKind::InvalidArgument, "C-NORM-8")
+        (ApiErrorKind::InvalidArgument, "ibge.R2")
     );
     let currency = format!("{}USD", " ".repeat(254));
     let error = bcb_ptax::get_rate_with(&currency, "2024-03-15", at(address))
@@ -169,7 +169,7 @@ fn a_value_over_256_code_points_is_refused_before_the_trim_and_any_request() -> 
         .ok_or("currency")?;
     assert_eq!(
         (error.kind, error.rule),
-        (ApiErrorKind::InvalidArgument, "C-NORM-8")
+        (ApiErrorKind::InvalidArgument, "bcbPtax.R1")
     );
     let indicator = format!("{}IPCA", " ".repeat(254));
     let error = bcb_focus::get_expectations_with(&indicator, at(address))
@@ -177,7 +177,7 @@ fn a_value_over_256_code_points_is_refused_before_the_trim_and_any_request() -> 
         .ok_or("indicator")?;
     assert_eq!(
         (error.kind, error.rule),
-        (ApiErrorKind::InvalidArgument, "C-NORM-8")
+        (ApiErrorKind::InvalidArgument, "bcbFocus.R1")
     );
     let city = "x".repeat(257);
     let error = cep::get_info_by_address_with("SP", &city, "Paulista", at(address))
@@ -185,7 +185,7 @@ fn a_value_over_256_code_points_is_refused_before_the_trim_and_any_request() -> 
         .ok_or("city")?;
     assert_eq!(
         (error.kind, error.rule),
-        (ApiErrorKind::InvalidInput, "C-NORM-8")
+        (ApiErrorKind::InvalidInput, "cep.R13")
     );
     assert!(
         lines.try_recv().is_err(),

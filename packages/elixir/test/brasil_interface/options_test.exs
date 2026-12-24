@@ -51,11 +51,11 @@ defmodule BrasilInterface.OptionsTest do
     end
   end
 
-  test "nil is absent only where the default is nil" do
+  test "nil is not given: the default answers (DEC-334)" do
     schema = [as_of: {:any, nil}, mode: {[:permissive, :strict], :permissive}]
 
     assert Options.take("f", [as_of: nil], schema) == {:ok, %{as_of: nil, mode: :permissive}}
-    assert {:error, %Error{field: "mode"}} = Options.take("f", [mode: nil], schema)
-    assert {:error, %Error{field: "obfuscate"}} = Options.take("f", [obfuscate: nil], @schema)
+    assert Options.take("f", [mode: nil], schema) == {:ok, %{as_of: nil, mode: :permissive}}
+    assert {:error, %Error{field: "nope"}} = Options.take("f", [nope: nil], @schema)
   end
 end

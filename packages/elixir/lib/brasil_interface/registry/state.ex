@@ -8,42 +8,42 @@ defmodule BrasilInterface.Registry.State do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("state.getByIbgeCode") do
     call = fn [code], _o -> State.get_by_ibge_code(code) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("state.getNameByCode") do
     call = fn [code], _o -> State.get_name_by_code(code) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("state.getCodeByName") do
     call = fn [name], _o -> State.get_code_by_name(name) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("state.getTimezone") do
     call = fn [uf], _o -> State.get_timezone(uf) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("state.list") do
     call = fn [], _o -> State.list() end
-    {:ok, {call, []}}
+    {:ok, {call, 0, []}}
   end
 
   def fetch("state.listByRegion") do
     call = fn [region], _o -> State.list_by_region(region) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("state.getRegions") do
     call = fn [], _o -> State.get_regions() end
-    {:ok, {call, []}}
+    {:ok, {call, 0, []}}
   end
 
   def fetch("state.getCapital") do
     call = fn [uf], _o -> State.get_capital(uf) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

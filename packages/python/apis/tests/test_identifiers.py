@@ -52,16 +52,34 @@ def test_a_long_identifier_with_a_lone_surrogate_gives_the_length_error() -> Non
     """DEC-345: the 256-code-point cap runs before the UTF-8 check and names its rule."""
     with pytest.raises(BrasilInterfaceApiError) as caught:
         cep.get_address_info(LONE + "1" * 256)
-    assert (caught.value.kind, caught.value.rule) == (ApiErrorKind.INVALID_INPUT, "C-NORM-8")
+    assert (caught.value.kind, caught.value.rule) == (ApiErrorKind.INVALID_INPUT, "cep.R1")
 
 
 @pytest.mark.parametrize(
-    ("call", "args", "field"),
+    ("call", "args", "field", "rule"),
     [
-        pytest.param(ibge.get_municipality, ("1" * 257,), "code", id="ibge-code"),
-        pytest.param(bcb_ptax.get_rate, ("A" * 257, "2024-01-02"), "currency", id="ptax-currency"),
-        pytest.param(bcb_focus.get_expectations, ("a" * 257,), "indicator", id="focus-indicator"),
-        pytest.param(ibge.get_municipality, (LONE + "1" * 256,), "code", id="ibge-code-lone"),
+        pytest.param(ibge.get_municipality, ("1" * 257,), "code", "ibge.R2", id="ibge-code"),
+        pytest.param(
+            bcb_ptax.get_rate,
+            ("A" * 257, "2024-01-02"),
+            "currency",
+            "bcbPtax.R1",
+            id="ptax-currency",
+        ),
+        pytest.param(
+            bcb_focus.get_expectations,
+            ("a" * 257,),
+            "indicator",
+            "bcbFocus.R1",
+            id="focus-indicator",
+        ),
+        pytest.param(
+            ibge.get_municipality,
+            (LONE + "1" * 256,),
+            "code",
+            "ibge.R2",
+            id="ibge-code-lone",
+        ),
     ],
 )
 def test_a_value_over_256_code_points_is_invalid_argument_before_any_request(
@@ -69,6 +87,7 @@ def test_a_value_over_256_code_points_is_invalid_argument_before_any_request(
     call: Callable[..., object],
     args: tuple[Any, ...],
     field: str,
+    rule: str,
 ) -> None:
     """DEC-345: a too long value has the malformed kind of its parameter, and no request is sent."""
 
@@ -83,7 +102,7 @@ def test_a_value_over_256_code_points_is_invalid_argument_before_any_request(
     assert (caught.value.kind, caught.value.field, caught.value.rule) == (
         ApiErrorKind.INVALID_ARGUMENT,
         field,
-        "C-NORM-8",
+        rule,
     )
 
 
@@ -106,4 +125,4 @@ def test_a_cep_city_or_street_over_256_code_points_is_invalid_input(
     monkeypatch.setattr("brasil_interface_apis.http._send", no_request)
     with pytest.raises(BrasilInterfaceApiError) as caught:
         cep.get_info_by_address(*args)
-    assert (caught.value.kind, caught.value.rule) == (ApiErrorKind.INVALID_INPUT, "C-NORM-8")
+    assert (caught.value.kind, caught.value.rule) == (ApiErrorKind.INVALID_INPUT, "cep.R13")

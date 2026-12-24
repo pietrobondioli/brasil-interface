@@ -6,9 +6,12 @@ import org.jspecify.annotations.Nullable;
 /** NF-e access key: 44 characters, 43 of them and a check digit (nfeKey.R1 to R9). */
 public final class NfeKey {
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape(" ", true, Pattern.compile("[0-9]{6}[A-Z0-9]{12}[0-9]{26}"), "nfeKey.R4");
-  private static final Pattern SYMBOL = Pattern.compile("[^\\p{L}\\p{N}]");
-  private static final Pattern NOT_ALPHANUMERIC = Pattern.compile("[^0-9A-Za-z]");
+      new Normalise.Shape(
+          " ",
+          true,
+          Pattern.compile("[0-9]{6}[A-Z0-9]{12}[0-9]{26}"),
+          "nfeKey.R4",
+          new Normalise.Steps("nfeKey.R2", "nfeKey.R1", "nfeKey.R1", Normalise.UPPER_ALNUM, 44));
   private static final String MASK = "dddd dddd dddd dddd dddd dddd dddd dddd dddd dddd dddd";
 
   private NfeKey() {}
@@ -64,27 +67,7 @@ public final class NfeKey {
 
   /** The canonical form, or {@code invalid_input} naming the rule the value fails. */
   private static String canonical(String fn, @Nullable String value) {
-    return Normalise.canonical(value, SHAPE)
-        .orElseThrow(
-            () ->
-                new BrasilInterfaceException(
-                    ErrorKind.INVALID_INPUT, fn, failedRule(value), fn + ": wrong shape"));
-  }
-
-  /**
-   * The first rule a value fails: a character that is neither a letter nor a digit (R2), then a
-   * character outside ASCII letters and digits or a wrong layout at 44 characters (R4), else the
-   * length (R1).
-   */
-  private static String failedRule(@Nullable String value) {
-    String bare = Normalise.bounded(value).orElse("").replace(" ", "");
-    if (SYMBOL.matcher(bare).find()) {
-      return "nfeKey.R2";
-    }
-    if (NOT_ALPHANUMERIC.matcher(bare).find() || bare.length() == 44) {
-      return "nfeKey.R4";
-    }
-    return "nfeKey.R1";
+    return Normalise.require(fn, value, SHAPE);
   }
 
   /** The check digit (nfeKey.R5): position 44 against the mod 11 of the first 43 characters. */

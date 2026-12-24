@@ -32,7 +32,9 @@ def check_options(fn: str, given: Mapping[str, object], declared: Sequence[str])
 
 
 def options_of(fn: str, value: object) -> dict[str, Any]:
-    """Return a request's options object, or raise invalid_argument when it is not an object."""
+    """Return a request's options, none for null, or raise invalid_argument (C-OPT-1, C-OPT-2)."""
+    if value is None:
+        return {}
     if not isinstance(value, dict):
         raise bad_argument(fn, "options", "C-OPT-1", "options must be an object")
     return cast("dict[str, Any]", value)
@@ -51,18 +53,27 @@ def _error_reply(e: BrasilInterfaceApiError) -> dict[str, object]:
     return {"error": error}
 
 
+def _number(text: str) -> float:
+    """Read a JSON number with a point or an exponent. A whole one (2.0, 1e20) is an int."""
+    number = float(text)
+    return int(number) if number.is_integer() else number
+
+
 def respond(line: bytes) -> dict[str, object]:
     """One request line in, one response object out (PROTOCOL.md)."""
     try:
-        req: dict[str, Any] = json.loads(line)
+        req: dict[str, Any] = json.loads(line, parse_float=_number)
         fn: str = req["fn"]
         entry = REGISTRY.get(fn)
         if entry is None:
             return {"crash": f"unknown function: {fn}"}
+        args: list[Any] = req.get("args", [])
+        if len(args) > entry.params:
+            return {"refused": f"{fn} takes {entry.params} arguments, got {len(args)}"}
         given = options_of(fn, req.get("options", {}))
         check_options(fn, given, entry.options)
         kwargs = {_snake(k): v for k, v in given.items()}
-        return {"returns": to_json(entry.call(req.get("args", []), kwargs))}
+        return {"returns": to_json(entry.call(args, kwargs))}
     except BrasilInterfaceApiError as e:
         return _error_reply(e)
     except Exception:

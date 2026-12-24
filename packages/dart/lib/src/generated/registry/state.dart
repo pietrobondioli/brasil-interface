@@ -14,6 +14,18 @@ const Map<String, List<String>> stateDeclared = {
   'state.listByRegion': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> stateParams = {
+  'state.getByIbgeCode': ['code'],
+  'state.getCapital': ['uf'],
+  'state.getCodeByName': ['name'],
+  'state.getNameByCode': ['code'],
+  'state.getRegions': [],
+  'state.getTimezone': ['uf'],
+  'state.list': [],
+  'state.listByRegion': ['region'],
+};
+
 Map<String, Object?> _jsonStateInfo(state.StateInfo r) => {
   'ibgeCode': r.ibgeCode,
   'uf': r.uf,
@@ -29,20 +41,20 @@ Map<String, Object?> _jsonRegionInfo(state.RegionInfo r) => {
 /// The entries of state, by function id.
 final Map<String, Entry> stateEntries = {
   'state.getByIbgeCode': (a, o) {
-    final arg0 = readText(a, 0, 'state.getByIbgeCode', 'code');
+    final arg0 = readText(a, 0);
     final result = state.getByIbgeCode(arg0);
     return result == null ? null : _jsonStateInfo(result);
   },
   'state.getNameByCode': (a, o) {
-    final arg0 = readText(a, 0, 'state.getNameByCode', 'code');
+    final arg0 = readText(a, 0);
     return state.getNameByCode(arg0);
   },
   'state.getCodeByName': (a, o) {
-    final arg0 = readText(a, 0, 'state.getCodeByName', 'name');
+    final arg0 = readText(a, 0);
     return state.getCodeByName(arg0);
   },
   'state.getTimezone': (a, o) {
-    final arg0 = readText(a, 0, 'state.getTimezone', 'uf');
+    final arg0 = readUf(a, 0);
     return state.getTimezone(arg0);
   },
   'state.list': (a, o) {
@@ -50,7 +62,7 @@ final Map<String, Entry> stateEntries = {
     return [for (final r in result) _jsonStateInfo(r)];
   },
   'state.listByRegion': (a, o) {
-    final arg0 = readText(a, 0, 'state.listByRegion', 'region');
+    final arg0 = readText(a, 0);
     final result = state.listByRegion(arg0);
     return [for (final r in result) _jsonStateInfo(r)];
   },
@@ -59,7 +71,7 @@ final Map<String, Entry> stateEntries = {
     return [for (final r in result) _jsonRegionInfo(r)];
   },
   'state.getCapital': (a, o) {
-    final arg0 = readText(a, 0, 'state.getCapital', 'uf');
+    final arg0 = readUf(a, 0);
     return state.getCapital(arg0);
   },
 };

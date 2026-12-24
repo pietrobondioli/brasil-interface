@@ -8,18 +8,21 @@ from typing import Any, Final
 from brasil_interface import certidao
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "certidao.format": (
         lambda a, _o: certidao.format(a[0]),
+        1,
         (),
     ),
     "certidao.parse": (
         lambda a, _o: certidao.parse(a[0]),
+        1,
         (),
     ),
     "certidao.getInfo": (
         lambda a, _o: certidao.get_info(a[0]),
+        1,
         (),
     ),
 }

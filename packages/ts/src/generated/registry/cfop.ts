@@ -4,18 +4,22 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "cfop.isValid": {
+    params: 1,
     options: [],
     call: (a) => cfop.isValid(a[0] as string),
   },
   "cfop.format": {
+    params: 1,
     options: [],
     call: (a) => cfop.format(a[0] as string),
   },
   "cfop.parse": {
+    params: 1,
     options: [],
     call: (a) => cfop.parse(a[0] as string),
   },
   "cfop.get": {
+    params: 1,
     options: [],
     call: (a) => cfop.get(a[0] as string),
   },

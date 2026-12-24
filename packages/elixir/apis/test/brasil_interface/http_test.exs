@@ -66,6 +66,8 @@ defmodule BrasilInterface.Apis.HttpTest do
 
     assert {:ok, %{timeout: 2_147_483_647}} =
              Http.client("ibge.listStates", @default, timeout: 10_000_000_000_000)
+
+    assert {:ok, %{timeout: 10_000}} = Http.client("ibge.listStates", @default, timeout: nil)
   end
 
   test "a bad client option is invalid_argument before any request" do
@@ -75,9 +77,7 @@ defmodule BrasilInterface.Apis.HttpTest do
           [timeout: -1],
           [timeout: 1.5],
           [base_url: 3],
-          [base_url: nil],
-          [timeout: nil],
-          [user_agent: nil]
+          [user_agent: 3]
         ] do
       assert {:error, %Error{kind: :invalid_argument, function: "ibge.listStates"}} =
                Http.client("ibge.listStates", @default, opts)

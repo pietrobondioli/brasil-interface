@@ -9,7 +9,7 @@ module BrasilInterface
     CboInfo = Data.define(:code, :title)
 
     HYPHEN_AT = 4 # the printed form NNNN-NN has its hyphen here (cbo.R2, DEC-122)
-    LETTER_OR_NUMBER = /\A[\p{L}\p{N}]\z/
+    ASCII_ALNUM = /\A[0-9A-Za-z]\z/
     SIX_DIGITS = /\A[0-9]{6}\z/
 
     module_function
@@ -46,14 +46,14 @@ module BrasilInterface
     end
 
     # The six digits of `value`, or nil and the rule it breaks. The cap and the type give cbo.R1 first (C-NORM-8).
-    # A symbol is cbo.R2: the hyphen counts only at index 4. Then a letter, a non-ASCII digit or a wrong length is
-    # cbo.R1. The ASCII space is a separator anywhere (C-NORM-3).
+    # A symbol is cbo.R2 (any character but an ASCII letter or digit): the hyphen counts only at index 4. Then a letter
+    # or a wrong length is cbo.R1. The ASCII space is a separator anywhere (C-NORM-3).
     def check(value)
       text = Normalise.bounded(value)
       return [nil, "cbo.R1"] if text.nil?
 
       spaced = text.delete(" ")
-      symbol = spaced.each_char.with_index.any? { |c, i| (c == "-") ? i != HYPHEN_AT : !c.match?(LETTER_OR_NUMBER) }
+      symbol = spaced.each_char.with_index.any? { |c, i| (c == "-") ? i != HYPHEN_AT : !c.match?(ASCII_ALNUM) }
       return [nil, "cbo.R2"] if symbol
 
       bare = spaced.delete("-")
@@ -61,6 +61,6 @@ module BrasilInterface
     end
 
     private_class_method :find_row, :canonical!, :check
-    private_constant :HYPHEN_AT, :LETTER_OR_NUMBER, :SIX_DIGITS
+    private_constant :HYPHEN_AT, :ASCII_ALNUM, :SIX_DIGITS
   end
 end

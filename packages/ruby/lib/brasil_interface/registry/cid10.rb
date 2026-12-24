@@ -4,9 +4,9 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "cid10.isValid" => [->(args, _opts) { Cid10.public_send(:valid?, *args) }, %w[]],
-    "cid10.format" => [->(args, _opts) { Cid10.public_send(:format, *args) }, %w[]],
-    "cid10.parse" => [->(args, _opts) { Cid10.public_send(:parse, *args) }, %w[]],
-    "cid10.get" => [->(args, _opts) { Cid10.public_send(:get, *args) }, %w[]]
+    "cid10.isValid" => [->(args, _opts) { Cid10.public_send(:valid?, *args) }, 1, %w[]],
+    "cid10.format" => [->(args, _opts) { Cid10.public_send(:format, *args) }, 1, %w[]],
+    "cid10.parse" => [->(args, _opts) { Cid10.public_send(:parse, *args) }, 1, %w[]],
+    "cid10.get" => [->(args, _opts) { Cid10.public_send(:get, *args) }, 1, %w[]]
   })
 end

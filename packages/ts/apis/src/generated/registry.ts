@@ -6,8 +6,9 @@ import { entries as brasilApi } from "./registry/brasilApi.js";
 import { entries as cep } from "./registry/cep.js";
 import { entries as ibge } from "./registry/ibge.js";
 
-/** One function: the option names it declares (any other key is invalid_argument) and its call. */
+/** One function: its number of arguments, its option names (another key is refused) and its call. */
 export interface Entry {
+  params: number;
   options: readonly string[];
   call: (a: readonly unknown[], o: unknown) => unknown;
 }

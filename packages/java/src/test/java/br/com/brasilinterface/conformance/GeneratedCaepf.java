@@ -19,6 +19,13 @@ final class GeneratedCaepf {
           Map.entry("caepf.isValid", Set.of()),
           Map.entry("caepf.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("caepf.format", List.of("value")),
+          Map.entry("caepf.isValid", List.of("value")),
+          Map.entry("caepf.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "caepf.isValid" -> caepfIsValid(args);

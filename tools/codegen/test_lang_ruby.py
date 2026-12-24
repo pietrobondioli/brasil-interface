@@ -59,7 +59,7 @@ def make_domain(
 def test_entry_with_parameters_and_options_splats_both() -> None:
     fn = make_fn(options=[model.Option("obfuscate", "bool", default=False)])
     assert ruby.entry(make_domain([]), fn) == (
-        '"demo.check" => [->(args, opts) { Demo.public_send(:check?, *args, **opts) }, %w[obfuscate]]'
+        '"demo.check" => [->(args, opts) { Demo.public_send(:check?, *args, **opts) }, 1, %w[obfuscate]]'
     )
 
 
@@ -67,7 +67,7 @@ def test_entry_turns_a_wire_enum_option_into_a_symbol() -> None:
     fn = make_fn(options=[model.Option("provider", "enum<viaCep,brasilApi>", default="viaCep")])
     assert ruby.entry(make_domain([], kind="network"), fn) == (
         '"demo.check" => [->(args, opts) { Demo.public_send(:check?, *args, '
-        "**opts.to_h { |k, v| [k, (v.is_a?(String) && %i[provider].include?(k)) ? v.to_sym : v] }) }, %w[provider]]"
+        "**opts.to_h { |k, v| [k, (v.is_a?(String) && %i[provider].include?(k)) ? v.to_sym : v] }) }, 1, %w[provider]]"
     )
 
 
@@ -78,14 +78,14 @@ def test_core_enum_options_stay_strings() -> None:
 
 def test_entry_without_parameters_or_options_takes_no_arguments() -> None:
     fn = make_fn(kind="generate", op="make", params=[])
-    assert ruby.entry(make_domain([]), fn) == '"demo.make" => [->(_args, _opts) { Demo.public_send(:make) }, %w[]]'
+    assert ruby.entry(make_domain([]), fn) == '"demo.make" => [->(_args, _opts) { Demo.public_send(:make) }, 0, %w[]]'
 
 
 def test_entry_passes_a_record_parameter_through_wire() -> None:
     fn = make_fn(params=[{"name": "input", "type": "record<PixInput>"}])
     assert ruby.entry(make_domain([]), fn) == (
         '"demo.check" => [->(args, _opts) { Demo.public_send(:check?, '
-        'Wire.record("demo.check", Demo::PixInput, args[0])) }, %w[]]'
+        'Wire.record("demo.check", Demo::PixInput, args[0])) }, 1, %w[]]'
     )
 
 

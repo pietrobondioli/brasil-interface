@@ -40,6 +40,11 @@ defmodule BrasilInterface.NfeKey do
 
   @separators " "
   @shape ~r/\A[0-9]{6}[A-Z0-9]{12}[0-9]{26}\z/
+  @steps symbol: "nfeKey.R2",
+         alphabet: "nfeKey.R1",
+         length: "nfeKey.R1",
+         chars: "0-9A-Z",
+         size: 44
   @mask "dddd dddd dddd dddd dddd dddd dddd dddd dddd dddd dddd"
 
   @doc "Whether `value` is an NF-e access key with a valid check digit (nfeKey.R1 to nfeKey.R5). A bad value gives `false`."
@@ -94,22 +99,7 @@ defmodule BrasilInterface.NfeKey do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, @shape, &rule/1)
-
-  # C-ERR-3: a character that is not a letter or digit is R2. A letter or digit outside the
-  # alphabet of its position is R4. A 44-character value in the alphabet but in the wrong layout
-  # is R4. Otherwise the length is wrong: R1. Text that is not valid UTF-8, or over 256 code
-  # points, is R1 (the shape is nil).
-  defp rule(nil), do: "nfeKey.R1"
-
-  defp rule(shape) do
-    cond do
-      shape =~ ~r/[^\p{L}\p{N}]/u -> "nfeKey.R2"
-      shape =~ ~r/[^0-9A-Z]/ -> "nfeKey.R4"
-      byte_size(shape) == 44 -> "nfeKey.R4"
-      true -> "nfeKey.R1"
-    end
-  end
+    do: Normalise.canonical(function, value, @separators, @shape, "nfeKey.R4", @steps)
 
   defp check_digit?(s) do
     body = binary_part(s, 0, 43)

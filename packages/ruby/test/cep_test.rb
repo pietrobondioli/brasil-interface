@@ -33,8 +33,8 @@ class CepTest < Minitest::Test
     assert_error(:invalid_input, "cep.format", "cep.R3") { CEP.format("01310-10a") }
   end
 
-  def test_fullwidth_digits_are_r3_and_a_long_value_is_r1
-    assert_error(:invalid_input, "cep.format", "cep.R3") { CEP.format("０１３１０１００") }
+  def test_fullwidth_digits_are_r2_and_a_long_value_is_r1
+    assert_error(:invalid_input, "cep.format", "cep.R2") { CEP.format("０１３１０１００") }
     assert_error(:invalid_input, "cep.format", "cep.R1") { CEP.format("1" * 257) }
   end
 

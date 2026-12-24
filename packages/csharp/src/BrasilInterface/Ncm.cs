@@ -30,11 +30,11 @@ public static class Ncm
             throw new BrasilInterfaceException(ErrorKind.InvalidInput, function, "ncm.R3", $"{function}: a dot is not in NNNN.NN.NN");
         }
 
-        return Normalise.Require(function, Normalise.Canonical(value, ShapeOf), ShapeOf);
+        return Normalise.Require(function, value, ShapeOf);
     }
 
     /// <summary>
-    /// A dot counts only in the printed form NNNN.NN.NN, and only on a complete code: 8 characters once the spaces and dots
+    /// A dot counts only in the printed form NNNN.NN.NN, and only on a complete code: 8 digits once the spaces and dots
     /// are removed (DEC-244). Never throws.
     /// </summary>
     private static bool DotOutOfPlace(string? value)
@@ -46,6 +46,6 @@ public static class Ncm
 
         string chars = text.Replace(" ", "", StringComparison.Ordinal);
         int[] dots = [.. Enumerable.Range(0, chars.Length).Where(i => chars[i] == '.')];
-        return chars.Length - dots.Length == 8 && dots.Length > 0 && !dots.SequenceEqual(PrintedDots);
+        return Normalise.Canonical(value, ShapeOf) is not null && dots.Length > 0 && !dots.SequenceEqual(PrintedDots);
     }
 }

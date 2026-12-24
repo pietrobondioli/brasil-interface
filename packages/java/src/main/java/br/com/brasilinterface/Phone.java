@@ -9,7 +9,12 @@ import org.jspecify.annotations.Nullable;
 public final class Phone {
   // Separators (C-NORM-3): parentheses, hyphen and space. `+` is never a separator (phone.R2).
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape("()- ", false, Pattern.compile("[0-9]{10,11}"), "phone.R1");
+      new Normalise.Shape(
+          "()- ",
+          false,
+          Pattern.compile("[0-9]{10,11}"),
+          "phone.R1",
+          new Normalise.Steps("phone.R2", "phone.R1", "phone.R1", Normalise.DIGIT));
   private static final String FIXED_MASK = "dd dddd-dddd";
   private static final String MOBILE_MASK = "dd ddddd-dddd";
   private static final String MOBILE_FIRST = "789";
@@ -143,7 +148,7 @@ public final class Phone {
 
   /** The canonical form of a value that passes the shape and the subscriber rule (phone.R4, R5). */
   private static String shapeOk(String fn, @Nullable String value) {
-    String s = requireShape(fn, value);
+    String s = Normalise.require(fn, value, SHAPE);
     if (!subscriberOk(s)) {
       String rule = s.length() == 11 ? "phone.R4" : "phone.R5";
       throw new BrasilInterfaceException(
@@ -161,21 +166,6 @@ public final class Phone {
   private static boolean subscriberOk(String s) {
     char first = s.charAt(2);
     return s.length() == 11 ? MOBILE_FIRST.indexOf(first) >= 0 : FIXED_FIRST.indexOf(first) >= 0;
-  }
-
-  /**
-   * The canonical form, or {@code INVALID_INPUT} naming phone.R2 for a plus sign and phone.R1 for
-   * any other shape error (C-ERR-3).
-   */
-  private static String requireShape(String fn, @Nullable String value) {
-    return Normalise.canonical(value, SHAPE)
-        .orElseThrow(
-            () ->
-                new BrasilInterfaceException(
-                    ErrorKind.INVALID_INPUT,
-                    fn,
-                    Normalise.bounded(value).orElse("").indexOf('+') >= 0 ? "phone.R2" : "phone.R1",
-                    fn + ": value has the wrong shape"));
   }
 
   private static BrasilInterfaceException r9(String fn, String detail) {

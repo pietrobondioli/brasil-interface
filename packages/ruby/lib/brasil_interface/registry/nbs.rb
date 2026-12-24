@@ -4,9 +4,9 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "nbs.isValid" => [->(args, _opts) { Nbs.public_send(:valid?, *args) }, %w[]],
-    "nbs.format" => [->(args, _opts) { Nbs.public_send(:format, *args) }, %w[]],
-    "nbs.parse" => [->(args, _opts) { Nbs.public_send(:parse, *args) }, %w[]],
-    "nbs.get" => [->(args, _opts) { Nbs.public_send(:get, *args) }, %w[]]
+    "nbs.isValid" => [->(args, _opts) { Nbs.public_send(:valid?, *args) }, 1, %w[]],
+    "nbs.format" => [->(args, _opts) { Nbs.public_send(:format, *args) }, 1, %w[]],
+    "nbs.parse" => [->(args, _opts) { Nbs.public_send(:parse, *args) }, 1, %w[]],
+    "nbs.get" => [->(args, _opts) { Nbs.public_send(:get, *args) }, 1, %w[]]
   })
 end

@@ -6,6 +6,7 @@ namespace BrasilInterface;
 
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Steps;
 use BrasilInterface\Internal\Random;
 
 /**
@@ -16,8 +17,6 @@ final class Suframa
     private const SEPARATORS = '';
     private const PATTERN = '/\A[0-9]{8,9}\z/';
     private const WEIGHTS = [9, 8, 7, 6, 5, 4, 3, 2];
-    /** The rule of each failed check (C-ERR-3): a symbol is suframa.R2, a letter, a non-ASCII digit or a length suframa.R1. */
-    private const RULES = ['length' => 'suframa.R1', 'mark' => 'suframa.R2', 'letter' => 'suframa.R1', 'shape' => 'suframa.R1'];
 
     /**
      * Whether the value is a SUFRAMA registration: 8 or 9 digits, no `00` prefix (suframa.R4) and the check digit right
@@ -72,13 +71,7 @@ final class Suframa
     /** The canonical 8 or 9 digits, or invalid_input naming the rule of the first check the value fails. */
     private static function canonical(string $fn, string $value): string
     {
-        return Normalise::canonical($value, self::SEPARATORS, self::PATTERN)
-            ?? throw new BrasilInterfaceException(
-                ErrorKind::InvalidInput,
-                $fn,
-                "{$fn}: value has the wrong shape",
-                rule: self::RULES[Normalise::failedCheck($value, self::SEPARATORS, '0-9', 9)],
-            );
+        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, 'suframa.R1', steps: new Steps('suframa.R2', 'suframa.R1', 'suframa.R1', size: 9));
     }
 
     /** An 8-digit value gets one `0` on the left (suframa.R3). */

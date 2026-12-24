@@ -7,6 +7,7 @@ use std::error::Error;
 use std::fs;
 
 use brasil_interface::explain::DOMAINS;
+use brasili::call::{self, Failure, Request};
 use brasili::explain;
 use serde_json::{Map, Value, json};
 
@@ -113,6 +114,59 @@ fn the_binary_agrees_with_the_library_on_every_case() -> TestResult {
         }
     }
     assert_eq!(seen.len(), DOMAINS.len(), "{seen:?}");
+    Ok(())
+}
+
+/// The rule an error carries is the one `explain` says fails, or the rule of its own error.
+#[test]
+fn the_failing_rules_are_those_of_the_errors() -> TestResult {
+    let mut compared = BTreeSet::new();
+    let options = Map::new();
+    for (domain, args) in values()? {
+        let args: Vec<Value> = args.iter().map(|arg| json!(arg)).collect();
+        let explained = explain::call(&domain, &args, &options);
+        for op in ["getInfo", "parse"] {
+            let id = format!("{domain}.{op}");
+            let outcome = call::run(&Request {
+                id: &id,
+                args: &args,
+                options: &options,
+            });
+            let Err(Failure::Library { kind, rule, .. }) = outcome else {
+                continue;
+            };
+            // A payment line has the wrong length only for this function.
+            if rule == "boleto.R15" {
+                continue;
+            }
+            match &explained {
+                // The state comes before the value, and `parse` takes the states with no check digit.
+                Err(Failure::Library {
+                    kind: "unsupported",
+                    ..
+                }) => continue,
+                Err(Failure::Library { rule: own, .. }) => assert_eq!(*own, rule, "{id} {args:?}"),
+                Err(other) => panic!("{id} {args:?}: {other:?}"),
+                // `getInfo` has rules of its own, such as the due date of a boleto.
+                Ok(report) if report["valid"] == true => {
+                    assert_ne!(kind, "invalid_check_digit", "{id} {args:?}");
+                    continue;
+                }
+                Ok(report) => {
+                    let items = ["checkDigits", "rules"]
+                        .map(|key| list(report, key))
+                        .concat();
+                    let fails = |i: &Value| i["ok"] == false && i["rule"] == rule;
+                    assert!(items.iter().any(fails), "{id} {args:?}: {rule}");
+                }
+            }
+            compared.insert((domain.clone(), kind));
+        }
+    }
+    let digits = compared
+        .iter()
+        .filter(|(_, kind)| *kind == "invalid_check_digit");
+    assert_eq!(digits.count(), 12, "{compared:?}");
     Ok(())
 }
 

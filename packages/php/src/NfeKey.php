@@ -6,6 +6,7 @@ namespace BrasilInterface;
 
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Steps;
 
 /**
  * NF-e access key, the 44 characters of NF-e, NFC-e and the other ENCAT documents (nfeKey.R1 to nfeKey.R9). From July
@@ -16,8 +17,6 @@ final class NfeKey
     private const SEPARATORS = ' ';
     private const PATTERN = '/\A[0-9]{6}[A-Z0-9]{12}[0-9]{26}\z/';
     private const MASK = 'dddd dddd dddd dddd dddd dddd dddd dddd dddd dddd dddd';
-    /** The rule of each failed check (C-ERR-3): a length is nfeKey.R1, a symbol nfeKey.R2, a letter or digit at a wrong position nfeKey.R4. */
-    private const RULES = ['length' => 'nfeKey.R1', 'mark' => 'nfeKey.R2', 'letter' => 'nfeKey.R4', 'shape' => 'nfeKey.R4'];
 
     /**
      * Whether the value is an NF-e access key: the layout (nfeKey.R1 to R4) and the check digit (R5) are right.
@@ -83,13 +82,7 @@ final class NfeKey
     /** The canonical key, or invalid_input naming the rule of the first check the value fails. */
     private static function canonical(string $fn, string $value): string
     {
-        return Normalise::canonical($value, self::SEPARATORS, self::PATTERN, upper: true)
-            ?? throw new BrasilInterfaceException(
-                ErrorKind::InvalidInput,
-                $fn,
-                "{$fn}: value has the wrong shape",
-                rule: self::RULES[Normalise::failedCheck($value, self::SEPARATORS, 'A-Z0-9', 44, upper: true)],
-            );
+        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, 'nfeKey.R4', upper: true, steps: new Steps('nfeKey.R2', 'nfeKey.R1', 'nfeKey.R1', size: 44, chars: 'A-Z0-9'));
     }
 
     /** The check digit (position 44) is the key check digit of the first 43 characters (nfeKey.R5). */

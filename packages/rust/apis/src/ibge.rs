@@ -141,7 +141,7 @@ impl From<RawCnae> for CnaeSubclass {
 }
 
 /// A code of 7 ASCII digits (`ibge.R2`). Over 256 code points, counted before the trim, is refused
-/// by the length rule (C-NORM-8).
+/// under the same rule.
 fn code_of<'a>(function: &'static str, value: &'a str) -> Result<&'a str, ApiError> {
     if !within_cap(value) {
         let message = "code is over 256 code points";
@@ -149,7 +149,7 @@ fn code_of<'a>(function: &'static str, value: &'a str) -> Result<&'a str, ApiErr
             ApiErrorKind::InvalidArgument,
             function,
             "code",
-            "C-NORM-8",
+            "ibge.R2",
             message,
         ));
     }

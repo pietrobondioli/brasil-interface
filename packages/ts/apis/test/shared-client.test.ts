@@ -176,7 +176,7 @@ describe("identifiers that are not text (C-NORM-1, C-NORM-8, DEC-342, DEC-345)",
   it("gives the length error first, even when the text is also not valid", async () => {
     expect(await failure(ibge.getMunicipality(`${"1".repeat(256)}\uD800`))).toMatchObject({
       kind: "invalid_argument",
-      rule: "C-NORM-8",
+      rule: "ibge.R2",
       field: "code",
     });
   });
@@ -184,7 +184,7 @@ describe("identifiers that are not text (C-NORM-1, C-NORM-8, DEC-342, DEC-345)",
   it("gives invalid_argument for a code of 257 characters (the malformed kind of code, DEC-345)", async () => {
     expect(await failure(ibge.getMunicipality("1".repeat(257)))).toMatchObject({
       kind: "invalid_argument",
-      rule: "C-NORM-8",
+      rule: "ibge.R2",
       field: "code",
     });
   });
@@ -192,7 +192,7 @@ describe("identifiers that are not text (C-NORM-1, C-NORM-8, DEC-342, DEC-345)",
   it("gives invalid_argument for a bcbPtax currency of 257 characters (DEC-345)", async () => {
     expect(await failure(bcbPtax.getRate("A".repeat(257), "2026-12-01"))).toMatchObject({
       kind: "invalid_argument",
-      rule: "C-NORM-8",
+      rule: "bcbPtax.R1",
       field: "currency",
     });
   });
@@ -200,7 +200,7 @@ describe("identifiers that are not text (C-NORM-1, C-NORM-8, DEC-342, DEC-345)",
   it("gives invalid_argument for a bcbFocus indicator of 257 characters (DEC-345)", async () => {
     expect(await failure(bcbFocus.getExpectations("a".repeat(257)))).toMatchObject({
       kind: "invalid_argument",
-      rule: "C-NORM-8",
+      rule: "bcbFocus.R1",
       field: "indicator",
     });
   });
@@ -210,7 +210,7 @@ describe("identifiers that are not text (C-NORM-1, C-NORM-8, DEC-342, DEC-345)",
     try {
       expect(
         await failure(cep.getInfoByAddress("SP", "a".repeat(257), "Paulista", { baseUrl })),
-      ).toMatchObject({ kind: "invalid_input", rule: "C-NORM-8", field: "city" });
+      ).toMatchObject({ kind: "invalid_input", rule: "cep.R13", field: "city" });
       expect(seen).toHaveLength(0);
     } finally {
       close();
@@ -227,7 +227,7 @@ describe("identifiers that are not text (C-NORM-1, C-NORM-8, DEC-342, DEC-345)",
   it("keeps invalid_argument for a brasilApi value over 256 code points (the brasilApi cases)", async () => {
     expect(await failure(brasilApi.cnpj("1".repeat(257)))).toMatchObject({
       kind: "invalid_argument",
-      rule: "C-NORM-8",
+      rule: "brasilApi.R3",
     });
   });
 });

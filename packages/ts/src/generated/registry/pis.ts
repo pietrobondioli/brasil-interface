@@ -4,18 +4,22 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "pis.isValid": {
+    params: 1,
     options: [],
     call: (a) => pis.isValid(a[0] as string),
   },
   "pis.format": {
+    params: 1,
     options: [],
     call: (a) => pis.format(a[0] as string),
   },
   "pis.parse": {
+    params: 1,
     options: [],
     call: (a) => pis.parse(a[0] as string),
   },
   "pis.generate": {
+    params: 0,
     options: ["formatted"],
     call: (_a, o) => pis.generate(o as pis.GenerateOptions),
   },

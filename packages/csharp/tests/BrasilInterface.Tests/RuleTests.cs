@@ -60,22 +60,14 @@ public class RuleTests
     }
 
     [Fact]
-    public void ANullOptionsObjectIsInvalidArgumentNamingTheFunction()
+    public void ANullOptionsObjectIsNotGiven()
     {
-        AssertNullOptions(() => Cpf.Generate(null), "cpf.generate");
-        AssertNullOptions(() => Pis.Generate(null), "pis.generate");
-        AssertNullOptions(() => Ie.IsValid("1", "SP", null), "ie.isValid");
-        AssertNullOptions(() => VoterId.IsValid("1", null), "voterId.isValid");
-        AssertNullOptions(() => BrDate.IsHoliday("2026-01-01", null), "date.isHoliday");
-        AssertNullOptions(() => BrDate.GetHolidays(2026, null), "date.getHolidays");
-    }
-
-    private static void AssertNullOptions(Action action, string function)
-    {
-        BrasilInterfaceException error = Thrown(action);
-        Assert.Equal(ErrorKind.InvalidArgument, error.Kind);
-        Assert.Equal("options", error.Field);
-        Assert.Equal(function, error.Function);
+        Assert.NotNull(Cpf.Generate(null));
+        Assert.NotNull(Pis.Generate(null));
+        Assert.False(Ie.IsValid("1", "SP", null));
+        Assert.False(VoterId.IsValid("1", null));
+        Assert.True(BrDate.IsHoliday("2026-01-01", null));
+        Assert.NotEmpty(BrDate.GetHolidays(2026, null));
     }
 
     [Fact]

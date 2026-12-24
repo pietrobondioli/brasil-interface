@@ -4,14 +4,17 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "cei.isValid": {
+    params: 1,
     options: [],
     call: (a) => cei.isValid(a[0] as string),
   },
   "cei.format": {
+    params: 1,
     options: [],
     call: (a) => cei.format(a[0] as string),
   },
   "cei.parse": {
+    params: 1,
     options: [],
     call: (a) => cei.parse(a[0] as string),
   },

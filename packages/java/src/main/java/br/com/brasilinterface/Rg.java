@@ -110,7 +110,7 @@ public final class Rg {
   public static boolean isValid(
       @Nullable String value, @Nullable String uf, @Nullable IsValidOptions options) {
     IsValidOptions o = options != null ? options : IsValidOptions.builder().build();
-    String code = Uf.of("rg.isValid", uf, "rg.R1");
+    String code = Uf.of("rg.isValid", uf);
     if (o.checkDigit && !hasCheckDigit(code)) {
       throw new BrasilInterfaceException(
           ErrorKind.UNSUPPORTED, "rg.isValid", "rg.R9", "rg.isValid: no check digit for " + code);
@@ -122,13 +122,13 @@ public final class Rg {
 
   /** Formats the RG of the UF: SP {@code dd.ddd.ddd-d}, RJ {@code d.ddd.ddd-d}, MG unmasked. */
   public static String format(@Nullable String value, @Nullable String uf) {
-    String code = Uf.of("rg.format", uf, "rg.R1");
+    String code = Uf.of("rg.format", uf);
     return mask(code, canonical("rg.format", code, value));
   }
 
   /** The canonical RG of the UF, MG with its {@code M} (rg.R2 to R8). Checks the shape only. */
   public static String parse(@Nullable String value, @Nullable String uf) {
-    String code = Uf.of("rg.parse", uf, "rg.R1");
+    String code = Uf.of("rg.parse", uf);
     return canonical("rg.parse", code, value);
   }
 
@@ -144,9 +144,7 @@ public final class Rg {
   public static String generate(@Nullable GenerateOptions options) {
     GenerateOptions o = options != null ? options : GenerateOptions.builder().build();
     String uf =
-        o.uf == null
-            ? CHECKED[Digits.randomIndex(CHECKED.length)]
-            : Uf.of("rg.generate", o.uf, "rg.R1");
+        o.uf == null ? CHECKED[Digits.randomIndex(CHECKED.length)] : Uf.of("rg.generate", o.uf);
     if (!hasCheckDigit(uf)) {
       throw new BrasilInterfaceException(
           ErrorKind.UNSUPPORTED, "rg.generate", "rg.R10", "rg.generate: only SP, RJ and MG");

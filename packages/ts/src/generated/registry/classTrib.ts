@@ -4,10 +4,12 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "classTrib.get": {
+    params: 1,
     options: [],
     call: (a) => classTrib.get(a[0] as string),
   },
   "classTrib.isValid": {
+    params: 1,
     options: [],
     call: (a) => classTrib.isValid(a[0] as string),
   },

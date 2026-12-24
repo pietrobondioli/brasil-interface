@@ -13,7 +13,7 @@ const (
 	code       = "101011100"
 	dotted     = "1.0101.11.00"
 	disputed   = "1.0402.11.10"
-	ruleR4     = "nbs.R4"
+	ruleR1     = "nbs.R1"
 	wrongShape = "2.0101.11.00"
 )
 
@@ -25,8 +25,8 @@ func wantError(t *testing.T, err error, fn string) {
 	if !errors.As(err, &e) {
 		t.Fatalf("err = %v, want a library error", err)
 	}
-	if e.Kind != brasilinterface.KindInvalidInput || e.Function != fn || e.Rule != ruleR4 {
-		t.Fatalf("error = {%s %s %s}, want {invalid_input %s %s}", e.Kind, e.Function, e.Rule, fn, ruleR4)
+	if e.Kind != brasilinterface.KindInvalidInput || e.Function != fn || e.Rule != ruleR1 {
+		t.Fatalf("error = {%s %s %s}, want {invalid_input %s %s}", e.Kind, e.Function, e.Rule, fn, ruleR1)
 	}
 }
 
@@ -98,7 +98,7 @@ func TestParse(t *testing.T) {
 			t.Errorf("Parse(%q) = %q, %v, want %q", c.in, got, err, c.want)
 		}
 	}
-	// Parse does not check the table, but a wrong shape is still nbs.R4.
+	// Parse does not check the table, but a wrong shape is still nbs.R1.
 	_, err := nbs.Parse(wrongShape)
 	wantError(t, err, "nbs.parse")
 }

@@ -59,4 +59,10 @@ defmodule BrasilInterface.Apis.EvalTest do
   test "a call with too few args is a crash, as the generated registry takes exact arity" do
     assert %{"crash" => _crash} = Eval.respond(~s({"fn":"bcbSgs.getSeries"}))
   end
+
+  test "more arguments than the function takes are refused" do
+    assert respond(%{fn: "ibge.listStates", args: ["x"]}) == %{
+             "refused" => "ibge.listStates takes 0 arguments, got 1"
+           }
+  end
 end

@@ -1,7 +1,8 @@
 import { DIGITS, mask, randomChars, randomIndex, valueAt, weightedSum } from "../digits.js";
-import { BrasilInterfaceError, badArgument } from "../errors.js";
-import { canonical, canonicalOrThrow, type Shape, trim } from "../normalise.js";
-import { flagOf, rejectUndeclared } from "../options.js";
+import { BrasilInterfaceError } from "../errors.js";
+import { canonical, canonicalOrThrow, type Shape } from "../normalise.js";
+import { flagOf, isAbsent, rejectUndeclared } from "../options.js";
+import { ufOf } from "../uf.js";
 
 /** Options for {@link isValid}. */
 export interface IsValidOptions {
@@ -17,9 +18,6 @@ export interface GenerateOptions {
   formatted?: boolean;
 }
 
-const UFS = new Set(
-  "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" "),
-);
 // The UFs with a check digit rule (R3, R5, R7). The only ones generate() makes.
 const CHECKED = ["SP", "RJ", "MG"];
 
@@ -50,16 +48,6 @@ const MASKS = new Map([
 const SP_WEIGHTS = [2, 3, 4, 5, 6, 7, 8, 9];
 const RJ_WEIGHTS = [2, 1, 2, 1, 2, 1, 2];
 const MG_PREFIX = /^M?/u;
-
-/** The UF trimmed and folded to upper case, or `invalid_argument` (rg.R1). */
-function ufOf(fn: string, value: unknown): string {
-  const uf =
-    typeof value === "string" ? trim(value).replace(/[a-z]/gu, (c) => c.toUpperCase()) : "";
-  if (!UFS.has(uf)) {
-    throw badArgument(fn, "uf", "rg.R1", "uf is not one of the 27 codes");
-  }
-  return uf;
-}
 
 /** The check character of SP's eight digits (R3): 11 minus the sum mod 11, with 11 giving `0` and 10 giving `X`. */
 function spCheck(d: string): string {
@@ -109,10 +97,9 @@ function masked(uf: string, s: string): string {
  */
 export function isValid(value: string, uf: string, options?: IsValidOptions): boolean {
   rejectUndeclared("rg.isValid", ["checkDigit"], options);
-  const checkDigit =
-    options?.checkDigit === undefined
-      ? true
-      : flagOf("rg.isValid", "checkDigit", options.checkDigit, "rg.R9");
+  const checkDigit = isAbsent(options?.checkDigit)
+    ? true
+    : flagOf("rg.isValid", "checkDigit", options?.checkDigit);
   const code = ufOf("rg.isValid", uf);
   if (checkDigit && !CHECKED.includes(code)) {
     throw new BrasilInterfaceError(
@@ -183,9 +170,9 @@ function generatedUf(uf: unknown): string {
  */
 export function generate(options?: GenerateOptions): string {
   rejectUndeclared("rg.generate", ["uf", "formatted"], options);
-  const formatted = flagOf("rg.generate", "formatted", options?.formatted, "rg.R10");
+  const formatted = flagOf("rg.generate", "formatted", options?.formatted);
   const [pick = "SP"] = CHECKED.slice(randomIndex(CHECKED.length));
-  const uf = options?.uf === undefined ? pick : generatedUf(options.uf);
+  const uf = isAbsent(options?.uf) ? pick : generatedUf(options?.uf);
   const s = make(uf);
   return formatted ? masked(uf, s) : s;
 }

@@ -10,9 +10,9 @@ Hand-written domain code is not generated.
 """
 
 from dataclasses import dataclass
-from typing import cast
 
 from tools.codegen import model, names
+from tools.codegen.langs._php_tables import KEYED, group_lines, grouped, lit, table_lines
 
 
 @dataclass(frozen=True)
@@ -36,7 +36,15 @@ HELPERS = {
     "text": ("string", "is_string($value)", "must be a string"),
     "optionalText": ("?string", "$value === null || is_string($value)", "must be a string"),
     "seconds": ("int|float", "is_int($value) || is_float($value)", "must be a number of seconds"),
+    "uf": ("?string", "$value === null || is_string($value)", "must be a string"),
 }
+# The rule a wrong value of a helper breaks: a UF is C-NORM-9 (argument or option, DEC-333); the rest is C-OPT-2.
+HELPER_RULE = {"uf": "C-NORM-9"}
+# The rule of a uf argument that is not text, where the domain has its own.
+UF_RULES = {"state": "state.R5"}
+# The rule of a record argument and of its fields when they are wrong. A record the spec names breaks its own rule
+# (PixCodeInput is R34); the others keep C-OPT-1 for the argument and C-OPT-2 for a field.
+RECORD_RULES = {"PixCodeInput": "pixCode.R34"}
 
 
 def cls(d: model.Domain) -> str:
@@ -61,6 +69,8 @@ def shared(p: Package) -> str:
 
 def helper(o: model.Option) -> str:
     """Return the Registry helper that reads an option."""
+    if o.type == "uf":
+        return "uf"
     if o.type == "bool":
         return "flag"
     if o.type == "int":
@@ -70,21 +80,7 @@ def helper(o: model.Option) -> str:
 
 def default(o: model.Option) -> object:
     """Return the default of an option. A text the contract has no value for, or the client fills in, is null."""
-    return None if helper(o) == "optionalText" else o.default
-
-
-def lit(v: object) -> str:
-    """Return the PHP literal of a scalar, or of a list of those (contract data tables)."""
-    if v is None:
-        return "null"
-    if isinstance(v, bool):
-        return "true" if v else "false"
-    if isinstance(v, int):
-        return str(v)
-    if isinstance(v, str):
-        escaped = v.replace("\\", "\\\\").replace("'", "\\'")
-        return f"'{escaped}'"
-    return "[" + ", ".join(lit(x) for x in cast("list[object]", v)) + "]"
+    return None if helper(o) in ("optionalText", "uf") else o.default
 
 
 def php_type(p: Package, t: str) -> str:
@@ -115,24 +111,33 @@ def option(p: Package, fn: str, o: model.Option) -> str:
     return f"{o.name}: {case} ?? throw {bad}"
 
 
+def argument(p: Package, d: model.Domain, f: model.Function, i: int) -> str:
+    """Return argument i by name. A uf that is not text breaks C-NORM-9, or the rule of its domain (DEC-333)."""
+    name, typ = f.params[i]["name"], f.params[i]["type"]
+    record = model.record_name(typ)
+    if record is not None:
+        return f"{name}: self::{names.camel(record)}('{f.id}', '{name}', $args[{i}])"
+    if name == "uf":
+        return f"uf: {shared(p)}::argUf('{f.id}', $args[{i}], '{UF_RULES.get(d.id, 'C-NORM-9')}')"
+    if typ in TEXT_TYPES:
+        return f"{name}: {shared(p)}::argText('{name}', $args[{i}])"
+    return f"{name}: $args[{i}]"
+
+
 def call(p: Package, d: model.Domain, f: model.Function) -> str:
-    """Return the call of one match arm: positional arguments, then the options by name."""
-    args: list[str] = []
-    for i, param in enumerate(f.params):
-        record = model.record_name(param["type"])
-        if record is not None:
-            args.append(f"self::{names.camel(record)}('{f.id}', '{param['name']}', $args[{i}])")
-        elif param["type"] in TEXT_TYPES:
-            args.append(f"{shared(p)}::argText('{f.id}', '{param['name']}', $args[{i}])")
-        else:
-            args.append(f"$args[{i}]")
-    args += [option(p, f.id, o) for o in f.options]
+    """Return the call of one match arm.
+
+    PHP reads named arguments in the order written: the options, the other arguments, then the value (C-SIG-12).
+    """
+    order = [*range(1, len(f.params)), 0] if f.params else []
+    args = [*(option(p, f.id, o) for o in f.options), *(argument(p, d, f, i) for i in order)]
     return f"{cls(d)}::{f.op}({', '.join(args)})"
 
 
 def helper_lines(p: Package, name: str) -> list[str]:
     """Return one Registry helper: the value when it has the type, its default when absent, else invalid_argument."""
     typ, test, want = HELPERS[name]
+    rule = HELPER_RULE.get(name, "C-OPT-2")
     return [
         "    /** @param array<mixed> $given */",
         f"    public static function {name}(string $fn, array $given, string $name, {typ} $default): {typ}",
@@ -143,30 +148,61 @@ def helper_lines(p: Package, name: str) -> list[str]:
         "            return $value;",
         "        }",
         "",
-        f'        throw \\{p.ns}\\{p.error}::badArgument($fn, $name, "C-OPT-2", "{{$name}} {want}");',
+        f'        throw \\{p.ns}\\{p.error}::badArgument($fn, $name, "{rule}", "{{$name}} {want}");',
         "    }",
         "",
     ]
 
 
-def field_helper(t: str) -> str:
-    """Return the Registry helper that reads a field of a record argument."""
-    return "text" if model.inner(t, "optional") is None else "optionalText"
+def record_rules(record: str) -> tuple[str, str]:
+    """Return the rule of a record argument that is not an object, and the rule of a field of it that is wrong."""
+    named = RECORD_RULES.get(record)
+    return (named, named) if named is not None else ("C-OPT-1", "C-OPT-2")
+
+
+def record_field_readers(p: Package) -> list[str]:
+    """Return the readers of a record's text fields: a field that is not text, or null when required, is refused."""
+    error = f"\\{p.ns}\\{p.error}::badArgument"
+    return [
+        "    /** @param array<mixed> $given */",
+        "    public static function requiredField(string $fn, array $given, string $name, string $rule): string",
+        "    {",
+        "        $value = $given[$name] ?? null;",
+        "",
+        "        if (is_string($value)) {",
+        "            return $value;",
+        "        }",
+        "",
+        f'        throw {error}($fn, $name, $rule, "bad {{$name}}");',
+        "    }",
+        "",
+        "    /** @param array<mixed> $given */",
+        "    public static function optionalField(string $fn, array $given, string $name, string $rule): ?string",
+        "    {",
+        "        $value = $given[$name] ?? null;",
+        "",
+        "        if ($value === null || is_string($value)) {",
+        "            return $value;",
+        "        }",
+        "",
+        f'        throw {error}($fn, $name, $rule, "bad {{$name}}");',
+        "    }",
+        "",
+    ]
 
 
 def record_lines(p: Package, d: model.Domain, record: str) -> list[str]:
     """Return the Registry function that builds a record argument from its JSON object, refusing an undeclared key."""
+    whole, field = record_rules(record)
     rows: list[str] = []
     for name, t in d.types[record].items():
-        kind = field_helper(t)
-        rows.append(
-            f"            {name}: {shared(p)}::{kind}($fn, $given, '{name}', {'null' if kind != 'text' else lit('')}),"
-        )
+        reader = "optionalField" if model.inner(t, "optional") is not None else "requiredField"
+        rows.append(f"            {name}: {shared(p)}::{reader}($fn, $given, '{name}', '{field}'),")
     return [
         f"    private static function {names.camel(record)}(string $fn, string $arg, mixed $json): \\{p.ns}\\{record}",
         "    {",
         "        if (!$json instanceof \\stdClass) {",
-        f'            throw \\{p.ns}\\{p.error}::badArgument($fn, $arg, "C-OPT-1", "{{$arg}} must be an object");',
+        f'            throw \\{p.ns}\\{p.error}::badArgument($fn, $arg, "{whole}", "{{$arg}} must be an object");',
         "        }",
         "        $given = get_object_vars($json);",
         f"        $unknown = array_diff_key($given, array_flip({lit(sorted(d.types[record]))}));",
@@ -183,29 +219,42 @@ def record_lines(p: Package, d: model.Domain, record: str) -> list[str]:
     ]
 
 
-# The Registry helper that types a text argument as a string (C-NORM-1): another type is a TypeError.
-ARG_TEXT = [
-    "    /** A text argument, which the function takes as a string (C-NORM-1). Another type is a TypeError. */",
-    "    public static function argText(string $fn, string $name, mixed $value): string",
-    "    {",
-    "        if (\\is_string($value)) {",
-    "            return $value;",
-    "        }",
-    "",
-    '        throw new \\TypeError("{$fn}: {$name} must be a string");',
-    "    }",
-    "",
-]
+def arg_readers(p: Package) -> list[str]:
+    """Return the argument readers: a text argument (C-NORM-1, another type is NotText) and a uf (C-NORM-9)."""
+    return [
+        "    /** A text argument, which the function takes as a string (C-NORM-1), or NotText. */",
+        "    public static function argText(string $name, mixed $value): string",
+        "    {",
+        "        if (\\is_string($value)) {",
+        "            return $value;",
+        "        }",
+        "",
+        f"        throw new \\{p.ns}\\Internal\\NotText($name);",
+        "    }",
+        "",
+        "    /** A uf argument, which is text or invalid_argument naming uf and the rule (C-NORM-9). */",
+        "    public static function argUf(string $fn, mixed $value, string $rule): string",
+        "    {",
+        "        if (\\is_string($value)) {",
+        "            return $value;",
+        "        }",
+        "",
+        f'        throw \\{p.ns}\\{p.error}::badArgument($fn, "uf", $rule, "uf must be a string");',
+        "    }",
+        "",
+    ]
 
 
 def readers(p: Package, domains: list[model.Domain]) -> str:
     """Return Readers.php: the readers the package's domains use, so a new domain touches it only for a new kind."""
     used = {helper(o) for d in domains for f in d.functions for o in f.options}
     text = any(x["type"] in TEXT_TYPES for d in domains for f in d.functions for x in f.params)
-    for d in domains:
-        for record in model.records_in(d, [x["type"] for f in d.functions for x in f.params]):
-            used |= {field_helper(t) for t in d.types[record].values()}
-    body = [*(ARG_TEXT if text else []), *(line for name in HELPERS if name in used for line in helper_lines(p, name))]
+    records = any(model.records_in(d, [x["type"] for f in d.functions for x in f.params]) for d in domains)
+    body = [
+        *(arg_readers(p) if text else []),
+        *(line for name in HELPERS if name in used for line in helper_lines(p, name)),
+        *(record_field_readers(p) if records else []),
+    ]
     return file(p, ["final class Readers", "{", *body])
 
 
@@ -262,6 +311,16 @@ def registry(p: Package, domains: list[model.Domain]) -> str:
             "    {",
             '        return self::declared()[$fn] ?? throw new \\LogicException("unknown function: {$fn}");',
             "    }",
+            "",
+            "    /** @return list<string> The names of the arguments of a function, in order. */",
+            "    public static function params(string $fn): array",
+            "    {",
+            "        $areas = [",
+            *(f"            ...{registry_class(d)}::params()," for d in domains),
+            "        ];",
+            "",
+            '        return $areas[$fn] ?? throw new \\LogicException("unknown function: {$fn}");',
+            "    }",
         ],
     )
 
@@ -294,6 +353,17 @@ def registry_area(p: Package, d: model.Domain) -> str:
             "        return [",
             *(
                 f"            {lit(f.id)} => {lit(sorted(o.name for o in f.options))},"
+                for f in sorted(d.functions, key=lambda f: f.id)
+            ),
+            "        ];",
+            "    }",
+            "",
+            "    /** @return array<string, list<string>> The names of the arguments of each function, in order. */",
+            "    public static function params(): array",
+            "    {",
+            "        return [",
+            *(
+                f"            {lit(f.id)} => {lit([x['name'] for x in f.params])},"
                 for f in sorted(d.functions, key=lambda f: f.id)
             ),
             "        ];",
@@ -370,107 +440,6 @@ def pins_area(p: Package, d: model.Domain) -> str:
             "    }",
         ],
     )
-
-
-# Tables the PHP classes read by key: one shared constant per listed column. A repeated key stops the generator.
-CODE_KEYED = ("cbo", "cfop", "classTrib", "cid10", "cnae", "nbs", "areaCodes", "municipalities", "ncm", "serviceItem")
-KEYED: dict[str, tuple[str, ...]] = {"data.banks": ("ispb", "code"), **{f"data.{t}": ("code",) for t in CODE_KEYED}}
-
-
-def row_type(table: model.RowTable) -> str:
-    """Return the PHP shape of one row, such as `string, string|null`; a cell is null where a row leaves it absent."""
-    return ", ".join(
-        ("list<string>" if model.is_list_column(table, i) else "string")
-        + ("|null" if any(r[i] is None for r in table.rows) else "")
-        for i in range(len(table.columns))
-    )
-
-
-def row_table(table: model.KeyTable | model.RowTable) -> model.RowTable:
-    """Return a table of rows; a keyed table has no columns to group by."""
-    if not isinstance(table, model.RowTable):
-        msg = "a grouped table must have rows, not a key map"
-        raise SystemExit(msg)
-    return table
-
-
-def text(cell: object) -> str:
-    """Return a cell that must hold text; a list or an absent cell cannot be a key or a grouped value."""
-    if not isinstance(cell, str):
-        msg = f"a key or grouped value must be text, got {cell!r}"
-        raise SystemExit(msg)
-    return cell
-
-
-def keyed_lines(name: str, table: model.RowTable, column: str, const: str) -> list[str]:
-    """Return one constant of a row table keyed by one of its columns, one row per key."""
-    i = table.columns.index(column)
-    rows: list[str] = []
-    seen: set[str] = set()
-    for r in table.rows:
-        if r[i] is None:
-            continue
-        key = text(r[i])
-        if key in seen:
-            msg = f"{name}: {column} {key!r} repeats; a keyed table holds one row per key"
-            raise SystemExit(msg)
-        seen.add(key)
-        rows.append(f"        {lit(key)} => {lit(r)},")
-    doc = f"    /** {table.rule}: keyed by {column}. @var array<array-key, array{{{row_type(table)}}}> */"
-    return [doc, f"    public const {const} = [", *rows, "    ];", ""]
-
-
-def table_lines(name: str, table: model.KeyTable | model.RowTable, keys: tuple[str, ...] = ()) -> list[str]:
-    """Return one contract data table as public constants; `keys` are the columns to key rows by."""
-    if isinstance(table, model.KeyTable):
-        doc = f"    /** {table.rule} */"
-        rows = [f"        {lit(k)} => {lit(v)}," for k, v in table.values.items()]
-        return [doc, f"    public const {names.upper_snake(name)} = [", *rows, "    ];", ""]
-    if keys:
-        return [
-            line
-            for n, column in enumerate(keys)
-            for line in keyed_lines(name, table, column, names.upper_snake(name if n == 0 else f"{name}_by_{column}"))
-        ]
-    doc = f"    /** {table.rule}: {', '.join(table.columns)}. @var list<array{{{row_type(table)}}}> */"
-    rows = [f"        {lit(r)}," for r in table.rows]
-    return [doc, f"    public const {names.upper_snake(name)} = [", *rows, "    ];", ""]
-
-
-def group(table: model.RowTable, by: str, value: str) -> dict[str, list[str]]:
-    """Return the values of one column under the key of another, in table order."""
-    b, v = table.columns.index(by), table.columns.index(value)
-    groups: dict[str, list[str]] = {}
-    for r in table.rows:
-        groups.setdefault(text(r[b]), []).append(text(r[v]))
-    return groups
-
-
-def grouped(d: model.Domain) -> list[tuple[str, dict[str, list[str]]]]:
-    """Return the grouped indexes of a domain: each constant's name and its values by key, in table order."""
-    if d.id == "areaCode":
-        areas = row_table(d.tables["areaCodes"])
-        return [("UFS_BY_DDD", group(areas, "ddd", "uf")), ("DDDS_BY_UF", group(areas, "uf", "ddd"))]
-    if d.id == "municipality":
-        areas = row_table(model.read_table(model.load_contract("areaCode").get("data", {})["areaCodes"]))
-        return municipality_groups(row_table(d.tables["municipalities"]), areas)
-    return []
-
-
-def municipality_groups(muni: model.RowTable, areas: model.RowTable) -> list[tuple[str, dict[str, list[str]]]]:
-    """Return the codes of each UF and of each DDD. An area code with no municipality row stops the generator."""
-    missing = sorted({text(r[0]) for r in areas.rows} - {text(r[0]) for r in muni.rows})
-    if missing:
-        msg = f"areaCodes names {missing[0]!r}, which municipalities does not have"
-        raise SystemExit(msg)
-    return [("CODES_BY_UF", group(muni, "uf", "code")), ("CODES_BY_DDD", group(areas, "ddd", "code"))]
-
-
-def group_lines(name: str, values: dict[str, list[str]]) -> list[str]:
-    """Return one grouped index as a constant: each key holds its values as a list."""
-    doc = "    /** the values of each key, in table order, grouped from the data tables */"
-    rows = [f"        {lit(k)} => {lit(v)}," for k, v in values.items()]
-    return [doc, f"    public const {name} = [", *rows, "    ];", ""]
 
 
 def data_file(p: Package, d: model.Domain) -> str:

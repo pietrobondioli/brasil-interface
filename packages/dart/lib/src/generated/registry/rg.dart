@@ -10,27 +10,34 @@ const Map<String, List<String>> rgDeclared = {
   'rg.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> rgParams = {
+  'rg.format': ['value', 'uf'],
+  'rg.generate': [],
+  'rg.isValid': ['value', 'uf'],
+  'rg.parse': ['value', 'uf'],
+};
+
 /// The entries of rg, by function id.
 final Map<String, Entry> rgEntries = {
   'rg.isValid': (a, o) {
     final checkDigit = o.read('checkDigit', true);
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'rg.isValid', 'value');
-    final arg1 = readText(a, 1, 'rg.isValid', 'uf');
+    final arg0 = readText(a, 0);
+    final arg1 = readUf(a, 1);
     return rg.isValid(arg0, arg1, checkDigit: checkDigit);
   },
   'rg.format': (a, o) {
-    final arg0 = readText(a, 0, 'rg.format', 'value');
-    final arg1 = readText(a, 1, 'rg.format', 'uf');
+    final arg0 = readText(a, 0);
+    final arg1 = readUf(a, 1);
     return rg.format(arg0, arg1);
   },
   'rg.parse': (a, o) {
-    final arg0 = readText(a, 0, 'rg.parse', 'value');
-    final arg1 = readText(a, 1, 'rg.parse', 'uf');
+    final arg0 = readText(a, 0);
+    final arg1 = readUf(a, 1);
     return rg.parse(arg0, arg1);
   },
   'rg.generate': (a, o) {
-    final uf = o.read<String?>('uf', null);
+    final uf = o.read<String?>('uf', null, 'C-NORM-9');
     final formatted = o.read('formatted', false);
     return rg.generate(uf: uf, formatted: formatted);
   },

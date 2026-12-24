@@ -271,7 +271,7 @@ func TestNilContextIsRefused(t *testing.T) {
 
 // A code that is not UTF-8 is invalid_input, and no request is sent (DEC-342).
 // TestCodeOver256IsInvalidArgumentBeforeTheTrim: 257 code points are refused, though the trim would
-// leave a code (C-NORM-8).
+// leave a code (ibge.R2).
 func TestCodeOver256IsInvalidArgumentBeforeTheTrim(t *testing.T) {
 	t.Parallel()
 	s := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, _ *http.Request) {
@@ -281,8 +281,8 @@ func TestCodeOver256IsInvalidArgumentBeforeTheTrim(t *testing.T) {
 	code := strings.Repeat(" ", 250) + "3550308"
 	_, err := ibge.GetMunicipality(context.Background(), code, apis.WithBaseUrl(s.URL))
 	var e *apis.Error
-	if !errors.As(err, &e) || e.Kind != apis.KindInvalidArgument || e.Rule != "C-NORM-8" {
-		t.Errorf("GetMunicipality(257 code points) = %v; want invalid_argument on C-NORM-8", err)
+	if !errors.As(err, &e) || e.Kind != apis.KindInvalidArgument || e.Rule != "ibge.R2" {
+		t.Errorf("GetMunicipality(257 code points) = %v; want invalid_argument on ibge.R2", err)
 	}
 }
 

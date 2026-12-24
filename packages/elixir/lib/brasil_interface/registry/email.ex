@@ -8,7 +8,7 @@ defmodule BrasilInterface.Registry.Email do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("email.isValid") do
     call = fn [value], _o -> Email.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

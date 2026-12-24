@@ -8,22 +8,26 @@ from typing import Any, Final
 from brasil_interface import cest
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "cest.format": (
         lambda a, _o: cest.format(a[0]),
+        1,
         (),
     ),
     "cest.parse": (
         lambda a, _o: cest.parse(a[0]),
+        1,
         (),
     ),
     "cest.isValid": (
         lambda a, _o: cest.is_valid(a[0]),
+        1,
         (),
     ),
     "cest.get": (
         lambda a, _o: cest.get(a[0]),
+        1,
         (),
     ),
 }

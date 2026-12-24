@@ -55,8 +55,8 @@ public class Cid10Tests
     [InlineData("A0O.0", "cid10.R1")]
     [InlineData("A!00", "cid10.R2")]
     [InlineData("A\u00A700", "cid10.R2")] // a section sign
-    [InlineData("A\u00B200", "cid10.R1")] // a superscript two is a number, so R1
-    [InlineData("\uFF21" + "00", "cid10.R1")]
+    [InlineData("A\u00B200", "cid10.R2")] // a superscript two is not an ASCII digit, so R2
+    [InlineData("\uFF21" + "00", "cid10.R2")]
     public void FormatAndParseNameTheRuleTheValueBreaks(string value, string rule)
     {
         Assert.Equal(rule, Thrown(() => Cid10.Format(value)).Rule);

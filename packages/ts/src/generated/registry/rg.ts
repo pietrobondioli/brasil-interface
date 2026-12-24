@@ -4,18 +4,22 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "rg.isValid": {
+    params: 2,
     options: ["checkDigit"],
     call: (a, o) => rg.isValid(a[0] as string, a[1] as string, o as rg.IsValidOptions),
   },
   "rg.format": {
+    params: 2,
     options: [],
     call: (a) => rg.format(a[0] as string, a[1] as string),
   },
   "rg.parse": {
+    params: 2,
     options: [],
     call: (a) => rg.parse(a[0] as string, a[1] as string),
   },
   "rg.generate": {
+    params: 0,
     options: ["uf", "formatted"],
     call: (_a, o) => rg.generate(o as rg.GenerateOptions),
   },

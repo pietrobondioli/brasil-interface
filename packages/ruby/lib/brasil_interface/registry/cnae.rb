@@ -4,9 +4,9 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "cnae.format" => [->(args, _opts) { Cnae.public_send(:format, *args) }, %w[]],
-    "cnae.parse" => [->(args, _opts) { Cnae.public_send(:parse, *args) }, %w[]],
-    "cnae.get" => [->(args, _opts) { Cnae.public_send(:get, *args) }, %w[]],
-    "cnae.isValid" => [->(args, _opts) { Cnae.public_send(:valid?, *args) }, %w[]]
+    "cnae.format" => [->(args, _opts) { Cnae.public_send(:format, *args) }, 1, %w[]],
+    "cnae.parse" => [->(args, _opts) { Cnae.public_send(:parse, *args) }, 1, %w[]],
+    "cnae.get" => [->(args, _opts) { Cnae.public_send(:get, *args) }, 1, %w[]],
+    "cnae.isValid" => [->(args, _opts) { Cnae.public_send(:valid?, *args) }, 1, %w[]]
   })
 end

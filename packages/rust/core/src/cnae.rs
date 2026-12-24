@@ -14,8 +14,6 @@ use crate::generated_cnae_cnae::CNAE_CNAE;
 use crate::norm::{bounded, mask};
 
 const MASK: &str = "dddd-d/dd";
-/// The ASCII symbols that are not the hyphen and the slash (`cnae.R6`, step 1).
-const SYMBOLS: &str = "!\"#$%&'()*+,.:;<=>?@[\\]^_`{|}~";
 
 /// Result of [`get`] (`cnae.R4`).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -40,21 +38,22 @@ fn digits(value: &str) -> Option<String> {
     digits.chars().all(|c| c.is_ascii_digit()).then_some(digits)
 }
 
-/// The rule a bad value breaks, in the order of `cnae.R6` (DEC-211): a symbol, then a non-digit,
-/// then the printed form, then the count.
+/// The rule a bad value breaks, in the order of `cnae.R6` (DEC-211): a symbol (anything but an
+/// ASCII letter or digit, the hyphen and the slash), then a letter, then the printed form, then the
+/// count.
 fn rule(value: &str) -> &'static str {
     let Some(trimmed) = bounded(value) else {
         return "cnae.R1";
     };
-    let s: String = trimmed.chars().filter(|&c| c != ' ').collect();
-    if s.chars().any(|c| SYMBOLS.contains(c)) {
-        "cnae.R3"
-    } else if s
-        .chars()
-        .any(|c| !(c.is_ascii_digit() || c == '-' || c == '/'))
+    let s: Vec<char> = trimmed.chars().filter(|&c| c != ' ').collect();
+    let hyphen_or_slash = |c: &char| matches!(c, '-' | '/');
+    if s.iter()
+        .any(|c| !(c.is_ascii_alphanumeric() || hyphen_or_slash(c)))
     {
+        "cnae.R3"
+    } else if s.iter().any(char::is_ascii_alphabetic) {
         "cnae.R1"
-    } else if s.contains(['-', '/']) {
+    } else if s.iter().any(hyphen_or_slash) {
         "cnae.R3"
     } else {
         "cnae.R1"
@@ -176,9 +175,9 @@ mod tests {
             ("4929-9-02", "cnae.R3"),
             ("4929-9/0", "cnae.R3"),
             ("4929x02", "cnae.R1"),
-            ("4929É02", "cnae.R1"),
-            ("４９２９９０２", "cnae.R1"),
-            ("4929\n902", "cnae.R1"),
+            ("4929É02", "cnae.R3"),
+            ("４９２９９０２", "cnae.R3"),
+            ("4929\n902", "cnae.R3"),
             ("492990", "cnae.R1"),
             ("", "cnae.R1"),
         ] {

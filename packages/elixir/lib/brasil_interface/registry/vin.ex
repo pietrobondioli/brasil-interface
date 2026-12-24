@@ -8,7 +8,7 @@ defmodule BrasilInterface.Registry.Vin do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("vin.isValid") do
     call = fn [value], o -> Vin.valid?(value, o) end
-    {:ok, {call, [mode: [:permissive, :strict]]}}
+    {:ok, {call, 1, [mode: [:permissive, :strict]]}}
   end
 
   def fetch(_id), do: :error

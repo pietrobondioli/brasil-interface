@@ -175,7 +175,7 @@ public static class Currency
     public static string ConvertToWords(string? value, ConvertToWordsOptions? options)
     {
         const string fn = "currency.convertToWords";
-        Options.Require(options, fn);
+        options ??= new ConvertToWordsOptions();
         Parts amount = AmountOf(fn, value);
         if (amount.Whole.Length > MaxDigits)
         {

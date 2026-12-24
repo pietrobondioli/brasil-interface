@@ -13,6 +13,16 @@ const Map<String, List<String>> licensePlateDeclared = {
   'licensePlate.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> licensePlateParams = {
+  'licensePlate.convertToMercosul': ['value'],
+  'licensePlate.format': ['value'],
+  'licensePlate.generate': [],
+  'licensePlate.getFormat': ['value'],
+  'licensePlate.isValid': ['value'],
+  'licensePlate.parse': ['value'],
+};
+
 Map<String, Object?> _jsonLicensePlateFormat(
   license_plate.LicensePlateFormat r,
 ) => {'format': r.format};
@@ -20,12 +30,11 @@ Map<String, Object?> _jsonLicensePlateFormat(
 /// The entries of licensePlate, by function id.
 final Map<String, Entry> licensePlateEntries = {
   'licensePlate.isValid': (a, o) {
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'licensePlate.isValid', 'value');
+    final arg0 = readText(a, 0);
     return license_plate.isValid(arg0);
   },
   'licensePlate.format': (a, o) {
-    final arg0 = readText(a, 0, 'licensePlate.format', 'value');
+    final arg0 = readText(a, 0);
     return license_plate.format(arg0);
   },
   'licensePlate.generate': (a, o) {
@@ -37,7 +46,7 @@ final Map<String, Entry> licensePlateEntries = {
       throw badArgument(
         'licensePlate.generate',
         'plateFormat',
-        'licensePlate.R13',
+        'C-OPT-2',
         'plateFormat is not mercosul or legacy',
       );
     }
@@ -50,16 +59,16 @@ final Map<String, Entry> licensePlateEntries = {
     );
   },
   'licensePlate.getFormat': (a, o) {
-    final arg0 = readText(a, 0, 'licensePlate.getFormat', 'value');
+    final arg0 = readText(a, 0);
     final result = license_plate.getFormat(arg0);
     return _jsonLicensePlateFormat(result);
   },
   'licensePlate.convertToMercosul': (a, o) {
-    final arg0 = readText(a, 0, 'licensePlate.convertToMercosul', 'value');
+    final arg0 = readText(a, 0);
     return license_plate.convertToMercosul(arg0);
   },
   'licensePlate.parse': (a, o) {
-    final arg0 = readText(a, 0, 'licensePlate.parse', 'value');
+    final arg0 = readText(a, 0);
     return license_plate.parse(arg0);
   },
 };

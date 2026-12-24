@@ -8,17 +8,22 @@ const Map<String, List<String>> pixKeyDeclared = {
   'pixKey.isValid': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> pixKeyParams = {
+  'pixKey.getInfo': ['value'],
+  'pixKey.isValid': ['value'],
+};
+
 Map<String, Object?> _jsonPixKeyInfo(pix_key.PixKeyInfo r) => {'type': r.type};
 
 /// The entries of pixKey, by function id.
 final Map<String, Entry> pixKeyEntries = {
   'pixKey.isValid': (a, o) {
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'pixKey.isValid', 'value');
+    final arg0 = readText(a, 0);
     return pix_key.isValid(arg0);
   },
   'pixKey.getInfo': (a, o) {
-    final arg0 = readText(a, 0, 'pixKey.getInfo', 'value');
+    final arg0 = readText(a, 0);
     final result = pix_key.getInfo(arg0);
     return _jsonPixKeyInfo(result);
   },

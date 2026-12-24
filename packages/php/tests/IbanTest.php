@@ -66,24 +66,26 @@ final class IbanTest extends TestCase
         self::assertSame(self::VALID, Iban::parse('BR18 0036 0305 0000 1000 9795 493C 1'));
     }
 
-    /** @return iterable<string, array{string}> */
+    /** @return iterable<string, array{string, string}> */
     public static function wrongShapes(): iterable
     {
-        yield 'another country' => ['PT1800360305000010009795493C1'];
-        yield 'too short' => ['BR1800360305000010009795493'];
-        yield 'empty' => [''];
+        yield 'another country' => ['PT1800360305000010009795493C1', 'iban.R2'];
+        yield 'too short' => ['BR1800360305000010009795493', 'iban.R1'];
+        yield 'empty' => ['', 'iban.R1'];
+        yield 'over the cap' => ['BR' . str_repeat('1', 255), 'iban.R1'];
+        yield 'a symbol in the last place' => ['BR1800360305000010009795493C!', 'iban.R9'];
     }
 
     #[DataProvider('wrongShapes')]
-    public function testFormatParseAndGetInfoRaiseInvalidInputNamingIbanR1(string $value): void
+    public function testFormatParseAndGetInfoRaiseInvalidInputWithTheRuleOfTheFailedCheck(string $value, string $rule): void
     {
-        $this->expectInvalidInput('iban.format', fn() => Iban::format($value));
-        $this->expectInvalidInput('iban.parse', fn() => Iban::parse($value));
-        $this->expectInvalidInput('iban.getInfo', fn() => Iban::getInfo($value));
+        $this->expectInvalidInput('iban.format', $rule, fn() => Iban::format($value));
+        $this->expectInvalidInput('iban.parse', $rule, fn() => Iban::parse($value));
+        $this->expectInvalidInput('iban.getInfo', $rule, fn() => Iban::getInfo($value));
     }
 
     /** @param \Closure(): mixed $call */
-    private function expectInvalidInput(string $fn, \Closure $call): void
+    private function expectInvalidInput(string $fn, string $rule, \Closure $call): void
     {
         try {
             $call();
@@ -91,7 +93,7 @@ final class IbanTest extends TestCase
         } catch (BrasilInterfaceException $e) {
             self::assertSame(ErrorKind::InvalidInput, $e->kind);
             self::assertSame($fn, $e->function);
-            self::assertSame('iban.R1', $e->rule);
+            self::assertSame($rule, $e->rule);
         }
     }
 

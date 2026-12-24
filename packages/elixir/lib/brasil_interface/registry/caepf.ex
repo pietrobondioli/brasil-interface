@@ -8,17 +8,17 @@ defmodule BrasilInterface.Registry.Caepf do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("caepf.isValid") do
     call = fn [value], _o -> Caepf.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("caepf.format") do
     call = fn [value], _o -> Caepf.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("caepf.parse") do
     call = fn [value], _o -> Caepf.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

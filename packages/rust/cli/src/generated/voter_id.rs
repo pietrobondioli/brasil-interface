@@ -109,12 +109,12 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_voter_id_is_valid(request: &Request) -> Result<Value, Failure> {
-    let value = request.text(0)?;
     let mode = match request.choice("mode", "permissive")? {
         "permissive" => voter_id::Mode::Permissive,
         "strict" => voter_id::Mode::Strict,
         other => return Err(request.bad_choice("mode", other)),
     };
+    let value = request.text(0)?;
     let options = voter_id::IsValidOptions { mode };
     let result = voter_id::is_valid_with(value, options);
     Ok(Value::from(result))

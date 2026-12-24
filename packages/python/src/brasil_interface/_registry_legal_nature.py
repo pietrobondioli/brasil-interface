@@ -8,38 +8,46 @@ from typing import Any, Final
 from brasil_interface import legal_nature
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "legalNature.isValid": (
         lambda a, _o: legal_nature.is_valid(a[0]),
+        1,
         (),
     ),
     "legalNature.format": (
         lambda a, _o: legal_nature.format(a[0]),
+        1,
         (),
     ),
     "legalNature.parse": (
         lambda a, _o: legal_nature.parse(a[0]),
+        1,
         (),
     ),
     "legalNature.generate": (
         lambda _a, _o: legal_nature.generate(),
+        0,
         (),
     ),
     "legalNature.get": (
         lambda a, _o: legal_nature.get(a[0]),
+        1,
         (),
     ),
     "legalNature.getDescription": (
         lambda a, _o: legal_nature.get_description(a[0]),
+        1,
         (),
     ),
     "legalNature.list": (
         lambda _a, _o: legal_nature.list(),
+        0,
         (),
     ),
     "legalNature.listByCategory": (
         lambda a, _o: legal_nature.list_by_category(a[0]),
+        1,
         (),
     ),
 }

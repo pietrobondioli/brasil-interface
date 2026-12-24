@@ -19,7 +19,7 @@ class ApisIbgeTest < Minitest::Test
   def test_a_code_over_256_code_points_is_invalid_argument_before_the_trim_and_any_request
     requests = with_reply(ok("{}")) do |seen|
       error = assert_raises(BrasilInterface::ApiError) { Ibge.get_municipality(" " * 250 + "3550308") }
-      assert_equal [:invalid_argument, "C-NORM-8", "code"], [error.kind, error.rule, error.field]
+      assert_equal [:invalid_argument, "ibge.R2", "code"], [error.kind, error.rule, error.field]
       seen
     end
 

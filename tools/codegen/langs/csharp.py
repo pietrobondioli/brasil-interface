@@ -40,6 +40,8 @@ PACKAGES = {
 SCALARS = {"string": "string", "bool": "bool", "decimal": "string", "date": "string", "uf": "string", "int": "long"}
 CLIENT_OPTIONS = "ClientOptions"
 CLIENT_KEYS = {"baseUrl", "timeout", "userAgent"}
+# The rule of a uf argument or option that is not text: C-NORM-9 (DEC-333), or the domain's own.
+UF_RULES = {"state": "state.R5"}
 
 
 def owner(d: model.Domain) -> str:
@@ -93,6 +95,8 @@ def option_init(o: model.Option) -> str:
         return f'{prop} = Args.Flag(r, "{o.name}", {str(o.default).lower()})'
     if o.enum_values:
         return f'{prop} = Args.Choice<{names.pascal(o.name)}>(r, "{o.name}", "{o.default}")'
+    if o.name == "uf":
+        return f'{prop} = Args.Text(r, "uf", "C-NORM-9")'
     if o.type == "int":
         return f'{prop} = Args.Seconds(r, "{o.name}", {o.default})'
     if o.name == "baseUrl":
@@ -101,26 +105,38 @@ def option_init(o: model.Option) -> str:
     return f'{prop} = Args.Text(r, "{o.name}")'
 
 
-def argument(t: str, i: int) -> str:
-    """Return the expression that reads argument i."""
-    record = model.record_name(t)
+def argument(d: model.Domain, x: model.Param, i: int) -> str:
+    """Return the expression that reads argument i. A uf that is not text gives the rule of its domain (DEC-333)."""
+    record = model.record_name(x["type"])
     if record is not None:
         return f"Args.Record<{record}>(r, {i})"
-    return f"Args.{'Whole' if t == 'int' else 'Str'}(r, {i})"
-
-
-def call(p: Package, d: model.Domain, f: model.Function) -> str:
-    """Return the library call for one request: the arguments by position, then the options record."""
-    args = [argument(x["type"], i) for i, x in enumerate(f.params)]
-    if f.options:
-        args.append(f"new {options_type(p, d, f)} {{ {', '.join(option_init(o) for o in f.options)} }}")
-    return f"{owner(d)}.{method(p, f)}({', '.join(args)})"
+    if x["name"] == "uf":
+        return f'Args.UfArg(r, {i}, "{UF_RULES.get(d.id, "C-NORM-9")}")'
+    return f"Args.{'Whole' if x['type'] == 'int' else 'Str'}(r, {i})"
 
 
 def entry(p: Package, d: model.Domain, f: model.Function) -> str:
-    """Return the registry line of one function."""
-    lam = f"async r => await {call(p, d, f)}.ConfigureAwait(false)" if p.is_async else f"r => {call(p, d, f)}"
-    return f'            ["{f.id}"] = {lam},'
+    """Return the registry entry of one function. The options are read before the arguments (DEC-331)."""
+    args = [argument(d, x, i) for i, x in enumerate(f.params)]
+    setup: list[str] = []
+    if f.options:
+        setup = [f"var options = new {options_type(p, d, f)} {{ {', '.join(option_init(o) for o in f.options)} }};"]
+        args.append("options")
+    invoke = f"{owner(d)}.{method(p, f)}({', '.join(args)})"
+    if p.is_async:
+        invoke = f"await {invoke}.ConfigureAwait(false)"
+    head = "async r" if p.is_async else "r"
+    if not setup:
+        return f'            ["{f.id}"] = {head} => {invoke},'
+    return "\n".join(
+        [
+            f'            ["{f.id}"] = {head} =>',
+            "            {",
+            *(f"                {line}" for line in setup),
+            f"                return {invoke};",
+            "            },",
+        ]
+    )
 
 
 def pins(p: Package, d: model.Domain, f: model.Function) -> list[tuple[str, str]]:
@@ -154,6 +170,22 @@ def declared_options(functions: list[tuple[model.Domain, model.Function]]) -> li
     ]
 
 
+def param_names(functions: list[tuple[model.Domain, model.Function]]) -> list[str]:
+    """Return the arguments of each function, in order, sorted by id."""
+    return [
+        "    // The arguments of each function, in order.",
+        "    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =",
+        "        new Dictionary<string, IReadOnlyList<string>>",
+        "        {",
+        *(
+            f"            [{cs_value(f.id)}] = {cs_value([x['name'] for x in f.params])},"
+            for _, f in sorted(functions, key=lambda pair: pair[1].id)
+        ),
+        "        };",
+        "",
+    ]
+
+
 def args_lines(items: list[str]) -> list[str]:
     """Return one argument per line, with a comma after each but the last."""
     return [f"            {x}{',' if i < len(items) - 1 else ''}" for i, x in enumerate(items)]
@@ -179,6 +211,7 @@ def area_registry(p: Package, d: model.Domain) -> str:
         f"internal static class {owner(d)}Registry",
         "{",
         *declared_options(functions),
+        *param_names(functions),
         f"    internal static readonly IReadOnlyDictionary<string, Func<JsonElement, {result}>> Calls =",
         f"        new Dictionary<string, Func<JsonElement, {result}>>",
         "        {",
@@ -238,6 +271,12 @@ def index_file(p: Package, areas: list[model.Domain]) -> str:
         "    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> DeclaredOptions =",
         "        Merge<IReadOnlyList<string>>(",
         *args_lines([f"{owner(d)}Registry.DeclaredOptions" for d in areas]),
+        "        );",
+        "",
+        "    // The arguments of each function, in order.",
+        "    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =",
+        "        Merge<IReadOnlyList<string>>(",
+        *args_lines([f"{owner(d)}Registry.Params" for d in areas]),
         "        );",
         "",
         f"    internal static readonly IReadOnlyDictionary<string, Func<JsonElement, {result}>> Calls =",

@@ -23,7 +23,17 @@ final class Respond
                 throw new \LogicException('malformed request');
             }
 
-            return ['returns' => Registry::call($fn, $args, self::optionsOf($fn, $req))];
+            $params = Registry::params($fn);
+            if (\count($args) > \count($params)) {
+                $counts = \sprintf('%d arguments, got %d', \count($params), \count($args));
+
+                return ['refused' => "{$fn} takes {$counts}"];
+            }
+            $args = \array_values(\array_map(static fn(mixed $arg): mixed => self::whole($arg), $args));
+
+            return ['returns' => self::send($fn, $args, self::optionsOf($fn, $req), [])];
+        } catch (NotText $e) {
+            return ['refused' => $e->getMessage()];
         } catch (BrasilInterfaceApiException $e) {
             $error = [
                 'kind' => $e->kind->value,
@@ -42,15 +52,58 @@ final class Respond
         }
     }
 
+    /** A whole float (2.0, 1e20) as the integer, held at the ends of the int range (DEC-336). Other values stay. */
+    private static function whole(mixed $value): mixed
+    {
+        if (!\is_float($value) || \floor($value) !== $value) {
+            return $value;
+        }
+
+        return match (true) {
+            $value >= 2.0 ** 63 => PHP_INT_MAX,
+            $value <= -(2.0 ** 63) => PHP_INT_MIN,
+            default => (int) $value,
+        };
+    }
+
     /**
-     * The options of a request (C-OPT-1): an object whose keys the function declares. A missing `options` is {}. A
-     * list, a string, a number or null is invalid_argument naming `options`; an undeclared key names itself.
+     * The call. An argument that is not text goes as the empty text, which every function refuses, so an error of an option
+     * or of another argument still comes first (C-SIG-12). When there is none, the request is refused with NotText.
+     *
+     * @param list<mixed> $args
+     * @param array<array-key, mixed> $options
+     * @param list<string> $unsent the names of the arguments that are not text
+     */
+    private static function send(string $fn, array $args, array $options, array $unsent): mixed
+    {
+        try {
+            $value = Registry::call($fn, $args, $options);
+        } catch (NotText $e) {
+            $names = \array_slice(Registry::params($fn), 0, \count($args));
+            $empty = static fn(mixed $arg, string $name): mixed => $name === $e->name ? '' : $arg;
+            $args = \array_map($empty, $args, $names);
+
+            return self::send($fn, $args, $options, [...$unsent, $e->name]);
+        } catch (BrasilInterfaceApiException $e) {
+            if ($unsent === [] || ($e->field !== null && !\in_array($e->field, $unsent, true))) {
+                throw $e;
+            }
+            $value = null;
+        }
+
+        return $unsent === [] ? $value : throw new NotText($unsent[0]);
+    }
+
+    /**
+     * The options of a request (C-OPT-1): an object whose keys the function declares. A missing or null `options` is {},
+     * a list, a string or a number is invalid_argument naming `options`, and an undeclared key names itself. A null option
+     * value is not given (DEC-334), so it is dropped after the key check: an undeclared key with null is still C-OPT-1.
      *
      * @return array<array-key, mixed>
      */
     private static function optionsOf(string $fn, \stdClass $req): array
     {
-        if (!\property_exists($req, 'options')) {
+        if (!\property_exists($req, 'options') || $req->options === null) {
             return [];
         }
         $options = $req->options;
@@ -64,6 +117,6 @@ final class Respond
             }
         }
 
-        return $given;
+        return \array_filter($given, static fn(mixed $value): bool => $value !== null);
     }
 }

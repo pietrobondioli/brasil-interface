@@ -8,7 +8,8 @@ module BrasilInterface
     # A CFOP code, as get gives it (C-NULL-1). The direction and destination follow the first digit (cfop.R4).
     CfopInfo = Data.define(:code, :description, :direction, :destination)
 
-    SHAPE = Normalise::Shape.new(rule: "cfop.R1", separators: ". ", pattern: /\A[0-9]{4}\z/, upper: false)
+    SHAPE = Normalise::Shape.new(rule: "cfop.R1", separators: ". ", pattern: /\A[0-9]{4}\z/, upper: false,
+      steps: Normalise::Steps.new(symbol: "cfop.R2", alphabet: "cfop.R1", length: "cfop.R1", chars: /[0-9]/))
     MASK = "d.ddd"
 
     module_function
@@ -20,12 +21,12 @@ module BrasilInterface
 
     # Return the code in the X.XXX form (cfop.R6). Raises invalid_input for a value of the wrong shape.
     def format(value)
-      Digits.mask(MASK, Normalise.canonical!("cfop.format", value, SHAPE, broken_rule(value)))
+      Digits.mask(MASK, Normalise.canonical!("cfop.format", value, SHAPE))
     end
 
     # Return the 4-digit canonical form (cfop.R7). Does not check the table (C-SIG-2).
     def parse(value)
-      Normalise.canonical!("cfop.parse", value, SHAPE, broken_rule(value))
+      Normalise.canonical!("cfop.parse", value, SHAPE)
     end
 
     # Return the record of a code, or nil when the value is not one of the 619 codes (C-NULL-1). Never raises.
@@ -35,16 +36,6 @@ module BrasilInterface
       row && CfopInfo.new(code: row[0], description: row[1], direction: row[2], destination: row[3])
     end
 
-    # The rule a value that is not a CFOP breaks: cfop.R1 for the length, a letter or a value that is not text (C-NORM-8),
-    # cfop.R2 for another symbol.
-    def broken_rule(value)
-      s = Normalise.bounded(value)
-      return "cfop.R1" if s.nil?
-
-      s.delete(SHAPE.separators).match?(/[^\p{L}\p{N}]/) ? "cfop.R2" : "cfop.R1"
-    end
-
-    private_class_method :broken_rule
     private_constant :SHAPE, :MASK
   end
 end

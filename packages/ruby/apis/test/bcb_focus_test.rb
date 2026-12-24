@@ -18,7 +18,7 @@ class ApisBcbFocusTest < Minitest::Test
   end
 
   def test_an_indicator_over_256_code_points_is_invalid_argument_and_a_lone_surrogate_invalid_input_before_any_request
-    [["x" * 257, :invalid_argument, "C-NORM-8"], ["I\xED\xA0\x80PCA", :invalid_input, "bcbFocus.R1"]].each do |indicator, kind, rule|
+    [["x" * 257, :invalid_argument, "bcbFocus.R1"], ["I\xED\xA0\x80PCA", :invalid_input, "bcbFocus.R1"]].each do |indicator, kind, rule|
       requests = with_reply(ok("{}")) do |seen|
         error = assert_raises(BrasilInterface::ApiError) { BrasilInterface::BcbFocus.get_expectations(indicator) }
         assert_equal [kind, "bcbFocus.getExpectations", rule, "indicator"], [error.kind, error.function, error.rule, error.field]

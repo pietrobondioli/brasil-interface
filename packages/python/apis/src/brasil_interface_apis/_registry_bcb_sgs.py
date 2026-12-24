@@ -8,22 +8,26 @@ from typing import Any, Final
 from brasil_interface_apis import bcb_sgs
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "bcbSgs.getSeries": (
         lambda a, o: bcb_sgs.get_series(a[0], a[1], a[2], **o),
+        3,
         ("baseUrl", "timeout", "userAgent"),
     ),
     "bcbSgs.selic": (
         lambda a, o: bcb_sgs.selic(a[0], a[1], **o),
+        2,
         ("baseUrl", "timeout", "userAgent"),
     ),
     "bcbSgs.ipca": (
         lambda a, o: bcb_sgs.ipca(a[0], a[1], **o),
+        2,
         ("baseUrl", "timeout", "userAgent"),
     ),
     "bcbSgs.cdi": (
         lambda a, o: bcb_sgs.cdi(a[0], a[1], **o),
+        2,
         ("baseUrl", "timeout", "userAgent"),
     ),
 }

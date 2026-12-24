@@ -59,7 +59,7 @@ internal static class Text
     {
         if (!WithinCap(value))
         {
-            throw BrasilInterfaceApiException.BadArgument(fn, "code", "C-NORM-8", "code is over 256 code points");
+            throw BrasilInterfaceApiException.BadArgument(fn, "code", "ibge.R2", "code is over 256 code points");
         }
 
         if (value is null || !WellFormed(value))

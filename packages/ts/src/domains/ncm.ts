@@ -8,13 +8,12 @@ const SHAPE: Shape = { separators: ". ", upper: false, pattern: /^[0-9]{8}$/u, r
 const R3 = "ncm.R3";
 /** The printed places of the dots in NNNN.NN.NN, counted in characters. */
 const PRINTED_DOTS = [4, 7];
-const CODE_LENGTH = 8;
 
 const ITEMS: ReadonlySet<string> = new Set(rows.map(([code]) => code));
 
 /**
- * Whether a dot of a complete code (eight characters once the spaces and dots are removed) is outside its
- * printed places (R3). A value of another length is judged by its length (R1). Spaces do not count.
+ * Whether a dot of a complete code (eight digits once the spaces and dots are removed) is outside its
+ * printed places (R3). Any other value is judged by R1, which comes first. Spaces do not count.
  */
 function dotOutOfPlace(value: unknown): boolean {
   const text = bounded(value);
@@ -23,7 +22,7 @@ function dotOutOfPlace(value: unknown): boolean {
   }
   const chars = [...text.split(" ").join("")];
   const dots = chars.flatMap((c, i) => (c === "." ? [i] : []));
-  const complete = chars.length - dots.length === CODE_LENGTH;
+  const complete = canonical(value, SHAPE) !== undefined;
   const printed =
     dots.length === PRINTED_DOTS.length && dots.every((at, n) => at === PRINTED_DOTS[n]);
   return complete && dots.length > 0 && !printed;

@@ -23,7 +23,7 @@ class ApisCepTest < Minitest::Test
   def test_a_city_over_256_code_points_is_invalid_input_before_any_request
     requests = with_reply(ok("[]")) do |seen|
       error = assert_raises(ApiError) { Cep.get_info_by_address("SP", "x" * 257, "Paulista") }
-      assert_equal [:invalid_input, "C-NORM-8", "city"], [error.kind, error.rule, error.field]
+      assert_equal [:invalid_input, "cep.R13", "city"], [error.kind, error.rule, error.field]
       seen
     end
 
@@ -33,13 +33,13 @@ class ApisCepTest < Minitest::Test
   def test_an_unknown_provider_is_invalid_argument_before_any_request
     error = with_reply(ok("{}")) { assert_raises(ApiError) { Cep.get_address_info("01001000", provider: :cepAberto) } }
 
-    assert_equal [:invalid_argument, "provider", "cep.R23"], [error.kind, error.field, error.rule]
+    assert_equal [:invalid_argument, "provider", "C-OPT-2"], [error.kind, error.field, error.rule]
   end
 
   def test_a_provider_given_as_a_string_is_invalid_argument_even_when_it_is_a_provider
     error = with_reply(ok("{}")) { assert_raises(ApiError) { Cep.get_address_info("01001000", provider: "brasilApi") } }
 
-    assert_equal [:invalid_argument, "provider", "cep.R23"], [error.kind, error.field, error.rule]
+    assert_equal [:invalid_argument, "provider", "C-OPT-2"], [error.kind, error.field, error.rule]
   end
 
   def test_a_city_or_street_that_is_not_valid_text_is_invalid_input_before_any_request

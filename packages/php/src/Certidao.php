@@ -6,6 +6,7 @@ namespace BrasilInterface;
 
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Steps;
 
 /**
  * Codigo Nacional de Matricula (CNM), 16 digits shown `CCCCCC.L.NNNNNNN-DD` (certidao.R1 to R4). There is no isValid:
@@ -16,8 +17,6 @@ final class Certidao
     private const SEPARATORS = '';
     private const PATTERN = '/\A[0-9]{16}\z/';
     private const MASK = 'dddddd.d.ddddddd-dd';
-    /** The rule of each failed check (C-ERR-3): a symbol is certidao.R2, a letter, a non-ASCII digit or a length certidao.R1. */
-    private const RULES = ['length' => 'certidao.R1', 'mark' => 'certidao.R2', 'letter' => 'certidao.R1', 'shape' => 'certidao.R1'];
 
     /**
      * Formats as `CCCCCC.L.NNNNNNN-DD`. Checks the shape and the book only, not the check digits.
@@ -63,13 +62,7 @@ final class Certidao
     private static function canonical(string $fn, string $value): string
     {
         $text = self::unmask($value);
-        $s = Normalise::canonical($text, self::SEPARATORS, self::PATTERN)
-            ?? throw new BrasilInterfaceException(
-                ErrorKind::InvalidInput,
-                $fn,
-                "{$fn}: value has the wrong shape",
-                rule: self::RULES[Normalise::failedCheck($text, self::SEPARATORS, '0-9', 16)],
-            );
+        $s = Normalise::canonicalOrThrow($fn, $text, self::SEPARATORS, self::PATTERN, 'certidao.R1', steps: new Steps('certidao.R2', 'certidao.R1', 'certidao.R1', size: 16));
         if ($s[6] !== '2' && $s[6] !== '3') {
             throw new BrasilInterfaceException(ErrorKind::InvalidInput, $fn, "{$fn}: the book is not 2 or 3", rule: 'certidao.R3');
         }

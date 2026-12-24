@@ -89,7 +89,13 @@ defmodule BrasilInterface.Cnpj do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, ~r/\A[0-9A-Z]{12}[0-9]{2}\z/, "cnpj.R1")
+    do:
+      Normalise.canonical(function, value, @separators, ~r/\A[0-9A-Z]{12}[0-9]{2}\z/, "cnpj.R1",
+        symbol: "cnpj.R2",
+        alphabet: "cnpj.R1",
+        length: "cnpj.R1",
+        chars: "0-9A-Z"
+      )
 
   defp check_digits(function, s) do
     case wrong_digit_rule(s) do

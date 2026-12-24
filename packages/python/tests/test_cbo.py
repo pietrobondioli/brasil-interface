@@ -37,20 +37,21 @@ def test_formats_the_printed_mask_without_checking_the_list() -> None:
     assert cbo.format("010106") == "0101-06"
 
 
-@pytest.mark.parametrize("value", ["0101.05", "010-105", "01010-5", "010105-", "0101\n05", "01.A"])
+@pytest.mark.parametrize(
+    "value",
+    ["0101.05", "010-105", "01010-5", "010105-", "0101\n05", "01.A", FULLWIDTH, "010105\u00e9"],
+)
 def test_refuses_a_symbol_with_cbo_r2(value: str) -> None:
-    """A dot, a misplaced hyphen or another symbol is cbo.R2."""
+    """A dot, a misplaced hyphen or another symbol, non-ASCII included, is cbo.R2."""
     assert _rule(lambda: cbo.parse(value)) == "cbo.R2"
 
 
 @pytest.mark.parametrize(
     "value",
-    ["01010", "0101050", "0101-5", "0101O5", FULLWIDTH, "010105\u00e9", "", "   "],
+    ["01010", "0101050", "0101-5", "0101O5", "", "   "],
 )
-def test_refuses_a_wrong_length_or_a_letter_or_a_digit_outside_ascii_with_cbo_r1(
-    value: str,
-) -> None:
-    """A wrong length, a letter, a non-ASCII digit or an accent is cbo.R1."""
+def test_refuses_a_wrong_length_or_a_letter_with_cbo_r1(value: str) -> None:
+    """A wrong length or an ASCII letter is cbo.R1."""
     assert _rule(lambda: cbo.format(value)) == "cbo.R1"
 
 

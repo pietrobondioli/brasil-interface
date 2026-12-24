@@ -730,7 +730,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R1"
         }
       },
       "rules": [
@@ -749,7 +750,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R2"
         }
       },
       "rules": [
@@ -768,7 +770,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R1"
         }
       },
       "rules": [
@@ -836,7 +839,8 @@
       "args": [],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-2"
         }
       },
       "rules": [
@@ -856,7 +860,8 @@
       "args": [],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-1"
         }
       },
       "rules": [
@@ -1001,7 +1006,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R2"
         }
       },
       "rules": [
@@ -1020,7 +1026,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R1"
         }
       },
       "rules": [
@@ -1039,7 +1046,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R1"
         }
       },
       "rules": [
@@ -1058,7 +1066,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R1"
         }
       },
       "rules": [
@@ -1077,7 +1086,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R2"
         }
       },
       "rules": [
@@ -1139,7 +1149,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R2"
         }
       },
       "rules": [
@@ -1161,7 +1172,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R2"
         }
       },
       "rules": [
@@ -1223,7 +1235,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R1"
         }
       },
       "rules": [
@@ -1245,7 +1258,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R1"
         }
       },
       "rules": [
@@ -1267,7 +1281,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R1"
         }
       },
       "rules": [
@@ -1289,7 +1304,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R2"
         }
       },
       "rules": [
@@ -1309,7 +1325,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R1"
         }
       },
       "rules": [
@@ -1436,7 +1453,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_check_digit"
+          "kind": "invalid_check_digit",
+          "rule": "legalProcess.R4"
         }
       },
       "rules": [
@@ -1456,7 +1474,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_check_digit"
+          "kind": "invalid_check_digit",
+          "rule": "legalProcess.R4"
         }
       },
       "rules": [
@@ -1475,7 +1494,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_check_digit"
+          "kind": "invalid_check_digit",
+          "rule": "legalProcess.R4"
         }
       },
       "rules": [
@@ -1498,7 +1518,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R1"
         }
       },
       "rules": [
@@ -1518,7 +1539,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R2"
         }
       },
       "rules": [
@@ -1538,7 +1560,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R1"
         }
       },
       "rules": [
@@ -1558,7 +1581,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R1"
         }
       },
       "rules": [
@@ -1606,7 +1630,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R2"
         }
       },
       "rules": [
@@ -1629,7 +1654,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R2"
         }
       },
       "rules": [
@@ -1679,7 +1705,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R1"
         }
       },
       "rules": [
@@ -1702,7 +1729,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R1"
         }
       },
       "rules": [
@@ -1725,7 +1753,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "legalProcess.R1"
         }
       },
       "rules": [
@@ -1767,6 +1796,106 @@
       "tags": [
         "segment-not-in-table"
       ]
+    },
+    {
+      "id": "legalProcess.parse.0023",
+      "fn": "legalProcess.parse",
+      "args": [
+        "0122386-69.2ा25.1.00.0000"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "legalProcess.R2"
+        }
+      },
+      "rules": [
+        "legalProcess.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "legalProcess.parse.0024",
+      "fn": "legalProcess.parse",
+      "args": [
+        "0122386-69.2²25.1.00.0000"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "legalProcess.R2"
+        }
+      },
+      "rules": [
+        "legalProcess.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "legalProcess.parse.0025",
+      "fn": "legalProcess.parse",
+      "args": [
+        "0122386-69.2🙂25.1.00.0000"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "legalProcess.R2"
+        }
+      },
+      "rules": [
+        "legalProcess.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "legalProcess.parse.0026",
+      "fn": "legalProcess.parse",
+      "args": [
+        "0122386-69.2A25.1.00.0000"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "legalProcess.R1"
+        }
+      },
+      "rules": [
+        "legalProcess.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "legalProcess.parse.0027",
+      "fn": "legalProcess.parse",
+      "args": [
+        "0122386-69.2025.1.00.0000                                                                                                                                                                                                                                                                 "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "legalProcess.R1"
+        }
+      },
+      "rules": [
+        "legalProcess.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
     }
   ]
 }

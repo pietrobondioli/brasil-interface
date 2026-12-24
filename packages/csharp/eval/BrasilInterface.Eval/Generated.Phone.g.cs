@@ -25,12 +25,30 @@ internal static class PhoneRegistry
             ["phone.removeInternationalDialingCode"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["phone.format"] = ["value"],
+            ["phone.generate"] = [],
+            ["phone.isValid"] = ["value"],
+            ["phone.isValidLandline"] = ["value"],
+            ["phone.isValidMobile"] = ["value"],
+            ["phone.isValidService"] = ["value"],
+            ["phone.parse"] = ["value"],
+            ["phone.removeInternationalDialingCode"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {
             ["phone.isValid"] = r => Phone.IsValid(Args.Str(r, 0)),
             ["phone.format"] = r => Phone.Format(Args.Str(r, 0)),
-            ["phone.generate"] = r => Phone.Generate(new Phone.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
+            ["phone.generate"] = r =>
+            {
+                var options = new Phone.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) };
+                return Phone.Generate(options);
+            },
             ["phone.removeInternationalDialingCode"] = r => Phone.RemoveInternationalDialingCode(Args.Str(r, 0)),
             ["phone.isValidLandline"] = r => Phone.IsValidLandline(Args.Str(r, 0)),
             ["phone.isValidMobile"] = r => Phone.IsValidMobile(Args.Str(r, 0)),

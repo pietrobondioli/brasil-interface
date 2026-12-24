@@ -8,17 +8,17 @@ defmodule BrasilInterface.Registry.Certidao do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("certidao.format") do
     call = fn [value], _o -> Certidao.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("certidao.parse") do
     call = fn [value], _o -> Certidao.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("certidao.getInfo") do
     call = fn [value], _o -> Certidao.get_info(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

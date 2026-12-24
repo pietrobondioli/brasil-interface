@@ -740,7 +740,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "iban.R1"
         }
       },
       "rules": [
@@ -759,7 +760,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "iban.R2"
         }
       },
       "rules": [
@@ -778,7 +780,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "iban.R1"
         }
       },
       "rules": [
@@ -852,7 +855,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "iban.R1"
         }
       },
       "rules": [
@@ -871,7 +875,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "iban.R2"
         }
       },
       "rules": [
@@ -890,7 +895,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "iban.R1"
         }
       },
       "rules": [
@@ -1040,7 +1046,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_check_digit"
+          "kind": "invalid_check_digit",
+          "rule": "iban.R4"
         }
       },
       "rules": [
@@ -1060,7 +1067,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_check_digit"
+          "kind": "invalid_check_digit",
+          "rule": "iban.R3"
         }
       },
       "rules": [
@@ -1080,7 +1088,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "iban.R2"
         }
       },
       "rules": [
@@ -1100,7 +1109,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "iban.R1"
         }
       },
       "rules": [
@@ -1120,7 +1130,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "iban.R1"
         }
       },
       "rules": [
@@ -1134,6 +1145,146 @@
       "tags": [
         "dynamic-only"
       ]
+    },
+    {
+      "id": "iban.parse.0007",
+      "fn": "iban.parse",
+      "args": [
+        "1R1800360305000010009795493C1"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "iban.R2"
+        }
+      },
+      "rules": [
+        "iban.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-3"
+      }
+    },
+    {
+      "id": "iban.parse.0008",
+      "fn": "iban.parse",
+      "args": [
+        "BRA800360305000010009795493C1"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "iban.R3"
+        }
+      },
+      "rules": [
+        "iban.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-3"
+      }
+    },
+    {
+      "id": "iban.parse.0009",
+      "fn": "iban.parse",
+      "args": [
+        "BR18A0360305000010009795493C1"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "iban.R5"
+        }
+      },
+      "rules": [
+        "iban.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-3"
+      }
+    },
+    {
+      "id": "iban.parse.0010",
+      "fn": "iban.parse",
+      "args": [
+        "BR1800360305A00010009795493C1"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "iban.R6"
+        }
+      },
+      "rules": [
+        "iban.R6"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-3"
+      }
+    },
+    {
+      "id": "iban.parse.0011",
+      "fn": "iban.parse",
+      "args": [
+        "BR180036030500001A009795493C1"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "iban.R7"
+        }
+      },
+      "rules": [
+        "iban.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-3"
+      }
+    },
+    {
+      "id": "iban.parse.0012",
+      "fn": "iban.parse",
+      "args": [
+        "BR1800360305000010009795493-1"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "iban.R8"
+        }
+      },
+      "rules": [
+        "iban.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-3"
+      }
+    },
+    {
+      "id": "iban.parse.0013",
+      "fn": "iban.parse",
+      "args": [
+        "BR1800360305000010009795493C-"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "iban.R9"
+        }
+      },
+      "rules": [
+        "iban.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-ERR-3"
+      }
     }
   ]
 }

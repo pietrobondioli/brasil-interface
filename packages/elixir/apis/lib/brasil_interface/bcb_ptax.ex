@@ -37,7 +37,7 @@ defmodule BrasilInterface.BcbPtax do
     |> Error.unwrap!()
   end
 
-  # C-NORM-1 is invalid_input and C-NORM-8 is invalid_argument (DEC-345), both before any trim.
+  # Over 256 code points: invalid_argument, bcbPtax.R1 (DEC-345), before any trim. Not text: invalid_input (C-NORM-1).
   # Then three ASCII letters (R1).
   defp currency_of(fun, value) do
     cond do
@@ -50,7 +50,7 @@ defmodule BrasilInterface.BcbPtax do
          Error.bad_argument(
            fun,
            "currency",
-           "C-NORM-8",
+           "bcbPtax.R1",
            "#{fun}: currency is over 256 code points"
          )}
 

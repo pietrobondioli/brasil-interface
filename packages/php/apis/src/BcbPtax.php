@@ -53,7 +53,7 @@ final class BcbPtax
     private static function currencyOf(string $fn, string $value): string
     {
         if (!Text::withinCap($value)) {
-            throw BrasilInterfaceApiException::badArgument($fn, 'currency', 'C-NORM-8', 'currency is over 256 code points');
+            throw BrasilInterfaceApiException::badArgument($fn, 'currency', 'bcbPtax.R1', 'currency is over 256 code points');
         }
         if (!Text::wellFormed($value)) {
             throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: currency is not valid text", rule: 'bcbPtax.R1', field: 'currency');

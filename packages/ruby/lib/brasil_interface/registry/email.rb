@@ -4,6 +4,6 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "email.isValid" => [->(args, _opts) { Email.public_send(:valid?, *args) }, %w[]]
+    "email.isValid" => [->(args, _opts) { Email.public_send(:valid?, *args) }, 1, %w[]]
   })
 end

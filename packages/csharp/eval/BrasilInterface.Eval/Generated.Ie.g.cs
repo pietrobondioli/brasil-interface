@@ -21,12 +21,30 @@ internal static class IeRegistry
             ["ie.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["ie.format"] = ["value", "uf"],
+            ["ie.generate"] = [],
+            ["ie.isValid"] = ["value", "uf"],
+            ["ie.parse"] = ["value", "uf"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {
-            ["ie.isValid"] = r => Ie.IsValid(Args.Str(r, 0), Args.Str(r, 1), new Ie.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") }),
-            ["ie.format"] = r => Ie.Format(Args.Str(r, 0), Args.Str(r, 1)),
-            ["ie.parse"] = r => Ie.Parse(Args.Str(r, 0), Args.Str(r, 1)),
-            ["ie.generate"] = r => Ie.Generate(new Ie.GenerateOptions { Uf = Args.Text(r, "uf"), Formatted = Args.Flag(r, "formatted", false) }),
+            ["ie.isValid"] = r =>
+            {
+                var options = new Ie.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") };
+                return Ie.IsValid(Args.Str(r, 0), Args.UfArg(r, 1, "C-NORM-9"), options);
+            },
+            ["ie.format"] = r => Ie.Format(Args.Str(r, 0), Args.UfArg(r, 1, "C-NORM-9")),
+            ["ie.parse"] = r => Ie.Parse(Args.Str(r, 0), Args.UfArg(r, 1, "C-NORM-9")),
+            ["ie.generate"] = r =>
+            {
+                var options = new Ie.GenerateOptions { Uf = Args.Text(r, "uf", "C-NORM-9"), Formatted = Args.Flag(r, "formatted", false) };
+                return Ie.Generate(options);
+            },
         };
 }

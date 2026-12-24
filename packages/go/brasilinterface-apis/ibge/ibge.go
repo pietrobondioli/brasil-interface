@@ -23,7 +23,7 @@ var sevenDigits = regexp.MustCompile(`^\d{7}$`)
 // before any request (C-NORM-1).
 func codeOf(function, code string) (string, error) {
 	if client.OverCap(code) {
-		return "", client.Refuse(function, apis.KindInvalidArgument, "code", "C-NORM-8", "code is over 256 code points")
+		return "", client.Refuse(function, apis.KindInvalidArgument, "code", "ibge.R2", "code is over 256 code points")
 	}
 	if !utf8.ValidString(code) {
 		return "", client.Refuse(function, apis.KindInvalidInput, "code", "C-NORM-1", "code is not valid text")

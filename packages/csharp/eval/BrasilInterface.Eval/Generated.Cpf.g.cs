@@ -22,13 +22,32 @@ internal static class CpfRegistry
             ["cpf.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["cpf.format"] = ["value"],
+            ["cpf.generate"] = [],
+            ["cpf.getInfo"] = ["value"],
+            ["cpf.isValid"] = ["value"],
+            ["cpf.parse"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {
             ["cpf.isValid"] = r => Cpf.IsValid(Args.Str(r, 0)),
-            ["cpf.format"] = r => Cpf.Format(Args.Str(r, 0), new Cpf.FormatOptions { Obfuscate = Args.Flag(r, "obfuscate", false) }),
+            ["cpf.format"] = r =>
+            {
+                var options = new Cpf.FormatOptions { Obfuscate = Args.Flag(r, "obfuscate", false) };
+                return Cpf.Format(Args.Str(r, 0), options);
+            },
             ["cpf.parse"] = r => Cpf.Parse(Args.Str(r, 0)),
-            ["cpf.generate"] = r => Cpf.Generate(new Cpf.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
+            ["cpf.generate"] = r =>
+            {
+                var options = new Cpf.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) };
+                return Cpf.Generate(options);
+            },
             ["cpf.getInfo"] = r => Cpf.GetInfo(Args.Str(r, 0)),
         };
 }

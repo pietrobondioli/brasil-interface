@@ -8,17 +8,17 @@ defmodule BrasilInterface.Registry.NfseKey do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("nfseKey.isValid") do
     call = fn [value], _o -> NfseKey.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("nfseKey.parse") do
     call = fn [value], _o -> NfseKey.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("nfseKey.getInfo") do
     call = fn [value], _o -> NfseKey.get_info(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

@@ -5,6 +5,7 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "bcbPtax.getRate": {
+    params: 2,
     options: ["baseUrl", "timeout", "userAgent"],
     call: (a, o) => bcbPtax.getRate(a[0] as string, a[1] as string, o as ClientOptions),
   },

@@ -4,34 +4,42 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "state.getByIbgeCode": {
+    params: 1,
     options: [],
     call: (a) => state.getByIbgeCode(a[0] as string),
   },
   "state.getNameByCode": {
+    params: 1,
     options: [],
     call: (a) => state.getNameByCode(a[0] as string),
   },
   "state.getCodeByName": {
+    params: 1,
     options: [],
     call: (a) => state.getCodeByName(a[0] as string),
   },
   "state.getTimezone": {
+    params: 1,
     options: [],
     call: (a) => state.getTimezone(a[0] as string),
   },
   "state.list": {
+    params: 0,
     options: [],
     call: () => state.list(),
   },
   "state.listByRegion": {
+    params: 1,
     options: [],
     call: (a) => state.listByRegion(a[0] as string),
   },
   "state.getRegions": {
+    params: 0,
     options: [],
     call: () => state.getRegions(),
   },
   "state.getCapital": {
+    params: 1,
     options: [],
     call: (a) => state.getCapital(a[0] as string),
   },

@@ -44,7 +44,7 @@ void main() {
     );
     expect(
       () => license_plate.format('ABC1Ç23'),
-      _error(license_plate.ErrorKind.invalidInput, 'licensePlate.R3'),
+      _error(license_plate.ErrorKind.invalidInput, 'licensePlate.R2'),
     );
     expect(
       () => license_plate.format('AB1C234'),
@@ -149,7 +149,7 @@ void main() {
     );
     expect(
       () => license_plate.parse('ABC1Ç23'),
-      _error(kind, 'licensePlate.R3'),
+      _error(kind, 'licensePlate.R2'),
     );
     expect(
       () => license_plate.parse('ABC123'),
@@ -161,11 +161,11 @@ void main() {
     );
   });
 
-  test('a symbol outranks a non-ASCII letter, as in ts (R2 before R3)', () {
+  test('a letter outside ASCII is a symbol, before the length (R2)', () {
     const kind = license_plate.ErrorKind.invalidInput;
     for (final check in [license_plate.format, license_plate.parse]) {
       expect(() => check('ABÇ!D23'), _error(kind, 'licensePlate.R2'));
-      expect(() => check('ABÇ1D2'), _error(kind, 'licensePlate.R3'));
+      expect(() => check('ABÇ1D2'), _error(kind, 'licensePlate.R2'));
     }
   });
 }

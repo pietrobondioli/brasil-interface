@@ -12,6 +12,7 @@ defmodule BrasilInterface.Suframa do
   alias BrasilInterface.Normalise
 
   @shape ~r/\A[0-9]{8,9}\z/
+  @steps symbol: "suframa.R2", alphabet: "suframa.R1", length: "suframa.R1", chars: "0-9", size: 9
   @weights [9, 8, 7, 6, 5, 4, 3, 2]
 
   @doc "Whether `value` is a SUFRAMA registration (suframa.R1 to R5). A bad value gives `false`."
@@ -79,15 +80,7 @@ defmodule BrasilInterface.Suframa do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, "", @shape, &rule/1)
-
-  # C-ERR-3: a character that is neither a letter nor a number is R2. Not text, or over 256 code
-  # points, a letter, a non-ASCII digit or a wrong length is R1.
-  defp rule(shape) when is_binary(shape) do
-    if shape =~ ~r/[^\p{L}\p{N}]/u, do: "suframa.R2", else: "suframa.R1"
-  end
-
-  defp rule(nil), do: "suframa.R1"
+    do: Normalise.canonical(function, value, "", @shape, "suframa.R1", @steps)
 
   defp nine(s) when byte_size(s) == 8, do: "0" <> s
   defp nine(s), do: s

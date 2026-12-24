@@ -8,14 +8,16 @@ from typing import Any, Final
 from brasil_interface import text
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "text.capitalize": (
         lambda a, _o: text.capitalize(a[0]),
+        1,
         (),
     ),
     "text.removeAccents": (
         lambda a, _o: text.remove_accents(a[0]),
+        1,
         (),
     ),
 }

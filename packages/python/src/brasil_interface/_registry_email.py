@@ -8,10 +8,11 @@ from typing import Any, Final
 from brasil_interface import email
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "email.isValid": (
         lambda a, _o: email.is_valid(a[0]),
+        1,
         (),
     ),
 }

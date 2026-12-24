@@ -95,43 +95,46 @@ const String _gui = 'br.gov.bcb.pix';
 const String _noTxid = '***';
 const int _maxTemplate = 99; // R16: a length has two digits
 
-final RegExp _printable = RegExp(r'^[ -~]+$'); // R2
+final RegExp _printable = RegExp(r'^[ -~]*$'); // R2
 final RegExp _field = RegExp('^[0-9]{4}');
 final RegExp _amount = RegExp(
-  r'^(?=.{1,13}$)(?:0|[1-9][0-9]{0,9})(?:\.[0-9]{1,2})?$',
+  r'^(?:0|[1-9][0-9]{0,9})(?:\.[0-9]{1,2})?$',
 ); // R21, R22
+final RegExp _amountForm = RegExp(
+  r'^(?=.{1,13}$)[+-]?[0-9]+(?:\.[0-9]+)?$',
+); // R21
+final RegExp _crc = RegExp(r'^[0-9A-Fa-f]{4}$'); // R9
 
-/// What each root field must match when it is there (R6, R8, R10, R23 to R27).
-final Map<String, RegExp> _root = {
-  '00': RegExp(r'^01$'),
-  '01': RegExp(r'^.{2}$'),
-  '52': RegExp(r'^[0-9]{4}$'),
-  '53': RegExp(r'^986$'),
-  '54': _amount,
-  '58': RegExp(r'^BR$'),
-  '59': RegExp(r'^.{1,25}$'),
-  '60': RegExp(r'^.{1,15}$'),
-  '61': RegExp('^.'),
-  '62': RegExp(r'^.{0,29}$'),
-  '63': RegExp(r'^[0-9A-F]{4}$'),
-};
+/// A field, what it must match when it is there, and the rule it breaks.
+typedef _Check = (String, RegExp, String);
 
-/// Root fields that must be there. 63 is read apart, being last (R7).
-const List<String> _required = ['00', '52', '53', '58', '59', '60', '62'];
+/// The root fields, in the order of the rules (R23 to R27).
+final List<_Check> _rootChecks = [
+  ('52', RegExp(r'^[0-9]{4}$'), 'pixCode.R23'),
+  ('53', RegExp(r'^986$'), 'pixCode.R23'),
+  ('58', RegExp(r'^BR$'), 'pixCode.R23'),
+  ('59', RegExp(r'^.{1,25}$'), 'pixCode.R24'),
+  ('60', RegExp(r'^.{1,15}$'), 'pixCode.R25'),
+  ('61', RegExp('^.'), 'pixCode.R26'),
+  ('01', RegExp(r'^.{2}$'), 'pixCode.R27'),
+];
 
-/// What each field of the Pix template must match (R14, R15, R17).
-final Map<String, RegExp> _pix = {
-  '01': RegExp(r'^.{1,77}$'),
-  '02': RegExp(r'^.{1,72}$'),
-  '25': RegExp(r'^(?![A-Za-z][A-Za-z0-9+.-]*://).{1,77}$'),
-};
+/// The fields of the Pix template (R14, R15, R17).
+final List<_Check> _pixChecks = [
+  ('01', RegExp(r'^.{1,77}$'), 'pixCode.R14'),
+  ('02', RegExp(r'^.{1,72}$'), 'pixCode.R15'),
+  ('25', RegExp(r'^(?![A-Za-z][A-Za-z0-9+.-]*://).{1,77}$'), 'pixCode.R17'),
+];
 
-/// The check of each input field of [build] (R20 to R22, R24, R25, R33, R34).
+/// Root fields that must be there (R7).
+const List<String> _required = ['00', '52', '53', '58', '59', '60', '62', '63'];
+
+/// The check of each input field of [build] (R15, R20, R24, R25, R33).
 final RegExp _pixKeyRule = RegExp(r'^[!-~]{1,77}$');
-final RegExp _merchantNameRule = RegExp(r'^[ -~]{1,25}$');
-final RegExp _merchantCityRule = RegExp(r'^[ -~]{1,15}$');
+final RegExp _merchantNameRule = RegExp(r'^.{1,25}$');
+final RegExp _merchantCityRule = RegExp(r'^.{1,15}$');
 final RegExp _txidRule = RegExp(r'^(?:\*{3}|[A-Za-z0-9]{1,25})$');
-final RegExp _descriptionRule = RegExp(r'^[ -~]{1,72}$');
+final RegExp _descriptionRule = RegExp(r'^.{1,72}$');
 
 /// CRC-16/CCITT-FALSE of ASCII [text], as four upper-case hex digits (R9).
 String _crc16(String text) {
@@ -150,10 +153,13 @@ String _tlv(String id, String value) {
   return '$id${value.length.toString().padLeft(2, '0')}$value';
 }
 
-/// The fields of a payload or template by ID, in order. Null on a bad layout
-/// or a repeated ID.
-Map<String, String>? _fieldsOf(String text) {
-  final fields = <String, String>{};
+/// The fields of a payload or template by ID, in order. A repeated ID is there
+/// twice.
+typedef _Fields = List<(String, String)>;
+
+/// The fields of [text], or null on a bad layout (R3).
+_Fields? _fieldsOf(String text) {
+  final fields = <(String, String)>[];
   var at = 0;
   while (at < text.length) {
     final start = at + 4;
@@ -162,115 +168,213 @@ Map<String, String>? _fieldsOf(String text) {
     }
     final id = text.substring(at, at + 2);
     at = start + int.parse(text.substring(at + 2, start));
-    if (at > text.length || fields.containsKey(id)) return null;
-    fields[id] = text.substring(start, at);
+    if (at > text.length) return null;
+    fields.add((id, text.substring(start, at)));
   }
   return fields;
 }
 
-/// Every field [rules] names matches it, when it is there.
-bool _fieldsMatch(Map<String, String> fields, Map<String, RegExp> rules) {
-  return rules.entries.every((e) {
-    final value = fields[e.key];
-    return value == null || e.value.hasMatch(value);
-  });
+Map<String, String> _byId(_Fields fields) => {
+  for (final (id, value) in fields) id: value,
+};
+
+/// The rule an amount breaks, or null (R21 for the form, R22 for the number).
+String? _amountRule(String amount) {
+  if (_amount.hasMatch(amount)) return null;
+  return _amountForm.hasMatch(amount) ? 'pixCode.R22' : 'pixCode.R21';
 }
 
-/// The one Pix template among fields 26 to 51 (R11, R12), or null.
-Map<String, String>? _pixTemplate(Map<String, String> root) {
-  final templates = [
-    for (final e in root.entries)
-      if (e.key.compareTo('26') >= 0 && e.key.compareTo('51') <= 0)
-        _fieldsOf(e.value),
+/// The rule of the first field that is there and does not match, or null.
+String? _firstMismatch(Map<String, String> fields, List<_Check> checks) {
+  for (final (id, pattern, rule) in checks) {
+    final value = fields[id];
+    if (value != null && !pattern.hasMatch(value)) return rule;
+  }
+  return null;
+}
+
+/// A payload split into its root fields and templates, before the rules on
+/// their values (R3, R4).
+final class _Payload {
+  new(this.fields, this.nested)
+    : root = _byId(fields),
+      sub = _byId(nested['62'] ?? const []);
+
+  final _Fields fields;
+
+  /// Templates 26 to 51 and 62, by root ID.
+  final Map<String, _Fields> nested;
+  final Map<String, String> root;
+
+  /// Template 62.
+  final Map<String, String> sub;
+
+  /// Templates 26 to 51.
+  late final List<Map<String, String>> templates = [
+    for (final e in nested.entries)
+      if (e.key != '62') _byId(e.value),
   ];
-  if (templates.any((t) => t?['00'] == null)) return null;
-  final pix = templates.where((t) => t?['00']?.toLowerCase() == _gui).toList();
-  return pix.length == 1 ? pix.single : null;
+
+  /// The Pix templates among [templates] (R11).
+  late final List<Map<String, String>> pix = [
+    for (final t in templates)
+      if (t['00']?.toLowerCase() == _gui) t,
+  ];
+
+  /// The first rule broken, in order (R5 to R27, R35), or null.
+  String? get brokenRule =>
+      _structureRule ?? _pixRule ?? _valuesRule ?? _repeatedRule;
+
+  /// R5 to R10.
+  String? get _structureRule {
+    if (root.length != fields.length) return 'pixCode.R5';
+    if ((root['00'] ?? '01') != '01') return 'pixCode.R6';
+    if (!_required.every(root.containsKey) || !sub.containsKey('05')) {
+      return 'pixCode.R7';
+    }
+    if (fields.last.$1 != '63') return 'pixCode.R8';
+    final crc = root['63']!;
+    if (!_crc.hasMatch(crc)) return 'pixCode.R9';
+    return crc == crc.toUpperCase() ? null : 'pixCode.R10';
+  }
+
+  /// R11 to R17.
+  String? get _pixRule {
+    if (pix.isEmpty || !templates.every((t) => t.containsKey('00'))) {
+      return 'pixCode.R11';
+    }
+    if (pix.length > 1) return 'pixCode.R12';
+    if (!pix.single.containsKey('01') && !pix.single.containsKey('25')) {
+      return 'pixCode.R13';
+    }
+    return _firstMismatch(pix.single, _pixChecks);
+  }
+
+  /// R18 to R27.
+  String? get _valuesRule {
+    if (sub['05']!.isEmpty || root['62']!.length > 29) return 'pixCode.R18';
+    final amount = root['54'];
+    return (amount == null ? null : _amountRule(amount)) ??
+        _firstMismatch(root, _rootChecks);
+  }
+
+  /// R35: no ID twice in a template.
+  String? get _repeatedRule =>
+      nested.values.every((t) => _byId(t).length == t.length)
+      ? null
+      : 'pixCode.R35';
 }
 
-/// A payload that passed every shape rule, with whether its CRC matches (R30).
-({PixCodeInfo info, bool crcOk})? _read(String value) {
+/// The payload of [value] when its layout is right, else the rule it breaks (R1
+/// to R4).
+(_Payload?, String?) _split(String value) {
   final text = trim(value);
-  if (text.length > _maxChars || !_printable.hasMatch(text)) return null;
-  final root = _fieldsOf(text);
-  if (root == null ||
-      root.keys.last != '63' ||
-      _required.any((id) => !root.containsKey(id)) ||
-      !_fieldsMatch(root, _root)) {
-    return null;
+  if (text.runes.length > _maxChars) return (null, 'pixCode.R1');
+  if (!_printable.hasMatch(text)) return (null, 'pixCode.R2');
+  final fields = _fieldsOf(text);
+  if (fields == null) return (null, 'pixCode.R3');
+  final nested = <String, _Fields>{};
+  for (final (id, part) in fields) {
+    final arrangement = id.compareTo('26') >= 0 && id.compareTo('51') <= 0;
+    if (!arrangement && id != '62') continue;
+    final template = _fieldsOf(part);
+    if (template == null) return (null, 'pixCode.R4');
+    nested[id] = template;
   }
-  final txid = _fieldsOf(root['62']!)?['05'];
-  final pix = _pixTemplate(root);
-  if (txid == null ||
-      txid.isEmpty ||
-      pix == null ||
-      !(pix.containsKey('01') || pix.containsKey('25')) ||
-      !_fieldsMatch(pix, _pix)) {
-    return null;
-  }
-  final crc = text.substring(text.length - 4);
+  return (_Payload(fields, nested), null);
+}
+
+/// What [value] says, or the first rule of its shape that fails.
+(PixCodeInfo?, String?) _read(String value) {
+  final (payload, layoutRule) = _split(value);
+  final rule = payload == null ? layoutRule : payload.brokenRule;
+  if (payload == null || rule != null) return (null, rule);
+  final pix = payload.pix.single;
+  final root = payload.root;
   return (
-    info: PixCodeInfo(
+    PixCodeInfo(
       pixKey: pix['01'],
       url: pix['25'],
       description: pix['02'],
       amount: root['54'],
-      txid: txid,
+      txid: payload.sub['05']!,
       merchantName: root['59']!,
       merchantCity: root['60']!,
     ),
-    crcOk: _crc16(text.substring(0, text.length - 4)) == crc,
+    null,
   );
 }
 
-/// `field` of [build] is wrong (R34).
-BrasilInterfaceException _badField(String field) =>
-    badArgument('pixCode.build', field, 'pixCode.R34', 'bad $field');
+/// Whether the last four characters are the CRC of the rest (R9).
+bool _crcOk(String value) {
+  final text = trim(value);
+  final end = text.length - 4;
+  return _crc16(text.substring(0, end)) == text.substring(end);
+}
+
+/// `field` of [build] breaks [rule].
+BrasilInterfaceException _badField(String field, String rule) =>
+    badArgument('pixCode.build', field, rule, 'bad $field');
 
 /// Whether [value] is a Pix code whose CRC matches. Never throws for a bad
 /// value.
-bool isValid(String value) => _read(value)?.crcOk ?? false;
+bool isValid(String value) => _read(value).$1 != null && _crcOk(value);
 
 /// The fields of a valid Pix code. Throws `invalid_input` for a bad shape and
 /// `invalid_check_digit` when the CRC does not match (C-SIG-6).
 PixCodeInfo getInfo(String value) {
   const fn = 'pixCode.getInfo';
-  final reading = _read(value);
-  if (reading == null) {
-    throw const BrasilInterfaceException(
+  final (info, rule) = _read(value);
+  if (info == null) {
+    throw BrasilInterfaceException(
       ErrorKind.invalidInput,
       fn,
       '$fn: value is not a Pix code',
-      rule: 'pixCode.R3',
+      rule: rule!,
     );
   }
-  if (!reading.crcOk) {
+  if (!_crcOk(value)) {
     throw const BrasilInterfaceException(
       ErrorKind.invalidCheckDigit,
       fn,
       '$fn: the CRC does not match',
-      rule: 'pixCode.R30',
+      rule: 'pixCode.R9',
     );
   }
-  return reading.info;
+  return info;
+}
+
+/// The rule a printed text of [build] breaks, or null: R2, then its own.
+String? _printedRule(String value, RegExp pattern, String rule) {
+  if (!_printable.hasMatch(value)) return 'pixCode.R2';
+  return pattern.hasMatch(value) ? null : rule;
 }
 
 /// Every input field keeps its rule (R34). Nothing is trimmed or cut.
 void _checkFields(PixCodeInput f) {
-  if (!_pixKeyRule.hasMatch(f.pixKey)) throw _badField('pixKey');
-  if (!_merchantNameRule.hasMatch(f.merchantName)) {
-    throw _badField('merchantName');
-  }
-  if (!_merchantCityRule.hasMatch(f.merchantCity)) {
-    throw _badField('merchantCity');
-  }
   final amount = f.amount;
-  if (amount != null && !_amount.hasMatch(amount)) throw _badField('amount');
   final txid = f.txid;
-  if (txid != null && !_txidRule.hasMatch(txid)) throw _badField('txid');
   final description = f.description;
-  if (description != null && !_descriptionRule.hasMatch(description)) {
-    throw _badField('description');
+  final broken = <(String, String?)>[
+    ('pixKey', _pixKeyRule.hasMatch(f.pixKey) ? null : 'pixCode.R33'),
+    (
+      'merchantName',
+      _printedRule(f.merchantName, _merchantNameRule, 'pixCode.R24'),
+    ),
+    (
+      'merchantCity',
+      _printedRule(f.merchantCity, _merchantCityRule, 'pixCode.R25'),
+    ),
+    if (amount != null) ('amount', _amountRule(amount)),
+    if (txid != null) ('txid', _txidRule.hasMatch(txid) ? null : 'pixCode.R20'),
+    if (description != null)
+      (
+        'description',
+        _printedRule(description, _descriptionRule, 'pixCode.R15'),
+      ),
+  ];
+  for (final (field, rule) in broken) {
+    if (rule != null) throw _badField(field, rule);
   }
 }
 
@@ -283,7 +387,9 @@ String build(PixCodeInput fields) {
       _tlv('00', _gui) +
       _tlv('01', fields.pixKey) +
       (description == null ? '' : _tlv('02', description));
-  if (pix.length > _maxTemplate) throw _badField('description');
+  if (pix.length > _maxTemplate) {
+    throw _badField('description', 'pixCode.R16');
+  }
   final amount = fields.amount;
   final body = [
     _tlv('00', '01'),

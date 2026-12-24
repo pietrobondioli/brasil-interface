@@ -8,18 +8,21 @@ from typing import Any, Final
 from brasil_interface import caepf
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "caepf.isValid": (
         lambda a, _o: caepf.is_valid(a[0]),
+        1,
         (),
     ),
     "caepf.format": (
         lambda a, _o: caepf.format(a[0]),
+        1,
         (),
     ),
     "caepf.parse": (
         lambda a, _o: caepf.parse(a[0]),
+        1,
         (),
     ),
 }

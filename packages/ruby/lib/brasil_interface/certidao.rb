@@ -7,7 +7,8 @@ module BrasilInterface
     # The four fields of a valid CNM (certidao.R8).
     CertidaoInfo = Data.define(:cns, :book, :number, :check_digits)
 
-    SHAPE = Normalise::Shape.new(rule: "certidao.R1", separators: "", pattern: /\A[0-9]{16}\z/, upper: false)
+    SHAPE = Normalise::Shape.new(rule: "certidao.R1", separators: "", pattern: /\A[0-9]{16}\z/, upper: false,
+      steps: Normalise::Steps.new(symbol: "certidao.R2", alphabet: "certidao.R1", length: "certidao.R1", chars: /[0-9]/, size: 16))
     MASK = "dddddd.d.ddddddd-dd"
 
     module_function
@@ -35,7 +36,7 @@ module BrasilInterface
     # The 16 digits, with the book checked (certidao.R3). The mask is taken off first (DEC-292).
     def cnm(fn, value)
       text = unmask(value)
-      s = Normalise.canonical!(fn, text, SHAPE, broken_rule(text))
+      s = Normalise.canonical!(fn, text, SHAPE)
       raise Error.new(:invalid_input, fn, "certidao.R3", "#{fn}: the book is not 2 or 3") unless %w[2 3].include?(s[6])
 
       s
@@ -50,19 +51,13 @@ module BrasilInterface
       text.chars.zip(MASK.chars).filter_map { |c, m| c if m == "d" }.join
     end
 
-    # The rule a value that is not a CNM breaks first: certidao.R2 for a character that is neither a letter nor a
-    # digit (a separator in the wrong place, a slash, a space), else certidao.R1.
-    def broken_rule(value)
-      Normalise.bounded(value)&.match?(/[^\p{Alnum}]/) ? "certidao.R2" : "certidao.R1"
-    end
-
     # The check digits DD of the 14-digit number N (certidao.R4): 98 - ((N x 100) mod 97), as two digits.
     def check_digits(n14)
       r = n14.each_char.inject(0) { |acc, c| (acc * 10 + Digits.char_value(c)) % 97 }
       "%02d" % (98 - ((3 * r) % 97))
     end
 
-    private_class_method :unmask, :cnm, :broken_rule, :check_digits
+    private_class_method :unmask, :cnm, :check_digits
     private_constant :SHAPE, :MASK
   end
 end

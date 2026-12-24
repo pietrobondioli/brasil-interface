@@ -72,7 +72,7 @@ class ApisInvalidUtf8Test < Minitest::Test
   def test_a_256_character_text_with_one_invalid_byte_is_the_length_error # DEC-345
     error = assert_raises(BrasilInterface::ApiError) { BrasilInterface::BrasilApi.cnpj("é" * 256 + "\xFF", **LOCAL) }
 
-    assert_equal [:invalid_argument, "C-NORM-8"], [error.kind, error.rule]
+    assert_equal [:invalid_argument, "brasilApi.R3"], [error.kind, error.rule]
   end
 
   def test_a_byte_string_of_200_valid_characters_is_not_over_the_cap # DEC-345
@@ -81,10 +81,10 @@ class ApisInvalidUtf8Test < Minitest::Test
     assert_equal "brasilApi.R3", error.rule
   end
 
-  def test_a_focus_indicator_over_the_cap_with_invalid_bytes_names_the_cap_rule # DEC-345
+  def test_a_focus_indicator_over_the_cap_with_invalid_bytes_names_the_domain_rule # DEC-345
     error = assert_raises(BrasilInterface::ApiError) { BrasilInterface::BcbFocus.get_expectations("a" * 256 + "\xFF", **LOCAL) }
 
-    assert_equal [:invalid_argument, "C-NORM-8"], [error.kind, error.rule]
+    assert_equal [:invalid_argument, "bcbFocus.R1"], [error.kind, error.rule]
     assert_includes error.message, "256"
   end
 end

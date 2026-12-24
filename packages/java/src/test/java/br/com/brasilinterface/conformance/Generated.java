@@ -4,6 +4,7 @@ package br.com.brasilinterface.conformance;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import org.jspecify.annotations.Nullable;
 
@@ -123,6 +124,64 @@ final class Generated {
       case "vin" -> GeneratedVin.OPTION_KEYS.getOrDefault(fn, Set.of());
       case "voterId" -> GeneratedVoterId.OPTION_KEYS.getOrDefault(fn, Set.of());
       default -> Set.of();
+    };
+  }
+
+  /** The arguments of a function, in order. Empty for an unknown function. */
+  static Optional<List<String>> params(String fn) {
+    return switch (area(fn)) {
+      case "areaCode" -> Optional.ofNullable(GeneratedAreaCode.PARAMS.get(fn));
+      case "bank" -> Optional.ofNullable(GeneratedBank.PARAMS.get(fn));
+      case "boleto" -> Optional.ofNullable(GeneratedBoleto.PARAMS.get(fn));
+      case "caepf" -> Optional.ofNullable(GeneratedCaepf.PARAMS.get(fn));
+      case "cbo" -> Optional.ofNullable(GeneratedCbo.PARAMS.get(fn));
+      case "cei" -> Optional.ofNullable(GeneratedCei.PARAMS.get(fn));
+      case "cep" -> Optional.ofNullable(GeneratedCep.PARAMS.get(fn));
+      case "certidao" -> Optional.ofNullable(GeneratedCertidao.PARAMS.get(fn));
+      case "cest" -> Optional.ofNullable(GeneratedCest.PARAMS.get(fn));
+      case "cfop" -> Optional.ofNullable(GeneratedCfop.PARAMS.get(fn));
+      case "cid10" -> Optional.ofNullable(GeneratedCid10.PARAMS.get(fn));
+      case "classTrib" -> Optional.ofNullable(GeneratedClassTrib.PARAMS.get(fn));
+      case "cnae" -> Optional.ofNullable(GeneratedCnae.PARAMS.get(fn));
+      case "cnh" -> Optional.ofNullable(GeneratedCnh.PARAMS.get(fn));
+      case "cno" -> Optional.ofNullable(GeneratedCno.PARAMS.get(fn));
+      case "cnpj" -> Optional.ofNullable(GeneratedCnpj.PARAMS.get(fn));
+      case "cns" -> Optional.ofNullable(GeneratedCns.PARAMS.get(fn));
+      case "cpf" -> Optional.ofNullable(GeneratedCpf.PARAMS.get(fn));
+      case "creditCard" -> Optional.ofNullable(GeneratedCreditCard.PARAMS.get(fn));
+      case "csosn" -> Optional.ofNullable(GeneratedCsosn.PARAMS.get(fn));
+      case "cst" -> Optional.ofNullable(GeneratedCst.PARAMS.get(fn));
+      case "cstIbsCbs" -> Optional.ofNullable(GeneratedCstIbsCbs.PARAMS.get(fn));
+      case "currency" -> Optional.ofNullable(GeneratedBrCurrency.PARAMS.get(fn));
+      case "date" -> Optional.ofNullable(GeneratedBrDate.PARAMS.get(fn));
+      case "email" -> Optional.ofNullable(GeneratedEmail.PARAMS.get(fn));
+      case "gtin" -> Optional.ofNullable(GeneratedGtin.PARAMS.get(fn));
+      case "iban" -> Optional.ofNullable(GeneratedIban.PARAMS.get(fn));
+      case "ie" -> Optional.ofNullable(GeneratedIe.PARAMS.get(fn));
+      case "isbn" -> Optional.ofNullable(GeneratedIsbn.PARAMS.get(fn));
+      case "legalNature" -> Optional.ofNullable(GeneratedLegalNature.PARAMS.get(fn));
+      case "legalProcess" -> Optional.ofNullable(GeneratedLegalProcess.PARAMS.get(fn));
+      case "licensePlate" -> Optional.ofNullable(GeneratedLicensePlate.PARAMS.get(fn));
+      case "municipality" -> Optional.ofNullable(GeneratedMunicipality.PARAMS.get(fn));
+      case "nbs" -> Optional.ofNullable(GeneratedNbs.PARAMS.get(fn));
+      case "ncm" -> Optional.ofNullable(GeneratedNcm.PARAMS.get(fn));
+      case "nfeKey" -> Optional.ofNullable(GeneratedNfeKey.PARAMS.get(fn));
+      case "nfseKey" -> Optional.ofNullable(GeneratedNfseKey.PARAMS.get(fn));
+      case "number" -> Optional.ofNullable(GeneratedBrNumber.PARAMS.get(fn));
+      case "passport" -> Optional.ofNullable(GeneratedPassport.PARAMS.get(fn));
+      case "phone" -> Optional.ofNullable(GeneratedPhone.PARAMS.get(fn));
+      case "pis" -> Optional.ofNullable(GeneratedPis.PARAMS.get(fn));
+      case "pixCode" -> Optional.ofNullable(GeneratedPixCode.PARAMS.get(fn));
+      case "pixKey" -> Optional.ofNullable(GeneratedPixKey.PARAMS.get(fn));
+      case "renavam" -> Optional.ofNullable(GeneratedRenavam.PARAMS.get(fn));
+      case "rg" -> Optional.ofNullable(GeneratedRg.PARAMS.get(fn));
+      case "serviceItem" -> Optional.ofNullable(GeneratedServiceItem.PARAMS.get(fn));
+      case "state" -> Optional.ofNullable(GeneratedState.PARAMS.get(fn));
+      case "suframa" -> Optional.ofNullable(GeneratedSuframa.PARAMS.get(fn));
+      case "text" -> Optional.ofNullable(GeneratedText.PARAMS.get(fn));
+      case "vin" -> Optional.ofNullable(GeneratedVin.PARAMS.get(fn));
+      case "voterId" -> Optional.ofNullable(GeneratedVoterId.PARAMS.get(fn));
+      default -> Optional.empty();
     };
   }
 

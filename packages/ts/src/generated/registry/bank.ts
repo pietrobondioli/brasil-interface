@@ -4,14 +4,17 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "bank.getByCode": {
+    params: 1,
     options: [],
     call: (a) => bank.getByCode(a[0] as string),
   },
   "bank.getByIspb": {
+    params: 1,
     options: [],
     call: (a) => bank.getByIspb(a[0] as string),
   },
   "bank.list": {
+    params: 0,
     options: [],
     call: () => bank.list(),
   },

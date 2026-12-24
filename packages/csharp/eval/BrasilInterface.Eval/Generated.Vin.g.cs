@@ -18,9 +18,20 @@ internal static class VinRegistry
             ["vin.isValid"] = ["mode"],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["vin.isValid"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {
-            ["vin.isValid"] = r => Vin.IsValid(Args.Str(r, 0), new Vin.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") }),
+            ["vin.isValid"] = r =>
+            {
+                var options = new Vin.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") };
+                return Vin.IsValid(Args.Str(r, 0), options);
+            },
         };
 }

@@ -10,20 +10,18 @@
 use crate::Error;
 use crate::check::{digit_is, digits, mod10};
 use crate::explain::{Outcome, Recorder, Trace};
-use crate::norm::canonical as normalise;
+use crate::norm::{Shape, canonical as normalise};
 
-const SEPARATORS: [char; 1] = [' '];
-const LENGTHS: [usize; 8] = [12, 13, 14, 15, 16, 17, 18, 19];
+const SHAPE: Shape = Shape {
+    separators: &[' '],
+    alnum: false,
+    lengths: &[12, 13, 14, 15, 16, 17, 18, 19],
+    rule: "creditCard.R1",
+    steps: None,
+};
 
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    normalise(
-        function,
-        value,
-        &SEPARATORS,
-        false,
-        &LENGTHS,
-        "creditCard.R1",
-    )
+    normalise(function, value, &SHAPE)
 }
 
 /// The steps of `isValid`, for `brasili explain`.

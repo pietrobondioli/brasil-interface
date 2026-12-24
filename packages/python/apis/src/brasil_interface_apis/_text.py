@@ -94,7 +94,7 @@ def uf_of(fn: str, value: object) -> str:
 def code_of(fn: str, value: object) -> str:
     """Return a code of seven ASCII digits, or raise invalid_argument (ibge.R2, DEC-345)."""
     if not within_cap(value):
-        raise bad_argument(fn, "code", "C-NORM-8", "code is longer than 256 code points")
+        raise bad_argument(fn, "code", "ibge.R2", "code is longer than 256 code points")
     check_text(fn, "code", value)
     code = trim(value)
     if SEVEN_DIGITS.fullmatch(code) is None:

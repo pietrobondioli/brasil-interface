@@ -94,9 +94,9 @@ public class CnaeTests
     [InlineData("492990/02", "cnae.R3")]
     [InlineData("4929_902", "cnae.R3")]
     [InlineData("4929x02", "cnae.R1")]
-    [InlineData("4929É02", "cnae.R1")]
-    [InlineData("\uFF14\uFF19\uFF12\uFF19\uFF19\uFF10\uFF12", "cnae.R1")]
-    [InlineData("4929\n902", "cnae.R1")]
+    [InlineData("4929É02", "cnae.R3")]
+    [InlineData("\uFF14\uFF19\uFF12\uFF19\uFF19\uFF10\uFF12", "cnae.R3")]
+    [InlineData("4929\n902", "cnae.R3")]
     [InlineData("492990", "cnae.R1")]
     [InlineData("", "cnae.R1")]
     public void ANamedRuleIsGivenForEachWrongShape(string value, string rule)

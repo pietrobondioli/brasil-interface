@@ -14,10 +14,10 @@ final class CboRegistry
     public static function calls(): array
     {
         return [
-            'cbo.format' => static fn(array $args, array $options): mixed => Cbo::format(\BrasilInterface\Generated\Readers::argText('cbo.format', 'value', $args[0])),
-            'cbo.parse' => static fn(array $args, array $options): mixed => Cbo::parse(\BrasilInterface\Generated\Readers::argText('cbo.parse', 'value', $args[0])),
-            'cbo.get' => static fn(array $args, array $options): mixed => Cbo::get(\BrasilInterface\Generated\Readers::argText('cbo.get', 'value', $args[0])),
-            'cbo.isValid' => static fn(array $args, array $options): mixed => Cbo::isValid(\BrasilInterface\Generated\Readers::argText('cbo.isValid', 'value', $args[0])),
+            'cbo.format' => static fn(array $args, array $options): mixed => Cbo::format(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cbo.parse' => static fn(array $args, array $options): mixed => Cbo::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cbo.get' => static fn(array $args, array $options): mixed => Cbo::get(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cbo.isValid' => static fn(array $args, array $options): mixed => Cbo::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -29,6 +29,17 @@ final class CboRegistry
             'cbo.get' => [],
             'cbo.isValid' => [],
             'cbo.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'cbo.format' => ['value'],
+            'cbo.get' => ['value'],
+            'cbo.isValid' => ['value'],
+            'cbo.parse' => ['value'],
         ];
     }
 }

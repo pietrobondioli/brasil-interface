@@ -46,7 +46,7 @@ final class BcbFocus
     private static function indicatorOf(string $fn, string $value): string
     {
         if (!Text::withinCap($value)) {
-            throw BrasilInterfaceApiException::badArgument($fn, 'indicator', 'C-NORM-8', 'indicator is over 256 code points');
+            throw BrasilInterfaceApiException::badArgument($fn, 'indicator', 'bcbFocus.R1', 'indicator is over 256 code points');
         }
         if (!Text::wellFormed($value)) {
             throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: indicator is not valid text", rule: 'bcbFocus.R1', field: 'indicator');

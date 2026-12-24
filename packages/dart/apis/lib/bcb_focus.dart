@@ -85,7 +85,7 @@ const String _unreserved =
 /// The indicator after the C-NORM-2 trim (bcbFocus.R1): at most 256 code
 /// points, well-formed, and not empty.
 String _indicatorOf(String fn, String value) {
-  final text = trim(underCap(fn, 'indicator', value));
+  final text = trim(underCap(fn, 'indicator', value, rule: 'bcbFocus.R1'));
   if (text.isEmpty) {
     throw badArgument(fn, 'indicator', 'bcbFocus.R1', 'indicator is empty');
   }

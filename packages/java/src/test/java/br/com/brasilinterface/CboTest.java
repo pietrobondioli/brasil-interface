@@ -42,12 +42,12 @@ class CboTest {
   }
 
   @Test
-  void wrongLengthLetterFullwidthDigitOrAccentBreaksR1() {
+  void wrongLengthOrLetterBreaksR1AndSymbolsBreakR2() {
     assertEquals("cbo.R1", ruleOf(() -> Cbo.parse("61251")));
     assertEquals("cbo.R1", ruleOf(() -> Cbo.parse("6125100")));
     assertEquals("cbo.R1", ruleOf(() -> Cbo.parse("61251A")));
-    assertEquals("cbo.R1", ruleOf(() -> Cbo.parse("６12510")));
-    assertEquals("cbo.R1", ruleOf(() -> Cbo.parse("6125é0")));
+    assertEquals("cbo.R2", ruleOf(() -> Cbo.parse("６12510")));
+    assertEquals("cbo.R2", ruleOf(() -> Cbo.parse("6125é0")));
     assertEquals("cbo.R1", ruleOf(() -> Cbo.parse("6125-1")));
     assertEquals("cbo.R1", ruleOf(() -> Cbo.parse(null)));
     assertEquals("cbo.R1", ruleOf(() -> Cbo.parse("")));

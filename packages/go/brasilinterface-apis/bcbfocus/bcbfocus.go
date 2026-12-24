@@ -84,7 +84,7 @@ func GetExpectations(ctx context.Context, indicator string, opts ...apis.Option)
 // indicatorOf is the indicator after C-NORM-2: text of 256 code points at most, and not empty (bcbFocus.R1).
 func indicatorOf(value string) (string, error) {
 	if client.OverCap(value) {
-		return "", client.Refuse(function, apis.KindInvalidArgument, "indicator", "C-NORM-8",
+		return "", client.Refuse(function, apis.KindInvalidArgument, "indicator", "bcbFocus.R1",
 			"indicator is over 256 code points")
 	}
 	if !utf8.ValidString(value) {

@@ -21,6 +21,12 @@ final class GeneratedCep {
           Map.entry("cep.getAddressInfo", Set.of("baseUrl", "provider", "timeout", "userAgent")),
           Map.entry("cep.getInfoByAddress", Set.of("baseUrl", "timeout", "userAgent")));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("cep.getAddressInfo", List.of("cep")),
+          Map.entry("cep.getInfoByAddress", List.of("uf", "city", "street")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "cep.getAddressInfo" -> cepGetAddressInfo(args, o);
@@ -30,20 +36,20 @@ final class GeneratedCep {
   }
 
   private static @Nullable Object cepGetAddressInfo(List<?> args, Map<?, ?> o) {
-    var cep = Adapter.text(args, 0);
     var b = GetAddressInfoOptions.builder();
     b.clientOptions(Adapter.clientOptions("cep.getAddressInfo", o));
     Adapter.choice("cep.getAddressInfo", o, "provider", Provider.class).ifPresent(b::provider);
     var options = b.build();
+    var cep = Adapter.text(args, 0);
     var result = Cep.getAddressInfo(cep, options);
     return Adapter.orNull(result.map(GeneratedCep::cepAddressJson));
   }
 
   private static @Nullable Object cepGetInfoByAddress(List<?> args, Map<?, ?> o) {
-    var uf = Adapter.text(args, 0);
+    var options = Adapter.clientOptions("cep.getInfoByAddress", o);
+    var uf = Adapter.uf(args, 0);
     var city = Adapter.text(args, 1);
     var street = Adapter.text(args, 2);
-    var options = Adapter.clientOptions("cep.getInfoByAddress", o);
     var result = Cep.getInfoByAddress(uf, city, street, options);
     return result.stream().map(GeneratedCep::cepAddressJson).toList();
   }

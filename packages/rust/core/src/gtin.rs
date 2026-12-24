@@ -10,10 +10,15 @@ use crate::Error;
 use crate::check::{digit_is, digits, mod10_complement, weighted_from_right};
 use crate::error::bad_check_digit;
 use crate::explain::{Outcome, Recorder, Trace};
-use crate::norm::canonical as normalise;
+use crate::norm::{Shape, canonical as normalise};
 
-const SEPARATORS: [char; 1] = [' '];
-const LENGTHS: [usize; 4] = [8, 12, 13, 14];
+const SHAPE: Shape = Shape {
+    separators: &[' '],
+    alnum: false,
+    lengths: &[8, 12, 13, 14],
+    rule: "gtin.R1",
+    steps: None,
+};
 
 /// The parts of a GTIN, as [`get_info`] returns them.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -32,12 +37,12 @@ fn check_ok(d: &[u32], t: &mut impl Trace) -> bool {
     d.split_last().is_some_and(|(_, data)| {
         let sum = weighted_from_right(t, "gtin.R2", 1.., data, [3, 1].into_iter());
         let expected = mod10_complement(t, "gtin.R3", sum);
-        digit_is(t, "gtin.R4", d, d.len(), expected)
+        digit_is(t, "gtin.R3", d, d.len(), expected)
     })
 }
 
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    normalise(function, value, &SEPARATORS, false, &LENGTHS, "gtin.R1")
+    normalise(function, value, &SHAPE)
 }
 
 /// The steps of `isValid`, for `brasili explain`.

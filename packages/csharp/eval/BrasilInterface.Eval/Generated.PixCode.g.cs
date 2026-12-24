@@ -20,6 +20,15 @@ internal static class PixCodeRegistry
             ["pixCode.isValid"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["pixCode.build"] = ["fields"],
+            ["pixCode.getInfo"] = ["value"],
+            ["pixCode.isValid"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {

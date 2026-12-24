@@ -82,7 +82,7 @@ func TestFormat(t *testing.T) {
 		{"3526-" + valid[5:], ruleSymbol},
 		{withLetter(0), ruleLayout},
 		{withLetter(18), ruleLayout},
-		{"３" + valid[1:], ruleLayout},
+		{"３" + valid[1:], ruleSymbol},
 	} {
 		_, err := nfekey.Format(c.in)
 		wantError(t, err, brasilinterface.KindInvalidInput, "nfeKey.format", c.rule)

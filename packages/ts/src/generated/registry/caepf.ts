@@ -4,14 +4,17 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "caepf.isValid": {
+    params: 1,
     options: [],
     call: (a) => caepf.isValid(a[0] as string),
   },
   "caepf.format": {
+    params: 1,
     options: [],
     call: (a) => caepf.format(a[0] as string),
   },
   "caepf.parse": {
+    params: 1,
     options: [],
     call: (a) => caepf.parse(a[0] as string),
   },

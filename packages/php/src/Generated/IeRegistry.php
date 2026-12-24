@@ -14,10 +14,10 @@ final class IeRegistry
     public static function calls(): array
     {
         return [
-            'ie.isValid' => static fn(array $args, array $options): mixed => Ie::isValid(\BrasilInterface\Generated\Readers::argText('ie.isValid', 'value', $args[0]), \BrasilInterface\Generated\Readers::argText('ie.isValid', 'uf', $args[1]), mode: \BrasilInterface\Mode::tryFrom(\BrasilInterface\Generated\Readers::text('ie.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('ie.isValid', 'mode', 'C-OPT-2', 'mode is not a known value')),
-            'ie.format' => static fn(array $args, array $options): mixed => Ie::format(\BrasilInterface\Generated\Readers::argText('ie.format', 'value', $args[0]), \BrasilInterface\Generated\Readers::argText('ie.format', 'uf', $args[1])),
-            'ie.parse' => static fn(array $args, array $options): mixed => Ie::parse(\BrasilInterface\Generated\Readers::argText('ie.parse', 'value', $args[0]), \BrasilInterface\Generated\Readers::argText('ie.parse', 'uf', $args[1])),
-            'ie.generate' => static fn(array $args, array $options): mixed => Ie::generate(uf: \BrasilInterface\Generated\Readers::optionalText('ie.generate', $options, 'uf', null), formatted: \BrasilInterface\Generated\Readers::flag('ie.generate', $options, 'formatted', false)),
+            'ie.isValid' => static fn(array $args, array $options): mixed => Ie::isValid(mode: \BrasilInterface\Mode::tryFrom(\BrasilInterface\Generated\Readers::text('ie.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('ie.isValid', 'mode', 'C-OPT-2', 'mode is not a known value'), uf: \BrasilInterface\Generated\Readers::argUf('ie.isValid', $args[1], 'C-NORM-9'), value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'ie.format' => static fn(array $args, array $options): mixed => Ie::format(uf: \BrasilInterface\Generated\Readers::argUf('ie.format', $args[1], 'C-NORM-9'), value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'ie.parse' => static fn(array $args, array $options): mixed => Ie::parse(uf: \BrasilInterface\Generated\Readers::argUf('ie.parse', $args[1], 'C-NORM-9'), value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'ie.generate' => static fn(array $args, array $options): mixed => Ie::generate(uf: \BrasilInterface\Generated\Readers::uf('ie.generate', $options, 'uf', null), formatted: \BrasilInterface\Generated\Readers::flag('ie.generate', $options, 'formatted', false)),
         ];
     }
 
@@ -29,6 +29,17 @@ final class IeRegistry
             'ie.generate' => ['formatted', 'uf'],
             'ie.isValid' => ['mode'],
             'ie.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'ie.format' => ['value', 'uf'],
+            'ie.generate' => [],
+            'ie.isValid' => ['value', 'uf'],
+            'ie.parse' => ['value', 'uf'],
         ];
     }
 }

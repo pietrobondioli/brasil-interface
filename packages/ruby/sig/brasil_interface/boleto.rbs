@@ -15,13 +15,6 @@ module BrasilInterface
       def self.new: (type: String, bank_code: String?, currency: String?, due_date: String?, amount: String?, free_field: String, segment: String?, value_type: String?, reference: String?, company_id: String?) -> instance
     end
 
-    class Reading < Data
-      attr_reader barcode: String
-      attr_reader digits_ok: bool
-
-      def self.new: (barcode: String, digits_ok: bool) -> instance
-    end
-
 
     def self?.valid?: (value value) -> bool
     def self?.parse: (value value) -> String

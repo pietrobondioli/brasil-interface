@@ -123,7 +123,7 @@ public static class BrDate
     /// <summary>True when the date is a holiday under the options: national, or the UF's too.</summary>
     public static bool IsHoliday(string? date, IsHolidayOptions? options)
     {
-        Options.Require(options, "date.isHoliday");
+        options ??= new IsHolidayOptions();
         List<DateHolidaysRow> rows = RowsFor("date.isHoliday", options.Uf);
         if (IsoDate.ParseDay(date) is not { } day)
         {
@@ -139,7 +139,7 @@ public static class BrDate
     public static IReadOnlyList<Holiday> GetHolidays(long year, GetHolidaysOptions? options)
     {
         const string fn = "date.getHolidays";
-        Options.Require(options, fn);
+        options ??= new GetHolidaysOptions();
         List<DateHolidaysRow> rows = RowsFor(fn, options.Uf);
         if (year < 1 || year > 9999)
         {
@@ -171,7 +171,7 @@ public static class BrDate
     /// </summary>
     public static bool IsBusinessDay(string? date, IsBusinessDayOptions? options)
     {
-        Options.Require(options, "date.isBusinessDay");
+        options ??= new IsBusinessDayOptions();
         var days = new BusinessDays(RowsFor("date.isBusinessDay", options.Uf));
         return IsoDate.ParseDay(date) is { } day && days.IsBusiness(day);
     }
@@ -182,7 +182,7 @@ public static class BrDate
     /// <summary>The n-th business day after a date under the options (date.R18).</summary>
     public static string AddBusinessDays(string? date, long n, AddBusinessDaysOptions? options)
     {
-        Options.Require(options, "date.addBusinessDays");
+        options ??= new AddBusinessDaysOptions();
         return Walk("date.addBusinessDays", "date.R18", date, n, options.Uf, 1);
     }
 
@@ -192,7 +192,7 @@ public static class BrDate
     /// <summary>The n-th business day before a date under the options (date.R19).</summary>
     public static string SubBusinessDays(string? date, long n, SubBusinessDaysOptions? options)
     {
-        Options.Require(options, "date.subBusinessDays");
+        options ??= new SubBusinessDaysOptions();
         return Walk("date.subBusinessDays", "date.R19", date, n, options.Uf, -1);
     }
 
@@ -207,7 +207,7 @@ public static class BrDate
     public static long DifferenceInBusinessDays(string? startDate, string? endDate, DifferenceInBusinessDaysOptions? options)
     {
         const string fn = "date.differenceInBusinessDays";
-        Options.Require(options, fn);
+        options ??= new DifferenceInBusinessDaysOptions();
         var days = new BusinessDays(RowsFor(fn, options.Uf));
         long start = IsoDate.ParseDay(startDate) ?? throw InvalidDate(fn);
         long end = IsoDate.ParseDay(endDate) ?? throw InvalidDate(fn);

@@ -23,7 +23,7 @@ const CURRENCY = /^[A-Z]{3}$/u;
 /** The currency code after C-NORM-2 and C-NORM-5: three ASCII letters, upper case (bcbPtax.R1). */
 function currencyOf(fn: string, value: unknown): string {
   if (!withinCap(value)) {
-    throw badArgument(fn, "currency", "C-NORM-8", "currency is over 256 code points");
+    throw badArgument(fn, "currency", "bcbPtax.R1", "currency is over 256 code points");
   }
   const code = trimmed(textOf(fn, "currency", "bcbPtax.R1", value)).replace(/[a-z]/gu, (c) =>
     c.toUpperCase(),

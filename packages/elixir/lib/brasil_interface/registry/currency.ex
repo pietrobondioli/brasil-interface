@@ -8,17 +8,17 @@ defmodule BrasilInterface.Registry.Currency do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("currency.format") do
     call = fn [value], _o -> Currency.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("currency.convertToWords") do
     call = fn [value], o -> Currency.convert_to_words(value, o) end
-    {:ok, {call, [fourteen: [:quatorze, :catorze]]}}
+    {:ok, {call, 1, [fourteen: [:quatorze, :catorze]]}}
   end
 
   def fetch("currency.parse") do
     call = fn [value], _o -> Currency.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

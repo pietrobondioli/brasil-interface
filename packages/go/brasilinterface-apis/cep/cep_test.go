@@ -132,9 +132,9 @@ func TestGetAddressInfoBrasilApi(t *testing.T) {
 func TestGetAddressInfoRefusesBadValues(t *testing.T) {
 	t.Parallel()
 	_, err := cep.GetAddressInfo(context.Background(), "1310100")
-	wantRefusal(t, err, apis.KindInvalidInput, "cep", "cep.R9")
+	wantRefusal(t, err, apis.KindInvalidInput, "cep", "cep.R1")
 	_, err = cep.GetAddressInfo(context.Background(), "01310/100")
-	wantRefusal(t, err, apis.KindInvalidInput, "cep", "cep.R9")
+	wantRefusal(t, err, apis.KindInvalidInput, "cep", "cep.R2")
 }
 
 func TestCallsRefuseABadTimeout(t *testing.T) {
@@ -192,7 +192,7 @@ func TestNilOptionsAreSkippedAndTheZeroProviderIsViaCep(t *testing.T) {
 func TestCityOver256IsInvalidInputBeforeAnyRequest(t *testing.T) {
 	t.Parallel()
 	_, err := cep.GetInfoByAddress(context.Background(), "SP", strings.Repeat("x", 257), "Paulista", serve(t, nil))
-	wantRefusal(t, err, apis.KindInvalidInput, "city", "C-NORM-8")
+	wantRefusal(t, err, apis.KindInvalidInput, "city", "cep.R13")
 }
 
 func TestTextThatIsNotUnicodeIsInvalidInputBeforeAnyRequest(t *testing.T) {

@@ -8,12 +8,12 @@ defmodule BrasilInterface.Registry.Renavam do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("renavam.isValid") do
     call = fn [value], _o -> Renavam.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("renavam.generate") do
     call = fn [], _o -> Renavam.generate() end
-    {:ok, {call, []}}
+    {:ok, {call, 0, []}}
   end
 
   def fetch(_id), do: :error

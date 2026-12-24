@@ -666,6 +666,7 @@
    "expect": {
     "error": {
      "kind": "rate_limited",
+     "rule": "C-ERR-2",
      "retryAfter": 30
     }
    },
@@ -681,6 +682,7 @@
    "expect": {
     "error": {
      "kind": "rate_limited",
+     "rule": "C-ERR-2",
      "retryAfter": 30
     }
    },
@@ -696,6 +698,7 @@
    "expect": {
     "error": {
      "kind": "rate_limited",
+     "rule": "C-ERR-2",
      "retryAfter": 0
     }
    },
@@ -711,6 +714,7 @@
    "expect": {
     "error": {
      "kind": "rate_limited",
+     "rule": "C-ERR-2",
      "retryAfter": null
     }
    },
@@ -726,6 +730,7 @@
    "expect": {
     "error": {
      "kind": "rate_limited",
+     "rule": "C-ERR-2",
      "retryAfter": null
     }
    },
@@ -740,7 +745,8 @@
    "args": [],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -755,7 +761,8 @@
    "args": [],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -770,7 +777,8 @@
    "args": [],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -784,7 +792,8 @@
    "args": [],
    "expect": {
     "error": {
-     "kind": "not_found"
+     "kind": "not_found",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -798,7 +807,8 @@
    "args": [],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NET-2"
     }
    },
    "rules": [
@@ -815,7 +825,8 @@
    "args": [],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NET-2"
     }
    },
    "rules": [
@@ -835,7 +846,8 @@
    "args": [],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-OPT-1"
     }
    },
    "rules": [
@@ -855,7 +867,8 @@
    "args": [],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -871,7 +884,8 @@
    "args": [],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -887,7 +901,8 @@
    "args": [],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -903,7 +918,8 @@
    "args": [],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -919,7 +935,8 @@
    "args": [],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -935,7 +952,8 @@
    "args": [],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -951,7 +969,8 @@
    "args": [],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -967,7 +986,8 @@
    "args": [],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -983,7 +1003,8 @@
    "args": [],
    "expect": {
     "error": {
-     "kind": "rate_limited"
+     "kind": "rate_limited",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -1000,7 +1021,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NET-2"
     }
    },
    "rules": [
@@ -1017,7 +1039,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NET-2"
     }
    },
    "rules": [
@@ -1034,7 +1057,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NET-2"
     }
    },
    "rules": [
@@ -1051,7 +1075,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NET-2"
     }
    },
    "rules": [
@@ -1068,7 +1093,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NET-2"
     }
    },
    "rules": [
@@ -1085,7 +1111,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NET-2"
     }
    },
    "rules": [
@@ -1102,7 +1129,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NET-2"
     }
    },
    "rules": [
@@ -1119,7 +1147,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NET-2"
     }
    },
    "rules": [
@@ -1136,7 +1165,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NET-2"
     }
    },
    "rules": [
@@ -1153,7 +1183,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NET-2"
     }
    },
    "rules": [
@@ -1170,7 +1201,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NET-2"
     }
    },
    "rules": [
@@ -1187,7 +1219,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NET-2"
     }
    },
    "rules": [
@@ -1204,7 +1237,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NET-2"
     }
    },
    "rules": [
@@ -1221,7 +1255,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NET-2"
     }
    },
    "rules": [
@@ -1238,7 +1273,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NET-2"
     }
    },
    "rules": [
@@ -1255,7 +1291,8 @@
    },
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NET-2"
     }
    },
    "rules": [
@@ -1263,22 +1300,23 @@
    ],
    "fixture": "sem-requisicao"
   },
-  {"id": "ibge.listStates.x041", "fn": "ibge.listStates", "args": [], "expect": {"error": {"kind": "upstream"}}, "rules": ["ibge.R12"], "fixture": "listStates-x041"},
+  {"id": "ibge.listStates.x041", "fn": "ibge.listStates", "args": [], "expect": {"error": {"kind": "upstream", "rule": "C-ERR-2"}}, "rules": ["ibge.R12"], "fixture": "listStates-x041"},
   {"id": "ibge.listStates.x042", "fn": "ibge.listStates", "args": [], "expect": {"returns": [{"ibgeCode": "12", "uf": "AC", "name": "Acre", "region": {"ibgeCode": "1", "code": "N", "name": "Norte"}}, {"ibgeCode": "27", "uf": "AL", "name": "Alagoas", "region": {"ibgeCode": "2", "code": "NE", "name": "Nordeste"}}, {"ibgeCode": "13", "uf": "AM", "name": "Amazonas", "region": {"ibgeCode": "1", "code": "N", "name": "Norte"}}, {"ibgeCode": "16", "uf": "AP", "name": "Amapá", "region": {"ibgeCode": "1", "code": "N", "name": "Norte"}}, {"ibgeCode": "29", "uf": "BA", "name": "Bahia", "region": {"ibgeCode": "2", "code": "NE", "name": "Nordeste"}}, {"ibgeCode": "23", "uf": "CE", "name": "Ceará", "region": {"ibgeCode": "2", "code": "NE", "name": "Nordeste"}}, {"ibgeCode": "53", "uf": "DF", "name": "Distrito Federal", "region": {"ibgeCode": "5", "code": "CO", "name": "Centro-Oeste"}}, {"ibgeCode": "32", "uf": "ES", "name": "Espírito Santo", "region": {"ibgeCode": "3", "code": "SE", "name": "Sudeste"}}, {"ibgeCode": "52", "uf": "GO", "name": "Goiás", "region": {"ibgeCode": "5", "code": "CO", "name": "Centro-Oeste"}}, {"ibgeCode": "21", "uf": "MA", "name": "Maranhão", "region": {"ibgeCode": "2", "code": "NE", "name": "Nordeste"}}, {"ibgeCode": "31", "uf": "MG", "name": "Minas Gerais", "region": {"ibgeCode": "3", "code": "SE", "name": "Sudeste"}}, {"ibgeCode": "50", "uf": "MS", "name": "Mato Grosso do Sul", "region": {"ibgeCode": "5", "code": "CO", "name": "Centro-Oeste"}}, {"ibgeCode": "51", "uf": "MT", "name": "Mato Grosso", "region": {"ibgeCode": "5", "code": "CO", "name": "Centro-Oeste"}}, {"ibgeCode": "15", "uf": "PA", "name": "Pará", "region": {"ibgeCode": "1", "code": "N", "name": "Norte"}}, {"ibgeCode": "25", "uf": "PB", "name": "Paraíba", "region": {"ibgeCode": "2", "code": "NE", "name": "Nordeste"}}, {"ibgeCode": "26", "uf": "PE", "name": "Pernambuco", "region": {"ibgeCode": "2", "code": "NE", "name": "Nordeste"}}, {"ibgeCode": "22", "uf": "PI", "name": "Piauí", "region": {"ibgeCode": "2", "code": "NE", "name": "Nordeste"}}, {"ibgeCode": "41", "uf": "PR", "name": "Paraná", "region": {"ibgeCode": "4", "code": "S", "name": "Sul"}}, {"ibgeCode": "33", "uf": "RJ", "name": "Rio de Janeiro", "region": {"ibgeCode": "3", "code": "SE", "name": "Sudeste"}}, {"ibgeCode": "24", "uf": "RN", "name": "Rio Grande do Norte", "region": {"ibgeCode": "2", "code": "NE", "name": "Nordeste"}}, {"ibgeCode": "11", "uf": "RO", "name": "Rondônia", "region": {"ibgeCode": "1", "code": "N", "name": "Norte"}}, {"ibgeCode": "14", "uf": "RR", "name": "Roraima", "region": {"ibgeCode": "1", "code": "N", "name": "Norte"}}, {"ibgeCode": "43", "uf": "RS", "name": "Rio Grande do Sul", "region": {"ibgeCode": "4", "code": "S", "name": "Sul"}}, {"ibgeCode": "42", "uf": "SC", "name": "Santa Catarina", "region": {"ibgeCode": "4", "code": "S", "name": "Sul"}}, {"ibgeCode": "28", "uf": "SE", "name": "Sergipe", "region": {"ibgeCode": "2", "code": "NE", "name": "Nordeste"}}, {"ibgeCode": "35", "uf": "SP", "name": "São Paulo", "region": {"ibgeCode": "3", "code": "SE", "name": "Sudeste"}}, {"ibgeCode": "17", "uf": "TO", "name": "Tocantins", "region": {"ibgeCode": "1", "code": "N", "name": "Norte"}}]}, "rules": ["ibge.R3"], "fixture": "listStates-x042"},
-  {"id": "ibge.listStates.x043", "fn": "ibge.listStates", "args": [], "expect": {"error": {"kind": "upstream"}}, "rules": ["ibge.R12"], "fixture": "listStates-x043"},
-  {"id": "ibge.listStates.x044", "fn": "ibge.listStates", "args": [], "expect": {"error": {"kind": "upstream"}}, "rules": ["ibge.R12"], "fixture": "listStates-x044"},
-  {"id": "ibge.listStates.x045", "fn": "ibge.listStates", "args": [], "expect": {"error": {"kind": "rate_limited", "retryAfter": null}}, "rules": ["ibge.R12"], "fixture": "listStates-x045"},
-  {"id": "ibge.listStates.x046", "fn": "ibge.listStates", "args": [], "expect": {"error": {"kind": "rate_limited", "retryAfter": null}}, "rules": ["ibge.R12"], "fixture": "listStates-x046"},
-  {"id": "ibge.listStates.x047", "fn": "ibge.listStates", "args": [], "expect": {"error": {"kind": "rate_limited", "retryAfter": 2147483647}}, "rules": ["ibge.R12"], "fixture": "listStates-x047"},
-  {"id": "ibge.listStates.x048", "fn": "ibge.listStates", "args": [], "expect": {"error": {"kind": "rate_limited", "retryAfter": 0}}, "rules": ["ibge.R12"], "fixture": "listStates-x048"},
-  {"id": "ibge.listStates.x049", "fn": "ibge.listStates", "args": [], "expect": {"error": {"kind": "rate_limited", "retryAfter": null}}, "rules": ["ibge.R12"], "fixture": "listStates-x049"},
+  {"id": "ibge.listStates.x043", "fn": "ibge.listStates", "args": [], "expect": {"error": {"kind": "upstream", "rule": "C-ERR-2"}}, "rules": ["ibge.R12"], "fixture": "listStates-x043"},
+  {"id": "ibge.listStates.x044", "fn": "ibge.listStates", "args": [], "expect": {"error": {"kind": "upstream", "rule": "C-ERR-2"}}, "rules": ["ibge.R12"], "fixture": "listStates-x044"},
+  {"id": "ibge.listStates.x045", "fn": "ibge.listStates", "args": [], "expect": {"error": {"kind": "rate_limited", "rule": "C-ERR-2", "retryAfter": null}}, "rules": ["ibge.R12"], "fixture": "listStates-x045"},
+  {"id": "ibge.listStates.x046", "fn": "ibge.listStates", "args": [], "expect": {"error": {"kind": "rate_limited", "rule": "C-ERR-2", "retryAfter": null}}, "rules": ["ibge.R12"], "fixture": "listStates-x046"},
+  {"id": "ibge.listStates.x047", "fn": "ibge.listStates", "args": [], "expect": {"error": {"kind": "rate_limited", "rule": "C-ERR-2", "retryAfter": 2147483647}}, "rules": ["ibge.R12"], "fixture": "listStates-x047"},
+  {"id": "ibge.listStates.x048", "fn": "ibge.listStates", "args": [], "expect": {"error": {"kind": "rate_limited", "rule": "C-ERR-2", "retryAfter": 0}}, "rules": ["ibge.R12"], "fixture": "listStates-x048"},
+  {"id": "ibge.listStates.x049", "fn": "ibge.listStates", "args": [], "expect": {"error": {"kind": "rate_limited", "rule": "C-ERR-2", "retryAfter": null}}, "rules": ["ibge.R12"], "fixture": "listStates-x049"},
   {
    "id": "ibge.listRegions.x001",
    "fn": "ibge.listRegions",
    "args": [],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -1293,7 +1331,8 @@
    "args": [],
    "expect": {
     "error": {
-     "kind": "not_found"
+     "kind": "not_found",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -1351,7 +1390,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "not_found"
+     "kind": "not_found",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -1367,7 +1407,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -1384,7 +1425,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
     }
    },
    "rules": [
@@ -1400,7 +1442,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
     }
    },
    "rules": [
@@ -1416,16 +1459,14 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "C-NORM-9"
     }
    },
    "rules": [
     "ibge.R1"
    ],
-   "fixture": "listMunicipalities-x007",
-   "tags": [
-    "dynamic-only"
-   ]
+   "fixture": "listMunicipalities-x007"
   },
   {
    "id": "ibge.getMunicipality.x001",
@@ -1453,7 +1494,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -1470,7 +1512,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -1487,7 +1530,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -1504,7 +1548,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "not_found"
+     "kind": "not_found",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -1520,7 +1565,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_argument"
+     "kind": "invalid_argument",
+     "rule": "ibge.R2"
     }
    },
    "rules": [
@@ -1536,7 +1582,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "C-NORM-1"
     }
    },
    "rules": [
@@ -1555,7 +1602,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -1572,7 +1620,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -1589,7 +1638,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -1606,7 +1656,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -1623,7 +1674,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "not_found"
+     "kind": "not_found",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -1639,7 +1691,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "C-NORM-1"
     }
    },
    "rules": [

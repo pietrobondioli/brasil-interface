@@ -19,6 +19,13 @@ final class GeneratedCno {
           Map.entry("cno.isValid", Set.of()),
           Map.entry("cno.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("cno.format", List.of("value")),
+          Map.entry("cno.isValid", List.of("value")),
+          Map.entry("cno.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "cno.isValid" -> cnoIsValid(args);

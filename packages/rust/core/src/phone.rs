@@ -12,11 +12,20 @@
 use crate::check::text;
 use crate::error::invalid_input;
 use crate::generated_data::PHONE_AREA_CODES;
-use crate::norm::{bounded, canonical as normalise, mask, trim};
+use crate::norm::{Shape, Steps, bounded, canonical as normalise, mask, trim};
 use crate::{Error, random};
 
-const SEPARATORS: [char; 4] = ['(', ')', '-', ' '];
-const LENGTHS: [usize; 2] = [10, 11];
+const SHAPE: Shape = Shape {
+    separators: &['(', ')', '-', ' '],
+    alnum: false,
+    lengths: &[10, 11],
+    rule: "phone.R1",
+    steps: Some(Steps {
+        symbol: "phone.R2",
+        alphabet: "phone.R1",
+        length: "phone.R1",
+    }),
+};
 const MOBILE_LEN: usize = 11;
 const LANDLINE_MASK: &str = "dd dddd-dddd";
 const MOBILE_MASK: &str = "dd ddddd-dddd";
@@ -33,7 +42,7 @@ pub struct GenerateOptions {
 
 /// The canonical form (`phone.R1`). A `+` is never a separator, so it names `phone.R2`.
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    normalise(function, value, &SEPARATORS, false, &LENGTHS, "phone.R1").map_err(|err| {
+    normalise(function, value, &SHAPE).map_err(|err| {
         if bounded(value).is_some_and(|b| b.contains('+')) {
             Error {
                 rule: "phone.R2",

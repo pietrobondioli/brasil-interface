@@ -8,22 +8,26 @@ from typing import Any, Final
 from brasil_interface import cnae
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "cnae.format": (
         lambda a, _o: cnae.format(a[0]),
+        1,
         (),
     ),
     "cnae.parse": (
         lambda a, _o: cnae.parse(a[0]),
+        1,
         (),
     ),
     "cnae.get": (
         lambda a, _o: cnae.get(a[0]),
+        1,
         (),
     ),
     "cnae.isValid": (
         lambda a, _o: cnae.is_valid(a[0]),
+        1,
         (),
     ),
 }

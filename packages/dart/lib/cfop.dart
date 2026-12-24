@@ -5,7 +5,6 @@
 library;
 
 import 'package:brasil_interface/src/digits.dart';
-import 'package:brasil_interface/src/errors.dart';
 import 'package:brasil_interface/src/generated/cfop_data.dart';
 import 'package:brasil_interface/src/normalise.dart';
 
@@ -42,27 +41,13 @@ final Shape _shape = Shape(
   separators: '. ',
   upper: false,
   pattern: RegExp(r'^[0-9]{4}$'),
+  steps: const Steps(
+    symbol: 'cfop.R2',
+    alphabet: 'cfop.R1',
+    length: 'cfop.R1',
+    chars: digits,
+  ),
 );
-final RegExp _symbol = RegExp(r'[^\p{L}\p{N}]', unicode: true);
-
-/// The rule a value of the wrong shape breaks: a symbol (R2), else a letter or
-/// a length other than 4 or a value over 256 code points (R1).
-String _brokenRule(String value) {
-  final bare = (bounded(value) ?? '').replaceAll(RegExp('[. ]'), '');
-  return bare.contains(_symbol) ? 'cfop.R2' : 'cfop.R1';
-}
-
-/// The canonical form of [value] (R1 to R3), or `invalid_input` raised by [fn].
-String _canonicalOrThrow(String fn, String value) {
-  final s = canonical(value, _shape);
-  if (s != null) return s;
-  throw BrasilInterfaceException(
-    ErrorKind.invalidInput,
-    fn,
-    '$fn: value has the wrong shape',
-    rule: _brokenRule(value),
-  );
-}
 
 /// Whether [value] is one of the 619 codes of the table, after R1 and R2 (R3).
 /// Never throws for a bad value.
@@ -70,11 +55,11 @@ bool isValid(String value) => get(value) != null;
 
 /// Formats [value] as `X.XXX` (R6). Checks the shape only, not the table.
 String format(String value) =>
-    mask('d.ddd', _canonicalOrThrow('cfop.format', value));
+    mask('d.ddd', canonicalOrThrow('cfop.format', value, _shape));
 
 /// The 4-digit canonical form of [value] (R7). Checks the shape only, not the
 /// table.
-String parse(String value) => _canonicalOrThrow('cfop.parse', value);
+String parse(String value) => canonicalOrThrow('cfop.parse', value, _shape);
 
 /// The record of a code of the table, or null when [value] is not one of the
 /// 619 codes (C-NULL-1). Never throws for a bad value.

@@ -8,22 +8,22 @@ defmodule BrasilInterface.Registry.Rg do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("rg.isValid") do
     call = fn [value, uf], o -> Rg.valid?(value, uf, o) end
-    {:ok, {call, [check_digit: :boolean]}}
+    {:ok, {call, 2, [check_digit: :boolean]}}
   end
 
   def fetch("rg.format") do
     call = fn [value, uf], _o -> Rg.format(value, uf) end
-    {:ok, {call, []}}
+    {:ok, {call, 2, []}}
   end
 
   def fetch("rg.parse") do
     call = fn [value, uf], _o -> Rg.parse(value, uf) end
-    {:ok, {call, []}}
+    {:ok, {call, 2, []}}
   end
 
   def fetch("rg.generate") do
     call = fn [], o -> Rg.generate(o) end
-    {:ok, {call, [uf: :string, formatted: :boolean]}}
+    {:ok, {call, 0, [uf: :string, formatted: :boolean]}}
   end
 
   def fetch(_id), do: :error

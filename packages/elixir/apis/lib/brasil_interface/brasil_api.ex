@@ -66,7 +66,7 @@ defmodule BrasilInterface.BrasilApi do
     fun = "brasilApi.cnpj"
 
     with {:ok, client} <- Http.client(fun, @base_url, opts),
-         {:ok, value} <- capped(fun, "cnpj", value),
+         {:ok, value} <- capped(fun, "cnpj", "brasilApi.R3", value),
          digits =
            value
            |> Text.trim()
@@ -98,7 +98,7 @@ defmodule BrasilInterface.BrasilApi do
     fun = "brasilApi.ddd"
 
     with {:ok, client} <- Http.client(fun, @base_url, opts),
-         {:ok, value} <- capped(fun, "ddd", value),
+         {:ok, value} <- capped(fun, "ddd", "brasilApi.R6", value),
          {:ok, key} <- form(fun, "ddd", "brasilApi.R6", Text.trim(value), ~r/\A[0-9]{2}\z/) do
       Http.record(
         client,
@@ -146,7 +146,7 @@ defmodule BrasilInterface.BrasilApi do
     fun = "brasilApi.isbn"
 
     with {:ok, client} <- Http.client(fun, @base_url, opts),
-         {:ok, value} <- capped(fun, "isbn", value),
+         {:ok, value} <- capped(fun, "isbn", "brasilApi.R11", value),
          text =
            value
            |> Text.trim()
@@ -165,7 +165,7 @@ defmodule BrasilInterface.BrasilApi do
     fun = "brasilApi.ncm"
 
     with {:ok, client} <- Http.client(fun, @base_url, opts),
-         {:ok, value} <- capped(fun, "code", value),
+         {:ok, value} <- capped(fun, "code", "brasilApi.R13", value),
          digits =
            value
            |> Text.trim()
@@ -340,7 +340,7 @@ defmodule BrasilInterface.BrasilApi do
 
   # The domain in lower case ASCII, one or more labels and `.br`, at most 253 bytes (brasilApi.R16).
   defp domain_of(fun, value) do
-    with {:ok, value} <- capped(fun, "domain", value) do
+    with {:ok, value} <- capped(fun, "domain", "brasilApi.R16", value) do
       text =
         value
         |> Text.trim()
@@ -353,13 +353,12 @@ defmodule BrasilInterface.BrasilApi do
     end
   end
 
-  # C-NORM-8: over 256 code points, counted before trim, is invalid_argument before any other check.
-  # C-NORM-1: a value that is not text, or not valid UTF-8, is invalid_input, before any request.
-  defp capped(fun, field, value) do
+  # Over 256 code points, counted before trim, is invalid_argument under the parameter's rule (DEC-345),
+  # before any other check. C-NORM-1: a value that is not text, or not valid UTF-8, is invalid_input.
+  defp capped(fun, field, rule, value) do
     cond do
       Text.over_cap?(value) ->
-        {:error,
-         Error.bad_argument(fun, field, "C-NORM-8", "#{fun}: #{field} is over 256 code points")}
+        {:error, Error.bad_argument(fun, field, rule, "#{fun}: #{field} is over 256 code points")}
 
       not is_binary(value) or not String.valid?(value) ->
         {:error, Error.bad_input(fun, field, "C-NORM-1", "#{fun}: #{field} is not valid text")}

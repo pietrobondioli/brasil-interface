@@ -7,12 +7,22 @@
 //! ```
 
 use crate::check::text;
-use crate::error::{invalid_input, out_of_range, unsupported};
+use crate::error::{out_of_range, unsupported};
 use crate::generated_cep_cep_ranges::CEP_CEP_RANGES as RANGES;
-use crate::norm::{bounded, mask};
+use crate::norm::{self, Shape, Steps, mask};
 use crate::{Error, random};
 
-const SEPARATORS: [char; 3] = ['.', '-', ' '];
+const SHAPE: Shape = Shape {
+    separators: &['.', '-', ' '],
+    alnum: false,
+    lengths: &[8],
+    rule: "cep.R1",
+    steps: Some(Steps {
+        symbol: "cep.R2",
+        alphabet: "cep.R3",
+        length: "cep.R1",
+    }),
+};
 const MASK: &str = "ddddd-ddd";
 
 /// Options for [`generate_with`]. The default is the plain 8 digits.
@@ -25,24 +35,7 @@ pub struct GenerateOptions {
 /// Trim, drop the separators, then check the characters (`cep.R2` for punctuation, `cep.R3` for
 /// letters and other digits) before the length (`cep.R1`). Each error names the rule that failed.
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    let trimmed = bounded(value).ok_or_else(|| invalid_input(function, "cep.R1"))?;
-    let digits: String = trimmed
-        .chars()
-        .filter(|c| !SEPARATORS.contains(c))
-        .collect();
-    if let Some(bad) = digits.chars().find(|c| !c.is_ascii_digit()) {
-        let rule = if bad.is_alphanumeric() {
-            "cep.R3"
-        } else {
-            "cep.R2"
-        };
-        return Err(invalid_input(function, rule));
-    }
-    if digits.len() == 8 {
-        Ok(digits)
-    } else {
-        Err(invalid_input(function, "cep.R1"))
-    }
+    norm::canonical(function, value, &SHAPE)
 }
 
 /// Whether `value` has the shape of a CEP: 8 digits after normalisation (`cep.R1`-`cep.R5`).
@@ -135,7 +128,7 @@ mod tests {
         );
         assert_eq!(
             format("０１３１０１００"),
-            Err(invalid_input("cep.format", "cep.R3"))
+            Err(invalid_input("cep.format", "cep.R2"))
         );
     }
 

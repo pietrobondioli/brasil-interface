@@ -8,22 +8,26 @@ from typing import Any, Final
 from brasil_interface import ie
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "ie.isValid": (
         lambda a, o: ie.is_valid(a[0], a[1], **o),
+        2,
         ("mode",),
     ),
     "ie.format": (
         lambda a, _o: ie.format(a[0], a[1]),
+        2,
         (),
     ),
     "ie.parse": (
         lambda a, _o: ie.parse(a[0], a[1]),
+        2,
         (),
     ),
     "ie.generate": (
         lambda _a, o: ie.generate(**o),
+        0,
         ("uf", "formatted"),
     ),
 }

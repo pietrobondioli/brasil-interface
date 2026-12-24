@@ -62,7 +62,7 @@ defmodule BrasilInterface.Apis.ClientsTest do
       assert {:error, %Error{kind: :invalid_input, field: "code"}} = Ibge.get_cnae(value, [])
     end
 
-    assert {:error, %Error{kind: :invalid_argument, rule: "C-NORM-8"}} =
+    assert {:error, %Error{kind: :invalid_argument, rule: "ibge.R2"}} =
              Ibge.get_cnae(String.duplicate("1", 256) <> <<0xFF>>, [])
   end
 

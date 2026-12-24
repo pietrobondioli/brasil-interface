@@ -61,7 +61,7 @@ fn key_of(
         return Err(bad(
             function,
             field,
-            "C-NORM-8",
+            rule,
             &format!("{field} is over 256 code points"),
         ));
     }
@@ -361,7 +361,7 @@ pub fn registro_br_availability_with(
         return Err(bad(
             FUNCTION,
             "domain",
-            "C-NORM-8",
+            "brasilApi.R16",
             "domain is over 256 code points",
         ));
     }

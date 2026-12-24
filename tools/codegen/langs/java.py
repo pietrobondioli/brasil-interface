@@ -17,6 +17,7 @@ import json
 from dataclasses import dataclass
 
 from tools.codegen import model, names
+from tools.codegen.langs._java_tables import IND, WIDTH, key_table, row_table
 
 
 @dataclass(frozen=True)
@@ -35,13 +36,10 @@ PACKAGES = {
     "core": Package("br.com.brasilinterface", "packages/java"),
     "apis": Package("br.com.brasilinterface.apis", "packages/java/apis"),
 }
-WIDTH = 100
-IND = "  "
 SCALARS = {"string": "String", "bool": "boolean", "decimal": "String", "date": "String", "uf": "String", "int": "long"}
 BOXED = {"boolean": "Boolean", "long": "Long"}
+JAVA_UTIL = ["java.util.List", "java.util.Map", "java.util.Set"]
 JAVA_FUNCTIONS = {0: "Supplier", 1: "Function", 2: "BiFunction"}
-# One constant holds at most 65,535 bytes of UTF-8 (JVMS 4.4.7).
-CHUNK = 60_000
 
 
 def cls(d: model.Domain) -> str:
@@ -104,6 +102,8 @@ def option_line(o: model.Option, fn: str) -> list[str]:
     name = names.camel(o.name)
     if o.enum_values:
         head = f'Adapter.choice("{fn}", o, "{o.name}", {names.pascal(o.name)}.class)'
+    elif o.name == "uf":
+        head = "Adapter.uf(o)"
     else:
         head = f'Adapter.{"flag" if o.type == "bool" else "string"}("{fn}", o, "{o.name}")'
     line = f"{head}.ifPresent(b::{name});"
@@ -123,12 +123,12 @@ def options_lines(d: model.Domain, f: model.Function) -> list[str]:
     return [*lines, *(x for o in own for x in option_line(o, f.id)), "var options = b.build();"]
 
 
-def argument(t: str, i: int, fn: str) -> str:
+def argument(p: model.Param, i: int, fn: str) -> str:
     """Return the expression that reads argument i, for the function fn that errors name."""
-    name = model.record_name(t)
-    if name is not None:
+    if name := model.record_name(p["type"]):
         return f'{names.camel(name)}("{fn}", args, {i})'
-    return f"Adapter.{'number' if t == 'int' else 'text'}(args, {i})"
+    reader = "number" if p["type"] == "int" else "uf" if p["name"] == "uf" else "text"
+    return f"Adapter.{reader}(args, {i})"
 
 
 def gen_cls(d: model.Domain) -> str:
@@ -155,14 +155,13 @@ def to_json(d: model.Domain, t: str, value: str) -> str:
 
 
 def handler(d: model.Domain, f: model.Function) -> list[str]:
-    """Return the private method that answers one function."""
+    """Return the private method that answers one function. Options are read before the arguments (DEC-331)."""
     signature = [*(["List<?> args"] if f.params else []), *(["Map<?, ?> o"] if f.options else [])]
     head = f"private static @Nullable Object {handler_name(d, f)}({', '.join(signature)}) {{"
     args = [names.camel(p["name"]) for p in f.params]
-    body = [f"var {a} = {argument(p['type'], i, f.id)};" for i, (a, p) in enumerate(zip(args, f.params, strict=True))]
-    if f.options:
-        body += options_lines(d, f)
-        args.append("options")
+    body = options_lines(d, f) if f.options else []
+    body += [f"var {a} = {argument(p, i, f.id)};" for i, (a, p) in enumerate(zip(args, f.params, strict=True))]
+    args += ["options"] if f.options else []
     call = f"{cls(d)}.{names.camel(f.op)}({', '.join(args)})"
     result = to_json(d, f.returns, "result")
     body += [f"return {call};"] if result == "result" else [f"var result = {call};", f"return {result};"]
@@ -199,7 +198,7 @@ def record_input(d: model.Domain, name: str) -> list[str]:
     args: list[str] = []
     for k, t in fields.items():
         optional = model.inner(t, "optional") is not None
-        args.append(f'Adapter.{"string" if optional else "field"}(json, "{k}")')
+        args.append(f'Adapter.{"string" if optional else "field"}(json, fn, "{k}")')
     return [
         f"{IND}private static {cls(d)}.{name} {names.camel(name)}(String fn, List<?> args, int index) {{",
         f"{IND * 2}var json = Adapter.object(fn, args, index, {cls(d)}.{name}.class);",
@@ -210,23 +209,37 @@ def record_input(d: model.Domain, name: str) -> list[str]:
     ]
 
 
-def option_keys(funcs: list[tuple[model.Domain, model.Function]]) -> list[str]:
-    """Return the table of the option keys each function declares, sorted by function id (C-OPT-1)."""
-    entries = sorted(((f.id, sorted(o.name for o in f.options)) for _, f in funcs), key=lambda e: e[0])
-    items = [f"Map.entry({json.dumps(fn)}, Set.of({', '.join(json.dumps(k) for k in keys)}))" for fn, keys in entries]
+def map_field(typ: str, name: str, entries: list[tuple[str, str]]) -> list[str]:
+    """Return a constant map by function id, as google-java-format lays it out.
+
+    The whole field on one line, then the call after the `=`, then the entries on one line, then one each.
+    """
+    items = [f"Map.entry({json.dumps(fn)}, {value})" for fn, value in sorted(entries)]
     joined = ", ".join(items)
-    head = f"{IND}static final Map<String, Set<String>> OPTION_KEYS ="
-    # google-java-format: the whole field, then the call after the `=`, then the entries on one line, then one each.
+    head = f"{IND}static final Map<String, {typ}> {name} ="
     if len(f"{head} Map.ofEntries({joined});") <= WIDTH:
-        body = [f"{head} Map.ofEntries({joined});"]
-    elif len(f"{IND * 3}Map.ofEntries({joined});") <= WIDTH:
-        body = [head, f"{IND * 3}Map.ofEntries({joined});"]
-    elif len(f"{IND * 5}{joined});") <= WIDTH:
-        body = [head, f"{IND * 3}Map.ofEntries(", f"{IND * 5}{joined});"]
-    else:
-        body = [head, f"{IND * 3}Map.ofEntries(", *(f"{IND * 5}{x}," for x in items[:-1]), f"{IND * 5}{items[-1]});"]
+        return [f"{head} Map.ofEntries({joined});", ""]
+    if len(f"{IND * 3}Map.ofEntries({joined});") <= WIDTH:
+        return [head, f"{IND * 3}Map.ofEntries({joined});", ""]
+    if len(f"{IND * 5}{joined});") <= WIDTH:
+        return [head, f"{IND * 3}Map.ofEntries(", f"{IND * 5}{joined});", ""]
+    rows = [*(f"{IND * 5}{x}," for x in items[:-1]), f"{IND * 5}{items[-1]});"]
+    return [head, f"{IND * 3}Map.ofEntries(", *rows, ""]
+
+
+def option_keys(functions: list[model.Function]) -> list[str]:
+    """Return the table of the option keys each function declares (C-OPT-1)."""
+    entries = [
+        (f.id, f"Set.of({', '.join(json.dumps(k) for k in sorted(o.name for o in f.options))})") for f in functions
+    ]
     doc = f"{IND}/** The option keys each function declares. The JSON boundary rejects any other (C-OPT-1). */"
-    return [doc, *body, ""]
+    return [doc, *map_field("Set<String>", "OPTION_KEYS", entries)]
+
+
+def param_names(functions: list[model.Function]) -> list[str]:
+    """Return the table of the arguments of each function, in order."""
+    entries = [(f.id, f"List.of({', '.join(json.dumps(p['name']) for p in f.params)})") for f in functions]
+    return [f"{IND}/** The arguments of each function, in order. */", *map_field("List<String>", "PARAMS", entries)]
 
 
 def area_file(p: Package, d: model.Domain) -> str:
@@ -238,7 +251,7 @@ def area_file(p: Package, d: model.Domain) -> str:
         body += record_input(d, name)
     for name in model.records_in(d, [f.returns for f in d.functions]):
         body += record_json(d, name)
-    extra = ["java.util.List", "java.util.Map", "java.util.Set", "org.jspecify.annotations.Nullable"]
+    extra = [*JAVA_UTIL, "org.jspecify.annotations.Nullable"]
     if "LinkedHashMap" in "\n".join(body):
         extra.append("java.util.LinkedHashMap")
     # The apis calls with an option of their own name their options type; the others use ClientOptions via Adapter.
@@ -254,7 +267,8 @@ def area_file(p: Package, d: model.Domain) -> str:
         f"final class {gen_cls(d)} {{",
         f"{IND}private {gen_cls(d)}() {{}}",
         "",
-        *option_keys(funcs),
+        *option_keys(d.functions),
+        *param_names(d.functions),
         f"{IND}static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {{",
         f"{IND * 2}return switch (fn) {{",
         *(arm(d, f) for _, f in funcs),
@@ -276,7 +290,7 @@ def index_file(p: Package, areas: list[model.Domain]) -> str:
         "",
         f"package {p.name}.conformance;",
         "",
-        *imports(p, set(), ["java.util.List", "java.util.Map", "java.util.Set", "org.jspecify.annotations.Nullable"]),
+        *imports(p, set(), [*JAVA_UTIL, "java.util.Optional", "org.jspecify.annotations.Nullable"]),
         "",
         "/** Function id to native call with JSON adapters (PROTOCOL.md), routed by domain. */",
         "final class Generated {",
@@ -294,6 +308,14 @@ def index_file(p: Package, areas: list[model.Domain]) -> str:
         f"{IND * 2}return switch (area(fn)) {{",
         *(f'{IND * 3}case "{d.id}" -> {gen_cls(d)}.OPTION_KEYS.getOrDefault(fn, Set.of());' for d in areas),
         f"{IND * 3}default -> Set.of();",
+        f"{IND * 2}}};",
+        f"{IND}}}",
+        "",
+        f"{IND}/** The arguments of a function, in order. Empty for an unknown function. */",
+        f"{IND}static Optional<List<String>> params(String fn) {{",
+        f"{IND * 2}return switch (area(fn)) {{",
+        *(f'{IND * 3}case "{d.id}" -> Optional.ofNullable({gen_cls(d)}.PARAMS.get(fn));' for d in areas),
+        f"{IND * 3}default -> Optional.empty();",
         f"{IND * 2}}};",
         f"{IND}}}",
         "",
@@ -374,71 +396,6 @@ def area_pins(p: Package, d: model.Domain) -> str:
         "",
     ]
     return "\n".join(lines)
-
-
-def java_value(v: str | list[str]) -> str:
-    """Return a data table value as a Java literal: a string, or a List.of of strings."""
-    if isinstance(v, list):
-        return f"List.of({', '.join(json.dumps(x, ensure_ascii=False) for x in v)})"
-    return json.dumps(v, ensure_ascii=False)  # the text is UTF-8 in the source, as the text blocks are
-
-
-def key_table(name: str, table: model.KeyTable) -> list[str]:
-    """Return a table read by key as a Map field."""
-    typ = "List<String>" if any(isinstance(v, list) for v in table.values.values()) else "String"
-    entries = [f"{IND * 5}Map.entry({json.dumps(k)}, {java_value(v)})," for k, v in table.values.items()]
-    entries[-1] = entries[-1][:-1] + ");"
-    return [
-        f"{IND}// {table.rule}",
-        f"{IND}static final Map<String, {typ}> {name} =",
-        f"{IND * 3}Map.ofEntries(",
-        *entries,
-        "",
-    ]
-
-
-def chunks(rows: list[str]) -> list[list[str]]:
-    """Return the rows in groups that each fit in one string constant."""
-    out: list[list[str]] = [[]]
-    size = 0
-    for row in rows:
-        length = len(row.encode()) + 1
-        if size + length > CHUNK:
-            out.append([])
-            size = 0
-        out[-1].append(row)
-        size += length
-    return out
-
-
-def wrap(row: str) -> list[str]:
-    """Return the lines of one row, each within WIDTH. A broken line ends in a text block backslash."""
-    room = WIDTH - len(IND * 5) - 1
-    out: list[str] = []
-    while len(row) > room:
-        cut = row.rfind(" ", 1, room + 1)
-        cut = cut if cut > 0 else room
-        out.append(row[:cut] + "\\")
-        row = row[cut:]
-    # A text block drops the spaces at the end of a line, so the last one is written as \s (DEC-213).
-    return [*out, (row[:-1] + "\\s") if row.endswith(" ") else row]
-
-
-def row_table(name: str, table: model.RowTable) -> list[str]:
-    """Return a table of rows as text: one row per line, `|` between cells, nothing for an absent cell."""
-    lines = [
-        f"{IND}// {table.rule}: {', '.join(table.columns)}",
-        f"{IND}static final List<String> {name} =",
-        f"{IND * 3}List.of(",
-    ]
-    for chunk in chunks(["|".join(model.cell_text(c) for c in r) for r in table.rows]):
-        lines += [
-            f'{IND * 5}"""',
-            *(f"{IND * 5}{line}" for row in chunk for line in wrap(row)),
-            f'{IND * 5}""",',
-        ]
-    lines[-1] = lines[-1][:-1] + ");"
-    return [*lines, ""]
 
 
 def data_file(p: Package, name: str, body: list[str]) -> str:

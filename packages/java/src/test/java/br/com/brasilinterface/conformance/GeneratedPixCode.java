@@ -20,6 +20,13 @@ final class GeneratedPixCode {
           Map.entry("pixCode.getInfo", Set.of()),
           Map.entry("pixCode.isValid", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("pixCode.build", List.of("fields")),
+          Map.entry("pixCode.getInfo", List.of("value")),
+          Map.entry("pixCode.isValid", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "pixCode.isValid" -> pixCodeIsValid(args);
@@ -48,12 +55,12 @@ final class GeneratedPixCode {
   private static PixCode.PixCodeInput pixCodeInput(String fn, List<?> args, int index) {
     var json = Adapter.object(fn, args, index, PixCode.PixCodeInput.class);
     return new PixCode.PixCodeInput(
-        Adapter.field(json, "pixKey"),
-        Adapter.field(json, "merchantName"),
-        Adapter.field(json, "merchantCity"),
-        Adapter.string(json, "amount"),
-        Adapter.string(json, "txid"),
-        Adapter.string(json, "description"));
+        Adapter.field(json, fn, "pixKey"),
+        Adapter.field(json, fn, "merchantName"),
+        Adapter.field(json, fn, "merchantCity"),
+        Adapter.string(json, fn, "amount"),
+        Adapter.string(json, fn, "txid"),
+        Adapter.string(json, fn, "description"));
   }
 
   private static Object pixCodeInfoJson(PixCode.PixCodeInfo i) {

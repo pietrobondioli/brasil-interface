@@ -49,7 +49,7 @@ class ApisHttpTest < Minitest::Test
   end
 
   def test_client_refuses_a_bad_option_value_before_any_request_and_names_it
-    {{base_url: 1} => "baseUrl", {user_agent: nil} => "userAgent", {timeout: 0} => "timeout",
+    {{base_url: 1} => "baseUrl", {user_agent: 5} => "userAgent", {timeout: 0} => "timeout",
      {timeout: -1} => "timeout", {timeout: "5"} => "timeout"}.each do |options, field|
       error = failure_of { Http.client("f.id", "https://d", **options) }
 

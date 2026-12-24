@@ -10,8 +10,12 @@ import org.jspecify.annotations.Nullable;
  */
 public final class Suframa {
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape("", false, Pattern.compile("[0-9]{8,9}"), "suframa.R1");
-  private static final Pattern SYMBOL = Pattern.compile("[^\\p{L}\\p{N}]");
+      new Normalise.Shape(
+          "",
+          false,
+          Pattern.compile("[0-9]{8,9}"),
+          "suframa.R1",
+          new Normalise.Steps("suframa.R2", "suframa.R1", "suframa.R1", Normalise.DIGIT, 9));
   private static final int[] WEIGHTS = {9, 8, 7, 6, 5, 4, 3, 2};
 
   private Suframa() {}
@@ -54,17 +58,7 @@ public final class Suframa {
 
   /** The canonical form, or {@code invalid_input} naming the rule the value breaks. */
   private static String canonical(String fn, @Nullable String value) {
-    return Normalise.canonical(value, SHAPE)
-        .orElseThrow(
-            () ->
-                new BrasilInterfaceException(
-                    ErrorKind.INVALID_INPUT, fn, failedRule(value), fn + ": wrong shape"));
-  }
-
-  /** The rule a wrong shape breaks: R2 for a symbol that is not a letter or digit, else R1. */
-  private static String failedRule(@Nullable String value) {
-    boolean symbol = Normalise.bounded(value).filter(s -> SYMBOL.matcher(s).find()).isPresent();
-    return symbol ? "suframa.R2" : "suframa.R1";
+    return Normalise.require(fn, value, SHAPE);
   }
 
   /** The 9-digit form: an 8-digit value gets one {@code 0} on the left (suframa.R3). */

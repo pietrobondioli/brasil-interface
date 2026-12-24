@@ -25,9 +25,14 @@ defmodule BrasilInterface.CboTest do
     end
   end
 
-  test "a wrong length, a letter, a non-ASCII digit or an accent is cbo.R1" do
-    for value <- ["01010", "0101050", "0101-5", "0101O5", "０１０１０５", "010105é", "", "   "] do
+  test "a wrong length or a letter is cbo.R1; a non-ASCII digit or an accent is cbo.R2" do
+    for value <- ["01010", "0101050", "0101-5", "0101O5", "", "   "] do
       assert {:error, %Error{kind: :invalid_input, function: "cbo.format", rule: "cbo.R1"}} =
+               Cbo.format(value)
+    end
+
+    for value <- ["０１０１０５", "010105é"] do
+      assert {:error, %Error{kind: :invalid_input, function: "cbo.format", rule: "cbo.R2"}} =
                Cbo.format(value)
     end
   end

@@ -66,18 +66,29 @@ final class Cep
         return (new Item($fn, $body))->map(static fn(Item $raw): CepAddress => self::viaCepOf($raw));
     }
 
-    /** The CEP once trimmed and without its separators, or invalid_input (cep.R9). */
+    /** The rule of the first step a wrong CEP breaks (as core `brokenRule`): a symbol cep.R2, an ASCII letter cep.R3, else the length cep.R1. */
+    private static function brokenRule(string $value): string
+    {
+        $bare = (string) \preg_replace(self::SEPARATORS, '', Text::trimmed($value));
+        if (\preg_match('/[^0-9A-Za-z]/', $bare) === 1) {
+            return 'cep.R2';
+        }
+
+        return \preg_match('/[A-Za-z]/', $bare) === 1 ? 'cep.R3' : 'cep.R1';
+    }
+
+    /** The CEP once trimmed and without its separators, or invalid_input naming the rule of the first step it breaks (cep.R1 to cep.R3). */
     private static function cepOf(string $fn, string $value): string
     {
         if (!Text::withinCap($value)) {
-            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: cep is over 256 code points", rule: 'C-NORM-8', field: 'cep');
+            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: cep is over 256 code points", rule: 'cep.R1', field: 'cep');
         }
         if (!Text::wellFormed($value)) {
             throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: cep is not valid text", rule: 'C-NORM-1', field: 'cep');
         }
         $key = (string) \preg_replace(self::SEPARATORS, '', Text::trimmed($value));
         if (\preg_match(self::EIGHT_DIGITS, $key) !== 1) {
-            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: cep is not 8 digits", rule: 'cep.R9', field: 'cep');
+            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: cep is not 8 digits", rule: self::brokenRule($value), field: 'cep');
         }
 
         return $key;
@@ -86,6 +97,9 @@ final class Cep
     /** A search term once trimmed, or invalid_input when it is not valid text or has fewer than three characters (cep.R13, C-NORM-1). */
     private static function termOf(string $fn, string $field, string $value): string
     {
+        if (!Text::withinCap($value)) {
+            throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: {$field} is over 256 code points", rule: 'cep.R13', field: $field);
+        }
         if (!Text::wellFormed($value)) {
             throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: {$field} is not valid text", rule: 'C-NORM-1', field: $field);
         }

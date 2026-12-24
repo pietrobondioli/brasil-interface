@@ -22,6 +22,15 @@ final class GeneratedIbge {
           Map.entry("ibge.listRegions", Set.of("baseUrl", "timeout", "userAgent")),
           Map.entry("ibge.listStates", Set.of("baseUrl", "timeout", "userAgent")));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("ibge.getCnae", List.of("code")),
+          Map.entry("ibge.getMunicipality", List.of("code")),
+          Map.entry("ibge.listMunicipalities", List.of("uf")),
+          Map.entry("ibge.listRegions", List.of()),
+          Map.entry("ibge.listStates", List.of()));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "ibge.listStates" -> ibgeListStates(o);
@@ -46,22 +55,22 @@ final class GeneratedIbge {
   }
 
   private static @Nullable Object ibgeListMunicipalities(List<?> args, Map<?, ?> o) {
-    var uf = Adapter.text(args, 0);
     var options = Adapter.clientOptions("ibge.listMunicipalities", o);
+    var uf = Adapter.uf(args, 0);
     var result = Ibge.listMunicipalities(uf, options);
     return result.stream().map(GeneratedIbge::municipalityJson).toList();
   }
 
   private static @Nullable Object ibgeGetMunicipality(List<?> args, Map<?, ?> o) {
-    var code = Adapter.text(args, 0);
     var options = Adapter.clientOptions("ibge.getMunicipality", o);
+    var code = Adapter.text(args, 0);
     var result = Ibge.getMunicipality(code, options);
     return Adapter.orNull(result.map(GeneratedIbge::municipalityJson));
   }
 
   private static @Nullable Object ibgeGetCnae(List<?> args, Map<?, ?> o) {
-    var code = Adapter.text(args, 0);
     var options = Adapter.clientOptions("ibge.getCnae", o);
+    var code = Adapter.text(args, 0);
     var result = Ibge.getCnae(code, options);
     return Adapter.orNull(result.map(GeneratedIbge::cnaeSubclassJson));
   }

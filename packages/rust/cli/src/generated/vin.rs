@@ -45,12 +45,12 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_vin_is_valid(request: &Request) -> Result<Value, Failure> {
-    let value = request.text(0)?;
     let mode = match request.choice("mode", "permissive")? {
         "permissive" => vin::Mode::Permissive,
         "strict" => vin::Mode::Strict,
         other => return Err(request.bad_choice("mode", other)),
     };
+    let value = request.text(0)?;
     let options = vin::IsValidOptions { mode };
     let result = vin::is_valid_with(value, options);
     Ok(Value::from(result))

@@ -8,42 +8,42 @@ defmodule BrasilInterface.Registry.Phone do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("phone.isValid") do
     call = fn [value], _o -> Phone.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("phone.format") do
     call = fn [value], _o -> Phone.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("phone.generate") do
     call = fn [], o -> Phone.generate(o) end
-    {:ok, {call, [formatted: :boolean]}}
+    {:ok, {call, 0, [formatted: :boolean]}}
   end
 
   def fetch("phone.removeInternationalDialingCode") do
     call = fn [value], _o -> Phone.remove_international_dialing_code(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("phone.isValidLandline") do
     call = fn [value], _o -> Phone.valid_landline?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("phone.isValidMobile") do
     call = fn [value], _o -> Phone.valid_mobile?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("phone.isValidService") do
     call = fn [value], _o -> Phone.valid_service?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("phone.parse") do
     call = fn [value], _o -> Phone.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

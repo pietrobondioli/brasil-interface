@@ -50,4 +50,10 @@ func init() {
 		"cnae.isValid": {},
 		"cnae.parse":   {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"cnae.format":  {"value"},
+		"cnae.get":     {"value"},
+		"cnae.isValid": {"value"},
+		"cnae.parse":   {"value"},
+	})
 }

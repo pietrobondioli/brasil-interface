@@ -3,8 +3,14 @@ using System.Text;
 
 namespace BrasilInterface;
 
-/// <summary>What normalisation keeps of one identifier, and the alphabet it must match (C-NORM-2..6).</summary>
-internal sealed record Shape(string Separators, bool Upper, string Alphabet, int[] Lengths, string Rule);
+/// <summary>The rule each normalisation step breaks, in the order the steps are checked (C-NORM-3, C-NORM-4, C-NORM-7).</summary>
+internal sealed record Steps(string Symbol, string Alphabet, string Length);
+
+/// <summary>
+/// What normalisation keeps of one identifier, and the alphabet it must match (C-NORM-2..6). An empty <c>Lengths</c>
+/// allows any length. <c>Steps</c> names the rule of each step a wrong value breaks; without it every wrong value is <c>Rule</c>.
+/// </summary>
+internal sealed record Shape(string Separators, bool Upper, string Alphabet, int[] Lengths, string Rule, Steps? Steps = null);
 
 internal static class Normalise
 {
@@ -12,8 +18,7 @@ internal static class Normalise
 
     /// <summary>
     /// The canonical form of <paramref name="value"/>, or null when it is null, longer than 256 code
-    /// points (counted before trim), or does not match the shape. An empty <c>Lengths</c> allows any length.
-    /// Never throws.
+    /// points (counted before trim), or does not match the shape. Never throws.
     /// </summary>
     internal static string? Canonical(string? value, Shape shape)
     {
@@ -22,6 +27,21 @@ internal static class Normalise
             return null;
         }
 
+        string s = Folded(trimmed, shape);
+        if (shape.Lengths.Length > 0 && Array.IndexOf(shape.Lengths, CodePoints(s)) < 0)
+        {
+            return null;
+        }
+
+        return s.AsSpan().IndexOfAnyExcept(shape.Alphabet) < 0 ? s : null;
+    }
+
+    /// <summary>The length of a value in Unicode code points, which is what the shapes count (C-NORM-7).</summary>
+    internal static int CodePoints(string s) => s.EnumerateRunes().Count();
+
+    /// <summary>The trimmed value without the shape's separators, with ASCII letters upper-cased when the shape says so.</summary>
+    internal static string Folded(string trimmed, Shape shape)
+    {
         var sb = new StringBuilder(trimmed.Length);
         foreach (char c in trimmed)
         {
@@ -31,54 +51,51 @@ internal static class Normalise
             }
         }
 
-        string s = sb.ToString();
-        if (shape.Lengths.Length > 0 && Array.IndexOf(shape.Lengths, s.Length) < 0)
-        {
-            return null;
-        }
-
-        return s.AsSpan().IndexOfAnyExcept(shape.Alphabet) < 0 ? s : null;
+        return sb.ToString();
     }
 
-    /// <summary>The canonical form, or invalid_input naming the function and the shape's rule.</summary>
-    internal static string Require(string function, string? canonical, Shape shape) =>
-        canonical ?? throw new BrasilInterfaceException(
-            ErrorKind.InvalidInput,
-            function,
-            shape.Rule,
-            $"{function}: value has the wrong shape");
-
     /// <summary>The canonical form of <paramref name="value"/>, or invalid_input naming the rule it breaks (see <see cref="BrokenRule"/>).</summary>
-    internal static string RequireValue(string function, string? value, Shape shape) =>
-        Canonical(value, shape) ?? throw new BrasilInterfaceException(
-            ErrorKind.InvalidInput,
-            function,
-            BrokenRule(value, shape),
-            $"{function}: value has the wrong shape");
+    internal static string Require(string function, string? value, Shape shape) =>
+        Canonical(value, shape) ?? throw Invalid(function, value, shape);
+
+    /// <summary>The invalid_input error for a value of the wrong shape, naming the rule it breaks. For a domain that checks more than the shape.</summary>
+    internal static BrasilInterfaceException Invalid(string function, string? value, Shape shape) => new(
+        ErrorKind.InvalidInput,
+        function,
+        BrokenRule(value, shape),
+        $"{function}: value has the wrong shape");
 
     /// <summary>
-    /// The rule a value that <see cref="Canonical"/> rejects breaks (C-ERR-3). The first character that is neither a separator
-    /// nor in the alphabet decides: R3 when it is a letter or a digit of another script, R2 otherwise. When every character
-    /// is allowed the length is wrong, which is the shape's own rule (R1). The shape's rules are numbered R1 to R3 in its domain.
+    /// The rule a value breaks (C-ERR-3), checked as C-NORM-3, C-NORM-4, then the length: a value that is not text or is over
+    /// the cap gives the length rule; a character that is not an ASCII letter or digit (after the separators) gives the symbol
+    /// rule; one outside the alphabet gives the alphabet rule; any other length gives the length rule, and the canonical length
+    /// with a domain check left gives the shape's rule. Without steps, the shape's rule.
     /// </summary>
     internal static string BrokenRule(string? value, Shape shape)
     {
-        if (Bounded(value) is not { } trimmed)
+        if (shape.Steps is not { } steps)
         {
             return shape.Rule;
         }
 
-        string rulePrefix = shape.Rule[..^1];
-        foreach (char c in trimmed)
+        if (Bounded(value) is not { } trimmed)
         {
-            char folded = shape.Upper ? FoldAscii(c) : c;
-            if (!shape.Separators.AsSpan().Contains(c) && shape.Alphabet.AsSpan().IndexOf(folded) < 0)
-            {
-                return rulePrefix + (char.IsLetterOrDigit(c) ? '3' : '2');
-            }
+            return steps.Length;
         }
 
-        return shape.Rule;
+        string s = Folded(trimmed, shape);
+        if (s.Any(c => !char.IsAsciiLetterOrDigit(c)))
+        {
+            return steps.Symbol;
+        }
+
+        if (s.AsSpan().IndexOfAnyExcept(shape.Alphabet) >= 0)
+        {
+            return steps.Alphabet;
+        }
+
+        // Only a domain check is left: a value of the canonical length breaks the shape's rule, any other length the length rule.
+        return Array.IndexOf(shape.Lengths, CodePoints(s)) >= 0 ? shape.Rule : steps.Length;
     }
 
     /// <summary>The value without its C-NORM-2 spaces, or null when it is null or over 256 code points (C-NORM-8).</summary>

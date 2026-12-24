@@ -7,6 +7,7 @@ namespace BrasilInterface;
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Isodate;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Steps;
 
 /**
  * Boleto bancario and arrecadacao codes: the 44-digit barcode and the payment line (boleto.R1 to boleto.R22).
@@ -15,9 +16,9 @@ use BrasilInterface\Internal\Normalise;
  */
 final class Boleto
 {
-    // R1, R3, R8: a barcode or a bancario line, or an arrecadacao barcode or line (first digit 8, third 6 to 9).
-    private const SHAPE = '/\A(?:8[0-9][6-9][0-9]{41}(?:[0-9]{4})?|[0-79][0-9]{43}(?:[0-9]{3})?)\z/';
-    private const BARCODE = '/\A[0-9]{44}\z/';
+    // R1, R2: 44 digits, or a line of 47 or 48; the kind (R3, R8) is checked after the shape.
+    private const SHAPE = '/\A[0-9]{44}(?:[0-9]{3,4})?\z/';
+    private const BARCODE = 44;
     private const SEPARATORS = '.- ';
     private const BANK_LINE = 47;
     private const SLIP_LINE = 48;
@@ -37,7 +38,7 @@ final class Boleto
      */
     public static function parse(string $value): string
     {
-        return Normalise::canonicalOrThrow('boleto.parse', $value, self::SEPARATORS, self::BARCODE, 'boleto.R15');
+        return self::barcode('boleto.parse', $value);
     }
 
     /**
@@ -48,13 +49,14 @@ final class Boleto
      */
     public static function format(string $value): string
     {
-        $s = Normalise::canonicalOrThrow('boleto.format', $value, self::SEPARATORS, self::BARCODE, 'boleto.R15');
-        if (\str_starts_with($s, '8') && !\str_contains('6789', $s[2])) {
+        $s = self::barcode('boleto.format', $value);
+        $rule = self::kindRule($s);
+        if ($rule !== null) {
             throw new BrasilInterfaceException(
                 ErrorKind::InvalidInput,
                 'boleto.format',
                 'boleto.format: the identifier of an arrecadacao barcode is not 6 to 9',
-                rule: 'boleto.R8',
+                rule: $rule,
             );
         }
 
@@ -79,9 +81,9 @@ final class Boleto
      */
     public static function isValid(string $value): bool
     {
-        $reading = self::read($value);
+        $s = Normalise::canonical($value, self::SEPARATORS, self::SHAPE);
 
-        return $reading !== null && $reading[1];
+        return $s !== null && self::kindRule($s) === null && self::digitRule($s) === null;
     }
 
     /**
@@ -96,14 +98,16 @@ final class Boleto
     public static function getInfo(string $value, ?string $asOf = null): BoletoInfo
     {
         $from = self::windowStart($asOf);
-        $reading = self::read($value);
-        if ($reading === null) {
-            throw self::fail(ErrorKind::InvalidInput, 'boleto.R14', 'value is not a barcode or a payment line');
+        $s = self::shape('boleto.getInfo', $value);
+        $rule = self::kindRule($s);
+        if ($rule !== null) {
+            throw self::fail(ErrorKind::InvalidInput, $rule, 'value is not a barcode or a payment line');
         }
-        [$barcode, $digitsOk] = $reading;
-        if (!$digitsOk) {
-            throw self::fail(ErrorKind::InvalidCheckDigit, 'boleto.R14', 'check digits do not match');
+        $rule = self::digitRule($s);
+        if ($rule !== null) {
+            throw self::fail(ErrorKind::InvalidCheckDigit, $rule, 'check digits do not match');
         }
+        $barcode = self::barcodeOf($s);
         if (\str_starts_with($barcode, '8')) {
             return self::slipInfo($barcode);
         }
@@ -127,29 +131,59 @@ final class Boleto
     }
 
     /**
-     * The barcode behind a value, and whether its check digits match; null for a bad shape.
-     *
-     * @return array{string, bool}|null
+     * The digits of a value that has the shape of a barcode or line (boleto.R1, R2), or invalid_input for the first
+     * step it breaks.
      */
-    private static function read(string $value): ?array
+    private static function shape(string $fn, string $value): string
     {
-        $s = Normalise::canonical($value, self::SEPARATORS, self::SHAPE);
-        if ($s === null) {
-            return null;
+        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::SHAPE, 'boleto.R1', steps: new Steps('boleto.R2', 'boleto.R2', 'boleto.R1'));
+    }
+
+    /** The 44 digits of a barcode, or invalid_input: a payment line is boleto.R15 (the shape rules come first). */
+    private static function barcode(string $fn, string $value): string
+    {
+        $s = self::shape($fn, $value);
+        if (\strlen($s) !== self::BARCODE) {
+            throw new BrasilInterfaceException(ErrorKind::InvalidInput, $fn, "{$fn}: value is a payment line, not a barcode", rule: 'boleto.R15');
         }
+
+        return $s;
+    }
+
+    /** The rule of the kind a line breaks first (boleto.R3 for a 47 starting with 8 or a 48 not), R8, or null. */
+    private static function kindRule(string $s): ?string
+    {
+        $slip = \str_starts_with($s, '8');
+        if (\strlen($s) === ($slip ? self::BANK_LINE : self::SLIP_LINE)) {
+            return 'boleto.R3';
+        }
+
+        return $slip && !\str_contains('6789', $s[2]) ? 'boleto.R8' : null;
+    }
+
+    /** The rule of the first check digit that is wrong (boleto.R4, R5, R9, R10), or null when all match. */
+    private static function digitRule(string $s): ?string
+    {
         $barcode = self::barcodeOf($s);
         $bank = !\str_starts_with($s, '8');
         $dvAt = $bank ? 4 : 3;
         $rest = \substr($barcode, 0, $dvAt) . \substr($barcode, $dvAt + 1);
         $dv = Digits::value($barcode, $dvAt);
         if ($bank) {
+            if (self::bankDac($rest) !== $dv) {
+                return 'boleto.R4';
+            }
             $fields = \strlen($s) === self::BANK_LINE ? self::slices($s, self::BANK_FIELDS) : [];
-            return [$barcode, self::bankDac($rest) === $dv && self::partsOk($fields, true)];
+
+            return self::partsOk($fields, true) ? null : 'boleto.R5';
+        }
+        $mod10 = \str_contains('67', $s[2]);
+        if (self::checkOf($mod10, $rest) !== $dv) {
+            return 'boleto.R9';
         }
         $blocks = \strlen($s) === self::SLIP_LINE ? self::slices($s, \array_map(static fn(int $at): array => [$at, 12], self::SLIP_BLOCKS)) : [];
-        $mod10 = \str_contains('67', $s[2]);
 
-        return [$barcode, self::checkOf($mod10, $rest) === $dv && self::partsOk($blocks, $mod10)];
+        return self::partsOk($blocks, $mod10) ? null : 'boleto.R10';
     }
 
     /** The 44 digits of the barcode behind a line, or the barcode itself (R6, R10). */
@@ -278,7 +312,7 @@ final class Boleto
         }
         $day = Isodate::parseDay($asOf);
         if ($day === null) {
-            throw BrasilInterfaceException::badArgument('boleto.getInfo', 'asOf', 'boleto.R23', 'asOf is not an ISO date');
+            throw BrasilInterfaceException::badArgument('boleto.getInfo', 'asOf', 'C-OPT-2', 'asOf is not an ISO date');
         }
 
         return $day - \intdiv(self::CYCLE, 2) + 1;

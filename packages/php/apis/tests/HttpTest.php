@@ -289,7 +289,7 @@ final class HttpTest extends TestCase
             self::fail('expected invalid_argument');
         } catch (BrasilInterfaceApiException $e) {
             self::assertSame(ApiErrorKind::InvalidArgument, $e->kind);
-            self::assertSame('C-NORM-8', $e->rule);
+            self::assertSame('ibge.R2', $e->rule);
         }
     }
 

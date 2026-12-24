@@ -11,6 +11,15 @@ const Map<String, List<String>> ibgeDeclared = {
   'ibge.listStates': ['baseUrl', 'timeout', 'userAgent'],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> ibgeParams = {
+  'ibge.getCnae': ['code'],
+  'ibge.getMunicipality': ['code'],
+  'ibge.listMunicipalities': ['uf'],
+  'ibge.listRegions': [],
+  'ibge.listStates': [],
+};
+
 Map<String, Object?> _jsonRegion(ibge.Region r) => {
   'ibgeCode': r.ibgeCode,
   'code': r.code,
@@ -62,10 +71,10 @@ final Map<String, Entry> ibgeEntries = {
     return [for (final r in result) _jsonRegion(r)];
   },
   'ibge.listMunicipalities': (a, o) async {
-    final arg0 = readText(a, 0, 'ibge.listMunicipalities', 'uf');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
+    final arg0 = readUf(a, 0);
     final result = await ibge.listMunicipalities(
       arg0,
       baseUrl: baseUrl,
@@ -75,10 +84,10 @@ final Map<String, Entry> ibgeEntries = {
     return [for (final r in result) _jsonMunicipality(r)];
   },
   'ibge.getMunicipality': (a, o) async {
-    final arg0 = readText(a, 0, 'ibge.getMunicipality', 'code');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
+    final arg0 = readText(a, 0);
     final result = await ibge.getMunicipality(
       arg0,
       baseUrl: baseUrl,
@@ -88,10 +97,10 @@ final Map<String, Entry> ibgeEntries = {
     return result == null ? null : _jsonMunicipality(result);
   },
   'ibge.getCnae': (a, o) async {
-    final arg0 = readText(a, 0, 'ibge.getCnae', 'code');
     final baseUrl = o.read<String?>('baseUrl', null);
     final timeout = Duration(seconds: o.read('timeout', 10));
     final userAgent = o.read<String?>('userAgent', null);
+    final arg0 = readText(a, 0);
     final result = await ibge.getCnae(
       arg0,
       baseUrl: baseUrl,

@@ -57,7 +57,7 @@ public static class Ie
     /// <summary>`mode` is checked but changes nothing: both SP forms are current (R8).</summary>
     public static bool IsValid(string? value, string? uf, IsValidOptions? options)
     {
-        Options.Require(options, "ie.isValid");
+        options ??= new IsValidOptions();
         RequireSupported("ie.isValid", uf);
         return Canonical(value) is { } s && CheckDigitsOk(s);
     }
@@ -66,7 +66,7 @@ public static class Ie
     public static string Format(string? value, string? uf)
     {
         RequireSupported("ie.format", uf);
-        string s = Normalise.Require("ie.format", Canonical(value), ShapeOf);
+        string s = Canonical(value) ?? throw Normalise.Invalid("ie.format", value, ShapeOf);
         return Digits.Mask(s.Length == 12 ? CommercialMask : RuralMask, s);
     }
 
@@ -74,7 +74,7 @@ public static class Ie
     public static string Parse(string? value, string? uf)
     {
         RequireSupported("ie.parse", uf);
-        return Normalise.Require("ie.parse", Canonical(value), ShapeOf);
+        return Canonical(value) ?? throw Normalise.Invalid("ie.parse", value, ShapeOf);
     }
 
     /// <summary>Test data only: a generated SP registration can belong to a real company.</summary>
@@ -87,7 +87,7 @@ public static class Ie
     /// </summary>
     public static string Generate(GenerateOptions? options)
     {
-        Options.Require(options, "ie.generate");
+        options ??= new GenerateOptions();
         if (options.Uf is not null)
         {
             RequireSupported("ie.generate", options.Uf);

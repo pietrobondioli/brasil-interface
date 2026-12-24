@@ -8,14 +8,16 @@ from typing import Any, Final
 from brasil_interface import renavam
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "renavam.isValid": (
         lambda a, _o: renavam.is_valid(a[0]),
+        1,
         (),
     ),
     "renavam.generate": (
         lambda _a, _o: renavam.generate(),
+        0,
         (),
     ),
 }

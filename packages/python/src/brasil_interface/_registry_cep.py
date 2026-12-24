@@ -8,26 +8,31 @@ from typing import Any, Final
 from brasil_interface import cep
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "cep.isValid": (
         lambda a, _o: cep.is_valid(a[0]),
+        1,
         (),
     ),
     "cep.format": (
         lambda a, _o: cep.format(a[0]),
+        1,
         (),
     ),
     "cep.generate": (
         lambda _a, o: cep.generate(**o),
+        0,
         ("formatted",),
     ),
     "cep.parse": (
         lambda a, _o: cep.parse(a[0]),
+        1,
         (),
     ),
     "cep.getState": (
         lambda a, _o: cep.get_state(a[0]),
+        1,
         (),
     ),
 }

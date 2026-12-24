@@ -47,7 +47,7 @@ public static class Municipality
     /// <summary>The current municipalities of one DDD, in code order (municipality.R11). A value that is not 2 digits is invalid_input, and so is a 2-digit value that is not one of the 67 DDDs.</summary>
     public static IReadOnlyList<MunicipalityInfo> ListByAreaCode(string? ddd)
     {
-        string code = Normalise.Require("municipality.listByAreaCode", Normalise.Canonical(ddd, DddShape), DddShape);
+        string code = Normalise.Require("municipality.listByAreaCode", ddd, DddShape);
         HashSet<string> codes = AreaRows.Value.Where(row => row.Ddd == code).Select(row => row.Code).ToHashSet();
         if (codes.Count == 0)
         {

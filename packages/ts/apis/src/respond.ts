@@ -12,8 +12,9 @@ interface Request {
 /** The options in this package's units: the protocol counts a timeout in seconds (C-NET-2). A wrong type passes as it is. */
 function nativeOptions(options: unknown): unknown {
   const timeout = (options as { timeout?: unknown } | null)?.timeout;
+  // Capped at the largest number, so a huge timeout in seconds stays a valid number of milliseconds.
   return typeof timeout === "number"
-    ? { ...(options as object), timeout: timeout * 1000 }
+    ? { ...(options as object), timeout: Math.min(timeout * 1000, Number.MAX_VALUE) }
     : options;
 }
 
@@ -30,8 +31,11 @@ export async function respond(line: string): Promise<unknown> {
     if (entry === undefined) {
       return { crash: `unknown function: ${req.fn}` };
     }
-    const { options = {} } = req;
-    return { returns: await entry.call(req.args ?? [], nativeOptions(options)) };
+    const { args = [], options = {} } = req;
+    if (args.length > entry.params) {
+      return { refused: `${req.fn} takes ${entry.params} arguments, got ${args.length}` };
+    }
+    return { returns: await entry.call(args, nativeOptions(options)) };
   } catch (e) {
     return e instanceof BrasilInterfaceApiError ? errorReply(e) : { crash: String(e) };
   }

@@ -83,19 +83,19 @@ def argument(d: model.Domain, f: model.Function, p: model.Param, i: int) -> str:
 
 
 def entry(d: model.Domain, f: model.Function) -> list[str]:
-    """Return the registry entry of one function: a pair of its call and its option names, read by Entry."""
+    """Return the registry entry of one function: its call, its number of arguments and its option names (Entry)."""
     args = [argument(d, f, p, i) for i, p in enumerate(f.params)] + (["**o"] if f.options else [])
     a = "a" if f.params else "_a"
     o = "o" if f.options else "_o"
     call = f"lambda {a}, {o}: {module(d)}.{names.snake(f.op)}({', '.join(args)})"
     opts = ", ".join(json.dumps(x.name) for x in f.options) + ("," if len(f.options) == 1 else "")
-    return [f'    "{f.id}": (', f"        {call},", f"        ({opts}),", "    ),"]
+    return [f'    "{f.id}": (', f"        {call},", f"        {len(f.params)},", f"        ({opts}),", "    ),"]
 
 
 # The annotation of every area's ENTRIES, wrapped the way ruff format wraps it.
 ENTRIES_TYPE = [
     "ENTRIES: Final[",
-    "    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]",
+    "    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]",
     "] = {",
 ]
 
@@ -143,9 +143,10 @@ def registry(package: str, areas: list[model.Domain]) -> str:
             "",
             "@dataclass(frozen=True, slots=True)",
             "class Entry:",
-            '    """One function: how to call it, and the spec names of the options it takes."""',
+            '    """One function: how to call it, how many arguments and which options (spec names) it takes."""',
             "",
             "    call: Callable[[Sequence[Any], Mapping[str, Any]], object]",
+            "    params: int",
             "    options: Sequence[str]",
             "",
             "",

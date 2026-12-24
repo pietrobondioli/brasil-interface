@@ -14,9 +14,9 @@ final class CeiRegistry
     public static function calls(): array
     {
         return [
-            'cei.isValid' => static fn(array $args, array $options): mixed => Cei::isValid(\BrasilInterface\Generated\Readers::argText('cei.isValid', 'value', $args[0])),
-            'cei.format' => static fn(array $args, array $options): mixed => Cei::format(\BrasilInterface\Generated\Readers::argText('cei.format', 'value', $args[0])),
-            'cei.parse' => static fn(array $args, array $options): mixed => Cei::parse(\BrasilInterface\Generated\Readers::argText('cei.parse', 'value', $args[0])),
+            'cei.isValid' => static fn(array $args, array $options): mixed => Cei::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cei.format' => static fn(array $args, array $options): mixed => Cei::format(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cei.parse' => static fn(array $args, array $options): mixed => Cei::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -27,6 +27,16 @@ final class CeiRegistry
             'cei.format' => [],
             'cei.isValid' => [],
             'cei.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'cei.format' => ['value'],
+            'cei.isValid' => ['value'],
+            'cei.parse' => ['value'],
         ];
     }
 }

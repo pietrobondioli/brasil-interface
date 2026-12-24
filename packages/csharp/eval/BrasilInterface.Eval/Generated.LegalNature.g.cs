@@ -25,6 +25,20 @@ internal static class LegalNatureRegistry
             ["legalNature.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["legalNature.format"] = ["value"],
+            ["legalNature.generate"] = [],
+            ["legalNature.get"] = ["value"],
+            ["legalNature.getDescription"] = ["value"],
+            ["legalNature.isValid"] = ["value"],
+            ["legalNature.list"] = [],
+            ["legalNature.listByCategory"] = ["category"],
+            ["legalNature.parse"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {

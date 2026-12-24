@@ -8,42 +8,42 @@ defmodule BrasilInterface.Registry.LegalNature do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("legalNature.isValid") do
     call = fn [value], _o -> LegalNature.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("legalNature.format") do
     call = fn [value], _o -> LegalNature.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("legalNature.parse") do
     call = fn [value], _o -> LegalNature.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("legalNature.generate") do
     call = fn [], _o -> LegalNature.generate() end
-    {:ok, {call, []}}
+    {:ok, {call, 0, []}}
   end
 
   def fetch("legalNature.get") do
     call = fn [value], _o -> LegalNature.get(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("legalNature.getDescription") do
     call = fn [value], _o -> LegalNature.get_description(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("legalNature.list") do
     call = fn [], _o -> LegalNature.list() end
-    {:ok, {call, []}}
+    {:ok, {call, 0, []}}
   end
 
   def fetch("legalNature.listByCategory") do
     call = fn [category], _o -> LegalNature.list_by_category(category) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

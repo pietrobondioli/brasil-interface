@@ -54,7 +54,7 @@ Posições por formato:
 |---|---|---|---|---|---|
 | `licensePlate.R1` | Depois da normalização o valor tem 7 caracteres ASCII, letras maiúsculas e dígitos, sem separador | todas | C-NORM-5, C-NORM-6 | convention | - |
 | `licensePlate.R2` | Os separadores são `-` e espaço, em qualquer posição e quantidade. Outro caractere torna o valor inválido | todas | C-NORM-3; `res-contran-969-2022` Art. 2 §3 (grafia `AAA-1111`) | convention | - |
-| `licensePlate.R3` | Letras ASCII `a`-`z` viram maiúsculas antes de qualquer outra checagem, depois de tirados os separadores. Outras letras são inválidas. `format` devolve maiúsculas | todas | C-NORM-5, DEC-13 | convention | - |
+| `licensePlate.R3` | Letras ASCII `a`-`z` viram maiúsculas antes de qualquer outra checagem, depois de tirados os separadores. Letra fora do ASCII é símbolo, inválida pela R2. `format` devolve maiúsculas | todas | C-NORM-5, DEC-13 | convention | - |
 | `licensePlate.R4` | Formato Mercosul `LLLNLNN`: posições 1-3 letras `A`-`Z`; posição 4 dígito; posição 5 letra `A`-`Z`; posições 6-7 dígitos | isValid, format, getFormat, convertToMercosul, generate, parse | `dr-a10` A10 | consensus | read |
 | `licensePlate.R5` | Formato antigo `LLLNNNN`: posições 1-3 letras `A`-`Z`; posições 4-7 dígitos | isValid, format, getFormat, convertToMercosul, generate, parse | `res-contran-969-2022` Art. 2 §3; `res-contran-231-2007` Art. 1 (origem, revogada pelo art. 64 VI da 969) | official | read |
 | `licensePlate.R6` | `isValid` é verdadeiro se o valor, depois de R1 a R3, casa com R4 ou com R5. Placa no padrão antigo continua válida | isValid, parse | `res-contran-969-2022` Art. 2 §3 e art. 57 | official | read |

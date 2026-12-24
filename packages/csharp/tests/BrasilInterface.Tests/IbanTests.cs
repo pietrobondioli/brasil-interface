@@ -42,20 +42,27 @@ public class IbanTests
         Assert.Equal("BR18 0036 0305 0000 1000 9795 493C 1", Iban.Format("br1800360305000010009795493c1"));
 
     [Fact]
+    public void NullAndAnOverlongValueAreTheLengthRule()
+    {
+        Assert.Equal("iban.R1", Thrown(() => Iban.Parse(null)).Rule);
+        Assert.Equal("iban.R1", Thrown(() => Iban.Parse(new string('B', 300))).Rule);
+    }
+
+    [Fact]
     public void ParseGivesTheTwentyNineCharacterCanonicalForm() =>
         Assert.Equal(Valid, Iban.Parse("BR18 0036 0305 0000 1000 9795 493C 1"));
 
     [Theory]
-    [InlineData("PT1800360305000010009795493C1")]
-    [InlineData("BR1800360305000010009795493")]
-    [InlineData("")]
-    public void FormatParseAndGetInfoRaiseInvalidInputNamingIbanR1(string value)
+    [InlineData("PT1800360305000010009795493C1", "iban.R2")]
+    [InlineData("BR1800360305000010009795493", "iban.R1")]
+    [InlineData("", "iban.R1")]
+    public void FormatParseAndGetInfoNameTheRuleTheValueBreaks(string value, string rule)
     {
         foreach (Func<string, object> call in new Func<string, object>[] { Iban.Format, Iban.Parse, Iban.GetInfo })
         {
             BrasilInterfaceException e = Thrown(() => call(value));
             Assert.Equal(ErrorKind.InvalidInput, e.Kind);
-            Assert.Equal("iban.R1", e.Rule);
+            Assert.Equal(rule, e.Rule);
         }
     }
 

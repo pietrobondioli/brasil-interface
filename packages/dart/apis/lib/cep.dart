@@ -53,17 +53,23 @@ final class CepAddress {
 const String _viaCepUrl = 'https://viacep.com.br';
 const String _brasilApiUrl = 'https://brasilapi.com.br';
 final RegExp _separators = RegExp(r'[.\- ]');
+final RegExp _symbol = RegExp('[^0-9A-Za-z]');
+final RegExp _letter = RegExp('[A-Za-z]');
 final RegExp _eight = RegExp(r'^[0-9]{8}$');
 
-/// The CEP once trimmed and without its separators, or `invalid_input`
-/// (cep.R9).
+/// The CEP once trimmed and without its separators, or `invalid_input` (cep.R1
+/// to R3).
 String _cepOf(String fn, String value) {
-  final key = trim(underCap(fn, 'cep', value, kind: ErrorKind.invalidInput))
-      .replaceAll(_separators, '');
-  if (!_eight.hasMatch(key)) {
-    throw badInput(fn, 'cep', 'cep.R9', 'cep is not 8 digits');
-  }
-  return key;
+  final key = trim(
+    underCap(fn, 'cep', value, rule: 'cep.R1', kind: ErrorKind.invalidInput),
+  ).replaceAll(_separators, '');
+  if (_eight.hasMatch(key)) return key;
+  final rule = key.contains(_symbol)
+      ? 'cep.R2'
+      : key.contains(_letter)
+      ? 'cep.R3'
+      : 'cep.R1';
+  throw badInput(fn, 'cep', rule, 'cep is not 8 digits');
 }
 
 /// Eight digits from a provider reply, or `upstream` (cep.R25).
@@ -75,7 +81,9 @@ String _digitsOf(String fn, String value) {
 /// A search term once trimmed, or `invalid_input` when it has fewer than three
 /// characters (cep.R13).
 String _termOf(String fn, String field, String value) {
-  final term = trim(underCap(fn, field, value, kind: ErrorKind.invalidInput));
+  final term = trim(
+    underCap(fn, field, value, rule: 'cep.R13', kind: ErrorKind.invalidInput),
+  );
   if (term.runes.length < 3) {
     throw badInput(fn, field, 'cep.R13', '$field has fewer than 3 characters');
   }

@@ -8,17 +8,17 @@ defmodule BrasilInterface.Registry.AreaCode do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("areaCode.getByMunicipalityCode") do
     call = fn [code], _o -> AreaCode.get_by_municipality_code(code) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("areaCode.getInfo") do
     call = fn [ddd], _o -> AreaCode.get_info(ddd) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("areaCode.listByState") do
     call = fn [uf], _o -> AreaCode.list_by_state(uf) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error
