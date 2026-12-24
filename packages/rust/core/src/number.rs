@@ -153,6 +153,16 @@ fn class_words(value: u64, gender: Gender, fourteen: Fourteen) -> String {
     join(" e ", &[word(&hundreds, value / 100), &tail])
 }
 
+/// The value of up to 12 ASCII digits. The caller checks the digits, so there is no error to return.
+pub(crate) fn digits_value(digits: &str) -> u64 {
+    digits.bytes().fold(0, |n, d| n * 10 + u64::from(d - b'0'))
+}
+
+/// The words of a whole number from 1 to 10^12 - 1, with the default options.
+pub(crate) fn words(n: u64) -> String {
+    words_of(n, ConvertToWordsOptions::default())
+}
+
 /// The words of a whole number from 1 to 10^12 - 1, with the joins of `number.R6`.
 fn words_of(n: u64, options: ConvertToWordsOptions) -> String {
     let mut parts: Vec<(u64, String)> = Vec::new();
@@ -222,10 +232,7 @@ pub fn convert_to_words_with(value: &str, options: ConvertToWordsOptions) -> Res
     if digits.is_empty() {
         return Ok("zero".to_owned());
     }
-    let n: u64 = digits
-        .parse()
-        .map_err(|_| invalid_input(FUNCTION, "number.R1"))?;
-    Ok(words_of(n, options))
+    Ok(words_of(digits_value(digits), options))
 }
 
 #[cfg(test)]
