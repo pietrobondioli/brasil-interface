@@ -264,6 +264,26 @@ fn each_network_domain_runs_as_a_command() -> TestResult {
         ("sgs-433-2024-q1", "bcb-sgs get-series"),
         ("isbn-9788535902778", "brasil-api isbn"),
         ("viacep-01001000", "cep get-address-info"),
+        ("bancos-trecho-synthetic", "brasil-api banks"),
+        ("cnpj-banco-do-brasil", "brasil-api cnpj"),
+        ("cptec-previsao-244", "brasil-api cptec"),
+        ("ddd-11", "brasil-api ddd"),
+        ("fipe-marcas", "brasil-api fipe"),
+        ("feriados-2026", "brasil-api holidays"),
+        ("ncm-84713012", "brasil-api ncm"),
+        (
+            "participantes-trecho-synthetic",
+            "brasil-api pix-participants",
+        ),
+        (
+            "registrobr-disponivel",
+            "brasil-api registro-br-availability",
+        ),
+        ("taxas", "brasil-api rates"),
+        ("focus-ipca-recorte", "bcb-focus get-expectations"),
+        ("ptax-usd-2024-03-15", "bcb-ptax get-rate"),
+        ("municipio-boa-vista", "ibge get-municipality"),
+        ("cnae-4929902", "ibge get-cnae"),
     ] {
         let case = case(fixture)?;
         let base_url = replay.base_url(&case);
