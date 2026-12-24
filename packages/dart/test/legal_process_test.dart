@@ -15,8 +15,8 @@ void main() {
   test(
     'isValid accepts a number with correct check digits, plain or masked',
     () {
-      expect(legal_process.isValid('0122386-69.2025.1.00.0000'), isTrue);
-      expect(legal_process.isValid('01223866920251000000'), isTrue);
+      expect(legal_process.isValid('7244320-69.2025.1.00.0000'), isTrue);
+      expect(legal_process.isValid('72443206920251000000'), isTrue);
     },
   );
 
@@ -27,10 +27,10 @@ void main() {
   });
 
   test('isValid rejects a wrong check digit, a wrong shape and garbage', () {
-    expect(legal_process.isValid('0122386-70.2025.1.00.0000'), isFalse);
-    expect(legal_process.isValid('0122386-69.2025.1.00.000'), isFalse);
-    expect(legal_process.isValid('0122386/69.2025.1.00.0000'), isFalse);
-    expect(legal_process.isValid('0122386-69.2025.1.00.000a'), isFalse);
+    expect(legal_process.isValid('7244320-70.2025.1.00.0000'), isFalse);
+    expect(legal_process.isValid('7244320-69.2025.1.00.000'), isFalse);
+    expect(legal_process.isValid('7244320/69.2025.1.00.0000'), isFalse);
+    expect(legal_process.isValid('7244320-69.2025.1.00.000a'), isFalse);
     expect(legal_process.isValid(''), isFalse);
   });
 
@@ -38,12 +38,12 @@ void main() {
     'format gives the NNNNNNN-DD.AAAA.J.TR.OOOO mask without checking DD',
     () {
       expect(
-        legal_process.format('01223866920251000000'),
-        '0122386-69.2025.1.00.0000',
+        legal_process.format('72443206920251000000'),
+        '7244320-69.2025.1.00.0000',
       );
       expect(
-        legal_process.format('0122386-70.2025.1.00.0000'),
-        '0122386-70.2025.1.00.0000',
+        legal_process.format('7244320-70.2025.1.00.0000'),
+        '7244320-70.2025.1.00.0000',
       );
     },
   );
@@ -52,7 +52,7 @@ void main() {
     'format raises invalid_input with R2 for a symbol and R1 for the length',
     () {
       expect(
-        () => legal_process.format('0122386/69.2025.1.00.0000'),
+        () => legal_process.format('7244320/69.2025.1.00.0000'),
         invalidInput('legalProcess.format', 'legalProcess.R2'),
       );
       expect(
@@ -82,22 +82,22 @@ void main() {
 
   test('parse gives the 20 digits and checks the shape only', () {
     expect(
-      legal_process.parse('0122386-69.2025.1.00.0000'),
-      '01223866920251000000',
+      legal_process.parse('7244320-69.2025.1.00.0000'),
+      '72443206920251000000',
     );
     expect(
-      legal_process.parse('0122386-70.2025.1.00.0000'),
-      '01223867020251000000',
+      legal_process.parse('7244320-70.2025.1.00.0000'),
+      '72443207020251000000',
     );
     expect(
-      () => legal_process.parse('0122386-69.2025.1.00.000'),
+      () => legal_process.parse('7244320-69.2025.1.00.000'),
       invalidInput('legalProcess.parse', 'legalProcess.R1'),
     );
   });
 
   test('getInfo splits the parts and keeps leading zeros', () {
-    final info = legal_process.getInfo('0122386-69.2025.1.00.0000');
-    expect(info.sequence, '0122386');
+    final info = legal_process.getInfo('7244320-69.2025.1.00.0000');
+    expect(info.sequence, '7244320');
     expect(info.checkDigits, '69');
     expect(info.year, '2025');
     expect(info.branch, '1');
@@ -107,7 +107,7 @@ void main() {
 
   test('getInfo names R4 when the mod 97 check is not 1', () {
     expect(
-      () => legal_process.getInfo('01223866820251000000'),
+      () => legal_process.getInfo('72443206820251000000'),
       throwsA(
         isA<legal_process.BrasilInterfaceException>()
             .having(
@@ -123,7 +123,7 @@ void main() {
 
   test('getInfo checks the shape first, with rule R1', () {
     expect(
-      () => legal_process.getInfo('0122386'),
+      () => legal_process.getInfo('7244320'),
       invalidInput('legalProcess.getInfo', 'legalProcess.R1'),
     );
   });

@@ -4,21 +4,21 @@ defmodule BrasilInterface.NfeKeyTest do
   alias BrasilInterface.Error
   alias BrasilInterface.NfeKey
 
-  @valid "35260711222333000181550010000000011000000013"
+  @valid "35260747300005000101550010000000011000000013"
   @cnpj_letters "35260712ABC34501DE35550010000000011100000008"
 
   test "valid? checks the shape and the check digit, and gives false for a bad value" do
     assert NfeKey.valid?(@valid)
-    assert NfeKey.valid?(" 3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013 ")
+    assert NfeKey.valid?(" 3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013 ")
     assert NfeKey.valid?("35260712abc34501de35550010000000011100000008")
     assert NfeKey.valid?(@cnpj_letters)
-    refute NfeKey.valid?("35260711222333000181550010000000011000000014")
-    refute NfeKey.valid?("3526071122233300018155001000000001100000001")
-    refute NfeKey.valid?("A5260711222333000181550010000000011000000013")
-    refute NfeKey.valid?("3526-0711222333000181550010000000011000000013")
-    refute NfeKey.valid?("3526071122233300018155001000000001100000001é")
+    refute NfeKey.valid?("35260747300005000101550010000000011000000014")
+    refute NfeKey.valid?("3526074730000500010155001000000001100000001")
+    refute NfeKey.valid?("A5260747300005000101550010000000011000000013")
+    refute NfeKey.valid?("3526-0747300005000101550010000000011000000013")
+    refute NfeKey.valid?("3526074730000500010155001000000001100000001é")
     refute NfeKey.valid?(nil)
-    refute NfeKey.valid?(35_260_711_222_333)
+    refute NfeKey.valid?(35_260_747_300_005)
     refute NfeKey.valid?(<<0xFF, 0xFE>>)
     long = String.duplicate("0", 257)
     refute NfeKey.valid?(long)
@@ -26,12 +26,12 @@ defmodule BrasilInterface.NfeKeyTest do
 
   test "format groups the 44 characters, and parse gives the canonical form, with no check on the digit" do
     assert NfeKey.format(@valid) ==
-             {:ok, "3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013"}
+             {:ok, "3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013"}
 
-    assert NfeKey.format!("35260711222333000181550010000000011000000014") ==
-             "3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0014"
+    assert NfeKey.format!("35260747300005000101550010000000011000000014") ==
+             "3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0014"
 
-    assert NfeKey.parse(" 3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013 ") ==
+    assert NfeKey.parse(" 3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013 ") ==
              {:ok, @valid}
 
     assert NfeKey.parse!("35260712abc34501de35550010000000011100000008") == @cnpj_letters
@@ -39,22 +39,22 @@ defmodule BrasilInterface.NfeKeyTest do
 
   test "an error names the rule that failed: a symbol R2, a letter or digit in the wrong place R4, a wrong length R1" do
     assert {:error, %Error{kind: :invalid_input, function: "nfeKey.format", rule: "nfeKey.R1"}} =
-             NfeKey.format("3526071122233300018155001000000001100000001")
+             NfeKey.format("3526074730000500010155001000000001100000001")
 
     assert {:error, %Error{kind: :invalid_input, rule: "nfeKey.R2"}} =
-             NfeKey.parse("3526-0711222333000181550010000000011000000013")
+             NfeKey.parse("3526-0747300005000101550010000000011000000013")
 
     assert {:error, %Error{kind: :invalid_input, rule: "nfeKey.R4"}} =
-             NfeKey.parse("A5260711222333000181550010000000011000000013")
+             NfeKey.parse("A5260747300005000101550010000000011000000013")
 
     assert {:error, %Error{kind: :invalid_input, rule: "nfeKey.R2"}} =
-             NfeKey.parse("３5260711222333000181550010000000011000000013")
+             NfeKey.parse("３5260747300005000101550010000000011000000013")
 
     assert {:error, %Error{kind: :invalid_input, rule: "nfeKey.R2"}} =
-             NfeKey.parse("é5260711222333000181550010000000011000000013")
+             NfeKey.parse("é5260747300005000101550010000000011000000013")
 
     assert {:error, %Error{kind: :invalid_input, rule: "nfeKey.R1"}} =
-             NfeKey.parse("350260711222333000181550010000000011000000013")
+             NfeKey.parse("350260747300005000101550010000000011000000013")
 
     assert {:error, %Error{kind: :invalid_input, rule: "nfeKey.R1"}} = NfeKey.parse(nil)
     assert {:error, %Error{kind: :invalid_input, rule: "nfeKey.R1"}} = NfeKey.parse("")
@@ -67,7 +67,7 @@ defmodule BrasilInterface.NfeKeyTest do
     assert info == %NfeKey.Info{
              uf: "35",
              year_month: "2026-07",
-             issuer: "11222333000181",
+             issuer: "47300005000101",
              model: "55",
              series: "001",
              number: "000000001",
@@ -83,7 +83,7 @@ defmodule BrasilInterface.NfeKeyTest do
   end
 
   test "get_info of a wrong check digit is invalid_check_digit, and get_info! raises it" do
-    bad = "35260711222333000181550010000000011000000014"
+    bad = "35260747300005000101550010000000011000000014"
 
     assert {:error,
             %Error{

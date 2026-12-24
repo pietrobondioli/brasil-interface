@@ -4,7 +4,7 @@ MOC e atualizada pela NT Conjunta 2025.001 e pela NT 2025.002 v1.61 (09/12/2026)
 estrutura-se em cUF(2) + AAMM(4) + CNPJ/CPF(14) + mod(2) + serie(3) + nNF(9) + tpEmis(1) +
 cNF(8) + cDV(1)1. Desde julho/2026 aceita CNPJ alfanumérico com conversão ord(c) - 48 antes
 do Módulo 11 (pesos 2..9 da direita para a esquerda; r < 2 → 0, senão 11 - r)4. Exemplo
-verificado: 35260711222333000181550010000000011000000013 (s=349, r=8 → dv=3)17.
+verificado: 35260747300005000101550010000000011000000013 (s=338, r=8 → dv=3; chave trocada no repositório, não é do documento original)17.
 A chave de acesso da NFS-e Padrão Nacional (50 caracteres — Tier 1/2), enquadrada pela
 LC 214/2025, NT 008/2026 v1.02 (DANFSe, 14/07/2026) e NT 009/2026 v1.02 (em produção
 desde 07–08/12/2026), surge no atributo Id do XML precedida pelo prefixo NFS (totalizando

@@ -5,7 +5,7 @@ require "test_helper"
 class NfseKeyTest < Minitest::Test
   KEY = BrasilInterface::NfseKey
   CNPJ = "35503082299999999000191000000000012326100000045674"
-  CPF = "355030821000529982247250000000000001260700001A1B22"
+  CPF = "355030821000600000000600000000000001260700001A1B22"
 
   def with_char(value, index, char)
     value.dup.tap { |s| s[index] = char }

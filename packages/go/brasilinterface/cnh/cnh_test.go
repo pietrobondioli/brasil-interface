@@ -9,8 +9,8 @@ import (
 
 func TestIsValid(t *testing.T) {
 	t.Parallel()
-	if !cnh.IsValid("62472927637") {
-		t.Error("IsValid(62472927637) = false, want true (gold vector)")
+	if !cnh.IsValid("52361898337") {
+		t.Error("IsValid(52361898337) = false, want true (test vector)")
 	}
 	if cnh.IsValid("00000000000") {
 		t.Error("IsValid(00000000000) = true, want false (cnh.R6)")
@@ -27,11 +27,11 @@ func TestGenerateIsValid(t *testing.T) {
 }
 
 // TestGenerateRedrawsAnAllSameNumber scripts the draws: nine zero digits give 00000000000, which is all one
-// digit and is redrawn; the next nine digits are the gold base 624729276.
+// digit and is redrawn; the next nine digits are the base 523618983.
 func TestGenerateRedrawsAnAllSameNumber(t *testing.T) {
 	t.Parallel()
-	script := append(make([]byte, 9), 6, 2, 4, 7, 2, 9, 2, 7, 6)
-	if got := cnh.GenerateFrom(bytes.NewReader(script)); got != "62472927637" {
-		t.Fatalf("GenerateFrom = %q, want 62472927637", got)
+	script := append(make([]byte, 9), 5, 2, 3, 6, 1, 8, 9, 8, 3)
+	if got := cnh.GenerateFrom(bytes.NewReader(script)); got != "52361898337" {
+		t.Fatalf("GenerateFrom = %q, want 52361898337", got)
 	}
 }

@@ -17,8 +17,8 @@ def test_is_valid_checks_the_shape_and_the_check_digits() -> None:
     """Fourteen digits after trim and separators, with both check digits right (R4 to R6)."""
     assert caepf.is_valid("12345678900100")
     assert caepf.is_valid(" 123.456.789/001-00 ")
-    assert caepf.is_valid("111.444.777/001-54")
-    assert caepf.is_valid("280.012.389/002-36")
+    assert caepf.is_valid("526.174.938/001-58")
+    assert caepf.is_valid("309.618.572/002-39")
     assert not caepf.is_valid("123.456.789/001-01")
     assert not caepf.is_valid("1234567890010")
     assert not caepf.is_valid("123_456_789_001_00")

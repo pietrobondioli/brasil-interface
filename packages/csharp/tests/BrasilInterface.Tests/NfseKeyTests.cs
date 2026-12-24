@@ -7,7 +7,7 @@ public class NfseKeyTests
 {
     private const string Valid = "35503082299999999000191000000000012326100000045674";
     private const string CnpjAlnum = "35503082212ABC34501DE350000000000001260700001A1B23";
-    private const string Cpf = "355030821000529982247250000000000001260700001A1B22";
+    private const string Cpf = "355030821000600000000600000000000001260700001A1B22";
 
     private static BrasilInterfaceException Thrown(Action action) => Assert.Throws<BrasilInterfaceException>(action);
 
@@ -26,7 +26,7 @@ public class NfseKeyTests
     public void IsValidIsFalseForAWrongCheckDigitOrAWrongFederalIdentifier()
     {
         Assert.False(NfseKey.IsValid(With(49, "3"))); // check digit
-        Assert.False(NfseKey.IsValid("355030821123529982247250000000000001260700001A1B20")); // CPF with 123 at 10-12
+        Assert.False(NfseKey.IsValid("355030821123600000000600000000000001260700001A1B20")); // CPF with 123 at 10-12
         Assert.False(NfseKey.IsValid(With(8, "3"))); // federal identifier kind 3
         Assert.False(NfseKey.IsValid(new string('1', 300)));
         Assert.False(NfseKey.IsValid(null));
@@ -50,7 +50,7 @@ public class NfseKeyTests
             new NfseKeyInfo("3550308", "2", "2", "12ABC34501DE35", "0000000000001", "2026-07", "00001", "A1B2", "3"),
             NfseKey.GetInfo(CnpjAlnum));
         Assert.Equal(
-            new NfseKeyInfo("3550308", "2", "1", "00052998224725", "0000000000001", "2026-07", "00001", "A1B2", "2"),
+            new NfseKeyInfo("3550308", "2", "1", "00060000000060", "0000000000001", "2026-07", "00001", "A1B2", "2"),
             NfseKey.GetInfo(Cpf));
     }
 
