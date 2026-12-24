@@ -193,7 +193,7 @@ mod tests {
         assert_eq!(parse("BR1").unwrap_err().rule, "iban.R1");
         assert_eq!(
             parse(&format!("AB{}", "1".repeat(27))).unwrap_err().rule,
-            "iban.R1"
+            "iban.R2"
         );
     }
 
@@ -201,7 +201,7 @@ mod tests {
     fn a_letter_is_only_allowed_in_the_last_two_places() {
         assert_eq!(
             parse("BRA800360305000010009795493C1").unwrap_err().rule,
-            "iban.R1"
+            "iban.R3"
         );
         assert!(parse("BR1800360305000010009795493C1").is_ok());
     }
