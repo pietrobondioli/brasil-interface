@@ -56,13 +56,13 @@ Records (the same field names in every language, after the contract is generated
 | `state.R4` | A code that is not 2 digits, or that has no row in the table (for example `3`, `SP`, `99`), returns none. It never raises an error because of the key (C-NULL-1) | getByIbgeCode, getNameByCode | C-NULL-1 | convention | n/a |
 | `state.R5` | An abbreviation that is not text, or is not one of the 27 (after trim and case, C-NORM-9), raises `invalid_argument` with `field` = `uf` | getCapital, getTimezone | C-NORM-9; C-ERR-1 | convention | n/a |
 | `state.R6` | A region that is not text, or is not `N`, `NE`, `SE`, `S` or `CO` (after trim and case), raises `invalid_argument` with `field` = `region` | listByRegion | C-NORM-5; C-ERR-1 | convention | n/a |
-| `state.R7` | Name search: exact equality after trim, accent and case folding, and with repeated spaces reduced to one. No partial match. No match returns none | getCodeByName | C-NORM-10; DEC-45 | convention | n/a |
+| `state.R7` | Name search: exact equality after trim, accent and case folding, runs of C-NORM-2 spaces reduced to one (C-NORM-2). No partial match. No match returns `none` | getCodeByName | C-NORM-10; DEC-45 | convention | n/a |
 | `state.R8` | Zone `-03:00`: DF, RS, SC, PR, SP, RJ, MG, ES, GO, TO, BA, SE, AL, PE, PB, RN, CE, PI, MA, PA and AP | getTimezone | `lei-12876-2013` (art. 1, item b) | official | read |
 | `state.R9` | Zone `-04:00`: MT, MS, RO and RR. The part of AM east of the line in R11 is also `-04:00` | getTimezone | `lei-12876-2013` (art. 1, item c) | official | read |
 | `state.R10` | Zone `-05:00`: AC. The part of AM west of the line in R11 is also `-05:00` | getTimezone | `lei-12876-2013` (art. 1, item e, points 1 and 2) | official | read |
 | `state.R11` | AM has two zones, split by the line from Tabatinga to Porto Acre. With no municipality table for that stretch, `getTimezone("AM")` raises `unsupported` (DEC-118) | getTimezone | `lei-12876-2013` (art. 1, items c and e); DEC-118 | official | read |
 | `state.R12` | `getTimezone` returns the Greenwich offset as text `-HH:MM`: `-03:00`, `-04:00` or `-05:00`. It is not an IANA zone name | getTimezone | C-SIG-2; DEC-118 | convention | n/a |
-| `state.R13` | Each UF has the capital in the capital table below, as in the Capital field of the UF page on IBGE Cidades e Estados. The names match DTB 2025 | getCapital | `ibge-cidades-e-estados` (Capital field of the 27 pages) | official | read |
+| `state.R13` | Each UF has the capital in the `capital` column of `data.states`, as in the Capital field of the UF page on IBGE Cidades e Estados. The names match DTB 2025 | getCapital | `ibge-cidades-e-estados` (Capital field of the 27 pages) | official | read |
 
 UF table (R1, R2, R3, R8 to R11). The zone is the Greenwich offset:
 

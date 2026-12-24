@@ -63,7 +63,7 @@
       "id": "vin.R1",
       "text": {
         "pt-BR": "Depois da normalização, o VIN tem 17 caracteres",
-        "en": "After normalisation the VIN has 17 characters"
+        "en": "After normalisation, the VIN has 17 characters"
       },
       "provenance": "official",
       "sources": [
@@ -78,7 +78,7 @@
       "id": "vin.R2",
       "text": {
         "pt-BR": "Os caracteres são `A`-`H`, `J`-`N`, `P`, `R`-`Z` e `0`-`9`. As letras I, O e Q não são usadas",
-        "en": "Characters are `A`-`H`, `J`-`N`, `P`, `R`-`Z` and `0`-`9`. Letters I, O and Q are not used"
+        "en": "The characters are `A`-`H`, `J`-`N`, `P`, `R`-`Z` and `0`-`9`. Letters I, O and Q are not used"
       },
       "provenance": "consensus",
       "sources": [
@@ -102,8 +102,8 @@
     {
       "id": "vin.R3",
       "text": {
-        "pt-BR": "A 10.ª posição é o código do ano-modelo, e pode ser alfanumérica. A biblioteca não confere o código com o ano de fabricação, porque a entrada não traz esse ano",
-        "en": "The 10th position is the model year code and may be alphanumeric. The library does not check the code against the manufacture year, because the input does not carry it"
+        "pt-BR": "A 10.ª posição é o código do ano-modelo, e pode ser alfanumérica (art. 5º, §3º; Anexo, item 3.1.3). A biblioteca não confere o código com o ano de fabricação, porque a entrada não traz esse ano (art. 5º, §4º)",
+        "en": "The 10th position is the model year code, and may be alphanumeric (art. 5º, §3º; Annex, item 3.1.3). The library does not check the code against the manufacture year, because the input does not carry that year (art. 5º, §4º)"
       },
       "provenance": "official",
       "sources": [
@@ -166,8 +166,8 @@
     {
       "id": "vin.R7",
       "text": {
-        "pt-BR": "Dígito de R6. Cada caractere vira um valor (R8) e é multiplicado pelo peso da sua posição. Pesos: 8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2 (posições 1 a 17). S = soma. r = S mod 11. Dígito = `X` se r = 10, senão r. A posição 9 tem peso 0",
-        "en": "Digit for R6. Each character becomes a value (R8) and is multiplied by its position weight. Weights: 8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2 (positions 1 to 17). S = sum. r = S mod 11. Digit = `X` if r = 10, else r. Position 9 has weight 0"
+        "pt-BR": "Dígito de R6. Cada caractere vira um valor (R8) e é multiplicado pelo peso da sua posição. Pesos: 8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2 (posições 1 a 17). S = soma. r = S mod 11. Dígito = `X` se r = 10, senão r. A posição 9 tem peso 0, então não entra na soma",
+        "en": "Digit for R6. Each character becomes a value (R8) and is multiplied by its position weight. Weights: 8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2 (positions 1 to 17). S = sum. r = S mod 11. Digit = `X` if r = 10, else r. Position 9 has weight 0, so it does not enter the sum"
       },
       "provenance": "consensus",
       "sources": [
@@ -207,7 +207,7 @@
       "id": "vin.R9",
       "text": {
         "pt-BR": "A 9.ª posição não é conferida no modo `permissive`. O texto lido da Resolução não exige dígito verificador",
-        "en": "The 9th position is not checked in `permissive` mode. The Resolution text read does not require a check digit"
+        "en": "The 9th position is not checked in `permissive` mode. The text of the Resolution read does not require a check digit"
       },
       "provenance": "convention",
       "sources": []

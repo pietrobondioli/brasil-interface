@@ -44,7 +44,7 @@
       "id": "cfop.R1",
       "text": {
         "pt-BR": "Depois da normalização, o valor tem 4 dígitos ASCII",
-        "en": "After normalisation the value has 4 ASCII digits"
+        "en": "After normalisation, the value has 4 ASCII digits"
       },
       "provenance": "official",
       "sources": [
@@ -67,8 +67,8 @@
     {
       "id": "cfop.R3",
       "text": {
-        "pt-BR": "Um valor é válido quando, depois de R1 e R2, é um dos 619 códigos da tabela, isto é, uma linha com nota de código (\"Classificam-se neste código\"). As 76 linhas de grupo (por exemplo `1.100` e `5.900`, com nota \"Classificam-se neste grupo\") não são códigos (DEC-112)",
-        "en": "A value is valid when, after R1 and R2, it is one of the 619 codes of the table, that is a row with a code note (\"Classificam-se neste código\"). The 76 group rows (for example `1.100` and `5.900`, with the note \"Classificam-se neste grupo\") are not codes (DEC-112)"
+        "pt-BR": "Um valor é válido quando, depois de R1 e R2, é um dos 619 códigos da tabela, com nota de código (\"Classificam-se neste código\"). As 76 linhas de grupo (por exemplo `1.100` e `5.900`, com nota \"Classificam-se neste grupo\") não são códigos (DEC-112)",
+        "en": "A value is valid when, after R1 and R2, it is one of the 619 codes of the table, that is a row whose note reads \"Classificam-se neste código\". The 76 group rows (for example `1.100` and `5.900`, whose note reads \"Classificam-se neste grupo\") are not codes (DEC-112)"
       },
       "provenance": "official",
       "sources": [

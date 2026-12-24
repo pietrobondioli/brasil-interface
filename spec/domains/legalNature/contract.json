@@ -53,7 +53,7 @@
       "id": "legalNature.R1",
       "text": {
         "pt-BR": "A tabela é a Tabela de Natureza Jurídica 2021 do CONCLA. É a única fonte de códigos e descrições, para todas as funções",
-        "en": "The table is CONCLA's Tabela de Natureza Jurídica 2021. It is the only source of codes and names, for every function"
+        "en": "The table is CONCLA's Tabela de Natureza Jurídica 2021. It is the only source for codes and descriptions, for every function"
       },
       "provenance": "official",
       "sources": [
@@ -68,7 +68,7 @@
       "id": "legalNature.R2",
       "text": {
         "pt-BR": "Os dados saem do PDF de 2021, na tabela `data.legalNature` (`spec/data/legalNature.json`), um registro por código impresso. Nenhum código ou denominação é digitado à mão. A versão dos dados é a data de criação do PDF, 2022-05-24 (C-VER-3, DEC-221)",
-        "en": "The data comes from the 2021 PDF, in the table `data.legalNature` (spec/data/legalNature.json), one record per printed code. No code or name is typed by hand. The data version is the PDF's creation date, 2022-05-24 (C-VER-3, DEC-221)"
+        "en": "The data comes from the 2021 PDF, in the table `data.legalNature` (`spec/data/legalNature.json`), one record per printed code. No code or name is typed by hand. The data version is the PDF's creation date, 2022-05-24 (C-VER-3, DEC-221)"
       },
       "provenance": "consensus",
       "sources": [
@@ -116,7 +116,7 @@
       "id": "legalNature.R6",
       "text": {
         "pt-BR": "Normalização. Antes de tudo, um valor que não é texto não é valor (C-NORM-1) e cai em R8. Um texto com mais de 256 pontos de código, contados antes do trim, é recusado pela R8 antes de qualquer outro trabalho (C-NORM-8, DEC-223). Depois saem os espaços do começo e do fim (C-NORM-2). Nada mais sai até R8 ser aplicada",
-        "en": "Normalisation. First, a value that is not text is not a value (C-NORM-1). Text of more than 256 code points, counted before trim, is refused before any other work (C-NORM-8). Then the leading and trailing whitespace is removed (C-NORM-2). Nothing else is removed until R8 applies"
+        "en": "Normalisation. First, a value that is not text is not a value (C-NORM-1) and falls under R8. Text of more than 256 code points, counted before trim, is refused by R8 before any other work (C-NORM-8, DEC-223). Then the leading and trailing whitespace is removed (C-NORM-2). Nothing else is removed until R8 applies"
       },
       "provenance": "convention",
       "sources": []
@@ -125,7 +125,7 @@
       "id": "legalNature.R8",
       "text": {
         "pt-BR": "Depois da normalização o código tem quatro dígitos ASCII. Os separadores são o hífen e o espaço ASCII, em qualquer posição, e saem (C-NORM-3, DEC-119). A TNJ imprime cada código como três dígitos, um hífen e um último dígito. Qualquer outro caractere torna o valor inválido (DEC-225)",
-        "en": "After normalisation the code has four ASCII digits. The separators are the hyphen and the ASCII space, at any position, and are removed (C-NORM-3, DEC-119). The TNJ prints each code as three digits, a hyphen and one last digit. Any other character makes the value invalid"
+        "en": "After normalisation the code has four ASCII digits. The separators are the hyphen and the ASCII space, at any position, and are removed (C-NORM-3, DEC-119). The TNJ prints each code as three digits, a hyphen and one last digit. Any other character makes the value invalid (DEC-225)"
       },
       "provenance": "official",
       "sources": [
@@ -155,7 +155,7 @@
       "id": "legalNature.R10",
       "text": {
         "pt-BR": "O primeiro dígito é a categoria: 1 Administração Pública; 2 Entidades Empresariais; 3 Entidades sem Fins Lucrativos; 4 Pessoas Físicas; 5 Organizações Internacionais e Outras Instituições Extraterritoriais. A categoria sai dos espaços do começo e do fim (trim, C-NORM-2, R6), sem o limite de 256 pontos de código, e então `\" 1\"` é válida. Categoria que não é um destes cinco dígitos, ou que não é texto, levanta `invalid_argument` com o campo `category` (DEC-224, DEC-226)",
-        "en": "The first digit is the category: 1 Administração Pública; 2 Entidades Empresariais; 3 Entidades sem Fins Lucrativos; 4 Pessoas Físicas; 5 Organizações Internacionais e Outras Instituições Extraterritoriais. A category that is not one of these five digits, or is not text, raises `invalid_argument` with field `category`"
+        "en": "The first digit is the category: 1 Administração Pública; 2 Entidades Empresariais; 3 Entidades sem Fins Lucrativos; 4 Pessoas Físicas; 5 Organizações Internacionais e Outras Instituições Extraterritoriais. The category loses leading and trailing whitespace first (trim, C-NORM-2, R6), with no 256 code point cap, so `\" 1\"` is valid. A category that is not one of these five digits, or is not text, raises `invalid_argument` with field `category` (DEC-224, DEC-226)"
       },
       "provenance": "official",
       "sources": [
@@ -188,7 +188,7 @@
       "id": "legalNature.R13",
       "text": {
         "pt-BR": "`generate` devolve um dos 92 códigos da tabela, na forma canônica de 4 dígitos. Por isso `isValid` da saída é verdadeiro (R9, DEC-228)",
-        "en": "`generate` returns one of the 92 codes of the table, in the 4-digit canonical form. So `isValid` of its output is true (R9)"
+        "en": "`generate` returns one of the 92 codes of the table, in the 4-digit canonical form. So `isValid` of its output is true (R9, DEC-228)"
       },
       "provenance": "convention",
       "sources": []
@@ -197,7 +197,7 @@
       "id": "legalNature.R14",
       "text": {
         "pt-BR": "As listas saem ordenadas por código, em ordem crescente (C-NULL-2)",
-        "en": "Lists come out in ascending code order (C-NULL-2)"
+        "en": "Lists are sorted by code, ascending (C-NULL-2)"
       },
       "provenance": "convention",
       "sources": []

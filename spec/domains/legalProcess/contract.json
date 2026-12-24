@@ -39,8 +39,8 @@
     {
       "id": "legalProcess.R1",
       "text": {
-        "pt-BR": "Depois da normalização o valor tem exatamente 20 dígitos ASCII, na ordem NNNNNNN, DD, AAAA, J, TR, OOOO (7, 2, 4, 1, 2, 4 dígitos). Qualquer outro tamanho ou caractere torna o valor inválido",
-        "en": "After normalisation the value is exactly 20 ASCII digits, in the order NNNNNNN, DD, AAAA, J, TR, OOOO (7, 2, 4, 1, 2, 4 digits). Any other length or character makes it invalid"
+        "pt-BR": "Depois da normalização o valor tem exatamente 20 dígitos ASCII, na ordem NNNNNNN, DD, AAAA, J, TR, OOOO (7, 2, 4, 1, 2, 4 dígitos)",
+        "en": "After normalisation the value is exactly 20 ASCII digits, in the order NNNNNNN, DD, AAAA, J, TR, OOOO (7, 2, 4, 1, 2, 4 digits)"
       },
       "provenance": "consensus",
       "sources": [
@@ -63,8 +63,8 @@
     {
       "id": "legalProcess.R3",
       "text": {
-        "pt-BR": "DD para geração. Passos: (1) escreva NNNNNNN, AAAA, J, TR, OOOO como dígitos nessa ordem e acrescente `00`. Esse número de 20 dígitos é N. (2) r = N mod 97. (3) DD = 98 - r, escrito com dois dígitos",
-        "en": "DD for generation. Steps: (1) write NNNNNNN, AAAA, J, TR, OOOO as digits in that order and append `00`. This 20-digit number is N. (2) r = N mod 97. (3) DD = 98 - r, written with two digits"
+        "pt-BR": "DD para geração. Passos: (1) escreva NNNNNNN, AAAA, J, TR, OOOO como dígitos nessa ordem e acrescente `00`. Esse número de 20 dígitos é N. (2) r = N mod 97. (3) DD = 98 - r, escrito com dois dígitos. A tabela abaixo é o mapa completo.",
+        "en": "DD for generation. Steps: (1) write NNNNNNN, AAAA, J, TR, OOOO as digits in that order and append `00`. This 20-digit number is N. (2) r = N mod 97. (3) DD = 98 - r, written with two digits. The table below is the full map."
       },
       "provenance": "consensus",
       "sources": [
@@ -83,8 +83,8 @@
     {
       "id": "legalProcess.R4",
       "text": {
-        "pt-BR": "Conferência. Passos: (1) normalize (R1, R2). (2) Escreva NNNNNNN, AAAA, J, TR, OOOO e DD nessa ordem (DD por último, 20 dígitos). (3) Calcule o inteiro mod 97. (4) O valor passa se o resto for 1 (ISO 7064 MOD 97-10)",
-        "en": "Check. Steps: (1) normalise (R1, R2). (2) Write NNNNNNN, AAAA, J, TR, OOOO and DD in that order (DD last, 20 digits). (3) Compute the integer mod 97. (4) The value passes if the remainder is 1 (ISO 7064 MOD 97-10)"
+        "pt-BR": "Conferência. Passos: (1) normalize (R1, R2). (2) Escreva NNNNNNN, AAAA, J, TR, OOOO e DD nessa ordem (DD por último, 20 dígitos). (3) Calcule o inteiro mod 97. (4) O valor passa se o resto for 1 (ISO 7064 MOD 97-10).",
+        "en": "Check. Steps: (1) normalise (R1, R2). (2) Write NNNNNNN, AAAA, J, TR, OOOO and DD in that order (DD last, 20 digits). (3) Compute the integer mod 97. (4) The value passes if the remainder is 1 (ISO 7064 MOD 97-10)."
       },
       "provenance": "consensus",
       "sources": [
@@ -98,8 +98,8 @@
     {
       "id": "legalProcess.R5",
       "text": {
-        "pt-BR": "R4 é o mesmo teste que N x 100 + DD ≡ 1 (mod 97). A geração (R3) dá DD só de 02 a 98. Mas para três restos o R4 também passa outro DD: r = 0 passa 01 (e 98), r = 1 passa 00 (e 97), r = 96 passa 99 (e 02). `isValid` aceita esses casos: aplica o teste literal (DEC-40)",
-        "en": "R4 is the same test as N x 100 + DD ≡ 1 (mod 97). Generation (R3) gives DD from 02 to 98 only. But for three remainders R4 also passes a second DD: r = 0 passes 01 (and 98), r = 1 passes 00 (and 97), r = 96 passes 99 (and 02). `isValid` accepts them: it applies the literal test (DEC-40)"
+        "pt-BR": "R4 é o mesmo teste que N x 100 + DD ≡ 1 (mod 97). A geração (R3) dá DD só de 02 a 98. Mas para três restos o R4 também passa outro DD: r = 0 passa 01 (e 98), r = 1 passa 00 (e 97), r = 96 passa 99 (e 02). `isValid` aceita esses casos: aplica o teste literal (DEC-40).",
+        "en": "R4 is the same test as N x 100 + DD ≡ 1 (mod 97). Generation (R3) gives DD from 02 to 98 only. But for three remainders R4 also passes a second DD: r = 0 passes 01 (and 98), r = 1 passes 00 (and 97), r = 96 passes 99 (and 02). `isValid` accepts them: it applies the literal test (DEC-40)."
       },
       "provenance": "consensus",
       "sources": [
@@ -113,8 +113,8 @@
     {
       "id": "legalProcess.R6",
       "text": {
-        "pt-BR": "`isValid` confere só os dígitos verificadores (R4). Não confere J, TR nem OOOO com a tabela de segmentos (R7)",
-        "en": "`isValid` checks the check digits only (R4). It does not check J, TR or OOOO against the segment table (R7)"
+        "pt-BR": "`isValid` confere só os dígitos verificadores (R4). Não confere J, TR nem OOOO com a tabela de segmentos (R7).",
+        "en": "`isValid` checks the check digits only (R4). It does not check J, TR or OOOO against the segment table (R7)."
       },
       "provenance": "convention",
       "sources": []
@@ -122,8 +122,8 @@
       {
       "id": "legalProcess.R8",
       "text": {
-        "pt-BR": "`format` devolve a máscara `NNNNNNN-DD.AAAA.J.TR.OOOO` para um valor que cumpre R1 e R2. Não roda R4 (C-SIG-2)",
-        "en": "`format` returns the mask `NNNNNNN-DD.AAAA.J.TR.OOOO` for a value that passes R1 and R2. It does not run R4 (C-SIG-2)"
+        "pt-BR": "`format` devolve a máscara `NNNNNNN-DD.AAAA.J.TR.OOOO` para um valor que cumpre R1 e R2. Não roda R4 (C-SIG-2).",
+        "en": "`format` returns the mask `NNNNNNN-DD.AAAA.J.TR.OOOO` for a value that passes R1 and R2. It does not run R4 (C-SIG-2)."
       },
       "provenance": "consensus",
       "sources": [
@@ -137,8 +137,8 @@
     {
       "id": "legalProcess.R9",
       "text": {
-        "pt-BR": "`generate` devolve um valor de 20 dígitos que cumpre R1, R3 e R4. Vem na forma canônica salvo `formatted: true`, quando usa a máscara (R8). Os campos NNNNNNN, AAAA, J, TR, OOOO saem como dígitos aleatórios; a regra de escolha ainda não foi decidida (ponto em aberto 3). Só para teste: um número gerado pode coincidir com um processo real",
-        "en": "`generate` returns a 20-digit value that passes R1, R3 and R4. It is canonical unless `formatted: true`, then it uses the mask (R8). The fields NNNNNNN, AAAA, J, TR, OOOO are uniform random digits; the rule that chooses them is not yet decided (open point 3). Test data only: a generated number may match a real case"
+        "pt-BR": "`generate` devolve um valor de 20 dígitos que cumpre R1, R3 e R4. Vem na forma canônica salvo `formatted: true`, quando usa a máscara (R8). Os campos NNNNNNN, AAAA, J, TR e OOOO são dígitos decimais sorteados ao acaso, cada um com a mesma chance; o gerador não consulta a tabela de segmentos (ponto em aberto 3). DD vem de R3. Só para teste: um número gerado pode coincidir com um processo real.",
+        "en": "`generate` returns a 20-digit value that passes R1, R3 and R4. It is canonical unless `formatted: true`, then it uses the mask (R8). The fields NNNNNNN, AAAA, J, TR and OOOO are decimal digits drawn at random, each digit with the same chance; the generator does not look up the segment table (open point 3). DD comes from R3. Test data only: a generated number may match a real case."
       },
       "provenance": "convention",
       "sources": []
@@ -146,7 +146,7 @@
     {
       "id": "legalProcess.R10",
       "text": {
-        "pt-BR": "`parse` devolve a forma canônica (C-NORM-6): os 20 dígitos de NNNNNNN, DD, AAAA, J, TR, OOOO, sem separadores, quando valem R1 e R2. Não roda R4 (C-SIG-2). Caso contrário, `invalid_input`",
+        "pt-BR": "`parse` devolve a forma canônica (C-NORM-6): os 20 dígitos de NNNNNNN, DD, AAAA, J, TR, OOOO, sem separadores, quando R1 e R2 valem. Não roda R4 (C-SIG-2). Caso contrário, `invalid_input`",
         "en": "`parse` returns the canonical form (C-NORM-6): the 20 digits of NNNNNNN, DD, AAAA, J, TR, OOOO, with no separators, when R1 and R2 hold. It does not run R4 (C-SIG-2). Otherwise `invalid_input`"
       },
       "provenance": "convention",
@@ -155,8 +155,8 @@
     {
       "id": "legalProcess.R11",
       "text": {
-        "pt-BR": "`getInfo` devolve `{sequence, checkDigits, year, branch, court, unit}`, tudo como texto: as partes da forma canônica na ordem de R1 (7, 2, 4, 1, 2, 4 dígitos), com zeros à esquerda. Os nomes dos campos são nossos (DEC-140). Só lê o layout: não procura segmento nem tribunal (R13)",
-        "en": "`getInfo` returns `{sequence, checkDigits, year, branch, court, unit}`, all text: the parts of the canonical form in the order of R1 (7, 2, 4, 1, 2, 4 digits), leading zeros kept. The field names are ours (DEC-140). It reads the layout only: it looks up no segment and no court (R13)"
+        "pt-BR": "`getInfo` devolve `{sequence, checkDigits, year, branch, court, unit}`, tudo como texto: as partes da forma canônica na ordem da R1 (7, 2, 4, 1, 2, 4 dígitos), com zeros à esquerda. Os nomes dos campos são nossos (DEC-312). Lê só o layout: não procura segmento nem tribunal (R13)",
+        "en": "`getInfo` returns `{sequence, checkDigits, year, branch, court, unit}`, all text: the parts of the canonical form in the order of R1 (7, 2, 4, 1, 2, 4 digits), leading zeros kept. The field names are ours (DEC-312). It reads the layout only: it looks up no segment and no court (R13)"
       },
       "provenance": "convention",
       "sources": []
@@ -164,7 +164,7 @@
     {
       "id": "legalProcess.R12",
       "text": {
-        "pt-BR": "`getInfo` dá `invalid_input` quando falha R1 ou R2. Quando valem R1 e R2 e falha R4, dá `invalid_check_digit` (C-SIG-6: funções inspect pedem valor válido)",
+        "pt-BR": "`getInfo` levanta `invalid_input` quando R1 ou R2 falha. Quando R1 e R2 valem e R4 falha, levanta `invalid_check_digit` (C-SIG-6: funções inspect precisam de valor válido)",
         "en": "`getInfo` raises `invalid_input` when R1 or R2 fails. When R1 and R2 hold and R4 fails, it raises `invalid_check_digit` (C-SIG-6: inspect functions need a valid value)"
       },
       "provenance": "convention",
@@ -173,7 +173,7 @@
     {
       "id": "legalProcess.R13",
       "text": {
-        "pt-BR": "`parse` e `getInfo` não decidem se J, TR ou OOOO existem (Pontos em aberto 1). Um valor cujo segmento não está na tabela de R7 continua passando R10 e R11 quando vale R4",
+        "pt-BR": "`parse` e `getInfo` não decidem se J, TR ou OOOO existem (ponto em aberto 1). Um valor cujo segmento não está na tabela da R7 continua passando R10 e R11 quando R4 vale",
         "en": "`parse` and `getInfo` do not decide whether J, TR or OOOO exist (open point 1). A value whose segment is not in the R7 table still passes R10 and R11 when R4 holds"
       },
       "provenance": "convention",

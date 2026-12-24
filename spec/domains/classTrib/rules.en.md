@@ -42,9 +42,9 @@ A record is `{code, description, cst}`: the six-digit code, its description as p
 
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
-| `classTrib.R1` | A cClassTrib code has six digits. Its first three digits are a CST code, so every code begins with one of the 18 CST codes (DEC-129) | get, isValid | `svrs-cclasstrib`, cClassTrib list and CST list | consensus | read |
-| `classTrib.R2` | A code is valid when it is one of the 173 codes on the SVRS page (DEC-128) | isValid | `svrs-cclasstrib`, cClassTrib list | consensus | read |
-| `classTrib.R3` | `get` returns the code, its description, its CST and its validity: `validFrom` (the page's start date) and `validUntil` (the end date, null while the row is in force). A row that ended is still valid (C-SIG-11, DEC-245) | get | `svrs-cclasstrib`, cClassTrib list | convention | n/a |
+| `classTrib.R1` | A cClassTrib code has six digits. Its first three are a CST code of the `cstIbsCbs` table, so every code begins with one of the 18 CST codes (DEC-129) | get, isValid | `svrs-cclasstrib`, cClassTrib list and CST list | consensus | read |
+| `classTrib.R2` | A value is valid when, after R1, it is one of the 173 codes on the SVRS list (DEC-128) | isValid | `svrs-cclasstrib`, cClassTrib list | consensus | read |
+| `classTrib.R3` | `get` returns `code` (six digits), `description` (as printed on the portal), `cst` (the first three digits) and its validity: `validFrom` (the page's start date) and `validUntil` (the end date, null while the row is in force). A row that ended is still valid (C-SIG-11, DEC-245). It returns `none` when R1 or R2 does not hold (C-NULL-1) | get | `svrs-cclasstrib`, cClassTrib list | convention | n/a |
 
 ## Edge cases
 

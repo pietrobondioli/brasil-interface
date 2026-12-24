@@ -71,8 +71,8 @@
     {
       "id": "ncm.R3",
       "text": {
-        "pt-BR": "Um ponto vale só no lugar impresso, NNNN.NN.NN, e só se o código estiver completo; em outro lugar ele torna o valor inválido. Espaços são separadores em qualquer posição. `format` devolve a máscara de R1. `parse` devolve os oito dígitos (DEC-244, DEC-125)",
-        "en": "A dot counts only in the printed place, NNNN.NN.NN, and only when the code is complete; a dot anywhere else makes the value invalid. Spaces are separators at any position. `format` returns the mask of R1. `parse` returns the eight digits (DEC-244, DEC-125)"
+        "pt-BR": "Um ponto vale só no lugar impresso, NNNN.NN.NN, e só se o código estiver completo; em outro lugar ele torna o valor inválido (`format` e `parse` levantam `invalid_input`; `isValid` é `false`). Espaços são separadores em qualquer posição. `format` devolve a máscara de R1; `parse` devolve os oito dígitos (DEC-244, DEC-125)",
+        "en": "A dot counts only in the printed place, NNNN.NN.NN, and only when the code is complete; a dot anywhere else makes the value invalid (`format` and `parse` raise `invalid_input`; `isValid` is `false`). Spaces are separators at any position. `format` returns the mask of R1; `parse` returns the eight digits (DEC-244, DEC-125)"
       },
       "provenance": "convention",
       "sources": []

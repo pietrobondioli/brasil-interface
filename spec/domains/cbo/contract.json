@@ -48,8 +48,8 @@
     {
       "id": "cbo.R1",
       "text": {
-        "pt-BR": "Depois da normalização, o valor tem 6 dígitos ASCII. As 2.694 linhas da tabela têm seis dígitos, e nenhuma se repete",
-        "en": "After normalisation the value has 6 ASCII digits. The 2,694 rows of the table have six digits, and none repeats"
+        "pt-BR": "Um código CBO 2002 tem seis dígitos. Todas as 2.694 linhas da tabela têm seis dígitos, e nenhuma se repete",
+        "en": "A CBO 2002 code has six digits. All 2,694 rows of the table have six digits, and none repeats"
       },
       "provenance": "official",
       "sources": [
@@ -68,8 +68,8 @@
     {
       "id": "cbo.R2",
       "text": {
-        "pt-BR": "O espaço ASCII é separador em qualquer posição. O hífen só vale na forma impressa NNNN-NN, na posição 5 (DEC-122). Ponto, hífen em outra posição e qualquer outro símbolo tornam o valor inválido",
-        "en": "The ASCII space is a separator at any position. The hyphen counts only in the printed form NNNN-NN, at place 5 (DEC-122). A dot, a hyphen elsewhere and any other symbol make the value invalid"
+        "pt-BR": "`parse` aceita os seis dígitos ou a forma impressa `NNNN-NN`, e devolve os seis dígitos. Hífen fora da posição 5 da forma impressa, ponto ou outro símbolo é inválido (DEC-122). Espaços são separadores em qualquer posição (C-NORM-3)",
+        "en": "`parse` accepts the six digits or the printed form `NNNN-NN`, and returns the six digits. A hyphen outside position 5 of the printed form, a dot, or any other symbol, is invalid (DEC-122). Spaces are separators at any position (C-NORM-3)"
       },
       "provenance": "official",
       "sources": [
@@ -83,8 +83,8 @@
     {
       "id": "cbo.R3",
       "text": {
-        "pt-BR": "Um código é válido quando é uma das 2.694 linhas da tabela (pertinência). get devolve o registro desse código; sem ele, devolve none",
-        "en": "A code is valid when it is one of the 2,694 rows of the table (membership). get returns the record of that code; without one it returns none"
+        "pt-BR": "Um código é válido quando é um dos 2.694 códigos da tabela (pertinência). `get` devolve o registro desse código; sem ele, devolve `none`",
+        "en": "A code is valid when it is one of the 2,694 codes of the table (membership). `get` returns the record of that code; otherwise `none`"
       },
       "provenance": "official",
       "sources": [
@@ -98,8 +98,8 @@
     {
       "id": "cbo.R4",
       "text": {
-        "pt-BR": "format devolve NNNN-NN para seis dígitos. Não confere a tabela (C-SIG-2)",
-        "en": "format returns NNNN-NN for six digits. It does not check the table (C-SIG-2)"
+        "pt-BR": "`format` devolve `NNNN-NN` para seis dígitos. Não confere a tabela (C-SIG-2)",
+        "en": "`format` returns `NNNN-NN` for six digits. It does not check the table (C-SIG-2)"
       },
       "provenance": "official",
       "sources": [
@@ -113,8 +113,8 @@
     {
       "id": "cbo.R5",
       "text": {
-        "pt-BR": "get e isValid leem o valor como parse (R1 e R2). Um valor que parse recusa dá none em get e false em isValid, sem erro (C-NULL-1, C-SIG-1)",
-        "en": "get and isValid read the value as parse does (R1 and R2). A value that parse refuses gives none from get and false from isValid, with no error (C-NULL-1, C-SIG-1)"
+        "pt-BR": "`get` e `isValid` leem o valor como `parse` (R1 e R2). Um valor que `parse` recusa dá `none` em `get` e `false` em `isValid`, sem erro (C-NULL-1, C-SIG-1)",
+        "en": "`get` and `isValid` read the value as `parse` does (R1 and R2). A value that `parse` refuses gives `none` from `get` and `false` from `isValid`, with no error (C-NULL-1, C-SIG-1)"
       },
       "provenance": "convention",
       "sources": []
