@@ -51,7 +51,7 @@ def test_a_pinned_version_skips_the_list(tmp_path: Path, version: str) -> None:
     assert chosen(install(tmp_path, [], version)) == "1.2.3"
 
 
-@pytest.mark.parametrize("version", ["1.2", "1.2.3-rc.1", "01.2.3", "1.2.3.4", "latest", "vv1.2.3"])
+@pytest.mark.parametrize("version", ["1.2", "1.2.3-rc.1", "01.2.3", "1.2.3.4", "latest", "vv1.2.3", "V1.2.3"])
 def test_a_pin_that_is_not_x_y_z_is_refused(tmp_path: Path, version: str) -> None:
     result = install(tmp_path, [], version)
     assert result.returncode != 0
