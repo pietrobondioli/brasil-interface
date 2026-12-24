@@ -985,6 +985,78 @@
    }
   },
   {
+   "id": "rg.isValid.0029",
+   "fn": "rg.isValid",
+   "args": [
+    "279981111",
+    "MG"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "rg.R6"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "rg.R6"
+   }
+  },
+  {
+   "id": "rg.isValid.0030",
+   "fn": "rg.isValid",
+   "args": [
+    "AB27998111",
+    "MG"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "rg.R6"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "rg.R6"
+   }
+  },
+  {
+   "id": "rg.isValid.0031",
+   "fn": "rg.isValid",
+   "args": [
+    "279981114",
+    "RJ"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "rg.R4"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "rg.R4"
+   }
+  },
+  {
+   "id": "rg.isValid.0032",
+   "fn": "rg.isValid",
+   "args": [
+    "X27998111",
+    "RJ"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "rg.R4"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "rg.R4"
+   }
+  },
+  {
    "id": "rg.parse.0001",
    "fn": "rg.parse",
    "args": [

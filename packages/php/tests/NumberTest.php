@@ -73,6 +73,12 @@ final class NumberTest extends TestCase
         }
     }
 
+    public function testANonUtf8ValueOverTheCapIsStillR1(): void
+    {
+        // The cap is a rule for text. Not UTF-8 is not text, so R1 even when the bytes are more than 256.
+        $this->expectError(ErrorKind::InvalidInput, 'number.R1', static fn() => Number::convertToWords("\xFF" . str_repeat('a', 300)));
+    }
+
     public function testBytesThatAreNotUtf8AreNotDigits(): void
     {
         try {

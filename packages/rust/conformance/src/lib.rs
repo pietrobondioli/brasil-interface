@@ -19,12 +19,8 @@ struct Request {
     fn_id: String,
     #[serde(default)]
     args: Vec<Value>,
-    #[serde(default = "no_options")]
+    #[serde(default)]
     options: Value,
-}
-
-fn no_options() -> Value {
-    json!({})
 }
 
 /// The spec dispatch, or a stand-in for it.

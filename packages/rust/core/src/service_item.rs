@@ -7,7 +7,7 @@
 //! ```
 
 use crate::generated_service_item_subitems::SERVICE_ITEM_SUBITEMS;
-use crate::norm::{self, bounded};
+use crate::norm::bounded;
 
 /// Result of [`get`] (`serviceItem.R3`).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -18,16 +18,10 @@ pub struct ServiceItemInfo {
     pub description: String,
 }
 
-/// Drop the spaces, then check `N.NN`: item 1 to 40 with no leading zero, a dot, two digits
-/// (`serviceItem.R1`). Any other value gives `None`.
+/// The value without its spaces. Only the table's `N.NN` codes match, so the shape needs no check
+/// of its own (`serviceItem.R1`).
 fn canonical(value: &str) -> Option<String> {
-    let bare: String = bounded(value)?.chars().filter(|c| *c != ' ').collect();
-    let (item, sub) = bare.split_once('.')?;
-    let item_ok = norm::all_digits(item)
-        && !item.starts_with('0')
-        && matches!(item.parse::<u8>(), Ok(1..=40));
-    let sub_ok = sub.len() == 2 && norm::all_digits(sub);
-    (item_ok && sub_ok).then_some(bare)
+    Some(bounded(value)?.chars().filter(|c| *c != ' ').collect())
 }
 
 /// Whether `value` is one of the 200 subitems with a wording (`serviceItem.R2`).

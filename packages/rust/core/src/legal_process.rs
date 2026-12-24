@@ -279,4 +279,22 @@ mod tests {
             assert_eq!(formatted.len(), 25);
         }
     }
+
+    #[test]
+    fn the_twin_pair_is_accepted_below_100_only() {
+        // The check pair is 02, so 99 is its twin; the pair is 03, so 100 is not a pair.
+        for (value, pair, twins) in [
+            ("19902870221010243768", "02", vec!["02", "99"]),
+            ("25959200352337970128", "03", vec!["03"]),
+        ] {
+            let mut recorder = Recorder::default();
+            assert!(explain(value, &mut recorder).unwrap().1, "{value}");
+            let check = recorder
+                .checks
+                .iter()
+                .find(|check| check.rule == "legalProcess.R4")
+                .unwrap();
+            assert_eq!(check.accepted, twins, "{pair}");
+        }
+    }
 }

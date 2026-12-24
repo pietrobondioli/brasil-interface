@@ -447,42 +447,4 @@ pub fn build(fields: &PixCodeInput) -> Result<String, Error> {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn crc_check_value() {
-        assert_eq!(crc16("123456789", &mut ()), "29B1");
-    }
-
-    #[test]
-    fn what_build_writes_get_info_reads() {
-        let input = PixCodeInput {
-            amount: Some("0.5".to_owned()),
-            txid: Some("A1".to_owned()),
-            description: Some("Conta 12".to_owned()),
-            ..PixCodeInput::new("+5561912345678", "Fulano de Tal", "BRASILIA")
-        };
-        let code = build(&input).unwrap();
-        assert!(is_valid(&code));
-        let info = get_info(&code).unwrap();
-        assert_eq!(info.pix_key.as_ref(), Some(&input.pix_key));
-        assert_eq!((info.amount, info.url), (input.amount, None));
-        assert_eq!(info.txid, "A1");
-        let wrong_crc = format!("{}0000", code.get(..code.len() - 4).unwrap());
-        assert_eq!(
-            get_info(&wrong_crc),
-            Err(bad_check_digit("pixCode.getInfo", "pixCode.R9"))
-        );
-    }
-
-    #[test]
-    fn only_a_real_scheme_counts_as_one() {
-        for url in ["https://a", "FTP://a", "a+b.c-1://a"] {
-            assert!(has_scheme(url), "{url}");
-        }
-        for url in ["a.com/x", "1a://b", "://b", "a/b://c"] {
-            assert!(!has_scheme(url), "{url}");
-        }
-    }
-}
+mod tests;

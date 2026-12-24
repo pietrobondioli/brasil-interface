@@ -1002,6 +1002,25 @@
    }
   },
   {
+   "id": "voterId.isValid.0043",
+   "fn": "voterId.isValid",
+   "args": [
+    "100000001000"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "voterId.R5",
+    "voterId.R6",
+    "voterId.R7"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "voterId.R5"
+   }
+  },
+  {
    "id": "voterId.isValid.0101",
    "fn": "voterId.isValid",
    "args": [

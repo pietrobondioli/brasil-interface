@@ -41,6 +41,11 @@ final class NormaliseTest extends TestCase
         }
     }
 
+    public function testCanonicalOrThrowDoesNotFoldCaseByDefault(): void
+    {
+        self::assertSame('ab', Normalise::canonicalOrThrow('x.y', 'ab', '', '/\A[a-z]{2}\z/', 'x.R1'));
+    }
+
     public function testCountsCodePointsNotBytes(): void
     {
         $at_cap = str_repeat('é', 256); // 512 bytes, 256 code points

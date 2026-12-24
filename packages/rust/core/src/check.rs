@@ -209,3 +209,43 @@ pub fn digits(s: &str) -> Vec<u32> {
 pub fn text(d: &[u32]) -> String {
     d.iter().filter_map(|&x| char::from_digit(x, 10)).collect()
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::explain::{Check, Recorder};
+
+    #[test]
+    fn a_term_takes_the_product_and_the_digit_sum_of_the_product() {
+        let mut recorder = Recorder::default();
+        mod10(&mut recorder, "t.R1", [1], &[9]);
+        recorder.check(|| Check {
+            rule: "t.R1",
+            positions: vec![],
+            steps: vec![],
+            accepted: vec![],
+            ok: true,
+        });
+        // The 9 with weight 2 makes 18, and the digit sum of 18 is 9.
+        let shown = format!("{:?}", recorder.checks[0].steps);
+        assert!(
+            shown.contains("value: 9, weight: 2, product: 18, added: 9"),
+            "{shown}"
+        );
+    }
+
+    #[test]
+    fn a_letter_in_the_value_is_noted_once() {
+        let mut recorder = Recorder::default();
+        note_letters(&mut recorder, "t.R1", "A1");
+        note_letters(&mut recorder, "t.R1", "12");
+        recorder.check(|| Check {
+            rule: "t.R1",
+            positions: vec![],
+            steps: vec![],
+            accepted: vec![],
+            ok: true,
+        });
+        assert_eq!(recorder.checks[0].steps.len(), 1);
+    }
+}

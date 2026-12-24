@@ -17,6 +17,7 @@ final class CnoTest extends TestCase
         self::assertTrue(Cno::isValid('212345678916'));
         self::assertTrue(Cno::isValid('21.234.56789/16'));
         self::assertTrue(Cno::isValid('000000000000'), 'a check digit of 0 when t mod 10 is 0');
+        self::assertTrue(Cno::isValid('000000000188'), 'the tens and units of the sum add to 12, so t is not reduced mod 10 first');
         self::assertFalse(Cno::isValid('212345678917'));
         self::assertFalse(Cno::isValid('21.234.56789/17'));
         self::assertFalse(Cno::isValid('21234567891'));

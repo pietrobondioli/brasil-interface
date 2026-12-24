@@ -952,6 +952,51 @@
         "kind": "convention",
         "rule": "C-NORM-8"
       }
+    },
+    {
+      "id": "nfeKey.isValid.0014",
+      "fn": "nfeKey.isValid",
+      "args": [
+        "352607826942760001A1550010000000011000000017"
+      ],
+      "expect": {
+        "returns": false
+      },
+      "rules": [
+        "nfeKey.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nfeKey.R4"
+      }
+    },
+    {
+      "id": "nfeKey.getInfo.emission-type-is-position-35",
+      "fn": "nfeKey.getInfo",
+      "args": [
+        "35260782694276000181550010000000021000000010"
+      ],
+      "expect": {
+        "returns": {
+          "uf": "35",
+          "yearMonth": "2026-07",
+          "issuer": "82694276000181",
+          "model": "55",
+          "series": "001",
+          "number": "000000002",
+          "emissionType": "1",
+          "numericCode": "00000001",
+          "checkDigit": "0"
+        }
+      },
+      "rules": [
+        "nfeKey.R5",
+        "nfeKey.R6"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "nfeKey.R6"
+      }
     }
   ]
 }
