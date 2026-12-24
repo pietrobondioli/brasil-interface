@@ -95,6 +95,10 @@ final class Http
         if (\preg_match('/\A[!-~]+\z/', $url) !== 1 || \str_contains($url, '\\') || \preg_match(self::BASE_URL, $url, $m) !== 1) {
             return false;
         }
+        // A bracketed host is an IPv6 address, as PHP's parser reads it (DEC-350).
+        if ($m[2][0] === '[' && \filter_var(\substr($m[2], 1, -1), \FILTER_VALIDATE_IP, \FILTER_FLAG_IPV6) === false) {
+            return false;
+        }
         foreach (\explode('/', $m[4] ?? '') as $segment) {
             if (\preg_match(self::DOT_SEGMENT, $segment) === 1) {
                 return false;

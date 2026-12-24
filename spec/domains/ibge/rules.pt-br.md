@@ -100,6 +100,8 @@ Exemplo trabalhado de R10. A resposta dos estados lista as 27 UFs pelo código d
 | `baseUrl: ftp://servicodados.ibge.gov.br` | listStates | erro `invalid_argument`, sem requisição | R14 | convention | C-NET-2 |
 | `userAgent: a`, uma quebra de linha, `X-Other: 1` | listStates | erro `invalid_argument`, sem requisição | R14 | convention | C-NET-2 |
 | `baseUrl: https://servicodados.ibge.gov.br?a=1` | listStates | erro `invalid_argument`, sem requisição | R14 | convention | C-NET-2 |
+| `baseUrl: http://[abc]:80` | listStates | erro `invalid_argument`, sem requisição | R14 | convention | C-NET-2 |
+| `baseUrl: http://[::1]x:80` | listStates | erro `invalid_argument`, sem requisição | R14 | convention | C-NET-2 |
 | `mode: strict` | listStates | erro `invalid_argument`, sem requisição | R14 | convention | C-OPT-1 |
 | `baseUrl: https://servicodados.ibge.gov.br/` | listRegions | as mesmas 5 regiões | R4, R14 | convention | fixture `regioes`, C-NET-2 |
 

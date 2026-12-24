@@ -25,7 +25,8 @@ func TestBaseURLRefusedBeforeAnyRequest(t *testing.T) {
 		"http://" + host + `/a\b`, "http://" + host + "/a/../b", "http://" + host + "/./b",
 		"http://" + host + "/%2e%2E/b", "http://127.0.0.1:", "http://127.0.0.1:0" + port,
 		"http://127.0.0.1:65536", "http://127.0.0.1:123456", "http://a%41.example:" + port,
-		"http://[fe80::1%25eth0]:" + port,
+		"http://[fe80::1%25eth0]:" + port, "http://[abc]:80", "http://[::1]x:80",
+		"http://[1.2.3.4]:80", "http://[::1:80", "http://h]:80",
 	}
 	for _, base := range bad {
 		_, err := newWithBase(base)

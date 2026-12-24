@@ -100,6 +100,8 @@ Worked example for R10. The states reply lists the 27 UFs by IBGE code, which st
 | `baseUrl: ftp://servicodados.ibge.gov.br` | listStates | error `invalid_argument`, no request | R14 | convention | C-NET-2 |
 | `userAgent: a`, a line break, `X-Other: 1` | listStates | error `invalid_argument`, no request | R14 | convention | C-NET-2 |
 | `baseUrl: https://servicodados.ibge.gov.br?a=1` | listStates | error `invalid_argument`, no request | R14 | convention | C-NET-2 |
+| `baseUrl: http://[abc]:80` | listStates | error `invalid_argument`, no request | R14 | convention | C-NET-2 |
+| `baseUrl: http://[::1]x:80` | listStates | error `invalid_argument`, no request | R14 | convention | C-NET-2 |
 | `mode: strict` | listStates | error `invalid_argument`, no request | R14 | convention | C-OPT-1 |
 | `baseUrl: https://servicodados.ibge.gov.br/` | listRegions | the same 5 regions | R4, R14 | convention | fixture `regioes`, C-NET-2 |
 

@@ -1006,6 +1006,50 @@
       "fixture": "sem-requisicao"
     },
     {
+      "id": "ibge.listStates.0010",
+      "fn": "ibge.listStates",
+      "args": [],
+      "options": {
+        "baseUrl": "http://[abc]:80"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "C-NET-2"
+        }
+      },
+      "rules": [
+        "ibge.R14"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NET-2"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
+      "id": "ibge.listStates.0011",
+      "fn": "ibge.listStates",
+      "args": [],
+      "options": {
+        "baseUrl": "http://[::1]x:80"
+      },
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "C-NET-2"
+        }
+      },
+      "rules": [
+        "ibge.R14"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NET-2"
+      },
+      "fixture": "sem-requisicao"
+    },
+    {
       "id": "ibge.listRegions.0001",
       "fn": "ibge.listRegions",
       "args": [],
