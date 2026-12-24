@@ -93,3 +93,80 @@ Autor: Banco Central do Brasil (BCB)
 Fonte: https://www.bcb.gov.br/content/estabilidadefinanceira/str1/ParticipantesSTR.csv
 Licença: Open Database License 1.0 (ODbL), https://opendatacommons.org/licenses/odbl/1.0/
 Alterações: nomes de colunas em inglês, datas em AAAA-MM-DD e códigos `n/a` e `0` como nulo (DEC-110). Aviso completo em spec/data/banks.NOTICE.md.
+
+---
+
+data.cfop (spec/data/cfop.json, DEC-371)
+
+Fonte: CONFAZ, tabela CFOP (Anexo II do Convênio s/nº, de 15/12/1970), página consolidada:
+https://www.confaz.fazenda.gov.br/legislacao/ajustes/sinief/cfop_cvsn_1-6.24
+
+Terms: no licence is stated in the file. Credit: CONFAZ.
+
+---
+
+data.cid10 (spec/data/cid10.json, DEC-371)
+
+Fonte: DATASUS, CID-10 (edição V2008), arquivo CID10CSV.zip, tabela CID-10-SUBCATEGORIAS.CSV:
+http://www2.datasus.gov.br/cid10/V2008/cid10.htm
+
+Página de copyright: http://www2.datasus.gov.br/cid10/V2008/copyright.htm (spec/evidence/datasus-cid10-copyright.html)
+
+Termos, citados da página de copyright, com tradução em inglês:
+- "O copyright da CID-10 pertence à Organização Mundial de Saúde - OMS, Genebra, Suíça."
+  The copyright of CID-10 belongs to the World Health Organization (WHO), Geneva, Switzerland.
+- "Os direitos de tradução da CID-10 para a língua portuguesa são reservados ao Centro Colaborador da OMS para a Classificação de Doenças em Português (Centro Brasileiro de Classificação de Doenças) - CBCD / Faculdade de Saúde Pública da Universidade de São Paulo FSP-USP."
+  The rights to the Portuguese translation of CID-10 are reserved to the WHO Collaborating Centre for the Classification of Diseases in Portuguese (Centro Brasileiro de Classificação de Doenças, CBCD) / Faculdade de Saúde Pública of the Universidade de São Paulo (FSP-USP).
+- "Os direitos de publicação e distribuição da CID-10 em português pertencem à Edusp - Editora da Universidade de São Paulo."
+  The rights to publication and distribution of CID-10 in Portuguese belong to Edusp (Editora da Universidade de São Paulo).
+- "Os arquivos contidos neste CD-ROM são de distribuição gratuita, não podendo ser comercializados sob nenhuma forma."
+  The files on this CD-ROM are free to distribute, and may not be sold in any form.
+- "Estes arquivos podem ser utilizados livremente em instalações de usuários. Desenvolvedores de sistemas também podem utilizá-los, desde que sejam dados os devidos créditos e não seja cobrado pelo seu uso."
+  These files may be used freely in users' installations. System developers may also use them if due credit is given and no charge is made for their use.
+
+Credit: DATASUS, and the three rights holders quoted above. CID-11 is not bundled (DEC-66).
+
+---
+
+data.classTrib (spec/data/classTrib.json, DEC-371)
+
+Fonte: SVRS, lista cClassTrib da tabela de classificação tributária do portal DFe:
+https://dfe-portal.svrs.rs.gov.br/DFE/TabelaClassificacaoTributaria
+
+Terms: no licence is stated on the page. Credit: SVRS.
+
+---
+
+data.cstIbsCbs (spec/data/cstIbsCbs.json, DEC-371)
+
+Fonte: SVRS, lista de CST da mesma página do portal DFe:
+https://dfe-portal.svrs.rs.gov.br/DFE/TabelaClassificacaoTributaria
+
+Terms: no licence is stated on the page. Credit: SVRS.
+
+---
+
+data.legalNature (spec/data/legalNature.json, DEC-371)
+
+Fonte: CONCLA, Tabela de Natureza Jurídica 2021, estrutura detalhada:
+https://concla.ibge.gov.br/images/concla/documentacao/CONCLA-TNJ2021-EstruturaDetalhada.pdf
+
+Terms: no licence is stated in the archived copy. Credit: CONCLA.
+
+---
+
+data.pixKeyAreaCodes (spec/data/pixKeyAreaCodes.json, DEC-371)
+
+Fonte: Anatel, pgcn.zip, arquivo Codigos_Nacionais.csv (o mesmo arquivo de data.areaCodes; endereço direto não confirmado):
+https://www.anatel.gov.br/dadosabertos/paineis_de_dados/areastarifarias/pgcn.zip
+
+Terms: Anatel open data. No licence is stated in the file. Credit: Anatel.
+
+---
+
+data.states (spec/data/states.json, DEC-371)
+
+Fonte: IBGE, API de Localidades (/estados): https://servicodados.ibge.gov.br/api/v1/localidades/estados;
+capital de cada UF nas páginas de UF do IBGE; fuso por UF, Lei nº 12.876/2013, art. 1º.
+
+Terms: IBGE public data. No licence is stated in the file. Credit: IBGE.

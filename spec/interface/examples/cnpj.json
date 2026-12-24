@@ -87,8 +87,8 @@
     {
       "id": "cnpj.R5",
       "text": {
-        "pt-BR": "DV1 (posição 13): pesos 5,4,3,2,9,8,7,6,5,4,3,2 nas posições 1-12; s1 = Σ(valor × peso); r1 = s1 mod 11; DV1 = mapa(r1) da tabela de restos abaixo",
-        "en": "DV1 (position 13): weights 5,4,3,2,9,8,7,6,5,4,3,2 on positions 1-12; s1 = Σ(value × weight); r1 = s1 mod 11; DV1 = map(r1) from the remainder table below"
+        "pt-BR": "DV1 (posição 13): pesos 5,4,3,2,9,8,7,6,5,4,3,2 nas posições 1-12; s1 = Σ(valor × peso); r1 = s1 mod 11; DV1 = 0 se r1 é 0 ou 1, senão 11 − r1",
+        "en": "DV1 (position 13): weights 5,4,3,2,9,8,7,6,5,4,3,2 on positions 1-12; s1 = Σ(value × weight); r1 = s1 mod 11; DV1 = 0 if r1 is 0 or 1, otherwise 11 − r1"
       },
       "provenance": "consensus",
       "sources": [
@@ -141,8 +141,8 @@
     {
       "id": "cnpj.R6",
       "text": {
-        "pt-BR": "DV2 (posição 14): pesos 6,5,4,3,2,9,8,7,6,5,4,3,2 nas posições 1-13 (com o DV1); s2 = Σ; r2 = s2 mod 11; DV2 = mapa(r2) da tabela de restos abaixo",
-        "en": "DV2 (position 14): weights 6,5,4,3,2,9,8,7,6,5,4,3,2 on positions 1-13 (DV1 included); s2 = Σ; r2 = s2 mod 11; DV2 = map(r2) from the remainder table below"
+        "pt-BR": "DV2 (posição 14): pesos 6,5,4,3,2,9,8,7,6,5,4,3,2 nas posições 1-13 (com o DV1); s2 = Σ; r2 = s2 mod 11; DV2 = 0 se r2 é 0 ou 1, senão 11 − r2",
+        "en": "DV2 (position 14): weights 6,5,4,3,2,9,8,7,6,5,4,3,2 on positions 1-13 (DV1 included); s2 = Σ; r2 = s2 mod 11; DV2 = 0 if r2 is 0 or 1, otherwise 11 − r2"
       },
       "provenance": "consensus",
       "sources": [

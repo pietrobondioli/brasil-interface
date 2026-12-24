@@ -110,7 +110,11 @@ def parameter_name_errors() -> list[str]:
     ]
 
 
-CONVENTION_ITEM = re.compile(r"C-[A-Z0-9-]+|DEC-\d+")  # a C-* or DEC-* id, the only ids a convention basis may hold
+@functools.cache
+def convention_ids() -> frozenset[str]:
+    """Return the C-* ids of spec/conventions/conventions.md, the bullet that opens each convention."""
+    text = (SPEC / "conventions/conventions.md").read_text()
+    return frozenset(re.findall(r"^- \*\*(C-[A-Z0-9-]+)\.", text, re.MULTILINE))
 
 
 def load() -> Row:
@@ -183,11 +187,11 @@ def outside_cites(cell: str) -> tuple[str, ...]:
 
     The whole cell must be a list of C-* ids, DEC-* ids and backticked catalog function names, separated by
     commas or semicolons. Each item is matched in full; anything else (prose, a trailing period, a source id,
-    an unknown function) is returned. An empty tuple means the cell is allowed.
+    an unknown C-* or DEC-* id, an unknown function) is returned. An empty tuple means the cell is allowed.
     """
     bad: list[str] = []
     for item in (x.strip() for x in re.split(r"[,;]", cell)):
-        if CONVENTION_ITEM.fullmatch(item):
+        if item in convention_ids() | decision_ids():
             continue
         if item.startswith("`") and item.endswith("`") and item[1:-1] in function_ids():
             continue

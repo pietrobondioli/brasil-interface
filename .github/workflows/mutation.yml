@@ -196,7 +196,8 @@ jobs:
           MUTATION_JOBS: ${{ needs.mutation.result }}
           DOWNLOAD: ${{ steps.download.outcome }}
           WANT: ${{ inputs.units }}
-          UNITS: ${{ needs.units.outputs.units }}
+          # Empty when the units job failed: the filter below then gets [] and the run is a drop, not a crash.
+          UNITS: ${{ needs.units.outputs.units || '[]' }}
         run: |
           # A manual run of some units is judged on those units only. Without a units job result there is no unit list,
           # so the whole baseline stays and every unit reads as no result.

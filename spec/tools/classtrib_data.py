@@ -91,8 +91,8 @@ def day(value: object) -> str | None:
 def json_readings(html: str) -> tuple[list[list[Any]], list[list[Any]]]:
     """Return the cClassTrib rows and the CST rows, as the page's JSON gives them.
 
-    The cClassTrib rows are [code, description, cst, validFrom, validUntil]; the CST rows are
-    [code, description, validFrom, validUntil].
+    The cClassTrib rows are [code, description, cst, validFrom, validUntil], the description being the page's
+    NomeReduzido, the name the text lists; the CST rows are [code, description, validFrom, validUntil].
     """
     start = html.index(JSON_START) + len(JSON_START)
     csts: list[dict[str, Any]]
@@ -102,7 +102,13 @@ def json_readings(html: str) -> tuple[list[list[Any]], list[list[Any]]]:
     for cst in csts:
         cst_rows.append([cst["Cst"], cst["NomeCst"], day(cst["DthIniVig"]), day(cst["DthFimVig"])])
         classes.extend(
-            [c["CodClassTrib"], c["NomeClassTrib"], cst["Cst"], day(c["DthIniVig"]), day(c["DthFimVig"])]
+            [
+                c["CodClassTrib"],
+                " ".join(c["NomeReduzido"].split()),
+                cst["Cst"],
+                day(c["DthIniVig"]),
+                day(c["DthFimVig"]),
+            ]
             for c in cst["ClassificacoesTributarias"]
         )
     return classes, cst_rows
@@ -132,8 +138,11 @@ def head(data_id: str, rule: str, columns: list[str], locator: str) -> dict[str,
         "sources": [{"id": SOURCE_ID, "locator": locator}],
         "licence": LICENCE,
         "copyDuty": {
-            "needs": "none",
-            "reason": ("No licence stated on the page (DEC-133), and no credit is decided. Open for the owner."),
+            "needs": "credit",
+            "reason": (
+                "SVRS page (cClassTrib and CST lists). No licence is stated on the page, so the root NOTICE "
+                "credits SVRS (DEC-371)."
+            ),
         },
         "rule": rule,
         "columns": columns,
@@ -155,8 +164,8 @@ def build() -> dict[Path, str]:
         sys.exit("classtrib_data: the section reading and the line reading disagree")
     check_rows(classes, cst)
     json_classes, json_cst = json_readings(html)
-    if sorted((r[0], r[2]) for r in json_classes) != sorted((c, s) for c, _, s in classes):
-        sys.exit("classtrib_data: the page's JSON and its text disagree on the cClassTrib codes or CSTs")
+    if sorted(r[:3] for r in json_classes) != sorted(classes):
+        sys.exit("classtrib_data: the page's JSON and its text disagree on the cClassTrib codes, names or CSTs")
     if sorted(r[:2] for r in json_cst) != sorted(cst):
         sys.exit("classtrib_data: the page's JSON and its text disagree on the CST rows")
     class_dates = {r[0]: (r[3], r[4]) for r in json_classes}

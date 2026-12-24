@@ -5,12 +5,16 @@
     {
       "id": "datasus-cid10",
       "locator": "CID10CSV.zip, CID-10-SUBCATEGORIAS.CSV (edition V2008), 12,451 rows, sorted by code; empty CLASSIF, RESTRSEXO and CAUSAOBITO become null"
+    },
+    {
+      "id": "datasus-cid10-copyright",
+      "locator": "copyright page of the V2008 files: the rights holders and the credit condition, quoted in the root NOTICE"
     }
   ],
-  "licence": "DATASUS public data (licence not stated in the file); CID-11 is not bundled (DEC-66)",
+  "licence": "DATASUS CID-10 copyright terms (see the sources; no licence named); CID-11 is not bundled (DEC-66)",
   "copyDuty": {
-    "needs": "none",
-    "reason": "DATASUS public data. No licence is stated in the file and no credit is decided (DEC-66 uses CID-10). Open for the owner."
+    "needs": "credit",
+    "reason": "DATASUS copyright page: the rights holders and the credit condition are quoted in the root NOTICE (DEC-371)."
   },
   "rule": "cid10.R6",
   "columns": [
