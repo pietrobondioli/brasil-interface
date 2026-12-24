@@ -17,6 +17,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Final, cast
 
+from brasil_interface_apis._host import bracketed_host_ok, names_one_host
 from brasil_interface_apis.errors import ApiErrorKind, BrasilInterfaceApiError, bad_argument
 
 VERSION: Final = "0.1.0"
@@ -33,11 +34,6 @@ RATE_LIMIT_STATUS: Final = 429
 USER_AGENT: Final = re.compile(r" *[!-~][ -~]*")
 # U+0021 to U+007E without the backslash, which names another host in some languages (DEC-348).
 URL_CHARACTERS: Final = re.compile(r"[!-\[\]-~]+")
-PORT_TEXT: Final = re.compile(r":(?P<port>[^:\]]*)\Z")  # what follows the last `:` of an authority
-PORT: Final = re.compile(r"[1-9][0-9]{0,4}")  # 1 to 5 digits, no leading zero (DEC-350)
-MAX_PORT: Final = 65_535
-# `.` or `..`, with or without percent-encoding
-DOT_SEGMENT: Final = re.compile(r"(?:\.|%2[eE]){1,2}")
 DIGITS: Final = re.compile(r"[0-9]+")
 MAX_WAIT: Final = 2_147_483_647  # the largest Retry-After wait, in seconds (DEC-343)
 DEADLINE_PASSED: Final = "the deadline has passed"
@@ -93,26 +89,15 @@ def _option(fn: str, name: str, value: object, default: str) -> str:
     return value
 
 
-def _names_one_host(url: str) -> bool:
-    """Return False for user info, a `%` host, a bad port or a dot segment (DEC-348, DEC-350).
-
-    Each is refused before any request, and the error never shows the user info.
-    """
-    authority, *path = url.split("//", 1)[1].split("/")
-    if "@" in authority or "%" in authority:
-        return False
-    port = PORT_TEXT.search(authority)
-    if port is not None and (PORT.fullmatch(port["port"]) is None or int(port["port"]) > MAX_PORT):
-        return False
-    return not any(DOT_SEGMENT.fullmatch(segment) for segment in path)
-
-
 def _absolute_http(url: str) -> bool:
     """Return whether a URL is absolute http or https, with a host and a valid port (C-NET-2).
 
     No `?` or `#`: the request path is added at the end.
     """
     if URL_CHARACTERS.fullmatch(url) is None or "?" in url or "#" in url:
+        return False
+    # Ours goes first: urllib raises for some bad brackets and not for others, by patch release.
+    if not bracketed_host_ok(url.partition("//")[2].partition("/")[0]):
         return False
     try:
         parts = urllib.parse.urlsplit(url)
@@ -123,7 +108,7 @@ def _absolute_http(url: str) -> bool:
         parts.scheme in ("http", "https")
         and bool(parts.hostname)
         and port != 0
-        and _names_one_host(url)
+        and names_one_host(url)
     )
 
 

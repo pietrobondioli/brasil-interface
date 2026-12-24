@@ -95,6 +95,28 @@ void main() {
       );
     });
 
+    test('a bracketed host that is no IPv6 address, or text after an IPv6 '
+        'literal, is invalid_argument (DEC-350)', () {
+      for (final url in ['http://[abc]:80', 'http://[::1]x:80']) {
+        expect(
+          () => clientOf(
+            'x.y',
+            'https://h',
+            baseUrl: url,
+            timeout: const Duration(seconds: 1),
+          ),
+          throwsA(
+            isA<BrasilInterfaceApiException>().having(
+              (e) => e.kind,
+              'kind',
+              ErrorKind.invalidArgument,
+            ),
+          ),
+          reason: url,
+        );
+      }
+    });
+
     test(
       'a 257 code point value is invalid_argument for the IBGE code, bcbPtax '
       'currency and bcbFocus indicator, and invalid_input for the cep city '
