@@ -19,13 +19,18 @@ test: ## Tests under coverage: 100% lines, regions and functions (conformance ca
 # The spec cases are in conformance/, so its tests run on every mutant. Those of the network cases take seconds (real
 # retry waits), so only the mutants of apis/ run them.
 MUTANTS := cargo mutants --no-shuffle -j 4 --test-package brasil_interface_conformance
+# Each test binary runs through bin/memory-limit (ulimit -v, 2 GiB): cargo's runner for the host target. A mutant that
+# runs out of memory aborts, and cargo-mutants counts that as caught. The unmutated baseline runs through it too.
+HOST := $(shell rustc -vV | sed -n 's/^host: //p')
+RUNNER_VAR := CARGO_TARGET_$(subst -,_,$(shell echo $(HOST) | tr a-z A-Z))_RUNNER
 # DIFF_BASE=<ref> (a branch run): mutate only the lines changed since that ref, and write no score.
 IN_DIFF := $(if $(DIFF_BASE),--in-diff target/mutants.diff)
 # SHARD=k/n (k counts from 0; the workflow runs one job per shard): mutate only shard k of n of every invocation below.
-SHARD_ARG := $(if $(SHARD),--shard $(SHARD))
+# cargo-mutants lists the mutants file by file; round-robin deals them out one by one, so one file's mutants spread over all shards (the default slice keeps them together).
+SHARD_ARG := $(if $(SHARD),--shard $(SHARD) --sharding round-robin)
 
 mutation: ## cargo-mutants over core, apis and cli (nightly); writes mutation.json {"killed", "total"} summed over all three (of SHARD) for the ratchet
-	export BRASIL_REPO_ROOT=$(abspath $(ROOT)); \
+	export BRASIL_REPO_ROOT=$(abspath $(ROOT)) $(RUNNER_VAR)=$(abspath bin/memory-limit); \
 	ok() { "$$@" || case $$? in 2|3) ;; *) return 1 ;; esac; }; \
 	if [ -n "$(DIFF_BASE)" ]; then mkdir -p target && git diff --relative "$(DIFF_BASE)...HEAD" > target/mutants.diff; fi; \
 	ok $(MUTANTS) $(IN_DIFF) $(SHARD_ARG) -o core -p brasil_interface -p brasil_interface_conformance --test-package brasil_interface -- -- --skip every_network_case_passes; \

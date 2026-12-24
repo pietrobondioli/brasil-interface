@@ -38,7 +38,7 @@ concurrency:
 
 env:
   # Shards per unit, each in its own job (120 minutes each, the limit of a job). Units not listed run in one job.
-  SHARDS: '{"go": 2, "rust": 6}'
+  SHARDS: '{"go": 2, "php": 5, "rust": 12}'
 
 jobs:
   units:
@@ -56,6 +56,8 @@ jobs:
       - id: units
         env:
           WANT: ${{ inputs.units }}
+          REF: ${{ github.ref }}
+          FULL: ${{ inputs.full }}
         run: |
           all=$(python3 -I scripts/ci_plan.py --with-target mutation)
           picked="$all"
@@ -66,7 +68,10 @@ jobs:
               echo "units: each must be one of $(jq -r 'map(.unit) | join(",")' <<<"$all")"; exit 1
             fi
           fi
-          units=$(jq -c --argjson shards "$SHARDS" '[.[] as $u | ($shards[$u.unit] // 1) as $n | range(1; $n + 1) as $k
+          shards="$SHARDS"
+          # A branch run without `full` runs php in one job: Infection cannot split a diff by file, so parts would repeat it.
+          if [ "$REF" != refs/heads/main ] && [ "$FULL" != true ]; then shards=$(jq -c 'del(.php)' <<<"$shards"); fi
+          units=$(jq -c --argjson shards "$shards" '[.[] as $u | ($shards[$u.unit] // 1) as $n | range(1; $n + 1) as $k
             | $u + {shard: (if $n > 1 then "\($k - 1)/\($n)" else "" end), part: (if $n > 1 then "\($k)of\($n)" else "" end)}]' <<<"$picked")
           echo "units=$units" >> "$GITHUB_OUTPUT"
 
@@ -106,6 +111,16 @@ jobs:
           SHARD: ${{ matrix.shard }}
           PART: ${{ matrix.part }}
         run: |
+          grep -E 'MemTotal|MemAvailable' /proc/meminfo
+          # Free memory and the largest processes every 15 s, so the log shows what ran out even if the runner is killed.
+          sample() {
+            while sleep 15; do
+              echo "mem $(date +%T) $(free -m | awk '/^Mem:/ {print "used", $3, "MiB, available", $7, "MiB"}')"
+              ps -eo rss=,vsz=,comm= --sort=-rss | head -4 | awk '{printf "  %s rss %d MiB vsz %d MiB\n", $3, $1 / 1024, $2 / 1024}'
+            done
+          }
+          sample &
+          trap 'kill $!' EXIT
           nix develop ".#$UNIT" -c make -C "$DIR" mutation SHARD="$SHARD"
           mkdir -p results && cp "$DIR/mutation.json" "results/$UNIT${PART:+-$PART}.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
