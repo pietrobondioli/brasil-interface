@@ -8,7 +8,8 @@ from brasil_interface._normalise import Shape, canonical
 
 __all__ = ["is_valid"]
 
-# The 10 codes of Annex III-A (R3). Spaces are removed anywhere (R2, C-NORM-3). CRT is not checked (R4).
+# The 10 codes of Annex III-A (R3). Spaces are removed anywhere (R2, C-NORM-3).
+# CRT is not checked (R4).
 _SHAPE: Final = Shape(
     separators=" ",
     pattern=re.compile(r"(?:101|102|103|201|202|203|300|400|500|900)"),

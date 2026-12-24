@@ -91,7 +91,7 @@ def uf_of(fn: str, value: object) -> str:
 
 
 def code_of(fn: str, value: object) -> str:
-    """Return a code of seven ASCII digits once its spaces are removed, or raise invalid_argument (ibge.R2, C-NORM-3)."""
+    """Return a code of seven digits, spaces removed, or raise invalid_argument (ibge.R2)."""
     code = trim(value).replace(" ", "")
     if SEVEN_DIGITS.fullmatch(code) is None:
         raise bad_argument(fn, "code", "ibge.R2", "code is not 7 digits")
