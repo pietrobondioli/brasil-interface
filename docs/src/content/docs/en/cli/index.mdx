@@ -110,7 +110,7 @@ A list cell, such as the NCM codes of a CEST entry, is one CSV field with its en
 
 ## Check digits step by step (`explain`)
 
-`brasili explain <domain> <value>` shows how each check digit is calculated: the characters, their values, the weights, the products, the sum, the remainder, any exception, the digit expected and the digit found. Each step has the id of its rule in the spec.
+`brasili explain <domain> <value> [uf]` shows how each check digit is calculated: the characters, their values, the weights, the products, the sum, the remainder, any exception, the digit expected and the digit found. Each step has the id of its rule in the spec.
 
 ```sh
 brasili explain cnpj 12.ABC.345/01DE-35
