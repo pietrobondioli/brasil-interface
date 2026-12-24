@@ -210,13 +210,13 @@ pub fn convert_to_words(value: &str) -> Result<String, Error> {
     let day_words = if day.parse::<u8>().unwrap_or_default() == 1 {
         "primeiro".to_owned()
     } else {
-        number::convert_to_words(day).unwrap_or_default()
+        number::convert_to_words(day)?
     };
     let month_name = MONTHS
         .get(month.wrapping_sub(1))
         .copied()
         .unwrap_or_default();
-    let year_words = number::convert_to_words(year).unwrap_or_default();
+    let year_words = number::convert_to_words(year)?;
     Ok(format!("{day_words} de {month_name} de {year_words}"))
 }
 
