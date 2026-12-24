@@ -385,6 +385,7 @@ class HttpTest {
     }
   }
 
+  @Test
   void bodyOfTheLimitExactlyIsRead() throws Exception {
     int size = 32 * 1024 * 1024;
     LocalServer.Script exact =
