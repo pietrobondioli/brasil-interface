@@ -9,23 +9,19 @@ use std::process::ExitCode;
 
 use call::{Failure, Request, value_of};
 use clap::builder::PossibleValuesParser;
+use clap::error::ContextValue;
 use clap::{Arg, ArgAction, ArgMatches, Command};
 use generated::{COMMANDS, CommandSpec, DOMAINS, Kind};
 use serde_json::{Map, Value, json};
 
 const USAGE: u8 = 2;
-/// The notice of the CBO 2002 table, which the binary carries (DEC-203).
-const CBO_NOTICE: &str = include_str!("../../core/cbo.NOTICE.md");
 const FAILED: u8 = 1;
 
 fn main() -> ExitCode {
     let matches = match cli().try_get_matches() {
         Ok(matches) => matches,
-        // Clap's message quotes what was typed. Each of its lines is escaped, so its own line breaks stay.
         Err(error) if error.use_stderr() => {
-            for line in error.render().to_string().lines() {
-                eprintln!("{}", output::escape(line));
-            }
+            eprint!("{}", escaped_error(error).render());
             return ExitCode::from(USAGE);
         }
         Err(error) => error.exit(),
@@ -38,9 +34,25 @@ fn main() -> ExitCode {
             "mcp" => run_mcp(sub),
             "data" => data::run(sub),
             explain::OP => explain::run(sub, json),
-            "notice" => output::write(CBO_NOTICE).unwrap_or(ExitCode::SUCCESS),
+            "notice" => output::write(&data::notices()).unwrap_or(ExitCode::SUCCESS),
             domain => run_command(domain, sub, json),
         })
+}
+
+/// Clap quotes what was typed in its message. The typed text is escaped in the error before clap
+/// builds the message, so a line break or a control in it cannot start a line of its own on stderr.
+fn escaped_error(mut error: clap::Error) -> clap::Error {
+    let typed: Vec<_> = error
+        .context()
+        .filter_map(|(kind, value)| match value {
+            ContextValue::String(text) => Some((kind, ContextValue::String(output::escape(text)))),
+            _ => None,
+        })
+        .collect();
+    for (kind, value) in typed {
+        error.insert(kind, value);
+    }
+    error
 }
 
 fn cli() -> Command {
@@ -71,7 +83,8 @@ fn cli() -> Command {
     }
     root = root.subcommand(explain::command());
     root = root.subcommand(
-        Command::new("notice").about("Print the notice of the CBO 2002 table (DEC-203)"),
+        Command::new("notice")
+            .about("Print the notices of the bundled tables that have one (DEC-203)"),
     );
     root = root.subcommand(data::command());
     root.subcommand(
@@ -295,12 +308,13 @@ fn batch_column(
 }
 
 /// The result of one call as text. Plain: the value, or `function: kind: message`, escaped, since
-/// a key or a value of the input can be in either (`output::escape`). JSON: `{"returns": ...}` or
+/// a key or a value of the input can be in either (`output::escape`); an object or an array is JSON
+/// text, so it gets JSON's escapes (`output::escape_json`). JSON: `{"returns": ...}` or
 /// `{"error": {"kind", "function", "message", "rule"}}`, which JSON escapes by its own rules.
 fn result_line(outcome: &Result<Value, Failure>, json: bool) -> String {
     match (outcome, json) {
         (Ok(Value::String(text)), false) => output::escape(text),
-        (Ok(value), false) => output::escape(&value.to_string()),
+        (Ok(value), false) => output::escape_json(&value.to_string()),
         (Ok(value), true) => json!({ "returns": value }).to_string(),
         (Err(failure), false) => {
             let (kind, function, message) = failure.parts();

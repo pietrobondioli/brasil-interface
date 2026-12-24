@@ -208,3 +208,14 @@ fn provenance_text(table: &DataTable) -> String {
     }
     out
 }
+
+/// The notices of the bundled tables that have one, in table order, one after the other: what
+/// `brasili notice` prints (DEC-203).
+#[must_use]
+pub fn notices() -> String {
+    DATA_TABLES
+        .iter()
+        .filter_map(|table| table.notice)
+        .collect::<Vec<_>>()
+        .join("\n")
+}

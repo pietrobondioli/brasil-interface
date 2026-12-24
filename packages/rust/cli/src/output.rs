@@ -2,23 +2,33 @@
 //! not an error: the command stops writing and exits 0 with nothing on stderr. Any other write
 //! error (a full disk, say) is reported and exits 1.
 
-use std::fmt::Write as _;
 use std::io::{self, Write};
 use std::process::ExitCode;
 
 const FAILED: u8 = 1;
 
-/// Text from the input as a terminal may show it, with each control character written as `\u{..}`.
+/// Text from the input as a terminal may show it, with each character to escape written as `\u{..}`.
 ///
-/// The control characters are C0, DEL and C1, and the bidirectional controls. Every other character
-/// stays. Only human-readable text goes through it: CSV and JSON on stdout are written as they are.
+/// The characters to escape are the control characters (C0, DEL and C1), the bidirectional controls,
+/// and the line and paragraph separators U+2028 and U+2029, which some tools split a line at. Every
+/// other character stays. Only human-readable text goes through it: CSV and JSON on stdout are
+/// written as they are.
 #[must_use]
 pub fn escape(text: &str) -> String {
+    map_escaped(text, |c| format!("\\u{{{:x}}}", u32::from(c)))
+}
+
+/// The same characters as [`escape`], in the `\uXXXX` form of JSON, for JSON printed without `--json`.
+#[must_use]
+pub fn escape_json(text: &str) -> String {
+    map_escaped(text, |c| format!("\\u{:04x}", u32::from(c)))
+}
+
+fn map_escaped(text: &str, form: impl Fn(char) -> String) -> String {
     let mut out = String::with_capacity(text.len());
     for c in text.chars() {
-        if c.is_control() || is_bidi_control(c) {
-            // Writing to a String cannot fail.
-            let _ = write!(out, "\\u{{{:x}}}", u32::from(c));
+        if c.is_control() || is_bidi_control(c) || matches!(c, '\u{2028}' | '\u{2029}') {
+            out += &form(c);
         } else {
             out.push(c);
         }
@@ -62,14 +72,22 @@ fn send(text: &str) -> io::Result<()> {
 
 #[cfg(test)]
 mod tests {
-    use super::escape;
+    use super::{escape, escape_json};
 
     #[test]
     fn controls_and_bidirectional_controls_are_written_out_and_the_rest_stays() {
-        let text = "ação\u{1b}[0m\n\u{7f}\u{9b}\u{202e}\u{2067}x";
+        let text = "ação\u{1b}[0m\n\u{7f}\u{9b}\u{202e}\u{2067}\u{2028}\u{2029}x";
         assert_eq!(
             escape(text),
-            "ação\\u{1b}[0m\\u{a}\\u{7f}\\u{9b}\\u{202e}\\u{2067}x"
+            "ação\\u{1b}[0m\\u{a}\\u{7f}\\u{9b}\\u{202e}\\u{2067}\\u{2028}\\u{2029}x"
+        );
+    }
+
+    #[test]
+    fn json_text_gets_the_json_escapes() {
+        assert_eq!(
+            escape_json("{\"a\":\"\u{202e}\u{9b}\u{2028}\"}"),
+            "{\"a\":\"\\u202e\\u009b\\u2028\"}"
         );
     }
 }

@@ -34,12 +34,38 @@ fn a_usage_error_escapes_what_was_typed() -> TestResult {
 }
 
 #[test]
-fn notice_prints_the_cbo_notice() -> TestResult {
+fn a_line_break_in_what_was_typed_does_not_start_a_line() -> TestResult {
+    let out = bin().arg("a\nerror: fake\rb").output()?;
+    assert_eq!(out.status.code(), Some(2));
+    let stderr = String::from_utf8(out.stderr)?;
+    assert!(
+        !stderr.lines().any(|line| line.starts_with("error: fake")),
+        "{stderr}"
+    );
+    assert!(stderr.contains("'a\\u{a}error: fake\\u{d}b'"), "{stderr}");
+    let out = bin()
+        .args(["data", "export", "cbo", "--format", "a\nb\rc"])
+        .output()?;
+    assert_eq!(out.status.code(), Some(2));
+    let stderr = String::from_utf8(out.stderr)?;
+    assert!(
+        !stderr.lines().any(|line| line.starts_with('b')),
+        "{stderr}"
+    );
+    assert!(stderr.contains("'a\\u{a}b\\u{d}c'"), "{stderr}");
+    Ok(())
+}
+
+#[test]
+fn notice_prints_the_notice_of_every_table_that_has_one() -> TestResult {
     let out = bin().arg("notice").output()?;
     assert!(out.status.success());
+    let stdout = String::from_utf8(out.stdout)?;
     assert!(
-        String::from_utf8(out.stdout)?.contains("Creative Commons Atribuição-SemDerivações 3.0")
+        stdout.contains("Creative Commons Atribuição-SemDerivações 3.0"),
+        "{stdout}"
     );
+    assert!(stdout.contains("Aviso: tabela de bancos"), "{stdout}");
     Ok(())
 }
 

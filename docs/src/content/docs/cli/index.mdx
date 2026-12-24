@@ -76,7 +76,7 @@ brasili cpf parse 123 --json
 # {"error":{"kind":"invalid_input","function":"cpf.parse","message":"...","rule":"cpf.R1"}}
 ```
 
-Sem `--json`, o texto que vem da entrada sai com os caracteres de controle escritos como `\u{1b}`. A saída em JSON segue as regras do próprio JSON.
+Sem `--json`, o texto que vem da entrada sai com os caracteres de controle (tabulação e quebra de linha incluídas), os de direção do texto e os separadores de linha U+2028 e U+2029 escritos como `\u{1b}`, `\u{9}` ou `\u{202e}`. Para scripts, use `--json`: a saída em JSON segue as regras do próprio JSON e traz o valor exato.
 
 ## Processamento em lote via stdin (`-`)
 
