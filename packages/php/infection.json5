@@ -6,7 +6,8 @@
             "apis/src"
         ]
     },
-    "timeout": 60,
+    // Seconds. A mutant whose covering tests are all slower than this is skipped, so this is set above the slowest test.
+    "timeout": 600,
     "mutators": {
         "@default": true
     }
