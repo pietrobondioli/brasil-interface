@@ -9,8 +9,8 @@
   ],
   "licence": "Anatel open data",
   "copyDuty": {
-    "needs": "none",
-    "reason": "Anatel open data, from the same archive as areaCodes. The root NOTICE does not name this table, and no credit is decided. Open for the owner."
+    "needs": "credit",
+    "reason": "Anatel open data. No licence is stated in the file, so the root NOTICE credits Anatel (DEC-371)."
   },
   "rule": "pixKey.R2",
   "columns": [

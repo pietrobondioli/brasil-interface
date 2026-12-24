@@ -9,8 +9,8 @@
   ],
   "licence": "No licence stated on the page (DEC-133). Bundled as the code table of the page.",
   "copyDuty": {
-    "needs": "none",
-    "reason": "No licence stated on the page (DEC-133), and no credit is decided. Open for the owner."
+    "needs": "credit",
+    "reason": "SVRS page (cClassTrib and CST lists). No licence is stated on the page, so the root NOTICE credits SVRS (DEC-371)."
   },
   "rule": "cstIbsCbs.R2",
   "columns": [

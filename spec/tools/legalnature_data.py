@@ -52,10 +52,10 @@ HEAD: Final = {
     ],
     "licence": "CONCLA TNJ 2021: no licence stated in the archived copy (DEC-133)",
     "copyDuty": {
-        "needs": "none",
+        "needs": "credit",
         "reason": (
-            "CONCLA TNJ 2021 text. No licence is stated in the archived copy (DEC-133), and no credit is "
-            "decided. Open for the owner."
+            "CONCLA TNJ 2021 text. No licence is stated in the archived copy, so the root NOTICE credits "
+            "CONCLA (DEC-371)."
         ),
     },
     "rule": "legalNature.R9",

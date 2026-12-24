@@ -203,7 +203,19 @@ def test_the_decided_copy_duties_are_the_ones_in_the_spec() -> None:
     duties = copy_duties()
     assert len(duties) == 18
     assert {t for t, n in duties.items() if n == "notice"} == {"banks", "cbo"}
-    assert {t for t, n in duties.items() if n == "credit"} == {"areaCodes", "cepRanges", "cnae", "municipalities"}
+    assert {t for t, n in duties.items() if n == "credit"} == {
+        "areaCodes",
+        "cepRanges",
+        "cfop",
+        "cid10",
+        "classTrib",
+        "cnae",
+        "cstIbsCbs",
+        "legalNature",
+        "municipalities",
+        "pixKeyAreaCodes",
+        "states",
+    }
 
 
 def test_a_table_without_a_copy_duty_stops_the_check(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

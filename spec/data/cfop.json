@@ -9,8 +9,8 @@
   ],
   "licence": "Public normative text (CONFAZ), licence not stated in the file",
   "copyDuty": {
-    "needs": "none",
-    "reason": "Public normative text (CONFAZ). No licence is stated in the file and no credit is decided. Open for the owner."
+    "needs": "credit",
+    "reason": "CONFAZ normative text. No licence is stated in the file, so the root NOTICE credits CONFAZ (DEC-371)."
   },
   "rule": "cfop.R3",
   "columns": [
