@@ -68,7 +68,9 @@ internal static class Args
 
     /// <summary>
     /// A record argument, by its spec field names. A key the record does not have is invalid_argument (C-OPT-1). A field that
-    /// is missing is null, so the library refuses it when it is required; one that is not text is pixCode.R34.
+    /// is missing is null, so the library refuses it when it is required. A field that is not text is pixCode.R34, but the
+    /// library's own errors of the fields before it come first (DEC-366): the call throws an <see cref="InvalidCastException"/>
+    /// with that error in Data, and <see cref="Program"/> retries the call with the field blank, as it does for an argument.
     /// </summary>
     internal static T? Record<T>(JsonElement request, int index)
         where T : class
@@ -84,8 +86,9 @@ internal static class Args
             throw BadField(request, "fields", RuleField, "is not an object");
         }
 
-        var fields = new JsonObject(typeof(T).GetProperties().Select(p =>
-            KeyValuePair.Create(JsonNamingPolicy.CamelCase.ConvertName(p.Name), (JsonNode?)null)));
+        string[] declared = typeof(T).GetProperties().Select(p => JsonNamingPolicy.CamelCase.ConvertName(p.Name)).ToArray();
+        var fields = new JsonObject(declared.Select(name => KeyValuePair.Create(name, (JsonNode?)null)));
+        var notText = new List<string>();
         foreach (JsonProperty property in value.EnumerateObject())
         {
             if (!fields.ContainsKey(property.Name))
@@ -93,9 +96,30 @@ internal static class Args
                 throw BadField(request, property.Name, "C-OPT-1", "is unknown");
             }
 
-            fields[property.Name] = property.Value.ValueKind is JsonValueKind.String or JsonValueKind.Null
-                ? JsonValue.Create(property.Value.GetString())
-                : throw BadField(request, property.Name, RuleField, "is not text");
+            if (property.Value.ValueKind is JsonValueKind.String or JsonValueKind.Null)
+            {
+                fields[property.Name] = JsonValue.Create(property.Value.GetString());
+            }
+            else
+            {
+                notText.Add(property.Name);
+            }
+        }
+
+        if (notText.Count > 0)
+        {
+            int first = notText.Min(name => Array.IndexOf(declared, name));
+            BrasilInterfaceException error = BadField(request, declared[first], RuleField, "is not text");
+            throw new InvalidCastException(error.Message)
+            {
+                Data =
+                {
+                    ["index"] = index,
+                    ["field"] = declared[first],
+                    ["fields"] = declared[first..],
+                    ["error"] = error,
+                },
+            };
         }
 
         return fields.Deserialize<T>(RecordJson);
