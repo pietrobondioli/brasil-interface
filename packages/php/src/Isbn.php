@@ -76,7 +76,7 @@ final class Isbn
     /** The canonical 13 digits, or invalid_input naming the rule of the first check the value fails. */
     private static function canonical(string $fn, string $value): string
     {
-        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, 'isbn.R1', steps: new Steps('isbn.R2', 'isbn.R2', 'isbn.R1', size: 13));
+        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, 'isbn.R1', steps: new Steps('isbn.R2', 'isbn.R2', 'isbn.R1'));
     }
 
     /** The canonical 13 digits, or invalid_input naming isbn.R3 for a prefix other than 978 or 979. */
