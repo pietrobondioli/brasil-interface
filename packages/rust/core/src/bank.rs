@@ -76,3 +76,25 @@ pub fn get_by_ispb(ispb: &str) -> Option<BankInfo> {
 pub fn list() -> Vec<BankInfo> {
     BANK_BANKS.iter().copied().map(info).collect()
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn finds_a_participant_by_code_or_ispb() {
+        let by_code = get_by_code("001").unwrap();
+        assert_eq!(by_code.ispb, "00000000");
+        assert!(by_code.participates_in_compe);
+        assert_eq!(get_by_ispb("00000208").unwrap().code, Some("070"));
+        assert!(!get_by_ispb("00038121").unwrap().participates_in_compe);
+    }
+
+    #[test]
+    fn a_key_of_the_wrong_length_or_with_a_letter_finds_nothing() {
+        assert!(get_by_code("01").is_none());
+        assert!(get_by_code("0a1").is_none());
+        assert!(get_by_ispb("0000020").is_none());
+        assert!(get_by_ispb("0000020a").is_none());
+    }
+}

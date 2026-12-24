@@ -286,6 +286,11 @@ mod tests {
     use super::*;
 
     #[test]
+    fn the_longest_timeout_is_a_year() {
+        assert_eq!(LONGEST, Duration::from_secs(365 * 24 * 3600));
+    }
+
+    #[test]
     fn retry_after_reads_both_forms() {
         assert_eq!(retry_after("\t 30 "), Some(Duration::from_secs(30)));
         for (text, seconds) in [
