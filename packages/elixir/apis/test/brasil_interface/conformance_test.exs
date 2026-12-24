@@ -5,6 +5,7 @@ defmodule BrasilInterface.Apis.ConformanceTest do
   use ExUnit.Case, async: true
 
   alias BrasilInterface.Apis.Eval
+  alias BrasilInterface.Apis.Transport
 
   # cep.apis: the apis half of the split cep domain (DEC-3). The replay file keeps the plain name.
   @stems %{
@@ -72,7 +73,7 @@ defmodule BrasilInterface.Apis.ConformanceTest do
     options = if own?, do: given, else: Map.put(given, "baseUrl", "#{replay}/#{key}#{slash}")
     request = JSON.encode!(%{"fn" => c["fn"], "args" => c["args"], "options" => options})
     got = Eval.respond(request)
-    unmet = if own?, do: "", else: get("#{replay}/_check/#{key}")
+    unmet = if own?, do: "", else: get(replay, "/_check/#{key}")
 
     cond do
       not verdict?(c, got) -> "#{c["id"]}: want #{inspect(c["expect"])}, got #{inspect(got)}"
@@ -113,12 +114,15 @@ defmodule BrasilInterface.Apis.ConformanceTest do
       else: retry == seen or not Map.has_key?(want, "retryAfter")
   end
 
-  defp get(url) do
-    {:ok, {_status, _headers, body}} =
-      :httpc.request(:get, {String.to_charlist(url), []}, [autoredirect: false],
-        body_format: :binary
-      )
+  defp get(replay, path) do
+    client = %{
+      function: "conformance",
+      base_url: replay,
+      timeout: 10_000,
+      user_agent: "brasil-interface-conformance"
+    }
 
+    {:ok, %{text: body}} = Transport.request(client, path)
     body
   end
 end
