@@ -107,6 +107,11 @@ mod tests {
     }
 
     #[test]
+    fn a_code_of_more_than_256_characters_is_not_found_before_its_spaces_go() {
+        assert_eq!(get_by_code(&format!("3550308{}", " ".repeat(250))), None);
+    }
+
+    #[test]
     fn list_has_every_row_in_code_order() {
         let all = list();
         assert_eq!(all.len(), 5571);

@@ -170,15 +170,23 @@ fn error_of(id: &str, args: &[Value], options: &Value) -> Option<Failure> {
 #[test]
 fn an_argument_that_is_not_text_is_judged_after_the_rest_of_the_request() {
     let none = json!({});
-    for (id, args) in [
-        ("cpf.isValid", vec![json!(5)]),
-        ("date.differenceInBusinessDays", vec![json!(5), json!(null)]),
-        ("cpf.isValid", vec![json!("52998224725"), json!("x")]),
+    for (id, args, rule) in [
+        ("cpf.isValid", vec![json!(5)], "C-NORM-1"),
+        (
+            "date.differenceInBusinessDays",
+            vec![json!(5), json!(null)],
+            "C-NORM-1",
+        ),
+        (
+            "cpf.isValid",
+            vec![json!("52998224725"), json!("x")],
+            "C-OPT-1",
+        ),
     ] {
-        let error = error_of(id, &args, &none);
-        assert!(matches!(error, Some(Failure::Unsent { .. })), "{error:?}");
-        let text = error.map(|e| e.parts().0.to_owned());
-        assert_eq!(text.as_deref(), Some("invalid_argument"));
+        let error = error_of(id, &args, &none).expect("a refusal");
+        assert!(matches!(error, Failure::Unsent { .. }), "{error:?}");
+        assert_eq!(error.parts().0, "invalid_argument");
+        assert_eq!(error.rule(), rule);
     }
     for (id, args, options, want) in [
         (
