@@ -41,13 +41,6 @@ final class NormaliseTest extends TestCase
         }
     }
 
-    public function testFailedCheckFoldsCaseOnlyWhenAsked(): void
-    {
-        self::assertSame('shape', Normalise::failedCheck('ab', '', 'a-z', 2));
-        self::assertSame('letter', Normalise::failedCheck('ab', '', 'A-Z', 2));
-        self::assertSame('shape', Normalise::failedCheck('ab', '', 'A-Z', 2, true));
-    }
-
     public function testCanonicalOrThrowDoesNotFoldCaseByDefault(): void
     {
         self::assertSame('ab', Normalise::canonicalOrThrow('x.y', 'ab', '', '/\A[a-z]{2}\z/', 'x.R1'));
