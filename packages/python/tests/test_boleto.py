@@ -64,12 +64,12 @@ def test_bank_barcode_and_its_line_read_the_same_fields() -> None:
 
 
 def test_a_wrong_dac_of_a_bank_barcode_is_an_invalid_check_digit() -> None:
-    """Position 5 must be the mod 11 DAC of the rest (boleto.R4, R14)."""
+    """Position 5 must be the mod 11 DAC of the rest (boleto.R4)."""
     wrong = "00191" + BANK_BARCODE[5:]
     assert not boleto.is_valid(wrong)
     error = _error_of(lambda: boleto.get_info(wrong))
     assert error.kind == ErrorKind.INVALID_CHECK_DIGIT
-    assert error.rule == "boleto.R14"
+    assert error.rule == "boleto.R4"
 
 
 @pytest.mark.parametrize(
@@ -87,13 +87,13 @@ def test_a_bank_line_with_a_wrong_field_check_digit_is_not_valid(line: str) -> N
 
 
 def test_factor_0000_gives_no_due_date_but_as_of_is_still_checked() -> None:
-    """Factor 0000 has no due date; an invalid asOf still raises (boleto.R18, R23)."""
+    """Factor 0000 has no due date; an invalid asOf still raises (boleto.R18, C-OPT-2)."""
     assert boleto.is_valid(FACTOR_0000)
     assert boleto.get_info(FACTOR_0000).due_date is None
     error = _error_of(lambda: boleto.get_info(FACTOR_0000, as_of="2026-02-30"))
     assert error.kind == ErrorKind.INVALID_ARGUMENT
     assert error.field == "asOf"
-    assert error.rule == "boleto.R23"
+    assert error.rule == "C-OPT-2"
 
 
 def test_factor_under_1000_is_invalid_input_even_with_valid_check_digits() -> None:
@@ -153,11 +153,11 @@ def test_due_date_past_9999_is_out_of_range_for_as_of() -> None:
 
 @pytest.mark.parametrize("as_of", ["2026-02-30", "2026-2-3", "not a date"])
 def test_as_of_must_be_an_existing_iso_date(as_of: str) -> None:
-    """A date that does not exist or has the wrong form is invalid_argument (boleto.R23)."""
+    """A date that does not exist or has the wrong form is invalid_argument (C-OPT-2)."""
     error = _error_of(lambda: boleto.get_info(BANK_BARCODE, as_of=as_of))
     assert error.kind == ErrorKind.INVALID_ARGUMENT
     assert error.field == "asOf"
-    assert error.rule == "boleto.R23"
+    assert error.rule == "C-OPT-2"
 
 
 def test_bank_988_is_valid_but_its_fields_are_unsupported() -> None:
@@ -233,24 +233,24 @@ def test_an_arrecadacao_line_with_a_wrong_check_digit_is_not_valid(value: str) -
 
 
 @pytest.mark.parametrize(
-    ("value", "rule_kind"),
+    ("value", "rule"),
     [
-        ("123", ErrorKind.INVALID_INPUT),
-        ("8" + "0" * 46, ErrorKind.INVALID_INPUT),
-        ("845" + "0" * 45, ErrorKind.INVALID_INPUT),
+        ("123", "boleto.R1"),
+        ("8" + "0" * 46, "boleto.R3"),
+        ("845" + "0" * 45, "boleto.R8"),
     ],
 )
 def test_get_info_rejects_a_wrong_shape_with_invalid_input(
     value: str,
-    rule_kind: ErrorKind,
+    rule: str,
 ) -> None:
     """A wrong length, a 47-digit line starting with 8, or an identifier outside 6 to 9 is.
 
-    invalid_input (boleto.R3, R8, R14).
+    invalid_input, with the rule of the shape check it breaks (boleto.R1, R3, R8).
     """
     error = _error_of(lambda: boleto.get_info(value))
-    assert error.kind == rule_kind
-    assert error.rule == "boleto.R14"
+    assert error.kind == ErrorKind.INVALID_INPUT
+    assert error.rule == rule
 
 
 @pytest.mark.parametrize(
