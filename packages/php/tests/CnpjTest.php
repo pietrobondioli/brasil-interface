@@ -27,7 +27,7 @@ final class CnpjTest extends TestCase
         $info = Cnpj::getInfo('82.694.276/0001-81');
         self::assertSame('82694276', $info->root);
         self::assertSame('0001', $info->branch);
-        self::assertSame('04', $info->checkDigits);
+        self::assertSame('81', $info->checkDigits);
         $alphanumeric = Cnpj::getInfo('12abc34501de35');
         self::assertSame('12ABC345', $alphanumeric->root);
         self::assertSame('01DE', $alphanumeric->branch);
