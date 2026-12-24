@@ -32,12 +32,7 @@ public final class Bank {
       String startDate) {}
 
   private static BankInfo toInfo(String[] c) {
-    return new BankInfo(c[0], c[1], nonEmpty(c[2]), "Sim".equals(c[3]), c[4], c[5], c[6]);
-  }
-
-  /** A cell as an optional value: empty for an absent cell. */
-  static Optional<String> nonEmpty(String cell) {
-    return cell.isEmpty() ? Optional.empty() : Optional.of(cell);
+    return new BankInfo(c[0], c[1], Rows.optional(c[2]), "Sim".equals(c[3]), c[4], c[5], c[6]);
   }
 
   /** The participant with this 3-digit clearing code, or empty (C-NULL-1). */

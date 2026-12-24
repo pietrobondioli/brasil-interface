@@ -38,6 +38,18 @@ class VoterIdTest {
   }
 
   @Test
+  void aWrongCheckDigitNamesItsRule() {
+    assertEquals(
+        "voterId.R5",
+        assertThrows(BrasilInterfaceException.class, () -> VoterId.getInfo("102345670398"))
+            .getRule());
+    assertEquals(
+        "voterId.R6",
+        assertThrows(BrasilInterfaceException.class, () -> VoterId.getInfo("102345670389"))
+            .getRule());
+  }
+
+  @Test
   void generatesValuesThatAreValidInStrictMode() {
     VoterId.IsValidOptions strict = VoterId.IsValidOptions.builder().mode(Mode.STRICT).build();
     for (int i = 0; i < 200; i++) {
