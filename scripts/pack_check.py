@@ -26,6 +26,7 @@ import sys
 import tarfile
 import zipfile
 from pathlib import Path, PurePosixPath
+from typing import cast
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "spec/data"
@@ -71,9 +72,12 @@ def copy_duties() -> dict[str, str]:
     duties: dict[str, str] = {}
     for path in sorted(DATA.glob("*.json")):
         duty = json.loads(path.read_text(encoding="utf-8")).get("copyDuty")
-        if not isinstance(duty, dict) or duty.get("needs") not in NEEDS:
+        if not isinstance(duty, dict):
             sys.exit(f"pack_check: spec/data/{path.name} has no copyDuty.needs (notice, credit or none)")
-        duties[path.stem] = duty["needs"]
+        needs = cast("dict[str, str]", duty).get("needs", "")
+        if needs not in NEEDS:
+            sys.exit(f"pack_check: spec/data/{path.name} has no copyDuty.needs (notice, credit or none)")
+        duties[path.stem] = needs
     return duties
 
 
