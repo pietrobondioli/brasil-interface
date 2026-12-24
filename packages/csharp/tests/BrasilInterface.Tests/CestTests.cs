@@ -26,6 +26,7 @@ public class CestTests
     public void GetReturnsANewListEachTime()
     {
         Assert.NotSame(Cest.Get("03.010.00")!.Items, Cest.Get("03.010.00")!.Items);
+        Assert.NotSame(Cest.Get("03.010.00")!.Items[0].Ncm, Cest.Get("03.010.00")!.Items[0].Ncm);
     }
 
     [Fact]

@@ -297,11 +297,17 @@ public final class PixCode {
     requireText("pixKey", fields.pixKey(), PIX_KEY, "pixCode.R33", false);
     requireText("merchantName", fields.merchantName(), MERCHANT_NAME, "pixCode.R24", true);
     requireText("merchantCity", fields.merchantCity(), MERCHANT_CITY, "pixCode.R25", true);
-    if (fields.amount() == null || fields.txid() == null || fields.description() == null) {
+    if (fields.amount() == null) {
       throw badField("fields", "pixCode.R34");
     }
     fields.amount().ifPresent(PixCode::checkAmount);
+    if (fields.txid() == null) {
+      throw badField("fields", "pixCode.R34");
+    }
     fields.txid().ifPresent(t -> requireText("txid", t, TXID, "pixCode.R20", false));
+    if (fields.description() == null) {
+      throw badField("fields", "pixCode.R34");
+    }
     fields
         .description()
         .ifPresent(d -> requireText("description", d, DESCRIPTION, "pixCode.R15", true));

@@ -15,8 +15,8 @@
     {
       "id": "rg.R1",
       "text": {
-        "pt-BR": "A UF tem trim e caixa normalizada, e uma UF errada dá a regra C-NORM-9; o valor tem separadores e caixa normalizados",
-        "en": "The UF is trimmed and folded, and a bad UF names C-NORM-9; the value folds separators and case"
+        "pt-BR": "A UF tem trim e caixa normalizada, e uma UF errada dá a regra C-NORM-9; o valor tem separadores (`.`, `-`, espaço ASCII) e caixa normalizados",
+        "en": "The UF is trimmed and folded, and a bad UF names C-NORM-9; the value folds separators (`.`, `-`, ASCII space) and case"
       },
       "provenance": "convention",
       "sources": []

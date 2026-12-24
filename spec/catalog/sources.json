@@ -244,6 +244,15 @@
    "note": "CID-10 (DATASUS, edition V2008). CID-10-SUBCATEGORIAS.CSV from CID10CSV.zip is the code list. The archived index page is only a site map."
   },
   {
+   "id": "datasus-cid10-copyright",
+   "title": "DATASUS CID-10: página de copyright (V2008)",
+   "issuer": "DATASUS",
+   "tier": 1,
+   "status": "read",
+   "url": "http://www2.datasus.gov.br/cid10/V2008/copyright.htm",
+   "note": "Copyright page linked from the CID-10 index (V2008). Archived as datasus-cid10-copyright.html, fetched 2026-12-24. Names the copyright holder, the Portuguese translation and publication rights holders, and the credit condition for system developers. No open licence named."
+  },
+  {
    "id": "decreto-10977-2022",
    "title": "Decreto 10.977/2022 (CIN uses CPF)",
    "issuer": "Presidência",
