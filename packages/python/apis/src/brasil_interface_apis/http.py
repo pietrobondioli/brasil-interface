@@ -183,21 +183,18 @@ def _http_date(value: str) -> datetime | None:
         return None
 
 
-def _wait(seconds: int) -> int | None:
-    """Return a wait in seconds, or None above the cap (DEC-343)."""
-    return seconds if seconds <= MAX_WAIT else None
-
-
 def retry_after(header: str | None) -> int | None:
     """Return the seconds a Retry-After header asks for, or None in neither form (C-NET-3)."""
     value = (header or "").strip(" \t")
     if DIGITS.fullmatch(value) is not None:
-        count = value.lstrip("0") or "0"  # int() refuses a count of more than 4300 digits
-        return _wait(int(count)) if len(count) <= len(str(MAX_WAIT)) else None
-    when = _http_date(value)
-    if when is None:
-        return None
-    return _wait(max(0, round(when.timestamp() - time.time())))
+        count = value.lstrip("0") or "0"  # int() refuses over 4300 digits: above the cap
+        seconds = int(count) if len(count) <= len(str(MAX_WAIT)) else MAX_WAIT + 1
+    else:
+        when = _http_date(value)
+        if when is None:
+            return None
+        seconds = max(0, round(when.timestamp() - time.time()))
+    return seconds if seconds <= MAX_WAIT else None  # above the cap, no wait (DEC-343)
 
 
 def tls_context() -> ssl.SSLContext:
