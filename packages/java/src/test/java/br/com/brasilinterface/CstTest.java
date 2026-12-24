@@ -22,7 +22,7 @@ class CstTest {
     for (String v :
         new String[] {
           "012", "013", "052", "072", "074", "101", "900", "930", "00", "0000", "A00", "0A0",
-          "0 00", ""
+          "0.00", ""
         }) {
       assertFalse(Cst.isValid(v), v);
     }

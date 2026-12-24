@@ -64,7 +64,7 @@ final class Text {
     if (value == null || !wellFormed(value)) {
       throw Http.invalidInput(fn, "code", "C-NORM-1", fn + ": code is not valid text");
     }
-    String code = trimmed(value);
+    String code = trimmed(value).replace(" ", "");
     if (!SEVEN_DIGITS.matcher(code).matches()) {
       throw Http.invalidArgument(fn, "code", "ibge.R2", fn + ": code is not 7 digits");
     }

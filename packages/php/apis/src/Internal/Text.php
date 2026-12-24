@@ -56,7 +56,7 @@ final class Text
         if (!self::wellFormed($value)) {
             throw new BrasilInterfaceApiException(ApiErrorKind::InvalidInput, $fn, "{$fn}: code is not valid text", rule: 'C-NORM-1', field: 'code');
         }
-        $code = self::trimmed($value);
+        $code = \str_replace(' ', '', self::trimmed($value));
         if (\preg_match('/\A[0-9]{7}\z/', $code) !== 1) {
             throw BrasilInterfaceApiException::badArgument($fn, 'code', 'ibge.R2', 'code is not 7 digits');
         }

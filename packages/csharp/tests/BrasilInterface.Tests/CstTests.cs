@@ -34,7 +34,7 @@ public class CstTests
     [InlineData("0000")]
     [InlineData("A00")]
     [InlineData("0A0")]
-    [InlineData("0 00")]
+    [InlineData("0.00")]
     [InlineData("")]
     public void IsValidIsFalseForARevokedCodeAnOriginOfNineOrAWrongShape(string value) => Assert.False(Cst.IsValid(value));
 

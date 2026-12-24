@@ -296,7 +296,7 @@ fn batch_column(
 
 /// The result of one call as text. Plain: the value, or `function: kind: message`, escaped, since
 /// a key or a value of the input can be in either (`output::escape`). JSON: `{"returns": ...}` or
-/// `{"error": {"kind", "function", "message"}}`, which JSON escapes by its own rules.
+/// `{"error": {"kind", "function", "message", "rule"}}`, which JSON escapes by its own rules.
 fn result_line(outcome: &Result<Value, Failure>, json: bool) -> String {
     match (outcome, json) {
         (Ok(Value::String(text)), false) => output::escape(text),

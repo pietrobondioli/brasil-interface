@@ -3,7 +3,7 @@
 module BrasilInterface
   # CSOSN: the tax situation code of the Simples Nacional, one of the 10 codes of Annex III-A (csosn.R1 to R5).
   module Csosn
-    SHAPE = Normalise::Shape.new(rule: "csosn.R3", separators: "", pattern: /\A(?:101|102|103|201|202|203|300|400|500|900)\z/, upper: false)
+    SHAPE = Normalise::Shape.new(rule: "csosn.R3", separators: " ", pattern: /\A(?:101|102|103|201|202|203|300|400|500|900)\z/, upper: false)
 
     module_function
 
