@@ -44,7 +44,7 @@ final class Isodate
     private static function dayOf(DateTimeImmutable $date): int
     {
         $span = self::epoch()->diff($date);
-        $days = (int) $span->days;
+        $days = $span->days;
 
         return $span->invert === 1 ? -$days : $days;
     }
