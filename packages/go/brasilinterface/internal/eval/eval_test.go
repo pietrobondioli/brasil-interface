@@ -434,7 +434,6 @@ func TestAnArgumentThatIsNotAWholeNumberIsRefusedByItsRule(t *testing.T) {
 func TestUndeclaredKeysAreRefused(t *testing.T) {
 	t.Parallel()
 	pix := map[string]any{pixKeyField: "123456789", nameKey: "Fulano", cityKey: brasilia, "bogus": "1"}
-	wrongCase := map[string]any{"pixkey": "123456789", nameKey: pix[nameKey], cityKey: brasilia}
 	cpf := []any{"17286809725"}
 	for _, c := range []struct {
 		req   map[string]any
@@ -444,7 +443,6 @@ func TestUndeclaredKeysAreRefused(t *testing.T) {
 		{map[string]any{"fn": cpfParse, argsKey: cpf, optionsKey: "strict"}, optionsKey},
 		{map[string]any{"fn": cpfParse, argsKey: cpf, optionsKey: []any{1}}, optionsKey},
 		{map[string]any{"fn": pixBuild, argsKey: []any{pix}}, "bogus"},
-		{map[string]any{"fn": pixBuild, argsKey: []any{wrongCase}}, "pixkey"},
 	} {
 		got := serve(t, c.req)
 		e, ok := got["error"].(map[string]any)

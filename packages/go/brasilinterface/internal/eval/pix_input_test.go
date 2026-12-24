@@ -37,6 +37,9 @@ func TestPixRecordNamesTheFirstField(t *testing.T) {
 		}},
 		{"library rule on a later field loses", nameKey, pixR34, with(nameKey, 5)},
 		{"bad key before a missing name", pixKeyField, "pixCode.R33", map[string]any{pixKeyField: "a b"}},
+		{"a key in the wrong case is undeclared", "pixkey", "C-OPT-1", map[string]any{
+			"pixkey": base[pixKeyField], nameKey: base[nameKey], cityKey: base[cityKey],
+		}},
 	} {
 		got := serve(t, map[string]any{"fn": pixBuild, argsKey: []any{c.record}})
 		e := errorOf(got)
