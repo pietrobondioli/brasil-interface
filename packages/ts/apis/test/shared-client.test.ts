@@ -243,6 +243,8 @@ describe("base URL that names another host or carries user info (C-NET-2, DEC-34
     ["an empty port", (base: string) => `${base}:`],
     ["a port with a leading zero", (base: string) => base.replace(PORT_AT_END, ":0$1")],
     ["an IPv6 zone id", () => "http://[fe80::1%25eth0]:8080"],
+    ["a bracketed host that is no IPv6 address", () => "http://[abc]:80"],
+    ["text after an IPv6 literal", () => "http://[::1]x:80"],
   ])("refuses %s as invalid_argument, with no request", async (_, make) => {
     const { baseUrl, seen, close } = await serve((_request, response) => response.end("[]"));
     try {
