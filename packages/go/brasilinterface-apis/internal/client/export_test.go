@@ -1,6 +1,7 @@
 package client
 
 import (
+	"fmt"
 	"net/http"
 	"sync/atomic"
 	"time"
@@ -36,5 +37,9 @@ type counting struct {
 
 func (c counting) RoundTrip(r *http.Request) (*http.Response, error) {
 	c.n.Add(1)
-	return c.base.RoundTrip(r)
+	resp, err := c.base.RoundTrip(r)
+	if err != nil {
+		return nil, fmt.Errorf("counted: %w", err)
+	}
+	return resp, nil
 }
