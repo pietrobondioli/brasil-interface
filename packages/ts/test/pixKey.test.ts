@@ -53,7 +53,7 @@ describe("pixKey, the rule each shape breaks", () => {
   });
 
   it("names R5 for a CNPJ-shaped key with a wrong first check digit, even when the second fits it", () => {
-    expect(thrown(() => pixKey.getInfo("11222333000190"))).toMatchObject({
+    expect(thrown(() => pixKey.getInfo("82694276000190"))).toMatchObject({
       kind: "invalid_input",
       rule: "pixKey.R5",
     });
@@ -61,7 +61,7 @@ describe("pixKey, the rule each shape breaks", () => {
 
   it("names R5 for a CNPJ-shaped key with a character outside 0-9 and A-Z, even when its check digits add up", () => {
     // "<" is ASCII 60, 12 in character value: 11 more than the "1" it replaces, so the weighted sums agree mod 11.
-    expect(thrown(() => pixKey.getInfo("<1222333000181"))).toMatchObject({ rule: "pixKey.R5" });
+    expect(thrown(() => pixKey.getInfo("82694276000<81"))).toMatchObject({ rule: "pixKey.R5" });
     expect(thrown(() => pixKey.getInfo("12abc34501de35"))).toMatchObject({ rule: "pixKey.R5" });
   });
 
