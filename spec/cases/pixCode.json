@@ -1133,6 +1133,66 @@
    ]
   },
   {
+   "id": "pixCode.build.0044",
+   "fn": "pixCode.build",
+   "args": [
+    {
+     "pixKey": "a b",
+     "merchantName": "Fulano de Tal",
+     "merchantCity": "BRASILIA",
+     "ammount": "10.00"
+    }
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-OPT-1"
+    }
+   },
+   "rules": [
+    "pixCode.R33",
+    "pixCode.R34"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-1"
+   },
+   "tags": [
+    "unknown-option",
+    "two-errors"
+   ]
+  },
+  {
+   "id": "pixCode.build.0045",
+   "fn": "pixCode.build",
+   "args": [
+    {
+     "pixkey": "123456789",
+     "merchantName": "Fulano de Tal",
+     "merchantCity": "BRASILIA"
+    }
+   ],
+   "options": {},
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-OPT-1"
+    }
+   },
+   "rules": [
+    "pixCode.R34"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-OPT-1"
+   },
+   "tags": [
+    "unknown-option",
+    "wrong-case"
+   ]
+  },
+  {
    "id": "pixCode.getInfo.0001",
    "fn": "pixCode.getInfo",
    "args": [
