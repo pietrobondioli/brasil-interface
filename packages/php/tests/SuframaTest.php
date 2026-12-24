@@ -6,6 +6,7 @@ namespace BrasilInterface\Tests;
 
 use BrasilInterface\BrasilInterfaceException;
 use BrasilInterface\ErrorKind;
+use BrasilInterface\Internal\Random;
 use BrasilInterface\Suframa;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -83,6 +84,18 @@ final class SuframaTest extends TestCase
             self::assertMatchesRegularExpression('/\A[0-9]{9}\z/', $v);
             self::assertStringStartsNotWith('00', $v);
             self::assertTrue(Suframa::isValid($v));
+        }
+    }
+
+    public function testGenerateDrawsItsFirstTwoDigitsFromOneToNinetyNine(): void
+    {
+        try {
+            Random::$source = static fn(int $min, int $max): int => $min;
+            self::assertStringStartsWith('01', Suframa::generate());
+            Random::$source = static fn(int $min, int $max): int => $max;
+            self::assertStringStartsWith('99', Suframa::generate());
+        } finally {
+            RandomScript::reset();
         }
     }
 }

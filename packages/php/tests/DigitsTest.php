@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace BrasilInterface\Tests;
 
 use BrasilInterface\Internal\Digits;
+use BrasilInterface\Internal\Random;
 use PHPUnit\Framework\TestCase;
 
 final class DigitsTest extends TestCase
@@ -20,6 +21,18 @@ final class DigitsTest extends TestCase
         for ($i = 0; $i < 200; $i++) {
             $out = Digits::random(12, Digits::DIGITS);
             self::assertMatchesRegularExpression('/\A[0-9]{12}\z/', $out);
+        }
+    }
+
+    public function testTheFirstAndLastCharactersOfTheAlphabetCanBeDrawn(): void
+    {
+        try {
+            Random::$source = static fn(int $min, int $max): int => $min;
+            self::assertSame('XXX', Digits::random(3, 'XYZ'));
+            Random::$source = static fn(int $min, int $max): int => $max;
+            self::assertSame('ZZZ', Digits::random(3, 'XYZ'));
+        } finally {
+            RandomScript::reset();
         }
     }
 }
