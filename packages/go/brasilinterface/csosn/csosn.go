@@ -3,6 +3,7 @@ package csosn
 
 import (
 	"slices"
+	"strings"
 
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
 )
@@ -14,5 +15,5 @@ var codes = []string{"101", "102", "103", "201", "202", "203", "300", "400", "50
 // not one of the codes, or is over the cap, is false.
 func IsValid(v string) bool {
 	s, ok := norm.Bounded(v)
-	return ok && slices.Contains(codes, s)
+	return ok && slices.Contains(codes, strings.ReplaceAll(s, " ", ""))
 }

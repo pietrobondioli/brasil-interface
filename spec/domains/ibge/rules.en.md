@@ -33,7 +33,7 @@ What the sources do **not** settle: the reply of the single subclass path, the r
 ## Normalisation
 
 - `uf` (`listMunicipalities`): C-NORM-9. Trimmed, two ASCII letters, case-insensitive, one of the 27 codes. The canonical form is upper case, and it goes into the URL (R1).
-- `code` (`getMunicipality`, `getCnae`): trimmed (C-NORM-2), then exactly 7 ASCII digits (C-NORM-4). No separators: a formatted CNAE such as `49.29-9-02` is `invalid_argument` (Open points, 1) (R2).
+- `code` (`getMunicipality`, `getCnae`): trimmed and with its spaces removed (C-NORM-2, C-NORM-3, DEC-155), then exactly 7 ASCII digits (C-NORM-4). Other separators are not removed: a formatted CNAE such as `49.29-9-02` is `invalid_argument` (Open points, 1) (R2).
 - Record ids (`ibgeCode`, `code` of a subclass): the API sends numbers or strings. The record keeps them as text, because they are identifiers (C-NORM-1). `State.uf`, `Municipality.uf` and `Region.code` are the letter codes.
 - Nothing else is normalised. Names come back as the API sends them.
 
@@ -42,7 +42,7 @@ What the sources do **not** settle: the reply of the single subclass path, the r
 | Rule id | Statement | Applies to | Source (id + locator) | Provenance | Status |
 |---|---|---|---|---|---|
 | `ibge.R1` | The `uf` argument is trimmed, has two ASCII letters (case-insensitive) and is one of the 27 codes. Any other value raises `invalid_argument` (field `uf`) before any request (C-NORM-9) | listMunicipalities | C-NORM-9; C-ERR-2 | convention | n/a |
-| `ibge.R2` | The `code` argument of `getMunicipality` and `getCnae` is trimmed and has exactly 7 ASCII digits (C-NORM-4). Any other value raises `invalid_argument` (field `code`) before any request. The check is needed: the API answered 200 with `[]` for the malformed code `abc` (live, 2026-12-20). This checks the shape only, not a check digit (Open points, 2) | getMunicipality, getCnae | C-NORM-2, C-NORM-4; C-ERR-2 | convention | n/a |
+| `ibge.R2` | The `code` argument of `getMunicipality` and `getCnae` is trimmed, has its spaces removed (C-NORM-2, C-NORM-3, DEC-155), and then has exactly 7 ASCII digits (C-NORM-4). A value of more than 256 code points is refused the same way, before the trim, the removal of spaces or any request (C-NORM-8). Any other value raises `invalid_argument` (field `code`) before any request. The check is needed: the API answered 200 with `[]` for the malformed code `abc` (live, 2026-12-20). This checks the shape only, not a check digit (Open points, 2) | getMunicipality, getCnae | C-NORM-2, C-NORM-4; C-ERR-2 | convention | n/a |
 | `ibge.R3` | `listStates` makes a GET to `{baseUrl}/api/v1/localidades/estados`. The reply is a list of 27 objects `{id, sigla, nome, regiao}` | listStates | `ibge-localidades-api`, URL `/estados` and its 27-item body (`spec/evidence/ibge-localidades-api.json`) | official | read |
 | `ibge.R4` | `listRegions` makes a GET to `{baseUrl}/api/v1/localidades/regioes`. The reply is a list of 5 objects `{id, sigla, nome}` | listRegions | `ibge-localidades-api`, URL `/regioes` (not in evidence; live, fixture `regioes`, 2026-12-20) | consensus | cited |
 | `ibge.R5` | `listMunicipalities` makes a GET to `{baseUrl}/api/v1/localidades/estados/{UF}/municipios`, with the UF in upper case. `getMunicipality` makes a GET to `{baseUrl}/api/v1/localidades/municipios/{code}` | listMunicipalities, getMunicipality | `ibge-localidades-api`, municipality paths (not in evidence; live, fixtures `municipios-rr` and `municipio-boa-vista`) | consensus | cited |

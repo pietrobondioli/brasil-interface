@@ -76,4 +76,4 @@ By default, `brasili mcp` exposes only the **8 offline tools** (`validate`, `for
 
 - **Opt-in network (`--allow-network`):** `api_call` (IBGE and BCB SGS) is only offered when launched with `brasili mcp --allow-network`.
 - **`baseUrl` is blocked:** even with `--allow-network`, the server strips `baseUrl` from tool schemas and rejects calls that try to set it, preventing requests from being redirected to internal hosts.
-- **Clear error shape:** failures return `isError: true` with `{"error": {"kind", "function", "message"}}`.
+- **Clear error shape:** failures return `isError: true` with `{"error": {"kind", "function", "message", "rule"}}`.

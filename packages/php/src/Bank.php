@@ -16,7 +16,7 @@ final class Bank
     /** The participant with this 3-digit clearing code, or null when absent or malformed (C-NULL-1). */
     public static function getByCode(string $code): ?BankInfo
     {
-        $s = Normalise::canonical($code, '', self::CODE);
+        $s = Normalise::canonical($code, ' ', self::CODE);
         if ($s === null) {
             return null; // a row with no code has null, which must not match
         }
@@ -29,7 +29,7 @@ final class Bank
     /** The participant with this 8-digit ISPB, or null when absent or malformed (C-NULL-1). */
     public static function getByIspb(string $ispb): ?BankInfo
     {
-        $s = Normalise::canonical($ispb, '', self::ISPB);
+        $s = Normalise::canonical($ispb, ' ', self::ISPB);
         if ($s === null) {
             return null;
         }
