@@ -282,10 +282,8 @@ def from_json_fn(d: Domain, record: str) -> list[str]:
         f"    Ok({rust.path_of(d)}::{record} {{",
     ]
     for name, t in fields.items():
-        if inner(t, "optional") is not None:
-            out.append(f'        {rust.field(name)}: fields.optional("{name}")?,')
-        else:
-            out.append(f'        {rust.field(name)}: fields.required("{name}"),')
+        read = "optional" if inner(t, "optional") is not None else "required"
+        out.append(f'        {rust.field(name)}: fields.{read}("{name}")?,')
     return [*out, "    })", "}", ""]
 
 

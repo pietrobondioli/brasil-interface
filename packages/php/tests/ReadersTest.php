@@ -57,11 +57,11 @@ final class ReadersTest extends TestCase
         $this->expectInvalidArgument('C-NORM-9', 'uf', fn() => Readers::uf('f.g', ['uf' => 42], 'uf', null));
     }
 
-    public function testRequiredFieldGivesTextOrNullWhenMissingOrNotText(): void
+    public function testRequiredFieldGivesTextAndNamesTheRuleWhenMissingOrNotText(): void
     {
-        self::assertSame('a', Readers::requiredField(['k' => 'a'], 'k'));
-        self::assertNull(Readers::requiredField([], 'k'));
-        self::assertNull(Readers::requiredField(['k' => 42], 'k'));
+        self::assertSame('a', Readers::requiredField('f.g', ['k' => 'a'], 'k', 'r.R1'));
+        $this->expectInvalidArgument('r.R1', 'k', fn() => Readers::requiredField('f.g', [], 'k', 'r.R1'));
+        $this->expectInvalidArgument('r.R1', 'k', fn() => Readers::requiredField('f.g', ['k' => 42], 'k', 'r.R1'));
     }
 
     public function testOptionalFieldAllowsNullAndNamesTheRuleWhenNotText(): void

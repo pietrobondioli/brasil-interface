@@ -92,6 +92,17 @@ fn a_record_takes_its_own_fields_only() -> TestResult {
     let good = json!({ "pixKey": "k", "merchantName": "n", "merchantCity": "c" });
     for (field, value, want) in [
         ("nope", json!("x"), "unknown field nope"),
+        ("pixKey", json!(null), "missing field pixKey"),
+        (
+            "merchantName",
+            json!(1),
+            "field merchantName is not a string",
+        ),
+        (
+            "merchantCity",
+            json!(1),
+            "field merchantCity is not a string",
+        ),
         ("amount", json!(1), "field amount is not a string"),
         ("txid", json!(1), "field txid is not a string"),
         ("description", json!(1), "field description is not a string"),

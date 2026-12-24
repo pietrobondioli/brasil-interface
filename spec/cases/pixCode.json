@@ -1125,7 +1125,10 @@
    "source": {
     "kind": "derived",
     "rule": "pixCode.R34"
-   }
+   },
+   "tags": [
+    "dynamic-only"
+   ]
   },
   {
    "id": "pixCode.getInfo.0001",

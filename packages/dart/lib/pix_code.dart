@@ -25,13 +25,13 @@ final class PixCodeInput {
   });
 
   /// The Pix key (field 26, 01): 1 to 77 characters, no space.
-  final String? pixKey;
+  final String pixKey;
 
   /// The merchant name (59): 1 to 25 printable characters.
-  final String? merchantName;
+  final String merchantName;
 
   /// The merchant city (60): 1 to 15 printable characters.
-  final String? merchantCity;
+  final String merchantCity;
 
   /// The amount in reais, such as `10.50` (54), when there is one.
   final String? amount;
@@ -129,8 +129,7 @@ final List<_Check> _pixChecks = [
 /// Root fields that must be there (R7).
 const List<String> _required = ['00', '52', '53', '58', '59', '60', '62', '63'];
 
-/// The check of each input field of [build] (R15, R20, R24, R25, R33). A null
-/// required field is R34, in its place in the order.
+/// The check of each input field of [build] (R15, R20, R24, R25, R33).
 final RegExp _pixKeyRule = RegExp(r'^[!-~]{1,77}$');
 final RegExp _merchantNameRule = RegExp(r'^.{1,25}$');
 final RegExp _merchantCityRule = RegExp(r'^.{1,15}$');
@@ -353,30 +352,18 @@ String? _printedRule(String value, RegExp pattern, String rule) {
 
 /// Every input field keeps its rule (R34). Nothing is trimmed or cut.
 void _checkFields(PixCodeInput f) {
-  final pixKey = f.pixKey;
-  final merchantName = f.merchantName;
-  final merchantCity = f.merchantCity;
   final amount = f.amount;
   final txid = f.txid;
   final description = f.description;
   final broken = <(String, String?)>[
-    (
-      'pixKey',
-      pixKey == null
-          ? 'pixCode.R34'
-          : (_pixKeyRule.hasMatch(pixKey) ? null : 'pixCode.R33'),
-    ),
+    ('pixKey', _pixKeyRule.hasMatch(f.pixKey) ? null : 'pixCode.R33'),
     (
       'merchantName',
-      merchantName == null
-          ? 'pixCode.R34'
-          : _printedRule(merchantName, _merchantNameRule, 'pixCode.R24'),
+      _printedRule(f.merchantName, _merchantNameRule, 'pixCode.R24'),
     ),
     (
       'merchantCity',
-      merchantCity == null
-          ? 'pixCode.R34'
-          : _printedRule(merchantCity, _merchantCityRule, 'pixCode.R25'),
+      _printedRule(f.merchantCity, _merchantCityRule, 'pixCode.R25'),
     ),
     if (amount != null) ('amount', _amountRule(amount)),
     if (txid != null) ('txid', _txidRule.hasMatch(txid) ? null : 'pixCode.R20'),
@@ -398,7 +385,7 @@ String build(PixCodeInput fields) {
   final description = fields.description;
   final pix =
       _tlv('00', _gui) +
-      _tlv('01', fields.pixKey!) +
+      _tlv('01', fields.pixKey) +
       (description == null ? '' : _tlv('02', description));
   if (pix.length > _maxTemplate) {
     throw _badField('description', 'pixCode.R16');
@@ -411,8 +398,8 @@ String build(PixCodeInput fields) {
     _tlv('53', '986'),
     if (amount != null) _tlv('54', amount),
     _tlv('58', 'BR'),
-    _tlv('59', fields.merchantName!),
-    _tlv('60', fields.merchantCity!),
+    _tlv('59', fields.merchantName),
+    _tlv('60', fields.merchantCity),
     _tlv('62', _tlv('05', fields.txid ?? _noTxid)),
     '6304',
   ].join();

@@ -26,12 +26,12 @@ const MAX_TEMPLATE: usize = 99;
 /// The fields of a static code, for [`build`].
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PixCodeInput {
-    /// The key of the receiver, 1 to 77 characters. `None` is `pixCode.R34`.
-    pub pix_key: Option<String>,
-    /// The receiver's name, 1 to 25 characters. `None` is `pixCode.R34`.
-    pub merchant_name: Option<String>,
-    /// The receiver's city, 1 to 15 characters. `None` is `pixCode.R34`.
-    pub merchant_city: Option<String>,
+    /// The key of the receiver, 1 to 77 characters.
+    pub pix_key: String,
+    /// The receiver's name, 1 to 25 characters.
+    pub merchant_name: String,
+    /// The receiver's city, 1 to 15 characters.
+    pub merchant_city: String,
     /// The amount, such as `10.50`. Without it the payer chooses.
     pub amount: Option<String>,
     /// The transaction id, 1 to 25 letters and digits. `None` writes `***`.
@@ -49,9 +49,9 @@ impl PixCodeInput {
         merchant_city: impl Into<String>,
     ) -> Self {
         Self {
-            pix_key: Some(pix_key.into()),
-            merchant_name: Some(merchant_name.into()),
-            merchant_city: Some(merchant_city.into()),
+            pix_key: pix_key.into(),
+            merchant_name: merchant_name.into(),
+            merchant_city: merchant_city.into(),
             amount: None,
             txid: None,
             description: None,
@@ -383,28 +383,17 @@ pub fn build(fields: &PixCodeInput) -> Result<String, Error> {
     let is_txid = |t: &str| {
         t == NO_TXID || (matches!(t.len(), 1..=25) && t.bytes().all(|b| b.is_ascii_alphanumeric()))
     };
-    let key_ok =
-        |k: &str| matches!(k.len(), 1..=77) && k.bytes().all(|b| (b'!'..=b'~').contains(&b));
+    let key_ok = matches!(fields.pix_key.len(), 1..=77)
+        && fields.pix_key.bytes().all(|b| (b'!'..=b'~').contains(&b));
     let rules = [
-        (
-            "pixKey",
-            fields.pix_key.as_deref().map_or(Some("pixCode.R34"), |k| {
-                (!key_ok(k)).then_some("pixCode.R33")
-            }),
-        ),
+        ("pixKey", (!key_ok).then_some("pixCode.R33")),
         (
             "merchantName",
-            fields
-                .merchant_name
-                .as_deref()
-                .map_or(Some("pixCode.R34"), |n| printed(n, 25, "pixCode.R24")),
+            printed(&fields.merchant_name, 25, "pixCode.R24"),
         ),
         (
             "merchantCity",
-            fields
-                .merchant_city
-                .as_deref()
-                .map_or(Some("pixCode.R34"), |c| printed(c, 15, "pixCode.R25")),
+            printed(&fields.merchant_city, 15, "pixCode.R25"),
         ),
         ("amount", fields.amount.as_deref().and_then(amount_rule)),
         ("txid", (!is_txid(txid)).then_some("pixCode.R20")),
@@ -427,7 +416,7 @@ pub fn build(fields: &PixCodeInput) -> Result<String, Error> {
             "a field is outside its rule",
         ));
     }
-    let mut pix = tlv("00", GUI) + &tlv("01", fields.pix_key.as_deref().unwrap_or_default());
+    let mut pix = tlv("00", GUI) + &tlv("01", &fields.pix_key);
     if let Some(description) = &fields.description {
         pix += &tlv("02", description);
     }
@@ -447,8 +436,8 @@ pub fn build(fields: &PixCodeInput) -> Result<String, Error> {
         tlv("53", "986"),
         amount.unwrap_or_default(),
         tlv("58", "BR"),
-        tlv("59", fields.merchant_name.as_deref().unwrap_or_default()),
-        tlv("60", fields.merchant_city.as_deref().unwrap_or_default()),
+        tlv("59", &fields.merchant_name),
+        tlv("60", &fields.merchant_city),
         tlv("62", &tlv("05", txid)),
         "6304".to_owned(),
     ]
@@ -477,7 +466,7 @@ mod tests {
         let code = build(&input).unwrap();
         assert!(is_valid(&code));
         let info = get_info(&code).unwrap();
-        assert_eq!(info.pix_key.as_ref(), input.pix_key.as_ref());
+        assert_eq!(info.pix_key.as_ref(), Some(&input.pix_key));
         assert_eq!((info.amount, info.url), (input.amount, None));
         assert_eq!(info.txid, "A1");
         let wrong_crc = format!("{}0000", code.get(..code.len() - 4).unwrap());

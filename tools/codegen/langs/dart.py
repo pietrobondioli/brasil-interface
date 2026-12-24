@@ -199,15 +199,8 @@ def record_helpers() -> list[str]:
         "    ? value",
         "    : throw badArgument(fn, 'fields', 'pixCode.R34', 'not an object');",
         "",
-        "/// Required field [key] of a record argument: its text, or null when it is",
-        "/// missing or not text. The library refuses null in its own order.",
-        "String? readRequired(Map<String, Object?> r, String key) {",
-        "  final value = r[key];",
-        "  return value is String ? value : null;",
-        "}",
-        "",
-        "/// Optional field [key] of a record argument of [fn]. One that is not a [T] is",
-        "/// `pixCode.R34`.",
+        "/// Field [key] of a record argument of [fn]. One that is not a [T] is",
+        "/// `pixCode.R34`: missing or null when it is required, or not text.",
         "T readField<T>(Map<String, Object?> r, String key, String fn) {",
         "  final value = r[key];",
         "  if (value is T) return value;",
@@ -315,12 +308,7 @@ def record_helper(d: model.Domain, record: str) -> list[str]:
         "    }",
         "  }",
     ]
-    fields = [
-        f"{names.camel(k)}: readRequired(r, '{k}')"
-        if model.inner(t, "optional") is None
-        else f"{names.camel(k)}: readField(r, '{k}', fn)"
-        for k, t in d.types[record].items()
-    ]
+    fields = [f"{names.camel(k)}: readField(r, '{k}', fn)" for k in d.types[record]]
     typ = f"{alias(d)}.{record}"
     head = f"{typ} _{names.camel(record)}(Object? value, String fn) {{"
     return [head, "  final r = readRecord(value, fn);", *const, *check, *fit(f"  return {typ}(", fields, ");"), "}", ""]

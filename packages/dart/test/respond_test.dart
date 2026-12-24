@@ -55,6 +55,17 @@ void main() {
         'field': 'mode',
       },
     });
+    const missing =
+        '{"fn": "pixCode.build", "args": [{"merchantName": "n", "merchantCity": "c"}]}';
+    expect(respond(missing), {
+      'error': {
+        'kind': 'invalid_argument',
+        'function': 'pixCode.build',
+        'message': isNotEmpty,
+        'rule': 'pixCode.R34',
+        'field': 'pixKey',
+      },
+    });
     const build = '{"fn": "pixCode.build", "args": [{"ammount": "1"}]}';
     expect(respond(build), {
       'error': {
@@ -63,21 +74,6 @@ void main() {
         'message': isNotEmpty,
         'rule': isNotEmpty,
         'field': 'ammount',
-      },
-    });
-  });
-
-  test('a field that is not text is pixCode.R34 naming it', () {
-    const req =
-        '{"fn": "pixCode.build", "args": [{"pixKey": "k", "merchantName": "n", '
-        '"merchantCity": "c", "amount": 1}]}';
-    expect(respond(req), {
-      'error': {
-        'kind': 'invalid_argument',
-        'function': 'pixCode.build',
-        'message': isNotEmpty,
-        'rule': 'pixCode.R34',
-        'field': 'amount',
       },
     });
   });

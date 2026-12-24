@@ -226,15 +226,8 @@ Map<String, Object?> readRecord(Object? value, String fn) =>
     ? value
     : throw badArgument(fn, 'fields', 'pixCode.R34', 'not an object');
 
-/// Required field [key] of a record argument: its text, or null when it is
-/// missing or not text. The library refuses null in its own order.
-String? readRequired(Map<String, Object?> r, String key) {
-  final value = r[key];
-  return value is String ? value : null;
-}
-
-/// Optional field [key] of a record argument of [fn]. One that is not a [T] is
-/// `pixCode.R34`.
+/// Field [key] of a record argument of [fn]. One that is not a [T] is
+/// `pixCode.R34`: missing or null when it is required, or not text.
 T readField<T>(Map<String, Object?> r, String key, String fn) {
   final value = r[key];
   if (value is T) return value;

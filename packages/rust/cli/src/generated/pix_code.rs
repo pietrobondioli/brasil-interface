@@ -122,9 +122,9 @@ fn pix_code_pix_code_input(fields: &Fields) -> Result<pix_code::PixCodeInput, Fa
         "description",
     ])?;
     Ok(pix_code::PixCodeInput {
-        pix_key: fields.required("pixKey"),
-        merchant_name: fields.required("merchantName"),
-        merchant_city: fields.required("merchantCity"),
+        pix_key: fields.required("pixKey")?,
+        merchant_name: fields.required("merchantName")?,
+        merchant_city: fields.required("merchantCity")?,
         amount: fields.optional("amount")?,
         txid: fields.optional("txid")?,
         description: fields.optional("description")?,

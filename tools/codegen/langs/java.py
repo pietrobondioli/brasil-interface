@@ -198,7 +198,7 @@ def record_input(d: model.Domain, name: str) -> list[str]:
     args: list[str] = []
     for k, t in fields.items():
         optional = model.inner(t, "optional") is not None
-        args.append(f'Adapter.{"string(json, fn, " if optional else "field(json, "}"{k}")')
+        args.append(f'Adapter.{"string" if optional else "field"}(json, fn, "{k}")')
     return [
         f"{IND}private static {cls(d)}.{name} {names.camel(name)}(String fn, List<?> args, int index) {{",
         f"{IND * 2}var json = Adapter.object(fn, args, index, {cls(d)}.{name}.class);",
