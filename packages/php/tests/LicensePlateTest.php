@@ -72,6 +72,8 @@ final class LicensePlateTest extends TestCase
     {
         RandomScript::use([25, 24, 23, 9, 8, 7, 6]);
         self::assertSame('ZYX-9876', LicensePlate::generate(formatted: true, plateFormat: PlateFormat::Legacy));
+        RandomScript::use([25, 24, 23, 9, 8, 7, 6]);
+        self::assertSame('ZYX9876', LicensePlate::generate(plateFormat: PlateFormat::Legacy));
     }
 
     public function testGenerateMercosulFormattedIsTheCanonicalForm(): void

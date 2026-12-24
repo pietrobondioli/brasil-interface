@@ -5,7 +5,7 @@ defmodule BrasilInterface.NfseKeyTest do
   alias BrasilInterface.NfseKey
 
   @valid "35503082299999999000191000000000012326100000045674"
-  @cpf "355030821000529982247250000000000001260700001A1B22"
+  @cpf "355030821000600000000600000000000001260700001A1B22"
   @cnpj_letters "35503082212ABC34501DE350000000000001260700001A1B23"
   @wrong_digit "31062001251235800000112230000000173023019580208160"
 
@@ -82,7 +82,7 @@ defmodule BrasilInterface.NfseKeyTest do
     assert %NfseKey.Info{federal_id: "12ABC34501DE35", random_code: "A1B2", check_digit: "3"} =
              NfseKey.get_info!(@cnpj_letters)
 
-    assert %NfseKey.Info{federal_id_kind: "1", federal_id: "00052998224725", check_digit: "2"} =
+    assert %NfseKey.Info{federal_id_kind: "1", federal_id: "00060000000060", check_digit: "2"} =
              NfseKey.get_info!(@cpf)
   end
 

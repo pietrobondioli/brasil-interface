@@ -45,8 +45,8 @@
     {
       "id": "nbs.R1",
       "text": {
-        "pt-BR": "Um código NBS 2.0 tem nove dígitos. O primeiro é `1`, o dígito de serviço. Impresso `N.NNNN.NN.NN`",
-        "en": "An NBS 2.0 code has nine digits. The first is `1`, the service digit. Printed `N.NNNN.NN.NN`"
+        "pt-BR": "Um código NBS 2.0 tem nove dígitos. O primeiro é `1`, o dígito de serviço. Depois vêm o capítulo (2 dígitos), a posição (2), a subposição de primeiro nível (1), a subposição de segundo nível (1), o item (1) e o subitem (1). Impresso `N.NNNN.NN.NN`",
+        "en": "An NBS 2.0 code has nine digits. The first is `1`, the service digit. Then the chapter (2 digits), the position (2), the first-level subposition (1), the second-level subposition (1), the item (1) and the subitem (1). Printed `N.NNNN.NN.NN`"
       },
       "provenance": "official",
       "sources": [
@@ -60,8 +60,8 @@
     {
       "id": "nbs.R2",
       "text": {
-        "pt-BR": "Um código é válido quando é um dos 915 códigos finais que as duas cópias do Anexo I dão com o mesmo código e o mesmo título. Os 7 em disputa são inválidos. Linhas de cabeçalho não são códigos (DEC-126, DEC-127)",
-        "en": "A code is valid when it is one of the 915 leaf codes that both copies of Anexo I give with the same code and title. The 7 disputed codes are invalid. Heading rows are not codes (DEC-126, DEC-127)"
+        "pt-BR": "Um código é válido quando é um dos 915 códigos finais que as duas cópias do Anexo I dão com o mesmo código e o mesmo título. Os 7 códigos em disputa (ponto em aberto 1) são inválidos. Linhas de cabeçalho, como `1.0101.2`, não são códigos (DEC-126, DEC-127)",
+        "en": "A code is valid when it is one of the 915 leaf codes that both copies of Anexo I give with the same code and title. The 7 disputed codes (open point 1) are invalid. Heading rows, such as `1.0101.2`, are not codes (DEC-126, DEC-127)"
       },
       "provenance": "official",
       "sources": [
@@ -80,8 +80,8 @@
     {
       "id": "nbs.R3",
       "text": {
-        "pt-BR": "`get` devolve o código de nove dígitos e o título impresso na sua linha. Título que passa de uma linha é unido (DEC-232)",
-        "en": "`get` returns the nine-digit code and the title printed on its row. A title that runs over lines is joined (DEC-232)"
+        "pt-BR": "`get` devolve o código de nove dígitos e o título impresso na sua linha. Título que passa de uma linha, ou de uma página, é unido; hífen impresso no fim da linha fica (DEC-232)",
+        "en": "`get` returns the nine-digit code and the title printed on its row. A title that runs over more than one line, or over a page, is joined; a hyphen printed at the end of a line stays (DEC-232)"
       },
       "provenance": "convention",
       "sources": []

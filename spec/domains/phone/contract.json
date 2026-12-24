@@ -106,7 +106,7 @@
       "id": "phone.R1",
       "text": {
         "pt-BR": "Depois da normalização, o valor tem 10 dígitos (fixo) ou 11 dígitos (móvel): um DDD de 2 dígitos e um número de assinante. Qualquer outro tamanho é inválido",
-        "en": "After normalisation, the value has 10 digits (fixed) or 11 digits (mobile): a 2-digit DDD and a subscriber number. Any other length is invalid"
+        "en": "After normalisation, the value is 10 digits (fixed) or 11 digits (mobile): a 2-digit DDD and a subscriber number. Any other length is invalid"
       },
       "provenance": "consensus",
       "sources": [
@@ -121,7 +121,7 @@
       "id": "phone.R2",
       "text": {
         "pt-BR": "Separadores são `(`, `)`, `-` e espaço, em qualquer posição, quantas vezes for. O `+` não é separador: só é aceito como o `+55` inicial removido pela R9. Qualquer outro `+`, e qualquer outro símbolo, torna o valor inválido para `isValid`, `format` e `parse`",
-        "en": "Separators are `(`, `)`, `-` and space, at any position, any number of times. `+` is not a separator: it is accepted only as the leading `+55` removed by R9. Any other `+`, and any other symbol, makes the value invalid for `isValid`, `format` and `parse`"
+        "en": "Separators are `(`, `)`, `-` and space, any position, any number of times. A `+` is not a separator: it is accepted only as the leading `+55` removed by R9. Any other `+`, and any other symbol, makes the value invalid for `isValid`, `format` and `parse`"
       },
       "provenance": "convention",
       "sources": []
@@ -144,8 +144,8 @@
     {
       "id": "phone.R4",
       "text": {
-        "pt-BR": "Assinante móvel: 9 dígitos. Hoje (Res. 749/2022 art. 12 I a): primeiro dígito `7`, `8` ou `9` (SMP; `700` SMGS). A regra de 2027 (Res. 777/2025 art. 22) não está codificada: ver Ponto em aberto 9",
-        "en": "Mobile subscriber: 9 digits. Today (Res. 749/2022 art. 12 I a): first digit `7`, `8` or `9` (SMP; `700` SMGS). The 2027 rule (Res. 777/2025 art. 22) is not encoded: see Open point 9"
+        "pt-BR": "Assinante móvel: 9 dígitos. Hoje (Res. 749/2022 art. 12 I a): primeiro dígito `7`, `8` ou `9` (SMP; `700` SMGS). A mudança da Res. 777/2025 (art. 22) entra em vigor em 01/03/2027 e ainda não está construída (ponto em aberto 9).",
+        "en": "Mobile subscriber: 9 digits. Today (Res. 749/2022 art. 12 I a): first digit `7`, `8` or `9` (SMP; `700` SMGS). The change by Res. 777/2025 (art. 22) takes effect on 1 March 2027 and is not built yet (open point 9)."
       },
       "provenance": "official",
       "sources": [
@@ -159,8 +159,8 @@
     {
       "id": "phone.R5",
       "text": {
-        "pt-BR": "Assinante fixo: 8 dígitos. Hoje (Res. 749/2022 art. 11 I a): primeiro dígito `2` a `6` (STFC/SCM). A regra de 2027 (Res. 777/2025 art. 21) não está codificada: ver Ponto em aberto 9",
-        "en": "Fixed subscriber: 8 digits. Today (Res. 749/2022 art. 11 I a): first digit `2` to `6` (STFC/SCM). The 2027 rule (Res. 777/2025 art. 21) is not encoded: see Open point 9"
+        "pt-BR": "Assinante fixo: 8 dígitos. Hoje (Res. 749/2022 art. 11 I a): primeiro dígito `2` a `6` (STFC/SCM). A mudança da Res. 777/2025 (art. 21) entra em vigor em 01/03/2027 e ainda não está construída (ponto em aberto 9).",
+        "en": "Fixed subscriber: 8 digits. Today (Res. 749/2022 art. 11 I a): first digit `2` to `6` (STFC/SCM). The change by Res. 777/2025 (art. 21) takes effect on 1 March 2027 and is not built yet (open point 9)."
       },
       "provenance": "official",
       "sources": [
@@ -174,8 +174,8 @@
     {
       "id": "phone.R6",
       "text": {
-        "pt-BR": "`isValid` é verdadeiro quando valem R1, R2 e R3 e o assinante cumpre R4 (9 dígitos) ou R5 (8 dígitos). Um valor de 10 dígitos com assinante no formato móvel, ou de 11 dígitos com assinante no formato fixo, é inválido. `isValid` não aceita números de serviço",
-        "en": "`isValid` is true when R1, R2 and R3 hold and the subscriber satisfies R4 (9 digits) or R5 (8 digits). A 10-digit value with a mobile-shaped subscriber, or an 11-digit value with a fixed-shaped subscriber, is invalid. `isValid` does not accept service numbers"
+        "pt-BR": "`isValid` é verdadeiro quando valem R1, R2 e R3 e o número do assinante cumpre R4 (9 dígitos) ou R5 (8 dígitos). Um valor de 10 dígitos com assinante no formato móvel, ou de 11 dígitos com assinante no formato fixo, é inválido. `isValid` não aceita números de serviço",
+        "en": "`isValid` is true when R1, R2 and R3 hold and the subscriber number satisfies R4 (9 digits) or R5 (8 digits). A 10-digit value with a mobile-shaped subscriber, or an 11-digit value with a fixed-shaped subscriber, is invalid. `isValid` does not accept service numbers"
       },
       "provenance": "convention",
       "sources": []
@@ -199,7 +199,7 @@
       "id": "phone.R8",
       "text": {
         "pt-BR": "A checagem de DDD é sempre ligada (DEC-18). `phone.isValid` não recebe `mode`. O modo estrito/permissivo da DEC-65 vale só para chaves Pix (`pixKey`)",
-        "en": "The DDD check is always on (DEC-18). `phone.isValid` takes no `mode`. The strict/permissive mode of DEC-65 applies to Pix keys only (`pixKey`)"
+        "en": "DDD check is always on (DEC-18). `phone.isValid` takes no `mode`. The strict/permissive mode of DEC-65 applies to Pix keys only (`pixKey`)"
       },
       "provenance": "convention",
       "sources": []
@@ -208,7 +208,7 @@
       "id": "phone.R9",
       "text": {
         "pt-BR": "`removeInternationalDialingCode`: depois do trim, um `+55` inicial é removido e o resto do valor volta sem mudança (separadores mantidos). Um `55` sem `+` não é removido. Valor sem prefixo `+55` volta sem mudança. Valor vazio, ou sem nada depois da remoção, lança `invalid_input` (C-ERR-1)",
-        "en": "`removeInternationalDialingCode`: after trimming, a leading `+55` is removed and the rest of the value is returned unchanged (separators kept). A bare `55` is not removed. A value with no `+55` prefix is returned unchanged. An empty value, or one with nothing left after the removal, raises `invalid_input` (C-ERR-1)"
+        "en": "`removeInternationalDialingCode`: after trimming, a leading `+55` is removed and the rest of the value is returned unchanged (separators kept). A bare `55` is not removed. A value with no `+55` prefix is returned unchanged. An empty value, or nothing left after the removal, raises `invalid_input` (C-ERR-1)"
       },
       "provenance": "convention",
       "sources": [
@@ -222,8 +222,8 @@
     {
       "id": "phone.R10",
       "text": {
-        "pt-BR": "`format` confere R1 e a regra do assinante (R4 ou R5). Não confere R3 (C-SIG-2: só forma). Devolve `DD NNNN-NNNN` para número fixo (assinante de 8 dígitos, R5) e `DD NNNNN-NNNN` para número móvel (assinante de 9 dígitos, R4): um espaço depois do DDD e um hífen antes dos quatro últimos dígitos. São os casos de `phone.format`, que as dez linguagens passam",
-        "en": "`format` checks R1 and the subscriber rule (R4 or R5). It does not check R3 (C-SIG-2: shape only). It returns `DD NNNN-NNNN` for a fixed number (8-digit subscriber, R5) and `DD NNNNN-NNNN` for a mobile number (9-digit subscriber, R4): one space after DD and a hyphen before the last four digits. These are the `phone.format` cases, which all ten languages pass"
+        "pt-BR": "`format` confere R1 e a regra do assinante (R4 ou R5). Separadores fora da lista (casos 0007 e 0008, `+55 11 99999-9999` e `11/3333-3333`) já falham antes, em R2. Não confere R3 (C-SIG-2: só forma). Devolve `DD NNNN-NNNN` para número fixo (assinante de 8 dígitos, R5) e `DD NNNNN-NNNN` para número móvel (assinante de 9 dígitos, R4): um espaço depois do DDD e um hífen antes dos quatro últimos dígitos. São os casos de `phone.format`, que as dez linguagens passam",
+        "en": "`format` checks R1 and the subscriber rule (R4 or R5). Separators outside the list (cases 0007 and 0008, `+55 11 99999-9999` and `11/3333-3333`) already fail earlier, in R2. It does not check R3 (C-SIG-2: shape only). It returns `DD NNNN-NNNN` for a fixed number (8-digit subscriber, R5) and `DD NNNNN-NNNN` for a mobile number (9-digit subscriber, R4): one space after DD and a hyphen before the last four digits. These are the `phone.format` cases, which all ten languages pass"
       },
       "provenance": "convention",
       "sources": [
@@ -247,7 +247,7 @@
       "id": "phone.R12",
       "text": {
         "pt-BR": "`generate` devolve um número móvel válido: DDD escolhido entre os 67 códigos, assinante com 9 dígitos começando por `9`. Sai na forma canônica, a menos que `formatted: true`. Só dados de teste: um número gerado pode pertencer a uma pessoa real",
-        "en": "`generate` returns a valid mobile number: a DDD chosen from the 67 codes, subscriber 9 digits starting with `9`. It is canonical unless `formatted: true`. Test data only: a generated number can belong to a real person"
+        "en": "`generate` returns a valid mobile number: DDD chosen from the 67 codes, subscriber 9 digits starting with `9`. It is canonical unless `formatted: true`. Test data only: a generated number can belong to a real person"
       },
       "provenance": "convention",
       "sources": []

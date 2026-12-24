@@ -6,6 +6,57 @@ namespace BrasilInterface.Tests;
 public class BoletoTests
 {
     [Fact]
+    public void ParseNamesTheBarcodeRuleForA47DigitLine()
+    {
+        var e = Assert.Throws<BrasilInterfaceException>(() => Boleto.Parse(new string('1', 47)));
+        Assert.Equal(ErrorKind.InvalidInput, e.Kind);
+        Assert.Equal("boleto.R15", e.Rule);
+        Assert.Equal("boleto.R15", Assert.Throws<BrasilInterfaceException>(() => Boleto.Format(new string('1', 47))).Rule);
+    }
+
+    [Fact]
+    public void FormatNamesTheArrecadacaoIdentifierRule()
+    {
+        var e = Assert.Throws<BrasilInterfaceException>(() => Boleto.Format("81" + "0" + new string('0', 41)));
+        Assert.Equal("boleto.R8", e.Rule);
+        Assert.Equal("boleto.format", e.Function);
+    }
+
+    [Fact]
+    public void GetInfoNamesTheRulesOfANonBarcodeAndOfABadCheckDigit()
+    {
+        Assert.Equal("boleto.R2", Assert.Throws<BrasilInterfaceException>(() => Boleto.GetInfo("abc")).Rule);
+
+        string valid = Boleto.Generate();
+        string bad = valid[..4] + (valid[4] == '0' ? '1' : '0') + valid[5..];
+        var e = Assert.Throws<BrasilInterfaceException>(() => Boleto.GetInfo(bad));
+        Assert.Equal(ErrorKind.InvalidCheckDigit, e.Kind);
+        Assert.Equal("boleto.R4", e.Rule);
+    }
+
+    [Fact]
+    public void GenerateAndGetInfoTreatNullOptionsAsAbsent()
+    {
+        Assert.NotNull(Boleto.Generate(null));
+        Assert.NotNull(Boleto.GetInfo(Boleto.Generate(), null));
+    }
+
+    [Fact]
+    public void AnAsOfThatIsNotAnIsoDateNamesItsRule()
+    {
+        // A barcode with factor 0000 has no due date and never reads asOf, so draw until one has a due date.
+        string barcode = Boleto.Generate();
+        for (int i = 0; i < 200 && Boleto.GetInfo(barcode).DueDate is null; i++)
+        {
+            barcode = Boleto.Generate();
+        }
+
+        var e = Assert.Throws<BrasilInterfaceException>(() => Boleto.GetInfo(barcode, new Boleto.GetInfoOptions { AsOf = "2026-02-30" }));
+        Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
+        Assert.Equal("C-OPT-2", e.Rule);
+    }
+
+    [Fact]
     public void GenerateWithoutOptionsGivesAValidBarcode()
     {
         string barcode = Boleto.Generate();

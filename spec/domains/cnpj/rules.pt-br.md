@@ -54,7 +54,7 @@ Citações erradas, não readicionar: `manual-dv-cnpj.pdf` (não encontrado nas 
 | `cnpj.R8` | Quando as posições 1-12 são todas dígitos, R4 a R6 dão os dígitos verificadores do CNPJ numérico. Os CNPJ numéricos mantêm os dígitos e os DVs | todas | `rfb-faq-cnpj-alfa` Q14, Q15 | consensus | read |
 | `cnpj.R9` | `format` devolve `AA.AAA.AAA/AAAA-DD` para um valor que cumpre R1 e R2. Não confere R5 e R6 (C-SIG-2) | format | `rfb-faq-cnpj-alfa` Q2 (máscara); C-SIG-2 | consensus | read |
 | `cnpj.R10` | `parse` devolve a forma canônica de um valor que cumpre R1 e R2. Não confere R5 e R6 | parse | C-SIG-2, C-NORM-6 | convention | n/a |
-| `cnpj.R11` | `generate` devolve um valor que cumpre R1, R3, R5 e R6, na forma canônica salvo `formatted: true`. Só para teste: um CNPJ gerado pode pertencer a uma empresa real. A distribuição das posições 1-12 está em aberto (Pontos em aberto 7) | generate | C-SIG-5, DEC-6 | convention | n/a |
+| `cnpj.R11` | `generate` devolve um valor que cumpre R1, R3, R5 e R6, na forma canônica salvo `formatted: true`. Só para teste: um CNPJ gerado pode pertencer a uma empresa real. As posições 1-12 são sorteadas entre `0`-`9` e `A`-`Z` (opção (a) do ponto em aberto 7, que segue em aberto) | generate | C-SIG-5, DEC-6 | convention | n/a |
 | `cnpj.R12` | `getInfo` separa um valor válido em `root` (posições 1-8), `branch` (posições 9-12) e `checkDigits` (posições 13-14). Raiz e ordem podem ter letras. O resultado não tem campo de UF nem de natureza jurídica. Valor que falha R1-R3 dá `invalid_input`; DV errado dá `invalid_check_digit` (C-SIG-6) | getInfo | `rfb-faq-cnpj-alfa` Q18, Q23, Q24; C-SIG-6 | consensus | read |
 | `cnpj.R13` | Limite conhecido: dois caracteres cujos valores (R4) diferem de um múltiplo de 11 dão o mesmo DV1 e o mesmo DV2 em qualquer posição 1-12, porque cada peso vezes 11 é 0 mod 11. As classes são {0,F,Q}, {1,G,R}, {2,H,S}, {3,I,T}, {4,J,U}, {5,K,V}, {6,A,L,W}, {7,B,M,X}, {8,C,N,Y}, {9,D,O,Z}, {E,P} (43 pares). `isValid` não detecta uma troca dentro de uma classe, por exemplo `6` ↔ `A` ou `0` ↔ `F` | docs, isValid | `dr-a1` (enunciado para a posição 1); aritmética de R4-R6, conferida por script | consensus | cited |
 
@@ -98,7 +98,7 @@ Exemplo no ramo r = 1 (`12.345.678/000A-08`, FAQ Q23/Q24):
 - `"82694276000181"`: numérico, válido (R8). `"82694276000182"`: DV2 errado, inválido (R6).
 - `"58421167000106"`: o DV1 usa r = 0 (R5, linha de `dr-a1`): válido.
 - Base com dígitos todos iguais, por exemplo `"00000000000000"` (DV `00`) e `"11111111111180"` (DV `80`): passam em R5 e R6 pela aritmética. Nenhuma fonte traz regra para CNPJ. Fica em aberto (Pontos em aberto 4).
-- `"77104757000150"` e `"A1222333000150"`: ambos válidos, mesmos dígitos verificadores (R13).
+- `"61679840582060"` e `"A1679840582060"`: ambos válidos, mesmos dígitos verificadores (R13). Trocam só `6` ↔ `A` na posição 1.
 - Valor com mais de 256 caracteres: `isValid` falso sem mais trabalho (C-NORM-8).
 - `"12ABC34501DE35"` sem `formatted`: `generate` e `parse` usam a forma canônica.
 
@@ -121,7 +121,7 @@ Exemplo no ramo r = 1 (`12.345.678/000A-08`, FAQ Q23/Q24):
 | `12.ABC.345/01DE-36` | isValid | false | R6 | derived | DV2 tem de ser 5 |
 | `12ABC34501DE35` | getInfo | `{ root: "12ABC345", branch: "01DE", checkDigits: "35" }` | R12 | derived | só separação; nomes dos campos: DEC-310 |
 | `12ABC34501DE36` | getInfo | erro `invalid_check_digit` | C-SIG-6 | convention | n/a |
-| `77.104.757/0001-50` e `A1.222.333/0001-50` | isValid | true / true | R13 | derived | calculado de R5, R6 (ambos DV1 = 5, DV2 = 0, r2 = 1 → 0) |
+| `61.679.840/5820-60` e `A1.679.840/5820-60` | isValid | true / true | R13 | derived | calculado de R5, R6 (ambos DV1 = 6, DV2 = 0, r2 = 1 → 0) |
 | `58.421.167/0001-06` | isValid | true | R5 (r1 = 0) | derived | calculado de R5, R6 com a linha de `dr-a1` r < 2 → 0 |
 | `12ABC345F1DE35` | isValid | true | R13 | derived | limite conhecido: `0` → `F` na posição 9 de `12ABC34501DE35` mantém os dois DVs. Não é caso de falha obrigatória |
 | `00.344.163/0001-91` | isValid | true | R5, R6 (zeros à esquerda) | derived | calculado de R5, R6 |

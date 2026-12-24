@@ -10,7 +10,7 @@ import (
 )
 
 // caseNumber is a valid number with the usual masked form.
-const caseNumber = "0122386-69.2025.1.00.0000"
+const caseNumber = "7244320-69.2025.1.00.0000"
 
 // wantInvalidInput fails the test unless err is invalid_input for legalProcess.format, naming legalProcess.R1.
 func wantInvalidInput(t *testing.T, err error) {
@@ -31,8 +31,8 @@ func TestIsValid(t *testing.T) {
 	t.Parallel()
 	for _, v := range []string{
 		caseNumber,
-		" 0122386-69.2025.1.00.0000 ",
-		"01223866920251000000",
+		" 7244320-69.2025.1.00.0000 ",
+		"72443206920251000000",
 		"7654321-75.2026.4.03.0001",
 		// r = 0 and r = 1 alternative check digits (legalProcess.R5).
 		"0000073-01.2025.8.26.0000",
@@ -44,8 +44,8 @@ func TestIsValid(t *testing.T) {
 		}
 	}
 	for _, v := range []string{
-		"", "0122386-70.2025.1.00.0000", "0122386/69.2025.1.00.0000", "0122386-69.2025.1.00.000",
-		"0122386-69.2025.1.00.00000", "0122386a-69.2025.1.00.0000", "０122386-69.2025.1.00.0000",
+		"", "7244320-70.2025.1.00.0000", "7244320/69.2025.1.00.0000", "7244320-69.2025.1.00.000",
+		"7244320-69.2025.1.00.00000", "7244320a-69.2025.1.00.0000", "８252831-39.2025.1.00.0000",
 		strings.Repeat("1", 257),
 	} {
 		if legalprocess.IsValid(v) {
@@ -56,28 +56,28 @@ func TestIsValid(t *testing.T) {
 
 func TestFormat(t *testing.T) {
 	t.Parallel()
-	got, err := legalprocess.Format("01223866920251000000")
+	got, err := legalprocess.Format("72443206920251000000")
 	if err != nil || got != caseNumber {
 		t.Fatalf("Format = %q, %v", got, err)
 	}
-	got, err = legalprocess.Format(" 0122386-69.2025.1.00.0000 ")
+	got, err = legalprocess.Format(" 7244320-69.2025.1.00.0000 ")
 	if err != nil || got != caseNumber {
 		t.Fatalf("Format(separators and blanks) = %q, %v", got, err)
 	}
 	// Format checks the shape only, not the check digits (legalProcess.R8).
-	got, err = legalprocess.Format("0122386-70.2025.1.00.0000")
-	if err != nil || got != "0122386-70.2025.1.00.0000" {
+	got, err = legalprocess.Format("7244320-70.2025.1.00.0000")
+	if err != nil || got != "7244320-70.2025.1.00.0000" {
 		t.Fatalf("Format(bad check digits) = %q, %v; want it formatted", got, err)
 	}
 }
 
 func TestFormatRaisesR1(t *testing.T) {
 	t.Parallel()
-	for _, v := range []string{"", "0122386-69.2025.1.00.000", strings.Repeat("1", 257)} {
+	for _, v := range []string{"", "7244320-69.2025.1.00.000", strings.Repeat("1", 257)} {
 		_, err := legalprocess.Format(v)
 		wantInvalidInput(t, err)
 	}
-	_, err := legalprocess.Format("0122386/69.2025.1.00.0000")
+	_, err := legalprocess.Format("7244320/69.2025.1.00.0000")
 	var lib *brasilinterface.Error
 	if !errors.As(err, &lib) || lib.Rule != "legalProcess.R2" {
 		t.Errorf("Format(slash) = %v, want invalid_input legalProcess.R2", err)
@@ -100,25 +100,25 @@ func TestGenerateIsValid(t *testing.T) {
 
 func TestParseGivesTheTwentyDigitsAndChecksTheShapeOnly(t *testing.T) {
 	t.Parallel()
-	got, err := legalprocess.Parse(" 0122386-69.2025.1.00.0000 ")
-	if err != nil || got != "01223866920251000000" {
+	got, err := legalprocess.Parse(" 7244320-69.2025.1.00.0000 ")
+	if err != nil || got != "72443206920251000000" {
 		t.Fatalf("Parse = %q, %v", got, err)
 	}
 	// Parse does not run the mod 97 check (legalProcess.R10).
-	got, err = legalprocess.Parse("0122386-00.2025.1.00.0000")
-	if err != nil || got != "01223860020251000000" {
+	got, err = legalprocess.Parse("7244320-00.2025.1.00.0000")
+	if err != nil || got != "72443200020251000000" {
 		t.Fatalf("Parse(bad check digits) = %q, %v", got, err)
 	}
-	if _, err := legalprocess.Parse("0122386/70.2025.1.00.0000"); !errors.Is(err, brasilinterface.ErrInvalidInput) {
+	if _, err := legalprocess.Parse("7244320/70.2025.1.00.0000"); !errors.Is(err, brasilinterface.ErrInvalidInput) {
 		t.Fatalf("Parse(slash) error = %v, want invalid_input", err)
 	}
 }
 
 func TestGetInfoSplitsTheNumberKeepingLeadingZeros(t *testing.T) {
 	t.Parallel()
-	info, err := legalprocess.GetInfo("0000100-34.2008.9.21.0000")
+	info, err := legalprocess.GetInfo("8676168-34.2008.9.21.0000")
 	want := legalprocess.Info{
-		Sequence: "0000100", CheckDigits: "34", Year: "2008", Branch: "9", Court: "21", Unit: "0000",
+		Sequence: "8676168", CheckDigits: "34", Year: "2008", Branch: "9", Court: "21", Unit: "0000",
 	}
 	if err != nil || info != want {
 		t.Fatalf("GetInfo = %+v, %v", info, err)
@@ -127,7 +127,7 @@ func TestGetInfoSplitsTheNumberKeepingLeadingZeros(t *testing.T) {
 
 func TestGetInfoNamesR4ForAWrongCheckDigit(t *testing.T) {
 	t.Parallel()
-	_, err := legalprocess.GetInfo("0122386-00.2025.1.00.0000")
+	_, err := legalprocess.GetInfo("7244320-00.2025.1.00.0000")
 	var lib *brasilinterface.Error
 	if !errors.As(err, &lib) || lib.Kind != brasilinterface.KindInvalidCheckDigit || lib.Rule != "legalProcess.R4" {
 		t.Fatalf("GetInfo(bad check digits) error = %v, want invalid_check_digit legalProcess.R4", err)
@@ -139,7 +139,7 @@ func TestGetInfoNamesR4ForAWrongCheckDigit(t *testing.T) {
 
 func TestGetInfoShapeErrorIsInvalidInput(t *testing.T) {
 	t.Parallel()
-	for _, v := range []string{"", "0122386-69.2025.1.00.00", "0122386/70.2025.1.00.0000"} {
+	for _, v := range []string{"", "7244320-69.2025.1.00.00", "7244320/70.2025.1.00.0000"} {
 		if _, err := legalprocess.GetInfo(v); !errors.Is(err, brasilinterface.ErrInvalidInput) {
 			t.Errorf("GetInfo(%q) error = %v, want invalid_input", v, err)
 		}

@@ -43,8 +43,8 @@ Um registro é `{code, description}`: o código de três dígitos e a descriçã
 | Id da regra | Enunciado | Aplica-se a | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
 | `cstIbsCbs.R1` | Um código CST IBS/CBS tem três dígitos | get, isValid | `svrs-cclasstrib`, lista de CST | consensus | read |
-| `cstIbsCbs.R2` | Um código é válido quando é um dos 18 códigos da página: 000, 010, 011, 200, 220, 221, 222, 400, 410, 510, 515, 550, 620, 800, 810, 811, 820, 830 | isValid | `svrs-cclasstrib`, lista de CST | consensus | read |
-| `cstIbsCbs.R3` | `get` devolve o código, a descrição como impressa na página e a vigência: `validFrom` (a data de início da página) e `validUntil` (a data de fim, nula enquanto em vigor; nenhum dos 18 tem) (DEC-245) | get | `svrs-cclasstrib`, lista de CST | convention | n/a |
+| `cstIbsCbs.R2` | Um valor é válido quando, depois de R1, é um dos 18 códigos da lista do portal SVRS: 000, 010, 011, 200, 220, 221, 222, 400, 410, 510, 515, 550, 620, 800, 810, 811, 820, 830 (DEC-128) | isValid | `svrs-cclasstrib`, lista de CST | consensus | read |
+| `cstIbsCbs.R3` | `get` devolve `code` e `description`, como impressa no portal: por exemplo `410` com `Imunidade e não incidência`, e a vigência: `validFrom` (a data de início da página) e `validUntil` (a data de fim, nula enquanto em vigor; nenhum dos 18 tem) (DEC-245). Devolve `none` quando R1 ou R2 não valem (C-NULL-1) | get | `svrs-cclasstrib`, lista de CST | convention | n/a |
 
 ## Casos de borda
 

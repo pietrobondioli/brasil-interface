@@ -254,8 +254,8 @@
     {
       "id": "cnpj.R11",
       "text": {
-        "pt-BR": "`generate` devolve um valor que cumpre R1, R3, R5 e R6, na forma canônica salvo `formatted: true`. Só para teste: um CNPJ gerado pode pertencer a uma empresa real. A distribuição das posições 1-12 está em aberto (Pontos em aberto 7)",
-        "en": "`generate` returns a value that satisfies R1, R3, R5 and R6, in canonical form unless `formatted: true`. Test data only: a generated CNPJ can belong to a real company. The distribution of positions 1-12 is open (Open points 7)"
+        "pt-BR": "`generate` devolve um valor que cumpre R1, R3, R5 e R6, na forma canônica salvo `formatted: true`. Só para teste: um CNPJ gerado pode pertencer a uma empresa real. As posições 1-12 são sorteadas entre `0`-`9` e `A`-`Z` (opção (a) do ponto em aberto 7, que segue em aberto)",
+        "en": "`generate` returns a value that satisfies R1, R3, R5 and R6, in canonical form unless `formatted: true`. Test data only: a generated CNPJ can belong to a real company. Positions 1-12 are drawn from `0`-`9` and `A`-`Z` (option (a) of open point 7, which is still open)"
       },
       "provenance": "convention",
       "sources": []
@@ -263,8 +263,8 @@
     {
       "id": "cnpj.R12",
       "text": {
-        "pt-BR": "`getInfo` separa um valor válido em `root` (posições 1-8), `branch` (posições 9-12) e `checkDigits` (posições 13-14). Raiz e ordem podem ter letras. O resultado não tem campo de UF nem de natureza jurídica",
-        "en": "`getInfo` splits a valid value into `root` (positions 1-8), `branch` (positions 9-12) and `checkDigits` (positions 13-14). Root and branch may contain letters. The result has no UF or legal-nature field"
+        "pt-BR": "`getInfo` separa um valor válido em `root` (posições 1-8), `branch` (posições 9-12) e `checkDigits` (posições 13-14). Raiz e ordem podem ter letras. O resultado não tem campo de UF nem de natureza jurídica. Valor que falha R1-R3 dá `invalid_input`; DV errado dá `invalid_check_digit` (C-SIG-6)",
+        "en": "`getInfo` splits a valid value into `root` (positions 1-8), `branch` (positions 9-12) and `checkDigits` (positions 13-14). Root and branch may contain letters. The result has no UF or legal-nature field. A value that fails R1-R3 gives `invalid_input`; a wrong check digit gives `invalid_check_digit` (C-SIG-6)"
       },
       "provenance": "consensus",
       "sources": [
@@ -650,7 +650,7 @@
       "id": "cnpj.isValid.0012",
       "fn": "cnpj.isValid",
       "args": [
-        "77.104.757/0001-50"
+        "61.679.840/5820-60"
       ],
       "expect": {
         "returns": true
@@ -667,7 +667,7 @@
       "id": "cnpj.isValid.0013",
       "fn": "cnpj.isValid",
       "args": [
-        "A1.222.333/0001-50"
+        "A1.679.840/5820-60"
       ],
       "expect": {
         "returns": true

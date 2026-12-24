@@ -5,8 +5,8 @@ defmodule BrasilInterface.LegalProcessTest do
   alias BrasilInterface.LegalProcess
 
   test "valid? checks the check digits, and is false for a value that is not text" do
-    assert LegalProcess.valid?("0122386-69.2025.1.00.0000")
-    refute LegalProcess.valid?("0122386-00.2025.1.00.0000")
+    assert LegalProcess.valid?("7244320-69.2025.1.00.0000")
+    refute LegalProcess.valid?("7244320-00.2025.1.00.0000")
     refute LegalProcess.valid?(12)
     refute LegalProcess.valid?(<<0xFF, 0xFE>>)
   end
@@ -19,14 +19,14 @@ defmodule BrasilInterface.LegalProcessTest do
   end
 
   test "format masks the canonical form, and names R1 or R2 for a bad shape" do
-    assert LegalProcess.format("01223866920251000000") == {:ok, "0122386-69.2025.1.00.0000"}
-    assert LegalProcess.format!(" 0122386-69.2025.1.00.0000 ") == "0122386-69.2025.1.00.0000"
+    assert LegalProcess.format("72443206920251000000") == {:ok, "7244320-69.2025.1.00.0000"}
+    assert LegalProcess.format!(" 7244320-69.2025.1.00.0000 ") == "7244320-69.2025.1.00.0000"
 
     assert {:error, %Error{kind: :invalid_input, rule: "legalProcess.R1"}} =
-             LegalProcess.format("0122386-69.2025.1.00.000")
+             LegalProcess.format("7244320-69.2025.1.00.000")
 
     assert {:error, %Error{kind: :invalid_input, rule: "legalProcess.R2"}} =
-             LegalProcess.format("0122386/69.2025.1.00.0000")
+             LegalProcess.format("7244320/69.2025.1.00.0000")
 
     assert {:error, %Error{kind: :invalid_input, function: "legalProcess.format"}} =
              LegalProcess.format(12)
@@ -53,23 +53,23 @@ defmodule BrasilInterface.LegalProcessTest do
   end
 
   test "parse gives the 20 digits and checks the shape only" do
-    assert LegalProcess.parse("0122386-70.2025.1.00.0000") == {:ok, "01223867020251000000"}
-    assert LegalProcess.parse!(" 01223866920251000000 ") == "01223866920251000000"
+    assert LegalProcess.parse("7244320-70.2025.1.00.0000") == {:ok, "72443207020251000000"}
+    assert LegalProcess.parse!(" 72443206920251000000 ") == "72443206920251000000"
 
     assert {:error, %Error{kind: :invalid_input, rule: "legalProcess.R1"}} =
-             LegalProcess.parse("0122386-69.2025.1.00.000")
+             LegalProcess.parse("7244320-69.2025.1.00.000")
   end
 
   test "get_info splits the parts and keeps leading zeros" do
     assert {:ok,
             %LegalProcess.Info{
-              sequence: "0122386",
+              sequence: "7244320",
               check_digits: "69",
               year: "2025",
               branch: "1",
               court: "00",
               unit: "0000"
-            }} = LegalProcess.get_info("0122386-69.2025.1.00.0000")
+            }} = LegalProcess.get_info("7244320-69.2025.1.00.0000")
   end
 
   test "get_info names R4 when the mod 97 check is not 1, and R1 for a bad shape" do
@@ -78,11 +78,11 @@ defmodule BrasilInterface.LegalProcessTest do
               kind: :invalid_check_digit,
               function: "legalProcess.getInfo",
               rule: "legalProcess.R4"
-            }} = LegalProcess.get_info("01223866820251000000")
+            }} = LegalProcess.get_info("72443206820251000000")
 
-    assert_raise Error, fn -> LegalProcess.get_info!("01223866820251000000") end
+    assert_raise Error, fn -> LegalProcess.get_info!("72443206820251000000") end
 
     assert {:error, %Error{kind: :invalid_input, rule: "legalProcess.R1"}} =
-             LegalProcess.get_info("0122386")
+             LegalProcess.get_info("7244320")
   end
 end

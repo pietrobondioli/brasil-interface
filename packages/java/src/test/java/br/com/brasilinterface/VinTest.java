@@ -46,4 +46,9 @@ class VinTest {
     assertFalse(Vin.isValid("1M8GDM9AXKP0427889"));
     assertFalse(Vin.isValid("1M8GDM9AXKP042788\u00a0x"));
   }
+
+  @Test
+  void modelYearLetterIsTheFirstYearCode() {
+    assertTrue(Vin.isValid("1M8GDM9AXAP042788"));
+  }
 }

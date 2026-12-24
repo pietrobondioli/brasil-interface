@@ -3,8 +3,8 @@ import 'package:test/test.dart';
 
 void main() {
   test('accepts a CNH whose check digits use the dsc rule', () {
-    expect(cnh.isValid('62472927637'), isTrue);
-    expect(cnh.isValid('62472927630'), isFalse);
+    expect(cnh.isValid('52361898337'), isTrue);
+    expect(cnh.isValid('52361898330'), isFalse);
   });
 
   test('rejects a number whose 11 digits are all the same', () {

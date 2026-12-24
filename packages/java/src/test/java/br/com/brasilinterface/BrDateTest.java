@@ -3,6 +3,7 @@ package br.com.brasilinterface;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.function.BiFunction;
 import org.junit.jupiter.api.Test;
@@ -21,6 +22,13 @@ class BrDateTest {
     BiFunction<String, BrDate.DifferenceInBusinessDaysOptions, Long> difference =
         (start, options) -> BrDate.differenceInBusinessDays(start, "2026-12-28", options);
     assertEquals(1L, difference.apply("2026-12-24", null));
+  }
+
+  @Test
+  void theOneArgumentFormGivesTheBusinessDayAnswer() {
+    assertTrue(BrDate.isBusinessDay("2026-12-23"));
+    assertFalse(BrDate.isBusinessDay("2026-12-25"));
+    assertFalse(BrDate.isBusinessDay("2026-12-26"));
   }
 
   @Test

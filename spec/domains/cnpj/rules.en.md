@@ -54,7 +54,7 @@ Wrong citations, do not re-add: `manual-dv-cnpj.pdf` (not found on the Receita p
 | `cnpj.R8` | When positions 1-12 are all digits, R4 to R6 give the numeric CNPJ check digits. Numeric CNPJs keep their digits and check digits | all | `rfb-faq-cnpj-alfa` Q14, Q15 | consensus | read |
 | `cnpj.R9` | `format` returns `AA.AAA.AAA/AAAA-DD` from a value that satisfies R1 and R2. It does not check R5 and R6 (C-SIG-2) | format | `rfb-faq-cnpj-alfa` Q2 (mask); C-SIG-2 | consensus | read |
 | `cnpj.R10` | `parse` returns the canonical form of a value that satisfies R1 and R2. It does not check R5 and R6 | parse | C-SIG-2, C-NORM-6 | convention | n/a |
-| `cnpj.R11` | `generate` returns a value that satisfies R1, R3, R5 and R6, in canonical form unless `formatted: true`. Test data only: a generated CNPJ can belong to a real company. The distribution of positions 1-12 is open (Open points 7) | generate | C-SIG-5, DEC-6 | convention | n/a |
+| `cnpj.R11` | `generate` returns a value that satisfies R1, R3, R5 and R6, in canonical form unless `formatted: true`. Test data only: a generated CNPJ can belong to a real company. Positions 1-12 are drawn from `0`-`9` and `A`-`Z` (option (a) of open point 7, which is still open) | generate | C-SIG-5, DEC-6 | convention | n/a |
 | `cnpj.R12` | `getInfo` splits a valid value into `root` (positions 1-8), `branch` (positions 9-12) and `checkDigits` (positions 13-14). Root and branch may contain letters. The result has no UF or legal-nature field. A value that fails R1-R3 gives `invalid_input`; a wrong check digit gives `invalid_check_digit` (C-SIG-6) | getInfo | `rfb-faq-cnpj-alfa` Q18, Q23, Q24; C-SIG-6 | consensus | read |
 | `cnpj.R13` | Known limit: two characters whose values (R4) differ by a multiple of 11 give the same DV1 and DV2 in any position 1-12, because each weight times 11 is 0 mod 11. The classes are {0,F,Q}, {1,G,R}, {2,H,S}, {3,I,T}, {4,J,U}, {5,K,V}, {6,A,L,W}, {7,B,M,X}, {8,C,N,Y}, {9,D,O,Z}, {E,P} (43 pairs). `isValid` cannot catch a swap inside a class, for example `6` ↔ `A` or `0` ↔ `F` | docs, isValid | `dr-a1` (statement for position 1); arithmetic from R4-R6, checked by script | consensus | cited |
 
@@ -98,7 +98,7 @@ Worked example on the r = 1 branch (`12.345.678/000A-08`, FAQ Q23/Q24):
 - `"82694276000181"`: numeric, valid (R8). `"82694276000182"`: wrong DV2, invalid (R6).
 - `"58421167000106"`: DV1 uses r = 0 (R5, `dr-a1` row): valid.
 - All-same base, for example `"00000000000000"` (DV `00`) and `"11111111111180"` (DV `80`): both pass R5 and R6 arithmetically. No source states a rule for CNPJ. Left open (Open points 4).
-- `"77104757000150"` and `"A1222333000150"`: both valid, same check digits (R13).
+- `"61679840582060"` and `"A1679840582060"`: both valid, same check digits (R13). They differ only by swapping `6` ↔ `A` at position 1.
 - A value longer than 256 characters: `isValid` false without further work (C-NORM-8).
 - `"12ABC34501DE35"` with `formatted` not set: `generate` and `parse` use canonical form.
 
@@ -121,7 +121,7 @@ Worked example on the r = 1 branch (`12.345.678/000A-08`, FAQ Q23/Q24):
 | `12.ABC.345/01DE-36` | isValid | false | R6 | derived | DV2 must be 5 |
 | `12ABC34501DE35` | getInfo | `{ root: "12ABC345", branch: "01DE", checkDigits: "35" }` | R12 | derived | split only; field names: DEC-310 |
 | `12ABC34501DE36` | getInfo | error `invalid_check_digit` | C-SIG-6 | convention | n/a |
-| `77.104.757/0001-50` and `A1.222.333/0001-50` | isValid | true / true | R13 | derived | computed from R5, R6 (both DV1 = 5, DV2 = 0, r2 = 1 → 0) |
+| `61.679.840/5820-60` and `A1.679.840/5820-60` | isValid | true / true | R13 | derived | computed from R5, R6 (both DV1 = 6, DV2 = 0, r2 = 1 → 0) |
 | `58.421.167/0001-06` | isValid | true | R5 (r1 = 0) | derived | computed from R5, R6 with the `dr-a1` row r < 2 → 0 |
 | `12ABC345F1DE35` | isValid | true | R13 | derived | known limit: `0` → `F` at position 9 of `12ABC34501DE35` keeps both DVs. Not a must-fail case |
 | `00.344.163/0001-91` | isValid | true | R5, R6 (leading zeros) | derived | computed from R5, R6 |

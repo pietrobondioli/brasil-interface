@@ -43,8 +43,8 @@
     {
       "id": "classTrib.R1",
       "text": {
-        "pt-BR": "Depois da normalização, o valor tem 6 dígitos ASCII. Os três primeiros são um código CST da tabela de `cstIbsCbs` (DEC-129)",
-        "en": "After normalisation the value has 6 ASCII digits. Its first three are a CST code of the `cstIbsCbs` table (DEC-129)"
+        "pt-BR": "Um código cClassTrib tem seis dígitos. Os três primeiros são um código CST da tabela `cstIbsCbs`, então todo código começa por um dos 18 códigos CST (DEC-129)",
+        "en": "A cClassTrib code has six digits. Its first three are a CST code of the `cstIbsCbs` table, so every code begins with one of the 18 CST codes (DEC-129)"
       },
       "provenance": "consensus",
       "sources": [
@@ -73,8 +73,8 @@
     {
       "id": "classTrib.R3",
       "text": {
-        "pt-BR": "`get` devolve `code` (seis dígitos), `description` (como impressa no portal) e `cst` (os três primeiros dígitos). Devolve `none` quando R1 ou R2 não valem (C-NULL-1)",
-        "en": "`get` returns `code` (six digits), `description` (as printed on the portal) and `cst` (the first three digits). It returns `none` when R1 or R2 does not hold (C-NULL-1)"
+        "pt-BR": "`get` devolve `code` (seis dígitos), `description` (como impressa no portal), `cst` (os três primeiros dígitos) e a vigência: `validFrom` (a data de início da página) e `validUntil` (a data de fim, nula enquanto o registro está em vigor). Um registro que terminou continua válido (C-SIG-11, DEC-245). Devolve `none` quando R1 ou R2 não valem (C-NULL-1)",
+        "en": "`get` returns `code` (six digits), `description` (as printed on the portal), `cst` (the first three digits) and its validity: `validFrom` (the page's start date) and `validUntil` (the end date, null while the row is in force). A row that ended is still valid (C-SIG-11, DEC-245). It returns `none` when R1 or R2 does not hold (C-NULL-1)"
       },
       "provenance": "convention",
       "sources": []

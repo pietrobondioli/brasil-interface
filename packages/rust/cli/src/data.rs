@@ -106,10 +106,11 @@ fn export(matches: &ArgMatches) -> ExitCode {
         .map_or("", String::as_str);
     let Some(table) = DATA_TABLES.iter().find(|t| t.name == name) else {
         let names: Vec<&str> = DATA_TABLES.iter().map(|t| t.name).collect();
-        eprintln!(
+        let message = format!(
             "brasili: no data table named `{name}`. The tables are: {}",
             names.join(", ")
         );
+        eprintln!("{}", output::escape(&message));
         return ExitCode::from(USAGE);
     };
     let rows = (table.rows)();
@@ -206,4 +207,15 @@ fn provenance_text(table: &DataTable) -> String {
         out += notice;
     }
     out
+}
+
+/// The notices of the bundled tables that have one, in table order, one after the other: what
+/// `brasili notice` prints (DEC-203).
+#[must_use]
+pub fn notices() -> String {
+    DATA_TABLES
+        .iter()
+        .filter_map(|table| table.notice)
+        .collect::<Vec<_>>()
+        .join("\n")
 }

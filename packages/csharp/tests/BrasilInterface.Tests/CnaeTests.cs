@@ -5,6 +5,12 @@ namespace BrasilInterface.Tests;
 /// <summary>cnae: the table lookup, the mask, the canonical form, and the kind, function and rule of each raise.</summary>
 public class CnaeTests
 {
+    [Fact]
+    public void ACharacterThatIsNotAllowedNamesRuleR1EvenWithADash()
+    {
+        Assert.Equal("cnae.R1", Assert.Throws<BrasilInterfaceException>(() => Cnae.Format("12a4-5/67")).Rule);
+    }
+
     private static readonly string CapOk = "4929902" + new string(' ', 249);
 
     private static BrasilInterfaceException Thrown(Action action) => Assert.Throws<BrasilInterfaceException>(action);

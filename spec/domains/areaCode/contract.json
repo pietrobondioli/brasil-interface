@@ -1403,6 +1403,48 @@
         "id": "anatel-pgcn",
         "locator": "CO_MUNICIPIO 2929750 (Saubara, BA): the VIGENTE Não row (CN 75, DT_FIM_VIGENCIA 01/09/2012) is not used; the current row gives CN 71"
       }
+    },
+    {
+      "id": "areaCode.getInfo.0024",
+      "fn": "areaCode.getInfo",
+      "args": [
+        "29"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "areaCode.R1"
+        }
+      },
+      "rules": [
+        "areaCode.R1",
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "areaCode.R1"
+      }
+    },
+    {
+      "id": "areaCode.getInfo.0025",
+      "fn": "areaCode.getInfo",
+      "args": [
+        "90"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "areaCode.R1"
+        }
+      },
+      "rules": [
+        "areaCode.R1",
+        "areaCode.R4"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "areaCode.R1"
+      }
     }
   ]
 }

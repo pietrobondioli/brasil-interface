@@ -99,8 +99,8 @@
     {
       "id": "cep.R5",
       "text": {
-        "pt-BR": "`isValid` devolve `true` se e só se o valor cumpre R1-R3. Nunca lança erro por causa do valor. Checagem de faixa por UF só entra depois que `data.cepRanges` for lido",
-        "en": "`isValid` returns `true` if and only if the value meets R1-R3. It never raises an error because of the value. A check against UF ranges only comes in after `data.cepRanges` is read"
+        "pt-BR": "`isValid` devolve `true` se e só se o valor cumpre R1-R3. Nunca lança erro por causa do valor. Não checa as faixas de `data.cepRanges` por UF: quem faz isso é `cep.getState` (R19)",
+        "en": "`isValid` returns `true` if and only if the value meets R1-R3. It never raises an error because of the value. It does not check the UF ranges of `data.cepRanges`: `cep.getState` does (R19)"
       },
       "provenance": "convention",
       "sources": []
@@ -132,8 +132,8 @@
     {
       "id": "cep.R8",
       "text": {
-        "pt-BR": "`generate` escolhe o número dentro de uma faixa de UF conhecida. Hoje isso não é garantido, porque `data.cepRanges` não foi lido. Até lá, a única garantia é R7",
-        "en": "`generate` picks a number inside a range of a known UF. This is not guaranteed today, because `data.cepRanges` was not read. Until then, the only guarantee is R7"
+        "pt-BR": "`generate` escolhe o número dentro de uma faixa de UF conhecida. Isso não é garantido: `generate` não sorteia a partir de `data.cepRanges` (DEC-153). A única garantia é R7",
+        "en": "`generate` picks a number inside a range of a known UF. This is not guaranteed: `generate` does not draw from `data.cepRanges` (DEC-153). The only guarantee is R7"
       },
       "provenance": "consensus",
       "sources": [
@@ -147,8 +147,8 @@
     {
       "id": "cep.R9",
       "text": {
-        "pt-BR": "`getAddressInfo` normaliza o valor (R1-R3) antes de qualquer chamada de rede. Valor inválido devolve `invalid_input` sem rede",
-        "en": "`getAddressInfo` normalises the value (R1-R3) before any network call. An invalid value returns `invalid_input` with no network call"
+        "pt-BR": "`getAddressInfo` conta primeiro o valor cru: mais de 256 code points, antes do `trim`, devolve `invalid_input` sem rede (C-NORM-8). Depois normaliza o valor (R1-R3). Valor inválido devolve `invalid_input` sem rede",
+        "en": "`getAddressInfo` first counts the raw value: more than 256 code points, before `trim`, returns `invalid_input` with no network call (C-NORM-8). Then it normalises the value (R1-R3). An invalid value returns `invalid_input` with no network call"
       },
       "provenance": "convention",
       "sources": []
@@ -181,8 +181,8 @@
     {
       "id": "cep.R12",
       "text": {
-        "pt-BR": "Erros de rede usam C-ERR-2: `network`, `timeout`, `rate_limited` (429, com `retryAfter` quando vier), `upstream` (5xx ou corpo fora do esquema) e `not_found` (404 do provedor, quando a função não devolve `none`). `auth` não se aplica, porque nenhum dos dois provedores pede chave. Repetição: no máximo 2 tentativas, só em `network`, `timeout`, 502, 503 e 504, com recuo",
-        "en": "Network errors use C-ERR-2: `network`, `timeout`, `rate_limited` (429, with `retryAfter` when given), `upstream` (5xx or a body outside the schema) and `not_found` (404 from the provider, when the function does not give `none`). `auth` does not apply, because neither provider asks for a key. Retries: at most 2, only on `network`, `timeout`, 502, 503 and 504, with backoff"
+        "pt-BR": "Erros de rede usam C-ERR-2: `network`, `timeout`, `rate_limited` (429, com `retryAfter` quando vier), `upstream` (5xx; um 400 de qualquer dos provedores, porque o valor já foi conferido antes da chamada (R9); qualquer outro status sem tipo próprio; ou corpo fora do esquema) e `not_found` (404 do provedor, quando a função não devolve `none`). `auth` não se aplica, porque nenhum dos dois provedores pede chave. Repetição: no máximo 2 tentativas, só em `network`, `timeout`, 502, 503 e 504, com recuo",
+        "en": "Network errors use C-ERR-2: `network`, `timeout`, `rate_limited` (429, with `retryAfter` when given), `upstream` (5xx; a 400 from either provider, because the value was already checked before the call (R9); any other status with no kind of its own; or a body outside the schema) and `not_found` (404 from the provider, when the function does not give `none`). `auth` does not apply, because neither provider asks for a key. Retries: at most 2, only on `network`, `timeout`, 502, 503 and 504, with backoff"
       },
       "provenance": "convention",
       "sources": []
@@ -251,8 +251,8 @@
         }
       ],
       "text": {
-        "en": "Owner decision, DEC-135 (2026-12-22): `cep.getState` ships in 1.0.0. Pietro accepted the licence risk on 2026-12-22 to ship the CEP ranges as public facts. The ranges come from open data of the Receita Federal (CNPJ) and DATASUS (CNES) (DEC-151). **No licence is confirmed.** The Receita page footer reads: \"Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada\" (CC BY-ND 3.0, for the site). The dataset page did not render, so the licence of the CNPJ files was not read. No licence text was found for CNES. Both are credited in `NOTICE`. This is not settled law (DEC-135)",
-        "pt-BR": "Decisão do dono, DEC-135 (2026-12-22): `cep.getState` vai na 1.0.0. O Pietro aceitou o risco de licença em 2026-12-22 para publicar as faixas como fatos públicos. As faixas vêm de dados abertos da Receita Federal (CNPJ) e do DATASUS (CNES) (DEC-151). **Nenhuma licença está confirmada.** O rodapé da página da Receita diz: \"Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada\" (CC BY-ND 3.0, do site). A página dos dados não apareceu, então a licença dos arquivos CNPJ não foi lida. Não foi encontrado texto de licença para o CNES. Os dois são creditados em `NOTICE`. Não é direito consolidado (DEC-135)"
+        "en": "Owner decision, DEC-135 (2026-12-22): `cep.getState` ships in 1.0.0. Pietro accepted the licence risk on 2026-12-22 to ship the CEP ranges as public facts. The ranges come from open data of the Receita Federal (CNPJ) and DATASUS (CNES) (DEC-151). No licence is confirmed. The Receita page footer reads: \"Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada\" (CC BY-ND 3.0, for the site). The dataset page did not render, so the licence of the CNPJ files was not read. No licence text was found for CNES. Both are credited in `NOTICE`. This is not settled law (DEC-135)",
+        "pt-BR": "Decisão do dono, DEC-135 (2026-12-22): `cep.getState` vai na 1.0.0. O Pietro aceitou o risco de licença em 2026-12-22 para publicar as faixas como fatos públicos. As faixas vêm de dados abertos da Receita Federal (CNPJ) e do DATASUS (CNES) (DEC-151). Nenhuma licença está confirmada. O rodapé da página da Receita diz: \"Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada\" (CC BY-ND 3.0, do site). A página dos dados não apareceu, então a licença dos arquivos CNPJ não foi lida. Não foi encontrado texto de licença para o CNES. Os dois são creditados em `NOTICE`. Não é direito consolidado (DEC-135)"
       }
     },
     {

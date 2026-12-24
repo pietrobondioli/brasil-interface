@@ -12,7 +12,7 @@
 use crate::check::text;
 use crate::error::invalid_input;
 use crate::generated_data::PHONE_AREA_CODES;
-use crate::norm::{Shape, Steps, bounded, canonical as normalise, mask, trim};
+use crate::norm::{Shape, Steps, bounded, canonical, mask, trim};
 use crate::{Error, random};
 
 const SHAPE: Shape = Shape {
@@ -40,20 +40,6 @@ pub struct GenerateOptions {
     pub formatted: bool,
 }
 
-/// The canonical form (`phone.R1`). A `+` is never a separator, so it names `phone.R2`.
-fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    normalise(function, value, &SHAPE).map_err(|err| {
-        if bounded(value).is_some_and(|b| b.contains('+')) {
-            Error {
-                rule: "phone.R2",
-                ..err
-            }
-        } else {
-            err
-        }
-    })
-}
-
 /// The DDD, the first two digits, is one of the table's codes (`phone.R3`).
 fn known_ddd(s: &str) -> bool {
     let (ddd, _) = s.split_at(2);
@@ -72,7 +58,7 @@ fn subscriber_ok(s: &str) -> bool {
 
 /// The canonical form of a valid number: a known DDD and a subscriber that fits its rule.
 fn valid_digits(value: &str) -> Option<String> {
-    canonical("phone.isValid", value)
+    canonical("phone.isValid", value, &SHAPE)
         .ok()
         .filter(|s| known_ddd(s) && subscriber_ok(s))
 }
@@ -104,14 +90,14 @@ pub fn is_valid_mobile(value: &str) -> bool {
 /// Never fails: any bad value gives `false`.
 #[must_use]
 pub fn is_valid_service(value: &str) -> bool {
-    canonical("phone.isValidService", value)
+    canonical("phone.isValidService", value, &SHAPE)
         .is_ok_and(|s| s.len() == 10 && SERVICE_SERIES.contains(&&s[..3]))
 }
 
 /// The canonical form of a value that passes the shape and the subscriber rule, without the DDD
 /// check (`phone.R10`, `phone.R11`).
 fn shape_ok(function: &'static str, value: &str) -> Result<String, Error> {
-    let s = canonical(function, value)?;
+    let s = canonical(function, value, &SHAPE)?;
     if !subscriber_ok(&s) {
         let rule = if s.len() == MOBILE_LEN {
             "phone.R4"
