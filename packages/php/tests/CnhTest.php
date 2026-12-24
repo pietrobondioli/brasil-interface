@@ -38,7 +38,7 @@ final class CnhTest extends TestCase
 
     public function testGenerateDrawsAgainWhenTheDigitsAreAllZero(): void
     {
-        RandomScript::use([0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 4, 3, 2, 1, 9, 8, 7, 6]);
+        RandomScript::use([0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 1, 0, 0, 0, 0, 0, 4, 2]);
         self::assertSame('51000004282', Cnh::generate());
     }
 }

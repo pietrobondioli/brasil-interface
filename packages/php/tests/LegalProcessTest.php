@@ -42,7 +42,7 @@ final class LegalProcessTest extends TestCase
     public function testGenerateInsertsTheCheckDigitsAfterTheFirstSevenDigits(): void
     {
         // Base 724432020251000000 has remainder 29 after `00`, so DD is 69.
-        $base = [0, 1, 2, 2, 3, 8, 6, 2, 0, 2, 5, 1, 0, 0, 0, 0, 0, 0];
+        $base = [7, 2, 4, 4, 3, 2, 0, 2, 0, 2, 5, 1, 0, 0, 0, 0, 0, 0];
         RandomScript::use($base);
         self::assertSame('72443206920251000000', LegalProcess::generate());
         RandomScript::use($base);
