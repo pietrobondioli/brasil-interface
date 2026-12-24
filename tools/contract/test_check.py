@@ -1,6 +1,8 @@
 """The case runner: each expectation, the property path, and the report with its exit code."""
 
+import json
 from collections.abc import Callable
+from pathlib import Path
 
 import pytest
 
@@ -103,3 +105,33 @@ def test_main_exits_zero_when_all_pass(monkeypatch: pytest.MonkeyPatch) -> None:
     with pytest.raises(SystemExit) as exit_info:
         check.main(["zz"])
     assert exit_info.value.code == 0
+
+
+def test_rule_text_problems_names_each_drift_in_both_languages(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A rule whose text differs from its row, or has no row, is reported once per language."""
+    domain = tmp_path / "spec/domains/demo"
+    domain.mkdir(parents=True)
+    (domain / "rules.pt-br.md").write_text("| `demo.R1` | texto | x |\n| `demo.R2` | outro | x |\n", encoding="utf-8")
+    (domain / "rules.en.md").write_text("| `demo.R1` | text | x |\n| `demo.R2` | other | x |\n", encoding="utf-8")
+    rules = [
+        {"id": "demo.R1", "text": {"pt-BR": "texto diferente", "en": "text"}},
+        {"id": "demo.R2", "text": {"pt-BR": "outro", "en": "other changed"}},
+        {"id": "demo.R3", "text": {"pt-BR": "x", "en": "x"}},
+    ]
+    (domain / "contract.json").write_text(json.dumps({"rules": rules}), encoding="utf-8")
+    monkeypatch.setattr(interp, "ROOT", tmp_path)
+    assert check.rule_text_problems() == [
+        "demo.R1: pt-BR text in contract.json differs from rules.pt-br.md",
+        "demo.R3: in contract.json, not in rules.pt-br.md",
+        "demo.R2: en text in contract.json differs from rules.en.md",
+        "demo.R3: in contract.json, not in rules.en.md",
+    ]
+
+
+def test_main_fails_on_a_rule_text_problem(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    """A rule text that differs from its rules file makes the run exit 1 and say so."""
+    monkeypatch.setattr(check, "rule_text_problems", lambda: ["demo.R1: en text in contract.json differs"])
+    with pytest.raises(SystemExit) as exit_info:
+        check.main([])
+    assert exit_info.value.code == 1
+    assert "FAIL rule text: demo.R1" in capsys.readouterr().out
