@@ -48,7 +48,9 @@ final class RespondTest extends TestCase
     {
         // 509 arrays inside the options object decode; one more is past the limit of json_decode.
         $deep = static fn(int $arrays): string => '{"fn":"date.isBusinessDay","args":["2026-12-21"],"options":{"x":' . str_repeat('[', $arrays) . str_repeat(']', $arrays) . '}}';
-        self::assertSame('C-OPT-1', Respond::line($deep(509))['error']['rule'] ?? null);
+        $reply = Respond::line($deep(509));
+        self::assertIsArray($reply['error'] ?? null);
+        self::assertSame('C-OPT-1', $reply['error']['rule'] ?? null);
         self::assertArrayHasKey('crash', Respond::line($deep(510)));
     }
 

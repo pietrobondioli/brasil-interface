@@ -9,7 +9,6 @@ use BrasilInterface\Internal\Normalise;
 /** Whole numbers in words: `1205` is `mil duzentos e cinco` (number.R1 to R11). */
 final class Number
 {
-    private const MAX_CODE_POINTS = 256; // C-NORM-8
     private const MAX_DIGITS = 12; // number.R10: below 10^12
     private const UNITS = [
         '', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze',
