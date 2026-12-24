@@ -13,11 +13,11 @@ import (
 func init() {
 	maps.Copy(registry, map[string]entry{
 		"bcbFocus.getExpectations": func(a []any, o map[string]any) (any, error) {
-			v0, err := argString(a, 0)
+			opts, err := clientOpts(o)
 			if err != nil {
 				return nil, err
 			}
-			opts, err := clientOpts(o)
+			v0, err := argString(a, 0)
 			if err != nil {
 				return nil, err
 			}
@@ -26,5 +26,8 @@ func init() {
 	})
 	maps.Copy(optionKeys, map[string][]string{
 		"bcbFocus.getExpectations": clientOptionKeys,
+	})
+	maps.Copy(paramNames, map[string][]string{
+		"bcbFocus.getExpectations": {"indicator"},
 	})
 }

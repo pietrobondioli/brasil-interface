@@ -5,6 +5,7 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "bcbFocus.getExpectations": {
+    params: 1,
     options: ["baseUrl", "timeout", "userAgent"],
     call: (a, o) => bcbFocus.getExpectations(a[0] as string, o as ClientOptions),
   },

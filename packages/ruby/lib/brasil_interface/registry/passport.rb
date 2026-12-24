@@ -4,9 +4,9 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "passport.isValid" => [->(args, _opts) { Passport.public_send(:valid?, *args) }, %w[]],
-    "passport.format" => [->(args, _opts) { Passport.public_send(:format, *args) }, %w[]],
-    "passport.parse" => [->(args, _opts) { Passport.public_send(:parse, *args) }, %w[]],
-    "passport.generate" => [->(_args, _opts) { Passport.public_send(:generate) }, %w[]]
+    "passport.isValid" => [->(args, _opts) { Passport.public_send(:valid?, *args) }, 1, %w[]],
+    "passport.format" => [->(args, _opts) { Passport.public_send(:format, *args) }, 1, %w[]],
+    "passport.parse" => [->(args, _opts) { Passport.public_send(:parse, *args) }, 1, %w[]],
+    "passport.generate" => [->(_args, _opts) { Passport.public_send(:generate) }, 0, %w[]]
   })
 end

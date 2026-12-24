@@ -44,3 +44,12 @@ describe("voterId", () => {
     }
   });
 });
+
+describe("voterId.getInfo check digits", () => {
+  it("names a wrong DV1 as voterId.R5", () => {
+    expect(thrown(() => voterId.getInfo("102345670379"))).toMatchObject({
+      kind: "invalid_check_digit",
+      rule: "voterId.R5",
+    });
+  });
+});

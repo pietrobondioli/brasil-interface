@@ -31,11 +31,22 @@ class EvalTest < Minitest::Test
   end
 
   def test_options_that_are_not_an_object_are_invalid_argument_naming_options
-    %w[[] null "x"].each do |options|
+    %w[[] "x"].each do |options|
       response = run_line(%({"fn":"cpf.format","args":["52998224725"],"options":#{options}}))
 
       assert_equal "options", response.dig("error", "field"), options
     end
+  end
+
+  def test_a_null_options_object_or_value_is_not_given
+    assert_equal({"returns" => "529.982.247-25"}, run_line('{"fn":"cpf.format","args":["52998224725"],"options":null}'))
+    assert_equal({"returns" => "529.982.247-25"}, run_line('{"fn":"cpf.format","args":["52998224725"],"options":{"obfuscate":null}}'))
+  end
+
+  def test_a_whole_number_argument_written_as_a_float_is_read_as_an_integer
+    assert_equal "invalid_input", run_line('{"fn":"cpf.format","args":[2.0]}').dig("error", "kind")
+    assert_equal "invalid_input", run_line('{"fn":"cpf.format","args":[1e20]}').dig("error", "kind")
+    assert_equal "invalid_input", run_line('{"fn":"cpf.format","args":[1.5]}').dig("error", "kind")
   end
 
   def test_a_pix_record_with_an_unknown_field_names_it
@@ -68,5 +79,10 @@ class EvalTest < Minitest::Test
   def test_unknown_function_and_non_string_are_not_crashes_for_predicates
     assert_equal({"crash" => "unknown function: cpf.nope"}, run_line('{"fn":"cpf.nope","args":[]}'))
     assert_equal({"returns" => false}, run_line('{"fn":"cpf.isValid","args":[52998224725]}'))
+  end
+
+  def test_more_arguments_than_the_function_takes_are_refused
+    assert_equal({"refused" => "cpf.isValid takes 1 arguments, got 2"},
+      run_line('{"fn":"cpf.isValid","args":["52998224725","x"]}'))
   end
 end

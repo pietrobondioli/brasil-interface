@@ -4,9 +4,9 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "pis.isValid" => [->(args, _opts) { Pis.public_send(:valid?, *args) }, %w[]],
-    "pis.format" => [->(args, _opts) { Pis.public_send(:format, *args) }, %w[]],
-    "pis.parse" => [->(args, _opts) { Pis.public_send(:parse, *args) }, %w[]],
-    "pis.generate" => [->(_args, opts) { Pis.public_send(:generate, **opts) }, %w[formatted]]
+    "pis.isValid" => [->(args, _opts) { Pis.public_send(:valid?, *args) }, 1, %w[]],
+    "pis.format" => [->(args, _opts) { Pis.public_send(:format, *args) }, 1, %w[]],
+    "pis.parse" => [->(args, _opts) { Pis.public_send(:parse, *args) }, 1, %w[]],
+    "pis.generate" => [->(_args, opts) { Pis.public_send(:generate, **opts) }, 0, %w[formatted]]
   })
 end

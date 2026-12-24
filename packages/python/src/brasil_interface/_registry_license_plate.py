@@ -8,30 +8,36 @@ from typing import Any, Final
 from brasil_interface import license_plate
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "licensePlate.isValid": (
         lambda a, _o: license_plate.is_valid(a[0]),
+        1,
         (),
     ),
     "licensePlate.format": (
         lambda a, _o: license_plate.format(a[0]),
+        1,
         (),
     ),
     "licensePlate.generate": (
         lambda _a, o: license_plate.generate(**o),
+        0,
         ("formatted", "plateFormat"),
     ),
     "licensePlate.getFormat": (
         lambda a, _o: license_plate.get_format(a[0]),
+        1,
         (),
     ),
     "licensePlate.convertToMercosul": (
         lambda a, _o: license_plate.convert_to_mercosul(a[0]),
+        1,
         (),
     ),
     "licensePlate.parse": (
         lambda a, _o: license_plate.parse(a[0]),
+        1,
         (),
     ),
 }

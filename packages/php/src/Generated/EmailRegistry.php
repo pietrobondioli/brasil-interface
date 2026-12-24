@@ -14,7 +14,7 @@ final class EmailRegistry
     public static function calls(): array
     {
         return [
-            'email.isValid' => static fn(array $args, array $options): mixed => Email::isValid(\BrasilInterface\Generated\Readers::argText('email.isValid', 'value', $args[0])),
+            'email.isValid' => static fn(array $args, array $options): mixed => Email::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -23,6 +23,14 @@ final class EmailRegistry
     {
         return [
             'email.isValid' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'email.isValid' => ['value'],
         ];
     }
 }

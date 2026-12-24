@@ -29,9 +29,9 @@ defmodule BrasilInterface.Apis.Http do
   end
 
   defp build_client(function, default_url, opts) do
-    base_url = Keyword.get(opts, :base_url, default_url)
-    user_agent = Keyword.get(opts, :user_agent, "brasil-interface/#{@version}")
-    timeout = Keyword.get(opts, :timeout, @default_timeout)
+    base_url = given(opts, :base_url, default_url)
+    user_agent = given(opts, :user_agent, "brasil-interface/#{@version}")
+    timeout = given(opts, :timeout, @default_timeout)
 
     case problem(opts, base_url, user_agent, timeout) do
       nil ->
@@ -48,7 +48,15 @@ defmodule BrasilInterface.Apis.Http do
     end
   end
 
-  # The field that is wrong in the client options and why, or nil when none is (C-NET-2, C-NET-5).
+  # A client option that is nil is not given (DEC-334).
+  defp given(opts, key, default) do
+    case Keyword.get(opts, key) do
+      nil -> default
+      value -> value
+    end
+  end
+
+  # The field that is wrong in the client options and why, or nil when none is (C-OPT-1, C-NET-5).
   defp problem(opts, base_url, user_agent, timeout) do
     case Enum.find(opts, fn {key, _value} -> key not in @declared end) do
       {key, _value} -> {to_string(key), "C-OPT-1", "unknown option"}
@@ -56,17 +64,27 @@ defmodule BrasilInterface.Apis.Http do
     end
   end
 
+  # The types first (C-OPT-2), then the values (C-NET-2), in the order of the Python client.
   defp value_problem(base_url, user_agent, timeout) do
     cond do
-      not (is_binary(base_url) and absolute_url?(base_url)) ->
-        {"baseUrl", "C-NET-2", "baseUrl must be an absolute http or https URL"}
+      not is_binary(base_url) ->
+        {"baseUrl", "C-OPT-2", "baseUrl must be a string"}
 
-      # Printable ASCII and not only spaces: a line break could start another header.
-      not (is_binary(user_agent) and Regex.match?(~r/\A *[!-~][ -~]*\z/, user_agent)) ->
-        {"userAgent", "C-NET-2", "userAgent must be printable ASCII"}
+      not is_binary(user_agent) ->
+        {"userAgent", "C-OPT-2", "userAgent must be a string"}
+
+      not is_number(timeout) ->
+        {"timeout", "C-OPT-2", "timeout must be a number of milliseconds"}
 
       not (is_integer(timeout) and timeout > 0) ->
         {"timeout", "C-NET-2", "timeout must be a whole number of milliseconds above 0"}
+
+      not absolute_url?(base_url) ->
+        {"baseUrl", "C-NET-2", "baseUrl must be an absolute http or https URL"}
+
+      # Printable ASCII and not only spaces: a line break could start another header.
+      not Regex.match?(~r/\A *[!-~][ -~]*\z/, user_agent) ->
+        {"userAgent", "C-NET-2", "userAgent must be printable ASCII"}
 
       true ->
         nil

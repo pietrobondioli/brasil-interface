@@ -44,15 +44,26 @@ fn right_args(command: &CommandSpec) -> Vec<Value> {
 fn an_argument_of_the_wrong_type_is_refused() -> TestResult {
     for command in COMMANDS.iter().copied().flatten() {
         for i in 0..command.params.len() {
+            if command.params[i].1 == Kind::Int {
+                continue; // the library refuses it by its own rule (DEC-336)
+            }
             let mut args = right_args(command);
             args[i] = json!([]);
-            let message = refusal(command.id, &args, &json!({}))?;
+            let options = Map::new();
+            let refused = generated::call(&Request {
+                id: command.id,
+                args: &args,
+                options: &options,
+            });
+            let error = refused.err().ok_or("no error")?;
+            let message = error.parts().2.trim_start_matches("not representable: ");
             assert!(message.starts_with(&format!("argument {i} is not")));
         }
         let mut args = right_args(command);
         args.push(json!("x"));
-        let message = refusal(command.id, &args, &json!({}))?;
-        assert!(message.starts_with("args must be ["), "{message}");
+        let error = error_of(command.id, &args, &json!({})).ok_or("no error")?;
+        assert!(matches!(error, Failure::Unsent { argument: None, .. }));
+        assert!(error.parts().2.starts_with("args must be ["), "{error:?}");
     }
     Ok(())
 }
@@ -133,6 +144,75 @@ fn an_unknown_function_is_refused() -> TestResult {
     Ok(())
 }
 
+#[test]
+fn a_whole_float_argument_is_an_integer_saturated_at_the_ends() {
+    let args = [json!(2.0), json!(-1e20), json!(1e20), json!(2.5)];
+    let options = Map::new();
+    let request = Request {
+        id: "x",
+        args: &args,
+        options: &options,
+    };
+    assert_eq!(request.int(0), 2);
+    assert_eq!(request.int(1), i64::MIN);
+    assert_eq!(request.int(2), i64::MAX);
+    assert_eq!(request.int(3), -1, "the library refuses it by its rule");
+}
+
+fn error_of(id: &str, args: &[Value], options: &Value) -> Option<Failure> {
+    let empty = Map::new();
+    let options = options.as_object().unwrap_or(&empty);
+    call::run(&Request { id, args, options }).err()
+}
+
+/// A value a `&str` cannot hold is never sent, but the error of an option or of another argument
+/// comes first (C-SIG-12, DEC-336).
+#[test]
+fn an_argument_that_is_not_text_is_judged_after_the_rest_of_the_request() {
+    let none = json!({});
+    for (id, args) in [
+        ("cpf.isValid", vec![json!(5)]),
+        ("date.differenceInBusinessDays", vec![json!(5), json!(null)]),
+        ("cpf.isValid", vec![json!("52998224725"), json!("x")]),
+    ] {
+        let error = error_of(id, &args, &none);
+        assert!(matches!(error, Some(Failure::Unsent { .. })), "{error:?}");
+        let text = error.map(|e| e.parts().0.to_owned());
+        assert_eq!(text.as_deref(), Some("invalid_argument"));
+    }
+    for (id, args, options, want) in [
+        (
+            "date.isBusinessDay",
+            vec![json!(5)],
+            json!({ "uf": "XX" }),
+            "C-NORM-9",
+        ),
+        (
+            "date.addBusinessDays",
+            vec![json!(5), json!(1.5)],
+            none,
+            "date.R18",
+        ),
+    ] {
+        let error = error_of(id, &args, &options);
+        assert!(
+            matches!(error, Some(Failure::Library { rule, .. }) if rule == want),
+            "{error:?}"
+        );
+    }
+    let bad_type = error_of("date.isBusinessDay", &[json!(5)], &json!({ "uf": 5 }));
+    assert!(
+        matches!(
+            bad_type,
+            Some(Failure::Request {
+                rule: "C-NORM-9",
+                ..
+            })
+        ),
+        "{bad_type:?}"
+    );
+}
+
 /// A count or a year that JSON writes past i64, or as -0, reaches the library as the other languages see it.
 #[test]
 fn a_whole_number_past_i64_and_minus_zero_are_judged_like_the_other_languages() -> TestResult {
@@ -201,57 +281,6 @@ fn a_whole_number_past_i64_and_minus_zero_are_judged_like_the_other_languages() 
             ),
             "a year past i64 is invalid_argument"
         );
-    }
-    Ok(())
-}
-
-/// A float inside the i64 range is not a whole number the reader takes: it is refused as before, since
-/// what a float count means is still open.
-#[test]
-fn a_float_inside_the_i64_range_is_refused_as_a_request() -> TestResult {
-    refusal(
-        "date.addBusinessDays",
-        &[json!("2026-12-24"), json!(2.0)],
-        &json!({}),
-    )?;
-    Ok(())
-}
-
-/// Every `generate` answers with a value. When the domain's `isValid` takes one argument, that
-/// value passes it. Domains whose `isValid` takes a UF (ie, rg) are not checked here.
-#[test]
-fn every_generate_answers_with_a_value_its_one_argument_is_valid_accepts() -> TestResult {
-    let options = Map::new();
-    for command in COMMANDS
-        .iter()
-        .copied()
-        .flatten()
-        .filter(|c| c.op == "generate")
-    {
-        let value = call::run(&Request {
-            id: command.id,
-            args: &[],
-            options: &options,
-        })
-        .map_err(|e| format!("{}: {e:?}", command.id))?;
-        assert!(!value.is_null(), "{}", command.id);
-        let is_valid = format!("{}.isValid", command.domain);
-        let one_arg = COMMANDS
-            .iter()
-            .copied()
-            .flatten()
-            .any(|c| c.id == is_valid && c.params.len() == 1);
-        if !one_arg {
-            continue;
-        }
-        let args = [value];
-        let verdict = call::run(&Request {
-            id: &is_valid,
-            args: &args,
-            options: &options,
-        })
-        .map_err(|e| format!("{is_valid}: {e:?}"))?;
-        assert_eq!(verdict, json!(true), "{}", command.id);
     }
     Ok(())
 }

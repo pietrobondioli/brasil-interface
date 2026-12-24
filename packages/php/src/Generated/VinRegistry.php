@@ -14,7 +14,7 @@ final class VinRegistry
     public static function calls(): array
     {
         return [
-            'vin.isValid' => static fn(array $args, array $options): mixed => Vin::isValid(\BrasilInterface\Generated\Readers::argText('vin.isValid', 'value', $args[0]), mode: \BrasilInterface\Mode::tryFrom(\BrasilInterface\Generated\Readers::text('vin.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('vin.isValid', 'mode', 'C-OPT-2', 'mode is not a known value')),
+            'vin.isValid' => static fn(array $args, array $options): mixed => Vin::isValid(mode: \BrasilInterface\Mode::tryFrom(\BrasilInterface\Generated\Readers::text('vin.isValid', $options, 'mode', 'permissive')) ?? throw \BrasilInterface\BrasilInterfaceException::badArgument('vin.isValid', 'mode', 'C-OPT-2', 'mode is not a known value'), value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -23,6 +23,14 @@ final class VinRegistry
     {
         return [
             'vin.isValid' => ['mode'],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'vin.isValid' => ['value'],
         ];
     }
 }

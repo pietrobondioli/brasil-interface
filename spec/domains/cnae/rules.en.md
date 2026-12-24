@@ -46,7 +46,7 @@ A record is `{code, description}`: the seven-digit code and the `descricao` text
 | `cnae.R3` | `parse` returns the seven digits. It removes the spaces at any position (C-NORM-3), then accepts seven digits or the printed form `NNNN-N/NN`, returning its seven digits. Another mask, such as `NN.NN-N-NN`, is refused (DEC-123, DEC-155) | parse | `ibge-cnae-v23-livro`, section 2.2 (printed form) | official | read |
 | `cnae.R4` | `get` returns the id and the `descricao` text as served, with case, accents and spaces unchanged | get | `ibge-cnae-api`, field `descricao` | convention | n/a |
 | `cnae.R5` | `format` returns `NNNN-N/NN` for seven digits. It does not check the table (C-SIG-2) | format | `ibge-cnae-v23-livro`, sections 1.6 and 2.2 (example `0111-3/01`) | official | read |
-| `cnae.R6` | A wrong value breaks the first rule of this order that fails. Over 256 characters (C-NORM-8), or a value that is not text: R1. Otherwise: (1) an ASCII symbol other than `-` and `/`: R3; (2) a letter, an accented letter, a non-ASCII digit or another character: R1; (3) a `-` or `/` outside the printed form `NNNN-N/NN`: R3; (4) another count of digits: R1 (DEC-211) | format, parse | DEC-211 | convention | n/a |
+| `cnae.R6` | A wrong value breaks the first rule of this order that fails. Over 256 characters (C-NORM-8), or a value that is not text: R1. Otherwise: (1) a character other than an ASCII letter, an ASCII digit, `-` and `/`: R3; (2) an ASCII letter: R1; (3) a `-` or `/` outside the printed form `NNNN-N/NN`: R3; (4) another count of digits: R1 (DEC-211, DEC-330) | format, parse | DEC-211 | convention | n/a |
 
 ## Edge cases
 

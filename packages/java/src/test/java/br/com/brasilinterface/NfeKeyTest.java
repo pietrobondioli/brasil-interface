@@ -74,8 +74,8 @@ class NfeKeyTest {
     assertEquals("nfeKey.R2", ruleOf("3526-0711222333000181550010000000011000000013"));
     assertEquals("nfeKey.R2", ruleOf("3526\t0711222333000181550010000000011000000013"));
     assertEquals("nfeKey.R4", ruleOf("A5260711222333000181550010000000011000000013"));
-    assertEquals("nfeKey.R4", ruleOf("é5260711222333000181550010000000011000000013"));
-    assertEquals("nfeKey.R4", ruleOf("１5260711222333000181550010000000011000000013"));
+    assertEquals("nfeKey.R2", ruleOf("é5260711222333000181550010000000011000000013"));
+    assertEquals("nfeKey.R2", ruleOf("１5260711222333000181550010000000011000000013"));
     assertEquals("nfeKey.R4", ruleOf(VALID.substring(0, 43) + "X"));
     assertEquals("nfeKey.R1", ruleOf(VALID + "0"));
   }

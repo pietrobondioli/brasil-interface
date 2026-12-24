@@ -42,4 +42,10 @@ func init() {
 		"suframa.isValid":  {},
 		"suframa.parse":    {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"suframa.format":   {"value"},
+		"suframa.generate": {},
+		"suframa.isValid":  {"value"},
+		"suframa.parse":    {"value"},
+	})
 }

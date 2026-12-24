@@ -8,17 +8,17 @@ defmodule BrasilInterface.Registry.Bank do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("bank.getByCode") do
     call = fn [code], _o -> Bank.get_by_code(code) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("bank.getByIspb") do
     call = fn [ispb], _o -> Bank.get_by_ispb(ispb) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("bank.list") do
     call = fn [], _o -> Bank.list() end
-    {:ok, {call, []}}
+    {:ok, {call, 0, []}}
   end
 
   def fetch(_id), do: :error

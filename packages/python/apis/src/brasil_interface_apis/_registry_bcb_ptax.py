@@ -8,10 +8,11 @@ from typing import Any, Final
 from brasil_interface_apis import bcb_ptax
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "bcbPtax.getRate": (
         lambda a, o: bcb_ptax.get_rate(a[0], a[1], **o),
+        2,
         ("baseUrl", "timeout", "userAgent"),
     ),
 }

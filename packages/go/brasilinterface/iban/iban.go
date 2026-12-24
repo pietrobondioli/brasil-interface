@@ -4,6 +4,7 @@ package iban
 
 import (
 	"regexp"
+	"unicode/utf8"
 
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/check"
@@ -27,11 +28,43 @@ var shape = &norm.Shape{
 
 var pattern = regexp.MustCompile(`^BR\d{25}[0-9A-Z]{2}$`)
 
-// canonical is the canonical form of v, or invalid_input naming iban.R1.
+// parts are the prefixes of the IBAN pattern, each with the rule its last part breaks (iban.R2 to R9). A value
+// breaks the first part it does not match, after the length (iban.R1).
+var parts = []struct {
+	prefix *regexp.Regexp
+	rule   string
+}{
+	{regexp.MustCompile(`^BR`), "iban.R2"},
+	{regexp.MustCompile(`^BR\d{2}`), "iban.R3"},
+	{regexp.MustCompile(`^BR\d{2}\d{8}`), "iban.R5"},
+	{regexp.MustCompile(`^BR\d{2}\d{8}\d{5}`), "iban.R6"},
+	{regexp.MustCompile(`^BR\d{2}\d{8}\d{5}\d{10}`), "iban.R7"},
+	{regexp.MustCompile(`^BR\d{2}\d{8}\d{5}\d{10}[0-9A-Z]`), "iban.R8"},
+}
+
+// brokenRule is the rule the value v breaks: iban.R1 for its type, cap or length, else the first part that fails.
+func brokenRule(v string) string {
+	t, ok := norm.Bounded(v)
+	if !ok {
+		return shape.Rule
+	}
+	s := norm.Fold(t, shape)
+	if utf8.RuneCountInString(s) != 29 {
+		return shape.Rule
+	}
+	for _, p := range parts {
+		if !p.prefix.MatchString(s) {
+			return p.rule
+		}
+	}
+	return "iban.R9"
+}
+
+// canonical is the canonical form of v, or invalid_input naming the rule v breaks.
 func canonical(fn, v string) (string, error) {
 	c, ok := norm.Canonical(v, shape)
 	if !ok || !pattern.MatchString(c) {
-		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", shape.Rule, "value has the wrong shape")
+		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", brokenRule(v), "value has the wrong shape")
 	}
 	return c, nil
 }

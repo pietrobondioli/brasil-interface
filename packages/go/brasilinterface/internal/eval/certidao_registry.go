@@ -38,4 +38,9 @@ func init() {
 		"certidao.getInfo": {},
 		"certidao.parse":   {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"certidao.format":  {"value"},
+		"certidao.getInfo": {"value"},
+		"certidao.parse":   {"value"},
+	})
 }

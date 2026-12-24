@@ -2,9 +2,10 @@
 package pixcode
 
 import (
-	"fmt"
-	"strconv"
+	"regexp"
+	"slices"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
@@ -18,6 +19,10 @@ const (
 	noTxid = "***"
 	// maxTemplate is the length of a Pix template, which has a two-digit length (pixCode.R16).
 	maxTemplate = 99
+	ruleR2      = "pixCode.R2"
+	ruleR23     = "pixCode.R23"
+	// fieldDescription is the field a build names for a description, and for the template that is too long.
+	fieldDescription = "description"
 )
 
 // Info is what GetInfo reads from a code. Optional fields are nil when the code has none.
@@ -43,26 +48,26 @@ type Input struct {
 
 // IsValid reports whether value is a Pix code with the right CRC. It never fails (pixCode.R30).
 func IsValid(value string) bool {
-	_, crcOK, ok := read(value)
-	return ok && crcOK
+	_, rule := read(value)
+	return rule == "" && crcOK(value)
 }
 
 // GetInfo returns the fields of a Pix code. A bad layout is invalid_input; a right layout with a wrong CRC is
 // invalid_check_digit (pixCode.R30, C-SIG-6).
 func GetInfo(value string) (Info, error) {
 	const fn = "pixCode.getInfo"
-	info, crcOK, ok := read(value)
-	if !ok {
-		return Info{}, norm.Fail(brasilinterface.KindInvalidInput, fn, "", "pixCode.R3", "value is not a Pix code")
+	info, rule := read(value)
+	if rule != "" {
+		return Info{}, norm.Fail(brasilinterface.KindInvalidInput, fn, "", rule, "value is not a Pix code")
 	}
-	if !crcOK {
-		return Info{}, norm.Fail(brasilinterface.KindInvalidCheckDigit, fn, "", "pixCode.R30", "CRC does not match")
+	if !crcOK(value) {
+		return Info{}, norm.Fail(brasilinterface.KindInvalidCheckDigit, fn, "", "pixCode.R9", "CRC does not match")
 	}
 	return info, nil
 }
 
 // Build returns the payload of a static code, which has no point of initiation so it can be paid more than
-// once (pixCode.R31, R32). Nothing is trimmed or changed; a bad field is invalid_argument (pixCode.R34).
+// once (pixCode.R31, R32). Nothing is trimmed or changed; a bad field is invalid_argument, named by its rule.
 func Build(input Input) (string, error) {
 	const fn = "pixCode.build"
 	txid := noTxid
@@ -73,8 +78,8 @@ func Build(input Input) (string, error) {
 	if input.Description != nil {
 		pix += tlv("02", *input.Description)
 	}
-	if field, msg := buildFault(input, txid, pix); msg != "" {
-		return "", norm.Fail(brasilinterface.KindInvalidArgument, fn, field, "pixCode.R34", msg)
+	if field, rule := buildFault(input, txid, pix); rule != "" {
+		return "", norm.Fail(brasilinterface.KindInvalidArgument, fn, field, rule, "bad "+field)
 	}
 	body := tlv("00", "01") + tlv("26", pix) + tlv("52", "0000") + tlv("53", "986")
 	if input.Amount != nil {
@@ -85,213 +90,292 @@ func Build(input Input) (string, error) {
 	return body + crc16(body), nil
 }
 
-// buildFault is the first field of a build outside its rule, with its message. Both are "" when none is.
-func buildFault(f Input, txid, pix string) (field, msg string) {
+// buildFault is the first field of a build outside its rule, in the spec's order, with that rule. The template
+// that is too long is named last, on description (R16). Both are "" when none is.
+func buildFault(f Input, txid, pix string) (field, rule string) {
+	if field, rule := partyFault(f); rule != "" {
+		return field, rule
+	}
+	return valueFault(f, txid, pix)
+}
+
+// partyFault is the first fault in the key, the merchant's name and the merchant's city, in that order.
+func partyFault(f Input) (field, rule string) {
 	switch {
 	case !text(f.PixKey, 77) || strings.Contains(f.PixKey, " "):
-		return "pixKey", "bad pixKey"
+		return "pixKey", "pixCode.R33"
+	case !printable(f.MerchantName):
+		return "merchantName", ruleR2
 	case !text(f.MerchantName, 25):
-		return "merchantName", "bad merchantName"
+		return "merchantName", "pixCode.R24"
+	case !printable(f.MerchantCity):
+		return "merchantCity", ruleR2
 	case !text(f.MerchantCity, 15):
-		return "merchantCity", "bad merchantCity"
-	case !optionalOK(f.Amount, isAmount):
-		return "amount", "bad amount"
-	case !isTxid(txid):
-		return "txid", "bad txid"
-	case !optionalOK(f.Description, textOf(72)):
-		return "description", "bad description"
-	case len(pix) > maxTemplate:
-		return "description", "pixKey and description are too long together"
+		return "merchantCity", "pixCode.R25"
 	}
 	return "", ""
 }
 
-// optionalOK is the rule for a field that may be absent.
-func optionalOK(v *string, rule func(string) bool) bool {
-	return v == nil || rule(*v)
+// valueFault is the first fault in the amount, the txid, the description and the template, in that order.
+func valueFault(f Input, txid, pix string) (field, rule string) {
+	switch {
+	case f.Amount != nil && !isAmount(*f.Amount):
+		return "amount", amountRule(*f.Amount)
+	case !isTxid(txid):
+		return "txid", "pixCode.R20"
+	case f.Description != nil && !printable(*f.Description):
+		return fieldDescription, ruleR2
+	case f.Description != nil && !text(*f.Description, 72):
+		return fieldDescription, "pixCode.R15"
+	case len(pix) > maxTemplate:
+		return fieldDescription, "pixCode.R16"
+	}
+	return "", ""
 }
 
-// read reads a payload. ok is false when a shape rule fails, which is every rule but the CRC (pixCode.R30).
-// crcOK says whether the CRC matches the payload.
-func read(value string) (info Info, crcOK, ok bool) {
+// read reads a payload: what it says, or the rule of its first failing check (pixCode.R1 to R27, R35). The checks
+// run in the spec's order, so the first one that fails names the payload. The CRC is GetInfo's check, not this one.
+func read(value string) (info Info, rule string) {
 	payload := norm.Trim(value)
-	if len(payload) > maxChars || !printable(payload) {
-		return Info{}, false, false
+	if rule := textRule(payload); rule != "" {
+		return Info{}, rule
 	}
-	root, ok := readFields(payload)
-	if !ok || !shapeOK(root) {
-		return Info{}, false, false
+	p, rule := layout(payload)
+	if rule != "" {
+		return Info{}, rule
 	}
-	info, ok = codeInfo(root)
-	if !ok {
-		return Info{}, false, false
+	pix, rule := p.check()
+	if rule != "" {
+		return Info{}, rule
 	}
-	cut := max(len(payload)-4, 0)
-	return info, crc16(payload[:cut]) == payload[cut:], true
-}
-
-// codeInfo reads the receiver and the Pix template of a payload whose fixed fields are right (pixCode.R11 to
-// R18, R25 to R26). ok is false when a rule fails.
-func codeInfo(root fields) (Info, bool) {
-	name, _ := root.get("59")
-	city, _ := root.get("60")
-	v62, _ := root.get("62")
-	inner, ok := readFields(v62)
-	if !ok {
-		return Info{}, false
-	}
-	txid, _ := inner.get("05")
-	if !text(name, 25) || !text(city, 15) || txid == "" {
-		return Info{}, false
-	}
-	pix, ok := pixTemplate(root)
-	if !ok || !pixOK(pix) {
-		return Info{}, false
-	}
+	txid, _ := p.sub.get("05")
+	name, _ := p.root.get("59")
+	city, _ := p.root.get("60")
 	return Info{
 		PixKey:       ptr(pix, "01"),
 		Url:          ptr(pix, "25"),
 		Description:  ptr(pix, "02"),
-		Amount:       ptr(root, "54"),
+		Amount:       ptr(p.root, "54"),
 		Txid:         txid,
 		MerchantName: name,
 		MerchantCity: city,
-	}, true
+	}, ""
 }
 
-// shapeOK checks the fields outside the Pix template: the CRC is last, and the fixed fields have their values
-// (pixCode.R6 to R10, R18, R21 to R24, R26, R27).
-func shapeOK(root fields) bool {
-	return len(root) > 0 && root[len(root)-1].id == "63" && root.has("63", isHex) &&
-		fixedOK(root) && rangedOK(root)
+// textRule is the rule of a payload over the cap (R1) or with a character that is not printable (R2).
+func textRule(payload string) string {
+	switch {
+	case utf8.RuneCountInString(payload) > maxChars:
+		return "pixCode.R1"
+	case !printable(payload):
+		return ruleR2
+	}
+	return ""
 }
 
-// fixedOK is the fields with one value (or a fixed length) each.
-func fixedOK(root fields) bool {
-	return root.has("00", equal("01")) &&
-		root.may("01", func(v string) bool { return len(v) == 2 }) &&
-		root.has("52", func(v string) bool { return len(v) == 4 && norm.Digits(v) }) &&
-		root.has("53", equal("986")) &&
-		root.may("54", isAmount) &&
-		root.has("58", equal("BR"))
+// parts are the fields of a payload: the root, the fields of field 62, and the fields of each template.
+type parts struct {
+	root, sub fields
+	templates []fields
 }
 
-// rangedOK is the fields whose length is bounded.
-func rangedOK(root fields) bool {
-	return root.may("61", func(v string) bool { return v != "" }) &&
-		root.has("62", func(v string) bool { return len(v) <= 29 })
-}
-
-// pixOK is the Pix template: a key or a URL, and each field within its length (pixCode.R13 to R17).
-func pixOK(pix fields) bool {
-	_, hasKey := pix.get("01")
-	_, hasURL := pix.get("25")
-	return (hasKey || hasURL) && pix.may("01", textOf(77)) && pix.may("02", textOf(72)) &&
-		pix.may("25", func(v string) bool { return text(v, 77) && !hasScheme(v) })
-}
-
-// templates reads the templates 26 to 51 of a payload. Each one has field 00 (pixCode.R11).
-func templates(root fields) ([]fields, bool) {
-	var out []fields
+// layout reads the root and then each nested field: R3 for a bad root, R4 for a bad nested field.
+func layout(payload string) (res parts, rule string) {
+	root, ok := readFields(payload)
+	if !ok {
+		return parts{}, "pixCode.R3"
+	}
+	p := parts{root: root}
 	for _, f := range root {
-		if !isTemplateID(f.id) {
+		if !nestedID(f.id) {
 			continue
 		}
-		tpl, ok := readFields(f.value)
+		inner, ok := readFields(f.value)
 		if !ok {
-			return nil, false
+			return parts{}, "pixCode.R4"
 		}
-		if _, ok := tpl.get("00"); !ok {
-			return nil, false
-		}
-		out = append(out, tpl)
+		p.add(f.id, inner)
 	}
-	return out, true
+	return p, ""
 }
 
-// isTemplateID is an ID of a template that holds a Pix code, 26 to 51 (pixCode.R4).
-func isTemplateID(id string) bool {
-	return id >= "26" && id <= "51"
+// nestedID reports whether a root field holds fields of its own: a template (26 to 51) or field 62.
+func nestedID(id string) bool {
+	return id == "62" || isTemplateID(id)
 }
 
-// pixTemplate returns the one Pix template, whose GUI is pixGUI ignoring case. Two of them are invalid
-// (pixCode.R11, R12).
-func pixTemplate(root fields) (fields, bool) {
-	all, ok := templates(root)
-	if !ok {
-		return nil, false
+// add keeps the fields of a nested root field: field 62 as sub, a template in order.
+func (p *parts) add(id string, inner fields) {
+	if id == "62" {
+		p.sub = inner
+		return
 	}
+	p.templates = append(p.templates, inner)
+}
+
+// check is the rule the parts break, in the spec's order, and the Pix template they hold.
+func (p parts) check() (tpl fields, rule string) {
+	if rule = rootRule(p.root, p.sub); rule != "" {
+		return nil, rule
+	}
+	tpl, rule = pixRule(p.templates)
+	if rule == "" {
+		rule = rootValues(p.root, p.sub)
+	}
+	if rule == "" && (hasDup(p.sub) || slices.ContainsFunc(p.templates, hasDup)) {
+		rule = "pixCode.R35"
+	}
+	return tpl, rule
+}
+
+// crcOK reports whether the last four characters of the trimmed value are the CRC of the rest (pixCode.R9).
+func crcOK(value string) bool {
+	payload := norm.Trim(value)
+	cut := max(len(payload)-4, 0)
+	return crc16(payload[:cut]) == payload[cut:]
+}
+
+// required are the root fields every payload has (pixCode.R7).
+var required = []string{"00", "52", "53", "58", "59", "60", "62", "63"}
+
+// rootRule is the rule the fixed fields of the root break (R5 to R10): a repeated field, field 00 not 01, a required
+// field or the txid (05, in field 62) missing, or the CRC (63) not last, not four hex digits, or in lower case.
+func rootRule(root, sub fields) string {
+	if hasDup(root) {
+		return "pixCode.R5"
+	}
+	if v, ok := root.get("00"); ok && v != "01" {
+		return "pixCode.R6"
+	}
+	if missingField(root, sub) {
+		return "pixCode.R7"
+	}
+	return crcRule(root)
+}
+
+// missingField reports whether a required field is absent from the root, or the txid is absent from field 62.
+func missingField(root, sub fields) bool {
+	for _, id := range required {
+		if _, ok := root.get(id); !ok {
+			return true
+		}
+	}
+	_, ok := sub.get("05")
+	return !ok
+}
+
+// crcRule is the rule of the CRC, field 63: last, then four hex digits in upper case (R8 to R10).
+func crcRule(root fields) string {
+	if root[len(root)-1].id != "63" {
+		return "pixCode.R8"
+	}
+	crc, _ := root.get("63")
+	switch {
+	case !isHex(crc):
+		return "pixCode.R9"
+	case crc != strings.ToUpper(crc):
+		return "pixCode.R10"
+	}
+	return ""
+}
+
+// pixRule is the Pix template, or the rule the templates break: every template has field 00 and there is one Pix
+// template (R11, R12), and its fields are in range (R13 to R15, R17).
+func pixRule(templates []fields) (tpl fields, rule string) {
+	pix, rule := pixTemplate(templates)
+	if rule != "" {
+		return nil, rule
+	}
+	if rule := pixFieldRule(pix); rule != "" {
+		return nil, rule
+	}
+	return pix, ""
+}
+
+// pixTemplate is the one template with the Pix GUI (R11, R12). A template without field 00 is R11.
+func pixTemplate(templates []fields) (tpl fields, rule string) {
 	var pix []fields
-	for _, t := range all {
-		if gui, _ := t.get("00"); strings.EqualFold(gui, pixGUI) {
+	for _, t := range templates {
+		gui, ok := t.get("00")
+		if !ok {
+			return nil, "pixCode.R11"
+		}
+		if strings.EqualFold(gui, pixGUI) {
 			pix = append(pix, t)
 		}
 	}
-	if len(pix) != 1 {
-		return nil, false
+	switch {
+	case len(pix) == 0:
+		return nil, "pixCode.R11"
+	case len(pix) > 1:
+		return nil, "pixCode.R12"
 	}
-	return pix[0], true
+	return pix[0], ""
 }
 
-// field is one ID, two-digit length and value (pixCode.R3).
-type field struct {
-	id, value string
+// pixFieldRule is the rule the fields of the Pix template break: a key or a URL (R13), then the ranges (R14, R15,
+// R17).
+func pixFieldRule(p fields) string {
+	_, key := p.get("01")
+	_, url := p.get("25")
+	switch {
+	case !key && !url:
+		return "pixCode.R13"
+	case !p.may("01", textOf(77)):
+		return "pixCode.R14"
+	case !p.may("02", textOf(72)):
+		return "pixCode.R15"
+	case !p.may("25", func(v string) bool { return text(v, 77) && !hasScheme(v) }):
+		return "pixCode.R17"
+	}
+	return ""
 }
 
-// fields is the fields of one level, in order.
-type fields []field
+// rootChecks are the fixed fields of the root that hold a value, in order, and the rule each breaks (R23 to R27).
+var rootChecks = []struct {
+	id   string
+	ok   func(string) bool
+	rule string
+}{
+	{"52", func(v string) bool { return len(v) == 4 && norm.Digits(v) }, ruleR23},
+	{"53", equal("986"), ruleR23},
+	{"58", equal("BR"), ruleR23},
+	{"59", textOf(25), "pixCode.R24"},
+	{"60", textOf(15), "pixCode.R25"},
+	{"61", func(v string) bool { return v != "" }, "pixCode.R26"},
+	{"01", func(v string) bool { return len(v) == 2 }, "pixCode.R27"},
+}
 
-// get returns the value of the field with the ID, if it is there.
-func (fs fields) get(id string) (string, bool) {
-	for _, f := range fs {
-		if f.id == id {
-			return f.value, true
+// rootValues is the rule the values of the root break: the txid is not empty and field 62 is at most 29 characters
+// (R18), the amount (R21, R22), then the fixed fields (R23 to R27).
+func rootValues(root, sub fields) string {
+	txid, _ := sub.get("05")
+	v62, _ := root.get("62")
+	if txid == "" || len(v62) > 29 {
+		return "pixCode.R18"
+	}
+	if a, ok := root.get("54"); ok && !isAmount(a) {
+		return amountRule(a)
+	}
+	for _, c := range rootChecks {
+		if !root.may(c.id, c.ok) {
+			return c.rule
 		}
 	}
-	return "", false
+	return ""
 }
 
-// has reports whether the field is there and rule holds for its value.
-func (fs fields) has(id string, rule func(string) bool) bool {
-	v, ok := fs.get(id)
-	return ok && rule(v)
-}
-
-// may reports whether the field is absent, or rule holds for its value.
-func (fs fields) may(id string, rule func(string) bool) bool {
-	v, ok := fs.get(id)
-	return !ok || rule(v)
-}
-
-// readFields reads one level of fields. It fails on a bad layout or a repeated ID (pixCode.R3, R5, R35).
-func readFields(s string) (fields, bool) {
-	var out fields
-	for s != "" {
-		f, rest, ok := nextField(s)
-		if !ok {
-			return nil, false
-		}
-		if _, dup := out.get(f.id); dup {
-			return nil, false
-		}
-		out = append(out, f)
-		s = rest
+// amountRule is the rule of an amount that is not isAmount: R22 for a number written with a sign or a dot, of at
+// most 13 characters, and R21 for any other form (pixCode.R21, R22).
+func amountRule(a string) string {
+	if len(a) <= 13 && amountChars.MatchString(a) {
+		return "pixCode.R22"
 	}
-	return out, true
+	return "pixCode.R21"
 }
 
-// nextField reads the field at the start of s, and returns the rest of s.
-func nextField(s string) (field, string, bool) {
-	if len(s) < 4 || !norm.Digits(s[:4]) {
-		return field{}, "", false
-	}
-	n, _ := strconv.Atoi(s[2:4])
-	rest := s[4:]
-	if len(rest) < n {
-		return field{}, "", false
-	}
-	return field{s[:2], rest[:n]}, rest[n:], true
-}
+// amountChars is an amount as it is written, possibly signed or with decimals (pixCode.R21, R22).
+var amountChars = regexp.MustCompile(`^[+-]?\d+(?:\.\d+)?$`)
 
 // hasScheme reports whether v starts with a scheme and "://", whatever the scheme (pixCode.R17).
 func hasScheme(v string) bool {
@@ -340,13 +424,13 @@ func allAlnum(s string) bool {
 	return true
 }
 
-// isHex is four hex digits, upper case (pixCode.R10).
+// isHex is four hex digits, either case (pixCode.R9). A lower-case one is pixCode.R10.
 func isHex(v string) bool {
 	if len(v) != 4 {
 		return false
 	}
 	for i := range len(v) {
-		if !isDigit(v[i]) && (v[i] < 'A' || v[i] > 'F') {
+		if !isDigit(v[i]) && (v[i]|0x20 < 'a' || v[i]|0x20 > 'f') {
 			return false
 		}
 	}
@@ -393,25 +477,4 @@ func isLetter(c byte) bool {
 
 func isDigit(c byte) bool {
 	return c >= '0' && c <= '9'
-}
-
-// tlv is one field: ID, two-digit length, value (pixCode.R3).
-func tlv(id, value string) string {
-	return fmt.Sprintf("%s%02d%s", id, len(value), value)
-}
-
-// crc16 is CRC-16/CCITT-FALSE as four upper-case hex digits (pixCode.R9).
-func crc16(s string) string {
-	crc := uint16(0xFFFF)
-	for i := range len(s) {
-		crc ^= uint16(s[i]) << 8
-		for range 8 {
-			carry := crc&0x8000 != 0
-			crc <<= 1
-			if carry {
-				crc ^= 0x1021
-			}
-		}
-	}
-	return fmt.Sprintf("%04X", crc)
 }

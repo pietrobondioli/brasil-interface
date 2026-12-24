@@ -33,14 +33,6 @@ PACKAGES = {
 }
 ENTRY_INDENT = 4  # a registry entry's body sits in a block, four spaces in
 SCALARS = {"string": "String", "bool": "bool", "decimal": "String", "date": "String", "uf": "String", "int": "int"}
-# The rule for a text argument that is not text: the domain's id where its library has one, else C-NORM-1 (readText).
-NOT_TEXT_RULE = {
-    "number.convertToWords": "number.R1",
-    "text.capitalize": "text.R5",
-    "text.removeAccents": "text.R5",
-    "currency.parse": "currency.R20",
-    "date.convertToWords": "date.R21",
-}
 
 
 def alias(d: model.Domain) -> str:
@@ -105,11 +97,13 @@ def option_lines(d: model.Domain, f: model.Function, o: model.Option) -> list[st
         return [f"final {name} = o.read('{o.name}', {str(o.default).lower()});"]
     if o.type == "int":
         return [f"final {name} = Duration(seconds: o.read('{o.name}', {o.default}));"]
+    if o.type == "uf":
+        return [f"final {name} = o.read<String?>('{o.name}', null, 'C-NORM-9');"]
     return [f"final {name} = o.read<String?>('{o.name}', null);"]
 
 
 def options_class() -> list[str]:
-    """Return the class the adapters read options from. A null passes only where the type is nullable (C-OPT-2)."""
+    """Return the class the adapters read options from. A null means that it is absent (C-OPT-2)."""
     return [
         "/// The options of one request, for the function [fn].",
         "final class Options {",
@@ -122,12 +116,12 @@ def options_class() -> list[str]:
         "  /// The JSON object of the request.",
         "  final Map<String, Object?> values;",
         "",
-        "  /// The option [key], or [fallback] when the request leaves it out. A value",
-        "  /// of another type is `invalid_argument`.",
-        "  T read<T>(String key, T fallback) {",
-        "    final value = values.containsKey(key) ? values[key] : fallback;",
+        "  /// The option [key], or [fallback] when it is left out or null. A value of",
+        "  /// another type is `invalid_argument` with [rule].",
+        "  T read<T>(String key, T fallback, [String rule = 'C-OPT-2']) {",
+        "    final value = values[key] ?? fallback;",
         "    if (value is T) return value;",
-        "    throw badArgument(fn, key, 'C-OPT-2', 'option $key has the wrong type');",
+        "    throw badArgument(fn, key, rule, 'option $key has the wrong type');",
         "  }",
         "}",
         "",
@@ -138,37 +132,79 @@ def argument_lines(fn: str, p: model.Param, i: int) -> list[str]:
     """Return the statement that reads argument i into `arg<i>`: its own name could hide an import, as `date` does."""
     record = model.record_name(p["type"])
     if record is not None:
-        return [f"final arg{i} = _{names.camel(record)}(a[{i}]! as Map<String, Object?>, '{fn}');"]
-    if SCALARS[p["type"]] == "String":
-        rule = [f"rule: '{NOT_TEXT_RULE[fn]}'"] if fn in NOT_TEXT_RULE else []
-        return fit(
-            f"final arg{i} = readText(", ["a", str(i), f"'{fn}'", f"'{p['name']}'", *rule], ");", WIDTH - ENTRY_INDENT
-        )
-    return [f"final arg{i} = a[{i}]! as {SCALARS[p['type']]};"]
+        return [f"final arg{i} = _{names.camel(record)}(a[{i}], '{fn}');"]
+    if p["type"] == "int":
+        return [f"final arg{i} = readInt(a[{i}]);"]
+    return [f"final arg{i} = {'readUf' if p['name'] == 'uf' else 'readText'}(a, {i});"]
 
 
-def text_helper(p: Package) -> list[str]:
-    """Return the reader of a text argument: a missing one, or one that is not a string, is invalid_input (C-NORM-1)."""
+def int_helper() -> list[str]:
+    """Return the reader of an int argument, which a JSON number may write as 2.0 or 1e20 (DEC-336)."""
     return [
-        "/// Argument [i] of [fn] as text. A missing argument, or one that is not a",
-        "/// string, is `invalid_input` before the call (C-NORM-1). A predicate checks",
-        "/// its value's type first and answers `false` (C-SIG-1).",
-        "String readText(",
-        "  List<Object?> a,",
-        "  int i,",
-        "  String fn,",
-        "  String field, {",
-        "  String rule = 'C-NORM-1',",
-        "}) {",
-        "  final value = i < a.length ? a[i] : null;",
-        "  if (value is String) return value;",
-        f"  throw {p.error}(",
-        "    ErrorKind.invalidInput,",
-        "    fn,",
-        "    '$fn: $field is not text',",
-        "    rule: rule,",
-        "    field: field,",
-        "  );",
+        "/// A JSON number as an int. A whole number written `2.0` or `1e20` is one",
+        "/// too, held at the ends of the int range. Any other value is -1, which no",
+        "/// function takes, so the library's own rule answers (DEC-336).",
+        "int readInt(Object? value) => switch (value) {",
+        "  final int whole => whole,",
+        "  final double real when real == real.truncateToDouble() => real.toInt(),",
+        "  _ => -1,",
+        "};",
+        "",
+    ]
+
+
+def text_helper() -> list[str]:
+    """Return the reader of a text argument, and the exception of one that is not text."""
+    return [
+        "/// Argument [index] is not text, which a Dart `String` cannot hold (C-NORM-1).",
+        "final class NotText implements Exception {",
+        "  /// Creates the refusal of argument [index].",
+        "  const new(this.index);",
+        "",
+        "  /// The position of the argument.",
+        "  final int index;",
+        "",
+        "  @override",
+        "  String toString() => 'not representable: argument $index is a String in Dart';",
+        "}",
+        "",
+        "/// Argument [i] as text, or [NotText].",
+        "String readText(List<Object?> a, int i) {",
+        "  final value = a[i];",
+        "  return value is String ? value : throw NotText(i);",
+        "}",
+        "",
+    ]
+
+
+def uf_helper() -> list[str]:
+    """Return the reader of a UF argument, which is a choice from a list: one that is not text is a wrong choice."""
+    return [
+        "/// Argument [i], a UF. One that is not text is the empty text, so the library",
+        "/// refuses it by its own rule (DEC-333).",
+        "String readUf(List<Object?> a, int i) {",
+        "  final value = a[i];",
+        "  return value is String ? value : '';",
+        "}",
+        "",
+    ]
+
+
+def record_helpers() -> list[str]:
+    """Return the readers of a record argument and its fields. The one record argument is PixCodeInput (pixCode.R34)."""
+    return [
+        "/// A record argument of [fn]. One that is not an object is `pixCode.R34`.",
+        "Map<String, Object?> readRecord(Object? value, String fn) =>",
+        "    value is Map<String, Object?>",
+        "    ? value",
+        "    : throw badArgument(fn, 'fields', 'pixCode.R34', 'not an object');",
+        "",
+        "/// Field [key] of a record argument of [fn]. One that is not a [T] is",
+        "/// `pixCode.R34`: missing or null when it is required, or not text.",
+        "T readField<T>(Map<String, Object?> r, String key, String fn) {",
+        "  final value = r[key];",
+        "  if (value is T) return value;",
+        "  throw badArgument(fn, key, 'pixCode.R34', 'bad $key');",
         "}",
         "",
     ]
@@ -192,11 +228,7 @@ def registry_entry(p: Package, d: model.Domain, f: model.Function) -> list[str]:
     """Return one map entry: a statement per argument and option, then the call."""
     read_args = [line for i, x in enumerate(f.params) for line in argument_lines(f.id, x, i)]
     read_opts = [line for o in f.options for line in option_lines(d, f, o)]
-    if f.kind == "predicate" and f.params and SCALARS.get(f.params[0]["type"]) == "String":
-        # C-SIG-1: a predicate answers false for a value that is not a string, after its option checks (C-SIG-12)
-        lines = [*read_opts, "if (a.isNotEmpty && a[0] is! String) return false;", *read_args]
-    else:
-        lines = [*read_args, *read_opts]
+    lines = [*read_opts, *read_args]  # C-SIG-12
     args = [f"arg{i}" for i in range(len(f.params))] + [
         f"{names.camel(o.name)}: {names.camel(o.name)}" for o in f.options
     ]
@@ -219,27 +251,28 @@ def area_var(d: model.Domain) -> str:
     return names.camel(d.id)
 
 
-def declared_area(d: model.Domain) -> list[str]:
-    """Return the table of the option names each function of one domain declares (C-OPT-1), sorted by function id."""
-    head = f"const Map<String, List<String>> {area_var(d)}Declared = {{"
+def names_area(doc: str, name: str, lists: dict[str, list[str]]) -> list[str]:
+    """Return a table of a list of names for each function of one domain, sorted by function id."""
+    head = f"const Map<String, List<String>> {name} = {{"
     # dart format keeps one entry on the line of its map, unless its list of names is not empty
-    if len(d.functions) == 1 and not d.functions[0].options:
-        f = d.functions[0]
-        one = f"{head}'{f.id}': [{', '.join(literal(n) for n in sorted(o.name for o in f.options))}]}};"
+    if [*lists.values()] == [[]]:
+        one = f"{head}'{next(iter(lists))}': []}};"
         if len(one) <= WIDTH:
-            return ["/// The option names each function declares (C-OPT-1).", one, ""]
-    rows = [
-        line
-        for f in sorted(d.functions, key=lambda f: f.id)
-        for line in fit(f"  '{f.id}': [", [literal(n) for n in sorted(o.name for o in f.options)], "],")
-    ]
-    return [
-        "/// The option names each function declares (C-OPT-1).",
-        head,
-        *rows,
-        "};",
-        "",
-    ]
+            return [doc, one, ""]
+    rows = [line for fn in sorted(lists) for line in fit(f"  '{fn}': [", [literal(n) for n in lists[fn]], "],")]
+    return [doc, head, *rows, "};", ""]
+
+
+def declared_area(d: model.Domain) -> list[str]:
+    """Return the table of the option names each function of one domain declares (C-OPT-1)."""
+    lists = {f.id: sorted(o.name for o in f.options) for f in d.functions}
+    return names_area("/// The option names each function declares (C-OPT-1).", f"{area_var(d)}Declared", lists)
+
+
+def params_area(d: model.Domain) -> list[str]:
+    """Return the table of the arguments of each function of one domain, in order."""
+    lists = {f.id: [x["name"] for x in f.params] for f in d.functions}
+    return names_area("/// The arguments of each function, in order.", f"{area_var(d)}Params", lists)
 
 
 def json_helper(d: model.Domain, record: str) -> list[str]:
@@ -275,13 +308,10 @@ def record_helper(d: model.Domain, record: str) -> list[str]:
         "    }",
         "  }",
     ]
-    fields = [
-        f"{names.camel(k)}: r['{k}']{'!' if model.inner(t, 'optional') is None else ''} as {dart_type(d, t)}"
-        for k, t in d.types[record].items()
-    ]
+    fields = [f"{names.camel(k)}: readField(r, '{k}', fn)" for k in d.types[record]]
     typ = f"{alias(d)}.{record}"
-    head = f"{typ} _{names.camel(record)}(Map<String, Object?> r, String fn) {{"
-    return [head, *const, *check, *fit(f"  return {typ}(", fields, ");"), "}", ""]
+    head = f"{typ} _{names.camel(record)}(Object? value, String fn) {{"
+    return [head, "  final r = readRecord(value, fn);", *const, *check, *fit(f"  return {typ}(", fields, ");"), "}", ""]
 
 
 def imports(p: Package, domains: list[model.Domain]) -> list[str]:
@@ -299,8 +329,15 @@ def registry(p: Package, domains: list[model.Domain]) -> str:
     )
     result = "Future<Object?>" if p.is_async else "Object?"
     typedef = fit(f"typedef Entry = {result} Function(", ["List<Object?> a", "Options o"], ");")
-    # one text reader for every area, so its error path is one piece of code to cover
-    texts = any(SCALARS.get(x["type"]) == "String" for d in domains for f in d.functions for x in f.params)
+    params = [x for d in domains for f in d.functions for x in f.params]
+    types = {x["type"] for x in params}
+    # one reader of each sort for every area, so its paths are one piece of code to cover
+    helpers = [
+        *(text_helper() if any(SCALARS.get(t) == "String" for t in types) else []),
+        *(uf_helper() if any(x["name"] == "uf" for x in params) else []),
+        *(int_helper() if "int" in types else []),
+        *(record_helpers() if any(model.record_name(t) for t in types) else []),
+    ]
     return "\n".join(
         [
             f"// {model.HEADER}",
@@ -314,7 +351,10 @@ def registry(p: Package, domains: list[model.Domain]) -> str:
             "/// rejects any other key.",
             *fit("const Map<String, List<String>> declared = {", [f"...{area_var(d)}Declared" for d in domains], "};"),
             "",
-            *(text_helper(p) if texts else []),
+            "/// The arguments of each function, in order.",
+            *fit("const Map<String, List<String>> params = {", [f"...{area_var(d)}Params" for d in domains], "};"),
+            "",
+            *helpers,
             "/// Every public function by id, as the eval program dispatches it.",
             *fit("final Map<String, Entry> registry = {", [f"...{area_var(d)}Entries" for d in domains], "};"),
             "",
@@ -342,6 +382,7 @@ def registry_area(p: Package, d: model.Domain) -> str:
             *sorted(head),
             "",
             *declared_area(d),
+            *params_area(d),
             *helpers,
             f"/// The entries of {d.id}, by function id.",
             f"final Map<String, Entry> {area_var(d)}Entries = {{",

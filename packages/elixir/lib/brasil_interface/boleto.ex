@@ -45,8 +45,9 @@ defmodule BrasilInterface.Boleto do
   end
 
   @separators ".- "
-  @shape ~r/\A(?:8[0-9][6-9][0-9]{41}(?:[0-9]{4})?|[0-79][0-9]{43}(?:[0-9]{3})?)\z/
-  @barcode ~r/\A[0-9]{44}\z/
+  @shape ~r/\A[0-9]{44}(?:[0-9]{3,4})?\z/
+  @steps symbol: "boleto.R2", alphabet: "boleto.R2", length: "boleto.R1", chars: "0-9"
+  @barcode_length 44
   @bank_line 47
   @slip_line 48
   @bank_fields [{0, 10}, {10, 21}, {21, 32}]
@@ -69,12 +70,16 @@ defmodule BrasilInterface.Boleto do
 
   @doc "Whether `value` is a boleto or payment line whose check digits match (boleto.R4 to R12)."
   @spec valid?(String.t()) :: boolean()
-  def valid?(value), do: match?({:ok, %{digits_ok: true}}, read(value))
+  def valid?(value) do
+    case canonical("boleto.isValid", value) do
+      {:ok, s} -> is_nil(kind_rule(s)) and is_nil(wrong_digit_rule(s))
+      {:error, _error} -> false
+    end
+  end
 
   @doc "The 44-digit barcode of a value (boleto.R15). No check digit is checked."
   @spec parse(String.t()) :: {:ok, String.t()} | {:error, Error.t()}
-  def parse(value),
-    do: Normalise.canonical("boleto.parse", value, @separators, @barcode, "boleto.R15")
+  def parse(value), do: barcode("boleto.parse", value)
 
   @doc "Like `parse/1`, raising on error."
   @spec parse!(String.t()) :: String.t()
@@ -87,8 +92,7 @@ defmodule BrasilInterface.Boleto do
   @doc "The masked digitable line of a 44-digit barcode (boleto.R24, R25). Checks the shape only, not the check digits."
   @spec format(String.t()) :: {:ok, String.t()} | {:error, Error.t()}
   def format(value) do
-    with {:ok, s} <-
-           Normalise.canonical("boleto.format", value, @separators, @barcode, "boleto.R15"),
+    with {:ok, s} <- barcode("boleto.format", value),
          :ok <- arrecadacao_identifier(s) do
       {:ok, ld_of(s)}
     end
@@ -117,9 +121,10 @@ defmodule BrasilInterface.Boleto do
   def get_info(value, opts \\ []) do
     with {:ok, %{as_of: as_of}} <- Options.take("boleto.getInfo", opts, as_of: {:any, nil}),
          {:ok, from} <- window_start(as_of),
-         {:ok, reading} <- readable(value),
-         :ok <- check_digits(reading) do
-      info(reading.barcode, from)
+         {:ok, s} <- canonical("boleto.getInfo", value),
+         :ok <- kind(s),
+         :ok <- check_digits(s) do
+      info(barcode_of(s), from)
     end
   end
 
@@ -131,54 +136,88 @@ defmodule BrasilInterface.Boleto do
     |> Error.unwrap!()
   end
 
-  # The barcode of a value and whether its check digits match (boleto.R4 to R10).
-  defp read(value) do
-    case Normalise.canonical("boleto.isValid", value, @separators, @shape, "boleto.R1") do
-      {:ok, s} -> {:ok, reading(s)}
-      {:error, _error} -> {:error, :shape}
+  defp canonical(function, value),
+    do: Normalise.canonical(function, value, @separators, @shape, "boleto.R1", @steps)
+
+  # The 44-digit barcode of a value. A payment line (47 or 48 digits) is R15.
+  defp barcode(function, value) do
+    with {:ok, s} <- canonical(function, value) do
+      if byte_size(s) == @barcode_length,
+        do: {:ok, s},
+        else:
+          {:error,
+           Error.new(
+             :invalid_input,
+             function,
+             "#{function}: value is a payment line, not a barcode",
+             "boleto.R15"
+           )}
     end
   end
 
-  defp readable(value) do
-    case read(value) do
-      {:ok, reading} ->
-        {:ok, reading}
+  # The rule of a length or an identifier that does not fit its kind (R3, R8), or nil.
+  defp kind_rule(s) do
+    slip = String.starts_with?(s, "8")
 
-      {:error, :shape} ->
-        fail(:invalid_input, "boleto.R14", "value is not a barcode or a payment line")
+    cond do
+      byte_size(s) == if(slip, do: @bank_line, else: @slip_line) -> "boleto.R3"
+      slip and String.at(s, 2) not in ~w(6 7 8 9) -> "boleto.R8"
+      true -> nil
     end
   end
 
-  defp check_digits(%{digits_ok: true}), do: :ok
+  defp kind(s) do
+    case kind_rule(s) do
+      nil -> :ok
+      rule -> fail(:invalid_input, rule, "value is not a barcode or a payment line")
+    end
+  end
 
-  defp check_digits(_reading),
-    do: fail(:invalid_check_digit, "boleto.R14", "check digits do not match")
+  defp check_digits(s) do
+    case wrong_digit_rule(s) do
+      nil -> :ok
+      rule -> fail(:invalid_check_digit, rule, "check digits do not match")
+    end
+  end
 
-  defp reading(s) do
+  # The rule of the first check digit that is wrong, or nil. A bancario has its DAC (R4), then the
+  # three fields of a bank line (R5). An arrecadacao has its general digit (R9), then its blocks (R10).
+  defp wrong_digit_rule(s) do
     barcode = barcode_of(s)
-    if String.starts_with?(s, "8"), do: slip_reading(s, barcode), else: bank_reading(s, barcode)
+
+    if String.starts_with?(s, "8"),
+      do: slip_wrong_digit(s, barcode),
+      else: bank_wrong_digit(s, barcode)
   end
 
-  defp bank_reading(s, barcode) do
+  defp bank_wrong_digit(s, barcode) do
     fields = if byte_size(s) == @bank_line, do: Enum.map(@bank_fields, &slice(s, &1)), else: []
 
-    digits_ok =
-      bank_dac(without_digit(barcode, 4)) == Digits.value_at(barcode, 4) and
-        parts_ok?(fields, &mod10/1)
-
-    %{barcode: barcode, digits_ok: digits_ok}
+    cond do
+      bank_dac(without_digit(barcode, 4)) != Digits.value_at(barcode, 4) -> "boleto.R4"
+      parts_ok?(fields, &mod10/1) -> nil
+      true -> "boleto.R5"
+    end
   end
 
-  defp slip_reading(s, barcode) do
+  defp slip_wrong_digit(s, barcode) do
     blocks =
       if byte_size(s) == @slip_line,
         do: Enum.map(@slip_blocks, &slice(s, {&1, &1 + 12})),
         else: []
 
     check = block_check(s)
-    rest = without_digit(barcode, 3)
-    digits_ok = check.(rest) == Digits.value_at(barcode, 3) and parts_ok?(blocks, check)
-    %{barcode: barcode, digits_ok: digits_ok}
+
+    expected =
+      barcode
+      |> without_digit(3)
+      |> check.()
+
+    cond do
+      expected != Digits.value_at(barcode, 3) -> "boleto.R9"
+      parts_ok?(blocks, check) -> nil
+      true -> "boleto.R10"
+    end
   end
 
   # The 44 digits of the barcode behind a line, or the barcode itself (R6, R10).
@@ -372,7 +411,7 @@ defmodule BrasilInterface.Boleto do
 
   defp window_start(as_of) do
     case IsoDate.parse_day(as_of) do
-      nil -> bad_as_of("boleto.R23", "asOf is not an ISO date")
+      nil -> bad_as_of("C-OPT-2", "asOf is not an ISO date")
       day -> {:ok, day - div(@cycle, 2) + 1}
     end
   end

@@ -5,22 +5,27 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "ibge.listStates": {
+    params: 0,
     options: ["baseUrl", "timeout", "userAgent"],
     call: (_a, o) => ibge.listStates(o as ClientOptions),
   },
   "ibge.listRegions": {
+    params: 0,
     options: ["baseUrl", "timeout", "userAgent"],
     call: (_a, o) => ibge.listRegions(o as ClientOptions),
   },
   "ibge.listMunicipalities": {
+    params: 1,
     options: ["baseUrl", "timeout", "userAgent"],
     call: (a, o) => ibge.listMunicipalities(a[0] as string, o as ClientOptions),
   },
   "ibge.getMunicipality": {
+    params: 1,
     options: ["baseUrl", "timeout", "userAgent"],
     call: (a, o) => ibge.getMunicipality(a[0] as string, o as ClientOptions),
   },
   "ibge.getCnae": {
+    params: 1,
     options: ["baseUrl", "timeout", "userAgent"],
     call: (a, o) => ibge.getCnae(a[0] as string, o as ClientOptions),
   },

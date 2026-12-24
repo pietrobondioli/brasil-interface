@@ -26,6 +26,7 @@ defmodule BrasilInterface.Cid10 do
 
   @separators ". "
   @shape ~r/\A[A-Z][0-9]{2}[0-9]?\z/
+  @steps symbol: "cid10.R2", alphabet: "cid10.R1", length: "cid10.R1", chars: "0-9A-Z", size: 4
 
   @doc "Whether `value` is a code of the CID-10 list (cid10.R1 to R3). A bad value gives `false`."
   @spec valid?(term()) :: boolean()
@@ -83,13 +84,7 @@ defmodule BrasilInterface.Cid10 do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, @shape, &rule/1)
-
-  # C-ERR-3: a character that is neither a letter nor a number is cid10.R2. Otherwise the alphabet or
-  # the length is wrong: cid10.R1.
-  defp rule(shape) do
-    if is_binary(shape) and shape =~ ~r/[^\p{L}\p{N}]/u, do: "cid10.R2", else: "cid10.R1"
-  end
+    do: Normalise.canonical(function, value, @separators, @shape, "cid10.R1", @steps)
 
   defp dotted(<<head::binary-size(3), last::binary-size(1)>>), do: head <> "." <> last
   defp dotted(s), do: s

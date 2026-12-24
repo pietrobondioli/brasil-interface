@@ -4,18 +4,22 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "suframa.isValid": {
+    params: 1,
     options: [],
     call: (a) => suframa.isValid(a[0] as string),
   },
   "suframa.format": {
+    params: 1,
     options: [],
     call: (a) => suframa.format(a[0] as string),
   },
   "suframa.parse": {
+    params: 1,
     options: [],
     call: (a) => suframa.parse(a[0] as string),
   },
   "suframa.generate": {
+    params: 0,
     options: [],
     call: () => suframa.generate(),
   },

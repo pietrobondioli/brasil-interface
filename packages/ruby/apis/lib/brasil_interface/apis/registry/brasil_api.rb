@@ -5,17 +5,17 @@
 module BrasilInterface
   module Apis
     REGISTRY.merge!({
-      "brasilApi.cnpj" => [->(args, opts) { BrasilApi.public_send(:cnpj, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.banks" => [->(_args, opts) { BrasilApi.public_send(:banks, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.ddd" => [->(args, opts) { BrasilApi.public_send(:ddd, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.holidays" => [->(args, opts) { BrasilApi.public_send(:holidays, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.fipe" => [->(_args, opts) { BrasilApi.public_send(:fipe, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.isbn" => [->(args, opts) { BrasilApi.public_send(:isbn, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.ncm" => [->(args, opts) { BrasilApi.public_send(:ncm, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.pixParticipants" => [->(_args, opts) { BrasilApi.public_send(:pix_participants, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.registroBrAvailability" => [->(args, opts) { BrasilApi.public_send(:registro_br_availability, *args, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.rates" => [->(_args, opts) { BrasilApi.public_send(:rates, **opts) }, %w[baseUrl timeout userAgent]],
-      "brasilApi.cptec" => [->(args, opts) { BrasilApi.public_send(:cptec, *args, **opts) }, %w[baseUrl timeout userAgent]]
+      "brasilApi.cnpj" => [->(args, opts) { BrasilApi.public_send(:cnpj, *args, **opts) }, 1, %w[baseUrl timeout userAgent]],
+      "brasilApi.banks" => [->(_args, opts) { BrasilApi.public_send(:banks, **opts) }, 0, %w[baseUrl timeout userAgent]],
+      "brasilApi.ddd" => [->(args, opts) { BrasilApi.public_send(:ddd, *args, **opts) }, 1, %w[baseUrl timeout userAgent]],
+      "brasilApi.holidays" => [->(args, opts) { BrasilApi.public_send(:holidays, *args, **opts) }, 1, %w[baseUrl timeout userAgent]],
+      "brasilApi.fipe" => [->(_args, opts) { BrasilApi.public_send(:fipe, **opts) }, 0, %w[baseUrl timeout userAgent]],
+      "brasilApi.isbn" => [->(args, opts) { BrasilApi.public_send(:isbn, *args, **opts) }, 1, %w[baseUrl timeout userAgent]],
+      "brasilApi.ncm" => [->(args, opts) { BrasilApi.public_send(:ncm, *args, **opts) }, 1, %w[baseUrl timeout userAgent]],
+      "brasilApi.pixParticipants" => [->(_args, opts) { BrasilApi.public_send(:pix_participants, **opts) }, 0, %w[baseUrl timeout userAgent]],
+      "brasilApi.registroBrAvailability" => [->(args, opts) { BrasilApi.public_send(:registro_br_availability, *args, **opts) }, 1, %w[baseUrl timeout userAgent]],
+      "brasilApi.rates" => [->(_args, opts) { BrasilApi.public_send(:rates, **opts) }, 0, %w[baseUrl timeout userAgent]],
+      "brasilApi.cptec" => [->(args, opts) { BrasilApi.public_send(:cptec, *args, **opts) }, 1, %w[baseUrl timeout userAgent]]
     })
   end
 end

@@ -18,6 +18,12 @@ final Shape _shape = Shape(
   separators: '- ',
   upper: false,
   pattern: RegExp(r'^[0-9]{13}$'),
+  steps: const Steps(
+    symbol: 'isbn.R2',
+    alphabet: 'isbn.R2',
+    length: 'isbn.R1',
+    chars: _digits,
+  ),
 );
 
 /// The parts of a valid ISBN-13, as [getInfo] gives them.
@@ -71,8 +77,7 @@ String _checked(String fn, String value) {
 
 /// The canonical digits. A character that is neither a digit nor a separator
 /// breaks isbn.R2; the length, a value over the cap, breaks isbn.R1.
-String _shaped(String fn, String value) =>
-    canonicalOrRefuseChar(fn, value, _shape, _digits, 'isbn.R2');
+String _shaped(String fn, String value) => canonicalOrThrow(fn, value, _shape);
 
 /// The canonical form, prefix and check digit of an ISBN-13. Throws
 /// `invalid_input` for a wrong shape or a prefix other than 978 or 979

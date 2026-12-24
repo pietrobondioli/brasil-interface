@@ -20,6 +20,13 @@ final class GeneratedNfseKey {
           Map.entry("nfseKey.isValid", Set.of()),
           Map.entry("nfseKey.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("nfseKey.getInfo", List.of("value")),
+          Map.entry("nfseKey.isValid", List.of("value")),
+          Map.entry("nfseKey.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "nfseKey.isValid" -> nfseKeyIsValid(args);

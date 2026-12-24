@@ -4,10 +4,12 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "text.capitalize": {
+    params: 1,
     options: [],
     call: (a) => text.capitalize(a[0] as string),
   },
   "text.removeAccents": {
+    params: 1,
     options: [],
     call: (a) => text.removeAccents(a[0] as string),
   },

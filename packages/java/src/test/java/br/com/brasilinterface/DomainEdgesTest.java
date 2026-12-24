@@ -111,6 +111,12 @@ class DomainEdgesTest {
     assertThrows(
         BrasilInterfaceException.class,
         () -> build.apply(input("k", "A", "B", null, Optional.empty(), Optional.empty())));
+    assertThrows(
+        BrasilInterfaceException.class,
+        () -> build.apply(input("k", "A", "B", Optional.empty(), null, Optional.empty())));
+    assertThrows(
+        BrasilInterfaceException.class,
+        () -> build.apply(input("k", "A", "B", Optional.empty(), Optional.empty(), null)));
   }
 
   @Test
@@ -327,6 +333,48 @@ class DomainEdgesTest {
     assertEquals(
         ErrorKind.INVALID_ARGUMENT,
         assertThrows(BrasilInterfaceException.class, () -> PixCode.build(bad)).getKind());
+  }
+
+  @Test
+  void pixAmountFormAndNumberHaveTheirOwnRules() {
+    assertEquals("pixCode.R22", buildRule("12.345"));
+    assertEquals("pixCode.R21", buildRule("1234567890123.45"));
+    assertEquals("pixCode.R21", buildRule("1,00"));
+  }
+
+  @Test
+  void pixTxidAndTemplate62LengthIsR18() {
+    String base =
+        "00020126330014br.gov.bcb.pix0111123456789015204000053039865802BR5910YZLUGMXMGA"
+            + "6009SAO PAULO";
+    // An empty txid (05 with no value).
+    assertEquals(
+        "pixCode.R18",
+        assertThrows(
+                BrasilInterfaceException.class,
+                () -> PixCode.getInfo(base + "62040500" + "6304EF7D"))
+            .getRule());
+    // Template 62 longer than 29 characters, with a valid sub-field after 05.
+    assertEquals(
+        "pixCode.R18",
+        assertThrows(
+                BrasilInterfaceException.class,
+                () ->
+                    PixCode.getInfo(
+                        base + "6231" + "0503***" + "5020" + "x".repeat(20) + "6304EF7D"))
+            .getRule());
+  }
+
+  private static String buildRule(String amount) {
+    PixCode.PixCodeInput fields =
+        new PixCode.PixCodeInput(
+            "12345678901",
+            "LOJA",
+            "SAO PAULO",
+            Optional.of(amount),
+            Optional.empty(),
+            Optional.empty());
+    return assertThrows(BrasilInterfaceException.class, () -> PixCode.build(fields)).getRule();
   }
 
   /** A PixCodeInput with the given components, null ones included, which NullAway would refuse. */

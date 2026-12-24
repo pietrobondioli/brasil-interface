@@ -4,10 +4,10 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "cpf.isValid" => [->(args, _opts) { Cpf.public_send(:valid?, *args) }, %w[]],
-    "cpf.format" => [->(args, opts) { Cpf.public_send(:format, *args, **opts) }, %w[obfuscate]],
-    "cpf.parse" => [->(args, _opts) { Cpf.public_send(:parse, *args) }, %w[]],
-    "cpf.generate" => [->(_args, opts) { Cpf.public_send(:generate, **opts) }, %w[formatted]],
-    "cpf.getInfo" => [->(args, _opts) { Cpf.public_send(:get_info, *args) }, %w[]]
+    "cpf.isValid" => [->(args, _opts) { Cpf.public_send(:valid?, *args) }, 1, %w[]],
+    "cpf.format" => [->(args, opts) { Cpf.public_send(:format, *args, **opts) }, 1, %w[obfuscate]],
+    "cpf.parse" => [->(args, _opts) { Cpf.public_send(:parse, *args) }, 1, %w[]],
+    "cpf.generate" => [->(_args, opts) { Cpf.public_send(:generate, **opts) }, 0, %w[formatted]],
+    "cpf.getInfo" => [->(args, _opts) { Cpf.public_send(:get_info, *args) }, 1, %w[]]
   })
 end

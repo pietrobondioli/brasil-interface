@@ -30,4 +30,8 @@ func init() {
 		"text.capitalize":    {},
 		"text.removeAccents": {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"text.capitalize":    {"value"},
+		"text.removeAccents": {"value"},
+	})
 }

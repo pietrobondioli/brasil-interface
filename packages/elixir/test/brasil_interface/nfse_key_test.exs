@@ -56,7 +56,7 @@ defmodule BrasilInterface.NfseKeyTest do
 
     assert {:error, %Error{kind: :invalid_input, rule: "nfseKey.R2"}} = NfseKey.parse(dash)
     assert {:error, %Error{kind: :invalid_input, rule: "nfseKey.R4"}} = NfseKey.parse(letter)
-    assert {:error, %Error{kind: :invalid_input, rule: "nfseKey.R4"}} = NfseKey.parse(accented)
+    assert {:error, %Error{kind: :invalid_input, rule: "nfseKey.R2"}} = NfseKey.parse(accented)
     assert {:error, %Error{kind: :invalid_input, rule: "nfseKey.R1"}} = NfseKey.parse(nil)
     assert {:error, %Error{kind: :invalid_input, rule: "nfseKey.R1"}} = NfseKey.parse(<<0xFF>>)
     assert {:error, %Error{kind: :invalid_input, rule: "nfseKey.R5"}} = NfseKey.parse(bad_kind)

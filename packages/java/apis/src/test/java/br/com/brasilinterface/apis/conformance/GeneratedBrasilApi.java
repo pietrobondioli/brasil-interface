@@ -28,6 +28,21 @@ final class GeneratedBrasilApi {
           Map.entry("brasilApi.rates", Set.of("baseUrl", "timeout", "userAgent")),
           Map.entry("brasilApi.registroBrAvailability", Set.of("baseUrl", "timeout", "userAgent")));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("brasilApi.banks", List.of()),
+          Map.entry("brasilApi.cnpj", List.of("cnpj")),
+          Map.entry("brasilApi.cptec", List.of("cityId")),
+          Map.entry("brasilApi.ddd", List.of("ddd")),
+          Map.entry("brasilApi.fipe", List.of()),
+          Map.entry("brasilApi.holidays", List.of("year")),
+          Map.entry("brasilApi.isbn", List.of("isbn")),
+          Map.entry("brasilApi.ncm", List.of("code")),
+          Map.entry("brasilApi.pixParticipants", List.of()),
+          Map.entry("brasilApi.rates", List.of()),
+          Map.entry("brasilApi.registroBrAvailability", List.of("domain")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "brasilApi.cnpj" -> brasilApiCnpj(args, o);
@@ -46,8 +61,8 @@ final class GeneratedBrasilApi {
   }
 
   private static @Nullable Object brasilApiCnpj(List<?> args, Map<?, ?> o) {
-    var cnpj = Adapter.text(args, 0);
     var options = Adapter.clientOptions("brasilApi.cnpj", o);
+    var cnpj = Adapter.text(args, 0);
     var result = BrasilApi.cnpj(cnpj, options);
     return cnpjInfoJson(result);
   }
@@ -59,15 +74,15 @@ final class GeneratedBrasilApi {
   }
 
   private static @Nullable Object brasilApiDdd(List<?> args, Map<?, ?> o) {
-    var ddd = Adapter.text(args, 0);
     var options = Adapter.clientOptions("brasilApi.ddd", o);
+    var ddd = Adapter.text(args, 0);
     var result = BrasilApi.ddd(ddd, options);
     return Adapter.orNull(result.map(GeneratedBrasilApi::dddInfoJson));
   }
 
   private static @Nullable Object brasilApiHolidays(List<?> args, Map<?, ?> o) {
-    var year = Adapter.number(args, 0);
     var options = Adapter.clientOptions("brasilApi.holidays", o);
+    var year = Adapter.number(args, 0);
     var result = BrasilApi.holidays(year, options);
     return result.stream().map(GeneratedBrasilApi::holidayJson).toList();
   }
@@ -79,15 +94,15 @@ final class GeneratedBrasilApi {
   }
 
   private static @Nullable Object brasilApiIsbn(List<?> args, Map<?, ?> o) {
-    var isbn = Adapter.text(args, 0);
     var options = Adapter.clientOptions("brasilApi.isbn", o);
+    var isbn = Adapter.text(args, 0);
     var result = BrasilApi.isbn(isbn, options);
     return isbnBookJson(result);
   }
 
   private static @Nullable Object brasilApiNcm(List<?> args, Map<?, ?> o) {
-    var code = Adapter.text(args, 0);
     var options = Adapter.clientOptions("brasilApi.ncm", o);
+    var code = Adapter.text(args, 0);
     var result = BrasilApi.ncm(code, options);
     return Adapter.orNull(result.map(GeneratedBrasilApi::ncmCodeJson));
   }
@@ -99,8 +114,8 @@ final class GeneratedBrasilApi {
   }
 
   private static @Nullable Object brasilApiRegistroBrAvailability(List<?> args, Map<?, ?> o) {
-    var domain = Adapter.text(args, 0);
     var options = Adapter.clientOptions("brasilApi.registroBrAvailability", o);
+    var domain = Adapter.text(args, 0);
     var result = BrasilApi.registroBrAvailability(domain, options);
     return domainAvailabilityJson(result);
   }
@@ -112,8 +127,8 @@ final class GeneratedBrasilApi {
   }
 
   private static @Nullable Object brasilApiCptec(List<?> args, Map<?, ?> o) {
-    var cityId = Adapter.number(args, 0);
     var options = Adapter.clientOptions("brasilApi.cptec", o);
+    var cityId = Adapter.number(args, 0);
     var result = BrasilApi.cptec(cityId, options);
     return Adapter.orNull(result.map(GeneratedBrasilApi::cptecForecastJson));
   }

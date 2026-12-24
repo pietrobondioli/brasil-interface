@@ -4,8 +4,8 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "certidao.format" => [->(args, _opts) { Certidao.public_send(:format, *args) }, %w[]],
-    "certidao.parse" => [->(args, _opts) { Certidao.public_send(:parse, *args) }, %w[]],
-    "certidao.getInfo" => [->(args, _opts) { Certidao.public_send(:get_info, *args) }, %w[]]
+    "certidao.format" => [->(args, _opts) { Certidao.public_send(:format, *args) }, 1, %w[]],
+    "certidao.parse" => [->(args, _opts) { Certidao.public_send(:parse, *args) }, 1, %w[]],
+    "certidao.getInfo" => [->(args, _opts) { Certidao.public_send(:get_info, *args) }, 1, %w[]]
   })
 end

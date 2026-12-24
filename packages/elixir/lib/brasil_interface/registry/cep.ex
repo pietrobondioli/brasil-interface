@@ -8,27 +8,27 @@ defmodule BrasilInterface.Registry.Cep do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("cep.isValid") do
     call = fn [value], _o -> Cep.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cep.format") do
     call = fn [value], _o -> Cep.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cep.generate") do
     call = fn [], o -> Cep.generate(o) end
-    {:ok, {call, [formatted: :boolean]}}
+    {:ok, {call, 0, [formatted: :boolean]}}
   end
 
   def fetch("cep.parse") do
     call = fn [value], _o -> Cep.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cep.getState") do
     call = fn [value], _o -> Cep.get_state(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

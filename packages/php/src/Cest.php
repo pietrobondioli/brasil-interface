@@ -7,6 +7,7 @@ namespace BrasilInterface;
 use BrasilInterface\Generated\CestData;
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Steps;
 
 /**
  * CEST, the tax substitution code of an item. `get()` reads the items in force of the table; `isValid()` is true when
@@ -17,8 +18,6 @@ final class Cest
     private const SEPARATORS = '. ';
     private const PATTERN = '/\A[0-9]{7}\z/';
     private const MASK = 'dd.ddd.dd';
-    /** The rule of each failed check (C-ERR-3): a symbol is cest.R3, a length or a letter cest.R1. */
-    private const RULES = ['length' => 'cest.R1', 'mark' => 'cest.R3', 'letter' => 'cest.R1', 'shape' => 'cest.R1'];
     /** @var array<string, list<array{string, string, list<string>, string}>>|null */
     private static ?array $rowsByCode = null;
 
@@ -101,12 +100,6 @@ final class Cest
     /** The canonical code, or invalid_input naming the rule of the first check the value fails. */
     private static function canonical(string $fn, string $value): string
     {
-        return Normalise::canonical($value, self::SEPARATORS, self::PATTERN)
-            ?? throw new BrasilInterfaceException(
-                ErrorKind::InvalidInput,
-                $fn,
-                "{$fn}: value has the wrong shape",
-                rule: self::RULES[Normalise::failedCheck($value, self::SEPARATORS, '0-9', 7)],
-            );
+        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, 'cest.R1', steps: new Steps('cest.R3', 'cest.R1', 'cest.R1'));
     }
 }

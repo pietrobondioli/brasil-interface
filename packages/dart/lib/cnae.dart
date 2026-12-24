@@ -33,9 +33,10 @@ final Shape _shape = Shape(
   pattern: RegExp(r'^(?:[0-9]{7}|[0-9]{4}-[0-9]/[0-9]{2})$'),
 );
 
-// The ASCII symbols other than the hyphen and the slash (R6, step 1).
-final RegExp _symbol = RegExp(r'[!-,.:-@\[-`{-~]');
-final RegExp _other = RegExp('[^0-9/-]');
+// Any character but an ASCII letter or digit, the hyphen and the slash (R6,
+// step 1).
+final RegExp _symbol = RegExp('[^0-9A-Za-z/-]');
+final RegExp _letter = RegExp('[A-Za-z]');
 final RegExp _printedMark = RegExp('[/-]');
 
 /// The rule a value of the wrong shape breaks, in the order of R6 (DEC-211): a
@@ -44,7 +45,7 @@ final RegExp _printedMark = RegExp('[/-]');
 String _brokenRule(String value) {
   final bare = (bounded(value) ?? '').replaceAll(' ', '');
   if (bare.contains(_symbol)) return 'cnae.R3';
-  if (bare.contains(_other)) return 'cnae.R1';
+  if (bare.contains(_letter)) return 'cnae.R1';
   return bare.contains(_printedMark) ? 'cnae.R3' : 'cnae.R1';
 }
 

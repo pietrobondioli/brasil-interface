@@ -24,6 +24,16 @@ final class GeneratedLicensePlate {
           Map.entry("licensePlate.isValid", Set.of()),
           Map.entry("licensePlate.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("licensePlate.convertToMercosul", List.of("value")),
+          Map.entry("licensePlate.format", List.of("value")),
+          Map.entry("licensePlate.generate", List.of()),
+          Map.entry("licensePlate.getFormat", List.of("value")),
+          Map.entry("licensePlate.isValid", List.of("value")),
+          Map.entry("licensePlate.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "licensePlate.isValid" -> licensePlateIsValid(args);

@@ -199,51 +199,51 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_date_is_holiday(request: &Request) -> Result<Value, Failure> {
+    let uf = request.option_uf("uf", "C-NORM-9")?;
     let date = request.text(0)?;
-    let uf = request.option_text("uf")?;
     let options = date::IsHolidayOptions { uf };
     let result = date::is_holiday_with(date, options)?;
     Ok(Value::from(result))
 }
 
 fn call_date_get_holidays(request: &Request) -> Result<Value, Failure> {
-    let year = request.int(0)?;
-    let uf = request.option_text("uf")?;
+    let uf = request.option_uf("uf", "C-NORM-9")?;
+    let year = request.int(0);
     let options = date::GetHolidaysOptions { uf };
     let result = date::get_holidays_with(year, options)?;
     Ok(array(result.iter().map(date_holiday)))
 }
 
 fn call_date_is_business_day(request: &Request) -> Result<Value, Failure> {
+    let uf = request.option_uf("uf", "C-NORM-9")?;
     let date = request.text(0)?;
-    let uf = request.option_text("uf")?;
     let options = date::IsBusinessDayOptions { uf };
     let result = date::is_business_day_with(date, options)?;
     Ok(Value::from(result))
 }
 
 fn call_date_add_business_days(request: &Request) -> Result<Value, Failure> {
+    let uf = request.option_uf("uf", "C-NORM-9")?;
+    let n = request.int(1);
     let date = request.text(0)?;
-    let n = request.int(1)?;
-    let uf = request.option_text("uf")?;
     let options = date::AddBusinessDaysOptions { uf };
     let result = date::add_business_days_with(date, n, options)?;
     Ok(Value::from(result))
 }
 
 fn call_date_sub_business_days(request: &Request) -> Result<Value, Failure> {
+    let uf = request.option_uf("uf", "C-NORM-9")?;
+    let n = request.int(1);
     let date = request.text(0)?;
-    let n = request.int(1)?;
-    let uf = request.option_text("uf")?;
     let options = date::SubBusinessDaysOptions { uf };
     let result = date::sub_business_days_with(date, n, options)?;
     Ok(Value::from(result))
 }
 
 fn call_date_difference_in_business_days(request: &Request) -> Result<Value, Failure> {
-    let start_date = request.text(0)?;
+    let uf = request.option_uf("uf", "C-NORM-9")?;
     let end_date = request.text(1)?;
-    let uf = request.option_text("uf")?;
+    let start_date = request.text(0)?;
     let options = date::DifferenceInBusinessDaysOptions { uf };
     let result = date::difference_in_business_days_with(start_date, end_date, options)?;
     Ok(Value::from(result))

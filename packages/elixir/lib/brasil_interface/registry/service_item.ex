@@ -8,12 +8,12 @@ defmodule BrasilInterface.Registry.ServiceItem do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("serviceItem.isValid") do
     call = fn [value], _o -> ServiceItem.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("serviceItem.get") do
     call = fn [value], _o -> ServiceItem.get(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

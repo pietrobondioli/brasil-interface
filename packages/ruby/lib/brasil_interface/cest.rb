@@ -9,7 +9,8 @@ module BrasilInterface
     CestItem = Data.define(:annex, :item, :ncm, :description)
     CestInfo = Data.define(:cest, :segment, :items)
 
-    SHAPE = Normalise::Shape.new(rule: "cest.R1", separators: ". ", pattern: /\A[0-9]{7}\z/, upper: false)
+    SHAPE = Normalise::Shape.new(rule: "cest.R1", separators: ". ", pattern: /\A[0-9]{7}\z/, upper: false,
+      steps: Normalise::Steps.new(symbol: "cest.R3", alphabet: "cest.R1", length: "cest.R1", chars: /[0-9]/))
     MASK = "dd.ddd.dd"
     # The rows of each code, built once: the table is already in annex and item order (cest_data.py).
     ROWS_BY_CODE = Tables::CEST_CEST.group_by { |cest, *| cest.delete(".") }.freeze
@@ -36,24 +37,14 @@ module BrasilInterface
 
     # Return the 7 digits as SS.III.SS (cest.R7). Does not check the segment list or the items in force (C-SIG-2).
     def format(value)
-      Digits.mask(MASK, Normalise.canonical!("cest.format", value, SHAPE, broken_rule(value)))
+      Digits.mask(MASK, Normalise.canonical!("cest.format", value, SHAPE))
     end
 
     # Return the 7-digit canonical form (cest.R8). Does not check the segment list or the items in force (C-SIG-2).
     def parse(value)
-      Normalise.canonical!("cest.parse", value, SHAPE, broken_rule(value))
+      Normalise.canonical!("cest.parse", value, SHAPE)
     end
 
-    # The rule a value that is not a CEST breaks: cest.R1 for the length, a letter or a value that is not text (C-NORM-8),
-    # cest.R3 for another symbol.
-    def broken_rule(value)
-      s = Normalise.bounded(value)
-      return "cest.R1" if s.nil?
-
-      s.delete(SHAPE.separators).match?(/[^\p{L}\p{N}]/) ? "cest.R3" : "cest.R1"
-    end
-
-    private_class_method :broken_rule
     private_constant :SHAPE, :MASK, :ROWS_BY_CODE
   end
 end

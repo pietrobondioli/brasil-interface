@@ -67,7 +67,13 @@ defmodule BrasilInterface.Pis do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, ~r/\A[0-9]{11}\z/, "pis.R1")
+    do:
+      Normalise.canonical(function, value, @separators, ~r/\A[0-9]{11}\z/, "pis.R1",
+        symbol: "pis.R2",
+        alphabet: "pis.R1",
+        length: "pis.R1",
+        chars: "0-9"
+      )
 
   defp check_digit?(s) do
     <<base::binary-size(10), dv::binary-size(1)>> = s

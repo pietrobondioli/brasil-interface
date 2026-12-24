@@ -20,11 +20,24 @@ internal static class CurrencyRegistry
             ["currency.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["currency.convertToWords"] = ["value"],
+            ["currency.format"] = ["value"],
+            ["currency.parse"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {
             ["currency.format"] = r => Currency.Format(Args.Str(r, 0)),
-            ["currency.convertToWords"] = r => Currency.ConvertToWords(Args.Str(r, 0), new Currency.ConvertToWordsOptions { Fourteen = Args.Choice<Fourteen>(r, "fourteen", "quatorze") }),
+            ["currency.convertToWords"] = r =>
+            {
+                var options = new Currency.ConvertToWordsOptions { Fourteen = Args.Choice<Fourteen>(r, "fourteen", "quatorze") };
+                return Currency.ConvertToWords(Args.Str(r, 0), options);
+            },
             ["currency.parse"] = r => Currency.Parse(Args.Str(r, 0)),
         };
 }

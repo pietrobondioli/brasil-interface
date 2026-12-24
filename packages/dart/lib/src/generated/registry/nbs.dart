@@ -10,6 +10,14 @@ const Map<String, List<String>> nbsDeclared = {
   'nbs.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> nbsParams = {
+  'nbs.format': ['value'],
+  'nbs.get': ['value'],
+  'nbs.isValid': ['value'],
+  'nbs.parse': ['value'],
+};
+
 Map<String, Object?> _jsonNbsInfo(nbs.NbsInfo r) => {
   'code': r.code,
   'title': r.title,
@@ -18,20 +26,19 @@ Map<String, Object?> _jsonNbsInfo(nbs.NbsInfo r) => {
 /// The entries of nbs, by function id.
 final Map<String, Entry> nbsEntries = {
   'nbs.isValid': (a, o) {
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'nbs.isValid', 'value');
+    final arg0 = readText(a, 0);
     return nbs.isValid(arg0);
   },
   'nbs.format': (a, o) {
-    final arg0 = readText(a, 0, 'nbs.format', 'value');
+    final arg0 = readText(a, 0);
     return nbs.format(arg0);
   },
   'nbs.parse': (a, o) {
-    final arg0 = readText(a, 0, 'nbs.parse', 'value');
+    final arg0 = readText(a, 0);
     return nbs.parse(arg0);
   },
   'nbs.get': (a, o) {
-    final arg0 = readText(a, 0, 'nbs.get', 'value');
+    final arg0 = readText(a, 0);
     final result = nbs.get(arg0);
     return result == null ? null : _jsonNbsInfo(result);
   },

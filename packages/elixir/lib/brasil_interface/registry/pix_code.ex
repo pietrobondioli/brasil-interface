@@ -9,21 +9,21 @@ defmodule BrasilInterface.Registry.PixCode do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("pixCode.isValid") do
     call = fn [value], _o -> PixCode.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("pixCode.getInfo") do
     call = fn [value], _o -> PixCode.get_info(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("pixCode.build") do
     call = fn [fields], _o ->
-      fields = Wire.record("pixCode.build", PixCode.Input, fields, "fields")
+      fields = Wire.record("pixCode.build", PixCode.Input, fields)
       PixCode.build(fields)
     end
 
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

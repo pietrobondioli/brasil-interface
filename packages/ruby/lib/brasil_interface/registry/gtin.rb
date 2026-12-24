@@ -4,7 +4,7 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "gtin.isValid" => [->(args, _opts) { Gtin.public_send(:valid?, *args) }, %w[]],
-    "gtin.getInfo" => [->(args, _opts) { Gtin.public_send(:get_info, *args) }, %w[]]
+    "gtin.isValid" => [->(args, _opts) { Gtin.public_send(:valid?, *args) }, 1, %w[]],
+    "gtin.getInfo" => [->(args, _opts) { Gtin.public_send(:get_info, *args) }, 1, %w[]]
   })
 end

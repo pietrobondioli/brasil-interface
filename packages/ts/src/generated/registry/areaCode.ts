@@ -4,14 +4,17 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "areaCode.getByMunicipalityCode": {
+    params: 1,
     options: [],
     call: (a) => areaCode.getByMunicipalityCode(a[0] as string),
   },
   "areaCode.getInfo": {
+    params: 1,
     options: [],
     call: (a) => areaCode.getInfo(a[0] as string),
   },
   "areaCode.listByState": {
+    params: 1,
     options: [],
     call: (a) => areaCode.listByState(a[0] as string),
   },

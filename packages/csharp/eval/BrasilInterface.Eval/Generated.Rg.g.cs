@@ -21,12 +21,30 @@ internal static class RgRegistry
             ["rg.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["rg.format"] = ["value", "uf"],
+            ["rg.generate"] = [],
+            ["rg.isValid"] = ["value", "uf"],
+            ["rg.parse"] = ["value", "uf"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {
-            ["rg.isValid"] = r => Rg.IsValid(Args.Str(r, 0), Args.Str(r, 1), new Rg.IsValidOptions { CheckDigit = Args.Flag(r, "checkDigit", true) }),
-            ["rg.format"] = r => Rg.Format(Args.Str(r, 0), Args.Str(r, 1)),
-            ["rg.parse"] = r => Rg.Parse(Args.Str(r, 0), Args.Str(r, 1)),
-            ["rg.generate"] = r => Rg.Generate(new Rg.GenerateOptions { Uf = Args.Text(r, "uf"), Formatted = Args.Flag(r, "formatted", false) }),
+            ["rg.isValid"] = r =>
+            {
+                var options = new Rg.IsValidOptions { CheckDigit = Args.Flag(r, "checkDigit", true) };
+                return Rg.IsValid(Args.Str(r, 0), Args.UfArg(r, 1, "C-NORM-9"), options);
+            },
+            ["rg.format"] = r => Rg.Format(Args.Str(r, 0), Args.UfArg(r, 1, "C-NORM-9")),
+            ["rg.parse"] = r => Rg.Parse(Args.Str(r, 0), Args.UfArg(r, 1, "C-NORM-9")),
+            ["rg.generate"] = r =>
+            {
+                var options = new Rg.GenerateOptions { Uf = Args.Text(r, "uf", "C-NORM-9"), Formatted = Args.Flag(r, "formatted", false) };
+                return Rg.Generate(options);
+            },
         };
 }

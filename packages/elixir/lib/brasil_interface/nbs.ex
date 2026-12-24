@@ -22,7 +22,7 @@ defmodule BrasilInterface.Nbs do
   # C-NORM-3: the dot and the space are removed. Nine digits, the first of them 1 (R1, R4).
   @separators ". "
   @shape ~r/\A1[0-9]{8}\z/
-  @rule "nbs.R4"
+  @rule "nbs.R1"
   @mask "d.dddd.dd.dd"
 
   @doc "Whether `value` is one of the 915 codes of the table (nbs.R2). A bad value gives `false`."

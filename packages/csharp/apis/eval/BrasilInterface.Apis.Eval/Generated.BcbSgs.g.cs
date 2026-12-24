@@ -22,12 +22,38 @@ internal static class BcbSgsRegistry
             ["bcbSgs.selic"] = ["baseUrl", "timeout", "userAgent"],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["bcbSgs.cdi"] = ["startDate", "endDate"],
+            ["bcbSgs.getSeries"] = ["code", "startDate", "endDate"],
+            ["bcbSgs.ipca"] = ["startDate", "endDate"],
+            ["bcbSgs.selic"] = ["startDate", "endDate"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, Task<object?>>> Calls =
         new Dictionary<string, Func<JsonElement, Task<object?>>>
         {
-            ["bcbSgs.getSeries"] = async r => await BcbSgs.GetSeriesAsync(Args.Whole(r, 0), Args.Str(r, 1), Args.Str(r, 2), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["bcbSgs.selic"] = async r => await BcbSgs.SelicAsync(Args.Str(r, 0), Args.Str(r, 1), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["bcbSgs.ipca"] = async r => await BcbSgs.IpcaAsync(Args.Str(r, 0), Args.Str(r, 1), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
-            ["bcbSgs.cdi"] = async r => await BcbSgs.CdiAsync(Args.Str(r, 0), Args.Str(r, 1), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") }).ConfigureAwait(false),
+            ["bcbSgs.getSeries"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await BcbSgs.GetSeriesAsync(Args.Whole(r, 0), Args.Str(r, 1), Args.Str(r, 2), options).ConfigureAwait(false);
+            },
+            ["bcbSgs.selic"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await BcbSgs.SelicAsync(Args.Str(r, 0), Args.Str(r, 1), options).ConfigureAwait(false);
+            },
+            ["bcbSgs.ipca"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await BcbSgs.IpcaAsync(Args.Str(r, 0), Args.Str(r, 1), options).ConfigureAwait(false);
+            },
+            ["bcbSgs.cdi"] = async r =>
+            {
+                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl"), Timeout = Args.Seconds(r, "timeout", 10), UserAgent = Args.Text(r, "userAgent") };
+                return await BcbSgs.CdiAsync(Args.Str(r, 0), Args.Str(r, 1), options).ConfigureAwait(false);
+            },
         };
 }

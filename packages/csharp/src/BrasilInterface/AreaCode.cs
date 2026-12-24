@@ -33,7 +33,7 @@ public static class AreaCode
     /// <summary>The DDD with its UFs. A value that is not 2 digits is invalid_input (areaCode.R4); a 2-digit value that is not one of the 67 DDDs is invalid_input (areaCode.R1).</summary>
     public static AreaCodeInfo GetInfo(string? ddd)
     {
-        string code = Normalise.Require("areaCode.getInfo", Normalise.Canonical(ddd, DddShape), DddShape);
+        string code = Normalise.Require("areaCode.getInfo", ddd, DddShape);
         List<string> states = Rows.Value
             .Where(row => row.Ddd == code)
             .Select(row => row.Uf)

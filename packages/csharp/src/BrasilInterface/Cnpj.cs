@@ -6,7 +6,7 @@ public sealed record CnpjInfo(string Root, string Branch, string CheckDigits);
 /// <summary>CNPJ: company number (14 characters, positions 1-12 may be letters since 07/2026).</summary>
 public static class Cnpj
 {
-    private static readonly Shape ShapeOf = new(" ./-", true, Digits.AlnumUpper, [14], "cnpj.R1");
+    private static readonly Shape ShapeOf = new(" ./-", true, Digits.AlnumUpper, [14], "cnpj.R1", new Steps("cnpj.R2", "cnpj.R1", "cnpj.R1"));
     private static readonly int[] W1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
     private static readonly int[] W2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
     private const string MaskPattern = "dd.ddd.ddd/dddd-dd";
@@ -46,7 +46,7 @@ public static class Cnpj
     /// </summary>
     public static CnpjInfo GetInfo(string? value)
     {
-        string s = Normalise.Require("cnpj.getInfo", Canonical(value), ShapeOf);
+        string s = Canonical(value) ?? throw Normalise.Invalid("cnpj.getInfo", value, ShapeOf);
         string? rule = WrongDigitRule(s);
         if (rule is not null)
         {
@@ -62,11 +62,11 @@ public static class Cnpj
 
     /// <summary>The CNPJ with the usual mask.</summary>
     public static string Format(string? value) =>
-        Digits.Mask(MaskPattern, Normalise.Require("cnpj.format", Canonical(value), ShapeOf));
+        Digits.Mask(MaskPattern, Canonical(value) ?? throw Normalise.Invalid("cnpj.format", value, ShapeOf));
 
     /// <summary>The CNPJ without the punctuation; raises invalid_argument for a value that is not one.</summary>
     public static string Parse(string? value) =>
-        Normalise.Require("cnpj.parse", Canonical(value), ShapeOf);
+        Canonical(value) ?? throw Normalise.Invalid("cnpj.parse", value, ShapeOf);
 
     /// <summary>Test data only: a generated CNPJ can belong to a real company.</summary>
     public static string Generate() => Generate(new GenerateOptions());
@@ -74,7 +74,7 @@ public static class Cnpj
     /// <summary>Test data only: a generated CNPJ can belong to a real company.</summary>
     public static string Generate(GenerateOptions? options)
     {
-        Options.Require(options, "cnpj.generate");
+        options ??= new GenerateOptions();
         string b = Digits.RandomChars(12, Digits.AlnumUpper, Digits.SystemRandom);
         string withDv1 = b + Digits.Digit(Digits.Mod11(Digits.WeightedSum(b, W1)));
         string s = withDv1 + Digits.Digit(Digits.Mod11(Digits.WeightedSum(withDv1, W2)));

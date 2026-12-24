@@ -2,6 +2,7 @@
 """Pix static payloads: read, check and build (pixCode.R1 to R35). At most 512 characters."""
 
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Final, NoReturn
 
@@ -21,43 +22,47 @@ _MAX_CHARS: Final = 512  # pixCode.R1
 _GUI: Final = "br.gov.bcb.pix"
 _NO_TXID: Final = "***"
 _MAX_TEMPLATE: Final = 99  # pixCode.R16: a length has two digits
+_MAX_ADDITIONAL: Final = 29  # pixCode.R18
 _CRC_LENGTH: Final = 4
 _CRC_POLY: Final = 0x1021  # CRC-16/CCITT-FALSE (pixCode.R9)
 
-_PRINTABLE: Final = re.compile(r"[ -~]+")  # pixCode.R2
+_PRINTABLE: Final = re.compile(r"[ -~]*")  # pixCode.R2
 _FIELD: Final = re.compile(r"[0-9]{4}")
 _AMOUNT: Final = re.compile(r"(?:0|[1-9][0-9]{0,9})(?:\.[0-9]{1,2})?")  # pixCode.R21, R22
-# What each root field must match when it is there (R6, R8, R10, R23 to R27).
-_ROOT: Final = {
-    "00": re.compile("01"),
-    "01": re.compile(".{2}"),
-    "52": re.compile("[0-9]{4}"),
-    "53": re.compile("986"),
-    "54": _AMOUNT,
-    "58": re.compile("BR"),
-    "59": re.compile(".{1,25}"),
-    "60": re.compile(".{1,15}"),
-    "61": re.compile(".+"),
-    "62": re.compile(".{0,29}"),
-    "63": re.compile("[0-9A-F]{4}"),
-}
-_REQUIRED: Final = ("00", "52", "53", "58", "59", "60", "62")  # R7; 63 is read apart, being last
-# What each field of the Pix template must match (R14, R15, R17).
-_PIX: Final = {
-    "01": re.compile(".{1,77}"),
-    "02": re.compile(".{1,72}"),
-    "25": re.compile(r"(?![A-Za-z][A-Za-z0-9+.-]*://).{1,77}"),
-}
-# What each field of `build` must match (R20 to R22, R24, R25, R33, R34).
+_AMOUNT_CHARS: Final = re.compile(r"[+-]?[0-9]+(?:\.[0-9]+)?")  # pixCode.R21
+_AMOUNT_MAX: Final = 13
+_REQUIRED: Final = ("00", "52", "53", "58", "59", "60", "62", "63")  # pixCode.R7
+_CRC: Final = re.compile("[0-9A-Fa-f]{4}")
+# What each root field must match when it is there, and the rule it breaks.
+_ROOT: Final = (
+    ("52", re.compile("[0-9]{4}"), "pixCode.R23"),
+    ("53", re.compile("986"), "pixCode.R23"),
+    ("58", re.compile("BR"), "pixCode.R23"),
+    ("59", re.compile(".{1,25}"), "pixCode.R24"),
+    ("60", re.compile(".{1,15}"), "pixCode.R25"),
+    ("61", re.compile(".+"), "pixCode.R26"),
+    ("01", re.compile(".{2}"), "pixCode.R27"),
+)
+# What each field of the Pix template must match.
+_PIX: Final = (
+    ("01", re.compile(".{1,77}"), "pixCode.R14"),
+    ("02", re.compile(".{1,72}"), "pixCode.R15"),
+    ("25", re.compile(r"(?![A-Za-z][A-Za-z0-9+.-]*://).{1,77}"), "pixCode.R17"),
+)
+# What each text field of `build` must match, and the rule it breaks. The amount has _amount_rule.
 _INPUT: Final = {
-    "pix_key": re.compile(r"[!-~]{1,77}"),
-    "merchant_name": re.compile(r"[ -~]{1,25}"),
-    "merchant_city": re.compile(r"[ -~]{1,15}"),
-    "amount": _AMOUNT,
-    "txid": re.compile(r"\*{3}|[A-Za-z0-9]{1,25}"),
-    "description": re.compile(r"[ -~]{1,72}"),
+    "pix_key": (re.compile(r"[!-~]{1,77}"), "pixCode.R33"),
+    "merchant_name": (re.compile(r"[ -~]{1,25}"), "pixCode.R24"),
+    "merchant_city": (re.compile(r"[ -~]{1,15}"), "pixCode.R25"),
+    "txid": (re.compile(r"\*{3}|[A-Za-z0-9]{1,25}"), "pixCode.R20"),
+    "description": (re.compile(r"[ -~]{1,72}"), "pixCode.R15"),
 }
+_FIELDS: Final = ("pix_key", "merchant_name", "merchant_city", "amount", "txid", "description")
+_PRINTED: Final = ("merchant_name", "merchant_city", "description")  # pixCode.R2 comes first
 _OPTIONAL: Final = ("amount", "txid", "description")
+
+
+type _Fields = list[tuple[str, str]]
 
 
 @dataclass(frozen=True, slots=True)
@@ -85,14 +90,6 @@ class PixCodeInfo:
     merchant_city: str
 
 
-@dataclass(frozen=True, slots=True)
-class _Reading:
-    """A payload that passed every shape rule, and whether its CRC matches (R30)."""
-
-    info: PixCodeInfo
-    crc_ok: bool
-
-
 def _crc16(text: str) -> str:
     """Return the CRC-16/CCITT-FALSE of ASCII text as four upper-case hex digits (R9)."""
     crc = 0xFFFF
@@ -111,109 +108,177 @@ def _tlv(field_id: str, value: str) -> str:
     return f"{field_id}{len(value):02d}{value}"
 
 
-def _fields_of(text: str) -> dict[str, str] | None:
-    """Return the fields of a payload or template by ID. None on a bad layout or a repeated ID."""
-    fields: dict[str, str] = {}
+def _fields_of(text: str) -> _Fields | None:
+    """Return the fields of a payload or template, or None on a bad layout (R3)."""
+    fields: _Fields = []
     at = 0
     while at < len(text):
         head = text[at : at + 4]
         if _FIELD.fullmatch(head) is None:
             return None
-        field_id = head[:2]
-        start = at + 4
-        end = start + int(head[2:])
-        if end > len(text) or field_id in fields:
+        end = at + 4 + int(head[2:])
+        if end > len(text):
             return None
-        fields[field_id] = text[start:end]
+        fields.append((head[:2], text[at + 4 : end]))
         at = end
     return fields
 
 
-def _fields_match(fields: dict[str, str], rules: dict[str, re.Pattern[str]]) -> bool:
-    """Return whether every field the rules name matches its rule, when it is there."""
-    return all(
-        field_id not in fields or rule.fullmatch(fields[field_id]) is not None
-        for field_id, rule in rules.items()
+def _amount_rule(amount: str) -> str | None:
+    """Return the rule an amount breaks, or None (R21 for the form, R22 for the number)."""
+    if _AMOUNT.fullmatch(amount):
+        return None
+    written = len(amount) <= _AMOUNT_MAX and _AMOUNT_CHARS.fullmatch(amount)
+    return "pixCode.R22" if written else "pixCode.R21"
+
+
+def _first_mismatch(
+    fields: dict[str, str],
+    rules: Sequence[tuple[str, re.Pattern[str], str]],
+) -> str | None:
+    """Return the rule of the first field that is there and does not match, or None."""
+    for field_id, pattern, rule in rules:
+        if field_id in fields and pattern.fullmatch(fields[field_id]) is None:
+            return rule
+    return None
+
+
+def _root_rule(
+    fields: _Fields,
+    root: dict[str, str],
+    sub: dict[str, str],
+) -> str | None:
+    """Return the rule the root fields break, or None (R5 to R10)."""
+    if len(root) != len(fields):
+        return "pixCode.R5"
+    if root.get("00", "01") != "01":
+        return "pixCode.R6"
+    if any(field_id not in root for field_id in _REQUIRED) or "05" not in sub:
+        return "pixCode.R7"
+    if fields[-1][0] != "63":
+        return "pixCode.R8"
+    if _CRC.fullmatch(root["63"]) is None:
+        return "pixCode.R9"
+    return None if root["63"] == root["63"].upper() else "pixCode.R10"
+
+
+def _pix_rule(templates: list[dict[str, str]], pix: list[dict[str, str]]) -> str | None:
+    """Return the rule the templates 26 to 51 break, or None (R11 to R17)."""
+    if not pix or any("00" not in t for t in templates):
+        return "pixCode.R11"
+    if len(pix) > 1:
+        return "pixCode.R12"
+    if "01" not in pix[0] and "25" not in pix[0]:
+        return "pixCode.R13"
+    return _first_mismatch(pix[0], _PIX)
+
+
+def _layout_of(text: str) -> tuple[_Fields, dict[str, _Fields]] | str:
+    """Return the root fields and the templates by ID, or the rule of a bad layout (R3, R4)."""
+    fields = _fields_of(text)
+    if fields is None:
+        return "pixCode.R3"
+    nested: dict[str, _Fields] = {}
+    for field_id, value in fields:
+        if "26" <= field_id <= "51" or field_id == "62":
+            template = _fields_of(value)
+            if template is None:
+                return "pixCode.R4"
+            nested[field_id] = template
+    return fields, nested
+
+
+def _root_values_rule(root: dict[str, str], txid: str) -> str | None:
+    """Return the rule the value of a root field breaks, or None (R18, R21 to R27)."""
+    if not txid or len(root["62"]) > _MAX_ADDITIONAL:
+        return "pixCode.R18"
+    rule = _amount_rule(root["54"]) if "54" in root else None
+    return rule or _first_mismatch(root, _ROOT)
+
+
+def _read(value: object) -> PixCodeInfo | str:
+    """Return what a payload says, or the first rule of its shape that fails (R1 to R29, R35)."""
+    if not isinstance(value, str) or len(text := trim(value)) > _MAX_CHARS:
+        return "pixCode.R1"
+    layout = "pixCode.R2" if _PRINTABLE.fullmatch(text) is None else _layout_of(text)
+    if isinstance(layout, str):
+        return layout
+    fields, nested = layout
+    root = dict(fields)
+    sub = dict(nested.get("62", []))
+    templates = [dict(t) for field_id, t in nested.items() if field_id != "62"]
+    pix = [t for t in templates if t.get("00", "").lower() == _GUI]
+    rule = (
+        _root_rule(fields, root, sub)
+        or _pix_rule(templates, pix)
+        or _root_values_rule(root, sub["05"])
     )
-
-
-def _pix_template(root: dict[str, str]) -> dict[str, str] | None:
-    """Return the one Pix template among fields 26 to 51 (R11, R12). Each needs a GUI."""
-    templates = [_fields_of(v) for field_id, v in root.items() if "26" <= field_id <= "51"]
-    complete = [t for t in templates if t is not None and "00" in t]
-    if len(complete) != len(templates):
-        return None
-    pix = [t for t in complete if t["00"].lower() == _GUI]
-    return pix[0] if len(pix) == 1 else None
-
-
-def _read(value: object) -> _Reading | None:
-    """Return the reading of a payload, or None when a shape rule fails (R1 to R29, R35)."""
-    text = trim(value) if isinstance(value, str) else ""
-    if len(text) > _MAX_CHARS or _PRINTABLE.fullmatch(text) is None:
-        return None
-    root = _fields_of(text)
-    if (
-        root is None
-        or list(root)[-1] != "63"
-        or any(field_id not in root for field_id in _REQUIRED)
-        or not _fields_match(root, _ROOT)
-    ):
-        return None
-    sub = _fields_of(root["62"])
-    txid = sub.get("05") if sub is not None else None
-    pix = _pix_template(root)
-    if not txid or pix is None or ("01" not in pix and "25" not in pix):
-        return None
-    if not _fields_match(pix, _PIX):
-        return None
-    info = PixCodeInfo(
-        pix_key=pix.get("01"),
-        url=pix.get("25"),
-        description=pix.get("02"),
+    if rule is None and any(len(dict(t)) != len(t) for t in nested.values()):
+        rule = "pixCode.R35"
+    if rule is not None:
+        return rule
+    return PixCodeInfo(
+        pix_key=pix[0].get("01"),
+        url=pix[0].get("25"),
+        description=pix[0].get("02"),
         amount=root.get("54"),
-        txid=txid,
+        txid=sub["05"],
         merchant_name=root["59"],
         merchant_city=root["60"],
     )
-    return _Reading(info, crc_ok=_crc16(text[:-_CRC_LENGTH]) == text[-_CRC_LENGTH:])
 
 
-def _reject(field: str) -> NoReturn:
+def _crc_ok(value: str) -> bool:
+    """Return whether the last four characters are the CRC of the rest (R9)."""
+    text = trim(value)
+    return _crc16(text[:-_CRC_LENGTH]) == text[-_CRC_LENGTH:]
+
+
+def _reject(field: str, rule: str = "pixCode.R34") -> NoReturn:
     """Raise invalid_argument for a field of `build` that is wrong (R34), by its spec name."""
     fn = "pixCode.build"
-    raise bad_argument(fn, field, "pixCode.R34", f"bad {field}")
+    raise bad_argument(fn, field, rule, f"bad {field}")
+
+
+def _field_rule(name: str, value: object) -> str | None:
+    """Return the rule a field of `build` breaks, or None. A value that is not text breaks R34."""
+    if not isinstance(value, str):
+        return "pixCode.R34"
+    if name == "amount":
+        return _amount_rule(value)
+    if name in _PRINTED and _PRINTABLE.fullmatch(value) is None:
+        return "pixCode.R2"
+    pattern, rule = _INPUT[name]
+    return None if pattern.fullmatch(value) else rule
 
 
 def _check_fields(fields: object) -> None:
     """Every field keeps its rule, and nothing is trimmed or changed (R34)."""
     if not isinstance(fields, PixCodeInput):
         _reject("fields")
-    for name, rule in _INPUT.items():
+    for name in _FIELDS:
         value = getattr(fields, name)
-        if value is None and name in _OPTIONAL:
-            continue
-        if not (isinstance(value, str) and rule.fullmatch(value)):
-            _reject(camel(name))
+        rule = None if value is None and name in _OPTIONAL else _field_rule(name, value)
+        if rule is not None:
+            _reject(camel(name), rule)
 
 
 def is_valid(value: str) -> bool:
     """Return whether the payload is a Pix code with a matching CRC."""
-    reading = _read(value)
-    return reading is not None and reading.crc_ok
+    return isinstance(_read(value), PixCodeInfo) and _crc_ok(value)
 
 
 def get_info(value: str) -> PixCodeInfo:
     """Return what a valid Pix code says. Raises for a bad shape or a wrong CRC."""
     fn = "pixCode.getInfo"
     reading = _read(value)
-    if reading is None:
+    if isinstance(reading, str):
         msg = f"{fn}: value is not a Pix code"
-        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg, rule="pixCode.R3")
-    if not reading.crc_ok:
+        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg, rule=reading)
+    if not _crc_ok(value):
         msg = f"{fn}: the CRC does not match"
-        raise BrasilInterfaceError(ErrorKind.INVALID_CHECK_DIGIT, fn, msg, rule="pixCode.R30")
-    return reading.info
+        raise BrasilInterfaceError(ErrorKind.INVALID_CHECK_DIGIT, fn, msg, rule="pixCode.R9")
+    return reading
 
 
 def build(fields: PixCodeInput) -> str:
@@ -223,7 +288,7 @@ def build(fields: PixCodeInput) -> str:
     if fields.description is not None:
         pix += _tlv("02", fields.description)
     if len(pix) > _MAX_TEMPLATE:
-        _reject("description")
+        _reject("description", "pixCode.R16")
     body = "".join(
         [
             _tlv("00", "01"),

@@ -4,9 +4,9 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "iban.isValid" => [->(args, _opts) { Iban.public_send(:valid?, *args) }, %w[]],
-    "iban.format" => [->(args, _opts) { Iban.public_send(:format, *args) }, %w[]],
-    "iban.parse" => [->(args, _opts) { Iban.public_send(:parse, *args) }, %w[]],
-    "iban.getInfo" => [->(args, _opts) { Iban.public_send(:get_info, *args) }, %w[]]
+    "iban.isValid" => [->(args, _opts) { Iban.public_send(:valid?, *args) }, 1, %w[]],
+    "iban.format" => [->(args, _opts) { Iban.public_send(:format, *args) }, 1, %w[]],
+    "iban.parse" => [->(args, _opts) { Iban.public_send(:parse, *args) }, 1, %w[]],
+    "iban.getInfo" => [->(args, _opts) { Iban.public_send(:get_info, *args) }, 1, %w[]]
   })
 end

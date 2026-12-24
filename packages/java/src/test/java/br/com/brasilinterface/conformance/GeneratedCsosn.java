@@ -16,6 +16,10 @@ final class GeneratedCsosn {
   static final Map<String, Set<String>> OPTION_KEYS =
       Map.ofEntries(Map.entry("csosn.isValid", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(Map.entry("csosn.isValid", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "csosn.isValid" -> csosnIsValid(args);

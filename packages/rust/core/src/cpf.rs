@@ -10,11 +10,20 @@ use crate::check::{NOT_ALL_SAME, all_same, digit_is, digits, mod11_complement, t
 use crate::error::{bad_check_digit, invalid_input};
 use crate::explain::{Outcome, Recorder, Trace};
 use crate::generated_data::CPF_REGIONS;
-use crate::norm::{canonical as normalise, mask};
+use crate::norm::{Shape, Steps, canonical as normalise, mask};
 use crate::{Error, random};
 
-const SEPARATORS: [char; 3] = ['.', '-', ' '];
-const LENGTHS: [usize; 1] = [11];
+const SHAPE: Shape = Shape {
+    separators: &['.', '-', ' '],
+    alnum: false,
+    lengths: &[11],
+    rule: "cpf.R1",
+    steps: Some(Steps {
+        symbol: "cpf.R2",
+        alphabet: "cpf.R1",
+        length: "cpf.R1",
+    }),
+};
 const MASK: &str = "ddd.ddd.ddd-dd";
 
 /// Options for [`format_with`]. The default is the plain mask.
@@ -41,7 +50,7 @@ pub struct CpfInfo {
 }
 
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    normalise(function, value, &SEPARATORS, false, &LENGTHS, "cpf.R1")
+    normalise(function, value, &SHAPE)
 }
 
 /// DV1, position 10 (`cpf.R3`). Reads the first nine digits of `d`.

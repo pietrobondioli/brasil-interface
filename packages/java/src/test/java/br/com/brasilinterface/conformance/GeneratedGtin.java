@@ -17,6 +17,11 @@ final class GeneratedGtin {
   static final Map<String, Set<String>> OPTION_KEYS =
       Map.ofEntries(Map.entry("gtin.getInfo", Set.of()), Map.entry("gtin.isValid", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("gtin.getInfo", List.of("value")), Map.entry("gtin.isValid", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "gtin.isValid" -> gtinIsValid(args);

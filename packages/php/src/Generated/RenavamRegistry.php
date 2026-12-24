@@ -14,7 +14,7 @@ final class RenavamRegistry
     public static function calls(): array
     {
         return [
-            'renavam.isValid' => static fn(array $args, array $options): mixed => Renavam::isValid(\BrasilInterface\Generated\Readers::argText('renavam.isValid', 'value', $args[0])),
+            'renavam.isValid' => static fn(array $args, array $options): mixed => Renavam::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
             'renavam.generate' => static fn(array $args, array $options): mixed => Renavam::generate(),
         ];
     }
@@ -25,6 +25,15 @@ final class RenavamRegistry
         return [
             'renavam.generate' => [],
             'renavam.isValid' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'renavam.generate' => [],
+            'renavam.isValid' => ['value'],
         ];
     }
 }

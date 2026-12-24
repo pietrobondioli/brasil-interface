@@ -4,8 +4,8 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "bank.getByCode" => [->(args, _opts) { Bank.public_send(:get_by_code, *args) }, %w[]],
-    "bank.getByIspb" => [->(args, _opts) { Bank.public_send(:get_by_ispb, *args) }, %w[]],
-    "bank.list" => [->(_args, _opts) { Bank.public_send(:list) }, %w[]]
+    "bank.getByCode" => [->(args, _opts) { Bank.public_send(:get_by_code, *args) }, 1, %w[]],
+    "bank.getByIspb" => [->(args, _opts) { Bank.public_send(:get_by_ispb, *args) }, 1, %w[]],
+    "bank.list" => [->(_args, _opts) { Bank.public_send(:list) }, 0, %w[]]
   })
 end

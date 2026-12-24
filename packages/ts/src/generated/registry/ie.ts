@@ -4,18 +4,22 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "ie.isValid": {
+    params: 2,
     options: ["mode"],
     call: (a, o) => ie.isValid(a[0] as string, a[1] as string, o as ie.IsValidOptions),
   },
   "ie.format": {
+    params: 2,
     options: [],
     call: (a) => ie.format(a[0] as string, a[1] as string),
   },
   "ie.parse": {
+    params: 2,
     options: [],
     call: (a) => ie.parse(a[0] as string, a[1] as string),
   },
   "ie.generate": {
+    params: 0,
     options: ["uf", "formatted"],
     call: (_a, o) => ie.generate(o as ie.GenerateOptions),
   },

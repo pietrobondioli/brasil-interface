@@ -72,9 +72,9 @@ class RgTest {
   }
 
   @Test
-  void unknownOrMissingUfIsInvalidArgumentWithTheRgRule() {
-    assertEquals("rg.R1", argumentRule(() -> Rg.isValid("12.030.001-1", "XX")));
-    assertEquals("rg.R1", argumentRule(() -> Rg.isValid("12.030.001-1", null)));
+  void unknownOrMissingUfIsInvalidArgumentWithTheUfRule() {
+    assertEquals("C-NORM-9", argumentRule(() -> Rg.isValid("12.030.001-1", "XX")));
+    assertEquals("C-NORM-9", argumentRule(() -> Rg.isValid("12.030.001-1", null)));
     assertEquals(
         "uf",
         assertThrows(BrasilInterfaceException.class, () -> Rg.isValid("", null))
@@ -141,8 +141,8 @@ class RgTest {
 
   @Test
   void formatAndParseRaiseInvalidArgumentForAnUnknownUf() {
-    assertEquals("rg.R1", argumentRule(() -> Rg.format("12030001", "XX")));
-    assertEquals("rg.R1", argumentRule(() -> Rg.parse("12030001", null)));
+    assertEquals("C-NORM-9", argumentRule(() -> Rg.format("12030001", "XX")));
+    assertEquals("C-NORM-9", argumentRule(() -> Rg.parse("12030001", null)));
   }
 
   @Test
@@ -192,7 +192,7 @@ class RgTest {
 
   @Test
   void generateRaisesInvalidArgumentForAnUnknownUf() {
-    assertEquals("rg.R1", argumentRule(() -> Rg.generate(generateOptions("XX", false))));
+    assertEquals("C-NORM-9", argumentRule(() -> Rg.generate(generateOptions("XX", false))));
   }
 
   @Test

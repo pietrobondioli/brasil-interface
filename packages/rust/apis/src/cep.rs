@@ -121,33 +121,31 @@ fn eight_digits(client: &Client, cep: &str) -> Result<String, ApiError> {
     Err(client.error(ApiErrorKind::Upstream, message))
 }
 
-/// The CEP once trimmed and without its separators, or `invalid_input` (`cep.R9`).
+/// The CEP once trimmed and without its separators, or `invalid_input`: over the cap or not 8
+/// digits is `cep.R1`, a symbol `cep.R2`, an ASCII letter `cep.R3` (the rules of core `cep`).
 fn cep_key(function: &'static str, value: &str) -> Result<String, ApiError> {
-    if !within_cap(value) {
-        let message = "cep is over 256 code points";
-        return Err(ApiError::refused(
-            ApiErrorKind::InvalidInput,
-            function,
-            "cep",
-            "C-NORM-8",
-            message,
-        ));
-    }
     let key: String = value
         .trim()
         .chars()
         .filter(|c| !matches!(c, '.' | '-' | ' '))
         .collect();
-    if is_digits(&key, 8) {
+    let rule = if !within_cap(value) {
+        "cep.R1"
+    } else if key.chars().any(|c| !c.is_ascii_alphanumeric()) {
+        "cep.R2"
+    } else if key.chars().any(|c| c.is_ascii_alphabetic()) {
+        "cep.R3"
+    } else if !is_digits(&key, 8) {
+        "cep.R1"
+    } else {
         return Ok(key);
-    }
-    let message = "cep is not 8 digits";
+    };
     Err(ApiError::refused(
         ApiErrorKind::InvalidInput,
         function,
         "cep",
-        "cep.R9",
-        message,
+        rule,
+        "cep has the wrong shape",
     ))
 }
 

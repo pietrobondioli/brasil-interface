@@ -8,8 +8,8 @@ module BrasilInterface
     # A NBS code, as get gives it (C-NULL-1). The title is the one printed on the code's row (nbs.R3).
     NbsInfo = Data.define(:code, :title)
 
-    # C-NORM-3: the dot and the space are removed. Nine digits, the first of them 1 (R1, R4).
-    SHAPE = Normalise::Shape.new(rule: "nbs.R4", separators: ". ", pattern: /\A1[0-9]{8}\z/, upper: false)
+    # C-NORM-3: the dot and the space are removed. Nine digits, the first of them 1 (R1).
+    SHAPE = Normalise::Shape.new(rule: "nbs.R1", separators: ". ", pattern: /\A1[0-9]{8}\z/, upper: false)
     MASK = "d.dddd.dd.dd"
 
     module_function
@@ -19,12 +19,12 @@ module BrasilInterface
       !get(value).nil?
     end
 
-    # Return the code in the N.NNNN.NN.NN form (nbs.R4). Raises invalid_input for a value of the wrong shape.
+    # Return the code in the N.NNNN.NN.NN form (nbs.R1). Raises invalid_input for a value of the wrong shape.
     def format(value)
       Digits.mask(MASK, Normalise.canonical!("nbs.format", value, SHAPE))
     end
 
-    # Return the nine-digit canonical form (nbs.R4). Does not check the table.
+    # Return the nine-digit canonical form (nbs.R1). Does not check the table.
     def parse(value)
       Normalise.canonical!("nbs.parse", value, SHAPE)
     end

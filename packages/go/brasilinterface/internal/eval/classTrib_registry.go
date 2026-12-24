@@ -34,4 +34,8 @@ func init() {
 		"classTrib.get":     {},
 		"classTrib.isValid": {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"classTrib.get":     {"value"},
+		"classTrib.isValid": {"value"},
+	})
 }

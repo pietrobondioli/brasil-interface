@@ -60,11 +60,11 @@ class LicensePlateTest {
     assertEquals("licensePlate.R1", ruleOf(LicensePlate::format, "ABC1D23" + " ".repeat(300)));
     assertEquals("licensePlate.R2", ruleOf(LicensePlate::format, "ABC/1234"));
     assertEquals("licensePlate.R2", ruleOf(LicensePlate::format, "ABÇ!D23"));
-    assertEquals("licensePlate.R3", ruleOf(LicensePlate::format, "ABC1Ç23"));
-    // Superscript two, one half and Roman numeral twelve are numbers, so R3 not R2.
-    assertEquals("licensePlate.R3", ruleOf(LicensePlate::format, "ABC1D2²"));
-    assertEquals("licensePlate.R3", ruleOf(LicensePlate::format, "ABC1D2½"));
-    assertEquals("licensePlate.R3", ruleOf(LicensePlate::format, "ABC1D2Ⅻ"));
+    assertEquals("licensePlate.R2", ruleOf(LicensePlate::format, "ABC1Ç23"));
+    // Superscript two, one half and Roman numeral twelve are symbols, so R2.
+    assertEquals("licensePlate.R2", ruleOf(LicensePlate::format, "ABC1D2²"));
+    assertEquals("licensePlate.R2", ruleOf(LicensePlate::format, "ABC1D2½"));
+    assertEquals("licensePlate.R2", ruleOf(LicensePlate::format, "ABC1D2Ⅻ"));
     assertEquals("licensePlate.R4", ruleOf(LicensePlate::format, "ABC1DE3"));
     assertEquals("licensePlate.R4", ruleOf(LicensePlate::format, "AB1C234"));
   }
@@ -80,7 +80,7 @@ class LicensePlateTest {
   void parseNamesTheFailingRule() {
     assertEquals("licensePlate.R2", ruleOf(LicensePlate::parse, "ABÇ!D23"));
     assertEquals("licensePlate.R2", ruleOf(LicensePlate::parse, "ABC/1234"));
-    assertEquals("licensePlate.R3", ruleOf(LicensePlate::parse, "ABC1Ç23"));
+    assertEquals("licensePlate.R2", ruleOf(LicensePlate::parse, "ABC1Ç23"));
     assertEquals("licensePlate.R1", ruleOf(LicensePlate::parse, "ABC123"));
     assertEquals("licensePlate.R4", ruleOf(LicensePlate::parse, "ABC1DE3"));
     BrasilInterfaceException error =

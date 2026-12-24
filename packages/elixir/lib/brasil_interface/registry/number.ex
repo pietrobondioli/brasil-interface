@@ -8,7 +8,7 @@ defmodule BrasilInterface.Registry.Number do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("number.convertToWords") do
     call = fn [value], o -> Number.convert_to_words(value, o) end
-    {:ok, {call, [gender: [:masculine, :feminine], fourteen: [:quatorze, :catorze]]}}
+    {:ok, {call, 1, [gender: [:masculine, :feminine], fourteen: [:quatorze, :catorze]]}}
   end
 
   def fetch(_id), do: :error

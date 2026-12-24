@@ -8,22 +8,22 @@ defmodule BrasilInterface.Registry.Cbo do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("cbo.format") do
     call = fn [value], _o -> Cbo.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cbo.parse") do
     call = fn [value], _o -> Cbo.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cbo.get") do
     call = fn [value], _o -> Cbo.get(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cbo.isValid") do
     call = fn [value], _o -> Cbo.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

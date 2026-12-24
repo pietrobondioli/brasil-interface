@@ -8,10 +8,11 @@ from typing import Any, Final
 from brasil_interface import vin
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "vin.isValid": (
         lambda a, o: vin.is_valid(a[0], **o),
+        1,
         ("mode",),
     ),
 }

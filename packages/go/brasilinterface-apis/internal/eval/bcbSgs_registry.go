@@ -13,6 +13,10 @@ import (
 func init() {
 	maps.Copy(registry, map[string]entry{
 		"bcbSgs.getSeries": func(a []any, o map[string]any) (any, error) {
+			opts, err := clientOpts(o)
+			if err != nil {
+				return nil, err
+			}
 			v0, err := argInt(a, 0)
 			if err != nil {
 				return nil, err
@@ -25,52 +29,48 @@ func init() {
 			if err != nil {
 				return nil, err
 			}
+			return bcbsgs.GetSeries(context.Background(), v0, v1, v2, opts...)
+		},
+		"bcbSgs.selic": func(a []any, o map[string]any) (any, error) {
 			opts, err := clientOpts(o)
 			if err != nil {
 				return nil, err
 			}
-			return bcbsgs.GetSeries(context.Background(), v0, v1, v2, opts...)
-		},
-		"bcbSgs.selic": func(a []any, o map[string]any) (any, error) {
 			v0, err := argString(a, 0)
 			if err != nil {
 				return nil, err
 			}
 			v1, err := argString(a, 1)
-			if err != nil {
-				return nil, err
-			}
-			opts, err := clientOpts(o)
 			if err != nil {
 				return nil, err
 			}
 			return bcbsgs.Selic(context.Background(), v0, v1, opts...)
 		},
 		"bcbSgs.ipca": func(a []any, o map[string]any) (any, error) {
+			opts, err := clientOpts(o)
+			if err != nil {
+				return nil, err
+			}
 			v0, err := argString(a, 0)
 			if err != nil {
 				return nil, err
 			}
 			v1, err := argString(a, 1)
-			if err != nil {
-				return nil, err
-			}
-			opts, err := clientOpts(o)
 			if err != nil {
 				return nil, err
 			}
 			return bcbsgs.Ipca(context.Background(), v0, v1, opts...)
 		},
 		"bcbSgs.cdi": func(a []any, o map[string]any) (any, error) {
+			opts, err := clientOpts(o)
+			if err != nil {
+				return nil, err
+			}
 			v0, err := argString(a, 0)
 			if err != nil {
 				return nil, err
 			}
 			v1, err := argString(a, 1)
-			if err != nil {
-				return nil, err
-			}
-			opts, err := clientOpts(o)
 			if err != nil {
 				return nil, err
 			}
@@ -82,5 +82,11 @@ func init() {
 		"bcbSgs.getSeries": clientOptionKeys,
 		"bcbSgs.ipca":      clientOptionKeys,
 		"bcbSgs.selic":     clientOptionKeys,
+	})
+	maps.Copy(paramNames, map[string][]string{
+		"bcbSgs.cdi":       {"startDate", "endDate"},
+		"bcbSgs.getSeries": {"code", "startDate", "endDate"},
+		"bcbSgs.ipca":      {"startDate", "endDate"},
+		"bcbSgs.selic":     {"startDate", "endDate"},
 	})
 }

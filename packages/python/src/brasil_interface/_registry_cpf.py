@@ -8,26 +8,31 @@ from typing import Any, Final
 from brasil_interface import cpf
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "cpf.isValid": (
         lambda a, _o: cpf.is_valid(a[0]),
+        1,
         (),
     ),
     "cpf.format": (
         lambda a, o: cpf.format(a[0], **o),
+        1,
         ("obfuscate",),
     ),
     "cpf.parse": (
         lambda a, _o: cpf.parse(a[0]),
+        1,
         (),
     ),
     "cpf.generate": (
         lambda _a, o: cpf.generate(**o),
+        0,
         ("formatted",),
     ),
     "cpf.getInfo": (
         lambda a, _o: cpf.get_info(a[0]),
+        1,
         (),
     ),
 }

@@ -9,7 +9,6 @@ module BrasilInterface
     # C-NORM-3: the dot and the space are removed, at any position. Every value of the wrong shape breaks R1 (DEC-242).
     SHAPE = Normalise::Shape.new(rule: "ncm.R1", separators: ". ", pattern: /\A[0-9]{8}\z/, upper: false)
     MASK = "dddd.dd.dd"
-    CODE_LENGTH = 8
     PRINTED_DOTS = [4, 7].freeze
     ITEMS = Tables::NCM_NCM.to_h { |row| [row[0].delete("."), true] }.freeze
 
@@ -39,7 +38,7 @@ module BrasilInterface
       Normalise.canonical!(fn, value, SHAPE)
     end
 
-    # A dot counts only in the printed form NNNN.NN.NN, and only on a complete code: 8 characters once the spaces and
+    # A dot counts only in the printed form NNNN.NN.NN, and only on a complete code: 8 digits once the spaces and
     # dots are removed (DEC-244). Never raises.
     def dot_out_of_place?(value)
       text = Normalise.bounded(value)
@@ -47,10 +46,10 @@ module BrasilInterface
 
       chars = text.delete(" ").chars
       dots = chars.each_index.select { |i| chars[i] == "." }
-      chars.size - dots.size == CODE_LENGTH && !dots.empty? && dots != PRINTED_DOTS
+      !Normalise.canonical(value, SHAPE).nil? && !dots.empty? && dots != PRINTED_DOTS
     end
 
     private_class_method :checked, :dot_out_of_place?
-    private_constant :SHAPE, :MASK, :CODE_LENGTH, :PRINTED_DOTS, :ITEMS
+    private_constant :SHAPE, :MASK, :PRINTED_DOTS, :ITEMS
   end
 end

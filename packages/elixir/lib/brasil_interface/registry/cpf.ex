@@ -8,27 +8,27 @@ defmodule BrasilInterface.Registry.Cpf do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("cpf.isValid") do
     call = fn [value], _o -> Cpf.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cpf.format") do
     call = fn [value], o -> Cpf.format(value, o) end
-    {:ok, {call, [obfuscate: :boolean]}}
+    {:ok, {call, 1, [obfuscate: :boolean]}}
   end
 
   def fetch("cpf.parse") do
     call = fn [value], _o -> Cpf.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cpf.generate") do
     call = fn [], o -> Cpf.generate(o) end
-    {:ok, {call, [formatted: :boolean]}}
+    {:ok, {call, 0, [formatted: :boolean]}}
   end
 
   def fetch("cpf.getInfo") do
     call = fn [value], _o -> Cpf.get_info(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

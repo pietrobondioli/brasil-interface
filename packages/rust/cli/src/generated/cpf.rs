@@ -159,8 +159,8 @@ fn call_cpf_is_valid(request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_cpf_format(request: &Request) -> Result<Value, Failure> {
-    let value = request.text(0)?;
     let obfuscate = request.flag("obfuscate")?;
+    let value = request.text(0)?;
     let options = cpf::FormatOptions { obfuscate };
     let result = cpf::format_with(value, options)?;
     Ok(Value::from(result))

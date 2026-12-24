@@ -8,17 +8,17 @@ defmodule BrasilInterface.Registry.Cei do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("cei.isValid") do
     call = fn [value], _o -> Cei.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cei.format") do
     call = fn [value], _o -> Cei.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cei.parse") do
     call = fn [value], _o -> Cei.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

@@ -131,9 +131,9 @@ func TestGetAddressInfoBrasilApi(t *testing.T) {
 func TestGetAddressInfoRefusesBadValues(t *testing.T) {
 	t.Parallel()
 	_, err := cep.GetAddressInfo(context.Background(), "1310100")
-	wantRefusal(t, err, apis.KindInvalidInput, "cep", "cep.R9")
+	wantRefusal(t, err, apis.KindInvalidInput, "cep", "cep.R1")
 	_, err = cep.GetAddressInfo(context.Background(), "01310/100")
-	wantRefusal(t, err, apis.KindInvalidInput, "cep", "cep.R9")
+	wantRefusal(t, err, apis.KindInvalidInput, "cep", "cep.R2")
 }
 
 func TestCallsRefuseABadTimeout(t *testing.T) {

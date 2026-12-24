@@ -48,12 +48,8 @@ public class CpfTests
     }
 
     [Fact]
-    public void FormatRejectsNullOptionsWithInvalidArgument()
-    {
-        var e = Assert.Throws<BrasilInterfaceException>(() => Cpf.Format("52998224725", null));
-        Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
-        Assert.Equal("cpf.format", e.Function);
-    }
+    public void FormatTakesNullOptionsAsNotGiven() =>
+        Assert.Equal(Cpf.Format("52998224725", new Cpf.FormatOptions()), Cpf.Format("52998224725", null));
 
     [Fact]
     public void GenerateIsAlwaysValid()
@@ -138,12 +134,7 @@ public class CnpjTests
     }
 
     [Fact]
-    public void GenerateRejectsNullOptionsWithInvalidArgument()
-    {
-        var e = Assert.Throws<BrasilInterfaceException>(() => Cnpj.Generate(null));
-        Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
-        Assert.Equal("cnpj.generate", e.Function);
-    }
+    public void GenerateTakesNullOptionsAsNotGiven() => Assert.True(Cnpj.IsValid(Cnpj.Generate(null)));
 
     [Fact]
     public void GetInfoSplitsRootBranchAndCheckDigits()
@@ -257,12 +248,7 @@ public class IeTests
     }
 
     [Fact]
-    public void GenerateRaisesInvalidArgumentForNullOptions()
-    {
-        var e = Assert.Throws<BrasilInterfaceException>(() => Ie.Generate(null));
-        Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
-        Assert.Equal("options", e.Field);
-    }
+    public void GenerateTakesNullOptionsAsNotGiven() => Assert.NotNull(Ie.Generate(null));
 }
 
 public class PisTests

@@ -60,34 +60,15 @@ final Shape _shape = Shape(
   separators: ' ',
   upper: true,
   pattern: RegExp(r'^[0-9]{6}[A-Z0-9]{12}[0-9]{26}$'),
+  steps: const Steps(
+    symbol: 'nfeKey.R2',
+    alphabet: 'nfeKey.R4',
+    length: 'nfeKey.R1',
+    chars: alnumUpper,
+    size: 44,
+  ),
 );
 const String _mask = 'dddd dddd dddd dddd dddd dddd dddd dddd dddd dddd dddd';
-final RegExp _symbol = RegExp(r'[^\p{L}\p{N}]', unicode: true);
-final RegExp _notAlnum = RegExp('[^0-9A-Za-z]');
-
-/// The rule a value of the wrong shape breaks, checked in this order: a symbol
-/// (R2), a letter or digit outside the alphabet (R4), a length other than 44
-/// or a value over 256 code points (R1), else the layout (R4).
-String _brokenRule(String value) {
-  final s = bounded(value);
-  if (s == null) return 'nfeKey.R1';
-  final bare = s.replaceAll(' ', '');
-  if (bare.contains(_symbol)) return 'nfeKey.R2';
-  if (bare.contains(_notAlnum)) return 'nfeKey.R4';
-  return bare.runes.length == 44 ? 'nfeKey.R4' : 'nfeKey.R1';
-}
-
-/// The canonical form of [value] (R1 to R4), or `invalid_input` raised by [fn].
-String _canonicalOrThrow(String fn, String value) {
-  final s = canonical(value, _shape);
-  if (s != null) return s;
-  throw BrasilInterfaceException(
-    ErrorKind.invalidInput,
-    fn,
-    '$fn: value has the wrong shape',
-    rule: _brokenRule(value),
-  );
-}
 
 /// Whether position 44 is the check digit of the first 43 characters (R5).
 bool _checkDigitOk(String s) =>
@@ -104,15 +85,15 @@ bool isValid(String value) {
 /// Formats [value] in groups of four separated by spaces (R8). Checks the shape
 /// only, not the check digit.
 String format(String value) =>
-    mask(_mask, _canonicalOrThrow('nfeKey.format', value));
+    mask(_mask, canonicalOrThrow('nfeKey.format', value, _shape));
 
 /// The 44-character canonical form of [value] (R9). Checks the shape only.
-String parse(String value) => _canonicalOrThrow('nfeKey.parse', value);
+String parse(String value) => canonicalOrThrow('nfeKey.parse', value, _shape);
 
 /// The fields of a valid NF-e access key. Throws `invalid_input` for a bad
 /// shape and `invalid_check_digit` (R5) for a wrong check digit.
 NfeKeyInfo getInfo(String value) {
-  final s = _canonicalOrThrow('nfeKey.getInfo', value);
+  final s = canonicalOrThrow('nfeKey.getInfo', value, _shape);
   if (!_checkDigitOk(s)) {
     throw const BrasilInterfaceException(
       ErrorKind.invalidCheckDigit,

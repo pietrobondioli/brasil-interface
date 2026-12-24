@@ -26,6 +26,17 @@ final class RespondTest extends TestCase
         self::assertStringStartsWith('JsonException:', $notJson['crash']);
     }
 
+    public function testAWholeNumberWrittenAsAFloatIsAnInteger(): void
+    {
+        $add = static fn(string $n): array => Respond::line('{"fn":"date.addBusinessDays","args":["2026-12-21",' . $n . ']}');
+        self::assertSame(['returns' => '2026-12-23'], $add('2.0'));
+        foreach (['1e20' => 'out_of_range', '-1e20' => 'invalid_argument', '1.5' => 'invalid_argument'] as $n => $kind) {
+            $error = $add($n)['error'] ?? null;
+            self::assertIsArray($error);
+            self::assertSame($kind, $error['kind']);
+        }
+    }
+
     public function testRejectsAMalformedRequest(): void
     {
         $malformed = ['crash' => 'LogicException: malformed request'];
@@ -75,7 +86,7 @@ final class RespondTest extends TestCase
                 'kind' => 'invalid_argument',
                 'function' => 'date.isHoliday',
                 'message' => 'date.isHoliday: uf must be a string',
-                'rule' => 'C-OPT-2',
+                'rule' => 'C-NORM-9',
                 'field' => 'uf',
             ]],
             Respond::line('{"fn":"date.isHoliday","args":["2026-01-01"],"options":{"uf":5}}'),
@@ -112,7 +123,7 @@ final class RespondTest extends TestCase
                     'kind' => 'invalid_argument',
                     'function' => 'pixCode.build',
                     'message' => 'pixCode.build: fields must be an object',
-                    'rule' => 'C-OPT-1',
+                    'rule' => 'pixCode.R34',
                     'field' => 'fields',
                 ]],
                 Respond::line('{"fn":"pixCode.build","args":[' . $record . ']}'),
@@ -134,8 +145,8 @@ final class RespondTest extends TestCase
             ['error' => [
                 'kind' => 'invalid_argument',
                 'function' => 'pixCode.build',
-                'message' => 'pixCode.build: pixKey must be a string',
-                'rule' => 'C-OPT-2',
+                'message' => 'pixCode.build: bad pixKey',
+                'rule' => 'pixCode.R34',
                 'field' => 'pixKey',
             ]],
             Respond::line('{"fn":"pixCode.build","args":[{"pixKey":5,"merchantName":"A","merchantCity":"B"}]}'),
@@ -168,7 +179,7 @@ final class RespondTest extends TestCase
 
     public function testAnOptionsValueThatIsNotAnObjectIsInvalidArgumentNamingOptions(): void
     {
-        foreach (['[]', '[1]', '"x"', '5', 'null'] as $options) {
+        foreach (['[]', '[1]', '"x"', '5'] as $options) {
             self::assertSame(
                 ['error' => [
                     'kind' => 'invalid_argument',
@@ -233,5 +244,31 @@ final class RespondTest extends TestCase
             ]],
             Respond::line('{"fn":"pixCode.build","args":[{}]}'),
         );
+    }
+
+    public function testARequestPhpCannotSendIsRefused(): void
+    {
+        $refused = [
+            'not representable: value is a string in PHP' => '{"fn":"cpf.isValid","args":[52998224725]}',
+            'not representable: endDate is a string in PHP' => '{"fn":"date.differenceInBusinessDays","args":[1,null]}',
+            'cpf.isValid takes 1 arguments, got 2' => '{"fn":"cpf.isValid","args":["52998224725","x"]}',
+        ];
+        foreach ($refused as $message => $line) {
+            self::assertSame(['refused' => $message], Respond::line($line));
+        }
+    }
+
+    public function testAnOptionOrAnotherArgumentIsJudgedBeforeAnArgumentThatIsNotText(): void
+    {
+        $lines = [
+            '{"fn":"date.isBusinessDay","args":[5],"options":{"uf":"XX"}}' => 'C-NORM-9',
+            '{"fn":"date.isBusinessDay","args":[5],"options":{"uf":5}}' => 'C-NORM-9',
+            '{"fn":"date.addBusinessDays","args":[5,1.5]}' => 'date.R18',
+        ];
+        foreach ($lines as $line => $rule) {
+            $error = Respond::line($line)['error'] ?? null;
+            self::assertIsArray($error);
+            self::assertSame($rule, $error['rule']);
+        }
     }
 }

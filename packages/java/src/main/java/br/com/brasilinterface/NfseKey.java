@@ -10,9 +10,8 @@ public final class NfseKey {
           " ",
           true,
           Pattern.compile("[0-9]{9}[A-Z0-9]{12}[0-9]{19}[A-Z0-9]{9}[0-9]"),
-          "nfseKey.R4");
-  private static final Pattern SYMBOL = Pattern.compile("[^\\p{L}\\p{N}]");
-  private static final Pattern NOT_ALPHANUMERIC = Pattern.compile("[^0-9A-Za-z]");
+          "nfseKey.R4",
+          new Normalise.Steps("nfseKey.R2", "nfseKey.R1", "nfseKey.R1", Normalise.UPPER_ALNUM, 50));
   private static final Pattern CPF_DIGITS = Pattern.compile("[0-9]{11}");
 
   private NfseKey() {}
@@ -65,12 +64,7 @@ public final class NfseKey {
    * The canonical form (shape R1 to R4, federal id R5), or {@code invalid_input} naming the rule.
    */
   private static String shapeOrThrow(String fn, @Nullable String value) {
-    String s =
-        Normalise.canonical(value, SHAPE)
-            .orElseThrow(
-                () ->
-                    new BrasilInterfaceException(
-                        ErrorKind.INVALID_INPUT, fn, failedRule(value), fn + ": wrong shape"));
+    String s = Normalise.require(fn, value, SHAPE);
     if (!federalIdOk(s)) {
       throw new BrasilInterfaceException(
           ErrorKind.INVALID_INPUT,
@@ -79,22 +73,6 @@ public final class NfseKey {
           fn + ": the federal identifier has the wrong shape");
     }
     return s;
-  }
-
-  /**
-   * The first rule a value fails: a character that is neither a letter nor a digit (R2), then a
-   * character outside ASCII letters and digits or a wrong layout at 50 characters (R4), else the
-   * length (R1).
-   */
-  private static String failedRule(@Nullable String value) {
-    String bare = Normalise.bounded(value).orElse("").replace(" ", "");
-    if (SYMBOL.matcher(bare).find()) {
-      return "nfseKey.R2";
-    }
-    if (NOT_ALPHANUMERIC.matcher(bare).find() || bare.length() == 50) {
-      return "nfseKey.R4";
-    }
-    return "nfseKey.R1";
   }
 
   /**

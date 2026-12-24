@@ -8,22 +8,22 @@ defmodule BrasilInterface.Registry.Cfop do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("cfop.isValid") do
     call = fn [value], _o -> Cfop.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cfop.format") do
     call = fn [value], _o -> Cfop.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cfop.parse") do
     call = fn [value], _o -> Cfop.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cfop.get") do
     call = fn [value], _o -> Cfop.get(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

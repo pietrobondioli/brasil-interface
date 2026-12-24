@@ -8,3 +8,6 @@ var registry = map[string]entry{}
 
 // optionKeys are the option keys each function declares (C-OPT-1). Each <domain>_registry.go fills it.
 var optionKeys = map[string][]string{}
+
+// paramNames are the arguments of each function, in order. Each <domain>_registry.go fills it.
+var paramNames = map[string][]string{}

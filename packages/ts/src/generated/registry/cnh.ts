@@ -4,14 +4,17 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "cnh.isValid": {
+    params: 1,
     options: [],
     call: (a) => cnh.isValid(a[0] as string),
   },
   "cnh.parse": {
+    params: 1,
     options: [],
     call: (a) => cnh.parse(a[0] as string),
   },
   "cnh.generate": {
+    params: 0,
     options: [],
     call: () => cnh.generate(),
   },

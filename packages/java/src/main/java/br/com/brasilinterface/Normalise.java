@@ -1,5 +1,6 @@
 package br.com.brasilinterface;
 
+import java.util.Objects;
 import java.util.Optional;
 import java.util.regex.Pattern;
 import org.jspecify.annotations.Nullable;
@@ -13,12 +14,36 @@ final class Normalise {
   private static final String ACCENTED = "áàâãäÁÀÂÃÄçÇéêÉÊíÍóôõÓÔÕúüÚÜ";
   private static final String PLAIN = "aaaaaaaaaa" + "cc" + "eeee" + "ii" + "oooooo" + "uuuu";
 
+  /** One allowed digit, for the {@code chars} of a {@link Steps}. */
+  static final Pattern DIGIT = Pattern.compile("[0-9]");
+
+  /** One upper-case letter or digit, for the {@code chars} of a {@link Steps}. */
+  static final Pattern UPPER_ALNUM = Pattern.compile("[A-Z0-9]");
+
+  /**
+   * The rules of the three normalisation steps a wrong shape can break, checked in this order.
+   * {@code size} is the canonical length, when a value of the right alphabet can have another
+   * length; without it every wrong length gives {@code length}.
+   */
+  record Steps(
+      String symbol, String alphabet, String length, Pattern chars, @Nullable Integer size) {
+    Steps(String symbol, String alphabet, String length, Pattern chars) {
+      this(symbol, alphabet, length, chars, null);
+    }
+  }
+
   /**
    * What normalisation keeps of one identifier: the separators to drop (C-NORM-3), whether to fold
-   * ASCII a-z to upper case (C-NORM-5), the canonical form the result must match, and the rule id
-   * an input of the wrong shape fails (C-ERR-3).
+   * ASCII a-z to upper case (C-NORM-5), the canonical form the result must match, the rule id an
+   * input of the wrong shape fails (C-ERR-3), and which rule each step breaks, when the domain
+   * names them.
    */
-  record Shape(String separators, boolean upper, Pattern pattern, String rule) {}
+  record Shape(
+      String separators, boolean upper, Pattern pattern, String rule, @Nullable Steps steps) {
+    Shape(String separators, boolean upper, Pattern pattern, String rule) {
+      this(separators, upper, pattern, rule, null);
+    }
+  }
 
   private Normalise() {}
 
@@ -47,18 +72,58 @@ final class Normalise {
   }
 
   private static Optional<String> match(String trimmed, Shape shape) {
-    String bare = stripSeparators(trimmed, shape.separators());
-    String folded = shape.upper() ? foldUpper(bare) : bare;
+    String folded = shaped(trimmed, shape);
     return shape.pattern().matcher(folded).matches() ? Optional.of(folded) : Optional.empty();
   }
 
-  /** The canonical form, or {@code INVALID_INPUT} naming {@code fn}. */
+  /** The value without its separators, and with ASCII a-z folded when the shape says so. */
+  private static String shaped(String trimmed, Shape shape) {
+    String bare = stripSeparators(trimmed, shape.separators());
+    return shape.upper() ? foldUpper(bare) : bare;
+  }
+
+  /**
+   * The value trimmed, without separators and with ASCII a-z folded when the shape says so, or
+   * empty when it is null or over the cap. Not checked against the pattern.
+   */
+  static Optional<String> folded(@Nullable String value, Shape shape) {
+    return bounded(value).map(t -> shaped(t, shape));
+  }
+
+  /**
+   * The canonical form, or {@code INVALID_INPUT} naming {@code fn} and the rule the value breaks.
+   */
   static String require(String fn, @Nullable String value, Shape shape) {
     return canonical(value, shape)
         .orElseThrow(
             () ->
                 new BrasilInterfaceException(
-                    ErrorKind.INVALID_INPUT, fn, shape.rule(), fn + ": value has the wrong shape"));
+                    ErrorKind.INVALID_INPUT,
+                    fn,
+                    brokenRule(folded(value, shape), shape),
+                    fn + ": value has the wrong shape"));
+  }
+
+  /**
+   * The first step of {@code shape.steps()} that {@code folded} breaks, else the shape's rule. A
+   * symbol is any character that is not an ASCII letter or digit (C-NORM-3).
+   */
+  private static String brokenRule(Optional<String> folded, Shape shape) {
+    Steps steps = shape.steps();
+    if (steps == null) {
+      return shape.rule();
+    }
+    if (folded.isEmpty()) {
+      return steps.length();
+    }
+    String s = folded.get();
+    if (!s.chars().allMatch(c -> c < 128 && Character.isLetterOrDigit(c))) {
+      return steps.symbol();
+    }
+    if (s.chars().anyMatch(c -> !steps.chars().matcher(String.valueOf((char) c)).matches())) {
+      return steps.alphabet();
+    }
+    return Objects.equals(steps.size(), s.length()) ? shape.rule() : steps.length();
   }
 
   /** Unicode White_Space (C-NORM-2), listed on purpose: String.strip() misses U+00A0 and more. */

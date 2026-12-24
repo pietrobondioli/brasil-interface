@@ -25,6 +25,12 @@ final Shape _shape = Shape(
   separators: ' ',
   upper: false,
   pattern: RegExp(r'^[0-9]{12}$'),
+  steps: const Steps(
+    symbol: 'voterId.R2',
+    alphabet: 'voterId.R2',
+    length: 'voterId.R1',
+    chars: digits,
+  ),
 );
 const List<int> _w1 = [2, 3, 4, 5, 6, 7, 8, 9];
 const List<int> _w2 = [7, 8, 9];
@@ -55,14 +61,16 @@ List<int> _accepted(int sum, String uf, Mode mode) {
   return [r];
 }
 
-/// DV1 (position 11) and DV2 (position 12) match in [mode] (R5, R6). DV2 uses
-/// DV1 as written.
-bool _checkDigitsOk(String s, Mode mode) {
+/// The rule of the first check digit wrong in [mode], or null (R5, R6). DV2
+/// reads DV1 as it is.
+String? _wrongDigitRule(String s, Mode mode) {
   final uf = _uf(s);
   final sum1 = weightedSum(s.substring(0, 8), _w1);
+  if (!_accepted(sum1, uf, mode).contains(valueAt(s, 10))) return 'voterId.R5';
   final sum2 = weightedSum(s.substring(8, 11), _w2);
-  return _accepted(sum1, uf, mode).contains(valueAt(s, 10)) &&
-      _accepted(sum2, uf, mode).contains(valueAt(s, 11));
+  return _accepted(sum2, uf, mode).contains(valueAt(s, 11))
+      ? null
+      : 'voterId.R6';
 }
 
 /// Whether [value] is a valid voter ID: 12 digits after normalisation, a listed
@@ -72,7 +80,7 @@ bool isValid(String value, {Mode mode = Mode.permissive}) {
   final s = canonical(value, _shape);
   return s != null &&
       voterIdUfCodes.containsKey(_uf(s)) &&
-      _checkDigitsOk(s, mode);
+      _wrongDigitRule(s, mode) == null;
 }
 
 /// The canonical form (12 digits) of [value]. Checks the shape only.
@@ -111,12 +119,13 @@ VoterIdInfo getInfo(String value) {
       rule: 'voterId.R4',
     );
   }
-  if (!_checkDigitsOk(s, Mode.permissive)) {
-    throw const BrasilInterfaceException(
+  final rule = _wrongDigitRule(s, Mode.permissive);
+  if (rule != null) {
+    throw BrasilInterfaceException(
       ErrorKind.invalidCheckDigit,
       'voterId.getInfo',
       'voterId.getInfo: check digits do not match',
-      rule: 'voterId.R8',
+      rule: rule,
     );
   }
   return VoterIdInfo(uf: uf);

@@ -14,22 +14,21 @@ __all__ = ["format", "is_valid", "parse"]
 # C-NORM-3: the space is a separator anywhere. A dot is one only in its printed places (DEC-244).
 _SHAPE: Final = Shape(separators=". ", pattern=re.compile(r"[0-9]{8}"), rule="ncm.R1")
 _PRINTED_DOTS: Final = (4, 7)
-_CODE_LENGTH: Final = 8
 _ITEMS: Final = frozenset(row.code.replace(".", "") for row in NCM_NCM)
 
 
 def _dot_out_of_place(value: object) -> bool:
     """Return whether a complete code has a dot outside its printed places (R3).
 
-    A complete code has eight characters once the spaces and dots are removed. Another length is
-    judged by its length (R1). Spaces do not count.
+    A complete code has eight digits once the spaces and dots are removed. Any other value is
+    judged by R1, which comes first. Spaces do not count.
     """
     text = bounded(value)
     if text is None:
         return False
     chars = list(text.replace(" ", ""))
     dots = tuple(i for i, c in enumerate(chars) if c == ".")
-    complete = len(chars) - len(dots) == _CODE_LENGTH
+    complete = canonical(value, _SHAPE) is not None
     return complete and bool(dots) and dots != _PRINTED_DOTS
 
 

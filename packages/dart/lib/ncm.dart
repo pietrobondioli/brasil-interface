@@ -22,12 +22,10 @@ final Shape _shape = Shape(
   pattern: RegExp(r'^[0-9]{8}$'),
 );
 
-const int _codeLength = 8;
-
 final Set<String> _items = {...ncmNcm};
 
 /// A dot counts only in the printed form NNNN.NN.NN, and only on a complete
-/// code: 8 characters once the spaces and dots are removed (DEC-244). Never
+/// code: 8 digits once the spaces and dots are removed (DEC-244). Never
 /// throws.
 bool _dotOutOfPlace(String value) {
   final text = bounded(value);
@@ -38,9 +36,7 @@ bool _dotOutOfPlace(String value) {
       if (runes[i] == 0x2E) i,
   ];
   final printed = dots.length == 2 && dots[0] == 4 && dots[1] == 7;
-  return runes.length - dots.length == _codeLength &&
-      dots.isNotEmpty &&
-      !printed;
+  return canonical(value, _shape) != null && dots.isNotEmpty && !printed;
 }
 
 /// The canonical form of [value] (R1, R3), or `invalid_input` raised by [fn].

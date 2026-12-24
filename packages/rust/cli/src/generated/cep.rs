@@ -234,7 +234,6 @@ pub(super) fn call(op: &str, request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_cep_apis_get_address_info(request: &Request) -> Result<Value, Failure> {
-    let cep = request.text(0)?;
     let provider = match request.choice("provider", "viaCep")? {
         "viaCep" => brasil_interface_apis::cep::Provider::ViaCep,
         "brasilApi" => brasil_interface_apis::cep::Provider::BrasilApi,
@@ -243,6 +242,7 @@ fn call_cep_apis_get_address_info(request: &Request) -> Result<Value, Failure> {
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
+    let cep = request.text(0)?;
     let options = brasil_interface_apis::cep::GetAddressInfoOptions {
         provider,
         base_url,
@@ -254,12 +254,12 @@ fn call_cep_apis_get_address_info(request: &Request) -> Result<Value, Failure> {
 }
 
 fn call_cep_apis_get_info_by_address(request: &Request) -> Result<Value, Failure> {
-    let uf = request.text(0)?;
-    let city = request.text(1)?;
-    let street = request.text(2)?;
     let base_url = request.option_text("baseUrl")?;
     let timeout = request.seconds("timeout")?;
     let user_agent = request.option_text("userAgent")?;
+    let city = request.text(1)?;
+    let street = request.text(2)?;
+    let uf = request.uf(0, "C-NORM-9")?;
     let options = ClientOptions {
         base_url,
         timeout,

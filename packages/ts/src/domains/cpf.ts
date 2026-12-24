@@ -24,7 +24,13 @@ export interface CpfInfo {
   states: string[];
 }
 
-const SHAPE: Shape = { separators: " .-", upper: false, pattern: /^[0-9]{11}$/u, rule: "cpf.R1" };
+const SHAPE: Shape = {
+  separators: " .-",
+  upper: false,
+  pattern: /^[0-9]{11}$/u,
+  rule: "cpf.R1",
+  steps: { symbol: "cpf.R2", alphabet: "cpf.R1", length: "cpf.R1", chars: /[0-9]/u },
+};
 const MASK = "ddd.ddd.ddd-dd";
 const W1 = [10, 9, 8, 7, 6, 5, 4, 3, 2];
 const W2 = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2];

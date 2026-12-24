@@ -29,9 +29,17 @@ class CboTest < Minitest::Test
     end
   end
 
-  def test_a_wrong_length_a_letter_a_non_ascii_digit_or_an_accent_is_r1
-    ["01010", "0101050", "0101-5", "0101O5", "０１０１０５", "010105é", "", "   "].each do |value|
+  def test_a_wrong_length_or_an_ascii_letter_is_r1
+    ["01010", "0101050", "0101-5", "0101O5", "", "   "].each do |value|
       assert_error :invalid_input, "cbo.format", "cbo.R1" do
+        CBO.format(value)
+      end
+    end
+  end
+
+  def test_a_non_ascii_digit_or_an_accent_is_a_symbol_r2
+    ["０１０１０５", "010105é"].each do |value|
+      assert_error :invalid_input, "cbo.format", "cbo.R2" do
         CBO.format(value)
       end
     end

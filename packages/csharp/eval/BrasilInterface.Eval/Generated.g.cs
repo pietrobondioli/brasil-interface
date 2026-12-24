@@ -67,6 +67,62 @@ internal static class Registry
             VoterIdRegistry.DeclaredOptions
         );
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        Merge<IReadOnlyList<string>>(
+            AreaCodeRegistry.Params,
+            BankRegistry.Params,
+            BoletoRegistry.Params,
+            CaepfRegistry.Params,
+            CboRegistry.Params,
+            CeiRegistry.Params,
+            CepRegistry.Params,
+            CertidaoRegistry.Params,
+            CestRegistry.Params,
+            CfopRegistry.Params,
+            Cid10Registry.Params,
+            ClassTribRegistry.Params,
+            CnaeRegistry.Params,
+            CnhRegistry.Params,
+            CnoRegistry.Params,
+            CnpjRegistry.Params,
+            CnsRegistry.Params,
+            CpfRegistry.Params,
+            CreditCardRegistry.Params,
+            CsosnRegistry.Params,
+            CstRegistry.Params,
+            CstIbsCbsRegistry.Params,
+            CurrencyRegistry.Params,
+            BrDateRegistry.Params,
+            EmailRegistry.Params,
+            GtinRegistry.Params,
+            IbanRegistry.Params,
+            IeRegistry.Params,
+            IsbnRegistry.Params,
+            LegalNatureRegistry.Params,
+            LegalProcessRegistry.Params,
+            LicensePlateRegistry.Params,
+            MunicipalityRegistry.Params,
+            NbsRegistry.Params,
+            NcmRegistry.Params,
+            NfeKeyRegistry.Params,
+            NfseKeyRegistry.Params,
+            NumberRegistry.Params,
+            PassportRegistry.Params,
+            PhoneRegistry.Params,
+            PisRegistry.Params,
+            PixCodeRegistry.Params,
+            PixKeyRegistry.Params,
+            RenavamRegistry.Params,
+            RgRegistry.Params,
+            ServiceItemRegistry.Params,
+            StateRegistry.Params,
+            SuframaRegistry.Params,
+            TextRegistry.Params,
+            VinRegistry.Params,
+            VoterIdRegistry.Params
+        );
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         Merge<Func<JsonElement, object?>>(
             AreaCodeRegistry.Calls,

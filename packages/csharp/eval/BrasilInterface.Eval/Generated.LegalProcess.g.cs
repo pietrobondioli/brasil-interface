@@ -22,12 +22,27 @@ internal static class LegalProcessRegistry
             ["legalProcess.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["legalProcess.format"] = ["value"],
+            ["legalProcess.generate"] = [],
+            ["legalProcess.getInfo"] = ["value"],
+            ["legalProcess.isValid"] = ["value"],
+            ["legalProcess.parse"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {
             ["legalProcess.isValid"] = r => LegalProcess.IsValid(Args.Str(r, 0)),
             ["legalProcess.format"] = r => LegalProcess.Format(Args.Str(r, 0)),
-            ["legalProcess.generate"] = r => LegalProcess.Generate(new LegalProcess.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
+            ["legalProcess.generate"] = r =>
+            {
+                var options = new LegalProcess.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) };
+                return LegalProcess.Generate(options);
+            },
             ["legalProcess.parse"] = r => LegalProcess.Parse(Args.Str(r, 0)),
             ["legalProcess.getInfo"] = r => LegalProcess.GetInfo(Args.Str(r, 0)),
         };

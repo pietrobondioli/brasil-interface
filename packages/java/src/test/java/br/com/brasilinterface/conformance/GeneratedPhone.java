@@ -24,6 +24,18 @@ final class GeneratedPhone {
           Map.entry("phone.parse", Set.of()),
           Map.entry("phone.removeInternationalDialingCode", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("phone.format", List.of("value")),
+          Map.entry("phone.generate", List.of()),
+          Map.entry("phone.isValid", List.of("value")),
+          Map.entry("phone.isValidLandline", List.of("value")),
+          Map.entry("phone.isValidMobile", List.of("value")),
+          Map.entry("phone.isValidService", List.of("value")),
+          Map.entry("phone.parse", List.of("value")),
+          Map.entry("phone.removeInternationalDialingCode", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "phone.isValid" -> phoneIsValid(args);

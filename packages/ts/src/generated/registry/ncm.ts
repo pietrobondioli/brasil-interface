@@ -4,14 +4,17 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "ncm.format": {
+    params: 1,
     options: [],
     call: (a) => ncm.format(a[0] as string),
   },
   "ncm.parse": {
+    params: 1,
     options: [],
     call: (a) => ncm.parse(a[0] as string),
   },
   "ncm.isValid": {
+    params: 1,
     options: [],
     call: (a) => ncm.isValid(a[0] as string),
   },

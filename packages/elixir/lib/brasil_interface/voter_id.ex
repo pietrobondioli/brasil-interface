@@ -38,7 +38,7 @@ defmodule BrasilInterface.VoterId do
       Options.take!("voterId.isValid", opts, mode: {[:permissive, :strict], :permissive})
 
     case canonical("voterId.isValid", value) do
-      {:ok, s} -> uf_known?(s) and checks_ok?(s, mode)
+      {:ok, s} -> uf_known?(s) and is_nil(wrong_digit(s, mode))
       {:error, _error} -> false
     end
   end
@@ -90,7 +90,13 @@ defmodule BrasilInterface.VoterId do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, ~r/\A[0-9]{12}\z/, "voterId.R1")
+    do:
+      Normalise.canonical(function, value, @separators, ~r/\A[0-9]{12}\z/, "voterId.R1",
+        symbol: "voterId.R2",
+        alphabet: "voterId.R2",
+        length: "voterId.R1",
+        chars: "0-9"
+      )
 
   defp uf_code(<<_base::binary-size(8), uf::binary-size(2), _rest::binary>>), do: uf
 
@@ -105,29 +111,35 @@ defmodule BrasilInterface.VoterId do
   end
 
   defp check_valid(function, s) do
-    if checks_ok?(s, :permissive),
-      do: :ok,
-      else:
+    case wrong_digit(s, :permissive) do
+      nil ->
+        :ok
+
+      rule ->
         {:error,
-         Error.new(
-           :invalid_check_digit,
-           function,
-           "#{function}: check digits do not match",
-           "voterId.R8"
-         )}
+         Error.new(:invalid_check_digit, function, "#{function}: check digits do not match", rule)}
+    end
   end
 
-  defp checks_ok?(s, mode) do
+  # The rule of the first check digit wrong in `mode`: DV1 (R5), then DV2 (R6), which reads DV1 as
+  # written. Nil when both are right.
+  defp wrong_digit(s, mode) do
     <<base::binary-size(8), uf::binary-size(2), c1::binary-size(1), c2::binary-size(1)>> = s
     uf_n = String.to_integer(uf)
-    sum1 = Digits.weighted_sum(base, @w1)
-    sum2 = Digits.weighted_sum(uf <> c1, @w2)
 
-    Digits.digit_value(c1) in accepted(sum1, uf_n, mode) and
-      Digits.digit_value(c2) in accepted(sum2, uf_n, mode)
+    cond do
+      Digits.digit_value(c1) not in accepted(Digits.weighted_sum(base, @w1), uf_n, mode) ->
+        "voterId.R5"
+
+      Digits.digit_value(c2) not in accepted(Digits.weighted_sum(uf <> c1, @w2), uf_n, mode) ->
+        "voterId.R6"
+
+      true ->
+        nil
+    end
   end
 
-  # voterId.R5 to R7: remainder 10 gives digit 0; remainder 0 gives 0 or 1 in UF 01 and 02
+  # Remainder 10 gives digit 0; remainder 0 gives 0 or 1 in UF 01 and 02
   # (permissive), or 1 only (strict).
   defp accepted(total, uf, mode) do
     case rem(total, 11) do

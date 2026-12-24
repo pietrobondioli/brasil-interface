@@ -33,7 +33,7 @@ fn digits(function: &'static str, value: &str) -> Result<String, Error> {
         if c == '-' {
             i != HYPHEN_AT
         } else {
-            !c.is_alphanumeric()
+            !c.is_ascii_alphanumeric()
         }
     });
     if symbol {
@@ -117,16 +117,12 @@ mod tests {
     }
 
     #[test]
-    fn a_wrong_length_letter_fullwidth_digit_or_accent_is_r1() {
-        for v in [
-            "",
-            "61251",
-            "6125100",
-            "61251A",
-            "\u{ff16}12510",
-            "6125\u{e9}0",
-            "6125-1",
-        ] {
+    fn a_wrong_length_or_letter_is_r1_and_a_symbol_is_r2() {
+        for v in ["\u{ff16}12510", "6125\u{e9}0"] {
+            assert_eq!(parse(v).unwrap_err().rule, "cbo.R2", "{v}");
+            assert_eq!(format(v).unwrap_err().rule, "cbo.R2", "{v}");
+        }
+        for v in ["", "61251", "6125100", "61251A", "6125-1"] {
             assert_eq!(parse(v).unwrap_err().rule, "cbo.R1", "{v}");
             assert_eq!(format(v).unwrap_err().rule, "cbo.R1", "{v}");
         }

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Final
 
 from brasil_interface._digits import key_check_digit, mask
-from brasil_interface._normalise import MAX_CODE_POINTS, Shape, canonical, trim
+from brasil_interface._normalise import Shape, Steps, canonical, canonical_or_raise
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
 __all__ = [
@@ -39,35 +39,20 @@ _SHAPE: Final = Shape(
     pattern=re.compile(r"[0-9]{6}[A-Z0-9]{12}[0-9]{26}"),
     rule="nfeKey.R4",
     upper=True,
+    steps=Steps(
+        symbol="nfeKey.R2",
+        alphabet="nfeKey.R1",
+        length="nfeKey.R1",
+        chars=re.compile(r"[A-Z0-9]"),
+        size=44,
+    ),
 )
-_SIZE: Final = 44
 _MASK: Final = "dddd dddd dddd dddd dddd dddd dddd dddd dddd dddd dddd"
-
-
-def _rule(value: object) -> str:
-    """Return the rule a bad value breaks: R1 for the length, R2 for a symbol, else R4."""
-    if not isinstance(value, str) or len(value) > MAX_CODE_POINTS:
-        return "nfeKey.R1"
-    bare = "".join(c for c in trim(value) if c not in _SHAPE.separators)
-    if not all(c.isalnum() for c in bare):
-        return "nfeKey.R2"
-    if not all(c.isascii() for c in bare):
-        return "nfeKey.R4"
-    return "nfeKey.R4" if len(bare) == _SIZE else "nfeKey.R1"
 
 
 def _check_ok(s: str) -> bool:
     """Return whether position 44 is the check digit of the first 43 (nfeKey.R5)."""
     return s[43] == key_check_digit(s[:43])
-
-
-def _canonical(fn: str, value: object) -> str:
-    """Return the canonical key, or raise invalid_input naming the rule the value breaks."""
-    s = canonical(value, _SHAPE)
-    if s is None:
-        msg = f"{fn}: value has the wrong shape"
-        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg, rule=_rule(value))
-    return s
 
 
 def is_valid(value: str) -> bool:
@@ -78,17 +63,17 @@ def is_valid(value: str) -> bool:
 
 def format(value: str) -> str:
     """Return the 44 characters in groups of four, separated by spaces (nfeKey.R8)."""
-    return mask(_MASK, _canonical("nfeKey.format", value))
+    return mask(_MASK, canonical_or_raise("nfeKey.format", value, _SHAPE))
 
 
 def parse(value: str) -> str:
     """Return the 44-character canonical form (nfeKey.R9)."""
-    return _canonical("nfeKey.parse", value)
+    return canonical_or_raise("nfeKey.parse", value, _SHAPE)
 
 
 def get_info(value: str) -> NfeKeyInfo:
     """Return the fields of a valid NF-e access key (nfeKey.R6, nfeKey.R7)."""
-    s = _canonical("nfeKey.getInfo", value)
+    s = canonical_or_raise("nfeKey.getInfo", value, _SHAPE)
     if not _check_ok(s):
         raise BrasilInterfaceError(
             ErrorKind.INVALID_CHECK_DIGIT,

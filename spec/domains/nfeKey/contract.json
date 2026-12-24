@@ -649,7 +649,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "nfeKey.R1"
         }
       },
       "rules": [
@@ -668,7 +669,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "nfeKey.R1"
         }
       },
       "rules": [
@@ -740,7 +742,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "nfeKey.R1"
         }
       },
       "rules": [
@@ -759,7 +762,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "nfeKey.R4"
         }
       },
       "rules": [
@@ -837,7 +841,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_check_digit"
+          "kind": "invalid_check_digit",
+          "rule": "nfeKey.R5"
         }
       },
       "rules": [
@@ -856,7 +861,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "nfeKey.R1"
         }
       },
       "rules": [
@@ -865,6 +871,86 @@
       "source": {
         "kind": "convention",
         "rule": "nfeKey.R1"
+      }
+    },
+    {
+      "id": "nfeKey.parse.0006",
+      "fn": "nfeKey.parse",
+      "args": [
+        "3526 0711 2223 3300 0181 55ा0 1000 0000 0110 0000 0013"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "nfeKey.R2"
+        }
+      },
+      "rules": [
+        "nfeKey.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "nfeKey.parse.0007",
+      "fn": "nfeKey.parse",
+      "args": [
+        "3526 0711 2223 3300 0181 55²0 1000 0000 0110 0000 0013"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "nfeKey.R2"
+        }
+      },
+      "rules": [
+        "nfeKey.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "nfeKey.parse.0008",
+      "fn": "nfeKey.parse",
+      "args": [
+        "3526 0711 2223 3300 0181 55🙂0 1000 0000 0110 0000 0013"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "nfeKey.R2"
+        }
+      },
+      "rules": [
+        "nfeKey.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "nfeKey.parse.0009",
+      "fn": "nfeKey.parse",
+      "args": [
+        "3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013                                                                                                                                                                                                                                                                 "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "nfeKey.R1"
+        }
+      },
+      "rules": [
+        "nfeKey.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
       }
     },
     {

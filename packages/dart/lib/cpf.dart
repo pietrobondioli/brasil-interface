@@ -17,6 +17,12 @@ final Shape _shape = Shape(
   separators: ' .-',
   upper: false,
   pattern: RegExp(r'^[0-9]{11}$'),
+  steps: const Steps(
+    symbol: 'cpf.R2',
+    alphabet: 'cpf.R1',
+    length: 'cpf.R1',
+    chars: digits,
+  ),
 );
 const String _mask = 'ddd.ddd.ddd-dd';
 const List<int> _w1 = [10, 9, 8, 7, 6, 5, 4, 3, 2];

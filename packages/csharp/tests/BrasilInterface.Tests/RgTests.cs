@@ -78,13 +78,10 @@ public class RgTests
     }
 
     [Fact]
-    public void IsValidChecksOptionsBeforeTheUf()
+    public void IsValidTakesNullOptionsAsNotGiven()
     {
-        Assert.Equal("options", Thrown(() => Rg.IsValid("120300011", "SP", null)).Field);
-        BrasilInterfaceException e = Thrown(() => Rg.IsValid("x", "AC", null));
-        Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
-        Assert.Equal("C-OPT-2", e.Rule);
-        Assert.Equal("rg.isValid", e.Function);
+        Assert.True(Rg.IsValid("120300011", "SP", null));
+        Assert.Equal("rg.R9", Thrown(() => Rg.IsValid("x", "AC", null)).Rule);
     }
 
     [Theory]
@@ -99,7 +96,7 @@ public class RgTests
         BrasilInterfaceException e = Thrown(() => Rg.Format("120300011", uf));
         Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
         Assert.Equal("uf", e.Field);
-        Assert.Equal("rg.R1", e.Rule);
+        Assert.Equal("C-NORM-9", e.Rule);
         Assert.Equal(ErrorKind.InvalidArgument, Thrown(() => Rg.IsValid("x", uf)).Kind);
         Assert.Equal(ErrorKind.InvalidArgument, Thrown(() => Rg.Parse("x", uf)).Kind);
     }
@@ -193,13 +190,13 @@ public class RgTests
     }
 
     [Fact]
-    public void GenerateChecksOptionsThenTheUf()
+    public void GenerateChecksTheUf()
     {
-        Assert.Equal("options", Thrown(() => Rg.Generate(null)).Field);
+        Assert.NotNull(Rg.Generate(null));
         BrasilInterfaceException bad = Thrown(() => Rg.Generate(new Rg.GenerateOptions { Uf = "XX" }));
         Assert.Equal(ErrorKind.InvalidArgument, bad.Kind);
         Assert.Equal("uf", bad.Field);
-        Assert.Equal("rg.R1", bad.Rule);
+        Assert.Equal("C-NORM-9", bad.Rule);
         BrasilInterfaceException other = Thrown(() => Rg.Generate(new Rg.GenerateOptions { Uf = "AC" }));
         Assert.Equal(ErrorKind.Unsupported, other.Kind);
         Assert.Equal("rg.generate", other.Function);

@@ -21,6 +21,14 @@ final class GeneratedNbs {
           Map.entry("nbs.isValid", Set.of()),
           Map.entry("nbs.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("nbs.format", List.of("value")),
+          Map.entry("nbs.get", List.of("value")),
+          Map.entry("nbs.isValid", List.of("value")),
+          Map.entry("nbs.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "nbs.isValid" -> nbsIsValid(args);

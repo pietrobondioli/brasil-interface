@@ -15,7 +15,7 @@ from brasil_interface._digits import (
     random_chars,
     weighted_sum,
 )
-from brasil_interface._normalise import Shape, canonical, canonical_or_raise
+from brasil_interface._normalise import Shape, Steps, canonical, canonical_or_raise
 from brasil_interface._options import check_bool
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
@@ -37,7 +37,17 @@ class CpfInfo:
     states: tuple[str, ...]
 
 
-_SHAPE: Final = Shape(separators=" .-", pattern=re.compile(r"[0-9]{11}"), rule="cpf.R1")
+_SHAPE: Final = Shape(
+    separators=" .-",
+    pattern=re.compile(r"[0-9]{11}"),
+    rule="cpf.R1",
+    steps=Steps(
+        symbol="cpf.R2",
+        alphabet="cpf.R1",
+        length="cpf.R1",
+        chars=re.compile(r"[0-9]"),
+    ),
+)
 _MASK: Final = "ddd.ddd.ddd-dd"
 _W1: Final = (10, 9, 8, 7, 6, 5, 4, 3, 2)
 _W2: Final = (11, 10, 9, 8, 7, 6, 5, 4, 3, 2)

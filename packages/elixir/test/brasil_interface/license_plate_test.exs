@@ -33,14 +33,14 @@ defmodule BrasilInterface.LicensePlateTest do
     assert_raise Error, fn -> LicensePlate.format!("ABC/1234") end
   end
 
-  test "an error names the rule that failed: a bad separator R2, a non-ASCII letter R3, a length R1, the positions R4" do
+  test "an error names the rule that failed: a bad separator R2, a symbol or a non-ASCII letter R2, a length R1, the positions R4" do
     assert {:error, %Error{kind: :invalid_input, rule: "licensePlate.R2"}} =
              LicensePlate.format("ABC/1234")
 
-    assert {:error, %Error{kind: :invalid_input, rule: "licensePlate.R3"}} =
+    assert {:error, %Error{kind: :invalid_input, rule: "licensePlate.R2"}} =
              LicensePlate.format("ABC1Ç23")
 
-    assert {:error, %Error{kind: :invalid_input, rule: "licensePlate.R3"}} =
+    assert {:error, %Error{kind: :invalid_input, rule: "licensePlate.R2"}} =
              LicensePlate.format("ABC١D23")
 
     assert {:error, %Error{kind: :invalid_input, rule: "licensePlate.R1"}} =
@@ -114,7 +114,7 @@ defmodule BrasilInterface.LicensePlateTest do
             %Error{kind: :invalid_input, rule: "licensePlate.R2", function: "licensePlate.parse"}} =
              LicensePlate.parse("ABÇ!D23")
 
-    assert {:error, %Error{kind: :invalid_input, rule: "licensePlate.R3"}} =
+    assert {:error, %Error{kind: :invalid_input, rule: "licensePlate.R2"}} =
              LicensePlate.parse("ABC1Ç23")
 
     assert {:error, %Error{kind: :invalid_input, rule: "licensePlate.R1"}} =

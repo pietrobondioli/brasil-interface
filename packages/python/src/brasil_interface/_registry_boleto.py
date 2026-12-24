@@ -8,26 +8,31 @@ from typing import Any, Final
 from brasil_interface import boleto
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "boleto.isValid": (
         lambda a, _o: boleto.is_valid(a[0]),
+        1,
         (),
     ),
     "boleto.parse": (
         lambda a, _o: boleto.parse(a[0]),
+        1,
         (),
     ),
     "boleto.getInfo": (
         lambda a, o: boleto.get_info(a[0], **o),
+        1,
         ("asOf",),
     ),
     "boleto.format": (
         lambda a, _o: boleto.format(a[0]),
+        1,
         (),
     ),
     "boleto.generate": (
         lambda _a, o: boleto.generate(**o),
+        0,
         ("formatted",),
     ),
 }

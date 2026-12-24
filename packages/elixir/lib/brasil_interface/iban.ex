@@ -81,7 +81,35 @@ defmodule BrasilInterface.Iban do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, @shape, "iban.R1")
+    do: Normalise.canonical(function, value, @separators, @shape, &rule/1)
+
+  # C-ERR-3: a value that is not 29 code points is R1. Otherwise the first part that breaks, in
+  # order: BR (R2), the check pair (R3), the ISPB (R5), the branch (R6), the account (R7), the
+  # account type (R8) or the holder (R9). Positions count code points, not graphemes or bytes.
+  defp rule(s) do
+    cells = if is_binary(s), do: String.codepoints(s), else: []
+    if length(cells) == 29, do: parts_rule(cells), else: "iban.R1"
+  end
+
+  defp parts_rule(cells) do
+    cond do
+      part(cells, 0, 2) != "BR" -> "iban.R2"
+      not digits?(part(cells, 2, 2)) -> "iban.R3"
+      not digits?(part(cells, 4, 8)) -> "iban.R5"
+      not digits?(part(cells, 12, 5)) -> "iban.R6"
+      not digits?(part(cells, 17, 10)) -> "iban.R7"
+      not Regex.match?(~r/\A[0-9A-Z]\z/, part(cells, 27, 1)) -> "iban.R8"
+      true -> "iban.R9"
+    end
+  end
+
+  defp part(cells, from, count) do
+    cells
+    |> Enum.slice(from, count)
+    |> Enum.join()
+  end
+
+  defp digits?(s), do: Regex.match?(~r/\A[0-9]+\z/, s)
 
   defp info(s) do
     %Info{

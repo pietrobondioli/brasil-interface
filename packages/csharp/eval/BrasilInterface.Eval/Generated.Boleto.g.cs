@@ -22,13 +22,32 @@ internal static class BoletoRegistry
             ["boleto.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["boleto.format"] = ["value"],
+            ["boleto.generate"] = [],
+            ["boleto.getInfo"] = ["value"],
+            ["boleto.isValid"] = ["value"],
+            ["boleto.parse"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {
             ["boleto.isValid"] = r => Boleto.IsValid(Args.Str(r, 0)),
             ["boleto.parse"] = r => Boleto.Parse(Args.Str(r, 0)),
-            ["boleto.getInfo"] = r => Boleto.GetInfo(Args.Str(r, 0), new Boleto.GetInfoOptions { AsOf = Args.Text(r, "asOf") }),
+            ["boleto.getInfo"] = r =>
+            {
+                var options = new Boleto.GetInfoOptions { AsOf = Args.Text(r, "asOf") };
+                return Boleto.GetInfo(Args.Str(r, 0), options);
+            },
             ["boleto.format"] = r => Boleto.Format(Args.Str(r, 0)),
-            ["boleto.generate"] = r => Boleto.Generate(new Boleto.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
+            ["boleto.generate"] = r =>
+            {
+                var options = new Boleto.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) };
+                return Boleto.Generate(options);
+            },
         };
 }

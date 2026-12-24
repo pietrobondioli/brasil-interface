@@ -8,7 +8,6 @@ public sealed record CnaeInfo(string Code, string Description);
 /// <summary>CNAE subclass codes: the 1,332 codes of the table, the NNNN-N/NN mask (cnae.R1 to R6).</summary>
 public static class Cnae
 {
-    private const string Symbols = "!\"#$%&'()*+,.:;<=>?@[\\]^_`{|}~"; // ASCII symbols but - and / (cnae.R6)
     private static readonly Shape ShapeOf = new(" ", false, "0123456789-/", [7, 9], "cnae.R1");
 
     private static readonly CnaeInfo[] Rows = CnaeCnaeData.Rows
@@ -46,7 +45,7 @@ public static class Cnae
     private static string Require(string function, string? value) =>
         Canonical(value) ?? throw new BrasilInterfaceException(ErrorKind.InvalidInput, function, RuleOf(value), $"{function}: value has the wrong shape");
 
-    /// <summary>The rule a wrong value breaks, in the order of cnae.R6 (DEC-211): a symbol R3, another character R1, a hyphen or slash outside the printed form R3, the count R1.</summary>
+    /// <summary>The rule a wrong value breaks, in the order of cnae.R6 (DEC-211): a symbol R3, a letter R1, a hyphen or slash outside the printed form R3, the count R1.</summary>
     private static string RuleOf(string? value)
     {
         if (Normalise.Bounded(value) is not { } t)
@@ -55,12 +54,12 @@ public static class Cnae
         }
 
         string s = string.Concat(t.Where(c => c != ' '));
-        if (s.Any(c => Symbols.AsSpan().Contains(c)))
+        if (s.Any(c => !char.IsAsciiLetterOrDigit(c) && c is not ('-' or '/')))
         {
             return "cnae.R3";
         }
 
-        if (s.Any(c => !(c is >= '0' and <= '9' or '-' or '/')))
+        if (s.Any(char.IsAsciiLetter))
         {
             return "cnae.R1";
         }

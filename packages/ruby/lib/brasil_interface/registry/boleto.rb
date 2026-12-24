@@ -4,10 +4,10 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "boleto.isValid" => [->(args, _opts) { Boleto.public_send(:valid?, *args) }, %w[]],
-    "boleto.parse" => [->(args, _opts) { Boleto.public_send(:parse, *args) }, %w[]],
-    "boleto.getInfo" => [->(args, opts) { Boleto.public_send(:get_info, *args, **opts) }, %w[asOf]],
-    "boleto.format" => [->(args, _opts) { Boleto.public_send(:format, *args) }, %w[]],
-    "boleto.generate" => [->(_args, opts) { Boleto.public_send(:generate, **opts) }, %w[formatted]]
+    "boleto.isValid" => [->(args, _opts) { Boleto.public_send(:valid?, *args) }, 1, %w[]],
+    "boleto.parse" => [->(args, _opts) { Boleto.public_send(:parse, *args) }, 1, %w[]],
+    "boleto.getInfo" => [->(args, opts) { Boleto.public_send(:get_info, *args, **opts) }, 1, %w[asOf]],
+    "boleto.format" => [->(args, _opts) { Boleto.public_send(:format, *args) }, 1, %w[]],
+    "boleto.generate" => [->(_args, opts) { Boleto.public_send(:generate, **opts) }, 0, %w[formatted]]
   })
 end

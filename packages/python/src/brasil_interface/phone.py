@@ -7,7 +7,7 @@ from typing import Final
 
 from brasil_interface._data import PHONE_AREA_CODES
 from brasil_interface._digits import DIGITS, mask, random_chars
-from brasil_interface._normalise import Shape, bounded, canonical, trim
+from brasil_interface._normalise import Shape, Steps, bounded, canonical, canonical_or_raise, trim
 from brasil_interface._options import check_bool
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
@@ -23,7 +23,17 @@ __all__ = [
 ]
 
 # Separators are ( ) - and space (C-NORM-3). `+` is never a separator (phone.R2).
-_SHAPE: Final = Shape(separators="()- ", pattern=re.compile(r"[0-9]{10,11}"), rule="phone.R1")
+_SHAPE: Final = Shape(
+    separators="()- ",
+    pattern=re.compile(r"[0-9]{10,11}"),
+    rule="phone.R1",
+    steps=Steps(
+        symbol="phone.R2",
+        alphabet="phone.R1",
+        length="phone.R1",
+        chars=re.compile(r"[0-9]"),
+    ),
+)
 _DDDS: Final = tuple(PHONE_AREA_CODES)
 _FIXED_LEN: Final = 10  # DDD and 8 digits
 _MOBILE_LEN: Final = 11  # DDD and 9 digits
@@ -42,19 +52,9 @@ def _subscriber_ok(s: str) -> bool:
     return s[2] in "789" if len(s) == _MOBILE_LEN else s[2] in "23456"
 
 
-def _shape(fn: str, value: object) -> str:
-    """Return the canonical form, or invalid_input: R2 for a plus sign, R1 for any other shape."""
-    s = canonical(value, _SHAPE)
-    if s is None:
-        b = bounded(value)
-        rule = "phone.R2" if b is not None and "+" in b else "phone.R1"
-        raise _invalid(fn, "value has the wrong shape", rule)
-    return s
-
-
 def _checked(fn: str, value: object) -> str:
     """Return the canonical form after the shape (R1, R2) and subscriber (R4, R5) checks."""
-    s = _shape(fn, value)
+    s = canonical_or_raise(fn, value, _SHAPE)
     if not _subscriber_ok(s):
         rule = "phone.R4" if len(s) == _MOBILE_LEN else "phone.R5"
         raise _invalid(fn, "subscriber shape is wrong", rule)

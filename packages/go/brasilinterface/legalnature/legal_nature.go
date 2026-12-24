@@ -21,7 +21,7 @@ const (
 // shape is the normalisation of R6 and R8. Every shape failure, a value over the cap included, is R8
 // (DEC-223, DEC-225).
 var shape = &norm.Shape{
-	Rule: ruleR8, OtherRule: ruleR8, LetterRule: ruleR8,
+	Rule: ruleR8, SymbolRule: ruleR8, AlphabetRule: ruleR8,
 	Separators: "- ", Alphabet: check.Decimal, Lengths: []int{4},
 }
 

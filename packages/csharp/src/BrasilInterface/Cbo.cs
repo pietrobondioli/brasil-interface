@@ -1,5 +1,3 @@
-using System.Text;
-
 namespace BrasilInterface;
 
 /// <summary>Result of <see cref="Cbo.Get"/>. The title is as the MTE prints it.</summary>
@@ -34,43 +32,30 @@ public static class Cbo
     /// <summary>The record of a code in the list, or null when there is none (C-NULL-1).</summary>
     public static CboInfo? Get(string? value) => Digits(value) is { } s ? Find(s) : null;
 
-    /// <summary>The six digits, or null when the value breaks a rule.</summary>
+    /// <summary>The six digits, or null when the value breaks a rule (see <see cref="RuleOf"/>).</summary>
     private static string? Digits(string? value)
     {
-        if (Normalise.Bounded(value) is not { } t)
+        if (Normalise.Bounded(value) is not { } t || HasSymbol(t))
         {
             return null;
         }
-        string bare = string.Concat(t.Split(' '));
-        if (!NoSymbol(bare))
-        {
-            return null;
-        }
-        string six = string.Concat(bare.Split('-'));
+
+        string six = string.Concat(t.Where(c => c is not (' ' or '-')));
         return six.Length == 6 && six.All(char.IsAsciiDigit) ? six : null;
     }
 
     private static string Require(string function, string? value) =>
         Digits(value) ?? throw new BrasilInterfaceException(ErrorKind.InvalidInput, function, RuleOf(value), $"{function}: value has the wrong shape");
 
-    /// <summary>R2 when a character is neither a letter nor a number (the hyphen at index 4 aside), else R1.</summary>
+    /// <summary>R2 when a character is a symbol (the hyphen at index 4 aside), else R1 (a letter, the length, a null value).</summary>
     private static string RuleOf(string? value) =>
-        Normalise.Bounded(value) is { } t && !NoSymbol(string.Concat(t.Split(' '))) ? "cbo.R2" : "cbo.R1";
+        Normalise.Bounded(value) is { } t && HasSymbol(t) ? "cbo.R2" : "cbo.R1";
 
-    /// <summary>Whether every character is a letter or a number, or the hyphen at index 4.</summary>
-    private static bool NoSymbol(string s)
+    /// <summary>Whether a character, the spaces aside, is neither an ASCII letter or digit nor the hyphen at index 4.</summary>
+    private static bool HasSymbol(string t)
     {
-        int i = 0;
-        foreach (Rune r in s.EnumerateRunes())
-        {
-            bool ok = r.Value == '-' ? i == HyphenAt : Rune.IsLetter(r) || Rune.IsNumber(r);
-            if (!ok)
-            {
-                return false;
-            }
-            i++;
-        }
-        return true;
+        string chars = t.Replace(" ", string.Empty, StringComparison.Ordinal);
+        return chars.Where((c, i) => c == '-' ? i != HyphenAt : !char.IsAsciiLetterOrDigit(c)).Any();
     }
 
     private static CboInfo? Find(string code) => Rows.Value.FirstOrDefault(r => r.Code == code);

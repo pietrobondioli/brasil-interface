@@ -7,6 +7,7 @@ namespace BrasilInterface;
 use BrasilInterface\Generated\CfopData;
 use BrasilInterface\Internal\Digits;
 use BrasilInterface\Internal\Normalise;
+use BrasilInterface\Internal\Steps;
 
 /**
  * CFOP, the fiscal operation code of an NF-e item. `get()` reads the 619 codes of the table; `isValid()` is true when
@@ -17,8 +18,6 @@ final class Cfop
     private const SEPARATORS = '. ';
     private const PATTERN = '/\A[0-9]{4}\z/';
     private const MASK = 'd.ddd';
-    /** The rule of each failed check (C-ERR-3): a symbol is cfop.R2, a length or a letter cfop.R1. */
-    private const RULES = ['length' => 'cfop.R1', 'mark' => 'cfop.R2', 'letter' => 'cfop.R1', 'shape' => 'cfop.R1'];
 
     /**
      * Whether the value is one of the 619 codes of the table (cfop.R3).
@@ -63,12 +62,6 @@ final class Cfop
     /** The canonical code, or invalid_input naming the rule of the first check the value fails. */
     private static function canonical(string $fn, string $value): string
     {
-        return Normalise::canonical($value, self::SEPARATORS, self::PATTERN)
-            ?? throw new BrasilInterfaceException(
-                ErrorKind::InvalidInput,
-                $fn,
-                "{$fn}: value has the wrong shape",
-                rule: self::RULES[Normalise::failedCheck($value, self::SEPARATORS, '0-9', 4)],
-            );
+        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, 'cfop.R1', steps: new Steps('cfop.R2', 'cfop.R1', 'cfop.R1'));
     }
 }

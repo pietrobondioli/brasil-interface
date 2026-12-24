@@ -528,7 +528,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cnh.R1"
     }
    },
    "rules": [
@@ -547,7 +548,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cnh.R1"
     }
    },
    "rules": [
@@ -569,7 +571,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cnh.R1"
     }
    },
    "rules": [
@@ -608,7 +611,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cnh.R1"
     }
    },
    "rules": [
@@ -627,7 +631,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "cnh.R3"
     }
    },
    "rules": [
@@ -636,6 +641,106 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cnh.parse.0007",
+   "fn": "cnh.parse",
+   "args": [
+    "62472 ा27637"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cnh.R3"
+    }
+   },
+   "rules": [
+    "cnh.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cnh.parse.0008",
+   "fn": "cnh.parse",
+   "args": [
+    "62472 ²27637"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cnh.R3"
+    }
+   },
+   "rules": [
+    "cnh.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cnh.parse.0009",
+   "fn": "cnh.parse",
+   "args": [
+    "62472 🙂27637"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cnh.R3"
+    }
+   },
+   "rules": [
+    "cnh.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "cnh.parse.0010",
+   "fn": "cnh.parse",
+   "args": [
+    "62472 A27637"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cnh.R2"
+    }
+   },
+   "rules": [
+    "cnh.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  },
+  {
+   "id": "cnh.parse.0011",
+   "fn": "cnh.parse",
+   "args": [
+    "62472 927637                                                                                                                                                                                                                                                                 "
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cnh.R1"
+    }
+   },
+   "rules": [
+    "cnh.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
    }
   }
  ]

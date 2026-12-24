@@ -35,7 +35,7 @@ defmodule BrasilInterface.SuframaTest do
     assert Suframa.parse!(" 10234560 ") == "010234560"
   end
 
-  test "a symbol names R2, a letter, a non-ASCII digit, a length or a non-text value names R1" do
+  test "a symbol or a non-ASCII digit names R2, a letter, a length or a non-text value names R1" do
     assert {:error, %Error{kind: :invalid_input, function: "suframa.format", rule: "suframa.R2"}} =
              Suframa.format("20.012.345-9")
 
@@ -45,9 +45,9 @@ defmodule BrasilInterface.SuframaTest do
     assert {:error, %Error{kind: :invalid_input, rule: "suframa.R1"}} =
              Suframa.format("12345678A")
 
-    assert {:error, %Error{kind: :invalid_input, rule: "suframa.R1"}} = Suframa.parse("12345678²")
+    assert {:error, %Error{kind: :invalid_input, rule: "suframa.R2"}} = Suframa.parse("12345678²")
 
-    assert {:error, %Error{kind: :invalid_input, rule: "suframa.R1"}} =
+    assert {:error, %Error{kind: :invalid_input, rule: "suframa.R2"}} =
              Suframa.parse("١٢٣٤٥٦٧٨")
 
     assert {:error, %Error{kind: :invalid_input, rule: "suframa.R1"}} =
@@ -75,16 +75,16 @@ defmodule BrasilInterface.SuframaTest do
   end
 
   test "registry: the suframa ids call their domain, generate is random, unknown ids are not found" do
-    assert {:ok, {is_valid, []}} = Registry.fetch("suframa.isValid")
+    assert {:ok, {is_valid, _params, []}} = Registry.fetch("suframa.isValid")
     assert is_valid.(["200123459"], []) == true
 
-    assert {:ok, {format, []}} = Registry.fetch("suframa.format")
+    assert {:ok, {format, _params, []}} = Registry.fetch("suframa.format")
     assert format.(["12345678"], []) == {:ok, "012345678"}
 
-    assert {:ok, {parse, []}} = Registry.fetch("suframa.parse")
+    assert {:ok, {parse, _params, []}} = Registry.fetch("suframa.parse")
     assert parse.(["12345678"], []) == {:ok, "012345678"}
 
-    assert {:ok, {generate, []}} = Registry.fetch("suframa.generate")
+    assert {:ok, {generate, 0, []}} = Registry.fetch("suframa.generate")
     value = generate.([], [])
     assert Suframa.valid?(value)
 

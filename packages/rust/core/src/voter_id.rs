@@ -16,10 +16,20 @@ use crate::error::{bad_check_digit, invalid_input};
 use crate::explain::{Outcome, Recorder, Trace};
 use crate::generated_data::VOTER_ID_UF_CODES;
 use crate::norm::canonical as normalise;
+use crate::norm::{Shape, Steps};
 use crate::{Error, random};
 
-const SEPARATORS: [char; 1] = [' '];
-const LENGTHS: [usize; 1] = [12];
+const SHAPE: Shape = Shape {
+    separators: &[' '],
+    alnum: false,
+    lengths: &[12],
+    rule: "voterId.R1",
+    steps: Some(Steps {
+        symbol: "voterId.R2",
+        alphabet: "voterId.R2",
+        length: "voterId.R1",
+    }),
+};
 
 /// How strictly the check digits are read (`voterId.R7`, C-MODE-1).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -46,7 +56,7 @@ pub struct VoterIdInfo {
 }
 
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    normalise(function, value, &SEPARATORS, false, &LENGTHS, "voterId.R1")
+    normalise(function, value, &SHAPE)
 }
 
 /// The digit a strict value has for `remainder` (`voterId.R7`): 10 gives 0, and 0 gives 1 in SP and MG.
@@ -103,15 +113,24 @@ fn sum2(t: &mut impl Trace, d: &[u32]) -> u32 {
     weighted(t, "voterId.R6", 9.., d.get(8..).unwrap_or(&[]), &[7, 8, 9])
 }
 
-/// Both check digits, and the UF code (`voterId.R4`-`voterId.R7`), of the 12 digits `d`.
-fn holds(d: &[u32], mode: Mode, t: &mut impl Trace) -> bool {
-    let uf = (1..=28).contains(&uf_code(d));
-    let uf_ok = t.rule("voterId.R4", "the UF code (positions 9-10) is 01 to 28", uf);
+/// The rule of the first wrong check digit in `mode`: DV1 (`voterId.R5`), then DV2 (`voterId.R6`).
+fn wrong_digit_rule(d: &[u32], mode: Mode, t: &mut impl Trace) -> Option<&'static str> {
     let s1 = sum1(t, d);
     let first = digit_ok(t, "voterId.R5", d, 11, s1, mode);
     let s2 = sum2(t, d);
     let second = digit_ok(t, "voterId.R6", d, 12, s2, mode);
-    uf_ok && first && second
+    if first {
+        (!second).then_some("voterId.R6")
+    } else {
+        Some("voterId.R5")
+    }
+}
+
+/// Both check digits, and the UF code (`voterId.R4`-`voterId.R7`), of the 12 digits `d`.
+fn holds(d: &[u32], mode: Mode, t: &mut impl Trace) -> bool {
+    let uf = (1..=28).contains(&uf_code(d));
+    let uf_ok = t.rule("voterId.R4", "the UF code (positions 9-10) is 01 to 28", uf);
+    wrong_digit_rule(d, mode, t).is_none() && uf_ok
 }
 
 /// The steps of `isValid`, for `brasili explain`.
@@ -159,8 +178,8 @@ pub fn get_info(value: &str) -> Result<VoterIdInfo, Error> {
     else {
         return Err(invalid_input("voterId.getInfo", "voterId.R4"));
     };
-    if !holds(&digits(&s), Mode::Permissive, &mut ()) {
-        return Err(bad_check_digit("voterId.getInfo", "voterId.R8"));
+    if let Some(rule) = wrong_digit_rule(&digits(&s), Mode::Permissive, &mut ()) {
+        return Err(bad_check_digit("voterId.getInfo", rule));
     }
     Ok(VoterIdInfo { uf })
 }
@@ -238,7 +257,7 @@ mod tests {
         assert_eq!(get_info("102345672887").unwrap().uf, "Exterior");
         assert_eq!(
             get_info("102345670389"),
-            Err(bad_check_digit("voterId.getInfo", "voterId.R8"))
+            Err(bad_check_digit("voterId.getInfo", "voterId.R6"))
         );
         assert_eq!(
             get_info("100000290000"),

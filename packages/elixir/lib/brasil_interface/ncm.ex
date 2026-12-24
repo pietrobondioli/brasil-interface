@@ -68,7 +68,7 @@ defmodule BrasilInterface.Ncm do
       else: canonical(function, value)
   end
 
-  # A dot counts only in the printed form NNNN.NN.NN, and only on a complete code: 8 characters once the spaces
+  # A dot counts only in the printed form NNNN.NN.NN, and only on a complete code: 8 digits once the spaces
   # and dots are removed (DEC-244). Never raises.
   defp dot_out_of_place?(value) do
     case Normalise.bounded(value) do
@@ -82,7 +82,7 @@ defmodule BrasilInterface.Ncm do
           |> Enum.reject(&(&1 == " "))
 
         dots = for {c, i} <- Enum.with_index(chars), c == ".", do: i
-        length(chars) - length(dots) == 8 and dots != [] and dots != @printed_dots
+        match?({:ok, _s}, canonical("ncm", value)) and dots != [] and dots != @printed_dots
     end
   end
 end

@@ -14,11 +14,11 @@ final class LegalProcessRegistry
     public static function calls(): array
     {
         return [
-            'legalProcess.isValid' => static fn(array $args, array $options): mixed => LegalProcess::isValid(\BrasilInterface\Generated\Readers::argText('legalProcess.isValid', 'value', $args[0])),
-            'legalProcess.format' => static fn(array $args, array $options): mixed => LegalProcess::format(\BrasilInterface\Generated\Readers::argText('legalProcess.format', 'value', $args[0])),
+            'legalProcess.isValid' => static fn(array $args, array $options): mixed => LegalProcess::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'legalProcess.format' => static fn(array $args, array $options): mixed => LegalProcess::format(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
             'legalProcess.generate' => static fn(array $args, array $options): mixed => LegalProcess::generate(formatted: \BrasilInterface\Generated\Readers::flag('legalProcess.generate', $options, 'formatted', false)),
-            'legalProcess.parse' => static fn(array $args, array $options): mixed => LegalProcess::parse(\BrasilInterface\Generated\Readers::argText('legalProcess.parse', 'value', $args[0])),
-            'legalProcess.getInfo' => static fn(array $args, array $options): mixed => LegalProcess::getInfo(\BrasilInterface\Generated\Readers::argText('legalProcess.getInfo', 'value', $args[0])),
+            'legalProcess.parse' => static fn(array $args, array $options): mixed => LegalProcess::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'legalProcess.getInfo' => static fn(array $args, array $options): mixed => LegalProcess::getInfo(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -31,6 +31,18 @@ final class LegalProcessRegistry
             'legalProcess.getInfo' => [],
             'legalProcess.isValid' => [],
             'legalProcess.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'legalProcess.format' => ['value'],
+            'legalProcess.generate' => [],
+            'legalProcess.getInfo' => ['value'],
+            'legalProcess.isValid' => ['value'],
+            'legalProcess.parse' => ['value'],
         ];
     }
 }

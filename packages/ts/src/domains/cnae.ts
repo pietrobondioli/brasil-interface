@@ -13,8 +13,8 @@ export interface CnaeInfo {
 
 const SEVEN = /^[0-9]{7}$/u;
 const PRINTED = /^([0-9]{4})-([0-9])\/([0-9]{2})$/u; // the printed form NNNN-N/NN (R3)
-const SYMBOL = /[!"#$%&'()*+,.:;<=>?@[\\\]^_`{|}~]/u; // ASCII symbols, not the hyphen and the slash
-const OTHER = /[^0-9\/-]/u; // not a digit, hyphen or slash
+const SYMBOL = /[^0-9A-Za-z\/-]/u; // any character but an ASCII letter or digit, the hyphen and the slash
+const LETTER = /[A-Za-z]/u;
 const DASH_OR_SLASH = /[\/-]/u;
 const BY_CODE: ReadonlyMap<string, string> = new Map(rows);
 
@@ -32,7 +32,7 @@ function digits(value: unknown): string | undefined {
   return m === null ? undefined : m.slice(1).join("");
 }
 
-/** The rule a wrong value breaks, in the order of R6: a symbol, a non-digit, then the mask (DEC-211). */
+/** The rule a wrong value breaks, in the order of R6: a symbol (R3), an ASCII letter (R1), then the mask (DEC-211). */
 function brokenRule(value: unknown): string {
   const t = bounded(value);
   if (t === undefined) {
@@ -42,7 +42,7 @@ function brokenRule(value: unknown): string {
   if (SYMBOL.test(s)) {
     return "cnae.R3";
   }
-  if (OTHER.test(s)) {
+  if (LETTER.test(s)) {
     return "cnae.R1";
   }
   return DASH_OR_SLASH.test(s) ? "cnae.R3" : "cnae.R1";

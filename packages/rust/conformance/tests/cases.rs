@@ -118,22 +118,27 @@ fn bad_requests_are_crashes() {
         ("not json", "bad request: not json"),
         (r#"{"fn":"nope.isValid"}"#, "unknown function nope.isValid"),
         (r#"{"fn":"cpf"}"#, "unknown function cpf"),
-        (
-            r#"{"fn":"cpf.isValid","args":[1]}"#,
-            "argument 0 is not a string",
-        ),
     ] {
         assert_eq!(respond(request), json!({ "crash": want }), "{request}");
     }
 }
 
 #[test]
+fn a_request_rust_cannot_send_is_refused() {
+    for (args, want) in [
+        ("[1]", "not representable: argument 0 is not a string"),
+        (r#"["52998224725","x"]"#, "args must be [value]"),
+    ] {
+        let request = format!(r#"{{"fn":"cpf.isValid","args":{args}}}"#);
+        assert_eq!(respond(&request), json!({ "refused": want }), "{request}");
+    }
+}
+
+#[test]
 fn a_bad_option_is_invalid_argument_naming_it() {
     for (options, field) in [
-        ("null", "options"),
         ("[]", "options"),
         (r#"{"mode":1}"#, "mode"),
-        (r#"{"mode":null}"#, "mode"),
         (r#"{"nope":1}"#, "nope"),
     ] {
         let request =
@@ -142,6 +147,18 @@ fn a_bad_option_is_invalid_argument_naming_it() {
         assert_eq!(got["error"]["kind"], "invalid_argument", "{request}");
         assert_eq!(got["error"]["field"], field, "{request}");
     }
+}
+
+#[test]
+fn a_null_options_value_means_no_options() {
+    let got = respond(r#"{"fn":"voterId.isValid","args":["102345670388"],"options":null}"#);
+    assert_eq!(
+        got,
+        respond(r#"{"fn":"voterId.isValid","args":["102345670388"]}"#)
+    );
+    let null_value =
+        respond(r#"{"fn":"voterId.isValid","args":["102345670388"],"options":{"mode":null}}"#);
+    assert_eq!(null_value, got);
 }
 
 #[test]

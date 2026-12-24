@@ -21,6 +21,14 @@ final class GeneratedBcbSgs {
           Map.entry("bcbSgs.ipca", Set.of("baseUrl", "timeout", "userAgent")),
           Map.entry("bcbSgs.selic", Set.of("baseUrl", "timeout", "userAgent")));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("bcbSgs.cdi", List.of("startDate", "endDate")),
+          Map.entry("bcbSgs.getSeries", List.of("code", "startDate", "endDate")),
+          Map.entry("bcbSgs.ipca", List.of("startDate", "endDate")),
+          Map.entry("bcbSgs.selic", List.of("startDate", "endDate")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "bcbSgs.getSeries" -> bcbSgsGetSeries(args, o);
@@ -32,34 +40,34 @@ final class GeneratedBcbSgs {
   }
 
   private static @Nullable Object bcbSgsGetSeries(List<?> args, Map<?, ?> o) {
+    var options = Adapter.clientOptions("bcbSgs.getSeries", o);
     var code = Adapter.number(args, 0);
     var startDate = Adapter.text(args, 1);
     var endDate = Adapter.text(args, 2);
-    var options = Adapter.clientOptions("bcbSgs.getSeries", o);
     var result = BcbSgs.getSeries(code, startDate, endDate, options);
     return result.stream().map(GeneratedBcbSgs::seriesPointJson).toList();
   }
 
   private static @Nullable Object bcbSgsSelic(List<?> args, Map<?, ?> o) {
+    var options = Adapter.clientOptions("bcbSgs.selic", o);
     var startDate = Adapter.text(args, 0);
     var endDate = Adapter.text(args, 1);
-    var options = Adapter.clientOptions("bcbSgs.selic", o);
     var result = BcbSgs.selic(startDate, endDate, options);
     return result.stream().map(GeneratedBcbSgs::seriesPointJson).toList();
   }
 
   private static @Nullable Object bcbSgsIpca(List<?> args, Map<?, ?> o) {
+    var options = Adapter.clientOptions("bcbSgs.ipca", o);
     var startDate = Adapter.text(args, 0);
     var endDate = Adapter.text(args, 1);
-    var options = Adapter.clientOptions("bcbSgs.ipca", o);
     var result = BcbSgs.ipca(startDate, endDate, options);
     return result.stream().map(GeneratedBcbSgs::seriesPointJson).toList();
   }
 
   private static @Nullable Object bcbSgsCdi(List<?> args, Map<?, ?> o) {
+    var options = Adapter.clientOptions("bcbSgs.cdi", o);
     var startDate = Adapter.text(args, 0);
     var endDate = Adapter.text(args, 1);
-    var options = Adapter.clientOptions("bcbSgs.cdi", o);
     var result = BcbSgs.cdi(startDate, endDate, options);
     return result.stream().map(GeneratedBcbSgs::seriesPointJson).toList();
   }

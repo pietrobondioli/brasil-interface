@@ -4,8 +4,8 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "cno.isValid" => [->(args, _opts) { Cno.public_send(:valid?, *args) }, %w[]],
-    "cno.format" => [->(args, _opts) { Cno.public_send(:format, *args) }, %w[]],
-    "cno.parse" => [->(args, _opts) { Cno.public_send(:parse, *args) }, %w[]]
+    "cno.isValid" => [->(args, _opts) { Cno.public_send(:valid?, *args) }, 1, %w[]],
+    "cno.format" => [->(args, _opts) { Cno.public_send(:format, *args) }, 1, %w[]],
+    "cno.parse" => [->(args, _opts) { Cno.public_send(:parse, *args) }, 1, %w[]]
   })
 end

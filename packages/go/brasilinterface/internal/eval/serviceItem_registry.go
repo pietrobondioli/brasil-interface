@@ -34,4 +34,8 @@ func init() {
 		"serviceItem.get":     {},
 		"serviceItem.isValid": {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"serviceItem.get":     {"value"},
+		"serviceItem.isValid": {"value"},
+	})
 }

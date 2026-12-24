@@ -8,18 +8,21 @@ from typing import Any, Final
 from brasil_interface import area_code
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "areaCode.getByMunicipalityCode": (
         lambda a, _o: area_code.get_by_municipality_code(a[0]),
+        1,
         (),
     ),
     "areaCode.getInfo": (
         lambda a, _o: area_code.get_info(a[0]),
+        1,
         (),
     ),
     "areaCode.listByState": (
         lambda a, _o: area_code.list_by_state(a[0]),
+        1,
         (),
     ),
 }

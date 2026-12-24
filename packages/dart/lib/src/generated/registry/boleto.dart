@@ -11,6 +11,15 @@ const Map<String, List<String>> boletoDeclared = {
   'boleto.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> boletoParams = {
+  'boleto.format': ['value'],
+  'boleto.generate': [],
+  'boleto.getInfo': ['value'],
+  'boleto.isValid': ['value'],
+  'boleto.parse': ['value'],
+};
+
 Map<String, Object?> _jsonBoletoInfo(boleto.BoletoInfo r) => {
   'type': r.type,
   'bankCode': r.bankCode,
@@ -27,22 +36,21 @@ Map<String, Object?> _jsonBoletoInfo(boleto.BoletoInfo r) => {
 /// The entries of boleto, by function id.
 final Map<String, Entry> boletoEntries = {
   'boleto.isValid': (a, o) {
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'boleto.isValid', 'value');
+    final arg0 = readText(a, 0);
     return boleto.isValid(arg0);
   },
   'boleto.parse': (a, o) {
-    final arg0 = readText(a, 0, 'boleto.parse', 'value');
+    final arg0 = readText(a, 0);
     return boleto.parse(arg0);
   },
   'boleto.getInfo': (a, o) {
-    final arg0 = readText(a, 0, 'boleto.getInfo', 'value');
     final asOf = o.read<String?>('asOf', null);
+    final arg0 = readText(a, 0);
     final result = boleto.getInfo(arg0, asOf: asOf);
     return _jsonBoletoInfo(result);
   },
   'boleto.format': (a, o) {
-    final arg0 = readText(a, 0, 'boleto.format', 'value');
+    final arg0 = readText(a, 0);
     return boleto.format(arg0);
   },
   'boleto.generate': (a, o) {

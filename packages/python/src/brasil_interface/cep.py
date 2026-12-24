@@ -7,7 +7,7 @@ from typing import Final
 
 from brasil_interface._data_cep_cep_ranges import CEP_CEP_RANGES
 from brasil_interface._digits import DIGITS, mask, random_chars
-from brasil_interface._normalise import MAX_CODE_POINTS, Shape, canonical, trim
+from brasil_interface._normalise import Shape, Steps, canonical, canonical_or_raise
 from brasil_interface._options import check_bool
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
@@ -20,28 +20,18 @@ __all__ = [
     "parse",
 ]
 
-_SHAPE: Final = Shape(separators=" .-", pattern=re.compile(r"[0-9]{8}"), rule="cep.R1")
+_SHAPE: Final = Shape(
+    separators=" .-",
+    pattern=re.compile(r"[0-9]{8}"),
+    rule="cep.R1",
+    steps=Steps(
+        symbol="cep.R2",
+        alphabet="cep.R3",
+        length="cep.R1",
+        chars=re.compile(r"[0-9]"),
+    ),
+)
 _MASK: Final = "ddddd-ddd"
-
-
-def _rule(value: object) -> str:
-    """Return the rule a bad value breaks, in step order: R2 symbol, R3 letter or digit, else R1."""
-    if isinstance(value, str) and len(value) <= MAX_CODE_POINTS:
-        rest = "".join(c for c in trim(value) if c not in _SHAPE.separators)
-        if any(not c.isalnum() for c in rest):
-            return "cep.R2"
-        if any(c not in DIGITS for c in rest):
-            return "cep.R3"
-    return _SHAPE.rule
-
-
-def _canonical(fn: str, value: object) -> str:
-    """Return the canonical CEP, or raise invalid_input naming the rule the value breaks."""
-    s = canonical(value, _SHAPE)
-    if s is None:
-        msg = f"{fn}: value has the wrong shape"
-        raise BrasilInterfaceError(ErrorKind.INVALID_INPUT, fn, msg, rule=_rule(value))
-    return s
 
 
 def is_valid(value: str) -> bool:
@@ -51,7 +41,7 @@ def is_valid(value: str) -> bool:
 
 def format(value: str) -> str:
     """Return the mask `00000-000` (cep.R6)."""
-    return mask(_MASK, _canonical("cep.format", value))
+    return mask(_MASK, canonical_or_raise("cep.format", value, _SHAPE))
 
 
 def generate(*, formatted: bool = False) -> str:
@@ -63,7 +53,7 @@ def generate(*, formatted: bool = False) -> str:
 
 def parse(value: str) -> str:
     """Return the canonical CEP: 8 digits, no mask (cep.R16)."""
-    return _canonical("cep.parse", value)
+    return canonical_or_raise("cep.parse", value, _SHAPE)
 
 
 @dataclass(frozen=True, slots=True)
@@ -79,7 +69,7 @@ def get_state(value: str) -> CepState:
     A wrong shape raises invalid_input (cep.R1 to R3), 00000000 to 00999999 raises out_of_range
     (cep.R21), and a range with no UF raises unsupported (cep.R20).
     """
-    s = _canonical("cep.getState", value)
+    s = canonical_or_raise("cep.getState", value, _SHAPE)
     if s < "01000000":
         raise BrasilInterfaceError(
             ErrorKind.OUT_OF_RANGE,

@@ -54,7 +54,7 @@ void main() {
     );
     expect(
       () => cep.format('０１３１０１００'),
-      _error(cep.ErrorKind.invalidInput, 'cep.R3'),
+      _error(cep.ErrorKind.invalidInput, 'cep.R2'),
     );
   });
 

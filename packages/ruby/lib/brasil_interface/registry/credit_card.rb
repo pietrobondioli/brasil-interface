@@ -4,6 +4,6 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "creditCard.isValid" => [->(args, _opts) { CreditCard.public_send(:valid?, *args) }, %w[]]
+    "creditCard.isValid" => [->(args, _opts) { CreditCard.public_send(:valid?, *args) }, 1, %w[]]
   })
 end

@@ -25,9 +25,9 @@ final class NbsInfo {
 }
 
 // C-NORM-3: the dot and the space are removed. Nine digits, the first of them 1
-// (R1, R4).
+// (R1).
 final Shape _shape = Shape(
-  rule: 'nbs.R4',
+  rule: 'nbs.R1',
   separators: '. ',
   upper: false,
   pattern: RegExp(r'^1[0-9]{8}$'),

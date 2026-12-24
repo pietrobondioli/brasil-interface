@@ -19,6 +19,13 @@ final class GeneratedCns {
           Map.entry("cns.isValid", Set.of()),
           Map.entry("cns.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("cns.format", List.of("value")),
+          Map.entry("cns.isValid", List.of("value")),
+          Map.entry("cns.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "cns.isValid" -> cnsIsValid(args);

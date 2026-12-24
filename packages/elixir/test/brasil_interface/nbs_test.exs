@@ -51,16 +51,16 @@ defmodule BrasilInterface.NbsTest do
     assert Nbs.get(nil) == nil
   end
 
-  test "format gives N.NNNN.NN.NN, and names R4 for a value of the wrong shape" do
+  test "format gives N.NNNN.NN.NN, and names R1 for a value of the wrong shape" do
     assert Nbs.format("101011100") == {:ok, "1.0101.11.00"}
     assert Nbs.format(" 1.0101.11.00 ") == {:ok, "1.0101.11.00"}
     assert Nbs.format("1.0402.11.10") == {:ok, "1.0402.11.10"}
 
-    assert {:error, %Error{kind: :invalid_input, function: "nbs.format", rule: "nbs.R4"}} =
+    assert {:error, %Error{kind: :invalid_input, function: "nbs.format", rule: "nbs.R1"}} =
              Nbs.format("1.0101.11")
 
-    assert {:error, %Error{kind: :invalid_input, rule: "nbs.R4"}} = Nbs.format("2.0101.11.00")
-    assert {:error, %Error{kind: :invalid_input, rule: "nbs.R4"}} = Nbs.format(nil)
+    assert {:error, %Error{kind: :invalid_input, rule: "nbs.R1"}} = Nbs.format("2.0101.11.00")
+    assert {:error, %Error{kind: :invalid_input, rule: "nbs.R1"}} = Nbs.format(nil)
     assert Nbs.format!("101011100") == "1.0101.11.00"
     assert_raise Error, fn -> Nbs.format!("1.0101.11") end
   end
@@ -70,7 +70,7 @@ defmodule BrasilInterface.NbsTest do
     assert Nbs.parse("1.0402.11.10") == {:ok, "104021110"}
     assert Nbs.parse!("1.0101.11.00") == "101011100"
 
-    assert {:error, %Error{kind: :invalid_input, function: "nbs.parse", rule: "nbs.R4"}} =
+    assert {:error, %Error{kind: :invalid_input, function: "nbs.parse", rule: "nbs.R1"}} =
              Nbs.parse("2.0101.11.00")
 
     assert_raise Error, fn -> Nbs.parse!("2.0101.11.00") end
@@ -85,7 +85,7 @@ defmodule BrasilInterface.NbsTest do
     ]
 
     for {id, args, expected} <- checks do
-      assert {:ok, {call, []}} = Registry.fetch(id)
+      assert {:ok, {call, _params, []}} = Registry.fetch(id)
       assert call.(args, []) == expected, id
     end
 

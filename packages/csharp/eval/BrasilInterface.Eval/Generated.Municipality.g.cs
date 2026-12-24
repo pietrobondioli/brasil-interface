@@ -21,11 +21,21 @@ internal static class MunicipalityRegistry
             ["municipality.listByAreaCode"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["municipality.getByCode"] = ["code"],
+            ["municipality.getCodeByName"] = ["name", "uf"],
+            ["municipality.list"] = [],
+            ["municipality.listByAreaCode"] = ["ddd"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {
             ["municipality.getByCode"] = r => Municipality.GetByCode(Args.Str(r, 0)),
-            ["municipality.getCodeByName"] = r => Municipality.GetCodeByName(Args.Str(r, 0), Args.Str(r, 1)),
+            ["municipality.getCodeByName"] = r => Municipality.GetCodeByName(Args.Str(r, 0), Args.UfArg(r, 1, "C-NORM-9")),
             ["municipality.list"] = r => Municipality.List(),
             ["municipality.listByAreaCode"] = r => Municipality.ListByAreaCode(Args.Str(r, 0)),
         };

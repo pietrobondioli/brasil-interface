@@ -31,13 +31,7 @@ var (
 		Alphabet:   check.Decimal,
 		Lengths:    []int{barcodeLen, bankLineLen, slipLineLen},
 		Rule:       "boleto.R1",
-	}
-	// barcodeShape is a barcode only (boleto.R15).
-	barcodeShape = &norm.Shape{
-		Separators: " .-",
-		Alphabet:   check.Decimal,
-		Lengths:    []int{barcodeLen},
-		Rule:       "boleto.R15",
+		SymbolRule: "boleto.R2", AlphabetRule: "boleto.R2",
 	}
 	// base is factor 0 (boleto.R13), and restart the day the factor went back to 1000 (boleto.R19).
 	base    = calendar.Day(1997, 10, 7)
@@ -86,14 +80,28 @@ func WithFormatted(on bool) GenerateOption {
 
 // IsValid reports whether value is a barcode or a payment line with valid check digits. It never fails.
 func IsValid(value string) bool {
-	_, dvOK, err := read("boleto.isValid", value)
-	return err == nil && dvOK
+	_, rule, err := read("boleto.isValid", value)
+	return err == nil && rule == ""
 }
 
 // Parse returns the 44 digits of a barcode. A payment line is invalid_input, and no check digit is checked
 // (boleto.R15).
 func Parse(value string) (string, error) {
-	return norm.Require("boleto.parse", value, barcodeShape)
+	return barcodeOnly("boleto.parse", value)
+}
+
+// barcodeOnly is the 44 digits of a barcode. A payment line is invalid_input (boleto.R15); the shape is R1 and R2.
+func barcodeOnly(fn, value string) (string, error) {
+	s, err := norm.Require(fn, value, shape)
+	if err != nil {
+		return "", err
+	}
+	if len(s) != barcodeLen {
+		return "", norm.Fail(
+			brasilinterface.KindInvalidInput, fn, "", "boleto.R15", "value is a payment line, not a barcode",
+		)
+	}
+	return s, nil
 }
 
 // GetInfo returns the fields of a valid boleto. The due date is the one from 2025-02-22 on, or the one nearest
@@ -105,14 +113,12 @@ func GetInfo(value string, opts ...GetInfoOption) (Info, error) {
 	if err != nil {
 		return Info{}, err
 	}
-	barcode, dvOK, err := read(fn, value)
+	barcode, rule, err := read(fn, value)
 	if err != nil {
 		return Info{}, err
 	}
-	if !dvOK {
-		return Info{}, norm.Fail(
-			brasilinterface.KindInvalidCheckDigit, fn, "", "boleto.R14", "check digits do not match",
-		)
+	if rule != "" {
+		return Info{}, norm.Fail(brasilinterface.KindInvalidCheckDigit, fn, "", rule, "check digits do not match")
 	}
 	if barcode[0] == '8' {
 		return slipInfo(barcode), nil
@@ -128,7 +134,7 @@ func firstDayOf(asOf *string) (int64, error) {
 	day, ok := calendar.Parse(*asOf)
 	if !ok {
 		return 0, norm.Fail(
-			brasilinterface.KindInvalidArgument, "boleto.getInfo", "asOf", "boleto.R23", "asOf is not an ISO date",
+			brasilinterface.KindInvalidArgument, "boleto.getInfo", "asOf", "C-OPT-2", "asOf is not an ISO date",
 		)
 	}
 	return day - cycle/2 + 1, nil
@@ -156,31 +162,58 @@ func bankInfo(fn, barcode string, firstDay int64) (Info, error) {
 	}, nil
 }
 
-// read returns the barcode of a value and whether its check digits match. A value of the wrong shape is
-// invalid_input (boleto.R1, R3, R8).
-func read(fn, value string) (barcode string, dvOK bool, err error) {
+// read returns the barcode of a value and the rule its check digits break, "" when they all match. The shape comes
+// first: a payment line of the other kind (boleto.R3), an arrecadacao identifier outside 6 to 9 (boleto.R8).
+func read(fn, value string) (barcode, rule string, err error) {
 	s, err := norm.Require(fn, value, shape)
 	if err != nil {
-		return "", false, err
+		return "", "", err
 	}
+	if bad, msg := wrongPart(s); bad != "" {
+		return "", "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", bad, msg)
+	}
+	barcode, rule = checkDigits(s)
+	return barcode, rule, nil
+}
+
+// wrongPart is the rule a value of the right length breaks before its check digits: a payment line of the other kind
+// (R3), or an arrecadacao identifier outside 6 to 9 (R8). It is "" when there is none.
+func wrongPart(s string) (rule, msg string) {
 	isSlip := s[0] == '8'
-	if !wellFormed(len(s), isSlip) || (isSlip && (s[2] < '6' || s[2] > '9')) {
-		return "", false, norm.Fail(brasilinterface.KindInvalidInput, fn, "", "boleto.R1", "value has the wrong shape")
+	switch {
+	case isSlip && len(s) == bankLineLen, !isSlip && len(s) == slipLineLen:
+		return "boleto.R3", "payment line of the other kind"
+	case isSlip && (s[2] < '6' || s[2] > '9'):
+		return "boleto.R8", "the identifier of an arrecadacao is not 6 to 9"
 	}
+	return "", ""
+}
+
+// checkDigits returns the barcode of s, a value of a valid shape, and the rule its first wrong check digit breaks,
+// "" when they match. A bancario barcode has its DAC (boleto.R4), then its line fields (R5). An arrecadacao has its
+// general digit (R9), then its blocks (R10).
+func checkDigits(s string) (barcode, rule string) {
+	isSlip := s[0] == '8'
 	digitRule := digitRuleFor(isSlip, s[2])
-	barcode, lineOK := barcodeOf(s, digitRule)
+	barcode = barcodeOf(s)
 	dvAt := 4
 	if isSlip {
 		dvAt = 3
 	}
 	rest := barcode[:dvAt] + barcode[dvAt+1:]
-	return barcode, lineOK && digitRule(rest) == digit(barcode[dvAt]), nil
-}
-
-// wellFormed is the length rule: a barcode, a bancário payment line (not starting with 8), or an arrecadação
-// payment line (starting with 8).
-func wellFormed(n int, isSlip bool) bool {
-	return n == barcodeLen || (n == bankLineLen && !isSlip) || (n == slipLineLen && isSlip)
+	if digitRule(rest) != digit(barcode[dvAt]) {
+		if isSlip {
+			return barcode, "boleto.R9"
+		}
+		return barcode, "boleto.R4"
+	}
+	switch {
+	case !isSlip && len(s) == bankLineLen && !partsOK(s, []int{10, 21, 32}, mod10):
+		return barcode, "boleto.R5"
+	case isSlip && len(s) == slipLineLen && !partsOK(s, []int{12, 24, 36, 48}, digitRule):
+		return barcode, "boleto.R10"
+	}
+	return barcode, ""
 }
 
 // digitRuleFor is the digit rule of a barcode and of each block of a slip, by its identifier (boleto.R4, R8).
@@ -195,19 +228,16 @@ func digitRuleFor(isSlip bool, identifier byte) func(string) int {
 	}
 }
 
-// barcodeOf returns the barcode of a value, and whether the check digits of its lines match (boleto.R5, R6,
-// R10). A barcode is its own value.
-func barcodeOf(s string, digitRule func(string) int) (string, bool) {
+// barcodeOf is the barcode behind s, a valid shape: a payment line's fields rearranged, or s itself (boleto.R6, R10).
+func barcodeOf(s string) string {
 	switch len(s) {
 	case bankLineLen:
 		// The DAC and the value come last in the line, and first in the barcode (boleto.R6).
-		barcode := s[:4] + s[32:] + s[4:9] + s[10:20] + s[21:31]
-		return barcode, partsOK(s, []int{10, 21, 32}, mod10)
+		return s[:4] + s[32:] + s[4:9] + s[10:20] + s[21:31]
 	case slipLineLen:
-		barcode := s[:11] + s[12:23] + s[24:35] + s[36:47]
-		return barcode, partsOK(s, []int{12, 24, 36, 48}, digitRule)
+		return s[:11] + s[12:23] + s[24:35] + s[36:47]
 	}
-	return s, true
+	return s
 }
 
 // partsOK reports whether each part of line, cut at ends, ends in the digit digitRule gives for the rest of it.
@@ -329,7 +359,7 @@ func euclid(x, m int64) int64 {
 // Format returns the digitable line of a 44-digit barcode (boleto.R24, R25). It checks the shape only, not the
 // check digits. An arrecadacao identifier outside 6 to 9 is invalid_input (boleto.R8).
 func Format(value string) (string, error) {
-	s, err := norm.Require("boleto.format", value, barcodeShape)
+	s, err := barcodeOnly("boleto.format", value)
 	if err != nil {
 		return "", err
 	}

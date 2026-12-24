@@ -8,14 +8,24 @@ namespace BrasilInterface\Generated;
 
 final class Readers
 {
-    /** A text argument, which the function takes as a string (C-NORM-1). Another type is a TypeError. */
-    public static function argText(string $fn, string $name, mixed $value): string
+    /** A text argument, which the function takes as a string (C-NORM-1), or NotText. */
+    public static function argText(string $name, mixed $value): string
     {
         if (\is_string($value)) {
             return $value;
         }
 
-        throw new \TypeError("{$fn}: {$name} must be a string");
+        throw new \BrasilInterface\Internal\NotText($name);
+    }
+
+    /** A uf argument, which is text or invalid_argument naming uf and the rule (C-NORM-9). */
+    public static function argUf(string $fn, mixed $value, string $rule): string
+    {
+        if (\is_string($value)) {
+            return $value;
+        }
+
+        throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, "uf", $rule, "uf must be a string");
     }
 
     /** @param array<mixed> $given */
@@ -52,5 +62,41 @@ final class Readers
         }
 
         throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $name, "C-OPT-2", "{$name} must be a string");
+    }
+
+    /** @param array<mixed> $given */
+    public static function uf(string $fn, array $given, string $name, ?string $default): ?string
+    {
+        $value = array_key_exists($name, $given) ? $given[$name] : $default;
+
+        if ($value === null || is_string($value)) {
+            return $value;
+        }
+
+        throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $name, "C-NORM-9", "{$name} must be a string");
+    }
+
+    /** @param array<mixed> $given */
+    public static function requiredField(string $fn, array $given, string $name, string $rule): string
+    {
+        $value = $given[$name] ?? null;
+
+        if (is_string($value)) {
+            return $value;
+        }
+
+        throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $name, $rule, "bad {$name}");
+    }
+
+    /** @param array<mixed> $given */
+    public static function optionalField(string $fn, array $given, string $name, string $rule): ?string
+    {
+        $value = $given[$name] ?? null;
+
+        if ($value === null || is_string($value)) {
+            return $value;
+        }
+
+        throw \BrasilInterface\BrasilInterfaceException::badArgument($fn, $name, $rule, "bad {$name}");
     }
 }

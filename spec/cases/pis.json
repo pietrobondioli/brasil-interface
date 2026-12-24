@@ -11,7 +11,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "pis.R1"
     }
    },
    "rules": [
@@ -81,7 +82,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "pis.R1"
     }
    },
    "rules": [
@@ -781,7 +783,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "pis.R1"
     }
    },
    "rules": [
@@ -800,7 +803,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "pis.R1"
     }
    },
    "rules": [
@@ -822,7 +826,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "pis.R1"
     }
    },
    "rules": [
@@ -861,7 +866,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "invalid_input"
+     "kind": "invalid_input",
+     "rule": "pis.R1"
     }
    },
    "rules": [
@@ -870,6 +876,106 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-7"
+   }
+  },
+  {
+   "id": "pis.parse.0006",
+   "fn": "pis.parse",
+   "args": [
+    "100.272ा0.88-8"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pis.R2"
+    }
+   },
+   "rules": [
+    "pis.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "pis.parse.0007",
+   "fn": "pis.parse",
+   "args": [
+    "100.272²0.88-8"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pis.R2"
+    }
+   },
+   "rules": [
+    "pis.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "pis.parse.0008",
+   "fn": "pis.parse",
+   "args": [
+    "100.272🙂0.88-8"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pis.R2"
+    }
+   },
+   "rules": [
+    "pis.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   }
+  },
+  {
+   "id": "pis.parse.0009",
+   "fn": "pis.parse",
+   "args": [
+    "100.272A0.88-8"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pis.R1"
+    }
+   },
+   "rules": [
+    "pis.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-4"
+   }
+  },
+  {
+   "id": "pis.parse.0010",
+   "fn": "pis.parse",
+   "args": [
+    "100.27230.88-8                                                                                                                                                                                                                                                                 "
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "pis.R1"
+    }
+   },
+   "rules": [
+    "pis.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
    }
   }
  ]

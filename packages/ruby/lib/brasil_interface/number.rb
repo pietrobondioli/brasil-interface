@@ -18,8 +18,8 @@ module BrasilInterface
     # Return the whole number in words (R1 to R11). `fourteen` picks the word for 14, `gender` the feminine forms (R8, R9).
     def convert_to_words(value, gender: :masculine, fourteen: :quatorze)
       fn = "number.convertToWords"
-      Options.check_choice(fn, "gender", gender, %i[masculine feminine])
-      Options.check_choice(fn, "fourteen", fourteen, %i[quatorze catorze])
+      gender = Options.check_choice(fn, "gender", gender, %i[masculine feminine])
+      fourteen = Options.check_choice(fn, "fourteen", fourteen, %i[quatorze catorze])
       digits = digits_of(value).sub(LEADING_ZEROS, "")
       raise Error.new(:out_of_range, fn, "number.R10", "#{fn}: value is ten to the twelfth or more") if digits.length > MAX_DIGITS
       return "zero" if digits == "0"

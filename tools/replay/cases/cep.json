@@ -213,7 +213,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "not_found"
+     "kind": "not_found",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -229,7 +230,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "network"
+     "kind": "network",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -249,6 +251,7 @@
    "expect": {
     "error": {
      "kind": "rate_limited",
+     "rule": "C-ERR-2",
      "retryAfter": 30
     }
    },
@@ -265,7 +268,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -285,7 +289,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -304,7 +309,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -337,6 +343,7 @@
    "expect": {
     "error": {
      "kind": "rate_limited",
+     "rule": "C-ERR-2",
      "retryAfter": 30
     }
    },
@@ -355,7 +362,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "not_found"
+     "kind": "not_found",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -373,7 +381,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -391,7 +400,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "network"
+     "kind": "network",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -401,6 +411,110 @@
    "tags": [
     "library-resend"
    ]
+  },
+  {
+   "id": "cep.getAddressInfo.x008",
+   "fn": "cep.getAddressInfo",
+   "args": [
+    "x"
+   ],
+   "options": {
+    "provider": "cepAberto"
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-OPT-2"
+    }
+   },
+   "rules": [
+    "cep.R23"
+   ],
+   "fixture": "sem-requisicao",
+   "tags": [
+    "bad-option-value"
+   ]
+  },
+  {
+   "id": "cep.getAddressInfo.x009",
+   "fn": "cep.getAddressInfo",
+   "args": [
+    "x"
+   ],
+   "options": {
+    "retries": null
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-OPT-1"
+    }
+   },
+   "rules": [
+    "cep.R23"
+   ],
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "cep.getAddressInfo.x010",
+   "fn": "cep.getAddressInfo",
+   "args": [
+    "é1001000"
+   ],
+   "options": {
+    "provider": null,
+    "timeout": null,
+    "userAgent": null
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cep.R2"
+    }
+   },
+   "rules": [
+    "cep.R2"
+   ],
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "cep.getAddressInfo.x011",
+   "fn": "cep.getAddressInfo",
+   "args": [
+    "0100100a"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "cep.R3"
+    }
+   },
+   "rules": [
+    "cep.R3"
+   ],
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "cep.getInfoByAddress.x005",
+   "fn": "cep.getInfoByAddress",
+   "args": [
+    "XX",
+    "",
+    "Paulista"
+   ],
+   "options": {
+    "timeout": 0
+   },
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "C-NET-2"
+    }
+   },
+   "rules": [
+    "cep.R23"
+   ],
+   "fixture": "sem-requisicao"
   }
  ]
 }

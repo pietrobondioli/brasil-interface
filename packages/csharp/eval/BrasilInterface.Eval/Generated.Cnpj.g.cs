@@ -22,13 +22,28 @@ internal static class CnpjRegistry
             ["cnpj.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["cnpj.format"] = ["value"],
+            ["cnpj.generate"] = [],
+            ["cnpj.getInfo"] = ["value"],
+            ["cnpj.isValid"] = ["value"],
+            ["cnpj.parse"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {
             ["cnpj.isValid"] = r => Cnpj.IsValid(Args.Str(r, 0)),
             ["cnpj.format"] = r => Cnpj.Format(Args.Str(r, 0)),
             ["cnpj.parse"] = r => Cnpj.Parse(Args.Str(r, 0)),
-            ["cnpj.generate"] = r => Cnpj.Generate(new Cnpj.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) }),
+            ["cnpj.generate"] = r =>
+            {
+                var options = new Cnpj.GenerateOptions { Formatted = Args.Flag(r, "formatted", false) };
+                return Cnpj.Generate(options);
+            },
             ["cnpj.getInfo"] = r => Cnpj.GetInfo(Args.Str(r, 0)),
         };
 }

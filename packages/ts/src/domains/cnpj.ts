@@ -14,6 +14,7 @@ const SHAPE: Shape = {
   upper: true,
   pattern: /^[0-9A-Z]{12}[0-9]{2}$/u,
   rule: "cnpj.R1",
+  steps: { symbol: "cnpj.R2", alphabet: "cnpj.R1", length: "cnpj.R1", chars: /[0-9A-Z]/u },
 };
 const MASK = "dd.ddd.ddd/dddd-dd";
 const W1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];

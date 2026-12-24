@@ -113,18 +113,16 @@ defmodule BrasilInterface.Cep do
   end
 
   defp canonical(function, value),
-    do: Normalise.canonical(function, value, @separators, ~r/\A[0-9]{8}\z/, &rule/1)
-
-  # C-ERR-3: the rule that failed. Not text is R1. A character that is neither a separator nor a
-  # letter or digit is R2. A letter, or a digit that is not ASCII 0-9, is R3. Anything else is the
-  # length, R1.
-  defp rule(nil), do: "cep.R1"
-
-  defp rule(shape) do
-    cond do
-      shape =~ ~r/[^\p{L}\p{N}]/u -> "cep.R2"
-      shape =~ ~r/[^0-9]/ -> "cep.R3"
-      true -> "cep.R1"
-    end
-  end
+    do:
+      Normalise.canonical(
+        function,
+        value,
+        @separators,
+        ~r/\A[0-9]{8}\z/,
+        "cep.R1",
+        symbol: "cep.R2",
+        alphabet: "cep.R3",
+        length: "cep.R1",
+        chars: "0-9"
+      )
 end

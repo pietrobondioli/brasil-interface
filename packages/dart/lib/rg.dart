@@ -51,15 +51,6 @@ Shape _shapeOf(String uf) => switch (uf) {
   _ => _other,
 };
 
-/// The canonical code of [uf], or `invalid_argument` with rule rg.R1.
-String _uf(String fn, String uf) {
-  try {
-    return ufOf(fn, uf);
-  } on BrasilInterfaceException {
-    throw badArgument(fn, 'uf', 'rg.R1', '$fn: uf is not one of the 27 codes');
-  }
-}
-
 /// [s] with the `M` of MG added when it is absent.
 String _withM(String uf, String s) =>
     uf == 'MG' && !s.startsWith('M') ? 'M$s' : s;
@@ -100,7 +91,7 @@ bool _checkOk(String uf, String s) => switch (uf) {
 /// bad UF, and `unsupported` for a check digit in another UF (R9). Never
 /// throws for a bad value.
 bool isValid(String value, String uf, {bool checkDigit = true}) {
-  final code = _uf('rg.isValid', uf);
+  final code = ufOf('rg.isValid', uf);
   if (checkDigit && !_checked.contains(code)) {
     throw BrasilInterfaceException(
       ErrorKind.unsupported,
@@ -118,7 +109,7 @@ bool isValid(String value, String uf, {bool checkDigit = true}) {
 /// the canonical value for the other UFs (R2, R4, R6, R8). Checks the shape
 /// only, not the check digit.
 String format(String value, String uf) {
-  final code = _uf('rg.format', uf);
+  final code = ufOf('rg.format', uf);
   final s = _valueOrThrow('rg.format', code, value);
   final pattern = _masks[code];
   return pattern == null ? s : mask(pattern, s);
@@ -127,7 +118,7 @@ String format(String value, String uf) {
 /// The canonical value of [value] of [uf] (R2, R4, R6, R8). MG always starts
 /// with `M`. Checks the shape only.
 String parse(String value, String uf) =>
-    _valueOrThrow('rg.parse', _uf('rg.parse', uf), value);
+    _valueOrThrow('rg.parse', ufOf('rg.parse', uf), value);
 
 /// A random valid value of SP, RJ or MG, in canonical form.
 String _random(String uf) {
@@ -146,7 +137,7 @@ String _random(String uf) {
 String generate({String? uf, bool formatted = false}) {
   final code = uf == null
       ? _checked[randomIndex(_checked.length)]
-      : _uf('rg.generate', uf);
+      : ufOf('rg.generate', uf);
   if (!_checked.contains(code)) {
     throw BrasilInterfaceException(
       ErrorKind.unsupported,

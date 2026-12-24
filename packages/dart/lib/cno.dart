@@ -15,6 +15,12 @@ final Shape _shape = Shape(
   separators: ' ./-',
   upper: false,
   pattern: RegExp(r'^[0-9]{12}$'),
+  steps: const Steps(
+    symbol: 'cno.R2',
+    alphabet: 'cno.R2',
+    length: 'cno.R1',
+    chars: digits,
+  ),
 );
 const String _mask = 'dd.ddd.ddddd/dd';
 const List<int> _w = [7, 4, 1, 8, 5, 2, 1, 6, 3, 7, 4];
@@ -35,11 +41,8 @@ bool isValid(String value) {
 
 /// Formats [value] as `dd.ddd.ddddd/dd` (R4). Checks the shape only, not the
 /// check digit (C-SIG-2).
-String format(String value) => mask(
-  _mask,
-  canonicalOrRefuseChar('cno.format', value, _shape, digits, 'cno.R2'),
-);
+String format(String value) =>
+    mask(_mask, canonicalOrThrow('cno.format', value, _shape));
 
 /// The canonical 12 digits of [value] (R5). Checks the shape only.
-String parse(String value) =>
-    canonicalOrRefuseChar('cno.parse', value, _shape, digits, 'cno.R2');
+String parse(String value) => canonicalOrThrow('cno.parse', value, _shape);

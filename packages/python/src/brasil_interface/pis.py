@@ -5,7 +5,7 @@ import re
 from typing import Final
 
 from brasil_interface._digits import DIGITS, char_value, mask, mod11, random_chars, weighted_sum
-from brasil_interface._normalise import Shape, canonical, canonical_or_raise
+from brasil_interface._normalise import Shape, Steps, canonical, canonical_or_raise
 from brasil_interface._options import check_bool
 
 __all__ = [
@@ -15,7 +15,17 @@ __all__ = [
     "parse",
 ]
 
-_SHAPE: Final = Shape(separators=" .-", pattern=re.compile(r"[0-9]{11}"), rule="pis.R1")
+_SHAPE: Final = Shape(
+    separators=" .-",
+    pattern=re.compile(r"[0-9]{11}"),
+    rule="pis.R1",
+    steps=Steps(
+        symbol="pis.R2",
+        alphabet="pis.R1",
+        length="pis.R1",
+        chars=re.compile(r"[0-9]"),
+    ),
+)
 _MASK: Final = "ddd.ddddd.dd-d"
 _W: Final = (3, 2, 9, 8, 7, 6, 5, 4, 3, 2)
 

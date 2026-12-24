@@ -8,12 +8,12 @@ defmodule BrasilInterface.Registry.Gtin do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("gtin.isValid") do
     call = fn [value], _o -> Gtin.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("gtin.getInfo") do
     call = fn [value], _o -> Gtin.get_info(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

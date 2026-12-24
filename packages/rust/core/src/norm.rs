@@ -63,33 +63,77 @@ pub fn all_digits(s: &str) -> bool {
     s.bytes().all(|b| b.is_ascii_digit())
 }
 
-/// Trim, drop the domain's separators, fold ASCII `a`-`z` to upper case, then
-/// check the alphabet (`0-9`, plus `A-Z` when `alnum`) and the allowed lengths.
-/// `rule` is the shape's rule id, named in the error.
-///
-/// Folding runs for every domain. In digit-only domains a letter is rejected
-/// either way, so the result is the same as folding only where the spec says.
-pub fn canonical(
-    function: &'static str,
-    value: &str,
-    separators: &[char],
-    alnum: bool,
-    lengths: &[usize],
-    rule: &'static str,
-) -> Result<String, Error> {
-    let s: String = bounded(value)
-        .ok_or_else(|| invalid_input(function, rule))?
-        .chars()
-        .filter(|c| !separators.contains(c))
-        .map(|c| c.to_ascii_uppercase())
-        .collect();
-    let alphabet_ok = s
-        .chars()
-        .all(|c| c.is_ascii_digit() || (alnum && c.is_ascii_uppercase()));
-    if alphabet_ok && lengths.contains(&s.len()) {
-        Ok(s)
+/// The rules a wrong shape breaks, checked in this order: symbol, letter or digit outside the
+/// alphabet, length (C-NORM-3, C-NORM-4, C-NORM-7). A value that breaks none gives `Shape::rule`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Steps {
+    /// C-NORM-3: not an ASCII letter or digit.
+    pub symbol: &'static str,
+    /// C-NORM-4: an ASCII letter or digit outside the alphabet.
+    pub alphabet: &'static str,
+    /// C-NORM-7, C-NORM-1, C-NORM-8: the length is wrong, or the value is not text or too long.
+    pub length: &'static str,
+}
+
+/// What normalisation removes from one identifier, and the form it must take after that.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Shape {
+    /// The characters dropped before the check.
+    pub separators: &'static [char],
+    /// Whether upper-case ASCII letters are in the alphabet, besides the digits.
+    pub alnum: bool,
+    /// The lengths the form may have, in characters.
+    pub lengths: &'static [usize],
+    /// The rule of a value that passes the steps but fails the domain's pattern, or of every
+    /// wrong shape when `steps` is `None`.
+    pub rule: &'static str,
+    /// Which rule each step breaks, when they differ from `rule`.
+    pub steps: Option<Steps>,
+}
+
+const fn in_alphabet(c: char, shape: &Shape) -> bool {
+    c.is_ascii_digit() || (shape.alnum && c.is_ascii_uppercase())
+}
+
+/// `value` trimmed, separators gone, ASCII letters upper case. None when it is over the cap.
+fn folded(value: &str, shape: &Shape) -> Option<String> {
+    Some(
+        bounded(value)?
+            .chars()
+            .filter(|c| !shape.separators.contains(c))
+            .map(|c| c.to_ascii_uppercase())
+            .collect(),
+    )
+}
+
+/// The rule of the first step of `shape.steps` that `s` breaks, else `shape.rule`.
+fn broken_rule(shape: &Shape, s: Option<&str>) -> &'static str {
+    let Some(steps) = shape.steps else {
+        return shape.rule;
+    };
+    let Some(s) = s else {
+        return steps.length;
+    };
+    if !s.chars().all(|c| c.is_ascii_alphanumeric()) {
+        steps.symbol
+    } else if !s.chars().all(|c| in_alphabet(c, shape)) {
+        steps.alphabet
     } else {
-        Err(invalid_input(function, rule))
+        steps.length
+    }
+}
+
+/// Trim, drop the shape's separators, fold ASCII `a`-`z` to upper case, then check the alphabet
+/// and the lengths. The error names the rule the value breaks first.
+///
+/// Folding runs for every domain. In digit-only domains a letter is rejected either way, so the
+/// result is the same as folding only where the spec says.
+pub fn canonical(function: &'static str, value: &str, shape: &Shape) -> Result<String, Error> {
+    match folded(value, shape) {
+        Some(s) if s.chars().all(|c| in_alphabet(c, shape)) && shape.lengths.contains(&s.len()) => {
+            Ok(s)
+        }
+        s => Err(invalid_input(function, broken_rule(shape, s.as_deref()))),
     }
 }
 

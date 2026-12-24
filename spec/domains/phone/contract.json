@@ -120,8 +120,8 @@
     {
       "id": "phone.R2",
       "text": {
-        "pt-BR": "Separadores são `(`, `)`, `-` e espaço, em qualquer posição, quantas vezes for. O `+` não é separador: só é aceito como o `+55` inicial removido pela R9. Qualquer outro `+` torna o valor inválido para `isValid`, `format` e `parse`",
-        "en": "Separators are `(`, `)`, `-` and space, at any position, any number of times. `+` is not a separator: it is accepted only as the leading `+55` removed by R9. Any other `+` makes the value invalid for `isValid`, `format` and `parse`"
+        "pt-BR": "Separadores são `(`, `)`, `-` e espaço, em qualquer posição, quantas vezes for. O `+` não é separador: só é aceito como o `+55` inicial removido pela R9. Qualquer outro `+`, e qualquer outro símbolo, torna o valor inválido para `isValid`, `format` e `parse`",
+        "en": "Separators are `(`, `)`, `-` and space, at any position, any number of times. `+` is not a separator: it is accepted only as the leading `+55` removed by R9. Any other `+`, and any other symbol, makes the value invalid for `isValid`, `format` and `parse`"
       },
       "provenance": "convention",
       "sources": []
@@ -1024,7 +1024,8 @@
       "args": [],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-2"
         }
       },
       "rules": [
@@ -1044,7 +1045,8 @@
       "args": [],
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-1"
         }
       },
       "rules": [
@@ -1121,7 +1123,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R5"
         }
       },
       "rules": [
@@ -1140,7 +1143,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R4"
         }
       },
       "rules": [
@@ -1159,7 +1163,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R1"
         }
       },
       "rules": [
@@ -1178,7 +1183,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R2"
         }
       },
       "rules": [
@@ -1197,7 +1203,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R2"
         }
       },
       "rules": [
@@ -1216,7 +1223,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R1"
         }
       },
       "rules": [
@@ -1354,7 +1362,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R9"
         }
       },
       "rules": [
@@ -1373,7 +1382,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R9"
         }
       },
       "rules": [
@@ -1658,7 +1668,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R1"
         }
       },
       "rules": [
@@ -1680,7 +1691,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R1"
         }
       },
       "rules": [
@@ -1717,7 +1729,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R2"
         }
       },
       "rules": [
@@ -3092,7 +3105,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R1"
         }
       },
       "rules": [
@@ -3111,7 +3125,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R1"
         }
       },
       "rules": [
@@ -3133,7 +3148,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R1"
         }
       },
       "rules": [
@@ -3155,7 +3171,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R1"
         }
       },
       "rules": [
@@ -3174,7 +3191,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R1"
         }
       },
       "rules": [
@@ -3193,7 +3211,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R2"
         }
       },
       "rules": [
@@ -3212,7 +3231,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R2"
         }
       },
       "rules": [
@@ -3231,7 +3251,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R2"
         }
       },
       "rules": [
@@ -3250,7 +3271,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R2"
         }
       },
       "rules": [
@@ -3269,7 +3291,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R4"
         }
       },
       "rules": [
@@ -3288,7 +3311,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R5"
         }
       },
       "rules": [
@@ -3307,7 +3331,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R5"
         }
       },
       "rules": [
@@ -3326,7 +3351,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R2"
         }
       },
       "rules": [
@@ -3346,7 +3372,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R1"
         }
       },
       "rules": [
@@ -3366,7 +3393,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R2"
         }
       },
       "rules": [
@@ -3385,7 +3413,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R1"
         }
       },
       "rules": [
@@ -3404,7 +3433,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R2"
         }
       },
       "rules": [
@@ -3423,7 +3453,108 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "phone.R1"
+        }
+      },
+      "rules": [
+        "phone.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "phone.parse.0001",
+      "fn": "phone.parse",
+      "args": [
+        "11 333ा-3333"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "phone.R2"
+        }
+      },
+      "rules": [
+        "phone.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "phone.parse.0002",
+      "fn": "phone.parse",
+      "args": [
+        "11 333²-3333"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "phone.R2"
+        }
+      },
+      "rules": [
+        "phone.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "phone.parse.0003",
+      "fn": "phone.parse",
+      "args": [
+        "11 333🙂-3333"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "phone.R2"
+        }
+      },
+      "rules": [
+        "phone.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "phone.parse.0004",
+      "fn": "phone.parse",
+      "args": [
+        "11 333A-3333"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "phone.R1"
+        }
+      },
+      "rules": [
+        "phone.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "phone.parse.0005",
+      "fn": "phone.parse",
+      "args": [
+        "11 3333-3333                                                                                                                                                                                                                                                                 "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "phone.R1"
         }
       },
       "rules": [

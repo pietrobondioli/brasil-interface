@@ -16,11 +16,32 @@ export interface IbanInfo {
   readonly holder: string;
 }
 
+const LENGTH = 29;
+// Each longer prefix of the value, and the rule of the part that breaks it (R2 to R8, in order). A value of the
+// right length that passes them all breaks the last two characters (R9).
+const PREFIXES: readonly (readonly [RegExp, string])[] = [
+  [/^BR/u, "iban.R2"],
+  [/^BR[0-9]{2}/u, "iban.R3"],
+  [/^BR[0-9]{10}/u, "iban.R5"],
+  [/^BR[0-9]{15}/u, "iban.R6"],
+  [/^BR[0-9]{25}/u, "iban.R7"],
+  [/^BR[0-9]{25}[0-9A-Z]/u, "iban.R8"],
+];
+
+/** The length (R1), then the first part the value breaks (R2 to R9). */
+function brokenRule(s: string | undefined): string {
+  if (s === undefined || [...s].length !== LENGTH) {
+    return "iban.R1";
+  }
+  return PREFIXES.find(([prefix]) => !prefix.test(s))?.[1] ?? "iban.R9";
+}
+
 const SHAPE: Shape = {
   separators: " ",
   upper: true,
   pattern: /^BR[0-9]{25}[0-9A-Z]{2}$/u,
   rule: "iban.R1",
+  broken: brokenRule,
 };
 const MASK = "dddd dddd dddd dddd dddd dddd dddd d";
 

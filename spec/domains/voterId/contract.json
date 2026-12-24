@@ -421,7 +421,7 @@
           "name": "mode",
           "type": "enum<permissive,strict>",
           "default": "permissive",
-          "rule": "voterId.R7"
+          "rule": "C-OPT-2"
         }
       ],
       "oracle": {
@@ -1073,7 +1073,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-2"
         }
       },
       "rules": [
@@ -1098,7 +1099,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-2"
         }
       },
       "rules": [
@@ -1351,7 +1353,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "voterId.R1"
         }
       },
       "rules": [
@@ -1370,7 +1373,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "voterId.R1"
         }
       },
       "rules": [
@@ -1392,7 +1396,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "voterId.R1"
         }
       },
       "rules": [
@@ -1488,7 +1493,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_check_digit"
+          "kind": "invalid_check_digit",
+          "rule": "voterId.R6"
         }
       },
       "rules": [
@@ -1507,7 +1513,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "voterId.R1"
         }
       },
       "rules": [
@@ -1526,7 +1533,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "voterId.R4"
         }
       },
       "rules": [
@@ -1579,7 +1587,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "voterId.R1"
         }
       },
       "rules": [
@@ -1633,7 +1642,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-1"
         }
       },
       "rules": [
@@ -1646,6 +1656,126 @@
       "tags": [
         "unknown-option"
       ]
+    },
+    {
+      "id": "voterId.parse.0007",
+      "fn": "voterId.parse",
+      "args": [
+        "1023 45ा7 0388"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "voterId.R2"
+        }
+      },
+      "rules": [
+        "voterId.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "voterId.parse.0008",
+      "fn": "voterId.parse",
+      "args": [
+        "1023 45²7 0388"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "voterId.R2"
+        }
+      },
+      "rules": [
+        "voterId.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "voterId.parse.0009",
+      "fn": "voterId.parse",
+      "args": [
+        "1023 45🙂7 0388"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "voterId.R2"
+        }
+      },
+      "rules": [
+        "voterId.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "voterId.parse.0010",
+      "fn": "voterId.parse",
+      "args": [
+        "1023 45A7 0388"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "voterId.R2"
+        }
+      },
+      "rules": [
+        "voterId.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "voterId.parse.0011",
+      "fn": "voterId.parse",
+      "args": [
+        "1023 4567 0388                                                                                                                                                                                                                                                                 "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "voterId.R1"
+        }
+      },
+      "rules": [
+        "voterId.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "voterId.isValid.0102",
+      "fn": "voterId.isValid",
+      "args": [
+        "102345670388"
+      ],
+      "options": {
+        "mode": null
+      },
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "voterId.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-OPT-2"
+      }
     },
     {
       "id": "voterId.isValid.0043",

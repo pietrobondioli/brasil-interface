@@ -38,8 +38,8 @@ final class NfeKeyTest extends TestCase
         yield 'a tab inside' => ["3526\t0711222333000181550010000000011000000013", 'nfeKey.R2'];
         yield 'a symbol after a letter' => ['é' . substr(self::VALID, 1, 42) . '/', 'nfeKey.R2'];
         yield 'a letter at digit position 1' => ['A' . substr(self::VALID, 1), 'nfeKey.R4'];
-        yield 'a fullwidth digit' => ['３' . substr(self::VALID, 1), 'nfeKey.R4'];
-        yield 'a superscript two' => ['²' . substr(self::VALID, 1), 'nfeKey.R4'];
+        yield 'a fullwidth digit' => ['３' . substr(self::VALID, 1), 'nfeKey.R2'];
+        yield 'a superscript two' => ['²' . substr(self::VALID, 1), 'nfeKey.R2'];
     }
 
     #[DataProvider('badValues')]

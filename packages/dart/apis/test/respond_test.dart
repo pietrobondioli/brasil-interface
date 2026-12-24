@@ -47,7 +47,6 @@ void main() {
 
   test('an option of the wrong type is refused before any request', () async {
     for (final (key, value) in [
-      ('timeout', 'null'),
       ('timeout', '"1"'),
       ('baseUrl', '1'),
       ('userAgent', '[]'),
@@ -84,6 +83,28 @@ void main() {
     }
   });
 
+  test('a request Dart cannot send is refused before any request', () async {
+    expect(
+      await respond('{"fn": "bcbPtax.getRate", "args": [null, "2024-01-02"]}'),
+      {'refused': 'not representable: argument 0 is a String in Dart'},
+    );
+    expect(await respond('{"fn": "ibge.listStates", "args": ["x"]}'), {
+      'refused': 'ibge.listStates takes 0 arguments, got 1',
+    });
+  });
+
+  test('another argument is judged before one that is not text', () async {
+    final reply = await respond(
+      '{"fn": "bcbSgs.getSeries", "args": [1.5, 5, "2024-01-02"]}',
+    );
+    expect(reply['error'], containsPair('rule', 'bcbSgs.R1'));
+  });
+
+  test('a line ends at the newline only', () async {
+    final chunks = Stream.fromIterable(['a\rb', '\r\nc\n', '\nd']);
+    expect(await splitLines(chunks).toList(), ['a\rb\r', 'c', '', 'd']);
+  });
+
   test('a request that is not JSON is a crash', () async {
     expect(await respond('not json'), {'crash': startsWith('FormatException')});
   });
@@ -99,7 +120,7 @@ void main() {
           'kind': 'invalid_argument',
           'function': 'cep.getAddressInfo',
           'message': isNotEmpty,
-          'rule': 'cep.R23',
+          'rule': 'C-OPT-2',
           'field': 'provider',
         },
       },

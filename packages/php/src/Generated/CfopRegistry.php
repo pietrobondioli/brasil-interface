@@ -14,10 +14,10 @@ final class CfopRegistry
     public static function calls(): array
     {
         return [
-            'cfop.isValid' => static fn(array $args, array $options): mixed => Cfop::isValid(\BrasilInterface\Generated\Readers::argText('cfop.isValid', 'value', $args[0])),
-            'cfop.format' => static fn(array $args, array $options): mixed => Cfop::format(\BrasilInterface\Generated\Readers::argText('cfop.format', 'value', $args[0])),
-            'cfop.parse' => static fn(array $args, array $options): mixed => Cfop::parse(\BrasilInterface\Generated\Readers::argText('cfop.parse', 'value', $args[0])),
-            'cfop.get' => static fn(array $args, array $options): mixed => Cfop::get(\BrasilInterface\Generated\Readers::argText('cfop.get', 'value', $args[0])),
+            'cfop.isValid' => static fn(array $args, array $options): mixed => Cfop::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cfop.format' => static fn(array $args, array $options): mixed => Cfop::format(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cfop.parse' => static fn(array $args, array $options): mixed => Cfop::parse(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'cfop.get' => static fn(array $args, array $options): mixed => Cfop::get(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -29,6 +29,17 @@ final class CfopRegistry
             'cfop.get' => [],
             'cfop.isValid' => [],
             'cfop.parse' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'cfop.format' => ['value'],
+            'cfop.get' => ['value'],
+            'cfop.isValid' => ['value'],
+            'cfop.parse' => ['value'],
         ];
     }
 }

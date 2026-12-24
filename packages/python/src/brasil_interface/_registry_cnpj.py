@@ -8,26 +8,31 @@ from typing import Any, Final
 from brasil_interface import cnpj
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "cnpj.isValid": (
         lambda a, _o: cnpj.is_valid(a[0]),
+        1,
         (),
     ),
     "cnpj.format": (
         lambda a, _o: cnpj.format(a[0]),
+        1,
         (),
     ),
     "cnpj.parse": (
         lambda a, _o: cnpj.parse(a[0]),
+        1,
         (),
     ),
     "cnpj.generate": (
         lambda _a, o: cnpj.generate(**o),
+        0,
         ("formatted",),
     ),
     "cnpj.getInfo": (
         lambda a, _o: cnpj.get_info(a[0]),
+        1,
         (),
     ),
 }

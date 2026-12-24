@@ -148,6 +148,8 @@ def option_value(m: str, f: Function, o: Option) -> list[str]:
         return [f'let {var} = request.flag("{o.name}")?;']
     if o.name == "timeout":
         return [f'let {var} = request.seconds("{o.name}")?;']
+    if o.name == "uf":
+        return [f'let {var} = request.option_uf("{o.name}", {uf_rule(f)})?;']
     if o.default is not None and f.kind != "network":
         msg = f"{f.id}: option {o.name} has a default the Rust options struct does not carry"
         raise SystemExit(msg)
@@ -170,13 +172,20 @@ def json_of(t: str, expr: str, m: str) -> str:
     return f"Value::from({expr})"
 
 
+def uf_rule(f: Function) -> str:
+    """Return the rule of a UF that is not text: the state domain has its own (state.R5), the rest C-NORM-9."""
+    return '"state.R5"' if f.domain == "state" else '"C-NORM-9"'
+
+
 def argument(d: Domain, f: Function, i: int) -> str:
     """Return the statement that reads argument i in the type its function takes."""
     t, var = f.params[i]["type"], names.snake(f.params[i]["name"])
     name = record_name(t)
     if name is not None:
         return f"let {var} = &{ident(d)}_{names.snake(name)}(&request.record({i})?)?;"
-    return f"let {var} = request.{'int' if t == 'int' else 'text'}({i})?;"
+    if f.params[i]["name"] == "uf":
+        return f"let {var} = request.uf({i}, {uf_rule(f)})?;"
+    return f"let {var} = request.int({i});" if t == "int" else f"let {var} = request.text({i})?;"
 
 
 def ident(d: Domain) -> str:
@@ -211,11 +220,13 @@ def op_fn_lines(d: Domain, f: Function) -> list[str]:
     """Return the fn that runs one function: one short statement per step, so rustfmt never wraps one."""
     m = rust.path_of(d)
     args = [names.snake(p["name"]) for p in f.params]
-    body = [argument(d, f, i) for i in range(len(args))]
+    # The first failing rule names the error: options, then the other arguments, then the value.
+    order = [*range(1, len(args)), 0] if args else []
+    body = [line for o in f.options for line in option_value(m, f, o)]
+    body += [argument(d, f, i) for i in order]
     target = f"{m}::{names.snake(f.op)}"
     if f.options:
         fields = [names.snake(o.name) for o in f.options]
-        body += [line for o in f.options for line in option_value(m, f, o)]
         body += rust.fit(f"let options = {rust.options_type(d, f, m)} {{", fields, "};", STRUCT_WIDTH, " ")
         target += "_with"
         args.append("options")

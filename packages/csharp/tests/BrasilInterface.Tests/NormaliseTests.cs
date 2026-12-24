@@ -44,8 +44,8 @@ public class NormaliseTests
     [Fact]
     public void BrokenRuleFoldsLettersOfUpperShapes()
     {
-        var shape = new Shape("", true, Digits.AlnumUpper, [4], "x.R1");
-        Assert.Equal("x.R1", Normalise.BrokenRule("ab1", shape));
+        var shape = new Shape("", true, Digits.AlnumUpper, [4], "x.R1", new Steps("x.R2", "x.R3", "x.R5"));
+        Assert.Equal("x.R5", Normalise.BrokenRule("ab1", shape)); // folds to AB1, a length of 3
         Assert.Equal("x.R2", Normalise.BrokenRule("ab!2", shape));
     }
 

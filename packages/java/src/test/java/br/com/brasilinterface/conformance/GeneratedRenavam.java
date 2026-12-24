@@ -17,6 +17,11 @@ final class GeneratedRenavam {
       Map.ofEntries(
           Map.entry("renavam.generate", Set.of()), Map.entry("renavam.isValid", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("renavam.generate", List.of()), Map.entry("renavam.isValid", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "renavam.isValid" -> renavamIsValid(args);

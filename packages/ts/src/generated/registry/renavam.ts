@@ -4,10 +4,12 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "renavam.isValid": {
+    params: 1,
     options: [],
     call: (a) => renavam.isValid(a[0] as string),
   },
   "renavam.generate": {
+    params: 0,
     options: [],
     call: () => renavam.generate(),
   },

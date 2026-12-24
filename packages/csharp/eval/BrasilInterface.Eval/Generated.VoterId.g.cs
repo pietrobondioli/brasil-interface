@@ -21,10 +21,24 @@ internal static class VoterIdRegistry
             ["voterId.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["voterId.generate"] = [],
+            ["voterId.getInfo"] = ["value"],
+            ["voterId.isValid"] = ["value"],
+            ["voterId.parse"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {
-            ["voterId.isValid"] = r => VoterId.IsValid(Args.Str(r, 0), new VoterId.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") }),
+            ["voterId.isValid"] = r =>
+            {
+                var options = new VoterId.IsValidOptions { Mode = Args.Choice<Mode>(r, "mode", "permissive") };
+                return VoterId.IsValid(Args.Str(r, 0), options);
+            },
             ["voterId.parse"] = r => VoterId.Parse(Args.Str(r, 0)),
             ["voterId.generate"] = r => VoterId.Generate(),
             ["voterId.getInfo"] = r => VoterId.GetInfo(Args.Str(r, 0)),

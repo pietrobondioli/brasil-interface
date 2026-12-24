@@ -24,7 +24,7 @@ describe("cep", () => {
     expect(cep.format("01310-100")).toBe("01310-100");
   });
 
-  it("names the rule each wrong shape breaks: length R1, separator R2, alphabet R3", () => {
+  it("names the rule each wrong shape breaks: length R1, symbol R2, letter R3", () => {
     expect(thrown(() => cep.format("1310100"))).toMatchObject({
       kind: "invalid_input",
       rule: "cep.R1",
@@ -43,7 +43,7 @@ describe("cep", () => {
     });
     expect(thrown(() => cep.format("０１３１０１００"))).toMatchObject({
       kind: "invalid_input",
-      rule: "cep.R3",
+      rule: "cep.R2",
     });
   });
 
@@ -68,7 +68,7 @@ describe("cep", () => {
       kind: "invalid_argument",
       function: "cep.generate",
       field: "formatted",
-      rule: "cep.R7",
+      rule: "C-OPT-2",
     });
     expect(thrown(() => cep.generate({ obfusc: true } as never))).toMatchObject({
       kind: "invalid_argument",

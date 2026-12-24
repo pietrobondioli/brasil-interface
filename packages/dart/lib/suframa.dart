@@ -16,9 +16,14 @@ final Shape _shape = Shape(
   separators: '',
   upper: false,
   pattern: RegExp(r'^[0-9]{8,9}$'),
+  steps: const Steps(
+    symbol: 'suframa.R2',
+    alphabet: 'suframa.R1',
+    length: 'suframa.R1',
+    chars: digits,
+  ),
 );
 const List<int> _w = [9, 8, 7, 6, 5, 4, 3, 2];
-final RegExp _symbol = RegExp(r'[^\p{L}\p{N}]', unicode: true);
 
 /// The check digit of the first 8 digits of [body] (R5).
 int _checkDigit(String body) => mod11(weightedSum(body, _w));
@@ -31,16 +36,9 @@ String _nine(String s) => s.length == 8 ? '0$s' : s;
 bool _valid(String v) =>
     !v.startsWith('00') && valueAt(v, 8) == _checkDigit(v.substring(0, 8));
 
-/// The rule a value of the wrong shape breaks: R2 for a character that is
-/// neither a letter nor a number, else R1 (letters, length, non-ASCII digits).
-String _ruleOf(String value) {
-  final t = bounded(value);
-  return t != null && _symbol.hasMatch(t) ? 'suframa.R2' : 'suframa.R1';
-}
-
 /// The 9 digits of [fn]'s [value]; a `00` prefix is invalid_input (R4).
 String _shaped(String fn, String value) {
-  final n = _nine(_canonical(fn, value));
+  final n = _nine(canonicalOrThrow(fn, value, _shape));
   if (n.startsWith('00')) {
     throw BrasilInterfaceException(
       ErrorKind.invalidInput,
@@ -50,18 +48,6 @@ String _shaped(String fn, String value) {
     );
   }
   return n;
-}
-
-/// The canonical 8 or 9 digits of [value], or `invalid_input` raised by [fn].
-String _canonical(String fn, String value) {
-  final s = canonical(value, _shape);
-  if (s != null) return s;
-  throw BrasilInterfaceException(
-    ErrorKind.invalidInput,
-    fn,
-    '$fn: value has the wrong shape',
-    rule: _ruleOf(value),
-  );
 }
 
 /// Whether [value] is a SUFRAMA registration: 8 or 9 digits, no `00` prefix

@@ -69,7 +69,7 @@ final class Cid10Test extends TestCase
         yield 'five characters' => ['A0000', 'cid10.R1'];
         yield 'a letter O' => ['A0O.0', 'cid10.R1'];
         yield 'a mark' => ['A!00', 'cid10.R2'];
-        yield 'a fullwidth letter' => ['Ａ00', 'cid10.R1'];
+        yield 'a fullwidth letter' => ['Ａ00', 'cid10.R2'];
         yield 'over the cap' => [str_repeat('A', 257), 'cid10.R1'];
     }
 

@@ -46,7 +46,7 @@ export function format(value: string): string {
  */
 export function generate(options?: GenerateOptions): string {
   rejectUndeclared("cep.generate", ["formatted"], options);
-  const formatted = flagOf("cep.generate", "formatted", options?.formatted, "cep.R7");
+  const formatted = flagOf("cep.generate", "formatted", options?.formatted);
   const s = randomChars(8, DIGITS);
   return formatted ? mask(MASK, s) : s;
 }

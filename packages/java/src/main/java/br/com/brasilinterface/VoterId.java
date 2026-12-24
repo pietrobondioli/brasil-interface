@@ -9,7 +9,12 @@ import org.jspecify.annotations.Nullable;
 /** Voter registration number, the titulo de eleitor (voterId.R1 to voterId.R14). Test data only. */
 public final class VoterId {
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape(" ", false, Pattern.compile("[0-9]{12}"), "voterId.R1");
+      new Normalise.Shape(
+          " ",
+          false,
+          Pattern.compile("[0-9]{12}"),
+          "voterId.R1",
+          new Normalise.Steps("voterId.R2", "voterId.R2", "voterId.R1", Normalise.DIGIT));
   private static final int[] W1 = {2, 3, 4, 5, 6, 7, 8, 9};
   private static final int[] W2 = {7, 8, 9};
 
@@ -61,7 +66,7 @@ public final class VoterId {
   public static boolean isValid(@Nullable String value, IsValidOptions options) {
     Mode mode = options == null ? Mode.PERMISSIVE : options.mode;
     return Normalise.canonical(value, SHAPE)
-        .filter(s -> ufOk(s) && checkDigitsOk(s, mode))
+        .filter(s -> ufOk(s) && wrongDigitRule(s, mode) == null)
         .isPresent();
   }
 
@@ -77,11 +82,12 @@ public final class VoterId {
           "voterId.R4",
           "voterId.getInfo: UF code outside 01-28");
     }
-    if (!checkDigitsOk(s, Mode.PERMISSIVE)) {
+    String digit = wrongDigitRule(s, Mode.PERMISSIVE);
+    if (digit != null) {
       throw new BrasilInterfaceException(
           ErrorKind.INVALID_CHECK_DIGIT,
           "voterId.getInfo",
-          "voterId.R8",
+          digit,
           "voterId.getInfo: check digits do not match");
     }
     // ufOk made the code a key of the table.
@@ -114,15 +120,18 @@ public final class VoterId {
   }
 
   /**
-   * DV1 (position 11) and DV2 (position 12) are accepted for their remainders in {@code mode} (R5
-   * to R7).
+   * The rule of the first check digit that {@code mode} does not accept, or null: DV1 at position
+   * 11 (R5), then DV2 at position 12, which reads DV1 as it is (R6, R7).
    */
-  private static boolean checkDigitsOk(String s, Mode mode) {
+  private static @Nullable String wrongDigitRule(String s, Mode mode) {
     int uf = ufCode(s);
-    int sum1 = Digits.weightedSum(s, 0, W1);
-    int sum2 = Digits.weightedSum(s, 8, W2);
-    return accepts(sum1, uf, mode, Digits.value(s.charAt(10)))
-        && accepts(sum2, uf, mode, Digits.value(s.charAt(11)));
+    if (!accepts(Digits.weightedSum(s, 0, W1), uf, mode, Digits.value(s.charAt(10)))) {
+      return "voterId.R5";
+    }
+    if (!accepts(Digits.weightedSum(s, 8, W2), uf, mode, Digits.value(s.charAt(11)))) {
+      return "voterId.R6";
+    }
+    return null;
   }
 
   /**

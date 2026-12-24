@@ -120,8 +120,8 @@
     {
       "id": "cnae.R6",
       "text": {
-        "pt-BR": "Um valor errado quebra a primeira regra desta ordem que falha. Mais de 256 caracteres (C-NORM-8), ou um valor que não é texto: R1. Senão: (1) símbolo ASCII que não seja `-` nem `/`: R3; (2) letra, letra acentuada, dígito fora do ASCII ou outro caractere: R1; (3) `-` ou `/` fora da forma impressa `NNNN-N/NN`: R3; (4) outro número de dígitos: R1 (DEC-211)",
-        "en": "A wrong value breaks the first rule of this order that fails. Over 256 characters (C-NORM-8), or a value that is not text: R1. Otherwise: (1) an ASCII symbol other than `-` and `/`: R3; (2) a letter, an accented letter, a non-ASCII digit or another character: R1; (3) a `-` or `/` outside the printed form `NNNN-N/NN`: R3; (4) another count of digits: R1 (DEC-211)"
+        "pt-BR": "Um valor errado quebra a primeira regra desta ordem que falha. Mais de 256 caracteres (C-NORM-8), ou um valor que não é texto: R1. Senão: (1) caractere que não seja letra ASCII, dígito ASCII, `-` nem `/`: R3; (2) letra ASCII: R1; (3) `-` ou `/` fora da forma impressa `NNNN-N/NN`: R3; (4) outro número de dígitos: R1 (DEC-211, DEC-330)",
+        "en": "A wrong value breaks the first rule of this order that fails. Over 256 characters (C-NORM-8), or a value that is not text: R1. Otherwise: (1) a character other than an ASCII letter, an ASCII digit, `-` and `/`: R3; (2) an ASCII letter: R1; (3) a `-` or `/` outside the printed form `NNNN-N/NN`: R3; (4) another count of digits: R1 (DEC-211, DEC-330)"
       },
       "provenance": "convention",
       "sources": []
@@ -807,7 +807,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R1"
         }
       },
       "rules": [
@@ -827,7 +828,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R1"
         }
       },
       "rules": [
@@ -850,7 +852,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R1"
         }
       },
       "rules": [
@@ -873,7 +876,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R1"
         }
       },
       "rules": [
@@ -892,7 +896,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R1"
         }
       },
       "rules": [
@@ -911,7 +916,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R1"
         }
       },
       "rules": [
@@ -930,7 +936,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R1"
         }
       },
       "rules": [
@@ -949,7 +956,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R3"
         }
       },
       "rules": [
@@ -969,7 +977,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R3"
         }
       },
       "rules": [
@@ -989,7 +998,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R3"
         }
       },
       "rules": [
@@ -1009,7 +1019,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R3"
         }
       },
       "rules": [
@@ -1029,7 +1040,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R1"
         }
       },
       "rules": [
@@ -1049,7 +1061,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R1"
         }
       },
       "rules": [
@@ -1069,7 +1082,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R3"
         }
       },
       "rules": [
@@ -1089,7 +1103,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R3"
         }
       },
       "rules": [
@@ -1108,7 +1123,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R3"
         }
       },
       "rules": [
@@ -1128,7 +1144,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R3"
         }
       },
       "rules": [
@@ -1270,7 +1287,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R1"
         }
       },
       "rules": [
@@ -1290,7 +1308,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R1"
         }
       },
       "rules": [
@@ -1313,7 +1332,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R1"
         }
       },
       "rules": [
@@ -1336,7 +1356,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R1"
         }
       },
       "rules": [
@@ -1355,7 +1376,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R1"
         }
       },
       "rules": [
@@ -1374,7 +1396,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R3"
         }
       },
       "rules": [
@@ -1394,7 +1417,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R3"
         }
       },
       "rules": [
@@ -1414,7 +1438,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R1"
         }
       },
       "rules": [
@@ -1434,7 +1459,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R3"
         }
       },
       "rules": [
@@ -1454,7 +1480,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R3"
         }
       },
       "rules": [
@@ -1473,7 +1500,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R3"
         }
       },
       "rules": [
@@ -1938,7 +1966,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R3"
         }
       },
       "rules": [
@@ -1981,7 +2010,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cnae.R3"
         }
       },
       "rules": [
@@ -2021,6 +2051,106 @@
       ],
       "expect": {
         "returns": false
+      },
+      "rules": [
+        "cnae.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cnae.parse.0024",
+      "fn": "cnae.parse",
+      "args": [
+        "492ा902"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cnae.R3"
+        }
+      },
+      "rules": [
+        "cnae.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cnae.parse.0025",
+      "fn": "cnae.parse",
+      "args": [
+        "492²902"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cnae.R3"
+        }
+      },
+      "rules": [
+        "cnae.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cnae.parse.0026",
+      "fn": "cnae.parse",
+      "args": [
+        "492🙂902"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cnae.R3"
+        }
+      },
+      "rules": [
+        "cnae.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cnae.parse.0027",
+      "fn": "cnae.parse",
+      "args": [
+        "492A902"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cnae.R1"
+        }
+      },
+      "rules": [
+        "cnae.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "cnae.parse.0028",
+      "fn": "cnae.parse",
+      "args": [
+        "4929902                                                                                                                                                                                                                                                                 "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cnae.R1"
+        }
       },
       "rules": [
         "cnae.R1"

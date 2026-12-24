@@ -4,14 +4,17 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "currency.format": {
+    params: 1,
     options: [],
     call: (a) => currency.format(a[0] as string),
   },
   "currency.convertToWords": {
+    params: 1,
     options: ["fourteen"],
     call: (a, o) => currency.convertToWords(a[0] as string, o as currency.ConvertToWordsOptions),
   },
   "currency.parse": {
+    params: 1,
     options: [],
     call: (a) => currency.parse(a[0] as string),
   },

@@ -49,8 +49,8 @@ class IbanTest < Minitest::Test
     assert_equal VALID, IBAN.parse("BR18 0036 0305 0000 1000 9795 493C 1")
   end
 
-  def test_format_a_wrong_shape_is_iban_r1
-    assert_error :invalid_input, "iban.format", "iban.R1" do
+  def test_format_a_wrong_prefix_is_iban_r2
+    assert_error :invalid_input, "iban.format", "iban.R2" do
       IBAN.format("PT1800360305000010009795493C1")
     end
   end

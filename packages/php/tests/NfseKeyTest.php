@@ -41,7 +41,7 @@ final class NfseKeyTest extends TestCase
         yield 'a symbol after a letter' => ['é' . substr(self::VALID, 1, 48) . '/', 'nfseKey.R2'];
         yield 'a letter at digit position 1' => ['A' . substr(self::VALID, 1), 'nfseKey.R4'];
         yield 'a letter at digit position 24' => [substr(self::VALID, 0, 23) . 'A' . substr(self::VALID, 24), 'nfseKey.R4'];
-        yield 'a fullwidth digit' => ['３' . substr(self::VALID, 1), 'nfseKey.R4'];
+        yield 'a fullwidth digit' => ['３' . substr(self::VALID, 1), 'nfseKey.R2'];
         yield 'a CPF issuer with a letter' => [substr(self::CPF, 0, 12) . 'A' . substr(self::CPF, 13), 'nfseKey.R5'];
         yield 'a CPF issuer without 000' => [substr(self::CPF, 0, 9) . '001' . substr(self::CPF, 12), 'nfseKey.R5'];
         yield 'federal kind 3' => [substr(self::VALID, 0, 8) . '3' . substr(self::VALID, 9), 'nfseKey.R5'];

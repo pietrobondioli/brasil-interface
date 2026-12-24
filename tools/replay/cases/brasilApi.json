@@ -219,6 +219,7 @@
    "expect": {
     "error": {
      "kind": "rate_limited",
+     "rule": "C-ERR-2",
      "retryAfter": 30
     }
    },
@@ -235,7 +236,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -251,7 +253,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -265,7 +268,8 @@
    "args": [],
    "expect": {
     "error": {
-     "kind": "network"
+     "kind": "network",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -284,7 +288,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -298,7 +303,8 @@
    "args": [],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -314,7 +320,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -330,7 +337,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "timeout"
+     "kind": "timeout",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -349,7 +357,8 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
@@ -365,13 +374,65 @@
    ],
    "expect": {
     "error": {
-     "kind": "upstream"
+     "kind": "upstream",
+     "rule": "C-ERR-2"
     }
    },
    "rules": [
     "brasilApi.R2"
    ],
    "fixture": "cptec-x001"
+  },
+  {
+   "id": "brasilApi.holidays.x002",
+   "fn": "brasilApi.holidays",
+   "args": [
+    1e+20
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "brasilApi.R8"
+    }
+   },
+   "rules": [
+    "brasilApi.R8"
+   ],
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "brasilApi.cnpj.x004",
+   "fn": "brasilApi.cnpj",
+   "args": [
+    "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "brasilApi.R3"
+    }
+   },
+   "rules": [
+    "brasilApi.R3"
+   ],
+   "fixture": "sem-requisicao"
+  },
+  {
+   "id": "brasilApi.cptec.x002",
+   "fn": "brasilApi.cptec",
+   "args": [
+    1e+20
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_argument",
+     "rule": "brasilApi.R19"
+    }
+   },
+   "rules": [
+    "brasilApi.R19"
+   ],
+   "fixture": "sem-requisicao"
   }
  ]
 }

@@ -8,27 +8,27 @@ defmodule BrasilInterface.Apis.Registry.Ibge do
   @spec fetch(String.t()) :: BrasilInterface.Apis.Registry.entry()
   def fetch("ibge.listStates") do
     call = fn [], o -> Ibge.list_states(o) end
-    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+    {:ok, {call, 0, [base_url: :string, timeout: :seconds, user_agent: :string]}}
   end
 
   def fetch("ibge.listRegions") do
     call = fn [], o -> Ibge.list_regions(o) end
-    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+    {:ok, {call, 0, [base_url: :string, timeout: :seconds, user_agent: :string]}}
   end
 
   def fetch("ibge.listMunicipalities") do
     call = fn [uf], o -> Ibge.list_municipalities(uf, o) end
-    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+    {:ok, {call, 1, [base_url: :string, timeout: :seconds, user_agent: :string]}}
   end
 
   def fetch("ibge.getMunicipality") do
     call = fn [code], o -> Ibge.get_municipality(code, o) end
-    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+    {:ok, {call, 1, [base_url: :string, timeout: :seconds, user_agent: :string]}}
   end
 
   def fetch("ibge.getCnae") do
     call = fn [code], o -> Ibge.get_cnae(code, o) end
-    {:ok, {call, [base_url: :string, timeout: :seconds, user_agent: :string]}}
+    {:ok, {call, 1, [base_url: :string, timeout: :seconds, user_agent: :string]}}
   end
 
   def fetch(_id), do: :error

@@ -48,36 +48,42 @@ const HTTP_DATES = [
 ];
 
 /** The client for a call, or `invalid_argument` for an option it does not have or a bad value (C-OPT-1). */
-export function clientOf(fn: string, defaultUrl: string, options: ClientOptions = {}): Client {
-  if (Object.prototype.toString.call(options) !== "[object Object]") {
+export function clientOf(fn: string, defaultUrl: string, options?: ClientOptions | null): Client {
+  const given: unknown = options ?? {}; // null is no options (DEC-334)
+  if (Object.prototype.toString.call(given) !== "[object Object]") {
     throw badArgument(fn, "options", "C-OPT-1", "options must be an object");
   }
-  const bad = Object.keys(options).find((key) => !DECLARED.includes(key));
+  const own = given as ClientOptions;
+  const bad = Object.keys(own).find((key) => !DECLARED.includes(key));
   if (bad !== undefined) {
     throw badArgument(fn, bad, "C-OPT-1", `unknown option ${bad}`);
   }
-  const {
-    baseUrl = defaultUrl,
-    timeout = DEFAULT_TIMEOUT,
-    userAgent = `brasil-interface/${VERSION}`,
-  } = options;
-  if (typeof userAgent !== "string" || !USER_AGENT.test(userAgent)) {
-    throw badArgument(fn, "userAgent", "C-NET-2", "userAgent must be printable ASCII");
+  // A null value is not given (DEC-334). A wrong type is C-OPT-2; a bad value is C-NET-2.
+  const baseUrl = own.baseUrl ?? defaultUrl;
+  const timeout = own.timeout ?? DEFAULT_TIMEOUT;
+  const userAgent = own.userAgent ?? `brasil-interface/${VERSION}`;
+  if (typeof baseUrl !== "string") {
+    throw badArgument(fn, "baseUrl", "C-OPT-2", "baseUrl must be a string");
   }
-  if (
-    typeof baseUrl !== "string" ||
-    !(WEB_ROOT.test(baseUrl) && URL.canParse(baseUrl)) ||
-    new URL(baseUrl).port === "0"
-  ) {
-    throw badArgument(fn, "baseUrl", "C-NET-2", "baseUrl must be an absolute http or https URL");
+  if (typeof userAgent !== "string") {
+    throw badArgument(fn, "userAgent", "C-OPT-2", "userAgent must be a string");
   }
-  if (!Number.isSafeInteger(timeout) || timeout <= 0) {
+  if (typeof timeout !== "number") {
+    throw badArgument(fn, "timeout", "C-OPT-2", "timeout must be a number of milliseconds");
+  }
+  if (!Number.isInteger(timeout) || timeout <= 0) {
     throw badArgument(
       fn,
       "timeout",
       "C-NET-2",
       "timeout must be a whole number of milliseconds above 0",
     );
+  }
+  if (!(WEB_ROOT.test(baseUrl) && URL.canParse(baseUrl)) || new URL(baseUrl).port === "0") {
+    throw badArgument(fn, "baseUrl", "C-NET-2", "baseUrl must be an absolute http or https URL");
+  }
+  if (!USER_AGENT.test(userAgent)) {
+    throw badArgument(fn, "userAgent", "C-NET-2", "userAgent must be printable ASCII");
   }
   return { fn, baseUrl: baseUrl.replace(FINAL_SLASH, ""), timeout, userAgent };
 }

@@ -8,22 +8,26 @@ from typing import Any, Final
 from brasil_interface import cbo
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "cbo.format": (
         lambda a, _o: cbo.format(a[0]),
+        1,
         (),
     ),
     "cbo.parse": (
         lambda a, _o: cbo.parse(a[0]),
+        1,
         (),
     ),
     "cbo.get": (
         lambda a, _o: cbo.get(a[0]),
+        1,
         (),
     ),
     "cbo.isValid": (
         lambda a, _o: cbo.is_valid(a[0]),
+        1,
         (),
     ),
 }

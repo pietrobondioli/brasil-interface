@@ -6,7 +6,8 @@ module BrasilInterface
   # Phone: Brazilian phone number under the Anatel plan, DDD and subscriber (phone.R1 to phone.R12).
   module Phone
     # Separators (C-NORM-3): hyphen, parentheses and space. `+` is never a separator (phone.R2).
-    SHAPE = Normalise::Shape.new(rule: "phone.R1", separators: "-() ", pattern: /\A[0-9]{10,11}\z/, upper: false)
+    SHAPE = Normalise::Shape.new(rule: "phone.R1", separators: "-() ", pattern: /\A[0-9]{10,11}\z/, upper: false,
+      steps: Normalise::Steps.new(symbol: "phone.R2", alphabet: "phone.R1", length: "phone.R1", chars: /[0-9]/))
     DDDS = Tables::PHONE_AREA_CODES.keys.freeze
     FIXED_MASK = "dd dddd-dddd"
     MOBILE_MASK = "dd ddddd-dddd"
@@ -71,18 +72,9 @@ module BrasilInterface
       s if !s.nil? && DDDS.include?(s[0, 2]) && subscriber_ok?(s)
     end
 
-    # The canonical form, or invalid_input naming phone.R2 for a `+` and phone.R1 for any other shape error.
-    def canonical!(fn, value)
-      s = Normalise.canonical(value, SHAPE)
-      return s unless s.nil?
-
-      rule = Normalise.bounded(value)&.include?("+") ? "phone.R2" : "phone.R1"
-      raise Error.new(:invalid_input, fn, rule, "#{fn}: value has the wrong shape")
-    end
-
     # The canonical form after the shape (phone.R1, R2) and subscriber (phone.R4, R5) checks.
     def checked!(fn, value)
-      s = canonical!(fn, value)
+      s = Normalise.canonical!(fn, value, SHAPE)
       raise Error.new(:invalid_input, fn, (s.length == 11) ? "phone.R4" : "phone.R5", "#{fn}: subscriber shape is wrong") unless subscriber_ok?(s)
 
       s
@@ -93,7 +85,7 @@ module BrasilInterface
       (s.length == 11) ? %w[7 8 9].include?(s[2]) : %w[2 3 4 5 6].include?(s[2])
     end
 
-    private_class_method :valid_digits, :canonical!, :checked!, :subscriber_ok?
+    private_class_method :valid_digits, :checked!, :subscriber_ok?
     private_constant :SHAPE, :DDDS, :FIXED_MASK, :MOBILE_MASK, :SERVICE
   end
 end

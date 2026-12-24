@@ -4,28 +4,34 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "date.isHoliday": {
+    params: 1,
     options: ["uf"],
     call: (a, o) => date.isHoliday(a[0] as string, o as date.IsHolidayOptions),
   },
   "date.getHolidays": {
+    params: 1,
     options: ["uf"],
     call: (a, o) => date.getHolidays(a[0] as number, o as date.GetHolidaysOptions),
   },
   "date.isBusinessDay": {
+    params: 1,
     options: ["uf"],
     call: (a, o) => date.isBusinessDay(a[0] as string, o as date.IsBusinessDayOptions),
   },
   "date.addBusinessDays": {
+    params: 2,
     options: ["uf"],
     call: (a, o) =>
       date.addBusinessDays(a[0] as string, a[1] as number, o as date.AddBusinessDaysOptions),
   },
   "date.subBusinessDays": {
+    params: 2,
     options: ["uf"],
     call: (a, o) =>
       date.subBusinessDays(a[0] as string, a[1] as number, o as date.SubBusinessDaysOptions),
   },
   "date.differenceInBusinessDays": {
+    params: 2,
     options: ["uf"],
     call: (a, o) =>
       date.differenceInBusinessDays(
@@ -35,6 +41,7 @@ export const entries: Readonly<Record<string, Entry>> = {
       ),
   },
   "date.convertToWords": {
+    params: 1,
     options: [],
     call: (a) => date.convertToWords(a[0] as string),
   },

@@ -94,8 +94,8 @@
     {
       "id": "licensePlate.R3",
       "text": {
-        "pt-BR": "Letras ASCII `a`-`z` viram maiúsculas antes de qualquer outra checagem, depois de tirados os separadores. Outras letras são inválidas. `format` devolve maiúsculas",
-        "en": "ASCII letters `a`-`z` are upper-cased before any other check, after separators are removed. Other letters are invalid. `format` returns upper case"
+        "pt-BR": "Letras ASCII `a`-`z` viram maiúsculas antes de qualquer outra checagem, depois de tirados os separadores. Letra fora do ASCII é símbolo, inválida pela R2. `format` devolve maiúsculas",
+        "en": "ASCII letters `a`-`z` are upper-cased before any other check, after separators are removed. A letter outside ASCII is a symbol, invalid by R2. `format` returns upper case"
       },
       "provenance": "convention",
       "sources": []
@@ -332,7 +332,7 @@
           "name": "plateFormat",
           "type": "enum<mercosul,legacy>",
           "default": "mercosul",
-          "rule": "licensePlate.R13"
+          "rule": "C-OPT-2"
         }
       ]
     },
@@ -801,7 +801,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R2"
         }
       },
       "rules": [
@@ -820,7 +821,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R1"
         }
       },
       "rules": [
@@ -839,7 +841,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R1"
         }
       },
       "rules": [
@@ -860,7 +863,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -879,7 +883,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -1016,7 +1021,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-2"
         }
       },
       "rules": [
@@ -1039,7 +1045,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-OPT-2"
         }
       },
       "rules": [
@@ -1141,7 +1148,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R1"
         }
       },
       "rules": [
@@ -1161,7 +1169,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R1"
         }
       },
       "rules": [
@@ -1180,7 +1189,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -1306,7 +1316,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R1"
         }
       },
       "rules": [
@@ -1326,7 +1337,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -1346,7 +1358,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R1"
         }
       },
       "rules": [
@@ -1507,7 +1520,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R1"
         }
       },
       "rules": [
@@ -1526,7 +1540,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -1545,7 +1560,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -1565,7 +1581,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R1"
         }
       },
       "rules": [
@@ -1584,7 +1601,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R1"
         }
       },
       "rules": [
@@ -1603,7 +1621,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R2"
         }
       },
       "rules": [
@@ -1622,7 +1641,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R2"
         }
       },
       "rules": [
@@ -1641,7 +1661,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R2"
         }
       },
       "rules": [
@@ -1660,7 +1681,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R2"
         }
       },
       "rules": [
@@ -1679,7 +1701,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R1"
         }
       },
       "rules": [
@@ -1698,7 +1721,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R1"
         }
       },
       "rules": [
@@ -1717,7 +1741,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R1"
         }
       },
       "rules": [
@@ -1739,7 +1764,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R1"
         }
       },
       "rules": [
@@ -1761,7 +1787,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R2"
         }
       },
       "rules": [
@@ -1781,7 +1808,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R2"
         }
       },
       "rules": [
@@ -1801,7 +1829,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -1820,7 +1849,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -1839,7 +1869,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -1858,7 +1889,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -1877,7 +1909,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -1896,7 +1929,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -1915,7 +1949,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -1934,7 +1969,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -1953,7 +1989,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -1972,7 +2009,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -1991,7 +2029,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -2010,7 +2049,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -2029,7 +2069,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -2048,7 +2089,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -2067,7 +2109,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -2086,7 +2129,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "licensePlate.R4"
         }
       },
       "rules": [
@@ -2095,6 +2139,86 @@
       "source": {
         "kind": "convention",
         "rule": "licensePlate.R4"
+      }
+    },
+    {
+      "id": "licensePlate.parse.0001",
+      "fn": "licensePlate.parse",
+      "args": [
+        "ABCाD23"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "licensePlate.R2"
+        }
+      },
+      "rules": [
+        "licensePlate.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "licensePlate.parse.0002",
+      "fn": "licensePlate.parse",
+      "args": [
+        "ABC²D23"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "licensePlate.R2"
+        }
+      },
+      "rules": [
+        "licensePlate.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "licensePlate.parse.0003",
+      "fn": "licensePlate.parse",
+      "args": [
+        "ABC🙂D23"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "licensePlate.R2"
+        }
+      },
+      "rules": [
+        "licensePlate.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "licensePlate.parse.0004",
+      "fn": "licensePlate.parse",
+      "args": [
+        "ABC1D23                                                                                                                                                                                                                                                                 "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "licensePlate.R1"
+        }
+      },
+      "rules": [
+        "licensePlate.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
       }
     },
     {

@@ -13,8 +13,19 @@ use crate::Error;
 use crate::check::mod97_pair;
 use crate::error::{bad_check_digit, invalid_input};
 use crate::explain::{Outcome, Recorder, Trace};
-use crate::norm::{bounded, mask};
+use crate::norm::{self, Shape, Steps, bounded, mask};
 
+const SHAPE: Shape = Shape {
+    separators: &[],
+    alnum: false,
+    lengths: &[16],
+    rule: "certidao.R1",
+    steps: Some(Steps {
+        symbol: "certidao.R2",
+        alphabet: "certidao.R1",
+        length: "certidao.R1",
+    }),
+};
 const MASK: &str = "dddddd.d.ddddddd-dd";
 
 /// Result of [`get_info`] (`certidao.R8`): the four text fields of a CNM.
@@ -56,18 +67,11 @@ fn unmask(value: &str) -> String {
 /// The 16 digits, with the book checked (`certidao.R3`). The value is unmasked and trimmed, then
 /// its characters are checked (`certidao.R2` for a symbol), then its shape (`certidao.R1`).
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    let unmasked = unmask(value);
-    let trimmed = bounded(&unmasked).ok_or_else(|| invalid_input(function, "certidao.R1"))?;
-    if trimmed.chars().any(|c| !c.is_alphanumeric()) {
-        return Err(invalid_input(function, "certidao.R2"));
-    }
-    if trimmed.len() != 16 || !trimmed.bytes().all(|b| b.is_ascii_digit()) {
-        return Err(invalid_input(function, "certidao.R1"));
-    }
-    if !matches!(trimmed.as_bytes().get(6), Some(b'2' | b'3')) {
+    let s = norm::canonical(function, &unmask(value), &SHAPE)?;
+    if !matches!(s.as_bytes().get(6), Some(b'2' | b'3')) {
         return Err(invalid_input(function, "certidao.R3"));
     }
-    Ok(trimmed.to_string())
+    Ok(s)
 }
 
 /// Whether the last two digits of `s` are the check digits of the first 14: `98 - (N * 100) mod 97`,
@@ -208,10 +212,11 @@ mod tests {
     }
 
     #[test]
-    fn letters_length_and_the_cap_are_r1() {
-        for v in ["", "1234562", "12345620000001AB", "12345620000001٨٨"] {
+    fn letters_length_and_the_cap_are_r1_and_a_symbol_is_r2() {
+        for v in ["", "1234562", "12345620000001AB"] {
             assert_eq!(parse(v).unwrap_err().rule, "certidao.R1", "{v}");
         }
+        assert_eq!(parse("12345620000001٨٨").unwrap_err().rule, "certidao.R2");
         assert_eq!(parse(&"1".repeat(300)).unwrap_err().rule, "certidao.R1");
     }
 }

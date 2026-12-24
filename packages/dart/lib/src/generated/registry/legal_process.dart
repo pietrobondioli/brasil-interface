@@ -11,6 +11,15 @@ const Map<String, List<String>> legalProcessDeclared = {
   'legalProcess.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> legalProcessParams = {
+  'legalProcess.format': ['value'],
+  'legalProcess.generate': [],
+  'legalProcess.getInfo': ['value'],
+  'legalProcess.isValid': ['value'],
+  'legalProcess.parse': ['value'],
+};
+
 Map<String, Object?> _jsonLegalProcessInfo(legal_process.LegalProcessInfo r) =>
     {
       'sequence': r.sequence,
@@ -24,12 +33,11 @@ Map<String, Object?> _jsonLegalProcessInfo(legal_process.LegalProcessInfo r) =>
 /// The entries of legalProcess, by function id.
 final Map<String, Entry> legalProcessEntries = {
   'legalProcess.isValid': (a, o) {
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'legalProcess.isValid', 'value');
+    final arg0 = readText(a, 0);
     return legal_process.isValid(arg0);
   },
   'legalProcess.format': (a, o) {
-    final arg0 = readText(a, 0, 'legalProcess.format', 'value');
+    final arg0 = readText(a, 0);
     return legal_process.format(arg0);
   },
   'legalProcess.generate': (a, o) {
@@ -37,11 +45,11 @@ final Map<String, Entry> legalProcessEntries = {
     return legal_process.generate(formatted: formatted);
   },
   'legalProcess.parse': (a, o) {
-    final arg0 = readText(a, 0, 'legalProcess.parse', 'value');
+    final arg0 = readText(a, 0);
     return legal_process.parse(arg0);
   },
   'legalProcess.getInfo': (a, o) {
-    final arg0 = readText(a, 0, 'legalProcess.getInfo', 'value');
+    final arg0 = readText(a, 0);
     final result = legal_process.getInfo(arg0);
     return _jsonLegalProcessInfo(result);
   },

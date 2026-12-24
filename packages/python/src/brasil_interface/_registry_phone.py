@@ -8,38 +8,46 @@ from typing import Any, Final
 from brasil_interface import phone
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "phone.isValid": (
         lambda a, _o: phone.is_valid(a[0]),
+        1,
         (),
     ),
     "phone.format": (
         lambda a, _o: phone.format(a[0]),
+        1,
         (),
     ),
     "phone.generate": (
         lambda _a, o: phone.generate(**o),
+        0,
         ("formatted",),
     ),
     "phone.removeInternationalDialingCode": (
         lambda a, _o: phone.remove_international_dialing_code(a[0]),
+        1,
         (),
     ),
     "phone.isValidLandline": (
         lambda a, _o: phone.is_valid_landline(a[0]),
+        1,
         (),
     ),
     "phone.isValidMobile": (
         lambda a, _o: phone.is_valid_mobile(a[0]),
+        1,
         (),
     ),
     "phone.isValidService": (
         lambda a, _o: phone.is_valid_service(a[0]),
+        1,
         (),
     ),
     "phone.parse": (
         lambda a, _o: phone.parse(a[0]),
+        1,
         (),
     ),
 }

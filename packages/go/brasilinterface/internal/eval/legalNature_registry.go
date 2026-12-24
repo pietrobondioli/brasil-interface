@@ -78,4 +78,14 @@ func init() {
 		"legalNature.listByCategory": {},
 		"legalNature.parse":          {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"legalNature.format":         {"value"},
+		"legalNature.generate":       {},
+		"legalNature.get":            {"value"},
+		"legalNature.getDescription": {"value"},
+		"legalNature.isValid":        {"value"},
+		"legalNature.list":           {},
+		"legalNature.listByCategory": {"category"},
+		"legalNature.parse":          {"value"},
+	})
 }

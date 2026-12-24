@@ -9,8 +9,12 @@ import org.jspecify.annotations.Nullable;
 public final class Cfop {
   // C-NORM-3: the dot and the space are removed. A letter or a symbol is never a digit (R2, R1).
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape(". ", false, Pattern.compile("[0-9]{4}"), "cfop.R1");
-  private static final Pattern SYMBOL = Pattern.compile("[^\\p{L}\\p{N}]");
+      new Normalise.Shape(
+          ". ",
+          false,
+          Pattern.compile("[0-9]{4}"),
+          "cfop.R1",
+          new Normalise.Steps("cfop.R2", "cfop.R1", "cfop.R1", Normalise.DIGIT));
   private static final String MASK = "d.ddd";
   private static final List<CfopInfo> ROWS = rows(CfopCfopData.ROWS);
 
@@ -50,17 +54,7 @@ public final class Cfop {
 
   /** The canonical form, or {@code invalid_input} naming the rule the value fails. */
   private static String canonical(String fn, @Nullable String value) {
-    return Normalise.canonical(value, SHAPE)
-        .orElseThrow(
-            () ->
-                new BrasilInterfaceException(
-                    ErrorKind.INVALID_INPUT, fn, failedRule(value), fn + ": wrong shape"));
-  }
-
-  /** Names cfop.R2 for a symbol, else cfop.R1 for a letter, a wrong length or a missing value. */
-  private static String failedRule(@Nullable String value) {
-    String bare = Normalise.bounded(value).orElse("").replaceAll("[. ]", "");
-    return SYMBOL.matcher(bare).find() ? "cfop.R2" : "cfop.R1";
+    return Normalise.require(fn, value, SHAPE);
   }
 
   private static List<CfopInfo> rows(List<String> blocks) {

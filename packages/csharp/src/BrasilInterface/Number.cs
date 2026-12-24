@@ -50,7 +50,7 @@ public static class Number
     public static string ConvertToWords(string? value, ConvertToWordsOptions? options)
     {
         const string fn = "number.convertToWords";
-        Options.Require(options, fn);
+        options ??= new ConvertToWordsOptions();
         if (Normalise.Bounded(value) is not { } trimmed)
         {
             string rule = value is null ? "number.R1" : "number.R2";

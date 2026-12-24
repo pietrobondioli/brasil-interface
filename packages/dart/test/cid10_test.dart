@@ -62,7 +62,7 @@ void main() {
     );
   });
 
-  test('a symbol is cid10.R2, a non-digit number is cid10.R1', () {
+  test('a symbol is cid10.R2, a non-ASCII number included', () {
     expect(
       () => cid10.format('A!00'),
       _error(cid10.ErrorKind.invalidInput, 'cid10.R2'),
@@ -73,7 +73,7 @@ void main() {
     );
     expect(
       () => cid10.parse('A\u00B200'),
-      _error(cid10.ErrorKind.invalidInput, 'cid10.R1'),
+      _error(cid10.ErrorKind.invalidInput, 'cid10.R2'),
     );
   });
 

@@ -321,7 +321,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R3"
         }
       },
       "rules": [
@@ -341,7 +342,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R2"
         }
       },
       "rules": [
@@ -361,7 +363,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R2"
         }
       },
       "rules": [
@@ -380,7 +383,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R2"
         }
       },
       "rules": [
@@ -399,7 +403,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R2"
         }
       },
       "rules": [
@@ -418,7 +423,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R2"
         }
       },
       "rules": [
@@ -455,7 +461,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R1"
         }
       },
       "rules": [
@@ -474,7 +481,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R1"
         }
       },
       "rules": [
@@ -493,7 +501,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R1"
         }
       },
       "rules": [
@@ -512,7 +521,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R2"
         }
       },
       "rules": [
@@ -531,7 +541,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R1"
         }
       },
       "rules": [
@@ -568,7 +579,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R1"
         }
       },
       "rules": [
@@ -623,7 +635,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R3"
         }
       },
       "rules": [
@@ -660,7 +673,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R2"
         }
       },
       "rules": [
@@ -680,7 +694,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R2"
         }
       },
       "rules": [
@@ -700,7 +715,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R2"
         }
       },
       "rules": [
@@ -738,7 +754,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R2"
         }
       },
       "rules": [
@@ -758,7 +775,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R1"
         }
       },
       "rules": [
@@ -778,7 +796,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R1"
         }
       },
       "rules": [
@@ -848,7 +867,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_check_digit"
+          "kind": "invalid_check_digit",
+          "rule": "certidao.R4"
         }
       },
       "rules": [
@@ -868,7 +888,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_check_digit"
+          "kind": "invalid_check_digit",
+          "rule": "certidao.R4"
         }
       },
       "rules": [
@@ -909,7 +930,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R3"
         }
       },
       "rules": [
@@ -929,7 +951,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R2"
         }
       },
       "rules": [
@@ -949,7 +972,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R1"
         }
       },
       "rules": [
@@ -986,7 +1010,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R1"
         }
       },
       "rules": [
@@ -1005,7 +1030,108 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "certidao.R2"
+        }
+      },
+      "rules": [
+        "certidao.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "certidao.parse.0030",
+      "fn": "certidao.parse",
+      "args": [
+        "123456.2.ा000001-88"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "certidao.R2"
+        }
+      },
+      "rules": [
+        "certidao.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "certidao.parse.0031",
+      "fn": "certidao.parse",
+      "args": [
+        "123456.2.²000001-88"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "certidao.R2"
+        }
+      },
+      "rules": [
+        "certidao.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "certidao.parse.0032",
+      "fn": "certidao.parse",
+      "args": [
+        "123456.2.🙂000001-88"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "certidao.R2"
+        }
+      },
+      "rules": [
+        "certidao.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "certidao.parse.0033",
+      "fn": "certidao.parse",
+      "args": [
+        "123456.2.A000001-88"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "certidao.R1"
+        }
+      },
+      "rules": [
+        "certidao.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "certidao.parse.0034",
+      "fn": "certidao.parse",
+      "args": [
+        "123456.2.0000001-88                                                                                                                                                                                                                                                                 "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "certidao.R1"
         }
       },
       "rules": [

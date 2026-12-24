@@ -1040,7 +1040,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "brasilApi.R3"
         }
       },
       "rules": [
@@ -1065,7 +1066,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "brasilApi.R3"
         }
       },
       "rules": [
@@ -1127,7 +1129,8 @@
       },
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "C-NET-2"
         }
       },
       "rules": [
@@ -1266,7 +1269,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "brasilApi.R6"
         }
       },
       "rules": [
@@ -1291,7 +1295,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "brasilApi.R6"
         }
       },
       "rules": [
@@ -1407,7 +1412,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "brasilApi.R8"
         }
       },
       "rules": [
@@ -1428,7 +1434,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "upstream"
+          "kind": "upstream",
+          "rule": "C-ERR-2"
         }
       },
       "rules": [
@@ -2505,7 +2512,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "brasilApi.R11"
         }
       },
       "rules": [
@@ -2530,7 +2538,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "brasilApi.R11"
         }
       },
       "rules": [
@@ -2730,7 +2739,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "brasilApi.R16"
         }
       },
       "rules": [
@@ -2844,7 +2854,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "brasilApi.R19"
         }
       },
       "rules": [
@@ -2865,7 +2876,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "brasilApi.R19"
         }
       },
       "rules": [
@@ -2886,7 +2898,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "brasilApi.R3"
         }
       },
       "rules": [
@@ -2907,7 +2920,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "brasilApi.R6"
         }
       },
       "rules": [
@@ -2928,7 +2942,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "brasilApi.R11"
         }
       },
       "rules": [
@@ -2949,7 +2964,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "brasilApi.R13"
         }
       },
       "rules": [
@@ -2994,7 +3010,8 @@
       "options": {},
       "expect": {
         "error": {
-          "kind": "invalid_argument"
+          "kind": "invalid_argument",
+          "rule": "brasilApi.R16"
         }
       },
       "rules": [

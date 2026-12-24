@@ -30,4 +30,8 @@ func init() {
 		"pixKey.getInfo": {},
 		"pixKey.isValid": {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"pixKey.getInfo": {"value"},
+		"pixKey.isValid": {"value"},
+	})
 }

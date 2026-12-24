@@ -8,14 +8,16 @@ from typing import Any, Final
 from brasil_interface import cst_ibs_cbs
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "cstIbsCbs.get": (
         lambda a, _o: cst_ibs_cbs.get(a[0]),
+        1,
         (),
     ),
     "cstIbsCbs.isValid": (
         lambda a, _o: cst_ibs_cbs.is_valid(a[0]),
+        1,
         (),
     ),
 }

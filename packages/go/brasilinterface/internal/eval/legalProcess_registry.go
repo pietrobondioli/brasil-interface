@@ -54,4 +54,11 @@ func init() {
 		"legalProcess.isValid":  {},
 		"legalProcess.parse":    {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"legalProcess.format":   {"value"},
+		"legalProcess.generate": {},
+		"legalProcess.getInfo":  {"value"},
+		"legalProcess.isValid":  {"value"},
+		"legalProcess.parse":    {"value"},
+	})
 }

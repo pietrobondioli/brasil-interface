@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Final
 
 from brasil_interface._digits import DIGITS, mask, random_chars
-from brasil_interface._normalise import Shape, canonical, canonical_or_raise
+from brasil_interface._normalise import Shape, Steps, canonical, canonical_or_raise
 from brasil_interface._options import check_bool
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
@@ -33,7 +33,17 @@ class LegalProcessInfo:
 
 
 # Separators are - . and space (C-NORM-3). `/` is not a separator.
-_SHAPE: Final = Shape(separators="-. ", pattern=re.compile(r"[0-9]{20}"), rule="legalProcess.R1")
+_SHAPE: Final = Shape(
+    separators="-. ",
+    pattern=re.compile(r"[0-9]{20}"),
+    rule="legalProcess.R1",
+    steps=Steps(
+        symbol="legalProcess.R2",
+        alphabet="legalProcess.R1",
+        length="legalProcess.R1",
+        chars=re.compile(r"[0-9]"),
+    ),
+)
 _MASK: Final = "ddddddd-dd.dddd.d.dd.dddd"
 
 

@@ -29,9 +29,9 @@ class LegalProcessTest < Minitest::Test
     assert_equal "0122386-69.2025.1.00.0000", LegalProcess.format(" 0122386-69.2025.1.00.0000 ")
   end
 
-  def test_format_names_r1_for_a_shape_error
+  def test_format_names_r1_for_a_length_and_r2_for_a_symbol
     assert_error(:invalid_input, "legalProcess.format", "legalProcess.R1") { LegalProcess.format("0122386-69.2025.1.00.000") }
-    assert_error(:invalid_input, "legalProcess.format", "legalProcess.R1") { LegalProcess.format("0122386/69.2025.1.00.0000") }
+    assert_error(:invalid_input, "legalProcess.format", "legalProcess.R2") { LegalProcess.format("0122386/69.2025.1.00.0000") }
   end
 
   def test_format_names_r1_for_a_value_that_is_not_text

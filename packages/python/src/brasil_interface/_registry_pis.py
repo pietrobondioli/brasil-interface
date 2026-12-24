@@ -8,22 +8,26 @@ from typing import Any, Final
 from brasil_interface import pis
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "pis.isValid": (
         lambda a, _o: pis.is_valid(a[0]),
+        1,
         (),
     ),
     "pis.format": (
         lambda a, _o: pis.format(a[0]),
+        1,
         (),
     ),
     "pis.parse": (
         lambda a, _o: pis.parse(a[0]),
+        1,
         (),
     ),
     "pis.generate": (
         lambda _a, o: pis.generate(**o),
+        0,
         ("formatted",),
     ),
 }

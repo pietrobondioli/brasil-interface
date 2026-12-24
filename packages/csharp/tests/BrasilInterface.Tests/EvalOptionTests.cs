@@ -11,9 +11,7 @@ public class EvalOptionTests
         Program.Respond("{\"fn\":\"" + fn + "\",\"args\":[" + arg + "],\"options\":{" + option + "}}");
 
     [Theory]
-    [InlineData("cpf.format", "\"52998224725\"", "obfuscate", "null")]
     [InlineData("cpf.format", "\"52998224725\"", "obfuscate", "1")]
-    [InlineData("voterId.isValid", "\"102345670388\"", "mode", "null")]
     [InlineData("date.getHolidays", "2026", "uf", "[]")]
     public void AWrongTypeIsInvalidArgumentNamingTheOption(string fn, string arg, string key, string value)
     {
@@ -33,5 +31,24 @@ public class EvalOptionTests
         JsonNode? error = Respond("voterId.isValid", "\"102345670388\"", "\"mode\":\"Strict\"")["error"];
         Assert.Equal("invalid_argument", error?["kind"]?.GetValue<string>());
         Assert.Equal("mode", error?["field"]?.GetValue<string>());
+    }
+
+    [Theory]
+    [InlineData("cpf.isValid", "52998224725", "not representable: argument 0 is a string in C#")]
+    [InlineData("cpf.isValid", "\"52998224725\",\"x\"", "cpf.isValid takes 1 arguments, got 2")]
+    public void ARequestCSharpCannotSendIsRefused(string fn, string args, string message) =>
+        Assert.Equal(message, Respond(fn, args, "")["refused"]?.GetValue<string>());
+
+    [Theory]
+    [InlineData("date.isBusinessDay", "5", "\"uf\":\"XX\"", "C-NORM-9")]
+    [InlineData("date.addBusinessDays", "5,1.5", "", "date.R18")]
+    public void AnOptionOrAnotherArgumentIsJudgedBeforeOneThatIsNotText(string fn, string args, string options, string rule) =>
+        Assert.Equal(rule, Respond(fn, args, options)["error"]?["rule"]?.GetValue<string>());
+
+    [Fact]
+    public void ARequestLineEndsAtTheNewlineOnly()
+    {
+        using var input = new StringReader("a\rb\r\n\nc");
+        Assert.Equal(["a\rb\r", "", "c"], Program.Lines(input));
     }
 }

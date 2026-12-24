@@ -20,6 +20,14 @@ final class GeneratedPassport {
           Map.entry("passport.isValid", Set.of()),
           Map.entry("passport.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("passport.format", List.of("value")),
+          Map.entry("passport.generate", List.of()),
+          Map.entry("passport.isValid", List.of("value")),
+          Map.entry("passport.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "passport.isValid" -> passportIsValid(args);

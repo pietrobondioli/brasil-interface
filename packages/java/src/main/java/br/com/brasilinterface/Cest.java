@@ -15,8 +15,12 @@ import org.jspecify.annotations.Nullable;
 public final class Cest {
   // C-NORM-3: the dot and the space are removed. Seven ASCII digits remain (R1, R2, R3).
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape(". ", false, Pattern.compile("[0-9]{7}"), "cest.R1");
-  private static final Pattern SYMBOL = Pattern.compile("[^\\p{L}\\p{N}]");
+      new Normalise.Shape(
+          ". ",
+          false,
+          Pattern.compile("[0-9]{7}"),
+          "cest.R1",
+          new Normalise.Steps("cest.R3", "cest.R1", "cest.R1", Normalise.DIGIT));
   private static final String MASK = "dd.ddd.dd";
   private static final List<String[]> SEGMENTS = Rows.of(CestSegmentsData.ROWS);
   private static final Map<String, List<String[]>> ROWS_BY_CODE = rowsByCode();
@@ -89,16 +93,6 @@ public final class Cest {
 
   /** The canonical form, or {@code invalid_input} naming the rule the value fails. */
   private static String canonical(String fn, @Nullable String value) {
-    return Normalise.canonical(value, SHAPE)
-        .orElseThrow(
-            () ->
-                new BrasilInterfaceException(
-                    ErrorKind.INVALID_INPUT, fn, failedRule(value), fn + ": wrong shape"));
-  }
-
-  /** Names cest.R3 for a symbol, else cest.R1 for a letter, a wrong length or a missing value. */
-  private static String failedRule(@Nullable String value) {
-    String bare = Normalise.bounded(value).orElse("").replaceAll("[. ]", "");
-    return SYMBOL.matcher(bare).find() ? "cest.R3" : "cest.R1";
+    return Normalise.require(fn, value, SHAPE);
   }
 }

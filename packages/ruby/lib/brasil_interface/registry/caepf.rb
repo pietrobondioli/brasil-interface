@@ -4,8 +4,8 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "caepf.isValid" => [->(args, _opts) { Caepf.public_send(:valid?, *args) }, %w[]],
-    "caepf.format" => [->(args, _opts) { Caepf.public_send(:format, *args) }, %w[]],
-    "caepf.parse" => [->(args, _opts) { Caepf.public_send(:parse, *args) }, %w[]]
+    "caepf.isValid" => [->(args, _opts) { Caepf.public_send(:valid?, *args) }, 1, %w[]],
+    "caepf.format" => [->(args, _opts) { Caepf.public_send(:format, *args) }, 1, %w[]],
+    "caepf.parse" => [->(args, _opts) { Caepf.public_send(:parse, *args) }, 1, %w[]]
   })
 end

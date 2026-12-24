@@ -4,18 +4,22 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "iban.isValid": {
+    params: 1,
     options: [],
     call: (a) => iban.isValid(a[0] as string),
   },
   "iban.format": {
+    params: 1,
     options: [],
     call: (a) => iban.format(a[0] as string),
   },
   "iban.parse": {
+    params: 1,
     options: [],
     call: (a) => iban.parse(a[0] as string),
   },
   "iban.getInfo": {
+    params: 1,
     options: [],
     call: (a) => iban.getInfo(a[0] as string),
   },

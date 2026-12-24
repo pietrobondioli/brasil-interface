@@ -8,22 +8,26 @@ from typing import Any, Final
 from brasil_interface import iban
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "iban.isValid": (
         lambda a, _o: iban.is_valid(a[0]),
+        1,
         (),
     ),
     "iban.format": (
         lambda a, _o: iban.format(a[0]),
+        1,
         (),
     ),
     "iban.parse": (
         lambda a, _o: iban.parse(a[0]),
+        1,
         (),
     ),
     "iban.getInfo": (
         lambda a, _o: iban.get_info(a[0]),
+        1,
         (),
     ),
 }

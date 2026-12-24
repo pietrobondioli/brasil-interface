@@ -9,18 +9,21 @@ from brasil_interface import pix_code
 from brasil_interface._json import record
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "pixCode.isValid": (
         lambda a, _o: pix_code.is_valid(a[0]),
+        1,
         (),
     ),
     "pixCode.getInfo": (
         lambda a, _o: pix_code.get_info(a[0]),
+        1,
         (),
     ),
     "pixCode.build": (
         lambda a, _o: pix_code.build(record("pixCode.build", pix_code.PixCodeInput, a[0])),
+        1,
         (),
     ),
 }

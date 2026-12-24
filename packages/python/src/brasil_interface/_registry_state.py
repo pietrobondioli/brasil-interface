@@ -8,38 +8,46 @@ from typing import Any, Final
 from brasil_interface import state
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "state.getByIbgeCode": (
         lambda a, _o: state.get_by_ibge_code(a[0]),
+        1,
         (),
     ),
     "state.getNameByCode": (
         lambda a, _o: state.get_name_by_code(a[0]),
+        1,
         (),
     ),
     "state.getCodeByName": (
         lambda a, _o: state.get_code_by_name(a[0]),
+        1,
         (),
     ),
     "state.getTimezone": (
         lambda a, _o: state.get_timezone(a[0]),
+        1,
         (),
     ),
     "state.list": (
         lambda _a, _o: state.list(),
+        0,
         (),
     ),
     "state.listByRegion": (
         lambda a, _o: state.list_by_region(a[0]),
+        1,
         (),
     ),
     "state.getRegions": (
         lambda _a, _o: state.get_regions(),
+        0,
         (),
     ),
     "state.getCapital": (
         lambda a, _o: state.get_capital(a[0]),
+        1,
         (),
     ),
 }

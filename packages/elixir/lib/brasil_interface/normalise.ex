@@ -75,27 +75,52 @@ defmodule BrasilInterface.Normalise do
   `separators` is a string of ASCII characters to drop, and `pattern` must match the whole result.
   `rule` is the domain's shape rule (`"cpf.R1"`) given on a wrong shape, or a function that takes
   the shape (nil when the value is not text) and returns the id of the rule that failed (C-ERR-3).
+
+  `steps` is optional: `symbol`, `alphabet` and `length` are the rule ids of the three steps a
+  wrong shape can break, checked in that order; `chars` is the ASCII class ("0-9") of allowed
+  characters; `size` is the canonical length, if the domain has one. Without `steps`, every wrong
+  shape gives `rule`.
   """
   @spec canonical(
           String.t(),
           term(),
           String.t(),
           Regex.t(),
-          String.t() | (String.t() | nil -> String.t())
+          String.t() | (String.t() | nil -> String.t()),
+          keyword() | nil
         ) ::
           {:ok, String.t()} | {:error, Error.t()}
-  def canonical(function, value, separators, pattern, rule) do
+  def canonical(function, value, separators, pattern, rule, steps \\ nil) do
     shape = shape_of(value, separators)
 
     if shape && Regex.match?(pattern, shape) do
       {:ok, shape}
     else
-      rule_id = if is_function(rule), do: rule.(shape), else: rule
-
       {:error,
-       Error.new(:invalid_input, function, "#{function}: value has the wrong shape", rule_id)}
+       Error.new(
+         :invalid_input,
+         function,
+         "#{function}: value has the wrong shape",
+         broken_rule(shape, rule, steps)
+       )}
     end
   end
+
+  # The first step of `steps` that `shape` breaks, else the domain rule (Python `_broken_rule`).
+  defp broken_rule(shape, rule, nil), do: rule_of(rule, shape)
+  defp broken_rule(nil, _rule, steps), do: steps[:length]
+
+  defp broken_rule(shape, rule, steps) do
+    cond do
+      shape =~ ~r/[^0-9A-Za-z]/ -> steps[:symbol]
+      not Regex.match?(~r/\A[#{steps[:chars]}]*\z/, shape) -> steps[:alphabet]
+      String.length(shape) == steps[:size] -> rule_of(rule, shape)
+      true -> steps[:length]
+    end
+  end
+
+  defp rule_of(rule, shape) when is_function(rule), do: rule.(shape)
+  defp rule_of(rule, _shape), do: rule
 
   # The bounded text without the separators, ASCII a-z upper-cased; nil when the value is not text.
   defp shape_of(value, separators) do

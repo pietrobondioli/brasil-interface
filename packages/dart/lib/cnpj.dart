@@ -17,6 +17,12 @@ final Shape _shape = Shape(
   separators: ' ./-',
   upper: true,
   pattern: RegExp(r'^[0-9A-Z]{12}[0-9]{2}$'),
+  steps: const Steps(
+    symbol: 'cnpj.R2',
+    alphabet: 'cnpj.R1',
+    length: 'cnpj.R1',
+    chars: alnumUpper,
+  ),
 );
 const String _mask = 'dd.ddd.ddd/dddd-dd';
 const List<int> _w1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];

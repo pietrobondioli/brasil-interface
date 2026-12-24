@@ -4,8 +4,6 @@ package cid10
 
 import (
 	"regexp"
-	"strings"
-	"unicode"
 
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/check"
@@ -23,36 +21,18 @@ type Info struct {
 
 var shape = &norm.Shape{
 	Separators: ". ", Upper: true, Alphabet: check.AlnumUpper, Lengths: []int{3, 4}, Rule: "cid10.R1",
+	SymbolRule: "cid10.R2",
 }
 
 var pattern = regexp.MustCompile(`^[A-Z]\d{2}\d?$`)
 
-// hasSymbol reports whether v has a character that is neither a letter nor a digit, once the separators are gone.
-// A value over the cap has none, so it breaks cid10.R1 (C-NORM-8).
-func hasSymbol(v string) bool {
-	s, ok := norm.Bounded(v)
-	if !ok {
-		return false
-	}
-	for _, r := range s {
-		if !strings.ContainsRune(". ", r) && !unicode.IsLetter(r) && !unicode.IsNumber(r) {
-			return true
-		}
-	}
-	return false
-}
-
-// canonical is the canonical form of v, or invalid_input naming cid10.R2 for a symbol and cid10.R1 otherwise.
+// canonical is the canonical form of v, or invalid_input naming the rule v breaks (cid10.R2 for a symbol).
 func canonical(fn, v string) (string, error) {
 	c, ok := norm.Canonical(v, shape)
 	if ok && pattern.MatchString(c) {
 		return c, nil
 	}
-	rule := shape.Rule
-	if hasSymbol(v) {
-		rule = "cid10.R2"
-	}
-	return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", rule, "value has the wrong shape")
+	return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", norm.Reason(v, shape), "value has the wrong shape")
 }
 
 // optional is s, or nil when s is empty (an absent cell).

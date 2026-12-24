@@ -13,7 +13,7 @@ public sealed record CertidaoInfo(string Cns, string Book, string Number, string
 /// </summary>
 public static class Certidao
 {
-    private static readonly Shape ShapeOf = new("", false, Digits.Decimal, [16], "certidao.R1");
+    private static readonly Shape ShapeOf = new("", false, Digits.Decimal, [16], "certidao.R1", new Steps("certidao.R2", "certidao.R1", "certidao.R1"));
     private const string MaskPattern = "dddddd.d.ddddddd-dd";
 
     /// <summary>Formats as CCCCCC.L.NNNNNNN-DD (certidao.R1 to R3). Does not check the check digits.</summary>
@@ -42,11 +42,7 @@ public static class Certidao
     private static string Require(string function, string? value)
     {
         string? text = Unmask(value);
-        string s = Normalise.Canonical(text, ShapeOf) ?? throw new BrasilInterfaceException(
-            ErrorKind.InvalidInput,
-            function,
-            RuleOf(text),
-            $"{function}: value has the wrong shape");
+        string s = Normalise.Canonical(text, ShapeOf) ?? throw Normalise.Invalid(function, text, ShapeOf);
         if (s[6] is not ('2' or '3'))
         {
             throw new BrasilInterfaceException(
@@ -88,17 +84,6 @@ public static class Certidao
 
         return sb.ToString();
     }
-
-    /// <summary>R2 when a character is neither a letter nor a digit, else R1 (letters, non-ASCII digits, length, a null value).</summary>
-    private static string RuleOf(string? text) =>
-        Normalise.Bounded(text) is { } t && t.EnumerateRunes().Any(r => !IsLetterOrNumber(r))
-            ? "certidao.R2"
-            : "certidao.R1";
-
-    /// <summary>A letter or a number, as TS checks it with \p{L}\p{N}.</summary>
-    private static bool IsLetterOrNumber(Rune r) =>
-        Rune.GetUnicodeCategory(r) is <= UnicodeCategory.OtherLetter
-            or >= UnicodeCategory.DecimalDigitNumber and <= UnicodeCategory.OtherNumber;
 
     /// <summary>The check digits DD of the 14-digit number N: 98 - ((N * 100) mod 97), as two digits (R4).</summary>
     private static string CheckDigits(string n14)

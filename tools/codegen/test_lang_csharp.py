@@ -117,37 +117,43 @@ def test_option_init_reads_each_option_type_from_the_request() -> None:
 
 
 def test_argument_reads_a_record_an_int_or_a_string_by_position() -> None:
-    assert csharp.argument("record<CpfInfo>", 0) == "Args.Record<CpfInfo>(r, 0)"
-    assert csharp.argument("int", 1) == "Args.Whole(r, 1)"
-    assert csharp.argument("string", 2) == "Args.Str(r, 2)"
+    d = make_domain()
+    assert csharp.argument(d, {"name": "x", "type": "record<CpfInfo>"}, 0) == "Args.Record<CpfInfo>(r, 0)"
+    assert csharp.argument(d, {"name": "count", "type": "int"}, 1) == "Args.Whole(r, 1)"
+    assert csharp.argument(d, {"name": "value", "type": "string"}, 2) == "Args.Str(r, 2)"
 
 
-def test_call_passes_each_argument_and_the_options_record() -> None:
+def test_argument_named_uf_gives_its_domain_rule() -> None:
+    assert csharp.argument(make_domain(), {"name": "uf", "type": "uf"}, 1) == 'Args.UfArg(r, 1, "C-NORM-9")'
+    state = replace(make_domain(), id="state")
+    assert csharp.argument(state, {"name": "uf", "type": "uf"}, 0) == 'Args.UfArg(r, 0, "state.R5")'
+
+
+def test_entry_reads_the_options_before_the_arguments() -> None:
     fn = make_fn(
         params=[{"name": "value", "type": "string"}, {"name": "count", "type": "int"}],
         options=[model.Option(name="obfuscate", type="bool", default=False)],
     )
-    assert csharp.call(CORE, make_domain(), fn) == (
-        "Demo.Check(Args.Str(r, 0), Args.Whole(r, 1), "
-        'new Demo.CheckOptions { Obfuscate = Args.Flag(r, "obfuscate", false) })'
+    assert csharp.entry(CORE, make_domain(), fn) == (
+        '            ["demo.check"] = r =>\n'
+        "            {\n"
+        '                var options = new Demo.CheckOptions { Obfuscate = Args.Flag(r, "obfuscate", false) };\n'
+        "                return Demo.Check(Args.Str(r, 0), Args.Whole(r, 1), options);\n"
+        "            },"
     )
 
 
-def test_call_of_a_client_takes_client_options_and_no_await() -> None:
+def test_entry_of_a_client_takes_client_options_and_awaits() -> None:
     fn = make_fn(options=[model.Option(name="baseUrl", type="string", default="")])
-    assert csharp.call(APIS, make_domain(), fn) == (
-        'Demo.CheckAsync(Args.Str(r, 0), new ClientOptions { BaseUrl = Args.Url(r, "baseUrl") })'
+    assert csharp.entry(APIS, make_domain(), fn) == (
+        '            ["demo.check"] = async r =>\n'
+        "            {\n"
+        '                var options = new ClientOptions { BaseUrl = Args.Url(r, "baseUrl") };\n'
+        "                return await Demo.CheckAsync(Args.Str(r, 0), options).ConfigureAwait(false);\n"
+        "            },"
     )
-    assert csharp.call(APIS, make_domain(), make_fn()) == "Demo.CheckAsync(Args.Str(r, 0))"
-    own = make_fn(
-        options=[
-            model.Option(name="provider", type="enum<viaCep,brasilApi>", default="viaCep"),
-            model.Option(name="baseUrl", type="string", default=""),
-        ],
-    )
-    assert csharp.call(APIS, make_domain(), own) == (
-        "Demo.CheckAsync(Args.Str(r, 0), new Demo.CheckOptions { "
-        'Provider = Args.Choice<Provider>(r, "provider", "viaCep"), BaseUrl = Args.Url(r, "baseUrl") })'
+    assert csharp.entry(APIS, make_domain(), make_fn()) == (
+        '            ["demo.check"] = async r => await Demo.CheckAsync(Args.Str(r, 0)).ConfigureAwait(false),'
     )
 
 

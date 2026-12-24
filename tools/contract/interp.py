@@ -181,11 +181,13 @@ def check_options(fn: Obj, options: Obj) -> Obj:
         if o is None:
             raise Error(kind="invalid_argument")
         t = o["type"]
+        if v is None:  # not given (C-OPT-2)
+            continue
         if t.startswith("enum<") and v not in t[5:-1].split(","):
             raise Error(kind="invalid_argument")
         if t == "bool" and not isinstance(v, bool):
             raise Error(kind="invalid_argument")
-    return {**{k: o["default"] for k, o in spec.items()}, **options}
+    return {k: o["default"] if options.get(k) is None else options[k] for k, o in spec.items()}
 
 
 def require_valid(c: Obj, value: object, mode: str = "permissive") -> str:

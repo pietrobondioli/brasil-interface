@@ -8,10 +8,11 @@ from typing import Any, Final
 from brasil_interface import number
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "number.convertToWords": (
         lambda a, o: number.convert_to_words(a[0], **o),
+        1,
         ("gender", "fourteen"),
     ),
 }

@@ -5,13 +5,11 @@ module BrasilInterface
   module Boleto
     # What getInfo reads from a slip. A field the slip's type does not have is nil.
     BoletoInfo = Data.define(:type, :bank_code, :currency, :due_date, :amount, :free_field, :segment, :value_type, :reference, :company_id)
-    # A value of the right shape: its 44-digit barcode, and whether its check digits match.
-    Reading = Data.define(:barcode, :digits_ok)
-
-    # R1, R3, R8: a barcode or a bancario line, or an arrecadacao barcode or line (first digit 8, third 6 to 9).
+    # A barcode of 44 digits, or a payment line of 47 or 48 (R1, R2). The kind and the check digits are checked after.
     SHAPE = Normalise::Shape.new(rule: "boleto.R1", separators: " .-", upper: false,
-      pattern: /\A(?:8[0-9][6-9][0-9]{41}(?:[0-9]{4})?|[0-79][0-9]{43}(?:[0-9]{3})?)\z/)
-    BARCODE = Normalise::Shape.new(rule: "boleto.R15", separators: " .-", upper: false, pattern: /\A[0-9]{44}\z/)
+      pattern: /\A[0-9]{44}(?:[0-9]{3,4})?\z/,
+      steps: Normalise::Steps.new(symbol: "boleto.R2", alphabet: "boleto.R2", length: "boleto.R1", chars: /[0-9]/))
+    BARCODE_LENGTH = 44
     BANK_LINE = 47
     SLIP_LINE = 48
     # The three fields of a bancario line that end in a check digit (R6).
@@ -30,21 +28,18 @@ module BrasilInterface
 
     # Return whether `value` is a barcode or payment line whose check digits match.
     def valid?(value)
-      reading = read(value)
-      !reading.nil? && reading.digits_ok
+      s = Normalise.canonical(value, SHAPE)
+      !s.nil? && kind_rule(s).nil? && wrong_digit_rule(s).nil?
     end
 
     # Return the barcode of a value: 44 digits, no check digit is checked (R15).
-    def parse(value)
-      Normalise.canonical!("boleto.parse", value, BARCODE)
-    end
+    def parse(value) = barcode!("boleto.parse", value)
 
     # Return the masked digitable line of a 44-digit barcode (R24, R25). Checks the shape only, not the check digits.
     def format(value)
-      s = Normalise.canonical!("boleto.format", value, BARCODE)
-      if s.start_with?("8") && !"6789".include?(s[2].to_s)
-        raise Error.new(:invalid_input, "boleto.format", "boleto.R8", "boleto.format: the identifier of an arrecadacao barcode is not 6 to 9")
-      end
+      s = barcode!("boleto.format", value)
+      rule = kind_rule(s)
+      raise Error.new(:invalid_input, "boleto.format", rule, "boleto.format: the identifier of an arrecadacao barcode is not 6 to 9") if rule
 
       ld_of(s)
     end
@@ -60,11 +55,13 @@ module BrasilInterface
     # Return what the slip says (R13 to R22). `as_of` is the day the due date is read around.
     def get_info(value, as_of: nil)
       from = window_start(as_of)
-      reading = read(value)
-      raise failure(:invalid_input, "boleto.R14", "value is not a barcode or a payment line") if reading.nil?
-      raise failure(:invalid_check_digit, "boleto.R14", "check digits do not match") unless reading.digits_ok
+      s = Normalise.canonical!("boleto.getInfo", value, SHAPE)
+      rule = kind_rule(s)
+      raise failure(:invalid_input, rule, "value is not a barcode or a payment line") if rule
+      rule = wrong_digit_rule(s)
+      raise failure(:invalid_check_digit, rule, "check digits do not match") if rule
 
-      barcode = reading.barcode
+      barcode = barcode_of(s)
       return slip_info(barcode) if barcode.start_with?("8")
 
       bank_code = barcode[0, 3].to_s
@@ -74,11 +71,25 @@ module BrasilInterface
         amount: amount_of(barcode[9, 10].to_s), free_field: barcode[19..].to_s, segment: nil, value_type: nil, reference: nil, company_id: nil)
     end
 
-    # The barcode of a value and whether its check digits match, or nil when the shape fails (R1, R3 to R10).
-    def read(value)
-      s = Normalise.canonical(value, SHAPE)
-      return nil if s.nil?
+    # The 44 digits of a barcode, or invalid_input: the shape (R1, R2), then R15 for a payment line.
+    def barcode!(fn, value)
+      s = Normalise.canonical!(fn, value, SHAPE)
+      return s if s.length == BARCODE_LENGTH
 
+      raise Error.new(:invalid_input, fn, "boleto.R15", "#{fn}: value is a payment line, not a barcode")
+    end
+
+    # The rule the length and the first digits break, or nil (R3, R8): a line of the wrong length for its kind, or an
+    # arrecadacao identifier outside 6 to 9.
+    def kind_rule(s)
+      slip = s.start_with?("8")
+      return "boleto.R3" if s.length == (slip ? BANK_LINE : SLIP_LINE)
+
+      (slip && !"6789".include?(s[2].to_s)) ? "boleto.R8" : nil
+    end
+
+    # The rule of the first check digit that is wrong, or nil (R4, R5, R9, R10).
+    def wrong_digit_rule(s)
       barcode = barcode_of(s)
       bank = !s.start_with?("8")
       dv_at = bank ? 4 : 3
@@ -87,12 +98,16 @@ module BrasilInterface
       if bank
         fields = (s.length == BANK_LINE) ? BANK_FIELDS.map { |range| s[range].to_s } : [] #: Array[String]
         # R4: where mod 11 gives 0 for the other digits, a bancario DAC is 1.
-        Reading.new(barcode:, digits_ok: bank_dac(rest) == dv && parts_ok?(fields, ->(part) { mod10(part) }))
-      else
-        blocks = (s.length == SLIP_LINE) ? SLIP_BLOCKS.map { |at| s[at, 12].to_s } : [] #: Array[String]
-        check = block_check(s)
-        Reading.new(barcode:, digits_ok: check.call(rest) == dv && parts_ok?(blocks, check))
+        return "boleto.R4" if bank_dac(rest) != dv
+
+        return parts_ok?(fields, ->(part) { mod10(part) }) ? nil : "boleto.R5"
       end
+
+      blocks = (s.length == SLIP_LINE) ? SLIP_BLOCKS.map { |at| s[at, 12].to_s } : [] #: Array[String]
+      check = block_check(s)
+      return "boleto.R9" if check.call(rest) != dv
+
+      parts_ok?(blocks, check) ? nil : "boleto.R10"
     end
 
     # The 44 digits of the barcode behind a line, or the barcode itself (R6, R10).
@@ -175,7 +190,7 @@ module BrasilInterface
       return RESTART if as_of.nil?
 
       day = IsoDate.parse_day(as_of)
-      raise Error.bad_argument("boleto.getInfo", "asOf", "boleto.R23", "asOf is not an ISO date") if day.nil?
+      raise Error.bad_argument("boleto.getInfo", "asOf", "C-OPT-2", "asOf is not an ISO date") if day.nil?
 
       day - CYCLE / 2 + 1
     end
@@ -192,7 +207,8 @@ module BrasilInterface
         reference: is_amount ? nil : value, company_id: barcode[15, company_end - 15].to_s)
     end
 
-    private_class_method :read, :barcode_of, :mod10, :cyclic_sum, :bank_dac, :block_check, :ld_of, :parts_ok?, :amount_of, :failure, :due_date, :window_start, :slip_info
-    private_constant :SHAPE, :BARCODE, :BANK_LINE, :SLIP_LINE, :BANK_FIELDS, :LEADING_ZEROS, :SLIP_BLOCKS, :SLIP_BARCODE_BLOCKS, :BANK_FIRST, :BASE, :RESTART, :CYCLE
+    private_class_method :barcode!, :kind_rule, :wrong_digit_rule, :barcode_of, :mod10, :cyclic_sum, :bank_dac, :block_check,
+      :ld_of, :parts_ok?, :amount_of, :failure, :due_date, :window_start, :slip_info
+    private_constant :SHAPE, :BARCODE_LENGTH, :BANK_LINE, :SLIP_LINE, :BANK_FIELDS, :LEADING_ZEROS, :SLIP_BLOCKS, :SLIP_BARCODE_BLOCKS, :BANK_FIRST, :BASE, :RESTART, :CYCLE
   end
 end

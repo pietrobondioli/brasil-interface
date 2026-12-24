@@ -1,14 +1,18 @@
 package br.com.brasilinterface;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.regex.Pattern;
 import org.jspecify.annotations.Nullable;
 
 /** CEP, the Correios postal code: 8 digits, shown as 00000-000 (cep.R1 to cep.R7). */
 public final class Cep {
   private static final Normalise.Shape SHAPE =
-      new Normalise.Shape(" .-", false, Pattern.compile("[0-9]{8}"), "cep.R1");
+      new Normalise.Shape(
+          " .-",
+          false,
+          Pattern.compile("[0-9]{8}"),
+          "cep.R1",
+          new Normalise.Steps("cep.R2", "cep.R3", "cep.R1", Normalise.DIGIT));
   private static final String MASK = "ddddd-ddd";
   // Rows: start, end, uf, note. The table covers 01000000 to 99999999 with no gap (cep.R22).
   private static final List<String[]> RANGES = Rows.of(CepCepRangesData.ROWS);
@@ -106,29 +110,6 @@ public final class Cep {
 
   /** The canonical form, or {@code invalid_input} naming the rule the value fails. */
   private static String canonical(String fn, @Nullable String value) {
-    return Normalise.canonical(value, SHAPE)
-        .orElseThrow(
-            () ->
-                new BrasilInterfaceException(
-                    ErrorKind.INVALID_INPUT, fn, failedRule(value), fn + ": wrong shape"));
-  }
-
-  /**
-   * The first rule a value fails: a character that is not an ASCII digit (R2 for ASCII punctuation,
-   * R3 for letters and other characters), else the length (R1).
-   */
-  private static String failedRule(@Nullable String value) {
-    Optional<String> trimmed = Normalise.bounded(value);
-    if (trimmed.isEmpty()) {
-      return "cep.R1";
-    }
-    String bare = trimmed.get().replaceAll("[ .-]", "");
-    for (int i = 0; i < bare.length(); i++) {
-      char c = bare.charAt(i);
-      if (c < '0' || c > '9') {
-        return c < 128 && !Character.isLetter(c) ? "cep.R2" : "cep.R3";
-      }
-    }
-    return "cep.R1";
+    return Normalise.require(fn, value, SHAPE);
   }
 }

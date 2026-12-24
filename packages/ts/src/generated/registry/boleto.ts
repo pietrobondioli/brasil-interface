@@ -4,22 +4,27 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "boleto.isValid": {
+    params: 1,
     options: [],
     call: (a) => boleto.isValid(a[0] as string),
   },
   "boleto.parse": {
+    params: 1,
     options: [],
     call: (a) => boleto.parse(a[0] as string),
   },
   "boleto.getInfo": {
+    params: 1,
     options: ["asOf"],
     call: (a, o) => boleto.getInfo(a[0] as string, o as boleto.GetInfoOptions),
   },
   "boleto.format": {
+    params: 1,
     options: [],
     call: (a) => boleto.format(a[0] as string),
   },
   "boleto.generate": {
+    params: 0,
     options: ["formatted"],
     call: (_a, o) => boleto.generate(o as boleto.GenerateOptions),
   },

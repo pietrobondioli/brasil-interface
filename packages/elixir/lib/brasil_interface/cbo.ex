@@ -86,13 +86,13 @@ defmodule BrasilInterface.Cbo do
     end
   end
 
-  # A character that is neither a letter nor a number, or a hyphen off index 4 (cbo.R2).
+  # A character that is not an ASCII letter or digit, or a hyphen off index 4 (cbo.R2).
   defp symbol?(spaced) do
     spaced
     |> String.codepoints()
     |> Enum.with_index()
     |> Enum.any?(fn {c, i} ->
-      if c == "-", do: i != @hyphen_at, else: not Regex.match?(~r/\A[\p{L}\p{N}]\z/u, c)
+      if c == "-", do: i != @hyphen_at, else: not Regex.match?(~r/\A[0-9A-Za-z]\z/, c)
     end)
   end
 

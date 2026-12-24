@@ -18,7 +18,12 @@ CPF: dict[str, object] = {
     "package": "core",
     "cases": [
         {"id": "cpf.isValid.0001", "fn": "cpf.isValid", "args": ["52998224725"], "expect": {"returns": True}},
-        {"id": "cpf.parse.0001", "fn": "cpf.parse", "args": [""], "expect": {"error": {"kind": "invalid_input"}}},
+        {
+            "id": "cpf.parse.0001",
+            "fn": "cpf.parse",
+            "args": [""],
+            "expect": {"error": {"kind": "invalid_input", "rule": "cpf.R1"}},
+        },
         {
             "id": "cpf.format.0001",
             "fn": "cpf.format",
@@ -61,7 +66,7 @@ for line in sys.stdin:
 BARE = """
 import json
 for line in sys.stdin:
-    error = {"kind": "invalid_input", "function": json.loads(line)["fn"]}
+    error = {"kind": "invalid_input", "function": json.loads(line)["fn"], "rule": "cpf.R1"}
     sys.stdout.write(json.dumps({"error": error}) + "\\n")
     sys.stdout.flush()
 """
@@ -280,7 +285,8 @@ def test_run_fails_a_library_whose_error_lacks_the_fields(
     contract = root / "spec/domains/cpf/contract.json"
     contract.parent.mkdir(parents=True)
     contract.write_text(json.dumps({"functions": {"parse": {"params": [{"name": "value", "type": "string"}]}}}))
-    parse = {"id": "cpf.parse.0001", "fn": "cpf.parse", "args": [""], "expect": {"error": {"kind": "invalid_input"}}}
+    error = {"kind": "invalid_input", "rule": "cpf.R1"}
+    parse = {"id": "cpf.parse.0001", "fn": "cpf.parse", "args": [""], "expect": {"error": error}}
     skipped = {
         "id": "cpf.format.0001",
         "fn": "cpf.format",
@@ -376,32 +382,36 @@ def test_run_replays_the_network_cases_of_an_apis_package(
 @pytest.mark.parametrize(
     ("want", "got", "same"),
     [
-        ({"kind": "upstream"}, {"kind": "upstream", "function": "f"}, True),
-        ({"kind": "upstream"}, {"kind": "timeout", "function": "f"}, False),
-        ({"kind": "upstream"}, {"kind": "upstream", "function": "g"}, False),
-        ({"kind": "upstream"}, None, False),
-        ({"kind": "rate_limited"}, {"kind": "rate_limited", "function": "f", "retryAfter": 30}, True),
-        ({"kind": "rate_limited", "retryAfter": 30}, {"kind": "rate_limited", "function": "f", "retryAfter": 29}, True),
-        ({"kind": "rate_limited", "retryAfter": 30}, {"kind": "rate_limited", "function": "f", "retryAfter": 5}, False),
-        ({"kind": "rate_limited", "retryAfter": 30}, {"kind": "rate_limited", "function": "f"}, False),
-        ({"kind": "rate_limited", "retryAfter": None}, {"kind": "rate_limited", "function": "f"}, True),
-        (
-            {"kind": "invalid_input", "rule": "cbo.R2"},
-            {"kind": "invalid_input", "function": "f", "rule": "cbo.R2"},
-            True,
-        ),
-        (
-            {"kind": "invalid_input", "rule": "cbo.R2"},
-            {"kind": "invalid_input", "function": "f", "rule": "cbo.R1"},
-            False,
-        ),
-        ({"kind": "invalid_input", "rule": "cbo.R2"}, {"kind": "invalid_input", "function": "f"}, False),
-        ({"kind": "invalid_input"}, {"kind": "invalid_input", "function": "f", "rule": "cbo.R1"}, True),
+        ({}, {}, True),
+        ({}, {"kind": "timeout"}, False),
+        ({}, {"function": "g"}, False),
+        ({}, {"rule": "cbo.R1"}, False),
+        ({}, {"rule": None}, False),
+        ({}, {"retryAfter": 30}, True),
+        ({"retryAfter": 30}, {"retryAfter": 29}, True),
+        ({"retryAfter": 30}, {"retryAfter": 5}, False),
+        ({"retryAfter": 30}, {}, False),
+        ({"retryAfter": None}, {}, True),
     ],
 )
-def test_same_error_compares_kind_function_and_retry_after(want: dict[str, JSON], got: JSON, *, same: bool) -> None:
-    """A Retry-After may be off by the time the reply took. A rule id counts only when the case names it (DEC-202)."""
-    assert run.same_error(want, got, "f") is same
+def test_same_error_compares_kind_function_rule_and_retry_after(
+    want: dict[str, JSON], got: dict[str, JSON], *, same: bool
+) -> None:
+    """A Retry-After may be off by the time the reply took. Every error has its rule compared (DEC-338)."""
+    wanted: dict[str, JSON] = {"kind": "rate_limited", "rule": "C-ERR-2", **want}
+    reply: dict[str, JSON] = {"kind": "rate_limited", "rule": "C-ERR-2", "function": "f", **got}
+    assert run.same_error(wanted, reply, "f") is same
+
+
+def test_same_error_is_false_without_an_error() -> None:
+    """A reply that is not an error object is not the wanted error."""
+    assert not run.same_error({"kind": "upstream", "rule": "C-ERR-2"}, None, "f")
+
+
+def test_same_error_does_not_ask_an_oracle_for_a_rule() -> None:
+    """An oracle gives only the kind and the function."""
+    want: dict[str, JSON] = {"kind": "invalid_input", "rule": "cbo.R2"}
+    assert run.same_error(want, {"kind": "invalid_input", "function": "f"}, "f", oracle=True)
 
 
 def test_run_prints_help_when_run_as_a_script(

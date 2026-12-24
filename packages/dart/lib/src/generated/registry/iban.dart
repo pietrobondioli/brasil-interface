@@ -10,6 +10,14 @@ const Map<String, List<String>> ibanDeclared = {
   'iban.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> ibanParams = {
+  'iban.format': ['value'],
+  'iban.getInfo': ['value'],
+  'iban.isValid': ['value'],
+  'iban.parse': ['value'],
+};
+
 Map<String, Object?> _jsonIbanInfo(iban.IbanInfo r) => {
   'ispb': r.ispb,
   'branch': r.branch,
@@ -21,20 +29,19 @@ Map<String, Object?> _jsonIbanInfo(iban.IbanInfo r) => {
 /// The entries of iban, by function id.
 final Map<String, Entry> ibanEntries = {
   'iban.isValid': (a, o) {
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'iban.isValid', 'value');
+    final arg0 = readText(a, 0);
     return iban.isValid(arg0);
   },
   'iban.format': (a, o) {
-    final arg0 = readText(a, 0, 'iban.format', 'value');
+    final arg0 = readText(a, 0);
     return iban.format(arg0);
   },
   'iban.parse': (a, o) {
-    final arg0 = readText(a, 0, 'iban.parse', 'value');
+    final arg0 = readText(a, 0);
     return iban.parse(arg0);
   },
   'iban.getInfo': (a, o) {
-    final arg0 = readText(a, 0, 'iban.getInfo', 'value');
+    final arg0 = readText(a, 0);
     final result = iban.getInfo(arg0);
     return _jsonIbanInfo(result);
   },

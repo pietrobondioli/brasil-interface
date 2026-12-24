@@ -26,11 +26,11 @@ func init() {
 			return boleto.Parse(v0)
 		},
 		"boleto.getInfo": func(a []any, o map[string]any) (any, error) {
-			v0, err := argString(a, 0)
+			opts, err := stringOpts(o, "asOf", boleto.WithAsOf)
 			if err != nil {
 				return nil, err
 			}
-			opts, err := stringOpts(o, "asOf", boleto.WithAsOf)
+			v0, err := argString(a, 0)
 			if err != nil {
 				return nil, err
 			}
@@ -57,5 +57,12 @@ func init() {
 		"boleto.getInfo":  {"asOf"},
 		"boleto.isValid":  {},
 		"boleto.parse":    {},
+	})
+	maps.Copy(paramNames, map[string][]string{
+		"boleto.format":   {"value"},
+		"boleto.generate": {},
+		"boleto.getInfo":  {"value"},
+		"boleto.isValid":  {"value"},
+		"boleto.parse":    {"value"},
 	})
 }

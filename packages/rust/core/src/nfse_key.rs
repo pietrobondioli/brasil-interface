@@ -12,9 +12,7 @@ use crate::Error;
 use crate::check::{alnum_values, digit_is, mod11_cyclic, note_letters};
 use crate::error::{bad_check_digit, invalid_input};
 use crate::explain::{Outcome, Recorder, Trace};
-use crate::norm::{all_digits, bounded};
-
-const LENGTH: usize = 50;
+use crate::norm::{self, Shape, Steps, all_digits};
 
 /// Result of [`get_info`] (`nfseKey.R9`, `nfseKey.R10`).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -40,28 +38,24 @@ pub struct NfseKeyInfo {
     pub check_digit: String,
 }
 
+const SHAPE: Shape = Shape {
+    separators: &[' '],
+    alnum: true,
+    lengths: &[50],
+    rule: "nfseKey.R4",
+    steps: Some(Steps {
+        symbol: "nfseKey.R2",
+        alphabet: "nfseKey.R1",
+        length: "nfseKey.R1",
+    }),
+};
+const LENGTH: usize = 50;
+
 /// Trim, drop the spaces, fold ASCII case, then check the characters: a symbol gives `nfseKey.R2`,
 /// a letter or digit outside `0-9A-Z` gives `nfseKey.R4`. Then the length (`nfseKey.R1`) and the
 /// layout (`nfseKey.R4`). Each error names the rule that failed.
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    let trimmed = bounded(value).ok_or_else(|| invalid_input(function, "nfseKey.R1"))?;
-    let s: String = trimmed
-        .chars()
-        .filter(|c| *c != ' ')
-        .map(|c| c.to_ascii_uppercase())
-        .collect();
-    if s.chars().any(|c| !c.is_alphanumeric()) {
-        return Err(invalid_input(function, "nfseKey.R2"));
-    }
-    if !s
-        .chars()
-        .all(|c| c.is_ascii_digit() || c.is_ascii_uppercase())
-    {
-        return Err(invalid_input(function, "nfseKey.R4"));
-    }
-    if s.len() != LENGTH {
-        return Err(invalid_input(function, "nfseKey.R1"));
-    }
+    let s = norm::canonical(function, value, &SHAPE)?;
     if layout_ok(&s) {
         Ok(s)
     } else {
@@ -234,7 +228,7 @@ mod tests {
             ),
             (
                 "３5503082299999999000191000000000012326100000045674",
-                "nfseKey.R4",
+                "nfseKey.R2",
             ),
         ] {
             assert_eq!(parse(v).unwrap_err().rule, rule, "{v}");

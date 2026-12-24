@@ -1059,7 +1059,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "pixKey.R9"
         }
       },
       "rules": [
@@ -1079,7 +1080,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "pixKey.R1"
         }
       },
       "rules": [
@@ -1099,7 +1101,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "pixKey.R2"
         }
       },
       "rules": [
@@ -1119,7 +1122,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "pixKey.R2"
         }
       },
       "rules": [
@@ -1139,7 +1143,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "pixKey.R5"
         }
       },
       "rules": [
@@ -1159,7 +1164,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "pixKey.R4"
         }
       },
       "rules": [
@@ -1179,7 +1185,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "pixKey.R5"
         }
       },
       "rules": [
@@ -1199,7 +1206,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "pixKey.R6"
         }
       },
       "rules": [
@@ -1219,7 +1227,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "pixKey.R1"
         }
       },
       "rules": [
@@ -1241,7 +1250,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "pixKey.R1"
         }
       },
       "rules": [
@@ -1263,7 +1273,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "pixKey.R4"
         }
       },
       "rules": [

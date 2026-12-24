@@ -20,6 +20,14 @@ final class GeneratedSuframa {
           Map.entry("suframa.isValid", Set.of()),
           Map.entry("suframa.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("suframa.format", List.of("value")),
+          Map.entry("suframa.generate", List.of()),
+          Map.entry("suframa.isValid", List.of("value")),
+          Map.entry("suframa.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "suframa.isValid" -> suframaIsValid(args);

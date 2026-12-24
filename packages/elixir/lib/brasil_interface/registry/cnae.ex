@@ -8,22 +8,22 @@ defmodule BrasilInterface.Registry.Cnae do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("cnae.format") do
     call = fn [value], _o -> Cnae.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cnae.parse") do
     call = fn [value], _o -> Cnae.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cnae.get") do
     call = fn [value], _o -> Cnae.get(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cnae.isValid") do
     call = fn [value], _o -> Cnae.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

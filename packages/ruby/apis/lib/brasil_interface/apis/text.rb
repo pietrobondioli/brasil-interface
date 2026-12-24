@@ -22,9 +22,9 @@ module BrasilInterface
       end
 
       # The key of a domain: trimmed, without its `separators`, and of the form `form`. Otherwise the error of `kind`
-      # names the field (C-NORM-3, C-NORM-4).
+      # names the field and `rule`, which a value over the cap breaks too (C-NORM-3, C-NORM-4, C-NORM-8, DEC-335).
       def key_of(fn, field, rule, value, form, separators = nil, kind: :invalid_argument)
-        raise ApiError.new(kind, fn, "C-NORM-8", "#{fn}: #{field} is over 256 code points", field:) unless within_cap?(value)
+        raise ApiError.new(kind, fn, rule, "#{fn}: #{field} is over 256 code points", field:) unless within_cap?(value)
         if value.is_a?(String) && Http.text(value).nil?
           raise ApiError.new(:invalid_input, fn, "C-NORM-1", "#{fn}: #{field} is not valid text", field:)
         end

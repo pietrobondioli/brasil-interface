@@ -8,17 +8,17 @@ defmodule BrasilInterface.Registry.Cns do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("cns.isValid") do
     call = fn [value], _o -> Cns.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cns.format") do
     call = fn [value], _o -> Cns.format(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cns.parse") do
     call = fn [value], _o -> Cns.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch(_id), do: :error

@@ -4,9 +4,9 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "nfeKey.isValid" => [->(args, _opts) { NfeKey.public_send(:valid?, *args) }, %w[]],
-    "nfeKey.format" => [->(args, _opts) { NfeKey.public_send(:format, *args) }, %w[]],
-    "nfeKey.parse" => [->(args, _opts) { NfeKey.public_send(:parse, *args) }, %w[]],
-    "nfeKey.getInfo" => [->(args, _opts) { NfeKey.public_send(:get_info, *args) }, %w[]]
+    "nfeKey.isValid" => [->(args, _opts) { NfeKey.public_send(:valid?, *args) }, 1, %w[]],
+    "nfeKey.format" => [->(args, _opts) { NfeKey.public_send(:format, *args) }, 1, %w[]],
+    "nfeKey.parse" => [->(args, _opts) { NfeKey.public_send(:parse, *args) }, 1, %w[]],
+    "nfeKey.getInfo" => [->(args, _opts) { NfeKey.public_send(:get_info, *args) }, 1, %w[]]
   })
 end

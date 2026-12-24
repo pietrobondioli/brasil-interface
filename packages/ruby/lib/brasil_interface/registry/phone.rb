@@ -4,13 +4,13 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "phone.isValid" => [->(args, _opts) { Phone.public_send(:valid?, *args) }, %w[]],
-    "phone.format" => [->(args, _opts) { Phone.public_send(:format, *args) }, %w[]],
-    "phone.generate" => [->(_args, opts) { Phone.public_send(:generate, **opts) }, %w[formatted]],
-    "phone.removeInternationalDialingCode" => [->(args, _opts) { Phone.public_send(:remove_international_dialing_code, *args) }, %w[]],
-    "phone.isValidLandline" => [->(args, _opts) { Phone.public_send(:valid_landline?, *args) }, %w[]],
-    "phone.isValidMobile" => [->(args, _opts) { Phone.public_send(:valid_mobile?, *args) }, %w[]],
-    "phone.isValidService" => [->(args, _opts) { Phone.public_send(:valid_service?, *args) }, %w[]],
-    "phone.parse" => [->(args, _opts) { Phone.public_send(:parse, *args) }, %w[]]
+    "phone.isValid" => [->(args, _opts) { Phone.public_send(:valid?, *args) }, 1, %w[]],
+    "phone.format" => [->(args, _opts) { Phone.public_send(:format, *args) }, 1, %w[]],
+    "phone.generate" => [->(_args, opts) { Phone.public_send(:generate, **opts) }, 0, %w[formatted]],
+    "phone.removeInternationalDialingCode" => [->(args, _opts) { Phone.public_send(:remove_international_dialing_code, *args) }, 1, %w[]],
+    "phone.isValidLandline" => [->(args, _opts) { Phone.public_send(:valid_landline?, *args) }, 1, %w[]],
+    "phone.isValidMobile" => [->(args, _opts) { Phone.public_send(:valid_mobile?, *args) }, 1, %w[]],
+    "phone.isValidService" => [->(args, _opts) { Phone.public_send(:valid_service?, *args) }, 1, %w[]],
+    "phone.parse" => [->(args, _opts) { Phone.public_send(:parse, *args) }, 1, %w[]]
   })
 end

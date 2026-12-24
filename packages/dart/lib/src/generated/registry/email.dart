@@ -5,11 +5,15 @@ import 'package:brasil_interface/src/generated/registry.dart';
 /// The option names each function declares (C-OPT-1).
 const Map<String, List<String>> emailDeclared = {'email.isValid': []};
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> emailParams = {
+  'email.isValid': ['value'],
+};
+
 /// The entries of email, by function id.
 final Map<String, Entry> emailEntries = {
   'email.isValid': (a, o) {
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'email.isValid', 'value');
+    final arg0 = readText(a, 0);
     return email.isValid(arg0);
   },
 };

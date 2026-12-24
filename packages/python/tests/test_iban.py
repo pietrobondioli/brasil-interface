@@ -63,23 +63,24 @@ def test_parse_gives_the_29_character_form_without_checking_the_digits() -> None
     assert iban.parse("BR9800360305000010009795493C1") == "BR9800360305000010009795493C1"
 
 
-WRONG_SHAPE: list[tuple[Callable[[object], object], str]] = [
-    (lambda v: iban.format(cast("str", v)), "BR180036030500001000979549"),
-    (lambda v: iban.parse(cast("str", v)), "XR1800360305000010009795493C1"),
-    (lambda v: iban.get_info(cast("str", v)), "PT1800360305000010009795493C1"),
+WRONG_SHAPE: list[tuple[Callable[[object], object], str, str]] = [
+    (lambda v: iban.format(cast("str", v)), "BR180036030500001000979549", "iban.R1"),
+    (lambda v: iban.parse(cast("str", v)), "XR1800360305000010009795493C1", "iban.R2"),
+    (lambda v: iban.get_info(cast("str", v)), "PT1800360305000010009795493C1", "iban.R2"),
 ]
 
 
-@pytest.mark.parametrize(("call", "value"), WRONG_SHAPE)
-def test_wrong_shape_raises_invalid_input_naming_iban_r1(
+@pytest.mark.parametrize(("call", "value", "rule"), WRONG_SHAPE)
+def test_wrong_shape_raises_invalid_input_naming_the_rule_broken(
     call: Callable[[object], object],
     value: str,
+    rule: str,
 ) -> None:
-    """A wrong country or length gives invalid_input and iban.R1 (C-ERR-3)."""
+    """A wrong length gives iban.R1 and a wrong country iban.R2 (C-ERR-3)."""
     with pytest.raises(BrasilInterfaceError) as caught:
         call(value)
     assert caught.value.kind == ErrorKind.INVALID_INPUT
-    assert caught.value.rule == "iban.R1"
+    assert caught.value.rule == rule
 
 
 def test_get_info_returns_the_parts_of_a_valid_iban() -> None:

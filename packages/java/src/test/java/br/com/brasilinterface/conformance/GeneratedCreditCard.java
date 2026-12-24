@@ -16,6 +16,10 @@ final class GeneratedCreditCard {
   static final Map<String, Set<String>> OPTION_KEYS =
       Map.ofEntries(Map.entry("creditCard.isValid", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(Map.entry("creditCard.isValid", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "creditCard.isValid" -> creditCardIsValid(args);

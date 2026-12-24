@@ -99,23 +99,13 @@ defmodule BrasilInterface.LicensePlate do
       value,
       @separators,
       ~r/\A(?:[A-Z]{3}[0-9][A-Z][0-9]{2}|[A-Z]{3}[0-9]{4})\z/,
-      &rule/1
+      "licensePlate.R4",
+      symbol: "licensePlate.R2",
+      alphabet: "licensePlate.R1",
+      length: "licensePlate.R1",
+      chars: "0-9A-Z",
+      size: 7
     )
-  end
-
-  # C-ERR-3: the rule that failed. Not text is R1. A character that is neither a separator nor a
-  # letter or digit is R2. A character that is not ASCII A-Z or 0-9 is R3. Another length is R1.
-  # A 7-character value that fits neither form fails the positions of both, and R4 (the Mercosul
-  # form) is named.
-  defp rule(nil), do: "licensePlate.R1"
-
-  defp rule(shape) do
-    cond do
-      shape =~ ~r/[^\p{L}\p{N}]/u -> "licensePlate.R2"
-      shape =~ ~r/[^A-Z0-9]/ -> "licensePlate.R3"
-      byte_size(shape) != 7 -> "licensePlate.R1"
-      true -> "licensePlate.R4"
-    end
   end
 
   defp mercosul?(s), do: Regex.match?(~r/\A[A-Z]{3}[0-9][A-Z][0-9]{2}\z/, s)

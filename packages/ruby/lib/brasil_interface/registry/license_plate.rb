@@ -4,11 +4,11 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "licensePlate.isValid" => [->(args, _opts) { LicensePlate.public_send(:valid?, *args) }, %w[]],
-    "licensePlate.format" => [->(args, _opts) { LicensePlate.public_send(:format, *args) }, %w[]],
-    "licensePlate.generate" => [->(_args, opts) { LicensePlate.public_send(:generate, **opts) }, %w[formatted plateFormat]],
-    "licensePlate.getFormat" => [->(args, _opts) { LicensePlate.public_send(:get_format, *args) }, %w[]],
-    "licensePlate.convertToMercosul" => [->(args, _opts) { LicensePlate.public_send(:convert_to_mercosul, *args) }, %w[]],
-    "licensePlate.parse" => [->(args, _opts) { LicensePlate.public_send(:parse, *args) }, %w[]]
+    "licensePlate.isValid" => [->(args, _opts) { LicensePlate.public_send(:valid?, *args) }, 1, %w[]],
+    "licensePlate.format" => [->(args, _opts) { LicensePlate.public_send(:format, *args) }, 1, %w[]],
+    "licensePlate.generate" => [->(_args, opts) { LicensePlate.public_send(:generate, **opts) }, 0, %w[formatted plateFormat]],
+    "licensePlate.getFormat" => [->(args, _opts) { LicensePlate.public_send(:get_format, *args) }, 1, %w[]],
+    "licensePlate.convertToMercosul" => [->(args, _opts) { LicensePlate.public_send(:convert_to_mercosul, *args) }, 1, %w[]],
+    "licensePlate.parse" => [->(args, _opts) { LicensePlate.public_send(:parse, *args) }, 1, %w[]]
   })
 end

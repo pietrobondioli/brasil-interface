@@ -13,7 +13,7 @@ from brasil_interface._digits import (
     random_chars,
     weighted_sum,
 )
-from brasil_interface._normalise import Shape, canonical, canonical_or_raise
+from brasil_interface._normalise import Shape, Steps, canonical, canonical_or_raise
 from brasil_interface._options import check_bool
 from brasil_interface.errors import BrasilInterfaceError, ErrorKind
 
@@ -41,6 +41,12 @@ _SHAPE: Final = Shape(
     pattern=re.compile(r"[0-9A-Z]{12}[0-9]{2}"),
     rule="cnpj.R1",
     upper=True,
+    steps=Steps(
+        symbol="cnpj.R2",
+        alphabet="cnpj.R1",
+        length="cnpj.R1",
+        chars=re.compile(r"[A-Z0-9]"),
+    ),
 )
 _MASK: Final = "dd.ddd.ddd/dddd-dd"
 _W1: Final = (5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2)

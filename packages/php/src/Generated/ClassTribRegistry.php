@@ -14,8 +14,8 @@ final class ClassTribRegistry
     public static function calls(): array
     {
         return [
-            'classTrib.get' => static fn(array $args, array $options): mixed => ClassTrib::get(\BrasilInterface\Generated\Readers::argText('classTrib.get', 'value', $args[0])),
-            'classTrib.isValid' => static fn(array $args, array $options): mixed => ClassTrib::isValid(\BrasilInterface\Generated\Readers::argText('classTrib.isValid', 'value', $args[0])),
+            'classTrib.get' => static fn(array $args, array $options): mixed => ClassTrib::get(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
+            'classTrib.isValid' => static fn(array $args, array $options): mixed => ClassTrib::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -25,6 +25,15 @@ final class ClassTribRegistry
         return [
             'classTrib.get' => [],
             'classTrib.isValid' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'classTrib.get' => ['value'],
+            'classTrib.isValid' => ['value'],
         ];
     }
 }

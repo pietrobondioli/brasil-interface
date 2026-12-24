@@ -86,14 +86,14 @@ def test_clause_passes_the_parameter_and_the_options() -> None:
     text = "\n".join(elixir.clause(make_domain([fn]), fn))
     assert '  def fetch("demo.check") do' in text
     assert "    call = fn [value], o -> Demo.check?(value, o) end" in text
-    assert "    {:ok, {call, [obfuscate: :boolean]}}" in text
+    assert "    {:ok, {call, 1, [obfuscate: :boolean]}}" in text
 
 
 def test_clause_without_parameter_or_options_ignores_both() -> None:
     fn = make_fn(op="generate", kind="generate", params=[])
     text = "\n".join(elixir.clause(make_domain([fn]), fn))
     assert "    call = fn [], _o -> Demo.generate() end" in text
-    assert "    {:ok, {call, []}}" in text
+    assert "    {:ok, {call, 0, []}}" in text
 
 
 def test_clause_wraps_the_call_when_the_head_is_too_wide() -> None:
@@ -109,7 +109,7 @@ def test_clause_lists_options_one_per_line_when_they_are_wide() -> None:
     fn = make_fn(options=options)
     lines = elixir.clause(make_domain([fn]), fn)
     assert lines[lines.index("    {:ok,") - 1] == ""
-    assert "     {call," in lines
+    assert "     {call, 1," in lines
     assert "        " + options[0].name + ": :boolean," in lines
     assert "      ]}}" in lines
 
@@ -117,7 +117,7 @@ def test_clause_lists_options_one_per_line_when_they_are_wide() -> None:
 def test_clause_rebinds_a_record_parameter_to_its_struct_on_its_own_line() -> None:
     fn = make_fn(params=[{"name": "value", "type": "record<DemoInfo>"}])
     lines = elixir.clause(make_domain([fn]), fn)
-    assert '      value = Wire.record("demo.check", Demo.Info, value, "value")' in lines
+    assert '      value = Wire.record("demo.check", Demo.Info, value)' in lines
 
 
 def test_registry_maps_each_domain_to_its_module_and_falls_back() -> None:

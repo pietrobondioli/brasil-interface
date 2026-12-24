@@ -8,17 +8,17 @@ defmodule BrasilInterface.Registry.Cnh do
   @spec fetch(String.t()) :: BrasilInterface.Registry.entry()
   def fetch("cnh.isValid") do
     call = fn [value], _o -> Cnh.valid?(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cnh.parse") do
     call = fn [value], _o -> Cnh.parse(value) end
-    {:ok, {call, []}}
+    {:ok, {call, 1, []}}
   end
 
   def fetch("cnh.generate") do
     call = fn [], _o -> Cnh.generate() end
-    {:ok, {call, []}}
+    {:ok, {call, 0, []}}
   end
 
   def fetch(_id), do: :error

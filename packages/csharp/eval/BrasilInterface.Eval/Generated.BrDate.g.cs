@@ -24,15 +24,52 @@ internal static class BrDateRegistry
             ["date.subBusinessDays"] = ["uf"],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["date.addBusinessDays"] = ["date", "n"],
+            ["date.convertToWords"] = ["value"],
+            ["date.differenceInBusinessDays"] = ["startDate", "endDate"],
+            ["date.getHolidays"] = ["year"],
+            ["date.isBusinessDay"] = ["date"],
+            ["date.isHoliday"] = ["date"],
+            ["date.subBusinessDays"] = ["date", "n"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {
-            ["date.isHoliday"] = r => BrDate.IsHoliday(Args.Str(r, 0), new BrDate.IsHolidayOptions { Uf = Args.Text(r, "uf") }),
-            ["date.getHolidays"] = r => BrDate.GetHolidays(Args.Whole(r, 0), new BrDate.GetHolidaysOptions { Uf = Args.Text(r, "uf") }),
-            ["date.isBusinessDay"] = r => BrDate.IsBusinessDay(Args.Str(r, 0), new BrDate.IsBusinessDayOptions { Uf = Args.Text(r, "uf") }),
-            ["date.addBusinessDays"] = r => BrDate.AddBusinessDays(Args.Str(r, 0), Args.Whole(r, 1), new BrDate.AddBusinessDaysOptions { Uf = Args.Text(r, "uf") }),
-            ["date.subBusinessDays"] = r => BrDate.SubBusinessDays(Args.Str(r, 0), Args.Whole(r, 1), new BrDate.SubBusinessDaysOptions { Uf = Args.Text(r, "uf") }),
-            ["date.differenceInBusinessDays"] = r => BrDate.DifferenceInBusinessDays(Args.Str(r, 0), Args.Str(r, 1), new BrDate.DifferenceInBusinessDaysOptions { Uf = Args.Text(r, "uf") }),
+            ["date.isHoliday"] = r =>
+            {
+                var options = new BrDate.IsHolidayOptions { Uf = Args.Text(r, "uf", "C-NORM-9") };
+                return BrDate.IsHoliday(Args.Str(r, 0), options);
+            },
+            ["date.getHolidays"] = r =>
+            {
+                var options = new BrDate.GetHolidaysOptions { Uf = Args.Text(r, "uf", "C-NORM-9") };
+                return BrDate.GetHolidays(Args.Whole(r, 0), options);
+            },
+            ["date.isBusinessDay"] = r =>
+            {
+                var options = new BrDate.IsBusinessDayOptions { Uf = Args.Text(r, "uf", "C-NORM-9") };
+                return BrDate.IsBusinessDay(Args.Str(r, 0), options);
+            },
+            ["date.addBusinessDays"] = r =>
+            {
+                var options = new BrDate.AddBusinessDaysOptions { Uf = Args.Text(r, "uf", "C-NORM-9") };
+                return BrDate.AddBusinessDays(Args.Str(r, 0), Args.Whole(r, 1), options);
+            },
+            ["date.subBusinessDays"] = r =>
+            {
+                var options = new BrDate.SubBusinessDaysOptions { Uf = Args.Text(r, "uf", "C-NORM-9") };
+                return BrDate.SubBusinessDays(Args.Str(r, 0), Args.Whole(r, 1), options);
+            },
+            ["date.differenceInBusinessDays"] = r =>
+            {
+                var options = new BrDate.DifferenceInBusinessDaysOptions { Uf = Args.Text(r, "uf", "C-NORM-9") };
+                return BrDate.DifferenceInBusinessDays(Args.Str(r, 0), Args.Str(r, 1), options);
+            },
             ["date.convertToWords"] = r => BrDate.ConvertToWords(Args.Str(r, 0)),
         };
 }

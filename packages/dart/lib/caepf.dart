@@ -15,6 +15,12 @@ final Shape _shape = Shape(
   separators: ' ./-',
   upper: false,
   pattern: RegExp(r'^[0-9]{14}$'),
+  steps: const Steps(
+    symbol: 'caepf.R2',
+    alphabet: 'caepf.R2',
+    length: 'caepf.R1',
+    chars: digits,
+  ),
 );
 const String _mask = 'ddd.ddd.ddd/ddd-dd';
 const List<int> _w1 = [6, 7, 8, 9, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -42,11 +48,8 @@ bool isValid(String value) {
 
 /// Formats [value] as `ddd.ddd.ddd/ddd-dd` (R7). Checks the shape only, not
 /// the check digits (C-SIG-2).
-String format(String value) => mask(
-  _mask,
-  canonicalOrRefuseChar('caepf.format', value, _shape, digits, 'caepf.R2'),
-);
+String format(String value) =>
+    mask(_mask, canonicalOrThrow('caepf.format', value, _shape));
 
 /// The canonical 14 digits of [value] (R8). Checks the shape only.
-String parse(String value) =>
-    canonicalOrRefuseChar('caepf.parse', value, _shape, digits, 'caepf.R2');
+String parse(String value) => canonicalOrThrow('caepf.parse', value, _shape);

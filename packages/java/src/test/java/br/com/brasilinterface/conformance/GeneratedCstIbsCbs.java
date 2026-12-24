@@ -17,6 +17,12 @@ final class GeneratedCstIbsCbs {
   static final Map<String, Set<String>> OPTION_KEYS =
       Map.ofEntries(Map.entry("cstIbsCbs.get", Set.of()), Map.entry("cstIbsCbs.isValid", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("cstIbsCbs.get", List.of("value")),
+          Map.entry("cstIbsCbs.isValid", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "cstIbsCbs.get" -> cstIbsCbsGet(args);

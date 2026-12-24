@@ -4,6 +4,6 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "vin.isValid" => [->(args, opts) { Vin.public_send(:valid?, *args, **opts) }, %w[mode]]
+    "vin.isValid" => [->(args, opts) { Vin.public_send(:valid?, *args, **opts) }, 1, %w[mode]]
   })
 end

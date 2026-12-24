@@ -6,7 +6,7 @@ public sealed record IsbnInfo(string Canonical, string Prefix, string CheckDigit
 /// <summary>The ISBN-13: 13 digits with the 978 or 979 prefix and a check digit (isbn.R1 to R8). ISBN-10 is out (DEC-115).</summary>
 public static class Isbn
 {
-    private static readonly Shape ShapeOf = new("- ", false, Digits.Decimal, [13], "isbn.R1");
+    private static readonly Shape ShapeOf = new("- ", false, Digits.Decimal, [13], "isbn.R1", new Steps("isbn.R2", "isbn.R2", "isbn.R1"));
     private static readonly int[] Weights = [1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3];
 
     /// <summary>True when the value is an ISBN-13 with prefix 978 or 979 and the right check digit (isbn.R1 to R5). Never throws for the value.</summary>

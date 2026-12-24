@@ -1,6 +1,6 @@
 import { BrasilInterfaceError, badArgument } from "../errors.js";
 import { trim } from "../normalise.js";
-import { isRecord } from "../options.js";
+import { isAbsent, isRecord } from "../options.js";
 
 /** The fields {@link build} puts into a static Pix BR Code. */
 export interface PixCodeInput {
@@ -29,51 +29,57 @@ export interface PixCodeInfo {
   readonly merchantCity: string;
 }
 
-/** A payload that passed every shape rule, and whether its CRC matches (R30). */
-interface Reading {
-  readonly info: PixCodeInfo;
-  readonly crcOk: boolean;
-}
-
 const MAX_CHARS = 512; // R1, instead of the 256 of C-NORM-8
 const GUI = "br.gov.bcb.pix";
 const NO_TXID = "***";
 const MAX_TEMPLATE = 99; // R16: a length has two digits
+const MAX_ADDITIONAL = 29; // R18
 const CRC_LENGTH = 4;
+const AMOUNT_MAX = 13;
 
-const PRINTABLE = /^[ -~]+$/u; // R2
-const FIELD = /^[0-9]{4}/u;
-const AMOUNT = /^(?=.{1,13}$)(?:0|[1-9][0-9]{0,9})(?:\.[0-9]{1,2})?$/u; // R21, R22
-/** What each root field must match when it is there (R6, R8, R10, R23 to R27). */
-const ROOT: Readonly<Record<string, RegExp>> = {
-  "00": /^01$/u,
-  "01": /^.{2}$/u,
-  "52": /^[0-9]{4}$/u,
-  "53": /^986$/u,
-  "54": AMOUNT,
-  "58": /^BR$/u,
-  "59": /^.{1,25}$/u,
-  "60": /^.{1,15}$/u,
-  "61": /^./u,
-  "62": /^.{0,29}$/u,
-  "63": /^[0-9A-F]{4}$/u,
-};
-const REQUIRED = ["00", "52", "53", "58", "59", "60", "62"]; // R7; 63 is read apart, being last
+const PRINTABLE = /^[ -~]*$/u; // R2
+const FIELD = /^[0-9]{4}$/u;
+const CRC = /^[0-9A-Fa-f]{4}$/u;
+const AMOUNT = /^(?:0|[1-9][0-9]{0,9})(?:\.[0-9]{1,2})?$/u; // R21, R22
+const AMOUNT_CHARS = /^[+-]?[0-9]+(?:\.[0-9]+)?$/u; // R22: written like an amount, but not in the form
+
+type Fields = readonly (readonly [string, string])[];
+type Rules = readonly (readonly [string, RegExp, string])[];
+
+/** What each root field must match when it is there, in order, and the rule it breaks (R23 to R27). */
+const ROOT: Rules = [
+  ["52", /^[0-9]{4}$/u, "pixCode.R23"],
+  ["53", /^986$/u, "pixCode.R23"],
+  ["58", /^BR$/u, "pixCode.R23"],
+  ["59", /^.{1,25}$/u, "pixCode.R24"],
+  ["60", /^.{1,15}$/u, "pixCode.R25"],
+  ["61", /^.+$/u, "pixCode.R26"],
+  ["01", /^.{2}$/u, "pixCode.R27"],
+];
+const REQUIRED = ["00", "52", "53", "58", "59", "60", "62", "63"]; // R7
 /** What each field of the Pix template must match (R14, R15, R17). */
-const PIX: Readonly<Record<string, RegExp>> = {
-  "01": /^.{1,77}$/u,
-  "02": /^.{1,72}$/u,
-  "25": /^(?![A-Za-z][A-Za-z0-9+.-]*:\/\/).{1,77}$/u,
+const PIX: Rules = [
+  ["01", /^.{1,77}$/u, "pixCode.R14"],
+  ["02", /^.{1,72}$/u, "pixCode.R15"],
+  ["25", /^(?![A-Za-z][A-Za-z0-9+.-]*:\/\/).{1,77}$/u, "pixCode.R17"],
+];
+/** What each text field of `build` must match, and the rule it breaks (R20, R24, R25, R33). */
+const INPUT: Readonly<Record<string, readonly [RegExp, string]>> = {
+  pixKey: [/^[!-~]{1,77}$/u, "pixCode.R33"],
+  merchantName: [/^[ -~]{1,25}$/u, "pixCode.R24"],
+  merchantCity: [/^[ -~]{1,15}$/u, "pixCode.R25"],
+  txid: [/^(?:\*{3}|[A-Za-z0-9]{1,25})$/u, "pixCode.R20"],
+  description: [/^[ -~]{1,72}$/u, "pixCode.R15"],
 };
-/** What each field of `build` must match (R20 to R22, R24, R25, R33, R34). */
-const INPUT: Readonly<Record<keyof PixCodeInput, RegExp>> = {
-  pixKey: /^[!-~]{1,77}$/u,
-  merchantName: /^[ -~]{1,25}$/u,
-  merchantCity: /^[ -~]{1,15}$/u,
-  amount: AMOUNT,
-  txid: /^(?:\*{3}|[A-Za-z0-9]{1,25})$/u,
-  description: /^[ -~]{1,72}$/u,
-};
+const FIELDS: readonly (keyof PixCodeInput)[] = [
+  "pixKey",
+  "merchantName",
+  "merchantCity",
+  "amount",
+  "txid",
+  "description",
+];
+const PRINTED = ["merchantName", "merchantCity", "description"]; // R2 comes before the length rule
 const OPTIONAL = ["amount", "txid", "description"];
 
 /** CRC-16/CCITT-FALSE of ASCII text, as four upper-case hex digits (R9). */
@@ -93,83 +99,155 @@ function tlv(id: string, value: string): string {
   return `${id}${String(value.length).padStart(2, "0")}${value}`;
 }
 
-/** The fields of a payload or template by ID, in order; undefined on a bad layout or a repeated ID. */
-function fieldsOf(text: string): Map<string, string> | undefined {
-  const fields = new Map<string, string>();
+/** The fields of a payload or template in order, repeated IDs kept; undefined on a bad layout (R3). */
+function fieldsOf(text: string): Fields | undefined {
+  const fields: [string, string][] = [];
   let at = 0;
   while (at < text.length) {
-    const start = at + 4;
-    const head = text.slice(at, start);
-    const id = head.slice(0, 2);
-    at = start + Number(head.slice(2));
-    if (!FIELD.test(head) || at > text.length || fields.has(id)) {
+    const head = text.slice(at, at + 4);
+    const end = at + 4 + Number(head.slice(2));
+    if (!FIELD.test(head) || end > text.length) {
       return undefined;
     }
-    fields.set(id, text.slice(start, at));
+    fields.push([head.slice(0, 2), text.slice(at + 4, end)]);
+    at = end;
   }
   return fields;
 }
 
-/** Every field `rules` names matches it, when it is there. */
-function fieldsMatch(
-  fields: ReadonlyMap<string, string>,
-  rules: Readonly<Record<string, RegExp>>,
-): boolean {
-  return Object.entries(rules).every(([id, rule]) => {
+/** The rule of the first field that is there and does not match, or undefined (R14 to R27). */
+function firstMismatch(fields: ReadonlyMap<string, string>, rules: Rules): string | undefined {
+  for (const [id, rule, ruleId] of rules) {
     const value = fields.get(id);
-    return value === undefined || rule.test(value);
-  });
+    if (value !== undefined && !rule.test(value)) {
+      return ruleId;
+    }
+  }
+  return undefined;
 }
 
-/** The one Pix template among fields 26 to 51 (R11, R12), or undefined. Every one of them needs a GUI. */
-function pixTemplate(root: ReadonlyMap<string, string>): Map<string, string> | undefined {
-  const templates = [...root]
-    .filter(([id]) => id >= "26" && id <= "51")
-    .map(([, v]) => fieldsOf(v));
-  if (templates.some((t) => t?.get("00") === undefined)) {
+/** The rule an amount breaks: R21 for the form, R22 for a number written wrong (R21, R22). */
+function amountRule(amount: string): string | undefined {
+  if (AMOUNT.test(amount)) {
     return undefined;
   }
-  const pix = templates.filter((t) => t?.get("00")?.toLowerCase() === GUI);
-  return pix.length === 1 ? pix[0] : undefined;
+  return amount.length <= AMOUNT_MAX && AMOUNT_CHARS.test(amount) ? "pixCode.R22" : "pixCode.R21";
 }
 
-/** Reads a payload, or undefined when a shape rule fails (R1 to R29, R35). */
-function read(value: unknown): Reading | undefined {
-  const text = typeof value === "string" ? trim(value) : "";
-  if (text.length > MAX_CHARS || !PRINTABLE.test(text)) {
-    return undefined;
+/** The rule the root fields break (R5 to R10), or undefined. */
+function rootRule(
+  fields: Fields,
+  root: ReadonlyMap<string, string>,
+  sub: ReadonlyMap<string, string>,
+): string | undefined {
+  if (root.size !== fields.length) {
+    return "pixCode.R5";
   }
-  const root = fieldsOf(text);
-  if (
-    root === undefined ||
-    [...root.keys()].at(-1) !== "63" ||
-    REQUIRED.some((id) => !root.has(id)) ||
-    !fieldsMatch(root, ROOT)
-  ) {
-    return undefined;
+  if ((root.get("00") ?? "01") !== "01") {
+    return "pixCode.R6";
   }
-  const txid = fieldsOf(root.get("62") as string)?.get("05");
-  const pix = pixTemplate(root);
-  if (!txid || pix === undefined || !(pix.has("01") || pix.has("25")) || !fieldsMatch(pix, PIX)) {
-    return undefined;
+  if (REQUIRED.some((id) => !root.has(id)) || !sub.has("05")) {
+    return "pixCode.R7";
+  }
+  if (fields[fields.length - 1]?.[0] !== "63") {
+    return "pixCode.R8";
+  }
+  const crc = root.get("63") as string; // required, see above
+  if (!CRC.test(crc)) {
+    return "pixCode.R9";
+  }
+  return crc === crc.toUpperCase() ? undefined : "pixCode.R10";
+}
+
+/** The one Pix template of the root (R11 to R13), or the rule the templates break. */
+function pixOf(
+  templates: readonly ReadonlyMap<string, string>[],
+): ReadonlyMap<string, string> | string {
+  const pix = templates.filter((t) => (t.get("00") ?? "").toLowerCase() === GUI);
+  if (pix.length === 0 || templates.some((t) => !t.has("00"))) {
+    return "pixCode.R11";
+  }
+  if (pix.length > 1) {
+    return "pixCode.R12";
+  }
+  const [only] = pix as [ReadonlyMap<string, string>];
+  return only.has("01") || only.has("25") ? only : "pixCode.R13";
+}
+
+/** The rule the values of the root fields break (R18, R21 to R27), or undefined. */
+function rootValuesRule(root: ReadonlyMap<string, string>, txid: string): string | undefined {
+  if (txid === "" || (root.get("62") as string).length > MAX_ADDITIONAL) {
+    return "pixCode.R18";
+  }
+  const amount = root.get("54");
+  return (amount === undefined ? undefined : amountRule(amount)) ?? firstMismatch(root, ROOT);
+}
+
+/** What a payload says, or the first rule of its shape that it breaks (R1 to R27, R35). */
+function read(value: unknown): PixCodeInfo | string {
+  if (typeof value !== "string") {
+    return "pixCode.R1";
+  }
+  const text = trim(value);
+  if ([...text].length > MAX_CHARS) {
+    return "pixCode.R1";
+  }
+  if (!PRINTABLE.test(text)) {
+    return "pixCode.R2";
+  }
+  const fields = fieldsOf(text);
+  if (fields === undefined) {
+    return "pixCode.R3";
+  }
+  const templates: [string, Fields][] = [];
+  for (const [id, body] of fields) {
+    if ((id >= "26" && id <= "51") || id === "62") {
+      const inner = fieldsOf(body);
+      if (inner === undefined) {
+        return "pixCode.R4";
+      }
+      templates.push([id, inner]);
+    }
+  }
+  const root = new Map(fields);
+  const sub = new Map(templates.find(([id]) => id === "62")?.[1]);
+  const rule = rootRule(fields, root, sub);
+  if (rule !== undefined) {
+    return rule;
+  }
+  const only = pixOf(templates.filter(([id]) => id !== "62").map(([, t]) => new Map(t)));
+  if (typeof only === "string") {
+    return only;
+  }
+  // rootRule has made sure fields 05, 59 and 60 are there.
+  const txid = sub.get("05") as string;
+  const more = firstMismatch(only, PIX) ?? rootValuesRule(root, txid);
+  if (more !== undefined) {
+    return more;
+  }
+  if (templates.some(([, t]) => new Map(t).size !== t.length)) {
+    return "pixCode.R35";
   }
   return {
-    info: {
-      pixKey: pix.get("01") ?? null,
-      url: pix.get("25") ?? null,
-      description: pix.get("02") ?? null,
-      amount: root.get("54") ?? null,
-      txid,
-      merchantName: root.get("59") as string,
-      merchantCity: root.get("60") as string,
-    },
-    crcOk: crc16(text.slice(0, -CRC_LENGTH)) === text.slice(-CRC_LENGTH),
+    pixKey: only.get("01") ?? null,
+    url: only.get("25") ?? null,
+    description: only.get("02") ?? null,
+    amount: root.get("54") ?? null,
+    txid,
+    merchantName: root.get("59") as string,
+    merchantCity: root.get("60") as string,
   };
 }
 
-/** `field` of `build` is wrong (R34). */
-function badField(field: string): BrasilInterfaceError {
-  return badArgument("pixCode.build", field, "pixCode.R34", `bad ${field}`);
+/** Whether the last four characters are the CRC of the rest (R9). */
+function crcOk(value: string): boolean {
+  const text = trim(value);
+  return crc16(text.slice(0, -CRC_LENGTH)) === text.slice(-CRC_LENGTH);
+}
+
+/** `field` of `build` is wrong: R34 for a value of the wrong type, or the rule the field breaks. */
+function badField(field: string, rule = "pixCode.R34"): BrasilInterfaceError {
+  return badArgument("pixCode.build", field, rule, `bad ${field}`);
 }
 
 /**
@@ -177,7 +255,7 @@ function badField(field: string): BrasilInterfaceError {
  * Never throws because of the value.
  */
 export function isValid(value: string): boolean {
-  return read(value)?.crcOk === true;
+  return typeof read(value) !== "string" && crcOk(value);
 }
 
 /**
@@ -186,51 +264,70 @@ export function isValid(value: string): boolean {
 export function getInfo(value: string): PixCodeInfo {
   const fn = "pixCode.getInfo";
   const reading = read(value);
-  if (reading === undefined) {
+  if (typeof reading === "string") {
     throw new BrasilInterfaceError("invalid_input", fn, `${fn}: value is not a Pix code`, {
-      rule: "pixCode.R3",
+      rule: reading,
     });
   }
-  if (!reading.crcOk) {
+  if (!crcOk(value)) {
     throw new BrasilInterfaceError("invalid_check_digit", fn, `${fn}: the CRC does not match`, {
-      rule: "pixCode.R30",
+      rule: "pixCode.R9",
     });
   }
-  return reading.info;
+  return reading;
 }
 
-/** Every field keeps its rule, and there is no other field (R34). */
+/** The rule a field of `build` breaks, or undefined. A value that is not text breaks R34. */
+function fieldRule(name: string, value: unknown): string | undefined {
+  if (typeof value !== "string") {
+    return "pixCode.R34";
+  }
+  if (name === "amount") {
+    return amountRule(value);
+  }
+  if (PRINTED.includes(name) && !PRINTABLE.test(value)) {
+    return "pixCode.R2";
+  }
+  const check = INPUT[name];
+  return check?.[0].test(value) ? undefined : check?.[1];
+}
+
+/** Every field keeps its rule, in the order key, name, city, amount, txid, description, then no other field (R34, C-OPT-1). */
 function checkFields(fields: unknown): void {
   if (!isRecord(fields)) {
     throw badField("fields");
   }
-  const unknown = Object.keys(fields).find((key) => !Object.hasOwn(INPUT, key));
-  if (unknown !== undefined) {
-    throw badField(unknown);
-  }
-  for (const [name, rule] of Object.entries(INPUT)) {
-    const value: unknown = (fields as Partial<PixCodeInput>)[name as keyof PixCodeInput] ?? null;
-    const absent = value === null && OPTIONAL.includes(name);
-    if (!(absent || (typeof value === "string" && rule.test(value)))) {
-      throw badField(name);
+  const given = fields as Partial<Record<keyof PixCodeInput, unknown>>;
+  for (const name of FIELDS) {
+    const value = given[name];
+    if (isAbsent(value) && OPTIONAL.includes(name)) {
+      continue;
     }
+    const rule = fieldRule(name, value);
+    if (rule !== undefined) {
+      throw badField(name, rule);
+    }
+  }
+  const unknown = Object.keys(fields).find((key) => !FIELDS.some((name) => name === key));
+  if (unknown !== undefined) {
+    throw badArgument("pixCode.build", unknown, "C-OPT-1", `unknown field ${unknown}`);
   }
 }
 
-/** A static code (R31, R32). Nothing is trimmed, cut or changed (R34). */
 /**
  * Builds a static Pix BR Code from the key, the name and the city, and from the amount, txid and description when given.
- * Throws {@link BrasilInterfaceError} (`invalid_argument`) for a field the record does not have.
+ * Throws {@link BrasilInterfaceError} (`invalid_argument`) for a field that is wrong or that the record does not have.
  */
 export function build(fields: PixCodeInput): string {
   checkFields(fields);
-  const { pixKey, merchantName, merchantCity } = fields;
   const amount = fields.amount ?? null;
   const description = fields.description ?? null;
   const pix =
-    tlv("00", GUI) + tlv("01", pixKey) + (description === null ? "" : tlv("02", description));
+    tlv("00", GUI) +
+    tlv("01", fields.pixKey) +
+    (description === null ? "" : tlv("02", description));
   if (pix.length > MAX_TEMPLATE) {
-    throw badField("description");
+    throw badField("description", "pixCode.R16");
   }
   const body = [
     tlv("00", "01"),
@@ -239,8 +336,8 @@ export function build(fields: PixCodeInput): string {
     tlv("53", "986"),
     amount === null ? "" : tlv("54", amount),
     tlv("58", "BR"),
-    tlv("59", merchantName),
-    tlv("60", merchantCity),
+    tlv("59", fields.merchantName),
+    tlv("60", fields.merchantCity),
     tlv("62", tlv("05", fields.txid ?? NO_TXID)),
     "6304",
   ].join("");

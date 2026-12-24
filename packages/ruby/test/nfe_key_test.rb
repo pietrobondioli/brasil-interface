@@ -54,8 +54,8 @@ class NfeKeyTest < Minitest::Test
     assert_error(:invalid_input, "nfeKey.parse", "nfeKey.R2") { KEY.parse("@5260711222333000181550010000000011000000013") }
   end
 
-  def test_a_letter_that_is_not_ascii_or_a_letter_in_a_digit_position_is_r4
-    assert_error(:invalid_input, "nfeKey.parse", "nfeKey.R4") { KEY.parse("é5260711222333000181550010000000011000000013") }
+  def test_a_non_ascii_letter_is_r2_and_a_letter_in_a_digit_position_is_r4
+    assert_error(:invalid_input, "nfeKey.parse", "nfeKey.R2") { KEY.parse("é5260711222333000181550010000000011000000013") }
     assert_error(:invalid_input, "nfeKey.parse", "nfeKey.R4") { KEY.parse("A5260711222333000181550010000000011000000013") }
   end
 end

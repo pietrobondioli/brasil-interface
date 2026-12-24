@@ -9,19 +9,25 @@ const Map<String, List<String>> cnoDeclared = {
   'cno.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> cnoParams = {
+  'cno.format': ['value'],
+  'cno.isValid': ['value'],
+  'cno.parse': ['value'],
+};
+
 /// The entries of cno, by function id.
 final Map<String, Entry> cnoEntries = {
   'cno.isValid': (a, o) {
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'cno.isValid', 'value');
+    final arg0 = readText(a, 0);
     return cno.isValid(arg0);
   },
   'cno.format': (a, o) {
-    final arg0 = readText(a, 0, 'cno.format', 'value');
+    final arg0 = readText(a, 0);
     return cno.format(arg0);
   },
   'cno.parse': (a, o) {
-    final arg0 = readText(a, 0, 'cno.parse', 'value');
+    final arg0 = readText(a, 0);
     return cno.parse(arg0);
   },
 };

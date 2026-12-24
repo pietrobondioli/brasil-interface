@@ -50,4 +50,10 @@ func init() {
 		"cbo.isValid": {},
 		"cbo.parse":   {},
 	})
+	maps.Copy(paramNames, map[string][]string{
+		"cbo.format":  {"value"},
+		"cbo.get":     {"value"},
+		"cbo.isValid": {"value"},
+		"cbo.parse":   {"value"},
+	})
 }

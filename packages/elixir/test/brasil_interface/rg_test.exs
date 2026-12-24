@@ -55,7 +55,7 @@ defmodule BrasilInterface.RgTest do
     refute Rg.valid?(long, "SP")
   end
 
-  test "options are checked first: an unknown key is C-OPT-1, a wrong checkDigit is rg.R9" do
+  test "options are checked first: an unknown key is C-OPT-1, a wrong checkDigit is C-OPT-2" do
     unknown_key = assert_raise Error, fn -> Rg.valid?("x", "XX", nope: 1) end
     assert unknown_key.kind == :invalid_argument
     assert unknown_key.field == "nope"
@@ -65,7 +65,7 @@ defmodule BrasilInterface.RgTest do
     assert wrong_value.kind == :invalid_argument
     assert wrong_value.function == "rg.isValid"
     assert wrong_value.field == "checkDigit"
-    assert wrong_value.rule == "rg.R9"
+    assert wrong_value.rule == "C-OPT-2"
 
     not_keyword = assert_raise Error, fn -> Rg.valid?("120300011", "SP", [:check_digit]) end
     assert not_keyword.kind == :invalid_argument
@@ -73,19 +73,19 @@ defmodule BrasilInterface.RgTest do
     assert not_keyword.rule == "C-OPT-1"
   end
 
-  test "a UF that is not one of the 27 codes is invalid_argument, rule rg.R1" do
+  test "a UF that is not one of the 27 codes is invalid_argument, rule C-NORM-9" do
     for uf <- ["XX", "", nil, 12, false] do
       error = assert_raise Error, fn -> Rg.valid?("120300011", uf) end
       assert error.kind == :invalid_argument
       assert error.function == "rg.isValid"
       assert error.field == "uf"
-      assert error.rule == "rg.R1"
+      assert error.rule == "C-NORM-9"
     end
 
-    assert {:error, %Error{kind: :invalid_argument, function: "rg.format", rule: "rg.R1"}} =
+    assert {:error, %Error{kind: :invalid_argument, function: "rg.format", rule: "C-NORM-9"}} =
              Rg.format("120300011", "XX")
 
-    assert {:error, %Error{kind: :invalid_argument, function: "rg.parse", rule: "rg.R1"}} =
+    assert {:error, %Error{kind: :invalid_argument, function: "rg.parse", rule: "C-NORM-9"}} =
              Rg.parse("120300011", 12)
   end
 
@@ -153,7 +153,7 @@ defmodule BrasilInterface.RgTest do
     assert bad_formatted.kind == :invalid_argument
     assert bad_formatted.function == "rg.generate"
     assert bad_formatted.field == "formatted"
-    assert bad_formatted.rule == "rg.R10"
+    assert bad_formatted.rule == "C-OPT-2"
 
     unknown_option = assert_raise Error, fn -> Rg.generate(nope: 1) end
     assert unknown_option.kind == :invalid_argument
@@ -164,7 +164,7 @@ defmodule BrasilInterface.RgTest do
       bad_uf = assert_raise Error, fn -> Rg.generate(uf: uf) end
       assert bad_uf.kind == :invalid_argument
       assert bad_uf.field == "uf"
-      assert bad_uf.rule == "rg.R1"
+      assert bad_uf.rule == "C-NORM-9"
     end
 
     no_check_digit = assert_raise Error, fn -> Rg.generate(uf: "AC") end

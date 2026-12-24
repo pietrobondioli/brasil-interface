@@ -49,7 +49,7 @@ func TestFormat(t *testing.T) {
 	_, err = cest.Format("")
 	wantError(t, err, fnFmt, ruleR1)
 	_, err = cest.Format("０１.００１.００")
-	wantError(t, err, fnFmt, ruleR1)
+	wantError(t, err, fnFmt, ruleR3)
 }
 
 func TestParse(t *testing.T) {

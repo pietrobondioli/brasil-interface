@@ -19,6 +19,13 @@ final class GeneratedCnh {
           Map.entry("cnh.isValid", Set.of()),
           Map.entry("cnh.parse", Set.of()));
 
+  /** The arguments of each function, in order. */
+  static final Map<String, List<String>> PARAMS =
+      Map.ofEntries(
+          Map.entry("cnh.generate", List.of()),
+          Map.entry("cnh.isValid", List.of("value")),
+          Map.entry("cnh.parse", List.of("value")));
+
   static @Nullable Object dispatch(String fn, List<?> args, Map<?, ?> o) {
     return switch (fn) {
       case "cnh.isValid" -> cnhIsValid(args);

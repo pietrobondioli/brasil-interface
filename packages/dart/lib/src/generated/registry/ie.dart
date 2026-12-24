@@ -11,6 +11,14 @@ const Map<String, List<String>> ieDeclared = {
   'ie.parse': [],
 };
 
+/// The arguments of each function, in order.
+const Map<String, List<String>> ieParams = {
+  'ie.format': ['value', 'uf'],
+  'ie.generate': [],
+  'ie.isValid': ['value', 'uf'],
+  'ie.parse': ['value', 'uf'],
+};
+
 /// The entries of ie, by function id.
 final Map<String, Entry> ieEntries = {
   'ie.isValid': (a, o) {
@@ -19,28 +27,27 @@ final Map<String, Entry> ieEntries = {
       throw badArgument(
         'ie.isValid',
         'mode',
-        'ie.R8',
+        'C-OPT-2',
         'mode is not permissive or strict',
       );
     }
     final mode = ie.Mode.values.byName(modeName);
-    if (a.isNotEmpty && a[0] is! String) return false;
-    final arg0 = readText(a, 0, 'ie.isValid', 'value');
-    final arg1 = readText(a, 1, 'ie.isValid', 'uf');
+    final arg0 = readText(a, 0);
+    final arg1 = readUf(a, 1);
     return ie.isValid(arg0, arg1, mode: mode);
   },
   'ie.format': (a, o) {
-    final arg0 = readText(a, 0, 'ie.format', 'value');
-    final arg1 = readText(a, 1, 'ie.format', 'uf');
+    final arg0 = readText(a, 0);
+    final arg1 = readUf(a, 1);
     return ie.format(arg0, arg1);
   },
   'ie.parse': (a, o) {
-    final arg0 = readText(a, 0, 'ie.parse', 'value');
-    final arg1 = readText(a, 1, 'ie.parse', 'uf');
+    final arg0 = readText(a, 0);
+    final arg1 = readUf(a, 1);
     return ie.parse(arg0, arg1);
   },
   'ie.generate': (a, o) {
-    final uf = o.read<String?>('uf', null);
+    final uf = o.read<String?>('uf', null, 'C-NORM-9');
     final formatted = o.read('formatted', false);
     return ie.generate(uf: uf, formatted: formatted);
   },

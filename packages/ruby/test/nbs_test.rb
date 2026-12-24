@@ -36,8 +36,8 @@ class NbsTest < Minitest::Test
     assert_equal "1.0402.11.10", NBS.format("1.0402.11.10")
   end
 
-  def test_format_a_wrong_shape_is_nbs_r4
-    ["1.0101.11", "2.0101.11.00", nil].each { |v| assert_error(:invalid_input, "nbs.format", "nbs.R4") { NBS.format(v) } }
+  def test_format_a_wrong_shape_is_nbs_r1
+    ["1.0101.11", "2.0101.11.00", nil].each { |v| assert_error(:invalid_input, "nbs.format", "nbs.R1") { NBS.format(v) } }
   end
 
   def test_parse_returns_the_nine_digit_canonical_form_without_checking_the_table
@@ -45,8 +45,8 @@ class NbsTest < Minitest::Test
     assert_equal "104021110", NBS.parse("1.0402.11.10")
   end
 
-  def test_parse_a_wrong_shape_is_nbs_r4
-    assert_error(:invalid_input, "nbs.parse", "nbs.R4") { NBS.parse("2.0101.11.00") }
-    assert_error(:invalid_input, "nbs.parse", "nbs.R4") { NBS.parse(nil) }
+  def test_parse_a_wrong_shape_is_nbs_r1
+    assert_error(:invalid_input, "nbs.parse", "nbs.R1") { NBS.parse("2.0101.11.00") }
+    assert_error(:invalid_input, "nbs.parse", "nbs.R1") { NBS.parse(nil) }
   end
 end

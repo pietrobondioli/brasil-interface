@@ -10,23 +10,26 @@ use crate::Error;
 use crate::check::{digit_is, digits, mod11_complement, text, weighted};
 use crate::error::invalid_input;
 use crate::explain::{Outcome, Recorder, Trace};
-use crate::norm::bounded;
+use crate::norm::{self, Shape, Steps};
 use crate::random;
 
+const SHAPE: Shape = Shape {
+    separators: &[],
+    alnum: false,
+    lengths: &[8, 9],
+    rule: "suframa.R1",
+    steps: Some(Steps {
+        symbol: "suframa.R2",
+        alphabet: "suframa.R1",
+        length: "suframa.R1",
+    }),
+};
 const WEIGHTS: [u32; 8] = [9, 8, 7, 6, 5, 4, 3, 2];
 
 /// Trim, then check the characters (`suframa.R2` for a symbol) before the shape (`suframa.R1`): 8 or 9 ASCII
 /// digits. Each error names the rule that failed.
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
-    let trimmed = bounded(value).ok_or_else(|| invalid_input(function, "suframa.R1"))?;
-    if trimmed.chars().any(|c| !c.is_alphanumeric()) {
-        return Err(invalid_input(function, "suframa.R2"));
-    }
-    if (8..=9).contains(&trimmed.len()) && trimmed.bytes().all(|b| b.is_ascii_digit()) {
-        Ok(trimmed.to_string())
-    } else {
-        Err(invalid_input(function, "suframa.R1"))
-    }
+    norm::canonical(function, value, &SHAPE)
 }
 
 /// The 9-digit form: an 8-digit value gets one `0` on the left (`suframa.R3`).
@@ -146,11 +149,11 @@ mod tests {
 
     #[test]
     fn a_symbol_is_r2_and_a_letter_or_a_length_is_r1() {
-        for v in ["20.012.345-9", "200 123 459", "2001234\n59"] {
+        for v in ["20.012.345-9", "200 123 459", "2001234\n59", "١٢٣٤٥٦٧٨"] {
             assert_eq!(format(v).unwrap_err().rule, "suframa.R2");
             assert_eq!(parse(v).unwrap_err().rule, "suframa.R2");
         }
-        for v in ["12345678A", "1234567890", "", "١٢٣٤٥٦٧٨"] {
+        for v in ["12345678A", "1234567890", ""] {
             assert_eq!(format(v).unwrap_err().rule, "suframa.R1");
             assert_eq!(parse(v).unwrap_err().kind.as_str(), "invalid_input");
         }

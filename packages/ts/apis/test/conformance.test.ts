@@ -99,6 +99,12 @@ describe("respond", () => {
     expect(await respond("not json")).toEqual({ crash: expect.stringContaining("SyntaxError") });
   });
 
+  it("refuses more arguments than the function takes", async () => {
+    expect(await respond(JSON.stringify({ fn: "ibge.listStates", args: ["x"] }))).toEqual({
+      refused: "ibge.listStates takes 0 arguments, got 1",
+    });
+  });
+
   it("defaults missing args and options", async () => {
     expect(await respond(JSON.stringify({ fn: "bcbSgs.getSeries" }))).toEqual({
       error: {
@@ -112,14 +118,14 @@ describe("respond", () => {
   });
 
   it.each([
-    [null, "options"],
     [[], "options"],
     ["x", "options"],
     [1, "options"],
     [true, "options"],
     [false, "options"],
     [{ timeout: "1" }, "timeout"],
-    [{ timeout: null }, "timeout"],
+    [{ baseUrl: 1 }, "baseUrl"],
+    [{ userAgent: 1 }, "userAgent"],
   ])("refuses the options %o, naming %s, with no request", async (options, field) => {
     const request = vi.spyOn(globalThis, "fetch");
     const line = JSON.stringify({ fn: "ibge.listStates", options });

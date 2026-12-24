@@ -104,7 +104,7 @@ fn the_text_names_what_each_rule_does() -> TestResult {
             0,
             &[
                 "gtin.R3          10 - ",
-                "gtin.R4          expected 7, found 7: ok",
+                "gtin.R3          expected 7, found 7: ok",
             ],
         ),
         (

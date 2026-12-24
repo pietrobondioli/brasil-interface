@@ -8,26 +8,31 @@ from typing import Any, Final
 from brasil_interface_apis import ibge
 
 ENTRIES: Final[
-    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], tuple[str, ...]]]
+    Mapping[str, tuple[Callable[[Sequence[Any], Mapping[str, Any]], object], int, tuple[str, ...]]]
 ] = {
     "ibge.listStates": (
         lambda _a, o: ibge.list_states(**o),
+        0,
         ("baseUrl", "timeout", "userAgent"),
     ),
     "ibge.listRegions": (
         lambda _a, o: ibge.list_regions(**o),
+        0,
         ("baseUrl", "timeout", "userAgent"),
     ),
     "ibge.listMunicipalities": (
         lambda a, o: ibge.list_municipalities(a[0], **o),
+        1,
         ("baseUrl", "timeout", "userAgent"),
     ),
     "ibge.getMunicipality": (
         lambda a, o: ibge.get_municipality(a[0], **o),
+        1,
         ("baseUrl", "timeout", "userAgent"),
     ),
     "ibge.getCnae": (
         lambda a, o: ibge.get_cnae(a[0], **o),
+        1,
         ("baseUrl", "timeout", "userAgent"),
     ),
 }

@@ -4,7 +4,7 @@
 
 module BrasilInterface
   REGISTRY.merge!({
-    "classTrib.get" => [->(args, _opts) { ClassTrib.public_send(:get, *args) }, %w[]],
-    "classTrib.isValid" => [->(args, _opts) { ClassTrib.public_send(:valid?, *args) }, %w[]]
+    "classTrib.get" => [->(args, _opts) { ClassTrib.public_send(:get, *args) }, 1, %w[]],
+    "classTrib.isValid" => [->(args, _opts) { ClassTrib.public_send(:valid?, *args) }, 1, %w[]]
   })
 end

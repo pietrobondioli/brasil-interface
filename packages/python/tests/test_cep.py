@@ -50,7 +50,7 @@ def test_format_applies_the_mask() -> None:
         ("01310/100", "cep.R2"),
         ("01310-10a", "cep.R3"),
         ("0131a/100", "cep.R2"),
-        ("\uff10\uff11\uff13\uff11\uff10\uff11\uff10\uff10", "cep.R3"),
+        ("\uff10\uff11\uff13\uff11\uff10\uff11\uff10\uff10", "cep.R2"),
         (cast("str", None), "cep.R1"),
     ],
 )

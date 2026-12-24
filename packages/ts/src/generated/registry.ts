@@ -51,8 +51,9 @@ import { entries as text } from "./registry/text.js";
 import { entries as vin } from "./registry/vin.js";
 import { entries as voterId } from "./registry/voterId.js";
 
-/** One function: the option names it declares (any other key is invalid_argument) and its call. */
+/** One function: its number of arguments, its option names (another key is refused) and its call. */
 export interface Entry {
+  params: number;
   options: readonly string[];
   call: (a: readonly unknown[], o: unknown) => unknown;
 }

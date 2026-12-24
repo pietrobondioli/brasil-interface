@@ -47,7 +47,7 @@ defmodule BrasilInterface.Cid10Test do
   end
 
   test "a superscript two is a number, so cid10.R1" do
-    assert {:error, %Error{rule: "cid10.R1"}} = Cid10.parse("A\u00B200")
+    assert {:error, %Error{rule: "cid10.R2"}} = Cid10.parse("A\u00B200")
   end
 
   test "a value over the cap is cid10.R1" do

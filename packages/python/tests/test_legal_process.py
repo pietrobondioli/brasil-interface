@@ -85,12 +85,12 @@ def test_parse_gives_the_twenty_digits_and_checks_the_shape_only() -> None:
 
 
 def test_parse_shape_error_is_invalid_input() -> None:
-    """A `/` is not a separator: invalid_input with legalProcess.R1 (R2)."""
+    """A `/` is not a separator: invalid_input with legalProcess.R2."""
     with pytest.raises(BrasilInterfaceError) as caught:
         legal_process.parse("0122386/69.2025.1.00.0000")
     assert caught.value.kind is ErrorKind.INVALID_INPUT
     assert caught.value.function == "legalProcess.parse"
-    assert caught.value.rule == "legalProcess.R1"
+    assert caught.value.rule == "legalProcess.R2"
 
 
 def test_get_info_splits_the_number_and_keeps_leading_zeros() -> None:

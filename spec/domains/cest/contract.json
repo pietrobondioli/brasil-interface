@@ -331,7 +331,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cest.R1"
         }
       },
       "rules": [
@@ -350,7 +351,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cest.R1"
         }
       },
       "rules": [
@@ -369,7 +371,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cest.R3"
         }
       },
       "rules": [
@@ -388,7 +391,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cest.R1"
         }
       },
       "rules": [
@@ -479,7 +483,8 @@
       ],
       "expect": {
         "error": {
-          "kind": "invalid_input"
+          "kind": "invalid_input",
+          "rule": "cest.R1"
         }
       },
       "rules": [
@@ -1109,6 +1114,106 @@
       ],
       "expect": {
         "returns": false
+      },
+      "rules": [
+        "cest.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      }
+    },
+    {
+      "id": "cest.parse.0006",
+      "fn": "cest.parse",
+      "args": [
+        "01.0ा1.00"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cest.R3"
+        }
+      },
+      "rules": [
+        "cest.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cest.parse.0007",
+      "fn": "cest.parse",
+      "args": [
+        "01.0²1.00"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cest.R3"
+        }
+      },
+      "rules": [
+        "cest.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cest.parse.0008",
+      "fn": "cest.parse",
+      "args": [
+        "01.0🙂1.00"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cest.R3"
+        }
+      },
+      "rules": [
+        "cest.R3"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
+    },
+    {
+      "id": "cest.parse.0009",
+      "fn": "cest.parse",
+      "args": [
+        "01.0A1.00"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cest.R1"
+        }
+      },
+      "rules": [
+        "cest.R1"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-4"
+      }
+    },
+    {
+      "id": "cest.parse.0010",
+      "fn": "cest.parse",
+      "args": [
+        "01.001.00                                                                                                                                                                                                                                                                 "
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "cest.R1"
+        }
       },
       "rules": [
         "cest.R1"

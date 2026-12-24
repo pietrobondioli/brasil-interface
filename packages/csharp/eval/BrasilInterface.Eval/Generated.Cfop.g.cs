@@ -21,6 +21,16 @@ internal static class CfopRegistry
             ["cfop.parse"] = [],
         };
 
+    // The arguments of each function, in order.
+    internal static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> Params =
+        new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["cfop.format"] = ["value"],
+            ["cfop.get"] = ["value"],
+            ["cfop.isValid"] = ["value"],
+            ["cfop.parse"] = ["value"],
+        };
+
     internal static readonly IReadOnlyDictionary<string, Func<JsonElement, object?>> Calls =
         new Dictionary<string, Func<JsonElement, object?>>
         {

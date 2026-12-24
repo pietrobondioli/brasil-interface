@@ -8,7 +8,8 @@ module BrasilInterface
     # UF of issue of a valid voter ID (voterId.R10).
     VoterIdInfo = Data.define(:uf)
 
-    SHAPE = Normalise::Shape.new(rule: "voterId.R1", separators: " ", pattern: /\A[0-9]{12}\z/, upper: false)
+    SHAPE = Normalise::Shape.new(rule: "voterId.R1", separators: " ", pattern: /\A[0-9]{12}\z/, upper: false,
+      steps: Normalise::Steps.new(symbol: "voterId.R2", alphabet: "voterId.R2", length: "voterId.R1", chars: /[0-9]/))
     UF_CODES = Tables::VOTER_ID_UF_CODES
     SP_MG = %w[01 02].freeze
     W1 = [2, 3, 4, 5, 6, 7, 8, 9].freeze
@@ -20,7 +21,7 @@ module BrasilInterface
     def valid?(value, mode: :permissive)
       checked = Options.check_mode("voterId.isValid", mode)
       s = Normalise.canonical(value, SHAPE)
-      !s.nil? && UF_CODES.key?(s[8, 2].to_s) && checks_ok?(s, checked)
+      !s.nil? && UF_CODES.key?(s[8, 2].to_s) && wrong_digit_rule(s, checked).nil?
     end
 
     # Return the 12-digit canonical form.
@@ -42,9 +43,8 @@ module BrasilInterface
       s = Normalise.canonical!("voterId.getInfo", value, SHAPE)
       raise Error.new(:invalid_input, "voterId.getInfo", "voterId.R4", "voterId.getInfo: UF code is outside 01-28") unless UF_CODES.key?(s[8, 2].to_s)
 
-      unless checks_ok?(s, :permissive)
-        raise Error.new(:invalid_check_digit, "voterId.getInfo", "voterId.R8", "voterId.getInfo: check digits do not match")
-      end
+      rule = wrong_digit_rule(s, :permissive)
+      raise Error.new(:invalid_check_digit, "voterId.getInfo", rule, "voterId.getInfo: check digits do not match") if rule
 
       VoterIdInfo.new(uf: UF_CODES.fetch(s[8, 2].to_s))
     end
@@ -62,14 +62,17 @@ module BrasilInterface
       end
     end
 
-    # DV1 and DV2 match in `mode` (R5, R6). DV2 uses DV1 as written.
-    def checks_ok?(s, mode)
+    # The rule of the first check digit that is wrong in `mode`, voterId.R5 for DV1 and voterId.R6 for DV2, else nil.
+    # DV2 reads DV1 as written.
+    def wrong_digit_rule(s, mode)
       uf = s[8, 2].to_s
-      accepted(Digits.weighted_sum(s[0, 8].to_s, W1), uf, mode).include?(Digits.char_value(s[10].to_s)) &&
-        accepted(Digits.weighted_sum(s[8, 3].to_s, W2), uf, mode).include?(Digits.char_value(s[11].to_s))
+      return "voterId.R5" unless accepted(Digits.weighted_sum(s[0, 8].to_s, W1), uf, mode).include?(Digits.char_value(s[10].to_s))
+      return "voterId.R6" unless accepted(Digits.weighted_sum(s[8, 3].to_s, W2), uf, mode).include?(Digits.char_value(s[11].to_s))
+
+      nil
     end
 
-    private_class_method :accepted, :checks_ok?
+    private_class_method :accepted, :wrong_digit_rule
     private_constant :SHAPE, :UF_CODES, :SP_MG, :W1, :W2
   end
 end

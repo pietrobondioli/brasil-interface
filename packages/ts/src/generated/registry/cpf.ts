@@ -4,22 +4,27 @@ import type { Entry } from "../registry.js";
 
 export const entries: Readonly<Record<string, Entry>> = {
   "cpf.isValid": {
+    params: 1,
     options: [],
     call: (a) => cpf.isValid(a[0] as string),
   },
   "cpf.format": {
+    params: 1,
     options: ["obfuscate"],
     call: (a, o) => cpf.format(a[0] as string, o as cpf.FormatOptions),
   },
   "cpf.parse": {
+    params: 1,
     options: [],
     call: (a) => cpf.parse(a[0] as string),
   },
   "cpf.generate": {
+    params: 0,
     options: ["formatted"],
     call: (_a, o) => cpf.generate(o as cpf.GenerateOptions),
   },
   "cpf.getInfo": {
+    params: 1,
     options: [],
     call: (a) => cpf.getInfo(a[0] as string),
   },

@@ -14,7 +14,7 @@ final class CstRegistry
     public static function calls(): array
     {
         return [
-            'cst.isValid' => static fn(array $args, array $options): mixed => Cst::isValid(\BrasilInterface\Generated\Readers::argText('cst.isValid', 'value', $args[0])),
+            'cst.isValid' => static fn(array $args, array $options): mixed => Cst::isValid(value: \BrasilInterface\Generated\Readers::argText('value', $args[0])),
         ];
     }
 
@@ -23,6 +23,14 @@ final class CstRegistry
     {
         return [
             'cst.isValid' => [],
+        ];
+    }
+
+    /** @return array<string, list<string>> The names of the arguments of each function, in order. */
+    public static function params(): array
+    {
+        return [
+            'cst.isValid' => ['value'],
         ];
     }
 }
