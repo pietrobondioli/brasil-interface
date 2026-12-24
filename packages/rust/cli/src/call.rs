@@ -78,6 +78,22 @@ impl Failure {
         }
     }
 
+    /// The rule that failed. A request the CLI refuses itself is `C-OPT-1`, except a value that is
+    /// not text (`C-NORM-1`), which is the one the library gives for it.
+    #[must_use]
+    pub fn rule(&self) -> &'static str {
+        match self {
+            Self::Library { rule, .. } | Self::Request { rule, .. } => *rule,
+            Self::Unsent { argument, .. } => {
+                if argument.is_some() {
+                    "C-NORM-1"
+                } else {
+                    "C-OPT-1"
+                }
+            }
+        }
+    }
+
     /// The argument a library error names. The options and a UF are read before a text, so a bad
     /// request never follows an argument that is not text.
     const fn field(&self) -> Option<&str> {
@@ -87,11 +103,12 @@ impl Failure {
         }
     }
 
-    /// `{"error": {"kind", "function", "message"}}` (C-NAME-6).
+    /// `{"error": {"kind", "function", "message", "rule"}}` (C-NAME-6, C-ERR-3).
     #[must_use]
     pub fn to_json(&self) -> Value {
         let (kind, function, message) = self.parts();
-        json!({ "error": { "kind": kind, "function": function, "message": message } })
+        let rule = self.rule();
+        json!({ "error": { "kind": kind, "function": function, "message": message, "rule": rule } })
     }
 }
 

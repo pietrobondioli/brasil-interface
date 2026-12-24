@@ -1,6 +1,6 @@
 //! MCP server over stdio, on the official SDK (`rmcp`). Tools come from the generated table.
 //! Tool results carry `structuredContent` alongside the JSON text fallback; a library error is an
-//! `isError` result with `{"error": {kind, function, message}}`.
+//! `isError` result with `{"error": {kind, function, message, rule}}`.
 
 use std::error::Error as StdError;
 use std::future::Future;
@@ -94,7 +94,7 @@ impl ServerHandler for Brasili {
 }
 
 /// Structured JSON plus a text JSON fallback; on failure an `isError` result with
-/// `{"error": {kind, function, message}}`. `rmcp` strips non-object `structuredContent` and
+/// `{"error": {kind, function, message, rule}}`. `rmcp` strips non-object `structuredContent` and
 /// `outputSchema` for peers older than `2026-07-28` while preserving the text fallback.
 fn to_result(outcome: Result<Value, Failure>) -> CallToolResult {
     match outcome {
