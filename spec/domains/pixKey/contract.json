@@ -30,8 +30,8 @@
     {
       "id": "pixKey.R1",
       "text": {
-        "pt-BR": "O valor é primeiro aparado (C-NORM-2). Depois tem de casar com o formato de exatamente um tipo (R2 a R6). O tipo sai da forma: `+` no início é celular; `@` é e-mail; 11 dígitos são CPF; 14 caracteres `0-9` e `A-Z` são CNPJ; 36 caracteres com hífens nas posições 9, 14, 19 e 24 são chave aleatória. Qualquer outro valor é inválido",
-        "en": "The value is first trimmed (C-NORM-2). Then it must match the format of exactly one type (R2 to R6). The type comes from the shape: a `+` at the start is a phone; an `@` is an e-mail; 11 digits are a CPF; 14 characters `0-9` and `A-Z` are a CNPJ; 36 characters with hyphens at positions 9, 14, 19 and 24 are a random key. Any other value is invalid"
+        "pt-BR": "A chave é primeiro aparada (C-NORM-2). Depois precisa casar com o formato de exatamente um tipo (R2-R6). O tipo sai da forma: `+` no início é celular; `@` é e-mail; 11 dígitos são CPF; 14 caracteres `0-9` e `A-Z` são CNPJ; 36 caracteres com hífens nas posições 9, 14, 19 e 24 são chave aleatória. Qualquer outro valor é inválido",
+        "en": "The key is first trimmed (C-NORM-2). Then it must match the format of exactly one type (R2-R6). The type is read from the shape: a `+` at the start is a phone; an `@` is an e-mail; 11 digits are a CPF; 14 characters `0-9` and `A-Z` are a CNPJ; 36 characters with hyphens at positions 9, 14, 19 and 24 are a random key. Any other value is invalid"
       },
       "provenance": "official",
       "sources": [
@@ -45,8 +45,8 @@
     {
       "id": "pixKey.R2",
       "text": {
-        "pt-BR": "Celular: `+55`, um DDD, depois `9` e 8 dígitos: `^\\+55[1-9]{2}9[0-9]{8}$`. O DDD tem de ser um dos 67 códigos da tabela de DDD (R1 de `areaCode`), o modo estrito do DEC-65",
-        "en": "Phone: `+55`, a DDD, then `9` and 8 digits: `^\\+55[1-9]{2}9[0-9]{8}$`. The DDD must be one of the 67 codes of the DDD table (R1 of `areaCode`), the strict mode of DEC-65"
+        "pt-BR": "Celular: `+55`, um DDD, depois `9` e 8 dígitos: `^\\+55[1-9]{2}9[0-9]{8}$`. O DDD tem de ser um dos 67 códigos de `areaCode` (R1), o modo estrito do DEC-65",
+        "en": "Phone: `+55`, a DDD, then `9` and 8 digits: `^\\+55[1-9]{2}9[0-9]{8}$`. The DDD must be one of the 67 codes of `areaCode` (R1), the strict mode of DEC-65"
       },
       "provenance": "consensus",
       "sources": [
@@ -105,8 +105,8 @@
     {
       "id": "pixKey.R5",
       "text": {
-        "pt-BR": "CNPJ: exatamente 14 caracteres de `0-9` e `A-Z`, sem pontos, barras ou traços. Letra minúscula não é aceita. Os dígitos verificadores têm de passar nas regras de `cnpj` (R5, R6, com o valor ASCII menos 48 de R4)",
-        "en": "CNPJ: exactly 14 characters from `0-9` and `A-Z`, with no dots, slashes or dashes. Lower-case letters are not accepted. The check digits must pass the `cnpj` rules (R5 and R6, with the ASCII value minus 48 of R4)"
+        "pt-BR": "CNPJ: exatamente 14 caracteres de `0`-`9` e `A`-`Z`, sem pontos, barras ou traços. Letra minúscula não é aceita. Os dígitos verificadores têm de passar nas regras de `cnpj` (R5, R6, com o valor ASCII menos 48 de R4)",
+        "en": "CNPJ: exactly 14 characters from `0`-`9` and `A`-`Z`, with no dots, slashes or dashes. Lower-case letters are not accepted. The check digits must pass the `cnpj` rules (R5, R6, with the ASCII value minus 48 of R4)"
       },
       "provenance": "consensus",
       "sources": [
@@ -145,8 +145,8 @@
     {
       "id": "pixKey.R7",
       "text": {
-        "pt-BR": "`isValid` devolve `true` se, e só se, o valor passa em R1 e na regra do seu tipo (R2 a R6; para e-mail, R3 e R9). Nunca levanta erro por causa do valor (C-SIG-1). Não confere o cadastro no DICT (ponto em aberto 4)",
-        "en": "`isValid` returns `true` if and only if the value passes R1 and the rule of its type (R2 to R6; for an e-mail, R3 and R9). It never raises an error because of the value (C-SIG-1). It does not check the DICT registration (open point 4)"
+        "pt-BR": "`isValid` devolve `true` se, e só se, o valor passa em R1 e na regra do seu tipo (R2-R6; para e-mail, R3 e R9). Nunca levanta erro por causa do valor (C-SIG-1). Não confere o cadastro no DICT (ponto em aberto 4)",
+        "en": "`isValid` returns `true` if and only if the value passes R1 and the rule of its type (R2-R6; for an e-mail, R3 and R9). It never raises an error because of the value (C-SIG-1). It does not check registration in the DICT (open point 4)"
       },
       "provenance": "convention",
       "sources": []

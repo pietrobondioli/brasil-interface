@@ -78,8 +78,8 @@
     {
       "id": "nfeKey.R4",
       "text": {
-        "pt-BR": "As posições 1-6 e 19-44 são dígitos ASCII. As posições 7-18 (os 12 primeiros caracteres da raiz do CNPJ do emitente) são `A`-`Z` ou `0`-`9` ASCII. Regex do leiaute `[0-9]{6}[A-Z0-9]{12}[0-9]{26}`",
-        "en": "Positions 1-6 and 19-44 are ASCII digits. Positions 7-18 (the first 12 characters of the issuer CNPJ root) are ASCII `A`-`Z` or `0`-`9`. Layout regex `[0-9]{6}[A-Z0-9]{12}[0-9]{26}`"
+        "pt-BR": "As posições 1-6 e 19-44 são dígitos ASCII. As posições 7-18 (os 12 primeiros caracteres do CNPJ do emitente, sem os 2 dígitos verificadores) são `A`-`Z` ou `0`-`9` ASCII. Regex do leiaute `[0-9]{6}[A-Z0-9]{12}[0-9]{26}`",
+        "en": "Positions 1-6 and 19-44 are ASCII digits. Positions 7-18 (the first 12 characters of the issuer CNPJ, without its 2 check digits) are ASCII `A`-`Z` or `0`-`9`. Layout regex `[0-9]{6}[A-Z0-9]{12}[0-9]{26}`"
       },
       "provenance": "official",
       "sources": [

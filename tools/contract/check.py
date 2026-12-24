@@ -38,6 +38,39 @@ def run_case(case: dict[str, Any]) -> str | None:
     return None if got == exp["returns"] else f"expected {exp['returns']!r}, got {got!r}"
 
 
+RULE_ROW = re.compile(r"^\| `([A-Za-z0-9]+\.R[0-9]+)` \| (.*?) \| ")
+RULES_FILES = (("pt-BR", "rules.pt-br.md"), ("en", "rules.en.md"))
+
+
+def rule_text_problems() -> list[str]:
+    """Each domain has both rules files, each row appears once, and each contract rule's text is its row.
+
+    The text is checked in pt-BR and en. A rule row with no contract rule yet is not a text drift; the
+    traceability check covers it.
+    """
+    problems: list[str] = []
+    domains = interp.ROOT / "spec/domains"
+    for contract in sorted(domains.glob("*/contract.json")):
+        for _, name in RULES_FILES:
+            if not (contract.parent / name).is_file():
+                problems.append(f"{contract.parent.name}: {name} is missing")
+    for lang, name in RULES_FILES:
+        for md in sorted(domains.glob(f"*/{name}")):
+            matches = [m for m in map(RULE_ROW.match, md.read_text(encoding="utf-8").splitlines()) if m]
+            ids = [m.group(1) for m in matches]
+            problems += [
+                f"{rid}: row appears more than once in {name}" for rid in sorted({i for i in ids if ids.count(i) > 1})
+            ]
+            rows = {m.group(1): m.group(2) for m in matches}
+            rules = {r["id"]: r.get("text", {}).get(lang) for r in interp.load(md.parent.name).get("rules", [])}
+            for rid in sorted(rules):
+                if rid not in rows:
+                    problems.append(f"{rid}: in contract.json, not in {name}")
+                elif rules[rid] != rows[rid]:
+                    problems.append(f"{rid}: {lang} text in contract.json differs from {name}")
+    return problems
+
+
 def main(domains: list[str]) -> None:
     """Run the cases of each domain, print every gap and failure, and exit 1 when a case fails."""
     bad = gaps = ok = 0
@@ -54,6 +87,9 @@ def main(domains: list[str]) -> None:
                 sys.stdout.write(f"FAIL {case['id']} {case['args']!r}: {err}\n")
             else:
                 ok += 1
+    for problem in rule_text_problems():
+        bad += 1
+        sys.stdout.write(f"FAIL rule text: {problem}\n")
     sys.stdout.write(f"{ok} pass, {bad} fail, {gaps} not answerable from the contract\n")
     sys.exit(1 if bad else 0)
 
