@@ -449,6 +449,7 @@ mod tests {
     fn a_host_with_an_underscore_or_an_ipv6_literal_is_a_web_root() {
         assert!(is_web_root("http://my_host.example:8080"));
         assert!(is_web_root("http://[::1]:8080"));
+        assert!(is_web_root("http://[::1]"));
         assert!(!is_web_root("http://[abc]:80"));
         assert!(!is_web_root("http://[::1]x:80"));
     }

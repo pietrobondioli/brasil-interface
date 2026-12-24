@@ -117,6 +117,9 @@ def test_a_non_ascii_letter_in_the_url_is_refused(base_url: str) -> None:
         "http://[fe80::1%25eth0]:8080",
         "http://[abc]:80",
         "http://[::1]x:80",
+        "http://[1.2.3.4]:80",
+        "http://[::1:80",
+        "http://h]:80",
     ],
 )
 def test_a_base_url_that_names_another_host_or_carries_user_info_is_refused(base_url: str) -> None:

@@ -227,7 +227,7 @@ public class NetworkTests
         Assert.Empty(script.Uris);
     }
 
-    /// <summary>A bracketed host that is no IPv6 address never reaches the client: System.Uri refuses it when the caller builds the Uri (DEC-350).</summary>
+    /// <summary>C# keeps System.Uri (C-NET-2): a bracketed host that is no IPv6 address fails in the caller's new Uri, before the client runs (DEC-350). The shared case reaches the client as a relative Uri, which is invalid_argument (Args.Url in the eval).</summary>
     [Fact]
     public void ABracketedHostThatIsNoIpv6AddressIsRefusedByUri()
     {
